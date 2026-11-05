@@ -32,6 +32,10 @@ intentional contract changes update that owner and its consumers; other document
   engines in examples are not requirements. Use Physics2D and current input/visual contracts.
 - Keep the pinned Editor/packages. Do not upgrade SDKs, switch LTS or remove packages as incidental cleanup.
   Check version-sensitive APIs against official docs; state concrete fallbacks when a tool is unavailable.
+- Use Context7 only when the task needs library/API documentation, not on every task. Select the official
+  library and pinned version; if coverage is missing or ambiguous, read version-matched official docs directly.
+  Keep queries narrow and public: no repository source, private design, credentials or logs. Context7 snippets
+  do not override project contracts or prove runtime behavior.
 
 ## Work with Unity and assets
 

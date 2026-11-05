@@ -55,6 +55,17 @@ Sau setup, mở phiên mới và kiểm instructions/skill list. Codex/Claude ph
 
 Nguồn discovery: [Codex AGENTS](https://learn.chatgpt.com/docs/agent-configuration/agents-md), [Codex skills](https://learn.chatgpt.com/docs/build-skills), [Claude memory](https://code.claude.com/docs/en/memory), [Claude skills](https://code.claude.com/docs/en/skills).
 
+## Context7 — tra docs khi cần
+
+Context7 là MCP tùy chọn cho coding agent; chỉ dùng khi cần tra API/package, theo quy tắc trong AGENTS. Không cần để build/test game và không tự gọi trong mỗi task.
+
+- Dùng server HTTP `https://mcp.context7.com/mcp`; không cần Node/npm. Thêm riêng block `context7` từ [Codex mẫu](../../.codex/config.toml.example) vào `.codex/config.toml`, hoặc từ [Claude mẫu](../../.mcp.json.example) vào `.mcp.json`. Merge với config đang có; không ghi đè hoặc bật các server khác chỉ để dùng Context7. Các file thật được ignore.
+- Chỉ chọn một cách kết nối: nếu đã bật plugin Context7 thì không thêm MCP trùng. Mở phiên mới/trust project theo client rồi kiểm tool discovery; Claude có thể cần duyệt project MCP.
+- Endpoint công khai dùng được không key tại thời điểm kiểm; hạn mức anonymous thấp và có thể thay đổi. Khi cần tài khoản, dùng plugin OAuth hoặc endpoint `/mcp/oauth` với chức năng login của client. Nếu dùng API key, Codex đặt `bearer_token_env_var = "CONTEXT7_API_KEY"`; Claude dùng header `Authorization: Bearer ${CONTEXT7_API_KEY}`. Chỉ đặt key trong môi trường local trước khi mở client; không commit hoặc dán key vào task.
+- Tra thư viện/source chính thức và version đang pin; không mặc định docs mới nhất khớp Unity/packages của repo. Thiếu version/coverage hoặc hết quota thì đọc docs chính thức trực tiếp. Chỉ gửi câu hỏi API công khai, không gửi source/thiết kế riêng hoặc logs.
+
+Nguồn: [Context7 MCP và xác thực](https://context7.com/docs/resources/all-clients), [Codex](https://context7.com/docs/clients/codex), [Claude](https://context7.com/docs/clients/claude-code).
+
 ## Unity CLI và MCP
 
 Làm tay trong Editor là đường hỗ trợ đầy đủ. Automation dùng Unity CLI đang tương thích hoặc MCP for Unity **v10.0.0** đã pin trong manifest; không tự nâng CLI/Unity/package theo ví dụ của một skill.

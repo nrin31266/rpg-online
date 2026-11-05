@@ -5,3 +5,7 @@ bearer_token_env_var = "PIXELLAB_API_KEY"
 
 [mcp_servers.unityMCP]
 url = "http://127.0.0.1:8080/mcp"
+
+# Optional public docs lookup; see setup for authentication and rate limits.
+[mcp_servers.context7]
+url = "https://mcp.context7.com/mcp"
