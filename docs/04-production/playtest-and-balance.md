@@ -228,7 +228,7 @@ Decision classification theo [README index](../README.md#open-decision-index) v�
 | QUEST-03 — PLAYTEST | Full Q1–Q12, NPC mới, hồi phục và Dev Mode cách ly acceptance | Mục tiêu 150–240 phút chưa nghiệm thu | Playable journey vẫn quá nhanh/chậm sau tính đi lại, chết, UI và multiplayer |
 | TECH-01 — SPIKE | Login → Character Select → one-time ticket → dedicated join; lease/duplicate session, internal service credential và backend outage | owner kỹ thuật tương ứng: Spring xác minh account/character; Game Server xác minh ticket, một writer/character | Spike hai Client + backend/DB thật, thử duplicate join, consumed ticket, timeout trước/sau commit và server crash |
 | INPUT-01 — LUẬT ĐÃ DUYỆT / FEEL CÒN MỞ | Input/focus/pending được chủ dự án duyệt; [Combat & Character](../01-design/combat-and-character.md#focus-input) là owner | Contract [Technical — input](../02-technical/gameplay-runtime.md#input-contract); kiểm hành vi một luồng, không flags/A/B | Rollover bàn phím thật, cảm giác ở tốc độ thường và envelope còn cần review |
-| CMB-01 — STRONG DIRECTION / TUNABLE | Basic Tân Lữ giữ; S1/S2 nhanh, S3 signature theo probe mới | [Onboarding evidence](#novice-onboarding-evidence), số fixture cũ không thay fresh route | TTK Q3–Q5 và feel còn giới hạn; không tune EXP/HP để ép số |
+| CMB-01 — STRONG DIRECTION / TUNABLE | Basic Tân Lữ giữ; S1/S2 nhanh, S3 signature theo probe mới | [Onboarding evidence](#novice-onboarding-evidence), cần fresh route | TTK Q3–Q5 và feel còn giới hạn; không tune EXP/HP để ép số |
 | MOBAI-01 — NGUYÊN TẮC ĐÃ DUYỆT | [World & Content — melee crowd](../01-design/world-and-content.md#melee-crowd) | [Balance finding](#novice-onboarding-evidence); không formation/token/shoving hoặc range/speed/interval/HP mới | Readability/deadband/offset cần xem bằng người thật; không chỉnh damage để khớp một ngưỡng metric |
 
 <a id="input-combat-mob-proposals"></a>
@@ -294,7 +294,7 @@ Các dòng đã có baseline không chặn việc bắt đầu code; ca PLAYTEST
 
 ## Prototype/validation trước production hàng loạt
 
-Đây là **ma trận kiểm hình ảnh**, thứ tự làm ở Roadmap, cách thử mẫu ở các mục liên quan. Mọi ca **CHƯA CHẠY**; tài liệu không nghiệm thu Unity/art. Dùng placeholder/fixture có nhãn trong sandbox hoặc slice phù hợp. Các dấu hiệu đủ giúp quyết option đang thử; P12 chỉ thử anticipation A11 nếu chọn, không khóa pose xuất hiện ngay. G-N cần result/life/phase đúng, không buộc thêm projectile tạm hoặc rollback.
+Đây là **ma trận kiểm hình ảnh**, thứ tự làm ở Roadmap, cách thử mẫu ở các mục liên quan. Mọi ca **CHƯA CHẠY**; tài liệu không nghiệm thu Unity/art. Dùng placeholder/fixture có nhãn trong slice phù hợp. Các dấu hiệu đủ giúp quyết option đang thử; P12 chỉ thử anticipation A11 nếu chọn, không khóa pose xuất hiện ngay. G-N cần result/life/phase đúng, không buộc thêm projectile tạm hoặc rollback.
 
 **Ưu tiên kiểm:**
 
@@ -420,11 +420,11 @@ Record life/deathId, identity/variant/map, cap occupancy/due times, active group
 
 ## Balance harness — yêu cầu tương lai, chưa triển khai
 
-Harness phải có deterministic seeds, version/build/definition revision, command/setup/fixtures và artifact output lưu bền trong repo khi được phép triển khai sau. Dùng shared gameplay formulas hoặc parity test với runtime, không thêm formula authority thứ hai. Tách DERIVED, SIMULATION và runtime observations; archive kết quả sai revision.
+Harness phải có deterministic seeds, version/build/definition revision, command/setup/fixtures và artifact output lưu bền trong repo khi được phép triển khai sau. Dùng shared gameplay formulas hoặc parity test với runtime, không thêm formula authority thứ hai. Tách DERIVED, SIMULATION và runtime observations. Chỉ dùng kết quả đúng revision hiện hành.
 
 Ma trận: Sword/Bow, balanced/extreme/no-INT/no-VIT/gear-lag/late class và rarity/enhancement; 1/3/4 mobs, Linh, Boss và PvP khi phù hợp. Báo TTK, damage dealt/received, MP used/remaining, Food/Potion sustain, EXP/hr, Gold/hr, wait/contention và death/run-back. Ghi positioning, hitbox-validity, travel/reaction/latency, uptime và pool-start assumptions. Chưa có AI phản công thì không suy survivability; chưa có geometry thì không gọi TTK là actual gameplay.
 
-Seed hoặc script tạm trong /tmp không phải reproducible evidence dài hạn. Phép tính đã có được giữ để truy vết, không được biến thành pass mới.
+Seed hoặc script tạm trong /tmp không phải reproducible evidence dài hạn. Phép tính chưa tái lập được không dùng để nghiệm thu.
 
 
 <a id="consolidation-acceptance"></a>
@@ -446,7 +446,7 @@ Seed hoặc script tạm trong /tmp không phải reproducible evidence dài h�
 | Q6/NPC context | Both-talk mọi thứ tự, class/mentor/grant/Arm atomic; selected/unselected mentor biết class sau Q6, không off-class manual. Turn-in không đợi MP use; Armed/Completed riêng, accepted MP consume+Complete một receipt; Tẩy Mạch ở Mộc An | G-L Sword/onboarding, G-C Cung/G-D receipts |
 | Facing/26 samples/shadow | Stop giữ Left/Right, Idle 3/4 đọc mặt/áo; Run side, Jump/Fall riêng, class upper action; socket/mirror/asymmetry; 26 samples giữ/mapping PoseKey/raster OPEN; current player death, mob death giữ | P01/P03/G-L/N; A01/A02/A12 |
 
-Archive virtual/front/old-jump wording vẫn là historical evidence, không sửa source/CHANGELOG hoặc dùng tests cũ nghiệm thu luật mới. Các bảng timing lịch sử không được tái dùng cho pacing counts mới; movement/camera numerical probe bên dưới không nghiệm thu production route. G-T vẫn cần fresh Q1–Q12 từng phái và ≥2 clients/backend thật.
+G-T cần fresh Q1–Q12 từng phái và ≥2 clients/backend thật; numerical fixtures không nghiệm thu production route.
 
 <a id="movement-camera-acceptance"></a>
 
@@ -454,11 +454,13 @@ Archive virtual/front/old-jump wording vẫn là historical evidence, không s�
 
 Semantic owner: [Movement](../01-design/combat-and-character.md#movement-direction) và [Camera](../01-design/combat-and-character.md#movement-camera); integration/lifecycle theo [Runtime](../02-technical/gameplay-runtime.md#movement-feel). Record revision/Editor/packages/input profile, press/held/release times, current jump instance/consumed count, vy/apex/camera Y và exact tuning values. Không gọi PASS chỉ vì compile. Numerical fixture không thay keyboard/feel, real staircase destination readability, animated-art pixel QA hoặc network authority acceptance.
 
-| Case | Thao tác và acceptance | Evidence/status của sandbox probe |
+Toàn bộ ca dưới **CHƯA CHẠY**; cột kiểm chứng mô tả phép đo cần triển khai.
+
+| Case | Thao tác và acceptance | Kiểm chứng cần có |
 | --- | --- | --- |
 | JUMP-01 — Single tap | Tap ↑ nhanh: chỉ Stage1; apex baseline reproducible trong cùng setup/no ceiling; giữ sau landing không auto jump | Resolver + Physics2D fixture; manual keyboard/feel pending |
 | JUMP-02 — Hold extension | Giữ có chủ ý liên tục qua threshold dài hơn, không frame đầu hoặc một lần giữ hơi lâu: một modest extension; apex cao hơn Stage1, không full second jump | Đếm extension và đo boost/apex; timings là probe |
-| JUMP-03 — Relaxed second press | Tap/release rồi nhấn lần hai khi còn ascent margin, kể cả chậm hơn timeout cũ: cùng policy với hold, không cộng hai lần | So ở cùng trigger tick; thời điểm boost khác có thể tạo apex hơi khác, không yêu cầu mọi hold/tap timing cùng apex |
+| JUMP-03 — Relaxed second press | Tap/release rồi nhấn lần hai khi còn ascent margin, khi cửa sổ Stage2 còn mở: cùng policy với hold, không cộng hai lần | So ở cùng trigger tick; thời điểm boost khác có thể tạo apex hơi khác, không yêu cầu mọi hold/tap timing cùng apex |
 | JUMP-04 — Near-apex second press | Second press khi đã sát apex/window đóng: không Stage2; press chậm nhưng còn đi lên rõ vẫn được Stage2 | Physics fixture so với Stage1 baseline; thêm boundary cases ở production |
 | JUMP-05 — Press while falling | ↑ lúc falling: không air jump hoặc extension, không reset vy/jump life | Physics fixture kiểm vy trước/sau press |
 | JUMP-06 — Hold + second tap | Hold đã consume Stage2, release/second tap khi còn ascent margin: không boost lần ba | Count một extension và so hold-only apex |

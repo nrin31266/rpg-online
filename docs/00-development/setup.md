@@ -25,7 +25,7 @@ python tools/setup_dev.py
 python tools/setup_dev.py --check
 ```
 
-Dùng HTTPS clone nếu chưa cấu hình SSH. Linux có thể gọi `python3`; Windows có thể dùng `py -3`.
+Dùng HTTPS clone nếu chưa cấu hình SSH. Nếu nhánh nền chưa merge vào main, thêm `--branch <nhanh-nen>` vào lệnh clone theo nhánh được bàn giao. Linux có thể gọi `python3`; Windows có thể dùng `py -3`.
 Bootstrap chỉ cấu hình Git **local repo** và nối Claude skills, không tự cài phần mềm hệ thống hoặc tải SDK.
 Chạy lại an toàn; gặp cấu hình/đường dẫn đã tồn tại khác thì báo lỗi, không ghi đè.
 
@@ -58,6 +58,8 @@ Nguồn discovery: [Codex AGENTS](https://learn.chatgpt.com/docs/agent-configura
 ## Unity CLI và MCP
 
 Làm tay trong Editor là đường hỗ trợ đầy đủ. Automation dùng Unity CLI đang tương thích hoặc MCP for Unity **v10.0.0** đã pin trong manifest; không tự nâng CLI/Unity/package theo ví dụ của một skill.
+
+Trước khi chạy server, cài [uv/uvx](https://docs.astral.sh/uv/getting-started/installation/) và kiểm `uv --version`, `uvx --version`; plugin dùng uv với Python 3.10+ theo [requirements v10.0.0](https://github.com/CoplayDev/unity-mcp/tree/v10.0.0#quickstart). Mở lại Unity nếu vừa đổi PATH; khi plugin không tìm thấy uv, chọn executable trong cấu hình plugin. Không cần uv cho các kiểm tra repo thuần Python.
 
 1. Mở đúng project, đợi compile xong; trong Unity mở **Window → MCP for Unity** và khởi động server HTTP local theo [hướng dẫn vendor](https://github.com/CoplayDev/unity-mcp/tree/v10.0.0).
 2. Endpoint ví dụ là `http://127.0.0.1:8080/mcp`; đối chiếu URL thực trong cửa sổ plugin.

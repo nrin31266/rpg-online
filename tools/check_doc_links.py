@@ -51,12 +51,12 @@ def scan(root=ROOT):
             elif sep and target.suffix == ".md" and anchor not in anchors(target.read_text(encoding="utf-8")):
                 kind = "missing_anchor"
             if kind:
-                broken.append({"file": str(source.relative_to(root)), "line": text.count("\n", 0, match.start()) + 1, "target": dest, "kind": kind})
+                broken.append({"file": source.relative_to(root).as_posix(), "line": text.count("\n", 0, match.start()) + 1, "target": dest, "kind": kind})
         if source.name == "CLAUDE.md":
             for match in re.finditer(r"^@(\S+)\s*$", text, re.M):
                 links += 1
                 if not (source.parent / match.group(1)).is_file():
-                    broken.append({"file": str(source.relative_to(root)), "line": text.count("\n", 0, match.start()) + 1, "target": match.group(1), "kind": "missing_file"})
+                    broken.append({"file": source.relative_to(root).as_posix(), "line": text.count("\n", 0, match.start()) + 1, "target": match.group(1), "kind": "missing_file"})
     return {
         "links_checked": links,
         "broken_anchors": sum(item["kind"] == "missing_anchor" for item in broken),

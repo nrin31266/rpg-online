@@ -86,4 +86,4 @@ Chưa kiểm / blocker: ghi đúng giới hạn.
 Tiếp theo: một bước cụ thể hoặc điểm cần người review quyết.
 ```
 
-Task ngắn giữ phần này trong PR; task dài cập nhật một checkpoint gọn về trạng thái mới nhất trong PR/plan đang dùng. Không tích lũy transcript, logs dài hoặc nhiều nhật ký trùng roadmap. Evidence để nghiệm thu giữ revision, cấu hình và ca tương ứng; archive chỉ truy vết. Không yêu cầu docs edit cho refactor nội bộ không đổi contract.
+Task ngắn giữ phần này trong PR; task dài cập nhật một checkpoint gọn về trạng thái mới nhất trong PR/plan đang dùng. Không tích lũy transcript, logs dài hoặc nhiều nhật ký trùng roadmap. Evidence để nghiệm thu giữ revision, cấu hình và ca tương ứng. Bỏ evidence không còn đúng khỏi tài liệu hiện hành. Không yêu cầu docs edit cho refactor nội bộ không đổi contract.
