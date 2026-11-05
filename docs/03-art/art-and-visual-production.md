@@ -27,18 +27,17 @@ HUD: HP / MP / EXP / level, skill CD, Food / Potion, quest, Boss timer. Trong Pv
 Quest navigation arrow xuyên map vẫn P1. Route automation không chứng minh inventory/shop/quest dễ dùng; cần manual usability review ở tốc độ thường, xem Art/Roadmap.
 
 
-
 <a id="art-open-decisions"></a>
 
 ## Sổ quyết định Art và các dependency — alias A01–A17
 
-Các quyết định visual dưới đây do Art sở hữu; quyết định gameplay/online/runtime đã chuyển về domain tương ứng theo [Open Decision Index](../README.md#open-decision-index). Giữ giữ options/trade-off lịch sử từ Art & Visual Production; recommendation/trạng thái đã reconcile theo lock mới. Axx là alias lịch sử, gắn vào gate sẵn có dưới đây; không tạo một hệ luật cạnh tranh với BAL/ART/PHY/TECH.
+Các quyết định visual dưới đây do Art sở hữu; quyết định gameplay/online/runtime đã chuyển về domain tương ứng theo [Open Decision Index](../README.md#open-decision-index). Axx gắn vào gate sẵn có dưới đây; không tạo một hệ luật cạnh tranh với BAL/ART/PHY/TECH.
 
-Trong bảng options cũ, `các mục liên quan` chỉ [evidence timing đã chuyển](../90-archive/design-history.md#art-combat-timing-evidence). P01–P15 là **ca thử** trong [Playtest & Balance](../04-production/playtest-and-balance.md#art-validation), không decision ID hay phase roadmap. Tất cả ca Unity vẫn **CHƯA CHẠY**.
+P01–P15 là **ca thử** trong [Playtest & Balance](../04-production/playtest-and-balance.md#art-validation), không decision ID hay phase roadmap. Toàn bộ ca gameplay/art vẫn CHƯA CHẠY.
 
 | ID / vấn đề | Options và trade-off | Recommendation hiện tại | Cách chốt |
 | --- | --- | --- | --- |
-| A01 Mapping 26 Logical Timeline Samples | Prompt recovery xác nhận 26 Logical Timeline Samples; số raster mới/reuse còn cần manifest, không hai bộ locomotion đầy đủ | Giữ tám state/26 samples, shared phase resolve PoseKeys; cùng item không nhân đôi set theo class; mapping sprite/socket/hold là PROBE, không budget26 ảnh mới | P01/P03 kiểm mapping/reuse và công thật, không hỏi lại timeline-sample lock |
+| A01 Mapping 26 Logical Timeline Samples | 26 Logical Timeline Samples đã LOCKED; số raster mới/reuse còn cần manifest, không hai bộ locomotion đầy đủ | Giữ tám state/26 samples, shared phase resolve PoseKeys; cùng item không nhân đôi set theo class; mapping sprite/socket/hold là PROBE, không budget26 ảnh mới | P01/P03 kiểm mapping/reuse và công thật, không hỏi lại timeline-sample lock |
 | A02 Technique/weapon poses | Raster toàn bộ: sạch nhưng tốn; socket/skeletal thuần: ít ảnh nhưng rủi ro outline/khớp; hybrid: setup vừa và pose chính sạch | Hybrid Pose Fragments + Back/Hand socket để probe; 13–25 hình hand weapon chưa gồm carry, count chỉ là kịch bản | P01–P03 và chi phí P15 |
 | A04 Skill/VFX concept | Nét Mạch Ấn, kiếm khí/băng hoặc linh ảnh: khác sắc thái/cost; linh ảnh lớn dễ nhầm entity | Mạch Ấn/linh khí hoặc linh vật trang trí, sáu skill bindings giữ nguyên; concept cụ thể PROBE, không thêm entity/hitbox | P03/P04/P14; concept cụ thể chưa khóa |
 | A08 Mob corpse / player shadow / flying loot | Fade nhanh: sạch; hold lâu: thấy kill nhưng clutter; rơi visual: tự nhiên; tan tại chỗ: rẻ; chiếu loot xuống nền: reachable nhưng cần luật server | Ground hold 0,5–1,5 s/fade 0,3–0,5 s; Ong rơi visual/fallback tan; loot server chọn điểm hợp lệ; player dùng shadow chung, timing OPEN | P01/P06/P09; corpse art và loot gameplay quyết riêng |
@@ -47,7 +46,7 @@ Trong bảng options cũ, `các mục liên quan` chỉ [evidence timing đã ch
 | A16 Boss scope | 28 pose core hoặc thêm 4 roar; canvas 128/192 px; roar pose riêng hoặc overlay | Giữ behavior/telegraph, Cuồng không chen action; canvas theo room, roar optional | P14/P15; ngưỡng 30% không tự tạo action mới |
 | A17 Accounting thực | Xuất PNG variants: nhiều ảnh; palette reuse: ít ảnh nhưng có setup; thêm shape: silhouette tốt và tăng cost | Thay estimate bằng manifest/giờ slice; không chốt tổng giờ khi chưa có evidence | P15 và review scope trước production hàng loạt |
 
-| Alias lịch sử | Gate liên quan | Trạng thái / phạm vi được chấp nhận |
+| Decision | Gate liên quan | Trạng thái / phạm vi được chấp nhận |
 | --- | --- | --- |
 | A01 | ART-01 | LOCKED 26 Logical Timeline Samples theo prompt recovery; OPEN exact raster/pose/socket mapping và số ảnh mới/reuse. Không tăng logical count. |
 | A02 | ART-01 | OPEN: hybrid và số góc/pose là phương án thử, chưa specification kỹ thuật cuối. Minimal Kiếm/Cung probe CURRENT; full Cung production DEFERRED. |
@@ -63,7 +62,6 @@ DESIGN LOCK đã duyệt progression/controls/authority trong mục dưới; Art
 
 <a id="art-review"></a>
 
-<a id="0-review-và-phạm-vi-được-chấp-nhận"></a>
 
 ## Review và phạm vi được chấp nhận
 
@@ -74,16 +72,16 @@ DESIGN LOCK đã duyệt progression/controls/authority trong mục dưới; Art
 | Modular player/Master Pose Schema và Head/Upper/Lower/Weapon Visual Sets | APPROVED semantic composition và đồng bộ pose/state/phase; CURRENT minimal Kiếm/Cung | A01/A02 exact raster/socket/hybrid và reuse class OPEN |
 | Logical Timeline Sample / PoseKey / unique raster | APPROVED phân biệt đơn vị đếm và khai báo giả định | 26 Logical Timeline Samples đã xác nhận; manifest raster/3/4/side/shadow và asset accounting còn PROBE |
 | Default outfit/Mộc và visual progression | APPROVED default khi unequip, đúng bảy weapon visuals theo catalog, band đọc bằng silhouette/accent | Số góc/frame/cách dựng cây Kiếm/Cung OPEN; fixtures không cấp skill sai class |
-| Lower Visual Set / Boots / phụ kiện | Giữ sáu ô; Boots/Ring/Necklace chỉ đổi chỉ số/icon, footwear hình ảnh thuộc Lower Visual Set | Đề xuất bỏ Boots cũ SUPERSEDED; thêm layer footwear chưa được duyệt |
+| Lower Visual Set / Boots / phụ kiện | Giữ sáu ô; Boots/Ring/Necklace chỉ đổi chỉ số/icon, footwear hình ảnh thuộc Lower Visual Set | Thêm layer footwear chưa được duyệt |
 | Normal/skill/main VFX/impact/reaction/status | APPROVED phân trách nhiệm và đọc result đúng; CURRENT Novice/Kiếm S1 | Motif/frame exact A04/A06 OPEN; Lv 10/17 dùng fixture hẹp rồi route sau |
 | Multi-target/weapon snapshot | DIRECTION giữ primary + propagation theo design owner; VFX không chọn victim, đúng cây lúc cast | Minimal Cung probe CURRENT; full production Cung DEFERRED; logical batch đã duyệt; visual travel/AAA balance A05 cần đo |
-| Mob animation / hit | APPROVED feedback không tự stun, action/death/CC ưu tiên đúng | CURRENT Nấm/Sói low-raster probe, exact count OPEN; 105 pose SUPERSEDED ở history, rig khác DEFERRED |
+| Mob animation / hit | APPROVED feedback không tự stun, action/death/CC ưu tiên đúng | CURRENT Nấm/Sói low-raster probe, exact count OPEN; rig khác DEFERRED |
 | Mob death/corpse | APPROVED terminal gameplay tách corpse visual, timer không theo clip | Hold/fade/flight/loot ground points và terminal event A08/A15 OPEN |
-| Training Dummy | BASELINE HP 60/25 s; DIRECTION Q3 bốn kills, năm placements (ba chính + hai phụ); prototype solo là lịch sử | DEF/EVA/timer alternatives và online contention A07 OPEN; không giảm timer chỉ để giải chờ solo |
+| Training Dummy | BASELINE HP 60/25 s; DIRECTION Q3 bốn kills, năm placements (ba chính + hai phụ) | DEF/EVA/timer alternatives và online contention A07 OPEN; không giảm timer chỉ để giải chờ solo |
 | Terrain/readability | LOCKED đất/đá solid trực giao, one-way kết cấu hiếm và có đỡ; không slope/climb | Bốn grammar ở các mục liên quan; cell 32/module 17+4/camera A09/A12 OPEN |
-| Building/structural/maps↔mob | Mặt đứng, tuyến đi, spawn/leash và loot tới được phải kiểm cùng art; kit tái dùng | Exact kit/LoS A/B/Hybrid/Return còn OPEN; mật độ 28/66 cũ SUPERSEDED |
+| Building/structural/maps↔mob | Mặt đứng, tuyến đi, spawn/leash và loot tới được phải kiểm cùng art; kit tái dùng | Exact kit/LoS A/B/Hybrid/Return và mật độ còn OPEN |
 | Animated environment | BASELINE flow/ripple cosmetic; shallow slowdown theo design owner, không swimming/hazard | Puddle nhỏ nếu có trong slice; thác/Bạch/full environment DEFERRED, strip counts OPEN |
-| NPC | Bảy NPC hiện hành, khu chức năng riêng và dấu nhận/trả quest đúng design owner | 14–20 hình idle/gesture là kịch bản thử; tọa độ OPEN, 16–22 cũ lịch sử |
+| NPC | Bảy NPC hiện hành, khu chức năng riêng và dấu nhận/trả quest đúng design owner | 14–20 hình idle/gesture là kịch bản thử; tọa độ OPEN |
 | VFX ngoài skill | APPROVED Freeze khác Slow, một status/target, ưu tiên telegraph | Burn/Freeze/Boss load phần sau; texture/frame count/concept OPEN |
 | Items/icons | APPROVED binding tách motif/rarity/+n overlays, UI đọc được band | CURRENT items Q1–Q6 gồm Vải Bọc Chuôi Q2; [accounting](#icons-ui) tách binding đã duyệt/candidate và bitmap/size OPEN |
 | Common UI Kit | APPROVED compose panel/button/slot, text Việt và pending/error đúng result | CURRENT HUD/NPC/bag/shop/quest/class; 21 functions không khóa 21 textures |
@@ -91,17 +89,15 @@ DESIGN LOCK đã duyệt progression/controls/authority trong mục dưới; Art
 | Login/Character Select preview | TARGET P0 giữ đủ flow; DEFERRED khỏi local slice | A13 default/exact gear data dependency OPEN |
 | Technical art pipeline | BASELINE canvas 64/PPU32/pivot; APPROVED pose/physics tách | Exact atlas/padding/flip mechanism/package/camera cần Unity test, A01/A02/A12 |
 | Accounting/production cost | APPROVED tách pose/variant/export/editor/QA/rework, đo % dùng được | CURRENT sample player/3/4-side/carry/shadow; exact totals/hours A17 OPEN |
-| Prototype matrix | Giữ đầy đủ P01–P15, CHƯA CHẠY; CURRENT minimal Kiếm/Cung trong sandbox riêng, route Kiếm Q1–Q6 | Full Bow/Boss/online load DEFERRED, quay lại trước production branch tương ứng |
+| Prototype matrix | Giữ đầy đủ P01–P15, CHƯA CHẠY; CURRENT mẫu Kiếm/Cung theo workflow production, route Kiếm Q1–Q6 | Full Bow/Boss/online load DEFERRED, quay lại trước production branch tương ứng |
 
 Luật input/terrain/NPC/gear đọc theo design owner; technique/count vẫn chưa duyệt. REJECTED cho production hiện tại: vẽ hàng loạt trước G-N, lấy animation/VFX làm damage authority hoặc dùng số giả định làm nghiệm thu. Các phân tích Cung/Boss còn đủ dưới đây; DEFERRED không đổi chúng thành P1.
 
-Reasoning từ các phát hiện ban đầu được giữ tại [Phụ lục A](../90-archive/art-history.md#art-initial-findings).
 
 Ưu tiên công cho dáng trang bị, tư thế Kiếm/Cung, thời điểm phát/trúng đòn, telegraph và trạng thái. S2 là ứng viên farm dùng thường xuyên, phải được đầu tư pose/impact dễ đọc cùng S1 và S3. Giảm hạt thừa, idle phụ và cảnh tổng kết cầu kỳ trước khi giảm thông tin này. Không thêm class, combat slot, CC, companion, swimming, hệ ánh sáng hay buff chủ động P0.
 
 <a id="player-visual"></a>
 
-<a id="1-kiến-trúc-hình-ảnh-player"></a>
 
 ## Kiến trúc hình ảnh player
 
@@ -203,7 +199,7 @@ Item không phải sprite; Visual Set không phải timeline; PoseKey là ID tư
 
 ### Two logical facings, Idle 3/4 nhẹ — direction đã xác nhận
 
-Player chỉ có **Left/Right**. Idle là 3/4 nhẹ theo facing hiện tại để thấy mặt/thân áo/gear; Run nghiêng side hơn, Jump/Fall có silhouette riêng. Attack/Skill gần full side với upper pose Kiếm/Cung đúng swing/draw. **Front Idle bắt buộc và proposal front→side cũ SUPERSEDED.** Không đổi camera, thêm depth movement/bốn hướng hoặc xoay toàn actor 90°.
+Player chỉ có **Left/Right**. Idle là 3/4 nhẹ theo facing hiện tại để thấy mặt/thân áo/gear; Run nghiêng side hơn, Jump/Fall có silhouette riêng. Attack/Skill gần full side với upper pose Kiếm/Cung đúng swing/draw. Không đổi camera, thêm depth movement/bốn hướng hoặc xoay toàn actor 90°.
 
 Chạy Right rồi dừng → Idle Right; Left → Idle Left. Focus-only không ép quay theo target/thêm combat mode. Action giữ facing/origin snapshot, input mới không sửa giữa release; recovery trở về facing hợp lệ. Execute S2 liên tiếp không chèn Idle. Back/Hand cosmetic, settle/hold duration TUNABLE, không reset về front/random. Default Right deterministic khi spawn/reconnect là BASELINE nếu chưa saved-facing requirement; không thêm DB field.
 
@@ -230,7 +226,6 @@ Một cây equip có **một representation nhìn thấy tại mỗi phase**: đ
 
 Idle 3/4 theo facing cần chuôi/lưỡi hoặc cánh cung lộ trên vai/bên thân, không bị áo che hết; không mở rộng collider. Cung đeo chéo có thể vượt cell 64 × 64 qua weapon renderer riêng; kiểm silhouette/crop/camera bounds ở scale thật, không scale character silhouette để nhét. Bow draw/release đổi rest/bent/recoil shape, dây/nock/arrow và hai tay cùng pose phase; tên nocked có thể reuse projectile art, không là vũ khí equip thứ hai. Cùng family dùng chuẩn grip chung, từng visual vẫn phải kiểm chiều dài/guard/cánh cung và occlusion; đổi item không phát sinh áo/quần mới.
 
-<a id="11-contract-26-frame-thực-sự-đếm-gì"></a>
 
 ### Contract 26 Logical Timeline Samples thực sự đếm gì
 
@@ -263,7 +258,6 @@ Nhiều Logical Timeline Samples có thể trỏ cùng PoseKey; nhiều PoseKey 
 
 Phép suy ra **33** cũ (19 common +7 Kiếm +7 Cung) giả định side-only idle và death mặc đủ đồ, nay chỉ là tham chiếu kịch bản cũ; không dùng làm budget hướng 3/4/carry/shadow. Giữ nguyên 26 và tám state; IdleLeft/IdleRight dùng cùng Idle state, Land reuse Jump/Run nếu hợp, shadow/blink là visual chung. Manifest phải chỉ rõ timeline sample→PoseKey→Pose Fragment→spriteRef, ảnh mới/reuse và variant. Prompt recovery đã xác nhận Logical Timeline Samples; probe vẫn phải chứng minh manifest/reuse thực, không tuyên bố26 ảnh raster đủ mọi outfit/class/facing.
 
-<a id="12-ba-cách-làm-và-recommendation"></a>
 
 ### Ba cách làm và recommendation
 
@@ -271,7 +265,6 @@ Ba phương án cần đối chiếu: vẽ ảnh riêng cho từng pose (`raster
 
 **A14 — ra đòn khi chạy/nhảy/rơi:** giữ gravity và đà ngang; CURRENT thử Tân Lữ/S1, quyền dùng S2/S3 trên không còn OPEN. Ghép phần thân trên ra đòn với chân chạy/nhảy phải cùng phase/root/socket; không khóa movement hoặc nhân Visual Set theo class để cứu sample/raster accounting. Flash khi bị đánh không bắt đầu lại action; pose đọc SkillId đã chụp của action được nhận, không selection mới.
 
-<a id="13-pivot-flip-và-overlap"></a>
 
 ### Pivot, flip và overlap
 
@@ -317,7 +310,6 @@ Sorting theo quan hệ che khuất của current pose: weapon Back sau thân, we
 
 <a id="weapon-visual"></a>
 
-<a id="2-tiến-trình-hình-ảnh-vũ-khí"></a>
 
 ## Tiến trình hình ảnh vũ khí
 
@@ -348,7 +340,6 @@ Action giữ visualId vũ khí, profile/pose/timeline đã chụp lúc bắt đ�
 
 Skill VFX là sức mạnh phái, không baked vào ảnh cây kiếm/cung. Anchor ở grip/tip do pose track; nhập môn/tiến cảnh/đại chiêu đổi preset theo skill profile, dùng được với mọi visual hợp lệ. Vũ khí mạnh hơn vẫn đọc bằng silhouette khi effect sáng lên.
 
-<a id="3-trang-bị-lowerbody-và-boots"></a>
 
 ## Trang bị gameplay và Upper/Lower Visual Sets
 
@@ -363,15 +354,13 @@ Skill VFX là sức mạnh phái, không baked vào ảnh cây kiếm/cung. Anch
 
 Upper Visual Sets của các Áo có thể giữ cùng silhouette gốc nhưng cần accent band đủ nhìn; Lower Visual Sets của các Quần phải khác ở vùng không bị áo che. Đổi outfit không thay collider, shadow footprint hay range. Không sản xuất full sprites theo tổ hợp outfit/class/weapon, không sản xuất hình cho mỗi mức +.
 
-<a id="31-giữ-boots-và-tra-đề-xuất-cũ"></a>
 
 ### Giữ Boots và tra đề xuất cũ
 
-Hiện hành giữ sáu ô; Boots chỉ đổi chỉ số/icon, footwear hình ảnh thuộc Lower Visual Set. Armor/Pants/Boots là nhóm HP; Weapon/Ring/Necklace là nhóm MP theo design owner, không suy chỉ số từ vị trí slot trên UI. Đề xuất bỏ Boots đã SUPERSEDED; [Phụ lục A — Boots](../90-archive/art-history.md#art-boots-rationale) giữ phép tính/trade-off lịch sử để tra, không mở lại số ô. Thêm layer footwear chưa được duyệt và không thuộc công sản xuất hiện hành.
+Hiện hành giữ sáu ô; Boots chỉ đổi chỉ số/icon, footwear hình ảnh thuộc Lower Visual Set. Armor/Pants/Boots là nhóm HP; Weapon/Ring/Necklace là nhóm MP theo design owner, không suy chỉ số từ vị trí slot trên UI. Thêm layer footwear chưa được duyệt P0.
 
 <a id="combat-visual"></a>
 
-<a id="4-ngôn-ngữ-hình-ảnh-combat--core"></a>
 
 ## Ngôn ngữ hình ảnh combat — CORE
 
@@ -394,7 +383,6 @@ Hiện hành giữ sáu ô; Boots chỉ đổi chỉ số/icon, footwear hình �
 
 Kiếm sáng ưu tiên attached VFX ở Grip/Tip; nếu probe cần đổi silhouette ở một phase thì dùng authored variant trong Weapon Visual Set hiện hành. Không thêm WeaponActionOverrideSystem. Projectile/travel đọc [Runtime visual binding](../02-technical/gameplay-runtime.md#projectile-visual), không chọn victim hoặc quyết damage.
 
-<a id="41-framework-lv-1--lv-20"></a>
 
 ### Framework Lv 1 → Lv 20
 
@@ -421,7 +409,6 @@ Lv 5 khác basic bằng tư thế tụ ngắn, dấu phát đòn, đầu tên/n�
 
 Khởi điểm authoring: slash/wave **4 hình** (mở–active–co–tan), burst **5 hình** (arrival–mở–vành–vỡ–tan), impact **3 hình** (bật–tách–mất). Ít hơn mất hướng/nhịp hoặc thành nhấp nháy; thêm frame chỉ giúp decay mượt, không thêm hit. Dùng lại strip bằng scale/tint/rotation và duration theo profile; không nhân bảy weapon visuals. Đây là dải probe chất lượng, không bộ sprite đã khóa.
 
-<a id="5-multi-target-cùng-action-đúng-thời-điểm"></a>
 
 ## Multi-target: cùng action, đúng thời điểm
 
@@ -471,11 +458,10 @@ C0 kiểm targeting độc lập trước full VFX; minimal Kiếm S2 **và** Cu
 
 <a id="mob-visual"></a>
 
-<a id="6-mob-animation-theo-hành-vi"></a>
 
 ## Mob: animation theo hành vi
 
-**Đọc từ:** owner design tương ứng; bảy loại quái/sáu rig giữ nguyên, Sói Trúc dùng lại Sói Sương bằng palette/name. Không ép contract 26 Logical Timeline Samples của player lên mob. Hybrid count/identity còn OPEN; pose ranged chỉ sản xuất khi capability được chọn. [Bảng lịch sử](../90-archive/art-history.md) không là budget hiện hành.
+**Đọc từ:** owner design tương ứng; bảy loại quái/sáu rig giữ nguyên, Sói Trúc dùng lại Sói Sương bằng palette/name. Không ép contract 26 Logical Timeline Samples của player lên mob. Hybrid count/identity còn OPEN; pose ranged chỉ sản xuất khi capability được chọn.
 
 **Normal mob production direction — ART PROBE/TUNABLE:** bắt đầu bằng khoảng **5–8 unique BODY rasters** cho một visual rig đại diện, ưu tiên readability/timing/feedback. Đây không budget lock hoặc acceptance cap, không tổng cộng máy móc từng state: Idle/Move/Recovery/Death có thể reuse cùng raster. Pose cần đọc khác có thể dùng hold/offset/cue; thiếu silhouette hoặc anticipation thì thêm đúng pose thiếu. Không đánh giá chất lượng bằng số PNG, không áp target này lên Boss.
 
@@ -491,9 +477,8 @@ C0 kiểm targeting độc lập trước full VFX; minimal Kiếm S2 **và** Cu
 
 Một mob mới cần gameplay MobDefinition theo World/Runtime, body rasters/palette và [Mob Visual Definition](../02-technical/gameplay-runtime.md#mob-visual-definition) để bind Idle/Move/Attack/Death, facing, anchors và optional projectile/VFX. NPC giữ full-body/simple animation riêng, không player modularity/26 samples. Unity implementation chọn AnimationClip/Animator, SpriteSequence nhỏ hoặc visual player đơn giản theo complexity; exact classes OPEN, không custom general-purpose frame/atlas engine.
 
-Linh Biến mặc định reuse normal body/animation + aura/sigil/name; tint hoặc restrained visual scale chỉ sau clearance/pixel/readability probe, không duplicate rig/strip Linh hoặc scale gameplay geometry. Nếu chọn Hybrid, author gesture ranged đúng capability thật; projectile có thể reuse config, không tự thêm ranged cho Sói hoặc mọi melee. [Rationale frame-count cũ](../90-archive/art-history.md#legacy-normal-mob-frame-scenarios) và bảng 105 hình chỉ giữ trace. [P05/P06 Nấm + Sói](../04-production/playtest-and-balance.md#map-mob-vfx-validation) là evidence trước nhân roster.
+Linh Biến mặc định reuse normal body/animation + aura/sigil/name; tint hoặc restrained visual scale chỉ sau clearance/pixel/readability probe, không duplicate rig/strip Linh hoặc scale gameplay geometry. Nếu chọn Hybrid, author gesture ranged đúng capability thật; projectile có thể reuse config, không tự thêm ranged cho Sói hoặc mọi melee. [P05/P06 Nấm + Sói](../04-production/playtest-and-balance.md#map-mob-vfx-validation) là evidence trước nhân roster.
 
-<a id="61-boss-là-dependency-art-bắt-buộc-ngoài-bảng-sáu-rig"></a>
 
 ### Boss là dependency art bắt buộc ngoài bảng sáu rig
 
@@ -503,7 +488,6 @@ Canvas Boss **OPEN** theo kích thước world cần đánh/né; giữ PPU32, th
 
 Cuồng Mạch tint/glow/roar feedback theo ngưỡng server; không chen Roar animation làm ngắt action/telegraph hiện tại hoặc thêm stun/lock. Nếu không có khoảng rảnh để roar, dùng accent/âm thanh và giữ pose chính. Boss Slow giữ telegraph/action đã start nguyên tốc độ; Dư Ảnh chỉ đổi tên per viewer, không rig/entity/phase mới.
 
-<a id="7-mob-nhận-damage-khi-đang-action"></a>
 
 ## Mob nhận damage khi đang action
 
@@ -522,7 +506,6 @@ Cuồng Mạch tint/glow/roar feedback theo ngưỡng server; không chen Roar a
 
 Flash thử 60–100 ms; giật hình nhẹ 1–2 px/60–120 ms chỉ trên visual khi không sai hướng đòn. Quá ngắn khó thấy, quá dài giống stun và tăng nhấp nháy; số này **TUNABLE**, không dừng clock gameplay. Hitstop/crit shake/âm theo vật liệu DEFERRED. Packet nhiều hit có thể giảm cường độ flash lặp nhưng giữ từng result; không reset action clock.
 
-<a id="8-mob-death-lifecycle-và-corpse"></a>
 
 ## Mob death lifecycle và corpse
 
@@ -559,7 +542,6 @@ ACK tới t0+30 s thì deadline 25 s đã qua: chỉ được spawn sau finalize
 
 Mob hồi sinh cùng SpawnSlot không kế thừa HUD life cũ. Hiển thị này dùng state authority, không camera corpse tự giữ GameObject đã tái dùng.
 
-<a id="9-bù-nhìn-dùng-chung-tutorial-và-training"></a>
 
 ## Bù Nhìn dùng chung tutorial và training
 
@@ -578,13 +560,11 @@ Mob hồi sinh cùng SpawnSlot không kế thừa HUD life cũ. Hiển thị nà
 
 <a id="art-timing"></a>
 
-<a id="10-timing-presentation-và-vai-trò-skill"></a>
 
 ## Timing presentation và vai trò skill
 
-Bảng timing/probe, phép so Kiếm/Cung, tỷ lệ thời gian khóa hành động, sustain Lv 5/10/20 và nhịp proc đã chuyển **đầy đủ** sang [Design history — timing](../90-archive/design-history.md#art-combat-timing-evidence), [sustain](../90-archive/design-history.md#art-sustain-evidence) và [proc](../90-archive/design-history.md#art-proc-evidence).
 
-Các số cũ là **LEGACY / SUPERSEDED** khi dùng class Normal, cadence/gear/HP cũ. [Combat & Character](../01-design/combat-and-character.md#class-combat) giữ mốc mới BASELINE/TUNABLE; [Playtest & Balance — phép thử hiện hành](../04-production/playtest-and-balance.md#current-balance-probe) giữ giả định và tính lại. Không dùng bảng cũ nghiệm thu revision mới.
+[Combat & Character](../01-design/combat-and-character.md#class-combat) sở hữu cadence/MP/CD hiện hành. [Playtest & Balance](../04-production/playtest-and-balance.md#current-balance-probe) giữ protocol đánh giá; animation/VFX không quyết nhịp gameplay.
 
 Art author **chuẩn bị → phát/trúng đòn đúng mốc authority → hồi thế**. Tách interval/CD/action lock khỏi thời gian tên hình ảnh bay và VFX tan. Attack3/Skill4 là số Logical Timeline Samples, dùng duration/hold của timeline để resolve PoseKeys khớp clock; không ép gameplay chạy theo FPS sprite đều. VFX có thể tan sau actor về Idle; recovery chuyển ở biên action hợp lệ, bỏ frame không tạo hit thêm. CURRENT minimal Kiếm/Cung ở Pha R; Cung S1/S2 draw/release/travel phải thử sớm. S3 dùng fixture hẹp ở gate mở rộng.
 
@@ -597,7 +577,6 @@ Art/icon tái dùng motif/pose nhưng ba entry và sáu SkillIds độc lập. P
 
 <a id="map-visual"></a>
 
-<a id="11-kiến-trúc-visual-map"></a>
 
 ## Kiến trúc visual map
 
@@ -636,7 +615,6 @@ Artist chuẩn bị một kit nhỏ có top/fill/edge/corner và structural one-
 
 Mỗi bản đồ sở hữu một bộ nhận diện hình ảnh (Visual Identity) rõ rệt, gắn liền với nhịp độ gameplay và tiến trình cảm xúc của người chơi từ **gần gũi có võ học → hiểm trở cheo leo → huyền bí cổ xưa**:
 
-<a id="1-làng-vân-khê--hub-bình-yên--bờ-cõi-sơn-cước"></a>
 
 #### Làng Vân Khê — Hub bình yên & Bờ cõi sơn cước
 - **Environment Family:** Family 1 — Làng / nương / tre / rừng ẩm (`Forest`).
@@ -645,7 +623,6 @@ Mỗi bản đồ sở hữu một bộ nhận diện hình ảnh (Visual Identi
 - **Ánh sáng & Thời gian:** Ban mai hoặc xế chiều ấm áp, nắng xiên nhẹ qua rặng tre và tán cây rừng; không khí trong lành, sương mỏng tan dần.
 - **Landmarks & Hình khối:** Nhà gỗ mái lá/ngói mộc, hàng rào tre, bảng gỗ chỉ đường, sọt dược thảo phơi khô của Yên Thảo, lò rèn rực lửa than của Bách Luyện, hòm gỗ nhà kho của Mộc An. Tuyệt đối không vẽ thành kinh thành lộng lẫy hay phố xá đồ sộ.
 
-<a id="2-học-viện--huấn-luyện-nhập-môn--điện-nhập-phái"></a>
 
 #### Học Viện — Huấn luyện nhập môn & Điện Nhập Phái
 - **Environment Family:** Family 1 — Làng / nương / tre / rừng ẩm (`Forest`).
@@ -654,7 +631,6 @@ Mỗi bản đồ sở hữu một bộ nhận diện hình ảnh (Visual Identi
 - **Ánh sáng & Không khí:** Ánh sáng rọi đều, rõ ràng, không có góc tối mập mờ, tối ưu cho việc quan sát thao tác nhân vật.
 - **Landmarks & Hình khối:** Tuyến nhảy gờ đá (`HV_JumpLedge`), giàn ván gỗ mỏng (`one-way platform`), sân tập Bù Nhìn rơm (`HV_DummyYard`), và khu vực Điện Nhập Phái (`HV_ClassHall`) với hai giá vũ khí Kiếm/Cung đại diện cho hai phái được bố trí bình đẳng, dễ thấy (bố cục tả/hữu là đề xuất blockout).
 
-<a id="3-lôi-đài--đấu-trường-1v1-pvp"></a>
 
 #### Lôi Đài — Đấu trường 1v1 PvP
 - **Environment Family:** Family 1 — Làng / nương / tre / rừng ẩm (`Forest`).
@@ -663,7 +639,6 @@ Mỗi bản đồ sở hữu một bộ nhận diện hình ảnh (Visual Identi
 - **Ánh sáng:** Nắng rọi trực tiếp vuông góc xuống sàn đấu, tạo bóng đổ ngắn sắc nét, giúp đọc silhouette, mục tiêu, hướng ra đòn và telegraph; ánh sáng không biểu diễn collider damage.
 - **Cấu trúc:** Sàn đấu đá tảng trực giao phẳng phiu, sạch bóng chướng ngại vật; phông nền là hàng rào gỗ mộc và rặng núi xa; không có khán đài ồn ào hay màn hình công nghệ.
 
-<a id="4-đồng-sương-lv-15--đồi-nương-bậc-thấp--suối-cạn-sương-mai"></a>
 
 #### Đồng Sương (Lv 1–5) — Đồi nương bậc thấp & Suối cạn sương mai
 - **Environment Family:** Family 1 — Làng / nương / tre / rừng ẩm (`Forest`).
@@ -672,7 +647,6 @@ Mỗi bản đồ sở hữu một bộ nhận diện hình ảnh (Visual Identi
 - **Ánh sáng & Không khí:** Sương mai bảng lảng trôi trên mặt suối cạn, ánh mặt trời le lói qua tầng sương.
 - **Landmarks & Hình khối:** Đồi đất cỏ với chuỗi bậc thấp tạo cảm giác thoải khi nhìn tổng thể, dòng suối cạn nước nông, vạt nương hoang; bãi Nấm Linh lúp búp ven bờ suối và bầy Sói Sương xám tro rải rác trên đồi cỏ. Dải vào an toàn 6–8 u tại cửa làng thoáng đãng.
 
-<a id="5-trúc-ảnh-lv-510--rừng-trúc-u-tịch--cầu-gỗ-đa-tầng"></a>
 
 #### Trúc Ảnh (Lv 5–10) — Rừng trúc u tịch & Cầu gỗ đa tầng
 - **Environment Family:** Family 1 — Làng / nương / tre / rừng ẩm (`Forest`).
@@ -681,7 +655,6 @@ Mỗi bản đồ sở hữu một bộ nhận diện hình ảnh (Visual Identi
 - **Ánh sáng & Không khí:** Ánh sáng lốm đốm tán xạ qua kẽ lá trúc dày đặc; hơi ẩm bốc lên từ lòng thung lũng rêu phong.
 - **Landmarks & Hình khối:** Cầu gỗ giàn ván mỏng vắt ngang vực đá, trụ Trấn Ấn cổ bị nứt rỉ vệt trọc khí tím dưới chân cầu (`TA4_BrokenSeal`), bầy Sói Trúc Ảnh lục tối ẩn hiện dưới bóng trúc và đàn Ong Giáp bay lượn trên cao.
 
-<a id="6-bạch-vân-lv-813--vách-đá-thác-nước--đèo-mây-nhiều-bậc-cao-độ"></a>
 
 #### Bạch Vân (Lv 8–13) — Vách đá thác nước & Đèo mây nhiều bậc cao độ
 - **Environment Family:** Family 2 — Núi / vách đá / thác / xích nham (`Mountain`).
@@ -690,7 +663,6 @@ Mỗi bản đồ sở hữu một bộ nhận diện hình ảnh (Visual Identi
 - **Ánh sáng & Không khí:** Hơi nước mịt mù bắn ra từ chân thác, ánh sáng núi cao trong vắt nhưng lạnh lùng.
 - **Landmarks & Hình khối:** Bố cục blockout tham khảo khoảng 3 tầng thềm đá solid (TUNABLE, không khóa số tầng) ôm sát vách núi; thác nước đổ ầm vang ở trung tâm; hốc hang đá nơi Đoạt Mạch Đạo Tặc dựng lều trại cướp bóc; mỏm đá cụt nhìn ra biển mây bao la.
 
-<a id="7-xích-nham-lv-1217--hẻm-sa-thạch-đỏ--mạch-ngầm-phong-ấn"></a>
 
 #### Xích Nham (Lv 12–17) — Hẻm sa thạch đỏ & Mạch ngầm phong ấn
 - **Environment Family:** Family 2 — Núi / vách đá / thác / xích nham (`Mountain`).
@@ -699,7 +671,6 @@ Mỗi bản đồ sở hữu một bộ nhận diện hình ảnh (Visual Identi
 - **Ánh sáng & Không khí:** Không khí oi ả, bụi đá đỏ cuốn theo gió rít; khe nứt khoáng mạch ngầm phát ra ánh sáng ấm nóng kỳ dị (tuyệt đối không vẽ dung nham núi lửa).
 - **Landmarks & Hình khối:** Hẻm núi sâu với bố cục blockout tham khảo khoảng 2 nhánh lớn hội tụ (TUNABLE, không khóa tổng nhánh); 3 trụ phong ấn đá cổ khắc hoa văn Mạch Ấn (`XN4_SealA`, `XN5_SealB`, `XN6_SealC`); đại môn Huyền Môn (`XN_HuyenMon_Outer`) sừng sững tựa vào vách núi nguyên khối ở cuối hẻm sâu.
 
-<a id="8-huyền-tích-lv-1720--phế-tích-cấm-địa--world-boss-huyền-nham-cự-thú"></a>
 
 #### Huyền Tích (Lv 17–20) — Phế tích cấm địa & World Boss Huyền Nham Cự Thú
 - **Environment Family:** Family 3 — Phế tích cổ / trấn ấn / Huyền Môn (`Ancient`).
@@ -718,9 +689,8 @@ Tăng số bãi/cụm độc lập (`pockets`), giữ dải vào an toàn (safe 
 - **Cách ly hành vi:** Mỗi cụm là một `SpawnGroup` độc lập với `HomeRegion` và `WalkRegion` riêng; các cụm nằm cạnh nhau trên màn hình nhưng không chain aggro (không kích hoạt dây chuyền khi đánh một cụm).
 - **Authoring source:** [World candidate manifest](../01-design/world-and-content.md) sở hữu ranges, stable IDs và quest anchors.
 - **Boss Exclusion Rule:** Khu vực giao chiến Boss (`BossCombatArea`) tại trung tâm Huyền Tích cấm tuyệt đối việc sinh hoặc tuần tra của quái thường, tạo sàn đấu tập trung, sạch sẽ cho trận đánh đỉnh cao.
-- **Dữ liệu lịch sử:** Bảng 28 cụm / 66 slots cũ là **LEGACY seed** để giữ các mốc neo nhiệm vụ (`DS2`, `DS3–DS6`, `TA4`, `TA6`, `XN1–XN6`, `HT4–HT5`, `HT_BossLandmark`) cùng các stable seed IDs (`TA5`, `BV1–BV5`, v.v.) và trace prototype; tổng số quái và số cụm cuối cùng còn **OPEN / TUNABLE**.
+- **Stable anchors:** giữ `DS2`, `DS3–DS6`, `TA4`, `TA6`, `XN1–XN6`, `HT4–HT5`, `HT_BossLandmark`, cùng các authored IDs `TA5`, `BV1–BV5` theo World. Tổng quái/cụm là OPEN/TUNABLE và phải đo trên layout thật.
 
-<a id="12-terrain-readability-và-tile-variants"></a>
 
 ## Terrain readability và tile variants
 
@@ -767,7 +737,6 @@ Một vật liệu có thể xuất hiện ở solid và background **nếu dấ
 
 17+4 là kịch bản tối đa của topology và kết cấu được chọn, không yêu cầu mỗi material có đủ ba one-way tiles; chúng có thể dùng mini kit chung. Không gọi đây là autotile47: cầu thang dùng block, slope/climb bị loại, moving platform/hazard ngoài P0. Cột mỏng/mặt trên đặc biệt hoặc asset lớn chỉ thêm module khi room test chứng minh cần; ghi delta công thật. Variant trang trí không tạo ngữ nghĩa collider mới.
 
-<a id="13-buildingstructural-là-không-gian-gameplay"></a>
 
 ## Building/structural là không gian gameplay
 
@@ -795,9 +764,6 @@ Test một công trình: lower lane và upper standable surface, một spawn đ�
 
 <a id="mock-map-ui"></a>
 
-Các sơ đồ, tọa độ và capture của bản mẫu được quản lý riêng tại [Production history — hồ sơ map prototype](../90-archive/production-history.md#prototype-map-history).
-
-<a id="14-animated-environment"></a>
 
 ## Animated environment
 
@@ -822,7 +788,6 @@ Contact ripple chỉ cosmetic; tốc độ lội nước theo feet contact của
 
 Chọn SpriteSequence/sprite loop, Animated Tile, ParticleSystem hoặc static overlay theo role và complexity; Shader Graph optional, không prerequisite. Parallax khoảng 2–3 visual layers chỉ là option/probe nếu camera cần; không thêm lighting/parallax framework lớn P0 hoặc làm background movement thay collision.
 
-<a id="15-map--mob--vũ-khí"></a>
 
 ## Map ↔ mob ↔ vũ khí
 
@@ -842,7 +807,6 @@ Không phải mọi mob đi mọi tầng công trình: author phạm vi và th�
 
 <a id="npc-visual"></a>
 
-<a id="16-bảy-npc-và-các-khu-chức-năng"></a>
 
 ## Bảy NPC và các khu chức năng
 
@@ -860,13 +824,11 @@ Không phải mọi mob đi mọi tầng công trình: author phạm vi và th�
 
 **SUY RA hiện hành có điều kiện:** 7 NPC×2 idle = **14 hình** nếu mỗi silhouette khác; work Bách+4 và gesture Yên+2 tùy chọn → **20**. Đây là kịch bản **14–20**, không 7×26, không cam kết frame count. Idle 2 ở 2–4 FPS/hold đủ nhịp thở; một hình rẻ nhưng hub tĩnh, bốn hình tăng công mà không thêm dịch vụ. Props tính riêng theo motif thật; không cần bảy portraits hoặc combat/death rig. Khi modal enhance đang chờ ACK, work loop không được giả kết quả thành công.
 
-**Tạ Minh — LEGACY/SUPERSEDED:** roster cũ có 8 NPC, 16 idle và optional+6 →22; giữ số này để đối chiếu lịch sử. Không sản xuất NPC thứ tám hoặc NPC thay thế. Motif bàn/ấn cũ có thể chuyển thành prop của khu Lâm Bá/Huyền Môn; class cue thuộc hai mentor, Tẩy Mạch thuộc Mộc An. Stable internal IDs hiện có chỉ migrate references theo Technical; không mass-rename identifier vì display roster thay đổi.
 
 Q1 phải dẫn player qua khu dược → lò rèn → kho/nghỉ và đọc lối ra/về, không chỉ click ba người cạnh nhau. Q2 theo [mini journey đã duyệt](../01-design/quests-and-narrative.md#q2-journey): giá vật dụng/Vải Bọc Chuôi và đường về rõ, không ép Drop; Q3 nhận Mộc Kiếm tại Bách Luyện, tới Dummy Yard rồi trả Bách Luyện. Q6 từ Lâm Bá tới Học Viện, player nói chuyện cả hai mentor, tự tháo Mộc Kiếm, chọn một mentor rồi nhận/learn/equip/cast S1 và trả đúng mentor đó; reserved MP Potion/tutorial theo owner, **không yêu cầu dùng bình trước khi trả Q6**. Contextual QuickMP hint dùng UI/glyph hiện có khi thiếu MP thật, không animation/item/NPC mới. Hai khu mentor và yard phải nhìn ra route, không dàn Kiếm như default trước Cung. Q10/Q12 về Lâm Bá; Q11 Lâm Bá→Bách Luyện restoration theo direction, endpoint OPEN; không thêm NPC mới.
 
 Hội thoại nhận 1–3 câu, phản hồi ngắn ở bước giữa và một câu trả; tracker nêu **việc → khu vực/đường đi → NPC tiếp theo**. Text có giọng riêng vừa đủ, giữ fantasy Việt nhưng không lặp “ngươi/bổn tọa/linh căn” mọi câu. Player không thấy QuestId/counter nội bộ hay reward dạng debug. Marker/quest/service menu đọc committed state; UI không tự hoàn quest vì đã phát thoại. Exact NPC coordinates và số props chốt sau blockout, không bịa pixel tọa độ.
 
-<a id="17-vfx-ngoài-active-skill"></a>
 
 ## VFX ngoài active skill
 
@@ -894,7 +856,6 @@ Hội thoại nhận 1–3 câu, phản hồi ngắn ở bước giữa và mộ
 
 <a id="icons-ui"></a>
 
-<a id="18-items-và-icons"></a>
 
 ## Items và icons
 
@@ -922,7 +883,6 @@ Hội thoại nhận 1–3 câu, phản hồi ngắn ở bước giữa và mộ
 
 Nguồn icon dự kiến32 × 32 transparent, hiển thị scale nguyên và tooltip lớn khi cần, **OPEN** theo HUD/reference resolution. Không lấy PPU world để quyết pixel UI. Inventory 60/Storage 40 dùng cùng slot primitive; stack count/+level/rarity/locked/quest-bound hiển thị text/glyph, không bake vào từng PNG. Icon màu band không được giống rarity border đến mức nhầm band III=Epic.
 
-<a id="19-common-ui-kit-và-các-view"></a>
 
 ## Common UI Kit và các view
 
@@ -991,7 +951,6 @@ UI đang xử lý là thông tin core online: chặn thao tác lặp cần thi�
 
 <a id="online-presentation"></a>
 
-<a id="20-presentation-online-server-authoritative"></a>
 
 ## Presentation online server-authoritative
 
@@ -1021,7 +980,6 @@ Actor disconnect trong grace15 s vẫn bị đánh; hình ghost không thành in
 
 Ở2–4+ player: giữ unique target/arrow/status rules, tránh tốn VFX theo N×mọi khả năng thay vì events thực. WorldUI priority local/selected/Boss, status một instance/target; giảm remote cosmetic ở crowd. Đo frame time/overdraw/allocations/bytes và latency; bốn player là probe, acceptance hiện tối thiểu hai, không capacity claim.
 
-<a id="21-login-và-character-select-dependency-visual"></a>
 
 ## Login và Character Select: dependency visual
 
@@ -1042,7 +1000,6 @@ Một rig preview reuse Master Pose Schema và Head/Upper/Lower/Weapon Visual Se
 
 <a id="art-integration"></a>
 
-<a id="22-technical-art-contract--baseline-và-phần-cần-kiểm"></a>
 
 ## Technical Art Contract — baseline và phần cần kiểm
 
@@ -1073,7 +1030,6 @@ Unity hướng dẫn cùng PPU, Point filter và Compression None cho sprite pix
 
 ObjectPool cung cấp cơ chế reuse object, còn reset/dedup/generation ở trên là contract đề xuất của Huyền Lộ, không engine tự bảo đảm. [Nguồn Unity — ObjectPool](https://docs.unity3d.com/6000.3/Documentation/ScriptReference/Pool.ObjectPool_1.html). Không thêm lighting stack, Addressables hay package skeletal chỉ để đạt contract này.
 
-Pipeline và phép đếm trước review nằm tại [Phụ lục C — pipeline](../90-archive/art-history.md#legacy-visual-flow) / [accounting cũ](../90-archive/art-history.md#legacy-art-accounting). Contract đang dùng ở các mục liên quan; các anchor lịch sử vẫn được giữ.
 
 **One canonical world-art resolution — P0 direction:** một asset world (sprite/tile/mob/VFX) có một pixel-art source resolution, không duy trì bộ 1x/2x/3x/4x chỉ để phục vụ screen output. PPU32/import settings và camera/output scaling hiện hành xử lý hiển thị; UI scaling riêng. Alternate-resolution artwork thật chỉ mở khi có nhu cầu và evidence/QA riêng. Không đổi PPU/canvas hoặc khóa camera reference resolution còn OPEN.
 
@@ -1107,7 +1063,6 @@ Taxonomy route về sections sẵn có, không bắt một asset một file đ�
 
 <a id="first-art-probe"></a>
 
-<a id="221-first-art-probe--sword01"></a>
 
 ### First Art Probe — minimal Kiếm và Cung
 
@@ -1120,13 +1075,12 @@ Taxonomy route về sections sẵn có, không bắt một asset một file đ�
 5. Player death: authority→pop/fall→shadow, hide gear, duplicate/late/stale event, revive/map reset; camera/dead state/focus không theo offset visual. Online timing xác minh sau G-N, không local fixture pass thay evidence mạng; P06 mob giữ nguyên.
 6. Manifest dự kiến đủ tám state/26 Logical Timeline Samples theo direction hiện hành, ghi cả ô chưa dựng và unique/reused sprite, socket-only/VFX-only/optional pose; subset/placeholder không chứng minh reuse của ô chưa thử. Đo giờ tạo/sửa/export/socket/import/QA/rework và ảnh loại. Kết luận technique, reuse, facing/carry, effort/outfit, visual consistency và review mapping/reuse trong 26 Logical Timeline Samples (A01/A02/A12/A17) trước nhân catalog. Chỉ đánh dấu pass khi có asset/runtime evidence.
 
-<a id="222-file-lifecycle-và-posesocket-data"></a>
 
 ### File lifecycle và pose/socket data
 
-**Đường đi asset:** editable source → PNG trong một sandbox art/rig disposable độc lập → Unity import tạo sprite refs + `.meta` → definition/prefab của probe tham chiếu refs. Exact sandbox path còn là lựa chọn tooling. PNG export chính là imported asset, không thêm bản PNG “runtime”; Library cache không version. Sau production base review, asset đã chọn mới chuyển sang `game/Assets/GameArt/`, giữ GUID khi move và refs trong presentation definition. Probe trước base không tự là production architecture.
+**Đường đi asset:** editable source ở `art-source/` → PNG được chọn tại `apps/client-unity/Assets/GameArt/` → Unity import tạo sprite refs + `.meta` → definition/prefab theo gate. [Pipeline và preview](../00-development/tooling-and-assets.md#duong-di-asset) sở hữu thao tác và provenance. PNG export chính là imported asset, không thêm bản PNG “runtime”; Library cache không version. Đợt setup chưa tạo asset/preview scene mới; import pass không chứng minh art hoặc gameplay acceptance.
 
-Probe revision mới dùng sandbox riêng theo Roadmap; [export path cũ](../90-archive/art-history.md#export-path-của-probe-cũ) chỉ để truy vết.
+Mẫu tiếp theo dùng project hiện có và runtime fixture đúng gate khi đã có production base.
 
 Mỗi export có stable asset ID, source path và revision. Sửa source rồi export đè đúng file; retain `.meta` khi rename/move. Sheet layout đổi thì kiểm lại slice refs, không chỉ tên PNG. Font/license và file gốc của asset ngoài được giữ cùng nguồn.
 
@@ -1138,7 +1092,6 @@ Mỗi export có stable asset ID, source path và revision. Sửa source rồi e
 
 Weapon grip offset/góc và front/back per pose ghi cùng entry; mirror cả điểm/góc đúng một lần ở VisualRoot. P01/P02 kiểm tay không trượt, nock/release đọc đúng, equip không restart clip. Chưa pass/chọn phương án thì chưa nhân catalog.
 
-<a id="223-visual-language--mẫu-đọc-trong-30-giây"></a>
 
 ### Visual language — mẫu đọc trong 30 giây
 
@@ -1149,7 +1102,6 @@ Status: **style sample để kiểm**, giữ canvas/PPU và camera side-view; te
 - Kiếm/Cung: chém ấm, cung lạnh, Linh tím kèm hình/nhịp riêng; cue release/impact gọn và ăn clock. Không chỉ dùng màu để phân Freeze/Slow.
 - UI: panel dùng kit chung, text Việt đọc ở camera/output thực; selected focus và disabled/error khác nhau. Icon/slot/tooltip hỗ trợ thông tin, không thay bằng màn bitmap hoặc bắt click để chơi.
 
-<a id="224-provenance-tối-thiểu"></a>
 
 ### Provenance tối thiểu
 
@@ -1157,7 +1109,6 @@ Một record cho mỗi nguồn/pack với asset IDs liên quan: URL hoặc sourc
 
 <a id="production-accounting"></a>
 
-<a id="23-production-accounting-đếm-công-cần-làm-không-đếm-itemanimation"></a>
 
 ## Production accounting: đếm công cần làm, không đếm item×animation
 
@@ -1165,32 +1116,29 @@ Một record cho mỗi nguồn/pack với asset IDs liên quan: URL hoặc sourc
 
 **Cách tính công hiện tại:** tách vẽ pose mới, sửa variant, xuất/cắt ảnh, gắn socket/nhập Unity, đặt map, QA và sửa lại. CURRENT phải đo mẫu player/3/4-side/outfit swap/Sword-Bow/carry/shadow và room/UI nhập chạy được; hiện CHƯA ĐO, tổng ảnh/giờ vẫn OPEN A17.
 
-Tra đầy đủ [pose reuse và estimate player](#player-s0) và [các family/công sản xuất](#family-scenarios) tại Phụ lục B. Các bảng giữ toàn bộ giả định/dedup, phép cộng, workload và ma trận QA; số suy ra chưa phải số asset đã sản xuất. [Accounting cũ](../90-archive/art-history.md#legacy-art-accounting) nằm riêng trong trace để tránh dùng làm budget hiện tại.
+Tra đầy đủ [pose reuse và estimate player](#player-s0) và [các family/công sản xuất](#family-scenarios) tại Phụ lục B. Các bảng giữ toàn bộ giả định/dedup, phép cộng, workload và ma trận QA; số suy ra chưa phải số asset đã sản xuất.
 
 <a id="art-tool-workflow"></a>
 
-<a id="231-quy-trình-art-nhỏ-cho-người-chưa-thạo-vẽ"></a>
 
-### Quy trình art nhỏ cho người chưa thạo vẽ
+### Quy trình sản xuất mẫu art
 
-**TOOL CANDIDATE / CURRENT PROBE:** PixelLab là công cụ ứng viên để thử mẫu đầu vào bằng Free/free trial nếu phù hợp. Mẫu không đạt hoặc thiếu công cụ thì đổi cách làm; contract Art và kiến trúc không phụ thuộc PixelLab. Không mua/tạo full catalog theo estimate chưa đo.
+**CURRENT TOOLING:** team dự định mua PixelLab, dùng cả web/Aseprite và MCP/API cho generation/sửa asset. [Tooling owner](../00-development/tooling-and-assets.md#pixellab) giữ chọn gói, setup, quyền dùng và trần credits. Chưa nghiệm thu account, chất lượng mẫu hoặc kỹ thuật rig; Art contract và kiến trúc không phụ thuộc kết quả marketing của công cụ.
 
-Trước khi làm probe, kiểm [FAQ chính thức](https://www.pixellab.ai/docs/faq) và quyền thực của tài khoản Free/trial; không giả mọi tính năng animation/outfit/kích thước đều miễn phí.
+Trước mẫu đầu xác minh quyền tính năng và credits của account theo tooling owner; không giả mọi animation/outfit/kích thước nằm trong cùng quota. Không mua/tạo full catalog theo estimate chưa đo.
 
-Chọn mẫu nhỏ theo [minimal player probe](#first-art-probe): 3/4 Idle/side, outfit swap, Sword/Bow/carry và shadow; một mặt địa hình/icon/impact thử riêng khi cần. Giữ reference/palette/canvas/pivot; xuất ảnh, sửa outline/alpha/màu/tay nắm/căn lớp trong editor pixel (ví dụ Pixelorama), rồi cắt/nhập Unity ở camera thật. Dùng sandbox disposable độc lập trước base. Free thiếu công đoạn cần kiểm thì ghi thiếu evidence và dùng placeholder cho pipeline; không kết luận hybrid đạt khi chưa thử.
+Chọn mẫu nhỏ theo [minimal player probe](#first-art-probe): 3/4 Idle/side, outfit swap, Sword/Bow/carry và shadow; một mặt địa hình/icon/impact thử riêng khi cần. Giữ reference/palette/canvas/pivot; xuất ảnh, sửa outline/alpha/màu/tay nắm/căn lớp trong editor pixel (Aseprite hoặc Pixelorama), rồi cắt/nhập Unity ở camera thật. Kiểm preview/import theo [workflow](../00-development/tooling-and-assets.md#preview-nhan-vat-va-quai-tren-gi); runtime acceptance cần fixture đúng camera/timeline. Công cụ thiếu công đoạn cần kiểm thì ghi thiếu evidence và dùng placeholder có nhãn cho pipeline; không kết luận hybrid đạt khi chưa thử.
 
 Mỗi output sau QA thuộc đúng một nhóm **dùng trực tiếp / dùng sau sửa / loại bỏ**. `Dùng trực tiếp% = pass không sửa / tổng output`; `dùng sau sửa% = pass đã sửa / tổng output`; `dùng được tổng% = (hai nhóm pass) / tổng output`. Đếm cả output thất bại và cỡ mẫu, giờ sửa/cắt/gắn socket/nhập/QA/làm lại theo loại. Chưa chạy ghi **CHƯA ĐO**, không đoán 70/80/90%. PNG đẹp nhưng chuỗi pose/tay áo/socket lệch thì animation chưa pass; một frame đạt không chứng minh cả strip đạt.
 
 Dùng số đo để quyết tiếp tục công cụ, sửa tay thêm, giảm polish hoặc dùng asset có nguồn rõ. Đánh giá công của **mẫu đã nhập chạy được**, không theo credits/ảnh đẹp nhất. Chi tiền là bước sau evidence; không tự mua gói. Gate/nguồn lực xem [Roadmap](../04-production/roadmap.md#art-workflow).
 
 
-<a id="25-tra-cứu-open-decisions"></a>
-
 ## Tra cứu OPEN decisions
 
 Options/trade-off visual tại [Art decisions](#art-open-decisions); gameplay/runtime/persistence ở semantic owner theo [index](../README.md#open-decision-index). Ma trận thử thuộc [Playtest & Balance](../04-production/playtest-and-balance.md#art-validation).
 
-A01/A02/A14 chi phối pose/modular và công; A03 giữ sáu ô/stat-only, đề xuất bỏ Boots cũ SUPERSEDED; A04/A05/A06 liên quan concept/timing/Cung; A07 Dummy; A08/A15 death/corpse/loot; A09/A10 terrain/route/LoS và Hybrid còn OPEN; A11/A13 online/Character Select; A12 camera; A16 Boss; A17 accounting. CURRENT/DEFERRED do Roadmap sở hữu. Chưa probe không biến đề xuất technique/count thành LOCKED; mốc gameplay hiện hành đọc design owner.
+A01/A02/A14 chi phối pose/modular và công; A03 giữ sáu ô/stat-only; A04/A05/A06 liên quan concept/timing/Cung; A07 Dummy; A08/A15 death/corpse/loot; A09/A10 terrain/route/LoS và Hybrid còn OPEN; A11/A13 online/Character Select; A12 camera; A16 Boss; A17 accounting. CURRENT/DEFERRED do Roadmap sở hữu. Chưa probe không biến đề xuất technique/count thành LOCKED; mốc gameplay hiện hành đọc design owner.
 
 ---
 
@@ -1220,7 +1168,6 @@ Các giả định, phép cộng và giới hạn dưới đây là kịch bản
 
 ### Player: pose reuse matrix và effort — PROPOSAL
 
-Anchor S0 giữ routing tới accounting hiện hành. [Snapshot cũ](../90-archive/art-history.md#legacy-player-body-overlay-accounting) giữ các phép cộng Body/Armor trước correction; không dùng để đặt budget mới.
 
 | Nhóm pose / kiểm | Head Visual Set | Upper Visual Set hoặc Default Upper Set | Lower Visual Set hoặc Default Lower Set | Weapon Visual Set |
 | --- | --- | --- | --- | --- |
@@ -1247,7 +1194,7 @@ Anchor S0 giữ routing tới accounting hiện hành. [Snapshot cũ](../90-arch
 | Normal mobs | 6 rigs/7 identities; initial ~5–8 unique BODY rasters/representative rig là [ART PROBE, không cap](#mob-visual) | Wolf palette identity thứ 7, thêm recolor outcomes chỉ theo manifest thật; Linh reuse normal + overlay. 105/17 recolors là trace cũ, không current budget | Chốt capability OPEN, kê rasters mới/reuse/variants và công setup; anticipation/hit/death/camera QA quyết thêm đúng pose thiếu |
 | Boss | 1 rig /28 core pose, optional+4 roar — PROBE/OPEN | Claw reuse Basic, Dư Ảnh chỉ tên; Cuồng/Slow overlays | Bespoke telegraph/action/readability; không normal-mob cap hoặc cost/frame player |
 | Dummy | 1 prefab visual /6 pose | Một pool dùng Q3/Q6/training, số placement theo validation | Shared HP/life/credit/respawn, không dummy system/DPS Meter |
-| NPC | 7 sprite toàn thân /14 idle; optional+6 →20 hình | Props/source templates chung; 8/16–22 là lịch sử đã bỏ Tạ Minh | Setup menu/khu chức năng/anchors/occlusion; không 7×26 hoặc 7 portraits bắt buộc |
+| NPC | 7 sprite toàn thân /14 idle; optional+6 →20 hình | Props/source templates chung | Setup menu/khu chức năng/anchors/occlusion; không 7×26 hoặc 7 portraits bắt buộc |
 | VFX | **10 family chức năng** bên dưới, không 10 PNG | Profile/weapon/target reuse config | Frame count sau chọn sprite/particle/mask; overdraw/pool/reset/online QA |
 | Terrain | 3 chất liệu, topology 17 +cosmetic4/họ →tối đa 63 hình các mục liên quan | Collider semantics/template chung, mirror/dedup có thể giảm | Room authoring và edge/route QA, không 8 maps×63 |
 | Mini building | Ví dụ gỗ 10 logical modules /8–10 hình các mục liên quan | Cầu/mái/cột lặp; stone có thể dùng terrain | Chưa có layout hoàn tất để chốt stone kit và full-asset dimensions |
@@ -1256,7 +1203,7 @@ Anchor S0 giữ routing tới accounting hiện hành. [Snapshot cũ](../90-arch
 | Animated environment | Thác12 ô; nếu dùng: flow4, ripple 3–4; puddle2 static, leaf 1–2, puff 1, flame 4 | Flame Burn dùng chung khi phù hợp; puff/dust dùng lại | Không cộng flame/texture hai lần vào tổng; cần manifest shared refs |
 | Items/icons | Base 49 physical trước quest collection +Q2:1 đã duyệt→50; thêm candidate6 collection→56, không final catalog/bitmap count | Food status reuse, rarity/+n overlay; không dùng 63 outcomes cũ làm current asset budget; collection icons reuse motif/vải/sigil | Motif mới/clean crop/tier accent phải ghi riêng; không mỗi binding một tranh hoàn toàn mới |
 | Common UI | 21 primitives/chức năng các mục liên quan | Panel/button/slot compose; nhiều states tint/mask/text | Layout/bindings/font/focus/pending/error; screen-specific art chỉ phần thật cần |
-| Map content placement | 8 roots/5 farm maps; số pocket/slot mới OPEN/TUNABLE | 28 pockets/66 slots là LEGACY seed, ID nguồn quest vẫn giữ | Re-author nhánh/nhiều tầng/cụm độc lập, colliders/exit/safe strips/Boss exclusion; reuse art vẫn tốn công editor/QA |
+| Map content placement | 8 roots/5 farm maps; số pocket/slot mới OPEN/TUNABLE | Stable quest/source IDs theo World owner | Re-author nhánh/nhiều tầng/cụm độc lập, colliders/exit/safe strips/Boss exclusion; reuse art vẫn tốn công editor/QA |
 
 Mười VFX family để không giấu scope trong “4 active”: **(1)** sword slash, **(2)** arrow/flight kể cả generic mob config, **(3)** signature line/wave, **(4)** explosion/burst, **(5)** landed impact, **(6)** telegraph cone/ground/landing, **(7)** statuses Burn/Freeze/Slow, **(8)** aura Linh/Cuồng, **(9)** beneficial heal/MP/Food/revive, **(10)** kết quả reward/loot/enhance/death cosmetic. Family là nhóm reuse/QA, không buộc một prefab đa năng. Status family cần ba ngôn ngữ khác nhau, không gọi cùng một tint là đủ cả ba.
 
@@ -1265,7 +1212,6 @@ Frame probe slash4/wave4/burst5/impact 3/Freeze shell 2+thaw 3/flame 4 ở các 
 **Cách ra production cost thực:** đo giờ riêng cho tạo pose template mới, sửa silhouette variant, recolor/cleanup, export/slice, socket/sorting setup, integration, QA và rework. Ước lượng `Σ(số pose mới×giờ/pose mới + số sửa variant×giờ/sửa + công setup/QA)` từ slice đạt chất lượng, không từ credit hoặc phép nhân item count. Ghi cả lần sửa Bow và Death thất bại; không dùng lần recolor nhanh nhất làm tốc độ vẽ toàn bộ Boss. Chưa có asset/slice nên **không có căn cứ chốt tổng giờ**; mốc160–240 h cũ đã bị Technical loại là estimate hiện hành.
 
 Ma trận QA tối thiểu: mỗi Upper Visual Set bind từ Armor với Sword Attack và Bow draw/Skill; mỗi Lower Visual Set bind từ Pants với Idle 3/4 Left/Right, Run/Jump/Fall và player death reuse→hide; cả 7 weapon với Attack, 6 weapon class với Skill, ở hai hướng; một số mix-band mặc chéo và default/unequip. Nếu kiểm toàn bộ: 4 Upper Sets (ba Áo + default)×4 Lower Sets (ba Quần + default)×7 Weapon Sets=112 visual combinations trước hướng/pose, nhưng không vẽ 112 rigs. Kiểm theo part/contact và ca mix-band rủi ro, không giả bỏ integration nhờ reuse.
-
 
 
 <a id="huyền-lộ--phân-tích-art-hình-ảnh-và-production"></a>

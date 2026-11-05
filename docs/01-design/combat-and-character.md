@@ -13,9 +13,7 @@ Chỉ số nhân vật, tiến trình class, skill/passive, input/focus/pending,
 Luật ngoài domain thuộc owner trong [documentation map](../README.md); evidence thuộc [Playtest & Balance](../04-production/playtest-and-balance.md), thứ tự triển khai thuộc [Roadmap](../04-production/roadmap.md).
 
 <a id="character-power"></a>
-<a id="gdd-3"></a>
 
-<a id="2-sức-mạnh-nhân-vật-và-tiến-trình"></a>
 
 ## Sức mạnh nhân vật và tiến trình
 
@@ -64,10 +62,8 @@ Tẩy Mạch Phù mua tại Mộc An theo [giá/stock Items owner](items-and-eco
 ---
 
 <a id="class-combat"></a>
-<a id="gdd-4"></a>
 <a id="combat-status"></a>
 
-<a id="3-phái-kỹ-năng-và-chiến-đấu"></a>
 
 ## Phái, kỹ năng và chiến đấu
 
@@ -173,7 +169,6 @@ Trọng lực và quán tính ngang tiếp tục khi Tân Lữ/S1 ra đòn trên
 Player chỉ có **một ActiveFocus actionable**. Khi focus là Enemy/PvP, CombatFocus cung cấp machinery trên; non-combat selection thay combat selection và hủy pending/buffer/approach, không sửa RunningAction đã accepted. PrimaryAction chỉ dispatch một typed intent theo snapshot; item thất bại không cast fallback cùng press. Universal resolver/item/NPC/modal semantics do [Runtime](../02-technical/gameplay-runtime.md#active-focus) sở hữu; combat owner giữ range, PendingCast và target propagation.
 
 
-
 **Ba hit Cung:** snapshot A/B/C, A/B/A hoặc A/A/A tại start; resolve cả ba cùng clock +0,12 s, giữ power theo index. Invalid target làm mất index đó, không chuyển target/chia power. Mỗi logical hit có Evade/Crit roll, status tối đa một application/unique landed target/cast kể cả proc fail cache. Hàn primary hợp lệ tại resolve tạo tâm nổ ở primary position kể cả primary Evade; invalid primary không nổ; secondary roll riêng, primary không nhận explosion lần hai.
 
 Primary/secondary ordering và eligibility theo contract propagation dưới đây; hình chém không chọn victim.
@@ -184,7 +179,7 @@ Primary/secondary ordering và eligibility theo contract propagation dưới đ�
 
 **LOCKED direction theo chỉ đạo recovery hiện tại:** player chọn primary, Game Server validate và giải quyết kết quả theo clock; skill có thể lan tới secondary gần primary. Secondary sau primary hoặc khác cao độ được xét nếu đáp ứng bounds; không cần nằm dưới nét chém. Không collider vũ khí/VFX, PlatformID hoặc SpawnGroup gate damage. Ba việc tách nhau: **A acquisition** giữ CombatFocus/PendingCast; **B propagation** chọn actual targets bằng policy của skill; **C presentation** vẽ pose/main VFX/impact/status theo kết quả. Target-based không đồng nghĩa chỉ single-target.
 
-Primary phải sống, attackable, đúng ID/life/generation và cùng action MapId ở start. Tại resolve, kiểm lại identity, range từ immutable action origin và eligibility; chuyển động caster không kéo dài range. Auto-face hướng primary tại accepted start là **engineering recommendation BASELINE**, không focus-only auto-face, không xoay action giữa release. Primary front/vertical và occlusion policy chính xác chưa có approval lịch sử riêng: thử profiles dưới; không ép player canh collider của nét chém. Author combat origin và hurtbox center riêng khỏi sprite bounds; originY+0,8 u và passive distances đang dùng giữ nguyên để đối chiếu, không scale range theo Linh/Boss/VFX.
+Primary phải sống, attackable, đúng ID/life/generation và cùng action MapId ở start. Tại resolve, kiểm lại identity, range từ immutable action origin và eligibility; chuyển động caster không kéo dài range. Auto-face hướng primary tại accepted start là **engineering recommendation BASELINE**, không focus-only auto-face, không xoay action giữa release. Primary front/vertical và occlusion policy chính xác còn OPEN: thử profiles dưới; không ép player canh collider của nét chém. Author combat origin và hurtbox center riêng khỏi sprite bounds; originY+0,8 u và passive distances đang dùng giữ nguyên để đối chiếu, không scale range theo Linh/Boss/VFX.
 
 **Kiếm S2/S3 — engineering recommendation BASELINE cho executor:** pin primary identity lúc start; tại HitMoment primary còn eligible thì chụp tập secondary một lần quanh **vị trí primary tại resolve**, loại primary, dùng target IDs/lives duy nhất, sameMap/alive/attackable/bounds/occlusion. Không lọc loại mob, group hoặc tầng. Primary index0; secondary sort theo khoảng cách bình phương tới primary rồi stable instanceId/generation. S3 power giảm theo indices 0..4 trong bảng skill; primary Evade vẫn giữ index0, secondary roll riêng và không dồn power lên index khác. S2 mọi target dùng cùng power. Resolve set trước khi apply damage, không refill cap sau một hit giết target.
 
@@ -250,7 +245,6 @@ Player–Monster không gây sát thương khi chạm hoặc chặn thân; Monst
 ---
 
 
-
 HP ≤ 0: khóa movement, attack, skill, pickup; camera / death anchor tại MapId, không auto-respawn. [Player pop/fall → shadow](../03-art/art-and-visual-production.md#player-shadow-death) chỉ là presentation theo authority, không knockback gameplay; mob death giữ nguyên. Về Vân Khê miễn phí full HP / MP hoặc tiêu phù hồi tại chỗ. Consequence phù / run-back; không EXP debt / mất gear / Vàng. Relog không được hồi sinh miễn phí; checkpoint/recovery thuộc [Online & Persistence](../02-technical/online-and-persistence.md#profile-authority).
 
 Corpse eligibility/loot thuộc [Items & Economy](items-and-economy.md#farm-rewards); khôi phục mất phiên, Food/status/CD và SafeAnchor thuộc [Online & Persistence](../02-technical/online-and-persistence.md#profile-authority). Death không tự hủy focus còn hợp lệ.
@@ -261,10 +255,7 @@ Corpse eligibility/loot thuộc [Items & Economy](items-and-economy.md#farm-rewa
 **Trong trận:** Bắt đầu Active sau khi đếm ngược hoàn tất; đồng hồ **120 s** tính từ đó. Vào Lôi Đài đầy HP/MP; Food đang có hiệu lực **tiếp tục tick và hết hạn bình thường**, không tạm dừng. HP Potion và MP Potion dùng được theo đúng cooldown riêng hiện hành và phải có bình thật trong túi; mỗi người tối đa **3 lần HP + 3 lần MP / MatchId**. Dùng quá quota hoặc không đủ điều kiện bị từ chối **không tiêu item**. Mỗi lần hợp lệ tiêu đúng một bình. **Cấm Hồi Sinh Phù**. `PvPDamageMultiplier = 0,20` BASELINE/TUNABLE áp lên raw trước DEF/Crit/random, không tác động PvE; Bỏng miễn nhiễm, Băng Hàn chỉ Làm Chậm. HP = 0 là PvPDefeated, không phải chết PvE; không mất gear/EXP ngoài tiền cược đã tạm giữ.
 
 <a id="ux-art"></a>
-<a id="gdd-10"></a>
-<a id="gdd-11"></a>
 
-<a id="9-trải-nghiệm-điều-khiển-và-hình-ảnh"></a>
 
 ## Trải nghiệm, điều khiển và hình ảnh
 
@@ -299,19 +290,14 @@ Target HUD tối giản: marker + mini HP trong world; tên/level/current-max HP
 
 Luật progression/input hiện hành đọc [Combat & Character](#focus-input); presentation theo [Art — Master Pose Schema](../03-art/art-and-visual-production.md#master-pose), không đổi gameplay authority. Basic Tân Lữ trước class tránh hard cutoff làm Q5 Lv 5 kẹt. Ba active tích lũy giữ lựa chọn skill/MP/CD riêng, thay vì thêm class Normal miễn MP; một PrimaryAction dispatch theo ActiveFocus; explicit loot selection thay combat selection, không auto steal. Logical ranged result bỏ flight damage/interception; player primary/propagation kiểm eligibility, còn mob melee/Boss telegraph giữ positional dodge. Movement/momentum không bị normal damage interrupt.
 
-| Review decision | Kết luận / trade-off | Gate còn phải đo |
-| --- | --- | --- |
-| D01/D11/D12/D19 | Logical primary/propagation + visual-only projectile; source snapshot/target resolve, dedup hit/status | C0 eligibility/lifecycle/visual timing rồi G-L/G-N; rerun simulation |
-| D02–D05/D09/D22/D28 | AUTO acquire-retain-reacquire/EXPLICIT pinned; search/retention khác execution range; Select chỉ chọn, Execute riêng tạo one-shot pending/latest buffer; minimal target HUD | Context retention, range, pending replace/cancel/modal/spam; release không cancel pending, hold không repeat mọi skill |
-| D06–D08/D10 | Damage feedback không Hurt/hit-stun/knockback; gravity/momentum liên tục; không recovery cancel P0 | Novice/S1 air/control, S2/S3 permissions còn prototype |
-| D13/D16 | Lightweight logical lane/flying bounds, Ong giữ flying/ranged và band reachable | PHY-01, G-N positions/headless; không full Rigidbody/nav graph |
-| D14 | Hybrid count/identity OPEN; 3/1/0 chỉ ví dụ lịch sử, không preferred/final roster; giữ các mob identity/fixedlevel | PROTOTYPE + user content approval; không tiết kiệm pose count trước duyệt |
-| D15/D15R | Legit Cung kite là lợi thế; perch unreachable xử authoring+Return đơn giản, không anti-Bow AI; exact grace/Return/regen/invuln/targetability chưa chốt | Jump ngắn/perch/kite/2 players/reachable retarget; reset không reward/reroll/life mới |
-| D17/D18/D20 | LoS A/B PROTOTYPE; full geometry LoS DROP P0; respawn 25 s/rates giữ TUNABLE; 28/66 là LEGACY seed, mật độ mới re-author chưa totals | Room/playtest/benchmark workload thật; không CPU%/số dòng recipe proof |
-| D21/D23/D24 | Per-profile visuals; Auto/gamepad/hitstop/crit shake/material audio DEFER; Tab theo input đã duyệt; 26 Logical Timeline Samples giữ LOCKED, A01 mapping/A02 technique OPEN | Art imported rig/weapon/readability/hour/% usable; không 33 pose lock |
-| D25–D27/D29/D30 | Giữ tính toàn vẹn backend; tổng hợp findings VS-1 rồi thử trong sandbox riêng; ba ô tích lũy/CD riêng, không fallback class miễn MP | Tổng hợp/thử → nền production → G-L mới → G-N/G-D; luân phiên CD độc lập đổi burst/tài nguyên |
+| Cần xác minh | Gate / evidence |
+| --- | --- |
+| Eligibility/propagation, action/life và status dedup | C0 rồi G-L/G-N; đúng target/profile và visual clock |
+| Focus/pending, buffer/cancel và controls | Usability tốc độ thường, latency và lifecycle; select không cast, hold không repeat |
+| Mob capability/Return/LoS và mật độ | PHY-01 và world authoring; Hybrid/Return policy còn OPEN |
+| Rig, Sword/Bow và online/persistence | Art sample, P12/G-N/G-D; timing/pose/receipt không suy từ hình đẹp hoặc fixture RAM |
 
-**ROLE AUDIT hiện hành:** power/MP, power/CD, occupancy, TTK đơn/cụm và rủi ro Cung AAA/S1 nằm tại [probe 2026-10-06](../04-production/playtest-and-balance.md#current-balance-probe). Bảng input1–3one-press/cadence1,0/1,5/1,7/7 cũ đã SUPERSEDED; không restore class Normal để lấp MP/CD. Independent cooldown và chọn/Execute thủ công giữ quyền luân phiên skill, không cho hold-repeat hoặc auto-combat.
+**Balance:** power/MP, power/CD, occupancy, TTK đơn/cụm và rủi ro rotation Cung theo [protocol](../04-production/playtest-and-balance.md#current-balance-probe). Independent cooldown và chọn/Execute thủ công giữ quyền luân phiên skill; không hold-repeat/auto-combat hoặc class Normal miễn MP.
 
 Performance/capacity chỉ kết luận từ profiling trên build hiện hành; bounds/LoS/air policy chỉ chốt qua probe đúng revision. Không thêm navigation/DropLink/universal ranged fallback/Auto/rich UI/rollback trong correction presentation này.
 

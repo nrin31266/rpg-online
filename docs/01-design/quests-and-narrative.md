@@ -13,10 +13,7 @@ Lore chi tiết, reveal order, bảy NPC, interaction/dialogue, Q1–Q12 và que
 Luật ngoài domain thuộc owner trong [documentation map](../README.md); evidence thuộc [Playtest & Balance](../04-production/playtest-and-balance.md), thứ tự triển khai thuộc [Roadmap](../04-production/roadmap.md).
 
 <a id="quests-story"></a>
-<a id="gdd-2"></a>
-<a id="gdd-6"></a>
 
-<a id="5-cốt-truyện-và-nhiệm-vụ"></a>
 
 ## Cốt truyện và nhiệm vụ
 
@@ -79,7 +76,7 @@ Q1 catch-up Lv 2, Q2 Lv 3, Q3 không EXP (giữ Lv 3), Q4 Nấm/loot catch-up Lv
 
 <a id="quest-collection"></a>
 
-**Collection quest items — USER-APPROVED direction:** Q8 Dấu Trọc Khí, Q10 Vật Chứng và Q11 material mob là item thật: server eligibility → RNG success → entitlement cá nhân → owner-only ground → tự nhặt → Inventory chiếm ô → quest kiểm → consume đúng action. Q11 restored fragments theo staged grant, không mob RNG. Virtual collection counters SUPERSEDED; Kill/Talk/Equip/Use/Enhance/PvP/Boss vẫn là action progress.
+**Collection quest items — USER-APPROVED direction:** Q8 Dấu Trọc Khí, Q10 Vật Chứng và Q11 material mob là item thật: server eligibility → RNG success → entitlement cá nhân → owner-only ground → tự nhặt → Inventory chiếm ô → quest kiểm → consume đúng action. Q11 restored fragments theo staged grant, không mob RNG. Collection possession derive từ bag;  Kill/Talk/Equip/Use/Enhance/PvP/Boss vẫn là action progress.
 
 **Single-axis:** cùng MobIdentity/source trong một stage chỉ một progress axis chính: Kill hoặc Collect RNG. Q8 Collect → Kill Linh và Q12 Kill Guards → Boss là stage khác thật sự. Q4 Kill5 → staged áo/sample #5 là tutorial supply, không generic Collect RNG; giữ đúng hai món tutorial, ngoại lệ của cap quest-RNG một món/death.
 
@@ -112,7 +109,7 @@ Turn-in preflight **net inventory** sau consume required collection + merge rewa
 | AVAILABLE | NPC / quest panel cho nhận, chưa có progress trước khi nhận |
 | OPTIONAL Q9 | Nhãn “Tùy chọn — Tỷ thí”, tách quest được pin; không chặn chính tuyến |
 
-**Bảy NPC hiện hành.** Tạ Minh là LEGACY đã merge/remove khỏi roster player-facing: truyện/Huyền Môn sang Lâm Bá, Tẩy Mạch sang Mộc An, nhập phái/Q6 sang hai mentor. Không tạo NPC thay thế. Học Viện có hai khu mentor và Dummy Yard dễ tìm; không đặt Kiếm như lựa chọn mặc định trước Cung. Exact tọa độ còn OPEN cho blockout. Q1 phải dẫn qua các khu chức năng thật, giữ đường ra/về làng; dialogue/tracker nêu việc → khu vực/đường đi → NPC tiếp theo.
+**Bảy NPC hiện hành.** Lâm Bá giữ truyện/Huyền Môn, Mộc An giữ Tẩy Mạch; Phong Du/Diệp Lam giữ nhập phái và Q6. Học Viện có hai khu mentor và Dummy Yard dễ tìm; không đặt Kiếm như lựa chọn mặc định trước Cung. Exact tọa độ còn OPEN cho blockout. Q1 phải dẫn qua các khu chức năng thật, giữ đường ra/về làng; dialogue/tracker nêu việc → khu vực/đường đi → NPC tiếp theo.
 
 > **Implementation:** [Technical — UI](../02-technical/gameplay-runtime.md#ui-notes)
 
@@ -129,7 +126,7 @@ Q3 chuyển Bách Luyện để vũ khí tutorial không khiến người chơi 
 | --- | --- |
 | Game title | Giữ Huyền Lộ, gợi hành trình và bí ẩn; không thêm thuật ngữ tôn/xianxia để phô trương. |
 | Map display names | Giữ Vân Khê/Đồng Sương/Trúc Ảnh/Bạch Vân/Xích Nham/Huyền Tích, Học Viện/Lôi Đài; phù hợp dân dã→hiểm trở→huyền bí. |
-| NPC | Giữ tên 7 NPC hiện hành (Lâm Bá, Yên Thảo, Bách Luyện, Mộc An, Phong Du, Diệp Lam, Hạo Vũ); Tạ Minh merge/remove là thay ownership, không chỉ display rename. |
+| NPC | Giữ tên 7 NPC hiện hành (Lâm Bá, Yên Thảo, Bách Luyện, Mộc An, Phong Du, Diệp Lam, Hạo Vũ). |
 | Quest titles | Giữ 12 tên trong design owner; thoại theo khu chức năng/người trả mới, Q12 khép Chương III chứ không Game Complete. |
 | Skill / passive / manual | Giữ Phong Trảm/Linh Tiễn/Kiếm Khí/Hàn Tiễn, Kiếm Tâm/Ưng Nhãn/tiến cảnh/chân quyết; không thêm skill rank hay hệ tu luyện mới. |
 | Gear families | Thanh Mộc/Vân Nham/Huyền Ấn giữ đường vật liệu và ba bậc; HP/MP retune không rename ItemId. |
@@ -142,7 +139,7 @@ Bối cảnh Việt Nam huyền sử tiền hiện đại không khóa triều �
 
 ---
 
-Giữ **Q1–Q12**, Q9 tùy chọn; Q3/Q4/Q5/Q12 giữ counts đã duyệt; Q8/Q10 normal quota và Q11 flow cũ đã SUPERSEDED trong lượt này. Không giữ count/source proposals cũ như luật. Q11 reward Rare III/đại chiêu chỉ sau completion, không tính chúng để chứng minh độ khó các bước Q11.
+Giữ **Q1–Q12**, Q9 tùy chọn; Q3/Q4/Q5/Q12 giữ counts đã duyệt; Q8/Q10 dùng collection RNG; Q11 theo restoration direction và các OPEN hiện hành. Q11 reward Rare III/đại chiêu chỉ sau completion, không tính chúng để chứng minh độ khó các bước Q11.
 
 <a id="mob-identity-credit"></a>
 

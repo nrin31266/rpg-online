@@ -1,12 +1,16 @@
 # Huyền Lộ — Documentation Map
 
-Entry point cho **11 canonical docs** (kể cả index), tổ chức theo semantic owner; architecture và runtime dùng chung file với section ownership rõ. Trạng thái triển khai hiện hành xem tại [Roadmap](04-production/roadmap.md). Prototype VS-1 đã được xóa khỏi checkout; [lịch sử và source đã commit](90-archive/production-history.md#prototype-source-retired) vẫn tra được qua Git. Kết quả cũ không tự chứng minh current acceptance.
+Điểm tra cứu tài liệu theo owner. Người mới bắt đầu từ [setup](00-development/setup.md); cách làm task và bàn giao ở [workflow](00-development/workflow.md), công cụ/PixelLab ở [tooling và asset](00-development/tooling-and-assets.md). Trạng thái triển khai hiện hành xem tại [Roadmap](04-production/roadmap.md).
 
 ## Documentation map
 
 ```text
 docs/
 ├── README.md
+├── 00-development/
+│   ├── setup.md
+│   ├── workflow.md
+│   └── tooling-and-assets.md
 ├── 01-design/
 │   ├── game-design.md
 │   ├── combat-and-character.md
@@ -18,17 +22,16 @@ docs/
 │   └── online-and-persistence.md
 ├── 03-art/
 │   └── art-and-visual-production.md
-├── 04-production/
-│   ├── roadmap.md
-│   └── playtest-and-balance.md
-└── 90-archive/
-    ├── design-history.md
-    ├── art-history.md
-    └── production-history.md
+└── 04-production/
+    ├── roadmap.md
+    └── playtest-and-balance.md
 ```
 
 | Document | Document owns |
 | --- | --- |
+| [Setup](00-development/setup.md) | First-clone, prerequisites, Git/LFS và kết nối Codex/Claude/MCP |
+| [Workflow](00-development/workflow.md) | Task, code/art loop, phối hợp, checks và bàn giao |
+| [Tooling & Assets](00-development/tooling-and-assets.md) | Công cụ, PixelLab, preview, source/export và provenance |
 | [Game Design](01-design/game-design.md) | Identity, pillars, loop, scope, mục tiêu trải nghiệm, chương và ý nghĩa completion |
 | [Combat & Character](01-design/combat-and-character.md) | Stats/class/skill/combat focus branch/pending/damage/status và combat modifiers |
 | [World & Content](01-design/world-and-content.md) | Map/gate/topology/terrain, mob/AI gameplay, density/spawn, Linh Biến/Boss |
@@ -40,15 +43,19 @@ docs/
 | [Roadmap](04-production/roadmap.md) | CURRENT/TARGET/DEFERRED, phase/gate, phụ thuộc, lịch quản lý và readiness |
 | [Playtest & Balance](04-production/playtest-and-balance.md) | Evidence/fixtures/probes/KPI, harness requirements và fresh-run protocol |
 
+## Ngôn ngữ
+
+`AGENTS.md`, technical specs và skill inventory dùng tiếng Anh. Design, art và hướng dẫn team dùng tiếng Việt; mỗi tài liệu chỉ có một bản. Giữ nguyên display names, stable IDs và số liệu khi chỉnh ngôn ngữ.
+
 ## Authority
 
 Một current fact có một canonical owner. Design quyết định WHAT; Technical quyết định HOW trong luật design; Art quyết định hình ảnh; Roadmap quyết định WHEN; Playtest ghi evidence. Secondary documents chỉ dẫn nguồn, không tạo balance catalog hoặc authority thứ hai.
 
-LOCKED là quyết định đã duyệt. STRONG DIRECTION là hướng rõ cần kiểm cách làm. BASELINE/TUNABLE là mốc để thử. OPEN là câu hỏi chưa chốt. PROPOSAL chưa phải luật. LEGACY/SUPERSEDED chỉ truy vết lịch sử; không dùng làm implementation requirement. P0/P1/P2 mô tả scope, không tự chứng minh hệ đã được triển khai.
+LOCKED là quyết định đã duyệt. STRONG DIRECTION là hướng rõ cần kiểm cách làm. BASELINE/TUNABLE là mốc để thử. OPEN là câu hỏi chưa chốt. PROPOSAL chưa phải luật. P0/P1/P2 mô tả scope, không tự chứng minh hệ đã được triển khai.
 
 Evidence trái design phải thành finding để owner quyết định, không silently sửa luật. Reference/prototype/external review không tự thành authority.
 
-**Docs checkpoint 2026-10-11:** canonical docs ready for vertical-slice implementation, with explicitly tracked tuning/technical gates. Đây là chốt phase chuẩn hóa tài liệu; content/balance/durability/art production chưa freeze hoặc nghiệm thu. Phân loại backlog và gate tiếp theo thuộc [Roadmap](04-production/roadmap.md#docs-phase-readiness).
+**Readiness:** contracts đủ để bắt đầu vertical slice nhỏ với tuning/technical gates rõ. Content/balance/durability/art production chưa freeze hoặc nghiệm thu. Phân loại backlog và gate tiếp theo thuộc [Roadmap](04-production/roadmap.md#docs-phase-readiness).
 
 ## Reading by role
 
@@ -62,10 +69,10 @@ Evidence trái design phải thành finding để owner quyết định, không 
 
 ## Coding-agent reading protocol
 
-1. Luôn đọc `docs/README.md` trước; đọc [Game Design](01-design/game-design.md) khi cần context gameplay tổng quan.
+1. Theo [AGENTS](../AGENTS.md) để chọn phạm vi đọc; sửa nhỏ chỉ cần file liên quan. Dùng index này cho task nhiều domain hoặc chưa rõ owner; đọc [Game Design](01-design/game-design.md) khi cần tổng quan gameplay.
 2. Đọc canonical DESIGN OWNER của feature; với task implementation, đọc TECHNICAL OWNER tương ứng theo routing bên dưới.
 3. Đọc [Playtest & Balance](04-production/playtest-and-balance.md) khi cần evidence, tuning, acceptance hoặc probe; đọc [Art](03-art/art-and-visual-production.md) khi liên quan asset, presentation, UI visual, animation, socket hoặc terrain visual.
-4. Không dùng `90-archive/` làm requirement hiện hành, trừ khi task explicitly yêu cầu historical context. Không tự promote OPEN/TUNABLE/PROPOSAL thành LOCKED.
+4. Không tự promote OPEN/TUNABLE/PROPOSAL thành LOCKED.
 5. Khi docs có vẻ mâu thuẫn, semantic owner thắng; nếu vẫn chưa rõ, report ambiguity, không invent rule.
 6. Không cần đọc toàn bộ docs cho mọi task; follow routing/owner để giữ context focused.
 
@@ -84,11 +91,11 @@ Evidence trái design phải thành finding để owner quyết định, không 
 | Skill/MP/CD, combat target/range/pending | [Combat](01-design/combat-and-character.md) |
 | Density/Hybrid/Linh/Boss (WHAT) | [World](01-design/world-and-content.md) |
 | Return gameplay policy (WHAT) | [World](01-design/world-and-content.md#melee-crowd) |
-| Return runtime/state machine (HOW) | [Runtime](02-technical/gameplay-runtime.md#mob-capabilities-vùng-hoạt-động-và-crowd) |
+| Return runtime/state machine (HOW) | [Runtime](02-technical/gameplay-runtime.md#mob-capabilities-regions-and-crowd) |
 | Q8 natural hunt/spawn availability (WHAT) | [World](01-design/world-and-content.md#q8-bounded-path) |
 | Q8 quest credit (WHAT) | [Quests](01-design/quests-and-narrative.md#q8-credit-review) |
-| Natural Linh runtime lifecycle (HOW) | [Runtime](02-technical/gameplay-runtime.md#death-loot-spawn-và-action-timeline) |
-| Q8 entitlement/reconnect/durable receipt (HOW) | [Online](02-technical/online-and-persistence.md#lưu-dữ-liệu--spring-boot--postgresql) |
+| Natural Linh runtime lifecycle (HOW) | [Runtime](02-technical/gameplay-runtime.md#death-loot-spawning-and-action-timelines) |
+| Q8 entitlement/reconnect/durable receipt (HOW) | [Online](02-technical/online-and-persistence.md#persistence) |
 | Objectives/NPC/evidence/credit | [Quests](01-design/quests-and-narrative.md) |
 | Food/loot/gear/Gold (WHAT) | [Items](01-design/items-and-economy.md) |
 | Potion gameplay/resource rule (WHAT) | [Items](01-design/items-and-economy.md#consumables-death) |
@@ -98,7 +105,7 @@ Evidence trái design phải thành finding để owner quyết định, không 
 | Unity map authoring / Client–Dedicated source / validation | [Runtime pipeline](02-technical/gameplay-runtime.md#map-authoring-pipeline), [Art Editor workflow](03-art/art-and-visual-production.md#map-editor-workflow), [round-trip probes](04-production/playtest-and-balance.md#map-mob-vfx-validation) |
 | Mob Visual Definition / low-raster art / Asset Roles / Projectile Visual | [Runtime mob binding](02-technical/gameplay-runtime.md#mob-visual-definition), [mob Art](03-art/art-and-visual-production.md#mob-visual), [asset taxonomy](03-art/art-and-visual-production.md#asset-roles), [projectile boundary](02-technical/gameplay-runtime.md#projectile-visual) |
 | Early Kiếm/Cung và production readiness | [Roadmap](04-production/roadmap.md), [protocol](04-production/playtest-and-balance.md#early-two-class-probe) |
-| Old tables/prototype history | [Design history](90-archive/design-history.md), [Art history](90-archive/art-history.md), [Production history](90-archive/production-history.md) |
+
 
 ## Glossary
 
@@ -165,7 +172,3 @@ Index chỉ dẫn nơi quyết định; không giữ options hoặc gameplay val
 | RNG-DURABILITY | OPEN engineering spike | Schema/retention/TTL, pre-handoff crash và staged batch delivery? | [Online](02-technical/online-and-persistence.md#identity-death-receipts) | G-D |
 
 **Đã duyệt 2026-10-11:** [Q2 Vải Bọc Chuôi journey](01-design/quests-and-narrative.md#q2-journey) là canonical content; [Q6 MP Potion onboarding](01-design/quests-and-narrative.md#mp-potion-onboarding) không chặn quest completion/map unlock. Geometry, implementation và runtime acceptance tiếp tục theo gates; hai mục này không còn chờ approval design.
-
-## History
-
-[Combat decision trace](90-archive/design-history.md#combat-decision-trace), [source audit 2026-10-09](90-archive/production-history.md#source-audit-20261009) và [prototype history](90-archive/production-history.md#prototype-runtime-history) chỉ dùng truy vết. CURRENT/gate status xem [Roadmap](04-production/roadmap.md#target-current-deferred); chưa có runtime evidence mới từ lượt docs.

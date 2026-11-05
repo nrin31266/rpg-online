@@ -1,26 +1,22 @@
-# Reference source stays local; evidence notes are reviewable.
+# Reference material stays local; one research summary is shared.
 research/*
 !research/README.md
-!research/notes/
-research/notes/*
-!research/notes/*.md
 
-# Unity generated/cache/output
-/game/Library/
-/game/Temp/
-/game/Obj/
-/game/Logs/
-/game/UserSettings/
-/game/Builds/
-/game/MemoryCaptures/
-/game/.vs/
 *.csproj
 *.sln
 *.slnx
 
-# Production test/capture output
-/game/Validation/
-/game/PrototypeEvidence/
-
 # Original thesis draft remains local; do not ignore all DOCX assets.
 /Chuong_1_Xay_dung_kich_ban_game_Huyen_Lo.docx
+
+# Local setup, secrets and generated output
+/artifacts/
+/.claude/skills
+/.claude/settings.local.json
+/.codex/config.toml
+/.mcp.json
+/.env
+/.env.*
+!.env.example
+__pycache__/
+*.py[cod]

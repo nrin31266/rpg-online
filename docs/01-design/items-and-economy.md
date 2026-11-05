@@ -13,15 +13,13 @@ Catalog, sáu ô đồ, enhancement/transfer, Food/Potion, inventory/shop, share
 Luật ngoài domain thuộc owner trong [documentation map](../README.md); evidence thuộc [Playtest & Balance](../04-production/playtest-and-balance.md), thứ tự triển khai thuộc [Roadmap](../04-production/roadmap.md).
 
 <a id="gear-economy"></a>
-<a id="gdd-7"></a>
 
-<a id="6-trang-bị-đồ-rơi-và-kinh-tế"></a>
 
 ## Trang bị, đồ rơi và kinh tế
 
 ## Danh mục — 18 dòng trang bị thường
 
-Sáu ô × ba bậc tiến trình = **18 family trang bị**. Vũ khí mỗi bậc tách Kiếm/Cung: **21 mẫu thường cụ thể** (15 mẫu không phải vũ khí + 6 vũ khí); phẩm chất/cấp cường hóa thuộc trạng thái instance. **22 ItemDefinition trang bị = 21 mẫu thường + Mộc Kiếm Q3**. Tổng này chưa tính Food/Bình/bí kíp/nguyên liệu/phù. Mộc Kiếm là 1 tutorial exception ngoài 18 families; ATK 10 để giữ Q4 TTK khi basic Tân Lữ là 0,70 s (mô hình 1,00 s cũ là LEGACY), không sell / drop. Weapon class lock giữ, Family I Sword / Bow cần Lv 5 dù non-weapon mặc từ Lv 1.
+Sáu ô × ba bậc tiến trình = **18 family trang bị**. Vũ khí mỗi bậc tách Kiếm/Cung: **21 mẫu thường cụ thể** (15 mẫu không phải vũ khí + 6 vũ khí); phẩm chất/cấp cường hóa thuộc trạng thái instance. **22 ItemDefinition trang bị = 21 mẫu thường + Mộc Kiếm Q3**. Tổng này chưa tính Food/Bình/bí kíp/nguyên liệu/phù. Mộc Kiếm là 1 tutorial exception ngoài 18 families; ATK 10 để giữ Q4 TTK khi basic Tân Lữ là 0,70 s, không sell / drop. Weapon class lock giữ, Family I Sword / Bow cần Lv 5 dù non-weapon mặc từ Lv 1.
 
 **Mốc mặc đồ dễ nhớ:** Band I non-weapon Lv 1, Band I Weapon Lv 5 sau chọn class, **mọi món Band II Lv 11**, **mọi món Band III Lv 17**. Nguồn gear theo mob/content, không suy từ tên map; bảng source bên dưới là authority chung cho loot/potion/material. Shop chỉ Common I/II; III không bán, Q11 Rare weapon đúng class là guaranteed exception. Mộc Kiếm quest-only, ATK 10, không bán/cường hóa/chuyển giao. Off-class weapon bán được, không equip.
 
@@ -125,7 +123,6 @@ Linh Gold guarantee là **reward profile/budget**, không tự minimum1: công t
 
 **Boss unchanged:** counts uniform inclusive, channels independent, gear exclusive. Thỏi thành currency sau pickup+Sell, không auto-credit/shop buy. Không normal level penalty; Q12 turn-in Gold riêng một lần, không pile thêm. Source/band/slot pool giữ bảng bên dưới.
 
-**SUPERSEDED economic reference:** Normal material30%×1/potion4%×1/stone8%×1/gear5.1%; Linh guaranteed material1–2 + stone1 + gear36.5% là model cũ, không active production probabilities. Before/After EV và income risks thuộc [Playtest](../04-production/playtest-and-balance.md#loot-model-transition). Không tự retune shop800/stone, enhance/transfer cost hoặc EXP để bù model mới.
 
 <a id="farm-rewards"></a>
 
@@ -188,9 +185,7 @@ Yên Thảo bán Food/HP/MP Potion; Bách Luyện bán Common I/II, Tinh Thạch
 
 
 <a id="consumables-death"></a>
-<a id="gdd-8"></a>
 
-<a id="7-vật-phẩm-tiêu-hao-và-tử-vong"></a>
 
 ## Vật phẩm tiêu hao và tử vong
 
@@ -233,10 +228,9 @@ Mỗi natural Linh life dùng một death budget theo profile; quest không forc
 
 ## A03 — quyết định liên quan
 
-**A03 Boots** — Giữ stat-only: không cost world; bỏ: phương án lịch sử đã SUPERSEDED, đổi economy/balance; footwear slot có visual thật: thêm layer · Giữ stat-only P0; footwear mỹ thuật theo [Lower Visual Set của Art](../03-art/art-and-visual-production.md#character-visual-binding), không bind theo Boots item · Kiểm đủ sáu ô, icon và evaluator HP/MP; không mở lại phương án bỏ Boots
+**A03 Boots** — Giữ stat-only P0; footwear mỹ thuật thuộc [Lower Visual Set](../03-art/art-and-visual-production.md#character-visual-binding), không bind theo Boots item. Kiểm đủ sáu ô, icon và evaluator HP/MP.
 
-**A03** — GEAR-01 / BAL-01 / LOOT-01 · BASELINE giữ sáu slots/Boots stat-only theo design owner. Đề xuất bỏ Boots là LEGACY/SUPERSEDED bởi yêu cầu giữ sáu ô. Thêm world visual riêng không thuộc P0; giữ stat-only, không mở lại số slot.
-
+**A03** — GEAR-01 / BAL-01 / LOOT-01: sáu slots, Boots stat-only; không thêm world visual riêng P0.
 
 
 Mọi loại Bình Sinh Lực dùng chung **hồi chiêu HP 8 s**; mọi loại Bình Linh Lực dùng chung **hồi chiêu MP 8 s**. Hai nhóm **tách nhau**: dùng HP không khóa MP và ngược lại. Không có hồi chiêu riêng từng bậc bình.

@@ -13,9 +13,7 @@ Map/gate/topology, terrain intent, mob/AI gameplay, density/SpawnGroup, Linh Bi�
 Luật ngoài domain thuộc owner trong [documentation map](../README.md); evidence thuộc [Playtest & Balance](../04-production/playtest-and-balance.md), thứ tự triển khai thuộc [Roadmap](../04-production/roadmap.md).
 
 <a id="world-farm"></a>
-<a id="gdd-5"></a>
 
-<a id="4-thế-giới-và-bãi-farm"></a>
 
 ## Thế giới và bãi farm
 
@@ -58,7 +56,6 @@ Mỗi bản đồ phải sở hữu nhận diện không gian riêng biệt thô
 
 Thế giới gồm **8 logical map roots** (Vân Khê, Học Viện, Lôi Đài và 5 map farm dã ngoại):
 
-<a id="1-làng-vân-khê--hub-bình-yên--điểm-tựa-sơn-cước"></a>
 
 #### Làng Vân Khê — Hub bình yên & Điểm tựa sơn cước
 - **Vai trò:** Khu vực an toàn tuyệt đối, không có quái vật. Nơi tập trung toàn bộ dịch vụ cốt lõi, tiếp nhận nhiệm vụ và là điểm trở về sau các chuyến thám hiểm.
@@ -70,22 +67,19 @@ Thế giới gồm **8 logical map roots** (Vân Khê, Học Viện, Lôi Đài 
   + *Các lối thông map:* Nhánh Tây nối sang Học Viện (`EdgeExit`); Nhánh Đông nối sang Đồng Sương (`EdgeExit`); Nhánh Nam dẫn xuống Lôi Đài của Hạo Vũ (`SpecialGate`).
 - **Triết lý Onboarding Q1:** Người chơi không đứng một chỗ bấm hội thoại menu mà phải thực sự di chuyển bộ qua từng khu vực chức năng, nhận diện vị trí các NPC để hình thành bản đồ nhận thức không gian (mental map) vững chắc.
 
-<a id="2-học-viện--huấn-luyện-nhập-môn--điện-nhập-phái"></a>
 
 #### Học Viện — Huấn luyện nhập môn & Điện Nhập Phái
 - **Vai trò:** Khu vực bán an toàn dành riêng cho tập luyện kỹ năng cơ bản, thử nghiệm di chuyển và nghi thức chọn phái (Q2, Q3, Q6).
 - **Phân khu 3 khu vực cốt lõi:**
-  + *Tuyến Q2 (`HV_ObstacleCourse`):* checklist bắt buộc Jump→Drop cũ SUPERSEDED. Giữ stable `HV_Entrance`, `HV_JumpLedge`, `HV_DropLanding`; [Quest owner](quests-and-narrative.md#q2-journey) đã duyệt lấy Vải Bọc Chuôi tại `HV_Q2_SupplyRack`, tự nhặt rồi trả Lâm Bá. Route dùng bậc solid và [Stage-1/optional Stage-2 jump](combat-and-character.md#movement-direction), return rõ; one-way kết cấu là optional route, không bắt Q2 DropThrough. Exact coordinates/traversal count còn geometry PROBE; content approval không thay blockout/camera/pickup acceptance.
+  + *Tuyến Q2 (`HV_ObstacleCourse`):* Giữ stable `HV_Entrance`, `HV_JumpLedge`, `HV_DropLanding`; [Quest owner](quests-and-narrative.md#q2-journey) đã duyệt lấy Vải Bọc Chuôi tại `HV_Q2_SupplyRack`, tự nhặt rồi trả Lâm Bá. Route dùng bậc solid và [Stage-1/optional Stage-2 jump](combat-and-character.md#movement-direction), return rõ; one-way kết cấu là optional route, không bắt Q2 DropThrough. Exact coordinates/traversal count còn geometry PROBE; content approval không thay blockout/camera/pickup acceptance.
   + *Sân tập Bù Nhìn (`HV_DummyYard`):* Bãi đất bằng phẳng bố trí các cọc Bù Nhìn rơm độc lập theo [Q3 owner](quests-and-narrative.md#quests-story). **Năm placements đã duyệt: 3 sân chính + 2 khu phụ/ven tuyến đi**, cùng một Bù Nhìn/pool/lifecycle. Số placements giảm contention, không bảo đảm mọi N người có credit; không bắt Q3 chờ hồi sinh hoặc hạ bốn slot khác nhau.
   + *Khu vực Nhập Phái (`HV_ClassHall` / Điện Nhập Phái):* Khu vực riêng biệt cho hai phái với functional zoning rõ ràng; vị trí tả/hữu/Tây là đề xuất blockout tham khảo (tọa độ chính xác OPEN). Mentor Phong Du (Kiếm) và Mentor Diệp Lam (Cung) được bố trí bình đẳng, dễ thấy như nhau, khẳng định không đặt Kiếm Sĩ làm lựa chọn mặc định trước Cung Thủ.
 
-<a id="3-lôi-đài--đấu-trường-1v1-pvp"></a>
 
 #### Lôi Đài — Đấu trường 1v1 PvP
 - **Vai trò:** Không gian thi đấu đối kháng trực tiếp giữa hai người chơi theo giao kèo cược (Q9 và hệ thống PvP tự do).
 - **Thiết kế không gian:** Sàn đấu đá tảng nguyên khối hoàn toàn phẳng, sạch chướng ngại vật, không có bậc địa hình nhấp nhô hay sàn one-way để đảm bảo tính công bằng. Bao quanh là rào/tường kín; tuyệt đối không dựng khán đài hay công trình phức tạp. Chi tiết trang trí (rào, cờ, background) do [Art](../03-art/art-and-visual-production.md) quyết định.
 
-<a id="4-đồng-sương-lv-15--đồi-nương-bậc-thấp--bờ-suối-sương-mai"></a>
 
 #### Đồng Sương (Lv 1–5) — Đồi nương bậc thấp & Bờ suối sương mai
 - **Ý đồ không gian & Topology:** Môi trường mở, chuỗi bậc thấp tạo cảm giác địa hình thoải khi nhìn tổng thể, thoáng đãng với đồi cỏ và nương rẫy ven suối cạn. Giúp người chơi làm quen với nhịp độ chiến đấu, di chuyển vượt bậc nhỏ và gom nhặt chiến lợi phẩm.
@@ -94,7 +88,6 @@ Thế giới gồm **8 logical map roots** (Vân Khê, Học Viện, Lôi Đài 
   + *Tuyến đồi giữa và trên (Middle/Upper Terrace):* Các thềm đồi cỏ bậc solid vững chãi, liên kết nhau bằng các bước nhảy ngắn (cao độ 1–1,5 u), nơi bầy Sói Sương Lv 4 nhanh nhẹn tuần tra (cụm `DS3–DS6` cho Q5, cùng `DS9`, `DS10` mở rộng).
 - **Ranh giới an toàn & Lối thoát:** Dải vào an toàn 6–8 u tại cửa ngõ phía Tây giáp Vân Khê; lối thoát sang Trúc Ảnh (`EdgeExit`) nằm ở thềm đồi phía Đông.
 
-<a id="5-trúc-ảnh-lv-510--rừng-trúc-u-tịch--cầu-gỗ-đa-tầng"></a>
 
 #### Trúc Ảnh (Lv 5–10) — Rừng trúc u tịch & Cầu gỗ đa tầng
 - **Ý đồ không gian & Topology:** Chênh lệch cao độ bắt đầu rõ rệt với rừng trúc dày đặc, vách đá phủ rêu và hệ thống cầu giàn ván bắc qua đèo. Đây là nơi kiểm tra khả năng phối hợp kỹ năng mới nhận sau khi nhập phái (Lv 5+).
@@ -104,7 +97,6 @@ Thế giới gồm **8 logical map roots** (Vân Khê, Học Viện, Lôi Đài 
   + *Tuyến ven suối trũng (Lower Stream Trail):* Ranh giới phía Tây còn sót lại các cụm Sói Sương Lv 4 (`TA1–TA3`).
 - **Vòng lặp cơ động:** Người chơi có thể đứng trên cầu gỗ bấm `↓` để nhảy xuyên sàn rơi xuống bãi trúc dưới chân, hoặc đi vòng qua bậc đá trực giao phía sau để leo ngược lên cầu, tạo nhịp cơ động tự nhiên khi thả diều quái.
 
-<a id="6-bạch-vân-lv-813--vách-đá-thác-nước--đèo-mây-nhiều-bậc-cao-độ"></a>
 
 #### Bạch Vân (Lv 8–13) — Vách đá thác nước & Đèo mây nhiều bậc cao độ
 - **Ý đồ không gian & Topology:** Bản đồ thẳng đứng và hiểm trở nhất; bố cục blockout tham khảo dùng khoảng **3 tầng thềm đá vững chắc (terrace solid, TUNABLE, không khóa số tầng)** ôm quanh ngọn thác nước đổ xuống vực.
@@ -114,7 +106,6 @@ Thế giới gồm **8 logical map roots** (Vân Khê, Học Viện, Lôi Đài 
   + *Mỏm đá cụt nhìn ra vực (Dead-end Overlook):* Điểm ngắm cảnh mây mù và bãi farm phụ với góc nhìn bao quát toàn bộ thác nước.
 - **Tương tác chiến đấu:** Cung thủ tận dụng tầm bắn xa 6,5 u đứng từ thềm trên tỉa xuống các toán đạo tặc bên dưới; Kiếm Sĩ tận dụng góc hang hẹp của hốc đá để gom cụm 3 quái tung Phong Trảm tiến cảnh diện rộng.
 
-<a id="7-xích-nham-lv-1217--hẻm-đá-phân-nhánh--mạch-ngầm-phong-ấn"></a>
 
 #### Xích Nham (Lv 12–17) — Hẻm đá phân nhánh & Mạch ngầm phong ấn
 - **Ý đồ không gian & Topology:** Bản đồ có diện tích rộng, đặc trưng bởi hệ thống khe nứt địa chất và các thềm đá bậc cao độ; bố cục blockout tham khảo dùng khoảng **2 nhánh lớn hội tụ (Two Branches Merge, TUNABLE, không khóa tổng nhánh)**. Chi tiết chất liệu đá, ánh sáng sa thạch do [Art](../03-art/art-and-visual-production.md) sở hữu.
@@ -123,7 +114,6 @@ Thế giới gồm **8 logical map roots** (Vân Khê, Học Viện, Lôi Đài 
   + *Nhánh khe nứt khoáng mạch ngầm (Deep Rift Branch):* Tuyến đường ăn sâu vào lòng núi, nơi bố trí **3 trụ phong ấn cổ xưa** (`XN4_SealA`, `XN5_SealB`, `XN6_SealC`) do Xích Thạch Linh Lv 16 canh gác (cụm `XN4–XN6` farm material Q11, cùng `XN8`, `XN9`; trụ cũ giữ scenery, không mapping ba placements mới).
 - **Điểm kết nối tối thượng:** Cuối nhánh sâu là đại môn Huyền Môn (`XN_HuyenMon_Outer`) tựa vào vách núi — một `SpecialGate` phong tỏa lối vào cấm địa, restoration đọc ba flags placement đã commit theo [Q11 owner](quests-and-narrative.md#q11-restoration); access Q11 Completed giữ. Exact completion endpoint và gate interaction OPEN; không kiểm possession mảnh đã consume hoặc tự mở từ kill count/trade material.
 
-<a id="8-huyền-tích-lv-1720--phế-tích-cấm-địa--world-boss-huyền-nham-cự-thú"></a>
 
 #### Huyền Tích (Lv 17–20) — Phế tích cấm địa & World Boss Huyền Nham Cự Thú
 - **Ý đồ không gian & Topology:** Phế tích đá cổ đại khép kín với các bậc thang lớn và cấu trúc phòng sảnh phân cấp. Chi tiết mỹ thuật (rêu phong, hoa văn ấn mờ, ánh sáng tím) do [Art](../03-art/art-and-visual-production.md) sở hữu; design owner định nghĩa functional topology, encounter zones và ranh giới Boss.
@@ -229,7 +219,7 @@ Bị đánh ngoài passive aggro vẫn tạo threat/wake; báo động chỉ cù
 
 Exact grace, tốc Return, regen/invulnerability/targetability còn OPEN/TUNABLE; không miễn damage tức thì chỉ vì player nhảy. Focus có thể giữ Returning target để quan sát. Return/reset không loot, reroll hay tạo life mới; clear ledger/status theo policy encounter hiện hành, chưa khóa cách hồi HP theo thời gian.
 
-**Nước nông:** lòng nước nông có đáy đất thật, người chơi vẫn đi được và giảm nhẹ tốc chạy khi chân chạm nước. Qua cầu hoặc ở trên không không nhận giảm tốc nước. Nước rộng có cầu và đường đi hợp lệ; không thêm swimming, drowning hoặc fluid physics P0. Hình nước/thác không tự quyết collision hay sát thương. Hệ số/depth cần playtest trước production; thông số bản mẫu thuộc [Roadmap](../90-archive/production-history.md#prototype-visual-review).
+**Nước nông:** lòng nước nông có đáy đất thật, người chơi vẫn đi được và giảm nhẹ tốc chạy khi chân chạm nước. Qua cầu hoặc ở trên không không nhận giảm tốc nước. Nước rộng có cầu và đường đi hợp lệ; không thêm swimming, drowning hoặc fluid physics P0. Hình nước/thác không tự quyết collision hay sát thương. Hệ số/depth cần playtest trước production.
 
 
 Farm bãi gần cấp trong khoảng thưởng các mục liên quan; quái cao cấp hơn vẫn có thưởng nếu trong khoảng, nhưng không bảo đảm an toàn. Identity/cấp quái quyết định bậc đồ rơi; map quyết định nguyên liệu và sắc thái. **[Farm Matrix Lv 1–20](../04-production/playtest-and-balance.md#farm-progression)** giữ derived HP / EXP / Gold, không copy stats table vào design owner. Measure solo / 2 / 3 / 4 players, wait / crowd / CPU / network và run-back trước capacity claim; low-level pockets ít slot có thể cần rotate, không thêm Party / Channel.
@@ -377,7 +367,6 @@ Học Viện an toàn với player: Bù Nhìn không attack/reward, không tạo
 Candidate farm inventory cho các routes đủ làm probe: Đồng6 Nấm/12 Sói; Trúc8 Sói Trúc và6 Sói Sương; Bạch14 Đoạt Mạch; Xích9 Đoạt Mạch/16 Thạch; Huyền4 Thạch/16 Guards. Đây là phép cộng candidate rows, không population đã chạy. Counts quest theo owner; requiredCount có thể vượt một pocket hoặc một lần clear và hoàn qua revisit/respawn/bãi khác. Không tăng slots/HP/drop tự động để vừa bảng counts. Waypoints kể chuyện dẫn tới seals/Boss nhưng tracker không nói “chỉ kills tại bãi này”.
 
 **Q8 availability vs eligibility:** natural population và per-character credit tách nhau; đúng identity+variant ở mọi bãi hợp lệ tính theo active stage. Xem [hunt review](quests-and-narrative.md#q8-credit-review); không force economic budget hoặc guaranteed encounter path.
-
 
 
 XN4/XN5/XN6 slot counts là candidate density hiện có, không Q11 quota hoặc nơi cấp ba restored fragments. Ba restoration targets trên nhiều map còn OPEN và phải accessible trước Huyền Tích unlock; không lấy trụ scenery cũ làm graph mới mặc định.

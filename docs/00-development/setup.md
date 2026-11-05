@@ -1,0 +1,81 @@
+# Setup dự án
+
+Tài liệu này sở hữu first-clone, phần mềm nền và kết nối công cụ. [Workflow](workflow.md) sở hữu cách giao việc/kiểm chứng; [tooling và asset](tooling-and-assets.md) sở hữu lựa chọn công cụ và PixelLab.
+
+## Phần mềm cần có
+
+| Phần mềm | Dùng cho | Cài đặt |
+| --- | --- | --- |
+| Git + Git LFS 3.x | Source và art/audio nhị phân | [Git](https://git-scm.com/downloads), [Git LFS](https://git-lfs.com/); Linux có thể dùng package manager |
+| Python 3.10+ | Setup, docs và tooling checks; không có pip dependencies | [Python](https://www.python.org/downloads/); Windows bật Python trong PATH |
+| Unity Hub + Editor 6000.5.9f1 | Client và Dedicated trong cùng project | [Unity archive](https://unity.com/releases/editor/archive); mở bằng version trong `ProjectVersion.txt` |
+| Editor C# | Sửa script | Dùng IDE đang có; VS Code + C# hoặc Rider/Visual Studio theo quyền sử dụng của thành viên |
+
+Art dùng Aseprite/Krita hoặc Pixelorama theo [bảng công cụ](tooling-and-assets.md#bo-cong-cu). Coding agent và PixelLab không bắt buộc để clone, đọc docs hoặc chạy kiểm tra repo. Chưa cần Java/PostgreSQL/Docker để kiểm nền Unity; phiên bản backend sẽ được pin khi có source backend.
+
+Trong Unity Hub chỉ cài module theo build target thực làm. Linux Standalone và Dedicated Server cần tại gate mạng; Windows build do máy/CI có module phù hợp tạo. Không cài Android/WebGL hoặc toolchain ngoài target này chỉ vì template có sẵn.
+
+## Clone và khởi tạo
+
+```sh
+git clone git@github.com:nrin31266/rpg-online.git
+cd rpg-online
+git lfs pull
+python tools/setup_dev.py
+python tools/setup_dev.py --check
+```
+
+Dùng HTTPS clone nếu chưa cấu hình SSH. Linux có thể gọi `python3`; Windows có thể dùng `py -3`.
+Bootstrap chỉ cấu hình Git **local repo** và nối Claude skills, không tự cài phần mềm hệ thống hoặc tải SDK.
+Chạy lại an toàn; gặp cấu hình/đường dẫn đã tồn tại khác thì báo lỗi, không ghi đè.
+
+`--check` chỉ đọc: kiểm Git/LFS/Python, hooks, Claude link, skills và Unity Editor đúng vị trí dự kiến. Nếu Editor ở nơi khác, truyền `--unity-editor /duong/dan/Unity` (Windows: `Unity.exe`) hoặc đặt `UNITY_EDITOR_PATH`. Việc tìm thấy executable không chứng minh import/build thành công.
+
+Mở Unity Hub → Add project from disk → chọn `apps/client-unity`. Đợi restore packages/import, đọc Console. Mở `Assets/Scenes/SampleScene.unity`: đây là scene template, chưa có player/combat production. Kiểm **Asset Serialization = Force Text**, **Version Control = Visible Meta Files**; settings đã được commit.
+
+## Git LFS và làm việc trên hai hệ điều hành
+
+`.gitattributes` đưa artwork/media nhị phân vào LFS; scene, prefab, C#, `.asset` và `.meta` vẫn là text trong Git. LFS filters được bootstrap cài cục bộ, pre-push upload LFS object trước Git refs; pre-commit vẫn kiểm staged files/size.
+
+```sh
+git lfs ls-files
+git lfs status
+git status --short
+```
+
+Nếu thấy nội dung PNG/audio chỉ là pointer hoặc báo missing LFS object, chạy `git lfs pull`; không import pointer như ảnh. Không chạy `git lfs migrate`, rewrite history hoặc đổi global Git config trong setup. Remote LFS có hạn mức riêng của host; người quản lý repo theo dõi khi bắt đầu đưa asset lớn lên.
+
+Build/log/capture và bản local recovery ở `artifacts/` hoặc thư mục output được ignore. Chỉ đưa evidence nhỏ đã chọn vào docs. Không add `Library`, `Temp`, `UserSettings`, research binaries, token hoặc file cấu hình máy cá nhân.
+
+## Codex và Claude Code
+
+Codex đọc `AGENTS.md` và repo skills trong `.agents/skills`. Claude đọc `CLAUDE.md` import cùng AGENTS; bootstrap tạo `.claude/skills` tới cùng inventory. Linux dùng symlink tương đối; Windows dùng junction cục bộ nên không cần Git checkout symlink hoặc bật Developer Mode. Liên kết tạo ra được ignore.
+
+Sau setup, mở phiên mới và kiểm instructions/skill list. Codex/Claude phải nhìn thấy cùng bảy game skills trong [inventory](../../.agents/skills/UPSTREAM.md). Newly installed skills có thể xuất hiện từ lượt tiếp theo; nếu client chưa nhận thì mở lại phiên. Globals là tùy chọn cá nhân, không phải prerequisite của team.
+
+Nguồn discovery: [Codex AGENTS](https://learn.chatgpt.com/docs/agent-configuration/agents-md), [Codex skills](https://learn.chatgpt.com/docs/build-skills), [Claude memory](https://code.claude.com/docs/en/memory), [Claude skills](https://code.claude.com/docs/en/skills).
+
+## Unity CLI và MCP
+
+Làm tay trong Editor là đường hỗ trợ đầy đủ. Automation dùng Unity CLI đang tương thích hoặc MCP for Unity **v10.0.0** đã pin trong manifest; không tự nâng CLI/Unity/package theo ví dụ của một skill.
+
+1. Mở đúng project, đợi compile xong; trong Unity mở **Window → MCP for Unity** và khởi động server HTTP local theo [hướng dẫn vendor](https://github.com/CoplayDev/unity-mcp/tree/v10.0.0).
+2. Endpoint ví dụ là `http://127.0.0.1:8080/mcp`; đối chiếu URL thực trong cửa sổ plugin.
+3. Copy [Codex config mẫu](../../.codex/config.toml.example) thành `.codex/config.toml`, hoặc [Claude MCP mẫu](../../.mcp.json.example) thành `.mcp.json`; chỉ bật server cần dùng. Các file thật được ignore.
+4. Mở lại client/trust project khi client yêu cầu. Inspect project identity/editor state và Console trước khi ghi scene/asset. Không suy kết nối thành công chỉ vì config có tên server.
+
+Chưa có tool/CLI kết nối thì thao tác Editor thủ công và ghi giới hạn của check. Không commit đường dẫn Editor, API key hoặc endpoint của máy khác.
+
+<a id="pixellab-web-aseprite-va-mcpapi"></a>
+
+## PixelLab web, Aseprite và MCP/API
+
+Team chuẩn bị cả hai đường từ đầu. Web/Aseprite phục vụ artist xem/sửa; MCP/API phục vụ task generation có giới hạn. Cùng xuất vào pipeline đã chốt, không tạo catalog độc lập theo công cụ.
+
+- Web: đăng nhập tài khoản được team chỉ định; xác minh gói/quyền dùng/credits trước task đầu.
+- Aseprite: cần bản đầy đủ **1.3.7+**; tải extension từ account PixelLab, vào **Edit → Preferences → Extensions → Add Extension**, restart và cấp quyền cần thiết. Không lấy extension/token của một người để commit cho cả team. [Hướng dẫn chính thức](https://www.pixellab.ai/docs/installation).
+- MCP/API: lấy token trong account; đặt `PIXELLAB_API_KEY` trong môi trường local bằng secret manager hoặc nhập không echo. Không dán giá trị thật vào câu lệnh được lưu/history, ảnh chụp hoặc task.
+- Codex template dùng `bearer_token_env_var`; Claude template dùng `${PIXELLAB_API_KEY}` trong HTTP header. Nếu dùng desktop app, environment phải có trong process khởi động app; mở terminal khác sau đó không tự cập nhật môi trường của app.
+- Kết nối endpoint chính thức `https://api.pixellab.ai/mcp`; kiểm server/tool discovery bằng thao tác đọc trước. Đọc [MCP schemas hiện hành](https://api.pixellab.ai/mcp/docs) trước generation. Không bật tất cả tool khi chỉ cần inspect.
+
+Config mẫu không chứa token và không tự gọi API. Mua gói, đăng nhập, trần chi tiêu và generation thực cần account/quyền sẵn có; setup không thực hiện thanh toán. Quy trình mua/thử mẫu và các giới hạn ở [PixelLab](tooling-and-assets.md#pixellab).

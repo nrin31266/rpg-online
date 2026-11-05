@@ -14,7 +14,6 @@ Luật ngoài domain thuộc owner trong [documentation map](../README.md); evid
 
 <a id="target-current-deferred"></a>
 
-<a id="1-target-current-và-deferred"></a>
 
 ## TARGET, CURRENT và DEFERRED
 
@@ -22,15 +21,14 @@ Luật ngoài domain thuộc owner trong [documentation map](../README.md); evid
 
 World và các danh sách nhận thưởng, nhặt đồ, threat phải an toàn với N người; hai client là mức kiểm tối thiểu, không phải trần người chơi hoặc tuyên bố capacity.
 
-**CURRENT** là đồng bộ tài liệu sau khi thu bài học từ VS-1. Prototype cũ đã được xóa khỏi checkout; [trace và source đã commit](../90-archive/production-history.md#prototype-source-retired) chỉ dùng để tra lịch sử. Đường triển khai tiếp theo là **thu bài học bản mẫu → đồng bộ docs → probe cảm giác điều khiển/UI/art/rig → review production base → dựng local production slice → Dedicated với ít nhất hai client sớm → mở rộng production**. Local-first giúp kiểm luật và tương tác sớm; TARGET vẫn là game online. CURRENT biểu thị việc đang ưu tiên, không tự có nghĩa đã code hoặc đã pass.
+**CURRENT:** nền làm việc team tại Unity project `apps/client-unity`; gameplay production và backend chưa triển khai. [Setup](../00-development/setup.md) và [workflow](../00-development/workflow.md) phục vụ bắt tay vào task. Bước tiếp theo: **xác minh mẫu art/controls và G-B → local production slice → Dedicated với ít nhất hai client sớm → mở rộng production**. Local-first phục vụ kiểm luật và tương tác; TARGET là game online.
 
-Bản mẫu cũ đã có các lượt test và video theo revision riêng. Trạng thái G-L PARTIAL trong hồ sơ cũ không chứng minh G-L production theo thiết kế mới. Chưa có bằng chứng runtime mới cho controls, cadence, mật độ, địa hình hay NPC/quest đã sửa.
 
 **DEFERRED** là hạng mục vẫn thuộc TARGET nhưng chưa nằm trên đường phụ thuộc đầu tiên. Cung là P0. Giữ toàn bộ skill, projectile, gear, pose/VFX và các phép kiểm Kiếm/Cung. Slice sớm triển khai Kiếm trước; Cung vẫn được giới thiệu trong Q6 và có thể ghi “Chưa mở trong bản thử nghiệm” khi chưa playable. Nhãn giới hạn này không dùng trong sản phẩm cuối.
 
 <a id="docs-phase-readiness"></a>
 
-### Chốt phase docs — 2026-10-11
+### Readiness và các gate còn mở
 
 **Canonical docs ready for vertical-slice implementation, with explicitly tracked tuning/technical gates.** Core architecture/system contracts đủ làm đầu vào triển khai các slices; Q2 content và Q6 non-blocking MP onboarding đã duyệt, SafeAnchor đồng bộ Online owner. Chốt phase chuẩn hóa docs không phải mọi design LOCKED hoặc G-B/G-L/G-N/G-D đã pass. Readiness là quyết định bắt đầu implementation theo gate, không bằng chứng runtime.
 
@@ -47,7 +45,7 @@ Các OPEN khác tiếp tục tại [Open Decision Index](../README.md#open-decis
 | Nhóm | Trạng thái hiện hành | Điều kiện quay lại / mở rộng |
 | --- | --- | --- |
 | Tân Lữ → Kiếm, movement, chọn skill và PrimaryAction (combat branch) | CURRENT docs và kế hoạch probe; chưa triển khai revision mới | Review production base, rồi kiểm G-L theo controls mới ở tốc độ thường |
-| Vân Khê, Học Viện, Đồng Sương; NPC/Nấm/Sói/Dummy/UI | CURRENT phạm vi blockout và local slice; layout VS-1 cũ chỉ là reference lịch sử trong Git | Kiểm tuyến Q1–Q6, năm Dummy3+2/bốn Q3 kills, địa hình mới, mật độ và khu chức năng NPC |
+| Vân Khê, Học Viện, Đồng Sương; NPC/Nấm/Sói/Dummy/UI | CURRENT phạm vi blockout và local slice; layout production chưa author | Kiểm tuyến Q1–Q6, năm Dummy3+2/bốn Q3 kills, địa hình mới, mật độ và khu chức năng NPC |
 | Kiếm Lv 10/13/17, Q7–Q12 và các map sau Đồng Sương | DEFERRED khỏi slice đầu, vẫn P0 | G-N và G-D; fixture hẹp chỉ kiểm kỹ thuật, không thay hành trình thật |
 | Cung playable, skill/gear/projectile/pose/balance | DEFERRED IMPLEMENTATION, vẫn P0 | Minimal Cung và so Kiếm/Cung ở Pha R; production Cung sau G-N, trước nhân toàn bộ family; giải OPEN liên quan |
 | Dedicated với ≥2 client | Gate sớm sau G-B và G-L revision mới; chưa bắt đầu | G-N trước mở production content/art rộng, trên production base |
@@ -57,21 +55,20 @@ Các OPEN khác tiếp tục tại [Open Decision Index](../README.md#open-decis
 | PvP/Q9/escrow/settlement | DEFERRED khỏi slice đầu, vẫn P0 | G-D trước G-P; Q9 optional không cho phép bỏ hệ PvP |
 | Buff mới, shield/groggy, QoL/P1/P2 | Đề xuất chưa duyệt | Tra [Game Design — đề xuất P1](../01-design/game-design.md#research-ideas); phím R trong proposal controls hiện dành cho Food, không suy ra Buff R đã duyệt |
 
-<a id="vs-1"></a>
+<a id="local-slice"></a>
 
-<a id="2-lát-cắt-local-đầu-tiên-và-reference-vs-1"></a>
 
-## Lát cắt local đầu tiên và lịch sử VS-1
+## Lát cắt local đầu tiên
 
 **BASELINE phạm vi G-L:** Q1–Q6, Tân Lữ → Kiếm, ba map **Vân Khê / Học Viện / Đồng Sương**. Hướng triển khai vẫn Kiếm trước → local trước → gate mạng sớm. Trúc Ảnh mở trong quest state sau Q6 nhưng nằm ngoài build slice đầu; MapExit phải báo giới hạn bản thử. G-L không thêm Q7/enhance để thay mục tiêu đang kiểm. Phạm vi có thể được review sau blockout nếu bằng chứng cho thấy cần đổi; khi đó cập nhật mục này, G-L và kế hoạch kiểm liên quan.
 
 **Phạm vi slice không phải phạm vi định nghĩa quest.** Production phải có đầy đủ 12 `QuestDefinition` cho Q1–Q12, điều kiện, bước hành động, thưởng, NPC nhận/trả và mở khóa theo [Quests & Narrative](../01-design/quests-and-narrative.md#quests-story). G-B review cách biểu diễn cả tuyến; G-L chỉ chạy đoạn Q1–Q6. Những quest sau phải nằm trong tuyến production thật ở G-C/G-T, không được thay bằng vài con số tracker hoặc preset debug.
 
-VS-1 đã được xóa khỏi checkout; luật/layout/input cũ chỉ còn là reference lịch sử trong Git, không phải production architecture hay art acceptance. Không mang nguyên các bờ dốc, đất one-way hoặc phím alias cũ vào slice revision mới. Probe art/rig mới dùng một sandbox standalone disposable theo [Art](../03-art/art-and-visual-production.md#first-art-probe). Sandbox art chỉ kiểm hình ảnh/pipeline, không thay production base hoặc route G-L.
+Mẫu art/rig theo [Art](../03-art/art-and-visual-production.md#first-art-probe) và [pipeline](../00-development/tooling-and-assets.md#duong-di-asset). Preview/import kiểm hình ảnh/pipeline; G-L kiểm hành trình trên production base.
 
 G-L chạy onboarding Tân Lữ → Kiếm theo [canonical quest route](../01-design/quests-and-narrative.md#quests-story). Minimal Cung probe Pha R dùng fixture riêng, không thay fresh-run Kiếm hoặc full-route Cung ở G-C/G-T.
 
-Q6 discovery nói chuyện cả Phong Du và Diệp Lam trong cả slice Kiếm và route Cung; mentor đã chọn giữ admission/turn-in, mentor kia vẫn có contextual Talk. Không khôi phục Tạ Minh làm bước trung gian.
+Q6 discovery nói chuyện cả Phong Du và Diệp Lam trong cả slice Kiếm và route Cung; mentor đã chọn giữ admission/turn-in, mentor kia vẫn có contextual Talk.
 
 G-L acceptance chi tiết dùng [gate protocol](playtest-and-balance.md#technical-gates) và [QA cases](playtest-and-balance.md#qa); [Runtime discipline](../02-technical/gameplay-runtime.md#architecture-discipline) giữ implementation boundaries, không bảng requirement thứ hai tại Roadmap.
 
@@ -81,7 +78,6 @@ Dummy placements/HP/timer theo quest owner; G-L kiểm route và contention, kh�
 
 <a id="phase-gates"></a>
 
-<a id="3-các-phase-và-gate-mở-rộng"></a>
 
 ## Các phase và gate mở rộng
 
@@ -89,7 +85,7 @@ Gate chỉ pass khi có bằng chứng đúng revision. [Playtest & Balance](pla
 
 | Phase / gate | Điều kiện vào và công việc | Điều kiện ra / cho phép tiếp theo |
 | --- | --- | --- |
-| Pha R — thu bài học và probe | Thu findings VS-1, đồng bộ docs; minimal Kiếm/Cung controls/UI/art/rig trong sandbox disposable riêng | Có contract hiện hành, danh sách giả định cần đo và mẫu nhỏ đọc được; không biến mock thành production base |
+| Pha R — xác minh mẫu | Minimal Kiếm/Cung controls/UI/art/rig theo contract hiện hành; kiểm mẫu theo production workflow | Có contract hiện hành, danh sách giả định cần đo và mẫu nhỏ đọc được; không biến mock thành production base |
 | Pha B / **G-B: production base review** | Review input/intent/pending/clock/IDs/definitions/physics/commit/presentation; review typed ObjectiveGroup/QuestDefinition toàn bộ Q1–Q12 (MobIdentity, special predicates, RNG/staged grants/restoration OPEN, physical bindings, NPC/rewards/unlocks) và class/NPC dependencies rồi dựng base nhỏ; review C0 PrimaryAction/ActiveFocus/acquisition/propagation/presentation trước actual quest credit | Ownership/dependency rõ; kiểm core theo revision mới; room production sơ bộ; quyết phần reuse/rewrite. Không dựng framework chỉ vì đối xứng |
 | Pha L / **G-L: local slice revision mới** | G-B và C0 pass cho combat/real kill flow; ghép Q1–Q6/Kiếm từ base, blockout ba map và kit đủ đọc | Route fresh Q1–Q6 cùng log/video, review feel/UX ở tốc độ thường; các phép kiểm áp dụng trong bảng dưới đạt. Art/QA/rework có số đo; mở G-N |
 | Pha N / **G-N: Dedicated + ≥2 client sớm** | G-B/G-L mới pass; rules/resolver/timeline chạy headless; adapter RAM ghi rõ fixture dev | Hai client độc lập kiểm movement/MapId/kill/quest/shared claim, stale life/replay/late result, dead-focus và HP người chơi khác; N-safe recipients/claim/threat. Đo correction/latency/headless; mở rộng có chọn lọc |
@@ -104,7 +100,6 @@ G-N dùng phạm vi local đã kiểm lại và diễn ra trước khi làm rộ
 
 <a id="management-window"></a>
 
-<a id="4-khung-quản-lý-hai-tháng-nhóm-bốn-người"></a>
 
 ## Khung quản lý hai tháng, nhóm bốn người
 
@@ -112,7 +107,7 @@ G-N dùng phạm vi local đã kiểm lại và diễn ra trước khi làm rộ
 
 | Tuần mục tiêu | Đầu ra để review | Điều kiện / xử lý nếu chưa đạt |
 | --- | --- | --- |
-| 1 | Thu findings bản mẫu, sync docs; minimal Kiếm/Cung controls/UI/art/rig và review base nhỏ | Ghi assumptions, OPEN và công sửa/% dùng được thật; VS-1 chỉ là reference lịch sử trong Git |
+| 1 | Minimal Kiếm/Cung controls/UI/art/rig và review base nhỏ | Ghi assumptions, OPEN và công sửa/% dùng được thật |
 | 2 | Core production base/local room → G-B; definitions Q1–Q12, input/clock/IDs/physics/AI/kit | Review select-only/PrimaryAction (combat branch), class/NPC dependencies, terrain/mật độ mới; chưa nhân toàn bộ family |
 | 3 | Ghép Q1–Q6 Nấm→Sói/Kiếm, blockout ba map, art/UI nhỏ → G-L revision mới | Fresh route, review tốc độ thường và logic retry/death; thiếu UX/art thì gate còn PARTIAL |
 | 4 | Dedicated + ≥2 client trên slice → G-N | Checkpoint mạng trước production rộng; nếu boundary/headless/recipients sai, sửa trước mở rộng |
@@ -130,15 +125,14 @@ Hạng mục độc lập trong G-C/F/P có thể làm song song sau gate phụ 
 | 3 — Art/UI | Mẫu nhỏ, clean/slice/socket, rig/weapon/terrain/common kit; đo với người 2/4 trước nhân catalog |
 | 4 — Integration/QA/backend | Fixtures/log/regression route; Dedicated ≥2 client rồi Spring/DB/recovery; hỗ trợ local từ tuần 1 |
 
-Đây là phân trách nhiệm, không giả mọi người cùng chuyên môn hoặc làm full-time. Review bằng giờ khả dụng còn lại và giờ thực đã tiêu cho gameplay/art/editor/backend/integration/QA/rework. Không nhân bốn người với estimate 160–240 h lịch sử để gọi thành ngân sách mới.
+Đây là phân trách nhiệm, không giả mọi người cùng chuyên môn hoặc làm full-time. Review bằng giờ khả dụng còn lại và giờ thực đã tiêu cho gameplay/art/editor/backend/integration/QA/rework.
 
 <a id="art-workflow"></a>
 
-<a id="5-art-cho-người-chưa-thạo-vẽ-và-kỷ-luật-giao-việc"></a>
 
-## Giao việc cho art probe
+## Giao việc cho mẫu art
 
-Pha R phải review [Master Pose Schema / Visual Set probe](../03-art/art-and-visual-production.md#first-art-probe) và [P01/P02/P03 acceptance](playtest-and-balance.md#modular-character-acceptance) trước chốt raster budget; P15 đo công thực, không chỉ review một outfit. Pha R/P15 dùng [Art workflow và phép đo output/giờ](../03-art/art-and-visual-production.md#art-tool-workflow); task tuân [Runtime discipline](../02-technical/gameplay-runtime.md#architecture-discipline). Chỉ mở production theo gate bên dưới.
+Pha R phải review [Master Pose Schema / Visual Set probe](../03-art/art-and-visual-production.md#first-art-probe) và [P01/P02/P03 acceptance](playtest-and-balance.md#modular-character-acceptance) trước chốt raster budget; P15 đo công thực, không chỉ review một outfit. Pha R/P15 dùng [Art workflow và phép đo output/giờ](../03-art/art-and-visual-production.md#art-tool-workflow); task tuân [Runtime discipline](../02-technical/gameplay-runtime.md#architecture-discipline). Brief và bàn giao theo [workflow](../00-development/workflow.md); team dùng PixelLab web/Aseprite và MCP/API theo [tooling](../00-development/tooling-and-assets.md#pixellab). Chỉ mở production theo gate bên dưới.
 
 **Map/mob/VFX micro-slices — PLAN, CHƯA CHẠY:** bổ sung vào Pha R/base/local/Dedicated hiện hành; không gate mới, không thay Slice 1 là coding slice đầu hoặc mở full content sớm. Mỗi mẫu đo authoring/integration/QA/rework, dùng [P05/P06/P08/P09/P04/P12](playtest-and-balance.md#map-mob-vfx-validation).
 
@@ -150,20 +144,19 @@ Pha R phải review [Master Pose Schema / Visual Set probe](../03-art/art-and-vi
 
 <a id="production-release"></a>
 
-<a id="6-khi-nào-mở-production-và-điều-gì-được-hoãn"></a>
 
 ## Khi nào mở production và điều gì được hoãn
 
 Trước G-N chỉ làm mẫu nhỏ đủ kiểm: room, default/outfit I, Mộc/Kiếm và minimal Cung S1/S2 + sockets cùng vài mob/kit primitives. G-L vẫn cần blockout chơi liên tục đủ ba map; room art không thay hành trình. Trước nhân mỗi family sau G-N cần evidence pose/socket/readability và xử lý các OPEN liên quan trong phạm vi đó. G-N không tự duyệt Hybrid count, 33 pose, 13–25 weapon images, camera hoặc tổng terrain/pocket mới.
 
-Cắt P1/P2 và polish trước: giảm cosmetic variations/shake/sound/phần trình bày cầu kỳ, giữ thông tin gameplay/pending/status/telegraph, Storage core và Journey scores. Cung/Boss/backend/PvP hoãn khỏi slice đầu theo thứ tự hiện hành, không xóa khỏi TARGET. Review cuối tuần 2/4 và sau mỗi gate bằng công còn lại. Nếu TARGET vượt hai tháng, trình phạm vi bản thử và lịch tiếp theo cụ thể; không hạ nghĩa final DoD. Rationale, bảng số và workload cũ tiếp tục được giữ trong phần trace.
+Cắt P1/P2 và polish trước: giảm cosmetic variations/shake/sound/phần trình bày cầu kỳ, giữ thông tin gameplay/pending/status/telegraph, Storage core và Journey scores. Cung/Boss/backend/PvP hoãn khỏi slice đầu theo thứ tự hiện hành, không xóa khỏi TARGET. Review cuối tuần 2/4 và sau mỗi gate bằng công còn lại. Nếu TARGET vượt hai tháng, trình phạm vi bản thử và lịch tiếp theo cụ thể; không hạ nghĩa final DoD.
 
 
 <a id="consolidation-slices"></a>
 
 ## Implementation readiness — vertical slices sau consolidation 2026-10-09
 
-**PLAN/PROPOSAL; chưa code hoặc pass gate.** [Source audit](../90-archive/production-history.md#source-audit-20261009) ghi actual classes/files tại snapshot 2026-10-09; [matrix](../02-technical/gameplay-runtime.md#responsibility-matrix) ghi trách nhiệm đề nghị. Source VS-1 đã bị xóa khỏi checkout; tra commit lưu trữ khi cần đối chiếu, dựng production theo contract mới. Production `game/`/`backend/` chưa tồn tại. Module mới dưới đây là đề xuất boundary, chưa phải filename/class có sẵn; G-B quyết layout nhỏ nhất. Không port nguyên `SliceSession`/`SliceHud`.
+**PLAN/PROPOSAL; chưa code hoặc pass gate.** [Responsibility matrix](../02-technical/gameplay-runtime.md#responsibility-matrix) giữ boundaries đề nghị. Unity project đã có tại `apps/client-unity`; gameplay production và `backend/` chưa tồn tại. Module dưới đây là boundary đề xuất, không phải classes/files hiện có; G-B quyết layout nhỏ nhất.
 
 **Thứ tự đề nghị:** Inventory → Two-Stage Jump / Drop; C0 combat contract sau base/movement và trước real combat death credit; shared UI → Shop → regular ground → personal entitlement → collection objectives → Q2/mentor → presentation integration. Two-Stage Jump đi trước Q2 để blockout kiểm riêng base traversal và modest extension theo movement owner. Minimal Kiếm/Cung art probe vẫn làm sớm ở **Pha R**; Slice 9 chỉ tích hợp vào production. Review schema/data cho đủ 12 QuestDefinitions tại G-B; Q2 content đã duyệt, Q11 cần lượt chốt graph riêng trước final authoring, tuyến Q8+ nghiệm thu ở G-C. Fixture local của Slice 6–7 phục vụ Q2/Q4; durability chỉ hoàn thành sau G-N/G-D. Dedicated receiver/replication và Spring commit adapter là các PR nhỏ tại gate tương ứng, không gộp vào PR Inventory.
 
@@ -173,12 +166,11 @@ Mỗi slice phải có demo hẹp chạy độc lập, logs và rollback theo de
 
 ### C0 — Combat contract gate / micro-slice trước real quest credit và full VFX
 
-- **Why now:** source VS-1 tại snapshot lịch sử dùng Arc/Line và caster-order, thiếu status runtime; sửa docs không chứng minh primary-proximity chạy đúng. C0 cô lập tác động targeting trước ghép loot/collection hoặc sản xuất art rộng.
+- **Why now:** cô lập targeting/propagation và sáu SkillIds trước ghép loot/collection hoặc sản xuất art rộng.
 - **Dependencies:** Pha R minimal hai phái/S2 A-B và G-B boundaries/typed QuestDefinitions; Slice2 cần cho pending/arrival/vertical physics thật. Slice1/3/4 có thể đi độc lập bằng command fixtures; C0 không buộc Inventory PR đầu tích hợp combat.
-- **Actual reference:** `Domain/CombatController.cs` InRange/TryStart/Resolve/Spread/Hit/Tick, `SliceRules.Skills`, target life/facing; old fixtures chỉ reference, chưa production implementation.
 - **New contracts:** PrimaryAction/one ActiveFocus/modal→concrete typed intent; combat acquisition/focus/pending; primary validator; SinglePrimary/PrimaryProximity/SnapshotSpread/PrimaryExplosion; immutable action snapshot/result; unique status cache; presentation đọc ordered actual results. Đủ sáu SkillIds bằng data fixture đúng unlock, không cấp skill thật sai level.
 - **Minimal implementation:** room disposable/production harness nhỏ, một caster/primary + configurable secondary/solid/one-way/life; C1/C2, vertical và LoS A/B explicit profiles. Minimal SwordS2/BowS2 pose/impact probe, không full assets hoặc quest route.
-- **Migration:** dựng/test trên production base mới, đối chiếu VS-1 qua Git khi cần; ghi revision cũ/mới và expected differences, giữ power/MP/CD/range primary/caps/timing/cancel. New stats hoặc kỹ năng không thuộc slice.
+- **Migration:** dựng/test trên production base; giữ power/MP/CD/range primary/caps/timing/cancel. New stats hoặc kỹ năng không thuộc slice.
 - **Server:** pin source/primary/start clock/MP-CD; validate tại start/HitMoment; Kiếm query primary-near set trước apply; Spread immutable indices, Hàn valid center; results/lives/status/damage không VFX collision, không SpawnGroup gate.
 - **Client:** select-only/PrimaryAction/pending reasons/one ActiveFocus; actor/weapon riêng, một main/action, actual landed impacts/status; late/replay/life mới không effect cũ. Auto-face chỉ accepted start là baseline probe, không focus-only.
 - **Persistence:** không DB mới hoặc claim durable; RAM ledger/death fixtures kiểm one terminal event/recipient, actual transactions phải Slice5–7/G-D. Không save từng hit.
@@ -188,16 +180,15 @@ Mỗi slice phải có demo hẹp chạy độc lập, logs và rollback theo de
 - **Multiplayer tests:** local multi-actor fixture trước, rerun ≥2 Dedicated Clients ở G-N; one life/death/recipient ledger, delayed/stale/replayed hit/status, player death giữ valid focus HP; RAM không pass network/durability.
 - **Manual acceptance:** KiếmS2 và CungS2 lặp cùng camera, sau primary/sau player/terrace/tường, AAA readability và 2/4+ clutter; chọn profiles dựa evidence, không tự LOCK số chưa duyệt.
 - **DoD:** sáu skills/15 cases có logs expected/actual; direction và executor recommendations rõ, policy OPEN có A/B evidence hoặc explicitly unresolved/no balance pass; không conflict Combat/Runtime/Art. C0 correctness cần đạt trước nối actual MobKilled→normal loot/personal rights/quest credit; G-N/D/C vẫn phải rerun gate thích hợp.
-- **Rollback risk:** propagation đổi target distribution/aggro/falloff nên TTK/pacing lịch sử không dùng nghiệm thu; rollback profile revision không sửa nguồn stats hay đã committed quest rights.
+- **Rollback risk:** propagation đổi target distribution/aggro/falloff nên TTK/pacing cần đo lại trên profile; rollback profile revision không sửa nguồn stats hay đã committed quest rights.
 
 ### Slice 1 — Inventory 60 và compatible stack
 
 - **Why now:** capacity/identity/quantity là nền cho mọi Buy/Pickup/TurnIn; cần chứng minh invariants trước UI/content.
 - **Dependencies:** Pha R và G-B boundary review; chưa cần combat, quest hoặc DB chạy thật.
-- **Actual reference:** `Domain/SliceRules.cs` (`Inventory`, `ItemDef`, `Item`, `Catalog`); `SliceSession.NewItem/Grant/Store/Equip/Unequip`; EditMode `DomainTests.FullBagRejectDoesNotConsumeGroundAndStackMergeStillFits`, `PendingGrantKeepsInstanceAndReceiptAfterCapacityRetry`, `StorageTransferIsAtomicAndDoesNotCopyInstances`. Full paths ở audit; không sửa frozen files.
 - **New contracts:** capacity 60/Storage 40, stack key/explicit canDiscard/protection policy, unique instance IDs, checked quantity, expected character/inventory revision, immutable command payload và receipt; versioned definitions không copy gear stats cũ.
 - **Minimal implementation:** Add/Remove/Merge/Split/Discard/Capacity planner trên state copy, một commit function, RAM receipt/revision adapter và room/harness thấy Add/Merge/Reject/Replay; chưa Shop/Quest logic.
-- **Migration:** reset fixture 30/99 hoặc import bằng mapping được review; split tại technical bound tạo IDs mới, không dùng một ID cho nhiều stacks.
+- **Identity:** split tại technical bound tạo IDs mới, không dùng một ID cho nhiều stacks.
 - **Server:** validate ownership, positive quantity, checked arithmetic và whole-payload capacity trước mutation; local receiver và dedicated adapter sau G-N dùng cùng path.
 - **Client:** inspect panel cho occupancy/quantity/pending/reject, đủ demo; chưa full UI kit/art production.
 - **Persistence:** RAM fixture ghi rõ mất khi đóng; chuẩn bị result/revision seam cho G-D, không gọi JSON/RAM là authority bền vững. Gold/cost kiểm tại Shop khi cần.
@@ -211,31 +202,29 @@ Mỗi slice phải có demo hẹp chạy độc lập, logs và rollback theo de
 
 ### Slice 2 — Two-Stage Jump / Drop và camera vertical probe
 
-- **Why now:** Q2/traversal phải được author theo [movement/camera owner](../01-design/combat-and-character.md#movement-direction); làm feel sandbox trước production geometry.
+- **Why now:** Q2/traversal phải được author theo [movement/camera owner](../01-design/combat-and-character.md#movement-direction); kiểm feel trước khi khóa production geometry.
 - **Dependencies:** physics/input clock review G-B; không phụ thuộc Shop/entitlement; giữ ordering sau Inventory/base và trước Q2/C0 phụ thuộc movement.
-- **Actual reference:** historical `Runtime/SliceHost.cs` `Update/FixedUpdate/IsGrounded/BuildMap`, release clamp và ignored pairs, `BlockoutLayout.Surfaces`, `InputPhysicsTests.MovementProbeVariableHeightCoyoteAndStandaloneDrop`/`ContinuousRouteTests`/`SliceRouteProbe` là PROTOTYPE-ONLY, không acceptance rule mới. Current `PlayerTestMovement.cs`/`CameraFollowTest.cs` trong Unity _Sandbox là probe, chưa production controller.
 - **New contracts:** implementation theo semantic owner; Stage-1 start và shared one-shot extension của đúng jump instance; coyote/buffer chỉ Stage 1; Jump/Drop riêng, lifecycle từng ignored support pair. Camera airborne reveal/long-drop trước landing, normal hop ổn định.
 - **Minimal implementation:** room có solid step và one-way gỗ có support; kiểm Stage1/Stage2/Drop/camera trước tám map; không thêm topology/tooling production.
-- **Migration:** thay acceptance hold/release cũ bằng JUMP-01..07/CAM-01..05; Q2.dropped không completion predicate, không port natural RearEarth one-way. Retune ledges theo hai traversal envelopes trước fresh route.
+- **Validation:** JUMP-01..07/CAM-01..05; Q2 không bắt Drop. Author ledges theo hai traversal envelopes trước fresh route.
 - **Server:** không release cutoff hoặc full second launch; forces/fall/hold threshold/ascent margin TUNABLE. Authority validate start/extension sequence/life/jump clock/one-shot, không trust client boost; latency schema OPEN tại G-N. Drop chỉ current standing support pair, restore crossing/timeout/death/map/disconnect/destroy, không disable platform toàn cục.
-- **Client:** ↑/↓ locked actions; legacy Both sandbox không là New Input System production migration. Velocity/phase phục vụ visual/camera, presenter không set gravity; Space/S không primary bindings.
+- **Client:** ↑/↓ locked actions; Input Handling Both của project template không là implementation New Input System production. Velocity/phase phục vụ visual/camera, presenter không set gravity; Space/S không primary bindings.
 - **Persistence:** không lưu jump-instance/extension/buffer/support pairs/facing DB; clear state khi session/map mới. G-N kiểm sequence/life/correction.
 - **Dev Mode:** log press/held/release/start tick/current jump/extension count/grounded/vy/apex/camera Y/support pairs; không fake quest credit.
 - **Unit tests:** hold threshold/ascent-margin boundaries và shared one-shot; coyote/buffer chỉ base start; Jump+Drop trên one-way ưu tiên Drop, trên solid ưu tiên Jump.
 - **Integration tests:** Rigidbody thật single tap/short hold/deliberate hold/relaxed second press/near-apex press/falling/one-shot/landing reset; ceiling collision, terminal fall, render FPS; camera short hop/high ascent/long drop/staircase/Pixel Perfect. [Acceptance matrix](playtest-and-balance.md#movement-camera-acceptance) ghi exact probe values/evidence, không compile-only PASS.
 - **Multiplayer tests:** hai actor trên một sàn, một Drop không ảnh hưởng người kia; stale/replay không thêm start/extension; RTT/jitter correction tại G-N.
 - **Manual acceptance:** Stage1 đủ small traversal, Stage2 modest extension cùng jump; camera reveal trước landing, không bob/shimmer; solid không Drop, giữ phím không chain sàn. Exact forces/timing/camera constants PROBE.
-- **DoD:** semantic invariants + physics logs + manual feel/camera/pixel review ở tốc độ chơi bình thường; sandbox numerical pass không production G-L/G-N acceptance.
+- **DoD:** semantic invariants + physics logs + manual feel/camera/pixel review ở tốc độ chơi bình thường; numerical invariants không thay kiểm cảm giác/online G-L/G-N.
 - **Rollback risk:** geometry phụ thuộc hai envelopes; version room trước Q2, không tune mọi map ngầm.
 
 ### Slice 3 — Shared ItemGrid/ItemDetails và selection theo context
 
 - **Why now:** xây reusable rendering/navigation trước các business handlers.
 - **Dependencies:** Slice 1 snapshots/results, Pha R font/scale/UI kit; chưa cần DB.
-- **Actual reference:** `SliceHud.DrawInventory/Description/Icon/NavigateGrid/Refresh/SelectAction/DrawEquipment`, `MenuAction`; `SliceHost.HandleMenuKey/Update`; `InputPhysicsTests.KeyboardNpcShopInventoryAndDebugResetNeedNoMouse`.
 - **New contracts:** stable entry ID, snapshot revision, formatted display data, allowed actions/reasons; widget Grid/Slot/Details/formatter và controllers theo context.
 - **Minimal implementation:** Bag và một Storage/picker fixture dùng chung widgets; 60 slots scroll/page responsive, chưa khóa pixel/columns.
-- **Migration:** không port giant IMGUI Refresh hoặc fixed 6 columns×30; bỏ legacy callbacks trong code mới sau session reset.
+- **Lifecycle:** reset callback/view state theo session; layout theo UI owner.
 - **Server:** snapshots/reasons dựa canonical state; client prevalidation không trusted; UI callback không mutation trực tiếp.
 - **Client:** keyboard/mouse chung command router; selection stableID; merged source map tới survivor, deleted entry clear có cue; quantity Split/Sort-Merge/Discardconfirm+disabled reasons; pending/empty/unsellable details, modal consume opening input.
 - **Persistence:** selection/viewport/breadcrumb không DB; chỉ đọc committed snapshot.
@@ -251,7 +240,6 @@ Mỗi slice phải có demo hẹp chạy độc lập, logs và rollback theo de
 
 - **Why now:** nối currency/bag qua đúng vendor để kiểm transaction boundary.
 - **Dependencies:** Slice 1+3; catalog/service/binding review.
-- **Actual reference:** `SliceHud.ShopBuy/ShopSell/Npc`, `SliceSession.Buy/Sell`; `DomainTests.ShopAndTurnInRequireLiveNearCorrectNpc`, `RarityVendorMultiplierUsesFloorAndEquippedCannotBeSold`; prototype chỉ Buy 1 và lọc Sell list.
 - **New contracts:** NPC catalog revision/entry/quantity/cost preview, Sell instance+quantity; Buy/Sell handlers riêng dùng planner/receipt seam.
 - **Minimal implementation:** một NPC room với tabs Buy/Sell trên, grid trái/details phải; Buy catalog riêng, Sell toàn bag và disabled reasons.
 - **Migration:** giữ giá/effects; chuyển utility Hồi Sinh/Tẩy Mạch sang Mộc theo owner, Yên chỉ Food/HP/MP, Bách GeneralSell/gear/stone. Không thêm Crafting/off-class sales; version catalog/service refs. Q4 fixture mapping đúng sample binding, không cho bán mọi item Q4.
@@ -270,10 +258,9 @@ Mỗi slice phải có demo hẹp chạy độc lập, logs và rollback theo de
 
 - **Why now:** chứng minh shared pile/claim trước personal rights, đo model0..1 regular outcome, Gold/EXPbudget riêng.
 - **Dependencies:** Slice1/receiver/valid-ground physics và Slice3 selection widgets; **C0 pass trước actual combat death→loot/quest credit**. Synthetic committed-death fixture có thể kiểm planner sớm, không pass combat.
-- **Actual reference:** `Loot.Eligible` trong `SliceRules.cs`, `SliceSession.Die/Drop/LootCandidate/PickUp`, `SliceHost.Interact/LateUpdate` lootViews; `DomainTests.LootImmediateIndependentAndNextCandidate`, `LevelAtDeathSnapshotSurvivesLevelUpAndGapRejects`.
 - **New contracts:** death/life IDs, immutable owner/contribution/level snapshot, original deadlines, weighted one-result payload Normal/Linh (weightsTUNABLE), valid-ground resolver, claim command/revision.
 - **Minimal implementation:** một normal mob death→pile→pickup demo; chưa toàn Boss content.
-- **Migration:** không port owner=1/Tutorial flag thành ACL; chuyển single-player fixture thành N recipients, reset expired pile không reroll.
+- **Identity:** ACL theo recipient/binding; fixtures hỗ trợ N recipients, reset expired pile không reroll.
 - **Server:** valid snap/offset/bounds; giữ Normal/Linh 8/20/60, Boss 12/30/90 và top-damage/level/no-fallback; validate alive/range/map/ACL/deadline/whole capacity.
 - **Client:** icon/prompt/selection và retirement sau claim commit; loot ActiveFocus thay combat selection; exact item/gen Pickup only, no samepress fallback.
 - **Persistence:** G-D atomic death N rewards+pile+receipt và claim+bag+receipt; restore UTC deadline. A15 timestamp/cap release cần spike trước durable acceptance.
@@ -289,10 +276,9 @@ Mỗi slice phải có demo hẹp chạy độc lập, logs và rollback theo de
 
 - **Why now:** local placed/mob fixtures mở Q2/Q4 và collection; không cần full Q8 trước.
 - **Dependencies:** Slice 1+5; per-Quest state/schema review G-B. Sau local, chạy Dedicated G-N rồi Spring G-D.
-- **Actual reference:** `SliceSession.Grant/pendingGrants/TutorialSupply/PickUp/Tick`, `Loot.Tutorial`; `DomainTests.PendingGrantKeepsInstanceAndReceiptAfterCapacityRetry`, `TutorialSupplyOnlyExistsAtRelevantActiveStep`; chưa backend durable.
 - **New contracts:** bounded entitlement/epoch/source outcome success+failure/sourceMap/item payload/binding/staged grant/claim receipt; representation generation và TTL tách quyền nhận.
 - **Minimal implementation:** một placed source và một mob collection fixture theo [phương án A](../02-technical/online-and-persistence.md#personal-quest-recovery); owner tới ground tự nhặt.
-- **Migration:** version exact ItemIds/binding mapping; virtual fixture không tự thành picked up. Reset hoặc approved mapping một lần sang Pending, không reroll reward cũ.
+- **Identity:** version ItemIds/binding; fixture không tự thành picked up; quyền Pending và retries không reroll reward.
 - **Server:** đúng active objective group + MobIdentity/special predicate + threshold → one RNG outcome/eligible death/recipient/objective; success mới tạo quyền bounded, failure cũng persist; SpawnGroup/sourceMap là provenance/recovery, không standard kill whitelist; expose sau death commit. Pickup owner/lease/generation/map/range/alive/capacity; add+claim atomic; re-offer Pending tại valid sourceMap anchor.
 - **Client:** owner-only visual và pickup intent; tracker pending/full-bag reason, không client grant/security bằng hide.
 - **Persistence:** local fault fixture rồi PR adapter G-D riêng: transaction source/death→RNG outcome+entitlement và transaction claim→bag. Versioned progress payload/relation còn OPEN, spike chốt atomicity/queries/lease.
@@ -308,10 +294,9 @@ Mỗi slice phải có demo hẹp chạy độc lập, logs và rollback theo de
 
 - **Why now:** nối collection possession vào quest, dùng fixture trước Q2; actual Q8/Q10/Q11 ở G-C.
 - **Dependencies:** Slice1+6, C0 cho real MobKilled và typed full QuestDefinition review G-B (đủ stable counts/RNG/staged bindings/restoration OPEN/special predicates, Q9 parallel).
-- **Actual reference:** `SliceSession.Objective/Stage/Kills/ObservePosition/TurnIn/Grant/Die`; `DomainTests.QuestStagedGrantRetryAndTurnInCapacityAreAtomic`; source chưa Q7–Q12/per-Quest definitions.
 - **New contracts:** per-Quest state/groups, ItemRequirement(binding/identity/quantity/consumeAction); action receipts/Q4 tutorial ordinal/RNG outcomes/placed flags riêng, không collectionCounter authority thứ hai.
 - **Minimal implementation:** một objective→bag→net-capacity turn-in demo; full 12 definition validation không có nghĩa một mega-PR chạy tất cả content.
-- **Migration:** virtual fixtures reset hoặc approved Pending mapping; giữ QuestIds, counts Q3/Q4/Q5/Q12, thresholds và rewards; thay Q8/Q10 normal quota và Q11 flow cũ; Q9 parallel state không bị một currentQuestId ghi đè.
+- **Identity:** giữ QuestIds/counts/thresholds/rewards từ owner; Q9 parallel state không bị một currentQuestId ghi đè.
 - **Server:** evaluate committed bag; death snapshot pin active group trước progress, không future-step credit; single-axis Kill hoặc CollectRNG cùng nguồn; Q8 Collect→Linh; Q10 Collect; Q11 material→Lâm→Bách/gate/grant→ba placements trên nhiều maps (OPEN), consume từng fragment+placed flag atomic; Q4 ItemSold history khác possession; Ready revalidate/resolve đúng NPC.
 - **Client:** tracker phân biệt pending/ground/owned/action count; TurnIn pending/missing-item/capacity reasons; internal IDs chỉ debug.
 - **Persistence:** consume+reward+Completed+unlocks+entitlement cleanup+receipt atomic; local reject fixture rồi DB fault thật G-D, matched definition revisions.
@@ -327,10 +312,9 @@ Mỗi slice phải có demo hẹp chạy độc lập, logs và rollback theo de
 
 - **Why now:** gameplay/content dựa trên physics, UI và recovery đã kiểm; mỗi quest là PR nhỏ.
 - **Dependencies:** Slice 2+3+6+7; [Q2 item/source/route](../01-design/quests-and-narrative.md#q2-journey) đã duyệt, cần binding/blockout validation. Q6 both-talk và non-blocking MP onboarding đã duyệt, không hỏi lại.
-- **Actual reference:** `SliceSession.Anchors/QuestNpc/Interact/ChooseSword/ObservePosition`, `SliceHud.QuestIntro/QuestComplete/Dialogue/Npc/Marker`, `BlockoutLayout.Surfaces`, `PrototypePresets.Create`, `SliceRouteProbe.Route`, `ContinuousRouteTests`; Q3 Phong/Q6 Tạ Minh chỉ legacy reference.
 - **New contracts:** Q2 Vải Bọc Chuôi (`item_q2_grip_wrap`) tại `HV_Q2_SupplyRack` → personal ground/pickup → Lâm Bá consume; Q6 two NpcTalked receipts/resolved mentor và contextual data table. MP tutorial Armed/Completed thuộc onboarding riêng, không Used objective blocking Q6; hint thiếu MP thật và accepted MP use theo owner.
 - **Minimal implementation:** Q2 route và Q6 admission nối riêng vào fresh journey, không rewrite mọi NPC cùng lúc.
-- **Migration:** giữ anchor/QuestIds; bỏ mandatory Drop không rename MapId. Q6 bỏ blocking UseMpPotion predicate, onboarding flags tách quest group; reset dev hoặc approved import mapping giữ actual consume receipts, không suy tutorial Complete chỉ từ Q6Completed. Migrate Tạ Minh references theo current roster; G-L Sword-only không là final Cung product.
+- **Identity:** stable anchors/QuestIds/MapIds; Q6 MP onboarding flags tách quest group, chỉ successful consume receipt hoàn thành; G-L Kiếm không thay final Cung acceptance.
 - **Server:** Q2 một placed entitlement, pickup thật/atomic consume, không credit từ Jump/Drop presses. Q6 both-talk→manual unequip→class/grant/mentor/Arm commit; S1 core progress và reserved supply một lần, turn-in không đợi MP use. Accepted MP use Complete onboarding, không trust selected mentor ID/off-class manual.
 - **Client:** tracker mục đích/đường về; PrimaryAction NPC mởrootcontext, Talkoption explicit/noopeningcredit/modalconsume; service/context rõ, unselected mentor vẫn Talk và biết class sau Q6; không auto-face/relation meter.
 - **Persistence:** discovery/class/mentor/learn/Armed receipts durable G-D; Potion consume+onboarding Completed chung ordered command/receipt, pending reconciliation theo POT-01; ambient readonly. Q2 epoch/claim/turn-in dùng flow chung; flags sống qua Q6 completion/map/death/reload, không regrant.
@@ -346,10 +330,9 @@ Mỗi slice phải có demo hẹp chạy độc lập, logs và rollback theo de
 
 - **Why now:** đưa art probe đã làm sớm vào production rig, rồi mới mở rộng families.
 - **Dependencies:** Pha R minimal KiếmS2 A/B và CungS2 ngang ưu tiên, Slice2 movement/shared rig + **C0 actual target/result contract trước full VFX**; G-N và A01/A02/A12 trước nhân families.
-- **Actual reference:** `CombatController.Facing/TryStart`, `SliceHost.FixedUpdate/RenderPlayer`, `GeometricRig.Pose`, `SliceHud.DrawEquipment`; dead-gray outfit/Idle torso+weapon rotation là gap prototype.
 - **New contracts:** Left/Right, Idle3/4, shared clock/timeline samples→PoseKeys→Visual Set lookup theo [Art terminology](../03-art/art-and-visual-production.md#character-art-terminology), sockets/carry; Right default/immutable action facing/life; SkillPresentationProfile main/impact/status/SuppressDefaultMainWeaponVfx/local-remote LOD theo Art, không per-skill system mới.
 - **Minimal implementation:** tích hợp Master Pose Schema với Head Visual Set/default Upper/Lower Sets, visual bindings của Áo Thanh Mộc/Quần Thanh Mộc và fixture variants nhỏ đã qua [Art probe](../03-art/art-and-visual-production.md#first-art-probe); Kiếm/Cung cùng pose system, không full catalog.
-- **Migration:** Front Idle priority SUPERSEDED, giữ tám states/26 Logical Timeline Samples; A01 sample→PoseKey/raster mapping OPEN, không dùng estimate Body/Armor lịch sử làm budget hoặc mass rename assets.
+- **Presentation contract:** tám states/26 Logical Timeline Samples; A01 sample→PoseKey/raster mapping OPEN. Giữ asset IDs và chỉ đổi mapping đã kiểm.
 - **Server:** expose authoritative action/facing/terminal phase theo presentation spike; không gameplay damage/AnimationEvent/facing DB mới.
 - **Client:** Idle giữ hướng, Run side hơn, Jump/Fall riêng 2+2, swing/draw upper thật; Back/Hand một representation, player pop/fall/shadow hide parts; NPC authored độc lập.
 - **Persistence:** dùng existing gear/class/terminal/checkpoint contracts; lost session Right baseline khi chưa saved-facing requirement.
@@ -365,13 +348,13 @@ Mỗi slice phải có demo hẹp chạy độc lập, logs và rollback theo de
 
 ## Một coding slice nên làm đầu tiên
 
-**Chọn Slice 1: production Inventory domain nhỏ + RAM command/receipt seam, 60 slots và compatible stack.** Đây không chỉ đổi 30→60 trong prototype. Nó mở net capacity/quantity/ownership/revision cho Shop/Pickup/TurnIn và test full bag độc lập, chưa cần chốt Q11 graph/schema/26-sample→PoseKey/raster mapping. G-B boundary review cùng Pha R prerequisites đi trước; deliverable đầu là harness chạy Add/Merge/Reject/Replay với logs/invariants và label RAM fixture. Two-Stage Jump / Drop tiếp theo trước Q2 authoring; C0 sau movement/base review và trước Slice5–7 actual kills hoặc full VFX. Không để Inventory slice thành chốt ngầm combat bounds. Đối chiếu VS-1 qua lịch sử Git khi cần; không gộp UI/DB/quests/network trong PR đầu.
+**Chọn Slice 1: production Inventory domain nhỏ + RAM command/receipt seam, 60 slots và compatible stack.** Nó mở net capacity/quantity/ownership/revision cho Shop/Pickup/TurnIn và test full bag độc lập, chưa cần chốt Q11 graph/schema/26-sample→PoseKey/raster mapping. G-B boundary review cùng Pha R prerequisites đi trước; deliverable đầu là harness chạy Add/Merge/Reject/Replay với logs/invariants và label RAM fixture. Two-Stage Jump / Drop tiếp theo trước Q2 authoring; C0 sau movement/base review và trước Slice5–7 actual kills hoặc full VFX. Không để Inventory slice thành chốt ngầm combat bounds. Không gộp UI/DB/quests/network trong PR đầu.
 
 <a id="map-info-work-package"></a>
 
 ## Map Info work package / revised UX scope — PLAN, chưa code
 
-Gắn **Slice5 + Slice8** và PhaC/world integration, không slice/network framework mới: Slice5 có server population observer gắn SpawnManager/newlife/terminaldeath/despawn/natural cap; session-map snapshot+revision/delta/reconcile nối G-N; Slice8/HUD reuse small panel/unknown/loading state. Dependencies: C0 input/focus cho hunting UX, world lifecycle/due ordering, map/session generation replication; widget có thể fixture sớm nhưng fixture không pass authoritative count. G-D không persist client counts. DoD MI01/MI02 spawn/death/despawn/reconnect/mapchange/outoforder, no coordinates; original16fields/slice giữ.
+Gắn **Slice5 + Slice8** và PhaC/world integration, không slice/network framework mới: Slice5 có server population observer gắn SpawnManager/newlife/terminaldeath/despawn/natural cap; session-map snapshot+revision/delta/reconcile nối G-N; Slice8/HUD reuse small panel/unknown/loading state. Dependencies: C0 input/focus cho hunting UX, world lifecycle/due ordering, map/session generation replication; widget có thể fixture sớm nhưng fixture không pass authoritative count. G-D không persist client counts. DoD MI01/MI02 spawn/death/despawn/reconnect/mapchange/outoforder, no coordinates; giữ dependencies và DoD của các slice liên quan.
 
 Split/Sort-Merge/Discard planners trong Slice1, player UX Slice3, quantities Slice4 là **CURRENT DIRECTION planned integration**, chưa implementation. Exact canDiscard ordinary defaults và P0/P1 shipment priority **OPEN scope confirmation**, không vague “SortP1” rồi bỏ acceptance. Engineering recommendation kiểm invariants sớm/UX cùng inventory slice để không retrofit receipts; trade-off tăng Slice3 scope, không cắt baseline60/40 hoặc deviate task đầu Inventory domain. MapInfo cũng cần population integration thật, không chỉ Art budget. Q11 exact graph chờ user lock các OPEN ở Quest; không production content author bằng placeholder.
 

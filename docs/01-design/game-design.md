@@ -13,10 +13,7 @@ Identity, fantasy, pillars, core loop, phạm vi TARGET, mục tiêu trải nghi
 Luật ngoài domain thuộc owner trong [documentation map](../README.md); evidence thuộc [Playtest & Balance](../04-production/playtest-and-balance.md), thứ tự triển khai thuộc [Roadmap](../04-production/roadmap.md).
 
 <a id="vision"></a>
-<a id="gdd-1"></a>
-<a id="gdd-12"></a>
 
-<a id="1-tầm-nhìn-và-phạm-vi"></a>
 
 ## Tầm nhìn và phạm vi
 
@@ -53,7 +50,7 @@ P1 chỉ triển khai sau core và quyết định scope; proposal ở cuối t�
 
 **Phạm vi game đích:** P0 là game đầy đủ, gồm cả Kiếm/Cung và online Dedicated + Spring/PostgreSQL. Thứ tự triển khai không đổi genre, scope hoặc final acceptance. CURRENT/DEFERRED, phạm vi bản thử và gate mạng sớm nằm ở [Roadmap](../04-production/roadmap.md#target-current-deferred).
 
-> **Thứ tự triển khai / ngân sách:** [Roadmap — local slice và mục tiêu quản lý](../04-production/roadmap.md#vs-1)
+> **Thứ tự triển khai / ngân sách:** [Roadmap — local slice và mục tiêu quản lý](../04-production/roadmap.md#local-slice)
 
 ---
 
@@ -69,9 +66,7 @@ P1 chỉ triển khai sau core và quyết định scope; proposal ở cuối t�
 **Main Story Complete — HOÀN THÀNH CHÍNH TUYẾN:** Q12 khép lại chính tuyến / Chương III. Summary: **CHƯƠNG III HOÀN THÀNH / CHÍNH TUYẾN ĐÃ HOÀN THÀNH** — Lâm Bá: “Tai ương tạm lắng. Đường phía trước còn dài.” Tiếp tục farm Huyền Tích, săn đồ Rare / Epic, nâng đồ III lên +8, săn Linh Biến / Dư Ảnh, tỷ thí và thử build; P1 chỉ có khi được triển khai.
 
 <a id="online-social"></a>
-<a id="gdd-9"></a>
 
-<a id="8-online-pvp-và-giao-tiếp"></a>
 
 ## Online, PvP và giao tiếp
 
@@ -80,9 +75,7 @@ Co-farm và Boss là shared world cho N players; PvP 1v1 là mode riêng. [Runti
 **Không Party P0:** không create/invite/accept/leader/leave/kick, UI/HP bars/chat nhóm, EXP bonus, loot/quest sharing dành riêng nhóm hoặc raid. N người cùng farm chỉ cần tham gia đánh: contribution, threat, credit và quyền loot xét từng character; không membership container ở giữa. “Cụm quái” là bãi author, không tổ đội. Party chỉ xem xét sau P0, chưa có thiết kế cần code.
 
 <a id="research-ideas"></a>
-<a id="legacy-provenance"></a>
 
-<a id="6-nguồn-tham-khảo-và-đề-xuất-p1"></a>
 
 ## Nguồn tham khảo và đề xuất P1
 
@@ -93,9 +86,6 @@ Các đề xuất dưới đây được giữ để không mất thiết kế �
 | SCOPE-03 | **Chiến Ý — Kiếm / Ưng Nhãn Cường Hóa — Cung** | Buff Lv 10, phím đề xuất còn OPEN; duration 10 s, skill CD 40 s, MP 15. Chiến Ý: +15% ATK, +5% speed. Ưng Nhãn Cường Hóa: +10 điểm % CritChance, +15% range. Không phải nội tại Ưng Nhãn Lv 5; không thêm active P0. Acquisition / stacking và exact values cần chốt nếu chọn P1. |
 | SCOPE-04 | Linh Giáp / Vỡ Thế | Shield 1.000 và Groggy là proposal cũ; chưa có shield-break / CC contract P0. Cần kiểm lại Boss / CC / workload nếu chọn; không tự lấy số này làm Boss data. |
 
-
-
-<a id="gdd-0"></a>
 
 ## Hệ quả phase PrimaryAction / collection / restoration
 
