@@ -1,0 +1,60 @@
+# NSO — bộ tham khảo chất lượng 3
+
+Master: [character](editable/character.aseprite), [sword](editable/sword.aseprite), [bow](editable/bow.aseprite), [mobs](editable/mobs.aseprite); VFX tách theo channel. Xem/sửa master không cần `research/`; chỉ dựng lại cần nguồn local.
+![Bộ quái chọn](mobs/overview.png)
+
+## Nhân vật
+
+[30 pose 6×5](character/poses.png) · [bốn Head 2/23/24/25](character/heads.png) (thay cả mặt, mặc định **23**).
+[Nghỉ](character/idle.gif) · [chạy](character/run.gif) · [nhảy/rơi](character/jump-fall.gif) · [phản ứng 21](character/reaction-21.gif).
+[Trái/phải](character/facing.png) · [tách lớp](character/layers.png) · [carry kiếm/cung](character/carry.png) · [PNG alpha](character/idle.png).
+
+## Kiếm/Cung đến cấp 90 — 22 mẫu có paint
+
+[Tổng quan kiếm](combat/sword-overview.png) · [tổng quan cung](combat/bow-overview.png). Mỗi ô là một GIF riêng có Stand/Fly khi nguồn có; Fly rỗng ghi rõ. Fly nâng người/VFX/tên và Bù nhìn cùng 72 px; bục mục tiêu/vạch đất là guide minh hoạ. Không tự nâng quái trong gameplay. Cấp là mốc mở chiêu trong `skill.level`, không phải paint ID. Giữ scale/gốc, khung pose 192×192.
+
+| Kiếm — cấp mở / paint ID | Cung — cấp mở / paint ID |
+| --- | --- |
+| [cơ bản — Lv1 / 0](combat/sword-basic.gif) | [Uzusa — Lv10 / 16](combat/bow-basic.gif) |
+| [Hiyoko — Lv10 / 1](combat/hiyoko.gif) | [Kinkinsa — Lv20 / 17](combat/kinkinsa-17.gif) |
+| [Jizokuzan — Lv20 / 2](combat/jizokuzan-2.gif) | [Sogekihei — Lv25 / 37](combat/sogekihei-37.gif) † |
+| [Kakyuu — Lv25 / 35](combat/kakyuu-35.gif) † | [Nikinkinsa — Lv30 / 18](combat/nikinkinsa-18.gif) |
+| [X Zangeki — Lv30 / 3](combat/x-zangeki-3.gif) | [Joutenhitomi — Lv35 / 40](combat/joutenhitomi-40.gif) † |
+| [Raikou — Lv35 / 38](combat/raikou-38.gif) † | [Kogosa — Lv40 / 19](combat/kogosa-19.gif) |
+| [Hihebun — Lv40 / 4](combat/hihebun.gif) | [Chousoukinkinsa — Lv50 / 20](combat/chousoukinkinsa.gif) |
+| [Choukouhirenzo — Lv50 / 5](combat/choukouhirenzo-5.gif) | [Totaaigo — Lv60 / 45](combat/totaaigo-45.gif) † |
+| [Maajizangeki — Lv70 / 46](combat/maajizangeki-46.gif) | [Furoozunkyuusen — Lv70 / 50](combat/furoozunkyuusen.gif) |
+| [Ikkakujuu — Lv80 / 58](combat/ikkakujuu.gif) | [Aisu Meiku — Lv80 / 61](combat/aisu-meiku-61.gif) |
+| [Kage Bunshin — Lv90 / 52](combat/kage-bunshin-52.gif) † | [Kage Bunshin — Lv90 / 55](combat/kage-bunshin-55.gif) † |
+
+Không dựng skill cấp 100/120 hoặc custom. Năm nội tại không có paint riêng: Amagedon (15), Shuurai (45), Pawaraikou (60), Washihitomi (15), Kyshouma (45); ghi trong manifest, không tạo animation giả.
+
+† Mẫu hỗ trợ/nội tại: chỉ xem pose/effect nguồn, không gán impact lên quái hoặc suy ra cơ chế gameplay. Chiêu tấn công giữ đủ pose, effect đuôi, tên bay, impact và hồi thế; Jizokuzan Fly nối pose vung kiếm cho đủ đuôi. Chém cơ bản chỉ effect 16, không trộn Hiyoko.
+
+## Quái và sáu đối chiếu không mục tiêu / trúng mục tiêu
+
+[Bù nhìn 0](mobs/mob-0.gif) cho training; [Nấm độc 53](mobs/mob-53.gif), [Sói xanh 178](mobs/mob-178.gif), [Huyền nhãn phong 134](mobs/mob-134.gif): bộ đã được người dùng chọn.
+Tham khảo cho silhouette Nấm Linh/Sói/Ong Giáp; không thay dàn quái canonical của Huyền Lộ.
+
+1. [Kiếm cơ bản → Bù nhìn](combat/compare-0-mob-0-x1.gif).
+2. [Cung cơ bản → Bù nhìn](combat/compare-16-mob-0-x1.gif).
+3. [Kiếm cơ bản → Sói xanh](combat/compare-0-mob-178-x1.gif).
+4. [Cung cơ bản → Huyền nhãn phong](combat/compare-16-mob-134-x1.gif).
+5. [Ikkakujuu 58 → Nấm độc](combat/compare-58-mob-53-x1.gif).
+6. [Chousoukinkinsa 20 → ba Nấm độc](combat/compare-20-mob-53-x3.gif).
+
+Lớp: quái → carry → lower → upper → head → vũ khí action → source VFX 0→1→2 → tên → impact. Đầu trên tay và điểm ngắm theo silhouette là chỉnh theo yêu cầu; Bù nhìn ngắm bia ngực (chân −45 px). Impact vẫn neo chân. Xem [SOURCE](SOURCE.md).
+Nhịp 100 ms để xem; giữ chuyển động homing/mốc resolve client, thêm một mẫu tên chạm tâm ngắm. Ba mục tiêu dùng một projectile chính rồi cùng impact; không damage/Hit/Death giả.
+
+## Dựng và kiểm
+
+Từ root repo, cần Python/Pillow và Aseprite CLI; lệnh `verify.py` không cần nguồn local:
+
+```sh
+python art-source/references/nso/tools/build.py
+python art-source/references/nso/tools/verify.py
+python tools/check_doc_links.py
+git diff --check
+```
+
+[Manifest](manifest.json): mapping, hash, timing, coverage. Artwork NSO **chưa xác minh quyền phân phối**; không áp giấy phép dự án.

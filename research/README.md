@@ -13,6 +13,12 @@ Keep these implementation insights from the NSO reference investigation. The [do
 | Map, mob and effect assets use different metadata and slicing layouts; an atlas is not its own gameplay definition. | Use Unity authoring/definitions and stable IDs; inspect real frame bounds, anchors and timing rather than assuming one grid or state count for all assets. | [Art/runtime integration](../docs/02-technical/gameplay-runtime.md#art-contract) |
 | Reference clients use hardware-specific rendering and simulation shortcuts. | Keep Dedicated authority and one source for Client/Server maps. Use one world-art source resolution and validate camera/output scaling rather than creating four parallel resolution sets. | [Architecture](../docs/02-technical/gameplay-runtime.md#architecture-discipline) |
 
+## Shared NSO visual study
+
+The [shared study](../art-source/references/nso/README.md) contains density-3 previews and four editable Aseprite masters: all 30 poses, four Head parts (23 default), 22 sword/bow paints unlocked through level 90, 18 nonempty Fly branches and six miss/hit comparisons. Bù nhìn 0 plus user-selected Nấm độc 53, Sói xanh 178 and Huyền nhãn phong 134 are visual references; they do not replace Huyền Lộ's canonical mobs. PNG/GIF/master files use LFS and work without local research; rebuilding needs the unchanged SQL/PNG sources and Java 1.4.8 client.
+
+The [source note](../art-source/references/nso/SOURCE.md) owns composition rules, verified alpha exceptions and user-directed review overrides for head order, silhouette aim, Fly target platforms and Jizokuzan's tail. The [manifest](../art-source/references/nso/manifest.json) records mappings, source hashes and coverage. Review timing/geometry do not prove combat behavior or pass P01/P02/P03, and do not change production resolution/PPU. PC 2.1.9 parity and artwork redistribution rights remain unverified; research sources remain local.
+
 ## Questions resolved by project owners
 
 Consult the owners for movement/air-cast permissions, action cancellation, target bounds/LoS, mob Return/Hybrid behavior, loot ownership and durable recovery. Reference behavior is evidence to inspect, not a default that closes an OPEN decision. Shader-based water, minimaps, extra archetypes and networking shortcuts require an actual project requirement before implementation.
