@@ -10,6 +10,7 @@ import build
 
 class PainterChecks(unittest.TestCase):
     def fixture(self, pid, entries, projectile=False):
+        entries = [dict(e, adx=e.get("adx", 0)) for e in entries]
         draws = [{"role": "weapon-action", "image": 1,
                   "x": build.ORIGIN[0] + 50, "y": build.ORIGIN[1] - 50}]
         frames = [{"draws": draws, "duration": 100} for _ in entries]
@@ -120,8 +121,8 @@ class PainterChecks(unittest.TestCase):
         self.assertEqual([build.target_aim(mid, 750, 600) for mid in (0, 53, 178, 134)],
                          [(750, 555), (738, 579), (714, 564), (741, 564)])
 
-    def test_fly_target_and_impact_share_raised_platform(self):
-        entry = {"arrowId": 1}
+    def test_bow_fly_keeps_target_and_impact_on_ground(self):
+        entry = {"arrowId": 1, "adx": 0}
         with patch.object(build, "action", return_value=[{"draws": [], "duration": 100}]), \
              patch.object(build, "actor", return_value={"draws": [], "duration": 100}), \
              patch.object(build, "fragment", return_value=Image.new("RGBA", (60, 60), "white")), \
@@ -130,11 +131,23 @@ class PainterChecks(unittest.TestCase):
              patch.dict(build.TEMPLATES, {16: {"weapon": 14}}):
             _, hit, timing = build.encounter(16, 0, 1, [], {}, {9: [{"id": 2}]},
                 {1: [1, 2, 3]}, {16: {"fly": [entry], "impact": 9}}, "fly")
-        self.assertEqual(timing["target_feet"], [(750, 528)])
-        self.assertEqual(timing["target_aim"], [750, 483])
+        self.assertEqual(timing["target_feet"], [(750, 600)])
+        self.assertEqual(timing["target_aim"], [750, 555])
         impact = next(d for d in hit[1]["draws"] if d["role"] == "target-impact")
-        self.assertEqual(impact["y"] + 60, 528)
-        self.assertEqual(hit[1]["target_platform"], [699, 801, 528])
+        self.assertEqual(impact["y"] + 60, 600)
+        self.assertNotIn("target_platform", hit[1])
+
+    def test_maajizangeki_fly_ring_uses_forward_stand_anchor_without_mutating_source(self):
+        entry = {"status": 23, **{f"effS{c}Id": 94 if c == 0 else 0 for c in range(3)},
+                 **{f"e{c}{axis}": 0 for c in range(3) for axis in ("dx", "dy")}}
+        with patch.object(build, "actor", return_value={"draws": [], "duration": 100}), \
+             patch.object(build, "fragment", return_value=Image.new("RGBA", (12, 12), "white")), \
+             patch.dict(build.TEMPLATES, {46: {"weapon": 12}}):
+            frames = build.action(46, [], {}, {94: [{"id": 1, "dx": 0, "dy": -16}]},
+                                  {46: {"fly": [entry]}}, "fly")
+        ring = frames[0]["draws"][0]
+        self.assertEqual((ring["x"] + 6, ring["y"] + 6), (555, 474))
+        self.assertEqual((entry["e0dx"], entry["e0dy"]), (0, 0))
 
     def test_wolf_178_uses_its_client_cycle(self):
         with patch.object(build, "mob_image", return_value=Image.new("RGBA", (150, 120))):
@@ -154,6 +167,10 @@ class PainterChecks(unittest.TestCase):
         self.assertEqual(timing["release_steps"], [1, 4])
         self.assertEqual(timing["impact_steps"], [9])
         self.assertFalse(any(d["role"] == "target-impact" for f in hit[:9] for d in f["draws"]))
+
+    def test_large_arrow_gets_flight_room_after_its_forward_launch(self):
+        _, _, timing = self.fixture(67, [{"arrowId": 1, "adx": 85}], True)
+        self.assertEqual(timing["target_feet"], [(885, 600)])
 
 
 if __name__ == "__main__":

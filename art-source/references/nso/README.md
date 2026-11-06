@@ -9,9 +9,9 @@ Master: [character](editable/character.aseprite), [sword](editable/sword.aseprit
 [Nghỉ](character/idle.gif) · [chạy](character/run.gif) · [nhảy/rơi](character/jump-fall.gif) · [phản ứng 21](character/reaction-21.gif).
 [Trái/phải](character/facing.png) · [tách lớp](character/layers.png) · [carry kiếm/cung](character/carry.png) · [PNG alpha](character/idle.png).
 
-## Kiếm/Cung đến cấp 90 — 22 mẫu có paint
+## Kiếm/Cung đến cấp 100 — 24 mẫu có paint
 
-[Tổng quan kiếm](combat/sword-overview.png) · [tổng quan cung](combat/bow-overview.png). Mỗi ô là một GIF riêng có Stand/Fly khi nguồn có; Fly rỗng ghi rõ. Fly nâng người/VFX/tên và Bù nhìn cùng 72 px; bục mục tiêu/vạch đất là guide minh hoạ. Không tự nâng quái trong gameplay. Cấp là mốc mở chiêu trong `skill.level`, không phải paint ID. Giữ scale/gốc, khung pose 192×192.
+[Tổng quan kiếm](combat/sword-overview.png) · [tổng quan cung](combat/bow-overview.png). Mỗi ô là một GIF riêng có Stand/Fly khi nguồn có; Fly rỗng ghi rõ. Fly nâng người/VFX/tên 72 px; kiếm có Bù nhìn trên bục, cung bắn chéo xuống Bù nhìn dưới đất. Bục/vạch đất chỉ là guide. Cấp là mốc mở chiêu trong `skill.level`, không phải paint ID. Giữ scale/gốc, khung pose 192×192.
 
 | Kiếm — cấp mở / paint ID | Cung — cấp mở / paint ID |
 | --- | --- |
@@ -25,11 +25,12 @@ Master: [character](editable/character.aseprite), [sword](editable/sword.aseprit
 | [Choukouhirenzo — Lv50 / 5](combat/choukouhirenzo-5.gif) | [Totaaigo — Lv60 / 45](combat/totaaigo-45.gif) † |
 | [Maajizangeki — Lv70 / 46](combat/maajizangeki-46.gif) | [Furoozunkyuusen — Lv70 / 50](combat/furoozunkyuusen.gif) |
 | [Ikkakujuu — Lv80 / 58](combat/ikkakujuu.gif) | [Aisu Meiku — Lv80 / 61](combat/aisu-meiku-61.gif) |
-| [Kage Bunshin — Lv90 / 52](combat/kage-bunshin-52.gif) † | [Kage Bunshin — Lv90 / 55](combat/kage-bunshin-55.gif) † |
+| [Kage Bunshin — Lv90 / 52](combat/kage-bunshin-52.gif) † | [Kage Bunshin — Lv90 / 55](combat/kage-bunshin-52.gif) † |
+| [Enko Bakusatsu — Lv100 / 64](combat/enko-bakusatsu-64.gif) | [Kogoraseru — Lv100 / 67](combat/kogoraseru-67.gif) |
 
-Không dựng skill cấp 100/120 hoặc custom. Năm nội tại không có paint riêng: Amagedon (15), Shuurai (45), Pawaraikou (60), Washihitomi (15), Kyshouma (45); ghi trong manifest, không tạo animation giả.
+64/67 được bổ sung theo yêu cầu, nguồn ghi Lv100; không đổi nhãn thành Lv90. Bỏ custom 120 (70/73); hai bản Kage dùng chung một GIF so Kiếm/Cung. Năm nội tại không có paint riêng: Amagedon (15), Shuurai (45), Pawaraikou (60), Washihitomi (15), Kyshouma (45); ghi trong manifest, không tạo animation giả.
 
-† Mẫu hỗ trợ/nội tại: chỉ xem pose/effect nguồn, không gán impact lên quái hoặc suy ra cơ chế gameplay. Chiêu tấn công giữ đủ pose, effect đuôi, tên bay, impact và hồi thế; Jizokuzan Fly nối pose vung kiếm cho đủ đuôi. Chém cơ bản chỉ effect 16, không trộn Hiyoko.
+† Mẫu hỗ trợ/nội tại: chỉ xem pose/effect nguồn, không gán impact lên quái hoặc suy ra cơ chế gameplay. Jizokuzan Fly nối pose đuôi; Maajizangeki Fly sửa vòng về phía trước theo Stand vì offset nguồn local lệch. Hihebun Fly mở khác Stand; chưa xác minh dữ liệu Teamobi gốc. Chém cơ bản chỉ effect 16, không trộn Hiyoko.
 
 ## Quái và sáu đối chiếu không mục tiêu / trúng mục tiêu
 
@@ -56,5 +57,4 @@ python art-source/references/nso/tools/verify.py
 python tools/check_doc_links.py
 git diff --check
 ```
-
 [Manifest](manifest.json): mapping, hash, timing, coverage. Artwork NSO **chưa xác minh quyền phân phối**; không áp giấy phép dự án.

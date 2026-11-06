@@ -15,16 +15,21 @@ def main():
     data = json.loads((HERE / "manifest.json").read_text())
     assert data["density"] == data["coordinate_scale"] == 3
     assert len(data["poses"]) == 30 and data["head_parts"] == [2, 23, 24, 25]
-    assert set(map(int, data["actions"])) == {0, 1, 2, 3, 4, 5, 16, 17, 18, 19, 20, 35, 37, 38, 40, 45, 46, 50, 52, 55, 58, 61}
-    assert sum(a["weapon"] == 12 for a in data["actions"].values()) == 11
-    assert sum(a["weapon"] == 14 for a in data["actions"].values()) == 11
-    assert data["skill_scope"]["max_unlock_level"] == 90
-    assert all(a["unlock_level"] <= 90 for a in data["actions"].values())
+    assert set(map(int, data["actions"])) == {0, 1, 2, 3, 4, 5, 16, 17, 18, 19, 20, 35, 37, 38, 40, 45, 46, 50, 52, 55, 58, 61, 64, 67}
+    assert sum(a["weapon"] == 12 for a in data["actions"].values()) == 12
+    assert sum(a["weapon"] == 14 for a in data["actions"].values()) == 12
+    assert data["skill_scope"]["max_unlock_level"] == 100
+    assert all(a["unlock_level"] <= 100 for a in data["actions"].values())
+    assert data["skill_scope"]["excluded_paints"] == [70, 73]
+    assert data["actions"]["52"]["preview"] == data["actions"]["55"]["preview"]
+    assert data["actions"]["58"]["target_feet"] == [[759, 600]]
+    assert data["actions"]["64"]["target_feet"] == [[831, 600]]
+    assert data["actions"]["67"]["target_feet"] == [[885, 600]]
     assert set(data["skill_scope"]["unpainted_templates"]) == {"2", "8", "29", "35", "55"}
     assert len(data["encounters"]) == 6 and set(data["mob_selection"]) == {"0", "53", "178", "134"}
     assert data["mob_selection"]["178"]["review_cycle"] == [0, 1, 2, 3, 4]
     assert set(data["alpha_exceptions"]) == {"222", "247", "248", "250", "301", "878", "1038"}
-    assert {pid for pid, a in data["actions"].items() if not a["fly"]} == {"52", "55", "58", "61"}
+    assert {pid for pid, a in data["actions"].items() if not a["fly"]} == {"52", "55", "58", "61", "64", "67"}
     for action in data["actions"].values():
         master = data["masters"]["sword" if action["weapon"] == 12 else "bow"]
         fly_tag = action["tag"] + "-fly"
@@ -34,12 +39,13 @@ def main():
             assert fly["branch"] == "fly" and fly["source_origin"] == [480, 528] and fly["ground_y"] == 600
             if action["type"] == 1:
                 assert action["source_origin"] == [480, 600]
-                assert fly["target_feet"] == [[x, y - 72] for x, y in action["target_feet"]]
-                assert fly["target_context"] == "Raised platform guide; no auto-lift mechanic"
+                lift = 72 if action["weapon"] == 12 else 0
+                assert fly["target_feet"] == [[x, y - lift] for x, y in action["target_feet"]]
+                assert fly["target_context"] == ("Raised platform guide; no auto-lift mechanic" if lift else "World-position fixture")
                 assert fly["release_steps"] == [n for n, s in enumerate(action["fly"]) if s["arrowId"]]
                 assert fly["impact_steps"][0] == fly["contact_step"]
                 if fly["release_steps"]:
-                    assert fly["target_aim"] == [750, 483] and action["target_aim"] == [750, 555]
+                    assert fly["target_aim"] == action["target_aim"] == [750, 555]
             else:
                 assert fly["targets"] == 0 and fly["contact_step"] is None
         else:
@@ -61,6 +67,8 @@ def main():
     media = {str(p.relative_to(HERE)) for folder in ("character", "combat", "mobs", "editable")
              for p in (HERE / folder).iterdir() if p.is_file()}
     assert media == set(data["outputs"]), ("Unselected/missing outputs", media ^ set(data["outputs"]))
+    assert len(media) == 50 and sum(name.endswith(".gif") for name in media) == 37
+    assert "combat/kage-bunshin-55.gif" not in media
     for path in (HERE / "README.md", HERE / "SOURCE.md"):
         for target in re.findall(r"\[[^\]\n]*\]\(([^)\s]+)\)", path.read_text()):
             if "://" not in target:

@@ -88,17 +88,17 @@ def load():
         template["unlock_level"] = levels[tid]
     for pid, skill in skills.items():
         template = templates[skill["skill_id"]]
-        if template["unlock_level"] <= 90 and (pid == 0 or template["class"] in (1, 4)):
+        if template["unlock_level"] <= 100 and (pid == 0 or template["class"] in (1, 4)):
             TEMPLATES[pid] = dict(template, weapon=12 if pid == 0 or template["class"] == 1 else 14)
             if pid not in PAINTS:
                 label = re.sub(r"^(Chiêu |Nhẫn thuật )", "", template["name"])
                 label = unicodedata.normalize("NFKD", label.lower().replace("đ", "d")).encode("ascii", "ignore").decode()
                 PAINTS[pid] = re.sub(r"[^a-z0-9]+", "-", label).strip("-") + f"-{pid}"
-    assert set(PAINTS) == {0, 1, 2, 3, 4, 5, 16, 17, 18, 19, 20, 35, 37, 38, 40, 45, 46, 50, 52, 55, 58, 61}
-    assert len(TEMPLATES) == len(PAINTS) == 22
+    assert set(PAINTS) == {0, 1, 2, 3, 4, 5, 16, 17, 18, 19, 20, 35, 37, 38, 40, 45, 46, 50, 52, 55, 58, 61, 64, 67}
+    assert len(TEMPLATES) == len(PAINTS) == 24
     painted = {skills[pid]["skill_id"] for pid in PAINTS}
     UNPAINTED.update({str(tid): template for tid, template in templates.items()
-                     if template["class"] in (1, 4) and template["unlock_level"] <= 90 and tid not in painted})
+                     if template["class"] in (1, 4) and template["unlock_level"] <= 100 and tid not in painted})
     mobs = {}
     for line in table(sql, "monster").splitlines():
         match = re.match(r"\((\d+), '([^']+)', ([^']+), '\[", line)
@@ -180,6 +180,9 @@ def action(pid, poses, parts, effects, skills, branch="stand"):
             for ch in range(3):
                 if entry[f"effS{ch}Id"]:
                     active[ch] = {"id": entry[f"effS{ch}Id"], "index": 0, "dx": 0, "dy": 0}
+                    if pid == 46 and branch == "fly" and entry[f"effS{ch}Id"] == 94:
+                        # Review correction: local Fly zeroes the ring offset; use Stand's forward anchor.
+                        active[ch]["dx"], active[ch]["dy"] = 25, -2
         for ch, state in sorted(active.items()):
             if entry:
                 for axis in ("dx", "dy"):
@@ -331,8 +334,13 @@ def encounter(pid, mid, count, poses, parts, effects, arrows, skills, branch="st
     entries = skills[pid][branch]
     releases = [i for i, s in enumerate(entries) if s["arrowId"]]
     ranged = bool(releases)
-    target_x = ORIGIN[0] + (270 if ranged else max(80, mob_image(mid, 0).width // 2 + 36))
-    foot = origin[1] - (45 if mid == 134 else 0)
+    # Dragon sample centers at the client's dispatch tick; stage geometry, not a hit rule.
+    distance = {58: 279, 64: 351}.get(pid, max(80, mob_image(mid, 0).width // 2 + 36))
+    if ranged:
+        distance = max(270, max(entries[r]["adx"] for r in releases) * SCALE + 150)
+    target_x = ORIGIN[0] + distance
+    raised_target = branch == "fly" and TEMPLATES[pid]["weapon"] == 12 and mid != 134
+    foot = (origin[1] if raised_target else ORIGIN[1]) - (45 if mid == 134 else 0)
     spacing = max(105, mob_image(mid, 0).width + 12)
     target_xs = [target_x + i * spacing for i in range(count)]
     if ranged:
@@ -353,6 +361,8 @@ def encounter(pid, mid, count, poses, parts, effects, arrows, skills, branch="st
         assert contact_steps, (pid, "No artwork reaches target")
         # nameBK.r calls k at aK == length-length/3 when no projectile is active.
         hit = len(entries) - len(entries) // 3
+        if pid in (58, 64):
+            assert hit in contact_steps, (pid, "Dragon does not reach fixture at source dispatch")
         impact_steps = [hit]
     samples = effects[skills[pid]["impact"]]
     assert samples and all(fragment(s["id"]).getbbox() for s in samples)
@@ -362,7 +372,7 @@ def encounter(pid, mid, count, poses, parts, effects, arrows, skills, branch="st
         f = raw[tick] if tick < len(raw) else actor(12 if branch == "fly" else 0, poses, parts,
                                                    weapon=TEMPLATES[pid]["weapon"], origin=origin)
         empty, target = dict(f, draws=list(f["draws"])), dict(f, draws=list(f["draws"]))
-        if branch == "fly" and mid != 134:
+        if raised_target:
             target["target_platform"] = [target_x - mob_image(mid, 0).width // 2 - 12,
                                          target_xs[-1] + mob_image(mid, 0).width // 2 + 12, foot]
         if ranged and tick >= releases[0]:
@@ -399,7 +409,7 @@ def encounter(pid, mid, count, poses, parts, effects, arrows, skills, branch="st
         "target_feet": [(x, foot) for x in target_xs],
         "impact_anchor": "bottom-center at target feet; no effect sample offset",
         "branch": branch, "projectile_samples": flights if ranged else {},
-        "target_context": "Raised platform guide; no auto-lift mechanic" if branch == "fly" and mid != 134 else "World-position fixture",
+        "target_context": "Raised platform guide; no auto-lift mechanic" if raised_target else "World-position fixture",
         "timing": "nameBK dispatch / nameCS motion with review aim + terminal contact sample; 100ms ticks; no combat validation",
         "multi_target": "One primary projectile, simultaneous target impacts; nameCT random connecting lines omitted"}
 
@@ -571,10 +581,16 @@ def main():
         cases[name] = hit
         if skills[pid]["fly"]:
             cases[name + "-fly"] = fly
-        gif(HERE / f"combat/{name}.gif", hit, f"{name} / paint {pid}", fly if skills[pid]["fly"] else None,
-            ("Stand paint", "Fly • cao 72 px / bục mục tiêu" if TEMPLATES[pid]["type"] == 1 else "Fly • cao 72 px") if skills[pid]["fly"] else ("Stand • Fly rỗng trong nguồn",), ground=True)
+        if pid == 52:
+            bow_clone = action(55, poses, parts, effects, skills) + [actor(0, poses, parts, weapon=14)] * 4
+            gif(HERE / f"combat/{name}.gif", hit, "Kage Bunshin / paint 52 + 55", bow_clone,
+                ("Kiếm • nguồn không có Fly", "Cung • nguồn không có Fly"), ground=True)
+        elif pid != 55:
+            fly_label = "Fly • cao 72 px" + (" / bục mục tiêu" if TEMPLATES[pid]["weapon"] == 12 and TEMPLATES[pid]["type"] == 1 else "")
+            gif(HERE / f"combat/{name}.gif", hit, f"{name} / paint {pid}", fly if skills[pid]["fly"] else None,
+                ("Stand paint", fly_label) if skills[pid]["fly"] else ("Stand • Fly rỗng trong nguồn",), ground=True)
         action_data[str(pid)] = {**skills[pid], **TEMPLATES[pid], **timing,
-                               "fly_preview": fly_timing, "preview": f"combat/{name}.gif", "tag": name}
+                               "fly_preview": fly_timing, "preview": f"combat/{PAINTS[52] if pid == 55 else name}.gif", "tag": name}
         # Check independent fragment anchors against a reflected complete canvas for every sample.
         for f in hit + (fly if skills[pid]["fly"] else []):
             box = bounds([f, mirror(f)])
@@ -591,7 +607,7 @@ def main():
     for name, cases in (("sword", sword), ("bow", bow)):
         master(name, cases)
         representatives = []
-        for tag, frames in [(t, f) for t, f in cases.items() if not t.endswith("-fly") and not t.startswith("compare-")]:
+        for tag, frames in [(t, f) for t, f in cases.items() if not t.endswith("-fly") and not t.startswith("compare-") and t != PAINTS[55]]:
             f = max(frames, key=lambda f: sum(image_for(d).width * image_for(d).height for d in f["draws"] if d["role"].startswith("source-vfx")))
             box = bounds(frames)
             im = compose(f, (box[2] - box[0], box[3] - box[1]), box[:2])
@@ -601,14 +617,21 @@ def main():
     manifest = {"purpose": "Third-party NSO visual reference; not Huyen Lo production/combat evidence",
         "density": SCALE, "coordinate_scale": SCALE, "character_canvas": [192, 192],
         "default_head": 23, "head_parts": [2, 23, 24, 25], "poses": poses,
-        "skill_scope": {"max_unlock_level": 90, "unpainted_templates": UNPAINTED,
-                        "excluded_paints": [64, 67, 70, 73]},
+        "skill_scope": {"max_unlock_level": 100, "unpainted_templates": UNPAINTED,
+                        "excluded_paints": [70, 73], "shared_preview": {"55": "52"}},
         "review_overrides": {"body_order": "weapon-back/lower/upper/head; user requested face above arms",
             "aim_offsets_px": AIM_OFFSETS, "arrow_contact": "Added terminal sample at silhouette aim; resolve one review tick later",
-            "fly_target": "Dummy on platform at foot528; source and target raised72px together; platform is GIF guide only, not master artwork",
+            "fly_target": "Sword dummy on platform at foot528; bow aims diagonally at ground dummy foot600; platform GIF guide only",
+            "long_range_targets": "Dragon58 at279px and64 at351px: VFX centers at source dispatch; arrows get at least150px after forward launch; fixture only",
             "effect_tail_pose": "Hold last source pose until tail ends; paint2 Fly maps omitted Stand tail poses17..20 to air26..29, then holds29",
             "branch_differences": {"4": "Fly starts effect33 at caster, Stand starts3; Fly14 vs Stand23 source entries, not missing artwork",
-                                   "46": "Fly starts effect94 at caster with zero offset; Stand starts it at step3 offset25,-2; do not move source ring to target"}},
+                                   "46": "Local Fly starts94 with offset0,0 vs Stand25,-2; review corrects Fly to25,-2, retaining caster-relative source VFX"}},
+        "source_issues": {"original_data": "Local server paint data is not verified Teamobi original data; JAR supplies painter logic, not bundled nj_skill",
+            "46": "Forward ring zeroed in local Fly: visual inconsistency corrected in review; official intent unverified",
+            "4": "Fly opener33 differs from Stand3; retained with source discrepancy reported, official intent unverified",
+            "2": "Fly11 poses vs15-sample weapon effect6; review completes omitted swing tail",
+            "64_67": "User explicitly added these source-level100 attacks; both have empty Fly",
+            "70_73": "Custom level120 paints reuse64/67 Stand/Fly but change impact IDs; excluded, not claimed pixel-identical"},
         "tools": {"python": platform.python_version(), "pillow": PIL_VERSION,
                   "aseprite": subprocess.check_output(["aseprite", "--version"], text=True).strip()},
         "parts": {str(i): parts[i] for i in (0, 1, 2, 12, 14, 23, 24, 25)},
@@ -632,9 +655,9 @@ def main():
             for branch in ("stand", "fly") for step in s[branch] if step["arrowId"]})},
         "sources_sha256": SOURCES, "masters": MASTERS, "outputs": OUTPUTS,
         "timing": "100ms illustrative samples; idle holds preserve client phase ratio; no measured simulation cadence",
-        "limitations": ["PC 2.1.9 parity unverified", "No Unity camera, gameplay or combat validation", "Artwork redistribution rights unverified; no project artwork license applies", "No artificial damage numbers or Hit/Death animation; target reactions omitted", "Multi-target membership is a fixture; nameCT random connecting lines omitted", "Effect tails and paint2 Fly swing completion are review additions beyond the source pose list", "Fly held72px above ground; target on raised platform guide; fall12 only after source effects finish; no simulated jump or landing", "Head order and silhouette aim are user-directed review overrides, not original client parity", "Miss column continues a projectile for comparison; a real NSO cast requires a target"]}
+        "limitations": ["PC 2.1.9 parity and Teamobi original paint data unverified", "No Unity camera, gameplay or combat validation", "Artwork redistribution rights unverified; no project artwork license applies", "No artificial damage numbers or Hit/Death animation; target reactions omitted", "Multi-target membership is a fixture; nameCT random connecting lines omitted", "Effect tails and paint2 Fly swing completion are review additions beyond the source pose list", "Fly held72px above ground; only sword target raised on platform guide; bow shoots toward ground; fall12 after source effects; no jump physics", "Head order, silhouette aim and paint46 Fly ring offset are review corrections, not original client parity", "Miss column continues a projectile for comparison; a real NSO cast requires a target"]}
     (HERE / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
-    print(f"Built {len(OUTPUTS)} outputs, 30 poses, 4 heads, {len(action_data)} actions through level 90, 6 encounters, 4 masters")
+    print(f"Built {len(OUTPUTS)} outputs, 30 poses, 4 heads, {len(action_data)} actions through level 100, 6 encounters, 4 masters")
 
 
 if __name__ == "__main__":
