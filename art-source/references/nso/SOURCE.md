@@ -52,8 +52,10 @@ Mẫu218 được chỉnh khả năng đọc mặt theo yêu cầu ngày2026-11-
 
 ## Giao diện bổ sung 2026-11-08
 
-[Bộ UI](ui/README.md) khảo sát đủ tám nhóm, giữ 27 PNG Java nguyên byte, 19 texture PC mức 3 giải mã nguyên pixel và 17 Small/3. Hai ảnh nhân vật/map dùng lại kho hiện có. [Manifest riêng](ui/manifest.json) giữ hash, texture path ID, glyph metrics, binding item/skill, trích đoạn mã và mapping từng nhóm sang ảnh.
+[Bộ UI](ui/README.md) hiện có 127 asset records: 38 PNG Java, 19 texture PC mức 3, một marker PC native1, 64 Small/3 và năm tham chiếu dùng lại nhân vật/map. Giữ nguyên 65 record cũ; phần thêm chỉ phục vụ các demo hiện có. [Manifest riêng](ui/manifest.json) giữ 70 record bằng chứng, glyph metrics, binding, hash và lựa chọn nguồn.
 
-Bảng màn hình minh họa cấu trúc Java local, khung/font nearest ×3 và icon Small/3; có chỉnh bố cục, rig và số liệu mẫu. Mảnh PC chỉ để so art, chưa xác minh layout/logic IL2CPP hoặc parity với Java. JAR manifest ghi 1.4.8 nhưng code login còn literal 1.8.0. Không gọi các bảng là screenshot runtime hoặc UI game chính đã duyệt.
+Các view dựng trên viewport 1920×1080, theo nhánh mở/vẽ Java đã đọc; không tự kéo khung/ô hoặc ép mọi màn có panel phải. Giữ HUD trên/skill ngang, khung 175/310, thẻ menu ngang và ngoại lệ thông tin trang bị. Số liệu/rig/camera mẫu được ghi riêng. Đây chưa là screenshot PC2.1.9, chưa xác minh IL2CPP/parity với JAR local (manifest1.4.8, login literal1.8.0), chưa là UI Huyền Lộ được duyệt.
 
-SQL item39 “Giầy cấp 1 nam” trỏ icon198 hình quyền trượng; Small/1, Small/3 và Big4 đều cho hình đó. Giữ nguồn, để trống ô giày ở bảng trang bị, chưa kết luận lỗi NSO chính thức. Nút “Chuyển đến” đi qua route nhiều bước của client local, không chứng minh teleport tức thời hoặc quyết định UI Na Di Phù. Chi tiết và vùng bằng chứng nằm ở trang bộ UI. Artwork/font vẫn `borrowed-demo`, quyền phân phối chưa xác minh.
+Có ba điểm cần tra trước khi dùng: item39 trỏ icon198 hình quyền trượng; đường mở thẳng Hành trang giữ M175 nhưng aG tính width M−179 âm; Small/3 marker988 có góc vuông, mẫu thay bằng biến thể PC cùng tên path9003 có alpha đúng, phóng nguyên ×3. Giữ nguồn/hash, báo bất nhất thay vì tự sửa cho giống một client đã hoạt động. Chưa xác minh các lỗi này trên dịch vụ NSO chính thức.
+
+Bốn cảnh thời tiết chọn đúng dispatch `DQ → CN`: lá map22/33, tuyết map39/43. Frame/anchor từ nguồn, vị trí/pha dùng seed; ảnh chưa là kiểm chuyển động runtime. “Chuyển đến” của bản local theo route nhiều bước, không quyết định UI Na Di Phù. Chi tiết và giới hạn ở trang bộ UI; artwork/font vẫn `borrowed-demo`.

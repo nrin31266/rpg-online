@@ -699,6 +699,8 @@ Shop has **Buy/Sell tabs above, ItemGrid left, SelectedItemDetails right**. Buy 
 
 Columns/dimensions remain OPEN; 60 slots need responsive scroll/page with visible selection.
 
+The PC item-inspection direction is owned by [Art/UI](../03-art/art-and-visual-production.md#common-ui-kit-và-các-view). Bag, Storage, Shop, equipped slots and Enhance/Transfer selection bind the adjacent details view to the selected context, stable instance/catalog key, snapshot revision and slot role (current/target/preview). Selecting inspects; mutation needs its own command. Clear or refresh details when that entry disappears or changes; never resolve a stale selection by its old list position.
+
 Reuse layout/navigation/slot/icon/quantity/rarity/binding glyphs, stable selection and detail/stat formatters. Buy uses catalog entry IDs; Sell/Bag/Storage use instance/stack IDs, not list indices. Controllers retain their own source/actions/pending; shared viewmodels are display data + allowed actions/reasons. Quantity prevalidation checks integer/available/currency, followed by Server validation.
 
 Mouse/keyboard share semantics; no same-frame modal Confirm; Esc/breadcrumb retains valid selection. Shop has no Learn/Use/Equip; Inventory cannot decide trusted vendor prices.

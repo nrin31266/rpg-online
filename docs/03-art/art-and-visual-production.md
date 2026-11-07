@@ -1054,7 +1054,9 @@ Nguồn icon dự kiến32 × 32 transparent, hiển thị scale nguyên và too
 
 **Đọc từ:** owner design tương ứng, owner kỹ thuật tương ứng. Inventory/Storage/Shop là bố cục và binding dùng chung, không ba bitmap screen. Chọn một style panel/outline/spacing/text; kit không đòi mỗi trạng thái một ảnh mới.
 
-[Tham khảo UI NSO — tám nhóm](../../art-source/references/nso/ui/README.md) có bảng riêng cho HUD, đồ, NPC/quest, shop/rương, kỹ năng/thuộc tính, nâng cấp, bản đồ và đăng nhập/chọn nhân vật; kèm mảnh PC mức 3 và nguồn. Đây là mẫu dựng để thẩm, chưa chốt bố cục Huyền Lộ hoặc thay các yêu cầu bên dưới.
+[Tham khảo UI NSO](../../art-source/references/nso/ui/README.md) giữ bố cục và ngoại lệ đọc từ nguồn, có thêm loot, input/modal, NPC/item/trạng thái và bốn cảnh thời tiết. Phase khảo sát đã khép lại; bản phối tự kéo khung/ô đã bỏ. Ảnh chưa là UI Huyền Lộ được duyệt hoặc bằng chứng runtime.
+
+**Bản PC:** dùng cửa sổ đủ rộng để đọc và thao tác bằng chuột/bàn phím. Khi chọn món trong Hành trang, Rương, Shop hoặc ô trang bị đang đeo, panel thông tin gắn liền bên phải khung chính; không che lưới/preview. Ở Nâng cấp/Chuyển cường hóa, chọn ô món hiện tại, đích hoặc preview thì panel hiện đúng món và vai trò của ô đó. Chọn chỉ để xem; dùng/đeo/tháo/mua/bán/nâng cấp là thao tác riêng. Chữ dài có cuộn, lựa chọn luôn nhìn thấy và không phụ thuộc hover. Đây là yêu cầu UX; kích thước, tỷ lệ, style cuối cùng còn cần thẩm trên PC, không lấy màn nhỏ kéo giãn làm bản chuẩn. Binding theo [UI dùng chung](../02-technical/gameplay-runtime.md#shared-item-ui); kiểm ở P11. Không sửa bản khảo sát NSO để giả rằng nguồn đã có đủ hành vi này.
 
 | Primitive / số thứ tự để đếm kit | Công dụng | States cần có; reuse |
 | --- | --- | --- |

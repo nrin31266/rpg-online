@@ -1,90 +1,92 @@
-# NSO — tham khảo giao diện
+# NSO — khảo sát giao diện và hiệu ứng nhỏ
 
-Bộ này để xem NSO dùng mảnh nào và bố trí từng nhóm màn hình ra sao. Có đủ **tám nhóm**, một bảng tổng quan và một bảng mảnh PC mức 3. Mỗi bảng lớn tách riêng để đọc rõ.
+Bộ tham khảo này giữ cách ghép và bố cục đọc được từ nguồn NSO local. **Đợt khảo sát đã kết thúc; giao diện Huyền Lộ chưa được duyệt bằng các ảnh này.** Bản phối tự nới cửa sổ, tăng ô đồ và đặt panel phải cho mọi màn đã bỏ.
 
-**Ảnh màn hình là bản dựng minh họa cấu trúc đọc từ mã Java local, chưa phải ảnh chụp client chạy thật.** Khung/font Java phóng nearest ×3, icon dùng Small/3 của server local; bố cục có điều chỉnh để đọc rõ, không cam kết khớp từng pixel client. Mảnh PC 2.1.9 được giữ riêng để so nét và hoa văn; chưa xác minh hai phiên bản có cùng bố cục. Bộ này chưa chốt giao diện Huyền Lộ và chưa nhập Unity.
+Các màn dùng viewport **1920×1080**, tương ứng 640×360 pixel logic phóng nearest ×3. Cửa sổ bên trong giữ kích thước của nhánh nguồn: thường 175×200 hoặc 310×200; không kéo thành toàn màn. HUD giữ HP/MP phía trên và skill ngang theo phản hồi. Mỗi trạng thái có ảnh riêng, không ghép nhiều màn nhỏ trong một sheet.
 
-![Tám nhóm giao diện](overview.png)
+Đây là bản dựng có giới hạn từ mã Java, **không phải ảnh chụp client PC 2.1.9 chạy thật**. Mảnh PC dùng riêng để đối chiếu. Vị trí actor, camera, tiền, số lượng và tiến độ là dữ liệu mẫu; không có thao tác hoặc giao dịch thật.
 
-## Mở từng nhóm
+![Tổng quan](overview.png)
 
-| Nhóm | Xem ảnh | Điểm nên quan sát |
+## Xem từng phần
+
+| Phần | Ảnh | Phạm vi đã dựng |
 | --- | --- | --- |
-| 1. HUD | [Trong trận](01-hud.png) | Khung HP/MP/EXP, mục tiêu, ô chiêu đang chọn, phần che hồi chiêu, thời gian trạng thái và thông báo nhận đồ |
-| 2. Hành trang / trang bị | [Hai cửa sổ](02-inventory-equipment.png) | Lưới sáu cột, stack, viền chọn, thông tin món đồ và các slot quanh nhân vật |
-| 3. NPC / nhiệm vụ | [Thoại, lựa chọn, chính tuyến](03-npc-quests.png) | Thoại gắn nhân vật; thẻ lựa chọn; bước nhiệm vụ đã xong/đang làm/chưa tới |
-| 4. Cửa hàng / rương | [Mua đồ và lấy đồ](04-shop-storage.png) | Cùng lưới vật phẩm, đổi tab hành trang để bán/gửi; số lượng và giá trước khi mua |
-| 5. Kỹ năng / tiềm năng | [Hai cửa sổ](05-skills-attributes.png) | Dải icon, thông tin chiêu, cấp yêu cầu, điểm còn lại và dòng thuộc tính đang chọn |
-| 6. Nâng cấp | [Chuẩn bị, xác nhận, kết quả](06-enhancement.png) | Món hiện tại → mức dự kiến, ô đá, chi phí/xác suất và lời nhắc kết quả |
-| 7. Bản đồ / nơi đến | [Bản đồ thế giới](07-map-destinations.png) | Điểm chọn trên bản đồ và nút “Chuyển đến”; xem giới hạn bên dưới trước khi áp vào Na Di Phù |
-| 8. Đăng nhập / nhân vật | [Ô nhập và ba vị trí nhân vật](08-login-characters.png) | Focus ô nhập, mật khẩu, vị trí được chọn, vị trí trống và preview |
+| HUD | [Trong trận](01-hud.png) | HP/MP/EXP, minimap, năm ô skill ngang và phần che hồi chiêu; không dựng pad di chuyển |
+| Đồ | [Hành trang](02-inventory-equipment.png) · [Trang bị](02-equipped.png) | Ô 28 px, stack/selection; trang bị giữ ngoại lệ thông tin ở giữa. Hành trang có bất nhất nguồn bên dưới |
+| NPC / quest | [Menu Tajima](03-npc-quests.png) · [Chính tuyến](03-quest-log.png) | NPC ghép đúng part SQL; thẻ ngang và danh sách tiến độ. Không ghép bubble với menu khi nguồn đã đóng bubble |
+| Shop / rương | [Shop](04-shop-storage.png) · [Rương](04-storage.png) | Lưới trái và vùng thông tin phải của nhánh rộng |
+| Thông tin món khác | [Bình MP](10-item-tooltip.png) · [Cơm nắm](10-food-details.png) | Đổi lựa chọn trong cùng shop; tên và mô tả SQL đổi theo template. Không bịa option instance |
+| Kỹ năng / thuộc tính | [Kỹ năng](05-skills-attributes.png) · [Tiềm năng](05-attributes.png) | Mô tả skill bên dưới dải icon, danh sách điểm tiềm năng; không chuyển thành panel phải |
+| Nâng cấp | [Chuẩn bị](06-enhancement.png) | Món hiện tại/kế tiếp, 18 ô đá và thông tin món; chưa dựng chi phí/xác suất/kết quả khi chưa bind đủ dữ liệu |
+| Bản đồ | [Thế giới](07-map-destinations.png) · [Trong khu](07-local-map.png) | `wm` Java và ma trận 22 ghép `mini_2`; marker là mẫu. [Artwork PC nguyên ảnh](assets/pc3/wm.png) để đối chiếu riêng |
+| Đăng nhập | [Ô nhập](08-login-characters.png) · [Ba card](08-character-select.png) | Input ghép `tf`; card 74×110, gap 25 của nhánh rộng; dùng chung rig mẫu |
+| Menu / modal | [Thẻ menu](09-menu-settings.png) · [Số lượng](10-modals.png) · [Xác nhận](10-confirm.png) | Thẻ cuộn ngang; hộp/input theo công thức chiều rộng viewport. Lệnh auto trong ảnh thuộc bản mod |
+| Chat / kiệt sức / loot | [Chat input](11-chat-zones.png) · [Menu kiệt sức](12-death-loot.png) · [Đồ rơi](12-ground-items.png) | Input dùng chung, ba lựa chọn kiệt sức; icon đồ neo giữa–đáy và mũi tên nền trong suốt |
+| Mảnh để tra | [Kit PC mức 3](parts-pc3.png) · [8 NPC](catalog/npcs-01.png) · [24 item](catalog/items-01.png) · [5 trạng thái](catalog/statuses-01.png) · [Frame hiệu ứng nhỏ](13-weather-feedback.png) | Chỉ giữ mẫu đang dùng trong đợt này; tên catalog giữ nguyên nguồn để tra ID |
 
-[**Mảnh PC mức 3 ở kích thước gốc**](parts-pc3.png) · [Bản đồ thế giới PC nguyên ảnh](assets/pc3/wm.png) · [Mapping, hash và trích đoạn mã](manifest.json).
+## Thời tiết trên map
 
-## Những gì đọc được từ nguồn
+Chọn bốn map đại diện cho làng, rừng, sông băng và kiến trúc phủ tuyết. `nameDQ` gán đúng hiệu ứng cho các ID này; không đoán theo tên map.
 
-**Khung dùng chung.** Phần lớn cửa sổ không có một ảnh nền hoàn chỉnh riêng. `nameEJ` vẽ nền, đường viền và ghép góc; ô vật phẩm cũng được vẽ bằng mã. `tf` gồm sáu slice: trái/giữa/phải thường và trái/giữa/phải focus. `btnl/btnlf` là nút thường/được chọn; `btnlBig0/1` dùng cho các thẻ menu. Vì vậy nên học cách ghép và tái dùng kit, thay vì vẽ tám màn thành tám bitmap.
-
-**HUD.** Client Java có năm ô chiêu. `nameER.a` đặt icon rồi phủ hình chữ nhật xám 18×18, thu phần che theo thời gian; không phải mặt nạ xoay tròn. Trạng thái có icon và thời gian còn lại. Tên mục tiêu, con số, trạng thái và thông báo trong bảng 01 là mẫu tĩnh; chưa tái hiện toàn bộ nhánh focus, hiệu ứng nhấp nháy hoặc cơ chế xếp hàng thông báo.
-
-**Hành trang và trang bị.** Lưới dùng sáu cột, ô chuẩn 28 px logic; vật phẩm có stack lớn hơn một mới in số lượng. Viền trắng và ảnh `select` thể hiện ô chọn. Trang bị NSO bố trí mười vị trí ở hai bên và sáu vị trí bên dưới. Tooltip trong bảng 02 đã dời để dễ đọc, nội dung rút gọn; chưa phải bản port đầy đủ các option của món đồ. Hình nhân vật dùng lại rig mẫu đã có. Hai bên xếp đúng chỉ số nguồn: trái nón/áo/găng/quần/giày, phải vũ khí/vòng cổ/nhẫn/bội/bùa.
-
-**NPC và nhiệm vụ.** Gói phản hồi NPC tách lời thoại và danh sách lựa chọn. Lời thoại gắn actor; lựa chọn được chuyển vào menu dùng chung. Chính tuyến nhận tên, mô tả, bước hiện tại và số đếm từ server, rồi đổi màu từng bước trong cửa sổ có cuộn. Nhận nhiệm vụ, báo cáo và nhận thưởng đi qua nội dung/menu NPC cùng các phản hồi nhiệm vụ; không thấy một cửa sổ “nhận thưởng” cố định áp cho tất cả quest trong nhánh đã đọc. Bảng 03 dùng lời thoại, tiến độ và rig NPC minh họa; không gán rig đó cho Tajima gốc.
-
-**Cửa hàng và rương.** Dùng lại lưới hành trang; shop/rương và hành trang là các tab. Shop mở hành trang để bán, rương mở hành trang để gửi đồ. Nguồn có nhập số lượng và thao tác xác nhận; popup ở bảng 04 rút gọn để xem luồng, chưa khớp tọa độ popup client. Giá, số lượng, tiền đang gửi là số mẫu. Chưa mô phỏng request mua/bán, đổi tiền hoặc dịch chuyển vật phẩm thật.
-
-**Kỹ năng và tiềm năng.** Kỹ năng có dải icon cuộn ngang, điểm còn lại và khung mô tả bên dưới. Nhánh chưa học lấy dữ liệu cấp đầu để hiện yêu cầu; nhánh đã học có cấp hiện tại/cấp kế tiếp. Tiềm năng dùng danh sách bốn thuộc tính và dòng giải thích theo phái. Bảng 05 chỉ chọn một chiêu/thuộc tính để nhìn bố cục; cấp, MP và thời gian hồi là mẫu, không là dữ liệu cân bằng.
-
-**Nâng cấp.** Nhánh đã đọc có món hiện tại, preview mức kế tiếp, lưới 18 ô đá, chi phí và xác suất. Client đổi màu yêu cầu khi thiếu tiền. Chuỗi nguồn có thông báo thành công/thất bại, kể cả trở về cấp thấp hơn. Khung xác nhận và kết quả ở bảng 06 là minh họa bằng lời nhắc nguồn, không chạy nâng cấp hay chứng minh giao dịch. Không port luật rớt cấp hoặc số ô đá vào Huyền Lộ.
-
-**Bản đồ.** `nameDH` có hai chế độ: thế giới bằng ảnh `wm`, và bản đồ khu dùng hình địa hình cùng ký hiệu quái/NPC/người chơi/lối ra. Bảng 07 chỉ dựng cửa sổ thế giới đang pan; [ảnh PC nguyên vẹn](assets/pc3/wm.png) giữ toàn bộ artwork. Điểm Làng Tone dùng map ID 22, tọa độ nguồn **(59,79)**; nút và vị trí nhãn đã bố trí để dễ xem. Bản đồ khu đã trace mã, chưa có ảnh phục dựng trong bộ này.
-
-Nút **“Chuyển đến” trong bản local không đủ để kết luận là teleport tức thời**: nó gọi `nameDH.a(14004) → nameDQ.c → nameDR.run → nameDQ.e`. Nhánh sau tìm tuyến rồi lần lượt xử lý lối ra, NPC và một số vật phẩm đặc biệt. Đây còn là client đã chỉnh sửa; không suy hành vi đó là NSO chính thức.
-
-**Đăng nhập và chọn nhân vật.** Login ghép ô nhập từ `tf`; chọn nhân vật có ba vị trí, viền/fill khác cho vị trí được chọn và ghép hình từ các part. Bảng 08 dùng nhánh ba card không cảm ứng; hai card có dữ liệu mẫu và một card trống. Rig hai card được dùng lại để so bố cục, không là gear của hai tài khoản. Nguồn có nhánh tạo nhân vật từ ô trống, nhưng Huyền Lộ hiện không yêu cầu luồng đó.
-
-## Áp vào Huyền Lộ đến đâu
-
-Có thể lấy cách ghép khung, hoa văn nút, ô chọn, lưới đồ, dải kỹ năng và cách làm rõ hành động chính để thẩm. Tên/tỷ lệ/phong cách cuối cùng vẫn cần chọn theo hướng **kiếm hiệp và tiên hiệp ngang hàng**. Các ràng buộc đang có vẫn nằm ở [Art/UI](../../../../docs/03-art/art-and-visual-production.md#common-ui-kit-và-các-view) và owner thiết kế tương ứng.
-
-- Huyền Lộ giữ ba ô chiêu, sáu slot trang bị, Hành trang 60 ô/Rương 40 ô và Vàng theo thiết kế; số ô/tiền/phái NSO trên ảnh chỉ để nghiên cứu.
-- UI bàn phím/chuột cần chữ, focus và nút đủ rõ; bố cục softkey/cảm ứng của NSO là tham khảo. Font bitmap nhỏ trong bộ này để thấy chất nguồn, chưa là font production.
-- Trạng thái chờ, lỗi và kết quả máy chủ vẫn phải theo [presentation online](../../../../docs/03-art/art-and-visual-production.md#online-presentation); mẫu tĩnh không chứng minh thao tác đã commit.
-- [Na Di Phù](../../../../docs/01-design/items-and-economy.md#timed-fast-travel) đã chốt hướng còn hạn thì dùng không giới hạn. Mở từ vật phẩm hay từ bản đồ vẫn chưa chốt; bảng 07 không quyết định thay lựa chọn đó.
-
-## Tra nguồn và dùng lại mảnh
-
-[Manifest](manifest.json) giữ đủ tám nhóm với ảnh đầu ra, mục đã khảo sát và mã bằng chứng. Từng mục `evidence` có class trong JAR, SHA-256 class, dòng sau decompile và trích đoạn ngắn để đọc lại khi không có `research/`.
-
-| Nhóm | Mã bằng chứng | Điểm vào mã nguồn local |
+| Map | Xem ảnh | Nhánh nguồn |
 | --- | --- | --- |
-| Khung / chữ | `frame`, `bitmap-font` | `nameEJ.a(int,int,int,int,nameGE)`; `nameGA` constructor, glyph draw và bảng ký tự |
-| HUD | `hud-bars`, `hud-status-quest`, `hud-skills`, `cooldown` | `nameBS.a/g/i(nameGE)`; `nameER.a(int,int,nameGE)` |
-| Hành trang / trang bị | `inventory`, `equipment` | `nameBS.a(nameGE,nameAO[])`; `nameBS.j(nameGE)` |
-| NPC / nhiệm vụ | `npc-menu`, `dialogue`, `npc-receive`, `quest-detail` | `nameDI.a`, `nameCO.a`; `nameBE` case 38/39; `nameBS.L(nameGE)` |
-| Shop / rương | `shop`, `storage` | `nameBS.a(nameGE,String[],nameAO[])`; `nameBS.B(nameGE)` |
-| Kỹ năng / tiềm năng | `skills`, `attributes` | `nameBS.n/E(nameGE)` |
-| Nâng cấp | `enhance`, `source-labels` | `nameBS.b(nameGE,String[])`; `nameCP` chuỗi thông báo |
-| Bản đồ / route | `world-map`, `map-points`, `map-route` | `nameDH.a`; `nameDQ.e/c`; `nameDR.run` |
-| Login / nhân vật | `login`, `characters` | `nameDG.a(nameGE)`; `nameBN` constructor, chọn và paint |
+| 22 — Làng Tone | [Lá bay](weather/022-leaves.png) | CN type 1, 10 lá; sheet 16×10, bốn frame |
+| 33 — Rừng Moshio | [Lá trên rừng/cầu nước](weather/033-leaves.png) | Cùng type 1, xem độ rõ trên cây và nền nước |
+| 39 — Sông băng Yamato | [Tuyết ngoài trời](weather/039-snow.png) | CN type 3, nguồn khởi tạo 150–200 hạt; mẫu dùng 175 |
+| 43 — Làng Echigo | [Tuyết trước mái nhà/cây lớn](weather/043-snow.png) | Type 3; độ sâu chọn frame và ảnh hưởng chuyển động |
 
-**Nguồn ảnh:** 27 PNG Java ở `assets/java/` giữ nguyên byte JAR; 19 Texture2D PC mức 3 ở `assets/pc3/` được giải mã giữ pixel RGBA; 17 icon/đuôi thoại trong `assets/icons/` giữ nguyên Small/3. Hai ảnh nhân vật/map dùng link về kho đã có, không sao chép. Tổng 65 asset records; ảnh raw thực nằm ngoài thư mục research bị ignore. ID icon và item/skill tương ứng nằm trong manifest; không suy tên ảnh texture là ID item.
+Các ảnh dùng sprite, frame và anchor của `nameCN`; vị trí/pha được đặt bằng seed để dựng lại ổn định. Tuyết có hạt độ sâu 0 không được vẽ; 175 là số khởi tạo, không phải 175 chấm luôn nhìn thấy. Mã có trôi/rơi, tái sinh hạt và độ lệch theo camera; ảnh tĩnh chưa kiểm cảm giác chuyển động. Crop lấy từ thư viện map đã có, không sao chép raw map hoặc đổi map gốc. Nền xa/parallax vẫn chưa phục dựng. Nhánh đã đọc chỉ xác nhận lá và tuyết; không thêm mưa/sương tự chế. Lửa/spark `nameCH` ở bảng frame là hiệu ứng nhỏ, không mặc nhiên là thời tiết.
 
-**Bất nhất dữ liệu cần lưu ý:** SQL item 39 tên “Giầy cấp 1 nam”, loại giày, nhưng icon 198 là quyền trượng. Small/1, Small/3 và vùng Big4 của JAR đều cho hình quyền trượng; chưa có bằng chứng đây là lỗi bản NSO chính thức. Giữ nguyên mảnh và mapping để tra, để trống ô giày trong bảng trang bị, không tự đoán icon thay thế. `manifest.findings` giữ vùng atlas đối chiếu.
+## Những chỗ nguồn chưa khớp
 
-**Phiên bản:** JAR local có manifest `1.4.8`, trong code login còn literal `1.8.0`; không coi đó là bản Teamobi nguyên vẹn. PC ghi 2.1.9, dữ liệu Unity 2022.3.12f1; chỉ giải mã texture, chưa đọc được logic IL2CPP hoặc đối chiếu runtime. Chưa chứng minh layout Java đúng với PC. Mảnh PC có độ nét/hoa văn riêng, không trộn lặng vào các bảng dựng Java ×3.
+**Chiều rộng thông tin Hành trang.** Phải đọc cả lệnh mở cửa sổ, cờ trạng thái và hàm vẽ. Mở thẳng Hành trang qua `P → W → b` đặt `g=true, t=3`; điều kiện `h()` giữ khung **175**. Sau đó `aG` tính vùng thông tin mặc định bằng `M−179`, tức **−4**. Điều kiện đã đối chiếu cả CFR và bytecode `javap`; chưa chạy client để biết biểu hiện thực tế. Vì vậy ảnh Hành trang không giả lập một panel phải hoạt động. Shop/rương/nâng cấp có đường mở rộng 310 để minh họa vùng phải. Trang bị `t=4` ghi đè sang vùng giữa rộng `M−67`, không cùng cách với shop. Đây là bất nhất của bản local, chưa kết luận NSO chính thức bị lỗi.
 
-**Provenance:** artwork và bitmap font NSO, chủ quyền/phạm vi phân phối chưa xác minh; trạng thái `borrowed-demo` theo [policy dự án](../../../../docs/00-development/tooling-and-assets.md#demo-art-policy). Codex tách/ghép ngày 2026-11-08; chủ dự án là reviewer, bộ UI này đang chờ thẩm. Không AI generation, không gọi tài khoản game hoặc lưu thông tin đăng nhập, không chỉnh bản nguồn local. Chi tiết công cụ và hash file nguồn trong manifest. Nếu dùng tạm cho demo, giữ provenance; tự vẽ/thay hoặc kiểm quyền trước phạm vi phát hành khác.
+**Skill trên HUD.** Mẫu Lv90 dùng năm chiêu tấn công cùng phái Kiếm: Hiyoko/Jizokuzan/X Zangeki/Hihebun/Choukouhirenzo, template 1/3/5/7/9, đều type 1. Bộ icon trước bị trộn icon 601 (Amagedon, nội tại type 0) và 318 (Chiêu cơ bản phái 0). Đã bỏ cả hai khỏi thanh này. Màn Kỹ năng vẫn có thể liệt kê nội tại; danh sách học khác thanh chiêu được gán. `BS.a(ER)` loại type 0 khi gán nhanh.
+
+**Mũi tên loot 988.** Small/3 và một số texture PC cùng tên có phần đỏ/vàng vuông ở góc. Biến thể PC `Small988`, path ID **9003**, kích thước **9×6**, có alpha trong suốt đúng hình mũi tên. Mẫu dùng biến thể này phóng nguyên ×3; không tẩy hoặc vẽ đè mảnh gốc. Hash bản lỗi và binding bản chọn nằm trong `manifest.findings`.
+
+**Giày trỏ hình quyền trượng.** Item 39 “Giầy cấp 1 nam” trỏ icon 198; Small/1, Small/3 và JAR Big4 đều cho hình quyền trượng. Giữ asset cũ để tra, để trống ô giày; không đoán icon thay thế.
+
+**Chuyển đến không chứng minh teleport.** Trong bản local, `DH → DQ → DR` tìm tuyến và lần lượt qua map/NPC/vật phẩm. Bản đồ thế giới còn dùng chiều cao `wm` để tính vị trí ngang; mẫu giữ quirk đó. Hai điểm này chưa xác minh trên bản PC. UI [Na Di Phù](../../../../docs/01-design/items-and-economy.md#timed-fast-travel) của Huyền Lộ vẫn là thiết kế riêng.
+
+## Đủ đến đâu
+
+Đã khảo sát tám nhóm chính cùng menu/cấu hình, input/xác nhận, chat/chọn khu, kiệt sức/loot, part NPC, item/trạng thái và hiệu ứng môi trường. Có 32 ảnh gồm các view, catalog, tổng quan và bốn cảnh thời tiết. Không coi con số này là toàn bộ màn/trạng thái của NSO.
+
+- **Có ảnh:** các mục trong bảng trên. Các hiệu ứng nhỏ có strip frame; catalog NPC chỉ pose 0 và hai hướng, không phải đủ animation.
+- **Mới đọc mã:** một số nhánh cấu hình, bubble, bảng khu/mức đông, thông báo, chờ/lỗi và phản hồi nhận/trả quest. Chưa dựng lại toàn bộ nhánh hoặc vòng đời online.
+- **Không port vào game mình:** auto, tự sát, gia tộc, giao dịch, pet/thú cưỡi và các menu sự kiện NSO. Không tách thêm cả kho asset cho những mục này.
+- **Thiết kế riêng của Huyền Lộ:** Journey, cược PvP, chuyển cường hóa, Na Di Phù và hợp nhất menu PC. Không bịa màn tương đương từ NSO để coi là đã có mẫu.
+
+Nhân vật, skill, mob và map của các đợt trước vẫn ở [trang tham khảo chung](../README.md). Không xóa asset các đợt đó.
+
+## Dùng cho Huyền Lộ
+
+Yêu cầu bản PC là khung rộng, chọn món trong túi/rương/shop hoặc trang bị đang đeo thì xem panel thông tin liền bên phải; nâng cấp/chuyển cường hóa đổi thông tin theo ô được chọn. Đây là hướng UX của game mình, **không được sửa ảnh nguồn rồi gọi đó là bố cục NSO**. Chưa có bản thiết kế PC cuối cùng được duyệt trong phase này; xem [owner Art/UI](../../../../docs/03-art/art-and-visual-production.md#common-ui-kit-và-các-view).
+
+Huyền Lộ giữ ba ô chiêu, sáu slot trang bị, Hành trang 60 ô/Rương 40 ô và Vàng. Năm skill, 16 slot, xu/yên/lượng, tên/phái/luật nâng cấp NSO trên ảnh là dữ liệu đối chiếu. Chọn/xem không tự dùng, đeo, bán hoặc tiêu đồ; kết quả online phải theo [kỹ thuật UI dùng chung](../../../../docs/02-technical/gameplay-runtime.md#shared-item-ui).
+
+## Nguồn và phạm vi asset
+
+[Manifest](manifest.json) giữ **70 record bằng chứng**: class và hash trong JAR, dòng decompile, đoạn mã ngắn, thông tin SQL/texture, lựa chọn nguồn và hash ảnh. Dựng lại không cần thư mục `research/`.
+
+Bộ hiện có **127 asset records**: 38 PNG Java, 19 texture PC mức 3, một mũi tên PC native1, 64 Small/3 và năm tham chiếu nhân vật/map đã có. Giữ nguyên **65 record cũ**; 62 record thêm chỉ phục vụ view/catalog hiện tại, trong đó ba record dùng lại map chứ không tạo raw mới. Đã khảo sát 43 NPC, 1.085 item và 46 trạng thái nhưng chỉ giữ 8/24/5 mẫu để xem. Không đưa cả thư viện mới vào Git.
+
+JAR local ghi MIDlet 1.4.8, code login còn literal 1.8.0. PC ghi 2.1.9/Unity 2022.3.12f1; mới giải mã texture, chưa xác minh logic IL2CPP hoặc parity với Java. Vì vậy không gộp hai nguồn thành một client đã kiểm.
+
+Artwork/font NSO là `borrowed-demo`, quyền phân phối chưa xác minh, theo [policy](../../../../docs/00-development/tooling-and-assets.md#demo-art-policy). Codex tách/ghép ngày 2026-11-08; chủ dự án review. Không AI generation, không tài khoản thật, không chỉnh nguồn local. Chưa nhập Unity hoặc nghiệm thu runtime.
 
 ## Dựng lại và kiểm
 
-Từ root repo, cần Python 3, Pillow và DejaVu Sans tại đường dẫn font trong script. Không cần UnityPy, CFR, SQL, JAR, PC client hay `research/` để dựng lại:
+Cần Python 3, Pillow và DejaVu Sans tại đường dẫn font trong script. Không cần UnityPy/JAR/SQL/client để dựng lại từ repo:
 
 ```sh
 python art-source/references/nso/tools/ui_reference.py
 python art-source/references/nso/tools/ui_reference.py --verify
+python -m unittest discover -s art-source/references/nso/tools -p test_ui_reference.py -v
 python tools/check_doc_links.py
 git diff --check
 ```
 
-`--verify` kiểm asset hash/kích thước, pixel PC đã giải mã, bounds glyph tiếng Việt, đủ tám nhóm và các trích đoạn, rồi dựng lại so từng pixel với PNG đã lưu. Đây là kiểm bộ tham khảo. Chưa kiểm font/input/responsive/animation bằng client thật hoặc Unity, chưa tái hiện đủ mọi tooltip/nhánh lỗi/menu của NSO.
+Verifier kiểm hash, kích thước/pixel, glyph, trích đoạn và dựng lại PNG chính xác. Regression kiểm nhánh cửa sổ, selection, alpha mũi tên, slicing input, bản đồ con, map/thời tiết và asset mới thực sự dùng. Đây là kiểm tooling/reference; chưa chứng minh tương tác PC, font ở độ phân giải đích, giao dịch online hoặc cảm giác thời tiết trong Unity.
