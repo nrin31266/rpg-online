@@ -2,22 +2,34 @@
 
 [Thư viện và giới hạn](../README.md) · [Tra đủ 177 ID](../CATALOG.md)
 
-## Tám mẫu nên xem trước
+## Recommend theo tám vùng Huyền Lộ
 
-Chọn theo cách ghép kiến trúc, thiên nhiên và tiên cảnh. Đây là tham khảo mỹ thuật; chưa chốt bố cục map Huyền Lộ.
+24 map nguồn chia thành tám bảng, mỗi bảng có ba crop và ý đồ phối cho một vùng game. Chọn theo bối cảnh, vật liệu và vai trò trong hành trình; mỗi map game có nhiều nguồn để phối. Đây là tham khảo, chưa ráp hoặc duyệt bố cục Huyền Lộ.
 
-![Tám cảnh tuyển chọn, cắt gần](recommended.png)
-
-| Map | Điểm nên học | Gợi ý áp dụng |
+| Vùng game / bảng ảnh | Nguồn NSO | Ý đồ |
 | --- | --- | --- |
-| [027 — Trường Haruna](../originals/027-truong-haruna.png) | Sơn môn: mái, chính điện và chân nền. | Khung kiến trúc chính; thay biển hiệu và hoa văn theo Huyền Lộ. |
-| [072 — Trường Ookaza](../originals/072-truong-ookaza.png) | Hiên, chân cột và bậc kiến trúc nhiều tầng. | Học kết cấu hiên/cầu thang; tuyến di chuyển Unity cần thiết kế riêng. |
-| [162 — Làng Shiiba](../originals/162-lang-shiiba.png) | Làng dưới đại thụ: cổng nhỏ, thác và bờ nước. | Nhịp cảnh yên, chừa khoảng thở cho NPC và hoạt động đầu hành trình. |
-| [032 — Làng chài](../originals/032-lang-chai.png) | Nhà trên nước: mặt sàn, diềm đáy và cột đỡ. | Đối chiếu mặt trên/mặt bên và chân cột khi ghép công trình bên nước. |
-| [071 — Rừng già](../originals/071-rung-gia.png) | Rừng già: tán lớn, thân cây và phiến đá mỏng. | Mẫu rừng có chiều sâu, cây trước/sau và mặt đá đọc được. |
-| [068 — Núi Anzen](../originals/068-nui-anzen.png) | Cầu qua vực, vách đất và cây hoa. | Điểm nhấn kiếm hiệp bằng khoảng rỗng, nhịp cầu và silhouette hai bờ. |
-| [164 — Đảo Bay Nokki](../originals/164-dao-bay-nokki.png) | Đảo nổi: phiến đất mỏng quanh thác đứng. | Hướng tiên cảnh bằng địa hình nổi và thác; bố cục gameplay chọn sau. |
-| [146 — Mài Tâm Lộ](../originals/146-mai-tam-lo.png) | Cổ vực: tường vỡ, rễ cây và các lỗ mở. | Hướng phế tích tu luyện, phân biệt tường gạch với khối đất tự nhiên. |
+| [Vân Khê Thôn](recommended/van-khe-thon.png) | [022 — Làng Tone](../originals/022-lang-tone.png) · [162 — Làng Shiiba](../originals/162-lang-shiiba.png) · [032 — Làng chài](../originals/032-lang-chai.png) | Làng sơn cước có khu sinh hoạt, trúc, sân nghỉ và bờ suối. |
+| [Thanh Trúc Viện](recommended/thanh-truc-vien.png) | [001 — Trường Hirosaki](../originals/001-truong-hirosaki.png) · [027 — Trường Haruna](../originals/027-truong-haruna.png) · [072 — Trường Ookaza](../originals/072-truong-ookaza.png) | Sơn môn võ học: cổng vào, điện nhập phái và sân luyện nhiều cao độ. |
+| [Luận Võ Đài](recommended/luan-vo-dai.png) | [111 — Lôi đài](../originals/111-loi-dai.png) · [160 — Lôi đài](../originals/160-loi-dai.png) · [157 — Tam Nhân Quan 1](../originals/157-tam-nhan-quan-1.png) | Sàn tỷ thí phẳng, ranh giới rõ; phông có võ khí nhưng không lấn vùng đấu. |
+| [Sương Hoa Nguyên](recommended/suong-hoa-nguyen.png) | [025 — Đồi Kokoro](../originals/025-doi-kokoro.png) · [004 — Rừng đào Sakura](../originals/004-rung-dao-sakura.png) · [008 — Sông Watamaro](../originals/008-song-watamaro.png) | Đồi hoa, bìa rừng và bờ suối thấp cho Nấm Yêu, Sương Lang đầu hành trình. |
+| [Trúc Ảnh Lâm](recommended/truc-anh-lam.png) | [005 — Rừng trúc Utra](../originals/005-rung-truc-utra.png) · [135 — Rừng Majo](../originals/135-rung-majo.png) · [050 — Rừng Kanashii](../originals/050-rung-kanashii.png) | Rừng trúc sâu, cầu tầng trên và vùng trấn ấn ẩm tối phía dưới. |
+| [Bạch Vân Nhai](recommended/bach-van-nhai.png) | [069 — Vách Ainodake](../originals/069-vach-ainodake.png) · [023 — Vách Ichidai](../originals/023-vach-ichidai.png) · [037 — Núi Hashigoto](../originals/037-nui-hashigoto.png) | Vách đá thác nước, đèo vòng và hốc trại đạo tặc trên nhiều cao độ. |
+| [Xích Nham Cốc](recommended/xich-nham-coc.png) | [139 — Quỷ Sơn](../originals/139-quy-son.png) · [041 — Khu đá đỏ Akai](../originals/041-khu-da-do-akai.png) · [140 — Sơn Hải Vực](../originals/140-son-hai-vuc.png) | Hẻm đất đá khô, khe khoáng và nền trấn ấn; cảm giác khắc nghiệt, có dấu tích tu luyện. |
+| [Cổ Ấn Cấm Địa](recommended/co-an-cam-dia.png) | [145 — Hoang Trấn](../originals/145-hoang-tran.png) · [147 — Bát Thụ Hoang Lâm](../originals/147-bat-thu-hoang-lam.png) · [144 — Nhân Duyên Lộ](../originals/144-nhan-duyen-lo.png) | Phế tích tu luyện bị cây xâm lấn, dẫn tới nền tế và khoảng sân Cự Thú. |
+
+**Cách phối:** lấy cảnh đầu mỗi bảng làm điểm xuất phát, hai cảnh sau bổ trợ cấu kiện; đọc ghi chú ngay trong ảnh để biết phần nên lấy. Cấu trúc đi lại, quest và không gian chiến đấu theo [World](../../../../../docs/01-design/world-and-content.md#world-names); không bê nguyên layout NSO.
+
+**Xích Nham Cốc:** nguồn NSO chưa khớp trọn bối cảnh. Map 139 dùng đất nâu/cây khô; 41 chỉ học hình khối đá đỏ, bỏ tuyết; 140 bổ trợ vòm và khe sâu. Không biến map thành hang băng hoặc núi lửa. Cổ Ấn dùng bệ cổ và phế tích để thể hiện tiên hiệp; sân Boss vẫn đủ thoáng theo thiết kế.
+
+## Nham cảnh, cấm vực u ám và kiến trúc độc đáo
+
+Chín mẫu bổ sung để so hướng theo yêu cầu; chưa đổi bối cảnh tám vùng hiện hành. Đã loại các mẫu mê cung khỏi recommend. Bản gốc vẫn nằm trong thư viện đủ ID bên dưới.
+
+| Bảng ảnh | Nguồn NSO | Hướng nghiên cứu |
+| --- | --- | --- |
+| [Nham cảnh — phương án mở rộng](recommended/nham-canh.png) | [084 — Cửa Hỏa](../originals/084-cua-hoa.png) · [091 — Động bàn tơ](../originals/091-dong-ban-to.png) · [092 — Hang dơi](../originals/092-hang-doi.png) | So hướng hang dung nham theo những gian lớn hoặc hành lang thoáng, tránh cấu trúc mê cung. |
+| [Cấm vực u ám — phương án mở rộng](recommended/cam-vuc-u-am.png) | [142 — Đảo Quỷ](../originals/142-dao-quy.png) · [148 — Cửu Mộc Hoàng Kiều](../originals/148-cuu-moc-hoang-kieu.png) · [141 — Đoạn Sơn](../originals/141-doan-son.png) | Cây chết, bia/tượng đá, thành đổ và vòm đất tạo hướng âm u, vẫn giữ cảnh mở và đường đi đọc được. |
+| [Kiến trúc độc đáo — cấu kiện bổ trợ](recommended/kien-truc-doc-dao.png) | [055 — Phong ấn Ounio](../originals/055-phong-an-ounio.png) · [090 — Cửa Bùa Chú](../originals/090-cua-bua-chu.png) · [158 — Tam Nhân Quan 2](../originals/158-tam-nhan-quan-2.png) | Thêm tháp trấn ấn, mặt điện trang trí và hệ cổng nhiều mái cho võ viện hoặc di tích tu luyện. |
 
 ## Đủ 160 ảnh theo kiểu cảnh
 

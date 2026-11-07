@@ -192,6 +192,10 @@ MapDefinition access checks include `requiredLevel`, `unlockFlag` and required q
 - Place destination spawn outside the return trigger, **2.5–3 u** inside as the safe-inner-offset baseline. Keep `isTransitioning`; re-arm after leaving the safe region or the configured grace, as defined by the transition contract.
 - One pending transition per actor; dedup triggers/requests. Locked rejection reports once; leave/re-enter the exit to retry. Commit destination checkpoint before sending the Client snapshot; failed commit keeps source state/position. Clear old-map targets, threat, pending actions and visuals.
 
+<a id="timed-fast-travel"></a>
+
+**Na Di Phù — planned P1:** a separate explicit travel intent uses the same transition validation/commit path, without pretending that the actor overlapped an EdgeExit. The Client submits a destination MapId, never coordinates or a trusted expiry. Authority validates the [World access/state rules](../01-design/world-and-content.md#fast-travel), server-owned validity window and authored safe destination; one request remains pending until the checkpoint commits. Reject/cancel before acceptance preserves source state; replay returns the existing result. Do not consume one item/charge per trip or restart the validity window on travel/reconnect. An already accepted trip resolves once even if expiry passes while commit is pending. UI entry, activation/start-of-validity and combat/cast interruption policy remain OPEN in the design owner; no runtime implementation is claimed.
+
 <a id="map-authoring-pipeline"></a>
 
 ### Unity Editor → one map source → Client/Dedicated

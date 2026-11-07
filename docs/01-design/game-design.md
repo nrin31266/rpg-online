@@ -37,7 +37,7 @@ P0 là game đích đầy đủ. P1 chỉ xét sau khi phần cốt lõi ổn đ
 | --- | --- | --- | --- |
 | Nhân vật và chiến đấu | Tân Lữ; Kiếm/Cung; bốn thuộc tính và Tẩy Mạch; mỗi phái 3 kỹ năng chủ động + 2 nội tại; bí kíp; đánh lan, Bỏng, Băng Hàn | Buff Chiến Ý/Thiên Nhãn chưa chốt phím; bảng đo DPS | Trau chuốt hình ảnh |
 | Thế giới | Năm vùng săn quái; bảy loại quái/bảy bộ tư thế; biến thể Linh Biến; Boss có đòn cơ bản, ba kiểu tấn công và Cuồng Mạch | Linh Giáp/Vỡ Thế | Nguy hiểm môi trường, trau chuốt Boss |
-| Trang bị và kinh tế | 18 dòng trang bị, 6 ô, 3 bậc; phẩm chất; giới hạn I +4 / II +6 / III +8; mua bán, đồ rơi, túi/kho; thức ăn, tử vong, chuyển giao cường hóa | Khóa đồ, Hồi Thành Phù; ưu tiên giao diện túi còn chờ chốt | Mua lại đồ, mở rộng túi |
+| Trang bị và kinh tế | 18 dòng trang bị, 6 ô, 3 bậc; phẩm chất; giới hạn I +4 / II +6 / III +8; mua bán, đồ rơi, túi/kho; thức ăn, tử vong, chuyển giao cường hóa | Khóa đồ, Hồi Thành Phù; [Na Di Phù có thời hạn](items-and-economy.md#timed-fast-travel), còn hạn dùng không giới hạn; ưu tiên giao diện túi còn chờ chốt | Mua lại đồ, mở rộng túi |
 | Truyện và giao diện | Q1–Q12, Q9 tùy chọn; ba bản tổng kết chương; điểm Hành Trình; điều khiển và HUD | Mũi tên dẫn nhiệm vụ, lịch sử chat | Trang trí bổ sung |
 | Online và dữ liệu | Unity Dedicated + Spring Boot + PostgreSQL; săn chung không cần tổ đội; chat/thông báo; quyền nhặt đồ chung; lưu tiến trình | Ẩn/hiện người quan sát; triển khai Internet công khai | Tối ưu thêm hiệu năng |
 

@@ -2,13 +2,13 @@
 
 **160 ảnh toàn ma trận, dữ liệu đủ 177 ID trong nguồn local.** Tên và ID giữ theo NSO để tra cứu. Đây là thư viện nghiên cứu cách ghép cảnh; chưa dựng hoặc duyệt tám map Huyền Lộ.
 
-- [Tổng quan theo kiểu cảnh và tám mẫu nên xem trước](overview/README.md): 11 nhóm, 25 trang; mỗi map xuất hiện đúng một lần, tối đa tám map/trang. Một ảnh đề xuất riêng cắt gần để đọc cấu trúc.
+- [Tổng quan và recommend theo tám vùng game](overview/README.md): thư viện 11 nhóm/25 trang giữ đủ 160 map; phần recommend có 24 map nguồn trong tám bảng cắt gần, mỗi bảng phục vụ một bối cảnh Huyền Lộ; thêm ba bảng/chín mẫu nham cảnh, cấm vực u ám và kiến trúc độc đáo. Không chọn mê cung.
 - [Mục lục đủ ID 000–176](CATALOG.md): tên, atlas, kích thước, nhóm cảnh và ảnh hoặc lý do chưa dựng.
 - [Ảnh đầy đủ](originals/): tên `ID-ten-map.png`, giữ toàn chiều rộng/cao ma trận ở mức 3, ô 72×72 px. Overview chỉ thu nhỏ; tọa độ crop đề xuất giữ trong [manifest](manifest.json).
 
 ## Chọn mẫu và đọc cách ghép
 
-Tám mẫu ưu tiên: **27/72** cho sơn môn và kiến trúc nhiều tầng; **162/32** cho làng dưới đại thụ và nhà trên nước; **71/68** cho rừng sâu và cầu qua vực; **164/146** cho đảo nổi và phế tích. [Bảng đề xuất](overview/README.md) giải thích từng lựa chọn và gợi ý áp dụng, giữ cả hướng kiếm hiệp lẫn tiên hiệp. Những nhóm khác vẫn có đủ ảnh để đối chiếu cấu kiện và biến thể.
+[Bảng đề xuất](overview/README.md) đi theo hành trình: làng sơn cước → võ viện/sân tỷ thí → đồi hoa → rừng trúc → vách thác → hẻm phong ấn → phế tích tu luyện. Mỗi vùng có ba nguồn với vai trò rõ: điểm xuất phát, cảnh bổ trợ và cấu kiện cần học. Không lấy một map đẹp để áp cho mọi vùng; các giới hạn như sân PvP phẳng, Xích Nham không tuyết/dung nham và khoảng trống Boss vẫn theo thiết kế game.
 
 - **Mặt trên:** đọc dải sáng/cỏ/tuyết và đầu mút cùng bộ. Mảnh giữa có thể lặp; kết thúc và đổi cao độ cần xem các ô lân cận.
 - **Vách và ruột:** vách có viền riêng; ruột là texture nối kín. Không lát góc có cỏ vào ruột đá hoặc kéo thân cột thành tường.

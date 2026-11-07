@@ -77,6 +77,8 @@ Existing class data missing it needs a source-verified migration/import, never c
 
 Durable character state: level/EXP/class/`ClassChosenLevel`/attributes/points/reset flag; Gold/Journey; inventory/storage/equipment instances; learned SkillIds; per-QuestId progress/entitlements; `MpPotionTutorialArmed`/`MpPotionTutorialCompleted`; story/unlock/summary flags; receipts; checkpoint `(MapId,HP,MP,safePosition for safe areas,checkpointSeq,sessionGeneration,updatedAt)`.
 
+**Na Di Phù — planned P1:** persist the purchased validity/activation record and its server UTC expiry with the inventory/purchase receipt once [start-of-validity policy](../01-design/items-and-economy.md#timed-fast-travel) is chosen. Validity continues through logout and server restart; reconnect never grants a fresh duration, and Client wall-clock changes cannot extend it. Repeated purchase/activation commands return their receipt rather than creating another pass/window. Travel reuses checkpoint transaction ordering and does not decrement charges; exact encoding/renewal remains OPEN, with no schema implemented.
+
 ClassChosenLevel is nullable only before class admission; commit it atomically with class. Persist enough supply binding/selectedInstanceId/mentor-route data to retry the same instance/mentor, not arbitrary Client choices.
 
 **MP onboarding, approved gameplay / G-D encoding:** per-character flags/receipt are independent of quest_progress; no extra QuestId/table/service is required. Q6 admission arms it with class/mentor; reserved Potion still has its own step-appropriate grant receipt. While Armed/not Completed, accepted MP use contributes Complete in the same ordered consume command. HP use/reject/full MP cannot complete.

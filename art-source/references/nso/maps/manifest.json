@@ -551,7 +551,7 @@
       156
     ],
     "archive_images": 160,
-    "overview_policy": "All 160 image IDs occur once across visual groups; eight detail recommendations; no duplicate ID catalog sheets."
+    "overview_policy": "All 160 image IDs occur once across visual groups; 24 crops for eight Huyen Lo contexts plus nine optional lava, ominous-landscape and architecture references; no maze recommendations."
   },
   "groups": [
     {
@@ -5592,92 +5592,425 @@
   },
   "recommended": [
     {
-      "id": 27,
-      "crop_tiles": [
-        66,
-        0,
-        110,
-        20
-      ],
-      "reason": "Sơn môn: mái, chính điện và chân nền.",
-      "use": "Khung kiến trúc chính; thay biển hiệu và hoa văn theo Huyền Lộ."
+      "id": "van-khe-thon",
+      "title": "Vân Khê Thôn",
+      "intent": "Làng sơn cước có khu sinh hoạt, trúc, sân nghỉ và bờ suối.",
+      "boundary": "Nhà thấp và khoảng sân là chính; nhà sàn chỉ là cấu kiện bổ trợ, không biến hub thành phố cảng.",
+      "choices": [
+        {
+          "id": 22,
+          "crop_tiles": [
+            30,
+            0,
+            70,
+            14
+          ],
+          "reason": "Nhịp nhà nhỏ, cổng và trúc xen giữa các khu dịch vụ."
+        },
+        {
+          "id": 162,
+          "crop_tiles": [
+            0,
+            0,
+            40,
+            20
+          ],
+          "reason": "Đại thụ, sân trống và thác nhỏ làm điểm nhớ của làng."
+        },
+        {
+          "id": 32,
+          "crop_tiles": [
+            20,
+            4,
+            60,
+            21
+          ],
+          "reason": "Hiên và chân nhà sàn: đọc mặt sàn, diềm, cột sau nước."
+        }
+      ]
     },
     {
-      "id": 72,
-      "crop_tiles": [
-        0,
-        6,
-        32,
-        30
-      ],
-      "reason": "Hiên, chân cột và bậc kiến trúc nhiều tầng.",
-      "use": "Học kết cấu hiên/cầu thang; tuyến di chuyển Unity cần thiết kế riêng."
+      "id": "thanh-truc-vien",
+      "title": "Thanh Trúc Viện",
+      "intent": "Sơn môn võ học: cổng vào, điện nhập phái và sân luyện nhiều cao độ.",
+      "boundary": "Phối quy mô vừa; bậc nhìn thấy cần chuyển thành tuyến nhảy/đi hợp luật Unity, không bê nguyên thang NSO.",
+      "choices": [
+        {
+          "id": 1,
+          "crop_tiles": [
+            4,
+            0,
+            40,
+            20
+          ],
+          "reason": "Nhịp mái, tầng nhà và cổng cho chính điện võ học."
+        },
+        {
+          "id": 27,
+          "crop_tiles": [
+            48,
+            0,
+            92,
+            20
+          ],
+          "reason": "Sân và dãy ngói xanh tạo trục sơn môn trang nghiêm."
+        },
+        {
+          "id": 72,
+          "crop_tiles": [
+            0,
+            0,
+            32,
+            30
+          ],
+          "reason": "Hiên, trụ và nhà tựa vách cho khu luyện thân pháp."
+        }
+      ]
     },
     {
-      "id": 162,
-      "crop_tiles": [
-        12,
-        2,
-        48,
-        20
-      ],
-      "reason": "Làng dưới đại thụ: cổng nhỏ, thác và bờ nước.",
-      "use": "Nhịp cảnh yên, chừa khoảng thở cho NPC và hoạt động đầu hành trình."
+      "id": "luan-vo-dai",
+      "title": "Luận Võ Đài",
+      "intent": "Sàn tỷ thí phẳng, ranh giới rõ; phông có võ khí nhưng không lấn vùng đấu.",
+      "boundary": "Chỉ lấy chất sàn, cột/rào và phông. Giữ sân phẳng, không chép chênh tầng hoặc thêm khán đài.",
+      "choices": [
+        {
+          "id": 111,
+          "crop_tiles": [
+            0,
+            0,
+            32,
+            18
+          ],
+          "reason": "LÔI ĐÀI: sân ngang trước cổng lớn, mặt đấu đọc rõ."
+        },
+        {
+          "id": 160,
+          "crop_tiles": [
+            0,
+            0,
+            32,
+            18
+          ],
+          "reason": "Biến thể cổng kép; chỉ học khung/phông, không lấy hốc nước."
+        },
+        {
+          "id": 157,
+          "crop_tiles": [
+            20,
+            0,
+            57,
+            15
+          ],
+          "reason": "Cổng gỗ đỏ đối xứng và khoảng trống hai bên sân."
+        }
+      ]
     },
     {
-      "id": 32,
-      "crop_tiles": [
-        24,
-        6,
-        48,
-        20
-      ],
-      "reason": "Nhà trên nước: mặt sàn, diềm đáy và cột đỡ.",
-      "use": "Đối chiếu mặt trên/mặt bên và chân cột khi ghép công trình bên nước."
+      "id": "suong-hoa-nguyen",
+      "title": "Sương Hoa Nguyên",
+      "intent": "Đồi hoa, bìa rừng và bờ suối thấp cho Nấm Yêu, Sương Lang đầu hành trình.",
+      "boundary": "Giữ khoảng thở và bậc thấp; không lấy đảo đá cao hoặc ép mọi bãi thành đường hầm.",
+      "choices": [
+        {
+          "id": 25,
+          "crop_tiles": [
+            32,
+            0,
+            74,
+            14
+          ],
+          "reason": "Đồi cỏ thoải, cây hoa và những nấc đất thấp."
+        },
+        {
+          "id": 4,
+          "crop_tiles": [
+            16,
+            0,
+            64,
+            12
+          ],
+          "reason": "Rừng hoa sáng, hàng rào và nhịp cây cho bìa đồng."
+        },
+        {
+          "id": 8,
+          "crop_tiles": [
+            16,
+            0,
+            64,
+            14
+          ],
+          "reason": "Bờ suối và doi đất thấp chia bãi săn, giữ tầm nhìn thoáng."
+        }
+      ]
     },
     {
-      "id": 71,
-      "crop_tiles": [
-        7,
-        0,
-        43,
-        20
-      ],
-      "reason": "Rừng già: tán lớn, thân cây và phiến đá mỏng.",
-      "use": "Mẫu rừng có chiều sâu, cây trước/sau và mặt đá đọc được."
+      "id": "truc-anh-lam",
+      "title": "Trúc Ảnh Lâm",
+      "intent": "Rừng trúc sâu, cầu tầng trên và vùng trấn ấn ẩm tối phía dưới.",
+      "boundary": "Trúc là nhận diện chính; cây lớn/rêu là lớp bổ trợ. Mặt cầu và đường vòng phải đọc rõ giữa tán lá.",
+      "choices": [
+        {
+          "id": 5,
+          "crop_tiles": [
+            24,
+            0,
+            64,
+            16
+          ],
+          "reason": "Trúc dày, bậc đất và khoảng rỗng dưới đường cầu."
+        },
+        {
+          "id": 135,
+          "crop_tiles": [
+            28,
+            0,
+            70,
+            15
+          ],
+          "reason": "Trúc xen đại thụ, cầu gỗ dài và lối rừng sát đất."
+        },
+        {
+          "id": 50,
+          "crop_tiles": [
+            24,
+            2,
+            64,
+            26
+          ],
+          "reason": "Vách rêu, dây leo và khoang tối cho khu Trấn Ấn."
+        }
+      ]
     },
     {
-      "id": 68,
-      "crop_tiles": [
-        8,
-        6,
-        48,
-        30
-      ],
-      "reason": "Cầu qua vực, vách đất và cây hoa.",
-      "use": "Điểm nhấn kiếm hiệp bằng khoảng rỗng, nhịp cầu và silhouette hai bờ."
+      "id": "bach-van-nhai",
+      "title": "Bạch Vân Nhai",
+      "intent": "Vách đá thác nước, đèo vòng và hốc trại đạo tặc trên nhiều cao độ.",
+      "boundary": "Học vách, thác và vòm; không bê sàn treo vô căn cứ hoặc thùng hàng lấp tuyến chiến đấu.",
+      "choices": [
+        {
+          "id": 69,
+          "crop_tiles": [
+            8,
+            0,
+            48,
+            20
+          ],
+          "reason": "Thác đứng giữa vách đá và các thềm nhô hai bờ."
+        },
+        {
+          "id": 23,
+          "crop_tiles": [
+            0,
+            40,
+            30,
+            68
+          ],
+          "reason": "Đèo dốc theo trục đứng: mép đá, góc lõm và tuyến vòng."
+        },
+        {
+          "id": 37,
+          "crop_tiles": [
+            0,
+            4,
+            40,
+            28
+          ],
+          "reason": "Vòm đá lớn, hốc thấp và giàn gỗ làm cấu kiện trại."
+        }
+      ]
     },
     {
-      "id": 164,
-      "crop_tiles": [
-        7,
-        2,
-        43,
-        24
-      ],
-      "reason": "Đảo nổi: phiến đất mỏng quanh thác đứng.",
-      "use": "Hướng tiên cảnh bằng địa hình nổi và thác; bố cục gameplay chọn sau."
+      "id": "xich-nham-coc",
+      "title": "Xích Nham Cốc",
+      "intent": "Hẻm đất đá khô, khe khoáng và nền trấn ấn; cảm giác khắc nghiệt, có dấu tích tu luyện.",
+      "boundary": "139/140 lấy vách đất, cây khô và vòm tự nhiên; 41 chỉ học khối đá đỏ, bỏ tuyết. Phương án dung nham xem bảng riêng, chưa thay bối cảnh hiện hành.",
+      "choices": [
+        {
+          "id": 139,
+          "crop_tiles": [
+            10,
+            10,
+            48,
+            36
+          ],
+          "reason": "Vách đất nâu, mỏm đá và cây khô cho ngoại vi hẻm."
+        },
+        {
+          "id": 41,
+          "crop_tiles": [
+            4,
+            6,
+            44,
+            28
+          ],
+          "reason": "CHỈ HÌNH KHỐI: vòm và hốc đá đỏ; tuyết không thuộc game."
+        },
+        {
+          "id": 140,
+          "crop_tiles": [
+            6,
+            6,
+            48,
+            36
+          ],
+          "reason": "Vòm đất lớn và khe sâu cho nhánh hẻm ít cây."
+        }
+      ]
     },
     {
-      "id": 146,
-      "crop_tiles": [
-        18,
-        5,
-        60,
-        29
-      ],
-      "reason": "Cổ vực: tường vỡ, rễ cây và các lỗ mở.",
-      "use": "Hướng phế tích tu luyện, phân biệt tường gạch với khối đất tự nhiên."
+      "id": "co-an-cam-dia",
+      "title": "Cổ Ấn Cấm Địa",
+      "intent": "Phế tích tu luyện bị cây xâm lấn, dẫn tới nền tế và khoảng sân Cự Thú.",
+      "boundary": "Lấy tường vỡ, khoảng rỗng và bệ cổ. Không chuyển thang thành cơ chế leo hoặc dựng bệ hẹp trong sân Boss. Giữ các khoảng thông thoáng, không dựng mê cung kín.",
+      "choices": [
+        {
+          "id": 145,
+          "crop_tiles": [
+            15,
+            4,
+            55,
+            25
+          ],
+          "reason": "Tường thành đổ, chân nền và cây che khu ngoại vi."
+        },
+        {
+          "id": 147,
+          "crop_tiles": [
+            12,
+            7,
+            52,
+            31
+          ],
+          "reason": "Vòm phế tích và rễ xuyên tường cho chiều sâu cấm địa."
+        },
+        {
+          "id": 144,
+          "crop_tiles": [
+            30,
+            2,
+            72,
+            24
+          ],
+          "reason": "Bệ đất cổ trên trụ hẹp: học dáng nền tế và đáy vát."
+        }
+      ]
+    },
+    {
+      "id": "nham-canh",
+      "title": "Nham cảnh — phương án mở rộng",
+      "exploration": true,
+      "intent": "So hướng hang dung nham theo những gian lớn hoặc hành lang thoáng, tránh cấu trúc mê cung.",
+      "boundary": "Phương án để thẩm. Nếu đưa vào Xích Nham Cốc, cần đổi hướng art hiện hành; chưa thêm cơ chế gây sát thương môi trường.",
+      "choices": [
+        {
+          "id": 84,
+          "crop_tiles": [
+            0,
+            0,
+            25,
+            20
+          ],
+          "reason": "Gian nham lớn: trụ đá, nhũ nhọn và bể lửa sát đáy."
+        },
+        {
+          "id": 91,
+          "crop_tiles": [
+            0,
+            0,
+            43,
+            13
+          ],
+          "reason": "Hang ngang: hốc lửa và cột, tuyến quan sát dễ đọc."
+        },
+        {
+          "id": 92,
+          "crop_tiles": [
+            8,
+            0,
+            48,
+            16
+          ],
+          "reason": "Sảnh hang rộng với một hố lửa, xen vách phủ rêu."
+        }
+      ]
+    },
+    {
+      "id": "cam-vuc-u-am",
+      "title": "Cấm vực u ám — phương án mở rộng",
+      "exploration": true,
+      "intent": "Cây chết, bia/tượng đá, thành đổ và vòm đất tạo hướng âm u, vẫn giữ cảnh mở và đường đi đọc được.",
+      "boundary": "Hình nguồn dùng nền phẳng, chưa có ánh sáng/sương tối. Học vật liệu và dấu tích hoang phế; không thêm tầng mê cung hoặc nội dung kinh dị mới.",
+      "choices": [
+        {
+          "id": 142,
+          "crop_tiles": [
+            0,
+            4,
+            46,
+            29
+          ],
+          "reason": "Đảo hoang: cây chết, bia đá và khoảng nước trống."
+        },
+        {
+          "id": 148,
+          "crop_tiles": [
+            20,
+            4,
+            62,
+            30
+          ],
+          "reason": "Cổng thành gãy và nền vỡ bên nước, cây xâm lấn."
+        },
+        {
+          "id": 141,
+          "crop_tiles": [
+            4,
+            5,
+            48,
+            34
+          ],
+          "reason": "Vòm đất/rễ lớn, tượng cổ và khe khuất dưới sườn núi."
+        }
+      ]
+    },
+    {
+      "id": "kien-truc-doc-dao",
+      "title": "Kiến trúc độc đáo — cấu kiện bổ trợ",
+      "exploration": true,
+      "intent": "Thêm tháp trấn ấn, mặt điện trang trí và hệ cổng nhiều mái cho võ viện hoặc di tích tu luyện.",
+      "boundary": "Chọn silhouette và cấu kiện hợp vùng; đổi chữ/biển hiệu NSO. Không bê tháp vào làng nhỏ hoặc coi mái/cổng đều là mặt đứng được.",
+      "choices": [
+        {
+          "id": 55,
+          "crop_tiles": [
+            0,
+            20,
+            20,
+            50
+          ],
+          "reason": "Tháp phong ấn: tầng mái lặp trên thân trụ rất cao."
+        },
+        {
+          "id": 90,
+          "crop_tiles": [
+            2,
+            0,
+            43,
+            15
+          ],
+          "reason": "Mặt điện gỗ đỏ, cửa trang trí lớn và diềm hiên."
+        },
+        {
+          "id": 158,
+          "crop_tiles": [
+            25,
+            0,
+            55,
+            20
+          ],
+          "reason": "Cổng xếp nhiều mái quanh thân cây, bố cục khác nhà hộp."
+        }
+      ]
     }
   ],
   "coverage": {

@@ -16,9 +16,19 @@ Luật liên quan tra ở [mục lục tài liệu](../README.md); kết quả k
 
 ## Thế giới và bãi farm
 
-**World route:** Vân Khê Thôn ↔ Sương Hoa Nguyên ↔ Trúc Ảnh Lâm ↔ Bạch Vân Nhai ↔ Xích Nham Cốc ↔ Cổ Ấn Cấm Địa. Vân Khê Thôn nối Thanh Trúc Viện và Luận Võ Đài. Q11 mở Huyền Môn từ Xích Nham Cốc. Không fast travel ra bãi; Hồi Thành Phù P1 chỉ đưa về làng.
+**World route:** Vân Khê Thôn ↔ Sương Hoa Nguyên ↔ Trúc Ảnh Lâm ↔ Bạch Vân Nhai ↔ Xích Nham Cốc ↔ Cổ Ấn Cấm Địa. Vân Khê Thôn nối Thanh Trúc Viện và Luận Võ Đài. Q11 mở Huyền Môn từ Xích Nham Cốc. Đi bộ là tuyến khám phá và làm nhiệm vụ; [Na Di Phù P1](#fast-travel) bổ sung đi nhanh giữa các vùng đã mở. Hồi Thành Phù P1 vẫn chỉ đưa về làng.
 
 Mỗi map farm/combat có **một SafeAnchor cố định** để khôi phục khi phiên chơi đã mất; người chơi không xuất hiện lại giữa bãi quái. Vân Khê Thôn và Thanh Trúc Viện là khu an toàn: có thể khôi phục tọa độ đã lưu nếu còn hợp lệ, nếu không thì dùng SafeAnchor. Luận Võ Đài không có điểm khôi phục phiên; trận PvP theo lifecycle riêng (các mục liên quan).
+
+<a id="fast-travel"></a>
+
+### Dịch chuyển nhanh — Na Di Phù, P1
+
+Phù còn hạn cho phép đi nhanh tới Vân Khê Thôn, Thanh Trúc Viện và năm vùng săn **đã mở hợp lệ**. Mỗi vùng dùng điểm đến an toàn được author; map farm dùng SafeAnchor hiện có. Không chọn tọa độ tự do, NPC/nhiệm vụ, quái hoặc tâm sân Boss làm đích. Luận Võ Đài đi theo lời mời/trận đấu riêng, không vào bằng phù.
+
+Vẫn kiểm cấp, nhiệm vụ Completed và cờ mở vùng; Na Di Phù không vượt Q6/Q8/Q11 hoặc thay bước tiếp cận/khám phá trong nhiệm vụ. Chuyển map chỉ khi nhân vật còn sống, không trong trận PvP và không có chuyển vùng khác đang chờ. Thời gian thi triển, việc có được dùng khi đang giao chiến và điều kiện ngắt còn **OPEN**; không mặc định kế thừa cast 3 s của Hồi Thành Phù.
+
+[Items](items-and-economy.md#timed-fast-travel) giữ thời hạn/giá/cách dùng còn mở; [Runtime](../02-technical/gameplay-runtime.md#timed-fast-travel) giữ kiểm tra và transaction. Đây là tiện ích dự kiến cho hành trình dài, chưa có runtime evidence và không gate quest completion.
 
 <a id="world-names"></a>
 

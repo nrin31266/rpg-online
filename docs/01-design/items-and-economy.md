@@ -225,6 +225,7 @@ Nhân vật không tự hồi khi thiếu thức ăn. Thức ăn là nguồn h�
 | Hồi Linh Dịch I / II / III | 1 / 10 / 15 | Instant 30 / 45 / 60% MaxMP | 80 / 220 / 480 |
 | Hồi Sinh Phù | 1 | Tại chỗ 50% HP / MP + 2 s invulnerable | 1.000 |
 | Hồi Thành Phù | P1 | Cast 3 s về làng; damage hủy cast | 150 |
+| Na Di Phù | P1, hướng tạm chốt | Dịch chuyển nhanh tới vùng đã mở; dùng không giới hạn khi còn hạn | Chưa chốt |
 
 **Cược tỷ thí 1v1 — đã chốt:** gặp Hạo Vũ, chọn đối thủ và cược **1.000–10.000 Vàng**, tăng từng **1.000 Vàng**. Người được mời phải chấp nhận đúng mức đó. Hai người chênh không quá 5 cấp; đấu một hiệp. Lời mời hết hạn sau 20 s.
 
@@ -247,6 +248,16 @@ Với cược 1.000 mỗi người: pot 2.000; thắng nhận 1.800, phí 200; h
 **Dùng thức ăn:** chọn bậc cao nhất hợp lệ; món mới thay hiệu ứng cũ và đặt lại thời hạn 10 phút, không cộng dồn. QuickHP/QuickMP chỉ dùng bình, không chọn kỹ năng.
 
 Gợi ý dùng bình xuất hiện khi thực sự thiếu MP và hiển thị đúng phím đang gán. Nếu thức ăn đã hồi đầy, đợi lần thiếu tiếp theo; không dừng thức ăn hoặc tiêu bình giả. Quy tắc một mục tiêu tương tác tại một thời điểm do [Runtime](../02-technical/gameplay-runtime.md#active-focus) quản lý. [Tự tiếp cận mục tiêu không kích hoạt lối chuyển map](combat-and-character.md#pending-cast).
+
+<a id="timed-fast-travel"></a>
+
+## Na Di Phù — dịch chuyển có thời hạn
+
+**Hướng tạm chốt:** vật phẩm mua bằng Vàng để giảm thời gian chạy lại trên các map rộng, dài. **Còn hạn thì dùng không giới hạn; mỗi chuyến không tiêu một lá và không trừ lượt.** Hết hạn thì không bắt đầu chuyến mới. Đây là hạn sử dụng của vật phẩm, không phải giới hạn mua theo ngày.
+
+Mộc An bán trong nhóm vật dụng P1. Thời lượng, giá, mốc tính hạn từ lúc mua hay kích hoạt, và cách mua tiếp/gia hạn còn **OPEN**; không tự đặt gói ngày/tuần hoặc cộng dồn thời gian. Giao diện cũng **OPEN**: dùng phù rồi chọn điểm đến, hoặc chọn trên bản đồ khi có phù còn hạn. Mở giao diện, xem điểm đến hay hủy chọn không trừ thêm phí; thời hạn vẫn trôi theo thời gian thực.
+
+Điểm đến và điều kiện chuyển vùng theo [World](world-and-content.md#fast-travel). Máy chủ kiểm hạn thực và điều kiện chuyển map khi xác nhận; giao diện chỉ hiển thị thời gian còn lại. Chuyến đã được máy chủ chấp nhận xử lý một lần theo transaction chuyển map; hết hạn sau đó không kéo người chơi trở lại hoặc trừ thêm phí. Chưa triển khai hoặc nghiệm thu tính năng này; không phụ thuộc để hoàn thành Q1–Q12.
 
 <a id="food-state-và-potion-feedback"></a>
 
@@ -426,6 +437,8 @@ Một Shop UI Buy/Sell đọc catalog và capabilities của NPC, không mỗi N
 | Lâm Bá/hai mentors/Hạo Vũ | Không item vendor mới; manuals chỉ quest grants | Không General Sell | Theo NPC owner |
 
 Sell subsets ở Yên/Mộc là engineering recommendation để giữ nghề và reuse Buy/Sell tabs; không nerf giá hay đổi item policy. Bách vẫn bán được toàn bộ đồ hợp lệ, không buộc người chơi quay từng vendor. Catalog revisions/vendor capabilities server-owned; wrong vendor/template/step/quantity fail trước mutation. Hồi Sinh/Tẩy Mạch chỉ có một canonical Buy owner Mộc; Boss vẫn có thể drop Hồi Sinh như channel cũ.
+
+**Danh mục P1 của Mộc An:** thêm Hồi Thành Phù và [Na Di Phù](#timed-fast-travel); bảng trên chỉ liệt kê P0. Với Na Di Phù, item identity/compatibility phải giữ thông tin hạn sử dụng; không gộp hai bản khác hạn làm mất hoặc kéo dài thời gian. Exact representation chờ chốt mốc bắt đầu hạn.
 
 Chuyển catalog không regrant/migrate giá hoặc tạo utility item mới.
 

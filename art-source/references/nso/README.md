@@ -65,7 +65,7 @@ Nhịp 100 ms để xem; giữ chuyển động homing/mốc resolve client, th�
 
 ## Map nguồn để nghiên cứu cách ghép
 
-[Thư viện map nguồn](maps/README.md) có **160 ảnh toàn ma trận**, tên `ID-ten-map.png`, cùng ma trận của đủ 177 ID local: 156 ảnh dùng atlas nguồn, bốn ảnh khôi phục atlas từ ma trận trùng hoàn toàn. [Mục lục toàn bộ](maps/CATALOG.md) ghi rõ 17 map còn thiếu atlas. [Tổng quan](maps/overview/README.md) chia đủ 160 ảnh thành 11 nhóm/25 trang, mỗi ID xuất hiện một lần; [tám mẫu đề xuất](maps/overview/recommended.png) cắt gần để đọc cấu trúc. Các biến thể cùng kiểu vẫn giữ. Đất/đá/cột dưới nước và lượt vẽ foreground theo nhánh client gốc; map 26/38 có ghi chú riêng về tọa độ `uwt` đáng nghi. **Chưa dựng hoặc duyệt tám map Huyền Lộ.** Nền xa và các phần động chưa tái hiện; giới hạn nằm ở trang bộ map.
+[Thư viện map nguồn](maps/README.md) có **160 ảnh toàn ma trận**, tên `ID-ten-map.png`, cùng ma trận của đủ 177 ID local: 156 ảnh dùng atlas nguồn, bốn ảnh khôi phục atlas từ ma trận trùng hoàn toàn. [Mục lục toàn bộ](maps/CATALOG.md) ghi rõ 17 map còn thiếu atlas. [Tổng quan](maps/overview/README.md) giữ đủ 160 ảnh trong 11 nhóm/25 trang; phần **recommend theo tám vùng Huyền Lộ** có 24 map nguồn, ba crop mỗi vùng, kèm ý đồ phối và giới hạn áp dụng; thêm chín mẫu nham cảnh, cấm vực u ám và kiến trúc độc đáo để so hướng. Mê cung không nằm trong recommend. Các biến thể cùng kiểu vẫn giữ. Đất/đá/cột dưới nước và lượt vẽ foreground theo nhánh client gốc; map 26/38 có ghi chú riêng về tọa độ `uwt` đáng nghi. **Chưa dựng hoặc duyệt tám map Huyền Lộ.** Nền xa và các phần động chưa tái hiện; giới hạn nằm ở trang bộ map.
 
 ## Dựng và kiểm
 

@@ -5,6 +5,7 @@ from functools import cache
 import hashlib
 import json
 from pathlib import Path
+import textwrap
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -172,16 +173,16 @@ def group_pages(manifest):
     return pages
 
 
-def recommended(manifest):
+def recommended(manifest, context):
     font_path = Path("/usr/share/fonts/dejavu-sans-fonts/DejaVuSans.ttf")
     font = lambda size: ImageFont.truetype(str(font_path) if font_path.exists() else "DejaVuSans.ttf", size)
-    count = len(manifest["recommended"])
+    count = len(context["choices"])
     board = Image.new("RGB", (1800, 120 + ((count + 1) // 2) * 540), "#202d35")
     draw = ImageDraw.Draw(board)
-    draw.text((20, 14), "NÊN XEM TRƯỚC — KIẾM HIỆP VÀ TIÊN HIỆP", font=font(30), fill="#f0dfb8")
-    draw.text((20, 62), f"{count} cảnh NSO gốc được cắt gần để đọc cách ghép; ảnh toàn map giữ riêng trong originals/",
+    draw.text((20, 14), context["title"].upper() + " — THAM KHẢO PHỐI CẢNH", font=font(30), fill="#f0dfb8")
+    draw.text((20, 62), "Cảnh NSO gốc · crop để học cấu kiện · chưa ráp thành map Huyền Lộ",
               font=font(21), fill="#c6d3cf")
-    for i, choice in enumerate(manifest["recommended"]):
+    for i, choice in enumerate(context["choices"]):
         entry = next(m for m in manifest["maps"] if m["id"] == choice["id"])
         x, y = 20 + i % 2 * 890, 115 + i // 2 * 540
         draw.text((x, y), f"{entry['id']} · {entry['name']}", font=font(24), fill="white")
@@ -190,25 +191,51 @@ def recommended(manifest):
             image = image.crop(tuple(n * CELL for n in rect))
         image.thumbnail((864, 425), Image.Resampling.NEAREST)
         board.paste(image, (x + (864 - image.width) // 2, y + 34 + (425 - image.height) // 2))
-        draw.text((x, y + 468), choice["reason"], font=font(20), fill="#e0dfd2")
-        draw.text((x, y + 497), f"Crop ô {rect[:2]} → {rect[2:]} · không phải map Huyền Lộ",
+        draw.multiline_text((x, y + 464), "\n".join(textwrap.wrap(choice["reason"], 76)),
+                            font=font(20), fill="#e0dfd2", spacing=3)
+        draw.text((x, y + 520), f"Crop ô {rect[:2]} → {rect[2:]}",
                   font=font(18), fill="#b8c9c3")
+    draw.text((920, 680), "Ý ĐỒ CHO " + context["title"].upper(), font=font(25), fill="#f0dfb8")
+    draw.multiline_text((920, 735), "\n".join(textwrap.wrap(context["intent"], 57)),
+                        font=font(24), fill="white", spacing=10)
+    draw.multiline_text((920, 870), "\n".join(textwrap.wrap(context["boundary"], 65)),
+                        font=font(22), fill="#c6d3cf", spacing=10)
     return board
 
 
 def overview_index(manifest, pages):
     lines = ["# Tổng quan map NSO", "",
              "[Thư viện và giới hạn](../README.md) · [Tra đủ 177 ID](../CATALOG.md)", "",
-             "## Tám mẫu nên xem trước", "",
-             "Chọn theo cách ghép kiến trúc, thiên nhiên và tiên cảnh. Đây là tham khảo mỹ thuật; "
-             "chưa chốt bố cục map Huyền Lộ.", "",
-             "![Tám cảnh tuyển chọn, cắt gần](recommended.png)", "",
-             "| Map | Điểm nên học | Gợi ý áp dụng |", "| --- | --- | --- |"]
+             "## Recommend theo tám vùng Huyền Lộ", "",
+             "24 map nguồn chia thành tám bảng, mỗi bảng có ba crop và ý đồ phối cho một vùng game. "
+             "Chọn theo bối cảnh, vật liệu và vai trò trong hành trình; mỗi map game có nhiều nguồn để phối. "
+             "Đây là tham khảo, chưa ráp hoặc duyệt bố cục Huyền Lộ.", "",
+             "| Vùng game / bảng ảnh | Nguồn NSO | Ý đồ |", "| --- | --- | --- |"]
     by_id = {m["id"]: m for m in manifest["maps"]}
-    for choice in manifest["recommended"]:
-        entry = by_id[choice["id"]]
-        lines.append(f"| [{entry['id']:03d} — {entry['name'].strip()}](../{entry['image']}) | "
-                     f"{choice['reason']} | {choice['use']} |")
+    for context in manifest["recommended"]:
+        if context.get("exploration"):
+            continue
+        links = " · ".join(f"[{c['id']:03d} — {by_id[c['id']]['name'].strip()}]"
+                           f"(../{by_id[c['id']]['image']})" for c in context["choices"])
+        lines.append(f"| [{context['title']}](recommended/{context['id']}.png) | {links} | {context['intent']} |")
+    lines += ["", "**Cách phối:** lấy cảnh đầu mỗi bảng làm điểm xuất phát, hai cảnh sau bổ trợ cấu kiện; "
+              "đọc ghi chú ngay trong ảnh để biết phần nên lấy. Cấu trúc đi lại, quest và không gian chiến đấu "
+              "theo [World](../../../../../docs/01-design/world-and-content.md#world-names); "
+              "không bê nguyên layout NSO.", "",
+              "**Xích Nham Cốc:** nguồn NSO chưa khớp trọn bối cảnh. Map 139 dùng đất nâu/cây khô; "
+              "41 chỉ học hình khối đá đỏ, bỏ tuyết; 140 bổ trợ vòm và khe sâu. "
+              "Không biến map thành hang băng hoặc núi lửa. Cổ Ấn dùng bệ cổ và phế tích để thể hiện tiên hiệp; "
+              "sân Boss vẫn đủ thoáng theo thiết kế."]
+    lines += ["", "## Nham cảnh, cấm vực u ám và kiến trúc độc đáo", "",
+              "Chín mẫu bổ sung để so hướng theo yêu cầu; chưa đổi bối cảnh tám vùng hiện hành. "
+              "Đã loại các mẫu mê cung khỏi recommend. Bản gốc vẫn nằm trong thư viện đủ ID bên dưới.", "",
+              "| Bảng ảnh | Nguồn NSO | Hướng nghiên cứu |", "| --- | --- | --- |"]
+    for context in manifest["recommended"]:
+        if not context.get("exploration"):
+            continue
+        links = " · ".join(f"[{c['id']:03d} — {by_id[c['id']]['name'].strip()}]"
+                           f"(../{by_id[c['id']]['image']})" for c in context["choices"])
+        lines.append(f"| [{context['title']}](recommended/{context['id']}.png) | {links} | {context['intent']} |")
     lines += ["", "## Đủ 160 ảnh theo kiểu cảnh", "",
               "Mỗi ID xuất hiện đúng một lần trong các trang dưới, kể cả biến thể cùng kiểu. "
               "Mỗi trang tối đa tám map; ảnh toàn cảnh được thu nhỏ, bấm tên trong mục lục để xem bản đầy đủ. "
@@ -232,7 +259,7 @@ def catalog(manifest, pages):
              f"{len(manifest['unrendered_maps'])} map giữ dữ liệu nhưng thiếu atlas hợp lệ. "
              "Các biến thể cùng kiểu vẫn giữ theo từng ID.", "",
              "[Mẫu tuyển chọn và cách đọc cảnh](README.md) · [Manifest](manifest.json)", "",
-             "[Tổng quan theo 11 kiểu cảnh và tám mẫu đề xuất](overview/README.md)", ""]
+             "[Tổng quan theo 11 kiểu cảnh và đề xuất cho tám vùng game](overview/README.md)", ""]
     page_by_id = {m["id"]: p["path"] for p in pages for m in p["entries"]}
     groups = {g["id"]: g["title"] for g in manifest["groups"]}
     lines += ["", "## Tra từng ID", "",
@@ -273,7 +300,10 @@ def main():
     assert all(m["group"] == g["id"] for g in manifest["groups"] for m in manifest["maps"]
                if m["id"] in g["map_ids"])
     assert len({c["id"] for c in manifest["recommended"]}) == len(manifest["recommended"])
-    for choice in manifest["recommended"]:
+    choices = [choice for context in manifest["recommended"] for choice in context["choices"]]
+    assert all(len(context["choices"]) == 3 for context in manifest["recommended"])
+    assert len({c["id"] for c in choices}) == len(choices)
+    for choice in choices:
         entry = next(m for m in manifest["maps"] if m["id"] == choice["id"])
         left, top, right, bottom = choice["crop_tiles"]
         assert 0 <= left < right <= entry["width"] and 0 <= top < bottom <= entry["height"]
@@ -310,9 +340,11 @@ def main():
     pages = group_pages(manifest)
     if not args.verify:
         (HERE / "overview/groups").mkdir(parents=True, exist_ok=True)
+        (HERE / "overview/recommended").mkdir(parents=True, exist_ok=True)
     for page in pages:
         output(page["path"], overview(page, page["entries"], rendered))
-    output("overview/recommended.png", recommended(manifest))
+    for context in manifest["recommended"]:
+        output(f"overview/recommended/{context['id']}.png", recommended(manifest, context))
     for path, text in (("CATALOG.md", catalog(manifest, pages)),
                        ("overview/README.md", overview_index(manifest, pages))):
         if args.verify:
@@ -320,11 +352,12 @@ def main():
         else:
             (HERE / path).write_text(text, encoding="utf-8")
     assert {str(p.relative_to(HERE)) for p in (HERE / "overview").rglob("*.png")} == {
-        "overview/recommended.png", *(p["path"] for p in pages)}
+        *(f"overview/recommended/{c['id']}.png" for c in manifest["recommended"]),
+        *(p["path"] for p in pages)}
     assert {p.name for p in (HERE / "originals").glob("*.png")} == {
         Path(m["image"]).name for m in manifest["maps"]}
     print(f"{'PASS' if args.verify else 'BUILT'} {len(rendered)} map references, "
-          f"{len(manifest['groups'])} groups / {len(pages)} pages, {len(manifest['recommended'])} recommendations, "
+          f"{len(manifest['groups'])} groups / {len(pages)} pages, {len(choices)} crops / {len(manifest['recommended'])} contexts, "
           f"{len(manifest['unrendered_maps'])} unrendered layouts; hashes and decoder checked")
 
 

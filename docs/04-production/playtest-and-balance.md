@@ -267,6 +267,12 @@ Decision classification theo [README index](../README.md#open-decision-index) v�
 - **Baseline hiện tại:** HP và MP hồi chiêu riêng; tier đủ bù nhỏ nhất, Food thay cũ
 - **Điều kiện xem lại:** Người chơi thường xuyên phí bình hoặc tutorial Q6 kẹt
 
+### TRAVEL-01 — Na Di Phù, P1 / CHƯA CHẠY
+
+Theo [Items](../01-design/items-and-economy.md#timed-fast-travel) và [World](../01-design/world-and-content.md#fast-travel), cần kiểm nhiều chuyến khi còn hạn mà không trừ phù/lượt; hết hạn trước acceptance bị từ chối, chuyến đã accepted chỉ hoàn tất một lần. Kiểm vùng khóa/PvP/chết/đích không hợp lệ, hủy chọn, hai yêu cầu đồng thời, lỗi checkpoint và replay. Logout/restart/đổi giờ Client không làm mới hạn. Chạy sau khi chốt thời lượng/mốc kích hoạt và điều kiện giao chiến; chưa có kết quả runtime.
+
+Đo thời gian chạy lại/chi phí hành trình có và không có phù, giữ cùng route/quest gates; tiện ích không thay bằng chứng fresh-run hoặc ép người chơi phải mua mới hoàn thành truyện.
+
 ### Potion ordering
 
 - **Điều cần đo hoặc làm:** Realtime acceptance không đợi ACK; replay/crash/outage theo [POT-01](#potion-acceptance)
@@ -342,7 +348,7 @@ Q3–Q5 dùng route chức năng hiện hành; reward/count đọc [Nhiệm vụ
 
 - A07 / SCOPE-01: xác nhận wording và authoring của Dummy training actor ngoài “bảy identity/bảy rig”; không tự cộng một combat identity hay rig mới.
 - A07 / SAVE-01: Thanh Trúc Viện là khu an toàn nhưng có sân Dummy không gây damage; cần định nghĩa nhất quán safe-zone/checkpoint với training yard trước production.
-- QUEST-03 / BAL-02: chi phí chạy về làng/turn-in/mua đồ khi chưa có fast travel; không thêm teleport tiện ích từ ước lượng hành trình.
+- QUEST-03 / BAL-02: đo chi phí chạy về làng/turn-in/mua đồ trên route đi bộ; đối chiếu [Na Di Phù P1](#travel-01--na-di-phù-p1--chưa-chạy) khi tiện ích này được triển khai. Chưa suy thời lượng hành trình hoặc nhu cầu mua phù từ ước lượng.
 - INPUT-01: latest buffer giữ 0,18 s BASELINE/TUNABLE; readiness phải nằm trong cửa sổ đang dùng. Tick/latency, duration và giới hạn approach phải kiểm trước production, không tự gọi 0,18 là exact lock.
 - Feel/rollover thực trên desktop/laptop, mũi tên + Select/Execute và đề xuất phím dùng đồ chưa được người thật nghiệm thu. Functional route/test không thay kết luận này.
 

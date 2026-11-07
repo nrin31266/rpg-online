@@ -65,7 +65,8 @@ Các OPEN khác tiếp tục tại [Open Decision Index](../README.md#open-decis
 | Co-farm/chat/shared claim, Linh Biến và Q8 | DEFERRED khỏi slice đầu | G-N kiểm N recipients/MapId; G-D kiểm commit; G-C mở route/content |
 | Boss và tải hình ảnh online đầy đủ | DEFERRED khỏi slice đầu | G-C → G-F; giữ luật Boss và kiểm telegraph/camera/TTK thật |
 | PvP/Q9/escrow/settlement | DEFERRED khỏi slice đầu, vẫn P0 | G-D trước G-P; Q9 optional không cho phép bỏ hệ PvP |
-| Buff mới, shield/groggy, QoL/P1/P2 | Đề xuất chưa duyệt | Tra [Game Design — đề xuất P1](../01-design/game-design.md#research-ideas); phím R trong proposal controls hiện dành cho Food, không suy ra Buff R đã duyệt |
+| Na Di Phù — đi nhanh giữa các vùng đã mở | P1, tạm chốt vật phẩm có hạn và dùng không giới hạn trong hạn; chưa triển khai | Chốt giá/thời lượng/mốc bắt đầu hạn/UI và chính sách dùng khi giao chiến tại [Items](../01-design/items-and-economy.md#timed-fast-travel), rồi kiểm chuyển map/expiry/replay; không mở rộng slice Q1–Q6 |
+| Buff mới, shield/groggy, QoL/P1/P2 khác | Đề xuất chưa duyệt | Tra [Game Design — đề xuất P1](../01-design/game-design.md#research-ideas); phím R trong proposal controls hiện dành cho Food, không suy ra Buff R đã duyệt |
 
 <a id="local-slice"></a>
 

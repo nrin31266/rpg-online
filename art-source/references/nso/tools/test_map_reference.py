@@ -8,6 +8,22 @@ import map_reference as maps
 
 
 class SubmergedTerrainTests(unittest.TestCase):
+    def test_recommendations_cover_all_eight_game_contexts_with_distinct_sources(self):
+        import json
+        data = json.loads((maps.HERE / "manifest.json").read_text())
+        self.assertEqual({c["id"] for c in data["recommended"] if not c.get("exploration")}, {
+            "van-khe-thon", "thanh-truc-vien", "luan-vo-dai", "suong-hoa-nguyen",
+            "truc-anh-lam", "bach-van-nhai", "xich-nham-coc", "co-an-cam-dia"})
+        choices = [choice for context in data["recommended"] for choice in context["choices"]]
+        self.assertEqual(len(choices), 33)
+        self.assertEqual(len({c["id"] for c in choices}), len(choices))
+        self.assertTrue({29, 35, 45, 53, 116, 163, 167, 176}.isdisjoint(c["id"] for c in choices))
+        entries = {m["id"]: m for m in data["maps"]}
+        for choice in choices:
+            left, top, right, bottom = choice["crop_tiles"]
+            self.assertTrue(0 <= left < right <= entries[choice["id"]]["width"])
+            self.assertTrue(0 <= top < bottom <= entries[choice["id"]]["height"])
+
     def test_group_pages_cover_every_image_once_without_oversized_sheets(self):
         import json
         data = json.loads((maps.HERE / "manifest.json").read_text())

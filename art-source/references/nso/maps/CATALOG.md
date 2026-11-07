@@ -4,7 +4,7 @@
 
 [Mẫu tuyển chọn và cách đọc cảnh](README.md) · [Manifest](manifest.json)
 
-[Tổng quan theo 11 kiểu cảnh và tám mẫu đề xuất](overview/README.md)
+[Tổng quan theo 11 kiểu cảnh và đề xuất cho tám vùng game](overview/README.md)
 
 
 ## Tra từng ID

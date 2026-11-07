@@ -760,6 +760,8 @@ Exact names/hierarchy/editor window OPEN; nhân ba family sau evidence và gates
 
 Mỗi bản đồ sở hữu một bộ nhận diện hình ảnh (Visual Identity) rõ rệt, gắn liền với nhịp độ gameplay và tiến trình cảm xúc của người chơi từ **gần gũi có võ học → hiểm trở cheo leo → huyền bí cổ xưa**:
 
+[Recommend NSO theo từng vùng](../../art-source/references/nso/maps/overview/README.md) có ba nguồn bổ trợ cho mỗi map và bảng riêng về nham cảnh/cấm vực u ám/kiến trúc độc đáo. Map **111 — Lôi đài** là mẫu chính để nghiên cứu sân tỷ thí; không chọn các dạng mê cung. Đây là bộ tham khảo đang thẩm, chưa là bố cục game đã duyệt. Nham cảnh là phương án so thêm, chưa thay hướng Xích Nham Cốc bên dưới.
+
 #### Vân Khê Thôn — Hub bình yên & Bờ cõi sơn cước
 
 - **Environment Family:** Family 1 — Làng / nương / tre / rừng ẩm (`Forest`).
@@ -1037,6 +1039,8 @@ Exact NPC coordinates và số props chốt sau blockout, không bịa pixel t�
 | Passives | 4 | Kiếm Cốt/Kiếm Ý/Linh Mục/Xuyên Dương cần cue khiên/gần/mắt/xa; derive hai motif class, không thêm tree/rank |
 | Status HUD | 4 loại presentation: Burn/Freeze/Slow/Food | Ba glyph status mới; Food dùng lại icon Food đang active. Freeze/Slow không chung một hình ice-block |
 | Physical quest collection | Q2 Vải Bọc Chuôi/item_q2_grip_wrap thêm1 binding đã duyệt; Dấu Trọc Khí, Vật Chứng, quest material Q11 tên/ID OPEN, restored fragments1/2/3: thêm candidate6 bindings theo Quest owner | Icon Inventory/ground thật, Q2 dùng motif vải; các mảnh reuse sigil/ấn/glyph+ordinal/binding label. Exact icon mapping/schema PROBE; không virtual feedback thay item |
+
+**Phù di chuyển P1:** [Na Di Phù](../01-design/items-and-economy.md#timed-fast-travel) cần icon riêng dễ phân biệt Hồi Thành/Hồi Sinh; hiển thị còn hạn/hết hạn và điểm đến bị khóa bằng chữ/trạng thái, không chỉ đổi màu. Chưa vẽ hoặc khóa cửa sổ bản đồ/chọn điểm đến; không cộng asset này vào tổng icon P0.
 
 **SUY RA có điều kiện:** base catalog trước quest collection có 49 physical bindings; Gold 1/active 6/passive 4/status 4 cho 64 base bindings, Food status reuse. Q2 đã duyệt thêm1→50 physical/65 bindings; thêm collection candidate6→56/71 nếu giữ sáu identities riêng theo Quest owner. Q2 item/source IDs đã chọn; exact ItemIds của nhóm còn lại/icon mapping/schema vẫn PROPOSAL/PROBE, không khóa tổng bitmap mới.
 
