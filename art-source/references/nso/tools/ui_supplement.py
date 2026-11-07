@@ -1,12 +1,11 @@
 """Additional source specimens and paginated NPC/item catalogs for ui_reference.py."""
 from functools import cache
 import math
-import random
 import textwrap
 
 from PIL import Image, ImageDraw
 
-from ui_reference import Study, asset, manifest, label, make_board, BG, S
+from ui_reference import Study, asset, manifest, label, BG, S
 
 
 @cache
@@ -74,12 +73,12 @@ def icon_pages(rows,prefix,title,per_page=80):
 
 def strips():
     specs=[('Lá — CN type 1','u-cobay',16,10),('Tuyết — CN type 3','u-tuyet',5,5),
-           ('Lửa — CH type 1','hd-lua',20,20),('Spark — CH type 0','hd-mat',3,3),
-           ('CH type 2','eff-g9',14,15),('CH type 3','eff-g10',8,8),
-           ('CH type 4','eff-g6',8,8),('CH type 5','eff-g99',14,14)]
+           ('Vệt lửa trang bị — CH1','hd-lua',20,20),('Vệt sáng trang bị — CH0','hd-mat',3,3),
+           ('Đuôi đạn — CH2 / g9','eff-g9',14,15),('Đuôi đạn — CH3 / g10','eff-g10',8,8),
+           ('Đuôi đạn — CH4 / g6','eff-g6',8,8),('Đuôi đạn — CH5 / g99','eff-g99',14,14)]
     out=Image.new('RGB',(1540,1100),BG);d=ImageDraw.Draw(out)
     label(d,(35,16),'13  Lá, tuyết và sprite phản hồi nhỏ',30,'#f3d6a2')
-    label(d,(35,64),'Cắt theo kích thước frame trong CN/CH; Java native 1 ×3, không gán ngữ nghĩa theo tên g*.png.',18)
+    label(d,(35,64),'Chỉ lá/tuyết là map. Tuyết: frame là độ sâu; CH: trang bị/đạn. GIF giữ vòng đời của caller.',18)
     for i,(title,key,w,h) in enumerate(specs):
         y=125+i*112;src=asset('java/'+key);count=src.height//h
         label(d,(35,y),f'{title} — {count} hình {w}×{h}',19)
@@ -93,30 +92,10 @@ def strips():
 
 
 def weather_maps():
+    from ui_motion import weather_frames
     outputs={}
     for row in manifest()['weather_examples']:
-        a=Study(640,360);bg=asset(row['asset']).crop(row['crop'])
-        a.rect(0,0,640,360,0x60736f);a.im.alpha_composite(bg,(0,a.im.height-bg.height))
-        kind=row['kind'];rng=random.Random(row['seed'])
-        src=asset('java/u-cobay' if kind==1 else 'java/u-tuyet')
-        w,h=(16,10) if kind==1 else (5,5)
-        for i in range(row['particle_count']):
-            # Positions/phase are a seeded specimen, not a reconstruction of Java RNG/camera history.
-            x=-20+rng.randrange(136)*5;y=-20+rng.randrange(72)*5
-            depth=rng.randrange(4 if kind==1 else 3)
-            if kind==1:
-                period=rng.choice([16,20,24]);frame=rng.randrange(period)//(period//4)
-            else:
-                if depth==0:continue
-                frame=depth
-            im=src.crop((0,frame*h,w,(frame+1)*h)).resize((w*S,h*S),Image.Resampling.NEAREST)
-            if kind==1:x-=w//2;y-=h//2
-            else:im=im.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
-            a.paste(im,x,y)
-        weather='Lá bay' if kind==1 else 'Tuyết rơi'
+        kind=row['kind']
         name=f"weather/{row['map_id']:03d}-{'leaves' if kind==1 else 'snow'}.png"
-        outputs[name]=make_board(f"{weather} — {row['map_id']} {row['name']}",[a.im],[
-            f"DQ gán CN type{kind} cho đúng map này; mảnh/frame/anchor theo CN. Không thêm thời tiết từ tên map.",
-            f"{row['particle_count']} hạt khởi tạo; vị trí/pha từ seed{row['seed']}. Crop/nền gốc, chưa có nền xa hoặc capture runtime.",
-        ])
+        outputs[name]=next(weather_frames(row))
     return outputs

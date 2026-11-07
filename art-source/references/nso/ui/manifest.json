@@ -1532,6 +1532,78 @@
         48,
         48
       ]
+    },
+    "pc1/upgrade-arrow": {
+      "file": "assets/pc/upgrade-arrow-native1.png",
+      "source": "pc-texture",
+      "texture_name": "Small942",
+      "path_id": 12960,
+      "density": 1,
+      "sha256": "d5cd1d6ba9782dd78043b9e32bbb12a56fd910180f4cba8ae6a53eb81e3c6b89",
+      "pixel_sha256": "489dd61d3f27e9dc90993b66ed0a67177b8ddafaa7faffbf34bf5d2f15ca47e3",
+      "size": [
+        6,
+        7
+      ]
+    },
+    "java/font-tahoma_7_blue1": {
+      "file": "assets/java/font-tahoma_7_blue1.png",
+      "source": "java",
+      "entry": "x1/font/tahoma_7_blue1.png",
+      "density": 1,
+      "size": [
+        10,
+        2454
+      ],
+      "sha256": "08616d9fa6d9e7e1cc0e4a33cbce1da185396ec6426618c8e3a5250c6fc6017a"
+    },
+    "java/font-tahoma_7b_blue": {
+      "file": "assets/java/font-tahoma_7b_blue.png",
+      "source": "java",
+      "entry": "x1/font/tahoma_7b_blue.png",
+      "density": 1,
+      "size": [
+        12,
+        2454
+      ],
+      "sha256": "4bdd854b5e6ab4b6f50c8b767762a4353f3cf319cd8d3e718ffbf50406c84e2e"
+    },
+    "icon/190": {
+      "file": "assets/icons/190.png",
+      "source": "server-small",
+      "source_path": "research/SRC NSOACE FIX/Data/Img/Small/3/Small190.png",
+      "density": 3,
+      "size": [
+        27,
+        27
+      ],
+      "sha256": "d4bcb02a6cfbf90b141764c1750b1706827522321ff297f1b17e4c8c81c21d3b"
+    },
+    "pc1/star-full": {
+      "file": "assets/pc/star-full-native1.png",
+      "source": "pc-texture",
+      "texture_name": "Small625",
+      "path_id": 6287,
+      "density": 1,
+      "sha256": "1f48c7e86a25135b58475f3a7a2372c3a86602254e6a727fd22d99911bbaf810",
+      "pixel_sha256": "74594f2dfbd9bb9cc0f5c4623af2d9fb4c8051b9ae681927eedad13ab37ca3fc",
+      "size": [
+        7,
+        7
+      ]
+    },
+    "pc1/star-half": {
+      "file": "assets/pc/star-half-native1.png",
+      "source": "pc-texture",
+      "texture_name": "Small635",
+      "path_id": 12086,
+      "density": 1,
+      "sha256": "619ff578ee938aa8cca935cd27ecb18d752c2f2fa55dfb4c97c42c2c542c6c0b",
+      "pixel_sha256": "6dadb8b47c6af4340c40851b82e0b768cde4ceec6905f7f45cecb24143287190",
+      "size": [
+        7,
+        7
+      ]
     }
   },
   "fonts": {
@@ -7008,6 +7080,448 @@
           "text": "                case 1: {\n                    if (var_int_ah != 1) break;\n                    ((nameDV)this).b = null;\n                    if (var_int_r < 0) break;\n                    nameEW nameEW2 = nameBK.nameBK_a().var_nameEG_a.var_nameEW_arr_a[var_int_r];\n                    nameER nameER2 = nameBK.nameBK_a().a(nameEW2);\n                    if (nameER2 == null) break;\n                    if (nameER2.var_int_a < nameEW2.var_int_a) {\n                        ((nameDV)this).b = new nameBBB(nameCP.aV, 14001);\n                    }\n                    if (nameER2.var_nameEW_a.b != 1 && nameER2.var_nameEW_a.b != 4 && nameER2.var_nameEW_a.b != 2 && nameER2.var_nameEW_a.b != 3) {\n                        ((nameDV)this).c = null;\n                        break;\n                    }\n                    ((nameDV)this).c = new nameBBB(nameCP.bp, 11081);\n                    break;\n                }\n                case 2: {\n                    if (var_int_ah <= 0) break;"
         }
       ]
+    },
+    "weather-motion": {
+      "source": "java-jar",
+      "class_entry": "nameCN.class",
+      "class_sha256": "3c4d91ec349d92d66e86e84a36668920e64b47d0ae62c9cbaf2475a1a3189c8c",
+      "decompile": "CFR 0.152 --renamedupmembers true; line numbers refer to this decompilation",
+      "excerpts": [
+        {
+          "lines": [
+            82,
+            126
+          ],
+          "text": "                    nameEN2.a += nameEN2.c * 10;\n                    if (++nameEN2.e >= nameEN2.f) {\n                        nameEN2.e = 0;\n                    }\n                    if (nameEN2.b / 10 <= nameBS.var_int_i + nameCX.var_int_h - (3 - nameEN2.d) * 40 && nameEN2.a / 10 >= nameBS.var_int_h - nameCX.var_int_i && nameEN2.a / 10 <= nameBS.var_int_h + nameCX.var_int_g + nameCX.var_int_i) continue;\n                    nameCN2.a(nameEN2);\n                }\n                return;\n            }\n            default: {\n                return;\n            }\n            case 3: \n        }\n        nameCN nameCN3 = this;\n        for (int i = 0; i < nameCN3.var_int_a; ++i) {\n            int n;\n            nameEN nameEN4;\n            nameEN nameEN5 = nameEN4 = (nameEN)nameCN3.e.elementAt(i);\n            nameEN5.b += (nameEN4.d + 1) * 5;\n            nameEN4.a += nameEN4.d + 1 << 1;\n            if (nameEN4.b / 10 > nameBS.var_int_i + nameCX.var_int_h - (3 - nameEN4.d) * 30) {\n                nameCN3.a(nameEN4);\n            }\n            if (nameEN4.a / 10 + (n = nameBS.var_int_h * (2 - nameEN4.d) * 20 / 120) < nameBS.var_int_h - 10) {\n                nameEN4.a += (nameCX.var_int_g + 20) * 10;\n            }\n            if (nameEN4.a / 10 + n <= nameBS.var_int_h + nameCX.var_int_g + 10) continue;\n            nameEN4.a -= (nameCX.var_int_g + 20) * 10;\n        }\n    }\n\n    private void a(nameEN nameEN2) {\n        nameEN2.a = (nameBS.var_int_h - 20 + nameDN.d((nameCX.var_int_g + 40) / 5) * 5) * 10;\n        nameEN2.b = (nameBS.var_int_i - nameCX.var_int_j + nameDN.d(nameCX.var_int_h / 5) * 5) * 10;\n        nameEN2.d = this.var_byte_a == 3 ? nameDN.d(3) : nameDN.d(4);\n    }\n\n    public static void _cinitclone() {\n        var_javax_microedition_lcdui_Image_a = nameCX.javax_microedition_lcdui_Image_a(\"/u/tuyet.png\");\n        var_javax_microedition_lcdui_Image_b = nameCX.javax_microedition_lcdui_Image_a(\"/u/cobay.png\");\n    }\n\n    static {\n        NHQuyet.regClass(58);"
+        }
+      ]
+    },
+    "random-bounds": {
+      "source": "java-jar",
+      "class_entry": "nameDN.class",
+      "class_sha256": "80634c7f51a450b9329f8cc6f7a90a20cad2987dfb52d752ceca1b0e9376d5ca",
+      "decompile": "CFR 0.152 --renamedupmembers true; line numbers refer to this decompilation",
+      "excerpts": [
+        {
+          "lines": [
+            81,
+            83
+          ],
+          "text": "    public static int b(int n, int n2) {\n        return n + var_java_util_Random_a.nextInt(n2 - n);\n    }"
+        },
+        {
+          "lines": [
+            95,
+            97
+          ],
+          "text": "    public static int d(int n) {\n        return var_java_util_Random_a.nextInt(n);\n    }"
+        }
+      ]
+    },
+    "equipment-trail-caller": {
+      "source": "java-jar",
+      "class_entry": "nameBK.class",
+      "class_sha256": "0b79973139e2bb2049f50aa1f17beef3a3226752bc601bcbf93f4fb60562b494",
+      "decompile": "CFR 0.152 --renamedupmembers true; line numbers refer to this decompilation",
+      "excerpts": [
+        {
+          "lines": [
+            662,
+            712
+          ],
+          "text": "                        var3_3 = (nameAQ)this.var_nameAO_arr_d[4].var_nameBU_a.elementAt(var1_1);\n                        if (var3_3.var_nameAR_a.var_int_a != 66) continue;\n                        this.aq = var3_3.var_int_a;\n                    }\n                }\n                if (this.var_boolean_h && this.aq < 500) {\n                    this.var_boolean_h = false;\n                }\n                if (this.var_boolean_h) {\n                    if (this.var_nameAO_arr_d[4].var_nameAU_a.var_short_a == 443 && this.var_nameAO_arr_d[4].var_int_d >= 2) {\n                        if (this.var_int_arr_b[1] == 1737) {\n                            this.bb -= 5;\n                        }\n                        if (this.var_int_g != 1) {\n                            var4_4 = new nameCH(this.ba - 4, this.bb, 0);\n                            var3_3 = new nameCH(this.ba - 1, this.bb, 0);\n                        } else {\n                            var4_4 = new nameCH(this.ba + 4, this.bb, 0);\n                            var3_3 = new nameCH(this.ba + 1, this.bb, 0);\n                        }\n                        if (this.var_int_f != 1 || this.var_int_f != 6) {\n                            this.var_nameBU_h.addElement(var4_4);\n                            this.var_nameBU_h.addElement(var3_3);\n                        }\n                    }\n                    for (var1_1 = 0; var1_1 < this.var_nameBU_h.size(); ++var1_1) {\n                        var4_4 = (nameCH)this.var_nameBU_h.elementAt(var1_1);\n                        var4_4.a();\n                        if (var4_4.a < 6) continue;\n                        this.var_nameBU_h.removeElementAt(var1_1);\n                    }\n                } else if (this.var_boolean_g) {\n                    if (this.var_nameAO_arr_d[4].var_nameAU_a.var_short_a == 524 && this.var_nameAO_arr_d[4].var_int_d >= 2) {\n                        if (this.var_int_g != 1) {\n                            var4_4 = new nameCH(this.ba, this.bb, 1);\n                            var3_3 = new nameCH(this.bc, this.bd, 1);\n                        } else {\n                            var4_4 = new nameCH(this.ba, this.bb, 1);\n                            var3_3 = new nameCH(this.bc, this.bd, 1);\n                        }\n                        if ((this.var_int_f == 2 || this.var_int_f == 10) && nameCX.var_int_e % 3 == 0) {\n                            this.var_nameBU_h.addElement(var4_4);\n                            this.var_nameBU_h.addElement(var3_3);\n                        }\n                    }\n                    for (var1_1 = 0; var1_1 < this.var_nameBU_h.size(); ++var1_1) {\n                        var4_4 = (nameCH)this.var_nameBU_h.elementAt(var1_1);\n                        var4_4.a();\n                        if (var4_4.a < 6) continue;\n                        this.var_nameBU_h.removeElementAt(var1_1);\n                    }"
+        }
+      ]
+    },
+    "projectile-trail-caller": {
+      "source": "java-jar",
+      "class_entry": "nameBM.class",
+      "class_sha256": "c679cb0e3ec4dc442655aa90c6ef714f95c6db805cd4021bf3973d7fc4febbd1",
+      "decompile": "CFR 0.152 --renamedupmembers true; line numbers refer to this decompilation",
+      "excerpts": [
+        {
+          "lines": [
+            38,
+            41
+          ],
+          "text": "    public static void a(int n, int n2, boolean bl, short s, int n3, int n4, int n5, nameBK nameBK2) {\n        l = s;\n        nameBC.a.addElement(new nameBM(n, n2, bl, n3, n4, n5, nameBK2));\n    }"
+        },
+        {
+          "lines": [
+            94,
+            107
+          ],
+          "text": "            nameCH2 = new nameCH(this.d, this.e, 2);\n            var_java_util_Vector_a.addElement(nameCH2);\n        } else if (l > 50 && l <= 100) {\n            nameCH2 = new nameCH(this.d, this.e, 5);\n            var_java_util_Vector_a.addElement(nameCH2);\n        } else if (l > 30 && l <= 50) {\n            nameCH2 = new nameCH(this.d, this.e, 4);\n            var_java_util_Vector_a.addElement(nameCH2);\n        } else if (l > 0 && l <= 30) {\n            nameCH2 = new nameCH(this.d, this.e, 3);\n            var_java_util_Vector_a.addElement(nameCH2);\n        }\n        if (this.var_nameBK_a != null) {\n            n3 = this.var_nameBK_a.var_int_a - this.d;"
+        },
+        {
+          "lines": [
+            175,
+            182
+          ],
+          "text": "        this.e += n;\n        for (n = 0; n < var_java_util_Vector_a.size(); ++n) {\n            nameCH2 = (nameCH)var_java_util_Vector_a.elementAt(n);\n            nameCH2.a();\n            if (nameCH2.a <= 3) continue;\n            var_java_util_Vector_a.removeElementAt(n);\n        }\n    }"
+        }
+      ]
+    },
+    "enhancement-border": {
+      "source": "java-jar",
+      "class_entry": "nameBS.class",
+      "class_sha256": "dd6ab121db213058c0890571a9a384ab9c2c690252709cc52677c9239c7d0178",
+      "decompile": "CFR 0.152 --renamedupmembers true; line numbers refer to this decompilation",
+      "excerpts": [
+        {
+          "lines": [
+            390,
+            392
+          ],
+          "text": "    private int[] var_int_arr_F = new int[]{0, 0, 0, 0, 600841, 600841, 667658, 667658, 3346944, 0x331100, 4199680, 5052928, 0x320033, 0x3C0033, 4587571, 5046280, 0x66000A, 0x334400};\n    private int[][] var_int_arr_arr_a = new int[][]{{18687, 16869, 15052, 13235, 11161, 9344}, {45824, 39168, 32768, 26112, 19712, 13056}, {0xFF7F00, 15037184, 0xCC6600, 11753728, 10046464, 0x804000}, {13500671, 12058853, 10682572, 9371827, 7995545, 0x660080}, {16711705, 15007767, 13369364, 11730962, 0x99000F, 0x80000D}};\n    private int[] var_int_arr_G = new int[]{2, 1, 1, 1, 1, 1};"
+        },
+        {
+          "lines": [
+            8632,
+            8652
+          ],
+          "text": "    private static int int_a(int n) {\n        int n2 = var_int_ag - 2;\n        if ((n %= n2 << 2) >= 0 && n < n2) {\n            return 0;\n        }\n        if (n2 <= n && n < n2 << 1) {\n            return n % n2;\n        }\n        return n2 << 1 <= n && n < n2 * 3 ? n2 : n2 - n % n2;\n    }\n\n    private static int int_b(int n) {\n        int n2 = var_int_ag - 2;\n        if ((n %= n2 << 2) >= 0 && n < n2) {\n            return n % n2;\n        }\n        if (n2 <= n && n < n2 << 1) {\n            return n2;\n        }\n        return n2 << 1 <= n && n < n2 * 3 ? n2 - n % n2 : 0;\n    }"
+        },
+        {
+          "lines": [
+            8730,
+            8781
+          ],
+          "text": "        try {\n            Object object;\n            int n;\n            int n2;\n            be = 3;\n            nameEJ.a(var_int_L, var_int_K, var_int_M, var_int_N, nameGE2);\n            nameBS.a(nameGE2, stringArray[var_int_t], stringArray.length > 1);\n            aY = var_int_L + 3;\n            aZ = var_int_K + 34 + var_int_ag;\n            int n3 = var_int_L + 45;\n            int n4 = var_int_L + 100;\n            int n5 = aZ - var_int_ag - 3;\n            if (var_nameAO_a != null) {\n                this.a(nameGE2, var_nameAO_a, n3, n5);\n                nameGE2.a(0xBB6611);\n                nameGE2.b(n3, n5, var_int_ag, var_int_ag);\n                nameGA.j.a(nameGE2, new StringBuilder().append(\"(+\").append(nameBS.var_nameAO_a.var_int_e).append(\")\").toString(), n3 - 5, n5 + var_int_ag / 2 - 5, 1);\n            } else {\n                nameGE2.a(6425);\n                nameGE2.c(n3 - 1, n5 - 1, var_int_ag + 3, var_int_ag + 3);\n                nameDO.a(nameGE2, 154, n3 + var_int_ag / 2, n5 + var_int_ag / 2, 0, 3);\n                nameGE2.a(0xBB6611);\n                nameGE2.b(n3, n5, var_int_ag, var_int_ag);\n            }\n            nameDO.a(nameGE2, 942, n3 + 43, aZ - 15, 0, nameDP.g);\n            if (var_nameAO_a != null && !var_nameAO_a.l()) {\n                this.a(nameGE2, var_nameAO_a, n4, n5, 1, 0);\n                nameGE2.a(0xBB6611);\n                nameGE2.b(n4, n5, var_int_ag, var_int_ag);\n                nameGA.j.a(nameGE2, new StringBuilder().append(\"(+\").append(nameBS.var_nameAO_a.var_int_e + 1).append(\")\").toString(), n4 + var_int_ag + 10, n5 + var_int_ag / 2 - 5, 0);\n            } else {\n                nameGE2.a(6425);\n                nameGE2.c(n4 - 1, n5 - 1, var_int_ag + 3, var_int_ag + 3);\n                nameDO.a(nameGE2, 154, n4 + var_int_ag / 2, n5 + var_int_ag / 2, 0, 3);\n                nameGE2.a(0xBB6611);\n                nameGE2.b(n4, n5, var_int_ag, var_int_ag);\n            }\n            if (var_int_ah == 1) {\n                if (var_int_r == 0) {\n                    nameGE2.a(0xFFFFFF);\n                    nameGE2.b(n3, n5, var_int_ag, var_int_ag);\n                }\n                if (var_int_r == 1) {\n                    nameGE2.a(0xFFFFFF);\n                    nameGE2.b(n4, n5, var_int_ag, var_int_ag);\n                }\n            }\n            if (var_nameAO_a == null) {\n                for (n4 = 0; n4 < 3; ++n4) {\n                    nameGA.i.a(nameGE2, nameCP.var_java_lang_String_arr_P[n4], aY, aZ + be * var_int_ag + 5 + n4 * 12, 0);\n                }\n            } else if (var_nameAO_a.l()) {"
+        },
+        {
+          "lines": [
+            8938,
+            9012
+          ],
+          "text": "    private void a(nameGE nameGE2, nameAO nameAO2, int n, int n2, int n3, int n4) {\n        if (!nameAO2.boolean_b()) {\n            if ((n3 += nameAO2.var_int_e) > 0) {\n                if (n3 >= 4) {\n                    nameGE2.a(this.var_int_arr_F[n3]);\n                    nameGE2.c(n + 1 + n4, n2 + 1 + n4, var_int_ag - 1 - (n4 << 1), var_int_ag - 1 - (n4 << 1));\n                    nameDO.a(nameGE2, 154, n + var_int_ag / 2, n2 + var_int_ag / 2, 0, 3);\n                } else {\n                    nameBS.a(nameGE2, nameAO2, n, n2, n4);\n                }\n                if (n3 > 0) {\n                    int n5;\n                    int n6;\n                    int n7;\n                    n4 = n + var_int_ag / 2;\n                    int n8 = n2 + var_int_ag / 2;\n                    nameGE nameGE3 = nameGE2;\n                    nameBS nameBS2 = this;\n                    int n9 = var_int_ag - 2;\n                    int n10 = n3 < 4 ? 0 : (n3 < 8 ? 1 : (n3 < 12 ? 2 : (n3 <= 14 ? 3 : 4)));\n                    for (n7 = 0; n7 < nameBS2.var_int_arr_G.length; ++n7) {\n                        n6 = n4 - n9 / 2 + nameBS.int_b(nameCX.var_int_e - (n7 << 2));\n                        n5 = n8 - n9 / 2 + nameBS.int_a(nameCX.var_int_e - (n7 << 2));\n                        nameGE3.a(nameBS2.var_int_arr_arr_a[n10][n7]);\n                        nameGE3.c(n6 - nameBS2.var_int_arr_G[n7] / 2, n5 - nameBS2.var_int_arr_G[n7] / 2, nameBS2.var_int_arr_G[n7], nameBS2.var_int_arr_G[n7]);\n                    }\n                    if (n3 == 4 || n3 == 8) {\n                        for (n7 = 0; n7 < nameBS2.var_int_arr_G.length; ++n7) {\n                            n6 = n4 - n9 / 2 + nameBS.int_b(nameCX.var_int_e - (n9 << 1) - (n7 << 2));\n                            n5 = n8 - n9 / 2 + nameBS.int_a(nameCX.var_int_e - (n9 << 1) - (n7 << 2));\n                            nameGE3.a(nameBS2.var_int_arr_arr_a[n10 - 1][n7]);\n                            nameGE3.c(n6 - nameBS2.var_int_arr_G[n7] / 2, n5 - nameBS2.var_int_arr_G[n7] / 2, nameBS2.var_int_arr_G[n7], nameBS2.var_int_arr_G[n7]);\n                        }\n                    }\n                    if (n3 != 1 && n3 != 4 && n3 != 8) {\n                        for (n7 = 0; n7 < nameBS2.var_int_arr_G.length; ++n7) {\n                            n6 = n4 - n9 / 2 + nameBS.int_b(nameCX.var_int_e - (n9 << 1) - (n7 << 2));\n                            n5 = n8 - n9 / 2 + nameBS.int_a(nameCX.var_int_e - (n9 << 1) - (n7 << 2));\n                            nameGE3.a(nameBS2.var_int_arr_arr_a[n10][n7]);\n                            nameGE3.c(n6 - nameBS2.var_int_arr_G[n7] / 2, n5 - nameBS2.var_int_arr_G[n7] / 2, nameBS2.var_int_arr_G[n7], nameBS2.var_int_arr_G[n7]);\n                        }\n                    }\n                    if (n3 != 1 && n3 != 4 && n3 != 8 && n3 != 12 && n3 != 2 && n3 != 5 && n3 != 9) {\n                        for (n7 = 0; n7 < nameBS2.var_int_arr_G.length; ++n7) {\n                            n6 = n4 - n9 / 2 + nameBS.int_b(nameCX.var_int_e - n9 - (n7 << 2));\n                            n5 = n8 - n9 / 2 + nameBS.int_a(nameCX.var_int_e - n9 - (n7 << 2));\n                            nameGE3.a(nameBS2.var_int_arr_arr_a[n10][n7]);\n                            nameGE3.c(n6 - nameBS2.var_int_arr_G[n7] / 2, n5 - nameBS2.var_int_arr_G[n7] / 2, nameBS2.var_int_arr_G[n7], nameBS2.var_int_arr_G[n7]);\n                        }\n                    }\n                    if (n3 != 1 && n3 != 4 && n3 != 8 && n3 != 12 && n3 != 2 && n3 != 5 && n3 != 9 && n3 != 13 && n3 != 3 && n3 != 6 && n3 != 10 && n3 != 15) {\n                        for (n7 = 0; n7 < nameBS2.var_int_arr_G.length; ++n7) {\n                            n6 = n4 - n9 / 2 + nameBS.int_b(nameCX.var_int_e - n9 * 3 - (n7 << 2));\n                            n5 = n8 - n9 / 2 + nameBS.int_a(nameCX.var_int_e - n9 * 3 - (n7 << 2));\n                            nameGE3.a(nameBS2.var_int_arr_arr_a[n10][n7]);\n                            nameGE3.c(n6 - nameBS2.var_int_arr_G[n7] / 2, n5 - nameBS2.var_int_arr_G[n7] / 2, nameBS2.var_int_arr_G[n7], nameBS2.var_int_arr_G[n7]);\n                        }\n                    }\n                }\n            } else {\n                nameBS.a(nameGE2, nameAO2, n, n2, n4);\n            }\n        }\n        nameDO.a(nameGE2, nameAO2.var_nameAU_a.var_short_b, n + var_int_ag / 2, n2 + var_int_ag / 2, 0, 3);\n    }\n\n    private static void a(nameGE nameGE2, nameAO nameAO2, int n, int n2, int n3) {\n        if (!nameAO2.var_boolean_a) {\n            nameGE2.a(12083);\n        } else {\n            nameGE2.a(6425);\n        }\n        nameGE2.c(n + 1 + n3, n2 + 1 + n3, var_int_ag - 2 - (n3 << 1), var_int_ag - 2 - (n3 << 1));\n        nameDO.a(nameGE2, 154, n + var_int_ag / 2, n2 + var_int_ag / 2, 0, 3);\n    }"
+        }
+      ]
+    },
+    "effect-default-tick": {
+      "source": "java-jar",
+      "class_entry": "nameGM.class",
+      "class_sha256": "67a2c7bcddd4598a6d0165a67cf042ba0e74e3de9558ba576c136686b0d84dbb",
+      "decompile": "CFR 0.152 --renamedupmembers true; line numbers refer to this decompilation",
+      "excerpts": [
+        {
+          "lines": [
+            2629,
+            2635
+          ],
+          "text": "        var_nameBU_d = new nameBU();\n        var_boolean_c = false;\n        var_int_arr_a = new int[0];\n        var_boolean_d = false;\n        var_int_g = 40;\n        var_long_f = 0L;\n        var_nameBU_g = new nameBU();"
+        }
+      ]
+    },
+    "effect-clock-loop": {
+      "source": "java-jar",
+      "class_entry": "nameBA.class",
+      "class_sha256": "cb68f81b6226aa2ea27d354da981b960091abf9d517b9ace986a5c5708178779",
+      "decompile": "CFR 0.152 --renamedupmembers true; line numbers refer to this decompilation",
+      "excerpts": [
+        {
+          "lines": [
+            69,
+            82
+          ],
+          "text": "            // empty catch block\n        }\n        var_boolean_a = true;\n        while (var_boolean_a) {\n            try {\n                long l = System.currentTimeMillis();\n                this.var_nameAB_a.void_a();\n                long l2 = System.currentTimeMillis() - l;\n                try {\n                    Thread.sleep(l2 < (long)nameGM.var_int_g ? (long)nameGM.var_int_g - l2 : 1L);\n                }\n                catch (InterruptedException interruptedException) {\n                }\n            }"
+        }
+      ]
+    },
+    "effect-tick-reset": {
+      "source": "java-jar",
+      "class_entry": "nameCX.class",
+      "class_sha256": "6aa4598d7355593c8f6347e371110e9d949974f6014276d2ef78f398ea6e947a",
+      "decompile": "CFR 0.152 --renamedupmembers true; line numbers refer to this decompilation",
+      "excerpts": [
+        {
+          "lines": [
+            196,
+            206
+          ],
+          "text": "            var_boolean_n = false;\n        }\n        if (var_int_f > 0) {\n            --var_int_f;\n        }\n        if (++var_int_e > 10000) {\n            var_int_e = 0;\n        }\n        if (var_nameDV_a != null) {\n            if (var_nameBQ_a != null) {\n                var_nameBQ_a.a();"
+        }
+      ]
+    },
+    "item-border-eligibility": {
+      "source": "java-jar",
+      "class_entry": "nameAO.class",
+      "class_sha256": "78a528798eb497bba2310d5a18066309e4be01b052ef6dae7713e4542bc121fa",
+      "decompile": "CFR 0.152 --renamedupmembers true; line numbers refer to this decompilation",
+      "excerpts": [
+        {
+          "lines": [
+            105,
+            107
+          ],
+          "text": "    public final boolean boolean_b() {\n        return 29 <= this.var_nameAU_a.var_byte_a && this.var_nameAU_a.var_byte_a <= 33;\n    }"
+        }
+      ]
+    },
+    "source-anchor-constants": {
+      "source": "java-jar",
+      "class_entry": "nameDP.class",
+      "class_sha256": "c72e06e9ea300db8420aa2992bad59668f2f3d85534f7f6463c42cd9ecbf6033",
+      "decompile": "CFR 0.152 --renamedupmembers true; line numbers refer to this decompilation",
+      "excerpts": [
+        {
+          "lines": [
+            14,
+            23
+          ],
+          "text": "    public static void _cinitclone() {\n        a = 17;\n        b = 20;\n        c = 24;\n        d = 33;\n        e = 36;\n        f = 40;\n        g = 3;\n        h = 6;\n        int[][] nArrayArray = new int[][]{new int[4], {1, 1, 1, 1}, new int[4], {2, 2, 2, 2}, {3, 3, 3, 3}, {4, -1, -1, 4}, {5, 5, 5, -1}, {6, 6, 6, 5}, {7, 7, -1, -1}, {8, 8, 8, 7}, {9, -1, -1, 8}, {10, -1, -1, 9}, {11, -1, -1, -1}, {13, 13, -1, -1}, {14, 14, 14, -1}, {15, 15, -1, -1}, {16, 16, 16, -1}};"
+        }
+      ]
+    },
+    "snow-scroll-field": {
+      "source": "java-jar",
+      "class_entry": "nameAY.class",
+      "class_sha256": "82c6f6c5bc5ad907866852ffa9cf53534ccb50e3c334b76fd91aaffa39d7a02b",
+      "decompile": "CFR 0.152 --renamedupmembers true; line numbers refer to this decompilation",
+      "excerpts": [
+        {
+          "lines": [
+            28,
+            40
+          ],
+          "text": "    private int t;\n    private boolean var_boolean_c = true;\n\n    public final void void_a() {\n        this.h = 0;\n        this.i = 0;\n        this.var_int_a = 0;\n        this.var_int_b = 0;\n        this.j = 0;\n        this.k = 0;\n        this.l = 0;\n        this.m = 0;\n        this.n = 0;"
+        },
+        {
+          "lines": [
+            174,
+            186
+          ],
+          "text": "                }\n                nameAY3.var_int_arr_a[0] = nameCX.var_int_a;\n                nameAY3.h -= n7;\n                if (nameAY3.h < 0) {\n                    nameAY3.h = 0;\n                }\n                if (nameAY3.h > nameAY3.n) {\n                    nameAY3.h = nameAY3.n;\n                }\n                if (nameAY3.var_int_a < 0 || nameAY3.var_int_a > nameAY3.n) {\n                    n7 /= 2;\n                }\n                nameAY3.var_int_a -= n7;"
+        }
+      ]
+    },
+    "item-lock-label": {
+      "source": "java-jar",
+      "class_entry": "nameBS.class",
+      "class_sha256": "dd6ab121db213058c0890571a9a384ab9c2c690252709cc52677c9239c7d0178",
+      "decompile": "CFR 0.152 --renamedupmembers true; line numbers refer to this decompilation",
+      "excerpts": [
+        {
+          "lines": [
+            11106,
+            11117
+          ],
+          "text": "                                                if (var_boolean_v) {\n                                                    nameDO.a(nameGE2, 641, bg + 12 + n * 10, this.bf + 5, 0, nameDP.g);\n                                                } else {\n                                                    nameDO.a(nameGE2, 642, bg + 12 + n * 10, this.bf + 5, 0, nameDP.g);\n                                                }\n                                            }\n                                        }\n                                        nameGA.i.a(nameGE2, nameAO2.var_boolean_a ? nameCP.cj : nameCP.cp, bg + 8, this.bf += 12, 0);\n                                        if (nameAO2.boolean_a() || nameAO2.boolean_b()) {\n                                            String string;\n                                            String string2 = nameAO2.var_nameAU_a.var_byte_a == 12 ? nameCP.bL : (nameAO2.var_nameAU_a.var_byte_c >= 10 && nameAO2.var_nameAU_a.var_byte_a < 10 ? (nameAO2.var_int_e == 0 ? nameCP.bJ : null) : (string = nameCP.bK));\n                                            if (string2 != null) {"
+        }
+      ]
+    },
+    "item-lock-strings": {
+      "source": "java-jar",
+      "class_entry": "nameCP.class",
+      "class_sha256": "b892c99806b34780079dc15969bb73c23f91c30e5741d9bb466debebfbded7c5",
+      "decompile": "CFR 0.152 --renamedupmembers true; line numbers refer to this decompilation",
+      "excerpts": [
+        {
+          "lines": [
+            753,
+            763
+          ],
+          "text": "            cf = \"- Xác xuất thành công\";\n            cg = \"(thành công \";\n            ch = \"Cộng\";\n            cj = \"Đã khóa\";\n            ck = \"Tiêu diệt\";\n            cl = \"Bắt tà thú\";\n            cm = \"Tiêu diệt tinh anh\";\n            cn = \"Tiêu diệt thủ lĩnh\";\n            co = \"Hộ tống trẻ lạc\";\n            cp = \"Không khóa\";\n            cq = \"Hạn sử dụng\";"
+        }
+      ]
+    },
+    "enhancement-material-background": {
+      "source": "java-jar",
+      "class_entry": "nameBS.class",
+      "class_sha256": "dd6ab121db213058c0890571a9a384ab9c2c690252709cc52677c9239c7d0178",
+      "decompile": "CFR 0.152 --renamedupmembers true; line numbers refer to this decompilation",
+      "excerpts": [
+        {
+          "lines": [
+            8890,
+            8923
+          ],
+          "text": "                    }\n                    nameGA.j.a(nameGE2, new StringBuilder().append(nameCP.cf).append(\": \").append(n2).append(\"%\").toString(), aY, aZ + be * var_int_ag + 29, 0);\n                }\n            }\n            nameGE2.a(0);\n            nameGE2.c(aY - 1, aZ - 1, bd * var_int_ag + 3, be * var_int_ag + 3);\n            for (n4 = 0; n4 < be; ++n4) {\n                for (n2 = 0; n2 < bd; ++n2) {\n                    nameDO.a(nameGE2, 154, aY + n2 * var_int_ag + var_int_ag / 2, aZ + n4 * var_int_ag + var_int_ag / 2, 0, 3);\n                    nameGE2.a(0xBB6611);\n                    nameGE2.b(aY + n2 * var_int_ag, aZ + n4 * var_int_ag, var_int_ag, var_int_ag);\n                }\n            }\n            if (var_int_ah == 2) {\n                n4 = var_int_r / bd;\n                n2 = var_int_r - n4 * bd;\n                nameGE2.a(0xFFFFFF);\n                nameGE2.b(aY + n2 * var_int_ag, aZ + n4 * var_int_ag, var_int_ag, var_int_ag);\n            }\n            for (n4 = 0; n4 < var_nameAO_arr_z.length; ++n4) {\n                object = var_nameAO_arr_z[n4];\n                if (object == null) continue;\n                n = n4 / bd;\n                int n6 = n4 - n * bd;\n                if (!((nameAO)object).var_boolean_a) {\n                    nameGE2.a(12083);\n                    nameGE2.c(aY + n6 * var_int_ag + 1, aZ + n * var_int_ag + 1, var_int_ag - 1, var_int_ag - 1);\n                }\n                nameDO.a(nameGE2, ((nameAO)object).var_nameAU_a.var_short_b, aY + n6 * var_int_ag + var_int_ag / 2, aZ + n * var_int_ag + var_int_ag / 2, 0, 3);\n            }\n            if (var_nameAE_a != null) {\n                nameDO.a(nameGE2, nameBS.var_nameAE_a.var_nameAF_arr_a[nameBS.var_int_O].c, n3 + var_int_ag / 2 + nameBS.var_nameAE_a.var_nameAF_arr_a[nameBS.var_int_O].a + 1, n5 + var_int_ag / 2 + 9 + nameBS.var_nameAE_a.var_nameAF_arr_a[nameBS.var_int_O].b, 0, 3);\n                if (nameCX.var_int_e % 2 == 0 && ++var_int_O >= nameBS.var_nameAE_a.var_nameAF_arr_a.length) {\n                    var_int_O = 0;"
+        }
+      ]
+    },
+    "item-detail-content": {
+      "source": "java-jar",
+      "class_entry": "nameBS.class",
+      "class_sha256": "dd6ab121db213058c0890571a9a384ab9c2c690252709cc52677c9239c7d0178",
+      "decompile": "CFR 0.152 --renamedupmembers true; line numbers refer to this decompilation",
+      "excerpts": [
+        {
+          "lines": [
+            10979,
+            11004
+          ],
+          "text": "                                                                                return;\n                                                                            }\n                                                                            var_nameAY_b.a(nameGE2, bg, bh + 2, bi, bj - 2);\n                                                                            var_int_ai = 3;\n                                                                            this.bf = bh + 3;\n                                                                            nameGA nameGA2 = nameGA.e;\n                                                                            if (!nameAO2.boolean_b()) {\n                                                                                if (nameAO2.var_int_e > 0 && nameAO2.var_int_e < 4) {\n                                                                                    nameGA2 = nameGA.var_nameGA_b;\n                                                                                } else if (nameAO2.var_int_e >= 4 && nameAO2.var_int_e < 8) {\n                                                                                    nameGA2 = nameGA.f;\n                                                                                } else if (nameAO2.var_int_e >= 8 && nameAO2.var_int_e < 12) {\n                                                                                    nameGA2 = nameGA.d;\n                                                                                } else if (nameAO2.var_int_e >= 12 && nameAO2.var_int_e < 15) {\n                                                                                    nameGA2 = nameGA.var_nameGA_c;\n                                                                                } else if (nameAO2.var_int_e >= 15) {\n                                                                                    nameGA2 = nameGA.var_nameGA_a;\n                                                                                }\n                                                                            }\n                                                                            if (nameAO2.var_javax_microedition_lcdui_Image_a != null) {\n                                                                                nameGE2.a(nameAO2.var_javax_microedition_lcdui_Image_a, 0, 0, nameGE.a(nameAO2.var_javax_microedition_lcdui_Image_a), nameGE.b(nameAO2.var_javax_microedition_lcdui_Image_a), 0, bg + bi / 2, this.bf + bj - 10, 33);\n                                                                            }\n                                                                            if (nameAO2.boolean_b()) {\n                                                                                this.a(nameGE2, nameGA2, nameAO2.var_nameAU_a.var_java_lang_String_a, bg + 8, this.bf, 0);\n                                                                            } else {\n                                                                                this.a(nameGE2, nameGA2, new StringBuilder().append(nameAO2.var_nameAU_a.var_java_lang_String_a).append(nameAO2.var_int_e > 0 ? new StringBuilder().append(\" +\").append(nameAO2.var_int_e).toString() : \"\").toString(), bg + 8, this.bf, 0);"
+        },
+        {
+          "lines": [
+            11025,
+            11053
+          ],
+          "text": "                                                                        }\n                                                                        this.bf += 12;\n                                                                        ++var_int_ai;\n                                                                        if (var_boolean_v && nameCX.var_int_e % 5 == 0) {\n                                                                            var_boolean_v = !var_boolean_v;\n                                                                        } else if (!var_boolean_v && nameCX.var_int_e % 5 == 0) {\n                                                                            var_boolean_v = !var_boolean_v;\n                                                                        }\n                                                                        n = nameAO2.var_int_e / 2 + 1;\n                                                                        if (nameAO2.var_int_e != 0) break block143;\n                                                                        for (n2 = 0; n2 < n; ++n2) {\n                                                                            nameDO.a(nameGE2, 633, bg + 12 + n2 * 10, this.bf + 5, 0, nameDP.g);\n                                                                        }\n                                                                        break block141;\n                                                                    }\n                                                                    if (nameAO2.var_int_e <= 0 || nameAO2.var_int_e >= 4) break block144;\n                                                                    for (n2 = 0; n2 < n; ++n2) {\n                                                                        nameDO.a(nameGE2, 625, bg + 12 + n2 * 10, this.bf + 5, 0, nameDP.g);\n                                                                    }\n                                                                    if (nameAO2.var_int_e == 3) {\n                                                                        nameDO.a(nameGE2, 635, bg + 12 + n * 10, this.bf + 5, 0, nameDP.g);\n                                                                    }\n                                                                    break block141;\n                                                                }\n                                                                if (nameAO2.var_int_e < 4 || nameAO2.var_int_e >= 8) break block145;\n                                                                for (n2 = 0; n2 < n; ++n2) {\n                                                                    nameDO.a(nameGE2, 626, bg + 12 + n2 * 10, this.bf + 5, 0, nameDP.g);\n                                                                }\n                                                                if (nameAO2.var_int_e % 2 != 0) {"
+        },
+        {
+          "lines": [
+            11113,
+            11142
+          ],
+          "text": "                                        nameGA.i.a(nameGE2, nameAO2.var_boolean_a ? nameCP.cj : nameCP.cp, bg + 8, this.bf += 12, 0);\n                                        if (nameAO2.boolean_a() || nameAO2.boolean_b()) {\n                                            String string;\n                                            String string2 = nameAO2.var_nameAU_a.var_byte_a == 12 ? nameCP.bL : (nameAO2.var_nameAU_a.var_byte_c >= 10 && nameAO2.var_nameAU_a.var_byte_a < 10 ? (nameAO2.var_int_e == 0 ? nameCP.bJ : null) : (string = nameCP.bK));\n                                            if (string2 != null) {\n                                                this.a(nameGE2, nameGA.i, string, bg + 8, this.bf += 12, 0);\n                                                ++var_int_ai;\n                                            }\n                                        }\n                                        if (nameAO2.var_nameAU_a.var_byte_b == 0 || nameAO2.var_nameAU_a.var_byte_b == 1) {\n                                            if (nameAO2.var_nameAU_a.var_byte_b == nameBK.nameBK_a().var_int_i) {\n                                                nameGA.i.a(nameGE2, nameCP.var_java_lang_String_arr_ag[nameAO2.var_nameAU_a.var_byte_b], bg + 8, this.bf += 12, 0);\n                                                ++var_int_ai;\n                                            } else {\n                                                nameGA.l.a(nameGE2, nameCP.var_java_lang_String_arr_ag[nameAO2.var_nameAU_a.var_byte_b], bg + 8, this.bf += 12, 0);\n                                                ++var_int_ai;\n                                            }\n                                        }\n                                        if (nameBK.nameBK_a().var_int_n != -1) {\n                                            if (nameBK.nameBK_a().var_int_n >= nameAO2.var_nameAU_a.var_byte_c) {\n                                                this.a(nameGE2, nameGA.i, new StringBuilder().append(nameCP.cC).append(\" \").append(nameAO2.var_nameAU_a.var_byte_c).toString(), bg + 8, this.bf += 12, 0);\n                                            } else {\n                                                this.a(nameGE2, nameGA.l, new StringBuilder().append(nameCP.cC).append(\" \").append(nameAO2.var_nameAU_a.var_byte_c).toString(), bg + 8, this.bf += 12, 0);\n                                            }\n                                        }\n                                        if (nameAO2.var_nameAU_a.var_short_a >= 40 && nameAO2.var_nameAU_a.var_short_a <= 48 || nameAO2.var_nameAU_a.var_short_a == 311 || nameAO2.var_nameAU_a.var_short_a == 375 || nameAO2.var_nameAU_a.var_short_a == 397 || nameAO2.var_nameAU_a.var_short_a == 552 || nameAO2.var_nameAU_a.var_short_a == 558) break block150;\n                                        if (nameAO2.var_nameAU_a.var_short_a >= 49 && nameAO2.var_nameAU_a.var_short_a <= 57 || nameAO2.var_nameAU_a.var_short_a == 312 || nameAO2.var_nameAU_a.var_short_a == 376 || nameAO2.var_nameAU_a.var_short_a == 398 || nameAO2.var_nameAU_a.var_short_a == 553 || nameAO2.var_nameAU_a.var_short_a == 559) break block151;\n                                        if (nameAO2.var_nameAU_a.var_short_a >= 58 && nameAO2.var_nameAU_a.var_short_a <= 66 || nameAO2.var_nameAU_a.var_short_a == 313 || nameAO2.var_nameAU_a.var_short_a == 377 || nameAO2.var_nameAU_a.var_short_a == 399 || nameAO2.var_nameAU_a.var_short_a == 554 || nameAO2.var_nameAU_a.var_short_a == 560) break block152;\n                                        if (nameAO2.var_nameAU_a.var_short_a >= 67 && nameAO2.var_nameAU_a.var_short_a <= 75 || nameAO2.var_nameAU_a.var_short_a == 314 || nameAO2.var_nameAU_a.var_short_a == 378 || nameAO2.var_nameAU_a.var_short_a == 400 || nameAO2.var_nameAU_a.var_short_a == 555 || nameAO2.var_nameAU_a.var_short_a == 561) break block153;\n                                        if ((nameAO2.var_nameAU_a.var_short_a < 76 || nameAO2.var_nameAU_a.var_short_a > 84) && nameAO2.var_nameAU_a.var_short_a != 315 && nameAO2.var_nameAU_a.var_short_a != 379 && nameAO2.var_nameAU_a.var_short_a != 401 && nameAO2.var_nameAU_a.var_short_a != 556 && nameAO2.var_nameAU_a.var_short_a != 562) {"
+        },
+        {
+          "lines": [
+            11218,
+            11238
+          ],
+          "text": "                        if (!(nameAO2.f() || nameAO2.g() || nameAO2.h() || nameAO2.i() || nameAO2.j() || nameAO2.k() || nameAO2.j == 39)) {\n                            n = nameGA.g.a(new StringBuilder().append(nameCP.cq).append(\": \").append(nameAO2.java_lang_String_a()).toString()) + 10;\n                            if (n > bi && !nameCX.var_boolean_i) {\n                                bi = n;\n                            }\n                            this.a(nameGE2, nameGA.j, new StringBuilder().append(nameCP.cq).append(\": \").append(nameAO2.java_lang_String_a()).toString(), bg + 8, this.bf += 12, 0);\n                        } else {\n                            n = nameGA.g.a(new StringBuilder().append(nameCP.cq).append(\": \").append(nameAO2.java_lang_String_b()).toString()) + 10;\n                            if (n > bi && !nameCX.var_boolean_i) {\n                                bi = n;\n                            }\n                            this.a(nameGE2, nameGA.j, new StringBuilder().append(nameCP.cq).append(\": \").append(nameAO2.java_lang_String_b()).toString(), bg + 8, this.bf += 12, 0);\n                        }\n                        ++var_int_ai;\n                    }\n                    if (!nameAO2.var_nameAU_a.var_java_lang_String_b.equals(\"\")) {\n                        this.a(nameGE2, nameGA.i, nameAO2.var_nameAU_a.var_java_lang_String_b, bg + 8, this.bf += 12, 0);\n                        ++var_int_ai;\n                    }\n                    if (nameAO2.d() || nameAO2.j == 37) break block155;\n                    if (!nameAO2.f() && !nameAO2.g() && !nameAO2.h() && !nameAO2.i() && !nameAO2.j() && !nameAO2.k()) break block156;"
+        },
+        {
+          "lines": [
+            11268,
+            11287
+          ],
+          "text": "        }\n        if (nameAO2.boolean_a() && nameAO2.var_int_d != 0) {\n            nameGA.h.a(nameGE2, nameCP.var_java_lang_String_arr_ad[nameAO2.var_int_d], bg + 8, this.bf += 12, 0);\n            ++var_int_ai;\n        }\n        if (nameAO2.var_long_a != 0L && nameAO2.var_nameBU_a != null && nameAO2.var_nameBU_a.size() > 0) {\n            boolean bl = false;\n            boolean bl2 = false;\n            for (int i = 0; i < nameAO2.var_nameBU_a.size(); ++var_int_ai, ++i) {\n                String string;\n                nameGA nameGA3;\n                nameGE nameGE3;\n                Object object;\n                nameAQ nameAQ2 = (nameAQ)nameAO2.var_nameBU_a.elementAt(i);\n                if (!bl && nameAQ2.var_nameAR_a.b == 2) {\n                    bl = true;\n                    object = new StringBuilder().append(nameCP.var_java_lang_String_arr_al[0]).append(\": \").toString();\n                    if (nameAO2.var_nameAU_a.var_byte_a == 1) {\n                        object = new StringBuilder().append((String)object).append(nameCP.var_java_lang_String_arr_ak[nameAO2.var_nameAU_a.var_byte_a]).append(\"(\").append(nameCP.var_java_lang_String_arr_am[this.var_nameAO_d.var_int_d]).append(\")\").toString();\n                    } else if (nameAO2.var_nameAU_a.var_byte_a == 0) {"
+        },
+        {
+          "lines": [
+            11310,
+            11355
+          ],
+          "text": "                    this.a(nameGE2, nameGA.i, (String)object, bg + 8, this.bf += 12, 0);\n                    ++var_int_ai;\n                }\n                if (!bl2 && nameAQ2.var_nameAR_a.b > 2 && nameAQ2.var_nameAR_a.b < 8) {\n                    bl2 = true;\n                    nameGA.i.a(nameGE2, nameCP.var_java_lang_String_arr_al[1], bg + 8, this.bf += 12, 0);\n                    ++var_int_ai;\n                }\n                if (nameAQ2.var_nameAR_a.var_int_a == 65) {\n                    this.a(nameGE2, nameGA.m, nameAO2.var_nameAU_a.var_short_a == 485 ? nameDW.a(nameAQ2.a(), nameCP.ci, nameCP.gI) : nameAQ2.a(), bg + 8, this.bf += 12, 0);\n                    continue;\n                }\n                if (nameAQ2.var_nameAR_a.var_int_a == 66) {\n                    this.a(nameGE2, nameGA.h, nameAO2.var_nameAU_a.var_short_a == 485 ? nameDW.a(nameAQ2.a(), nameCP.gt, nameCP.gJ) : nameAQ2.a(), bg + 8, this.bf += 12, 0);\n                    continue;\n                }\n                if (nameAQ2.var_nameAR_a.b == 0) {\n                    this.a(nameGE2, nameGA.h, nameAO2.e() ? nameAQ2.b() : nameAQ2.a(), bg + 8, this.bf += 12, 0);\n                    continue;\n                }\n                if (nameAQ2.var_nameAR_a.b == 1) {\n                    this.a(nameGE2, nameGA.n, nameAO2.e() ? nameAQ2.b() : nameAQ2.a(), bg + 8, this.bf += 12, 0);\n                    continue;\n                }\n                if (nameAQ2.var_nameAR_a.b == 8) {\n                    if (nameAQ2.var_nameAR_a.var_int_a == 85) {\n                        this.a(nameGE2, nameGA.j, nameAO2.e() ? nameAQ2.b() : nameDW.a(nameAQ2.var_nameAR_a.var_java_lang_String_a, \"#\", String.valueOf(nameAQ2.var_int_a)), bg + 8, this.bf += 12, 0);\n                        continue;\n                    }\n                    object = this;\n                    nameGE3 = nameGE2;\n                    nameGA3 = nameGA.var_nameGA_b;\n                    string = nameAQ2.b();\n                } else {\n                    if (!(nameAQ2.var_nameAR_a.b == 2 && nameAO2.j == 5 && nameAQ2.var_byte_a == 1 || nameAQ2.var_nameAR_a.b == 3 && nameAO2.var_int_e >= 4 || nameAQ2.var_nameAR_a.b == 4 && nameAO2.var_int_e >= 8 || nameAQ2.var_nameAR_a.b == 5 && nameAO2.var_int_e >= 12 || nameAQ2.var_nameAR_a.b == 6 && nameAO2.var_int_e >= 14 || nameAQ2.var_nameAR_a.b == 7 && nameAO2.var_int_e >= 16)) {\n                        this.a(nameGE2, nameGA.k, nameAO2.e() ? nameAQ2.b() : nameAQ2.a(), bg + 8, this.bf += 12, 0);\n                        continue;\n                    }\n                    object = this;\n                    nameGE3 = nameGE2;\n                    nameGA3 = nameGA.n;\n                    string = nameAO2.e() ? nameAQ2.b() : nameAQ2.a();\n                }\n                super.a(nameGE3, nameGA3, string, bg + 8, this.bf += 12, 0);\n            }\n        }"
+        }
+      ]
+    },
+    "item-detail-wrap": {
+      "source": "java-jar",
+      "class_entry": "nameBS.class",
+      "class_sha256": "dd6ab121db213058c0890571a9a384ab9c2c690252709cc52677c9239c7d0178",
+      "decompile": "CFR 0.152 --renamedupmembers true; line numbers refer to this decompilation",
+      "excerpts": [
+        {
+          "lines": [
+            10862,
+            10886
+          ],
+          "text": "    private void a(nameGE nameGE2, nameGA nameGA2, String string, int n, int n2, int n3) {\n        int n4 = nameCX.var_boolean_f && nameCX.var_int_g >= 320 ? 20 : 10;\n        int n5 = n2;\n        String[] stringArray = nameGA2.java_lang_String_arr_a(string, bi - n4);\n        for (n4 = 0; n4 < stringArray.length; ++n4) {\n            if (n4 == 0) {\n                nameGA2.a(nameGE2, stringArray[n4], n, n2, n3);\n                continue;\n            }\n            if (n4 * nameBS.var_nameAY_a.g + n5 >= nameBS.var_nameAY_a.var_int_b - 12 && n4 * nameBS.var_nameAY_a.g < nameBS.var_nameAY_a.var_int_b + var_int_N - 44) {\n                String string2 = stringArray[n4];\n                nameGA2.a(nameGE2, string2, n, n2 += 12, n3);\n                this.bf += 12;\n            } else {\n                n2 += 12;\n            }\n            ++var_int_ai;\n        }\n    }\n\n    private void b(nameGE nameGE2, nameGA nameGA2, String string, int n, int n2, int n3) {\n        int n4 = n2;\n        String[] stringArray = nameGA2.java_lang_String_arr_a(string, n3);\n        for (n3 = 0; n3 < stringArray.length; ++n3) {\n            if (n3 == 0) {"
+        }
+      ]
+    },
+    "item-preview-options": {
+      "source": "java-jar",
+      "class_entry": "nameAO.class",
+      "class_sha256": "78a528798eb497bba2310d5a18066309e4be01b052ef6dae7713e4542bc121fa",
+      "decompile": "CFR 0.152 --renamedupmembers true; line numbers refer to this decompilation",
+      "excerpts": [
+        {
+          "lines": [
+            65,
+            100
+          ],
+          "text": "    }\n\n    public final nameAO nameAO_a(int n) {\n        nameAO nameAO2 = this.nameAO_a();\n        this.nameAO_a().var_boolean_a = true;\n        int n2 = n - nameAO2.var_int_e;\n        if (n2 == 0) {\n            return nameAO2;\n        }\n        nameAO2.var_int_e = n;\n        if (nameAO2.var_nameBU_a != null) {\n            for (n = 0; n < nameAO2.var_nameBU_a.size(); ++n) {\n                nameAQ nameAQ2 = (nameAQ)nameAO2.var_nameBU_a.elementAt(n);\n                if (nameAQ2.var_nameAR_a.var_int_a != 6 && nameAQ2.var_nameAR_a.var_int_a != 7) {\n                    if (nameAQ2.var_nameAR_a.var_int_a != 8 && nameAQ2.var_nameAR_a.var_int_a != 9 && nameAQ2.var_nameAR_a.var_int_a != 19) {\n                        if (nameAQ2.var_nameAR_a.var_int_a != 10 && nameAQ2.var_nameAR_a.var_int_a != 11 && nameAQ2.var_nameAR_a.var_int_a != 12 && nameAQ2.var_nameAR_a.var_int_a != 13 && nameAQ2.var_nameAR_a.var_int_a != 14 && nameAQ2.var_nameAR_a.var_int_a != 15 && nameAQ2.var_nameAR_a.var_int_a != 17 && nameAQ2.var_nameAR_a.var_int_a != 18 && nameAQ2.var_nameAR_a.var_int_a != 20) {\n                            if (nameAQ2.var_nameAR_a.var_int_a != 21 && nameAQ2.var_nameAR_a.var_int_a != 22 && nameAQ2.var_nameAR_a.var_int_a != 23 && nameAQ2.var_nameAR_a.var_int_a != 24 && nameAQ2.var_nameAR_a.var_int_a != 25 && nameAQ2.var_nameAR_a.var_int_a != 26) {\n                                if (nameAQ2.var_nameAR_a.var_int_a != 16) continue;\n                                nameAQ2.var_int_a += n2 * 3;\n                                continue;\n                            }\n                            nameAQ2.var_int_a += n2 * 150;\n                            continue;\n                        }\n                        nameAQ2.var_int_a += n2 * 5;\n                        continue;\n                    }\n                    nameAQ2.var_int_a += n2 * 10;\n                    continue;\n                }\n                nameAQ2.var_int_a += n2 * 15;\n            }\n        }\n        return nameAO2;\n    }\n"
+        },
+        {
+          "lines": [
+            185,
+            213
+          ],
+          "text": "    public final boolean l() {\n        return this.int_a() == this.var_int_e;\n    }\n\n    public final int int_a() {\n        if (this.var_nameAU_a.var_byte_c > 0 && this.var_nameAU_a.var_byte_c < 20) {\n            return 4;\n        }\n        if (this.var_nameAU_a.var_byte_c >= 20 && this.var_nameAU_a.var_byte_c < 40) {\n            return 8;\n        }\n        if (this.var_nameAU_a.var_byte_c >= 40 && this.var_nameAU_a.var_byte_c < 50) {\n            return 12;\n        }\n        return this.var_nameAU_a.var_byte_c >= 50 && this.var_nameAU_a.var_byte_c < 60 ? 14 : 16;\n    }\n\n    public final boolean m() {\n        return this.var_nameAU_a.var_byte_a == 0 || this.var_nameAU_a.var_byte_a == 2 || this.var_nameAU_a.var_byte_a == 4 || this.var_nameAU_a.var_byte_a == 6 || this.var_nameAU_a.var_byte_a == 8;\n    }\n\n    public final boolean n() {\n        return this.var_nameAU_a.var_byte_a == 3 || this.var_nameAU_a.var_byte_a == 5 || this.var_nameAU_a.var_byte_a == 7 || this.var_nameAU_a.var_byte_a == 9;\n    }\n\n    public final boolean o() {\n        return this.var_nameAU_a.var_byte_a == 1;\n    }\n"
+        }
+      ]
+    },
+    "enhancement-probability-cost": {
+      "source": "java-jar",
+      "class_entry": "nameBS.class",
+      "class_sha256": "dd6ab121db213058c0890571a9a384ab9c2c690252709cc52677c9239c7d0178",
+      "decompile": "CFR 0.152 --renamedupmembers true; line numbers refer to this decompilation",
+      "excerpts": [
+        {
+          "lines": [
+            8790,
+            8799
+          ],
+          "text": "                n4 = 0;\n                for (n2 = 0; n2 < var_nameAO_arr_z.length; ++n2) {\n                    if (var_nameAO_arr_z[n2] == null || nameBS.var_nameAO_arr_z[n2].var_nameAU_a.var_byte_a != 26) continue;\n                    n4 += var_int_arr_a[nameBS.var_nameAO_arr_z[n2].var_nameAU_a.var_short_a];\n                }\n                n = 0;\n                if (var_nameAO_a.m()) {\n                    n2 = n4 * 100 / var_int_arr_b[nameBS.var_nameAO_a.var_int_e];\n                    if (n2 > var_int_arr_i[nameBS.var_nameAO_a.var_int_e]) {\n                        n2 = var_int_arr_i[nameBS.var_nameAO_a.var_int_e];"
+        },
+        {
+          "lines": [
+            8860,
+            8891
+          ],
+          "text": "                } else if (var_nameAO_a.o()) {\n                    n2 = n4 * 100 / var_int_arr_d[nameBS.var_nameAO_a.var_int_e];\n                    if (n2 > var_int_arr_i[nameBS.var_nameAO_a.var_int_e]) {\n                        n2 = var_int_arr_i[nameBS.var_nameAO_a.var_int_e];\n                    }\n                    if (var_boolean_aa) {\n                        n2 = (int)((double)n2 * 5.30239915E-315);\n                        n = var_int_arr_j[nameBS.var_nameAO_a.var_int_e];\n                    }\n                    if (var_int_arr_h[nameBS.var_nameAO_a.var_int_e] > nameBK.nameBK_a().var_int_T + nameBK.nameBK_a().var_int_V) {\n                        nameGA2 = nameGA.l;\n                        string = nameCP.cc;\n                        object = nameDW.java_lang_String_a(String.valueOf(var_int_arr_h[nameBS.var_nameAO_a.var_int_e]));\n                        nameGA2.a(nameGE2, nameDW.a(string, \"#\", (String)object), aY, aZ + be * var_int_ag + 5, 0);\n                    } else {\n                        nameGA2 = nameGA.j;\n                        string = nameCP.cc;\n                        object = nameDW.java_lang_String_a(String.valueOf(var_int_arr_h[nameBS.var_nameAO_a.var_int_e]));\n                        nameGA2.a(nameGE2, nameDW.a(string, \"#\", (String)object), aY, aZ + be * var_int_ag + 5, 0);\n                    }\n                    if (n > nameBK.nameBK_a().var_int_W) {\n                        nameGA2 = nameGA.l;\n                        string = nameCP.cd;\n                        object = String.valueOf(n);\n                        nameGA2.a(nameGE2, nameDW.a(string, \"#\", (String)object), aY, aZ + be * var_int_ag + 17, 0);\n                    } else {\n                        nameGA2 = nameGA.j;\n                        string = nameCP.cd;\n                        object = String.valueOf(n);\n                        nameGA2.a(nameGE2, nameDW.a(string, \"#\", (String)object), aY, aZ + be * var_int_ag + 17, 0);\n                    }\n                    nameGA.j.a(nameGE2, new StringBuilder().append(nameCP.cf).append(\": \").append(n2).append(\"%\").toString(), aY, aZ + be * var_int_ag + 29, 0);"
+        }
+      ]
+    },
+    "enhancement-tables-receive": {
+      "source": "java-jar",
+      "class_entry": "nameBE.class",
+      "class_sha256": "4df3b737ecd4ee812f108c89d504c9341f5c6e681d8b4b83e2773b07f0ad9672",
+      "decompile": "CFR 0.152 --renamedupmembers true; line numbers refer to this decompilation",
+      "excerpts": [
+        {
+          "lines": [
+            2872,
+            2911
+          ],
+          "text": "            nameBS.var_int_arr_a = new int[dataInputStream.readByte()];\n            for (n = 0; n < nameBS.var_int_arr_a.length; ++n) {\n                nameBS.var_int_arr_a[n] = dataInputStream.readInt();\n            }\n            nameBS.var_int_arr_b = new int[dataInputStream.readByte()];\n            for (n = 0; n < nameBS.var_int_arr_b.length; ++n) {\n                nameBS.var_int_arr_b[n] = dataInputStream.readInt();\n            }\n            nameBS.var_int_arr_c = new int[dataInputStream.readByte()];\n            for (n = 0; n < nameBS.var_int_arr_c.length; ++n) {\n                nameBS.var_int_arr_c[n] = dataInputStream.readInt();\n            }\n            nameBS.var_int_arr_d = new int[dataInputStream.readByte()];\n            for (n = 0; n < nameBS.var_int_arr_d.length; ++n) {\n                nameBS.var_int_arr_d[n] = dataInputStream.readInt();\n            }\n            nameBS.var_int_arr_e = new int[dataInputStream.readByte()];\n            for (n = 0; n < nameBS.var_int_arr_e.length; ++n) {\n                nameBS.var_int_arr_e[n] = dataInputStream.readInt();\n            }\n            nameBS.var_int_arr_f = new int[dataInputStream.readByte()];\n            for (n = 0; n < nameBS.var_int_arr_f.length; ++n) {\n                nameBS.var_int_arr_f[n] = dataInputStream.readInt();\n            }\n            nameBS.var_int_arr_g = new int[dataInputStream.readByte()];\n            for (n = 0; n < nameBS.var_int_arr_g.length; ++n) {\n                nameBS.var_int_arr_g[n] = dataInputStream.readInt();\n            }\n            nameBS.var_int_arr_h = new int[dataInputStream.readByte()];\n            for (n = 0; n < nameBS.var_int_arr_h.length; ++n) {\n                nameBS.var_int_arr_h[n] = dataInputStream.readInt();\n            }\n            nameBS.var_int_arr_j = new int[dataInputStream.readByte()];\n            for (n = 0; n < nameBS.var_int_arr_j.length; ++n) {\n                nameBS.var_int_arr_j[n] = dataInputStream.readInt();\n            }\n            nameBS.var_int_arr_i = new int[dataInputStream.readByte()];\n            for (n = 0; n < nameBS.var_int_arr_i.length; ++n) {\n                nameBS.var_int_arr_i[n] = dataInputStream.readInt();\n            }"
+        }
+      ]
+    },
+    "item-option-format": {
+      "source": "java-jar",
+      "class_entry": "nameAQ.class",
+      "class_sha256": "33cee84ebe6c9c40b6ef41c150cd4019d72287939a7a848586bfd3a6cd2c0718",
+      "decompile": "CFR 0.152 --renamedupmembers true; line numbers refer to this decompilation",
+      "excerpts": [
+        {
+          "lines": [
+            18,
+            20
+          ],
+          "text": "        return nameDW.a(this.var_nameAR_a.var_java_lang_String_a, \"#\", String.valueOf(this.var_int_a));\n    }\n"
+        }
+      ]
+    },
+    "item-detail-labels": {
+      "source": "java-jar",
+      "class_entry": "nameCP.class",
+      "class_sha256": "b892c99806b34780079dc15969bb73c23f91c30e5741d9bb466debebfbded7c5",
+      "decompile": "CFR 0.152 --renamedupmembers true; line numbers refer to this decompilation",
+      "excerpts": [
+        {
+          "lines": [
+            750,
+            776
+          ],
+          "text": "            cc = \"- Cần: # yên\";\n            cd = \"- Cần: # lượng\";\n            ce = \"- Cần: # xu\";\n            cf = \"- Xác xuất thành công\";\n            cg = \"(thành công \";\n            ch = \"Cộng\";\n            cj = \"Đã khóa\";\n            ck = \"Tiêu diệt\";\n            cl = \"Bắt tà thú\";\n            cm = \"Tiêu diệt tinh anh\";\n            cn = \"Tiêu diệt thủ lĩnh\";\n            co = \"Hộ tống trẻ lạc\";\n            cp = \"Không khóa\";\n            cq = \"Hạn sử dụng\";\n            cr = \"Giá bán: # yên\";\n            cs = \"Giá mua: # xu\";\n            ct = \"Giá mua: # xu gia tộc\";\n            cu = \"Giá mua: # yên\";\n            cv = \"Giá mua: # lượng\";\n            cw = \"lượng\";\n            cx = \"Chưa có\";\n            cy = \"Cấp kế: cấp #\";\n            cz = \"Cấp hiện tại: cấp #\";\n            cA = \"Cấp tối đa\";\n            cB = \"Đã đạt cấp độ tối đa\";\n            cC = \"Yêu cầu: trình độ cấp\";\n            cD = \"Lớp: \";"
+        },
+        {
+          "lines": [
+            843,
+            843
+          ],
+          "text": "            var_java_lang_String_arr_ad = new String[]{\"\", \"Thuộc tính: Hỏa\", \"Thuộc tính: Thủy\", \"Thuộc tính: Phong\", \"\", \"\", \"\"};"
+        },
+        {
+          "lines": [
+            898,
+            899
+          ],
+          "text": "            var_java_lang_String_arr_al = new String[]{\"Kích ẩn\", \"Kích cấp độ\"};\n            var_java_lang_String_arr_am = new String[]{\"\", \"Hỏa\", \"Thủy\", \"Phong\"};"
+        }
+      ]
+    },
+    "item-title-id-suffix": {
+      "source": "java-jar",
+      "class_entry": "nameAU.class",
+      "class_sha256": "1fdf847f0f8e719454f7dca36a6a3eb4b273d2d4992b2065ef9be51d6dc2a168",
+      "decompile": "CFR 0.152 --renamedupmembers true; line numbers refer to this decompilation",
+      "excerpts": [
+        {
+          "lines": [
+            19,
+            24
+          ],
+          "text": "        this.var_java_lang_String_a = new StringBuilder().append(string).append(\"(\").append(this.var_short_a).append(\")\").toString();\n        this.var_java_lang_String_b = string2;\n        this.var_byte_c = by3;\n        this.var_short_b = s2;\n        this.var_short_c = s3;\n        this.var_boolean_a = bl;"
+        }
+      ]
     }
   },
   "outputs": {
@@ -7023,14 +7537,14 @@
         2000,
         1391
       ],
-      "sha256": "48695bd5a0d5f4309fcbb6acd3ff1c9dc9ab2cb95f48fc6d8343d8de1eee3686"
+      "sha256": "1fbe8728da1b7ec1b18e56af8920bec52f5c27c2553d8c0e77298ec01a9421c9"
     },
     "02-equipped.png": {
       "size": [
         2000,
         1391
       ],
-      "sha256": "08cd3ab50abd484065a183169b30d25989534ff23ec20093963ea3065176e9ac"
+      "sha256": "6a219e3fa320405b8bd13fd85523a23c3efe08557f55cd6402ebfc4f0b3b06c4"
     },
     "03-npc-quests.png": {
       "size": [
@@ -7051,14 +7565,14 @@
         2000,
         1391
       ],
-      "sha256": "bf8553dceba871173449c3edd2ad82159a6154515eadd0e004068e66d8aa7dec"
+      "sha256": "9e8edfbcda882ddbf1483f01a82aabbf53c1ff9d6339c7bbf435f4e9deb0968c"
     },
     "04-storage.png": {
       "size": [
         2000,
         1349
       ],
-      "sha256": "2bc0939f135956b54c89645466922bd8e2b114804be7a650f896190ba44eb258"
+      "sha256": "2facd1f7fd2e04221cbcae96ec1e7aa52005ae86341178b0ef510fa9ca1e5bb6"
     },
     "05-skills-attributes.png": {
       "size": [
@@ -7077,9 +7591,58 @@
     "06-enhancement.png": {
       "size": [
         2000,
+        1433
+      ],
+      "sha256": "bb5a98431e38c288f624266f0a6f93ed52460af9388564c5ec0b22bc780a1f2e"
+    },
+    "06-preview.png": {
+      "size": [
+        2000,
         1391
       ],
-      "sha256": "03378fa61560b27d32df40c7d280d8d587ef4b755f2e6acccb05442e5df8deaa"
+      "sha256": "8b7767895ee51181976f518ae590cc3a2407845f492a2a3aa14c62c7c2aae361"
+    },
+    "06-attributes.png": {
+      "size": [
+        2000,
+        1391
+      ],
+      "sha256": "e8794f8da0f122a99f212ed1311dd8e78a5b463b0acde961a81cd09ab4874b49"
+    },
+    "06-preview-attributes.png": {
+      "size": [
+        2000,
+        1391
+      ],
+      "sha256": "a482479e1674d0c2936cd2b2fda2437cec2b723d322045bcc320eb5202306440"
+    },
+    "06-empty.png": {
+      "size": [
+        2000,
+        1349
+      ],
+      "sha256": "f28aa83004eff552624fc388cc05bd2eb11afe37be05b2120216507ab571c769"
+    },
+    "06-capped.png": {
+      "size": [
+        2000,
+        1391
+      ],
+      "sha256": "a7a00b10a311f7c2ca2143747844b7d38a1afa50c9e5ebd732cf975852256865"
+    },
+    "06-insufficient.png": {
+      "size": [
+        2000,
+        1391
+      ],
+      "sha256": "52942daf0ec7c1c17dfbf29d1a12df552056dc9ccdd196d91b4b46a82a3b4186"
+    },
+    "02-equipped-scroll.png": {
+      "size": [
+        2000,
+        1391
+      ],
+      "sha256": "8ba459f5f4af9c30adf9b89b80e10262f3d9757a4c5574c3a0c8ca8ea119aa70"
     },
     "07-map-destinations.png": {
       "size": [
@@ -7135,14 +7698,14 @@
         2000,
         1391
       ],
-      "sha256": "71f06adef8597c067cd816f3d2b3cd3c2c32d73ca2f17e76773c4a9281a93c6c"
+      "sha256": "30dd712b6beb172f460d49f2ec42b0ab9c682d19848fca0727cb342f0e9e7ff9"
     },
     "10-food-details.png": {
       "size": [
         2000,
         1349
       ],
-      "sha256": "056ac7524278e824584bb5932f5ef268cd53f81855fd9d2324340ccfebb4ad6f"
+      "sha256": "7b56e0f9c49005f10301e2b278c85c42ba7906548d1386c34bb0561025164e58"
     },
     "11-chat-zones.png": {
       "size": [
@@ -7163,7 +7726,7 @@
         2000,
         1391
       ],
-      "sha256": "60b2cfe031d39f7af2c45dcb5d320dac9f3f7789ac43ccbe37940684892896ce"
+      "sha256": "55d5013cabbc50cb70a39c1b984e2fc321936c06c142713572fc325a8a5cebde"
     },
     "catalog/npcs-01.png": {
       "size": [
@@ -7175,9 +7738,9 @@
     "catalog/items-01.png": {
       "size": [
         1640,
-        600
+        760
       ],
-      "sha256": "d72bea5ffcb360f646af12960947703314c7d26fcf08a63dcea48f7416de923a"
+      "sha256": "6bf3662de0c4ad0a963bbc51a68d9b377f4bd2909e47191e3ea2c5313df67c3f"
     },
     "catalog/statuses-01.png": {
       "size": [
@@ -7191,35 +7754,35 @@
         1540,
         1100
       ],
-      "sha256": "41a78d3cd3084fa46047d22528829179856ff260ee7b7ecd6da78fc8e8f746bb"
+      "sha256": "ff96f3c865baa6d60d79b48ce3e204633288da7a8f5e1d605bcc72511466c08f"
     },
     "weather/022-leaves.png": {
       "size": [
         2000,
-        1391
+        1433
       ],
-      "sha256": "87609a7eea846bf8dd9651e1d1176f4f6a91fe6af390b99b6b8008f17d04a8b0"
+      "sha256": "bfbc74d76aeb8a03fc411757bda244f2098070baf0c91582eb9dd0d781c1d42a"
     },
     "weather/033-leaves.png": {
       "size": [
         2000,
-        1391
+        1433
       ],
-      "sha256": "3fbb91e3f24bd5652c53cced31f5ff3535c634d08629a3d958f680cd55705ec0"
+      "sha256": "b46c0e61fd451c96c0ed702c214dd58bd31fc07ff365a405e29555ec11f443bb"
     },
     "weather/039-snow.png": {
       "size": [
         2000,
-        1391
+        1433
       ],
-      "sha256": "e5748166314b931ea01086f7b1272e181a88d611d61f6464d2a331fa9843bac5"
+      "sha256": "56667b1ba5749fd14e9a67e80a7a76fd7a412a2ff32a058bf92c71e76a984b75"
     },
     "weather/043-snow.png": {
       "size": [
         2000,
-        1391
+        1433
       ],
-      "sha256": "5aaceecb4c78b446fac95b09a37a1ac28361ad0b1b76f97069ca64dec3b78e55"
+      "sha256": "67eeddb496628c55664f7ceb78df7c99e1d6e53f98c2d99d6287b5ea4f22c499"
     },
     "parts-pc3.png": {
       "size": [
@@ -7233,7 +7796,809 @@
         1540,
         2125
       ],
-      "sha256": "887f4d3300acaa4c29a61ada0a6f9d4e9b2d18961e15957369d4400519d5d03e"
+      "sha256": "d8f814affad6ff88c5c946668238e4ed8eb7674047f14f0b99a1e2a24713710f"
+    },
+    "13-weather-feedback.gif": {
+      "size": [
+        1540,
+        1100
+      ],
+      "sha256": "350f10d99b519dd8dbba3b5ebcca4dfa0e6a224aee24a7a5d627a5d41a464c8f",
+      "frames": 15,
+      "durations_ms": [
+        40,
+        40,
+        40,
+        40,
+        40,
+        80,
+        80,
+        40,
+        40,
+        160,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "frame_pixel_sha256": [
+        "fa4d1cb858e576c5aaaf1346a90483560a7ac86681901eafd191bb234ea5b62f",
+        "4bb07e97dda57502ed5fb936be9acd7f943cb89ad4cd7bfcae62e43860029408",
+        "ef730c68e0d58181adb279a9827f9d8e82fb375d908908c7052dc5a220c9a66b",
+        "0efa43e139d724b1a8c965de69cb5b3fba5b539be47e4369a6e96858dbdcb41a",
+        "215dc535546221e9bd4be940db06cb44054a24568b3b665fdc1f0311f8a4de05",
+        "3ba9c2db1a6498e100d0066ed24e0bf340d915a5c525be1855a6e6b91fbc111f",
+        "4f2f9612c3616e2a5cac30fc6508e2f6694f635f9d60ad97b86e11cd2474699c",
+        "0650ed1c1796d2e242b5cf5dad26fa68902c18d2fa4bdab6b06aa65ccd5a4535",
+        "b07145589790504fb7a76a48d0fc2bf5117a91d643ed534fb5a877da6c6d536a",
+        "be2f25e972a46537c9076181288b11ae485f2ff9bbf5e3a3a736c029327a6350",
+        "de5ae3186403591605f7077a52dfad34129fcb0b47181486275bdb7d6c9a990a",
+        "f8502a49ded8001fab73464dfd04922b0897626f476f564cf00c2b5c842278a4",
+        "c4fd89a3c27e543f44c7a4a9d0f01f40a27f688c4eb63b709bd171f8862eac5f",
+        "be2f25e972a46537c9076181288b11ae485f2ff9bbf5e3a3a736c029327a6350",
+        "de5ae3186403591605f7077a52dfad34129fcb0b47181486275bdb7d6c9a990a"
+      ]
+    },
+    "06-enhancement.gif": {
+      "size": [
+        2000,
+        1433
+      ],
+      "sha256": "2e4d3a7e7b9d031231578ee7491110209fa99f27c5ed2d9b7263afe2706604d6",
+      "frames": 52,
+      "durations_ms": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "frame_pixel_sha256": [
+        "0afe5b31c87609f08c0d8773707b5d620562b1147b609703e2c669ef1021720b",
+        "f8a0d266a440b3247a93beec2e3a9a65512fcc72ee36d1144c1f75898542bb52",
+        "3ecdff790023383e6147f1b943cd620c999d39202a75898576f25fcbd9de8dd9",
+        "2422a3a38b9f90a10e26ada84974ad4691810a8344c7250a5288db21e5b09f47",
+        "c081fa560796bbd8a7a72693d0afbd13495610eb7e603204c2cccc6813a7ef49",
+        "213db396f224ee82c9c0a684f9a285edc2a46a5bf5b9515dc1d6e76d45274bf4",
+        "6cd3f5842def02cd8c91e0a8444843fd94e322614e332f48d7aadc5e5350aa5f",
+        "2c4bb2d9b5e815e029bb61fe72949507e64169f4cf1db01e87b4ea9511a3e177",
+        "9304cce1a51548a18934fdb6c158ff2e0307a47dce7ba0c690e2113adbc5d5f6",
+        "16341a5eacc67fb666dbbbeed02459a372758535a82b01d1df6fc167971ff783",
+        "047c39b115e65c9631fbe52068408fd8de6429677486a6a6801bc4f16cf7e340",
+        "f706f96d580059ab1b6942f3c3883bba28a2a47ccf71111baa676bdb62b38f3e",
+        "46693f69c541d236bd7e83ee3da89e3ac9336a581a782aff7261303ab14f7995",
+        "571e342128570a91cfe96d2480a296a00815a823f19076aaddb9ef056fba8474",
+        "7bf280c2b481463f8f03117290a71fb68d0ce4a11441ba0d7f5bce44fdf0aad3",
+        "243b1a4008bf65f6f743f383cff6b64b35df0dd3d8198d0b0d167695e006789e",
+        "0533ae9160dbe69cd660fe27347021acae01bcc4e8d13b166cba8a92ddb5e476",
+        "7376fe65ecc323d3f6aea5f073dcd6cbda8e1a8a38bf729e0de4f4079a3b122d",
+        "1324b1e72b7322f23dd43f335832678099749428c232481aecb4be56b846378e",
+        "c889012ecaac3c97bd9b1594a4bfec38c11644c8cc2f531a52fd51180eaeea2d",
+        "e06e37da3d037676bab7409a20b51e5b1a2317f55921821dbf2234a175f5834b",
+        "1f66e6d0195108aed56c54e4297a7a09270997cc23397f692d12f215c0081229",
+        "9125e63f493e74facc24eab3e5cf0ba592127f5e97dbb295121d584368a7ca4c",
+        "7ae07939c40bfc8508ebed09dfa5d6df9f1141068ec71ca8d110372e6c57b18d",
+        "9d4a648f07e475345ee8fd05393b9e55c0ee963c52e6a526a45c5b579a19eb89",
+        "41237f096f2e9be4e088305b6335c064e19fdbf8ed3ed2e9cbc3796f8ce19c99",
+        "57e82cccfa6432f0d9815a538dd87817ecdaf7867d58fb2ae54654dc79f3777f",
+        "fdab0404fec1d78a03b5444bee8628c04f5d899bd84c2384ad8fb707063340e7",
+        "3a2efed4698e5113ca45f289bb226bd9e010932aeb67641817cf3618fa378c4e",
+        "48a416f12c733cb403893dddfc58dee0a97e7ea7ec7008bcb280a1071b0b2287",
+        "4f72347c043f6d3f5fe122ffea0ace4db5e5e1470a407f8121bd612d407d89d1",
+        "0ce4e86e23a24fb275e94cf084a3af8cd3217a36943e92a46c45eef90ed8ae55",
+        "d44508c5ab1f8ce09a6a8212cb4eb3289c2a882457708603158200cc5d4f2f26",
+        "bb4f038c329bb300ae5452bbf1cd0665f445a4f355314050d431c2314a26248e",
+        "3f45cdb8ceb64f0e9f8ad5c19c682e82e468c10a1fc9e36b48425c8f2e3239c1",
+        "d3ebff587a70dcb02fce208f5339351dcc023cee8b9ca405273d591fcb9c2b20",
+        "bb86558769754634931c0d320dd1b37a9fefe922ec075d97d320161b34bce323",
+        "574085b27db3448fe93131f9bdcbdbdafa0651a9aedfd7c07c32cd976f951820",
+        "ba4bc1ba11f1bc69ac22faed599e9fd0cab8655260d70b82e3eefb9033a840c2",
+        "004283b664ab2d7afec1dab8341cf79080829cd10adc7641bfc2ea6d4cab5ea5",
+        "681a04f5077fa8d1a5f6b01604e8bd572be5b480b3fde1f15e5a1973493dfa48",
+        "833606ceb84615f0eafa1ffac858f807278ba10b3ee872b028904018fe6831a8",
+        "a14ba71f37d105d9889ebbe15d5bf5fa15f05049f8a115904f25b49abe25434c",
+        "acc0fd2dd5543604abab1ad2032e4a3eb2e3e01e56ef81bdd9b9bdd081385754",
+        "c5338229e762ef9f141ed87e91b2d6abbdc3eeeb2c29c6127090808aa1ee7bf2",
+        "b27d988f6779635c663d728c6ee3ec123606f27f130e770083bb4aaa2d71b6b3",
+        "8b104b03b9786d67a33f26c30f55cc962d42a762f7e7a0cd7b626db64f5fd880",
+        "1684cca5fe652f95d8fb1af3ccf22d2b1d7e4b85f92d3e1cbe9663e4025661a4",
+        "f30763eb24ad9dd89019b6943c2bac892f8237d9ba255d6bbea0b34358694f41",
+        "103a5f31d06ec0286f93bc97678be068a2c4f0ea76f72210a305302591390884",
+        "0b3b2553963733d69cec6ee38d895e421e70923ac7377ba94af6b97820e0ff5b",
+        "b747dcaff492ddf2e772b463b3d66315a397e9f9fe5daaee49fcb584e851e96a"
+      ]
+    },
+    "06-enhancement-tiers.gif": {
+      "size": [
+        2000,
+        1433
+      ],
+      "sha256": "bc42fa4ab5295a87616c39e434a8b593e3abeb85a14629a756505f888dcbe0ca",
+      "frames": 52,
+      "durations_ms": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "frame_pixel_sha256": [
+        "6c9ce49601a088c5bc13d3eff7db535c88abcaa4d896279594138cfae2591c0e",
+        "701feb3fa758d2de404873dc0c843f24505ae8a163123639589cdb848655a966",
+        "9eb03b709096642a2a32f41f78cab3a050b7b80a1a004ad702aeebc944f465cd",
+        "bacd68dc7b7e44a241755636fa0afba81f3e5e62efef0a71e4dd829d372eb8d0",
+        "0f90749bb65e83ab11f32cf75a04adb08c33051e8b1ace3c88481bb07f76f6e4",
+        "8aa8a2836c2834d0b6ece5ec5b3648445605d5cccf68299aef79c359f80cdaec",
+        "8956c295f9d34328206d5f378423d1bc3aab05df4cf73788b21c16e96aaa80c5",
+        "bf796273f08f6d95f7c0274ac7f69329ce2f0a72e2f0beb8afdff33344e64242",
+        "1a1dd6ae56ed1d6335956b34e546a11ba626d84278006470cbc2078df8d8481f",
+        "fdf3b38de03c2e73b56324bb5568cdbae525404a4f0d2243d498a1a7ebbc62f7",
+        "546397442c609215c334c785e045e634a942583ddbef36e17315245185afe910",
+        "aaf21109fbf5e58256c83707e1711ac25861f1794c3267246853d4682ddac641",
+        "afa7a69fa8ed6f27f8c4dea4bb49ccb2dc228896f6e16337a887f9a2fdd79760",
+        "fdde4b044abd0dff0ebe6dfc0242bfa98f0bbfbfcb46ffc68dec57e784a7b6b1",
+        "c0def8d83c2782ff9df0142be30f30462c9a3096e0df7974231e9609fa59549a",
+        "ac714b8f8b88f08a3e08338f7bb0f38ad83dd10001af00d9f08d5227eda7ef13",
+        "60468bf36abd4fb4a77d0e48bc645d0758b5b0852bb16bd5956090f937ad5406",
+        "7e263c403941e13a893ac725eab91d27e1bb91d53b0473fa63c098bf5f6e97de",
+        "4312565e85bda48c1ee6dc5b325f5374e5e39fbc5feb506008730fa9c0e592ca",
+        "a578dcf001d60c83655c579e749285b4c2a161986bfca47cd6c05fa9e196c4b5",
+        "112f9ee59734d37eaafca7cf30f1869658d9eaf1784c98e901d1c9f8fb291569",
+        "42fb6937a9799248e1b77798677f4c3dc35e3d7b3ba436bb9ba329c2c64b363c",
+        "39c471ddd0cdb1de38f5b7689b65eba24bb72923111b1e6f4dbc33c77b2995f0",
+        "7d6abde9e46b8c0fa080d4aa9fb59a2e5b26b1dd2c496c46390918baa4fc19ef",
+        "83a5c5eac638c7ccbf17ed9cd5ceef397044b8b1c64c6fc89c46134b63389ec9",
+        "2b568223869c281810c23753efb7a72dd116491fbf5d8615b1f7805d5685cada",
+        "f773c03143aeba73b5d4e2f3f320f9953b447306547ea90c4faadb400e796a6e",
+        "be787f7e467062466bed6202485dd9cfd9e47dd223148a79523cf9c22be871b7",
+        "f899608131391ffef8b74994c0e0cefe257f2b0057daa27dbe84dc2419b37491",
+        "a7abd9d8cbd7021eb42fcc44cfe6366f6af7342d9440961216b0bd236bc2102c",
+        "49cb44724855751c6e0b17f99dd43267da631b29e95d835618d21b0177d1fba4",
+        "d8a35e24e8a587ec887b0abd9e1581072d9953f90b5af9c45ea434b46819994d",
+        "2a3c91b332a1670de34bcc2d52ef6862392fc4a6889040b701b4b2d05abea370",
+        "94915bd0d18ca5062f7779c9a2afcd7ef472a138fa63e3c3c01cb69a85349d20",
+        "9b969e348d593c237909c237bd4cc69a056e2e0954bc7c96612045a46af6c34d",
+        "bd165943cc1b879d311f5df3fb583399a8b1f91e3ac1f7752da54e465dd48b91",
+        "d8ea29d8c9561eb9becdc7c3593a741306864a6e3e0111fb0d347147cb21bbcc",
+        "89148829bcccca4916c2ca827b14db561e88c93aa857b4421258cef3f9fa197a",
+        "9284c37e817b44ba7908b16d10bcf1e63015dfa2ca13fb89a4da9dc1a161378f",
+        "fc1d105e0807708e710a270782d39609a2ebb0eff17f854e78e0a36129413289",
+        "c95a3a1625020d9555d10f0c5a403c7ded17fcf865d8cb52596ea7803203c05f",
+        "1f4d3f76a6d6f2f86abba1100efb1e9b4b1b7d09853bb5ad457d3c722a4cd8c8",
+        "91c44d7dc29fe2a583837fed999e6b170b88d410de3268f2c099f71443c0fff0",
+        "ad4df53a1af19eda7cca54f794633689ae241f652987bf04770f257533c2cebc",
+        "191a2c92ebf19e1e92cdf2169c6af7a504c3ca2648088aeded6c1aefd68ff605",
+        "0c6a1d8482846216d78e6e3108bf55acb3c7f79e1e8071c12d901bf77d553481",
+        "23c0ab1cc2ac28ef094c03499fc7daa249f5271ed36cf1f0b3d1a703b8bc6504",
+        "225b0ed8e2e0c196d58c43b56fc4bc2231664b9b64ced8d2ac1f2718f7d0e982",
+        "1b51093939651e896935760724db6010f252175e32e479158bccd2a41b573f49",
+        "f7bedd3b0481be7df12d0cec2b20f5b74a11fef1167add653b10571ba4e2f6b5",
+        "f0762f9ca91b1af895dc35df3f90757fcbf3d7f673f55a90478fc4730bb0c9da",
+        "8ce868aeadd4d57d0476edbcb59dda664d5c9bef1c395001ab6bf331639e16d2"
+      ]
+    },
+    "weather/022-leaves.gif": {
+      "size": [
+        2000,
+        1433
+      ],
+      "sha256": "6bb3653aa91068a66af2a3f6ad186d2a9541108f2491f3c10f7d85abca80cb15",
+      "frames": 60,
+      "durations_ms": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "frame_pixel_sha256": [
+        "30bb53e22f3739f00f61e78cfdefe79de2e0b128445ab95bbaac65f2aa51f235",
+        "c100aa2e2ffd902f4fef2c7d2066d63a5aa29b71f8134b2bebc58cc21db9c1ab",
+        "bf514139e4e60e2e02826f2cbf5bb3e9f6a007c10b3adf26f9bfad156905b980",
+        "99223bbf88de0ee0d2406d8a5efe373681f0dd86045f6bd55e13652d71395e89",
+        "9e7609773b83d351f01cd145acd4f156e93ac410e74399075e5fff09737f2d6f",
+        "b55d1b0ac7f8a9ab356aeaa646549af01bddf54251c7002db8ab6a5d3832d174",
+        "98e1e275e1a40093d5314db0924da240a30de20f1cf5a79e9ec662bcd443b066",
+        "29a665e3e8b8a5e8daf30d81f664dda8ed70441a879b4de800a429285822e53f",
+        "e61dac1214b960f9f8bc527b632109c898760929b14dcd384f27574ab9ced559",
+        "844d9ca49b139b9fc8e4f402ef35ddd6221e2600cdb9c0628523dafde94119d7",
+        "62ee6c5417fd2f1c79afff634e68c9361e98dcd55e958fa209a976b68ab02f8b",
+        "40b0beedef441741443517fc887300b98b4cd4c07dad2821d3a983889927af7e",
+        "e2a138b31da897397a2ee7104cbb217ab62c6287abe4643083f11530a316b166",
+        "02a94538bf07cb2a5408858b3040220c7ebcc563bcec468d8637bfc4f7909dc9",
+        "569991b4426135a2ccda44d0e533915cf5c8dfaae205c0eff7b89bfc0cd014ad",
+        "64cbdfd00b306d53f76511be28df568ae8d4bbec803f4ffac5476d8e12422272",
+        "eeb9e57dffe68d8d638fc07ad4f518bc5d59a9169123934045fecd6d6b0168ea",
+        "7dfea3457bed481acb9aae2341da2bb23a78b7f6bbaf21313cc199df605c1059",
+        "710301c6bd3428e2cc983f9a2b246fdb0b5af31500f09857470f11e57cd24c2a",
+        "972bd55cbe2dbd68b2e1806a0cae27db25b4b2377645178726973d938921a7ed",
+        "3ce241fddc8445730752302e8d7b68ac67d11b21d989277c9a526f0e8c5830d2",
+        "3e8b027b22348d2ebeb0d356d80ebbac6781f0ffbe1ab84ddec87de645b0e5a7",
+        "e9f318a1d8fbfd41f3a26c8440a5d746fbf98762d33af7f13a7abb1bfe920a39",
+        "f176b45d5e57968ea296a4d52d9661f980285e882b101c19a5890337eef4a5ff",
+        "ff7421a11d12ed566c16ca7b8c84541261a5a8aabf3ed8739c8862f8dd7b06d9",
+        "9f23065547d87a8d06180d0cfd9136464df450380256a950c35221ba7824224c",
+        "6389de45aaba12ae84df08cef6190e7d502c25d390e59c8df80bee14365e68e1",
+        "35e74cb54d1f9b34024c50983e2005bc2d9fabecd8cf146fa1f1c1cc8a2be50c",
+        "3a4e4000c1beca0516665d17a8c7b69689a35c81ebec1a3dc6ec50bd98b05903",
+        "aadf82b458ef3f25e655e21df19736668967a653bc4aef1feea0dc9eff943b10",
+        "a521cef83d6c19a0409aaefcd3167ed7372a364459fc14baded927bce44b5c61",
+        "76b56ee00cf2145709400202b2c38d911e6395be5dd1a5013bb7dd101974e1d1",
+        "07b66e10e653f3532a02b5be9bb732ee2e814fc1a39ba6ec792cd0c29b378af6",
+        "8a183828d9780a381ccc9053528a94af49a056c92ac56a31627bbf8b12f1632e",
+        "a058c5ac3cda145f7f4494d1c5a0abeb6604ff7a075dbfbb62cd5e1a01942e06",
+        "319a6980b5762a7d72c24ade3e370d080b09863fb87daf07a4a65a666b5a7958",
+        "e9801bdc78677e57c2005e1ebd66984350d59b8c98151983561290d75c32cb80",
+        "9111b5b9ba7182bca60efac2cdd56301b74a1776bd14b5af2d88b19083209d7d",
+        "2f3435dc5a923544a1093fcb443fe7534766f2fa457a572288ff882b7212cc79",
+        "fd55c0a214ba90e85c86b0555d564b16eb80653477e327be78f5276b04d86d27",
+        "0fd2465e7b3be0aff7951b239cf5b862ec15af1006fb91b10b8412d77419cea5",
+        "bfe7b33fd54fe0fd7febd0419e20f94f84c32b470af005f3bc4fb8691c18d515",
+        "813ecf356c805604021fc0b16093c01f73a5bc35b6150a442323b2bf2b23b1e4",
+        "6ef50c16829dc6049da0a366181d5a3a4b97a7cf6003a2006c65edd41d4a2473",
+        "11a7d2fe17605ab4917517f6d97708aa9e979401b491029f8a0482f3b49795f1",
+        "7dad25ad9ab2d3df7c1b634f3792f270a7a16ec2acf56e4c544d5af0e0d2459d",
+        "2b925a66c50b2d1f03953f060c188c4c7ad192ea65c11689de04fb2a9a30a664",
+        "3e7548f2a318a3bf20c605ab96ad307ef0dd2b9b441dc6f7a5deb3de0ed32f2f",
+        "10215474477c2989f242d3b05276d99c76380cc8d6966fc55f1311aae99bac2d",
+        "ef986a29ff429d7e659b7a2de86713308763b42c141fb445a776570c47ad4992",
+        "7f714425e2d020bc0698d0c18aa241339e30b23894f899e6e3537e1789884088",
+        "48f1b37380983726fed049a593c0f6135c30126195e65ae05c62119c9db3037a",
+        "5d4fafba3d430b47807dffe4b00b432a8f07417d6471a768167aa66d4c95cfec",
+        "9b85aca06290309aaf4cbe20ec48ba30a34b37ceaec76ceb3db157c106d8f0a6",
+        "a16fbef529c904443fc494b8e6ade5fb2eef52b0f53ea0798a44d9f9f337946a",
+        "f4dfefe32902f7f2875e344a5e83c787797aeb336b0b6e2279f8e66358b0ae25",
+        "34190a4fedcd1eae6d515b3b91b8b1ad199554379ee96fecfbbdd7ca5dff23d1",
+        "ffd1b654820d9afc3e54c78f8bb7b0015a96b4b70da1afa9949c2f9c3508b71d",
+        "679e0b44a164551359a7ca9bd2ac6eb8305f58b847fb29642457a1742e962805",
+        "e9e1b35357ce67d26ce614d1e38c42b0927efc5735cf5e28aa9a4a675ba1586a"
+      ]
+    },
+    "weather/033-leaves.gif": {
+      "size": [
+        2000,
+        1433
+      ],
+      "sha256": "9e7fd34be3638b77ea3a7b2a0fd01c19a236fea2fd8e09beb70a2bd412db2251",
+      "frames": 60,
+      "durations_ms": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "frame_pixel_sha256": [
+        "74c7a8fe6b317685a5c2d80f51973f281686f72f7e8155b5dba605026580415f",
+        "99a6f8511cd83588eea530034d5c57a66d3c5048810ce70ebb9f03bf4775b5b5",
+        "e10ebce511fdaea011b6b3c59a7298d601121e06a215fbf1950c2c0642939aa3",
+        "dc252dfaa1535e5cf8680768d99b9d680d68bef3eb248b8d472fc03df28df83d",
+        "dc8f0066bcd6ae08f051148918254f313e197cae3bda41e98b7de4ec1ac6f8d4",
+        "3c5612b8f7f0c85ea8c16eaa213e9b736e10c5a97bf932aa4ead897c86b99c7f",
+        "89afec497bdb5002d94298702ea52f8a8ccd143ec71d1e17d15e6578aa7bb7f1",
+        "60dc64bbe4aa179dedd8cf6328a245458702be274e5c28099ed73cae1f0bcc1c",
+        "f889e3b97f3bbbfc6b7cfb4a45a9a931916e4703e249817a685e7702b5440796",
+        "457209ee2556bae2cce7a62ce4eae4ac60b98dd03cdea474113613161284327b",
+        "9c09df62e09361c090e26e67c148ac64138a1b5ccbf4a4c0ec38aa9ed4edd328",
+        "1e64a520fbe6b3f8a6871c36c72fe42345be24a101bf2f38c7321de9da986d48",
+        "417c6576a7bb4b11ae7d271b13db4b66e167338afa2621721efa02a18bd88251",
+        "13b318ec89355087a304bbf7475bde3fab04d5c3ec7647daabfa2e0c8cf4d4ab",
+        "42ad68d9678b0eabae95490084b5689e1a0b47c4656e833dab3d28645dac647a",
+        "8c34daabe8b10c60dc2c42924ab7dba258a650c41380529278ebdae6503918b4",
+        "407edec6395cb746c5f22125e05e53456b9c2b0f362566ea05b5e8292fdac548",
+        "8cc3d63801f05d4e9dd6b101d1897eab85a9d6fcbaf90b2027e53ab2b22792b1",
+        "c459144f46bc8d405f16e1c3f6d434cee1825cd1df7034580c44aaae19126e3a",
+        "d1b0adfb67a5d7b295ec9e6b54c81f5d0985be0b2caa3afa93fd5108fd1dc59f",
+        "86dcf26376bc24af962aea8df566e98b18be02c24580e5d56bdaa10b024d9037",
+        "3ec72a2f3f95153e5d6d16cdcd8f018f3012c9d6bccc0fa82c43e4987ad84914",
+        "3f44d6ae49479dbe63b5ce9aaa1a66a87fddd3f89c30b4f88fe923bbe521111e",
+        "0d03c941b4e527945f7e0805e6c8c0d2a98042a56e21475a5f2be06abadd17fb",
+        "c80cdc4c536f6e5bdc9cc530d7b48b78899ab9764efd5114f3aaee4fab90bcdc",
+        "e9499bb03c9dfba5aad2df5f2d87081c1a669f6eec46e4378f08aa6671c109e7",
+        "8d4773fe5faf4acbedc3c70c484350267a9090d5d67f67cbaa37a350c8b8a425",
+        "c3216a26663dabc891e9fbcf14b8b3926ca369984ebe7de9ad465ee6e1b5b031",
+        "29ab440aec4a1392a0ceca183c267ba39b3320b8d6471f52eae6a27eb8ae5acd",
+        "ae53dd69ba49dac009e516b0d77d6de20ec00c9caaec7725d4ebb9ad5aaca5c0",
+        "b56c916a10012b3b9a3cead69adc6a011b0703735fe2b72468078b4826763d4f",
+        "4739733ac54f8513f8d92876956772d2e9ab88c97467ddc326d454f7789c3bf6",
+        "77ba7fd2d4005e2ba095a569f2bf5d16c97f3c41ca035dea4bb70c878daf95ff",
+        "f894e5aca8ccf9341fda2dc09a8c73c33128feb74a0e77a71cb15d56bd86e670",
+        "bb26bc2ffc3d444190fe7fd5c56b632b59f407a83dfd8f239543a5c912e1d322",
+        "fb7697f1c1dfc89eccf16d2c44ccae37f2f887a59f9af0f9d7ec719298079a92",
+        "abc3ed5e697363f18b3b2b582a43bd4b145f22f7968c4e6e222354d03d92adfd",
+        "c177c8ca6862bf30152fe5c0a1bc366765606bcfff6256b048ff17a664008780",
+        "130814fb30d233a1280a69d94f511af9a3e7fd54207d8f6ce7d95642d18fc796",
+        "97aacb855bf0ff3c08c738584dade5731df94dfda1f0c8ad07e428285f5840b0",
+        "d472590f9f82ef6c72dce4768f9c3cfd276bbab1fdad1bcd547ae27223873974",
+        "266b668be9df36ed2200ab407ebba933351f55828913a8fc981e101742b918fa",
+        "2a68a01b71f177c3d87e9e5465371c1e5f87002b2e21a3efd533c9115af8deb6",
+        "d87831beabbefd3133c588a4350971ec43f9f6af09ac73c204125dc21098df53",
+        "20e18bd84d16b249b3bb8bdb82f8ca6adcfcc1e0e1f69d8f8146d97156ef111a",
+        "d277ce1742ea6f19b62479e1d5778e0bb7ebadcaa377e39b621394d490aec737",
+        "44febb274e18387fc371570bdadca015204a1c708b87d2ac62b0cbc573a86920",
+        "a1968935ca8dd73a8e4a6b505cb5d8a5a50dd84fcb11887f57b5fb792055f6df",
+        "940ac870ed1dadffc460979e0135833e63903bea6ccdf4a85640a70fb8129e66",
+        "a359dbb52842a975b05d6284cc6ea6bc0d609b0d1e19dfb251a6271926844a4e",
+        "2147581c69d05a2de61b45bc09e20cde9e4a668683be65e1a384e4e3dad9436a",
+        "d558730aa36f6645798e79d1bc053b66f296713ce469619a17e49cb65ad88389",
+        "e7cf4de1c969d7248f7e41ddaa43fa3606768846d7cadee70f6433e3b4a71ed1",
+        "2bafaa538ac0bb2be031af2951a8af50862cd94c9334454df05fc088a5d00029",
+        "360675c8f87b1108c46837ae1b0d6718685ead3d211256d6ea4bb8efba5dcff0",
+        "e7e7718e0177d6d8d385cbd406f4d301ff2067d7d56094a50521aa4f39de425b",
+        "2c7ca447591b376f846e2fa5a214e3110f405642a1c5c0efd6f4975d47315cc8",
+        "1281e824f4138ad4529b3e4a32639a5d00745d5a56f27ee78cf86a796a31d3c4",
+        "28e28fcc3edbdee7acf7252ab99b87e33215b31e8716e578ae0b77ba6748d157",
+        "d552945323e377b1fb736b12933eea0d9a2cc2b701fc0123292c4e894809ae7c"
+      ]
+    },
+    "weather/039-snow.gif": {
+      "size": [
+        2000,
+        1433
+      ],
+      "sha256": "edd684df472a96dc64f3eeca1ab28db22ea893f65920e164d510d060f778a163",
+      "frames": 60,
+      "durations_ms": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "frame_pixel_sha256": [
+        "cd3c3e3cc06f5c3f054c2ee5a105cc9f44929464f14de7c2a74b387684dd3727",
+        "491c69b0e394fd6805996c9bc0003ba50de9ec3f6bc239ace0dfa1620ba09666",
+        "83c728039fd4520de181944705c14f504503fe2d3018a8b5630877837bef517e",
+        "d4d2b828dd3cae45c578de48c468312da037b9ed7996f25475cbd6e4a73f720d",
+        "43b22eea2e24e5af538cb7b23dcd01f7cb07ee6c8d39afa5343372d981115166",
+        "013b56dbf378671aafb0449acd116c29ab31b5a61b634f82c649e62288f668d1",
+        "9430e249f9082107ab91e20d8add823f21b672e6b8214ffeb626bd92f469ae1b",
+        "3fed25a061eec4a2a42c237a6bdde660b0082172ddd0e4592a2c7e55c279cc7c",
+        "562d3bf6ae33e9473296661b45919909bcc5062f22625301638de27a5f64f4ad",
+        "159ca4e30df61871249a0d36a1965725f29e13c37556e2e156d455bd4a5acc3b",
+        "e7a119c8f024a46f3399566f6da136f0e374e31574ce276fe813ec2c5461fd00",
+        "39b20e7f6b7597b936253cb72a37ad3d1eb8e0da0a9cc565f3c8e78dda1faf00",
+        "eadd5bf092b34015a4746b6a42b813fe61489e1231bec891cc487cbf02d9d25b",
+        "219cb21c0a3669a71f3b1f7f19ac10f128d71a9987a0be837b5df74f262bda6c",
+        "992cd703f3ad54935b25ff7fbadf626b00e4b559b4c20416956fb2f7eac0f718",
+        "950157989785eb26b2f5870a3326adb1a18543077a16522457cb68a08d4c96f5",
+        "9b935f7e45871228bb6adc1d2c1671a589cb408355dcecbcfa5927289bc0101a",
+        "b47534920fe90a940979c08b1446f418987f5681b188cf339000f26089dfcbd5",
+        "7d42ff1b0fba6721d43e776984919d2dc482e9448f32be2c79d4c219aae5b97c",
+        "21feee74044bb83ba3c720ee7d345312b57496bee2a484e694b9fff68c9ff87a",
+        "6fefdeca8a23be1b4d90af1e326cebdc645fc29ccf83bd65a7f212feadacfdb7",
+        "8302f1ca586ab24327535a7649ec9a66d8041339a770a76d2f0fec0f14e9a492",
+        "d8e9a5562250a58680d944664e80aaf774706e45fe23edfdeb00cdb611177d63",
+        "96b443669454713021632fdcaac5650f08a4aa0200ac38a84c7881109bd1c635",
+        "53786a38c23fba3cc29f8f4b47535587cca1f69b4c5a941373bfe097d098e05f",
+        "f26dc50b626b2a66cc36ef3255cea47763e7bf801fb0b3fd9ad8c0e9fbf0b998",
+        "e4cd7ea99e7dfca5494ba351503746d9c87b2f15b318c547976774da7b172887",
+        "92cab1b0a661e3f0295e066d0686976df0a97c2251cb68870fca2404da7a25cb",
+        "bf59270e22c3274bb18df1d2d41c65ffca802daddb574ecab9d89dfdb05d8f94",
+        "b075568b42db2e13b800c80d24651da75de9f8bba3b6d40b796bb37b768ae0cd",
+        "98c9534e81b7fb44cabf908f42bc86179a6c8254d867e249b267750de8d4c231",
+        "412e0f405821eb391fc9ded03cbb55c03e627f903f989c2b7d2de2913209e1b0",
+        "11846670acec4f036a9bf129556a1bec80d9b99660e0572648e381fde251f037",
+        "f50d5cd3cad2f7eae072ee0d52ada2b222daac17939fb27e7207ad8ede9ef75e",
+        "b46259ccf40ebb228f72f790b194f0d9a1275a854d37dbee92607aaf0d1fdf9b",
+        "fc35866018023331399907f2496039f23ce20b65b8abdbc1b5873042278e5d4f",
+        "d95ff90c3e19865e46e1975c58056e49ccdc639118c7efea9c53b44b7bd97735",
+        "ed9bc8492bf1fe60ab710df6241e1b81fd755353e0573f1d5a662d3d4f27589b",
+        "60f49689551a9baf7e48ade89d1372f0c46c821093b8fce6f9a551ebab1b33ab",
+        "45a06f73f7656cbd35e8cdb55360ceccdd01843c2dafe878138823202c53dc4f",
+        "cccf6a35f37e602b6f971ebb878bd26bf7d8ea57fef4161f2496b1f084e6930f",
+        "1d0b9dbbbe22c58cd277bdaf7c2515b030f01f46297641e990fefa0562ca9d78",
+        "a52961a5802de084acb98996f68e80076b8d8d377d377ffcb62de6b7ef0599e3",
+        "dd94e15a563653ba28fc4508a7b2409b6cbc4fffec6a50036a8c65bc615245de",
+        "1036e63db6a18ec9f6c76eefd09a19fee3eed84f8a2095a7bd2bad03c3545edc",
+        "1096fa7bedf626123bf87fe7b44254fe01a18090b2c57dbb966b5c1c2ffb6c21",
+        "1fedc41467a25e64ffb95024edd71395166ba482f05d13acbc65832582d19a2b",
+        "0eac2442010323be24d163e403e823f4dbba39a6074e4c8f3ced67644bcecbe3",
+        "e0146eb2137afdbc40c12aa8bf638d806d68c485b31452722fdd2a7d9bc8c3e9",
+        "6a73d5a34ca25beddda438fb41cbb562f6e00e2c66d26303b25629ec1199a2c7",
+        "6c9994dcf379296a6d15b7ea348faf65124f73afbc490086cf14903eceeeb72d",
+        "7166817b78a0dae0866e2094652cf315bda7383e6815f792b6f32de34bb97f74",
+        "5636460091299d279dc35cd90aa441172b2ddbef4b67516ebbea1270f08eac58",
+        "105c9130a35d5efab0ef298828db3f3df7fd46825485ee63a88a7a5e875f3bfc",
+        "2df4b839fece257d95453c00c4450f8aaf4bcbc8008246eb404d9250bdf58205",
+        "cbea608827690ce8856144fd9ba061bf813f90022241e9c5c0e465e56092e2eb",
+        "62593c0919e5aec20a3d4fbdebf40309a6543757b102867d6a2e3a8037083f11",
+        "4e1851b2251753622ddcc70b5b64a8e4484f0df850f9e1ef16cef8e32a3ee1d5",
+        "ab0f337b3b4611ccaad7c3649e1f63f9e6dc6e73ef6141c2898ed241f0937cf3",
+        "0bd5961048cd4db4967864e5eeb1c315300d49984bdaa524c7fa1c0e4121f7a9"
+      ]
+    },
+    "weather/043-snow.gif": {
+      "size": [
+        2000,
+        1433
+      ],
+      "sha256": "c6ae23110f56e39682cd7dac0b82a5dbf64bee280dacc97d97290a8f512b36e4",
+      "frames": 60,
+      "durations_ms": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "frame_pixel_sha256": [
+        "5940cc6373e0d139d89e5b6ad81eca0e102cb1e2b65a20bcb9b3885308f6e3c2",
+        "3b80366aab4c97a2fb52cebcfd53320214b0e44a15cd3e5797535c2724d9a192",
+        "25489f48e34ef89445159c28906ef77cfbedc95dfc7648774bbd328f3ad8b566",
+        "eea44a593b099df5f0a3eec4835a49e515c0444fd7d71a1794623356c724d230",
+        "2312124d01cd035d91a4e26bc30c0b981ab25b27a4d64e31e98d1267a9f80b9f",
+        "2d628176e0411d094ec474771b9b25b774010f1c1656377eeb0a7cf00c3c59b0",
+        "a9a541808948ee60257859c6e2a27b82c8a1aa8fd32d5cc7541eba09b6b95e18",
+        "b25265bd465a8c99eb4a4daa0ff18f0f9ceeb65a9ab7f01aff37497fe2b6a443",
+        "4c5ea1a7410ac930ec76ce41b30f59bb8cc4fdf3cc415f9768410b56564b876d",
+        "28e87f685e6211bb8ad039588c6971b4a39c3e33c7fee2daab7adbd34c6139ae",
+        "611a4fbf2224dbfe41e5a59b0a629bf84b6ef2820f05a5b1d06c2f68e57de61e",
+        "01621aac8b73517d7fea546eec7651e183701fae095a5ae0b92c511074d0c968",
+        "31940750be232be0e56c828869d295e4a2653c27e9907dfcfa1bec107ec36270",
+        "4341548c51faa3b86e52d9475416b0ab868f9416b73c93c2144a6aba14c56eb5",
+        "b3e29f2d6c4c13fb66877fb2b9c64bdc770a17642b1ef4ae5ea4f1d8dac6f8aa",
+        "bb18347e0086b763efdab8efc5965f159fcf216fe8c371e37c2814d7a2de80a4",
+        "c0ee1e2abec4a9245e1b983266ac20248633efbd3959a249dd4864ff1a76a062",
+        "9883a201c210f3e94574771eb64ba60d6868afe425f3c2e5545dac159f141a14",
+        "9de19acf10ce9001f4265491d4a302674c065c90311878704060fe0fb6b4b742",
+        "e385f05e473052487835f289d8663e3dbc1252e927094ca0233694d0e83e2614",
+        "16add075a195c5553ebc1425d9e913fb016303645b4ce53b2022e63af14207c9",
+        "45630703e8a67a73150a89e28e6c7d1a2ffbc13a2a44b8abfd6a3690af92d1fe",
+        "76aa017737c4fd1d4705cb58ac56b399e1b5906ce563ec3340a3df28f317b4f9",
+        "bc07eb10bcf4ded19c7124d271c3fc96e562da51fa9c7e5bbb19731f327e318e",
+        "130f93133401a1d9403b3f4d1e778cae221a9a4b83dc52f40865e035bde4eb80",
+        "1344694a3b26cf14d771a55a3dbd87fd4d9634e931652b911e8687ea1e3d2a05",
+        "7e85095e361c2741aff9b2b4064260da85be2ecae9ae5ac31c065d41432039bb",
+        "e7e2feedbdfc1f309f4dfa543276d3a534d09c0974eafef6ae0bbd854ef58e8f",
+        "b351c6aa1991aa92f2fccc77c5b63a93495420af06cbb80d1d4b15860a5a2123",
+        "12aadfc6e4787b0bc4efd670dc4be2ac918226066af1318678cad02d9260385b",
+        "2f6602ba73313e436e21f95d465cde2800d71f84da883540be93b02d7bfb31c8",
+        "d83c7cb2933307803afa4b690646eab89bd12d9ea93a870089f1f1f6b87a6181",
+        "e92f1ac4b34dd33c4c9a29f60dedc2352f9f313a628f1ec139d892baa9178fe2",
+        "4394e67d719104dc7f315a1e83ae10d147bf386f835bf1febf62f78aacc95bc0",
+        "22dbf359a65e8fdcc30f53bbfb28741028a253c85292b8549848bff80356f999",
+        "4182790261253514e7a3db83267ce2c8035d75970525c1e16b420ce9a91307aa",
+        "60082057388d9a4518ea20bc607acfbc7f3eb4484d9f30f5764d11314c222bbe",
+        "020cc717b27b41310b8f3ec75e635abac154378aee85ef073c895aadbb6247e2",
+        "1210eef4687c93566dc32eb69aed9566832e14ab1d162a5cd5f4f6424c2a801e",
+        "c811fc04fde0afa694a7066d1c7af1266f11f894823d1753e23fb70b0873cf66",
+        "71db569e0b862e0442878648dad2ad554829a3ee117b8970f1a6608605aaa3fb",
+        "3a27f59476d0e933dd5981e6375bbed15a47286ee3a3ad0f407c8fafbe6d0a4e",
+        "c1b4b4bbf84abfa85b57922b7ad879194d608f5c4f4d8151ef69f5bb2f8e05d8",
+        "8bf1edbe5aeeefd838b7bf2a27cdb8b304d8e79e36782c7b86d77ed95bf4b423",
+        "3a06b04c4db3aa158ac1598d9507a5eec6a0eec8591e7b6e8e5045cc7605dfad",
+        "76080a082f52e7c23caedec66476359f89bda48b14a7eee3e8b00157ba138b52",
+        "6f1fec4a3bec923edf8de726cbed2d7c6d3fd2777394a4535acb87b74b34f7e5",
+        "6f627cf7c4deedf56c4f5a9e19722cb75c9b84192e09f0a9739d33c38b17551f",
+        "1ed2bd1caf7c9301fc415ddca8bd3af00862c29dab1eb56dfdf249c6ed437a15",
+        "cf40a0fea4a4f6e1dafdc7f3dd3a4b7ddcfa3b46b050fd0151e2621f00788d8c",
+        "334e4f1697f3cfc08b46d12dbfc9ea1d113ff3d093c157186e5aff18618756bf",
+        "6b4a2639bf768946d3be0b569b5dccdb4c22fac09912c76c82859a251d77d4a8",
+        "ff79ef381fbcc1e4afd6bf6318e884315ca682ab74dfe0e90c39730a6d40c341",
+        "75059168af1827e92bfcb507dd4818faf7349dc5b6f4bd1d3b86a8d597cf7007",
+        "9eb2c6beba079c0bb0cb0878f8208bab0421d8b80584a6ab811db4e304dab369",
+        "06abac7d507333125027c7ea901ece9136cbd8a32feac1ea5c5dab3dddc0d9a6",
+        "822a73c697e3944ce701a30b48ec2df30a62110550124a8902f8ef34f84770d1",
+        "df69de80a323cc4896402d239507c1e3a76d238c240ff723dadef68c03b53346",
+        "052dec2689e09fae1079f2e77dadee7bb8af8a830f71063dcb7da020ed5331ae",
+        "b7a93610a997d6dad056ea9be3df2ca00c419050e32abb1ffe9e770d84a951e3"
+      ]
     }
   },
   "groups": [
@@ -7392,6 +8757,28 @@
       "id": "hud-skill-binding-corrected",
       "status": "fixture-corrected",
       "detail": "Previous HUD mixed icon318 (basic class0, type1) and601 (Amagedon class1, passive type0) into a Sword attack bar. Current HUD uses class1/type1 templates1,3,5,7,9: icons319,320,321,322,323. BS.a(ER) filters type0 from automatic quick-slot assignment. Five learned attacks at a level90 fixture; the Skill catalog may still display passive entries."
+    },
+    {
+      "id": "upgrade-arrow-942-square",
+      "status": "reference-source-variant-corrected",
+      "detail": "Small/3 icon942 and larger same-name PC variants include a lime square. PC Small942 path12960 (6x7) has the intended transparent silhouette. Scale nearest x3 and center with DP.g=3; preserve the previously tracked raw icon942.",
+      "rejected_source_sha256": "be03d36150fe024fc94a20abe483a590ab20e07910cd1189b80c25439a189d96",
+      "selected_asset": "pc1/upgrade-arrow"
+    },
+    {
+      "id": "effect-context-and-lifetime",
+      "status": "source-traced",
+      "detail": "CN1/CN3 are map leaves/snow. Snow frame is depth, not animation index. BK CH0/1 belong to equipment movement trails; update-before-paint shows frames1..5/0..5. BM CH2..5 belong to projectile trails, removed at frame>3; these sheets contain four frames. Fixed isolated-effect review; not a complete actor/projectile simulation."
+    },
+    {
+      "id": "snow-camera-field-mismatch",
+      "status": "static-source-inconsistency-not-runtime-confirmed",
+      "detail": "CN snow paint uses AY.var_int_a (UI scroll), while update wrap uses BS.var_int_h (world camera). Both are fixed at zero in the GIF specimens; they do not prove moving-camera parallax. Source retained; PC IL2CPP not checked."
+    },
+    {
+      "id": "item-star-square",
+      "status": "reference-source-variant-corrected",
+      "detail": "Enlarged Small625/635 variants have a solid blue square. Native1 PC path6287/12086 are 7x7 transparent stars. Only these selected variants added, nearest x3; no edited source pixels. Native integer center anchors also used for odd-width item icons and arrows."
     }
   ],
   "revision_note": "Rebuild source branches on a wide viewport. Reject custom full-width shell, enlarged slots, universal detail pane and invented item stats. Keep Huyen Lo PC requirements separate.",
@@ -7402,7 +8789,8 @@
       "type": "26",
       "level": "1",
       "icon": "188",
-      "description": "Đá vụn, dùng nâng cấp trang bị"
+      "description": "Đá vụn, dùng nâng cấp trang bị",
+      "gender": "2"
     },
     {
       "id": "1",
@@ -7410,7 +8798,20 @@
       "type": "26",
       "level": "1",
       "icon": "189",
-      "description": "Đá thường, dùng nâng cấp trang bị"
+      "description": "Đá thường, dùng nâng cấp trang bị",
+      "gender": "2"
+    },
+    {
+      "id": "2",
+      "name": "Đá cấp 3",
+      "type": "26",
+      "gender": "2",
+      "description": "Đá tì vết, dùng nâng cấp trang bị",
+      "level": "1",
+      "icon": "190",
+      "part": "-1",
+      "fashion": "-1",
+      "isUpToUp": "0"
     },
     {
       "id": "12",
@@ -7418,7 +8819,8 @@
       "type": "19",
       "level": "1",
       "icon": "493",
-      "description": ""
+      "description": "",
+      "gender": "2"
     },
     {
       "id": "13",
@@ -7426,7 +8828,8 @@
       "type": "16",
       "level": "1",
       "icon": "959",
-      "description": "Nữa giây phục hồi 25 HP, duy trì 3 giây"
+      "description": "Nữa giây phục hồi 25 HP, duy trì 3 giây",
+      "gender": "2"
     },
     {
       "id": "14",
@@ -7434,7 +8837,8 @@
       "type": "16",
       "level": "10",
       "icon": "213",
-      "description": "Nữa giây phục hồi 90 HP, duy trì 3 giây"
+      "description": "Nữa giây phục hồi 90 HP, duy trì 3 giây",
+      "gender": "2"
     },
     {
       "id": "18",
@@ -7442,7 +8846,8 @@
       "type": "17",
       "level": "1",
       "icon": "958",
-      "description": "Phục hồi 150 MP"
+      "description": "Phục hồi 150 MP",
+      "gender": "2"
     },
     {
       "id": "19",
@@ -7450,7 +8855,8 @@
       "type": "17",
       "level": "10",
       "icon": "216",
-      "description": "Phục hồi 500 MP"
+      "description": "Phục hồi 500 MP",
+      "gender": "2"
     },
     {
       "id": "23",
@@ -7458,7 +8864,8 @@
       "type": "18",
       "level": "1",
       "icon": "953",
-      "description": "Nữa giây phục hồi 3 HP, MP duy trì 30 phút"
+      "description": "Nữa giây phục hồi 3 HP, MP duy trì 30 phút",
+      "gender": "2"
     },
     {
       "id": "24",
@@ -7466,7 +8873,8 @@
       "type": "18",
       "level": "10",
       "icon": "954",
-      "description": "Nữa giây phục hồi 20 HP, MP duy trì 30 phút"
+      "description": "Nữa giây phục hồi 20 HP, MP duy trì 30 phút",
+      "gender": "2"
     },
     {
       "id": "25",
@@ -7474,7 +8882,8 @@
       "type": "18",
       "level": "20",
       "icon": "955",
-      "description": "Nữa giây phục hồi 30 HP, MP duy trì 30 phút"
+      "description": "Nữa giây phục hồi 30 HP, MP duy trì 30 phút",
+      "gender": "2"
     },
     {
       "id": "28",
@@ -7482,7 +8891,8 @@
       "type": "27",
       "level": "1",
       "icon": "1002",
-      "description": "Tăng 10% kinh nghiệm của level hiện tại"
+      "description": "Tăng 10% kinh nghiệm của level hiện tại",
+      "gender": "2"
     },
     {
       "id": "31",
@@ -7490,7 +8900,8 @@
       "type": "6",
       "level": "1",
       "icon": "187",
-      "description": ""
+      "description": "",
+      "gender": "1"
     },
     {
       "id": "35",
@@ -7498,7 +8909,8 @@
       "type": "27",
       "level": "1",
       "icon": "494",
-      "description": "Di chuyển nhanh qua các làng, trường"
+      "description": "Di chuyển nhanh qua các làng, trường",
+      "gender": "2"
     },
     {
       "id": "94",
@@ -7506,7 +8918,8 @@
       "type": "1",
       "level": "10",
       "icon": "155",
-      "description": ""
+      "description": "",
+      "gender": "2"
     },
     {
       "id": "95",
@@ -7514,7 +8927,8 @@
       "type": "1",
       "level": "20",
       "icon": "156",
-      "description": ""
+      "description": "",
+      "gender": "2"
     },
     {
       "id": "209",
@@ -7522,7 +8936,8 @@
       "type": "25",
       "level": "1",
       "icon": "1053",
-      "description": "Trưởng làng cần vật phẩm này"
+      "description": "Trưởng làng cần vật phẩm này",
+      "gender": "2"
     },
     {
       "id": "210",
@@ -7530,7 +8945,8 @@
       "type": "25",
       "level": "1",
       "icon": "1052",
-      "description": "Trưởng làng cần vật phẩm này"
+      "description": "Trưởng làng cần vật phẩm này",
+      "gender": "2"
     },
     {
       "id": "211",
@@ -7538,7 +8954,8 @@
       "type": "25",
       "level": "1",
       "icon": "1054",
-      "description": "Dùng để chế thuốc"
+      "description": "Dùng để chế thuốc",
+      "gender": "2"
     },
     {
       "id": "212",
@@ -7546,7 +8963,8 @@
       "type": "25",
       "level": "1",
       "icon": "1131",
-      "description": "Dùng làm đồ trang sức"
+      "description": "Dùng làm đồ trang sức",
+      "gender": "2"
     },
     {
       "id": "213",
@@ -7554,7 +8972,8 @@
       "type": "25",
       "level": "1",
       "icon": "1132",
-      "description": "Dùng làm đồ trang sức"
+      "description": "Dùng làm đồ trang sức",
+      "gender": "2"
     },
     {
       "id": "214",
@@ -7562,7 +8981,8 @@
       "type": "23",
       "level": "1",
       "icon": "1134",
-      "description": "Vật phẩm nhiệm vụ"
+      "description": "Vật phẩm nhiệm vụ",
+      "gender": "2"
     },
     {
       "id": "219",
@@ -7570,7 +8990,8 @@
       "type": "24",
       "level": "1",
       "icon": "1169",
-      "description": "Dùng để chứa nước"
+      "description": "Dùng để chứa nước",
+      "gender": "2"
     },
     {
       "id": "397",
@@ -7578,7 +8999,8 @@
       "type": "15",
       "level": "60",
       "icon": "1580",
-      "description": "Nâng cao kỹ năng chiêu thức môn phái"
+      "description": "Nâng cao kỹ năng chiêu thức môn phái",
+      "gender": "2"
     },
     {
       "id": "400",
@@ -7586,7 +9008,8 @@
       "type": "15",
       "level": "60",
       "icon": "1579",
-      "description": "Nâng cao kỹ năng chiêu thức môn phái"
+      "description": "Nâng cao kỹ năng chiêu thức môn phái",
+      "gender": "2"
     }
   ],
   "npcs": [
@@ -11332,10 +12755,19 @@
       "pc1/loot-focus",
       "weather-map/33",
       "weather-map/39",
-      "weather-map/43"
+      "weather-map/43",
+      "pc1/upgrade-arrow",
+      "java/font-tahoma_7_blue1",
+      "java/font-tahoma_7b_blue",
+      "icon/190",
+      "pc1/star-full",
+      "pc1/star-half"
     ],
     "rule": "Keep every pre-phase asset unchanged; new raw assets must appear in a current view or demo catalog.",
-    "retained_demo_asset_count": 62
+    "retained_demo_asset_count": 62,
+    "retained_replaced_keys": [
+      "icon/942"
+    ]
   },
   "pc_layout": {
     "viewport": [
@@ -11499,6 +12931,169 @@
       "type": "1",
       "icon": "323",
       "description": "Xuất ra 3 hỏa kiếm cường mạnh gây sát thương trong một phạm vi nhất định, tối đa 4 mục tiêu"
+    }
+  ],
+  "animation_study": {
+    "tick_ms": 40,
+    "sample_stride": {
+      "weather": 2,
+      "enhancement": 2,
+      "effect_sheet": 1
+    },
+    "weather_ticks": 120,
+    "enhancement_ticks": 104,
+    "equipment_ch_remove_at": 6,
+    "projectile_ch_remove_above": 3,
+    "camera_xy": [
+      0,
+      0
+    ],
+    "snow_ay_scroll": 0,
+    "gif_palette": "256 colors, fixed per clip from first frame; no dithering; PNG remains full color",
+    "scope": "Source-formula presentation fixtures; weather seed uses Python RNG, no Java random/camera history or client runtime reconstruction. CH isolated single-spawn lifetime with an inspection gap; snow sheet indexes are depth, not a flipbook. Enhancement tier sheet is a comparison, not a source UI screen.",
+    "item_lock_backgrounds": {
+      "unlocked": 12083,
+      "locked": 6425,
+      "tier_override_from": 4,
+      "scope": "BS item painter used by enhancement equipment cells; material grid has a separate branch."
+    }
+  },
+  "item_detail_fixture": {
+    "template": 94,
+    "enhancement": 2,
+    "locked": true,
+    "system": 1,
+    "player_level": 90,
+    "options": [
+      {
+        "id": 0,
+        "type": 0,
+        "text": "Tấn công ngoại: +#",
+        "value": 75,
+        "active": true
+      },
+      {
+        "id": 8,
+        "type": 1,
+        "text": "Vật công ngoại: +#%",
+        "value": 12,
+        "active": true
+      },
+      {
+        "id": 10,
+        "type": 1,
+        "text": "Chính xác: +#",
+        "value": 18,
+        "active": true
+      },
+      {
+        "id": 21,
+        "type": 2,
+        "text": "Hỏa công ngoại: +#",
+        "value": 40,
+        "active": true
+      }
+    ],
+    "detail_loaded": true,
+    "note": "Explicit presentation fixture; option values are illustrative, not an authenticated item roll. Template/option strings and upgrade tables are source data. No claim that server Config max-percent adjustment is enabled."
+  },
+  "enhancement_tables": {
+    "UP_CRYSTAL": [
+      1,
+      4,
+      16,
+      64,
+      256,
+      1024,
+      4096,
+      16384,
+      65536,
+      262144,
+      1048576,
+      4194304
+    ],
+    "UP_WEAPON": [
+      18,
+      42,
+      132,
+      627,
+      864,
+      1360,
+      2816,
+      13824,
+      17792,
+      26880,
+      54016,
+      267264,
+      315392,
+      489472,
+      1032192,
+      4587520
+    ],
+    "COIN_UP_WEAPON": [
+      540,
+      1260,
+      3960,
+      18810,
+      25920,
+      40800,
+      84480,
+      414720,
+      533760,
+      806400,
+      1620480,
+      8017920,
+      9461760,
+      14684160,
+      22026240,
+      33039360
+    ],
+    "MAX_PERCENT": [
+      80,
+      75,
+      70,
+      65,
+      60,
+      55,
+      50,
+      45,
+      40,
+      35,
+      30,
+      25,
+      20,
+      15,
+      10,
+      5
+    ]
+  },
+  "detail_data_sources": [
+    {
+      "file": "research/SRC NSOACE FIX/src/main/java/com/nsoz/server/GameData.java",
+      "sha256": "fe03a4398d15e7d554f4c209533b130d5d7bbfea3566373258358a7077f64c30",
+      "lines": [
+        49,
+        70
+      ]
+    },
+    {
+      "file": "research/SRC NSOACE FIX/src/main/java/com/nsoz/server/Server.java",
+      "sha256": "f1539d5b6b160bea7e291f0bb4c6563a35a5e646b90e9a8c5083776eba07c817",
+      "lines": [
+        848,
+        894
+      ]
+    },
+    {
+      "file": "research/SRC NSOACE FIX/nsoz.sql",
+      "table": "item_option",
+      "ids": [
+        0,
+        8,
+        10,
+        21
+      ],
+      "sha256": "8ee1ff4c5dc4908b51a902ed0311baa28e9072f7f38cc48cfd2b0cf56a807730"
     }
   ]
 }

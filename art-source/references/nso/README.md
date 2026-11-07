@@ -69,7 +69,7 @@ Nhịp 100 ms để xem; giữ chuyển động homing/mốc resolve client, th�
 
 ## Giao diện để nghiên cứu
 
-[Bộ UI và hiệu ứng nhỏ](ui/README.md) có tám nhóm chính, thêm menu/modal/chat/loot, catalog mẫu và [bốn cảnh lá/tuyết](ui/README.md#thời-tiết-trên-map). Viewport 1920×1080 giữ tỷ lệ, nhánh và ngoại lệ của nguồn; bỏ bản phối tự kéo khung/ô. [Tổng quan](ui/overview.png) để lướt, [mảnh PC mức 3](ui/parts-pc3.png) để tra. Asset các phase trước giữ nguyên; phần mới chỉ giữ mẫu demo. Khảo sát đã khép lại, chưa duyệt UI production.
+[Bộ UI và hiệu ứng nhỏ](ui/README.md) có tám nhóm chính, thêm menu/modal/chat/loot, catalog mẫu và [bốn GIF lá/tuyết](ui/README.md#thời-tiết-trên-map). Có [GIF viền đồ/nền khóa và panel nâng cấp](ui/README.md#thông-tin-món-và-nâng-cấp), kèm các ca cuộn thuộc tính, đổi đá/tỷ lệ và thiếu tiền. Viewport 1920×1080 giữ tỷ lệ, nhánh và ngoại lệ của nguồn; bỏ bản phối tự kéo khung/ô. [Tổng quan](ui/overview.png) để lướt, [mảnh PC mức 3](ui/parts-pc3.png) để tra. Asset các phase trước giữ nguyên; phần mới chỉ giữ mẫu demo. Khảo sát đã khép lại, chưa duyệt UI production.
 
 Các màn là bản dựng minh họa từ mã Java local và icon Small/3, chưa phải ảnh chụp runtime hoặc UI Huyền Lộ đã duyệt. Mảnh PC 2.1.9 giữ riêng. Finding item giày trỏ icon quyền trượng, khác biệt phiên bản và giới hạn nút “Chuyển đến” ghi trong trang bộ UI.
 

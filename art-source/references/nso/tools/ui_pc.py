@@ -21,27 +21,14 @@ def softkeys(a,left='Chọn',middle=None,right='Đóng'):
         if text:a.button(text,x,H-26)
 
 
-def item_text(template):
-    row=next(r for r in manifest()['items'] if int(r['id'])==template)
-    lines=[row['name']]
-    if int(row['type'])<=9:lines.append('Cấp yêu cầu: '+row['level'])
-    current=''
-    for word in row['description'].split():
-        candidate=(current+' '+word).strip()
-        if Study.text_width(candidate)>115 and current:lines.append(current);current=word
-        else:current=candidate
-    if current:lines.append(current)
-    return lines
-
-
-def details(a,template,equipped=False):
+def details(a,template,equipped=False,instance=None,scroll=0):
     # BS.aG/N/M: equipment t=4 is an explicit exception to the right pane.
     L,K,M,N=a.window
     x,y,w,h=(L+33,K+87,M-67,75) if equipped else (L+175,K+33,M-179,138)
     a.rect(x-2,y-2,w+5,h+5,0);a.rect(x-1,y-1,w+2,h+2,outline=13606712)
     a.rect(x,y,w,h,PALETTE['panel'])
-    lines=item_text(template)
-    for i,line in enumerate(lines[:(h-10)//12]):a.text(line,x+8,y+5+i*12,'yellow' if i==0 else 'white')
+    from ui_item_details import paint_details
+    paint_details(a,x,y,w,h,template,instance,scroll)
 
 
 def grid(a,icons,selected=0,rows=5,dy=32):
@@ -61,7 +48,7 @@ def bag(selected=0):
     softkeys(a);return a.im
 
 
-def equipment():
+def equipment(scroll=0):
     a=window('Trang bị',175);L,K,M,N=a.window;size=CELL-2
     labels=[['nón'],['áo'],['găng','tay'],['quần'],['giày']]
     labels2=[['vũ','khí'],['vòng','cổ'],['nhẫn'],['bội'],['bùa']]
@@ -78,7 +65,7 @@ def equipment():
     for i in range(6):a.rect(L+5+i*28,K+166,25,25,0)
     # Source preview center: e -25 (wide), with the selected-item panel beneath it.
     a.body(W//2,H//2-25)
-    details(a,94,True);a.rect(L+M-size-5,K+35,size,size,outline=0xffffff)
+    details(a,94,True,manifest()['item_detail_fixture'],scroll);a.rect(L+M-size-5,K+35,size,size,outline=0xffffff)
     softkeys(a);return a.im
 
 
@@ -138,14 +125,26 @@ def attributes():
     softkeys(a,'Tăng');return a.im
 
 
-def enhancement():
+def enhancement(tick=208,stones=(0,0,0),preview=False,scroll=0,balance=12500):
+    from ui_item_details import preview_item, upgrade_quote
     a=window('Nâng cấp');y=K+31
-    a.cell(L+45,y,155,size=28,selected=True);a.text('(+2)',L+40,y+9,'yellow',anchor='right')
-    a.cell(L+100,y,155,size=28);a.text('(+3)',L+138,y+9,'yellow')
-    # The source arrow is icon 942, which is also used in the item's detail scroller.
-    im=asset('icon/942');a.paste(im,L+88-im.width/S/2,K+47-im.height/S/2)
-    grid(a,[(188,None)]*3,selected=-1,rows=3,dy=62)
-    details(a,94);softkeys(a,'Nâng cấp');return a.im
+    a.cell(L+45,y,155,size=28,selected=not preview,enhancement=2,tick=tick,locked=True);a.text('(+2)',L+40,y+9,'yellow',anchor='right')
+    a.cell(L+100,y,155,size=28,selected=preview,enhancement=3,tick=tick,locked=True);a.text('(+3)',L+138,y+9,'yellow')
+    # Same icon 942, native1 variant; DP.g=3 centers the transparent arrow.
+    im=asset('pc1/upgrade-arrow').resize((18,21),Image.Resampling.NEAREST);a.paste(im,L+88-im.width//S//2,K+47-im.height//S//2)
+    # BS.b material branch: black grid; unlocked stones get fill12083 before the icon.
+    grid(a,[],selected=-1,rows=3,dy=62)
+    for i,stone in enumerate(stones):
+        x=L+3+i%6*28;sy=K+62+i//6*28
+        a.rect(x+1,sy+1,27,27,12083)
+        item=next(r for r in manifest()['items'] if int(r['id'])==stone and int(r['type'])==26)
+        im=asset('icon/'+item['icon']);a.paste(im,x+14-im.width//S//2,sy+14-im.height//S//2)
+    percent,cost=upgrade_quote(stones)
+    for text,py,color in [(f'- Cần: {cost:,} yên'.replace(',','.'),151,'red' if cost>balance else 'yellow'),
+                          ('- Cần: 0 lượng',163,'yellow'),(f'- Xác xuất thành công: {percent}%',175,'yellow')]:
+        a.text(text,L+3,K+py,color)
+    details(a,94,instance=preview_item() if preview else manifest()['item_detail_fixture'],scroll=scroll)
+    softkeys(a,'Nâng cấp');return a.im
 
 
 def quantity():
@@ -234,7 +233,7 @@ def death_loot(loot=False):
     a=Study(W,H);a.body(280,216)
     for x,icon in [(340,188),(380,155)]:
         im=asset('icon/'+str(icon));a.paste(im,x-im.width/S/2,216-im.height/S)
-    im=asset('pc1/loot-focus').resize((27,18),Image.Resampling.NEAREST);a.paste(im,340-im.width/S/2,196-im.height/S/2)
+    im=asset('pc1/loot-focus').resize((27,18),Image.Resampling.NEAREST);a.paste(im,340-im.width//S//2,196-im.height//S//2)
     return a.im
 
 
@@ -249,7 +248,14 @@ def render():
         ('04-storage','04b  Rương đồ',lambda:shop(True),['BS.B + item grid; aG dùng lại vùng phải, tiền rương ở gần đáy.']),
         ('05-skills-attributes','05  Kỹ năng',skills,['BS.n: dải icon trên, vùng mô tả dưới. Không biến mô tả thành panel bên phải.', 'Tên chiêu dùng tên nguồn; không tự điền MP/CD hoặc option nếu chưa bind dữ liệu.']),
         ('05-attributes','05b  Tiềm năng',attributes,['BS.E: hàng cao (N−80)/5, cách bốn pixel; đây là hệ tiềm năng NSO và số mẫu.']),
-        ('06-enhancement','06  Nâng cấp',enhancement,['BS.b(String[]): món ở L+45/L+100, 18 ô đá tại K+62; thông tin dùng aG.', 'Không tự dựng giá, tỷ lệ, RNG hoặc thông báo kết quả nâng cấp.']),
+        ('06-enhancement','06  Nâng cấp — chọn món hiện tại',enhancement,['BS.b/M: +2 → +3; viền đang chạy ở cả hai ô, panel phải đang chọn +2.', 'Ba đá cấp 1: 3×1 / 132 → 2%; cần 3.960 yên và 0 lượng theo nhánh thường.', 'Thông số instance là fixture; bảng nâng cấp gốc server. Chưa mô phỏng giao dịch hoặc RNG.']),
+        ('06-preview','06b  Nâng cấp — chọn ô xem trước',lambda:enhancement(preview=True),['Cùng món, chọn ô +3: panel phải đổi tên, sao và option theo AO.nameAO_a.', 'Preview không tiêu đá, khóa đồ hoặc ghi kết quả. Giá trị option mẫu không phải item roll thật.']),
+        ('06-attributes','06c  Nâng cấp — cuộn thuộc tính hiện tại',lambda:enhancement(scroll=72),['Cuộn panel phải 72 px để xem thuộc tính Hỏa, tấn công, chính xác và kích ẩn.', 'Giữ vùng clip aG; không tự nới panel hoặc thêm scrollbar không có trong nhánh này.']),
+        ('06-preview-attributes','06d  Nâng cấp — thuộc tính xem trước',lambda:enhancement(preview=True,scroll=72),['Option +3 tính từ bản +2: ID8 +10, ID10 +5, ID21 +150; ID0 giữ nguyên theo AO.', 'Mẫu chỉ minh họa cách trình bày của bản local; không là thông số cường hóa Huyền Lộ.']),
+        ('06-empty','06e  Nâng cấp — chưa đặt đá',lambda:enhancement(stones=()),['Món vẫn ở ô nâng cấp và vẫn có viền; đá trống → tỷ lệ 0%, chi phí vẫn hiện theo cấp.']),
+        ('06-capped','06f  Nâng cấp — đủ đá tới trần tỷ lệ',lambda:enhancement(stones=(2,)*6),['Sáu đá cấp 3: 6×16 / 132 → 72%, chặn tại MAX_PERCENT[2] =70%.', 'Cùng giá 3.960 yên; không tự hiển thị 100% vì đã thêm nhiều đá.']),
+        ('06-insufficient','06g  Nâng cấp — thiếu tiền',lambda:enhancement(stones=(2,)*6,balance=100),['Cùng 70%, chỉ có 100 tiền mẫu: dòng cần 3.960 yên chuyển đỏ theo điều kiện nguồn.', 'Không giả kết quả bấm nút hoặc thông báo máy chủ.']),
+        ('02-equipped-scroll','02c  Trang bị — cuộn thông tin',lambda:equipment(scroll=72),['Ngoại lệ t4 giữ thông tin dưới hình nhân vật; cuộn để xem option, không chuyển pane sang phải.', 'Fixture dùng chung với nâng cấp; lớp clip giữ nguyên 108×75.']),
         ('07-map-destinations','07  Bản đồ thế giới',world_map,['DH dùng wm Java và điểm Tone (59,79); giữ quirk lấy chiều cao để tính r của bản local.', 'Chưa tái hiện toàn bộ node/route. Không ghép artwork PC2.1.9 vào logic Java.']),
         ('07-local-map','07b  Bản đồ khu',area_map,['DQ/DH: matrix22 + mini_2, world/12; địa hình căn giữa, marker là vị trí mẫu.']),
         ('08-login-characters','08  Đăng nhập',login,['DG: khung 170×90; hai input rộng155; dùng T=22/V=26 của nhánh rộng.', 'Nền/logo bỏ trống khi chưa chọn đủ nguồn. Không tự thêm panel hướng dẫn cạnh phải.']),

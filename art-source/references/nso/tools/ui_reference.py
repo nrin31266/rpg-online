@@ -110,17 +110,21 @@ class Study:
                 self.text('<',x+w/2-tw/2-22,y+10,'yellow')
                 self.text('>',x+w/2+tw/2+16,y+10,'yellow')
 
-    def cell(self, x,y,icon=None,count=None,selected=False,size=28):
+    def cell(self, x,y,icon=None,count=None,selected=False,size=28,enhancement=None,tick=208,locked=False):
         self.rect(x,y,size,size,0)
-        empty=asset('icon/154');self.paste(empty,x+(size-empty.width/S)/2,y+(size-empty.height/S)/2)
-        self.rect(x,y,size,size,outline=0xbb6611)
+        empty=asset('icon/154');self.paste(empty,x+size//2-empty.width//S//2,y+size//2-empty.height//S//2)
+        if enhancement is not None:
+            from ui_motion import enhancement_background
+            assert size==28 and icon is not None
+            enhancement_background(self,x,y,enhancement,tick,locked)
         if icon is not None:
             im=asset('icon/'+str(icon))
             # PC/server icon stays native x3; no fit-to-cell distortion.
-            self.paste(im,x+(size-im.width/S)/2,y+(size-im.height/S)/2)
+            self.paste(im,x+size//2-im.width//S//2,y+size//2-im.height//S//2)
+        self.rect(x,y,size,size,outline=0xbb6611)
         if selected:
             self.rect(x,y,size,size,outline=0xffffff)
-            if size<=28:self.java('u-select',x-5,y-5)
+            if size<=28 and enhancement is None:self.java('u-select',x-5,y-5)
         if count is not None and count>1: self.text(str(count),x+size-2,y+size-11,'yellow',anchor='right')
 
     def grid(self, x=35,y=44,rows=5,icons=(),selected=0):
@@ -246,21 +250,25 @@ def verify_assets():
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--verify',action='store_true');args=parser.parse_args()
-    verify_assets();outputs=render()
+    from ui_motion import animations, save_gif, verify_gif
+    verify_assets();outputs=render();clips=animations()
     if args.verify:
-        assert set(outputs)==set(manifest()['outputs'])
+        assert set(outputs)|set(clips)==set(manifest()['outputs'])
         for name,im in outputs.items():
             p=UI/name;row=manifest()['outputs'][name]
             assert sha(p.read_bytes())==row['sha256'],name
             actual=Image.open(p).convert('RGB')
             assert actual.size==im.size and actual.tobytes()==im.tobytes(),name
-        print(f'PASS: {len(manifest()["assets"])} assets, {len(manifest()["evidence"])} source records, {len(outputs)} boards; exact rebuild')
+        for name,(frames,duration) in clips.items():verify_gif(UI/name,frames(),duration,manifest()['outputs'][name])
+        print(f'PASS: {len(manifest()["assets"])} assets, {len(manifest()["evidence"])} source records, {len(outputs)} PNG + {len(clips)} GIF; exact rebuild')
     else:
         m=manifest();m['outputs']={}
         for name,im in outputs.items():
             p=UI/name;p.parent.mkdir(parents=True,exist_ok=True);im.save(p);m['outputs'][name]={'size':list(im.size),'sha256':sha(p.read_bytes())}
+        for name,(frames,duration) in clips.items():
+            p=UI/name;p.parent.mkdir(parents=True,exist_ok=True);m['outputs'][name]=save_gif(p,frames(),duration)
         (UI/'manifest.json').write_text(json.dumps(m,ensure_ascii=False,indent=2)+'\n')
-        print(f'Built {len(outputs)} PC views/catalogs; assets verified first.')
+        print(f'Built {len(outputs)} PNG + {len(clips)} GIF; assets verified first.')
 
 
 if __name__=='__main__': main()
