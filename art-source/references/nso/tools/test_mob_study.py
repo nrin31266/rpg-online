@@ -35,6 +35,27 @@ class MobStudyChecks(unittest.TestCase):
                 mob_study.pose_draws(mob)
 
 class SelectedReviewChecks(unittest.TestCase):
+    def test_218_release_face_stays_on_body_when_attack_fx_moves_to_target(self):
+        data = mob_study.load()
+        mob = data["selection"]["218"]
+        binding = data["combat_probes"]["bindings"]["218"]
+        images, origin = mob_study.canvases(mob_study.pose_draws(mob))
+        bodies, effects = mob_ranged.boss_layers(mob, binding["effect_regions"], images, origin)
+        for pose in (6, 7, 8):
+            frame = mob.get("frame_overrides", {}).get(str(pose), mob["frames"][pose])
+            head_index = next((i for i, piece in enumerate(frame) if piece["id"] == 10), None)
+            self.assertIsNotNone(head_index, f"release pose {pose} has no visible face")
+            head, (x, y) = mob_study.pose_draws(mob)[pose][head_index]
+            checked = 0
+            for py in range(30, 70):
+                for px in range(40, 80):
+                    rgba = head.getpixel((px, py))
+                    if rgba[3] == 255:
+                        self.assertEqual(bodies[pose].getpixel((origin[0] + x + px, origin[1] + y + py)), rgba)
+                        checked += 1
+            self.assertGreater(checked, 100)
+            self.assertEqual(len(effects[pose]), 1)
+
     def test_selected_roster_uses_only_yellow_asset_and_excludes_dummy(self):
         data = mob_study.load()
         self.assertEqual(set(mob_ranged.MODELS), set(data["selection"]) - {"0"})
@@ -219,8 +240,8 @@ class SelectedReviewChecks(unittest.TestCase):
 
     def test_selected_roster_has_distinct_lv8_and_corrected_bee_actions(self):
         data = mob_study.load()
-        self.assertEqual(data["selection"]["131"]["game_name"], "Trúc Giáp Yêu")
-        self.assertEqual(data["selection"]["178"]["reference_for"], "Sói Sương")
+        self.assertEqual(data["selection"]["131"]["game_name"], "Trúc Giáp Thú")
+        self.assertEqual(data["selection"]["178"]["reference_for"], "Sương Lang")
         bee = data["selection"]["134"]["actions"]
         self.assertEqual(bee["attack-a"]["poses"], [2])
         self.assertEqual(bee["hit"]["reaction_pose"], 3)

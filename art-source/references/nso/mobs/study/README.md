@@ -11,13 +11,13 @@ Tên/loài Huyền Lộ đã đồng bộ tại [World](../../../../../docs/01-d
 | Vai trò / cấp | Identity Huyền Lộ hiện tại | Mẫu NSO đã chọn | Slots ảnh → pose ghép | Xem từng động tác / đủ frame |
 | --- | --- | --- | ---: | --- |
 | Tập đánh | Bù Nhìn | **0 Bù nhìn** | 3 → 3, chỉ 2 hình khác | [GIF sáu ô](0-actions.gif) · [sheet](0-frames.png) |
-| Quái thường Lv2 | Nấm Linh | **53 Nấm độc** | 3 → 3 | [GIF sáu ô](53-actions.gif) · [sheet](53-frames.png) |
-| Quái thường Lv4 | Sói Sương | **178 Sói xanh** | 5 → 5 | [GIF sáu ô](178-actions.gif) · [sheet](178-frames.png) |
-| Quái thường Lv8 | Trúc Giáp Yêu | **131 Giao long tướng**, `boss=0` | 3 → 3 | [GIF sáu ô](131-actions.gif) · [sheet](131-frames.png) |
+| Quái thường Lv2 | Nấm Yêu | **53 Nấm độc** | 3 → 3 | [GIF sáu ô](53-actions.gif) · [sheet](53-frames.png) |
+| Quái thường Lv4 | Sương Lang | **178 Sói xanh** | 5 → 5 | [GIF sáu ô](178-actions.gif) · [sheet](178-frames.png) |
+| Quái thường Lv8 | Trúc Giáp Thú | **131 Giao long tướng**, `boss=0` | 3 → 3 | [GIF sáu ô](131-actions.gif) · [sheet](131-frames.png) |
 | Quái bay Lv10 | Huyền Nhãn Phong | **134 Huyền nhãn phong** | 4 → 4 | [GIF sáu ô](134-actions.gif) · [sheet](134-frames.png) |
-| Quái thường Lv13 | Đoạt Mạch Đạo Tặc | **222 Đầu lĩnh đạo tặc** | 1 atlas → 15 | [GIF sáu ô](222-actions.gif) · [sheet](222-frames.png) |
+| Quái thường Lv13 | Đoạt Mạch Tặc | **222 Đầu lĩnh đạo tặc** | 1 atlas → 15 | [GIF sáu ô](222-actions.gif) · [sheet](222-frames.png) |
 | Quái thường Lv16 | Xích Nham Lực Sĩ | **203 Đại Lực Sĩ**; thân lực sĩ nặng, giáp/mạch đá đỏ | 1 atlas → 10 | [GIF sáu ô](203-actions.gif) · [sheet](203-frames.png) |
-| Quái thường Lv20 | Cổ Môn Đao Vệ | **218 Tướng giặc** | 1 atlas → 14 | [GIF sáu ô](218-actions.gif) · [sheet](218-frames.png) |
+| Quái thường Lv20 | Cổ Ấn Đao Vệ | **218 Tướng giặc** | 1 atlas → 14 | [GIF sáu ô](218-actions.gif) · [sheet](218-frames.png) |
 | Boss Lv20, phương án A | Huyền Nham Cự Thú | **141 Hỏa Kỳ Lân**; dáng thú Á Đông, cần thiết kế lại vật liệu/chiêu | 1 atlas → 14 | [GIF sáu ô](141-actions.gif) · [sheet](141-frames.png) |
 | Boss Lv20, phương án B | Huyền Nham Cự Thú | **204 U Minh Khuyển**; thú nanh/vai nặng, mapping nguồn còn thiếu | 1 atlas → 9 + 1 mảnh chết tách riêng | [GIF sáu ô](204-actions.gif) · [sheet](204-frames.png) |
 
@@ -32,6 +32,7 @@ Mỗi GIF là **hai cột × ba hàng**, cùng lúc xem: **Đứng | Đi/bay; Đ
 - Normal Death: pose phản ứng/chết **giữ alpha**, bật lên → nảy thềm một lần → văng/rơi khỏi khung; quỹ đạo là review visual, không mô phỏng map/physics NSO. Bù Nhìn chỉ hiện pose Break candidate tại chỗ, còn thiếu strip gãy/rơm. Boss `visual-candidate` chỉ hiện pose/mảnh có thật, không dựng fade hoặc bịa full Death. Nguồn không có động tác riêng để ô trống. Đầu lĩnh đạo tặc có hai Attack giống nhau: ô B dẫn về A.
 - Nhịp **100 ms/sample chỉ để thẩm**. Ô đánh thêm đứng trước/sau để nhìn từng lần ra đòn; ô chết reset theo chu kỳ review. Move giữ đúng thứ tự và độ dài hold; chỉ rút cả chu kỳ lặp nguyên vẹn. Không suy timing authority/FPS từ GIF.
 - Sheet chứa đủ mọi index, kể cả pose không thuộc chuỗi chạy/đánh; 204 có thêm mảnh corpse với tên riêng, không giả tạo index9. Metadata nguồn và override tách riêng trong [manifest](manifest.json).
+- **218, tư thế chém 6/7/8 — sửa để đọc rõ mặt (2026-11-07):** metadata nguồn dùng thân14 có tóc nhưng không ghép mảnh mặt riêng. Bản tham khảo bổ sung đầu10 từ tư thế lấy đà, đặt sau thân và trước chân; áp dụng cả gần/xa và hai hướng. Đầu ở lại thân, chỉ FX17/18/19 chuyển tới mục tiêu. Giữ nguyên atlas và frames nguồn trong manifest; đây là chỉnh hình theo yêu cầu, chưa khẳng định client NSO gốc có cùng lỗi.
 
 ## Đã có gì, còn cần vẽ gì?
 
@@ -41,7 +42,7 @@ Mỗi GIF là **hai cột × ba hàng**, cùng lúc xem: **Đứng | Đi/bay; Đ
 | --- | --- | --- |
 | 0 | Đứng0; slot1 trùng0; phản ứng/chết2 | Break nứt→gãy→rơm phải đọc khác Hit. Dùng chung ảnh không đồng nghĩa dùng chung gameplay state |
 | 53 | Move1,1,0,0; đánh reuse0; phản ứng/chết2 | Thêm windup nén thân và release gần/xa rõ; recovery reuse Idle; thêm key death nếu pose phản ứng + bật/nảy/văng chưa đọc đủ |
-| 178 | Move review0–3; đánh reuse1/0; phản ứng/chết4 | Chưa có lấy đà/cắn rõ: hạ vai→ngoạm→hồi. Chỉ dùng cho Sói Sương đầu game, không còn palette Sói Lv8 |
+| 178 | Move review0–3; đánh reuse1/0; phản ứng/chết4 | Chưa có lấy đà/cắn rõ: hạ vai→ngoạm→hồi. Chỉ dùng cho Sương Lang đầu game, không còn palette Sói Lv8 |
 | 131 | Move1,1,0,0; đánh reuse0; phản ứng/chết2 | Body riêng cho Lv8, không lấy stat/cấp96 nguồn. Thiếu windup/vung tay→release→recovery, chưa có attack raster riêng |
 | 134 | Fly0/1, gesture đánh2, phản ứng/chết3 (review sửa) | Thiếu aim/co ngòi→release→recovery, muzzle và đạn/impact rời; death bật/rơi/nảy/văng là presentation, không thêm physics gameplay |
 | 222 | Idle0/1; chạy2–7; đánh8,9,11–14; pose10 choáng | Nhiều pose hữu ích nhất cho chạy/chém humanoid; hạ quy mô và bỏ lửa khi không có cơ chế. Death key riêng nếu pose choáng + chuyển động chưa đọc đủ |
@@ -111,13 +112,13 @@ Verifier kiểm hash/size/provenance, alpha cleanup, bounds, indices và full-sh
 
 | Mẫu | GIF gần / xa | Cách trình bày đã chọn |
 | --- | --- | --- |
-|53 Nấm Linh | [Xem Nấm](53-combat.gif) | Nhún/lấy đà→húc hoặc bắn; đầu vàng28px + dư ảnh |
-|178 Sói Sương | [Xem Sói](178-combat.gif) | Hạ thế→vồ hoặc phóng; đầu vàng42px + dư ảnh; không dùng pose chết4 |
-|131 Trúc Giáp Yêu | [Xem Trúc Giáp Yêu](131-combat.gif) | Nhún→húc hoặc phóng; đầu vàng28px + dư ảnh |
+|53 Nấm Yêu | [Xem Nấm](53-combat.gif) | Nhún/lấy đà→húc hoặc bắn; đầu vàng28px + dư ảnh |
+|178 Sương Lang | [Xem Sói](178-combat.gif) | Hạ thế→vồ hoặc phóng; đầu vàng42px + dư ảnh; không dùng pose chết4 |
+|131 Trúc Giáp Thú | [Xem Trúc Giáp Thú](131-combat.gif) | Nhún→húc hoặc phóng; đầu vàng28px + dư ảnh |
 |134 Huyền Nhãn Phong | [Xem Ong](134-combat.gif) | Hover→hạ thấp đâm gần hoặc pose2 phóng xa; đầu vàng28px; không lấy pose khóc3 đánh |
-|222 Đoạt Mạch Đạo Tặc | [Xem Đạo Tặc](222-combat.gif) | Giữ motion8→9→11→12→13→14; xa chuyển cột lửa/đất đá25/26/27/29/30/31 tới mục tiêu; giữ tay/kiếm và lửa nạp21 tại caster |
+|222 Đoạt Mạch Tặc | [Xem Đạo Tặc](222-combat.gif) | Giữ motion8→9→11→12→13→14; xa chuyển cột lửa/đất đá25/26/27/29/30/31 tới mục tiêu; giữ tay/kiếm và lửa nạp21 tại caster |
 |203 Xích Nham Lực Sĩ | [Xem Lực Sĩ](203-combat.gif) | Giữ4→5→6→7; xa chuyển riêng vệt chém/đất đá17/18 tới người |
-|218 Cổ Môn Đao Vệ | [Xem Đao Vệ](218-combat.gif) | Giữ5→6→7→8; xa chuyển riêng vệt chém17/18/19; giữ chuôi/lưỡi đao và cơ thể tại caster |
+|218 Cổ Ấn Đao Vệ | [Xem Đao Vệ](218-combat.gif) | Giữ5→6→7→8; xa chuyển riêng vệt chém17/18/19; giữ chuôi/lưỡi đao và cơ thể tại caster |
 |141 PA Hỏa Kỳ Lân — Boss Lv20 | [Xem Kỳ Lân](141-combat.gif) | Giữ6→7→8→9 và aura lửa10–13 quanh thân; xa chuyển các tia lửa15 tại pose7 tới người |
 |204 PA U Minh Khuyển — Boss Lv20 | [Xem U Minh Khuyển](204-combat.gif) | Giữ4→5→6→7; pose6 nguồn chỉ có mảnh9 là mặt lửa. Giữ body5 ở caster, đặt mảnh9 tại người khi xa; không để quái mất thân |
 
@@ -125,7 +126,7 @@ Verifier kiểm hash/size/provenance, alpha cleanup, bounds, indices và full-sh
 
 **Quỹ đạo:** phát chếch lên (300° sang phải/240° sang trái), tăng tốc rồi bẻ hướng từng15° về người; không parabol/trọng lực giả. Builder dùng dịch fixed-point kiểu `nameBM`, hai lượt dịch/update, speed256 cộng1024 khi còn<8192 rồi phân bố vào sample12..20. Đầu đường bay cong nhẹ, sau đó hướng vào người. Preview dùng một điểm ngắm ngực, `atan2` làm tròn thay lookup `nameDN` và contact band; không phải emulator client.
 
-**Động tác và lớp vẽ:** Nấm/Sói/Trúc Giáp Yêu nguồn reuse pose, chưa có đủ Windup/Release raster riêng; lean/nhún/vồ/follow-through là bổ sung visual để thẩm, không tăng số body rasters. Ong dùng mapping2 đã review và tiếp cận theo chiều dọc khi gần. Với atlas, cận chiến giữ assembly/thứ tự nguồn; xa giữ thân, tay, vũ khí và aura ở caster, chuyển đúng các mảnh hiệu ứng riêng rồi vẽ trên nhân vật, impact50 ở ngực trên cùng. Kỳ Lân có FX xen với chân trong nguồn, nên bản gần dùng nguyên assembly; không đảo layer để tiện tách. Tất cả lật cả cảnh để giữ hướng giữa thân/VFX/đạn/nhân vật. Khung mới chừa đủ phần vung đao218, không crop vì lấy kích thước Nấm áp cho mọi con.
+**Động tác và lớp vẽ:** Nấm/Sói/Trúc Giáp Thú nguồn reuse pose, chưa có đủ Windup/Release raster riêng; lean/nhún/vồ/follow-through là bổ sung visual để thẩm, không tăng số body rasters. Ong dùng mapping2 đã review và tiếp cận theo chiều dọc khi gần. Với atlas, cận chiến giữ assembly/thứ tự nguồn; xa giữ thân, tay, vũ khí và aura ở caster, chuyển đúng các mảnh hiệu ứng riêng rồi vẽ trên nhân vật, impact50 ở ngực trên cùng. Kỳ Lân có FX xen với chân trong nguồn, nên bản gần dùng nguyên assembly; không đảo layer để tiện tách. Tất cả lật cả cảnh để giữ hướng giữa thân/VFX/đạn/nhân vật. Khung mới chừa đủ phần vung đao218, không crop vì lấy kích thước Nấm áp cho mọi con.
 
 **Anchor/timing riêng:** [manifest](manifest.json) sở hữu `combat_probes.bindings`: muzzle, cỡ đạn, hover, near distance, attack samples, effect regions và virtual effect root. Mỗi animation giữ một gốc FX qua các frame, không center lại từng mảnh gây giật. Nấm/Sói/Trúc/Ong phát tại12, đạn xa contact20; gần và các atlas contact12. Target có Hit21 ngắn + impact50 rồi trở về Idle. Chúng không tạo damage, stun, knockback hoặc thay action clock của game. Hold body5 của204 là bản sửa presentation rõ ràng vì pose6 nguồn chỉ có FX; không sửa PNG hoặc sheet nguồn để che finding.
 

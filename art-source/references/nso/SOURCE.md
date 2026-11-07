@@ -43,3 +43,5 @@
 - Clone có LFS dùng PNG rời, sửa master và rebuild không cần research; giữ nguồn SQL/JAR local để điều tra thêm khi cần, không là dependency của bộ mẫu.
 
 Đánh xa mob đã trace `Mob.attack → Service/MapService → nameBE → nameDK → nameBM/nameBX`; [bảng nhánh và gap](mobs/study/README.md#ranged-mapping) phân biệt mapping NSO với binding game. Chín GIF combat mới so gần/xa/hai hướng: bốn normal gốc có gesture rồi phóng đầu vàng + dư ảnh theo quỹ đạo tự lái; năm atlas dùng motion gốc, xa tách riêng các mảnh attack FX tới mục tiêu, giữ thân/tay/vũ khí/aura tại caster.204 pose chỉ có FX giữ body5 để không biến mất.141/204 vẫn là hai phương án hình của một Boss. Hit21/impact50 chỉ presentation review; không làm emulator hoặc suy damage authority từ animation.
+
+Mẫu218 được chỉnh khả năng đọc mặt theo yêu cầu ngày2026-11-07: tư thế6/7/8 bổ sung mảnh đầu10 lên thân14. `frame_overrides` giữ phần chỉnh riêng, `frames` và atlas nguồn không đổi. Đầu thuộc lớp thân trong cả gần/xa và hai hướng; FX17/18/19 vẫn tách tới mục tiêu. Đây là chỉnh bản tham khảo, chưa xác nhận hành vi client NSO gốc.

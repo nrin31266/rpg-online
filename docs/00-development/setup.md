@@ -1,6 +1,6 @@
 # Setup dự án
 
-Tài liệu này sở hữu first-clone, phần mềm nền và kết nối công cụ. [Workflow](workflow.md) sở hữu cách giao việc/kiểm chứng; [tooling và asset](tooling-and-assets.md) sở hữu lựa chọn công cụ và PixelLab.
+Hướng dẫn cài phần mềm, clone dự án và kết nối công cụ. Sau khi cài xong, đọc [quy trình làm việc](workflow.md) và [công cụ/đường đi asset](tooling-and-assets.md).
 
 ## Phần mềm cần có
 

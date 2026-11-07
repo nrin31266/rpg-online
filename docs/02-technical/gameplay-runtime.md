@@ -1,5 +1,7 @@
 # Huyền Lộ — Gameplay Runtime
 
+**Reading guide:** [architecture](#runtime) → [maps](#map-authoring-pipeline) → [input and focus](#active-focus) → [combat timelines](#death-loot-spawning-and-action-timelines) → [art integration](#art-contract). Read the design owner for player-facing rules; use this document for data flow, validation and execution order.
+
 BASELINE/TUNABLE values require runtime validation. These are implementation contracts; production gameplay is not implemented yet.
 
 ## Ownership and navigation
@@ -27,9 +29,13 @@ P0 has **one headless Unity Dedicated Game Server**, **one Spring Boot backend**
 
 Game Server computes results from definitions. Backend commands require service credentials, valid sessions/IDs, expected character revision, idempotency key and a valid atomic transaction shape. Reject joins/mutations on mismatched definition revisions until synchronized. PostgreSQL migrations own schema; JSON is for config/fixtures/dev import-export, never save authority.
 
-Physics **50 Hz**, network **20 Hz**, render **60 FPS** are BASELINE/TUNABLE, not throughput claims. RPC handlers validate sender/binding then call domain functions. No custom transport adapter, DI/service bus or distributed messaging. Admission capacity is configurable and separate from gameplay; characterId/playerId collections support N players. PvP MatchId has exactly two participants because it is 1v1. Client/Dedicated share gameplay assemblies/definitions; build boundaries strip camera/UI/audio from headless Server.
+Physics **50 Hz**, network **20 Hz**, render **60 FPS** are BASELINE/TUNABLE, not throughput claims. RPC handlers validate sender/binding then call domain functions. No custom transport adapter, DI/service bus or distributed messaging. Admission capacity is configurable and separate from gameplay; characterId/playerId collections support N players. PvP MatchId has exactly two participants because it is 1v1.
 
-**Tooling:** ProjectVersion/manifest/lock pin the installed Editor/packages. Client uses Input System; NGO + Unity Transport are TARGET and not installed yet. Multiplayer Tools/Network Simulator and Unity Test Framework serve dev/QA; ObjectPool is presentation-only; Cinemachine 3 is the Client camera direction. Multiplayer Play Mode is optional on supported platforms and does not replace standalone acceptance. See [tooling](../00-development/tooling-and-assets.md#bo-cong-cu). Add no DOTS/ECS, Addressables, Relay, prediction/rollback or cloud framework without a demonstrated slice need.
+Client/Dedicated share gameplay assemblies/definitions; build boundaries strip camera/UI/audio from headless Server.
+
+**Tooling:** ProjectVersion/manifest/lock pin the installed Editor/packages. Client uses Input System; NGO + Unity Transport are TARGET and not installed yet. Multiplayer Tools/Network Simulator and Unity Test Framework serve dev/QA; ObjectPool is presentation-only; Cinemachine 3 is the Client camera direction. Multiplayer Play Mode is optional on supported platforms and does not replace standalone acceptance.
+
+See [tooling](../00-development/tooling-and-assets.md#bo-cong-cu). Add no DOTS/ECS, Addressables, Relay, prediction/rollback or cloud framework without a demonstrated slice need.
 
 <a id="architecture-discipline"></a>
 
@@ -45,7 +51,9 @@ Local: in-process session call.
 Dedicated: RPC validates sender/character/session before the same domain path.
 ```
 
-Keep one intent entry, gameplay clock, versioned definition source and progression/receipt commit seam. These are responsibilities, not mandatory class/interface names or a framework. Local/Dedicated share combat/stat/quest/reward code. Authority hosts the physics adapter. A MonoBehaviour may integrate physics, but UI/animation cannot own rules. A resolver consumes state/definitions/clock; calculating damage does not require Text/Button/Animator/RPC/SQL.
+Keep one intent entry, gameplay clock, versioned definition source and progression/receipt commit seam. These are responsibilities, not mandatory class/interface names or a framework. Local/Dedicated share combat/stat/quest/reward code. Authority hosts the physics adapter. A MonoBehaviour may integrate physics, but UI/animation cannot own rules.
+
+A resolver consumes state/definitions/clock; calculating damage does not require Text/Button/Animator/RPC/SQL.
 
 | Boundary | Local slice/dev fixture | Dedicated + backend TARGET |
 | --- | --- | --- |
@@ -59,9 +67,13 @@ Use [UI](#ui-notes), [shared item controllers](#shared-item-ui) and [NPC/class a
 
 **Stable IDs:** Skill/Item/Quest/Map/group/slot IDs belong to definitions, independent of Inspector/list order or display name. Runtime instanceID/actionID/generation distinguish instances, lives and actions. GameObject instance IDs/sprite frames are not business identity. Reject callbacks from old lives. Client sequence/correlation does not replace authoritative result identity.
 
-**One gameplay clock:** hits/spawns, CD/action lock, status ticks, AI and due slots share a timebase. Animator/UI cannot run independent gameplay timers; actor parts share state/phase. Map persistent UTC deadlines explicitly to session time; backend transaction/reconciler timestamps remain separate. AnimationEvents are cosmetic: skipped/duplicated frames cannot create, lose or repeat damage. VFX collisions, sockets and render bounds are not authoritative hitboxes. Hitstop/crit shake/material audio are DEFERRED and cannot stop the authority clock.
+**One gameplay clock:** hits/spawns, CD/action lock, status ticks, AI and due slots share a timebase. Animator/UI cannot run independent gameplay timers; actor parts share state/phase. Map persistent UTC deadlines explicitly to session time; backend transaction/reconciler timestamps remain separate. AnimationEvents are cosmetic: skipped/duplicated frames cannot create, lose or repeat damage.
 
-**Dedicated transition:** replace intent, physics host/replication, admission and commit adapters while retaining rules/result semantics. G-N requires at least two Clients before content/art expansion. RAM fixtures do not prove durability; G-D requires real backend/DB. Feature tasks identify owner section/revision, CURRENT/TARGET, input/result and gate. Gameplay/timer/Boots/26-sample changes or OPEN decisions require evidence and owner updates. Do not add movement locks/states/features merely to pass art/count/tests. Test rules/retries/lives/physics meaningfully; minor visual changes do not require implementation-mirroring tests.
+VFX collisions, sockets and render bounds are not authoritative hitboxes. Hitstop/crit shake/material audio are DEFERRED and cannot stop the authority clock.
+
+**Dedicated transition:** replace intent, physics host/replication, admission and commit adapters while retaining rules/result semantics. G-N requires at least two Clients before content/art expansion. RAM fixtures do not prove durability; G-D requires real backend/DB. Feature tasks identify owner section/revision, CURRENT/TARGET, input/result and gate.
+
+Gameplay/timer/Boots/26-sample changes or OPEN decisions require evidence and owner updates. Do not add movement locks/states/features merely to pass art/count/tests. Test rules/retries/lives/physics meaningfully; minor visual changes do not require implementation-mirroring tests.
 
 <a id="responsibility-matrix"></a>
 
@@ -97,15 +109,23 @@ Proposed boundaries below are not existing classes. Reuse validation/transaction
 | Spring Recovery/lease | Restore/one writer/fencing | Lease/generation/receipt/checkpoint → ticket/lease/reconcile | Rejoin/restart/escrow; no Client RAM save; duplicate/outage handling; one-time tickets and reject old writers |
 | PostgreSQL | Durable ACID storage/constraints | Backend transactions → committed rows/indexes/constraints | No Unity tick/UI; startup/migration failures; unique IDs and atomic constraints |
 
-Reuse inventory planners, item-policy validators, commit seam, UI widgets/formatters and valid-ground resolution. Keep Buy/Sell/Equip/Storage/Pickup/TurnIn handlers separate because admission/atomic deltas differ. Regular piles and personal rights have different ownership, expiry and recovery even when sharing visual widgets. Collection reads Inventory; action receipts retain history without an item-counter event bus. NPCs need a data table/contextual handler, not a service per noun. Shared views consume explicit viewmodels; business rules do not live in a giant screen.
+Reuse inventory planners, item-policy validators, commit seam, UI widgets/formatters and valid-ground resolution. Keep Buy/Sell/Equip/Storage/Pickup/TurnIn handlers separate because admission/atomic deltas differ. Regular piles and personal rights have different ownership, expiry and recovery even when sharing visual widgets. Collection reads Inventory; action receipts retain history without an item-counter event bus.
+
+NPCs need a data table/contextual handler, not a service per noun. Shared views consume explicit viewmodels; business rules do not live in a giant screen.
 
 <a id="primary-action-responsibilities"></a>
 
 ## PrimaryAction, RNG and population boundaries
 
-Client samples input and owns one ActiveFocus/resolver/marker, concrete intents and NPC/Map Info/HUD rendering. Menu opening cannot credit quests or validate targets/RNG/counts/prices. Game Server validates ExecuteSkill/PickupItem/OpenNpcContext/NpcAction/LandmarkInteract, eligibility, death RNG, one regular non-boss outcome, staged grants/placements and population revisions; it does not accept opaque network PrimaryAction or trust selection as ownership. Backend commits trusted results under lease/fencing/revisions and constraints, with atomic inventory/outcomes/entitlements/placed flags/unlocks/recovery; no rerolls, realtime combat or Client-derived population.
+Client samples input and owns one ActiveFocus/resolver/marker, concrete intents and NPC/Map Info/HUD rendering. Menu opening cannot credit quests or validate targets/RNG/counts/prices.
 
-Runtime owns [universal ActiveFocus](#active-focus); Combat owns combat range/timelines. Q11 completion/material consumption/level/maps remain OPEN at Quest owner; default schema cannot lock them. Buy/Sell/Split/Merge/Discard/claim reuse planners but retain admission handlers. Population observation attaches to SpawnManager lifecycle and session/map replication, not a persistent renderer-count subsystem. [Online](online-and-persistence.md#identity-death-receipts) owns durability.
+Game Server validates ExecuteSkill/PickupItem/OpenNpcContext/NpcAction/LandmarkInteract, eligibility, death RNG, one regular non-boss outcome, staged grants/placements and population revisions; it does not accept opaque network PrimaryAction or trust selection as ownership.
+
+Backend commits trusted results under lease/fencing/revisions and constraints, with atomic inventory/outcomes/entitlements/placed flags/unlocks/recovery; no rerolls, realtime combat or Client-derived population.
+
+Runtime owns [universal ActiveFocus](#active-focus); Combat owns combat range/timelines. Q11 completion/material consumption/level/maps remain OPEN at Quest owner; default schema cannot lock them. Buy/Sell/Split/Merge/Discard/claim reuse planners but retain admission handlers.
+
+Population observation attaches to SpawnManager lifecycle and session/map replication, not a persistent renderer-count subsystem. [Online](online-and-persistence.md#identity-death-receipts) owns durability.
 
 **Map Chat:** Enter opens/submits input; maximum **80 characters**, **1 message / 2 s per playerId**, enforced by Game Server. Same-MapId bubble: at most **two lines**, **4 s** then **0.5 s** fade. No large P0 history. Server banners announce Boss T−60/spawn/death and chapter completion; small history is P1.
 
@@ -115,7 +135,9 @@ Runtime owns [universal ActiveFocus](#active-focus); Combat owns combat range/ti
 
 The local slice enters World with a dev profile and three roots within the [local slice scope](../04-production/roadmap.md#local-slice). Session MapId/transition checks still apply. Early combat validation does not require login. Online TARGET flow: Boot/Main Menu → Login → CharacterSelect → connecting overlay → WorldOnline at the recovery map/SafeAnchor.
 
-A world scene has **8 logical map roots**: Village, Academy, Arena and five farm maps. Derive origins from actual bounds and separation margin; ~**200 u** is only a spike baseline, not fixed spacing/width. Validate non-overlapping bounds/colliders after dimension changes. Each farm/combat map has a fixed SafeAnchor; Vân Khê/Học Viện use their SafeAnchor when checkpoint coordinates are invalid. Arena uses MatchId spawns and is not a recovery map.
+A world scene has **8 logical map roots**: Village, Academy, Arena and five farm maps. Derive origins from actual bounds and separation margin; ~**200 u** is only a spike baseline, not fixed spacing/width. Validate non-overlapping bounds/colliders after dimension changes. Each farm/combat map has a fixed SafeAnchor; Vân Khê Thôn/Thanh Trúc Viện use their SafeAnchor when checkpoint coordinates are invalid.
+
+Arena uses MatchId spawns and is not a recovery map.
 
 `MapDefinition` owns MapId/bounds/spawn point/exit links/environment family/SpawnGroups/unlock data. The world graph connects maps; internal layout has branches, loops, high/low routes, pockets/ledges and jump/drop paths. Author exits on appropriate branches, not automatically at the far right. An existing root/asset does not grant access.
 
@@ -139,26 +161,34 @@ Each `MapRoot` prefab/GameObject contains logical-map Tilemaps, structural visua
 | BackgroundTilemap | Background/MidBackground | No collider; lower contrast/saturation than playable layers |
 | ForegroundTilemap | Foreground | No collider; do not obscure nameplates, target markers, mob HP, telegraphs or loot |
 
-**LOCKED terrain:** walkable surfaces are horizontal, with orthogonal walls/blocks/steps. No playable slopes/ramps/triangles/rotated or diagonal standable colliders. Natural earth/rock is a continuous solid mass with thickness, tops, sides and closed edges; hills use contiguous steps, not thin floating soil strips. Decorative roofs/branches/backgrounds may be diagonal; any playable roof route needs separately authored horizontal steps. Landmarks use a few clean surfaces, not silhouette-traced polygons. No ladder/rope/vine/pole/wall climbing or Climb action/state/animation.
+**LOCKED terrain:** walkable surfaces are horizontal, with orthogonal walls/blocks/steps. No playable slopes/ramps/triangles/rotated or diagonal standable colliders. Natural earth/rock is a continuous solid mass with thickness, tops, sides and closed edges; hills use contiguous steps, not thin floating soil strips.
 
-Ground uses [Composite Operation = Merge](https://docs.unity3d.com/6000.3/Documentation/Manual/tilemaps/work-with-tilemaps/tilemap-collider-2d-reference.html). One-way geometry is rare, thin, visibly supported structure, separate from natural terrain; use [PlatformEffector2D](https://docs.unity3d.com/6000.3/Documentation/Manual/2d-physics/effectors/platform-effector-2d-reference.html). Background/foreground/decor cannot add gameplay colliders. Compute cell/tile size using the [Art source-density/PPU contract](../03-art/art-and-visual-production.md#art-integration), not the player canvas; source density changes never rescale world geometry. HazardTilemap is P2.
+Decorative roofs/branches/backgrounds may be diagonal; any playable roof route needs separately authored horizontal steps. Landmarks use a few clean surfaces, not silhouette-traced polygons. No ladder/rope/vine/pole/wall climbing or Climb action/state/animation.
+
+Ground uses [Composite Operation = Merge](https://docs.unity3d.com/6000.3/Documentation/Manual/tilemaps/work-with-tilemaps/tilemap-collider-2d-reference.html). One-way geometry is rare, thin, visibly supported structure, separate from natural terrain; use [PlatformEffector2D](https://docs.unity3d.com/6000.3/Documentation/Manual/2d-physics/effectors/platform-effector-2d-reference.html).
+
+Background/foreground/decor cannot add gameplay colliders. Compute cell/tile size using the [Art source-density/PPU contract](../03-art/art-and-visual-production.md#art-integration), not the player canvas; source density changes never rescale world geometry. HazardTilemap is P2.
 
 **DropThrough:** only while supported by a valid one-way surface, ignore that actor–support collision pair; restore below the surface or on timeout/cancel/death/transition. Never disable a world layer/effector and drop other actors. One press cannot chain through successive platforms. PHY-01 covers multiple actors/floors; no custom collision engine is needed.
 
-BossCombatArea is a Huyền Tích region, not a separate scene/root/portal or Lv20 gate. Bounds and normal-spawn exclusion follow World. Water flow/ripples are cosmetic; slowdown/depth are TUNABLE, without swimming/drowning/fluid simulation.
+BossCombatArea is a Cổ Ấn Cấm Địa region, not a separate scene/root/portal or Lv20 gate. Bounds and normal-spawn exclusion follow World. Water flow/ripples are cosmetic; slowdown/depth are TUNABLE, without swimming/drowning/fluid simulation.
 
 **Camera:** follow only the owner character. While dead, follow its authority death anchor, not pop/fall VisualRoot offsets. On transition update the root confiner and snap/cancel offset damping; invalidate caches after shape/lens changes. Do not follow a remote player.
 
 **Authoring gate:** first validate one representative farm room. Preserve quest anchors `DS2`, `DS3–DS6`, `TA4`, `TA6`, `XN1–XN6`, `HT4–HT5`, `HT_BossLandmark`, stable authored IDs such as `TA5`/`BV1–BV5`, SafeAnchors, a **6–8 u** safe entry strip, village retreat routes and reachable loot.
 
-Population follows the [World authoring plan](../01-design/world-and-content.md#world-farm), not a second runtime catalog. Spread independent SpawnGroups across terraces/branches; avoid one **8–10-mob** blob. A representative view may show **5–8+ mobs** across **2–3 levels**, with independent AI/aggro and no chain alarms. No normal spawn/patrol in Huyền Nham Cự Thú's BossCombatArea. New `DS7+`, `TA7+`, `BV6+`, `XN7+`, `HT6+` groups use stable authored IDs; cached `SpawnSlot.level` equals `MobDefinition.fixedLevel`, never randomized within an identity. Final population/group totals remain OPEN/TUNABLE: measure traversal, run-back, contention, CPU and bandwidth. Separate patrol/aggro using WalkRegion and actual geometry; do not impose one center-distance rule everywhere. Linh visual scale does not scale hurtbox/aggro/leash; definitions and PHY-01 govern physics.
+Population follows the [World authoring plan](../01-design/world-and-content.md#world-farm), not a second runtime catalog. Spread independent SpawnGroups across terraces/branches; avoid one **8–10-mob** blob. A representative view may show **5–8+ mobs** across **2–3 levels**, with independent AI/aggro and no chain alarms. No normal spawn/patrol in Huyền Nham Cự Thú's BossCombatArea.
+
+New `DS7+`, `TA7+`, `BV6+`, `XN7+`, `HT6+` groups use stable authored IDs; cached `SpawnSlot.level` equals `MobDefinition.fixedLevel`, never randomized within an identity. Final population/group totals remain OPEN/TUNABLE: measure traversal, run-back, contention, CPU and bandwidth. Separate patrol/aggro using WalkRegion and actual geometry; do not impose one center-distance rule everywhere.
+
+Linh visual scale does not scale hurtbox/aggro/leash; definitions and PHY-01 govern physics.
 
 MapDefinition access checks include `requiredLevel`, `unlockFlag` and required quest IDs in **Completed**, not ReadyToTurnIn/counters. Locked exits explain the reason. Each player has its own MapId; Server root activity uses the whole player collection, never one Client's local map. Render filtering cannot disable another player's simulation/NetworkObject.
 
 **Transition/anti-pingpong:**
 
 - EdgeExit stores authored `targetMap`, `targetExit`, `spawnAnchor`. Validate alive state, source MapId/generation, manual movement into the exit and destination level/unlock/Completed quests. Never accept arbitrary Client coordinates/destinations.
-- SpecialGate has owner-specific activation: Huyền Môn validates committed restoration/access under Q11 (final interaction OPEN); Lôi Đài requires an accepted challenge. Not every passage is a generic Interact.
+- SpecialGate has owner-specific activation: Huyền Môn validates committed restoration/access under Q11 (final interaction OPEN); Luận Võ Đài requires an accepted challenge. Not every passage is a generic Interact.
 - Place destination spawn outside the return trigger, **2.5–3 u** inside as the safe-inner-offset baseline. Keep `isTransitioning`; re-arm after leaving the safe region or the configured grace, as defined by the transition contract.
 - One pending transition per actor; dedup triggers/requests. Locked rejection reports once; leave/re-enter the exit to retry. Commit destination checkpoint before sending the Client snapshot; failed commit keeps source state/position. Clear old-map targets, threat, pending actions and visuals.
 
@@ -166,11 +196,17 @@ MapDefinition access checks include `requiredLevel`, `unlockFlag` and required q
 
 ### Unity Editor → one map source → Client/Dedicated
 
-**STRONG DIRECTION; representation/build mechanism OPEN.** Unity Editor is the main authoring interface: paint Ground/Solid and Platform/OneWay in their layers; place background/foreground, water and markers in Scene View/Inspector. Import terrain into Tile assets/Tile Palette; select/paint/erase/replace and review through the game camera. Palette selection is not authority. Cosmetic replacement retains surfaces/collision unless explicitly editing semantics. Hand-entered matrices/coordinates or `.unity` YAML are not the production authoring workflow. [Art](../03-art/art-and-visual-production.md#map-editor-workflow) owns visual import/readability.
+**STRONG DIRECTION; representation/build mechanism OPEN.** Unity Editor is the main authoring interface: paint Ground/Solid and Platform/OneWay in their layers; place background/foreground, water and markers in Scene View/Inspector. Import terrain into Tile assets/Tile Palette; select/paint/erase/replace and review through the game camera. Palette selection is not authority.
 
-MapRoot markers include SpawnGroup/SpawnSlot, HomeRegion/WalkRegion, applicable SafeAnchor, NPC anchor, EdgeExit/SpecialGate, Landmark and BossCombatArea. Names/hierarchy are conceptual; do not add a second graph/spawn catalog. Tile geometry must remain authored grid/orthogonal surfaces after artwork replacement. Validate [Tile.ColliderType](https://docs.unity3d.com/6000.3/Documentation/ScriptReference/Tilemaps.Tile.ColliderType.html) and imported physics shapes at P08/P09; no separate collision engine.
+Cosmetic replacement retains surfaces/collision unless explicitly editing semantics. Hand-entered matrices/coordinates or `.unity` YAML are not the production authoring workflow. [Art](../03-art/art-and-visual-production.md#map-editor-workflow) owns visual import/readability.
 
-Client and authority share MapId/revision, logical surfaces/collision, regions and stable anchors. MapDefinition remains owner. Shared Scene/Prefab with presentation stripping, Editor-baked logical data (conceptually MapRuntimeData), or a hybrid are still OPEN at G-B/G-N. Derived data cannot be edited independently; validate/refresh baked revisions before running/building. No class/schema/serialization/custom-binary-format lock is implied.
+MapRoot markers include SpawnGroup/SpawnSlot, HomeRegion/WalkRegion, applicable SafeAnchor, NPC anchor, EdgeExit/SpecialGate, Landmark and BossCombatArea. Names/hierarchy are conceptual; do not add a second graph/spawn catalog. Tile geometry must remain authored grid/orthogonal surfaces after artwork replacement.
+
+Validate [Tile.ColliderType](https://docs.unity3d.com/6000.3/Documentation/ScriptReference/Tilemaps.Tile.ColliderType.html) and imported physics shapes at P08/P09; no separate collision engine.
+
+Client and authority share MapId/revision, logical surfaces/collision, regions and stable anchors. MapDefinition remains owner. Shared Scene/Prefab with presentation stripping, Editor-baked logical data (conceptually MapRuntimeData), or a hybrid are still OPEN at G-B/G-N. Derived data cannot be edited independently; validate/refresh baked revisions before running/building.
+
+No class/schema/serialization/custom-binary-format lock is implied.
 
 | Representation | Shared-source data | Boundary |
 | --- | --- | --- |
@@ -212,75 +248,135 @@ Author all **12 QuestDefinitions Q1–Q12 and the actual full route** from the s
 
 ## Quests, items and derived stats
 
-**Quest runtime:** proposed `Dictionary<QuestId, QuestProgress>` with committed state in PostgreSQL. Q9 and Q10 may both be Available/InProgress; a single `currentQuestId` cannot be the only source. UI may pin the main route while retaining optional progress. Only the active objectiveGroup accepts events. Standard kills validate MobIdentity and player/mob sameMap at death; landmarks/placed/Boss/variants use typed predicates, not generic sourceIds/group whitelists. Q6 admission activates equip/learn/confirm before the next action. Q7 checks the owned ring instance at ≥+1 without forcing re-equip when already worn.
+**Quest runtime:** proposed `Dictionary<QuestId, QuestProgress>` with committed state in PostgreSQL. Q9 and Q10 may both be Available/InProgress; a single `currentQuestId` cannot be the only source. UI may pin the main route while retaining optional progress. Only the active objectiveGroup accepts events.
+
+Standard kills validate MobIdentity and player/mob sameMap at death; landmarks/placed/Boss/variants use typed predicates, not generic sourceIds/group whitelists. Q6 admission activates equip/learn/confirm before the next action. Q7 checks the owned ring instance at ≥+1 without forcing re-equip when already worn.
 
 QuestState: Locked → Available → InProgress → ReadyToTurnIn → Completed. EligibilityService checks **all prerequisite IDs and requiredLevel** from the graph, not implicit Qn−1. Missing level returns Locked/reason/nextLevel to NPC/HUD without an Available marker.
 
-QuestService receives successful Server actions with eventID/characterId/MapId/targetId and needed payload: `NpcTalked`, `RegionVisited`, `ItemPickedUp`, `ItemEquipped`, `ItemSold`, `ConsumableUsed`, `MobKilled`, `AttributeAllocated`, `ManualLearned`, `SkillUsed`, `EnhancementSucceeded`, `PvPCompleted`, `BossEligibilityAchieved`. Validate QuestId/active group/target and replay before progress. Failed pickup/equip/sell/use/enhance emits no success event; full-resource Potion use emits no Used. An action's inventory/character change and qualifying progress commit in one transaction with immutable commandId/payload; publish durable success after ACK. Potion accepted gameplay/ConsumableUsed follows the Server timeline, with durable consume/onboarding/progress in one receipt under [Potion durability](online-and-persistence.md#potion-durability). MP onboarding reads the accepted result separately, not Q6's active-group Used objective. Keydown/click/UI claims grant no credit; no large event bus is needed.
+QuestService receives successful Server actions with eventID/characterId/MapId/targetId and needed payload: `NpcTalked`, `RegionVisited`, `ItemPickedUp`, `ItemEquipped`, `ItemSold`, `ConsumableUsed`, `MobKilled`, `AttributeAllocated`, `ManualLearned`, `SkillUsed`, `EnhancementSucceeded`, `PvPCompleted`, `BossEligibilityAchieved`. Validate QuestId/active group/target and replay before progress.
+
+Failed pickup/equip/sell/use/enhance emits no success event; full-resource Potion use emits no Used. An action's inventory/character change and qualifying progress commit in one transaction with immutable commandId/payload; publish durable success after ACK.
+
+Potion accepted gameplay/ConsumableUsed follows the Server timeline, with durable consume/onboarding/progress in one receipt under [Potion durability](online-and-persistence.md#potion-durability). MP onboarding reads the accepted result separately, not Q6's active-group Used objective. Keydown/click/UI claims grant no credit; no large event bus is needed.
 
 **NPC resolution/admission:** use [NPC/service definitions](../01-design/quests-and-narrative.md#npc-service-review); Server resolves mentor from class/quest state, not Client turnInNpcId. Commit class/`ClassChosenLevel`/mentor/grant/active group/onboarding Armed together. Replay cannot change mentor or regrant. Display/ownership changes preserve stable IDs.
 
-TurnInRequest validates connection/character binding, ReadyToTurnIn, resolved NPC, sameMap/range/claimedFlag. Atomically consume exact collection items/bindings, reward, complete, update story/unlock/summary eligibility and clean entitlements. Preflight net bag capacity **after consume and compatible reward merges**, computing actual extra X slots. Insufficient capacity keeps Ready and returns reason+X; no partial reward/early cleanup/unlock. Retry returns the receipt. Objectives only make Ready, not teleport/auto-turn-in. Q12 completes Main Story/Chapter III while play continues.
+TurnInRequest validates connection/character binding, ReadyToTurnIn, resolved NPC, sameMap/range/claimedFlag. Atomically consume exact collection items/bindings, reward, complete, update story/unlock/summary eligibility and clean entitlements. Preflight net bag capacity **after consume and compatible reward merges**, computing actual extra X slots.
 
-**Staged grants:** `(characterId,QuestId,grantId)` receipts grant once and retain pending rights on full bags. Q4 armor/sample are real supply; expiry/reconnect recreates an unclaimed right with the same instanceId, not another reward. Armor stays bound until equip, sample until sale. Q6 supplies weapon/manual before learn/cast; spent≥1 accepts previously allocated points, including pool0. Reserved MP Potion I has guaranteed step-appropriate supply/receipt. QuickMP prioritizes it while Armed/not Completed per Items; accepted MP use completes onboarding separately, without blocking Q6 or requiring use at full MP. Hints/reconnect cannot regrant. Q7 grants a ring only if missing, retaining selectedInstanceId/binding against sell/drop until confirmation; reserved stone/Gold only for needed +0→+1, not when already ≥+1. Entitlements track pending/spawned/claimed/consumed; creation only at the valid step. Retry is not a new grant. Q12 Boss credit and turn-in have separate receipts; NPC notification creates no second pile.
+Insufficient capacity keeps Ready and returns reason+X; no partial reward/early cleanup/unlock. Retry returns the receipt. Objectives only make Ready, not teleport/auto-turn-in. Q12 completes Main Story/Chapter III while play continues.
 
-**Manual learning:** six manuals map to six class SkillIds. Validate class/level/S1 prerequisite for S2/S3/boundCharacterId per owner, ownership/alive/idle/no pending action/not learned. Book consumption + learned SkillId commit together. S2 retains S1; S3 does not require S2. CDs are keyed by SkillId; learning/switching slots never resets deadlines, and RunningAction retains its profile snapshot. Passives derive from class+level. SelectedSlot is UX, not cast authority or a DB subsystem. Manuals have no cooldown; grant/learn receipts prevent duplicates, skills own CDs.
+**Staged grants:** `(characterId,QuestId,grantId)` receipts grant once and retain pending rights on full bags. Q4 armor/sample are real supply; expiry/reconnect recreates an unclaimed right with the same instanceId, not another reward. Armor stays bound until equip, sample until sale. Q6 supplies weapon/manual before learn/cast; spent≥1 accepts previously allocated points, including pool0.
 
-**Tutorial supply:** validate QuestId/InProgress/active step/source/generation/receipt before creating grants/ground/entitlements. Outside the step only regular loot may appear; no future-step rights. Valid retries retain itemInstanceId without rerolls/retroactive kill credit. Mộc Kiếm Q3, Q6 Potion, Q7 ring/resources and Q12 rewards must remain safe across full bags/reconnect/replay.
+Reserved MP Potion I has guaranteed step-appropriate supply/receipt. QuickMP prioritizes it while Armed/not Completed per Items; accepted MP use completes onboarding separately, without blocking Q6 or requiring use at full MP. Hints/reconnect cannot regrant.
 
-**Collection/credit:** required possession derives from committed bag per [Quest owner](../01-design/quests-and-narrative.md#quest-collection), not a second counter. Pending rights are not possession. Pickup validates/commits on Server. Check active QuestId/group, typed MobIdentity/special predicate and remaining need. Record activeQuestId/objectiveGroup/targetGeneration with ActualHpLost in a quest-qualified ledger; pre-accept/wrong-step damage cannot become retroactive credit. Whole-life reward/threat ledgers remain separate.
+Q7 grants a ring only if missing, retaining selectedInstanceId/binding against sell/drop until confirmation; reserved stone/Gold only for needed +0→+1, not when already ≥+1. Entitlements track pending/spawned/claimed/consumed; creation only at the valid step. Retry is not a new grant. Q12 Boss credit and turn-in have separate receipts; NPC notification creates no second pile.
 
-At death snapshot active groups **before transitions**. Kill counters Q3/Q4/Q5/Q12, Q4 tutorial ordinal, collection RNG success/failure and bounded personal rights are typed paths, not a generic guaranteed ordinal. Roll once per death/recipient/objective/epoch; persist the immutable outcome with receipt/revision. Level penalty does not block quests. Serial caps include bag + outstanding rights. N players have separate progress; Talk/Equip/Use/Enhance/Region/PvP do not share or use last-hit credit.
+**Manual learning:** six manuals map to six class SkillIds. Validate class/level/S1 prerequisite for S2/S3/boundCharacterId per owner, ownership/alive/idle/no pending action/not learned. Book consumption + learned SkillId commit together. S2 retains S1; S3 does not require S2. CDs are keyed by SkillId; learning/switching slots never resets deadlines, and RunningAction retains its profile snapshot.
 
-Q11 follows material Collect RNG → Lâm → Bách/gate/restored grant → three placements under [Quest direction/OPEN decisions](../01-design/quests-and-narrative.md#q11-restoration). Grant receipts pin the three fragment identities/bindings and pending rights on full bags. Encoding/delivery needs a spike, not fake direct-add pickup. Placement validates target/fragment/quest epoch/map/range/active policy and atomically consumes the matching fragment + durable flag + receipt. Access/completion evaluates committed flags and approved policy, not possession of consumed fragments. Runtime defaults cannot choose endpoint/order/level.
+Passives derive from class+level. SelectedSlot is UX, not cast authority or a DB subsystem. Manuals have no cooldown; grant/learn receipts prevent duplicates, skills own CDs.
+
+**Tutorial supply:** validate QuestId/InProgress/active step/source/generation/receipt before creating grants/ground/entitlements. Outside the step only regular loot may appear; no future-step rights. Valid retries retain itemInstanceId without rerolls/retroactive kill credit. Khuyết Nhận Kiếm Q3, Q6 Potion, Q7 ring/resources and Q12 rewards must remain safe across full bags/reconnect/replay.
+
+**Collection/credit:** required possession derives from committed bag per [Quest owner](../01-design/quests-and-narrative.md#quest-collection), not a second counter. Pending rights are not possession. Pickup validates/commits on Server. Check active QuestId/group, typed MobIdentity/special predicate and remaining need.
+
+Record activeQuestId/objectiveGroup/targetGeneration with ActualHpLost in a quest-qualified ledger; pre-accept/wrong-step damage cannot become retroactive credit. Whole-life reward/threat ledgers remain separate.
+
+At death snapshot active groups **before transitions**. Kill counters Q3/Q4/Q5/Q12, Q4 tutorial ordinal, collection RNG success/failure and bounded personal rights are typed paths, not a generic guaranteed ordinal. Roll once per death/recipient/objective/epoch; persist the immutable outcome with receipt/revision. Level penalty does not block quests. Serial caps include bag + outstanding rights.
+
+N players have separate progress; Talk/Equip/Use/Enhance/Region/PvP do not share or use last-hit credit.
+
+Q11 follows material Collect RNG → Lâm → Bách/gate/restored grant → three placements under [Quest direction/OPEN decisions](../01-design/quests-and-narrative.md#q11-restoration). Grant receipts pin the three fragment identities/bindings and pending rights on full bags. Encoding/delivery needs a spike, not fake direct-add pickup.
+
+Placement validates target/fragment/quest epoch/map/range/active policy and atomically consumes the matching fragment + durable flag + receipt. Access/completion evaluates committed flags and approved policy, not possession of consumed fragments. Runtime defaults cannot choose endpoint/order/level.
 
 **Inventory additions:** fill compatible stacks first, then new stacks up to capacity. Commit all quantity or retain unchanged ground/pending. Compatibility includes template/binding/instance flags; tutorial/manual-bound never merges with unbound. Explicit Sort-Merge/Split/Discard follow Items/Roadmap; auto-stack does not depend on Sort UI.
 
-**Equipment evaluator:** ItemDefinition retains `GearSlot`, `rarityPrimaryStatIds`, `enhanceStatRules`, `fixedSlotBonusDefinition`, `equipLevel` under [Items](../01-design/items-and-economy.md#gear-economy). Armor/Pants/Boots are HP-family, Weapon/Ring/Necklace MP-family; UI positions do not determine stats. Apply rarity/enhance, fixed ACC/EVA/Crit/movement, flat gains and Tinh Hoa in the design order. Six class weapon templates remain distinct, not wearer-dependent stats. Drop/buy eligibility differs from equip; class/equipLevel checks run at equip/transfer preview and commit, not inferred from MapId/source. Respect enhancement caps, level-derived Tinh Hoa and locked/unlocked tooltips; HP/MP tuning does not change prices/sources.
+**Equipment evaluator:** ItemDefinition retains `GearSlot`, `rarityPrimaryStatIds`, `enhanceStatRules`, `fixedSlotBonusDefinition`, `equipLevel` under [Items](../01-design/items-and-economy.md#gear-economy). Armor/Pants/Boots are HP-family, Weapon/Ring/Necklace MP-family; UI positions do not determine stats. Apply rarity/enhance, fixed ACC/EVA/Crit/movement, flat gains and Tinh Hoa in the design order.
 
-**Character evaluator:** use the design owner, not copied formula tables. Commit actual admission level as `ClassChosenLevel` with class; retain through level-up/reset/reload, absent for Tân Lữ. Bow's slower HP growth starts after admission level; late admission cannot remove existing base HP and VIT stays equally effective. Sum base/attributes/items after rarity/enhance/flat/Tinh Hoa, then foundation passive exactly once. Keep fractions until damage/UI rounding; never incrementally add stats on equip/load. Level-up/class/equip/transfer/reset share an evaluator. After ACK preserve then clamp currentHP/MP, without ratio-heal/revive. New sessions restore checkpoint HP/MP then clamp; Food/status/CD survive only same-session resume. Mastery affects direct skill hits at valid distance, not novice basic/Bỏng/proc chance; source snapshots at cast, target/distance resolves at hit.
+Six class weapon templates remain distinct, not wearer-dependent stats. Drop/buy eligibility differs from equip; class/equipLevel checks run at equip/transfer preview and commit, not inferred from MapId/source. Respect enhancement caps, level-derived Tinh Hoa and locked/unlocked tooltips; HP/MP tuning does not change prices/sources.
 
-**UpgradeTransferCommand:** sourceInstanceId/targetInstanceId/commandId/expectedRevision. Validate sender, bag ownership, different IDs, slot/band/class/equipLevel/tutorial binding. Same band or exactly next band only, never I→III. Preview/commit share the evaluator; reject no-gain before mutation; no RNG. One plan consumes source/cost and updates enhancement on the **same target instance**, committed in one receipt; never consume then spawn a copy. Retry returns original target/result even after source disappearance; one winner for concurrent source claims. Failure preserves committed state without respawning the source. Equip is separate, no auto-equip or new slot required.
+**Character evaluator:** use the design owner, not copied formula tables. Commit actual admission level as `ClassChosenLevel` with class; retain through level-up/reset/reload, absent for Tân Lữ. Bow's slower HP growth starts after admission level; late admission cannot remove existing base HP and VIT stays equally effective.
+
+Sum base/attributes/items after rarity/enhance/flat/Tinh Hoa, then foundation passive exactly once. Keep fractions until damage/UI rounding; never incrementally add stats on equip/load. Level-up/class/equip/transfer/reset share an evaluator. After ACK preserve then clamp currentHP/MP, without ratio-heal/revive. New sessions restore checkpoint HP/MP then clamp; Food/status/CD survive only same-session resume.
+
+Mastery affects direct skill hits at valid distance, not novice basic/Bỏng/proc chance; source snapshots at cast, target/distance resolves at hit.
+
+**UpgradeTransferCommand:** sourceInstanceId/targetInstanceId/commandId/expectedRevision. Validate sender, bag ownership, different IDs, slot/band/class/equipLevel/tutorial binding. Same band or exactly next band only, never I→III. Preview/commit share the evaluator; reject no-gain before mutation; no RNG.
+
+One plan consumes source/cost and updates enhancement on the **same target instance**, committed in one receipt; never consume then spawn a copy. Retry returns original target/result even after source disappearance; one winner for concurrent source claims. Failure preserves committed state without respawning the source. Equip is separate, no auto-equip or new slot required.
 
 ## Death, loot, spawning and action timelines
 
-**Death/reward:** instanceID is a UUID unique across restarts, not GameObject.GetInstanceID or authored slotId. deathID=(instanceID,generation). Before quest/EXP changes, snapshot RuntimeMaxHP/ActualHpLost ledger, contributor MapId/position/alive/connected/lastDamageAt and **pre-reward level**; sort by stable characterId. DoT credits its real source, not last hitter. Reward/quest/Boss eligibility have different owner predicates, not one shared recipient list. Excluded shares are not redistributed. TopDamage uses the whole-life ledger without fallback around level suppression. Commit immutable roll/recipients/receipts before publication; same-death retries never reroll.
+**Death/reward:** instanceID is a UUID unique across restarts, not GameObject.GetInstanceID or authored slotId. deathID=(instanceID,generation). Before quest/EXP changes, snapshot RuntimeMaxHP/ActualHpLost ledger, contributor MapId/position/alive/connected/lastDamageAt and **pre-reward level**; sort by stable characterId. DoT credits its real source, not last hitter.
 
-**Shared loot:** Normal/Linh has at most one optional regular outcome per death from the Items weighted category pool; Boss retains independent channels/exclusive gear. LootRecord carries itemInstanceId/deathId/MapId/deathUtc/ownerId, contributorSnapshot with playerId/levelAtDeath, and deadlines. One OwnershipPhase(deadlines,now) plus mode-specific pickup predicates. TopDamage eligibility100/0 decides the regular set **before** rolling; no level RNG gate/fallback. Fixed mob identity/level chooses band/slot pool; MapId only chooses material where Items specifies it. Death-ledger contributors use captured level for pickup; later arrivals use current level. Recheck map/alive/distance/capacity/window; leveling from this kill does not remove existing rights. Capacity rejection preserves ground. [Online](online-and-persistence.md#persistence) owns transaction/durability shapes; Runtime produces immutable death/claim payloads and finalizes durable rewards only after adapter success.
+Reward/quest/Boss eligibility have different owner predicates, not one shared recipient list. Excluded shares are not redistributed. TopDamage uses the whole-life ledger without fallback around level suppression. Commit immutable roll/recipients/receipts before publication; same-death retries never reroll.
 
-**Spawn arbitration:** Server cap occupancy/MapId records slotId/life/generation. Serialize due slots by stable slotId on the simulation writer. Spawn reads identity/fixedLevel/position/group, evaluates its curve and applies the natural Linh modifier once under [World](../01-design/world-and-content.md#linh-bien); Lv1–7 do not roll. Initial population uses the same path. Return/root wake/reconnect do not reroll an existing life. No waiting set, Q8 reservation/forced promotion or quest retry machinery. Death respawn deadline **25 s** is BASELINE/TUNABLE. Terminal-pending cannot release cap admission/respawn before finalize. Exact deathUtc/cap-release/due ordering requires [A15/TECH-01](../04-production/playtest-and-balance.md#pending-ordering-probes). Map Info living count decreases at Server terminal state, independently of cap timing; count0 cannot grant a new random Linh slot before finalize. Both views read the same lifecycle record.
+**Shared loot:** Normal/Linh has at most one optional regular outcome per death from the Items weighted category pool; Boss retains independent channels/exclusive gear. LootRecord carries itemInstanceId/deathId/MapId/deathUtc/ownerId, contributorSnapshot with playerId/levelAtDeath, and deadlines. One OwnershipPhase(deadlines,now) plus mode-specific pickup predicates.
+
+TopDamage eligibility100/0 decides the regular set **before** rolling; no level RNG gate/fallback. Fixed mob identity/level chooses band/slot pool; MapId only chooses material where Items specifies it. Death-ledger contributors use captured level for pickup; later arrivals use current level. Recheck map/alive/distance/capacity/window; leveling from this kill does not remove existing rights.
+
+Capacity rejection preserves ground. [Online](online-and-persistence.md#persistence) owns transaction/durability shapes; Runtime produces immutable death/claim payloads and finalizes durable rewards only after adapter success.
+
+**Spawn arbitration:** Server cap occupancy/MapId records slotId/life/generation. Serialize due slots by stable slotId on the simulation writer. Spawn reads identity/fixedLevel/position/group, evaluates its curve and applies the natural Linh modifier once under [World](../01-design/world-and-content.md#linh-bien); Lv1–7 do not roll. Initial population uses the same path.
+
+Return/root wake/reconnect do not reroll an existing life. No waiting set, Q8 reservation/forced promotion or quest retry machinery. Death respawn deadline **25 s** is BASELINE/TUNABLE. Terminal-pending cannot release cap admission/respawn before finalize. Exact deathUtc/cap-release/due ordering requires [A15/TECH-01](../04-production/playtest-and-balance.md#pending-ordering-probes).
+
+Map Info living count decreases at Server terminal state, independently of cap timing; count0 cannot grant a new random Linh slot before finalize. Both views read the same lifecycle record.
 
 Boss stats/schedule/shapes belong to [World](../01-design/world-and-content.md#world-farm). One action at a time; three rock regions do not double-hit. Geometry/dodging/cadence need PlayMode. Q12 does not spawn Boss; death credit, loot and turn-in have separate receipts.
 
-**Combat execution:** [Combat](../01-design/combat-and-character.md#target-propagation) separates acquisition/propagation/presentation. Action primary identity is immutable. Player damage validates profile eligibility/range, not slash geometry. Sword proximity queries around primary at resolve; Spread start batches and Hàn valid-primary explosion are distinct policies. Mob melee/Boss geometry keeps its own positional-dodge contract.
+**Combat execution:** [Combat](../01-design/combat-and-character.md#target-propagation) separates acquisition/propagation/presentation. Action primary identity is immutable. Player damage validates profile eligibility/range, not slash geometry. Sword proximity queries around primary at resolve; Spread start batches and Hàn valid-primary explosion are distinct policies.
 
-ActionTimeline validates requested SkillId/class/learned/level/weapon/MP/per-skill CD/common lock/primary eligibility/range. Accepted start creates actionId/life/startClock and snapshots SkillId/profile/source stats/passive/origin/facing, committing MP/CD **once**. RunningAction never reads mutable selectedSlot. One timeline serves novice basic and PrimaryAction combat intents; class characters have no zero-MP Normal Attack or RepeatOnHold. Design owns TUNABLE S1/S2/S3 cadence/MP; S2 can be frequent farm use, so S1 is not hard-coded as default attack. [Pending/buffer](../01-design/combat-and-character.md#pending-cast) owns readiness semantics.
+Mob melee/Boss geometry keeps its own positional-dodge contract.
 
-Logical ranged resolution follows the clock, not gameplay projectiles. Spread ABC/ABA/AAA snapshots at start; three hits share the profile resolve moment with stable hitIndex. Invalid indices lose hits, never reacquire. Sword queries secondaries once at HitMoment using primary-first policy, then freezes set/indices before application. Hàn invalid primary produces no explosion; primary Evade still explodes, secondaries roll separately, no primary double-hit. Dedup `(actionId,hitIndex,targetId,generation)`; revalidate life/MapId/profile eligibility and DEF/EVA at resolve. Death/map/hard CC cancels unresolved action without refund; resolved results are immutable. Dropped frames/AnimationEvents/late packets cannot repeat damage.
+ActionTimeline validates requested SkillId/class/learned/level/weapon/MP/per-skill CD/common lock/primary eligibility/range. Accepted start creates actionId/life/startClock and snapshots SkillId/profile/source stats/passive/origin/facing, committing MP/CD **once**. RunningAction never reads mutable selectedSlot.
 
-**StatusController:** cache `(actionId,actualTargetId,effectId)` including failed rolls. A/A/A applies at most once per unique landed target/cast; miss/invalid never rolls. Select category before RNG: Normal/Linh Freeze; Boss/PvP Slow under design rules. Frozen/protected targets (`protectedUntil=thawAt+protectionDuration`) skip and cache, not deferred proc. Freeze cancels unresolved action; existing visuals cannot cause post-cancel gameplay.
+One timeline serves novice basic and PrimaryAction combat intents; class characters have no zero-MP Normal Attack or RepeatOnHold. Design owns TUNABLE S1/S2/S3 cadence/MP; S2 can be frequent farm use, so S1 is not hard-coded as default attack. [Pending/buffer](../01-design/combat-and-character.md#pending-cast) owns readiness semantics.
+
+Logical ranged resolution follows the clock, not gameplay projectiles. Spread ABC/ABA/AAA snapshots at start; three hits share the profile resolve moment with stable hitIndex. Invalid indices lose hits, never reacquire. Sword queries secondaries once at HitMoment using primary-first policy, then freezes set/indices before application.
+
+Hàn invalid primary produces no explosion; primary Evade still explodes, secondaries roll separately, no primary double-hit. Dedup `(actionId,hitIndex,targetId,generation)`; revalidate life/MapId/profile eligibility and DEF/EVA at resolve. Death/map/hard CC cancels unresolved action without refund; resolved results are immutable. Dropped frames/AnimationEvents/late packets cannot repeat damage.
+
+**StatusController:** cache `(actionId,actualTargetId,effectId)` including failed rolls. A/A/A applies at most once per unique landed target/cast; miss/invalid never rolls. Select category before RNG: Normal/Linh Freeze; Boss/PvP Slow under design rules. Frozen/protected targets (`protectedUntil=thawAt+protectionDuration`) skip and cache, not deferred proc.
+
+Freeze cancels unresolved action; existing visuals cannot cause post-cancel gameplay.
 
 Bỏng keeps sourceCharacterId/ATK snapshot/generation/expiry/nextTickAt. Owner controls chance/duration/tick. Reapply replaces source/snapshot/expiry=`now+burnDuration` but **retains nextTickAt**; a tick exactly at expiry runs before removal. One tick per target, not N×damage; source death does not remove Bỏng; PvP is immune. Evaluate target DEF per tick; no Crit/random/INT/mastery increase to ticks or chance.
 
-Freeze uses target-wide frozenUntil/protectedUntil without refresh. Slow uses one category slowUntil=`now+duration`, without magnitude stacking. PvP Slow affects only MoveSpeed, not interval/CD/animation/current casts. Boss Slow scales reposition speed; next-action clock retains `remainingActionWait`, decreasing by `deltaTime×currentClockRate` then returning to rate1 after expiry. Do not reset full CD or reschedule started telegraph/hit/projectile. Cuồng Mạch selects future base cadence first; Slow affects waiting only. N Bow players share one debuff; generation rejects stale extension callbacks. Death/Return/Boss reset clears status. Client only presents resolved status.
+Freeze uses target-wide frozenUntil/protectedUntil without refresh. Slow uses one category slowUntil=`now+duration`, without magnitude stacking. PvP Slow affects only MoveSpeed, not interval/CD/animation/current casts. Boss Slow scales reposition speed; next-action clock retains `remainingActionWait`, decreasing by `deltaTime×currentClockRate` then returning to rate1 after expiry.
 
-**Passive hits:** Kiếm Thế/Xạ Tâm measure immutable actionOrigin → actual target hurtbox center at resolve, separately for secondaries. Apply direct-skill bonus once before DEF, never to novice basic/Bỏng/chance/range. Snapshot source capability at cast; targets do not collision-swap/reacquire. Kiếm Tâm/Ưng Nhãn belong to the final stat evaluator, not per-hit proc caches.
+Do not reset full CD or reschedule started telegraph/hit/projectile. Cuồng Mạch selects future base cadence first; Slow affects waiting only. N Bow players share one debuff; generation rejects stale extension callbacks. Death/Return/Boss reset clears status. Client only presents resolved status.
+
+**Passive hits:** Kiếm Ý/Xuyên Dương measure immutable actionOrigin → actual target hurtbox center at resolve, separately for secondaries. Apply direct-skill bonus once before DEF, never to novice basic/Bỏng/chance/range. Snapshot source capability at cast; targets do not collision-swap/reacquire. Kiếm Cốt/Linh Mục belong to the final stat evaluator, not per-hit proc caches.
 
 ## Mob capabilities, regions and crowd
 
-MobDefinition configures reusable GroundMelee, GroundRanged/Hybrid, FlyingRanged and Boss capabilities. Movement/range/timeline/hit shape/projectile/loot/rig/palette/Linh eligibility are data. Add code for genuinely new reusable capability, not one AI class per species. All seven combat normal identities have ranged capability: six ground Hybrid and one FlyingRanged, per World. Dummy never attacks. Choose melee when its range/vertical predicate passes, otherwise ranged when its range/vertical/selected LoS predicate passes; one shared action interval prevents double attacks. Identity levels/stats remain; new ranges and exact phase/vertical parameters are tunable.
+MobDefinition configures reusable GroundMelee, GroundRanged/Hybrid, FlyingRanged and Boss capabilities. Movement/range/timeline/hit shape/projectile/loot/rig/palette/Linh eligibility are data. Add code for genuinely new reusable capability, not one AI class per species. All seven combat normal identities have ranged capability: six ground Hybrid and one FlyingRanged, per World. Dummy never attacks.
+
+Choose melee when its range/vertical predicate passes, otherwise ranged when its range/vertical/selected LoS predicate passes; one shared action interval prevents double attacks. Identity levels/stats remain; new ranges and exact phase/vertical parameters are tunable.
 
 Ground logical positions stay on authored WalkRegion/SurfaceId and home bounds/HomeSpan. At unsupported edges, turn rather than fall/Jump/DropThrough/pathfind across levels. Ground routes connect terraces only through continuous orthogonal paths, not player jump/drop routes. Flying mobs use bounded2D engage bands; Ong remains Sword-melee-accessible. Client interpolates; no full dynamic Rigidbody/nav graph/DropLink.
 
-Passive aggro prefers local context with a valid approach or ranged attack; a hostile hit outside AggroRange still wakes/adds threat. Group alert stays inside SpawnGroup, neither copying threat nor recursively waking adjacent groups. Design owns threat/contribution/stickiness. Melee snapshots origin/facing at windup and revalidates front/vertical/MapId/alive at HitMoment; dodging can miss. Ranged release resolves target logic; presentation uses the bound attack motion/target impact and an optional cosmetic projectile. Return/death/Freeze/map reset cancels unresolved action by action/life identity. Mobs do not Crit in P0.
+Passive aggro prefers local context with a valid approach or ranged attack; a hostile hit outside AggroRange still wakes/adds threat. Group alert stays inside SpawnGroup, neither copying threat nor recursively waking adjacent groups. Design owns threat/contribution/stickiness. Melee snapshots origin/facing at windup and revalidates front/vertical/MapId/alive at HitMoment; dodging can miss.
 
-HomeRegion is the home activity area; WalkRegion is traversable geometry; AggroRange controls passive acquisition; LeashRegion/bounds remain home-anchored, not target-following. A missing walk path alone does not require Return while ranged eligibility remains valid, including targets on another surface. Before Return after neither valid approach nor attack/outside-leash grace, consider other eligible threat. Return ends the encounter, clearing threat/contribution/status/action; reset destination is full HP at home without the previous pull's ledger. Grace/speed/regen/invulnerability/targetability remain OPEN/TUNABLE: no instant heal/immunity at Return entry or for one jump. Return creates no loot/reroll/new life. CombatFocus may retain Returning targets; execution follows the eventual targetability policy, not unconditional immunity/TargetReturning.
+Ranged release resolves target logic; presentation uses the bound attack motion/target impact and an optional cosmetic projectile. Return/death/Freeze/map reset cancels unresolved action by action/life identity. Mobs do not Crit in P0.
+
+HomeRegion is the home activity area; WalkRegion is traversable geometry; AggroRange controls passive acquisition; LeashRegion/bounds remain home-anchored, not target-following. A missing walk path alone does not require Return while ranged eligibility remains valid, including targets on another surface. Before Return after neither valid approach nor attack/outside-leash grace, consider other eligible threat.
+
+Return ends the encounter, clearing threat/contribution/status/action; reset destination is full HP at home without the previous pull's ledger. Grace/speed/regen/invulnerability/targetability remain OPEN/TUNABLE: no instant heal/immunity at Return entry or for one jump. Return creates no loot/reroll/new life.
+
+CombatFocus may retain Returning targets; execution follows the eventual targetability policy, not unconditional immunity/TargetReturning.
 
 Bow kiting uses range/cadence/mobility against the approved ranged roster; melee range alone no longer implies safety. Keep walk bounds and validate ranged/vertical/LoS independently of path reachability. Authoring/Return handles positions with neither a valid approach nor attack; no teleport/jump or class-specific fallback.
 
-**Melee crowd:** `Approach → Contact or Staging → Attack → Recovery/Reposition`. Staging waits near attack range. **Occupied != blocked:** actors are not terrain walls. Disable Player–Mob/Mob–Mob body collision while retaining hurtbox queries. Front mobs may yield contact during recovery; rear mobs advance/reposition legally. Rear actors may use their existing ranged capability without contact or a group token when eligible. No hard formation/four-slot/token/teleport; crowd never grants range or a second cadence. Occupied visual space does not change threat targets; evaluate each mob/target and support N players.
+**Melee crowd:** `Approach → Contact or Staging → Attack → Recovery/Reposition`. Staging waits near attack range. **Occupied != blocked:** actors are not terrain walls. Disable Player–Mob/Mob–Mob body collision while retaining hurtbox queries. Front mobs may yield contact during recovery; rear mobs advance/reposition legally.
 
-Soft separation is PROBE/TUNABLE: same-WalkRegion desired X, small clamped/damped/deadband repulsion and stable IDs against jitter/flipping. Project into home/walk bounds; never repel through walls/levels or use Rigidbody.AddForce. Windup/hit preserves origin/facing; steer only in approach/staging/recovery. Reposition during existing recovery/interval without silently increasing wait or changing DPS; blocked terrain abandons the adjustment rather than retrying forever. Stable per-life phase offsets cannot shorten definition intervals. PHY-01 covers **1/2/4 melee**, walls/edges, stationary/moving/jumping players, **2–4-target AoE** and N players; ground offsets do not apply to flying Ong.
+Rear actors may use their existing ranged capability without contact or a group token when eligible. No hard formation/four-slot/token/teleport; crowd never grants range or a second cadence. Occupied visual space does not change threat targets; evaluate each mob/target and support N players.
+
+Soft separation is PROBE/TUNABLE: same-WalkRegion desired X, small clamped/damped/deadband repulsion and stable IDs against jitter/flipping. Project into home/walk bounds; never repel through walls/levels or use Rigidbody.AddForce. Windup/hit preserves origin/facing; steer only in approach/staging/recovery.
+
+Reposition during existing recovery/interval without silently increasing wait or changing DPS; blocked terrain abandons the adjustment rather than retrying forever. Stable per-life phase offsets cannot shorten definition intervals. PHY-01 covers **1/2/4 melee**, walls/edges, stationary/moving/jumping players, **2–4-target AoE** and N players; ground offsets do not apply to flying Ong.
 
 Separate body/hurtbox/solid/one-way masks. Player eligibility/propagation and mob/Boss geometry are independent of sprite/VFX colliders. LoS A/B and S2/S3 airborne permissions remain PHY-01/ART-01 gates.
 
@@ -288,9 +384,21 @@ Separate body/hurtbox/solid/one-way masks. Player eligibility/propagation and mo
 
 ### Mob visual integration
 
-MobDefinition retains identity/fixedLevel/HP/ATK, movement/AI/capability/range/timeline/rewards. Mob Visual Definition binds identity to VisualId, facing/mirror, Idle/Move/Attack/Death and optional Hit pose, Ground/Center/Head/world-UI anchors, projectile source/target-impact bindings and Linh presentation. Shared ranged body poses may reuse Attack with readable anticipation/release/recovery. Original normal-mob visuals bind a source anchor, shared projectile/trail and target impact; former NSO Boss visuals may retain their attack motion with target impact and no flying projectile. Both present the same authority result, not separate combat logic. The approved reference direction has expanded from53/203 to the selected roster: a yellow head with afterimages at previous world positions, or verified separate attack FX at the target. Keep caster body/weapon/aura and a valid held body for FX-only source poses; clear projectile/trail/target FX on cancellation or life changes. The reference GIFs do not pass Unity/runtime validation. Presentation never chooses the target or causes damage. Reuse existing rig/palette/presentation refs, not an independent duplicate visual config. Shared bodies/palettes/names do not replace MobIdentity or quest credit.
+MobDefinition retains identity/fixedLevel/HP/ATK, movement/AI/capability/range/timeline/rewards. Mob Visual Definition binds identity to VisualId, facing/mirror, Idle/Move/Attack/Death and optional Hit pose, Ground/Center/Head/world-UI anchors, projectile source/target-impact bindings and Linh presentation. Shared ranged body poses may reuse Attack with readable anticipation/release/recovery.
 
-Presenter reads authority state/action phase/life/MapId and resets on cancel/death/map/pool reuse. Brief Hit poses can replace Idle/Move while their underlying phase continues; active windup/release/recovery keeps its pose and clock with impact/flash only. Normal death uses visual pop/bounce/fling/fall-out per [Art](../03-art/art-and-visual-production.md#mob-visual); Dummy Break, bespoke Boss Death and player shadow are separate bindings. Death offsets never move the authority root, camera anchor, hurtbox or loot; late viewers sample the current terminal phase, not replay the full motion. Visual anchors/scale cannot mutate hurtbox/origin/range/AI. Missing art yields a checked fallback/dev diagnostic; gameplay never waits for clips/loads. [Linh](../03-art/art-and-visual-production.md#mob-visual) reuses normal visuals plus overlays; Boss has separate budget/probes. AnimationClip/Animator, a small SpriteSequence or simple data-driven player are OPEN candidates by complexity; no universal atlas/frame engine or forced controller for every rig. [P05/P06](../04-production/playtest-and-balance.md#map-mob-vfx-validation) verifies quality/clock independence before roster expansion.
+Original normal-mob visuals bind a source anchor, shared projectile/trail and target impact; former NSO Boss visuals may retain their attack motion with target impact and no flying projectile. Both present the same authority result, not separate combat logic.
+
+The approved reference direction has expanded from53/203 to the selected roster: a yellow head with afterimages at previous world positions, or verified separate attack FX at the target. Keep caster body/weapon/aura and a valid held body for FX-only source poses; clear projectile/trail/target FX on cancellation or life changes. The reference GIFs do not pass Unity/runtime validation.
+
+Presentation never chooses the target or causes damage. Reuse existing rig/palette/presentation refs, not an independent duplicate visual config. Shared bodies/palettes/names do not replace MobIdentity or quest credit.
+
+Presenter reads authority state/action phase/life/MapId and resets on cancel/death/map/pool reuse. Brief Hit poses can replace Idle/Move while their underlying phase continues; active windup/release/recovery keeps its pose and clock with impact/flash only.
+
+Normal death uses visual pop/bounce/fling/fall-out per [Art](../03-art/art-and-visual-production.md#mob-visual); Dummy Break, bespoke Boss Death and player shadow are separate bindings. Death offsets never move the authority root, camera anchor, hurtbox or loot; late viewers sample the current terminal phase, not replay the full motion. Visual anchors/scale cannot mutate hurtbox/origin/range/AI.
+
+Missing art yields a checked fallback/dev diagnostic; gameplay never waits for clips/loads. [Linh](../03-art/art-and-visual-production.md#mob-visual) reuses normal visuals plus overlays; Boss has separate budget/probes.
+
+AnimationClip/Animator, a small SpriteSequence or simple data-driven player are OPEN candidates by complexity; no universal atlas/frame engine or forced controller for every rig. [P05/P06](../04-production/playtest-and-balance.md#map-mob-vfx-validation) verifies quality/clock independence before roster expansion.
 
 <a id="shared-combat-input"></a>
 <a id="input-contract"></a>
@@ -316,13 +424,19 @@ Presenter reads authority state/action phase/life/MapId and resets on cancel/dea
 
 Client resolves concrete `ExecuteSkill(SkillId,target life)`, `PickupItem(itemId,generation)`, `OpenNpcContext(npcId)`, `NpcAction(actionId,npcId,...)`, `LandmarkInteract(targetId,...)`. Server validates each domain command; no opaque network `PrimaryAction()`. 1/2/3 selects only, with no cost/CD/approach. PrimaryAction physical binding remains OPEN; E is a TUNABLE test default, not a permanent F Interact requirement.
 
-Modal/chat consumes its opening press without same-frame Confirm or leaked cast. Talk is an explicit option; only successful Talk emits NpcTalked. UI open/close/map/reset clears pending/capture; held keys do not create new presses. NPC action commit revalidates NPC/range/state, and current result provides disabled/capacity reasons. Valid explicit item focus resists auto enemy stealing; valid combat resists loot stealing. Auto noncombat stickiness/priority when a new enemy arrives is OPEN; re-resolve only on invalidation/explicit input is a recommendation to reduce flicker, with extra Tab/click as the tradeoff.
+Modal/chat consumes its opening press without same-frame Confirm or leaked cast. Talk is an explicit option; only successful Talk emits NpcTalked. UI open/close/map/reset clears pending/capture; held keys do not create new presses. NPC action commit revalidates NPC/range/state, and current result provides disabled/capacity reasons.
 
-Semantic actions: `Move`, `Jump`, `DropThrough`, `SelectSkillSlot1`, `SelectSkillSlot2`, `SelectSkillSlot3`, `PrimaryAction`, `CycleTarget(direction)`, `QuickHP`, `QuickMP`, `Food`, `Navigate`, `Confirm`, `Back`. [Combat](../01-design/combat-and-character.md#ux-art) locks Move ←/→, Jump ↑, DropThrough ↓, select1/2/3. PrimaryAction/Potion/Food/menu physical keys remain OPEN; E/4–5/R/I are PROPOSAL/TUNABLE defaults. Do not introduce A/D/Space/S aliases or C/Q mechanics.
+Valid explicit item focus resists auto enemy stealing; valid combat resists loot stealing. Auto noncombat stickiness/priority when a new enemy arrives is OPEN; re-resolve only on invalidation/explicit input is a recommendation to reduce flicker, with extra Tab/click as the tradeoff.
+
+Semantic actions: `Move`, `Jump`, `DropThrough`, `SelectSkillSlot1`, `SelectSkillSlot2`, `SelectSkillSlot3`, `PrimaryAction`, `CycleTarget(direction)`, `QuickHP`, `QuickMP`, `Food`, `Navigate`, `Confirm`, `Back`. [Combat](../01-design/combat-and-character.md#ux-art) locks Move ←/→, Jump ↑, DropThrough ↓, select1/2/3. PrimaryAction/Potion/Food/menu physical keys remain OPEN; E/4–5/R/I are PROPOSAL/TUNABLE defaults.
+
+Do not introduce A/D/Space/S aliases or C/Q mechanics.
 
 [Combat](../01-design/combat-and-character.md#focus-input) owns acquisition/Tab/death observer/pending gameplay. Runtime uses `CombatFocus(mode,targetId,life,generation,MapId)`, separating search, retention and execution. Universal noncombat resolution is defined above.
 
-PendingCast stores requested SkillId/target identity/life/generation/MapId/intentId/expiry/start/progress position/heldMovementMaskAtPress, without source stats/action snapshot or cost commit. BufferedIntent holds only the latest execution intent with authority-clock readiness/expiry. Accepted RunningAction has its own snapshot. Select only changes UX; it does not mutate/cancel these states. New Execute may replace pending/buffer, never a running action.
+PendingCast stores requested SkillId/target identity/life/generation/MapId/intentId/expiry/start/progress position/heldMovementMaskAtPress, without source stats/action snapshot or cost commit. BufferedIntent holds only the latest execution intent with authority-clock readiness/expiry. Accepted RunningAction has its own snapshot. Select only changes UX; it does not mutate/cancel these states.
+
+New Execute may replace pending/buffer, never a running action.
 
 | Step | Integration contract |
 | --- | --- |
@@ -336,35 +450,59 @@ PendingCast stores requested SkillId/target identity/life/generation/MapId/inten
 
 Reject enums: PlayerDead/HardCc/NotLearned/WeaponRequired/InsufficientMp/Cooldown/ActionLocked/NoTarget/TargetMissing/TargetDead/TargetGeneration/TargetReturning/WrongMap/OutOfRange/Blocked/BufferExpired/UserCancelled. Localize reasons for display, never text-driven control flow.
 
-Approach budget covers the distance still outside that profile's execution range, not one Sword/Bow distance. Horizontal normal-speed movement on a valid lane only; exact progress/timeout/budget TUNABLE. No auto jump/drop/dash/multilevel path/far-pocket chaining/target changes. Validate primary eligibility at a reachable expected origin before assist, and actual origin before commit; never approach a secondary to rescue a cast. RunningAction keeps its immutable primary/batch even if focus changes; focus changes cancel pending. Invalid/range-rejected resolve does not retarget/refund. Gravity/momentum continues; novice/S1 air casts need probing and S2/S3 air permissions are OPEN.
+Approach budget covers the distance still outside that profile's execution range, not one Sword/Bow distance. Horizontal normal-speed movement on a valid lane only; exact progress/timeout/budget TUNABLE. No auto jump/drop/dash/multilevel path/far-pocket chaining/target changes.
 
-**UI input boundary:** keyboard/mouse share action list/validator/commands. Modals retain selected action IDs; renderer displays focus/disabled reason and dispatches, never mutating progression. New NPC context prioritizes quest actions and consumes the opening press. On list updates retain selected ID; merged stacks map to survivor ID. Removed entries clear/reselect with a cue, never clamp index onto another item or call stale item/session callbacks. Open/close/transition/reset clears pending/capture, without held-key Execute. Enter confirms in a modal, chats in world. Tab/Shift+Tab navigates UI or cycles world combat, never both. Bag filters use GearSlot; Equipment/Attributes/Derived Stats remain distinct views sharing the evaluator. Preview/world share Art pose/socket mapping. NPC text reflects committed results.
+Validate primary eligibility at a reachable expected origin before assist, and actual origin before commit; never approach a secondary to rescue a cast. RunningAction keeps its immutable primary/batch even if focus changes; focus changes cancel pending. Invalid/range-rejected resolve does not retarget/refund. Gravity/momentum continues; novice/S1 air casts need probing and S2/S3 air permissions are OPEN.
+
+**UI input boundary:** keyboard/mouse share action list/validator/commands. Modals retain selected action IDs; renderer displays focus/disabled reason and dispatches, never mutating progression. New NPC context prioritizes quest actions and consumes the opening press. On list updates retain selected ID; merged stacks map to survivor ID.
+
+Removed entries clear/reselect with a cue, never clamp index onto another item or call stale item/session callbacks. Open/close/transition/reset clears pending/capture, without held-key Execute. Enter confirms in a modal, chats in world. Tab/Shift+Tab navigates UI or cycles world combat, never both. Bag filters use GearSlot; Equipment/Attributes/Derived Stats remain distinct views sharing the evaluator.
+
+Preview/world share Art pose/socket mapping. NPC text reflects committed results.
 
 <a id="map-info-runtime"></a>
 
 ### Map Info replication — ENGINEERING RECOMMENDATION
 
-[World](../01-design/world-and-content.md#map-population-info) owns counts. Server emits current MapId + map/session generation + population revision + ordinary/Linh/NPC/Boss counts/alive state. Admission/reconnect sends a snapshot; spawn/new life/terminal death/despawn/NPC presence updates revision/delta. Ignore stale/duplicate revisions; request snapshot after gaps/out-of-order, with no double decrement/underflow. Clear old-map panel on transition; late packets cannot overwrite it. Loading/disconnect shows pending/unknown rather than stale truth.
+[World](../01-design/world-and-content.md#map-population-info) owns counts. Server emits current MapId + map/session generation + population revision + ordinary/Linh/NPC/Boss counts/alive state. Admission/reconnect sends a snapshot; spawn/new life/terminal death/despawn/NPC presence updates revision/delta. Ignore stale/duplicate revisions; request snapshot after gaps/out-of-order, with no double decrement/underflow.
 
-Client never counts renderers/interest sets. Dormant mobs remain in authoritative living totals; unspawned due slots do not count. Cap admission and living counts differ per spawn contract. Exact schema/transport remains G-D work. No entity IDs/positions/pockets for Linh-ping UI; combat snapshot/visibility contracts remain. This requires SpawnManager/population observation and session/map replication, not just an Art widget.
+Clear old-map panel on transition; late packets cannot overwrite it. Loading/disconnect shows pending/unknown rather than stale truth.
+
+Client never counts renderers/interest sets. Dormant mobs remain in authoritative living totals; unspawned due slots do not count. Cap admission and living counts differ per spawn contract. Exact schema/transport remains G-D work. No entity IDs/positions/pockets for Linh-ping UI; combat snapshot/visibility contracts remain.
+
+This requires SpawnManager/population observation and session/map replication, not just an Art widget.
 
 <a id="movement-feel"></a>
 
 ## Two-stage Jump integration
 
-[Movement design](../01-design/combat-and-character.md#movement-direction) owns semantics. Preserve press edges, held continuity and release so the resolver distinguishes base start from extension requests. Authority uses fixed ticks, not render FPS; exact input/message representation remains PROBE. Grounded derives from feet/support/movement direction, not sprite bounds. AGI/Boots/Slow/water MoveSpeed does not determine jump height.
+[Movement design](../01-design/combat-and-character.md#movement-direction) owns semantics. Preserve press edges, held continuity and release so the resolver distinguishes base start from extension requests. Authority uses fixed ticks, not render FPS; exact input/message representation remains PROBE. Grounded derives from feet/support/movement direction, not sprite bounds.
 
-Each accepted Stage-1 start creates a jump instance/start clock/extension-consumed flag, scoped to actor/life/generation/MapId/jump instance. Coyote time starts at last support and only permits Stage 1. Bounded buffer consumes once to queue Stage 1 before landing, never Stage 2 after its window/falling. Hold threshold starts at accepted Stage 1 and requires continuous holding, preventing buffered/held input from extending immediately. Second press has **no short double-tap timeout**: authority checks upward velocity/ascent margin; the window closes permanently near apex and cannot reopen on a bounce. Landing resets extension. Death/map/session/UI/Freeze clears state without stale held/pressed air resets. Exact coyote/buffer durations remain OPEN.
+AGI/Boots/Slow/water MoveSpeed does not determine jump height.
 
-Extension may add a modest velocity contribution, never reset Y to full launch. Falling/ceiling collision is independent of input route; presentation cannot set gravity/restart physics when reusing Jump poses. Client sends needed intent/edge/held state; Dedicated validates phase/window/one-shot on authority clock/identity and rejects stale/replayed boost/apex claims. G-N must validate schema/latency; local physics does not prove cross-machine lockstep. Production movement/coyote/buffer/DropThrough are not implemented yet.
+Each accepted Stage-1 start creates a jump instance/start clock/extension-consumed flag, scoped to actor/life/generation/MapId/jump instance. Coyote time starts at last support and only permits Stage 1. Bounded buffer consumes once to queue Stage 1 before landing, never Stage 2 after its window/falling.
 
-Fall-speed tuning cannot alter pose clock. Durations/forces are not locked; Stage 2 may reuse Jump presentation without another state/logical sample. DropThrough on solid does nothing and cannot block Jump. On one-way, simultaneous Jump+Drop prioritizes Drop and consumes pending jump/coyote against bounce-back. Ignore only the current actor–support pair, then restore; held Drop cannot cross the next platform without a new press. Probe tap/hold, early/late edge input, walls/ceilings/landing, multiple platforms, air casts, AGI/Slow and render **30/60/120 FPS**. Human normal-speed review establishes feel; automation checks invariants. Physics2D owns collision/grounded/triggers/drop pairs, separately from combat geometry. No slopes/climbing or movement locks to hide art problems.
+Hold threshold starts at accepted Stage 1 and requires continuous holding, preventing buffered/held input from extending immediately. Second press has **no short double-tap timeout**: authority checks upward velocity/ascent margin; the window closes permanently near apex and cannot reopen on a bounce. Landing resets extension. Death/map/session/UI/Freeze clears state without stale held/pressed air resets.
+
+Exact coyote/buffer durations remain OPEN.
+
+Extension may add a modest velocity contribution, never reset Y to full launch. Falling/ceiling collision is independent of input route; presentation cannot set gravity/restart physics when reusing Jump poses. Client sends needed intent/edge/held state; Dedicated validates phase/window/one-shot on authority clock/identity and rejects stale/replayed boost/apex claims.
+
+G-N must validate schema/latency; local physics does not prove cross-machine lockstep. Production movement/coyote/buffer/DropThrough are not implemented yet.
+
+Fall-speed tuning cannot alter pose clock. Durations/forces are not locked; Stage 2 may reuse Jump presentation without another state/logical sample. DropThrough on solid does nothing and cannot block Jump. On one-way, simultaneous Jump+Drop prioritizes Drop and consumes pending jump/coyote against bounce-back.
+
+Ignore only the current actor–support pair, then restore; held Drop cannot cross the next platform without a new press. Probe tap/hold, early/late edge input, walls/ceilings/landing, multiple platforms, air casts, AGI/Slow and render **30/60/120 FPS**. Human normal-speed review establishes feel; automation checks invariants. Physics2D owns collision/grounded/triggers/drop pairs, separately from combat geometry.
+
+No slopes/climbing or movement locks to hide art problems.
 
 <a id="camera-vertical-probe"></a>
 
 ### Vertical camera — OPEN / CAMERA PROBE
 
-Follow [camera acceptance](../01-design/combat-and-character.md#movement-camera) using the local authority root/current player Y/vertical velocity, not visual jump/death offsets. Upper/lower soft zones and modest look-ahead update target Y while airborne; landing settles. Preserve Client Cinemachine ownership, map confiners/transitions and death anchors. Exact smoothing/zones/look-ahead/technique need evidence. Test Pixel Perfect smoothing/interpolation at representative resolution and the [Art PPU](../03-art/art-and-visual-production.md#art-integration). Optional final-camera world-pixel quantization is only an A/B remedy for shimmer/jitter, never physics/Server snapping. [JUMP/CAM](../04-production/playtest-and-balance.md#movement-camera-acceptance) separates numerical invariants from manual feel/pixel acceptance.
+Follow [camera acceptance](../01-design/combat-and-character.md#movement-camera) using the local authority root/current player Y/vertical velocity, not visual jump/death offsets. Upper/lower soft zones and modest look-ahead update target Y while airborne; landing settles. Preserve Client Cinemachine ownership, map confiners/transitions and death anchors. Exact smoothing/zones/look-ahead/technique need evidence.
+
+Test Pixel Perfect smoothing/interpolation at representative resolution and the [Art PPU](../03-art/art-and-visual-production.md#art-integration). Optional final-camera world-pixel quantization is only an A/B remedy for shimmer/jitter, never physics/Server snapping. [JUMP/CAM](../04-production/playtest-and-balance.md#movement-camera-acceptance) separates numerical invariants from manual feel/pixel acceptance.
 
 <a id="presentation-data"></a>
 
@@ -372,9 +510,13 @@ Follow [camera acceptance](../01-design/combat-and-character.md#movement-camera)
 
 These are state/message needs, **not locked schema/transport**. [A11/A15](../03-art/art-and-visual-production.md#art-open-decisions) track validation. Local and Dedicated publish equivalent result/state semantics; Client has no result authority.
 
-Candidate fields: actionId/request correlation, actor/life generation, MapId/profileId/startClock/timeline revision; cast-time visualId/equipment revision; visual index/origin/aim/travel duration; logical hitIndex/resolveClock; actualTarget/life/evade/crit/damage/remainingHP; status kind/source/expiry; terminal/cancel/lifecycle phase. Target HUD needs identity/generation/currentHP/maxHP even when its owner is dead. Client echoes are untrusted; exact timestamps/generations for late packets/pooling need a spike.
+Candidate fields: actionId/request correlation, actor/life generation, MapId/profileId/startClock/timeline revision; cast-time visualId/equipment revision; visual index/origin/aim/travel duration; logical hitIndex/resolveClock; actualTarget/life/evade/crit/damage/remainingHP; status kind/source/expiry; terminal/cancel/lifecycle phase. Target HUD needs identity/generation/currentHP/maxHP even when its owner is dead.
 
-Network **20 Hz ≈50 ms/snapshot**, physics **50 Hz =20 ms/tick**, render **60 FPS ≈16.7 ms/frame** are baselines. Do not stream sprite frames; choose poses from shared clock/phase/profile with action/state/result corrections. Tick differences do not turn one batch into A→B→C propagation. Remote interpolation/local cosmetic anticipation retain gameplay meaning; measure latency. Late packets catch up to the active phase without replaying damage.
+Client echoes are untrusted; exact timestamps/generations for late packets/pooling need a spike.
+
+Network **20 Hz ≈50 ms/snapshot**, physics **50 Hz =20 ms/tick**, render **60 FPS ≈16.7 ms/frame** are baselines. Do not stream sprite frames; choose poses from shared clock/phase/profile with action/state/result corrections. Tick differences do not turn one batch into A→B→C propagation. Remote interpolation/local cosmetic anticipation retain gameplay meaning; measure latency.
+
+Late packets catch up to the active phase without replaying damage.
 
 <a id="projectile-visual"></a>
 
@@ -382,39 +524,67 @@ Network **20 Hz ≈50 ms/snapshot**, physics **50 Hz =20 ms/tick**, render **60 
 
 Presentation may bind Grip/Muzzle/Nock socket, facing, sprite sequence/prefab, travel phase, target display point, impact and lifetime. Authority action/results retain targeting, range/eligibility, hit/damage/status and cancellation. Arrival/collision/AnimationEvent cannot apply gameplay. Socket is not attack origin; the display point is not acquisition/homing authority.
 
-Use action/life/MapId/start/resolve clocks to join the remaining travel phase. Resolved results never wait for arrival. After expiry do not replay old trails/impacts. Cancel/stale callbacks validate generation; pooling resets bindings/timers/scale/tint/parent. Exact wire/late-impact display policy remains A11/A15 PROBE. No network projectile entity is required. Disabling/replacing VFX retains the same outcome under [presentation-independence acceptance](../04-production/playtest-and-balance.md#map-mob-vfx-validation).
+Use action/life/MapId/start/resolve clocks to join the remaining travel phase. Resolved results never wait for arrival. After expiry do not replay old trails/impacts. Cancel/stale callbacks validate generation; pooling resets bindings/timers/scale/tint/parent. Exact wire/late-impact display policy remains A11/A15 PROBE. No network projectile entity is required.
+
+Disabling/replacing VFX retains the same outcome under [presentation-independence acceptance](../04-production/playtest-and-balance.md#map-mob-vfx-validation).
 
 <a id="art-contract"></a>
 
 ## Art and animation integration
 
-[Art](../03-art/art-and-visual-production.md#art-integration) owns import/pose/socket, [facing/carry](../03-art/art-and-visual-production.md#player-facing), [shadow death](../03-art/art-and-visual-production.md#player-shadow-death) and [terminology](../03-art/art-and-visual-production.md#character-art-terminology). Runtime has no second sample/PoseKey/fragment/sorting catalog. Adapt the [Master Pose Schema](../03-art/art-and-visual-production.md#master-pose), timeline/profile mapping and selected Visual Sets from the manifest. Pose Template Sheet is an artist reference, not a runtime sprite. The [approved direction](../03-art/art-and-visual-production.md#approved-art-direction) uses authored raster fragments and per-pose offsets/weapon shapes, adapted to Unity rather than porting the NSO renderer or server skill tables. Source-density conversion occurs once; sprite import cannot change world positions, ranges or colliders.
+[Art](../03-art/art-and-visual-production.md#art-integration) owns import/pose/socket, [facing/carry](../03-art/art-and-visual-production.md#player-facing), [shadow death](../03-art/art-and-visual-production.md#player-shadow-death) and [terminology](../03-art/art-and-visual-production.md#character-art-terminology). Runtime has no second sample/PoseKey/fragment/sorting catalog.
 
-One state/phase controller per actor drives every modular part. Physics root/hurtbox is separate from VisualRoot; swap/flip/scale/carry cannot alter colliders. Collider baseline **0.60–0.65 u ×1.45 u** is TUNABLE, not the full canvas. Authority data defines attack origin, not sockets/bounds. Atomic weapon representation/order switching prevents double rendering; cosmetic carry timers cannot delay Execute/MP/CD. Accepted facing snapshots persist through release.
+Adapt the [Master Pose Schema](../03-art/art-and-visual-production.md#master-pose), timeline/profile mapping and selected Visual Sets from the manifest. Pose Template Sheet is an artist reference, not a runtime sprite.
 
-**Composition:** gameplay state/shared phase/profile → Logical Timeline Sample → PoseKeys → selected Visual Set lookup → Pose Fragments → render. Head/Upper/Lower/Weapon are Visual Channels, not Equipment Slots. Channel PoseKeys may differ but share one resolved composition/schema revision; apply raster refs/offsets/anchors/facing/corrections/carry/occlusion consistently. Authoring pose data owns offsets; Transform/socket previews derive from it rather than maintaining a second editable truth. Use the Art head-above-upper order and atomic Back/Hand visibility. No independent channel clip clocks or runtime body renderer. Items owns gameplay slots; Art owns sample/pose/raster authoring.
+The [approved direction](../03-art/art-and-visual-production.md#approved-art-direction) uses authored raster fragments and per-pose offsets/weapon shapes, adapted to Unity rather than porting the NSO renderer or server skill tables. Source-density conversion occurs once; sprite import cannot change world positions, ranges or colliders.
 
-**ENGINEERING RECOMMENDATION, implementation OPEN:** cached sprite/pose refs and child SpriteRenderers under one visual root are a small Unity 2D direction; ScriptableObjects or equivalent assets can hold visual definitions. Use SortingGroup where appropriate; transient VFX/projectile pools remain separate; atlas only after profiling. Class/hierarchy/renderer-count/schema/order/atlas/draw-call/zero-GC guarantees are not locked.
+One state/phase controller per actor drives every modular part. Physics root/hurtbox is separate from VisualRoot; swap/flip/scale/carry cannot alter colliders. Collider baseline **0.60–0.65 u ×1.45 u** is TUNABLE, not the full canvas. Authority data defines attack origin, not sockets/bounds. Atomic weapon representation/order switching prevents double rendering; cosmetic carry timers cannot delay Execute/MP/CD.
 
-**Equipment revision/swap:** only confirmed equipment changes world presentation. Armor changes Upper Visual Set; Pants changes Lower; unequip resolves the matching Default Upper/Lower. Preserve current timeline sample/PoseKeys/shared clock/action; changing Upper cannot restart Idle/Attack or reset Head/Lower/Weapon, and likewise for Lower. Resolve current composition refs/transforms/order before atomic apply. Accepted action retains its weapon/profile visual snapshot, not the latest item. Mid-action Upper/Lower apply timing, preload/fallback and swap boundaries remain PROBE; do not prohibit equip during casts or delay gameplay ACK by default. Missing/mismatched bundles yield diagnostics and checked compatible fallback, never inventory/stat/receipt writes. Late async loads validate actor/life/MapId/requested visual revision; old loads cannot overwrite newer equip/unequip.
+Accepted facing snapshots persist through release.
+
+**Composition:** gameplay state/shared phase/profile → Logical Timeline Sample → PoseKeys → selected Visual Set lookup → Pose Fragments → render. Head/Upper/Lower/Weapon are Visual Channels, not Equipment Slots. Channel PoseKeys may differ but share one resolved composition/schema revision; apply raster refs/offsets/anchors/facing/corrections/carry/occlusion consistently.
+
+Authoring pose data owns offsets; Transform/socket previews derive from it rather than maintaining a second editable truth. Use the Art head-above-upper order and atomic Back/Hand visibility. No independent channel clip clocks or runtime body renderer. Items owns gameplay slots; Art owns sample/pose/raster authoring.
+
+**ENGINEERING RECOMMENDATION, implementation OPEN:** cached sprite/pose refs and child SpriteRenderers under one visual root are a small Unity 2D direction; ScriptableObjects or equivalent assets can hold visual definitions. Use SortingGroup where appropriate; transient VFX/projectile pools remain separate; atlas only after profiling.
+
+Class/hierarchy/renderer-count/schema/order/atlas/draw-call/zero-GC guarantees are not locked.
+
+**Equipment revision/swap:** only confirmed equipment changes world presentation. Armor changes Upper Visual Set; Pants changes Lower; unequip resolves the matching Default Upper/Lower. Preserve current timeline sample/PoseKeys/shared clock/action; changing Upper cannot restart Idle/Attack or reset Head/Lower/Weapon, and likewise for Lower. Resolve current composition refs/transforms/order before atomic apply.
+
+Accepted action retains its weapon/profile visual snapshot, not the latest item. Mid-action Upper/Lower apply timing, preload/fallback and swap boundaries remain PROBE; do not prohibit equip during casts or delay gameplay ACK by default. Missing/mismatched bundles yield diagnostics and checked compatible fallback, never inventory/stat/receipt writes.
+
+Late async loads validate actor/life/MapId/requested visual revision; old loads cannot overwrite newer equip/unequip.
 
 Facing applies consistently to parts/sockets/anchors on the visual branch; physics root/origin and text/worldUI remain separate. Reused preview/world instances reset visual revision, pending loads, part visibility, offsets/rotation/mirror/order/material/carry; no cross-instance/life leaks. Dedicated resolution never reads sprite/socket/VFX collisions or streams raster frames.
 
-Terminal clock/state + actor/life/generation/MapId selects the current presentation phase without extra gameplay death states/physics knockback. Duplicates/stale events cannot replay; late join catches current phase. Revive/map/new life resets offsets/visibility/timers and parts. Camera/death anchor/HUD binds authority root, not visual pop/fall. [Event/schema](#presentation-data) remains PROPOSAL. Renderer feedback cannot cause damage/stun/pause simulation. Pool reuse resets tint/timer/parent/owner/action/life; release cancels listeners/timers; callbacks validate IDs/generation rather than GameObject reference identity. Sorting adapters read Art order. Follow [Maps](#maps), [Art sample](../03-art/art-and-visual-production.md#first-art-probe) and [production gates](../04-production/roadmap.md#production-release) without duplicating catalogs.
+Terminal clock/state + actor/life/generation/MapId selects the current presentation phase without extra gameplay death states/physics knockback. Duplicates/stale events cannot replay; late join catches current phase. Revive/map/new life resets offsets/visibility/timers and parts. Camera/death anchor/HUD binds authority root, not visual pop/fall. [Event/schema](#presentation-data) remains PROPOSAL.
+
+Renderer feedback cannot cause damage/stun/pause simulation. Pool reuse resets tint/timer/parent/owner/action/life; release cancels listeners/timers; callbacks validate IDs/generation rather than GameObject reference identity. Sorting adapters read Art order.
+
+Follow [Maps](#maps), [Art sample](../03-art/art-and-visual-production.md#first-art-probe) and [production gates](../04-production/roadmap.md#production-release) without duplicating catalogs.
 
 <a id="ui-notes"></a>
 
 ## UI contract
 
-One router/modal stack covers NPC/inventory/character/quest/PvP. InputActionAsset separates Gameplay/UI contexts; chat/modal blocks gameplay and clears buffered movement/execution. Simultaneous Jump/Drop on one-way emits only Drop. Only local owner binds input/camera/HUD; online World needs no PlayerInputManager couch join. [Combat](../01-design/combat-and-character.md#ux-art) owns semantic actions/interaction. Glyphs read actual bindings; no candidate E/F/4–5/R/I or obsolete aliases hard-coded into objectives/tooltips.
+One router/modal stack covers NPC/inventory/character/quest/PvP. InputActionAsset separates Gameplay/UI contexts; chat/modal blocks gameplay and clears buffered movement/execution. Simultaneous Jump/Drop on one-way emits only Drop. Only local owner binds input/camera/HUD; online World needs no PlayerInputManager couch join. [Combat](../01-design/combat-and-character.md#ux-art) owns semantic actions/interaction.
 
-**QuickConsumableAction:** Server checks inventory/level/count/CD/state, selects per Items and consumes once. MatchId also enforces quota and forbids Hồi Sinh Phù; increment quota atomically with realtime consume/cooldown/heal, not after DB ACK. Reject consumes nothing. QuickMP prioritizes valid reserved Potion I while Armed/not Completed under [Items](../01-design/items-and-economy.md#quick-items), independent of Q6 step. Display rejection reasons.
+Glyphs read actual bindings; no candidate E/F/4–5/R/I or obsolete aliases hard-coded into objectives/tooltips.
+
+**QuickConsumableAction:** Server checks inventory/level/count/CD/state, selects per Items and consumes once. MatchId also enforces quota and forbids Hồi Sinh Phù; increment quota atomically with realtime consume/cooldown/heal, not after DB ACK. Reject consumes nothing.
+
+QuickMP prioritizes valid reserved Potion I while Armed/not Completed under [Items](../01-design/items-and-economy.md#quick-items), independent of Q6 step. Display rejection reasons.
 
 <a id="mp-potion-onboarding"></a>
 
-**MP onboarding — LOCKED gameplay / TARGET implementation:** [Quest](../01-design/quests-and-narrative.md#mp-potion-onboarding) separates it from Q6 completion. Admission arms per-character onboarding; evaluator reads authority currentMP/MaxMP and Armed/Completed, not active quest groups. Show actual-binding QuickMP glyph only when usable and MP is missing. Food filling MP removes the immediate request; hint again on later deficit, without asking for cast spam/Food pause. Any accepted valid MP Potion completes once; reject/HP Potion does not. Q6 Ready/turn-in/unlock keeps core predicates without waiting for onboarding.
+**MP onboarding — LOCKED gameplay / TARGET implementation:** [Quest](../01-design/quests-and-narrative.md#mp-potion-onboarding) separates it from Q6 completion. Admission arms per-character onboarding; evaluator reads authority currentMP/MaxMP and Armed/Completed, not active quest groups. Show actual-binding QuickMP glyph only when usable and MP is missing.
 
-Ordered Potion consume and qualifying onboarding delta share one command, with no second hint/ACK grant/effect handler. Profile snapshots retain flags separately from quest progress. Same-session resume retains runtime/pending; a new session restores committed flags/reconciles under [Online](online-and-persistence.md#persistence). Q6Completed cannot complete/reset onboarding or regrant supply. Exact encoding is G-B/G-D; RAM fixtures prove transitions only.
+Food filling MP removes the immediate request; hint again on later deficit, without asking for cast spam/Food pause. Any accepted valid MP Potion completes once; reject/HP Potion does not. Q6 Ready/turn-in/unlock keeps core predicates without waiting for onboarding.
+
+Ordered Potion consume and qualifying onboarding delta share one command, with no second hint/ACK grant/effect handler. Profile snapshots retain flags separately from quest progress. Same-session resume retains runtime/pending; a new session restores committed flags/reconciles under [Online](online-and-persistence.md#persistence). Q6Completed cannot complete/reset onboarding or regrant supply.
+
+Exact encoding is G-B/G-D; RAM fixtures prove transitions only.
 
 Quest HUD reads authority states, not Client Available/Ready transitions. QuestDefinition holds semantic event/region/NPC/instance requirements; only successful results credit. Q3 has **five Dummy placements (3+2)** sharing World pool/lifecycle, without changing farm respawn to fix tutorial waits. NPC focus serves context; combat execution is separate.
 
@@ -443,13 +613,17 @@ P0 Dev Mode belongs to development builds, separate from player/release UX. It i
 | World/combat | Teleport to authored marker/SafeAnchor; spawn/reset group/life; force Linh only for probes; reset encounter/Boss/status; inspect focus/action/generation/clock/threat/contribution/loot deadlines. Dev Force is not quest spawning/fresh-run evidence |
 | Lifecycle | ResetFreshCharacter/test profile, reload/checkpoint/reconnect with before-after logs. Reset selected test data only; never wipe real DB/characters. Clear/change generation against stale callbacks |
 
-Every override has a label/log/route back to defaults. Lv20/fullgear/weak-Boss presets help feature tests, not Q1–Q12 pacing. Acceptance needs a fresh character **for each Sword/Bow class**, no skips, **EXP multiplier1/current defaults**, all steps plus optional Q9. Reset cannot leak items/rights/receipts/focus/actions/stats. Exact UI/transport/authorization implementation remains PROPOSAL for base/G-D; dev/release separation is required.
+Every override has a label/log/route back to defaults. Lv20/fullgear/weak-Boss presets help feature tests, not Q1–Q12 pacing. Acceptance needs a fresh character **for each Sword/Bow class**, no skips, **EXP multiplier1/current defaults**, all steps plus optional Q9. Reset cannot leak items/rights/receipts/focus/actions/stats.
+
+Exact UI/transport/authorization implementation remains PROPOSAL for base/G-D; dev/release separation is required.
 
 <a id="potion-ordering"></a>
 
 ## Potion, damage and Food ordering
 
-Server orders semantic commands/combat events on one timeline; ACK arrival never inserts a heal. Accepted Potion consume/quota/CD/effect is atomic in its authority tick; later hit/Food/death reads the new HP/MP. Dead-before-admission rejects; accepted-before-lethal uses healed HP for the hit. Client does not predict gameplay healing. Same-ID retries cannot emit Used/heal twice. Persistence ACK/reject/timeout does not rerun ticks/actions; old life/generation/VFX callbacks cannot affect new sessions. Exact same-tick hit/command priority needs deterministic logged POT-01 evidence. [Online](online-and-persistence.md#potion-durability) owns persistence ordering/crash quarantine, not Renderer/QuestService.
+Server orders semantic commands/combat events on one timeline; ACK arrival never inserts a heal. Accepted Potion consume/quota/CD/effect is atomic in its authority tick; later hit/Food/death reads the new HP/MP. Dead-before-admission rejects; accepted-before-lethal uses healed HP for the hit. Client does not predict gameplay healing. Same-ID retries cannot emit Used/heal twice.
+
+Persistence ACK/reject/timeout does not rerun ticks/actions; old life/generation/VFX callbacks cannot affect new sessions. Exact same-tick hit/command priority needs deterministic logged POT-01 evidence. [Online](online-and-persistence.md#potion-durability) owns persistence ordering/crash quarantine, not Renderer/QuestService.
 
 <a id="a11"></a>
 
@@ -457,23 +631,59 @@ Server orders semantic commands/combat events on one timeline; ACK arrival never
 
 TECH-01/ART-01: presentation reads authority. Immediate local pose/audio and exact schema are OPEN probes. Temporary visual projectiles need ghost/dedup handling; tentative **gameplay** projectiles, combat/physics prediction and rollback are DROP P0. P12/G-N validate latency and authority independence before presentation expansion.
 
-**Close behavior:** successful quest accept/turn-in, class admission and Rest close conversation, retaining confirmation on NPC/tracker. Errors retain view/reason. Buy/Sell/Store/Take stays open for repeated operations. Esc pops one submenu or closes the root. Equip/Unequip/Learn returns to the containing item/slot view; tab switch opens the destination without stale submenu. [Esc priority](../01-design/combat-and-character.md#escape-priority) applies. Show narrative intro before acceptance; auto-close cannot remove narrative.
+**Close behavior:** successful quest accept/turn-in, class admission and Rest close conversation, retaining confirmation on NPC/tracker. Errors retain view/reason. Buy/Sell/Store/Take stays open for repeated operations. Esc pops one submenu or closes the root.
+
+Equip/Unequip/Learn returns to the containing item/slot view; tab switch opens the destination without stale submenu. [Esc priority](../01-design/combat-and-character.md#escape-priority) applies. Show narrative intro before acceptance; auto-close cannot remove narrative.
 
 <a id="item-transaction-flows"></a>
 
 ## Item/quest command flows A–G — TARGET
 
-Handlers below are proposed responsibilities. Authority validates sender→character/session/lease/life/MapId. UI sends IDs/quantity/revision/correlation, never trusted price/reward/ownership. Separate Buy/Sell/Pickup/TurnIn admission uses shared Inventory planner/commit seam, not a generic ItemService/event bus. RAM receipts/revisions test pending/reject only. Look up committed receipt **before** expected-revision checks; reject same commandId with another payload. Resolve unknown outcomes by query/retry with the same ID before dependent commands, never editing its payload.
+Handlers below are proposed responsibilities. Authority validates sender→character/session/lease/life/MapId. UI sends IDs/quantity/revision/correlation, never trusted price/reward/ownership. Separate Buy/Sell/Pickup/TurnIn admission uses shared Inventory planner/commit seam, not a generic ItemService/event bus. RAM receipts/revisions test pending/reject only.
 
-| Flow | Admission/calculation | Atomic commit/publication | Failure/retry |
-| --- | --- | --- | --- |
-| A Buy | Catalog→details/quantity/request; alive/NPC/range/map/catalog revision/template/class/level/quantity/currency; checked price×quantity and merge/capacity simulation | Gold debit + bag add + revisions + qualifying progress + receipt; publish result/snapshot after ACK | Capacity/Gold/off-class failure never debits. Timeout retains pending immutable plan; retry never purchases twice. Changed catalog requires reconcile/new request |
-| B Sell | All-bag grid→instance/quantity; ownership/location/count/vendor/policy; bound rejection reason; Q4 exact sample/binding/step/Bách | Quantity removal + Gold credit + ItemSold receipt/progress + revisions | Equipped/bound/stale rejection; dedup double-click; concurrent Use/Sell serialize writer/revision, one winner |
-| C Regular pickup | Owner/contributor/level-at-death/windows under Items; alive/map/range/original deadline/unclaimed; simulate whole payload | Ground claim + bag add + receipt/revisions; retire visual after ACK | Keep 8/20/60 and 12/30/90 windows. One claimant; full bag leaves pile until original deadline. Regular expiry creates no recovery entitlement |
-| D Personal quest | Lethal snapshots active-group ledger/threshold, one RNG result/recipient/objective or Q4 ordinal, bounded right; ground after death-finalize ACK. Pickup validates right/epoch/generation/lease/map/range/alive/quantity/capacity | Death atomically commits typed progress/Q4 ordinal + RNG success/failure + rights + optional regular result/rewards + receipt. Separate pickup atomically adds bag/marks Claim/revisions/receipt; possession/publish after ACK | No Claimed before add commit. Reject wrong owner even if visible, and stale generation. Claimed retry returns receipt/reconcile; pre-accept kills never retro-credit |
-| E Full bag | Compatible-merge preflight; explain X missing slots; player clears space | No add/claim/collection credit; durable Pending right, finite-TTL representation | TTL retires visual, not right. Recovery reoffers ground; no reservation/auto-add/permanent pile |
-| F Reconnect | Grace resumes session; new session loads bag/progress/onboarding/receipts/rights, validates sourceMap/anchor; receipt lookup before reoffer | Claimed item in bag cannot respawn; one new Pending representation generation at sourceMap; committed onboarding flags, separate Potion reconciliation | No regrant/old-writer mutation; RAM/visual state does not prove commit or onboarding completion from Q6Completed |
-| G Turn-in | Active/Ready cache plus resolved NPC/map/range/alive; revalidate history/bound inputs; simulate consumption then reward merges/net capacity | Remaining required inputs (no second consume of placed Q11 fragments) + reward/Gold/EXP + approved completion + unlock/chapter/Journey + entitlement cleanup + receipt/revisions | Failure preserves inputs/Ready; no partial consume/reward/unlock. Timeout cannot report Completed/cleanup; receipt resolves lost ACK exactly once |
+Look up committed receipt **before** expected-revision checks; reject same commandId with another payload. Resolve unknown outcomes by query/retry with the same ID before dependent commands, never editing its payload.
+
+### A Buy
+
+- **Admission/calculation:** Catalog→details/quantity/request; alive/NPC/range/map/catalog revision/template/class/level/quantity/currency; checked price×quantity and merge/capacity simulation
+- **Atomic commit/publication:** Gold debit + bag add + revisions + qualifying progress + receipt; publish result/snapshot after ACK
+- **Failure/retry:** Capacity/Gold/off-class failure never debits. Timeout retains pending immutable plan; retry never purchases twice. Changed catalog requires reconcile/new request
+
+### B Sell
+
+- **Admission/calculation:** All-bag grid→instance/quantity; ownership/location/count/vendor/policy; bound rejection reason; Q4 exact sample/binding/step/Bách
+- **Atomic commit/publication:** Quantity removal + Gold credit + ItemSold receipt/progress + revisions
+- **Failure/retry:** Equipped/bound/stale rejection; dedup double-click; concurrent Use/Sell serialize writer/revision, one winner
+
+### C Regular pickup
+
+- **Admission/calculation:** Owner/contributor/level-at-death/windows under Items; alive/map/range/original deadline/unclaimed; simulate whole payload
+- **Atomic commit/publication:** Ground claim + bag add + receipt/revisions; retire visual after ACK
+- **Failure/retry:** Keep 8/20/60 and 12/30/90 windows. One claimant; full bag leaves pile until original deadline. Regular expiry creates no recovery entitlement
+
+### D Personal quest
+
+- **Admission/calculation:** Lethal snapshots active-group ledger/threshold, one RNG result/recipient/objective or Q4 ordinal, bounded right; ground after death-finalize ACK. Pickup validates right/epoch/generation/lease/map/range/alive/quantity/capacity
+- **Atomic commit/publication:** Death atomically commits typed progress/Q4 ordinal + RNG success/failure + rights + optional regular result/rewards + receipt. Separate pickup atomically adds bag/marks Claim/revisions/receipt; possession/publish after ACK
+- **Failure/retry:** No Claimed before add commit. Reject wrong owner even if visible, and stale generation. Claimed retry returns receipt/reconcile; pre-accept kills never retro-credit
+
+### E Full bag
+
+- **Admission/calculation:** Compatible-merge preflight; explain X missing slots; player clears space
+- **Atomic commit/publication:** No add/claim/collection credit; durable Pending right, finite-TTL representation
+- **Failure/retry:** TTL retires visual, not right. Recovery reoffers ground; no reservation/auto-add/permanent pile
+
+### F Reconnect
+
+- **Admission/calculation:** Grace resumes session; new session loads bag/progress/onboarding/receipts/rights, validates sourceMap/anchor; receipt lookup before reoffer
+- **Atomic commit/publication:** Claimed item in bag cannot respawn; one new Pending representation generation at sourceMap; committed onboarding flags, separate Potion reconciliation
+- **Failure/retry:** No regrant/old-writer mutation; RAM/visual state does not prove commit or onboarding completion from Q6Completed
+
+### G Turn-in
+
+- **Admission/calculation:** Active/Ready cache plus resolved NPC/map/range/alive; revalidate history/bound inputs; simulate consumption then reward merges/net capacity
+- **Atomic commit/publication:** Remaining required inputs (no second consume of placed Q11 fragments) + reward/Gold/EXP + approved completion + unlock/chapter/Journey + entitlement cleanup + receipt/revisions
+- **Failure/retry:** Failure preserves inputs/Ready; no partial consume/reward/unlock. Timeout cannot report Completed/cleanup; receipt resolves lost ACK exactly once
 
 No production DB/code migration exists yet. Version definitions for Collect RNG/restoration targets; fixture counters do not prove pickup. Reset fixtures or explicitly map source outcomes/receipts to recoverable Pending rights once (Q4 ordinal remains separate), without re-crediting kills/rewards. Action history differs from possession; Online schema is OPEN.
 
@@ -481,11 +691,17 @@ No production DB/code migration exists yet. Version definitions for Collect RNG/
 
 ## Shared item UI/controllers — STRONG DIRECTION
 
-Shop has **Buy/Sell tabs above, ItemGrid left, SelectedItemDetails right**. Buy uses only NPC catalog with icon/name/type/description/requirements/stats/comparison, unit price/quantity/total/Buy. Sell preserves bag order and shows unsellable items with disabled reasons; SellableOnly is optional and does not require Sort. Pending/reject cannot fake currency/removal before ACK. Columns/dimensions remain OPEN; 60 slots need responsive scroll/page with visible selection.
+Shop has **Buy/Sell tabs above, ItemGrid left, SelectedItemDetails right**. Buy uses only NPC catalog with icon/name/type/description/requirements/stats/comparison, unit price/quantity/total/Buy. Sell preserves bag order and shows unsellable items with disabled reasons; SellableOnly is optional and does not require Sort. Pending/reject cannot fake currency/removal before ACK.
 
-Reuse layout/navigation/slot/icon/quantity/rarity/binding glyphs, stable selection and detail/stat formatters. Buy uses catalog entry IDs; Sell/Bag/Storage use instance/stack IDs, not list indices. Controllers retain their own source/actions/pending; shared viewmodels are display data + allowed actions/reasons. Quantity prevalidation checks integer/available/currency, followed by Server validation. Mouse/keyboard share semantics; no same-frame modal Confirm; Esc/breadcrumb retains valid selection. Shop has no Learn/Use/Equip; Inventory cannot decide trusted vendor prices.
+Columns/dimensions remain OPEN; 60 slots need responsive scroll/page with visible selection.
 
-NPC receiver validates definition/map/range/alive/quest/service predicates. Q6 discovery comes only from successful Talk with the correct mentor/group. Admission requires talking to both, an empty weapon slot and prerequisites. Unequip is a separate capacity-checked action. Class/grant/mentor commit together. Replies use committed class/quest/learned state; markers/dialogue do not credit. The unselected mentor can still Talk; off-class manuals are absent/disabled with reason. No relationship meter/cinematic/auto-face.
+Reuse layout/navigation/slot/icon/quantity/rarity/binding glyphs, stable selection and detail/stat formatters. Buy uses catalog entry IDs; Sell/Bag/Storage use instance/stack IDs, not list indices. Controllers retain their own source/actions/pending; shared viewmodels are display data + allowed actions/reasons. Quantity prevalidation checks integer/available/currency, followed by Server validation.
+
+Mouse/keyboard share semantics; no same-frame modal Confirm; Esc/breadcrumb retains valid selection. Shop has no Learn/Use/Equip; Inventory cannot decide trusted vendor prices.
+
+NPC receiver validates definition/map/range/alive/quest/service predicates. Q6 discovery comes only from successful Talk with the correct mentor/group. Admission requires talking to both, an empty weapon slot and prerequisites. Unequip is a separate capacity-checked action. Class/grant/mentor commit together. Replies use committed class/quest/learned state; markers/dialogue do not credit.
+
+The unselected mentor can still Talk; off-class manuals are absent/disabled with reason. No relationship meter/cinematic/auto-face.
 
 <a id="combat-boundary-review"></a>
 <a id="combat-runtime-boundaries"></a>
@@ -507,8 +723,14 @@ One receiver/clock and a few pure policies are sufficient; no nine-service/inter
 | Client presentation | Profile/action phase/socket/weapon snapshot → pose + one main execution VFX | Data per SkillId; visual/suppress-default policy, not another skill system |
 | Impact/status visual | Actual landed target/hitIndex/status expiry → feedback | Shared pool/unique keys; miss/invalid has no wound/status; snapshots do not replay entry |
 
-Presentation profile fields are PROPOSAL: pose profileRef, mainVfxRef, defaultWeaponVfx Allow/Replace, Grip/Tip/Muzzle binding, release/retire duration, impactRef/status references, local/remote LOD. Server owns timeline/target sets; visual duration cannot extend lock. One main VFX may contain three Spread trails as one composite execution, not three draws. Keys use actionId/visualIndex and targetId/generation/hitIndex; pool reset covers socket parent/tint/time/IDs/listeners. Reconnect/late join reconstructs current phase/status without damage/old impacts. Art owns sorting; skill VFX has no gameplay colliders.
+Presentation profile fields are PROPOSAL: pose profileRef, mainVfxRef, defaultWeaponVfx Allow/Replace, Grip/Tip/Muzzle binding, release/retire duration, impactRef/status references, local/remote LOD. Server owns timeline/target sets; visual duration cannot extend lock. One main VFX may contain three Spread trails as one composite execution, not three draws.
 
-**Typed objectives at G-B:** proposed discriminated data: Kill(MobIdentityRef,requiredCount), VariantKill(MobIdentityRef,variantPredicate), BossCredit(BossId/life/area), Talk/Visit/Interact(marker/NPC), ItemRequirement(binding/count), SuccessfulAction(type). One evaluator per kind, no generic workflow engine. Provenance distinguishes mob deathId/identity/variant/sourceMap/position/group/slot/active group/RNG result from staged grantId/npcId. Q4 tutorialOrdinal is optional, not a generic required field; group/slot is audit/recovery data, not a standard credit whitelist. Snapshot active groups before updates; newly activated groups cannot receive that death. CollectRng(MobIdentityRef,policyRef), StagedGrant(grantRef), RestorationPlacement(targetRef,fragmentBinding,flagRef) support Q11 material→NPC gate/grant→committed placement flags; Quest owns OPEN maps/order/level/endpoint.
+Keys use actionId/visualIndex and targetId/generation/hitIndex; pool reset covers socket parent/tint/time/IDs/listeners. Reconnect/late join reconstructs current phase/status without damage/old impacts. Art owns sorting; skill VFX has no gameplay colliders.
+
+**Typed objectives at G-B:** proposed discriminated data: Kill(MobIdentityRef,requiredCount), VariantKill(MobIdentityRef,variantPredicate), BossCredit(BossId/life/area), Talk/Visit/Interact(marker/NPC), ItemRequirement(binding/count), SuccessfulAction(type). One evaluator per kind, no generic workflow engine.
+
+Provenance distinguishes mob deathId/identity/variant/sourceMap/position/group/slot/active group/RNG result from staged grantId/npcId. Q4 tutorialOrdinal is optional, not a generic required field; group/slot is audit/recovery data, not a standard credit whitelist. Snapshot active groups before updates; newly activated groups cannot receive that death.
+
+CollectRng(MobIdentityRef,policyRef), StagedGrant(grantRef), RestorationPlacement(targetRef,fragmentBinding,flagRef) support Q11 material→NPC gate/grant→committed placement flags; Quest owns OPEN maps/order/level/endpoint.
 
 Inventory policy belongs to [Items](../01-design/items-and-economy.md#inventory-ux-policy), controller/selection to [shared UI](#shared-item-ui), visuals to [Art](../03-art/art-and-visual-production.md#icons-ui).

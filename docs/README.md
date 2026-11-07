@@ -1,87 +1,89 @@
-# Huyền Lộ — Documentation Map
+# Huyền Lộ — Hướng dẫn đọc tài liệu
 
-Điểm tra cứu tài liệu theo owner. Người mới bắt đầu từ [setup](00-development/setup.md); cách làm task và bàn giao ở [workflow](00-development/workflow.md), công cụ/PixelLab ở [tooling và asset](00-development/tooling-and-assets.md). Trạng thái triển khai hiện hành xem tại [Roadmap](04-production/roadmap.md).
+Bắt đầu từ [tổng quan game](01-design/game-design.md) để hiểu trò chơi, hoặc [cài đặt dự án](00-development/setup.md) để làm việc. [Kế hoạch triển khai](04-production/roadmap.md) ghi hiện trạng và bước tiếp theo; tài liệu thiết kế mô tả game đích, không chứng minh tính năng đã chạy.
 
-## Documentation map
+<a id="documentation-map"></a>
 
-```text
-docs/
-├── README.md
-├── 00-development/
-│   ├── setup.md
-│   ├── workflow.md
-│   └── tooling-and-assets.md
-├── 01-design/
-│   ├── game-design.md
-│   ├── combat-and-character.md
-│   ├── world-and-content.md
-│   ├── quests-and-narrative.md
-│   └── items-and-economy.md
-├── 02-technical/
-│   ├── gameplay-runtime.md
-│   └── online-and-persistence.md
-├── 03-art/
-│   └── art-and-visual-production.md
-└── 04-production/
-    ├── roadmap.md
-    └── playtest-and-balance.md
-```
+## Tìm đúng tài liệu
 
-| Document | Document owns |
+| Bạn cần biết | Tài liệu |
 | --- | --- |
-| [Setup](00-development/setup.md) | First-clone, prerequisites, Git/LFS và kết nối Codex/Claude/MCP |
-| [Workflow](00-development/workflow.md) | Task, code/art loop, phối hợp, checks và bàn giao |
-| [Tooling & Assets](00-development/tooling-and-assets.md) | Công cụ, PixelLab, preview, source/export và provenance |
-| [Game Design](01-design/game-design.md) | Identity, pillars, loop, scope, mục tiêu trải nghiệm, chương và ý nghĩa completion |
-| [Combat & Character](01-design/combat-and-character.md) | Stats/class/skill/combat focus branch/pending/damage/status và combat modifiers |
-| [World & Content](01-design/world-and-content.md) | Map/gate/topology/terrain, mob/AI gameplay, density/spawn, Linh Biến/Boss |
-| [Quests & Narrative](01-design/quests-and-narrative.md) | Lore/NPC/dialogue, canonical objectives và quest credit/gameplay recovery |
-| [Items & Economy](01-design/items-and-economy.md) | Gear/Food/Potion, inventory/shop/loot, Gold/Journey và PvP stake economy |
-| [Gameplay Runtime](02-technical/gameplay-runtime.md) | Architecture/authority/Local → Dedicated; PrimaryAction/ActiveFocus/input/UI; clock/combat/quest/physics/map/presentation implementation |
-| [Online & Persistence](02-technical/online-and-persistence.md) | Auth/lease/reconnect/checkpoint, transactions/receipts, durability/outage/escrow |
-| [Art & Visual Production](03-art/art-and-visual-production.md) | Master Pose Schema/Pose Template Sheet, Visual Channels/Sets/Fragments/Slices, perspective/rig/pose/socket, visual language, map Bible/UI, workflow/accounting |
-| [Roadmap](04-production/roadmap.md) | CURRENT/TARGET/DEFERRED, phase/gate, phụ thuộc, lịch quản lý và readiness |
-| [Playtest & Balance](04-production/playtest-and-balance.md) | Evidence/fixtures/probes/KPI, harness requirements và fresh-run protocol |
+| Bối cảnh, trải nghiệm, phạm vi và ba chương | [Tổng quan thiết kế](01-design/game-design.md) |
+| Thuộc tính, Kiếm/Cung, kỹ năng và luật chiến đấu | [Nhân vật và chiến đấu](01-design/combat-and-character.md) |
+| Các vùng chơi, quái, Linh Biến và Boss | [Thế giới và quái](01-design/world-and-content.md) |
+| NPC, hội thoại, Q1–Q12 và phần thưởng | [Nhiệm vụ và cốt truyện](01-design/quests-and-narrative.md) |
+| Trang bị, đồ dùng, mua bán, đồ rơi và tiền tệ | [Trang bị và kinh tế](01-design/items-and-economy.md) |
+| Cách triển khai gameplay, vật lý, input và UI trong Unity | [Gameplay Runtime — tiếng Anh](02-technical/gameplay-runtime.md) |
+| Đăng nhập, mạng, lưu dữ liệu và khôi phục phiên | [Online & Persistence — tiếng Anh](02-technical/online-and-persistence.md) |
+| Phong cách, nhân vật, animation, cảnh quan và giao diện | [Mỹ thuật và sản xuất hình ảnh](03-art/art-and-visual-production.md) |
+| Việc đang làm, thứ tự triển khai, điều kiện chuyển bước | [Kế hoạch triển khai](04-production/roadmap.md) |
+| Ca kiểm, số liệu cân bằng và bằng chứng nghiệm thu | [Kiểm thử và cân bằng](04-production/playtest-and-balance.md) |
+| Cài phần mềm, clone repo và kết nối công cụ | [Setup](00-development/setup.md) |
+| Nhận việc, sửa, kiểm và bàn giao | [Quy trình phát triển](00-development/workflow.md) |
+| Công cụ vẽ, nguồn asset, xuất/import và PixelLab | [Công cụ và asset](00-development/tooling-and-assets.md) |
 
-## Ngôn ngữ
+## Ngôn ngữ và cách viết
 
-`AGENTS.md`, technical specs và skill inventory dùng tiếng Anh. Design, art và hướng dẫn team dùng tiếng Việt; mỗi tài liệu chỉ có một bản. Giữ nguyên display names, stable IDs và số liệu khi chỉnh ngôn ngữ.
+Tài liệu thiết kế, mỹ thuật và hướng dẫn nhóm dùng tiếng Việt. Hai đặc tả kỹ thuật, `AGENTS.md` và danh mục skills dùng tiếng Anh. Tên hiển thị, ID và số liệu phải được giữ đúng khi biên tập.
 
-## Authority
+Phần đầu mỗi tài liệu giải thích mục đích và việc người chơi làm. Luật ảnh hưởng trải nghiệm — điều kiện, thứ tự bắt buộc, chỉ số và phần thưởng — cần nói rõ. Chi tiết dữ liệu và xử lý lỗi nằm ở phần triển khai; ca kiểm và kết quả nằm ở Playtest. Không chèn tên biến hoặc lịch sử phê duyệt vào câu mô tả nhiệm vụ.
 
-Một current fact có một canonical owner. Design quyết định WHAT; Technical quyết định HOW trong luật design; Art quyết định hình ảnh; Roadmap quyết định WHEN; Playtest ghi evidence. Secondary documents chỉ dẫn nguồn, không tạo balance catalog hoặc authority thứ hai.
+Nội dung đã chọn không tự khóa kích thước, tọa độ hay cách dựng cảnh. Bảng dùng để so sánh; quy trình dùng các bước; đoạn văn dài được chia theo ý. Một luật được viết đầy đủ ở một nơi, các tài liệu khác dẫn tới nơi đó.
 
-LOCKED là quyết định đã duyệt. STRONG DIRECTION là hướng rõ cần kiểm cách làm. BASELINE/TUNABLE là mốc để thử. OPEN là câu hỏi chưa chốt. PROPOSAL chưa phải luật. P0/P1/P2 mô tả scope, không tự chứng minh hệ đã được triển khai.
+<a id="authority"></a>
 
-Evidence trái design phải thành finding để owner quyết định, không silently sửa luật. Reference/prototype/external review không tự thành authority.
+## Tài liệu nào quyết định điều gì?
 
-**Readiness:** contracts đủ để bắt đầu vertical slice nhỏ với tuning/technical gates rõ. Content/balance/durability/art production chưa freeze hoặc nghiệm thu. Phân loại backlog và gate tiếp theo thuộc [Roadmap](04-production/roadmap.md#docs-phase-readiness).
+- **Thiết kế:** trò chơi vận hành thế nào và người chơi được làm gì.
+- **Kỹ thuật:** cách triển khai các luật đó trong Unity, mạng và lưu trữ.
+- **Mỹ thuật:** hình ảnh, tư thế, hiệu ứng và cách sản xuất asset.
+- **Kế hoạch triển khai:** thứ tự làm, phạm vi từng giai đoạn và điều kiện chuyển bước.
+- **Playtest:** cách kiểm, kết quả đo và phần chưa có bằng chứng.
 
-## Reading by role
+Nếu kết quả kiểm khác thiết kế, ghi nhận vấn đề để quyết định ở tài liệu phụ trách; không tự sửa luật cho khớp bản thử. Ảnh tham khảo, mô phỏng hoặc bản dựng thử chưa phải nghiệm thu game.
 
-| Vai trò | Đường đọc |
+| Nhãn | Cách hiểu |
 | --- | --- |
-| Gameplay developer | README → design domain → Gameplay Runtime → Playtest khi cần evidence |
-| Backend/network | README → Runtime architecture/boundaries → Online & Persistence → design owner liên quan |
-| Level designer | README → World & Content → Quests & Narrative → Art |
-| Artist | README → Art & Visual Production → relevant design constraints |
-| QA | README → Roadmap → Playtest & Balance → design/technical owner của ca kiểm |
+| LOCKED / APPROVED | Quyết định đã duyệt |
+| STRONG DIRECTION | Hướng đã rõ, cách làm còn cần kiểm |
+| BASELINE / TUNABLE | Mốc thử, có thể hiệu chỉnh sau khi đo |
+| OPEN | Chưa chốt |
+| PROPOSAL | Đề xuất, chưa là yêu cầu bắt buộc |
+| P0 / P1 / P2 | Phạm vi ưu tiên, không phải trạng thái hoàn thành |
 
-## Coding-agent reading protocol
+Tài liệu hiện đủ làm đầu vào cho các phần triển khai nhỏ. Những quyết định còn mở và điều kiện nghiệm thu xem [Kế hoạch triển khai](04-production/roadmap.md#docs-phase-readiness).
 
-1. Theo [AGENTS](../AGENTS.md) để chọn phạm vi đọc; sửa nhỏ chỉ cần file liên quan. Dùng index này cho task nhiều domain hoặc chưa rõ owner; đọc [Game Design](01-design/game-design.md) khi cần tổng quan gameplay.
-2. Đọc canonical DESIGN OWNER của feature; với task implementation, đọc TECHNICAL OWNER tương ứng theo routing bên dưới.
-3. Đọc [Playtest & Balance](04-production/playtest-and-balance.md) khi cần evidence, tuning, acceptance hoặc probe; đọc [Art](03-art/art-and-visual-production.md) khi liên quan asset, presentation, UI visual, animation, socket hoặc terrain visual.
-4. Không tự promote OPEN/TUNABLE/PROPOSAL thành LOCKED.
-5. Khi docs có vẻ mâu thuẫn, semantic owner thắng; nếu vẫn chưa rõ, report ambiguity, không invent rule.
-6. Không cần đọc toàn bộ docs cho mọi task; follow routing/owner để giữ context focused.
+<a id="reading-by-role"></a>
 
-## Quick routing
+## Đọc theo công việc
+
+| Vai trò | Thứ tự phù hợp |
+| --- | --- |
+| Lập trình gameplay | Thiết kế phần đang làm → Gameplay Runtime → ca kiểm liên quan |
+| Backend/mạng | Gameplay Runtime → Online & Persistence → luật thiết kế và ca tích hợp |
+| Thiết kế màn chơi | Thế giới → Nhiệm vụ → Mỹ thuật |
+| Artist | Chuẩn mỹ thuật → phần nhân vật/quái/cảnh quan đang làm → luật ảnh hưởng hình ảnh |
+| QA | Roadmap → ca kiểm → tài liệu thiết kế/kỹ thuật của ca đó |
+
+<a id="coding-agent-reading-protocol"></a>
+
+## Quy trình tra cứu cho coding agent
+
+1. Theo [AGENTS](../AGENTS.md) để chọn phạm vi; việc nhỏ chỉ đọc file liên quan.
+2. Tìm tài liệu phụ trách luật cần sửa. Khi viết code, đọc thêm đặc tả kỹ thuật và nơi sử dụng luật đó.
+3. Đọc ca kiểm tương ứng; việc hình ảnh cần thêm chuẩn Art và pipeline asset.
+4. Giữ nguyên trạng thái OPEN/TUNABLE/PROPOSAL. Mâu thuẫn chưa giải quyết phải được nêu rõ, không tự đặt luật mới.
+5. Mỗi thay đổi cập nhật nơi định nghĩa chính và các chỗ tham chiếu bị ảnh hưởng.
+
+<a id="quick-routing"></a>
+
+## Tra nhanh theo vấn đề
 
 | Cần tra | Owner |
 | --- | --- |
 | Architecture/authority/Local → Dedicated | [Runtime architecture](02-technical/gameplay-runtime.md#runtime), [discipline](02-technical/gameplay-runtime.md#architecture-discipline) |
 | Code responsibilities / reuse / failure boundaries | [Runtime matrix](02-technical/gameplay-runtime.md#responsibility-matrix) |
+| Tên map/quái, tên trang bị/đồ dùng | [World names](01-design/world-and-content.md#world-names), [Items catalog](01-design/items-and-economy.md#gear-economy) |
 | PrimaryAction / universal ActiveFocus / NPC menu | [Runtime](02-technical/gameplay-runtime.md#active-focus) |
 | Quest RNG / physical collection | [Quest](01-design/quests-and-narrative.md#quest-collection) |
 | Q11 restoration / level and endpoint OPEN | [Quest](01-design/quests-and-narrative.md#q11-restoration) |
@@ -104,14 +106,25 @@ Evidence trái design phải thành finding để owner quyết định, không 
 | Master Pose Schema / Visual Sets / 26 timeline samples / socket / accounting | [Art schema](03-art/art-and-visual-production.md#master-pose), [terminology](03-art/art-and-visual-production.md#character-art-terminology), [runtime integration](02-technical/gameplay-runtime.md#art-contract), [probe acceptance](04-production/playtest-and-balance.md#modular-character-acceptance) |
 | Unity map authoring / Client–Dedicated source / validation | [Runtime pipeline](02-technical/gameplay-runtime.md#map-authoring-pipeline), [Art Editor workflow](03-art/art-and-visual-production.md#map-editor-workflow), [round-trip probes](04-production/playtest-and-balance.md#map-mob-vfx-validation) |
 | Mob Visual Definition / low-raster art / Asset Roles / Projectile Visual | [Runtime mob binding](02-technical/gameplay-runtime.md#mob-visual-definition), [mob Art](03-art/art-and-visual-production.md#mob-visual), [asset taxonomy](03-art/art-and-visual-production.md#asset-roles), [projectile boundary](02-technical/gameplay-runtime.md#projectile-visual) |
-| Early Kiếm/Cung và production readiness | [Roadmap](04-production/roadmap.md), [protocol](04-production/playtest-and-balance.md#early-two-class-probe) |
+| Early Kiếm/Cung và production readiness | [Kế hoạch triển khai](04-production/roadmap.md), [protocol](04-production/playtest-and-balance.md#early-two-class-probe) |
 | Phong cách art đã duyệt / raster pose-offset / tự vẽ và mượn tạm cho demo | [Chuẩn art](03-art/art-and-visual-production.md#approved-art-direction), [canvas/PPU](03-art/art-and-visual-production.md#art-integration), [demo policy](00-development/tooling-and-assets.md#demo-art-policy) |
 
+<a id="glossary"></a>
 
-## Glossary
+## Thuật ngữ dùng trong tài liệu
 
 | Thuật ngữ | Nghĩa dùng trong docs |
 | --- | --- |
+| S1 / S2 / S3 | Ba ô kỹ năng: nhập môn, tiến cảnh và đại chiêu; học chiêu mới vẫn giữ chiêu cũ |
+| Primary / Secondary | Mục tiêu chính / mục tiêu phụ của một đòn |
+| Cast / Windup / HitMoment / Recovery | Thi triển / lấy đà / thời điểm xét trúng / hồi thế |
+| Food / Potion | Thức ăn hồi theo thời gian / bình hồi phục dùng tức thì |
+| Target-based / propagation | Chọn mục tiêu theo luật của kỹ năng / cách xác định các mục tiêu bị lan |
+| Gate / probe / fixture | Mốc kiểm để chuyển bước / phép thử / tình huống và dữ liệu dựng sẵn để kiểm |
+| Sprite / pose / offset / raster | Ảnh nhân vật hoặc mảnh ảnh / tư thế / độ lệch vị trí / hình điểm ảnh |
+| Rig / socket / VFX | Bộ khung hoặc quy ước ghép hình / điểm gắn như tay cầm / hiệu ứng hình ảnh |
+| Spawn / respawn / despawn | Sinh quái / hồi sinh / loại khỏi thế giới đang chạy |
+| Loot / entitlement / receipt | Đồ rơi / quyền nhận đã được cấp / biên nhận để xử lý yêu cầu lặp an toàn |
 | Authority | Thành phần có quyền quyết định một loại state/result |
 | Master Pose Schema | Contract pose/anchors dữ liệu dùng chung, không sprite; [Art owner](03-art/art-and-visual-production.md#master-pose) |
 | Pose Template Sheet | Reference sheet artist dùng khi vẽ theo schema; không runtime body layer |
@@ -143,7 +156,7 @@ Evidence trái design phải thành finding để owner quyết định, không 
 
 <a id="open-decision-index"></a>
 
-## Open Decision Index
+## Các quyết định còn mở
 
 Index chỉ dẫn nơi quyết định; không giữ options hoặc gameplay values.
 
@@ -168,7 +181,7 @@ Index chỉ dẫn nơi quyết định; không giữ options hoặc gameplay val
 | QUEST-RNG | TUNABLE / OPEN | Collection quantities/rates và natural-hunt pacing? | [Quest](01-design/quests-and-narrative.md#quest-collection), [Q8 probe](04-production/playtest-and-balance.md#q8-01--natural-hunt--contribution--population-chưa-chạy) | QUEST-03/G-C/T |
 | Q11 | CURRENT direction / NEEDS USER LOCK | Start/gate, material/consume, level, maps/positions/order, endpoint/final gate action? | [Quest](01-design/quests-and-narrative.md#q11-restoration) | G-B/content review trước authoring |
 | LOOT-02 | TUNABLE / OPEN | One-outcome weights/income và Linh Gold rounding? | [Items](01-design/items-and-economy.md#regular-loot-outcome), [EV](04-production/playtest-and-balance.md#loot-model-transition) | G-C/F |
-| INV-UX | CURRENT planned / OPEN scope | Ordinary canDiscard và Split/Sort/Discard shipment P0/P1? | [Items](01-design/items-and-economy.md#inventory-ux-policy), [Roadmap](04-production/roadmap.md#map-info-work-package) | Slice1/3/4; scope review |
+| INV-UX | CURRENT planned / OPEN scope | Ordinary canDiscard và Split/Sort/Discard shipment P0/P1? | [Items](01-design/items-and-economy.md#inventory-ux-policy), [Kế hoạch triển khai](04-production/roadmap.md#map-info-work-package) | Slice1/3/4; scope review |
 | MAP-INFO | CURRENT direction / ENGINEERING recommendation / OPEN visual | Count encoding/lifecycle/replication và labels/layout? | [World](01-design/world-and-content.md#map-population-info), [Runtime](02-technical/gameplay-runtime.md#map-info-runtime), [Art](03-art/art-and-visual-production.md#activefocus--map-info--inventory-visual-sync--current-direction) | Slice5/8/G-N |
 | RNG-DURABILITY | OPEN engineering spike | Schema/retention/TTL, pre-handoff crash và staged batch delivery? | [Online](02-technical/online-and-persistence.md#identity-death-receipts) | G-D |
 

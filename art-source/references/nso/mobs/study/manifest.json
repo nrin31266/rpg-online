@@ -245,7 +245,7 @@
       "frames": [],
       "move": [],
       "attack": [],
-      "reference_for": "Nấm Linh",
+      "reference_for": "Nấm Yêu",
       "game_level": 2,
       "game_role": "normal",
       "assets": [
@@ -322,7 +322,7 @@
       "unique_composed_pixels": 3,
       "review_sample_count": 96,
       "review_period_samples": 48,
-      "game_name": "Nấm Linh"
+      "game_name": "Nấm Yêu"
     },
     "178": {
       "name": "Sói xanh",
@@ -334,7 +334,7 @@
       "frames": [],
       "move": [],
       "attack": [],
-      "reference_for": "Sói Sương",
+      "reference_for": "Sương Lang",
       "game_level": 4,
       "game_role": "normal",
       "assets": [
@@ -419,7 +419,7 @@
       "unique_composed_pixels": 5,
       "review_sample_count": 96,
       "review_period_samples": 48,
-      "game_name": "Sói Sương"
+      "game_name": "Sương Lang"
     },
     "131": {
       "name": "Giao long tướng",
@@ -431,7 +431,7 @@
       "frames": [],
       "move": [],
       "attack": [],
-      "reference_for": "Trúc Giáp Yêu",
+      "reference_for": "Trúc Giáp Thú",
       "game_level": 8,
       "game_role": "normal",
       "assets": [
@@ -508,7 +508,7 @@
       "unique_composed_pixels": 3,
       "review_sample_count": 96,
       "review_period_samples": 48,
-      "game_name": "Trúc Giáp Yêu"
+      "game_name": "Trúc Giáp Thú"
     },
     "134": {
       "name": "Huyền nhãn phong",
@@ -1596,7 +1596,7 @@
           14
         ]
       ],
-      "reference_for": "Đoạt Mạch Đạo Tặc",
+      "reference_for": "Đoạt Mạch Tặc",
       "game_level": 13,
       "game_role": "normal",
       "assets": [
@@ -2009,7 +2009,7 @@
       "unique_composed_pixels": 15,
       "review_sample_count": 288,
       "review_period_samples": 144,
-      "game_name": "Đoạt Mạch Đạo Tặc"
+      "game_name": "Đoạt Mạch Tặc"
     },
     "203": {
       "name": "Đại Lực Sĩ",
@@ -3697,7 +3697,7 @@
           12
         ]
       ],
-      "reference_for": "Cổ Môn Đao Vệ",
+      "reference_for": "Cổ Ấn Đao Vệ",
       "game_level": 20,
       "game_role": "normal",
       "assets": [
@@ -4150,7 +4150,142 @@
       "unique_composed_pixels": 14,
       "review_sample_count": 96,
       "review_period_samples": 48,
-      "game_name": "Cổ Môn Đao Vệ"
+      "game_name": "Cổ Ấn Đao Vệ",
+      "frame_overrides": {
+        "6": [
+          {
+            "dx": 23,
+            "dy": -106,
+            "onTop": 0,
+            "id": 31,
+            "flip": 0
+          },
+          {
+            "dx": -38,
+            "dy": -29,
+            "onTop": 0,
+            "id": 30,
+            "flip": 0
+          },
+          {
+            "dx": -35,
+            "dy": -73,
+            "onTop": 0,
+            "id": 14,
+            "flip": 0
+          },
+          {
+            "dx": -6,
+            "dy": -69,
+            "onTop": 0,
+            "id": 10,
+            "flip": 0
+          },
+          {
+            "dx": -23,
+            "dy": -31,
+            "onTop": 0,
+            "id": 15,
+            "flip": 0
+          },
+          {
+            "dx": 14,
+            "dy": -57,
+            "onTop": 0,
+            "id": 17,
+            "flip": 0
+          }
+        ],
+        "7": [
+          {
+            "dx": 23,
+            "dy": -106,
+            "onTop": 0,
+            "id": 31,
+            "flip": 0
+          },
+          {
+            "dx": -38,
+            "dy": -29,
+            "onTop": 0,
+            "id": 30,
+            "flip": 0
+          },
+          {
+            "dx": -35,
+            "dy": -73,
+            "onTop": 0,
+            "id": 14,
+            "flip": 0
+          },
+          {
+            "dx": -6,
+            "dy": -69,
+            "onTop": 0,
+            "id": 10,
+            "flip": 0
+          },
+          {
+            "dx": -23,
+            "dy": -31,
+            "onTop": 0,
+            "id": 15,
+            "flip": 0
+          },
+          {
+            "dx": 15,
+            "dy": -69,
+            "onTop": 0,
+            "id": 18,
+            "flip": 0
+          }
+        ],
+        "8": [
+          {
+            "dx": 23,
+            "dy": -106,
+            "onTop": 0,
+            "id": 31,
+            "flip": 0
+          },
+          {
+            "dx": -38,
+            "dy": -29,
+            "onTop": 0,
+            "id": 30,
+            "flip": 0
+          },
+          {
+            "dx": -35,
+            "dy": -73,
+            "onTop": 0,
+            "id": 14,
+            "flip": 0
+          },
+          {
+            "dx": -6,
+            "dy": -69,
+            "onTop": 0,
+            "id": 10,
+            "flip": 0
+          },
+          {
+            "dx": -23,
+            "dy": -31,
+            "onTop": 0,
+            "id": 15,
+            "flip": 0
+          },
+          {
+            "dx": 21,
+            "dy": -67,
+            "onTop": 0,
+            "id": 19,
+            "flip": 0
+          }
+        ]
+      },
+      "frame_override_note": "User-directed readability correction, 2026-11-07: source release poses 6/7/8 use torso region14 with hair but no separate visible face. Reuse attack head region10 at (-6,-69), after torso14 and before legs15; source frames/atlas are preserved. The head stays in caster body for near/far and both facings; only FX17/18/19 move to the target. Not a claim about the original live NSO client."
     },
     "141": {
       "name": "Hỏa Kỳ Lân",
@@ -6341,7 +6476,7 @@
       "duration_ms": 9600
     },
     "131-combat.gif": {
-      "sha256": "1680da0a698b96ec14a3e4288d7abe76a6f7333bf9e423e398af446cee65fbba",
+      "sha256": "1122204fdff5b9b9d441071a965e6cd18a6f5f7882abc9b8d0b5971155fd65d1",
       "frames": 50,
       "duration_ms": 8000
     },
@@ -6386,7 +6521,7 @@
       "duration_ms": 9600
     },
     "178-combat.gif": {
-      "sha256": "b40e1f6b9a80420c3e77267a212c52cfeb0217ff372cd0e83118d6d65d3f5467",
+      "sha256": "0e2b930a16914b7e9c82517b03ba8effc03371ceffa367ea258187bbdf4f7679",
       "frames": 50,
       "duration_ms": 8000
     },
@@ -6426,17 +6561,17 @@
       "duration_ms": 0
     },
     "218-actions.gif": {
-      "sha256": "253b73f2f2daf404c158403344e89244e6a6a8e5c52b82c69f3502fc92b2f4dc",
+      "sha256": "d9ae50e8575ee1ac46d676caea3cdb815e7e9df10aa84e6f1aae79ab9053eee7",
       "frames": 96,
       "duration_ms": 9600
     },
     "218-combat.gif": {
-      "sha256": "628bf16412257f42b012bc805ee9cba3db29c3757daa4e94a4350d0a545b0211",
+      "sha256": "4d0bfbb4489740575c90b1fa454d6b46f31cd83bf3de4abbfbd04998794880f0",
       "frames": 40,
       "duration_ms": 8000
     },
     "218-frames.png": {
-      "sha256": "bb01993512d670acb09589899e7fdcdc285cb66129dd4bca5b4637e82b533afb",
+      "sha256": "0d1357b66a9d864ecb7fb6551358fdd15afa1139b54dc2c93b06fccb2a89f3de",
       "frames": 1,
       "duration_ms": 0
     },
@@ -6446,7 +6581,7 @@
       "duration_ms": 28800
     },
     "222-combat.gif": {
-      "sha256": "7d34b13c2d185dab1ebf03d629ddceb431f45d680fd7e7761e90d68070a5eb2e",
+      "sha256": "b4944043ed3d505897cdb4a8627ab1203e708f89324795c0b5f347d9675af6bd",
       "frames": 42,
       "duration_ms": 8000
     },
@@ -6461,7 +6596,7 @@
       "duration_ms": 9600
     },
     "53-combat.gif": {
-      "sha256": "0410f60c8de0878d8f491f91e3caa1999acadd29b4802cbb00d7010ff0dc6f48",
+      "sha256": "1d884bbeb30772b08268e21f47f1f80a4b855410135059ae06e1f169f9aa4fed",
       "frames": 50,
       "duration_ms": 8000
     },
@@ -6471,12 +6606,12 @@
       "duration_ms": 0
     },
     "combat-overview.png": {
-      "sha256": "d62e2a54e56ce29da9c41dcd1b99444abbf8fe36580ada628633efad45f76d0e",
+      "sha256": "9016997128bffc4f31eb469dc38238e672530e9dc4f2483c19c7a7c800e52372",
       "frames": 1,
       "duration_ms": 0
     },
     "overview.png": {
-      "sha256": "16803a328328346c2e15143173300885b9c191da984ff1afbd8b1a7e18edc431",
+      "sha256": "de00cc3dd6adf6faf5f03e6430701ae4c5ad9f1f5958d41b928518856b901b34",
       "frames": 1,
       "duration_ms": 0
     }

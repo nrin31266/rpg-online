@@ -1,6 +1,6 @@
 # Công cụ và sản xuất asset
 
-Owner của lựa chọn công cụ, đường đi file và cách team kiểm mẫu. [Art](../03-art/art-and-visual-production.md) giữ visual contracts; [Playtest](../04-production/playtest-and-balance.md) giữ ca nghiệm thu, không chép lại catalog ở đây.
+Tài liệu hướng dẫn chọn công cụ, lưu nguồn, xuất file và kiểm mẫu. [Mỹ thuật](../03-art/art-and-visual-production.md) quy định hình ảnh; [Playtest](../04-production/playtest-and-balance.md) quy định cách nghiệm thu.
 
 <a id="bo-cong-cu"></a>
 
@@ -72,7 +72,9 @@ Không ghi API key, signed download URL có token hoặc base64 vào record. Art
 
 Mỗi phần mượn có record `borrowed-demo`: asset IDs, nguồn/tác giả hoặc hash pack, quyền đã kiểm/chưa xác minh, phần đã sửa, nơi dùng trong scene/definition/skill, người phụ trách và phần dự kiến tự vẽ/thay. Dùng credit trong báo cáo/credit demo; không gán license Huyền Lộ hoặc ghi là tự vẽ. Thay asset giữ stable IDs/mapping khi phù hợp, kiểm lại alpha/scale/anchor/clock, không đổi combat logic cho vừa effect mượn.
 
-Ưu tiên art riêng cho player/default outfit, trang bị và mob/map của slice; effect khó có thể mượn lâu hơn để kịp demo. Deadline quyết phần polish tự vẽ tiếp, không bỏ readability/telegraph hoặc thông tin nguồn. Trước phân phối bản build công khai/thương mại, kiểm quyền cho phạm vi đó hoặc thay phần chưa rõ quyền; trạng thái demo không tự thành release-ready. Không import cả research dump, custom skills hoặc asset không dùng.
+Ưu tiên art riêng cho player/default outfit, trang bị và mob/map của slice; effect khó có thể mượn lâu hơn để kịp demo. Deadline quyết phần polish tự vẽ tiếp, không bỏ readability/telegraph hoặc thông tin nguồn. Trước phân phối bản build công khai/thương mại, kiểm quyền cho phạm vi đó hoặc thay phần chưa rõ quyền; trạng thái demo không tự thành release-ready.
+
+Không import cả research dump, custom skills hoặc asset không dùng.
 
 ## PixelLab
 
