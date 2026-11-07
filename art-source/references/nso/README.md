@@ -63,6 +63,10 @@ Sói178 đã bỏ pose phản ứng/chết4 khỏi mọi loop chạy/encounter/m
 Lớp: quái → carry → lower → upper → head → vũ khí action → source VFX 0→1→2 → tên → impact. Đầu trên tay và điểm ngắm theo silhouette là chỉnh theo yêu cầu; Bù nhìn ngắm bia ngực (chân −45 px). Impact vẫn neo chân. Xem [SOURCE](SOURCE.md).
 Nhịp 100 ms để xem; giữ chuyển động homing/mốc resolve client, thêm một mẫu tên chạm tâm ngắm. Ba mục tiêu dùng một projectile chính rồi cùng impact; không damage/Hit/Death giả.
 
+## Map nguồn để nghiên cứu cách ghép
+
+[Thư viện map nguồn](maps/README.md) có **160 ảnh toàn ma trận**, tên `ID-ten-map.png`, cùng ma trận của đủ 177 ID local: 156 ảnh dùng atlas nguồn, bốn ảnh khôi phục atlas từ ma trận trùng hoàn toàn. [Mục lục toàn bộ](maps/CATALOG.md) ghi rõ 17 map còn thiếu atlas. [Tổng quan](maps/overview/README.md) chia đủ 160 ảnh thành 11 nhóm/25 trang, mỗi ID xuất hiện một lần; [tám mẫu đề xuất](maps/overview/recommended.png) cắt gần để đọc cấu trúc. Các biến thể cùng kiểu vẫn giữ. Đất/đá/cột dưới nước và lượt vẽ foreground theo nhánh client gốc; map 26/38 có ghi chú riêng về tọa độ `uwt` đáng nghi. **Chưa dựng hoặc duyệt tám map Huyền Lộ.** Nền xa và các phần động chưa tái hiện; giới hạn nằm ở trang bộ map.
+
 ## Dựng và kiểm
 
 Từ root repo, cần Python/Pillow và Aseprite CLI; lệnh `verify.py` không cần nguồn local:
@@ -71,6 +75,7 @@ Từ root repo, cần Python/Pillow và Aseprite CLI; lệnh `verify.py` không 
 python art-source/references/nso/tools/build.py
 python art-source/references/nso/tools/mob_study.py
 python art-source/references/nso/tools/verify.py
+python art-source/references/nso/tools/map_reference.py --verify
 python tools/check_doc_links.py
 git diff --check
 ```
