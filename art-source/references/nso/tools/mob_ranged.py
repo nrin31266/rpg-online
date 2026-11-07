@@ -184,10 +184,13 @@ def scene(mid, mob, binding, images, origin, actors, effects, tick, ranged=False
 def render(data):
     poses, parts, effects, *_ = build.load()
     build.ASSETS["mobs"].update(data["assets"])
-    actors = {pose: ImageOps.mirror(build.compose(build.actor(pose, poses, parts, weapon=12,
-                      origin=(120, 170)), size=(240, 190))) for pose in (0, 21)}
+    data["combat_probes"]["target_outfits"] = {
+        mid: build.BASE_OUTFITS[i % len(build.BASE_OUTFITS)] for i, mid in enumerate(MODELS)}
     overview = Image.new("RGB", (WIDTH * 3, (HEIGHT + 40) * 3), build.BG)
     for index, mid in enumerate(MODELS):
+        outfit = data["combat_probes"]["target_outfits"][mid]
+        actors = {pose: ImageOps.mirror(build.compose(build.actor(pose, poses, parts, weapon=12,
+                          origin=(120, 170), outfit=outfit), size=(240, 190))) for pose in (0, 21)}
         mob = data["selection"][mid]
         binding = data["combat_probes"]["bindings"][mid]
         images, origin = mob_study.canvases(mob_study.pose_draws(mob))
@@ -196,7 +199,7 @@ def render(data):
         for mirrored in (False, True):
             for tick in range(PERIOD):
                 frame = Image.new("RGB", (WIDTH * 2, HEIGHT + 60), build.BG)
-                ImageDraw.Draw(frame).text((15, 12), f"{mid} {mob['game_name']} — gần / xa", font=build.FONT, fill="white")
+                ImageDraw.Draw(frame).text((15, 12), f"{mid} {mob['game_name']} — gần / xa / bộ {outfit}", font=build.FONT, fill="white")
                 for column, ranged in enumerate((False, True)):
                     frame.paste(scene(mid, mob, binding, images, origin, actors, effects[50], tick, ranged, mirrored, layers), (column * WIDTH, 60))
                 frames.append(frame)
@@ -204,7 +207,7 @@ def render(data):
                        duration=100, loop=0, disposal=2)
         peak = 17 if binding["kind"] == "projectile" else RELEASE
         cell = Image.new("RGB", (WIDTH, HEIGHT + 40), build.BG)
-        ImageDraw.Draw(cell).text((15, 8), f"{mid} {mob['game_name']}", font=build.FONT, fill="white")
+        ImageDraw.Draw(cell).text((15, 8), f"{mid} {mob['game_name']} / bộ {outfit}", font=build.FONT, fill="white")
         cell.paste(scene(mid, mob, binding, images, origin, actors, effects[50], peak, True, layers=layers), (0, 40))
         overview.paste(cell, (index % 3 * WIDTH, index // 3 * (HEIGHT + 40)))
     overview.save(mob_study.FOLDER / "combat-overview.png")

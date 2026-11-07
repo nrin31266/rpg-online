@@ -15,9 +15,9 @@ from build import HERE, pixel_hash, sha
 
 def main():
     data = json.loads((HERE / "manifest.json").read_text())
-    build.load()
+    poses, parts, *_ = build.load()
     assert set(data["assets"]) == {"fragments", "mobs"}
-    assert len(data["assets"]["fragments"]) == 191 and len(data["assets"]["mobs"]) == 10
+    assert len(data["assets"]["fragments"]) == 245 and len(data["assets"]["mobs"]) == 10
     asset_paths = set()
     for group, entries in data["assets"].items():
         for key, entry in entries.items():
@@ -32,6 +32,34 @@ def main():
     print(f"PASS {len(asset_paths)} selected source PNGs: hashes, dimensions, provenance, no extra/missing files")
     assert data["density"] == data["coordinate_scale"] == 3
     assert len(data["poses"]) == 30 and data["head_parts"] == [2, 23, 24, 25]
+    assert data["outfits"] == build.OUTFITS and data["default_outfit"] == "default"
+    assert {"0", "1"} <= data["parts"].keys()
+    assert data["base_outfits"] == list(build.BASE_OUTFITS)
+    assert set(data["masters"]) == {"character-default", "character-A1", "character-A7", "character-mix", "sword", "bow", "mobs"}
+    for outfit in build.BASE_OUTFITS:
+        master = data["masters"]["character-" + outfit]
+        assert {f"{outfit}-pose-ids-00-29", f"{outfit}-left-pose-ids-00-29"} <= {
+            tag["name"] for tag in master["tags"]}
+        assert len(master["durations"]) == 106
+        for page, size in {"poses": (1152, 1120), "heads": (768, 672), "facing": (768, 448),
+                           "layers": (768, 224), "carry": (768, 224)}.items():
+            with Image.open(HERE / f"character/{outfit}-{page}.png") as sheet:
+                assert sheet.size == size
+                if page == "poses":
+                    for pose in range(30):
+                        x, y = pose % 6 * 192, pose // 6 * 224 + 26
+                        frame = build.actor(pose, poses, parts, outfit=outfit)
+                        image = build.compose(frame, (192, 192), (384, 436))
+                        expected = Image.new("RGB", image.size, build.BG)
+                        expected.paste(image, (0, 0), image)
+                        assert sheet.crop((x, y, x + 192, y + 192)).tobytes() == expected.tobytes(), (outfit, pose)
+    mixes = data["masters"]["character-mix"]
+    assert sum(tag["name"].endswith("-mix-poses") for tag in mixes["tags"]) == 6
+    assert len(mixes["durations"]) == 30
+    for weapon in (12, 14):
+        actions = sorted(((int(pid), a) for pid, a in data["actions"].items() if a["weapon"] == weapon),
+                         key=lambda pair: (pair[1]["unlock_level"], pair[0]))
+        assert [a["outfit"] for _, a in actions] == ["default", "A1", "A7"] * 4
     assert set(map(int, data["actions"])) == {0, 1, 2, 3, 4, 5, 16, 17, 18, 19, 20, 35, 37, 38, 40, 45, 46, 50, 52, 55, 58, 61, 64, 67}
     assert sum(a["weapon"] == 12 for a in data["actions"].values()) == 12
     assert sum(a["weapon"] == 14 for a in data["actions"].values()) == 12
@@ -44,6 +72,7 @@ def main():
     assert data["actions"]["67"]["target_feet"] == [[885, 600]]
     assert set(data["skill_scope"]["unpainted_templates"]) == {"2", "8", "29", "35", "55"}
     assert len(data["encounters"]) == 6 and set(data["mob_selection"]) == {"0", "53", "178", "134"}
+    assert {e["outfit"] for e in data["encounters"].values()} == build.OUTFITS.keys() - set(build.BASE_OUTFITS)
     assert data["mob_selection"]["178"]["review_cycle"] == [0, 1, 2, 3]
     assert set(data["alpha_exceptions"]) == {"222", "247", "248", "250", "301", "878", "1038"}
     assert {pid for pid, a in data["actions"].items() if not a["fly"]} == {"52", "55", "58", "61", "64", "67"}
@@ -55,6 +84,7 @@ def main():
             fly = action["fly_preview"]
             assert fly["branch"] == "fly" and fly["source_origin"] == [480, 528] and fly["ground_y"] == 600
             if action["type"] == 1:
+                assert fly["outfit"] == action["outfit"]
                 assert action["source_origin"] == [480, 600]
                 lift = 72 if action["weapon"] == 12 else 0
                 assert fly["target_feet"] == [[x, y - lift] for x, y in action["target_feet"]]
@@ -84,7 +114,7 @@ def main():
     media = {str(p.relative_to(HERE)) for folder in ("character", "combat", "mobs", "editable")
              for p in (HERE / folder).iterdir() if p.is_file()}
     assert media == set(data["outputs"]), ("Unselected/missing outputs", media ^ set(data["outputs"]))
-    assert len(media) == 45 and sum(name.endswith(".gif") for name in media) == 33
+    assert len(media) == 61 and sum(name.endswith(".gif") for name in media) == 33
     assert "combat/kage-bunshin-55.gif" not in media
     for path in (HERE / "README.md", HERE / "SOURCE.md"):
         for target in re.findall(r"\[[^\]\n]*\]\(([^)\s]+)\)", path.read_text()):

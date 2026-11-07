@@ -193,6 +193,48 @@ class PainterChecks(unittest.TestCase):
         _, _, timing = self.fixture(67, [{"arrowId": 1, "adx": 85}], True)
         self.assertEqual(timing["target_feet"], [(885, 600)])
 
+    def test_selected_outfits_replace_both_channels_and_never_reuse_orange_tumble(self):
+        poses, parts, *_ = build.load()
+        for outfit, binding in build.OUTFITS.items():
+            for pose in range(30):
+                frame = build.actor(pose, poses, parts, outfit=outfit)
+                rendered = 7 if outfit != "default" and pose in (8, 9, 10, 11) else pose
+                self.assertEqual((frame["outfit"], frame["render_pose"]), (outfit, rendered))
+                draws = {d["role"]: d for d in frame["draws"]}
+                for role, channel in (("upper", 2), ("lower", 1)):
+                    expected = parts[binding[role]][1][poses[rendered][channel][0]]["id"]
+                    if build.fragment(expected).getbbox():
+                        self.assertEqual(draws[role]["image"], expected)
+                    else:
+                        self.assertNotIn(role, draws)
+                if outfit != "default":
+                    self.assertNotIn(draws["head"]["image"], (1, 2, 3, 4))
+
+    def test_original_default_pixels_and_spin_are_preserved(self):
+        poses, parts, *_ = build.load()
+        expected = {0: "b577e4c73d3f04a2c8c28ecf946d9beeaa712e47d96e639998be318443ee8620",
+                    8: "740fcabc1454071d1cbcc3cbd02e9403b553bb1659b4af862066b1c82dae7287",
+                    11: "b253ee0a8eb2127f69e561fae8977404f598df4df3d67e15e391a6984c1d8109"}
+        for pose, digest in expected.items():
+            frame = build.actor(pose, poses, parts)
+            self.assertEqual(frame["render_pose"], pose)
+            self.assertEqual(build.pixel_hash(build.compose(frame, (192, 192), (384, 436))), digest)
+
+    def test_outfit_is_stable_through_stand_fly_impact_and_recovery(self):
+        poses, parts, effects, arrows, skills, _ = build.load()
+        for outfit in build.OUTFITS:
+            for pid in (0, 16):
+                for branch in ("stand", "fly"):
+                    miss, hit, timing = build.encounter(pid, 0, 1, poses, parts, effects, arrows, skills,
+                                                        branch, outfit=outfit)
+                    self.assertEqual(timing["outfit"], outfit)
+                    for frame in miss + hit:
+                        self.assertEqual(frame["outfit"], outfit)
+                        for role, channel in (("upper", 2), ("lower", 1)):
+                            draw = next(d for d in frame["draws"] if d["role"] == role)
+                            index = poses[frame["render_pose"]][channel][0]
+                            self.assertEqual(draw["image"], parts[build.OUTFITS[outfit][role]][1][index]["id"])
+
 
 if __name__ == "__main__":
     unittest.main()

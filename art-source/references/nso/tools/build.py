@@ -29,6 +29,15 @@ FONT = ImageFont.truetype("/usr/share/fonts/dejavu-sans-fonts/DejaVuSans.ttf", 1
 SOURCES, EXCEPTIONS, OUTPUTS, MASTERS, ASSETS = {}, {}, {}, {}, {}
 TEMPLATES = {}
 UNPAINTED = {}
+OUTFITS = {"default": {"upper": 1, "lower": 0, "name": "Bộ trắng gốc"},
+           "A1": {"upper": 7, "lower": 8, "name": "Lam võ phục"},
+           "A7": {"upper": 197, "lower": 198, "name": "Thái Dương Cốt Ngọc"}}
+BASE_OUTFITS = tuple(OUTFITS)
+for upper in BASE_OUTFITS:
+    for lower in BASE_OUTFITS:
+        if upper != lower:
+            OUTFITS[f"{upper}-{lower}"] = {"upper": OUTFITS[upper]["upper"], "lower": OUTFITS[lower]["lower"],
+                                         "name": f"Upper {upper} + Lower {lower}"}
 # nameDN sine lookup and nameCS direction bins, not a floating-point approximation.
 SINE = [0,18,36,54,71,89,107,125,143,160,178,195,213,230,248,265,282,299,316,333,350,367,384,400,416,433,449,465,481,496,512,527,543,558,573,587,602,616,630,644,658,672,685,698,711,724,737,749,761,773,784,796,807,818,828,839,849,859,868,878,887,896,904,912,920,928,935,943,949,956,962,968,974,979,984,989,994,998,1002,1005,1008,1011,1014,1016,1018,1020,1022,1023,1023,1024,1024]
 ANGLE_BINS = [0,15,37,52,75,105,127,142,165,195,217,232,255,285,307,322,345,370]
@@ -92,18 +101,21 @@ def add(frame, role, image_id, x, y, center=False):
     frame["draws"].append({"role": role, "image": image_id, "x": x, "y": y})
 
 
-def actor(pose, poses, parts, head=23, weapon=12, origin=ORIGIN):
-    frame = {"pose": pose, "head": head, "weapon": weapon, "duration": 100, "draws": []}
-    for role, ch, part_id in (("weapon-back", 3, weapon), ("lower", 1, 0),
-                              ("upper", 2, 1), ("head", 0, head)):
-        index, dx, dy = poses[pose][ch]
+def actor(pose, poses, parts, head=23, weapon=12, origin=ORIGIN, outfit="default"):
+    # Source 8..11 bakes the orange body into Head; hold the selected outfit's ascent pose instead.
+    render_pose = 7 if outfit != "default" and pose in (8, 9, 10, 11) else pose
+    frame = {"pose": pose, "render_pose": render_pose, "head": head, "weapon": weapon,
+             "outfit": outfit, "duration": 100, "draws": []}
+    for role, ch, part_id in (("weapon-back", 3, weapon), ("lower", 1, OUTFITS[outfit]["lower"]),
+                              ("upper", 2, OUTFITS[outfit]["upper"]), ("head", 0, head)):
+        index, dx, dy = poses[render_pose][ch]
         p = parts[part_id][1][index]
         add(frame, role, p["id"], origin[0] + (dx + p["dx"]) * SCALE,
             origin[1] + (-dy + p["dy"]) * SCALE)
     return frame
 
 
-def action(pid, poses, parts, effects, skills, branch="stand"):
+def action(pid, poses, parts, effects, skills, branch="stand", outfit="default"):
     active, frames = {}, []
     origin = FLY_ORIGIN if branch == "fly" else ORIGIN
     entries = skills[pid][branch]
@@ -114,7 +126,7 @@ def action(pid, poses, parts, effects, skills, branch="stand"):
         if not entry and pid == 2 and branch == "fly":
             # shortcut: Fly omits the final swing poses; map its Stand tail 17..20 to air 26..29 for art review.
             pose = skills[pid]["stand"][min(step, len(skills[pid]["stand"]) - 1)]["status"] + 9
-        frame = actor(pose, poses, parts, weapon=TEMPLATES[pid]["weapon"], origin=origin)
+        frame = actor(pose, poses, parts, weapon=TEMPLATES[pid]["weapon"], origin=origin, outfit=outfit)
         frame["source_step"] = step if entry else None
         if entry:
             for ch in range(3):
@@ -268,8 +280,8 @@ def arrow_path(entry, arrow_ids, mid, x, foot, origin=ORIGIN):
     raise AssertionError("Arrow timeout did not resolve")
 
 
-def encounter(pid, mid, count, poses, parts, effects, arrows, skills, branch="stand"):
-    raw = action(pid, poses, parts, effects, skills, branch)
+def encounter(pid, mid, count, poses, parts, effects, arrows, skills, branch="stand", outfit="default"):
+    raw = action(pid, poses, parts, effects, skills, branch, outfit=outfit)
     origin = FLY_ORIGIN if branch == "fly" else ORIGIN
     entries = skills[pid][branch]
     releases = [i for i, s in enumerate(entries) if s["arrowId"]]
@@ -310,7 +322,7 @@ def encounter(pid, mid, count, poses, parts, effects, arrows, skills, branch="st
     miss, landed = [], []
     for tick in range(length):
         f = raw[tick] if tick < len(raw) else actor(12 if branch == "fly" else 0, poses, parts,
-                                                   weapon=TEMPLATES[pid]["weapon"], origin=origin)
+                                                   weapon=TEMPLATES[pid]["weapon"], origin=origin, outfit=outfit)
         empty, target = dict(f, draws=list(f["draws"])), dict(f, draws=list(f["draws"]))
         if raised_target:
             target["target_platform"] = [target_x - mob_image(mid, 0).width // 2 - 12,
@@ -342,7 +354,7 @@ def encounter(pid, mid, count, poses, parts, effects, arrows, skills, branch="st
     assert any(d["role"] == "target-impact" for d in landed[hit]["draws"])
     if ranged:
         assert all(not any(d["role"] == "projectile" for d in f["draws"]) for f in landed[impact_steps[-1]:])
-    return miss, landed, {"paint": pid, "mob": mid, "targets": count,
+    return miss, landed, {"paint": pid, "mob": mid, "targets": count, "outfit": outfit,
         "release_steps": releases, "contact_step": hit, "impact_steps": impact_steps,
         "source_origin": origin, "ground_y": ORIGIN[1],
         "target_aim": list(target_aim(mid, target_x, foot)) if ranged else None,
@@ -383,7 +395,8 @@ def gif(path, frames, title, counterpart=None, labels=("Không mục tiêu", "Tr
     for n, f in enumerate(frames):
         canvas = Image.new("RGB", (width * (2 if counterpart else 1), height + 84), BG)
         d = ImageDraw.Draw(canvas)
-        d.text((12, 7), title, font=FONT, fill="#f5e8d2")
+        d.text((12, 7), title + (f" / bộ {f['outfit']}" if f.get("outfit") else ""),
+               font=FONT, fill="#f5e8d2")
         if not counterpart and len(labels) == 1:
             d.text((12, 28), labels[0], font=FONT, fill="white")
         for column, frame in enumerate((f, counterpart[n]) if counterpart else (f,)):
@@ -450,7 +463,6 @@ def master(name, cases, character=False):
 def main():
     WORK.mkdir(exist_ok=True)
     poses, parts, effects, arrows, skills, mobs = load()
-    character = {}
     crop = (ORIGIN[0] - 96, ORIGIN[1] - 164)
     def pose_image(f):
         for d in f["draws"]:
@@ -458,36 +470,60 @@ def main():
             assert crop[0] <= d["x"] and d["x"] + im.width <= crop[0] + 192
             assert crop[1] <= d["y"] and d["y"] + im.height <= crop[1] + 192
         return compose(f, (192, 192), crop)
-    all_poses = [actor(i, poses, parts) for i in range(30)]
-    character["pose-ids-00-29"] = all_poses
-    character["left-pose-ids-00-29"] = [mirror(f) for f in all_poses]
-    for h in (2, 23, 24, 25):
-        for p in range(30):
-            f = actor(p, poses, parts, h)
-            assert pose_image(mirror(f)).tobytes() == ImageOps.mirror(pose_image(f)).tobytes()
-    board(HERE / "character/poses.png", [(f"Pose {i:02d}", pose_image(f)) for i, f in enumerate(all_poses)], 6)
+    all_poses = {outfit: [actor(i, poses, parts, outfit=outfit) for i in range(30)] for outfit in BASE_OUTFITS}
+    movement = {"idle": [0] * 5 + [1] * 10, "run": list(range(2, 7)),
+                "jump-fall": [7, 8, 9, 10, 11, 12], "reaction-21": [0, 21, 21, 0]}
+    movement_frames = {name: [] for name in movement}
+    for outfit, outfit_poses in all_poses.items():
+        character = {}
+        pose_cells, facing, layer_cells, heads = [], [], [], []
+        character[outfit + "-pose-ids-00-29"] = outfit_poses
+        character[outfit + "-left-pose-ids-00-29"] = [mirror(f) for f in outfit_poses]
+        for h in (2, 23, 24, 25):
+            for pose in range(30):
+                f = actor(pose, poses, parts, h, outfit=outfit)
+                assert pose_image(mirror(f)).tobytes() == ImageOps.mirror(pose_image(f)).tobytes()
+        pose_cells.extend((f"P{i:02d}" + (" → P07 (thiếu)" if outfit != "default" and 8 <= i <= 11 else ""),
+                           pose_image(f)) for i, f in enumerate(outfit_poses))
+        heads.extend((f"{outfit} Head {h} / pose {pose}", actor(pose, poses, parts, h, outfit=outfit))
+                     for pose in (0, 4, 18) for h in (2, 23, 24, 25))
+        for name, ids in movement.items():
+            frames = [actor(i, poses, parts, outfit=outfit) for i in ids]
+            character[outfit + "-" + name] = frames
+            movement_frames[name].extend(frames)
+        outfit_carry = [actor(pose, poses, parts, weapon=w, outfit=outfit) for w in (12, 14) for pose in (0, 4)]
+        character[outfit + "-sword-bow-carry"] = outfit_carry
+        for pose in (0, 4, 7, 18):
+            im = pose_image(outfit_poses[pose])
+            facing.extend([(f"{outfit} P{pose} / right", im), (f"{outfit} P{pose} / left", ImageOps.mirror(im))])
+        layer_cells.extend((f"{outfit} / {role}", compose(outfit_poses[0], (192, 192), crop, role))
+                           for role in ("weapon-back", "lower", "upper", "head"))
+        board(HERE / f"character/{outfit}-poses.png", pose_cells, 6)
+        board(HERE / f"character/{outfit}-heads.png", [(f"Head {f['head']} / P{f['pose']:02d}", pose_image(f)) for _, f in heads], 4)
+        board(HERE / f"character/{outfit}-carry.png", [(f"Part {f['weapon']} / P{f['pose']:02d}", pose_image(f)) for f in outfit_carry], 4)
+        board(HERE / f"character/{outfit}-facing.png", facing, 4)
+        board(HERE / f"character/{outfit}-layers.png", layer_cells, 4)
+        character[outfit + "-head-comparison"] = [f for _, f in heads]
+        master("character-" + outfit, character, True)
     path = HERE / "character/idle.png"
-    pose_image(all_poses[0]).save(path)
+    pose_image(all_poses["default"][0]).save(path)
     record(path)
-    heads = [(f"Head {h} / pose {p}", actor(p, poses, parts, h)) for p in (0, 4, 18) for h in (2, 23, 24, 25)]
-    board(HERE / "character/heads.png", [(s, pose_image(f)) for s, f in heads], 4)
-    character["head-comparison"] = [f for _, f in heads]
-    for name, ids in {"idle": [0] * 5 + [1] * 10, "run": list(range(2, 7)),
-                      "jump-fall": [7, 8, 9, 10, 11, 12], "reaction-21": [0, 21, 21, 0]}.items():
-        frames = [actor(i, poses, parts) for i in ids]
+    for name, frames in movement_frames.items():
         gif(HERE / f"character/{name}.gif", frames, name)
-        character[name] = frames
-    carry = [actor(p, poses, parts, weapon=w) for w in (12, 14) for p in (0, 4)]
-    board(HERE / "character/carry.png", [(f"Part {f['weapon']} / pose {f['pose']}", pose_image(f)) for f in carry], 4)
-    character["sword-bow-carry"] = carry
-    facing = []
-    for p in (0, 4, 7, 18):
-        im = pose_image(all_poses[p])
-        facing.extend([(f"Pose {p} / right", im), (f"Pose {p} / left", ImageOps.mirror(im))])
-    board(HERE / "character/facing.png", facing, 4)
-    board(HERE / "character/layers.png", [(role, compose(all_poses[0], (192, 192), crop, role))
-                                         for role in ("weapon-back", "lower", "upper", "head")], 4)
-    master("character", character, True)
+    mix_cells, character = [], {}
+    for outfit, binding in OUTFITS.items():
+        if outfit in BASE_OUTFITS:
+            continue
+        character[outfit + "-mix-poses"] = [actor(pose, poses, parts, outfit=outfit) for pose in (0, 4, 7, 15, 18)]
+        samples = [actor(0, poses, parts, outfit=outfit),
+                   action(0, poses, parts, effects, skills, outfit=outfit)[2],
+                   action(16, poses, parts, effects, skills, outfit=outfit)[2]]
+        strip = Image.new("RGBA", (720, 240))
+        for column, f in enumerate(samples):
+            strip.alpha_composite(compose(f, (240, 240), (ORIGIN[0] - 110, ORIGIN[1] - 210)), (column * 240, 0))
+        mix_cells.append((binding["name"] + " / đứng · kiếm · cung", strip))
+    board(HERE / "character/mix.png", mix_cells, 2, (720, 268))
+    master("character-mix", character, True)
     mob_cases = {}
     for mid, label in MOBS.items():
         assert mobs[mid]["type"] == {0: 0, 53: 3, 178: 1, 134: 4}[mid]
@@ -496,19 +532,25 @@ def main():
         mob_cases[f"mob-{mid}"] = frames
     master("mobs", mob_cases)
     sword, bow, encounters, action_data = {}, {}, {}, {}
+    outfit_by_paint = {}
+    for weapon in (12, 14):
+        ordered = sorted((pid for pid in PAINTS if TEMPLATES[pid]["weapon"] == weapon),
+                         key=lambda pid: (TEMPLATES[pid]["unlock_level"], pid))
+        outfit_by_paint.update((pid, BASE_OUTFITS[i % len(BASE_OUTFITS)]) for i, pid in enumerate(ordered))
     for pid, name in sorted(PAINTS.items()):
+        outfit = outfit_by_paint[pid]
         if TEMPLATES[pid]["type"] == 1:
-            miss, hit, timing = encounter(pid, 0, 1, poses, parts, effects, arrows, skills)
+            miss, hit, timing = encounter(pid, 0, 1, poses, parts, effects, arrows, skills, outfit=outfit)
             if skills[pid]["fly"]:
-                _, fly, fly_timing = encounter(pid, 0, 1, poses, parts, effects, arrows, skills, "fly")
+                _, fly, fly_timing = encounter(pid, 0, 1, poses, parts, effects, arrows, skills, "fly", outfit=outfit)
         else:
-            hit = action(pid, poses, parts, effects, skills)
-            hit += [actor(0, poses, parts, weapon=TEMPLATES[pid]["weapon"])] * 4
+            hit = action(pid, poses, parts, effects, skills, outfit=outfit)
+            hit += [actor(0, poses, parts, weapon=TEMPLATES[pid]["weapon"], outfit=outfit)] * 4
             if skills[pid]["fly"]:
-                fly = action(pid, poses, parts, effects, skills, "fly")
-                fly += [actor(12, poses, parts, weapon=TEMPLATES[pid]["weapon"], origin=FLY_ORIGIN)] * 4
+                fly = action(pid, poses, parts, effects, skills, "fly", outfit=outfit)
+                fly += [actor(12, poses, parts, weapon=TEMPLATES[pid]["weapon"], origin=FLY_ORIGIN, outfit=outfit)] * 4
             timing = {"contact_step": None, "release_steps": [], "targets": 0,
-                      "timing": "Support/passive source paint only; no hostile target or impact inferred"}
+                      "outfit": outfit, "timing": "Support/passive source paint only; no hostile target or impact inferred"}
             if skills[pid]["fly"]:
                 fly_timing = dict(timing, branch="fly", source_origin=FLY_ORIGIN, ground_y=ORIGIN[1])
         if not skills[pid]["fly"]:
@@ -519,7 +561,7 @@ def main():
         if skills[pid]["fly"]:
             cases[name + "-fly"] = fly
         if pid == 52:
-            bow_clone = action(55, poses, parts, effects, skills) + [actor(0, poses, parts, weapon=14)] * 4
+            bow_clone = action(55, poses, parts, effects, skills, outfit=outfit_by_paint[55]) + [actor(0, poses, parts, weapon=14, outfit=outfit_by_paint[55])] * 4
             gif(HERE / f"combat/{name}.gif", hit, "Kage Bunshin / paint 52 + 55", bow_clone,
                 ("Kiếm • nguồn không có Fly", "Cung • nguồn không có Fly"), ground=True)
         elif pid != 55:
@@ -534,8 +576,10 @@ def main():
             radius = max(ORIGIN[0] - box[0], box[2] - ORIGIN[0])
             area, offset = (2 * radius, box[3] - box[1]), (ORIGIN[0] - radius, box[1])
             assert compose(mirror(f), area, offset).tobytes() == ImageOps.mirror(compose(f, area, offset)).tobytes()
-    for pid, mid, count in ((0, 0, 1), (16, 0, 1), (0, 178, 1), (16, 134, 1), (58, 53, 1), (20, 53, 3)):
-        miss, hit, timing = encounter(pid, mid, count, poses, parts, effects, arrows, skills)
+    mix_outfits = [outfit for outfit in OUTFITS if outfit not in BASE_OUTFITS]
+    for index, (pid, mid, count) in enumerate(((0, 0, 1), (16, 0, 1), (0, 178, 1), (16, 134, 1), (58, 53, 1), (20, 53, 3))):
+        outfit = mix_outfits[index]
+        miss, hit, timing = encounter(pid, mid, count, poses, parts, effects, arrows, skills, outfit=outfit)
         name = f"compare-{pid}-mob-{mid}-x{count}"
         gif(HERE / f"combat/{name}.gif", miss, f"Paint {pid} → {MOBS[mid]} ×{count}", hit, ground=True)
         (sword if pid in (0, 58) else bow)[name + "-miss"] = miss
@@ -548,12 +592,19 @@ def main():
             f = max(frames, key=lambda f: sum(image_for(d).width * image_for(d).height for d in f["draws"] if d["role"].startswith("source-vfx")))
             box = bounds(frames)
             im = compose(f, (box[2] - box[0], box[3] - box[1]), box[:2])
-            representatives.append((tag, im))
+            representatives.append((f"{f['outfit']} / {tag}", im))
         cell = (max(im.width for _, im in representatives) + 12, max(im.height for _, im in representatives) + 32)
-        board(HERE / f"combat/{name}-overview.png", representatives, 2, cell)
+        for page, start in enumerate(range(0, len(representatives), 6), 1):
+            board(HERE / f"combat/{name}-overview-{page}.png", representatives[start:start + 6], 2, cell)
     manifest = {"purpose": "Third-party NSO visual reference; not Huyen Lo production/combat evidence",
         "density": SCALE, "coordinate_scale": SCALE, "character_canvas": [192, 192],
         "default_head": 23, "head_parts": [2, 23, 24, 25], "poses": poses,
+        "outfits": OUTFITS, "base_outfits": BASE_OUTFITS, "default_outfit": "default",
+        "outfit_review": {"approved_date": "2026-11-07", "status": "approved-reference",
+            "skill_assignment": "Cycle original default/A1/A7 by unlock level within each class; Stand/Fly/recovery share the same outfit",
+            "character": "Original default retained, plus A1/A7: each covers30 requested poses, four heads, both facings, movement, reaction and carry; six cross-channel mixes add five representative poses each",
+            "encounters": "Each of the six miss/hit comparisons uses a different upper/lower mix for its complete action and recovery",
+            "tumble_override": "Default preserves source8..11; A1/A7/mixes render pose7 because source Head bakes an orange full body"},
         "skill_scope": {"max_unlock_level": 100, "unpainted_templates": UNPAINTED,
                         "excluded_paints": [70, 73], "shared_preview": {"55": "52"}},
         "review_overrides": {"body_order": "weapon-back/lower/upper/head; user requested face above arms",
@@ -564,7 +615,7 @@ def main():
             "effect_tail_pose": "Hold last source pose until tail ends; paint2 Fly maps omitted Stand tail poses17..20 to air26..29, then holds29",
             "branch_differences": {"4": "Fly starts effect33 at caster, Stand starts3; Fly14 vs Stand23 source entries, not missing artwork",
                                    "46": "Local Fly starts94 with offset0,0 vs Stand25,-2; review corrects Fly to25,-2, retaining caster-relative source VFX"}},
-        "source_issues": {"wolf178": "Source move0..4 includes reaction/death4; review excludes4, not an official source fix",
+        "source_issues": {"tumble8_11": "Head slots4..7 are orange full-body spin images1..4; upper/lower index0 usually blank; original default preserved, additional outfits/mixes hold pose7", "wolf178": "Source move0..4 includes reaction/death4; review excludes4, not an official source fix",
             "original_data": "Local server paint data is not verified Teamobi original data; JAR supplies painter logic, not bundled nj_skill",
             "46": "Forward ring zeroed in local Fly: visual inconsistency corrected in review; official intent unverified",
             "4": "Fly opener33 differs from Stand3; retained with source discrepancy reported, official intent unverified",
@@ -573,7 +624,7 @@ def main():
             "70_73": "Custom level120 paints reuse64/67 Stand/Fly but change impact IDs; excluded, not claimed pixel-identical"},
         "tools": {"python": platform.python_version(), "pillow": PIL_VERSION,
                   "aseprite": subprocess.check_output(["aseprite", "--version"], text=True).strip()},
-        "parts": {str(i): parts[i] for i in (0, 1, 2, 12, 14, 23, 24, 25)},
+        "parts": {str(i): parts[i] for i in sorted(parts)},
         "client_evidence": {"jar": "research/NSO_Local_148_TB2.jar", "pose_table": "nameBK.a",
             "character": "nameBK.d(nameGE): weapon/lower/head/upper, then effect channels 0→1→2",
             "movement": "nameBK update: idle e%15<5:0 else1; run2..6; ascent7 then conditional8..11; fall12; e>0:21",
@@ -597,7 +648,7 @@ def main():
         "limitations": ["PC 2.1.9 parity and Teamobi original paint data unverified", "No Unity camera, gameplay or combat validation", "Artwork redistribution rights unverified; no project artwork license applies", "No artificial damage numbers or Hit/Death animation; target reactions omitted", "Multi-target membership is a fixture; nameCT random connecting lines omitted", "Effect tails and paint2 Fly swing completion are review additions beyond the source pose list", "Fly held72px above ground; only sword target raised on platform guide; bow shoots toward ground; fall12 after source effects; no jump physics", "Head order, silhouette aim and paint46 Fly ring offset are review corrections, not original client parity", "Miss column continues a projectile for comparison; a real NSO cast requires a target"]}
     manifest["assets"] = ASSETS
     (HERE / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
-    print(f"Built {len(OUTPUTS)} outputs, 30 poses, 4 heads, {len(action_data)} actions through level 100, 6 encounters, 4 masters")
+    print(f"Built {len(OUTPUTS)} outputs, 30 poses × 3 outfits + 6 mixes, 4 heads, {len(action_data)} actions through level 100, 6 encounters, {len(MASTERS)} masters")
 
 
 if __name__ == "__main__":

@@ -6341,7 +6341,7 @@
       "duration_ms": 9600
     },
     "131-combat.gif": {
-      "sha256": "f2f1ebedf5323de556b6792b739006ceb7ddc10fe8525ecd35d09261fc5acef4",
+      "sha256": "1680da0a698b96ec14a3e4288d7abe76a6f7333bf9e423e398af446cee65fbba",
       "frames": 50,
       "duration_ms": 8000
     },
@@ -6356,7 +6356,7 @@
       "duration_ms": 9600
     },
     "134-combat.gif": {
-      "sha256": "aaa1b7640e06fda82f9654274f5a9c571f762c50e3801960d10fe4513a62511f",
+      "sha256": "16f40cd3c4df6986e9d9188949b3dca581560ea24becb87661d5ec8ae2d55a00",
       "frames": 62,
       "duration_ms": 8000
     },
@@ -6371,7 +6371,7 @@
       "duration_ms": 9600
     },
     "141-combat.gif": {
-      "sha256": "968259b454cb5a378ee0b2f0309df36d40f9bb947bc60f7a338aa8baf7d47c13",
+      "sha256": "dbcf0f542183dd60068b457b26f1787bbb03357f62910e3b5de821b01c0c464f",
       "frames": 40,
       "duration_ms": 8000
     },
@@ -6386,7 +6386,7 @@
       "duration_ms": 9600
     },
     "178-combat.gif": {
-      "sha256": "8c5a3ed93c175e4e1ae5b05b02e209617666940859731b14adef6f448984c664",
+      "sha256": "b40e1f6b9a80420c3e77267a212c52cfeb0217ff372cd0e83118d6d65d3f5467",
       "frames": 50,
       "duration_ms": 8000
     },
@@ -6401,7 +6401,7 @@
       "duration_ms": 9600
     },
     "203-combat.gif": {
-      "sha256": "4bcf138df51da5876bc993ce5ebbcf691b939210631c05f399575177822c5e5e",
+      "sha256": "6586915d9c4a6530eb364b21117549ac0598012e3b4fea5c59b4942c466bb4dd",
       "frames": 40,
       "duration_ms": 8000
     },
@@ -6416,7 +6416,7 @@
       "duration_ms": 9600
     },
     "204-combat.gif": {
-      "sha256": "6ec09038ad9cc5f12d279a0e4b08f21fcf5cf845fabbe03092e993efcc101b7c",
+      "sha256": "71bef0f27a419c89afa529227ab31c15e64975cd518f6ffa487940888d20206a",
       "frames": 40,
       "duration_ms": 8000
     },
@@ -6431,7 +6431,7 @@
       "duration_ms": 9600
     },
     "218-combat.gif": {
-      "sha256": "d3092f57bd5d2f3be59a30cbc5a54592de78d6fbafdb1c0dc8b441062ba2656c",
+      "sha256": "628bf16412257f42b012bc805ee9cba3db29c3757daa4e94a4350d0a545b0211",
       "frames": 40,
       "duration_ms": 8000
     },
@@ -6446,7 +6446,7 @@
       "duration_ms": 28800
     },
     "222-combat.gif": {
-      "sha256": "804ba1d149a95a83ed27eccaedb4518c592909025b599f4e03f446dfcde976cd",
+      "sha256": "7d34b13c2d185dab1ebf03d629ddceb431f45d680fd7e7761e90d68070a5eb2e",
       "frames": 42,
       "duration_ms": 8000
     },
@@ -6461,7 +6461,7 @@
       "duration_ms": 9600
     },
     "53-combat.gif": {
-      "sha256": "63d9fd05f354379491de3e1b5a9fb66e2ae01e20751a11bbc41a6b631a9b5b9d",
+      "sha256": "0410f60c8de0878d8f491f91e3caa1999acadd29b4802cbb00d7010ff0dc6f48",
       "frames": 50,
       "duration_ms": 8000
     },
@@ -6471,7 +6471,7 @@
       "duration_ms": 0
     },
     "combat-overview.png": {
-      "sha256": "5c1160374083764395c86b2d10b7dbec8706632084be7754229721c28c751998",
+      "sha256": "d62e2a54e56ce29da9c41dcd1b99444abbf8fe36580ada628633efad45f76d0e",
       "frames": 1,
       "duration_ms": 0
     },
@@ -6779,6 +6779,17 @@
       "date": "2026-11-07",
       "scope": "Selected roster, yellow g99 head/afterimages, per-mob size and near/far two-facing attack presentation",
       "runtime_accepted": false
+    },
+    "target_outfits": {
+      "53": "default",
+      "178": "A1",
+      "131": "A7",
+      "134": "default",
+      "222": "A1",
+      "203": "A7",
+      "218": "default",
+      "141": "A1",
+      "204": "A7"
     }
   }
 }

@@ -4,7 +4,7 @@
 - Artwork/tên gốc: NSO; quyền phân phối chưa xác minh, không gán giấy phép Huyền Lộ. Codex ghép; chủ dự án duyệt thẩm mỹ.
 - Không gọi AI, không vẽ lại, không sửa/import Unity. Nguồn gốc local được giữ nguyên.
 - Nguồn: `research/SRC NSOACE FIX/nsoz.sql`, `Data/Img/Small/3`, `Data/Img/Mob/3`.
-- Các mảnh thực dùng đã tách vào [assets](assets/README.md): 191 fragment +22 PNG quái +g99 native1 cho đầu vàng/dư ảnh đã chọn. `manifest.assets` giữ 10 ảnh quái dùng trong pack ban đầu; [mob study](mobs/study/manifest.json) giữ 12 PNG bổ sung, metadata atlas/pose/chuỗi và nguồn. Offset/pose/effect/action metadata đã chọn nằm trong manifest, không cần SQL/JAR để dựng lại; hash nguồn gốc chỉ là provenance.
+- Các mảnh thực dùng đã tách vào [assets](assets/README.md): 245 fragment +22 PNG quái +g99 native1 cho đầu vàng/dư ảnh đã chọn. `manifest.assets` giữ 10 ảnh quái dùng trong pack ban đầu; [mob study](mobs/study/manifest.json) giữ 12 PNG bổ sung, metadata atlas/pose/chuỗi và nguồn. Offset/pose/effect/action metadata đã chọn nằm trong manifest, không cần SQL/JAR để dựng lại; hash nguồn gốc chỉ là provenance.
 - Painter: `research/NSO_Local_148_TB2.jar`, Java 1.4.8; paint tải từ server, không nằm trong JAR. SQL local chưa được xác minh là paint Teamobi nguyên bản; parity PC 2.1.9 chưa kiểm.
 - `tools/pose-table.json` chắt lọc từ `nameBK.a`; manifest giữ hash nguồn, các part/effect/skill được chọn.
 - Công cụ dựng: Python 3/Pillow, Aseprite CLI; phiên bản thực chạy ghi trong manifest.
@@ -19,20 +19,22 @@
 - Image **222/247/248/250/301/878/1038** mức 3 đối chiếu riêng với crop Big atlas theo `nj_image`.
   247/248/250/301/878 có nền lỗi; 222/1038 sai alpha/shape. Dùng Small/1 khớp alpha và RGB với atlas,
   phóng nearest ×3. Manifest giữ hash và atlas region; không mang các override mức 4 khác sang.
-- Bộ quái tạm chọn:0/53/178/131/134/222/203/218/141/204, xem [sheet/GIF từng động tác, finding và gaps](mobs/study/README.md).141/204 là hai phương án hình cùng vai trò Boss, không thêm encounter.
+- Bộ quái đã duyệt:0/53/178/131/134/222/203/218/141/204, xem [sheet/GIF từng động tác, finding và gaps](mobs/study/README.md).141/204 là hai phương án hình cùng vai trò Boss, không thêm encounter.
 - `nameDK.f`: Bù nhìn giữ0;53/134 dùng `tick%4>1 ? 0 : 1`;178 dùng bảng nguồn0→1→2→3→4 nhưng4 cũng dùng cho phản ứng/chết. Mọi review/encounter/master nay dùng0→1→2→3; không xem chuỗi này là sửa nguồn chính thức. Neo bottom-center (`nameDP.d=33`).
 - Atlas mob giữ ordered pieces tại `(dx×3,(dy−1)×3)`, gồm lửa sau/trước thân; cleanup viền chỉ áp vào crop review có hash/mask bằng chứng, không đổi PNG nguồn.203 loại pose phản ứng khỏi đuôi Attack B;204 tách corpse khỏi slot8 và báo thiếu slot9. Không dựng frame fallback hoặc che giới hạn source.
-- Chuyển động player giữ nhóm client: idle 0/1 (tỷ lệ pha 5/10), run 2–6, ascent 7 với nhánh 8–11,
-  fall 12, phản ứng 21. GIF nối mẫu nhảy/rơi để xem pose; không tái tạo điều kiện physics của nhánh.
+- Giữ nguyên bộ trắng gốc Upper1/Lower0; bổ sung ngày2026-11-07 A1 Upper7/Lower8 và A7 Upper197/Lower198. Mỗi bộ có đủ bảng pose/head/facing/layers/carry và master riêng `character-default`/`character-A1`/`character-A7` (106 frame/bộ). Giữ Head23 mặc định, dùng được cả Kiếm/Cung. Action xen kẽ ba bộ theo cấp mở trong từng class, giữ outfit suốt Stand/Fly/tail/recovery; sáu encounter dùng sáu phối chéo, mob combat xen kẽ ba bộ theo thứ tự bảng. PNG cả ba bộ nằm trong assets, không cần research; không loại part/fragment của bộ gốc.
+- Sáu phối chéo giữ nguyên raster/offset từng channel: Upper trắng + Lower A1/A7, Upper A1 + Lower trắng/A7, Upper A7 + Lower trắng/A1. Sheet `character/mix.png` xem đứng và hai action; master `character-mix` riêng giữ0/4/7/15/18 cho mỗi phối. Không recolor/scale riêng mảnh hoặc xem phối reference như gear gameplay mới.
+- **Ngoại lệ outfit:** source pose8–11 dùng Head index4–7 (image1–4), là bốn ảnh lộn gộp cả thân cam; Upper/Lower index0 phần lớn rỗng. Bộ gốc giữ đầy đủ pose nguồn. A1/A7/phối chéo giữ requested pose ID nhưng render pose7 để không lộ thân mặc đồ gốc. Cần tự vẽ lộn cho từng bộ nếu muốn chuyển động đó, không coi bốn ô reuse là bốn raster mới. Không paint nào trong24 mẫu dùng8–11.
+- Chuyển động player giữ nhóm client: idle0/1 (tỷ lệ pha5/10), run2–6, ascent7 với nhánh8–11 (override ở bộ bổ sung như đã nêu), fall12, phản ứng21. GIF nối mẫu nhảy/rơi để xem pose; không tái tạo điều kiện physics của nhánh.
 - Fly nâng người/VFX/tên 72 px; kiếm đặt Bù nhìn trên bục guide GIF (không vào master), cung bắn chéo xuống quái dưới đất. Chưa thấy source tự nâng quái; không mô phỏng physics.
-- Master tách character/sword/bow/mobs và các lớp theo vai trò; cảnh rồng/tên lớn đặt quái xa hơn để khớp đường bay và dispatch nguồn. Kage chung preview vẫn giữ hai timeline gốc.
+- Master tách ba bộ character + phối chéo/sword/bow/mobs và các lớp theo vai trò; cảnh rồng/tên lớn đặt quái xa hơn để khớp đường bay và dispatch nguồn. Kage chung preview vẫn giữ hai timeline gốc.
 - Tên review ngắm silhouette (offset px: 0=(0,−45), 53=(−12,−21), 178=(−36,−36), 134=(−9,−36)); thêm mẫu chạm tâm. Client gốc ngắm `chân − j/4` (Bù nhìn −21 px). Impact giữ **bottom-center** ở chân, bỏ sample offset.
 - 24 paint đến Lv100; 64/67 thêm theo yêu cầu, không đổi nhãn cấp. Custom120 (70/73) dùng lại Stand/Fly của64/67 nhưng khác impact: bỏ. Kage52/55 dùng chung GIF, giữ timing/weapon riêng.
 - 18 Fly có nguồn, 6 rỗng (52/55/58/61/64/67) không fallback; type 2/3 chỉ preview nguồn. Đuôi giữ pose cuối; Jizokuzan Fly thiếu pose nối bằng Stand 17–20 → Fly 26–29 rồi giữ29, hồi rơi12 sau VFX. Đây là bổ sung review.
 
 ## Những gì đã kiểm và chưa chứng minh
 
-- Builder kiểm 30 pose ×4 Head ×2 facing và mirror mọi action; 18 Fly dùng đúng nhánh `nameBK.a()` (aU≠0), sáu Fly rỗng không fallback.
+- Builder kiểm 30 pose ×3 outfit ×4 Head ×2 facing và mirror mọi action; 18 Fly dùng đúng nhánh `nameBK.a()` (aU≠0), sáu Fly rỗng không fallback.
 - Verifier export lại mọi frame master, so alpha và mọi RGB nhìn thấy **chính xác**, layer/tags/duration.
   Bỏ RGB ở alpha=0; blend dùng phép chia nguyên của Aseprite, không tolerance (Pillow làm tròn khác ở bán trong suốt).
 - Nhịp 100 ms để xem; không-tên resolve `length-length/3`; có-tên giữ homing nguyên/timeout10, đổi tâm ngắm và thêm mẫu chạm. Hihebun Fly mở33 khác Stand3: giữ và báo khác biệt chưa xác minh. Maajizangeki Fly94 có offset0,0 khác Stand25,−2: sửa review thành25,−2, vẫn là VFX theo người, không giả impact.

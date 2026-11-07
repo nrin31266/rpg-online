@@ -139,3 +139,5 @@ Verifier kiểm hash/size/provenance, alpha cleanup, bounds, indices và full-sh
 - Nhánh nguồn203 xa dùng149/156,141 dùng110/104,204 dùng153/173 tại target; `nameBX` đọc **nj_effect→Small fragments**, khác effect_data trùng ID. JAR local không có case vẽ đạn Boss222/218;204 resource target còn ra hình xanh trái thân lửa. Các finding này giữ nguyên; bộ mới lấy mảnh attack atlas đã kiểm, không chèn VFX nguồn không khớp chỉ để gọi là parity.
 
 `source_ranged_mapping` giữ nguồn trace, `combat_probes` giữ cách phối lại hiện hành. Kho **214 PNG chọn lọc**,31 media study (21 sheet/action/overview gốc +9 combat GIF +1 combat overview), dựng không cần research/SQL/JAR/network. Unity camera, import, gameplay/balance và P05R runtime chưa nghiệm thu.
+
+Nhân vật nhận đòn trong chín GIF gần/xa giữ bộ trắng gốc và xen kẽ thêm A1/A7 đã chọn, cùng Head23; outfit không đổi giữa hai hướng hoặc giữa Idle/Hit. [Pack nhân vật](../../README.md) sở hữu mapping và giới hạn nguồn.

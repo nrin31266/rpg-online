@@ -2,18 +2,31 @@
 
 **Đã duyệt làm chuẩn phong cách/cách ghép cho Huyền Lộ (2026-11-06).** [Art owner](../../../docs/03-art/art-and-visual-production.md#approved-art-direction) chốt hướng tự vẽ và dùng tạm asset cho demo; pack này vẫn là artwork NSO, không là art tự vẽ hoặc gameplay đã tích hợp Unity.
 
-Master: [character](editable/character.aseprite), [sword](editable/sword.aseprite), [bow](editable/bow.aseprite), [mobs](editable/mobs.aseprite); VFX tách theo channel. [Mảnh ảnh rời](assets/README.md) gồm 191 fragment nhân vật/vũ khí/VFX và 22 PNG quái (gồm atlas), kèm mapping trong các manifest. Xem, sửa và dựng lại đều không cần `research/`; clone phải tải LFS.
+Master nhân vật tách theo bộ ở bảng dưới; [sword](editable/sword.aseprite), [bow](editable/bow.aseprite), [mobs](editable/mobs.aseprite); VFX tách theo channel. [Mảnh ảnh rời](assets/README.md) gồm 245 fragment nhân vật/vũ khí/VFX và 22 PNG quái (gồm atlas), kèm mapping trong các manifest. Xem, sửa và dựng lại đều không cần `research/`; clone phải tải LFS.
 ![Bộ quái đã chọn](mobs/study/overview.png)
 
 ## Nhân vật
 
-[30 pose 6×5](character/poses.png) · [bốn Head 2/23/24/25](character/heads.png) (thay cả mặt, mặc định **23**).
+Mỗi bộ có **30 pose, sheet 6×5** riêng (1152×1120), bốn Head 2/23/24/25 (thay cả mặt, mặc định **23**). Master tách riêng, không còn file gộp; mỗi bộ 106 frame, phối chéo 30 frame. Giữ nguyên raster, layer và timing.
+
+| Bộ | Pose | Head | Hai hướng | Lớp | Carry | Master |
+| --- | --- | --- | --- | --- | --- | --- |
+| Trắng gốc | [30 pose](character/default-poses.png) | [4 Head](character/default-heads.png) | [Facing](character/default-facing.png) | [Layers](character/default-layers.png) | [Kiếm/Cung](character/default-carry.png) | [Aseprite](editable/character-default.aseprite) |
+| A1 Lam võ phục | [30 pose](character/A1-poses.png) | [4 Head](character/A1-heads.png) | [Facing](character/A1-facing.png) | [Layers](character/A1-layers.png) | [Kiếm/Cung](character/A1-carry.png) | [Aseprite](editable/character-A1.aseprite) |
+| A7 Thái Dương Cốt Ngọc | [30 pose](character/A7-poses.png) | [4 Head](character/A7-heads.png) | [Facing](character/A7-facing.png) | [Layers](character/A7-layers.png) | [Kiếm/Cung](character/A7-carry.png) | [Aseprite](editable/character-A7.aseprite) |
+
+**Bổ sung đã chọn 2026-11-07:** giữ nguyên **bộ trắng gốc** (Upper1/Lower0), thêm **A1 Lam võ phục** (Upper7/Lower8) và **A7 Thái Dương Cốt Ngọc** (Upper197/Lower198). Mỗi bộ có bảng pose, hai hướng, bốn Head, tách lớp và carry; các loop đi bộ trắng gốc → A1 → A7 sau từng lượt đầy đủ. `idle.png` vẫn là bộ trắng gốc. Các chiêu Kiếm/Cung xen kẽ ba bộ theo cấp mở trong từng class; Stand/Fly và đuôi hồi thế luôn giữ cùng bộ. Sáu encounter trình diễn sáu phối chéo áo/quần; chín mẫu quái đánh người xen kẽ ba bộ. Đây là mẫu visual, không gán outfit vào class hoặc progression game.
+
+[**Sáu phối chéo Upper/Lower**](character/mix.png): trắng/A1, trắng/A7, A1/trắng, A1/A7, A7/trắng, A7/A1. Mỗi ô có đứng → chém Kiếm → giương Cung, chung Head23. [Master phối riêng](editable/character-mix.aseprite) giữ năm pose đại diện cho mỗi phối (0/4/7/15/18); các bộ ghép không là sáu item hay outfit gameplay mới.
+
+**Giới hạn nguồn:** pose lộn8–11 gộp thân cam trong Head, không tách áo/quần. Bộ gốc giữ đúng bốn ảnh lộn nguồn; A1/A7 và phối chéo giữ pose nhảy7 ở bốn ô đó, không giả đã có bốn tranh lộn mới cho từng bộ. Không skill nào trong24 mẫu dùng8–11. Xem [finding](SOURCE.md).
+
 [Nghỉ](character/idle.gif) · [chạy](character/run.gif) · [nhảy/rơi](character/jump-fall.gif) · [phản ứng 21](character/reaction-21.gif).
-[Trái/phải](character/facing.png) · [tách lớp](character/layers.png) · [carry kiếm/cung](character/carry.png) · [PNG alpha](character/idle.png).
+[PNG alpha bộ trắng](character/idle.png). Các sheet nhỏ theo từng bộ nằm trong bảng trên; không giữ bản gộp trùng.
 
 ## Kiếm/Cung đến cấp 100 — 24 mẫu có paint
 
-[Tổng quan kiếm](combat/sword-overview.png) · [tổng quan cung](combat/bow-overview.png). Mỗi ô là một GIF riêng có Stand/Fly khi nguồn có; Fly rỗng ghi rõ. Fly nâng người/VFX/tên 72 px; kiếm có Bù nhìn trên bục, cung bắn chéo xuống Bù nhìn dưới đất. Bục/vạch đất chỉ là guide. Cấp là mốc mở chiêu trong `skill.level`, không phải paint ID. Giữ scale/gốc, khung pose 192×192.
+[Kiếm trang1](combat/sword-overview-1.png) · [Kiếm trang2](combat/sword-overview-2.png) · [Cung trang1](combat/bow-overview-1.png) · [Cung trang2](combat/bow-overview-2.png). Mỗi trang tối đa sáu mẫu, giữ đủ24 paint trong master/GIF. Mỗi ô là một GIF riêng có Stand/Fly khi nguồn có; Fly rỗng ghi rõ. Fly nâng người/VFX/tên 72 px; kiếm có Bù nhìn trên bục, cung bắn chéo xuống Bù nhìn dưới đất. Bục/vạch đất chỉ là guide. Cấp là mốc mở chiêu trong `skill.level`, không phải paint ID. Giữ scale/gốc, khung pose 192×192.
 
 | Kiếm — cấp mở / paint ID | Cung — cấp mở / paint ID |
 | --- | --- |

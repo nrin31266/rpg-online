@@ -274,6 +274,8 @@ def verify(data):
     import mob_ranged
     assert len(data["outputs"]) == 31
     assert data["combat_probes"]["models"] == list(mob_ranged.MODELS)
+    assert data["combat_probes"]["target_outfits"] == {
+        mid: build.BASE_OUTFITS[i % len(build.BASE_OUTFITS)] for i, mid in enumerate(mob_ranged.MODELS)}
     assert set(data["combat_probes"]["bindings"]) == set(mob_ranged.MODELS)
     assert {f"{mid}-combat.gif" for mid in mob_ranged.MODELS} <= data["outputs"].keys()
     assert not any(name.endswith("-ranged.gif") for name in data["outputs"])

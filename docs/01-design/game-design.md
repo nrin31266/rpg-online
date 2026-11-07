@@ -19,7 +19,7 @@ Luật ngoài domain thuộc owner trong [documentation map](../README.md); evid
 
 **Giới thiệu ngắn:** RPG 2D online ngang, target-based trên PC / Unity. Tân Lữ khám phá linh mạch, chọn Kiếm / Cung, tự phân bốn thuộc tính, gom quái đánh lan, nâng gear, săn Linh Biến / Boss và tỷ thí.
 
-**STRONG DIRECTION hình ảnh:** cổ phong võ hiệp/huyền huyễn Á Đông, lấy cảm hứng cảnh quan/văn hóa Việt Nam và tiên hiệp nhẹ, không khóa triều đại cụ thể hay thuần làng quê. Camera gameplay pure 2D orthographic side-view LOCKED; phong cách raster mức 3 và pose-offset đã được duyệt theo [chuẩn art](../03-art/art-and-visual-production.md#approved-art-direction); kiến trúc/motif và sprite-facing thuộc [Art owner](../03-art/art-and-visual-production.md#visual-perspective), không rewrite map/lore/quest.
+**APPROVED — bản sắc kiếm hiệp–tiên hiệp ngang hàng:** RPG cổ phong Á Đông, lấy cảm hứng cảnh quan/văn hóa Việt Nam. Võ học, thế kiếm/cung và giang hồ song hành với tu luyện, linh mạch, linh thú và pháp ấn; cả hai cùng định hình thế giới, nhân vật và hình ảnh. Không khóa triều đại cụ thể. Camera gameplay pure 2D orthographic side-view LOCKED; phong cách raster mức 3 và pose-offset đã được duyệt theo [chuẩn art](../03-art/art-and-visual-production.md#approved-art-direction); kiến trúc/motif và sprite-facing thuộc [Art owner](../03-art/art-and-visual-production.md#visual-perspective), không rewrite map/lore/quest.
 
 | Trụ cột | Người chơi cảm nhận | Dấu hiệu đạt |
 | --- | --- | --- |
