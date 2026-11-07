@@ -38,7 +38,7 @@ World và các danh sách nhận thưởng, nhặt đồ, threat phải an toàn
 | Gameplay profile probes | Combat eligibility/LoS/C1–C2/Return là OPEN có chủ đích, không chặn coding probe hoặc chứng minh balance frozen | Implement switchable profiles + logs trong C0/PHY-01; chơi rồi chọn tại owner, không chốt tiếp bằng suy đoán trên giấy |
 | Data tuning | One-outcome loot model đủ implement; rates/weights và quest pacing chưa production lock | Tạo `loot-v0-probe` có version theo [EV/probe owner](playtest-and-balance.md#loot-model-transition), đo income/bag/shop pressure và fresh route tại G-C/F/QUEST-03 |
 | Technical durability | Potion durable handoff, death pre-commit policy và A15 clock/cap ordering chưa nghiệm thu; chặn G-D/G-T | Spike process crash/unknown commit/lost ACK/two writers theo [Online candidates](../02-technical/online-and-persistence.md#potion-durability); test rồi chọn, không gọi RAM queue crash-safe |
-| Art production | Minimal Kiếm/Cung/map/mob/VFX còn probe; chưa raster/camera/effort freeze | Pha R/P01–P15 rồi G-N trước nhân catalog/families; [workflow](#art-workflow) giữ phạm vi nhỏ |
+| Art production | [Phong cách mức 3 và raster pose-offset đã duyệt](../03-art/art-and-visual-production.md#approved-art-direction); Unity integration/camera/effort chưa nghiệm thu | Pha R/P01–P15 rồi G-N trước nhân catalog/families; [workflow](#art-workflow) giữ phạm vi nhỏ |
 
 Các OPEN khác tiếp tục tại [Open Decision Index](../README.md#open-decision-index), gồm inventory shipment/canDiscard và data/schema details. Không biến toàn backlog thành blocker của Slice 1 hoặc bỏ gate tương ứng để gọi TARGET done.
 
@@ -132,7 +132,7 @@ Hạng mục độc lập trong G-C/F/P có thể làm song song sau gate phụ 
 
 ## Giao việc cho mẫu art
 
-Pha R phải review [Master Pose Schema / Visual Set probe](../03-art/art-and-visual-production.md#first-art-probe) và [P01/P02/P03 acceptance](playtest-and-balance.md#modular-character-acceptance) trước chốt raster budget; P15 đo công thực, không chỉ review một outfit. Pha R/P15 dùng [Art workflow và phép đo output/giờ](../03-art/art-and-visual-production.md#art-tool-workflow); task tuân [Runtime discipline](../02-technical/gameplay-runtime.md#architecture-discipline). Brief và bàn giao theo [workflow](../00-development/workflow.md); team dùng PixelLab web/Aseprite và MCP/API theo [tooling](../00-development/tooling-and-assets.md#pixellab). Chỉ mở production theo gate bên dưới.
+Pha R phải review [Master Pose Schema / Visual Set probe](../03-art/art-and-visual-production.md#first-art-probe) và [P01/P02/P03 acceptance](playtest-and-balance.md#modular-character-acceptance) trước chốt raster budget; P15 đo công thực, không chỉ review một outfit. Pha R/P15 dùng [Art workflow và phép đo output/giờ](../03-art/art-and-visual-production.md#art-tool-workflow); task tuân [Runtime discipline](../02-technical/gameplay-runtime.md#architecture-discipline). Brief và bàn giao theo [workflow](../00-development/workflow.md); team ưu tiên tự vẽ/sửa Aseprite theo [chuẩn đã chốt](../03-art/art-and-visual-production.md#approved-art-direction); PixelLab tùy task theo [tooling](../00-development/tooling-and-assets.md#pixellab). Khi sát hạn demo đồ án phi thương mại, cho phép asset mượn có nguồn/nhãn/record cần thay theo [demo policy](../00-development/tooling-and-assets.md#demo-art-policy); ưu tiên thay bằng art riêng trong thời gian còn lại, không tính borrowed-demo là art tự vẽ hoặc release-ready. Chỉ mở production theo gate bên dưới.
 
 **Map/mob/VFX micro-slices — PLAN, CHƯA CHẠY:** bổ sung vào Pha R/base/local/Dedicated hiện hành; không gate mới, không thay Slice 1 là coding slice đầu hoặc mở full content sớm. Mỗi mẫu đo authoring/integration/QA/rework, dùng [P05/P06/P08/P09/P04/P12](playtest-and-balance.md#map-mob-vfx-validation).
 
@@ -147,7 +147,7 @@ Pha R phải review [Master Pose Schema / Visual Set probe](../03-art/art-and-vi
 
 ## Khi nào mở production và điều gì được hoãn
 
-Trước G-N chỉ làm mẫu nhỏ đủ kiểm: room, default/outfit I, Mộc/Kiếm và minimal Cung S1/S2 + sockets cùng vài mob/kit primitives. G-L vẫn cần blockout chơi liên tục đủ ba map; room art không thay hành trình. Trước nhân mỗi family sau G-N cần evidence pose/socket/readability và xử lý các OPEN liên quan trong phạm vi đó. G-N không tự duyệt Hybrid count, 33 pose, 13–25 weapon images, camera hoặc tổng terrain/pocket mới.
+Trước G-N chỉ làm mẫu nhỏ đủ kiểm: room, default/outfit I, Mộc/Kiếm và minimal Cung S1/S2 + sockets cùng vài mob/kit primitives. G-L vẫn cần blockout chơi liên tục đủ ba map; room art không thay hành trình. Trước nhân mỗi family sau G-N cần evidence pose/socket/readability và xử lý các OPEN liên quan trong phạm vi đó. G-N không tự duyệt tổng raster/module/camera hoặc công chưa đo; dùng manifest thực, không phép đếm của phương án art cũ.
 
 Cắt P1/P2 và polish trước: giảm cosmetic variations/shake/sound/phần trình bày cầu kỳ, giữ thông tin gameplay/pending/status/telegraph, Storage core và Journey scores. Cung/Boss/backend/PvP hoãn khỏi slice đầu theo thứ tự hiện hành, không xóa khỏi TARGET. Review cuối tuần 2/4 và sau mỗi gate bằng công còn lại. Nếu TARGET vượt hai tháng, trình phạm vi bản thử và lịch tiếp theo cụ thể; không hạ nghĩa final DoD.
 
@@ -332,7 +332,7 @@ Mỗi slice phải có demo hẹp chạy độc lập, logs và rollback theo de
 - **Dependencies:** Pha R minimal KiếmS2 A/B và CungS2 ngang ưu tiên, Slice2 movement/shared rig + **C0 actual target/result contract trước full VFX**; G-N và A01/A02/A12 trước nhân families.
 - **New contracts:** Left/Right, Idle3/4, shared clock/timeline samples→PoseKeys→Visual Set lookup theo [Art terminology](../03-art/art-and-visual-production.md#character-art-terminology), sockets/carry; Right default/immutable action facing/life; SkillPresentationProfile main/impact/status/SuppressDefaultMainWeaponVfx/local-remote LOD theo Art, không per-skill system mới.
 - **Minimal implementation:** tích hợp Master Pose Schema với Head Visual Set/default Upper/Lower Sets, visual bindings của Áo Thanh Mộc/Quần Thanh Mộc và fixture variants nhỏ đã qua [Art probe](../03-art/art-and-visual-production.md#first-art-probe); Kiếm/Cung cùng pose system, không full catalog.
-- **Presentation contract:** tám states/26 Logical Timeline Samples; A01 sample→PoseKey/raster mapping OPEN. Giữ asset IDs và chỉ đổi mapping đã kiểm.
+- **Presentation contract:** hướng raster/pose-offset và canvas/PPU theo Art đã duyệt; tám states/26 Logical Timeline Samples giữ nguyên. 30 pose NSO là reference authoring, A01 sample→PoseKey/raster mapping cần Unity probe. Giữ asset IDs và chỉ đổi mapping đã kiểm.
 - **Server:** expose authoritative action/facing/terminal phase theo presentation spike; không gameplay damage/AnimationEvent/facing DB mới.
 - **Client:** Idle giữ hướng, Run side hơn, Jump/Fall riêng 2+2, swing/draw upper thật; Back/Hand một representation, player pop/fall/shadow hide parts; NPC authored độc lập.
 - **Persistence:** dùng existing gear/class/terminal/checkpoint contracts; lost session Right baseline khi chưa saved-facing requirement.

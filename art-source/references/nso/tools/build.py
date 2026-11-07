@@ -1,24 +1,15 @@
-"""Rebuild the selected NSO study. Local research is required; Unity is untouched."""
+"""Rebuild the selected NSO study from its shared fragments and manifest; Unity is untouched."""
 
 from functools import cache
 import hashlib
-from io import BytesIO
 import json
 from pathlib import Path
-import re
 import subprocess
 import platform
-import unicodedata
-from zipfile import ZipFile
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps, __version__ as PIL_VERSION
 
 HERE = Path(__file__).resolve().parents[1]
-ROOT = HERE.parents[2]
-RESEARCH = ROOT / "research"
-DATA = RESEARCH / "SRC NSOACE FIX"
-SQL = DATA / "nsoz.sql"
-JAR = RESEARCH / "NSO_Local_148_TB2.jar"
 WORK = HERE / ".work"
 SCALE = 3
 ORIGIN = (480, 600)
@@ -35,7 +26,7 @@ AIM_OFFSETS = {0: (0, -45), 53: (-12, -21), 178: (-36, -36), 134: (-9, -36)}
 MOB_CYCLES = {0: (0, 0, 0, 0), 53: (1, 1, 0, 0), 178: (0, 1, 2, 3, 4), 134: (1, 1, 0, 0)}
 BG = "#202633"
 FONT = ImageFont.truetype("/usr/share/fonts/dejavu-sans-fonts/DejaVuSans.ttf", 15)
-SOURCES, EXCEPTIONS, OUTPUTS, MASTERS = {}, {}, {}, {}
+SOURCES, EXCEPTIONS, OUTPUTS, MASTERS, ASSETS = {}, {}, {}, {}, {}
 TEMPLATES = {}
 UNPAINTED = {}
 # nameDN sine lookup and nameCS direction bins, not a floating-point approximation.
@@ -48,93 +39,42 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def remember(path):
-    SOURCES[str(path.relative_to(ROOT))] = sha(path.read_bytes())
-    return path
-
-
-def table(sql, name):
-    # A table may have several INSERT statements, so stop at its next table header.
-    start = sql.index("INSERT INTO `" + name + "`")
-    end = sql.find("CREATE TABLE", start)
-    return sql[start:end if end >= 0 else len(sql)]
-
-
-def decode(value):
-    return json.loads(value.replace('\\"', '"'))
-
-
 def load():
-    sql = remember(SQL).read_text()
-    parts = {int(i): (int(t), decode(p)) for i, t, p in re.findall(
-        r"\((\d+),\s*(\d+),\s*'([^']*)'\)", table(sql, "nj_part"))}
-    pairs = r"\((\d+),\s*'([^']*)'\)"
-    effects = {int(i): decode(p) for i, p in re.findall(pairs, table(sql, "nj_effect"))}
-    arrows = {int(i): decode(p) for i, p in re.findall(pairs, table(sql, "nj_arrow"))}
-    skills = {int(i): {"skill_id": int(s), "impact": int(e), "num_eff": int(n),
-                       "stand": decode(st), "fly": decode(fl)}
-              for i, s, e, n, st, fl in re.findall(
-                  r"\((\d+),\s*(-?\d+),\s*(-?\d+),\s*(-?\d+),\s*'([^']*)',\s*'([^']*)'\)",
-                  table(sql, "nj_skill"))}
-    templates = {int(i): {"class": int(c), "name": name.strip(), "type": int(t)}
-        for i, c, name, _, t, _, _ in re.findall(
-            r"\((\d+),\s*(\d+),\s*'([^']*)',\s*(\d+),\s*(\d+),\s*(\d+),\s*'([^']*)'\)",
-            table(sql, "skill_template"))}
-    levels = {}
-    for _, template, _, level in re.findall(r"\((\d+),\s*(\d+),\s*(\d+),\s*(\d+),", table(sql, "skill")):
-        tid = int(template)
-        levels[tid] = min(levels.get(tid, int(level)), int(level))
-    for tid, template in templates.items():
-        template["unlock_level"] = levels[tid]
-    for pid, skill in skills.items():
-        template = templates[skill["skill_id"]]
-        if template["unlock_level"] <= 100 and (pid == 0 or template["class"] in (1, 4)):
-            TEMPLATES[pid] = dict(template, weapon=12 if pid == 0 or template["class"] == 1 else 14)
-            if pid not in PAINTS:
-                label = re.sub(r"^(Chiêu |Nhẫn thuật )", "", template["name"])
-                label = unicodedata.normalize("NFKD", label.lower().replace("đ", "d")).encode("ascii", "ignore").decode()
-                PAINTS[pid] = re.sub(r"[^a-z0-9]+", "-", label).strip("-") + f"-{pid}"
-    assert set(PAINTS) == {0, 1, 2, 3, 4, 5, 16, 17, 18, 19, 20, 35, 37, 38, 40, 45, 46, 50, 52, 55, 58, 61, 64, 67}
-    assert len(TEMPLATES) == len(PAINTS) == 24
-    painted = {skills[pid]["skill_id"] for pid in PAINTS}
-    UNPAINTED.update({str(tid): template for tid, template in templates.items()
-                     if template["class"] in (1, 4) and template["unlock_level"] <= 100 and tid not in painted})
-    mobs = {}
-    for line in table(sql, "monster").splitlines():
-        match = re.match(r"\((\d+), '([^']+)', ([^']+), '\[", line)
-        if match and int(match[1]) in MOBS:
-            values = [int(v.strip()) for v in match[3].rstrip(", ").split(",")]
-            mobs[int(match[1])] = {"name": match[2], "type": values[2],
-                                   "type_fly": values[6], "image_count": values[7]}
+    data = json.loads((HERE / "manifest.json").read_text())
+    ASSETS.update(data["assets"])
+    SOURCES.update(data["sources_sha256"])
+    EXCEPTIONS.update(data["alpha_exceptions"])
+    UNPAINTED.update(data["skill_scope"]["unpainted_templates"])
+    PAINTS.clear()
+    PAINTS.update({int(pid): action["tag"] for pid, action in data["actions"].items()})
+    TEMPLATES.update({int(pid): {k: action[k] for k in ("class", "name", "type", "unlock_level", "weapon")}
+                      for pid, action in data["actions"].items()})
+    skills = {int(pid): {k: action[k] for k in ("skill_id", "impact", "num_eff", "stand", "fly")}
+              for pid, action in data["actions"].items()}
+    mobs = {int(mid): {k: mob[k] for k in ("name", "type", "type_fly", "image_count")}
+            for mid, mob in data["mob_selection"].items()}
     poses = json.loads((HERE / "tools/pose-table.json").read_text())
-    remember(JAR)
-    assert len(poses) == 30 and set(mobs) == set(MOBS)
-    assert [x["status"] for x in skills[0]["stand"]] == [13, 14, 15, 16, 16, 13]
-    assert [i for i, x in enumerate(skills[16]["stand"]) if x["arrowId"]] == [4]
-    return poses, parts, effects, arrows, skills, mobs
+    assert poses == data["poses"] and len(poses) == 30
+    assert set(PAINTS) == {0, 1, 2, 3, 4, 5, 16, 17, 18, 19, 20, 35, 37, 38, 40, 45, 46, 50, 52, 55, 58, 61, 64, 67}
+    assert set(mobs) == set(MOBS)
+    return (poses, {int(k): v for k, v in data["parts"].items()},
+            {int(k): v for k, v in data["effects"].items()},
+            {int(k): v for k, v in data["arrows"].items()}, skills, mobs)
+
+
+def asset_image(group, key):
+    entry = ASSETS[group][str(key)]
+    path = (HERE / entry["file"]).resolve()
+    assert path.is_relative_to((HERE / "assets" / group).resolve()), entry["file"]
+    assert sha(path.read_bytes()) == entry["sha256"], ("Asset hash mismatch", entry["file"])
+    with Image.open(path) as image:
+        assert list(image.size) == entry["size"], entry["file"]
+        return image.convert("RGBA")
 
 
 @cache
 def fragment(image_id):
-    path = DATA / f"Data/Img/Small/3/Small{image_id}.png"
-    im = Image.open(remember(path)).convert("RGBA")
-    # All seven were independently rechecked at density 3 against the actual atlas.
-    if image_id in (222, 247, 248, 250, 301, 878, 1038):
-        sql = SQL.read_text()
-        meta = {int(i): decode(p) for i, p in re.findall(
-            r"\((\d+),\s*'([^']*)'\)", table(sql, "nj_image"))}[image_id]
-        with ZipFile(JAR) as archive:
-            atlas = Image.open(BytesIO(archive.read(f'x1/img/Big{meta["id"]}.png'))).convert("RGBA")
-        crop = atlas.crop((meta["x"], meta["y"], meta["x"] + meta["w"], meta["y"] + meta["h"]))
-        source = DATA / f"Data/Img/Small/1/Small{image_id}.png"
-        corrected = Image.open(remember(source)).convert("RGBA")
-        assert pixel_hash(crop) == pixel_hash(corrected), image_id
-        assert im.getchannel("A").tobytes() != corrected.resize(im.size, Image.Resampling.NEAREST).getchannel("A").tobytes()
-        EXCEPTIONS[str(image_id)] = {"source": str(source.relative_to(ROOT)), "scale": SCALE,
-            "reason": "Density-3 alpha/shape differs from the actual Big atlas region; density-1 matches exactly",
-            "atlas": meta, "atlas_crop_rgba_sha256": pixel_hash(crop)}
-        im = corrected.resize((corrected.width * SCALE, corrected.height * SCALE), Image.Resampling.NEAREST)
-    return im
+    return asset_image("fragments", image_id)
 
 
 def pixel_hash(im):
@@ -207,7 +147,7 @@ def action(pid, poses, parts, effects, skills, branch="stand"):
 
 @cache
 def mob_image(mid, index):
-    return Image.open(remember(DATA / f"Data/Img/Mob/3/{mid}_{index}.png")).convert("RGBA")
+    return asset_image("mobs", f"{mid}_{index}")
 
 
 def image_for(draw):
@@ -635,7 +575,7 @@ def main():
         "tools": {"python": platform.python_version(), "pillow": PIL_VERSION,
                   "aseprite": subprocess.check_output(["aseprite", "--version"], text=True).strip()},
         "parts": {str(i): parts[i] for i in (0, 1, 2, 12, 14, 23, 24, 25)},
-        "client_evidence": {"jar": str(JAR.relative_to(ROOT)), "pose_table": "nameBK.a",
+        "client_evidence": {"jar": "research/NSO_Local_148_TB2.jar", "pose_table": "nameBK.a",
             "character": "nameBK.d(nameGE): weapon/lower/head/upper, then effect channels 0→1→2",
             "movement": "nameBK update: idle e%15<5:0 else1; run2..6; ascent7 then conditional8..11; fall12; e>0:21",
             "unknown_pose_semantics": [20, 22, 24, 25, 26, 27, 28, 29],
@@ -653,7 +593,7 @@ def main():
              for step in s[branch] for ch in range(3)}) if i in effects},
         "arrows": {str(i): arrows[i] for i in sorted({step["arrowId"] for s in action_data.values()
             for branch in ("stand", "fly") for step in s[branch] if step["arrowId"]})},
-        "sources_sha256": SOURCES, "masters": MASTERS, "outputs": OUTPUTS,
+        "sources_sha256": SOURCES, "assets": ASSETS, "masters": MASTERS, "outputs": OUTPUTS,
         "timing": "100ms illustrative samples; idle holds preserve client phase ratio; no measured simulation cadence",
         "limitations": ["PC 2.1.9 parity and Teamobi original paint data unverified", "No Unity camera, gameplay or combat validation", "Artwork redistribution rights unverified; no project artwork license applies", "No artificial damage numbers or Hit/Death animation; target reactions omitted", "Multi-target membership is a fixture; nameCT random connecting lines omitted", "Effect tails and paint2 Fly swing completion are review additions beyond the source pose list", "Fly held72px above ground; only sword target raised on platform guide; bow shoots toward ground; fall12 after source effects; no jump physics", "Head order, silhouette aim and paint46 Fly ring offset are review corrections, not original client parity", "Miss column continues a projectile for comparison; a real NSO cast requires a target"]}
     (HERE / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")

@@ -105,6 +105,7 @@ Evidence trái design phải thành finding để owner quyết định, không 
 | Unity map authoring / Client–Dedicated source / validation | [Runtime pipeline](02-technical/gameplay-runtime.md#map-authoring-pipeline), [Art Editor workflow](03-art/art-and-visual-production.md#map-editor-workflow), [round-trip probes](04-production/playtest-and-balance.md#map-mob-vfx-validation) |
 | Mob Visual Definition / low-raster art / Asset Roles / Projectile Visual | [Runtime mob binding](02-technical/gameplay-runtime.md#mob-visual-definition), [mob Art](03-art/art-and-visual-production.md#mob-visual), [asset taxonomy](03-art/art-and-visual-production.md#asset-roles), [projectile boundary](02-technical/gameplay-runtime.md#projectile-visual) |
 | Early Kiếm/Cung và production readiness | [Roadmap](04-production/roadmap.md), [protocol](04-production/playtest-and-balance.md#early-two-class-probe) |
+| Phong cách art đã duyệt / raster pose-offset / tự vẽ và mượn tạm cho demo | [Chuẩn art](03-art/art-and-visual-production.md#approved-art-direction), [canvas/PPU](03-art/art-and-visual-production.md#art-integration), [demo policy](00-development/tooling-and-assets.md#demo-art-policy) |
 
 
 ## Glossary
@@ -156,7 +157,7 @@ Index chỉ dẫn nơi quyết định; không giữ options hoặc gameplay val
 | QUEST-03 | PLAYTEST | Fresh route, narrative/usability và duration có đạt? | [Quest](01-design/quests-and-narrative.md), [evidence](04-production/playtest-and-balance.md) | G-L/C/T |
 | POT-01 | LOCKED realtime / OPEN durability | Accepted Potion survive crash/outage thế nào? | [Online](02-technical/online-and-persistence.md#potion-durability) | G-D/G-T bắt buộc |
 | TECH-01 / SAVE-01 | SPIKE | Auth/lease/checkpoint/reconnect/recovery có nhất quán? | [Online](02-technical/online-and-persistence.md) | G-D |
-| A01 / A02 / A17 | OPEN | Raster mapping trong 26 Logical Timeline Samples, technique và real accounting? | [Art](03-art/art-and-visual-production.md#art-open-decisions) | Early probes/P15 |
+| A01 / A02 / A17 | APPROVED raster pose-offset / OPEN integration | Mapping trong 26 Logical Timeline Samples, Unity adapter và công thực theo phong cách đã duyệt? | [Art](03-art/art-and-visual-production.md#art-open-decisions) | Early probes/P15 |
 | A03 | BASELINE | Stat-only visual binding? | [Items](01-design/items-and-economy.md#a03) | Gear/UI integration |
 | A04 / A08 / A09 / A12 / A16 | OPEN visual details | Motif/corpse/kit/camera/Boss pose? | [Art](03-art/art-and-visual-production.md#art-open-decisions) | Pha R/P01–P15 |
 | A05 / A06 / A14 | OPEN/TUNABLE details | Ranged timing, role và air policy? | [Combat](01-design/combat-and-character.md#a05) | Pha R/G-C |

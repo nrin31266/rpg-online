@@ -29,7 +29,7 @@ G-L/G-N/G-D cần evidence đúng revision và môi trường. Không ký hoàn 
 | Combat | Basic Tân Lữ trước class; ba active tích lũy + hai nội tại / class, manual Lv 5 / 10 / 17, CD riêng/common lock; 1–3 chỉ select, PrimaryAction (combat branch) tạo one-shot approach/cast, giữ không RepeatOnHold; chết giữ valid focus/HUD; primary eligibility / propagation / maxTargets / falloff; snapshot / proximity / explosion không double-hit; Evade / Crit; Bỏng / Băng Hàn đúng target branch, post-thaw protection target-wide |
 | World | Năm farm maps, ba support zones; SpawnGroup độc lập, HomeRegion/WalkRegion/Return/respawn; mật độ re-author, solid trực giao/one-way cấu trúc, không slope/climb; đúng bảy fixed-level identities / sáu rigs, natural Linh shared cap/rate theo World owner; Map Info authoritative, một Boss với telegraph / target / reset / Cuồng Mạch |
 | Story | Q1–Q12 có setup / objectives / turn-in; thiếu level không auto-chain; READY_TO_TURN_IN không auto trả; Q9 không chặn Q10; Q11 complete mới mở vùng; Q12 per character / Main Story Complete; vòng chơi tiếp tục |
-| RPG / art | Food / Potion / Death; túi / kho / shop; 6 ô / 18 dòng / 21 mẫu thường / phẩm chất / giới hạn I+4, II+6, III+8 / chuyển giao cùng bậc hoặc lên bậc kế; modular 64 × 64 / PPU 32 / 26 Logical Timeline Samples |
+| RPG / art | Food / Potion / Death; túi / kho / shop; 6 ô / 18 dòng / 21 mẫu thường / phẩm chất / giới hạn I+4, II+6, III+8 / chuyển giao cùng bậc hoặc lên bậc kế; modular theo [canvas/PPU Art](../03-art/art-and-visual-production.md#art-integration) / 26 Logical Timeline Samples |
 | Online | N-player collections; P0 acceptance tối thiểu 2 concurrent players qua LAN; combat / MapExit/SpecialGate / chat / loot MapId validation; co-op; PvP cược 1v1, escrow trước trận, timeout 120 s hòa; Boss contribution 10% và shared pile 90 s |
 | Reliability | Login/character binding qua Spring Boot; PostgreSQL lưu tiến trình, recovery checkpoint và escrow/settlement receipt; reconnect ngắn resume phiên còn sống, phiên mới theo checkpoint policy gồm farm SafeAnchor/safe-map coordinate/pre-Arena; hai Client + Game Server + backend + database, demo fixtures và script/build/video fallback |
 
@@ -83,7 +83,7 @@ G-C/F/P/T mở rộng progression/gear/quest/Linh/Boss/co-op/recovery/PvP/chat/r
 | Hybrid và mật độ hiện hành | HIGH | Identity/count OPEN. Probe capability rồi author layout, đo 2/3/4-player contention; toy model không quyết gameplay |
 | Boss restart/fairness/TTK | MEDIUM/HIGH | RAM restart có thể tạo Boss sớm. Ghi hạn chế P0 và đo nhịp/telegraph/target/status/reset với balance mới, không kế thừa TTK cũ |
 | Dedicated lệch content/headless | HIGH | Pin revision, reject mismatch; kiểm Physics2D/network/N-player trước mở rộng |
-| Art/import/editor/QA effort | HIGH | A01/A02/A17 OPEN; import một family, kiểm socket/phase/nhiều actor và đo giờ thật trước nhân families |
+| Art/import/editor/QA effort | HIGH | Phong cách/raster pose-offset đã duyệt; A01/A02/A17 còn integration/mapping/effort. Import một family, kiểm socket/phase/nhiều actor và đo giờ thật trước nhân families |
 | Quest supply/routing hoặc Dev Mode rò vào release | HIGH | [Quest NPC/Q11 endpoint owner](../01-design/quests-and-narrative.md#npc-service-review); active-step action credit/physical collection/personal entitlement/full bag/replay. Fixtures không thay fresh journey; quyền/storage dev tách release |
 | Observer/network cost | MEDIUM | Đo dead observer đúng MapId/N-player trước optimize P1; chưa công bố capacity |
 | Scope P1 tăng ngoài gate | HIGH | Proposal/research không là DoD; chọn sau P0 gate, không framework hóa prototype |
@@ -279,14 +279,14 @@ Các dòng đã có baseline không chặn việc bắt đầu code; ca PLAYTEST
 ## Keyboard UX và giới hạn art validation
 
 
-[Art & Visual Production](../03-art/art-and-visual-production.md) sở hữu First Art Probe, file lifecycle, pose/socket minimum schema, asset DoD, visual style sample và provenance. Không thay contract 26 Logical Timeline Samples, technique/socket/camera hoặc sản xuất full catalog. Các bảng mô phỏng/accounting giữ để đối chiếu, không chuyển thành acceptance mới.
+[Art & Visual Production](../03-art/art-and-visual-production.md) sở hữu First Art Probe, file lifecycle, pose/socket minimum schema, asset DoD, phong cách đã duyệt và provenance. Kiểm integration của raster/pose-offset theo owner, không mở lại chọn style hoặc thay 26 Logical Timeline Samples. Accounting tham khảo không thay evidence.
 
 <a id="prototype-feedback-review"></a>
 
 ## Onboarding, control và giới hạn kiểm chứng
 
 
-26 Logical Timeline Samples LOCKED; exact raster mapping/technique/camera/file count OPEN; LoS/Hybrid/Return/airborneS2-S3 giữ OPEN. Input/NPC/terrain/cadence/HP-MP đọc theo design owner; bảng lịch sử giữ số và nhãn để truy vết, không nghiệm thu runtime.
+26 Logical Timeline Samples LOCKED; raster/pose-offset đã duyệt, exact mapping/Unity integration/camera/file count cần probe; LoS/Hybrid/Return/airborneS2-S3 giữ OPEN. Input/NPC/terrain/cadence/HP-MP đọc theo design owner; bảng lịch sử giữ số và nhãn để truy vết, không nghiệm thu runtime.
 
 
 <a id="art-validation"></a>
@@ -310,10 +310,11 @@ Các dòng đã có baseline không chặn việc bắt đầu code; ca PLAYTEST
 - [ ] Import/slice/platform/atlas refs đúng; gear swap runtime giữ phase, Run không trượt chân.
 - [ ] Camera thực đọc silhouette/cue/UI; AnimationEvent/visual collision không gây damage.
 - [ ] Source/export/meta/revision/provenance đầy đủ; ghi pass/fail, công sửa và output bị loại.
+- [ ] So cạnh reference đã duyệt ở cùng scale: tỷ lệ, chất nét, lớp đầu/tay/vũ khí và độ đọc đúng phong cách. Tự vẽ/modified/borrowed-demo phân biệt rõ; phần mượn có nguồn, nơi dùng, credit và phần cần thay, không tự nhận là art gốc.
 
 <a id="modular-character-acceptance"></a>
 
-**P01/P02/P03 — modular composition acceptance, toàn bộ CHƯA CHẠY:** setup/authoring theo [Art owner](../03-art/art-and-visual-production.md#first-art-probe); validation không tự chọn raster budget hoặc kỹ thuật Unity.
+**P01/P02/P03 — modular composition acceptance, toàn bộ CHƯA CHẠY:** setup/authoring theo [Art owner](../03-art/art-and-visual-production.md#first-art-probe); validation không tự đổi phong cách/raster pose-offset đã duyệt hoặc chọn raster budget từ số ảnh tham khảo.
 
 | Nhóm kiểm | Coverage tối thiểu / kết quả cần ghi |
 | --- | --- |
@@ -322,7 +323,8 @@ Các dòng đã có baseline không chặn việc bắt đầu code; ca PLAYTEST
 | Weapon / facing | Sword và Bow dùng cùng Master Pose Schema và proportions; một Weapon Visual Set chuyển Stowed/Back→Active/Grip→Stowed/Back, grip/nock và correction ở Left/Right. Không double weapon/đảo sai tay/bao; asymmetry được kê trong manifest |
 | Asset roles / reuse | UI icons không là actor fragments; tắt skill VFX vẫn ghép equipment đúng. Manifest phân biệt 26 Logical Timeline Samples coverage với unique/reused raster, sample→PoseKey→Pose Fragment mapping, offsets/socket-only, corrections/Render Slices; thiếu required mapping có diagnostic/fallback đã kiểm |
 | Swap / revision / lifecycle | Armor swap/unequip chỉ đổi Upper Visual Set/default; Pants chỉ đổi Lower Visual Set/default tại phase gameplay cho phép. Current timeline sample/PoseKeys/action không restart hoặc đổi do equip; channels không liên quan không reset. Refs/sockets/order không lẫn revisions. Load A trễ sau equip B/unequip, death/map/reset/pool reuse hoặc preview mới không ghi đè state mới. Action weapon snapshot giữ; local fixture không thay P12 network validation |
-| Sorting / import | Hai actor overlap, wide sleeves, long robe edge, hair overlap và bow front hand/weapon grip, telegraph/foreground; import/crop/atlas không đổi pivot/anchors hoặc bleed. Ghi chosen method, renderer setup và profile/clock/visual revision, không hứa fixed draw calls |
+| Sorting / import | Đúng source density/canvas/PPU và đổi pixel→world một lần; world geometry không phóng×3. Head trên Upper, Back/Hand chỉ một representation. Hai actor overlap, wide sleeves, long robe edge, hair overlap và bow front hand/weapon grip, telegraph/foreground; import/crop/atlas không đổi pivot/anchors hoặc bleed. Ghi chosen method, renderer setup và profile/clock/visual revision, không hứa fixed draw calls |
+| Cast / travel / target | Từng skill ở Ground và air khi gameplay cho phép: source FX bám pose/caster, projectile xuất đúng nock/grip rồi hướng tới display anchor theo silhouette, impact/status gắn actual target/life theo result clock. Cung bắn chéo tới quái dưới đất, không nâng quái/dựng bục giả hoặc dùng ring theo người làm target impact. Giữ đuôi động tác/recovery, không idle/thu tay sớm; đổi/ẩn visual không đổi outcomes. Asset mượn phải retime/reanchor đúng profile Huyền Lộ, không mang offset lỗi/empty Fly hoặc tick NSO thành luật |
 
 P15 chỉ chốt measured raster/reuse/effort sau coverage trên; ghi pose/combination chưa thử, asset pass/fail và giờ QA/rework, không gọi một outfit vừa khít là mọi tổ hợp PASS.
 
@@ -344,7 +346,7 @@ DoD là chất lượng asset probe. “Có PNG” hoặc “build chạy” ch�
 | P12 Online presentation | Hai Client Dedicated tối thiểu; thêm 4+, RTT 0/100/200 ms/jitter/loss; player chết khi người khác đánh target; presentation-independence fixture dưới | Thử anticipation A11 nếu chọn; một effect/result, HP focus hợp lệ tiếp tục cập nhật, same-slot respawn xóa life cũ, map/reconnect không replay reward; disable/replace visual không đổi authority outcome |
 | P13 Combat/balance | Intervals/timing control; Lv 5/10/17, MP zero-INT/cân bằng, TTK solo/cụm và PvP Food/quota | Ghi số Novice/S1/S2/S3 casts, thời gian chờ MP, proc/TTK/visual travel; đổi một nhóm số mỗi lượt, chạy lại model sau khi timeline thay |
 | P14 Boss/camera | Telegraph 0,5/1,0/1,2 s, ba landing zones, Cuồng dưới 30%, Slow, nhiều VFX/người | Telegraph không bị che/cắt hoặc time-stretch, đọc/né bằng movement hiện có; camera/zoom đọc được range |
-| P15 Chi phí slice | Một outfit family, Kiếm/Cung, mob theo capability được chọn và room/UI nhập hoàn chỉnh | Kê ảnh mới/reuse/variant/setup và giờ thật; tính lại công, Hybrid chỉ khi chọn; không nhân frame count chưa kiểm |
+| P15 Chi phí slice | Một outfit family, Kiếm/Cung, mob theo capability được chọn và room/UI nhập hoàn chỉnh | Kê ảnh tự vẽ/modified/borrowed-demo, mới/reuse/variant/setup và giờ thật; danh sách nguồn/nơi dùng/phần cần thay. Không nhân frame count chưa kiểm hoặc tính art mượn là art tự vẽ |
 
 <a id="map-mob-vfx-validation"></a>
 
@@ -471,7 +473,7 @@ Toàn bộ ca dưới **CHƯA CHẠY**; cột kiểm chứng mô tả phép đo 
 | CAM-02 — High ascent | Stage2 tiến lên tầng cao: camera reveal/move up BEFORE landing, destination/platform đọc được | Numerical reveal khi còn ascending; real higher-platform destination/manual pending |
 | CAM-03 — Long fall | Bắt đầu follow xuống trước landing và trước khi player mất khỏi safe view; không follow từng pixel ngay lúc rơi | Real Physics2D long-drop fixture; view margin invariant |
 | CAM-04 — Multi-level staircase | Thấp → giữa → cao và ngược lại; vertical transition bắt đầu khi airborne, không đợi landing | Synthetic four-leg trajectory dùng real camera; collision/staircase route/feel manual pending |
-| CAM-05 — Pixel stability | Representative resolution/PPU32, chạy/nhảy với sprite/tile thật: không obvious shimmer/jitter do subpixel camera | Optional quantization grid invariant chỉ numerical; animated visual acceptance **CHƯA CHẠY**, snapping mặc định off |
+| CAM-05 — Pixel stability | Representative resolution và [PPU Art](../03-art/art-and-visual-production.md#art-integration), chạy/nhảy với sprite/tile thật: không obvious shimmer/jitter do subpixel camera | Optional quantization grid invariant chỉ numerical; animated visual acceptance **CHƯA CHẠY**, snapping mặc định off |
 
 
 **Coverage:** production cần kiểm coyote/buffer chỉ Stage1, Drop priority/restore per actor, extension identity/stale/replay tại G-N; ceiling, render30/60/120 FPS, phím thật, Pixel Perfect shimmer, map staircase và ≥2 clients/backend trước nghiệm thu tương ứng. Preview/import/compile nền không thay các ca này.

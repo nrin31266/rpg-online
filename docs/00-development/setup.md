@@ -83,7 +83,7 @@ Chưa có tool/CLI kết nối thì thao tác Editor thủ công và ghi giới 
 
 ## PixelLab web, Aseprite và MCP/API
 
-Team chuẩn bị cả hai đường từ đầu. Web/Aseprite phục vụ artist xem/sửa; MCP/API phục vụ task generation có giới hạn. Cùng xuất vào pipeline đã chốt, không tạo catalog độc lập theo công cụ.
+Khi task cần PixelLab, có hai đường: web/Aseprite để artist xem/sửa, MCP/API cho generation có giới hạn. Tự vẽ/sửa tay vẫn là đường mặc định theo [tooling owner](tooling-and-assets.md#pixellab); không bắt setup account/extension để bắt đầu art. Cùng xuất vào pipeline đã chốt, không tạo catalog độc lập theo công cụ.
 
 - Web: đăng nhập tài khoản được team chỉ định; xác minh gói/quyền dùng/credits trước task đầu.
 - Aseprite: cần bản đầy đủ **1.3.7+**; tải extension từ account PixelLab, vào **Edit → Preferences → Extensions → Add Extension**, restart và cấp quyền cần thiết. Không lấy extension/token của một người để commit cho cả team. [Hướng dẫn chính thức](https://www.pixellab.ai/docs/installation).

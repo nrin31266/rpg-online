@@ -1,6 +1,8 @@
 """Source painter and explicit review overrides; no local research needed."""
 
 import unittest
+import tempfile
+from pathlib import Path
 from unittest.mock import patch
 
 from PIL import Image
@@ -9,6 +11,25 @@ import build
 
 
 class PainterChecks(unittest.TestCase):
+    def test_shared_asset_rejects_path_escape_and_changed_payload(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            folder = root / "assets/fragments"
+            folder.mkdir(parents=True)
+            path = folder / "1.png"
+            Image.new("RGBA", (2, 3), (10, 20, 30, 128)).save(path)
+            entry = {"file": "assets/fragments/1.png", "size": [2, 3],
+                     "sha256": build.sha(path.read_bytes())}
+            with patch.object(build, "HERE", root), patch.dict(build.ASSETS, {"fragments": {"1": entry}}):
+                self.assertEqual(build.asset_image("fragments", 1).getpixel((0, 0)), (10, 20, 30, 128))
+                entry["file"] = "../../outside.png"
+                with self.assertRaises(AssertionError):
+                    build.asset_image("fragments", 1)
+                entry["file"] = "assets/fragments/1.png"
+                Image.new("RGBA", (2, 3), "red").save(path)
+                with self.assertRaises(AssertionError):
+                    build.asset_image("fragments", 1)
+
     def fixture(self, pid, entries, projectile=False):
         entries = [dict(e, adx=e.get("adx", 0)) for e in entries]
         draws = [{"role": "weapon-action", "image": 1,

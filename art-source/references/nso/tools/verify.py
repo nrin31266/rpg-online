@@ -8,11 +8,23 @@ import tempfile
 
 from PIL import Image
 
+import build
 from build import HERE, pixel_hash, sha
 
 
 def main():
     data = json.loads((HERE / "manifest.json").read_text())
+    build.load()
+    assert set(data["assets"]) == {"fragments", "mobs"}
+    assert len(data["assets"]["fragments"]) == 191 and len(data["assets"]["mobs"]) == 10
+    asset_paths = set()
+    for group, entries in data["assets"].items():
+        for key, entry in entries.items():
+            build.asset_image(group, key)
+            assert data["sources_sha256"][entry["source"]] == entry["source_sha256"]
+            asset_paths.add(entry["file"])
+    assert asset_paths == {str(p.relative_to(HERE)) for p in (HERE / "assets").rglob("*.png")}
+    print(f"PASS {len(asset_paths)} selected source PNGs: hashes, dimensions, provenance, no extra/missing files")
     assert data["density"] == data["coordinate_scale"] == 3
     assert len(data["poses"]) == 30 and data["head_parts"] == [2, 23, 24, 25]
     assert set(map(int, data["actions"])) == {0, 1, 2, 3, 4, 5, 16, 17, 18, 19, 20, 35, 37, 38, 40, 45, 46, 50, 52, 55, 58, 61, 64, 67}

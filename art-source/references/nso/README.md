@@ -1,6 +1,8 @@
 # NSO — bộ tham khảo chất lượng 3
 
-Master: [character](editable/character.aseprite), [sword](editable/sword.aseprite), [bow](editable/bow.aseprite), [mobs](editable/mobs.aseprite); VFX tách theo channel. Xem/sửa master không cần `research/`; chỉ dựng lại cần nguồn local.
+**Đã duyệt làm chuẩn phong cách/cách ghép cho Huyền Lộ (2026-11-06).** [Art owner](../../../docs/03-art/art-and-visual-production.md#approved-art-direction) chốt hướng tự vẽ và dùng tạm asset cho demo; pack này vẫn là artwork NSO, không là art tự vẽ hoặc gameplay đã tích hợp Unity.
+
+Master: [character](editable/character.aseprite), [sword](editable/sword.aseprite), [bow](editable/bow.aseprite), [mobs](editable/mobs.aseprite); VFX tách theo channel. [Mảnh ảnh rời](assets/README.md) gồm 191 fragment nhân vật/vũ khí/VFX và 10 frame quái, kèm mapping trong manifest. Xem, sửa và dựng lại đều không cần `research/`; clone phải tải LFS.
 ![Bộ quái chọn](mobs/overview.png)
 
 ## Nhân vật

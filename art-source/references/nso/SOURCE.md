@@ -1,9 +1,10 @@
 # Provenance và giới hạn
 
-- Trạng thái: nghiên cứu artwork NSO theo yêu cầu người dùng, ngày 2026-11-06; chưa nghiệm thu production.
+- Trạng thái: artwork NSO theo yêu cầu người dùng, ngày 2026-11-06; đã duyệt làm chuẩn hình/cách ghép cho game chính tại [Art owner](../../../docs/03-art/art-and-visual-production.md#approved-art-direction), chưa nghiệm thu Unity.
 - Artwork/tên gốc: NSO; quyền phân phối chưa xác minh, không gán giấy phép Huyền Lộ. Codex ghép; chủ dự án duyệt thẩm mỹ.
 - Không gọi AI, không vẽ lại, không sửa/import Unity. Nguồn gốc local được giữ nguyên.
 - Nguồn: `research/SRC NSOACE FIX/nsoz.sql`, `Data/Img/Small/3`, `Data/Img/Mob/3`.
+- Các mảnh thực dùng đã tách vào [assets](assets/README.md): 191 fragment +10 frame quái, hash/kích thước/nguồn tại `manifest.assets`. Offset/pose/effect/action metadata đã chọn nằm trong manifest, không cần SQL/JAR để dựng lại; hash nguồn gốc chỉ là provenance.
 - Painter: `research/NSO_Local_148_TB2.jar`, Java 1.4.8; paint tải từ server, không nằm trong JAR. SQL local chưa được xác minh là paint Teamobi nguyên bản; parity PC 2.1.9 chưa kiểm.
 - `tools/pose-table.json` chắt lọc từ `nameBK.a`; manifest giữ hash nguồn, các part/effect/skill được chọn.
 - Công cụ dựng: Python 3/Pillow, Aseprite CLI; phiên bản thực chạy ghi trong manifest.
@@ -37,4 +38,4 @@
 - Nhịp 100 ms để xem; không-tên resolve `length-length/3`; có-tên giữ homing nguyên/timeout10, đổi tâm ngắm và thêm mẫu chạm. Hihebun Fly mở33 khác Stand3: giữ và báo khác biệt chưa xác minh. Maajizangeki Fly94 có offset0,0 khác Stand25,−2: sửa review thành25,−2, vẫn là VFX theo người, không giả impact.
   Một projectile chính (lần phóng mới thay cái cũ) rồi impact; numEff bị client bỏ qua. Bỏ đường nối random `nameCT`.
 - Không số damage/Hit/Death giả; ô không mục tiêu tiếp tục tên minh hoạ. Không chứng minh Unity/FPS/network.
-- Clone có LFS xem được PNG/GIF và sửa master không cần research; rebuild cần SQL/PNG/JAR local.
+- Clone có LFS dùng PNG rời, sửa master và rebuild không cần research; giữ nguồn SQL/JAR local để điều tra thêm khi cần, không là dependency của bộ mẫu.
