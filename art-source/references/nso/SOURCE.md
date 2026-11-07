@@ -4,14 +4,14 @@
 - Artwork/tên gốc: NSO; quyền phân phối chưa xác minh, không gán giấy phép Huyền Lộ. Codex ghép; chủ dự án duyệt thẩm mỹ.
 - Không gọi AI, không vẽ lại, không sửa/import Unity. Nguồn gốc local được giữ nguyên.
 - Nguồn: `research/SRC NSOACE FIX/nsoz.sql`, `Data/Img/Small/3`, `Data/Img/Mob/3`.
-- Các mảnh thực dùng đã tách vào [assets](assets/README.md): 191 fragment +10 frame quái, hash/kích thước/nguồn tại `manifest.assets`. Offset/pose/effect/action metadata đã chọn nằm trong manifest, không cần SQL/JAR để dựng lại; hash nguồn gốc chỉ là provenance.
+- Các mảnh thực dùng đã tách vào [assets](assets/README.md): 191 fragment +22 PNG quái +g99 native1 cho đầu vàng/dư ảnh đã chọn. `manifest.assets` giữ 10 ảnh quái dùng trong pack ban đầu; [mob study](mobs/study/manifest.json) giữ 12 PNG bổ sung, metadata atlas/pose/chuỗi và nguồn. Offset/pose/effect/action metadata đã chọn nằm trong manifest, không cần SQL/JAR để dựng lại; hash nguồn gốc chỉ là provenance.
 - Painter: `research/NSO_Local_148_TB2.jar`, Java 1.4.8; paint tải từ server, không nằm trong JAR. SQL local chưa được xác minh là paint Teamobi nguyên bản; parity PC 2.1.9 chưa kiểm.
 - `tools/pose-table.json` chắt lọc từ `nameBK.a`; manifest giữ hash nguồn, các part/effect/skill được chọn.
 - Công cụ dựng: Python 3/Pillow, Aseprite CLI; phiên bản thực chạy ghi trong manifest.
 
 ## Ghép và ngoại lệ
 
-- Mức ảnh **3**, offset logic ×3; không resize các mảnh mức 3. Khung pose 192×192, gốc chân cố định.
+- Mức ảnh **3**, offset logic ×3; không resize các mảnh mức 3. g99 giữ native1, bốn slice14×14: frame0 đầu vàng và1–3 dư ảnh tại vị trí cũ, nearest×2/×3 tùy normal; chưa khóa scale Unity. Đầu trắng g132 đã bỏ khỏi kho chọn. Các ảnh phụ chỉ dùng cho chín mẫu ranged cũ đã loại. Khung pose 192×192, gốc chân cố định.
 - Part: top-left tại `origin + 3×(poseDX+partDX, -poseDY+partDY)`.
 - Source VFX: center tại `origin + 3×(effectDX+sampleDX, effectDY+sampleDY)`; giữ riêng channel **0→1→2**.
 - Body review: Weapon Back → Lower → Upper → Head theo yêu cầu để tay không che mặt; client gốc Head trước Upper. Sau body là action weapon/source VFX/projectile/impact; quái ở dưới.
@@ -19,9 +19,9 @@
 - Image **222/247/248/250/301/878/1038** mức 3 đối chiếu riêng với crop Big atlas theo `nj_image`.
   247/248/250/301/878 có nền lỗi; 222/1038 sai alpha/shape. Dùng Small/1 khớp alpha và RGB với atlas,
   phóng nearest ×3. Manifest giữ hash và atlas region; không mang các override mức 4 khác sang.
-- Quái chọn lại theo yêu cầu bớt cute: Bù nhìn 0; người dùng chọn Nấm độc 53, Sói xanh 178, Huyền nhãn phong 134.
-- `nameDK.f`: Bù nhìn giữ 0; 53/134 dùng `tick%4>1 ? 0 : 1`; 178 dùng bảng `_cinitclone.a[10]` = 0→1→2→3→4.
-  `nameDK.a(nameGE)` neo bottom-center (`nameDP.d=33`); ảnh 2 không được tự gọi là Hit/Death.
+- Bộ quái tạm chọn:0/53/178/131/134/222/203/218/141/204, xem [sheet/GIF từng động tác, finding và gaps](mobs/study/README.md).141/204 là hai phương án hình cùng vai trò Boss, không thêm encounter.
+- `nameDK.f`: Bù nhìn giữ0;53/134 dùng `tick%4>1 ? 0 : 1`;178 dùng bảng nguồn0→1→2→3→4 nhưng4 cũng dùng cho phản ứng/chết. Mọi review/encounter/master nay dùng0→1→2→3; không xem chuỗi này là sửa nguồn chính thức. Neo bottom-center (`nameDP.d=33`).
+- Atlas mob giữ ordered pieces tại `(dx×3,(dy−1)×3)`, gồm lửa sau/trước thân; cleanup viền chỉ áp vào crop review có hash/mask bằng chứng, không đổi PNG nguồn.203 loại pose phản ứng khỏi đuôi Attack B;204 tách corpse khỏi slot8 và báo thiếu slot9. Không dựng frame fallback hoặc che giới hạn source.
 - Chuyển động player giữ nhóm client: idle 0/1 (tỷ lệ pha 5/10), run 2–6, ascent 7 với nhánh 8–11,
   fall 12, phản ứng 21. GIF nối mẫu nhảy/rơi để xem pose; không tái tạo điều kiện physics của nhánh.
 - Fly nâng người/VFX/tên 72 px; kiếm đặt Bù nhìn trên bục guide GIF (không vào master), cung bắn chéo xuống quái dưới đất. Chưa thấy source tự nâng quái; không mô phỏng physics.
@@ -37,5 +37,7 @@
   Bỏ RGB ở alpha=0; blend dùng phép chia nguyên của Aseprite, không tolerance (Pillow làm tròn khác ở bán trong suốt).
 - Nhịp 100 ms để xem; không-tên resolve `length-length/3`; có-tên giữ homing nguyên/timeout10, đổi tâm ngắm và thêm mẫu chạm. Hihebun Fly mở33 khác Stand3: giữ và báo khác biệt chưa xác minh. Maajizangeki Fly94 có offset0,0 khác Stand25,−2: sửa review thành25,−2, vẫn là VFX theo người, không giả impact.
   Một projectile chính (lần phóng mới thay cái cũ) rồi impact; numEff bị client bỏ qua. Bỏ đường nối random `nameCT`.
-- Không số damage/Hit/Death giả; ô không mục tiêu tiếp tục tên minh hoạ. Không chứng minh Unity/FPS/network.
+- Encounter không số damage/Hit/Death giả; ô không mục tiêu tiếp tục tên minh hoạ. Mob study có Hit pose theo ngữ cảnh và normal Death bật/nảy/văng đề xuất, Boss chỉ có candidate; xem [finding nguồn](mobs/study/README.md#source-hit-death), không là gameplay. Không chứng minh Unity/FPS/network.
 - Clone có LFS dùng PNG rời, sửa master và rebuild không cần research; giữ nguồn SQL/JAR local để điều tra thêm khi cần, không là dependency của bộ mẫu.
+
+Đánh xa mob đã trace `Mob.attack → Service/MapService → nameBE → nameDK → nameBM/nameBX`; [bảng nhánh và gap](mobs/study/README.md#ranged-mapping) phân biệt mapping NSO với binding game. Chín GIF combat mới so gần/xa/hai hướng: bốn normal gốc có gesture rồi phóng đầu vàng + dư ảnh theo quỹ đạo tự lái; năm atlas dùng motion gốc, xa tách riêng các mảnh attack FX tới mục tiêu, giữ thân/tay/vũ khí/aura tại caster.204 pose chỉ có FX giữ body5 để không biến mất.141/204 vẫn là hai phương án hình của một Boss. Hit21/impact50 chỉ presentation review; không làm emulator hoặc suy damage authority từ animation.

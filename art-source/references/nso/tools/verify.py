@@ -9,6 +9,7 @@ import tempfile
 from PIL import Image
 
 import build
+import mob_study
 from build import HERE, pixel_hash, sha
 
 
@@ -23,6 +24,10 @@ def main():
             build.asset_image(group, key)
             assert data["sources_sha256"][entry["source"]] == entry["source_sha256"]
             asset_paths.add(entry["file"])
+    study = mob_study.load()
+    mob_study.verify(study)
+    asset_paths.update(entry["file"] for entry in study["assets"].values())
+    asset_paths.update(entry["file"] for entry in study["ranged_assets"].values())
     assert asset_paths == {str(p.relative_to(HERE)) for p in (HERE / "assets").rglob("*.png")}
     print(f"PASS {len(asset_paths)} selected source PNGs: hashes, dimensions, provenance, no extra/missing files")
     assert data["density"] == data["coordinate_scale"] == 3
@@ -39,7 +44,7 @@ def main():
     assert data["actions"]["67"]["target_feet"] == [[885, 600]]
     assert set(data["skill_scope"]["unpainted_templates"]) == {"2", "8", "29", "35", "55"}
     assert len(data["encounters"]) == 6 and set(data["mob_selection"]) == {"0", "53", "178", "134"}
-    assert data["mob_selection"]["178"]["review_cycle"] == [0, 1, 2, 3, 4]
+    assert data["mob_selection"]["178"]["review_cycle"] == [0, 1, 2, 3]
     assert set(data["alpha_exceptions"]) == {"222", "247", "248", "250", "301", "878", "1038"}
     assert {pid for pid, a in data["actions"].items() if not a["fly"]} == {"52", "55", "58", "61", "64", "67"}
     for action in data["actions"].values():
@@ -79,7 +84,7 @@ def main():
     media = {str(p.relative_to(HERE)) for folder in ("character", "combat", "mobs", "editable")
              for p in (HERE / folder).iterdir() if p.is_file()}
     assert media == set(data["outputs"]), ("Unselected/missing outputs", media ^ set(data["outputs"]))
-    assert len(media) == 50 and sum(name.endswith(".gif") for name in media) == 37
+    assert len(media) == 45 and sum(name.endswith(".gif") for name in media) == 33
     assert "combat/kage-bunshin-55.gif" not in media
     for path in (HERE / "README.md", HERE / "SOURCE.md"):
         for target in re.findall(r"\[[^\]\n]*\]\(([^)\s]+)\)", path.read_text()):

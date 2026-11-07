@@ -294,12 +294,12 @@ Luật progression/input hiện hành đọc [Combat & Character](#focus-input);
 | --- | --- |
 | Eligibility/propagation, action/life và status dedup | C0 rồi G-L/G-N; đúng target/profile và visual clock |
 | Focus/pending, buffer/cancel và controls | Usability tốc độ thường, latency và lifecycle; select không cast, hold không repeat |
-| Mob capability/Return/LoS và mật độ | PHY-01 và world authoring; Hybrid/Return policy còn OPEN |
+| Mob capability/Return/LoS và mật độ | PHY-01 và world authoring; bảy normal có ranged đã chốt, range/vertical/LoS/Return còn probe |
 | Rig, Sword/Bow và online/persistence | Art sample, P12/G-N/G-D; timing/pose/receipt không suy từ hình đẹp hoặc fixture RAM |
 
 **Balance:** power/MP, power/CD, occupancy, TTK đơn/cụm và rủi ro rotation Cung theo [protocol](../04-production/playtest-and-balance.md#current-balance-probe). Independent cooldown và chọn/Execute thủ công giữ quyền luân phiên skill; không hold-repeat/auto-combat hoặc class Normal miễn MP.
 
-Performance/capacity chỉ kết luận từ profiling trên build hiện hành; bounds/LoS/air policy chỉ chốt qua probe đúng revision. Không thêm navigation/DropLink/universal ranged fallback/Auto/rich UI/rollback trong correction presentation này.
+Performance/capacity chỉ kết luận từ profiling trên build hiện hành; bounds/LoS/air policy chỉ chốt qua probe đúng revision. Không thêm navigation/DropLink/Auto/rich UI/rollback trong correction presentation này. Capability đánh xa đã duyệt và điều kiện chọn đòn đọc tại World; không để presentation tự tạo fallback.
 
 
 <a id="a05"></a>

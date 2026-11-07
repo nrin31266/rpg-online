@@ -2,8 +2,8 @@
 
 **Đã duyệt làm chuẩn phong cách/cách ghép cho Huyền Lộ (2026-11-06).** [Art owner](../../../docs/03-art/art-and-visual-production.md#approved-art-direction) chốt hướng tự vẽ và dùng tạm asset cho demo; pack này vẫn là artwork NSO, không là art tự vẽ hoặc gameplay đã tích hợp Unity.
 
-Master: [character](editable/character.aseprite), [sword](editable/sword.aseprite), [bow](editable/bow.aseprite), [mobs](editable/mobs.aseprite); VFX tách theo channel. [Mảnh ảnh rời](assets/README.md) gồm 191 fragment nhân vật/vũ khí/VFX và 10 frame quái, kèm mapping trong manifest. Xem, sửa và dựng lại đều không cần `research/`; clone phải tải LFS.
-![Bộ quái chọn](mobs/overview.png)
+Master: [character](editable/character.aseprite), [sword](editable/sword.aseprite), [bow](editable/bow.aseprite), [mobs](editable/mobs.aseprite); VFX tách theo channel. [Mảnh ảnh rời](assets/README.md) gồm 191 fragment nhân vật/vũ khí/VFX và 22 PNG quái (gồm atlas), kèm mapping trong các manifest. Xem, sửa và dựng lại đều không cần `research/`; clone phải tải LFS.
+![Bộ quái đã chọn](mobs/study/overview.png)
 
 ## Nhân vật
 
@@ -36,8 +36,9 @@ Master: [character](editable/character.aseprite), [sword](editable/sword.aseprit
 
 ## Quái và sáu đối chiếu không mục tiêu / trúng mục tiêu
 
-[Bù nhìn 0](mobs/mob-0.gif) cho training; [Nấm độc 53](mobs/mob-53.gif), [Sói xanh 178](mobs/mob-178.gif), [Huyền nhãn phong 134](mobs/mob-134.gif): bộ đã được người dùng chọn.
-Tham khảo cho silhouette Nấm Linh/Sói/Ong Giáp; không thay dàn quái canonical của Huyền Lộ.
+[Bộ mười mẫu đã chọn và checklist vẽ](mobs/study/README.md): Bù nhìn0, Nấm53, Sói178, Trúc Giáp Yêu131, Huyền nhãn phong134, Đầu lĩnh đạo tặc222, Đại Lực Sĩ203, Tướng giặc218; Hỏa Kỳ Lân141/U Minh Khuyển204 là hai phương án hình cho cùng Boss Lv20. Mỗi mẫu có **sheet đủ frame + GIF sáu ô động tác cùng lúc**, xem hai hướng và nhãn phần thiếu. [Bộ chín mẫu gần/xa](mobs/study/README.md#ranged-mapping) đã nhân và được người dùng chốt ngày2026-11-07: bốn normal gốc dùng đầu vàng + dư ảnh theo vị trí cũ; các atlas giữ body/weapon tại caster và chuyển riêng attack VFX tới người ở xa. [Bảng tổng hợp](mobs/study/combat-overview.png) và GIF từng con có hai hướng. Đầu trắng/xanh và các bản ranged cũ đã loại. Các loop quái cũ đã bỏ để tránh trùng; master mobs chỉ giữ bốn mẫu cho encounter.
+
+Sói178 đã bỏ pose phản ứng/chết4 khỏi mọi loop chạy/encounter/master review. Ong134 dùng Attack2/Hit–Death3 theo hình, báo bất nhất JAR local. Hit có hai ngữ cảnh, normal Death bật/nảy/văng thay fade tại chỗ. Bộ mới còn báo mapping sai/thiếu của203/204 và chỉnh viền atlas trong preview, giữ PNG nguồn nguyên. Roster/tên đã đồng bộ theo World: Sói178 chỉ Lv4;131 thay loài sói Lv8;203/218 là Xích Nham Lực Sĩ/Cổ Môn Đao Vệ. Stats giữ nguyên, cả bảy normal đã chốt đánh xa; chi tiết và phần cần tự vẽ nằm ở trang bộ quái.
 
 1. [Kiếm cơ bản → Bù nhìn](combat/compare-0-mob-0-x1.gif).
 2. [Cung cơ bản → Bù nhìn](combat/compare-16-mob-0-x1.gif).
@@ -55,6 +56,7 @@ Từ root repo, cần Python/Pillow và Aseprite CLI; lệnh `verify.py` không 
 
 ```sh
 python art-source/references/nso/tools/build.py
+python art-source/references/nso/tools/mob_study.py
 python art-source/references/nso/tools/verify.py
 python tools/check_doc_links.py
 git diff --check

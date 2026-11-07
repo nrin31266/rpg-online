@@ -170,10 +170,10 @@ class PainterChecks(unittest.TestCase):
         self.assertEqual((ring["x"] + 6, ring["y"] + 6), (555, 474))
         self.assertEqual((entry["e0dx"], entry["e0dy"]), (0, 0))
 
-    def test_wolf_178_uses_its_client_cycle(self):
+    def test_wolf_178_review_excludes_source_death_pose(self):
         with patch.object(build, "mob_image", return_value=Image.new("RGBA", (150, 120))):
-            self.assertEqual([build.mob_draw(178, t, 0, 0)["mob"][1] for t in range(10)],
-                             [0, 1, 2, 3, 4] * 2)
+            self.assertEqual([build.mob_draw(178, t, 0, 0)["mob"][1] for t in range(8)],
+                             [0, 1, 2, 3] * 2)
             self.assertEqual([build.mob_draw(134, t, 0, 0)["mob"][1] for t in range(4)], [1, 1, 0, 0])
 
     def test_melee_dispatch_and_target_anchor(self):

@@ -152,7 +152,7 @@ Index chỉ dẫn nơi quyết định; không giữ options hoặc gameplay val
 | INPUT-01 | OPEN/TUNABLE feel | Physical keys, shell, envelopes và approach/buffer feel? | [Combat](01-design/combat-and-character.md), [Runtime](02-technical/gameplay-runtime.md#active-focus) | Pha R, G-L/G-N |
 | CMB-01 / BAL-01 | TUNABLE | Cadence, class growth/build và gear-lag có hợp lý? | [Combat](01-design/combat-and-character.md) | Early probes, G-C/F |
 | BAL-02 / GEAR-01 / LOOT-01 | TUNABLE | Food sustain, gear power và economic sinks? | [Items](01-design/items-and-economy.md) | Playtest/G-C/F |
-| MOBAI-01 / SCOPE-01 | OPEN/TUNABLE | Hybrid, Return và final population authoring? | [World](01-design/world-and-content.md) | PHY-01/G-C/F |
+| MOBAI-01 / SCOPE-01 | OPEN/TUNABLE | Roster ranged đã chốt; range/vertical/LoS, Return và final population authoring? | [World](01-design/world-and-content.md) | PHY-01/G-C/F |
 | Q8-01 | CURRENT natural / TUNABLE pacing | Rare identity availability, shared cap và contribution contention? | [World](01-design/world-and-content.md#q8-bounded-path), [Quest](01-design/quests-and-narrative.md#q8-credit-review) | G-C/QUEST-03 |
 | QUEST-03 | PLAYTEST | Fresh route, narrative/usability và duration có đạt? | [Quest](01-design/quests-and-narrative.md), [evidence](04-production/playtest-and-balance.md) | G-L/C/T |
 | POT-01 | LOCKED realtime / OPEN durability | Accepted Potion survive crash/outage thế nào? | [Online](02-technical/online-and-persistence.md#potion-durability) | G-D/G-T bắt buộc |

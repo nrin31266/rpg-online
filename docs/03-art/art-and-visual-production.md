@@ -16,7 +16,7 @@ Các số BASELINE/TUNABLE chưa phải nghiệm thu runtime.
 
 - **Player/trang bị:** [master nhân vật](../../art-source/references/nso/editable/character.aseprite) và [sheet tách lớp](../../art-source/references/nso/character/layers.png) là mẫu authoring; ghép Head/Upper/Lower/Weapon, thay cả mặt khi đổi Head, một vũ khí Back hoặc Hand. Dáng Kiếm/Cung có tay và hình vũ khí đúng pose, không chỉ xoay cây trên thân Idle.
 - **Mảnh nguồn để dùng/sửa:** [assets đã tách](../../art-source/references/nso/assets/README.md) có đủ PNG nhân vật/vũ khí/VFX/quái thực dùng, mapping/offset/chuỗi frame trong manifest. Clone có LFS không cần thư mục `research/` để ghép hoặc dựng lại; chỉ import các PNG được chọn vào Unity theo pipeline.
-- **Quái:** [0/53/178/134 đã chọn](../../art-source/references/nso/mobs/overview.png) làm chuẩn silhouette Bù Nhìn/Nấm/Sói/Ong; ưu tiên dáng có lực, bớt cute. Vẽ roster theo [World](../01-design/world-and-content.md), không nhập monster IDs/tên/chỉ số NSO thành catalog game mình.
+- **Quái:** [bộ quái đang thẩm](../../art-source/references/nso/mobs/study/README.md) làm chuẩn silhouette Bù Nhìn/Nấm/Sói/Ong; ưu tiên dáng có lực, bớt cute. Vẽ roster theo [World](../01-design/world-and-content.md), không nhập monster IDs/tên/chỉ số NSO thành catalog game mình.
 - **Combat:** [mẫu Kiếm](../../art-source/references/nso/combat/sword-overview.png)/[Cung](../../art-source/references/nso/combat/bow-overview.png) chốt chất nét, độ chi tiết, nhịp chuẩn bị–phát–trúng–tan và cách tách lớp. Chỉ triển khai sáu skill của Huyền Lộ theo [binding](#six-skill-visual); không mang 24 skill/cấp mở, nhịp 100 ms hay geometry preview sang luật game.
 - **Ưu tiên thời gian đồ án:** tự vẽ player/default outfit, trang bị nhìn thấy và quái/địa hình của slice trước; giữ pose, grip, cue phát/trúng và telegraph. Khi thiếu thời gian, cho phép mượn tạm artwork/VFX phù hợp để demo đồ án phi thương mại, ghi `borrowed-demo`, nguồn và phần cần thay theo [pipeline](../00-development/tooling-and-assets.md#demo-art-policy). Giảm biến thể trang trí trước; không bắt vẽ đủ catalog hay đủ mọi hình tham khảo để được demo.
 
@@ -423,7 +423,9 @@ C0 kiểm targeting độc lập trước full VFX; minimal Kiếm S2 **và** Cu
 
 ## Mob: animation theo hành vi
 
-**Đọc từ:** owner design tương ứng; bảy loại quái/sáu rig giữ nguyên, Sói Trúc dùng lại Sói Sương bằng palette/name. Không ép contract 26 Logical Timeline Samples của player lên mob. Hybrid count/identity còn OPEN; pose ranged chỉ sản xuất khi capability được chọn.
+**Đọc từ:** owner design tương ứng; bảy loại quái/bảy body rig theo World; Sói Sương đầu game giữ178, Trúc Giáp Yêu Lv8 dùng131, AI profile vẫn reuse. Không ép contract 26 Logical Timeline Samples của player lên mob. Cả bảy normal đã có capability đánh xa theo World; mỗi rig phải có binding aim/release/source anchor và impact ở đích, có thể reuse Attack body.
+
+[Bộ mob NSO đã chọn và checklist vẽ](../../art-source/references/nso/mobs/study/README.md) đối chiếu đủ roster, Bù Nhìn và Boss:0/53/178/131/134;222 cho đạo tặc Lv13,203 Đại Lực Sĩ cho khối thân/đòn nặng Lv16,218 cho đao vệ Lv20;141 Hỏa Kỳ Lân và204 U Minh Khuyển là **hai phương án hình cho cùng vai trò Boss Lv20**, chưa đổi thành hai encounter. World đã đổi tên Lv16 thành Xích Nham Lực Sĩ, giữ cơ thể lực sĩ nặng với giáp/mạch đá đỏ; không bắt vẽ lại thành thạch linh thuần khối. Chọn hình không thêm capability. Có PNG rời, sheet đủ index, GIF sáu ô động tác và bảng thiếu; các mẫu chưa phải artwork Huyền Lộ được nghiệm thu. Ưu tiên nhiều **pose hữu ích**, không số file: atlas có nhiều pose ghép; sample lặp/offset/VFX không tương đương body raster mới. Chase/Return có thể chung Move; Hit dùng pose phản ứng ngắn khi Idle/Move, giữ current action khi đang đánh. Review đã tách pose chết khỏi Move Sói178, chỉnh viền atlas, sửa mapping Ong134 và báo mapping sai/thiếu203/204; giữ PNG nguồn và finding riêng, không port nguyên bảng sang Unity.
 
 **Normal mob production direction — ART PROBE/TUNABLE:** bắt đầu bằng khoảng **5–8 unique BODY rasters** cho một visual rig đại diện, ưu tiên readability/timing/feedback. Đây không budget lock hoặc acceptance cap, không tổng cộng máy móc từng state: Idle/Move/Recovery/Death có thể reuse cùng raster. Pose cần đọc khác có thể dùng hold/offset/cue; thiếu silhouette hoặc anticipation thì thêm đúng pose thiếu. Không đánh giá chất lượng bằng số PNG, không áp target này lên Boss.
 
@@ -432,17 +434,17 @@ C0 kiểm targeting độc lập trước full VFX; minimal Kiếm S2 **và** Cu
 | Idle | ~1–2 unique rasters | Mob sống, facing/silhouette rõ |
 | Move | ~2–3 | Nhịp chân/wing và interpolation hợp movement, không trượt quá mức |
 | Attack | ~2–3 | Anticipation → release/hit → recovery; timing theo action clock, không theo số hình |
-| Hit | Thường reuse current/action visual + flash/impact/recoil nhẹ | Không stun/reset action; pose riêng chỉ khi evidence cần |
-| Death | ~1–2 hoặc reuse pose + fade/effect | Đọc là đã chết, khác bug despawn; không quyết loot/respawn |
+| Hit | Pose phản ứng ngắn khi Idle/Move nếu có; trong action giữ pose + flash/impact | Không stun/reset action hoặc stride; clock nền vẫn chạy |
+| Death | ~1–2 hoặc reuse phản ứng + bật/nảy/văng/rơi visual | Đọc là đã chết, khác Hit; không quyết loot/respawn |
 
-**Ít raster vẫn cần feedback tốt:** giữ silhouette và anticipation rõ, facing/mirror đúng, movement interpolation, hold/recovery ngắn hợp phase, hit flash, recoil visual nhẹ, landed impact/VFX/âm thanh và death fade sạch trước khi tăng nhiều body images. Không làm art unreadable để đạt số; hitstop/crit shake/material-specific audio vẫn DEFERRED theo Runtime. Environment movement và UI clarity hỗ trợ cảm giác pixel 2D hiện đại, không đổi sang HD/skeletal-heavy hoặc shader showcase.
+**Ít raster vẫn cần feedback tốt:** giữ silhouette và anticipation rõ, facing/mirror đúng, movement interpolation, hold/recovery ngắn hợp phase, hit flash, recoil visual nhẹ, landed impact/VFX/âm thanh và death bật/nảy/văng rõ trước khi tăng nhiều body images. Không làm art unreadable để đạt số; hitstop/crit shake/material-specific audio vẫn DEFERRED theo Runtime. Environment movement và UI clarity hỗ trợ cảm giác pixel 2D hiện đại, không đổi sang HD/skeletal-heavy hoặc shader showcase.
 
-Một mob mới cần gameplay MobDefinition theo World/Runtime, body rasters/palette và [Mob Visual Definition](../02-technical/gameplay-runtime.md#mob-visual-definition) để bind Idle/Move/Attack/Death, facing, anchors và optional projectile/VFX. NPC giữ full-body/simple animation riêng, không player modularity/26 samples. Unity implementation chọn AnimationClip/Animator, SpriteSequence nhỏ hoặc visual player đơn giản theo complexity; exact classes OPEN, không custom general-purpose frame/atlas engine.
+Một mob mới cần gameplay MobDefinition theo World/Runtime, body rasters/palette và [Mob Visual Definition](../02-technical/gameplay-runtime.md#mob-visual-definition) để bind Idle/Move/Attack/Death, optional Hit, facing, anchors và optional projectile/VFX. NPC giữ full-body/simple animation riêng, không player modularity/26 samples. Unity implementation chọn AnimationClip/Animator, SpriteSequence nhỏ hoặc visual player đơn giản theo complexity; exact classes OPEN, không custom general-purpose frame/atlas engine.
 
-Linh Biến mặc định reuse normal body/animation + aura/sigil/name; tint hoặc restrained visual scale chỉ sau clearance/pixel/readability probe, không duplicate rig/strip Linh hoặc scale gameplay geometry. Nếu chọn Hybrid, author gesture ranged đúng capability thật; projectile có thể reuse config, không tự thêm ranged cho Sói hoặc mọi melee. [P05/P06 Nấm + Sói](../04-production/playtest-and-balance.md#map-mob-vfx-validation) là evidence trước nhân roster.
+Linh Biến mặc định reuse normal body/animation + aura/sigil/name; tint hoặc restrained visual scale chỉ sau clearance/pixel/readability probe, không duplicate rig/strip Linh hoặc scale gameplay geometry. Quái thường gốc: reuse Attack với anticipation→release→recovery đọc rõ rồi phóng **đầu vàng g99 + dư ảnh lưu tại vị trí cũ**, kích thước tùy con; không đứng im phát đạn hoặc thu nhỏ đầu theo tuổi trail. Đã bỏ lựa chọn đầu trắng. Đây là cách phối lại asset trail NSO đã được chọn cho game, không nhận là binding nguyên bản. Mẫu lấy từ Boss NSO làm normal: giữ động tác gốc, đặt mảnh attack VFX/impact tại người ở xa; không ép projectile chung. VFX bake không tách được, tay/chân/vũ khí và aura theo thân; mảnh FX riêng phải kiểm anatomy/anchor/timing/lớp trước khi chuyển. Pose chỉ có FX phải giữ body hợp lệ ở caster, không để mob biến mất. [Bộ gần/xa đủ roster và bảng mảnh](../../art-source/references/nso/mobs/study/README.md#ranged-mapping) gồm bảy normal và hai PA Boss, giữ finding nguồn và binding game riêng. Bộ GIF gần/xa và cách phối đạn/VFX đã được người dùng duyệt làm reference ngày2026-11-07; đây chưa là artwork tự vẽ hoặc nghiệm thu runtime; [P05/P06/P05R](../04-production/playtest-and-balance.md#map-mob-vfx-validation) vẫn cần evidence Unity/camera/clock.
 
 
-### Boss là dependency art bắt buộc ngoài bảng sáu rig
+### Boss là dependency art bắt buộc ngoài bảng bảy rig
 
 design owner có một Cự Thú, basic + Nham Trảo + Địa Chấn + ba vùng Nham Thạch Rơi + Cuồng Mạch. Không được bỏ Boss khỏi scope chỉ vì checklist nhấn normal mob. Kịch bản **PROBE/OPEN, bespoke theo telegraph/action/readability, không áp normal mob 5–8 raster:** Idle 4 + Move6 + Basic/Claw4 dùng chung motion + Slam4 + Cast4 + Death6 = **28 hình**, thêm Roar4 **tùy chọn** =32. Move6 chỉ cần nếu reposition có đi; bốn frame death sẽ rẻ hơn nhưng thân lớn sụp dễ thiếu trọng lượng, sáu là probe có lý do. Claw khác basic bằng telegraph/config, chỉ redraw nếu silhouette không phân biệt được.
 
@@ -457,8 +459,8 @@ Cuồng Mạch tint/glow/roar feedback theo ngưỡng server; không chen Roar a
 
 | State lúc bị hit | Main animation | Feedback đề xuất | Không được làm |
 | --- | --- | --- | --- |
-| Idle | Reuse Idle/current pose; Hit pose riêng chỉ nếu probe cần | Impact/flash; recoil visual nhỏ nếu không che facing | Tự thêm cooldown/immobility |
-| Move/Chase | Tiếp tục move và Run phase | Flash + impact; offset sprite nhẹ, nhanh về 0 | Reset stride mỗi hit, dừng movement hoặc đẩy physics root |
+| Idle | Cho phép pose Hit ngắn rồi về đúng current phase | Pose phản ứng + impact/flash; recoil visual nhỏ | Tự thêm cooldown/immobility hoặc giữ mặt khóc như mob sống |
+| Move/Chase | Clock Move tiếp tục dưới pose Hit ngắn; hết Hit về pha hiện tại | Pose phản ứng + flash/impact; offset sprite nhẹ, nhanh về 0 | Reset stride mỗi hit, dừng movement hoặc đẩy physics root |
 | Melee windup/Attack | Giữ windup/hit/recovery và facing khóa | Impact + flash; mặc định bỏ recoil nếu làm lệch telegraph | Attack→Hit→Attack restart, trễ hit hoặc bỏ hit vì client đổi animation |
 | Ranged aim/release | Giữ aim pose, hand/socket và projectile spawn phase | Flash/impact không dời muzzle | Spawn thêm đạn khi animation quay lại release; tự retarget theo attacker |
 | Recovery | Giữ recovery đến mốc authoritative | Recoil visual chỉ nếu không che return pose | Cấp đòn kế sớm vì Hit clip ngắn |
@@ -466,7 +468,7 @@ Cuồng Mạch tint/glow/roar feedback theo ngưỡng server; không chen Roar a
 | Boss/PvP Slow | Main action giữ nguyên thời gian | Lam mờ/status icon theo expiry | Dùng Hit/ice-block hoặc giảm animation tốc độ action |
 | HP 0/Death | Terminal death pose, clear status theo server | Hit cuối gọn dẫn vào Death, bỏ Hit dài | Cố phát nốt hit/spawn chưa giải quyết hoặc đợi Hit clip xong mới chết |
 
-Flash thử 60–100 ms; giật hình nhẹ 1–2 px/60–120 ms chỉ trên visual khi không sai hướng đòn. Quá ngắn khó thấy, quá dài giống stun và tăng nhấp nháy; số này **TUNABLE**, không dừng clock gameplay. Hitstop/crit shake/âm theo vật liệu DEFERRED. Packet nhiều hit có thể giảm cường độ flash lặp nhưng giữ từng result; không reset action clock.
+Hit pose thử 100–200 ms khi Idle/Move, không là stun; không có pose phù hợp thì flash/impact trên current. Flash thử 60–100 ms; giật hình nhẹ 1–2 px/60–120 ms chỉ trên visual khi không sai hướng đòn. Quá ngắn khó thấy, quá dài giống stun và tăng nhấp nháy; số này **TUNABLE**, không dừng clock gameplay. Hitstop/crit shake/âm theo vật liệu DEFERRED. Packet nhiều hit có thể giảm cường độ flash lặp nhưng giữ từng result; không reset action clock.
 
 
 ## Mob death lifecycle và corpse
@@ -480,15 +482,15 @@ Flash thử 60–100 ms; giật hình nhẹ 1–2 px/60–120 ms chỉ trên vis
 | Hit cuối/HP 0 tại t0 server | Terminal-pending; loại khỏi target/hurtbox queries, dừng AI/threat action, cancel pending hit/spawn; chụp ledger/deathID/generation | Last impact ngắn dẫn thẳng Death; bỏ Hit clip dài, clear status đang phủ thân. Phải có terminal state server, không client tự đoán chết |
 | Chờ commit | Không nhận hit, không reward/loot/quest success và không respawn; payload giữ bất biến | Có thể chạy Death theo terminal state; đây là **đề xuất bổ sung event presentation** cho Technical, không publish reward sớm. Lỗi kéo dài dùng thông báo gián đoạn chung |
 | ACK death transaction | Finalize reward/loot/credit một lần; deadlines vẫn từ t0 | Loot hiện ở điểm death hợp lệ, không chờ Death animation. Banner Boss/quest success chỉ sau ACK |
-| Death clip xong | Entity gameplay terminal; corpse chỉ là hình có lifetime riêng | Ground giữ frame cuối; flying dùng nhánh rơi/tàn phía dưới. Không hurtbox/AI ở frame corpse |
-| Hold/fade | Không đổi deadline, contribution, pickup ownership | Probe ground: clip khoảng 0,35–0,60 s, hold 0,5–1,5 s, fade 0,3–0,5 s; rồi trả visual pool |
+| Normal death visual | Entity gameplay terminal; corpse chỉ là hình có lifetime riêng | Reuse pose phản ứng/chết: bật lên → nảy nền/thềm một lần → văng/rơi ra ngoài vùng nhìn. Giữ alpha khi di chuyển, không đứng tại chỗ rồi mở dần/mờ dần |
+| Visual rời khung / cleanup | Không đổi deadline, contribution, pickup ownership | Trả visual pool khi kết thúc đường bay/lifetime có chặn; không cần corpse hold normal. Tham số quỹ đạo/thời gian là PROBE/TUNABLE, không thêm physics gameplay |
 | Slot tới hạn | Spawn life mới nếu death đã finalize và map lifecycle cho phép; ID/generation mới | Không reuse corpse như mob sống bằng bật hurtbox trước reset. Old callback không gắn vào life mới |
 
-Ví dụ kiểm: Death presentation 0,5 s (raster count theo probe); hold1 s + fade0,35 s → corpse biến mất **t0+1,85 s**, respawn vẫn t0+25 s. Hold ngắn hơn giúp bãi sạch nhưng mất dấu đã hạ mob; lâu hơn giúp nhìn kết quả nhưng tăng clutter khi nhiều người farm. Boss có thể hold 2–4 s để thấy kết thúc, **OPEN**, không đổi respawn 15 phút/pile90 s. Không bắt số này bằng người chơi phải chờ animation.
+Normal dùng đường chuyển động có đủ pop/bounce/exit để nhận ra terminal, không khóa giây từ GIF review100 ms/sample. Offset chỉ trên visual branch, mirror cả hướng văng; lifetime có chặn dù camera/địa hình không thấy được exit. [Finding NSO](../../art-source/references/nso/mobs/study/README.md#source-hit-death) phân biệt nhánh bật–nảy/rơi khỏi map với dynamic-spawn xóa sớm; không port thuật toán/cờ spawn thành rule Huyền Lộ. **Dummy:** Break nứt/gãy/rơm tại chỗ. **Boss:** bespoke sụp chết, có thể hold2–4 s để thấy kết thúc, OPEN; không dùng mặc định pose10 vì source còn sai/thiếu. Không đổi respawn15 phút/pile90 s hoặc bắt player chờ art.
 
 ACK tới t0+30 s thì deadline 25 s đã qua: chỉ được spawn sau finalize theo rule due-slot, không đặt lại 25 s từ ACK và cũng không spawn trước commit. Nếu loot đã mất phần lifetime khi ACK trễ, không tự reset owner/expiry windows bằng animation; đó là dependency reliability cần QA, không art tự bù. Nếu technical muốn định nghĩa deathUtc khác t0, phải chốt/sync rõ trước implementation.
 
-**Flying death:** phương án rẻ là mất wing→trượt/rơi **visual-only** tới nền gần hợp lệ rồi tàn; fallback tan tại chỗ nếu dưới là hố/khác tầng. Không thêm Rigidbody corpse, collision loot hoặc hurtbox rơi qua player. Vị trí loot do server author/resolve điểm pickup đứng được; nếu hiện chưa có ground projection, ghi **OPEN A08**, không client raycast tự đổi vị trí loot đáng tin. Test Ong chết trên cầu, mép vực, giữa các tầng; loot không nằm ở điểm Kiếm không thể tới.
+**Flying normal death:** dùng pose phản ứng/mất wing, bật→rơi→nảy nền/thềm→văng/rơi **visual-only** ra khung như ground. Author floor/ledge phục vụ hình khi có; nếu dưới là hố/khác tầng, dùng đường rơi có lifetime chặn, không tan tại chỗ làm baseline. Không thêm Rigidbody corpse, collision loot hoặc hurtbox rơi qua player. Vị trí loot do server author/resolve điểm pickup đứng được; nếu hiện chưa có ground projection, ghi **OPEN A08**, không client raycast tự đổi vị trí loot đáng tin. Test Ong chết trên cầu, mép vực, giữa các tầng; loot không nằm ở điểm Kiếm không thể tới.
 
 <a id="player-shadow-death"></a>
 
@@ -552,7 +554,7 @@ Art/icon tái dùng motif/pose nhưng ba entry và sáu SkillIds độc lập. P
 | **Family 2 — Núi / vách đá / thác / xích nham** | Vách đá vôi dựng đứng, đèo bậc hiểm trở, thác nước trắng xóa, chuyển tiếp sang các phiến sa thạch đỏ khô cằn. | **Bạch Vân (đá xám lạnh, thác nước) và Xích Nham (đá đỏ ấm, khe nứt):** Cùng chung bộ kết cấu đá khối bậc solid, khác biệt về màu sắc và ánh sáng. |
 | **Family 3 — Phế tích cổ / trấn ấn / Huyền Môn** | Phế tích đá tảng nguyên khối rêu phong, bia đá mang hoa văn Mạch Ấn cổ xưa, tàn tích cổng phong ấn thâm u. | **Huyền Tích và các khu cấm địa phong ấn:** Dùng chung bộ đá cổ (`ancient ruin kit`) và hoa văn ấn khắc; không vẽ riêng mỗi khu vực. |
 
-**Tên và chữ trong hình:** giữ Huyền Lộ, Linh Biến, Huyền Môn, Mạch Ấn/Trấn Ấn, Nấm Linh, Sói Sương, Sói Trúc Ảnh, Ong Giáp, Đoạt Mạch Đạo Tặc, Xích Thạch Linh và Cổ Môn Vệ Binh. Thanh Mộc/Vân Nham/Huyền Ấn vẫn là ba family gear. Hán-Việt của quái/cổ vật/địa danh cổ hợp thế giới; signage dịch vụ dùng lời gần gũi. Không đổi display name tốt thành tên tầm thường hoặc thêm Thiên/Thần/Đế/Tôn để gây vẻ lớn lao. Nếu sau này đổi display name, giữ stable internal ID; không đổi folder/definition chỉ vì tên hiển thị.
+**Tên và chữ trong hình:** giữ Huyền Lộ, Linh Biến, Huyền Môn, Mạch Ấn/Trấn Ấn, Nấm Linh, Sói Sương, Trúc Giáp Yêu, Huyền Nhãn Phong, Đoạt Mạch Đạo Tặc, Xích Nham Lực Sĩ và Cổ Môn Đao Vệ. Thanh Mộc/Vân Nham/Huyền Ấn vẫn là ba family gear. Hán-Việt của quái/cổ vật/địa danh cổ hợp thế giới; signage dịch vụ dùng lời gần gũi. Không đổi display name tốt thành tên tầm thường hoặc thêm Thiên/Thần/Đế/Tôn để gây vẻ lớn lao. Nếu sau này đổi display name, giữ stable internal ID; không đổi folder/definition chỉ vì tên hiển thị.
 
 | Nhóm | Nội dung/đơn vị production | Unity/presentation và reuse |
 | --- | --- | --- |
@@ -615,7 +617,7 @@ Mỗi bản đồ sở hữu một bộ nhận diện hình ảnh (Visual Identi
 - **Tone & Mood:** U huyền, tĩnh mịch, bắt đầu cảm nhận rõ mối đe dọa từ tà khí Linh Biến.
 - **Palette gợi ý — PROBE:** Rừng trúc xanh ngọc bích sẫm (`jade green`), rêu ẩm xanh đen (`dark moss`), sương rừng lam biếc (`blue mist`), gỗ cầu đẫm nước (`damp timber`).
 - **Ánh sáng & Không khí:** Ánh sáng lốm đốm tán xạ qua kẽ lá trúc dày đặc; hơi ẩm bốc lên từ lòng thung lũng rêu phong.
-- **Landmarks & Hình khối:** Cầu gỗ giàn ván mỏng vắt ngang vực đá, trụ Trấn Ấn cổ bị nứt rỉ vệt trọc khí tím dưới chân cầu (`TA4_BrokenSeal`), bầy Sói Trúc Ảnh lục tối ẩn hiện dưới bóng trúc và đàn Ong Giáp bay lượn trên cao.
+- **Landmarks & Hình khối:** Cầu gỗ giàn ván mỏng vắt ngang vực đá, trụ Trấn Ấn cổ bị nứt rỉ vệt trọc khí tím dưới chân cầu (`TA4_BrokenSeal`), những Trúc Giáp Yêu giáp xanh xám ẩn hiện dưới bóng trúc và đàn Huyền Nhãn Phong bay lượn trên cao.
 
 
 #### Bạch Vân (Lv 8–13) — Vách đá thác nước & Đèo mây nhiều bậc cao độ
@@ -639,7 +641,7 @@ Mỗi bản đồ sở hữu một bộ nhận diện hình ảnh (Visual Identi
 - **Tone & Mood:** Tối tăm, uy nghiêm, ngột ngạt, bí ẩn cổ sơ, tràn ngập cảm giác trận chiến cuối cùng của Chương III.
 - **Palette gợi ý — PROBE:** Đá than đen (`charcoal stone`), xanh mực xám (`ink blue-gray`), ngọc bích cổ rêu phong (`muted jade`), đồng cổ phong hóa (`aged bronze`), tia sáng trọc khí tím ma mị được tiết chế (`restrained violet aura`).
 - **Ánh sáng & Không khí:** Ánh sáng u tối, sương lạnh mờ ảo bao phủ các phiến đá nguyên khối; bầu không khí nặng trĩu áp lực tâm linh.
-- **Landmarks & Hình khối:** Cổng đá đổ nát, dãy cột gãy khổng lồ phủ rêu, hành lang đá có Cổ Môn Vệ Binh canh gác; và **đại sảnh cấm điện trung tâm — BossCombatArea:** sàn đấu đá tảng nguyên khối khổng lồ, rộng rãi, phẳng phiu, sạch bóng quái thường, nơi World Boss Huyền Nham Cự Thú thức tỉnh uy dũng.
+- **Landmarks & Hình khối:** Cổng đá đổ nát, dãy cột gãy khổng lồ phủ rêu, hành lang đá có Cổ Môn Đao Vệ canh gác; và **đại sảnh cấm điện trung tâm — BossCombatArea:** sàn đấu đá tảng nguyên khối khổng lồ, rộng rãi, phẳng phiu, sạch bóng quái thường, nơi World Boss Huyền Nham Cự Thú thức tỉnh uy dũng.
 
 SafeAnchor và lối vào an toàn theo World owner và đường tới exit phải có mặt đứng/đường đọc được; không đặt quái/props che chỗ hồi phục. Kích thước root theo bố cục thật, không nhân background bằng offset 200 u. World graph giữ kết nối design owner; đường bên trong có nhánh trên/dưới, loop, ngách cụt, ledge/hollow và jump/drop vừa đủ. Exit có thể ở một nhánh, không buộc cuối bên phải. EdgeExit dùng vùng thoát có hướng/tên đích và reason khóa, không vòm portal/Interact cho mọi lối;
 
@@ -716,9 +718,9 @@ Collider đề xuất: vài rectangle/edge được làm sạch trên physics ro
 
 Ground tile tiếp tục Composite Operation Merge; one-way dùng PlatformEffector2D và drop-through theo actor hiện hành. [Nguồn Unity — TilemapCollider2D](https://docs.unity3d.com/6000.3/Documentation/Manual/tilemaps/work-with-tilemaps/tilemap-collider-2d-reference.html), [PlatformEffector2D](https://docs.unity3d.com/6000.3/Documentation/Manual/2d-physics/effectors/platform-effector-2d-reference.html).
 
-Ground mob chỉ đi trong HomeRegion/WalkRegion/SurfaceId đã author. Mép không có nền nối thì quay đầu, không tự rơi/jump/drop; hai terrace chỉ nối AI nếu có đường đất trực giao liên tục thật. Route player phải jump/drop không tự là route mob. Passive aggro ưu tiên ngữ cảnh local tới được; hostile hit ngoài aggro vẫn wake/threat, chỉ báo động cùng SpawnGroup. Không navigation graph/DropLink hoặc ranged fallback chung để cứu bố cục.
+Ground mob chỉ đi trong HomeRegion/WalkRegion/SurfaceId đã author. Mép không có nền nối thì quay đầu, không tự rơi/jump/drop; hai terrace chỉ nối AI nếu có đường đất trực giao liên tục thật. Route player phải jump/drop không tự là route mob. Passive aggro ưu tiên ngữ cảnh local có đường tiếp cận hoặc đánh xa hợp lệ; hostile hit ngoài aggro vẫn wake/threat, chỉ báo động cùng SpawnGroup. Đánh xa là capability đã duyệt, không cho phép đi vượt WalkRegion hoặc bỏ range/vertical/LoS để cứu bố cục. Không navigation graph/DropLink.
 
-Hybrid roster, LoS A/B, grace/Return/regen/invulnerability/targetability vẫn OPEN/TUNABLE; Art phải cho người chơi đọc Returning reason, không tự khóa immune.
+Roster đánh xa đã chốt; LoS A/B, exact range/vertical/timing, grace/Return/regen/invulnerability/targetability vẫn OPEN/TUNABLE; Art phải cho người chơi đọc Returning reason, không tự khóa immune.
 
 Mini kit giả định gỗ gồm bridge-floor3 +roof3 +support2 +wall/arch2 =**10 logical modules**, **8 hình** nếu hai cặp cap trái/phải thật sự mirror được. Nếu motif không đối xứng thì 10 hình. Đây là ví dụ derivation, không bắt phải có đủ roof trên mọi map; stone kit có thể dùng terrain hoặc một bộ cap/mid/support riêng sau route test. Landmark độc nhất không ép thành kit mười loại chỉ để “modular”.
 
@@ -765,7 +767,7 @@ Chọn SpriteSequence/sprite loop, Animated Tile, ParticleSystem hoặc static o
 | Nhiều pocket cùng camera | Cầu nối làm báo động lan cả map hoặc leash cắt route | Kiểm SpawnGroup/HomeRegion/WalkRegion độc lập, route cao/thấp và lối an toàn; 18–20 u cũ không là luật mật độ mới |
 | Loot sau flying death | Món nằm trên ledge kín hoặc trên không | Server-owned điểm pickup đứng được; collider route/1,5 u pickup test cùng lifecycle các mục liên quan |
 
-Không phải mọi mob đi mọi tầng công trình: author phạm vi và thể hiện bằng chân/spawn/route. Hybrid count/identity còn OPEN, không tự thêm ranged cho mọi loài. Mọi encounter bắt buộc quest phải có cách Kiếm/Cung tiếp cận, đánh và nhặt bằng mechanic hiện hành. Cung liên tục kite trên route hợp lệ có thể no-hit pure melee; safe perch đứng spam mãi là lỗi geometry cần sửa map và Return đơn giản, không thêm đòn chống Cung cho Sói. Không dùng effect đẹp che softlock hoặc thêm body blocking/knockback/hazard/moving platform/navigation framework.
+Không phải mọi mob đi mọi tầng công trình: author phạm vi và thể hiện bằng chân/spawn/route. Bảy quái thường đều có đánh xa, giữ tầm và vertical band theo World. Mọi encounter bắt buộc quest phải có cách Kiếm/Cung tiếp cận, đánh và nhặt bằng mechanic hiện hành. Cung kite bằng range/nhịp/cơ động; không hứa no-hit chỉ nhờ ngoài tầm melee. Khác tầng nhưng còn ranged hợp lệ thì quái vẫn bắn; chỉ Return khi vượt leash hoặc không còn cách tiếp cận/đánh sau grace. Không dùng effect đẹp che softlock hoặc thêm body blocking/knockback/hazard/moving platform/navigation framework.
 
 <a id="npc-visual"></a>
 
@@ -1096,7 +1098,7 @@ Dùng số đo và thời hạn đồ án để ưu tiên tự vẽ/sửa tay, g
 
 Options/trade-off visual tại [Art decisions](#art-open-decisions); gameplay/runtime/persistence ở semantic owner theo [index](../README.md#open-decision-index). Ma trận thử thuộc [Playtest & Balance](../04-production/playtest-and-balance.md#art-validation).
 
-A01/A02/A14 chi phối pose/modular và công; A03 giữ sáu ô/stat-only; A04/A05/A06 liên quan concept/timing/Cung; A07 Dummy; A08/A15 death/corpse/loot; A09/A10 terrain/route/LoS và Hybrid còn OPEN; A11/A13 online/Character Select; A12 camera; A16 Boss; A17 accounting. CURRENT/DEFERRED do Roadmap sở hữu. Phong cách và raster theo pose đã duyệt; chưa probe không biến count/import/camera thành nghiệm thu; mốc gameplay hiện hành đọc design owner.
+A01/A02/A14 chi phối pose/modular và công; A03 giữ sáu ô/stat-only; A04/A05/A06 liên quan concept/timing/Cung; A07 Dummy; A08/A15 death/corpse/loot; A09/A10 terrain/route/LoS và tham số Return còn probe, roster đánh xa đã chốt; A11/A13 online/Character Select; A12 camera; A16 Boss; A17 accounting. CURRENT/DEFERRED do Roadmap sở hữu. Phong cách và raster theo pose đã duyệt; chưa probe không biến count/import/camera thành nghiệm thu; mốc gameplay hiện hành đọc design owner.
 
 ---
 
@@ -1138,7 +1140,7 @@ Các giả định, phép cộng và giới hạn dưới đây là kịch bản
 
 | Asset family | Unique frame/sprite trong kịch bản | Variants/reuse | Workload chưa thể quy thành số ảnh/giờ |
 | --- | --- | --- | --- |
-| Normal mobs | 6 rigs/7 identities; initial ~5–8 unique BODY rasters/representative rig là [ART PROBE, không cap](#mob-visual) | Wolf palette identity thứ 7, thêm recolor outcomes chỉ theo manifest thật; Linh reuse normal + overlay | Chốt capability OPEN, kê rasters mới/reuse/variants và công setup; anticipation/hit/death/camera QA quyết thêm đúng pose thiếu |
+| Normal mobs | 7 rigs/7 identities; initial ~5–8 unique BODY rasters/representative rig là [ART PROBE, không cap](#mob-visual) | Trúc Giáp Yêu là body riêng, thêm recolor outcomes chỉ theo manifest thật; Linh reuse normal + overlay | Đánh xa đã chốt; kê Attack rasters reuse hoặc key mới thật cần, source/target anchors, đạn/trail/impact chung và công setup; anticipation/hit/death/camera QA quyết thêm đúng pose thiếu |
 | Boss | 1 rig /28 core pose, optional+4 roar — PROBE/OPEN | Claw reuse Basic, Dư Ảnh chỉ tên; Cuồng/Slow overlays | Bespoke telegraph/action/readability; không normal-mob cap hoặc cost/frame player |
 | Dummy | 1 prefab visual /6 pose | Một pool dùng Q3/Q6/training, số placement theo validation | Shared HP/life/credit/respawn, không dummy system/DPS Meter |
 | NPC | 7 sprite toàn thân /14 idle; optional+6 →20 hình | Props/source templates chung | Setup menu/khu chức năng/anchors/occlusion; không 7×26 hoặc 7 portraits bắt buộc |

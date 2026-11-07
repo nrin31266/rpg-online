@@ -92,8 +92,8 @@ Thế giới gồm **8 logical map roots** (Vân Khê, Học Viện, Lôi Đài 
 #### Trúc Ảnh (Lv 5–10) — Rừng trúc u tịch & Cầu gỗ đa tầng
 - **Ý đồ không gian & Topology:** Chênh lệch cao độ bắt đầu rõ rệt với rừng trúc dày đặc, vách đá phủ rêu và hệ thống cầu giàn ván bắc qua đèo. Đây là nơi kiểm tra khả năng phối hợp kỹ năng mới nhận sau khi nhập phái (Lv 5+).
 - **Phân bố 3 tuyến đường & Vòng lặp (Loops):**
-  + *Tuyến cầu trên cao (Upper Bridge Route):* Kết cấu giàn ván mỏng (sàn one-way) vắt ngang giữa hai mỏm đá, nơi Ong Giáp Lv 10 bay lơ lửng, tạo áp lực tấn công tầm cao (cụm `TA5`, `TA9`, `TA10`).
-  + *Tuyến rừng trúc trung tâm (Mid Bamboo Forest):* Thềm đất ẩm ướt dưới tán trúc quanh trụ Trấn Ấn cổ bị nứt (`TA4_BrokenSeal`), nơi bầy Sói Trúc Ảnh Lv 8 hung hãn mai phục (cụm `TA4` normal slots, cụm `TA6`, `TA7`, `TA8`).
+  + *Tuyến cầu trên cao (Upper Bridge Route):* Kết cấu giàn ván mỏng (sàn one-way) vắt ngang giữa hai mỏm đá, nơi Huyền Nhãn Phong Lv 10 bay lơ lửng, tạo áp lực tấn công tầm cao (cụm `TA5`, `TA9`, `TA10`).
+  + *Tuyến rừng trúc trung tâm (Mid Bamboo Forest):* Thềm đất ẩm ướt dưới tán trúc quanh trụ Trấn Ấn cổ bị nứt (`TA4_BrokenSeal`), nơi bầy Trúc Giáp Yêu Lv 8 hung hãn mai phục (cụm `TA4` normal slots, cụm `TA6`, `TA7`, `TA8`).
   + *Tuyến ven suối trũng (Lower Stream Trail):* Ranh giới phía Tây còn sót lại các cụm Sói Sương Lv 4 (`TA1–TA3`).
 - **Vòng lặp cơ động:** Người chơi có thể đứng trên cầu gỗ bấm `↓` để nhảy xuyên sàn rơi xuống bãi trúc dưới chân, hoặc đi vòng qua bậc đá trực giao phía sau để leo ngược lên cầu, tạo nhịp cơ động tự nhiên khi thả diều quái.
 
@@ -101,7 +101,7 @@ Thế giới gồm **8 logical map roots** (Vân Khê, Học Viện, Lôi Đài 
 #### Bạch Vân (Lv 8–13) — Vách đá thác nước & Đèo mây nhiều bậc cao độ
 - **Ý đồ không gian & Topology:** Bản đồ thẳng đứng và hiểm trở nhất; bố cục blockout tham khảo dùng khoảng **3 tầng thềm đá vững chắc (terrace solid, TUNABLE, không khóa số tầng)** ôm quanh ngọn thác nước đổ xuống vực.
 - **Phân bố cao độ & Lợi thế class:**
-  + *Thềm trên cao quanh đỉnh thác (Upper Falls Terrace):* Không gian mở trên vách đá, nơi Ong Giáp Lv 10 bay lượn trên cao (cụm `BV1`, `BV2`, `BV6`).
+  + *Thềm trên cao quanh đỉnh thác (Upper Falls Terrace):* Không gian mở trên vách đá, nơi Huyền Nhãn Phong Lv 10 bay lượn trên cao (cụm `BV1`, `BV2`, `BV6`).
   + *Tuyến terrace bậc giữa và hốc hang (Middle Cliff Terraces):* Các thềm đá bậc nối tiếp và các hốc đá khoét sâu vào lòng vách núi, nơi các toán Đoạt Mạch Đạo Tặc Lv 13 đóng trại khai thác khoáng (cụm `BV3–BV5` farm/progression Đoạt Mạch Lv 13, cùng `BV7`, `BV8`).
   + *Mỏm đá cụt nhìn ra vực (Dead-end Overlook):* Điểm ngắm cảnh mây mù và bãi farm phụ với góc nhìn bao quát toàn bộ thác nước.
 - **Tương tác chiến đấu:** Cung thủ tận dụng tầm bắn xa 6,5 u đứng từ thềm trên tỉa xuống các toán đạo tặc bên dưới; Kiếm Sĩ tận dụng góc hang hẹp của hốc đá để gom cụm 3 quái tung Phong Trảm tiến cảnh diện rộng.
@@ -111,15 +111,15 @@ Thế giới gồm **8 logical map roots** (Vân Khê, Học Viện, Lôi Đài 
 - **Ý đồ không gian & Topology:** Bản đồ có diện tích rộng, đặc trưng bởi hệ thống khe nứt địa chất và các thềm đá bậc cao độ; bố cục blockout tham khảo dùng khoảng **2 nhánh lớn hội tụ (Two Branches Merge, TUNABLE, không khóa tổng nhánh)**. Chi tiết chất liệu đá, ánh sáng sa thạch do [Art](../03-art/art-and-visual-production.md) sở hữu.
 - **Phân bố 2 nhánh chiến lược:**
   + *Nhánh hẻm núi ngoại vi (Canyon Branch):* Tuyến đèo đá đỏ nhiều bậc cao độ dẫn từ Bạch Vân vào, nơi các toán Đoạt Mạch Đạo Tặc Lv 13 rải rác đào trộm cổ vật (cụm `XN1–XN3` cho Q10, cụm `XN7`).
-  + *Nhánh khe nứt khoáng mạch ngầm (Deep Rift Branch):* Tuyến đường ăn sâu vào lòng núi, nơi bố trí **3 trụ phong ấn cổ xưa** (`XN4_SealA`, `XN5_SealB`, `XN6_SealC`) do Xích Thạch Linh Lv 16 canh gác (cụm `XN4–XN6` farm material Q11, cùng `XN8`, `XN9`; trụ cũ giữ scenery, không mapping ba placements mới).
+  + *Nhánh khe nứt khoáng mạch ngầm (Deep Rift Branch):* Tuyến đường ăn sâu vào lòng núi, nơi bố trí **3 trụ phong ấn cổ xưa** (`XN4_SealA`, `XN5_SealB`, `XN6_SealC`) do Xích Nham Lực Sĩ Lv 16 canh gác (cụm `XN4–XN6` farm material Q11, cùng `XN8`, `XN9`; trụ cũ giữ scenery, không mapping ba placements mới).
 - **Điểm kết nối tối thượng:** Cuối nhánh sâu là đại môn Huyền Môn (`XN_HuyenMon_Outer`) tựa vào vách núi — một `SpecialGate` phong tỏa lối vào cấm địa, restoration đọc ba flags placement đã commit theo [Q11 owner](quests-and-narrative.md#q11-restoration); access Q11 Completed giữ. Exact completion endpoint và gate interaction OPEN; không kiểm possession mảnh đã consume hoặc tự mở từ kill count/trade material.
 
 
 #### Huyền Tích (Lv 17–20) — Phế tích cấm địa & World Boss Huyền Nham Cự Thú
 - **Ý đồ không gian & Topology:** Phế tích đá cổ đại khép kín với các bậc thang lớn và cấu trúc phòng sảnh phân cấp. Chi tiết mỹ thuật (rêu phong, hoa văn ấn mờ, ánh sáng tím) do [Art](../03-art/art-and-visual-production.md) sở hữu; design owner định nghĩa functional topology, encounter zones và ranh giới Boss.
 - **Phân khu chức năng nghiêm ngặt:**
-  + *Tiền môn và hành lang ngoài (Outer Gate & Corridors):* Các thềm đá bậc dẫn vào phế tích, do Xích Thạch Linh Lv 16 trấn giữ lối vào (cụm `HT1`, `HT6`).
-  + *Trung sảnh và hai cánh tả/hữu (Great Hall & Wings):* Dãy hành lang đá với các bậc thang cao kết nối các phòng phụ, nơi Cổ Môn Vệ Binh Lv 20 đứng gác (cụm `HT2–HT5`, cùng `HT7`, `HT8`). Mọi Cổ Môn Vệ Binh đúng identity đều được xét Q12 theo [Quest owner](quests-and-narrative.md#mob-identity-credit); groups là placement/route, không whitelist.
+  + *Tiền môn và hành lang ngoài (Outer Gate & Corridors):* Các thềm đá bậc dẫn vào phế tích, do Xích Nham Lực Sĩ Lv 16 trấn giữ lối vào (cụm `HT1`, `HT6`).
+  + *Trung sảnh và hai cánh tả/hữu (Great Hall & Wings):* Dãy hành lang đá với các bậc thang cao kết nối các phòng phụ, nơi Cổ Môn Đao Vệ Lv 20 đứng gác (cụm `HT2–HT5`, cùng `HT7`, `HT8`). Mọi Cổ Môn Đao Vệ đúng identity đều được xét Q12 theo [Quest owner](quests-and-narrative.md#mob-identity-credit); groups là placement/route, không whitelist.
   + *Khu vực cấm điện trung tâm — BossCombatArea:* Đại sàn đấu phẳng, sạch chướng ngại vật; **tách biệt tuyệt đối khỏi quái thường (normal-spawn exclusion)**. Đây là đấu trường dành riêng cho World Boss Huyền Nham Cự Thú trong Q12, đảm bảo telegraph đòn đánh của Boss luôn rõ ràng, không bị quái thường quấy nhiễu hay gây nhiễu loạn mục tiêu.
 
 ---
@@ -141,17 +141,17 @@ Thế giới gồm **8 logical map roots** (Vân Khê, Học Viện, Lôi Đài 
 
 ---
 
-**Fixed monster ladder — canonical:** 7 identities, 6 base sprite/AI rigs; Sói Trúc Ảnh reuse Sói Sương bằng palette. Hai Sói xám lạnh/lục tối có nameplate riêng; Linh dùng aura tím/ấn sáng chung, không dùng màu sói làm dấu Linh.
+**Fixed monster ladder — canonical:** 7 identities, 7 body rigs; AI dùng chung profile/capability khi phù hợp, không cần bảy implementation riêng. Sói Sương Lv4 giữ mẫu178; Trúc Giáp Yêu Lv8 dùng mẫu131 Giao long tướng (`boss=0`), thay loài sói thứ hai. Huyền Nhãn Phong Lv10 dùng134, Xích Nham Lực Sĩ Lv16 dùng203, Cổ Môn Đao Vệ Lv20 dùng218; xem [bộ hình và gap](../../art-source/references/nso/mobs/study/README.md). Cấp/stat NSO không nhập vào game. Giữ stable internal IDs và toàn bộ số/cụm/loot/quest rules; đổi binding body và display name. Linh dùng aura tím/ấn sáng chung, không dùng màu thân làm dấu Linh.
 
 | Mob identity | Lv | HP | ATK | EXP | Gold | Visual / AI reuse |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | Nấm Linh | 2 | 48 | 9 | 15 | 7–12 | Base rig |
 | Sói Sương | 4 | 107 | 13 | 22 | 11–18 | Base rig |
-| Sói Trúc Ảnh | 8 | 339 | 22 | 38 | 19–30 | Sói rig; palette lục tối |
-| Ong Giáp | 10 | 473 | 27 | 47 | 23–36 | Base rig |
+| Trúc Giáp Yêu | 8 | 339 | 22 | 38 | 19–30 | Rig yêu thú giáp riêng; reuse GroundMelee profile |
+| Huyền Nhãn Phong | 10 | 473 | 27 | 47 | 23–36 | Base rig |
 | Đoạt Mạch Đạo Tặc | 13 | 704 | 36 | 63 | 29–45 | Base rig |
-| Xích Thạch Linh | 16 | 974 | 45 | 81 | 35–54 | Base rig |
-| Cổ Môn Vệ Binh | 20 | 1393 | 60 | 108 | 43–66 | Base rig |
+| Xích Nham Lực Sĩ | 16 | 974 | 45 | 81 | 35–54 | Base rig |
+| Cổ Môn Đao Vệ | 20 | 1393 | 60 | 108 | 43–66 | Base rig |
 
 Level là nhận diện nội dung; không tạo thêm variant chỉ để mỗi level có một quái. Số bảng derive từ formula dưới; `MobDefinition.fixedLevel` và manifest phải khớp.
 
@@ -162,10 +162,10 @@ Dưới đây là kế hoạch phân bổ bãi quái (pockets) cho 5 bản đồ
 | Map farm | Ý đồ bãi và phân bố không gian | Số cụm dự kiến (Pockets) | Số quái hoạt động (Active Mob Budget) | Quy mô mỗi cụm (Group Size) | Phân bố tầng / nhánh | Stable authored IDs / Quest anchors cần bảo toàn | Điểm an toàn & Ranh giới cách ly |
 | --- | --- | ---: | ---: | ---: | --- | --- | --- |
 | **Đồng Sương** (Lv 1–5) | Onboarding, đồi thấp, nương bậc và bìa rừng. Nhiều bãi nhỏ, không gian mở, tránh áp lực dồn dập. | 8–10 cụm | 14–20 quái | 1–2 quái / cụm | Tuyến dưới/ven suối: Nấm Linh (Lv 2). Đồi bậc giữa và thềm đông: Sói Sương (Lv 4). | `DS1` (Nấm Lv2), `DS2` (Q4 Nấm Linh), `DS3–DS6` (Q5 Sói Sương) | Dải vào an toàn 6–8 u từ Vân Khê; các bãi Sói cách biệt đường về làng. |
-| **Trúc Ảnh** (Lv 5–10) | Rừng trúc rậm rạp, cầu gỗ, thềm đá cao thấp, kiểm tra di chuyển bậc và đánh quái theo nhóm. | 9–11 cụm | 20–28 quái | 2–3 quái / cụm | Tuyến dưới ven suối: Sói Sương (Lv 4). Bãi trúc trung tâm & quanh ấn: Sói Trúc Ảnh (Lv 8). Tuyến cầu trên cao & vách đá: Ong Giáp (Lv 10). | `TA1–TA3` (Sói Sương), `TA4` (normal slots), `TA5` (Ong Giáp), `TA6` (Sói Trúc Ảnh) | Vùng an toàn 6–8 u tại cửa Đồng Sương và cầu nối sang Bạch Vân. |
-| **Bạch Vân** (Lv 8–13) | Vách đá dựng đứng, thác nước, thềm đá bậc liên tục, mỏm cụt và đường vòng. Cung phát huy tầm xa, Kiếm gom góc hẹp. | 8–10 cụm | 20–28 quái | 2–3 quái / cụm | Thềm trên cao quanh thác: Ong Giáp (Lv 10). Các terrace đá bậc giữa, hốc hang và lối đèo: Đoạt Mạch Đạo Tặc (Lv 13). | `BV1`, `BV2` (Ong Giáp Lv 10), `BV3–BV5` (farm/progression Đoạt Mạch Đạo Tặc Lv 13) | Thềm nghỉ an toàn 6–8 u đầu đèo và trước cửa sang Xích Nham. |
-| **Xích Nham** (Lv 12–17) | Mỏ khoáng cằn cỗi, đất đá đỏ, khe nứt sâu và ba khu vực trấn ấn. Quái trâu, áp lực chiến đấu tăng cao. | 9–11 cụm | 24–32 quái | 2–4 quái / cụm | Vành đai ngoại vi và lối vào: Đạo Tặc (Lv 13). Hốc nứt mạch sâu và 3 khu trấn ấn: Xích Thạch Linh (Lv 16). | `XN1–XN3` (Q10 Đạo Tặc Lv 13), `XN4–XN6` (Q11 Xích Thạch Linh Lv 16 tại 3 phong ấn) | Vùng an toàn 8 u cửa ngõ vào và hành lang dẫn đến cổng Huyền Môn. |
-| **Huyền Tích** (Lv 17–20) | Phế tích cổ, đền thờ phong ấn, hành lang đá nguyên khối. Tách bạch hoàn toàn quái thường và khu vực Boss. | 8–10 cụm thường + 1 Boss | 20–26 quái thường + 1 Boss | 2–3 quái / cụm | Tiền môn / ngoài cổng: Xích Thạch Linh (Lv 16). Hành lang / nội điện: Cổ Môn Vệ Binh (Lv 20). Trung điện (BossCombatArea): Boss độc lập. | `HT1` (Thạch Linh), `HT2`, `HT3` (Vệ Binh), `HT4`, `HT5` (Q12 Cổ Môn Vệ Binh Lv 20), `HT_BossLandmark` (Q12 Boss) | **Boss Exclusion:** Tuyệt đối cấm quái thường trong BossCombatArea. Vùng vào Huyền Môn an toàn 8 u. |
+| **Trúc Ảnh** (Lv 5–10) | Rừng trúc rậm rạp, cầu gỗ, thềm đá cao thấp, kiểm tra di chuyển bậc và đánh quái theo nhóm. | 9–11 cụm | 20–28 quái | 2–3 quái / cụm | Tuyến dưới ven suối: Sói Sương (Lv 4). Bãi trúc trung tâm & quanh ấn: Trúc Giáp Yêu (Lv 8). Tuyến cầu trên cao & vách đá: Huyền Nhãn Phong (Lv 10). | `TA1–TA3` (Sói Sương), `TA4` (normal slots), `TA5` (Huyền Nhãn Phong), `TA6` (Trúc Giáp Yêu) | Vùng an toàn 6–8 u tại cửa Đồng Sương và cầu nối sang Bạch Vân. |
+| **Bạch Vân** (Lv 8–13) | Vách đá dựng đứng, thác nước, thềm đá bậc liên tục, mỏm cụt và đường vòng. Cung phát huy tầm xa, Kiếm gom góc hẹp. | 8–10 cụm | 20–28 quái | 2–3 quái / cụm | Thềm trên cao quanh thác: Huyền Nhãn Phong (Lv 10). Các terrace đá bậc giữa, hốc hang và lối đèo: Đoạt Mạch Đạo Tặc (Lv 13). | `BV1`, `BV2` (Huyền Nhãn Phong Lv 10), `BV3–BV5` (farm/progression Đoạt Mạch Đạo Tặc Lv 13) | Thềm nghỉ an toàn 6–8 u đầu đèo và trước cửa sang Xích Nham. |
+| **Xích Nham** (Lv 12–17) | Mỏ khoáng cằn cỗi, đất đá đỏ, khe nứt sâu và ba khu vực trấn ấn. Quái trâu, áp lực chiến đấu tăng cao. | 9–11 cụm | 24–32 quái | 2–4 quái / cụm | Vành đai ngoại vi và lối vào: Đạo Tặc (Lv 13). Hốc nứt mạch sâu và 3 khu trấn ấn: Xích Nham Lực Sĩ (Lv 16). | `XN1–XN3` (Q10 Đạo Tặc Lv 13), `XN4–XN6` (Q11 Xích Nham Lực Sĩ Lv 16 tại 3 phong ấn) | Vùng an toàn 8 u cửa ngõ vào và hành lang dẫn đến cổng Huyền Môn. |
+| **Huyền Tích** (Lv 17–20) | Phế tích cổ, đền thờ phong ấn, hành lang đá nguyên khối. Tách bạch hoàn toàn quái thường và khu vực Boss. | 8–10 cụm thường + 1 Boss | 20–26 quái thường + 1 Boss | 2–3 quái / cụm | Tiền môn / ngoài cổng: Xích Nham Lực Sĩ (Lv 16). Hành lang / nội điện: Cổ Môn Đao Vệ (Lv 20). Trung điện (BossCombatArea): Boss độc lập. | `HT1` (Lực Sĩ), `HT2`, `HT3` (Đao Vệ), `HT4`, `HT5` (Q12 Cổ Môn Đao Vệ Lv 20), `HT_BossLandmark` (Q12 Boss) | **Boss Exclusion:** Tuyệt đối cấm quái thường trong BossCombatArea. Vùng vào Huyền Môn an toàn 8 u. |
 
 **Bảng danh mục bãi quái hiện hành (Candidate Manifest — PROBE / TUNABLE):**
 Các ID cụm mới (`DS7+`, `TA7+`, `BV6+`, `XN7+`, `HT6+`) là các mã định danh authoring ổn định, không dùng chỉ số thực thể sống (live instance index). Level cố định theo loài quái vật (`fixedLevel`), không ngẫu nhiên hóa cấp độ trong cùng loài.
@@ -178,27 +178,27 @@ Các ID cụm mới (`DS7+`, `TA7+`, `BV6+`, `XN7+`, `HT6+`) là các mã địn
 | | `DS7`, `DS8` | Nấm Linh | 2 | 2 mỗi cụm (4) | Bổ sung: Dải nương thấp và bờ suối phía nam |
 | | `DS9`, `DS10` | Sói Sương | 4 | 2 mỗi cụm (4) | Bổ sung: Gờ đồi phía đông và lối rẽ lên Trúc Ảnh |
 | **Trúc Ảnh** | `TA1`–`TA3` | Sói Sương | 4 | 2 mỗi cụm (6) | Stable seeds: Bìa rừng trúc giáp ranh Đồng Sương |
-| | `TA4` | Sói Trúc Ảnh | 8 | 2 | Normal farm slots; không quest authority |
-| | `TA5` | Ong Giáp | 10 | 3 | Stable seed: Nhịp cầu gỗ trên cao |
-| | `TA6` | Sói Trúc Ảnh | 8 | 2 | Quest anchor: Bãi trúc quanh trụ trấn ấn nứt |
-| | `TA7`, `TA8` | Sói Trúc Ảnh | 8 | 2 mỗi cụm (4) | Bổ sung: Tuyến rừng trúc trũng và khe đá phụ |
-| | `TA9`, `TA10` | Ong Giáp | 10 | 2–3 mỗi cụm (5) | Bổ sung: Mỏm đá cao nhìn ra vực và giàn ván bắc qua đèo |
-| **Bạch Vân** | `BV1`, `BV2` | Ong Giáp | 10 | 2 mỗi cụm (4) | Stable seeds: Vùng trời thềm thác nước phía tây |
+| | `TA4` | Trúc Giáp Yêu | 8 | 2 | Normal farm slots; không quest authority |
+| | `TA5` | Huyền Nhãn Phong | 10 | 3 | Stable seed: Nhịp cầu gỗ trên cao |
+| | `TA6` | Trúc Giáp Yêu | 8 | 2 | Quest anchor: Bãi trúc quanh trụ trấn ấn nứt |
+| | `TA7`, `TA8` | Trúc Giáp Yêu | 8 | 2 mỗi cụm (4) | Bổ sung: Tuyến rừng trúc trũng và khe đá phụ |
+| | `TA9`, `TA10` | Huyền Nhãn Phong | 10 | 2–3 mỗi cụm (5) | Bổ sung: Mỏm đá cao nhìn ra vực và giàn ván bắc qua đèo |
+| **Bạch Vân** | `BV1`, `BV2` | Huyền Nhãn Phong | 10 | 2 mỗi cụm (4) | Stable seeds: Vùng trời thềm thác nước phía tây |
 | | `BV3`–`BV5` | Đoạt Mạch Đạo Tặc | 13 | 3 mỗi cụm (9) | Stable seeds: Ba thềm đá bậc giữa đường đèo (farm/progression; standard Q10 MobIdentity credit hợp lệ dù narrative landmarks ở Xích Nham) |
-| | `BV6` | Ong Giáp | 10 | 2 | Bổ sung: Thềm đá gần đỉnh thác đổ |
+| | `BV6` | Huyền Nhãn Phong | 10 | 2 | Bổ sung: Thềm đá gần đỉnh thác đổ |
 | | `BV7`, `BV8` | Đoạt Mạch Đạo Tặc | 13 | 2–3 mỗi cụm (5) | Bổ sung: Hốc đá cụt phía bắc và đường vòng chân vách |
 | **Xích Nham** | `XN1`–`XN3` | Đoạt Mạch Đạo Tặc | 13 | 2/3/2 (7) | Quest anchors: Q10 Vật Chứng (khu mỏ ngoại vi) |
-| | `XN4`–`XN6` | Xích Thạch Linh | 16 | 10 total; candidate split giữ 3, 3, 4 chỉ mật độ | Farm material Q11/scenery; không quota hay ba restored-fragment sources |
+| | `XN4`–`XN6` | Xích Nham Lực Sĩ | 16 | 10 total; candidate split giữ 3, 3, 4 chỉ mật độ | Farm material Q11/scenery; không quota hay ba restored-fragment sources |
 | | `XN7` | Đoạt Mạch Đạo Tặc | 13 | 2 | Bổ sung: Ngách đá hẹp phía tây |
-| | `XN8`, `XN9` | Xích Thạch Linh | 16 | 3 mỗi cụm (6) | Bổ sung: Thềm đá nứt mạch ngầm và lối bậc đá dẫn vào phế tích |
-| **Huyền Tích** | `HT1` | Xích Thạch Linh | 16 | 2 | Stable seed: Tiền môn phế tích |
-| | `HT2`, `HT3` | Cổ Môn Vệ Binh | 20 | 3/2 (5) | Stable seeds: Hành lang ngoài và cầu thang đá dẫn vào cấm điện |
-| | `HT4`, `HT5` | Cổ Môn Vệ Binh | 20 | 3 mỗi cụm (6) | Quest anchors: Q12 Vệ Binh trước cửa Boss |
-| | `HT6` | Xích Thạch Linh | 16 | 2 | Bổ sung: Ngách phế tích phía đông |
-| | `HT7`, `HT8` | Cổ Môn Vệ Binh | 20 | 2–3 mỗi cụm (5) | Bổ sung: Cánh tả và cánh hữu sảnh tế lễ |
+| | `XN8`, `XN9` | Xích Nham Lực Sĩ | 16 | 3 mỗi cụm (6) | Bổ sung: Thềm đá nứt mạch ngầm và lối bậc đá dẫn vào phế tích |
+| **Huyền Tích** | `HT1` | Xích Nham Lực Sĩ | 16 | 2 | Stable seed: Tiền môn phế tích |
+| | `HT2`, `HT3` | Cổ Môn Đao Vệ | 20 | 3/2 (5) | Stable seeds: Hành lang ngoài và cầu thang đá dẫn vào cấm điện |
+| | `HT4`, `HT5` | Cổ Môn Đao Vệ | 20 | 3 mỗi cụm (6) | Quest anchors: Q12 Đao Vệ trước cửa Boss |
+| | `HT6` | Xích Nham Lực Sĩ | 16 | 2 | Bổ sung: Ngách phế tích phía đông |
+| | `HT7`, `HT8` | Cổ Môn Đao Vệ | 20 | 2–3 mỗi cụm (5) | Bổ sung: Cánh tả và cánh hữu sảnh tế lễ |
 | | `HT_Boss` | Huyền Nham Cự Thú | 20 | 1 | Khu vực Boss độc lập (`BossCombatArea`), cấm quái thường |
 
-> Candidate manifest trên là **initial blockout candidate**, không phải danh sách đóng kín. Có thể thêm `BV9+`, `XN10+`, `HT9+` nếu playtest cần đạt phần trên của range (ví dụ 10 cụm thay vì 8). Tổng số cụm cuối cùng và Hybrid count/identity vẫn OPEN/TUNABLE.
+> Candidate manifest trên là **initial blockout candidate**, không phải danh sách đóng kín. Có thể thêm `BV9+`, `XN10+`, `HT9+` nếu playtest cần đạt phần trên của range (ví dụ 10 cụm thay vì 8). Tổng số cụm cuối cùng vẫn OPEN/TUNABLE; capability đánh xa của bảy quái thường đã chốt ở phần chiến đấu bên dưới.
 
 ---
 
@@ -211,11 +211,11 @@ Các ID cụm mới (`DS7+`, `TA7+`, `BV6+`, `XN7+`, `HT6+`) là các mã địn
 
 Kit công trình tái dùng cột, dầm, sàn, cầu, ban công, tường, mái, vòm/cổng và block step; landmark chỉ cần vài mặt collision sạch. Không procedural building, không polygon collider bám toàn silhouette. Mái làm route phải có mặt ngang/bậc riêng. **Không ladder, rope/vine/pole/wall climb, Climb action/state/animation.** Di chuyển vẫn Move/Jump/Fall/DropThrough; cầu thang là khối bậc trực giao hoặc decor rõ.
 
-**HomeRegion / WalkRegion:** HomeRegion là vùng hoạt động gốc của cụm; WalkRegion/SurfaceId là địa hình quái được phép đi, có HomeSpan khi cần. Ground mob tuần tra trong vùng đã author, gặp mép không có nền nối thì quay đầu, không tự rơi/nhảy/drop hoặc tìm đường nhiều tầng. Hai bậc chỉ nối được với AI nếu có đường đất trực giao liên tục thật; route player phải jump/drop không tự là route quái. Passive aggro ưu tiên mục tiêu local có thể tới được.
+**HomeRegion / WalkRegion:** HomeRegion là vùng hoạt động gốc của cụm; WalkRegion/SurfaceId là địa hình quái được phép đi, có HomeSpan khi cần. Ground mob tuần tra trong vùng đã author, gặp mép không có nền nối thì quay đầu, không tự rơi/nhảy/drop hoặc tìm đường nhiều tầng. Hai bậc chỉ nối được với AI nếu có đường đất trực giao liên tục thật; route player phải jump/drop không tự là route quái. Passive aggro ưu tiên mục tiêu local có đường tiếp cận hoặc nằm trong vùng đánh xa hợp lệ.
 
 Bị đánh ngoài passive aggro vẫn tạo threat/wake; báo động chỉ cùng SpawnGroup, không lan recursively sang group bên cạnh.
 
-**Return:** mục tiêu unreachable hoặc ra khỏi leash sau grace thì quái về home theo policy; ưu tiên xét threat khác có đường hợp lệ trước. Cung kite bằng liên tục đổi vị trí trên route hợp lệ có thể no-hit pure melee, đó là lợi thế class. Safe perch không tới được mà đứng spam mãi là lỗi geometry; ưu tiên sửa authoring và Return đơn giản, không cho Sói ranged fallback/teleport/jump tầng để cân Cung.
+**Return:** mục tiêu ra khỏi leash, hoặc không còn đường tiếp cận lẫn đòn đánh xa hợp lệ sau grace thì quái về home; xét threat hợp lệ khác trước. Mục tiêu khác tầng nhưng còn trong tầm/vertical band/LoS được chọn vẫn có thể bị bắn; thiếu đường đi không tự kích hoạt Return. Cung kite bằng range, nhịp đánh và cơ động; mọi quái thường có đánh xa nên không hứa no-hit chỉ nhờ đứng ngoài tầm cận chiến. Geometry vẫn phải tránh safe perch vô hạn, không thêm teleport/jump tầng.
 
 Exact grace, tốc Return, regen/invulnerability/targetability còn OPEN/TUNABLE; không miễn damage tức thì chỉ vì player nhảy. Focus có thể giữ Returning target để quan sát. Return/reset không loot, reroll hay tạo life mới; clear ledger/status theo policy encounter hiện hành, chưa khóa cách hồi HP theo thời gian.
 
@@ -226,18 +226,19 @@ Farm bãi gần cấp trong khoảng thưởng các mục liên quan; quái cao 
 
 ## Chiến đấu và vòng đời quái
 
-| Normal archetype | AI | Move u / s | Melee / ranged u | Interval | Projectile |
+| Normal archetype | AI | Move u / s | Melee / ranged u | Interval | Visual đánh xa |
 | --- | --- | ---: | --- | ---: | --- |
-| Nấm Linh | Melee only | 1,2 | 0,8 / — | 1,8 s | — |
-| Sói Sương / Sói Trúc Ảnh | Melee only; chase nhanh | 2,4 | 1,0 / — | 1,3 s | — |
-| Ong Giáp | Ranged / Flying | 2,0 | — / 5 | 1,6 s | Visual generic, speed 5,5 u / s |
-| Đoạt Mạch Đạo Tặc | Nền GroundMelee; cấu hình Hybrid còn OPEN | 2,2 | 1,2 / 5 | 1,5 s | Visual generic, speed 5 u / s |
-| Xích Thạch Linh | Nền GroundMelee; cấu hình Hybrid còn OPEN | 1,4 | 1,1 / 4,5 | 2,0 s | Visual generic, speed 4 u / s |
-| Cổ Môn Vệ Binh | Nền GroundMelee; cấu hình Hybrid còn OPEN | 1,8 | 1,4 / 6 | 1,6 s | Visual generic, speed 6 u / s |
+| Nấm Linh | GroundMelee + Ranged | 1,2 | 0,8 / 5 | 1,8 s | Linh Đạn chung, speed 5 u / s |
+| Sói Sương | GroundMelee + Ranged; chase nhanh | 2,4 | 1,0 / 5 | 1,3 s | Linh Đạn chung, speed 5 u / s |
+| Trúc Giáp Yêu | GroundMelee + Ranged; reuse profile | 2,4 | 1,0 / 5 | 1,3 s | Linh Đạn chung, speed 5 u / s |
+| Huyền Nhãn Phong | Ranged / Flying | 2,0 | — / 5 | 1,6 s | Visual generic, speed 5,5 u / s |
+| Đoạt Mạch Đạo Tặc | GroundMelee + Ranged | 2,2 | 1,2 / 5 | 1,5 s | Động tác + impact mục tiêu; speed visual 5 u / s nếu có đạn |
+| Xích Nham Lực Sĩ | GroundMelee + Ranged | 1,4 | 1,1 / 4,5 | 2,0 s | Động tác + impact mục tiêu; speed visual 4 u / s nếu có đạn |
+| Cổ Môn Đao Vệ | GroundMelee + Ranged | 1,8 | 1,4 / 6 | 1,6 s | Động tác + impact mục tiêu; speed visual 6 u / s nếu có đạn |
 
-**Số lượng/identity Hybrid còn OPEN**, không khóa ba Hybrid hoặc 3/1/0. Ba dòng đánh xa trên chỉ giữ tham số candidate của baseline cũ, không yêu cầu triển khai đánh xa cho cả ba. Nếu chọn Hybrid, dùng capability GroundRanged/Hybrid tái sử dụng và đặt điều kiện cận chiến/đánh xa rõ; không cho mọi GroundMelee một ranged fallback. AI dùng profile/config chung như GroundMelee, FlyingRanged và capability Boss, không behavior riêng theo tên loài.
+**LOCKED 2026-11-07: cả bảy quái chiến đấu thường đều đánh xa được; Bù Nhìn không tấn công.** Sáu quái đất dùng chung GroundMelee + Ranged/Hybrid, Ong dùng FlyingRanged; không AI riêng theo tên loài. Khi mục tiêu trong tầm cận chiến và vertical band hợp lệ, chọn melee; ngoài vùng đó nhưng trong ranged range/vertical band/LoS hợp lệ thì aim và bắn, kể cả khác tầng không có đường đi. Nếu chưa có đòn hợp lệ thì tiếp cận trong WalkRegion/bounds, sau đó áp Return ở trên. Cận/xa dùng chung action interval, chỉ một action đang chạy; không cộng hai nhịp DPS, không đổi đòn giữa windup. Tầm xa 5u và speed5u/s mới của Nấm/Sói/Trúc Giáp Yêu là BASELINE/TUNABLE; các con còn lại giữ tham số trong bảng. Vertical band, windup/release/recovery và LoS A/B vẫn phải probe. Boss giữ bộ chiêu riêng, 141/204 chỉ là hai phương án hình của một Boss.
 
-FlyingBox của Ong ~6 × 3 u là phạm vi bay, không phải độ cao lơ lửng cố định. Ong phải tiếp cận vào vùng cận chiến theo chiều dọc khi giao tranh, không treo mãi ngoài tầm Kiếm; thời gian bay/tiếp cận thử tại PHY-01/ART-01. Một Linh Đạn dùng chung đổi scale/tint/speed/trail; không họ projectile hoặc animation projectile riêng theo loài. Pose ra đòn của actor chỉ bổ sung khi capability được chọn, theo accounting có điều kiện tại Art.
+FlyingBox của Ong ~6 × 3 u là phạm vi bay, không phải độ cao lơ lửng cố định. Ong phải tiếp cận vào vùng cận chiến theo chiều dọc khi giao tranh, không treo mãi ngoài tầm Kiếm; thời gian bay/tiếp cận thử tại PHY-01/ART-01. Quái thường gốc dùng động tác ra đòn rồi phóng Linh Đạn dùng chung, chốt màu vàng, cấu hình scale/speed/trail; không đứng im phát đạn. Các mẫu lấy từ Boss NSO làm quái thường (Đạo Tặc/Lực Sĩ/Đao Vệ) ưu tiên giữ động tác gốc và đặt impact tại người bị đánh, không bắt chèn projectile bay. Đây là hai cách trình bày cùng capability ranged, không hai resolver. Pose có thể reuse Attack cận chiến nếu anticipation→release→recovery rõ. Sau thẩm Nấm53/Lực Sĩ203, đã chọn đạn vàng có dư ảnh tại vị trí cũ và duyệt reference gần/xa đủ roster ngày2026-11-07; Sói dùng đầu đạn lớn hơn Nấm/Trúc/Ong. Đạo Tặc/Lực Sĩ/Đao Vệ giữ thân tại chỗ, chuyển riêng mảnh attack VFX tới mục tiêu. Hai phương án hình Boss có reference riêng, không đổi bộ chiêu Boss. Mẫu đạn trắng/xanh cũ đã loại; reference không thay nghiệm thu Unity. Tốc visual trong bảng chỉ có tác dụng khi visual có đường bay, không đặt thời điểm damage.
 
 Stat normal tại level L (`round(x) = floor(x + 0.5)` cho x ≥ 0, kể cả EXP / final Damage): `HP = round(40 + 1.04*L*L*L)` khi L ≤ 5; L>5 đặt `x = L - 5`, `HP = round(170 + 50*x + 2.1*x*x)`; `DEF = round(2 + 0.8*L)`; `ATK = round(6 + 1.5*L + 0.06*L*L)`; `ACC = 60 + 4*L`; `EVA = 20 + 2*L`; `NormalEXP = round(10 + 2.5*L + 0.12*L*L)`; `GoldMin = 3 + 2*L`; `GoldMax = 6 + 3*L` (integer uniform inclusive). ATK mid/late tăng để bù một phần HP player tăng theo cấp;
 
@@ -247,13 +248,13 @@ TTK target cùng level + Common + 0: early 2–4 s, mid 3–6 s, late 4–8 s TE
 
 **Mob attack contract:** đi qua aggro radius vẫn bị acquire / chase, body overlap không gây damage. Melee: Acquire → Chase → attack range → Face → Windup / lock facing → HitMoment / front hitbox → Recovery / reposition ngắn khi có chỗ hợp lệ → tiếp cận lại. Target chạy xuyên ra sau / nhảy ra khỏi vertical range / rời hitbox trước HitMoment thì MISS; không guaranteed damage vì animation đã start, không quay 180° giữa swing.
 
-Ranged / Hybrid: Acquire → Aim / Windup → resolveMoment → authority logical target resolve → result → visual projectile; AnimationEvent chỉ visual. Mob normal attack power 1.0, CritChance 0 P0; formula Damage chung, exact hitbox / windup tại PHY-01 / ART-01.
+Ranged / Hybrid: Acquire → Aim / Windup → resolveMoment → authority logical target resolve → result → trình bày động tác/impact (projectile khi có); AnimationEvent chỉ visual. Mob normal attack power 1.0, CritChance 0 P0; formula Damage chung, exact hitbox / windup tại PHY-01 / ART-01.
 
 <a id="melee-crowd"></a>
 
 **Melee crowd — flow tái sử dụng:** `Approach → Contact hoặc Staging → Attack → Recovery/Reposition`. `Staging` là vị trí chờ gần tầm đánh: quái sau phải chờ/chỉnh bước có lý do đọc được, không trông như bị đồng đội chắn tường. **Occupied != blocked:** chỗ đã có quái không đồng nghĩa terrain wall. Không body blocking Player–Mob/Mob–Mob; chỉ separation nhẹ cho hình dễ đọc.
 
-- Quái trước có thể nhường điểm tiếp xúc trong recovery; quái sau tiến/chỉnh vị trí hợp lệ. Không teleport, rear melee không tự thành ranged.
+- Quái trước có thể nhường điểm tiếp xúc trong recovery; quái sau tiến/chỉnh vị trí hợp lệ. Quái phía sau được bắn bằng capability vốn có khi trong tầm hợp lệ, không phải chờ contact/token; không teleport hoặc tăng range vì đông quái.
 - Ưu tiên chỗ trái/phải trên WalkRegion, hòa dùng ID ổn định; deadband và thời gian hạn chế đổi phía 1,5 s là BASELINE/TUNABLE. Không đảo phía liên tục sau mỗi hit.
 - Không formation cứng, bốn slot cố định, vòng tròn hoặc group attack token. Recovery/reposition dùng interval hiện có, không thêm cửa miễn đòn hoặc tăng HP/range/tốc độ để ép metric.
 - Origin/facing lúc windup/hit không bị steering thay đổi; phase lệch nhau theo life. N-player probe phải kiểm nhiều target và cụm trong cùng camera.
@@ -276,13 +277,13 @@ Báo động cụm chỉ wake, từng mob tự acquire / resolve. Return kết t
 
 **Q8 natural hunt — USER-APPROVED direction:** không reserved slot, private/per-player spawn, waiting requester, quest force promotion hoặc retry encounter. TA4 vẫn hai normal slots trong seed; `TA4.slot1` nếu authoring dùng chỉ là normal identifier, không authority Q8. Mọi new life roll theo Linh policy trên; đang sống giữ life/variant, không demote/reset để làm quest. Dev Force chỉ test.
 
-Q8 dạy tìm Sói Trúc Ảnh Linh Biến trên các farm pockets, không ping tọa độ. Credit ≥20% theo [Quest owner](quests-and-narrative.md#q8-credit-review), không gắn SpawnGroup. **OPEN availability/pacing:** cap1/map có thể bị species khác chiếm; shared population không bảo đảm đúng Sói hoặc tất cả người săn đủ contribution. Không hứa bounded no-starvation từ rate5% hoặc counts panel. Rate/density tune chỉ sau Q8-01, không thêm quest scheduler.
+Q8 dạy tìm Trúc Giáp Yêu Linh Biến trên các farm pockets, không ping tọa độ. Credit ≥20% theo [Quest owner](quests-and-narrative.md#q8-credit-review), không gắn SpawnGroup. **OPEN availability/pacing:** cap1/map có thể bị species khác chiếm; shared population không bảo đảm đúng Trúc Giáp Yêu hoặc tất cả người săn đủ contribution. Không hứa bounded no-starvation từ rate5% hoặc counts panel. Rate/density tune chỉ sau Q8-01, không thêm quest scheduler.
 
 <a id="map-population-info"></a>
 
 **Map Info — CURRENT DIRECTION:** panel nhỏ chỉ MapId hiện tại, counts server-owned: living ordinary mobs (bao gồm Linh), Linh subset, NPC hiện diện, Boss count/alive khi phù hợp. Không double-count Linh vào tổng, không cộng Boss vào ordinary count. **ENGINEERING RECOMMENDATION:** count living nonterminal entities đã admit kể cả dormant/outside camera; dead/corpse/terminal-pending không living, slot chờ respawn không count. Exact labels/visual OPEN, dùng định nghĩa chung cho snapshot và delta; không suy từ rendered objects hoặc số authored slots.
 
-Không tọa độ/pocket/minimap ping/arrow Linh, không identity disclosure thêm vào panel khi chưa duyệt. Counts tổng Linh không đồng nghĩa Sói Linh tồn tại. Map admission xử lý due lifecycle hợp lệ trước population snapshot; wake không reroll life đã tồn tại. Snapshot/revision/map generation, late packet và reconnect thuộc [Runtime](../02-technical/gameplay-runtime.md#map-info-runtime). Boss banner hiện hành giữ, panel không thay global announcement.
+Không tọa độ/pocket/minimap ping/arrow Linh, không identity disclosure thêm vào panel khi chưa duyệt. Counts tổng Linh không đồng nghĩa Trúc Giáp Yêu Linh Biến tồn tại. Map admission xử lý due lifecycle hợp lệ trước population snapshot; wake không reroll life đã tồn tại. Snapshot/revision/map generation, late packet và reconnect thuộc [Runtime](../02-technical/gameplay-runtime.md#map-info-runtime). Boss banner hiện hành giữ, panel không thay global announcement.
 
 <a id="world-boss"></a>
 
@@ -324,13 +325,13 @@ Tách chọn/thực thi cho phép chọn S2 trước rồi Execute theo ý đị
 
 **Phân tích thiết kế địa hình trực giao (Orthogonal Terrain Rationale):**
 - *Gameplay positions và terrain:* mặt trực giao giúp grounded/drop/WalkRegion/LoS queries dễ author và kiểm. Player damage theo [primary/propagation contract](combat-and-character.md#target-propagation), không Arc/Line VFX collider. Terrain không tự chứng minh deterministic networking; cùng definitions/clock/authority và probes mới chứng minh kết quả. Mob melee/Boss telegraph vẫn có vùng vị trí để né.
-- *Bảo vệ tính toàn vẹn của AI quái vật:* Quái vật mặt đất (Sói, Nấm, Đạo Tặc, Thạch Linh, Cổ Vệ) không có logic leo trèo phức tạp. Nếu map có thang dây hay cơ chế leo (`ladder/climb`), người chơi chỉ cần đu trên thang hoặc đứng trên vách hẹp bắn tỉa quái bên dưới mà quái không thể phản ứng, biến toàn bộ bãi quái thành bia tập bắn vô dụng. Việc triệt tiêu thang leo và thay bằng các khối bậc nhảy trực giao (`stepped blocks`) giúp author các phép kiểm tra tiếp cận (`reachability evaluation`) rõ ràng; geometry thật vẫn phải kiểm để loại perch.
+- *Bảo vệ tính toàn vẹn của AI quái vật:* Quái vật mặt đất (Sói, Nấm, Trúc Giáp Yêu, Đạo Tặc, Lực Sĩ, Đao Vệ) không có logic leo trèo phức tạp. Nếu map có thang dây hay cơ chế leo (`ladder/climb`), người chơi chỉ cần đu trên thang hoặc đứng trên vách hẹp bắn tỉa quái bên dưới mà quái không thể phản ứng, biến toàn bộ bãi quái thành bia tập bắn vô dụng. Việc triệt tiêu thang leo và thay bằng các khối bậc nhảy trực giao (`stepped blocks`) giúp author các phép kiểm tra tiếp cận (`reachability evaluation`) rõ ràng; geometry thật vẫn phải kiểm để loại perch.
 - *Quy tắc sàn One-way khắt khe:* Đất đá tự nhiên không bao giờ là one-way platform để tránh cảm giác phi lý (đất đá không thể nhảy xuyên từ dưới lên). Sàn one-way chỉ dành cho kết cấu mỏng nhân tạo có trụ/dầm/dây treo (ván gỗ, giàn catwalk, ban công, sàn treo). Người chơi bấm `↓` (`DropThrough`) chỉ xuyên qua một tầng sàn, không xâu chuỗi nhiều sàn khi giữ nút.
 - *Vùng nước nông (Shallow Water):* Lòng suối cạn có đáy đất thật, người chơi lội qua bị giảm tốc nhẹ khi chân chạm nước, nhưng khi đi trên cầu gỗ hoặc nhảy trên không thì giữ nguyên tốc độ. Không bổ sung cơ chế bơi lội hay đuối nước để tránh phình to phạm vi animation, trạng thái và vật lý.
 
 **Kiting hợp lệ vs Lỗi góc chết (Legitimate Kiting vs Safe Perch Exploit):**
-- *Bản sắc class của Cung thủ:* Cung thủ sở hữu tầm đánh xa 6,5 u và độ cơ động cao. Việc liên tục di chuyển lùi bước, vừa chạy vừa bắn và nhảy qua lại giữa các thềm đá trên cùng một tuyến đường đi lại được (`reachable path`) để tránh né đòn đánh cận chiến của quái là kỹ năng thả diều hoàn toàn hợp lệ và là lợi thế tự nhiên của phái đánh xa (`class advantage`).
-- *Xử lý lỗi góc chết bằng cơ chế Return đơn giản:* Nếu người chơi nhảy lên một mỏm đá cụt hoặc thềm cao mà quái vật không có đường tiếp cận hợp lệ (unreachable), hoặc người chơi chạy vượt quá giới hạn truy đuổi (`LeashRegion`), quái vật sẽ kích hoạt trạng thái `Return` rút về vị trí xuất phát (`HomeRegion`), đích reset tại home là full HP (cách hồi trong Return còn OPEN), kết thúc giao tranh. Đây là hướng kiểm lỗi địa hình để hạn chế farm quái an toàn; exact Return targetability/regen/grace còn cần probe mà không cần phải gượng ép bổ sung đòn đánh xa vô lý cho quái cận chiến (như cho Sói bắn đạn) hay teleport gian lận.
+- *Bản sắc class của Cung thủ:* Cung thủ sở hữu tầm đánh xa 6,5 u và độ cơ động cao. Việc liên tục di chuyển lùi bước, vừa chạy vừa bắn và nhảy qua lại giữa các thềm đá trên cùng một tuyến đường đi lại được (`reachable path`) để giữ khoảng cách, né đòn cận chiến và tìm nhịp ngoài tầm đánh xa của quái là kỹ năng hợp lệ. Quái có đánh xa nên không bảo đảm luôn no-hit; tầm và nhịp phản công cần kiểm với Kiếm/Cung.
+- *Xử lý lỗi góc chết bằng cơ chế Return đơn giản:* Nếu mục tiêu không còn đường tiếp cận lẫn đòn đánh xa hợp lệ, hoặc chạy vượt giới hạn truy đuổi (`LeashRegion`), quái vật sẽ kích hoạt trạng thái `Return` rút về vị trí xuất phát (`HomeRegion`), đích reset tại home là full HP (cách hồi trong Return còn OPEN), kết thúc giao tranh. Exact Return targetability/regen/grace còn cần probe; đánh xa là capability sẵn của roster, không bỏ range/vertical/LoS/leash để khắc chế Cung.
 
 <a id="a07"></a>
 
@@ -344,9 +345,9 @@ Tách chọn/thực thi cho phép chọn S2 trước rồi Execute theo ý đị
 
 ## A10 — quyết định liên quan
 
-**A10 Tầng/AI/projectile mask** — Vùng đi được/bounds logic; LoS A không lọc vs B SolidWall; Hybrid 3/1/0 là ví dụ lịch sử · Không navigation nhiều tầng/full geometry LoS; exact A/B PROTOTYPE, số/identity Hybrid OPEN · P09; duyệt nội dung trước chọn roster Hybrid, không khóa 3/1/0
+**A10 Tầng/AI/projectile mask** — LOCKED bảy normal có đánh xa, sáu ground Hybrid + một FlyingRanged; Dummy không đánh. Vùng đi được/bounds logic giữ nguyên. LoS A không lọc vs B SolidWall vẫn PROTOTYPE tại P09; không navigation nhiều tầng/full geometry LoS.
 
-**A10** — PHY-01 / ART-01 · APPROVED logical lane/flying bounds; PROTOTYPE LoS A/B; Hybrid count/identity và exact Return/grace/regen/invuln/speed/targetability OPEN. Không tự khóa immune hoặc navigation; terrain/no-slope/no-climb đã LOCKED, không nằm trong options này.
+**A10** — PHY-01 / ART-01 · APPROVED logical lane/flying bounds; PROTOTYPE LoS A/B; Roster đánh xa đã LOCKED; exact range/vertical/timing và Return/grace/regen/invuln/speed/targetability OPEN/TUNABLE. Không tự khóa immune hoặc navigation; terrain/no-slope/no-climb đã LOCKED, không nằm trong options này.
 
 
 Các hướng Đông/Tây/Bắc/Nam trong ý đồ blockout là nhãn quy hoạch/nhánh, không chỉ định nghiêng camera hoặc thêm depth traversal. Projection luôn theo [pure side-view Art lock](../03-art/art-and-visual-production.md#visual-perspective).
@@ -364,7 +365,7 @@ Candidate manifests ở trên giữ stable groups/slots và budgets, **không ph
 
 Học Viện an toàn với player: Bù Nhìn không attack/reward, không tạo combat hazard; safe checkpoint vẫn theo Online. Tuyến Q3 đi qua yard rồi mở thêm khu phụ giúp solo có≥4 targets ban đầu, không yêu cầu chờ timer. Contention nhiều người vẫn đo wait/credit; không chỉ suy5 placements là fairness proof.
 
-Candidate farm inventory cho các routes đủ làm probe: Đồng6 Nấm/12 Sói; Trúc8 Sói Trúc và6 Sói Sương; Bạch14 Đoạt Mạch; Xích9 Đoạt Mạch/16 Thạch; Huyền4 Thạch/16 Guards. Đây là phép cộng candidate rows, không population đã chạy. Counts quest theo owner; requiredCount có thể vượt một pocket hoặc một lần clear và hoàn qua revisit/respawn/bãi khác. Không tăng slots/HP/drop tự động để vừa bảng counts. Waypoints kể chuyện dẫn tới seals/Boss nhưng tracker không nói “chỉ kills tại bãi này”.
+Candidate farm inventory cho các routes đủ làm probe: Đồng6 Nấm/12 Sói; Trúc8 Trúc Giáp Yêu và6 Sói Sương; Bạch14 Đoạt Mạch; Xích9 Đoạt Mạch/16 Lực Sĩ; Huyền4 Lực Sĩ/16 Đao Vệ. Đây là phép cộng candidate rows, không population đã chạy. Counts quest theo owner; requiredCount có thể vượt một pocket hoặc một lần clear và hoàn qua revisit/respawn/bãi khác. Không tăng slots/HP/drop tự động để vừa bảng counts. Waypoints kể chuyện dẫn tới seals/Boss nhưng tracker không nói “chỉ kills tại bãi này”.
 
 **Q8 availability vs eligibility:** natural population và per-character credit tách nhau; đúng identity+variant ở mọi bãi hợp lệ tính theo active stage. Xem [hunt review](quests-and-narrative.md#q8-credit-review); không force economic budget hoặc guaranteed encounter path.
 

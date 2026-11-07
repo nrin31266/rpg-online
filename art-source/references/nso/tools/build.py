@@ -22,8 +22,8 @@ PAINTS = {0: "sword-basic", 1: "hiyoko", 4: "hihebun", 58: "ikkakujuu",
 MOBS = {0: "Bù nhìn", 53: "Nấm độc", 178: "Sói xanh", 134: "Huyền nhãn phong"}
 # User-directed review aim in mirrored encounter sprites: chest/face, not the client's lower quarter.
 AIM_OFFSETS = {0: (0, -45), 53: (-12, -21), 178: (-36, -36), 134: (-9, -36)}
-# nameDK.f / _cinitclone: wolf 178 uses its five-frame table, not the old two-frame rule.
-MOB_CYCLES = {0: (0, 0, 0, 0), 53: (1, 1, 0, 0), 178: (0, 1, 2, 3, 4), 134: (1, 1, 0, 0)}
+# Review correction: source wolf cycle 0..4 mixes reaction/death 4 into locomotion.
+MOB_CYCLES = {0: (0, 0, 0, 0), 53: (1, 1, 0, 0), 178: (0, 1, 2, 3), 134: (1, 1, 0, 0)}
 BG = "#202633"
 FONT = ImageFont.truetype("/usr/share/fonts/dejavu-sans-fonts/DejaVuSans.ttf", 15)
 SOURCES, EXCEPTIONS, OUTPUTS, MASTERS, ASSETS = {}, {}, {}, {}, {}
@@ -488,15 +488,12 @@ def main():
     board(HERE / "character/layers.png", [(role, compose(all_poses[0], (192, 192), crop, role))
                                          for role in ("weapon-back", "lower", "upper", "head")], 4)
     master("character", character, True)
-    mob_cases, mob_cells = {}, []
+    mob_cases = {}
     for mid, label in MOBS.items():
         assert mobs[mid]["type"] == {0: 0, 53: 3, 178: 1, 134: 4}[mid]
         assert max(MOB_CYCLES[mid]) < mobs[mid]["image_count"]
         frames = [{"draws": [mob_draw(mid, t, *ORIGIN)], "duration": 100} for t in range(len(MOB_CYCLES[mid]))]
         mob_cases[f"mob-{mid}"] = frames
-        gif(HERE / f"mobs/mob-{mid}.gif", frames, f"{label} / {mid} • source sequence")
-        mob_cells.append((f"{label} / {mid}", compose(frames[0], (256, 192), (ORIGIN[0] - 128, crop[1]))))
-    board(HERE / "mobs/overview.png", mob_cells, 4, (256, 224))
     master("mobs", mob_cases)
     sword, bow, encounters, action_data = {}, {}, {}, {}
     for pid, name in sorted(PAINTS.items()):
@@ -560,13 +557,15 @@ def main():
         "skill_scope": {"max_unlock_level": 100, "unpainted_templates": UNPAINTED,
                         "excluded_paints": [70, 73], "shared_preview": {"55": "52"}},
         "review_overrides": {"body_order": "weapon-back/lower/upper/head; user requested face above arms",
+            "wolf_move": "178 source0..4 conflicts with reaction/death4; all review movement uses0..3",
             "aim_offsets_px": AIM_OFFSETS, "arrow_contact": "Added terminal sample at silhouette aim; resolve one review tick later",
             "fly_target": "Sword dummy on platform at foot528; bow aims diagonally at ground dummy foot600; platform GIF guide only",
             "long_range_targets": "Dragon58 at279px and64 at351px: VFX centers at source dispatch; arrows get at least150px after forward launch; fixture only",
             "effect_tail_pose": "Hold last source pose until tail ends; paint2 Fly maps omitted Stand tail poses17..20 to air26..29, then holds29",
             "branch_differences": {"4": "Fly starts effect33 at caster, Stand starts3; Fly14 vs Stand23 source entries, not missing artwork",
                                    "46": "Local Fly starts94 with offset0,0 vs Stand25,-2; review corrects Fly to25,-2, retaining caster-relative source VFX"}},
-        "source_issues": {"original_data": "Local server paint data is not verified Teamobi original data; JAR supplies painter logic, not bundled nj_skill",
+        "source_issues": {"wolf178": "Source move0..4 includes reaction/death4; review excludes4, not an official source fix",
+            "original_data": "Local server paint data is not verified Teamobi original data; JAR supplies painter logic, not bundled nj_skill",
             "46": "Forward ring zeroed in local Fly: visual inconsistency corrected in review; official intent unverified",
             "4": "Fly opener33 differs from Stand3; retained with source discrepancy reported, official intent unverified",
             "2": "Fly11 poses vs15-sample weapon effect6; review completes omitted swing tail",
@@ -579,7 +578,7 @@ def main():
             "character": "nameBK.d(nameGE): weapon/lower/head/upper, then effect channels 0→1→2",
             "movement": "nameBK update: idle e%15<5:0 else1; run2..6; ascent7 then conditional8..11; fall12; e>0:21",
             "unknown_pose_semantics": [20, 22, 24, 25, 26, 27, 28, 29],
-            "mob": "nameDK.f: type0 holds0; selected IDs53/134 tick%4>1?0:1; ID178 uses _cinitclone table a[10]=0..4; a(nameGE) bottom-center anchor nameDP.d=33; no Hit/Death inference",
+            "mob": "nameDK.f: type0 holds0; selected IDs53/134 tick%4>1?0:1; ID178 uses _cinitclone table a[10]=0..4; review excludes4 (reaction/death); a(nameGE) bottom-center anchor nameDP.d=33",
             "world_order": "nameBS.a paints mobs before local nameBK player; source VFX and impact overlay the target",
             "projectile": "nameCS.a update and paint, nameDN.a angle lookup; quarter-height aim; &15 accumulator; ten-tick timeout",
             "bow_aim": "nameDK.j=nameGE.b(image0)=pixelHeight/density; nameCS aims at footY-j/4 (lower quarter, not body center); dummy93px at density3 aims21px above foot; impact anchor is separate",
@@ -593,9 +592,10 @@ def main():
              for step in s[branch] for ch in range(3)}) if i in effects},
         "arrows": {str(i): arrows[i] for i in sorted({step["arrowId"] for s in action_data.values()
             for branch in ("stand", "fly") for step in s[branch] if step["arrowId"]})},
-        "sources_sha256": SOURCES, "assets": ASSETS, "masters": MASTERS, "outputs": OUTPUTS,
+        "sources_sha256": SOURCES, "masters": MASTERS, "outputs": OUTPUTS,
         "timing": "100ms illustrative samples; idle holds preserve client phase ratio; no measured simulation cadence",
         "limitations": ["PC 2.1.9 parity and Teamobi original paint data unverified", "No Unity camera, gameplay or combat validation", "Artwork redistribution rights unverified; no project artwork license applies", "No artificial damage numbers or Hit/Death animation; target reactions omitted", "Multi-target membership is a fixture; nameCT random connecting lines omitted", "Effect tails and paint2 Fly swing completion are review additions beyond the source pose list", "Fly held72px above ground; only sword target raised on platform guide; bow shoots toward ground; fall12 after source effects; no jump physics", "Head order, silhouette aim and paint46 Fly ring offset are review corrections, not original client parity", "Miss column continues a projectile for comparison; a real NSO cast requires a target"]}
+    manifest["assets"] = ASSETS
     (HERE / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
     print(f"Built {len(OUTPUTS)} outputs, 30 poses, 4 heads, {len(action_data)} actions through level 100, 6 encounters, 4 masters")
 

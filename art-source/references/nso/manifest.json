@@ -719,6 +719,7 @@
   },
   "review_overrides": {
     "body_order": "weapon-back/lower/upper/head; user requested face above arms",
+    "wolf_move": "178 source0..4 conflicts with reaction/death4; all review movement uses0..3",
     "aim_offsets_px": {
       "0": [
         0,
@@ -747,6 +748,7 @@
     }
   },
   "source_issues": {
+    "wolf178": "Source move0..4 includes reaction/death4; review excludes4, not an official source fix",
     "original_data": "Local server paint data is not verified Teamobi original data; JAR supplies painter logic, not bundled nj_skill",
     "46": "Forward ring zeroed in local Fly: visual inconsistency corrected in review; official intent unverified",
     "4": "Fly opener33 differs from Stand3; retained with source discrepancy reported, official intent unverified",
@@ -1136,7 +1138,7 @@
       28,
       29
     ],
-    "mob": "nameDK.f: type0 holds0; selected IDs53/134 tick%4>1?0:1; ID178 uses _cinitclone table a[10]=0..4; a(nameGE) bottom-center anchor nameDP.d=33; no Hit/Death inference",
+    "mob": "nameDK.f: type0 holds0; selected IDs53/134 tick%4>1?0:1; ID178 uses _cinitclone table a[10]=0..4; review excludes4 (reaction/death); a(nameGE) bottom-center anchor nameDP.d=33",
     "world_order": "nameBS.a paints mobs before local nameBK player; source VFX and impact overlay the target",
     "projectile": "nameCS.a update and paint, nameDN.a angle lookup; quarter-height aim; &15 accumulator; ten-tick timeout",
     "bow_aim": "nameDK.j=nameGE.b(image0)=pixelHeight/density; nameCS aims at footY-j/4 (lower quarter, not body center); dummy93px at density3 aims21px above foot; impact anchor is separate",
@@ -1180,8 +1182,7 @@
         0,
         1,
         2,
-        3,
-        4
+        3
       ],
       "rationale": "user-selected blue wolf; Soi reference"
     },
@@ -11385,16 +11386,15 @@
         {
           "name": "mob-178",
           "from": 8,
-          "to": 12
+          "to": 11
         },
         {
           "name": "mob-134",
-          "from": 13,
-          "to": 16
+          "from": 12,
+          "to": 15
         }
       ],
       "durations": [
-        100,
         100,
         100,
         100,
@@ -11425,7 +11425,6 @@
         "8ae55158169ba0c7b4a28f4bd99bf2163ff3f9f5ec5f04fcb2252e3631029ebf",
         "eee78ccc47671d6188cdf29a45c85d54d1d7cb57d78640dbd9b5737c06489ac1",
         "00fb4bf53217761ae1a63a0d301dc9f31664994d5b5bb89ed6e7133aa8b2f048",
-        "5b4579beb3b0f45b388ea2edcbf1aa0002dbeeb6352d75041386a936ad7df0e6",
         "3ec62b64294cf0ba5875892ca9c49741d86ac43e601b6e82b4efc50a25c8f9b5",
         "3ec62b64294cf0ba5875892ca9c49741d86ac43e601b6e82b4efc50a25c8f9b5",
         "3499f6939540de8f9bd7f6703dc08e52399c74678eb82bdb1058c42dce86b7be",
@@ -12383,12 +12382,12 @@
         "c1d71e4d87e85b686fad3f182cd83a930fe546122b2fdceb970ea7b5be51cd00",
         "6b726df87a2153ea5e9f1517c3be918cc14dc50bc0feb2b72c455fc2b10e81da",
         "10c9ea873785416f926ac8b025a10c48a644f3a4a2eaa16b947cc29c820b352b",
-        "af7b5c6e0e71283133d0aec93c82db977689948999cafd159e41a1ec2a030fcc",
-        "3daf972f2d80879da2b6b5d8bb60f7e6ec9c450394af49a916ebc635593a147f",
-        "8448b9f61587f414dfd99ec7eb1afd944c12f85262db7e439809383baf15d843",
+        "f4a6e2a84900cf785234445e325ea4e4620aa26b07bd8acc489a39d556ad81c0",
+        "411dbc49f4c95aa7193877cf706b4e99ae42d040eeade84f82ac0262fbd42cbc",
         "ecff38b529304c01175ce3821734f6cd01efc0dfa5d950814f8806e81702ae5b",
         "476d60975f9e0a0e724150dcce1258273350a5b84379f110be3dbb37500fc7c9",
-        "c8ed99004c99d14e42e06e8df5cc9ea193c283912c5c4db0da80405ba8d7ab30",
+        "450ef92ce560dc5c5d40650bd08aafd03afda6db0664adec92be4660f8c7459f",
+        "8448b9f61587f414dfd99ec7eb1afd944c12f85262db7e439809383baf15d843",
         "3ddda1bbba8fd331d030cd90179622d3275f21c390835ae9f88232cc19c481fb",
         "8ebf0c97c61b7c5fba3f658b7fe2c7550603d2eabdb0c81d399d106d6fcfc614",
         "d251bd284b0e2747c63ba4504fa0e9599dd8a870c8e3504094a3c33901fbd786",
@@ -13599,59 +13598,8 @@
     "editable/character.aseprite": {
       "sha256": "3e96f9249fca982093dee67d884c4a94e8d9b7d27ce3099b6ffa22875b2af12f"
     },
-    "mobs/mob-0.gif": {
-      "sha256": "747506c2abacd349ce937e350f8b97e1779ef105424c7b0b8c23efa53138d519",
-      "frames": 4,
-      "duration_ms": 400,
-      "stage_bounds": [
-        423,
-        489,
-        537,
-        618
-      ],
-      "display_scale": 1
-    },
-    "mobs/mob-53.gif": {
-      "sha256": "6b6b2d0d63c1a232c99cb6a41837cde5dcfda17eebac865a9e6eedd702e4c4cd",
-      "frames": 4,
-      "duration_ms": 400,
-      "stage_bounds": [
-        423,
-        513,
-        537,
-        618
-      ],
-      "display_scale": 1
-    },
-    "mobs/mob-178.gif": {
-      "sha256": "13f3020700ddc2e67366f3b6cf2f4064da0bb5c6591a5a3f3841beb3d39ad2ed",
-      "frames": 5,
-      "duration_ms": 500,
-      "stage_bounds": [
-        387,
-        462,
-        573,
-        618
-      ],
-      "display_scale": 1
-    },
-    "mobs/mob-134.gif": {
-      "sha256": "78896c5b7ab1346358655dac77ee8dcc36ce59ad285c8a68b3d139eb69a8dcde",
-      "frames": 4,
-      "duration_ms": 400,
-      "stage_bounds": [
-        415,
-        490,
-        546,
-        618
-      ],
-      "display_scale": 1
-    },
-    "mobs/overview.png": {
-      "sha256": "a0cba2865c533e2f84f971885ca111437a57ea249fb47304d3ed4216a8e5f5c7"
-    },
     "editable/mobs.aseprite": {
-      "sha256": "62e413212f47d2f74baddf3cf3bf08f181c3f3a674549d2af5d96314d2bada1e"
+      "sha256": "1fd10f675c11bba364b442f5c1d0759f50f1ac1a55e258f65323cd8da52837d4"
     },
     "combat/sword-basic.gif": {
       "sha256": "4193288320f1d22e672854cc27d3b818b15535be8c54dd354c11c21f5b95a097",
@@ -13954,7 +13902,7 @@
       "display_scale": 1
     },
     "combat/compare-0-mob-178-x1.gif": {
-      "sha256": "dcf7e0b3fc64ee6461a87ee0e9b38e5a272206fa3594a048ed14dbeb54f6be52",
+      "sha256": "90e6e3b399dcb69321fb596460b6b295a5dc3e484640c9e59617d849b8f3413d",
       "frames": 10,
       "duration_ms": 1000,
       "stage_bounds": [
@@ -14002,7 +13950,7 @@
       "display_scale": 1
     },
     "editable/sword.aseprite": {
-      "sha256": "3758e7079f03988605b2cdc2440e6331750c2b931ba180176c9a2c9a90953738"
+      "sha256": "4a4dfef93b89a109f05b2310e10b65ea0eaea14973f67b738b76564c08f87cd2"
     },
     "combat/sword-overview.png": {
       "sha256": "ef53cdfd53b41d7a351654459f315252b26c3cd2ddc3e6fe7ddc9003a5c998aa"
