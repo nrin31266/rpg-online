@@ -20,3 +20,5 @@ research/*
 !.env.example
 __pycache__/
 *.py[cod]
+
+/art-source/references/nso/.work/

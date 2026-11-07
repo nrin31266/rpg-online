@@ -1,94 +1,91 @@
-# Huyền Lộ — Game Design
+# Huyền Lộ — Tổng quan thiết kế
 
-Các số BASELINE/TUNABLE chưa phải nghiệm thu runtime.
+Huyền Lộ là RPG 2D online trên PC, phát triển bằng Unity. Người chơi bắt đầu với vai trò Tân Lữ, học Kiếm hoặc Cung, khám phá linh mạch, săn quái, nâng trang bị và tỷ thí cùng người chơi khác.
 
-Game đích gồm cả Kiếm/Cung và online Dedicated + Spring/PostgreSQL. Tài liệu này sở hữu mục tiêu trải nghiệm, chương và scope; lore/objectives chi tiết tại [Quests & Narrative](quests-and-narrative.md). Trạng thái triển khai xem tại [Roadmap](../04-production/roadmap.md).
+**Phạm vi:** bản sắc, trải nghiệm, nội dung của game đích và diễn tiến ba chương. [Kế hoạch triển khai](../04-production/roadmap.md) ghi phần đã làm và thứ tự triển khai; [Nhiệm vụ](quests-and-narrative.md) ghi chi tiết hành trình.
 
-## Document owns
-
-Identity, fantasy, pillars, core loop, phạm vi TARGET, mục tiêu trải nghiệm và tổng kết chương.
-
-## Document does not own
-
-Luật ngoài domain thuộc owner trong [documentation map](../README.md); evidence thuộc [Playtest & Balance](../04-production/playtest-and-balance.md), thứ tự triển khai thuộc [Roadmap](../04-production/roadmap.md).
+**Đọc nhanh:** [bản sắc](#vision) · [phạm vi](#phạm-vi-p0--p1--p2) · [ba chương](#chuong-truyen) · [chơi cùng nhau](#online-social) · [đề xuất về sau](#research-ideas).
 
 <a id="vision"></a>
 
+## Bản sắc và trải nghiệm
 
-## Tầm nhìn và phạm vi
+**Kiếm hiệp và tiên hiệp là hai trụ ngang hàng.** Thế giới cổ phong Á Đông lấy cảm hứng từ cảnh quan và văn hóa Việt Nam. Võ học và chuyện giang hồ gắn với tu luyện, linh mạch, linh thú và pháp ấn; bối cảnh không thuộc một triều đại lịch sử cụ thể.
 
-**Giới thiệu ngắn:** RPG 2D online ngang, target-based trên PC / Unity. Tân Lữ khám phá linh mạch, chọn Kiếm / Cung, tự phân bốn thuộc tính, gom quái đánh lan, nâng gear, săn Linh Biến / Boss và tỷ thí.
+Camera nhìn ngang trực giao 2D đã chốt. Hình ảnh dùng phong cách pixel mức 3, ghép các mảnh theo tư thế và vị trí tương đối; tỷ lệ nhân vật, cách vẽ và hướng nhìn xem [chuẩn mỹ thuật](../03-art/art-and-visual-production.md#approved-art-direction) và [góc nhìn](../03-art/art-and-visual-production.md#visual-perspective).
 
-**STRONG DIRECTION hình ảnh:** cổ phong võ hiệp/huyền huyễn Á Đông, lấy cảm hứng cảnh quan/văn hóa Việt Nam và tiên hiệp nhẹ, không khóa triều đại cụ thể hay thuần làng quê. Camera gameplay pure 2D orthographic side-view LOCKED; kiến trúc/motif và sprite-facing thuộc [Art owner](../03-art/art-and-visual-production.md#visual-perspective), không rewrite map/lore/quest.
+| Trụ cột | Trải nghiệm mong muốn |
+| --- | --- |
+| Chiến đấu có nhịp | Chọn mục tiêu rồi đánh đơn hoặc đánh lan. Lv 5 học chiêu đơn; Lv 10 có chiêu tiến cảnh tối đa 3 mục tiêu; Lv 17 mở đại chiêu. Cách chọn mục tiêu phụ theo [luật chiến đấu](combat-and-character.md#target-propagation). |
+| Tự xây nhân vật | Tự phân bốn thuộc tính; có thể dồn điểm vào một thuộc tính mà không bị khóa tiến trình. Tẩy Mạch cho phép thử lại cách phân điểm. |
+| Trang bị thể hiện tiến bộ | Đồ mới tăng chỉ số; vũ khí, áo và quần còn đổi hình nhân vật theo [quy tắc trang bị](../03-art/art-and-visual-production.md#character-visual-binding). |
+| Hai phái có cách chơi riêng | Kiếm áp sát, Cung giữ khoảng cách; khác nhau về tầm đánh, cách đánh lan và khống chế. |
+| Chơi online có ý nghĩa | Cùng săn quái/Boss, trò chuyện và thách đấu bằng các nhân vật thật trong cùng thế giới. |
+| Hành trình có điểm kết | Lv 1 → 20, ba chương và chính tuyến hoàn chỉnh; sau đó tiếp tục săn đồ, luyện nhân vật và tỷ thí. |
 
-| Trụ cột | Người chơi cảm nhận | Dấu hiệu đạt |
-| --- | --- | --- |
-| Farm có nhịp | Chọn primary rồi đánh lan gần mục tiêu / Spread / explosion theo Combat owner | Lv 5 single; Lv 10 học tiến cảnh max 3; Lv 17 đại chiêu |
-| Build tự do | Đổi phân phối điểm để thử cách chơi | All-in không bị khóa progression; Tẩy Mạch sửa build |
-| Progression hữu hình | Gear mới đổi cả stat và hình | Weapon / Armor / Pants có visual binding đổi hình nhân vật theo [Art owner](../03-art/art-and-visual-production.md#character-visual-binding) |
-| Hai class khác nhau | Kiếm áp sát; Cung giữ khoảng cách | Range, propagation và control khác rõ |
-| Online có ý nghĩa | Co-op farm / Boss, chat, challenge | Client kết nối tham gia gameplay thật |
-| Scope hoàn chỉnh | Ít nội dung nhưng nối thành hành trình | Lv 1 → 20, ba chương, chính tuyến và vòng chơi sau truyện |
+**Vòng chơi:** nhận nhiệm vụ → chuẩn bị thức ăn và bình hồi phục → tới vùng đã mở → chiến đấu → nhặt đồ, nhận EXP → phân điểm và nâng trang bị → quay về NPC. Linh Biến, Boss và PvP xen giữa các chặng; thức ăn và túi đồ tạo lý do trở về làng.
 
-**Vòng chơi chính:** nhiệm vụ chỉ đường → chuẩn bị Food/Bình → vùng đã mở → đánh đơn rồi gom cụm/đánh lan → EXP/đồ rơi → phân điểm/nâng đồ → mốc cấp → NPC. Linh Biến/Boss/PvP xen giữa các chặng farm; Food và túi đồ tạo nhịp về làng.
+Mục tiêu thời lượng tới Lv 20 là **2,5–4 giờ**, tính cả di chuyển, nhiệm vụ, mua bán và trở lại sau khi chết. Đây là mục tiêu cần kiểm bằng người chơi thật.
 
-Mục tiêu tới Lv 20: 2,5–4 giờ gồm đi đường, nhiệm vụ, mua bán và chạy lại sau tử vong; chưa được kiểm bằng người chơi thật. **P0 acceptance: tối thiểu 2 concurrent players** (hai Client kết nối cùng Game Server); game online nhiều người, không đặt MaxPlayers = 2. Capacity 3–4+ concurrent players phải benchmark performance / network trước khi công bố.
+<a id="phạm-vi-p0--p1--p2"></a>
 
-## Phạm vi P0 / P1 / P2
+## Phạm vi phát triển
 
-| Hệ thống | P0 | P1 khi core ổn | P2 |
+P0 là game đích đầy đủ. P1 chỉ xét sau khi phần cốt lõi ổn định; P2 là phần trau chuốt về sau.
+
+| Hệ thống | P0 | P1 | P2 |
 | --- | --- | --- | --- |
-| Player / combat | Novice, hai class, bốn attributes / Tẩy Mạch, 3 active tích lũy + 2 nội tại / class, nhập môn / tiến cảnh qua bí kíp, đánh lan / Bỏng / Băng Hàn | Buff đề xuất: Chiến Ý / Ưng Nhãn Cường Hóa (P1; chưa khóa phím); DPS Meter | Cosmetic polish |
-| World | Năm bãi, cụm quái, bảy loại quái / sáu rigs, Linh Biến modifier, Boss basic + ba pattern / Cuồng Mạch | Linh Giáp / Vỡ Thế | Hazard, Boss polish |
-| RPG | 18 dòng trang bị / 6 ô / 3 bậc, phẩm chất, I +4 / II +6 / III +8, shop / đồ rơi / túi / kho, Food / Death, chuyển giao cường hóa | Khóa đồ; Bùa Hồi Thành; inventory UX priority OPEN theo roadmap | Mua lại, mở rộng túi |
-| Story / UI | Q1–Q12 với Q9 nhánh optional; ba Stage Summary; Journey; controls / HUD | Quest arrow, chat history | Extra cosmetics |
-| Online / data | Unity Dedicated Game Server + Spring Boot + PostgreSQL; acceptance tối thiểu 2 concurrent players, MapId, co-farm không Party, chat / banner, shared loot ownership, lưu tiến trình an toàn | Observer hide / show; triển khai Internet công khai | Performance polish |
+| Nhân vật và chiến đấu | Tân Lữ; Kiếm/Cung; bốn thuộc tính và Tẩy Mạch; mỗi phái 3 kỹ năng chủ động + 2 nội tại; bí kíp; đánh lan, Bỏng, Băng Hàn | Buff Chiến Ý/Thiên Nhãn chưa chốt phím; bảng đo DPS | Trau chuốt hình ảnh |
+| Thế giới | Năm vùng săn quái; bảy loại quái/bảy bộ tư thế; biến thể Linh Biến; Boss có đòn cơ bản, ba kiểu tấn công và Cuồng Mạch | Linh Giáp/Vỡ Thế | Nguy hiểm môi trường, trau chuốt Boss |
+| Trang bị và kinh tế | 18 dòng trang bị, 6 ô, 3 bậc; phẩm chất; giới hạn I +4 / II +6 / III +8; mua bán, đồ rơi, túi/kho; thức ăn, tử vong, chuyển giao cường hóa | Khóa đồ, Hồi Thành Phù; [Na Di Phù có thời hạn](items-and-economy.md#timed-fast-travel), còn hạn dùng không giới hạn; ưu tiên giao diện túi còn chờ chốt | Mua lại đồ, mở rộng túi |
+| Truyện và giao diện | Q1–Q12, Q9 tùy chọn; ba bản tổng kết chương; điểm Hành Trình; điều khiển và HUD | Mũi tên dẫn nhiệm vụ, lịch sử chat | Trang trí bổ sung |
+| Online và dữ liệu | Unity Dedicated + Spring Boot + PostgreSQL; săn chung không cần tổ đội; chat/thông báo; quyền nhặt đồ chung; lưu tiến trình | Ẩn/hiện người quan sát; triển khai Internet công khai | Tối ưu thêm hiệu năng |
 
-P1 chỉ triển khai sau core và quyết định scope; proposal ở cuối tài liệu này chưa thuộc gameplay P0.
+**Ngoài phạm vi:** bang hội, giao dịch giữa người chơi, thú nuôi, thú cưỡi, chế tạo, đấu giá, PK tự do; nhiều tiền tệ; cấp kỹ năng (Skill Rank); cường hóa quá trần từng bậc; Channel/Zone; chat toàn thế giới và hạ tầng MMO nhiều cụm máy chủ; nợ EXP; hút HP/MP; Decoy; ghép đá; Hương EXP; hệ kháng/yếu nguyên tố. Không có thuộc tính hay hiệu ứng ngẫu nhiên ngoài luật đã nêu.
 
-**DROP:** Guild / Trade / Pet / Mount / Crafting / Auction / FreePK; nhiều tiền tệ; Skill Rank; cường hóa vượt giới hạn từng bậc (III không vượt +8); Channel / Zone; world chat / hạ tầng MMO nhiều cụm máy chủ; nợ EXP; hút HP / MP; Decoy; ghép đá; Hương EXP; hệ kháng / yếu nguyên tố. Không thêm thuộc tính hoặc hiệu ứng ngẫu nhiên ngoài luật hiện hành.
+Bản thử có thể làm từng phần, nhưng sản phẩm P0 vẫn phải có cả Kiếm/Cung và hệ online hoàn chỉnh. Phạm vi từng bản thử, phần hoãn và mốc kiểm nằm ở [kế hoạch triển khai](../04-production/roadmap.md#target-current-deferred). [Nguồn lực và lịch quản lý](../04-production/roadmap.md#management-window) do Roadmap quản lý.
 
-**Phạm vi game đích:** P0 là game đầy đủ, gồm cả Kiếm/Cung và online Dedicated + Spring/PostgreSQL. Thứ tự triển khai không đổi genre, scope hoặc final acceptance. CURRENT/DEFERRED, phạm vi bản thử và gate mạng sớm nằm ở [Roadmap](../04-production/roadmap.md#target-current-deferred).
+<a id="chương-và-completion"></a>
+<a id="chuong-truyen"></a>
 
-> **Thứ tự triển khai / ngân sách:** [Roadmap — local slice và mục tiêu quản lý](../04-production/roadmap.md#local-slice)
+## Ba chương và hoàn thành chính tuyến
 
----
-
-
-## Chương và completion
-
-| Chương | Dải cấp | Sắc thái và diễn tiến | Checkpoint tổng kết |
+| Chương | Dải cấp | Diễn tiến | Điều kiện tổng kết |
 | --- | --- | --- | --- |
-| I — Dấu Nứt Vân Khê | 1–7 | Nhập môn & sinh tồn: làng còn yên, điềm lạ thoáng qua; tự cầm kiếm, dùng thuốc, rèn món đầu tiên | Q7 completed và Lv ≥ 7 |
-| II — Theo Dấu Huyền Lộ | 8–17 | Dấn thân & khám phá: lần theo trọc khí; Lv 12 tu luyện ngoại vi Xích Nham, Lv 15 điều tra sâu, phục hồi Huyền Môn theo Q11 direction/gate OPEN | Q11 completed và Lv ≥ 17 |
-| III — Huyền Tích Thức Tỉnh | 18–20 khuyến nghị | Thanh tẩy & vấn đạo: phế tích trang nghiêm, Thủ Vệ bị cuồng hóa; phong ấn ổn định sau trận chiến | Q12 completed và Lv 20 |
+| I — Dấu Nứt Vân Khê | 1–7 | Học sinh tồn, cầm kiếm, dùng thuốc và rèn món đồ đầu tiên; nhận ra những dấu hiệu bất thường. | Q7 hoàn thành và Lv ≥ 7 |
+| II — Theo Dấu Huyền Lộ | 8–17 | Lần theo trọc khí; Lv 12 luyện ở ngoại vi Xích Nham Cốc, Lv 15 điều tra sâu; phục hồi Huyền Môn. Chi tiết Q11 còn chờ chốt. | Q11 hoàn thành và Lv ≥ 17 |
+| III — Cổ Ấn Thức Tỉnh | 18–20 khuyến nghị | Vào phế tích, giải thoát Thủ Vệ bị cuồng hóa và ổn định phong ấn. | Q12 hoàn thành và Lv 20 |
 
-**Main Story Complete — HOÀN THÀNH CHÍNH TUYẾN:** Q12 khép lại chính tuyến / Chương III. Summary: **CHƯƠNG III HOÀN THÀNH / CHÍNH TUYẾN ĐÃ HOÀN THÀNH** — Lâm Bá: “Tai ương tạm lắng. Đường phía trước còn dài.” Tiếp tục farm Huyền Tích, săn đồ Rare / Epic, nâng đồ III lên +8, săn Linh Biến / Dư Ảnh, tỷ thí và thử build; P1 chỉ có khi được triển khai.
+Khi hoàn thành Q12, hiển thị **CHƯƠNG III HOÀN THÀNH / CHÍNH TUYẾN ĐÃ HOÀN THÀNH**. Lâm Bá nói: “Tai ương tạm lắng. Đường phía trước còn dài.”
+
+Người chơi tiếp tục săn Rare/Epic tại Cổ Ấn Cấm Địa, nâng đồ III lên +8, săn Linh Biến/Dư Ảnh, tỷ thí và thử cách phân điểm khác. Nội dung P1 chỉ xuất hiện sau khi được triển khai.
 
 <a id="online-social"></a>
 
+## Chơi cùng nhau và tỷ thí
 
-## Online, PvP và giao tiếp
+Săn quái và Boss diễn ra trong thế giới chung cho nhiều người; PvP là trận 1v1 riêng. Nghiệm thu P0 cần **ít nhất hai Client đồng thời** kết nối cùng Dedicated và backend thật qua LAN. Đây là mức kiểm tối thiểu; số người máy chủ phục vụ được phải đo trước khi công bố, gồm thử 3–4+ người.
 
-Co-farm và Boss là shared world cho N players; PvP 1v1 là mode riêng. [Runtime architecture](../02-technical/gameplay-runtime.md#runtime) giữ authority/map/network boundaries, [Online](../02-technical/online-and-persistence.md#profile-authority) giữ login/session/recovery. [Items](items-and-economy.md#farm-rewards) và [Quest](quests-and-narrative.md#mob-identity-credit) giữ recipient/credit policies. Nghiệm thu LAN tối thiểu hai concurrent clients không là capacity cap; benchmark trước tuyên bố tải lớn hơn.
+P0 chưa có hệ tổ đội: không tạo/mời nhóm, trưởng nhóm, kênh chat/thanh HP nhóm, thưởng EXP nhóm hoặc chia riêng đồ/nhiệm vụ theo thành viên. Mỗi nhân vật được xét đóng góp, độ đe dọa, tiến độ nhiệm vụ và quyền nhặt đồ riêng. “Cụm quái” chỉ mô tả bố trí bãi quái.
 
-**Không Party P0:** không create/invite/accept/leader/leave/kick, UI/HP bars/chat nhóm, EXP bonus, loot/quest sharing dành riêng nhóm hoặc raid. N người cùng farm chỉ cần tham gia đánh: contribution, threat, credit và quyền loot xét từng character; không membership container ở giữa. “Cụm quái” là bãi author, không tổ đội. Party chỉ xem xét sau P0, chưa có thiết kế cần code.
+Đọc [kiến trúc máy chủ](../02-technical/gameplay-runtime.md#runtime), [phiên chơi và khôi phục](../02-technical/online-and-persistence.md#profile-authority), [phần thưởng săn quái](items-and-economy.md#farm-rewards) và [ghi nhận nhiệm vụ](quests-and-narrative.md#mob-identity-credit) khi cần triển khai.
 
 <a id="research-ideas"></a>
 
+## Đề xuất để xem xét sau P0
 
-## Nguồn tham khảo và đề xuất P1
+Các mục dưới là **P1 / PROPOSAL**, chưa duyệt triển khai và chưa tính vào cân bằng P0. Chúng không chặn việc làm phần cốt lõi.
 
-Các đề xuất dưới đây được giữ để không mất thiết kế đang cân nhắc. **P1 / PROPOSAL, chưa duyệt triển khai**, không cộng vào balance / acceptance P0. Chọn hoặc bỏ sau core gate theo [Game Design scope](#vision); không phải Open Decision chặn code P0.
-
-| ID | Candidate | Input proposal được giữ lại |
+| ID | Đề xuất | Thông số và việc còn cần chốt |
 | --- | --- | --- |
-| SCOPE-03 | **Chiến Ý — Kiếm / Ưng Nhãn Cường Hóa — Cung** | Buff Lv 10, phím đề xuất còn OPEN; duration 10 s, skill CD 40 s, MP 15. Chiến Ý: +15% ATK, +5% speed. Ưng Nhãn Cường Hóa: +10 điểm % CritChance, +15% range. Không phải nội tại Ưng Nhãn Lv 5; không thêm active P0. Acquisition / stacking và exact values cần chốt nếu chọn P1. |
-| SCOPE-04 | Linh Giáp / Vỡ Thế | Shield 1.000 và Groggy là proposal cũ; chưa có shield-break / CC contract P0. Cần kiểm lại Boss / CC / workload nếu chọn; không tự lấy số này làm Boss data. |
+| SCOPE-03 | Chiến Ý — Kiếm / Thiên Nhãn — Cung | Buff Lv 10, kéo dài 10 s, hồi chiêu 40 s, MP 15; phím còn OPEN. Chiến Ý tăng 15% ATK và 5% tốc chạy. Thiên Nhãn tăng 10 điểm % chí mạng và 15% tầm đánh; khác nội tại Linh Mục Lv 5. Cách nhận, cộng dồn và thông số cuối cần chốt nếu chọn P1. |
+| SCOPE-04 | Linh Giáp / Vỡ Thế | Đề xuất lá chắn 1.000 và trạng thái choáng thế (Groggy). Chưa có luật phá khiên/khống chế P0; cần kiểm lại Boss, khối lượng công việc và cơ chế trước khi dùng. |
 
+<a id="hệ-quả-phase-primaryaction--collection--restoration"></a>
 
-## Hệ quả phase PrimaryAction / collection / restoration
+## Những phần đang hoàn thiện thiết kế
 
-[PrimaryAction + ActiveFocus](../02-technical/gameplay-runtime.md#active-focus) gộp combat và interaction ở input; 1/2/3 vẫn select-only, server commands cụ thể giữ authority. Vòng farm có [natural shared Linh / Map Info](world-and-content.md#linh-bien), [một regular physical outcome](items-and-economy.md#regular-loot-outcome) và personal quest RNG riêng. [Q8/Q10](quests-and-narrative.md#quest-collection) không dual kill+collect; [Q11](quests-and-narrative.md#q11-restoration) chuyển material→NPC phục hồi→placements nhiều map, level/maps/order/endpoint còn OPEN.
-
-Chương II checkpoint Q11Completed+Lv17 giữ reference hiện có, khác gate Bách chưa chọn; không thêm level gate ẩn cho Huyền Tích. EXP curve/rewards/catch-up giữ nhưng route/pacing phải đo lại. Split/Sort-Merge/Discard có planned UX/engineering contract tại Items/Runtime và [roadmap scope](../04-production/roadmap.md#map-info-work-package); exact P0/P1 delivery còn OPEN, không coi đã implementation hoặc giữ Sort vague P1 làm authority ngược owner.
+- Điều khiển dùng [PrimaryAction và ActiveFocus](../02-technical/gameplay-runtime.md#active-focus): một thao tác chính theo đối tượng đang chọn; phím 1/2/3 chỉ chọn kỹ năng.
+- Quái có [biến thể Linh tự nhiên và thông tin dân số map](world-and-content.md#linh-bien). Mỗi quái thường/Linh khi chết tạo [tối đa một kết quả đồ rơi thường](items-and-economy.md#regular-loot-outcome); vật phẩm nhiệm vụ cá nhân được xét riêng.
+- [Q8/Q10](quests-and-narrative.md#quest-collection) yêu cầu thu thập vật phẩm, không đồng thời bắt đếm số quái hạ. [Q11](quests-and-narrative.md#q11-restoration) đi từ nguyên liệu → NPC phục hồi → đặt mảnh ở nhiều map; cấp mở, thứ tự, vị trí và điểm kết thúc còn OPEN. Mốc tổng kết Chương II Q11Completed + Lv 17 hiện vẫn giữ; không tự thêm điều kiện cấp để vào Cổ Ấn Cấm Địa.
+- Đường EXP và phần thưởng hiện giữ nguyên để kiểm lại nhịp hành trình. Chia chồng, sắp xếp/gộp và hủy đồ đã có thiết kế, nhưng [thứ tự giao tính năng](../04-production/roadmap.md#map-info-work-package) còn chờ chốt.

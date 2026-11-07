@@ -1,6 +1,6 @@
 # Công cụ và sản xuất asset
 
-Owner của lựa chọn công cụ, đường đi file và cách team kiểm mẫu. [Art](../03-art/art-and-visual-production.md) giữ visual contracts; [Playtest](../04-production/playtest-and-balance.md) giữ ca nghiệm thu, không chép lại catalog ở đây.
+Tài liệu hướng dẫn chọn công cụ, lưu nguồn, xuất file và kiểm mẫu. [Mỹ thuật](../03-art/art-and-visual-production.md) quy định hình ảnh; [Playtest](../04-production/playtest-and-balance.md) quy định cách nghiệm thu.
 
 <a id="bo-cong-cu"></a>
 
@@ -13,7 +13,7 @@ Owner của lựa chọn công cụ, đường đi file và cách team kiểm m�
 | Generation/sửa có AI | PixelLab web, Aseprite extension và MCP/API | Kết nối theo setup; task có trần credits, không auto-generate lúc build |
 | Animation nhẹ | Timeline/tags/onion-skin trong Aseprite; Unity Sprite Editor/Animation preview | Rig/socket/tool export riêng chỉ sau mẫu chứng minh cần |
 | Map | Unity Grid/Tile Palette/Tilemap; Extras đã có | RuleTile/custom brush sau room cơ bản; chưa thêm Tiled/LDtk hoặc Map Editor riêng |
-| VFX | Unity Particle System và Shader Graph trong URP | Không mua Spine, thêm shader stack hoặc đổi kỹ thuật rig khi A02 còn OPEN |
+| VFX | Raster sequence trong Aseprite → Unity; Particle System/Shader Graph khi cần bổ trợ | Giữ [phong cách/pose-offset đã chốt](../03-art/art-and-visual-production.md#approved-art-direction); không cần Spine hoặc skeletal stack |
 | UI, font, icon | Unity UI đang có; Krita/Aseprite, Figma khi cần bố cục | Giữ text tiếng Việt đọc được và font/license đi cùng; không chọn UI framework mới vì công cụ thiết kế |
 | SFX/music | FFmpeg để inspect/convert, Unity AudioMixer để kiểm mix | Audacity miễn phí khi bắt đầu sửa/thu audio; không mặc định cần FMOD/Wwise |
 | QA/profiling | Unity Test Framework, Profiler, Frame Debugger | Memory Profiler/Recorder khi có ca đo/capture cần; không tự cài cả bộ |
@@ -31,7 +31,7 @@ Multiplayer Play Mode là tiện ích tùy chọn trên hệ được package h�
 ## Preview nhân vật và quái trên gì
 
 1. **Nhanh nhất, chưa chạy Unity:** Aseprite/Pixelorama xem loop ở tốc độ thật, alpha, chân/pivot quy ước, silhouette, hai hướng và seam giữa các layer. Export contact sheet/GIF vào `artifacts/` để review khi cần. Không cần cài engine khác hay viết web viewer.
-2. **Kiểm import:** trong Unity xem sprite slicing, pivot, PPU32, Point filter, compression và scale. `Animation` preview dùng khi clip/rig đã có; không gọi một PNG tĩnh là animation pass. [Importer Aseprite 5.0.3](https://docs.unity.com/en-us/engine/6000.5/manual/packages-list/packages-all/pack-safe/com-unity-2d-aseprite) đã có nhưng pipeline PNG dưới đây là mặc định, tránh import cả source lẫn PNG tạo bản trùng.
+2. **Kiểm import:** trong Unity xem sprite slicing, pivot, PPU theo [Art contract](../03-art/art-and-visual-production.md#art-integration), Point filter, compression và scale. `Animation` preview dùng khi clip/rig đã có; không gọi một PNG tĩnh là animation pass. [Importer Aseprite 5.0.3](https://docs.unity.com/en-us/engine/6000.5/manual/packages-list/packages-all/pack-safe/com-unity-2d-aseprite) đã có nhưng pipeline PNG dưới đây là mặc định, tránh import cả source lẫn PNG tạo bản trùng.
 3. **Kiểm dùng thật:** sau khi có production base, đặt mẫu vào scene/test fixture dùng đúng camera/timeline, kiểm Left/Right, Sword/Bow, mix Upper/Lower, socket/carry, hit/death và nền đại diện theo P01–P06. Online timing kiểm tiếp tại G-N. Chưa có fixture/runtime thì ghi coverage thiếu.
 
 <a id="duong-di-asset"></a>
@@ -39,7 +39,7 @@ Multiplayer Play Mode là tiện ích tùy chọn trên hệ được package h�
 ## Đường đi asset
 
 ```text
-brief + reference → PixelLab hoặc vẽ → editable source → preview/sửa
+brief + reference đã duyệt → tự vẽ/sửa (AI hỗ trợ nếu cần) → editable source → preview/sửa
     → PNG được chọn → Unity import + .meta → prefab/definition → acceptance
 ```
 
@@ -47,25 +47,38 @@ brief + reference → PixelLab hoặc vẽ → editable source → preview/sửa
 - Một source master, một PNG được import cho mỗi output; sửa source rồi export đè đúng file. Giữ `.meta` khi rename/move; layout sheet đổi phải kiểm sprite refs. Không export thêm bản “runtime PNG” giống hệt.
 - Nguồn pixel giữ cell/pivot theo Art; không trim từng pose hoặc scale lại character để nhét weapon. JSON export từ Aseprite chỉ là metadata presentation, không chứa luật damage/hit authority.
 - Tạo `source.md` trong nhóm asset được làm để ghi asset IDs, tác giả/người sửa, công cụ/model nếu biết, source/job ID, references/license và export mapping. Không cần manifest/codegen riêng trước asset đầu.
-- Source `.aseprite`/`.kra`/`.psd`, PNG và audio nhị phân theo LFS. Rejects, lượt thử trùng, captures và downloads tạm vào `artifacts/`, không lên repo. Third-party asset chỉ nhập khi đã có nguồn/quyền dùng tương ứng.
+- Source `.aseprite`/`.kra`/`.psd`, PNG và audio nhị phân theo LFS. Rejects, lượt thử trùng, captures và downloads tạm vào `artifacts/`, không lên repo. Third-party/demo assets theo [policy bên dưới](#demo-art-policy), không trộn trạng thái quyền và nguồn với art tự vẽ.
 
 Record provenance tối thiểu:
 
 ```text
-Asset IDs / trạng thái (draft, reviewed, imported):
+Asset IDs / trạng thái (draft, reviewed, imported) / tự vẽ, modified hay borrowed-demo:
 Tác giả / reviewer / ngày:
 Công cụ, model hoặc phiên bản nếu biết:
 Source file + PNG export + revision:
-Reference URL/asset và quyền sử dụng:
+Reference URL/asset, tác giả/nguồn, quyền sử dụng đã kiểm hoặc chưa xác minh:
+Phạm vi demo/release, nơi dùng, phần cần thay và người phụ trách:
 PixelLab job/model/settings/seed nếu tool cung cấp; prompt hoặc brief liên quan:
 Đã sửa tay / coverage đã kiểm / phần còn thiếu:
 ```
 
 Không ghi API key, signed download URL có token hoặc base64 vào record. Artwork AI ghi đúng công cụ/người làm, không gọi là vẽ tay; quyền dùng output không thay việc kiểm reference của bên thứ ba.
 
+<a id="demo-art-policy"></a>
+
+## Art tự vẽ và asset mượn cho demo đồ án
+
+**Đã duyệt 2026-11-06:** tự vẽ/sửa theo [bộ phong cách đã chốt](../03-art/art-and-visual-production.md#approved-art-direction) trong thời gian cho phép. Nếu khó hoặc sát hạn, được dùng tạm artwork/VFX phù hợp, kể cả skill effect NSO, để demo đồ án phi thương mại. Đây là quyết định phạm vi demo của dự án, không xác nhận license bên thứ ba hoặc coi phi thương mại là tự có quyền phân phối.
+
+Mỗi phần mượn có record `borrowed-demo`: asset IDs, nguồn/tác giả hoặc hash pack, quyền đã kiểm/chưa xác minh, phần đã sửa, nơi dùng trong scene/definition/skill, người phụ trách và phần dự kiến tự vẽ/thay. Dùng credit trong báo cáo/credit demo; không gán license Huyền Lộ hoặc ghi là tự vẽ. Thay asset giữ stable IDs/mapping khi phù hợp, kiểm lại alpha/scale/anchor/clock, không đổi combat logic cho vừa effect mượn.
+
+Ưu tiên art riêng cho player/default outfit, trang bị và mob/map của slice; effect khó có thể mượn lâu hơn để kịp demo. Deadline quyết phần polish tự vẽ tiếp, không bỏ readability/telegraph hoặc thông tin nguồn. Trước phân phối bản build công khai/thương mại, kiểm quyền cho phạm vi đó hoặc thay phần chưa rõ quyền; trạng thái demo không tự thành release-ready.
+
+Không import cả research dump, custom skills hoặc asset không dùng.
+
 ## PixelLab
 
-**Quyết định hiện hành:** team dự định mua PixelLab và dùng cả web/Aseprite lẫn MCP/API ngay từ đầu. Tool là nguồn tạo/sửa asset, không quyết định camera, luật game hoặc kỹ thuật modular rig. Account/gói và generation production chưa được nghiệm thu trong đợt setup.
+**Công cụ hỗ trợ tùy task:** ưu tiên tự vẽ/sửa trong Aseprite theo [chuẩn art](../03-art/art-and-visual-production.md#approved-art-direction). PixelLab web/Aseprite/MCP/API có thể hỗ trợ concept/biến thể/cleanup khi cần; không bắt mua gói hoặc gọi generation để bắt đầu. Account/gói và chất lượng output production chưa được nghiệm thu. Tool không quyết định camera, luật game hoặc pose schema.
 
 ### Chọn gói và quản lý credits
 

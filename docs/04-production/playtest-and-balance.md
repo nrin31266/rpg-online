@@ -1,19 +1,18 @@
 # Huyền Lộ — Playtest & Balance
 
-Các số BASELINE/TUNABLE chưa phải nghiệm thu runtime.
+Các số gắn BASELINE/TUNABLE là mốc thử, cần kiểm và hiệu chỉnh khi chơi thật.
 
-**EVIDENCE STATUS:** các gate gameplay/art/online chưa nghiệm thu. Mỗi kết quả cần profile/revision và lệnh hoặc ca có thể chạy lại; phép tính/mô phỏng không thay kiểm chơi thật. [Roadmap](roadmap.md) sở hữu trạng thái triển khai.
+**Trạng thái:** các mốc gameplay, art và online chưa nghiệm thu. Mỗi kết quả cần ghi phiên bản, môi trường và cách chạy lại; phép tính trên giấy chưa chứng minh trải nghiệm chơi thật. [Kế hoạch triển khai](roadmap.md) quản lý tiến độ triển khai.
 
-## Document owns
+**Phạm vi:** Ca kiểm, số liệu thử, cách chạy hành trình từ đầu và bằng chứng nghiệm thu. Luật chơi thuộc tài liệu thiết kế.
 
-Evidence/fixtures, probes/KPI, fresh-run và yêu cầu harness tương lai; không quyết định luật gameplay.
+**Đọc nhanh:** [phạm vi nghiệm thu](#acceptance-routing) · [các mốc kỹ thuật](#technical-gates) · [cân bằng](#current-balance-probe) · [mỹ thuật](#art-validation) · [hồi quy chiến đấu](#recovery-combat-acceptance).
 
-## Document does not own
+Chọn ca theo phần vừa thay đổi. Mỗi lần chạy ghi phiên bản, môi trường, kết quả và bằng chứng; chưa chạy thì giữ nguyên nhãn đó.
 
-Luật ngoài domain thuộc owner trong [documentation map](../README.md); evidence thuộc [Playtest & Balance](../04-production/playtest-and-balance.md), thứ tự triển khai thuộc [Roadmap](../04-production/roadmap.md).
+Luật liên quan tra ở [mục lục tài liệu](../README.md); kết quả kiểm ở [Kiểm thử và cân bằng](../04-production/playtest-and-balance.md), kế hoạch ở [Kế hoạch triển khai](../04-production/roadmap.md).
 
 <a id="acceptance-routing"></a>
-
 
 ## Nghiệm thu và hướng dẫn tra cứu
 
@@ -27,9 +26,9 @@ G-L/G-N/G-D cần evidence đúng revision và môi trường. Không ký hoàn 
 | --- | --- |
 | Player | Movement ←/→, Jump ↑, DropThrough ↓; Lv 1–20; reset 20 điểm Lv 5; hai class; 95 điểm Lv 20; Tẩy Mạch không mất dữ liệu |
 | Combat | Basic Tân Lữ trước class; ba active tích lũy + hai nội tại / class, manual Lv 5 / 10 / 17, CD riêng/common lock; 1–3 chỉ select, PrimaryAction (combat branch) tạo one-shot approach/cast, giữ không RepeatOnHold; chết giữ valid focus/HUD; primary eligibility / propagation / maxTargets / falloff; snapshot / proximity / explosion không double-hit; Evade / Crit; Bỏng / Băng Hàn đúng target branch, post-thaw protection target-wide |
-| World | Năm farm maps, ba support zones; SpawnGroup độc lập, HomeRegion/WalkRegion/Return/respawn; mật độ re-author, solid trực giao/one-way cấu trúc, không slope/climb; đúng bảy fixed-level identities / sáu rigs, natural Linh shared cap/rate theo World owner; Map Info authoritative, một Boss với telegraph / target / reset / Cuồng Mạch |
+| World | Năm farm maps, ba support zones; SpawnGroup độc lập, HomeRegion/WalkRegion/Return/respawn; mật độ re-author, solid trực giao/one-way cấu trúc, không slope/climb; đúng bảy fixed-level identities / bảy rigs, natural Linh shared cap/rate theo World owner; Map Info authoritative, một Boss với telegraph / target / reset / Cuồng Mạch |
 | Story | Q1–Q12 có setup / objectives / turn-in; thiếu level không auto-chain; READY_TO_TURN_IN không auto trả; Q9 không chặn Q10; Q11 complete mới mở vùng; Q12 per character / Main Story Complete; vòng chơi tiếp tục |
-| RPG / art | Food / Potion / Death; túi / kho / shop; 6 ô / 18 dòng / 21 mẫu thường / phẩm chất / giới hạn I+4, II+6, III+8 / chuyển giao cùng bậc hoặc lên bậc kế; modular 64 × 64 / PPU 32 / 26 Logical Timeline Samples |
+| RPG / art | Food / Potion / Death; túi / kho / shop; 6 ô / 18 dòng / 21 mẫu thường / phẩm chất / giới hạn I+4, II+6, III+8 / chuyển giao cùng bậc hoặc lên bậc kế; modular theo [canvas/PPU Art](../03-art/art-and-visual-production.md#art-integration) / 26 Logical Timeline Samples |
 | Online | N-player collections; P0 acceptance tối thiểu 2 concurrent players qua LAN; combat / MapExit/SpecialGate / chat / loot MapId validation; co-op; PvP cược 1v1, escrow trước trận, timeout 120 s hòa; Boss contribution 10% và shared pile 90 s |
 | Reliability | Login/character binding qua Spring Boot; PostgreSQL lưu tiến trình, recovery checkpoint và escrow/settlement receipt; reconnect ngắn resume phiên còn sống, phiên mới theo checkpoint policy gồm farm SafeAnchor/safe-map coordinate/pre-Arena; hai Client + Game Server + backend + database, demo fixtures và script/build/video fallback |
 
@@ -40,33 +39,39 @@ Mọi thay đổi tiến trình lưu ngay qua backend, **enhance fail cũng lưu
 <a id="roadmap"></a>
 <a id="technical-gates"></a>
 
-
 ## Gate kỹ thuật và nghiệm thu
 
-Các gate và thứ tự triển khai do [Roadmap](roadmap.md#phase-gates) sở hữu. Evidence phải có revision, cấu hình và ca kiểm tương ứng.
+Các gate và thứ tự triển khai do [Kế hoạch triển khai](roadmap.md#phase-gates) sở hữu. Evidence phải có revision, cấu hình và ca kiểm tương ứng.
 
 **G-L — local production slice:** sau base review, revision mới chạy liên tục Q1–Q6/Tân Lữ→Kiếm trên ba map. Kiểm di chuyển chỉ bằng mũi tên; chọn 1/2/3 không cast, approach hoặc tốn MP/CD; Execute riêng; nhả phím giữ one-shot và giữ phím không repeat. Đổi selection lúc pending chỉ đổi UX; Execute mới thay intent chờ, action đang chạy giữ snapshot. Kiểm cancel thủ công/buffer/arrival validation.
 
 Nhịp S2 và MP từ design owner hiện hành được thử bằng fixture hẹp riêng nếu chưa mở trong route Q1–Q6; fixture không mở rộng story scope G-L hoặc ký pass fresh route. AUTO sticky, EXPLICIT không swap, Tab dùng local set ổn định; thử target trên không/sau lưng/khác tầng, no-target/no-cost và dead-owner focus HUD. PrimaryAction physical binding và non-combat focus đi qua usability probe, chưa khóa.
 
-G-L còn kiểm terrain trực giao, không climb, natural solid và one-way có support; movement ở tốc độ thường; khu chức năng NPC, Q3 tại Bách Luyện và Q6 mentor route. Glyph phải theo context. EdgeExit/SpecialGate/MapId/checkpoint ordering, supply/full bag/death/retry đi cùng revision. Cần video rig/pivot/socket và giờ art/editor/QA/rework thật. RAM adapter không chứng minh persistence. RAM fixtures chỉ chứng minh luồng local.
+G-L còn kiểm terrain trực giao, không climb, natural solid và one-way có support; movement ở tốc độ thường; khu chức năng NPC, Q3 tại Bách Luyện và Q6 mentor route. Glyph phải theo context. EdgeExit/SpecialGate/MapId/checkpoint ordering, supply/full bag/death/retry đi cùng revision. Cần video rig/pivot/socket và giờ art/editor/QA/rework thật. RAM adapter không chứng minh persistence.
 
-Q2 dùng content Vải Bọc Chuôi/giá vật dụng đã duyệt; exact geometry chưa pass. Q6 fresh route phải turn-in/mở Trúc Ảnh được khi MP onboarding Armed nhưng chưa Completed. Food hồi đầy sau S1 không ép uống bình hoặc spam cast; contextual hint/accepted use về sau là ca onboarding riêng, không gate quest completion. Transition/replay ở G-L, Dedicated isolation ở G-N và committed flags/consume/crash ở G-D đều theo owner mới; chưa có runtime evidence.
+RAM fixtures chỉ chứng minh luồng local.
+
+Q2 cần kiểm tuyến đi lấy vật dụng trong game. Q6 phải hoàn thành và mở Trúc Ảnh Lâm dù người chơi chưa cần dùng bình Linh lực; nếu Food đã hồi đầy thì hướng dẫn dùng bình chờ lần thiếu Linh lực tiếp theo. Chi tiết ở các ca [Q-F02 và Q-F06](#quest-regression--q-f0112-toàn-bộ-chưa-chạy). Các ca này chưa được kiểm trong runtime.
 
 **G-N — Dedicated spike sớm:** Dedicated headless + hai standalone Clients cùng content revision, slice đã đủ ổn. Profile/admission RAM dev và receipt fixtures có thể đo authority/physics/recipients, chưa là final login/save. Không đưa service credential giả vào client. Kiểm sender binding, replay/forged sequence/duplicate connection, map transition, shared kill/quest credit và hai claims tranh một item.
 
 Packet action/status cũ không gắn vào respawn life, UI không nhân effect/result. Owner chết vẫn nhận current/max HP của focus từ hit của người khác. Collections/AI/crowd/loot xử lý N người, không fixed pair. Thử delay/loss, ghi latency/correction; thêm 3–4 Clients để tìm assumptions, chưa claim capacity. Sửa boundary/headless physics trước mở rộng content.
 
-**G-D — backend thật:** PostgreSQL + Spring Boot login/character/ticket + Dedicated + hai Clients. Kiểm ticket một lần, lease/duplicate connection, SafeAnchor/checkpoint/resume/map transition và một death với N recipients/claim idempotent. Q6 commit class/`ClassChosenLevel`/mentor binding chung; chọn Cung muộn rồi reload không giảm HP nền. Retry/outage/crash trước–sau commit/ACK theo các mục liên quan; đo backend latency, sửa ticket/transaction/clock/checkpoint/headless physics trước integration done. MPPM phục vụ iterate; acceptance dùng standalone. G-N RAM pass không thay G-D.
+**G-D — backend thật:** PostgreSQL + Spring Boot login/character/ticket + Dedicated + hai Clients. Kiểm ticket một lần, lease/duplicate connection, SafeAnchor/checkpoint/resume/map transition và một death với N recipients/claim idempotent. Q6 commit class/`ClassChosenLevel`/mentor binding chung; chọn Cung muộn rồi reload không giảm HP nền.
 
-**Setup đích:** Docker PostgreSQL với volume test riêng → Spring migrations/admin-created accounts/characters → Dedicated build lấy backend URL/service credential từ environment/world config → hai Client builds login/chọn character riêng → logs cả bốn tiến trình. Restart server kiểm checkpoint MapId/HP/MP/SafeAnchor, Boss reset/loot receipts và PvP orphan refund100%; tắt Spring/DB để kiểm pause/retry. Không commit password thật hoặc service credential vào client.
+Retry/outage/crash trước–sau commit/ACK theo các mục liên quan; đo backend latency, sửa ticket/transaction/clock/checkpoint/headless physics trước integration done. MPPM phục vụ iterate; acceptance dùng standalone. G-N RAM pass không thay G-D.
+
+**Setup đích:** Docker PostgreSQL với volume test riêng → Spring migrations/admin-created accounts/characters → Dedicated build lấy backend URL/service credential từ environment/world config → hai Client builds login/chọn character riêng → logs cả bốn tiến trình. Restart server kiểm checkpoint MapId/HP/MP/SafeAnchor, Boss reset/loot receipts và PvP orphan refund100%; tắt Spring/DB để kiểm pause/retry.
+
+Không commit password thật hoặc service credential vào client.
 
 Headless target là artifact riêng, cùng content revision/gameplay assembly; chỉ server chạy authority.
 
-G-C/F/P/T mở rộng progression/gear/quest/Linh/Boss/co-op/recovery/PvP/chat/regression/package theo các mục liên quan, gồm **full fresh Q1–Q12**, late class và optional Q9 song song Q10. G-L slice Q1–Q6 không thay toàn journey. Các gate TARGET vẫn CHƯA CHẠY; ghi revision/build/packages/machine/log/video/time/result. Mục tiêu quản lý hai tháng/bốn người ở Roadmap chỉ được ước lượng lại từ giờ integration/art/editor/QA thật.
+G-C/F/P/T mở rộng progression/gear/quest/Linh/Boss/co-op/recovery/PvP/chat/regression/package theo các mục liên quan, gồm **full fresh Q1–Q12**, late class và optional Q9 song song Q10. G-L slice Q1–Q6 không thay toàn journey. Các gate TARGET vẫn CHƯA CHẠY; ghi revision/build/packages/machine/log/video/time/result.
+
+Mục tiêu quản lý hai tháng/bốn người ở Roadmap chỉ được ước lượng lại từ giờ integration/art/editor/QA thật.
 
 <a id="risks"></a>
-
 
 ## Rủi ro kỹ thuật
 
@@ -80,18 +85,19 @@ G-C/F/P/T mở rộng progression/gear/quest/Linh/Boss/co-op/recovery/PvP/chat/r
 | Checkpoint cũ hoặc heal đè HP mới | HIGH | Generation/sequence/critical ACK/SafeAnchor/HP0; Potion–hit–Food race và pre-Arena boundary |
 | Input/focus/latency khó đọc | HIGH | Select-only/Execute keys OPEN, immutable pending, manual cancel/dead observer; AUTO/EXPLICIT/Tab/vertical thresholds TUNABLE. Review tốc độ thường với Dedicated delay/loss |
 | Terrain/crowd/Return | HIGH | Natural solid/one-way hiếm/no-climb; occupied≠blocked, authored home/walk, không fallback chống Cung. Full HP tại home; grace/speed/regen/invulnerability/targetability của Return còn OPEN |
-| Hybrid và mật độ hiện hành | HIGH | Identity/count OPEN. Probe capability rồi author layout, đo 2/3/4-player contention; toy model không quyết gameplay |
+| Hybrid và mật độ hiện hành | HIGH | Bảy normal có ranged đã chốt; exact range/vertical/timing/LoS còn probe. Đo 2/3/4-player contention và áp lực bắn đồng thời; toy model không quyết gameplay |
 | Boss restart/fairness/TTK | MEDIUM/HIGH | RAM restart có thể tạo Boss sớm. Ghi hạn chế P0 và đo nhịp/telegraph/target/status/reset với balance mới, không kế thừa TTK cũ |
 | Dedicated lệch content/headless | HIGH | Pin revision, reject mismatch; kiểm Physics2D/network/N-player trước mở rộng |
-| Art/import/editor/QA effort | HIGH | A01/A02/A17 OPEN; import một family, kiểm socket/phase/nhiều actor và đo giờ thật trước nhân families |
+| Art/import/editor/QA effort | HIGH | Phong cách/raster pose-offset đã duyệt; A01/A02/A17 còn integration/mapping/effort. Import một family, kiểm socket/phase/nhiều actor và đo giờ thật trước nhân families |
 | Quest supply/routing hoặc Dev Mode rò vào release | HIGH | [Quest NPC/Q11 endpoint owner](../01-design/quests-and-narrative.md#npc-service-review); active-step action credit/physical collection/personal entitlement/full bag/replay. Fixtures không thay fresh journey; quyền/storage dev tách release |
 | Observer/network cost | MEDIUM | Đo dead observer đúng MapId/N-player trước optimize P1; chưa công bố capacity |
 | Scope P1 tăng ngoài gate | HIGH | Proposal/research không là DoD; chọn sau P0 gate, không framework hóa prototype |
 
-
 <a id="pending-ordering-probes"></a>
 
-## Probe pending/clock — TECH-01, SAVE-01, A15
+<a id="probe-pendingclock--tech-01-save-01-a15"></a>
+
+## Kiểm lệnh chờ và đồng hồ — TECH-01, SAVE-01, A15
 
 Commit/retry invariants đã có; barrier/serialization/time anchoring/definite-reject recovery còn **OPEN, chưa runtime evidence**. G-D ghi quyết định và test trước reliability done. Bảng là probe thuộc gate, không schema mới đã khóa.
 
@@ -106,15 +112,17 @@ Commit/retry invariants đã có; barrier/serialization/time anchoring/definite-
 
 Ghi state/IDs/revisions trước–sau/expected outcome; latency/correction kèm cảm giác chơi là số đo, chưa có ngưỡng performance/capacity approved. G-N correctness với fixtures; G-D PostgreSQL thật/lỗi trước–sau commit. TECH-01/SAVE-01/A15 ở [Online & Persistence](../02-technical/online-and-persistence.md) giữ OPEN cho đến evidence, không pass vì có checklist.
 
-
 <a id="qa"></a>
 
+<a id="demo-qa-và-acceptance"></a>
 
-## Demo, QA và acceptance
+## Chuẩn bị demo và nghiệm thu
 
 P0 cần ít nhất hai concurrent Unity Clients trên một Dedicated Game Server, Spring/PostgreSQL phục vụ cả hai. Fixtures không giới hạn registry/spawn. QA với 3–4+ players ghi machine/build/packages/CPU/frame time/bytes/messages/latency trước capacity claim; không cần Party/Channel.
 
-EditMode kiểm EXP/points/evaluator/`ClassChosenLevel`, reward/quest result construction, PvP quota và checkpoint ordering. PlayMode kiểm multi-actor drop, terrain/transition/camera/MapId/SafeAnchor, action timeline và pool reuse. Spring integration dùng PostgreSQL thật để kiểm ticket/lease/migrations/item/quest/death/claim/class/escrow, replay/outage/settlement/reconciler. Escrow hai người cùng thành công hoặc cùng rollback.
+EditMode kiểm EXP/points/evaluator/`ClassChosenLevel`, reward/quest result construction, PvP quota và checkpoint ordering. PlayMode kiểm multi-actor drop, terrain/transition/camera/MapId/SafeAnchor, action timeline và pool reuse. Spring integration dùng PostgreSQL thật để kiểm ticket/lease/migrations/item/quest/death/claim/class/escrow, replay/outage/settlement/reconciler.
+
+Escrow hai người cùng thành công hoặc cùng rollback.
 
 Multiplayer iterate bằng MPPM; acceptance là standalone Dedicated + Clients. Evidence thủ công về feel/input/rig/UI ở tốc độ thường vẫn cần.
 
@@ -133,9 +141,9 @@ DebugExpMultiplier mặc định1; ×10 chỉ opt-in dev có label, không pacin
 | Bộ nghiệm thu | Ca bắt buộc | Evidence |
 | --- | --- | --- |
 | Input/focus | Arrows-only; chọn1/2/3 chỉ selection, Execute riêng/one-shot/không repeat. Selection pending chỉ UX, Execute mới thay intent; manual cancel/arrival validation/buffer0,18s TUNABLE. AUTO ưu tiên executable rồi reachable và sticky; EXPLICIT không swap, Tab local order ổn định. Thử trên không/sau lưng/khác tầng, no-target/no-cost. Owner chết giữ marker/current-max HP theo hit của Client B nhưng bị chặn combat | Local/Dedicated input/action/life/focus logs, video tốc độ thường và glyph usability |
-| Progression/stats | EXP carry/catch-up, cumulative53100/95points; reset một lần. Q6 chọn muộn giữ total points/Mộc Kiếm/reserved MP. Cung chọn tại C=5/6+/cấp cao dùng C thật, HP nền không giảm tại choose, gain chậm chỉ sau C, VIT như Kiếm. Reload/level/equip/reset derive một lần, clamp không heal; passive source/target range đúng | Canonical state trước–sau, evaluator và reload |
+| Progression/stats | EXP carry/catch-up, cumulative53100/95points; reset một lần. Q6 chọn muộn giữ total points/Khuyết Nhận Kiếm/reserved MP. Cung chọn tại C=5/6+/cấp cao dùng C thật, HP nền không giảm tại choose, gain chậm chỉ sau C, VIT như Kiếm. Reload/level/equip/reset derive một lần, clamp không heal; passive source/target range đúng | Canonical state trước–sau, evaluator và reload |
 | Skill/status | Nhịp/MP/power S1/S2/S3 hiện hành từ design owner; probe farm S2 thường xuyên, CD từng SkillId/common lock, học S2 giữ S1 và CD cũ, không Normal Attack sau class. Spread ABC/ABA/AAA cùng resolve/stable indices, invalid mất hit/không reacquire; Kiếm primary/proximity và Hàn radius đúng profile owner. Roll mỗi unique target kể cả fail; Bỏng refresh source/expiry giữ nextTick; Freeze protectedUntil; Boss remaining wait không reset action; PvP Slow chỉ movement. Một/hai/bốn Cung không nhân debuff | Một clock, action/target/generation/status logs; không AnimationEvent |
-| Mob/AI/crowd | Capability tái sử dụng, Hybrid OPEN; home/walk/edge không Jump/Drop. Hostile hit wake ngoài passive aggro, group alert không lan cả map, sticky threat. Một/hai/bốn melee thử occupied≠blocked, contact/staging/recovery, tường/mép/N-player/AoE. Cung kite hợp lệ; perch dùng Return, clear ledger/status/action và full HP tại home, phase parameters OPEN; Ong vẫn melee-accessible | Authored region/path/phase/threat/action logs và video |
+| Mob/AI/crowd | Capability tái sử dụng, cả bảy normal có đánh xa; home/walk/edge không Jump/Drop. Hostile hit wake ngoài passive aggro, group alert không lan cả map, sticky threat. Một/hai/bốn melee thử occupied≠blocked, contact/staging/recovery, tường/mép/N-player/AoE. Cung kite theo range/nhịp; rear mob được bắn nếu hợp lệ. Khác tầng còn ranged hợp lệ không Return chỉ vì thiếu walk path; không còn approach/attack hoặc vượt leash mới xét Return sau grace, clear ledger/status/action và full HP tại home, phase parameters OPEN; Ong vẫn melee-accessible | Authored region/path/phase/threat/action logs và video |
 | World/terrain/timers | Playable surfaces trực giao, không slope/climb; natural solid mass, shallow water và one-way nhân tạo có support. Drop per actor, press mới mỗi tầng và đúng priority. Hai/ba/bốn players farm, local groups dày nhưng độc lập, safe exit strip, không chain whole-map. Current totals OPEN; root occupancy/deadlines/map rỗng/re-entry/respawn idempotent đúng MapId | Layout audit, clock/MapId/run-back/contention logs |
 | Boss | Boot/restart đúng một Alive Boss. Stats/nhịp/respawn từ design owner, demo override tách; Q12 không spawn. Một action, ba vùng đá không double-hit; Cuồng Mạch chỉ future cadence, Slow phần chờ còn lại. Threshold10% derive MaxHP, corpse eligibility, một pile, không direct EXP/Vàng; loot windows12–30–90s | Lifecycle/clock/credit/claim logs với hai/bốn players |
 | Reward/loot | Phần contribution mỗi người floor, không chia lại; snapshot trước reward/level-up. Level suppression không gây quest softlock. TopDamage whole-life không đủ level thì không regular set/fallback. Shared windows8–20–60s; claim race/full bag/late join/level sau kill, một item chỉ một claim và crash receipt | N-recipient payload/revision/transaction/deadline logs |
@@ -150,20 +158,19 @@ DebugExpMultiplier mặc định1; ×10 chỉ opt-in dev có label, không pacin
 
 <a id="balance-baselines"></a>
 
-
 ## Phương pháp, đối chiếu và giới hạn
 
 Các phép tính dưới đây dùng baseline tại design owner; không thay runtime acceptance. **TÍNH TỪ LUẬT** là phép tính xác định; **MÔ PHỎNG** phụ thuộc giả định; **ĐỀ XUẤT** chưa là luật. Profile đã thay đổi phải tính/chạy lại trước dùng làm evidence.
 
-
 **Nguồn đầu vào:** [nhân vật](../01-design/combat-and-character.md#character-power), [kỹ năng/trạng thái](../01-design/combat-and-character.md#class-combat), [quái và bãi](../01-design/world-and-content.md#world-farm), [trang bị/thưởng](../01-design/items-and-economy.md#gear-economy), [Food/Bình](../01-design/items-and-economy.md#consumables-death). Playtest & Balance không giữ catalog thứ hai.
-
 
 <a id="character-evidence"></a>
 <a id="combat-analysis"></a>
 <a id="current-balance-probe"></a>
 
-## Protocol cân bằng nhân vật và combat
+<a id="protocol-cân-bằng-nhân-vật-và-combat"></a>
+
+## Kiểm cân bằng nhân vật và chiến đấu
 
 Mỗi profile ghi revision definitions, level/class/ClassChosenLevel, phân điểm, gear/rarity/enhancement/Tinh Hoa, skill đã học, Food/Potion, target identity/DEF/EVA, geometry/propagation, seed và elapsed combat time. Thiếu input thì chưa so sánh kết quả giữa hai runs.
 
@@ -180,9 +187,13 @@ Kết quả DERIVED dùng công thức owner và giữ số lẻ tới điểm r
 <a id="farm-progression"></a>
 <a id="world-economy-analysis"></a>
 
-## Protocol đường farm và tranh chấp bãi
+<a id="protocol-đường-farm-và-tranh-chấp-bãi"></a>
 
-Author tuyến theo [World](../01-design/world-and-content.md#world-farm) và [Quest](../01-design/quests-and-narrative.md#quests-story). Chạy fresh route từng phái, ghi combat/travel/run-back/turn-in và downtime riêng, level/quest unlock, mật độ/respawn, số người và contention. Test late class và optional Q9 song song main route. Mục tiêu hành trình do [Game Design](../01-design/game-design.md#vision) sở hữu, không suy duration từ một toy scheduler.
+## Kiểm đường săn quái và tranh chấp bãi
+
+Author tuyến theo [World](../01-design/world-and-content.md#world-farm) và [Quest](../01-design/quests-and-narrative.md#quests-story). Chạy fresh route từng phái, ghi combat/travel/run-back/turn-in và downtime riêng, level/quest unlock, mật độ/respawn, số người và contention. Test late class và optional Q9 song song main route.
+
+Mục tiêu hành trình do [Tổng quan thiết kế](../01-design/game-design.md#vision) sở hữu, không suy duration từ một toy scheduler.
 
 Kiểm nhiều người cùng bãi: phần EXP/Gold bị loại không chia lại; actual HP loss và level-at-death; TopDamage bị level suppression không fallback regular loot. AFK/outsider/wrongMap/out-of-range/dead/stale contribution kiểm từng recipient. Quest/Boss predicates riêng; FFA chỉ quyền nhặt, không thêm credit. Tính throughput từ scene thật, không nhân ngân sách world theo số người.
 
@@ -190,46 +201,137 @@ Kiểm nhiều người cùng bãi: phần EXP/Gold bị loại không chia lạ
 <a id="loot-consumable-analysis"></a>
 <a id="gear-upgrade-values"></a>
 
-## Protocol trang bị và kinh tế
+<a id="protocol-trang-bị-và-kinh-tế"></a>
 
-[Items & Economy](../01-design/items-and-economy.md#gear-economy) là nguồn catalog/formula/price duy nhất. Evaluator regression cần bao phủ mọi template thường và Mộc Kiếm, rarity, cap enhancement từng band, level-derived Tinh Hoa, sáu slots và cả class weapons. Kiểm HP/MP primary stat families, fixed bonuses, fractional rounding và equip/transfer admission; UI preview và commit dùng cùng evaluator.
+## Kiểm trang bị và kinh tế
+
+[Trang bị và kinh tế](../01-design/items-and-economy.md#gear-economy) là nguồn catalog/formula/price duy nhất. Evaluator regression cần bao phủ mọi template thường và Khuyết Nhận Kiếm, rarity, cap enhancement từng band, level-derived Tinh Hoa, sáu slots và cả class weapons. Kiểm HP/MP primary stat families, fixed bonuses, fractional rounding và equip/transfer admission; UI preview và commit dùng cùng evaluator.
 
 Mô hình economy đo units/stack outcomes, sell income, usable consumables, chi phí Food/Potion, enhancement/transfer, net Gold và bag/storage occupancy. Regular one-outcome model theo [loot protocol](#loot-model-transition); Boss channels riêng theo owner. Phân biệt loot rơi, loot nhặt, bán và đã dùng, không đồng thời tính một item vào bán lẫn hồi phục.
 
 <a id="quest-progression"></a>
 <a id="boss-availability"></a>
 
-## Protocol nhiệm vụ và Boss
+<a id="protocol-nhiệm-vụ-và-boss"></a>
+
+## Kiểm nhiệm vụ và Boss
 
 Fresh Q1–Q12 từng phái, late admission và Q9 optional; ghi trạng thái/nextLevel/gate, actual successful action, bag/entitlement và retry/reconnect. Q6 onboarding không chặn turn-in; Q11 content OPEN cần chốt trước authoring; Q12 không tự spawn Boss. Kiểm availability/wait/contested credit, không dùng preset cấp/gear hoặc dev Force làm evidence hành trình.
 
 <a id="review-decisions"></a>
 <a id="open-decisions"></a>
 
-
 ## Quyết định đã chốt và cổng kiểm khi triển khai
 
 Decision classification theo [README index](../README.md#open-decision-index) và design/technical owners; bảng dưới giữ câu hỏi đo, evidence và điều kiện review. Không lấy baseline lặp tại Playtest để khóa gameplay.
 
-| ID / trạng thái | Điều cần đo hoặc làm | Baseline hiện tại | Điều kiện xem lại |
-| --- | --- | --- | --- |
-| BAL-01 — PLAYTEST | Giá trị bốn thuộc tính và build cực đoan | [Combat stats](../01-design/combat-and-character.md#character-power) | Một build làm Q10/Q11 không thể qua dù dùng cơ chế bình thường, hoặc PvP có kết quả lệch quá xa |
-| BAL-02 — PLAYTEST | Hồi phục và chi phí Food/Bình | [Items consumables](../01-design/items-and-economy.md#consumables-death) | Trận farm phải đứng chờ Linh lực liên tục hoặc Vàng âm sau route hợp lệ |
-| PHY-01 — PLAYTEST | Collider, platform, nhiều người | Bounds design owner, drop-through theo từng actor | Trúng đòn/đi xuyên sàn sai hoặc người khác làm đổi collision |
-| CC-01 — PLAYTEST | Đóng Băng/Làm Chậm/Bỏng khi nhiều người | [Combat status](../01-design/combat-and-character.md#combat-status) | Boss mất khả năng ra đòn, người chơi không đọc được hiệu ứng, hoặc overlap gây unfair hit |
-| SCOPE-01 — STRONG DIRECTION / TUNABLE | Re-author nhiều pocket độc lập, đường nhánh/cao độ và contention | [World spawn/population](../01-design/world-and-content.md#world-farm), [natural Q8](../01-design/world-and-content.md#q8-bounded-path) | 2 người thiếu quái rõ hoặc 3–4 người chờ nhiều; benchmark trước claim capacity |
-| GEAR-01 — LOCKED SEMANTICS / TUNABLE STATS | Chạy lại TTK, hit/crit, di chuyển giữa cụm, hành trình và Boss với Chí mạng Kiếm / Chính xác Cung / tốc chạy Giày; đo cảm giác +4/+6/+8 và preview | owner design tương ứng, bảng kinh tế các mục liên quan, hai Client + Dedicated Server playtest | Gear II/III, sức mạnh hai phái hoặc Tinh Hoa làm Boss/PvP/kinh tế lệch khi chơi thật |
-| CONS-01 — BASELINE ĐÃ CHỐT | Thử nhầm phím/bình/refresh Food | HP và MP hồi chiêu riêng; tier đủ bù nhỏ nhất, Food thay cũ | Người chơi thường xuyên phí bình hoặc tutorial Q6 kẹt |
-| Potion ordering | Realtime acceptance không đợi ACK; replay/crash/outage theo [POT-01](#potion-acceptance) | G-D/G-T: chưa chạy | G-D/G-T: chưa chạy |
-| PVP-01 — ĐÃ CHỐT | Escrow hai người trước MatchId; 10 mức cược; Food tick/Bình quota; outcome và payout idempotent | owner design tương ứng, owner kỹ thuật tương ứng, bảng arithmetic ở trên | HELD/ACTIVE mắc kẹt tiền; hết 120 s vẫn so HP; FORFEIT sai thời điểm; result retry trả Vàng hai lần |
-| BOSS-02 — BASELINE ĐÃ CHỐT | Độ rộng vùng/nhịp báo trước đòn | [World Boss](../01-design/world-and-content.md#world-boss) | Không thể né bằng kỹ năng di chuyển thường, overlap khó đọc, thời gian 2 người lệch xa 90–150 s |
-| ART-01 — PLAYTEST | Đường đạn, aim, thời điểm hit, hình nhân vật | design owner/Technical art contract | Collider/hình lệch hoặc cảm giác chém/bắn khó đọc |
-| LOOT-01 — PLAYTEST | Đá/trang bị sinh ra so lượng nhặt và sink | [Items current one-outcome model](../01-design/items-and-economy.md#regular-loot-outcome), [EV transition](#loot-model-transition) | Người chơi hợp level không đủ nguồn cho +4, hoặc +8 quá dễ trước story |
-| QUEST-03 — PLAYTEST | Full Q1–Q12, NPC mới, hồi phục và Dev Mode cách ly acceptance | Mục tiêu 150–240 phút chưa nghiệm thu | Playable journey vẫn quá nhanh/chậm sau tính đi lại, chết, UI và multiplayer |
-| TECH-01 — SPIKE | Login → Character Select → one-time ticket → dedicated join; lease/duplicate session, internal service credential và backend outage | owner kỹ thuật tương ứng: Spring xác minh account/character; Game Server xác minh ticket, một writer/character | Spike hai Client + backend/DB thật, thử duplicate join, consumed ticket, timeout trước/sau commit và server crash |
-| INPUT-01 — LUẬT ĐÃ DUYỆT / FEEL CÒN MỞ | Input/focus/pending được chủ dự án duyệt; [Combat & Character](../01-design/combat-and-character.md#focus-input) là owner | Contract [Technical — input](../02-technical/gameplay-runtime.md#input-contract); kiểm hành vi một luồng, không flags/A/B | Rollover bàn phím thật, cảm giác ở tốc độ thường và envelope còn cần review |
-| CMB-01 — STRONG DIRECTION / TUNABLE | Basic Tân Lữ giữ; S1/S2 nhanh, S3 signature theo probe mới | [Onboarding evidence](#novice-onboarding-evidence), cần fresh route | TTK Q3–Q5 và feel còn giới hạn; không tune EXP/HP để ép số |
-| MOBAI-01 — NGUYÊN TẮC ĐÃ DUYỆT | [World & Content — melee crowd](../01-design/world-and-content.md#melee-crowd) | [Balance finding](#novice-onboarding-evidence); không formation/token/shoving hoặc range/speed/interval/HP mới | Readability/deadband/offset cần xem bằng người thật; không chỉnh damage để khớp một ngưỡng metric |
+### BAL-01 — PLAYTEST
+
+- **Điều cần đo hoặc làm:** Giá trị bốn thuộc tính và build cực đoan
+- **Baseline hiện tại:** [Combat stats](../01-design/combat-and-character.md#character-power)
+- **Điều kiện xem lại:** Một build làm Q10/Q11 không thể qua dù dùng cơ chế bình thường, hoặc PvP có kết quả lệch quá xa
+
+### BAL-02 — PLAYTEST
+
+- **Điều cần đo hoặc làm:** Hồi phục và chi phí Food/Bình
+- **Baseline hiện tại:** [Items consumables](../01-design/items-and-economy.md#consumables-death)
+- **Điều kiện xem lại:** Trận farm phải đứng chờ Linh lực liên tục hoặc Vàng âm sau route hợp lệ
+
+### PHY-01 — PLAYTEST
+
+- **Điều cần đo hoặc làm:** Collider, platform, nhiều người
+- **Baseline hiện tại:** Bounds design owner, drop-through theo từng actor
+- **Điều kiện xem lại:** Trúng đòn/đi xuyên sàn sai hoặc người khác làm đổi collision
+
+### CC-01 — PLAYTEST
+
+- **Điều cần đo hoặc làm:** Đóng Băng/Làm Chậm/Bỏng khi nhiều người
+- **Baseline hiện tại:** [Combat status](../01-design/combat-and-character.md#combat-status)
+- **Điều kiện xem lại:** Boss mất khả năng ra đòn, người chơi không đọc được hiệu ứng, hoặc overlap gây unfair hit
+
+### SCOPE-01 — STRONG DIRECTION / TUNABLE
+
+- **Điều cần đo hoặc làm:** Re-author nhiều pocket độc lập, đường nhánh/cao độ và contention
+- **Baseline hiện tại:** [World spawn/population](../01-design/world-and-content.md#world-farm), [natural Q8](../01-design/world-and-content.md#q8-bounded-path)
+- **Điều kiện xem lại:** 2 người thiếu quái rõ hoặc 3–4 người chờ nhiều; benchmark trước claim capacity
+
+### GEAR-01 — LOCKED SEMANTICS / TUNABLE STATS
+
+- **Điều cần đo hoặc làm:** Chạy lại TTK, hit/crit, di chuyển giữa cụm, hành trình và Boss với Chí mạng Kiếm / Chính xác Cung / tốc chạy Giày; đo cảm giác +4/+6/+8 và preview
+- **Baseline hiện tại:** owner design tương ứng, bảng kinh tế các mục liên quan, hai Client + Dedicated Server playtest
+- **Điều kiện xem lại:** Gear II/III, sức mạnh hai phái hoặc Tinh Hoa làm Boss/PvP/kinh tế lệch khi chơi thật
+
+### CONS-01 — BASELINE ĐÃ CHỐT
+
+- **Điều cần đo hoặc làm:** Thử nhầm phím/bình/refresh Food
+- **Baseline hiện tại:** HP và MP hồi chiêu riêng; tier đủ bù nhỏ nhất, Food thay cũ
+- **Điều kiện xem lại:** Người chơi thường xuyên phí bình hoặc tutorial Q6 kẹt
+
+### TRAVEL-01 — Na Di Phù, P1 / CHƯA CHẠY
+
+Theo [Items](../01-design/items-and-economy.md#timed-fast-travel) và [World](../01-design/world-and-content.md#fast-travel), cần kiểm nhiều chuyến khi còn hạn mà không trừ phù/lượt; hết hạn trước acceptance bị từ chối, chuyến đã accepted chỉ hoàn tất một lần. Kiểm vùng khóa/PvP/chết/đích không hợp lệ, hủy chọn, hai yêu cầu đồng thời, lỗi checkpoint và replay. Logout/restart/đổi giờ Client không làm mới hạn. Chạy sau khi chốt thời lượng/mốc kích hoạt và điều kiện giao chiến; chưa có kết quả runtime.
+
+Đo thời gian chạy lại/chi phí hành trình có và không có phù, giữ cùng route/quest gates; tiện ích không thay bằng chứng fresh-run hoặc ép người chơi phải mua mới hoàn thành truyện.
+
+### Potion ordering
+
+- **Điều cần đo hoặc làm:** Realtime acceptance không đợi ACK; replay/crash/outage theo [POT-01](#potion-acceptance)
+- **Baseline hiện tại:** G-D/G-T: chưa chạy
+- **Điều kiện xem lại:** G-D/G-T: chưa chạy
+
+### PVP-01 — ĐÃ CHỐT
+
+- **Điều cần đo hoặc làm:** Escrow hai người trước MatchId; 10 mức cược; Food tick/Bình quota; outcome và payout idempotent
+- **Baseline hiện tại:** owner design tương ứng, owner kỹ thuật tương ứng, bảng arithmetic ở trên
+- **Điều kiện xem lại:** HELD/ACTIVE mắc kẹt tiền; hết 120 s vẫn so HP; FORFEIT sai thời điểm; result retry trả Vàng hai lần
+
+### BOSS-02 — BASELINE ĐÃ CHỐT
+
+- **Điều cần đo hoặc làm:** Độ rộng vùng/nhịp báo trước đòn
+- **Baseline hiện tại:** [World Boss](../01-design/world-and-content.md#world-boss)
+- **Điều kiện xem lại:** Không thể né bằng kỹ năng di chuyển thường, overlap khó đọc, thời gian 2 người lệch xa 90–150 s
+
+### ART-01 — PLAYTEST
+
+- **Điều cần đo hoặc làm:** Đường đạn, aim, thời điểm hit, hình nhân vật
+- **Baseline hiện tại:** design owner/Technical art contract
+- **Điều kiện xem lại:** Collider/hình lệch hoặc cảm giác chém/bắn khó đọc
+
+### LOOT-01 — PLAYTEST
+
+- **Điều cần đo hoặc làm:** Đá/trang bị sinh ra so lượng nhặt và sink
+- **Baseline hiện tại:** [Items current one-outcome model](../01-design/items-and-economy.md#regular-loot-outcome), [EV transition](#loot-model-transition)
+- **Điều kiện xem lại:** Người chơi hợp level không đủ nguồn cho +4, hoặc +8 quá dễ trước story
+
+### QUEST-03 — PLAYTEST
+
+- **Điều cần đo hoặc làm:** Full Q1–Q12, NPC mới, hồi phục và Dev Mode cách ly acceptance
+- **Baseline hiện tại:** Mục tiêu 150–240 phút chưa nghiệm thu
+- **Điều kiện xem lại:** Playable journey vẫn quá nhanh/chậm sau tính đi lại, chết, UI và multiplayer
+
+### TECH-01 — SPIKE
+
+- **Điều cần đo hoặc làm:** Login → Character Select → one-time ticket → dedicated join; lease/duplicate session, internal service credential và backend outage
+- **Baseline hiện tại:** owner kỹ thuật tương ứng: Spring xác minh account/character; Game Server xác minh ticket, một writer/character
+- **Điều kiện xem lại:** Spike hai Client + backend/DB thật, thử duplicate join, consumed ticket, timeout trước/sau commit và server crash
+
+### INPUT-01 — LUẬT ĐÃ DUYỆT / FEEL CÒN MỞ
+
+- **Điều cần đo hoặc làm:** Input/focus/pending được chủ dự án duyệt; [Nhân vật và chiến đấu](../01-design/combat-and-character.md#focus-input) là owner
+- **Baseline hiện tại:** Contract [Technical — input](../02-technical/gameplay-runtime.md#input-contract); kiểm hành vi một luồng, không flags/A/B
+- **Điều kiện xem lại:** Rollover bàn phím thật, cảm giác ở tốc độ thường và envelope còn cần review
+
+### CMB-01 — STRONG DIRECTION / TUNABLE
+
+- **Điều cần đo hoặc làm:** Basic Tân Lữ giữ; S1/S2 nhanh, S3 signature theo probe mới
+- **Baseline hiện tại:** [Onboarding evidence](#novice-onboarding-evidence), cần fresh route
+- **Điều kiện xem lại:** TTK Q3–Q5 và feel còn giới hạn; không tune EXP/HP để ép số
+
+### MOBAI-01 — NGUYÊN TẮC ĐÃ DUYỆT
+
+- **Điều cần đo hoặc làm:** [World & Content — melee crowd](../01-design/world-and-content.md#melee-crowd)
+- **Baseline hiện tại:** [Balance finding](#novice-onboarding-evidence); không formation/token/shoving hoặc range/speed/interval/HP mới
+- **Điều kiện xem lại:** Readability/deadband/offset cần xem bằng người thật; không chỉnh damage để khớp một ngưỡng metric
 
 <a id="input-combat-mob-proposals"></a>
 <a id="novice-onboarding-evidence"></a>
@@ -238,16 +340,15 @@ Decision classification theo [README index](../README.md#open-decision-index) v�
 
 Kiểm onboarding trên nhịp Tân Lữ và route hiện hành; đo input/action occupancy, thời gian Q3–Q5 và damage pressure theo profile đã ghi.
 
-
-Q3–Q5 dùng route chức năng hiện hành; reward/count đọc [Quests & Narrative](../01-design/quests-and-narrative.md#quests-story).
+Q3–Q5 dùng route chức năng hiện hành; reward/count đọc [Nhiệm vụ và cốt truyện](../01-design/quests-and-narrative.md#quests-story).
 
 **Rủi ro cần đo:** áp lực nhiều quái và MP sustain phải kiểm trên profile hiện hành với target/life/RNG được ghi. Không đổi HP/range/speed/interval hoặc thêm safe window chỉ để ép kết quả qua gate.
 
 **Các câu hỏi thật còn mở:**
 
-- A07 / SCOPE-01: xác nhận wording và authoring của Dummy training actor ngoài “bảy identity/sáu rig”; không tự cộng một combat identity hay rig mới.
-- A07 / SAVE-01: Học Viện là khu an toàn nhưng có sân Dummy không gây damage; cần định nghĩa nhất quán safe-zone/checkpoint với training yard trước production.
-- QUEST-03 / BAL-02: chi phí chạy về làng/turn-in/mua đồ khi chưa có fast travel; không thêm teleport tiện ích từ ước lượng hành trình.
+- A07 / SCOPE-01: xác nhận wording và authoring của Dummy training actor ngoài “bảy identity/bảy rig”; không tự cộng một combat identity hay rig mới.
+- A07 / SAVE-01: Thanh Trúc Viện là khu an toàn nhưng có sân Dummy không gây damage; cần định nghĩa nhất quán safe-zone/checkpoint với training yard trước production.
+- QUEST-03 / BAL-02: đo chi phí chạy về làng/turn-in/mua đồ trên route đi bộ; đối chiếu [Na Di Phù P1](#travel-01--na-di-phù-p1--chưa-chạy) khi tiện ích này được triển khai. Chưa suy thời lượng hành trình hoặc nhu cầu mua phù từ ước lượng.
 - INPUT-01: latest buffer giữ 0,18 s BASELINE/TUNABLE; readiness phải nằm trong cửa sổ đang dùng. Tick/latency, duration và giới hạn approach phải kiểm trước production, không tự gọi 0,18 là exact lock.
 - Feel/rollover thực trên desktop/laptop, mũi tên + Select/Execute và đề xuất phím dùng đồ chưa được người thật nghiệm thu. Functional route/test không thay kết luận này.
 
@@ -255,12 +356,13 @@ Cấu trúc input theo design owner; physical PrimaryAction/items/menu, shell, e
 
 TECH-01/SAVE-01 và A15 còn cần chốt thứ tự Potion–hit–checkpoint, definite reject khác timeout, deathUtc/cap release ở terminal-pending và neo clock phiên↔UTC. [Các chuỗi probe cụ thể](#pending-ordering-probes) bổ sung acceptance của spike, chưa bằng chứng runtime hoặc approval schema. Các gap này không chặn local Kiếm bằng RAM fixture, nhưng phải giải trước G-D/reliability.
 
-**Rủi ro kiến trúc :** auth/ticket/lease, checkpoint ordering/validation, reconnect grace, escrow orphan recovery, transaction N recipients, backend downtime và dedicated build/headless physics cần integration tests. Spike đầu đo integration/latency để ước lượng công thực. Quest rewards/nguồn, EXP, giá/drop và Boss giữ; HP/MP trang bị/cadence/HP Cung dùng probe mới, world density chưa chốt totals; các luật PvP/recovery trên là user lock, không Open Decision.
+**Rủi ro kiến trúc :** auth/ticket/lease, checkpoint ordering/validation, reconnect grace, escrow orphan recovery, transaction N recipients, backend downtime và dedicated build/headless physics cần integration tests. Spike đầu đo integration/latency để ước lượng công thực.
 
-[Review Art](../03-art/art-and-visual-production.md#art-review) tách nguyên tắc đủ dùng và con số chưa duyệt; thứ tự probe/mở production được quản lý tại [Roadmap](roadmap.md#phase-gates).
+Quest rewards/nguồn, EXP, giá/drop và Boss giữ; HP/MP trang bị/cadence/HP Cung dùng probe mới, world density chưa chốt totals; các luật PvP/recovery trên là user lock, không Open Decision.
+
+[Review Art](../03-art/art-and-visual-production.md#art-review) tách nguyên tắc đủ dùng và con số chưa duyệt; thứ tự probe/mở production được quản lý tại [Kế hoạch triển khai](roadmap.md#phase-gates).
 
 Các dòng đã có baseline không chặn việc bắt đầu code; ca PLAYTEST/SPIKE ghi rõ phải đo gì. Không tăng NeedEXP, HP quái hoặc tạo hệ thống mới từ mô hình thiếu cảnh thật.
-
 
 ### Quyết định còn OPEN / TUNABLE
 
@@ -269,30 +371,31 @@ Các dòng đã có baseline không chặn việc bắt đầu code; ca PLAYTEST
 | INPUT-01 | PrimaryAction/QuickHP/QuickMP/Food/menu physical keys và RPG shell còn OPEN; E/4/5/R/I chỉ proposal. Search/retention/vertical/cycle ordering/approach budget và buffer duration TUNABLE. |
 | CMB-01 / BAL-02 | CD0,60/0,90/6, MP2/3/16, power S2 Cung và animation timing là PROBE BASELINE/TUNABLE; test S2 repeated và manual weave, MP thiếu/no Food/gear-lag. |
 | BAL-01 / GEAR-01 | Cung+8 sau ClassChosenLevel, exact HP/MP trang bị còn TUNABLE; VIT chung/6slot đã giữ. Kiểm late class/evaluator/rarity/+4/+8/PvP/Boss. |
-| MOBAI-01 / SCOPE-01 | Hybrid count/identity OPEN; grace/Return regen/invuln/speed/targetability, crowd offsets và Home/Walk bounds còn TUNABLE/OPEN. Không khóa 3/1/0 hoặc dùng quái anti-Bow. |
+| MOBAI-01 / SCOPE-01 | Bảy normal có đánh xa LOCKED; range/vertical/timing/LoS, grace/Return regen/invuln/speed/targetability, crowd offsets và Home/Walk bounds còn TUNABLE/OPEN. Không AI riêng để chống Cung hoặc tăng range/DPS vì crowd. |
 | SCOPE-01 / PHY-01 | Population/pocket totals từng map còn OPEN; validate nhiều tầng/nhiều group độc lập và quest anchors. Solid trực giao/no natural one-way/no ladder đã LOCKED. |
 | ART-01 / QUEST-03 | 26 Logical Timeline Samples giữ LOCKED; NPC tọa độ, camera/tile/module/VFX counts và exact raster mapping còn OPEN; roster bảy NPC/quest ownership mới đã xác định. Dev Mode không thay fresh-run Q1–Q12 hai phái. |
 
-
 <a id="keyboard-prototype-review"></a>
 
-## Keyboard UX và giới hạn art validation
+<a id="keyboard-ux-và-giới-hạn-art-validation"></a>
 
+## Kiểm bàn phím và phạm vi kiểm hình ảnh
 
-[Art & Visual Production](../03-art/art-and-visual-production.md) sở hữu First Art Probe, file lifecycle, pose/socket minimum schema, asset DoD, visual style sample và provenance. Không thay contract 26 Logical Timeline Samples, technique/socket/camera hoặc sản xuất full catalog. Các bảng mô phỏng/accounting giữ để đối chiếu, không chuyển thành acceptance mới.
+[Mỹ thuật](../03-art/art-and-visual-production.md) sở hữu First Art Probe, file lifecycle, pose/socket minimum schema, asset DoD, phong cách đã duyệt và provenance. Kiểm integration của raster/pose-offset theo owner, không mở lại chọn style hoặc thay 26 Logical Timeline Samples. Accounting tham khảo không thay evidence.
 
 <a id="prototype-feedback-review"></a>
 
-## Onboarding, control và giới hạn kiểm chứng
+<a id="onboarding-control-và-giới-hạn-kiểm-chứng"></a>
 
+## Kiểm hướng dẫn nhập môn và điều khiển
 
-26 Logical Timeline Samples LOCKED; exact raster mapping/technique/camera/file count OPEN; LoS/Hybrid/Return/airborneS2-S3 giữ OPEN. Input/NPC/terrain/cadence/HP-MP đọc theo design owner; bảng lịch sử giữ số và nhãn để truy vết, không nghiệm thu runtime.
-
+26 Logical Timeline Samples LOCKED; raster/pose-offset đã duyệt, exact mapping/Unity integration/camera/file count cần probe; Roster đánh xa đã chốt; LoS/range/vertical/Return/airborneS2-S3 còn probe. Input/NPC/terrain/cadence/HP-MP đọc theo design owner; bảng lịch sử giữ số và nhãn để truy vết, không nghiệm thu runtime.
 
 <a id="art-validation"></a>
 
+<a id="prototypevalidation-trước-production-hàng-loạt"></a>
 
-## Prototype/validation trước production hàng loạt
+## Kiểm mẫu trước khi sản xuất nhiều asset
 
 Đây là **ma trận kiểm hình ảnh**, thứ tự làm ở Roadmap, cách thử mẫu ở các mục liên quan. Mọi ca **CHƯA CHẠY**; tài liệu không nghiệm thu Unity/art. Dùng placeholder/fixture có nhãn trong slice phù hợp. Các dấu hiệu đủ giúp quyết option đang thử; P12 chỉ thử anticipation A11 nếu chọn, không khóa pose xuất hiện ngay. G-N cần result/life/phase đúng, không buộc thêm projectile tạm hoặc rollback.
 
@@ -310,10 +413,11 @@ Các dòng đã có baseline không chặn việc bắt đầu code; ca PLAYTEST
 - [ ] Import/slice/platform/atlas refs đúng; gear swap runtime giữ phase, Run không trượt chân.
 - [ ] Camera thực đọc silhouette/cue/UI; AnimationEvent/visual collision không gây damage.
 - [ ] Source/export/meta/revision/provenance đầy đủ; ghi pass/fail, công sửa và output bị loại.
+- [ ] So cạnh reference đã duyệt ở cùng scale: tỷ lệ, chất nét, lớp đầu/tay/vũ khí và độ đọc đúng phong cách. Tự vẽ/modified/borrowed-demo phân biệt rõ; phần mượn có nguồn, nơi dùng, credit và phần cần thay, không tự nhận là art gốc.
 
 <a id="modular-character-acceptance"></a>
 
-**P01/P02/P03 — modular composition acceptance, toàn bộ CHƯA CHẠY:** setup/authoring theo [Art owner](../03-art/art-and-visual-production.md#first-art-probe); validation không tự chọn raster budget hoặc kỹ thuật Unity.
+**P01/P02/P03 — modular composition acceptance, toàn bộ CHƯA CHẠY:** setup/authoring theo [Art owner](../03-art/art-and-visual-production.md#first-art-probe); validation không tự đổi phong cách/raster pose-offset đã duyệt hoặc chọn raster budget từ số ảnh tham khảo.
 
 | Nhóm kiểm | Coverage tối thiểu / kết quả cần ghi |
 | --- | --- |
@@ -322,7 +426,8 @@ Các dòng đã có baseline không chặn việc bắt đầu code; ca PLAYTEST
 | Weapon / facing | Sword và Bow dùng cùng Master Pose Schema và proportions; một Weapon Visual Set chuyển Stowed/Back→Active/Grip→Stowed/Back, grip/nock và correction ở Left/Right. Không double weapon/đảo sai tay/bao; asymmetry được kê trong manifest |
 | Asset roles / reuse | UI icons không là actor fragments; tắt skill VFX vẫn ghép equipment đúng. Manifest phân biệt 26 Logical Timeline Samples coverage với unique/reused raster, sample→PoseKey→Pose Fragment mapping, offsets/socket-only, corrections/Render Slices; thiếu required mapping có diagnostic/fallback đã kiểm |
 | Swap / revision / lifecycle | Armor swap/unequip chỉ đổi Upper Visual Set/default; Pants chỉ đổi Lower Visual Set/default tại phase gameplay cho phép. Current timeline sample/PoseKeys/action không restart hoặc đổi do equip; channels không liên quan không reset. Refs/sockets/order không lẫn revisions. Load A trễ sau equip B/unequip, death/map/reset/pool reuse hoặc preview mới không ghi đè state mới. Action weapon snapshot giữ; local fixture không thay P12 network validation |
-| Sorting / import | Hai actor overlap, wide sleeves, long robe edge, hair overlap và bow front hand/weapon grip, telegraph/foreground; import/crop/atlas không đổi pivot/anchors hoặc bleed. Ghi chosen method, renderer setup và profile/clock/visual revision, không hứa fixed draw calls |
+| Sorting / import | Đúng source density/canvas/PPU và đổi pixel→world một lần; world geometry không phóng×3. Head trên Upper, Back/Hand chỉ một representation. Hai actor overlap, wide sleeves, long robe edge, hair overlap và bow front hand/weapon grip, telegraph/foreground; import/crop/atlas không đổi pivot/anchors hoặc bleed. Ghi chosen method, renderer setup và profile/clock/visual revision, không hứa fixed draw calls |
+| Cast / travel / target | Từng skill ở Ground và air khi gameplay cho phép: source FX bám pose/caster, projectile xuất đúng nock/grip rồi hướng tới display anchor theo silhouette, impact/status gắn actual target/life theo result clock. Cung bắn chéo tới quái dưới đất, không nâng quái/dựng bục giả hoặc dùng ring theo người làm target impact. Giữ đuôi động tác/recovery, không idle/thu tay sớm; đổi/ẩn visual không đổi outcomes. Asset mượn phải retime/reanchor đúng profile Huyền Lộ, không mang offset lỗi/empty Fly hoặc tick NSO thành luật |
 
 P15 chỉ chốt measured raster/reuse/effort sau coverage trên; ghi pose/combination chưa thử, asset pass/fail và giờ QA/rework, không gọi một outfit vừa khít là mọi tổ hợp PASS.
 
@@ -333,34 +438,45 @@ DoD là chất lượng asset probe. “Có PNG” hoặc “build chạy” ch�
 | P01 Modular player | Early subset theo [Art probe](../03-art/art-and-visual-production.md#first-art-probe): 3/4 Idle Left/Right/side Run/Jump/Fall, action/recovery, carry, player shadow, default/Áo I/Quần I và variant B nhỏ để swap visual sets. Full default +I/II/III/mix-band/unequip ở phase rộng | Không hở thân/grip sai/nhảy pivot/jitter; thử stop ngay/delay, focus-only/repeated S2; shadow hide gear và reset đúng life. Manifest unique/reuse/socket/VFX/optional, kiểm 26 Logical Timeline Samples và unique raster mapping và delta 3/4-facing/class/airborne |
 | P02 Hai Sword cùng action | Mộc và Huyền Ấn dùng cùng track Attack; hai Kiếm class khác band dùng cùng Skill; thử swap giữa action hợp lệ | Đúng cây ở cả Back/Hand/release, không duplicate/ghost hoặc sprite Common baked; socket/góc raster đủ; visual snapshot không morph sai; không cấp skill class cho Tân Lữ chỉ để test Mộc |
 | P03 Bow | Ít nhất hai band rest/draw/release/Skill, S1 và triple | Back silhouette/canvas đọc được, tay/string/arrow nock khớp; spawn đúng timeline, ba tên một cast; quyết có partial-draw thêm và logical hit/visual timing contract |
-| P04 Multi-target | Primary-proximity Kiếm3/5, Hàn1+4, spreadA/B/C–A/B/A–A/A/A, no-target/invalid; C1/C2/LoS A/B | Impact cùng phase resolve của profile, spread ba tên một cast, không chain giả; không double status/impact/projectile |
-| P05 Hit không stun | Early Nấm + Sói low-raster presentation theo protocol dưới; full mỗi rig Idle/Move/Windup/Attack/Ranged sau gates; Freeze trước/sau release, lethal | Main action không restart/hit trễ vì flash; anticipation/facing/impact đọc đúng clock, không gameplay state phụ thuộc clip; CC server cancel unresolved đúng life, resolved result bất biến, Death thắng stale Hit |
-| P06 Death/corpse | Early Nấm + Sói, rồi Ground/Ong/Boss theo gates; chết ở ledge, late viewer, ACK chậm/retry, normal respawn 25 s | Death khác bug despawn, reuse+fade được nếu đọc tốt; corpse không target/collider/AI, loot đứng được, timer từ death không từ clip/ACK, đời mới không nhận effect cũ |
+| P04 Multi-target | Primary-proximity Kiếm3/5, Huyền Băng Tiễn 1+4, spreadA/B/C–A/B/A–A/A/A, no-target/invalid; C1/C2/LoS A/B | Impact cùng phase resolve của profile, spread ba tên một cast, không chain giả; không double status/impact/projectile |
+| P05 Hit không stun | Early Nấm + Sói low-raster presentation theo protocol dưới; full mỗi rig Idle/Move/Windup/Attack/Ranged sau gates; Freeze trước/sau release, lethal | Idle/Move có Hit pose ngắn và trở lại đúng current phase; active action giữ pose/clock, không restart/hit trễ vì Hit; anticipation/facing/impact đọc đúng clock, không gameplay state phụ thuộc clip; CC server cancel unresolved đúng life, resolved result bất biến, Death thắng stale Hit |
+| P05R Ranged mỗi rig | Reference đã nhân từ Nấm53/Lực Sĩ203 sang bảy normal và hai PA Boss: gần/xa/hai hướng, gesture→release→impact. Kiểm đầu vàng đúng cỡ + dư ảnh đứng tại vị trí cũ/tan hết; tay/chân/vũ khí/aura không chuyển sang target; FX-only pose không làm mất body; đòn vung không bị crop/nhầm layer. Chạy Unity cùng sàn/chéo tầng; 1/2/4 quái có cả hàng sau bắn; Kiếm/Cung, LoS A/B, ngoài tầm/vertical/leash, Freeze/death/Return trước-sau resolve và callback cũ | Một interval/action, không damage từ projectile collider/AnimationEvent; không Return chỉ vì thiếu walk path khi còn ranged hợp lệ; không đổi target/life do hình, không phát FX trúng quanh caster. Đo áp lực/DPS thực trước chốt range/cadence. GIF reference chưa là runtime pass |
+| P06 Death/corpse | Early Nấm + Sói, rồi Ground/Ong/Boss theo gates; chết ở ledge, late viewer, ACK chậm/retry, normal respawn 25 s | Normal bật/nảy/văng/rơi ra khung, không fade tại chỗ; thử hai facing và quái bay; Dummy Break/Boss bespoke khác normal; corpse không target/collider/AI, loot đứng được, timer từ death không từ clip/ACK, đời mới không nhận effect cũ |
 | P07 Dummy online | Q3 bốn kills/năm placements3+2, repeated respawned slot; Q6 S1→Food refill/full-MP reject nhưng vẫn turn-in, không spam; contextual thiếu MP/use riêng; hai Lv3, Lv3+20, 3–4 requesters | Không mandatory wait/unique slots, HP60/timer25s/credit≥20% đúng life; một Dummy identity; onboarding không block Q6, đo contention trước đổi timer |
 | P08 Terrain room | Editor/Tile Palette representative room → Client/Local → Dedicated tại G-N theo protocol dưới; bốn grammar/decor đúng role | MapId/revision/surfaces/anchors không lệch; người chưa biết collider đoán đúng; cosmetic replacement không đổi geometry, không slope/climb/natural one-way/floating bars; drop một actor không làm người kia rơi |
-| P09 Công trình | Cùng source P08: surfaces/routes, SpawnSlots/HomeRegion/WalkRegion, NPC/exits/required landmarks; Ong/chase/leash/Return/Kiếm/Cung, Hybrid chỉ fixture khi cần | Round-trip regions/markers đúng, validator tìm lỗi seed; ground không stuck/spawn trên không/jump/drop/perch spam; flying ở vùng hợp lệ, kite hợp lệ; LoS A/B còn probe |
+| P09 Công trình | Cùng source P08: surfaces/routes, SpawnSlots/HomeRegion/WalkRegion, NPC/exits/required landmarks; Ong/chase/leash/Return/Kiếm/Cung, cả bảy ranged bindings, bắt đầu fixture Nấm/Sói | Round-trip regions/markers đúng, validator tìm lỗi seed; ground không stuck/spawn trên không/jump/drop/perch spam; flying ở vùng hợp lệ, kite hợp lệ; LoS A/B còn probe |
 | P10 Nước | Puddle base/front, thác seam, actor dưới nước/đi trên cầu, cả facing | Front chỉ che chân, không telegraph; bridge không splash, không thay physics; quyết sprite/particle reuse |
-| P11 UI kit | Inventory/Storage/Shop cùng kit, sáu RPG views, text Việt; Select→Execute, pending đổi selection, Q1 khu NPC/Q3 Bách/Q6 mentor | Select không cast/cost/approach, S2 selected/execution cue rõ; modal không lọt input, glyph không khóa proposal key; rarity/band/+level và error khác RNG fail |
+| P11 UI kit | PC rộng: chọn A/B trong túi/rương/shop, chọn ô đang đeo, chọn current/target/preview của Enhance/Transfer; panel phải liền khung đổi đúng món/vai trò, chữ dài cuộn được. Inventory/Storage/Shop cùng kit, sáu RPG views, text Việt; Select→Execute, pending đổi selection, Q1 khu NPC/Q3 Bách/Q6 mentor | Chọn/xem không tự dùng/đeo/bán/nâng cấp; snapshot đổi không hiện món ở vị trí cũ. Select không cast/cost/approach, S2 selected/execution cue rõ; modal không lọt input, glyph không khóa proposal key; rarity/band/+level và error khác RNG fail |
 | P12 Online presentation | Hai Client Dedicated tối thiểu; thêm 4+, RTT 0/100/200 ms/jitter/loss; player chết khi người khác đánh target; presentation-independence fixture dưới | Thử anticipation A11 nếu chọn; một effect/result, HP focus hợp lệ tiếp tục cập nhật, same-slot respawn xóa life cũ, map/reconnect không replay reward; disable/replace visual không đổi authority outcome |
 | P13 Combat/balance | Intervals/timing control; Lv 5/10/17, MP zero-INT/cân bằng, TTK solo/cụm và PvP Food/quota | Ghi số Novice/S1/S2/S3 casts, thời gian chờ MP, proc/TTK/visual travel; đổi một nhóm số mỗi lượt, chạy lại model sau khi timeline thay |
 | P14 Boss/camera | Telegraph 0,5/1,0/1,2 s, ba landing zones, Cuồng dưới 30%, Slow, nhiều VFX/người | Telegraph không bị che/cắt hoặc time-stretch, đọc/né bằng movement hiện có; camera/zoom đọc được range |
-| P15 Chi phí slice | Một outfit family, Kiếm/Cung, mob theo capability được chọn và room/UI nhập hoàn chỉnh | Kê ảnh mới/reuse/variant/setup và giờ thật; tính lại công, Hybrid chỉ khi chọn; không nhân frame count chưa kiểm |
+| P15 Chi phí slice | Một outfit family, Kiếm/Cung, mob theo capability được chọn và room/UI nhập hoàn chỉnh | Kê ảnh tự vẽ/modified/borrowed-demo, mới/reuse/variant/setup và giờ thật; danh sách nguồn/nơi dùng/phần cần thay. Không nhân frame count chưa kiểm hoặc tính art mượn là art tự vẽ |
 
 <a id="map-mob-vfx-validation"></a>
 
-**P08/P09 map authoring round-trip — CHƯA CHẠY:** dựng một representative farm room bằng [Editor source/markers](../02-technical/gameplay-runtime.md#map-authoring-pipeline), Tile Palette Ground + structural OneWay + simple background/decor, SafeAnchor, exits, SpawnSlots/Home/WalkRegions và approved landmarks/NPC markers cần thiết. Validate, refresh derived data nếu dùng bake; so source → Client/Local runtime → Dedicated runtime: same MapId/revision, solid/one-way surfaces/collision, SafeAnchor, exits/destinations, slots, regions, required landmarks. Local evidence ở Pha R/G-B/G-L; Dedicated + ≥2 client mới chứng minh phần G-N, không gọi round-trip hoàn thành từ local-only. Arena dùng Match spawn theo owner, không áp farm SafeAnchor.
+**P08/P09 map authoring round-trip — CHƯA CHẠY:** dựng một representative farm room bằng [Editor source/markers](../02-technical/gameplay-runtime.md#map-authoring-pipeline), Tile Palette Ground + structural OneWay + simple background/decor, SafeAnchor, exits, SpawnSlots/Home/WalkRegions và approved landmarks/NPC markers cần thiết.
 
-Thay visual tile/decor cùng logical contract và tắt background/ambient: geometry/markers/route không đổi ngoài semantic edit chủ động. Seed từng lỗi validator theo Runtime rồi lưu diagnostic tới object/ID: duplicates, invalid ground/flying slot/group/region/MobDefinition, unsafe anchor, missing exit/NPC/approved quest landmark, unwanted collider, natural OneWay/structural cue, Boss exclusion, stale bake. Cue/readability cần người xem camera, không chỉ auto-validator pass. Q2 item/source/route đã duyệt, geometry/bindings phải validate; Q11 targets/maps/order/endpoint chưa duyệt ghi unresolved, không tự chọn để test xanh. Scenario farm room không chứng minh toàn tám map hoặc quest route.
+Validate, refresh derived data nếu dùng bake; so source → Client/Local runtime → Dedicated runtime: same MapId/revision, solid/one-way surfaces/collision, SafeAnchor, exits/destinations, slots, regions, required landmarks. Local evidence ở Pha R/G-B/G-L; Dedicated + ≥2 client mới chứng minh phần G-N, không gọi round-trip hoàn thành từ local-only. Arena dùng Match spawn theo owner, không áp farm SafeAnchor.
 
-**P05/P06 low-raster mob — CHƯA CHẠY:** Nấm Linh + Sói dùng minimal [Mob Visual Definitions](../02-technical/gameplay-runtime.md#mob-visual-definition), body-raster target khởi điểm ở [Art](../03-art/art-and-visual-production.md#mob-visual). Kiểm Idle rõ, Move không quá trượt/cứng, anticipation/attack dễ nhận, hit feedback/impact đúng clock, Death khác bug despawn, facing đúng và no gameplay state phụ thuộc clip. Thử Linh overlay bằng Sói Trúc Ảnh Lv8 fixture reuse wolf body, giữ gameplay modifier hiện hành; Nấm Lv2/Sói Sương Lv4 không được natural Linh. Kê unique/reused rasters và giờ QA; acceptance **không phải ≤8 PNG**. Thiếu readability thì ghi đúng pose/feedback cần thêm, không tăng mọi state theo template cố định. Ong/Boss/full roster tiếp tục phase sau, Boss không áp normal budget.
+Thay visual tile/decor cùng logical contract và tắt background/ambient: geometry/markers/route không đổi ngoài semantic edit chủ động. Seed từng lỗi validator theo Runtime rồi lưu diagnostic tới object/ID: duplicates, invalid ground/flying slot/group/region/MobDefinition, unsafe anchor, missing exit/NPC/approved quest landmark, unwanted collider, natural OneWay/structural cue, Boss exclusion, stale bake.
 
-**P04/P12 presentation independence — CHƯA CHẠY, architecture acceptance riêng art quality:** replay cùng canonical gameplay/definition revision, seed/RNG stream và accepted intent/clock fixture; lần lượt disable rồi replace projectile sprite, main/impact/status/ambient VFX. So authoritative target set/IDs/lives/hit indices, damage/status results, range eligibility/CD, death và loot payload/receipts: phải tương đương; không lấy UUID/time khởi chạy ngẫu nhiên làm outcome difference. Seed/harness/setup phải kiểm soát randomness và scheduling, không so hai lượt farm tự do. Local kiểm boundary trước; Dedicated P12 ở G-N kiểm authority artifact/network lifecycle. Visual disabled pass không chứng minh art readable; cùng casts cần review hình/clock riêng khi bật lại.
+Cue/readability cần người xem camera, không chỉ auto-validator pass. Q2 item/source/route đã duyệt, geometry/bindings phải validate; Q11 targets/maps/order/endpoint chưa duyệt ghi unresolved, không tự chọn để test xanh. Scenario farm room không chứng minh toàn tám map hoặc quest route.
 
-Ghi build/Editor/packages, camera scale, máy và seed/fixture; một ca chạy mượt chưa chứng minh capacity. Pose khó đọc thì sửa art/timing hình ảnh; đổi hit/spawn/CD/collider/loot position/timer phải đi đúng owner và kiểm lại ca phụ thuộc. Các phép thử không tự khóa số đề xuất trong file. Dev Mode phục vụ test nhanh, không là UI production hoặc evidence fresh-run; route canonical Q1–Q12 vẫn thật theo design owner/Technical/Roadmap.
+**P05/P06 low-raster mob — CHƯA CHẠY:** Nấm Yêu + Sói dùng minimal [Mob Visual Definitions](../02-technical/gameplay-runtime.md#mob-visual-definition), body-raster target khởi điểm ở [Art](../03-art/art-and-visual-production.md#mob-visual). Kiểm Idle rõ, Move không quá trượt/cứng, anticipation/attack dễ nhận, hit feedback/impact đúng clock, Death khác bug despawn, facing đúng và no gameplay state phụ thuộc clip.
 
+Thử Linh overlay bằng Trúc Giáp Thú Lv8 fixture body131 riêng, giữ gameplay modifier hiện hành; Nấm Lv2/Sương Lang Lv4 không được natural Linh. Kê unique/reused rasters và giờ QA; acceptance **không phải ≤8 PNG**. Thiếu readability thì ghi đúng pose/feedback cần thêm, không tăng mọi state theo template cố định. Ong/Boss/full roster tiếp tục phase sau, Boss không áp normal budget.
+
+**P04/P12 presentation independence — CHƯA CHẠY, architecture acceptance riêng art quality:** replay cùng canonical gameplay/definition revision, seed/RNG stream và accepted intent/clock fixture; lần lượt disable rồi replace projectile sprite, main/impact/status/ambient VFX.
+
+So authoritative target set/IDs/lives/hit indices, damage/status results, range eligibility/CD, death và loot payload/receipts: phải tương đương; không lấy UUID/time khởi chạy ngẫu nhiên làm outcome difference. Seed/harness/setup phải kiểm soát randomness và scheduling, không so hai lượt farm tự do. Local kiểm boundary trước; Dedicated P12 ở G-N kiểm authority artifact/network lifecycle.
+
+Visual disabled pass không chứng minh art readable; cùng casts cần review hình/clock riêng khi bật lại.
+
+Ghi build/Editor/packages, camera scale, máy và seed/fixture; một ca chạy mượt chưa chứng minh capacity. Pose khó đọc thì sửa art/timing hình ảnh; đổi hit/spawn/CD/collider/loot position/timer phải đi đúng owner và kiểm lại ca phụ thuộc. Các phép thử không tự khóa số đề xuất trong file.
+
+Dev Mode phục vụ test nhanh, không là UI production hoặc evidence fresh-run; route canonical Q1–Q12 vẫn thật theo design owner/Technical/Roadmap.
 
 <a id="revision-validation"></a>
-
 
 ## Các phép kiểm bắt buộc
 
@@ -380,25 +496,33 @@ Ghi build/Editor/packages, camera scale, máy và seed/fixture; một ca chạy 
 
 <a id="dev-speed-acceptance"></a>
 
+<a id="dev-speed-và-acceptance-evidence"></a>
 
-## DEV SPEED và ACCEPTANCE EVIDENCE
+## Phân biệt chạy nhanh để phát triển và chạy nghiệm thu
 
 [Dev Mode trong Technical](../02-technical/gameplay-runtime.md#dev-mode) là tooling dev-only để rút thời gian thử: đặt level/quest/class, hoàn thành prerequisite, cấp item/skill, teleport tới marker đã author, reset encounter/group/Boss hoặc force Linh Biến. Nó không thuộc UI production cho người chơi, không lưu như tiến trình hợp lệ và không bypass authority release. Kết quả có preset phải ghi là fixture/probe.
 
 **DEV SPEED** cho phép đi thẳng tới tình huống để tìm lỗi và so phương án. **ACCEPTANCE EVIDENCE** chứng minh người chơi thực hiện được hành trình bằng các hành động hợp lệ. Ca dùng preset có thể pass kiểm kỹ thuật hẹp, nhưng không pass fresh-run route.
 
-G-L cần fresh-run Q1–Q6 của Kiếm từ trạng thái đầu hợp lệ. G-C/G-T cần fresh-run **toàn Q1–Q12 cho từng phái Kiếm và Cung**, từ tạo/chọn nhân vật tới chọn phái, nhận/trả quest, gear/skill/supply và Boss/credit đúng tuyến. Q9 optional không chặn truyện chính; phải có ca PvP/Q9 riêng để nghiệm thu hệ đó. Không dùng SetQuestState/GiveItem/CompletePrerequisite/teleport dev để thay bước trong bằng chứng route. Kiểm retry/recovery có setup riêng và phải phân biệt với video hành trình fresh.
+G-L cần fresh-run Q1–Q6 của Kiếm từ trạng thái đầu hợp lệ. G-C/G-T cần fresh-run **toàn Q1–Q12 cho từng phái Kiếm và Cung**, từ tạo/chọn nhân vật tới chọn phái, nhận/trả quest, gear/skill/supply và Boss/credit đúng tuyến. Q9 optional không chặn truyện chính; phải có ca PvP/Q9 riêng để nghiệm thu hệ đó. Không dùng SetQuestState/GiveItem/CompletePrerequisite/teleport dev để thay bước trong bằng chứng route.
+
+Kiểm retry/recovery có setup riêng và phải phân biệt với video hành trình fresh.
 
 Mỗi hồ sơ cần ghi revision/build, phái, trạng thái khởi đầu, bindings/setup, log kết quả authority và video/phần review ở tốc độ thường. Ghi rõ bước nào đã quan sát và gate nào còn thiếu. Automation bổ trợ kiểm logic; cảm giác điều khiển, layout và usability vẫn cần review của người chơi.
 
-
 <a id="early-two-class-probe"></a>
 
-## Early minimal Kiếm và Cung — trước production rộng
+<a id="early-minimal-kiếm-và-cung--trước-production-rộng"></a>
 
-**Chưa chạy.** Minimal player 3/4 Idle Left/Right/side/carry/shadow và swap pose-indexed visual sets theo [Art owner](../03-art/art-and-visual-production.md#first-art-probe), trước khi vẽ đủ ba bands; P01 local fixture không thay P12 duplicate/late/stale/reconnect/death authority evidence mạng. Dùng cùng scene scale/movement/collider và fixture revision cho hai phái. Kiếm: movement/select/Execute/S1 + **S2 A/B ngang ưu tiên Cung S2**, primary-proximity3, S3 fixture và socket/timing. Cung: movement/select/Execute/S1 + S2 Spread hiện hành, range/focus/kite và bow socket/draw-release.
+## Kiểm mẫu Kiếm và Cung tối thiểu
 
-Đo acceleration/deceleration, jump/coyote/buffer, air policy, target switch và pending, animation khớp action clock, MP sustain/Food. Chạy 1/3/4 targets, có damage **gây và nhận**, no-Food/expiry/gear-lag và quay đầu/đổi tầng/Return. S2/S3 air permission giữ OPEN, ghi rõ thử policy nào. Capture build/revision, bindings, fixture, logs và video tốc độ thường; người thật review rollover/feel/usability. Automation không pass cảm giác tay.
+**Chưa chạy.** Minimal player 3/4 Idle Left/Right/side/carry/shadow và swap pose-indexed visual sets theo [Art owner](../03-art/art-and-visual-production.md#first-art-probe), trước khi vẽ đủ ba bands; P01 local fixture không thay P12 duplicate/late/stale/reconnect/death authority evidence mạng. Dùng cùng scene scale/movement/collider và fixture revision cho hai phái.
+
+Kiếm: movement/select/Execute/S1 + **S2 A/B ngang ưu tiên Cung S2**, primary-proximity3, S3 fixture và socket/timing. Cung: movement/select/Execute/S1 + S2 Spread hiện hành, range/focus/kite và bow socket/draw-release.
+
+Đo acceleration/deceleration, jump/coyote/buffer, air policy, target switch và pending, animation khớp action clock, MP sustain/Food. Chạy 1/3/4 targets, có damage **gây và nhận**, no-Food/expiry/gear-lag và quay đầu/đổi tầng/Return. S2/S3 air permission giữ OPEN, ghi rõ thử policy nào. Capture build/revision, bindings, fixture, logs và video tốc độ thường; người thật review rollover/feel/usability.
+
+Automation không pass cảm giác tay.
 
 <a id="potion-acceptance"></a>
 
@@ -408,28 +532,37 @@ Inject backend latency khi một hit sắp lethal: heal timing phải theo serve
 
 Replay/lost ACK, double input, Food tick xen giữa, death sau heal, periodic checkpoint đến trễ, logout/transition, resume và stale generation: chỉ một consume/effect/quota/Used credit. Arena không ghi combat HP vào pre-Arena checkpoint.
 
-Process crash **sau accepted heal trước durable handoff**, restart/rejoin lặp lại và timeout trước/sau commit là ca bắt buộc. Nếu debit mất/hoàn bình lặp vô hạn thì fail G-D/G-T; queue RAM không đủ. Thử pending budget/lease expiry/definite reject, đảm bảo fail-closed admission mới và không rollback tick đã accepted. Exact recovery mechanism còn OPEN tại [online owner](../02-technical/online-and-persistence.md#potion-durability).
+Process crash **sau accepted heal trước durable handoff**, restart/rejoin lặp lại và timeout trước/sau commit là ca bắt buộc. Nếu debit mất/hoàn bình lặp vô hạn thì fail G-D/G-T; queue RAM không đủ. Thử pending budget/lease expiry/definite reject, đảm bảo fail-closed admission mới và không rollback tick đã accepted.
+
+Exact recovery mechanism còn OPEN tại [online owner](../02-technical/online-and-persistence.md#potion-durability).
 
 ## Q8-01 — natural hunt / contribution / population, CHƯA CHẠY
 
-Test initial/new life Lv8+ roll5% TEST/cap1/map; Normal slot/Return/rootwake/reconnect cùng life không reroll. Không quest force/private/reserved life; TA4 chỉ normal pocket. Giữ Ong Linh sống để đo thiếu Sói Linh, không kỳ vọng quest admission guarantee hoặc demote. Dev Force fixture riêng không pass natural availability.
+Test initial/new life Lv8+ roll5% TEST/cap1/map; Normal slot/Return/rootwake/reconnect cùng life không reroll. Không quest force/private/reserved life; TA4 chỉ normal pocket. Giữ Ong Linh sống để đo thiếu Trúc Giáp Thú Linh Biến, không kỳ vọng quest admission guarantee hoặc demote. Dev Force fixture riêng không pass natural availability.
 
-Q8 CollectDấu RNG trong group trước, owned đủ mới mở Kill1SóiTrúcLinh; wrongidentity/normalvariant/prestep damage không credit, một death snapshot không credit stage vừa activate. N=1/2/3/4/>5 và gear-lag/outsider: đo qualifying eligible deaths, encounter/wait/credit distributions/tail, không giảm20% để demo pass. Một shared mob, regular loot≤1+Gold budget, personal right mỗi eligible recipient riêng. Map Info ordinary/Linh subset chính xác0→1→0, không coords/pocket. Snapshot/mapchange/reconnect/late delta kiểm tại MI cases.
+Q8 CollectDấu RNG trong group trước, owned đủ mới mở Kill1TrúcGiápYêuLinh; wrongidentity/normalvariant/prestep damage không credit, một death snapshot không credit stage vừa activate. N=1/2/3/4/>5 và gear-lag/outsider: đo qualifying eligible deaths, encounter/wait/credit distributions/tail, không giảm20% để demo pass. Một shared mob, regular loot≤1+Gold budget, personal right mỗi eligible recipient riêng.
+
+Map Info ordinary/Linh subset chính xác0→1→0, không coords/pocket. Snapshot/mapchange/reconnect/late delta kiểm tại MI cases.
 
 Record life/deathId, identity/variant/map, cap occupancy/due times, active group/ActualHpLost, RNG outcome success/failure, entitlement and receipts; lostACK/TTL/fullbag/rejoin/restart giữ committed result. Không queue age/quest retry spawn hoặc extra reward budget. Nếu natural hunt pacing không đạt, report OPEN rate/density/lifetime/progression dependency và evidence; không tự chọn fix gameplay.
 
-## Balance harness — yêu cầu tương lai, chưa triển khai
+<a id="balance-harness--yêu-cầu-tương-lai-chưa-triển-khai"></a>
+
+## Yêu cầu bộ công cụ kiểm cân bằng — chưa triển khai
 
 Harness phải có deterministic seeds, version/build/definition revision, command/setup/fixtures và artifact output lưu bền trong repo khi được phép triển khai sau. Dùng shared gameplay formulas hoặc parity test với runtime, không thêm formula authority thứ hai. Tách DERIVED, SIMULATION và runtime observations. Chỉ dùng kết quả đúng revision hiện hành.
 
-Ma trận: Sword/Bow, balanced/extreme/no-INT/no-VIT/gear-lag/late class và rarity/enhancement; 1/3/4 mobs, Linh, Boss và PvP khi phù hợp. Báo TTK, damage dealt/received, MP used/remaining, Food/Potion sustain, EXP/hr, Gold/hr, wait/contention và death/run-back. Ghi positioning, hitbox-validity, travel/reaction/latency, uptime và pool-start assumptions. Chưa có AI phản công thì không suy survivability; chưa có geometry thì không gọi TTK là actual gameplay.
+Ma trận: Sword/Bow, balanced/extreme/no-INT/no-VIT/gear-lag/late class và rarity/enhancement; 1/3/4 mobs, Linh, Boss và PvP khi phù hợp. Báo TTK, damage dealt/received, MP used/remaining, Food/Potion sustain, EXP/hr, Gold/hr, wait/contention và death/run-back. Ghi positioning, hitbox-validity, travel/reaction/latency, uptime và pool-start assumptions.
+
+Chưa có AI phản công thì không suy survivability; chưa có geometry thì không gọi TTK là actual gameplay.
 
 Seed hoặc script tạm trong /tmp không phải reproducible evidence dài hạn. Phép tính chưa tái lập được không dùng để nghiệm thu.
 
-
 <a id="consolidation-acceptance"></a>
 
-## Consolidation acceptance — production gates chưa nghiệm thu
+<a id="consolidation-acceptance--production-gates-chưa-nghiệm-thu"></a>
+
+## Đối chiếu các mốc chưa nghiệm thu
 
 [Slice plan](roadmap.md#consolidation-slices) chọn checks theo phase. Stable counts Q3/Q4/Q5/Q12 và MobIdentity theo design owner; collection dùng RNG outcomes và bound rights. Q2 content/Q6 non-blocking onboarding đã được duyệt; Q2 geometry/schema/TTL/26-sample→PoseKey/raster mapping và bounds/LoS cần kiểm tại gate tương ứng.
 
@@ -450,9 +583,13 @@ G-T cần fresh Q1–Q12 từng phái và ≥2 clients/backend thật; numerical
 
 <a id="movement-camera-acceptance"></a>
 
-## Two-stage Jump / Camera acceptance — PHY-01
+<a id="two-stage-jump--camera-acceptance--phy-01"></a>
 
-Semantic owner: [Movement](../01-design/combat-and-character.md#movement-direction) và [Camera](../01-design/combat-and-character.md#movement-camera); integration/lifecycle theo [Runtime](../02-technical/gameplay-runtime.md#movement-feel). Record revision/Editor/packages/input profile, press/held/release times, current jump instance/consumed count, vy/apex/camera Y và exact tuning values. Không gọi PASS chỉ vì compile. Numerical fixture không thay keyboard/feel, real staircase destination readability, animated-art pixel QA hoặc network authority acceptance.
+## Kiểm nhảy hai giai đoạn và camera — PHY-01
+
+Semantic owner: [Movement](../01-design/combat-and-character.md#movement-direction) và [Camera](../01-design/combat-and-character.md#movement-camera); integration/lifecycle theo [Runtime](../02-technical/gameplay-runtime.md#movement-feel). Record revision/Editor/packages/input profile, press/held/release times, current jump instance/consumed count, vy/apex/camera Y và exact tuning values.
+
+Không gọi PASS chỉ vì compile. Numerical fixture không thay keyboard/feel, real staircase destination readability, animated-art pixel QA hoặc network authority acceptance.
 
 Toàn bộ ca dưới **CHƯA CHẠY**; cột kiểm chứng mô tả phép đo cần triển khai.
 
@@ -471,30 +608,30 @@ Toàn bộ ca dưới **CHƯA CHẠY**; cột kiểm chứng mô tả phép đo 
 | CAM-02 — High ascent | Stage2 tiến lên tầng cao: camera reveal/move up BEFORE landing, destination/platform đọc được | Numerical reveal khi còn ascending; real higher-platform destination/manual pending |
 | CAM-03 — Long fall | Bắt đầu follow xuống trước landing và trước khi player mất khỏi safe view; không follow từng pixel ngay lúc rơi | Real Physics2D long-drop fixture; view margin invariant |
 | CAM-04 — Multi-level staircase | Thấp → giữa → cao và ngược lại; vertical transition bắt đầu khi airborne, không đợi landing | Synthetic four-leg trajectory dùng real camera; collision/staircase route/feel manual pending |
-| CAM-05 — Pixel stability | Representative resolution/PPU32, chạy/nhảy với sprite/tile thật: không obvious shimmer/jitter do subpixel camera | Optional quantization grid invariant chỉ numerical; animated visual acceptance **CHƯA CHẠY**, snapping mặc định off |
-
+| CAM-05 — Pixel stability | Representative resolution và [PPU Art](../03-art/art-and-visual-production.md#art-integration), chạy/nhảy với sprite/tile thật: không obvious shimmer/jitter do subpixel camera | Optional quantization grid invariant chỉ numerical; animated visual acceptance **CHƯA CHẠY**, snapping mặc định off |
 
 **Coverage:** production cần kiểm coyote/buffer chỉ Stage1, Drop priority/restore per actor, extension identity/stale/replay tại G-N; ceiling, render30/60/120 FPS, phím thật, Pixel Perfect shimmer, map staircase và ≥2 clients/backend trước nghiệm thu tương ứng. Preview/import/compile nền không thay các ca này.
 
-
 <a id="recovery-combat-acceptance"></a>
 
-## Recovery combat acceptance — 15 ca, toàn bộ CHƯA CHẠY
+<a id="recovery-combat-acceptance--15-ca-toàn-bộ-chưa-chạy"></a>
+
+## Kiểm hồi quy chiến đấu — 15 ca chưa chạy
 
 L = direction/values hiện hành; B = executor recommendation; O = policy/numeric OPEN. C0 trước real quest death credit; rerun G-N/G-D/G-C theo dependency. Ghi origin/primary/target lives, start/resolve set, index/power, profile/bounds/LoS, Evade/Crit/proc-cache, damage clock và VFX event IDs; không dùng screenshot effect làm bằng chứng target-set.
 
 | ID / ca | Expected outcome và điểm còn mở | Gate / trạng thái |
 | --- | --- | --- |
 | C01 Một target | L S1 single; Kiếm S2/S3 một primary, Hàn không double primary, Bow S2 AAA ba indices một unique status roll | C0/G-C — CHƯA CHẠY |
-| C02 Nhiều target quanh primary | L caps3/5/3indices/1+4, không thêm damage. B Kiếm/Hàn primary-first rồi near-primary/ID; C1/C2 biên và caster envelope phải log | C0/P04 — CHƯA CHẠY |
+| C02 Nhiều target quanh primary | L caps3/5/3indices/1+4, không thêm damage. B Kiếm/Huyền Băng Tiễn primary-first rồi near-primary/ID; C1/C2 biên và caster envelope phải log | C0/P04 — CHƯA CHẠY |
 | C03 Sau lưng primary | L eligible secondary có thể hit dù ngoài slash. B query near-primary, impact đúng actual result | C0/P04 — CHƯA CHẠY |
 | C04 Sau lưng player | O khuyến nghị no secondary front-filter C1/C2; test trong/ngoài bounds, ghi profile. Chưa kết luận policy cuối | C0/feel — CHƯA CHẠY |
 | C05 Khác tầng | L không PlatformID gate; O trong/ngoài vertical1/1,3/3 và C1/C2; same surface ID không tự cho hit | C0/PHY-01 — CHƯA CHẠY |
 | C06 Qua SolidWall | O A control vs B khuyến nghị chặn origin→primary/primary→secondary; Spread origin→each. One-way không chặn B; không collider VFX | C0/PHY-01 — CHƯA CHẠY |
 | C07 Cùng identity khác group | L group không chặn damage; valid death có credit khi quest active/predicate/threshold, không giới hạn map-of-quest | C0→Slice5/6/G-N — CHƯA CHẠY |
-| C08 Primary chết trước HitMoment | B Kiếm/S1 mất hit, Kiếm không lan; L Hàn không nổ; L Spread A indices mất, B/C hợp lệ vẫn hit; không refund/reacquire | C0/G-N — CHƯA CHẠY |
+| C08 Primary chết trước HitMoment | B Kiếm/S1 mất hit, Kiếm không lan; L Huyền Băng Tiễn không nổ; L Spread A indices mất, B/C hợp lệ vẫn hit; không refund/reacquire | C0/G-N — CHƯA CHẠY |
 | C09 Secondary chết/đổi life | Không stale hit/status, không refill index/cap; respawned life không thay snapshot. B query Kiếm resolve chỉ lấy live eligible set trước apply | C0/G-N — CHƯA CHẠY |
-| C10 Primary Evade | B Kiếm vẫn lan; L Hàn vẫn nổ, Spread mỗi hit roll; primary NÉ không wound/status, cache fail status trên AAA | C0/P04/G-C — CHƯA CHẠY |
+| C10 Primary Evade | B Kiếm vẫn lan; L Huyền Băng Tiễn vẫn nổ, Spread mỗi hit roll; primary NÉ không wound/status, cache fail status trên AAA | C0/P04/G-C — CHƯA CHẠY |
 | C11 Đổi focus/slot/gear | L pending focus change cancel; select-only không sửa intent đã chụp; accepted action giữ primary/SkillId/source/visual và timing | C0/G-L/N — CHƯA CHẠY |
 | C12 Chạy tiếp khi pending | L suppress held-axis cũ, new movement/Jump/Drop cancel; arrival revalidate trước cost. No-target/out-of-range không credit/cost giả | C0/G-L/N — CHƯA CHẠY |
 | C13 Nhiều player cùng hit | L server serializes life/death, mỗi ledger/receipt đúng recipient; ≥20% normal/≥10% Boss. No fixed-pair, >5 Q8 cohunters contribution/scarcity còn probe | C0 fixture→G-N/D — CHƯA CHẠY |
@@ -510,23 +647,31 @@ L = direction/values hiện hành; B = executor recommendation; O = policy/numer
 | Q-F03 | Q3 bốn qualifying life kills, năm slots3+2; kill lại respawned slot tính, không chờ bắt buộc/unique ID. Lv3+20 contribution, no loot/EXP |
 | Q-F04 | Nấm5 từ bãi bất kỳ, gồm DS1/DS7/DS8; áo+sample entitlement một lần #5 baseline; wrong identity/step no credit, full bag/TTL/reconnect giữ payload; equip áo rồi Sell sample đúng Bách atomic |
 | Q-F05 | Food/supply receipt một lần, SóiSương8 cả bãi Trúc khi sameMap; HP full reject không consume, không bắt potion vào lúc đầy |
-| Q-F06 | Both-talk hai thứ tự, Sword/Bow, manual unequip/class/C/mentor/Arm commit; weapon/points/learn/S1 core và reserved supply một lần, unselected mentor Talk/đúng manual. Food đầy MP sau cast: full-MP use reject giữ thuốc, onboarding chưa Complete nhưng vẫn Ready/turn-in/Trúc Ảnh. Không spam/pause Food/fake consume; contextual thiếu MP thật→accepted MP use Complete riêng, kể cả sau Q6Completed |
+| Q-F06 | Both-talk hai thứ tự, Sword/Bow, manual unequip/class/C/mentor/Arm commit; weapon/points/learn/S1 core và reserved supply một lần, unselected mentor Talk/đúng manual. Food đầy MP sau cast: full-MP use reject giữ thuốc, onboarding chưa Complete nhưng vẫn Ready/turn-in/Trúc Ảnh Lâm. Không spam/pause Food/fake consume; contextual thiếu MP thật→accepted MP use Complete riêng, kể cả sau Q6Completed |
 | Q-F07 | Ring0→1 hoặc owned≥1; thiếu mới grant, equip binding/preview/cost/RNG+receipt; full bag/reconnect không duplicate |
-| Q-F08 | Collect Dấu RNG: success/fail/no eligible không tạo sai right; baselineN2 TUNABLE, không normalKillquota; owned đủ → riêng Kill1SóiTrúcLinh≥20%. Natural shared, no private/force; BrokenSeal lore, no filler. One death không credit future group. Fullbag/TTL/reconnect/durable outcome; Q8-01 contention |
+| Q-F08 | Collect Dấu RNG: success/fail/no eligible không tạo sai right; baselineN2 TUNABLE, không normalKillquota; owned đủ → riêng Kill1TrúcGiápYêuLinh≥20%. Natural shared, no private/force; BrokenSeal lore, no filler. One death không credit future group. Fullbag/TTL/reconnect/durable outcome; Q8-01 contention |
 | Q-F09 | Q9 optional khi Q10 active; genuine WIN/LOSE/DRAW tính, FORFEIT/ABORT không; escrow/outage/replay đúng policy |
 | Q-F10 | Collect VậtChứng RNG baselineN3 TUNABLE từ ĐoạtMạch đúng identity kể cả BV/XN sameMap; khôngKillquota/groupwhitelist, ChiselMarks/SealScar lore. Outcome success/fail dedup; physical pickup→turn-in consume/reward atomic, sourceMap/fullbag/TTL/reconnect |
-| Q-F11 | MaterialRNG Thạch→Lâm→Bách; gate before deterministic3fragment grant theo OPEN fixture labels; fullbag/batch retry no duplicate. Three distinct placements trên nhiều map accessible trướcQ11; consume corresponding fragment+durableflag atomic, replay/reconnect; gate reads flags, no mobfragment/oldquota/bag3. Completion/level/maps/order còn OPEN, fixture không author production hoặc pass content |
+| Q-F11 | MaterialRNG LựcSĩ→Lâm→Bách; gate before deterministic3fragment grant theo OPEN fixture labels; fullbag/batch retry no duplicate. Three distinct placements trên nhiều map accessible trướcQ11; consume corresponding fragment+durableflag atomic, replay/reconnect; gate reads flags, no mobfragment/oldquota/bag3. Completion/level/maps/order còn OPEN, fixture không author production hoặc pass content |
 | Q-F12 | Guard10 bất kỳ bãi same identity; specific Boss một life≥10%, corpse trong area tính/return-disconnect fail; shared15min/no quest spawn/no normal trong BossArea; một death receipt và một turn-in reward |
 
-**MP Potion onboarding bổ sung Q-F06 — CHƯA CHẠY:** Armed/chưa Completed không phụ thuộc active QuestId/group, không ảnh hưởng turn-in hoặc map unlock. Ca cần giữ: Food refill trước use rồi thiếu MP lần sau; bất kỳ MP Potion hợp lệ accepted đều Complete, HP Potion/full/dead/CD/quota reject không Complete; accepted/replay/lost ACK không heal/consume/Complete hai lần; Complete cùng consume transaction, rollback/reconciliation không sinh trạng thái Complete bền giả. Q6 completion/map/death/resume/new session giữ flags và reserved grant receipt, không regrant hay reset hint đã Complete; hai character có state riêng. G-L/G-N kiểm transitions/ownership, G-D mới chứng minh crash/reload durability theo POT-01. Không dùng thấp MP preset để thay fresh Q6 video.
+**MP Potion onboarding bổ sung Q-F06 — CHƯA CHẠY:** Armed/chưa Completed không phụ thuộc active QuestId/group, không ảnh hưởng turn-in hoặc map unlock.
+
+Ca cần giữ: Food refill trước use rồi thiếu MP lần sau; bất kỳ MP Potion hợp lệ accepted đều Complete, HP Potion/full/dead/CD/quota reject không Complete; accepted/replay/lost ACK không heal/consume/Complete hai lần; Complete cùng consume transaction, rollback/reconciliation không sinh trạng thái Complete bền giả.
+
+Q6 completion/map/death/resume/new session giữ flags và reserved grant receipt, không regrant hay reset hint đã Complete; hai character có state riêng. G-L/G-N kiểm transitions/ownership, G-D mới chứng minh crash/reload durability theo POT-01. Không dùng thấp MP preset để thay fresh Q6 video.
 
 ### NPC/Shop regression — CHƯA CHẠY
 
-Yên chỉ Food/HP/MP và healing thường; Bách gear/stone/GeneralSell/Enhance/Transfer/Q4 sample; Mộc Storage40/Rest/HồiSinh1000/TẩyMạch1200. So catalog/prices/effects trước-sau, utility không còn ở Yên, không duplicate Hoán Chuyển/Crafting/seasonal/bag expansion. NPC root service riêng; Shop Buy/Sell top, grid trái/detail phải, full bag Sell có disabled reasons/quantity; wrong vendor/step/quantity/Gold/range/map/stale revision reject, UI reuse không thay business handler. Runtime/DB evidence theo Slice4/G-N/D, chưa có PASS.
+Yên chỉ Food/HP/MP và healing thường; Bách gear/stone/GeneralSell/Enhance/Transfer/Q4 sample; Mộc Storage40/Rest/HồiSinh1000/TẩyMạch1200. So catalog/prices/effects trước-sau, utility không còn ở Yên, không duplicate Hoán Chuyển/Crafting/seasonal/bag expansion.
+
+NPC root service riêng; Shop Buy/Sell top, grid trái/detail phải, full bag Sell có disabled reasons/quantity; wrong vendor/step/quantity/Gold/range/map/stale revision reject, UI reuse không thay business handler. Runtime/DB evidence theo Slice4/G-N/D, chưa có PASS.
 
 <a id="loot-model-transition"></a>
 
-## Protocol one-outcome loot — DERIVED, chưa runtime
+<a id="protocol-one-outcome-loot--derived-chưa-runtime"></a>
+
+## Kiểm mô hình một kết quả đồ rơi thường
 
 Đếm stack/outcome riêng item units. Với variant v: E(outcomes)=q_v≤1; E(quantity category c)=q_v×w_vc×E(Q_vc), Σw=1 conditional success; E(sell value)=q_v×Σ(w_vc×E(Q_vc×unitValue_vc)). Gear rarity conditional riêng. q_L>q_N và rarity tốt hơn chưa tự chứng minh Linh total-value premium; phải đo category/quantity/quality cùng nhau. Gold/EXP, quest/tutorial và Boss tách khỏi regular pool.
 

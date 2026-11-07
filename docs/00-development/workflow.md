@@ -1,6 +1,8 @@
-# Workflow phát triển
+<a id="workflow-phát-triển"></a>
 
-Tài liệu này sở hữu cách nhận task, sửa, kiểm và bàn giao cho cả làm tay lẫn coding agent. [Roadmap](../04-production/roadmap.md) sở hữu thứ tự/gate; [Playtest](../04-production/playtest-and-balance.md) sở hữu ca nghiệm thu.
+# Quy trình phát triển
+
+Quy trình chung để nhận việc, sửa, kiểm và bàn giao. [Kế hoạch triển khai](../04-production/roadmap.md) ghi thứ tự triển khai; [Playtest](../04-production/playtest-and-balance.md) ghi các ca nghiệm thu.
 
 ## Một task đủ để bắt đầu
 

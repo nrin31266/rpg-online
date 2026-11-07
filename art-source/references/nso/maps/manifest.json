@@ -1,0 +1,6774 @@
+{
+  "status": "source-reference-only",
+  "density": 3,
+  "logical_tile_size": 24,
+  "background": "#60736f",
+  "survey": {
+    "metadata_maps": 177,
+    "rendered_inspected": 156,
+    "additional_inspected": 116,
+    "unrendered_tile_id_zero": [
+      75,
+      76,
+      77,
+      79,
+      117,
+      120,
+      121,
+      122,
+      123,
+      124,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156
+    ],
+    "inspected_map_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      78,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      125,
+      126,
+      127,
+      128,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176
+    ],
+    "archive_policy": "All IDs in local SQL and Data/Map; retain variants; recover missing atlas only from identical decoded layouts.",
+    "source_sql_sha256": "8ee1ff4c5dc4908b51a902ed0311baa28e9072f7f38cc48cfd2b0cf56a807730",
+    "local_layout_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176
+    ],
+    "client_bundled_layout_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159
+    ],
+    "source_tile_id_zero": [
+      75,
+      76,
+      77,
+      79,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      129,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156
+    ],
+    "archive_images": 160,
+    "overview_policy": "All 160 image IDs occur once across visual groups; 24 crops for eight Huyen Lo contexts plus nine optional lava, ominous-landscape and architecture references; no maze recommendations."
+  },
+  "groups": [
+    {
+      "id": "son-mon",
+      "title": "Sơn môn và học viện",
+      "description": "Mái, hiên, chính điện và bậc kiến trúc; ưu tiên 27/72.",
+      "map_ids": [
+        27,
+        72,
+        1,
+        28,
+        2
+      ]
+    },
+    {
+      "id": "lang-den",
+      "title": "Làng, đền và tháp",
+      "description": "Sàn nhà, cột, cổng, tháp và cảnh sinh hoạt; ưu tiên 162/32.",
+      "map_ids": [
+        162,
+        32,
+        22,
+        10,
+        17,
+        38,
+        43,
+        48,
+        138,
+        11,
+        12,
+        18,
+        19,
+        49,
+        54,
+        55,
+        57,
+        58,
+        90,
+        165,
+        166,
+        158
+      ]
+    },
+    {
+      "id": "rung",
+      "title": "Rừng, đồng và tán cây",
+      "description": "Thân/tán cây, trúc, dây leo và nền rêu; ưu tiên 71/13/168.",
+      "map_ids": [
+        71,
+        13,
+        168,
+        5,
+        4,
+        3,
+        7,
+        9,
+        14,
+        33,
+        50,
+        51,
+        52,
+        81,
+        89,
+        93,
+        101,
+        103,
+        107,
+        112,
+        130,
+        135,
+        159,
+        134
+      ]
+    },
+    {
+      "id": "song-thac",
+      "title": "Sông, biển, thác và cầu",
+      "description": "Bờ nước, đá sau nước, thác đứng và nhịp cầu; ưu tiên 68/69.",
+      "map_ids": [
+        68,
+        69,
+        20,
+        6,
+        8,
+        30,
+        31,
+        34,
+        59,
+        61,
+        67,
+        100,
+        126
+      ]
+    },
+    {
+      "id": "nui-vom",
+      "title": "Vách núi, đồi và vòm đá",
+      "description": "Mặt cỏ, vách, góc lõm/lồi, đáy khối và các cao độ.",
+      "map_ids": [
+        23,
+        37,
+        66,
+        15,
+        16,
+        21,
+        24,
+        25,
+        26,
+        36,
+        60,
+        70,
+        74,
+        83,
+        85,
+        88,
+        125,
+        128
+      ]
+    },
+    {
+      "id": "bang-tuyet",
+      "title": "Băng tuyết và hang lạnh",
+      "description": "Đá đỏ/xám phủ băng, tuyết trên đất và các dải băng mỏng.",
+      "map_ids": [
+        41,
+        47,
+        39,
+        40,
+        42,
+        44,
+        46,
+        62,
+        63,
+        64,
+        65,
+        86,
+        87,
+        94,
+        102,
+        105,
+        106,
+        108,
+        109,
+        171
+      ]
+    },
+    {
+      "id": "hang-dung-nham",
+      "title": "Hang đá và dung nham",
+      "description": "Vách hang, nhũ đá, trụ đá và bể dung nham; giữ cả biến thể ải.",
+      "map_ids": [
+        45,
+        53,
+        78,
+        84,
+        91,
+        92,
+        95,
+        96,
+        97,
+        137,
+        169,
+        170,
+        172,
+        173,
+        174,
+        175,
+        176
+      ]
+    },
+    {
+      "id": "gian-me-cung",
+      "title": "Giàn cột và mê cung",
+      "description": "Dầm, thân/chân cột, khoang trống và kết cấu nhiều tầng.",
+      "map_ids": [
+        29,
+        35,
+        115,
+        116,
+        127,
+        136,
+        163,
+        167
+      ]
+    },
+    {
+      "id": "dao-noi",
+      "title": "Đảo nổi và bệ tiên cảnh",
+      "description": "Đảo mỏng, đáy vát, dây treo và trụ hẹp; ưu tiên 164/144.",
+      "map_ids": [
+        164,
+        144,
+        114,
+        80,
+        82
+      ]
+    },
+    {
+      "id": "co-vuc",
+      "title": "Cổ vực và phế tích",
+      "description": "Vòm đất, tường vỡ, thang, rễ cây và khoảng rỗng; ưu tiên 146/147.",
+      "map_ids": [
+        146,
+        147,
+        145,
+        139,
+        140,
+        141,
+        142,
+        143,
+        148
+      ]
+    },
+    {
+      "id": "vo-dai",
+      "title": "Võ đài và khu chờ",
+      "description": "Sân võ, cổng và điểm đối xứng; các bản khôi phục atlas ghi riêng.",
+      "map_ids": [
+        111,
+        160,
+        161,
+        0,
+        56,
+        73,
+        98,
+        99,
+        104,
+        110,
+        113,
+        118,
+        119,
+        129,
+        131,
+        132,
+        133,
+        149,
+        157
+      ]
+    }
+  ],
+  "assets": {
+    "assets/tiles/1.png": {
+      "source": "Data/Img/Map/3/tile/1.png",
+      "sha256": "f023152619afc742520327a06c9787455a5c9145170a9055694cb202dfebe386"
+    },
+    "assets/tiles/2.png": {
+      "source": "Data/Img/Map/3/tile/2.png",
+      "sha256": "d498c18982e3621a8c8c126eb17bb5ba7b1685b54df834662f96bb0802f3deb0"
+    },
+    "assets/tiles/3.png": {
+      "source": "Data/Img/Map/3/tile/3.png",
+      "sha256": "c36a3d23497f532e9e0adfb37704de629f3d9e05525b5ab455061904fb83383d"
+    },
+    "assets/tiles/4.png": {
+      "source": "Data/Img/Map/3/tile/4.png",
+      "sha256": "6ff76a0b4e6313ff0651ccd969f7c08d65f34b808f24e9302e452b6e55511186"
+    },
+    "assets/objects/0.png": {
+      "source": "Data/Img/Object/3/0.png",
+      "sha256": "8eb8669c05d720891df80ea127c17444c5199be9e53822ea7c048148cf3c8e05"
+    },
+    "assets/objects/1.png": {
+      "source": "Data/Img/Object/3/1.png",
+      "sha256": "54bacbb9ae02b5d3fe812741bdd65779eef897c3ee7d742b6985f4ae2cb24770"
+    },
+    "assets/objects/2.png": {
+      "source": "Data/Img/Object/3/2.png",
+      "sha256": "4048a8cfaec955c05a9f496650036523dfca0a5bf4b1e254a50b1900d465523b"
+    },
+    "assets/objects/3.png": {
+      "source": "Data/Img/Object/3/3.png",
+      "sha256": "0b1ac9415ecda5dacf81c5cdecc3fd15f06e16851daadcbba322648af2690141"
+    },
+    "assets/objects/4.png": {
+      "source": "Data/Img/Object/3/4.png",
+      "sha256": "939ae7c3be897fb7e5293e24c93d3747bce678b326539551da5964f3d71b28ce"
+    },
+    "assets/objects/5.png": {
+      "source": "Data/Img/Object/3/5.png",
+      "sha256": "f9a15155d5642f67a31e9f375f09920e234fdbf561938f80fc2db1fe064c8169"
+    },
+    "assets/objects/6.png": {
+      "source": "Data/Img/Object/3/6.png",
+      "sha256": "1cd00c6e397509d0d7c20cd0e21d047e3e7177f251e65fc7ed38b9489f59e746"
+    },
+    "assets/objects/7.png": {
+      "source": "Data/Img/Object/3/7.png",
+      "sha256": "1022e6b665cd995fe18d1d33ae8cfc0f7429fb7109598530819a681e5ed40554"
+    },
+    "assets/objects/8.png": {
+      "source": "Data/Img/Object/3/8.png",
+      "sha256": "38e952764c77a34a64103a620cc149a17e51d07d94d6433077d4425906387525"
+    },
+    "assets/objects/9.png": {
+      "source": "Data/Img/Object/3/9.png",
+      "sha256": "37f75f9149062a9b549eded45104763f4bd0f8f43eb085b810f81ebc8e6ab429"
+    },
+    "assets/objects/10.png": {
+      "source": "Data/Img/Object/3/10.png",
+      "sha256": "0283b39c686e02a745c669c33a755200ef1dda91dcc3b70b0db63049e0b01a76"
+    },
+    "assets/objects/11.png": {
+      "source": "Data/Img/Object/3/11.png",
+      "sha256": "cf8979df0fbf6fd7d2a7be3777dcb9b82a5688c215dd301ffb1d83b7351da2f7"
+    },
+    "assets/objects/12.png": {
+      "source": "Data/Img/Object/3/12.png",
+      "sha256": "248531731ec5b32fd24c5f057212e14fd6c3bf31b9f4bd02889fa12cf2466dfc"
+    },
+    "assets/objects/13.png": {
+      "source": "Data/Img/Object/3/13.png",
+      "sha256": "9b4d8cbf3f25972e5fda9fc3d20987cdbc8ed065d08645b46448116227b728c8"
+    },
+    "assets/objects/15.png": {
+      "source": "Data/Img/Object/3/15.png",
+      "sha256": "faddcb511011c249791b2db24aa1ee8e66c942fd43acda282a64cc0eb9e5cee1"
+    },
+    "assets/objects/17.png": {
+      "source": "Data/Img/Object/3/17.png",
+      "sha256": "df06cd5ca3bb3dc5870efa4312bb3eb84fd7de08ec4d9c9c96c6238ccce1dedb"
+    },
+    "assets/objects/18.png": {
+      "source": "Data/Img/Object/3/18.png",
+      "sha256": "17fc4d2a131e9723e4e358faca1391954efa30ac45b70d4670a1d04e36cc7df0"
+    },
+    "assets/objects/19.png": {
+      "source": "Data/Img/Object/3/19.png",
+      "sha256": "4f56a09925190b23e89b07d8c27bc15312c30ea6546c0a7c27d3958dc52ccb2c"
+    },
+    "assets/tiles/wts.png": {
+      "source": "Data/Img/Map/3/tile/wts.png",
+      "sha256": "8baf4f620b2e0a04a0fee74a7eb9290424586436657b8cddda645d791ce63188"
+    },
+    "assets/tiles/wts1.png": {
+      "source": "Data/Img/Map/3/tile/wts1.png",
+      "sha256": "8baf4f620b2e0a04a0fee74a7eb9290424586436657b8cddda645d791ce63188"
+    },
+    "assets/tiles/wtf.png": {
+      "source": "Data/Img/Map/3/tile/wtf.png",
+      "sha256": "8728f7a2b38faa855de8ed506a5b59f948d94caa96b096d9f3f4d483523a43d1"
+    },
+    "assets/tiles/twtf.png": {
+      "source": "Data/Img/Map/3/tile/twtf.png",
+      "sha256": "b1384279aea24d1fd6c337f860e6920a4f15eeb84a10cb3dfb55accf95c9d4c5"
+    },
+    "assets/tiles/uwt.png": {
+      "source": "Data/Img/Map/3/tile/uwt.png",
+      "sha256": "107ca680b9fbaed5e8226241ccf3915497dfc9ad4c968798b0e4250c8148cf8b"
+    }
+  },
+  "maps": [
+    {
+      "id": 0,
+      "name": "Nhà thi đấu Haruna",
+      "width": 50,
+      "height": 15,
+      "tile_id": 2,
+      "source_bg_id": 0,
+      "layout": "layouts/000.bin",
+      "source_layout": "Data/Map/0",
+      "layout_sha256": "813f7c36e0bc634f17d39f7ca986302596cad05569492310955838a69bd8746c",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/000-nha-thi-dau-haruna.png",
+      "group": "vo-dai"
+    },
+    {
+      "id": 1,
+      "name": "Trường Hirosaki",
+      "group": "son-mon",
+      "study": "Hai khối học viện nhiều tầng, mái đỏ/nâu; đọc dải mái, thân nhà và chân công trình.",
+      "width": 80,
+      "height": 20,
+      "tile_id": 1,
+      "source_bg_id": 0,
+      "layout": "layouts/001.bin",
+      "layout_sha256": "9ae2a376fe8c3ba3346ccc4f0bfe65881c79e29b81b496772bce742f33b01e51",
+      "source_layout": "Data/Map/1",
+      "image": "originals/001-truong-hirosaki.png",
+      "behind": [],
+      "betwen": [],
+      "front": []
+    },
+    {
+      "id": 2,
+      "name": "Khu luyện tập",
+      "width": 60,
+      "height": 14,
+      "tile_id": 1,
+      "source_bg_id": 0,
+      "layout": "layouts/002.bin",
+      "source_layout": "Data/Map/2",
+      "layout_sha256": "0b16be49ca580747c7902143482ca05450c6cb2dfcc06f14a213ca7b9d7b67ad",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/002-khu-luyen-tap.png",
+      "group": "son-mon"
+    },
+    {
+      "id": 3,
+      "name": "Đồng Hachi",
+      "width": 60,
+      "height": 17,
+      "tile_id": 1,
+      "source_bg_id": 0,
+      "layout": "layouts/003.bin",
+      "source_layout": "Data/Map/3",
+      "layout_sha256": "53996a20bd56dd38d0656e8ceb19762c791657159ac6da9b0960513d1c701c5f",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/003-dong-hachi.png",
+      "group": "rung"
+    },
+    {
+      "id": 4,
+      "name": "Rừng đào Sakura",
+      "group": "rung",
+      "study": "Tán lá xanh/đỏ tạo nhịp cảnh ngang; nền đất thấp và nước không lấn silhouette cây.",
+      "width": 120,
+      "height": 12,
+      "tile_id": 1,
+      "source_bg_id": 0,
+      "layout": "layouts/004.bin",
+      "layout_sha256": "d48a306d35462d41d7b9b1ac6a967efa14eb83bda75abcef1b05a765e231497d",
+      "source_layout": "Data/Map/4",
+      "image": "originals/004-rung-dao-sakura.png",
+      "behind": [],
+      "betwen": [],
+      "front": []
+    },
+    {
+      "id": 5,
+      "name": "Rừng trúc Utra",
+      "group": "rung",
+      "study": "Rừng trúc sau địa hình, cầu dây và bậc đất; tách cây nền khỏi mặt đứng được.",
+      "width": 80,
+      "height": 16,
+      "tile_id": 1,
+      "source_bg_id": 0,
+      "layout": "layouts/005.bin",
+      "layout_sha256": "47d2e24814148d6697133487aca3d688b3df78d5dbd29c44e92d8220d5a77a59",
+      "source_layout": "Data/Map/5",
+      "image": "originals/005-rung-truc-utra.png",
+      "behind": [],
+      "betwen": [],
+      "front": []
+    },
+    {
+      "id": 6,
+      "name": "Thác Kitajima",
+      "width": 20,
+      "height": 81,
+      "tile_id": 1,
+      "source_bg_id": 0,
+      "layout": "layouts/006.bin",
+      "source_layout": "Data/Map/6",
+      "layout_sha256": "d2ca1f02645da5ce3caf6bb107039dbff68ca82bf1294cfb0607abaad70c96a0",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/006-thac-kitajima.png",
+      "group": "song-thac"
+    },
+    {
+      "id": 7,
+      "name": "Rừng Mishima",
+      "width": 250,
+      "height": 14,
+      "tile_id": 1,
+      "source_bg_id": 0,
+      "layout": "layouts/007.bin",
+      "source_layout": "Data/Map/7",
+      "layout_sha256": "d2d5b0f3e1506e9619301deaca57601d2261f79612535d07db327d00ced70497",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/007-rung-mishima.png",
+      "group": "rung"
+    },
+    {
+      "id": 8,
+      "name": "Sông Watamaro",
+      "group": "song-thac",
+      "study": "Lòng sông ngang rộng, các bờ và sàn treo; xem mực nước với mặt đất hai bên.",
+      "width": 80,
+      "height": 14,
+      "tile_id": 1,
+      "source_bg_id": 0,
+      "layout": "layouts/008.bin",
+      "layout_sha256": "f6ae3b898222e7707ca5b7be950e0d2a27f5c098640b1d54123a3e6d15b424f0",
+      "source_layout": "Data/Map/8",
+      "image": "originals/008-song-watamaro.png",
+      "behind": [],
+      "betwen": [],
+      "front": []
+    },
+    {
+      "id": 9,
+      "name": "Nghĩa địa Izuko",
+      "width": 80,
+      "height": 14,
+      "tile_id": 1,
+      "source_bg_id": 0,
+      "layout": "layouts/009.bin",
+      "source_layout": "Data/Map/9",
+      "layout_sha256": "f4d32087672e7a5a99176974c6af375b7f5021dcfed4f3ea4d2e7df1d927d472",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/009-nghia-dia-izuko.png",
+      "group": "rung"
+    },
+    {
+      "id": 10,
+      "name": "Làng Kojin",
+      "width": 80,
+      "height": 14,
+      "tile_id": 1,
+      "source_bg_id": 0,
+      "layout": "layouts/010.bin",
+      "source_layout": "Data/Map/10",
+      "layout_sha256": "29f14388daea725ce622180698c72fe84a45e1ea3d1524b9751ff1c16d1a8659",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/010-lang-kojin.png",
+      "group": "lang-den"
+    },
+    {
+      "id": 11,
+      "name": "Miếu Kamo",
+      "width": 40,
+      "height": 40,
+      "tile_id": 1,
+      "source_bg_id": 1,
+      "layout": "layouts/011.bin",
+      "source_layout": "Data/Map/11",
+      "layout_sha256": "df3c55edee6e0cb870283452116380a5585f69092111ca015a0be1ee308f05ea",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/011-mieu-kamo.png",
+      "group": "lang-den"
+    },
+    {
+      "id": 12,
+      "name": "Miếu Oboko",
+      "width": 90,
+      "height": 14,
+      "tile_id": 1,
+      "source_bg_id": 1,
+      "layout": "layouts/012.bin",
+      "source_layout": "Data/Map/12",
+      "layout_sha256": "1961cbec3e960eab54b4b046a1f1b1af8d1ff87b54bcd317ffb62584f8bb13bf",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/012-mieu-oboko.png",
+      "group": "lang-den"
+    },
+    {
+      "id": 13,
+      "name": "Rừng gỗ Kouji",
+      "group": "rung",
+      "study": "Rừng theo trục đứng với thân đại thụ và sàn treo; xem cách thân đi xuyên nhiều tầng.",
+      "width": 40,
+      "height": 25,
+      "tile_id": 1,
+      "source_bg_id": 1,
+      "layout": "layouts/013.bin",
+      "layout_sha256": "886138a990c4c53c6352a924aef4166178bc9d6740cd2a951d2a2a086880b092",
+      "source_layout": "Data/Map/13",
+      "image": "originals/013-rung-go-kouji.png",
+      "behind": [],
+      "betwen": [],
+      "front": []
+    },
+    {
+      "id": 14,
+      "name": "Rừng Aokigahara",
+      "width": 80,
+      "height": 14,
+      "tile_id": 1,
+      "source_bg_id": 1,
+      "layout": "layouts/014.bin",
+      "source_layout": "Data/Map/14",
+      "layout_sha256": "b8a6bf147143ca0329d5dced40c4c7d1a2c53b5f04fec9c9f7f70b0a4bf0dcc4",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/014-rung-aokigahara.png",
+      "group": "rung"
+    },
+    {
+      "id": 15,
+      "name": "Vách núi Ito",
+      "width": 60,
+      "height": 16,
+      "tile_id": 1,
+      "source_bg_id": 1,
+      "layout": "layouts/015.bin",
+      "source_layout": "Data/Map/15",
+      "layout_sha256": "cb11f26c2dd3f75c7199c63dfd76f0a73d3273467e621df9fbc97b67a83fa510",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/015-vach-nui-ito.png",
+      "group": "nui-vom"
+    },
+    {
+      "id": 16,
+      "name": "Thung lũng Taira",
+      "width": 40,
+      "height": 27,
+      "tile_id": 1,
+      "source_bg_id": 1,
+      "layout": "layouts/016.bin",
+      "source_layout": "Data/Map/16",
+      "layout_sha256": "36e0a3ed248fbd5b3cf6ff2f96eb8364358091c439cb00a924cc337844d33fa9",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/016-thung-lung-taira.png",
+      "group": "nui-vom"
+    },
+    {
+      "id": 17,
+      "name": "Làng Sanzu",
+      "width": 70,
+      "height": 15,
+      "tile_id": 1,
+      "source_bg_id": 1,
+      "layout": "layouts/017.bin",
+      "source_layout": "Data/Map/17",
+      "layout_sha256": "6cfa729ff6cff426e415947668b3d94c8ca98ac983f564f274ed27c956c30f8f",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/017-lang-sanzu.png",
+      "group": "lang-den"
+    },
+    {
+      "id": 18,
+      "name": "Sân đền Orochi",
+      "group": "lang-den",
+      "study": "Cụm cổng nhiều cao độ, khoảng rỗng giữa cột và mái; khác nhà đặc ruột.",
+      "width": 75,
+      "height": 20,
+      "tile_id": 1,
+      "source_bg_id": 9,
+      "layout": "layouts/018.bin",
+      "layout_sha256": "19bf0fd1707d05ec067ac9729abbad3c1502a28503f289971fce00ec6197b718",
+      "source_layout": "Data/Map/18",
+      "image": "originals/018-san-den-orochi.png",
+      "behind": [],
+      "betwen": [],
+      "front": []
+    },
+    {
+      "id": 19,
+      "name": "Ngôi đền Orochi",
+      "group": "lang-den",
+      "study": "Điện gỗ đỏ, cửa và vách trang trí lớn; mép mái, cột và nền xây tách riêng.",
+      "width": 70,
+      "height": 17,
+      "tile_id": 1,
+      "source_bg_id": 9,
+      "layout": "layouts/019.bin",
+      "layout_sha256": "e265a3a37c308d3c95a2dcfcbe8b819389d2e81b006cffd59f9c23fbb816c9dd",
+      "source_layout": "Data/Map/19",
+      "image": "originals/019-ngoi-den-orochi.png",
+      "behind": [],
+      "betwen": [],
+      "front": []
+    },
+    {
+      "id": 20,
+      "name": "Chân thác Kitajima",
+      "group": "song-thac",
+      "study": "Hai dải thác trong lòng khe đất, gờ mỏng cắt ngang và lòng nước phía dưới.",
+      "width": 40,
+      "height": 14,
+      "tile_id": 2,
+      "source_bg_id": 0,
+      "layout": "layouts/020.bin",
+      "layout_sha256": "2b8822e290fd54d2751ae4052771b49a26e927a20d1bb1c06965ad6e7a33c55b",
+      "source_layout": "Data/Map/20",
+      "image": "originals/020-chan-thac-kitajima.png",
+      "behind": [],
+      "betwen": [],
+      "front": []
+    },
+    {
+      "id": 21,
+      "name": "Đồi Fumimen",
+      "width": 70,
+      "height": 22,
+      "tile_id": 2,
+      "source_bg_id": 0,
+      "layout": "layouts/021.bin",
+      "source_layout": "Data/Map/21",
+      "layout_sha256": "84efd3ac68d7841b4fb22c2f0d3022cac003b3bee9d8b4da86c1371d34d5f4e5",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/021-doi-fumimen.png",
+      "group": "nui-vom"
+    },
+    {
+      "id": 22,
+      "name": "Làng Tone",
+      "width": 120,
+      "height": 14,
+      "tile_id": 2,
+      "source_bg_id": 0,
+      "layout": "layouts/022.bin",
+      "source_layout": "Data/Map/22",
+      "layout_sha256": "7401663d228ff726cda72b80a6dc7968960ff40981d3a496260abc1e1c22928e",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/022-lang-tone.png",
+      "group": "lang-den"
+    },
+    {
+      "id": 23,
+      "name": "Vách Ichidai",
+      "group": "nui-vom",
+      "study": "Khe núi đá theo trục đứng; nhiều góc lõm/lồi, vách bên và nhịp cầu nối.",
+      "width": 30,
+      "height": 80,
+      "tile_id": 2,
+      "source_bg_id": 3,
+      "layout": "layouts/023.bin",
+      "layout_sha256": "7a1d0aefc2dd9f68be0fe966a0bff1f564a4816cbf44baee84b795ff9b287d55",
+      "source_layout": "Data/Map/23",
+      "image": "originals/023-vach-ichidai.png",
+      "behind": [],
+      "betwen": [],
+      "front": []
+    },
+    {
+      "id": 24,
+      "name": "Đỉnh Ichidai",
+      "width": 80,
+      "height": 20,
+      "tile_id": 2,
+      "source_bg_id": 3,
+      "layout": "layouts/024.bin",
+      "source_layout": "Data/Map/24",
+      "layout_sha256": "90f6e683a67baeebab28d5f68af852c2e710be2dc66980ce39920b871163a6e4",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/024-dinh-ichidai.png",
+      "group": "nui-vom"
+    },
+    {
+      "id": 25,
+      "name": "Đồi Kokoro",
+      "width": 100,
+      "height": 14,
+      "tile_id": 2,
+      "source_bg_id": 4,
+      "layout": "layouts/025.bin",
+      "source_layout": "Data/Map/25",
+      "layout_sha256": "4e7718d946252bcdbe12e22ba652ebbcbf087bbb86c409f7f6d3ff16e434f27e",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/025-doi-kokoro.png",
+      "group": "nui-vom"
+    },
+    {
+      "id": 26,
+      "name": "Cánh đồng Fuki",
+      "width": 150,
+      "height": 13,
+      "tile_id": 2,
+      "source_bg_id": 4,
+      "layout": "layouts/026.bin",
+      "source_layout": "Data/Map/26",
+      "layout_sha256": "17faac6256b6921ea33ffa39ef8032c992e3871aa4d6e0b5a5cf75e0f154f579",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/026-canh-dong-fuki.png",
+      "render_notes": [
+        "Client nameDQ.c draws uwt at tile indices as logical pixels; retained literally, unverified at runtime."
+      ],
+      "group": "nui-vom"
+    },
+    {
+      "id": 27,
+      "name": "Trường Haruna",
+      "group": "son-mon",
+      "study": "Quần thể mái ngói xanh chạy ngang; phân cấp cổng, nhà thấp và chính điện.",
+      "width": 120,
+      "height": 20,
+      "tile_id": 2,
+      "source_bg_id": 4,
+      "layout": "layouts/027.bin",
+      "layout_sha256": "64c4f33b4c805ecbb85c09d40045416b1b98d9176c1f5d965a7f5e450cf43a95",
+      "source_layout": "Data/Map/27",
+      "image": "originals/027-truong-haruna.png",
+      "behind": [],
+      "betwen": [],
+      "front": []
+    },
+    {
+      "id": 28,
+      "name": "Ký túc xá Haruna",
+      "width": 50,
+      "height": 14,
+      "tile_id": 2,
+      "source_bg_id": 4,
+      "layout": "layouts/028.bin",
+      "source_layout": "Data/Map/28",
+      "layout_sha256": "a9a38012dc36dbf4de92306d0415bf6c2dda6eb1bb0177860207e425401868a6",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/028-ky-tuc-xa-haruna.png",
+      "group": "son-mon"
+    },
+    {
+      "id": 29,
+      "name": "Hang Aka",
+      "group": "gian-me-cung",
+      "study": "Hang gạch tối với thân/chân cột và mũi đá dưới sàn; không dùng cột làm gạch ruột.",
+      "width": 64,
+      "height": 40,
+      "tile_id": 2,
+      "source_bg_id": 5,
+      "layout": "layouts/029.bin",
+      "layout_sha256": "4bae2fefe96017e180c0686d99249d56022fbff57d40b1d2d293429dc91f009d",
+      "source_layout": "Data/Map/29",
+      "image": "originals/029-hang-aka.png",
+      "behind": [],
+      "betwen": [],
+      "front": []
+    },
+    {
+      "id": 30,
+      "name": "Suối Akagi",
+      "width": 120,
+      "height": 15,
+      "tile_id": 2,
+      "source_bg_id": 6,
+      "layout": "layouts/030.bin",
+      "source_layout": "Data/Map/30",
+      "layout_sha256": "a5717e2580603fe90aa9fb2754386e9e2a9a656b8b36dd921874bf97b9d6a795",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/030-suoi-akagi.png",
+      "group": "song-thac"
+    },
+    {
+      "id": 31,
+      "name": "Bờ biển Oura",
+      "group": "song-thac",
+      "study": "Bờ biển thấp, phiến đất mỏng vươn ra và cầu nối; xem nắp đầu/đáy phiến.",
+      "width": 100,
+      "height": 13,
+      "tile_id": 2,
+      "source_bg_id": 6,
+      "layout": "layouts/031.bin",
+      "layout_sha256": "f5cc8a9e809511f8af8360f1d3df4dfbb91fd7297660d4ea42567191b35c4387",
+      "source_layout": "Data/Map/31",
+      "image": "originals/031-bo-bien-oura.png",
+      "behind": [],
+      "betwen": [],
+      "front": []
+    },
+    {
+      "id": 32,
+      "name": "Làng chài",
+      "group": "lang-den",
+      "study": "Làng trên sàn cao; rõ mặt sàn, diềm đáy và cột đỡ, xen các nhịp bậc.",
+      "width": 116,
+      "height": 21,
+      "tile_id": 2,
+      "source_bg_id": 6,
+      "layout": "layouts/032.bin",
+      "layout_sha256": "5b99dc049b358111f0fa01fbe1d6b19fee30b298895423b0a2e13601db6938c2",
+      "source_layout": "Data/Map/32",
+      "image": "originals/032-lang-chai.png",
+      "behind": [],
+      "betwen": [],
+      "front": []
+    },
+    {
+      "id": 33,
+      "name": "Rừng Moshio",
+      "width": 140,
+      "height": 12,
+      "tile_id": 2,
+      "source_bg_id": 6,
+      "layout": "layouts/033.bin",
+      "source_layout": "Data/Map/33",
+      "layout_sha256": "b9834d13e106d99d009381fdafa10632b7caf5ae4cd94bc0d3fa57fa10323ac8",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/033-rung-moshio.png",
+      "group": "rung"
+    },
+    {
+      "id": 34,
+      "name": "Đảo Hebi",
+      "width": 100,
+      "height": 15,
+      "tile_id": 2,
+      "source_bg_id": 6,
+      "layout": "layouts/034.bin",
+      "source_layout": "Data/Map/34",
+      "layout_sha256": "19a4991a2a6abce684bdf9f6d5e67960fa7e7fd27c1023a06b406c17bf30271d",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/034-dao-hebi.png",
+      "group": "song-thac"
+    },
+    {
+      "id": 35,
+      "name": "Hang Meiro",
+      "width": 80,
+      "height": 30,
+      "tile_id": 2,
+      "source_bg_id": 5,
+      "layout": "layouts/035.bin",
+      "source_layout": "Data/Map/35",
+      "layout_sha256": "38066ce71352cf7a44457188200c9acbc4b842183d2672cb2873461dc8a616e5",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/035-hang-meiro.png",
+      "group": "gian-me-cung"
+    },
+    {
+      "id": 36,
+      "name": "Đồng Kisei",
+      "width": 100,
+      "height": 18,
+      "tile_id": 2,
+      "source_bg_id": 3,
+      "layout": "layouts/036.bin",
+      "source_layout": "Data/Map/36",
+      "layout_sha256": "d46617faa95b93c7d8712037a306157a4f0eb6b00a8b0f5e8181628afae98588",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/036-dong-kisei.png",
+      "group": "nui-vom"
+    },
+    {
+      "id": 37,
+      "name": "Núi Hashigoto",
+      "group": "nui-vom",
+      "study": "Cụm đá tạo vòm lớn, nối với giàn/sàn và thùng gỗ; đọc chân vòm và đáy khối.",
+      "width": 80,
+      "height": 30,
+      "tile_id": 2,
+      "source_bg_id": 3,
+      "layout": "layouts/037.bin",
+      "layout_sha256": "261a4e436ea2425181b13b6086899d3a06b5559c012b6c2da7851fb2cffe5d03",
+      "source_layout": "Data/Map/37",
+      "image": "originals/037-nui-hashigoto.png",
+      "behind": [],
+      "betwen": [],
+      "front": []
+    },
+    {
+      "id": 38,
+      "name": "Làng Chakumi",
+      "width": 80,
+      "height": 16,
+      "tile_id": 2,
+      "source_bg_id": 4,
+      "layout": "layouts/038.bin",
+      "source_layout": "Data/Map/38",
+      "layout_sha256": "ae26b5a049185dca7c851067d6538c7e1bd8628ff75acf82273973d696b13c56",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/038-lang-chakumi.png",
+      "render_notes": [
+        "Client nameDQ.c draws uwt at tile indices as logical pixels; retained literally, unverified at runtime."
+      ],
+      "group": "lang-den"
+    },
+    {
+      "id": 39,
+      "name": "Sông băng Yamato",
+      "width": 135,
+      "height": 15,
+      "tile_id": 3,
+      "source_bg_id": 7,
+      "layout": "layouts/039.bin",
+      "source_layout": "Data/Map/39",
+      "layout_sha256": "bf56561718b517988298c20bee5809c0b1dd4ea6fbab60b89757eeb2f41a06dd",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/039-song-bang-yamato.png",
+      "group": "bang-tuyet"
+    },
+    {
+      "id": 40,
+      "name": "Cánh đồng Hiya",
+      "width": 128,
+      "height": 16,
+      "tile_id": 3,
+      "source_bg_id": 7,
+      "layout": "layouts/040.bin",
+      "source_layout": "Data/Map/40",
+      "layout_sha256": "69877828a2ac9cd9bc573c992f3f318aaf82ec311498258a4f09a8af0847fa7a",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/040-canh-dong-hiya.png",
+      "group": "bang-tuyet"
+    },
+    {
+      "id": 41,
+      "name": "Khu đá đỏ Akai",
+      "group": "bang-tuyet",
+      "study": "Đá đỏ phủ tuyết với đáy nhọn, trụ hẹp và nhịp băng mỏng nối giữa các khối.",
+      "width": 85,
+      "height": 28,
+      "tile_id": 3,
+      "source_bg_id": 11,
+      "layout": "layouts/041.bin",
+      "layout_sha256": "a61c15bbdf20d3952d057247a8368eaa985a28fcbe32b99b4a875e3cab6ef89b",
+      "source_layout": "Data/Map/41",
+      "image": "originals/041-khu-da-do-akai.png",
+      "behind": [],
+      "betwen": [],
+      "front": []
+    },
+    {
+      "id": 42,
+      "name": "Khu đá đỏ Aiko",
+      "width": 40,
+      "height": 40,
+      "tile_id": 3,
+      "source_bg_id": 11,
+      "layout": "layouts/042.bin",
+      "source_layout": "Data/Map/42",
+      "layout_sha256": "f6f3ef73062312adf43177baa2da7b11b90d309f0b0a56e93e17c65711543fe3",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/042-khu-da-do-aiko.png",
+      "group": "bang-tuyet"
+    },
+    {
+      "id": 43,
+      "name": "Làng Echigo",
+      "width": 111,
+      "height": 21,
+      "tile_id": 3,
+      "source_bg_id": 11,
+      "layout": "layouts/043.bin",
+      "source_layout": "Data/Map/43",
+      "layout_sha256": "29d843a162ddfd42e42f04618b4c6f66c51d45bfbd4bcb46b76fd9181fbf6533",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/043-lang-echigo.png",
+      "group": "lang-den"
+    },
+    {
+      "id": 44,
+      "name": "Đỉnh Okama",
+      "group": "bang-tuyet",
+      "study": "Hai đỉnh đất tuyết có silhouette bậc; mép tuyết dày hơn phần gờ bên.",
+      "width": 67,
+      "height": 30,
+      "tile_id": 3,
+      "source_bg_id": 11,
+      "layout": "layouts/044.bin",
+      "layout_sha256": "b67db474195b8076ce38d3ed78832ae19bb33bf7e90003022f1271fd9606bf57",
+      "source_layout": "Data/Map/44",
+      "image": "originals/044-dinh-okama.png",
+      "behind": [],
+      "betwen": [],
+      "front": []
+    },
+    {
+      "id": 45,
+      "name": "Hang núi Kurai",
+      "group": "hang-dung-nham",
+      "study": "Hang dung nham chia nhiều tầng, sàn nối và cột đá; bể dung nham nằm trong khối đá.",
+      "width": 51,
+      "height": 38,
+      "tile_id": 3,
+      "source_bg_id": 10,
+      "layout": "layouts/045.bin",
+      "layout_sha256": "241bfaf59495ccdfcb54aa89cac2d3f6fac5acaadce7ae3533b92011280f58f3",
+      "source_layout": "Data/Map/45",
+      "image": "originals/045-hang-nui-kurai.png",
+      "behind": [],
+      "betwen": [],
+      "front": []
+    },
+    {
+      "id": 46,
+      "name": "Hồ Stuki",
+      "width": 61,
+      "height": 30,
+      "tile_id": 3,
+      "source_bg_id": 12,
+      "layout": "layouts/046.bin",
+      "source_layout": "Data/Map/46",
+      "layout_sha256": "521311333e5f5d8f94526ec3cfc4bfa76c638ee374e29c330328343255be49e6",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/046-ho-stuki.png",
+      "group": "bang-tuyet"
+    },
+    {
+      "id": 47,
+      "name": "Hẻm núi Takana",
+      "group": "bang-tuyet",
+      "study": "Đá xám rỗ phủ băng, khe xuyên và nhũ đá; phân biệt viền trên với viền đáy.",
+      "width": 100,
+      "height": 24,
+      "tile_id": 3,
+      "source_bg_id": 12,
+      "layout": "layouts/047.bin",
+      "layout_sha256": "9edda8bad3880e2874cfd4d72939cac9a9b20a01dd03e2a36924347058126cf2",
+      "source_layout": "Data/Map/47",
+      "image": "originals/047-hem-nui-takana.png",
+      "behind": [],
+      "betwen": [],
+      "front": []
+    },
+    {
+      "id": 48,
+      "name": "Làng Oshin",
+      "group": "lang-den",
+      "study": "Làng tuyết, sân bậc và nước dưới nhà; mái có lớp tuyết phủ riêng.",
+      "width": 121,
+      "height": 21,
+      "tile_id": 3,
+      "source_bg_id": 12,
+      "layout": "layouts/048.bin",
+      "layout_sha256": "f4cf4fa760962d4ad59b2ebd05941b214968de11d9d6ebfcdbb1453471404f66",
+      "source_layout": "Data/Map/48",
+      "image": "originals/048-lang-oshin.png",
+      "behind": [],
+      "betwen": [],
+      "front": []
+    },
+    {
+      "id": 49,
+      "name": "Đền Amaterasu",
+      "width": 100,
+      "height": 24,
+      "tile_id": 3,
+      "source_bg_id": 12,
+      "layout": "layouts/049.bin",
+      "source_layout": "Data/Map/49",
+      "layout_sha256": "d2005611419611ff06fb42be1f1fc829966068b5a72c856057c8e6b06c762ec5",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/049-den-amaterasu.png",
+      "group": "lang-den"
+    },
+    {
+      "id": 50,
+      "name": "Rừng Kanashii",
+      "group": "rung",
+      "study": "Khối địa hình xanh rêu với viền rủ ở đáy, dây leo và sàn treo; khác đất phủ cỏ thường.",
+      "width": 94,
+      "height": 26,
+      "tile_id": 3,
+      "source_bg_id": 8,
+      "layout": "layouts/050.bin",
+      "layout_sha256": "ab65d43da812255a6ab283958be36428ec58c3c56df6ad3699db2c13e8b9e19f",
+      "source_layout": "Data/Map/50",
+      "image": "originals/050-rung-kanashii.png",
+      "behind": [],
+      "betwen": [],
+      "front": []
+    },
+    {
+      "id": 51,
+      "name": "Rừng Toge",
+      "width": 70,
+      "height": 14,
+      "tile_id": 3,
+      "source_bg_id": 8,
+      "layout": "layouts/051.bin",
+      "source_layout": "Data/Map/51",
+      "layout_sha256": "ec1ec18aaaa6df3dfd956b81dae7bda1689334f8cad8370a739651ec37a8ccc6",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/051-rung-toge.png",
+      "group": "rung"
+    },
+    {
+      "id": 52,
+      "name": "Rừng Kappa",
+      "width": 121,
+      "height": 20,
+      "tile_id": 3,
+      "source_bg_id": 8,
+      "layout": "layouts/052.bin",
+      "source_layout": "Data/Map/52",
+      "layout_sha256": "6892cd4d66a54eef9a09007e977340fd4e805fe57ce665c3bc5201cf718d0d52",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/052-rung-kappa.png",
+      "group": "rung"
+    },
+    {
+      "id": 53,
+      "name": "Động Tamatamo",
+      "width": 50,
+      "height": 50,
+      "tile_id": 3,
+      "source_bg_id": 10,
+      "layout": "layouts/053.bin",
+      "source_layout": "Data/Map/53",
+      "layout_sha256": "afaa82a21510254de4ea0e2abd2770df58e15fb5da52635894f44380a06964ab",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/053-dong-tamatamo.png",
+      "group": "hang-dung-nham"
+    },
+    {
+      "id": 54,
+      "name": "Đền Harumoto",
+      "width": 100,
+      "height": 13,
+      "tile_id": 3,
+      "source_bg_id": 8,
+      "layout": "layouts/054.bin",
+      "source_layout": "Data/Map/54",
+      "layout_sha256": "aebe3c6857deca35845443eafa429f17e182d5c6e486942379fbfc4968b7ba4f",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/054-den-harumoto.png",
+      "group": "lang-den"
+    },
+    {
+      "id": 55,
+      "name": "Phong ấn Ounio",
+      "group": "lang-den",
+      "study": "Tháp rất cao trong khe hẹp; một tầng lặp có mái, thân và diềm rõ ràng.",
+      "width": 20,
+      "height": 60,
+      "tile_id": 3,
+      "source_bg_id": 8,
+      "layout": "layouts/055.bin",
+      "layout_sha256": "bde01e015c3f99a21e230fc875f33a1192e4f298eee7e71e3f9742db2cadcc3b",
+      "source_layout": "Data/Map/55",
+      "image": "originals/055-phong-an-ounio.png",
+      "behind": [],
+      "betwen": [],
+      "front": []
+    },
+    {
+      "id": 56,
+      "name": "Nhà thi đấu Ookaza",
+      "width": 50,
+      "height": 15,
+      "tile_id": 3,
+      "source_bg_id": 0,
+      "layout": "layouts/056.bin",
+      "source_layout": "Data/Map/56",
+      "layout_sha256": "fbb68d91996a7a1a9fe6f38558db4b0cb3eb852a5afca142e64452f196090a08",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/056-nha-thi-dau-ookaza.png",
+      "group": "vo-dai"
+    },
+    {
+      "id": 57,
+      "name": "Sân sau Miếu Oboko",
+      "width": 25,
+      "height": 14,
+      "tile_id": 1,
+      "source_bg_id": 1,
+      "layout": "layouts/057.bin",
+      "source_layout": "Data/Map/57",
+      "layout_sha256": "5225566f401856744bc28fc1cb478b0ba0a7b92a359be2c9d9915cac149f2906",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/057-san-sau-mieu-oboko.png",
+      "group": "lang-den"
+    },
+    {
+      "id": 58,
+      "name": "Sân sau đền Orochi",
+      "width": 63,
+      "height": 14,
+      "tile_id": 1,
+      "source_bg_id": 9,
+      "layout": "layouts/058.bin",
+      "source_layout": "Data/Map/58",
+      "layout_sha256": "2637f79e781e21c539a306f2e1cf4057dd199f65e3584fa5fc6df4f747be0911",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/058-san-sau-den-orochi.png",
+      "group": "lang-den"
+    },
+    {
+      "id": 59,
+      "name": "Mũi Hone",
+      "width": 60,
+      "height": 14,
+      "tile_id": 2,
+      "source_bg_id": 3,
+      "layout": "layouts/059.bin",
+      "source_layout": "Data/Map/59",
+      "layout_sha256": "3a0a3f1f249f01a7982bb3e814b1a57934fe3c69d576e0bfedcebc1d2f20b343",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/059-mui-hone.png",
+      "group": "song-thac"
+    },
+    {
+      "id": 60,
+      "name": "Cửa hang Aka",
+      "width": 20,
+      "height": 15,
+      "tile_id": 2,
+      "source_bg_id": 4,
+      "layout": "layouts/060.bin",
+      "source_layout": "Data/Map/60",
+      "layout_sha256": "8e49ee5423ebed67ec024b422b67cda072192920b038a38007222801ff5d51ed",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/060-cua-hang-aka.png",
+      "group": "nui-vom"
+    },
+    {
+      "id": 61,
+      "name": "Cửa biển Kawaguchi",
+      "width": 50,
+      "height": 14,
+      "tile_id": 2,
+      "source_bg_id": 6,
+      "layout": "layouts/061.bin",
+      "source_layout": "Data/Map/61",
+      "layout_sha256": "5e1674ee07eeb32fbc03e9f2e9e017085198a2155a370e020da5e867dcea7c5d",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/061-cua-bien-kawaguchi.png",
+      "group": "song-thac"
+    },
+    {
+      "id": 62,
+      "name": "Hang Chi",
+      "width": 45,
+      "height": 16,
+      "tile_id": 3,
+      "source_bg_id": 11,
+      "layout": "layouts/062.bin",
+      "source_layout": "Data/Map/62",
+      "layout_sha256": "b8029defcc62c051296128b175b069d3f0dd0a59f9ac13d4085db303eff744e2",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/062-hang-chi.png",
+      "group": "bang-tuyet"
+    },
+    {
+      "id": 63,
+      "name": "Hang Ha",
+      "width": 80,
+      "height": 15,
+      "tile_id": 3,
+      "source_bg_id": 12,
+      "layout": "layouts/063.bin",
+      "source_layout": "Data/Map/63",
+      "layout_sha256": "ebcb5313512002e6849f0da56d8d8a60704232bd2fe561614c085c367ef59962",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/063-hang-ha.png",
+      "group": "bang-tuyet"
+    },
+    {
+      "id": 64,
+      "name": "Hang Kugyou",
+      "group": "bang-tuyet",
+      "study": "Giếng đứng có nhiều dải băng mỏng; khác sàn đá dày và khối tuyết đặc.",
+      "width": 28,
+      "height": 40,
+      "tile_id": 3,
+      "source_bg_id": 8,
+      "layout": "layouts/064.bin",
+      "layout_sha256": "5f1804bd65c0bc0d8a2ac68e800cbc8508fe99986b9bd48bd4773846c7831bd4",
+      "source_layout": "Data/Map/64",
+      "image": "originals/064-hang-kugyou.png",
+      "behind": [],
+      "betwen": [],
+      "front": []
+    },
+    {
+      "id": 65,
+      "name": "Mũi Nuranura",
+      "width": 23,
+      "height": 15,
+      "tile_id": 3,
+      "source_bg_id": 7,
+      "layout": "layouts/065.bin",
+      "source_layout": "Data/Map/65",
+      "layout_sha256": "e0d4fc3b7270e175008d8775359b66fa8fa5182900e5e074115ebabfbacbc41a",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/065-mui-nuranura.png",
+      "group": "bang-tuyet"
+    },
+    {
+      "id": 66,
+      "name": "Khe núi Chorochoro",
+      "width": 65,
+      "height": 22,
+      "tile_id": 2,
+      "source_bg_id": 8,
+      "layout": "layouts/066.bin",
+      "source_layout": "Data/Map/66",
+      "layout_sha256": "10381ba796f121a43c4b8b08d72541fe4dffa8545b44496763c7827d2de0aca8",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/066-khe-nui-chorochoro.png",
+      "group": "nui-vom"
+    },
+    {
+      "id": 67,
+      "name": "Núi Ontake",
+      "width": 30,
+      "height": 40,
+      "tile_id": 2,
+      "source_bg_id": 8,
+      "layout": "layouts/067.bin",
+      "source_layout": "Data/Map/67",
+      "layout_sha256": "f2dab5e5f06015c41b3b750a2405b62fde77ad5e8ab5de4ec3cedb5f5064a707",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/067-nui-ontake.png",
+      "group": "song-thac"
+    },
+    {
+      "id": 68,
+      "name": "Núi Anzen",
+      "group": "song-thac",
+      "study": "Cầu dài ngang vực giữa hai vách đất có cây hoa; sàn và kết cấu dây ở dưới khác nhau.",
+      "width": 55,
+      "height": 30,
+      "tile_id": 2,
+      "source_bg_id": 8,
+      "layout": "layouts/068.bin",
+      "layout_sha256": "1b5673cd1ef200cc3eae1445cee3bb04adb64e659719d7951563752b8848407c",
+      "source_layout": "Data/Map/68",
+      "image": "originals/068-nui-anzen.png",
+      "behind": [],
+      "betwen": [],
+      "front": []
+    },
+    {
+      "id": 69,
+      "name": "Vách Ainodake",
+      "group": "song-thac",
+      "study": "Hai vách đá bậc đối nhau, thác xuyên các tầng; mép đá và chỗ chuyển bờ nước.",
+      "width": 60,
+      "height": 20,
+      "tile_id": 2,
+      "source_bg_id": 3,
+      "layout": "layouts/069.bin",
+      "layout_sha256": "71db1966553bd149288bf863368486d9af0a146fff3c1ad1ff18be4d126cae97",
+      "source_layout": "Data/Map/69",
+      "image": "originals/069-vach-ainodake.png",
+      "behind": [],
+      "betwen": [],
+      "front": []
+    },
+    {
+      "id": 70,
+      "name": "Thung lũng chết",
+      "width": 70,
+      "height": 25,
+      "tile_id": 2,
+      "source_bg_id": 3,
+      "layout": "layouts/070.bin",
+      "source_layout": "Data/Map/70",
+      "layout_sha256": "0066823f4ccfbb040ff389d3cc9899f61c333f11b080ed3097f4c964c275ffd7",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/070-thung-lung-chet.png",
+      "group": "nui-vom"
+    },
+    {
+      "id": 71,
+      "name": "Rừng già",
+      "group": "rung",
+      "study": "Thân cây lớn, tán dày và các phiến đá mỏng; đọc đáy phiến và lớp cây trước/sau.",
+      "width": 70,
+      "height": 20,
+      "tile_id": 2,
+      "source_bg_id": 3,
+      "layout": "layouts/071.bin",
+      "layout_sha256": "92d4466a4c7ca8066f47fa28939feaef013c169ad775d35444d4bdf0a2e32fe5",
+      "source_layout": "Data/Map/71",
+      "image": "originals/071-rung-gia.png",
+      "behind": [],
+      "betwen": [],
+      "front": []
+    },
+    {
+      "id": 72,
+      "name": "Trường Ookaza",
+      "group": "son-mon",
+      "study": "Trường dựng theo chiều cao; hiên, cột và bậc kiến trúc nối với vách đá.",
+      "width": 80,
+      "height": 30,
+      "tile_id": 2,
+      "source_bg_id": 7,
+      "layout": "layouts/072.bin",
+      "layout_sha256": "016913d76bf0f5814e4cdb9a8500634185ccdb49a75a414c9200b3d2327d266b",
+      "source_layout": "Data/Map/72",
+      "image": "originals/072-truong-ookaza.png",
+      "behind": [],
+      "betwen": [],
+      "front": []
+    },
+    {
+      "id": 73,
+      "name": "Nhà thi đấu Hirosaki",
+      "width": 50,
+      "height": 15,
+      "tile_id": 1,
+      "source_bg_id": 0,
+      "layout": "layouts/073.bin",
+      "source_layout": "Data/Map/73",
+      "layout_sha256": "cfdd168d9d02d726133b86ffc22854843cb36b18a3f725f7402c2fc1ca341319",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/073-nha-thi-dau-hirosaki.png",
+      "group": "vo-dai"
+    },
+    {
+      "id": 74,
+      "name": "Hang Inoshishi",
+      "width": 20,
+      "height": 15,
+      "tile_id": 2,
+      "source_bg_id": 5,
+      "layout": "layouts/074.bin",
+      "source_layout": "Data/Map/74",
+      "layout_sha256": "563f415a8facca7d8e54eff1f44b73318e7acf7b8e060f5cd7cc9a1899b05368",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/074-hang-inoshishi.png",
+      "group": "nui-vom"
+    },
+    {
+      "id": 78,
+      "name": "Địa đạo Chikatoya",
+      "width": 25,
+      "height": 34,
+      "tile_id": 3,
+      "source_bg_id": 5,
+      "layout": "layouts/078.bin",
+      "source_layout": "Data/Map/78",
+      "layout_sha256": "9035df45b95180941f11d43030cfa5bd0c45632d302513c2ea2d6dc6c5aabdae",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/078-dia-dao-chikatoya.png",
+      "group": "hang-dung-nham"
+    },
+    {
+      "id": 80,
+      "name": "Cửa Chờ",
+      "width": 25,
+      "height": 15,
+      "tile_id": 2,
+      "source_bg_id": 0,
+      "layout": "layouts/080.bin",
+      "source_layout": "Data/Map/80",
+      "layout_sha256": "174fe1eb601f61c561592324af34375d2692944ca69a29b347dd023583d0620c",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/080-cua-cho.png",
+      "group": "dao-noi"
+    },
+    {
+      "id": 81,
+      "name": "Cửa Siêu Tốc",
+      "width": 40,
+      "height": 15,
+      "tile_id": 1,
+      "source_bg_id": 0,
+      "layout": "layouts/081.bin",
+      "source_layout": "Data/Map/81",
+      "layout_sha256": "6f41df96f7fed8bfb5719c6bb868db2f968a9264c53ffbd21bd5d526132255b5",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/081-cua-sieu-toc.png",
+      "group": "rung"
+    },
+    {
+      "id": 82,
+      "name": "Cửa Né Tránh",
+      "width": 30,
+      "height": 15,
+      "tile_id": 2,
+      "source_bg_id": 0,
+      "layout": "layouts/082.bin",
+      "source_layout": "Data/Map/82",
+      "layout_sha256": "f00cbed70b737b31c770aa9ad09674cf53fcc5e09e9cd4f077fe206faa405dfd",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/082-cua-ne-tranh.png",
+      "group": "dao-noi"
+    },
+    {
+      "id": 83,
+      "name": "Cửa Phản Đòn",
+      "width": 35,
+      "height": 15,
+      "tile_id": 1,
+      "source_bg_id": 0,
+      "layout": "layouts/083.bin",
+      "source_layout": "Data/Map/83",
+      "layout_sha256": "0df63a87130a0bcb2638f11c4045e3c64e05e33467b84139405695772b9f2496",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/083-cua-phan-don.png",
+      "group": "nui-vom"
+    },
+    {
+      "id": 84,
+      "name": "Cửa Hỏa",
+      "width": 25,
+      "height": 20,
+      "tile_id": 3,
+      "source_bg_id": 0,
+      "layout": "layouts/084.bin",
+      "source_layout": "Data/Map/84",
+      "layout_sha256": "8f2e1b27373349927451cb5e5e4848c5b5180d8179d48918b0cd91bd7cd064e7",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/084-cua-hoa.png",
+      "group": "hang-dung-nham"
+    },
+    {
+      "id": 85,
+      "name": "Cửa Phong",
+      "width": 25,
+      "height": 25,
+      "tile_id": 2,
+      "source_bg_id": 0,
+      "layout": "layouts/085.bin",
+      "source_layout": "Data/Map/85",
+      "layout_sha256": "99547c0eaa5da3e697cd50cdf72cc4345d3a0e79460554968b61adce203f89cc",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/085-cua-phong.png",
+      "group": "nui-vom"
+    },
+    {
+      "id": 86,
+      "name": "Cửa Băng",
+      "width": 31,
+      "height": 21,
+      "tile_id": 3,
+      "source_bg_id": 0,
+      "layout": "layouts/086.bin",
+      "source_layout": "Data/Map/86",
+      "layout_sha256": "5704fe76934a18e62e7b3e07d48ef1b2d5e31675fe5c1fc9757a80e89013c93f",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/086-cua-bang.png",
+      "group": "bang-tuyet"
+    },
+    {
+      "id": 87,
+      "name": "Cửa Sa Mạc",
+      "width": 35,
+      "height": 12,
+      "tile_id": 3,
+      "source_bg_id": 0,
+      "layout": "layouts/087.bin",
+      "source_layout": "Data/Map/87",
+      "layout_sha256": "0915efa9ec75b0b12b624a71b293b6a029de7814a1295aa763709be6b8637863",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/087-cua-sa-mac.png",
+      "group": "bang-tuyet"
+    },
+    {
+      "id": 88,
+      "name": "Cửa Đồi Núi",
+      "width": 25,
+      "height": 30,
+      "tile_id": 2,
+      "source_bg_id": 0,
+      "layout": "layouts/088.bin",
+      "source_layout": "Data/Map/88",
+      "layout_sha256": "9245da33359cff5f3159b2c67d69c31abc397f296f82ed7991ea4b437b9b2c89",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/088-cua-doi-nui.png",
+      "group": "nui-vom"
+    },
+    {
+      "id": 89,
+      "name": "Cửa Đầm Lầy",
+      "width": 40,
+      "height": 15,
+      "tile_id": 3,
+      "source_bg_id": 0,
+      "layout": "layouts/089.bin",
+      "source_layout": "Data/Map/89",
+      "layout_sha256": "931baf556aaa5f963981d2a210ad8d2b303494ebfdd56d4b1993c176e6d61984",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/089-cua-dam-lay.png",
+      "group": "rung"
+    },
+    {
+      "id": 90,
+      "name": "Cửa Bùa Chú",
+      "width": 45,
+      "height": 15,
+      "tile_id": 1,
+      "source_bg_id": 0,
+      "layout": "layouts/090.bin",
+      "source_layout": "Data/Map/90",
+      "layout_sha256": "c032bebf7d14c47e2ee918f392d067bd6460d75f41602183435395961340b401",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/090-cua-bua-chu.png",
+      "group": "lang-den"
+    },
+    {
+      "id": 91,
+      "name": "Động bàn tơ",
+      "width": 43,
+      "height": 13,
+      "tile_id": 3,
+      "source_bg_id": 5,
+      "layout": "layouts/091.bin",
+      "source_layout": "Data/Map/91",
+      "layout_sha256": "e7af9c44dc4eb172b8dbe11d45ef38169ce65c1d33621ab0686f6e43510e3a8b",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/091-dong-ban-to.png",
+      "group": "hang-dung-nham"
+    },
+    {
+      "id": 92,
+      "name": "Hang dơi",
+      "width": 50,
+      "height": 16,
+      "tile_id": 3,
+      "source_bg_id": 5,
+      "layout": "layouts/092.bin",
+      "source_layout": "Data/Map/92",
+      "layout_sha256": "5d038636dfa7ccb3d22f0a72126f94869a88d73f3beefc435a20cd20079c2bab",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/092-hang-doi.png",
+      "group": "hang-dung-nham"
+    },
+    {
+      "id": 93,
+      "name": "Hang thủ lĩnh",
+      "width": 35,
+      "height": 15,
+      "tile_id": 3,
+      "source_bg_id": 10,
+      "layout": "layouts/093.bin",
+      "source_layout": "Data/Map/93",
+      "layout_sha256": "1de25f73986b2b1e9239ec166519b1495d89865f90adb2012c6698c0d0ff3976",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/093-hang-thu-linh.png",
+      "group": "rung"
+    },
+    {
+      "id": 94,
+      "name": "Hang tổ ong",
+      "width": 50,
+      "height": 20,
+      "tile_id": 3,
+      "source_bg_id": 5,
+      "layout": "layouts/094.bin",
+      "source_layout": "Data/Map/94",
+      "layout_sha256": "672a283b28013514f1a99a6553896ba7d2a34a49e64484f104e912c81e68f377",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/094-hang-to-ong.png",
+      "group": "bang-tuyet"
+    },
+    {
+      "id": 95,
+      "name": "Động bọ ngựa",
+      "width": 35,
+      "height": 26,
+      "tile_id": 3,
+      "source_bg_id": 5,
+      "layout": "layouts/095.bin",
+      "source_layout": "Data/Map/95",
+      "layout_sha256": "6801395d3d699ed385d286008be11b975832f3cb51139f0eda98c33662f67c24",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/095-dong-bo-ngua.png",
+      "group": "hang-dung-nham"
+    },
+    {
+      "id": 96,
+      "name": "Hang kỳ đà",
+      "width": 51,
+      "height": 15,
+      "tile_id": 3,
+      "source_bg_id": 5,
+      "layout": "layouts/096.bin",
+      "source_layout": "Data/Map/96",
+      "layout_sha256": "9ab029d5c2abf3711488ee937395a1fe7f262f92552e1f4e7cb39d29066e5c4f",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/096-hang-ky-da.png",
+      "group": "hang-dung-nham"
+    },
+    {
+      "id": 97,
+      "name": " Thiên Vương Động",
+      "width": 30,
+      "height": 30,
+      "tile_id": 3,
+      "source_bg_id": 5,
+      "layout": "layouts/097.bin",
+      "source_layout": "Data/Map/97",
+      "layout_sha256": "41a2cf0b13d32e8505a66a9fd31309f0bf42d47a7874e5d042e8721b423b283e",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/097-thien-vuong-dong.png",
+      "group": "hang-dung-nham"
+    },
+    {
+      "id": 98,
+      "name": "Căn cứ địa",
+      "width": 20,
+      "height": 18,
+      "tile_id": 2,
+      "source_bg_id": 0,
+      "layout": "layouts/098.bin",
+      "source_layout": "Data/Map/98",
+      "layout_sha256": "bd0ad7f373a144b095fabc2cb46f8f5d3a2a6e43437a7612703fb907f0f5a10a",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/098-can-cu-dia.png",
+      "group": "vo-dai"
+    },
+    {
+      "id": 99,
+      "name": "Bạch đài",
+      "width": 44,
+      "height": 20,
+      "tile_id": 2,
+      "source_bg_id": 0,
+      "layout": "layouts/099.bin",
+      "source_layout": "Data/Map/99",
+      "layout_sha256": "e942c5abb42fbd9f532ea16c094a131c8c3142e4e7e5b0e2427195ce24e51e5e",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/099-bach-dai.png",
+      "group": "vo-dai"
+    },
+    {
+      "id": 100,
+      "name": "Hành lang giữa",
+      "width": 52,
+      "height": 13,
+      "tile_id": 2,
+      "source_bg_id": 0,
+      "layout": "layouts/100.bin",
+      "source_layout": "Data/Map/100",
+      "layout_sha256": "2139ced8d610796faf42126aca073dfdda0c3c4b80e578c2cf70133de8e74dd0",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/100-hanh-lang-giua.png",
+      "group": "song-thac"
+    },
+    {
+      "id": 101,
+      "name": "Hành lang trên",
+      "width": 56,
+      "height": 14,
+      "tile_id": 1,
+      "source_bg_id": 0,
+      "layout": "layouts/101.bin",
+      "source_layout": "Data/Map/101",
+      "layout_sha256": "8ff0660ed2b5a1ac4fa88d970d09f1f336d7ef112cc59921c2df8dde49aa3c0c",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/101-hanh-lang-tren.png",
+      "group": "rung"
+    },
+    {
+      "id": 102,
+      "name": "Hành lang dưới",
+      "width": 48,
+      "height": 15,
+      "tile_id": 3,
+      "source_bg_id": 0,
+      "layout": "layouts/102.bin",
+      "source_layout": "Data/Map/102",
+      "layout_sha256": "48488af8eca5b91acbb3b0bbce469c4b7c329e53bc7d2911d28bd4c0fb603cea",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/102-hanh-lang-duoi.png",
+      "group": "bang-tuyet"
+    },
+    {
+      "id": 103,
+      "name": "Hắc đài",
+      "width": 44,
+      "height": 20,
+      "tile_id": 3,
+      "source_bg_id": 0,
+      "layout": "layouts/103.bin",
+      "source_layout": "Data/Map/103",
+      "layout_sha256": "ed930438195ace45465174440c54da06cce4c268c78813bd65ca9c5ed952a009",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/103-hac-dai.png",
+      "group": "rung"
+    },
+    {
+      "id": 104,
+      "name": "Cắn cứ địa",
+      "width": 20,
+      "height": 15,
+      "tile_id": 3,
+      "source_bg_id": 0,
+      "layout": "layouts/104.bin",
+      "source_layout": "Data/Map/104",
+      "layout_sha256": "15b5c098f210ae82728e433d8577e37bab8c3aadb3f7b97090d42c91ed07f3bf",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/104-can-cu-dia.png",
+      "group": "vo-dai"
+    },
+    {
+      "id": 105,
+      "name": "Tam hợp sơn động",
+      "width": 28,
+      "height": 20,
+      "tile_id": 3,
+      "source_bg_id": 5,
+      "layout": "layouts/105.bin",
+      "source_layout": "Data/Map/105",
+      "layout_sha256": "b49549bc60eaaf53086345a88616ac20d0b049eb2437ba7bcb68d6bc4851689a",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/105-tam-hop-son-dong.png",
+      "group": "bang-tuyet"
+    },
+    {
+      "id": 106,
+      "name": "Long xà động",
+      "width": 42,
+      "height": 29,
+      "tile_id": 3,
+      "source_bg_id": 5,
+      "layout": "layouts/106.bin",
+      "source_layout": "Data/Map/106",
+      "layout_sha256": "3c860b680c8ec1837c2794587ecceb3498358cedf1ea2e0e55c4d6d157e89fca",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/106-long-xa-dong.png",
+      "group": "bang-tuyet"
+    },
+    {
+      "id": 107,
+      "name": "Hoàng xà động",
+      "width": 60,
+      "height": 20,
+      "tile_id": 3,
+      "source_bg_id": 5,
+      "layout": "layouts/107.bin",
+      "source_layout": "Data/Map/107",
+      "layout_sha256": "d8bc6be878245548ea274b1c98f1e7f84fe97af94a23c9102917675e780567f6",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/107-hoang-xa-dong.png",
+      "group": "rung"
+    },
+    {
+      "id": 108,
+      "name": "Xích trùng động",
+      "width": 50,
+      "height": 30,
+      "tile_id": 3,
+      "source_bg_id": 5,
+      "layout": "layouts/108.bin",
+      "source_layout": "Data/Map/108",
+      "layout_sha256": "c32e9232181d592bb3e1b91770c817ab4dbac8638aba9c55409e9af47604f794",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/108-xich-trung-dong.png",
+      "group": "bang-tuyet"
+    },
+    {
+      "id": 109,
+      "name": "Ngân lang động",
+      "width": 46,
+      "height": 22,
+      "tile_id": 3,
+      "source_bg_id": 5,
+      "layout": "layouts/109.bin",
+      "source_layout": "Data/Map/109",
+      "layout_sha256": "2c4a0cdf5f11869c963c7b33e5cca26862ff8db44566aab19552a7757e18dbae",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/109-ngan-lang-dong.png",
+      "group": "bang-tuyet"
+    },
+    {
+      "id": 110,
+      "name": "Khu báo danh",
+      "width": 23,
+      "height": 14,
+      "tile_id": 1,
+      "source_bg_id": 0,
+      "layout": "layouts/110.bin",
+      "source_layout": "Data/Map/110",
+      "layout_sha256": "219083bed8d1af30ccfe3718fe620a1b2617a22c16ef5a00207a2c1c535df259",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/110-khu-bao-danh.png",
+      "group": "vo-dai"
+    },
+    {
+      "id": 111,
+      "name": "Lôi đài",
+      "group": "vo-dai",
+      "study": "Sân võ thấp giữa hai bờ cao, cổng lớn phía sau; mặt sàn và nền hậu cảnh tách biệt.",
+      "width": 32,
+      "height": 18,
+      "tile_id": 2,
+      "source_bg_id": 0,
+      "layout": "layouts/111.bin",
+      "layout_sha256": "448ae895f24f2fb5dcb03f4b1ae406cc884e97c19c1b32851e4dd45838a14538",
+      "source_layout": "Data/Map/111",
+      "image": "originals/111-loi-dai.png",
+      "behind": [],
+      "betwen": [],
+      "front": []
+    },
+    {
+      "id": 112,
+      "name": "Thất thú ải",
+      "width": 50,
+      "height": 26,
+      "tile_id": 3,
+      "source_bg_id": 0,
+      "layout": "layouts/112.bin",
+      "source_layout": "Data/Map/112",
+      "layout_sha256": "e01a484b93b062c8b457fb57e297df90f3f7a64f36ecde624a116a9f4882787f",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/112-that-thu-ai.png",
+      "group": "rung"
+    },
+    {
+      "id": 113,
+      "name": "Khu vực chờ",
+      "width": 20,
+      "height": 18,
+      "tile_id": 2,
+      "source_bg_id": 0,
+      "layout": "layouts/113.bin",
+      "source_layout": "Data/Map/113",
+      "layout_sha256": "fefdb71e60f45d3a9acec048e9f2abcbb4a23fd22feb2a9ce093c9be03dbf17d",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/113-khu-vuc-cho.png",
+      "group": "vo-dai"
+    },
+    {
+      "id": 114,
+      "name": "Thạch không vực",
+      "group": "dao-noi",
+      "study": "Các phiến đá nổi mỏng rải theo chiều cao trên rừng hoa; xem cap và đáy phiến.",
+      "width": 44,
+      "height": 32,
+      "tile_id": 2,
+      "source_bg_id": 0,
+      "layout": "layouts/114.bin",
+      "layout_sha256": "df0bce96381e50bf03c6099d0df87e8c2e7c7df72a508f7110796dd1d11c78ff",
+      "source_layout": "Data/Map/114",
+      "image": "originals/114-thach-khong-vuc.png",
+      "behind": [],
+      "betwen": [],
+      "front": []
+    },
+    {
+      "id": 115,
+      "name": "Sinh tử vực",
+      "group": "gian-me-cung",
+      "study": "Dãy trụ gạch cao thấp tạo nhịp dài; đỉnh dầm, thân cột, chân cột là các mảnh riêng.",
+      "width": 106,
+      "height": 17,
+      "tile_id": 2,
+      "source_bg_id": 0,
+      "layout": "layouts/115.bin",
+      "layout_sha256": "486841217e19de5144ed8d457df803212d1aaac6b6679651a658b7873b8cdfbe",
+      "source_layout": "Data/Map/115",
+      "image": "originals/115-sinh-tu-vuc.png",
+      "behind": [],
+      "betwen": [],
+      "front": []
+    },
+    {
+      "id": 116,
+      "name": "Luân hồi kiếp",
+      "group": "gian-me-cung",
+      "study": "Mê cung gỗ phủ băng với khoang nước ngang; góc gỗ và mép băng cần đọc riêng.",
+      "width": 46,
+      "height": 31,
+      "tile_id": 3,
+      "source_bg_id": 0,
+      "layout": "layouts/116.bin",
+      "layout_sha256": "6a924c85f8e911507f757e6c95179db4c41c34c8f77f3a2afc407f68df40187c",
+      "source_layout": "Data/Map/116",
+      "image": "originals/116-luan-hoi-kiep.png",
+      "behind": [],
+      "betwen": [],
+      "front": []
+    },
+    {
+      "id": 118,
+      "name": "Báo danh gia tộc",
+      "width": 20,
+      "height": 18,
+      "tile_id": 2,
+      "source_bg_id": 0,
+      "layout": "layouts/118.bin",
+      "source_layout": "Data/Map/118",
+      "layout_sha256": "bd0ad7f373a144b095fabc2cb46f8f5d3a2a6e43437a7612703fb907f0f5a10a",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "source_tile_id": 0,
+      "atlas_matches": [
+        98,
+        131
+      ],
+      "image": "originals/118-bao-danh-gia-toc.png",
+      "group": "vo-dai"
+    },
+    {
+      "id": 119,
+      "name": "Báo danh gia tộc",
+      "width": 20,
+      "height": 15,
+      "tile_id": 3,
+      "source_bg_id": 0,
+      "layout": "layouts/119.bin",
+      "source_layout": "Data/Map/119",
+      "layout_sha256": "15b5c098f210ae82728e433d8577e37bab8c3aadb3f7b97090d42c91ed07f3bf",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "source_tile_id": 0,
+      "atlas_matches": [
+        104,
+        132
+      ],
+      "image": "originals/119-bao-danh-gia-toc.png",
+      "group": "vo-dai"
+    },
+    {
+      "id": 125,
+      "name": "Độc phong sơn",
+      "width": 50,
+      "height": 30,
+      "tile_id": 2,
+      "source_bg_id": 0,
+      "layout": "layouts/125.bin",
+      "source_layout": "Data/Map/125",
+      "layout_sha256": "c2d7004bc3e1aad2167f60547b8c5cf14339e78aa1b9a69c2dc747508bcb9d6a",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/125-doc-phong-son.png",
+      "group": "nui-vom"
+    },
+    {
+      "id": 126,
+      "name": "Địa trùng sơn",
+      "width": 60,
+      "height": 21,
+      "tile_id": 2,
+      "source_bg_id": 0,
+      "layout": "layouts/126.bin",
+      "source_layout": "Data/Map/126",
+      "layout_sha256": "d682177a06f58b57b0ffb36756c075044ac298082d51f7c4234435ede653a695",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/126-dia-trung-son.png",
+      "group": "song-thac"
+    },
+    {
+      "id": 127,
+      "name": "Mộc hỏa vực",
+      "width": 50,
+      "height": 20,
+      "tile_id": 2,
+      "source_bg_id": 0,
+      "layout": "layouts/127.bin",
+      "source_layout": "Data/Map/127",
+      "layout_sha256": "83db3346b2e7049f180800d5a0401d0350a0028b801f67d8e83af945081bee9d",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/127-moc-hoa-vuc.png",
+      "group": "gian-me-cung"
+    },
+    {
+      "id": 128,
+      "name": "Sơn vương trại",
+      "width": 60,
+      "height": 33,
+      "tile_id": 2,
+      "source_bg_id": 0,
+      "layout": "layouts/128.bin",
+      "source_layout": "Data/Map/128",
+      "layout_sha256": "6c5248f36724c42d9a369777e4714d6ad24122f902629b4163dc188c0ca64da1",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/128-son-vuong-trai.png",
+      "group": "nui-vom"
+    },
+    {
+      "id": 129,
+      "name": "Lôi đài",
+      "width": 23,
+      "height": 14,
+      "tile_id": 1,
+      "source_bg_id": 0,
+      "layout": "layouts/129.bin",
+      "source_layout": "Data/Map/129",
+      "layout_sha256": "219083bed8d1af30ccfe3718fe620a1b2617a22c16ef5a00207a2c1c535df259",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "source_tile_id": 0,
+      "atlas_matches": [
+        110,
+        133
+      ],
+      "image": "originals/129-loi-dai.png",
+      "group": "vo-dai"
+    },
+    {
+      "id": 130,
+      "name": "Kẹo chiến",
+      "width": 92,
+      "height": 12,
+      "tile_id": 1,
+      "source_bg_id": 0,
+      "layout": "layouts/130.bin",
+      "source_layout": "Data/Map/130",
+      "layout_sha256": "d7db088aea8a08c7c2ad9cd0ac9bd83e474008ee8272e0af5c656a644d2a7c5c",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/130-keo-chien.png",
+      "group": "rung"
+    },
+    {
+      "id": 131,
+      "name": "Kẹo trắng",
+      "width": 20,
+      "height": 18,
+      "tile_id": 2,
+      "source_bg_id": 0,
+      "layout": "layouts/131.bin",
+      "source_layout": "Data/Map/131",
+      "layout_sha256": "bd0ad7f373a144b095fabc2cb46f8f5d3a2a6e43437a7612703fb907f0f5a10a",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/131-keo-trang.png",
+      "group": "vo-dai"
+    },
+    {
+      "id": 132,
+      "name": "Kẹo đen",
+      "width": 20,
+      "height": 15,
+      "tile_id": 3,
+      "source_bg_id": 0,
+      "layout": "layouts/132.bin",
+      "source_layout": "Data/Map/132",
+      "layout_sha256": "15b5c098f210ae82728e433d8577e37bab8c3aadb3f7b97090d42c91ed07f3bf",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/132-keo-den.png",
+      "group": "vo-dai"
+    },
+    {
+      "id": 133,
+      "name": "Phòng chờ",
+      "width": 23,
+      "height": 14,
+      "tile_id": 1,
+      "source_bg_id": 0,
+      "layout": "layouts/133.bin",
+      "source_layout": "Data/Map/133",
+      "layout_sha256": "219083bed8d1af30ccfe3718fe620a1b2617a22c16ef5a00207a2c1c535df259",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/133-phong-cho.png",
+      "group": "vo-dai"
+    },
+    {
+      "id": 134,
+      "name": "Núi Doragon",
+      "width": 44,
+      "height": 32,
+      "tile_id": 1,
+      "source_bg_id": 0,
+      "layout": "layouts/134.bin",
+      "source_layout": "Data/Map/134",
+      "layout_sha256": "38b3f0548daacfe1f3aea68feaca23347e0b8990f39bf96c504418ca64237fa5",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/134-nui-doragon.png",
+      "group": "rung"
+    },
+    {
+      "id": 135,
+      "name": "Rừng Majo",
+      "width": 110,
+      "height": 15,
+      "tile_id": 2,
+      "source_bg_id": 0,
+      "layout": "layouts/135.bin",
+      "source_layout": "Data/Map/135",
+      "layout_sha256": "a495a136d8a13e717b1ad61af2145b23bd6b94a8b25ce79a1e75601dc678dfa8",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/135-rung-majo.png",
+      "group": "rung"
+    },
+    {
+      "id": 136,
+      "name": "Vực Yunikoon",
+      "group": "gian-me-cung",
+      "study": "Vực đứng nhiều tầng giàn/cột bên dưới một tầng đất và sàn treo phía trên.",
+      "width": 44,
+      "height": 51,
+      "tile_id": 2,
+      "source_bg_id": 10,
+      "layout": "layouts/136.bin",
+      "layout_sha256": "77ca07c23991ec77da4fb4dddd4ac441a575ee71c8910d984109a09995d1ae68",
+      "source_layout": "Data/Map/136",
+      "image": "originals/136-vuc-yunikoon.png",
+      "behind": [],
+      "betwen": [],
+      "front": []
+    },
+    {
+      "id": 137,
+      "name": "Động Kingu",
+      "width": 120,
+      "height": 20,
+      "tile_id": 3,
+      "source_bg_id": 5,
+      "layout": "layouts/137.bin",
+      "source_layout": "Data/Map/137",
+      "layout_sha256": "10d4c421dace926421deab703db60d530197a4f184940d1c8f5ad95f241c5aca",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/137-dong-kingu.png",
+      "group": "hang-dung-nham"
+    },
+    {
+      "id": 138,
+      "name": "Làng Fearri",
+      "width": 52,
+      "height": 20,
+      "tile_id": 3,
+      "source_bg_id": 0,
+      "layout": "layouts/138.bin",
+      "source_layout": "Data/Map/138",
+      "layout_sha256": "d4f5de0661e5beab9bfcf8fce6c35ead856d731e177c45a129a02c4d1384ec4c",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/138-lang-fearri.png",
+      "group": "lang-den"
+    },
+    {
+      "id": 139,
+      "name": "Quỷ Sơn",
+      "group": "co-vuc",
+      "study": "Cây khô, bia đá, cầu đá mỏng trên khe và nước; góc đáy vát tạo khoảng rỗng.",
+      "width": 60,
+      "height": 42,
+      "tile_id": 4,
+      "source_bg_id": 13,
+      "layout": "layouts/139.bin",
+      "layout_sha256": "88b56ab88f14c0fb73eede4071e3d939c08515a1e617de205485fa39fe630bb2",
+      "source_layout": "Data/Map/139",
+      "image": "originals/139-quy-son.png",
+      "behind": [
+        {
+          "x": 15,
+          "y": 15,
+          "id": 1
+        },
+        {
+          "x": 12,
+          "y": 26,
+          "id": 0
+        },
+        {
+          "x": 49,
+          "y": 20,
+          "id": 0
+        },
+        {
+          "x": 54,
+          "y": 21,
+          "id": 6
+        }
+      ],
+      "betwen": [
+        {
+          "x": 32,
+          "y": 15,
+          "id": 1
+        },
+        {
+          "x": 36,
+          "y": 35,
+          "id": 1
+        },
+        {
+          "x": 13,
+          "y": 26,
+          "id": 2
+        },
+        {
+          "x": 10,
+          "y": 26,
+          "id": 3
+        },
+        {
+          "x": 15,
+          "y": 36,
+          "id": 0
+        },
+        {
+          "x": 26,
+          "y": 26,
+          "id": 0
+        },
+        {
+          "x": 28,
+          "y": 22,
+          "id": 0
+        },
+        {
+          "x": 24,
+          "y": 19,
+          "id": 0
+        },
+        {
+          "x": 32,
+          "y": 24,
+          "id": 0
+        },
+        {
+          "x": 52,
+          "y": 33,
+          "id": 0
+        },
+        {
+          "x": 54,
+          "y": 26,
+          "id": 0
+        },
+        {
+          "x": 45,
+          "y": 15,
+          "id": 0
+        },
+        {
+          "x": 3,
+          "y": 15,
+          "id": 2
+        },
+        {
+          "x": 43,
+          "y": 15,
+          "id": 2
+        },
+        {
+          "x": 40,
+          "y": 15,
+          "id": 8
+        },
+        {
+          "x": 48,
+          "y": 20,
+          "id": 5
+        },
+        {
+          "x": 20,
+          "y": 32,
+          "id": 0
+        },
+        {
+          "x": 22,
+          "y": 13,
+          "id": 0
+        },
+        {
+          "x": 49,
+          "y": 22,
+          "id": 0
+        },
+        {
+          "x": 58,
+          "y": 35,
+          "id": 0
+        },
+        {
+          "x": 24,
+          "y": 37,
+          "id": 0
+        },
+        {
+          "x": 54,
+          "y": 30,
+          "id": 6
+        }
+      ],
+      "front": [
+        {
+          "x": 47,
+          "y": 35,
+          "id": 2
+        },
+        {
+          "x": 24,
+          "y": 26,
+          "id": 3
+        },
+        {
+          "x": 19,
+          "y": 37,
+          "id": 3
+        },
+        {
+          "x": 33,
+          "y": 37,
+          "id": 2
+        },
+        {
+          "x": 10,
+          "y": 38,
+          "id": 6
+        },
+        {
+          "x": 8,
+          "y": 38,
+          "id": 5
+        }
+      ]
+    },
+    {
+      "id": 140,
+      "name": "Sơn Hải Vực",
+      "width": 60,
+      "height": 45,
+      "tile_id": 4,
+      "source_bg_id": 13,
+      "layout": "layouts/140.bin",
+      "source_layout": "Data/Map/140",
+      "layout_sha256": "9fa2d79d39d7990f19165cac5abe95d21913f6e17622e121f71a02007d74fdab",
+      "behind": [
+        {
+          "x": 3,
+          "y": 17,
+          "id": 4
+        },
+        {
+          "x": 49,
+          "y": 10,
+          "id": 4
+        },
+        {
+          "x": 13,
+          "y": 14,
+          "id": 5
+        },
+        {
+          "x": 53,
+          "y": 13,
+          "id": 6
+        },
+        {
+          "x": 30,
+          "y": 34,
+          "id": 4
+        },
+        {
+          "x": 27,
+          "y": 33,
+          "id": 15
+        }
+      ],
+      "betwen": [
+        {
+          "x": 12,
+          "y": 39,
+          "id": 6
+        },
+        {
+          "x": 11,
+          "y": 37,
+          "id": 0
+        },
+        {
+          "x": 9,
+          "y": 39,
+          "id": 5
+        },
+        {
+          "x": 54,
+          "y": 37,
+          "id": 6
+        },
+        {
+          "x": 51,
+          "y": 32,
+          "id": 5
+        },
+        {
+          "x": 41,
+          "y": 26,
+          "id": 5
+        },
+        {
+          "x": 40,
+          "y": 17,
+          "id": 5
+        },
+        {
+          "x": 36,
+          "y": 17,
+          "id": 8
+        },
+        {
+          "x": 56,
+          "y": 13,
+          "id": 8
+        },
+        {
+          "x": 10,
+          "y": 14,
+          "id": 0
+        },
+        {
+          "x": 1,
+          "y": 25,
+          "id": 0
+        },
+        {
+          "x": 46,
+          "y": 29,
+          "id": 0
+        },
+        {
+          "x": 52,
+          "y": 23,
+          "id": 0
+        },
+        {
+          "x": 47,
+          "y": 13,
+          "id": 0
+        },
+        {
+          "x": 9,
+          "y": 11,
+          "id": 2
+        },
+        {
+          "x": 36,
+          "y": 34,
+          "id": 8
+        },
+        {
+          "x": 3,
+          "y": 33,
+          "id": 2
+        },
+        {
+          "x": 6,
+          "y": 33,
+          "id": 0
+        },
+        {
+          "x": 21,
+          "y": 29,
+          "id": 0
+        },
+        {
+          "x": 14,
+          "y": 25,
+          "id": 0
+        },
+        {
+          "x": 55,
+          "y": 18,
+          "id": 0
+        },
+        {
+          "x": 48,
+          "y": 20,
+          "id": 6
+        },
+        {
+          "x": 10,
+          "y": 23,
+          "id": 6
+        },
+        {
+          "x": 55,
+          "y": 33,
+          "id": 5
+        }
+      ],
+      "front": [
+        {
+          "x": 17,
+          "y": 17,
+          "id": 8
+        },
+        {
+          "x": 46,
+          "y": 23,
+          "id": 4
+        },
+        {
+          "x": 57,
+          "y": 26,
+          "id": 4
+        },
+        {
+          "x": 16,
+          "y": 25,
+          "id": 4
+        },
+        {
+          "x": 9,
+          "y": 36,
+          "id": 5
+        },
+        {
+          "x": 9,
+          "y": 33,
+          "id": 5
+        },
+        {
+          "x": 12,
+          "y": 35,
+          "id": 6
+        },
+        {
+          "x": 12,
+          "y": 31,
+          "id": 5
+        },
+        {
+          "x": 12,
+          "y": 42,
+          "id": 5
+        },
+        {
+          "x": 9,
+          "y": 42,
+          "id": 6
+        },
+        {
+          "x": 2,
+          "y": 42,
+          "id": 6
+        },
+        {
+          "x": 20,
+          "y": 31,
+          "id": 5
+        },
+        {
+          "x": 20,
+          "y": 28,
+          "id": 5
+        },
+        {
+          "x": 4,
+          "y": 30,
+          "id": 5
+        },
+        {
+          "x": 4,
+          "y": 27,
+          "id": 5
+        },
+        {
+          "x": 4,
+          "y": 24,
+          "id": 5
+        },
+        {
+          "x": 5,
+          "y": 28,
+          "id": 6
+        },
+        {
+          "x": 5,
+          "y": 31,
+          "id": 6
+        },
+        {
+          "x": 22,
+          "y": 30,
+          "id": 6
+        },
+        {
+          "x": 22,
+          "y": 33,
+          "id": 5
+        },
+        {
+          "x": 21,
+          "y": 34,
+          "id": 5
+        },
+        {
+          "x": 44,
+          "y": 39,
+          "id": 4
+        },
+        {
+          "x": 48,
+          "y": 37,
+          "id": 5
+        }
+      ],
+      "image": "originals/140-son-hai-vuc.png",
+      "group": "co-vuc"
+    },
+    {
+      "id": 141,
+      "name": "Đoạn Sơn",
+      "group": "co-vuc",
+      "study": "Đất đá nâu thành các vòm liên tiếp; cây lớn, rễ và thân vòm nối thành khối.",
+      "width": 72,
+      "height": 42,
+      "tile_id": 4,
+      "source_bg_id": 16,
+      "layout": "layouts/141.bin",
+      "layout_sha256": "249dc0c43508de93e99c6825ad13061e9754a288f7bf77446325f4e6aa35608e",
+      "source_layout": "Data/Map/141",
+      "image": "originals/141-doan-son.png",
+      "behind": [
+        {
+          "x": 31,
+          "y": 38,
+          "id": 8
+        },
+        {
+          "x": 9,
+          "y": 34,
+          "id": 8
+        },
+        {
+          "x": 6,
+          "y": 34,
+          "id": 5
+        },
+        {
+          "x": 22,
+          "y": 38,
+          "id": 5
+        },
+        {
+          "x": 15,
+          "y": 11,
+          "id": 8
+        },
+        {
+          "x": 29,
+          "y": 18,
+          "id": 5
+        },
+        {
+          "x": 21,
+          "y": 13,
+          "id": 6
+        },
+        {
+          "x": 40,
+          "y": 21,
+          "id": 5
+        },
+        {
+          "x": 43,
+          "y": 24,
+          "id": 5
+        }
+      ],
+      "betwen": [
+        {
+          "x": 68,
+          "y": 24,
+          "id": 4
+        },
+        {
+          "x": 49,
+          "y": 24,
+          "id": 8
+        },
+        {
+          "x": 60,
+          "y": 24,
+          "id": 8
+        },
+        {
+          "x": 64,
+          "y": 31,
+          "id": 6
+        },
+        {
+          "x": 50,
+          "y": 37,
+          "id": 6
+        },
+        {
+          "x": 59,
+          "y": 37,
+          "id": 6
+        },
+        {
+          "x": 55,
+          "y": 37,
+          "id": 5
+        },
+        {
+          "x": 69,
+          "y": 29,
+          "id": 0
+        },
+        {
+          "x": 1,
+          "y": 34,
+          "id": 0
+        },
+        {
+          "x": 37,
+          "y": 29,
+          "id": 8
+        },
+        {
+          "x": 63,
+          "y": 37,
+          "id": 15
+        },
+        {
+          "x": 64,
+          "y": 37,
+          "id": 15
+        },
+        {
+          "x": 31,
+          "y": 23,
+          "id": 15
+        },
+        {
+          "x": 44,
+          "y": 37,
+          "id": 15
+        },
+        {
+          "x": 45,
+          "y": 31,
+          "id": 17
+        }
+      ],
+      "front": [
+        {
+          "x": 35,
+          "y": 20,
+          "id": 4
+        },
+        {
+          "x": 25,
+          "y": 15,
+          "id": 4
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "id": 4
+        },
+        {
+          "x": 14,
+          "y": 20,
+          "id": 4
+        },
+        {
+          "x": 6,
+          "y": 23,
+          "id": 4
+        },
+        {
+          "x": 17,
+          "y": 37,
+          "id": 4
+        },
+        {
+          "x": 68,
+          "y": 37,
+          "id": 5
+        },
+        {
+          "x": 14,
+          "y": 28,
+          "id": 5
+        },
+        {
+          "x": 11,
+          "y": 23,
+          "id": 6
+        },
+        {
+          "x": 8,
+          "y": 25,
+          "id": 6
+        },
+        {
+          "x": 8,
+          "y": 16,
+          "id": 5
+        },
+        {
+          "x": 22,
+          "y": 23,
+          "id": 5
+        },
+        {
+          "x": 24,
+          "y": 23,
+          "id": 6
+        },
+        {
+          "x": 20,
+          "y": 20,
+          "id": 6
+        },
+        {
+          "x": 19,
+          "y": 23,
+          "id": 5
+        },
+        {
+          "x": 18,
+          "y": 19,
+          "id": 5
+        },
+        {
+          "x": 68,
+          "y": 34,
+          "id": 6
+        },
+        {
+          "x": 34,
+          "y": 38,
+          "id": 4
+        },
+        {
+          "x": 26,
+          "y": 38,
+          "id": 2
+        },
+        {
+          "x": 45,
+          "y": 24,
+          "id": 4
+        },
+        {
+          "x": 43,
+          "y": 37,
+          "id": 4
+        }
+      ]
+    },
+    {
+      "id": 142,
+      "name": "Đảo Quỷ",
+      "group": "co-vuc",
+      "study": "Các đảo thấp giữa mặt nước, cây chết và dây leo; nhịp cảnh thoáng hơn map vực.",
+      "width": 90,
+      "height": 29,
+      "tile_id": 4,
+      "source_bg_id": 14,
+      "layout": "layouts/142.bin",
+      "layout_sha256": "1153bb4648b73836b2ac052aab1c3eb1ec2a7318c6bf9f5b2b9e5f0d51b64a2c",
+      "source_layout": "Data/Map/142",
+      "image": "originals/142-dao-quy.png",
+      "behind": [
+        {
+          "x": 2,
+          "y": 10,
+          "id": 8
+        },
+        {
+          "x": 7,
+          "y": 12,
+          "id": 8
+        },
+        {
+          "x": 9,
+          "y": 12,
+          "id": 8
+        },
+        {
+          "x": 11,
+          "y": 12,
+          "id": 8
+        },
+        {
+          "x": 19,
+          "y": 23,
+          "id": 8
+        },
+        {
+          "x": 21,
+          "y": 23,
+          "id": 8
+        },
+        {
+          "x": 23,
+          "y": 23,
+          "id": 8
+        },
+        {
+          "x": 42,
+          "y": 22,
+          "id": 8
+        },
+        {
+          "x": 45,
+          "y": 19,
+          "id": 8
+        },
+        {
+          "x": 48,
+          "y": 18,
+          "id": 8
+        },
+        {
+          "x": 51,
+          "y": 19,
+          "id": 8
+        },
+        {
+          "x": 54,
+          "y": 22,
+          "id": 8
+        },
+        {
+          "x": 73,
+          "y": 24,
+          "id": 8
+        },
+        {
+          "x": 79,
+          "y": 12,
+          "id": 8
+        },
+        {
+          "x": 81,
+          "y": 12,
+          "id": 8
+        },
+        {
+          "x": 83,
+          "y": 12,
+          "id": 8
+        },
+        {
+          "x": 87,
+          "y": 15,
+          "id": 8
+        },
+        {
+          "x": 17,
+          "y": 23,
+          "id": 6
+        },
+        {
+          "x": 13,
+          "y": 14,
+          "id": 6
+        },
+        {
+          "x": 15,
+          "y": 18,
+          "id": 6
+        },
+        {
+          "x": 4,
+          "y": 12,
+          "id": 6
+        },
+        {
+          "x": 75,
+          "y": 24,
+          "id": 5
+        },
+        {
+          "x": 85,
+          "y": 16,
+          "id": 5
+        }
+      ],
+      "betwen": [
+        {
+          "x": 48,
+          "y": 21,
+          "id": 12
+        },
+        {
+          "x": 51,
+          "y": 24,
+          "id": 0
+        },
+        {
+          "x": 45,
+          "y": 24,
+          "id": 0
+        },
+        {
+          "x": 10,
+          "y": 17,
+          "id": 0
+        },
+        {
+          "x": 2,
+          "y": 24,
+          "id": 0
+        },
+        {
+          "x": 87,
+          "y": 23,
+          "id": 0
+        },
+        {
+          "x": 77,
+          "y": 22,
+          "id": 0
+        },
+        {
+          "x": 76,
+          "y": 17,
+          "id": 17
+        },
+        {
+          "x": 86,
+          "y": 20,
+          "id": 17
+        },
+        {
+          "x": 84,
+          "y": 18,
+          "id": 17
+        },
+        {
+          "x": 80,
+          "y": 14,
+          "id": 17
+        },
+        {
+          "x": 83,
+          "y": 23,
+          "id": 17
+        },
+        {
+          "x": 82,
+          "y": 24,
+          "id": 0
+        }
+      ],
+      "front": [
+        {
+          "x": 5,
+          "y": 21,
+          "id": 4
+        },
+        {
+          "x": 51,
+          "y": 25,
+          "id": 6
+        },
+        {
+          "x": 45,
+          "y": 25,
+          "id": 5
+        },
+        {
+          "x": 45,
+          "y": 22,
+          "id": 5
+        },
+        {
+          "x": 79,
+          "y": 22,
+          "id": 4
+        },
+        {
+          "x": 15,
+          "y": 25,
+          "id": 4
+        },
+        {
+          "x": 6,
+          "y": 25,
+          "id": 2
+        }
+      ]
+    },
+    {
+      "id": 143,
+      "name": "Sinh Tử Kiều",
+      "group": "co-vuc",
+      "study": "Hệ cầu/khối đất nhiều tầng ngang trên nước; xem mặt trên, trụ và đáy dầm đất.",
+      "width": 70,
+      "height": 35,
+      "tile_id": 4,
+      "source_bg_id": 16,
+      "layout": "layouts/143.bin",
+      "layout_sha256": "2583c4302e2d3fdbd61e143a3b192b1ad4539f463421665bb9331cb6c7abf676",
+      "source_layout": "Data/Map/143",
+      "image": "originals/143-sinh-tu-kieu.png",
+      "behind": [
+        {
+          "x": 13,
+          "y": 10,
+          "id": 4
+        },
+        {
+          "x": 5,
+          "y": 13,
+          "id": 4
+        },
+        {
+          "x": 35,
+          "y": 11,
+          "id": 4
+        },
+        {
+          "x": 60,
+          "y": 17,
+          "id": 4
+        },
+        {
+          "x": 66,
+          "y": 19,
+          "id": 4
+        },
+        {
+          "x": 47,
+          "y": 9,
+          "id": 2
+        },
+        {
+          "x": 25,
+          "y": 12,
+          "id": 2
+        },
+        {
+          "x": 54,
+          "y": 16,
+          "id": 8
+        },
+        {
+          "x": 10,
+          "y": 28,
+          "id": 8
+        },
+        {
+          "x": 24,
+          "y": 28,
+          "id": 8
+        },
+        {
+          "x": 33,
+          "y": 28,
+          "id": 8
+        },
+        {
+          "x": 48,
+          "y": 28,
+          "id": 8
+        },
+        {
+          "x": 41,
+          "y": 12,
+          "id": 6
+        },
+        {
+          "x": 19,
+          "y": 12,
+          "id": 5
+        },
+        {
+          "x": 22,
+          "y": 12,
+          "id": 6
+        },
+        {
+          "x": 56,
+          "y": 19,
+          "id": 6
+        },
+        {
+          "x": 17,
+          "y": 29,
+          "id": 4
+        },
+        {
+          "x": 62,
+          "y": 30,
+          "id": 6
+        },
+        {
+          "x": 60,
+          "y": 31,
+          "id": 6
+        },
+        {
+          "x": 58,
+          "y": 30,
+          "id": 5
+        },
+        {
+          "x": 34,
+          "y": 31,
+          "id": 5
+        },
+        {
+          "x": 43,
+          "y": 31,
+          "id": 5
+        },
+        {
+          "x": 37,
+          "y": 31,
+          "id": 6
+        },
+        {
+          "x": 45,
+          "y": 30,
+          "id": 6
+        }
+      ],
+      "betwen": [
+        {
+          "x": 49,
+          "y": 19,
+          "id": 0
+        },
+        {
+          "x": 64,
+          "y": 19,
+          "id": 0
+        },
+        {
+          "x": 67,
+          "y": 28,
+          "id": 0
+        },
+        {
+          "x": 2,
+          "y": 28,
+          "id": 0
+        },
+        {
+          "x": 9,
+          "y": 12,
+          "id": 5
+        },
+        {
+          "x": 58,
+          "y": 22,
+          "id": 0
+        },
+        {
+          "x": 3,
+          "y": 17,
+          "id": 15
+        },
+        {
+          "x": 1,
+          "y": 19,
+          "id": 15
+        },
+        {
+          "x": 68,
+          "y": 22,
+          "id": 17
+        },
+        {
+          "x": 67,
+          "y": 22,
+          "id": 17
+        },
+        {
+          "x": 52,
+          "y": 19,
+          "id": 17
+        }
+      ],
+      "front": [
+        {
+          "x": 9,
+          "y": 19,
+          "id": 4
+        },
+        {
+          "x": 27,
+          "y": 19,
+          "id": 4
+        },
+        {
+          "x": 50,
+          "y": 19,
+          "id": 4
+        },
+        {
+          "x": 54,
+          "y": 28,
+          "id": 4
+        }
+      ]
+    },
+    {
+      "id": 144,
+      "name": "Nhân Duyên Lộ",
+      "group": "dao-noi",
+      "study": "Các bệ đất nâu dạng bàn trên trụ hẹp; đáy vát và góc nối trụ rất rõ.",
+      "width": 120,
+      "height": 24,
+      "tile_id": 4,
+      "source_bg_id": 16,
+      "layout": "layouts/144.bin",
+      "layout_sha256": "75894f0ceefe771462a068da7b1d0fbf5a235f37ea9cdb879b96926225f45beb",
+      "source_layout": "Data/Map/144",
+      "image": "originals/144-nhan-duyen-lo.png",
+      "behind": [
+        {
+          "x": 4,
+          "y": 10,
+          "id": 7
+        },
+        {
+          "x": 23,
+          "y": 10,
+          "id": 7
+        },
+        {
+          "x": 41,
+          "y": 11,
+          "id": 7
+        },
+        {
+          "x": 61,
+          "y": 11,
+          "id": 7
+        },
+        {
+          "x": 81,
+          "y": 11,
+          "id": 7
+        },
+        {
+          "x": 97,
+          "y": 10,
+          "id": 7
+        },
+        {
+          "x": 11,
+          "y": 18,
+          "id": 8
+        },
+        {
+          "x": 50,
+          "y": 8,
+          "id": 8
+        },
+        {
+          "x": 70,
+          "y": 8,
+          "id": 8
+        },
+        {
+          "x": 117,
+          "y": 14,
+          "id": 8
+        }
+      ],
+      "betwen": [
+        {
+          "x": 112,
+          "y": 19,
+          "id": 17
+        },
+        {
+          "x": 101,
+          "y": 11,
+          "id": 17
+        },
+        {
+          "x": 102,
+          "y": 11,
+          "id": 17
+        },
+        {
+          "x": 1,
+          "y": 14,
+          "id": 17
+        },
+        {
+          "x": 22,
+          "y": 18,
+          "id": 18
+        },
+        {
+          "x": 32,
+          "y": 15,
+          "id": 18
+        },
+        {
+          "x": 68,
+          "y": 8,
+          "id": 18
+        },
+        {
+          "x": 102,
+          "y": 8,
+          "id": 18
+        },
+        {
+          "x": 118,
+          "y": 20,
+          "id": 18
+        },
+        {
+          "x": 111,
+          "y": 12,
+          "id": 19
+        },
+        {
+          "x": 91,
+          "y": 11,
+          "id": 19
+        },
+        {
+          "x": 107,
+          "y": 14,
+          "id": 19
+        },
+        {
+          "x": 88,
+          "y": 18,
+          "id": 19
+        },
+        {
+          "x": 80,
+          "y": 18,
+          "id": 19
+        },
+        {
+          "x": 74,
+          "y": 20,
+          "id": 19
+        },
+        {
+          "x": 74,
+          "y": 11,
+          "id": 19
+        },
+        {
+          "x": 54,
+          "y": 11,
+          "id": 19
+        },
+        {
+          "x": 37,
+          "y": 9,
+          "id": 19
+        }
+      ],
+      "front": [
+        {
+          "x": 14,
+          "y": 20,
+          "id": 7
+        },
+        {
+          "x": 32,
+          "y": 20,
+          "id": 7
+        },
+        {
+          "x": 50,
+          "y": 20,
+          "id": 7
+        },
+        {
+          "x": 68,
+          "y": 20,
+          "id": 7
+        },
+        {
+          "x": 90,
+          "y": 20,
+          "id": 7
+        },
+        {
+          "x": 109,
+          "y": 20,
+          "id": 7
+        }
+      ]
+    },
+    {
+      "id": 145,
+      "name": "Hoang Trấn",
+      "group": "co-vuc",
+      "study": "Tường thành rêu đổ, mép vỡ, lỗ hổng và thang; tách viền trên, ruột và đáy.",
+      "width": 80,
+      "height": 25,
+      "tile_id": 4,
+      "source_bg_id": 13,
+      "layout": "layouts/145.bin",
+      "layout_sha256": "c9e6eaa194a35a266aa7bf8f3c4b0f3af693384b9bfe38827e3d63063af05a57",
+      "source_layout": "Data/Map/145",
+      "image": "originals/145-hoang-tran.png",
+      "behind": [
+        {
+          "x": 35,
+          "y": 10,
+          "id": 7
+        },
+        {
+          "x": 5,
+          "y": 12,
+          "id": 7
+        },
+        {
+          "x": 10,
+          "y": 12,
+          "id": 7
+        }
+      ],
+      "betwen": [
+        {
+          "x": 7,
+          "y": 21,
+          "id": 8
+        },
+        {
+          "x": 18,
+          "y": 21,
+          "id": 8
+        },
+        {
+          "x": 25,
+          "y": 21,
+          "id": 7
+        },
+        {
+          "x": 44,
+          "y": 18,
+          "id": 7
+        },
+        {
+          "x": 71,
+          "y": 21,
+          "id": 17
+        },
+        {
+          "x": 53,
+          "y": 21,
+          "id": 17
+        },
+        {
+          "x": 52,
+          "y": 21,
+          "id": 17
+        },
+        {
+          "x": 38,
+          "y": 18,
+          "id": 17
+        },
+        {
+          "x": 29,
+          "y": 21,
+          "id": 17
+        },
+        {
+          "x": 30,
+          "y": 21,
+          "id": 17
+        },
+        {
+          "x": 1,
+          "y": 21,
+          "id": 17
+        },
+        {
+          "x": 77,
+          "y": 14,
+          "id": 13
+        },
+        {
+          "x": 2,
+          "y": 15,
+          "id": 13
+        },
+        {
+          "x": 14,
+          "y": 21,
+          "id": 0
+        },
+        {
+          "x": 69,
+          "y": 7,
+          "id": 0
+        },
+        {
+          "x": 74,
+          "y": 21,
+          "id": 0
+        },
+        {
+          "x": 41,
+          "y": 21,
+          "id": 0
+        },
+        {
+          "x": 40,
+          "y": 17,
+          "id": 17
+        },
+        {
+          "x": 41,
+          "y": 17,
+          "id": 17
+        },
+        {
+          "x": 67,
+          "y": 7,
+          "id": 7
+        },
+        {
+          "x": 60,
+          "y": 7,
+          "id": 7
+        }
+      ],
+      "front": [
+        {
+          "x": 56,
+          "y": 21,
+          "id": 7
+        }
+      ]
+    },
+    {
+      "id": 146,
+      "name": "Mài Tâm Lộ",
+      "width": 90,
+      "height": 30,
+      "tile_id": 4,
+      "source_bg_id": 13,
+      "layout": "layouts/146.bin",
+      "source_layout": "Data/Map/146",
+      "layout_sha256": "b4dc379c33a21e2aad71775a54d3fc5b2fe659391ab420c79b49c299dbce22e6",
+      "behind": [
+        {
+          "x": 17,
+          "y": 26,
+          "id": 9
+        },
+        {
+          "x": 35,
+          "y": 26,
+          "id": 9
+        },
+        {
+          "x": 13,
+          "y": 26,
+          "id": 15
+        },
+        {
+          "x": 14,
+          "y": 26,
+          "id": 15
+        },
+        {
+          "x": 28,
+          "y": 26,
+          "id": 13
+        }
+      ],
+      "betwen": [
+        {
+          "x": 71,
+          "y": 26,
+          "id": 19
+        },
+        {
+          "x": 85,
+          "y": 26,
+          "id": 18
+        },
+        {
+          "x": 61,
+          "y": 26,
+          "id": 18
+        },
+        {
+          "x": 1,
+          "y": 26,
+          "id": 15
+        },
+        {
+          "x": 4,
+          "y": 23,
+          "id": 15
+        },
+        {
+          "x": 8,
+          "y": 26,
+          "id": 15
+        },
+        {
+          "x": 2,
+          "y": 26,
+          "id": 13
+        },
+        {
+          "x": 5,
+          "y": 18,
+          "id": 7
+        },
+        {
+          "x": 20,
+          "y": 11,
+          "id": 7
+        },
+        {
+          "x": 37,
+          "y": 13,
+          "id": 7
+        },
+        {
+          "x": 85,
+          "y": 16,
+          "id": 7
+        },
+        {
+          "x": 9,
+          "y": 26,
+          "id": 8
+        },
+        {
+          "x": 22,
+          "y": 11,
+          "id": 13
+        },
+        {
+          "x": 29,
+          "y": 14,
+          "id": 0
+        },
+        {
+          "x": 62,
+          "y": 13,
+          "id": 0
+        },
+        {
+          "x": 87,
+          "y": 16,
+          "id": 0
+        },
+        {
+          "x": 39,
+          "y": 13,
+          "id": 17
+        },
+        {
+          "x": 74,
+          "y": 26,
+          "id": 17
+        },
+        {
+          "x": 45,
+          "y": 13,
+          "id": 19
+        },
+        {
+          "x": 47,
+          "y": 13,
+          "id": 19
+        },
+        {
+          "x": 49,
+          "y": 13,
+          "id": 19
+        },
+        {
+          "x": 43,
+          "y": 7,
+          "id": 17
+        },
+        {
+          "x": 51,
+          "y": 7,
+          "id": 17
+        },
+        {
+          "x": 47,
+          "y": 7,
+          "id": 13
+        },
+        {
+          "x": 52,
+          "y": 7,
+          "id": 17
+        },
+        {
+          "x": 42,
+          "y": 7,
+          "id": 17
+        },
+        {
+          "x": 70,
+          "y": 16,
+          "id": 17
+        }
+      ],
+      "front": [
+        {
+          "x": 59,
+          "y": 26,
+          "id": 9
+        },
+        {
+          "x": 78,
+          "y": 26,
+          "id": 9
+        }
+      ],
+      "image": "originals/146-mai-tam-lo.png",
+      "group": "co-vuc"
+    },
+    {
+      "id": 147,
+      "name": "Bát Thụ Hoang Lâm",
+      "group": "co-vuc",
+      "study": "Phế tích thành các vòm rộng, trụ còn sót và cây xuyên tường; khác tường đặc của145.",
+      "width": 70,
+      "height": 33,
+      "tile_id": 4,
+      "source_bg_id": 13,
+      "layout": "layouts/147.bin",
+      "layout_sha256": "38a779e820e5bdf62aea1ad2689976fbc9927dee56354b4633151777ca6a6b6f",
+      "source_layout": "Data/Map/147",
+      "image": "originals/147-bat-thu-hoang-lam.png",
+      "behind": [
+        {
+          "x": 5,
+          "y": 29,
+          "id": 7
+        },
+        {
+          "x": 2,
+          "y": 12,
+          "id": 7
+        },
+        {
+          "x": 46,
+          "y": 21,
+          "id": 7
+        },
+        {
+          "x": 24,
+          "y": 18,
+          "id": 17
+        },
+        {
+          "x": 63,
+          "y": 14,
+          "id": 17
+        },
+        {
+          "x": 55,
+          "y": 13,
+          "id": 17
+        },
+        {
+          "x": 37,
+          "y": 10,
+          "id": 17
+        },
+        {
+          "x": 38,
+          "y": 10,
+          "id": 17
+        },
+        {
+          "x": 42,
+          "y": 11,
+          "id": 18
+        },
+        {
+          "x": 31,
+          "y": 11,
+          "id": 7
+        },
+        {
+          "x": 67,
+          "y": 14,
+          "id": 7
+        },
+        {
+          "x": 15,
+          "y": 6,
+          "id": 17
+        },
+        {
+          "x": 16,
+          "y": 6,
+          "id": 17
+        },
+        {
+          "x": 14,
+          "y": 6,
+          "id": 17
+        }
+      ],
+      "betwen": [
+        {
+          "x": 24,
+          "y": 29,
+          "id": 18
+        },
+        {
+          "x": 63,
+          "y": 29,
+          "id": 18
+        },
+        {
+          "x": 67,
+          "y": 29,
+          "id": 19
+        },
+        {
+          "x": 43,
+          "y": 29,
+          "id": 19
+        },
+        {
+          "x": 11,
+          "y": 29,
+          "id": 19
+        },
+        {
+          "x": 13,
+          "y": 29,
+          "id": 17
+        },
+        {
+          "x": 2,
+          "y": 29,
+          "id": 17
+        },
+        {
+          "x": 35,
+          "y": 29,
+          "id": 17
+        },
+        {
+          "x": 48,
+          "y": 29,
+          "id": 17
+        },
+        {
+          "x": 68,
+          "y": 29,
+          "id": 13
+        },
+        {
+          "x": 1,
+          "y": 29,
+          "id": 13
+        },
+        {
+          "x": 53,
+          "y": 9,
+          "id": 15
+        },
+        {
+          "x": 45,
+          "y": 9,
+          "id": 15
+        },
+        {
+          "x": 60,
+          "y": 13,
+          "id": 15
+        },
+        {
+          "x": 19,
+          "y": 13,
+          "id": 0
+        },
+        {
+          "x": 49,
+          "y": 9,
+          "id": 0
+        },
+        {
+          "x": 67,
+          "y": 24,
+          "id": 0
+        },
+        {
+          "x": 37,
+          "y": 21,
+          "id": 0
+        },
+        {
+          "x": 4,
+          "y": 21,
+          "id": 0
+        }
+      ],
+      "front": [
+        {
+          "x": 56,
+          "y": 29,
+          "id": 7
+        },
+        {
+          "x": 20,
+          "y": 29,
+          "id": 7
+        },
+        {
+          "x": 40,
+          "y": 29,
+          "id": 7
+        }
+      ]
+    },
+    {
+      "id": 148,
+      "name": "Cửu Mộc Hoàng Kiều",
+      "width": 80,
+      "height": 30,
+      "tile_id": 4,
+      "source_bg_id": 13,
+      "layout": "layouts/148.bin",
+      "source_layout": "Data/Map/148",
+      "layout_sha256": "632c470182841340f402e4b4c2bc1e3c360d98535645aa039c0b3454fa059347",
+      "behind": [
+        {
+          "x": 24,
+          "y": 24,
+          "id": 5
+        },
+        {
+          "x": 26,
+          "y": 24,
+          "id": 6
+        },
+        {
+          "x": 7,
+          "y": 12,
+          "id": 4
+        },
+        {
+          "x": 22,
+          "y": 12,
+          "id": 4
+        },
+        {
+          "x": 34,
+          "y": 12,
+          "id": 4
+        },
+        {
+          "x": 34,
+          "y": 19,
+          "id": 19
+        },
+        {
+          "x": 6,
+          "y": 12,
+          "id": 17
+        },
+        {
+          "x": 40,
+          "y": 24,
+          "id": 0
+        }
+      ],
+      "betwen": [
+        {
+          "x": 21,
+          "y": 24,
+          "id": 4
+        },
+        {
+          "x": 31,
+          "y": 22,
+          "id": 17
+        },
+        {
+          "x": 33,
+          "y": 22,
+          "id": 17
+        },
+        {
+          "x": 3,
+          "y": 24,
+          "id": 17
+        },
+        {
+          "x": 8,
+          "y": 24,
+          "id": 17
+        },
+        {
+          "x": 46,
+          "y": 26,
+          "id": 17
+        },
+        {
+          "x": 42,
+          "y": 26,
+          "id": 17
+        },
+        {
+          "x": 63,
+          "y": 26,
+          "id": 18
+        },
+        {
+          "x": 78,
+          "y": 9,
+          "id": 0
+        },
+        {
+          "x": 78,
+          "y": 26,
+          "id": 0
+        },
+        {
+          "x": 24,
+          "y": 12,
+          "id": 0
+        },
+        {
+          "x": 52,
+          "y": 13,
+          "id": 0
+        },
+        {
+          "x": 66,
+          "y": 15,
+          "id": 17
+        },
+        {
+          "x": 65,
+          "y": 15,
+          "id": 17
+        },
+        {
+          "x": 13,
+          "y": 12,
+          "id": 17
+        },
+        {
+          "x": 21,
+          "y": 12,
+          "id": 17
+        },
+        {
+          "x": 18,
+          "y": 12,
+          "id": 17
+        },
+        {
+          "x": 35,
+          "y": 12,
+          "id": 0
+        },
+        {
+          "x": 42,
+          "y": 12,
+          "id": 17
+        },
+        {
+          "x": 14,
+          "y": 12,
+          "id": 17
+        },
+        {
+          "x": 12,
+          "y": 12,
+          "id": 17
+        },
+        {
+          "x": 17,
+          "y": 12,
+          "id": 17
+        },
+        {
+          "x": 4,
+          "y": 12,
+          "id": 17
+        },
+        {
+          "x": 5,
+          "y": 12,
+          "id": 17
+        },
+        {
+          "x": 1,
+          "y": 9,
+          "id": 0
+        },
+        {
+          "x": 35,
+          "y": 24,
+          "id": 17
+        },
+        {
+          "x": 29,
+          "y": 24,
+          "id": 17
+        },
+        {
+          "x": 71,
+          "y": 20,
+          "id": 17
+        },
+        {
+          "x": 72,
+          "y": 20,
+          "id": 17
+        },
+        {
+          "x": 53,
+          "y": 13,
+          "id": 19
+        },
+        {
+          "x": 51,
+          "y": 13,
+          "id": 17
+        },
+        {
+          "x": 73,
+          "y": 15,
+          "id": 0
+        }
+      ],
+      "front": [
+        {
+          "x": 11,
+          "y": 24,
+          "id": 4
+        },
+        {
+          "x": 49,
+          "y": 26,
+          "id": 4
+        },
+        {
+          "x": 61,
+          "y": 26,
+          "id": 4
+        },
+        {
+          "x": 28,
+          "y": 24,
+          "id": 4
+        },
+        {
+          "x": 39,
+          "y": 24,
+          "id": 4
+        }
+      ],
+      "image": "originals/148-cuu-moc-hoang-kieu.png",
+      "group": "co-vuc"
+    },
+    {
+      "id": 149,
+      "name": "Lôi đài",
+      "width": 32,
+      "height": 18,
+      "tile_id": 2,
+      "source_bg_id": 0,
+      "layout": "layouts/149.bin",
+      "source_layout": "Data/Map/149",
+      "layout_sha256": "448ae895f24f2fb5dcb03f4b1ae406cc884e97c19c1b32851e4dd45838a14538",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "source_tile_id": 0,
+      "atlas_matches": [
+        111
+      ],
+      "image": "originals/149-loi-dai.png",
+      "group": "vo-dai"
+    },
+    {
+      "id": 157,
+      "name": "Tam Nhân Quan 1",
+      "width": 77,
+      "height": 15,
+      "tile_id": 1,
+      "source_bg_id": 0,
+      "layout": "layouts/157.bin",
+      "source_layout": "Data/Map/157",
+      "layout_sha256": "7c1eccb0c39261cdda82d4aad1cbee47877420af57fde365484965d3ff306eb8",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/157-tam-nhan-quan-1.png",
+      "group": "vo-dai"
+    },
+    {
+      "id": 158,
+      "name": "Tam Nhân Quan 2",
+      "width": 75,
+      "height": 20,
+      "tile_id": 1,
+      "source_bg_id": 0,
+      "layout": "layouts/158.bin",
+      "source_layout": "Data/Map/158",
+      "layout_sha256": "622e2c4dfc4dc19cd5e672afab74e880666633371d64280f22604e6a3792ad8f",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/158-tam-nhan-quan-2.png",
+      "group": "lang-den"
+    },
+    {
+      "id": 159,
+      "name": "Tam Nhân Quan 3",
+      "width": 47,
+      "height": 27,
+      "tile_id": 1,
+      "source_bg_id": 0,
+      "layout": "layouts/159.bin",
+      "source_layout": "Data/Map/159",
+      "layout_sha256": "c6c5fcf0fb2310c828e504756b587e076f48ce7c48ffd1cd273c56dccee48fa5",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/159-tam-nhan-quan-3.png",
+      "group": "rung"
+    },
+    {
+      "id": 160,
+      "name": "Lôi đài",
+      "width": 32,
+      "height": 18,
+      "tile_id": 2,
+      "source_bg_id": 0,
+      "layout": "layouts/160.bin",
+      "source_layout": "Data/Map/160",
+      "layout_sha256": "2e88a7f0c700772dca86a46858d92296434a3e583d6efe04d105abd0085664cf",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/160-loi-dai.png",
+      "group": "vo-dai"
+    },
+    {
+      "id": 161,
+      "name": "Đấu trường",
+      "width": 32,
+      "height": 18,
+      "tile_id": 3,
+      "source_bg_id": 0,
+      "layout": "layouts/161.bin",
+      "source_layout": "Data/Map/161",
+      "layout_sha256": "cd5201df3499d5c63b5c0bdeea1c746c1116b43c39a3e6c57105bb5f4446266c",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/161-dau-truong.png",
+      "group": "vo-dai"
+    },
+    {
+      "id": 162,
+      "name": "Làng Shiiba",
+      "width": 50,
+      "height": 20,
+      "tile_id": 2,
+      "source_bg_id": 0,
+      "layout": "layouts/162.bin",
+      "source_layout": "Data/Map/162",
+      "layout_sha256": "3b256c61479d8561cfce7c08db34eb53e9a6a80f720d9c811d407665355a21ff",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/162-lang-shiiba.png",
+      "group": "lang-den"
+    },
+    {
+      "id": 163,
+      "name": "Hang Kiso",
+      "width": 60,
+      "height": 28,
+      "tile_id": 2,
+      "source_bg_id": 0,
+      "layout": "layouts/163.bin",
+      "source_layout": "Data/Map/163",
+      "layout_sha256": "3f80a8bc5c10fb0f589f75c0505b9c53b5903d8139acb4387589863d1ff710f0",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/163-hang-kiso.png",
+      "group": "gian-me-cung"
+    },
+    {
+      "id": 164,
+      "name": "Đảo Bay Nokki",
+      "group": "dao-noi",
+      "study": "Các đảo đất mỏng quanh thác giữa map; đáy đảo, đầu mút và sàn treo đặt khác nhau.",
+      "width": 50,
+      "height": 25,
+      "tile_id": 2,
+      "source_bg_id": 0,
+      "layout": "layouts/164.bin",
+      "layout_sha256": "a8606d11841be18e048763936d312c2f3d6bff60c804ff8eb29701883429bd76",
+      "source_layout": "Data/Map/164",
+      "image": "originals/164-dao-bay-nokki.png",
+      "behind": [],
+      "betwen": [],
+      "front": []
+    },
+    {
+      "id": 165,
+      "name": "Đền Hashi",
+      "width": 70,
+      "height": 20,
+      "tile_id": 3,
+      "source_bg_id": 2,
+      "layout": "layouts/165.bin",
+      "source_layout": "Data/Map/165",
+      "layout_sha256": "08762cd7c1f2f7c531f991a7a2ded05336bfe51c1b354767dc924e52a75b87ca",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/165-den-hashi.png",
+      "group": "lang-den"
+    },
+    {
+      "id": 166,
+      "name": "Đền Kaiza",
+      "width": 90,
+      "height": 16,
+      "tile_id": 3,
+      "source_bg_id": 0,
+      "layout": "layouts/166.bin",
+      "source_layout": "Data/Map/166",
+      "layout_sha256": "eb45e77cb434620fc444a336d81829ee775b57e242d5a5548531cbfb0615f625",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/166-den-kaiza.png",
+      "group": "lang-den"
+    },
+    {
+      "id": 167,
+      "name": "Nghĩa Địa Quan",
+      "width": 50,
+      "height": 100,
+      "tile_id": 3,
+      "source_bg_id": 0,
+      "layout": "layouts/167.bin",
+      "source_layout": "Data/Map/167",
+      "layout_sha256": "38fdafa5854715b9c22b5b3df8039130339b960f0737bfb06d9e7a896ac7d0d9",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/167-nghia-dia-quan.png",
+      "group": "gian-me-cung"
+    },
+    {
+      "id": 168,
+      "name": "Thánh Địa Fujuka",
+      "group": "rung",
+      "study": "Dãy khoang riêng đặt các cây khác nhau ở tầng trên, rừng và sân dài ở tầng dưới.",
+      "width": 80,
+      "height": 30,
+      "tile_id": 2,
+      "source_bg_id": 0,
+      "layout": "layouts/168.bin",
+      "layout_sha256": "e0494302e76cf420c5a80d170f32efbdd5bd2185044ee50935292a8e991b8fba",
+      "source_layout": "Data/Map/168",
+      "image": "originals/168-thanh-dia-fujuka.png",
+      "behind": [
+        {
+          "x": 34,
+          "y": 6,
+          "id": 10
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "id": 1
+        },
+        {
+          "x": 17,
+          "y": 7,
+          "id": 4
+        },
+        {
+          "x": 47,
+          "y": 7,
+          "id": 3
+        },
+        {
+          "x": 60,
+          "y": 7,
+          "id": 9
+        },
+        {
+          "x": 70,
+          "y": 7,
+          "id": 10
+        },
+        {
+          "x": 4,
+          "y": 18,
+          "id": 13
+        },
+        {
+          "x": 10,
+          "y": 24,
+          "id": 12
+        },
+        {
+          "x": 42,
+          "y": 24,
+          "id": 7
+        },
+        {
+          "x": 76,
+          "y": 24,
+          "id": 4
+        }
+      ],
+      "betwen": [
+        {
+          "x": 30,
+          "y": 24,
+          "id": 4
+        }
+      ],
+      "front": [
+        {
+          "x": 57,
+          "y": 7,
+          "id": 13
+        },
+        {
+          "x": 1,
+          "y": 24,
+          "id": 11
+        },
+        {
+          "x": 3,
+          "y": 24,
+          "id": 0
+        }
+      ]
+    },
+    {
+      "id": 169,
+      "name": "Hang Karasumori 92",
+      "width": 50,
+      "height": 16,
+      "tile_id": 3,
+      "source_bg_id": 0,
+      "layout": "layouts/169.bin",
+      "source_layout": "Data/Map/169",
+      "layout_sha256": "5d038636dfa7ccb3d22f0a72126f94869a88d73f3beefc435a20cd20079c2bab",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/169-hang-karasumori-92.png",
+      "group": "hang-dung-nham"
+    },
+    {
+      "id": 170,
+      "name": "Hang Karasumori 93",
+      "width": 35,
+      "height": 15,
+      "tile_id": 3,
+      "source_bg_id": 0,
+      "layout": "layouts/170.bin",
+      "source_layout": "Data/Map/170",
+      "layout_sha256": "1de25f73986b2b1e9239ec166519b1495d89865f90adb2012c6698c0d0ff3976",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/170-hang-karasumori-93.png",
+      "group": "hang-dung-nham"
+    },
+    {
+      "id": 171,
+      "name": "Hang Karasumori 94",
+      "width": 50,
+      "height": 20,
+      "tile_id": 3,
+      "source_bg_id": 0,
+      "layout": "layouts/171.bin",
+      "source_layout": "Data/Map/171",
+      "layout_sha256": "672a283b28013514f1a99a6553896ba7d2a34a49e64484f104e912c81e68f377",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/171-hang-karasumori-94.png",
+      "group": "bang-tuyet"
+    },
+    {
+      "id": 172,
+      "name": "Hang Karasumori 95",
+      "width": 35,
+      "height": 26,
+      "tile_id": 3,
+      "source_bg_id": 0,
+      "layout": "layouts/172.bin",
+      "source_layout": "Data/Map/172",
+      "layout_sha256": "6801395d3d699ed385d286008be11b975832f3cb51139f0eda98c33662f67c24",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/172-hang-karasumori-95.png",
+      "group": "hang-dung-nham"
+    },
+    {
+      "id": 173,
+      "name": "Hang Karasumori 96",
+      "width": 51,
+      "height": 15,
+      "tile_id": 3,
+      "source_bg_id": 0,
+      "layout": "layouts/173.bin",
+      "source_layout": "Data/Map/173",
+      "layout_sha256": "9ab029d5c2abf3711488ee937395a1fe7f262f92552e1f4e7cb39d29066e5c4f",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/173-hang-karasumori-96.png",
+      "group": "hang-dung-nham"
+    },
+    {
+      "id": 174,
+      "name": "Hang Karasumori 97",
+      "width": 30,
+      "height": 30,
+      "tile_id": 3,
+      "source_bg_id": 0,
+      "layout": "layouts/174.bin",
+      "source_layout": "Data/Map/174",
+      "layout_sha256": "41a2cf0b13d32e8505a66a9fd31309f0bf42d47a7874e5d042e8721b423b283e",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/174-hang-karasumori-97.png",
+      "group": "hang-dung-nham"
+    },
+    {
+      "id": 175,
+      "name": "Hang Karasumori 91",
+      "width": 43,
+      "height": 13,
+      "tile_id": 3,
+      "source_bg_id": 0,
+      "layout": "layouts/175.bin",
+      "source_layout": "Data/Map/175",
+      "layout_sha256": "e7af9c44dc4eb172b8dbe11d45ef38169ce65c1d33621ab0686f6e43510e3a8b",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/175-hang-karasumori-91.png",
+      "group": "hang-dung-nham"
+    },
+    {
+      "id": 176,
+      "name": "Hang Nymoz",
+      "width": 30,
+      "height": 30,
+      "tile_id": 3,
+      "source_bg_id": 0,
+      "layout": "layouts/176.bin",
+      "source_layout": "Data/Map/176",
+      "layout_sha256": "b3528ccf9276ef78c51b71bf5e73b96feea68b29755ee1aabe1c233b1beb05ab",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "image": "originals/176-hang-nymoz.png",
+      "group": "hang-dung-nham"
+    }
+  ],
+  "provenance": {
+    "metadata_source": "research/SRC NSOACE FIX/nsoz.sql",
+    "metadata_source_sha256": "8ee1ff4c5dc4908b51a902ed0311baa28e9072f7f38cc48cfd2b0cf56a807730",
+    "matrix_reader": "research/SRC NSOACE FIX/src/main/java/com/nsoz/map/TileMap.java:611",
+    "object_anchor_reference": "NSO local client nameCB; bottom-center at (x*24+12, y*24+27), scaled by 3",
+    "layer_order": [
+      "behind",
+      "terrain with submerged supports",
+      "betwen",
+      "surface water and deferred foreground tiles",
+      "front"
+    ],
+    "artwork_status": "borrowed-demo; distribution rights unverified; original pixels and layouts; not authored Huyền Lộ maps",
+    "render_limits": [
+      "Far-background/parallax requires a camera; source_bg_id retained, flat study background used.",
+      "Water/waterfall sprites shown at original density 3, animation phase zero; no live-client parity claim.",
+      "NPCs, monsters, effects, collision and traversal not simulated.",
+      "Local JAR underwater BODY branch places uwt at tile indices instead of logical pixels; selected layouts contain no BODY tiles, no guessed correction applied.",
+      "Parallax decor rendered on its source grid; camera-dependent shifts and viewport ground-extension not applied."
+    ],
+    "client_source": "research/NSO_Local_148_TB2.jar",
+    "client_source_sha256": "66bfb95c3a6670c6336868c35a51ad7fed97a211683b9bf5cb78b58b28db470b",
+    "water_paint": "nameDQ.void_a(int), nameDQ.a(nameGE), nameDQ.c(nameGE); static animation phase 0",
+    "source_findings": [
+      "nameDQ.c paints uwt using tile indices as logical pixel coordinates in the local JAR; no selected map reaches that BODY branch.",
+      "In atlas4 flag setup, the test for N (tile78) is nested inside a condition accepting only L/M (tiles76/77); unreachable. Kept source behavior, no inferred deep-water support added."
+    ]
+  },
+  "recommended": [
+    {
+      "id": "van-khe-thon",
+      "title": "Vân Khê Thôn",
+      "intent": "Làng sơn cước có khu sinh hoạt, trúc, sân nghỉ và bờ suối.",
+      "boundary": "Nhà thấp và khoảng sân là chính; nhà sàn chỉ là cấu kiện bổ trợ, không biến hub thành phố cảng.",
+      "choices": [
+        {
+          "id": 22,
+          "crop_tiles": [
+            30,
+            0,
+            70,
+            14
+          ],
+          "reason": "Nhịp nhà nhỏ, cổng và trúc xen giữa các khu dịch vụ."
+        },
+        {
+          "id": 162,
+          "crop_tiles": [
+            0,
+            0,
+            40,
+            20
+          ],
+          "reason": "Đại thụ, sân trống và thác nhỏ làm điểm nhớ của làng."
+        },
+        {
+          "id": 32,
+          "crop_tiles": [
+            20,
+            4,
+            60,
+            21
+          ],
+          "reason": "Hiên và chân nhà sàn: đọc mặt sàn, diềm, cột sau nước."
+        }
+      ]
+    },
+    {
+      "id": "thanh-truc-vien",
+      "title": "Thanh Trúc Viện",
+      "intent": "Sơn môn võ học: cổng vào, điện nhập phái và sân luyện nhiều cao độ.",
+      "boundary": "Phối quy mô vừa; bậc nhìn thấy cần chuyển thành tuyến nhảy/đi hợp luật Unity, không bê nguyên thang NSO.",
+      "choices": [
+        {
+          "id": 1,
+          "crop_tiles": [
+            4,
+            0,
+            40,
+            20
+          ],
+          "reason": "Nhịp mái, tầng nhà và cổng cho chính điện võ học."
+        },
+        {
+          "id": 27,
+          "crop_tiles": [
+            48,
+            0,
+            92,
+            20
+          ],
+          "reason": "Sân và dãy ngói xanh tạo trục sơn môn trang nghiêm."
+        },
+        {
+          "id": 72,
+          "crop_tiles": [
+            0,
+            0,
+            32,
+            30
+          ],
+          "reason": "Hiên, trụ và nhà tựa vách cho khu luyện thân pháp."
+        }
+      ]
+    },
+    {
+      "id": "luan-vo-dai",
+      "title": "Luận Võ Đài",
+      "intent": "Sàn tỷ thí phẳng, ranh giới rõ; phông có võ khí nhưng không lấn vùng đấu.",
+      "boundary": "Chỉ lấy chất sàn, cột/rào và phông. Giữ sân phẳng, không chép chênh tầng hoặc thêm khán đài.",
+      "choices": [
+        {
+          "id": 111,
+          "crop_tiles": [
+            0,
+            0,
+            32,
+            18
+          ],
+          "reason": "LÔI ĐÀI: sân ngang trước cổng lớn, mặt đấu đọc rõ."
+        },
+        {
+          "id": 160,
+          "crop_tiles": [
+            0,
+            0,
+            32,
+            18
+          ],
+          "reason": "Biến thể cổng kép; chỉ học khung/phông, không lấy hốc nước."
+        },
+        {
+          "id": 157,
+          "crop_tiles": [
+            20,
+            0,
+            57,
+            15
+          ],
+          "reason": "Cổng gỗ đỏ đối xứng và khoảng trống hai bên sân."
+        }
+      ]
+    },
+    {
+      "id": "suong-hoa-nguyen",
+      "title": "Sương Hoa Nguyên",
+      "intent": "Đồi hoa, bìa rừng và bờ suối thấp cho Nấm Yêu, Sương Lang đầu hành trình.",
+      "boundary": "Giữ khoảng thở và bậc thấp; không lấy đảo đá cao hoặc ép mọi bãi thành đường hầm.",
+      "choices": [
+        {
+          "id": 25,
+          "crop_tiles": [
+            32,
+            0,
+            74,
+            14
+          ],
+          "reason": "Đồi cỏ thoải, cây hoa và những nấc đất thấp."
+        },
+        {
+          "id": 4,
+          "crop_tiles": [
+            16,
+            0,
+            64,
+            12
+          ],
+          "reason": "Rừng hoa sáng, hàng rào và nhịp cây cho bìa đồng."
+        },
+        {
+          "id": 8,
+          "crop_tiles": [
+            16,
+            0,
+            64,
+            14
+          ],
+          "reason": "Bờ suối và doi đất thấp chia bãi săn, giữ tầm nhìn thoáng."
+        }
+      ]
+    },
+    {
+      "id": "truc-anh-lam",
+      "title": "Trúc Ảnh Lâm",
+      "intent": "Rừng trúc sâu, cầu tầng trên và vùng trấn ấn ẩm tối phía dưới.",
+      "boundary": "Trúc là nhận diện chính; cây lớn/rêu là lớp bổ trợ. Mặt cầu và đường vòng phải đọc rõ giữa tán lá.",
+      "choices": [
+        {
+          "id": 5,
+          "crop_tiles": [
+            24,
+            0,
+            64,
+            16
+          ],
+          "reason": "Trúc dày, bậc đất và khoảng rỗng dưới đường cầu."
+        },
+        {
+          "id": 135,
+          "crop_tiles": [
+            28,
+            0,
+            70,
+            15
+          ],
+          "reason": "Trúc xen đại thụ, cầu gỗ dài và lối rừng sát đất."
+        },
+        {
+          "id": 50,
+          "crop_tiles": [
+            24,
+            2,
+            64,
+            26
+          ],
+          "reason": "Vách rêu, dây leo và khoang tối cho khu Trấn Ấn."
+        }
+      ]
+    },
+    {
+      "id": "bach-van-nhai",
+      "title": "Bạch Vân Nhai",
+      "intent": "Vách đá thác nước, đèo vòng và hốc trại đạo tặc trên nhiều cao độ.",
+      "boundary": "Học vách, thác và vòm; không bê sàn treo vô căn cứ hoặc thùng hàng lấp tuyến chiến đấu.",
+      "choices": [
+        {
+          "id": 69,
+          "crop_tiles": [
+            8,
+            0,
+            48,
+            20
+          ],
+          "reason": "Thác đứng giữa vách đá và các thềm nhô hai bờ."
+        },
+        {
+          "id": 23,
+          "crop_tiles": [
+            0,
+            40,
+            30,
+            68
+          ],
+          "reason": "Đèo dốc theo trục đứng: mép đá, góc lõm và tuyến vòng."
+        },
+        {
+          "id": 37,
+          "crop_tiles": [
+            0,
+            4,
+            40,
+            28
+          ],
+          "reason": "Vòm đá lớn, hốc thấp và giàn gỗ làm cấu kiện trại."
+        }
+      ]
+    },
+    {
+      "id": "xich-nham-coc",
+      "title": "Xích Nham Cốc",
+      "intent": "Hẻm đất đá khô, khe khoáng và nền trấn ấn; cảm giác khắc nghiệt, có dấu tích tu luyện.",
+      "boundary": "139/140 lấy vách đất, cây khô và vòm tự nhiên; 41 chỉ học khối đá đỏ, bỏ tuyết. Phương án dung nham xem bảng riêng, chưa thay bối cảnh hiện hành.",
+      "choices": [
+        {
+          "id": 139,
+          "crop_tiles": [
+            10,
+            10,
+            48,
+            36
+          ],
+          "reason": "Vách đất nâu, mỏm đá và cây khô cho ngoại vi hẻm."
+        },
+        {
+          "id": 41,
+          "crop_tiles": [
+            4,
+            6,
+            44,
+            28
+          ],
+          "reason": "CHỈ HÌNH KHỐI: vòm và hốc đá đỏ; tuyết không thuộc game."
+        },
+        {
+          "id": 140,
+          "crop_tiles": [
+            6,
+            6,
+            48,
+            36
+          ],
+          "reason": "Vòm đất lớn và khe sâu cho nhánh hẻm ít cây."
+        }
+      ]
+    },
+    {
+      "id": "co-an-cam-dia",
+      "title": "Cổ Ấn Cấm Địa",
+      "intent": "Phế tích tu luyện bị cây xâm lấn, dẫn tới nền tế và khoảng sân Cự Thú.",
+      "boundary": "Lấy tường vỡ, khoảng rỗng và bệ cổ. Không chuyển thang thành cơ chế leo hoặc dựng bệ hẹp trong sân Boss. Giữ các khoảng thông thoáng, không dựng mê cung kín.",
+      "choices": [
+        {
+          "id": 145,
+          "crop_tiles": [
+            15,
+            4,
+            55,
+            25
+          ],
+          "reason": "Tường thành đổ, chân nền và cây che khu ngoại vi."
+        },
+        {
+          "id": 147,
+          "crop_tiles": [
+            12,
+            7,
+            52,
+            31
+          ],
+          "reason": "Vòm phế tích và rễ xuyên tường cho chiều sâu cấm địa."
+        },
+        {
+          "id": 144,
+          "crop_tiles": [
+            30,
+            2,
+            72,
+            24
+          ],
+          "reason": "Bệ đất cổ trên trụ hẹp: học dáng nền tế và đáy vát."
+        }
+      ]
+    },
+    {
+      "id": "nham-canh",
+      "title": "Nham cảnh — phương án mở rộng",
+      "exploration": true,
+      "intent": "So hướng hang dung nham theo những gian lớn hoặc hành lang thoáng, tránh cấu trúc mê cung.",
+      "boundary": "Phương án để thẩm. Nếu đưa vào Xích Nham Cốc, cần đổi hướng art hiện hành; chưa thêm cơ chế gây sát thương môi trường.",
+      "choices": [
+        {
+          "id": 84,
+          "crop_tiles": [
+            0,
+            0,
+            25,
+            20
+          ],
+          "reason": "Gian nham lớn: trụ đá, nhũ nhọn và bể lửa sát đáy."
+        },
+        {
+          "id": 91,
+          "crop_tiles": [
+            0,
+            0,
+            43,
+            13
+          ],
+          "reason": "Hang ngang: hốc lửa và cột, tuyến quan sát dễ đọc."
+        },
+        {
+          "id": 92,
+          "crop_tiles": [
+            8,
+            0,
+            48,
+            16
+          ],
+          "reason": "Sảnh hang rộng với một hố lửa, xen vách phủ rêu."
+        }
+      ]
+    },
+    {
+      "id": "cam-vuc-u-am",
+      "title": "Cấm vực u ám — phương án mở rộng",
+      "exploration": true,
+      "intent": "Cây chết, bia/tượng đá, thành đổ và vòm đất tạo hướng âm u, vẫn giữ cảnh mở và đường đi đọc được.",
+      "boundary": "Hình nguồn dùng nền phẳng, chưa có ánh sáng/sương tối. Học vật liệu và dấu tích hoang phế; không thêm tầng mê cung hoặc nội dung kinh dị mới.",
+      "choices": [
+        {
+          "id": 142,
+          "crop_tiles": [
+            0,
+            4,
+            46,
+            29
+          ],
+          "reason": "Đảo hoang: cây chết, bia đá và khoảng nước trống."
+        },
+        {
+          "id": 148,
+          "crop_tiles": [
+            20,
+            4,
+            62,
+            30
+          ],
+          "reason": "Cổng thành gãy và nền vỡ bên nước, cây xâm lấn."
+        },
+        {
+          "id": 141,
+          "crop_tiles": [
+            4,
+            5,
+            48,
+            34
+          ],
+          "reason": "Vòm đất/rễ lớn, tượng cổ và khe khuất dưới sườn núi."
+        }
+      ]
+    },
+    {
+      "id": "kien-truc-doc-dao",
+      "title": "Kiến trúc độc đáo — cấu kiện bổ trợ",
+      "exploration": true,
+      "intent": "Thêm tháp trấn ấn, mặt điện trang trí và hệ cổng nhiều mái cho võ viện hoặc di tích tu luyện.",
+      "boundary": "Chọn silhouette và cấu kiện hợp vùng; đổi chữ/biển hiệu NSO. Không bê tháp vào làng nhỏ hoặc coi mái/cổng đều là mặt đứng được.",
+      "choices": [
+        {
+          "id": 55,
+          "crop_tiles": [
+            0,
+            20,
+            20,
+            50
+          ],
+          "reason": "Tháp phong ấn: tầng mái lặp trên thân trụ rất cao."
+        },
+        {
+          "id": 90,
+          "crop_tiles": [
+            2,
+            0,
+            43,
+            15
+          ],
+          "reason": "Mặt điện gỗ đỏ, cửa trang trí lớn và diềm hiên."
+        },
+        {
+          "id": 158,
+          "crop_tiles": [
+            25,
+            0,
+            55,
+            20
+          ],
+          "reason": "Cổng xếp nhiều mái quanh thân cây, bố cục khác nhà hộp."
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "scope": "all selected source rectangles; static reference only",
+    "maps": [
+      {
+        "id": 1,
+        "full_pixel_size": [
+          5760,
+          1440
+        ],
+        "matrix_cells": 1600,
+        "surface_water_cells": 3,
+        "underlay_replacements": 3,
+        "deferred_foreground_cells": 7,
+        "underwater_BODY_cells": 0
+      },
+      {
+        "id": 27,
+        "full_pixel_size": [
+          8640,
+          1440
+        ],
+        "matrix_cells": 2400,
+        "surface_water_cells": 43,
+        "underlay_replacements": 34,
+        "deferred_foreground_cells": 7,
+        "underwater_BODY_cells": 0
+      },
+      {
+        "id": 72,
+        "full_pixel_size": [
+          5760,
+          2160
+        ],
+        "matrix_cells": 2400,
+        "surface_water_cells": 0,
+        "underlay_replacements": 0,
+        "deferred_foreground_cells": 22,
+        "underwater_BODY_cells": 0
+      },
+      {
+        "id": 32,
+        "full_pixel_size": [
+          8352,
+          1512
+        ],
+        "matrix_cells": 2436,
+        "surface_water_cells": 109,
+        "underlay_replacements": 21,
+        "deferred_foreground_cells": 0,
+        "underwater_BODY_cells": 0
+      },
+      {
+        "id": 18,
+        "full_pixel_size": [
+          5400,
+          1440
+        ],
+        "matrix_cells": 1500,
+        "surface_water_cells": 3,
+        "underlay_replacements": 0,
+        "deferred_foreground_cells": 8,
+        "underwater_BODY_cells": 0
+      },
+      {
+        "id": 19,
+        "full_pixel_size": [
+          5040,
+          1224
+        ],
+        "matrix_cells": 1190,
+        "surface_water_cells": 4,
+        "underlay_replacements": 2,
+        "deferred_foreground_cells": 0,
+        "underwater_BODY_cells": 0
+      },
+      {
+        "id": 48,
+        "full_pixel_size": [
+          8712,
+          1512
+        ],
+        "matrix_cells": 2541,
+        "surface_water_cells": 33,
+        "underlay_replacements": 9,
+        "deferred_foreground_cells": 13,
+        "underwater_BODY_cells": 0
+      },
+      {
+        "id": 55,
+        "full_pixel_size": [
+          1440,
+          4320
+        ],
+        "matrix_cells": 1200,
+        "surface_water_cells": 0,
+        "underlay_replacements": 0,
+        "deferred_foreground_cells": 0,
+        "underwater_BODY_cells": 0
+      },
+      {
+        "id": 4,
+        "full_pixel_size": [
+          8640,
+          864
+        ],
+        "matrix_cells": 1440,
+        "surface_water_cells": 26,
+        "underlay_replacements": 9,
+        "deferred_foreground_cells": 104,
+        "underwater_BODY_cells": 0
+      },
+      {
+        "id": 5,
+        "full_pixel_size": [
+          5760,
+          1152
+        ],
+        "matrix_cells": 1280,
+        "surface_water_cells": 4,
+        "underlay_replacements": 0,
+        "deferred_foreground_cells": 75,
+        "underwater_BODY_cells": 0
+      },
+      {
+        "id": 13,
+        "full_pixel_size": [
+          2880,
+          1800
+        ],
+        "matrix_cells": 1000,
+        "surface_water_cells": 26,
+        "underlay_replacements": 8,
+        "deferred_foreground_cells": 39,
+        "underwater_BODY_cells": 0
+      },
+      {
+        "id": 71,
+        "full_pixel_size": [
+          5040,
+          1440
+        ],
+        "matrix_cells": 1400,
+        "surface_water_cells": 7,
+        "underlay_replacements": 0,
+        "deferred_foreground_cells": 14,
+        "underwater_BODY_cells": 0
+      },
+      {
+        "id": 50,
+        "full_pixel_size": [
+          6768,
+          1872
+        ],
+        "matrix_cells": 2444,
+        "surface_water_cells": 0,
+        "underlay_replacements": 0,
+        "deferred_foreground_cells": 0,
+        "underwater_BODY_cells": 0
+      },
+      {
+        "id": 168,
+        "full_pixel_size": [
+          5760,
+          2160
+        ],
+        "matrix_cells": 2400,
+        "surface_water_cells": 13,
+        "underlay_replacements": 0,
+        "deferred_foreground_cells": 68,
+        "underwater_BODY_cells": 0
+      },
+      {
+        "id": 8,
+        "full_pixel_size": [
+          5760,
+          1008
+        ],
+        "matrix_cells": 1120,
+        "surface_water_cells": 53,
+        "underlay_replacements": 0,
+        "deferred_foreground_cells": 0,
+        "underwater_BODY_cells": 0
+      },
+      {
+        "id": 20,
+        "full_pixel_size": [
+          2880,
+          1008
+        ],
+        "matrix_cells": 560,
+        "surface_water_cells": 36,
+        "underlay_replacements": 20,
+        "deferred_foreground_cells": 0,
+        "underwater_BODY_cells": 0
+      },
+      {
+        "id": 31,
+        "full_pixel_size": [
+          7200,
+          936
+        ],
+        "matrix_cells": 1300,
+        "surface_water_cells": 6,
+        "underlay_replacements": 0,
+        "deferred_foreground_cells": 0,
+        "underwater_BODY_cells": 0
+      },
+      {
+        "id": 68,
+        "full_pixel_size": [
+          3960,
+          2160
+        ],
+        "matrix_cells": 1650,
+        "surface_water_cells": 12,
+        "underlay_replacements": 0,
+        "deferred_foreground_cells": 9,
+        "underwater_BODY_cells": 0
+      },
+      {
+        "id": 69,
+        "full_pixel_size": [
+          4320,
+          1440
+        ],
+        "matrix_cells": 1200,
+        "surface_water_cells": 19,
+        "underlay_replacements": 11,
+        "deferred_foreground_cells": 0,
+        "underwater_BODY_cells": 0
+      },
+      {
+        "id": 164,
+        "full_pixel_size": [
+          3600,
+          1800
+        ],
+        "matrix_cells": 1250,
+        "surface_water_cells": 48,
+        "underlay_replacements": 12,
+        "deferred_foreground_cells": 12,
+        "underwater_BODY_cells": 0
+      },
+      {
+        "id": 23,
+        "full_pixel_size": [
+          2160,
+          5760
+        ],
+        "matrix_cells": 2400,
+        "surface_water_cells": 18,
+        "underlay_replacements": 11,
+        "deferred_foreground_cells": 12,
+        "underwater_BODY_cells": 0
+      },
+      {
+        "id": 37,
+        "full_pixel_size": [
+          5760,
+          2160
+        ],
+        "matrix_cells": 2400,
+        "surface_water_cells": 3,
+        "underlay_replacements": 3,
+        "deferred_foreground_cells": 0,
+        "underwater_BODY_cells": 0
+      },
+      {
+        "id": 41,
+        "full_pixel_size": [
+          6120,
+          2016
+        ],
+        "matrix_cells": 2380,
+        "surface_water_cells": 0,
+        "underlay_replacements": 0,
+        "deferred_foreground_cells": 29,
+        "underwater_BODY_cells": 0
+      },
+      {
+        "id": 44,
+        "full_pixel_size": [
+          4824,
+          2160
+        ],
+        "matrix_cells": 2010,
+        "surface_water_cells": 0,
+        "underlay_replacements": 0,
+        "deferred_foreground_cells": 0,
+        "underwater_BODY_cells": 0
+      },
+      {
+        "id": 47,
+        "full_pixel_size": [
+          7200,
+          1728
+        ],
+        "matrix_cells": 2400,
+        "surface_water_cells": 0,
+        "underlay_replacements": 0,
+        "deferred_foreground_cells": 14,
+        "underwater_BODY_cells": 0
+      },
+      {
+        "id": 144,
+        "full_pixel_size": [
+          8640,
+          1728
+        ],
+        "matrix_cells": 2880,
+        "surface_water_cells": 0,
+        "underlay_replacements": 0,
+        "deferred_foreground_cells": 0,
+        "underwater_BODY_cells": 0
+      },
+      {
+        "id": 29,
+        "full_pixel_size": [
+          4608,
+          2880
+        ],
+        "matrix_cells": 2560,
+        "surface_water_cells": 0,
+        "underlay_replacements": 0,
+        "deferred_foreground_cells": 0,
+        "underwater_BODY_cells": 0
+      },
+      {
+        "id": 45,
+        "full_pixel_size": [
+          3672,
+          2736
+        ],
+        "matrix_cells": 1938,
+        "surface_water_cells": 0,
+        "underlay_replacements": 0,
+        "deferred_foreground_cells": 103,
+        "underwater_BODY_cells": 0
+      },
+      {
+        "id": 64,
+        "full_pixel_size": [
+          2016,
+          2880
+        ],
+        "matrix_cells": 1120,
+        "surface_water_cells": 0,
+        "underlay_replacements": 0,
+        "deferred_foreground_cells": 57,
+        "underwater_BODY_cells": 0
+      },
+      {
+        "id": 111,
+        "full_pixel_size": [
+          2304,
+          1296
+        ],
+        "matrix_cells": 576,
+        "surface_water_cells": 0,
+        "underlay_replacements": 0,
+        "deferred_foreground_cells": 0,
+        "underwater_BODY_cells": 0
+      },
+      {
+        "id": 114,
+        "full_pixel_size": [
+          3168,
+          2304
+        ],
+        "matrix_cells": 1408,
+        "surface_water_cells": 0,
+        "underlay_replacements": 0,
+        "deferred_foreground_cells": 0,
+        "underwater_BODY_cells": 0
+      },
+      {
+        "id": 115,
+        "full_pixel_size": [
+          7632,
+          1224
+        ],
+        "matrix_cells": 1802,
+        "surface_water_cells": 0,
+        "underlay_replacements": 0,
+        "deferred_foreground_cells": 0,
+        "underwater_BODY_cells": 0
+      },
+      {
+        "id": 116,
+        "full_pixel_size": [
+          3312,
+          2232
+        ],
+        "matrix_cells": 1426,
+        "surface_water_cells": 147,
+        "underlay_replacements": 0,
+        "deferred_foreground_cells": 0,
+        "underwater_BODY_cells": 0
+      },
+      {
+        "id": 136,
+        "full_pixel_size": [
+          3168,
+          3672
+        ],
+        "matrix_cells": 2244,
+        "surface_water_cells": 0,
+        "underlay_replacements": 0,
+        "deferred_foreground_cells": 0,
+        "underwater_BODY_cells": 0
+      },
+      {
+        "id": 139,
+        "full_pixel_size": [
+          4320,
+          3024
+        ],
+        "matrix_cells": 2520,
+        "surface_water_cells": 15,
+        "underlay_replacements": 15,
+        "deferred_foreground_cells": 0,
+        "underwater_BODY_cells": 0
+      },
+      {
+        "id": 141,
+        "full_pixel_size": [
+          5184,
+          3024
+        ],
+        "matrix_cells": 3024,
+        "surface_water_cells": 14,
+        "underlay_replacements": 14,
+        "deferred_foreground_cells": 0,
+        "underwater_BODY_cells": 0
+      },
+      {
+        "id": 142,
+        "full_pixel_size": [
+          6480,
+          2088
+        ],
+        "matrix_cells": 2610,
+        "surface_water_cells": 32,
+        "underlay_replacements": 32,
+        "deferred_foreground_cells": 0,
+        "underwater_BODY_cells": 0
+      },
+      {
+        "id": 143,
+        "full_pixel_size": [
+          5040,
+          2520
+        ],
+        "matrix_cells": 2450,
+        "surface_water_cells": 68,
+        "underlay_replacements": 68,
+        "deferred_foreground_cells": 0,
+        "underwater_BODY_cells": 0
+      },
+      {
+        "id": 145,
+        "full_pixel_size": [
+          5760,
+          1800
+        ],
+        "matrix_cells": 2000,
+        "surface_water_cells": 0,
+        "underlay_replacements": 0,
+        "deferred_foreground_cells": 0,
+        "underwater_BODY_cells": 0
+      },
+      {
+        "id": 147,
+        "full_pixel_size": [
+          5040,
+          2376
+        ],
+        "matrix_cells": 2310,
+        "surface_water_cells": 0,
+        "underlay_replacements": 0,
+        "deferred_foreground_cells": 0,
+        "underwater_BODY_cells": 0
+      }
+    ],
+    "surface_underlay_changes": 272,
+    "affected_underlay_maps": 16,
+    "reviewed_passes": [
+      "original full matrix extents",
+      "behind/betwen/front object placements",
+      "submerged support reconstruction",
+      "surface/waterfall frame zero",
+      "deferred foreground terrain",
+      "original atlas art at density3"
+    ],
+    "not_covered": [
+      "far background and camera parallax",
+      "live animation",
+      "actors and gameplay",
+      "21 metadata entries with no identified tile atlas"
+    ]
+  },
+  "unrendered_maps": [
+    {
+      "id": 75,
+      "name": "Đấu trường cấp 10",
+      "width": 35,
+      "height": 10,
+      "tile_id": 0,
+      "source_bg_id": 0,
+      "layout": "layouts/075.bin",
+      "source_layout": "Data/Map/75",
+      "layout_sha256": "ef00643115e6a03731a13710cee0bb3147da0fa2a676325da73ed8a1ead89568",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "reason": "Source SQL tileId=0; Map constructor does not initialize zones; client has no atlas 0."
+    },
+    {
+      "id": 76,
+      "name": "Đấu trường cấp 20",
+      "width": 35,
+      "height": 10,
+      "tile_id": 0,
+      "source_bg_id": 0,
+      "layout": "layouts/076.bin",
+      "source_layout": "Data/Map/76",
+      "layout_sha256": "ef00643115e6a03731a13710cee0bb3147da0fa2a676325da73ed8a1ead89568",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "reason": "Source SQL tileId=0; Map constructor does not initialize zones; client has no atlas 0."
+    },
+    {
+      "id": 77,
+      "name": "Đấu trường cấp 30",
+      "width": 52,
+      "height": 10,
+      "tile_id": 0,
+      "source_bg_id": 0,
+      "layout": "layouts/077.bin",
+      "source_layout": "Data/Map/77",
+      "layout_sha256": "460f6865dcbb02a3dd7d679c5543b95050949b3dd93965f2261b4b5010c8acae",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "reason": "Source SQL tileId=0; Map constructor does not initialize zones; client has no atlas 0."
+    },
+    {
+      "id": 79,
+      "name": "Đấu trường cấp 40",
+      "width": 52,
+      "height": 10,
+      "tile_id": 0,
+      "source_bg_id": 0,
+      "layout": "layouts/079.bin",
+      "source_layout": "Data/Map/79",
+      "layout_sha256": "460f6865dcbb02a3dd7d679c5543b95050949b3dd93965f2261b4b5010c8acae",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "reason": "Source SQL tileId=0; Map constructor does not initialize zones; client has no atlas 0."
+    },
+    {
+      "id": 117,
+      "name": "Khu báo danh",
+      "width": 33,
+      "height": 22,
+      "tile_id": 0,
+      "source_bg_id": 0,
+      "layout": "layouts/117.bin",
+      "source_layout": "Data/Map/117",
+      "layout_sha256": "7bd1ae23151481864c90ef3da92fb42b79f746b3db8429139da94323985ed7ea",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "reason": "Source SQL tileId=0; Map constructor does not initialize zones; client has no atlas 0."
+    },
+    {
+      "id": 120,
+      "name": "Sảnh 1",
+      "width": 34,
+      "height": 19,
+      "tile_id": 0,
+      "source_bg_id": 0,
+      "layout": "layouts/120.bin",
+      "source_layout": "Data/Map/120",
+      "layout_sha256": "02f1a1432e0dd8a1b47481a36d51a80a956d825d84178e0cf6a14d326efcd937",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "reason": "Source SQL tileId=0; Map constructor does not initialize zones; client has no atlas 0."
+    },
+    {
+      "id": 121,
+      "name": "Hành lang 1",
+      "width": 40,
+      "height": 14,
+      "tile_id": 0,
+      "source_bg_id": 0,
+      "layout": "layouts/121.bin",
+      "source_layout": "Data/Map/121",
+      "layout_sha256": "32f621cb9cf6e8145924436c020761258dd8a77f93ce0b2bb3843feed3e13dd0",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "reason": "Source SQL tileId=0; Map constructor does not initialize zones; client has no atlas 0."
+    },
+    {
+      "id": 122,
+      "name": "Hành lang 2",
+      "width": 40,
+      "height": 13,
+      "tile_id": 0,
+      "source_bg_id": 0,
+      "layout": "layouts/122.bin",
+      "source_layout": "Data/Map/122",
+      "layout_sha256": "cda98d1565526adafcc6d71e51a28a60664bf032dd89dc1ba2c99e5c877ed161",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "reason": "Source SQL tileId=0; Map constructor does not initialize zones; client has no atlas 0."
+    },
+    {
+      "id": 123,
+      "name": "Hành lang 3",
+      "width": 44,
+      "height": 15,
+      "tile_id": 0,
+      "source_bg_id": 0,
+      "layout": "layouts/123.bin",
+      "source_layout": "Data/Map/123",
+      "layout_sha256": "14f7f7f6d8569bf17e95d6f9cf0939320ae9977bff976216cf2367b70f5664c6",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "reason": "Source SQL tileId=0; Map constructor does not initialize zones; client has no atlas 0."
+    },
+    {
+      "id": 124,
+      "name": "Sảnh 2",
+      "width": 31,
+      "height": 22,
+      "tile_id": 0,
+      "source_bg_id": 0,
+      "layout": "layouts/124.bin",
+      "source_layout": "Data/Map/124",
+      "layout_sha256": "d2df8ba4746c26cbe288da12b38d8491e31edd804c6cbda539c06d090a165dab",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "reason": "Source SQL tileId=0; Map constructor does not initialize zones; client has no atlas 0."
+    },
+    {
+      "id": 150,
+      "name": "Chiến trường Hirosaki ",
+      "width": 40,
+      "height": 20,
+      "tile_id": 0,
+      "source_bg_id": 0,
+      "layout": "layouts/150.bin",
+      "source_layout": "Data/Map/150",
+      "layout_sha256": "ca51c6978b25b0894c511400934e28916c610dd8f383f85e0dfc93a7d6643c70",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "reason": "Source SQL tileId=0; Map constructor does not initialize zones; client has no atlas 0."
+    },
+    {
+      "id": 151,
+      "name": "Chiến trường Haruna",
+      "width": 44,
+      "height": 22,
+      "tile_id": 0,
+      "source_bg_id": 0,
+      "layout": "layouts/151.bin",
+      "source_layout": "Data/Map/151",
+      "layout_sha256": "46e66c012633f5549d5c20f8a23eca8afd86578e03bbbd4221ebb9b49e6a586f",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "reason": "Source SQL tileId=0; Map constructor does not initialize zones; client has no atlas 0."
+    },
+    {
+      "id": 152,
+      "name": "Chiến trường Ookaza",
+      "width": 42,
+      "height": 20,
+      "tile_id": 0,
+      "source_bg_id": 0,
+      "layout": "layouts/152.bin",
+      "source_layout": "Data/Map/152",
+      "layout_sha256": "db10f5187b8ecedaa3a470b7c64febd8e828da415dd326893a23f20a80f23aaa",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "reason": "Source SQL tileId=0; Map constructor does not initialize zones; client has no atlas 0."
+    },
+    {
+      "id": 153,
+      "name": "Khu vực giao lưu",
+      "width": 45,
+      "height": 24,
+      "tile_id": 0,
+      "source_bg_id": 0,
+      "layout": "layouts/153.bin",
+      "source_layout": "Data/Map/153",
+      "layout_sha256": "44c2203f8a55ced35798d73c65cdf8f9069e024ca29a1c6e526b09b39ae493ed",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "reason": "Source SQL tileId=0; Map constructor does not initialize zones; client has no atlas 0."
+    },
+    {
+      "id": 154,
+      "name": "Phòng chờ Hirosaki",
+      "width": 25,
+      "height": 14,
+      "tile_id": 0,
+      "source_bg_id": 0,
+      "layout": "layouts/154.bin",
+      "source_layout": "Data/Map/154",
+      "layout_sha256": "7c4d327de2383144f1b580b5d28209729359e27b2a08b89d084c255a47167d12",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "reason": "Source SQL tileId=0; Map constructor does not initialize zones; client has no atlas 0."
+    },
+    {
+      "id": 155,
+      "name": "Phòng chờ Haruna",
+      "width": 25,
+      "height": 18,
+      "tile_id": 0,
+      "source_bg_id": 0,
+      "layout": "layouts/155.bin",
+      "source_layout": "Data/Map/155",
+      "layout_sha256": "c9d67780a97c4843591afb2da84ac76322ffcd534ad77a1ba89fc8d5179101ff",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "reason": "Source SQL tileId=0; Map constructor does not initialize zones; client has no atlas 0."
+    },
+    {
+      "id": 156,
+      "name": "Phòng chờ Ookaza",
+      "width": 25,
+      "height": 15,
+      "tile_id": 0,
+      "source_bg_id": 0,
+      "layout": "layouts/156.bin",
+      "source_layout": "Data/Map/156",
+      "layout_sha256": "87f2be424eb83943b4417a58debb99d0bcfb2ff8a9cb8c7059cbd6d0ca902059",
+      "behind": [],
+      "betwen": [],
+      "front": [],
+      "reason": "Source SQL tileId=0; Map constructor does not initialize zones; client has no atlas 0."
+    }
+  ]
+}

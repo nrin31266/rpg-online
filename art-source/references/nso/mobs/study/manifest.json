@@ -1,0 +1,6930 @@
+{
+  "schema": 3,
+  "density": 3,
+  "status": "Approved roster/identity update; reference review only, not Unity integration",
+  "boss_options": [
+    141,
+    204
+  ],
+  "sources_sha256": {
+    "research/SRC NSOACE FIX/nsoz.sql": "8ee1ff4c5dc4908b51a902ed0311baa28e9072f7f38cc48cfd2b0cf56a807730",
+    "research/NSO_Local_148_TB2.jar": "66bfb95c3a6670c6336868c35a51ad7fed97a211683b9bf5cb78b58b28db470b",
+    "research/SRC NSOACE FIX/src/main/java/com/nsoz/mob/MobManager.java": "1052afd2ee1fff9a9447e0be8786193377381c6ea342af2a15c36bdd2f336e56",
+    "research/SRC NSOACE FIX/src/main/java/com/nsoz/network/Service.java": "8a8ba0cd054501f10e1008affe963bf7d57f2268c4acae8df6c0eb35db85954f",
+    "research/SRC NSOACE FIX/src/main/java/com/nsoz/server/GameData.java": "d36206bdfa559cdde63e35304c93d4fb2a2137de31c0f29f2adceca41b8e4e9a",
+    "research/SRC NSOACE FIX/Data/Img/Mob/1/222_0.png": "d0cad7c66ea3da6bd6fce0fc61811df6f51e0e275fde26784a88590d429c03ac",
+    "research/SRC NSOACE FIX/Data/Img/Mob/1/203_0.png": "ca88a4ecd8b818947cd77bc1413f4245f06df21e568d5d87cf2b58c758d0c27c",
+    "research/SRC NSOACE FIX/Data/Img/Mob/1/218_0.png": "36a3a6a92b3d9b232e245c4d18029a0ece7b28b332fe1c2e55f1f90735c30dfa",
+    "research/SRC NSOACE FIX/Data/Img/Mob/1/141_0.png": "a490e37ec451c5557e73c5d89ab8f2f5307a51b170d1dd598004c0e95635d76c",
+    "research/SRC NSOACE FIX/Data/Img/Mob/1/204_0.png": "7c7b4aea0832137f99b29b5f1edb03496323914976078d43cb71c2b6462babec",
+    "research/SRC NSOACE FIX/src/main/java/com/nsoz/mob/Mob.java": "6084212f9b4655c47d09ccfd5bb08dd8bf06329fe10570c84588a3619905ee38",
+    "research/SRC NSOACE FIX/src/main/java/com/nsoz/map/MapService.java": "20ed2a7d083eefec6820e103a2148839aa94a4109bca942aa3fab6cf3f2542dd"
+  },
+  "assets": {
+    "0_2": {
+      "file": "assets/mobs/0_2.png",
+      "size": [
+        78,
+        93
+      ],
+      "sha256": "6b0dae30b6dc9c0de045c674ceedc0cc0e03658fff65f4c7969ebc1a4d1b95e9",
+      "source": "research/SRC NSOACE FIX/Data/Img/Mob/3/0_2.png",
+      "source_sha256": "6b0dae30b6dc9c0de045c674ceedc0cc0e03658fff65f4c7969ebc1a4d1b95e9"
+    },
+    "53_2": {
+      "file": "assets/mobs/53_2.png",
+      "size": [
+        78,
+        69
+      ],
+      "sha256": "de7e187445ab04ec0832bb65bf646d3bdc2a178e2f9345609a449ffe5f9eb6bc",
+      "source": "research/SRC NSOACE FIX/Data/Img/Mob/3/53_2.png",
+      "source_sha256": "de7e187445ab04ec0832bb65bf646d3bdc2a178e2f9345609a449ffe5f9eb6bc"
+    },
+    "134_2": {
+      "file": "assets/mobs/134_2.png",
+      "size": [
+        74,
+        86
+      ],
+      "sha256": "38256df2c9443e0e9719a4c791d0059f5d42f443025f52e265dd0df469bcf28c",
+      "source": "research/SRC NSOACE FIX/Data/Img/Mob/3/134_2.png",
+      "source_sha256": "38256df2c9443e0e9719a4c791d0059f5d42f443025f52e265dd0df469bcf28c"
+    },
+    "134_3": {
+      "file": "assets/mobs/134_3.png",
+      "size": [
+        92,
+        92
+      ],
+      "sha256": "f0d50bc16ea6773462c25e05394d7e8891b942525630b21836e01f11a1583a44",
+      "source": "research/SRC NSOACE FIX/Data/Img/Mob/3/134_3.png",
+      "source_sha256": "f0d50bc16ea6773462c25e05394d7e8891b942525630b21836e01f11a1583a44"
+    },
+    "222_0": {
+      "file": "assets/mobs/222_0.png",
+      "size": [
+        705,
+        690
+      ],
+      "sha256": "8cb00a4f4d101a9a06f16b9936ffb9fafacfd18f94ff5c34ad029a368ce1c57c",
+      "source": "research/SRC NSOACE FIX/Data/Img/Mob/3/222_0.png",
+      "source_sha256": "8cb00a4f4d101a9a06f16b9936ffb9fafacfd18f94ff5c34ad029a368ce1c57c"
+    },
+    "203_0": {
+      "file": "assets/mobs/203_0.png",
+      "size": [
+        759,
+        423
+      ],
+      "sha256": "b5c73c68be3bfd0dcd31b13c2728053cbf78a1a8704e4a7b43d5e7fafe55f676",
+      "source": "research/SRC NSOACE FIX/Data/Img/Mob/3/203_0.png",
+      "source_sha256": "b5c73c68be3bfd0dcd31b13c2728053cbf78a1a8704e4a7b43d5e7fafe55f676"
+    },
+    "218_0": {
+      "file": "assets/mobs/218_0.png",
+      "size": [
+        759,
+        693
+      ],
+      "sha256": "79ada9b5692e398875cd97102955518a15cbc5a64dc383421524ad21cf37ac4e",
+      "source": "research/SRC NSOACE FIX/Data/Img/Mob/3/218_0.png",
+      "source_sha256": "79ada9b5692e398875cd97102955518a15cbc5a64dc383421524ad21cf37ac4e"
+    },
+    "141_0": {
+      "file": "assets/mobs/141_0.png",
+      "size": [
+        372,
+        366
+      ],
+      "sha256": "96e1fad0561fdf35e44d53a72e728ae6815433a3045e3ebacb2fbfff667c489b",
+      "source": "research/SRC NSOACE FIX/Data/Img/Mob/3/141_0.png",
+      "source_sha256": "96e1fad0561fdf35e44d53a72e728ae6815433a3045e3ebacb2fbfff667c489b"
+    },
+    "204_0": {
+      "file": "assets/mobs/204_0.png",
+      "size": [
+        624,
+        756
+      ],
+      "sha256": "f36c219d032e18e8f437ef6bdac7f4da04764e114aeb9183f7681c6286baebc4",
+      "source": "research/SRC NSOACE FIX/Data/Img/Mob/3/204_0.png",
+      "source_sha256": "f36c219d032e18e8f437ef6bdac7f4da04764e114aeb9183f7681c6286baebc4"
+    },
+    "131_0": {
+      "file": "assets/mobs/131_0.png",
+      "size": [
+        95,
+        88
+      ],
+      "sha256": "82df17bb72a64fdeb6566d0f4bf789448949b5cc326dd888437ecd16c2eb3a4c",
+      "source": "research/SRC NSOACE FIX/Data/Img/Mob/3/131_0.png",
+      "source_sha256": "82df17bb72a64fdeb6566d0f4bf789448949b5cc326dd888437ecd16c2eb3a4c"
+    },
+    "131_1": {
+      "file": "assets/mobs/131_1.png",
+      "size": [
+        90,
+        88
+      ],
+      "sha256": "4d0e61af264643224d2a50e0c7320322779e209c964a71a963b1001906a351a2",
+      "source": "research/SRC NSOACE FIX/Data/Img/Mob/3/131_1.png",
+      "source_sha256": "4d0e61af264643224d2a50e0c7320322779e209c964a71a963b1001906a351a2"
+    },
+    "131_2": {
+      "file": "assets/mobs/131_2.png",
+      "size": [
+        96,
+        88
+      ],
+      "sha256": "5b9e489b3466215ebc24d8d0d27a90d907be8e3935d84597d81e67e802301984",
+      "source": "research/SRC NSOACE FIX/Data/Img/Mob/3/131_2.png",
+      "source_sha256": "5b9e489b3466215ebc24d8d0d27a90d907be8e3935d84597d81e67e802301984"
+    }
+  },
+  "source_image_aliases": {
+    "0_1": {
+      "use_asset": "0_0",
+      "source": "research/SRC NSOACE FIX/Data/Img/Mob/3/0_1.png",
+      "source_sha256": "e2238c6dec254b1e386292ace2100f45225c9e1be0ac13cee6e8d537f366eeca",
+      "reason": "Identical visible RGBA pixels and dimensions; transparent RGB ignored. No duplicate PNG retained.",
+      "size": [
+        78,
+        93
+      ],
+      "visible_rgba_sha256": "fd63e5510d8a03fd58e605abfaec0f6b1a9f03601879bd620a663dacd4115a9f"
+    }
+  },
+  "selection": {
+    "0": {
+      "name": "Bù nhìn",
+      "boss": 0,
+      "type": 0,
+      "type_fly": 0,
+      "n_img": 3,
+      "sprites": [],
+      "frames": [],
+      "move": [],
+      "attack": [],
+      "reference_for": "Bù Nhìn",
+      "game_level": null,
+      "game_role": "training",
+      "assets": [
+        "0_0",
+        "0_0",
+        "0_2"
+      ],
+      "region_alpha_cleanup": {},
+      "actions": {
+        "idle": {
+          "label": "Đứng / thở",
+          "mode": "loop",
+          "poses": [
+            0
+          ],
+          "basis": "source",
+          "note": ""
+        },
+        "move": {
+          "label": "Di chuyển",
+          "mode": "none",
+          "poses": [],
+          "basis": "source",
+          "note": "Bù nhìn đứng cố định."
+        },
+        "attack-a": {
+          "label": "Đánh A",
+          "mode": "none",
+          "poses": [],
+          "basis": "source",
+          "note": "Bù nhìn không đánh."
+        },
+        "attack-b": {
+          "label": "Đánh B",
+          "mode": "none",
+          "poses": [],
+          "basis": "source",
+          "note": "Không có nhánh B riêng."
+        },
+        "hit": {
+          "label": "Trúng đòn — hai ngữ cảnh",
+          "mode": "reaction",
+          "poses": [
+            0
+          ],
+          "basis": "presentation-proposal",
+          "note": "Idle/Move: brief reaction pose, underlying phase continues. Attack: impact/flash on current action pose, no clock reset. Missing reaction pose uses overlay only.",
+          "reaction_pose": 2,
+          "attack_poses": [
+            0
+          ]
+        },
+        "death": {
+          "label": "Break — còn thiếu strip",
+          "mode": "break",
+          "poses": [
+            2
+          ],
+          "basis": "presentation-proposal",
+          "note": "Dummy Break and Boss bespoke death need authoring; normal uses opaque reaction pose with visual pop, one ledge bounce and fall out. Timing/path are review only, not source physics or gameplay."
+        }
+      },
+      "rendered_pose_count": 3,
+      "unique_composed_pixels": 2,
+      "review_sample_count": 96,
+      "review_period_samples": 48,
+      "game_name": "Bù Nhìn"
+    },
+    "53": {
+      "name": "Nấm độc",
+      "boss": 0,
+      "type": 3,
+      "type_fly": 0,
+      "n_img": 3,
+      "sprites": [],
+      "frames": [],
+      "move": [],
+      "attack": [],
+      "reference_for": "Nấm Yêu",
+      "game_level": 2,
+      "game_role": "normal",
+      "assets": [
+        "53_0",
+        "53_1",
+        "53_2"
+      ],
+      "region_alpha_cleanup": {},
+      "actions": {
+        "idle": {
+          "label": "Đứng / thở",
+          "mode": "loop",
+          "poses": [
+            0
+          ],
+          "basis": "source",
+          "note": ""
+        },
+        "move": {
+          "label": "Di chuyển",
+          "mode": "loop",
+          "poses": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "basis": "source",
+          "note": ""
+        },
+        "attack-a": {
+          "label": "Đánh A",
+          "mode": "once",
+          "poses": [
+            0
+          ],
+          "basis": "source",
+          "note": "Nguồn reuse pose; chưa có windup/release riêng."
+        },
+        "attack-b": {
+          "label": "Đánh B",
+          "mode": "none",
+          "poses": [],
+          "basis": "source",
+          "note": "Không có nhánh B riêng."
+        },
+        "hit": {
+          "label": "Trúng đòn — hai ngữ cảnh",
+          "mode": "reaction",
+          "poses": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "basis": "presentation-proposal",
+          "note": "Idle/Move: brief reaction pose, underlying phase continues. Attack: impact/flash on current action pose, no clock reset. Missing reaction pose uses overlay only.",
+          "reaction_pose": 2,
+          "attack_poses": [
+            0
+          ]
+        },
+        "death": {
+          "label": "Chết — bật / nảy / văng",
+          "mode": "ballistic",
+          "poses": [
+            2
+          ],
+          "basis": "presentation-proposal",
+          "note": "Dummy Break and Boss bespoke death need authoring; normal uses opaque reaction pose with visual pop, one ledge bounce and fall out. Timing/path are review only, not source physics or gameplay."
+        }
+      },
+      "rendered_pose_count": 3,
+      "unique_composed_pixels": 3,
+      "review_sample_count": 96,
+      "review_period_samples": 48,
+      "game_name": "Nấm Yêu"
+    },
+    "178": {
+      "name": "Sói xanh",
+      "boss": 0,
+      "type": 1,
+      "type_fly": 0,
+      "n_img": 5,
+      "sprites": [],
+      "frames": [],
+      "move": [],
+      "attack": [],
+      "reference_for": "Sương Lang",
+      "game_level": 4,
+      "game_role": "normal",
+      "assets": [
+        "178_0",
+        "178_1",
+        "178_2",
+        "178_3",
+        "178_4"
+      ],
+      "region_alpha_cleanup": {},
+      "actions": {
+        "idle": {
+          "label": "Đứng / thở",
+          "mode": "loop",
+          "poses": [
+            0
+          ],
+          "basis": "source",
+          "note": ""
+        },
+        "move": {
+          "label": "Di chuyển",
+          "mode": "loop",
+          "poses": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "basis": "corrected-review",
+          "note": "Loại ảnh4 phản ứng/chết khỏi loop."
+        },
+        "attack-a": {
+          "label": "Đánh A",
+          "mode": "once",
+          "poses": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "basis": "source",
+          "note": "Nguồn reuse pose; chưa có windup/release riêng."
+        },
+        "attack-b": {
+          "label": "Đánh B",
+          "mode": "none",
+          "poses": [],
+          "basis": "source",
+          "note": "Không có nhánh B riêng."
+        },
+        "hit": {
+          "label": "Trúng đòn — hai ngữ cảnh",
+          "mode": "reaction",
+          "poses": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "basis": "presentation-proposal",
+          "note": "Idle/Move: brief reaction pose, underlying phase continues. Attack: impact/flash on current action pose, no clock reset. Missing reaction pose uses overlay only.",
+          "reaction_pose": 4,
+          "attack_poses": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        "death": {
+          "label": "Chết — bật / nảy / văng",
+          "mode": "ballistic",
+          "poses": [
+            4
+          ],
+          "basis": "presentation-proposal",
+          "note": "Dummy Break and Boss bespoke death need authoring; normal uses opaque reaction pose with visual pop, one ledge bounce and fall out. Timing/path are review only, not source physics or gameplay."
+        }
+      },
+      "rendered_pose_count": 5,
+      "unique_composed_pixels": 5,
+      "review_sample_count": 96,
+      "review_period_samples": 48,
+      "game_name": "Sương Lang"
+    },
+    "131": {
+      "name": "Giao long tướng",
+      "boss": 0,
+      "type": 1,
+      "type_fly": 0,
+      "n_img": 3,
+      "sprites": [],
+      "frames": [],
+      "move": [],
+      "attack": [],
+      "reference_for": "Trúc Giáp Thú",
+      "game_level": 8,
+      "game_role": "normal",
+      "assets": [
+        "131_0",
+        "131_1",
+        "131_2"
+      ],
+      "region_alpha_cleanup": {},
+      "actions": {
+        "idle": {
+          "label": "Đứng / thở",
+          "mode": "loop",
+          "poses": [
+            0
+          ],
+          "basis": "source",
+          "note": ""
+        },
+        "move": {
+          "label": "Di chuyển",
+          "mode": "loop",
+          "poses": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "basis": "source",
+          "note": ""
+        },
+        "attack-a": {
+          "label": "Đánh A",
+          "mode": "once",
+          "poses": [
+            0
+          ],
+          "basis": "source",
+          "note": "Nguồn reuse pose; chưa có windup/release riêng."
+        },
+        "attack-b": {
+          "label": "Đánh B",
+          "mode": "none",
+          "poses": [],
+          "basis": "source",
+          "note": "Không có nhánh B riêng."
+        },
+        "hit": {
+          "label": "Trúng đòn — hai ngữ cảnh",
+          "mode": "reaction",
+          "poses": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "basis": "presentation-proposal",
+          "note": "Idle/Move: brief reaction pose, underlying phase continues. Attack: impact/flash on current action pose, no clock reset. Missing reaction pose uses overlay only.",
+          "reaction_pose": 2,
+          "attack_poses": [
+            0
+          ]
+        },
+        "death": {
+          "label": "Chết — bật / nảy / văng",
+          "mode": "ballistic",
+          "poses": [
+            2
+          ],
+          "basis": "presentation-proposal",
+          "note": "Dummy Break and Boss bespoke death need authoring; normal uses opaque reaction pose with visual pop, one ledge bounce and fall out. Timing/path are review only, not source physics or gameplay."
+        }
+      },
+      "rendered_pose_count": 3,
+      "unique_composed_pixels": 3,
+      "review_sample_count": 96,
+      "review_period_samples": 48,
+      "game_name": "Trúc Giáp Thú"
+    },
+    "134": {
+      "name": "Huyền nhãn phong",
+      "boss": 0,
+      "type": 4,
+      "type_fly": 0,
+      "n_img": 4,
+      "sprites": [],
+      "frames": [],
+      "move": [],
+      "attack": [],
+      "reference_for": "Huyền Nhãn Phong",
+      "game_level": 10,
+      "game_role": "normal",
+      "assets": [
+        "134_0",
+        "134_1",
+        "134_2",
+        "134_3"
+      ],
+      "region_alpha_cleanup": {},
+      "actions": {
+        "idle": {
+          "label": "Đứng / thở",
+          "mode": "loop",
+          "poses": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "basis": "source",
+          "note": ""
+        },
+        "move": {
+          "label": "Bay",
+          "mode": "loop",
+          "poses": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "basis": "source",
+          "note": ""
+        },
+        "attack-a": {
+          "label": "Đánh A",
+          "mode": "once",
+          "poses": [
+            2
+          ],
+          "basis": "corrected-review",
+          "note": "Raw2 is a forward stinger gesture; raw3 is crying/dazed. Local JAR generic attack3 conflicts with this dump.",
+          "source_poses": [
+            3
+          ]
+        },
+        "attack-b": {
+          "label": "Đánh B",
+          "mode": "none",
+          "poses": [],
+          "basis": "source",
+          "note": "Không có nhánh B riêng."
+        },
+        "hit": {
+          "label": "Trúng đòn — hai ngữ cảnh",
+          "mode": "reaction",
+          "poses": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "basis": "presentation-proposal",
+          "note": "Idle/Move: brief reaction pose, underlying phase continues. Attack: impact/flash on current action pose, no clock reset. Missing reaction pose uses overlay only.",
+          "reaction_pose": 3,
+          "attack_poses": [
+            2
+          ]
+        },
+        "death": {
+          "label": "Chết — bật / nảy / văng",
+          "mode": "ballistic",
+          "poses": [
+            3
+          ],
+          "basis": "presentation-proposal",
+          "note": "Dummy Break and Boss bespoke death need authoring; normal uses opaque reaction pose with visual pop, one ledge bounce and fall out. Timing/path are review only, not source physics or gameplay."
+        }
+      },
+      "rendered_pose_count": 4,
+      "unique_composed_pixels": 4,
+      "review_sample_count": 96,
+      "review_period_samples": 48,
+      "game_name": "Huyền Nhãn Phong"
+    },
+    "222": {
+      "name": "Đầu lĩnh đạo tặc",
+      "boss": 1,
+      "type": 1,
+      "type_fly": 0,
+      "n_img": 1,
+      "sprites": [
+        {
+          "w": 27,
+          "x": 131,
+          "h": 19,
+          "y": 156,
+          "id": 0
+        },
+        {
+          "w": 30,
+          "x": 202,
+          "h": 22,
+          "y": 142,
+          "id": 1
+        },
+        {
+          "w": 31,
+          "x": 160,
+          "h": 27,
+          "y": 153,
+          "id": 2
+        },
+        {
+          "w": 27,
+          "x": 147,
+          "h": 43,
+          "y": 75,
+          "id": 3
+        },
+        {
+          "w": 26,
+          "x": 171,
+          "h": 28,
+          "y": 182,
+          "id": 4
+        },
+        {
+          "w": 29,
+          "x": 206,
+          "h": 12,
+          "y": 102,
+          "id": 5
+        },
+        {
+          "w": 36,
+          "x": 96,
+          "h": 40,
+          "y": 119,
+          "id": 6
+        },
+        {
+          "w": 34,
+          "x": 200,
+          "h": 25,
+          "y": 116,
+          "id": 7
+        },
+        {
+          "w": 21,
+          "x": 127,
+          "h": 34,
+          "y": 179,
+          "id": 8
+        },
+        {
+          "w": 33,
+          "x": 61,
+          "h": 30,
+          "y": 87,
+          "id": 9
+        },
+        {
+          "w": 31,
+          "x": 174,
+          "h": 41,
+          "y": 75,
+          "id": 10
+        },
+        {
+          "w": 22,
+          "x": 61,
+          "h": 39,
+          "y": 175,
+          "id": 11
+        },
+        {
+          "w": 36,
+          "x": 96,
+          "h": 20,
+          "y": 159,
+          "id": 12
+        },
+        {
+          "w": 27,
+          "x": 95,
+          "h": 43,
+          "y": 75,
+          "id": 13
+        },
+        {
+          "w": 24,
+          "x": 210,
+          "h": 22,
+          "y": 46,
+          "id": 14
+        },
+        {
+          "w": 22,
+          "x": 83,
+          "h": 37,
+          "y": 179,
+          "id": 15
+        },
+        {
+          "w": 25,
+          "x": 122,
+          "h": 44,
+          "y": 75,
+          "id": 16
+        },
+        {
+          "w": 28,
+          "x": 206,
+          "h": 26,
+          "y": 74,
+          "id": 17
+        },
+        {
+          "w": 22,
+          "x": 105,
+          "h": 35,
+          "y": 179,
+          "id": 18
+        },
+        {
+          "w": 19,
+          "x": 197,
+          "h": 24,
+          "y": 166,
+          "id": 19
+        },
+        {
+          "w": 15,
+          "x": 216,
+          "h": 22,
+          "y": 166,
+          "id": 20
+        },
+        {
+          "w": 58,
+          "x": 1,
+          "h": 27,
+          "y": 203,
+          "id": 21
+        },
+        {
+          "w": 24,
+          "x": 147,
+          "h": 32,
+          "y": 180,
+          "id": 22
+        },
+        {
+          "w": 28,
+          "x": 132,
+          "h": 37,
+          "y": 119,
+          "id": 23
+        },
+        {
+          "w": 85,
+          "x": 148,
+          "h": 47,
+          "y": 0,
+          "id": 24
+        },
+        {
+          "w": 95,
+          "x": 0,
+          "h": 87,
+          "y": 0,
+          "id": 25
+        },
+        {
+          "w": 53,
+          "x": 95,
+          "h": 75,
+          "y": 0,
+          "id": 26
+        },
+        {
+          "w": 35,
+          "x": 61,
+          "h": 58,
+          "y": 117,
+          "id": 27
+        },
+        {
+          "w": 40,
+          "x": 160,
+          "h": 36,
+          "y": 118,
+          "id": 28
+        },
+        {
+          "w": 61,
+          "x": 0,
+          "h": 55,
+          "y": 87,
+          "id": 29
+        },
+        {
+          "w": 61,
+          "x": 0,
+          "h": 61,
+          "y": 142,
+          "id": 30
+        },
+        {
+          "w": 63,
+          "x": 148,
+          "h": 28,
+          "y": 47,
+          "id": 31
+        },
+        {
+          "w": 8,
+          "x": 190,
+          "h": 7,
+          "y": 154,
+          "id": 32
+        }
+      ],
+      "frames": [
+        [
+          {
+            "dx": -16,
+            "dy": -26,
+            "onTop": 0,
+            "id": 2,
+            "flip": 0
+          },
+          {
+            "dx": 9,
+            "dy": -55,
+            "onTop": 0,
+            "id": 4,
+            "flip": 0
+          },
+          {
+            "dx": -25,
+            "dy": -61,
+            "onTop": 0,
+            "id": 5,
+            "flip": 0
+          },
+          {
+            "dx": -16,
+            "dy": -43,
+            "onTop": 0,
+            "id": 1,
+            "flip": 0
+          },
+          {
+            "dx": -14,
+            "dy": -56,
+            "onTop": 0,
+            "id": 0,
+            "flip": 0
+          },
+          {
+            "dx": -34,
+            "dy": -52,
+            "onTop": 0,
+            "id": 3,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": -16,
+            "dy": -26,
+            "onTop": 0,
+            "id": 2,
+            "flip": 0
+          },
+          {
+            "dx": 9,
+            "dy": -54,
+            "onTop": 0,
+            "id": 4,
+            "flip": 0
+          },
+          {
+            "dx": -25,
+            "dy": -60,
+            "onTop": 0,
+            "id": 5,
+            "flip": 0
+          },
+          {
+            "dx": -16,
+            "dy": -42,
+            "onTop": 0,
+            "id": 1,
+            "flip": 0
+          },
+          {
+            "dx": -14,
+            "dy": -55,
+            "onTop": 0,
+            "id": 0,
+            "flip": 0
+          },
+          {
+            "dx": -34,
+            "dy": -51,
+            "onTop": 0,
+            "id": 3,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": -22,
+            "dy": -24,
+            "onTop": 0,
+            "id": 7,
+            "flip": 0
+          },
+          {
+            "dx": 6,
+            "dy": -54,
+            "onTop": 0,
+            "id": 8,
+            "flip": 0
+          },
+          {
+            "dx": -21,
+            "dy": -76,
+            "onTop": 0,
+            "id": 9,
+            "flip": 0
+          },
+          {
+            "dx": -18,
+            "dy": -42,
+            "onTop": 0,
+            "id": 1,
+            "flip": 0
+          },
+          {
+            "dx": -16,
+            "dy": -55,
+            "onTop": 0,
+            "id": 0,
+            "flip": 0
+          },
+          {
+            "dx": -27,
+            "dy": -48,
+            "onTop": 0,
+            "id": 6,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": 4,
+            "dy": -53,
+            "onTop": 0,
+            "id": 11,
+            "flip": 0
+          },
+          {
+            "dx": -26,
+            "dy": -21,
+            "onTop": 0,
+            "id": 12,
+            "flip": 0
+          },
+          {
+            "dx": -18,
+            "dy": -41,
+            "onTop": 0,
+            "id": 1,
+            "flip": 0
+          },
+          {
+            "dx": -20,
+            "dy": -69,
+            "onTop": 0,
+            "id": 9,
+            "flip": 0
+          },
+          {
+            "dx": -16,
+            "dy": -54,
+            "onTop": 0,
+            "id": 0,
+            "flip": 0
+          },
+          {
+            "dx": -28,
+            "dy": -47,
+            "onTop": 0,
+            "id": 10,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": -13,
+            "dy": -23,
+            "onTop": 0,
+            "id": 14,
+            "flip": 0
+          },
+          {
+            "dx": 7,
+            "dy": -53,
+            "onTop": 0,
+            "id": 15,
+            "flip": 0
+          },
+          {
+            "dx": -17,
+            "dy": -42,
+            "onTop": 0,
+            "id": 1,
+            "flip": 0
+          },
+          {
+            "dx": -17,
+            "dy": -71,
+            "onTop": 0,
+            "id": 9,
+            "flip": 0
+          },
+          {
+            "dx": -15,
+            "dy": -55,
+            "onTop": 0,
+            "id": 0,
+            "flip": 0
+          },
+          {
+            "dx": -27,
+            "dy": -48,
+            "onTop": 0,
+            "id": 13,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": -15,
+            "dy": -26,
+            "onTop": 0,
+            "id": 17,
+            "flip": 0
+          },
+          {
+            "dx": 7,
+            "dy": -54,
+            "onTop": 0,
+            "id": 18,
+            "flip": 0
+          },
+          {
+            "dx": -16,
+            "dy": -73,
+            "onTop": 0,
+            "id": 9,
+            "flip": 0
+          },
+          {
+            "dx": -17,
+            "dy": -43,
+            "onTop": 0,
+            "id": 1,
+            "flip": 0
+          },
+          {
+            "dx": -15,
+            "dy": -56,
+            "onTop": 0,
+            "id": 0,
+            "flip": 0
+          },
+          {
+            "dx": -27,
+            "dy": -49,
+            "onTop": 0,
+            "id": 16,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": -7,
+            "dy": -23,
+            "onTop": 0,
+            "id": 19,
+            "flip": 0
+          },
+          {
+            "dx": 8,
+            "dy": -52,
+            "onTop": 0,
+            "id": 8,
+            "flip": 0
+          },
+          {
+            "dx": -19,
+            "dy": -74,
+            "onTop": 0,
+            "id": 9,
+            "flip": 0
+          },
+          {
+            "dx": -17,
+            "dy": -41,
+            "onTop": 0,
+            "id": 1,
+            "flip": 0
+          },
+          {
+            "dx": -15,
+            "dy": -54,
+            "onTop": 0,
+            "id": 0,
+            "flip": 0
+          },
+          {
+            "dx": -26,
+            "dy": -47,
+            "onTop": 0,
+            "id": 13,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": -7,
+            "dy": -21,
+            "onTop": 0,
+            "id": 20,
+            "flip": 0
+          },
+          {
+            "dx": 8,
+            "dy": -52,
+            "onTop": 0,
+            "id": 15,
+            "flip": 0
+          },
+          {
+            "dx": -16,
+            "dy": -70,
+            "onTop": 0,
+            "id": 9,
+            "flip": 0
+          },
+          {
+            "dx": -17,
+            "dy": -39,
+            "onTop": 0,
+            "id": 1,
+            "flip": 0
+          },
+          {
+            "dx": -15,
+            "dy": -52,
+            "onTop": 0,
+            "id": 0,
+            "flip": 0
+          },
+          {
+            "dx": -27,
+            "dy": -45,
+            "onTop": 0,
+            "id": 10,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": -16,
+            "dy": -26,
+            "onTop": 0,
+            "id": 2,
+            "flip": 0
+          },
+          {
+            "dx": 9,
+            "dy": -55,
+            "onTop": 0,
+            "id": 4,
+            "flip": 0
+          },
+          {
+            "dx": -25,
+            "dy": -61,
+            "onTop": 0,
+            "id": 5,
+            "flip": 0
+          },
+          {
+            "dx": -16,
+            "dy": -43,
+            "onTop": 0,
+            "id": 1,
+            "flip": 0
+          },
+          {
+            "dx": -14,
+            "dy": -56,
+            "onTop": 0,
+            "id": 0,
+            "flip": 0
+          },
+          {
+            "dx": -36,
+            "dy": -52,
+            "onTop": 0,
+            "id": 23,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": -55,
+            "dy": -82,
+            "onTop": 0,
+            "id": 21,
+            "flip": 0
+          },
+          {
+            "dx": -1,
+            "dy": -68,
+            "onTop": 0,
+            "id": 22,
+            "flip": 0
+          },
+          {
+            "dx": -16,
+            "dy": -26,
+            "onTop": 0,
+            "id": 2,
+            "flip": 0
+          },
+          {
+            "dx": -16,
+            "dy": -43,
+            "onTop": 0,
+            "id": 1,
+            "flip": 0
+          },
+          {
+            "dx": -14,
+            "dy": -56,
+            "onTop": 0,
+            "id": 0,
+            "flip": 0
+          },
+          {
+            "dx": -26,
+            "dy": -67,
+            "onTop": 0,
+            "id": 28,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": -4,
+            "dy": -44,
+            "onTop": 0,
+            "id": 24,
+            "flip": 0
+          },
+          {
+            "dx": -18,
+            "dy": -23,
+            "onTop": 0,
+            "id": 7,
+            "flip": 0
+          },
+          {
+            "dx": -14,
+            "dy": -38,
+            "onTop": 0,
+            "id": 1,
+            "flip": 0
+          },
+          {
+            "dx": -12,
+            "dy": -51,
+            "onTop": 0,
+            "id": 0,
+            "flip": 0
+          },
+          {
+            "dx": -22,
+            "dy": -42,
+            "onTop": 0,
+            "id": 6,
+            "flip": 0
+          },
+          {
+            "dx": -2,
+            "dy": -43,
+            "onTop": 0,
+            "id": 32,
+            "flip": 0
+          },
+          {
+            "dx": 4,
+            "dy": -44,
+            "onTop": 0,
+            "id": 32,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": -5,
+            "dy": -44,
+            "onTop": 0,
+            "id": 24,
+            "flip": 0
+          },
+          {
+            "dx": -18,
+            "dy": -23,
+            "onTop": 0,
+            "id": 7,
+            "flip": 0
+          },
+          {
+            "dx": -14,
+            "dy": -38,
+            "onTop": 0,
+            "id": 1,
+            "flip": 0
+          },
+          {
+            "dx": -12,
+            "dy": -51,
+            "onTop": 0,
+            "id": 0,
+            "flip": 0
+          },
+          {
+            "dx": -22,
+            "dy": -42,
+            "onTop": 0,
+            "id": 6,
+            "flip": 0
+          },
+          {
+            "dx": -9,
+            "dy": -83,
+            "onTop": 0,
+            "id": 25,
+            "flip": 0
+          },
+          {
+            "dx": 28,
+            "dy": -47,
+            "onTop": 0,
+            "id": 29,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": -5,
+            "dy": -44,
+            "onTop": 0,
+            "id": 24,
+            "flip": 0
+          },
+          {
+            "dx": -18,
+            "dy": -23,
+            "onTop": 0,
+            "id": 7,
+            "flip": 0
+          },
+          {
+            "dx": -14,
+            "dy": -38,
+            "onTop": 0,
+            "id": 1,
+            "flip": 0
+          },
+          {
+            "dx": -12,
+            "dy": -51,
+            "onTop": 0,
+            "id": 0,
+            "flip": 0
+          },
+          {
+            "dx": -22,
+            "dy": -42,
+            "onTop": 0,
+            "id": 6,
+            "flip": 0
+          },
+          {
+            "dx": 33,
+            "dy": -72,
+            "onTop": 0,
+            "id": 26,
+            "flip": 0
+          },
+          {
+            "dx": 30,
+            "dy": -50,
+            "onTop": 0,
+            "id": 30,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": -5,
+            "dy": -44,
+            "onTop": 0,
+            "id": 24,
+            "flip": 0
+          },
+          {
+            "dx": -18,
+            "dy": -23,
+            "onTop": 0,
+            "id": 7,
+            "flip": 0
+          },
+          {
+            "dx": -14,
+            "dy": -38,
+            "onTop": 0,
+            "id": 1,
+            "flip": 0
+          },
+          {
+            "dx": -12,
+            "dy": -51,
+            "onTop": 0,
+            "id": 0,
+            "flip": 0
+          },
+          {
+            "dx": -22,
+            "dy": -42,
+            "onTop": 0,
+            "id": 6,
+            "flip": 0
+          },
+          {
+            "dx": 40,
+            "dy": -59,
+            "onTop": 0,
+            "id": 27,
+            "flip": 0
+          },
+          {
+            "dx": 31,
+            "dy": -19,
+            "onTop": 0,
+            "id": 31,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": -5,
+            "dy": -44,
+            "onTop": 0,
+            "id": 24,
+            "flip": 0
+          },
+          {
+            "dx": -18,
+            "dy": -23,
+            "onTop": 0,
+            "id": 7,
+            "flip": 0
+          },
+          {
+            "dx": -14,
+            "dy": -38,
+            "onTop": 0,
+            "id": 1,
+            "flip": 0
+          },
+          {
+            "dx": -12,
+            "dy": -51,
+            "onTop": 0,
+            "id": 0,
+            "flip": 0
+          },
+          {
+            "dx": -22,
+            "dy": -42,
+            "onTop": 0,
+            "id": 6,
+            "flip": 0
+          }
+        ]
+      ],
+      "move": [
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        6,
+        6,
+        6,
+        7,
+        7,
+        7,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        6,
+        6,
+        6,
+        7,
+        7,
+        7
+      ],
+      "attack": [
+        [
+          8,
+          8,
+          9,
+          9,
+          11,
+          11,
+          12,
+          12,
+          13,
+          13,
+          14,
+          14
+        ],
+        [
+          8,
+          8,
+          9,
+          9,
+          11,
+          11,
+          12,
+          12,
+          13,
+          13,
+          14,
+          14
+        ]
+      ],
+      "reference_for": "Đoạt Mạch Tặc",
+      "game_level": 13,
+      "game_role": "normal",
+      "assets": [
+        "222_0"
+      ],
+      "region_alpha_cleanup": {
+        "0": {
+          "rectangles_density3": [
+            [
+              0,
+              44,
+              3,
+              53
+            ]
+          ],
+          "before_rgba_sha256": "6c64689ed8e239ecf4304915bab94d07b44afdd2bfe003e83edce102506fbdba",
+          "after_rgba_sha256": "e31768b0fb3e211cfc82a88a17cd387e5efa567ad2ea20c07a871c1823e88bec",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/222_0.png",
+          "reference_sha256": "d0cad7c66ea3da6bd6fce0fc61811df6f51e0e275fde26784a88590d429c03ac",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "3": {
+          "rectangles_density3": [
+            [
+              0,
+              104,
+              1,
+              113
+            ]
+          ],
+          "before_rgba_sha256": "fbeaf07bee627c5d6d03980f5e802c3d0fff758e768dfc37064eb40637ec377f",
+          "after_rgba_sha256": "6f0f3f89e16cb08ecb9e045d0cb99f1dafdead4b31018f827441c70f306e3e3e",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/222_0.png",
+          "reference_sha256": "d0cad7c66ea3da6bd6fce0fc61811df6f51e0e275fde26784a88590d429c03ac",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "7": {
+          "rectangles_density3": [
+            [
+              0,
+              28,
+              2,
+              38
+            ]
+          ],
+          "before_rgba_sha256": "7dd4a10828b2c9f5bb376795d029be6790c188f146d47a3600fb2a0adc2f1871",
+          "after_rgba_sha256": "ba72e38cd17bbbf7f427bc4baa48e2f2c8c4d60b59b6fc7c20857cb10114cded",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/222_0.png",
+          "reference_sha256": "d0cad7c66ea3da6bd6fce0fc61811df6f51e0e275fde26784a88590d429c03ac",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "9": {
+          "rectangles_density3": [
+            [
+              47,
+              0,
+              73,
+              1
+            ]
+          ],
+          "before_rgba_sha256": "707fe69c451ccbd20b0cc51f8d16faaf703aa56e69ea233466d6a8de63261017",
+          "after_rgba_sha256": "235f58f08c7910df863ddcca94ad2ee8702eeaac99749abebd17d8c9e716b460",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/222_0.png",
+          "reference_sha256": "d0cad7c66ea3da6bd6fce0fc61811df6f51e0e275fde26784a88590d429c03ac",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "11": {
+          "rectangles_density3": [
+            [
+              0,
+              24,
+              1,
+              36
+            ],
+            [
+              47,
+              0,
+              55,
+              1
+            ]
+          ],
+          "before_rgba_sha256": "db86327140bee844429581b3cd73de87498ff604adc6360209af904c0dbf502f",
+          "after_rgba_sha256": "c2971178b8df04c3152492f0533aaa072538d2c154a73c4e5d84c31d4720c595",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/222_0.png",
+          "reference_sha256": "d0cad7c66ea3da6bd6fce0fc61811df6f51e0e275fde26784a88590d429c03ac",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "16": {
+          "rectangles_density3": [
+            [
+              7,
+              0,
+              19,
+              1
+            ]
+          ],
+          "before_rgba_sha256": "5be5b38892ee6ee5f06e9d1c214ce64de269e7b61c07bbdc8f270bf46b8d0123",
+          "after_rgba_sha256": "2a1aabd2fb851b636493e31e8fdc0cbb4d33a152f3678b931a7471dffa9f952c",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/222_0.png",
+          "reference_sha256": "d0cad7c66ea3da6bd6fce0fc61811df6f51e0e275fde26784a88590d429c03ac",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "18": {
+          "rectangles_density3": [
+            [
+              60,
+              0,
+              66,
+              1
+            ]
+          ],
+          "before_rgba_sha256": "2a6e3ee6b9e6b2c13d41e147444cbf69185d7b99c24b9a1ca4a6a53936f0522d",
+          "after_rgba_sha256": "c15f0cce5e60ed077a4ab1da111e98065cac467dc06a04624a11a0a38a39e502",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/222_0.png",
+          "reference_sha256": "d0cad7c66ea3da6bd6fce0fc61811df6f51e0e275fde26784a88590d429c03ac",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "22": {
+          "rectangles_density3": [
+            [
+              43,
+              0,
+              61,
+              1
+            ]
+          ],
+          "before_rgba_sha256": "225b032db4347fac42e8061c6a5c178c13f2841a2a56d14bcde5b3b7d01c47c0",
+          "after_rgba_sha256": "a8ebc5d700f6a4177ce89d5838fac179dd0700a636ede604cada7022e27522e0",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/222_0.png",
+          "reference_sha256": "d0cad7c66ea3da6bd6fce0fc61811df6f51e0e275fde26784a88590d429c03ac",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "25": {
+          "rectangles_density3": [
+            [
+              282,
+              1,
+              285,
+              8
+            ]
+          ],
+          "before_rgba_sha256": "384765dcd543413455b612af0e44a2244f4d8b39d5049bd416b0810f242b48ca",
+          "after_rgba_sha256": "4ad02e10006c601c43bf6070b06534615dfc89051626fd83f0263b500744afdc",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/222_0.png",
+          "reference_sha256": "d0cad7c66ea3da6bd6fce0fc61811df6f51e0e275fde26784a88590d429c03ac",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "26": {
+          "rectangles_density3": [
+            [
+              0,
+              162,
+              3,
+              177
+            ]
+          ],
+          "before_rgba_sha256": "653524507424c3ff35c9725f3f59dff1eb59664403095ac29c80856f5b3f6754",
+          "after_rgba_sha256": "c9b0ce057cf42072d54915b0d336866fad26d5848f624c8dae3a2a92f6fb5e9d",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/222_0.png",
+          "reference_sha256": "d0cad7c66ea3da6bd6fce0fc61811df6f51e0e275fde26784a88590d429c03ac",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "27": {
+          "rectangles_density3": [
+            [
+              103,
+              29,
+              105,
+              46
+            ],
+            [
+              94,
+              0,
+              100,
+              2
+            ]
+          ],
+          "before_rgba_sha256": "11220fe261cca4d4e2348151008c1bdd62d8887f4f16d185276b92b1addab177",
+          "after_rgba_sha256": "2924409db92e39bd41dc2fc8bc04b8e38d63fa091ba21db5594e43a4c1e6803b",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/222_0.png",
+          "reference_sha256": "d0cad7c66ea3da6bd6fce0fc61811df6f51e0e275fde26784a88590d429c03ac",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "28": {
+          "rectangles_density3": [
+            [
+              119,
+              54,
+              120,
+              62
+            ],
+            [
+              100,
+              107,
+              108,
+              108
+            ]
+          ],
+          "before_rgba_sha256": "0c8d2ddf05b4d1392c8917816c515ba0cb3165022322824b87df2e3e46ddca27",
+          "after_rgba_sha256": "dcf974f23d7dfe49ed80649adaf2af12c9ad0fe19d50af812f29a5be703f2383",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/222_0.png",
+          "reference_sha256": "d0cad7c66ea3da6bd6fce0fc61811df6f51e0e275fde26784a88590d429c03ac",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "30": {
+          "rectangles_density3": [
+            [
+              182,
+              101,
+              183,
+              107
+            ],
+            [
+              30,
+              182,
+              36,
+              183
+            ]
+          ],
+          "before_rgba_sha256": "aa0510a2f7dabd5c385d6585459bc7d3838bbf3c0b9ffdf5331d95e60ab18613",
+          "after_rgba_sha256": "d46f6d8fb2c039bd6a7e86142cad60c61b0dd5308378465829196d10c349b9c8",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/222_0.png",
+          "reference_sha256": "d0cad7c66ea3da6bd6fce0fc61811df6f51e0e275fde26784a88590d429c03ac",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "31": {
+          "rectangles_density3": [
+            [
+              107,
+              83,
+              121,
+              84
+            ]
+          ],
+          "before_rgba_sha256": "09d4f31c29cfbb4c42608b661873762b7fbeb36b1088c584f978222be27cd93f",
+          "after_rgba_sha256": "fde7e357c23456fda573742b66d18701b94ba63254a1e41e6e2365a8c0ddef5d",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/222_0.png",
+          "reference_sha256": "d0cad7c66ea3da6bd6fce0fc61811df6f51e0e275fde26784a88590d429c03ac",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "6": {
+          "rectangles_density3": [
+            [
+              100,
+              32,
+              108,
+              72
+            ]
+          ],
+          "before_rgba_sha256": "8f2d86c9ea3b01826c3841f9e28047d625e8db3c362d8c3c4d1bed7e86614ffc",
+          "after_rgba_sha256": "3ec6fc97faf1f51b0f28845a4aab3d4a9909aa721344cdf7eca86a9e17b5ba03",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/222_0.png",
+          "reference_sha256": "d0cad7c66ea3da6bd6fce0fc61811df6f51e0e275fde26784a88590d429c03ac",
+          "reason": "Visually inspected disconnected neighboring-atlas bleed; corresponding density1 alpha is exactly zero."
+        }
+      },
+      "actions": {
+        "idle": {
+          "label": "Đứng / thở",
+          "mode": "loop",
+          "poses": [
+            0,
+            1
+          ],
+          "basis": "visual-review",
+          "note": ""
+        },
+        "move": {
+          "label": "Di chuyển",
+          "mode": "loop",
+          "poses": [
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            6,
+            6,
+            6,
+            7,
+            7,
+            7,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            6,
+            6,
+            6,
+            7,
+            7,
+            7
+          ],
+          "basis": "source",
+          "note": ""
+        },
+        "attack-a": {
+          "label": "Đánh A",
+          "mode": "once",
+          "poses": [
+            8,
+            8,
+            9,
+            9,
+            11,
+            11,
+            12,
+            12,
+            13,
+            13,
+            14,
+            14
+          ],
+          "basis": "source",
+          "note": ""
+        },
+        "attack-b": {
+          "label": "Đánh B dùng lại A",
+          "mode": "shared",
+          "poses": [],
+          "basis": "source",
+          "note": "Hai nhánh nguồn giống hệt; chỉ dựng một motion.",
+          "shared_with": "attack-a"
+        },
+        "hit": {
+          "label": "Trúng đòn — hai ngữ cảnh",
+          "mode": "reaction",
+          "poses": [
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            6,
+            6,
+            6,
+            7,
+            7,
+            7,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            6,
+            6,
+            6,
+            7,
+            7,
+            7
+          ],
+          "basis": "presentation-proposal",
+          "note": "Idle/Move: brief reaction pose, underlying phase continues. Attack: impact/flash on current action pose, no clock reset. Missing reaction pose uses overlay only.",
+          "reaction_pose": 10,
+          "attack_poses": [
+            8,
+            8,
+            9,
+            9,
+            11,
+            11,
+            12,
+            12,
+            13,
+            13,
+            14,
+            14
+          ]
+        },
+        "death": {
+          "label": "Chết — bật / nảy / văng",
+          "mode": "ballistic",
+          "poses": [
+            10
+          ],
+          "basis": "presentation-proposal",
+          "note": "Dummy Break and Boss bespoke death need authoring; normal uses opaque reaction pose with visual pop, one ledge bounce and fall out. Timing/path are review only, not source physics or gameplay."
+        }
+      },
+      "rendered_pose_count": 15,
+      "unique_composed_pixels": 15,
+      "review_sample_count": 288,
+      "review_period_samples": 144,
+      "game_name": "Đoạt Mạch Tặc"
+    },
+    "203": {
+      "name": "Đại Lực Sĩ",
+      "boss": 1,
+      "type": 1,
+      "type_fly": 0,
+      "n_img": 1,
+      "sprites": [
+        {
+          "w": 27,
+          "x": 72,
+          "h": 25,
+          "y": 0,
+          "id": 0
+        },
+        {
+          "w": 52,
+          "x": 70,
+          "h": 41,
+          "y": 25,
+          "id": 1
+        },
+        {
+          "w": 41,
+          "x": 181,
+          "h": 26,
+          "y": 0,
+          "id": 2
+        },
+        {
+          "w": 25,
+          "x": 16,
+          "h": 23,
+          "y": 0,
+          "id": 3
+        },
+        {
+          "w": 40,
+          "x": 122,
+          "h": 42,
+          "y": 25,
+          "id": 4
+        },
+        {
+          "w": 15,
+          "x": 18,
+          "h": 29,
+          "y": 23,
+          "id": 5
+        },
+        {
+          "w": 37,
+          "x": 162,
+          "h": 43,
+          "y": 26,
+          "id": 6
+        },
+        {
+          "w": 26,
+          "x": 222,
+          "h": 26,
+          "y": 0,
+          "id": 7
+        },
+        {
+          "w": 37,
+          "x": 33,
+          "h": 37,
+          "y": 24,
+          "id": 8
+        },
+        {
+          "w": 41,
+          "x": 99,
+          "h": 25,
+          "y": 0,
+          "id": 9
+        },
+        {
+          "w": 18,
+          "x": 0,
+          "h": 27,
+          "y": 23,
+          "id": 10
+        },
+        {
+          "w": 40,
+          "x": 142,
+          "h": 54,
+          "y": 69,
+          "id": 11
+        },
+        {
+          "w": 31,
+          "x": 41,
+          "h": 24,
+          "y": 0,
+          "id": 12
+        },
+        {
+          "w": 8,
+          "x": 8,
+          "h": 8,
+          "y": 0,
+          "id": 13
+        },
+        {
+          "w": 54,
+          "x": 199,
+          "h": 50,
+          "y": 26,
+          "id": 14
+        },
+        {
+          "w": 41,
+          "x": 140,
+          "h": 25,
+          "y": 0,
+          "id": 15
+        },
+        {
+          "w": 8,
+          "x": 0,
+          "h": 7,
+          "y": 0,
+          "id": 16
+        },
+        {
+          "w": 71,
+          "x": 71,
+          "h": 68,
+          "y": 68,
+          "id": 17
+        },
+        {
+          "w": 70,
+          "x": 1,
+          "h": 74,
+          "y": 67,
+          "id": 18
+        },
+        {
+          "w": 59,
+          "x": 181,
+          "h": 60,
+          "y": 76,
+          "id": 19
+        }
+      ],
+      "frames": [
+        [
+          {
+            "dx": -20,
+            "dy": -25,
+            "onTop": 0,
+            "id": 2,
+            "flip": 0
+          },
+          {
+            "dx": -25,
+            "dy": -42,
+            "onTop": 0,
+            "id": 1,
+            "flip": 0
+          },
+          {
+            "dx": 0,
+            "dy": -48,
+            "onTop": 0,
+            "id": 0,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": -20,
+            "dy": -25,
+            "onTop": 0,
+            "id": 2,
+            "flip": 0
+          },
+          {
+            "dx": -25,
+            "dy": -41,
+            "onTop": 0,
+            "id": 1,
+            "flip": 0
+          },
+          {
+            "dx": 0,
+            "dy": -47,
+            "onTop": 0,
+            "id": 0,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": -23,
+            "dy": -28,
+            "onTop": 0,
+            "id": 5,
+            "flip": 0
+          },
+          {
+            "dx": -14,
+            "dy": -39,
+            "onTop": 0,
+            "id": 4,
+            "flip": 0
+          },
+          {
+            "dx": 6,
+            "dy": -44,
+            "onTop": 0,
+            "id": 3,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": -18,
+            "dy": -26,
+            "onTop": 0,
+            "id": 7,
+            "flip": 0
+          },
+          {
+            "dx": -19,
+            "dy": -47,
+            "onTop": 0,
+            "id": 6,
+            "flip": 0
+          },
+          {
+            "dx": 1,
+            "dy": -54,
+            "onTop": 0,
+            "id": 3,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": -25,
+            "dy": -24,
+            "onTop": 0,
+            "id": 15,
+            "flip": 0
+          },
+          {
+            "dx": -20,
+            "dy": -42,
+            "onTop": 0,
+            "id": 8,
+            "flip": 0
+          },
+          {
+            "dx": 2,
+            "dy": -50,
+            "onTop": 0,
+            "id": 3,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": -25,
+            "dy": -24,
+            "onTop": 0,
+            "id": 12,
+            "flip": 0
+          },
+          {
+            "dx": 7,
+            "dy": -8,
+            "onTop": 0,
+            "id": 13,
+            "flip": 0
+          },
+          {
+            "dx": -17,
+            "dy": -50,
+            "onTop": 0,
+            "id": 11,
+            "flip": 0
+          },
+          {
+            "dx": 8,
+            "dy": -45,
+            "onTop": 0,
+            "id": 10,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": -19,
+            "dy": -24,
+            "onTop": 0,
+            "id": 15,
+            "flip": 0
+          },
+          {
+            "dx": -26,
+            "dy": -65,
+            "onTop": 0,
+            "id": 14,
+            "flip": 0
+          },
+          {
+            "dx": 12,
+            "dy": -67,
+            "onTop": 0,
+            "id": 17,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": -19,
+            "dy": -24,
+            "onTop": 0,
+            "id": 15,
+            "flip": 0
+          },
+          {
+            "dx": -26,
+            "dy": -65,
+            "onTop": 0,
+            "id": 14,
+            "flip": 0
+          },
+          {
+            "dx": 15,
+            "dy": -71,
+            "onTop": 0,
+            "id": 18,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": -19,
+            "dy": -24,
+            "onTop": 0,
+            "id": 15,
+            "flip": 0
+          },
+          {
+            "dx": -26,
+            "dy": -65,
+            "onTop": 0,
+            "id": 14,
+            "flip": 0
+          },
+          {
+            "dx": 31,
+            "dy": -61,
+            "onTop": 0,
+            "id": 19,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": -20,
+            "dy": -24,
+            "onTop": 0,
+            "id": 15,
+            "flip": 0
+          },
+          {
+            "dx": -13,
+            "dy": -42,
+            "onTop": 0,
+            "id": 8,
+            "flip": 0
+          },
+          {
+            "dx": 10,
+            "dy": -50,
+            "onTop": 0,
+            "id": 3,
+            "flip": 0
+          },
+          {
+            "dx": 21,
+            "dy": -43,
+            "onTop": 0,
+            "id": 16,
+            "flip": 0
+          },
+          {
+            "dx": 27,
+            "dy": -45,
+            "onTop": 0,
+            "id": 16,
+            "flip": 0
+          }
+        ]
+      ],
+      "move": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        3
+      ],
+      "attack": [
+        [
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          4,
+          8,
+          9
+        ]
+      ],
+      "reference_for": "Xích Nham Lực Sĩ",
+      "game_level": 16,
+      "game_role": "normal",
+      "assets": [
+        "203_0"
+      ],
+      "region_alpha_cleanup": {
+        "1": {
+          "rectangles_density3": [
+            [
+              0,
+              29,
+              2,
+              40
+            ]
+          ],
+          "before_rgba_sha256": "e6af4e53fde4bac5d1f74a3a076e735faadfbfae3d5403560a233355cfe0e8c3",
+          "after_rgba_sha256": "f5d3b120ea0474ea0f1394f9366344b1679fe74d152937e1d8b76d365dea9e8b",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/203_0.png",
+          "reference_sha256": "ca88a4ecd8b818947cd77bc1413f4245f06df21e568d5d87cf2b58c758d0c27c",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "2": {
+          "rectangles_density3": [
+            [
+              120,
+              36,
+              123,
+              56
+            ]
+          ],
+          "before_rgba_sha256": "289d92b4fb6885636dd151e01e1ba8d089a299cc4382789a1dec051c7fd7e218",
+          "after_rgba_sha256": "4ad8d7fbc368156f81a442a5388fd41a5409ce4994b512f4f7e113d21f09b3e3",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/203_0.png",
+          "reference_sha256": "ca88a4ecd8b818947cd77bc1413f4245f06df21e568d5d87cf2b58c758d0c27c",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "3": {
+          "rectangles_density3": [
+            [
+              73,
+              62,
+              75,
+              69
+            ]
+          ],
+          "before_rgba_sha256": "49a881e7891c2175f43fe49b4df856070ceafe1bc4d6fe7e099ae42b25400bfe",
+          "after_rgba_sha256": "23c413959b2fcbb57e4872062f4d27dbac44941d3824afad0575955194df45bd",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/203_0.png",
+          "reference_sha256": "ca88a4ecd8b818947cd77bc1413f4245f06df21e568d5d87cf2b58c758d0c27c",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "4": {
+          "rectangles_density3": [
+            [
+              0,
+              87,
+              2,
+              110
+            ]
+          ],
+          "before_rgba_sha256": "e486f7e65e5d23d32497472631e3ee82b2df624e016a9dfeab27ae0fd1d905e3",
+          "after_rgba_sha256": "47779fa2c885debe09fd49eb59b237284e5d39964b650c0ac7b9b1cfcf371691",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/203_0.png",
+          "reference_sha256": "ca88a4ecd8b818947cd77bc1413f4245f06df21e568d5d87cf2b58c758d0c27c",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "6": {
+          "rectangles_density3": [
+            [
+              81,
+              0,
+              93,
+              1
+            ]
+          ],
+          "before_rgba_sha256": "f785ea3c47f6f49b65e90fe0d1ef7e211b7df54b89d545f9b106d0b124bca028",
+          "after_rgba_sha256": "92d4bfdd5bb15824cab59919f6f0bdd32fd0c3e8018f14f8246d0cd07d7816d9",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/203_0.png",
+          "reference_sha256": "ca88a4ecd8b818947cd77bc1413f4245f06df21e568d5d87cf2b58c758d0c27c",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "8": {
+          "rectangles_density3": [
+            [
+              108,
+              88,
+              111,
+              110
+            ],
+            [
+              0,
+              8,
+              1,
+              14
+            ]
+          ],
+          "before_rgba_sha256": "d0e35f44223ce8584d00debe80590c0a7a6876281b196fa46abaf323b2eee9cb",
+          "after_rgba_sha256": "4b2d116af16c5baf56e6d7124695a66752172956aa37d5f01960edfc8063e5d7",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/203_0.png",
+          "reference_sha256": "ca88a4ecd8b818947cd77bc1413f4245f06df21e568d5d87cf2b58c758d0c27c",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "9": {
+          "rectangles_density3": [
+            [
+              122,
+              39,
+              123,
+              53
+            ]
+          ],
+          "before_rgba_sha256": "e4a2b9b622e57654abcb0e49dc66073f7522097816770bda72800a2dcd13940b",
+          "after_rgba_sha256": "b5a49c255ff56a97b63515eb26a69e83f0e29b22d6f77ee058d130530bef6dc6",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/203_0.png",
+          "reference_sha256": "ca88a4ecd8b818947cd77bc1413f4245f06df21e568d5d87cf2b58c758d0c27c",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "11": {
+          "rectangles_density3": [
+            [
+              87,
+              0,
+              95,
+              1
+            ],
+            [
+              77,
+              0,
+              85,
+              1
+            ]
+          ],
+          "before_rgba_sha256": "165df4d65407c64301c2adee4a724ba50852cb34574b47a9953994512cf69a0c",
+          "after_rgba_sha256": "f03be998950f848d2005cf3e55d9a523c32e38c0242ffb02f3706b457cc3b8a0",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/203_0.png",
+          "reference_sha256": "ca88a4ecd8b818947cd77bc1413f4245f06df21e568d5d87cf2b58c758d0c27c",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "12": {
+          "rectangles_density3": [
+            [
+              35,
+              69,
+              63,
+              72
+            ],
+            [
+              0,
+              47,
+              2,
+              55
+            ]
+          ],
+          "before_rgba_sha256": "f610261c1f8d8b13dd7d396ac3b446469328b470350e725f62537a297d3c127b",
+          "after_rgba_sha256": "7081d1e993a59500f78ec18d4a02b8f17dc9af55621057fa49bc8984d264d504",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/203_0.png",
+          "reference_sha256": "ca88a4ecd8b818947cd77bc1413f4245f06df21e568d5d87cf2b58c758d0c27c",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "14": {
+          "rectangles_density3": [
+            [
+              86,
+              0,
+              109,
+              2
+            ]
+          ],
+          "before_rgba_sha256": "51a11a91e249e8e7d5a50f0cda417452b7e46cfdc3e8c5cdf577dca95cac716c",
+          "after_rgba_sha256": "d20bdf2d8c420fe3ec162f47d05b92b1648fa5f3b158006eb028970e9565dda9",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/203_0.png",
+          "reference_sha256": "ca88a4ecd8b818947cd77bc1413f4245f06df21e568d5d87cf2b58c758d0c27c",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "17": {
+          "rectangles_density3": [
+            [
+              211,
+              139,
+              213,
+              152
+            ],
+            [
+              0,
+              72,
+              1,
+              78
+            ]
+          ],
+          "before_rgba_sha256": "b820bbd584eee1c9dc52e727c1cbbdb6ad702a3cc841a8532f352116d61ea53c",
+          "after_rgba_sha256": "148deace0e1254b01d982fd4b2efdd74c354628a49f1525ecf7a639039057842",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/203_0.png",
+          "reference_sha256": "ca88a4ecd8b818947cd77bc1413f4245f06df21e568d5d87cf2b58c758d0c27c",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "18": {
+          "rectangles_density3": [
+            [
+              209,
+              52,
+              210,
+              59
+            ]
+          ],
+          "before_rgba_sha256": "6e7577a6f66567bfb19e43a236f7f6df8b240b5cb61cb7ec14ea457895cb772e",
+          "after_rgba_sha256": "77d95efea4784e645a32c3b552e638dd8e301ba6889f4c8ef381def4a6cc8651",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/203_0.png",
+          "reference_sha256": "ca88a4ecd8b818947cd77bc1413f4245f06df21e568d5d87cf2b58c758d0c27c",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "19": {
+          "rectangles_density3": [
+            [
+              87,
+              0,
+              105,
+              2
+            ],
+            [
+              0,
+              79,
+              2,
+              92
+            ],
+            [
+              0,
+              70,
+              1,
+              76
+            ]
+          ],
+          "before_rgba_sha256": "876512fff6d5a6470066bb2fff3fa42b5389ea749e171c22fdd34e41e9430878",
+          "after_rgba_sha256": "f2a5d976f9b720eb9a0a70c9ec4029af33b04a0a73352f0612fc4266e2981d02",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/203_0.png",
+          "reference_sha256": "ca88a4ecd8b818947cd77bc1413f4245f06df21e568d5d87cf2b58c758d0c27c",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        }
+      },
+      "actions": {
+        "idle": {
+          "label": "Đứng / thở",
+          "mode": "loop",
+          "poses": [
+            0,
+            1
+          ],
+          "basis": "visual-review",
+          "note": ""
+        },
+        "move": {
+          "label": "Di chuyển",
+          "mode": "loop",
+          "poses": [
+            1,
+            1,
+            2,
+            2,
+            3,
+            3
+          ],
+          "basis": "source",
+          "note": ""
+        },
+        "attack-a": {
+          "label": "Đánh A",
+          "mode": "once",
+          "poses": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "basis": "source",
+          "note": ""
+        },
+        "attack-b": {
+          "label": "Đánh B — sửa đuôi",
+          "mode": "once",
+          "poses": [
+            4,
+            8
+          ],
+          "basis": "corrected-review",
+          "note": "Nguồn [4,8,9] lẫn pose9 có skull/phản ứng; tách9 khỏi đòn đánh, hồi đứng minh họa.",
+          "source_poses": [
+            4,
+            8,
+            9
+          ],
+          "omitted_source_poses": [
+            9
+          ]
+        },
+        "hit": {
+          "label": "Trúng đòn — hai ngữ cảnh",
+          "mode": "reaction",
+          "poses": [
+            1,
+            1,
+            2,
+            2,
+            3,
+            3
+          ],
+          "basis": "presentation-proposal",
+          "note": "Idle/Move: brief reaction pose, underlying phase continues. Attack: impact/flash on current action pose, no clock reset. Missing reaction pose uses overlay only.",
+          "reaction_pose": 9,
+          "attack_poses": [
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "death": {
+          "label": "Chết — bật / nảy / văng",
+          "mode": "ballistic",
+          "poses": [
+            9
+          ],
+          "basis": "presentation-proposal",
+          "note": "Dummy Break and Boss bespoke death need authoring; normal uses opaque reaction pose with visual pop, one ledge bounce and fall out. Timing/path are review only, not source physics or gameplay."
+        }
+      },
+      "rendered_pose_count": 10,
+      "unique_composed_pixels": 10,
+      "review_sample_count": 96,
+      "review_period_samples": 48,
+      "game_name": "Xích Nham Lực Sĩ"
+    },
+    "218": {
+      "name": "Tướng giặc",
+      "boss": 1,
+      "type": 1,
+      "type_fly": 0,
+      "n_img": 1,
+      "sprites": [
+        {
+          "w": 34,
+          "x": 0,
+          "h": 34,
+          "y": 193,
+          "id": 0
+        },
+        {
+          "w": 55,
+          "x": 0,
+          "h": 55,
+          "y": 138,
+          "id": 1
+        },
+        {
+          "w": 42,
+          "x": 86,
+          "h": 32,
+          "y": 180,
+          "id": 2
+        },
+        {
+          "w": 33,
+          "x": 123,
+          "h": 34,
+          "y": 126,
+          "id": 3
+        },
+        {
+          "w": 43,
+          "x": 169,
+          "h": 55,
+          "y": 59,
+          "id": 4
+        },
+        {
+          "w": 15,
+          "x": 128,
+          "h": 29,
+          "y": 180,
+          "id": 5
+        },
+        {
+          "w": 37,
+          "x": 86,
+          "h": 54,
+          "y": 126,
+          "id": 6
+        },
+        {
+          "w": 31,
+          "x": 55,
+          "h": 32,
+          "y": 138,
+          "id": 7
+        },
+        {
+          "w": 37,
+          "x": 212,
+          "h": 52,
+          "y": 59,
+          "id": 8
+        },
+        {
+          "w": 41,
+          "x": 212,
+          "h": 31,
+          "y": 111,
+          "id": 9
+        },
+        {
+          "w": 29,
+          "x": 50,
+          "h": 36,
+          "y": 71,
+          "id": 10
+        },
+        {
+          "w": 50,
+          "x": 0,
+          "h": 67,
+          "y": 71,
+          "id": 11
+        },
+        {
+          "w": 49,
+          "x": 34,
+          "h": 30,
+          "y": 193,
+          "id": 12
+        },
+        {
+          "w": 8,
+          "x": 155,
+          "h": 8,
+          "y": 68,
+          "id": 13
+        },
+        {
+          "w": 69,
+          "x": 86,
+          "h": 58,
+          "y": 68,
+          "id": 14
+        },
+        {
+          "w": 41,
+          "x": 169,
+          "h": 31,
+          "y": 158,
+          "id": 15
+        },
+        {
+          "w": 8,
+          "x": 156,
+          "h": 7,
+          "y": 126,
+          "id": 16
+        },
+        {
+          "w": 84,
+          "x": 169,
+          "h": 59,
+          "y": 0,
+          "id": 17
+        },
+        {
+          "w": 86,
+          "x": 0,
+          "h": 71,
+          "y": 0,
+          "id": 18
+        },
+        {
+          "w": 83,
+          "x": 86,
+          "h": 68,
+          "y": 0,
+          "id": 19
+        },
+        {
+          "w": 32,
+          "x": 50,
+          "h": 31,
+          "y": 107,
+          "id": 20
+        },
+        {
+          "w": 29,
+          "x": 55,
+          "h": 7,
+          "y": 170,
+          "id": 21
+        },
+        {
+          "w": 30,
+          "x": 0,
+          "h": 3,
+          "y": 227,
+          "id": 22
+        },
+        {
+          "w": 56,
+          "x": 169,
+          "h": 19,
+          "y": 189,
+          "id": 23
+        },
+        {
+          "w": 29,
+          "x": 123,
+          "h": 9,
+          "y": 160,
+          "id": 24
+        },
+        {
+          "w": 29,
+          "x": 34,
+          "h": 7,
+          "y": 223,
+          "id": 25
+        },
+        {
+          "w": 58,
+          "x": 128,
+          "h": 22,
+          "y": 209,
+          "id": 26
+        },
+        {
+          "w": 29,
+          "x": 86,
+          "h": 9,
+          "y": 212,
+          "id": 27
+        },
+        {
+          "w": 29,
+          "x": 212,
+          "h": 7,
+          "y": 171,
+          "id": 28
+        },
+        {
+          "w": 58,
+          "x": 186,
+          "h": 22,
+          "y": 209,
+          "id": 29
+        },
+        {
+          "w": 26,
+          "x": 212,
+          "h": 29,
+          "y": 142,
+          "id": 30
+        },
+        {
+          "w": 39,
+          "x": 169,
+          "h": 44,
+          "y": 114,
+          "id": 31
+        }
+      ],
+      "frames": [
+        [
+          {
+            "dx": -47,
+            "dy": -14,
+            "onTop": 0,
+            "id": 21,
+            "flip": 0
+          },
+          {
+            "dx": 1,
+            "dy": -53,
+            "onTop": 0,
+            "id": 20,
+            "flip": 0
+          },
+          {
+            "dx": -18,
+            "dy": -31,
+            "onTop": 0,
+            "id": 2,
+            "flip": 0
+          },
+          {
+            "dx": -25,
+            "dy": -56,
+            "onTop": 0,
+            "id": 1,
+            "flip": 0
+          },
+          {
+            "dx": -10,
+            "dy": -68,
+            "onTop": 0,
+            "id": 0,
+            "flip": 0
+          },
+          {
+            "dx": -12,
+            "dy": -11,
+            "onTop": 0,
+            "id": 22,
+            "flip": 0
+          },
+          {
+            "dx": 27,
+            "dy": -16,
+            "onTop": 0,
+            "id": 23,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": -47,
+            "dy": -13,
+            "onTop": 0,
+            "id": 21,
+            "flip": 0
+          },
+          {
+            "dx": 1,
+            "dy": -52,
+            "onTop": 0,
+            "id": 20,
+            "flip": 0
+          },
+          {
+            "dx": -18,
+            "dy": -31,
+            "onTop": 0,
+            "id": 2,
+            "flip": 0
+          },
+          {
+            "dx": -25,
+            "dy": -55,
+            "onTop": 0,
+            "id": 1,
+            "flip": 0
+          },
+          {
+            "dx": -10,
+            "dy": -67,
+            "onTop": 0,
+            "id": 0,
+            "flip": 0
+          },
+          {
+            "dx": -13,
+            "dy": -10,
+            "onTop": 0,
+            "id": 22,
+            "flip": 0
+          },
+          {
+            "dx": 27,
+            "dy": -15,
+            "onTop": 0,
+            "id": 23,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": -23,
+            "dy": -28,
+            "onTop": 0,
+            "id": 5,
+            "flip": 0
+          },
+          {
+            "dx": -34,
+            "dy": -9,
+            "onTop": 0,
+            "id": 24,
+            "flip": 0
+          },
+          {
+            "dx": -4,
+            "dy": -53,
+            "onTop": 0,
+            "id": 20,
+            "flip": 0
+          },
+          {
+            "dx": -17,
+            "dy": -54,
+            "onTop": 0,
+            "id": 4,
+            "flip": 0
+          },
+          {
+            "dx": -1,
+            "dy": -66,
+            "onTop": 0,
+            "id": 3,
+            "flip": 0
+          },
+          {
+            "dx": -1,
+            "dy": -13,
+            "onTop": 0,
+            "id": 25,
+            "flip": 0
+          },
+          {
+            "dx": 22,
+            "dy": -27,
+            "onTop": 0,
+            "id": 26,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": -43,
+            "dy": -12,
+            "onTop": 0,
+            "id": 24,
+            "flip": 0
+          },
+          {
+            "dx": -12,
+            "dy": -51,
+            "onTop": 0,
+            "id": 20,
+            "flip": 0
+          },
+          {
+            "dx": -18,
+            "dy": -32,
+            "onTop": 0,
+            "id": 7,
+            "flip": 0
+          },
+          {
+            "dx": -18,
+            "dy": -58,
+            "onTop": 0,
+            "id": 6,
+            "flip": 0
+          },
+          {
+            "dx": -3,
+            "dy": -69,
+            "onTop": 0,
+            "id": 3,
+            "flip": 0
+          },
+          {
+            "dx": -7,
+            "dy": -17,
+            "onTop": 0,
+            "id": 25,
+            "flip": 0
+          },
+          {
+            "dx": 19,
+            "dy": -31,
+            "onTop": 0,
+            "id": 26,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": -17,
+            "dy": -30,
+            "onTop": 0,
+            "id": 15,
+            "flip": 0
+          },
+          {
+            "dx": -37,
+            "dy": -14,
+            "onTop": 0,
+            "id": 24,
+            "flip": 0
+          },
+          {
+            "dx": 1,
+            "dy": -50,
+            "onTop": 0,
+            "id": 20,
+            "flip": 0
+          },
+          {
+            "dx": -9,
+            "dy": -55,
+            "onTop": 0,
+            "id": 8,
+            "flip": 0
+          },
+          {
+            "dx": 10,
+            "dy": -64,
+            "onTop": 0,
+            "id": 3,
+            "flip": 0
+          },
+          {
+            "dx": 0,
+            "dy": -17,
+            "onTop": 0,
+            "id": 25,
+            "flip": 0
+          },
+          {
+            "dx": 24,
+            "dy": -31,
+            "onTop": 0,
+            "id": 26,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": -28,
+            "dy": -30,
+            "onTop": 0,
+            "id": 12,
+            "flip": 0
+          },
+          {
+            "dx": -21,
+            "dy": -61,
+            "onTop": 0,
+            "id": 11,
+            "flip": 0
+          },
+          {
+            "dx": -2,
+            "dy": -53,
+            "onTop": 0,
+            "id": 10,
+            "flip": 0
+          },
+          {
+            "dx": -10,
+            "dy": -5,
+            "onTop": 0,
+            "id": 27,
+            "flip": 0
+          },
+          {
+            "dx": -50,
+            "dy": -12,
+            "onTop": 0,
+            "id": 28,
+            "flip": 0
+          },
+          {
+            "dx": -89,
+            "dy": -24,
+            "onTop": 0,
+            "id": 29,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": 23,
+            "dy": -106,
+            "onTop": 0,
+            "id": 31,
+            "flip": 0
+          },
+          {
+            "dx": -38,
+            "dy": -29,
+            "onTop": 0,
+            "id": 30,
+            "flip": 0
+          },
+          {
+            "dx": -35,
+            "dy": -73,
+            "onTop": 0,
+            "id": 14,
+            "flip": 0
+          },
+          {
+            "dx": -23,
+            "dy": -31,
+            "onTop": 0,
+            "id": 15,
+            "flip": 0
+          },
+          {
+            "dx": 14,
+            "dy": -57,
+            "onTop": 0,
+            "id": 17,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": 23,
+            "dy": -106,
+            "onTop": 0,
+            "id": 31,
+            "flip": 0
+          },
+          {
+            "dx": -38,
+            "dy": -29,
+            "onTop": 0,
+            "id": 30,
+            "flip": 0
+          },
+          {
+            "dx": -35,
+            "dy": -73,
+            "onTop": 0,
+            "id": 14,
+            "flip": 0
+          },
+          {
+            "dx": -23,
+            "dy": -31,
+            "onTop": 0,
+            "id": 15,
+            "flip": 0
+          },
+          {
+            "dx": 15,
+            "dy": -69,
+            "onTop": 0,
+            "id": 18,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": 23,
+            "dy": -106,
+            "onTop": 0,
+            "id": 31,
+            "flip": 0
+          },
+          {
+            "dx": -38,
+            "dy": -29,
+            "onTop": 0,
+            "id": 30,
+            "flip": 0
+          },
+          {
+            "dx": -35,
+            "dy": -73,
+            "onTop": 0,
+            "id": 14,
+            "flip": 0
+          },
+          {
+            "dx": -23,
+            "dy": -31,
+            "onTop": 0,
+            "id": 15,
+            "flip": 0
+          },
+          {
+            "dx": 21,
+            "dy": -67,
+            "onTop": 0,
+            "id": 19,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": 23,
+            "dy": -106,
+            "onTop": 0,
+            "id": 31,
+            "flip": 0
+          },
+          {
+            "dx": -38,
+            "dy": -29,
+            "onTop": 0,
+            "id": 30,
+            "flip": 0
+          },
+          {
+            "dx": -35,
+            "dy": -73,
+            "onTop": 0,
+            "id": 14,
+            "flip": 0
+          },
+          {
+            "dx": -23,
+            "dy": -31,
+            "onTop": 0,
+            "id": 15,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": -17,
+            "dy": -30,
+            "onTop": 0,
+            "id": 12,
+            "flip": 0
+          },
+          {
+            "dx": -8,
+            "dy": -61,
+            "onTop": 0,
+            "id": 11,
+            "flip": 0
+          },
+          {
+            "dx": 9,
+            "dy": -53,
+            "onTop": 0,
+            "id": 10,
+            "flip": 0
+          },
+          {
+            "dx": 4,
+            "dy": -6,
+            "onTop": 0,
+            "id": 27,
+            "flip": 0
+          },
+          {
+            "dx": -35,
+            "dy": -13,
+            "onTop": 0,
+            "id": 28,
+            "flip": 0
+          },
+          {
+            "dx": -85,
+            "dy": -28,
+            "onTop": 0,
+            "id": 29,
+            "flip": 0
+          },
+          {
+            "dx": 28,
+            "dy": -58,
+            "onTop": 0,
+            "id": 17,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": -17,
+            "dy": -30,
+            "onTop": 0,
+            "id": 12,
+            "flip": 0
+          },
+          {
+            "dx": -8,
+            "dy": -61,
+            "onTop": 0,
+            "id": 11,
+            "flip": 0
+          },
+          {
+            "dx": 9,
+            "dy": -53,
+            "onTop": 0,
+            "id": 10,
+            "flip": 0
+          },
+          {
+            "dx": 4,
+            "dy": -6,
+            "onTop": 0,
+            "id": 27,
+            "flip": 0
+          },
+          {
+            "dx": -35,
+            "dy": -13,
+            "onTop": 0,
+            "id": 28,
+            "flip": 0
+          },
+          {
+            "dx": -85,
+            "dy": -28,
+            "onTop": 0,
+            "id": 29,
+            "flip": 0
+          },
+          {
+            "dx": 31,
+            "dy": -69,
+            "onTop": 0,
+            "id": 18,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": -17,
+            "dy": -30,
+            "onTop": 0,
+            "id": 12,
+            "flip": 0
+          },
+          {
+            "dx": -8,
+            "dy": -61,
+            "onTop": 0,
+            "id": 11,
+            "flip": 0
+          },
+          {
+            "dx": 9,
+            "dy": -53,
+            "onTop": 0,
+            "id": 10,
+            "flip": 0
+          },
+          {
+            "dx": 4,
+            "dy": -6,
+            "onTop": 0,
+            "id": 27,
+            "flip": 0
+          },
+          {
+            "dx": -35,
+            "dy": -13,
+            "onTop": 0,
+            "id": 28,
+            "flip": 0
+          },
+          {
+            "dx": -85,
+            "dy": -28,
+            "onTop": 0,
+            "id": 29,
+            "flip": 0
+          },
+          {
+            "dx": 28,
+            "dy": -67,
+            "onTop": 0,
+            "id": 19,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": -13,
+            "dy": -31,
+            "onTop": 0,
+            "id": 15,
+            "flip": 0
+          },
+          {
+            "dx": -39,
+            "dy": -12,
+            "onTop": 0,
+            "id": 24,
+            "flip": 0
+          },
+          {
+            "dx": -19,
+            "dy": -54,
+            "onTop": 0,
+            "id": 8,
+            "flip": 0
+          },
+          {
+            "dx": 5,
+            "dy": -57,
+            "onTop": 0,
+            "id": 3,
+            "flip": 0
+          },
+          {
+            "dx": 29,
+            "dy": -42,
+            "onTop": 0,
+            "id": 16,
+            "flip": 0
+          },
+          {
+            "dx": 24,
+            "dy": -42,
+            "onTop": 0,
+            "id": 16,
+            "flip": 0
+          },
+          {
+            "dx": -2,
+            "dy": -17,
+            "onTop": 0,
+            "id": 25,
+            "flip": 0
+          },
+          {
+            "dx": 21,
+            "dy": -31,
+            "onTop": 0,
+            "id": 26,
+            "flip": 0
+          }
+        ]
+      ],
+      "move": [
+        2,
+        2,
+        3,
+        3,
+        4,
+        4,
+        3,
+        3
+      ],
+      "attack": [
+        [
+          5,
+          5,
+          5,
+          5,
+          6,
+          6,
+          6,
+          6,
+          7,
+          7,
+          7,
+          7,
+          8,
+          8,
+          8,
+          8
+        ],
+        [
+          9,
+          9,
+          9,
+          9,
+          10,
+          10,
+          10,
+          10,
+          11,
+          11,
+          11,
+          11,
+          12,
+          12,
+          12,
+          12
+        ]
+      ],
+      "reference_for": "Cổ Ấn Đao Vệ",
+      "game_level": 20,
+      "game_role": "normal",
+      "assets": [
+        "218_0"
+      ],
+      "region_alpha_cleanup": {
+        "0": {
+          "rectangles_density3": [
+            [
+              100,
+              75,
+              102,
+              87
+            ]
+          ],
+          "before_rgba_sha256": "8a13f48b67abb164fd98928d28ca34e51e17ed1b9ea85047c1c7ccdbd448c238",
+          "after_rgba_sha256": "91a5f2b4c72ad181facc45d60dbc2464be08fa952e24d4d76085180ef9604c48",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/218_0.png",
+          "reference_sha256": "36a3a6a92b3d9b232e245c4d18029a0ece7b28b332fe1c2e55f1f90735c30dfa",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "1": {
+          "rectangles_density3": [
+            [
+              72,
+              0,
+              81,
+              2
+            ],
+            [
+              37,
+              163,
+              44,
+              165
+            ],
+            [
+              154,
+              54,
+              165,
+              83
+            ]
+          ],
+          "before_rgba_sha256": "b880aa54c7a4173a41aaea057848e7a5998e898db7cee6d3b00a63a81e1b4a68",
+          "after_rgba_sha256": "71480b5e203732357969a145935d686fbb3f99783ba914c64972d17730a90292",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/218_0.png",
+          "reference_sha256": "36a3a6a92b3d9b232e245c4d18029a0ece7b28b332fe1c2e55f1f90735c30dfa",
+          "reason": "Visually inspected disconnected neighboring-atlas bleed; corresponding density1 alpha is exactly zero."
+        },
+        "2": {
+          "rectangles_density3": [
+            [
+              16,
+              0,
+              42,
+              2
+            ],
+            [
+              123,
+              32,
+              126,
+              38
+            ]
+          ],
+          "before_rgba_sha256": "89ac38b1da0c0fb70370307f84a02aabc60fbfef2cbf6c0b340f380a4db6f7f8",
+          "after_rgba_sha256": "d750a0d22d28a3011a3931e7d676d0d28f9ce20d191c6e988a98d02df86068c5",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/218_0.png",
+          "reference_sha256": "36a3a6a92b3d9b232e245c4d18029a0ece7b28b332fe1c2e55f1f90735c30dfa",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "4": {
+          "rectangles_density3": [
+            [
+              112,
+              0,
+              122,
+              3
+            ],
+            [
+              66,
+              163,
+              83,
+              165
+            ],
+            [
+              91,
+              0,
+              111,
+              1
+            ]
+          ],
+          "before_rgba_sha256": "b411f23d898453cf4d1ec2146e0979e30e2cd7a3b1b32802833f9b77eee3e826",
+          "after_rgba_sha256": "65662680dced063461a2cc054f4416e52e1506841c62d00e8b3a16b46c94826d",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/218_0.png",
+          "reference_sha256": "36a3a6a92b3d9b232e245c4d18029a0ece7b28b332fe1c2e55f1f90735c30dfa",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "5": {
+          "rectangles_density3": [
+            [
+              0,
+              78,
+              2,
+              87
+            ]
+          ],
+          "before_rgba_sha256": "ba9195fb9a6886c31adf0c6d6ce8599f77f578cdb314bb961e83a166d08021c7",
+          "after_rgba_sha256": "ccad576dde7491155059583afe2d3d5d887073cb3344e7dd146ccd670b5b0dd2",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/218_0.png",
+          "reference_sha256": "36a3a6a92b3d9b232e245c4d18029a0ece7b28b332fe1c2e55f1f90735c30dfa",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "8": {
+          "rectangles_density3": [
+            [
+              99,
+              153,
+              111,
+              156
+            ]
+          ],
+          "before_rgba_sha256": "0281d7cce8b9c0437774d2d3948a5ce31f73e8c8d7318690586b55d3133dbb61",
+          "after_rgba_sha256": "36d140fb3c3ba9debc8e57c1a9e94db6cf9d37185769f3a2d53ca7ba554dbaef",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/218_0.png",
+          "reference_sha256": "36a3a6a92b3d9b232e245c4d18029a0ece7b28b332fe1c2e55f1f90735c30dfa",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "9": {
+          "rectangles_density3": [
+            [
+              20,
+              0,
+              28,
+              2
+            ]
+          ],
+          "before_rgba_sha256": "48304f7eb0c75d9e4434af74c5e44ccd23b8682447a0f84a8dc971530ce9d591",
+          "after_rgba_sha256": "b11f88f56f5224c33dbf5d8a4ea0f9bfbcd8dcf9c713487c93a2b3634a880f12",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/218_0.png",
+          "reference_sha256": "36a3a6a92b3d9b232e245c4d18029a0ece7b28b332fe1c2e55f1f90735c30dfa",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "12": {
+          "rectangles_density3": [
+            [
+              81,
+              88,
+              89,
+              90
+            ]
+          ],
+          "before_rgba_sha256": "a92c72aa4f5b65f2382cb6ec895e53d37e43470d8cf500b8d4a4ed5c2a546726",
+          "after_rgba_sha256": "1356e76dbd54403204a15a4c6daed30ccadc009dab1e943f31552ab730c7998a",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/218_0.png",
+          "reference_sha256": "36a3a6a92b3d9b232e245c4d18029a0ece7b28b332fe1c2e55f1f90735c30dfa",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "14": {
+          "rectangles_density3": [
+            [
+              146,
+              171,
+              162,
+              174
+            ],
+            [
+              79,
+              0,
+              101,
+              1
+            ],
+            [
+              204,
+              21,
+              207,
+              31
+            ]
+          ],
+          "before_rgba_sha256": "ce1c2dc5d3c2dc85a7458991b37fe68a5ab3459a94d881d45ca62815c55cad4e",
+          "after_rgba_sha256": "478c9fdb0df85b4604378f4b6dc5131246faf5894efe277ff537371324e98c86",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/218_0.png",
+          "reference_sha256": "36a3a6a92b3d9b232e245c4d18029a0ece7b28b332fe1c2e55f1f90735c30dfa",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "17": {
+          "rectangles_density3": [
+            [
+              189,
+              175,
+              198,
+              177
+            ]
+          ],
+          "before_rgba_sha256": "01ff4db9c62f96dd16d0cff0af7a6ea93b425b53274807650f4a401cb14e47e2",
+          "after_rgba_sha256": "4e74d56b5206314fe2a7c2688917c0e413348ad8866e324a1196fa89355771ea",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/218_0.png",
+          "reference_sha256": "36a3a6a92b3d9b232e245c4d18029a0ece7b28b332fe1c2e55f1f90735c30dfa",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "18": {
+          "rectangles_density3": [
+            [
+              196,
+              211,
+              210,
+              213
+            ]
+          ],
+          "before_rgba_sha256": "3cb9ebb8e8727a22db9394773ad876c8bde2877a11c3016917e63e38b31f3938",
+          "after_rgba_sha256": "36f45e2cc72b9470ec1f76d4533a03d9e782dd59c5535a08b0f2e81107788264",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/218_0.png",
+          "reference_sha256": "36a3a6a92b3d9b232e245c4d18029a0ece7b28b332fe1c2e55f1f90735c30dfa",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "21": {
+          "rectangles_density3": [
+            [
+              22,
+              0,
+              39,
+              2
+            ]
+          ],
+          "before_rgba_sha256": "a70720b34a5b0bc4212971aacfc099710f338cd0bfbdb04f0e603434fe626b06",
+          "after_rgba_sha256": "af601a3f8269765c9461aafcd7849bc165afc7491a06e5aa82a0a2a154b65c41",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/218_0.png",
+          "reference_sha256": "36a3a6a92b3d9b232e245c4d18029a0ece7b28b332fe1c2e55f1f90735c30dfa",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "23": {
+          "rectangles_density3": [
+            [
+              90,
+              0,
+              120,
+              2
+            ],
+            [
+              72,
+              0,
+              83,
+              2
+            ],
+            [
+              14,
+              0,
+              36,
+              5
+            ]
+          ],
+          "before_rgba_sha256": "1b5a757df6dc34bbd8f59594bf326658b65d5db0d49150dac094836d48736176",
+          "after_rgba_sha256": "f40be167f9a52a8cc61c060470479eac6caf9785ed80ab8a17e5a29675bde561",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/218_0.png",
+          "reference_sha256": "36a3a6a92b3d9b232e245c4d18029a0ece7b28b332fe1c2e55f1f90735c30dfa",
+          "reason": "Visually inspected disconnected neighboring-atlas bleed; corresponding density1 alpha is exactly zero."
+        },
+        "24": {
+          "rectangles_density3": [
+            [
+              41,
+              0,
+              51,
+              3
+            ]
+          ],
+          "before_rgba_sha256": "d41338ca0c6f6c44606bf870e4e8c84c3dedf4b7c20823db400ef8d9aab02789",
+          "after_rgba_sha256": "46baae24722f1415bad32c52bb4800de2614a96dda9480801c7b0a3c3f8ab8e7",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/218_0.png",
+          "reference_sha256": "36a3a6a92b3d9b232e245c4d18029a0ece7b28b332fe1c2e55f1f90735c30dfa",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "25": {
+          "rectangles_density3": [
+            [
+              19,
+              0,
+              33,
+              2
+            ],
+            [
+              3,
+              0,
+              13,
+              2
+            ]
+          ],
+          "before_rgba_sha256": "428743989a7ff00eaaedaaae39b0fba9a08e39b8f7877b693cce35265bebedd3",
+          "after_rgba_sha256": "8cbfcfd35d6306be3c959046a9ca35172ea31da713774a3b48955d7d29489467",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/218_0.png",
+          "reference_sha256": "36a3a6a92b3d9b232e245c4d18029a0ece7b28b332fe1c2e55f1f90735c30dfa",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "30": {
+          "rectangles_density3": [
+            [
+              24,
+              0,
+              35,
+              3
+            ],
+            [
+              0,
+              86,
+              6,
+              87
+            ]
+          ],
+          "before_rgba_sha256": "8bce39462a31c3ccf14399b1871360a78c753bf1ed0b128a286e82e23429a7d5",
+          "after_rgba_sha256": "99881390ad80ec841b9aebe2ee5ac3e24308179001679d05be14b732335abf80",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/218_0.png",
+          "reference_sha256": "36a3a6a92b3d9b232e245c4d18029a0ece7b28b332fe1c2e55f1f90735c30dfa",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "15": {
+          "rectangles_density3": [
+            [
+              5,
+              0,
+              23,
+              15
+            ]
+          ],
+          "before_rgba_sha256": "41d9e9221d31e49b0e19017a2ffece6b4522ea01213aedf57ad37fe99e9d3151",
+          "after_rgba_sha256": "721855eb6d802722669c16d15cd1825b36f476f867d2a1db083e72e7fd34d22e",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/218_0.png",
+          "reference_sha256": "36a3a6a92b3d9b232e245c4d18029a0ece7b28b332fe1c2e55f1f90735c30dfa",
+          "reason": "Visually inspected disconnected neighboring-atlas bleed; corresponding density1 alpha is exactly zero."
+        }
+      },
+      "actions": {
+        "idle": {
+          "label": "Đứng / thở",
+          "mode": "loop",
+          "poses": [
+            0,
+            1
+          ],
+          "basis": "visual-review",
+          "note": ""
+        },
+        "move": {
+          "label": "Di chuyển",
+          "mode": "loop",
+          "poses": [
+            2,
+            2,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "basis": "source",
+          "note": ""
+        },
+        "attack-a": {
+          "label": "Đánh A",
+          "mode": "once",
+          "poses": [
+            5,
+            5,
+            5,
+            5,
+            6,
+            6,
+            6,
+            6,
+            7,
+            7,
+            7,
+            7,
+            8,
+            8,
+            8,
+            8
+          ],
+          "basis": "source",
+          "note": ""
+        },
+        "attack-b": {
+          "label": "Đánh B",
+          "mode": "once",
+          "poses": [
+            9,
+            9,
+            9,
+            9,
+            10,
+            10,
+            10,
+            10,
+            11,
+            11,
+            11,
+            11,
+            12,
+            12,
+            12,
+            12
+          ],
+          "basis": "source",
+          "note": ""
+        },
+        "hit": {
+          "label": "Trúng đòn — hai ngữ cảnh",
+          "mode": "reaction",
+          "poses": [
+            2,
+            2,
+            3,
+            3,
+            4,
+            4,
+            3,
+            3
+          ],
+          "basis": "presentation-proposal",
+          "note": "Idle/Move: brief reaction pose, underlying phase continues. Attack: impact/flash on current action pose, no clock reset. Missing reaction pose uses overlay only.",
+          "reaction_pose": 13,
+          "attack_poses": [
+            5,
+            5,
+            5,
+            5,
+            6,
+            6,
+            6,
+            6,
+            7,
+            7,
+            7,
+            7,
+            8,
+            8,
+            8,
+            8
+          ]
+        },
+        "death": {
+          "label": "Chết — bật / nảy / văng",
+          "mode": "ballistic",
+          "poses": [
+            13
+          ],
+          "basis": "presentation-proposal",
+          "note": "Dummy Break and Boss bespoke death need authoring; normal uses opaque reaction pose with visual pop, one ledge bounce and fall out. Timing/path are review only, not source physics or gameplay."
+        }
+      },
+      "rendered_pose_count": 14,
+      "unique_composed_pixels": 14,
+      "review_sample_count": 96,
+      "review_period_samples": 48,
+      "game_name": "Cổ Ấn Đao Vệ",
+      "frame_overrides": {
+        "6": [
+          {
+            "dx": 23,
+            "dy": -106,
+            "onTop": 0,
+            "id": 31,
+            "flip": 0
+          },
+          {
+            "dx": -38,
+            "dy": -29,
+            "onTop": 0,
+            "id": 30,
+            "flip": 0
+          },
+          {
+            "dx": -35,
+            "dy": -73,
+            "onTop": 0,
+            "id": 14,
+            "flip": 0
+          },
+          {
+            "dx": -6,
+            "dy": -69,
+            "onTop": 0,
+            "id": 10,
+            "flip": 0
+          },
+          {
+            "dx": -23,
+            "dy": -31,
+            "onTop": 0,
+            "id": 15,
+            "flip": 0
+          },
+          {
+            "dx": 14,
+            "dy": -57,
+            "onTop": 0,
+            "id": 17,
+            "flip": 0
+          }
+        ],
+        "7": [
+          {
+            "dx": 23,
+            "dy": -106,
+            "onTop": 0,
+            "id": 31,
+            "flip": 0
+          },
+          {
+            "dx": -38,
+            "dy": -29,
+            "onTop": 0,
+            "id": 30,
+            "flip": 0
+          },
+          {
+            "dx": -35,
+            "dy": -73,
+            "onTop": 0,
+            "id": 14,
+            "flip": 0
+          },
+          {
+            "dx": -6,
+            "dy": -69,
+            "onTop": 0,
+            "id": 10,
+            "flip": 0
+          },
+          {
+            "dx": -23,
+            "dy": -31,
+            "onTop": 0,
+            "id": 15,
+            "flip": 0
+          },
+          {
+            "dx": 15,
+            "dy": -69,
+            "onTop": 0,
+            "id": 18,
+            "flip": 0
+          }
+        ],
+        "8": [
+          {
+            "dx": 23,
+            "dy": -106,
+            "onTop": 0,
+            "id": 31,
+            "flip": 0
+          },
+          {
+            "dx": -38,
+            "dy": -29,
+            "onTop": 0,
+            "id": 30,
+            "flip": 0
+          },
+          {
+            "dx": -35,
+            "dy": -73,
+            "onTop": 0,
+            "id": 14,
+            "flip": 0
+          },
+          {
+            "dx": -6,
+            "dy": -69,
+            "onTop": 0,
+            "id": 10,
+            "flip": 0
+          },
+          {
+            "dx": -23,
+            "dy": -31,
+            "onTop": 0,
+            "id": 15,
+            "flip": 0
+          },
+          {
+            "dx": 21,
+            "dy": -67,
+            "onTop": 0,
+            "id": 19,
+            "flip": 0
+          }
+        ]
+      },
+      "frame_override_note": "User-directed readability correction, 2026-11-07: source release poses 6/7/8 use torso region14 with hair but no separate visible face. Reuse attack head region10 at (-6,-69), after torso14 and before legs15; source frames/atlas are preserved. The head stays in caster body for near/far and both facings; only FX17/18/19 move to the target. Not a claim about the original live NSO client."
+    },
+    "141": {
+      "name": "Hỏa Kỳ Lân",
+      "boss": 1,
+      "type": 1,
+      "type_fly": 0,
+      "n_img": 1,
+      "sprites": [
+        {
+          "w": 43,
+          "x": 0,
+          "h": 52,
+          "y": 0,
+          "id": 0
+        },
+        {
+          "w": 37,
+          "x": 43,
+          "h": 26,
+          "y": 0,
+          "id": 1
+        },
+        {
+          "w": 23,
+          "x": 71,
+          "h": 19,
+          "y": 26,
+          "id": 2
+        },
+        {
+          "w": 17,
+          "x": 35,
+          "h": 21,
+          "y": 52,
+          "id": 3
+        },
+        {
+          "w": 27,
+          "x": 0,
+          "h": 26,
+          "y": 72,
+          "id": 4
+        },
+        {
+          "w": 35,
+          "x": 0,
+          "h": 20,
+          "y": 52,
+          "id": 5
+        },
+        {
+          "w": 37,
+          "x": 27,
+          "h": 19,
+          "y": 73,
+          "id": 6
+        },
+        {
+          "w": 31,
+          "x": 52,
+          "h": 21,
+          "y": 47,
+          "id": 7
+        },
+        {
+          "w": 15,
+          "x": 80,
+          "h": 26,
+          "y": 0,
+          "id": 8
+        },
+        {
+          "w": 28,
+          "x": 43,
+          "h": 21,
+          "y": 26,
+          "id": 9
+        },
+        {
+          "w": 20,
+          "x": 64,
+          "h": 28,
+          "y": 68,
+          "id": 10
+        },
+        {
+          "w": 23,
+          "x": 94,
+          "h": 27,
+          "y": 27,
+          "id": 11
+        },
+        {
+          "w": 19,
+          "x": 84,
+          "h": 29,
+          "y": 82,
+          "id": 12
+        },
+        {
+          "w": 20,
+          "x": 84,
+          "h": 28,
+          "y": 54,
+          "id": 13
+        },
+        {
+          "w": 25,
+          "x": 27,
+          "h": 23,
+          "y": 92,
+          "id": 14
+        },
+        {
+          "w": 29,
+          "x": 52,
+          "h": 26,
+          "y": 96,
+          "id": 15
+        },
+        {
+          "w": 29,
+          "x": 95,
+          "h": 27,
+          "y": 0,
+          "id": 16
+        },
+        {
+          "w": 8,
+          "x": 86,
+          "h": 7,
+          "y": 47,
+          "id": 17
+        }
+      ],
+      "frames": [
+        [
+          {
+            "dx": -24,
+            "dy": -51,
+            "onTop": 0,
+            "id": 10,
+            "flip": 0
+          },
+          {
+            "dx": -32,
+            "dy": -49,
+            "onTop": 0,
+            "id": 10,
+            "flip": 0
+          },
+          {
+            "dx": -42,
+            "dy": -30,
+            "onTop": 0,
+            "id": 4,
+            "flip": 0
+          },
+          {
+            "dx": -18,
+            "dy": -20,
+            "onTop": 0,
+            "id": 3,
+            "flip": 0
+          },
+          {
+            "dx": -5,
+            "dy": -57,
+            "onTop": 0,
+            "id": 10,
+            "flip": 0
+          },
+          {
+            "dx": -18,
+            "dy": -37,
+            "onTop": 0,
+            "id": 1,
+            "flip": 0
+          },
+          {
+            "dx": 22,
+            "dy": -57,
+            "onTop": 0,
+            "id": 10,
+            "flip": 0
+          },
+          {
+            "dx": 19,
+            "dy": -62,
+            "onTop": 0,
+            "id": 10,
+            "flip": 0
+          },
+          {
+            "dx": 4,
+            "dy": -48,
+            "onTop": 0,
+            "id": 10,
+            "flip": 0
+          },
+          {
+            "dx": -24,
+            "dy": -20,
+            "onTop": 0,
+            "id": 3,
+            "flip": 0
+          },
+          {
+            "dx": -1,
+            "dy": -56,
+            "onTop": 0,
+            "id": 0,
+            "flip": 0
+          },
+          {
+            "dx": 2,
+            "dy": -18,
+            "onTop": 0,
+            "id": 2,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": -27,
+            "dy": -51,
+            "onTop": 0,
+            "id": 11,
+            "flip": 0
+          },
+          {
+            "dx": -34,
+            "dy": -45,
+            "onTop": 0,
+            "id": 11,
+            "flip": 0
+          },
+          {
+            "dx": -43,
+            "dy": -28,
+            "onTop": 0,
+            "id": 4,
+            "flip": 0
+          },
+          {
+            "dx": 20,
+            "dy": -51,
+            "onTop": 0,
+            "id": 11,
+            "flip": 0
+          },
+          {
+            "dx": -18,
+            "dy": -20,
+            "onTop": 0,
+            "id": 3,
+            "flip": 0
+          },
+          {
+            "dx": -18,
+            "dy": -36,
+            "onTop": 0,
+            "id": 1,
+            "flip": 0
+          },
+          {
+            "dx": 16,
+            "dy": -58,
+            "onTop": 0,
+            "id": 11,
+            "flip": 0
+          },
+          {
+            "dx": 5,
+            "dy": -42,
+            "onTop": 0,
+            "id": 11,
+            "flip": 0
+          },
+          {
+            "dx": -24,
+            "dy": -20,
+            "onTop": 0,
+            "id": 3,
+            "flip": 0
+          },
+          {
+            "dx": -5,
+            "dy": -56,
+            "onTop": 0,
+            "id": 11,
+            "flip": 0
+          },
+          {
+            "dx": -1,
+            "dy": -55,
+            "onTop": 0,
+            "id": 0,
+            "flip": 0
+          },
+          {
+            "dx": 2,
+            "dy": -18,
+            "onTop": 0,
+            "id": 2,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": -25,
+            "dy": -56,
+            "onTop": 0,
+            "id": 12,
+            "flip": 0
+          },
+          {
+            "dx": -30,
+            "dy": -43,
+            "onTop": 0,
+            "id": 12,
+            "flip": 0
+          },
+          {
+            "dx": 25,
+            "dy": -55,
+            "onTop": 0,
+            "id": 12,
+            "flip": 0
+          },
+          {
+            "dx": -43,
+            "dy": -30,
+            "onTop": 0,
+            "id": 4,
+            "flip": 0
+          },
+          {
+            "dx": 3,
+            "dy": -46,
+            "onTop": 0,
+            "id": 12,
+            "flip": 0
+          },
+          {
+            "dx": -18,
+            "dy": -20,
+            "onTop": 0,
+            "id": 3,
+            "flip": 0
+          },
+          {
+            "dx": -18,
+            "dy": -37,
+            "onTop": 0,
+            "id": 1,
+            "flip": 0
+          },
+          {
+            "dx": 15,
+            "dy": -58,
+            "onTop": 0,
+            "id": 12,
+            "flip": 0
+          },
+          {
+            "dx": -24,
+            "dy": -20,
+            "onTop": 0,
+            "id": 3,
+            "flip": 0
+          },
+          {
+            "dx": -4,
+            "dy": -59,
+            "onTop": 0,
+            "id": 12,
+            "flip": 0
+          },
+          {
+            "dx": -1,
+            "dy": -56,
+            "onTop": 0,
+            "id": 0,
+            "flip": 0
+          },
+          {
+            "dx": 2,
+            "dy": -18,
+            "onTop": 0,
+            "id": 2,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": -26,
+            "dy": -54,
+            "onTop": 0,
+            "id": 13,
+            "flip": 0
+          },
+          {
+            "dx": -33,
+            "dy": -48,
+            "onTop": 0,
+            "id": 13,
+            "flip": 0
+          },
+          {
+            "dx": -43,
+            "dy": -29,
+            "onTop": 0,
+            "id": 4,
+            "flip": 0
+          },
+          {
+            "dx": -18,
+            "dy": -20,
+            "onTop": 0,
+            "id": 3,
+            "flip": 0
+          },
+          {
+            "dx": -18,
+            "dy": -36,
+            "onTop": 0,
+            "id": 1,
+            "flip": 0
+          },
+          {
+            "dx": 2,
+            "dy": -18,
+            "onTop": 0,
+            "id": 2,
+            "flip": 0
+          },
+          {
+            "dx": 24,
+            "dy": -54,
+            "onTop": 0,
+            "id": 13,
+            "flip": 0
+          },
+          {
+            "dx": 13,
+            "dy": -51,
+            "onTop": 0,
+            "id": 13,
+            "flip": 0
+          },
+          {
+            "dx": 5,
+            "dy": -43,
+            "onTop": 0,
+            "id": 13,
+            "flip": 0
+          },
+          {
+            "dx": -24,
+            "dy": -20,
+            "onTop": 0,
+            "id": 3,
+            "flip": 0
+          },
+          {
+            "dx": -5,
+            "dy": -57,
+            "onTop": 0,
+            "id": 13,
+            "flip": 0
+          },
+          {
+            "dx": -1,
+            "dy": -55,
+            "onTop": 0,
+            "id": 0,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": -36,
+            "dy": -44,
+            "onTop": 0,
+            "id": 11,
+            "flip": 0
+          },
+          {
+            "dx": -41,
+            "dy": -51,
+            "onTop": 0,
+            "id": 11,
+            "flip": 0
+          },
+          {
+            "dx": 13,
+            "dy": -49,
+            "onTop": 0,
+            "id": 11,
+            "flip": 0
+          },
+          {
+            "dx": 25,
+            "dy": -48,
+            "onTop": 0,
+            "id": 11,
+            "flip": 0
+          },
+          {
+            "dx": -49,
+            "dy": -31,
+            "onTop": 0,
+            "id": 5,
+            "flip": 0
+          },
+          {
+            "dx": -5,
+            "dy": -49,
+            "onTop": 0,
+            "id": 11,
+            "flip": 0
+          },
+          {
+            "dx": -16,
+            "dy": -34,
+            "onTop": 0,
+            "id": 1,
+            "flip": 0
+          },
+          {
+            "dx": -1,
+            "dy": -54,
+            "onTop": 0,
+            "id": 0,
+            "flip": 0
+          },
+          {
+            "dx": 1,
+            "dy": -18,
+            "onTop": 0,
+            "id": 6,
+            "flip": 0
+          },
+          {
+            "dx": -38,
+            "dy": -21,
+            "onTop": 0,
+            "id": 7,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": -27,
+            "dy": -47,
+            "onTop": 0,
+            "id": 12,
+            "flip": 0
+          },
+          {
+            "dx": -38,
+            "dy": -41,
+            "onTop": 0,
+            "id": 10,
+            "flip": 0
+          },
+          {
+            "dx": -38,
+            "dy": -29,
+            "onTop": 0,
+            "id": 4,
+            "flip": 0
+          },
+          {
+            "dx": 20,
+            "dy": -59,
+            "onTop": 0,
+            "id": 12,
+            "flip": 0
+          },
+          {
+            "dx": 24,
+            "dy": -56,
+            "onTop": 0,
+            "id": 10,
+            "flip": 0
+          },
+          {
+            "dx": -3,
+            "dy": -52,
+            "onTop": 0,
+            "id": 12,
+            "flip": 0
+          },
+          {
+            "dx": -14,
+            "dy": -35,
+            "onTop": 0,
+            "id": 1,
+            "flip": 0
+          },
+          {
+            "dx": -15,
+            "dy": -25,
+            "onTop": 0,
+            "id": 8,
+            "flip": 0
+          },
+          {
+            "dx": -6,
+            "dy": -19,
+            "onTop": 0,
+            "id": 9,
+            "flip": 0
+          },
+          {
+            "dx": 1,
+            "dy": -55,
+            "onTop": 0,
+            "id": 0,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": -11,
+            "dy": -53,
+            "onTop": 0,
+            "id": 13,
+            "flip": 0
+          },
+          {
+            "dx": -43,
+            "dy": -43,
+            "onTop": 0,
+            "id": 13,
+            "flip": 0
+          },
+          {
+            "dx": -18,
+            "dy": -48,
+            "onTop": 0,
+            "id": 12,
+            "flip": 0
+          },
+          {
+            "dx": -14,
+            "dy": -20,
+            "onTop": 0,
+            "id": 3,
+            "flip": 0
+          },
+          {
+            "dx": -22,
+            "dy": -33,
+            "onTop": 0,
+            "id": 1,
+            "flip": 0
+          },
+          {
+            "dx": 15,
+            "dy": -62,
+            "onTop": 0,
+            "id": 12,
+            "flip": 0
+          },
+          {
+            "dx": 21,
+            "dy": -52,
+            "onTop": 0,
+            "id": 13,
+            "flip": 0
+          },
+          {
+            "dx": -53,
+            "dy": -29,
+            "onTop": 0,
+            "id": 5,
+            "flip": 0
+          },
+          {
+            "dx": -26,
+            "dy": -20,
+            "onTop": 0,
+            "id": 3,
+            "flip": 0
+          },
+          {
+            "dx": 10,
+            "dy": -28,
+            "onTop": 0,
+            "id": 6,
+            "flip": 0
+          },
+          {
+            "dx": -5,
+            "dy": -56,
+            "onTop": 0,
+            "id": 0,
+            "flip": 0
+          },
+          {
+            "dx": -2,
+            "dy": -18,
+            "onTop": 0,
+            "id": 2,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": 16,
+            "dy": -54,
+            "onTop": 0,
+            "id": 12,
+            "flip": 0
+          },
+          {
+            "dx": 4,
+            "dy": -64,
+            "onTop": 0,
+            "id": 10,
+            "flip": 0
+          },
+          {
+            "dx": -40,
+            "dy": -38,
+            "onTop": 0,
+            "id": 13,
+            "flip": 0
+          },
+          {
+            "dx": -20,
+            "dy": -51,
+            "onTop": 0,
+            "id": 13,
+            "flip": 0
+          },
+          {
+            "dx": 1,
+            "dy": -18,
+            "onTop": 0,
+            "id": 2,
+            "flip": 0
+          },
+          {
+            "dx": -42,
+            "dy": -30,
+            "onTop": 0,
+            "id": 4,
+            "flip": 0
+          },
+          {
+            "dx": -17,
+            "dy": -36,
+            "onTop": 0,
+            "id": 1,
+            "flip": 0
+          },
+          {
+            "dx": 0,
+            "dy": -56,
+            "onTop": 0,
+            "id": 0,
+            "flip": 0
+          },
+          {
+            "dx": 11,
+            "dy": -30,
+            "onTop": 0,
+            "id": 15,
+            "flip": 0
+          },
+          {
+            "dx": -24,
+            "dy": -20,
+            "onTop": 0,
+            "id": 3,
+            "flip": 0
+          },
+          {
+            "dx": 24,
+            "dy": -38,
+            "onTop": 0,
+            "id": 15,
+            "flip": 0
+          },
+          {
+            "dx": -2,
+            "dy": -23,
+            "onTop": 0,
+            "id": 15,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": 23,
+            "dy": -50,
+            "onTop": 0,
+            "id": 11,
+            "flip": 0
+          },
+          {
+            "dx": 9,
+            "dy": -61,
+            "onTop": 0,
+            "id": 12,
+            "flip": 0
+          },
+          {
+            "dx": -37,
+            "dy": -38,
+            "onTop": 0,
+            "id": 10,
+            "flip": 0
+          },
+          {
+            "dx": -20,
+            "dy": -50,
+            "onTop": 0,
+            "id": 10,
+            "flip": 0
+          },
+          {
+            "dx": 0,
+            "dy": -18,
+            "onTop": 0,
+            "id": 2,
+            "flip": 0
+          },
+          {
+            "dx": -42,
+            "dy": -30,
+            "onTop": 0,
+            "id": 4,
+            "flip": 0
+          },
+          {
+            "dx": -17,
+            "dy": -36,
+            "onTop": 0,
+            "id": 1,
+            "flip": 0
+          },
+          {
+            "dx": 0,
+            "dy": -56,
+            "onTop": 0,
+            "id": 0,
+            "flip": 0
+          },
+          {
+            "dx": -24,
+            "dy": -20,
+            "onTop": 0,
+            "id": 3,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": 24,
+            "dy": -54,
+            "onTop": 0,
+            "id": 10,
+            "flip": 0
+          },
+          {
+            "dx": 10,
+            "dy": -67,
+            "onTop": 0,
+            "id": 10,
+            "flip": 0
+          },
+          {
+            "dx": -30,
+            "dy": -42,
+            "onTop": 0,
+            "id": 12,
+            "flip": 0
+          },
+          {
+            "dx": -20,
+            "dy": -52,
+            "onTop": 0,
+            "id": 13,
+            "flip": 0
+          },
+          {
+            "dx": -41,
+            "dy": -32,
+            "onTop": 0,
+            "id": 4,
+            "flip": 0
+          },
+          {
+            "dx": -16,
+            "dy": -35,
+            "onTop": 0,
+            "id": 1,
+            "flip": 0
+          },
+          {
+            "dx": -1,
+            "dy": -18,
+            "onTop": 0,
+            "id": 2,
+            "flip": 0
+          },
+          {
+            "dx": -2,
+            "dy": -54,
+            "onTop": 0,
+            "id": 0,
+            "flip": 0
+          },
+          {
+            "dx": -23,
+            "dy": -20,
+            "onTop": 0,
+            "id": 3,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": 27,
+            "dy": -58,
+            "onTop": 0,
+            "id": 13,
+            "flip": 0
+          },
+          {
+            "dx": 21,
+            "dy": -66,
+            "onTop": 0,
+            "id": 12,
+            "flip": 0
+          },
+          {
+            "dx": 5,
+            "dy": -52,
+            "onTop": 0,
+            "id": 11,
+            "flip": 0
+          },
+          {
+            "dx": -9,
+            "dy": -60,
+            "onTop": 0,
+            "id": 12,
+            "flip": 0
+          },
+          {
+            "dx": -34,
+            "dy": -49,
+            "onTop": 0,
+            "id": 10,
+            "flip": 0
+          },
+          {
+            "dx": -30,
+            "dy": -54,
+            "onTop": 0,
+            "id": 12,
+            "flip": 0
+          },
+          {
+            "dx": -47,
+            "dy": -33,
+            "onTop": 0,
+            "id": 5,
+            "flip": 0
+          },
+          {
+            "dx": -15,
+            "dy": -22,
+            "onTop": 0,
+            "id": 3,
+            "flip": 0
+          },
+          {
+            "dx": -14,
+            "dy": -37,
+            "onTop": 0,
+            "id": 1,
+            "flip": 0
+          },
+          {
+            "dx": 4,
+            "dy": -60,
+            "onTop": 0,
+            "id": 0,
+            "flip": 0
+          },
+          {
+            "dx": 10,
+            "dy": -26,
+            "onTop": 0,
+            "id": 6,
+            "flip": 0
+          },
+          {
+            "dx": -38,
+            "dy": -21,
+            "onTop": 0,
+            "id": 7,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": 27,
+            "dy": -53,
+            "onTop": 0,
+            "id": 10,
+            "flip": 0
+          },
+          {
+            "dx": 13,
+            "dy": -65,
+            "onTop": 0,
+            "id": 13,
+            "flip": 0
+          },
+          {
+            "dx": -14,
+            "dy": -36,
+            "onTop": 0,
+            "id": 1,
+            "flip": 0
+          },
+          {
+            "dx": 4,
+            "dy": -58,
+            "onTop": 0,
+            "id": 0,
+            "flip": 0
+          },
+          {
+            "dx": 23,
+            "dy": -24,
+            "onTop": 0,
+            "id": 15,
+            "flip": 0
+          },
+          {
+            "dx": 33,
+            "dy": -33,
+            "onTop": 0,
+            "id": 15,
+            "flip": 0
+          },
+          {
+            "dx": 21,
+            "dy": -16,
+            "onTop": 0,
+            "id": 14,
+            "flip": 0
+          },
+          {
+            "dx": 12,
+            "dy": -22,
+            "onTop": 0,
+            "id": 14,
+            "flip": 0
+          },
+          {
+            "dx": 3,
+            "dy": -18,
+            "onTop": 0,
+            "id": 2,
+            "flip": 0
+          },
+          {
+            "dx": -37,
+            "dy": -42,
+            "onTop": 0,
+            "id": 12,
+            "flip": 0
+          },
+          {
+            "dx": -29,
+            "dy": -50,
+            "onTop": 0,
+            "id": 13,
+            "flip": 0
+          },
+          {
+            "dx": -40,
+            "dy": -32,
+            "onTop": 0,
+            "id": 4,
+            "flip": 0
+          },
+          {
+            "dx": -18,
+            "dy": -25,
+            "onTop": 0,
+            "id": 8,
+            "flip": 0
+          },
+          {
+            "dx": 8,
+            "dy": -14,
+            "onTop": 0,
+            "id": 14,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": -31,
+            "dy": -55,
+            "onTop": 0,
+            "id": 12,
+            "flip": 0
+          },
+          {
+            "dx": -37,
+            "dy": -44,
+            "onTop": 0,
+            "id": 10,
+            "flip": 0
+          },
+          {
+            "dx": 13,
+            "dy": -63,
+            "onTop": 0,
+            "id": 12,
+            "flip": 0
+          },
+          {
+            "dx": -7,
+            "dy": -57,
+            "onTop": 0,
+            "id": 10,
+            "flip": 0
+          },
+          {
+            "dx": 21,
+            "dy": -55,
+            "onTop": 0,
+            "id": 13,
+            "flip": 0
+          },
+          {
+            "dx": -14,
+            "dy": -35,
+            "onTop": 0,
+            "id": 1,
+            "flip": 0
+          },
+          {
+            "dx": 1,
+            "dy": -56,
+            "onTop": 0,
+            "id": 0,
+            "flip": 0
+          },
+          {
+            "dx": 20,
+            "dy": -26,
+            "onTop": 0,
+            "id": 16,
+            "flip": 0
+          },
+          {
+            "dx": -46,
+            "dy": -30,
+            "onTop": 0,
+            "id": 5,
+            "flip": 0
+          },
+          {
+            "dx": 4,
+            "dy": -18,
+            "onTop": 0,
+            "id": 2,
+            "flip": 0
+          },
+          {
+            "dx": -18,
+            "dy": -20,
+            "onTop": 0,
+            "id": 3,
+            "flip": 0
+          },
+          {
+            "dx": 1,
+            "dy": -18,
+            "onTop": 0,
+            "id": 16,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": -38,
+            "dy": -44,
+            "onTop": 0,
+            "id": 10,
+            "flip": 0
+          },
+          {
+            "dx": -4,
+            "dy": -13,
+            "onTop": 0,
+            "id": 17,
+            "flip": 0
+          },
+          {
+            "dx": -20,
+            "dy": -14,
+            "onTop": 0,
+            "id": 17,
+            "flip": 0
+          },
+          {
+            "dx": 5,
+            "dy": -29,
+            "onTop": 0,
+            "id": 16,
+            "flip": 0
+          },
+          {
+            "dx": -4,
+            "dy": -57,
+            "onTop": 0,
+            "id": 16,
+            "flip": 0
+          },
+          {
+            "dx": 16,
+            "dy": -50,
+            "onTop": 0,
+            "id": 16,
+            "flip": 0
+          },
+          {
+            "dx": 19,
+            "dy": -38,
+            "onTop": 0,
+            "id": 13,
+            "flip": 0
+          },
+          {
+            "dx": -1,
+            "dy": -59,
+            "onTop": 0,
+            "id": 0,
+            "flip": 0
+          },
+          {
+            "dx": -28,
+            "dy": -38,
+            "onTop": 0,
+            "id": 16,
+            "flip": 0
+          },
+          {
+            "dx": 33,
+            "dy": -36,
+            "onTop": 0,
+            "id": 17,
+            "flip": 0
+          },
+          {
+            "dx": 25,
+            "dy": -34,
+            "onTop": 0,
+            "id": 17,
+            "flip": 0
+          },
+          {
+            "dx": -47,
+            "dy": -29,
+            "onTop": 0,
+            "id": 5,
+            "flip": 0
+          },
+          {
+            "dx": -14,
+            "dy": -35,
+            "onTop": 0,
+            "id": 1,
+            "flip": 0
+          },
+          {
+            "dx": -17,
+            "dy": -20,
+            "onTop": 0,
+            "id": 3,
+            "flip": 0
+          },
+          {
+            "dx": -30,
+            "dy": -31,
+            "onTop": 0,
+            "id": 17,
+            "flip": 0
+          },
+          {
+            "dx": 8,
+            "dy": -20,
+            "onTop": 0,
+            "id": 6,
+            "flip": 0
+          }
+        ]
+      ],
+      "move": [
+        3,
+        4,
+        5
+      ],
+      "attack": [
+        [
+          6,
+          7,
+          8,
+          9
+        ],
+        [
+          9,
+          10,
+          11,
+          12
+        ]
+      ],
+      "reference_for": "Huyền Nham Cự Thú — PA Kỳ Lân",
+      "game_level": 20,
+      "game_role": "boss-option",
+      "assets": [
+        "141_0"
+      ],
+      "region_alpha_cleanup": {
+        "10": {
+          "rectangles_density3": [
+            [
+              59,
+              13,
+              60,
+              20
+            ]
+          ],
+          "before_rgba_sha256": "8f268f76f6ee2805961e0b2f0f41319bfb3662b91e0ed81b19305e680bb92894",
+          "after_rgba_sha256": "43153836dc794fee3a0ddf5a9da0067fb0582f1a1a9d47bd171fd06965028420",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/141_0.png",
+          "reference_sha256": "a490e37ec451c5557e73c5d89ab8f2f5307a51b170d1dd598004c0e95635d76c",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "16": {
+          "rectangles_density3": [
+            [
+              0,
+              60,
+              9,
+              63
+            ]
+          ],
+          "before_rgba_sha256": "9917bbbcb9bd9e3e5583c300538cdfd92ea94c9de37c1ffe9893075037d64c7a",
+          "after_rgba_sha256": "c1bbf2fdc7699672a21974415ad9b7dd7afd913c40121fcb740b042284b7b684",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/141_0.png",
+          "reference_sha256": "a490e37ec451c5557e73c5d89ab8f2f5307a51b170d1dd598004c0e95635d76c",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        }
+      },
+      "actions": {
+        "idle": {
+          "label": "Đứng / thở",
+          "mode": "loop",
+          "poses": [
+            0,
+            1,
+            2
+          ],
+          "basis": "visual-review",
+          "note": ""
+        },
+        "move": {
+          "label": "Di chuyển",
+          "mode": "loop",
+          "poses": [
+            3,
+            4,
+            5
+          ],
+          "basis": "source",
+          "note": ""
+        },
+        "attack-a": {
+          "label": "Đánh A",
+          "mode": "once",
+          "poses": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "basis": "source",
+          "note": ""
+        },
+        "attack-b": {
+          "label": "Đánh B",
+          "mode": "once",
+          "poses": [
+            9,
+            10,
+            11,
+            12
+          ],
+          "basis": "source",
+          "note": ""
+        },
+        "hit": {
+          "label": "Trúng đòn — hai ngữ cảnh",
+          "mode": "reaction",
+          "poses": [
+            3,
+            4,
+            5
+          ],
+          "basis": "presentation-proposal",
+          "note": "Idle/Move: brief reaction pose, underlying phase continues. Attack: impact/flash on current action pose, no clock reset. Missing reaction pose uses overlay only.",
+          "reaction_pose": 13,
+          "attack_poses": [
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        "death": {
+          "label": "Death candidate — chưa chốt",
+          "mode": "candidate",
+          "poses": [
+            13
+          ],
+          "basis": "visual-candidate",
+          "note": "Dummy Break and Boss bespoke death need authoring; normal uses opaque reaction pose with visual pop, one ledge bounce and fall out. Timing/path are review only, not source physics or gameplay."
+        }
+      },
+      "rendered_pose_count": 14,
+      "unique_composed_pixels": 14,
+      "review_sample_count": 96,
+      "review_period_samples": 48,
+      "game_name": "Huyền Nham Cự Thú — PA Kỳ Lân"
+    },
+    "204": {
+      "name": "U Minh Khuyển",
+      "boss": 1,
+      "type": 1,
+      "type_fly": 0,
+      "n_img": 1,
+      "sprites": [
+        {
+          "w": 42,
+          "x": 166,
+          "h": 64,
+          "y": 61,
+          "id": 0
+        },
+        {
+          "w": 60,
+          "x": 0,
+          "h": 68,
+          "y": 184,
+          "id": 1
+        },
+        {
+          "w": 35,
+          "x": 145,
+          "h": 61,
+          "y": 0,
+          "id": 2
+        },
+        {
+          "w": 64,
+          "x": 140,
+          "h": 66,
+          "y": 125,
+          "id": 3
+        },
+        {
+          "w": 39,
+          "x": 106,
+          "h": 60,
+          "y": 0,
+          "id": 4
+        },
+        {
+          "w": 86,
+          "x": 0,
+          "h": 61,
+          "y": 59,
+          "id": 5
+        },
+        {
+          "w": 47,
+          "x": 0,
+          "h": 51,
+          "y": 0,
+          "id": 6
+        },
+        {
+          "w": 59,
+          "x": 47,
+          "h": 59,
+          "y": 0,
+          "id": 7
+        },
+        {
+          "w": 80,
+          "x": 86,
+          "h": 63,
+          "y": 61,
+          "id": 8
+        },
+        {
+          "w": 78,
+          "x": 0,
+          "h": 64,
+          "y": 120,
+          "id": 9
+        },
+        {
+          "w": 62,
+          "x": 78,
+          "h": 64,
+          "y": 124,
+          "id": 10
+        }
+      ],
+      "frames": [
+        [
+          {
+            "dx": -5,
+            "dy": -80,
+            "onTop": 0,
+            "id": 0,
+            "flip": 0
+          },
+          {
+            "dx": -27,
+            "dy": -62,
+            "onTop": 0,
+            "id": 0,
+            "flip": 0
+          },
+          {
+            "dx": 12,
+            "dy": -64,
+            "onTop": 0,
+            "id": 6,
+            "flip": 0
+          },
+          {
+            "dx": 2,
+            "dy": -67,
+            "onTop": 0,
+            "id": 1,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": -24,
+            "dy": -75,
+            "onTop": 0,
+            "id": 4,
+            "flip": 0
+          },
+          {
+            "dx": -1,
+            "dy": -77,
+            "onTop": 0,
+            "id": 2,
+            "flip": 0
+          },
+          {
+            "dx": -27,
+            "dy": -61,
+            "onTop": 0,
+            "id": 0,
+            "flip": 0
+          },
+          {
+            "dx": 12,
+            "dy": -63,
+            "onTop": 0,
+            "id": 6,
+            "flip": 0
+          },
+          {
+            "dx": 2,
+            "dy": -67,
+            "onTop": 0,
+            "id": 1,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": 2,
+            "dy": -65,
+            "onTop": 0,
+            "id": 3,
+            "flip": 0
+          },
+          {
+            "dx": 20,
+            "dy": -57,
+            "onTop": 0,
+            "id": 6,
+            "flip": 0
+          },
+          {
+            "dx": -26,
+            "dy": -60,
+            "onTop": 0,
+            "id": 2,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": -37,
+            "dy": -60,
+            "onTop": 0,
+            "id": 4,
+            "flip": 0
+          },
+          {
+            "dx": -17,
+            "dy": -60,
+            "onTop": 0,
+            "id": 5,
+            "flip": 0
+          },
+          {
+            "dx": 7,
+            "dy": -61,
+            "onTop": 0,
+            "id": 6,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": -43,
+            "dy": -58,
+            "onTop": 0,
+            "id": 4,
+            "flip": 0
+          },
+          {
+            "dx": -22,
+            "dy": -59,
+            "onTop": 0,
+            "id": 5,
+            "flip": 0
+          },
+          {
+            "dx": -4,
+            "dy": -62,
+            "onTop": 0,
+            "id": 6,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": 8,
+            "dy": -72,
+            "onTop": 0,
+            "id": 8,
+            "flip": 0
+          },
+          {
+            "dx": -28,
+            "dy": -73,
+            "onTop": 0,
+            "id": 7,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": 17,
+            "dy": -66,
+            "onTop": 0,
+            "id": 9,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": 13,
+            "dy": -60,
+            "onTop": 0,
+            "id": 4,
+            "flip": 0
+          },
+          {
+            "dx": 33,
+            "dy": -61,
+            "onTop": 0,
+            "id": 5,
+            "flip": 0
+          },
+          {
+            "dx": 55,
+            "dy": -57,
+            "onTop": 0,
+            "id": 6,
+            "flip": 0
+          }
+        ],
+        [
+          {
+            "dx": -41,
+            "dy": -70,
+            "onTop": 0,
+            "id": 9,
+            "flip": 0
+          },
+          {
+            "dx": -51,
+            "dy": -70,
+            "onTop": 0,
+            "id": 7,
+            "flip": 0
+          },
+          {
+            "dx": -28,
+            "dy": -61,
+            "onTop": 0,
+            "id": 2,
+            "flip": 0
+          },
+          {
+            "dx": -21,
+            "dy": -87,
+            "onTop": 0,
+            "id": 10,
+            "flip": 0
+          }
+        ]
+      ],
+      "move": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        3
+      ],
+      "attack": [
+        [
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          4,
+          8,
+          9
+        ]
+      ],
+      "reference_for": "Huyền Nham Cự Thú — PA U Minh Khuyển",
+      "game_level": 20,
+      "game_role": "boss-option",
+      "assets": [
+        "204_0"
+      ],
+      "region_alpha_cleanup": {
+        "0": {
+          "rectangles_density3": [
+            [
+              0,
+              0,
+              18,
+              2
+            ]
+          ],
+          "before_rgba_sha256": "f875f030cee22edef703aec05560d23782477fd3354b716d161bae394fce42e3",
+          "after_rgba_sha256": "2062e4bb0da75c4849dc7a9d317180863e4404d2dc86ce171169bcec978cfe16",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/204_0.png",
+          "reference_sha256": "7c7b4aea0832137f99b29b5f1edb03496323914976078d43cb71c2b6462babec",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "1": {
+          "rectangles_density3": [
+            [
+              144,
+              0,
+              152,
+              2
+            ]
+          ],
+          "before_rgba_sha256": "606114d781004246e7f3e6cacec598a7c93e33c7d7c7a1e3b23c15f711aa6fcf",
+          "after_rgba_sha256": "fef2e78cc7690785d571e76b8d7edc2b10a9be4c92011ea29c871539c3f70be8",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/204_0.png",
+          "reference_sha256": "7c7b4aea0832137f99b29b5f1edb03496323914976078d43cb71c2b6462babec",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "2": {
+          "rectangles_density3": [
+            [
+              0,
+              10,
+              2,
+              27
+            ],
+            [
+              0,
+              166,
+              2,
+              177
+            ],
+            [
+              93,
+              180,
+              99,
+              183
+            ]
+          ],
+          "before_rgba_sha256": "cb50a3b1036f1dab78b955f303036d83e1f20a3f86473b8709e809bff09ffdbc",
+          "after_rgba_sha256": "e1c06964c21fb26cfa0aa49e0f2a7e2d685021344749fe465812fd79f450bc69",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/204_0.png",
+          "reference_sha256": "7c7b4aea0832137f99b29b5f1edb03496323914976078d43cb71c2b6462babec",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "3": {
+          "rectangles_density3": [
+            [
+              0,
+              20,
+              3,
+              51
+            ],
+            [
+              0,
+              0,
+              3,
+              19
+            ],
+            [
+              99,
+              0,
+              116,
+              2
+            ],
+            [
+              89,
+              0,
+              98,
+              2
+            ],
+            [
+              122,
+              0,
+              128,
+              2
+            ]
+          ],
+          "before_rgba_sha256": "fd61cdb45390bca970b7fa9e17cce5c1aa4a6e98983bf211a61ff97a738c71e0",
+          "after_rgba_sha256": "a80706f30a13ac19c617873e7f0389e7a23c023b54f81b8b64acde81f36e7bdf",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/204_0.png",
+          "reference_sha256": "7c7b4aea0832137f99b29b5f1edb03496323914976078d43cb71c2b6462babec",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "4": {
+          "rectangles_density3": [
+            [
+              0,
+              151,
+              3,
+              164
+            ],
+            [
+              0,
+              142,
+              3,
+              148
+            ]
+          ],
+          "before_rgba_sha256": "08aa0eae1528d7dd50ccd21cea8f0eb25851d3ce690712222df45efebd0594a3",
+          "after_rgba_sha256": "faca2305e126f83b2f109801d2e7cca496a5f7a714f6645dba11f578e7293ccf",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/204_0.png",
+          "reference_sha256": "7c7b4aea0832137f99b29b5f1edb03496323914976078d43cb71c2b6462babec",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "5": {
+          "rectangles_density3": [
+            [
+              214,
+              0,
+              227,
+              2
+            ],
+            [
+              98,
+              180,
+              105,
+              183
+            ]
+          ],
+          "before_rgba_sha256": "3fceb30c010297baa5032ad8a010d287afe81cda63dec71ec19176e0fc1a9ac2",
+          "after_rgba_sha256": "91a984a14603db958f936fcf69d8a75aafca971859719aa80b19548354fc0088",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/204_0.png",
+          "reference_sha256": "7c7b4aea0832137f99b29b5f1edb03496323914976078d43cb71c2b6462babec",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "7": {
+          "rectangles_density3": [
+            [
+              175,
+              76,
+              177,
+              86
+            ],
+            [
+              0,
+              16,
+              2,
+              24
+            ]
+          ],
+          "before_rgba_sha256": "148a98d15f8699885b0904c3ae8e5f860c03cefd22e3941be62111cc8534f69b",
+          "after_rgba_sha256": "559d0f46ec251f50c3517faa9d37da3837b20bbc26eaeded74ae9c9116890f4d",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/204_0.png",
+          "reference_sha256": "7c7b4aea0832137f99b29b5f1edb03496323914976078d43cb71c2b6462babec",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "8": {
+          "rectangles_density3": [
+            [
+              221,
+              0,
+              240,
+              3
+            ],
+            [
+              239,
+              153,
+              240,
+              164
+            ]
+          ],
+          "before_rgba_sha256": "5033095486cb462397e6db333bb5716c4862cce08fd060a658e8b657c0886ea9",
+          "after_rgba_sha256": "d74b007ab1e6ccc03b1e942a94fe1e38ed6cd41ef33ea6c5fcd361c14a93a77c",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/204_0.png",
+          "reference_sha256": "7c7b4aea0832137f99b29b5f1edb03496323914976078d43cb71c2b6462babec",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "9": {
+          "rectangles_density3": [
+            [
+              190,
+              0,
+              203,
+              3
+            ],
+            [
+              27,
+              189,
+              38,
+              192
+            ],
+            [
+              16,
+              189,
+              24,
+              192
+            ],
+            [
+              227,
+              0,
+              234,
+              3
+            ],
+            [
+              64,
+              0,
+              74,
+              1
+            ],
+            [
+              232,
+              109,
+              234,
+              116
+            ]
+          ],
+          "before_rgba_sha256": "7e7bb2afdbbff2c4ca870c8eb4428568e4cd35e726419e29ce511180d392ee09",
+          "after_rgba_sha256": "0d954a2f597c917d0040876c466166cf59b5529caa9872b294689d6283b6ffe9",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/204_0.png",
+          "reference_sha256": "7c7b4aea0832137f99b29b5f1edb03496323914976078d43cb71c2b6462babec",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        },
+        "10": {
+          "rectangles_density3": [
+            [
+              184,
+              100,
+              186,
+              120
+            ]
+          ],
+          "before_rgba_sha256": "9a5e06ed927d09c9d447165d014f904b654ee9b8c1a847c0a68808d8ae2081e8",
+          "after_rgba_sha256": "9a0e2b89fcfecc3a0c6d59749c7eb6997957fccd4039e34030d9cee8f6225bef",
+          "reference_source": "research/SRC NSOACE FIX/Data/Img/Mob/1/204_0.png",
+          "reference_sha256": "7c7b4aea0832137f99b29b5f1edb03496323914976078d43cb71c2b6462babec",
+          "reason": "Isolated thin border component; corresponding density1 alpha is exactly zero."
+        }
+      },
+      "frame_overrides": {
+        "8": [
+          {
+            "dx": -41,
+            "dy": -70,
+            "onTop": 0,
+            "id": 9,
+            "flip": 0
+          },
+          {
+            "dx": -51,
+            "dy": -70,
+            "onTop": 0,
+            "id": 7,
+            "flip": 0
+          },
+          {
+            "dx": -28,
+            "dy": -61,
+            "onTop": 0,
+            "id": 2,
+            "flip": 0
+          }
+        ]
+      },
+      "extra_poses": {
+        "death-fragment": [
+          {
+            "dx": -21,
+            "dy": -87,
+            "onTop": 0,
+            "id": 10,
+            "flip": 0
+          }
+        ]
+      },
+      "actions": {
+        "idle": {
+          "label": "Đứng / thở",
+          "mode": "loop",
+          "poses": [
+            0,
+            1
+          ],
+          "basis": "visual-review",
+          "note": ""
+        },
+        "move": {
+          "label": "Di chuyển",
+          "mode": "loop",
+          "poses": [
+            1,
+            1,
+            2,
+            2,
+            3,
+            3
+          ],
+          "basis": "source",
+          "note": ""
+        },
+        "attack-a": {
+          "label": "Đánh A",
+          "mode": "once",
+          "poses": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "basis": "source",
+          "note": ""
+        },
+        "attack-b": {
+          "label": "Đánh B — thiếu nguồn",
+          "mode": "once",
+          "poses": [
+            4,
+            8
+          ],
+          "basis": "partial-source",
+          "note": "Chuỗi nguồn [4,8,9] thiếu9; chỉ hiển thị phần có thật, không fallback.",
+          "source_poses": [
+            4,
+            8,
+            9
+          ],
+          "missing_source_poses": [
+            9
+          ]
+        },
+        "hit": {
+          "label": "Trúng đòn — hai ngữ cảnh",
+          "mode": "reaction",
+          "poses": [
+            1,
+            1,
+            2,
+            2,
+            3,
+            3
+          ],
+          "basis": "presentation-proposal",
+          "note": "Idle/Move: brief reaction pose, underlying phase continues. Attack: impact/flash on current action pose, no clock reset. Missing reaction pose uses overlay only.",
+          "reaction_pose": null,
+          "attack_poses": [
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "death": {
+          "label": "Death candidate — chưa chốt",
+          "mode": "candidate",
+          "poses": [
+            "death-fragment"
+          ],
+          "basis": "visual-candidate",
+          "note": "Dummy Break and Boss bespoke death need authoring; normal uses opaque reaction pose with visual pop, one ledge bounce and fall out. Timing/path are review only, not source physics or gameplay."
+        }
+      },
+      "rendered_pose_count": 10,
+      "unique_composed_pixels": 10,
+      "review_sample_count": 96,
+      "review_period_samples": 48,
+      "game_name": "Huyền Nham Cự Thú — PA U Minh Khuyển"
+    }
+  },
+  "corrections": [
+    {
+      "mob": 204,
+      "issue": "SQL has 9 pose slots but attack1 requests9; last slot8 mixes fireball/head/leg with separate corpse region10.",
+      "review": "Remove corpse region10 from slot8; show it separately as death-fragment candidate. Partial attack1 stops at8. No invented numeric pose9 or official-parity claim."
+    },
+    {
+      "mob": 178,
+      "issue": "Client move0..4 includes the same4 used for reaction/death.",
+      "review": "All encounter previews and source library now use0..3 for movement; original sequence retained as evidence."
+    },
+    {
+      "mob": 134,
+      "issue": "JAR generic attack selects3, hit/death selects2; source PNG2 is stinger gesture, PNG3 is crying/dazed. Service sends slots in index order.",
+      "review": "Attack2; reaction/death3. Local JAR/dump mismatch, not confirmed official Teamobi bug."
+    },
+    {
+      "scope": "hit-death",
+      "source": "nameDK.void_a/e/b/d; nameBE.d/i constructor flag, checked via javap bytecode",
+      "finding": "NSO hit state7 uses reaction pose and short timer, not flash alone. Normal death state1 integrates q/r and terrain bounce until map exit, except98/99. Initial map spawn flag=false; dynamic addMob flag=true can remove lethal actor immediately. Boss fallback10 conflicts with141/218 attack pose10 and missing203/204 pose10;204 also lacks hit9.",
+      "review": "Contextual Hit; normal visual-only bounce/fling review; Boss corpse candidates without fabricated source death. No matched client/server runtime test."
+    }
+  ],
+  "outputs": {
+    "0-actions.gif": {
+      "sha256": "c1f4500a8f8553dce6ba9e202d8deac132d6868d0521e69d34c03a23b313ef21",
+      "frames": 14,
+      "duration_ms": 9600
+    },
+    "0-frames.png": {
+      "sha256": "cad2516f22cf063d25a9a5dfaa5ea5f3736bf51db089a118d7b06a5c1ed2439e",
+      "frames": 1,
+      "duration_ms": 0
+    },
+    "131-actions.gif": {
+      "sha256": "e993f12a52ec78bdbc30b480a66d9a707967fb1fe55d310f4a4687ba5f7fe6f5",
+      "frames": 84,
+      "duration_ms": 9600
+    },
+    "131-combat.gif": {
+      "sha256": "1122204fdff5b9b9d441071a965e6cd18a6f5f7882abc9b8d0b5971155fd65d1",
+      "frames": 50,
+      "duration_ms": 8000
+    },
+    "131-frames.png": {
+      "sha256": "27348d602381f0df79b72a9902a4a2706b0bd438b72e5a3eaaa3ffc776125b50",
+      "frames": 1,
+      "duration_ms": 0
+    },
+    "134-actions.gif": {
+      "sha256": "614b7fdb7721d1930a7f1d9ccc7c5ce8016feea0c3ac8491a4cd4b99924a5120",
+      "frames": 88,
+      "duration_ms": 9600
+    },
+    "134-combat.gif": {
+      "sha256": "16f40cd3c4df6986e9d9188949b3dca581560ea24becb87661d5ec8ae2d55a00",
+      "frames": 62,
+      "duration_ms": 8000
+    },
+    "134-frames.png": {
+      "sha256": "1fce11d428d7461edd4ec38f708ebe366ce2be704327a9a34cc9746614602808",
+      "frames": 1,
+      "duration_ms": 0
+    },
+    "141-actions.gif": {
+      "sha256": "1b07ac4816e6704a0b8393ae53ffbd80cd378e29e2fa46465c73ca5632d06eb4",
+      "frames": 96,
+      "duration_ms": 9600
+    },
+    "141-combat.gif": {
+      "sha256": "dbcf0f542183dd60068b457b26f1787bbb03357f62910e3b5de821b01c0c464f",
+      "frames": 40,
+      "duration_ms": 8000
+    },
+    "141-frames.png": {
+      "sha256": "3be0c33c35810684a7a58a9bad38225536c5fdfb507683c022ae7fa681d5a578",
+      "frames": 1,
+      "duration_ms": 0
+    },
+    "178-actions.gif": {
+      "sha256": "117707de3c7379ae9a566f88b867dd7c19261cf9e089ba147aa41f374a5460f1",
+      "frames": 96,
+      "duration_ms": 9600
+    },
+    "178-combat.gif": {
+      "sha256": "0e2b930a16914b7e9c82517b03ba8effc03371ceffa367ea258187bbdf4f7679",
+      "frames": 50,
+      "duration_ms": 8000
+    },
+    "178-frames.png": {
+      "sha256": "1a57fa6b11d52ea4061a6fb5e2d533d9d0e694e7851d76dbda922698bb195191",
+      "frames": 1,
+      "duration_ms": 0
+    },
+    "203-actions.gif": {
+      "sha256": "59e3331b905a90c3b4024e0f773950b3a2e13841e8090f4e5a083ae2d093157a",
+      "frames": 96,
+      "duration_ms": 9600
+    },
+    "203-combat.gif": {
+      "sha256": "6586915d9c4a6530eb364b21117549ac0598012e3b4fea5c59b4942c466bb4dd",
+      "frames": 40,
+      "duration_ms": 8000
+    },
+    "203-frames.png": {
+      "sha256": "84a321ba4e177df9b553b5cd10d5bba907a4fddbe5efae285d5aff6c53d5bb20",
+      "frames": 1,
+      "duration_ms": 0
+    },
+    "204-actions.gif": {
+      "sha256": "00394ba8fd16c3c3485c06d8acee1a3c493ba1b990f40fdcf66e37375d406b8c",
+      "frames": 96,
+      "duration_ms": 9600
+    },
+    "204-combat.gif": {
+      "sha256": "71bef0f27a419c89afa529227ab31c15e64975cd518f6ffa487940888d20206a",
+      "frames": 40,
+      "duration_ms": 8000
+    },
+    "204-frames.png": {
+      "sha256": "e4074057f90ccd3c7eaf6227943c8470b62b98581d5f69a42726f98f4bc958b7",
+      "frames": 1,
+      "duration_ms": 0
+    },
+    "218-actions.gif": {
+      "sha256": "d9ae50e8575ee1ac46d676caea3cdb815e7e9df10aa84e6f1aae79ab9053eee7",
+      "frames": 96,
+      "duration_ms": 9600
+    },
+    "218-combat.gif": {
+      "sha256": "4d0bfbb4489740575c90b1fa454d6b46f31cd83bf3de4abbfbd04998794880f0",
+      "frames": 40,
+      "duration_ms": 8000
+    },
+    "218-frames.png": {
+      "sha256": "0d1357b66a9d864ecb7fb6551358fdd15afa1139b54dc2c93b06fccb2a89f3de",
+      "frames": 1,
+      "duration_ms": 0
+    },
+    "222-actions.gif": {
+      "sha256": "11b337763120078599b079a4105b6de4364076dec8a364239325f8a5a4d0cd6c",
+      "frames": 288,
+      "duration_ms": 28800
+    },
+    "222-combat.gif": {
+      "sha256": "b4944043ed3d505897cdb4a8627ab1203e708f89324795c0b5f347d9675af6bd",
+      "frames": 42,
+      "duration_ms": 8000
+    },
+    "222-frames.png": {
+      "sha256": "45aee208453c2820cfb3b029a5e8563cab0ad60a5c2f70d7395049fcc4cccdef",
+      "frames": 1,
+      "duration_ms": 0
+    },
+    "53-actions.gif": {
+      "sha256": "a27e0a3d13de2d04183553411ea6dac9489d2c9f500c8d63036df8bc0fa30976",
+      "frames": 84,
+      "duration_ms": 9600
+    },
+    "53-combat.gif": {
+      "sha256": "1d884bbeb30772b08268e21f47f1f80a4b855410135059ae06e1f169f9aa4fed",
+      "frames": 50,
+      "duration_ms": 8000
+    },
+    "53-frames.png": {
+      "sha256": "a674c0f378fc84cb91237b316feda1b67d73acd3061a82d52ba39ddd0e3b31ad",
+      "frames": 1,
+      "duration_ms": 0
+    },
+    "combat-overview.png": {
+      "sha256": "9016997128bffc4f31eb469dc38238e672530e9dc4f2483c19c7a7c800e52372",
+      "frames": 1,
+      "duration_ms": 0
+    },
+    "overview.png": {
+      "sha256": "de00cc3dd6adf6faf5f03e6430701ae4c5ad9f1f5958d41b928518856b901b34",
+      "frames": 1,
+      "duration_ms": 0
+    }
+  },
+  "ranged_assets": {
+    "g99": {
+      "file": "assets/ranged/g99.png",
+      "size": [
+        14,
+        56
+      ],
+      "sha256": "74e031c7f08bcc6394ba8413ebc9cd62dbd02dc42edc3df38b99954f12eac5bb",
+      "source": "research/NSO_Local_148_TB2.jar!x1/eff/g99.png",
+      "source_sha256": "74e031c7f08bcc6394ba8413ebc9cd62dbd02dc42edc3df38b99954f12eac5bb",
+      "native_density": 1,
+      "review_scale": 2
+    }
+  },
+  "source_ranged_mapping": {
+    "53": {
+      "source_level": 53,
+      "source_branch": "generic-normal",
+      "source_target_effects": []
+    },
+    "178": {
+      "source_level": 77,
+      "source_branch": "generic-normal",
+      "source_target_effects": []
+    },
+    "131": {
+      "source_level": 96,
+      "source_branch": "generic-normal",
+      "source_target_effects": []
+    },
+    "134": {
+      "source_level": 84,
+      "source_branch": "generic-normal",
+      "source_target_effects": []
+    },
+    "222": {
+      "source_level": 0,
+      "source_branch": "missing-boss-projectile",
+      "source_target_effects": []
+    },
+    "203": {
+      "source_level": 110,
+      "source_branch": "target-effects",
+      "source_target_effects": [
+        149,
+        156
+      ]
+    },
+    "218": {
+      "source_level": 150,
+      "source_branch": "missing-boss-projectile",
+      "source_target_effects": []
+    },
+    "141": {
+      "source_level": 55,
+      "source_branch": "target-effects",
+      "source_target_effects": [
+        110,
+        104
+      ]
+    },
+    "204": {
+      "source_level": 100,
+      "source_branch": "target-effects",
+      "source_target_effects": [
+        153,
+        173
+      ]
+    }
+  },
+  "combat_probes": {
+    "status": "User-approved reference 2026-11-07: selected full roster, yellow projectile with afterimages, split target attack VFX; Unity/runtime acceptance remains pending",
+    "models": [
+      "53",
+      "178",
+      "131",
+      "134",
+      "222",
+      "203",
+      "218",
+      "141",
+      "204"
+    ],
+    "samples_per_facing": 40,
+    "facings": 2,
+    "sample_ms": 100,
+    "release_sample": 12,
+    "normal_far_impact_sample": 20,
+    "other_impact_sample": 12,
+    "projectile": "g99 frame0 is the chosen yellow head, frames1..3 are afterimages at past path points, two review samples/frame; no g132/white head. Native1 nearest scale per binding.",
+    "trajectory": "Source nameBM: launch240/300deg, steering15deg, speed256+1024 while<8192, fixed-point motion twice/update. Review normalizes two source target anchors to one chest anchor, samples the path into12..20; no gravity/parabola. Rounded atan2 substitutes nameDN angle lookup.",
+    "source_projectile_pair": "nameBS.g=g132, nameBS.j=g99; nameBM level51..100 draws cropped14x14 g132 plus nameCH type5 g99 trails. The source does combine them; standalone g99 is a chosen review override.",
+    "source_trajectory_gap": "Bytecode confirms two movement passes/update and inconsistent center versus feet-10 aim; no matched official client runtime verification.",
+    "trail": "nameBM spawns nameCH at old d/e; nameCH type5 uses g99 frames0..3 and holds two updates each. Review keeps a full frame0 head and ages previous positions through1..3, then clears all tails six samples after contact.",
+    "impact_effect": 50,
+    "bindings": {
+      "53": {
+        "kind": "projectile",
+        "near_distance": 100,
+        "projectile_scale": 2,
+        "muzzle": [
+          34,
+          -33
+        ],
+        "hover": 0,
+        "lean": 6
+      },
+      "178": {
+        "kind": "projectile",
+        "near_distance": 140,
+        "projectile_scale": 3,
+        "muzzle": [
+          65,
+          -57
+        ],
+        "hover": 0,
+        "lean": 3
+      },
+      "131": {
+        "kind": "projectile",
+        "near_distance": 110,
+        "projectile_scale": 2,
+        "muzzle": [
+          44,
+          -42
+        ],
+        "hover": 0,
+        "lean": 5
+      },
+      "134": {
+        "kind": "projectile",
+        "near_distance": 100,
+        "projectile_scale": 2,
+        "muzzle": [
+          38,
+          -44
+        ],
+        "hover": -60,
+        "lean": 0
+      },
+      "222": {
+        "kind": "target-vfx",
+        "near_distance": 220,
+        "effect_regions": [
+          25,
+          26,
+          27,
+          29,
+          30,
+          31
+        ],
+        "effect_root_offset": [
+          -144,
+          0
+        ],
+        "attack_samples": [
+          8,
+          8,
+          9,
+          9,
+          11,
+          11,
+          12,
+          12,
+          13,
+          13,
+          14,
+          14
+        ],
+        "recovery_pose": 8
+      },
+      "203": {
+        "kind": "target-vfx",
+        "near_distance": 220,
+        "effect_regions": [
+          17,
+          18
+        ],
+        "effect_root_offset": [
+          -144,
+          0
+        ],
+        "attack_samples": [
+          4,
+          4,
+          5,
+          5,
+          6,
+          6,
+          6,
+          6,
+          7,
+          7,
+          7,
+          7
+        ],
+        "recovery_pose": 4
+      },
+      "218": {
+        "kind": "target-vfx",
+        "near_distance": 250,
+        "effect_regions": [
+          17,
+          18,
+          19
+        ],
+        "effect_root_offset": [
+          -144,
+          0
+        ],
+        "attack_samples": [
+          5,
+          5,
+          5,
+          5,
+          6,
+          6,
+          6,
+          6,
+          7,
+          7,
+          7,
+          7,
+          8,
+          8,
+          8,
+          8
+        ],
+        "recovery_pose": 0
+      },
+      "141": {
+        "kind": "target-vfx",
+        "near_distance": 160,
+        "effect_regions": [
+          15
+        ],
+        "effect_root_offset": [
+          -75,
+          0
+        ],
+        "attack_samples": [
+          6,
+          6,
+          6,
+          6,
+          7,
+          7,
+          7,
+          7,
+          8,
+          8,
+          8,
+          8,
+          9,
+          9,
+          9,
+          9
+        ],
+        "recovery_pose": 0
+      },
+      "204": {
+        "kind": "target-vfx",
+        "near_distance": 200,
+        "effect_regions": [
+          9
+        ],
+        "effect_root_offset": [
+          -168,
+          51
+        ],
+        "attack_samples": [
+          4,
+          4,
+          5,
+          5,
+          6,
+          6,
+          6,
+          6,
+          7,
+          7,
+          7,
+          7
+        ],
+        "recovery_pose": 4,
+        "body_hold": {
+          "6": 5
+        }
+      }
+    },
+    "normal_motion": "Source/corrected poses plus review-only anticipation, lean, lunge/recovery; Ong hovers and approaches vertically for near attack. No Hit/Death poses in attacks.",
+    "boss_motion": "Keep source body/weapon/aura at caster; move only verified standalone attack regions to target for far attack. Preserve native relative offsets and layering near. 204 FX-only pose6 holds body5. No forced projectile or extra source149/156 effects.",
+    "boss_options": "141/204 remain two artwork alternatives for the one Lv20 Boss, not new normal identities/encounters.",
+    "approval": {
+      "status": "approved-reference",
+      "date": "2026-11-07",
+      "scope": "Selected roster, yellow g99 head/afterimages, per-mob size and near/far two-facing attack presentation",
+      "runtime_accepted": false
+    },
+    "target_outfits": {
+      "53": "default",
+      "178": "A1",
+      "131": "A7",
+      "134": "default",
+      "222": "A1",
+      "203": "A7",
+      "218": "default",
+      "141": "A1",
+      "204": "A7"
+    }
+  }
+}

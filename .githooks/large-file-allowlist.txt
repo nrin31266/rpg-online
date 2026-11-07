@@ -4,3 +4,5 @@ Assets/**/Fonts/**
 # Unity's Lit 2D template embeds its preview texture in this source asset.
 apps/client-unity/Assets/Settings/Lit2DSceneTemplate.scenetemplate
 # Explicit exemptions apply only to size, never forbidden extensions.
+# Selected UI assets, source excerpts and per-frame verification metadata.
+art-source/references/nso/ui/manifest.json
