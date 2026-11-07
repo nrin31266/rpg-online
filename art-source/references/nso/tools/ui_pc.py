@@ -31,24 +31,27 @@ def details(a,template,equipped=False,instance=None,scroll=0):
     paint_details(a,x,y,w,h,template,instance,scroll)
 
 
-def grid(a,icons,selected=0,rows=5,dy=32):
+def grid(a,icons,selected=0,rows=5,dy=32,instances=None,tick=208):
     L,K,M,N=a.window
     x,y=L+3,K+dy
     a.rect(x-1,y-1,6*CELL+3,rows*CELL+3,6425)
     for i in range(rows*6):
         icon,count=icons[i] if i<len(icons) else (None,None)
-        a.cell(x+i%6*CELL,y+i//6*CELL,icon,count,i==selected,size=CELL)
+        instance=(instances or {}).get(i,{})
+        a.cell(x+i%6*CELL,y+i//6*CELL,icon,count,i==selected,size=CELL,
+               enhancement=instance.get('enhancement',0),locked=instance.get('locked',False),tick=tick)
 
 
-def bag(selected=0):
+def bag(selected=0,tick=208):
     a=window('Hành trang',175);L,K,M,N=a.window
-    grid(a,[(155,None),(959,15),(958,8),(953,5),(188,3),(187,None),(494,None)],selected)
+    grid(a,[(155,None),(959,15),(958,8),(953,5),(188,3),(187,None),(494,None)],selected,
+         instances={0:manifest()['item_detail_fixture']},tick=tick)
     a.text('Xu: 12.500',L+6,K+N-26);a.text('Yên: 0',L+M-6,K+N-26,anchor='right')
     a.text('Lượng: 0',W//2,K+N-14,'yellow',anchor='center')
     softkeys(a);return a.im
 
 
-def equipment(scroll=0):
+def equipment(scroll=0,tick=208):
     a=window('Trang bị',175);L,K,M,N=a.window;size=CELL-2
     labels=[['nón'],['áo'],['găng','tay'],['quần'],['giày']]
     labels2=[['vũ','khí'],['vòng','cổ'],['nhẫn'],['bội'],['bùa']]
@@ -58,7 +61,8 @@ def equipment(scroll=0):
             y=K+36+i*size;a.rect(x,y,size-1,size-1,0)
             icon=155 if side==1 and i==0 else (187 if side==0 and i==3 else None)
             if icon:
-                im=asset('icon/'+str(icon));a.paste(im,x+(size-im.width/S)/2,y+(size-im.height/S)/2)
+                instance=manifest()['item_detail_fixture'] if side==1 and i==0 else {}
+                a.item(x-2,y-2,icon,instance.get('enhancement',0),tick,instance.get('locked',False),padding=1)
             else:
                 lines=(labels if side==0 else labels2)[i]
                 for j,line in enumerate(lines):a.text(line,x+size//2,y+3+j*9,anchor='center')
@@ -94,9 +98,10 @@ def menu(entries,selected=0,npc_id=None):
     return a.im
 
 
-def shop(storage=False,selected=0):
+def shop(storage=False,selected=0,tick=208):
     a=window('Rương đồ' if storage else 'Dược phẩm')
-    grid(a,[(155,None),(188,18),(189,4),(187,None)] if storage else [(959,None),(958,None),(953,None)],1 if storage else selected)
+    grid(a,[(155,None),(188,18),(189,4),(187,None)] if storage else [(959,None),(958,None),(953,None)],1 if storage else selected,
+         instances={0:manifest()['item_detail_fixture']} if storage else None,tick=tick)
     details(a,0 if storage else [13,18,23][selected])
     if storage:a.text('Xu trong rương: 20.000',W//2,K+N-18,anchor='center')
     else:
@@ -128,8 +133,8 @@ def attributes():
 def enhancement(tick=208,stones=(0,0,0),preview=False,scroll=0,balance=12500):
     from ui_item_details import preview_item, upgrade_quote
     a=window('Nâng cấp');y=K+31
-    a.cell(L+45,y,155,size=28,selected=not preview,enhancement=2,tick=tick,locked=True);a.text('(+2)',L+40,y+9,'yellow',anchor='right')
-    a.cell(L+100,y,155,size=28,selected=preview,enhancement=3,tick=tick,locked=True);a.text('(+3)',L+138,y+9,'yellow')
+    a.cell(L+45,y,155,size=28,selected=not preview,enhancement=2,tick=tick,locked=True,selection_glow=False);a.text('(+2)',L+40,y+9,'yellow',anchor='right')
+    a.cell(L+100,y,155,size=28,selected=preview,enhancement=3,tick=tick,locked=True,selection_glow=False);a.text('(+3)',L+138,y+9,'yellow')
     # Same icon 942, native1 variant; DP.g=3 centers the transparent arrow.
     im=asset('pc1/upgrade-arrow').resize((18,21),Image.Resampling.NEAREST);a.paste(im,L+88-im.width//S//2,K+47-im.height//S//2)
     # BS.b material branch: black grid; unlocked stones get fill12083 before the icon.
@@ -240,12 +245,12 @@ def death_loot(loot=False):
 def render():
     specs=[
         ('01-hud','01  HUD — thanh trên và kỹ năng ngang',hud,['BS.a/al/i: nhánh pointer rộng; HP/MP góc trên, năm ô skill ngang theo tọa độ nguồn.', 'Năm chiêu tấn công Kiếm type1 (ID1/3/5/7/9), mẫu Lv90; không đưa nội tại vào thanh chiêu.', 'Chỉ dựng lớp HUD, không pad di chuyển. Camera/chỉ số/target/status là fixture; chưa capture PC2.1.9.']),
-        ('02-inventory-equipment','02  Hành trang — nhánh nguồn rộng',bag,['P→W→b: Hành trang mở trực tiếp giữ 175×200; grid 6×5 ô 28. Tiền/stack là mẫu.', 'Bất nhất bản local: aG tính width âm ở nhánh này. Không bịa panel phải hoạt động; xem README.']),
-        ('02-equipped','02b  Trang bị — ngoại lệ trong nguồn',equipment,['BS.j/aG t=4: thông tin nằm giữa, bên dưới preview; không tự chuyển nó sang phải.', 'Rig dùng lại để xem, chưa mô phỏng animation và các lớp gear của màn này.']),
+        ('02-inventory-equipment','02  Hành trang — nhánh nguồn rộng',bag,['P→W→b: Hành trang mở trực tiếp giữ 175×200; grid 6×5 ô 28. Món đầu +2 đã khóa, viền theo instance; tiền/stack là mẫu.', 'Bất nhất bản local: aG tính width âm ở nhánh này. Không bịa panel phải hoạt động; xem README.']),
+        ('02-equipped','02b  Trang bị — ngoại lệ trong nguồn',equipment,['BS.j/aG t=4: thông tin nằm giữa, bên dưới preview; không tự chuyển nó sang phải.', 'Vũ khí +2 dùng chung hàm vẽ item, padding1; rig chưa mô phỏng animation/lớp gear.']),
         ('03-npc-quests','03  NPC — menu dịch vụ',lambda:menu([r[0] for r in next(n for n in manifest()['npcs'] if int(n['id'])==12)['menus']],npc_id=12),['EH: part NPC Tajima; DI: thẻ 60×60 ở đáy viewport; nhãn cấp đầu đọc từ SQL.', 'DI.a xóa CO khi mở menu: không ghép bubble và menu thành một trạng thái giả. Vị trí NPC là fixture.']),
         ('03-quest-log','03b  Chính tuyến',quests,['BS.L: các dòng tên/tiến độ trong vùng cuộn; không tự thêm panel nhiệm vụ bên phải.']),
         ('04-shop-storage','04  Cửa hàng',shop,['BS.a(String[],AO[]): grid và khung chung; thông tin món đi qua aG/N/M.', 'Không tự thêm giá, chỉ số hoặc nút xử lý chưa có dữ liệu.']),
-        ('04-storage','04b  Rương đồ',lambda:shop(True),['BS.B + item grid; aG dùng lại vùng phải, tiền rương ở gần đáy.']),
+        ('04-storage','04b  Rương đồ',lambda:shop(True),['BS.B + item grid; aG dùng lại vùng phải, tiền rương ở gần đáy; món đầu +2 đã khóa có viền chạy.']),
         ('05-skills-attributes','05  Kỹ năng',skills,['BS.n: dải icon trên, vùng mô tả dưới. Không biến mô tả thành panel bên phải.', 'Tên chiêu dùng tên nguồn; không tự điền MP/CD hoặc option nếu chưa bind dữ liệu.']),
         ('05-attributes','05b  Tiềm năng',attributes,['BS.E: hàng cao (N−80)/5, cách bốn pixel; đây là hệ tiềm năng NSO và số mẫu.']),
         ('06-enhancement','06  Nâng cấp — chọn món hiện tại',enhancement,['BS.b/M: +2 → +3; viền đang chạy ở cả hai ô, panel phải đang chọn +2.', 'Ba đá cấp 1: 3×1 / 132 → 2%; cần 3.960 yên và 0 lượng theo nhánh thường.', 'Thông số instance là fixture; bảng nâng cấp gốc server. Chưa mô phỏng giao dịch hoặc RNG.']),

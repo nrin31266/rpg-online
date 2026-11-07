@@ -110,21 +110,23 @@ class Study:
                 self.text('<',x+w/2-tw/2-22,y+10,'yellow')
                 self.text('>',x+w/2+tw/2+16,y+10,'yellow')
 
-    def cell(self, x,y,icon=None,count=None,selected=False,size=28,enhancement=None,tick=208,locked=False):
+    def item(self,x,y,icon,enhancement=0,tick=208,locked=False,padding=0):
+        from ui_motion import enhancement_background
+        enhancement_background(self,x,y,enhancement,tick,locked,padding)
+        im=asset('icon/'+str(icon))
+        self.paste(im,x+14-im.width//S//2,y+14-im.height//S//2)
+
+    def cell(self, x,y,icon=None,count=None,selected=False,size=28,enhancement=0,tick=208,locked=False,selection_glow=True):
         self.rect(x,y,size,size,0)
-        empty=asset('icon/154');self.paste(empty,x+size//2-empty.width//S//2,y+size//2-empty.height//S//2)
-        if enhancement is not None:
-            from ui_motion import enhancement_background
-            assert size==28 and icon is not None
-            enhancement_background(self,x,y,enhancement,tick,locked)
-        if icon is not None:
-            im=asset('icon/'+str(icon))
-            # PC/server icon stays native x3; no fit-to-cell distortion.
-            self.paste(im,x+size//2-im.width//S//2,y+size//2-im.height//S//2)
         self.rect(x,y,size,size,outline=0xbb6611)
+        if icon is not None:
+            assert size==28
+            self.item(x,y,icon,enhancement,tick,locked)
+        else:
+            empty=asset('icon/154');self.paste(empty,x+size//2-empty.width//S//2,y+size//2-empty.height//S//2)
         if selected:
             self.rect(x,y,size,size,outline=0xffffff)
-            if size<=28 and enhancement is None:self.java('u-select',x-5,y-5)
+            if size<=28 and selection_glow:self.java('u-select',x-5,y-5)
         if count is not None and count>1: self.text(str(count),x+size-2,y+size-11,'yellow',anchor='right')
 
     def grid(self, x=35,y=44,rows=5,icons=(),selected=0):

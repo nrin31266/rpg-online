@@ -100,7 +100,7 @@ class UiStudyChecks(unittest.TestCase):
         def trace(a,im,x,y):
             if im.size==(3,3):calls.append((x,y))
             return original(a,im,x,y)
-        with patch.object(u,'asset',return_value=Image.new('RGBA',(3,3),'red')),patch.object(u.Study,'paste',new=trace):
+        with patch.object(u,'asset',return_value=Image.new('RGBA',(3,3),'red')),patch.object(motion,'asset',return_value=Image.new('RGBA',(3,3),'red')),patch.object(u.Study,'paste',new=trace):
             u.Study().cell(0,0,155)
         self.assertEqual(calls,[(14,14),(14,14)])
 
@@ -115,6 +115,30 @@ class UiStudyChecks(unittest.TestCase):
             a.cell(10,10,155,enhancement=16,tick=208)
         self.assertEqual(a.im.getpixel((11*3,11*3)),(255,0,0,255))
         self.assertNotEqual(pc.enhancement(208).tobytes(),pc.enhancement(210).tobytes())
+
+    def test_equipment_padding_only_insets_background_not_border_path(self):
+        for level,edge in [(2,26),(4,27)]:
+            calls=[];a=u.Study()
+            with patch.object(a,'rect',side_effect=lambda *args:calls.append(args)):
+                motion.enhancement_background(a,10,20,level,208,True,padding=1)
+            self.assertEqual(calls[0][:4],(12,22,edge-2,edge-2))
+            self.assertEqual(calls[1][:4],(10,20,2,2))
+
+    def test_owned_upgraded_items_animate_in_bag_storage_and_equipment(self):
+        for builder in [pc.bag,pc.equipment,lambda **kw:pc.shop(True,**kw)]:
+            first=builder(tick=208);second=builder(tick=215)
+            self.assertNotEqual(first.tobytes(),second.tobytes())
+        calls=[];original=u.Study.item
+        def trace(a,x,y,icon,enhancement=0,tick=208,locked=False,padding=0):
+            calls.append((x,y,icon,enhancement,locked,padding))
+            return original(a,x,y,icon,enhancement,tick,locked,padding)
+        with patch.object(u.Study,'item',new=trace):
+            pc.bag();pc.shop(True);pc.equipment()
+        upgraded=[r for r in calls if r[3]>0]
+        self.assertEqual(upgraded,[(236,112,155,2,True,0),(168,112,155,2,True,0),(376,114,155,2,True,1)])
+        # An icon shared with an upgraded item must not inherit its instance state.
+        a=u.Study();b=u.Study();a.cell(0,0,155,tick=208);b.cell(0,0,155,tick=215)
+        self.assertEqual(a.im.tobytes(),b.im.tobytes())
 
     def test_lock_background_is_overridden_by_enhancement_tier(self):
         def background(level,locked):

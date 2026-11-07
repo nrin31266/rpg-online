@@ -27,6 +27,8 @@ Các màn dùng viewport **1920×1080**, tương ứng 640×360 pixel logic phó
 
 ## Thông tin món và nâng cấp
 
+Đồ đã cường hóa giữ viền chạy khi nằm trong [Hành trang](02-inventory-equipment.gif), [Rương](04-storage.gif) và [đang đeo](02-equipped.gif). Ba GIF dùng cùng fixture kiếm +2 đã khóa; cấp và trạng thái khóa gắn với từng instance, không suy từ icon. Source dùng chung hàm vẽ nền → viền → icon ở cả ba nơi; ô đang đeo chỉ thu nền vào một pixel, đường chạy vẫn cạnh 26 pixel logic. Đồ +0 không có vệt. Đây là hiệu ứng trên ô item; chưa mô phỏng aura quanh nhân vật.
+
 [GIF nâng cấp](06-enhancement.gif) đổi lựa chọn giữa món **+2** và ô xem trước **+3**. Viền cường hóa chạy ngay trên cả hai ô. Mũi tên dùng texture `Small942` native1 **6×7** có alpha đúng, phóng nguyên ×3 và neo giữa theo phép chia nguyên của nguồn; bản có nền vuông được giữ lại làm dấu vết nguồn.
 
 Panel phải có tên, sao cường hóa, khóa/chưa khóa, cấp yêu cầu, thuộc tính, chỉ số và mục **Kích ẩn**. [Cuộn món hiện tại](06-attributes.png) và [cuộn bản xem trước](06-preview-attributes.png) cho thấy phần dưới trong đúng vùng clip. Trang bị đang đeo dùng cùng nội dung, nhưng nguồn đặt panel dưới hình nhân vật: [đầu nội dung](02-equipped.png) / [cuộn xuống](02-equipped-scroll.png). Shop/bình thuốc/thức ăn cũng có trạng thái khóa, yêu cầu cấp và mô tả thay vì chỉ một tên món.
@@ -91,7 +93,7 @@ Các CH trong GIF là mẫu sprite tách riêng, chưa ghép chuyển động ac
 
 ## Đủ đến đâu
 
-Đã khảo sát tám nhóm chính cùng menu/cấu hình, input/xác nhận, chat/chọn khu, kiệt sức/loot, part NPC, item/trạng thái và hiệu ứng môi trường. Có 39 PNG và bảy GIF gồm các view, catalog, tổng quan, thời tiết và mẫu cường hóa. Không coi con số này là toàn bộ màn/trạng thái của NSO.
+Đã khảo sát tám nhóm chính cùng menu/cấu hình, input/xác nhận, chat/chọn khu, kiệt sức/loot, part NPC, item/trạng thái và hiệu ứng môi trường. Có 39 PNG và mười GIF gồm các view, catalog, tổng quan, thời tiết và mẫu cường hóa. Không coi con số này là toàn bộ màn/trạng thái của NSO.
 
 - **Có ảnh:** các mục trong bảng trên. Các hiệu ứng nhỏ có strip frame và GIF; catalog NPC chỉ pose 0 và hai hướng, không phải đủ animation.
 - **Mới đọc mã:** một số nhánh cấu hình, bubble, bảng khu/mức đông, thông báo, chờ/lỗi và phản hồi nhận/trả quest. Chưa dựng lại toàn bộ nhánh hoặc vòng đời online.
@@ -128,4 +130,4 @@ python tools/check_doc_links.py
 git diff --check
 ```
 
-Verifier kiểm hash, kích thước/pixel, glyph, trích đoạn, dựng lại PNG và từng frame/thời lượng GIF sau lượng tử màu. Regression kiểm nhánh cửa sổ, selection/preview/clip, bảng đá–chi phí–trần tỷ lệ, nền khóa, viền cường hóa, alpha/neo mũi tên, slicing input, bản đồ con, chuyển động/vòng đời hiệu ứng và asset mới thực sự dùng. Đây là kiểm tooling/reference; chưa chứng minh tương tác PC, font ở độ phân giải đích, giao dịch online hoặc cảm giác thời tiết trong Unity.
+Verifier kiểm hash, kích thước/pixel, glyph, trích đoạn, dựng lại PNG và từng frame/thời lượng GIF sau lượng tử màu. Regression kiểm nhánh cửa sổ, selection/preview/clip, bảng đá–chi phí–trần tỷ lệ, nền khóa, viền cường hóa trong túi/rương/đang đeo và padding ô trang bị, alpha/neo mũi tên, slicing input, bản đồ con, chuyển động/vòng đời hiệu ứng và asset mới thực sự dùng. Đây là kiểm tooling/reference; chưa chứng minh tương tác PC, font ở độ phân giải đích, giao dịch online hoặc cảm giác thời tiết trong Unity.

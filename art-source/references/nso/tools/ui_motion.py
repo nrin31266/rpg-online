@@ -43,8 +43,10 @@ def rays(level):
     return result
 
 
-def enhancement_background(a,x,y,level,tick,locked=False):
-    a.rect(x+1,y+1,27 if level>=4 else 26,27 if level>=4 else 26,FILLS[level] if level>=4 else 6425 if locked else 12083)
+def enhancement_background(a,x,y,level,tick,locked=False,padding=0):
+    assert 0<=level<=16
+    size=(27 if level>=4 else 26)-2*padding
+    a.rect(x+1+padding,y+1+padding,size,size,FILLS[level] if level>=4 else 6425 if locked else 12083)
     empty=asset('icon/154');a.paste(empty,x+14-empty.width//S//2,y+14-empty.height//S//2)
     for phase,palette in rays(level):
         for j,color in enumerate(COLORS[palette]):
@@ -129,6 +131,17 @@ def enhancement_frames(tiers=False):
         yield make_board(title,[frame],notes)
 
 
+def owned_item_frames(view):
+    from ui_pc import bag, equipment, shop
+    builder={'bag':bag,'equipment':equipment,'storage':partial(shop,True)}[view]
+    title={'bag':'Hành trang','equipment':'Trang bị đang đeo','storage':'Rương đồ'}[view]
+    for tick in range(208,312,2):
+        yield make_board(title+' — món +2 đã khóa',[builder(tick=tick)],[
+            'Cùng fixture template94 +2; cấp/khóa gắn với instance ở ô, không suy từ icon155.',
+            'BS dùng chung hàm vẽ item: nền → viền chạy → icon. Trang bị có padding1, vệt vẫn chạy cạnh26.',
+            'Chu kỳ 104 tick = 4,16 giây; đồ +0 cùng icon không có vệt. Chưa chạy client hoặc giao dịch thật.'])
+
+
 def ch_frame(kind,age):
     # Callers update the newly spawned effect before painting it; BM removes at >3, BK at >=6.
     frame=age+1 if kind==0 else (age+1)//2
@@ -171,6 +184,8 @@ def animations():
     clips={'13-weather-feedback.gif':(effect_frames,TICK_MS),
            '06-enhancement.gif':(enhancement_frames,TICK_MS*2),
            '06-enhancement-tiers.gif':(partial(enhancement_frames,True),TICK_MS*2)}
+    for view,name in [('bag','02-inventory-equipment'),('equipment','02-equipped'),('storage','04-storage')]:
+        clips[name+'.gif']=(partial(owned_item_frames,view),TICK_MS*2)
     for row in manifest()['weather_examples']:
         name=f"weather/{row['map_id']:03d}-{'leaves' if row['kind']==1 else 'snow'}.gif"
         clips[name]=(partial(weather_frames,row),TICK_MS*2)
