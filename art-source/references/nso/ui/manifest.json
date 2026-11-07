@@ -1,0 +1,5616 @@
+{
+  "schema": 1,
+  "status": "source-study; not runtime capture or approved Huyen Lo UI",
+  "tools": {
+    "UnityPy": "1.25.4",
+    "CFR": "0.152"
+  },
+  "sources": {
+    "java": {
+      "path": "research/NSO_Local_148_TB2.jar",
+      "sha256": "66bfb95c3a6670c6336868c35a51ad7fed97a211683b9bf5cb78b58b28db470b",
+      "version": "MIDlet 1.4.8; login paint includes literal 1.8.0; local modified client"
+    },
+    "pc": {
+      "path": "research/Nso219Pc/Ninja School 2.1.9_Data/resources.assets",
+      "sha256": "581f3b796d1e922f5d3df8d9433b0c050dd5f930ded98b58ed3ceb865a8f355d",
+      "stream_path": "research/Nso219Pc/Ninja School 2.1.9_Data/resources.assets.resS",
+      "stream_sha256": "ecee934a4909fa2a3d1e860f8596404e0ba9f949098e3defa157ceadf2be798a",
+      "version": "Windows IL2CPP 2.1.9; Unity 2022.3.12f1"
+    },
+    "server-small3": {
+      "path": "research/SRC NSOACE FIX/Data/Img/Small/3",
+      "catalog_path": "research/SRC NSOACE FIX/nsoz.sql",
+      "catalog_sha256": "8ee1ff4c5dc4908b51a902ed0311baa28e9072f7f38cc48cfd2b0cf56a807730",
+      "version": "local source data; original-service parity unverified"
+    }
+  },
+  "assets": {
+    "java/hd-topbar": {
+      "file": "assets/java/hd-topbar.png",
+      "source": "java",
+      "entry": "x1/hd/topbar.png",
+      "density": 1,
+      "size": [
+        141,
+        45
+      ],
+      "sha256": "3702672f86340973fd2d55e8b1dbf75edc9420e1e31e1405bf1fcd6191d5b28c"
+    },
+    "java/hd-btnl": {
+      "file": "assets/java/hd-btnl.png",
+      "source": "java",
+      "entry": "x1/hd/btnl.png",
+      "density": 1,
+      "size": [
+        70,
+        22
+      ],
+      "sha256": "6c2c5aae5fb006185aad3725e8025f048de2a88e7b393306de190c41f22f58c9"
+    },
+    "java/hd-btnlf": {
+      "file": "assets/java/hd-btnlf.png",
+      "source": "java",
+      "entry": "x1/hd/btnlf.png",
+      "density": 1,
+      "size": [
+        70,
+        22
+      ],
+      "sha256": "66ad27c2abd02adae00d844c7868d54b4488127a32214372940995aaa9b69e1c"
+    },
+    "java/hd-btnlBig0": {
+      "file": "assets/java/hd-btnlBig0.png",
+      "source": "java",
+      "entry": "x1/hd/btnlBig0.png",
+      "density": 1,
+      "size": [
+        57,
+        57
+      ],
+      "sha256": "67804d5f29f58bcf337051f4b80b76b04a479deeedefa5541477f0fa1c82a4e9"
+    },
+    "java/hd-btnlBig1": {
+      "file": "assets/java/hd-btnlBig1.png",
+      "source": "java",
+      "entry": "x1/hd/btnlBig1.png",
+      "density": 1,
+      "size": [
+        57,
+        57
+      ],
+      "sha256": "0b23aa1461b69e9cb5c94739f18436ce2866916dbe234eef740def57c31dad30"
+    },
+    "java/hd-mapborder": {
+      "file": "assets/java/hd-mapborder.png",
+      "source": "java",
+      "entry": "x1/hd/mapborder.png",
+      "density": 1,
+      "size": [
+        61,
+        43
+      ],
+      "sha256": "4f47fc41e899488d6f6f80195f767cbb08297689ac9a2b4d79f1f978bcf2e401"
+    },
+    "java/hd-skill": {
+      "file": "assets/java/hd-skill.png",
+      "source": "java",
+      "entry": "x1/hd/skill.png",
+      "density": 1,
+      "size": [
+        26,
+        26
+      ],
+      "sha256": "5e302a078c00297f7b470a3811609a759d8a85ccd6ceab0843022ccc183f00be"
+    },
+    "java/hd-hpp": {
+      "file": "assets/java/hd-hpp.png",
+      "source": "java",
+      "entry": "x1/hd/hpp.png",
+      "density": 1,
+      "size": [
+        21,
+        21
+      ],
+      "sha256": "5ed1b06640a80272bf94d58ecee1fd1973f7cd9a127f4979d6430eadb9621977"
+    },
+    "java/hd-mpp": {
+      "file": "assets/java/hd-mpp.png",
+      "source": "java",
+      "entry": "x1/hd/mpp.png",
+      "density": 1,
+      "size": [
+        21,
+        21
+      ],
+      "sha256": "c900a47792e5fd2502d04245f608a0196f895b565078b086065a51edbe02226a"
+    },
+    "java/hd-menu": {
+      "file": "assets/java/hd-menu.png",
+      "source": "java",
+      "entry": "x1/hd/menu.png",
+      "density": 1,
+      "size": [
+        27,
+        27
+      ],
+      "sha256": "3a83a60c4c1e8e3ce444871e5c3a8715f2789caab3f659b7ba7aad4bca146290"
+    },
+    "java/hd-chat": {
+      "file": "assets/java/hd-chat.png",
+      "source": "java",
+      "entry": "x1/hd/chat.png",
+      "density": 1,
+      "size": [
+        27,
+        27
+      ],
+      "sha256": "60a4c49b54284f62b3263c9f2090f876adea8d7c15ccf44faaf5cedd71b21c9e"
+    },
+    "java/hd-focus": {
+      "file": "assets/java/hd-focus.png",
+      "source": "java",
+      "entry": "x1/hd/focus.png",
+      "density": 1,
+      "size": [
+        21,
+        21
+      ],
+      "sha256": "83ec9ea3e632fff12bebdcd07f7d8e6cd336a2a475bc3ea5a68ecd9e61f68c7b"
+    },
+    "java/hd-tf": {
+      "file": "assets/java/hd-tf.png",
+      "source": "java",
+      "entry": "x1/hd/tf.png",
+      "density": 1,
+      "size": [
+        29,
+        162
+      ],
+      "sha256": "676982cd69ec5cbcef0ce2482683e1dde3a384b4f9f97469e891b7388e3ecf3a"
+    },
+    "java/hd-bd0": {
+      "file": "assets/java/hd-bd0.png",
+      "source": "java",
+      "entry": "x1/hd/bd0.png",
+      "density": 1,
+      "size": [
+        24,
+        13
+      ],
+      "sha256": "f23d4a582a5621c15fb1a7506b79e3c88ac4c009c63911d6cccd46e973caadd7"
+    },
+    "java/hd-bd1": {
+      "file": "assets/java/hd-bd1.png",
+      "source": "java",
+      "entry": "x1/hd/bd1.png",
+      "density": 1,
+      "size": [
+        56,
+        8
+      ],
+      "sha256": "3a6a3ac2c4fd5eafa9d40545b4f9403b373d7e94bc560e3ea7bee262bc2d6c24"
+    },
+    "java/hd-arrow": {
+      "file": "assets/java/hd-arrow.png",
+      "source": "java",
+      "entry": "x1/hd/arrow.png",
+      "density": 1,
+      "size": [
+        13,
+        16
+      ],
+      "sha256": "941305c54d866aac742236094a34b04f6efaddbb846616030f3d90728f3a5684"
+    },
+    "java/u-select": {
+      "file": "assets/java/u-select.png",
+      "source": "java",
+      "entry": "x1/u/select.png",
+      "density": 1,
+      "size": [
+        40,
+        40
+      ],
+      "sha256": "65c3b6289c8a43cfd25574cd0eade1e2bcff513a3918e42c15915b67abbbfcbb"
+    },
+    "java/u-wpt1": {
+      "file": "assets/java/u-wpt1.png",
+      "source": "java",
+      "entry": "x1/u/wpt1.png",
+      "density": 1,
+      "size": [
+        20,
+        18
+      ],
+      "sha256": "4be05d6029f15076a05307d0476bf7fb6565a370e6c1700b7ad30f05178c34a6"
+    },
+    "java/u-x": {
+      "file": "assets/java/u-x.png",
+      "source": "java",
+      "entry": "x1/u/x.png",
+      "density": 1,
+      "size": [
+        16,
+        16
+      ],
+      "sha256": "10cabad36d7a6cdee5a8954e05fe3d8790e14b520144ec6f693f043d5ed29ae5"
+    },
+    "java/wm": {
+      "file": "assets/java/wm.png",
+      "source": "java",
+      "entry": "x1/wm.png",
+      "density": 1,
+      "size": [
+        327,
+        301
+      ],
+      "sha256": "dc6512173422109c4d59c825592f2549930bbdc984eaccf14317a5c2a61d705f"
+    },
+    "java/font-tahoma_7_white": {
+      "file": "assets/java/font-tahoma_7_white.png",
+      "source": "java",
+      "entry": "x1/font/tahoma_7_white.png",
+      "density": 1,
+      "size": [
+        10,
+        2454
+      ],
+      "sha256": "223d3fe888324ee8cc45765e757a09aee9f247eaf63c74a69238c746de13ff25"
+    },
+    "java/font-tahoma_7_yellow": {
+      "file": "assets/java/font-tahoma_7_yellow.png",
+      "source": "java",
+      "entry": "x1/font/tahoma_7_yellow.png",
+      "density": 1,
+      "size": [
+        10,
+        2454
+      ],
+      "sha256": "55f799e6cd9c318643eca90e970a8bae6aefd164b38b68ff3d87d124c6b0c28c"
+    },
+    "java/font-tahoma_7_red": {
+      "file": "assets/java/font-tahoma_7_red.png",
+      "source": "java",
+      "entry": "x1/font/tahoma_7_red.png",
+      "density": 1,
+      "size": [
+        11,
+        2454
+      ],
+      "sha256": "3458a0db5fea2fc51cfcf25c420155ce7166e2dd79f90c9eb725fba9f1ac023c"
+    },
+    "java/font-tahoma_7_green": {
+      "file": "assets/java/font-tahoma_7_green.png",
+      "source": "java",
+      "entry": "x1/font/tahoma_7_green.png",
+      "density": 1,
+      "size": [
+        10,
+        2454
+      ],
+      "sha256": "4575e6c2c1281fec9b0411eea64a71c6319ac9409259c5d368c28d9d81e8fbd3"
+    },
+    "java/font-tahoma_7b_white": {
+      "file": "assets/java/font-tahoma_7b_white.png",
+      "source": "java",
+      "entry": "x1/font/tahoma_7b_white.png",
+      "density": 1,
+      "size": [
+        12,
+        2454
+      ],
+      "sha256": "daf96357ca2608d43e33620c498458e2aa5336b4aafea66c826dcab2c63b4f12"
+    },
+    "java/font-tahoma_8b": {
+      "file": "assets/java/font-tahoma_8b.png",
+      "source": "java",
+      "entry": "x1/font/tahoma_8b.png",
+      "density": 1,
+      "size": [
+        14,
+        3123
+      ],
+      "sha256": "7adda33454fc7413d9f81714e4670cd8f3cb4c9f89d16b1027128ad48b98a09e"
+    },
+    "pc3/topbar": {
+      "file": "assets/pc3/topbar.png",
+      "source": "pc",
+      "path_id": 13138,
+      "texture_name": "topbar",
+      "density": 3,
+      "size": [
+        426,
+        137
+      ],
+      "sha256": "1d25d956e0c00c77a7ee360eacd375d647f6b19ec445f6db0f1fb3e062646e5c",
+      "pixel_sha256": "3deea95227f14902d610f8595e01a0e2b8be0c2d4177ca3a9abefab619c757d2"
+    },
+    "pc3/btnl": {
+      "file": "assets/pc3/btnl.png",
+      "source": "pc",
+      "path_id": 10102,
+      "texture_name": "btnl",
+      "density": 3,
+      "size": [
+        210,
+        66
+      ],
+      "sha256": "2c4aa9b2b66d342f42526c444a80552690382f83c4a60a2b2fb4b53b21a646c8",
+      "pixel_sha256": "682b171160f736f0aa6beccc6a81b74acc6d8323873233282004f9603cad2994"
+    },
+    "pc3/btnlf": {
+      "file": "assets/pc3/btnlf.png",
+      "source": "pc",
+      "path_id": 8226,
+      "texture_name": "btnlf",
+      "density": 3,
+      "size": [
+        210,
+        66
+      ],
+      "sha256": "5e6440f91d4f7ffe165201c5a4c7ac586662679d55b0a8d6dabe21afc9600dd2",
+      "pixel_sha256": "f50e16d3522893ca4c2d2a9a950f92c94015d3c0b4c984b747a08f3964c1f00d"
+    },
+    "pc3/select": {
+      "file": "assets/pc3/select.png",
+      "source": "pc",
+      "path_id": 1619,
+      "texture_name": "select",
+      "density": 3,
+      "size": [
+        120,
+        120
+      ],
+      "sha256": "261ebc07b4ee855a14ad71fe08811c81eed66e6103d590bbea8d7af80c253d9b",
+      "pixel_sha256": "c91b8909c20f9c10750f4eba97545aa00f4deb866d58df58a514b15f501e2e58"
+    },
+    "pc3/skill": {
+      "file": "assets/pc3/skill.png",
+      "source": "pc",
+      "path_id": 15461,
+      "texture_name": "skill",
+      "density": 3,
+      "size": [
+        78,
+        78
+      ],
+      "sha256": "07e96611d34ab0f1c8856c5c2c57b69a669448564c5a9466c5c46db450f3e8ed",
+      "pixel_sha256": "efd180d9c292ab949aff70e40c8cd4c31084ced7df88915e70c4394f117303df"
+    },
+    "pc3/mapborder": {
+      "file": "assets/pc3/mapborder.png",
+      "source": "pc",
+      "path_id": 12649,
+      "texture_name": "mapborder",
+      "density": 3,
+      "size": [
+        183,
+        129
+      ],
+      "sha256": "40fd52c4c89845f58cec8f152d01ed50f6f74d9ceb9c1c93471ef88d363d6b8f",
+      "pixel_sha256": "e7f44c79584b97c9fcde31d9facc0d3ecadf27cbef96d146fd3d2db5fa481987"
+    },
+    "pc3/hpp": {
+      "file": "assets/pc3/hpp.png",
+      "source": "pc",
+      "path_id": 9119,
+      "texture_name": "hpp",
+      "density": 3,
+      "size": [
+        63,
+        63
+      ],
+      "sha256": "94b19b1bdd2672f51bd57bc071d6330cb54e2cd36fa406c62f22e394c015e7c3",
+      "pixel_sha256": "50f7d40b2eb4d9e3a22fffec33bd85294e8ee1e386374cc2fc30a2ead5ac81d5"
+    },
+    "pc3/mpp": {
+      "file": "assets/pc3/mpp.png",
+      "source": "pc",
+      "path_id": 7575,
+      "texture_name": "mpp",
+      "density": 3,
+      "size": [
+        63,
+        63
+      ],
+      "sha256": "6e66fc0c291f6b8ccc891f0f990d88e373be8e9e03501bb10455c941786da43d",
+      "pixel_sha256": "1c6eec58421b302cf975861b42f7fe0c7deece2c58c651172e4c6584e63cc509"
+    },
+    "pc3/menu": {
+      "file": "assets/pc3/menu.png",
+      "source": "pc",
+      "path_id": 2064,
+      "texture_name": "menu",
+      "density": 3,
+      "size": [
+        81,
+        81
+      ],
+      "sha256": "752f713babf563c4d7781d990e16dbf8bbd41a594ee2ec0b9a5dc4c9833a47c4",
+      "pixel_sha256": "12d9d48b91c12110afaf9268290df6a9ec4bec52557d76c848cf8808ef4757a1"
+    },
+    "pc3/chat": {
+      "file": "assets/pc3/chat.png",
+      "source": "pc",
+      "path_id": 12148,
+      "texture_name": "chat",
+      "density": 3,
+      "size": [
+        81,
+        81
+      ],
+      "sha256": "b0a301a505af18fec621ea4da125e64ee4cf558a967a9284707f6740a8f432e3",
+      "pixel_sha256": "9e99b98f00fade8da9207d5e0cf114c57e5b71d5aa50303df1ad1e8cabc613f0"
+    },
+    "pc3/focus": {
+      "file": "assets/pc3/focus.png",
+      "source": "pc",
+      "path_id": 12929,
+      "texture_name": "focus",
+      "density": 3,
+      "size": [
+        63,
+        63
+      ],
+      "sha256": "2dbda850945ef49ce7c292b719ea1ef604e2207ecd55e751363f3cadb10f4ce7",
+      "pixel_sha256": "5c11aaa24a82ae070379e6d4de64bce9bff90b0845752e2aa2780d0be57f817b"
+    },
+    "pc3/tf": {
+      "file": "assets/pc3/tf.png",
+      "source": "pc",
+      "path_id": 12380,
+      "texture_name": "tf",
+      "density": 3,
+      "size": [
+        87,
+        486
+      ],
+      "sha256": "8ca27cfb4c38a6e49158c42459459da48f7ed3abacdc0447af6e1f911b196f64",
+      "pixel_sha256": "31e7dcae1dd152e1431a03b0b83811a8a26938b4e75f8c9f346f5b4beec2ebb7"
+    },
+    "pc3/wm": {
+      "file": "assets/pc3/wm.png",
+      "source": "pc",
+      "path_id": 1618,
+      "texture_name": "wm",
+      "density": 3,
+      "size": [
+        981,
+        903
+      ],
+      "sha256": "0ab98a7159369a9abbdb89d00d7c4b5dfa6245155549bb30c35fbae16f9558fc",
+      "pixel_sha256": "28ccde519e6522c4449c3dd757ea41afbe3a72b75a33b7defccfa985926a16d2"
+    },
+    "pc3/arrow": {
+      "file": "assets/pc3/arrow.png",
+      "source": "pc",
+      "path_id": 10013,
+      "texture_name": "arrow",
+      "density": 3,
+      "size": [
+        39,
+        48
+      ],
+      "sha256": "d072bb7d758f0fd7b1bd0d04ea30c694b21aab045b9e67e50640cd851368be72",
+      "pixel_sha256": "dd6842ac4cd5a71e0a6153a023267a452aef5878b294387e328500b13a0c3dde"
+    },
+    "pc3/arrow2": {
+      "file": "assets/pc3/arrow2.png",
+      "source": "pc",
+      "path_id": 3818,
+      "texture_name": "arrow2",
+      "density": 3,
+      "size": [
+        39,
+        48
+      ],
+      "sha256": "095bd277410ac96ef816aa2bead02834c9835632b36d5539fc5611c40553a162",
+      "pixel_sha256": "4af0a69686b980d62301822e170ee6e188b822d09410663e2daf60c1d8f041ec"
+    },
+    "pc3/wpt1": {
+      "file": "assets/pc3/wpt1.png",
+      "source": "pc",
+      "path_id": 10318,
+      "texture_name": "wpt1",
+      "density": 3,
+      "size": [
+        60,
+        54
+      ],
+      "sha256": "366113f2801b3a0826d16dae5faa49a2ff5a15cbf3d7d6ebf52db4f26bfd08f2",
+      "pixel_sha256": "a71ce01176983c11a3691ff1207ddd51999b16ac3f8d5fd68c4aab18d766a59a"
+    },
+    "pc3/x": {
+      "file": "assets/pc3/x.png",
+      "source": "pc",
+      "path_id": 15190,
+      "texture_name": "x",
+      "density": 3,
+      "size": [
+        48,
+        48
+      ],
+      "sha256": "2b5e330e131fae5169492267b515b80e53d663c152abd3b8531a8bfe8ddff36e",
+      "pixel_sha256": "374c98bc283238db84ca6716af35ca01be562de6fc46cd3cf89fa057823464ae"
+    },
+    "pc3/btnlBig0": {
+      "file": "assets/pc3/btnlBig0.png",
+      "source": "pc",
+      "path_id": 14292,
+      "texture_name": "btnlBig0",
+      "density": 3,
+      "size": [
+        173,
+        173
+      ],
+      "sha256": "6a5e3026b1569a46690f1fa2b99e79756bef4ac06ad83521a8cb26c12ff27331",
+      "pixel_sha256": "750b577dd07d45037a20add7b3fbe94e52e03d0070fc54152358e4c794704bf3"
+    },
+    "pc3/btnlBig1": {
+      "file": "assets/pc3/btnlBig1.png",
+      "source": "pc",
+      "path_id": 14839,
+      "texture_name": "btnlBig1",
+      "density": 3,
+      "size": [
+        173,
+        173
+      ],
+      "sha256": "79ace9019fc154ba80b580b1ac4178c655da62973b74e67784114b4b79b50ca7",
+      "pixel_sha256": "25b88818283d9f6fca12630dfdcf22e3c448e7390c05347a3fe06d423d37825b"
+    },
+    "icon/188": {
+      "file": "assets/icons/188.png",
+      "source_path": "research/SRC NSOACE FIX/Data/Img/Small/3/Small188.png",
+      "source": "server-small3",
+      "density": 3,
+      "sha256": "fbb29b903582d8ae7b966023494949676d7f7a75ff1882f184d29b48f094a5d6",
+      "size": [
+        21,
+        21
+      ],
+      "binding": {
+        "table": "item",
+        "id": 0,
+        "name": "Đá cấp 1"
+      }
+    },
+    "icon/189": {
+      "file": "assets/icons/189.png",
+      "source_path": "research/SRC NSOACE FIX/Data/Img/Small/3/Small189.png",
+      "source": "server-small3",
+      "density": 3,
+      "sha256": "6790d38e723c64d0995ef4db8539d766dc722267a4b8ae40c6f9cbe2dc5659d9",
+      "size": [
+        24,
+        30
+      ],
+      "binding": {
+        "table": "item",
+        "id": 1,
+        "name": "Đá cấp 2"
+      }
+    },
+    "icon/959": {
+      "file": "assets/icons/959.png",
+      "source_path": "research/SRC NSOACE FIX/Data/Img/Small/3/Small959.png",
+      "source": "server-small3",
+      "density": 3,
+      "sha256": "c2f7854a962e4dc7b5b38b053caec18650346bf9dc2ff518a77bb60f0c2bae90",
+      "size": [
+        18,
+        24
+      ],
+      "binding": {
+        "table": "item",
+        "id": 13,
+        "name": "Bình HP cực tiểu"
+      }
+    },
+    "icon/958": {
+      "file": "assets/icons/958.png",
+      "source_path": "research/SRC NSOACE FIX/Data/Img/Small/3/Small958.png",
+      "source": "server-small3",
+      "density": 3,
+      "sha256": "271511db0b13e3b582fd79baa65a121a9c624f3cbffda63be2619d6697fd61a0",
+      "size": [
+        18,
+        24
+      ],
+      "binding": {
+        "table": "item",
+        "id": 18,
+        "name": "Bình MP cực tiểu"
+      }
+    },
+    "icon/953": {
+      "file": "assets/icons/953.png",
+      "source_path": "research/SRC NSOACE FIX/Data/Img/Small/3/Small953.png",
+      "source": "server-small3",
+      "density": 3,
+      "sha256": "c1706feb04ec2bd7700d62b2e4adcae3a460b4bf500229a1948471957c75e8d8",
+      "size": [
+        48,
+        39
+      ],
+      "binding": {
+        "table": "item",
+        "id": 23,
+        "name": "Cơm nắm"
+      }
+    },
+    "icon/187": {
+      "file": "assets/icons/187.png",
+      "source_path": "research/SRC NSOACE FIX/Data/Img/Small/3/Small187.png",
+      "source": "server-small3",
+      "density": 3,
+      "sha256": "14faff59eae0413a29669692a460f97c696386988c77b78feb3657b7c5b9fd07",
+      "size": [
+        36,
+        30
+      ],
+      "binding": {
+        "table": "item",
+        "id": 31,
+        "name": "quần xanh nam"
+      }
+    },
+    "icon/494": {
+      "file": "assets/icons/494.png",
+      "source_path": "research/SRC NSOACE FIX/Data/Img/Small/3/Small494.png",
+      "source": "server-small3",
+      "density": 3,
+      "sha256": "393cddaf2fb962f69ba149585b853b566d3fda565bdd976c62df6a09352c7f1d",
+      "size": [
+        45,
+        45
+      ],
+      "binding": {
+        "table": "item",
+        "id": 35,
+        "name": "Khả di lệnh"
+      }
+    },
+    "icon/198": {
+      "file": "assets/icons/198.png",
+      "source_path": "research/SRC NSOACE FIX/Data/Img/Small/3/Small198.png",
+      "source": "server-small3",
+      "density": 3,
+      "sha256": "af9ead09c494daadd1fc7bf374146ee418f3a267b9e281a370a2b866780ff849",
+      "size": [
+        36,
+        36
+      ],
+      "binding": {
+        "table": "item",
+        "id": 39,
+        "name": "Giầy cấp 1 nam"
+      }
+    },
+    "icon/155": {
+      "file": "assets/icons/155.png",
+      "source_path": "research/SRC NSOACE FIX/Data/Img/Small/3/Small155.png",
+      "source": "server-small3",
+      "density": 3,
+      "sha256": "9e6a07cfc671a5f8a87fbb2a95ae4323d72187407cec82360e08b5c245398df9",
+      "size": [
+        39,
+        42
+      ],
+      "binding": {
+        "table": "item",
+        "id": 94,
+        "name": "Bạch Hạc Kiếm"
+      }
+    },
+    "icon/156": {
+      "file": "assets/icons/156.png",
+      "source_path": "research/SRC NSOACE FIX/Data/Img/Small/3/Small156.png",
+      "source": "server-small3",
+      "density": 3,
+      "sha256": "afd9856745d181a93b56c2cde42a197b875d9c688c99c0f53cfcf899541fb446",
+      "size": [
+        39,
+        42
+      ],
+      "binding": {
+        "table": "item",
+        "id": 95,
+        "name": "Đả Lôi Kiếm"
+      }
+    },
+    "icon/318": {
+      "file": "assets/icons/318.png",
+      "source_path": "research/SRC NSOACE FIX/Data/Img/Small/3/Small318.png",
+      "source": "server-small3",
+      "density": 3,
+      "sha256": "30296174e8333e159e531828271fe26bd4397f7d0d7218906f77dfc632314e34",
+      "size": [
+        48,
+        48
+      ],
+      "binding": {
+        "table": "skill_template",
+        "id": 0,
+        "name": "Chiêu cơ bản"
+      }
+    },
+    "icon/319": {
+      "file": "assets/icons/319.png",
+      "source_path": "research/SRC NSOACE FIX/Data/Img/Small/3/Small319.png",
+      "source": "server-small3",
+      "density": 3,
+      "sha256": "0bfbb9997ad7cb0ecdabbc5ba959cba0df51e01dfcf9e2a44d4e008c5a1f3216",
+      "size": [
+        48,
+        48
+      ],
+      "binding": {
+        "table": "skill_template",
+        "id": 1,
+        "name": "Chiêu Hiyoko"
+      }
+    },
+    "icon/601": {
+      "file": "assets/icons/601.png",
+      "source_path": "research/SRC NSOACE FIX/Data/Img/Small/3/Small601.png",
+      "source": "server-small3",
+      "density": 3,
+      "sha256": "3b4e698ead3014b5206b3c4b1ff3dee61b0fbdc91a0c21dbbec4e725b05ede11",
+      "size": [
+        48,
+        48
+      ],
+      "binding": {
+        "table": "skill_template",
+        "id": 2,
+        "name": "Chiêu Amagedon"
+      }
+    },
+    "icon/320": {
+      "file": "assets/icons/320.png",
+      "source_path": "research/SRC NSOACE FIX/Data/Img/Small/3/Small320.png",
+      "source": "server-small3",
+      "density": 3,
+      "sha256": "6725e824e08c848d7a9f3f905096c2868c23d1fcd9bffcf60bc93b41dd86cf07",
+      "size": [
+        48,
+        48
+      ],
+      "binding": {
+        "table": "skill_template",
+        "id": 3,
+        "name": "Chiêu Jizokuzan"
+      }
+    },
+    "icon/602": {
+      "file": "assets/icons/602.png",
+      "source_path": "research/SRC NSOACE FIX/Data/Img/Small/3/Small602.png",
+      "source": "server-small3",
+      "density": 3,
+      "sha256": "f5d731ba7e89d29a27350124964cb5bc057502ec4c9a990f369a25a36a18168e",
+      "size": [
+        48,
+        48
+      ],
+      "binding": {
+        "table": "skill_template",
+        "id": 4,
+        "name": "Chiêu Kakyuu"
+      }
+    },
+    "icon/321": {
+      "file": "assets/icons/321.png",
+      "source_path": "research/SRC NSOACE FIX/Data/Img/Small/3/Small321.png",
+      "source": "server-small3",
+      "density": 3,
+      "sha256": "a48438808b48bdb3ca0093edfba51481e78da29e31e59f7067a1e42b2ee8847b",
+      "size": [
+        48,
+        48
+      ],
+      "binding": {
+        "table": "skill_template",
+        "id": 5,
+        "name": "Chiêu X Zangeki"
+      }
+    },
+    "character": {
+      "file": "../character/idle.png",
+      "source": "existing-reference",
+      "sha256": "502a96fcbb1242dbfb6e9203fc43793628b9d56edfa48e1bb77e5bfb55d263a7",
+      "size": [
+        192,
+        192
+      ]
+    },
+    "map": {
+      "file": "../maps/originals/022-lang-tone.png",
+      "source": "existing-reference",
+      "sha256": "218b7b79397a7e690dab6c69dc784762af9145534d1d8165cbc384123af043e2",
+      "size": [
+        8640,
+        1008
+      ]
+    },
+    "java/font-tahoma_7": {
+      "file": "assets/java/font-tahoma_7.png",
+      "source": "java",
+      "entry": "x1/font/tahoma_7.png",
+      "density": 1,
+      "size": [
+        10,
+        2454
+      ],
+      "sha256": "9445cfe658b4de682f2583816749ae7af48784f72ebf1dbb008739ac9bb867cb"
+    },
+    "icon/941": {
+      "file": "assets/icons/941.png",
+      "source": "server-small3",
+      "source_path": "research/SRC NSOACE FIX/Data/Img/Small/3/Small941.png",
+      "density": 3,
+      "size": [
+        27,
+        18
+      ],
+      "sha256": "dc943240110ac43a871d97166a07281f12aad3205f9cb479c5c261bb5e6a7907",
+      "binding": {
+        "role": "speech bubble tail; nameCO.a calls nameDO.a(941)"
+      }
+    }
+  },
+  "fonts": {
+    "tahoma_7": {
+      "characters": " 0123456789+-*='_?.,<>/[]{}!@#$%^&*():aáàảãạâấầẩẫậăắằẳẵặbcdđeéèẻẽẹêếềểễệfghiíìỉĩịjklmnoóòỏõọôốồổỗộơớờởỡợpqrstuúùủũụưứừửữựvxyýỳỷỹỵzwAÁÀẢÃẠĂẰẮẲẴẶÂẤẦẨẪẬBCDĐEÉÈẺẼẸÊẾỀỂỄỆFGHIÍÌỈĨỊJKLMNOÓÒỎÕỌÔỐỒỔỖỘƠỚỜỞỠỢPQRSTUÚÙỦŨỤƯỨỪỬỮỰVXYÝỲỶỸỴZW",
+      "rects": [
+        [
+          0,
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          1,
+          5,
+          11
+        ],
+        [
+          0,
+          12,
+          4,
+          11
+        ],
+        [
+          0,
+          23,
+          5,
+          11
+        ],
+        [
+          0,
+          34,
+          5,
+          11
+        ],
+        [
+          0,
+          45,
+          6,
+          11
+        ],
+        [
+          0,
+          56,
+          5,
+          11
+        ],
+        [
+          0,
+          67,
+          5,
+          11
+        ],
+        [
+          0,
+          78,
+          5,
+          11
+        ],
+        [
+          0,
+          89,
+          5,
+          11
+        ],
+        [
+          0,
+          100,
+          5,
+          11
+        ],
+        [
+          0,
+          111,
+          6,
+          11
+        ],
+        [
+          0,
+          122,
+          3,
+          11
+        ],
+        [
+          0,
+          133,
+          6,
+          11
+        ],
+        [
+          0,
+          144,
+          7,
+          11
+        ],
+        [
+          0,
+          155,
+          2,
+          11
+        ],
+        [
+          0,
+          166,
+          6,
+          11
+        ],
+        [
+          0,
+          177,
+          5,
+          11
+        ],
+        [
+          0,
+          188,
+          2,
+          11
+        ],
+        [
+          0,
+          199,
+          3,
+          11
+        ],
+        [
+          0,
+          210,
+          6,
+          11
+        ],
+        [
+          0,
+          221,
+          6,
+          11
+        ],
+        [
+          0,
+          232,
+          4,
+          11
+        ],
+        [
+          0,
+          243,
+          3,
+          11
+        ],
+        [
+          0,
+          254,
+          3,
+          11
+        ],
+        [
+          0,
+          265,
+          4,
+          11
+        ],
+        [
+          0,
+          276,
+          4,
+          11
+        ],
+        [
+          0,
+          287,
+          2,
+          11
+        ],
+        [
+          0,
+          298,
+          8,
+          11
+        ],
+        [
+          0,
+          309,
+          8,
+          11
+        ],
+        [
+          0,
+          320,
+          6,
+          11
+        ],
+        [
+          0,
+          331,
+          10,
+          11
+        ],
+        [
+          0,
+          342,
+          6,
+          11
+        ],
+        [
+          0,
+          353,
+          7,
+          11
+        ],
+        [
+          0,
+          364,
+          6,
+          11
+        ],
+        [
+          0,
+          375,
+          4,
+          11
+        ],
+        [
+          0,
+          386,
+          4,
+          11
+        ],
+        [
+          0,
+          397,
+          2,
+          11
+        ],
+        [
+          0,
+          408,
+          5,
+          11
+        ],
+        [
+          0,
+          419,
+          5,
+          11
+        ],
+        [
+          0,
+          430,
+          5,
+          11
+        ],
+        [
+          0,
+          441,
+          5,
+          11
+        ],
+        [
+          0,
+          452,
+          5,
+          11
+        ],
+        [
+          0,
+          463,
+          5,
+          11
+        ],
+        [
+          0,
+          474,
+          5,
+          11
+        ],
+        [
+          0,
+          485,
+          6,
+          11
+        ],
+        [
+          0,
+          496,
+          5,
+          11
+        ],
+        [
+          0,
+          507,
+          7,
+          11
+        ],
+        [
+          0,
+          518,
+          5,
+          11
+        ],
+        [
+          0,
+          529,
+          5,
+          11
+        ],
+        [
+          0,
+          540,
+          5,
+          11
+        ],
+        [
+          0,
+          551,
+          5,
+          11
+        ],
+        [
+          0,
+          562,
+          5,
+          11
+        ],
+        [
+          0,
+          573,
+          5,
+          11
+        ],
+        [
+          0,
+          584,
+          5,
+          11
+        ],
+        [
+          0,
+          595,
+          5,
+          11
+        ],
+        [
+          0,
+          606,
+          5,
+          11
+        ],
+        [
+          0,
+          617,
+          4,
+          11
+        ],
+        [
+          0,
+          628,
+          5,
+          11
+        ],
+        [
+          0,
+          639,
+          6,
+          11
+        ],
+        [
+          0,
+          650,
+          5,
+          11
+        ],
+        [
+          0,
+          661,
+          5,
+          11
+        ],
+        [
+          0,
+          672,
+          5,
+          11
+        ],
+        [
+          0,
+          683,
+          5,
+          11
+        ],
+        [
+          0,
+          694,
+          5,
+          11
+        ],
+        [
+          0,
+          705,
+          5,
+          11
+        ],
+        [
+          0,
+          716,
+          5,
+          11
+        ],
+        [
+          0,
+          727,
+          6,
+          11
+        ],
+        [
+          0,
+          738,
+          5,
+          11
+        ],
+        [
+          0,
+          749,
+          6,
+          11
+        ],
+        [
+          0,
+          760,
+          5,
+          11
+        ],
+        [
+          0,
+          771,
+          5,
+          11
+        ],
+        [
+          0,
+          782,
+          4,
+          11
+        ],
+        [
+          0,
+          793,
+          5,
+          11
+        ],
+        [
+          0,
+          804,
+          5,
+          11
+        ],
+        [
+          0,
+          815,
+          2,
+          11
+        ],
+        [
+          0,
+          826,
+          3,
+          11
+        ],
+        [
+          0,
+          837,
+          3,
+          11
+        ],
+        [
+          0,
+          848,
+          3,
+          11
+        ],
+        [
+          0,
+          859,
+          5,
+          11
+        ],
+        [
+          0,
+          870,
+          2,
+          11
+        ],
+        [
+          0,
+          881,
+          3,
+          11
+        ],
+        [
+          0,
+          892,
+          5,
+          11
+        ],
+        [
+          0,
+          903,
+          2,
+          11
+        ],
+        [
+          0,
+          914,
+          8,
+          11
+        ],
+        [
+          0,
+          925,
+          5,
+          11
+        ],
+        [
+          0,
+          936,
+          5,
+          11
+        ],
+        [
+          0,
+          947,
+          5,
+          11
+        ],
+        [
+          0,
+          958,
+          5,
+          11
+        ],
+        [
+          0,
+          969,
+          5,
+          11
+        ],
+        [
+          0,
+          980,
+          5,
+          11
+        ],
+        [
+          0,
+          991,
+          5,
+          11
+        ],
+        [
+          0,
+          1002,
+          5,
+          11
+        ],
+        [
+          0,
+          1013,
+          5,
+          11
+        ],
+        [
+          0,
+          1024,
+          5,
+          11
+        ],
+        [
+          0,
+          1035,
+          6,
+          11
+        ],
+        [
+          0,
+          1046,
+          5,
+          11
+        ],
+        [
+          0,
+          1057,
+          5,
+          11
+        ],
+        [
+          0,
+          1068,
+          6,
+          11
+        ],
+        [
+          0,
+          1079,
+          6,
+          11
+        ],
+        [
+          0,
+          1090,
+          6,
+          11
+        ],
+        [
+          0,
+          1101,
+          6,
+          11
+        ],
+        [
+          0,
+          1112,
+          6,
+          11
+        ],
+        [
+          0,
+          1123,
+          6,
+          11
+        ],
+        [
+          0,
+          1134,
+          5,
+          11
+        ],
+        [
+          0,
+          1145,
+          5,
+          11
+        ],
+        [
+          0,
+          1156,
+          4,
+          11
+        ],
+        [
+          0,
+          1167,
+          4,
+          11
+        ],
+        [
+          0,
+          1178,
+          3,
+          11
+        ],
+        [
+          0,
+          1189,
+          5,
+          11
+        ],
+        [
+          0,
+          1200,
+          5,
+          11
+        ],
+        [
+          0,
+          1211,
+          5,
+          11
+        ],
+        [
+          0,
+          1222,
+          5,
+          11
+        ],
+        [
+          0,
+          1233,
+          5,
+          11
+        ],
+        [
+          0,
+          1244,
+          5,
+          11
+        ],
+        [
+          0,
+          1255,
+          6,
+          11
+        ],
+        [
+          0,
+          1266,
+          6,
+          11
+        ],
+        [
+          0,
+          1277,
+          6,
+          11
+        ],
+        [
+          0,
+          1288,
+          6,
+          11
+        ],
+        [
+          0,
+          1299,
+          6,
+          11
+        ],
+        [
+          0,
+          1310,
+          6,
+          11
+        ],
+        [
+          0,
+          1321,
+          6,
+          11
+        ],
+        [
+          0,
+          1332,
+          4,
+          11
+        ],
+        [
+          0,
+          1343,
+          6,
+          11
+        ],
+        [
+          0,
+          1354,
+          6,
+          11
+        ],
+        [
+          0,
+          1365,
+          6,
+          11
+        ],
+        [
+          0,
+          1376,
+          6,
+          11
+        ],
+        [
+          0,
+          1387,
+          6,
+          11
+        ],
+        [
+          0,
+          1398,
+          6,
+          11
+        ],
+        [
+          0,
+          1409,
+          4,
+          11
+        ],
+        [
+          0,
+          1420,
+          8,
+          11
+        ],
+        [
+          0,
+          1431,
+          7,
+          11
+        ],
+        [
+          0,
+          1442,
+          7,
+          11
+        ],
+        [
+          0,
+          1453,
+          7,
+          11
+        ],
+        [
+          0,
+          1464,
+          7,
+          11
+        ],
+        [
+          0,
+          1475,
+          7,
+          11
+        ],
+        [
+          0,
+          1486,
+          7,
+          11
+        ],
+        [
+          0,
+          1497,
+          7,
+          11
+        ],
+        [
+          0,
+          1508,
+          7,
+          11
+        ],
+        [
+          0,
+          1519,
+          7,
+          11
+        ],
+        [
+          0,
+          1530,
+          7,
+          11
+        ],
+        [
+          0,
+          1541,
+          7,
+          11
+        ],
+        [
+          0,
+          1552,
+          7,
+          11
+        ],
+        [
+          0,
+          1563,
+          7,
+          11
+        ],
+        [
+          0,
+          1574,
+          7,
+          11
+        ],
+        [
+          0,
+          1585,
+          7,
+          11
+        ],
+        [
+          0,
+          1596,
+          7,
+          11
+        ],
+        [
+          0,
+          1607,
+          7,
+          11
+        ],
+        [
+          0,
+          1618,
+          7,
+          11
+        ],
+        [
+          0,
+          1629,
+          6,
+          11
+        ],
+        [
+          0,
+          1640,
+          7,
+          11
+        ],
+        [
+          0,
+          1651,
+          7,
+          11
+        ],
+        [
+          0,
+          1662,
+          7,
+          11
+        ],
+        [
+          0,
+          1673,
+          6,
+          11
+        ],
+        [
+          0,
+          1684,
+          6,
+          11
+        ],
+        [
+          0,
+          1695,
+          6,
+          11
+        ],
+        [
+          0,
+          1706,
+          6,
+          11
+        ],
+        [
+          0,
+          1717,
+          6,
+          11
+        ],
+        [
+          0,
+          1728,
+          6,
+          11
+        ],
+        [
+          0,
+          1739,
+          6,
+          11
+        ],
+        [
+          0,
+          1750,
+          6,
+          11
+        ],
+        [
+          0,
+          1761,
+          6,
+          11
+        ],
+        [
+          0,
+          1772,
+          7,
+          11
+        ],
+        [
+          0,
+          1783,
+          6,
+          11
+        ],
+        [
+          0,
+          1794,
+          6,
+          11
+        ],
+        [
+          0,
+          1805,
+          6,
+          11
+        ],
+        [
+          0,
+          1816,
+          7,
+          11
+        ],
+        [
+          0,
+          1827,
+          7,
+          11
+        ],
+        [
+          0,
+          1838,
+          4,
+          11
+        ],
+        [
+          0,
+          1849,
+          4,
+          11
+        ],
+        [
+          0,
+          1860,
+          4,
+          11
+        ],
+        [
+          0,
+          1871,
+          4,
+          11
+        ],
+        [
+          0,
+          1882,
+          4,
+          11
+        ],
+        [
+          0,
+          1893,
+          4,
+          11
+        ],
+        [
+          0,
+          1904,
+          4,
+          11
+        ],
+        [
+          0,
+          1915,
+          6,
+          11
+        ],
+        [
+          0,
+          1926,
+          5,
+          11
+        ],
+        [
+          0,
+          1937,
+          8,
+          11
+        ],
+        [
+          0,
+          1948,
+          7,
+          11
+        ],
+        [
+          0,
+          1959,
+          8,
+          11
+        ],
+        [
+          0,
+          1970,
+          8,
+          11
+        ],
+        [
+          0,
+          1981,
+          8,
+          11
+        ],
+        [
+          0,
+          1992,
+          8,
+          11
+        ],
+        [
+          0,
+          2003,
+          8,
+          11
+        ],
+        [
+          0,
+          2014,
+          8,
+          11
+        ],
+        [
+          0,
+          2025,
+          8,
+          11
+        ],
+        [
+          0,
+          2036,
+          8,
+          11
+        ],
+        [
+          0,
+          2047,
+          8,
+          11
+        ],
+        [
+          0,
+          2058,
+          8,
+          11
+        ],
+        [
+          0,
+          2069,
+          8,
+          11
+        ],
+        [
+          0,
+          2080,
+          8,
+          11
+        ],
+        [
+          0,
+          2091,
+          9,
+          11
+        ],
+        [
+          0,
+          2102,
+          9,
+          11
+        ],
+        [
+          0,
+          2113,
+          9,
+          11
+        ],
+        [
+          0,
+          2124,
+          9,
+          11
+        ],
+        [
+          0,
+          2135,
+          9,
+          11
+        ],
+        [
+          0,
+          2146,
+          9,
+          11
+        ],
+        [
+          0,
+          2157,
+          6,
+          11
+        ],
+        [
+          0,
+          2168,
+          8,
+          11
+        ],
+        [
+          0,
+          2179,
+          6,
+          11
+        ],
+        [
+          0,
+          2190,
+          6,
+          11
+        ],
+        [
+          0,
+          2201,
+          6,
+          11
+        ],
+        [
+          0,
+          2212,
+          7,
+          11
+        ],
+        [
+          0,
+          2223,
+          7,
+          11
+        ],
+        [
+          0,
+          2234,
+          7,
+          11
+        ],
+        [
+          0,
+          2245,
+          7,
+          11
+        ],
+        [
+          0,
+          2256,
+          7,
+          11
+        ],
+        [
+          0,
+          2267,
+          7,
+          11
+        ],
+        [
+          0,
+          2278,
+          8,
+          11
+        ],
+        [
+          0,
+          2289,
+          8,
+          11
+        ],
+        [
+          0,
+          2300,
+          8,
+          11
+        ],
+        [
+          0,
+          2311,
+          8,
+          11
+        ],
+        [
+          0,
+          2322,
+          8,
+          11
+        ],
+        [
+          0,
+          2333,
+          8,
+          11
+        ],
+        [
+          0,
+          2344,
+          7,
+          11
+        ],
+        [
+          0,
+          2355,
+          5,
+          11
+        ],
+        [
+          0,
+          2366,
+          6,
+          11
+        ],
+        [
+          0,
+          2377,
+          6,
+          11
+        ],
+        [
+          0,
+          2388,
+          6,
+          11
+        ],
+        [
+          0,
+          2399,
+          6,
+          11
+        ],
+        [
+          0,
+          2410,
+          6,
+          11
+        ],
+        [
+          0,
+          2421,
+          6,
+          11
+        ],
+        [
+          0,
+          2432,
+          5,
+          11
+        ],
+        [
+          0,
+          2443,
+          8,
+          11
+        ]
+      ],
+      "spacing": 0,
+      "source_entry": "font/tahoma_7",
+      "source_sha256": "495b0ee16171fc81dc21efcd6b84727df839b76faec397cdaa46a8bceef08c31"
+    },
+    "tahoma_7b": {
+      "characters": " 0123456789+-*='_?.,<>/[]{}!@#$%^&*():aáàảãạâấầẩẫậăắằẳẵặbcdđeéèẻẽẹêếềểễệfghiíìỉĩịjklmnoóòỏõọôốồổỗộơớờởỡợpqrstuúùủũụưứừửữựvxyýỳỷỹỵzwAÁÀẢÃẠĂẰẮẲẴẶÂẤẦẨẪẬBCDĐEÉÈẺẼẸÊẾỀỂỄỆFGHIÍÌỈĨỊJKLMNOÓÒỎÕỌÔỐỒỔỖỘƠỚỜỞỠỢPQRSTUÚÙỦŨỤƯỨỪỬỮỰVXYÝỲỶỸỴZW",
+      "rects": [
+        [
+          0,
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          1,
+          7,
+          11
+        ],
+        [
+          0,
+          12,
+          5,
+          11
+        ],
+        [
+          0,
+          23,
+          7,
+          11
+        ],
+        [
+          0,
+          34,
+          7,
+          11
+        ],
+        [
+          0,
+          45,
+          7,
+          11
+        ],
+        [
+          0,
+          56,
+          7,
+          11
+        ],
+        [
+          0,
+          67,
+          7,
+          11
+        ],
+        [
+          0,
+          78,
+          7,
+          11
+        ],
+        [
+          0,
+          89,
+          7,
+          11
+        ],
+        [
+          0,
+          100,
+          7,
+          11
+        ],
+        [
+          0,
+          111,
+          6,
+          11
+        ],
+        [
+          0,
+          122,
+          4,
+          11
+        ],
+        [
+          0,
+          133,
+          6,
+          11
+        ],
+        [
+          0,
+          144,
+          6,
+          11
+        ],
+        [
+          0,
+          155,
+          2,
+          11
+        ],
+        [
+          0,
+          166,
+          7,
+          11
+        ],
+        [
+          0,
+          177,
+          6,
+          11
+        ],
+        [
+          0,
+          188,
+          3,
+          11
+        ],
+        [
+          0,
+          199,
+          2,
+          11
+        ],
+        [
+          0,
+          210,
+          7,
+          11
+        ],
+        [
+          0,
+          221,
+          7,
+          11
+        ],
+        [
+          0,
+          232,
+          5,
+          11
+        ],
+        [
+          0,
+          243,
+          5,
+          11
+        ],
+        [
+          0,
+          254,
+          5,
+          11
+        ],
+        [
+          0,
+          265,
+          7,
+          11
+        ],
+        [
+          0,
+          276,
+          7,
+          11
+        ],
+        [
+          0,
+          287,
+          3,
+          11
+        ],
+        [
+          0,
+          298,
+          10,
+          11
+        ],
+        [
+          0,
+          309,
+          7,
+          11
+        ],
+        [
+          0,
+          320,
+          7,
+          11
+        ],
+        [
+          0,
+          331,
+          12,
+          11
+        ],
+        [
+          0,
+          342,
+          7,
+          11
+        ],
+        [
+          0,
+          353,
+          8,
+          11
+        ],
+        [
+          0,
+          364,
+          6,
+          11
+        ],
+        [
+          0,
+          375,
+          5,
+          11
+        ],
+        [
+          0,
+          386,
+          5,
+          11
+        ],
+        [
+          0,
+          397,
+          3,
+          11
+        ],
+        [
+          0,
+          408,
+          6,
+          11
+        ],
+        [
+          0,
+          419,
+          6,
+          11
+        ],
+        [
+          0,
+          430,
+          6,
+          11
+        ],
+        [
+          0,
+          441,
+          6,
+          11
+        ],
+        [
+          0,
+          452,
+          6,
+          11
+        ],
+        [
+          0,
+          463,
+          6,
+          11
+        ],
+        [
+          0,
+          474,
+          6,
+          11
+        ],
+        [
+          0,
+          485,
+          7,
+          11
+        ],
+        [
+          0,
+          496,
+          6,
+          11
+        ],
+        [
+          0,
+          507,
+          8,
+          11
+        ],
+        [
+          0,
+          518,
+          6,
+          11
+        ],
+        [
+          0,
+          529,
+          6,
+          11
+        ],
+        [
+          0,
+          540,
+          6,
+          11
+        ],
+        [
+          0,
+          551,
+          6,
+          11
+        ],
+        [
+          0,
+          562,
+          6,
+          11
+        ],
+        [
+          0,
+          573,
+          6,
+          11
+        ],
+        [
+          0,
+          584,
+          6,
+          11
+        ],
+        [
+          0,
+          595,
+          6,
+          11
+        ],
+        [
+          0,
+          606,
+          6,
+          11
+        ],
+        [
+          0,
+          617,
+          5,
+          11
+        ],
+        [
+          0,
+          628,
+          6,
+          11
+        ],
+        [
+          0,
+          639,
+          7,
+          11
+        ],
+        [
+          0,
+          650,
+          6,
+          11
+        ],
+        [
+          0,
+          661,
+          6,
+          11
+        ],
+        [
+          0,
+          672,
+          6,
+          11
+        ],
+        [
+          0,
+          683,
+          6,
+          11
+        ],
+        [
+          0,
+          694,
+          6,
+          11
+        ],
+        [
+          0,
+          705,
+          6,
+          11
+        ],
+        [
+          0,
+          716,
+          6,
+          11
+        ],
+        [
+          0,
+          727,
+          7,
+          11
+        ],
+        [
+          0,
+          738,
+          6,
+          11
+        ],
+        [
+          0,
+          749,
+          7,
+          11
+        ],
+        [
+          0,
+          760,
+          6,
+          11
+        ],
+        [
+          0,
+          771,
+          6,
+          11
+        ],
+        [
+          0,
+          782,
+          5,
+          11
+        ],
+        [
+          0,
+          793,
+          6,
+          11
+        ],
+        [
+          0,
+          804,
+          6,
+          11
+        ],
+        [
+          0,
+          815,
+          3,
+          11
+        ],
+        [
+          0,
+          826,
+          3,
+          11
+        ],
+        [
+          0,
+          837,
+          3,
+          11
+        ],
+        [
+          0,
+          848,
+          3,
+          11
+        ],
+        [
+          0,
+          859,
+          5,
+          11
+        ],
+        [
+          0,
+          870,
+          3,
+          11
+        ],
+        [
+          0,
+          881,
+          4,
+          11
+        ],
+        [
+          0,
+          892,
+          6,
+          11
+        ],
+        [
+          0,
+          903,
+          3,
+          11
+        ],
+        [
+          0,
+          914,
+          9,
+          11
+        ],
+        [
+          0,
+          925,
+          6,
+          11
+        ],
+        [
+          0,
+          936,
+          6,
+          11
+        ],
+        [
+          0,
+          947,
+          6,
+          11
+        ],
+        [
+          0,
+          958,
+          6,
+          11
+        ],
+        [
+          0,
+          969,
+          6,
+          11
+        ],
+        [
+          0,
+          980,
+          6,
+          11
+        ],
+        [
+          0,
+          991,
+          6,
+          11
+        ],
+        [
+          0,
+          1002,
+          6,
+          11
+        ],
+        [
+          0,
+          1013,
+          6,
+          11
+        ],
+        [
+          0,
+          1024,
+          6,
+          11
+        ],
+        [
+          0,
+          1035,
+          7,
+          11
+        ],
+        [
+          0,
+          1046,
+          6,
+          11
+        ],
+        [
+          0,
+          1057,
+          6,
+          11
+        ],
+        [
+          0,
+          1068,
+          7,
+          11
+        ],
+        [
+          0,
+          1079,
+          7,
+          11
+        ],
+        [
+          0,
+          1090,
+          7,
+          11
+        ],
+        [
+          0,
+          1101,
+          7,
+          11
+        ],
+        [
+          0,
+          1112,
+          7,
+          11
+        ],
+        [
+          0,
+          1123,
+          7,
+          11
+        ],
+        [
+          0,
+          1134,
+          6,
+          11
+        ],
+        [
+          0,
+          1145,
+          6,
+          11
+        ],
+        [
+          0,
+          1156,
+          5,
+          11
+        ],
+        [
+          0,
+          1167,
+          5,
+          11
+        ],
+        [
+          0,
+          1178,
+          4,
+          11
+        ],
+        [
+          0,
+          1189,
+          6,
+          11
+        ],
+        [
+          0,
+          1200,
+          6,
+          11
+        ],
+        [
+          0,
+          1211,
+          6,
+          11
+        ],
+        [
+          0,
+          1222,
+          6,
+          11
+        ],
+        [
+          0,
+          1233,
+          6,
+          11
+        ],
+        [
+          0,
+          1244,
+          6,
+          11
+        ],
+        [
+          0,
+          1255,
+          8,
+          11
+        ],
+        [
+          0,
+          1266,
+          8,
+          11
+        ],
+        [
+          0,
+          1277,
+          8,
+          11
+        ],
+        [
+          0,
+          1288,
+          8,
+          11
+        ],
+        [
+          0,
+          1299,
+          8,
+          11
+        ],
+        [
+          0,
+          1310,
+          8,
+          11
+        ],
+        [
+          0,
+          1321,
+          6,
+          11
+        ],
+        [
+          0,
+          1332,
+          6,
+          11
+        ],
+        [
+          0,
+          1343,
+          6,
+          11
+        ],
+        [
+          0,
+          1354,
+          6,
+          11
+        ],
+        [
+          0,
+          1365,
+          6,
+          11
+        ],
+        [
+          0,
+          1376,
+          6,
+          11
+        ],
+        [
+          0,
+          1387,
+          6,
+          11
+        ],
+        [
+          0,
+          1398,
+          7,
+          11
+        ],
+        [
+          0,
+          1409,
+          5,
+          11
+        ],
+        [
+          0,
+          1420,
+          8,
+          11
+        ],
+        [
+          0,
+          1431,
+          8,
+          11
+        ],
+        [
+          0,
+          1442,
+          8,
+          11
+        ],
+        [
+          0,
+          1453,
+          8,
+          11
+        ],
+        [
+          0,
+          1464,
+          8,
+          11
+        ],
+        [
+          0,
+          1475,
+          8,
+          11
+        ],
+        [
+          0,
+          1486,
+          8,
+          11
+        ],
+        [
+          0,
+          1497,
+          8,
+          11
+        ],
+        [
+          0,
+          1508,
+          8,
+          11
+        ],
+        [
+          0,
+          1519,
+          8,
+          11
+        ],
+        [
+          0,
+          1530,
+          8,
+          11
+        ],
+        [
+          0,
+          1541,
+          8,
+          11
+        ],
+        [
+          0,
+          1552,
+          8,
+          11
+        ],
+        [
+          0,
+          1563,
+          8,
+          11
+        ],
+        [
+          0,
+          1574,
+          8,
+          11
+        ],
+        [
+          0,
+          1585,
+          8,
+          11
+        ],
+        [
+          0,
+          1596,
+          9,
+          11
+        ],
+        [
+          0,
+          1607,
+          8,
+          11
+        ],
+        [
+          0,
+          1618,
+          8,
+          11
+        ],
+        [
+          0,
+          1629,
+          7,
+          11
+        ],
+        [
+          0,
+          1640,
+          7,
+          11
+        ],
+        [
+          0,
+          1651,
+          7,
+          11
+        ],
+        [
+          0,
+          1662,
+          7,
+          11
+        ],
+        [
+          0,
+          1673,
+          6,
+          11
+        ],
+        [
+          0,
+          1684,
+          6,
+          11
+        ],
+        [
+          0,
+          1695,
+          6,
+          11
+        ],
+        [
+          0,
+          1706,
+          6,
+          11
+        ],
+        [
+          0,
+          1717,
+          6,
+          11
+        ],
+        [
+          0,
+          1728,
+          6,
+          11
+        ],
+        [
+          0,
+          1739,
+          6,
+          11
+        ],
+        [
+          0,
+          1750,
+          6,
+          11
+        ],
+        [
+          0,
+          1761,
+          6,
+          11
+        ],
+        [
+          0,
+          1772,
+          8,
+          11
+        ],
+        [
+          0,
+          1783,
+          6,
+          11
+        ],
+        [
+          0,
+          1794,
+          6,
+          11
+        ],
+        [
+          0,
+          1805,
+          6,
+          11
+        ],
+        [
+          0,
+          1816,
+          7,
+          11
+        ],
+        [
+          0,
+          1827,
+          8,
+          11
+        ],
+        [
+          0,
+          1838,
+          5,
+          11
+        ],
+        [
+          0,
+          1849,
+          5,
+          11
+        ],
+        [
+          0,
+          1860,
+          5,
+          11
+        ],
+        [
+          0,
+          1871,
+          5,
+          11
+        ],
+        [
+          0,
+          1882,
+          5,
+          11
+        ],
+        [
+          0,
+          1893,
+          5,
+          11
+        ],
+        [
+          0,
+          1904,
+          5,
+          11
+        ],
+        [
+          0,
+          1915,
+          7,
+          11
+        ],
+        [
+          0,
+          1926,
+          6,
+          11
+        ],
+        [
+          0,
+          1937,
+          9,
+          11
+        ],
+        [
+          0,
+          1948,
+          7,
+          11
+        ],
+        [
+          0,
+          1959,
+          8,
+          11
+        ],
+        [
+          0,
+          1970,
+          8,
+          11
+        ],
+        [
+          0,
+          1981,
+          8,
+          11
+        ],
+        [
+          0,
+          1992,
+          8,
+          11
+        ],
+        [
+          0,
+          2003,
+          8,
+          11
+        ],
+        [
+          0,
+          2014,
+          8,
+          11
+        ],
+        [
+          0,
+          2025,
+          8,
+          11
+        ],
+        [
+          0,
+          2036,
+          8,
+          11
+        ],
+        [
+          0,
+          2047,
+          8,
+          11
+        ],
+        [
+          0,
+          2058,
+          9,
+          11
+        ],
+        [
+          0,
+          2069,
+          8,
+          11
+        ],
+        [
+          0,
+          2080,
+          8,
+          11
+        ],
+        [
+          0,
+          2091,
+          10,
+          11
+        ],
+        [
+          0,
+          2102,
+          10,
+          11
+        ],
+        [
+          0,
+          2113,
+          10,
+          11
+        ],
+        [
+          0,
+          2124,
+          10,
+          11
+        ],
+        [
+          0,
+          2135,
+          10,
+          11
+        ],
+        [
+          0,
+          2146,
+          10,
+          11
+        ],
+        [
+          0,
+          2157,
+          7,
+          11
+        ],
+        [
+          0,
+          2168,
+          8,
+          11
+        ],
+        [
+          0,
+          2179,
+          7,
+          11
+        ],
+        [
+          0,
+          2190,
+          6,
+          11
+        ],
+        [
+          0,
+          2201,
+          7,
+          11
+        ],
+        [
+          0,
+          2212,
+          7,
+          11
+        ],
+        [
+          0,
+          2223,
+          7,
+          11
+        ],
+        [
+          0,
+          2234,
+          7,
+          11
+        ],
+        [
+          0,
+          2245,
+          7,
+          11
+        ],
+        [
+          0,
+          2256,
+          7,
+          11
+        ],
+        [
+          0,
+          2267,
+          7,
+          11
+        ],
+        [
+          0,
+          2278,
+          9,
+          11
+        ],
+        [
+          0,
+          2289,
+          9,
+          11
+        ],
+        [
+          0,
+          2300,
+          9,
+          11
+        ],
+        [
+          0,
+          2311,
+          9,
+          11
+        ],
+        [
+          0,
+          2322,
+          9,
+          11
+        ],
+        [
+          0,
+          2333,
+          9,
+          11
+        ],
+        [
+          0,
+          2344,
+          7,
+          11
+        ],
+        [
+          0,
+          2355,
+          7,
+          11
+        ],
+        [
+          0,
+          2366,
+          7,
+          11
+        ],
+        [
+          0,
+          2377,
+          7,
+          11
+        ],
+        [
+          0,
+          2388,
+          7,
+          11
+        ],
+        [
+          0,
+          2399,
+          7,
+          11
+        ],
+        [
+          0,
+          2410,
+          7,
+          11
+        ],
+        [
+          0,
+          2421,
+          7,
+          11
+        ],
+        [
+          0,
+          2432,
+          6,
+          11
+        ],
+        [
+          0,
+          2443,
+          9,
+          11
+        ]
+      ],
+      "spacing": 0,
+      "source_entry": "font/tahoma_7b",
+      "source_sha256": "b29e3ad7f7e9257fcbbc6066856519c434a9ecfd104a445897929af8d232e772"
+    },
+    "tahoma_8b": {
+      "characters": " 0123456789+-*='_?.,<>/[]{}!@#$%^&*():aáàảãạâấầẩẫậăắằẳẵặbcdđeéèẻẽẹêếềểễệfghiíìỉĩịjklmnoóòỏõọôốồổỗộơớờởỡợpqrstuúùủũụưứừửữựvxyýỳỷỹỵzwAÁÀẢÃẠĂẰẮẲẴẶÂẤẦẨẪẬBCDĐEÉÈẺẼẸÊẾỀỂỄỆFGHIÍÌỈĨỊJKLMNOÓÒỎÕỌÔỐỒỔỖỘƠỚỜỞỠỢPQRSTUÚÙỦŨỤƯỨỪỬỮỰVXYÝỲỶỸỴZW",
+      "rects": [
+        [
+          0,
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          1,
+          8,
+          14
+        ],
+        [
+          0,
+          15,
+          6,
+          14
+        ],
+        [
+          0,
+          29,
+          8,
+          14
+        ],
+        [
+          0,
+          43,
+          8,
+          14
+        ],
+        [
+          0,
+          57,
+          8,
+          14
+        ],
+        [
+          0,
+          71,
+          8,
+          14
+        ],
+        [
+          0,
+          85,
+          8,
+          14
+        ],
+        [
+          0,
+          99,
+          8,
+          14
+        ],
+        [
+          0,
+          113,
+          8,
+          14
+        ],
+        [
+          0,
+          127,
+          8,
+          14
+        ],
+        [
+          0,
+          141,
+          9,
+          14
+        ],
+        [
+          0,
+          155,
+          6,
+          14
+        ],
+        [
+          0,
+          169,
+          8,
+          14
+        ],
+        [
+          0,
+          183,
+          9,
+          14
+        ],
+        [
+          0,
+          197,
+          4,
+          14
+        ],
+        [
+          0,
+          211,
+          9,
+          14
+        ],
+        [
+          0,
+          225,
+          7,
+          14
+        ],
+        [
+          0,
+          239,
+          4,
+          14
+        ],
+        [
+          0,
+          253,
+          4,
+          14
+        ],
+        [
+          0,
+          267,
+          9,
+          14
+        ],
+        [
+          0,
+          281,
+          9,
+          14
+        ],
+        [
+          0,
+          295,
+          7,
+          14
+        ],
+        [
+          0,
+          309,
+          6,
+          14
+        ],
+        [
+          0,
+          323,
+          6,
+          14
+        ],
+        [
+          0,
+          337,
+          8,
+          14
+        ],
+        [
+          0,
+          351,
+          8,
+          14
+        ],
+        [
+          0,
+          365,
+          4,
+          14
+        ],
+        [
+          0,
+          379,
+          11,
+          14
+        ],
+        [
+          0,
+          393,
+          10,
+          14
+        ],
+        [
+          0,
+          407,
+          8,
+          14
+        ],
+        [
+          0,
+          421,
+          14,
+          14
+        ],
+        [
+          0,
+          435,
+          9,
+          14
+        ],
+        [
+          0,
+          449,
+          10,
+          14
+        ],
+        [
+          0,
+          463,
+          8,
+          14
+        ],
+        [
+          0,
+          477,
+          6,
+          14
+        ],
+        [
+          0,
+          491,
+          6,
+          14
+        ],
+        [
+          0,
+          505,
+          4,
+          14
+        ],
+        [
+          0,
+          519,
+          8,
+          14
+        ],
+        [
+          0,
+          533,
+          8,
+          14
+        ],
+        [
+          0,
+          547,
+          8,
+          14
+        ],
+        [
+          0,
+          561,
+          8,
+          14
+        ],
+        [
+          0,
+          575,
+          8,
+          14
+        ],
+        [
+          0,
+          589,
+          8,
+          14
+        ],
+        [
+          0,
+          603,
+          8,
+          14
+        ],
+        [
+          0,
+          617,
+          9,
+          14
+        ],
+        [
+          0,
+          631,
+          8,
+          14
+        ],
+        [
+          0,
+          645,
+          10,
+          14
+        ],
+        [
+          0,
+          659,
+          8,
+          14
+        ],
+        [
+          0,
+          673,
+          8,
+          14
+        ],
+        [
+          0,
+          687,
+          8,
+          14
+        ],
+        [
+          0,
+          701,
+          8,
+          14
+        ],
+        [
+          0,
+          715,
+          8,
+          14
+        ],
+        [
+          0,
+          729,
+          8,
+          14
+        ],
+        [
+          0,
+          743,
+          8,
+          14
+        ],
+        [
+          0,
+          757,
+          8,
+          14
+        ],
+        [
+          0,
+          771,
+          8,
+          14
+        ],
+        [
+          0,
+          785,
+          7,
+          14
+        ],
+        [
+          0,
+          799,
+          8,
+          14
+        ],
+        [
+          0,
+          813,
+          9,
+          14
+        ],
+        [
+          0,
+          827,
+          8,
+          14
+        ],
+        [
+          0,
+          841,
+          8,
+          14
+        ],
+        [
+          0,
+          855,
+          8,
+          14
+        ],
+        [
+          0,
+          869,
+          8,
+          14
+        ],
+        [
+          0,
+          883,
+          8,
+          14
+        ],
+        [
+          0,
+          897,
+          8,
+          14
+        ],
+        [
+          0,
+          911,
+          8,
+          14
+        ],
+        [
+          0,
+          925,
+          9,
+          14
+        ],
+        [
+          0,
+          939,
+          8,
+          14
+        ],
+        [
+          0,
+          953,
+          9,
+          14
+        ],
+        [
+          0,
+          967,
+          8,
+          14
+        ],
+        [
+          0,
+          981,
+          8,
+          14
+        ],
+        [
+          0,
+          995,
+          6,
+          14
+        ],
+        [
+          0,
+          1009,
+          8,
+          14
+        ],
+        [
+          0,
+          1023,
+          8,
+          14
+        ],
+        [
+          0,
+          1037,
+          4,
+          14
+        ],
+        [
+          0,
+          1051,
+          5,
+          14
+        ],
+        [
+          0,
+          1065,
+          5,
+          14
+        ],
+        [
+          0,
+          1079,
+          4,
+          14
+        ],
+        [
+          0,
+          1093,
+          6,
+          14
+        ],
+        [
+          0,
+          1107,
+          4,
+          14
+        ],
+        [
+          0,
+          1121,
+          5,
+          14
+        ],
+        [
+          0,
+          1135,
+          8,
+          14
+        ],
+        [
+          0,
+          1149,
+          4,
+          14
+        ],
+        [
+          0,
+          1163,
+          12,
+          14
+        ],
+        [
+          0,
+          1177,
+          8,
+          14
+        ],
+        [
+          0,
+          1191,
+          8,
+          14
+        ],
+        [
+          0,
+          1205,
+          8,
+          14
+        ],
+        [
+          0,
+          1219,
+          8,
+          14
+        ],
+        [
+          0,
+          1233,
+          8,
+          14
+        ],
+        [
+          0,
+          1247,
+          8,
+          14
+        ],
+        [
+          0,
+          1261,
+          8,
+          14
+        ],
+        [
+          0,
+          1275,
+          8,
+          14
+        ],
+        [
+          0,
+          1289,
+          8,
+          14
+        ],
+        [
+          0,
+          1303,
+          8,
+          14
+        ],
+        [
+          0,
+          1317,
+          9,
+          14
+        ],
+        [
+          0,
+          1331,
+          8,
+          14
+        ],
+        [
+          0,
+          1345,
+          8,
+          14
+        ],
+        [
+          0,
+          1359,
+          9,
+          14
+        ],
+        [
+          0,
+          1373,
+          9,
+          14
+        ],
+        [
+          0,
+          1387,
+          9,
+          14
+        ],
+        [
+          0,
+          1401,
+          9,
+          14
+        ],
+        [
+          0,
+          1415,
+          9,
+          14
+        ],
+        [
+          0,
+          1429,
+          9,
+          14
+        ],
+        [
+          0,
+          1443,
+          8,
+          14
+        ],
+        [
+          0,
+          1457,
+          8,
+          14
+        ],
+        [
+          0,
+          1471,
+          6,
+          14
+        ],
+        [
+          0,
+          1485,
+          7,
+          14
+        ],
+        [
+          0,
+          1499,
+          6,
+          14
+        ],
+        [
+          0,
+          1513,
+          8,
+          14
+        ],
+        [
+          0,
+          1527,
+          8,
+          14
+        ],
+        [
+          0,
+          1541,
+          8,
+          14
+        ],
+        [
+          0,
+          1555,
+          8,
+          14
+        ],
+        [
+          0,
+          1569,
+          8,
+          14
+        ],
+        [
+          0,
+          1583,
+          8,
+          14
+        ],
+        [
+          0,
+          1597,
+          10,
+          14
+        ],
+        [
+          0,
+          1611,
+          10,
+          14
+        ],
+        [
+          0,
+          1625,
+          10,
+          14
+        ],
+        [
+          0,
+          1639,
+          10,
+          14
+        ],
+        [
+          0,
+          1653,
+          10,
+          14
+        ],
+        [
+          0,
+          1667,
+          10,
+          14
+        ],
+        [
+          0,
+          1681,
+          8,
+          14
+        ],
+        [
+          0,
+          1695,
+          8,
+          14
+        ],
+        [
+          0,
+          1709,
+          8,
+          14
+        ],
+        [
+          0,
+          1723,
+          8,
+          14
+        ],
+        [
+          0,
+          1737,
+          8,
+          14
+        ],
+        [
+          0,
+          1751,
+          8,
+          14
+        ],
+        [
+          0,
+          1765,
+          8,
+          14
+        ],
+        [
+          0,
+          1779,
+          8,
+          14
+        ],
+        [
+          0,
+          1793,
+          7,
+          14
+        ],
+        [
+          0,
+          1807,
+          10,
+          14
+        ],
+        [
+          0,
+          1821,
+          9,
+          14
+        ],
+        [
+          0,
+          1835,
+          9,
+          14
+        ],
+        [
+          0,
+          1849,
+          9,
+          14
+        ],
+        [
+          0,
+          1863,
+          9,
+          14
+        ],
+        [
+          0,
+          1877,
+          9,
+          14
+        ],
+        [
+          0,
+          1891,
+          9,
+          14
+        ],
+        [
+          0,
+          1905,
+          9,
+          14
+        ],
+        [
+          0,
+          1919,
+          9,
+          14
+        ],
+        [
+          0,
+          1933,
+          9,
+          14
+        ],
+        [
+          0,
+          1947,
+          9,
+          14
+        ],
+        [
+          0,
+          1961,
+          9,
+          14
+        ],
+        [
+          0,
+          1975,
+          9,
+          14
+        ],
+        [
+          0,
+          1989,
+          9,
+          14
+        ],
+        [
+          0,
+          2003,
+          9,
+          14
+        ],
+        [
+          0,
+          2017,
+          9,
+          14
+        ],
+        [
+          0,
+          2031,
+          11,
+          14
+        ],
+        [
+          0,
+          2045,
+          9,
+          14
+        ],
+        [
+          0,
+          2059,
+          9,
+          14
+        ],
+        [
+          0,
+          2073,
+          8,
+          14
+        ],
+        [
+          0,
+          2087,
+          8,
+          14
+        ],
+        [
+          0,
+          2101,
+          9,
+          14
+        ],
+        [
+          0,
+          2115,
+          10,
+          14
+        ],
+        [
+          0,
+          2129,
+          7,
+          14
+        ],
+        [
+          0,
+          2143,
+          7,
+          14
+        ],
+        [
+          0,
+          2157,
+          7,
+          14
+        ],
+        [
+          0,
+          2171,
+          7,
+          14
+        ],
+        [
+          0,
+          2185,
+          7,
+          14
+        ],
+        [
+          0,
+          2199,
+          7,
+          14
+        ],
+        [
+          0,
+          2213,
+          7,
+          14
+        ],
+        [
+          0,
+          2227,
+          8,
+          14
+        ],
+        [
+          0,
+          2241,
+          8,
+          14
+        ],
+        [
+          0,
+          2255,
+          10,
+          14
+        ],
+        [
+          0,
+          2269,
+          7,
+          14
+        ],
+        [
+          0,
+          2283,
+          7,
+          14
+        ],
+        [
+          0,
+          2297,
+          7,
+          14
+        ],
+        [
+          0,
+          2311,
+          9,
+          14
+        ],
+        [
+          0,
+          2325,
+          9,
+          14
+        ],
+        [
+          0,
+          2339,
+          6,
+          14
+        ],
+        [
+          0,
+          2353,
+          6,
+          14
+        ],
+        [
+          0,
+          2367,
+          6,
+          14
+        ],
+        [
+          0,
+          2381,
+          6,
+          14
+        ],
+        [
+          0,
+          2395,
+          7,
+          14
+        ],
+        [
+          0,
+          2409,
+          6,
+          14
+        ],
+        [
+          0,
+          2423,
+          7,
+          14
+        ],
+        [
+          0,
+          2437,
+          8,
+          14
+        ],
+        [
+          0,
+          2451,
+          7,
+          14
+        ],
+        [
+          0,
+          2465,
+          11,
+          14
+        ],
+        [
+          0,
+          2479,
+          8,
+          14
+        ],
+        [
+          0,
+          2493,
+          9,
+          14
+        ],
+        [
+          0,
+          2507,
+          9,
+          14
+        ],
+        [
+          0,
+          2521,
+          9,
+          14
+        ],
+        [
+          0,
+          2535,
+          9,
+          14
+        ],
+        [
+          0,
+          2549,
+          9,
+          14
+        ],
+        [
+          0,
+          2563,
+          9,
+          14
+        ],
+        [
+          0,
+          2577,
+          9,
+          14
+        ],
+        [
+          0,
+          2591,
+          9,
+          14
+        ],
+        [
+          0,
+          2605,
+          9,
+          14
+        ],
+        [
+          0,
+          2619,
+          11,
+          14
+        ],
+        [
+          0,
+          2633,
+          9,
+          14
+        ],
+        [
+          0,
+          2647,
+          9,
+          14
+        ],
+        [
+          0,
+          2661,
+          11,
+          14
+        ],
+        [
+          0,
+          2675,
+          11,
+          14
+        ],
+        [
+          0,
+          2689,
+          11,
+          14
+        ],
+        [
+          0,
+          2703,
+          11,
+          14
+        ],
+        [
+          0,
+          2717,
+          11,
+          14
+        ],
+        [
+          0,
+          2731,
+          11,
+          14
+        ],
+        [
+          0,
+          2745,
+          8,
+          14
+        ],
+        [
+          0,
+          2759,
+          9,
+          14
+        ],
+        [
+          0,
+          2773,
+          9,
+          14
+        ],
+        [
+          0,
+          2787,
+          8,
+          14
+        ],
+        [
+          0,
+          2801,
+          8,
+          14
+        ],
+        [
+          0,
+          2815,
+          9,
+          14
+        ],
+        [
+          0,
+          2829,
+          9,
+          14
+        ],
+        [
+          0,
+          2843,
+          9,
+          14
+        ],
+        [
+          0,
+          2857,
+          9,
+          14
+        ],
+        [
+          0,
+          2871,
+          9,
+          14
+        ],
+        [
+          0,
+          2885,
+          9,
+          14
+        ],
+        [
+          0,
+          2899,
+          11,
+          14
+        ],
+        [
+          0,
+          2913,
+          11,
+          14
+        ],
+        [
+          0,
+          2927,
+          11,
+          14
+        ],
+        [
+          0,
+          2941,
+          11,
+          14
+        ],
+        [
+          0,
+          2955,
+          11,
+          14
+        ],
+        [
+          0,
+          2969,
+          11,
+          14
+        ],
+        [
+          0,
+          2983,
+          8,
+          14
+        ],
+        [
+          0,
+          2997,
+          8,
+          14
+        ],
+        [
+          0,
+          3011,
+          8,
+          14
+        ],
+        [
+          0,
+          3025,
+          8,
+          14
+        ],
+        [
+          0,
+          3039,
+          8,
+          14
+        ],
+        [
+          0,
+          3053,
+          8,
+          14
+        ],
+        [
+          0,
+          3067,
+          8,
+          14
+        ],
+        [
+          0,
+          3081,
+          8,
+          14
+        ],
+        [
+          0,
+          3095,
+          8,
+          14
+        ],
+        [
+          0,
+          3109,
+          12,
+          14
+        ]
+      ],
+      "spacing": -1,
+      "source_entry": "font/tahoma_8b",
+      "source_sha256": "e3cd4a35158d8985bbde7d5d8ec87cdc541f0998e99976a2bd3746ccd5143b22"
+    }
+  },
+  "evidence": {
+    "frame": {
+      "source": "java",
+      "class_entry": "nameEJ.class",
+      "class_sha256": "0af0b17a9d017053d61d75ded77836050bc5437bc9516a87528252cefd835303",
+      "decompile": "CFR 0.152 --renamedupmembers true; Java Unicode escapes decoded; line numbers refer to this decompilation",
+      "excerpts": [
+        {
+          "lines": [
+            141,
+            163
+          ],
+          "text": "        if (nameCX.var_boolean_f) {\n            nameGE2.a(nameCX.var_javax_microedition_lcdui_Image_arr_a[0], n - 4, n2 - 3, 20);\n            nameGE2.a(nameCX.var_javax_microedition_lcdui_Image_arr_a[0], 0, 0, nameCX.var_int_l, nameCX.var_int_m, 2, n + n3 + 4, n2 - 3, nameDP.c);\n            nameGE2.a(nameCX.var_javax_microedition_lcdui_Image_arr_a[0], 0, 0, nameCX.var_int_l, nameCX.var_int_m, 1, n - 4, n2 + n4 + 3, nameDP.e);\n            nameGE2.a(nameCX.var_javax_microedition_lcdui_Image_arr_a[0], 0, 0, nameCX.var_int_l, nameCX.var_int_m, 3, n + n3 + 4, n2 + n4 + 3, nameDP.f);\n            nameGE2.a(nameCX.var_javax_microedition_lcdui_Image_arr_a[1], n + n3 / 2, n2 - 4, nameDP.a);\n        }\n    }\n\n    public static void b(int n, int n2, int n3, int n4, nameGE nameGE2) {\n        nameGE2.a(0);\n        nameGE2.b(n - 2, n2 - 2, n3 + 3, n4 + 3);\n        nameGE2.a(0xD4D4D4);\n        nameGE2.b(n - 1, n2 - 1, n3 + 1, n4 + 1);\n        nameGE2.a(5720393);\n        nameGE2.b(n, n2, n3 - 1, n4 - 1);\n        if (nameCX.var_boolean_f) {\n            nameGE2.a(nameCX.var_javax_microedition_lcdui_Image_arr_a[0], n - 4, n2 - 3, 20);\n            nameGE2.a(nameCX.var_javax_microedition_lcdui_Image_arr_a[0], 0, 0, nameCX.var_int_l, nameCX.var_int_m, 2, n + n3 + 4, n2 - 3, nameDP.c);\n            nameGE2.a(nameCX.var_javax_microedition_lcdui_Image_arr_a[0], 0, 0, nameCX.var_int_l, nameCX.var_int_m, 1, n - 4, n2 + n4 + 3, nameDP.e);\n            nameGE2.a(nameCX.var_javax_microedition_lcdui_Image_arr_a[0], 0, 0, nameCX.var_int_l, nameCX.var_int_m, 3, n + n3 + 4, n2 + n4 + 3, nameDP.f);\n            nameGE2.a(nameCX.var_javax_microedition_lcdui_Image_arr_a[1], n + n3 / 2, n2 - 4, nameDP.a);\n        }"
+        }
+      ]
+    },
+    "bitmap-font": {
+      "source": "java",
+      "class_entry": "nameGA.class",
+      "class_sha256": "6d249c76188e9415c55bfcba8d1b0c54153351bdbcfe9ce5ce875868d419e7f2",
+      "decompile": "CFR 0.152 --renamedupmembers true; Java Unicode escapes decoded; line numbers refer to this decompilation",
+      "excerpts": [
+        {
+          "lines": [
+            40,
+            58
+          ],
+          "text": "        try {\n            this.var_java_lang_String_a = string;\n            this.var_int_a = n;\n            this.var_java_lang_String_c = string2;\n            string = null;\n            this.void_a();\n            try {\n                DataInputStream dataInputStream = new DataInputStream(this.getClass().getResourceAsStream(string3));\n                this.var_int_arr_arr_a = new int[dataInputStream.readShort()][];\n                for (int i = 0; i < this.var_int_arr_arr_a.length; ++i) {\n                    int n2;\n                    this.var_int_arr_arr_a[i] = new int[4];\n                    this.var_int_arr_arr_a[i][0] = dataInputStream.readShort();\n                    this.var_int_arr_arr_a[i][1] = dataInputStream.readShort();\n                    this.var_int_arr_arr_a[i][2] = dataInputStream.readShort();\n                    this.var_int_arr_arr_a[i][3] = dataInputStream.readShort();\n                    this.var_int_b = n2 = this.var_int_arr_arr_a[i][3];\n                }\n            }"
+        },
+        {
+          "lines": [
+            82,
+            104
+          ],
+          "text": "            int n2 = this.var_java_lang_String_a.indexOf(string.charAt(i));\n            if (n2 == -1) {\n                n2 = 0;\n            }\n            n += this.var_int_arr_arr_a[n2][2] + this.var_int_a;\n        }\n        return n;\n    }\n\n    public final void a(nameGE nameGE2, String string, int n, int n2, int n3) {\n        int n4 = string.length();\n        n3 = n3 == 0 ? n : (n3 == 1 ? n - this.a(string) : n - (this.a(string) >> 1));\n        for (int i = 0; i < n4; ++i) {\n            n = this.var_java_lang_String_a.indexOf(string.charAt(i));\n            if (n == -1) {\n                n = 0;\n            }\n            if (n >= 0) {\n                nameGE2.a(this.var_javax_microedition_lcdui_Image_a, this.var_int_arr_arr_a[n][0], this.var_int_arr_arr_a[n][1], this.var_int_arr_arr_a[n][2], this.var_int_arr_arr_a[n][3], 0, n3, n2, 20);\n            }\n            n3 += this.var_int_arr_arr_a[n][2] + this.var_int_a;\n        }\n    }"
+        },
+        {
+          "lines": [
+            159,
+            175
+          ],
+          "text": "        var_java_lang_String_b = \" 0123456789+-*='_?.,<>/[]{}!@#$%^&*():aáàảãạâấầẩẫậăắằẳẵặbcdđeéèẻẽẹêếềểễệfghiíìỉĩịjklmnoóòỏõọôốồổỗộơớờởỡợpqrstuúùủũụưứừửữựvxyýỳỷỹỵzwAÁÀẢÃẠĂẰẮẲẴẶÂẤẦẨẪẬBCDĐEÉÈẺẼẸÊẾỀỂỄỆFGHIÍÌỈĨỊJKLMNOÓÒỎÕỌÔỐỒỔỖỘƠỚỜỞỠỢPQRSTUÚÙỦŨỤƯỨỪỬỮỰVXYÝỲỶỸỴZW\";\n        var_nameGA_a = new nameGA(var_java_lang_String_b, \"/font/tahoma_7b_red.png\", \"/font/tahoma_7b\", 0);\n        var_nameGA_b = new nameGA(var_java_lang_String_b, \"/font/tahoma_7b_blue.png\", \"/font/tahoma_7b\", 0);\n        var_nameGA_c = new nameGA(var_java_lang_String_b, \"/font/tahoma_7b_purple.png\", \"/font/tahoma_7b\", 0);\n        d = new nameGA(var_java_lang_String_b, \"/font/tahoma_7b_yellow.png\", \"/font/tahoma_7b\", 0);\n        e = new nameGA(var_java_lang_String_b, \"/font/tahoma_7b_white.png\", \"/font/tahoma_7b\", 0);\n        f = new nameGA(var_java_lang_String_b, \"/font/tahoma_7b_green.png\", \"/font/tahoma_7b\", 0);\n        g = new nameGA(var_java_lang_String_b, \"/font/tahoma_7.png\", \"/font/tahoma_7\", 0);\n        h = new nameGA(var_java_lang_String_b, \"/font/tahoma_7_blue1.png\", \"/font/tahoma_7\", 0);\n        i = new nameGA(var_java_lang_String_b, \"/font/tahoma_7_white.png\", \"/font/tahoma_7\", 0);\n        j = new nameGA(var_java_lang_String_b, \"/font/tahoma_7_yellow.png\", \"/font/tahoma_7\", 0);\n        k = new nameGA(var_java_lang_String_b, \"/font/tahoma_7_grey.png\", \"/font/tahoma_7\", 0);\n        l = new nameGA(var_java_lang_String_b, \"/font/tahoma_7_red.png\", \"/font/tahoma_7\", 0);\n        m = new nameGA(var_java_lang_String_b, \"/font/tahoma_7_blue.png\", \"/font/tahoma_7\", 0);\n        n = new nameGA(var_java_lang_String_b, \"/font/tahoma_7_green.png\", \"/font/tahoma_7\", 0);\n        o = new nameGA(var_java_lang_String_b, \"/font/tahoma_8b.png\", \"/font/tahoma_8b\", -1);\n        p = new nameGA(\" 0123456789+-\", \"/font/number_yellow.png\", \"/font/number\", 0);"
+        }
+      ]
+    },
+    "hud-bars": {
+      "source": "java",
+      "class_entry": "nameBS.class",
+      "class_sha256": "dd6ab121db213058c0890571a9a384ab9c2c690252709cc52677c9239c7d0178",
+      "decompile": "CFR 0.152 --renamedupmembers true; Java Unicode escapes decoded; line numbers refer to this decompilation",
+      "excerpts": [
+        {
+          "lines": [
+            4039,
+            4079
+          ],
+          "text": "                                    catch (Exception exception) {\n                                        // empty catch block\n                                    }\n                                    object3 = nameGE2;\n                                    if (nameCX.var_boolean_f) {\n                                        nameBS.b(nameGE2);\n                                        this.al();\n                                        n = nameBK.nameBK_a().var_int_q * aS / nameBK.nameBK_a().var_int_s;\n                                        n3 = nameBK.nameBK_a().var_int_o * aT / nameBK.nameBK_a().var_int_p;\n                                        int n6 = (int)(nameBK.nameBK_a().var_long_d * (long)aU / var_long_arr_a[nameBK.nameBK_a().var_int_n]);\n                                        if (n > aS) {\n                                            n = 0;\n                                        }\n                                        nameGE2.a(-10585344);\n                                        nameGE2.c(0, aR - 10, aU, 3);\n                                        nameGE2.a(-10427136);\n                                        nameGE2.c(0, aR - 10, n6, 3);\n                                        nameGE2.a(-9756672);\n                                        nameGE2.c(0, aR - 10, aU, 1);\n                                        nameGE2.c(0, aR - 7, aU, 1);\n                                        for (n2 = 0; n2 < 10; ++n2) {\n                                            ((nameGE)object3).c(n2 * aU / 10 - 1, aR - 10, 1, 3);\n                                        }\n                                        ((nameGE)object3).a(-1769452);\n                                        ((nameGE)object3).a(var_javax_microedition_lcdui_Image_m, aQ - 1, aR, 0);\n                                        ((nameGE)object3).c(aQ, aR, n, 9);\n                                        ((nameGE)object3).a(-16755227);\n                                        ((nameGE)object3).a(var_javax_microedition_lcdui_Image_m, aQ - 28, aR + 13, 0);\n                                        ((nameGE)object3).c(aQ, aR + 16, n3, 7);\n                                        ((nameGE)object3).a(var_javax_microedition_lcdui_Image_l, 0, aR - 7, 0);\n                                        nameGA.s.a((nameGE)object3, new StringBuilder().append(\"\").append(nameBK.nameBK_a().var_int_q).toString(), aQ + aS / 2 - 30, aR + 1, 0);\n                                        nameGA.s.a((nameGE)object3, new StringBuilder().append(\"\").append(nameBK.nameBK_a().var_int_o).toString(), aQ + aS / 2 - 30, aR + 15, 0);\n                                        nameGA.o.a((nameGE)object3, new StringBuilder().append(\"\").append(nameBK.nameBK_a().var_int_n).toString(), aQ - 27, aR + 1, 2);\n                                        long l = nameBK.nameBK_a().var_long_c > 0L ? nameBK.nameBK_a().var_long_c * 10000L / var_long_arr_a[nameBK.nameBK_a().var_int_n] : nameBK.nameBK_a().var_long_d * 10000L / var_long_arr_a[nameBK.nameBK_a().var_int_n];\n                                        n3 = (int)(l % 100L);\n                                        nameGA.i.a((nameGE)object3, new StringBuilder().append(nameBK.nameBK_a().var_long_c > 0L ? new StringBuilder().append(\"-\").append(l / 100L).toString() : new StringBuilder().append(\"\").append(l / 100L).toString()).append(\".\").append(n3 < 10 ? new StringBuilder().append(\"0\").append(n3).toString() : String.valueOf(n3)).append(\"%\").toString(), aQ - 27, aR + 13, 2);\n                                    }\n                                    if (nameBK.nameBK_a().var_boolean_c) break block175;\n                                    this.g(nameGE2);\n                                    nameBS.b(nameGE2);\n                                    this.f(nameGE2);"
+        }
+      ]
+    },
+    "hud-status-quest": {
+      "source": "java",
+      "class_entry": "nameBS.class",
+      "class_sha256": "dd6ab121db213058c0890571a9a384ab9c2c690252709cc52677c9239c7d0178",
+      "decompile": "CFR 0.152 --renamedupmembers true; Java Unicode escapes decoded; line numbers refer to this decompilation",
+      "excerpts": [
+        {
+          "lines": [
+            4739,
+            4770
+          ],
+          "text": "    private void g(nameGE nameGE2) {\n        try {\n            if (!(nameCX.var_nameDI_a.var_boolean_a || nameBJ.var_boolean_a || nameBS.boolean_e())) {\n                String string;\n                int n;\n                int n2;\n                int n3 = -7;\n                int n4 = 3;\n                if ((!nameCX.var_boolean_f || nameCX.var_boolean_f && !nameCX.var_boolean_g) && var_boolean_C) {\n                    n4 += 30;\n                }\n                if (nameCX.var_boolean_f) {\n                    n3 = 38 + nameDE.var_int_a;\n                    if (nameCX.var_boolean_h) {\n                        n3 += 35;\n                    }\n                }\n                nameGE2.a(-nameGE2.a(), -nameGE2.b());\n                if (nameCX.var_boolean_i) {\n                    int n5 = (int)(System.currentTimeMillis() / 1000L);\n                    for (n2 = 0; n2 < nameBK.nameBK_a().var_nameBU_d.size(); ++n2) {\n                        nameAW nameAW2 = (nameAW)nameBK.nameBK_a().var_nameBU_d.elementAt(n2);\n                        nameDO.a(nameGE2, nameAW2.var_nameAX_a.var_int_a, n4 + 13 + (n2 * 13 << 1), n3 + 27, 0, 33);\n                        int n6 = n5 - nameAW2.var_int_a;\n                        int n7 = nameAW2.b - (n5 - nameAW2.var_int_a);\n                        n = nameAW2.b - n6;\n                        if (n7 < 0) continue;\n                        nameGA.i.a(nameGE2, nameDW.java_lang_String_a(n), n4 + 13 + (n2 * 13 << 1), n3 + 28, 2, nameGA.k);\n                    }\n                    n = this.var_int_D - (n5 - this.var_int_E);\n                    if (nameBK.nameBK_a().var_nameBU_d.size() > 0) {\n                        n3 += 27;"
+        },
+        {
+          "lines": [
+            4840,
+            4864
+          ],
+          "text": "                } else if (nameBK.nameBK_a().var_boolean_a) {\n                    if (nameBK.nameBK_a().var_nameEY_a == null) {\n                        byte by = nameBS.byte_a();\n                        n2 = by;\n                        if (by >= 0) {\n                            string = new StringBuilder().append(nameCP.cF).append(\" \").append(nameDQ.var_java_lang_String_arr_a[n2]).toString();\n                            nameGA.i.a(nameGE2, string, n4, n3 += 12, 0, nameGA.k);\n                        }\n                    } else {\n                        String string6 = nameBK.nameBK_a().var_nameEY_a.c[nameBK.nameBK_a().var_nameEY_a.var_int_a];\n                        n = 0;\n                        while (string6 == null) {\n                            string6 = nameBK.nameBK_a().var_nameEY_a.c[nameBK.nameBK_a().var_nameEY_a.var_int_a - ++n];\n                        }\n                        if (nameBK.nameBK_a().var_nameEY_a.var_short_arr_a[nameBK.nameBK_a().var_nameEY_a.var_int_a] != -1) {\n                            string6 = new StringBuilder().append(string6).append(\" \").append(nameBK.nameBK_a().var_nameEY_a.var_short_a).append(\"/\").append(nameBK.nameBK_a().var_nameEY_a.var_short_arr_a[nameBK.nameBK_a().var_nameEY_a.var_int_a]).toString();\n                        }\n                        if (nameCX.var_int_f > 0 && nameCX.var_int_e % 10 > 4) {\n                            nameGA.j.a(nameGE2, string6, n4, n3 += 12, 0, nameGA.k);\n                        } else {\n                            nameGA.i.a(nameGE2, string6, n4, n3 += 12, 0, nameGA.k);\n                        }\n                    }\n                }\n                if (nameBK.nameBK_a().var_nameDK_a != null) {"
+        }
+      ]
+    },
+    "hud-skills": {
+      "source": "java",
+      "class_entry": "nameBS.class",
+      "class_sha256": "dd6ab121db213058c0890571a9a384ab9c2c690252709cc52677c9239c7d0178",
+      "decompile": "CFR 0.152 --renamedupmembers true; Java Unicode escapes decoded; line numbers refer to this decompilation",
+      "excerpts": [
+        {
+          "lines": [
+            4969,
+            4998
+          ],
+          "text": "    private void i(nameGE nameGE2) {\n        if (!(nameCX.var_nameBQ_a != null || nameCO.var_nameCO_a != null || nameCX.var_nameDI_a.var_boolean_a || nameBS.boolean_e() || ((nameDV)this).c == this.var_nameBBB_a || nameCX.var_boolean_f && nameBK.nameBK_a().var_nameBU_b.size() < 2 || !var_boolean_C)) {\n            for (int i = 0; i < var_nameER_arr_a.length; ++i) {\n                if (nameCX.var_boolean_h) {\n                    nameBS.var_int_arr_t[i] = nameDE.var_int_a > 0 ? 55 + nameDE.var_int_a : 55;\n                }\n                if (nameCX.var_boolean_f && nameCX.var_boolean_g) {\n                    nameGE2.a(var_javax_microedition_lcdui_Image_y, aI + var_int_arr_s[i] - 1, var_int_arr_t[i] - 1, 0);\n                } else {\n                    nameGE2.a(0xFFCC88);\n                    nameGE2.b(aI + var_int_arr_s[i] - 1, var_int_arr_t[i] - 1, 25, 25);\n                }\n                nameER nameER2 = var_nameER_arr_a[i];\n                if (i == this.var_int_ap && !nameBS.boolean_b() && nameCX.var_int_e % 10 > 5) {\n                    nameGE2.a(0xFFFFFF);\n                    nameGE2.c(aI + var_int_arr_s[i] + 1, var_int_arr_t[i] + 1, 22, 22);\n                } else if (!nameCX.var_boolean_f) {\n                    nameGE2.a(0);\n                    nameGE2.c(aI + var_int_arr_s[i], var_int_arr_t[i], 24, 24);\n                }\n                if (nameER2 == null) continue;\n                if (nameER2 == nameBK.nameBK_a().var_nameER_a) {\n                    nameGE2.a(0xFF0000);\n                    nameGE2.b(aI + var_int_arr_s[i] - 1, var_int_arr_t[i] - 1, 25, 25);\n                }\n                nameER2.a(aI + var_int_arr_s[i] + 12, var_int_arr_t[i] + 12, nameGE2);\n            }\n        }\n    }\n"
+        }
+      ]
+    },
+    "cooldown": {
+      "source": "java",
+      "class_entry": "nameER.class",
+      "class_sha256": "f19723e92d6af9e7dd007f2ca4b249c0f315afae0c71c7edc43c519ebfd288f1",
+      "decompile": "CFR 0.152 --renamedupmembers true; Java Unicode escapes decoded; line numbers refer to this decompilation",
+      "excerpts": [
+        {
+          "lines": [
+            1,
+            49
+          ],
+          "text": "/*\n * Decompiled with CFR 0.152.\n */\npublic final class nameER {\n    public nameEW var_nameEW_a;\n    public short var_short_a;\n    public int var_int_a;\n    public int b;\n    public int c;\n    public long var_long_a;\n    public int d;\n    public int e;\n    public int f;\n    public int g;\n    public nameET[] var_nameET_arr_a;\n    public boolean var_boolean_a = false;\n\n    public final void a(int n, int n2, nameGE nameGE2) {\n        nameDO.a(nameGE2, this.var_nameEW_a.c, n, n2, 0, nameDP.g);\n        long l = System.currentTimeMillis() - this.var_long_a;\n        if (l < (long)this.c) {\n            nameGE2.a(0x333333);\n            if (this.var_boolean_a && nameCX.var_int_e % 6 > 2) {\n                nameGE2.a(0x444444);\n            }\n            int n3 = (int)(l * 18L / (long)this.c);\n            nameGE2.c(n - 9, n2 - 9 + n3, 18, 18 - n3);\n        } else {\n            this.var_boolean_a = false;\n        }\n    }\n\n    public final boolean boolean_a() {\n        return System.currentTimeMillis() - this.var_long_a < (long)this.c;\n    }\n\n    public final int int_a() {\n        return nameGM.var_boolean_h ? nameGM.var_int_i : this.d;\n    }\n\n    public final int b() {\n        return nameGM.var_boolean_i ? nameGM.var_int_j : this.e;\n    }\n\n    public final int c() {\n        return nameGM.var_boolean_j ? nameGM.var_int_k : this.f;\n    }\n}\n"
+        }
+      ]
+    },
+    "inventory": {
+      "source": "java",
+      "class_entry": "nameBS.class",
+      "class_sha256": "dd6ab121db213058c0890571a9a384ab9c2c690252709cc52677c9239c7d0178",
+      "decompile": "CFR 0.152 --renamedupmembers true; Java Unicode escapes decoded; line numbers refer to this decompilation",
+      "excerpts": [
+        {
+          "lines": [
+            8566,
+            8597
+          ],
+          "text": "    private void a(nameGE nameGE2, nameAO[] nameAOArray) {\n        int n;\n        int n2;\n        be = nameAOArray.length / bd;\n        var_nameAY_a.a(be, var_int_ag, aY, aZ, bd * var_int_ag, 5 * var_int_ag, true, 6);\n        var_nameAY_a.a(nameGE2, aY, aZ, nameBS.var_nameAY_a.e + 2, nameBS.var_nameAY_a.f + 2);\n        for (n2 = 0; n2 < be; ++n2) {\n            for (n = 0; n < bd; ++n) {\n                nameDO.a(nameGE2, 154, aY + n * var_int_ag + var_int_ag / 2, aZ + n2 * var_int_ag + var_int_ag / 2, 0, 3);\n                nameGE2.a(0xBB6611);\n                nameGE2.b(aY + n * var_int_ag, aZ + n2 * var_int_ag, var_int_ag, var_int_ag);\n            }\n        }\n        for (n2 = 0; n2 < nameAOArray.length; ++n2) {\n            nameAO nameAO2 = nameAOArray[n2];\n            if (nameAO2 == null) continue;\n            int n3 = nameAO2.var_int_b / bd;\n            int n4 = nameAO2.var_int_b - n3 * bd;\n            this.a(nameGE2, nameAO2, aY + n4 * var_int_ag, aZ + n3 * var_int_ag);\n            if (nameAO2.var_int_c <= 1) continue;\n            nameGA.p.a(nameGE2, new StringBuilder().append(\"\").append(nameAO2.var_int_c).toString(), aY + n4 * var_int_ag + var_int_ag, aZ + n3 * var_int_ag + var_int_ag - nameGA.p.int_a(), 1);\n        }\n        if (var_int_ah > 0 && var_int_r >= 0) {\n            n2 = var_int_r / bd;\n            n = var_int_r - n2 * bd;\n            nameGE2.a(0xFFFFFF);\n            nameGE2.b(aY + n * var_int_ag, aZ + n2 * var_int_ag, var_int_ag, var_int_ag);\n            nameBS.a(aY + n * var_int_ag, aZ + n2 * var_int_ag, nameGE2);\n        }\n    }\n\n    private static void a(nameGE nameGE2, short[] sArray) {"
+        }
+      ]
+    },
+    "equipment": {
+      "source": "java",
+      "class_entry": "nameBS.class",
+      "class_sha256": "dd6ab121db213058c0890571a9a384ab9c2c690252709cc52677c9239c7d0178",
+      "decompile": "CFR 0.152 --renamedupmembers true; Java Unicode escapes decoded; line numbers refer to this decompilation",
+      "excerpts": [
+        {
+          "lines": [
+            5081,
+            5145
+          ],
+          "text": "    private void j(nameGE var1_1) {\n        block72: {\n            if (nameBS.var_int_t != 4) break block72;\n            var1_1.a(-var1_1.a(), -var1_1.b());\n            nameEJ.a(nameBS.var_int_L, nameBS.var_int_K, nameBS.var_int_M, nameBS.var_int_N, var1_1);\n            var1_1.a(nameEJ.a);\n            nameBS.a(var1_1, nameCP.var_java_lang_String_arr_h[nameBS.var_int_t], true);\n            if (nameBS.var_nameBK_a.var_nameAO_arr_c == null) {\n                nameCX.a(nameBS.var_int_L + 90, nameBS.var_int_K + 75, var1_1);\n                nameGA.e.a(var1_1, nameCP.var_java_lang_String_x, nameBS.var_int_L + nameBS.var_int_M / 2, nameBS.var_int_K + 90, 2);\n                return;\n            }\n            var1_1.a(13606712);\n            var1_1.b(nameBS.var_int_L + 33, nameBS.var_int_K + (nameCX.var_boolean_i != false ? 87 : 34), nameBS.var_int_M - 67, nameCX.var_boolean_i != false ? 76 : 128);\n            var2_2 = nameBS.var_int_ag - 2;\n            var3_3 = 0;\n            for (var4_4 = 0; var4_4 < 16; ++var4_4) {\n                if (var4_4 != 0 && var4_4 != 2 && var4_4 != 4 && var4_4 != 6 && var4_4 != 8) {\n                    if (var4_4 != 1 && var4_4 != 3 && var4_4 != 5 && var4_4 != 7 && var4_4 != 9) {\n                        if (var4_4 != 9 && var4_4 != 10 && var4_4 != 11 && var4_4 != 12 && var4_4 != 13 && var4_4 != 14 && var4_4 != 15) continue;\n                        var5_5 = nameBS.var_int_L + 4 + 1 + var3_3 * (var2_2 + 2);\n                        var6_6 = nameBS.var_int_K + 35 + var2_2 * 5 + 1;\n                        var1_1.a(0);\n                        var1_1.c(var5_5, nameBS.var_int_K + 35 + var2_2 * 5 + 1, var2_2 - 1, var2_2 - 1);\n                        if (nameBS.bD == 0) {\n                            if (nameCP.var_java_lang_String_arr_arr_b[var4_4].length > 1) {\n                                nameGA.k.a(var1_1, nameCP.var_java_lang_String_arr_arr_b[var4_4][0], var5_5 + var2_2 / 2, var6_6 + 2, 2);\n                                nameGA.k.a(var1_1, nameCP.var_java_lang_String_arr_arr_b[var4_4][1], var5_5 + var2_2 / 2, var6_6 + 2 + 9, 2);\n                            } else {\n                                nameGA.k.a(var1_1, nameCP.var_java_lang_String_arr_arr_b[var4_4][0], var5_5 + var2_2 / 2, var6_6 + 2 + 5, 2);\n                            }\n                        }\n                        ++var3_3;\n                        continue;\n                    }\n                    var1_1.a(0);\n                    var1_1.c(nameBS.var_int_L + nameBS.var_int_M - var2_2 - 4, nameBS.var_int_K + 35 + var4_4 / 2 * var2_2 + 1, var2_2 - 1, var2_2 - 1);\n                    if (nameBS.bD != 0) continue;\n                    if (nameCP.var_java_lang_String_arr_arr_b[var4_4].length > 1) {\n                        nameGA.k.a(var1_1, nameCP.var_java_lang_String_arr_arr_b[var4_4][0], nameBS.var_int_L + nameBS.var_int_M - var2_2 / 2 - 4, nameBS.var_int_K + 36 + var4_4 / 2 * var2_2 + 2, 2);\n                        nameGA.k.a(var1_1, nameCP.var_java_lang_String_arr_arr_b[var4_4][1], nameBS.var_int_L + nameBS.var_int_M - var2_2 / 2 - 4, nameBS.var_int_K + 36 + var4_4 / 2 * var2_2 + 2 + 9, 2);\n                        continue;\n                    }\n                    nameGA.k.a(var1_1, nameCP.var_java_lang_String_arr_arr_b[var4_4][0], nameBS.var_int_L + nameBS.var_int_M - var2_2 / 2 - 4, nameBS.var_int_K + 36 + var4_4 / 2 * var2_2 + 2 + 5, 2);\n                    continue;\n                }\n                var1_1.a(0);\n                var1_1.c(nameBS.var_int_L + 4 + 1, nameBS.var_int_K + 35 + var4_4 / 2 * var2_2 + 1, var2_2 - 1, var2_2 - 1);\n                if (nameBS.bD != 0) continue;\n                if (nameCP.var_java_lang_String_arr_arr_b[var4_4].length > 1) {\n                    nameGA.k.a(var1_1, nameCP.var_java_lang_String_arr_arr_b[var4_4][0], nameBS.var_int_L + 7 + 11, nameBS.var_int_K + 36 + var4_4 / 2 * var2_2 + 2, 2);\n                    nameGA.k.a(var1_1, nameCP.var_java_lang_String_arr_arr_b[var4_4][1], nameBS.var_int_L + 7 + 11, nameBS.var_int_K + 36 + var4_4 / 2 * var2_2 + 2 + 9, 2);\n                    continue;\n                }\n                nameGA.k.a(var1_1, nameCP.var_java_lang_String_arr_arr_b[var4_4][0], nameBS.var_int_L + 7 + 11, nameBS.var_int_K + 36 + var4_4 / 2 * var2_2 + 2 + 5, 2);\n            }\n            if (nameBS.bD == 0) {\n                for (var4_4 = 0; var4_4 < 16; ++var4_4) {\n                    var7_7 = nameBS.var_nameBK_a.var_nameAO_arr_c[var4_4];\n                    if (var7_7 == null) continue;\n                    if (var7_7.var_nameAE_a == null) {\n                        var7_7.var_nameAE_a = nameBS.var_nameAE_arr_a[56];\n                    }\n                    if (var7_7.var_int_b != 0 && var7_7.var_int_b != 2 && var7_7.var_int_b != 4 && var7_7.var_int_b != 6 && var7_7.var_int_b != 8 && var7_7.var_int_b != 10) {\n                        if (var7_7.var_int_b != 1 && var7_7.var_int_b != 3 && var7_7.var_int_b != 5 && var7_7.var_int_b != 7 && var7_7.var_int_b != 9) {"
+        }
+      ]
+    },
+    "npc-menu": {
+      "source": "java",
+      "class_entry": "nameDI.class",
+      "class_sha256": "1a0cc74158e17a6357bf70aedbeda4d4b95c0726197a885b6350e1c3f2a234d7",
+      "decompile": "CFR 0.152 --renamedupmembers true; Java Unicode escapes decoded; line numbers refer to this decompilation",
+      "excerpts": [
+        {
+          "lines": [
+            218,
+            250
+          ],
+          "text": "    public final void a(nameGE nameGE2) {\n        try {\n            nameGE2.a(-nameGE2.a(), -nameGE2.b());\n            nameGE2.a(-h, 0);\n            if (nameCX.var_boolean_f) {\n                for (int i = 0; i < this.var_nameBU_a.size(); ++i) {\n                    if (i == this.var_int_a) {\n                        nameGE2.a(var_javax_microedition_lcdui_Image_b, this.var_int_b + i * this.var_int_d + 1, this.f + 1, 0);\n                    } else {\n                        nameGE2.a(var_javax_microedition_lcdui_Image_a, this.var_int_b + i * this.var_int_d + 1, this.f + 1, 0);\n                    }\n                    String[] stringArray = ((nameBBB)this.var_nameBU_a.elementAt((int)i)).var_java_lang_String_arr_a;\n                    if (((nameBBB)this.var_nameBU_a.elementAt((int)i)).var_java_lang_String_arr_a == null) {\n                        stringArray = new String[]{((nameBBB)this.var_nameBU_a.elementAt((int)i)).var_java_lang_String_a};\n                    }\n                    int n = this.f + (this.e - stringArray.length * 14) / 2 + 1;\n                    for (int j = 0; j < stringArray.length; ++j) {\n                        if (nameBS.var_boolean_b) {\n                            if (nameCY.nameCY_a().boolean_a(stringArray[j])) {\n                                if (nameCX.var_int_e % 10 > 5) {\n                                    nameGA.l.a(nameGE2, stringArray[j], this.var_int_b + i * this.var_int_d + this.var_int_d / 2 - 2, n + j * 14, 2);\n                                    continue;\n                                }\n                                nameGA.j.a(nameGE2, stringArray[j], this.var_int_b + i * this.var_int_d + this.var_int_d / 2 - 2, n + j * 14, 2);\n                                continue;\n                            }\n                            nameGA.j.a(nameGE2, stringArray[j], this.var_int_b + i * this.var_int_d + this.var_int_d / 2 - 2, n + j * 14, 2);\n                            continue;\n                        }\n                        nameGA.j.a(nameGE2, stringArray[j], this.var_int_b + i * this.var_int_d + this.var_int_d / 2 - 2, n + j * 14, 2);\n                    }\n                }\n            } else {"
+        }
+      ]
+    },
+    "dialogue": {
+      "source": "java",
+      "class_entry": "nameCO.class",
+      "class_sha256": "1235e9099f19b1e447a459d6cae6ce0a082b68fa5d2d27b67253cccf11ac8f9d",
+      "decompile": "CFR 0.152 --renamedupmembers true; Java Unicode escapes decoded; line numbers refer to this decompilation",
+      "excerpts": [
+        {
+          "lines": [
+            63,
+            80
+          ],
+          "text": "        if (this.var_nameBK_a != null && this.var_nameBK_a.var_nameCO_a != null && this.var_nameBK_a.var_nameCO_a != this || this.var_nameBK_a != null && this.var_nameBK_a.var_nameCO_a == null || this.var_int_b == 0) {\n            nameBC.c.removeElement(this);\n            nameBC.a.removeElement(this);\n        }\n    }\n\n    public final void a(nameGE nameGE2) {\n        int n = this.d;\n        int n2 = this.e;\n        nameGE2.a(0xFFFFFF);\n        nameGE2.b(n - this.var_int_a / 2 - 1, n2 - this.f - 15 + this.c - this.var_java_lang_String_arr_a.length * 12 - 10, this.var_int_a + 2, (this.var_java_lang_String_arr_a.length + 1) * 12 + 1, 12, 12);\n        nameGE2.a(0);\n        nameGE2.a(n - this.var_int_a / 2 - 1, n2 - this.f - 15 + this.c - this.var_java_lang_String_arr_a.length * 12 - 10, this.var_int_a + 1, (this.var_java_lang_String_arr_a.length + 1) * 12, 12, 12);\n        nameDO.a(nameGE2, 941, n - 3, n2 - this.f - 15 + this.c + 2, 0, 17);\n        for (int i = 0; i < this.var_java_lang_String_arr_a.length; ++i) {\n            nameGA.g.a(nameGE2, this.var_java_lang_String_arr_a[i], n, n2 - this.f - 15 + this.c + i * 12 - this.var_java_lang_String_arr_a.length * 12 - 4, 2);\n        }\n    }"
+        }
+      ]
+    },
+    "quest-detail": {
+      "source": "java",
+      "class_entry": "nameBS.class",
+      "class_sha256": "dd6ab121db213058c0890571a9a384ab9c2c690252709cc52677c9239c7d0178",
+      "decompile": "CFR 0.152 --renamedupmembers true; Java Unicode escapes decoded; line numbers refer to this decompilation",
+      "excerpts": [
+        {
+          "lines": [
+            10623,
+            10692
+          ],
+          "text": "                        ++n;\n                    }\n                    ++n2;\n                }\n            }\n            nameBS.m(nameGE2);\n        }\n    }\n\n    private void L(nameGE nameGE2) {\n        if (var_boolean_x) {\n            var_int_ai = 0;\n            nameBS.b(nameGE2);\n            nameEJ.a(var_int_L, var_int_K, var_int_M, var_int_N, nameGE2);\n            nameBS.a(nameGE2, nameCP.var_java_lang_String_arr_R[var_int_t], false);\n            aY = var_int_L + 10;\n            aZ = var_int_K + 32;\n            if (var_int_t == 0) {\n                boolean bl = false;\n                var_nameAY_a.a(var_int_ai, 12, var_int_L, var_int_K + 32, var_int_M, var_int_N - 40, true, 1);\n                var_nameAY_a.a(nameGE2);\n                if (nameBK.nameBK_a().var_nameEY_a != null) {\n                    int n;\n                    int n2;\n                    for (n2 = 0; n2 < nameBK.nameBK_a().var_nameEY_a.var_java_lang_String_arr_a.length; ++n2) {\n                        this.bf = aZ;\n                        nameGA.e.a(nameGE2, nameBK.nameBK_a().var_nameEY_a.var_java_lang_String_arr_a[n2], aY, this.bf, 0);\n                        ++var_int_ai;\n                    }\n                    n2 = 0;\n                    for (n = 0; n < nameBK.nameBK_a().var_nameEY_a.c.length; ++n) {\n                        nameGA nameGA2;\n                        String string;\n                        if (nameBK.nameBK_a().var_nameEY_a.c[n] != null) {\n                            n2 = n;\n                            string = new StringBuilder().append(\"- \").append(nameBK.nameBK_a().var_nameEY_a.c[n]).toString();\n                            if (nameBK.nameBK_a().var_nameEY_a.var_short_arr_a[n] != -1) {\n                                if (nameBK.nameBK_a().var_nameEY_a.var_int_a == n) {\n                                    string = new StringBuilder().append(string).append(\" \").append(nameBK.nameBK_a().var_nameEY_a.var_short_a).append(\"/\").append(nameBK.nameBK_a().var_nameEY_a.var_short_arr_a[n]).toString();\n                                    if (nameBK.nameBK_a().var_nameEY_a.var_short_a == nameBK.nameBK_a().var_nameEY_a.var_short_arr_a[n]) {\n                                        nameGA.i.a(nameGE2, string, aY + 5, this.bf += 12, 0);\n                                    } else {\n                                        nameGA2 = nameGA.k;\n                                        if (!bl) {\n                                            bl = true;\n                                            nameGA2 = nameGA.j;\n                                        }\n                                        nameGA2.a(nameGE2, string, aY + 5, this.bf += 12, 0);\n                                    }\n                                } else if (nameBK.nameBK_a().var_nameEY_a.var_int_a > n) {\n                                    string = new StringBuilder().append(string).append(\" \").append(nameBK.nameBK_a().var_nameEY_a.var_short_arr_a[n]).append(\"/\").append(nameBK.nameBK_a().var_nameEY_a.var_short_arr_a[n]).toString();\n                                    nameGA.i.a(nameGE2, string, aY + 5, this.bf += 12, 0);\n                                } else {\n                                    string = new StringBuilder().append(string).append(\" 0/\").append(nameBK.nameBK_a().var_nameEY_a.var_short_arr_a[n]).toString();\n                                    nameGA2 = nameGA.k;\n                                    if (!bl) {\n                                        bl = true;\n                                        nameGA2 = nameGA.j;\n                                    }\n                                    nameGA2.a(nameGE2, string, aY + 5, this.bf += 12, 0);\n                                }\n                            } else if (nameBK.nameBK_a().var_nameEY_a.var_int_a > n) {\n                                nameGA.i.a(nameGE2, string, aY + 5, this.bf += 12, 0);\n                            } else {\n                                nameGA2 = nameGA.k;\n                                if (!bl) {\n                                    bl = true;\n                                    nameGA2 = nameGA.j;\n                                }\n                                nameGA2.a(nameGE2, string, aY + 5, this.bf += 12, 0);"
+        },
+        {
+          "lines": [
+            10697,
+            10712
+          ],
+          "text": "                        if (nameBK.nameBK_a().var_nameEY_a.var_int_a > n) continue;\n                        string = new StringBuilder().append(\"- \").append(nameBK.nameBK_a().var_nameEY_a.c[n2]).toString();\n                        nameGA2 = nameGA.k;\n                        if (!bl) {\n                            bl = true;\n                            nameGA2 = nameGA.j;\n                        }\n                        nameGA2.a(nameGE2, string, aY + 5, this.bf, 0);\n                    }\n                    this.bf += 5;\n                    for (n = 0; n < nameBK.nameBK_a().var_nameEY_a.b.length; ++n) {\n                        nameGA.i.a(nameGE2, nameBK.nameBK_a().var_nameEY_a.b[n], aY, this.bf += 12, 0);\n                        ++var_int_ai;\n                    }\n                } else {\n                    String string;"
+        }
+      ]
+    },
+    "shop": {
+      "source": "java",
+      "class_entry": "nameBS.class",
+      "class_sha256": "dd6ab121db213058c0890571a9a384ab9c2c690252709cc52677c9239c7d0178",
+      "decompile": "CFR 0.152 --renamedupmembers true; Java Unicode escapes decoded; line numbers refer to this decompilation",
+      "excerpts": [
+        {
+          "lines": [
+            8654,
+            8700
+          ],
+          "text": "    private static void a(nameGE nameGE2, String[] stringArray, nameAO[] nameAOArray) {\n        try {\n            int n;\n            int n2;\n            nameBS.b(nameGE2);\n            nameBS.a(nameGE2, stringArray, true);\n            if (nameAOArray == null) {\n                nameCX.a(var_int_L + 90, var_int_K + 75, nameGE2);\n                nameGA.e.a(nameGE2, nameCP.var_java_lang_String_x, var_int_L + 90, var_int_K + 90, 2);\n                return;\n            }\n            be = nameAOArray.length <= 30 ? 5 : (nameAOArray.length % bd == 0 ? nameAOArray.length / bd : nameAOArray.length / bd + 1);\n            var_nameAY_a.a(be, var_int_ag, aY, aZ, bd * var_int_ag, 5 * var_int_ag, true, 6);\n            var_nameAY_a.a(nameGE2, aY, aZ, nameBS.var_nameAY_a.e + 2, nameBS.var_nameAY_a.f + 2);\n            for (n2 = 0; n2 < be; ++n2) {\n                for (n = 0; n < bd; ++n) {\n                    nameDO.a(nameGE2, 154, aY + n * var_int_ag + var_int_ag / 2, aZ + n2 * var_int_ag + var_int_ag / 2, 0, 3);\n                    nameGE2.a(0xBB6611);\n                    nameGE2.b(aY + n * var_int_ag, aZ + n2 * var_int_ag, var_int_ag, var_int_ag);\n                }\n            }\n            for (n2 = 0; n2 < nameAOArray.length; ++n2) {\n                nameAO nameAO2 = nameAOArray[n2];\n                if (nameAO2 == null) continue;\n                int n3 = nameAO2.var_int_b / bd;\n                int n4 = nameAO2.var_int_b - n3 * bd;\n                if (!nameAO2.var_boolean_a) {\n                    nameGE2.a(12083);\n                    nameGE2.c(aY + n4 * var_int_ag + 1, aZ + n3 * var_int_ag + 1, var_int_ag - 1, var_int_ag - 1);\n                    nameDO.a(nameGE2, 154, aY + n4 * var_int_ag + var_int_ag / 2, aZ + n3 * var_int_ag + var_int_ag / 2, 0, 3);\n                }\n                nameDO.a(nameGE2, nameAO2.var_nameAU_a.var_short_b, aY + n4 * var_int_ag + var_int_ag / 2, aZ + n3 * var_int_ag + var_int_ag / 2, 0, 3);\n            }\n            if (var_int_ah > 0 && var_int_r >= 0) {\n                n2 = var_int_r / bd;\n                n = var_int_r - n2 * bd;\n                nameGE2.a(0xFFFFFF);\n                nameGE2.b(aY + n * var_int_ag, aZ + n2 * var_int_ag, var_int_ag, var_int_ag);\n                nameBS.a(aY + n * var_int_ag, aZ + n2 * var_int_ag, nameGE2);\n                return;\n            }\n        }\n        catch (Exception exception) {\n            // empty catch block\n        }\n    }\n"
+        }
+      ]
+    },
+    "storage": {
+      "source": "java",
+      "class_entry": "nameBS.class",
+      "class_sha256": "dd6ab121db213058c0890571a9a384ab9c2c690252709cc52677c9239c7d0178",
+      "decompile": "CFR 0.152 --renamedupmembers true; Java Unicode escapes decoded; line numbers refer to this decompilation",
+      "excerpts": [
+        {
+          "lines": [
+            9714,
+            9741
+          ],
+          "text": "    private void B(nameGE nameGE2) {\n        if (var_boolean_ac) {\n            if (var_int_t == 0) {\n                String[] stringArray = nameCP.var_java_lang_String_arr_B;\n                nameBS nameBS2 = this;\n                try {\n                    nameBS.b(nameGE2);\n                    nameBS.a(nameGE2, stringArray, false);\n                    if (nameBK.nameBK_a().var_nameAO_arr_b == null) {\n                        nameCX.a(var_int_L + 90, var_int_K + 75, nameGE2);\n                        nameGA.e.a(nameGE2, nameCP.var_java_lang_String_x, var_int_L + 90, var_int_K + 90, 2);\n                        return;\n                    }\n                    nameGA.i.a(nameGE2, new StringBuilder().append(nameCP.bR).append(\": \").append(nameDW.java_lang_String_a(String.valueOf(nameBK.nameBK_a().var_int_U))).toString(), var_int_L + var_int_M / 2, var_int_K + var_int_N - 18, 2);\n                    nameBS2.a(nameGE2, nameBK.nameBK_a().var_nameAO_arr_b);\n                    return;\n                }\n                catch (Exception exception) {\n                    exception.printStackTrace();\n                    return;\n                }\n            }\n            if (var_int_t == 1) {\n                this.a(nameGE2, nameCP.var_java_lang_String_arr_B);\n            }\n        }\n    }\n"
+        }
+      ]
+    },
+    "skills": {
+      "source": "java",
+      "class_entry": "nameBS.class",
+      "class_sha256": "dd6ab121db213058c0890571a9a384ab9c2c690252709cc52677c9239c7d0178",
+      "decompile": "CFR 0.152 --renamedupmembers true; Java Unicode escapes decoded; line numbers refer to this decompilation",
+      "excerpts": [
+        {
+          "lines": [
+            8459,
+            8538
+          ],
+          "text": "    private void n(nameGE nameGE2) {\n        if (var_int_t == 1) {\n            nameBS.b(nameGE2);\n            nameEJ.a(var_int_L, var_int_K, var_int_M, var_int_N, nameGE2);\n            nameBS.a(nameGE2, nameCP.var_java_lang_String_arr_h[var_int_t], true);\n            nameGA.e.a(nameGE2, nameCP.cZ, var_int_L + 10, var_int_K + 32, 0);\n            nameGA.e.a(nameGE2, new StringBuilder().append(\"\").append(nameBK.nameBK_a().var_int_w).toString(), var_int_L + var_int_M - 10, var_int_K + 32, 1);\n            nameGE2.a(0);\n            nameGE2.c(var_int_L + 4, var_int_K + 44, var_int_M - 7, var_int_ag + 3);\n            nameGE2.a(0xBB6611);\n            nameGE2.b(var_int_L + 5, var_int_K + 45, var_int_M - 10, var_int_ag);\n            if (var_int_ah > 0) {\n                nameGE2.a(nameEJ.d);\n                nameGE2.b(var_int_L + 5, var_int_K + 48 + var_int_ag, var_int_M - 10, var_int_N - 64 - var_int_ag);\n            }\n            int n = nameBK.nameBK_a().var_nameEG_a.var_nameEW_arr_a.length;\n            aY = var_int_L + 5;\n            aZ = var_int_K + 45;\n            var_nameAY_a.a(n, var_int_ag + 2, aY + 1, aZ, var_int_M - 12, var_int_ag + 2, false, 1);\n            var_nameAY_a.a(nameGE2);\n            for (int i = 0; i < n; ++i) {\n                int n2 = aY + i * (var_int_ag + 2) + var_int_ag / 2;\n                nameDO.a(nameGE2, nameBK.nameBK_a().var_nameEG_a.var_nameEW_arr_a[i].c, n2, aZ + var_int_ag / 2, 0, 3);\n                if (var_int_ah != 1 || i != var_int_r) continue;\n                nameGE2.a(0xFFFFFF);\n                nameGE2.b(aY + i * (var_int_ag + 2) + 2, aZ + 2, var_int_ag - 4, var_int_ag - 4);\n                nameBS.a(aY + i * (var_int_ag + 2), aZ, nameGE2);\n            }\n            aY += 8;\n            aZ += 6;\n            if (var_int_ah == 1 && var_int_r >= 0) {\n                nameBS.b(nameGE2);\n                nameEW nameEW2 = nameBK.nameBK_a().var_nameEG_a.var_nameEW_arr_a[var_int_r];\n                var_int_ai = 4 + nameEW2.var_java_lang_String_arr_a.length;\n                nameER nameER2 = nameBK.nameBK_a().a(nameEW2);\n                int n3 = var_int_L;\n                int n4 = aZ + var_int_ag + 2;\n                int n5 = var_int_M - 6;\n                int n6 = var_int_N - 70 - var_int_ag;\n                var_nameAY_b.a(nameGE2, n3, n4, n5, n6);\n                this.bf = aZ + 18;\n                if (nameER2 == null) {\n                    nameER2 = nameEW2.var_nameER_arr_a.length > 1 ? nameEW2.var_nameER_arr_a[1] : nameEW2.var_nameER_arr_a[0];\n                    nameGA.var_nameGA_a.a(nameGE2, nameEW2.var_java_lang_String_a, aY + 5, this.bf += 12, 0);\n                    for (int i = 0; i < nameEW2.var_java_lang_String_arr_a.length; ++i) {\n                        nameGA.i.a(nameGE2, nameEW2.var_java_lang_String_arr_a[i], aY + 5, this.bf += 12, 0);\n                    }\n                    nameGA.i.a(nameGE2, nameCP.var_java_lang_String_arr_U[nameEW2.b], aY + 5, this.bf += 12, 0);\n                    nameGA.i.a(nameGE2, new StringBuilder().append(nameCP.cA).append(\": \").append(nameEW2.var_int_a).toString(), aY + 5, this.bf += 12, 0);\n                    nameGA nameGA2 = nameGA.l;\n                    String string = nameCP.cy;\n                    String string2 = String.valueOf(nameER2.var_int_a);\n                    nameGA2.a(nameGE2, nameDW.a(string, \"#\", string2), aY + 5, this.bf += 12, 0);\n                    this.a(nameGE2, nameER2);\n                    this.b(nameGE2, nameER2);\n                } else {\n                    int n7;\n                    nameGA.e.a(nameGE2, nameEW2.var_java_lang_String_a, aY + 5, this.bf += 12, 0);\n                    for (n7 = 0; n7 < nameEW2.var_java_lang_String_arr_a.length; ++n7) {\n                        nameGA.i.a(nameGE2, nameEW2.var_java_lang_String_arr_a[n7], aY + 5, this.bf += 12, 0);\n                    }\n                    nameGA.i.a(nameGE2, nameCP.var_java_lang_String_arr_U[nameEW2.b], aY + 5, this.bf += 12, 0);\n                    nameGA.i.a(nameGE2, new StringBuilder().append(nameCP.cA).append(\": \").append(nameEW2.var_int_a).toString(), aY + 5, this.bf += 12, 0);\n                    if (nameER2.var_int_a == nameEW2.var_int_a) {\n                        nameGA.m.a(nameGE2, nameCP.cB, aY + 5, this.bf += 12, 0);\n                        this.a(nameGE2, nameER2);\n                        this.b(nameGE2, nameER2);\n                    } else {\n                        nameGA nameGA3 = nameGA.m;\n                        String string = nameCP.cz;\n                        String string3 = String.valueOf(nameER2.var_int_a);\n                        nameGA3.a(nameGE2, nameDW.a(string, \"#\", string3), aY + 5, this.bf += 12, 0);\n                        this.a(nameGE2, nameER2);\n                        this.b(nameGE2, nameER2);\n                        for (n7 = 0; n7 < nameEW2.var_nameER_arr_a.length; ++n7) {\n                            if (!nameEW2.var_nameER_arr_a[n7].equals(nameER2)) continue;\n                            ++n7;\n                            break;\n                        }\n                        nameGA3 = nameGA.l;"
+        }
+      ]
+    },
+    "attributes": {
+      "source": "java",
+      "class_entry": "nameBS.class",
+      "class_sha256": "dd6ab121db213058c0890571a9a384ab9c2c690252709cc52677c9239c7d0178",
+      "decompile": "CFR 0.152 --renamedupmembers true; Java Unicode escapes decoded; line numbers refer to this decompilation",
+      "excerpts": [
+        {
+          "lines": [
+            9770,
+            9810
+          ],
+          "text": "    private static void E(nameGE nameGE2) {\n        if (var_int_t == 2) {\n            nameGE2.a(-nameGE2.a(), -nameGE2.b());\n            nameEJ.a(var_int_L, var_int_K, var_int_M, var_int_N, nameGE2);\n            nameBS.a(nameGE2, nameCP.var_java_lang_String_arr_h[var_int_t], true);\n            nameGA.o.a(nameGE2, nameCP.cY, var_int_L + 10, var_int_K + 33, 0);\n            nameGA.o.a(nameGE2, new StringBuilder().append(\"\").append(nameBK.nameBK_a().var_int_v).toString(), var_int_L + var_int_M - 10, var_int_K + 33, 1);\n            int n = (var_int_N - 80) / 5;\n            for (int i = 0; i < nameBK.nameBK_a().var_int_arr_a.length; ++i) {\n                nameGE2.a(nameEJ.d);\n                if (var_int_ah > 0 && var_int_ah - 1 == i) {\n                    nameGE2.a(nameEJ.c);\n                    nameGE2.c(var_int_L + 5, var_int_K + 52 + i * (n + 4), var_int_M - 10, n);\n                    nameGE2.a(nameEJ.e);\n                }\n                nameGE2.b(var_int_L + 5, var_int_K + 52 + i * (n + 4), var_int_M - 10, n);\n                nameGA.e.a(nameGE2, new StringBuilder().append(\"\").append(nameBK.nameBK_a().var_int_arr_a[i]).toString(), var_int_L + var_int_M - 10, var_int_K + 52 + (n - 10) / 2 + i * (n + 4), 1);\n                nameGA.e.a(nameGE2, nameCP.var_java_lang_String_arr_aa[i], var_int_L + 10, var_int_K + 52 + (n - 10) / 2 + i * (n + 4), 0);\n            }\n            if (var_int_ah > 0) {\n                switch (nameBK.nameBK_a().var_nameEG_a.var_int_a) {\n                    case 0: {\n                        nameGA.n.a(nameGE2, nameCP.var_java_lang_String_arr_ay[0], var_int_L + 10, var_int_K + 52 + (n - 10) / 2 + 4 * (n + 4), 0);\n                        return;\n                    }\n                    case 1: \n                    case 3: \n                    case 5: {\n                        nameGA.n.a(nameGE2, nameCP.var_java_lang_String_arr_az[var_int_ah - 1], var_int_L + 10, var_int_K + 52 + (n - 10) / 2 + 4 * (n + 4), 0);\n                        return;\n                    }\n                    case 2: \n                    case 4: \n                    case 6: {\n                        nameGA.n.a(nameGE2, nameCP.var_java_lang_String_arr_aA[var_int_ah - 1], var_int_L + 10, var_int_K + 52 + (n - 10) / 2 + 4 * (n + 4), 0);\n                    }\n                }\n            }\n        }\n    }\n"
+        }
+      ]
+    },
+    "enhance": {
+      "source": "java",
+      "class_entry": "nameBS.class",
+      "class_sha256": "dd6ab121db213058c0890571a9a384ab9c2c690252709cc52677c9239c7d0178",
+      "decompile": "CFR 0.152 --renamedupmembers true; Java Unicode escapes decoded; line numbers refer to this decompilation",
+      "excerpts": [
+        {
+          "lines": [
+            8729,
+            8796
+          ],
+          "text": "    private void b(nameGE nameGE2, String[] stringArray) {\n        try {\n            Object object;\n            int n;\n            int n2;\n            be = 3;\n            nameEJ.a(var_int_L, var_int_K, var_int_M, var_int_N, nameGE2);\n            nameBS.a(nameGE2, stringArray[var_int_t], stringArray.length > 1);\n            aY = var_int_L + 3;\n            aZ = var_int_K + 34 + var_int_ag;\n            int n3 = var_int_L + 45;\n            int n4 = var_int_L + 100;\n            int n5 = aZ - var_int_ag - 3;\n            if (var_nameAO_a != null) {\n                this.a(nameGE2, var_nameAO_a, n3, n5);\n                nameGE2.a(0xBB6611);\n                nameGE2.b(n3, n5, var_int_ag, var_int_ag);\n                nameGA.j.a(nameGE2, new StringBuilder().append(\"(+\").append(nameBS.var_nameAO_a.var_int_e).append(\")\").toString(), n3 - 5, n5 + var_int_ag / 2 - 5, 1);\n            } else {\n                nameGE2.a(6425);\n                nameGE2.c(n3 - 1, n5 - 1, var_int_ag + 3, var_int_ag + 3);\n                nameDO.a(nameGE2, 154, n3 + var_int_ag / 2, n5 + var_int_ag / 2, 0, 3);\n                nameGE2.a(0xBB6611);\n                nameGE2.b(n3, n5, var_int_ag, var_int_ag);\n            }\n            nameDO.a(nameGE2, 942, n3 + 43, aZ - 15, 0, nameDP.g);\n            if (var_nameAO_a != null && !var_nameAO_a.l()) {\n                this.a(nameGE2, var_nameAO_a, n4, n5, 1, 0);\n                nameGE2.a(0xBB6611);\n                nameGE2.b(n4, n5, var_int_ag, var_int_ag);\n                nameGA.j.a(nameGE2, new StringBuilder().append(\"(+\").append(nameBS.var_nameAO_a.var_int_e + 1).append(\")\").toString(), n4 + var_int_ag + 10, n5 + var_int_ag / 2 - 5, 0);\n            } else {\n                nameGE2.a(6425);\n                nameGE2.c(n4 - 1, n5 - 1, var_int_ag + 3, var_int_ag + 3);\n                nameDO.a(nameGE2, 154, n4 + var_int_ag / 2, n5 + var_int_ag / 2, 0, 3);\n                nameGE2.a(0xBB6611);\n                nameGE2.b(n4, n5, var_int_ag, var_int_ag);\n            }\n            if (var_int_ah == 1) {\n                if (var_int_r == 0) {\n                    nameGE2.a(0xFFFFFF);\n                    nameGE2.b(n3, n5, var_int_ag, var_int_ag);\n                }\n                if (var_int_r == 1) {\n                    nameGE2.a(0xFFFFFF);\n                    nameGE2.b(n4, n5, var_int_ag, var_int_ag);\n                }\n            }\n            if (var_nameAO_a == null) {\n                for (n4 = 0; n4 < 3; ++n4) {\n                    nameGA.i.a(nameGE2, nameCP.var_java_lang_String_arr_P[n4], aY, aZ + be * var_int_ag + 5 + n4 * 12, 0);\n                }\n            } else if (var_nameAO_a.l()) {\n                if (!nameCX.var_boolean_i) {\n                    nameGA.j.a(nameGE2, nameCP.var_java_lang_String_arr_P[3], var_int_L + var_int_M / 2, aZ + be * var_int_ag + 5, 2);\n                } else {\n                    nameGA.j.a(nameGE2, nameCP.var_java_lang_String_arr_P[3], var_int_L + 7, aZ + be * var_int_ag + 5, 0);\n                }\n            } else {\n                String string;\n                nameGA nameGA2;\n                n4 = 0;\n                for (n2 = 0; n2 < var_nameAO_arr_z.length; ++n2) {\n                    if (var_nameAO_arr_z[n2] == null || nameBS.var_nameAO_arr_z[n2].var_nameAU_a.var_byte_a != 26) continue;\n                    n4 += var_int_arr_a[nameBS.var_nameAO_arr_z[n2].var_nameAU_a.var_short_a];\n                }\n                n = 0;\n                if (var_nameAO_a.m()) {"
+        },
+        {
+          "lines": [
+            8810,
+            8837
+          ],
+          "text": "                    } else {\n                        nameGA2 = nameGA.j;\n                        string = nameCP.cc;\n                        object = nameDW.java_lang_String_a(String.valueOf(var_int_arr_f[nameBS.var_nameAO_a.var_int_e]));\n                        nameGA2.a(nameGE2, nameDW.a(string, \"#\", (String)object), aY, aZ + be * var_int_ag + 5, 0);\n                    }\n                    if (n > nameBK.nameBK_a().var_int_W) {\n                        nameGA2 = nameGA.l;\n                        string = nameCP.cd;\n                        object = String.valueOf(n);\n                        nameGA2.a(nameGE2, nameDW.a(string, \"#\", (String)object), aY, aZ + be * var_int_ag + 17, 0);\n                    } else {\n                        nameGA2 = nameGA.j;\n                        string = nameCP.cd;\n                        object = String.valueOf(n);\n                        nameGA2.a(nameGE2, nameDW.a(string, \"#\", (String)object), aY, aZ + be * var_int_ag + 17, 0);\n                    }\n                    nameGA.j.a(nameGE2, new StringBuilder().append(nameCP.cf).append(\": \").append(n2).append(\"%\").toString(), aY, aZ + be * var_int_ag + 29, 0);\n                } else if (var_nameAO_a.n()) {\n                    n2 = n4 * 100 / var_int_arr_c[nameBS.var_nameAO_a.var_int_e];\n                    if (n2 > var_int_arr_i[nameBS.var_nameAO_a.var_int_e]) {\n                        n2 = var_int_arr_i[nameBS.var_nameAO_a.var_int_e];\n                    }\n                    if (var_boolean_aa) {\n                        n2 = (int)((double)n2 * 5.30239915E-315);\n                        n = var_int_arr_j[nameBS.var_nameAO_a.var_int_e];\n                    }\n                    if (var_int_arr_g[nameBS.var_nameAO_a.var_int_e] > nameBK.nameBK_a().var_int_T + nameBK.nameBK_a().var_int_V) {"
+        }
+      ]
+    },
+    "world-map": {
+      "source": "java",
+      "class_entry": "nameDH.class",
+      "class_sha256": "3250479e7ca522e5b7d9b1b234c35b6121b833084ba0fe6fed1058eac106802d",
+      "decompile": "CFR 0.152 --renamedupmembers true; Java Unicode escapes decoded; line numbers refer to this decompilation",
+      "excerpts": [
+        {
+          "lines": [
+            49,
+            88
+          ],
+          "text": "        ((nameDV)this).b = new nameBBB(\"Chuyển đến\", this, 14004, null);\n    }\n\n    private void d() {\n        ((nameDV)this).b = this.var_boolean_a ? null : new nameBBB(\"Chuyển đến\", this, 14004, null);\n        int n = nameGE.a(nameDQ.var_javax_microedition_lcdui_Image_a);\n        this.v = (nameCX.var_int_g - n) / 2;\n        this.w = (nameCX.var_int_h - 20 - nameGE.b(nameDQ.var_javax_microedition_lcdui_Image_a)) / 2;\n        if (this.v < 0) {\n            this.v = 0;\n        }\n        if (this.w < 0) {\n            this.w = 0;\n        }\n        if (this.var_boolean_a) {\n            o = n + 20 - nameCX.var_int_g;\n            p = nameGE.b(nameDQ.var_javax_microedition_lcdui_Image_a) + 40 - nameCX.var_int_h;\n            this.t = n + 20;\n            this.u = n + 40;\n            if (this.u < nameCX.var_int_h - 26) {\n                this.u = nameCX.var_int_h - 26;\n            }\n            if (this.t < nameCX.var_int_g) {\n                this.t = nameCX.var_int_g;\n            }\n            var_int_c = this.v + nameBK.nameBK_a().var_int_a / 12;\n            d = this.w + nameBK.nameBK_a().var_int_b / 12;\n        } else {\n            o = 340 - nameCX.var_int_g;\n            p = 340 - nameCX.var_int_h;\n            var_int_c = var_int_arr_a[nameDQ.var_short_a] + r;\n            d = var_int_arr_b[nameDQ.var_short_a] + s;\n            this.t = 330 + r;\n            this.u = 310 + s;\n        }\n        this.t -= 10;\n        this.u -= 10;\n        if (o < 0) {\n            o = 0;\n        }"
+        },
+        {
+          "lines": [
+            172,
+            195
+          ],
+          "text": "    public final void a(nameGE nameGE2) {\n        boolean bl = false;\n        nameGE2.a(0);\n        nameGE2.c(0, 0, nameCX.var_int_g, nameCX.var_int_h);\n        nameGE2.a(10, 10);\n        nameGE2.a(-m, -n);\n        if (this.var_boolean_a) {\n            int n;\n            Object object;\n            Object object2;\n            int n2;\n            nameGE2.a(nameDQ.var_javax_microedition_lcdui_Image_a, this.v, this.w, 0);\n            for (n2 = 0; n2 < nameBS.var_nameBU_k.size(); ++n2) {\n                object2 = (nameDK)nameBS.var_nameBU_k.elementAt(n2);\n                object = ((nameDK)object2).var_int_c / 12;\n                n = ((nameDK)object2).var_int_d / 12;\n                if (((nameDK)object2).var_short_c < nameBK.nameBK_a().var_int_n - 2) {\n                    nameGE2.a(0xAAAAAA);\n                } else if (((nameDK)object2).var_short_c > nameBK.nameBK_a().var_int_n + 2) {\n                    nameGE2.a(0xFF0000);\n                } else {\n                    nameGE2.a(0xFFFF00);\n                }\n                nameGE2.c(this.v + object - 1, this.w + n - 1, 3, 3);"
+        },
+        {
+          "lines": [
+            249,
+            301
+          ],
+          "text": "            } else if (nameCX.var_int_h > var_int_b) {\n                nameGE2.a(var_javax_microedition_lcdui_Image_a, 0, nameCX.var_int_j, nameDP.h);\n            } else {\n                nameGE2.a(var_javax_microedition_lcdui_Image_a, 0, 0, 0);\n            }\n            if (nameDQ.var_short_a < nameDQ.var_java_lang_String_arr_a.length && nameDQ.var_short_a >= 0) {\n                int n;\n                int n4 = 0;\n                if (var_int_arr_a[nameDQ.var_short_a] != 1 || var_int_arr_b[nameDQ.var_short_a] != 1) {\n                    n4 = var_int_arr_a[nameDQ.var_short_a] < 100 ? 0 : (var_int_arr_a[nameDQ.var_short_a] > 200 ? 1 : 2);\n                    nameCX.a(var_int_arr_a[nameDQ.var_short_a] + r, var_int_arr_b[nameDQ.var_short_a] + s, nameGE2);\n                }\n                int n5 = 0;\n                if (q >= 0) {\n                    n4 = var_int_arr_a[q] < 100 ? 0 : (var_int_arr_a[q] > 200 ? 1 : 2);\n                    nameGA.i.a(nameGE2, nameDQ.var_java_lang_String_arr_a[q], var_int_arr_a[q] + r, var_int_arr_b[q] + s - 20, n4, nameGA.k);\n                    nameGE2.a(var_javax_microedition_lcdui_Image_b, var_int_arr_a[q] + r, var_int_arr_b[q] + s, 3);\n                    bl = true;\n                    n5 = var_int_arr_b[q] - 20;\n                } else if (var_int_arr_a[nameDQ.var_short_a] != 1 || var_int_arr_b[nameDQ.var_short_a] != 1) {\n                    n5 = var_int_arr_b[nameDQ.var_short_a] - 20;\n                    nameGA.j.a(nameGE2, nameDQ.var_java_lang_String_arr_a[nameDQ.var_short_a], var_int_arr_a[nameDQ.var_short_a] + r, var_int_arr_b[nameDQ.var_short_a] + s - 20, n4, nameGA.k);\n                }\n                for (n = 0; n < nameBK.nameBK_a().var_nameBU_f.size(); ++n) {\n                    nameEZ nameEZ2 = (nameEZ)nameBK.nameBK_a().var_nameBU_f.elementAt(n);\n                    if (nameEZ2.e < 0 || nameEZ2.e >= var_int_arr_a.length) continue;\n                    nameGE2.a(var_javax_microedition_lcdui_Image_b, var_int_arr_a[nameEZ2.e] + r, var_int_arr_b[nameEZ2.e] + s, 3);\n                }\n                if (e >= 0 && (q < 0 && nameDQ.var_short_a != e || q >= 0 && e != q)) {\n                    n4 = var_int_arr_a[e] < 100 ? 0 : (var_int_arr_a[e] > 200 ? 1 : 2);\n                    n = var_int_arr_a[e];\n                    int n6 = var_int_arr_b[e] - 20;\n                    if (n6 > n5 && n6 - n5 < 30) {\n                        n6 += 40;\n                    }\n                    if (n6 < n5 && n5 - n6 < 20) {\n                        n6 -= 5;\n                    }\n                    nameGA.j.a(nameGE2, nameDQ.var_java_lang_String_arr_a[e], n + r, n6 + s, n4, nameGA.k);\n                }\n            }\n            nameGE2.a(var_javax_microedition_lcdui_Image_c, var_int_c - 2, d, 0);\n            nameGE2.a(-nameGE2.a(), -nameGE2.b());\n            super.a(nameGE2);\n        }\n        if (bl) {\n            nameGE2.a(var_javax_microedition_lcdui_Image_b, 10, 10, 3);\n            nameGA.i.a(nameGE2, nameCP.cE, 20, 5, 0);\n        }\n    }\n\n    public final void void_a() {\n        super.void_a();"
+        },
+        {
+          "lines": [
+            410,
+            430
+          ],
+          "text": "        switch (n) {\n            case 1000: {\n                if (nameBK.nameBK_a().var_int_q <= 0 || nameBK.nameBK_a().var_int_f == 14) {\n                    ((nameDV)this).c = nameBS.nameBS_a().var_nameBBB_a;\n                    nameBK.nameBK_a().var_int_q = 0;\n                }\n                nameBS.nameBS_a().void_c();\n                return;\n            }\n            case 1001: {\n                this.var_boolean_a = !this.var_boolean_a;\n                this.d();\n                return;\n            }\n            case 14004: {\n                nameDQ.void_c(e);\n                return;\n            }\n        }\n    }\n"
+        }
+      ]
+    },
+    "map-route": {
+      "source": "java",
+      "class_entry": "nameDQ.class",
+      "class_sha256": "67cbcba27c7798daf02c4717c7aad63629d0fc777edbbe0b791304267fd0e083",
+      "decompile": "CFR 0.152 --renamedupmembers true; Java Unicode escapes decoded; line numbers refer to this decompilation",
+      "excerpts": [
+        {
+          "lines": [
+            1195,
+            1257
+          ],
+          "text": "                    nameDQ.var_short_arr_a[138] = var6_8;\n                }\n            }\n            var7_3 = null;\n        }\n        var8_4 = var7_3;\n        if (var7_3 == null) {\n            nameBZ.a(\"Không thể chuyển map!\", 50, nameGA.j);\n            return false;\n        }\n        nameDQ.var_boolean_a = true;\n        try {\n            var6_8 = nameDQ.var_short_a;\n            for (var3_6 /* !! */  = 1; var3_6 /* !! */  < var8_4.size() && nameDQ.var_boolean_a && var6_8 == nameDQ.var_short_a; ++var3_6 /* !! */ ) {\n                var5_7 = (Integer)var8_4.elementAt(var3_6 /* !! */  - 1);\n                var6_8 = (Integer)var8_4.elementAt(var3_6 /* !! */ ) & 65535;\n                if (var5_7 < 0) {\n                    var9_11 = var5_7 >> 24 & 127;\n                    var4_5 = var5_7 >> 20 & 15;\n                    var5_7 = var5_7 >> 16 & 15;\n                    nameBS.void_a(var9_11, var4_5, var5_7);\n                } else if ((var5_7 < 134 || var5_7 > 138) && var6_8 == 138) {\n                    if (nameBK.nameBK_a().var_byte_b > 0) {\n                        nameBZ.a(\"Hiếu chiến quá cao!\", 50, nameGA.j);\n                        return false;\n                    }\n                    var10_13 = nameBK.nameAO_b(490);\n                    if (var10_13 == null || var10_13.var_nameAU_a.var_short_a != 490) {\n                        if (nameBK.var_boolean_T && nameBK.nameBK_a().var_int_W >= 10) {\n                            nameBI.nameBI_a().b(14, 28, 2);\n                            nameGW.void_f();\n                            return false;\n                        }\n                        nameBZ.a(\"Không đủ cổ lệnh!\", 50, nameGA.j);\n                        return false;\n                    }\n                    System.out.println(\"Dung co lenh\");\n                    nameBI.nameBI_a().f(var10_13.var_int_b);\n                } else if (var5_7 != 0 && var5_7 != 56 && var5_7 != 73) {\n                    var4_5 = -1;\n                    for (var9_11 = 0; var9_11 < nameDQ.var_short_arr_arr_a[var5_7].length; ++var9_11) {\n                        if (nameDQ.var_short_arr_arr_a[var5_7][var9_11] != var6_8) continue;\n                        var4_5 = var9_11;\n                        break;\n                    }\n                    if (var4_5 == -1) {\n                        nameBZ.a(\"Không thể chuyển map!\", 50, nameGA.j);\n                        return false;\n                    }\n                    nameDQ.void_b(var4_5);\n                } else {\n                    var10_13 = (nameEH)nameBS.var_nameBU_l.elementAt(0);\n                    if (var10_13 != null && var10_13.f != 15) {\n                        nameBK.boolean_a((int)var10_13.var_nameEI_a, var10_13.b);\n                        nameBK.nameBK_a().var_nameEH_a = var10_13;\n                        nameBI.nameBI_a().i(var10_13.var_nameEI_a.var_int_a);\n                        nameBI.nameBI_a().c(var10_13.var_nameEI_a.var_int_a, 0, 0);\n                        nameBI.nameBI_a().j(var10_13.var_nameEI_a.var_int_a, 0);\n                    }\n                }\n                if (nameDQ.var_short_a != var6_8) {\n                    nameDQ.g();\n                }"
+        },
+        {
+          "lines": [
+            1264,
+            1269
+          ],
+          "text": "        }\n        nameDQ.var_boolean_a = false;\n        return nameDQ.var_short_a == var0;\n    }\n\n    public static void void_c(int n) {"
+        }
+      ]
+    },
+    "login": {
+      "source": "java",
+      "class_entry": "nameDG.class",
+      "class_sha256": "e034aec5faa962b89c373b37899ebd5938f1fd2e22ec7bfa48f5b95348dc6c75",
+      "decompile": "CFR 0.152 --renamedupmembers true; Java Unicode escapes decoded; line numbers refer to this decompilation",
+      "excerpts": [
+        {
+          "lines": [
+            116,
+            139
+          ],
+          "text": "            this.var_int_c = 135;\n        }\n        if (this.var_int_c > 155) {\n            this.var_int_c = 155;\n        }\n        this.var_int_f = nameCX.var_int_j - nameDV.T - 5;\n        if (nameCX.var_int_h <= 160) {\n            this.var_int_f = 20;\n        }\n        this.var_nameDA_a = new nameDA();\n        this.var_nameDA_a.var_java_lang_String_c = nameCP.var_java_lang_String_ax;\n        this.var_nameDA_a.var_int_a = nameCX.var_int_i - 20 - 57;\n        this.var_nameDA_a.var_int_b = this.var_int_f;\n        this.var_nameDA_a.var_int_c = this.var_int_c;\n        this.var_nameDA_a.var_int_d = nameDV.T + 2;\n        this.var_nameDA_a.var_boolean_a = true;\n        this.var_nameDA_a.b(3);\n        this.var_nameDA_b = new nameDA();\n        this.var_nameDA_b.var_java_lang_String_c = nameCP.var_java_lang_String_ay;\n        this.var_nameDA_b.var_int_a = nameCX.var_int_i - 20 - 57;\n        this.var_nameDA_b.var_int_b = this.var_int_f += 35;\n        this.var_nameDA_b.var_int_c = this.var_int_c;\n        this.var_nameDA_b.var_int_d = nameDV.T + 2;\n        this.var_nameDA_b.var_boolean_a = false;"
+        },
+        {
+          "lines": [
+            295,
+            323
+          ],
+          "text": "    }\n\n    public final void a(nameGE nameGE2) {\n        block23: {\n            int n;\n            block21: {\n                block22: {\n                    nameGE2.a(0);\n                    nameGE2.c(0, 0, nameCX.var_int_g, nameCX.var_int_h);\n                    nameCX.a(nameGE2);\n                    n = this.var_nameDA_a.var_int_b - 45;\n                    if (nameCX.var_int_h <= 220) {\n                        n += 5;\n                    }\n                    if (nameCX.var_nameBQ_a != null) break block21;\n                    if (this.var_boolean_c) {\n                        nameEJ.a(nameCX.var_int_i - 85, this.var_nameDA_a.var_int_b - 15, 170, 150, nameGE2);\n                    } else {\n                        nameEJ.a(nameCX.var_int_i - 85, this.var_nameDA_a.var_int_b - 15, 170, 90, nameGE2);\n                    }\n                    if (nameCX.var_int_h > 160 && var_javax_microedition_lcdui_Image_a != null) {\n                        nameGE2.a(var_javax_microedition_lcdui_Image_a, nameCX.var_int_i, n - 2, 3);\n                    }\n                    this.var_nameDA_a.a(nameGE2);\n                    this.var_nameDA_b.a(nameGE2);\n                    if (this.var_boolean_c) {\n                        this.var_nameDA_c.a(nameGE2);\n                        this.var_nameDA_d.a(nameGE2);\n                    }"
+        }
+      ]
+    },
+    "characters": {
+      "source": "java",
+      "class_entry": "nameBN.class",
+      "class_sha256": "49c47ff7a5589a421b4b9179b813172406a92a17893d81310f1815db0bf9e82b",
+      "decompile": "CFR 0.152 --renamedupmembers true; Java Unicode escapes decoded; line numbers refer to this decompilation",
+      "excerpts": [
+        {
+          "lines": [
+            34,
+            76
+          ],
+          "text": "    public nameBN() {\n        if (nameCX.var_int_g < 160) {\n            this.var_int_b = 32;\n        }\n        this.var_int_d = 7;\n        this.var_int_e = (nameCX.var_int_g - 3 * this.var_int_b >> 1) - 5;\n        this.f = nameCX.var_int_j - (this.var_int_c >> 1) + 10;\n        if (nameCX.var_boolean_f && nameCX.var_int_g > 200) {\n            this.var_int_b = 74;\n            this.var_int_d = 25;\n            this.var_int_c = 110;\n            this.var_int_e = (nameCX.var_int_g - 3 * this.var_int_b >> 1) - 20;\n            this.f = nameCX.var_int_j - (this.var_int_c >> 1);\n            if (nameCX.var_int_g < 320) {\n                this.var_int_d = 6;\n                this.var_int_e = (nameCX.var_int_g - 3 * this.var_int_b >> 1) - 6;\n            }\n        }\n        ((nameDV)this).b = null;\n        this.var_nameBBB_a = new nameBBB(nameCP.bm, this, 1000, null);\n        ((nameDV)this).c = new nameBBB(\"\", this, 1000, null);\n        ((nameDV)this).d = new nameBBB(nameCP.var_java_lang_String_au, this, 1001, null);\n        ((nameDV)this).b = this.var_nameBBB_a;\n        if (nameCX.var_boolean_f) {\n            ((nameDV)this).c = null;\n            ((nameDV)this).b = null;\n        }\n        if (nameCX.var_boolean_f && nameCX.var_int_g >= 320) {\n            ((nameDV)this).d.b = nameCX.var_int_g / 2 + 88;\n            ((nameDV)this).d.c = nameCX.var_int_h - 26;\n        }\n    }\n\n    private void d() {\n        if (this.var_java_lang_String_arr_a[this.var_int_a] != null) {\n            var_java_lang_String_a = this.var_java_lang_String_arr_a[this.var_int_a];\n            nameBI.nameBI_a().b(this.var_java_lang_String_arr_a[this.var_int_a]);\n            nameCX.b(nameCP.var_java_lang_String_x);\n            nameCX.var_boolean_e = true;\n        } else {\n            nameBO.nameBO_a().void_c();\n        }\n    }"
+        },
+        {
+          "lines": [
+            139,
+            193
+          ],
+          "text": "    public final void a(nameGE nameGE2) {\n        int n;\n        nameCX.a(nameGE2);\n        for (n = 0; n < 3; ++n) {\n            if (this.var_int_a == n) {\n                nameEJ.d(this.var_int_e + n * (this.var_int_b + this.var_int_d), this.f, this.var_int_b, this.var_int_c, nameGE2);\n            } else {\n                nameEJ.c(this.var_int_e + n * (this.var_int_b + this.var_int_d), this.f, this.var_int_b, this.var_int_c, nameGE2);\n            }\n            nameEJ.b(this.var_int_e + n * (this.var_int_b + this.var_int_d), this.f, this.var_int_b, this.var_int_c, nameGE2);\n        }\n        for (n = 0; n < 3; ++n) {\n            int n2;\n            int n3;\n            if (this.var_java_lang_String_arr_a[n] == null) continue;\n            nameEK nameEK2 = nameBS.var_nameEK_arr_a[this.var_int_arr_a[n]];\n            nameEK nameEK3 = nameBS.var_nameEK_arr_a[this.var_int_arr_b[n]];\n            nameEK nameEK4 = nameBS.var_nameEK_arr_a[this.var_int_arr_c[n]];\n            nameEK nameEK5 = nameBS.var_nameEK_arr_a[this.var_int_arr_d[n]];\n            if (nameEK2.a != null && nameEK2.a.length >= 8) {\n                for (n3 = 0; n3 < nameEK2.a.length; ++n3) {\n                    if (nameEK2.a[n3] != null && nameDO.boolean_a(nameEK2.a[n3].var_short_a)) continue;\n                    nameBK.nameBK_a();\n                    nameEK2 = nameBK.nameEK_a(this.var_byte_arr_a[n]);\n                    break;\n                }\n            } else {\n                nameBK.nameBK_a();\n                nameEK2 = nameBK.nameEK_a(this.var_byte_arr_a[n]);\n            }\n            n3 = this.var_int_e + n * (this.var_int_b + this.var_int_d) + this.var_int_b / 2;\n            if (!nameCX.var_boolean_f) {\n                n2 = this.f + this.var_int_c / 2 + 16;\n                nameDO.a(nameGE2, nameEK5.a[nameBK.var_int_arr_arr_arr_a[0][3][0]].var_short_a, n3 + nameBK.var_int_arr_arr_arr_a[0][3][1] + nameEK5.a[nameBK.var_int_arr_arr_arr_a[0][3][0]].var_byte_a, n2 - nameBK.var_int_arr_arr_arr_a[0][3][2] + nameEK5.a[nameBK.var_int_arr_arr_arr_a[0][3][0]].b, 0, 0);\n                nameDO.a(nameGE2, nameEK2.a[nameBK.var_int_arr_arr_arr_a[0][0][0]].var_short_a, n3 + nameBK.var_int_arr_arr_arr_a[0][0][1] + nameEK2.a[nameBK.var_int_arr_arr_arr_a[0][0][0]].var_byte_a, n2 - nameBK.var_int_arr_arr_arr_a[0][0][2] + nameEK2.a[nameBK.var_int_arr_arr_arr_a[0][0][0]].b, 0, 0);\n                nameDO.a(nameGE2, nameEK3.a[nameBK.var_int_arr_arr_arr_a[0][1][0]].var_short_a, n3 + nameBK.var_int_arr_arr_arr_a[0][1][1] + nameEK3.a[nameBK.var_int_arr_arr_arr_a[0][1][0]].var_byte_a, n2 - nameBK.var_int_arr_arr_arr_a[0][1][2] + nameEK3.a[nameBK.var_int_arr_arr_arr_a[0][1][0]].b, 0, 0);\n                nameDO.a(nameGE2, nameEK4.a[nameBK.var_int_arr_arr_arr_a[0][2][0]].var_short_a, n3 + nameBK.var_int_arr_arr_arr_a[0][2][1] + nameEK4.a[nameBK.var_int_arr_arr_arr_a[0][2][0]].var_byte_a, n2 - nameBK.var_int_arr_arr_arr_a[0][2][2] + nameEK4.a[nameBK.var_int_arr_arr_arr_a[0][2][0]].b, 0, 0);\n                if (this.var_int_a != n) continue;\n                nameGA.o.a(nameGE2, new StringBuilder().append(nameCP.var_java_lang_String_arr_an[0]).append(\": \").append(this.var_java_lang_String_arr_a[n]).toString(), nameCX.var_int_i, this.f - 45, 2);\n                nameGA.e.a(nameGE2, new StringBuilder().append(nameCP.var_java_lang_String_arr_an[1]).append(\": \").append(this.var_int_arr_e[n]).toString(), nameCX.var_int_i, this.f - 28, 2, nameGA.var_nameGA_b);\n                nameGA.e.a(nameGE2, this.var_java_lang_String_arr_b[n], nameCX.var_int_i, this.f - 16, 2, nameGA.var_nameGA_b);\n                continue;\n            }\n            n2 = this.f + this.var_int_c / 2 - 5;\n            nameDO.a(nameGE2, nameEK5.a[nameBK.var_int_arr_arr_arr_a[0][3][0]].var_short_a, n3 + nameBK.var_int_arr_arr_arr_a[0][3][1] + nameEK5.a[nameBK.var_int_arr_arr_arr_a[0][3][0]].var_byte_a, n2 - nameBK.var_int_arr_arr_arr_a[0][3][2] + nameEK5.a[nameBK.var_int_arr_arr_arr_a[0][3][0]].b, 0, 0);\n            nameDO.a(nameGE2, nameEK2.a[nameBK.var_int_arr_arr_arr_a[0][0][0]].var_short_a, n3 + nameBK.var_int_arr_arr_arr_a[0][0][1] + nameEK2.a[nameBK.var_int_arr_arr_arr_a[0][0][0]].var_byte_a, n2 - nameBK.var_int_arr_arr_arr_a[0][0][2] + nameEK2.a[nameBK.var_int_arr_arr_arr_a[0][0][0]].b, 0, 0);\n            nameDO.a(nameGE2, nameEK3.a[nameBK.var_int_arr_arr_arr_a[0][1][0]].var_short_a, n3 + nameBK.var_int_arr_arr_arr_a[0][1][1] + nameEK3.a[nameBK.var_int_arr_arr_arr_a[0][1][0]].var_byte_a, n2 - nameBK.var_int_arr_arr_arr_a[0][1][2] + nameEK3.a[nameBK.var_int_arr_arr_arr_a[0][1][0]].b, 0, 0);\n            nameDO.a(nameGE2, nameEK4.a[nameBK.var_int_arr_arr_arr_a[0][2][0]].var_short_a, n3 + nameBK.var_int_arr_arr_arr_a[0][2][1] + nameEK4.a[nameBK.var_int_arr_arr_arr_a[0][2][0]].var_byte_a, n2 - nameBK.var_int_arr_arr_arr_a[0][2][2] + nameEK4.a[nameBK.var_int_arr_arr_arr_a[0][2][0]].b, 0, 0);\n            nameGA.o.a(nameGE2, this.var_java_lang_String_arr_a[n], n3, this.f + this.var_int_c / 2 + 5, 2);\n            nameGA.e.a(nameGE2, new StringBuilder().append(nameCP.var_java_lang_String_arr_an[1]).append(\": \").append(this.var_int_arr_e[n]).toString(), n3, this.f + this.var_int_c / 2 + 22, 2);\n            if (nameCX.var_int_g <= 200) continue;\n            nameGA.e.a(nameGE2, this.var_java_lang_String_arr_b[n], n3, this.f + this.var_int_c / 2 + 34, 2);\n        }\n        super.a(nameGE2);\n    }"
+        }
+      ]
+    },
+    "npc-receive": {
+      "source": "java",
+      "class_entry": "nameBE.class",
+      "class_sha256": "4df3b737ecd4ee812f108c89d504c9341f5c6e681d8b4b83e2773b07f0ad9672",
+      "decompile": "CFR 0.152 --renamedupmembers true; Java Unicode escapes decoded",
+      "excerpts": [
+        {
+          "lines": [
+            1413,
+            1433
+          ],
+          "text": "                            return;\n                        }\n                        return;\n                    }\n                    case 39: {\n                        short s = nameBH2.java_io_DataInputStream_a().readShort();\n                        for (int i = 0; i < nameBS.var_nameBU_l.size(); ++i) {\n                            nameEH nameEH3 = (nameEH)nameBS.var_nameBU_l.elementAt(i);\n                            if (nameEH3.var_nameEI_a.var_int_a != s || !nameEH3.equals(nameBK.nameBK_a().var_nameEH_a)) continue;\n                            nameCO.a(nameBH2.java_io_DataInputStream_a().readUTF(), 1000, nameEH3);\n                            String[] stringArray = new String[nameBH2.java_io_DataInputStream_a().readByte()];\n                            for (int j = 0; j < stringArray.length; ++j) {\n                                stringArray[j] = nameBH2.java_io_DataInputStream_a().readUTF();\n                            }\n                            nameBS.nameBS_a();\n                            nameBS.a(stringArray, nameEH3);\n                            return;\n                        }\n                        return;\n                    }\n                    case 40: {"
+        }
+      ]
+    },
+    "source-labels": {
+      "source": "java",
+      "class_entry": "nameCP.class",
+      "class_sha256": "b892c99806b34780079dc15969bb73c23f91c30e5741d9bb466debebfbded7c5",
+      "decompile": "CFR 0.152 --renamedupmembers true; Java Unicode escapes decoded",
+      "excerpts": [
+        {
+          "lines": [
+            704,
+            726
+          ],
+          "text": "            var_java_lang_String_arr_g = new String[]{\"Phím 7\", \"Phím 8\", \"Phím 9\"};\n            var_java_lang_String_arr_arr_a = new String[][]{{\"ngắn\", \"cài trâm\", \"búi\", \"xù\"}, {\"đeo băng\", \"bó xù\", \"samurai\", \"nhím\"}};\n            var_java_lang_String_arr_h = new String[]{\"Hành trang\", \"Kỹ năng\", \"Tiềm năng\", \"Thông tin\", \"Trang bị\", \"Thú Cưỡi\"};\n            var_java_lang_String_arr_i = new String[]{\"Tiệm Y Phục\", \"Hành trang\"};\n            var_java_lang_String_arr_j = new String[]{\"Nón\", \"Hành trang\"};\n            var_java_lang_String_arr_k = new String[]{\"Áo\", \"Hành trang\"};\n            var_java_lang_String_arr_l = new String[]{\"Găng tay\", \"Hành trang\"};\n            var_java_lang_String_arr_m = new String[]{\"Quần\", \"Hành trang\"};\n            var_java_lang_String_arr_n = new String[]{\"Giày\", \"Hành trang\"};\n            var_java_lang_String_arr_o = new String[]{\"Dây chuyền\", \"Hành trang\"};\n            var_java_lang_String_arr_p = new String[]{\"Nhẫn\", \"Hành trang\"};\n            var_java_lang_String_arr_q = new String[]{\"Ngọc bội\", \"Hành trang\"};\n            var_java_lang_String_arr_r = new String[]{\"Bùa\", \"Hành trang\"};\n            var_java_lang_String_arr_s = new String[]{\"Binh khí\", \"Hành trang\"};\n            var_java_lang_String_arr_t = new String[]{\"Dược phẩm\", \"Hành trang\"};\n            var_java_lang_String_arr_u = new String[]{\"Dược phẩm\", \"Hành trang\"};\n            var_java_lang_String_arr_v = new String[]{\"Thức ăn\", \"Hành trang\"};\n            var_java_lang_String_arr_w = new String[]{\"Thức ăn\", \"Hành trang\"};\n            var_java_lang_String_arr_x = new String[]{\"Nâng cấp\", \"Hành trang\"};\n            var_java_lang_String_arr_y = new String[]{\"Gian hàng\", \"Hành trang\"};\n            var_java_lang_String_arr_z = new String[]{\"Chuyển hóa\", \"Hành trang\"};\n            var_java_lang_String_arr_A = new String[]{\"Luyện đá\", \"Hành trang\"};\n            var_java_lang_String_arr_B = new String[]{\"Rương đồ\", \"Hành trang\"};"
+        },
+        {
+          "lines": [
+            746,
+            754
+          ],
+          "text": "            var_java_lang_String_arr_P = new String[]{\"- Sử dụng Yên, nếu không đủ dùng Xu\", \"- Nâng cấp cẩn thận cần dùng lượng\", \"- Chỉ chọn Trang Bị và Đá\", \"Trang bị đã được nâng cấp tối đa\"};\n            var_java_lang_String_arr_Q = new String[]{\"- Sử dụng Yên, nếu không đủ dùng Xu\", \"- Chỉ chọn Trang Bị và Ngọc\"};\n            ca = \"Khóa G.Dịch\";\n            cb = \"- Luyện thành Đá cấp\";\n            cc = \"- Cần: # yên\";\n            cd = \"- Cần: # lượng\";\n            ce = \"- Cần: # xu\";\n            cf = \"- Xác xuất thành công\";\n            cg = \"(thành công \";"
+        },
+        {
+          "lines": [
+            777,
+            778
+          ],
+          "text": "            var_java_lang_String_arr_R = new String[]{\"Chính tuyến\", \"Phụ tuyến\"};\n            cE = \"Nhiệm vụ\";"
+        },
+        {
+          "lines": [
+            799,
+            809
+          ],
+          "text": "            var_java_lang_String_arr_Y = new String[]{\"Tên: \", \"Giới tính: \", \"Tóc: \"};\n            var_java_lang_String_arr_Z = new String[]{\"Nữ\", \"Nam\"};\n            var_java_lang_String_arr_aa = new String[]{\"Sức mạnh\", \"Thân pháp\", \"Thể lực\", \"Chakra\"};\n            cT = \"Chưa có ai cừu sát bạn\";\n            cU = \"Bạn đã thắng #.\";\n            cV = \"Bạn đã thua #.\";\n            cW = \"Cuộc so tài giữa bạn và # đã kết thúc\";\n            var_java_lang_String_arr_ab = new String[]{\"\", \"Tinh Anh\", \"Thủ Lĩnh\", \"Tà Thú\"};\n            cX = \" bắt đầu cừu sát bạn\";\n            cY = \"Điểm tiềm năng\";\n            cZ = \"Điểm kỹ năng\";"
+        },
+        {
+          "lines": [
+            850,
+            852
+          ],
+          "text": "            dL = \"Bạn không đủ số lượng để bán\";\n            var_java_lang_String_arr_ae = new String[]{\"Thành công, trang bị được lên cấp \", \"Thất bại, trang bị trở về cấp \", \"Trang bị được nâng cấp tối đa\", \"Trang bị cấp\"};\n            var_java_lang_String_arr_af = new String[]{\"Khảm ngọc thành công\", \"Khảm ngọc thất bại\"};"
+        },
+        {
+          "lines": [
+            841,
+            841
+          ],
+          "text": "            var_java_lang_String_arr_arr_b = new String[][]{{\"nón\"}, {\"vũ\", \"khí\"}, {\"áo\"}, {\"vòng\", \"cổ\"}, {\"găng\", \"tay\"}, {\"nhẫn\"}, {\"quần\"}, {\"bội\"}, {\"giày\"}, {\"bùa\"}, {\"thú\", \"nuôi\"}, {\"mặt\", \"nạ\"}, {\"ninja\", \"yoroi\"}, {\"gia\", \"tộc\"}, {\"chưa\", \"mở\"}, {\"bí\", \"kíp\"}, {\"áo\", \"giáp\"}, {\"yên\", \"\"}, {\"cương\", \"\"}, {\"trang\", \"sức\"}, {\"động\", \"cơ\"}, {\"định\", \"vị\"}, {\"bộ\", \"đk\"}, {\"bình\", \"nitro\"}};"
+        }
+      ]
+    },
+    "map-points": {
+      "source": "java",
+      "class_entry": "nameDH.class",
+      "class_sha256": "3250479e7ca522e5b7d9b1b234c35b6121b833084ba0fe6fed1058eac106802d",
+      "decompile": "CFR 0.152 --renamedupmembers true; Java Unicode escapes decoded",
+      "excerpts": [
+        {
+          "lines": [
+            435,
+            436
+          ],
+          "text": "        var_int_arr_a = new int[]{1, 156, 140, 174, 196, 195, 125, 148, 156, 173, 199, 203, 222, 264, 283, 277, 298, 307, 311, 315, 116, 90, 59, 31, 252, 55, 81, 111, 148, 187, 219, 253, 278, 304, 311, 310, 284, 309, 294, 62, 92, 117, 99, 134, 154, 175, 34, 52, 40, 78, 59, 82, 114, 179, 158, 142, 1, 215, 291, 242, 147, 301, 71, 23, 116, 126, 305, 286, 264, 20, 46, 70, 78, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1};\n        var_int_arr_b = new int[]{1, 68, 75, 88, 80, 107, 87, 114, 136, 160, 168, 196, 216, 219, 248, 265, 276, 260, 232, 204, 111, 82, 79, 59, 168, 33, 28, 34, 45, 20, 54, 44, 19, 40, 60, 100, 175, 165, 134, 181, 199, 208, 221, 220, 219, 221, 195, 217, 246, 244, 250, 263, 262, 241, 252, 244, 2, 240, 197, 139, 16, 18, 208, 223, 239, 186, 120, 119, 135, 107, 125, 126, 148, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1};"
+        }
+      ]
+    },
+    "map-dispatch": {
+      "source": "java",
+      "class_entry": "nameDR.class",
+      "class_sha256": "8726e73496202f85351653a25d2cb9891a7ab0c8b392a21da248a92460019d55",
+      "decompile": "CFR 0.152 --renamedupmembers true; Java Unicode escapes decoded",
+      "excerpts": [
+        {
+          "lines": [
+            11,
+            24
+          ],
+          "text": "\n    public final void run() {\n        try {\n            nameDQ.e(this.a);\n        }\n        catch (Exception exception) {\n            exception.printStackTrace();\n        }\n        System.gc();\n        if (nameDY.nameDY_a().var_boolean_a) {\n            nameBS.nameBS_a().void_c();\n        }\n        nameCX.k();\n        nameCX.var_boolean_e = false;"
+        }
+      ]
+    }
+  },
+  "outputs": {
+    "01-hud.png": {
+      "size": [
+        1540,
+        1100
+      ],
+      "sha256": "33aa39002087c0cf842e31647c83376426655207b8847d2c41af579d6d3da502"
+    },
+    "02-inventory-equipment.png": {
+      "size": [
+        1540,
+        1100
+      ],
+      "sha256": "a4ad2bfc0b9e11fc2d17a68e44956b01ec0c31cd34f8ebf30ee28c2e3db48360"
+    },
+    "03-npc-quests.png": {
+      "size": [
+        1540,
+        1100
+      ],
+      "sha256": "8cdb550a122e32610e45abd6268ac9c5ef396221b8146dc6d3fd97c27e460a1a"
+    },
+    "04-shop-storage.png": {
+      "size": [
+        1540,
+        1100
+      ],
+      "sha256": "90f1a3c39f6fbd9a0ecbf773977311e227b1a5b83eea697cfc91e624dcc56b15"
+    },
+    "05-skills-attributes.png": {
+      "size": [
+        1540,
+        1100
+      ],
+      "sha256": "03014e63c50e246389634662810e170bb4eb717c167012f23c0eb1e90638174b"
+    },
+    "06-enhancement.png": {
+      "size": [
+        1540,
+        1100
+      ],
+      "sha256": "4927e7dd725eaa85cb2902e3bb9d5529e66d93184ed44d3c9d1c1f99ed9e4f8d"
+    },
+    "07-map-destinations.png": {
+      "size": [
+        1540,
+        1100
+      ],
+      "sha256": "1885aa628268bbe2ec70d4718eae913cd8c067de2e44c1d3d36083bafb825821"
+    },
+    "08-login-characters.png": {
+      "size": [
+        1540,
+        1100
+      ],
+      "sha256": "b666da5edafdfabc3eec350411bec9f4c3e5505ca72e8fd3df9da08b58b4f5b1"
+    },
+    "parts-pc3.png": {
+      "size": [
+        1540,
+        1660
+      ],
+      "sha256": "6ea097db719f7473be89be8be4d152b83aa9b6ebe8cec45e4f205f032504474a"
+    },
+    "overview.png": {
+      "size": [
+        1540,
+        1300
+      ],
+      "sha256": "6a61c6e35c95519bd76004ec4fa7facad46db2953d873a4a1d56240bee935754"
+    }
+  },
+  "groups": [
+    {
+      "id": "01-hud",
+      "board": "01-hud.png",
+      "evidence": [
+        "hud-bars",
+        "hud-skills",
+        "cooldown",
+        "hud-status-quest"
+      ],
+      "coverage": [
+        "HP/MP/EXP",
+        "target label/bar specimen",
+        "5 skill slots and vertical cooldown",
+        "timed status",
+        "loot notification"
+      ],
+      "status": "source-reconstruction with illustrative data; see README for deviations"
+    },
+    {
+      "id": "02-inventory-equipment",
+      "board": "02-inventory-equipment.png",
+      "evidence": [
+        "inventory",
+        "equipment"
+      ],
+      "coverage": [
+        "6-column grid",
+        "stack quantity",
+        "selection",
+        "item tooltip specimen",
+        "16-slot equipment layout"
+      ],
+      "status": "source-reconstruction with illustrative data; see README for deviations"
+    },
+    {
+      "id": "03-npc-quests",
+      "board": "03-npc-quests.png",
+      "evidence": [
+        "npc-menu",
+        "dialogue",
+        "quest-detail",
+        "npc-receive"
+      ],
+      "coverage": [
+        "actor speech",
+        "NPC choices",
+        "main-quest steps",
+        "accept/turn-in/reward flow documented"
+      ],
+      "status": "source-reconstruction with illustrative data; see README for deviations"
+    },
+    {
+      "id": "04-shop-storage",
+      "board": "04-shop-storage.png",
+      "evidence": [
+        "shop",
+        "storage"
+      ],
+      "coverage": [
+        "shop grid",
+        "purchase quantity specimen",
+        "price",
+        "sell from inventory tab",
+        "storage transfer"
+      ],
+      "status": "source-reconstruction with illustrative data; see README for deviations"
+    },
+    {
+      "id": "05-skills-attributes",
+      "board": "05-skills-attributes.png",
+      "evidence": [
+        "skills",
+        "attributes"
+      ],
+      "coverage": [
+        "skill icon strip",
+        "descriptions",
+        "MP/cooldown",
+        "learning requirements",
+        "available skill/attribute points"
+      ],
+      "status": "source-reconstruction with illustrative data; see README for deviations"
+    },
+    {
+      "id": "06-enhancement",
+      "board": "06-enhancement.png",
+      "evidence": [
+        "enhance",
+        "source-labels"
+      ],
+      "coverage": [
+        "current/next equipment",
+        "material grid",
+        "cost/chance",
+        "confirmation specimen",
+        "result messages"
+      ],
+      "status": "source-reconstruction with illustrative data; see README for deviations"
+    },
+    {
+      "id": "07-map-destinations",
+      "board": "07-map-destinations.png",
+      "evidence": [
+        "world-map",
+        "map-route",
+        "map-points",
+        "map-dispatch"
+      ],
+      "coverage": [
+        "world-map artwork",
+        "chosen point",
+        "local-map source trace",
+        "multi-step map route",
+        "Na Di Phu boundary documented"
+      ],
+      "status": "source-reconstruction with illustrative data; see README for deviations"
+    },
+    {
+      "id": "08-login-characters",
+      "board": "08-login-characters.png",
+      "evidence": [
+        "login",
+        "characters"
+      ],
+      "coverage": [
+        "account/password fields",
+        "focused field",
+        "3 character positions",
+        "selected/empty position",
+        "preview"
+      ],
+      "status": "source-reconstruction with illustrative data; see README for deviations"
+    }
+  ],
+  "findings": [
+    {
+      "id": "item39-icon198",
+      "status": "source-data inconsistency; unverified original-service behavior",
+      "evidence": "SQL item (39, 'Giầy cấp 1 nam', type 8) binds icon 198. Small/1, Small/3 and JAR Big4 region for image 198 all show a staff. Equipment shoe specimen left empty; source assets unchanged.",
+      "asset": "icon/198",
+      "atlas_region": {
+        "id": 4,
+        "x": 42,
+        "y": 51,
+        "w": 12,
+        "h": 12
+      }
+    }
+  ]
+}

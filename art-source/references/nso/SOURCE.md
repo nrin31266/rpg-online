@@ -49,3 +49,11 @@
 Đánh xa mob đã trace `Mob.attack → Service/MapService → nameBE → nameDK → nameBM/nameBX`; [bảng nhánh và gap](mobs/study/README.md#ranged-mapping) phân biệt mapping NSO với binding game. Chín GIF combat mới so gần/xa/hai hướng: bốn normal gốc có gesture rồi phóng đầu vàng + dư ảnh theo quỹ đạo tự lái; năm atlas dùng motion gốc, xa tách riêng các mảnh attack FX tới mục tiêu, giữ thân/tay/vũ khí/aura tại caster.204 pose chỉ có FX giữ body5 để không biến mất.141/204 vẫn là hai phương án hình của một Boss. Hit21/impact50 chỉ presentation review; không làm emulator hoặc suy damage authority từ animation.
 
 Mẫu218 được chỉnh khả năng đọc mặt theo yêu cầu ngày2026-11-07: tư thế6/7/8 bổ sung mảnh đầu10 lên thân14. `frame_overrides` giữ phần chỉnh riêng, `frames` và atlas nguồn không đổi. Đầu thuộc lớp thân trong cả gần/xa và hai hướng; FX17/18/19 vẫn tách tới mục tiêu. Đây là chỉnh bản tham khảo, chưa xác nhận hành vi client NSO gốc.
+
+## Giao diện bổ sung 2026-11-08
+
+[Bộ UI](ui/README.md) khảo sát đủ tám nhóm, giữ 27 PNG Java nguyên byte, 19 texture PC mức 3 giải mã nguyên pixel và 17 Small/3. Hai ảnh nhân vật/map dùng lại kho hiện có. [Manifest riêng](ui/manifest.json) giữ hash, texture path ID, glyph metrics, binding item/skill, trích đoạn mã và mapping từng nhóm sang ảnh.
+
+Bảng màn hình minh họa cấu trúc Java local, khung/font nearest ×3 và icon Small/3; có chỉnh bố cục, rig và số liệu mẫu. Mảnh PC chỉ để so art, chưa xác minh layout/logic IL2CPP hoặc parity với Java. JAR manifest ghi 1.4.8 nhưng code login còn literal 1.8.0. Không gọi các bảng là screenshot runtime hoặc UI game chính đã duyệt.
+
+SQL item39 “Giầy cấp 1 nam” trỏ icon198 hình quyền trượng; Small/1, Small/3 và Big4 đều cho hình đó. Giữ nguồn, để trống ô giày ở bảng trang bị, chưa kết luận lỗi NSO chính thức. Nút “Chuyển đến” đi qua route nhiều bước của client local, không chứng minh teleport tức thời hoặc quyết định UI Na Di Phù. Chi tiết và vùng bằng chứng nằm ở trang bộ UI. Artwork/font vẫn `borrowed-demo`, quyền phân phối chưa xác minh.

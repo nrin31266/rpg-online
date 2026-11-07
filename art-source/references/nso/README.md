@@ -67,6 +67,12 @@ Nhịp 100 ms để xem; giữ chuyển động homing/mốc resolve client, th�
 
 [Thư viện map nguồn](maps/README.md) có **160 ảnh toàn ma trận**, tên `ID-ten-map.png`, cùng ma trận của đủ 177 ID local: 156 ảnh dùng atlas nguồn, bốn ảnh khôi phục atlas từ ma trận trùng hoàn toàn. [Mục lục toàn bộ](maps/CATALOG.md) ghi rõ 17 map còn thiếu atlas. [Tổng quan](maps/overview/README.md) giữ đủ 160 ảnh trong 11 nhóm/25 trang; phần **recommend theo tám vùng Huyền Lộ** có 24 map nguồn, ba crop mỗi vùng, kèm ý đồ phối và giới hạn áp dụng; thêm chín mẫu nham cảnh, cấm vực u ám và kiến trúc độc đáo để so hướng. Mê cung không nằm trong recommend. Các biến thể cùng kiểu vẫn giữ. Đất/đá/cột dưới nước và lượt vẽ foreground theo nhánh client gốc; map 26/38 có ghi chú riêng về tọa độ `uwt` đáng nghi. **Chưa dựng hoặc duyệt tám map Huyền Lộ.** Nền xa và các phần động chưa tái hiện; giới hạn nằm ở trang bộ map.
 
+## Giao diện để nghiên cứu
+
+[Bộ tám nhóm UI](ui/README.md) có HUD, Hành trang/Trang bị, NPC/Nhiệm vụ, Shop/Rương, Kỹ năng/Tiềm năng, Nâng cấp, Bản đồ và Login/Chọn nhân vật. Mỗi nhóm có bảng riêng; [tổng quan](ui/overview.png) để lướt, [mảnh PC mức 3](ui/parts-pc3.png) để so nét/hoa văn. Raw PNG, font bitmap, mapping và trích đoạn mã đã tách khỏi `research/`.
+
+Các màn là bản dựng minh họa từ mã Java local và icon Small/3, chưa phải ảnh chụp runtime hoặc UI Huyền Lộ đã duyệt. Mảnh PC 2.1.9 giữ riêng. Finding item giày trỏ icon quyền trượng, khác biệt phiên bản và giới hạn nút “Chuyển đến” ghi trong trang bộ UI.
+
 ## Dựng và kiểm
 
 Từ root repo, cần Python/Pillow và Aseprite CLI; lệnh `verify.py` không cần nguồn local:
@@ -76,6 +82,7 @@ python art-source/references/nso/tools/build.py
 python art-source/references/nso/tools/mob_study.py
 python art-source/references/nso/tools/verify.py
 python art-source/references/nso/tools/map_reference.py --verify
+python art-source/references/nso/tools/ui_reference.py --verify
 python tools/check_doc_links.py
 git diff --check
 ```

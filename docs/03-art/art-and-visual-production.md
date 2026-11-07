@@ -1054,6 +1054,8 @@ Nguồn icon dự kiến32 × 32 transparent, hiển thị scale nguyên và too
 
 **Đọc từ:** owner design tương ứng, owner kỹ thuật tương ứng. Inventory/Storage/Shop là bố cục và binding dùng chung, không ba bitmap screen. Chọn một style panel/outline/spacing/text; kit không đòi mỗi trạng thái một ảnh mới.
 
+[Tham khảo UI NSO — tám nhóm](../../art-source/references/nso/ui/README.md) có bảng riêng cho HUD, đồ, NPC/quest, shop/rương, kỹ năng/thuộc tính, nâng cấp, bản đồ và đăng nhập/chọn nhân vật; kèm mảnh PC mức 3 và nguồn. Đây là mẫu dựng để thẩm, chưa chốt bố cục Huyền Lộ hoặc thay các yêu cầu bên dưới.
+
 | Primitive / số thứ tự để đếm kit | Công dụng | States cần có; reuse |
 | --- | --- | --- |
 | 1 Panel/frame | HUD/popup/đối thoại | Nine-slice một style nền/frame; kích thước do layout |
