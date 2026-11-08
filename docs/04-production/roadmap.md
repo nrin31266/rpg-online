@@ -133,10 +133,12 @@ Hạng mục độc lập trong G-C/F/P có thể làm song song sau gate phụ 
 
 | Vai trò chính trong nhóm bốn người | Trách nhiệm và phối hợp |
 | --- | --- |
-| 1 — Gameplay/authority | Local Session, combat/stat/timeline/lifecycle; production base rồi Dedicated với người 4; giữ resolver/clock chung |
-| 2 — World/quest/AI | Blockout/physics/MapExit/SpecialGate, bảy NPC và definitions Q1–Q12; route slice/mob/loot rồi mở phần sau theo gate |
-| 3 — Art/UI | Mẫu nhỏ, clean/slice/socket, rig/weapon/terrain/common kit; đo với người 2/4 trước nhân catalog |
-| 4 — Integration/QA/backend | Fixtures/log/regression route; Dedicated ≥2 client rồi Spring/DB/recovery; hỗ trợ local từ tuần 1 |
+| 1 — Nhóm trưởng / nhân vật / hình UI | Vẽ player và phần trang bị nhìn thấy; giữ hướng hình, HUD/UI kit và hỗ trợ triển khai UI; điều phối, review và theo dõi bản ghép |
+| 2 — Gameplay / Dedicated | Input/movement/camera, combat/stat/timeline/lifecycle, player presentation; Dedicated/replication, combat Boss/PvP và chat, phối hợp người 4 ở session |
+| 3 — World / quest / quái / map | Blockout/terrain/MapExit, NPC và definitions Q1–Q12; hành vi/spawn quái, kit map và quái đầu vẽ lại; route slice rồi mở phần sau theo gate |
+| 4 — Vật phẩm / kinh tế / backend | Inventory/equipment/shop/loot/consumable/enhance, UI thao tác liên quan; Spring/DB/auth/session/recovery và giao dịch durable, phối hợp người 2 ở Dedicated |
+
+[Phân công lần 1 — tối đa 3 ngày](phan-cong-nhom.md) gồm mở đầu, bốn phần gửi riêng và kết chung; hạn tính từ lúc giao việc, hết đợt bàn giao phần đã làm để nhóm trưởng gộp và chia tiếp. Danh sách việc rộng có thứ tự ưu tiên, không cam kết toàn bộ hoàn thành trong ba ngày. Cả bốn đều code, art còn học; phần vẽ chia theo hệ liên quan, nhiệm vụ hỗ trợ đổi theo tải thực tế. Khung tám tuần ở trên là mốc quản lý ban đầu; nhóm hiện báo còn dưới tám tuần, khoảng 10–20 giờ/người/tuần, chưa có hạn bàn giao cuối cụ thể. Không suy các tuần mục tiêu là lịch cam kết còn áp dụng nguyên vẹn.
 
 Đây là phân trách nhiệm, không giả mọi người cùng chuyên môn hoặc làm full-time. Review bằng giờ khả dụng còn lại và giờ thực đã tiêu cho gameplay/art/editor/backend/integration/QA/rework.
 
