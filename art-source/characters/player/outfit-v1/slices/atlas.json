@@ -1,0 +1,2218 @@
+{
+  "revision": 5,
+  "units": "native pixels; top-left; rect=[x,y,width,height]",
+  "canvas": [
+    192,
+    192
+  ],
+  "root": [
+    96,
+    164
+  ],
+  "body_scale": 0.6,
+  "body_atlas": "body-atlas.png",
+  "head_atlas": "head-atlas.png",
+  "order": [
+    "body",
+    "head",
+    "front_arm",
+    "weapon_action",
+    "vfx"
+  ],
+  "source_sha256": "66e6619f3df16b52d8f5c62fa4ebd89ce76b9217d5fe7c31de690b5b487c5dcb",
+  "poses": [
+    {
+      "pose": 0,
+      "variant": "idle",
+      "body": {
+        "rect": [
+          66,
+          98,
+          62,
+          66
+        ],
+        "offset": [
+          66,
+          98
+        ]
+      },
+      "front_arm": null,
+      "grip": {
+        "rect": [
+          837,
+          1662,
+          57,
+          11
+        ],
+        "offset": [
+          69,
+          126
+        ]
+      },
+      "source_cell": [
+        0,
+        0,
+        300,
+        300
+      ],
+      "source_crop": [
+        97,
+        135,
+        201,
+        245
+      ],
+      "scaled_size_before_trim": [
+        62,
+        66
+      ],
+      "pixel_trim": [
+        0,
+        0,
+        62,
+        66
+      ],
+      "neck": [
+        91,
+        101
+      ],
+      "body_neck": [
+        99,
+        101
+      ],
+      "pelvis": [
+        97,
+        127
+      ],
+      "sole": [
+        100,
+        164
+      ],
+      "hands": {
+        "a": [
+          74,
+          131
+        ],
+        "b": [
+          120,
+          131
+        ]
+      },
+      "neck_visibility": "visible"
+    },
+    {
+      "pose": 1,
+      "variant": "idle",
+      "body": {
+        "rect": [
+          258,
+          94,
+          63,
+          70
+        ],
+        "offset": [
+          66,
+          94
+        ]
+      },
+      "front_arm": null,
+      "grip": {
+        "rect": [
+          1029,
+          1659,
+          59,
+          11
+        ],
+        "offset": [
+          69,
+          123
+        ]
+      },
+      "source_cell": [
+        300,
+        0,
+        300,
+        300
+      ],
+      "source_crop": [
+        97,
+        128,
+        202,
+        245
+      ],
+      "scaled_size_before_trim": [
+        63,
+        70
+      ],
+      "pixel_trim": [
+        0,
+        0,
+        63,
+        70
+      ],
+      "neck": [
+        90,
+        98
+      ],
+      "body_neck": [
+        98,
+        97
+      ],
+      "pelvis": [
+        97,
+        127
+      ],
+      "sole": [
+        98,
+        164
+      ],
+      "hands": {
+        "a": [
+          74,
+          128
+        ],
+        "b": [
+          122,
+          128
+        ]
+      },
+      "neck_visibility": "visible"
+    },
+    {
+      "pose": 2,
+      "variant": "action",
+      "body": {
+        "rect": [
+          438,
+          94,
+          60,
+          70
+        ],
+        "offset": [
+          54,
+          94
+        ]
+      },
+      "front_arm": null,
+      "grip": {
+        "rect": [
+          74,
+          1836,
+          38,
+          13
+        ],
+        "offset": [
+          74,
+          108
+        ]
+      },
+      "source_cell": [
+        600,
+        0,
+        300,
+        300
+      ],
+      "source_crop": [
+        91,
+        128,
+        191,
+        245
+      ],
+      "scaled_size_before_trim": [
+        60,
+        70
+      ],
+      "pixel_trim": [
+        0,
+        0,
+        60,
+        70
+      ],
+      "neck": [
+        84,
+        96
+      ],
+      "body_neck": [
+        88,
+        98
+      ],
+      "pelvis": [
+        88,
+        125
+      ],
+      "sole": [
+        66,
+        164
+      ],
+      "hands": {
+        "a": [
+          79,
+          115
+        ],
+        "b": [
+          106,
+          113
+        ]
+      },
+      "neck_visibility": "visible"
+    },
+    {
+      "pose": 3,
+      "variant": "action",
+      "body": {
+        "rect": [
+          624,
+          97,
+          84,
+          66
+        ],
+        "offset": [
+          48,
+          97
+        ]
+      },
+      "front_arm": null,
+      "grip": {
+        "rect": [
+          257,
+          1839,
+          56,
+          12
+        ],
+        "offset": [
+          65,
+          111
+        ]
+      },
+      "source_cell": [
+        900,
+        0,
+        300,
+        300
+      ],
+      "source_crop": [
+        78,
+        133,
+        218,
+        243
+      ],
+      "scaled_size_before_trim": [
+        84,
+        66
+      ],
+      "pixel_trim": [
+        0,
+        0,
+        84,
+        66
+      ],
+      "neck": [
+        84,
+        101
+      ],
+      "body_neck": [
+        93,
+        101
+      ],
+      "pelvis": [
+        91,
+        126
+      ],
+      "sole": [
+        51,
+        163
+      ],
+      "hands": {
+        "a": [
+          70,
+          117
+        ],
+        "b": [
+          115,
+          116
+        ]
+      },
+      "neck_visibility": "visible"
+    },
+    {
+      "pose": 4,
+      "variant": "action",
+      "body": {
+        "rect": [
+          826,
+          94,
+          66,
+          70
+        ],
+        "offset": [
+          58,
+          94
+        ]
+      },
+      "front_arm": null,
+      "grip": {
+        "rect": [
+          451,
+          1841,
+          57,
+          12
+        ],
+        "offset": [
+          67,
+          113
+        ]
+      },
+      "source_cell": [
+        1200,
+        0,
+        300,
+        300
+      ],
+      "source_crop": [
+        92,
+        129,
+        202,
+        245
+      ],
+      "scaled_size_before_trim": [
+        66,
+        70
+      ],
+      "pixel_trim": [
+        0,
+        0,
+        66,
+        70
+      ],
+      "neck": [
+        78,
+        99
+      ],
+      "body_neck": [
+        93,
+        98
+      ],
+      "pelvis": [
+        92,
+        127
+      ],
+      "sole": [
+        73,
+        164
+      ],
+      "hands": {
+        "a": [
+          119,
+          119
+        ],
+        "b": [
+          68,
+          118
+        ]
+      },
+      "neck_visibility": "estimated"
+    },
+    {
+      "pose": 5,
+      "variant": "action",
+      "body": {
+        "rect": [
+          1010,
+          93,
+          86,
+          65
+        ],
+        "offset": [
+          50,
+          93
+        ]
+      },
+      "front_arm": null,
+      "grip": {
+        "rect": [
+          634,
+          1827,
+          73,
+          23
+        ],
+        "offset": [
+          58,
+          99
+        ]
+      },
+      "source_cell": [
+        1500,
+        0,
+        300,
+        300
+      ],
+      "source_crop": [
+        78,
+        125,
+        221,
+        233
+      ],
+      "scaled_size_before_trim": [
+        86,
+        65
+      ],
+      "pixel_trim": [
+        0,
+        0,
+        86,
+        65
+      ],
+      "neck": [
+        81,
+        97
+      ],
+      "body_neck": [
+        93,
+        96
+      ],
+      "pelvis": [
+        93,
+        126
+      ],
+      "sole": [
+        118,
+        158
+      ],
+      "hands": {
+        "a": [
+          125,
+          116
+        ],
+        "b": [
+          63,
+          104
+        ]
+      },
+      "neck_visibility": "estimated"
+    },
+    {
+      "pose": 6,
+      "variant": "action",
+      "body": {
+        "rect": [
+          59,
+          286,
+          65,
+          70
+        ],
+        "offset": [
+          59,
+          94
+        ]
+      },
+      "front_arm": null,
+      "grip": {
+        "rect": [
+          831,
+          1836,
+          60,
+          21
+        ],
+        "offset": [
+          63,
+          108
+        ]
+      },
+      "source_cell": [
+        0,
+        300,
+        300,
+        300
+      ],
+      "source_crop": [
+        93,
+        128,
+        201,
+        245
+      ],
+      "scaled_size_before_trim": [
+        65,
+        70
+      ],
+      "pixel_trim": [
+        0,
+        0,
+        65,
+        70
+      ],
+      "neck": [
+        81,
+        102
+      ],
+      "body_neck": [
+        93,
+        102
+      ],
+      "pelvis": [
+        93,
+        129
+      ],
+      "sole": [
+        107,
+        164
+      ],
+      "hands": {
+        "a": [
+          117,
+          123
+        ],
+        "b": [
+          67,
+          113
+        ]
+      },
+      "neck_visibility": "estimated"
+    },
+    {
+      "pose": 7,
+      "variant": "idle",
+      "body": {
+        "rect": [
+          253,
+          267,
+          71,
+          83
+        ],
+        "offset": [
+          61,
+          75
+        ]
+      },
+      "front_arm": null,
+      "grip": {
+        "rect": [
+          1041,
+          1814,
+          46,
+          12
+        ],
+        "offset": [
+          81,
+          86
+        ]
+      },
+      "source_cell": [
+        300,
+        300,
+        300,
+        300
+      ],
+      "source_crop": [
+        87,
+        95,
+        205,
+        233
+      ],
+      "scaled_size_before_trim": [
+        71,
+        83
+      ],
+      "pixel_trim": [
+        0,
+        0,
+        71,
+        83
+      ],
+      "neck": [
+        88,
+        81
+      ],
+      "body_neck": [
+        98,
+        81
+      ],
+      "pelvis": [
+        97,
+        109
+      ],
+      "sole": [
+        96,
+        158
+      ],
+      "hands": {
+        "a": [
+          86,
+          91
+        ],
+        "b": [
+          121,
+          92
+        ]
+      },
+      "neck_visibility": "visible"
+    },
+    {
+      "pose": 12,
+      "variant": "idle",
+      "body": {
+        "rect": [
+          437,
+          240,
+          95,
+          116
+        ],
+        "offset": [
+          53,
+          48
+        ]
+      },
+      "front_arm": {
+        "rect": [
+          823,
+          1008,
+          47,
+          53
+        ],
+        "offset": [
+          55,
+          48
+        ]
+      },
+      "grip": {
+        "rect": [
+          64,
+          1982,
+          79,
+          26
+        ],
+        "offset": [
+          64,
+          62
+        ]
+      },
+      "source_cell": [
+        600,
+        300,
+        300,
+        300
+      ],
+      "source_crop": [
+        67,
+        52,
+        225,
+        245
+      ],
+      "scaled_size_before_trim": [
+        95,
+        116
+      ],
+      "pixel_trim": [
+        0,
+        0,
+        95,
+        116
+      ],
+      "neck": [
+        95,
+        86
+      ],
+      "body_neck": [
+        100,
+        82
+      ],
+      "pelvis": [
+        102,
+        115
+      ],
+      "sole": [
+        100,
+        164
+      ],
+      "hands": {
+        "a": [
+          69,
+          67
+        ],
+        "b": [
+          137,
+          82
+        ]
+      },
+      "neck_visibility": "visible"
+    },
+    {
+      "pose": 13,
+      "variant": "idle",
+      "body": {
+        "rect": [
+          626,
+          283,
+          76,
+          73
+        ],
+        "offset": [
+          50,
+          91
+        ]
+      },
+      "front_arm": null,
+      "grip": {
+        "rect": [
+          272,
+          2040,
+          26,
+          11
+        ],
+        "offset": [
+          80,
+          120
+        ]
+      },
+      "source_cell": [
+        900,
+        300,
+        300,
+        300
+      ],
+      "source_crop": [
+        80,
+        123,
+        206,
+        245
+      ],
+      "scaled_size_before_trim": [
+        76,
+        73
+      ],
+      "pixel_trim": [
+        0,
+        0,
+        76,
+        73
+      ],
+      "neck": [
+        84,
+        95
+      ],
+      "body_neck": [
+        86,
+        96
+      ],
+      "pelvis": [
+        91,
+        132
+      ],
+      "sole": [
+        66,
+        164
+      ],
+      "hands": {
+        "a": [
+          85,
+          125
+        ],
+        "b": [
+          100,
+          125
+        ]
+      },
+      "neck_visibility": "visible"
+    },
+    {
+      "pose": 14,
+      "variant": "action",
+      "body": {
+        "rect": [
+          825,
+          290,
+          84,
+          66
+        ],
+        "offset": [
+          57,
+          98
+        ]
+      },
+      "front_arm": null,
+      "grip": {
+        "rect": [
+          454,
+          2044,
+          67,
+          14
+        ],
+        "offset": [
+          70,
+          124
+        ]
+      },
+      "source_cell": [
+        1200,
+        300,
+        300,
+        300
+      ],
+      "source_crop": [
+        92,
+        135,
+        232,
+        245
+      ],
+      "scaled_size_before_trim": [
+        84,
+        66
+      ],
+      "pixel_trim": [
+        0,
+        0,
+        84,
+        66
+      ],
+      "neck": [
+        84,
+        103
+      ],
+      "body_neck": [
+        96,
+        102
+      ],
+      "pelvis": [
+        91,
+        132
+      ],
+      "sole": [
+        91,
+        164
+      ],
+      "hands": {
+        "a": [
+          73,
+          129
+        ],
+        "b": [
+          131,
+          132
+        ]
+      },
+      "neck_visibility": "visible"
+    },
+    {
+      "pose": 15,
+      "variant": "action",
+      "body": {
+        "rect": [
+          1012,
+          294,
+          70,
+          62
+        ],
+        "offset": [
+          52,
+          102
+        ]
+      },
+      "front_arm": null,
+      "grip": {
+        "rect": [
+          641,
+          2031,
+          41,
+          28
+        ],
+        "offset": [
+          65,
+          111
+        ]
+      },
+      "source_cell": [
+        1500,
+        300,
+        300,
+        300
+      ],
+      "source_crop": [
+        85,
+        142,
+        201,
+        245
+      ],
+      "scaled_size_before_trim": [
+        70,
+        62
+      ],
+      "pixel_trim": [
+        0,
+        0,
+        70,
+        62
+      ],
+      "neck": [
+        84,
+        107
+      ],
+      "body_neck": [
+        91,
+        106
+      ],
+      "pelvis": [
+        91,
+        131
+      ],
+      "sole": [
+        68,
+        164
+      ],
+      "hands": {
+        "a": [
+          100,
+          133
+        ],
+        "b": [
+          70,
+          116
+        ]
+      },
+      "neck_visibility": "estimated"
+    },
+    {
+      "pose": 16,
+      "variant": "action",
+      "body": {
+        "rect": [
+          52,
+          483,
+          75,
+          65
+        ],
+        "offset": [
+          52,
+          99
+        ]
+      },
+      "front_arm": null,
+      "grip": {
+        "rect": [
+          823,
+          2037,
+          54,
+          20
+        ],
+        "offset": [
+          55,
+          117
+        ]
+      },
+      "source_cell": [
+        0,
+        600,
+        300,
+        300
+      ],
+      "source_crop": [
+        82,
+        136,
+        207,
+        245
+      ],
+      "scaled_size_before_trim": [
+        75,
+        65
+      ],
+      "pixel_trim": [
+        0,
+        0,
+        75,
+        65
+      ],
+      "neck": [
+        80,
+        104
+      ],
+      "body_neck": [
+        92,
+        100
+      ],
+      "pelvis": [
+        91,
+        133
+      ],
+      "sole": [
+        90,
+        164
+      ],
+      "hands": {
+        "a": [
+          103,
+          131
+        ],
+        "b": [
+          60,
+          122
+        ]
+      },
+      "neck_visibility": "estimated"
+    },
+    {
+      "pose": 17,
+      "variant": "idle",
+      "body": {
+        "rect": [
+          238,
+          469,
+          76,
+          79
+        ],
+        "offset": [
+          46,
+          85
+        ]
+      },
+      "front_arm": null,
+      "grip": {
+        "rect": [
+          1011,
+          2010,
+          69,
+          47
+        ],
+        "offset": [
+          51,
+          90
+        ]
+      },
+      "source_cell": [
+        300,
+        600,
+        300,
+        300
+      ],
+      "source_crop": [
+        73,
+        114,
+        199,
+        245
+      ],
+      "scaled_size_before_trim": [
+        76,
+        79
+      ],
+      "pixel_trim": [
+        0,
+        0,
+        76,
+        79
+      ],
+      "neck": [
+        86,
+        101
+      ],
+      "body_neck": [
+        89,
+        100
+      ],
+      "pelvis": [
+        91,
+        133
+      ],
+      "sole": [
+        86,
+        164
+      ],
+      "hands": {
+        "a": [
+          56,
+          131
+        ],
+        "b": [
+          114,
+          95
+        ]
+      },
+      "neck_visibility": "visible"
+    },
+    {
+      "pose": 18,
+      "variant": "action",
+      "body": {
+        "rect": [
+          433,
+          468,
+          83,
+          80
+        ],
+        "offset": [
+          49,
+          84
+        ]
+      },
+      "front_arm": null,
+      "grip": {
+        "rect": [
+          51,
+          2203,
+          81,
+          14
+        ],
+        "offset": [
+          51,
+          91
+        ]
+      },
+      "source_cell": [
+        600,
+        600,
+        300,
+        300
+      ],
+      "source_crop": [
+        80,
+        112,
+        218,
+        245
+      ],
+      "scaled_size_before_trim": [
+        83,
+        80
+      ],
+      "pixel_trim": [
+        0,
+        0,
+        83,
+        80
+      ],
+      "neck": [
+        82,
+        101
+      ],
+      "body_neck": [
+        94,
+        100
+      ],
+      "pelvis": [
+        91,
+        132
+      ],
+      "sole": [
+        65,
+        164
+      ],
+      "hands": {
+        "a": [
+          56,
+          96
+        ],
+        "b": [
+          130,
+          99
+        ]
+      },
+      "neck_visibility": "visible"
+    },
+    {
+      "pose": 19,
+      "variant": "action",
+      "body": {
+        "rect": [
+          624,
+          459,
+          78,
+          89
+        ],
+        "offset": [
+          48,
+          75
+        ]
+      },
+      "front_arm": {
+        "rect": [
+          1049,
+          1227,
+          27,
+          45
+        ],
+        "offset": [
+          89,
+          75
+        ]
+      },
+      "grip": {
+        "rect": [
+          260,
+          2188,
+          44,
+          43
+        ],
+        "offset": [
+          68,
+          76
+        ]
+      },
+      "source_cell": [
+        900,
+        600,
+        300,
+        300
+      ],
+      "source_crop": [
+        79,
+        96,
+        209,
+        245
+      ],
+      "scaled_size_before_trim": [
+        78,
+        89
+      ],
+      "pixel_trim": [
+        0,
+        0,
+        78,
+        89
+      ],
+      "neck": [
+        85,
+        106
+      ],
+      "body_neck": [
+        89,
+        101
+      ],
+      "pelvis": [
+        91,
+        134
+      ],
+      "sole": [
+        66,
+        164
+      ],
+      "hands": {
+        "a": [
+          106,
+          81
+        ],
+        "b": [
+          73,
+          113
+        ]
+      },
+      "neck_visibility": "estimated"
+    },
+    {
+      "pose": 20,
+      "variant": "action",
+      "body": {
+        "rect": [
+          820,
+          469,
+          90,
+          79
+        ],
+        "offset": [
+          52,
+          85
+        ]
+      },
+      "front_arm": null,
+      "grip": {
+        "rect": [
+          438,
+          2208,
+          80,
+          39
+        ],
+        "offset": [
+          54,
+          96
+        ]
+      },
+      "source_cell": [
+        1200,
+        600,
+        300,
+        300
+      ],
+      "source_crop": [
+        84,
+        114,
+        234,
+        245
+      ],
+      "scaled_size_before_trim": [
+        90,
+        79
+      ],
+      "pixel_trim": [
+        0,
+        0,
+        90,
+        79
+      ],
+      "neck": [
+        82,
+        102
+      ],
+      "body_neck": [
+        89,
+        96
+      ],
+      "pelvis": [
+        91,
+        133
+      ],
+      "sole": [
+        92,
+        164
+      ],
+      "hands": {
+        "a": [
+          128,
+          134
+        ],
+        "b": [
+          57,
+          101
+        ]
+      },
+      "neck_visibility": "estimated"
+    },
+    {
+      "pose": 21,
+      "variant": "hit",
+      "body": {
+        "rect": [
+          1011,
+          441,
+          92,
+          107
+        ],
+        "offset": [
+          51,
+          57
+        ]
+      },
+      "front_arm": {
+        "rect": [
+          249,
+          1401,
+          45,
+          47
+        ],
+        "offset": [
+          57,
+          57
+        ]
+      },
+      "grip": {
+        "rect": [
+          643,
+          2183,
+          76,
+          23
+        ],
+        "offset": [
+          67,
+          71
+        ]
+      },
+      "source_cell": [
+        1500,
+        600,
+        300,
+        300
+      ],
+      "source_crop": [
+        64,
+        66,
+        217,
+        245
+      ],
+      "scaled_size_before_trim": [
+        92,
+        107
+      ],
+      "pixel_trim": [
+        0,
+        0,
+        92,
+        107
+      ],
+      "neck": [
+        96,
+        92
+      ],
+      "body_neck": [
+        108,
+        93
+      ],
+      "pelvis": [
+        102,
+        121
+      ],
+      "sole": [
+        99,
+        164
+      ],
+      "hands": {
+        "a": [
+          72,
+          76
+        ],
+        "b": [
+          139,
+          90
+        ]
+      },
+      "neck_visibility": "visible"
+    },
+    {
+      "pose": 22,
+      "variant": "idle",
+      "body": {
+        "rect": [
+          72,
+          646,
+          65,
+          94
+        ],
+        "offset": [
+          72,
+          70
+        ]
+      },
+      "front_arm": null,
+      "grip": {
+        "rect": [
+          859,
+          2208,
+          27,
+          11
+        ],
+        "offset": [
+          91,
+          96
+        ]
+      },
+      "source_cell": [
+        0,
+        900,
+        300,
+        300
+      ],
+      "source_crop": [
+        96,
+        113,
+        205,
+        269
+      ],
+      "scaled_size_before_trim": [
+        65,
+        94
+      ],
+      "pixel_trim": [
+        0,
+        0,
+        65,
+        94
+      ],
+      "neck": [
+        95,
+        76
+      ],
+      "body_neck": [
+        99,
+        74
+      ],
+      "pelvis": [
+        102,
+        104
+      ],
+      "sole": [
+        97,
+        164
+      ],
+      "hands": {
+        "a": [
+          96,
+          101
+        ],
+        "b": [
+          112,
+          101
+        ]
+      },
+      "neck_visibility": "visible"
+    },
+    {
+      "pose": 23,
+      "variant": "action",
+      "body": {
+        "rect": [
+          269,
+          653,
+          76,
+          87
+        ],
+        "offset": [
+          77,
+          77
+        ]
+      },
+      "front_arm": null,
+      "grip": {
+        "rect": [
+          1038,
+          2216,
+          73,
+          11
+        ],
+        "offset": [
+          78,
+          104
+        ]
+      },
+      "source_cell": [
+        300,
+        900,
+        300,
+        300
+      ],
+      "source_crop": [
+        108,
+        124,
+        234,
+        269
+      ],
+      "scaled_size_before_trim": [
+        76,
+        87
+      ],
+      "pixel_trim": [
+        0,
+        0,
+        76,
+        87
+      ],
+      "neck": [
+        93,
+        84
+      ],
+      "body_neck": [
+        108,
+        81
+      ],
+      "pelvis": [
+        102,
+        111
+      ],
+      "sole": [
+        103,
+        164
+      ],
+      "hands": {
+        "a": [
+          83,
+          109
+        ],
+        "b": [
+          145,
+          109
+        ]
+      },
+      "neck_visibility": "visible"
+    },
+    {
+      "pose": 24,
+      "variant": "action",
+      "body": {
+        "rect": [
+          467,
+          657,
+          48,
+          83
+        ],
+        "offset": [
+          83,
+          81
+        ]
+      },
+      "front_arm": null,
+      "grip": {
+        "rect": [
+          83,
+          2400,
+          34,
+          23
+        ],
+        "offset": [
+          83,
+          96
+        ]
+      },
+      "source_cell": [
+        600,
+        900,
+        300,
+        300
+      ],
+      "source_crop": [
+        115,
+        131,
+        195,
+        269
+      ],
+      "scaled_size_before_trim": [
+        48,
+        83
+      ],
+      "pixel_trim": [
+        0,
+        0,
+        48,
+        83
+      ],
+      "neck": [
+        92,
+        89
+      ],
+      "body_neck": [
+        100,
+        85
+      ],
+      "pelvis": [
+        102,
+        110
+      ],
+      "sole": [
+        99,
+        164
+      ],
+      "hands": {
+        "a": [
+          111,
+          113
+        ],
+        "b": [
+          85,
+          101
+        ]
+      },
+      "neck_visibility": "estimated"
+    },
+    {
+      "pose": 25,
+      "variant": "action",
+      "body": {
+        "rect": [
+          637,
+          653,
+          76,
+          87
+        ],
+        "offset": [
+          61,
+          77
+        ]
+      },
+      "front_arm": null,
+      "grip": {
+        "rect": [
+          258,
+          2400,
+          53,
+          17
+        ],
+        "offset": [
+          66,
+          96
+        ]
+      },
+      "source_cell": [
+        900,
+        900,
+        300,
+        300
+      ],
+      "source_crop": [
+        81,
+        124,
+        208,
+        269
+      ],
+      "scaled_size_before_trim": [
+        76,
+        87
+      ],
+      "pixel_trim": [
+        0,
+        0,
+        76,
+        87
+      ],
+      "neck": [
+        91,
+        83
+      ],
+      "body_neck": [
+        100,
+        79
+      ],
+      "pelvis": [
+        102,
+        111
+      ],
+      "sole": [
+        101,
+        164
+      ],
+      "hands": {
+        "a": [
+          113,
+          107
+        ],
+        "b": [
+          71,
+          101
+        ]
+      },
+      "neck_visibility": "estimated"
+    },
+    {
+      "pose": 26,
+      "variant": "idle",
+      "body": {
+        "rect": [
+          815,
+          640,
+          84,
+          100
+        ],
+        "offset": [
+          47,
+          64
+        ]
+      },
+      "front_arm": null,
+      "grip": {
+        "rect": [
+          439,
+          2377,
+          72,
+          46
+        ],
+        "offset": [
+          55,
+          73
+        ]
+      },
+      "source_cell": [
+        1200,
+        900,
+        300,
+        300
+      ],
+      "source_crop": [
+        66,
+        103,
+        206,
+        269
+      ],
+      "scaled_size_before_trim": [
+        84,
+        100
+      ],
+      "pixel_trim": [
+        0,
+        0,
+        84,
+        100
+      ],
+      "neck": [
+        89,
+        88
+      ],
+      "body_neck": [
+        93,
+        84
+      ],
+      "pelvis": [
+        97,
+        111
+      ],
+      "sole": [
+        93,
+        164
+      ],
+      "hands": {
+        "a": [
+          60,
+          113
+        ],
+        "b": [
+          121,
+          78
+        ]
+      },
+      "neck_visibility": "visible"
+    },
+    {
+      "pose": 27,
+      "variant": "action",
+      "body": {
+        "rect": [
+          1013,
+          639,
+          89,
+          101
+        ],
+        "offset": [
+          53,
+          63
+        ]
+      },
+      "front_arm": null,
+      "grip": {
+        "rect": [
+          633,
+          2373,
+          84,
+          14
+        ],
+        "offset": [
+          57,
+          69
+        ]
+      },
+      "source_cell": [
+        1500,
+        900,
+        300,
+        300
+      ],
+      "source_crop": [
+        75,
+        101,
+        224,
+        269
+      ],
+      "scaled_size_before_trim": [
+        89,
+        101
+      ],
+      "pixel_trim": [
+        0,
+        0,
+        89,
+        101
+      ],
+      "neck": [
+        88,
+        85
+      ],
+      "body_neck": [
+        102,
+        86
+      ],
+      "pelvis": [
+        97,
+        110
+      ],
+      "sole": [
+        99,
+        164
+      ],
+      "hands": {
+        "a": [
+          62,
+          74
+        ],
+        "b": [
+          135,
+          77
+        ]
+      },
+      "neck_visibility": "visible"
+    },
+    {
+      "pose": 28,
+      "variant": "action",
+      "body": {
+        "rect": [
+          72,
+          816,
+          58,
+          116
+        ],
+        "offset": [
+          72,
+          48
+        ]
+      },
+      "front_arm": {
+        "rect": [
+          481,
+          1588,
+          31,
+          53
+        ],
+        "offset": [
+          97,
+          52
+        ]
+      },
+      "grip": {
+        "rect": [
+          842,
+          2360,
+          46,
+          44
+        ],
+        "offset": [
+          74,
+          56
+        ]
+      },
+      "source_cell": [
+        0,
+        1200,
+        300,
+        300
+      ],
+      "source_crop": [
+        106,
+        76,
+        202,
+        269
+      ],
+      "scaled_size_before_trim": [
+        58,
+        116
+      ],
+      "pixel_trim": [
+        0,
+        0,
+        58,
+        116
+      ],
+      "neck": [
+        91,
+        89
+      ],
+      "body_neck": [
+        96,
+        82
+      ],
+      "pelvis": [
+        97,
+        113
+      ],
+      "sole": [
+        105,
+        164
+      ],
+      "hands": {
+        "a": [
+          114,
+          61
+        ],
+        "b": [
+          79,
+          94
+        ]
+      },
+      "neck_visibility": "estimated"
+    },
+    {
+      "pose": 29,
+      "variant": "action",
+      "body": {
+        "rect": [
+          252,
+          833,
+          87,
+          99
+        ],
+        "offset": [
+          60,
+          65
+        ]
+      },
+      "front_arm": null,
+      "grip": {
+        "rect": [
+          1020,
+          2374,
+          80,
+          42
+        ],
+        "offset": [
+          60,
+          70
+        ]
+      },
+      "source_cell": [
+        300,
+        1200,
+        300,
+        300
+      ],
+      "source_crop": [
+        87,
+        104,
+        232,
+        269
+      ],
+      "scaled_size_before_trim": [
+        87,
+        99
+      ],
+      "pixel_trim": [
+        0,
+        0,
+        87,
+        99
+      ],
+      "neck": [
+        88,
+        85
+      ],
+      "body_neck": [
+        96,
+        80
+      ],
+      "pelvis": [
+        97,
+        111
+      ],
+      "sole": [
+        102,
+        164
+      ],
+      "hands": {
+        "a": [
+          134,
+          106
+        ],
+        "b": [
+          64,
+          75
+        ]
+      },
+      "neck_visibility": "estimated"
+    }
+  ],
+  "heads": {
+    "h01-idle": {
+      "rect": [
+        24,
+        29,
+        78,
+        71
+      ],
+      "neck": [
+        40,
+        67
+      ],
+      "png_sha256": "ffd97799350b8b826d52c232ed2b1ac654abbf5606193582a3564b5221588499"
+    },
+    "h01-action": {
+      "rect": [
+        151,
+        29,
+        84,
+        72
+      ],
+      "neck": [
+        41,
+        67
+      ],
+      "png_sha256": "fc722a4f428b95d75bea0a1462cbbf45ddcc4a5baea113c35c77faa2b1f90a60"
+    },
+    "h01-hit": {
+      "rect": [
+        280,
+        31,
+        87,
+        70
+      ],
+      "neck": [
+        40,
+        65
+      ],
+      "png_sha256": "4dad98b5baa1cb97e66936a5a9de1d20808842fafca485fae903144539e62e4b"
+    },
+    "h04-idle": {
+      "rect": [
+        16,
+        155,
+        85,
+        75
+      ],
+      "neck": [
+        48,
+        69
+      ],
+      "png_sha256": "ae8ddc026e9d650b053c71ec776dac6ef7fd4835da2de90e3e60acf8001cb9f7"
+    },
+    "h04-action": {
+      "rect": [
+        140,
+        155,
+        94,
+        76
+      ],
+      "neck": [
+        52,
+        69
+      ],
+      "png_sha256": "e231b349db1a75f820b02be72b7dc5a985ee53af383e796b8ca644c809f6e133"
+    },
+    "h04-hit": {
+      "rect": [
+        272,
+        153,
+        99,
+        78
+      ],
+      "neck": [
+        48,
+        71
+      ],
+      "png_sha256": "c72d2e9c0e8a5df3e1c7f87cbfdd493140ea61d9a38ff396b47102875bfa4b40"
+    },
+    "h05-idle": {
+      "rect": [
+        29,
+        294,
+        72,
+        62
+      ],
+      "neck": [
+        35,
+        58
+      ],
+      "png_sha256": "2899490fec667650a45be57f959e4004888b3ebc1d99d55e48b6c39062e98db3"
+    },
+    "h05-action": {
+      "rect": [
+        153,
+        293,
+        76,
+        64
+      ],
+      "neck": [
+        39,
+        59
+      ],
+      "png_sha256": "3bb5fbea17aaab750b17b46a40ea16737e7c5672aeab2a17ed5ef551d90c3224"
+    },
+    "h05-hit": {
+      "rect": [
+        282,
+        289,
+        85,
+        69
+      ],
+      "neck": [
+        38,
+        63
+      ],
+      "png_sha256": "1e5c171c7881c30b0aafe7dab093c36ad8ee961b86f475136cbd5602d21fe5f4"
+    }
+  },
+  "body_atlas_sha256": "23a2460e0841dbb718c52526d8b209ef9b36426646b0f133f6cae82015251c21",
+  "head_atlas_sha256": "70683530bef25eb99f7ae1f5f9378599166d7dd2b9ed1e9615fd810ed931cab1"
+}
