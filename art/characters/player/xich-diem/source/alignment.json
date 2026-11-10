@@ -1,0 +1,2921 @@
+{
+  "revision": 1,
+  "canvas": [
+    192,
+    192
+  ],
+  "root": [
+    96,
+    164
+  ],
+  "source": "selected/outfits/XichDiem.png",
+  "measurement": "Measured each source component/crop and neck/hands from selected master; shared114/229 scale; individual head/pose review. NSO sword/bow locked, new weapon concepts rejected.",
+  "poses": [
+    {
+      "pose": 0,
+      "cell": [
+        0,
+        0,
+        229,
+        229
+      ],
+      "neck": [
+        114,
+        87
+      ],
+      "hip": [
+        114,
+        168
+      ],
+      "hands": {
+        "a": [
+          71,
+          153
+        ],
+        "b": [
+          164,
+          151
+        ]
+      },
+      "neck_cut": [
+        [
+          104,
+          83
+        ],
+        [
+          125,
+          91
+        ]
+      ],
+      "front_polygons": [],
+      "variant": "idle",
+      "pelvis_target_x": 97,
+      "root_offset_y": 0,
+      "head_fits": {
+        "h01": [
+          -7,
+          -1
+        ],
+        "h04": [
+          -9,
+          -3
+        ],
+        "h05": [
+          -8,
+          -1
+        ]
+      },
+      "foot_rois": [
+        [
+          30,
+          148,
+          97,
+          169
+        ],
+        [
+          97,
+          148,
+          165,
+          169
+        ]
+      ],
+      "source_rect": [
+        0,
+        0,
+        229,
+        229
+      ],
+      "source_core_bounds": [
+        53,
+        80,
+        179,
+        220
+      ],
+      "source_component_pixels": 12054,
+      "old_grid_lost_pixels": 0,
+      "reference_hands": {
+        "a": [
+          74,
+          145
+        ],
+        "b": [
+          113,
+          144
+        ]
+      },
+      "reference_pelvis_y": 148,
+      "previous_head_fits": {
+        "h01": [
+          -7,
+          -1
+        ],
+        "h04": [
+          -9,
+          -3
+        ],
+        "h05": [
+          -8,
+          -1
+        ]
+      },
+      "head_fit_review": "Measured armor collar; tested native XY candidates, checked3 heads/contact/collar exposure; source run/attack posture retained."
+    },
+    {
+      "pose": 1,
+      "cell": [
+        229,
+        0,
+        229,
+        229
+      ],
+      "neck": [
+        114,
+        88
+      ],
+      "hip": [
+        114,
+        168
+      ],
+      "hands": {
+        "a": [
+          71,
+          154
+        ],
+        "b": [
+          164,
+          152
+        ]
+      },
+      "neck_cut": [
+        [
+          104,
+          84
+        ],
+        [
+          125,
+          92
+        ]
+      ],
+      "front_polygons": [],
+      "variant": "idle",
+      "pelvis_target_x": 97,
+      "root_offset_y": 0,
+      "head_fits": {
+        "h01": [
+          -7,
+          -1
+        ],
+        "h04": [
+          -9,
+          -3
+        ],
+        "h05": [
+          -8,
+          -1
+        ]
+      },
+      "foot_rois": [
+        [
+          30,
+          148,
+          97,
+          169
+        ],
+        [
+          97,
+          148,
+          165,
+          169
+        ]
+      ],
+      "source_rect": [
+        229,
+        0,
+        458,
+        229
+      ],
+      "source_core_bounds": [
+        282,
+        81,
+        408,
+        220
+      ],
+      "source_component_pixels": 11985,
+      "old_grid_lost_pixels": 0,
+      "reference_hands": {
+        "a": [
+          74,
+          142
+        ],
+        "b": [
+          113,
+          141
+        ]
+      },
+      "reference_pelvis_y": 148,
+      "previous_head_fits": {
+        "h01": [
+          -7,
+          -1
+        ],
+        "h04": [
+          -9,
+          -3
+        ],
+        "h05": [
+          -8,
+          -1
+        ]
+      },
+      "head_fit_review": "Measured armor collar; tested native XY candidates, checked3 heads/contact/collar exposure; source run/attack posture retained."
+    },
+    {
+      "pose": 2,
+      "cell": [
+        458,
+        0,
+        229,
+        229
+      ],
+      "neck": [
+        96,
+        88
+      ],
+      "hip": [
+        92,
+        165
+      ],
+      "hands": {
+        "a": [
+          87,
+          127
+        ],
+        "b": [
+          133,
+          123
+        ]
+      },
+      "neck_cut": [
+        [
+          84,
+          82
+        ],
+        [
+          108,
+          96
+        ]
+      ],
+      "front_polygons": [],
+      "variant": "action",
+      "pelvis_target_x": 88,
+      "root_offset_y": 0,
+      "head_fits": {
+        "h01": [
+          -4,
+          0
+        ],
+        "h04": [
+          -6,
+          -2
+        ],
+        "h05": [
+          -5,
+          0
+        ]
+      },
+      "source_rect": [
+        493,
+        77,
+        618,
+        210
+      ],
+      "source_core_bounds": [
+        497,
+        81,
+        614,
+        206
+      ],
+      "source_component_pixels": 8915,
+      "old_grid_lost_pixels": 0,
+      "reference_hands": {
+        "a": [
+          82,
+          139
+        ],
+        "b": [
+          109,
+          138
+        ]
+      },
+      "reference_pelvis_y": 144,
+      "previous_head_fits": {
+        "h01": [
+          -4,
+          0
+        ],
+        "h04": [
+          -6,
+          -1
+        ],
+        "h05": [
+          -5,
+          -1
+        ]
+      },
+      "head_fit_review": "Measured armor collar; tested native XY candidates, checked3 heads/contact/collar exposure; source run/attack posture retained. Run Y settled within the collar contact range, with measured wide-stride root lift; no pose resizing.",
+      "foot_rois": []
+    },
+    {
+      "pose": 3,
+      "cell": [
+        687,
+        0,
+        229,
+        229
+      ],
+      "neck": [
+        100,
+        92
+      ],
+      "hip": [
+        104,
+        166
+      ],
+      "hands": {
+        "a": [
+          70,
+          137
+        ],
+        "b": [
+          147,
+          123
+        ]
+      },
+      "neck_cut": [
+        [
+          88,
+          86
+        ],
+        [
+          112,
+          100
+        ]
+      ],
+      "front_polygons": [],
+      "variant": "action",
+      "pelvis_target_x": 91,
+      "root_offset_y": -1,
+      "head_fits": {
+        "h01": [
+          -5,
+          0
+        ],
+        "h04": [
+          -10,
+          -2
+        ],
+        "h05": [
+          -8,
+          0
+        ]
+      },
+      "source_rect": [
+        709,
+        77,
+        869,
+        211
+      ],
+      "source_core_bounds": [
+        713,
+        81,
+        865,
+        207
+      ],
+      "source_component_pixels": 11153,
+      "old_grid_lost_pixels": 0,
+      "reference_hands": {
+        "a": [
+          79,
+          137
+        ],
+        "b": [
+          119,
+          136
+        ]
+      },
+      "reference_pelvis_y": 144,
+      "previous_head_fits": {
+        "h01": [
+          -7,
+          -2
+        ],
+        "h04": [
+          -10,
+          -3
+        ],
+        "h05": [
+          -8,
+          -2
+        ]
+      },
+      "head_fit_review": "Measured armor collar; tested native XY candidates, checked3 heads/contact/collar exposure; source run/attack posture retained. Run Y settled within the collar contact range, with measured wide-stride root lift; no pose resizing.",
+      "foot_rois": []
+    },
+    {
+      "pose": 4,
+      "cell": [
+        916,
+        0,
+        229,
+        229
+      ],
+      "neck": [
+        100,
+        91
+      ],
+      "hip": [
+        97,
+        169
+      ],
+      "hands": {
+        "a": [
+          55,
+          105
+        ],
+        "b": [
+          138,
+          123
+        ]
+      },
+      "neck_cut": [
+        [
+          88,
+          85
+        ],
+        [
+          112,
+          99
+        ]
+      ],
+      "front_polygons": [],
+      "variant": "action",
+      "pelvis_target_x": 92,
+      "root_offset_y": 0,
+      "head_fits": {
+        "h01": [
+          -12,
+          0
+        ],
+        "h04": [
+          -14,
+          -2
+        ],
+        "h05": [
+          -13,
+          0
+        ]
+      },
+      "source_rect": [
+        955,
+        79,
+        1072,
+        210
+      ],
+      "source_core_bounds": [
+        959,
+        83,
+        1068,
+        206
+      ],
+      "source_component_pixels": 8496,
+      "old_grid_lost_pixels": 0,
+      "reference_hands": {
+        "a": [
+          108,
+          137
+        ],
+        "b": [
+          77,
+          137
+        ]
+      },
+      "reference_pelvis_y": 144,
+      "previous_head_fits": {
+        "h01": [
+          -12,
+          1
+        ],
+        "h04": [
+          -14,
+          0
+        ],
+        "h05": [
+          -13,
+          0
+        ]
+      },
+      "head_fit_review": "Measured armor collar; tested native XY candidates, checked3 heads/contact/collar exposure; source run/attack posture retained. Run Y settled within the collar contact range, with measured wide-stride root lift; no pose resizing.",
+      "foot_rois": []
+    },
+    {
+      "pose": 5,
+      "cell": [
+        1145,
+        0,
+        229,
+        229
+      ],
+      "neck": [
+        94,
+        93
+      ],
+      "hip": [
+        92,
+        164
+      ],
+      "hands": {
+        "a": [
+          38,
+          119
+        ],
+        "b": [
+          157,
+          124
+        ]
+      },
+      "neck_cut": [
+        [
+          82,
+          87
+        ],
+        [
+          106,
+          101
+        ]
+      ],
+      "front_polygons": [],
+      "variant": "action",
+      "pelvis_target_x": 93,
+      "root_offset_y": -2,
+      "head_fits": {
+        "h01": [
+          -8,
+          1
+        ],
+        "h04": [
+          -12,
+          -1
+        ],
+        "h05": [
+          -11,
+          1
+        ]
+      },
+      "source_rect": [
+        1168,
+        74,
+        1322,
+        211
+      ],
+      "source_core_bounds": [
+        1172,
+        78,
+        1318,
+        207
+      ],
+      "source_component_pixels": 10498,
+      "old_grid_lost_pixels": 0,
+      "reference_hands": {
+        "a": [
+          113,
+          132
+        ],
+        "b": [
+          80,
+          116
+        ]
+      },
+      "reference_pelvis_y": 144,
+      "previous_head_fits": {
+        "h01": [
+          -10,
+          2
+        ],
+        "h04": [
+          -12,
+          1
+        ],
+        "h05": [
+          -11,
+          1
+        ]
+      },
+      "head_fit_review": "Measured armor collar; tested native XY candidates, checked3 heads/contact/collar exposure; source run/attack posture retained. Run Y settled within the collar contact range, with measured wide-stride root lift; no pose resizing.",
+      "foot_rois": []
+    },
+    {
+      "pose": 6,
+      "cell": [
+        0,
+        229,
+        229,
+        229
+      ],
+      "neck": [
+        100,
+        80
+      ],
+      "hip": [
+        96,
+        155
+      ],
+      "hands": {
+        "a": [
+          40,
+          103
+        ],
+        "b": [
+          160,
+          116
+        ]
+      },
+      "neck_cut": [
+        [
+          88,
+          74
+        ],
+        [
+          112,
+          88
+        ]
+      ],
+      "front_polygons": [],
+      "variant": "action",
+      "pelvis_target_x": 93,
+      "root_offset_y": 0,
+      "head_fits": {
+        "h01": [
+          -11,
+          -1
+        ],
+        "h04": [
+          -13,
+          -3
+        ],
+        "h05": [
+          -11,
+          -1
+        ]
+      },
+      "source_rect": [
+        38,
+        291,
+        177,
+        427
+      ],
+      "source_core_bounds": [
+        42,
+        295,
+        173,
+        423
+      ],
+      "source_component_pixels": 10060,
+      "old_grid_lost_pixels": 0,
+      "reference_hands": {
+        "a": [
+          108,
+          136
+        ],
+        "b": [
+          77,
+          136
+        ]
+      },
+      "reference_pelvis_y": 144,
+      "previous_head_fits": {
+        "h01": [
+          -11,
+          0
+        ],
+        "h04": [
+          -13,
+          -1
+        ],
+        "h05": [
+          -11,
+          -2
+        ]
+      },
+      "head_fit_review": "Measured armor collar; tested native XY candidates, checked3 heads/contact/collar exposure; source run/attack posture retained. Run Y settled within the collar contact range, with measured wide-stride root lift; no pose resizing.",
+      "foot_rois": []
+    },
+    {
+      "pose": 7,
+      "cell": [
+        229,
+        229,
+        229,
+        229
+      ],
+      "neck": [
+        110,
+        59
+      ],
+      "hip": [
+        100,
+        145
+      ],
+      "hands": {
+        "a": [
+          90,
+          92
+        ],
+        "b": [
+          154,
+          90
+        ]
+      },
+      "neck_cut": [
+        [
+          98,
+          53
+        ],
+        [
+          122,
+          67
+        ]
+      ],
+      "front_polygons": [],
+      "variant": "idle",
+      "pelvis_target_x": 97,
+      "root_offset_y": -6,
+      "head_fits": {
+        "h01": [
+          -6,
+          0
+        ],
+        "h04": [
+          -11,
+          -2
+        ],
+        "h05": [
+          -10,
+          0
+        ]
+      },
+      "source_rect": [
+        274,
+        270,
+        403,
+        424
+      ],
+      "source_core_bounds": [
+        278,
+        274,
+        399,
+        420
+      ],
+      "source_component_pixels": 9103,
+      "old_grid_lost_pixels": 0,
+      "reference_hands": {
+        "a": [
+          79,
+          114
+        ],
+        "b": [
+          114,
+          119
+        ]
+      },
+      "reference_pelvis_y": 144,
+      "previous_head_fits": {
+        "h01": [
+          -8,
+          1
+        ],
+        "h04": [
+          -11,
+          -1
+        ],
+        "h05": [
+          -10,
+          0
+        ]
+      },
+      "head_fit_review": "Measured armor collar; tested native XY candidates, checked3 heads/contact/collar exposure; source run/attack posture retained.",
+      "foot_rois": []
+    },
+    {
+      "pose": 12,
+      "cell": [
+        458,
+        229,
+        229,
+        229
+      ],
+      "neck": [
+        120,
+        58
+      ],
+      "hip": [
+        118,
+        145
+      ],
+      "hands": {
+        "a": [
+          65,
+          31
+        ],
+        "b": [
+          176,
+          52
+        ]
+      },
+      "neck_cut": [
+        [
+          108,
+          52
+        ],
+        [
+          132,
+          66
+        ]
+      ],
+      "front_polygons": [
+        [
+          [
+            33,
+            -11
+          ],
+          [
+            93,
+            -11
+          ],
+          [
+            98,
+            45
+          ],
+          [
+            127,
+            77
+          ],
+          [
+            109,
+            94
+          ],
+          [
+            83,
+            82
+          ],
+          [
+            46,
+            49
+          ]
+        ]
+      ],
+      "variant": "idle",
+      "pelvis_target_x": 102,
+      "root_offset_y": 0,
+      "head_fits": {
+        "h01": [
+          -3,
+          1
+        ],
+        "h04": [
+          -6,
+          0
+        ],
+        "h05": [
+          -7,
+          0
+        ]
+      },
+      "source_rect": [
+        492,
+        229,
+        652,
+        428
+      ],
+      "source_core_bounds": [
+        496,
+        233,
+        648,
+        424
+      ],
+      "source_component_pixels": 12165,
+      "old_grid_lost_pixels": 0,
+      "reference_hands": {
+        "a": [
+          67,
+          92
+        ],
+        "b": [
+          122,
+          104
+        ]
+      },
+      "reference_pelvis_y": 144,
+      "previous_head_fits": {
+        "h01": [
+          -5,
+          4
+        ],
+        "h04": [
+          -6,
+          3
+        ],
+        "h05": [
+          -7,
+          3
+        ]
+      },
+      "head_fit_review": "Measured armor collar; tested native XY candidates, checked3 heads/contact/collar exposure; source run/attack posture retained.",
+      "foot_rois": []
+    },
+    {
+      "pose": 13,
+      "cell": [
+        687,
+        229,
+        229,
+        229
+      ],
+      "neck": [
+        89,
+        76
+      ],
+      "hip": [
+        87,
+        150
+      ],
+      "hands": {
+        "a": [
+          92,
+          123
+        ],
+        "b": [
+          116,
+          123
+        ]
+      },
+      "neck_cut": [
+        [
+          77,
+          70
+        ],
+        [
+          101,
+          84
+        ]
+      ],
+      "front_polygons": [],
+      "variant": "idle",
+      "pelvis_target_x": 91,
+      "root_offset_y": 0,
+      "head_fits": {
+        "h01": [
+          -2,
+          0
+        ],
+        "h04": [
+          -4,
+          -2
+        ],
+        "h05": [
+          -5,
+          0
+        ]
+      },
+      "foot_rois": [
+        [
+          30,
+          148,
+          97,
+          169
+        ],
+        [
+          97,
+          148,
+          165,
+          169
+        ]
+      ],
+      "source_rect": [
+        718,
+        290,
+        852,
+        427
+      ],
+      "source_core_bounds": [
+        722,
+        294,
+        848,
+        423
+      ],
+      "source_component_pixels": 11500,
+      "old_grid_lost_pixels": 0,
+      "reference_hands": {
+        "a": [
+          87,
+          140
+        ],
+        "b": [
+          103,
+          141
+        ]
+      },
+      "reference_pelvis_y": 145,
+      "previous_head_fits": {
+        "h01": [
+          -4,
+          0
+        ],
+        "h04": [
+          -6,
+          -2
+        ],
+        "h05": [
+          -5,
+          -1
+        ]
+      },
+      "head_fit_review": "Measured armor collar; tested native XY candidates, checked3 heads/contact/collar exposure; source run/attack posture retained."
+    },
+    {
+      "pose": 14,
+      "cell": [
+        916,
+        229,
+        229,
+        229
+      ],
+      "neck": [
+        105,
+        86
+      ],
+      "hip": [
+        109,
+        154
+      ],
+      "hands": {
+        "a": [
+          85,
+          133
+        ],
+        "b": [
+          172,
+          135
+        ]
+      },
+      "neck_cut": [
+        [
+          93,
+          80
+        ],
+        [
+          117,
+          94
+        ]
+      ],
+      "front_polygons": [],
+      "variant": "action",
+      "pelvis_target_x": 91,
+      "root_offset_y": 0,
+      "head_fits": {
+        "h01": [
+          -10,
+          -1
+        ],
+        "h04": [
+          -13,
+          -3
+        ],
+        "h05": [
+          -11,
+          -1
+        ]
+      },
+      "foot_rois": [
+        [
+          30,
+          148,
+          97,
+          169
+        ],
+        [
+          97,
+          148,
+          165,
+          169
+        ]
+      ],
+      "source_rect": [
+        954,
+        301,
+        1105,
+        427
+      ],
+      "source_core_bounds": [
+        958,
+        305,
+        1101,
+        423
+      ],
+      "source_component_pixels": 11018,
+      "old_grid_lost_pixels": 0,
+      "reference_hands": {
+        "a": [
+          92,
+          145
+        ],
+        "b": [
+          132,
+          146
+        ]
+      },
+      "reference_pelvis_y": 145,
+      "previous_head_fits": {
+        "h01": [
+          -10,
+          -1
+        ],
+        "h04": [
+          -13,
+          -3
+        ],
+        "h05": [
+          -11,
+          -1
+        ]
+      },
+      "head_fit_review": "Measured armor collar; tested native XY candidates, checked3 heads/contact/collar exposure; source run/attack posture retained.",
+      "previous_weapon_xy": {
+        "244": [
+          85,
+          125
+        ],
+        "267": [
+          63,
+          65
+        ]
+      }
+    },
+    {
+      "pose": 15,
+      "cell": [
+        1145,
+        229,
+        229,
+        229
+      ],
+      "neck": [
+        84,
+        77
+      ],
+      "hip": [
+        86,
+        142
+      ],
+      "hands": {
+        "a": [
+          101,
+          145
+        ],
+        "b": [
+          89,
+          118
+        ]
+      },
+      "neck_cut": [
+        [
+          72,
+          71
+        ],
+        [
+          96,
+          85
+        ]
+      ],
+      "front_polygons": [],
+      "variant": "action",
+      "pelvis_target_x": 91,
+      "root_offset_y": 0,
+      "head_fits": {
+        "h01": [
+          -9,
+          1
+        ],
+        "h04": [
+          -12,
+          0
+        ],
+        "h05": [
+          -9,
+          -1
+        ]
+      },
+      "foot_rois": [
+        [
+          30,
+          148,
+          97,
+          169
+        ],
+        [
+          97,
+          148,
+          165,
+          169
+        ]
+      ],
+      "source_rect": [
+        1175,
+        302,
+        1304,
+        427
+      ],
+      "source_core_bounds": [
+        1179,
+        306,
+        1300,
+        423
+      ],
+      "source_component_pixels": 8208,
+      "old_grid_lost_pixels": 0,
+      "reference_hands": {
+        "a": [
+          98,
+          150
+        ],
+        "b": [
+          75,
+          129
+        ]
+      },
+      "reference_pelvis_y": 145,
+      "previous_head_fits": {
+        "h01": [
+          -9,
+          2
+        ],
+        "h04": [
+          -12,
+          0
+        ],
+        "h05": [
+          -8,
+          0
+        ]
+      },
+      "head_fit_review": "Measured armor collar; tested native XY candidates, checked3 heads/contact/collar exposure; source run/attack posture retained."
+    },
+    {
+      "pose": 16,
+      "cell": [
+        0,
+        458,
+        229,
+        229
+      ],
+      "neck": [
+        113,
+        61
+      ],
+      "hip": [
+        111,
+        127
+      ],
+      "hands": {
+        "a": [
+          138,
+          123
+        ],
+        "b": [
+          56,
+          88
+        ]
+      },
+      "neck_cut": [
+        [
+          101,
+          55
+        ],
+        [
+          125,
+          69
+        ]
+      ],
+      "front_polygons": [],
+      "variant": "action",
+      "pelvis_target_x": 91,
+      "root_offset_y": 0,
+      "head_fits": {
+        "h01": [
+          -10,
+          -1
+        ],
+        "h04": [
+          -12,
+          -3
+        ],
+        "h05": [
+          -11,
+          -1
+        ]
+      },
+      "foot_rois": [
+        [
+          30,
+          148,
+          97,
+          169
+        ],
+        [
+          97,
+          148,
+          165,
+          169
+        ]
+      ],
+      "source_rect": [
+        42,
+        508,
+        173,
+        632
+      ],
+      "source_core_bounds": [
+        46,
+        512,
+        169,
+        628
+      ],
+      "source_component_pixels": 9574,
+      "old_grid_lost_pixels": 0,
+      "reference_hands": {
+        "a": [
+          106,
+          148
+        ],
+        "b": [
+          65,
+          138
+        ]
+      },
+      "reference_pelvis_y": 145,
+      "previous_head_fits": {
+        "h01": [
+          -10,
+          0
+        ],
+        "h04": [
+          -12,
+          -2
+        ],
+        "h05": [
+          -11,
+          0
+        ]
+      },
+      "head_fit_review": "Measured armor collar; tested native XY candidates, checked3 heads/contact/collar exposure; source run/attack posture retained.",
+      "foot_fix": {
+        "rect": [
+          30,
+          153,
+          97,
+          164
+        ],
+        "dy": 1
+      }
+    },
+    {
+      "pose": 17,
+      "cell": [
+        229,
+        458,
+        229,
+        229
+      ],
+      "neck": [
+        97,
+        61
+      ],
+      "hip": [
+        91,
+        133
+      ],
+      "hands": {
+        "a": [
+          42,
+          111
+        ],
+        "b": [
+          135,
+          54
+        ]
+      },
+      "neck_cut": [
+        [
+          85,
+          55
+        ],
+        [
+          109,
+          69
+        ]
+      ],
+      "front_polygons": [],
+      "variant": "idle",
+      "pelvis_target_x": 91,
+      "root_offset_y": 0,
+      "head_fits": {
+        "h01": [
+          -1,
+          0
+        ],
+        "h04": [
+          -7,
+          -2
+        ],
+        "h05": [
+          -5,
+          0
+        ]
+      },
+      "foot_rois": [
+        [
+          30,
+          148,
+          97,
+          169
+        ],
+        [
+          97,
+          148,
+          165,
+          169
+        ]
+      ],
+      "source_rect": [
+        253,
+        488,
+        392,
+        632
+      ],
+      "source_core_bounds": [
+        257,
+        492,
+        388,
+        628
+      ],
+      "source_component_pixels": 11690,
+      "old_grid_lost_pixels": 0,
+      "reference_hands": {
+        "a": [
+          58,
+          147
+        ],
+        "b": [
+          117,
+          119
+        ]
+      },
+      "reference_pelvis_y": 145,
+      "previous_head_fits": {
+        "h01": [
+          -3,
+          2
+        ],
+        "h04": [
+          -7,
+          0
+        ],
+        "h05": [
+          -5,
+          1
+        ]
+      },
+      "head_fit_review": "Measured armor collar; tested native XY candidates, checked3 heads/contact/collar exposure; source run/attack posture retained.",
+      "previous_weapon_xy": {
+        "269": [
+          79,
+          27
+        ]
+      },
+      "foot_fix": {
+        "rect": [
+          97,
+          153,
+          165,
+          164
+        ],
+        "dy": 1
+      }
+    },
+    {
+      "pose": 18,
+      "cell": [
+        458,
+        458,
+        229,
+        229
+      ],
+      "neck": [
+        103,
+        61
+      ],
+      "hip": [
+        101,
+        127
+      ],
+      "hands": {
+        "a": [
+          48,
+          50
+        ],
+        "b": [
+          151,
+          58
+        ]
+      },
+      "neck_cut": [
+        [
+          91,
+          55
+        ],
+        [
+          115,
+          69
+        ]
+      ],
+      "front_polygons": [],
+      "variant": "action",
+      "pelvis_target_x": 91,
+      "root_offset_y": 0,
+      "head_fits": {
+        "h01": [
+          -10,
+          -1
+        ],
+        "h04": [
+          -12,
+          -3
+        ],
+        "h05": [
+          -11,
+          -1
+        ]
+      },
+      "foot_rois": [
+        [
+          30,
+          148,
+          97,
+          169
+        ],
+        [
+          97,
+          148,
+          165,
+          169
+        ]
+      ],
+      "source_rect": [
+        488,
+        489,
+        632,
+        632
+      ],
+      "source_core_bounds": [
+        492,
+        493,
+        628,
+        628
+      ],
+      "source_component_pixels": 11166,
+      "old_grid_lost_pixels": 0,
+      "reference_hands": {
+        "a": [
+          65,
+          115
+        ],
+        "b": [
+          126,
+          120
+        ]
+      },
+      "reference_pelvis_y": 145,
+      "previous_head_fits": {
+        "h01": [
+          -10,
+          0
+        ],
+        "h04": [
+          -12,
+          -1
+        ],
+        "h05": [
+          -11,
+          -1
+        ]
+      },
+      "head_fit_review": "Measured armor collar; tested native XY candidates, checked3 heads/contact/collar exposure; source run/attack posture retained.",
+      "previous_weapon_xy": {
+        "268": [
+          58,
+          36
+        ]
+      }
+    },
+    {
+      "pose": 19,
+      "cell": [
+        687,
+        458,
+        229,
+        229
+      ],
+      "neck": [
+        87,
+        59
+      ],
+      "hip": [
+        87,
+        119
+      ],
+      "hands": {
+        "a": [
+          121,
+          31
+        ],
+        "b": [
+          87,
+          95
+        ]
+      },
+      "neck_cut": [
+        [
+          75,
+          53
+        ],
+        [
+          99,
+          67
+        ]
+      ],
+      "front_polygons": [
+        [
+          [
+            98,
+            4
+          ],
+          [
+            145,
+            4
+          ],
+          [
+            143,
+            49
+          ],
+          [
+            123,
+            94
+          ],
+          [
+            100,
+            99
+          ],
+          [
+            81,
+            82
+          ],
+          [
+            92,
+            57
+          ]
+        ]
+      ],
+      "variant": "action",
+      "pelvis_target_x": 91,
+      "root_offset_y": 0,
+      "head_fits": {
+        "h01": [
+          -4,
+          -1
+        ],
+        "h04": [
+          -6,
+          -3
+        ],
+        "h05": [
+          -5,
+          -1
+        ]
+      },
+      "foot_rois": [
+        [
+          30,
+          148,
+          97,
+          169
+        ],
+        [
+          97,
+          148,
+          165,
+          169
+        ]
+      ],
+      "source_rect": [
+        718,
+        471,
+        849,
+        632
+      ],
+      "source_core_bounds": [
+        722,
+        475,
+        845,
+        628
+      ],
+      "source_component_pixels": 10711,
+      "old_grid_lost_pixels": 0,
+      "reference_hands": {
+        "a": [
+          105,
+          105
+        ],
+        "b": [
+          79,
+          131
+        ]
+      },
+      "reference_pelvis_y": 145,
+      "previous_head_fits": {
+        "h01": [
+          -4,
+          0
+        ],
+        "h04": [
+          -6,
+          -2
+        ],
+        "h05": [
+          -5,
+          0
+        ]
+      },
+      "head_fit_review": "Measured armor collar; tested native XY candidates, checked3 heads/contact/collar exposure; source run/attack posture retained."
+    },
+    {
+      "pose": 20,
+      "cell": [
+        916,
+        458,
+        229,
+        229
+      ],
+      "neck": [
+        112,
+        57
+      ],
+      "hip": [
+        109,
+        122
+      ],
+      "hands": {
+        "a": [
+          52,
+          51
+        ],
+        "b": [
+          169,
+          102
+        ]
+      },
+      "neck_cut": [
+        [
+          100,
+          51
+        ],
+        [
+          124,
+          65
+        ]
+      ],
+      "front_polygons": [],
+      "variant": "action",
+      "pelvis_target_x": 91,
+      "root_offset_y": 0,
+      "head_fits": {
+        "h01": [
+          -5,
+          -1
+        ],
+        "h04": [
+          -9,
+          -3
+        ],
+        "h05": [
+          -8,
+          -1
+        ]
+      },
+      "foot_rois": [
+        [
+          30,
+          148,
+          97,
+          169
+        ],
+        [
+          97,
+          148,
+          165,
+          169
+        ]
+      ],
+      "source_rect": [
+        948,
+        491,
+        1106,
+        632
+      ],
+      "source_core_bounds": [
+        952,
+        495,
+        1102,
+        628
+      ],
+      "source_component_pixels": 11645,
+      "old_grid_lost_pixels": 0,
+      "reference_hands": {
+        "a": [
+          128,
+          142
+        ],
+        "b": [
+          68,
+          114
+        ]
+      },
+      "reference_pelvis_y": 145,
+      "previous_head_fits": {
+        "h01": [
+          -7,
+          0
+        ],
+        "h04": [
+          -9,
+          -2
+        ],
+        "h05": [
+          -8,
+          0
+        ]
+      },
+      "head_fit_review": "Measured armor collar; tested native XY candidates, checked3 heads/contact/collar exposure; source run/attack posture retained."
+    },
+    {
+      "pose": 21,
+      "cell": [
+        1145,
+        458,
+        229,
+        229
+      ],
+      "neck": [
+        119,
+        48
+      ],
+      "hip": [
+        119,
+        124
+      ],
+      "hands": {
+        "a": [
+          62,
+          25
+        ],
+        "b": [
+          162,
+          46
+        ]
+      },
+      "neck_cut": [
+        [
+          107,
+          42
+        ],
+        [
+          131,
+          56
+        ]
+      ],
+      "front_polygons": [
+        [
+          [
+            30,
+            -17
+          ],
+          [
+            90,
+            -17
+          ],
+          [
+            95,
+            39
+          ],
+          [
+            124,
+            71
+          ],
+          [
+            106,
+            88
+          ],
+          [
+            80,
+            76
+          ],
+          [
+            43,
+            43
+          ]
+        ]
+      ],
+      "variant": "hit",
+      "pelvis_target_x": 102,
+      "root_offset_y": 0,
+      "head_fits": {
+        "h01": [
+          -5,
+          -1
+        ],
+        "h04": [
+          -10,
+          -3
+        ],
+        "h05": [
+          -8,
+          -2
+        ]
+      },
+      "source_rect": [
+        1174,
+        448,
+        1330,
+        641
+      ],
+      "source_core_bounds": [
+        1178,
+        452,
+        1326,
+        637
+      ],
+      "source_component_pixels": 11124,
+      "old_grid_lost_pixels": 64,
+      "reference_hands": {
+        "a": [
+          64,
+          98
+        ],
+        "b": [
+          119,
+          110
+        ]
+      },
+      "reference_pelvis_y": 144,
+      "previous_head_fits": {
+        "h01": [
+          -7,
+          -2
+        ],
+        "h04": [
+          -10,
+          -3
+        ],
+        "h05": [
+          -8,
+          -2
+        ]
+      },
+      "head_fit_review": "Measured armor collar; tested native XY candidates, checked3 heads/contact/collar exposure; source run/attack posture retained.",
+      "foot_rois": []
+    },
+    {
+      "pose": 22,
+      "cell": [
+        0,
+        687,
+        229,
+        229
+      ],
+      "neck": [
+        111,
+        10
+      ],
+      "hip": [
+        115,
+        101
+      ],
+      "hands": {
+        "a": [
+          117,
+          61
+        ],
+        "b": [
+          137,
+          61
+        ]
+      },
+      "neck_cut": [
+        [
+          99,
+          4
+        ],
+        [
+          123,
+          18
+        ]
+      ],
+      "front_polygons": [],
+      "variant": "idle",
+      "pelvis_target_x": 102,
+      "root_offset_y": 0,
+      "head_fits": {
+        "h01": [
+          -5,
+          0
+        ],
+        "h04": [
+          -6,
+          -2
+        ],
+        "h05": [
+          -5,
+          0
+        ]
+      },
+      "source_rect": [
+        61,
+        682,
+        186,
+        849
+      ],
+      "source_core_bounds": [
+        65,
+        686,
+        182,
+        845
+      ],
+      "source_component_pixels": 10201,
+      "old_grid_lost_pixels": 9,
+      "reference_hands": {
+        "a": [
+          87,
+          137
+        ],
+        "b": [
+          103,
+          138
+        ]
+      },
+      "reference_pelvis_y": 144,
+      "previous_head_fits": {
+        "h01": [
+          -5,
+          -1
+        ],
+        "h04": [
+          -6,
+          -2
+        ],
+        "h05": [
+          -5,
+          -1
+        ]
+      },
+      "head_fit_review": "Measured armor collar; tested native XY candidates, checked3 heads/contact/collar exposure; source run/attack posture retained.",
+      "foot_rois": []
+    },
+    {
+      "pose": 23,
+      "cell": [
+        229,
+        687,
+        229,
+        229
+      ],
+      "neck": [
+        123,
+        15
+      ],
+      "hip": [
+        119,
+        99
+      ],
+      "hands": {
+        "a": [
+          88,
+          74
+        ],
+        "b": [
+          191,
+          66
+        ]
+      },
+      "neck_cut": [
+        [
+          111,
+          9
+        ],
+        [
+          135,
+          23
+        ]
+      ],
+      "front_polygons": [],
+      "variant": "action",
+      "pelvis_target_x": 102,
+      "root_offset_y": 0,
+      "head_fits": {
+        "h01": [
+          -12,
+          -1
+        ],
+        "h04": [
+          -14,
+          -3
+        ],
+        "h05": [
+          -13,
+          -1
+        ]
+      },
+      "source_rect": [
+        296,
+        689,
+        439,
+        850
+      ],
+      "source_core_bounds": [
+        300,
+        693,
+        435,
+        846
+      ],
+      "source_component_pixels": 11344,
+      "old_grid_lost_pixels": 0,
+      "reference_hands": {
+        "a": [
+          92,
+          142
+        ],
+        "b": [
+          132,
+          143
+        ]
+      },
+      "reference_pelvis_y": 144,
+      "previous_head_fits": {
+        "h01": [
+          -12,
+          0
+        ],
+        "h04": [
+          -14,
+          -2
+        ],
+        "h05": [
+          -13,
+          0
+        ]
+      },
+      "head_fit_review": "Measured armor collar; tested native XY candidates, checked3 heads/contact/collar exposure; source run/attack posture retained.",
+      "foot_rois": [],
+      "previous_weapon_xy": {
+        "244": [
+          100,
+          108
+        ],
+        "267": [
+          78,
+          48
+        ]
+      }
+    },
+    {
+      "pose": 24,
+      "cell": [
+        458,
+        687,
+        229,
+        229
+      ],
+      "neck": [
+        111,
+        22
+      ],
+      "hip": [
+        112,
+        96
+      ],
+      "hands": {
+        "a": [
+          126,
+          80
+        ],
+        "b": [
+          132,
+          65
+        ]
+      },
+      "neck_cut": [
+        [
+          99,
+          16
+        ],
+        [
+          123,
+          30
+        ]
+      ],
+      "front_polygons": [],
+      "variant": "action",
+      "pelvis_target_x": 102,
+      "root_offset_y": 0,
+      "head_fits": {
+        "h01": [
+          -10,
+          -1
+        ],
+        "h04": [
+          -13,
+          -3
+        ],
+        "h05": [
+          -6,
+          -1
+        ]
+      },
+      "source_rect": [
+        531,
+        698,
+        635,
+        850
+      ],
+      "source_core_bounds": [
+        535,
+        702,
+        631,
+        846
+      ],
+      "source_component_pixels": 7562,
+      "old_grid_lost_pixels": 0,
+      "reference_hands": {
+        "a": [
+          98,
+          147
+        ],
+        "b": [
+          75,
+          126
+        ]
+      },
+      "reference_pelvis_y": 144,
+      "previous_head_fits": {
+        "h01": [
+          -10,
+          2
+        ],
+        "h04": [
+          -13,
+          0
+        ],
+        "h05": [
+          -8,
+          2
+        ]
+      },
+      "head_fit_review": "Measured armor collar; tested native XY candidates, checked3 heads/contact/collar exposure; source run/attack posture retained.",
+      "foot_rois": []
+    },
+    {
+      "pose": 25,
+      "cell": [
+        687,
+        687,
+        229,
+        229
+      ],
+      "neck": [
+        111,
+        18
+      ],
+      "hip": [
+        111,
+        106
+      ],
+      "hands": {
+        "a": [
+          163,
+          74
+        ],
+        "b": [
+          61,
+          53
+        ]
+      },
+      "neck_cut": [
+        [
+          99,
+          12
+        ],
+        [
+          123,
+          26
+        ]
+      ],
+      "front_polygons": [],
+      "variant": "action",
+      "pelvis_target_x": 102,
+      "root_offset_y": 0,
+      "head_fits": {
+        "h01": [
+          -9,
+          -1
+        ],
+        "h04": [
+          -11,
+          -3
+        ],
+        "h05": [
+          -10,
+          -1
+        ]
+      },
+      "source_rect": [
+        730,
+        691,
+        870,
+        850
+      ],
+      "source_core_bounds": [
+        734,
+        695,
+        866,
+        846
+      ],
+      "source_component_pixels": 10615,
+      "old_grid_lost_pixels": 0,
+      "reference_hands": {
+        "a": [
+          106,
+          145
+        ],
+        "b": [
+          65,
+          135
+        ]
+      },
+      "reference_pelvis_y": 144,
+      "previous_head_fits": {
+        "h01": [
+          -9,
+          0
+        ],
+        "h04": [
+          -11,
+          -1
+        ],
+        "h05": [
+          -10,
+          0
+        ]
+      },
+      "head_fit_review": "Measured armor collar; tested native XY candidates, checked3 heads/contact/collar exposure; source run/attack posture retained.",
+      "foot_rois": []
+    },
+    {
+      "pose": 26,
+      "cell": [
+        916,
+        687,
+        229,
+        229
+      ],
+      "neck": [
+        104,
+        24
+      ],
+      "hip": [
+        105,
+        110
+      ],
+      "hands": {
+        "a": [
+          43,
+          78
+        ],
+        "b": [
+          150,
+          8
+        ]
+      },
+      "neck_cut": [
+        [
+          92,
+          18
+        ],
+        [
+          116,
+          32
+        ]
+      ],
+      "front_polygons": [],
+      "variant": "idle",
+      "pelvis_target_x": 97,
+      "root_offset_y": 0,
+      "head_fits": {
+        "h01": [
+          -4,
+          0
+        ],
+        "h04": [
+          -10,
+          -2
+        ],
+        "h05": [
+          -5,
+          0
+        ]
+      },
+      "source_rect": [
+        940,
+        672,
+        1090,
+        850
+      ],
+      "source_core_bounds": [
+        944,
+        676,
+        1086,
+        846
+      ],
+      "source_component_pixels": 12176,
+      "old_grid_lost_pixels": 261,
+      "reference_hands": {
+        "a": [
+          58,
+          144
+        ],
+        "b": [
+          117,
+          116
+        ]
+      },
+      "reference_pelvis_y": 144,
+      "previous_head_fits": {
+        "h01": [
+          -4,
+          1
+        ],
+        "h04": [
+          -9,
+          0
+        ],
+        "h05": [
+          -5,
+          1
+        ]
+      },
+      "head_fit_review": "Measured armor collar; tested native XY candidates, checked3 heads/contact/collar exposure; source run/attack posture retained.",
+      "foot_rois": [],
+      "previous_weapon_xy": {
+        "269": [
+          86,
+          10
+        ]
+      }
+    },
+    {
+      "pose": 27,
+      "cell": [
+        1145,
+        687,
+        229,
+        229
+      ],
+      "neck": [
+        108,
+        29
+      ],
+      "hip": [
+        109,
+        116
+      ],
+      "hands": {
+        "a": [
+          45,
+          15
+        ],
+        "b": [
+          162,
+          25
+        ]
+      },
+      "neck_cut": [
+        [
+          96,
+          23
+        ],
+        [
+          120,
+          37
+        ]
+      ],
+      "front_polygons": [],
+      "variant": "action",
+      "pelvis_target_x": 97,
+      "root_offset_y": 0,
+      "head_fits": {
+        "h01": [
+          -14,
+          -1
+        ],
+        "h04": [
+          -14,
+          -2
+        ],
+        "h05": [
+          -12,
+          -1
+        ]
+      },
+      "source_rect": [
+        1170,
+        673,
+        1329,
+        850
+      ],
+      "source_core_bounds": [
+        1174,
+        677,
+        1325,
+        846
+      ],
+      "source_component_pixels": 11023,
+      "old_grid_lost_pixels": 197,
+      "reference_hands": {
+        "a": [
+          65,
+          112
+        ],
+        "b": [
+          126,
+          117
+        ]
+      },
+      "reference_pelvis_y": 144,
+      "previous_head_fits": {
+        "h01": [
+          -14,
+          1
+        ],
+        "h04": [
+          -14,
+          1
+        ],
+        "h05": [
+          -12,
+          0
+        ]
+      },
+      "head_fit_review": "Measured armor collar; tested native XY candidates, checked3 heads/contact/collar exposure; source run/attack posture retained.",
+      "foot_rois": [],
+      "previous_weapon_xy": {
+        "268": [
+          62,
+          23
+        ]
+      }
+    },
+    {
+      "pose": 28,
+      "cell": [
+        0,
+        916,
+        229,
+        229
+      ],
+      "neck": [
+        106,
+        9
+      ],
+      "hip": [
+        99,
+        91
+      ],
+      "hands": {
+        "a": [
+          133,
+          -21
+        ],
+        "b": [
+          97,
+          62
+        ]
+      },
+      "neck_cut": [
+        [
+          94,
+          3
+        ],
+        [
+          118,
+          17
+        ]
+      ],
+      "front_polygons": [
+        [
+          [
+            110,
+            -48
+          ],
+          [
+            157,
+            -48
+          ],
+          [
+            155,
+            -3
+          ],
+          [
+            135,
+            42
+          ],
+          [
+            112,
+            47
+          ],
+          [
+            93,
+            30
+          ],
+          [
+            104,
+            5
+          ]
+        ]
+      ],
+      "variant": "action",
+      "pelvis_target_x": 97,
+      "root_offset_y": 0,
+      "head_fits": {
+        "h01": [
+          -5,
+          -1
+        ],
+        "h04": [
+          -7,
+          -3
+        ],
+        "h05": [
+          -6,
+          -1
+        ]
+      },
+      "source_rect": [
+        54,
+        873,
+        181,
+        1078
+      ],
+      "source_core_bounds": [
+        58,
+        877,
+        177,
+        1074
+      ],
+      "source_component_pixels": 11493,
+      "old_grid_lost_pixels": 1210,
+      "reference_hands": {
+        "a": [
+          105,
+          102
+        ],
+        "b": [
+          79,
+          128
+        ]
+      },
+      "reference_pelvis_y": 144,
+      "previous_head_fits": {
+        "h01": [
+          -5,
+          1
+        ],
+        "h04": [
+          -7,
+          -1
+        ],
+        "h05": [
+          -6,
+          1
+        ]
+      },
+      "head_fit_review": "Measured armor collar; tested native XY candidates, checked3 heads/contact/collar exposure; source run/attack posture retained.",
+      "foot_rois": []
+    },
+    {
+      "pose": 29,
+      "cell": [
+        229,
+        916,
+        229,
+        229
+      ],
+      "neck": [
+        126,
+        16
+      ],
+      "hip": [
+        126,
+        97
+      ],
+      "hands": {
+        "a": [
+          60,
+          7
+        ],
+        "b": [
+          182,
+          60
+        ]
+      },
+      "neck_cut": [
+        [
+          114,
+          10
+        ],
+        [
+          138,
+          24
+        ]
+      ],
+      "front_polygons": [],
+      "variant": "action",
+      "pelvis_target_x": 97,
+      "root_offset_y": 0,
+      "head_fits": {
+        "h01": [
+          -6,
+          -1
+        ],
+        "h04": [
+          -10,
+          -3
+        ],
+        "h05": [
+          -9,
+          -1
+        ]
+      },
+      "source_rect": [
+        273,
+        900,
+        432,
+        1078
+      ],
+      "source_core_bounds": [
+        277,
+        904,
+        428,
+        1074
+      ],
+      "source_component_pixels": 11273,
+      "old_grid_lost_pixels": 275,
+      "reference_hands": {
+        "a": [
+          128,
+          139
+        ],
+        "b": [
+          68,
+          111
+        ]
+      },
+      "reference_pelvis_y": 144,
+      "previous_head_fits": {
+        "h01": [
+          -8,
+          0
+        ],
+        "h04": [
+          -10,
+          -2
+        ],
+        "h05": [
+          -9,
+          0
+        ]
+      },
+      "head_fit_review": "Measured armor collar; tested native XY candidates, checked3 heads/contact/collar exposure; source run/attack posture retained.",
+      "foot_rois": []
+    }
+  ],
+  "weapon_mode": "NSO source rasters and event order; no rotations or synthesized weapon views",
+  "weapon_back_offset": {
+    "sword": [
+      0,
+      0
+    ],
+    "bow": [
+      -52,
+      -42
+    ],
+    "sword_idle": [
+      -40,
+      3
+    ]
+  },
+  "hand_labels": "Match v1/reference painter semantics, not screen-left/right: sword follow-through a is the forward hand (P15/P16/P24/P25).",
+  "pixel_scale": {
+    "source_span": 229,
+    "native_span": 114,
+    "method": "Whole-sheet LANCZOS at 114/229, then extract measured rectangles; all poses share one pixel phase."
+  },
+  "weapon_action_offset": {},
+  "weapon_fit_note": "Fixed PNG sockets: sword244(38,10), ready bow267(60,70), drawn bow268(60,72) and string(5,71), release269(34,79). Re-measured fists P17/P18/P26/P27; zero extra action translation. 268 balances both actual hand targets, residual <=3px per axis within the palms; never cancel corrections in socket diagnostics.",
+  "weapon_back_note": "Idle sword and bow follow measured v5 neck +1Y with the same socket in both frames. Sword idle socket(-40,+3), bow(-52,-42). Other poses retain measured source hand/hip fitting.",
+  "continuity_note": "Idle v5 feet unchanged and attachments follow +1Y. Run P02/P03/P04/P05/P06 keeps original order, with measured wide-stride lift and per-head collar-fit Y corrections to reduce bounce without scaling individual poses.",
+  "pixel_quality": {
+    "density": 3,
+    "palette_colors": 256,
+    "alpha_threshold": 128,
+    "outline_rgba": [
+      20,
+      20,
+      26,
+      255
+    ],
+    "outline_width": 1,
+    "head_source": "art/characters/head-references/native-r9",
+    "method": "Native density3 canvas; approved nine head images/colors/anchors unchanged. One <=256-color palette per outfit, reserving approved head colors; binary alpha, one inside outline, no dithering. No extra downsample/upscale."
+  },
+  "idle_source": "originals/idles-v5",
+  "idle_mapping": {
+    "cell_size": [
+      229,
+      229
+    ],
+    "scale": 0.4978165938864629,
+    "native_cell_size": [
+      114,
+      114
+    ],
+    "translation": [
+      40,
+      55
+    ],
+    "neck": [
+      [
+        114,
+        87
+      ],
+      [
+        114,
+        88
+      ]
+    ],
+    "hip": [
+      114,
+      168
+    ],
+    "hands": [
+      {
+        "a": [
+          71,
+          153
+        ],
+        "b": [
+          164,
+          151
+        ]
+      },
+      {
+        "a": [
+          71,
+          154
+        ],
+        "b": [
+          164,
+          152
+        ]
+      }
+    ],
+    "note": "Measured v5 source; source neck delta +1Y maps to +1 nativeY. One local pixel phase and fixed translation for every idle/outfit. No independent pose normalization."
+  },
+  "head_fit_review": "Revision1: measured26 armor poses x H01/H04/H05. Individual collar-safe XY; head/body skin contact>=6 pixels and contact row>=3. Run head Y range<=2px. previous_head_fits records the initial VoPhuc-derived placement for comparison, not an approved armor baseline.",
+  "outfit_id": "XichDiem"
+}

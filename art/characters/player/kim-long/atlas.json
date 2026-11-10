@@ -1,0 +1,3104 @@
+{
+  "revision": 1,
+  "canvas": [
+    192,
+    192
+  ],
+  "root": [
+    96,
+    164
+  ],
+  "effective_body_scale": 0.4978165938864629,
+  "units": "native pixels; top-left; rect=[x,y,width,height]",
+  "order": [
+    "weapon-back",
+    "body",
+    "head",
+    "front",
+    "weapon-action",
+    "weapon-hand-front",
+    "vfx"
+  ],
+  "body_atlas": "body-atlas.png",
+  "front_atlas": "front-atlas.png",
+  "weapon_atlas": "../vo-phuc/weapon-atlas.png",
+  "idle_source": "originals/idles-v5",
+  "pixel_quality": {
+    "density": 3,
+    "palette_colors": 256,
+    "alpha_threshold": 128,
+    "outline_rgba": [
+      20,
+      20,
+      26,
+      255
+    ],
+    "outline_width": 1,
+    "head_source": "art/characters/head-references/native-r9",
+    "method": "Native density3 canvas; approved nine head images/colors/anchors unchanged. One <=256-color palette per outfit, reserving approved head colors; binary alpha, one inside outline, no dithering. No extra downsample/upscale."
+  },
+  "weapon_fit": {
+    "weapon_back_offset": {
+      "sword": [
+        0,
+        0
+      ],
+      "bow": [
+        -52,
+        -42
+      ],
+      "sword_idle": [
+        -40,
+        3
+      ]
+    },
+    "weapon_back_note": "Idle sword and bow follow measured v5 neck +1Y with the same socket in both frames. Sword idle socket(-40,+3), bow(-52,-42). Other poses retain measured source hand/hip fitting.",
+    "weapon_action_offset": {},
+    "weapon_fit_note": "Fixed PNG sockets: sword244(38,10), ready bow267(60,70), drawn bow268(60,72) and string(5,71), release269(34,79). Re-measured fists P17/P18/P26/P27; zero extra action translation. 268 balances both actual hand targets, residual <=3px per axis within the palms; never cancel corrections in socket diagnostics."
+  },
+  "head_source": "art/characters/player/head-anchors.json",
+  "poses": [
+    {
+      "pose": 0,
+      "body_rect": [
+        0,
+        0,
+        192,
+        192
+      ],
+      "front_rect": null,
+      "source_rect": [
+        0,
+        0,
+        229,
+        229
+      ],
+      "source_core_bounds": [
+        52,
+        77,
+        177,
+        221
+      ],
+      "source_pixels": 12151,
+      "recovered_pixels": 0,
+      "source_grid_origin_native_xy": [
+        40,
+        55
+      ],
+      "native_source_rect": [
+        0,
+        0,
+        114,
+        114
+      ],
+      "image_xy": [
+        40,
+        55
+      ],
+      "reference_hands": {
+        "a": [
+          74,
+          145
+        ],
+        "b": [
+          113,
+          144
+        ]
+      },
+      "reference_pelvis_y": 148,
+      "variant": "idle",
+      "neck": [
+        97,
+        98
+      ],
+      "hip": [
+        97,
+        139
+      ],
+      "hands": {
+        "a": [
+          75,
+          131
+        ],
+        "b": [
+          122,
+          130
+        ]
+      },
+      "heads": {
+        "h01": {
+          "xy": [
+            50,
+            30
+          ],
+          "skin_body_contact_pixels": 23,
+          "contact_row_width": 8,
+          "visible_body_neck_roi_pixels": 707,
+          "chin_depth": 2
+        },
+        "h04": {
+          "xy": [
+            40,
+            26
+          ],
+          "skin_body_contact_pixels": 11,
+          "contact_row_width": 6,
+          "visible_body_neck_roi_pixels": 728,
+          "chin_depth": 2
+        },
+        "h05": {
+          "xy": [
+            54,
+            39
+          ],
+          "skin_body_contact_pixels": 29,
+          "contact_row_width": 10,
+          "visible_body_neck_roi_pixels": 693,
+          "chin_depth": 2
+        }
+      },
+      "feet": [
+        {
+          "rect": [
+            30,
+            148,
+            97,
+            169
+          ],
+          "sole_y": 164,
+          "contact_pixels": 12
+        },
+        {
+          "rect": [
+            97,
+            148,
+            165,
+            169
+          ],
+          "sole_y": 164,
+          "contact_pixels": 16
+        }
+      ],
+      "weapon_hand_front_rect": null
+    },
+    {
+      "pose": 1,
+      "body_rect": [
+        192,
+        0,
+        192,
+        192
+      ],
+      "front_rect": null,
+      "source_rect": [
+        229,
+        0,
+        458,
+        229
+      ],
+      "source_core_bounds": [
+        281,
+        78,
+        406,
+        221
+      ],
+      "source_pixels": 12065,
+      "recovered_pixels": 0,
+      "source_grid_origin_native_xy": [
+        40,
+        55
+      ],
+      "native_source_rect": [
+        114,
+        0,
+        228,
+        114
+      ],
+      "image_xy": [
+        40,
+        55
+      ],
+      "reference_hands": {
+        "a": [
+          74,
+          142
+        ],
+        "b": [
+          113,
+          141
+        ]
+      },
+      "reference_pelvis_y": 148,
+      "variant": "idle",
+      "neck": [
+        97,
+        99
+      ],
+      "hip": [
+        97,
+        139
+      ],
+      "hands": {
+        "a": [
+          75,
+          132
+        ],
+        "b": [
+          122,
+          131
+        ]
+      },
+      "heads": {
+        "h01": {
+          "xy": [
+            50,
+            31
+          ],
+          "skin_body_contact_pixels": 33,
+          "contact_row_width": 9,
+          "visible_body_neck_roi_pixels": 713,
+          "chin_depth": 2
+        },
+        "h04": {
+          "xy": [
+            40,
+            27
+          ],
+          "skin_body_contact_pixels": 17,
+          "contact_row_width": 8,
+          "visible_body_neck_roi_pixels": 741,
+          "chin_depth": 2
+        },
+        "h05": {
+          "xy": [
+            54,
+            40
+          ],
+          "skin_body_contact_pixels": 40,
+          "contact_row_width": 10,
+          "visible_body_neck_roi_pixels": 698,
+          "chin_depth": 2
+        }
+      },
+      "feet": [
+        {
+          "rect": [
+            30,
+            148,
+            97,
+            169
+          ],
+          "sole_y": 164,
+          "contact_pixels": 12
+        },
+        {
+          "rect": [
+            97,
+            148,
+            165,
+            169
+          ],
+          "sole_y": 164,
+          "contact_pixels": 16
+        }
+      ],
+      "weapon_hand_front_rect": null
+    },
+    {
+      "pose": 2,
+      "body_rect": [
+        384,
+        0,
+        192,
+        192
+      ],
+      "front_rect": null,
+      "source_rect": [
+        472,
+        54,
+        593,
+        201
+      ],
+      "source_core_bounds": [
+        476,
+        58,
+        589,
+        197
+      ],
+      "source_pixels": 9291,
+      "recovered_pixels": 0,
+      "source_grid_origin_native_xy": [
+        49,
+        66
+      ],
+      "native_source_rect": [
+        234,
+        26,
+        296,
+        101
+      ],
+      "image_xy": [
+        55,
+        92
+      ],
+      "reference_hands": {
+        "a": [
+          82,
+          139
+        ],
+        "b": [
+          109,
+          138
+        ]
+      },
+      "reference_pelvis_y": 144,
+      "variant": "action",
+      "neck": [
+        90,
+        98
+      ],
+      "hip": [
+        88,
+        137
+      ],
+      "hands": {
+        "a": [
+          93,
+          123
+        ],
+        "b": [
+          107,
+          117
+        ]
+      },
+      "heads": {
+        "h01": {
+          "xy": [
+            44,
+            33
+          ],
+          "skin_body_contact_pixels": 29,
+          "contact_row_width": 6,
+          "visible_body_neck_roi_pixels": 608,
+          "chin_depth": 6
+        },
+        "h04": {
+          "xy": [
+            32,
+            30
+          ],
+          "skin_body_contact_pixels": 25,
+          "contact_row_width": 6,
+          "visible_body_neck_roi_pixels": 634,
+          "chin_depth": 7
+        },
+        "h05": {
+          "xy": [
+            48,
+            41
+          ],
+          "skin_body_contact_pixels": 47,
+          "contact_row_width": 8,
+          "visible_body_neck_roi_pixels": 561,
+          "chin_depth": 6
+        }
+      },
+      "feet": [],
+      "weapon_hand_front_rect": null
+    },
+    {
+      "pose": 3,
+      "body_rect": [
+        576,
+        0,
+        192,
+        192
+      ],
+      "front_rect": null,
+      "source_rect": [
+        688,
+        62,
+        851,
+        202
+      ],
+      "source_core_bounds": [
+        692,
+        66,
+        847,
+        198
+      ],
+      "source_pixels": 11594,
+      "recovered_pixels": 0,
+      "source_grid_origin_native_xy": [
+        48,
+        63
+      ],
+      "native_source_rect": [
+        342,
+        30,
+        424,
+        101
+      ],
+      "image_xy": [
+        48,
+        93
+      ],
+      "reference_hands": {
+        "a": [
+          79,
+          137
+        ],
+        "b": [
+          119,
+          136
+        ]
+      },
+      "reference_pelvis_y": 144,
+      "variant": "action",
+      "neck": [
+        89,
+        101
+      ],
+      "hip": [
+        91,
+        138
+      ],
+      "hands": {
+        "a": [
+          78,
+          125
+        ],
+        "b": [
+          115,
+          118
+        ]
+      },
+      "heads": {
+        "h01": {
+          "xy": [
+            41,
+            33
+          ],
+          "skin_body_contact_pixels": 48,
+          "contact_row_width": 9,
+          "visible_body_neck_roi_pixels": 716,
+          "chin_depth": 3
+        },
+        "h04": {
+          "xy": [
+            27,
+            30
+          ],
+          "skin_body_contact_pixels": 51,
+          "contact_row_width": 12,
+          "visible_body_neck_roi_pixels": 738,
+          "chin_depth": 4
+        },
+        "h05": {
+          "xy": [
+            42,
+            41
+          ],
+          "skin_body_contact_pixels": 79,
+          "contact_row_width": 14,
+          "visible_body_neck_roi_pixels": 672,
+          "chin_depth": 3
+        }
+      },
+      "feet": [],
+      "weapon_hand_front_rect": null
+    },
+    {
+      "pose": 4,
+      "body_rect": [
+        768,
+        0,
+        192,
+        192
+      ],
+      "front_rect": null,
+      "source_rect": [
+        946,
+        57,
+        1072,
+        205
+      ],
+      "source_core_bounds": [
+        950,
+        61,
+        1068,
+        201
+      ],
+      "source_pixels": 9457,
+      "recovered_pixels": 0,
+      "source_grid_origin_native_xy": [
+        52,
+        64
+      ],
+      "native_source_rect": [
+        470,
+        28,
+        534,
+        103
+      ],
+      "image_xy": [
+        66,
+        92
+      ],
+      "reference_hands": {
+        "a": [
+          108,
+          137
+        ],
+        "b": [
+          77,
+          137
+        ]
+      },
+      "reference_pelvis_y": 144,
+      "variant": "action",
+      "neck": [
+        94,
+        98
+      ],
+      "hip": [
+        92,
+        137
+      ],
+      "hands": {
+        "a": [
+          84,
+          119
+        ],
+        "b": [
+          119,
+          123
+        ]
+      },
+      "heads": {
+        "h01": {
+          "xy": [
+            43,
+            33
+          ],
+          "skin_body_contact_pixels": 86,
+          "contact_row_width": 14,
+          "visible_body_neck_roi_pixels": 565,
+          "chin_depth": 6
+        },
+        "h04": {
+          "xy": [
+            28,
+            30
+          ],
+          "skin_body_contact_pixels": 94,
+          "contact_row_width": 17,
+          "visible_body_neck_roi_pixels": 587,
+          "chin_depth": 7
+        },
+        "h05": {
+          "xy": [
+            42,
+            41
+          ],
+          "skin_body_contact_pixels": 133,
+          "contact_row_width": 20,
+          "visible_body_neck_roi_pixels": 529,
+          "chin_depth": 6
+        }
+      },
+      "feet": [],
+      "weapon_hand_front_rect": null
+    },
+    {
+      "pose": 5,
+      "body_rect": [
+        960,
+        0,
+        192,
+        192
+      ],
+      "front_rect": null,
+      "source_rect": [
+        1166,
+        57,
+        1335,
+        196
+      ],
+      "source_core_bounds": [
+        1170,
+        61,
+        1331,
+        192
+      ],
+      "source_pixels": 12636,
+      "recovered_pixels": 0,
+      "source_grid_origin_native_xy": [
+        44,
+        63
+      ],
+      "native_source_rect": [
+        580,
+        28,
+        665,
+        98
+      ],
+      "image_xy": [
+        54,
+        91
+      ],
+      "reference_hands": {
+        "a": [
+          113,
+          132
+        ],
+        "b": [
+          80,
+          116
+        ]
+      },
+      "reference_pelvis_y": 144,
+      "variant": "action",
+      "neck": [
+        94,
+        100
+      ],
+      "hip": [
+        93,
+        136
+      ],
+      "hands": {
+        "a": [
+          63,
+          115
+        ],
+        "b": [
+          125,
+          122
+        ]
+      },
+      "heads": {
+        "h01": {
+          "xy": [
+            43,
+            33
+          ],
+          "skin_body_contact_pixels": 62,
+          "contact_row_width": 12,
+          "visible_body_neck_roi_pixels": 674,
+          "chin_depth": 4
+        },
+        "h04": {
+          "xy": [
+            30,
+            30
+          ],
+          "skin_body_contact_pixels": 54,
+          "contact_row_width": 13,
+          "visible_body_neck_roi_pixels": 705,
+          "chin_depth": 5
+        },
+        "h05": {
+          "xy": [
+            44,
+            41
+          ],
+          "skin_body_contact_pixels": 84,
+          "contact_row_width": 15,
+          "visible_body_neck_roi_pixels": 651,
+          "chin_depth": 4
+        }
+      },
+      "feet": [],
+      "weapon_hand_front_rect": null
+    },
+    {
+      "pose": 6,
+      "body_rect": [
+        0,
+        192,
+        192,
+        192
+      ],
+      "front_rect": null,
+      "source_rect": [
+        32,
+        281,
+        165,
+        426
+      ],
+      "source_core_bounds": [
+        36,
+        285,
+        161,
+        422
+      ],
+      "source_pixels": 10681,
+      "recovered_pixels": 0,
+      "source_grid_origin_native_xy": [
+        51,
+        68
+      ],
+      "native_source_rect": [
+        15,
+        139,
+        83,
+        213
+      ],
+      "image_xy": [
+        66,
+        93
+      ],
+      "reference_hands": {
+        "a": [
+          108,
+          136
+        ],
+        "b": [
+          77,
+          136
+        ]
+      },
+      "reference_pelvis_y": 144,
+      "variant": "action",
+      "neck": [
+        95,
+        102
+      ],
+      "hip": [
+        93,
+        140
+      ],
+      "hands": {
+        "a": [
+          71,
+          116
+        ],
+        "b": [
+          123,
+          125
+        ]
+      },
+      "heads": {
+        "h01": {
+          "xy": [
+            43,
+            34
+          ],
+          "skin_body_contact_pixels": 45,
+          "contact_row_width": 11,
+          "visible_body_neck_roi_pixels": 702,
+          "chin_depth": 3
+        },
+        "h04": {
+          "xy": [
+            30,
+            30
+          ],
+          "skin_body_contact_pixels": 19,
+          "contact_row_width": 8,
+          "visible_body_neck_roi_pixels": 760,
+          "chin_depth": 3
+        },
+        "h05": {
+          "xy": [
+            45,
+            42
+          ],
+          "skin_body_contact_pixels": 61,
+          "contact_row_width": 16,
+          "visible_body_neck_roi_pixels": 682,
+          "chin_depth": 3
+        }
+      },
+      "feet": [],
+      "weapon_hand_front_rect": null
+    },
+    {
+      "pose": 7,
+      "body_rect": [
+        192,
+        192,
+        192,
+        192
+      ],
+      "front_rect": null,
+      "source_rect": [
+        257,
+        261,
+        395,
+        423
+      ],
+      "source_core_bounds": [
+        261,
+        265,
+        391,
+        419
+      ],
+      "source_pixels": 10309,
+      "recovered_pixels": 0,
+      "source_grid_origin_native_xy": [
+        53,
+        64
+      ],
+      "native_source_rect": [
+        127,
+        129,
+        197,
+        211
+      ],
+      "image_xy": [
+        66,
+        79
+      ],
+      "reference_hands": {
+        "a": [
+          79,
+          114
+        ],
+        "b": [
+          114,
+          119
+        ]
+      },
+      "reference_pelvis_y": 144,
+      "variant": "idle",
+      "neck": [
+        102,
+        87
+      ],
+      "hip": [
+        97,
+        130
+      ],
+      "hands": {
+        "a": [
+          89,
+          107
+        ],
+        "b": [
+          125,
+          106
+        ]
+      },
+      "heads": {
+        "h01": {
+          "xy": [
+            56,
+            20
+          ],
+          "skin_body_contact_pixels": 47,
+          "contact_row_width": 11,
+          "visible_body_neck_roi_pixels": 660,
+          "chin_depth": 3
+        },
+        "h04": {
+          "xy": [
+            45,
+            16
+          ],
+          "skin_body_contact_pixels": 42,
+          "contact_row_width": 12,
+          "visible_body_neck_roi_pixels": 674,
+          "chin_depth": 3
+        },
+        "h05": {
+          "xy": [
+            57,
+            29
+          ],
+          "skin_body_contact_pixels": 71,
+          "contact_row_width": 15,
+          "visible_body_neck_roi_pixels": 621,
+          "chin_depth": 3
+        }
+      },
+      "feet": [],
+      "weapon_hand_front_rect": null
+    },
+    {
+      "pose": 12,
+      "body_rect": [
+        384,
+        192,
+        192,
+        192
+      ],
+      "front_rect": [
+        0,
+        0,
+        192,
+        192
+      ],
+      "source_rect": [
+        477,
+        224,
+        641,
+        428
+      ],
+      "source_core_bounds": [
+        481,
+        228,
+        637,
+        424
+      ],
+      "source_pixels": 13467,
+      "recovered_pixels": 4,
+      "source_grid_origin_native_xy": [
+        53,
+        67
+      ],
+      "native_source_rect": [
+        237,
+        111,
+        320,
+        214
+      ],
+      "image_xy": [
+        62,
+        64
+      ],
+      "reference_hands": {
+        "a": [
+          67,
+          92
+        ],
+        "b": [
+          122,
+          104
+        ]
+      },
+      "reference_pelvis_y": 144,
+      "variant": "idle",
+      "neck": [
+        103,
+        91
+      ],
+      "hip": [
+        102,
+        135
+      ],
+      "hands": {
+        "a": [
+          77,
+          79
+        ],
+        "b": [
+          132,
+          89
+        ]
+      },
+      "heads": {
+        "h01": {
+          "xy": [
+            60,
+            25
+          ],
+          "skin_body_contact_pixels": 73,
+          "contact_row_width": 12,
+          "visible_body_neck_roi_pixels": 653,
+          "chin_depth": 4
+        },
+        "h04": {
+          "xy": [
+            51,
+            22
+          ],
+          "skin_body_contact_pixels": 82,
+          "contact_row_width": 13,
+          "visible_body_neck_roi_pixels": 665,
+          "chin_depth": 5
+        },
+        "h05": {
+          "xy": [
+            61,
+            33
+          ],
+          "skin_body_contact_pixels": 91,
+          "contact_row_width": 14,
+          "visible_body_neck_roi_pixels": 644,
+          "chin_depth": 3
+        }
+      },
+      "feet": [],
+      "weapon_hand_front_rect": null
+    },
+    {
+      "pose": 13,
+      "body_rect": [
+        576,
+        192,
+        192,
+        192
+      ],
+      "front_rect": null,
+      "source_rect": [
+        702,
+        289,
+        846,
+        427
+      ],
+      "source_core_bounds": [
+        706,
+        293,
+        842,
+        423
+      ],
+      "source_pixels": 12539,
+      "recovered_pixels": 0,
+      "source_grid_origin_native_xy": [
+        49,
+        68
+      ],
+      "native_source_rect": [
+        349,
+        143,
+        422,
+        213
+      ],
+      "image_xy": [
+        56,
+        97
+      ],
+      "reference_hands": {
+        "a": [
+          87,
+          140
+        ],
+        "b": [
+          103,
+          141
+        ]
+      },
+      "reference_pelvis_y": 145,
+      "variant": "idle",
+      "neck": [
+        92,
+        105
+      ],
+      "hip": [
+        91,
+        142
+      ],
+      "hands": {
+        "a": [
+          90,
+          129
+        ],
+        "b": [
+          103,
+          129
+        ]
+      },
+      "heads": {
+        "h01": {
+          "xy": [
+            50,
+            38
+          ],
+          "skin_body_contact_pixels": 50,
+          "contact_row_width": 8,
+          "visible_body_neck_roi_pixels": 714,
+          "chin_depth": 3
+        },
+        "h04": {
+          "xy": [
+            40,
+            34
+          ],
+          "skin_body_contact_pixels": 44,
+          "contact_row_width": 10,
+          "visible_body_neck_roi_pixels": 744,
+          "chin_depth": 3
+        },
+        "h05": {
+          "xy": [
+            52,
+            47
+          ],
+          "skin_body_contact_pixels": 76,
+          "contact_row_width": 11,
+          "visible_body_neck_roi_pixels": 674,
+          "chin_depth": 3
+        }
+      },
+      "feet": [
+        {
+          "rect": [
+            30,
+            148,
+            97,
+            169
+          ],
+          "sole_y": 164,
+          "contact_pixels": 15
+        },
+        {
+          "rect": [
+            97,
+            148,
+            165,
+            169
+          ],
+          "sole_y": 164,
+          "contact_pixels": 16
+        }
+      ],
+      "weapon_hand_front_rect": null
+    },
+    {
+      "pose": 14,
+      "body_rect": [
+        768,
+        192,
+        192,
+        192
+      ],
+      "front_rect": null,
+      "source_rect": [
+        946,
+        287,
+        1098,
+        425
+      ],
+      "source_core_bounds": [
+        950,
+        291,
+        1094,
+        421
+      ],
+      "source_pixels": 12545,
+      "recovered_pixels": 0,
+      "source_grid_origin_native_xy": [
+        42,
+        69
+      ],
+      "native_source_rect": [
+        470,
+        142,
+        547,
+        212
+      ],
+      "image_xy": [
+        56,
+        97
+      ],
+      "reference_hands": {
+        "a": [
+          92,
+          145
+        ],
+        "b": [
+          132,
+          146
+        ]
+      },
+      "reference_pelvis_y": 145,
+      "variant": "action",
+      "neck": [
+        89,
+        107
+      ],
+      "hip": [
+        91,
+        141
+      ],
+      "hands": {
+        "a": [
+          80,
+          133
+        ],
+        "b": [
+          123,
+          133
+        ]
+      },
+      "heads": {
+        "h01": {
+          "xy": [
+            38,
+            39
+          ],
+          "skin_body_contact_pixels": 59,
+          "contact_row_width": 10,
+          "visible_body_neck_roi_pixels": 715,
+          "chin_depth": 3
+        },
+        "h04": {
+          "xy": [
+            24,
+            35
+          ],
+          "skin_body_contact_pixels": 38,
+          "contact_row_width": 11,
+          "visible_body_neck_roi_pixels": 774,
+          "chin_depth": 3
+        },
+        "h05": {
+          "xy": [
+            39,
+            47
+          ],
+          "skin_body_contact_pixels": 87,
+          "contact_row_width": 16,
+          "visible_body_neck_roi_pixels": 682,
+          "chin_depth": 3
+        }
+      },
+      "feet": [
+        {
+          "rect": [
+            30,
+            148,
+            97,
+            169
+          ],
+          "sole_y": 164,
+          "contact_pixels": 16
+        },
+        {
+          "rect": [
+            97,
+            148,
+            165,
+            169
+          ],
+          "sole_y": 164,
+          "contact_pixels": 17
+        }
+      ],
+      "weapon_hand_front_rect": [
+        768,
+        0,
+        192,
+        192
+      ]
+    },
+    {
+      "pose": 15,
+      "body_rect": [
+        960,
+        192,
+        192,
+        192
+      ],
+      "front_rect": null,
+      "source_rect": [
+        1178,
+        295,
+        1312,
+        427
+      ],
+      "source_core_bounds": [
+        1182,
+        299,
+        1308,
+        423
+      ],
+      "source_pixels": 9737,
+      "recovered_pixels": 0,
+      "source_grid_origin_native_xy": [
+        46,
+        68
+      ],
+      "native_source_rect": [
+        586,
+        146,
+        654,
+        213
+      ],
+      "image_xy": [
+        62,
+        100
+      ],
+      "reference_hands": {
+        "a": [
+          98,
+          150
+        ],
+        "b": [
+          75,
+          129
+        ]
+      },
+      "reference_pelvis_y": 145,
+      "variant": "action",
+      "neck": [
+        90,
+        104
+      ],
+      "hip": [
+        91,
+        137
+      ],
+      "hands": {
+        "a": [
+          101,
+          139
+        ],
+        "b": [
+          93,
+          130
+        ]
+      },
+      "heads": {
+        "h01": {
+          "xy": [
+            39,
+            37
+          ],
+          "skin_body_contact_pixels": 8,
+          "contact_row_width": 4,
+          "visible_body_neck_roi_pixels": 540,
+          "chin_depth": 4
+        },
+        "h04": {
+          "xy": [
+            25,
+            34
+          ],
+          "skin_body_contact_pixels": 7,
+          "contact_row_width": 4,
+          "visible_body_neck_roi_pixels": 550,
+          "chin_depth": 5
+        },
+        "h05": {
+          "xy": [
+            43,
+            44
+          ],
+          "skin_body_contact_pixels": 7,
+          "contact_row_width": 4,
+          "visible_body_neck_roi_pixels": 540,
+          "chin_depth": 3
+        }
+      },
+      "feet": [
+        {
+          "rect": [
+            30,
+            148,
+            97,
+            169
+          ],
+          "sole_y": 164,
+          "contact_pixels": 15
+        },
+        {
+          "rect": [
+            97,
+            148,
+            165,
+            169
+          ],
+          "sole_y": 164,
+          "contact_pixels": 15
+        }
+      ],
+      "weapon_hand_front_rect": null
+    },
+    {
+      "pose": 16,
+      "body_rect": [
+        0,
+        384,
+        192,
+        192
+      ],
+      "front_rect": null,
+      "source_rect": [
+        30,
+        485,
+        176,
+        630
+      ],
+      "source_core_bounds": [
+        34,
+        489,
+        172,
+        626
+      ],
+      "source_pixels": 12630,
+      "recovered_pixels": 0,
+      "source_grid_origin_native_xy": [
+        37,
+        80
+      ],
+      "native_source_rect": [
+        14,
+        241,
+        88,
+        314
+      ],
+      "image_xy": [
+        51,
+        93
+      ],
+      "reference_hands": {
+        "a": [
+          106,
+          148
+        ],
+        "b": [
+          65,
+          138
+        ]
+      },
+      "reference_pelvis_y": 145,
+      "variant": "action",
+      "neck": [
+        92,
+        103
+      ],
+      "hip": [
+        91,
+        136
+      ],
+      "hands": {
+        "a": [
+          111,
+          131
+        ],
+        "b": [
+          63,
+          121
+        ]
+      },
+      "heads": {
+        "h01": {
+          "xy": [
+            41,
+            35
+          ],
+          "skin_body_contact_pixels": 58,
+          "contact_row_width": 15,
+          "visible_body_neck_roi_pixels": 714,
+          "chin_depth": 3
+        },
+        "h04": {
+          "xy": [
+            28,
+            31
+          ],
+          "skin_body_contact_pixels": 33,
+          "contact_row_width": 12,
+          "visible_body_neck_roi_pixels": 778,
+          "chin_depth": 3
+        },
+        "h05": {
+          "xy": [
+            41,
+            43
+          ],
+          "skin_body_contact_pixels": 84,
+          "contact_row_width": 20,
+          "visible_body_neck_roi_pixels": 700,
+          "chin_depth": 3
+        }
+      },
+      "feet": [
+        {
+          "rect": [
+            30,
+            148,
+            97,
+            169
+          ],
+          "sole_y": 164,
+          "contact_pixels": 8
+        },
+        {
+          "rect": [
+            97,
+            148,
+            165,
+            169
+          ],
+          "sole_y": 164,
+          "contact_pixels": 11
+        }
+      ],
+      "weapon_hand_front_rect": null
+    },
+    {
+      "pose": 17,
+      "body_rect": [
+        192,
+        384,
+        192,
+        192
+      ],
+      "front_rect": null,
+      "source_rect": [
+        239,
+        477,
+        388,
+        630
+      ],
+      "source_core_bounds": [
+        243,
+        481,
+        384,
+        626
+      ],
+      "source_pixels": 13070,
+      "recovered_pixels": 0,
+      "source_grid_origin_native_xy": [
+        51,
+        80
+      ],
+      "native_source_rect": [
+        118,
+        237,
+        194,
+        314
+      ],
+      "image_xy": [
+        55,
+        89
+      ],
+      "reference_hands": {
+        "a": [
+          58,
+          147
+        ],
+        "b": [
+          117,
+          119
+        ]
+      },
+      "reference_pelvis_y": 145,
+      "variant": "idle",
+      "neck": [
+        94,
+        103
+      ],
+      "hip": [
+        91,
+        139
+      ],
+      "hands": {
+        "a": [
+          66,
+          135
+        ],
+        "b": [
+          115,
+          101
+        ]
+      },
+      "heads": {
+        "h01": {
+          "xy": [
+            53,
+            36
+          ],
+          "skin_body_contact_pixels": 41,
+          "contact_row_width": 8,
+          "visible_body_neck_roi_pixels": 709,
+          "chin_depth": 3
+        },
+        "h04": {
+          "xy": [
+            38,
+            32
+          ],
+          "skin_body_contact_pixels": 50,
+          "contact_row_width": 13,
+          "visible_body_neck_roi_pixels": 748,
+          "chin_depth": 3
+        },
+        "h05": {
+          "xy": [
+            54,
+            45
+          ],
+          "skin_body_contact_pixels": 69,
+          "contact_row_width": 13,
+          "visible_body_neck_roi_pixels": 671,
+          "chin_depth": 3
+        }
+      },
+      "feet": [
+        {
+          "rect": [
+            30,
+            148,
+            97,
+            169
+          ],
+          "sole_y": 164,
+          "contact_pixels": 8
+        },
+        {
+          "rect": [
+            97,
+            148,
+            165,
+            169
+          ],
+          "sole_y": 164,
+          "contact_pixels": 3
+        }
+      ],
+      "weapon_hand_front_rect": [
+        960,
+        0,
+        192,
+        192
+      ]
+    },
+    {
+      "pose": 18,
+      "body_rect": [
+        384,
+        384,
+        192,
+        192
+      ],
+      "front_rect": null,
+      "source_rect": [
+        472,
+        483,
+        629,
+        630
+      ],
+      "source_core_bounds": [
+        476,
+        487,
+        625,
+        626
+      ],
+      "source_pixels": 12904,
+      "recovered_pixels": 0,
+      "source_grid_origin_native_xy": [
+        45,
+        80
+      ],
+      "native_source_rect": [
+        234,
+        240,
+        314,
+        314
+      ],
+      "image_xy": [
+        51,
+        92
+      ],
+      "reference_hands": {
+        "a": [
+          65,
+          115
+        ],
+        "b": [
+          126,
+          120
+        ]
+      },
+      "reference_pelvis_y": 145,
+      "variant": "action",
+      "neck": [
+        92,
+        104
+      ],
+      "hip": [
+        91,
+        137
+      ],
+      "hands": {
+        "a": [
+          61,
+          103
+        ],
+        "b": [
+          119,
+          104
+        ]
+      },
+      "heads": {
+        "h01": {
+          "xy": [
+            41,
+            36
+          ],
+          "skin_body_contact_pixels": 49,
+          "contact_row_width": 10,
+          "visible_body_neck_roi_pixels": 700,
+          "chin_depth": 3
+        },
+        "h04": {
+          "xy": [
+            28,
+            32
+          ],
+          "skin_body_contact_pixels": 29,
+          "contact_row_width": 10,
+          "visible_body_neck_roi_pixels": 759,
+          "chin_depth": 3
+        },
+        "h05": {
+          "xy": [
+            42,
+            44
+          ],
+          "skin_body_contact_pixels": 76,
+          "contact_row_width": 15,
+          "visible_body_neck_roi_pixels": 668,
+          "chin_depth": 3
+        }
+      },
+      "feet": [
+        {
+          "rect": [
+            30,
+            148,
+            97,
+            169
+          ],
+          "sole_y": 164,
+          "contact_pixels": 7
+        },
+        {
+          "rect": [
+            97,
+            148,
+            165,
+            169
+          ],
+          "sole_y": 164,
+          "contact_pixels": 5
+        }
+      ],
+      "weapon_hand_front_rect": [
+        1152,
+        0,
+        192,
+        192
+      ]
+    },
+    {
+      "pose": 19,
+      "body_rect": [
+        576,
+        384,
+        192,
+        192
+      ],
+      "front_rect": [
+        192,
+        0,
+        192,
+        192
+      ],
+      "source_rect": [
+        708,
+        461,
+        855,
+        630
+      ],
+      "source_core_bounds": [
+        712,
+        465,
+        851,
+        626
+      ],
+      "source_pixels": 11916,
+      "recovered_pixels": 0,
+      "source_grid_origin_native_xy": [
+        44,
+        80
+      ],
+      "native_source_rect": [
+        352,
+        229,
+        426,
+        314
+      ],
+      "image_xy": [
+        54,
+        81
+      ],
+      "reference_hands": {
+        "a": [
+          105,
+          105
+        ],
+        "b": [
+          79,
+          131
+        ]
+      },
+      "reference_pelvis_y": 145,
+      "variant": "action",
+      "neck": [
+        91,
+        104
+      ],
+      "hip": [
+        91,
+        134
+      ],
+      "hands": {
+        "a": [
+          104,
+          91
+        ],
+        "b": [
+          91,
+          123
+        ]
+      },
+      "heads": {
+        "h01": {
+          "xy": [
+            46,
+            36
+          ],
+          "skin_body_contact_pixels": 64,
+          "contact_row_width": 9,
+          "visible_body_neck_roi_pixels": 671,
+          "chin_depth": 3
+        },
+        "h04": {
+          "xy": [
+            33,
+            32
+          ],
+          "skin_body_contact_pixels": 52,
+          "contact_row_width": 8,
+          "visible_body_neck_roi_pixels": 710,
+          "chin_depth": 3
+        },
+        "h05": {
+          "xy": [
+            47,
+            44
+          ],
+          "skin_body_contact_pixels": 88,
+          "contact_row_width": 14,
+          "visible_body_neck_roi_pixels": 644,
+          "chin_depth": 3
+        }
+      },
+      "feet": [
+        {
+          "rect": [
+            30,
+            148,
+            97,
+            169
+          ],
+          "sole_y": 164,
+          "contact_pixels": 9
+        },
+        {
+          "rect": [
+            97,
+            148,
+            165,
+            169
+          ],
+          "sole_y": 164,
+          "contact_pixels": 7
+        }
+      ],
+      "weapon_hand_front_rect": null
+    },
+    {
+      "pose": 20,
+      "body_rect": [
+        768,
+        384,
+        192,
+        192
+      ],
+      "front_rect": null,
+      "source_rect": [
+        940,
+        482,
+        1119,
+        630
+      ],
+      "source_core_bounds": [
+        944,
+        486,
+        1115,
+        626
+      ],
+      "source_pixels": 15058,
+      "recovered_pixels": 0,
+      "source_grid_origin_native_xy": [
+        37,
+        80
+      ],
+      "native_source_rect": [
+        467,
+        239,
+        558,
+        314
+      ],
+      "image_xy": [
+        48,
+        91
+      ],
+      "reference_hands": {
+        "a": [
+          128,
+          142
+        ],
+        "b": [
+          68,
+          114
+        ]
+      },
+      "reference_pelvis_y": 145,
+      "variant": "action",
+      "neck": [
+        93,
+        101
+      ],
+      "hip": [
+        91,
+        133
+      ],
+      "hands": {
+        "a": [
+          59,
+          104
+        ],
+        "b": [
+          127,
+          129
+        ]
+      },
+      "heads": {
+        "h01": {
+          "xy": [
+            45,
+            33
+          ],
+          "skin_body_contact_pixels": 22,
+          "contact_row_width": 6,
+          "visible_body_neck_roi_pixels": 717,
+          "chin_depth": 3
+        },
+        "h04": {
+          "xy": [
+            32,
+            29
+          ],
+          "skin_body_contact_pixels": 8,
+          "contact_row_width": 5,
+          "visible_body_neck_roi_pixels": 769,
+          "chin_depth": 3
+        },
+        "h05": {
+          "xy": [
+            46,
+            41
+          ],
+          "skin_body_contact_pixels": 50,
+          "contact_row_width": 11,
+          "visible_body_neck_roi_pixels": 685,
+          "chin_depth": 3
+        }
+      },
+      "feet": [
+        {
+          "rect": [
+            30,
+            148,
+            97,
+            169
+          ],
+          "sole_y": 164,
+          "contact_pixels": 9
+        },
+        {
+          "rect": [
+            97,
+            148,
+            165,
+            169
+          ],
+          "sole_y": 164,
+          "contact_pixels": 8
+        }
+      ],
+      "weapon_hand_front_rect": null
+    },
+    {
+      "pose": 21,
+      "body_rect": [
+        960,
+        384,
+        192,
+        192
+      ],
+      "front_rect": [
+        384,
+        0,
+        192,
+        192
+      ],
+      "source_rect": [
+        1179,
+        440,
+        1344,
+        637
+      ],
+      "source_core_bounds": [
+        1183,
+        444,
+        1340,
+        633
+      ],
+      "source_pixels": 12593,
+      "recovered_pixels": 276,
+      "source_grid_origin_native_xy": [
+        43,
+        77
+      ],
+      "native_source_rect": [
+        586,
+        219,
+        670,
+        318
+      ],
+      "image_xy": [
+        59,
+        68
+      ],
+      "reference_hands": {
+        "a": [
+          64,
+          98
+        ],
+        "b": [
+          119,
+          110
+        ]
+      },
+      "reference_pelvis_y": 144,
+      "variant": "hit",
+      "neck": [
+        102,
+        96
+      ],
+      "hip": [
+        102,
+        134
+      ],
+      "hands": {
+        "a": [
+          75,
+          84
+        ],
+        "b": [
+          131,
+          97
+        ]
+      },
+      "heads": {
+        "h01": {
+          "xy": [
+            57,
+            30
+          ],
+          "skin_body_contact_pixels": 56,
+          "contact_row_width": 10,
+          "visible_body_neck_roi_pixels": 692,
+          "chin_depth": 3
+        },
+        "h04": {
+          "xy": [
+            46,
+            22
+          ],
+          "skin_body_contact_pixels": 37,
+          "contact_row_width": 9,
+          "visible_body_neck_roi_pixels": 746,
+          "chin_depth": 3
+        },
+        "h05": {
+          "xy": [
+            58,
+            31
+          ],
+          "skin_body_contact_pixels": 53,
+          "contact_row_width": 11,
+          "visible_body_neck_roi_pixels": 700,
+          "chin_depth": 3
+        }
+      },
+      "feet": [],
+      "weapon_hand_front_rect": null
+    },
+    {
+      "pose": 22,
+      "body_rect": [
+        0,
+        576,
+        192,
+        192
+      ],
+      "front_rect": null,
+      "source_rect": [
+        36,
+        674,
+        173,
+        852
+      ],
+      "source_core_bounds": [
+        40,
+        678,
+        169,
+        848
+      ],
+      "source_pixels": 12862,
+      "recovered_pixels": 267,
+      "source_grid_origin_native_xy": [
+        50,
+        84
+      ],
+      "native_source_rect": [
+        17,
+        335,
+        87,
+        425
+      ],
+      "image_xy": [
+        67,
+        77
+      ],
+      "reference_hands": {
+        "a": [
+          87,
+          137
+        ],
+        "b": [
+          103,
+          138
+        ]
+      },
+      "reference_pelvis_y": 144,
+      "variant": "idle",
+      "neck": [
+        100,
+        84
+      ],
+      "hip": [
+        102,
+        129
+      ],
+      "hands": {
+        "a": [
+          104,
+          114
+        ],
+        "b": [
+          115,
+          113
+        ]
+      },
+      "heads": {
+        "h01": {
+          "xy": [
+            55,
+            17
+          ],
+          "skin_body_contact_pixels": 46,
+          "contact_row_width": 10,
+          "visible_body_neck_roi_pixels": 689,
+          "chin_depth": 3
+        },
+        "h04": {
+          "xy": [
+            47,
+            13
+          ],
+          "skin_body_contact_pixels": 30,
+          "contact_row_width": 8,
+          "visible_body_neck_roi_pixels": 719,
+          "chin_depth": 3
+        },
+        "h05": {
+          "xy": [
+            60,
+            26
+          ],
+          "skin_body_contact_pixels": 50,
+          "contact_row_width": 10,
+          "visible_body_neck_roi_pixels": 671,
+          "chin_depth": 3
+        }
+      },
+      "feet": [],
+      "weapon_hand_front_rect": null
+    },
+    {
+      "pose": 23,
+      "body_rect": [
+        192,
+        576,
+        192,
+        192
+      ],
+      "front_rect": null,
+      "source_rect": [
+        274,
+        673,
+        437,
+        849
+      ],
+      "source_core_bounds": [
+        278,
+        677,
+        433,
+        845
+      ],
+      "source_pixels": 13948,
+      "recovered_pixels": 123,
+      "source_grid_origin_native_xy": [
+        46,
+        86
+      ],
+      "native_source_rect": [
+        136,
+        335,
+        218,
+        423
+      ],
+      "image_xy": [
+        68,
+        79
+      ],
+      "reference_hands": {
+        "a": [
+          92,
+          142
+        ],
+        "b": [
+          132,
+          143
+        ]
+      },
+      "reference_pelvis_y": 144,
+      "variant": "action",
+      "neck": [
+        104,
+        88
+      ],
+      "hip": [
+        102,
+        130
+      ],
+      "hands": {
+        "a": [
+          84,
+          122
+        ],
+        "b": [
+          140,
+          116
+        ]
+      },
+      "heads": {
+        "h01": {
+          "xy": [
+            51,
+            20
+          ],
+          "skin_body_contact_pixels": 37,
+          "contact_row_width": 10,
+          "visible_body_neck_roi_pixels": 708,
+          "chin_depth": 3
+        },
+        "h04": {
+          "xy": [
+            38,
+            16
+          ],
+          "skin_body_contact_pixels": 20,
+          "contact_row_width": 9,
+          "visible_body_neck_roi_pixels": 747,
+          "chin_depth": 3
+        },
+        "h05": {
+          "xy": [
+            52,
+            28
+          ],
+          "skin_body_contact_pixels": 61,
+          "contact_row_width": 15,
+          "visible_body_neck_roi_pixels": 676,
+          "chin_depth": 3
+        }
+      },
+      "feet": [],
+      "weapon_hand_front_rect": [
+        1344,
+        0,
+        192,
+        192
+      ]
+    },
+    {
+      "pose": 24,
+      "body_rect": [
+        384,
+        576,
+        192,
+        192
+      ],
+      "front_rect": null,
+      "source_rect": [
+        508,
+        681,
+        623,
+        851
+      ],
+      "source_core_bounds": [
+        512,
+        685,
+        619,
+        847
+      ],
+      "source_pixels": 8978,
+      "recovered_pixels": 4,
+      "source_grid_origin_native_xy": [
+        48,
+        84
+      ],
+      "native_source_rect": [
+        252,
+        339,
+        311,
+        424
+      ],
+      "image_xy": [
+        72,
+        81
+      ],
+      "reference_hands": {
+        "a": [
+          98,
+          147
+        ],
+        "b": [
+          75,
+          126
+        ]
+      },
+      "reference_pelvis_y": 144,
+      "variant": "action",
+      "neck": [
+        102,
+        89
+      ],
+      "hip": [
+        102,
+        126
+      ],
+      "hands": {
+        "a": [
+          104,
+          124
+        ],
+        "b": [
+          97,
+          115
+        ]
+      },
+      "heads": {
+        "h01": {
+          "xy": [
+            51,
+            23
+          ],
+          "skin_body_contact_pixels": 8,
+          "contact_row_width": 3,
+          "visible_body_neck_roi_pixels": 448,
+          "chin_depth": 5
+        },
+        "h04": {
+          "xy": [
+            36,
+            19
+          ],
+          "skin_body_contact_pixels": 8,
+          "contact_row_width": 5,
+          "visible_body_neck_roi_pixels": 473,
+          "chin_depth": 5
+        },
+        "h05": {
+          "xy": [
+            54,
+            29
+          ],
+          "skin_body_contact_pixels": 6,
+          "contact_row_width": 4,
+          "visible_body_neck_roi_pixels": 464,
+          "chin_depth": 3
+        }
+      },
+      "feet": [],
+      "weapon_hand_front_rect": null
+    },
+    {
+      "pose": 25,
+      "body_rect": [
+        576,
+        576,
+        192,
+        192
+      ],
+      "front_rect": null,
+      "source_rect": [
+        711,
+        678,
+        858,
+        852
+      ],
+      "source_core_bounds": [
+        715,
+        682,
+        854,
+        848
+      ],
+      "source_pixels": 12537,
+      "recovered_pixels": 19,
+      "source_grid_origin_native_xy": [
+        50,
+        84
+      ],
+      "native_source_rect": [
+        353,
+        337,
+        428,
+        425
+      ],
+      "image_xy": [
+        61,
+        79
+      ],
+      "reference_hands": {
+        "a": [
+          106,
+          145
+        ],
+        "b": [
+          65,
+          135
+        ]
+      },
+      "reference_pelvis_y": 144,
+      "variant": "action",
+      "neck": [
+        102,
+        88
+      ],
+      "hip": [
+        102,
+        132
+      ],
+      "hands": {
+        "a": [
+          118,
+          112
+        ],
+        "b": [
+          71,
+          108
+        ]
+      },
+      "heads": {
+        "h01": {
+          "xy": [
+            52,
+            20
+          ],
+          "skin_body_contact_pixels": 27,
+          "contact_row_width": 8,
+          "visible_body_neck_roi_pixels": 696,
+          "chin_depth": 3
+        },
+        "h04": {
+          "xy": [
+            39,
+            16
+          ],
+          "skin_body_contact_pixels": 8,
+          "contact_row_width": 5,
+          "visible_body_neck_roi_pixels": 745,
+          "chin_depth": 3
+        },
+        "h05": {
+          "xy": [
+            53,
+            28
+          ],
+          "skin_body_contact_pixels": 47,
+          "contact_row_width": 13,
+          "visible_body_neck_roi_pixels": 684,
+          "chin_depth": 3
+        }
+      },
+      "feet": [],
+      "weapon_hand_front_rect": null
+    },
+    {
+      "pose": 26,
+      "body_rect": [
+        768,
+        576,
+        192,
+        192
+      ],
+      "front_rect": null,
+      "source_rect": [
+        932,
+        664,
+        1093,
+        850
+      ],
+      "source_core_bounds": [
+        936,
+        668,
+        1089,
+        846
+      ],
+      "source_pixels": 12852,
+      "recovered_pixels": 578,
+      "source_grid_origin_native_xy": [
+        46,
+        85
+      ],
+      "native_source_rect": [
+        463,
+        330,
+        545,
+        424
+      ],
+      "image_xy": [
+        53,
+        73
+      ],
+      "reference_hands": {
+        "a": [
+          58,
+          144
+        ],
+        "b": [
+          117,
+          116
+        ]
+      },
+      "reference_pelvis_y": 144,
+      "variant": "idle",
+      "neck": [
+        96,
+        94
+      ],
+      "hip": [
+        97,
+        137
+      ],
+      "hands": {
+        "a": [
+          63,
+          124
+        ],
+        "b": [
+          123,
+          84
+        ]
+      },
+      "heads": {
+        "h01": {
+          "xy": [
+            54,
+            27
+          ],
+          "skin_body_contact_pixels": 57,
+          "contact_row_width": 14,
+          "visible_body_neck_roi_pixels": 713,
+          "chin_depth": 3
+        },
+        "h04": {
+          "xy": [
+            39,
+            23
+          ],
+          "skin_body_contact_pixels": 66,
+          "contact_row_width": 19,
+          "visible_body_neck_roi_pixels": 752,
+          "chin_depth": 3
+        },
+        "h05": {
+          "xy": [
+            56,
+            36
+          ],
+          "skin_body_contact_pixels": 78,
+          "contact_row_width": 17,
+          "visible_body_neck_roi_pixels": 663,
+          "chin_depth": 3
+        }
+      },
+      "feet": [],
+      "weapon_hand_front_rect": [
+        1536,
+        0,
+        192,
+        192
+      ]
+    },
+    {
+      "pose": 27,
+      "body_rect": [
+        960,
+        576,
+        192,
+        192
+      ],
+      "front_rect": null,
+      "source_rect": [
+        1174,
+        664,
+        1343,
+        851
+      ],
+      "source_core_bounds": [
+        1178,
+        668,
+        1339,
+        847
+      ],
+      "source_pixels": 11728,
+      "recovered_pixels": 617,
+      "source_grid_origin_native_xy": [
+        41,
+        84
+      ],
+      "native_source_rect": [
+        584,
+        330,
+        669,
+        424
+      ],
+      "image_xy": [
+        55,
+        72
+      ],
+      "reference_hands": {
+        "a": [
+          65,
+          112
+        ],
+        "b": [
+          126,
+          117
+        ]
+      },
+      "reference_pelvis_y": 144,
+      "variant": "action",
+      "neck": [
+        96,
+        97
+      ],
+      "hip": [
+        97,
+        140
+      ],
+      "hands": {
+        "a": [
+          67,
+          85
+        ],
+        "b": [
+          126,
+          90
+        ]
+      },
+      "heads": {
+        "h01": {
+          "xy": [
+            40,
+            29
+          ],
+          "skin_body_contact_pixels": 180,
+          "contact_row_width": 23,
+          "visible_body_neck_roi_pixels": 633,
+          "chin_depth": 3
+        },
+        "h04": {
+          "xy": [
+            30,
+            26
+          ],
+          "skin_body_contact_pixels": 152,
+          "contact_row_width": 21,
+          "visible_body_neck_roi_pixels": 669,
+          "chin_depth": 4
+        },
+        "h05": {
+          "xy": [
+            45,
+            37
+          ],
+          "skin_body_contact_pixels": 186,
+          "contact_row_width": 23,
+          "visible_body_neck_roi_pixels": 607,
+          "chin_depth": 3
+        }
+      },
+      "feet": [],
+      "weapon_hand_front_rect": [
+        1728,
+        0,
+        192,
+        192
+      ]
+    },
+    {
+      "pose": 28,
+      "body_rect": [
+        0,
+        768,
+        192,
+        192
+      ],
+      "front_rect": [
+        576,
+        0,
+        192,
+        192
+      ],
+      "source_rect": [
+        43,
+        867,
+        169,
+        1079
+      ],
+      "source_core_bounds": [
+        47,
+        871,
+        165,
+        1075
+      ],
+      "source_pixels": 12503,
+      "recovered_pixels": 1618,
+      "source_grid_origin_native_xy": [
+        46,
+        85
+      ],
+      "native_source_rect": [
+        21,
+        431,
+        85,
+        538
+      ],
+      "image_xy": [
+        67,
+        60
+      ],
+      "reference_hands": {
+        "a": [
+          105,
+          102
+        ],
+        "b": [
+          79,
+          128
+        ]
+      },
+      "reference_pelvis_y": 144,
+      "variant": "action",
+      "neck": [
+        100,
+        85
+      ],
+      "hip": [
+        97,
+        125
+      ],
+      "hands": {
+        "a": [
+          112,
+          71
+        ],
+        "b": [
+          96,
+          114
+        ]
+      },
+      "heads": {
+        "h01": {
+          "xy": [
+            54,
+            17
+          ],
+          "skin_body_contact_pixels": 69,
+          "contact_row_width": 9,
+          "visible_body_neck_roi_pixels": 656,
+          "chin_depth": 3
+        },
+        "h04": {
+          "xy": [
+            41,
+            13
+          ],
+          "skin_body_contact_pixels": 56,
+          "contact_row_width": 8,
+          "visible_body_neck_roi_pixels": 694,
+          "chin_depth": 3
+        },
+        "h05": {
+          "xy": [
+            55,
+            25
+          ],
+          "skin_body_contact_pixels": 88,
+          "contact_row_width": 13,
+          "visible_body_neck_roi_pixels": 636,
+          "chin_depth": 3
+        }
+      },
+      "feet": [],
+      "weapon_hand_front_rect": null
+    },
+    {
+      "pose": 29,
+      "body_rect": [
+        192,
+        768,
+        192,
+        192
+      ],
+      "front_rect": null,
+      "source_rect": [
+        252,
+        895,
+        422,
+        1078
+      ],
+      "source_core_bounds": [
+        256,
+        899,
+        418,
+        1074
+      ],
+      "source_pixels": 12907,
+      "recovered_pixels": 593,
+      "source_grid_origin_native_xy": [
+        43,
+        85
+      ],
+      "native_source_rect": [
+        125,
+        445,
+        211,
+        537
+      ],
+      "image_xy": [
+        54,
+        74
+      ],
+      "reference_hands": {
+        "a": [
+          128,
+          139
+        ],
+        "b": [
+          68,
+          111
+        ]
+      },
+      "reference_pelvis_y": 144,
+      "variant": "action",
+      "neck": [
+        97,
+        89
+      ],
+      "hip": [
+        97,
+        129
+      ],
+      "hands": {
+        "a": [
+          62,
+          82
+        ],
+        "b": [
+          129,
+          110
+        ]
+      },
+      "heads": {
+        "h01": {
+          "xy": [
+            50,
+            21
+          ],
+          "skin_body_contact_pixels": 29,
+          "contact_row_width": 7,
+          "visible_body_neck_roi_pixels": 721,
+          "chin_depth": 3
+        },
+        "h04": {
+          "xy": [
+            35,
+            17
+          ],
+          "skin_body_contact_pixels": 22,
+          "contact_row_width": 9,
+          "visible_body_neck_roi_pixels": 783,
+          "chin_depth": 3
+        },
+        "h05": {
+          "xy": [
+            49,
+            29
+          ],
+          "skin_body_contact_pixels": 75,
+          "contact_row_width": 14,
+          "visible_body_neck_roi_pixels": 677,
+          "chin_depth": 3
+        }
+      },
+      "feet": [],
+      "weapon_hand_front_rect": null
+    }
+  ],
+  "weapons": {
+    "262": {
+      "source_id": 262,
+      "source_file": "art-source/references/nso/assets/fragments/262.png",
+      "rect": [
+        4,
+        4,
+        78,
+        48
+      ]
+    },
+    "244": {
+      "source_id": 244,
+      "source_file": "art-source/references/nso/assets/fragments/244.png",
+      "rect": [
+        164,
+        4,
+        60,
+        33
+      ],
+      "edited_source": "art/characters/player/vo-phuc/source/weapon-repairs/244.png",
+      "hand_front_after_weapon": true,
+      "grip_slot": [
+        38,
+        10
+      ]
+    },
+    "252": {
+      "source_id": 252,
+      "source_file": "art-source/references/nso/assets/fragments/252.png",
+      "rect": [
+        324,
+        4,
+        69,
+        51
+      ]
+    },
+    "245": {
+      "source_id": 245,
+      "source_file": "art-source/references/nso/assets/fragments/245.png",
+      "rect": [
+        484,
+        4,
+        144,
+        39
+      ]
+    },
+    "246": {
+      "source_id": 246,
+      "source_file": "art-source/references/nso/assets/fragments/246.png",
+      "rect": [
+        644,
+        4,
+        45,
+        36
+      ]
+    },
+    "301": {
+      "source_id": 301,
+      "source_file": "art-source/references/nso/assets/fragments/301.png",
+      "rect": [
+        4,
+        132,
+        78,
+        51
+      ]
+    },
+    "283": {
+      "source_id": 283,
+      "source_file": "art-source/references/nso/assets/fragments/283.png",
+      "rect": [
+        164,
+        132,
+        81,
+        102
+      ]
+    },
+    "267": {
+      "source_id": 267,
+      "source_file": "art-source/references/nso/assets/fragments/267.png",
+      "rect": [
+        324,
+        132,
+        84,
+        102
+      ],
+      "edited_source": "art/characters/player/vo-phuc/source/weapon-repairs/267.png",
+      "hand_front_after_weapon": true,
+      "grip_slot": [
+        60,
+        70
+      ]
+    },
+    "268": {
+      "source_id": 268,
+      "source_file": "art-source/references/nso/assets/fragments/268.png",
+      "rect": [
+        484,
+        132,
+        66,
+        120
+      ],
+      "edited_source": "art/characters/player/vo-phuc/source/weapon-repairs/268.png",
+      "hand_front_after_weapon": true,
+      "grip_slot": [
+        60,
+        72
+      ],
+      "string_slot": [
+        5,
+        71
+      ]
+    },
+    "269": {
+      "source_id": 269,
+      "source_file": "art-source/references/nso/assets/fragments/269.png",
+      "rect": [
+        644,
+        132,
+        39,
+        120
+      ],
+      "edited_source": "art/characters/player/vo-phuc/source/weapon-repairs/269.png",
+      "hand_front_after_weapon": true,
+      "grip_slot": [
+        34,
+        79
+      ]
+    }
+  }
+}

@@ -1,0 +1,4255 @@
+[
+  {
+    "weapon": "sword",
+    "branch": "stand",
+    "step": 0,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          101
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "stand",
+    "step": 1,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          101
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "stand",
+    "step": 2,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          101
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "stand",
+    "step": 3,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          101
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "stand",
+    "step": 4,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          101
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "stand",
+    "step": 5,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          102
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "stand",
+    "step": 6,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          102
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "stand",
+    "step": 7,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          102
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "stand",
+    "step": 8,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          102
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "stand",
+    "step": 9,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          102
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "stand",
+    "step": 10,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          102
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "stand",
+    "step": 11,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          102
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "stand",
+    "step": 12,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          102
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "stand",
+    "step": 13,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          102
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "stand",
+    "step": 14,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          102
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "stand",
+    "step": 15,
+    "pose": 13,
+    "placements": []
+  },
+  {
+    "weapon": "sword",
+    "branch": "stand",
+    "step": 16,
+    "pose": 14,
+    "placements": [
+      {
+        "role": "weapon-action",
+        "image": 244,
+        "xy": [
+          85,
+          125
+        ],
+        "size": [
+          60,
+          33
+        ],
+        "correction_xy": [
+          0,
+          0
+        ],
+        "grip_slot": [
+          38,
+          10
+        ],
+        "grip_error": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "stand",
+    "step": 17,
+    "pose": 15,
+    "placements": [
+      {
+        "role": "weapon-action",
+        "image": 252,
+        "xy": [
+          104,
+          99
+        ],
+        "size": [
+          69,
+          51
+        ],
+        "correction_xy": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "stand",
+    "step": 18,
+    "pose": 16,
+    "placements": [
+      {
+        "role": "weapon-action",
+        "image": 245,
+        "xy": [
+          29,
+          86
+        ],
+        "size": [
+          144,
+          39
+        ],
+        "correction_xy": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "stand",
+    "step": 19,
+    "pose": 16,
+    "placements": [
+      {
+        "role": "weapon-action",
+        "image": 246,
+        "xy": [
+          28,
+          90
+        ],
+        "size": [
+          45,
+          36
+        ],
+        "correction_xy": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "stand",
+    "step": 20,
+    "pose": 13,
+    "placements": [
+      {
+        "role": "weapon-action",
+        "image": 301,
+        "xy": [
+          91,
+          92
+        ],
+        "size": [
+          78,
+          51
+        ],
+        "correction_xy": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "stand",
+    "step": 21,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          101
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "stand",
+    "step": 22,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          101
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "stand",
+    "step": 23,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          101
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "stand",
+    "step": 24,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          101
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "stand",
+    "step": 25,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          101
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "stand",
+    "step": 26,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          101
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "stand",
+    "step": 27,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          101
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "stand",
+    "step": 28,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          101
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "stand",
+    "step": 29,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          101
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "stand",
+    "step": 30,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          102
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "stand",
+    "step": 31,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          102
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "stand",
+    "step": 32,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          102
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "stand",
+    "step": 33,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          102
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "stand",
+    "step": 34,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          102
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "stand",
+    "step": 35,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          102
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "stand",
+    "step": 36,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          102
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "stand",
+    "step": 37,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          102
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "stand",
+    "step": 38,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          102
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "stand",
+    "step": 39,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          102
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "fly",
+    "step": 0,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          101
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "fly",
+    "step": 1,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          101
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "fly",
+    "step": 2,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          101
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "fly",
+    "step": 3,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          101
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "fly",
+    "step": 4,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          101
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "fly",
+    "step": 5,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          102
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "fly",
+    "step": 6,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          102
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "fly",
+    "step": 7,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          102
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "fly",
+    "step": 8,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          102
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "fly",
+    "step": 9,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          102
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "fly",
+    "step": 10,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          102
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "fly",
+    "step": 11,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          102
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "fly",
+    "step": 12,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          102
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "fly",
+    "step": 13,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          102
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "fly",
+    "step": 14,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          102
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "fly",
+    "step": 15,
+    "pose": 22,
+    "placements": []
+  },
+  {
+    "weapon": "sword",
+    "branch": "fly",
+    "step": 16,
+    "pose": 23,
+    "placements": [
+      {
+        "role": "weapon-action",
+        "image": 244,
+        "xy": [
+          100,
+          108
+        ],
+        "size": [
+          60,
+          33
+        ],
+        "correction_xy": [
+          0,
+          0
+        ],
+        "grip_slot": [
+          38,
+          10
+        ],
+        "grip_error": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "fly",
+    "step": 17,
+    "pose": 24,
+    "placements": [
+      {
+        "role": "weapon-action",
+        "image": 252,
+        "xy": [
+          115,
+          87
+        ],
+        "size": [
+          69,
+          51
+        ],
+        "correction_xy": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "fly",
+    "step": 18,
+    "pose": 25,
+    "placements": [
+      {
+        "role": "weapon-action",
+        "image": 245,
+        "xy": [
+          52,
+          71
+        ],
+        "size": [
+          144,
+          39
+        ],
+        "correction_xy": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "fly",
+    "step": 19,
+    "pose": 25,
+    "placements": [
+      {
+        "role": "weapon-action",
+        "image": 246,
+        "xy": [
+          51,
+          75
+        ],
+        "size": [
+          45,
+          36
+        ],
+        "correction_xy": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "fly",
+    "step": 20,
+    "pose": 22,
+    "placements": [
+      {
+        "role": "weapon-action",
+        "image": 301,
+        "xy": [
+          100,
+          82
+        ],
+        "size": [
+          78,
+          51
+        ],
+        "correction_xy": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "fly",
+    "step": 21,
+    "pose": 12,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          93
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "fly",
+    "step": 22,
+    "pose": 12,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          93
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "fly",
+    "step": 23,
+    "pose": 12,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          93
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "fly",
+    "step": 24,
+    "pose": 12,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          93
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "fly",
+    "step": 25,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          101
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "fly",
+    "step": 26,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          101
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "fly",
+    "step": 27,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          101
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "fly",
+    "step": 28,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          101
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "fly",
+    "step": 29,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          101
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "fly",
+    "step": 30,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          102
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "fly",
+    "step": 31,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          102
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "fly",
+    "step": 32,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          102
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "fly",
+    "step": 33,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          102
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "fly",
+    "step": 34,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          102
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "fly",
+    "step": 35,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          102
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "fly",
+    "step": 36,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          102
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "fly",
+    "step": 37,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          102
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "fly",
+    "step": 38,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          102
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "sword",
+    "branch": "fly",
+    "step": 39,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 262,
+        "xy": [
+          57,
+          102
+        ],
+        "size": [
+          78,
+          48
+        ],
+        "correction_xy": [
+          -40,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "stand",
+    "step": 0,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          56
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "stand",
+    "step": 1,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          56
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "stand",
+    "step": 2,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          56
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "stand",
+    "step": 3,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          56
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "stand",
+    "step": 4,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          56
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "stand",
+    "step": 5,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          57
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "stand",
+    "step": 6,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          57
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "stand",
+    "step": 7,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          57
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "stand",
+    "step": 8,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          57
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "stand",
+    "step": 9,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          57
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "stand",
+    "step": 10,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          57
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "stand",
+    "step": 11,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          57
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "stand",
+    "step": 12,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          57
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "stand",
+    "step": 13,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          57
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "stand",
+    "step": 14,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          57
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "stand",
+    "step": 15,
+    "pose": 14,
+    "placements": [
+      {
+        "role": "weapon-action",
+        "image": 267,
+        "xy": [
+          63,
+          65
+        ],
+        "size": [
+          84,
+          102
+        ],
+        "correction_xy": [
+          0,
+          0
+        ],
+        "grip_slot": [
+          60,
+          70
+        ],
+        "grip_error": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "stand",
+    "step": 16,
+    "pose": 14,
+    "placements": [
+      {
+        "role": "weapon-action",
+        "image": 267,
+        "xy": [
+          63,
+          65
+        ],
+        "size": [
+          84,
+          102
+        ],
+        "correction_xy": [
+          0,
+          0
+        ],
+        "grip_slot": [
+          60,
+          70
+        ],
+        "grip_error": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "stand",
+    "step": 17,
+    "pose": 18,
+    "placements": [
+      {
+        "role": "weapon-action",
+        "image": 268,
+        "xy": [
+          58,
+          36
+        ],
+        "size": [
+          66,
+          120
+        ],
+        "correction_xy": [
+          0,
+          0
+        ],
+        "grip_slot": [
+          60,
+          72
+        ],
+        "grip_error": [
+          2,
+          -1
+        ],
+        "string_slot": [
+          5,
+          71
+        ],
+        "string_error": [
+          -2,
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "stand",
+    "step": 18,
+    "pose": 18,
+    "placements": [
+      {
+        "role": "weapon-action",
+        "image": 268,
+        "xy": [
+          58,
+          36
+        ],
+        "size": [
+          66,
+          120
+        ],
+        "correction_xy": [
+          0,
+          0
+        ],
+        "grip_slot": [
+          60,
+          72
+        ],
+        "grip_error": [
+          2,
+          -1
+        ],
+        "string_slot": [
+          5,
+          71
+        ],
+        "string_error": [
+          -2,
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "stand",
+    "step": 19,
+    "pose": 18,
+    "placements": [
+      {
+        "role": "weapon-action",
+        "image": 268,
+        "xy": [
+          58,
+          36
+        ],
+        "size": [
+          66,
+          120
+        ],
+        "correction_xy": [
+          0,
+          0
+        ],
+        "grip_slot": [
+          60,
+          72
+        ],
+        "grip_error": [
+          2,
+          -1
+        ],
+        "string_slot": [
+          5,
+          71
+        ],
+        "string_error": [
+          -2,
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "stand",
+    "step": 20,
+    "pose": 17,
+    "placements": [
+      {
+        "role": "weapon-action",
+        "image": 269,
+        "xy": [
+          79,
+          27
+        ],
+        "size": [
+          39,
+          120
+        ],
+        "correction_xy": [
+          0,
+          0
+        ],
+        "grip_slot": [
+          34,
+          79
+        ],
+        "grip_error": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "stand",
+    "step": 21,
+    "pose": 17,
+    "placements": [
+      {
+        "role": "weapon-action",
+        "image": 269,
+        "xy": [
+          79,
+          27
+        ],
+        "size": [
+          39,
+          120
+        ],
+        "correction_xy": [
+          0,
+          0
+        ],
+        "grip_slot": [
+          34,
+          79
+        ],
+        "grip_error": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "stand",
+    "step": 22,
+    "pose": 17,
+    "placements": []
+  },
+  {
+    "weapon": "bow",
+    "branch": "stand",
+    "step": 23,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          56
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "stand",
+    "step": 24,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          56
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "stand",
+    "step": 25,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          56
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "stand",
+    "step": 26,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          56
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "stand",
+    "step": 27,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          56
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "stand",
+    "step": 28,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          56
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "stand",
+    "step": 29,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          56
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "stand",
+    "step": 30,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          56
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "stand",
+    "step": 31,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          56
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "stand",
+    "step": 32,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          56
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "stand",
+    "step": 33,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          56
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "stand",
+    "step": 34,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          56
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "stand",
+    "step": 35,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          56
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "stand",
+    "step": 36,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          57
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "stand",
+    "step": 37,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          57
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "stand",
+    "step": 38,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          57
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "stand",
+    "step": 39,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          57
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "stand",
+    "step": 40,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          57
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "stand",
+    "step": 41,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          57
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "stand",
+    "step": 42,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          57
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "stand",
+    "step": 43,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          57
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "stand",
+    "step": 44,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          57
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "stand",
+    "step": 45,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          57
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "fly",
+    "step": 0,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          56
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "fly",
+    "step": 1,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          56
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "fly",
+    "step": 2,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          56
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "fly",
+    "step": 3,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          56
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "fly",
+    "step": 4,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          56
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "fly",
+    "step": 5,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          57
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "fly",
+    "step": 6,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          57
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "fly",
+    "step": 7,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          57
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "fly",
+    "step": 8,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          57
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "fly",
+    "step": 9,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          57
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "fly",
+    "step": 10,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          57
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "fly",
+    "step": 11,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          57
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "fly",
+    "step": 12,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          57
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "fly",
+    "step": 13,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          57
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "fly",
+    "step": 14,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          57
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "fly",
+    "step": 15,
+    "pose": 23,
+    "placements": [
+      {
+        "role": "weapon-action",
+        "image": 267,
+        "xy": [
+          78,
+          48
+        ],
+        "size": [
+          84,
+          102
+        ],
+        "correction_xy": [
+          0,
+          0
+        ],
+        "grip_slot": [
+          60,
+          70
+        ],
+        "grip_error": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "fly",
+    "step": 16,
+    "pose": 23,
+    "placements": [
+      {
+        "role": "weapon-action",
+        "image": 267,
+        "xy": [
+          78,
+          48
+        ],
+        "size": [
+          84,
+          102
+        ],
+        "correction_xy": [
+          0,
+          0
+        ],
+        "grip_slot": [
+          60,
+          70
+        ],
+        "grip_error": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "fly",
+    "step": 17,
+    "pose": 27,
+    "placements": [
+      {
+        "role": "weapon-action",
+        "image": 268,
+        "xy": [
+          62,
+          23
+        ],
+        "size": [
+          66,
+          120
+        ],
+        "correction_xy": [
+          0,
+          0
+        ],
+        "grip_slot": [
+          60,
+          72
+        ],
+        "grip_error": [
+          -2,
+          -2
+        ],
+        "string_slot": [
+          5,
+          71
+        ],
+        "string_error": [
+          2,
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "fly",
+    "step": 18,
+    "pose": 27,
+    "placements": [
+      {
+        "role": "weapon-action",
+        "image": 268,
+        "xy": [
+          62,
+          23
+        ],
+        "size": [
+          66,
+          120
+        ],
+        "correction_xy": [
+          0,
+          0
+        ],
+        "grip_slot": [
+          60,
+          72
+        ],
+        "grip_error": [
+          -2,
+          -2
+        ],
+        "string_slot": [
+          5,
+          71
+        ],
+        "string_error": [
+          2,
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "fly",
+    "step": 19,
+    "pose": 27,
+    "placements": [
+      {
+        "role": "weapon-action",
+        "image": 268,
+        "xy": [
+          62,
+          23
+        ],
+        "size": [
+          66,
+          120
+        ],
+        "correction_xy": [
+          0,
+          0
+        ],
+        "grip_slot": [
+          60,
+          72
+        ],
+        "grip_error": [
+          -2,
+          -2
+        ],
+        "string_slot": [
+          5,
+          71
+        ],
+        "string_error": [
+          2,
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "fly",
+    "step": 20,
+    "pose": 26,
+    "placements": [
+      {
+        "role": "weapon-action",
+        "image": 269,
+        "xy": [
+          86,
+          10
+        ],
+        "size": [
+          39,
+          120
+        ],
+        "correction_xy": [
+          0,
+          0
+        ],
+        "grip_slot": [
+          34,
+          79
+        ],
+        "grip_error": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "fly",
+    "step": 21,
+    "pose": 26,
+    "placements": [
+      {
+        "role": "weapon-action",
+        "image": 269,
+        "xy": [
+          86,
+          10
+        ],
+        "size": [
+          39,
+          120
+        ],
+        "correction_xy": [
+          0,
+          0
+        ],
+        "grip_slot": [
+          34,
+          79
+        ],
+        "grip_error": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "fly",
+    "step": 22,
+    "pose": 12,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          51,
+          54
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "fly",
+    "step": 23,
+    "pose": 12,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          51,
+          54
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "fly",
+    "step": 24,
+    "pose": 12,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          51,
+          54
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "fly",
+    "step": 25,
+    "pose": 12,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          51,
+          54
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "fly",
+    "step": 26,
+    "pose": 12,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          51,
+          54
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "fly",
+    "step": 27,
+    "pose": 12,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          51,
+          54
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "fly",
+    "step": 28,
+    "pose": 12,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          51,
+          54
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "fly",
+    "step": 29,
+    "pose": 12,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          51,
+          54
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "fly",
+    "step": 30,
+    "pose": 12,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          51,
+          54
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "fly",
+    "step": 31,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          56
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "fly",
+    "step": 32,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          56
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "fly",
+    "step": 33,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          56
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "fly",
+    "step": 34,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          56
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "fly",
+    "step": 35,
+    "pose": 0,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          56
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "fly",
+    "step": 36,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          57
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "fly",
+    "step": 37,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          57
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "fly",
+    "step": 38,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          57
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "fly",
+    "step": 39,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          57
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "fly",
+    "step": 40,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          57
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "fly",
+    "step": 41,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          57
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "fly",
+    "step": 42,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          57
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "fly",
+    "step": 43,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          57
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "fly",
+    "step": 44,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          57
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  },
+  {
+    "weapon": "bow",
+    "branch": "fly",
+    "step": 45,
+    "pose": 1,
+    "placements": [
+      {
+        "role": "weapon-back",
+        "image": 283,
+        "xy": [
+          45,
+          57
+        ],
+        "size": [
+          81,
+          102
+        ],
+        "correction_xy": [
+          -52,
+          -42
+        ]
+      }
+    ]
+  }
+]

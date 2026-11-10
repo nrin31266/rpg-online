@@ -1,0 +1,2465 @@
+{
+  "baseline_revision": 0,
+  "revision": 1,
+  "units": "native density3 pixels; gold=body neck/hand, cyan=head anchor/fixed PNG socket, pink=grip residual",
+  "heads": [
+    {
+      "pose": 0,
+      "head": "h01",
+      "delta_xy": [
+        0,
+        0
+      ],
+      "before": {
+        "xy": [
+          50,
+          30
+        ],
+        "skin_body_contact_pixels": 23,
+        "contact_row_width": 8,
+        "visible_body_neck_roi_pixels": 707,
+        "chin_depth": 2
+      },
+      "after": {
+        "xy": [
+          50,
+          30
+        ],
+        "skin_body_contact_pixels": 23,
+        "contact_row_width": 8,
+        "visible_body_neck_roi_pixels": 707,
+        "chin_depth": 2
+      }
+    },
+    {
+      "pose": 1,
+      "head": "h01",
+      "delta_xy": [
+        0,
+        0
+      ],
+      "before": {
+        "xy": [
+          50,
+          31
+        ],
+        "skin_body_contact_pixels": 33,
+        "contact_row_width": 9,
+        "visible_body_neck_roi_pixels": 713,
+        "chin_depth": 2
+      },
+      "after": {
+        "xy": [
+          50,
+          31
+        ],
+        "skin_body_contact_pixels": 33,
+        "contact_row_width": 9,
+        "visible_body_neck_roi_pixels": 713,
+        "chin_depth": 2
+      }
+    },
+    {
+      "pose": 2,
+      "head": "h01",
+      "delta_xy": [
+        -1,
+        2
+      ],
+      "before": {
+        "xy": [
+          45,
+          31
+        ],
+        "skin_body_contact_pixels": 4,
+        "contact_row_width": 2,
+        "visible_body_neck_roi_pixels": 674,
+        "chin_depth": 4
+      },
+      "after": {
+        "xy": [
+          44,
+          33
+        ],
+        "skin_body_contact_pixels": 29,
+        "contact_row_width": 6,
+        "visible_body_neck_roi_pixels": 608,
+        "chin_depth": 6
+      }
+    },
+    {
+      "pose": 3,
+      "head": "h01",
+      "delta_xy": [
+        0,
+        1
+      ],
+      "before": {
+        "xy": [
+          41,
+          32
+        ],
+        "skin_body_contact_pixels": 33,
+        "contact_row_width": 8,
+        "visible_body_neck_roi_pixels": 747,
+        "chin_depth": 2
+      },
+      "after": {
+        "xy": [
+          41,
+          33
+        ],
+        "skin_body_contact_pixels": 48,
+        "contact_row_width": 9,
+        "visible_body_neck_roi_pixels": 716,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 4,
+      "head": "h01",
+      "delta_xy": [
+        2,
+        1
+      ],
+      "before": {
+        "xy": [
+          41,
+          32
+        ],
+        "skin_body_contact_pixels": 79,
+        "contact_row_width": 15,
+        "visible_body_neck_roi_pixels": 588,
+        "chin_depth": 5
+      },
+      "after": {
+        "xy": [
+          43,
+          33
+        ],
+        "skin_body_contact_pixels": 86,
+        "contact_row_width": 14,
+        "visible_body_neck_roi_pixels": 565,
+        "chin_depth": 6
+      }
+    },
+    {
+      "pose": 5,
+      "head": "h01",
+      "delta_xy": [
+        0,
+        -2
+      ],
+      "before": {
+        "xy": [
+          43,
+          35
+        ],
+        "skin_body_contact_pixels": 97,
+        "contact_row_width": 14,
+        "visible_body_neck_roi_pixels": 603,
+        "chin_depth": 6
+      },
+      "after": {
+        "xy": [
+          43,
+          33
+        ],
+        "skin_body_contact_pixels": 62,
+        "contact_row_width": 12,
+        "visible_body_neck_roi_pixels": 674,
+        "chin_depth": 4
+      }
+    },
+    {
+      "pose": 6,
+      "head": "h01",
+      "delta_xy": [
+        0,
+        -1
+      ],
+      "before": {
+        "xy": [
+          43,
+          35
+        ],
+        "skin_body_contact_pixels": 62,
+        "contact_row_width": 14,
+        "visible_body_neck_roi_pixels": 671,
+        "chin_depth": 4
+      },
+      "after": {
+        "xy": [
+          43,
+          34
+        ],
+        "skin_body_contact_pixels": 45,
+        "contact_row_width": 11,
+        "visible_body_neck_roi_pixels": 702,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 7,
+      "head": "h01",
+      "delta_xy": [
+        2,
+        -1
+      ],
+      "before": {
+        "xy": [
+          54,
+          21
+        ],
+        "skin_body_contact_pixels": 75,
+        "contact_row_width": 14,
+        "visible_body_neck_roi_pixels": 616,
+        "chin_depth": 4
+      },
+      "after": {
+        "xy": [
+          56,
+          20
+        ],
+        "skin_body_contact_pixels": 47,
+        "contact_row_width": 11,
+        "visible_body_neck_roi_pixels": 660,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 12,
+      "head": "h01",
+      "delta_xy": [
+        2,
+        -3
+      ],
+      "before": {
+        "xy": [
+          58,
+          28
+        ],
+        "skin_body_contact_pixels": 171,
+        "contact_row_width": 20,
+        "visible_body_neck_roi_pixels": 527,
+        "chin_depth": 7
+      },
+      "after": {
+        "xy": [
+          60,
+          25
+        ],
+        "skin_body_contact_pixels": 73,
+        "contact_row_width": 12,
+        "visible_body_neck_roi_pixels": 653,
+        "chin_depth": 4
+      }
+    },
+    {
+      "pose": 13,
+      "head": "h01",
+      "delta_xy": [
+        2,
+        0
+      ],
+      "before": {
+        "xy": [
+          48,
+          38
+        ],
+        "skin_body_contact_pixels": 65,
+        "contact_row_width": 10,
+        "visible_body_neck_roi_pixels": 705,
+        "chin_depth": 3
+      },
+      "after": {
+        "xy": [
+          50,
+          38
+        ],
+        "skin_body_contact_pixels": 50,
+        "contact_row_width": 8,
+        "visible_body_neck_roi_pixels": 714,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 14,
+      "head": "h01",
+      "delta_xy": [
+        0,
+        0
+      ],
+      "before": {
+        "xy": [
+          38,
+          39
+        ],
+        "skin_body_contact_pixels": 59,
+        "contact_row_width": 10,
+        "visible_body_neck_roi_pixels": 715,
+        "chin_depth": 3
+      },
+      "after": {
+        "xy": [
+          38,
+          39
+        ],
+        "skin_body_contact_pixels": 59,
+        "contact_row_width": 10,
+        "visible_body_neck_roi_pixels": 715,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 15,
+      "head": "h01",
+      "delta_xy": [
+        -1,
+        -2
+      ],
+      "before": {
+        "xy": [
+          40,
+          39
+        ],
+        "skin_body_contact_pixels": 29,
+        "contact_row_width": 7,
+        "visible_body_neck_roi_pixels": 502,
+        "chin_depth": 6
+      },
+      "after": {
+        "xy": [
+          39,
+          37
+        ],
+        "skin_body_contact_pixels": 8,
+        "contact_row_width": 4,
+        "visible_body_neck_roi_pixels": 540,
+        "chin_depth": 4
+      }
+    },
+    {
+      "pose": 16,
+      "head": "h01",
+      "delta_xy": [
+        0,
+        -1
+      ],
+      "before": {
+        "xy": [
+          41,
+          36
+        ],
+        "skin_body_contact_pixels": 76,
+        "contact_row_width": 16,
+        "visible_body_neck_roi_pixels": 677,
+        "chin_depth": 4
+      },
+      "after": {
+        "xy": [
+          41,
+          35
+        ],
+        "skin_body_contact_pixels": 58,
+        "contact_row_width": 15,
+        "visible_body_neck_roi_pixels": 714,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 17,
+      "head": "h01",
+      "delta_xy": [
+        2,
+        -2
+      ],
+      "before": {
+        "xy": [
+          51,
+          38
+        ],
+        "skin_body_contact_pixels": 88,
+        "contact_row_width": 15,
+        "visible_body_neck_roi_pixels": 635,
+        "chin_depth": 5
+      },
+      "after": {
+        "xy": [
+          53,
+          36
+        ],
+        "skin_body_contact_pixels": 41,
+        "contact_row_width": 8,
+        "visible_body_neck_roi_pixels": 709,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 18,
+      "head": "h01",
+      "delta_xy": [
+        0,
+        -1
+      ],
+      "before": {
+        "xy": [
+          41,
+          37
+        ],
+        "skin_body_contact_pixels": 67,
+        "contact_row_width": 12,
+        "visible_body_neck_roi_pixels": 663,
+        "chin_depth": 4
+      },
+      "after": {
+        "xy": [
+          41,
+          36
+        ],
+        "skin_body_contact_pixels": 49,
+        "contact_row_width": 10,
+        "visible_body_neck_roi_pixels": 700,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 19,
+      "head": "h01",
+      "delta_xy": [
+        0,
+        -1
+      ],
+      "before": {
+        "xy": [
+          46,
+          37
+        ],
+        "skin_body_contact_pixels": 74,
+        "contact_row_width": 10,
+        "visible_body_neck_roi_pixels": 646,
+        "chin_depth": 4
+      },
+      "after": {
+        "xy": [
+          46,
+          36
+        ],
+        "skin_body_contact_pixels": 64,
+        "contact_row_width": 9,
+        "visible_body_neck_roi_pixels": 671,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 20,
+      "head": "h01",
+      "delta_xy": [
+        0,
+        -1
+      ],
+      "before": {
+        "xy": [
+          45,
+          34
+        ],
+        "skin_body_contact_pixels": 37,
+        "contact_row_width": 7,
+        "visible_body_neck_roi_pixels": 683,
+        "chin_depth": 4
+      },
+      "after": {
+        "xy": [
+          45,
+          33
+        ],
+        "skin_body_contact_pixels": 22,
+        "contact_row_width": 6,
+        "visible_body_neck_roi_pixels": 717,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 21,
+      "head": "h01",
+      "delta_xy": [
+        2,
+        1
+      ],
+      "before": {
+        "xy": [
+          55,
+          29
+        ],
+        "skin_body_contact_pixels": 49,
+        "contact_row_width": 11,
+        "visible_body_neck_roi_pixels": 715,
+        "chin_depth": 2
+      },
+      "after": {
+        "xy": [
+          57,
+          30
+        ],
+        "skin_body_contact_pixels": 56,
+        "contact_row_width": 10,
+        "visible_body_neck_roi_pixels": 692,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 22,
+      "head": "h01",
+      "delta_xy": [
+        0,
+        1
+      ],
+      "before": {
+        "xy": [
+          55,
+          16
+        ],
+        "skin_body_contact_pixels": 31,
+        "contact_row_width": 8,
+        "visible_body_neck_roi_pixels": 715,
+        "chin_depth": 2
+      },
+      "after": {
+        "xy": [
+          55,
+          17
+        ],
+        "skin_body_contact_pixels": 46,
+        "contact_row_width": 10,
+        "visible_body_neck_roi_pixels": 689,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 23,
+      "head": "h01",
+      "delta_xy": [
+        0,
+        -1
+      ],
+      "before": {
+        "xy": [
+          51,
+          21
+        ],
+        "skin_body_contact_pixels": 56,
+        "contact_row_width": 11,
+        "visible_body_neck_roi_pixels": 676,
+        "chin_depth": 4
+      },
+      "after": {
+        "xy": [
+          51,
+          20
+        ],
+        "skin_body_contact_pixels": 37,
+        "contact_row_width": 10,
+        "visible_body_neck_roi_pixels": 708,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 24,
+      "head": "h01",
+      "delta_xy": [
+        0,
+        -1
+      ],
+      "before": {
+        "xy": [
+          51,
+          24
+        ],
+        "skin_body_contact_pixels": 17,
+        "contact_row_width": 5,
+        "visible_body_neck_roi_pixels": 425,
+        "chin_depth": 6
+      },
+      "after": {
+        "xy": [
+          51,
+          23
+        ],
+        "skin_body_contact_pixels": 8,
+        "contact_row_width": 3,
+        "visible_body_neck_roi_pixels": 448,
+        "chin_depth": 5
+      }
+    },
+    {
+      "pose": 25,
+      "head": "h01",
+      "delta_xy": [
+        0,
+        -1
+      ],
+      "before": {
+        "xy": [
+          52,
+          21
+        ],
+        "skin_body_contact_pixels": 42,
+        "contact_row_width": 10,
+        "visible_body_neck_roi_pixels": 669,
+        "chin_depth": 4
+      },
+      "after": {
+        "xy": [
+          52,
+          20
+        ],
+        "skin_body_contact_pixels": 27,
+        "contact_row_width": 8,
+        "visible_body_neck_roi_pixels": 696,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 26,
+      "head": "h01",
+      "delta_xy": [
+        2,
+        -1
+      ],
+      "before": {
+        "xy": [
+          52,
+          28
+        ],
+        "skin_body_contact_pixels": 86,
+        "contact_row_width": 17,
+        "visible_body_neck_roi_pixels": 659,
+        "chin_depth": 4
+      },
+      "after": {
+        "xy": [
+          54,
+          27
+        ],
+        "skin_body_contact_pixels": 57,
+        "contact_row_width": 14,
+        "visible_body_neck_roi_pixels": 713,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 27,
+      "head": "h01",
+      "delta_xy": [
+        -1,
+        -2
+      ],
+      "before": {
+        "xy": [
+          41,
+          31
+        ],
+        "skin_body_contact_pixels": 222,
+        "contact_row_width": 25,
+        "visible_body_neck_roi_pixels": 557,
+        "chin_depth": 5
+      },
+      "after": {
+        "xy": [
+          40,
+          29
+        ],
+        "skin_body_contact_pixels": 180,
+        "contact_row_width": 23,
+        "visible_body_neck_roi_pixels": 633,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 28,
+      "head": "h01",
+      "delta_xy": [
+        0,
+        -2
+      ],
+      "before": {
+        "xy": [
+          54,
+          19
+        ],
+        "skin_body_contact_pixels": 90,
+        "contact_row_width": 11,
+        "visible_body_neck_roi_pixels": 609,
+        "chin_depth": 5
+      },
+      "after": {
+        "xy": [
+          54,
+          17
+        ],
+        "skin_body_contact_pixels": 69,
+        "contact_row_width": 9,
+        "visible_body_neck_roi_pixels": 656,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 29,
+      "head": "h01",
+      "delta_xy": [
+        2,
+        -1
+      ],
+      "before": {
+        "xy": [
+          48,
+          22
+        ],
+        "skin_body_contact_pixels": 54,
+        "contact_row_width": 10,
+        "visible_body_neck_roi_pixels": 673,
+        "chin_depth": 4
+      },
+      "after": {
+        "xy": [
+          50,
+          21
+        ],
+        "skin_body_contact_pixels": 29,
+        "contact_row_width": 7,
+        "visible_body_neck_roi_pixels": 721,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 0,
+      "head": "h04",
+      "delta_xy": [
+        0,
+        0
+      ],
+      "before": {
+        "xy": [
+          40,
+          26
+        ],
+        "skin_body_contact_pixels": 11,
+        "contact_row_width": 6,
+        "visible_body_neck_roi_pixels": 728,
+        "chin_depth": 2
+      },
+      "after": {
+        "xy": [
+          40,
+          26
+        ],
+        "skin_body_contact_pixels": 11,
+        "contact_row_width": 6,
+        "visible_body_neck_roi_pixels": 728,
+        "chin_depth": 2
+      }
+    },
+    {
+      "pose": 1,
+      "head": "h04",
+      "delta_xy": [
+        0,
+        0
+      ],
+      "before": {
+        "xy": [
+          40,
+          27
+        ],
+        "skin_body_contact_pixels": 17,
+        "contact_row_width": 8,
+        "visible_body_neck_roi_pixels": 741,
+        "chin_depth": 2
+      },
+      "after": {
+        "xy": [
+          40,
+          27
+        ],
+        "skin_body_contact_pixels": 17,
+        "contact_row_width": 8,
+        "visible_body_neck_roi_pixels": 741,
+        "chin_depth": 2
+      }
+    },
+    {
+      "pose": 2,
+      "head": "h04",
+      "delta_xy": [
+        0,
+        2
+      ],
+      "before": {
+        "xy": [
+          32,
+          28
+        ],
+        "skin_body_contact_pixels": 7,
+        "contact_row_width": 3,
+        "visible_body_neck_roi_pixels": 689,
+        "chin_depth": 5
+      },
+      "after": {
+        "xy": [
+          32,
+          30
+        ],
+        "skin_body_contact_pixels": 25,
+        "contact_row_width": 6,
+        "visible_body_neck_roi_pixels": 634,
+        "chin_depth": 7
+      }
+    },
+    {
+      "pose": 3,
+      "head": "h04",
+      "delta_xy": [
+        0,
+        1
+      ],
+      "before": {
+        "xy": [
+          27,
+          29
+        ],
+        "skin_body_contact_pixels": 35,
+        "contact_row_width": 10,
+        "visible_body_neck_roi_pixels": 764,
+        "chin_depth": 3
+      },
+      "after": {
+        "xy": [
+          27,
+          30
+        ],
+        "skin_body_contact_pixels": 51,
+        "contact_row_width": 12,
+        "visible_body_neck_roi_pixels": 738,
+        "chin_depth": 4
+      }
+    },
+    {
+      "pose": 4,
+      "head": "h04",
+      "delta_xy": [
+        0,
+        1
+      ],
+      "before": {
+        "xy": [
+          28,
+          29
+        ],
+        "skin_body_contact_pixels": 75,
+        "contact_row_width": 16,
+        "visible_body_neck_roi_pixels": 612,
+        "chin_depth": 6
+      },
+      "after": {
+        "xy": [
+          28,
+          30
+        ],
+        "skin_body_contact_pixels": 94,
+        "contact_row_width": 17,
+        "visible_body_neck_roi_pixels": 587,
+        "chin_depth": 7
+      }
+    },
+    {
+      "pose": 5,
+      "head": "h04",
+      "delta_xy": [
+        0,
+        -2
+      ],
+      "before": {
+        "xy": [
+          30,
+          32
+        ],
+        "skin_body_contact_pixels": 90,
+        "contact_row_width": 15,
+        "visible_body_neck_roi_pixels": 646,
+        "chin_depth": 7
+      },
+      "after": {
+        "xy": [
+          30,
+          30
+        ],
+        "skin_body_contact_pixels": 54,
+        "contact_row_width": 13,
+        "visible_body_neck_roi_pixels": 705,
+        "chin_depth": 5
+      }
+    },
+    {
+      "pose": 6,
+      "head": "h04",
+      "delta_xy": [
+        0,
+        -2
+      ],
+      "before": {
+        "xy": [
+          30,
+          32
+        ],
+        "skin_body_contact_pixels": 51,
+        "contact_row_width": 13,
+        "visible_body_neck_roi_pixels": 706,
+        "chin_depth": 5
+      },
+      "after": {
+        "xy": [
+          30,
+          30
+        ],
+        "skin_body_contact_pixels": 19,
+        "contact_row_width": 8,
+        "visible_body_neck_roi_pixels": 760,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 7,
+      "head": "h04",
+      "delta_xy": [
+        2,
+        -1
+      ],
+      "before": {
+        "xy": [
+          43,
+          17
+        ],
+        "skin_body_contact_pixels": 68,
+        "contact_row_width": 16,
+        "visible_body_neck_roi_pixels": 636,
+        "chin_depth": 4
+      },
+      "after": {
+        "xy": [
+          45,
+          16
+        ],
+        "skin_body_contact_pixels": 42,
+        "contact_row_width": 12,
+        "visible_body_neck_roi_pixels": 674,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 12,
+      "head": "h04",
+      "delta_xy": [
+        2,
+        -3
+      ],
+      "before": {
+        "xy": [
+          49,
+          25
+        ],
+        "skin_body_contact_pixels": 179,
+        "contact_row_width": 20,
+        "visible_body_neck_roi_pixels": 545,
+        "chin_depth": 8
+      },
+      "after": {
+        "xy": [
+          51,
+          22
+        ],
+        "skin_body_contact_pixels": 82,
+        "contact_row_width": 13,
+        "visible_body_neck_roi_pixels": 665,
+        "chin_depth": 5
+      }
+    },
+    {
+      "pose": 13,
+      "head": "h04",
+      "delta_xy": [
+        2,
+        0
+      ],
+      "before": {
+        "xy": [
+          38,
+          34
+        ],
+        "skin_body_contact_pixels": 54,
+        "contact_row_width": 12,
+        "visible_body_neck_roi_pixels": 735,
+        "chin_depth": 3
+      },
+      "after": {
+        "xy": [
+          40,
+          34
+        ],
+        "skin_body_contact_pixels": 44,
+        "contact_row_width": 10,
+        "visible_body_neck_roi_pixels": 744,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 14,
+      "head": "h04",
+      "delta_xy": [
+        0,
+        0
+      ],
+      "before": {
+        "xy": [
+          24,
+          35
+        ],
+        "skin_body_contact_pixels": 38,
+        "contact_row_width": 11,
+        "visible_body_neck_roi_pixels": 774,
+        "chin_depth": 3
+      },
+      "after": {
+        "xy": [
+          24,
+          35
+        ],
+        "skin_body_contact_pixels": 38,
+        "contact_row_width": 11,
+        "visible_body_neck_roi_pixels": 774,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 15,
+      "head": "h04",
+      "delta_xy": [
+        -1,
+        -1
+      ],
+      "before": {
+        "xy": [
+          26,
+          35
+        ],
+        "skin_body_contact_pixels": 16,
+        "contact_row_width": 7,
+        "visible_body_neck_roi_pixels": 534,
+        "chin_depth": 6
+      },
+      "after": {
+        "xy": [
+          25,
+          34
+        ],
+        "skin_body_contact_pixels": 7,
+        "contact_row_width": 4,
+        "visible_body_neck_roi_pixels": 550,
+        "chin_depth": 5
+      }
+    },
+    {
+      "pose": 16,
+      "head": "h04",
+      "delta_xy": [
+        0,
+        -1
+      ],
+      "before": {
+        "xy": [
+          28,
+          32
+        ],
+        "skin_body_contact_pixels": 51,
+        "contact_row_width": 16,
+        "visible_body_neck_roi_pixels": 750,
+        "chin_depth": 4
+      },
+      "after": {
+        "xy": [
+          28,
+          31
+        ],
+        "skin_body_contact_pixels": 33,
+        "contact_row_width": 12,
+        "visible_body_neck_roi_pixels": 778,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 17,
+      "head": "h04",
+      "delta_xy": [
+        -1,
+        -2
+      ],
+      "before": {
+        "xy": [
+          39,
+          34
+        ],
+        "skin_body_contact_pixels": 86,
+        "contact_row_width": 17,
+        "visible_body_neck_roi_pixels": 679,
+        "chin_depth": 5
+      },
+      "after": {
+        "xy": [
+          38,
+          32
+        ],
+        "skin_body_contact_pixels": 50,
+        "contact_row_width": 13,
+        "visible_body_neck_roi_pixels": 748,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 18,
+      "head": "h04",
+      "delta_xy": [
+        0,
+        -2
+      ],
+      "before": {
+        "xy": [
+          28,
+          34
+        ],
+        "skin_body_contact_pixels": 61,
+        "contact_row_width": 13,
+        "visible_body_neck_roi_pixels": 700,
+        "chin_depth": 5
+      },
+      "after": {
+        "xy": [
+          28,
+          32
+        ],
+        "skin_body_contact_pixels": 29,
+        "contact_row_width": 10,
+        "visible_body_neck_roi_pixels": 759,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 19,
+      "head": "h04",
+      "delta_xy": [
+        0,
+        -1
+      ],
+      "before": {
+        "xy": [
+          33,
+          33
+        ],
+        "skin_body_contact_pixels": 62,
+        "contact_row_width": 10,
+        "visible_body_neck_roi_pixels": 689,
+        "chin_depth": 4
+      },
+      "after": {
+        "xy": [
+          33,
+          32
+        ],
+        "skin_body_contact_pixels": 52,
+        "contact_row_width": 8,
+        "visible_body_neck_roi_pixels": 710,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 20,
+      "head": "h04",
+      "delta_xy": [
+        0,
+        -1
+      ],
+      "before": {
+        "xy": [
+          32,
+          30
+        ],
+        "skin_body_contact_pixels": 19,
+        "contact_row_width": 7,
+        "visible_body_neck_roi_pixels": 744,
+        "chin_depth": 4
+      },
+      "after": {
+        "xy": [
+          32,
+          29
+        ],
+        "skin_body_contact_pixels": 8,
+        "contact_row_width": 5,
+        "visible_body_neck_roi_pixels": 769,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 21,
+      "head": "h04",
+      "delta_xy": [
+        2,
+        0
+      ],
+      "before": {
+        "xy": [
+          44,
+          22
+        ],
+        "skin_body_contact_pixels": 44,
+        "contact_row_width": 11,
+        "visible_body_neck_roi_pixels": 732,
+        "chin_depth": 3
+      },
+      "after": {
+        "xy": [
+          46,
+          22
+        ],
+        "skin_body_contact_pixels": 37,
+        "contact_row_width": 9,
+        "visible_body_neck_roi_pixels": 746,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 22,
+      "head": "h04",
+      "delta_xy": [
+        1,
+        0
+      ],
+      "before": {
+        "xy": [
+          46,
+          13
+        ],
+        "skin_body_contact_pixels": 34,
+        "contact_row_width": 9,
+        "visible_body_neck_roi_pixels": 714,
+        "chin_depth": 3
+      },
+      "after": {
+        "xy": [
+          47,
+          13
+        ],
+        "skin_body_contact_pixels": 30,
+        "contact_row_width": 8,
+        "visible_body_neck_roi_pixels": 719,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 23,
+      "head": "h04",
+      "delta_xy": [
+        0,
+        -1
+      ],
+      "before": {
+        "xy": [
+          38,
+          17
+        ],
+        "skin_body_contact_pixels": 33,
+        "contact_row_width": 11,
+        "visible_body_neck_roi_pixels": 730,
+        "chin_depth": 4
+      },
+      "after": {
+        "xy": [
+          38,
+          16
+        ],
+        "skin_body_contact_pixels": 20,
+        "contact_row_width": 9,
+        "visible_body_neck_roi_pixels": 747,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 24,
+      "head": "h04",
+      "delta_xy": [
+        -1,
+        -1
+      ],
+      "before": {
+        "xy": [
+          37,
+          20
+        ],
+        "skin_body_contact_pixels": 14,
+        "contact_row_width": 6,
+        "visible_body_neck_roi_pixels": 456,
+        "chin_depth": 6
+      },
+      "after": {
+        "xy": [
+          36,
+          19
+        ],
+        "skin_body_contact_pixels": 8,
+        "contact_row_width": 5,
+        "visible_body_neck_roi_pixels": 473,
+        "chin_depth": 5
+      }
+    },
+    {
+      "pose": 25,
+      "head": "h04",
+      "delta_xy": [
+        0,
+        -2
+      ],
+      "before": {
+        "xy": [
+          39,
+          18
+        ],
+        "skin_body_contact_pixels": 35,
+        "contact_row_width": 11,
+        "visible_body_neck_roi_pixels": 702,
+        "chin_depth": 5
+      },
+      "after": {
+        "xy": [
+          39,
+          16
+        ],
+        "skin_body_contact_pixels": 8,
+        "contact_row_width": 5,
+        "visible_body_neck_roi_pixels": 745,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 26,
+      "head": "h04",
+      "delta_xy": [
+        0,
+        -2
+      ],
+      "before": {
+        "xy": [
+          39,
+          25
+        ],
+        "skin_body_contact_pixels": 115,
+        "contact_row_width": 23,
+        "visible_body_neck_roi_pixels": 678,
+        "chin_depth": 5
+      },
+      "after": {
+        "xy": [
+          39,
+          23
+        ],
+        "skin_body_contact_pixels": 66,
+        "contact_row_width": 19,
+        "visible_body_neck_roi_pixels": 752,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 27,
+      "head": "h04",
+      "delta_xy": [
+        0,
+        -3
+      ],
+      "before": {
+        "xy": [
+          30,
+          29
+        ],
+        "skin_body_contact_pixels": 218,
+        "contact_row_width": 26,
+        "visible_body_neck_roi_pixels": 564,
+        "chin_depth": 7
+      },
+      "after": {
+        "xy": [
+          30,
+          26
+        ],
+        "skin_body_contact_pixels": 152,
+        "contact_row_width": 21,
+        "visible_body_neck_roi_pixels": 669,
+        "chin_depth": 4
+      }
+    },
+    {
+      "pose": 28,
+      "head": "h04",
+      "delta_xy": [
+        0,
+        -2
+      ],
+      "before": {
+        "xy": [
+          41,
+          15
+        ],
+        "skin_body_contact_pixels": 76,
+        "contact_row_width": 11,
+        "visible_body_neck_roi_pixels": 653,
+        "chin_depth": 5
+      },
+      "after": {
+        "xy": [
+          41,
+          13
+        ],
+        "skin_body_contact_pixels": 56,
+        "contact_row_width": 8,
+        "visible_body_neck_roi_pixels": 694,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 29,
+      "head": "h04",
+      "delta_xy": [
+        0,
+        -1
+      ],
+      "before": {
+        "xy": [
+          35,
+          18
+        ],
+        "skin_body_contact_pixels": 37,
+        "contact_row_width": 10,
+        "visible_body_neck_roi_pixels": 748,
+        "chin_depth": 4
+      },
+      "after": {
+        "xy": [
+          35,
+          17
+        ],
+        "skin_body_contact_pixels": 22,
+        "contact_row_width": 9,
+        "visible_body_neck_roi_pixels": 783,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 0,
+      "head": "h05",
+      "delta_xy": [
+        0,
+        0
+      ],
+      "before": {
+        "xy": [
+          54,
+          39
+        ],
+        "skin_body_contact_pixels": 29,
+        "contact_row_width": 10,
+        "visible_body_neck_roi_pixels": 693,
+        "chin_depth": 2
+      },
+      "after": {
+        "xy": [
+          54,
+          39
+        ],
+        "skin_body_contact_pixels": 29,
+        "contact_row_width": 10,
+        "visible_body_neck_roi_pixels": 693,
+        "chin_depth": 2
+      }
+    },
+    {
+      "pose": 1,
+      "head": "h05",
+      "delta_xy": [
+        0,
+        0
+      ],
+      "before": {
+        "xy": [
+          54,
+          40
+        ],
+        "skin_body_contact_pixels": 40,
+        "contact_row_width": 10,
+        "visible_body_neck_roi_pixels": 698,
+        "chin_depth": 2
+      },
+      "after": {
+        "xy": [
+          54,
+          40
+        ],
+        "skin_body_contact_pixels": 40,
+        "contact_row_width": 10,
+        "visible_body_neck_roi_pixels": 698,
+        "chin_depth": 2
+      }
+    },
+    {
+      "pose": 2,
+      "head": "h05",
+      "delta_xy": [
+        2,
+        3
+      ],
+      "before": {
+        "xy": [
+          46,
+          38
+        ],
+        "skin_body_contact_pixels": 19,
+        "contact_row_width": 6,
+        "visible_body_neck_roi_pixels": 649,
+        "chin_depth": 3
+      },
+      "after": {
+        "xy": [
+          48,
+          41
+        ],
+        "skin_body_contact_pixels": 47,
+        "contact_row_width": 8,
+        "visible_body_neck_roi_pixels": 561,
+        "chin_depth": 6
+      }
+    },
+    {
+      "pose": 3,
+      "head": "h05",
+      "delta_xy": [
+        0,
+        1
+      ],
+      "before": {
+        "xy": [
+          42,
+          40
+        ],
+        "skin_body_contact_pixels": 62,
+        "contact_row_width": 13,
+        "visible_body_neck_roi_pixels": 707,
+        "chin_depth": 2
+      },
+      "after": {
+        "xy": [
+          42,
+          41
+        ],
+        "skin_body_contact_pixels": 79,
+        "contact_row_width": 14,
+        "visible_body_neck_roi_pixels": 672,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 4,
+      "head": "h05",
+      "delta_xy": [
+        0,
+        2
+      ],
+      "before": {
+        "xy": [
+          42,
+          39
+        ],
+        "skin_body_contact_pixels": 92,
+        "contact_row_width": 18,
+        "visible_body_neck_roi_pixels": 586,
+        "chin_depth": 4
+      },
+      "after": {
+        "xy": [
+          42,
+          41
+        ],
+        "skin_body_contact_pixels": 133,
+        "contact_row_width": 20,
+        "visible_body_neck_roi_pixels": 529,
+        "chin_depth": 6
+      }
+    },
+    {
+      "pose": 5,
+      "head": "h05",
+      "delta_xy": [
+        0,
+        -1
+      ],
+      "before": {
+        "xy": [
+          44,
+          42
+        ],
+        "skin_body_contact_pixels": 103,
+        "contact_row_width": 18,
+        "visible_body_neck_roi_pixels": 620,
+        "chin_depth": 5
+      },
+      "after": {
+        "xy": [
+          44,
+          41
+        ],
+        "skin_body_contact_pixels": 84,
+        "contact_row_width": 15,
+        "visible_body_neck_roi_pixels": 651,
+        "chin_depth": 4
+      }
+    },
+    {
+      "pose": 6,
+      "head": "h05",
+      "delta_xy": [
+        0,
+        1
+      ],
+      "before": {
+        "xy": [
+          45,
+          41
+        ],
+        "skin_body_contact_pixels": 43,
+        "contact_row_width": 12,
+        "visible_body_neck_roi_pixels": 712,
+        "chin_depth": 2
+      },
+      "after": {
+        "xy": [
+          45,
+          42
+        ],
+        "skin_body_contact_pixels": 61,
+        "contact_row_width": 16,
+        "visible_body_neck_roi_pixels": 682,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 7,
+      "head": "h05",
+      "delta_xy": [
+        0,
+        0
+      ],
+      "before": {
+        "xy": [
+          57,
+          29
+        ],
+        "skin_body_contact_pixels": 71,
+        "contact_row_width": 15,
+        "visible_body_neck_roi_pixels": 621,
+        "chin_depth": 3
+      },
+      "after": {
+        "xy": [
+          57,
+          29
+        ],
+        "skin_body_contact_pixels": 71,
+        "contact_row_width": 15,
+        "visible_body_neck_roi_pixels": 621,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 12,
+      "head": "h05",
+      "delta_xy": [
+        0,
+        -3
+      ],
+      "before": {
+        "xy": [
+          61,
+          36
+        ],
+        "skin_body_contact_pixels": 171,
+        "contact_row_width": 20,
+        "visible_body_neck_roi_pixels": 533,
+        "chin_depth": 6
+      },
+      "after": {
+        "xy": [
+          61,
+          33
+        ],
+        "skin_body_contact_pixels": 91,
+        "contact_row_width": 14,
+        "visible_body_neck_roi_pixels": 644,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 13,
+      "head": "h05",
+      "delta_xy": [
+        0,
+        1
+      ],
+      "before": {
+        "xy": [
+          52,
+          46
+        ],
+        "skin_body_contact_pixels": 57,
+        "contact_row_width": 10,
+        "visible_body_neck_roi_pixels": 709,
+        "chin_depth": 2
+      },
+      "after": {
+        "xy": [
+          52,
+          47
+        ],
+        "skin_body_contact_pixels": 76,
+        "contact_row_width": 11,
+        "visible_body_neck_roi_pixels": 674,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 14,
+      "head": "h05",
+      "delta_xy": [
+        0,
+        0
+      ],
+      "before": {
+        "xy": [
+          39,
+          47
+        ],
+        "skin_body_contact_pixels": 87,
+        "contact_row_width": 16,
+        "visible_body_neck_roi_pixels": 682,
+        "chin_depth": 3
+      },
+      "after": {
+        "xy": [
+          39,
+          47
+        ],
+        "skin_body_contact_pixels": 87,
+        "contact_row_width": 16,
+        "visible_body_neck_roi_pixels": 682,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 15,
+      "head": "h05",
+      "delta_xy": [
+        0,
+        -1
+      ],
+      "before": {
+        "xy": [
+          43,
+          45
+        ],
+        "skin_body_contact_pixels": 19,
+        "contact_row_width": 7,
+        "visible_body_neck_roi_pixels": 519,
+        "chin_depth": 4
+      },
+      "after": {
+        "xy": [
+          43,
+          44
+        ],
+        "skin_body_contact_pixels": 7,
+        "contact_row_width": 4,
+        "visible_body_neck_roi_pixels": 540,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 16,
+      "head": "h05",
+      "delta_xy": [
+        -1,
+        -1
+      ],
+      "before": {
+        "xy": [
+          42,
+          44
+        ],
+        "skin_body_contact_pixels": 103,
+        "contact_row_width": 20,
+        "visible_body_neck_roi_pixels": 659,
+        "chin_depth": 4
+      },
+      "after": {
+        "xy": [
+          41,
+          43
+        ],
+        "skin_body_contact_pixels": 84,
+        "contact_row_width": 20,
+        "visible_body_neck_roi_pixels": 700,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 17,
+      "head": "h05",
+      "delta_xy": [
+        0,
+        -1
+      ],
+      "before": {
+        "xy": [
+          54,
+          46
+        ],
+        "skin_body_contact_pixels": 87,
+        "contact_row_width": 15,
+        "visible_body_neck_roi_pixels": 634,
+        "chin_depth": 4
+      },
+      "after": {
+        "xy": [
+          54,
+          45
+        ],
+        "skin_body_contact_pixels": 69,
+        "contact_row_width": 13,
+        "visible_body_neck_roi_pixels": 671,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 18,
+      "head": "h05",
+      "delta_xy": [
+        0,
+        0
+      ],
+      "before": {
+        "xy": [
+          42,
+          44
+        ],
+        "skin_body_contact_pixels": 76,
+        "contact_row_width": 15,
+        "visible_body_neck_roi_pixels": 668,
+        "chin_depth": 3
+      },
+      "after": {
+        "xy": [
+          42,
+          44
+        ],
+        "skin_body_contact_pixels": 76,
+        "contact_row_width": 15,
+        "visible_body_neck_roi_pixels": 668,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 19,
+      "head": "h05",
+      "delta_xy": [
+        0,
+        -1
+      ],
+      "before": {
+        "xy": [
+          47,
+          45
+        ],
+        "skin_body_contact_pixels": 101,
+        "contact_row_width": 14,
+        "visible_body_neck_roi_pixels": 615,
+        "chin_depth": 4
+      },
+      "after": {
+        "xy": [
+          47,
+          44
+        ],
+        "skin_body_contact_pixels": 88,
+        "contact_row_width": 14,
+        "visible_body_neck_roi_pixels": 644,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 20,
+      "head": "h05",
+      "delta_xy": [
+        0,
+        -1
+      ],
+      "before": {
+        "xy": [
+          46,
+          42
+        ],
+        "skin_body_contact_pixels": 67,
+        "contact_row_width": 13,
+        "visible_body_neck_roi_pixels": 647,
+        "chin_depth": 4
+      },
+      "after": {
+        "xy": [
+          46,
+          41
+        ],
+        "skin_body_contact_pixels": 50,
+        "contact_row_width": 11,
+        "visible_body_neck_roi_pixels": 685,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 21,
+      "head": "h05",
+      "delta_xy": [
+        2,
+        0
+      ],
+      "before": {
+        "xy": [
+          56,
+          31
+        ],
+        "skin_body_contact_pixels": 62,
+        "contact_row_width": 13,
+        "visible_body_neck_roi_pixels": 691,
+        "chin_depth": 3
+      },
+      "after": {
+        "xy": [
+          58,
+          31
+        ],
+        "skin_body_contact_pixels": 53,
+        "contact_row_width": 11,
+        "visible_body_neck_roi_pixels": 700,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 22,
+      "head": "h05",
+      "delta_xy": [
+        0,
+        1
+      ],
+      "before": {
+        "xy": [
+          60,
+          25
+        ],
+        "skin_body_contact_pixels": 35,
+        "contact_row_width": 8,
+        "visible_body_neck_roi_pixels": 703,
+        "chin_depth": 2
+      },
+      "after": {
+        "xy": [
+          60,
+          26
+        ],
+        "skin_body_contact_pixels": 50,
+        "contact_row_width": 10,
+        "visible_body_neck_roi_pixels": 671,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 23,
+      "head": "h05",
+      "delta_xy": [
+        0,
+        -1
+      ],
+      "before": {
+        "xy": [
+          52,
+          29
+        ],
+        "skin_body_contact_pixels": 80,
+        "contact_row_width": 16,
+        "visible_body_neck_roi_pixels": 646,
+        "chin_depth": 4
+      },
+      "after": {
+        "xy": [
+          52,
+          28
+        ],
+        "skin_body_contact_pixels": 61,
+        "contact_row_width": 15,
+        "visible_body_neck_roi_pixels": 676,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 24,
+      "head": "h05",
+      "delta_xy": [
+        -1,
+        -3
+      ],
+      "before": {
+        "xy": [
+          55,
+          32
+        ],
+        "skin_body_contact_pixels": 34,
+        "contact_row_width": 6,
+        "visible_body_neck_roi_pixels": 399,
+        "chin_depth": 6
+      },
+      "after": {
+        "xy": [
+          54,
+          29
+        ],
+        "skin_body_contact_pixels": 6,
+        "contact_row_width": 4,
+        "visible_body_neck_roi_pixels": 464,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 25,
+      "head": "h05",
+      "delta_xy": [
+        0,
+        -1
+      ],
+      "before": {
+        "xy": [
+          53,
+          29
+        ],
+        "skin_body_contact_pixels": 65,
+        "contact_row_width": 15,
+        "visible_body_neck_roi_pixels": 653,
+        "chin_depth": 4
+      },
+      "after": {
+        "xy": [
+          53,
+          28
+        ],
+        "skin_body_contact_pixels": 47,
+        "contact_row_width": 13,
+        "visible_body_neck_roi_pixels": 684,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 26,
+      "head": "h05",
+      "delta_xy": [
+        0,
+        -1
+      ],
+      "before": {
+        "xy": [
+          56,
+          37
+        ],
+        "skin_body_contact_pixels": 100,
+        "contact_row_width": 18,
+        "visible_body_neck_roi_pixels": 625,
+        "chin_depth": 4
+      },
+      "after": {
+        "xy": [
+          56,
+          36
+        ],
+        "skin_body_contact_pixels": 78,
+        "contact_row_width": 17,
+        "visible_body_neck_roi_pixels": 663,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 27,
+      "head": "h05",
+      "delta_xy": [
+        0,
+        -1
+      ],
+      "before": {
+        "xy": [
+          45,
+          38
+        ],
+        "skin_body_contact_pixels": 207,
+        "contact_row_width": 25,
+        "visible_body_neck_roi_pixels": 572,
+        "chin_depth": 4
+      },
+      "after": {
+        "xy": [
+          45,
+          37
+        ],
+        "skin_body_contact_pixels": 186,
+        "contact_row_width": 23,
+        "visible_body_neck_roi_pixels": 607,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 28,
+      "head": "h05",
+      "delta_xy": [
+        0,
+        -2
+      ],
+      "before": {
+        "xy": [
+          55,
+          27
+        ],
+        "skin_body_contact_pixels": 109,
+        "contact_row_width": 15,
+        "visible_body_neck_roi_pixels": 587,
+        "chin_depth": 5
+      },
+      "after": {
+        "xy": [
+          55,
+          25
+        ],
+        "skin_body_contact_pixels": 88,
+        "contact_row_width": 13,
+        "visible_body_neck_roi_pixels": 636,
+        "chin_depth": 3
+      }
+    },
+    {
+      "pose": 29,
+      "head": "h05",
+      "delta_xy": [
+        0,
+        -1
+      ],
+      "before": {
+        "xy": [
+          49,
+          30
+        ],
+        "skin_body_contact_pixels": 99,
+        "contact_row_width": 15,
+        "visible_body_neck_roi_pixels": 641,
+        "chin_depth": 4
+      },
+      "after": {
+        "xy": [
+          49,
+          29
+        ],
+        "skin_body_contact_pixels": 75,
+        "contact_row_width": 14,
+        "visible_body_neck_roi_pixels": 677,
+        "chin_depth": 3
+      }
+    }
+  ],
+  "weapons": [
+    {
+      "pose": 14,
+      "weapon": 244,
+      "before_xy": [
+        85,
+        123
+      ],
+      "after": {
+        "role": "weapon-action",
+        "image": 244,
+        "xy": [
+          85,
+          123
+        ],
+        "size": [
+          60,
+          33
+        ],
+        "correction_xy": [
+          0,
+          0
+        ],
+        "grip_slot": [
+          38,
+          10
+        ],
+        "grip_error": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "pose": 23,
+      "weapon": 244,
+      "before_xy": [
+        102,
+        106
+      ],
+      "after": {
+        "role": "weapon-action",
+        "image": 244,
+        "xy": [
+          102,
+          106
+        ],
+        "size": [
+          60,
+          33
+        ],
+        "correction_xy": [
+          0,
+          0
+        ],
+        "grip_slot": [
+          38,
+          10
+        ],
+        "grip_error": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "pose": 14,
+      "weapon": 267,
+      "before_xy": [
+        63,
+        63
+      ],
+      "after": {
+        "role": "weapon-action",
+        "image": 267,
+        "xy": [
+          63,
+          63
+        ],
+        "size": [
+          84,
+          102
+        ],
+        "correction_xy": [
+          0,
+          0
+        ],
+        "grip_slot": [
+          60,
+          70
+        ],
+        "grip_error": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "pose": 23,
+      "weapon": 267,
+      "before_xy": [
+        80,
+        46
+      ],
+      "after": {
+        "role": "weapon-action",
+        "image": 267,
+        "xy": [
+          80,
+          46
+        ],
+        "size": [
+          84,
+          102
+        ],
+        "correction_xy": [
+          0,
+          0
+        ],
+        "grip_slot": [
+          60,
+          70
+        ],
+        "grip_error": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "pose": 18,
+      "weapon": 268,
+      "before_xy": [
+        58,
+        32
+      ],
+      "after": {
+        "role": "weapon-action",
+        "image": 268,
+        "xy": [
+          58,
+          32
+        ],
+        "size": [
+          66,
+          120
+        ],
+        "correction_xy": [
+          0,
+          0
+        ],
+        "grip_slot": [
+          60,
+          72
+        ],
+        "grip_error": [
+          -1,
+          0
+        ],
+        "string_slot": [
+          5,
+          71
+        ],
+        "string_error": [
+          2,
+          0
+        ]
+      }
+    },
+    {
+      "pose": 27,
+      "weapon": 268,
+      "before_xy": [
+        64,
+        16
+      ],
+      "after": {
+        "role": "weapon-action",
+        "image": 268,
+        "xy": [
+          64,
+          16
+        ],
+        "size": [
+          66,
+          120
+        ],
+        "correction_xy": [
+          0,
+          0
+        ],
+        "grip_slot": [
+          60,
+          72
+        ],
+        "grip_error": [
+          -2,
+          -2
+        ],
+        "string_slot": [
+          5,
+          71
+        ],
+        "string_error": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "pose": 17,
+      "weapon": 269,
+      "before_xy": [
+        81,
+        22
+      ],
+      "after": {
+        "role": "weapon-action",
+        "image": 269,
+        "xy": [
+          81,
+          22
+        ],
+        "size": [
+          39,
+          120
+        ],
+        "correction_xy": [
+          0,
+          0
+        ],
+        "grip_slot": [
+          34,
+          79
+        ],
+        "grip_error": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "pose": 26,
+      "weapon": 269,
+      "before_xy": [
+        89,
+        5
+      ],
+      "after": {
+        "role": "weapon-action",
+        "image": 269,
+        "xy": [
+          89,
+          5
+        ],
+        "size": [
+          39,
+          120
+        ],
+        "correction_xy": [
+          0,
+          0
+        ],
+        "grip_slot": [
+          34,
+          79
+        ],
+        "grip_error": [
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+# Xích Diệm — bộ ráp đủ26 pose
+
+**Revision1 — 2026-11-10.** Trang phục người dùng chọn, ráp với H01/H04/H05 ở mật độ pixel3; dùng chung kiếm/cung NSO đã sửa khe cầm và VFX nguồn với [Võ Phục](../vo-phuc/README.md). Không dùng các mẫu vũ khí mới. Đây là full-body art fixture, chưa nghiệm thu Unity hoặc phối Upper/Lower.
+
+- [body-atlas.png](body-atlas.png):26 thân,1152×960, ô192×192; [front-atlas.png](front-atlas.png): bốn lớp tay trước đầu + sáu mask bàn tay trước vũ khí.
+- [atlas.json](atlas.json): rect, root(96,164), cổ/hông/tay, XY riêng cho ba đầu và đường dẫn tới [atlas vũ khí chung](../vo-phuc/weapon-atlas.png). Dùng [đầu hiện hành](../head-anchors.json) nguyên pixel/màu/anchor, không copy atlas đầu hoặc vũ khí.
+- Đủ26 pose: [H01](demo/full-26-poses.png), [H04](demo/h04-26-poses.png), [H05](demo/h05-26-poses.png); [đánh dấu số đo](demo/calibration.png), [so pixel NSO](demo/pixel-quality.png).
+- GIF: [Idle riêng](demo/idle.gif), [đứng/chạy/dừng hai hướng](demo/idle-run-stop.gif), [chạy/nhảy/rơi/trúng/chết](demo/movement.gif), [kiếm](demo/sword-basic.gif), [cung](demo/bow-basic.gif).
+- Trải frame: [kiếm](demo/sword-frames.png), [cung](demo/bow-frames.png); số đo/correction: [đầu và grip](demo/fit-review.json), [placements](demo/placements.json), [motion](demo/motion.json).
+- [Nguồn và cách dựng](source/README.md); [so cả bốn bộ](../four-outfits.png), [Idle cả bốn](../four-outfits-idle.gif).
+
+Đo riêng toàn bộ26 hình, lấy đủ2016 pixel core vượt ô cũ. Một scale114/229 cho cả bộ; không scale từng pose. Hai Idle v5 đứng cùng đếY164; đầu/carry hạ1 px theo cổ. Căn đầu theo cổ/tư thế từng kiểu, đủ78 tổ hợp, giữ tiếp xúc da–thân≥6 pixel và hàng tiếp xúc≥3 pixel; biên độY đầu chạy hiện0–1 px. P12/P19/P21/P28 chỉ đưa phần chi cần thiết trước đầu, không đưa cả áo đè lên mặt.
+
+P16 giày trái ảnh và P17 giày phải ảnh: hạ vùng giày/cẳng chân dưới1 px, nối mép trên.
+
+Palette mỗi bộ≤256 màu, giữ nguyên93 màu đầu đã duyệt, alpha0/255 và viền trong1 px; cùng mật độ/canvas với Võ Phục. Các palette thân có thể khác [fixture tám Idle cũ](../idle/README.md); atlas bộ này là output hiện hành.
+
+Kiếm/cung dùng socket/mask và thứ tự lớp theo [công thức Võ Phục](../vo-phuc/README.md#công-thức-ráp); cung kéo cân bằng hai tay với sai số≤3 px mỗi chiều trong bàn tay. Giữ nguyên thứ tự pose và sample nguồn NSO; chỉ căn vị trí theo thân mới. Đường nhảy/rơi/hit/death và nhịp GIF là fixture xem art, không chứng minh feel hoặc simulation game.
+
+Đã kiểm crop, nối cổ, đế, atlas ráp lại, alpha/palette, lớp tay/grip và duration GIF bằng regression chung. Nguồn giao gốc/character NSO giữ nguyên; artwork nguồn qua ChatGPT do người dùng cung cấp, Codex căn/sửa bằng Python/Pillow, không generation mới. [Provenance](source/provenance.json) và [NSO borrowed-demo](../../../../art-source/references/nso/SOURCE.md) giữ nguồn/quyền. Chưa nhập Unity; quyền phân phối phần mượn chưa xác minh.

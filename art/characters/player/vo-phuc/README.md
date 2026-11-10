@@ -42,7 +42,7 @@
 | GIF đầu nhấp nháy màu | Một palette chung cho từng GIF, no dithering; pixel đầu tương ứng giữa hai Idle được kiểm RGB giống nhau sau dịch1 px |
 | Dọn bản cũ | Xóa v1, brief vũ khí cũ, master thân cũ và preview tạm; gộp nguồn/script/số đo vào `source/`, nguồn đầu tại `art/characters/head-references/`. Giữ nguyên `nso/character` và các master NSO |
 
-Bốn master hiện hành trong `selected/outfits/` đã thay đúng hai Idle bằng v5. Các24 pose còn lại giữ nguyên từng pixel từ bộ người dùng chọn; Võ Phục đã ráp đủ26 pose. Ba bộ giáp mới chỉ xuất Idle, chưa ráp phần còn lại. Nguồn giao gốc/20 vũ khí mới vẫn giữ nguyên để truy nguồn; hai Idle cũ không còn trong master/atlas đang dùng. Bản này dùng vũ khí NSO theo lựa chọn của người dùng.
+Bốn master hiện hành trong `selected/outfits/` đã thay đúng hai Idle bằng v5. Các24 pose còn lại giữ nguyên từng pixel từ bộ người dùng chọn; Võ Phục đã ráp đủ26 pose. [Hắc Giáp](../hac-giap/README.md), [Xích Diệm](../xich-diem/README.md), [Kim Long](../kim-long/README.md) cũng đã ráp đủ26 pose, đo riêng theo cùng công thức và dùng chung weapon atlas này. Nguồn giao gốc/20 vũ khí mới vẫn giữ nguyên để truy nguồn; hai Idle cũ không còn trong master/atlas đang dùng. Bản này dùng vũ khí NSO theo lựa chọn của người dùng.
 
 ## Công thức ráp
 
@@ -73,6 +73,7 @@ Thứ tự lớp: **carry → body → head → front → action weapon → bàn
 
 ```sh
 python art/characters/player/vo-phuc/source/build.py
+python art/characters/player/vo-phuc/source/build_armors.py
 python -m unittest discover -s art/characters/player/vo-phuc/source/tests -v
 python tools/check_doc_links.py
 ```

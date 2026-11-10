@@ -1,6 +1,6 @@
 # Idle v5 — bốn bộ dùng chung chất pixel
 
-Ngày2026-11-10 người dùng chọn Idle v5 thay cả hai Idle cũ cho Võ Phục/Hắc Giáp/Xích Diệm/Kim Long. Đây là output tám thân Idle và demo ráp; chưa import Unity hoặc ráp đủ26 pose cho ba bộ giáp.
+Ngày2026-11-10 người dùng chọn Idle v5 thay cả hai Idle cũ cho Võ Phục/Hắc Giáp/Xích Diệm/Kim Long. Đây là fixture tám thân Idle và demo so palette chung trước khi ráp full. [Cả bốn bộ](../../README.md) nay có đủ26 pose; atlas từng bộ sở hữu output hiện hành. Palette thân giáp được lượng tử riêng để giữ chi tiết, màu/anchor đầu vẫn giữ đúng bản duyệt. [Idle hiện hành cả bốn](../four-outfits-idle.gif). Chưa import Unity.
 
 - [body-atlas.png](body-atlas.png):1536×192, tám ô192×192, lần lượt Võ Phục P00/P01 → Hắc Giáp → Xích Diệm → Kim Long.
 - [atlas.json](atlas.json): rect, nguồn/crop, cổ, XY ba đầu, canvas/root và cách chuẩn pixel. [Đầu hiện hành](../head-anchors.json) revision10, không copy thêm head atlas.
