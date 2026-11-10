@@ -1,5 +1,5 @@
 {
-  "revision": 5,
+  "revision": 6,
   "canvas": [
     192,
     192
@@ -16,6 +16,7 @@
     "head",
     "front",
     "weapon-action",
+    "weapon-hand-front",
     "vfx"
   ],
   "body_atlas": "body-atlas.png",
@@ -177,7 +178,8 @@
           "sole_y": 164,
           "contact_pixels": 14
         }
-      ]
+      ],
+      "weapon_hand_front_rect": null
     },
     {
       "pose": 1,
@@ -299,7 +301,8 @@
           "sole_y": 164,
           "contact_pixels": 14
         }
-      ]
+      ],
+      "weapon_hand_front_rect": null
     },
     {
       "pose": 2,
@@ -400,7 +403,8 @@
           "chin_depth": 3
         }
       },
-      "feet": []
+      "feet": [],
+      "weapon_hand_front_rect": null
     },
     {
       "pose": 3,
@@ -501,7 +505,8 @@
           "chin_depth": 2
         }
       },
-      "feet": []
+      "feet": [],
+      "weapon_hand_front_rect": null
     },
     {
       "pose": 4,
@@ -602,7 +607,8 @@
           "chin_depth": 4
         }
       },
-      "feet": []
+      "feet": [],
+      "weapon_hand_front_rect": null
     },
     {
       "pose": 5,
@@ -703,7 +709,8 @@
           "chin_depth": 5
         }
       },
-      "feet": []
+      "feet": [],
+      "weapon_hand_front_rect": null
     },
     {
       "pose": 6,
@@ -804,7 +811,8 @@
           "chin_depth": 2
         }
       },
-      "feet": []
+      "feet": [],
+      "weapon_hand_front_rect": null
     },
     {
       "pose": 7,
@@ -905,7 +913,8 @@
           "chin_depth": 3
         }
       },
-      "feet": []
+      "feet": [],
+      "weapon_hand_front_rect": null
     },
     {
       "pose": 12,
@@ -1011,7 +1020,8 @@
           "chin_depth": 6
         }
       },
-      "feet": []
+      "feet": [],
+      "weapon_hand_front_rect": null
     },
     {
       "pose": 13,
@@ -1133,7 +1143,8 @@
           "sole_y": 164,
           "contact_pixels": 10
         }
-      ]
+      ],
+      "weapon_hand_front_rect": null
     },
     {
       "pose": 14,
@@ -1255,6 +1266,12 @@
           "sole_y": 164,
           "contact_pixels": 17
         }
+      ],
+      "weapon_hand_front_rect": [
+        768,
+        0,
+        192,
+        192
       ]
     },
     {
@@ -1377,7 +1394,8 @@
           "sole_y": 164,
           "contact_pixels": 8
         }
-      ]
+      ],
+      "weapon_hand_front_rect": null
     },
     {
       "pose": 16,
@@ -1499,7 +1517,8 @@
           "sole_y": 164,
           "contact_pixels": 7
         }
-      ]
+      ],
+      "weapon_hand_front_rect": null
     },
     {
       "pose": 17,
@@ -1621,6 +1640,12 @@
           "sole_y": 164,
           "contact_pixels": 15
         }
+      ],
+      "weapon_hand_front_rect": [
+        960,
+        0,
+        192,
+        192
       ]
     },
     {
@@ -1743,6 +1768,12 @@
           "sole_y": 164,
           "contact_pixels": 14
         }
+      ],
+      "weapon_hand_front_rect": [
+        1152,
+        0,
+        192,
+        192
       ]
     },
     {
@@ -1870,7 +1901,8 @@
           "sole_y": 164,
           "contact_pixels": 22
         }
-      ]
+      ],
+      "weapon_hand_front_rect": null
     },
     {
       "pose": 20,
@@ -1992,7 +2024,8 @@
           "sole_y": 164,
           "contact_pixels": 22
         }
-      ]
+      ],
+      "weapon_hand_front_rect": null
     },
     {
       "pose": 21,
@@ -2098,7 +2131,8 @@
           "chin_depth": 3
         }
       },
-      "feet": []
+      "feet": [],
+      "weapon_hand_front_rect": null
     },
     {
       "pose": 22,
@@ -2199,7 +2233,8 @@
           "chin_depth": 2
         }
       },
-      "feet": []
+      "feet": [],
+      "weapon_hand_front_rect": null
     },
     {
       "pose": 23,
@@ -2300,7 +2335,13 @@
           "chin_depth": 4
         }
       },
-      "feet": []
+      "feet": [],
+      "weapon_hand_front_rect": [
+        1344,
+        0,
+        192,
+        192
+      ]
     },
     {
       "pose": 24,
@@ -2401,7 +2442,8 @@
           "chin_depth": 6
         }
       },
-      "feet": []
+      "feet": [],
+      "weapon_hand_front_rect": null
     },
     {
       "pose": 25,
@@ -2502,7 +2544,8 @@
           "chin_depth": 4
         }
       },
-      "feet": []
+      "feet": [],
+      "weapon_hand_front_rect": null
     },
     {
       "pose": 26,
@@ -2603,7 +2646,13 @@
           "chin_depth": 4
         }
       },
-      "feet": []
+      "feet": [],
+      "weapon_hand_front_rect": [
+        1536,
+        0,
+        192,
+        192
+      ]
     },
     {
       "pose": 27,
@@ -2704,7 +2753,13 @@
           "chin_depth": 4
         }
       },
-      "feet": []
+      "feet": [],
+      "weapon_hand_front_rect": [
+        1728,
+        0,
+        192,
+        192
+      ]
     },
     {
       "pose": 28,
@@ -2810,7 +2865,8 @@
           "chin_depth": 5
         }
       },
-      "feet": []
+      "feet": [],
+      "weapon_hand_front_rect": null
     },
     {
       "pose": 29,
@@ -2911,7 +2967,8 @@
           "chin_depth": 4
         }
       },
-      "feet": []
+      "feet": [],
+      "weapon_hand_front_rect": null
     }
   ],
   "weapons": {
@@ -2934,6 +2991,8 @@
         60,
         33
       ],
+      "edited_source": "art/characters/player/vo-phuc/source/weapon-repairs/244.png",
+      "hand_front_after_weapon": true,
       "grip_slot": [
         38,
         10
@@ -2998,6 +3057,8 @@
         84,
         102
       ],
+      "edited_source": "art/characters/player/vo-phuc/source/weapon-repairs/267.png",
+      "hand_front_after_weapon": true,
       "grip_slot": [
         60,
         70
@@ -3012,6 +3073,8 @@
         66,
         120
       ],
+      "edited_source": "art/characters/player/vo-phuc/source/weapon-repairs/268.png",
+      "hand_front_after_weapon": true,
       "grip_slot": [
         60,
         72
@@ -3030,6 +3093,8 @@
         39,
         120
       ],
+      "edited_source": "art/characters/player/vo-phuc/source/weapon-repairs/269.png",
+      "hand_front_after_weapon": true,
       "grip_slot": [
         34,
         79

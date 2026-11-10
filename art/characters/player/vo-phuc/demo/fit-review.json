@@ -1,6 +1,6 @@
 {
   "baseline_revision": 4,
-  "revision": 5,
+  "revision": 6,
   "units": "native density3 pixels; gold=body neck/hand, cyan=head anchor/fixed PNG socket, pink=grip residual",
   "heads": [
     {

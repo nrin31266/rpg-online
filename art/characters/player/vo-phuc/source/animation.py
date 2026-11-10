@@ -2,6 +2,7 @@
 from collections import deque
 from copy import deepcopy
 import math
+from pathlib import Path
 from PIL import Image, ImageChops, ImageFilter, ImageFont
 
 BG = '#303b4e'
@@ -12,6 +13,14 @@ BOW_STAND_LIFT = 0
 IDLE_POSES = [0]*5+[1]*10
 WEAPON_HAND_SLOTS = {244:(38,10),267:(60,70),268:(60,72),269:(34,79)}
 BOW_STRING_SLOT = (5,71)
+REPAIRED_WEAPONS = (244,267,268,269)
+
+
+def weapon_image(image_id,nso):
+    if image_id in REPAIRED_WEAPONS:
+        with Image.open(Path(__file__).parent/'weapon-repairs'/f'{image_id}.png') as im:
+            return im.convert('RGBA')
+    return nso.fragment(image_id)
 
 
 def isolate(image):
@@ -36,6 +45,10 @@ def isolate(image):
 
 def weapon_placement(draw,entry,body,nso,root):
     sprite=nso.image_for(draw)
+    if draw['role']=='weapon-action' and draw['image'] in REPAIRED_WEAPONS:
+        # shortcut: basic samples only; transform sprite and hand mask together before adding other skills.
+        assert not draw.get('transform') and not draw.get('mirror'), 'Repaired weapon needs transformed hand masking'
+        sprite=weapon_image(draw['image'],nso)
     xy=[draw['x']+root[0]-nso.ORIGIN[0],draw['y']+root[1]-nso.ORIGIN[1]]
     if draw['role']=='weapon-action' and body['hands']:
         side='b' if draw['image'] in WEAPON_HAND_SLOTS else 'a'

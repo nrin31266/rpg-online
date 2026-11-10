@@ -138,7 +138,7 @@ def load():
             body['idle_source']=str((HERE/data['idle_source']/f'{name}_Idle_P00-P01_v5.png').relative_to(ROOT))
             idle_outfits[name].append(body)
             if name=='VoPhuc':assert body['layer'].tobytes()==bodies[pose]['layer'].tobytes()
-    weapons = {str(i): dict(image=nso.fragment(i),source_id=i,file=str((nso.HERE/nso.ASSETS['fragments'][str(i)]['file']).relative_to(ROOT))) for i in (262,244,252,245,246,301,283,267,268,269)}
+    weapons = {str(i): dict(image=animation.weapon_image(i,nso),source_id=i,file=str((nso.HERE/nso.ASSETS['fragments'][str(i)]['file']).relative_to(ROOT))) for i in (262,244,252,245,246,301,283,267,268,269)}
     return data, heads, bodies, weapons, nso, reference, idle_outfits
 
 
@@ -215,6 +215,16 @@ def cut_audit(bodies,heads,path):
     board.save(path)
 
 
+def weapon_hand_front(body):
+    mask=Image.new('L',(SIZE,SIZE));draw=ImageDraw.Draw(mask)
+    if body['entry']['pose'] in (14,17,18,23,26,27):
+        for side in (('a','b') if body['entry']['pose'] in (18,27) else ('b',)):
+            x,y=body['hands'][side];draw.ellipse((x-6,y-5,x+6,y+5),fill=255)
+    hand=body['layer'].copy();hand.putalpha(ImageChops.multiply(hand.getchannel('A'),mask))
+    clean=Image.new('RGBA',hand.size);clean.alpha_composite(hand)
+    return clean
+
+
 def render_pose(body,head_id,heads,frame,nso,branch='stand'):
     image,_=actor(body,head_id,heads)
     layer=Image.new('RGBA',(320,260)); offset=(64,30)
@@ -253,6 +263,8 @@ def render_pose(body,head_id,heads,frame,nso,branch='stand'):
     weapon_draw('weapon-back')
     layer.alpha_composite(image,offset)
     weapon_draw('weapon-action')
+    if any(p['role']=='weapon-action' and p['image'] in animation.REPAIRED_WEAPONS for p in placements):
+        layer.alpha_composite(weapon_hand_front(body),offset)
     return layer,placements
 
 
@@ -292,6 +304,7 @@ def quality_audit(bodies,heads,nso,reference,path):
 
 def fit_review(bodies,heads,nso,reference,out):
     records=[]
+    repair_board=Image.new('RGB',(1440,8*410),BG);repair_row=0
     def previous(body):
         return dict(body,entry=dict(body['entry'],head_fits=body['entry']['previous_head_fits']))
     def cross(image,point,color):
@@ -332,15 +345,24 @@ def fit_review(bodies,heads,nso,reference,out):
                 ImageDraw.Draw(marked).line((*target,*socket),fill='#ff80bc')
                 cross(marked,target,'#ffd37b');cross(marked,socket,'#68e6ef')
             for col,im in enumerate((old,current,marked)):board.paste(panel(im,(85,25,235,205),2),(col*300,row*400+35))
+            raw=Image.new('RGBA',current.size);raw.alpha_composite(actor(b,1,heads)[0],(64,30))
+            raw.alpha_composite(nso.fragment(wid),tuple(place['xy'][a]+(64,30)[a] for a in (0,1)))
+            ImageDraw.Draw(repair_board).text((4,repair_row*410),f'P{pose:02}/{wid} ORIGINAL / REPAIRED | GRIP ORIGINAL / REPAIRED',font=FONT,fill='white')
+            for col,im in enumerate((raw,current)):
+                repair_board.paste(panel(im,(80,25,240,215),2),(col*360,repair_row*410+25))
+                x,y=b['hands']['b'];rect=(x+48,y+14,x+80,y+46)
+                repair_board.paste(panel(im,rect,10),(720+col*360,repair_row*410+50))
+            repair_row+=1
             draw.text((4,row*400+5),f'P{pose:02}/{wid}: OLD | NEW | SOCKETS   XY {old_xy}>{place["xy"]}',font=FONT,fill='white')
             weapon_records.append(dict(pose=pose,weapon=wid,before_xy=old_xy,after=place))
         board.save(out/f'weapon-grip-{kind}.png')
-    write_json(out/'fit-review.json',dict(baseline_revision=4,revision=5,units='native density3 pixels; gold=body neck/hand, cyan=head anchor/fixed PNG socket, pink=grip residual',heads=records,weapons=weapon_records))
+    repair_board.save(out/'weapon-repair.png')
+    write_json(out/'fit-review.json',dict(baseline_revision=4,revision=6,units='native density3 pixels; gold=body neck/hand, cyan=head anchor/fixed PNG socket, pink=grip residual',heads=records,weapons=weapon_records))
 
 
 def export(data,heads,bodies,weapons,out):
     out.mkdir(parents=True,exist_ok=True);slices=OUTPUT;slices.mkdir(parents=True,exist_ok=True);DIAGNOSTICS.mkdir(parents=True,exist_ok=True)
-    atlas=Image.new('RGBA',(1152,960));front_atlas=Image.new('RGBA',(768,192));records=[];front_index=0
+    atlas=Image.new('RGBA',(1152,960));front_atlas=Image.new('RGBA',(1920,192));records=[];front_index=0
     for i,(pose,b) in enumerate(bodies.items()):
         x,y=i%6*192,i//6*192;atlas.alpha_composite(b['layer'],(x,y));front_rect=None
         if b['front'].getbbox():
@@ -350,6 +372,12 @@ def export(data,heads,bodies,weapons,out):
         feet=foot_metrics(b)
         for foot in feet:assert foot['sole_y']==164 and foot['contact_pixels']>=3,('Foot contact',pose,foot)
         records.append(dict(pose=pose,body_rect=[x,y,192,192],front_rect=front_rect,source_rect=b['entry']['source_rect'],source_core_bounds=b['entry']['source_core_bounds'],source_pixels=b['captured_source_pixels'],recovered_pixels=b['entry']['old_grid_lost_pixels'],source_grid_origin_native_xy=b['xy'],native_source_rect=b['native_source_rect'],image_xy=b['image_xy'],reference_hands=b['reference']['reference_hands'],reference_pelvis_y=b['reference']['pelvis_target_reference_y'],variant=b['entry']['variant'],neck=b['neck'],hip=b['hip'],hands=b['hands'],heads=fits,feet=feet))
+    for record in records:
+        hand=weapon_hand_front(bodies[record['pose']]);record['weapon_hand_front_rect']=None
+        if hand.getbbox():
+            record['weapon_hand_front_rect']=[front_index*192,0,192,192]
+            front_atlas.alpha_composite(hand,(front_index*192,0));front_index+=1
+    assert front_index==10
     atlas.save(slices/'body-atlas.png');front_atlas.save(slices/'front-atlas.png')
     weapon_atlas=Image.new('RGBA',(800,256));weapon_records={}
     for i,(key,weapon) in enumerate(weapons.items()):
@@ -357,10 +385,13 @@ def export(data,heads,bodies,weapons,out):
         assert sprite.width<=152 and sprite.height<=120,('Weapon gutter',key)
         weapon_atlas.paste(sprite,xy)
         weapon_records[key]=dict(source_id=weapon['source_id'],source_file=weapon['file'],rect=[*xy,*sprite.size])
+        if int(key) in animation.REPAIRED_WEAPONS:
+            weapon_records[key]['edited_source']=str((HERE/'weapon-repairs'/f'{key}.png').relative_to(ROOT))
+            weapon_records[key]['hand_front_after_weapon']=True
         if slot:=animation.WEAPON_HAND_SLOTS.get(int(key)):weapon_records[key]['grip_slot']=list(slot)
         if key=='268':weapon_records[key]['string_slot']=list(animation.BOW_STRING_SLOT)
     weapon_atlas.save(slices/'weapon-atlas.png')
-    write_json(slices/'atlas.json',dict(revision=data['revision'],canvas=[192,192],root=[96,164],effective_body_scale=114/229,units='native pixels; top-left; rect=[x,y,width,height]',order=['weapon-back','body','head','front','weapon-action','vfx'],body_atlas='body-atlas.png',front_atlas='front-atlas.png',weapon_atlas='weapon-atlas.png',idle_source=data['idle_source'],pixel_quality=data['pixel_quality'],weapon_fit={k:data[k] for k in ('weapon_back_offset','weapon_back_note','weapon_action_offset','weapon_fit_note')},head_source='art/characters/player/head-anchors.json',poses=records,weapons=weapon_records))
+    write_json(slices/'atlas.json',dict(revision=data['revision'],canvas=[192,192],root=[96,164],effective_body_scale=114/229,units='native pixels; top-left; rect=[x,y,width,height]',order=['weapon-back','body','head','front','weapon-action','weapon-hand-front','vfx'],body_atlas='body-atlas.png',front_atlas='front-atlas.png',weapon_atlas='weapon-atlas.png',idle_source=data['idle_source'],pixel_quality=data['pixel_quality'],weapon_fit={k:data[k] for k in ('weapon_back_offset','weapon_back_note','weapon_action_offset','weapon_fit_note')},head_source='art/characters/player/head-anchors.json',poses=records,weapons=weapon_records))
     source_board(bodies,DIAGNOSTICS/'source-measurements.png');cut_audit(bodies,heads,DIAGNOSTICS/'cut-audit.png');layer_audit(bodies,heads,DIAGNOSTICS/'layer-audit.png')
     for head_id in HEADS:
         board=Image.new('RGB',(6*384,5*410),BG);draw=ImageDraw.Draw(board)

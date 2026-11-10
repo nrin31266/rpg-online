@@ -17,6 +17,28 @@ class FitTests(unittest.TestCase):
     def setUpClass(cls):
         cls.data,cls.heads,cls.bodies,cls.weapons,cls.nso,cls.ref,cls.idle_outfits=fit.load()
 
+    def test_repaired_grips_restore_material_and_keep_actual_hands(self):
+        for wid in (244,267,268,269):
+            old=self.nso.fragment(wid);new=self.weapons[str(wid)]['image']
+            self.assertEqual(new.size,old.size)
+            self.assertEqual(new.getpixel(fit.animation.WEAPON_HAND_SLOTS[wid])[3],255,wid)
+            for original,repaired in zip(old.get_flattened_data(),new.get_flattened_data()):
+                if original[3]:self.assertEqual(original,repaired)
+        atlas=json.loads((fit.OUTPUT/'atlas.json').read_text())
+        front_atlas=Image.open(fit.OUTPUT/'front-atlas.png').convert('RGBA')
+        for pose,wid in ((14,244),(23,244),(14,267),(23,267),(18,268),(27,268),(17,269),(26,269)):
+            body=self.bodies[pose];branch='fly' if pose>=22 else 'stand'
+            frame=next(f for f in self.nso.action(0 if wid==244 else 16,*self.ref[:3],self.ref[4],branch)
+                       if f['pose']==pose and any(d['role']=='weapon-action' and d['image']==wid for d in f['draws']))
+            result,_=fit.render_pose(body,1,self.heads,frame,self.nso,branch)
+            hand=fit.weapon_hand_front(body)
+            self.assertIsNotNone(hand.getbbox())
+            for y in range(192):
+                for x in range(192):
+                    if hand.getpixel((x,y))[3]:self.assertEqual(result.getpixel((x+64,y+30)),hand.getpixel((x,y)))
+            rect=next(e['weapon_hand_front_rect'] for e in atlas['poses'] if e['pose']==pose)
+            self.assertEqual(front_atlas.crop((rect[0],rect[1],rect[0]+rect[2],rect[1]+rect[3])).tobytes(),hand.tobytes())
+
     def test_grip_measurement_uses_fixed_png_socket(self):
         body=self.bodies[14]
         frame=next(f for f in self.nso.action(0,*self.ref[:3],self.ref[4])
@@ -165,7 +187,7 @@ class FitTests(unittest.TestCase):
             x,y,w,h=record['rect']
             self.assertEqual(weapon_atlas.crop((x,y,x+w,y+h)).tobytes(),self.weapons[key]['image'].tobytes())
         self.assertEqual(atlas.size,(1152,960))
-        self.assertEqual(front.size,(768,192))
+        self.assertEqual(front.size,(1920,192))
         def crop(rect,image=atlas):
             x,y,w,h=rect
             return image.crop((x,y,x+w,y+h))
@@ -260,7 +282,8 @@ class FitTests(unittest.TestCase):
                                 self.assertGreater(self.bodies[frame['pose']]['layer'].getpixel((x,y))[3],0)
                 if pid==16:self.assertTrue(timing['release_steps'])
         for w in self.weapons.values():
-            self.assertEqual(w['image'].tobytes(),self.nso.fragment(w['source_id']).tobytes())
+            if w['source_id'] not in fit.animation.REPAIRED_WEAPONS:
+                self.assertEqual(w['image'].tobytes(),self.nso.fragment(w['source_id']).tobytes())
         self.assertEqual([s['pose'] for s in fit.animation.motion_samples() if s['phase']=='run'],[2,3,4,5,6]*4)
 
 
