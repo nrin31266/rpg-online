@@ -1,8 +1,8 @@
-# Nguồn dựng Võ Phục revision4
+# Nguồn dựng Võ Phục revision5
 
 Bản dùng tiếp, atlas, sheet/GIF và hướng dẫn căn nằm ở **[art/characters/player/vo-phuc](../README.md)**. [Tám Idle hiện hành](../../idle/README.md) đã thay hai pose cũ của cả bốn bộ bằng v5.
 
-- [alignment.json](alignment.json):26 biên crop, cổ/hông/tay/đế, correction riêng đầu/pose; Idle v5 dùng cùng pha/translation, socket kiếm/cung theo cổ.
+- [alignment.json](alignment.json):26 biên crop, cổ/hông/tay/đế, correction riêng đầu/pose và baseline revision4 để so trước/sau; Idle v5 dùng cùng pha/translation, socket kiếm/cung theo cổ.
 - [build.py](build.py), [animation.py](animation.py): cắt/chuẩn hóa pixel/ráp bằng Pillow và dựng timeline NSO tham khảo. Export lại chín đầu từ native revision9, không lượng tử lặp output.
 - [selected/outfits](selected/outfits/README.md): bốn master dùng tiếp. P00/P01 là v5; toàn bộ phần còn lại nguyên pixel bộ người dùng chọn. Không dùng hai Idle cũ từ master giao ban đầu.
 - [tests/test_fit.py](tests/test_fit.py): regression source/crop, lớp đè, cổ/chân, palette chung đầu/thân/Idle, atlas, grip và nhịp nguồn.

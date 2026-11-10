@@ -1,5 +1,5 @@
 {
-  "revision": 4,
+  "revision": 5,
   "canvas": [
     192,
     192
@@ -53,16 +53,16 @@
       "root_offset_y": 0,
       "head_fits": {
         "h01": [
-          -8,
-          0
+          -7,
+          -1
         ],
         "h04": [
-          -10,
-          -2
+          -9,
+          -3
         ],
         "h05": [
-          -9,
-          0
+          -8,
+          -1
         ]
       },
       "foot_rois": [
@@ -103,7 +103,21 @@
           144
         ]
       },
-      "reference_pelvis_y": 148
+      "reference_pelvis_y": 148,
+      "previous_head_fits": {
+        "h01": [
+          -8,
+          0
+        ],
+        "h04": [
+          -10,
+          -2
+        ],
+        "h05": [
+          -9,
+          0
+        ]
+      }
     },
     {
       "pose": 1,
@@ -147,16 +161,16 @@
       "root_offset_y": 0,
       "head_fits": {
         "h01": [
-          -8,
-          0
+          -7,
+          -1
         ],
         "h04": [
-          -10,
-          -2
+          -9,
+          -3
         ],
         "h05": [
-          -9,
-          0
+          -8,
+          -1
         ]
       },
       "foot_rois": [
@@ -197,7 +211,21 @@
           141
         ]
       },
-      "reference_pelvis_y": 148
+      "reference_pelvis_y": 148,
+      "previous_head_fits": {
+        "h01": [
+          -8,
+          0
+        ],
+        "h04": [
+          -10,
+          -2
+        ],
+        "h05": [
+          -9,
+          0
+        ]
+      }
     },
     {
       "pose": 2,
@@ -241,16 +269,16 @@
       "root_offset_y": 0,
       "head_fits": {
         "h01": [
-          -6,
+          -4,
           0
         ],
         "h04": [
-          -8,
+          -6,
           -1
         ],
         "h05": [
-          -7,
-          0
+          -5,
+          -1
         ]
       },
       "source_rect": [
@@ -277,7 +305,21 @@
           138
         ]
       },
-      "reference_pelvis_y": 144
+      "reference_pelvis_y": 144,
+      "previous_head_fits": {
+        "h01": [
+          -6,
+          0
+        ],
+        "h04": [
+          -8,
+          -1
+        ],
+        "h05": [
+          -7,
+          0
+        ]
+      }
     },
     {
       "pose": 3,
@@ -321,15 +363,15 @@
       "root_offset_y": -1,
       "head_fits": {
         "h01": [
-          -9,
+          -7,
           -2
         ],
         "h04": [
-          -11,
+          -10,
           -3
         ],
         "h05": [
-          -10,
+          -8,
           -2
         ]
       },
@@ -357,7 +399,21 @@
           136
         ]
       },
-      "reference_pelvis_y": 144
+      "reference_pelvis_y": 144,
+      "previous_head_fits": {
+        "h01": [
+          -9,
+          -2
+        ],
+        "h04": [
+          -11,
+          -3
+        ],
+        "h05": [
+          -10,
+          -2
+        ]
+      }
     },
     {
       "pose": 4,
@@ -401,16 +457,16 @@
       "root_offset_y": 0,
       "head_fits": {
         "h01": [
-          -14,
+          -12,
           1
         ],
         "h04": [
-          -16,
-          -1
+          -14,
+          0
         ],
         "h05": [
-          -15,
-          1
+          -13,
+          0
         ]
       },
       "source_rect": [
@@ -437,7 +493,21 @@
           137
         ]
       },
-      "reference_pelvis_y": 144
+      "reference_pelvis_y": 144,
+      "previous_head_fits": {
+        "h01": [
+          -14,
+          1
+        ],
+        "h04": [
+          -16,
+          -1
+        ],
+        "h05": [
+          -15,
+          1
+        ]
+      }
     },
     {
       "pose": 5,
@@ -481,16 +551,16 @@
       "root_offset_y": -6,
       "head_fits": {
         "h01": [
-          -12,
+          -10,
           2
         ],
         "h04": [
-          -14,
-          0
+          -12,
+          1
         ],
         "h05": [
-          -13,
-          2
+          -11,
+          1
         ]
       },
       "source_rect": [
@@ -517,7 +587,21 @@
           116
         ]
       },
-      "reference_pelvis_y": 144
+      "reference_pelvis_y": 144,
+      "previous_head_fits": {
+        "h01": [
+          -12,
+          2
+        ],
+        "h04": [
+          -14,
+          0
+        ],
+        "h05": [
+          -13,
+          2
+        ]
+      }
     },
     {
       "pose": 6,
@@ -561,16 +645,16 @@
       "root_offset_y": 0,
       "head_fits": {
         "h01": [
-          -12,
-          -1
+          -11,
+          0
         ],
         "h04": [
-          -14,
-          -2
-        ],
-        "h05": [
           -13,
           -1
+        ],
+        "h05": [
+          -11,
+          -2
         ]
       },
       "source_rect": [
@@ -597,7 +681,21 @@
           136
         ]
       },
-      "reference_pelvis_y": 144
+      "reference_pelvis_y": 144,
+      "previous_head_fits": {
+        "h01": [
+          -12,
+          -1
+        ],
+        "h04": [
+          -14,
+          -2
+        ],
+        "h05": [
+          -13,
+          -1
+        ]
+      }
     },
     {
       "pose": 7,
@@ -641,7 +739,7 @@
       "root_offset_y": -6,
       "head_fits": {
         "h01": [
-          -9,
+          -8,
           1
         ],
         "h04": [
@@ -677,7 +775,21 @@
           119
         ]
       },
-      "reference_pelvis_y": 144
+      "reference_pelvis_y": 144,
+      "previous_head_fits": {
+        "h01": [
+          -9,
+          1
+        ],
+        "h04": [
+          -11,
+          -1
+        ],
+        "h05": [
+          -10,
+          0
+        ]
+      }
     },
     {
       "pose": 12,
@@ -760,7 +872,7 @@
           4
         ],
         "h04": [
-          -7,
+          -6,
           3
         ],
         "h05": [
@@ -792,7 +904,21 @@
           104
         ]
       },
-      "reference_pelvis_y": 144
+      "reference_pelvis_y": 144,
+      "previous_head_fits": {
+        "h01": [
+          -5,
+          4
+        ],
+        "h04": [
+          -7,
+          3
+        ],
+        "h05": [
+          -7,
+          3
+        ]
+      }
     },
     {
       "pose": 13,
@@ -886,7 +1012,21 @@
           141
         ]
       },
-      "reference_pelvis_y": 145
+      "reference_pelvis_y": 145,
+      "previous_head_fits": {
+        "h01": [
+          -4,
+          0
+        ],
+        "h04": [
+          -6,
+          -2
+        ],
+        "h05": [
+          -5,
+          -1
+        ]
+      }
     },
     {
       "pose": 14,
@@ -930,16 +1070,16 @@
       "root_offset_y": 0,
       "head_fits": {
         "h01": [
-          -11,
-          1
+          -10,
+          -1
         ],
         "h04": [
           -13,
-          -1
+          -3
         ],
         "h05": [
-          -12,
-          1
+          -11,
+          -1
         ]
       },
       "foot_rois": [
@@ -980,7 +1120,31 @@
           146
         ]
       },
-      "reference_pelvis_y": 145
+      "reference_pelvis_y": 145,
+      "previous_head_fits": {
+        "h01": [
+          -11,
+          1
+        ],
+        "h04": [
+          -13,
+          -1
+        ],
+        "h05": [
+          -12,
+          1
+        ]
+      },
+      "previous_weapon_xy": {
+        "244": [
+          81,
+          123
+        ],
+        "267": [
+          62,
+          59
+        ]
+      }
     },
     {
       "pose": 15,
@@ -1024,16 +1188,16 @@
       "root_offset_y": 0,
       "head_fits": {
         "h01": [
-          -7,
-          3
+          -9,
+          2
         ],
         "h04": [
-          -9,
-          1
+          -12,
+          0
         ],
         "h05": [
           -8,
-          1
+          0
         ]
       },
       "foot_rois": [
@@ -1083,7 +1247,21 @@
           129
         ]
       },
-      "reference_pelvis_y": 145
+      "reference_pelvis_y": 145,
+      "previous_head_fits": {
+        "h01": [
+          -7,
+          3
+        ],
+        "h04": [
+          -9,
+          1
+        ],
+        "h05": [
+          -8,
+          1
+        ]
+      }
     },
     {
       "pose": 16,
@@ -1127,16 +1305,16 @@
       "root_offset_y": 0,
       "head_fits": {
         "h01": [
-          -11,
-          3
+          -10,
+          0
         ],
         "h04": [
-          -13,
-          1
+          -12,
+          -2
         ],
         "h05": [
-          -12,
-          3
+          -11,
+          0
         ]
       },
       "foot_rois": [
@@ -1177,7 +1355,21 @@
           138
         ]
       },
-      "reference_pelvis_y": 145
+      "reference_pelvis_y": 145,
+      "previous_head_fits": {
+        "h01": [
+          -11,
+          3
+        ],
+        "h04": [
+          -13,
+          1
+        ],
+        "h05": [
+          -12,
+          3
+        ]
+      }
     },
     {
       "pose": 17,
@@ -1201,8 +1393,8 @@
           129
         ],
         "b": [
-          143,
-          61
+          147,
+          63
         ]
       },
       "neck_cut": [
@@ -1221,11 +1413,11 @@
       "root_offset_y": 0,
       "head_fits": {
         "h01": [
-          -4,
+          -3,
           2
         ],
         "h04": [
-          -6,
+          -7,
           0
         ],
         "h05": [
@@ -1271,7 +1463,37 @@
           119
         ]
       },
-      "reference_pelvis_y": 145
+      "reference_pelvis_y": 145,
+      "previous_head_fits": {
+        "h01": [
+          -4,
+          2
+        ],
+        "h04": [
+          -6,
+          0
+        ],
+        "h05": [
+          -5,
+          1
+        ]
+      },
+      "previous_hands": {
+        "a": [
+          39,
+          129
+        ],
+        "b": [
+          143,
+          61
+        ]
+      },
+      "previous_weapon_xy": {
+        "269": [
+          80,
+          20
+        ]
+      }
     },
     {
       "pose": 18,
@@ -1291,12 +1513,12 @@
       ],
       "hands": {
         "a": [
-          43,
-          67
+          47,
+          71
         ],
         "b": [
-          157,
-          73
+          155,
+          77
         ]
       },
       "neck_cut": [
@@ -1315,16 +1537,16 @@
       "root_offset_y": 0,
       "head_fits": {
         "h01": [
-          -11,
-          1
+          -10,
+          0
         ],
         "h04": [
-          -13,
+          -12,
           -1
         ],
         "h05": [
-          -12,
-          1
+          -11,
+          -1
         ]
       },
       "foot_rois": [
@@ -1365,7 +1587,37 @@
           120
         ]
       },
-      "reference_pelvis_y": 145
+      "reference_pelvis_y": 145,
+      "previous_head_fits": {
+        "h01": [
+          -11,
+          1
+        ],
+        "h04": [
+          -13,
+          -1
+        ],
+        "h05": [
+          -12,
+          1
+        ]
+      },
+      "previous_hands": {
+        "a": [
+          43,
+          67
+        ],
+        "b": [
+          157,
+          73
+        ]
+      },
+      "previous_weapon_xy": {
+        "268": [
+          61,
+          30
+        ]
+      }
     },
     {
       "pose": 19,
@@ -1440,16 +1692,16 @@
       "root_offset_y": 0,
       "head_fits": {
         "h01": [
-          -5,
-          3
+          -4,
+          0
         ],
         "h04": [
-          -7,
-          1
+          -6,
+          -2
         ],
         "h05": [
-          -6,
-          3
+          -5,
+          0
         ]
       },
       "foot_rois": [
@@ -1490,7 +1742,21 @@
           131
         ]
       },
-      "reference_pelvis_y": 145
+      "reference_pelvis_y": 145,
+      "previous_head_fits": {
+        "h01": [
+          -5,
+          3
+        ],
+        "h04": [
+          -7,
+          1
+        ],
+        "h05": [
+          -6,
+          3
+        ]
+      }
     },
     {
       "pose": 20,
@@ -1534,16 +1800,16 @@
       "root_offset_y": 0,
       "head_fits": {
         "h01": [
-          -8,
-          3
+          -7,
+          0
         ],
         "h04": [
-          -10,
-          1
+          -9,
+          -2
         ],
         "h05": [
-          -9,
-          3
+          -8,
+          0
         ]
       },
       "foot_rois": [
@@ -1584,7 +1850,21 @@
           114
         ]
       },
-      "reference_pelvis_y": 145
+      "reference_pelvis_y": 145,
+      "previous_head_fits": {
+        "h01": [
+          -8,
+          3
+        ],
+        "h04": [
+          -10,
+          1
+        ],
+        "h05": [
+          -9,
+          3
+        ]
+      }
     },
     {
       "pose": 21,
@@ -1659,16 +1939,16 @@
       "root_offset_y": 0,
       "head_fits": {
         "h01": [
-          -8,
-          0
+          -7,
+          -2
         ],
         "h04": [
           -10,
-          -2
+          -3
         ],
         "h05": [
-          -9,
-          0
+          -8,
+          -2
         ]
       },
       "source_rect": [
@@ -1695,7 +1975,21 @@
           110
         ]
       },
-      "reference_pelvis_y": 144
+      "reference_pelvis_y": 144,
+      "previous_head_fits": {
+        "h01": [
+          -8,
+          0
+        ],
+        "h04": [
+          -10,
+          -2
+        ],
+        "h05": [
+          -9,
+          0
+        ]
+      }
     },
     {
       "pose": 22,
@@ -1740,15 +2034,15 @@
       "head_fits": {
         "h01": [
           -5,
-          1
-        ],
-        "h04": [
-          -7,
           -1
         ],
-        "h05": [
+        "h04": [
           -6,
-          1
+          -2
+        ],
+        "h05": [
+          -5,
+          -1
         ]
       },
       "source_rect": [
@@ -1775,7 +2069,21 @@
           138
         ]
       },
-      "reference_pelvis_y": 144
+      "reference_pelvis_y": 144,
+      "previous_head_fits": {
+        "h01": [
+          -5,
+          1
+        ],
+        "h04": [
+          -7,
+          -1
+        ],
+        "h05": [
+          -6,
+          1
+        ]
+      }
     },
     {
       "pose": 23,
@@ -1819,16 +2127,16 @@
       "root_offset_y": 0,
       "head_fits": {
         "h01": [
-          -13,
-          2
-        ],
-        "h04": [
-          -15,
+          -12,
           0
         ],
-        "h05": [
+        "h04": [
           -14,
-          2
+          -2
+        ],
+        "h05": [
+          -13,
+          0
         ]
       },
       "source_rect": [
@@ -1855,7 +2163,31 @@
           143
         ]
       },
-      "reference_pelvis_y": 144
+      "reference_pelvis_y": 144,
+      "previous_head_fits": {
+        "h01": [
+          -13,
+          2
+        ],
+        "h04": [
+          -15,
+          0
+        ],
+        "h05": [
+          -14,
+          2
+        ]
+      },
+      "previous_weapon_xy": {
+        "244": [
+          94,
+          109
+        ],
+        "267": [
+          75,
+          45
+        ]
+      }
     },
     {
       "pose": 24,
@@ -1899,16 +2231,16 @@
       "root_offset_y": 0,
       "head_fits": {
         "h01": [
-          -8,
-          3
+          -10,
+          2
         ],
         "h04": [
-          -10,
-          1
+          -13,
+          0
         ],
         "h05": [
-          -9,
-          3
+          -8,
+          2
         ]
       },
       "source_rect": [
@@ -1935,7 +2267,21 @@
           126
         ]
       },
-      "reference_pelvis_y": 144
+      "reference_pelvis_y": 144,
+      "previous_head_fits": {
+        "h01": [
+          -8,
+          3
+        ],
+        "h04": [
+          -10,
+          1
+        ],
+        "h05": [
+          -9,
+          3
+        ]
+      }
     },
     {
       "pose": 25,
@@ -1979,16 +2325,16 @@
       "root_offset_y": 0,
       "head_fits": {
         "h01": [
-          -10,
-          3
+          -9,
+          0
         ],
         "h04": [
-          -12,
-          1
+          -11,
+          -1
         ],
         "h05": [
-          -11,
-          3
+          -10,
+          0
         ]
       },
       "source_rect": [
@@ -2015,7 +2361,21 @@
           135
         ]
       },
-      "reference_pelvis_y": 144
+      "reference_pelvis_y": 144,
+      "previous_head_fits": {
+        "h01": [
+          -10,
+          3
+        ],
+        "h04": [
+          -12,
+          1
+        ],
+        "h05": [
+          -11,
+          3
+        ]
+      }
     },
     {
       "pose": 26,
@@ -2039,8 +2399,8 @@
           83
         ],
         "b": [
-          142,
-          15
+          146,
+          17
         ]
       },
       "neck_cut": [
@@ -2059,16 +2419,16 @@
       "root_offset_y": 0,
       "head_fits": {
         "h01": [
-          -5,
-          2
-        ],
-        "h04": [
-          -7,
+          -4,
           1
         ],
+        "h04": [
+          -9,
+          0
+        ],
         "h05": [
-          -6,
-          2
+          -5,
+          1
         ]
       },
       "source_rect": [
@@ -2095,7 +2455,37 @@
           116
         ]
       },
-      "reference_pelvis_y": 144
+      "reference_pelvis_y": 144,
+      "previous_head_fits": {
+        "h01": [
+          -5,
+          2
+        ],
+        "h04": [
+          -7,
+          1
+        ],
+        "h05": [
+          -6,
+          2
+        ]
+      },
+      "previous_hands": {
+        "a": [
+          44,
+          83
+        ],
+        "b": [
+          142,
+          15
+        ]
+      },
+      "previous_weapon_xy": {
+        "269": [
+          82,
+          6
+        ]
+      }
     },
     {
       "pose": 27,
@@ -2116,10 +2506,10 @@
       "hands": {
         "a": [
           54,
-          13
+          15
         ],
         "b": [
-          179,
+          175,
           27
         ]
       },
@@ -2139,7 +2529,7 @@
       "root_offset_y": 0,
       "head_fits": {
         "h01": [
-          -13,
+          -14,
           1
         ],
         "h04": [
@@ -2147,7 +2537,7 @@
           1
         ],
         "h05": [
-          -13,
+          -12,
           0
         ]
       },
@@ -2175,7 +2565,37 @@
           117
         ]
       },
-      "reference_pelvis_y": 144
+      "reference_pelvis_y": 144,
+      "previous_head_fits": {
+        "h01": [
+          -13,
+          1
+        ],
+        "h04": [
+          -14,
+          1
+        ],
+        "h05": [
+          -13,
+          0
+        ]
+      },
+      "previous_hands": {
+        "a": [
+          54,
+          13
+        ],
+        "b": [
+          179,
+          27
+        ]
+      },
+      "previous_weapon_xy": {
+        "268": [
+          66,
+          14
+        ]
+      }
     },
     {
       "pose": 28,
@@ -2250,16 +2670,16 @@
       "root_offset_y": 0,
       "head_fits": {
         "h01": [
-          -6,
-          4
+          -5,
+          1
         ],
         "h04": [
-          -8,
-          2
+          -7,
+          -1
         ],
         "h05": [
-          -7,
-          4
+          -6,
+          1
         ]
       },
       "source_rect": [
@@ -2286,7 +2706,21 @@
           128
         ]
       },
-      "reference_pelvis_y": 144
+      "reference_pelvis_y": 144,
+      "previous_head_fits": {
+        "h01": [
+          -6,
+          4
+        ],
+        "h04": [
+          -8,
+          2
+        ],
+        "h05": [
+          -7,
+          4
+        ]
+      }
     },
     {
       "pose": 29,
@@ -2330,16 +2764,16 @@
       "root_offset_y": 0,
       "head_fits": {
         "h01": [
-          -9,
-          3
+          -8,
+          0
         ],
         "h04": [
-          -11,
-          1
+          -10,
+          -2
         ],
         "h05": [
-          -10,
-          3
+          -9,
+          0
         ]
       },
       "source_rect": [
@@ -2366,7 +2800,21 @@
           111
         ]
       },
-      "reference_pelvis_y": 144
+      "reference_pelvis_y": 144,
+      "previous_head_fits": {
+        "h01": [
+          -9,
+          3
+        ],
+        "h04": [
+          -11,
+          1
+        ],
+        "h05": [
+          -10,
+          3
+        ]
+      }
     }
   ],
   "weapon_mode": "NSO source rasters and event order; no rotations or synthesized weapon views",
@@ -2390,17 +2838,8 @@
     "native_span": 114,
     "method": "Whole-sheet LANCZOS at 114/229, then extract measured rectangles; all poses share one pixel phase."
   },
-  "weapon_action_offset": {
-    "244": [
-      -4,
-      5
-    ],
-    "267": [
-      -2,
-      3
-    ]
-  },
-  "weapon_fit_note": "Native XY corrections after v1 placement: 244 bridges the smaller fist between blade/hilt; 267 centers the bow gap on the smaller fist. 268 keeps balanced grip/string translation; rasters are unchanged.",
+  "weapon_action_offset": {},
+  "weapon_fit_note": "Fixed PNG sockets: sword244(38,10), ready bow267(60,70), drawn bow268(60,72) and string(5,71), release269(34,79). Re-measured fists P17/P18/P26/P27; zero extra action translation. 268 balances both actual hand targets, residual <=3px per axis within the palms; never cancel corrections in socket diagnostics.",
   "weapon_back_note": "Idle sword and bow follow measured v5 neck +1Y with the same socket in both frames. Sword idle socket(-40,+3), bow(-52,-42). Other poses retain measured source hand/hip fitting.",
   "continuity_note": "v5 idle replaces both old frames for all four outfits, source feet identical at Y180..228. Head/weapon follow native neck(97,98)->(97,99). Run retains source order and calibrated per-head Y range<=2px.",
   "pixel_quality": {
@@ -2469,5 +2908,6 @@
       }
     ],
     "note": "Measured v5 source; source neck delta +1Y maps to +1 nativeY. One local pixel phase and fixed translation for every idle/outfit. No independent pose normalization."
-  }
+  },
+  "head_fit_review": "Revision5: all26 poses x H01/H04/H05 reviewed against marked native collar/skin contact and visible body pixels. previous_head_fits records revision4 for before/after sheets. Run heads move forward1..2px with per-head Y continuity<=2px. Deep back poses rise2..3px; limited neck coverage poses retain a safe join rather than share one offset."
 }

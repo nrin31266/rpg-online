@@ -157,7 +157,10 @@ def neck_metrics(body,head_id,heads):
     skin=Image.new('L',(SIZE,SIZE));skin.putdata([255 if a and r>100 and r>g*1.15 and g>b*1.1 else 0 for r,g,b,a in head_layer.get_flattened_data()])
     contact=ImageChops.multiply(skin,body['layer'].getchannel('A'))
     x,y=body['neck'];region=contact.crop((x-16,y-8,x+12,y+16))
-    return dict(xy=xy,skin_body_contact_pixels=sum(bool(a) for a in region.get_flattened_data()),chin_depth=xy[1]+head.height-1-y)
+    visible=ImageChops.subtract(body['layer'].getchannel('A'),head_layer.getchannel('A')).crop((x-19,y-6,x+19,y+20))
+    return dict(xy=xy,skin_body_contact_pixels=sum(bool(a) for a in region.get_flattened_data()),
+                contact_row_width=max(sum(bool(a) for a in region.crop((0,row,28,row+1)).get_flattened_data()) for row in range(24)),
+                visible_body_neck_roi_pixels=sum(bool(a) for a in visible.get_flattened_data()),chin_depth=xy[1]+head.height-1-y)
 
 
 def foot_metrics(body):
@@ -241,11 +244,11 @@ def render_pose(body,head_id,heads,frame,nso,branch='stand'):
             layer.alpha_composite(sprite,tuple(xy[i]+offset[i] for i in (0,1)))
             place=dict(role=role,image=draw['image'],xy=xy,size=list(sprite.size),correction_xy=delta)
             if role=='weapon-action' and (slot:=animation.WEAPON_HAND_SLOTS.get(draw['image'])):
-                effective_slot=[slot[i]-delta[i] for i in (0,1)]
-                place['grip_slot']=effective_slot
-                place['grip_error']=[xy[i]+effective_slot[i]-body['hands']['b'][i] for i in (0,1)]
+                place['grip_slot']=list(slot)
+                place['grip_error']=[xy[i]+slot[i]-body['hands']['b'][i] for i in (0,1)]
                 if draw['image']==268:
-                    place['string_error']=[xy[i]+(-4,71)[i]-body['hands']['a'][i] for i in (0,1)]
+                    place['string_slot']=list(animation.BOW_STRING_SLOT)
+                    place['string_error']=[xy[i]+animation.BOW_STRING_SLOT[i]-body['hands']['a'][i] for i in (0,1)]
             placements.append(place)
     weapon_draw('weapon-back')
     layer.alpha_composite(image,offset)
@@ -287,6 +290,54 @@ def quality_audit(bodies,heads,nso,reference,path):
     board.save(path)
 
 
+def fit_review(bodies,heads,nso,reference,out):
+    records=[]
+    def previous(body):
+        return dict(body,entry=dict(body['entry'],head_fits=body['entry']['previous_head_fits']))
+    def cross(image,point,color):
+        x,y=point;draw=ImageDraw.Draw(image)
+        draw.line((x-2,y,x+2,y),fill=color);draw.line((x,y-2,x,y+2),fill=color)
+    def panel(image,rect,scale):
+        crop=image.crop(rect);bg=Image.new('RGBA',crop.size,BG);bg.alpha_composite(crop)
+        return bg.convert('RGB').resize((crop.width*scale,crop.height*scale),Image.Resampling.NEAREST)
+    for hid in HEADS:
+        board=Image.new('RGB',(2048,7*350),BG);draw=ImageDraw.Draw(board)
+        for i,(pose,b) in enumerate(bodies.items()):
+            old=previous(b);before=neck_metrics(old,hid,heads);after=neck_metrics(b,hid,heads)
+            delta=[after['xy'][axis]-before['xy'][axis] for axis in (0,1)]
+            nx,ny=b['neck'];rect=(nx-32,ny-42,nx+32,ny+30);x,y=i%4*512,i//4*350
+            original,_=actor(old,hid,heads);current,xy=actor(b,hid,heads)
+            anchor=heads[f'h{hid:02}-{b["entry"]["variant"]}'][1]
+            cross(current,b['neck'],'#ffd37b');cross(current,[xy[a]+anchor[a] for a in (0,1)],'#68e6ef')
+            board.paste(panel(original,rect,4),(x,y+28));board.paste(panel(current,rect,4),(x+256,y+28))
+            draw.text((x+4,y+3),f'P{pose:02} OLD / NEW dXY={delta}',font=FONT,fill='white')
+            draw.text((x+4,y+318),f'contact {before["skin_body_contact_pixels"]}>{after["skin_body_contact_pixels"]}; body {before["visible_body_neck_roi_pixels"]}>{after["visible_body_neck_roi_pixels"]}',font=FONT,fill='white')
+            records.append(dict(pose=pose,head=f'h{hid:02}',delta_xy=delta,before=before,after=after))
+        board.save(out/f'head-fit-h{hid:02}.png')
+    assert len(records)==78
+    weapon_records=[]
+    for kind,cases in (('sword',((14,244),(23,244))),('bow',((14,267),(23,267),(18,268),(27,268),(17,269),(26,269)))):
+        board=Image.new('RGB',(900,len(cases)*400),BG);draw=ImageDraw.Draw(board)
+        for row,(pose,wid) in enumerate(cases):
+            b=bodies[pose];branch='fly' if pose>=22 else 'stand';pid=0 if kind=='sword' else 16
+            sequence=nso.action(pid,*reference[:3],reference[4],branch)
+            frame=next(f for f in sequence if f['pose']==pose and any(d['role']=='weapon-action' and d['image']==wid for d in f['draws']))
+            current,places=render_pose(b,1,heads,frame,nso,branch);place=next(p for p in places if p['role']=='weapon-action')
+            old=Image.new('RGBA',current.size);old.alpha_composite(actor(previous(b),1,heads)[0],(64,30))
+            old_xy=b['entry']['previous_weapon_xy'][str(wid)];old.alpha_composite(nso.fragment(wid),tuple(old_xy[a]+(64,30)[a] for a in (0,1)))
+            marked=current.copy()
+            for side,slot in [('b',place['grip_slot'])]+([('a',place['string_slot'])] if wid==268 else []):
+                target=[b['hands'][side][a]+(64,30)[a] for a in (0,1)]
+                socket=[place['xy'][a]+slot[a]+(64,30)[a] for a in (0,1)]
+                ImageDraw.Draw(marked).line((*target,*socket),fill='#ff80bc')
+                cross(marked,target,'#ffd37b');cross(marked,socket,'#68e6ef')
+            for col,im in enumerate((old,current,marked)):board.paste(panel(im,(85,25,235,205),2),(col*300,row*400+35))
+            draw.text((4,row*400+5),f'P{pose:02}/{wid}: OLD | NEW | SOCKETS   XY {old_xy}>{place["xy"]}',font=FONT,fill='white')
+            weapon_records.append(dict(pose=pose,weapon=wid,before_xy=old_xy,after=place))
+        board.save(out/f'weapon-grip-{kind}.png')
+    write_json(out/'fit-review.json',dict(baseline_revision=4,revision=5,units='native density3 pixels; gold=body neck/hand, cyan=head anchor/fixed PNG socket, pink=grip residual',heads=records,weapons=weapon_records))
+
+
 def export(data,heads,bodies,weapons,out):
     out.mkdir(parents=True,exist_ok=True);slices=OUTPUT;slices.mkdir(parents=True,exist_ok=True);DIAGNOSTICS.mkdir(parents=True,exist_ok=True)
     atlas=Image.new('RGBA',(1152,960));front_atlas=Image.new('RGBA',(768,192));records=[];front_index=0
@@ -306,6 +357,8 @@ def export(data,heads,bodies,weapons,out):
         assert sprite.width<=152 and sprite.height<=120,('Weapon gutter',key)
         weapon_atlas.paste(sprite,xy)
         weapon_records[key]=dict(source_id=weapon['source_id'],source_file=weapon['file'],rect=[*xy,*sprite.size])
+        if slot:=animation.WEAPON_HAND_SLOTS.get(int(key)):weapon_records[key]['grip_slot']=list(slot)
+        if key=='268':weapon_records[key]['string_slot']=list(animation.BOW_STRING_SLOT)
     weapon_atlas.save(slices/'weapon-atlas.png')
     write_json(slices/'atlas.json',dict(revision=data['revision'],canvas=[192,192],root=[96,164],effective_body_scale=114/229,units='native pixels; top-left; rect=[x,y,width,height]',order=['weapon-back','body','head','front','weapon-action','vfx'],body_atlas='body-atlas.png',front_atlas='front-atlas.png',weapon_atlas='weapon-atlas.png',idle_source=data['idle_source'],pixel_quality=data['pixel_quality'],weapon_fit={k:data[k] for k in ('weapon_back_offset','weapon_back_note','weapon_action_offset','weapon_fit_note')},head_source='art/characters/player/head-anchors.json',poses=records,weapons=weapon_records))
     source_board(bodies,DIAGNOSTICS/'source-measurements.png');cut_audit(bodies,heads,DIAGNOSTICS/'cut-audit.png');layer_audit(bodies,heads,DIAGNOSTICS/'layer-audit.png')
@@ -396,6 +449,16 @@ def movies(data,heads,bodies,weapons,nso,reference,out):
                 ImageDraw.Draw(panel).text((10,5),caption,font=FONT,fill='white');frames.append(panel)
                 placement_records.append(dict(weapon=kind,branch=branch,step=index,pose=frame['pose'],placements=placements))
         animation.save_gif(out/f'{kind}-basic.gif',frames,140)
+        with Image.open(out/f'{kind}-basic.gif') as gif:
+            sheet=Image.new('RGB',(gif.width*3,(gif.height+28)*math.ceil(gif.n_frames/3)),BG)
+            draw=ImageDraw.Draw(sheet);elapsed=0
+            for index in range(gif.n_frames):
+                gif.seek(index);gif.load();duration=gif.info['duration']
+                x,y=index%3*gif.width,index//3*(gif.height+28)
+                draw.text((x+10,y+4),f'F{index+1:02} | t={elapsed}ms | hold={duration}ms',font=FONT,fill='white')
+                sheet.paste(gif.convert('RGB'),(x,y+28));elapsed+=duration
+            assert elapsed==len(frames)*140
+            sheet.save(out/f'{kind}-frames.png')
     write_json(out/'placements.json',placement_records)
     write_json(out/'motion.json',dict(samples=samples,sequences=sequence_records,timing=timings,scope='NSO source rasters and sample order; fixture timing/terrain only; borrowed-demo, no Unity runtime validation'))
 
@@ -427,7 +490,7 @@ def export_idles(data,heads,idle_outfits,nso,reference):
             assert all(f['sole_y']==164 and f['contact_pixels']>=3 for f in feet),('Idle soles',name,pose,feet)
             records.append(dict(outfit=name,pose=pose,rect=[x,0,192,192],source=body['idle_source'],source_rect=[pose*229,0,229,229],neck=body['neck'],heads=fits,feet=feet))
     atlas.save(target/'body-atlas.png')
-    write_json(target/'atlas.json',dict(revision=1,canvas=[192,192],root=[96,164],units='native pixels; top-left; rect/source_rect=[x,y,width,height]',source='HuyenLo_4Bo_8Idle_v5.zip',pixel_quality=data['pixel_quality'],poses=records))
+    write_json(target/'atlas.json',dict(revision=2,canvas=[192,192],root=[96,164],units='native pixels; top-left; rect/source_rect=[x,y,width,height]',source='HuyenLo_4Bo_8Idle_v5.zip',pixel_quality=data['pixel_quality'],poses=records))
     frames=[]
     for pose in (0,1):
         panel=Image.new('RGB',(960,720),BG);draw=ImageDraw.Draw(panel)
@@ -450,6 +513,7 @@ def main():
     export_idles(data,heads,idle_outfits,nso,reference)
     export(data,heads,bodies,weapons,PREVIEW)
     quality_audit(bodies,heads,nso,reference,PREVIEW/'pixel-quality.png')
+    fit_review(bodies,heads,nso,reference,PREVIEW)
     carry_audit(bodies,heads,nso,reference,DIAGNOSTICS/'carry-fit.png')
     movies(data,heads,bodies,weapons,nso,reference,PREVIEW)
     print('Built VoPhuc 26 poses x 3 heads, NSO sword/bow; preview only, no Unity import')

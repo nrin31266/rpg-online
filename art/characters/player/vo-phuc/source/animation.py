@@ -10,7 +10,8 @@ POSES = list(range(8))+list(range(12,30))
 GIF_SAMPLE_MS = 140
 BOW_STAND_LIFT = 0
 IDLE_POSES = [0]*5+[1]*10
-WEAPON_HAND_SLOTS = {244:(37,14),267:(58,76),268:(57,76),269:(34,79)}
+WEAPON_HAND_SLOTS = {244:(38,10),267:(60,70),268:(60,72),269:(34,79)}
+BOW_STRING_SLOT = (5,71)
 
 
 def isolate(image):
@@ -47,7 +48,7 @@ def weapon_placement(draw,entry,body,nso,root):
             if draw['image']==268:
                 string_hand=[root[i]-(96,164)[i]+body['hands']['a'][i] for i in (0,1)]
                 string_hand[1]-=draw.get('preview_bow_lift',0)
-                xy=[round((xy[i]+string_hand[i]-(-4,71)[i])/2) for i in (0,1)]
+                xy=[round((xy[i]+string_hand[i]-BOW_STRING_SLOT[i])/2) for i in (0,1)]
         else:xy=[xy[i]+body['hands'][side][i]-entry['reference_hands'][side][i] for i in (0,1)]
     return sprite,xy
 

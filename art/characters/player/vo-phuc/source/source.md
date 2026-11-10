@@ -1,4 +1,4 @@
-# Nguồn Võ Phục revision4
+# Nguồn Võ Phục revision5
 
 - **Asset/trạng thái:** `huyenlo-player-vo-phuc`, modified artwork, bộ người dùng chọn/chốt ngày2026-11-10:26 pose × H01/H04/H05, PNG và GIF demo. Chưa import hoặc nghiệm thu Unity.
 - **Tác giả/reviewer:** người dùng cung cấp/chọn thiết kế từ quy trình ChatGPT và là reviewer; Codex cắt, đo, phân lớp, căn và dựng demo bằng Python3.14.8/Pillow12.3.0. Không biết model/seed/job nguồn. Không gọi PixelLab/ImageGen trong fitting.

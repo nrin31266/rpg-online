@@ -17,6 +17,39 @@ class FitTests(unittest.TestCase):
     def setUpClass(cls):
         cls.data,cls.heads,cls.bodies,cls.weapons,cls.nso,cls.ref,cls.idle_outfits=fit.load()
 
+    def test_grip_measurement_uses_fixed_png_socket(self):
+        body=self.bodies[14]
+        frame=next(f for f in self.nso.action(0,*self.ref[:3],self.ref[4])
+                   if f['pose']==14 and any(d['role']=='weapon-action' for d in f['draws']))
+        _,places=fit.render_pose(body,1,self.heads,frame,self.nso)
+        place=next(p for p in places if p['role']=='weapon-action')
+        self.assertEqual(place['grip_slot'],list(fit.animation.WEAPON_HAND_SLOTS[place['image']]))
+        moved=deepcopy(body);moved['weapon_action_offset']['244']=[2,-1]
+        _,shifted=fit.render_pose(moved,1,self.heads,frame,self.nso)
+        other=next(p for p in shifted if p['role']=='weapon-action')
+        self.assertEqual(other['grip_slot'],place['grip_slot'])
+        self.assertEqual(other['grip_error'],[place['grip_error'][i]+[2,-1][i]-body['weapon_action_offset'].get('244',[0,0])[i] for i in (0,1)])
+
+    def test_all_78_neck_reviews_keep_contact_and_expose_deep_collars(self):
+        report=json.loads((fit.PREVIEW/'fit-review.json').read_text())
+        self.assertEqual(len(report['heads']),78)
+        improved=0
+        for rec in report['heads']:
+            p,h=rec['pose'],rec['head'];body=self.bodies[p]
+            after=fit.neck_metrics(body,int(h[1:]),self.heads)
+            self.assertEqual(after,rec['after'])
+            self.assertGreaterEqual(after['skin_body_contact_pixels'],4,(p,h))
+            self.assertGreaterEqual(after['contact_row_width'],2,(p,h))
+            delta=[body['entry']['head_fits'][h][i]-body['entry']['previous_head_fits'][h][i] for i in (0,1)]
+            self.assertEqual(delta,rec['delta_xy'])
+            gain=after['visible_body_neck_roi_pixels']-rec['before']['visible_body_neck_roi_pixels']
+            improved+=gain>0
+            if p in range(2,7):self.assertGreaterEqual(delta[0],1)
+            if p in (16,19,20,25,28,29):
+                self.assertLessEqual(delta[1],-2)
+                self.assertGreater(gain,0,(p,h))
+        self.assertGreaterEqual(improved,60)
+
     def test_idle_and_locomotion_attachment_continuity(self):
         for hid in fit.HEADS:
             self.assertEqual([fit.actor(self.bodies[1],hid,self.heads)[1][i]-fit.actor(self.bodies[0],hid,self.heads)[1][i] for i in (0,1)],[0,1])
@@ -218,8 +251,13 @@ class FitTests(unittest.TestCase):
                             self.assertEqual(self.nso.fragment(place['image']).getpixel(slot)[3],0)
                             x,y=[place['xy'][i]+slot[i] for i in (0,1)]
                             self.assertGreater(self.bodies[frame['pose']]['layer'].getpixel((x,y))[3],0)
-                            self.assertLessEqual(max(abs(n) for n in place['grip_error']),2)
-                            if 'string_error' in place:self.assertLessEqual(max(abs(n) for n in place['string_error']),2)
+                            self.assertEqual(slot,list(fit.animation.WEAPON_HAND_SLOTS[place['image']]))
+                            self.assertLessEqual(max(abs(n) for n in place['grip_error']),3 if place['image']==268 else 0)
+                            if 'string_error' in place:
+                                self.assertEqual(place['string_slot'],list(fit.animation.BOW_STRING_SLOT))
+                                self.assertLessEqual(max(abs(n) for n in place['string_error']),3)
+                                x,y=[place['xy'][i]+place['string_slot'][i] for i in (0,1)]
+                                self.assertGreater(self.bodies[frame['pose']]['layer'].getpixel((x,y))[3],0)
                 if pid==16:self.assertTrue(timing['release_steps'])
         for w in self.weapons.values():
             self.assertEqual(w['image'].tobytes(),self.nso.fragment(w['source_id']).tobytes())

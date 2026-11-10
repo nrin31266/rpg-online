@@ -1,6 +1,6 @@
 # Võ Phục — bộ nhân vật chốt và mẫu căn ráp
 
-**Revision4 — 2026-11-10.** Bộ dùng tiếp của Huyền Lộ:26 pose Võ Phục × H01/H04/H05, kiếm/cung và VFX NSO dùng tạm cho demo. Người dùng chọn bộ này để chốt vào dự án; các sửa kỹ thuật trong revision này có kiểm tự động và GIF bên dưới, chưa nghiệm thu Unity. Đây là full-body set, chưa đổi contract Armor/Pants hoặc chứng minh phối Upper/Lower.
+**Revision5 — 2026-11-10.** Bộ dùng tiếp của Huyền Lộ:26 pose Võ Phục × H01/H04/H05, kiếm/cung và VFX NSO dùng tạm cho demo. Người dùng chọn bộ này để chốt vào dự án; các sửa kỹ thuật trong revision này có kiểm tự động và GIF bên dưới, chưa nghiệm thu Unity. Đây là full-body set, chưa đổi contract Armor/Pants hoặc chứng minh phối Upper/Lower.
 
 ## File dùng tiếp
 
@@ -19,8 +19,10 @@
 - [So chất pixel với NSO mức3](demo/pixel-quality.png): cùng native192×192, bảng xem phóng nearest4×, không là bản downsample1× rồi phóng3×.
 - [Đứng → chạy → dừng](demo/idle-run-stop.gif): ba đầu, hai vũ khí, hai hướng; [chạy/nhảy/rơi/trúng đòn/chết](demo/movement.gif).
 - [Kiếm cơ bản](demo/sword-basic.gif), [cung cơ bản](demo/bow-basic.gif): H01, Stand/Fly, bù nhìn cùng nền, VFX/tên/impact nguồn.
+- Trải từng frame GIF: [kiếm](demo/sword-frames.png), [cung](demo/bow-frames.png), đọc trái→phải rồi xuống hàng; giữ nguyên ảnh2×, ghi thời điểm và thời gian giữ frame. Frame lặp liền nhau trong GIF được gộp theo duration.
 - Đủ26 pose: [H01](demo/full-26-poses.png), [H04](demo/h04-26-poses.png), [H05](demo/h05-26-poses.png); [bảng đánh dấu điểm native](demo/calibration.png).
 - [placements.json](demo/placements.json), [motion.json](demo/motion.json) lưu các vị trí và sample thực của demo; không là timeline damage gameplay.
+- So cổ/đầu trước→sau, đủ26 pose mỗi kiểu: [H01](demo/head-fit-h01.png), [H04](demo/head-fit-h04.png), [H05](demo/head-fit-h05.png). Vàng là cổ thân, cyan là neo đầu; mỗi ô ghi contact và số pixel thân lộ trong ROI cố định. [Kiếm](demo/weapon-grip-sword.png), [cung](demo/weapon-grip-bow.png): cũ / mới / đánh dấu tay–socket; [fit-review.json](demo/fit-review.json) giữ toàn bộ số đo.
 
 ## Feedback đã xử lý
 
@@ -31,10 +33,10 @@
 | Đầu chìm/hở cổ hoặc dùng cùng XY | Correction riêng26 pose × ba đầu; kiểm da mặt–thân và xem sheet phóng nearest. Dáng quay lưng/cúi không dùng cùng X với Idle |
 | Chân đứng cao thấp hoặc trượt khi Idle | Hai đế được kiểm riêng ở Y164; P00/P01 v5 giữ nguyên vùng chân nguồn Y180–228; dùng cùng pha pixel khi thu nên chân không trượt. P15 chỉ hạ vùng giày/lower calf trái ảnh1 px và nối hàng đầu |
 | Chạy khác NSO, tự chế động tác kiếm | Giữ P02→P03→P04→P05→P06, độ nhấc chân `[0,-1,0,-6,0]`, P07−6; giữ sample/VFX/đòn nguồn, không thêm lấy kiếm hoặc xoay raster |
-| Cầm vào chuôi, cung lệch hoặc đeo cao | Căn vào khoảng trong suốt chừa tay; action244 bù(−4,+5),267 bù(−2,+3). Cung đeo theo socket cổ/lưng mới, không kéo theo offset thân NSO cũ |
+| Cầm vào chuôi, cung lệch hoặc đeo cao | Đo socket cố định trong khoảng trong suốt chừa tay, bỏ correction244/267 cũ. Kiếm P14/P23 dịch(+3,−1); cung ready hạ3 px, drawn căn hai nắm tay, release P17/P26 dịch(+2,+1). Carry giữ socket cổ/lưng |
 | Idle đầu/cung/kiếm giật | Thay cả hai Idle bằng v5, cổ native(97,98)→(97,99); đầu giữ nguyên hình và theo1 px Y. Carry kiếm/cung theo cùng socket cổ, bỏ offset NSO cũ làm kiếm giật3 px |
 | Đầu và thân khác chất pixel | Chín đầu,26 thân Võ Phục và8 Idle dùng chung một palette≤256 màu, alpha0/255, viền trong1 px; cùng canvas/PPU, không scale lại đầu. Nguồn đầu revision9 được giữ riêng để không lượng tử lặp khi build |
-| Chạy lắc đầu quá mạnh | Hiệu chỉnh Y đầu riêng từng kiểu, giảm biên độ chạy còn≤2 px; giữ góc mặt/X theo pose và contact cổ |
+| Chạy lắc đầu quá mạnh | Đưa đầu chạy về trước1–2 px, Y riêng từng kiểu/pose vẫn có biên độ≤2 px; giữ contact cổ và góc mặt |
 | GIF đầu nhấp nháy màu | Một palette chung cho từng GIF, no dithering; pixel đầu tương ứng giữa hai Idle được kiểm RGB giống nhau sau dịch1 px |
 | Dọn bản cũ | Xóa v1, brief vũ khí cũ, master thân cũ và preview tạm; gộp nguồn/script/số đo vào `source/`, nguồn đầu tại `art/characters/head-references/`. Giữ nguyên `nso/character` và các master NSO |
 
@@ -51,7 +53,7 @@ Native **192×192**, root **(96,164)**, PPU96; mức3 không nhân tọa độ t
 - `headXY = nativeNeck + headFit[headId] − headAnchor`. Head anchors nằm ở file đầu hiện hành; correction được lưu riêng từng kiểu/pose, không scale/biến dạng đầu. PNG đầu được export lại màu/viền từ native revision9, alpha/kích thước/neo giữ nguyên.
 - P00/P01 dùng cùng biểu cảm Idle; cổ nguồn(114,87)→(114,88), native(97,98)→(97,99). Nhịp review nguồn P00×5 rồi P01×10 tại sample100 ms. Không nén cơ học thêm lên artwork v5.
 - Carry cung: `bowXY = nativeNeck + (−52,−42)`. Kiếm Idle: `swordXY = nativeNeck + (−40,+3)`; các pose khác giữ source XY và correction Y hông. Không theo hair bbox hoặc raw offset thế giới của thân NSO cũ.
-- Action giữ nguyên PNG/góc nguồn; `hands a/b` theo semantics nguồn, không theo trái/phải ảnh. P15/P16/P24/P25 dùng tay trước `a` cho đường chém. Cung268 cân bằng hai điểm cầm/kéo dây bằng phép dịch; sai số mỗi chiều≤2 px ở sample cơ bản, không khớp từng ngón tuyệt đối.
+- Action giữ nguyên PNG/góc nguồn; `hands a/b` theo semantics nguồn, không theo trái/phải ảnh. P15/P16/P24/P25 dùng tay trước `a` cho đường chém. Socket cố định trong PNG:244(38,10),267(60,70),268(60,72),269(34,79); điểm kéo dây268(5,71). Cung268 cân bằng hai nắm tay bằng phép dịch, sai số mỗi chiều≤3 px trong vùng bàn tay ở sample cơ bản; các socket còn lại trùng điểm tay. Chẩn đoán dùng socket gốc cố định, không trừ correction khỏi socket để tự triệt sai số.
 
 Thứ tự lớp: **carry → body → head → front → action weapon → VFX/tên/impact**. P19/P28 cho cẳng tay giơ cao trước mặt; P12/P21 cho bàn tay/cẳng tay trước tóc. Các pose khác `front_rect=null`. Mirror toàn composition đúng một lần, gồm cả socket/weapon/VFX, không mirror chữ hoặc root physics. Bốn raster lộn P08–P11 NSO gộp thân cam không thuộc bộ26 pose này.
 
@@ -73,8 +75,8 @@ python -m unittest discover -s art/characters/player/vo-phuc/source/tests -v
 python tools/check_doc_links.py
 ```
 
-Python3.14.8/Pillow12.3.0; dựng trên nền37021fa. Regression kiểm12 ca, gồm78 tổ hợp đầu, đủ pixel nguồn/chi trước, từng đế, palette/alpha, atlas ráp lại trùng pixel, weapon atlas nguyên pixel, sample nguồn, khoảng tay/string, Idle/carry liên tục và màu GIF. Builder đọc lại tổng duration GIF. Chỉ PNG/metadata/demo local; chưa import hoặc kiểm camera/feel/physics trong Unity. Pha Fly cao36 px và đường nhảy/chết là fixture theo source, không là simulation game.
+Python3.14.8/Pillow12.3.0; dựng trên nền37021fa. Regression kiểm14 ca, gồm78 tổ hợp đầu, đủ pixel nguồn/chi trước, từng đế, palette/alpha, atlas ráp lại trùng pixel, weapon atlas nguyên pixel, sample nguồn, khoảng tay/string, Idle/carry liên tục và màu GIF. Builder đọc lại tổng duration GIF. Chỉ PNG/metadata/demo local; chưa import hoặc kiểm camera/feel/physics trong Unity. Pha Fly cao36 px và đường nhảy/chết là fixture theo source, không là simulation game.
 
-Rà soát local ngày2026-11-10 sau khi gộp nguồn: xem cả ba sheet26 pose, phóng chi trước P12/P19/P21/P28 và các frame Idle→chạy→dừng, nhảy/rơi, kiếm/cung Stand/Fly. Giữ fitting revision4 sau vòng đối chiếu này; không thấy lỗi crop/đứt cổ mới cần dịch thêm.12 regression fitting và22 kiểm compositor NSO đều đạt; kiểm19 file Unity không lỗi/cảnh báo, không thay thế kiểm import/runtime. Nguồn giao gốc vẫn kiểm hash nguyên byte khi build; references NSO không thay đổi.
+Rà soát revision5 ngày2026-11-10 theo feedback: đo lại đủ78 tổ hợp, đổi69 vị trí;64 tổ hợp lộ thêm thân/cổ trong cùng ROI. Chạy đưa đầu về trước1–2 px; P16/P19/P20/P25/P28/P29 nâng2–3 px, giữ contact da–thân≥4 pixel và hàng tiếp xúc rộng≥2 pixel. Các thế ít cổ dự trữ giữ mức dịch nhỏ hoặc vị trí cũ sau so sánh; không nâng đồng loạt để tạo khoảng hở. Sheet trước/sau và số đo bên dưới ghi cả những thế giữ nguyên.14 regression fitting đạt; nguồn giao gốc vẫn kiểm hash nguyên byte khi build; references NSO không thay đổi.
 
 Nguồn/quyền: [source.md của bộ](source/source.md), [đầu](../source.md), [NSO borrowed-demo](../../../../art-source/references/nso/SOURCE.md). Quyền phát hành asset mượn chưa được xác minh.

@@ -10,3 +10,5 @@ Ngày2026-11-10 người dùng chọn Idle v5 thay cả hai Idle cũ cho Võ Ph�
 Giữ nguyên hai PNG nguồn v5 trong `originals/idles-v5/`; crop local229×229 và thu một lần về114×114, alpha0/255, translation cố định(40,55). Cổ native(97,98)→(97,99). Chân nguồn Y180–228 trùng pixel, output cũng giữ nguyên chân. Đầu giữ nguyên alpha/kích thước/neo, hạ1 px; kiếm/cung theo cùng cổ. Không nén thêm thân, không auto-center/scale mỗi frame, không nội suy ảnh để giả chuyển động.
 
 Chín đầu,26 thân Võ Phục và tám Idle dùng một palette≤256 màu cùng viền trong1 px, không dithering. Đây là nguồn mật độ3/canvas192 theo chuẩn NSO đã chọn, không phải ảnh chia3 rồi nearest×3. Chất nét có giới hạn từ artwork người dùng cung cấp; chưa là nghiệm thu camera/feel trong Unity.
+
+Căn đầu theo Võ Phục revision5: Idle đưa đầu(+1,−1) native so revision4 cho cả ba kiểu, vẫn theo cổ1 px giữa P00/P01; atlas metadata revision2.
