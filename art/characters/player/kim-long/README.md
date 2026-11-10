@@ -1,6 +1,8 @@
 # Kim Long — bộ ráp đủ26 pose
 
-**Revision1 — 2026-11-10.** Trang phục người dùng chọn, ráp với H01/H04/H05 ở mật độ pixel3; dùng chung kiếm/cung NSO đã sửa khe cầm và VFX nguồn với [Võ Phục](../vo-phuc/README.md). Không dùng các mẫu vũ khí mới. Đây là full-body art fixture, chưa nghiệm thu Unity hoặc phối Upper/Lower.
+**Revision2 — 2026-11-11.** Trang phục người dùng chọn, ráp với H01/H04/H05 ở mật độ pixel3; dùng chung kiếm/cung NSO đã sửa khe cầm và VFX nguồn với [Võ Phục](../vo-phuc/README.md). Không dùng các mẫu vũ khí mới. Đây là full-body art fixture, chưa nghiệm thu Unity hoặc phối Upper/Lower.
+
+**Sửa Idle — 2026-11-11:** hạ đầu2 px ở P00/P01 đồng đều cả bốn bộ. Cùng đầu dùng cùng XY và chiều cao; thân/chân nguồn giữ nguyên. Đã kiểm không còn lỗ alpha kín giữa cằm/cổ áo, không chỉ đếm pixel chạm. P01 vẫn theo cổ+1Y.
 
 - [body-atlas.png](body-atlas.png):26 thân,1152×960, ô192×192; [front-atlas.png](front-atlas.png): bốn lớp tay trước đầu + sáu mask bàn tay trước vũ khí.
 - [atlas.json](atlas.json): rect, root(96,164), cổ/hông/tay, XY riêng cho ba đầu và đường dẫn tới [atlas vũ khí chung](../vo-phuc/weapon-atlas.png). Dùng [đầu hiện hành](../head-anchors.json) nguyên pixel/màu/anchor, không copy atlas đầu hoặc vũ khí.
@@ -13,7 +15,7 @@
 
 P17 bổ sung hai pixel đế bằng pixel hàng kề để chân có ba pixel chạm đất. P27 dùng điểm tiếp xúc ngón trong cho grip/string; mask vẫn giữ tâm và đủ bàn tay gốc.
 
-Palette mỗi bộ≤256 màu, giữ nguyên93 màu đầu đã duyệt, alpha0/255 và viền trong1 px; cùng mật độ/canvas với Võ Phục. Các palette thân có thể khác [fixture tám Idle cũ](../idle/README.md); atlas bộ này là output hiện hành.
+Palette mỗi bộ≤256 màu, giữ nguyên93 màu đầu đã duyệt, alpha0/255 và viền trong1 px; cùng mật độ/canvas với Võ Phục. Palette chỉ lấy thân của chính bộ, giữ tối đa8 màu ngọc/mắt xanh nhỏ; atlas bộ này là output hiện hành. Fixture tám Idle cũ đã bỏ.
 
 Kiếm/cung dùng socket/mask và thứ tự lớp theo [công thức Võ Phục](../vo-phuc/README.md#công-thức-ráp); cung kéo cân bằng hai tay với sai số≤3 px mỗi chiều trong bàn tay. Giữ nguyên thứ tự pose và sample nguồn NSO; chỉ căn vị trí theo thân mới. Đường nhảy/rơi/hit/death và nhịp GIF là fixture xem art, không chứng minh feel hoặc simulation game.
 

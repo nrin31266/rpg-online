@@ -1,5 +1,5 @@
 {
-  "revision": 6,
+  "revision": 7,
   "canvas": [
     192,
     192
@@ -129,32 +129,32 @@
         "h01": {
           "xy": [
             50,
-            30
+            32
           ],
-          "skin_body_contact_pixels": 24,
-          "contact_row_width": 8,
-          "visible_body_neck_roi_pixels": 623,
-          "chin_depth": 2
+          "skin_body_contact_pixels": 54,
+          "contact_row_width": 12,
+          "visible_body_neck_roi_pixels": 586,
+          "chin_depth": 4
         },
         "h04": {
           "xy": [
             40,
-            26
+            28
           ],
-          "skin_body_contact_pixels": 13,
-          "contact_row_width": 7,
-          "visible_body_neck_roi_pixels": 633,
-          "chin_depth": 2
+          "skin_body_contact_pixels": 39,
+          "contact_row_width": 12,
+          "visible_body_neck_roi_pixels": 602,
+          "chin_depth": 4
         },
         "h05": {
           "xy": [
             54,
-            39
+            41
           ],
-          "skin_body_contact_pixels": 31,
-          "contact_row_width": 10,
-          "visible_body_neck_roi_pixels": 618,
-          "chin_depth": 2
+          "skin_body_contact_pixels": 62,
+          "contact_row_width": 13,
+          "visible_body_neck_roi_pixels": 579,
+          "chin_depth": 4
         }
       },
       "feet": [
@@ -252,32 +252,32 @@
         "h01": {
           "xy": [
             50,
-            31
+            33
           ],
-          "skin_body_contact_pixels": 33,
-          "contact_row_width": 10,
-          "visible_body_neck_roi_pixels": 631,
-          "chin_depth": 2
+          "skin_body_contact_pixels": 67,
+          "contact_row_width": 13,
+          "visible_body_neck_roi_pixels": 592,
+          "chin_depth": 4
         },
         "h04": {
           "xy": [
             40,
-            27
+            29
           ],
-          "skin_body_contact_pixels": 21,
-          "contact_row_width": 9,
-          "visible_body_neck_roi_pixels": 644,
-          "chin_depth": 2
+          "skin_body_contact_pixels": 50,
+          "contact_row_width": 13,
+          "visible_body_neck_roi_pixels": 610,
+          "chin_depth": 4
         },
         "h05": {
           "xy": [
             54,
-            40
+            42
           ],
-          "skin_body_contact_pixels": 41,
-          "contact_row_width": 11,
-          "visible_body_neck_roi_pixels": 626,
-          "chin_depth": 2
+          "skin_body_contact_pixels": 75,
+          "contact_row_width": 13,
+          "visible_body_neck_roi_pixels": 585,
+          "chin_depth": 4
         }
       },
       "feet": [
@@ -2991,7 +2991,7 @@
         60,
         33
       ],
-      "edited_source": "art/characters/player/vo-phuc/source/weapon-repairs/244.png",
+      "edited_source": "art/characters/player/source/weapon-repairs/244.png",
       "hand_front_after_weapon": true,
       "grip_slot": [
         38,
@@ -3057,7 +3057,7 @@
         84,
         102
       ],
-      "edited_source": "art/characters/player/vo-phuc/source/weapon-repairs/267.png",
+      "edited_source": "art/characters/player/source/weapon-repairs/267.png",
       "hand_front_after_weapon": true,
       "grip_slot": [
         60,
@@ -3073,7 +3073,7 @@
         66,
         120
       ],
-      "edited_source": "art/characters/player/vo-phuc/source/weapon-repairs/268.png",
+      "edited_source": "art/characters/player/source/weapon-repairs/268.png",
       "hand_front_after_weapon": true,
       "grip_slot": [
         60,
@@ -3093,7 +3093,7 @@
         39,
         120
       ],
-      "edited_source": "art/characters/player/vo-phuc/source/weapon-repairs/269.png",
+      "edited_source": "art/characters/player/source/weapon-repairs/269.png",
       "hand_front_after_weapon": true,
       "grip_slot": [
         34,

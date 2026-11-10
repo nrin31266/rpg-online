@@ -1,5 +1,5 @@
 {
-  "revision": 1,
+  "revision": 2,
   "canvas": [
     192,
     192
@@ -35,7 +35,7 @@
     ],
     "outline_width": 1,
     "head_source": "art/characters/head-references/native-r9",
-    "method": "Native density3 canvas; approved nine head images/colors/anchors unchanged. One <=256-color palette per outfit, reserving approved head colors; binary alpha, one inside outline, no dithering. No extra downsample/upscale."
+    "method": "Native density3 canvas; approved nine head images/colors/anchors unchanged. Per-outfit body palette reserves93 head colors and up to8 cyan gem/eagle-eye colors, <=256 total. Binary alpha, one inside outline, no dithering. No extra downsample/upscale."
   },
   "weapon_fit": {
     "weapon_back_offset": {
@@ -129,32 +129,32 @@
         "h01": {
           "xy": [
             50,
-            30
+            32
           ],
-          "skin_body_contact_pixels": 23,
-          "contact_row_width": 8,
-          "visible_body_neck_roi_pixels": 707,
-          "chin_depth": 2
+          "skin_body_contact_pixels": 58,
+          "contact_row_width": 12,
+          "visible_body_neck_roi_pixels": 651,
+          "chin_depth": 4
         },
         "h04": {
           "xy": [
             40,
-            26
+            28
           ],
-          "skin_body_contact_pixels": 11,
-          "contact_row_width": 6,
-          "visible_body_neck_roi_pixels": 728,
-          "chin_depth": 2
+          "skin_body_contact_pixels": 36,
+          "contact_row_width": 12,
+          "visible_body_neck_roi_pixels": 692,
+          "chin_depth": 4
         },
         "h05": {
           "xy": [
             54,
-            39
+            41
           ],
-          "skin_body_contact_pixels": 29,
-          "contact_row_width": 10,
-          "visible_body_neck_roi_pixels": 693,
-          "chin_depth": 2
+          "skin_body_contact_pixels": 65,
+          "contact_row_width": 13,
+          "visible_body_neck_roi_pixels": 629,
+          "chin_depth": 4
         }
       },
       "feet": [
@@ -252,32 +252,32 @@
         "h01": {
           "xy": [
             50,
-            31
+            33
           ],
-          "skin_body_contact_pixels": 33,
-          "contact_row_width": 9,
-          "visible_body_neck_roi_pixels": 713,
-          "chin_depth": 2
+          "skin_body_contact_pixels": 70,
+          "contact_row_width": 14,
+          "visible_body_neck_roi_pixels": 655,
+          "chin_depth": 4
         },
         "h04": {
           "xy": [
             40,
-            27
+            29
           ],
-          "skin_body_contact_pixels": 17,
-          "contact_row_width": 8,
-          "visible_body_neck_roi_pixels": 741,
-          "chin_depth": 2
+          "skin_body_contact_pixels": 46,
+          "contact_row_width": 13,
+          "visible_body_neck_roi_pixels": 698,
+          "chin_depth": 4
         },
         "h05": {
           "xy": [
             54,
-            40
+            42
           ],
-          "skin_body_contact_pixels": 40,
-          "contact_row_width": 10,
-          "visible_body_neck_roi_pixels": 698,
-          "chin_depth": 2
+          "skin_body_contact_pixels": 77,
+          "contact_row_width": 16,
+          "visible_body_neck_roi_pixels": 630,
+          "chin_depth": 4
         }
       },
       "feet": [
@@ -2991,7 +2991,7 @@
         60,
         33
       ],
-      "edited_source": "art/characters/player/vo-phuc/source/weapon-repairs/244.png",
+      "edited_source": "art/characters/player/source/weapon-repairs/244.png",
       "hand_front_after_weapon": true,
       "grip_slot": [
         38,
@@ -3057,7 +3057,7 @@
         84,
         102
       ],
-      "edited_source": "art/characters/player/vo-phuc/source/weapon-repairs/267.png",
+      "edited_source": "art/characters/player/source/weapon-repairs/267.png",
       "hand_front_after_weapon": true,
       "grip_slot": [
         60,
@@ -3073,7 +3073,7 @@
         66,
         120
       ],
-      "edited_source": "art/characters/player/vo-phuc/source/weapon-repairs/268.png",
+      "edited_source": "art/characters/player/source/weapon-repairs/268.png",
       "hand_front_after_weapon": true,
       "grip_slot": [
         60,
@@ -3093,7 +3093,7 @@
         39,
         120
       ],
-      "edited_source": "art/characters/player/vo-phuc/source/weapon-repairs/269.png",
+      "edited_source": "art/characters/player/source/weapon-repairs/269.png",
       "hand_front_after_weapon": true,
       "grip_slot": [
         34,

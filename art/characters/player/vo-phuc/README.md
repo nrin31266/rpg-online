@@ -1,6 +1,8 @@
 # Võ Phục — bộ nhân vật chốt và mẫu căn ráp
 
-**Revision6 — 2026-11-10.** Bộ dùng tiếp của Huyền Lộ:26 pose Võ Phục × H01/H04/H05, kiếm/cung và VFX NSO dùng tạm cho demo. Người dùng chọn bộ này để chốt vào dự án; các sửa kỹ thuật trong revision này có kiểm tự động và GIF bên dưới, chưa nghiệm thu Unity. Đây là full-body set, chưa đổi contract Armor/Pants hoặc chứng minh phối Upper/Lower.
+**Revision7 — 2026-11-11.** Bộ dùng tiếp của Huyền Lộ:26 pose Võ Phục × H01/H04/H05, kiếm/cung và VFX NSO dùng tạm cho demo. Người dùng chọn bộ này để chốt vào dự án; các sửa kỹ thuật trong revision này có kiểm tự động và GIF bên dưới, chưa nghiệm thu Unity. Đây là full-body set, chưa đổi contract Armor/Pants hoặc chứng minh phối Upper/Lower.
+
+**Sửa Idle — 2026-11-11:** hạ đầu2 px ở P00/P01 đồng đều cả bốn bộ. Cùng đầu dùng cùng XY và chiều cao; thân/chân nguồn giữ nguyên. Đã kiểm không còn lỗ alpha kín giữa cằm/cổ áo, không chỉ đếm pixel chạm. P01 vẫn theo cổ+1Y.
 
 ## File dùng tiếp
 
@@ -15,11 +17,11 @@
 
 ## GIF và sheet demo
 
-- **[Idle đứng yên riêng, lặp liên tục](demo/idle.gif)**: hai Idle v5, ba đầu H01/H04/H05; hàng trên kiếm, hàng dưới cung, bốn chu kỳ1,5 giây. Đầu và vũ khí hạ1 px theo cổ, chân cố định. [Idle cả bốn bộ](../idle/README.md) dùng cùng chất pixel.
+- **[Idle đứng yên riêng, lặp liên tục](demo/idle.gif)**: hai Idle v5, ba đầu H01/H04/H05; hàng trên kiếm, hàng dưới cung, bốn chu kỳ1,5 giây. Đầu và vũ khí hạ1 px theo cổ, chân cố định. [Idle cả bốn bộ](../four-outfits-idle.gif) dùng cùng chất pixel.
 - [So chất pixel với NSO mức3](demo/pixel-quality.png): cùng native192×192, bảng xem phóng nearest4×, không là bản downsample1× rồi phóng3×.
 - [Đứng → chạy → dừng](demo/idle-run-stop.gif): ba đầu, hai vũ khí, hai hướng; [chạy/nhảy/rơi/trúng đòn/chết](demo/movement.gif).
 - [Kiếm cơ bản](demo/sword-basic.gif), [cung cơ bản](demo/bow-basic.gif): H01, Stand/Fly, bù nhìn cùng nền, VFX/tên/impact nguồn.
-- [Sửa khe cầm kiếm/cung trước→sau](demo/weapon-repair.png): cùng XY và đầu, thêm vật liệu vào khe nguồn, bàn tay thật đè trước vũ khí; xem zoom10× bên phải. [Nguồn chỉnh và mask tay](source/weapon-repairs/README.md).
+- [Sửa khe cầm kiếm/cung trước→sau](demo/weapon-repair.png): cùng XY và đầu, thêm vật liệu vào khe nguồn, bàn tay thật đè trước vũ khí; xem zoom10× bên phải. [Nguồn chỉnh và mask tay](../source/weapon-repairs/README.md).
 - Trải từng frame GIF: [kiếm](demo/sword-frames.png), [cung](demo/bow-frames.png), đọc trái→phải rồi xuống hàng; giữ nguyên ảnh2×, ghi thời điểm và thời gian giữ frame. Frame lặp liền nhau trong GIF được gộp theo duration.
 - Đủ26 pose: [H01](demo/full-26-poses.png), [H04](demo/h04-26-poses.png), [H05](demo/h05-26-poses.png); [bảng đánh dấu điểm native](demo/calibration.png).
 - [placements.json](demo/placements.json), [motion.json](demo/motion.json) lưu các vị trí và sample thực của demo; không là timeline damage gameplay.
@@ -42,7 +44,7 @@
 | GIF đầu nhấp nháy màu | Một palette chung cho từng GIF, no dithering; pixel đầu tương ứng giữa hai Idle được kiểm RGB giống nhau sau dịch1 px |
 | Dọn bản cũ | Xóa v1, brief vũ khí cũ, master thân cũ và preview tạm; gộp nguồn/script/số đo vào `source/`, nguồn đầu tại `art/characters/head-references/`. Giữ nguyên `nso/character` và các master NSO |
 
-Bốn master hiện hành trong `selected/outfits/` đã thay đúng hai Idle bằng v5. Các24 pose còn lại giữ nguyên từng pixel từ bộ người dùng chọn; Võ Phục đã ráp đủ26 pose. [Hắc Giáp](../hac-giap/README.md), [Xích Diệm](../xich-diem/README.md), [Kim Long](../kim-long/README.md) cũng đã ráp đủ26 pose, đo riêng theo cùng công thức và dùng chung weapon atlas này. Nguồn giao gốc/20 vũ khí mới vẫn giữ nguyên để truy nguồn; hai Idle cũ không còn trong master/atlas đang dùng. Bản này dùng vũ khí NSO theo lựa chọn của người dùng.
+Bốn master hiện hành trong `selected/outfits/` đã thay đúng hai Idle bằng v5. Các24 pose còn lại giữ nguyên từng pixel từ bộ người dùng chọn; Võ Phục đã ráp đủ26 pose. [Hắc Giáp](../hac-giap/README.md), [Xích Diệm](../xich-diem/README.md), [Kim Long](../kim-long/README.md) cũng đã ráp đủ26 pose, đo riêng theo cùng công thức và dùng chung weapon atlas này. Tám PNG giao gốc outfit/Idle giữ nguyên để truy nguồn; gói20 vũ khí mới bị loại đã dọn; hai Idle cũ không còn trong master/atlas đang dùng. Bản này dùng vũ khí NSO theo lựa chọn của người dùng.
 
 ## Công thức ráp
 
@@ -72,9 +74,9 @@ Thứ tự lớp: **carry → body → head → front → action weapon → bàn
 ## Dựng và phạm vi kiểm
 
 ```sh
-python art/characters/player/vo-phuc/source/build.py
-python art/characters/player/vo-phuc/source/build_armors.py
-python -m unittest discover -s art/characters/player/vo-phuc/source/tests -v
+python -B art/characters/player/source/build.py
+python -B art/characters/player/source/build_armors.py
+python -B -m unittest discover -s art/characters/player/source/tests -v
 python tools/check_doc_links.py
 ```
 
@@ -82,4 +84,4 @@ Python3.14.8/Pillow12.3.0; dựng trên nền37021fa. Regression kiểm15 ca, g�
 
 Rà soát đầu revision5, nối khe vũ khí revision6 ngày2026-11-10 theo feedback: đo lại đủ78 tổ hợp, đổi69 vị trí;64 tổ hợp lộ thêm thân/cổ trong cùng ROI. Chạy đưa đầu về trước1–2 px; P16/P19/P20/P25/P28/P29 nâng2–3 px, giữ contact da–thân≥4 pixel và hàng tiếp xúc rộng≥2 pixel. Các thế ít cổ dự trữ giữ mức dịch nhỏ hoặc vị trí cũ sau so sánh; không nâng đồng loạt để tạo khoảng hở. Sheet trước/sau và số đo bên dưới ghi cả những thế giữ nguyên.15 regression fitting đạt; nguồn giao gốc vẫn kiểm hash nguyên byte khi build; references NSO không thay đổi.
 
-Nguồn/quyền: [source.md của bộ](source/source.md), [đầu](../source.md), [NSO borrowed-demo](../../../../art-source/references/nso/SOURCE.md). Quyền phát hành asset mượn chưa được xác minh.
+Nguồn/quyền: [source.md của bộ](../source/source.md), [đầu](../source.md), [NSO borrowed-demo](../../../../art-source/references/nso/SOURCE.md). Quyền phát hành asset mượn chưa được xác minh.

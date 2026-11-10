@@ -1,5 +1,5 @@
 {
-  "revision": 6,
+  "revision": 7,
   "canvas": [
     192,
     192
@@ -54,15 +54,15 @@
       "head_fits": {
         "h01": [
           -7,
-          -1
+          1
         ],
         "h04": [
           -9,
-          -3
+          -1
         ],
         "h05": [
           -8,
-          -1
+          1
         ]
       },
       "foot_rois": [
@@ -117,7 +117,8 @@
           -9,
           0
         ]
-      }
+      },
+      "head_fit_review": "2026-11-11: idle heads lowered2 native pixels equally across all four sets; fixed enclosed chin/collar gaps. Original body height/feet and +1Y breathing retained."
     },
     {
       "pose": 1,
@@ -162,15 +163,15 @@
       "head_fits": {
         "h01": [
           -7,
-          -1
+          1
         ],
         "h04": [
           -9,
-          -3
+          -1
         ],
         "h05": [
           -8,
-          -1
+          1
         ]
       },
       "foot_rois": [
@@ -225,7 +226,8 @@
           -9,
           0
         ]
-      }
+      },
+      "head_fit_review": "2026-11-11: idle heads lowered2 native pixels equally across all four sets; fixed enclosed chin/collar gaps. Original body height/feet and +1Y breathing retained."
     },
     {
       "pose": 2,
@@ -2907,7 +2909,8 @@
         ]
       }
     ],
-    "note": "Measured v5 source; source neck delta +1Y maps to +1 nativeY. One local pixel phase and fixed translation for every idle/outfit. No independent pose normalization."
+    "note": "Measured v5 source; source neck delta +1Y maps to +1 nativeY. One local pixel phase and fixed translation for every idle/outfit. No independent pose normalization.",
+    "head_fit_note": "All four outfits use identical idle XY per head: H01(50,32), H04(40,28), H05(54,41); P01 adds1Y. Lowered2px from2026-11-10 to close chin/collar holes; original body pixels/height unchanged."
   },
   "head_fit_review": "Revision5: all26 poses x H01/H04/H05 reviewed against marked native collar/skin contact and visible body pixels. previous_head_fits records revision4 for before/after sheets. Run heads move forward1..2px with per-head Y continuity<=2px. Deep back poses rise2..3px; limited neck coverage poses retain a safe join rather than share one offset."
 }

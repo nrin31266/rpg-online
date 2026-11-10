@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-11",
+  "status": "Four selected26-pose outfits with v5 idles; approved native heads; NSO sword/bow locked. Rejected new weapons and redundant previews removed.",
+  "archives": [
+    {
+      "archive": "Sprite_4Bo_DungAnhBanChon.zip",
+      "sha256": "16192e8c122743ee7a36edee166aeb22aa8d7f10c71b4f408fd9ec9e08bd4d58",
+      "files": {
+        "originals/outfits/VoPhuc.png": "b4025537a3fe1a6772055aeb7075d15a32d752ec346d9d15adab44da5f7c9c9c",
+        "originals/outfits/HacGiap.png": "d4c957bec8c4217de14b80166e703d0dfbd77d8109ade220c00d097f4d7c293c",
+        "originals/outfits/XichDiem.png": "2dc6ea599efe1d2e0ef68f4539415d01d1692e9e7ebaba1df6a7acc78ffac2d2",
+        "originals/outfits/KimLong.png": "8ccb717847e75200b0f0e9febfcb2bbf6e91622b41f2d3bf33e5ae15576c7deb"
+      },
+      "status": "Retained raw input PNGs unchanged; redundant combined previews/notes removed."
+    },
+    {
+      "archive": "HuyenLo_Weapons_Base20.zip",
+      "sha256": "40fcc95d8b0b63ad6a8d9568fb5880306a8d2fc75f76dab746187d5db9f5bca7",
+      "files": {},
+      "status": "Rejected by user; local extracted artwork removed2026-11-11; archive hash retained for history."
+    },
+    {
+      "archive": "HuyenLo_4Bo_8Idle_v5.zip",
+      "sha256": "ec1ff362c841c36657a54be79632882f7785b8fa7ac064b87cd90d9dd7dfec4b",
+      "files": {
+        "originals/idles-v5/HacGiap_Idle_P00-P01_v5.png": "9964fc4d681874ce344559427a818bac4ab2176251ccfc81d4481fb05c376632",
+        "originals/idles-v5/KimLong_Idle_P00-P01_v5.png": "6d9f124a31469f396457b17957b6bee52f617c08cc6f11bd014791860d51216a",
+        "originals/idles-v5/VoPhuc_Idle_P00-P01_v5.png": "215e2dff79eb2169a575d8191da72679a92b3b84965af4274e5ef855e2cd4160",
+        "originals/idles-v5/XichDiem_Idle_P00-P01_v5.png": "70c615f3f38e62b3a0b418ffc22312c7131f11297eea12a0911ce0a31abbdba4"
+      },
+      "status": "Retained raw input PNGs unchanged; redundant combined previews/notes removed."
+    }
+  ]
+}

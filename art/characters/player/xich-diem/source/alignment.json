@@ -1,5 +1,5 @@
 {
-  "revision": 1,
+  "revision": 2,
   "canvas": [
     192,
     192
@@ -54,15 +54,15 @@
       "head_fits": {
         "h01": [
           -7,
-          -1
+          1
         ],
         "h04": [
           -9,
-          -3
+          -1
         ],
         "h05": [
           -8,
-          -1
+          1
         ]
       },
       "foot_rois": [
@@ -118,7 +118,7 @@
           -1
         ]
       },
-      "head_fit_review": "Measured armor collar; tested native XY candidates, checked3 heads/contact/collar exposure; source run/attack posture retained."
+      "head_fit_review": "2026-11-11: idle heads lowered2 native pixels equally across all four sets; fixed enclosed chin/collar gaps. Original body height/feet and +1Y breathing retained."
     },
     {
       "pose": 1,
@@ -163,15 +163,15 @@
       "head_fits": {
         "h01": [
           -7,
-          -1
+          1
         ],
         "h04": [
           -9,
-          -3
+          -1
         ],
         "h05": [
           -8,
-          -1
+          1
         ]
       },
       "foot_rois": [
@@ -227,7 +227,7 @@
           -1
         ]
       },
-      "head_fit_review": "Measured armor collar; tested native XY candidates, checked3 heads/contact/collar exposure; source run/attack posture retained."
+      "head_fit_review": "2026-11-11: idle heads lowered2 native pixels equally across all four sets; fixed enclosed chin/collar gaps. Original body height/feet and +1Y breathing retained."
     },
     {
       "pose": 2,
@@ -2861,7 +2861,7 @@
     ],
     "outline_width": 1,
     "head_source": "art/characters/head-references/native-r9",
-    "method": "Native density3 canvas; approved nine head images/colors/anchors unchanged. One <=256-color palette per outfit, reserving approved head colors; binary alpha, one inside outline, no dithering. No extra downsample/upscale."
+    "method": "Native density3 canvas; approved nine head images/colors/anchors unchanged. Per-outfit body palette reserves93 head colors and up to8 cyan gem/eagle-eye colors, <=256 total. Binary alpha, one inside outline, no dithering. No extra downsample/upscale."
   },
   "idle_source": "originals/idles-v5",
   "idle_mapping": {
@@ -2914,7 +2914,8 @@
         ]
       }
     ],
-    "note": "Measured v5 source; source neck delta +1Y maps to +1 nativeY. One local pixel phase and fixed translation for every idle/outfit. No independent pose normalization."
+    "note": "Measured v5 source; source neck delta +1Y maps to +1 nativeY. One local pixel phase and fixed translation for every idle/outfit. No independent pose normalization.",
+    "head_fit_note": "All four outfits use identical idle XY per head: H01(50,32), H04(40,28), H05(54,41); P01 adds1Y. Lowered2px from2026-11-10 to close chin/collar holes; original body pixels/height unchanged."
   },
   "head_fit_review": "Revision1: measured26 armor poses x H01/H04/H05. Individual collar-safe XY; head/body skin contact>=6 pixels and contact row>=3. Run head Y range<=2px. previous_head_fits records the initial VoPhuc-derived placement for comparison, not an approved armor baseline.",
   "outfit_id": "XichDiem"

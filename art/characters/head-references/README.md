@@ -2,7 +2,7 @@
 
 Không import các sheet minh họa vào Unity; PNG đầu được chọn và quy tắc nguồn ở [art hiện hành](../player/source.md).
 
-Bộ dùng tiếp là **[Võ Phục đã chốt](../player/vo-phuc/README.md)**, kèm PNG/sheet/GIF và hướng dẫn ráp. [Nguồn bốn outfit/gói vũ khí mới](../player/vo-phuc/source/README.md) giữ nguyên để làm tiếp. V1, sheet thân cũ và brief vũ khí thử đã dọn theo yêu cầu ngày2026-11-10; không dùng lại chúng làm bản hiện hành.
+Bộ dùng tiếp là **[Võ Phục đã chốt](../player/vo-phuc/README.md)**, kèm PNG/sheet/GIF và hướng dẫn ráp. [Nguồn bốn outfit](../player/source/README.md) giữ các đầu vào được chọn; gói vũ khí mới bị loại đã dọn. V1, sheet thân cũ và brief vũ khí thử đã dọn theo yêu cầu ngày2026-11-10; không dùng lại chúng làm bản hiện hành.
 
 - **Nguồn đầu local:** [approved-head-designs-level3-source.png](approved-head-designs-level3-source.png), ảnh `codex-clipboard-8927b88d-6901-4908-ad8b-a833f6348006.png`, 1086×1448. Sáu kiểu/ba biểu cảm trong nguồn lịch sử; roster dùng tiếp chỉ H01/H04/H05. Tóc đen than, Hit mắt trắng/bóng mặt lạnh/tóc dựng theo hướng đã duyệt.
 - **Không dùng:** [inactive-h02-h03-h06-reference.png](inactive-h02-h03-h06-reference.png), một ảnh gộp tham chiếu từ chín PNG local đã bỏ. H02 tạm ngừng; H03/H06 loại khỏi bộ hoạt động. Không có PNG equip riêng cho ba kiểu này.

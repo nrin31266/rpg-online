@@ -1,0 +1,8 @@
+# Nguồn và phạm vi — nhân vật Huyền Lộ
+
+- **Asset/trạng thái:** Võ Phục/Hắc Giáp/Xích Diệm/Kim Long, mỗi bộ26 pose × H01/H04/H05; modified artwork, đã căn/kiểm local, chưa import hoặc nghiệm thu Unity.
+- **Tác giả/reviewer:** người dùng tạo/cung cấp/chọn thiết kế qua ChatGPT; model/seed/job không cung cấp. Codex cắt, đo, phân lớp và chuẩn pixel bằng Python/Pillow. Không gọi PixelLab/ImageGen trong đợt ráp này.
+- **Nguồn giữ lại:** [provenance.json](provenance.json) ghi hash ZIP và tám PNG giao gốc không thay đổi: bốn outfit từ `Sprite_4Bo_DungAnhBanChon.zip`, bốn strip Idle từ `HuyenLo_4Bo_8Idle_v5.zip`. Hai Idle cũ trong sheet giao gốc chỉ để truy nguồn; [master hiện hành](selected/outfits/README.md) đã thay bằng v5. ZIP `HuyenLo_Weapons_Base20.zip` bị người dùng loại; đã xóa artwork/metadata giải nén, giữ hash ZIP để ghi lịch sử. Combined Idle/preview/brief/notes trùng cũng đã dọn.
+- **Đầu:** [nguồn đầu](../source.md) revision10, chín PNG Idle/Action/Hit; giữ nguyên pixel/màu/alpha/kích thước/anchor đã duyệt ở cả bốn bộ, fitting chỉ đổi XY theo pose.
+- **Vũ khí borrowed-demo:** raster262/244/252/245/246/301/283/267/268/269 và timeline/VFX/arrow/bù nhìn theo [NSO SOURCE](../../../../art-source/references/nso/SOURCE.md). Sáu raster nguyên nguồn, bốn raster sửa khe tay giữ mọi pixel nguồn có alpha; [nguồn sửa](weapon-repairs/README.md). Quyền phát hành phần mượn chưa xác minh; không gọi là artwork tự vẽ Huyền Lộ.
+- **Cách xuất/kiểm:** [README](README.md) và [công thức Võ Phục](../vo-phuc/README.md#công-thức-ráp). Mỗi bộ giữ alignment/provenance cạnh output, nguồn master dùng chung tại đây. Giữ references NSO nguyên trạng. Chưa nghiệm thu Upper/Lower phối đồ, simulation/online, camera hoặc toàn bộ skill trong Unity.
