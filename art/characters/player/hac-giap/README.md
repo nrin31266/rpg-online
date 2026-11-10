@@ -1,6 +1,8 @@
 # Hắc Giáp — bộ ráp đủ26 pose
 
-**Revision2 — 2026-11-11.** Trang phục người dùng chọn, ráp với H01/H04/H05 ở mật độ pixel3; dùng chung kiếm/cung NSO đã sửa khe cầm và VFX nguồn với [Võ Phục](../vo-phuc/README.md). Không dùng các mẫu vũ khí mới. Đây là full-body art fixture, chưa nghiệm thu Unity hoặc phối Upper/Lower.
+**Revision3 — 2026-11-11.** Trang phục người dùng chọn, ráp với H01/H04/H05 ở mật độ pixel3; dùng chung kiếm/cung NSO đã sửa khe cầm và VFX nguồn với [Võ Phục](../vo-phuc/README.md). Không dùng các mẫu vũ khí mới. Đây là full-body art fixture, chưa nghiệm thu Unity hoặc phối Upper/Lower.
+
+**Căn chạy — 2026-11-11:** Giữ nguyên artwork26 pose; sửa độ nhấc P03/P05 và neo đầu chạy riêng ba kiểu. H04 có biên độY3 px để giữ cổ kín khi thân bay, bước liên tiếp vẫn≤2 px. [Bảng đo bốn bộ](../run-measurements.json), [sheet](../four-outfits-running.png) và [GIF kiếm/cung](../four-outfits-running.gif). Không chấm/sửa pixel giày.
 
 **Sửa Idle — 2026-11-11:** hạ đầu2 px ở P00/P01 đồng đều cả bốn bộ. Cùng đầu dùng cùng XY và chiều cao; thân/chân nguồn giữ nguyên. Đã kiểm không còn lỗ alpha kín giữa cằm/cổ áo, không chỉ đếm pixel chạm. P01 vẫn theo cổ+1Y.
 
@@ -11,9 +13,9 @@
 - Trải frame: [kiếm](demo/sword-frames.png), [cung](demo/bow-frames.png); số đo/correction: [đầu và grip](demo/fit-review.json), [placements](demo/placements.json), [motion](demo/motion.json).
 - [Nguồn và cách dựng](source/README.md); [so cả bốn bộ](../four-outfits.png), [Idle cả bốn](../four-outfits-idle.gif).
 
-Đo riêng toàn bộ26 hình, lấy đủ700 pixel core vượt ô cũ. Một scale114/229 cho cả bộ; không scale từng pose. Hai Idle v5 đứng cùng đếY164; đầu/carry hạ1 px theo cổ. Căn đầu theo cổ/tư thế từng kiểu, đủ78 tổ hợp, giữ tiếp xúc da–thân≥6 pixel và hàng tiếp xúc≥3 pixel; biên độY đầu chạy hiện0–1 px. P12/P19/P21/P28 chỉ đưa phần chi cần thiết trước đầu, không đưa cả áo đè lên mặt.
+Đo riêng toàn bộ26 hình, lấy đủ700 pixel core vượt ô cũ. Một scale114/229 cho cả bộ; không scale từng pose. Hai Idle v5 đứng cùng đếY164; đầu/carry hạ1 px theo cổ. Căn đầu theo cổ/tư thế từng kiểu, đủ78 tổ hợp, giữ tiếp xúc da–thân≥6 pixel và hàng tiếp xúc≥3 pixel; đầu chạy căn riêng theo cổ và kiểm bước XY giữa các frame, kể cả vòng P06→P02. P12/P19/P21/P28 chỉ đưa phần chi cần thiết trước đầu, không đưa cả áo đè lên mặt.
 
-Không sửa pixel thân; chỉ crop, chuẩn pixel và căn vị trí.
+Giữ pixel artwork nguồn; chỉ crop, chuẩn pixel và căn vị trí. Các sửa pixel thử trên giày đã bỏ toàn bộ.
 
 Palette mỗi bộ≤256 màu, giữ nguyên93 màu đầu đã duyệt, alpha0/255 và viền trong1 px; cùng mật độ/canvas với Võ Phục. Palette chỉ lấy thân của chính bộ, giữ tối đa8 màu ngọc/mắt xanh nhỏ; atlas bộ này là output hiện hành. Fixture tám Idle cũ đã bỏ.
 

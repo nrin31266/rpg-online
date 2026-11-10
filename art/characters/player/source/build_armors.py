@@ -33,6 +33,36 @@ def overview(sets):
             draw.text((col*384+5,0),slug,font=fit.FONT,fill='white')
         frames.append(board)
     fit.animation.save_gif(target/'four-outfits-idle.gif',[frames[p] for p in fit.animation.IDLE_POSES]*4,100)
+    frames=[]
+    run_report=dict(poses=list(range(2,7)),sample_ms=100,ground_y=164,
+                    nso_reference_ground_y=603,nso_reference_lower_bottom_y=[],outfits={})
+    _,_,_,_,nso,ref,_=base
+    for pose in range(2,7):
+        lower=next(d for d in nso.actor(pose,*ref[:2],weapon=12)['draws'] if d['role']=='lower')
+        run_report['nso_reference_lower_bottom_y'].append(lower['y']+nso.image_for(lower).getbbox()[3])
+    for slug,(_,heads,bodies,*_) in all_sets.items():
+        run_report['outfits'][slug]=dict(clearance_px=[164-bodies[p]['layer'].getbbox()[3] for p in range(2,7)],
+            heads={f'h{hid:02}':[fit.neck_metrics(bodies[p],hid,heads) for p in range(2,7)] for hid in fit.HEADS})
+    fit.write_json(target/'run-measurements.json',run_report)
+    sheet=Image.new('RGB',(1920,1640),fit.BG);sd=ImageDraw.Draw(sheet)
+    for pose in range(2,7):
+        board=Image.new('RGB',(1536,820),fit.BG);draw=ImageDraw.Draw(board)
+        for col,(slug,(_,heads,bodies,_,nso,ref,_)) in enumerate(all_sets.items()):
+            for row,weapon in enumerate((12,14)):
+                frame=nso.actor(pose,*ref[:2],weapon=weapon)
+                image,_=fit.render_pose(bodies[pose],1,heads,frame,nso)
+                bg=Image.new('RGBA',image.size,fit.BG);bg.alpha_composite(image)
+                tile=bg.crop((64,30,256,222)).resize((384,384),Image.Resampling.NEAREST).convert('RGB')
+                ImageDraw.Draw(tile).line((0,328,383,328),fill='#8291a5')
+                board.paste(tile,(col*384,row*410+24))
+                gap=run_report['outfits'][slug]['clearance_px'][pose-2]
+                draw.text((col*384+5,row*410),f'{slug} P{pose:02} gap{gap}px '+('sword' if row==0 else 'bow'),font=fit.FONT,fill='white')
+                if row==0:
+                    sheet.paste(tile,((pose-2)*384,col*410+24))
+                    sd.text(((pose-2)*384+5,col*410),f'{slug} P{pose:02} gap{gap}px',font=fit.FONT,fill='white')
+        frames.append(board)
+    sheet.save(target/'four-outfits-running.png')
+    fit.animation.save_gif(target/'four-outfits-running.gif',frames,100)
 
 
 def main():

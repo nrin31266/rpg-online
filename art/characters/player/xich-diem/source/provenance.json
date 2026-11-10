@@ -2,7 +2,7 @@
   "outfit": "XichDiem",
   "status": "modified user-selected artwork; local review; not imported",
   "master": "selected/outfits/XichDiem.png",
-  "master_sha256": "ebc048abf6d726c4c7e3e5067ec0af09cd6235a5c197f7baa39090b543d7bdc7",
+  "master_sha256": "c9266ffbc5ef6871408cd98984479c99ce9e6bfb334228d39a679fd9e34ba86c",
   "originals": "art/characters/player/source/provenance.json",
   "heads": "art/characters/player/head-anchors.json",
   "builder": "art/characters/player/source/build_armors.py",

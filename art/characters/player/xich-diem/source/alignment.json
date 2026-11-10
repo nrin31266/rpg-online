@@ -1,5 +1,5 @@
 {
-  "revision": 2,
+  "revision": 3,
   "canvas": [
     192,
     192
@@ -238,30 +238,30 @@
         229
       ],
       "neck": [
-        96,
+        82,
         88
       ],
       "hip": [
-        92,
+        78,
         165
       ],
       "hands": {
         "a": [
-          87,
-          127
+          66,
+          129
         ],
         "b": [
-          133,
-          123
+          121,
+          121
         ]
       },
       "neck_cut": [
         [
-          84,
+          70,
           82
         ],
         [
-          108,
+          94,
           96
         ]
       ],
@@ -284,18 +284,18 @@
         ]
       },
       "source_rect": [
-        493,
-        77,
-        618,
-        210
+        478,
+        72,
+        595,
+        217
       ],
       "source_core_bounds": [
-        497,
-        81,
-        614,
-        206
+        482,
+        76,
+        591,
+        213
       ],
-      "source_component_pixels": 8915,
+      "source_component_pixels": 9272,
       "old_grid_lost_pixels": 0,
       "reference_hands": {
         "a": [
@@ -322,8 +322,9 @@
           -1
         ]
       },
-      "head_fit_review": "Measured armor collar; tested native XY candidates, checked3 heads/contact/collar exposure; source run/attack posture retained. Run Y settled within the collar contact range, with measured wide-stride root lift; no pose resizing.",
-      "foot_rois": []
+      "head_fit_review": "2026-11-11: run clearance matches NSO [0,1,0,6,0]px; individual H01/H04/H05 collar fits, cyclic XY step<=2px, skin contact>=6px and row>=3px; no head scale/rotation. Original boot pixels retained.",
+      "foot_rois": [],
+      "artwork_patch": "originals/run-patches/XichDiem-P02-P06.png"
     },
     {
       "pose": 3,
@@ -334,30 +335,30 @@
         229
       ],
       "neck": [
-        100,
+        87,
         92
       ],
       "hip": [
-        104,
-        166
+        90,
+        173
       ],
       "hands": {
         "a": [
-          70,
-          137
+          57,
+          140
         ],
         "b": [
-          147,
-          123
+          153,
+          132
         ]
       },
       "neck_cut": [
         [
-          88,
+          75,
           86
         ],
         [
-          112,
+          99,
           100
         ]
       ],
@@ -367,31 +368,31 @@
       "root_offset_y": -1,
       "head_fits": {
         "h01": [
-          -5,
+          -3,
           0
         ],
         "h04": [
-          -10,
+          -5,
           -2
         ],
         "h05": [
-          -8,
-          0
+          -4,
+          -1
         ]
       },
       "source_rect": [
-        709,
-        77,
-        869,
-        211
+        696,
+        76,
+        861,
+        217
       ],
       "source_core_bounds": [
-        713,
-        81,
-        865,
-        207
+        700,
+        80,
+        857,
+        213
       ],
-      "source_component_pixels": 11153,
+      "source_component_pixels": 12339,
       "old_grid_lost_pixels": 0,
       "reference_hands": {
         "a": [
@@ -418,8 +419,9 @@
           -2
         ]
       },
-      "head_fit_review": "Measured armor collar; tested native XY candidates, checked3 heads/contact/collar exposure; source run/attack posture retained. Run Y settled within the collar contact range, with measured wide-stride root lift; no pose resizing.",
-      "foot_rois": []
+      "head_fit_review": "2026-11-11: run clearance matches NSO [0,1,0,6,0]px; individual H01/H04/H05 collar fits, cyclic XY step<=2px, skin contact>=6px and row>=3px; no head scale/rotation. Original boot pixels retained.",
+      "foot_rois": [],
+      "artwork_patch": "originals/run-patches/XichDiem-P02-P06.png"
     },
     {
       "pose": 4,
@@ -430,31 +432,31 @@
         229
       ],
       "neck": [
-        100,
-        91
+        99,
+        87
       ],
       "hip": [
-        97,
-        169
+        94,
+        163
       ],
       "hands": {
         "a": [
-          55,
-          105
+          71,
+          111
         ],
         "b": [
-          138,
-          123
+          155,
+          129
         ]
       },
       "neck_cut": [
         [
-          88,
-          85
+          87,
+          81
         ],
         [
-          112,
-          99
+          111,
+          95
         ]
       ],
       "front_polygons": [],
@@ -463,31 +465,31 @@
       "root_offset_y": 0,
       "head_fits": {
         "h01": [
-          -12,
+          -8,
           0
         ],
         "h04": [
-          -14,
+          -10,
           -2
         ],
         "h05": [
-          -13,
+          -9,
           0
         ]
       },
       "source_rect": [
-        955,
-        79,
-        1072,
-        210
+        970,
+        71,
+        1089,
+        215
       ],
       "source_core_bounds": [
-        959,
-        83,
-        1068,
-        206
+        974,
+        75,
+        1085,
+        211
       ],
-      "source_component_pixels": 8496,
+      "source_component_pixels": 8681,
       "old_grid_lost_pixels": 0,
       "reference_hands": {
         "a": [
@@ -514,8 +516,9 @@
           0
         ]
       },
-      "head_fit_review": "Measured armor collar; tested native XY candidates, checked3 heads/contact/collar exposure; source run/attack posture retained. Run Y settled within the collar contact range, with measured wide-stride root lift; no pose resizing.",
-      "foot_rois": []
+      "head_fit_review": "2026-11-11: run clearance matches NSO [0,1,0,6,0]px; individual H01/H04/H05 collar fits, cyclic XY step<=2px, skin contact>=6px and row>=3px; no head scale/rotation. Original boot pixels retained.",
+      "foot_rois": [],
+      "artwork_patch": "originals/run-patches/XichDiem-P02-P06.png"
     },
     {
       "pose": 5,
@@ -526,64 +529,64 @@
         229
       ],
       "neck": [
-        94,
-        93
+        109,
+        92
       ],
       "hip": [
-        92,
-        164
+        110,
+        173
       ],
       "hands": {
         "a": [
-          38,
-          119
+          56,
+          107
         ],
         "b": [
-          157,
-          124
+          180,
+          135
         ]
       },
       "neck_cut": [
         [
-          82,
-          87
+          97,
+          86
         ],
         [
-          106,
-          101
+          121,
+          100
         ]
       ],
       "front_polygons": [],
       "variant": "action",
       "pelvis_target_x": 93,
-      "root_offset_y": -2,
+      "root_offset_y": -6,
       "head_fits": {
         "h01": [
-          -8,
-          1
+          -6,
+          4
         ],
         "h04": [
-          -12,
-          -1
+          -8,
+          2
         ],
         "h05": [
-          -11,
-          1
+          -7,
+          4
         ]
       },
       "source_rect": [
-        1168,
-        74,
-        1322,
-        211
+        1185,
+        76,
+        1351,
+        217
       ],
       "source_core_bounds": [
-        1172,
-        78,
-        1318,
-        207
+        1189,
+        80,
+        1347,
+        213
       ],
-      "source_component_pixels": 10498,
+      "source_component_pixels": 12158,
       "old_grid_lost_pixels": 0,
       "reference_hands": {
         "a": [
@@ -610,8 +613,9 @@
           1
         ]
       },
-      "head_fit_review": "Measured armor collar; tested native XY candidates, checked3 heads/contact/collar exposure; source run/attack posture retained. Run Y settled within the collar contact range, with measured wide-stride root lift; no pose resizing.",
-      "foot_rois": []
+      "head_fit_review": "2026-11-11: run clearance matches NSO [0,1,0,6,0]px; individual H01/H04/H05 collar fits, cyclic XY step<=2px, skin contact>=6px and row>=3px; no head scale/rotation. Original boot pixels retained.",
+      "foot_rois": [],
+      "artwork_patch": "originals/run-patches/XichDiem-P02-P06.png"
     },
     {
       "pose": 6,
@@ -622,31 +626,31 @@
         229
       ],
       "neck": [
-        100,
-        80
+        102,
+        88
       ],
       "hip": [
-        96,
-        155
+        99,
+        170
       ],
       "hands": {
         "a": [
-          40,
-          103
+          62,
+          104
         ],
         "b": [
-          160,
-          116
+          150,
+          133
         ]
       },
       "neck_cut": [
         [
-          88,
-          74
+          90,
+          82
         ],
         [
-          112,
-          88
+          114,
+          96
         ]
       ],
       "front_polygons": [],
@@ -655,31 +659,31 @@
       "root_offset_y": 0,
       "head_fits": {
         "h01": [
-          -11,
+          -9,
           -1
         ],
         "h04": [
-          -13,
+          -11,
           -3
         ],
         "h05": [
-          -11,
+          -10,
           -1
         ]
       },
       "source_rect": [
-        38,
-        291,
-        177,
-        427
+        43,
+        301,
+        175,
+        444
       ],
       "source_core_bounds": [
-        42,
-        295,
-        173,
-        423
+        47,
+        305,
+        171,
+        440
       ],
-      "source_component_pixels": 10060,
+      "source_component_pixels": 9913,
       "old_grid_lost_pixels": 0,
       "reference_hands": {
         "a": [
@@ -706,8 +710,9 @@
           -2
         ]
       },
-      "head_fit_review": "Measured armor collar; tested native XY candidates, checked3 heads/contact/collar exposure; source run/attack posture retained. Run Y settled within the collar contact range, with measured wide-stride root lift; no pose resizing.",
-      "foot_rois": []
+      "head_fit_review": "2026-11-11: run clearance matches NSO [0,1,0,6,0]px; individual H01/H04/H05 collar fits, cyclic XY step<=2px, skin contact>=6px and row>=3px; no head scale/rotation. Original boot pixels retained.",
+      "foot_rois": [],
+      "artwork_patch": "originals/run-patches/XichDiem-P02-P06.png"
     },
     {
       "pose": 7,
@@ -2848,7 +2853,7 @@
   "weapon_action_offset": {},
   "weapon_fit_note": "Fixed PNG sockets: sword244(38,10), ready bow267(60,70), drawn bow268(60,72) and string(5,71), release269(34,79). Re-measured fists P17/P18/P26/P27; zero extra action translation. 268 balances both actual hand targets, residual <=3px per axis within the palms; never cancel corrections in socket diagnostics.",
   "weapon_back_note": "Idle sword and bow follow measured v5 neck +1Y with the same socket in both frames. Sword idle socket(-40,+3), bow(-52,-42). Other poses retain measured source hand/hip fitting.",
-  "continuity_note": "Idle v5 feet unchanged and attachments follow +1Y. Run P02/P03/P04/P05/P06 keeps original order, with measured wide-stride lift and per-head collar-fit Y corrections to reduce bounce without scaling individual poses.",
+  "continuity_note": "Idle v5 unchanged. P02-P06 retain NSO order; per-outfit run head XY envelopes<=2px and loop closure checked. Supplied run artwork normalized once into229px authoring cells using measured source landmarks; final shared114/229 native export.",
   "pixel_quality": {
     "density": 3,
     "palette_colors": 256,

@@ -90,14 +90,22 @@ class FitTests(unittest.TestCase):
         samples=fit.animation.motion_samples()
         self.assertEqual([v['pose'] for v in samples[:15]],[0]*5+[1]*10)
 
-    def test_all_four_selected_masters_replace_only_old_idles(self):
+    def test_selected_masters_replace_only_idles_and_six_selected_run_poses(self):
+        patches=json.loads((fit.HERE/'run-patches.json').read_text())
+        self.assertEqual({name:[p['pose'] for p in patch['poses']] for name,patch in patches.items()},
+                         {'XichDiem':[2,3,4,5,6],'KimLong':[6]})
         for name in fit.OUTFITS:
             master=Image.open(fit.HERE/'selected/outfits'/f'{name}.png').convert('RGBA')
             original=Image.open(fit.HERE/'originals/outfits'/f'{name}.png').convert('RGBA')
             idle=Image.open(fit.HERE/'originals/idles-v5'/f'{name}_Idle_P00-P01_v5.png').convert('RGBA')
             self.assertEqual(master.crop((0,0,458,229)).tobytes(),idle.tobytes())
-            for rect in ((458,0,1374,229),(0,229,1374,1145)):
-                self.assertEqual(master.crop(rect).tobytes(),original.crop(rect).tobytes())
+            unchanged=master.copy();expected=original.copy();expected.paste(idle,(0,0))
+            for patch in patches.get(name,{}).get('poses',[]):
+                index=fit.animation.POSES.index(patch['pose']);x,y=index%6*229,index//6*229
+                rect=(x,y,x+229,y+229)
+                self.assertIsNotNone(ImageChops.difference(master.crop(rect),original.crop(rect)).getbbox(),(name,patch['pose']))
+                unchanged.paste((0,0,0,0),rect);expected.paste((0,0,0,0),rect)
+            self.assertEqual(unchanged.tobytes(),expected.tobytes(),name)
             pair=self.idle_outfits[name]
             self.assertEqual(pair[0]['layer'].crop((0,148,192,192)).tobytes(),pair[1]['layer'].crop((0,148,192,192)).tobytes())
             for weapon in (12,14):

@@ -1,6 +1,6 @@
 {
   "date": "2026-11-11",
-  "status": "Four selected26-pose outfits with v5 idles; approved native heads; NSO sword/bow locked. Rejected new weapons and redundant previews removed.",
+  "status": "Four selected26-pose outfits with v5 idles and six supplied run patches; approved native heads; NSO sword/bow locked.",
   "archives": [
     {
       "archive": "Sprite_4Bo_DungAnhBanChon.zip",
@@ -29,6 +29,14 @@
         "originals/idles-v5/XichDiem_Idle_P00-P01_v5.png": "70c615f3f38e62b3a0b418ffc22312c7131f11297eea12a0911ce0a31abbdba4"
       },
       "status": "Retained raw input PNGs unchanged; redundant combined previews/notes removed."
+    },
+    {
+      "archive": "User attachments c29e6c17-e990-4cf2-a73a-20a91421bf5b (2026-11-11)",
+      "files": {
+        "originals/run-patches/XichDiem-P02-P06.png": "6bb5c3e1656f246ca7b3862ddc555350d10bde4d4c7e56ca55107a3229280a16",
+        "originals/run-patches/KimLong-P06.png": "885b1dda8bd9845f65e97cd99fc0797634f2ad75b5878663737139c3060becce"
+      },
+      "status": "Raw supplied red P02-P06 sheet and gold P06 retained unchanged; crop/scale/placement in run-patches.json."
     }
   ]
 }

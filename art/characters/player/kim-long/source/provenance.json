@@ -2,7 +2,7 @@
   "outfit": "KimLong",
   "status": "modified user-selected artwork; local review; not imported",
   "master": "selected/outfits/KimLong.png",
-  "master_sha256": "4ae71781cc0dab6389d6224fde69ca3b9bae023d1e4ba6fe3957eb6861e39680",
+  "master_sha256": "671ccfc41ac92f9930cb85bd91f714c4bdd4104b61bd75be70d3d4965fb34d5a",
   "originals": "art/characters/player/source/provenance.json",
   "heads": "art/characters/player/head-anchors.json",
   "builder": "art/characters/player/source/build_armors.py",

@@ -43,12 +43,23 @@ def palette_for(images):
 
 def selected_sources():
     selected=HERE/'selected/outfits';selected.mkdir(parents=True,exist_ok=True)
+    patches=json.loads((HERE/'run-patches.json').read_text())
     for name in OUTFITS:
         master=Image.open(HERE/'originals/outfits'/f'{name}.png').convert('RGBA')
         idle=Image.open(HERE/'originals/idles-v5'/f'{name}_Idle_P00-P01_v5.png').convert('RGBA')
         assert idle.size==(458,229)
         assert idle.crop((0,180,229,229)).tobytes()==idle.crop((229,180,458,229)).tobytes(),('Idle feet',name)
         master.paste(idle,(0,0))
+        if name in patches:
+            patch=patches[name];source=Image.open(HERE/patch['file']).convert('RGBA')
+            for pose in patch['poses']:
+                rect=pose['source_rect'];scale=patch['scale']
+                image=animation.isolate(source.crop(rect))
+                image=image.resize(tuple(round(n*scale) for n in image.size),Image.Resampling.LANCZOS)
+                xy=[pose['target_neck'][i]-round((pose['source_neck'][i]-rect[i])*scale) for i in (0,1)]
+                assert all(0<=xy[i] and xy[i]+image.size[i]<=229 for i in (0,1)),('Run patch clipped',name,pose['pose'])
+                tile=Image.new('RGBA',(229,229));tile.alpha_composite(image,tuple(xy))
+                index=animation.POSES.index(pose['pose']);master.paste(tile,(index%6*229,index//6*229))
         master.save(selected/f'{name}.png')
 
 

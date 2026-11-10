@@ -2,7 +2,7 @@
 
 [alignment.json](alignment.json) sở hữu26 crop, cổ/hông/hai tay, correction78 đầu và polygon tay trước; không dùng cùng XY cho mọi pose/bộ. [provenance.json](provenance.json) ghi hash master và nguồn dùng chung.
 
-Master [KimLong.png](../../source/selected/outfits/KimLong.png) dùng hai Idle v5; ảnh giao gốc và hash giữ một lần tại [nguồn dùng chung](../../source/README.md). Đường dẫn `source`/`idle_source` trong alignment được resolve tương đối `player/source/`, không theo thư mục JSON này.
+Master [KimLong.png](../../source/selected/outfits/KimLong.png) dùng hai Idle v5 và các thay thế chạy được ghi trong [run-patches.json](../../source/run-patches.json); ảnh giao gốc và hash giữ một lần tại [nguồn dùng chung](../../source/README.md). Đường dẫn `source`/`idle_source` trong alignment được resolve tương đối `player/source/`, không theo thư mục JSON này.
 
 Dùng [builder chung](../../source/build_armors.py) và [compositor](../../source/build.py), giữ nguyên đầu/màu đã duyệt. Công thức scale/phase/anchor/lớp/grip ở [Võ Phục](../../vo-phuc/README.md#công-thức-ráp), kết quả riêng ở [bộ này](../README.md). P17 bổ sung hai pixel đế bằng pixel hàng kề để chân có ba pixel chạm đất. P27 dùng điểm tiếp xúc ngón trong cho grip/string; mask vẫn giữ tâm và đủ bàn tay gốc.
 
