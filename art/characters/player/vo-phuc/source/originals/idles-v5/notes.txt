@@ -1,0 +1,34 @@
+Huyền Lộ — 4 bộ / 8 Idle, v5: sửa đúng tay theo phía NHÂN VẬT
+
+QUY ƯỚC ĐÃ SỬA
+- Tay PHẢI của NHÂN VẬT = bên TRÁI của ẢNH trong dáng 3/4 này = tay gần/phía trước, LỚN HƠN.
+- Tay TRÁI của NHÂN VẬT = bên PHẢI của ẢNH = tay xa/phía sau, NHỎ HƠN.
+Không lật/mirror nhân vật, không đổi hướng nhìn hoặc đổi trang phục giữa hai bên.
+
+FILE
+HuyenLo_4Bo_8Idle_v5.png: RGBA trong suốt, 916×458, 4 cột × 2 hàng, ô 229×229.
+Cột trái sang phải: Võ Phục, Hắc Giáp, Xích Diệm, Kim Long.
+Hàng trên P00, hàng dưới P01 thở ra nhẹ.
+Bốn strip riêng: 458×229, P00 trái / P01 phải.
+GIF là preview hai frame thực, không thêm frame nội suy.
+
+CHỈNH LẦN NÀY
+Sửa lại kích thước tương đối của hai cánh tay theo quy ước NHÂN VẬT ở trên.
+Giữ dáng và hướng xoay v4, khoảng hở tay–thân và tư thế đã chỉnh của Xích Diệm.
+Artwork/hoa văn dùng lại đúng pixel nguồn của từng bộ; không vẽ thêm mắt, ngọc hoặc mô típ mới.
+Không đổi màu/tone, độ sáng, bão hòa, tương phản hoặc ánh sáng.
+
+GIỮ NGUYÊN
+Vai và cổ, phần giữa thân, đai/ngọc, chân/giày so pixel với v4 không đổi.
+Chỉ có vùng tay và phần nối sát tay được chỉnh kích thước/phối cảnh.
+Cả bốn bộ giữ cùng chiều cao cổ–mặt đất; không scale thêm trong v5.
+Hai đế cùng tiếp đất Y218 trong ô riêng; P00/P01 giữ nguyên vùng Y180–228 từng pixel.
+P01: cổ/vai và hai tay hạ tối đa 1 px; chuyển động giảm về bụng, đai và hông đứng yên.
+Mốc ráp đầu tham chiếu: P00 (114,87), P01 (114,88); ΔX=0, ΔY=+1 px.
+Đầu giữ hướng 3/4 nhìn sang phải ảnh theo mẫu gốc; không mirror, không squash/stretch.
+Các PNG vẫn chỉ chứa thân và cổ da, không gắn đầu.
+
+ĐÃ KIỂM
+Mở đủ bốn cặp ở zoom 4×; tay gần bên trái ảnh lớn hơn tay xa bên phải ảnh.
+So pixel vai/cổ, phần giữa thân và chân với v4; kiểm đai/ngọc và vùng chân cố định giữa P00/P01.
+Nền PNG trong suốt, không chữ, khung, nền màu hoặc bóng mặt đất.

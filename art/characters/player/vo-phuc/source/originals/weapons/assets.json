@@ -1,0 +1,687 @@
+{
+  "status": "base_representations_for_review_not_fitted",
+  "nativePixelScale": 1,
+  "canvasOnlyPadding": true,
+  "assets": [
+    {
+      "file": "S0_back.png",
+      "id": "S0",
+      "state": "back",
+      "canvas": {
+        "w": 1024,
+        "h": 1024
+      },
+      "contentBounds": {
+        "x": 105,
+        "y": 275,
+        "w": 814,
+        "h": 473
+      },
+      "nativeSource": "S0-raw.png",
+      "sourceCanvas": {
+        "w": 1774,
+        "h": 887
+      },
+      "sourceBounds": {
+        "x": 47,
+        "y": 208,
+        "w": 814,
+        "h": 473
+      },
+      "pixelScale": 1,
+      "resampling": false,
+      "contentRGBA_SHA256": "cb7f56a9a1aa29c7356403f7b8f71d1cf49bc9ff7577d4f0d6e9fbf6939e846c",
+      "grip": null,
+      "nock": null,
+      "pivot": null,
+      "runtimeScale": null,
+      "fitStatus": "not_fitted_to_V4"
+    },
+    {
+      "file": "S0_ready.png",
+      "id": "S0",
+      "state": "ready",
+      "canvas": {
+        "w": 1024,
+        "h": 1024
+      },
+      "contentBounds": {
+        "x": 148,
+        "y": 207,
+        "w": 727,
+        "h": 610
+      },
+      "nativeSource": "S0-raw.png",
+      "sourceCanvas": {
+        "w": 1774,
+        "h": 887
+      },
+      "sourceBounds": {
+        "x": 962,
+        "y": 139,
+        "w": 727,
+        "h": 610
+      },
+      "pixelScale": 1,
+      "resampling": false,
+      "contentRGBA_SHA256": "bfe159553ede8728cf4b275ef66901eac582e7155e395b7f93d306e0042a0e22",
+      "grip": null,
+      "nock": null,
+      "pivot": null,
+      "runtimeScale": null,
+      "fitStatus": "not_fitted_to_V4"
+    },
+    {
+      "file": "S1_back.png",
+      "id": "S1",
+      "state": "back",
+      "canvas": {
+        "w": 1024,
+        "h": 1024
+      },
+      "contentBounds": {
+        "x": 109,
+        "y": 229,
+        "w": 805,
+        "h": 565
+      },
+      "nativeSource": "S1clean-raw.png",
+      "sourceCanvas": {
+        "w": 1774,
+        "h": 887
+      },
+      "sourceBounds": {
+        "x": 50,
+        "y": 163,
+        "w": 805,
+        "h": 565
+      },
+      "pixelScale": 1,
+      "resampling": false,
+      "contentRGBA_SHA256": "1b1c3ae3590c06d5ce4dc930a75c469dfb4471f4cecf4b31e058328954803894",
+      "grip": null,
+      "nock": null,
+      "pivot": null,
+      "runtimeScale": null,
+      "fitStatus": "not_fitted_to_V4"
+    },
+    {
+      "file": "S1_ready.png",
+      "id": "S1",
+      "state": "ready",
+      "canvas": {
+        "w": 1024,
+        "h": 1024
+      },
+      "contentBounds": {
+        "x": 136,
+        "y": 177,
+        "w": 751,
+        "h": 669
+      },
+      "nativeSource": "S1clean-raw.png",
+      "sourceCanvas": {
+        "w": 1774,
+        "h": 887
+      },
+      "sourceBounds": {
+        "x": 965,
+        "y": 119,
+        "w": 751,
+        "h": 669
+      },
+      "pixelScale": 1,
+      "resampling": false,
+      "contentRGBA_SHA256": "0dec04cd5f2fbbd3d86ff1dd36f7e83bb13680f0fc1dc3df135f9b22e2f6aa12",
+      "grip": null,
+      "nock": null,
+      "pivot": null,
+      "runtimeScale": null,
+      "fitStatus": "not_fitted_to_V4"
+    },
+    {
+      "file": "S2_back.png",
+      "id": "S2",
+      "state": "back",
+      "canvas": {
+        "w": 1024,
+        "h": 1024
+      },
+      "contentBounds": {
+        "x": 102,
+        "y": 243,
+        "w": 820,
+        "h": 538
+      },
+      "nativeSource": "S2-raw.png",
+      "sourceCanvas": {
+        "w": 1774,
+        "h": 887
+      },
+      "sourceBounds": {
+        "x": 45,
+        "y": 207,
+        "w": 820,
+        "h": 538
+      },
+      "pixelScale": 1,
+      "resampling": false,
+      "contentRGBA_SHA256": "5f0f503956758f98ec65cb6a80269a7582f9957277a02ce7a56e7d5cb3a4e582",
+      "grip": null,
+      "nock": null,
+      "pivot": null,
+      "runtimeScale": null,
+      "fitStatus": "not_fitted_to_V4"
+    },
+    {
+      "file": "S2_ready.png",
+      "id": "S2",
+      "state": "ready",
+      "canvas": {
+        "w": 1024,
+        "h": 1024
+      },
+      "contentBounds": {
+        "x": 130,
+        "y": 189,
+        "w": 764,
+        "h": 646
+      },
+      "nativeSource": "S2-raw.png",
+      "sourceCanvas": {
+        "w": 1774,
+        "h": 887
+      },
+      "sourceBounds": {
+        "x": 956,
+        "y": 132,
+        "w": 764,
+        "h": 646
+      },
+      "pixelScale": 1,
+      "resampling": false,
+      "contentRGBA_SHA256": "c08cc392bbaede6b58f86a9e4c5309d9fc69fd431b93053c0ae04f24343cf532",
+      "grip": null,
+      "nock": null,
+      "pivot": null,
+      "runtimeScale": null,
+      "fitStatus": "not_fitted_to_V4"
+    },
+    {
+      "file": "S3_back.png",
+      "id": "S3",
+      "state": "back",
+      "canvas": {
+        "w": 1024,
+        "h": 1024
+      },
+      "contentBounds": {
+        "x": 99,
+        "y": 201,
+        "w": 826,
+        "h": 621
+      },
+      "nativeSource": "S3-raw.png",
+      "sourceCanvas": {
+        "w": 1774,
+        "h": 887
+      },
+      "sourceBounds": {
+        "x": 30,
+        "y": 141,
+        "w": 826,
+        "h": 621
+      },
+      "pixelScale": 1,
+      "resampling": false,
+      "contentRGBA_SHA256": "ffe7ed40d7f941a14aa0acb1a328c7471595bdf228447609ea2f5a16257697aa",
+      "grip": null,
+      "nock": null,
+      "pivot": null,
+      "runtimeScale": null,
+      "fitStatus": "not_fitted_to_V4"
+    },
+    {
+      "file": "S3_ready.png",
+      "id": "S3",
+      "state": "ready",
+      "canvas": {
+        "w": 1024,
+        "h": 1024
+      },
+      "contentBounds": {
+        "x": 113,
+        "y": 162,
+        "w": 798,
+        "h": 700
+      },
+      "nativeSource": "S3-raw.png",
+      "sourceCanvas": {
+        "w": 1774,
+        "h": 887
+      },
+      "sourceBounds": {
+        "x": 927,
+        "y": 98,
+        "w": 798,
+        "h": 700
+      },
+      "pixelScale": 1,
+      "resampling": false,
+      "contentRGBA_SHA256": "78e60cfe76d76bf9a88652798be1111845fe5c691e27133670a041e412ba945a",
+      "grip": null,
+      "nock": null,
+      "pivot": null,
+      "runtimeScale": null,
+      "fitStatus": "not_fitted_to_V4"
+    },
+    {
+      "file": "B1_back.png",
+      "id": "B1",
+      "state": "back",
+      "canvas": {
+        "w": 1024,
+        "h": 1024
+      },
+      "contentBounds": {
+        "x": 291,
+        "y": 219,
+        "w": 442,
+        "h": 586
+      },
+      "nativeSource": "B1fix-raw.png",
+      "sourceCanvas": {
+        "w": 1774,
+        "h": 887
+      },
+      "sourceBounds": {
+        "x": 23,
+        "y": 159,
+        "w": 442,
+        "h": 586
+      },
+      "pixelScale": 1,
+      "resampling": false,
+      "contentRGBA_SHA256": "f90082e69d3905dd45c9fdf85c756ad332785e1e4a02a0d71d2b9ddbb16c631c",
+      "grip": null,
+      "nock": null,
+      "pivot": null,
+      "runtimeScale": null,
+      "fitStatus": "not_fitted_to_V4"
+    },
+    {
+      "file": "B1_raise.png",
+      "id": "B1",
+      "state": "raise",
+      "canvas": {
+        "w": 1024,
+        "h": 1024
+      },
+      "contentBounds": {
+        "x": 178,
+        "y": 159,
+        "w": 668,
+        "h": 706
+      },
+      "nativeSource": "B1raiseWide-raw.png",
+      "sourceCanvas": {
+        "w": 1774,
+        "h": 887
+      },
+      "sourceBounds": {
+        "x": 878,
+        "y": 86,
+        "w": 668,
+        "h": 706
+      },
+      "pixelScale": 1,
+      "resampling": false,
+      "contentRGBA_SHA256": "53c8c052bb0722dd14330165ef470d017f755c757422bcc01c09e3a8deba5744",
+      "grip": null,
+      "nock": null,
+      "pivot": null,
+      "runtimeScale": null,
+      "fitStatus": "not_fitted_to_V4"
+    },
+    {
+      "file": "B1_draw.png",
+      "id": "B1",
+      "state": "draw",
+      "canvas": {
+        "w": 1024,
+        "h": 1024
+      },
+      "contentBounds": {
+        "x": 325,
+        "y": 160,
+        "w": 373,
+        "h": 704
+      },
+      "nativeSource": "B1fix-raw.png",
+      "sourceCanvas": {
+        "w": 1774,
+        "h": 887
+      },
+      "sourceBounds": {
+        "x": 969,
+        "y": 92,
+        "w": 373,
+        "h": 704
+      },
+      "pixelScale": 1,
+      "resampling": false,
+      "contentRGBA_SHA256": "b2093728081d29f0b2ce9474e3e5d1ec7823d6cff9edeeeae5b10b3bbd9c6444",
+      "grip": null,
+      "nock": null,
+      "pivot": null,
+      "runtimeScale": null,
+      "fitStatus": "not_fitted_to_V4"
+    },
+    {
+      "file": "B1_release.png",
+      "id": "B1",
+      "state": "release",
+      "canvas": {
+        "w": 1024,
+        "h": 1024
+      },
+      "contentBounds": {
+        "x": 352,
+        "y": 159,
+        "w": 320,
+        "h": 706
+      },
+      "nativeSource": "B1fix-raw.png",
+      "sourceCanvas": {
+        "w": 1774,
+        "h": 887
+      },
+      "sourceBounds": {
+        "x": 1432,
+        "y": 92,
+        "w": 320,
+        "h": 706
+      },
+      "pixelScale": 1,
+      "resampling": false,
+      "contentRGBA_SHA256": "650b29c0d4294ea4923f568a85121f7036a6f83cd4eea3b7d89b4bb6948f1887",
+      "grip": null,
+      "nock": null,
+      "pivot": null,
+      "runtimeScale": null,
+      "fitStatus": "not_fitted_to_V4"
+    },
+    {
+      "file": "B2_back.png",
+      "id": "B2",
+      "state": "back",
+      "canvas": {
+        "w": 1024,
+        "h": 1024
+      },
+      "contentBounds": {
+        "x": 282,
+        "y": 242,
+        "w": 459,
+        "h": 540
+      },
+      "nativeSource": "B2fix-raw.png",
+      "sourceCanvas": {
+        "w": 1774,
+        "h": 887
+      },
+      "sourceBounds": {
+        "x": 22,
+        "y": 197,
+        "w": 459,
+        "h": 540
+      },
+      "pixelScale": 1,
+      "resampling": false,
+      "contentRGBA_SHA256": "017e689c3cdb647214ce0bb6a6dce6e51f85bd6eb4c0ca2982ac1b1ff9ee50f1",
+      "grip": null,
+      "nock": null,
+      "pivot": null,
+      "runtimeScale": null,
+      "fitStatus": "not_fitted_to_V4"
+    },
+    {
+      "file": "B2_raise.png",
+      "id": "B2",
+      "state": "raise",
+      "canvas": {
+        "w": 1024,
+        "h": 1024
+      },
+      "contentBounds": {
+        "x": 133,
+        "y": 180,
+        "w": 757,
+        "h": 664
+      },
+      "nativeSource": "B2raiseWide-raw.png",
+      "sourceCanvas": {
+        "w": 1774,
+        "h": 887
+      },
+      "sourceBounds": {
+        "x": 674,
+        "y": 117,
+        "w": 757,
+        "h": 664
+      },
+      "pixelScale": 1,
+      "resampling": false,
+      "contentRGBA_SHA256": "8965d9ca823d782789a24a96c1132b52d3420a0394276079808ce7053a9c0007",
+      "grip": null,
+      "nock": null,
+      "pivot": null,
+      "runtimeScale": null,
+      "fitStatus": "not_fitted_to_V4"
+    },
+    {
+      "file": "B2_draw.png",
+      "id": "B2",
+      "state": "draw",
+      "canvas": {
+        "w": 1024,
+        "h": 1024
+      },
+      "contentBounds": {
+        "x": 337,
+        "y": 170,
+        "w": 350,
+        "h": 684
+      },
+      "nativeSource": "B2fix-raw.png",
+      "sourceCanvas": {
+        "w": 1774,
+        "h": 887
+      },
+      "sourceBounds": {
+        "x": 973,
+        "y": 100,
+        "w": 350,
+        "h": 684
+      },
+      "pixelScale": 1,
+      "resampling": false,
+      "contentRGBA_SHA256": "34939427bb7bc28aea594a0714f0a44d03db239d7ae4a8282e10f65780a15ec2",
+      "grip": null,
+      "nock": null,
+      "pivot": null,
+      "runtimeScale": null,
+      "fitStatus": "not_fitted_to_V4"
+    },
+    {
+      "file": "B2_release.png",
+      "id": "B2",
+      "state": "release",
+      "canvas": {
+        "w": 1024,
+        "h": 1024
+      },
+      "contentBounds": {
+        "x": 373,
+        "y": 165,
+        "w": 278,
+        "h": 694
+      },
+      "nativeSource": "B2fix-raw.png",
+      "sourceCanvas": {
+        "w": 1774,
+        "h": 887
+      },
+      "sourceBounds": {
+        "x": 1430,
+        "y": 96,
+        "w": 278,
+        "h": 694
+      },
+      "pixelScale": 1,
+      "resampling": false,
+      "contentRGBA_SHA256": "af059fa441ccc48a94d512418697b6da2c7cea9cef2bb590bd8bbf615538b86e",
+      "grip": null,
+      "nock": null,
+      "pivot": null,
+      "runtimeScale": null,
+      "fitStatus": "not_fitted_to_V4"
+    },
+    {
+      "file": "B3_back.png",
+      "id": "B3",
+      "state": "back",
+      "canvas": {
+        "w": 1024,
+        "h": 1024
+      },
+      "contentBounds": {
+        "x": 279,
+        "y": 242,
+        "w": 465,
+        "h": 540
+      },
+      "nativeSource": "B3fix-raw.png",
+      "sourceCanvas": {
+        "w": 1774,
+        "h": 887
+      },
+      "sourceBounds": {
+        "x": 28,
+        "y": 172,
+        "w": 465,
+        "h": 540
+      },
+      "pixelScale": 1,
+      "resampling": false,
+      "contentRGBA_SHA256": "df6f2287db3fa508d967768aaf6370d62d5774843264ddf5777f34c8eae9aaae",
+      "grip": null,
+      "nock": null,
+      "pivot": null,
+      "runtimeScale": null,
+      "fitStatus": "not_fitted_to_V4"
+    },
+    {
+      "file": "B3_raise.png",
+      "id": "B3",
+      "state": "raise",
+      "canvas": {
+        "w": 1024,
+        "h": 1024
+      },
+      "contentBounds": {
+        "x": 279,
+        "y": 231,
+        "w": 466,
+        "h": 562
+      },
+      "nativeSource": "B3fix-raw.png",
+      "sourceCanvas": {
+        "w": 1774,
+        "h": 887
+      },
+      "sourceBounds": {
+        "x": 473,
+        "y": 152,
+        "w": 466,
+        "h": 562
+      },
+      "pixelScale": 1,
+      "resampling": false,
+      "contentRGBA_SHA256": "5d684d520a48c86e5e898ed1d6363adb56cce96497ee62ceca63b1dd10f7f6e4",
+      "grip": null,
+      "nock": null,
+      "pivot": null,
+      "runtimeScale": null,
+      "fitStatus": "not_fitted_to_V4"
+    },
+    {
+      "file": "B3_draw.png",
+      "id": "B3",
+      "state": "draw",
+      "canvas": {
+        "w": 1024,
+        "h": 1024
+      },
+      "contentBounds": {
+        "x": 319,
+        "y": 198,
+        "w": 368,
+        "h": 627
+      },
+      "nativeSource": "B3fix-raw.png",
+      "sourceCanvas": {
+        "w": 1774,
+        "h": 887
+      },
+      "sourceBounds": {
+        "x": 977,
+        "y": 128,
+        "w": 368,
+        "h": 627
+      },
+      "pixelScale": 1,
+      "resampling": false,
+      "contentRGBA_SHA256": "b2ba5b59b7d42f35cdaf4ab2d5f2662e4c4a3ed325d5003892305a4f75478b8e",
+      "grip": null,
+      "nock": null,
+      "pivot": null,
+      "runtimeScale": null,
+      "fitStatus": "not_fitted_to_V4"
+    },
+    {
+      "file": "B3_release.png",
+      "id": "B3",
+      "state": "release",
+      "canvas": {
+        "w": 1024,
+        "h": 1024
+      },
+      "contentBounds": {
+        "x": 374,
+        "y": 198,
+        "w": 275,
+        "h": 627
+      },
+      "nativeSource": "B3fix-raw.png",
+      "sourceCanvas": {
+        "w": 1774,
+        "h": 887
+      },
+      "sourceBounds": {
+        "x": 1461,
+        "y": 128,
+        "w": 275,
+        "h": 627
+      },
+      "pixelScale": 1,
+      "resampling": false,
+      "contentRGBA_SHA256": "3f79cc718b341463d068052258692874caa5f4c758a8dc63eaddbf616119d6a4",
+      "grip": null,
+      "nock": null,
+      "pivot": null,
+      "runtimeScale": null,
+      "fitStatus": "not_fitted_to_V4"
+    }
+  ]
+}

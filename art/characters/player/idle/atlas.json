@@ -1,0 +1,581 @@
+{
+  "revision": 1,
+  "canvas": [
+    192,
+    192
+  ],
+  "root": [
+    96,
+    164
+  ],
+  "units": "native pixels; top-left; rect/source_rect=[x,y,width,height]",
+  "source": "HuyenLo_4Bo_8Idle_v5.zip",
+  "pixel_quality": {
+    "density": 3,
+    "palette_colors": 256,
+    "alpha_threshold": 128,
+    "outline_rgba": [
+      20,
+      20,
+      26,
+      255
+    ],
+    "outline_width": 1,
+    "head_source": "art/characters/head-references/native-r9",
+    "method": "Native density3 canvas; one shared palette for nine heads, 26 VoPhuc bodies and eight v5 idles; binary alpha, one inside outline, no dithering. No extra downsample/upscale."
+  },
+  "poses": [
+    {
+      "outfit": "VoPhuc",
+      "pose": 0,
+      "rect": [
+        0,
+        0,
+        192,
+        192
+      ],
+      "source": "art/characters/player/vo-phuc/source/originals/idles-v5/VoPhuc_Idle_P00-P01_v5.png",
+      "source_rect": [
+        0,
+        0,
+        229,
+        229
+      ],
+      "neck": [
+        97,
+        98
+      ],
+      "heads": {
+        "h01": {
+          "xy": [
+            49,
+            31
+          ],
+          "skin_body_contact_pixels": 42,
+          "chin_depth": 3
+        },
+        "h04": {
+          "xy": [
+            39,
+            27
+          ],
+          "skin_body_contact_pixels": 27,
+          "chin_depth": 3
+        },
+        "h05": {
+          "xy": [
+            53,
+            40
+          ],
+          "skin_body_contact_pixels": 49,
+          "chin_depth": 3
+        }
+      },
+      "feet": [
+        {
+          "rect": [
+            35,
+            150,
+            97,
+            168
+          ],
+          "sole_y": 164,
+          "contact_pixels": 11
+        },
+        {
+          "rect": [
+            97,
+            150,
+            155,
+            168
+          ],
+          "sole_y": 164,
+          "contact_pixels": 14
+        }
+      ]
+    },
+    {
+      "outfit": "VoPhuc",
+      "pose": 1,
+      "rect": [
+        192,
+        0,
+        192,
+        192
+      ],
+      "source": "art/characters/player/vo-phuc/source/originals/idles-v5/VoPhuc_Idle_P00-P01_v5.png",
+      "source_rect": [
+        229,
+        0,
+        229,
+        229
+      ],
+      "neck": [
+        97,
+        99
+      ],
+      "heads": {
+        "h01": {
+          "xy": [
+            49,
+            32
+          ],
+          "skin_body_contact_pixels": 53,
+          "chin_depth": 3
+        },
+        "h04": {
+          "xy": [
+            39,
+            28
+          ],
+          "skin_body_contact_pixels": 36,
+          "chin_depth": 3
+        },
+        "h05": {
+          "xy": [
+            53,
+            41
+          ],
+          "skin_body_contact_pixels": 61,
+          "chin_depth": 3
+        }
+      },
+      "feet": [
+        {
+          "rect": [
+            35,
+            150,
+            97,
+            168
+          ],
+          "sole_y": 164,
+          "contact_pixels": 11
+        },
+        {
+          "rect": [
+            97,
+            150,
+            155,
+            168
+          ],
+          "sole_y": 164,
+          "contact_pixels": 14
+        }
+      ]
+    },
+    {
+      "outfit": "HacGiap",
+      "pose": 0,
+      "rect": [
+        384,
+        0,
+        192,
+        192
+      ],
+      "source": "art/characters/player/vo-phuc/source/originals/idles-v5/HacGiap_Idle_P00-P01_v5.png",
+      "source_rect": [
+        0,
+        0,
+        229,
+        229
+      ],
+      "neck": [
+        97,
+        98
+      ],
+      "heads": {
+        "h01": {
+          "xy": [
+            49,
+            31
+          ],
+          "skin_body_contact_pixels": 53,
+          "chin_depth": 3
+        },
+        "h04": {
+          "xy": [
+            39,
+            27
+          ],
+          "skin_body_contact_pixels": 30,
+          "chin_depth": 3
+        },
+        "h05": {
+          "xy": [
+            53,
+            40
+          ],
+          "skin_body_contact_pixels": 60,
+          "chin_depth": 3
+        }
+      },
+      "feet": [
+        {
+          "rect": [
+            35,
+            150,
+            97,
+            168
+          ],
+          "sole_y": 164,
+          "contact_pixels": 16
+        },
+        {
+          "rect": [
+            97,
+            150,
+            155,
+            168
+          ],
+          "sole_y": 164,
+          "contact_pixels": 18
+        }
+      ]
+    },
+    {
+      "outfit": "HacGiap",
+      "pose": 1,
+      "rect": [
+        576,
+        0,
+        192,
+        192
+      ],
+      "source": "art/characters/player/vo-phuc/source/originals/idles-v5/HacGiap_Idle_P00-P01_v5.png",
+      "source_rect": [
+        229,
+        0,
+        229,
+        229
+      ],
+      "neck": [
+        97,
+        99
+      ],
+      "heads": {
+        "h01": {
+          "xy": [
+            49,
+            32
+          ],
+          "skin_body_contact_pixels": 62,
+          "chin_depth": 3
+        },
+        "h04": {
+          "xy": [
+            39,
+            28
+          ],
+          "skin_body_contact_pixels": 38,
+          "chin_depth": 3
+        },
+        "h05": {
+          "xy": [
+            53,
+            41
+          ],
+          "skin_body_contact_pixels": 69,
+          "chin_depth": 3
+        }
+      },
+      "feet": [
+        {
+          "rect": [
+            35,
+            150,
+            97,
+            168
+          ],
+          "sole_y": 164,
+          "contact_pixels": 16
+        },
+        {
+          "rect": [
+            97,
+            150,
+            155,
+            168
+          ],
+          "sole_y": 164,
+          "contact_pixels": 18
+        }
+      ]
+    },
+    {
+      "outfit": "XichDiem",
+      "pose": 0,
+      "rect": [
+        768,
+        0,
+        192,
+        192
+      ],
+      "source": "art/characters/player/vo-phuc/source/originals/idles-v5/XichDiem_Idle_P00-P01_v5.png",
+      "source_rect": [
+        0,
+        0,
+        229,
+        229
+      ],
+      "neck": [
+        97,
+        98
+      ],
+      "heads": {
+        "h01": {
+          "xy": [
+            49,
+            31
+          ],
+          "skin_body_contact_pixels": 40,
+          "chin_depth": 3
+        },
+        "h04": {
+          "xy": [
+            39,
+            27
+          ],
+          "skin_body_contact_pixels": 22,
+          "chin_depth": 3
+        },
+        "h05": {
+          "xy": [
+            53,
+            40
+          ],
+          "skin_body_contact_pixels": 46,
+          "chin_depth": 3
+        }
+      },
+      "feet": [
+        {
+          "rect": [
+            35,
+            150,
+            97,
+            168
+          ],
+          "sole_y": 164,
+          "contact_pixels": 12
+        },
+        {
+          "rect": [
+            97,
+            150,
+            155,
+            168
+          ],
+          "sole_y": 164,
+          "contact_pixels": 16
+        }
+      ]
+    },
+    {
+      "outfit": "XichDiem",
+      "pose": 1,
+      "rect": [
+        960,
+        0,
+        192,
+        192
+      ],
+      "source": "art/characters/player/vo-phuc/source/originals/idles-v5/XichDiem_Idle_P00-P01_v5.png",
+      "source_rect": [
+        229,
+        0,
+        229,
+        229
+      ],
+      "neck": [
+        97,
+        99
+      ],
+      "heads": {
+        "h01": {
+          "xy": [
+            49,
+            32
+          ],
+          "skin_body_contact_pixels": 47,
+          "chin_depth": 3
+        },
+        "h04": {
+          "xy": [
+            39,
+            28
+          ],
+          "skin_body_contact_pixels": 27,
+          "chin_depth": 3
+        },
+        "h05": {
+          "xy": [
+            53,
+            41
+          ],
+          "skin_body_contact_pixels": 53,
+          "chin_depth": 3
+        }
+      },
+      "feet": [
+        {
+          "rect": [
+            35,
+            150,
+            97,
+            168
+          ],
+          "sole_y": 164,
+          "contact_pixels": 12
+        },
+        {
+          "rect": [
+            97,
+            150,
+            155,
+            168
+          ],
+          "sole_y": 164,
+          "contact_pixels": 16
+        }
+      ]
+    },
+    {
+      "outfit": "KimLong",
+      "pose": 0,
+      "rect": [
+        1152,
+        0,
+        192,
+        192
+      ],
+      "source": "art/characters/player/vo-phuc/source/originals/idles-v5/KimLong_Idle_P00-P01_v5.png",
+      "source_rect": [
+        0,
+        0,
+        229,
+        229
+      ],
+      "neck": [
+        97,
+        98
+      ],
+      "heads": {
+        "h01": {
+          "xy": [
+            49,
+            31
+          ],
+          "skin_body_contact_pixels": 43,
+          "chin_depth": 3
+        },
+        "h04": {
+          "xy": [
+            39,
+            27
+          ],
+          "skin_body_contact_pixels": 24,
+          "chin_depth": 3
+        },
+        "h05": {
+          "xy": [
+            53,
+            40
+          ],
+          "skin_body_contact_pixels": 49,
+          "chin_depth": 3
+        }
+      },
+      "feet": [
+        {
+          "rect": [
+            35,
+            150,
+            97,
+            168
+          ],
+          "sole_y": 164,
+          "contact_pixels": 12
+        },
+        {
+          "rect": [
+            97,
+            150,
+            155,
+            168
+          ],
+          "sole_y": 164,
+          "contact_pixels": 16
+        }
+      ]
+    },
+    {
+      "outfit": "KimLong",
+      "pose": 1,
+      "rect": [
+        1344,
+        0,
+        192,
+        192
+      ],
+      "source": "art/characters/player/vo-phuc/source/originals/idles-v5/KimLong_Idle_P00-P01_v5.png",
+      "source_rect": [
+        229,
+        0,
+        229,
+        229
+      ],
+      "neck": [
+        97,
+        99
+      ],
+      "heads": {
+        "h01": {
+          "xy": [
+            49,
+            32
+          ],
+          "skin_body_contact_pixels": 54,
+          "chin_depth": 3
+        },
+        "h04": {
+          "xy": [
+            39,
+            28
+          ],
+          "skin_body_contact_pixels": 31,
+          "chin_depth": 3
+        },
+        "h05": {
+          "xy": [
+            53,
+            41
+          ],
+          "skin_body_contact_pixels": 61,
+          "chin_depth": 3
+        }
+      },
+      "feet": [
+        {
+          "rect": [
+            35,
+            150,
+            97,
+            168
+          ],
+          "sole_y": 164,
+          "contact_pixels": 12
+        },
+        {
+          "rect": [
+            97,
+            150,
+            155,
+            168
+          ],
+          "sole_y": 164,
+          "contact_pixels": 16
+        }
+      ]
+    }
+  ]
+}

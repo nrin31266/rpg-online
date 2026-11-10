@@ -1,0 +1,2237 @@
+{
+  "samples": [
+    {
+      "pose": 0,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 0,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 0,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 0,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 0,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 1,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 1,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 1,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 1,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 1,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 1,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 1,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 1,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 1,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 1,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 2,
+      "phase": "run",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 3,
+      "phase": "run",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 4,
+      "phase": "run",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 5,
+      "phase": "run",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 6,
+      "phase": "run",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 2,
+      "phase": "run",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 3,
+      "phase": "run",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 4,
+      "phase": "run",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 5,
+      "phase": "run",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 6,
+      "phase": "run",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 2,
+      "phase": "run",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 3,
+      "phase": "run",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 4,
+      "phase": "run",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 5,
+      "phase": "run",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 6,
+      "phase": "run",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 2,
+      "phase": "run",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 3,
+      "phase": "run",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 4,
+      "phase": "run",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 5,
+      "phase": "run",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 6,
+      "phase": "run",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 0,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 0,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 0,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 0,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 0,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 1,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 1,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 1,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 1,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 1,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 1,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 1,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 1,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 1,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 1,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 7,
+      "phase": "ascent",
+      "lift": 30,
+      "x": 0
+    },
+    {
+      "pose": 7,
+      "phase": "ascent",
+      "lift": 57,
+      "x": 0
+    },
+    {
+      "pose": 7,
+      "phase": "ascent",
+      "lift": 81,
+      "x": 0
+    },
+    {
+      "pose": 7,
+      "phase": "ascent",
+      "lift": 102,
+      "x": 0
+    },
+    {
+      "pose": 7,
+      "phase": "ascent",
+      "lift": 120,
+      "x": 0
+    },
+    {
+      "pose": 7,
+      "phase": "ascent",
+      "lift": 135,
+      "x": 0
+    },
+    {
+      "pose": 7,
+      "phase": "ascent",
+      "lift": 147,
+      "x": 0
+    },
+    {
+      "pose": 7,
+      "phase": "ascent",
+      "lift": 156,
+      "x": 0
+    },
+    {
+      "pose": 7,
+      "phase": "ascent",
+      "lift": 162,
+      "x": 0
+    },
+    {
+      "pose": 7,
+      "phase": "ascent",
+      "lift": 165,
+      "x": 0
+    },
+    {
+      "pose": 12,
+      "phase": "fall",
+      "lift": 162,
+      "x": 0
+    },
+    {
+      "pose": 12,
+      "phase": "fall",
+      "lift": 156,
+      "x": 0
+    },
+    {
+      "pose": 12,
+      "phase": "fall",
+      "lift": 147,
+      "x": 0
+    },
+    {
+      "pose": 12,
+      "phase": "fall",
+      "lift": 135,
+      "x": 0
+    },
+    {
+      "pose": 12,
+      "phase": "fall",
+      "lift": 120,
+      "x": 0
+    },
+    {
+      "pose": 12,
+      "phase": "fall",
+      "lift": 102,
+      "x": 0
+    },
+    {
+      "pose": 12,
+      "phase": "fall",
+      "lift": 81,
+      "x": 0
+    },
+    {
+      "pose": 12,
+      "phase": "fall",
+      "lift": 57,
+      "x": 0
+    },
+    {
+      "pose": 12,
+      "phase": "fall",
+      "lift": 30,
+      "x": 0
+    },
+    {
+      "pose": 0,
+      "phase": "land",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 0,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 0,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 0,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 0,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 0,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 1,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 1,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 1,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 1,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 1,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 1,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 1,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 1,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 1,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 1,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 21,
+      "phase": "hit",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 21,
+      "phase": "hit",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 21,
+      "phase": "hit",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 21,
+      "phase": "hit",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 0,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 0,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 0,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 0,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 0,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 1,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 1,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 1,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 1,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 1,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 1,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 1,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 1,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 1,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 1,
+      "phase": "idle",
+      "lift": 0,
+      "x": 0
+    },
+    {
+      "pose": 21,
+      "phase": "death",
+      "lift": 27,
+      "x": -9
+    },
+    {
+      "pose": 21,
+      "phase": "death",
+      "lift": 51,
+      "x": -15
+    },
+    {
+      "pose": 21,
+      "phase": "death",
+      "lift": 72,
+      "x": -18
+    },
+    {
+      "pose": 21,
+      "phase": "death",
+      "lift": 90,
+      "x": -21
+    },
+    {
+      "pose": 21,
+      "phase": "death",
+      "lift": 105,
+      "x": -24
+    },
+    {
+      "pose": 21,
+      "phase": "death",
+      "lift": 117,
+      "x": -27
+    },
+    {
+      "pose": 21,
+      "phase": "death",
+      "lift": 126,
+      "x": -27
+    },
+    {
+      "pose": 21,
+      "phase": "death",
+      "lift": 96,
+      "x": -27
+    },
+    {
+      "pose": 21,
+      "phase": "death",
+      "lift": 72,
+      "x": -27
+    },
+    {
+      "pose": 21,
+      "phase": "death",
+      "lift": 54,
+      "x": -27
+    },
+    {
+      "pose": 21,
+      "phase": "death",
+      "lift": 42,
+      "x": -27
+    },
+    {
+      "pose": 21,
+      "phase": "death",
+      "lift": 33,
+      "x": -27
+    },
+    {
+      "pose": 21,
+      "phase": "death",
+      "lift": 0,
+      "x": -36
+    },
+    {
+      "pose": 21,
+      "phase": "dead-hold",
+      "lift": 0,
+      "x": -36
+    },
+    {
+      "pose": 21,
+      "phase": "dead-hold",
+      "lift": 0,
+      "x": -36
+    },
+    {
+      "pose": 21,
+      "phase": "dead-hold",
+      "lift": 0,
+      "x": -36
+    },
+    {
+      "pose": 21,
+      "phase": "dead-hold",
+      "lift": 0,
+      "x": -36
+    },
+    {
+      "pose": 21,
+      "phase": "dead-hold",
+      "lift": 0,
+      "x": -36
+    },
+    {
+      "pose": 21,
+      "phase": "dead-hold",
+      "lift": 0,
+      "x": -36
+    },
+    {
+      "pose": 21,
+      "phase": "dead-hold",
+      "lift": 0,
+      "x": -36
+    },
+    {
+      "pose": 21,
+      "phase": "dead-hold",
+      "lift": 0,
+      "x": -36
+    },
+    {
+      "pose": 21,
+      "phase": "dead-hold",
+      "lift": 0,
+      "x": -36
+    },
+    {
+      "pose": 21,
+      "phase": "dead-hold",
+      "lift": 0,
+      "x": -36
+    },
+    {
+      "pose": 21,
+      "phase": "dead-hold",
+      "lift": 0,
+      "x": -36
+    },
+    {
+      "pose": 21,
+      "phase": "dead-hold",
+      "lift": 0,
+      "x": -36
+    }
+  ],
+  "sequences": {
+    "sword-stand": [
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 13,
+        "source_step": 0,
+        "weapon_ids": []
+      },
+      {
+        "pose": 14,
+        "source_step": 1,
+        "weapon_ids": [
+          244
+        ]
+      },
+      {
+        "pose": 15,
+        "source_step": 2,
+        "weapon_ids": [
+          252
+        ]
+      },
+      {
+        "pose": 16,
+        "source_step": 3,
+        "weapon_ids": [
+          245
+        ]
+      },
+      {
+        "pose": 16,
+        "source_step": 4,
+        "weapon_ids": [
+          246
+        ]
+      },
+      {
+        "pose": 13,
+        "source_step": 5,
+        "weapon_ids": [
+          301
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      }
+    ],
+    "sword-fly": [
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 22,
+        "source_step": 0,
+        "weapon_ids": []
+      },
+      {
+        "pose": 23,
+        "source_step": 1,
+        "weapon_ids": [
+          244
+        ]
+      },
+      {
+        "pose": 24,
+        "source_step": 2,
+        "weapon_ids": [
+          252
+        ]
+      },
+      {
+        "pose": 25,
+        "source_step": 3,
+        "weapon_ids": [
+          245
+        ]
+      },
+      {
+        "pose": 25,
+        "source_step": 4,
+        "weapon_ids": [
+          246
+        ]
+      },
+      {
+        "pose": 22,
+        "source_step": 5,
+        "weapon_ids": [
+          301
+        ]
+      },
+      {
+        "pose": 12,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 12,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 12,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 12,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          262
+        ]
+      }
+    ],
+    "bow-stand": [
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 14,
+        "source_step": 0,
+        "weapon_ids": [
+          267
+        ]
+      },
+      {
+        "pose": 14,
+        "source_step": 1,
+        "weapon_ids": [
+          267
+        ]
+      },
+      {
+        "pose": 18,
+        "source_step": 2,
+        "weapon_ids": [
+          268
+        ]
+      },
+      {
+        "pose": 18,
+        "source_step": 3,
+        "weapon_ids": [
+          268
+        ]
+      },
+      {
+        "pose": 18,
+        "source_step": 4,
+        "weapon_ids": [
+          268
+        ]
+      },
+      {
+        "pose": 17,
+        "source_step": 5,
+        "weapon_ids": [
+          269
+        ]
+      },
+      {
+        "pose": 17,
+        "source_step": 6,
+        "weapon_ids": [
+          269
+        ]
+      },
+      {
+        "pose": 17,
+        "source_step": 7,
+        "weapon_ids": []
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      }
+    ],
+    "bow-fly": [
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 23,
+        "source_step": 0,
+        "weapon_ids": [
+          267
+        ]
+      },
+      {
+        "pose": 23,
+        "source_step": 1,
+        "weapon_ids": [
+          267
+        ]
+      },
+      {
+        "pose": 27,
+        "source_step": 2,
+        "weapon_ids": [
+          268
+        ]
+      },
+      {
+        "pose": 27,
+        "source_step": 3,
+        "weapon_ids": [
+          268
+        ]
+      },
+      {
+        "pose": 27,
+        "source_step": 4,
+        "weapon_ids": [
+          268
+        ]
+      },
+      {
+        "pose": 26,
+        "source_step": 5,
+        "weapon_ids": [
+          269
+        ]
+      },
+      {
+        "pose": 26,
+        "source_step": 6,
+        "weapon_ids": [
+          269
+        ]
+      },
+      {
+        "pose": 12,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 12,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 12,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 12,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 12,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 12,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 12,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 12,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 12,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 0,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      },
+      {
+        "pose": 1,
+        "source_step": null,
+        "weapon_ids": [
+          283
+        ]
+      }
+    ]
+  },
+  "timing": {
+    "sword-stand": {
+      "paint": 0,
+      "mob": 0,
+      "targets": 1,
+      "outfit": "default",
+      "release_steps": [],
+      "contact_step": 19,
+      "impact_steps": [
+        19
+      ],
+      "source_origin": [
+        480,
+        600
+      ],
+      "ground_y": 600,
+      "target_aim": null,
+      "target_feet": [
+        [
+          560,
+          600
+        ]
+      ],
+      "impact_anchor": "bottom-center at target feet; no effect sample offset",
+      "branch": "stand",
+      "projectile_samples": {},
+      "target_context": "Dummy remains on the common ground for both branches; no raised floating target",
+      "timing": "nameBK dispatch / nameCS motion with review aim + terminal contact sample; 100ms ticks; no combat validation",
+      "multi_target": "One primary projectile, simultaneous target impacts; nameCT random connecting lines omitted",
+      "lead_in_samples": 15,
+      "launch_samples": 0,
+      "gif_sample_ms": 140,
+      "source_sample_ms": 100,
+      "stand_bow_lift_px": 0,
+      "preview_floor_y": 260,
+      "preview_fly_height": 36,
+      "projectile_start": "New measured bow grip, rounded to the source 3px coordinate grid"
+    },
+    "sword-fly": {
+      "paint": 0,
+      "mob": 0,
+      "targets": 1,
+      "outfit": "default",
+      "release_steps": [],
+      "contact_step": 19,
+      "impact_steps": [
+        19
+      ],
+      "source_origin": [
+        480,
+        564
+      ],
+      "ground_y": 600,
+      "target_aim": null,
+      "target_feet": [
+        [
+          560,
+          600
+        ]
+      ],
+      "impact_anchor": "bottom-center at target feet; no effect sample offset",
+      "branch": "fly",
+      "projectile_samples": {},
+      "target_context": "Dummy remains on the common ground for both branches; no raised floating target",
+      "timing": "nameBK dispatch / nameCS motion with review aim + terminal contact sample; 100ms ticks; no combat validation",
+      "multi_target": "One primary projectile, simultaneous target impacts; nameCT random connecting lines omitted",
+      "lead_in_samples": 15,
+      "launch_samples": 0,
+      "gif_sample_ms": 140,
+      "source_sample_ms": 100,
+      "stand_bow_lift_px": 0,
+      "preview_floor_y": 260,
+      "preview_fly_height": 36,
+      "projectile_start": "New measured bow grip, rounded to the source 3px coordinate grid"
+    },
+    "bow-stand": {
+      "paint": 16,
+      "mob": 0,
+      "targets": 1,
+      "outfit": "default",
+      "release_steps": [
+        19
+      ],
+      "contact_step": 25,
+      "impact_steps": [
+        25
+      ],
+      "source_origin": [
+        480,
+        600
+      ],
+      "ground_y": 600,
+      "target_aim": [
+        750,
+        555
+      ],
+      "target_feet": [
+        [
+          750,
+          600
+        ]
+      ],
+      "impact_anchor": "bottom-center at target feet; no effect sample offset",
+      "branch": "stand",
+      "projectile_samples": {
+        "4": [
+          {
+            "role": "projectile",
+            "image": 264,
+            "transform": 0,
+            "x": 471,
+            "y": 534
+          },
+          {
+            "role": "projectile",
+            "image": 264,
+            "transform": 0,
+            "x": 531,
+            "y": 537
+          },
+          {
+            "role": "projectile",
+            "image": 264,
+            "transform": 0,
+            "x": 579,
+            "y": 549
+          },
+          {
+            "role": "projectile",
+            "image": 264,
+            "transform": 0,
+            "x": 651,
+            "y": 549
+          },
+          {
+            "role": "projectile",
+            "image": 264,
+            "transform": 0,
+            "x": 687,
+            "y": 549
+          },
+          {
+            "role": "projectile",
+            "image": 264,
+            "transform": 0,
+            "x": 720,
+            "y": 549
+          }
+        ]
+      },
+      "target_context": "Dummy remains on the common ground for both branches; no raised floating target",
+      "timing": "nameBK dispatch / nameCS motion with review aim + terminal contact sample; 100ms ticks; no combat validation",
+      "multi_target": "One primary projectile, simultaneous target impacts; nameCT random connecting lines omitted",
+      "lead_in_samples": 15,
+      "launch_samples": 0,
+      "gif_sample_ms": 140,
+      "source_sample_ms": 100,
+      "stand_bow_lift_px": 0,
+      "preview_floor_y": 260,
+      "preview_fly_height": 36,
+      "projectile_start": "New measured bow grip, rounded to the source 3px coordinate grid"
+    },
+    "bow-fly": {
+      "paint": 16,
+      "mob": 0,
+      "targets": 1,
+      "outfit": "default",
+      "release_steps": [
+        19
+      ],
+      "contact_step": 25,
+      "impact_steps": [
+        25
+      ],
+      "source_origin": [
+        480,
+        564
+      ],
+      "ground_y": 600,
+      "target_aim": [
+        750,
+        555
+      ],
+      "target_feet": [
+        [
+          750,
+          600
+        ]
+      ],
+      "impact_anchor": "bottom-center at target feet; no effect sample offset",
+      "branch": "fly",
+      "projectile_samples": {
+        "4": [
+          {
+            "role": "projectile",
+            "image": 265,
+            "transform": 1,
+            "x": 480,
+            "y": 476
+          },
+          {
+            "role": "projectile",
+            "image": 265,
+            "transform": 1,
+            "x": 540,
+            "y": 491
+          },
+          {
+            "role": "projectile",
+            "image": 265,
+            "transform": 1,
+            "x": 585,
+            "y": 503
+          },
+          {
+            "role": "projectile",
+            "image": 265,
+            "transform": 1,
+            "x": 657,
+            "y": 521
+          },
+          {
+            "role": "projectile",
+            "image": 265,
+            "transform": 1,
+            "x": 690,
+            "y": 530
+          },
+          {
+            "role": "projectile",
+            "image": 265,
+            "transform": 1,
+            "x": 723,
+            "y": 539
+          }
+        ]
+      },
+      "target_context": "Dummy remains on the common ground for both branches; no raised floating target",
+      "timing": "nameBK dispatch / nameCS motion with review aim + terminal contact sample; 100ms ticks; no combat validation",
+      "multi_target": "One primary projectile, simultaneous target impacts; nameCT random connecting lines omitted",
+      "lead_in_samples": 15,
+      "launch_samples": 0,
+      "gif_sample_ms": 140,
+      "source_sample_ms": 100,
+      "stand_bow_lift_px": 0,
+      "preview_floor_y": 260,
+      "preview_fly_height": 36,
+      "projectile_start": "New measured bow grip, rounded to the source 3px coordinate grid"
+    }
+  },
+  "scope": "NSO source rasters and sample order; fixture timing/terrain only; borrowed-demo, no Unity runtime validation"
+}
