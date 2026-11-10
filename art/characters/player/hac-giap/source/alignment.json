@@ -1,5 +1,5 @@
 {
-  "revision": 3,
+  "revision": 4,
   "canvas": [
     192,
     192
@@ -2228,7 +2228,7 @@
       "root_offset_y": 0,
       "head_fits": {
         "h01": [
-          -10,
+          -9,
           -1
         ],
         "h04": [

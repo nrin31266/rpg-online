@@ -182,15 +182,18 @@ def actor(body, head_id, heads):
 
 
 def neck_metrics(body,head_id,heads):
-    _,xy=actor(body,head_id,heads);head,_=heads[f'h{head_id:02}-{body["entry"]["variant"]}']
+    image,xy=actor(body,head_id,heads);head,_=heads[f'h{head_id:02}-{body["entry"]["variant"]}']
     head_layer=Image.new('RGBA',(SIZE,SIZE));head_layer.alpha_composite(head,tuple(xy))
     skin=Image.new('L',(SIZE,SIZE));skin.putdata([255 if a and r>100 and r>g*1.15 and g>b*1.1 else 0 for r,g,b,a in head_layer.get_flattened_data()])
     contact=ImageChops.multiply(skin,body['layer'].getchannel('A'))
     x,y=body['neck'];region=contact.crop((x-16,y-8,x+12,y+16))
     visible=ImageChops.subtract(body['layer'].getchannel('A'),head_layer.getchannel('A')).crop((x-19,y-6,x+19,y+20))
+    filled=image.getchannel('A');ImageDraw.floodfill(filled,(0,0),255)
+    holes=ImageChops.invert(filled).crop((x-3,y-6,x+13,y+9))
     return dict(xy=xy,skin_body_contact_pixels=sum(bool(a) for a in region.get_flattened_data()),
                 contact_row_width=max(sum(bool(a) for a in region.crop((0,row,28,row+1)).get_flattened_data()) for row in range(24)),
-                visible_body_neck_roi_pixels=sum(bool(a) for a in visible.get_flattened_data()),chin_depth=xy[1]+head.height-1-y)
+                visible_body_neck_roi_pixels=sum(bool(a) for a in visible.get_flattened_data()),chin_depth=xy[1]+head.height-1-y,
+                enclosed_neck_hole_pixels=sum(bool(a) for a in holes.get_flattened_data()))
 
 
 def foot_metrics(body):
@@ -271,7 +274,9 @@ def render_pose(body,head_id,heads,frame,nso,branch='stand'):
                     delta=body['weapon_back_offset']['sword_idle']
                     xy=[body['neck'][i]+delta[i] for i in (0,1)]
                 elif frame['weapon']==12:
-                    xy[1]+=body['hip'][1]-body['reference']['pelvis_target_reference_y']
+                    # Run artwork already has the source lift; adding hip lift again doubles its bounce.
+                    if body['entry']['pose'] not in range(2,7):
+                        xy[1]+=body['hip'][1]-body['reference']['pelvis_target_reference_y']
                     delta=body['weapon_back_offset']['sword']
                     xy=[xy[i]+delta[i] for i in (0,1)]
                 else:
@@ -399,7 +404,7 @@ def export(data,heads,bodies,weapons,out):
         if b['front'].getbbox():
             front_rect=[front_index*192,0,192,192];front_atlas.alpha_composite(b['front'],(front_rect[0],0));front_index+=1
         fits={f'h{h:02}':neck_metrics(b,h,heads) for h in HEADS}
-        for h,m in fits.items():assert m['skin_body_contact_pixels']>=4 and 2<=m['chin_depth']<=9,('Neck fit',pose,h,m)
+        for h,m in fits.items():assert m['skin_body_contact_pixels']>=4 and 2<=m['chin_depth']<=9 and not m['enclosed_neck_hole_pixels'],('Neck fit',pose,h,m)
         feet=foot_metrics(b)
         for foot in feet:assert foot['sole_y']==164 and foot['contact_pixels']>=3,('Foot contact',pose,foot)
         records.append(dict(pose=pose,body_rect=[x,y,192,192],front_rect=front_rect,source_rect=b['entry']['source_rect'],source_core_bounds=b['entry']['source_core_bounds'],source_pixels=b['captured_source_pixels'],recovered_pixels=b['entry']['old_grid_lost_pixels'],source_grid_origin_native_xy=b['xy'],native_source_rect=b['native_source_rect'],image_xy=b['image_xy'],reference_hands=b['reference']['reference_hands'],reference_pelvis_y=b['reference']['pelvis_target_reference_y'],variant=b['entry']['variant'],neck=b['neck'],hip=b['hip'],hands=b['hands'],heads=fits,feet=feet))
@@ -494,8 +499,9 @@ def movies(data,heads,bodies,weapons,nso,reference,out):
             for c,h in enumerate(reversed(HEADS)):ImageDraw.Draw(panel).text((c*320+5,row*250+5),f'H{h:02} {kind} left {samples[i]["phase"]}',font=FONT,fill='white')
         left.append(panel)
     animation.save_gif(out/'idle.gif',run[:15]*4,100)
-    animation.save_gif(out/'idle-run-stop.gif',run+left,100)
-    animation.save_gif(out/'movement.gif',movement,100)
+    durations=[animation.RUN_POSE_MS if s['phase']=='run' else 100 for s in samples]
+    animation.save_gif(out/'idle-run-stop.gif',run+left,durations[:len(run)]*2)
+    animation.save_gif(out/'movement.gif',movement,durations)
     old_bodies={p:dict(hands=b['hands']) for p,b in bodies.items()}
     placement_records=[];timings={};sequence_records={}
     for pid,kind in ((0,'sword'),(16,'bow')):
@@ -523,7 +529,7 @@ def movies(data,heads,bodies,weapons,nso,reference,out):
             assert elapsed==len(frames)*140
             sheet.save(out/f'{kind}-frames.png')
     write_json(out/'placements.json',placement_records)
-    write_json(out/'motion.json',dict(samples=samples,sequences=sequence_records,timing=timings,scope='NSO source rasters and sample order; fixture timing/terrain only; borrowed-demo, no Unity runtime validation'))
+    write_json(out/'motion.json',dict(samples=samples,sample_durations_ms=durations,sequences=sequence_records,timing=timings,scope='NSO source rasters/order; run80ms per pose at default40ms source tick; other movement100ms review samples, combat140ms review samples; fixture terrain, borrowed-demo, no Unity runtime validation'))
 
 
 def export_heads(data,heads):

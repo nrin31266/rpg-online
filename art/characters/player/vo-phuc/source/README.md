@@ -1,4 +1,4 @@
-# Số đo Võ Phục revision7
+# Số đo Võ Phục revision8
 
 [alignment.json](alignment.json) sở hữu26 crop/neo/correction H01/H04/H05 riêng cho Võ Phục. [Bộ chốt](../README.md) giữ atlas, sheet/GIF và công thức căn.
 

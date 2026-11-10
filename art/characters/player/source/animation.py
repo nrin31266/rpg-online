@@ -9,6 +9,8 @@ BG = '#303b4e'
 FONT = ImageFont.truetype('/usr/share/fonts/dejavu-sans-fonts/DejaVuSans.ttf',18)
 POSES = list(range(8))+list(range(12,30))
 GIF_SAMPLE_MS = 140
+NSO_TICK_MS = 40
+RUN_POSE_MS = NSO_TICK_MS * 2
 BOW_STAND_LIFT = 0
 IDLE_POSES = [0]*5+[1]*10
 WEAPON_HAND_SLOTS = {244:(38,10),267:(60,70),268:(60,72),269:(34,79)}
@@ -111,7 +113,8 @@ def basic_sequence(pid,branch,bodies,nso,reference):
     timing['impact_steps']=[i+offset for i in timing['impact_steps']]
     timing['release_steps']=[i+offset for i in timing['release_steps']]
     timing['gif_sample_ms']=GIF_SAMPLE_MS
-    timing['source_sample_ms']=100
+    timing['source_default_tick_ms']=NSO_TICK_MS
+    timing['clock_note']='140ms review samples; source default tick40ms, configurable delay; no runtime measurement'
     timing['stand_bow_lift_px']=BOW_STAND_LIFT
     timing['preview_floor_y']=260;timing['preview_fly_height']=nso.ORIGIN[1]-nso.FLY_ORIGIN[1]
     timing['projectile_start']='New measured bow grip, rounded to the source 3px coordinate grid'
@@ -120,6 +123,8 @@ def basic_sequence(pid,branch,bodies,nso,reference):
 
 
 def save_gif(path,frames,duration=GIF_SAMPLE_MS):
+    durations=[duration]*len(frames) if isinstance(duration,int) else duration
+    assert len(durations)==len(frames) and all(d>0 and d%10==0 for d in durations)
     # One palette prevents fixed head pixels from changing RGB between idle samples.
     swatches=[]
     for frame in frames:
@@ -131,10 +136,10 @@ def save_gif(path,frames,duration=GIF_SAMPLE_MS):
     if accents:
         palette.putpalette(palette.getpalette()[:(256-len(accents))*3]+[v for color in accents for v in color])
     indexed=[frame.convert('RGB').quantize(palette=palette,dither=Image.Dither.NONE) for frame in frames]
-    indexed[0].save(path,save_all=True,append_images=indexed[1:],duration=duration,loop=0,disposal=2,optimize=False)
+    indexed[0].save(path,save_all=True,append_images=indexed[1:],duration=durations,loop=0,disposal=2,optimize=False)
     with Image.open(path) as im:
         assert im.n_frames>1
-        assert sum(im.seek(i) or im.info.get('duration',0) for i in range(im.n_frames))==len(frames)*duration
+        assert sum(im.seek(i) or im.info.get('duration',0) for i in range(im.n_frames))==sum(durations)
 
 
 def motion_samples():

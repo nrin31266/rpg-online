@@ -12,7 +12,8 @@ def load_sets():
 
 
 def overview(sets):
-    target=fit.ROOT/'art/characters/player';board=Image.new('RGB',(1536,820),fit.BG);draw=ImageDraw.Draw(board)
+    target=fit.ROOT/'art/characters/player/comparison';target.mkdir(exist_ok=True)
+    board=Image.new('RGB',(1536,820),fit.BG);draw=ImageDraw.Draw(board)
     base=fit.load();all_sets={'vo-phuc':base,**sets}
     for col,(slug,(_,heads,bodies,_,nso,ref,_)) in enumerate(all_sets.items()):
         for row,(pose,weapon) in enumerate(((0,12),(14,14))):
@@ -34,7 +35,7 @@ def overview(sets):
         frames.append(board)
     fit.animation.save_gif(target/'four-outfits-idle.gif',[frames[p] for p in fit.animation.IDLE_POSES]*4,100)
     frames=[]
-    run_report=dict(poses=list(range(2,7)),sample_ms=100,ground_y=164,
+    run_report=dict(poses=list(range(2,7)),sample_ms=fit.animation.RUN_POSE_MS,source_default_tick_ms=fit.animation.NSO_TICK_MS,ground_y=164,
                     nso_reference_ground_y=603,nso_reference_lower_bottom_y=[],outfits={})
     _,_,_,_,nso,ref,_=base
     for pose in range(2,7):
@@ -62,7 +63,39 @@ def overview(sets):
                     sd.text(((pose-2)*384+5,col*410),f'{slug} P{pose:02} gap{gap}px',font=fit.FONT,fill='white')
         frames.append(board)
     sheet.save(target/'four-outfits-running.png')
-    fit.animation.save_gif(target/'four-outfits-running.gif',frames,100)
+    fit.animation.save_gif(target/'four-outfits-running.gif',frames,fit.animation.RUN_POSE_MS)
+    for hid in fit.HEADS:
+        sheet=Image.new('RGB',(1536,len(fit.animation.POSES)*410),fit.BG);draw=ImageDraw.Draw(sheet)
+        for col,(slug,(_,heads,bodies,*_)) in enumerate(all_sets.items()):
+            for row,pose in enumerate(fit.animation.POSES):
+                image,_=fit.actor(bodies[pose],hid,heads)
+                tile=Image.new('RGBA',(192,192),fit.BG);tile.alpha_composite(image)
+                ImageDraw.Draw(tile).line((0,164,191,164),fill='#8291a5')
+                sheet.paste(tile.convert('RGB').resize((384,384),Image.Resampling.NEAREST),(col*384,row*410+24))
+                draw.text((col*384+5,row*410),f'{slug} H{hid:02} P{pose:02}',font=fit.FONT,fill='white')
+        sheet.save(target/f'h{hid:02}-all-poses.png')
+    # Reuse reviewed demos and enforce the same phase clock for the four outfits.
+    for kind in ('movement','sword-basic','bow-basic'):
+        columns=[];clock=None
+        for slug in all_sets:
+            frames=[];durations=[]
+            with Image.open(target.parent/slug/'demo'/f'{kind}.gif') as gif:
+                for index in range(gif.n_frames):
+                    gif.seek(index);durations.append(gif.info['duration'])
+                    image=gif.convert('RGB')
+                    if kind=='movement':image=image.crop((0,0,320,430))
+                    else:image=image.resize((480,260),Image.Resampling.NEAREST)
+                    tile=Image.new('RGB',(image.width,image.height+28),fit.BG);tile.paste(image,(0,28))
+                    ImageDraw.Draw(tile).text((5,3),slug,font=fit.FONT,fill='white');frames.append(tile)
+            if clock is None:clock=durations
+            else:assert durations==clock,('Outfit phase mismatch',kind,slug)
+            columns.append(frames)
+        panels=[]
+        for index in range(len(clock)):
+            w,h=columns[0][index].size;panel=Image.new('RGB',(w*4,h),fit.BG)
+            for col,frames in enumerate(columns):panel.paste(frames[index],(col*w,0))
+            panels.append(panel)
+        fit.animation.save_gif(target/f'four-outfits-{kind}.gif',panels,clock)
 
 
 def main():

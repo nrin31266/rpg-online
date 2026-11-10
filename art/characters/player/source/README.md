@@ -8,7 +8,7 @@
 - [build.py](build.py), [animation.py](animation.py), [build_armors.py](build_armors.py), [tests](tests): compositor và kiểm chứng dùng chung. [Nguồn/quyền](source.md); [sửa khe tay vũ khí NSO](weapon-repairs/README.md).
 - [Nguồn đầu](../../head-references/README.md) giữ native để export ổn định; [đầu hiện hành](../head-anchors.json) giữ chín PNG dùng tiếp.
 
-Chốt dùng vũ khí NSO; gói vũ khí mới bị loại đã xóa khỏi dự án, chỉ giữ hash ZIP trong provenance. Fixture tám Idle palette cũ đã bỏ; atlas từng bộ và [overview Idle](../four-outfits-idle.gif) là output hiện hành. `__pycache__` và chẩn đoán trong `artifacts/` không là tài nguyên chốt.
+Chốt dùng vũ khí NSO; gói vũ khí mới bị loại đã xóa khỏi dự án, chỉ giữ hash ZIP trong provenance. Fixture tám Idle palette cũ đã bỏ; atlas từng bộ và [overview Idle](../comparison/four-outfits-idle.gif) là output hiện hành. `__pycache__` và chẩn đoán trong `artifacts/` không là tài nguyên chốt.
 
 ```sh
 python -B art/characters/player/source/build.py
@@ -21,4 +21,6 @@ Scale xuất master114/229 chung cho cả bộ; ảnh chạy giao bổ sung chu�
 
 Idle P00/P01: hạ đầu2 px đồng đều cả bốn bộ để kín dưới cằm; cùng đầu có cùng XY/chiều cao. Thân/chân gốc không thay đổi; P01 vẫn theo cổ+1Y. [Võ Phục](../vo-phuc/README.md) giữ công thức ghép chi tiết. Đây là kiểm local, chưa import Unity.
 
-**Căn chạy — 2026-11-11:** đo đế/cổ/hông/đầu từng bộ, giữ thứ tự P02→P06 và pha nhấc chân NSO. [Bảng đo](../run-measurements.json), [sheet](../four-outfits-running.png), [GIF kiếm/cung](../four-outfits-running.gif) là đầu ra dựng lại được. Ba bộ giáp giữ bước XY đầu giữa frame≤2 px, có kiểm cả điểm nối vòng; Hắc Giáp/H04 cần biên độY3 px để kín cổ. Võ Phục giữ dáng và fitting đã duyệt. Không scale/xoay đầu, không chấm lại giày; toàn bộ thử sửa giày đã bỏ.
+**Căn chạy — 2026-11-11:** đo đế/cổ/hông/đầu từng bộ, giữ thứ tự P02→P06 và pha nhấc chân NSO. [Bảng đo](../comparison/run-measurements.json), [sheet](../comparison/four-outfits-running.png), [GIF kiếm/cung](../comparison/four-outfits-running.gif) là đầu ra dựng lại được. Ba bộ giáp giữ bước XY đầu giữa frame≤2 px, có kiểm cả điểm nối vòng; Hắc Giáp/H04 cần biên độY3 px để kín cổ. Võ Phục giữ artwork đã duyệt; fitting có dịch nhẹ để khép khe cằm trong lần rà cuối. Không scale/xoay đầu, không chấm lại giày; toàn bộ thử sửa giày đã bỏ.
+
+[Folder so sánh](../comparison/README.md) gom các overview trước đây, ba sheet312 tổ hợp và GIF chuyển động/kiếm/cung bốn bộ. Nhịp chạy80 ms/pose từ default tick40 ms của source NSO; Idle giữ sample100 ms, combat140 ms để rà hình. Đợt rà cuối thêm phép đo khe kín cằm/cổ và29 correction XY, không thay artwork hoặc pixel giày.

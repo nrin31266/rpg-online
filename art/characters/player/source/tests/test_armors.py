@@ -81,6 +81,15 @@ class ArmorFitTests(unittest.TestCase):
                     for i in range(5):
                         self.assertLessEqual(abs(xy[(i+1)%5][axis]-xy[i][axis]),2,(slug,hid,xy))
 
+    def test_all_312_fits_have_no_enclosed_chin_collar_gaps(self):
+        loaded={'vo-phuc':(self.approved_heads,self.base),
+                **{slug:(value[1],value[2]) for slug,value in self.sets.items()}}
+        for slug,(heads,bodies) in loaded.items():
+            for pose,body in bodies.items():
+                for hid in fit.HEADS:
+                    with self.subTest(outfit=slug,pose=pose,head=hid):
+                        self.assertEqual(fit.neck_metrics(body,hid,heads)['enclosed_neck_hole_pixels'],0)
+
     def test_running_clearance_matches_source_and_keeps_original_boot_pixels(self):
         nso,ref=self.sets['hac-giap'][4:6]
         bottoms=[]
@@ -89,7 +98,8 @@ class ArmorFitTests(unittest.TestCase):
             bottoms.append(lower['y']+nso.image_for(lower).getbbox()[3])
         reference=[max(bottoms)-y for y in bottoms]
         self.assertEqual(reference,[0,1,0,6,0])
-        report=json.loads((fit.HERE.parent/'run-measurements.json').read_text())
+        report=json.loads((fit.HERE.parent/'comparison/run-measurements.json').read_text())
+        self.assertEqual(report['sample_ms'],80)
         for slug,bodies in {'vo-phuc':self.base,**{s:v[2] for s,v in self.sets.items()}}.items():
             self.assertEqual([164-bodies[p]['layer'].getbbox()[3] for p in range(2,7)],reference,slug)
             self.assertEqual(report['outfits'][slug]['clearance_px'],reference)
@@ -100,10 +110,36 @@ class ArmorFitTests(unittest.TestCase):
                 self.assertFalse(bodies[pose]['entry'].get('pixel_repairs'),(slug,pose,'Rejected boot edits'))
                 self.assertNotIn('boot_repair',bodies[pose]['entry'])
                 self.assertNotIn('boot_retouch',bodies[pose]['entry'])
-        with Image.open(fit.HERE.parent/'four-outfits-running.gif') as gif:
+        with Image.open(fit.HERE.parent/'comparison/four-outfits-running.gif') as gif:
             self.assertEqual(gif.size,(1536,820))
-            self.assertEqual(sum(gif.seek(i) or gif.info['duration'] for i in range(gif.n_frames)),500)
+            self.assertEqual(sum(gif.seek(i) or gif.info['duration'] for i in range(gif.n_frames)),400)
             self.assertEqual(gif.info['loop'],0)
+
+    def test_running_carried_sword_does_not_add_hip_lift_twice(self):
+        loaded={'vo-phuc':fit.load(),**self.sets}
+        for slug,(data,heads,bodies,_,nso,ref,_) in loaded.items():
+            positions=[]
+            for pose in range(2,7):
+                frame=nso.actor(pose,*ref[:2],weapon=12)
+                source=next(d for d in frame['draws'] if d['role']=='weapon-back')
+                _,places=fit.render_pose(bodies[pose],1,heads,frame,nso)
+                xy=next(p['xy'] for p in places if p['role']=='weapon-back')
+                self.assertEqual(xy,[source[axis]+fit.ORIGIN[i]-nso.ORIGIN[i]+data['weapon_back_offset']['sword'][i] for i,axis in enumerate(('x','y'))],slug)
+                positions.append(xy[1])
+            self.assertEqual(max(positions)-min(positions),6)
+
+    def test_comparison_sheets_and_gifs_cover_all_sets_on_the_same_clock(self):
+        root=fit.HERE.parent/'comparison'
+        for hid in fit.HEADS:
+            with Image.open(root/f'h{hid:02}-all-poses.png') as im:self.assertEqual(im.size,(1536,26*410))
+        for kind in ('movement','sword-basic','bow-basic'):
+            with Image.open(root/f'four-outfits-{kind}.gif') as combined,Image.open(fit.PREVIEW/f'{kind}.gif') as original:
+                total=lambda gif:sum(gif.seek(i) or gif.info['duration'] for i in range(gif.n_frames))
+                self.assertEqual(total(combined),total(original),kind)
+                self.assertEqual(combined.info['loop'],0)
+        for slug in ('vo-phuc',*self.sets):
+            motion=json.loads((fit.HERE.parent/slug/'demo/motion.json').read_text())
+            self.assertEqual(motion['sample_durations_ms'],[80 if s['phase']=='run' else 100 for s in motion['samples']])
 
     def test_kim_long_keeps_cyan_gems_and_eagle_eyes(self):
         bodies=self.sets['kim-long'][2]
