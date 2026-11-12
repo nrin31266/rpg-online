@@ -6,3 +6,6 @@ apps/client-unity/Assets/Settings/Lit2DSceneTemplate.scenetemplate
 # Explicit exemptions apply only to size, never forbidden extensions.
 # Selected UI assets, source excerpts and per-frame verification metadata.
 art-source/references/nso/ui/manifest.json
+# Authored full-map tilemap scenes for the local movement/combat probes.
+apps/client-unity/Assets/Probes/CharacterBamboo/CharacterBambooMovement.unity
+apps/client-unity/Assets/Probes/CharacterBamboo/CharacterMajoCombat.unity

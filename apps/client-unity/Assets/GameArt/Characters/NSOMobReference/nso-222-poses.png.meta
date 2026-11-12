@@ -1,0 +1,590 @@
+fileFormatVersion: 2
+guid: 5afb206dd4a78714fb119f06103d13f8
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8340065960834886201
+    second: nso-222-poses_0
+  - first:
+      213: -3549046331190985473
+    second: nso-222-poses_1
+  - first:
+      213: 8178846924678209828
+    second: nso-222-poses_2
+  - first:
+      213: -3498508461767567259
+    second: nso-222-poses_3
+  - first:
+      213: 3761645149967106818
+    second: nso-222-poses_4
+  - first:
+      213: -6634107105144451402
+    second: nso-222-poses_5
+  - first:
+      213: -8366255744748462608
+    second: nso-222-poses_6
+  - first:
+      213: -6352603211641661671
+    second: nso-222-poses_7
+  - first:
+      213: -2764431963505506101
+    second: nso-222-poses_8
+  - first:
+      213: -9013092364642291712
+    second: nso-222-poses_9
+  - first:
+      213: 6121909642060385229
+    second: nso-222-poses_10
+  - first:
+      213: 2107383705962474656
+    second: nso-222-poses_11
+  - first:
+      213: -2497572969042024391
+    second: nso-222-poses_12
+  - first:
+      213: 2658321471450627098
+    second: nso-222-poses_13
+  - first:
+      213: -3550880625696665590
+    second: nso-222-poses_14
+  - first:
+      213: 6189970340609952598
+    second: nso-222-poses_15
+  - first:
+      213: -7586726760576111769
+    second: nso-222-poses_16
+  - first:
+      213: -6525948811960126841
+    second: nso-222-poses_17
+  - first:
+      213: 1402655025970446271
+    second: nso-222-poses_18
+  - first:
+      213: -6763682855323194440
+    second: nso-222-poses_19
+  - first:
+      213: -2211898402485198793
+    second: nso-222-poses_20
+  - first:
+      213: 2158847037607880984
+    second: nso-222-poses_21
+  - first:
+      213: 7623401919839330174
+    second: nso-222-poses_22
+  - first:
+      213: 8026487888386660749
+    second: nso-222-poses_23
+  - first:
+      213: 6542279483930211239
+    second: nso-222-poses_24
+  - first:
+      213: 3973187797919438316
+    second: nso-222-poses_25
+  - first:
+      213: 7711685235839167223
+    second: nso-222-poses_26
+  - first:
+      213: -419108261330935898
+    second: nso-222-poses_27
+  - first:
+      213: -7274277241542375304
+    second: nso-222-poses_28
+  - first:
+      213: -733235897018071737
+    second: nso-222-poses_29
+  - first:
+      213: -6606451067027316097
+    second: nso-222-poses_30
+  - first:
+      213: 6525721123434732885
+    second: nso-222-poses_31
+  - first:
+      213: -1390491959024764852
+    second: nso-222-poses_32
+  - first:
+      213: -3710437919667504914
+    second: nso-222-poses_33
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 96
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: nso-222-P00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 612
+        width: 589
+        height: 306
+      alignment: 9
+      pivot: {x: 0.4991511, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15f577245c184a19988f47a0115390fb
+      internalID: 17111980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nso-222-P01
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 612
+        width: 589
+        height: 306
+      alignment: 9
+      pivot: {x: 0.4991511, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6787c7745f37362f0896a7f534e7d29a
+      internalID: 1993980544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nso-222-P02
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 612
+        width: 589
+        height: 306
+      alignment: 9
+      pivot: {x: 0.4991511, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8dc163d005a3324edbd7d986b89c08aa
+      internalID: -1125138758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nso-222-P03
+      rect:
+        serializedVersion: 2
+        x: 1767
+        y: 612
+        width: 589
+        height: 306
+      alignment: 9
+      pivot: {x: 0.4991511, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd0dde718c991eaecb1621964813275c
+      internalID: 994295811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nso-222-P04
+      rect:
+        serializedVersion: 2
+        x: 2356
+        y: 612
+        width: 589
+        height: 306
+      alignment: 9
+      pivot: {x: 0.4991511, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dda606cb04b89aa58ae1c40a4b5e6e4f
+      internalID: 91541533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nso-222-P05
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 306
+        width: 589
+        height: 306
+      alignment: 9
+      pivot: {x: 0.4991511, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77f4f6b41de3a8d5696d7fd995b4ffe5
+      internalID: 148018029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nso-222-P06
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 306
+        width: 589
+        height: 306
+      alignment: 9
+      pivot: {x: 0.4991511, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 603aadf6a946aa36f994ec04c576fc4e
+      internalID: 1874626883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nso-222-P07
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 306
+        width: 589
+        height: 306
+      alignment: 9
+      pivot: {x: 0.4991511, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05a27be58ab190e678529bc5b0c53d3c
+      internalID: -1685699368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nso-222-P08
+      rect:
+        serializedVersion: 2
+        x: 1767
+        y: 306
+        width: 589
+        height: 306
+      alignment: 9
+      pivot: {x: 0.4991511, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8b01d422e083220cbe0527971b2f4ec
+      internalID: -763054426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nso-222-P09
+      rect:
+        serializedVersion: 2
+        x: 2356
+        y: 306
+        width: 589
+        height: 306
+      alignment: 9
+      pivot: {x: 0.4991511, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60cee626934545c71a7e9b3c25b79147
+      internalID: -884592528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nso-222-P10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 589
+        height: 306
+      alignment: 9
+      pivot: {x: 0.4991511, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b07a2016e82c92fb5aeb1a3b8e08ddc0
+      internalID: 1125450848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nso-222-P11
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 0
+        width: 589
+        height: 306
+      alignment: 9
+      pivot: {x: 0.4991511, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 784439879a4cf5981b311b73fef0b87d
+      internalID: -1757757488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nso-222-P12
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 0
+        width: 589
+        height: 306
+      alignment: 9
+      pivot: {x: 0.4991511, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5eeded53b7e23d24b85944dfbb90f327
+      internalID: -2093452162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nso-222-P13
+      rect:
+        serializedVersion: 2
+        x: 1767
+        y: 0
+        width: 589
+        height: 306
+      alignment: 9
+      pivot: {x: 0.4991511, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe8d5d1b8589eaa6b80bf93b25507693
+      internalID: 486346614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nso-222-P14
+      rect:
+        serializedVersion: 2
+        x: 2356
+        y: 0
+        width: 589
+        height: 306
+      alignment: 9
+      pivot: {x: 0.4991511, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 130ba662cf088183c927b467254a7077
+      internalID: -616218609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 370e651efb72acd8db8affea2bc1d4c6
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      nso-222-P00: 17111980
+      nso-222-P01: 1993980544
+      nso-222-P02: -1125138758
+      nso-222-P03: 994295811
+      nso-222-P04: 91541533
+      nso-222-P05: 148018029
+      nso-222-P06: 1874626883
+      nso-222-P07: -1685699368
+      nso-222-P08: -763054426
+      nso-222-P09: -884592528
+      nso-222-P10: 1125450848
+      nso-222-P11: -1757757488
+      nso-222-P12: -2093452162
+      nso-222-P13: 486346614
+      nso-222-P14: -616218609
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
