@@ -34,3 +34,12 @@ Phạm vi: `research/SRC NSOACE FIX/src/main/java/com/nsoz/mob/Mob.java`, `netwo
 - `nameDK.f()` nhánh ground giữY và đi theo home±template span; không áp motor/gravity player cho quái sống. Do đó cần WalkRegion có support đã author, không suy ra quái sẽ tự rơi khi bị kéo ra mép. Idle178 là[0]; không tự tạo thêm frame thở để che cảm giác đứng.
 
 Đạn probe là thích nghi presentation (đường cong tăng tốc, aim bám tới resolve, trail vị trí cũ), không bản sao fixed-point byte-exact hoặc resolver từ client. Nhóm trưởng chọn giữ bám target; công thức, LoS, melee phía trước, Return và threat vẫn theo owner Huyền Lộ.
+
+
+## Vách, nước và binding222 — 2026-11-13
+
+Map trúc005 atlas1 có tile38 ở cột63/hàng10–12; `nameDQ.a` gán bit4 cho tile37/38/61, `nameBK` dùng cờ vách theo hướng. Cỏ trên mép không chứng minh lối thông. Vùng đi Unity cũ45,5–48,35 đi qua váchX47,25 và recoil chỉ clamp X, nên quái có thể xuyên rồi Return về home/hồi đầy. Probe giữ vách native, đổi bãi và kiểm terrain/support cho mọi bước quái sống; không port bộ lọc range-only của fork server thành đòn xuyên tường. Chốt hai phía tại [Combat owner](../../../docs/01-design/combat-and-character.md#solidwallone-way).
+
+Sheet222 đã tách đúng trong Art, nhưng prefab cũ thiếu cả `rangedBodies`, `targetEffects` và `combatDefinition`; các instance thêm sau vẫn vẽ pose chứa lửa tại caster và thiếu hit splash/impact. Sửa binding đủ15+15 trong prefab/tất cả instance, không vẽ lại PNG. Hiệu ứng mục tiêu theo anchor player qua Recovery, không thêm resolve. [Bố trí/cỡ hiện hành](../../../docs/04-production/character-bamboo-probe.md#bamboo-bandit-pockets).
+
+`nameBK` nhánh nước kiểm cờ64, dùng tileY+12px; state10 giảm tốc rồi sang11, nhánh11 gọi `v()` có đường trọng lực. Nhóm trưởng chọn thích nghi lún nông có giới hạn và vẫn thoát được; probe hạ hình/chest trong khi giữ support collider, không tuyên bố mô phỏng chìm vật lý byte-exact. Không thay PNG nước hoặc bảng tile gốc.

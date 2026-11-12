@@ -278,7 +278,7 @@ Geometry vẫn phải tránh safe perch vô hạn, không thêm teleport/jump t�
 
 Exact grace, tốc Return, regen/invulnerability/targetability còn OPEN/TUNABLE; không miễn damage tức thì chỉ vì player nhảy. Focus có thể giữ Returning target để quan sát. Return/reset không loot, reroll hay tạo life mới; clear ledger/status theo policy encounter hiện hành, chưa khóa cách hồi HP theo thời gian.
 
-**Nước nông:** lòng nước nông có đáy đất thật, người chơi vẫn đi được và giảm nhẹ tốc chạy khi chân chạm nước. Qua cầu hoặc ở trên không không nhận giảm tốc nước. Nước rộng có cầu và đường đi hợp lệ; không thêm swimming, drowning hoặc fluid physics P0. Hình nước/thác không tự quyết collision hay sát thương. Hệ số/depth cần playtest trước production.
+**Nước nông:** lòng nước nông có đáy đất thật, người chơi vẫn đi được và giảm nhẹ tốc chạy khi chân chạm nước. Đứng yên một lúc thì lún thêm có giới hạn; đi hoặc nhảy vẫn thoát được, không chìm hẳn/hồi sinh. Qua cầu hoặc ở trên không không nhận giảm tốc nước. Nước rộng có cầu và đường đi hợp lệ; không thêm swimming, drowning hoặc fluid physics P0. Hình nước/thác không tự quyết collision hay sát thương. Hệ số/depth cần playtest trước production.
 
 Farm bãi gần cấp trong khoảng thưởng các mục liên quan; quái cao cấp hơn vẫn có thưởng nếu trong khoảng, nhưng không bảo đảm an toàn. Identity/cấp quái quyết định bậc đồ rơi; map quyết định nguyên liệu và sắc thái. **[Farm Matrix Lv 1–20](../04-production/playtest-and-balance.md#farm-progression)** giữ derived HP / EXP / Gold, không copy stats table vào design owner. Measure solo / 2 / 3 / 4 players, wait / crowd / CPU / network và run-back trước capacity claim; low-level pockets ít slot có thể cần rotate, không thêm Party / Channel.
 
@@ -296,7 +296,7 @@ Farm bãi gần cấp trong khoảng thưởng các mục liên quan; quái cao 
 
 **LOCKED 2026-11-07: cả bảy quái chiến đấu thường đều đánh xa được; Bù Nhìn không tấn công.** Sáu quái đất dùng chung GroundMelee + Ranged/Hybrid, Ong dùng FlyingRanged; không AI riêng theo tên loài. Khi mục tiêu trong tầm cận chiến và vertical band hợp lệ, chọn melee; ngoài vùng đó nhưng trong ranged range/vertical band/LoS hợp lệ thì aim và bắn, kể cả khác tầng không có đường đi.
 
-Nếu chưa có đòn hợp lệ thì tiếp cận trong WalkRegion/bounds, sau đó áp Return ở trên. Cận/xa dùng chung action interval, chỉ một action đang chạy; không cộng hai nhịp DPS, không đổi đòn giữa windup. **Chốt2026-11-12:** khi đang chờ nhịp đòn kế tiếp, quái cùng nền còn đường đi hợp lệ được áp sát/chỉnh khoảng cách theo flow crowd bên dưới; đủ tầm xa vẫn được bắn, không đợi bắt buộc tới melee. Không dùng bước tiếp cận để di chuyển origin/facing giữa một action. Tầm xa 5u và speed5u/s mới của Nấm/Sói/Trúc Giáp Thú là BASELINE/TUNABLE; các con còn lại giữ tham số trong bảng. Vertical band, windup/release/recovery và LoS A/B vẫn phải probe.
+Nếu chưa có đòn hợp lệ thì tiếp cận trong WalkRegion/bounds, sau đó áp Return ở trên. Cận/xa dùng chung action interval, chỉ một action đang chạy; không cộng hai nhịp DPS, không đổi đòn giữa windup. **Chốt2026-11-12:** khi đang chờ nhịp đòn kế tiếp, quái cùng nền còn đường đi hợp lệ được áp sát/chỉnh khoảng cách theo flow crowd bên dưới; đủ tầm xa vẫn được bắn, không đợi bắt buộc tới melee. Không dùng bước tiếp cận để di chuyển origin/facing giữa một action. Tầm xa 5u và speed5u/s mới của Nấm/Sói/Trúc Giáp Thú là BASELINE/TUNABLE; các con còn lại giữ tham số trong bảng. Chốt2026-11-13: tường địa hình chặn đòn cả người chơi lẫn quái; kiểm lúc nhận đòn và lúc xử lý trúng, không lấy hình cỏ/VFX để suy ra đường thông. Vertical band, windup/release/recovery và geometry LoS chi tiết vẫn phải probe.
 
 Boss giữ bộ chiêu riêng, 141/204 chỉ là hai phương án hình của một Boss.
 
@@ -304,7 +304,7 @@ FlyingBox của Ong ~6 × 3 u là phạm vi bay, không phải độ cao lơ l�
 
 Các mẫu lấy từ Boss NSO làm quái thường (Đạo Tặc/Lực Sĩ/Đao Vệ) ưu tiên giữ động tác gốc và đặt impact tại người bị đánh, không bắt chèn projectile bay. Đây là hai cách trình bày cùng capability ranged, không hai resolver. Pose có thể reuse Attack cận chiến nếu anticipation→release→recovery rõ.
 
-Sau thẩm Nấm53/Lực Sĩ203, đã chọn đạn vàng có dư ảnh tại vị trí cũ và duyệt reference gần/xa đủ roster ngày2026-11-07; Sói dùng đầu đạn lớn hơn Nấm/Trúc/Ong. Đạo Tặc/Lực Sĩ/Đao Vệ giữ thân tại chỗ, chuyển riêng mảnh attack VFX tới mục tiêu. Hai phương án hình Boss có reference riêng, không đổi bộ chiêu Boss. Mẫu đạn trắng/xanh cũ đã loại; reference không thay nghiệm thu Unity.
+Sau thẩm Nấm53/Lực Sĩ203, đã chọn đạn vàng có dư ảnh tại vị trí cũ và duyệt reference gần/xa đủ roster ngày2026-11-07; Sói dùng đầu đạn lớn hơn Nấm/Trúc/Ong. Đạo Tặc/Lực Sĩ/Đao Vệ giữ thân tại chỗ, chuyển riêng mảnh attack VFX tới mục tiêu và bám người bị đánh trong phần hiệu ứng còn lại; không đặt lửa tại caster hoặc gây thêm damage theo hình. Hai phương án hình Boss có reference riêng, không đổi bộ chiêu Boss. Mẫu đạn trắng/xanh cũ đã loại; reference không thay nghiệm thu Unity.
 
 Tốc visual trong bảng chỉ có tác dụng khi visual có đường bay, không đặt thời điểm damage.
 
@@ -437,9 +437,9 @@ Chết hủy lệnh chờ nhưng giữ focus hợp lệ để xem trận cùng f
 
 ## A10 — quyết định liên quan
 
-**A10 Tầng/AI/projectile mask** — LOCKED bảy normal có đánh xa, sáu ground Hybrid + một FlyingRanged; Dummy không đánh. Vùng đi được/bounds logic giữ nguyên. LoS A không lọc vs B SolidWall vẫn PROTOTYPE tại P09; không navigation nhiều tầng/full geometry LoS.
+**A10 Tầng/AI/projectile mask** — LOCKED bảy normal có đánh xa, sáu ground Hybrid + một FlyingRanged; Dummy không đánh. Vùng đi được/bounds logic giữ nguyên. Tường chặn đòn hai phía đã chốt; A/B cho geometry one-way/propagation còn PROTOTYPE tại P09; không navigation nhiều tầng/full geometry LoS.
 
-**A10** — PHY-01 / ART-01 · APPROVED logical lane/flying bounds; PROTOTYPE LoS A/B; Roster đánh xa đã LOCKED; exact range/vertical/timing và Return/grace/regen/invuln/speed/targetability OPEN/TUNABLE. Không tự khóa immune hoặc navigation; terrain/no-slope/no-climb đã LOCKED, không nằm trong options này.
+**A10** — PHY-01 / ART-01 · APPROVED logical lane/flying bounds và tường chặn đòn hai phía; geometry/propagation LoS còn PROTOTYPE; Roster đánh xa đã LOCKED; exact range/vertical/timing và Return/grace/regen/invuln/speed/targetability OPEN/TUNABLE. Không tự khóa immune hoặc navigation; terrain/no-slope/no-climb đã LOCKED, không nằm trong options này.
 
 Các hướng Đông/Tây/Bắc/Nam trong ý đồ blockout là nhãn quy hoạch/nhánh, không chỉ định nghiêng camera hoặc thêm depth traversal. Projection luôn theo [pure side-view Art lock](../03-art/art-and-visual-production.md#visual-perspective).
 

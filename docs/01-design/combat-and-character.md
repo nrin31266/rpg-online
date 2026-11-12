@@ -262,7 +262,7 @@ Các range primary trong bảng skill **giữ nguyên**. Bảng này chỉ là c
 
 #### SolidWall/one-way
 
-- **Trạng thái hiện hành:** SolidWall mode A/B vẫn PROTOTYPE, chưa lock
+- **Chốt2026-11-13:** tường địa hình chặn đòn cả player lẫn quái ở start và resolve; không dùng đòn xuyên vách để bù đường đi sai. Probe Kiếm Tân Lữ và quái áp chung kiểm tường. Geometry chi tiết cho one-way và lan truyền S2/S3 còn PROTOTYPE; lựa chọn A/B dưới đây chỉ áp phần chưa chốt đó.
 - **Cách thử đề xuất:** Recommendation B: SolidWall cản origin→primary và primary→secondary; Spread kiểm origin→từng batch target. A bỏ LoS là control. One-way mỏng không chặn B; full geometry LoS DROP P0
 - **Điều kiện lựa chọn:** Cùng centers, cùng skill qua tường dày/sàn mỏng/hốc; record mode. Không tự dùng SurfaceId để thay ray/query
 

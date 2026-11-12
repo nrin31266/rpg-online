@@ -177,7 +177,7 @@ Background/foreground/decor cannot add gameplay colliders. Compute cell/tile siz
 
 **DropThrough:** only while supported by a valid one-way surface, ignore that actor–support collision pair; restore below the surface or on timeout/cancel/death/transition. Never disable a world layer/effector and drop other actors. One press cannot chain through successive platforms. PHY-01 covers multiple actors/floors; no custom collision engine is needed.
 
-**Probe water/pier update,2026-11-12:** both reference rooms use the same two-frame water tile at7.5 samples/s, fixed cadence without presentation RNG. Water surfaces place feet12 native px (0.375u) below cell top and apply0.5× run speed only on valid contact; jumping/bridge support stays normal. Foreground water covers the submerged feet. This adapts source shallow-water movement, without a swimming/drowning state. The atlas2 export repair extends known pier101/55 with shaft55 only through water cells; raw reference rendering stays unchanged. Majo repairs four cells, with no added colliders or alpha-derived geometry. [Room tuning/provenance](../04-production/character-bamboo-probe.md#nước--chân-cột--kiểm-cỡ-quái--chốt2026-11-12).
+**Probe water/pier update,2026-11-12:** both reference rooms use the same two-frame water tile at7.5 samples/s, fixed cadence without presentation RNG. Water surfaces place feet12 native px (0.375u) below cell top and apply0.5× run speed only on valid contact; jumping/bridge support stays normal. Foreground water covers the submerged feet. The approved limited idle immersion lowers the visual root and combat-center anchor, while retaining the logical support/collider height; walking/jumping restores the offset and reset clears it. Exact local tuning belongs to the linked room owner. This adapts source shallow-water movement, without a swimming/drowning state. The atlas2 export repair extends known pier101/55 with shaft55 only through water cells; raw reference rendering stays unchanged. Majo repairs four cells, with no added colliders or alpha-derived geometry. [Room tuning/provenance](../04-production/character-bamboo-probe.md#nước--chân-cột--kiểm-cỡ-quái--chốt2026-11-12).
 
 BossCombatArea is a Cổ Ấn Cấm Địa region, not a separate scene/root/portal or Lv20 gate. Bounds and normal-spawn exclusion follow World. Water flow/ripples are cosmetic; slowdown/depth are TUNABLE, without swimming/drowning/fluid simulation.
 
@@ -338,7 +338,7 @@ Map Info living count decreases at Server terminal state, independently of cap t
 
 Boss stats/schedule/shapes belong to [World](../01-design/world-and-content.md#world-farm). One action at a time; three rock regions do not double-hit. Geometry/dodging/cadence need PlayMode. Q12 does not spawn Boss; death credit, loot and turn-in have separate receipts.
 
-**Combat execution:** [Combat](../01-design/combat-and-character.md#target-propagation) separates acquisition/propagation/presentation. Action primary identity is immutable. Player damage validates profile eligibility/range, not slash geometry. Sword proximity queries around primary at resolve; Spread start batches and Hàn valid-primary explosion are distinct policies.
+**Combat execution:** [Combat](../01-design/combat-and-character.md#target-propagation) separates acquisition/propagation/presentation. Action primary identity is immutable. Player damage validates profile eligibility/range, not slash geometry. Per the2026-11-13 wall decision, terrain walls reject both player and mob attacks at start and resolve; novice basic approach cannot bypass the wall check. Primary-to-secondary propagation/one-way geometry still needs the profile probes. Sword proximity queries around primary at resolve; Spread start batches and Hàn valid-primary explosion are distinct policies.
 
 Mob melee/Boss geometry keeps its own positional-dodge contract.
 
@@ -388,17 +388,17 @@ Bow kiting uses range/cadence/mobility against the approved ranged roster; melee
 
 Rear actors may use their existing ranged capability without contact or a group token when eligible. No hard formation/four-slot/token/teleport; crowd never grants range or a second cadence. Occupied visual space does not change threat targets; evaluate each mob/target and support N players.
 
-Soft separation is PROBE/TUNABLE: same-WalkRegion desired X, small clamped/damped/deadband repulsion and stable IDs against jitter/flipping. Project into home/walk bounds; separation may cap forward progress but must not demand retreat from contact or propagate recoil to neighbors. Never repel through walls/levels or use Rigidbody.AddForce. Windup/hit preserves origin/facing; steer only in approach/staging/recovery.
+Soft separation is PROBE/TUNABLE: same-WalkRegion desired X, small clamped/damped/deadband repulsion and stable IDs against jitter/flipping. Project into home/walk bounds; separation may cap forward progress but must not demand retreat from contact or propagate recoil to neighbors. Never repel through walls/levels or use Rigidbody.AddForce. The local probe routes patrol/chase/recoil/Return through the same terrain sweep and support check; authored WalkRegions must not cross walls or support gaps. A visual grass lip does not invalidate a source directional wall. Windup/hit preserves origin/facing; steer only in approach/staging/recovery.
 
 Reposition during existing recovery/interval without silently increasing wait or changing DPS; blocked terrain abandons the adjustment rather than retrying forever. Stable per-life phase offsets cannot shorten definition intervals. PHY-01 covers **1/2/4 melee**, walls/edges, stationary/moving/jumping players, **2–4-target AoE** and N players; ground offsets do not apply to flying Ong.
 
-Separate body/hurtbox/solid/one-way masks. Player eligibility/propagation and mob/Boss geometry are independent of sprite/VFX colliders. LoS A/B and S2/S3 airborne permissions remain PHY-01/ART-01 gates.
+Separate body/hurtbox/solid/one-way masks. Player eligibility/propagation and mob/Boss geometry are independent of sprite/VFX colliders. Wall blocking is approved for both attack directions; remaining LoS geometry/propagation and S2/S3 airborne permissions remain PHY-01/ART-01 gates.
 
 <a id="mob-visual-definition"></a>
 
 ### Mob visual integration
 
-MobDefinition retains identity/fixedLevel/HP/ATK, movement/AI/capability/range/timeline/rewards. Mob Visual Definition binds identity to VisualId, facing/mirror, Idle/Move/Attack/Death and optional Hit pose, Ground/Center/Head/world-UI anchors, projectile source/target-impact bindings and Linh presentation. Shared ranged body poses may reuse Attack with readable anticipation/release/recovery.
+MobDefinition retains identity/fixedLevel/HP/ATK, movement/AI/capability/range/timeline/rewards. Mob Visual Definition binds identity to VisualId, facing/mirror, Idle/Move/Attack/Death and optional Hit pose, Ground/Center/Head/world-UI anchors, projectile source/target-impact bindings and Linh presentation. Shared ranged body poses may reuse Attack with readable anticipation/release/recovery. Bind split caster-body and target-impact sheets in both reusable prefabs and scene instances; otherwise a new instance can render embedded fire at the caster. Target impacts follow the current recipient anchor through the remaining action/recovery without re-resolving damage; reset/cancellation hides them.
 
 Original normal-mob visuals bind a source anchor, shared projectile/trail and target impact; former NSO Boss visuals may retain their attack motion with target impact and no flying projectile. Both present the same authority result, not separate combat logic.
 

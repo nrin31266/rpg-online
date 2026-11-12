@@ -85,11 +85,11 @@ Ráp theo [recipe/hash nguồn](../../art-source/mobs/nso-probe/README.md): gi�
 
 ## Task 4 — nhân vật đánh quái và quái phản công
 
-Mở scene movement, Play → F1 → **Tới khu xem quái**. **Tab / Shift+Tab** chọn vòng theo ID ổn định trong vùng giữ; **click quái chỉ chọn**, **E** thực thi Kiếm Tân Lữ. Giữ E không tự đánh. Esc đóng DEV trước; khi bảng đã đóng thì hủy lệnh chờ, rồi lần bấm sau mới clear focus. F5 hồi HP/player về đầu; DEV có reset HP/hồi sinh hai quái, tắt AI, bất tử và tắt combat để dùng các mode soi pose Task3. Click trong DEV không chọn quái phía sau bảng, keyboard world vẫn dùng được.
+Mở scene movement, Play → F1 → **Tới khu xem quái**. **Tab / Shift+Tab** chọn vòng theo ID ổn định trong vùng giữ; **click quái chỉ chọn**, **E** thực thi Kiếm Tân Lữ. Giữ E không tự đánh. Esc đóng DEV trước; khi bảng đã đóng thì hủy lệnh chờ, rồi lần bấm sau mới clear focus. F5 hồi HP/player về đầu; DEV có reset HP/hồi sinh quái trong room, tắt AI, bất tử và tắt combat để dùng các mode soi pose Task3. Click trong DEV không chọn quái phía sau bảng, keyboard world vẫn dùng được.
 
 Player fixture HP250/ATK45/DEF12/ACC100/EVA30 để soi; đây không là build/cân bằng nhân vật production. Basic giữ range1,2u/CD0,70s/hit+0,10s/lock0,32s/MP0 theo [Combat](../01-design/combat-and-character.md#focus-input). Hơi ngoài tầm trên chính nền author có approach tối đa1,5u trong0,8s; không tự nhảy/drop/tìm đường khác tầng. Buffer chỉ một intent mới nhất, cửa sổ0,18s. Move mới/jump/drop/chọn đích/Esc/reset/focus loss hủy lệnh chờ. Origin/facing/life chụp ở start; di chuyển caster không kéo dài range. Action trên không vẫn chịu gravity và input. F2 Cung hiện chỉ để soi hình; E báo cần Kiếm, không âm thầm dùng đòn Kiếm khi đang đeo Cung.
 
-Hai mẫu dùng stat normal [World](../01-design/world-and-content.md#melee-crowd): Sương Lang Lv4 HP107/ATK13/DEF5/ACC76/EVA28, speed2,4u/s, melee1u/ranged5u/interval3s; Đoạt Mạch Tặc Lv13 HP704/ATK36/DEF12/ACC112/EVA46, speed2,2u/s, melee1,2u/ranged5u/interval3s. Hình vẫn borrowed-demo NSO178/222, không port boss stats NSO. Hai home lần lượt(38,5;2,25), (47;2,25), WalkRegion X36,35–41,55 và45,5–48,35 trên cùng nền. Passive acquisition hiện theo chốt Majo bên dưới; leash8u, melee vertical1u/ranged vertical3u, windup0,30s/recovery tới0,80s và raycast LoS là tuning probe. Cận chiến ưu tiên; ngoài tầm cận nhưng còn đòn xa hợp lệ thì bắn; cùng một interval/action. Không có body blocking hoặc damage khi chạm thân.
+Hai mẫu dùng stat normal [World](../01-design/world-and-content.md#melee-crowd): Sương Lang Lv4 HP107/ATK13/DEF5/ACC76/EVA28, speed2,4u/s, melee1u/ranged5u/interval3s; Đoạt Mạch Tặc Lv13 HP704/ATK36/DEF12/ACC112/EVA46, speed2,2u/s, melee1,2u/ranged5u/interval3s. Hình vẫn borrowed-demo NSO178/222, không port boss stats NSO. Bố trí Task4 ban đầu đã được thay bằng [các bãi hiện hành](#majo-combat-probe); không dùng lại vùng đi đạo tặc cũ xuyên váchX47,25. Passive acquisition hiện theo chốt Majo bên dưới; leash8u, melee vertical1u/ranged vertical3u, windup0,30s/recovery tới0,80s và raycast LoS là tuning probe. Cận chiến ưu tiên; ngoài tầm cận nhưng còn đòn xa hợp lệ thì bắn; cùng một interval/action. Không có body blocking hoặc damage khi chạm thân.
 
 Quái không xoay hướng giữa đòn cận; lúc hit xét lại vị trí player nên có thể chạy vòng/nhảy né. Damage theo công thức chung, mob không crit. Return vẫn nhận damage, chỉ đầy HP khi tới home; không đổi life khi Return. Death dùng pose4/10 bật–nảy–văng/rơi ra khung, không fade; hết HP mất target ngay, đời mới xuất hiện sau25s từ death. Player gục giữ focus còn hợp lệ và khóa combat/move; F5 hồi sinh. Player death hiện dùng P21 thân+đầu Hit, nảy/rơi rồi hold nhấp nháy nhẹ theo [chốt hiện hành](#majo-combat-probe); chưa dùng shadow. F5 khôi phục layers/màu/offset, không dịch root/camera theo offset chết.
 
@@ -110,7 +110,7 @@ Quái chọn điểm ngẫu nhiên trong home±1,5u đã cắt theo WalkRegion, 
 
 Landed hit lên quái thường gây cú lùi authority0,1875u trong0,10s trong WalkRegion, không thêm stun/reset đòn. Evade không gây recoil/Hit/splash. Hit pose4/10 hiện0,15s lúc locomotion; action giữ pose/clock, không tint thân tự thêm. Splash đỏ NSO `sp0..2` lấy đúng density3, bay theo hướng nguồn0,20s. Player Hit21 ngắn khi locomotion, đang action giữ phase; terminal death thắng ngay và giữ focus hợp lệ. [Nguồn và export](../../art-source/mobs/nso-probe/source.md).
 
-222 body scale0,80 (root/FX/range không scale), homeX47 thay46 để xa Sói hơn trên nền đã có. Trên quái chỉ thanh HP, focus có dấu▼; tên/cấp/current–max HP và state ở góc trái bên dưới player HUD, cùng target life. Chưa dùng UI kit production.
+222 hiện dùng body scale0,75 (root/FX/range không scale), theo [bố trí hiện hành](#bamboo-bandit-pockets). Trên quái chỉ thanh HP, focus có dấu▼; tên/cấp/current–max HP và state ở góc trái bên dưới player HUD, cùng target life. Chưa dùng UI kit production.
 
 
 <a id="majo-combat-probe"></a>
@@ -128,7 +128,27 @@ Majo135 đủ110×15 ô,82,5×11,25u, camera bounds82,5×14u, cùng tỷ lệ PP
 | Trio | 3 Sói | X51,5/53,5/55,5;Y3,75 | 50,5–58 |
 | Four | 4 Sói | X63/65/67/69;Y3,75 | 60,75–70,5 |
 
-Tổng10 Sói, đúng một bãi cho mỗi cỡ1/2/3/4 theo chốt nhóm trưởng; thêm riêng một đạo tặc trên sàn treo theo yêu cầu mới; không trộn vào bốn bãi Sói. Rừng trúc có một đạo tặc222 tại(47;2,25), WalkRegion X45,5–48,35/SpawnGroup `BambooBanditSolo`; DEV → **Đạo tặc đơn** hoặc **Tới khu xem quái** đưa tới điểm xemX44 trên nềnY2,25. Body scale0,80 theo chốt nhóm trưởng; root/FX không scale. Không đưa222 vào các bãi Sói đang so hành vi. Majo có thêm đạo tặc222 đơn tại(14,25;7,5), WalkRegion X13–15,5 trên cầu X12,75–15,75, SpawnGroup `HangingBandit`. Body80% như prefab; DEV → **Đạo tặc · sàn treo** đưa player tới cầu thấp(11;6), có thể nhảy lên đánh và kéo ra mép. Majo tổng11quái,6checkpoints: cổng phải(78,5;3,75), xem Sói đơn(25;1,875) trên nước nông, cụm2(31,5;2,25), cụm3(48,5;3), cụm4(60;3,75), đạo tặc sàn treo(11;6). Điểm xem đặt ngoài passive aggro, vẫn có thể tự đi/nhảy vào bãi để đánh.
+Tổng10 Sói, đúng một bãi cho mỗi cỡ1/2/3/4; không trộn đạo tặc vào các bãi Sói. Majo thêm một đạo tặc222 tại(14,25;7,5), WalkRegion X13–15,5 trên cầu X12,75–15,75, SpawnGroup `HangingBandit`; DEV → **Đạo tặc · sàn treo** đưa tới cầu thấp(11;6). Body75% như prefab, root/FX không scale. Majo tổng11quái,6checkpoints: cổng phải(78,5;3,75), xem Sói đơn(25;1,875) trên nước nông, cụm2(31,5;2,25), cụm3(48,5;3), cụm4(60;3,75), đạo tặc sàn treo(11;6).
+
+<a id="bamboo-bandit-pockets"></a>
+
+### Bãi đạo tặc rừng trúc — chốt2026-11-13
+
+Rừng trúc có6 đạo tặc222, chia đúng4 bãi; bỏ bãi cũX47 có WalkRegion đi xuyên `Left_63_3` tạiX47,25. Body75% cho mọi instance222 ở hai room và prefab, FX/range/root giữ cỡ riêng. Idle silhouette sau scale khoảng1,617×1,453u; không dùng canvas có lửa để đo thân.
+
+| SpawnGroup / bãi | Home X / Y (u) | WalkRegion X | Điểm DEV |
+| --- | --- | --- | --- |
+| BambooBanditSolo / đơn đất thoáng | 15,5 / 3 | 13,5–18,5 | (12,5;3,05) |
+| BambooBanditPair / đôi đất thoáng | 26,5 và30 / 3 | 24–32,5 | (24;3,05) |
+| BambooBanditHigh / đơn sàn cao | 54 / 5,25 | 53,6–55,2 | (53,7;5,3) |
+| BambooBanditBridge / đôi cầu | 41,5 và45 / 8,25 | 40–46,5 | (37,5;8,3) |
+
+DEV → **Tới khu xem quái** tới bãi đơn; bốn checkpoint **Đạo tặc…** chọn từng địa hình. Điểm DEV là chỗ đặt chân hợp lệ để tự test, có thể nằm trong vùng phát hiện; không hứa đứng đó an toàn. Sàn cao cắt bên phải vách `Right_70_7` tạiX53,23, không lấy toàn mặt ngang làm một WalkRegion.
+
+Mọi dịch chuyển quái sống (tuần tra, tiếp cận, recoil, Return) phải dừng trước vách và mép thiếu support trên tầng đã author. Không xóa vách chỉ vì hình có cỏ, không cho recoil đẩy xuyên rồi Return hồi HP do vùng đi sai. Return vẫn chỉ hồi đầy lúc về home như luật hiện hành; không tắt hồi máu để che lỗi địa hình.
+
+Kiếm Tân Lữ và quái kiểm tường cả start/resolve; approach player cũng không đi xuyên vách. Ranged222 bind đủ15 body +15 target-FX đã tách trong cả prefab và hai scene; lửa bám người bị đánh tới hết Attack/Recovery, thân/vũ khí giữ ở caster. Resolve vẫn một lần, không gây damage theo mỗi frame; reset player hủy cả Attack lẫn Recovery và ẩn hiệu ứng cũ. Không thêm Linh Đạn cho222.
+
 
 **Chốt AI2026-11-12:** tự bắt mục tiêu chỉ khi cùng cao độ home (sai số0,12u), player X trong home±1,5u cắt theo WalkRegion rồi mở thêm0,625u; vẫn phải thỏa reach/LoS và leash8u. Chỉ chọn focus không gây aggro. Bị landed hit/báo động cùng SpawnGroup thì wake, vẫn bắn khác tầng nếu range5u/vertical3u/LoS hợp lệ; không sao chép threat hoặc gọi recursively sang bãi khác. Cận/xa chung interval3s, melee và FX đạo tặc hit+0,30s; Linh Đạn Sói hit+0,40s; lock0,80s, respawn25s. Source server có acquire cùng Y và mặc định3s; HomeSpan1,5u là tuning room, không giả là đã đọc đúng template DB NSO. Thử cụm dày để quan sát, chưa chốt mật độ/cân bằng production.
 
@@ -147,18 +167,18 @@ Bằng chứng mới theo [record Majo](playtest-and-balance.md#majo-combat-evid
 
 ### Nước / chân cột / kiểm cỡ quái — chốt2026-11-12
 
-Cả hai room dùng chung `BambooProbeWaterTile` trên WaterFront160, giữ đúng hai sprite72×72 của `wts.png` đã import, PPU96/Point, nhịp7,5 mẫu/s (4 tick nguồn30Hz/frame). Tile chỉ cung cấp animation cố định, không lấy RNG combat, không collider. Chân player đi thấp hơn mặt ô0,375u, nước che phần chân nhờ thứ tự lớp; motor dùng slowdown0,5× trên support nước hợp lệ, không áp khi bay hoặc đứng trên cầu. Đây là thích nghi nước nông của source `nameBK` kiểm cờ64, lún tới12px, không thêm bơi/chết đuối/fluid simulation.
+Cả hai room dùng chung `BambooProbeWaterTile` trên WaterFront160, giữ đúng hai sprite72×72 của `wts.png` đã import, PPU96/Point, nhịp7,5 mẫu/s (4 tick nguồn30Hz/frame). Tile chỉ cung cấp animation cố định, không lấy RNG combat, không collider. Chân player đi thấp hơn mặt ô0,375u, nước che phần chân nhờ thứ tự lớp; motor dùng slowdown0,5× trên support nước hợp lệ, không áp khi bay hoặc đứng trên cầu. Chốt2026-11-13: đứng yên trên support nước0,65s thì lún thêm tối đa0,25u, tốc lún/hồi0,5u/s; đi hoặc nhảy đưa offset dần về0, reset xóa ngay. Offset hạ VisualRoot và combat chest/splash/target-FX; root collider/mặt đỡ logic vẫn giữ cao độ để không rơi khỏi nền. Đây là lún nông có giới hạn đã duyệt, thích nghi source `nameBK` kiểm cờ64/state10–11; không mô phỏng nguyên nhánh trọng lực/chìm nguồn hoặc thêm bơi/chết đuối/fluid simulation.
 
 Majo có bốn cột tại source cột83/86/89/92, hàng11 là101 nhưng hàng12 là134: nhánh134 của `nameDQ.a` vẽ tile133 rồi `c` phủ sóng, để chân cột hở ngay trong ảnh reference. `probe_base_tiles()` dùng chung cho bước xuất probe nối thân101/55 bằng shaft55 qua các ô nước atlas2, dừng ở đất/ô khác; không thay raw renderer, ảnh reference hoặc tự kéo mọi đồ trang trí xuống đất. `layout.json` ghi các `pillarCells`; Editor chỉ sửa bốn ô này, không thêm collider. Map mới cần dùng đúng atlas/mapping và review, không đoán cột từ alpha.
 
-Kiểm tỷ lệ theo alpha silhouette, không theo canvas chứa VFX: Sói Idle146×70px ởPPU96 =1,521×0,729u, giữ100%; đạo tặc Idle207×186px =2,156×1,938u trước scale, sau0,80 là1,725×1,550u. Canvas222 có vùng VFX lớn nên không lấy cả589×306 làm thân. Hai PNG trùng hash nguồn xuất; chưa chốt cỡ hurtbox/asset production.
+Kiểm tỷ lệ theo alpha silhouette, không theo canvas chứa VFX: Sói Idle146×70px ởPPU96 =1,521×0,729u, giữ100%; đạo tặc Idle207×186px =2,156×1,938u trước scale, sau0,75 là1,617×1,453u. Canvas222 có vùng VFX lớn nên không lấy cả589×306 làm thân. Hai PNG trùng hash nguồn xuất; chưa chốt cỡ hurtbox/asset production.
 
 
 ### AI khi chờ đòn / đối chiếu Idle — chốt2026-11-12
 
 Theo feedback mới, nghỉ tuần tra1,2–2s thay2–3,5s. Trong lúc đợi cooldown, quái cùng nền có đường tiếp cận sẽ tiến tới điểm cách player85% tầm melee; vẫn được bắn khi đủ tầm, không đổi capability Hybrid. Các con cùng nền dùng khoảng mục tiêu1,1u để giới hạn bước tiến theo vị trí trước tick; trùng vị trí hòa theo thứ tự slot ổn định. Chốt sửa2026-11-13: tới contact thì dừng, không tự lùi theo player hoặc để giãn cụm; chồng anchor không ép tách ra. Chỉ quái trúng đòn mới recoil, không đẩy dây chuyền. Đây là staging nhẹ theo docs Huyền Lộ: không collider/body blocking, token tấn công, slot đội hình cố định hoặc tăng range. Quái phía sau vẫn ra đòn xa độc lập. Action/Recovery khóa bước tiếp cận; recoil6px vẫn được dịch riêng mà không reset clock. Tọa độ đòn/facing vẫn là snapshot khi bắt đầu.
 
-Rời leash8u hoặc không còn reach sau grace0,6s thì Return, hủy resolve chưa xảy ra/ẩn đạn; về home mới hồi đầy HP, giữ life, bắt đầu nghỉ mới. Bị đánh lại trong Return không tạo life mới hay kéo dài cooldown. Cận chiến kiểm LoS cả lúc chọn đòn và resolve như tầm xa, tránh cắn xuyên vách mỏng. Damage/né được quyết định trong session; presenter không gây sát thương.
+Rời leash8u hoặc không còn reach sau grace0,6s thì Return, hủy resolve chưa xảy ra/ẩn đạn; về home mới hồi đầy HP, giữ life, bắt đầu nghỉ mới. Bị đánh lại trong Return không tạo life mới hay kéo dài cooldown. Cả Kiếm player lẫn đòn cận/xa của quái kiểm LoS lúc chọn đòn và resolve, tránh đánh xuyên vách mỏng. Damage/né được quyết định trong session; presenter không gây sát thương.
 
 Manifest tham khảo NSO: Sói178, Nấm53, Trúc131 có Idle[0] (một pose); Ong134 dùng[1,1,0,0] (hai pose có hold). Sói Move[0,1,2,3], Attack[1,1,0,0], Hit4. Đạo tặc222 Idle[0,1] là mapping đã review hình trong bộ study, không phải chứng cứ sequence runtime nguyên bản; không tự thêm thở/bobbing cho Sói. Client `nameDK.f()` cập nhật X theo tốc/template và đảo ở home±span; nhánh ground không dùng gravity như motor player, nên mob sống trên sàn treo giữ Y đã author. Cảnh phải kiểm support dưới toàn WalkRegion; chết mới có đường rơi cosmetic. Server `Mob.update/attack` giữ danh sách mục tiêu và attackDelay3000ms riêng từng con; không dùng khoảng300/600px của mục tiêu đã đăng ký làm vùng tự phát hiện. Chưa thấy group attack token/separation trong các nhánh này; staging1,1u là thích nghi Huyền Lộ, không tuyên bố NSO có cơ chế đó.
 
