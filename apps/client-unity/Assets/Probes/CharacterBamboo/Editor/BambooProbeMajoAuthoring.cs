@@ -114,7 +114,7 @@ public static class BambooProbeMajoAuthoring
         var mobs = new System.Collections.Generic.List<BambooProbeCombatSession.Mob>();
         void Spawn(BambooProbeMobPreview template,string group,float x,float y,float min,float max) {
             var v=Object.Instantiate(template);v.name=group+"_"+mobs.Count+"_"+template.Definition.id;v.transform.position=new Vector3(x,y,0);
-            Set(v,"visualScale",p=>p.floatValue=template==bandit?.75f:1);
+            Set(v,"visualScale",p=>p.floatValue=template==bandit?.8f:1);
             mobs.Add(new BambooProbeCombatSession.Mob{view=v,home=new Vector2(x,y),walkX=new Vector2(min,max),spawnGroup=group});
         }
         Spawn(wolf,"SoloWolf",28,2.25f,26,31);
@@ -246,7 +246,7 @@ public static class BambooProbeMajoAuthoring
     {
         Set(view,"combatDefinition",p=>p.objectReferenceValue=AssetDatabase.LoadAssetAtPath<BambooProbeCombatDefinition>(Folder+"BambooProbeCombat.asset"));
         if(view.Definition.id!="nso-reference-222") return;
-        Set(view,"visualScale",p=>p.floatValue=.75f);
+        Set(view,"visualScale",p=>p.floatValue=.8f);
         foreach(string field in new[]{"rangedBodies","targetEffects"})
         {
             string sheet=field=="rangedBodies"?"nso-222-ranged-body.png":"nso-222-target-fx.png";
@@ -310,6 +310,7 @@ public static class BambooProbeMajoAuthoring
         {
             var scene=EditorSceneManager.OpenScene(path);
             var player=Object.FindAnyObjectByType<BambooProbeMotor>().gameObject;
+            Set(player.GetComponent<BambooProbeMotor>(),"debugRunSpeed",p=>p.floatValue=1.5f);
             if(path==Bamboo)
             {
                 foreach(var view in Object.FindObjectsByType<BambooProbeMobPreview>(FindObjectsSortMode.None))Object.DestroyImmediate(view.gameObject);

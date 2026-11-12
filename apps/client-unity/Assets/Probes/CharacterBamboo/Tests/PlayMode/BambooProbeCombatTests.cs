@@ -64,6 +64,31 @@ namespace HuyenLo.ProbeTests
             Advance(.02f); Assert.That(m.engaged, Is.True);
         }
 
+        [Test] public void BothGroundMobVisualsPreferAReachableMeleeApproachAndRearMobsCanStillAttack()
+        {
+            session.AIEnabled=true;
+            foreach(string group in new[]{"SoloWolf","HangingBandit"})
+            {
+                session.ResetCombat(); var m=session.Mobs.Single(mob=>mob.spawnGroup==group);
+                float x=group=="SoloWolf"?m.home.x+2.5f:m.walkX.y-.05f;
+                m.position.x=m.walkX.x+.05f;
+                motor.GetComponent<Rigidbody2D>().position=new Vector2(x,m.home.y+.005f);
+                m.engaged=true; m.nextAttack=session.Clock;
+                float previous=m.position.x; Advance(.02f);
+                Assert.That(m.state, Is.EqualTo(BambooProbeCombatSession.MobState.Chase), group);
+                Assert.That(m.position.x, Is.GreaterThan(previous));
+                for(int i=0;i<200&&m.state!=BambooProbeCombatSession.MobState.Attack;i++)Advance(.02f);
+                Assert.That(m.state, Is.EqualTo(BambooProbeCombatSession.MobState.Attack)); Assert.That(m.ranged, Is.False);
+            }
+            session.ResetCombat();
+            var rear=session.Mobs.First(mob=>mob.spawnGroup=="Pair"); var front=session.Mobs.Last(mob=>mob.spawnGroup=="Pair");
+            rear.position.x=35; front.position.x=36.1f;
+            motor.GetComponent<Rigidbody2D>().position=new Vector2(39, rear.home.y+.005f);
+            rear.engaged=true; rear.nextAttack=session.Clock; front.nextAttack=session.Clock+10;
+            Advance(.02f);
+            Assert.That(rear.state, Is.EqualTo(BambooProbeCombatSession.MobState.Attack)); Assert.That(rear.ranged, Is.True);
+        }
+
         [Test] public void IndividualHomePatrolAndAnimationDoNotMarchAsOneGroup()
         {
             session.AIEnabled = true; motor.GetComponent<Rigidbody2D>().position = new Vector2(2.5f, 3.01f);
@@ -83,10 +108,74 @@ namespace HuyenLo.ProbeTests
             }
         }
 
+        [Test] public void HomingFlightUsesSourceAccelerationDistanceAndBoundedLifetime()
+        {
+            var near = new BambooProbeCombatSession.HomingFlight();
+            var far = new BambooProbeCombatSession.HomingFlight();
+            near.Start(Vector2.zero, new Vector2(2,0)); far.Start(Vector2.zero,new Vector2(5,0));
+            int nearTicks=0,farTicks=0;
+            while(near.Active && nearTicks<40) { near.Step(1f/30,new Vector2(2,0)); nearTicks++; }
+            while(far.Active && farTicks<40) { far.Step(1f/30,new Vector2(5,0)); farTicks++; }
+            Assert.That(near.Active || far.Active,Is.False);
+            Assert.That(nearTicks,Is.EqualTo(18)); Assert.That(farTicks,Is.EqualTo(14));
+            // Source steering can loop at short range; arrival is not a monotonic distance/speed ratio.
+            var whole=new BambooProbeCombatSession.HomingFlight(); var split=new BambooProbeCombatSession.HomingFlight();
+            whole.Start(Vector2.zero,Vector2.right*5); split.Start(Vector2.zero,Vector2.right*5);
+            whole.Step(.2f,Vector2.right*5);
+            for(int i=0;i<10;i++) split.Step(.02f,Vector2.right*5);
+            Assert.That(split.Position,Is.EqualTo(whole.Position));
+            Assert.That(split.Position,Is.EqualTo(new Vector2(42f/32,4f/32)),"Native source checkpoint after six ticks");
+            Assert.That(split.TrailCount,Is.EqualTo(7));
+            var runaway=new BambooProbeCombatSession.HomingFlight(); runaway.Start(Vector2.zero,Vector2.right*5);
+            for(int i=0;i<32;i++) runaway.Step(1f/30,runaway.Position+Vector2.right*100);
+            Assert.That(runaway.Active,Is.False,"Source counter bounds a permanently fleeing target");
+        }
+
+        [Test] public void RecoilDoesNotPauseOrRestartAnAcceptedHomingFlight()
+        {
+            session.AIEnabled=true; var m=session.Mobs[0];
+            motor.GetComponent<Rigidbody2D>().position=m.home+new Vector2(3.5f,1.5f);
+            session.HurtMob(0,1); m.nextAttack=session.Clock; Advance(.16f);
+            float at=m.actionAt; var flight=m.flight;
+            session.HurtMob(0,1); Advance(.12f);
+            var expected=new BambooProbeCombatSession.HomingFlight();
+            expected.Start(m.origin+new Vector2(m.attackFacing*65f/96,57f/96),session.PlayerCenter);
+            expected.Step(session.Clock-at-.04f,session.PlayerCenter);
+            Assert.That(m.actionAt,Is.EqualTo(at)); Assert.That(m.flight,Is.SameAs(flight));
+            Assert.That(m.flight.Position,Is.EqualTo(expected.Position));
+        }
+
+        [Test] public void ProjectileRetargetsThenResolvesOnlyOnceAndRechecksWallsAtArrival()
+        {
+            session.AIEnabled=true; var m=session.Mobs[0];
+            motor.GetComponent<Rigidbody2D>().position=m.home+new Vector2(3.5f,1.5f);
+            session.HurtMob(0,1); m.nextAttack=session.Clock;
+            Advance(.16f); var before=m.flight.Position;
+            motor.GetComponent<Rigidbody2D>().position+=Vector2.right*.3f;
+            Advance(.04f); Assert.That(m.flight.Position,Is.Not.EqualTo(before));
+            var wall=new GameObject("ArrivalWall");
+            wall.transform.position=m.home+new Vector2(1.5f,1.5f);
+            wall.AddComponent<BoxCollider2D>().size=new Vector2(.1f,4);
+            wall.AddComponent<BambooProbeSurface>(); Physics2D.SyncTransforms();
+            try
+            {
+                for(int i=0;i<60 && !m.resolved;i++) Advance(.02f);
+                Assert.That(m.resolved,Is.True); Assert.That(session.PlayerDamageAt,Is.EqualTo(-100));
+                Assert.That(session.PlayerHP,Is.EqualTo(250));
+            }
+            finally { Object.DestroyImmediate(wall); }
+            session.ResetCombat(); motor.GetComponent<Rigidbody2D>().position=m.home+new Vector2(3.5f,1.5f);
+            session.HurtMob(0,1); m.nextAttack=session.Clock; Advance(.02f);
+            for(int i=0;i<60 && !m.resolved;i++) Advance(.02f);
+            var at=session.PlayerDamageAt; int hp=session.PlayerHP;
+            Assert.That(at,Is.GreaterThan(0)); Advance(1);
+            Assert.That(session.PlayerHP,Is.EqualTo(hp)); Assert.That(session.PlayerDamageAt,Is.EqualTo(at));
+        }
+
         [Test] public void RangedFlightEndsAtResolveAndPlayerGetsImmediateHitPoseBloodAndNumber()
         {
             var m = session.Mobs[0]; session.AIEnabled = true;
-            motor.GetComponent<Rigidbody2D>().position = m.home + new Vector2(3.5f, .01f);
+            motor.GetComponent<Rigidbody2D>().position = m.home + new Vector2(3.5f, 1.5f);
             session.HurtMob(0, 1); m.nextAttack = session.Clock;
             Advance(.02f); float start = m.actionAt;
             Assert.That(m.ranged, Is.True);
@@ -101,11 +190,14 @@ namespace HuyenLo.ProbeTests
             motor.GetComponent<Rigidbody2D>().position += Vector2.up * .1f;
             Advance(.02f); m.view.PresentCombat(m, session.Clock, session.Definition.mobLock);
             Assert.That(Enumerable.Range(1, 6).Any(i => Vector3.Distance(m.view.transform.Find("CombatEffects/Shot" + i).position, trail) < .001f), Is.True, "Old trail stays at its birth position");
-            Advance(start + .34f - session.Clock); m.view.PresentCombat(m, session.Clock, session.Definition.mobLock);
-            Assert.That(head.sprite, Is.Not.Null, "Slower flight must still be visible before resolve");
-            Assert.That(session.PlayerHP, Is.EqualTo(250));
             Random.InitState(1);
-            Advance(start + .4f - session.Clock + .001f);
+            for (int i = 0; i < 60 && !m.resolved; i++)
+            {
+                Assert.That(session.PlayerHP, Is.EqualTo(250), "No damage before authoritative arrival");
+                Advance(.02f);
+            }
+            Assert.That(m.resolved, Is.True);
+            Assert.That(session.Clock - start, Is.InRange(.2f, 1.1f));
             m.view.PresentCombat(m, session.Clock, session.Definition.mobLock);
             visual.SendMessage("LateUpdate");
             Assert.That(head.sprite, Is.Null);
@@ -122,7 +214,7 @@ namespace HuyenLo.ProbeTests
         [Test] public void DisablingAiCancelsPendingDamageAndHidesTheProjectileImmediately()
         {
             var m = session.Mobs[0]; session.AIEnabled = true;
-            motor.GetComponent<Rigidbody2D>().position = m.home + new Vector2(3.5f, .01f);
+            motor.GetComponent<Rigidbody2D>().position = m.home + new Vector2(3.5f, 1.5f);
             session.HurtMob(0, 1); m.nextAttack = session.Clock;
             Advance(.14f); m.view.PresentCombat(m, session.Clock, session.Definition.mobLock);
             var head = m.view.transform.Find("CombatEffects/Shot0").GetComponent<SpriteRenderer>();
@@ -190,6 +282,8 @@ namespace HuyenLo.ProbeTests
             m.view.PresentCombat(m,session.Clock,session.Definition.mobLock);
             var effect=m.view.transform.Find("CombatEffects/TargetEffect");
             Assert.That(effect.GetComponent<SpriteRenderer>().sprite, Is.Not.Null);
+            Assert.That(effect.localScale, Is.EqualTo(new Vector3(.8f,.8f,1)));
+            Assert.That(effect.position.x, Is.EqualTo(m.aim.x-1.5f*.8f).Within(.001f));
             Vector3 previous=effect.position; float resultAt=session.PlayerDamageAt; var origin=m.origin;
             motor.GetComponent<Rigidbody2D>().position += new Vector2(2,.5f);
             Advance(.04f); m.view.PresentCombat(m,session.Clock,session.Definition.mobLock);
@@ -200,6 +294,25 @@ namespace HuyenLo.ProbeTests
             session.ResetPlayerCombat(); Advance(.02f);
             m.view.PresentCombat(m,session.Clock,session.Definition.mobLock);
             Assert.That(effect.GetComponent<SpriteRenderer>().sprite, Is.Null);
+        }
+
+        [Test] public void DevRespawnsAtTheCurrentSupportedSpotAndCancelsOldActionsWithoutResettingMobs()
+        {
+            session.AIEnabled=true;
+            var m=session.Mobs.Single(m=>m.spawnGroup=="HangingBandit");
+            motor.PlaceOnGround(m.home+new Vector2(.5f,.05f)); Physics2D.SyncTransforms();
+            for(int i=0;i<10000&&session.PlayerHP>0;i++) session.Step(.02f);
+            Assert.That(session.PlayerHP, Is.Zero);
+            Vector2 position=motor.Position; int[] hp=session.Mobs.Select(mob=>mob.hp).ToArray();
+            session.Select(System.Array.IndexOf(session.Mobs,m));
+            session.Invulnerable=true; motor.DebugRunSpeed=2;
+            var dev=motor.GetComponent<BambooProbeDebugTools>(); dev.RespawnHere();
+            Assert.That(motor.Position.x, Is.EqualTo(position.x).Within(.01f));
+            Assert.That(motor.Grounded, Is.True); Assert.That(session.PlayerHP, Is.EqualTo(250));
+            Assert.That(session.PlayerDeathAt, Is.EqualTo(-100)); Assert.That(session.Focus, Is.EqualTo(-1));
+            Assert.That(session.Mobs.Select(mob=>mob.hp).ToArray(), Is.EqualTo(hp));
+            Assert.That(session.Mobs.Any(mob=>mob.state==BambooProbeCombatSession.MobState.Attack||mob.state==BambooProbeCombatSession.MobState.Recovery), Is.False);
+            Assert.That(session.Invulnerable, Is.True); Assert.That(motor.DebugRunSpeed, Is.EqualTo(2));
         }
 
         [Test] public void ThinTerrainWallBlocksMeleeAcquisitionAndAnAlreadyStartedBite()
@@ -324,12 +437,17 @@ namespace HuyenLo.ProbeTests
             foreach (bool immortal in new[] {false, true, false})
             {
                 session.ResetCombat(); session.Invulnerable = immortal;
-                motor.GetComponent<Rigidbody2D>().position = m.home + new Vector2(ranged ? -3 : -.8f, .01f);
+                motor.GetComponent<Rigidbody2D>().position = m.home + new Vector2(ranged ? -3 : -.8f, ranged ? 1.5f : .01f);
                 m.state = BambooProbeCombatSession.MobState.Attack; m.engaged = true;
                 m.origin = m.position; m.actionAt = session.Clock; m.attackFacing = -1;
                 m.ranged = ranged; m.resolved = false; m.nextAttack = session.Clock + 3;
+                if (ranged)
+                {
+                    m.flight = new BambooProbeCombatSession.HomingFlight();
+                    m.flight.Start(m.origin + new Vector2(-65f/96,57f/96),session.PlayerCenter);
+                }
                 Random.InitState(seed);
-                Advance(ranged ? .42f : .32f);
+                for (int i=0;i<60 && !m.resolved;i++) Advance(.02f);
                 visual.SendMessage("LateUpdate");
                 int damage = session.PlayerDamage;
                 float after = Random.value;
@@ -421,7 +539,7 @@ namespace HuyenLo.ProbeTests
             Advance(.12f);
             Assert.That(m.engaged, Is.True); Assert.That(m.position.x, Is.InRange(13,15.5f));
             motor.GetComponent<Rigidbody2D>().position = new Vector2(2,10); Advance(2);
-            Assert.That(m.hp, Is.EqualTo(m.stats.hp)); Assert.That(m.position.y, Is.EqualTo(7.5f));
+            Assert.That(m.hp, Is.EqualTo(m.stats.hp - 1)); Assert.That(m.position.y, Is.EqualTo(7.5f));
             int life=m.life; session.HurtMob(System.Array.IndexOf(session.Mobs,m),m.hp);
             Advance(session.Definition.respawn+.02f);
             Assert.That(m.life, Is.EqualTo(life+1)); Assert.That(m.position, Is.EqualTo(m.home));
@@ -431,6 +549,9 @@ namespace HuyenLo.ProbeTests
         {
             visual.OutfitIndex = 2; visual.HeadIndex = 1; visual.UseBow = true; motor.DebugRunSpeed = 2;
             session.Select(0); session.HurtMob(0, 1);
+            session.CombatEnabled=false; session.AIEnabled=false; session.Invulnerable=true;
+            var dev=motor.GetComponent<BambooProbeDebugTools>();
+            dev.ShowColliders=true; dev.IsOpen=true; dev.Tab=BambooProbeDebugTools.DevTab.Map;
             // Majo's right gate loads bamboo; its left gate loads Majo again.
             motor.GetComponent<Rigidbody2D>().position = new Vector2(80.5f, 3.8f);
             for (int i = 0; i < 400 && SceneManager.GetActiveScene().name != "CharacterBambooMovement"; i++) yield return null;
@@ -445,6 +566,9 @@ namespace HuyenLo.ProbeTests
             Assert.That(current.GetComponent<BambooProbeVisual>().HeadIndex, Is.EqualTo(1));
             Assert.That(current.GetComponent<BambooProbeVisual>().UseBow, Is.True);
             Assert.That(current.DebugRunSpeed, Is.EqualTo(2));
+            Assert.That(combat.Invulnerable, Is.True); Assert.That(combat.AIEnabled, Is.False); Assert.That(combat.CombatEnabled, Is.False);
+            dev=current.GetComponent<BambooProbeDebugTools>();
+            Assert.That(dev.ShowColliders, Is.True); Assert.That(dev.IsOpen, Is.True); Assert.That(dev.Tab, Is.EqualTo(BambooProbeDebugTools.DevTab.Map));
             Assert.That(current.Position.x, Is.EqualTo(2.5f).Within(.05f));
             Assert.That(current.Facing, Is.EqualTo(1));
             Assert.That(current.Grounded, Is.True);
@@ -456,6 +580,9 @@ namespace HuyenLo.ProbeTests
             yield return null;
             current = Object.FindAnyObjectByType<BambooProbeMotor>(); combat = current.GetComponent<BambooProbeCombatSession>();
             Assert.That(combat.Mobs.Length, Is.EqualTo(11));
+            Assert.That(combat.Invulnerable, Is.True); Assert.That(combat.AIEnabled, Is.False); Assert.That(combat.CombatEnabled, Is.False);
+            Assert.That(current.DebugRunSpeed, Is.EqualTo(2));
+            Assert.That(current.GetComponent<BambooProbeDebugTools>().ShowColliders, Is.True);
             Assert.That(combat.Mobs.All(m => m.hp == m.stats.hp), Is.True);
             Assert.That(combat.Focus, Is.EqualTo(-1)); Assert.That(combat.PlayerCasts, Is.Zero);
             Assert.That(current.Position.x, Is.EqualTo(78.5f).Within(.05f));
@@ -468,7 +595,7 @@ namespace HuyenLo.ProbeTests
         [UnityTest] public IEnumerator MajoCheckpointsLandOnAuthoredGroundAndBridge()
         {
             var tools = motor.GetComponent<BambooProbeDebugTools>();
-            float[] floors = {3.75f, 1.875f, 2.25f, 3, 3.75f, 6};
+            float[] floors = {3.75f, 1.5f, 2.25f, 3, 3.75f, 6};
             for (int point = 0; point < floors.Length; point++)
             {
                 tools.TeleportToCheckpoint(point);
@@ -530,7 +657,7 @@ namespace HuyenLo.ProbeTests
         {
             session.Select(0); session.Execute();
             var m = session.Mobs[0];
-            m.view.ReleaseEffect(true, motor.Position + Vector2.right * 3);
+
             m.view.PresentCombat(m, session.Clock, session.Definition.mobLock);
             session.ResetCombat(); Advance(.2f);
             foreach (var r in m.view.transform.Find("CombatEffects").GetComponentsInChildren<SpriteRenderer>())
@@ -587,10 +714,10 @@ namespace HuyenLo.ProbeTests
             Advance(.6f);
             motor.GetComponent<Rigidbody2D>().position = m.home + new Vector2(.5f, .03f);
             Advance(.3f); Assert.That(session.PlayerHP, Is.EqualTo(hp));
-            motor.GetComponent<Rigidbody2D>().position = m.home + new Vector2(3.5f, .03f);
+            motor.GetComponent<Rigidbody2D>().position = m.home + new Vector2(3.5f, 1.5f);
             Advance(3f);
             Assert.That(m.ranged, Is.True);
-            Advance(.42f);
+            for (int i=0;i<60 && !m.resolved;i++) Advance(.02f);
             Assert.That(m.nextAttack - m.actionAt, Is.EqualTo(3f).Within(.001f));
             Assert.That(m.resolved, Is.True); Assert.That(session.PlayerDamageAt, Is.GreaterThan(0), "In-range resolve reports either damage or a legitimate evade");
         }
@@ -689,7 +816,7 @@ namespace HuyenLo.ProbeTests
             session.ResetCombat(); Assert.That(impact.sprite, Is.Null);
         }
 
-        [Test] public void ReturnKeepsDamageUntilHomeAndNeverLeavesAuthoredRegion()
+        [Test] public void ReturnAndPatrolNeverHealDamageAndOnlyRespawnOrDevResetRestoresHP()
         {
             session.AIEnabled = true; var m = session.Mobs[0];
             m.position.x = m.home.x + 1.5f; session.HurtMob(0, 20);
@@ -698,7 +825,9 @@ namespace HuyenLo.ProbeTests
             Assert.That(m.hp, Is.EqualTo(87));
             for (int i = 0; i < 100 && m.state == BambooProbeCombatSession.MobState.Return; i++) Advance(.02f);
             Assert.That(m.position.x, Is.EqualTo(m.home.x).Within(.01f));
-            Assert.That(m.hp, Is.EqualTo(107));
+            Assert.That(m.hp, Is.EqualTo(87));
+            Advance(60); Assert.That(m.hp, Is.EqualTo(87));
+            Assert.That(m.engaged, Is.False);
             motor.GetComponent<Rigidbody2D>().position = new Vector2(44, 8);
             Advance(4); Assert.That(m.position.x, Is.InRange(m.walkX.x, m.walkX.y));
         }
@@ -754,7 +883,7 @@ namespace HuyenLo.ProbeTests
             Advance(.3f);
             Assert.That(m.state, Is.EqualTo(BambooProbeCombatSession.MobState.Return));
             Advance(.5f);
-            Assert.That(m.hp, Is.EqualTo(m.stats.hp));
+            Assert.That(m.hp, Is.EqualTo(m.stats.hp - 10));
         }
 
         [Test] public void PlayerHitShowsReactionDuringLocomotionAndPreservesAcceptedAttack()

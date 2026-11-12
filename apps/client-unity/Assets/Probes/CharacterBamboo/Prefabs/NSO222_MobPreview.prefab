@@ -81,7 +81,7 @@ MonoBehaviour:
   - {fileID: -442174895, guid: 21f0b8e7cca062080a77c13d352aa179, type: 3}
   - {fileID: 927044957, guid: 21f0b8e7cca062080a77c13d352aa179, type: 3}
   combatDefinition: {fileID: 11400000, guid: 93968505a4b904a82addd9be464fe44f, type: 2}
-  visualScale: 0.75
+  visualScale: 0.8
 --- !u!210 &283846230157338401
 SortingGroup:
   m_ObjectHideFlags: 0

@@ -24,6 +24,7 @@ namespace HuyenLo.ProbeTests
         private Camera camera;
         private Keyboard keyboard;
         private bool focus;
+        private float initialRunSpeed;
 
         [UnitySetUp]
         public IEnumerator SetUp()
@@ -39,6 +40,7 @@ namespace HuyenLo.ProbeTests
                 if (root.TryGetComponent<BambooProbeMotor>(out var found)) motor = found;
                 if (root.TryGetComponent<Camera>(out var foundCamera)) camera = foundCamera;
             }
+            initialRunSpeed = motor.DebugRunSpeed; motor.DebugRunSpeed = 1;
             var combat = motor.GetComponent<BambooProbeCombatSession>();
             if (combat != null) combat.CombatEnabled = false;
             input = motor.GetComponent<BambooProbeInput>();
@@ -50,6 +52,14 @@ namespace HuyenLo.ProbeTests
         private IEnumerator Frames(int count)
         {
             for (int i = 0; i < count; i++) yield return new WaitForFixedUpdate();
+        }
+
+        [UnityTest] public IEnumerator DefaultRunSpeedIsOnePointFiveWithoutChangingJumpSettings()
+        {
+            Assert.That(initialRunSpeed, Is.EqualTo(1.5f));
+            motor.DebugRunSpeed=initialRunSpeed;
+            motor.SubmitIntent(1,false,false,false,false); yield return Frames(8);
+            Assert.That(motor.Velocity.x, Is.EqualTo(6.75f).Within(.02f));
         }
 
         [UnityTest] public IEnumerator BothRoomsStartSupportedOnFirstRenderedFrame()
@@ -70,26 +80,38 @@ namespace HuyenLo.ProbeTests
             }
         }
 
-        [UnityTest] public IEnumerator WaterIdleSinksWithinALimitAndMovingJumpingOrResettingRecovers()
+        [UnityTest] public IEnumerator WaterIdleFallsToTheRealBottomAndOnlyJumpingRestoresSurfaceRunning()
         {
-            var visual=motor.GetComponent<BambooProbeVisual>(); var root=visual.transform.Find("VisualRoot");
-            Assert.That(motor.PlaceOnGround(new Vector2(21.5f,3)), Is.True);
-            yield return Frames(20); float standing=motor.Position.y;
-            Assert.That(root.localPosition.y, Is.EqualTo(0).Within(.01f), "Idle delay before sinking");
-            yield return Frames(70);
-            Assert.That(root.localPosition.y, Is.EqualTo(-.25f).Within(.02f));
-            yield return Frames(70);
-            Assert.That(root.localPosition.y, Is.EqualTo(-.25f).Within(.02f), "Limited immersion, no drowning");
-            Assert.That(motor.Position.y, Is.EqualTo(standing).Within(.025f));
-            motor.SubmitIntent(1,false,false,false,false); yield return Frames(30);
-            Assert.That(root.localPosition.y, Is.EqualTo(0).Within(.01f));
-            motor.ClearInput(); motor.PlaceOnGround(new Vector2(21.5f,3)); yield return Frames(80);
-            motor.SubmitIntent(0,true,true,false,false); yield return Frames(15);
-            Assert.That(motor.Grounded, Is.False); Assert.That(root.localPosition.y, Is.InRange(-.15f,-.05f));
-            yield return Frames(15);
-            Assert.That(root.localPosition.y, Is.EqualTo(0).Within(.01f));
-            motor.ResetProbe(); yield return Frames(1);
-            Assert.That(root.localPosition.y, Is.EqualTo(0).Within(.01f));
+            foreach(string name in new[]{"CharacterBambooMovement","CharacterMajoCombat"})
+            {
+                yield return EditorSceneManager.LoadSceneAsyncInPlayMode("Assets/Probes/CharacterBamboo/"+name+".unity",new LoadSceneParameters(LoadSceneMode.Single));
+                yield return null; scene=SceneManager.GetActiveScene();
+                motor=Object.FindAnyObjectByType<BambooProbeMotor>();
+                input=motor.GetComponent<BambooProbeInput>(); input.enabled=false;
+                motor.GetComponent<BambooProbeCombatSession>().CombatEnabled=false; motor.DebugRunSpeed=1;
+                float x=name=="CharacterBambooMovement"?21.5f:19;
+                float top=name=="CharacterBambooMovement"?3:2.25f;
+                Assert.That(motor.PlaceOnGround(new Vector2(x,top)), Is.True);
+                float surface=motor.Position.y;
+                yield return Frames(25);
+                Assert.That(motor.Grounded, Is.True); Assert.That(motor.Position.y, Is.LessThan(surface-.3f));
+                float bottom=motor.Position.y;
+                yield return Frames(30); Assert.That(motor.Position.y, Is.EqualTo(bottom).Within(.025f));
+                Assert.That(motor.transform.Find("VisualRoot").localPosition, Is.EqualTo(Vector3.zero));
+                motor.SubmitIntent(1,false,false,false,false); yield return Frames(10);
+                Assert.That(motor.Position.y, Is.EqualTo(bottom).Within(.025f), "Walking underwater must not snap to the surface");
+                Assert.That(motor.Velocity.x, Is.EqualTo(2.25f).Within(.02f));
+                motor.ClearInput(); motor.PlaceOnGround(new Vector2(x,top));
+                motor.SubmitIntent(1,false,false,false,false); yield return Frames(10);
+                Assert.That(motor.Position.y, Is.EqualTo(surface).Within(.025f), "Running preserves the surface plane");
+                motor.ClearInput(); yield return Frames(25);
+                Assert.That(motor.Position.y, Is.LessThan(surface-.3f));
+                motor.SubmitIntent(0,true,true,false,false); yield return Frames(12);
+                Assert.That(motor.Position.y, Is.GreaterThan(surface+.4f));
+                Assert.That(motor.Grounded, Is.False);
+                motor.ResetProbe(); yield return Frames(2);
+                Assert.That(motor.Grounded, Is.True);
+            }
         }
 
         [UnityTest] public IEnumerator BambooBanditPocketsHaveCompleteEffectsAndSupportedWallFreeRoutes()
@@ -101,7 +123,7 @@ namespace HuyenLo.ProbeTests
             {
                 Assert.That(m.view.Definition.id, Is.EqualTo("nso-reference-222"));
                 var binding=new SerializedObject(m.view);
-                Assert.That(binding.FindProperty("visualScale").floatValue, Is.EqualTo(.75f));
+                Assert.That(binding.FindProperty("visualScale").floatValue, Is.EqualTo(.8f));
                 Assert.That(binding.FindProperty("combatDefinition").objectReferenceValue, Is.Not.Null);
                 foreach(string field in new[]{"rangedBodies","targetEffects"})
                 {
@@ -139,7 +161,7 @@ namespace HuyenLo.ProbeTests
                 yield return EditorSceneManager.LoadSceneAsyncInPlayMode("Assets/Probes/CharacterBamboo/" + name + ".unity", new LoadSceneParameters(LoadSceneMode.Single));
                 scene = SceneManager.GetActiveScene(); motor = Object.FindAnyObjectByType<BambooProbeMotor>();
                 yield return null;
-                input = motor.GetComponent<BambooProbeInput>(); input.enabled = false;
+                input = motor.GetComponent<BambooProbeInput>(); input.enabled = false; motor.DebugRunSpeed=1;
                 var combat = motor.GetComponent<BambooProbeCombatSession>(); combat.enabled = false;
                 bool majo = name == "CharacterMajoCombat";
                 var water = Object.FindObjectsByType<UnityEngine.Tilemaps.Tilemap>(FindObjectsSortMode.None).Single(t => t.name == "WaterAnimated");
@@ -189,7 +211,7 @@ namespace HuyenLo.ProbeTests
                     Assert.That(combat.Mobs.Length, Is.EqualTo(6));
                     Assert.That(combat.Mobs[0].view.Definition.id, Is.EqualTo("nso-reference-222"));
                     combat.Mobs[0].view.ShowPose(0);
-                    Assert.That(Mathf.Abs(combat.Mobs[0].view.Visual.transform.localScale.x), Is.EqualTo(.75f));
+                    Assert.That(Mathf.Abs(combat.Mobs[0].view.Visual.transform.localScale.x), Is.EqualTo(.8f));
                 }
                 motor.ClearInput();
             }
@@ -313,6 +335,7 @@ namespace HuyenLo.ProbeTests
             }
             TestContext.WriteLine("Fall camera start " + start + ", lowest airborne " + lowestAirCamera + ", final root " + motor.transform.position);
             Assert.That(followedBeforeLanding, Is.True);
+            yield return Frames(8); // Idle now falls through the water plane onto the real bottom.
             Assert.That(motor.Grounded, Is.True);
         }
 
@@ -388,7 +411,7 @@ namespace HuyenLo.ProbeTests
             Assert.That(visual.OutfitIndex, Is.Zero);
             Assert.That(visual.HeadIndex, Is.Zero);
             Assert.That(visual.UseBow, Is.False);
-            Assert.That(motor.DebugRunSpeed, Is.EqualTo(1));
+            Assert.That(motor.DebugRunSpeed, Is.EqualTo(1.5f));
             Assert.That(motor.transform.position.x, Is.EqualTo(2.5f).Within(.02f));
             Assert.That(motor.JumpCount, Is.Zero);
         }
@@ -451,7 +474,7 @@ namespace HuyenLo.ProbeTests
                 mob.enabled = false;
                 mob.ResetPreview();
                 var d = mob.Definition;
-                float scale = d.id == "nso-reference-222" ? .75f : 1;
+                float scale = d.id == "nso-reference-222" ? .8f : 1;
                 var root = mob.transform.position;
                 var visual = mob.GetComponentInChildren<SpriteRenderer>().transform;
                 mob.Sample(.25f);

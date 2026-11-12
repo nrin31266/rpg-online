@@ -19,7 +19,8 @@ namespace HuyenLo.Probes
         private BambooProbeCombatSession combat;
         private static bool pending;
         private static int outfit, head;
-        private static bool bow;
+        private static bool bow, immortal, ai, combatEnabled, colliders, devOpen;
+        private static BambooProbeDebugTools.DevTab tab;
         private static float speed;
         public string DestinationLabel => destinationLabel;
         public bool Loading => loading;
@@ -40,6 +41,9 @@ namespace HuyenLo.Probes
             pending = false;
             visual.OutfitIndex = outfit; visual.HeadIndex = head; visual.UseBow = bow;
             motor.DebugRunSpeed = speed;
+            combat.CombatEnabled = combatEnabled; combat.AIEnabled = ai; combat.Invulnerable = immortal;
+            var dev = GetComponent<BambooProbeDebugTools>();
+            dev.ShowColliders = colliders; dev.IsOpen = devOpen; dev.Tab = tab;
         }
 
         private void Update()
@@ -63,6 +67,9 @@ namespace HuyenLo.Probes
             loading = true;
             outfit = visual.OutfitIndex; head = visual.HeadIndex; bow = visual.UseBow;
             speed = motor.DebugRunSpeed;
+            combatEnabled = combat.CombatEnabled; ai = combat.AIEnabled; immortal = combat.Invulnerable;
+            var dev = GetComponent<BambooProbeDebugTools>();
+            colliders = dev.ShowColliders; devOpen = dev.IsOpen; tab = dev.Tab;
             motor.ClearInput(); motor.enabled = false;
             GetComponent<BambooProbeInput>().enabled = false;
             combat.ClearFocus(); combat.enabled = false;

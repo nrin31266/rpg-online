@@ -10,6 +10,52 @@ namespace HuyenLo.Probes
     {
         public enum MobState { Idle, Chase, Attack, Recovery, Return, Dead, Patrol }
         public enum FocusMode { None, Auto, Explicit }
+        // NSO nameBM: native pixels, downward Y, two fixed-point movement legs per 30 Hz tick.
+        public sealed class HomingFlight
+        {
+            public readonly Vector2[] trail = new Vector2[7];
+            public int TrailCount { get; private set; }
+            public bool Active { get; private set; }
+            public Vector2 Position => origin + new Vector2(x / 32f, -y / 32f);
+            private Vector2 origin;
+            private int x, y, angle, speed, legs;
+            private float accumulator;
+            public void Start(Vector2 start, Vector2 target)
+            {
+                origin = start; x = y = legs = TrailCount = 0;
+                angle = target.x >= start.x ? 300 : 240; speed = 256;
+                accumulator = 0; Active = true;
+            }
+            public void Step(float dt, Vector2 target)
+            {
+                accumulator += dt;
+                while (Active && accumulator + .000001f >= 1f / 30)
+                {
+                    accumulator -= 1f / 30;
+                    int vx = 0, vy = 0;
+                    for (int leg = 0; leg < 2; leg++)
+                    {
+                        int dx = Mathf.RoundToInt((target.x - origin.x) * 32) - x;
+                        int dy = Mathf.RoundToInt((origin.y - target.y) * 32) - y;
+                        if ((Mathf.Abs(dx) < 16 && Mathf.Abs(dy) < 16) || ++legs > 60)
+                        { Active = false; return; }
+                        int desired = (Mathf.RoundToInt(Mathf.Atan2(dy, dx) * Mathf.Rad2Deg) + 360) % 360;
+                        int diff = desired - angle;
+                        if (Mathf.Abs(diff) < 90 || dx * dx + dy * dy > 4096)
+                            angle = Mathf.Abs(diff) < 15 ? desired : (angle + (diff >= 0 && diff < 180 || diff < -180 ? 15 : -15) + 360) % 360;
+                        if (leg == 0)
+                        {
+                            if (speed < 8192) speed += 1024;
+                            vx = speed * Mathf.RoundToInt(Mathf.Cos(angle * Mathf.Deg2Rad) * 1024) >> 10;
+                            vy = speed * Mathf.RoundToInt(Mathf.Sin(angle * Mathf.Deg2Rad) * 1024) >> 10;
+                        }
+                        for (int i = trail.Length - 1; i > 0; i--) trail[i] = trail[i - 1];
+                        trail[0] = Position; TrailCount = Mathf.Min(TrailCount + 1, trail.Length);
+                        x += (dx + vx) >> 10; y += (dy + vy) >> 10;
+                    }
+                }
+            }
+        }
         [Serializable] public sealed class Mob
         {
             public BambooProbeMobPreview view;
@@ -27,6 +73,7 @@ namespace HuyenLo.Probes
             [NonSerialized] public float animationOffset;
             [NonSerialized] public int hitDirection;
             [NonSerialized] public MobState state;
+            [NonSerialized] public HomingFlight flight;
         }
         [SerializeField] private BambooProbeCombatDefinition definition;
         [SerializeField] private Mob[] mobs;
@@ -64,7 +111,7 @@ namespace HuyenLo.Probes
         public float ActionAge => clock - actionAt;
         public bool ActionAir => actionAir;
         public int ActionFacing => actionFacing;
-        public Vector2 PlayerCenter => motor.Position + Vector2.up * (.8f - motor.WaterSink);
+        public Vector2 PlayerCenter => motor.Position + Vector2.up * .8f;
 
         private void Awake()
         {
@@ -261,6 +308,7 @@ namespace HuyenLo.Probes
         }
         private void StepMob(Mob m, float dt)
         {
+            float actionDt = dt;
             if (m.state == MobState.Dead)
             {
                 if (clock - m.deathAt >= definition.respawn)
@@ -282,19 +330,22 @@ namespace HuyenLo.Probes
             if (!AIEnabled) { m.state = MobState.Idle; return; }
             Vector2 delta = PlayerCenter - Center(m);
             bool playerValid = PlayerHP > 0 && Vector2.Distance(PlayerCenter, m.home + Vector2.up * .8f) <= definition.leash;
-            if (!playerValid && (m.engaged || m.hp < m.stats.hp)) m.state = MobState.Return;
+            if (!playerValid && m.engaged) m.state = MobState.Return;
             if (m.state == MobState.Return)
             {
                 if (Mathf.Abs(m.home.x - m.position.x) > .02f) m.facing = m.home.x > m.position.x ? 1 : -1;
                 MoveMob(m, m.home.x, m.stats.speed * 1.3f * dt);
-                if (Mathf.Abs(m.position.x - m.home.x) < .01f) { m.hp = m.stats.hp; RestPatrol(m); m.engaged = false; m.unreachableSince = -1; m.nextAttack = clock + .5f; }
+                if (Mathf.Abs(m.position.x - m.home.x) < .01f) { RestPatrol(m); m.engaged = false; m.unreachableSince = -1; m.nextAttack = clock + .5f; }
                 return;
             }
             if (m.state == MobState.Attack || m.state == MobState.Recovery)
             {
                 float age = clock - m.actionAt;
                 m.aim = PlayerCenter;
-                if (!m.resolved && age >= (m.ranged ? m.stats.rangedHit : definition.mobHit))
+                bool projectile = m.ranged && m.view.Definition.id == "nso-reference-178";
+                if (projectile && !m.resolved)
+                    m.flight.Step(Mathf.Max(0, age - .04f) - Mathf.Max(0, age - actionDt - .04f), PlayerCenter);
+                if (!m.resolved && (projectile ? !m.flight.Active : age >= (m.ranged ? m.stats.rangedHit : definition.mobHit)))
                 {
                     m.resolved = true;
                     Vector2 hitDelta = PlayerCenter - (m.origin + Vector2.up * .8f);
@@ -313,7 +364,7 @@ namespace HuyenLo.Probes
                         if (PlayerHP == 0) { PlayerDeathAt = clock; CancelPending(); actionTarget = -1; actionAt = -100; motor.ClearInput(); Feedback = "Đã gục · F5 hồi sinh"; }
                     }
                 }
-                if (age >= definition.mobLock) m.state = MobState.Idle;
+                if (age >= definition.mobLock && m.resolved) m.state = MobState.Idle;
                 else if (m.resolved) m.state = MobState.Recovery;
                 return;
             }
@@ -347,12 +398,21 @@ namespace HuyenLo.Probes
             if (Mathf.Abs(delta.x) > .08f) m.facing = delta.x > 0 ? 1 : -1;
             if (melee || ranged)
             {
+                if (!melee && canApproach)
+                {
+                    Approach(m, dt);
+                    if (m.state == MobState.Chase) return;
+                }
                 m.state = MobState.Idle;
                 if (clock >= m.nextAttack)
                 {
                     m.state = MobState.Attack; m.ranged = !melee; m.actionAt = clock;
                     m.origin = m.position; m.aim = PlayerCenter; m.attackFacing = m.facing; m.resolved = false; m.effectReleased = false;
-                    m.view.ReleaseEffect(m.ranged, PlayerCenter, clock, m.ranged ? m.stats.rangedHit : definition.mobHit);
+                    if (m.ranged && m.view.Definition.id == "nso-reference-178")
+                    {
+                        if (m.flight == null) m.flight = new HomingFlight();
+                        m.flight.Start(m.position + new Vector2(m.attackFacing * 65f / 96, 57f / 96), PlayerCenter);
+                    }
                     m.nextAttack = clock + m.stats.interval;
                 }
                 else if (sameFloor && HasSight(Center(m), nearest)) Approach(m, dt);

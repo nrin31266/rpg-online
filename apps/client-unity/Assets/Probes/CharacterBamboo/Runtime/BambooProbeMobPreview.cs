@@ -15,11 +15,7 @@ namespace HuyenLo.Probes
         private SpriteRenderer effect, hitImpact;
         private Transform effectRoot;
         private readonly SpriteRenderer[] shots = new SpriteRenderer[7];
-        private Vector2 shotStart, shotEnd;
-        private float shotAt = -100, shotDuration = .36f, damageAt = -100;
-        // shortcut: 24 samples cover flights through 0.48s; resize with a longer ranged profile.
-        private readonly Vector2[] trailPositions = new Vector2[24];
-        private int lastTrailTick = -1;
+        private float damageAt = -100;
         private int damage;
         private bool critical;
         public bool CombatDriven { get; set; }
@@ -72,20 +68,6 @@ namespace HuyenLo.Probes
 
         public void ShowDamage(int value, bool crit = false) { damage = value; critical = crit && value > 0; damageAt = Time.time; }
 
-        public void ReleaseEffect(bool ranged, Vector2 target, float now = 0, float hitDelay = .3f)
-        {
-            if (!ranged || combatDefinition == null) return;
-            shotAt = now + .04f; shotDuration = Mathf.Max(.04f, hitDelay - .04f); lastTrailTick = -1;
-            shotStart = (Vector2)transform.position + new Vector2(Mathf.Sign(visual.transform.localScale.x) * 65f / 96, 57f / 96);
-            shotEnd = target;
-        }
-
-        public static Vector2 ShotPoint(Vector2 start, Vector2 end, float progress)
-        {
-            float t = Mathf.Clamp01(progress);
-            return Vector2.Lerp(start, end, t * t) + Vector2.up * (.35f * Mathf.Sin(t * Mathf.PI));
-        }
-
         // NSO nameDK state1: q starts at -5, gravity increments it; one small ground bounce, then fall out.
         public static Vector2 DeathOffset(float age, int direction)
         {
@@ -125,24 +107,16 @@ namespace HuyenLo.Probes
             visual.transform.localPosition = offset;
             visual.color = Color.white;
             effect.sprite = attacking && mob.ranged && targetEffects.Length > pose && mob.effectReleased ? targetEffects[pose] : null;
-            effect.transform.position = mob.aim - Vector2.up * .8f + new Vector2(-144f / 96 * face, 0);
-            effect.transform.localScale = new Vector3(face, 1, 1);
-            float age = now - shotAt;
-            for (int i = 0; i < shots.Length; i++) shots[i].sprite = null;
-            if (!dead && attacking && mob.ranged && !mob.resolved) shotEnd = mob.aim;
-            if (attacking && targetEffects.Length == 0 && combatDefinition != null && age >= 0 && age < shotDuration)
+            effect.transform.position = mob.aim - Vector2.up * .8f + new Vector2(-144f / 96 * face * visualScale, 0);
+            effect.transform.localScale = new Vector3(face * visualScale, visualScale, 1);
+            foreach (var shot in shots) shot.sprite = null;
+            if (attacking && mob.ranged && !mob.resolved && mob.flight != null && mob.flight.Active &&
+                targetEffects.Length == 0 && combatDefinition != null && now >= mob.actionAt + .04f)
             {
-                int tickNow = Mathf.Min(trailPositions.Length - 1, Mathf.FloorToInt(age / .02f));
-                for (int tickIndex = lastTrailTick + 1; tickIndex <= tickNow; tickIndex++)
-                    trailPositions[tickIndex] = ShotPoint(shotStart, shotEnd, tickIndex * .02f / shotDuration);
-                lastTrailTick = tickNow;
-                for (int i = 0; i < shots.Length; i++)
+                for (int i = 0; i < shots.Length && i <= mob.flight.TrailCount; i++)
                 {
-                    int born = tickNow - i;
-                    if (born < 0) continue;
-                    var p = i == 0 ? ShotPoint(shotStart, shotEnd, age / shotDuration) : trailPositions[born];
                     shots[i].sprite = combatDefinition.projectile[Mathf.Min(3, (i + 1) / 2)];
-                    shots[i].transform.position = p;
+                    shots[i].transform.position = i == 0 ? mob.flight.Position : mob.flight.trail[i - 1];
                     shots[i].transform.localScale = Vector3.one * (5f / 6);
                     shots[i].transform.rotation = Quaternion.identity;
                 }
@@ -165,8 +139,7 @@ namespace HuyenLo.Probes
 
         public void ResetPreview()
         {
-            shotAt = -100;
-            damageAt = -100; lastTrailTick = -1;
+            damageAt = -100;
             if (effect != null) effect.sprite = null;
             if (hitImpact != null) hitImpact.sprite = null;
             foreach (var shot in shots) if (shot != null) shot.sprite = null;

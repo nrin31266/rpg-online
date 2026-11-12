@@ -80599,6 +80599,10 @@ PrefabInstance:
       value: 8.3
       objectReference: {fileID: 0}
     - target: {fileID: 5779408076651739286, guid: 966ddd8277f8f70a4a15f5e02cdaa863, type: 3}
+      propertyPath: debugRunSpeed
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5779408076651739286, guid: 966ddd8277f8f70a4a15f5e02cdaa863, type: 3}
       propertyPath: holdThreshold
       value: 0.2
       objectReference: {fileID: 0}

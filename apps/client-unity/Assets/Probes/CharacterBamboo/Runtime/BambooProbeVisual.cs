@@ -46,7 +46,7 @@ namespace HuyenLo.Probes
             bool dead = combat != null && combat.CombatEnabled && combat.PlayerHP <= 0;
             float deathAge = dead ? combat.Clock - combat.PlayerDeathAt : 0;
             foreach (var layer in layers) layer.enabled = true;
-            visualRoot.localPosition = Vector3.down * motor.WaterSink;
+            visualRoot.localPosition = Vector3.zero;
             foreach (var layer in layers) layer.color = Color.white;
             if (dead)
             {

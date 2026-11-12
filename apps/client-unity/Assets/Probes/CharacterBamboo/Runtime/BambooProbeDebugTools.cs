@@ -30,16 +30,13 @@ namespace HuyenLo.Probes
         [SerializeField] private Vector2 mobTestPosition;
         [SerializeField] private Bounds overviewBounds;
         private string[] checkpointNames;
-        private readonly bool[] sections = { true, false, false, false, false, false };
+        public enum DevTab { General, Appearance, Map, Mobs, Runtime }
+        private static readonly string[] TabNames = { "Chung", "Ngoại hình", "Map", "Quái", "Thông số" };
+        public DevTab Tab { get; set; }
+        public bool ShowColliders { get => colliderOverlay.activeSelf; set => colliderOverlay.SetActive(value); }
         private static readonly Color[] MobBarColors = { new Color(1, .28f, .45f), new Color(.12f, .9f, 1), new Color(1, .8f, .08f) };
         private int barColorOffset;
         public Color MobBarColor(int index) => MobBarColors[(index + barColorOffset) % MobBarColors.Length];
-
-        private bool Section(int index, string label)
-        {
-            sections[index] = GUILayout.Toggle(sections[index], (sections[index] ? "▼ " : "▶ ") + label, GUI.skin.button, GUILayout.Height(29));
-            return sections[index];
-        }
 
         private void Awake()
         {
@@ -58,14 +55,21 @@ namespace HuyenLo.Probes
             ownerCamera.PreviousStateIsValid = false;
         }
 
+        public void RespawnHere()
+        {
+            motor.PlaceOnGround(motor.Position, motor.Facing);
+            combat.ClearFocus();
+            ownerCamera.PreviousStateIsValid = false;
+        }
+
         public void ResetAll()
         {
             visual.OutfitIndex = visual.HeadIndex = 0;
             visual.UseBow = false;
-            motor.DebugRunSpeed = 1;
+            motor.DebugRunSpeed = 1.5f;
             colliderOverlay.SetActive(false);
             foreach (var mob in mobPreviews) mob.ResetPreview();
-            if (combat != null) combat.ResetCombat();
+            if (combat != null) { combat.CombatEnabled = true; combat.AIEnabled = true; combat.Invulnerable = false; combat.ResetCombat(); }
             SetOverview(false);
             ResetPlayer();
         }
@@ -165,11 +169,13 @@ namespace HuyenLo.Probes
                 GUI.DrawTexture(panel, Texture2D.whiteTexture);
                 GUI.color = previousColor;
                 GUILayout.BeginArea(panel, GUI.skin.box);
-                scroll = GUILayout.BeginScrollView(scroll);
                 GUILayout.Label("DEV · " + mapLabel);
+                var nextTab = (DevTab)GUILayout.Toolbar((int)Tab, TabNames, GUILayout.Height(32));
+                if (nextTab != Tab) { Tab = nextTab; scroll = Vector2.zero; }
+                scroll = GUILayout.BeginScrollView(scroll);
 
                 GUILayout.Space(8);
-                if (Section(0, "NGOẠI HÌNH"))
+                if (Tab == DevTab.Appearance)
                 {
                     visual.HeadIndex = GUILayout.SelectionGrid(visual.HeadIndex, headNames, 3, GUILayout.Height(30));
                     GUILayout.Label("Trang phục full-body");
@@ -177,17 +183,17 @@ namespace HuyenLo.Probes
                     visual.UseBow = GUILayout.SelectionGrid(visual.UseBow ? 1 : 0, new[] { "Kiếm", "Cung" }, 2, GUILayout.Height(30)) == 1;
                     GUILayout.Space(8);
                 }
-                if (Section(1, "DI CHUYỂN"))
+                if (Tab == DevTab.General)
                 {
                     GUILayout.Label("Tốc chạy ×" + motor.DebugRunSpeed.ToString("0.0") + " · lực nhảy giữ riêng");
                     motor.DebugRunSpeed = GUILayout.HorizontalSlider(motor.DebugRunSpeed, 1, 3);
                     GUILayout.BeginHorizontal();
-                    foreach (int speed in new[] { 1, 2, 3 })
+                    foreach (float speed in new[] { 1, 1.5f, 2, 3 })
                     if (GUILayout.Button(speed + "×", GUILayout.Height(27))) motor.DebugRunSpeed = speed;
                     GUILayout.EndHorizontal();
                     GUILayout.Space(8);
                 }
-                if (Section(2, "MAP / COLLIDER / ĐIỂM TEST"))
+                if (Tab == DevTab.Map)
                 {
                     bool show = GUILayout.Toggle(colliderOverlay.activeSelf, "Hiện collider");
                     GUILayout.Label("Vàng = nền · Cyan = cầu · Magenta = vách");
@@ -199,14 +205,18 @@ namespace HuyenLo.Probes
                     var travel = GetComponent<BambooProbeMapTravel>();
                     if (travel != null && GUILayout.Button("Chuyển tới " + travel.DestinationLabel)) travel.Travel();
                 }
-                GUILayout.BeginHorizontal();
-                if (GUILayout.Button("Về điểm đầu [F5]", GUILayout.Height(30))) ResetPlayer();
-                if (GUILayout.Button("Reset tất cả", GUILayout.Height(30))) ResetAll();
-                GUILayout.EndHorizontal();
+                if (Tab == DevTab.General)
+                {
+                    if (GUILayout.Button("Hồi sinh tại chỗ", GUILayout.Height(30))) RespawnHere();
+                    GUILayout.BeginHorizontal();
+                    if (GUILayout.Button("Về điểm đầu [F5]", GUILayout.Height(30))) ResetPlayer();
+                    if (GUILayout.Button("Reset tất cả", GUILayout.Height(30))) ResetAll();
+                    GUILayout.EndHorizontal();
+                }
                 GUILayout.Space(8);
                 if (mobPreviews.Length > 0)
                 {
-                    if (Section(3, "CHIẾN ĐẤU"))
+                    if (Tab == DevTab.General)
                     {
                         if (combat != null)
                         {
@@ -217,7 +227,7 @@ namespace HuyenLo.Probes
                             GUILayout.Label(combat.Feedback);
                         }
                     }
-                    if (Section(4, "QUÁI / SOI POSE"))
+                    if (Tab == DevTab.Mobs)
                     {
                         GUI.enabled = combat == null || !combat.CombatEnabled;
 
@@ -238,7 +248,7 @@ namespace HuyenLo.Probes
                         GUILayout.Space(8);
                     }
                 }
-                if (Section(5, "THÔNG SỐ RUNTIME"))
+                if (Tab == DevTab.Runtime)
                 {
                     GUILayout.Label(visual.Phase + " · P" + visual.CurrentPose.ToString("00") + " · Grounded " + motor.Grounded);
                     GUILayout.Label("XY " + transform.position.x.ToString("0.00") + ", " + transform.position.y.ToString("0.00") +

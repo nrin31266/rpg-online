@@ -57,7 +57,7 @@ namespace HuyenLo.ProbeTests
             collider.offset = new Vector2(0, .675f);
             collider.sharedMaterial = noFriction;
             var motor = obj.AddComponent<BambooProbeMotor>();
-            motor.enabled = false;
+            motor.enabled = false; motor.DebugRunSpeed = 1;
             actors.Add(motor);
             return motor;
         }

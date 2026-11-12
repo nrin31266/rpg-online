@@ -21,12 +21,12 @@ namespace HuyenLo.Probes
         [SerializeField] private float coyoteTime = .10f;
         [SerializeField] private float jumpBufferTime = .12f;
         [SerializeField] private float dropTimeout = .75f;
-        [SerializeField, Range(1, 3)] private float debugRunSpeed = 1f;
+        [SerializeField, Range(1, 3)] private float debugRunSpeed = 1.5f;
 
         private Rigidbody2D body;
         private BoxCollider2D feet;
         private readonly ContactPoint2D[] contacts = new ContactPoint2D[16];
-        private readonly RaycastHit2D[] spawnHits = new RaycastHit2D[32];
+        private readonly RaycastHit2D[] surfaceHits = new RaycastHit2D[32];
         private Collider2D support, ignoredSupport;
         private float clock, lastSupportTime = float.NegativeInfinity;
         private float bufferedUntil = float.NegativeInfinity, jumpStarted, restoreAt;
@@ -34,7 +34,7 @@ namespace HuyenLo.Probes
         private bool pressed, released, held, dropPressed, heldFromStart, jumpActive;
         private Vector2 spawn;
         private float extensionLeft, waterIdleTime;
-        public float WaterSink { get; private set; }
+        private readonly System.Collections.Generic.List<Collider2D> ignoredWater = new();
 
         public bool Grounded { get; private set; }
         public bool ExtensionConsumed { get; private set; }
@@ -61,11 +61,11 @@ namespace HuyenLo.Probes
         {
             Physics2D.SyncTransforms();
             var filter = new ContactFilter2D { useTriggers = false };
-            int count = gameObject.scene.GetPhysicsScene2D().Raycast(position + Vector2.up * .1f, Vector2.down, 32, filter, spawnHits);
+            int count = gameObject.scene.GetPhysicsScene2D().Raycast(position + Vector2.up * .1f, Vector2.down, 32, filter, surfaceHits);
             RaycastHit2D nearest = default;
             for (int i = 0; i < count; i++)
-                if (spawnHits[i].normal.y > .5f && spawnHits[i].collider.TryGetComponent<BambooProbeSurface>(out _) &&
-                    (nearest.collider == null || spawnHits[i].distance < nearest.distance)) nearest = spawnHits[i];
+                if (surfaceHits[i].normal.y > .5f && surfaceHits[i].collider.TryGetComponent<BambooProbeSurface>(out _) &&
+                    (nearest.collider == null || surfaceHits[i].distance < nearest.distance)) nearest = surfaceHits[i];
             if (nearest.collider == null) { Debug.LogError("No authored ground below probe arrival " + position, this); return false; }
             position.y = nearest.point.y - (feet.offset.y - feet.size.y * .5f) * transform.lossyScale.y + .005f;
             ResetProbe(position);
@@ -100,6 +100,12 @@ namespace HuyenLo.Probes
         public void Step(float deltaTime)
         {
             clock += deltaTime;
+            for (int i = ignoredWater.Count - 1; i >= 0; i--)
+            {
+                var water = ignoredWater[i];
+                if (feet.bounds.min.y > water.bounds.max.y + .04f || feet.bounds.max.x < water.bounds.min.x || feet.bounds.min.x > water.bounds.max.x)
+                { Physics2D.IgnoreCollision(feet, water, false); ignoredWater.RemoveAt(i); }
+            }
             if (ignoredSupport != null && (clock >= restoreAt || feet.bounds.max.y < ignoredSupport.bounds.min.y - .02f))
                 RestoreSupport();
 
@@ -112,7 +118,7 @@ namespace HuyenLo.Probes
             for (int i = 0; i < count; i++)
             {
                 var other = contacts[i].collider == feet ? contacts[i].otherCollider : contacts[i].collider;
-                if (other == ignoredSupport || other.isTrigger) continue;
+                if (other == ignoredSupport || ignoredWater.Contains(other) || other.isTrigger) continue;
                 // One-way pass-through contacts can point up while the feet are still below the top.
                 if (velocity.y <= .1f && contacts[i].normal.y > .5f &&
                     contacts[i].point.y <= feet.bounds.min.y + .04f)
@@ -123,7 +129,7 @@ namespace HuyenLo.Probes
                 }
             }
             // Teleport contacts may arrive a tick later; retain only the already validated surface under the feet.
-            if (!Grounded && wasGrounded && previousSupport != null && previousSupport != ignoredSupport && velocity.y <= .1f &&
+            if (!Grounded && wasGrounded && previousSupport != null && !ignoredWater.Contains(previousSupport) && previousSupport != ignoredSupport && velocity.y <= .1f &&
                 Mathf.Abs(feet.bounds.min.y - previousSupport.bounds.max.y) <= .04f &&
                 feet.bounds.max.x > previousSupport.bounds.min.x && feet.bounds.min.x < previousSupport.bounds.max.x)
             {
@@ -144,11 +150,18 @@ namespace HuyenLo.Probes
             float acceleration = Grounded
                 ? (axis == 0 ? groundDeceleration : groundAcceleration)
                 : (axis == 0 ? airDeceleration : airAcceleration);
-            float surfaceSpeed = Grounded && support != null && support.TryGetComponent<BambooProbeSurface>(out var standingSurface)
-                ? standingSurface.RunSpeedMultiplier : 1;
-            bool inWater = Grounded && support != null && support.TryGetComponent<BambooProbeSurface>(out var waterSurface) && waterSurface.Water;
-            waterIdleTime = inWater && axis == 0 ? waterIdleTime + deltaTime : 0;
-            WaterSink = Mathf.MoveTowards(WaterSink, waterIdleTime >= .65f ? .25f : 0, .5f * deltaTime);
+            bool onWater = Grounded && support != null && support.TryGetComponent<BambooProbeSurface>(out var standingWater) && standingWater.Water;
+            var waterAbove = Grounded && !onWater ? WaterAboveFeet() : null;
+            float surfaceSpeed = onWater ? support.GetComponent<BambooProbeSurface>().RunSpeedMultiplier
+                : waterAbove != null ? waterAbove.GetComponent<BambooProbeSurface>().RunSpeedMultiplier : 1;
+            waterIdleTime = onWater && axis == 0 ? waterIdleTime + deltaTime : 0;
+            if (onWater && waterIdleTime >= .08f && !pressed && bufferedUntil < clock)
+            {
+                // Ignore only this actor's water plane; gravity lands on the authored bottom.
+                Physics2D.IgnoreCollision(feet, support, true); ignoredWater.Add(support);
+                support = null; Grounded = false; lastSupportTime = float.NegativeInfinity;
+                velocity.y = Mathf.Min(velocity.y, -1);
+            }
             velocity.x = Mathf.MoveTowards(velocity.x, axis * moveSpeed * debugRunSpeed * surfaceSpeed, acceleration * deltaTime);
 
             bool dropAccepted = dropPressed && Grounded && IsOneWay(support);
@@ -210,6 +223,23 @@ namespace HuyenLo.Probes
             if (body.position.y < -2) ResetProbe();
         }
 
+        private Collider2D WaterAboveFeet()
+        {
+            int count = gameObject.scene.GetPhysicsScene2D().Raycast(new Vector2(body.position.x, feet.bounds.min.y + .05f),
+                Vector2.up, 1.5f, new ContactFilter2D { useTriggers = false }, surfaceHits);
+            RaycastHit2D nearest = default;
+            for (int i = 0; i < count; i++)
+                if (surfaceHits[i].collider.GetComponent<BambooProbeSurface>() != null &&
+                    (nearest.collider == null || surfaceHits[i].distance < nearest.distance)) nearest = surfaceHits[i];
+            return nearest.collider != null && nearest.collider.GetComponent<BambooProbeSurface>().Water ? nearest.collider : null;
+        }
+
+        private void RestoreWater()
+        {
+            foreach (var water in ignoredWater) if (water != null) Physics2D.IgnoreCollision(feet, water, false);
+            ignoredWater.Clear(); waterIdleTime = 0;
+        }
+
         private static bool IsOneWay(Collider2D collider)
         {
             return collider != null && collider.usedByEffector &&
@@ -227,20 +257,19 @@ namespace HuyenLo.Probes
 
         public void ResetProbe(Vector2 position)
         {
-            RestoreSupport();
+            RestoreSupport(); RestoreWater();
             ClearInput();
             body.position = position;
             body.linearVelocity = Vector2.zero;
             Grounded = jumpActive = ExtensionConsumed = false;
             lastSupportTime = float.NegativeInfinity;
             JumpCount = ExtensionCount = 0;
-            WaterSink = waterIdleTime = 0;
             if (TryGetComponent<BambooProbeCombatSession>(out var combat)) combat.ResetPlayerCombat();
         }
 
         private void OnDisable()
         {
-            RestoreSupport();
+            RestoreSupport(); RestoreWater();
             ClearInput();
         }
     }
