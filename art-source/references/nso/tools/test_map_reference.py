@@ -79,6 +79,23 @@ class SubmergedTerrainTests(unittest.TestCase):
     def test_foreground_is_deferred(self):
         self.assertEqual(maps.base_tile(3, [103], 1, 0, [False]), 0)
 
+    def test_probe_piers_continue_through_water_without_filling_open_water(self):
+        cells = [101, 0, 134, 134, 35, 35, 6, 6]
+        repaired = maps.probe_base_tiles(2, cells, 2)
+        self.assertEqual(repaired, [101, 0, 55, 133, 55, 35, 6, 6])
+        self.assertEqual(maps.base_tile(2, cells, 2, 2, maps.support_flags(2, cells, 2)), 133)
+
+    def test_majo_probe_repairs_only_the_four_real_pier_water_cells(self):
+        import json
+        data = json.loads((maps.HERE / "manifest.json").read_text())
+        entry = next(m for m in data["maps"] if m["id"] == 135)
+        width, height, cells = maps.decode((maps.HERE / entry["layout"]).read_bytes())
+        flags = maps.support_flags(2, cells, width)
+        repaired = maps.probe_base_tiles(2, cells, width)
+        changed = [i for i,v in enumerate(repaired) if v != maps.base_tile(2, cells, width, i, flags)]
+        self.assertEqual([(i % width, i // width) for i in changed], [(83,12),(86,12),(89,12),(92,12)])
+        self.assertEqual({repaired[i] for i in changed}, {55})
+
     def test_full_local_archive_has_no_missing_or_duplicate_ids(self):
         import json
         data = json.loads((maps.HERE / "manifest.json").read_text())
