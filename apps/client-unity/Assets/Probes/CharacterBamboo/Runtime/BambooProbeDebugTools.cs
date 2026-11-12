@@ -212,7 +212,7 @@ namespace HuyenLo.Probes
                         {
                             combat.CombatEnabled = GUILayout.Toggle(combat.CombatEnabled, "Bật chiến đấu (tắt để xem pose)");
                             combat.AIEnabled = GUILayout.Toggle(combat.AIEnabled, "Quái phát hiện / đuổi / đánh");
-                            combat.Invulnerable = GUILayout.Toggle(combat.Invulnerable, "Bất tử để soi động tác");
+                            combat.Invulnerable = GUILayout.Toggle(combat.Invulnerable, "Bất tử · giữ HP, vẫn nhận Hit/FX");
                             if (GUILayout.Button("Reset HP / hồi sinh quái")) combat.ResetCombat();
                             GUILayout.Label(combat.Feedback);
                         }

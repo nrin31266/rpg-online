@@ -375,6 +375,7 @@ namespace HuyenLo.ProbeTests
         public IEnumerator MobPreviewPatrolFacingAndActionsStayPresentationOnly()
         {
             yield return EditorSceneManager.LoadSceneAsyncInPlayMode("Assets/Probes/CharacterBamboo/CharacterMajoCombat.unity", new LoadSceneParameters(LoadSceneMode.Single));
+            yield return null; // Arrival Start must finish before the DEV teleport being tested.
             scene = SceneManager.GetActiveScene();
             motor = Object.FindAnyObjectByType<BambooProbeMotor>();
             motor.GetComponent<BambooProbeCombatSession>().CombatEnabled = false;

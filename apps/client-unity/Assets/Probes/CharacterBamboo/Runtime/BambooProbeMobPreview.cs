@@ -130,7 +130,7 @@ namespace HuyenLo.Probes
             float age = now - shotAt;
             for (int i = 0; i < shots.Length; i++) shots[i].sprite = null;
             if (!dead && attacking && mob.ranged && !mob.resolved) shotEnd = mob.aim;
-            if (!dead && state != BambooProbeCombatSession.MobState.Return && targetEffects.Length == 0 && combatDefinition != null && age >= 0 && age < shotDuration)
+            if (attacking && targetEffects.Length == 0 && combatDefinition != null && age >= 0 && age < shotDuration)
             {
                 int tickNow = Mathf.Min(trailPositions.Length - 1, Mathf.FloorToInt(age / .02f));
                 for (int tickIndex = lastTrailTick + 1; tickIndex <= tickNow; tickIndex++)

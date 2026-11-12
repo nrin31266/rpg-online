@@ -307,8 +307,8 @@ namespace HuyenLo.Probes
                         m.effectReleased = true;
                         int damage = RollDamage(m.stats.attack, definition.player.defense, m.stats.accuracy, definition.player.evasion, false, out _);
                         if (!Invulnerable) PlayerHP = Mathf.Max(0, PlayerHP - damage);
-                        if (!Invulnerable) { PlayerDamage = damage; PlayerDamageAt = clock; }
-                        if (damage > 0 && !Invulnerable) { PlayerHitAt = clock; PlayerHitDirection = m.attackFacing; }
+                        PlayerDamage = damage; PlayerDamageAt = clock;
+                        if (damage > 0) { PlayerHitAt = clock; PlayerHitDirection = m.attackFacing; }
                         Feedback = damage == 0 ? "Bạn né đòn" : "Bị đánh −" + damage + " HP";
                         if (PlayerHP == 0) { PlayerDeathAt = clock; CancelPending(); actionTarget = -1; actionAt = -100; motor.ClearInput(); Feedback = "Đã gục · F5 hồi sinh"; }
                     }
@@ -376,6 +376,8 @@ namespace HuyenLo.Probes
                     target = side > 0 ? Mathf.Min(target, other.previous.x - 1.1f) : Mathf.Max(target, other.previous.x + 1.1f);
             }
             target = Mathf.Clamp(target, m.walkX.x, m.walkX.y);
+            // Contact/separation may stop forward progress, never push a mob away from the player.
+            target = side > 0 ? Mathf.Max(m.position.x, target) : Mathf.Min(m.position.x, target);
             if (!HasSight(Center(m), new Vector2(target, Center(m).y))) { m.state = MobState.Idle; return; }
             float x = Mathf.MoveTowards(m.position.x, target, m.stats.speed * dt);
             m.state = Mathf.Abs(target - m.position.x) > .08f ? MobState.Chase : MobState.Idle;
