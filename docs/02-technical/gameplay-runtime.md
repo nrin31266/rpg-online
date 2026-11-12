@@ -372,6 +372,8 @@ Ground logical positions stay on authored WalkRegion/SurfaceId and home bounds/H
 
 Passive aggro prefers local context with a valid approach or ranged attack; a hostile hit outside AggroRange still wakes/adds threat. Group alert stays inside SpawnGroup, neither copying threat nor recursively waking adjacent groups. Design owns threat/contribution/stickiness. Melee snapshots origin/facing at windup and revalidates front/vertical/MapId/alive at HitMoment; dodging can miss.
 
+In the local probe, DEV invulnerability preserves hit/evade rolls, RNG consumption, result text and Hit/splash timing; only HP subtraction is suppressed. It is not production immunity or a death simulation. Cancelling mob AI also hides the cancelled cosmetic projectile.
+
 Ranged release resolves target logic; presentation uses the bound attack motion/target impact and an optional cosmetic projectile. Return/death/Freeze/map reset cancels unresolved action by action/life identity. Mobs do not Crit in P0.
 
 HomeRegion is the home activity area; WalkRegion is traversable geometry; AggroRange controls passive acquisition; LeashRegion/bounds remain home-anchored, not target-following. A missing walk path alone does not require Return while ranged eligibility remains valid, including targets on another surface. Before Return after neither valid approach nor attack/outside-leash grace, consider other eligible threat.
@@ -386,7 +388,7 @@ Bow kiting uses range/cadence/mobility against the approved ranged roster; melee
 
 Rear actors may use their existing ranged capability without contact or a group token when eligible. No hard formation/four-slot/token/teleport; crowd never grants range or a second cadence. Occupied visual space does not change threat targets; evaluate each mob/target and support N players.
 
-Soft separation is PROBE/TUNABLE: same-WalkRegion desired X, small clamped/damped/deadband repulsion and stable IDs against jitter/flipping. Project into home/walk bounds; never repel through walls/levels or use Rigidbody.AddForce. Windup/hit preserves origin/facing; steer only in approach/staging/recovery.
+Soft separation is PROBE/TUNABLE: same-WalkRegion desired X, small clamped/damped/deadband repulsion and stable IDs against jitter/flipping. Project into home/walk bounds; separation may cap forward progress but must not demand retreat from contact or propagate recoil to neighbors. Never repel through walls/levels or use Rigidbody.AddForce. Windup/hit preserves origin/facing; steer only in approach/staging/recovery.
 
 Reposition during existing recovery/interval without silently increasing wait or changing DPS; blocked terrain abandons the adjustment rather than retrying forever. Stable per-life phase offsets cannot shorten definition intervals. PHY-01 covers **1/2/4 melee**, walls/edges, stationary/moving/jumping players, **2–4-target AoE** and N players; ground offsets do not apply to flying Ong.
 

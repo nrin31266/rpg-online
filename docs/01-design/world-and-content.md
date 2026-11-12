@@ -330,6 +330,7 @@ Quái thường dùng hệ số đòn 1.0, CritChance 0 trong P0 và công thứ
 
 - Quái trước có thể nhường điểm tiếp xúc trong recovery; quái sau tiến/chỉnh vị trí hợp lệ. Quái phía sau được bắn bằng capability vốn có khi trong tầm hợp lệ, không phải chờ contact/token; không teleport hoặc tăng range vì đông quái.
 - Ưu tiên chỗ trái/phải trên WalkRegion, hòa dùng ID ổn định; deadband và thời gian hạn chế đổi phía 1,5 s là BASELINE/TUNABLE. Không đảo phía liên tục sau mỗi hit.
+- Khi đã chạm tầm hoặc chồng vị trí, không tự lùi chỉ để giữ khoảng cách với player/đồng đội. Separation chỉ hạn chế bước tiến; không đẩy dây chuyền cả đàn. Cú bật lùi do trúng đòn chỉ áp lên quái thực sự bị đánh, không lan sang hàng xóm.
 - Không formation cứng, bốn slot cố định, vòng tròn hoặc group attack token. Recovery/reposition dùng interval hiện có, không thêm cửa miễn đòn hoặc tăng HP/range/tốc độ để ép metric.
 - Origin/facing lúc windup/hit không bị steering thay đổi; phase lệch nhau theo life. N-player probe phải kiểm nhiều target và cụm trong cùng camera.
 
