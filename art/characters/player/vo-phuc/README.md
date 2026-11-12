@@ -1,6 +1,6 @@
 # Võ Phục — bộ nhân vật chốt và mẫu căn ráp
 
-**Revision8 — 2026-11-11.** Bộ dùng tiếp của Huyền Lộ:26 pose Võ Phục × H01/H04/H05, kiếm/cung và VFX NSO dùng tạm cho demo. Người dùng chọn bộ này để chốt vào dự án; các sửa kỹ thuật trong revision này có kiểm tự động và GIF bên dưới, chưa nghiệm thu Unity. Đây là full-body set, chưa đổi contract Armor/Pants hoặc chứng minh phối Upper/Lower.
+**Revision9 — 2026-11-12.** Bộ dùng tiếp của Huyền Lộ:26 pose Võ Phục × H01/H04/H05, kiếm/cung và VFX NSO dùng tạm cho demo. Lượt review Unity phát hiện đầu Võ Phục giật ngang khi chạy: sửa correction X P02–P06 của ba đầu, biên độ toàn vòng còn≤2 px thay5–6 px; giữ Y/contact cổ và nguyên PNG thân/đầu/vũ khí. Atlas metadata, demo, comparison và catalog sân thử Unity dùng cùng correction. Đây là full-body set, chưa đổi contract Armor/Pants hoặc chứng minh phối Upper/Lower; feel ở màn hình thật vẫn cần review.
 
 **Sửa Idle — 2026-11-11:** hạ đầu2 px ở P00/P01 đồng đều cả bốn bộ. Cùng đầu dùng cùng XY và chiều cao; thân/chân nguồn giữ nguyên. Đã kiểm không còn lỗ alpha kín giữa cằm/cổ áo, không chỉ đếm pixel chạm. P01 vẫn theo cổ+1Y.
 
@@ -40,7 +40,7 @@
 | Cầm vào chuôi, cung lệch hoặc đeo cao | Đo socket cố định trong khoảng trong suốt chừa tay, bỏ correction244/267 cũ. Kiếm P14/P23 dịch(+3,−1); cung ready hạ3 px, drawn căn hai nắm tay, release P17/P26 dịch(+2,+1). Carry giữ socket cổ/lưng |
 | Idle đầu/cung/kiếm giật | Thay cả hai Idle bằng v5, cổ native(97,98)→(97,99); đầu giữ nguyên hình và theo1 px Y. Carry kiếm/cung theo cùng socket cổ, bỏ offset NSO cũ làm kiếm giật3 px |
 | Đầu và thân khác chất pixel | Chín đầu,26 thân Võ Phục và8 Idle dùng chung một palette≤256 màu, alpha0/255, viền trong1 px; cùng canvas/PPU, không scale lại đầu. Nguồn đầu revision9 được giữ riêng để không lượng tử lặp khi build |
-| Chạy lắc đầu quá mạnh | Đưa đầu chạy về trước1–2 px, Y riêng từng kiểu/pose vẫn có biên độ≤2 px; giữ contact cổ và góc mặt |
+| Chạy lắc đầu quá mạnh | Revision9 giảm biên độ X cả vòng P02–P06 xuống≤2 px cho ba đầu; Y giữ nguyên biên độ≤2 px. Đo lại contact/khe cổ, không dùng smoothing riêng layer đầu hoặc sửa pixel thân |
 | GIF đầu nhấp nháy màu | Một palette chung cho từng GIF, no dithering; pixel đầu tương ứng giữa hai Idle được kiểm RGB giống nhau sau dịch1 px |
 | Dọn bản cũ | Xóa v1, brief vũ khí cũ, master thân cũ và preview tạm; gộp nguồn/script/số đo vào `source/`, nguồn đầu tại `art/characters/head-references/`. Giữ nguyên `nso/character` và các master NSO |
 

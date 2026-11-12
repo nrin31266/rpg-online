@@ -67,7 +67,7 @@ class FitTests(unittest.TestCase):
             gain=after['visible_body_neck_roi_pixels']-rec['before']['visible_body_neck_roi_pixels']
             # Closing a chin gap can legitimately cover one more row of the collar.
             improved+=p>=2 and (gain>0 or rec['before']['enclosed_neck_hole_pixels']>after['enclosed_neck_hole_pixels'])
-            if p in range(2,7):self.assertGreaterEqual(delta[0],1)
+            # Run X now prioritizes revision9 continuity over the old forward-shift baseline.
             if p in (16,19,20,25,28,29):
                 self.assertLessEqual(delta[1],-2)
                 self.assertGreater(gain,0,(p,h))
@@ -90,6 +90,12 @@ class FitTests(unittest.TestCase):
                              [self.bodies[p]['neck'][i]-self.bodies[p-1]['neck'][i] for i in (0,1)])
         samples=fit.animation.motion_samples()
         self.assertEqual([v['pose'] for v in samples[:15]],[0]*5+[1]*10)
+
+    def test_vo_phuc_run_head_x_does_not_jerk_between_frames(self):
+        for hid in fit.HEADS:
+            xs=[fit.actor(self.bodies[p],hid,self.heads)[1][0] for p in range(2,7)]
+            self.assertLessEqual(max(xs)-min(xs),2,(hid,xs))
+            self.assertTrue(all(abs(xs[(i+1)%5]-xs[i])<=2 for i in range(5)),(hid,xs))
 
     def test_selected_masters_replace_only_idles_and_six_selected_run_poses(self):
         patches=json.loads((fit.HERE/'run-patches.json').read_text())
