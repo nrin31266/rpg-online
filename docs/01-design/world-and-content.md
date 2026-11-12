@@ -276,9 +276,9 @@ Bị đánh ngoài passive aggro vẫn tạo threat/wake; báo động chỉ cù
 
 Geometry vẫn phải tránh safe perch vô hạn, không thêm teleport/jump tầng.
 
-Exact grace, tốc Return, regen/invulnerability/targetability còn OPEN/TUNABLE; không miễn damage tức thì chỉ vì player nhảy. Focus có thể giữ Returning target để quan sát. Return/reset không loot, reroll hay tạo life mới; clear ledger/status theo policy encounter hiện hành, chưa khóa cách hồi HP theo thời gian.
+Chốt2026-11-13: quái thường không tự hồi HP, kể cả trong Return hoặc đã về home; chỉ đời mới sau respawn mới đầy HP. Return hủy đòn chưa xử lý, xóa target/threat/status nhưng giữ HP và damage contribution tới hết đời quái. Exact grace, tốc Return, invulnerability/targetability còn OPEN/TUNABLE; không miễn damage tức thì chỉ vì player nhảy. Focus có thể giữ Returning target để quan sát. Return không loot, reroll hoặc tạo life mới.
 
-**Nước nông:** lòng nước nông có đáy đất thật, người chơi vẫn đi được và giảm nhẹ tốc chạy khi chân chạm nước. Đứng yên một lúc thì lún thêm có giới hạn; đi hoặc nhảy vẫn thoát được, không chìm hẳn/hồi sinh. Qua cầu hoặc ở trên không không nhận giảm tốc nước. Nước rộng có cầu và đường đi hợp lệ; không thêm swimming, drowning hoặc fluid physics P0. Hình nước/thác không tự quyết collision hay sát thương. Hệ số/depth cần playtest trước production.
+**Nước nông:** lòng nước có đáy đất thật. Theo chốt2026-11-13, đứng yên trên mặt nước sẽ chìm xuống đáy, sau đó đứng/đi lại bình thường ở dưới; không kéo hình lên mặt khi bắt đầu đi. Nhảy lên khỏi nước rồi di chuyển đủ nhanh mới duy trì đi trên mặt; dừng lại thì chìm tiếp. Chỉ giảm tốc khi chân đứng trong nước, không áp trên cầu/đang nhảy. Không thêm swimming, drowning hoặc fluid physics P0. Hình nước/thác không tự quyết collision hay sát thương. Độ sâu và tốc cần playtest trước production; tuning ngoại lệ NSO theo room owner.
 
 Farm bãi gần cấp trong khoảng thưởng các mục liên quan; quái cao cấp hơn vẫn có thưởng nếu trong khoảng, nhưng không bảo đảm an toàn. Identity/cấp quái quyết định bậc đồ rơi; map quyết định nguyên liệu và sắc thái. **[Farm Matrix Lv 1–20](../04-production/playtest-and-balance.md#farm-progression)** giữ derived HP / EXP / Gold, không copy stats table vào design owner. Measure solo / 2 / 3 / 4 players, wait / crowd / CPU / network và run-back trước capacity claim; low-level pockets ít slot có thể cần rotate, không thêm Party / Channel.
 
@@ -294,9 +294,9 @@ Farm bãi gần cấp trong khoảng thưởng các mục liên quan; quái cao 
 | Xích Nham Lực Sĩ | GroundMelee + Ranged | 1,4 | 1,1 / 4,5 | 2,0 s | Động tác + impact mục tiêu; speed visual 4 u / s nếu có đạn |
 | Cổ Ấn Đao Vệ | GroundMelee + Ranged | 1,8 | 1,4 / 6 | 1,6 s | Động tác + impact mục tiêu; speed visual 6 u / s nếu có đạn |
 
-**LOCKED 2026-11-07: cả bảy quái chiến đấu thường đều đánh xa được; Bù Nhìn không tấn công.** Sáu quái đất dùng chung GroundMelee + Ranged/Hybrid, Ong dùng FlyingRanged; không AI riêng theo tên loài. Khi mục tiêu trong tầm cận chiến và vertical band hợp lệ, chọn melee; ngoài vùng đó nhưng trong ranged range/vertical band/LoS hợp lệ thì aim và bắn, kể cả khác tầng không có đường đi.
+**LOCKED 2026-11-07: cả bảy quái chiến đấu thường đều đánh xa được; Bù Nhìn không tấn công.** Sáu quái đất dùng chung GroundMelee + Ranged/Hybrid, Ong dùng FlyingRanged; không AI riêng theo tên loài. Chọn melee/tiếp cận/ranged theo chốt dưới; khác tầng không có đường đi vẫn có thể đánh xa khi đủ range/vertical/LoS.
 
-Nếu chưa có đòn hợp lệ thì tiếp cận trong WalkRegion/bounds, sau đó áp Return ở trên. Cận/xa dùng chung action interval, chỉ một action đang chạy; không cộng hai nhịp DPS, không đổi đòn giữa windup. **Chốt2026-11-12:** khi đang chờ nhịp đòn kế tiếp, quái cùng nền còn đường đi hợp lệ được áp sát/chỉnh khoảng cách theo flow crowd bên dưới; đủ tầm xa vẫn được bắn, không đợi bắt buộc tới melee. Không dùng bước tiếp cận để di chuyển origin/facing giữa một action. Tầm xa 5u và speed5u/s mới của Nấm/Sói/Trúc Giáp Thú là BASELINE/TUNABLE; các con còn lại giữ tham số trong bảng. Chốt2026-11-13: tường địa hình chặn đòn cả người chơi lẫn quái; kiểm lúc nhận đòn và lúc xử lý trúng, không lấy hình cỏ/VFX để suy ra đường thông. Vertical band, windup/release/recovery và geometry LoS chi tiết vẫn phải probe.
+Chốt2026-11-13: quái đất ưu tiên tiếp cận vào melee khi cùng nền, player trong WalkRegion và còn đường đi hợp lệ, kể cả khi đã đủ range xa. Con phía sau bị staging/cụm chặn bước vẫn được đánh xa; khác tầng/ngoài vùng đi dùng ranged nếu range/vertical/LoS hợp lệ. Nếu chưa có đòn hợp lệ thì tiếp cận trong bounds rồi áp Return ở trên. Cận/xa chung một interval/action, không đổi loại/origin/facing giữa windup. Trong thời gian chờ nhịp tiếp theo vẫn áp sát theo crowd flow. Tham số trong bảng là BASELINE/TUNABLE; Linh Đạn source-style hiện mới áp ở local probe, không thay mọi profile production bằng số tick NSO. Tường chặn đòn cả hai phía, kiểm start/resolve; geometry LoS/propagation còn phải probe.
 
 Boss giữ bộ chiêu riêng, 141/204 chỉ là hai phương án hình của một Boss.
 
@@ -338,9 +338,9 @@ Quái thường dùng hệ số đòn 1.0, CritChance 0 trong P0 và công thứ
 
 Quái giữ mục tiêu hiện tại cho tới khi người khác có mức đe dọa lớn hơn 0 và đạt ít nhất 1,25 lần mục tiêu cũ. Nếu mục tiêu cũ chết, mất kết nối, khác MapId, vượt giới hạn đuổi hoặc không còn hợp lệ, chọn người hợp lệ có đe dọa cao nhất; hòa thì theo playerId. Nếu không có mức đe dọa, chọn người hợp lệ gần nhất trong vùng phát hiện.
 
-Báo động trong cụm chỉ đánh thức quái; từng con tự chọn mục tiêu và xử lý đòn. Khi quay về chỗ cũ (Return), quái kết thúc lượt giao chiến: xóa đe dọa, đóng góp và trạng thái; hủy đòn chưa xử lý. Sát thương của lần kéo trước không được giữ lại.
+Báo động trong cụm chỉ đánh thức quái; từng con tự chọn mục tiêu và xử lý đòn. Chốt2026-11-13: Return xóa target/đe dọa/trạng thái và hủy đòn chưa xử lý, nhưng giữ damage contribution tới hết đời quái. Đóng góp của người đánh trước không mất chỉ vì quái quay về home; không ghi lại damage thành một hit mới.
 
-Quái trở về điểm gốc với HP đầy. Cách hồi máu, thời gian chờ và khả năng miễn nhiễm khi đang quay về còn OPEN/TUNABLE; không hiểu thành hồi đầy tức thì ngay lúc bắt đầu Return. Linh Biến dùng cùng quy tắc chọn mục tiêu, không chỉ đuổi người gần nhất.
+Quái thường không tự hồi HP trong hoặc sau Return. Chỉ respawn đời mới mới đầy HP; DEV reset là công cụ sân thử riêng. Targetability/invulnerability khi Return còn OPEN/TUNABLE. Linh Biến dùng cùng quy tắc chọn mục tiêu, không chỉ đuổi người gần nhất.
 
 <a id="linh-bien"></a>
 
@@ -423,7 +423,7 @@ Chết hủy lệnh chờ nhưng giữ focus hợp lệ để xem trận cùng f
 
 **Kiting hợp lệ vs Lỗi góc chết (Legitimate Kiting vs Safe Perch Exploit):**
 - *Bản sắc class của Cung thủ:* Cung thủ sở hữu tầm đánh xa 6,5 u và độ cơ động cao. Việc liên tục di chuyển lùi bước, vừa chạy vừa bắn và nhảy qua lại giữa các thềm đá trên cùng một tuyến đường đi lại được (`reachable path`) để giữ khoảng cách, né đòn cận chiến và tìm nhịp ngoài tầm đánh xa của quái là kỹ năng hợp lệ. Quái có đánh xa nên không bảo đảm luôn no-hit; tầm và nhịp phản công cần kiểm với Kiếm/Cung.
-- *Xử lý lỗi góc chết bằng cơ chế Return đơn giản:* Nếu mục tiêu không còn đường tiếp cận lẫn đòn đánh xa hợp lệ, hoặc chạy vượt giới hạn truy đuổi (`LeashRegion`), quái vật sẽ kích hoạt trạng thái `Return` rút về vị trí xuất phát (`HomeRegion`), đích reset tại home là full HP (cách hồi trong Return còn OPEN), kết thúc giao tranh. Exact Return targetability/regen/grace còn cần probe; đánh xa là capability sẵn của roster, không bỏ range/vertical/LoS/leash để khắc chế Cung.
+- *Xử lý lỗi góc chết bằng Return:* Khi không còn tiếp cận/đánh xa hợp lệ sau grace hoặc vượt leash, quái quay về home, hủy đòn chưa xử lý và xóa threat/status. Giữ HP đã mất và contribution đến hết đời, không tự hồi máu; respawn mới đầy HP. Không bỏ range/vertical/LoS/leash để khắc chế Cung; targetability/invulnerability/tốc Return vẫn cần probe.
 
 <a id="a07"></a>
 
@@ -439,7 +439,7 @@ Chết hủy lệnh chờ nhưng giữ focus hợp lệ để xem trận cùng f
 
 **A10 Tầng/AI/projectile mask** — LOCKED bảy normal có đánh xa, sáu ground Hybrid + một FlyingRanged; Dummy không đánh. Vùng đi được/bounds logic giữ nguyên. Tường chặn đòn hai phía đã chốt; A/B cho geometry one-way/propagation còn PROTOTYPE tại P09; không navigation nhiều tầng/full geometry LoS.
 
-**A10** — PHY-01 / ART-01 · APPROVED logical lane/flying bounds và tường chặn đòn hai phía; geometry/propagation LoS còn PROTOTYPE; Roster đánh xa đã LOCKED; exact range/vertical/timing và Return/grace/regen/invuln/speed/targetability OPEN/TUNABLE. Không tự khóa immune hoặc navigation; terrain/no-slope/no-climb đã LOCKED, không nằm trong options này.
+**A10** — PHY-01 / ART-01 · APPROVED logical lane/flying bounds và tường chặn đòn hai phía; geometry/propagation LoS còn PROTOTYPE; Roster đánh xa đã LOCKED; exact range/vertical/timing và Return/grace/invuln/speed/targetability OPEN/TUNABLE; quái thường không auto-heal, contribution giữ tới hết đời. Không tự khóa immune hoặc navigation; terrain/no-slope/no-climb đã LOCKED, không nằm trong options này.
 
 Các hướng Đông/Tây/Bắc/Nam trong ý đồ blockout là nhãn quy hoạch/nhánh, không chỉ định nghiêng camera hoặc thêm depth traversal. Projection luôn theo [pure side-view Art lock](../03-art/art-and-visual-production.md#visual-perspective).
 
