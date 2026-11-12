@@ -623,8 +623,8 @@ Cuồng Mạch tint/glow/roar feedback theo ngưỡng server; không chen Roar a
 
 | State lúc bị hit | Main animation | Feedback đề xuất | Không được làm |
 | --- | --- | --- | --- |
-| Idle | Cho phép pose Hit ngắn rồi về đúng current phase | Pose phản ứng + impact/flash; recoil visual nhỏ | Tự thêm cooldown/immobility hoặc giữ mặt khóc như mob sống |
-| Move/Chase | Clock Move tiếp tục dưới pose Hit ngắn; hết Hit về pha hiện tại | Pose phản ứng + flash/impact; offset sprite nhẹ, nhanh về 0 | Reset stride mỗi hit, dừng movement hoặc đẩy physics root |
+| Idle | Cho phép pose Hit ngắn rồi về đúng current phase | Pose phản ứng + impact/flash; recoil visual nhỏ | Tự thêm cooldown/stun hoặc giữ mặt khóc như mob sống |
+| Move/Chase | Clock Move tiếp tục dưới pose Hit ngắn; hết Hit về pha hiện tại | Pose phản ứng + flash/impact; offset sprite nhẹ, nhanh về 0 | Reset stride mỗi hit hoặc tự đẩy root từ presenter |
 | Melee windup/Attack | Giữ windup/hit/recovery và facing khóa | Impact + flash; mặc định bỏ recoil nếu làm lệch telegraph | Attack→Hit→Attack restart, trễ hit hoặc bỏ hit vì client đổi animation |
 | Ranged aim/release | Giữ aim pose, hand/socket và projectile spawn phase | Flash/impact không dời muzzle | Spawn thêm đạn khi animation quay lại release; tự retarget theo attacker |
 | Recovery | Giữ recovery đến mốc authoritative | Recoil visual chỉ nếu không che return pose | Cấp đòn kế sớm vì Hit clip ngắn |
@@ -635,6 +635,8 @@ Cuồng Mạch tint/glow/roar feedback theo ngưỡng server; không chen Roar a
 Hit pose thử 100–200 ms khi Idle/Move, không là stun; không có pose phù hợp thì flash/impact trên current. Flash thử 60–100 ms; giật hình nhẹ 1–2 px/60–120 ms chỉ trên visual khi không sai hướng đòn. Quá ngắn khó thấy, quá dài giống stun và tăng nhấp nháy; số này **TUNABLE**, không dừng clock gameplay. Hitstop/crit shake/âm theo vật liệu DEFERRED.
 
 Packet nhiều hit có thể giảm cường độ flash lặp nhưng giữ từng result; không reset action clock.
+
+**Nhóm trưởng chốt2026-11-12:** landed hit lên quái thường có cú lùi vị trí nhỏ như NSO theo [luật combat](../01-design/combat-and-character.md#focus-input), không còn chỉ flash đứng yên. Authority dịch root trong WalkRegion; presenter theo root và giữ pose/action clock, không tự knockback. Recoil này không áp lên player/Boss. Máu văng dùng bộ nguồn `/e/sp0..2` density3, ba hình/6 tick30Hz (~0,20s), bay4px gốc theo hướng đánh và lên1px/tick từ vị trí chạm; không phát cho Evade. Source vẽ splash sau mobs, trước player local; impact/skill FX vẫn giữ layer riêng. Kiếm basic dùng contact effect50 từ demo Art (Small997→288), bottom-center ở chân mục tiêu, layer trên actor; nhịp/import/provenance theo [source record](../../art-source/mobs/nso-probe/source.md). Effect49/ảnh1013–1016 là effect khác, không thay cho splash đỏ hoặc impact Kiếm. Player trúng thường dùng Hit21 ngắn khi locomotion; đang action giữ đòn. Sân thử không tô đỏ/trắng/đen thân actor: nhánh nguồn local đã kiểm vẽ pose+splash, chưa có bằng chứng tint landed-hit. Hit21 phải bind đầu `hit` cùng anchor Art, không dùng đầu Action; mẫu không có carry placement thì ẩn vũ khí, không vẽ ở tọa độ0. Chết theo ngoại lệ probe hiện hành bên dưới.
 
 <a id="mob-death-lifecycle-và-corpse"></a>
 
@@ -674,6 +676,8 @@ Vị trí loot do server author/resolve điểm pickup đứng được; nếu h
 ## Nhân vật chết và hình bóng dùng chung
 
 **STRONG DIRECTION, chỉ player:** authoritative lethal/dead state → bật/giật nhẹ visual → rơi → bóng đen có đôi mắt → mắt/bóng nhấp nháy → chờ revive/về làng hoặc transition tương ứng. Pop/fall reuse Hit/Jump/Fall hợp lệ; không death sheet riêng Kiếm/Cung, không corpse sprite đủ đồ.
+
+**Ngoại lệ probe do nhóm trưởng chốt2026-11-12:** khi chưa có art bóng đen được vẽ/duyệt, giữ P21 thân+đầu Hit đúng `art/characters/player`, nảy lên rồi rơi về anchor; không dùng bóng đen ellipse tạm. Đến đất giữ pose với alpha0,55–0,75 nhấp nháy nhẹ; ẩn carry/action weapon, không kiếm bay rời actor. Nhịp nguồn state5:7 tick đi lên rồi hội tụ1/4 khoảng cách mỗi tick30Hz; khoảng ngang không được tự bịa từ hướng hit. Phase/offset chỉ presentation; không thay gameplay death/revive. Hướng shared shadow dài hạn dưới đây vẫn chờ art, không coi pose hold tạm là art cuối.
 
 Khi vào shadow, ẩn Head, Upper, Lower và Weapon Visual Sets, chỉ giữ visual chung; một shadow + eyes overlay hoặc composite blink là lựa chọn PROBE. Hình cụ thể, biên độ/thời lượng, blink, thời điểm shadow biến mất và respawn visual đều OPEN/TUNABLE.
 
@@ -1029,7 +1033,7 @@ Exact NPC coordinates và số props chốt sau blockout, không bịa pixel t�
 | Transfer | Arrow/flow trong UI, success cùng glint sau commit | Không item chuyển giao mới; source mất thể hiện bằng preview/result, không effect tự consume |
 | Death/Revive | Player [pop/fall→shadow](#player-shadow-death), mob Death/corpse riêng; hồi sinh tại chỗ nhịp sáng/viền miễn thương2 s đúng server | Shadow/eyes chung player, không áp fade mob; invulnerability cue reuse Hồi Sinh motif, không tự kéo dài. PvPDefeated riêng flow |
 | Loot/Gold | Shared item icon/pile +prompt quyền nhặt; Gold coin burst chỉ cho recipient đã ACK | Một glint/beam rỗng tiết chế; không coin vật lý pickup khi Gold auto-credit, không beam giả personal loot |
-| Crit | Font weight/scale/glyph khác normal, impact accent nhỏ | Reuse damage renderer; không tăng hit-stop mọi remote crit |
+| Crit | Font weight/scale/glyph khác normal, impact accent nhỏ | Reuse damage renderer; không tăng hit-stop mọi remote crit. Sân Majo dùng chữ lớn/viền đen, màu và glyph khác damage thường/NÉ, cùng renderer player–mob; [tuning hiện hành](../04-production/character-bamboo-probe.md#majo-combat-probe) |
 | NÉ | Text/glyph rõ, không wound impact hoặc proc overlay | Có thể vẫn thấy đường đòn đi qua; damage0, không flash target như đã landed |
 
 Ưu tiên khi hình chồng nhau: Boss telegraph/đường đòn nguy hiểm → dáng actor/action → hit/status local → loot/UI → cosmetic remote → môi trường. Hồi phục/status không phủ mảng đặc che Boss marker. Server terminal thì clear Freeze; aura Linh chỉ còn tan cosmetic nếu không làm corpse giống mob sống. Pool reset màu/material/owner/expiry/action/life IDs để Bỏng cũ không gắn vào respawn.

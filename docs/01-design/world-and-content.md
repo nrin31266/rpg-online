@@ -268,7 +268,7 @@ Kit công trình tái dùng cột, dầm, sàn, cầu, ban công, tường, mái
 
 **HomeRegion / WalkRegion:** HomeRegion là vùng hoạt động gốc của cụm; WalkRegion/SurfaceId là địa hình quái được phép đi, có HomeSpan khi cần. Ground mob tuần tra trong vùng đã author, gặp mép không có nền nối thì quay đầu, không tự rơi/nhảy/drop hoặc tìm đường nhiều tầng. Hai bậc chỉ nối được với AI nếu có đường đất trực giao liên tục thật; route player phải jump/drop không tự là route quái.
 
-Passive aggro ưu tiên mục tiêu local có đường tiếp cận hoặc nằm trong vùng đánh xa hợp lệ.
+Passive aggro ưu tiên mục tiêu local có đường tiếp cận hoặc nằm trong vùng đánh xa hợp lệ. **Tuning sân thử do nhóm trưởng chốt2026-11-12:** Majo thu hẹp tự bắt mục tiêu quái đất về cùng nền và vùng home, interval3s để quan sát đàn; hostile hit/group wake vẫn cho đánh xa khi hợp lệ. Giá trị/bố trí và giới hạn local theo [room owner](../04-production/character-bamboo-probe.md#majo-combat-probe), chưa áp nhịp này thành balance production cho mọi identity.
 
 Bị đánh ngoài passive aggro vẫn tạo threat/wake; báo động chỉ cùng SpawnGroup, không lan recursively sang group bên cạnh.
 
@@ -296,7 +296,7 @@ Farm bãi gần cấp trong khoảng thưởng các mục liên quan; quái cao 
 
 **LOCKED 2026-11-07: cả bảy quái chiến đấu thường đều đánh xa được; Bù Nhìn không tấn công.** Sáu quái đất dùng chung GroundMelee + Ranged/Hybrid, Ong dùng FlyingRanged; không AI riêng theo tên loài. Khi mục tiêu trong tầm cận chiến và vertical band hợp lệ, chọn melee; ngoài vùng đó nhưng trong ranged range/vertical band/LoS hợp lệ thì aim và bắn, kể cả khác tầng không có đường đi.
 
-Nếu chưa có đòn hợp lệ thì tiếp cận trong WalkRegion/bounds, sau đó áp Return ở trên. Cận/xa dùng chung action interval, chỉ một action đang chạy; không cộng hai nhịp DPS, không đổi đòn giữa windup. Tầm xa 5u và speed5u/s mới của Nấm/Sói/Trúc Giáp Thú là BASELINE/TUNABLE; các con còn lại giữ tham số trong bảng. Vertical band, windup/release/recovery và LoS A/B vẫn phải probe.
+Nếu chưa có đòn hợp lệ thì tiếp cận trong WalkRegion/bounds, sau đó áp Return ở trên. Cận/xa dùng chung action interval, chỉ một action đang chạy; không cộng hai nhịp DPS, không đổi đòn giữa windup. **Chốt2026-11-12:** khi đang chờ nhịp đòn kế tiếp, quái cùng nền còn đường đi hợp lệ được áp sát/chỉnh khoảng cách theo flow crowd bên dưới; đủ tầm xa vẫn được bắn, không đợi bắt buộc tới melee. Không dùng bước tiếp cận để di chuyển origin/facing giữa một action. Tầm xa 5u và speed5u/s mới của Nấm/Sói/Trúc Giáp Thú là BASELINE/TUNABLE; các con còn lại giữ tham số trong bảng. Vertical band, windup/release/recovery và LoS A/B vẫn phải probe.
 
 Boss giữ bộ chiêu riêng, 141/204 chỉ là hai phương án hình của một Boss.
 
