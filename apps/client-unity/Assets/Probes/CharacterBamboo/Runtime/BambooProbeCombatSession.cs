@@ -64,7 +64,7 @@ namespace HuyenLo.Probes
         public float ActionAge => clock - actionAt;
         public bool ActionAir => actionAir;
         public int ActionFacing => actionFacing;
-        public Vector2 PlayerCenter => motor.Position + Vector2.up * .8f;
+        public Vector2 PlayerCenter => motor.Position + Vector2.up * (.8f - motor.WaterSink);
 
         private void Awake()
         {
@@ -108,7 +108,7 @@ namespace HuyenLo.Probes
             PlayerDeathAt = -100;
             PlayerDamageAt = -100;
             CancelPending(); actionAt = -100; actionTarget = -1; nextAttack = clock;
-            foreach (var m in mobs) if (m.state == MobState.Attack) m.state = MobState.Return;
+            foreach (var m in mobs) if (m.state == MobState.Attack || m.state == MobState.Recovery) m.state = MobState.Return;
         }
         public void CancelPending() { bool hadPending = Pending; pendingTarget = -1; if (hadPending && motor != null) motor.SetMove(0); }
         public void ClearFocus() { focus = -1; Selection = FocusMode.None; CancelPending(); }
@@ -181,10 +181,10 @@ namespace HuyenLo.Probes
         }
         private bool CanApproach(Mob m) => motor.Grounded && Mathf.Abs(motor.Position.y - m.position.y) < .12f &&
             motor.Position.x >= m.walkX.x && motor.Position.x <= m.walkX.y &&
-            Mathf.Abs(motor.Position.x - m.position.x) <= definition.playerRange + 1.5f;
+            Mathf.Abs(motor.Position.x - m.position.x) <= definition.playerRange + 1.5f && HasSight(PlayerCenter, Center(m));
         private static Vector2 Center(Mob m) => m.position + Vector2.up * .8f;
         private bool InPlayerRange(Mob m) => Mathf.Abs(PlayerCenter.y - Center(m).y) <= 1 &&
-            Vector2.Distance(PlayerCenter, Center(m)) <= definition.playerRange;
+            Vector2.Distance(PlayerCenter, Center(m)) <= definition.playerRange && HasSight(PlayerCenter, Center(m));
         private void StartPlayer(int index)
         {
             var m = mobs[index]; pendingTarget = -1;
@@ -219,7 +219,7 @@ namespace HuyenLo.Probes
                 if (PlayerHP > 0 && Valid(actionTarget, actionLife))
                 {
                     var m = mobs[actionTarget];
-                    if (Vector2.Distance(actionOrigin, Center(m)) <= definition.playerRange && Mathf.Abs(actionOrigin.y - Center(m).y) <= 1)
+                    if (Vector2.Distance(actionOrigin, Center(m)) <= definition.playerRange && Mathf.Abs(actionOrigin.y - Center(m).y) <= 1 && HasSight(actionOrigin, Center(m)))
                     {
                         int damage = RollDamage(attackSnapshot, m.stats.defense, definition.player.accuracy, m.stats.evasion, true, out bool critical);
                         HurtMob(actionTarget, damage, actionFacing, critical); ResolvedHits++;
@@ -275,7 +275,7 @@ namespace HuyenLo.Probes
             if (m.recoilLeft > 0)
             {
                 float displacement = Mathf.Min(m.recoilLeft, 60f / 32 * dt);
-                m.position.x = Mathf.Clamp(m.position.x + m.hitDirection * displacement, m.walkX.x, m.walkX.y);
+                MoveMob(m, Mathf.Clamp(m.position.x + m.hitDirection * displacement, m.walkX.x, m.walkX.y), displacement);
                 m.recoilLeft -= displacement;
                 dt = 0; // Recoil owns translation briefly; action/AI clocks continue normally.
             }
@@ -286,14 +286,14 @@ namespace HuyenLo.Probes
             if (m.state == MobState.Return)
             {
                 if (Mathf.Abs(m.home.x - m.position.x) > .02f) m.facing = m.home.x > m.position.x ? 1 : -1;
-                m.position.x = Mathf.MoveTowards(m.position.x, m.home.x, m.stats.speed * 1.3f * dt);
+                MoveMob(m, m.home.x, m.stats.speed * 1.3f * dt);
                 if (Mathf.Abs(m.position.x - m.home.x) < .01f) { m.hp = m.stats.hp; RestPatrol(m); m.engaged = false; m.unreachableSince = -1; m.nextAttack = clock + .5f; }
                 return;
             }
             if (m.state == MobState.Attack || m.state == MobState.Recovery)
             {
                 float age = clock - m.actionAt;
-                if (!m.resolved) m.aim = PlayerCenter;
+                m.aim = PlayerCenter;
                 if (!m.resolved && age >= (m.ranged ? m.stats.rangedHit : definition.mobHit))
                 {
                     m.resolved = true;
@@ -379,9 +379,8 @@ namespace HuyenLo.Probes
             // Contact/separation may stop forward progress, never push a mob away from the player.
             target = side > 0 ? Mathf.Max(m.position.x, target) : Mathf.Min(m.position.x, target);
             if (!HasSight(Center(m), new Vector2(target, Center(m).y))) { m.state = MobState.Idle; return; }
-            float x = Mathf.MoveTowards(m.position.x, target, m.stats.speed * dt);
-            m.state = Mathf.Abs(target - m.position.x) > .08f ? MobState.Chase : MobState.Idle;
-            m.position.x = x;
+            bool moved = MoveMob(m, target, m.stats.speed * dt);
+            m.state = (moved || dt == 0) && Mathf.Abs(target - m.position.x) > .08f ? MobState.Chase : MobState.Idle;
         }
         private void RestPatrol(Mob m)
         {
@@ -398,8 +397,26 @@ namespace HuyenLo.Probes
                 m.facing = m.patrolTarget > m.position.x ? 1 : -1;
                 m.state = MobState.Patrol;
             }
-            m.position.x = Mathf.MoveTowards(m.position.x, m.patrolTarget, m.stats.speed * .45f * dt);
-            if (Mathf.Abs(m.position.x - m.patrolTarget) < .01f) RestPatrol(m);
+            bool moved = MoveMob(m, m.patrolTarget, m.stats.speed * .45f * dt);
+            if (Mathf.Abs(m.position.x - m.patrolTarget) < .01f || (!moved && dt > 0)) RestPatrol(m);
+        }
+        private static bool MoveMob(Mob m, float target, float distance)
+        {
+            float x = Mathf.MoveTowards(m.position.x, target, distance);
+            float direction = Mathf.Sign(x - m.position.x);
+            if (Mathf.Abs(x - m.position.x) < .00001f) return false;
+            for (int level = 0; level < 2; level++)
+            {
+                float height = level == 0 ? .05f : .8f;
+                foreach (var hit in Physics2D.LinecastAll(m.position + Vector2.up * height, new Vector2(x, m.position.y + height)))
+                    if (hit.collider != null && !hit.collider.isTrigger && hit.collider.GetComponent<BambooProbeSurface>() != null)
+                        x = m.position.x + direction * Mathf.Min(Mathf.Abs(x - m.position.x), Mathf.Max(0, hit.distance - .01f));
+            }
+            if (Mathf.Abs(x - m.position.x) < .00001f) return false;
+            foreach (var hit in Physics2D.RaycastAll(new Vector2(x, m.home.y + .1f), Vector2.down, .2f))
+                if (hit.collider != null && !hit.collider.isTrigger && hit.normal.y > .5f && hit.collider.GetComponent<BambooProbeSurface>() != null)
+                { m.position.x = x; return true; }
+            return false;
         }
         private static bool HasSight(Vector2 from, Vector2 to)
         {

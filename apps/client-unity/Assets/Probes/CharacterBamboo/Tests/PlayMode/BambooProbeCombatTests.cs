@@ -137,6 +137,71 @@ namespace HuyenLo.ProbeTests
             Assert.That(head.sprite, Is.Null, "Re-enabling AI does not revive an old flight");
         }
 
+        [Test] public void TerrainStopsRecoilAndPatrolWithoutTriggeringAFalseHeal()
+        {
+            var m = session.Mobs[0];
+            var wall = new GameObject("RecoilWall"); wall.transform.position = m.home + new Vector2(.1f,.8f);
+            var box = wall.AddComponent<BoxCollider2D>(); box.size = new Vector2(.04f,1.5f);
+            wall.AddComponent<BambooProbeSurface>(); Physics2D.SyncTransforms();
+            try
+            {
+                session.HurtMob(0,10,1); Advance(.12f);
+                Assert.That(m.position.x, Is.LessThan(box.bounds.min.x), "Recoil cannot put a living mob behind the wall");
+                session.AIEnabled = true; m.nextAttack = session.Clock+100;
+                Advance(1.2f); Assert.That(m.hp, Is.EqualTo(m.stats.hp-10));
+                Assert.That(m.state, Is.Not.EqualTo(BambooProbeCombatSession.MobState.Return));
+                session.ResetCombat(); motor.GetComponent<Rigidbody2D>().position = new Vector2(2,10);
+                m.state = BambooProbeCombatSession.MobState.Patrol; m.patrolRestUntil = session.Clock;
+                m.patrolTarget = m.home.x+.5f;
+                Advance(.5f); Assert.That(m.position.x, Is.LessThan(box.bounds.min.x), "Patrol obeys the same terrain route");
+            }
+            finally { Object.DestroyImmediate(wall); }
+        }
+
+        [Test] public void TerrainBlocksPlayerStartApproachAndAnAlreadyAcceptedHit()
+        {
+            var m = session.Mobs[0];
+            motor.GetComponent<Rigidbody2D>().position = m.home + new Vector2(-.8f,.01f);
+            var wall = new GameObject("SwordWall"); wall.transform.position = m.home + new Vector2(-.4f,.8f);
+            var box = wall.AddComponent<BoxCollider2D>(); box.size = new Vector2(.04f,1.5f);
+            wall.AddComponent<BambooProbeSurface>(); Physics2D.SyncTransforms();
+            try
+            {
+                session.Select(0); session.Execute();
+                Assert.That(session.PlayerCasts, Is.Zero); Assert.That(session.Pending, Is.False);
+                wall.SetActive(false); Physics2D.SyncTransforms(); session.Execute();
+                Assert.That(session.PlayerCasts, Is.EqualTo(1));
+                wall.SetActive(true); Physics2D.SyncTransforms(); int hp=m.hp;
+                Advance(.12f); Assert.That(m.hp, Is.EqualTo(hp));
+                Assert.That(session.ResolvedHits, Is.Zero, "Terrain revalidates before damage");
+            }
+            finally { Object.DestroyImmediate(wall); }
+        }
+
+        [Test] public void BanditTargetFlamesFollowThePlayerAfterResolveWithoutRepeatingDamage()
+        {
+            session.AIEnabled = true; session.Invulnerable = true;
+            var m = session.Mobs.Single(m => m.spawnGroup=="HangingBandit");
+            motor.GetComponent<Rigidbody2D>().position = m.home + new Vector2(.5f,.01f);
+            m.engaged=true; m.state=BambooProbeCombatSession.MobState.Attack;
+            m.ranged=true; m.origin=m.position; m.actionAt=session.Clock;
+            m.attackFacing=1; m.resolved=false; m.nextAttack=session.Clock+3;
+            Random.InitState(1); Advance(.32f);
+            m.view.PresentCombat(m,session.Clock,session.Definition.mobLock);
+            var effect=m.view.transform.Find("CombatEffects/TargetEffect");
+            Assert.That(effect.GetComponent<SpriteRenderer>().sprite, Is.Not.Null);
+            Vector3 previous=effect.position; float resultAt=session.PlayerDamageAt; var origin=m.origin;
+            motor.GetComponent<Rigidbody2D>().position += new Vector2(2,.5f);
+            Advance(.04f); m.view.PresentCombat(m,session.Clock,session.Definition.mobLock);
+            Assert.That(effect.position.x-previous.x, Is.EqualTo(2).Within(.001f));
+            Assert.That(effect.position.y-previous.y, Is.EqualTo(.5f).Within(.001f));
+            Assert.That(session.PlayerDamageAt, Is.EqualTo(resultAt));
+            Assert.That(m.origin, Is.EqualTo(origin)); Assert.That(session.PlayerHP, Is.EqualTo(250));
+            session.ResetPlayerCombat(); Advance(.02f);
+            m.view.PresentCombat(m,session.Clock,session.Definition.mobLock);
+            Assert.That(effect.GetComponent<SpriteRenderer>().sprite, Is.Null);
+        }
+
         [Test] public void ThinTerrainWallBlocksMeleeAcquisitionAndAnAlreadyStartedBite()
         {
             var m=session.Mobs[0]; session.AIEnabled=true;
@@ -373,7 +438,7 @@ namespace HuyenLo.ProbeTests
             yield return null;
             var current = Object.FindAnyObjectByType<BambooProbeMotor>();
             var combat = current.GetComponent<BambooProbeCombatSession>();
-            Assert.That(combat.Mobs.Length, Is.EqualTo(1));
+            Assert.That(combat.Mobs.Length, Is.EqualTo(6));
             Assert.That(combat.Mobs[0].view.Definition.id, Is.EqualTo("nso-reference-222"));
             Assert.That(combat.PlayerHP, Is.EqualTo(250)); Assert.That(combat.Focus, Is.EqualTo(-1));
             Assert.That(current.GetComponent<BambooProbeVisual>().OutfitIndex, Is.EqualTo(2));
@@ -657,8 +722,7 @@ namespace HuyenLo.ProbeTests
             session.HurtMob(0, 1); Advance(.12f);
             Assert.That(m.position.x, Is.LessThanOrEqualTo(m.walkX.y));
             session.ResetCombat();
-            m.home = m.position = new Vector2(20, 20); m.walkX = new Vector2(10, 30);
-            x = m.position.x;
+            x = m.position.x; // Keep real authored support while testing recoil during chase.
             motor.GetComponent<Rigidbody2D>().position = m.position - Vector2.right * 6.3f;
             session.HurtMob(0, 1); Advance(.1f);
             Assert.That(m.position.x, Is.GreaterThan(x), "Chase translation must not swallow the short recoil");

@@ -33,7 +33,8 @@ namespace HuyenLo.Probes
         private float axis;
         private bool pressed, released, held, dropPressed, heldFromStart, jumpActive;
         private Vector2 spawn;
-        private float extensionLeft;
+        private float extensionLeft, waterIdleTime;
+        public float WaterSink { get; private set; }
 
         public bool Grounded { get; private set; }
         public bool ExtensionConsumed { get; private set; }
@@ -145,6 +146,9 @@ namespace HuyenLo.Probes
                 : (axis == 0 ? airDeceleration : airAcceleration);
             float surfaceSpeed = Grounded && support != null && support.TryGetComponent<BambooProbeSurface>(out var standingSurface)
                 ? standingSurface.RunSpeedMultiplier : 1;
+            bool inWater = Grounded && support != null && support.TryGetComponent<BambooProbeSurface>(out var waterSurface) && waterSurface.Water;
+            waterIdleTime = inWater && axis == 0 ? waterIdleTime + deltaTime : 0;
+            WaterSink = Mathf.MoveTowards(WaterSink, waterIdleTime >= .65f ? .25f : 0, .5f * deltaTime);
             velocity.x = Mathf.MoveTowards(velocity.x, axis * moveSpeed * debugRunSpeed * surfaceSpeed, acceleration * deltaTime);
 
             bool dropAccepted = dropPressed && Grounded && IsOneWay(support);
@@ -230,6 +234,7 @@ namespace HuyenLo.Probes
             Grounded = jumpActive = ExtensionConsumed = false;
             lastSupportTime = float.NegativeInfinity;
             JumpCount = ExtensionCount = 0;
+            WaterSink = waterIdleTime = 0;
             if (TryGetComponent<BambooProbeCombatSession>(out var combat)) combat.ResetPlayerCombat();
         }
 

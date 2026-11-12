@@ -42,11 +42,11 @@ namespace HuyenLo.Probes
 
         private void LateUpdate()
         {
-            if (splash != null) splash.Sample(combat.Clock, combat.PlayerHitAt, motor.Position + Vector2.up * .8f, combat.PlayerHitDirection);
+            if (splash != null) splash.Sample(combat.Clock, combat.PlayerHitAt, combat.PlayerCenter, combat.PlayerHitDirection);
             bool dead = combat != null && combat.CombatEnabled && combat.PlayerHP <= 0;
             float deathAge = dead ? combat.Clock - combat.PlayerDeathAt : 0;
             foreach (var layer in layers) layer.enabled = true;
-            visualRoot.localPosition = Vector3.zero;
+            visualRoot.localPosition = Vector3.down * motor.WaterSink;
             foreach (var layer in layers) layer.color = Color.white;
             if (dead)
             {

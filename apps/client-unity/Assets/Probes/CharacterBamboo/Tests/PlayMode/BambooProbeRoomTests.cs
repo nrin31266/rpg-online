@@ -70,6 +70,68 @@ namespace HuyenLo.ProbeTests
             }
         }
 
+        [UnityTest] public IEnumerator WaterIdleSinksWithinALimitAndMovingJumpingOrResettingRecovers()
+        {
+            var visual=motor.GetComponent<BambooProbeVisual>(); var root=visual.transform.Find("VisualRoot");
+            Assert.That(motor.PlaceOnGround(new Vector2(21.5f,3)), Is.True);
+            yield return Frames(20); float standing=motor.Position.y;
+            Assert.That(root.localPosition.y, Is.EqualTo(0).Within(.01f), "Idle delay before sinking");
+            yield return Frames(70);
+            Assert.That(root.localPosition.y, Is.EqualTo(-.25f).Within(.02f));
+            yield return Frames(70);
+            Assert.That(root.localPosition.y, Is.EqualTo(-.25f).Within(.02f), "Limited immersion, no drowning");
+            Assert.That(motor.Position.y, Is.EqualTo(standing).Within(.025f));
+            motor.SubmitIntent(1,false,false,false,false); yield return Frames(30);
+            Assert.That(root.localPosition.y, Is.EqualTo(0).Within(.01f));
+            motor.ClearInput(); motor.PlaceOnGround(new Vector2(21.5f,3)); yield return Frames(80);
+            motor.SubmitIntent(0,true,true,false,false); yield return Frames(15);
+            Assert.That(motor.Grounded, Is.False); Assert.That(root.localPosition.y, Is.InRange(-.15f,-.05f));
+            yield return Frames(15);
+            Assert.That(root.localPosition.y, Is.EqualTo(0).Within(.01f));
+            motor.ResetProbe(); yield return Frames(1);
+            Assert.That(root.localPosition.y, Is.EqualTo(0).Within(.01f));
+        }
+
+        [UnityTest] public IEnumerator BambooBanditPocketsHaveCompleteEffectsAndSupportedWallFreeRoutes()
+        {
+            var combat=motor.GetComponent<BambooProbeCombatSession>(); combat.enabled=false;
+            Assert.That(combat.Mobs.Length, Is.EqualTo(6));
+            Assert.That(combat.Mobs.GroupBy(m=>m.spawnGroup).Select(g=>g.Count()).OrderBy(n=>n).ToArray(), Is.EqualTo(new[]{1,1,2,2}));
+            foreach(var m in combat.Mobs)
+            {
+                Assert.That(m.view.Definition.id, Is.EqualTo("nso-reference-222"));
+                var binding=new SerializedObject(m.view);
+                Assert.That(binding.FindProperty("visualScale").floatValue, Is.EqualTo(.75f));
+                Assert.That(binding.FindProperty("combatDefinition").objectReferenceValue, Is.Not.Null);
+                foreach(string field in new[]{"rangedBodies","targetEffects"})
+                {
+                    var sprites=binding.FindProperty(field); Assert.That(sprites.arraySize, Is.EqualTo(15));
+                    for(int i=0;i<15;i++) Assert.That(sprites.GetArrayElementAtIndex(i).objectReferenceValue, Is.Not.Null);
+                }
+                foreach(float height in new[]{.05f,.8f})
+                    Assert.That(Physics2D.LinecastAll(new Vector2(m.walkX.x,m.home.y+height),new Vector2(m.walkX.y,m.home.y+height))
+                        .Any(h=>!h.collider.isTrigger&&h.collider.GetComponent<BambooProbeSurface>()!=null), Is.False, m.spawnGroup+" crosses terrain");
+                for(float x=m.walkX.x;x<=m.walkX.y;x+=.1f)
+                    Assert.That(Physics2D.RaycastAll(new Vector2(x,m.home.y+.1f),Vector2.down,.2f)
+                        .Any(h=>!h.collider.isTrigger&&h.normal.y>.5f&&h.collider.GetComponent<BambooProbeSurface>()!=null), Is.True, m.spawnGroup+" unsupported at "+x);
+            }
+            var prefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Probes/CharacterBamboo/Prefabs/NSO222_MobPreview.prefab");
+            var source=new SerializedObject(prefab.GetComponent<BambooProbeMobPreview>());
+            Assert.That(source.FindProperty("rangedBodies").arraySize, Is.EqualTo(15));
+            Assert.That(source.FindProperty("targetEffects").arraySize, Is.EqualTo(15));
+            Assert.That(source.FindProperty("combatDefinition").objectReferenceValue, Is.Not.Null);
+            combat.CombatEnabled=true; combat.AIEnabled=true;
+            motor.ResetProbe(new Vector2(2.5f,3.05f)); combat.ResetCombat();
+            for(int i=0;i<600;i++) combat.Step(.02f);
+            foreach(var m in combat.Mobs)
+            {
+                Assert.That(m.position.x, Is.InRange(m.walkX.x,m.walkX.y));
+                Assert.That(m.position.y, Is.EqualTo(m.home.y));
+                Assert.That(m.hp, Is.EqualTo(m.stats.hp));
+            }
+            yield return null;
+        }
+
         [UnityTest] public IEnumerator AnimatedWaterSubmergesFeetSlowsOnlyContactAndPiersReachTheWater()
         {
             foreach (string name in new[] { "CharacterBambooMovement", "CharacterMajoCombat" })
@@ -95,6 +157,7 @@ namespace HuyenLo.ProbeTests
                     Assert.That(sprite.pixelsPerUnit, Is.EqualTo(96));
                 }
                 Assert.That(water.animationFrameRate, Is.EqualTo(7.5f));
+                Assert.That(water.GetComponent<UnityEngine.Tilemaps.TilemapRenderer>().sortingOrder, Is.EqualTo(160), "Water must cover submerged feet, below combat FX");
                 Assert.That(water.GetComponent<Collider2D>(), Is.Null);
                 float x = majo ? 19 : 21.5f, surface = majo ? 2.25f : 3;
                 Assert.That(motor.PlaceOnGround(new Vector2(x,surface)), Is.True);
@@ -123,10 +186,10 @@ namespace HuyenLo.ProbeTests
                 }
                 else
                 {
-                    Assert.That(combat.Mobs.Length, Is.EqualTo(1));
+                    Assert.That(combat.Mobs.Length, Is.EqualTo(6));
                     Assert.That(combat.Mobs[0].view.Definition.id, Is.EqualTo("nso-reference-222"));
                     combat.Mobs[0].view.ShowPose(0);
-                    Assert.That(Mathf.Abs(combat.Mobs[0].view.Visual.transform.localScale.x), Is.EqualTo(.8f));
+                    Assert.That(Mathf.Abs(combat.Mobs[0].view.Visual.transform.localScale.x), Is.EqualTo(.75f));
                 }
                 motor.ClearInput();
             }
@@ -388,7 +451,7 @@ namespace HuyenLo.ProbeTests
                 mob.enabled = false;
                 mob.ResetPreview();
                 var d = mob.Definition;
-                float scale = d.id == "nso-reference-222" ? .8f : 1;
+                float scale = d.id == "nso-reference-222" ? .75f : 1;
                 var root = mob.transform.position;
                 var visual = mob.GetComponentInChildren<SpriteRenderer>().transform;
                 mob.Sample(.25f);

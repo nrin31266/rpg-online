@@ -139,3 +139,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeMobPreview
   definition: {fileID: 11400000, guid: b2c9cf10ae3fcfd1cbddecaad8962d45, type: 2}
   visual: {fileID: 2452962335998072852}
+  rangedBodies: []
+  targetEffects: []
+  combatDefinition: {fileID: 11400000, guid: 93968505a4b904a82addd9be464fe44f, type: 2}
+  visualScale: 1

@@ -317,6 +317,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &5717816
 PlatformEffector2D:
@@ -430,6 +431,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &5773054
 PlatformEffector2D:
@@ -694,6 +696,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &14523299
 PlatformEffector2D:
@@ -807,6 +810,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &15610123
 PlatformEffector2D:
@@ -1222,6 +1226,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &27856273
 PlatformEffector2D:
@@ -1335,6 +1340,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &29331980
 PlatformEffector2D:
@@ -1599,6 +1605,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &43488409
 PlatformEffector2D:
@@ -1863,6 +1870,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &58010136
 PlatformEffector2D:
@@ -1976,6 +1984,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &60835031
 PlatformEffector2D:
@@ -2089,6 +2098,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &64756396
 PlatformEffector2D:
@@ -2504,6 +2514,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &73367726
 PlatformEffector2D:
@@ -3456,6 +3467,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &108416022
 PlatformEffector2D:
@@ -3871,6 +3883,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &124367590
 PlatformEffector2D:
@@ -3984,6 +3997,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &129037856
 PlatformEffector2D:
@@ -4097,6 +4111,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &129611147
 PlatformEffector2D:
@@ -4361,6 +4376,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &140322551
 PlatformEffector2D:
@@ -4474,6 +4490,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &141298264
 PlatformEffector2D:
@@ -4587,6 +4604,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &141479618
 PlatformEffector2D:
@@ -4851,6 +4869,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &154939962
 PlatformEffector2D:
@@ -5115,6 +5134,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &161468079
 PlatformEffector2D:
@@ -5320,6 +5340,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &175796052
 PlatformEffector2D:
@@ -5498,6 +5519,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &178177802
 PlatformEffector2D:
@@ -5611,6 +5633,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &178240014
 PlatformEffector2D:
@@ -5724,6 +5747,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &179246421
 PlatformEffector2D:
@@ -5988,6 +6012,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &185430705
 PlatformEffector2D:
@@ -6252,6 +6277,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &193747174
 PlatformEffector2D:
@@ -6365,6 +6391,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &194432482
 PlatformEffector2D:
@@ -7686,6 +7713,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &222509457
 PlatformEffector2D:
@@ -7799,6 +7827,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &222861184
 PlatformEffector2D:
@@ -7912,6 +7941,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &222869461
 PlatformEffector2D:
@@ -8176,6 +8206,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &223808231
 PlatformEffector2D:
@@ -8440,6 +8471,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &238834123
 PlatformEffector2D:
@@ -8959,6 +8991,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &251880729
 PlatformEffector2D:
@@ -9525,6 +9558,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &263137907
 PlatformEffector2D:
@@ -9638,6 +9672,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &269348903
 PlatformEffector2D:
@@ -10204,6 +10239,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &278410011
 PlatformEffector2D:
@@ -10619,6 +10655,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &282906997
 PlatformEffector2D:
@@ -10732,6 +10769,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &288237193
 PlatformEffector2D:
@@ -11147,6 +11185,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &291044785
 PlatformEffector2D:
@@ -11260,6 +11299,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &302698480
 PlatformEffector2D:
@@ -11524,6 +11564,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &307263003
 PlatformEffector2D:
@@ -11939,6 +11980,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &316343734
 PlatformEffector2D:
@@ -12052,6 +12094,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &317457851
 PlatformEffector2D:
@@ -12165,6 +12208,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &318842658
 PlatformEffector2D:
@@ -12278,6 +12322,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &322052836
 PlatformEffector2D:
@@ -12391,6 +12436,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &322710030
 PlatformEffector2D:
@@ -12655,6 +12701,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &325507211
 PlatformEffector2D:
@@ -13091,6 +13138,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &341033886
 PlatformEffector2D:
@@ -14935,6 +14983,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &376927551
 PlatformEffector2D:
@@ -15350,6 +15399,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &385384427
 PlatformEffector2D:
@@ -15463,6 +15513,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &389369135
 PlatformEffector2D:
@@ -15727,6 +15778,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &391328307
 PlatformEffector2D:
@@ -16095,6 +16147,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &397779996
 PlatformEffector2D:
@@ -16510,6 +16563,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &411316239
 PlatformEffector2D:
@@ -16840,6 +16894,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &414520373
 PlatformEffector2D:
@@ -16953,6 +17008,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &422151774
 PlatformEffector2D:
@@ -17066,6 +17122,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &425015134
 PlatformEffector2D:
@@ -17179,6 +17236,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &426026855
 PlatformEffector2D:
@@ -17292,6 +17350,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 1
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &429156993
 PlatformEffector2D:
@@ -17556,6 +17615,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &446929409
 PlatformEffector2D:
@@ -17669,6 +17729,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &451340515
 PlatformEffector2D:
@@ -17782,6 +17843,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 1
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &453610322
 PlatformEffector2D:
@@ -18046,6 +18108,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &456421327
 PlatformEffector2D:
@@ -18763,6 +18826,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &484508555
 PlatformEffector2D:
@@ -18876,6 +18940,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &484516492
 PlatformEffector2D:
@@ -19140,6 +19205,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &488144102
 PlatformEffector2D:
@@ -19404,6 +19470,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &496973342
 PlatformEffector2D:
@@ -19668,6 +19735,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &521630012
 PlatformEffector2D:
@@ -19781,6 +19849,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &522886619
 PlatformEffector2D:
@@ -19894,6 +19963,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &526316499
 PlatformEffector2D:
@@ -20007,6 +20077,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &531320695
 PlatformEffector2D:
@@ -20271,6 +20342,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &535420190
 PlatformEffector2D:
@@ -20535,6 +20607,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &540797055
 PlatformEffector2D:
@@ -20648,6 +20721,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &541111197
 PlatformEffector2D:
@@ -20761,6 +20835,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &544869789
 PlatformEffector2D:
@@ -20924,6 +20999,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &549757467
 PlatformEffector2D:
@@ -21490,6 +21566,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &568053430
 PlatformEffector2D:
@@ -21603,6 +21680,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &570387077
 PlatformEffector2D:
@@ -21971,6 +22049,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &587662687
 PlatformEffector2D:
@@ -22478,6 +22557,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &598449211
 PlatformEffector2D:
@@ -22591,6 +22671,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &598994242
 PlatformEffector2D:
@@ -22704,6 +22785,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &602916267
 PlatformEffector2D:
@@ -22968,6 +23050,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &607645627
 PlatformEffector2D:
@@ -23232,6 +23315,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &617598521
 PlatformEffector2D:
@@ -23345,6 +23429,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &618059854
 PlatformEffector2D:
@@ -23609,6 +23694,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &620545869
 PlatformEffector2D:
@@ -23873,6 +23959,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &629991015
 PlatformEffector2D:
@@ -24202,6 +24289,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &647810611
 PlatformEffector2D:
@@ -24315,6 +24403,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &648551694
 PlatformEffector2D:
@@ -24428,6 +24517,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 1
   runSpeedMultiplier: 0.5
 --- !u!251 &649661076
 PlatformEffector2D:
@@ -24994,6 +25084,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &664370945
 PlatformEffector2D:
@@ -25323,6 +25414,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &680870733
 PlatformEffector2D:
@@ -25587,6 +25679,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &683108713
 PlatformEffector2D:
@@ -25700,6 +25793,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 1
   runSpeedMultiplier: 0.5
 --- !u!251 &684738722
 PlatformEffector2D:
@@ -25813,6 +25907,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &686140380
 PlatformEffector2D:
@@ -25926,6 +26021,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &688451198
 PlatformEffector2D:
@@ -26039,6 +26135,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &689314646
 PlatformEffector2D:
@@ -26303,6 +26400,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &693844932
 PlatformEffector2D:
@@ -26633,6 +26731,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &711669947
 PlatformEffector2D:
@@ -26746,6 +26845,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &731446055
 PlatformEffector2D:
@@ -27771,6 +27871,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &765633656
 PlatformEffector2D:
@@ -27884,6 +27985,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &767275805
 PlatformEffector2D:
@@ -27997,6 +28099,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &768394643
 PlatformEffector2D:
@@ -28261,6 +28364,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &775525904
 PlatformEffector2D:
@@ -28374,6 +28478,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &778846247
 PlatformEffector2D:
@@ -28492,6 +28597,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &786017056
 PlatformEffector2D:
@@ -28605,6 +28711,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &786991085
 PlatformEffector2D:
@@ -28869,6 +28976,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &791875138
 PlatformEffector2D:
@@ -29829,6 +29937,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &808616752
 PlatformEffector2D:
@@ -30093,6 +30202,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &820169290
 PlatformEffector2D:
@@ -30206,6 +30316,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &824196103
 PlatformEffector2D:
@@ -30423,6 +30534,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &826958943
 PlatformEffector2D:
@@ -31116,6 +31228,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &846612373
 PlatformEffector2D:
@@ -31229,6 +31342,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &848712987
 PlatformEffector2D:
@@ -31342,6 +31456,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &860254401
 PlatformEffector2D:
@@ -31606,6 +31721,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &868779584
 PlatformEffector2D:
@@ -31719,6 +31835,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 1
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &869308603
 PlatformEffector2D:
@@ -31832,6 +31949,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &870616675
 PlatformEffector2D:
@@ -31945,6 +32063,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &870723277
 PlatformEffector2D:
@@ -32209,6 +32328,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &873429088
 PlatformEffector2D:
@@ -42539,6 +42659,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &880404581
 PlatformEffector2D:
@@ -42652,6 +42773,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &880507469
 PlatformEffector2D:
@@ -43218,6 +43340,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &895773027
 PlatformEffector2D:
@@ -43331,6 +43454,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &898156606
 PlatformEffector2D:
@@ -43444,6 +43568,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &901000400
 PlatformEffector2D:
@@ -43708,6 +43833,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &905330810
 PlatformEffector2D:
@@ -44336,6 +44462,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &938270499
 PlatformEffector2D:
@@ -44449,6 +44576,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &944652291
 PlatformEffector2D:
@@ -44562,6 +44690,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &950162858
 PlatformEffector2D:
@@ -44826,6 +44955,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &954466760
 PlatformEffector2D:
@@ -45392,6 +45522,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &968937376
 PlatformEffector2D:
@@ -45505,6 +45636,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &970950684
 PlatformEffector2D:
@@ -45618,6 +45750,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &977395512
 PlatformEffector2D:
@@ -45731,6 +45864,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &977607500
 PlatformEffector2D:
@@ -45995,6 +46129,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &988809327
 PlatformEffector2D:
@@ -46108,6 +46243,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &994771371
 PlatformEffector2D:
@@ -46674,6 +46810,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1002693372
 PlatformEffector2D:
@@ -47245,6 +47382,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1009309850
 PlatformEffector2D:
@@ -47509,6 +47647,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1018085233
 PlatformEffector2D:
@@ -47622,6 +47761,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1020211824
 PlatformEffector2D:
@@ -47735,6 +47875,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1024332413
 PlatformEffector2D:
@@ -47914,6 +48055,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1024938308
 PlatformEffector2D:
@@ -48240,6 +48382,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1029545731
 PlatformEffector2D:
@@ -48608,6 +48751,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1050023282
 PlatformEffector2D:
@@ -49023,6 +49167,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 1
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1060669159
 PlatformEffector2D:
@@ -49287,6 +49432,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1062025083
 PlatformEffector2D:
@@ -49551,6 +49697,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1067909654
 PlatformEffector2D:
@@ -49664,6 +49811,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1069363241
 PlatformEffector2D:
@@ -49928,6 +50076,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1083864480
 PlatformEffector2D:
@@ -50343,6 +50492,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1100893384
 PlatformEffector2D:
@@ -50456,6 +50606,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1104749887
 PlatformEffector2D:
@@ -50720,6 +50871,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1108601752
 PlatformEffector2D:
@@ -50833,6 +50985,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1109420049
 PlatformEffector2D:
@@ -51248,6 +51401,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1114335630
 PlatformEffector2D:
@@ -51361,6 +51515,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1120116313
 PlatformEffector2D:
@@ -51880,6 +52035,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1137599139
 PlatformEffector2D:
@@ -51993,6 +52149,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1140285499
 PlatformEffector2D:
@@ -52106,6 +52263,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1140918330
 PlatformEffector2D:
@@ -52521,6 +52679,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1145367229
 PlatformEffector2D:
@@ -52634,6 +52793,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1145560131
 PlatformEffector2D:
@@ -52747,6 +52907,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1150185338
 PlatformEffector2D:
@@ -53195,6 +53356,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1165075937
 PlatformEffector2D:
@@ -53675,6 +53837,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1181134363
 PlatformEffector2D:
@@ -54457,6 +54620,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1228092028
 PlatformEffector2D:
@@ -54721,6 +54885,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1236178837
 PlatformEffector2D:
@@ -54985,6 +55150,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1238110378
 PlatformEffector2D:
@@ -55249,6 +55415,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1244670724
 PlatformEffector2D:
@@ -55729,6 +55896,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1252216654
 PlatformEffector2D:
@@ -55993,6 +56161,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1256965940
 PlatformEffector2D:
@@ -56610,6 +56779,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1287171080
 PlatformEffector2D:
@@ -56874,6 +57044,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1289003348
 PlatformEffector2D:
@@ -56987,6 +57158,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1298470152
 PlatformEffector2D:
@@ -57251,6 +57423,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1299999907
 PlatformEffector2D:
@@ -57666,6 +57839,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1314038170
 PlatformEffector2D:
@@ -58428,6 +58602,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1340187118
 PlatformEffector2D:
@@ -59362,6 +59537,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1375202067
 PlatformEffector2D:
@@ -59475,6 +59651,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1384758187
 PlatformEffector2D:
@@ -59588,6 +59765,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1389123370
 PlatformEffector2D:
@@ -59852,6 +60030,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1403804258
 PlatformEffector2D:
@@ -59965,6 +60144,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1411609664
 PlatformEffector2D:
@@ -60078,6 +60258,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1428278938
 PlatformEffector2D:
@@ -60342,6 +60523,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 1
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1432350226
 PlatformEffector2D:
@@ -60455,6 +60637,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1440893547
 PlatformEffector2D:
@@ -60932,6 +61115,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 1
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1450178379
 PlatformEffector2D:
@@ -61498,6 +61682,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1456396433
 PlatformEffector2D:
@@ -61854,6 +62039,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1464742084
 PlatformEffector2D:
@@ -62814,6 +63000,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1497957643
 PlatformEffector2D:
@@ -63162,6 +63349,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1504415742
 PlatformEffector2D:
@@ -63275,6 +63463,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1515338490
 PlatformEffector2D:
@@ -63388,6 +63577,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1516572789
 PlatformEffector2D:
@@ -63501,6 +63691,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 1
   runSpeedMultiplier: 0.5
 --- !u!251 &1524848577
 PlatformEffector2D:
@@ -63614,6 +63805,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1526915775
 PlatformEffector2D:
@@ -64331,6 +64523,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1548495233
 PlatformEffector2D:
@@ -64444,6 +64637,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1548619811
 PlatformEffector2D:
@@ -65010,6 +65204,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1556933169
 PlatformEffector2D:
@@ -65810,6 +66005,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1574158730
 PlatformEffector2D:
@@ -66074,6 +66270,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1582041818
 PlatformEffector2D:
@@ -66291,6 +66488,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1588571992
 PlatformEffector2D:
@@ -66404,6 +66602,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1591871751
 PlatformEffector2D:
@@ -66668,6 +66867,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1598578881
 PlatformEffector2D:
@@ -66932,6 +67132,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1609705984
 PlatformEffector2D:
@@ -67045,6 +67246,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1609728147
 PlatformEffector2D:
@@ -67522,6 +67724,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1631309237
 PlatformEffector2D:
@@ -67635,6 +67838,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1631485857
 PlatformEffector2D:
@@ -67899,6 +68103,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1638272143
 PlatformEffector2D:
@@ -68012,6 +68217,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1641760787
 PlatformEffector2D:
@@ -68427,6 +68633,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1650515827
 PlatformEffector2D:
@@ -68540,6 +68747,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1653344853
 PlatformEffector2D:
@@ -68653,6 +68861,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1655252020
 PlatformEffector2D:
@@ -68766,6 +68975,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1656757203
 PlatformEffector2D:
@@ -68879,6 +69089,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1665623435
 PlatformEffector2D:
@@ -69143,6 +69354,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1692360548
 PlatformEffector2D:
@@ -69256,6 +69468,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1701285490
 PlatformEffector2D:
@@ -69671,6 +69884,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1706905699
 PlatformEffector2D:
@@ -69935,6 +70149,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1707949734
 PlatformEffector2D:
@@ -70199,6 +70414,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1714091984
 PlatformEffector2D:
@@ -70567,6 +70783,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1728583238
 PlatformEffector2D:
@@ -72415,6 +72632,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1737134805
 PlatformEffector2D:
@@ -72771,6 +72989,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1746687043
 PlatformEffector2D:
@@ -72884,6 +73103,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1751404045
 PlatformEffector2D:
@@ -72997,6 +73217,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1753714727
 PlatformEffector2D:
@@ -73110,6 +73331,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1755102585
 PlatformEffector2D:
@@ -73374,6 +73596,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1760467919
 PlatformEffector2D:
@@ -73591,6 +73814,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1768331802
 PlatformEffector2D:
@@ -73704,6 +73928,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1769606486
 PlatformEffector2D:
@@ -73968,6 +74193,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1773455408
 PlatformEffector2D:
@@ -74232,6 +74458,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1777578331
 PlatformEffector2D:
@@ -74345,6 +74572,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1785090282
 PlatformEffector2D:
@@ -74609,6 +74837,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1788557349
 PlatformEffector2D:
@@ -74722,6 +74951,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1790658187
 PlatformEffector2D:
@@ -74986,6 +75216,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1798916374
 PlatformEffector2D:
@@ -75401,6 +75632,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1820955008
 PlatformEffector2D:
@@ -75514,6 +75746,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1822046684
 PlatformEffector2D:
@@ -75627,6 +75860,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1822083733
 PlatformEffector2D:
@@ -76646,6 +76880,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1847406248
 PlatformEffector2D:
@@ -76759,6 +76994,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1850029934
 PlatformEffector2D:
@@ -77476,6 +77712,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1864546627
 PlatformEffector2D:
@@ -78042,6 +78279,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1880620558
 PlatformEffector2D:
@@ -78306,6 +78544,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1891932097
 PlatformEffector2D:
@@ -78419,6 +78658,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1893220939
 PlatformEffector2D:
@@ -78532,6 +78772,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1894785180
 PlatformEffector2D:
@@ -78645,6 +78886,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1913575084
 PlatformEffector2D:
@@ -79578,6 +79820,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1935981098
 PlatformEffector2D:
@@ -79691,6 +79934,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1937975881
 PlatformEffector2D:
@@ -79804,6 +80048,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1939814619
 PlatformEffector2D:
@@ -80219,6 +80464,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1958918423
 PlatformEffector2D:
@@ -80936,6 +81182,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1974438963
 PlatformEffector2D:
@@ -81049,6 +81296,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1976058256
 PlatformEffector2D:
@@ -81162,6 +81410,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1977015118
 PlatformEffector2D:
@@ -81884,6 +82133,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1995377641
 PlatformEffector2D:
@@ -81997,6 +82247,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &1995381563
 PlatformEffector2D:
@@ -82412,6 +82663,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &2002742843
 PlatformEffector2D:
@@ -82768,6 +83020,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &2016841425
 PlatformEffector2D:
@@ -83183,6 +83436,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &2022413268
 PlatformEffector2D:
@@ -83447,6 +83701,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &2026087924
 PlatformEffector2D:
@@ -84164,6 +84419,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &2035532466
 PlatformEffector2D:
@@ -84277,6 +84533,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &2038506761
 PlatformEffector2D:
@@ -84541,6 +84798,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &2038754793
 PlatformEffector2D:
@@ -85107,6 +85365,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &2061168795
 PlatformEffector2D:
@@ -85220,6 +85479,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &2063764720
 PlatformEffector2D:
@@ -85333,6 +85593,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &2068741176
 PlatformEffector2D:
@@ -85446,6 +85707,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &2069426263
 PlatformEffector2D:
@@ -85861,6 +86123,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &2075728132
 PlatformEffector2D:
@@ -86125,6 +86388,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &2079156056
 PlatformEffector2D:
@@ -86389,6 +86653,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &2081654898
 PlatformEffector2D:
@@ -86502,6 +86767,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &2084482414
 PlatformEffector2D:
@@ -86615,6 +86881,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &2085739760
 PlatformEffector2D:
@@ -87181,6 +87448,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &2104148671
 PlatformEffector2D:
@@ -87294,6 +87562,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &2108329444
 PlatformEffector2D:
@@ -87511,6 +87780,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &2111919427
 PlatformEffector2D:
@@ -87624,6 +87894,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 1
   runSpeedMultiplier: 0.5
 --- !u!251 &2113965281
 PlatformEffector2D:
@@ -88039,6 +88310,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &2130564772
 PlatformEffector2D:
@@ -88605,6 +88877,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &2134497506
 PlatformEffector2D:
@@ -88718,6 +88991,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &2134746688
 PlatformEffector2D:
@@ -88831,6 +89105,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &2135590484
 PlatformEffector2D:
@@ -89246,6 +89521,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSurface
   allowDrop: 0
+  water: 0
   runSpeedMultiplier: 1
 --- !u!251 &2145462048
 PlatformEffector2D:

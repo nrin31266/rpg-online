@@ -96,6 +96,7 @@ public static class BambooProbeMajoAuthoring
             var eff = go.AddComponent<PlatformEffector2D>(); eff.useOneWay = true; eff.surfaceArc = 179; eff.useSideBounce = eff.useSideFriction = false;
             eff.rotationalOffset = horizontal ? 0 : s.kind == "Left" ? 90 : -90;
             var surface = go.AddComponent<BambooProbeSurface>();
+            Set(surface,"water",p=>p.boolValue=s.kind=="Water");
             Set(surface,"allowDrop",p=>p.boolValue=s.kind=="Bridge"); Set(surface,"runSpeedMultiplier",p=>p.floatValue=s.kind=="Water"?.5f:1);
             var lineGo = new GameObject(go.name); lineGo.transform.SetParent(overlay.transform,false);
             var line = lineGo.AddComponent<LineRenderer>(); line.sharedMaterial=material; line.sortingOrder=5000; line.positionCount=2;
@@ -113,7 +114,7 @@ public static class BambooProbeMajoAuthoring
         var mobs = new System.Collections.Generic.List<BambooProbeCombatSession.Mob>();
         void Spawn(BambooProbeMobPreview template,string group,float x,float y,float min,float max) {
             var v=Object.Instantiate(template);v.name=group+"_"+mobs.Count+"_"+template.Definition.id;v.transform.position=new Vector3(x,y,0);
-            Set(v,"visualScale",p=>p.floatValue=template==bandit?.8f:1);
+            Set(v,"visualScale",p=>p.floatValue=template==bandit?.75f:1);
             mobs.Add(new BambooProbeCombatSession.Mob{view=v,home=new Vector2(x,y),walkX=new Vector2(min,max),spawnGroup=group});
         }
         Spawn(wolf,"SoloWolf",28,2.25f,26,31);
@@ -178,9 +179,10 @@ public static class BambooProbeMajoAuthoring
         var water=Object.FindObjectsByType<Tilemap>(FindObjectsSortMode.None).Single(t=>t.name.StartsWith("Water"));
         var tile=AnimatedWater();
         foreach(var p in water.cellBounds.allPositionsWithin) if(water.HasTile(p)) water.SetTile(p,tile);
-        water.name="WaterAnimated"; water.animationFrameRate=7.5f;
+        water.name="WaterAnimated"; water.animationFrameRate=7.5f; water.GetComponent<TilemapRenderer>().sortingOrder=160;
         foreach(var surface in Object.FindObjectsByType<BambooProbeSurface>(FindObjectsSortMode.None).Where(s=>s.name.StartsWith("Water_")))
         {
+            Set(surface,"water",p=>p.boolValue=true);
             var box=surface.GetComponent<BoxCollider2D>(); var position=surface.transform.position;
             float top=Mathf.Round((position.y+box.size.y/2+.25f)/.75f)*.75f-.375f;
             position.y=top-box.size.y/2; surface.transform.position=position;
@@ -240,28 +242,86 @@ public static class BambooProbeMajoAuthoring
         EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);
     }
 
+    static void CombatBindings(BambooProbeMobPreview view)
+    {
+        Set(view,"combatDefinition",p=>p.objectReferenceValue=AssetDatabase.LoadAssetAtPath<BambooProbeCombatDefinition>(Folder+"BambooProbeCombat.asset"));
+        if(view.Definition.id!="nso-reference-222") return;
+        Set(view,"visualScale",p=>p.floatValue=.75f);
+        foreach(string field in new[]{"rangedBodies","targetEffects"})
+        {
+            string sheet=field=="rangedBodies"?"nso-222-ranged-body.png":"nso-222-target-fx.png";
+            var sprites=AssetDatabase.LoadAllAssetsAtPath("Assets/GameArt/Characters/NSOMobReference/"+sheet).OfType<Sprite>()
+                .OrderBy(sprite=>int.Parse(sprite.name.Substring(sprite.name.LastIndexOf("_P",StringComparison.Ordinal)+2))).ToArray();
+            if(sprites.Length!=15) throw new InvalidOperationException("Missing 222 split combat sprites: "+sheet);
+            Refs(view,field,sprites);
+        }
+    }
+
     public static void AddBambooBandit(GameObject player)
     {
-        if(Object.FindObjectsByType<BambooProbeMobPreview>(FindObjectsSortMode.None).Length!=0)
-            throw new InvalidOperationException("Inspect existing mob bindings before adding the bamboo bandit.");
-        var go=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(Folder+"Prefabs/NSO222_MobPreview.prefab"));
-        go.name="BanditSolo_Bamboo"; go.transform.position=new Vector2(47,2.25f);
-        var view=go.GetComponent<BambooProbeMobPreview>();
-        Set(view,"visualScale",p=>p.floatValue=.8f);
+        if(Object.FindAnyObjectByType<BambooProbeMobPreview>()!=null) throw new InvalidOperationException("Remove the existing probe mobs before authoring Bamboo pockets.");
+        var mobs=new System.Collections.Generic.List<BambooProbeCombatSession.Mob>();
+        void Spawn(string group,float x,float y,float min,float max)
+        {
+            var go=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(Folder+"Prefabs/NSO222_MobPreview.prefab"));
+            go.name=group+"_"+mobs.Count; go.transform.position=new Vector2(x,y);
+            var view=go.GetComponent<BambooProbeMobPreview>(); CombatBindings(view);
+            mobs.Add(new BambooProbeCombatSession.Mob{view=view,home=new Vector2(x,y),walkX=new Vector2(min,max),spawnGroup=group});
+        }
+        Spawn("BambooBanditSolo",15.5f,3,13.5f,18.5f);
+        Spawn("BambooBanditPair",26.5f,3,24,32.5f); Spawn("BambooBanditPair",30,3,24,32.5f);
+        Spawn("BambooBanditHigh",54,5.25f,53.6f,55.2f);
+        Spawn("BambooBanditBridge",41.5f,8.25f,40,46.5f); Spawn("BambooBanditBridge",45,8.25f,40,46.5f);
         Set(player.GetComponent<BambooProbeCombatSession>(),"mobs",p=>{
-            p.arraySize=1;var m=p.GetArrayElementAtIndex(0);
-            m.FindPropertyRelative("view").objectReferenceValue=view;
-            m.FindPropertyRelative("home").vector2Value=new Vector2(47,2.25f);
-            m.FindPropertyRelative("walkX").vector2Value=new Vector2(45.5f,48.35f);
-            m.FindPropertyRelative("spawnGroup").stringValue="BambooBanditSolo";
+            p.arraySize=mobs.Count;
+            for(int i=0;i<mobs.Count;i++) {var e=p.GetArrayElementAtIndex(i);var m=mobs[i];
+                e.FindPropertyRelative("view").objectReferenceValue=m.view;
+                e.FindPropertyRelative("home").vector2Value=m.home;
+                e.FindPropertyRelative("walkX").vector2Value=m.walkX;
+                e.FindPropertyRelative("spawnGroup").stringValue=m.spawnGroup;
+            }
         });
-        var dev=player.GetComponent<BambooProbeDebugTools>();Refs(dev,"mobPreviews",new Object[]{view});
-        Set(dev,"mobTestPosition",p=>p.vector2Value=new Vector2(44,2.3f));
+        var dev=player.GetComponent<BambooProbeDebugTools>(); Refs(dev,"mobPreviews",mobs.Select(m=>(Object)m.view).ToArray());
+        Set(dev,"mobTestPosition",p=>p.vector2Value=new Vector2(12.5f,3.05f));
         Set(dev,"checkpoints",p=>{
-            int i=p.arraySize;p.InsertArrayElementAtIndex(i);var e=p.GetArrayElementAtIndex(i);
-            e.FindPropertyRelative("label").stringValue="Đạo tặc đơn";
-            e.FindPropertyRelative("position").vector2Value=new Vector2(44,2.3f);
+            for(int i=p.arraySize-1;i>=0;i--) if(p.GetArrayElementAtIndex(i).FindPropertyRelative("label").stringValue.StartsWith("Đạo tặc",StringComparison.Ordinal))p.DeleteArrayElementAtIndex(i);
+            string[] labels={"Đạo tặc đơn · đất thoáng","Đạo tặc đôi · đất thoáng","Đạo tặc đơn · sàn cao","Đạo tặc đôi · cầu"};
+            Vector2[] points={new Vector2(12.5f,3.05f),new Vector2(24,3.05f),new Vector2(53.7f,5.3f),new Vector2(37.5f,8.3f)};
+            for(int i=0;i<labels.Length;i++){int n=p.arraySize;p.InsertArrayElementAtIndex(n);var e=p.GetArrayElementAtIndex(n);
+                e.FindPropertyRelative("label").stringValue=labels[i];e.FindPropertyRelative("position").vector2Value=points[i];}
         });
+    }
+
+    [MenuItem("Huyen Lo/Probes/Refine Bandit Pockets and Water")]
+    public static void RefineBanditPocketsAndWater()
+    {
+        var current=SceneManager.GetActiveScene();
+        if(EditorApplication.isPlaying || SceneManager.sceneCount!=1 || current.isDirty || (current.path!=Bamboo && current.path!=Majo))
+            throw new InvalidOperationException("Open a clean probe room in Edit mode first.");
+        string original=current.path;
+        foreach(string id in new[]{"178","222"})
+        {
+            string path=Folder+"Prefabs/NSO"+id+"_MobPreview.prefab";
+            var root=PrefabUtility.LoadPrefabContents(path);
+            try {CombatBindings(root.GetComponent<BambooProbeMobPreview>());PrefabUtility.SaveAsPrefabAsset(root,path);}
+            finally {PrefabUtility.UnloadPrefabContents(root);}
+        }
+        foreach(string path in new[]{Bamboo,Majo})
+        {
+            var scene=EditorSceneManager.OpenScene(path);
+            var player=Object.FindAnyObjectByType<BambooProbeMotor>().gameObject;
+            if(path==Bamboo)
+            {
+                foreach(var view in Object.FindObjectsByType<BambooProbeMobPreview>(FindObjectsSortMode.None))Object.DestroyImmediate(view.gameObject);
+                AddBambooBandit(player);
+            }
+            foreach(var view in Object.FindObjectsByType<BambooProbeMobPreview>(FindObjectsSortMode.None))CombatBindings(view);
+            Object.FindObjectsByType<Tilemap>(FindObjectsSortMode.None).Single(t=>t.name=="WaterAnimated").GetComponent<TilemapRenderer>().sortingOrder=160;
+            foreach(var surface in Object.FindObjectsByType<BambooProbeSurface>(FindObjectsSortMode.None).Where(w=>w.name.StartsWith("Water_",StringComparison.Ordinal)))
+                Set(surface,"water",p=>p.boolValue=true);
+            EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);
+        }
+        AssetDatabase.SaveAssets(); EditorSceneManager.OpenScene(original);
     }
 
     public static void ImportHeads()
