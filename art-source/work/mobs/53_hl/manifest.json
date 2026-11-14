@@ -1,0 +1,287 @@
+{
+  "schema": 1,
+  "id": "53-hl",
+  "status": "draft-unreviewed",
+  "origin": "user-supplied-ai-remake-referencing-nso",
+  "density": 3,
+  "canvas": [
+    102,
+    78
+  ],
+  "pivot": [
+    0.5,
+    0
+  ],
+  "source": {
+    "file": "../../../art/mods/53/source/source.png",
+    "size": [
+      2172,
+      724
+    ],
+    "sha256": "7ad05b5f874f81d589f475d7d378ec5381671bd8e4260fbb4f7cdcdfbcbb0e04",
+    "author": "User supplied AI artwork; model/job unknown",
+    "reference": "NSO mob 53",
+    "rights": "Reference rights unverified; not original NSO or wholly hand-drawn"
+  },
+  "normalization": {
+    "uniform_scale": 0.1311787072243346,
+    "alpha_threshold": 128,
+    "palette_colors": 32,
+    "resampling": "nearest",
+    "contact_px": [
+      51,
+      75
+    ],
+    "padding_min_px": 3,
+    "anchor_method": "bottom 3 source rows opaque support mean; align same contact, never cap bbox center"
+  },
+  "mob": {
+    "name": "Nấm Yêu",
+    "boss": 0,
+    "type": 3,
+    "type_fly": 0,
+    "n_img": 3,
+    "sprites": [],
+    "frames": [],
+    "move": [],
+    "attack": [],
+    "reference_for": "Nấm Yêu",
+    "game_level": 2,
+    "game_role": "normal",
+    "assets": [
+      "53_hl_0",
+      "53_hl_1",
+      "53_hl_2"
+    ],
+    "region_alpha_cleanup": {},
+    "actions": {
+      "idle": {
+        "label": "Đứng / thở",
+        "mode": "loop",
+        "poses": [
+          0
+        ],
+        "basis": "remake-reuse-proposal",
+        "note": ""
+      },
+      "move": {
+        "label": "Di chuyển",
+        "mode": "loop",
+        "poses": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "basis": "remake-reuse-proposal",
+        "note": ""
+      },
+      "attack-a": {
+        "label": "Đánh A",
+        "mode": "once",
+        "poses": [
+          0
+        ],
+        "basis": "remake-reuse-proposal",
+        "note": "Nguồn reuse pose; chưa có windup/release riêng."
+      },
+      "attack-b": {
+        "label": "Đánh B",
+        "mode": "none",
+        "poses": [],
+        "basis": "missing",
+        "note": "Không có nhánh B riêng."
+      },
+      "hit": {
+        "label": "Trúng đòn — hai ngữ cảnh",
+        "mode": "reaction",
+        "poses": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "basis": "remake-reuse-proposal",
+        "note": "Idle/Move: brief reaction pose, underlying phase continues. Attack: impact/flash on current action pose, no clock reset. Missing reaction pose uses overlay only.",
+        "reaction_pose": 2,
+        "attack_poses": [
+          0
+        ]
+      },
+      "death": {
+        "label": "Chết — bật / nảy / văng",
+        "mode": "ballistic",
+        "poses": [
+          2
+        ],
+        "basis": "remake-reuse-proposal",
+        "note": "Dummy Break and Boss bespoke death need authoring; normal uses opaque reaction pose with visual pop, one ledge bounce and fall out. Timing/path are review only, not source physics or gameplay."
+      }
+    },
+    "rendered_pose_count": 3,
+    "unique_composed_pixels": 3,
+    "review_sample_count": 96,
+    "review_period_samples": 48,
+    "game_name": "Nấm Yêu"
+  },
+  "binding": {
+    "kind": "projectile",
+    "near_distance": 100,
+    "projectile_scale": 2,
+    "muzzle": [
+      20,
+      -24
+    ],
+    "hover": 0,
+    "lean": 0
+  },
+  "target_outfit": "default",
+  "assets": {
+    "53_hl_0": {
+      "file": "../../../art/mods/53/sprites/53_hl_0.png",
+      "sha256": "36a8eeea585e641dbbcffe441d6ee0e2515d2e12444ffa01d5a213f707caa550",
+      "size": [
+        102,
+        78
+      ],
+      "frames": 1,
+      "duration_ms": 0
+    },
+    "53_hl_1": {
+      "file": "../../../art/mods/53/sprites/53_hl_1.png",
+      "sha256": "c4749d141fc8f6684fd7655b2bd93822f5423be96eb333824e551a477a959248",
+      "size": [
+        102,
+        78
+      ],
+      "frames": 1,
+      "duration_ms": 0
+    },
+    "53_hl_2": {
+      "file": "../../../art/mods/53/sprites/53_hl_2.png",
+      "sha256": "23d426a2de81e55c54e9a392f72a12cd29658b8d24b18afcc6f143aa6d7137b4",
+      "size": [
+        102,
+        78
+      ],
+      "frames": 1,
+      "duration_ms": 0
+    }
+  },
+  "outputs": {
+    "53-hl-frames.png": {
+      "file": "../../../art/mods/53/study/53-hl-frames.png",
+      "sha256": "dee228a7acc2912e0477169c8e6c115d635ce41a30737644188e1c612e4050da",
+      "size": [
+        1230,
+        202
+      ],
+      "frames": 1,
+      "duration_ms": 0
+    },
+    "53-hl-actions.gif": {
+      "file": "../../../art/mods/53/study/53-hl-actions.gif",
+      "sha256": "5f38518fbc57850017b709b33edc50389bcd5142b84197c6762ffd69d5d6d460",
+      "size": [
+        820,
+        1134
+      ],
+      "frames": 84,
+      "duration_ms": 9600
+    },
+    "53-hl-combat.gif": {
+      "file": "../../../art/mods/53/study/53-hl-combat.gif",
+      "sha256": "d1ce1e1cddfd155e03e587c03bdcd58e4b7dde5cf7c4075aea18207d08015877",
+      "size": [
+        2000,
+        620
+      ],
+      "frames": 50,
+      "duration_ms": 8000
+    }
+  },
+  "extraction": [
+    {
+      "pose": 0,
+      "source_cell": [
+        0,
+        0,
+        724,
+        724
+      ],
+      "source_bbox_in_cell": [
+        72,
+        97,
+        646,
+        622
+      ],
+      "source_foot_x_in_cell": 347,
+      "removed_detached_pixels": 0,
+      "resized_content_size": [
+        75,
+        69
+      ],
+      "paste_px": [
+        15,
+        6
+      ],
+      "nearest_rounding_aspect_error": 0.005832449628844105
+    },
+    {
+      "pose": 1,
+      "source_cell": [
+        724,
+        0,
+        1448,
+        724
+      ],
+      "source_bbox_in_cell": [
+        73,
+        96,
+        634,
+        622
+      ],
+      "source_foot_x_in_cell": 286,
+      "removed_detached_pixels": 0,
+      "resized_content_size": [
+        74,
+        69
+      ],
+      "paste_px": [
+        23,
+        6
+      ],
+      "nearest_rounding_aspect_error": 0.005554263866284437
+    },
+    {
+      "pose": 2,
+      "source_cell": [
+        1448,
+        0,
+        2172,
+        724
+      ],
+      "source_bbox_in_cell": [
+        111,
+        72,
+        607,
+        623
+      ],
+      "source_foot_x_in_cell": 427,
+      "removed_detached_pixels": 0,
+      "resized_content_size": [
+        65,
+        72
+      ],
+      "paste_px": [
+        10,
+        3
+      ],
+      "nearest_rounding_aspect_error": 0.0028841845878135874
+    }
+  ],
+  "release_socket_px": [
+    71,
+    54
+  ]
+}

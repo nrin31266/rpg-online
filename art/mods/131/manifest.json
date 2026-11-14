@@ -1,0 +1,1192 @@
+{
+  "schema": 1,
+  "id": "131-hl",
+  "status": "review-draft; death artwork user-approved, animation awaiting review",
+  "origin": "user-supplied-ai-remake-referencing-nso",
+  "density": 3,
+  "canvas": [
+    132,
+    96
+  ],
+  "pivot": [
+    0.5,
+    0
+  ],
+  "source": {
+    "file": "source/source.png",
+    "size": [
+      2048,
+      682
+    ],
+    "sha256": "f117c25e49c97bd2c7ae10d452f22c6aec7b7118b030695a8945a0d354b1baf0",
+    "author": "User-supplied AI remake; model/job unknown",
+    "reference": "NSO mob 131",
+    "rights": "NSO reference rights unverified; not original NSO or wholly hand-drawn"
+  },
+  "normalization": {
+    "uniform_scale": 0.19151725234682407,
+    "scale_basis": "sqrt(sum original 131 opaque pixels / sum cleaned source opaque pixels); one scale for all poses",
+    "source_cells": [
+      [
+        0,
+        0,
+        683,
+        682
+      ],
+      [
+        683,
+        0,
+        1366,
+        682
+      ],
+      [
+        1366,
+        0,
+        2048,
+        682
+      ]
+    ],
+    "common_crop_in_cell": [
+      38,
+      129,
+      634,
+      566
+    ],
+    "source_root_px": [
+      324,
+      566
+    ],
+    "contact_px": [
+      66,
+      93
+    ],
+    "alpha_threshold": 128,
+    "palette_colors": 32,
+    "resampling": "nearest",
+    "padding_min_px": 3,
+    "anchor_method": "standing pose ground support defines shared cell root; never recenter on moving foot or tail",
+    "applies_to_poses": [
+      0,
+      1,
+      2
+    ]
+  },
+  "palette_hex": [
+    "051a02",
+    "0a2304",
+    "102f07",
+    "18390c",
+    "244910",
+    "345819",
+    "486728",
+    "5d7c32",
+    "718c3a",
+    "879c40",
+    "9aac49",
+    "b0bf60",
+    "d0df8e",
+    "527439",
+    "71964b",
+    "91b36d",
+    "b9d2a0",
+    "cce8bd",
+    "e1efd2",
+    "6c7657",
+    "8f9571",
+    "aeb38d",
+    "c7c8a0",
+    "e3ddba",
+    "faf3d5",
+    "ad6b26",
+    "e6a34b",
+    "ffce7c",
+    "4f110d",
+    "8b2115",
+    "c33d19",
+    "ee6b35"
+  ],
+  "mob": {
+    "name": "Trúc Giáp Thú",
+    "boss": 0,
+    "type": 1,
+    "type_fly": 0,
+    "n_img": 4,
+    "sprites": [],
+    "frames": [],
+    "move": [],
+    "attack": [],
+    "reference_for": "Trúc Giáp Thú",
+    "game_level": 8,
+    "game_role": "normal",
+    "assets": [
+      "131_hl_0",
+      "131_hl_1",
+      "131_hl_2",
+      "131_hl_3"
+    ],
+    "region_alpha_cleanup": {},
+    "actions": {
+      "idle": {
+        "label": "Đứng / thở",
+        "mode": "loop",
+        "poses": [
+          0
+        ],
+        "basis": "NSO131 motion / HL raster reuse",
+        "note": ""
+      },
+      "move": {
+        "label": "Di chuyển",
+        "mode": "loop",
+        "poses": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "basis": "NSO131 motion / HL raster reuse",
+        "note": ""
+      },
+      "attack-a": {
+        "label": "Đánh A",
+        "mode": "once",
+        "poses": [
+          0
+        ],
+        "basis": "NSO131 motion / HL raster reuse",
+        "note": "Nguồn reuse pose; chưa có windup/release riêng."
+      },
+      "attack-b": {
+        "label": "Đánh B",
+        "mode": "none",
+        "poses": [],
+        "basis": "missing",
+        "note": "Không có nhánh B riêng."
+      },
+      "hit": {
+        "label": "Trúng đòn — hai ngữ cảnh",
+        "mode": "reaction",
+        "poses": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "basis": "NSO131 motion / HL raster reuse",
+        "note": "Idle/Move: brief reaction pose, underlying phase continues. Attack: impact/flash on current action pose, no clock reset. Missing reaction pose uses overlay only.",
+        "reaction_pose": 2,
+        "attack_poses": [
+          0
+        ]
+      },
+      "death": {
+        "label": "Chết — chỉ pose 3 / nảy theo Y",
+        "mode": "shared-timeline",
+        "poses": [
+          3
+        ],
+        "basis": "Approved pose3, source Y arcs scaled2/3, then ground hold",
+        "note": "No living/Hit raster, no rotation, deformation, tint or horizontal displacement; fixed orientation"
+      }
+    },
+    "rendered_pose_count": 4,
+    "unique_composed_pixels": 4,
+    "review_sample_count": 96,
+    "review_period_samples": 48,
+    "game_name": "Trúc Giáp Thú"
+  },
+  "binding": {
+    "kind": "projectile",
+    "near_distance": 110,
+    "projectile_scale": 2,
+    "muzzle": [
+      53,
+      -49
+    ],
+    "hover": 0,
+    "lean": 0
+  },
+  "target_outfit": "A7",
+  "release_socket_px": [
+    119,
+    44
+  ],
+  "assets": {
+    "131_hl_0": {
+      "file": "sprites/131_hl_0.png",
+      "sha256": "662fcae4e4e4f0373a2c530dbe90bc920477145358453e776154c8d8ab6c73e6",
+      "size": [
+        132,
+        96
+      ],
+      "frames": 1,
+      "duration_ms": 0
+    },
+    "131_hl_1": {
+      "file": "sprites/131_hl_1.png",
+      "sha256": "74f4b7923fa41213d99d23cc7f9b1a62c87c02b3c7487bbb26a40ec3ffa53b57",
+      "size": [
+        132,
+        96
+      ],
+      "frames": 1,
+      "duration_ms": 0
+    },
+    "131_hl_2": {
+      "file": "sprites/131_hl_2.png",
+      "sha256": "58d71f6f53304f01f507bae0d0dae8b2ef16c39f2ea19dc07456550b0ca9e0d3",
+      "size": [
+        132,
+        96
+      ],
+      "frames": 1,
+      "duration_ms": 0
+    },
+    "131_hl_3": {
+      "file": "sprites/131_hl_3.png",
+      "sha256": "1f92f884f364e97b1807980930690f7a2328e60f1d78c380aa615e827fa207a8",
+      "size": [
+        168,
+        96
+      ],
+      "frames": 1,
+      "duration_ms": 0
+    }
+  },
+  "outputs": {
+    "131-hl-frames.png": {
+      "file": "study/131-hl-frames.png",
+      "sha256": "a386e218f63ecbb6610de8bf1325a2b75ecc4f1221a67ff2fb6c8f993ffeda3c",
+      "size": [
+        1640,
+        220
+      ],
+      "frames": 1,
+      "duration_ms": 0
+    },
+    "131-hl-actions.gif": {
+      "file": "study/131-hl-actions.gif",
+      "sha256": "f6a5045804242719aec4cb447b6d37877e01c122fbe8c3668e74d88c39a28bc1",
+      "size": [
+        820,
+        1188
+      ],
+      "frames": 66,
+      "duration_ms": 9600,
+      "loop": 0,
+      "disposal": [
+        2
+      ]
+    },
+    "131-hl-combat.gif": {
+      "file": "study/131-hl-combat.gif",
+      "sha256": "ae94d88687fbe4cfdf28300081da9a489fda56f881bd9b37a65ee93772f80459",
+      "size": [
+        2000,
+        620
+      ],
+      "frames": 98,
+      "duration_ms": 19600,
+      "loop": 0,
+      "disposal": [
+        2
+      ]
+    },
+    "131-hl-death-compare.png": {
+      "file": "study/131-hl-death-compare.png",
+      "sha256": "c21e56393be3ae7fa665b231082db7dd86a649c49711025519133338530fc203",
+      "size": [
+        1750,
+        280
+      ],
+      "frames": 1,
+      "duration_ms": 0
+    }
+  },
+  "extraction": [
+    {
+      "pose": 0,
+      "source_cell": [
+        0,
+        0,
+        683,
+        682
+      ],
+      "source_bbox_in_cell": [
+        46,
+        129,
+        626,
+        566
+      ],
+      "removed_detached_pixels": 0,
+      "common_crop_in_cell": [
+        38,
+        129,
+        634,
+        566
+      ],
+      "resized_crop_size": [
+        114,
+        84
+      ],
+      "paste_px": [
+        11,
+        9
+      ],
+      "content_bbox_px": [
+        13,
+        9,
+        123,
+        93
+      ],
+      "nearest_rounding_aspect_error": 0.0049137104506231655
+    },
+    {
+      "pose": 1,
+      "source_cell": [
+        683,
+        0,
+        1366,
+        682
+      ],
+      "source_bbox_in_cell": [
+        38,
+        139,
+        634,
+        566
+      ],
+      "removed_detached_pixels": 0,
+      "common_crop_in_cell": [
+        38,
+        129,
+        634,
+        566
+      ],
+      "resized_crop_size": [
+        114,
+        84
+      ],
+      "paste_px": [
+        11,
+        9
+      ],
+      "content_bbox_px": [
+        11,
+        11,
+        125,
+        93
+      ],
+      "nearest_rounding_aspect_error": 0.0049137104506231655
+    },
+    {
+      "pose": 2,
+      "source_cell": [
+        1366,
+        0,
+        2048,
+        682
+      ],
+      "source_bbox_in_cell": [
+        42,
+        137,
+        634,
+        566
+      ],
+      "removed_detached_pixels": 0,
+      "common_crop_in_cell": [
+        38,
+        129,
+        634,
+        566
+      ],
+      "resized_crop_size": [
+        114,
+        84
+      ],
+      "paste_px": [
+        11,
+        9
+      ],
+      "content_bbox_px": [
+        12,
+        11,
+        125,
+        93
+      ],
+      "nearest_rounding_aspect_error": 0.0049137104506231655
+    }
+  ],
+  "owner": "art/mods/131/manifest.json and tools/review.py; legacy metadata frozen",
+  "death_source": {
+    "file": "source/death.png",
+    "size": [
+      1427,
+      1102
+    ],
+    "sha256": "9b1579a036d43332e03725ff61e6ac0e6747a6dfc61dcb619f814259031fe6e4",
+    "original_filename": "Trúc Giáp Thú gục ngã.png",
+    "reviewer": "user",
+    "approved_date": "2026-11-12",
+    "author": "User-supplied artwork; model/job unknown",
+    "processing": "No AI generation in this task; Pillow normalization only"
+  },
+  "death_normalization": {
+    "uniform_scale": 0.1620064453870666,
+    "scale_basis": "sqrt(Idle opaque body area 5351 / death source body area 203878)",
+    "alpha_threshold": 128,
+    "retained_components": [
+      {
+        "area": 203878,
+        "bbox": [
+          333,
+          311,
+          1054,
+          793
+        ]
+      },
+      {
+        "area": 509,
+        "bbox": [
+          1019,
+          276,
+          1046,
+          301
+        ]
+      },
+      {
+        "area": 408,
+        "bbox": [
+          1071,
+          247,
+          1095,
+          268
+        ]
+      },
+      {
+        "area": 365,
+        "bbox": [
+          1095,
+          311,
+          1118,
+          329
+        ]
+      }
+    ],
+    "source_contact_px": [
+      623,
+      793
+    ],
+    "contact_px": [
+      84,
+      93
+    ],
+    "canvas": [
+      168,
+      96
+    ],
+    "resampling": "nearest",
+    "palette": "unchanged source RGB at selected opaque pixels; transparent RGB=0; alpha=0/255",
+    "content_bbox_px": [
+      37,
+      5,
+      164,
+      93
+    ],
+    "particle_pixels": [
+      16,
+      8,
+      10
+    ]
+  },
+  "canvas_note": "canvas132x96 is legacy poses0..2 only; pose3 is168x96; contact bottom y93 in all4",
+  "death_timeline": [
+    {
+      "frame": 0,
+      "time_ms": 0,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": 0,
+      "phase": "death-start",
+      "on_ground": true,
+      "ground_impact": false,
+      "fatal_event": true,
+      "terminal": false
+    },
+    {
+      "frame": 1,
+      "time_ms": 100,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": -14,
+      "phase": "launch",
+      "on_ground": false,
+      "ground_impact": false,
+      "fatal_event": false,
+      "terminal": false
+    },
+    {
+      "frame": 2,
+      "time_ms": 200,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": -24,
+      "phase": "launch",
+      "on_ground": false,
+      "ground_impact": false,
+      "fatal_event": false,
+      "terminal": false
+    },
+    {
+      "frame": 3,
+      "time_ms": 300,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": -30,
+      "phase": "launch",
+      "on_ground": false,
+      "ground_impact": false,
+      "fatal_event": false,
+      "terminal": false
+    },
+    {
+      "frame": 4,
+      "time_ms": 400,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": -32,
+      "phase": "launch",
+      "on_ground": false,
+      "ground_impact": false,
+      "fatal_event": false,
+      "terminal": false
+    },
+    {
+      "frame": 5,
+      "time_ms": 500,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": -30,
+      "phase": "first-fall",
+      "on_ground": false,
+      "ground_impact": false,
+      "fatal_event": false,
+      "terminal": false
+    },
+    {
+      "frame": 6,
+      "time_ms": 600,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": -24,
+      "phase": "first-fall",
+      "on_ground": false,
+      "ground_impact": false,
+      "fatal_event": false,
+      "terminal": false
+    },
+    {
+      "frame": 7,
+      "time_ms": 700,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": -14,
+      "phase": "first-fall",
+      "on_ground": false,
+      "ground_impact": false,
+      "fatal_event": false,
+      "terminal": false
+    },
+    {
+      "frame": 8,
+      "time_ms": 800,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": 0,
+      "phase": "first-fall",
+      "on_ground": true,
+      "ground_impact": true,
+      "fatal_event": false,
+      "terminal": false
+    },
+    {
+      "frame": 9,
+      "time_ms": 900,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": -7,
+      "phase": "rebound",
+      "on_ground": false,
+      "ground_impact": false,
+      "fatal_event": false,
+      "terminal": false
+    },
+    {
+      "frame": 10,
+      "time_ms": 1000,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": -11,
+      "phase": "rebound",
+      "on_ground": false,
+      "ground_impact": false,
+      "fatal_event": false,
+      "terminal": false
+    },
+    {
+      "frame": 11,
+      "time_ms": 1100,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": -12,
+      "phase": "rebound",
+      "on_ground": false,
+      "ground_impact": false,
+      "fatal_event": false,
+      "terminal": false
+    },
+    {
+      "frame": 12,
+      "time_ms": 1200,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": -11,
+      "phase": "final-fall",
+      "on_ground": false,
+      "ground_impact": false,
+      "fatal_event": false,
+      "terminal": false
+    },
+    {
+      "frame": 13,
+      "time_ms": 1300,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": -7,
+      "phase": "final-fall",
+      "on_ground": false,
+      "ground_impact": false,
+      "fatal_event": false,
+      "terminal": false
+    },
+    {
+      "frame": 14,
+      "time_ms": 1400,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": 0,
+      "phase": "final-fall",
+      "on_ground": true,
+      "ground_impact": true,
+      "fatal_event": false,
+      "terminal": false
+    },
+    {
+      "frame": 15,
+      "time_ms": 1500,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": 0,
+      "phase": "dead",
+      "on_ground": true,
+      "ground_impact": false,
+      "fatal_event": false,
+      "terminal": true
+    },
+    {
+      "frame": 16,
+      "time_ms": 1600,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": 0,
+      "phase": "dead",
+      "on_ground": true,
+      "ground_impact": false,
+      "fatal_event": false,
+      "terminal": true
+    },
+    {
+      "frame": 17,
+      "time_ms": 1700,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": 0,
+      "phase": "dead",
+      "on_ground": true,
+      "ground_impact": false,
+      "fatal_event": false,
+      "terminal": true
+    },
+    {
+      "frame": 18,
+      "time_ms": 1800,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": 0,
+      "phase": "dead",
+      "on_ground": true,
+      "ground_impact": false,
+      "fatal_event": false,
+      "terminal": true
+    },
+    {
+      "frame": 19,
+      "time_ms": 1900,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": 0,
+      "phase": "dead",
+      "on_ground": true,
+      "ground_impact": false,
+      "fatal_event": false,
+      "terminal": true
+    },
+    {
+      "frame": 20,
+      "time_ms": 2000,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": 0,
+      "phase": "dead",
+      "on_ground": true,
+      "ground_impact": false,
+      "fatal_event": false,
+      "terminal": true
+    },
+    {
+      "frame": 21,
+      "time_ms": 2100,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": 0,
+      "phase": "dead",
+      "on_ground": true,
+      "ground_impact": false,
+      "fatal_event": false,
+      "terminal": true
+    },
+    {
+      "frame": 22,
+      "time_ms": 2200,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": 0,
+      "phase": "dead",
+      "on_ground": true,
+      "ground_impact": false,
+      "fatal_event": false,
+      "terminal": true
+    },
+    {
+      "frame": 23,
+      "time_ms": 2300,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": 0,
+      "phase": "dead",
+      "on_ground": true,
+      "ground_impact": false,
+      "fatal_event": false,
+      "terminal": true
+    },
+    {
+      "frame": 24,
+      "time_ms": 2400,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": 0,
+      "phase": "dead",
+      "on_ground": true,
+      "ground_impact": false,
+      "fatal_event": false,
+      "terminal": true
+    },
+    {
+      "frame": 25,
+      "time_ms": 2500,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": 0,
+      "phase": "dead",
+      "on_ground": true,
+      "ground_impact": false,
+      "fatal_event": false,
+      "terminal": true
+    },
+    {
+      "frame": 26,
+      "time_ms": 2600,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": 0,
+      "phase": "dead",
+      "on_ground": true,
+      "ground_impact": false,
+      "fatal_event": false,
+      "terminal": true
+    },
+    {
+      "frame": 27,
+      "time_ms": 2700,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": 0,
+      "phase": "dead",
+      "on_ground": true,
+      "ground_impact": false,
+      "fatal_event": false,
+      "terminal": true
+    },
+    {
+      "frame": 28,
+      "time_ms": 2800,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": 0,
+      "phase": "dead",
+      "on_ground": true,
+      "ground_impact": false,
+      "fatal_event": false,
+      "terminal": true
+    },
+    {
+      "frame": 29,
+      "time_ms": 2900,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": 0,
+      "phase": "dead",
+      "on_ground": true,
+      "ground_impact": false,
+      "fatal_event": false,
+      "terminal": true
+    },
+    {
+      "frame": 30,
+      "time_ms": 3000,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": 0,
+      "phase": "dead",
+      "on_ground": true,
+      "ground_impact": false,
+      "fatal_event": false,
+      "terminal": true
+    },
+    {
+      "frame": 31,
+      "time_ms": 3100,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": 0,
+      "phase": "dead",
+      "on_ground": true,
+      "ground_impact": false,
+      "fatal_event": false,
+      "terminal": true
+    },
+    {
+      "frame": 32,
+      "time_ms": 3200,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": 0,
+      "phase": "dead",
+      "on_ground": true,
+      "ground_impact": false,
+      "fatal_event": false,
+      "terminal": true
+    },
+    {
+      "frame": 33,
+      "time_ms": 3300,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": 0,
+      "phase": "dead",
+      "on_ground": true,
+      "ground_impact": false,
+      "fatal_event": false,
+      "terminal": true
+    },
+    {
+      "frame": 34,
+      "time_ms": 3400,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": 0,
+      "phase": "dead",
+      "on_ground": true,
+      "ground_impact": false,
+      "fatal_event": false,
+      "terminal": true
+    },
+    {
+      "frame": 35,
+      "time_ms": 3500,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": 0,
+      "phase": "dead",
+      "on_ground": true,
+      "ground_impact": false,
+      "fatal_event": false,
+      "terminal": true
+    },
+    {
+      "frame": 36,
+      "time_ms": 3600,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": 0,
+      "phase": "dead",
+      "on_ground": true,
+      "ground_impact": false,
+      "fatal_event": false,
+      "terminal": true
+    },
+    {
+      "frame": 37,
+      "time_ms": 3700,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": 0,
+      "phase": "dead",
+      "on_ground": true,
+      "ground_impact": false,
+      "fatal_event": false,
+      "terminal": true
+    },
+    {
+      "frame": 38,
+      "time_ms": 3800,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": 0,
+      "phase": "dead",
+      "on_ground": true,
+      "ground_impact": false,
+      "fatal_event": false,
+      "terminal": true
+    },
+    {
+      "frame": 39,
+      "time_ms": 3900,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": 0,
+      "phase": "dead",
+      "on_ground": true,
+      "ground_impact": false,
+      "fatal_event": false,
+      "terminal": true
+    },
+    {
+      "frame": 40,
+      "time_ms": 4000,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": 0,
+      "phase": "dead",
+      "on_ground": true,
+      "ground_impact": false,
+      "fatal_event": false,
+      "terminal": true
+    },
+    {
+      "frame": 41,
+      "time_ms": 4100,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": 0,
+      "phase": "dead",
+      "on_ground": true,
+      "ground_impact": false,
+      "fatal_event": false,
+      "terminal": true
+    },
+    {
+      "frame": 42,
+      "time_ms": 4200,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": 0,
+      "phase": "dead",
+      "on_ground": true,
+      "ground_impact": false,
+      "fatal_event": false,
+      "terminal": true
+    },
+    {
+      "frame": 43,
+      "time_ms": 4300,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": 0,
+      "phase": "dead",
+      "on_ground": true,
+      "ground_impact": false,
+      "fatal_event": false,
+      "terminal": true
+    },
+    {
+      "frame": 44,
+      "time_ms": 4400,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": 0,
+      "phase": "dead",
+      "on_ground": true,
+      "ground_impact": false,
+      "fatal_event": false,
+      "terminal": true
+    },
+    {
+      "frame": 45,
+      "time_ms": 4500,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": 0,
+      "phase": "dead",
+      "on_ground": true,
+      "ground_impact": false,
+      "fatal_event": false,
+      "terminal": true
+    },
+    {
+      "frame": 46,
+      "time_ms": 4600,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": 0,
+      "phase": "dead",
+      "on_ground": true,
+      "ground_impact": false,
+      "fatal_event": false,
+      "terminal": true
+    },
+    {
+      "frame": 47,
+      "time_ms": 4700,
+      "duration_ms": 100,
+      "pose": 3,
+      "offset_x": 0,
+      "offset_y": 0,
+      "phase": "dead",
+      "on_ground": true,
+      "ground_impact": false,
+      "fatal_event": false,
+      "terminal": true
+    }
+  ],
+  "combat_timeline": {
+    "normal_samples": 40,
+    "counter_prep_samples": 10,
+    "shared_death_samples": 48,
+    "samples_per_facing": 98,
+    "sample_ms": 100,
+    "fatal_frame_per_facing": 50,
+    "counter_arrow_samples": 6,
+    "counter_release_frame_per_facing": 44,
+    "counter_aim_idle_px": [
+      90,
+      60
+    ],
+    "counter_aim_world_px": [
+      324,
+      402
+    ],
+    "mob_attacks_after_fatal": false,
+    "counter_reference": "NSO paint0 sword / paint16 bow + arrow1; parameterized original fixed-point algorithm",
+    "note": "Visual counter demo appended; source normal combat is nonlethal. Not a gameplay skill or damage rule."
+  },
+  "motion_reference": {
+    "action_sampler": "mob_study.sample, NSO131 mapping",
+    "combat_sampler": "mob_ranged.scene/sample; original g99/trail release12 and near/far impact12/20",
+    "death_controller": "tools/review.py:death_timeline; shared translation compositor from53",
+    "exceptions": [
+      "3px opaque contact correction; muzzle[53,-49]",
+      "Keep HL lean0; omit NSO131 lean5 to preserve approved shape",
+      "Only scaled source Y arcs through final landing; no X drift or falling through floor",
+      "Appended counter demo, not source gameplay",
+      "Death fixed original orientation in both scene directions"
+    ],
+    "reference_files": {
+      "art-source/references/nso/mobs/study/131-frames.png": "27348d602381f0df79b72a9902a4a2706b0bd438b72e5a3eaaa3ffc776125b50",
+      "art-source/references/nso/mobs/study/131-actions.gif": "e993f12a52ec78bdbc30b480a66d9a707967fb1fe55d310f4a4687ba5f7fe6f5",
+      "art-source/references/nso/mobs/study/131-combat.gif": "1122204fdff5b9b9d441071a965e6cd18a6f5f7882abc9b8d0b5971155fd65d1",
+      "art-source/references/nso/mobs/study/manifest.json": "52b42ddfd9c66b14667a057375852dade663b6189a44a732c34315a07e65dddb",
+      "art-source/references/nso/tools/build.py": "e5ae1a73606c3ff59ed253f7d9fc17cf782177e98fc160d6a75cdf0038add866",
+      "art-source/references/nso/tools/mob_study.py": "710ee79475c832c3c1471b87a57338efd7fb032e17376cce4baebefcaee7805e",
+      "art-source/references/nso/tools/mob_ranged.py": "6fc7595831af7cf2d82ae36d3310833f0bc0606fe97322e5000b5917b05b269f",
+      "art/mods/53/tools/review.py": "16aa63ce031f9656426911a7f9e6573ea5051384a0c7b2009cbd7a3c149dd486",
+      "art-source/references/nso/assets/mobs/131_0.png": "82df17bb72a64fdeb6566d0f4bf789448949b5cc326dd888437ecd16c2eb3a4c"
+    }
+  },
+  "environment": {
+    "python": "3.12.3",
+    "pillow": "10.2.0"
+  },
+  "review_canvas": {
+    "size": [
+      193,
+      120
+    ],
+    "origin": [
+      96,
+      108
+    ],
+    "pose_scale": 1
+  },
+  "palette_applies_to_poses": [
+    0,
+    1,
+    2
+  ]
+}

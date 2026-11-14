@@ -1,0 +1,430 @@
+{
+  "schema": 1,
+  "id": "0-hl",
+  "game_name": "Bù Nhìn Rơm / Bù Nhìn Luyện Võ",
+  "status": {
+    "source_artwork": "user-selected-official-design",
+    "normalized_outputs": "review-required",
+    "unity_imported": false
+  },
+  "source": {
+    "file": "source/source.png",
+    "sha256": "80218e6d667d7d98a1c9fc2c8b3ec05b86ed9268e65ae1d56cc41b89db2bf815",
+    "size": [
+      2048,
+      683
+    ],
+    "mode": "RGB",
+    "origin": "user-supplied ChatGPT image; model/job unknown",
+    "received": "2026-11-12"
+  },
+  "density": 3,
+  "ppu": 96,
+  "canvas": [
+    200,
+    132
+  ],
+  "unity_pivot": [
+    0.5,
+    0
+  ],
+  "post_anchor_px": [
+    100,
+    128
+  ],
+  "visual_offset_from_bottom_px": [
+    0,
+    -4
+  ],
+  "normalization": {
+    "uniform_scale": 0.18,
+    "resampling": "nearest",
+    "rotate": false,
+    "recolor": false,
+    "white_background": "edge-connected min(RGB)>=240; 2px edge unmatting; binary alpha",
+    "noise_limit_source_pixels": 8
+  },
+  "poses": [
+    {
+      "pose": 0,
+      "state": "Idle",
+      "source_cell": [
+        0,
+        0,
+        600,
+        683
+      ],
+      "source_post_base": [
+        278,
+        655
+      ],
+      "visual_offset_px": [
+        0,
+        0
+      ],
+      "content_bbox": [
+        59,
+        14,
+        139,
+        128
+      ],
+      "foreground_components": [
+        {
+          "area": 112247,
+          "bbox": [
+            48,
+            18,
+            497,
+            655
+          ]
+        }
+      ],
+      "discarded_noise_components": 33,
+      "discarded_noise_pixels": 38,
+      "edge_unmatted_pixels": 2603,
+      "edge_removed_pixels": 3241,
+      "component_output_pixels": [
+        3534
+      ]
+    },
+    {
+      "pose": 1,
+      "state": "Hit",
+      "source_cell": [
+        600,
+        0,
+        1250,
+        683
+      ],
+      "source_post_base": [
+        896,
+        646
+      ],
+      "visual_offset_px": [
+        0,
+        0
+      ],
+      "content_bbox": [
+        61,
+        18,
+        147,
+        128
+      ],
+      "foreground_components": [
+        {
+          "area": 118073,
+          "bbox": [
+            81,
+            33,
+            530,
+            646
+          ]
+        },
+        {
+          "area": 1027,
+          "bbox": [
+            505,
+            260,
+            560,
+            301
+          ]
+        },
+        {
+          "area": 984,
+          "bbox": [
+            455,
+            147,
+            507,
+            186
+          ]
+        },
+        {
+          "area": 781,
+          "bbox": [
+            494,
+            335,
+            544,
+            359
+          ]
+        }
+      ],
+      "discarded_noise_components": 52,
+      "discarded_noise_pixels": 62,
+      "edge_unmatted_pixels": 3274,
+      "edge_removed_pixels": 4364,
+      "component_output_pixels": [
+        3700,
+        28,
+        26,
+        21
+      ]
+    },
+    {
+      "pose": 2,
+      "state": "Break",
+      "source_cell": [
+        1250,
+        0,
+        2048,
+        683
+      ],
+      "source_post_base": [
+        1413,
+        628
+      ],
+      "visual_offset_px": [
+        -24,
+        -5
+      ],
+      "content_bbox": [
+        58,
+        13,
+        178,
+        123
+      ],
+      "foreground_components": [
+        {
+          "area": 146820,
+          "bbox": [
+            141,
+            16,
+            659,
+            629
+          ]
+        },
+        {
+          "area": 2067,
+          "bbox": [
+            95,
+            253,
+            168,
+            321
+          ]
+        },
+        {
+          "area": 1777,
+          "bbox": [
+            379,
+            537,
+            445,
+            607
+          ]
+        },
+        {
+          "area": 1494,
+          "bbox": [
+            237,
+            92,
+            317,
+            126
+          ]
+        },
+        {
+          "area": 1373,
+          "bbox": [
+            625,
+            236,
+            698,
+            278
+          ]
+        },
+        {
+          "area": 1324,
+          "bbox": [
+            63,
+            377,
+            114,
+            434
+          ]
+        },
+        {
+          "area": 1135,
+          "bbox": [
+            667,
+            289,
+            731,
+            330
+          ]
+        },
+        {
+          "area": 906,
+          "bbox": [
+            631,
+            106,
+            691,
+            128
+          ]
+        },
+        {
+          "area": 903,
+          "bbox": [
+            487,
+            486,
+            542,
+            513
+          ]
+        },
+        {
+          "area": 533,
+          "bbox": [
+            353,
+            127,
+            388,
+            160
+          ]
+        },
+        {
+          "area": 245,
+          "bbox": [
+            160,
+            305,
+            177,
+            327
+          ]
+        }
+      ],
+      "discarded_noise_components": 91,
+      "discarded_noise_pixels": 107,
+      "edge_unmatted_pixels": 6004,
+      "edge_removed_pixels": 7984,
+      "component_output_pixels": [
+        4560,
+        57,
+        47,
+        41,
+        38,
+        39,
+        29,
+        23,
+        24,
+        13,
+        4
+      ]
+    }
+  ],
+  "actions": {
+    "Idle": {
+      "poses": [
+        0
+      ],
+      "status": "source"
+    },
+    "Hit": {
+      "poses": [
+        0,
+        1,
+        0
+      ],
+      "status": "source poses reused"
+    },
+    "Break": {
+      "poses": [
+        0,
+        1,
+        2
+      ],
+      "status": "source poses reused"
+    },
+    "Broken": {
+      "poses": [
+        2
+      ],
+      "status": "held source; not a straw pile"
+    },
+    "Move": {
+      "poses": [],
+      "status": "N/A stationary target"
+    },
+    "Attack": {
+      "poses": [],
+      "status": "N/A no attack"
+    }
+  },
+  "missing": [
+    "Fully collapsed straw-pile raster",
+    "Separate recoil recovery raster; idle reused"
+  ],
+  "review": {
+    "sample_ms": 100,
+    "samples_per_facing": 48,
+    "facing": [
+      "source",
+      "mirror"
+    ],
+    "duration_ms": 9600,
+    "loop": "orientation/review reset only, no respawn logic",
+    "combat": "target receives two illustrative hits; no gameplay HP/damage/reward/skill rules",
+    "impact_socket_idle_px": [
+      100,
+      62
+    ],
+    "borrowed_demo": {
+      "player": "NSO A1/head23; sword12/paint0, bow14/paint16",
+      "impact": "NSO effect50 IDs997/288",
+      "arrow": "NSO arrow1 sprites264/265/266",
+      "rights": "third-party rights unverified; review-only; not Huyen Lo original art"
+    }
+  },
+  "outputs": {
+    "sprites/0_hl_0.png": {
+      "file": "sprites/0_hl_0.png",
+      "sha256": "b3bf5b998cec36f9ab2b6edf88061be81be28506910adc88451b6c95388c113b",
+      "size": [
+        200,
+        132
+      ],
+      "frames": 1,
+      "duration_ms": 0
+    },
+    "sprites/0_hl_1.png": {
+      "file": "sprites/0_hl_1.png",
+      "sha256": "b311527d04f5f01e99947ed7ff483fb1b68b87ed77085f1c18437f687292f827",
+      "size": [
+        200,
+        132
+      ],
+      "frames": 1,
+      "duration_ms": 0
+    },
+    "sprites/0_hl_2.png": {
+      "file": "sprites/0_hl_2.png",
+      "sha256": "40212e6197c25d1e60957e20e996daabba388e310af7a3d8ae679a385696af16",
+      "size": [
+        200,
+        132
+      ],
+      "frames": 1,
+      "duration_ms": 0
+    },
+    "study/0-hl-frames.png": {
+      "file": "study/0-hl-frames.png",
+      "sha256": "9cd6984b21b0f496cc5b76b7db55a6ca7fb7ecd6afa42f2a48951d81cfaedf68",
+      "size": [
+        1230,
+        232
+      ],
+      "frames": 1,
+      "duration_ms": 0
+    },
+    "study/0-hl-actions.gif": {
+      "file": "study/0-hl-actions.gif",
+      "sha256": "5a31fff379dcf16b7386c0fae1b8c10f5600c1fc2c5e7175cc194ab88e6e139b",
+      "size": [
+        820,
+        696
+      ],
+      "frames": 6,
+      "duration_ms": 9600
+    },
+    "study/0-hl-combat.gif": {
+      "file": "study/0-hl-combat.gif",
+      "sha256": "b11ce7f4b6b1175065b06d6c59f5111be6110db912e2d66c60de119a4abc89e4",
+      "size": [
+        2000,
+        620
+      ],
+      "frames": 62,
+      "duration_ms": 9600
+    }
+  }
+}

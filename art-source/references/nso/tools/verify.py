@@ -28,6 +28,22 @@ def main():
     mob_study.verify(study)
     asset_paths.update(entry["file"] for entry in study["assets"].values())
     asset_paths.update(entry["file"] for entry in study["ranged_assets"].values())
+    if "53-hl" in study.get("artwork_variants", {}):
+        import mob_53_hl
+        remake = mob_53_hl.verify()
+        asset_paths.update(entry["file"] for entry in remake["assets"].values())
+    if "131-hl" in study.get("artwork_variants", {}):
+        import mob_131_hl
+        remake = mob_131_hl.verify()
+        asset_paths.update(entry["file"] for entry in remake["assets"].values())
+    if "134-hl" in study.get("artwork_variants", {}):
+        import mob_134_hl
+        remake = mob_134_hl.verify()
+        asset_paths.update(entry["file"] for entry in remake["assets"].values())
+    if "178-hl" in study.get("artwork_variants", {}):
+        import mob_178_hl
+        remake = mob_178_hl.verify()
+        asset_paths.update(entry["file"] for entry in remake["assets"].values())
     assert asset_paths == {str(p.relative_to(HERE)) for p in (HERE / "assets").rglob("*.png")}
     print(f"PASS {len(asset_paths)} selected source PNGs: hashes, dimensions, provenance, no extra/missing files")
     assert data["density"] == data["coordinate_scale"] == 3

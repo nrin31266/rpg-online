@@ -6926,5 +6926,27 @@
       "141": "A1",
       "204": "A7"
     }
+  },
+  "artwork_variants": {
+    "53-hl": {
+      "manifest": "../../work/mobs/53_hl/manifest.json",
+      "status": "draft-unreviewed",
+      "note": "User-supplied AI remake referencing NSO; separate provenance, not a roster entry or original NSO asset."
+    },
+    "131-hl": {
+      "manifest": "../../work/mobs/131_hl/manifest.json",
+      "status": "draft-unreviewed",
+      "note": "User-supplied AI remake referencing NSO 131; separate provenance, not a roster entry or original NSO asset."
+    },
+    "134-hl": {
+      "manifest": "../../work/mobs/134_hl/manifest.json",
+      "status": "draft-unreviewed",
+      "note": "User-supplied AI remake referencing NSO134; separate flying artwork, not a roster entry or original NSO asset."
+    },
+    "178-hl": {
+      "manifest": "../../work/mobs/178_hl/manifest.json",
+      "status": "draft-unreviewed",
+      "note": "User-supplied AI remake referencing NSO178; three-phase run, separate provenance, not a roster entry or original NSO asset."
+    }
   }
 }

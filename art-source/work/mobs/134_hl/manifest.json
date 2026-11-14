@@ -1,0 +1,526 @@
+{
+  "schema": 1,
+  "id": "134-hl",
+  "status": "draft-unreviewed",
+  "origin": "user-supplied-ai-remake-referencing-nso",
+  "density": 3,
+  "canvas": [
+    144,
+    130
+  ],
+  "pivot": [
+    0.5,
+    0
+  ],
+  "source": {
+    "file": "../../../art/mods/134/source/source.png",
+    "size": [
+      2048,
+      703
+    ],
+    "sha256": "35846ed4fcc15a1f1ac93a9d9b7244d9df5c636c03a9f0ee2907cd82650972a3",
+    "author": "User-supplied AI remake; model/job unknown",
+    "reference": "NSO mob134",
+    "rights": "Reference rights unverified; not original NSO or wholly hand-drawn"
+  },
+  "normalization": {
+    "uniform_scale": 0.18,
+    "scale_basis": "Shared scale near old 92px vertical / 95px horizontal wing envelope; preserve new long thin wing proportions",
+    "source_cells": [
+      [
+        0,
+        0,
+        440,
+        703
+      ],
+      [
+        440,
+        0,
+        1050,
+        703
+      ],
+      [
+        1080,
+        0,
+        1550,
+        703
+      ],
+      [
+        1600,
+        0,
+        2048,
+        703
+      ]
+    ],
+    "source_body_roots_in_cell": [
+      [
+        237,
+        460
+      ],
+      [
+        375,
+        449
+      ],
+      [
+        200,
+        488
+      ],
+      [
+        228,
+        460
+      ]
+    ],
+    "body_root_px": [
+      72,
+      102
+    ],
+    "particle_regions_in_cell": [
+      [],
+      [],
+      [],
+      [
+        [
+          72,
+          378,
+          94,
+          403
+        ],
+        [
+          356,
+          432,
+          378,
+          456
+        ],
+        [
+          371,
+          378,
+          393,
+          403
+        ]
+      ]
+    ],
+    "alpha_threshold": 128,
+    "palette_colors": 32,
+    "resampling": "nearest",
+    "padding_min_px": 3,
+    "anchor_method": "Authored abdomen/thorax root per pose; common output root, never wing bbox bottom or ground contact",
+    "expected_source_bboxes": [
+      [
+        39,
+        39,
+        424,
+        581
+      ],
+      [
+        22,
+        206,
+        571,
+        581
+      ],
+      [
+        54,
+        142,
+        421,
+        562
+      ],
+      [
+        31,
+        40,
+        418,
+        581
+      ]
+    ],
+    "expected_source_opaque_counts": [
+      109444,
+      90746,
+      91722,
+      110424
+    ]
+  },
+  "palette_hex": [
+    "1c0a23",
+    "2c1332",
+    "42203d",
+    "53334c",
+    "694b59",
+    "826565",
+    "a28a7b",
+    "c1ac91",
+    "ddc9aa",
+    "f9efd8",
+    "fcfbed",
+    "492353",
+    "632777",
+    "7b3090",
+    "9142a2",
+    "a75aaa",
+    "47698e",
+    "668ca9",
+    "8cb6ca",
+    "a6d2dd",
+    "b9e1e3",
+    "583a25",
+    "79532b",
+    "9d6e31",
+    "bc8839",
+    "d7a546",
+    "edbb59",
+    "ffce74",
+    "f9df9e",
+    "433039",
+    "715569",
+    "936d9b"
+  ],
+  "mob": {
+    "name": "Huyền Nhãn Phong",
+    "boss": 0,
+    "type": 4,
+    "type_fly": 0,
+    "n_img": 4,
+    "sprites": [],
+    "frames": [],
+    "move": [],
+    "attack": [],
+    "reference_for": "Huyền Nhãn Phong",
+    "game_level": 10,
+    "game_role": "normal",
+    "assets": [
+      "134_hl_0",
+      "134_hl_1",
+      "134_hl_2",
+      "134_hl_3"
+    ],
+    "region_alpha_cleanup": {},
+    "actions": {
+      "idle": {
+        "label": "Đứng / thở",
+        "mode": "loop",
+        "poses": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "basis": "remake-reuse-proposal",
+        "note": "Wing cycle1,1,0,0 plus vertical presentation bob; no footstep motion."
+      },
+      "move": {
+        "label": "Bay",
+        "mode": "loop",
+        "poses": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "basis": "remake-reuse-proposal",
+        "note": ""
+      },
+      "attack-a": {
+        "label": "Đánh A",
+        "mode": "once",
+        "poses": [
+          2
+        ],
+        "basis": "remake-reuse-proposal",
+        "note": "Pose2 from the new sheet is low-flight, reused as an attack proposal; no separate stinger strike raster."
+      },
+      "attack-b": {
+        "label": "Đánh B",
+        "mode": "none",
+        "poses": [],
+        "basis": "missing",
+        "note": "Không có nhánh B riêng."
+      },
+      "hit": {
+        "label": "Trúng đòn — hai ngữ cảnh",
+        "mode": "reaction",
+        "poses": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "basis": "remake-reuse-proposal",
+        "note": "Idle/Move: brief reaction pose, underlying phase continues. Attack: impact/flash on current action pose, no clock reset. Missing reaction pose uses overlay only.",
+        "reaction_pose": 3,
+        "attack_poses": [
+          2
+        ]
+      },
+      "death": {
+        "label": "Chết — bật / nảy / văng",
+        "mode": "ballistic",
+        "poses": [
+          3
+        ],
+        "basis": "remake-reuse-proposal",
+        "note": "Dummy Break and Boss bespoke death need authoring; normal uses opaque reaction pose with visual pop, one ledge bounce and fall out. Timing/path are review only, not source physics or gameplay."
+      }
+    },
+    "rendered_pose_count": 4,
+    "unique_composed_pixels": 4,
+    "review_sample_count": 96,
+    "review_period_samples": 48,
+    "game_name": "Huyền Nhãn Phong"
+  },
+  "binding": {
+    "kind": "projectile",
+    "near_distance": 100,
+    "projectile_scale": 2,
+    "muzzle": [
+      25,
+      -20
+    ],
+    "hover": -60,
+    "lean": 0
+  },
+  "target_outfit": "default",
+  "release_pose": 2,
+  "release_socket_px": [
+    97,
+    110
+  ],
+  "presentation_bob_px": [
+    0,
+    -1,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    1
+  ],
+  "assets": {
+    "134_hl_0": {
+      "file": "../../../art/mods/134/sprites/134_hl_0.png",
+      "sha256": "ff02636fcdf75ed4ea6684be258f4a9508db822a66a943d35433f3787d5d601e",
+      "size": [
+        144,
+        130
+      ],
+      "frames": 1,
+      "duration_ms": 0
+    },
+    "134_hl_1": {
+      "file": "../../../art/mods/134/sprites/134_hl_1.png",
+      "sha256": "31a7e61ab83cc637ec533b046cb1248c48cb8336e922885816ae3e15144ca5f8",
+      "size": [
+        144,
+        130
+      ],
+      "frames": 1,
+      "duration_ms": 0
+    },
+    "134_hl_2": {
+      "file": "../../../art/mods/134/sprites/134_hl_2.png",
+      "sha256": "7481eeea4f2f6d08844cbb810e7a911348a4be8a087f458ff8aa969a002c117f",
+      "size": [
+        144,
+        130
+      ],
+      "frames": 1,
+      "duration_ms": 0
+    },
+    "134_hl_3": {
+      "file": "../../../art/mods/134/sprites/134_hl_3.png",
+      "sha256": "6ba3ad0ccb8a7fafa1a82342252fd51955cf429b7c2e7e65bcae8455e0203e26",
+      "size": [
+        144,
+        130
+      ],
+      "frames": 1,
+      "duration_ms": 0
+    }
+  },
+  "outputs": {
+    "134-hl-frames.png": {
+      "file": "../../../art/mods/134/study/134-hl-frames.png",
+      "sha256": "879f01e7d29783c9e24f6d29cd67738125c90e94f18ee0e26d0fdafea54ea667",
+      "size": [
+        1640,
+        254
+      ],
+      "frames": 1,
+      "duration_ms": 0
+    },
+    "134-hl-actions.gif": {
+      "file": "../../../art/mods/134/study/134-hl-actions.gif",
+      "sha256": "46a37c0d1e60662953ac7524aacd0f3638eeddd25e8a04265adb7d7cba6e0faf",
+      "size": [
+        820,
+        1290
+      ],
+      "frames": 88,
+      "duration_ms": 9600
+    },
+    "134-hl-combat.gif": {
+      "file": "../../../art/mods/134/study/134-hl-combat.gif",
+      "sha256": "f418f441fd0d253bb55c8e32d479b334622b9eecc2e89b4f1373b6198660c2b7",
+      "size": [
+        2000,
+        620
+      ],
+      "frames": 62,
+      "duration_ms": 8000
+    }
+  },
+  "extraction": [
+    {
+      "pose": 0,
+      "source_cell": [
+        0,
+        0,
+        440,
+        703
+      ],
+      "source_bbox_in_cell": [
+        39,
+        39,
+        424,
+        581
+      ],
+      "source_body_root_in_cell": [
+        237,
+        460
+      ],
+      "resized_size": [
+        69,
+        98
+      ],
+      "local_body_root_px": [
+        35,
+        76
+      ],
+      "paste_px": [
+        37,
+        26
+      ],
+      "content_bbox_px": [
+        37,
+        26,
+        106,
+        124
+      ],
+      "removed_detached_pixels": 0,
+      "nearest_rounding_aspect_error": 0.008799363901404789
+    },
+    {
+      "pose": 1,
+      "source_cell": [
+        440,
+        0,
+        1050,
+        703
+      ],
+      "source_bbox_in_cell": [
+        22,
+        206,
+        571,
+        581
+      ],
+      "source_body_root_in_cell": [
+        375,
+        449
+      ],
+      "resized_size": [
+        99,
+        68
+      ],
+      "local_body_root_px": [
+        64,
+        44
+      ],
+      "paste_px": [
+        8,
+        58
+      ],
+      "content_bbox_px": [
+        8,
+        58,
+        107,
+        126
+      ],
+      "removed_detached_pixels": 0,
+      "nearest_rounding_aspect_error": 0.005544840887174551
+    },
+    {
+      "pose": 2,
+      "source_cell": [
+        1080,
+        0,
+        1550,
+        703
+      ],
+      "source_bbox_in_cell": [
+        54,
+        142,
+        421,
+        562
+      ],
+      "source_body_root_in_cell": [
+        200,
+        488
+      ],
+      "resized_size": [
+        66,
+        76
+      ],
+      "local_body_root_px": [
+        26,
+        63
+      ],
+      "paste_px": [
+        46,
+        39
+      ],
+      "content_bbox_px": [
+        46,
+        39,
+        112,
+        115
+      ],
+      "removed_detached_pixels": 0,
+      "nearest_rounding_aspect_error": 0.006166642764950492
+    },
+    {
+      "pose": 3,
+      "source_cell": [
+        1600,
+        0,
+        2048,
+        703
+      ],
+      "source_bbox_in_cell": [
+        31,
+        40,
+        418,
+        581
+      ],
+      "source_body_root_in_cell": [
+        228,
+        460
+      ],
+      "resized_size": [
+        70,
+        97
+      ],
+      "local_body_root_px": [
+        36,
+        75
+      ],
+      "paste_px": [
+        36,
+        27
+      ],
+      "content_bbox_px": [
+        36,
+        27,
+        106,
+        124
+      ],
+      "removed_detached_pixels": 0,
+      "nearest_rounding_aspect_error": 0.008817496470337582
+    }
+  ]
+}

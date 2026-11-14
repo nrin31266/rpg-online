@@ -25,7 +25,10 @@ AIM_OFFSETS = {0: (0, -45), 53: (-12, -21), 178: (-36, -36), 134: (-9, -36)}
 # Review correction: source wolf cycle 0..4 mixes reaction/death 4 into locomotion.
 MOB_CYCLES = {0: (0, 0, 0, 0), 53: (1, 1, 0, 0), 178: (0, 1, 2, 3), 134: (1, 1, 0, 0)}
 BG = "#202633"
-FONT = ImageFont.truetype("/usr/share/fonts/dejavu-sans-fonts/DejaVuSans.ttf", 15)
+try:
+    FONT = ImageFont.truetype("/usr/share/fonts/dejavu-sans-fonts/DejaVuSans.ttf", 15)
+except OSError:
+    FONT = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 15)
 SOURCES, EXCEPTIONS, OUTPUTS, MASTERS, ASSETS = {}, {}, {}, {}, {}
 TEMPLATES = {}
 UNPAINTED = {}

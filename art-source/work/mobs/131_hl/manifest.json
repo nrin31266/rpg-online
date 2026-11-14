@@ -1,0 +1,385 @@
+{
+  "schema": 1,
+  "id": "131-hl",
+  "status": "draft-unreviewed",
+  "origin": "user-supplied-ai-remake-referencing-nso",
+  "density": 3,
+  "canvas": [
+    132,
+    96
+  ],
+  "pivot": [
+    0.5,
+    0
+  ],
+  "source": {
+    "file": "../../../art/mods/131/source/source.png",
+    "size": [
+      2048,
+      682
+    ],
+    "sha256": "f117c25e49c97bd2c7ae10d452f22c6aec7b7118b030695a8945a0d354b1baf0",
+    "author": "User-supplied AI remake; model/job unknown",
+    "reference": "NSO mob 131",
+    "rights": "NSO reference rights unverified; not original NSO or wholly hand-drawn"
+  },
+  "normalization": {
+    "uniform_scale": 0.19151725234682407,
+    "scale_basis": "sqrt(sum original 131 opaque pixels / sum cleaned source opaque pixels); one scale for all poses",
+    "source_cells": [
+      [
+        0,
+        0,
+        683,
+        682
+      ],
+      [
+        683,
+        0,
+        1366,
+        682
+      ],
+      [
+        1366,
+        0,
+        2048,
+        682
+      ]
+    ],
+    "common_crop_in_cell": [
+      38,
+      129,
+      634,
+      566
+    ],
+    "source_root_px": [
+      324,
+      566
+    ],
+    "contact_px": [
+      66,
+      93
+    ],
+    "alpha_threshold": 128,
+    "palette_colors": 32,
+    "resampling": "nearest",
+    "padding_min_px": 3,
+    "anchor_method": "standing pose ground support defines shared cell root; never recenter on moving foot or tail"
+  },
+  "palette_hex": [
+    "051a02",
+    "0a2304",
+    "102f07",
+    "18390c",
+    "244910",
+    "345819",
+    "486728",
+    "5d7c32",
+    "718c3a",
+    "879c40",
+    "9aac49",
+    "b0bf60",
+    "d0df8e",
+    "527439",
+    "71964b",
+    "91b36d",
+    "b9d2a0",
+    "cce8bd",
+    "e1efd2",
+    "6c7657",
+    "8f9571",
+    "aeb38d",
+    "c7c8a0",
+    "e3ddba",
+    "faf3d5",
+    "ad6b26",
+    "e6a34b",
+    "ffce7c",
+    "4f110d",
+    "8b2115",
+    "c33d19",
+    "ee6b35"
+  ],
+  "mob": {
+    "name": "Trúc Giáp Thú",
+    "boss": 0,
+    "type": 1,
+    "type_fly": 0,
+    "n_img": 3,
+    "sprites": [],
+    "frames": [],
+    "move": [],
+    "attack": [],
+    "reference_for": "Trúc Giáp Thú",
+    "game_level": 8,
+    "game_role": "normal",
+    "assets": [
+      "131_hl_0",
+      "131_hl_1",
+      "131_hl_2"
+    ],
+    "region_alpha_cleanup": {},
+    "actions": {
+      "idle": {
+        "label": "Đứng / thở",
+        "mode": "loop",
+        "poses": [
+          0
+        ],
+        "basis": "remake-reuse-proposal",
+        "note": ""
+      },
+      "move": {
+        "label": "Di chuyển",
+        "mode": "loop",
+        "poses": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "basis": "remake-reuse-proposal",
+        "note": ""
+      },
+      "attack-a": {
+        "label": "Đánh A",
+        "mode": "once",
+        "poses": [
+          0
+        ],
+        "basis": "remake-reuse-proposal",
+        "note": "Nguồn reuse pose; chưa có windup/release riêng."
+      },
+      "attack-b": {
+        "label": "Đánh B",
+        "mode": "none",
+        "poses": [],
+        "basis": "missing",
+        "note": "Không có nhánh B riêng."
+      },
+      "hit": {
+        "label": "Trúng đòn — hai ngữ cảnh",
+        "mode": "reaction",
+        "poses": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "basis": "remake-reuse-proposal",
+        "note": "Idle/Move: brief reaction pose, underlying phase continues. Attack: impact/flash on current action pose, no clock reset. Missing reaction pose uses overlay only.",
+        "reaction_pose": 2,
+        "attack_poses": [
+          0
+        ]
+      },
+      "death": {
+        "label": "Chết — bật / nảy / văng",
+        "mode": "ballistic",
+        "poses": [
+          2
+        ],
+        "basis": "remake-reuse-proposal",
+        "note": "Dummy Break and Boss bespoke death need authoring; normal uses opaque reaction pose with visual pop, one ledge bounce and fall out. Timing/path are review only, not source physics or gameplay."
+      }
+    },
+    "rendered_pose_count": 3,
+    "unique_composed_pixels": 3,
+    "review_sample_count": 96,
+    "review_period_samples": 48,
+    "game_name": "Trúc Giáp Thú"
+  },
+  "binding": {
+    "kind": "projectile",
+    "near_distance": 110,
+    "projectile_scale": 2,
+    "muzzle": [
+      53,
+      -52
+    ],
+    "hover": 0,
+    "lean": 0
+  },
+  "target_outfit": "A7",
+  "release_socket_px": [
+    119,
+    44
+  ],
+  "assets": {
+    "131_hl_0": {
+      "file": "../../../art/mods/131/sprites/131_hl_0.png",
+      "sha256": "662fcae4e4e4f0373a2c530dbe90bc920477145358453e776154c8d8ab6c73e6",
+      "size": [
+        132,
+        96
+      ],
+      "frames": 1,
+      "duration_ms": 0
+    },
+    "131_hl_1": {
+      "file": "../../../art/mods/131/sprites/131_hl_1.png",
+      "sha256": "74f4b7923fa41213d99d23cc7f9b1a62c87c02b3c7487bbb26a40ec3ffa53b57",
+      "size": [
+        132,
+        96
+      ],
+      "frames": 1,
+      "duration_ms": 0
+    },
+    "131_hl_2": {
+      "file": "../../../art/mods/131/sprites/131_hl_2.png",
+      "sha256": "58d71f6f53304f01f507bae0d0dae8b2ef16c39f2ea19dc07456550b0ca9e0d3",
+      "size": [
+        132,
+        96
+      ],
+      "frames": 1,
+      "duration_ms": 0
+    }
+  },
+  "outputs": {
+    "131-hl-frames.png": {
+      "file": "../../../art/mods/131/study/131-hl-frames.png",
+      "sha256": "085b68f1074a4a65d794c5bc70780a27e2cccf10b71bb9352cc8665d64cf1d4c",
+      "size": [
+        1230,
+        220
+      ],
+      "frames": 1,
+      "duration_ms": 0
+    },
+    "131-hl-actions.gif": {
+      "file": "../../../art/mods/131/study/131-hl-actions.gif",
+      "sha256": "81911f6d293835a108dcb3e727b221e66754330fb75c0a74715b6eaab08f554b",
+      "size": [
+        820,
+        1188
+      ],
+      "frames": 84,
+      "duration_ms": 9600
+    },
+    "131-hl-combat.gif": {
+      "file": "../../../art/mods/131/study/131-hl-combat.gif",
+      "sha256": "7256e5dc66b69eec258485c0e9f05830011070adf1ed568e14780118412f6236",
+      "size": [
+        2000,
+        620
+      ],
+      "frames": 50,
+      "duration_ms": 8000
+    }
+  },
+  "extraction": [
+    {
+      "pose": 0,
+      "source_cell": [
+        0,
+        0,
+        683,
+        682
+      ],
+      "source_bbox_in_cell": [
+        46,
+        129,
+        626,
+        566
+      ],
+      "removed_detached_pixels": 0,
+      "common_crop_in_cell": [
+        38,
+        129,
+        634,
+        566
+      ],
+      "resized_crop_size": [
+        114,
+        84
+      ],
+      "paste_px": [
+        11,
+        9
+      ],
+      "content_bbox_px": [
+        13,
+        9,
+        123,
+        93
+      ],
+      "nearest_rounding_aspect_error": 0.0049137104506231655
+    },
+    {
+      "pose": 1,
+      "source_cell": [
+        683,
+        0,
+        1366,
+        682
+      ],
+      "source_bbox_in_cell": [
+        38,
+        139,
+        634,
+        566
+      ],
+      "removed_detached_pixels": 0,
+      "common_crop_in_cell": [
+        38,
+        129,
+        634,
+        566
+      ],
+      "resized_crop_size": [
+        114,
+        84
+      ],
+      "paste_px": [
+        11,
+        9
+      ],
+      "content_bbox_px": [
+        11,
+        11,
+        125,
+        93
+      ],
+      "nearest_rounding_aspect_error": 0.0049137104506231655
+    },
+    {
+      "pose": 2,
+      "source_cell": [
+        1366,
+        0,
+        2048,
+        682
+      ],
+      "source_bbox_in_cell": [
+        42,
+        137,
+        634,
+        566
+      ],
+      "removed_detached_pixels": 0,
+      "common_crop_in_cell": [
+        38,
+        129,
+        634,
+        566
+      ],
+      "resized_crop_size": [
+        114,
+        84
+      ],
+      "paste_px": [
+        11,
+        9
+      ],
+      "content_bbox_px": [
+        12,
+        11,
+        125,
+        93
+      ],
+      "nearest_rounding_aspect_error": 0.0049137104506231655
+    }
+  ]
+}

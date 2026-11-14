@@ -1,0 +1,595 @@
+{
+  "schema": 1,
+  "id": "178-hl",
+  "status": "draft-unreviewed",
+  "origin": "user-supplied-ai-remake-referencing-nso",
+  "density": 3,
+  "canvas": [
+    200,
+    96
+  ],
+  "pivot": [
+    0.5,
+    0
+  ],
+  "source": {
+    "file": "../../../art/mods/178/source/source.png",
+    "size": [
+      2048,
+      682
+    ],
+    "sha256": "281bb85c7c44ae27dfdb30fa661fcacd7f0fc663b06a40fe1c356690febaa543",
+    "author": "User-supplied AI remake; model/job unknown",
+    "reference": "NSO mob178",
+    "rights": "Reference rights unverified; not original NSO or wholly hand-drawn"
+  },
+  "normalization": {
+    "uniform_scale": 0.38,
+    "scale_basis": "Common scale near old visible150×70–76 stride envelope and opaque area; no leg deformation",
+    "source_cells": [
+      [
+        0,
+        0,
+        392,
+        682
+      ],
+      [
+        392,
+        0,
+        798,
+        682
+      ],
+      [
+        798,
+        0,
+        1228,
+        682
+      ],
+      [
+        1228,
+        0,
+        1645,
+        682
+      ],
+      [
+        1645,
+        0,
+        2048,
+        682
+      ]
+    ],
+    "source_ground_roots_in_cell": [
+      [
+        200,
+        457
+      ],
+      [
+        228,
+        457
+      ],
+      [
+        242,
+        457
+      ],
+      [
+        232,
+        457
+      ],
+      [
+        235,
+        457
+      ]
+    ],
+    "common_crop_relative_to_ground_root": [
+      -245,
+      -215,
+      190,
+      0
+    ],
+    "ground_root_px": [
+      100,
+      93
+    ],
+    "expected_source_bboxes": [
+      [
+        15,
+        253,
+        382,
+        457
+      ],
+      [
+        11,
+        253,
+        398,
+        457
+      ],
+      [
+        7,
+        253,
+        419,
+        441
+      ],
+      [
+        11,
+        260,
+        408,
+        457
+      ],
+      [
+        9,
+        260,
+        392,
+        457
+      ]
+    ],
+    "expected_source_opaque_counts": [
+      46330,
+      38850,
+      40536,
+      42158,
+      44239
+    ],
+    "alpha_threshold": 128,
+    "palette_colors": 32,
+    "resampling": "nearest",
+    "padding_min_px": 3,
+    "anchor_method": "Fixed authored torso X / source ground Y457; common transform, preserve airborne stride rather than recenter by paws or tail"
+  },
+  "palette_hex": [
+    "0d1424",
+    "152237",
+    "1c2d46",
+    "233b50",
+    "2a4855",
+    "355c67",
+    "426e77",
+    "557f88",
+    "253854",
+    "33496a",
+    "435c7c",
+    "58718c",
+    "71899d",
+    "8da2b1",
+    "a9bbc8",
+    "c6d3dc",
+    "e2e8eb",
+    "f6f2e6",
+    "658f89",
+    "83b6a7",
+    "a5d0b4",
+    "c3e1c2",
+    "58425b",
+    "866a81",
+    "b997a5",
+    "dabdc4",
+    "70531c",
+    "a27c24",
+    "dca828",
+    "ffca4c",
+    "f8dc82",
+    "090e19"
+  ],
+  "mob": {
+    "name": "Sương Lang",
+    "boss": 0,
+    "type": 1,
+    "type_fly": 0,
+    "n_img": 5,
+    "sprites": [],
+    "frames": [],
+    "move": [],
+    "attack": [],
+    "reference_for": "Sương Lang",
+    "game_level": 4,
+    "game_role": "normal",
+    "assets": [
+      "178_hl_0",
+      "178_hl_1",
+      "178_hl_2",
+      "178_hl_3",
+      "178_hl_4"
+    ],
+    "region_alpha_cleanup": {},
+    "actions": {
+      "idle": {
+        "label": "Đứng / thở",
+        "mode": "loop",
+        "poses": [
+          0
+        ],
+        "basis": "remake-reuse-proposal",
+        "note": ""
+      },
+      "move": {
+        "label": "Di chuyển",
+        "mode": "loop",
+        "poses": [
+          1,
+          2,
+          3
+        ],
+        "basis": "remake-reuse-proposal",
+        "note": "Three real run phases1→2→3, preserving authored leg anatomy and the extended airborne phase; reaction4 excluded."
+      },
+      "attack-a": {
+        "label": "Đánh A",
+        "mode": "once",
+        "poses": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "basis": "remake-reuse-proposal",
+        "note": "Reuse1,1,0,0 from the source mapping; no separate bite/windup/release raster."
+      },
+      "attack-b": {
+        "label": "Đánh B",
+        "mode": "none",
+        "poses": [],
+        "basis": "missing",
+        "note": "Không có nhánh B riêng."
+      },
+      "hit": {
+        "label": "Trúng đòn — hai ngữ cảnh",
+        "mode": "reaction",
+        "poses": [
+          1,
+          2,
+          3
+        ],
+        "basis": "remake-reuse-proposal",
+        "note": "Idle/Move: brief reaction pose, underlying phase continues. Attack: impact/flash on current action pose, no clock reset. Missing reaction pose uses overlay only.",
+        "reaction_pose": 4,
+        "attack_poses": [
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      "death": {
+        "label": "Chết — bật / nảy / văng",
+        "mode": "ballistic",
+        "poses": [
+          4
+        ],
+        "basis": "remake-reuse-proposal",
+        "note": "Dummy Break and Boss bespoke death need authoring; normal uses opaque reaction pose with visual pop, one ledge bounce and fall out. Timing/path are review only, not source physics or gameplay."
+      }
+    },
+    "rendered_pose_count": 5,
+    "unique_composed_pixels": 5,
+    "review_sample_count": 96,
+    "review_period_samples": 48,
+    "game_name": "Sương Lang"
+  },
+  "binding": {
+    "kind": "projectile",
+    "near_distance": 110,
+    "projectile_scale": 3,
+    "muzzle": [
+      56,
+      -36
+    ],
+    "hover": 0,
+    "lean": 0
+  },
+  "target_outfit": "A1",
+  "release_pose": 1,
+  "release_socket_px": [
+    156,
+    60
+  ],
+  "assets": {
+    "178_hl_0": {
+      "file": "../../../art/mods/178/sprites/178_hl_0.png",
+      "sha256": "84718a4aabcbbaafcce41a8f7575b9ebf7bb094d9d4b8c1357bac86568a1e52a",
+      "size": [
+        200,
+        96
+      ],
+      "frames": 1,
+      "duration_ms": 0
+    },
+    "178_hl_1": {
+      "file": "../../../art/mods/178/sprites/178_hl_1.png",
+      "sha256": "99fe36d5f7c471d25cca76502e23f64826517d75912952df9345b3dbeb4e655b",
+      "size": [
+        200,
+        96
+      ],
+      "frames": 1,
+      "duration_ms": 0
+    },
+    "178_hl_2": {
+      "file": "../../../art/mods/178/sprites/178_hl_2.png",
+      "sha256": "2774698924042915a22271920b7c8469e56a798d6ebde78d6154aa4da4a4db57",
+      "size": [
+        200,
+        96
+      ],
+      "frames": 1,
+      "duration_ms": 0
+    },
+    "178_hl_3": {
+      "file": "../../../art/mods/178/sprites/178_hl_3.png",
+      "sha256": "5336b9760c768cecbc400d3e9936fbde6bc86db002ce32f3641a109115df48f1",
+      "size": [
+        200,
+        96
+      ],
+      "frames": 1,
+      "duration_ms": 0
+    },
+    "178_hl_4": {
+      "file": "../../../art/mods/178/sprites/178_hl_4.png",
+      "sha256": "2b0d8a1804a64d73479900935fcbfda557d807b9ee5247a9a062252ab4848a11",
+      "size": [
+        200,
+        96
+      ],
+      "frames": 1,
+      "duration_ms": 0
+    }
+  },
+  "outputs": {
+    "178-hl-frames.png": {
+      "file": "../../../art/mods/178/study/178-hl-frames.png",
+      "sha256": "5dc35beb18925137fbc0a106b8dae64106290128afe58eee01c1914793092966",
+      "size": [
+        1640,
+        440
+      ],
+      "frames": 1,
+      "duration_ms": 0
+    },
+    "178-hl-actions.gif": {
+      "file": "../../../art/mods/178/study/178-hl-actions.gif",
+      "sha256": "7932bb88ba666c55b067e2fc3317b5b37b5c9ae153e1fe77082fc1fbd11e40ba",
+      "size": [
+        820,
+        1188
+      ],
+      "frames": 96,
+      "duration_ms": 9600
+    },
+    "178-hl-combat.gif": {
+      "file": "../../../art/mods/178/study/178-hl-combat.gif",
+      "sha256": "0dbaf67595391dd23ac2300ca3d4c1bc4532c06a1a12d9defa71f8b1a2077608",
+      "size": [
+        2000,
+        620
+      ],
+      "frames": 50,
+      "duration_ms": 8000
+    }
+  },
+  "extraction": [
+    {
+      "pose": 0,
+      "source_cell": [
+        0,
+        0,
+        392,
+        682
+      ],
+      "source_bbox_in_cell": [
+        15,
+        253,
+        382,
+        457
+      ],
+      "source_ground_root_in_cell": [
+        200,
+        457
+      ],
+      "source_crop_in_cell": [
+        -45,
+        242,
+        390,
+        457
+      ],
+      "resized_crop_size": [
+        165,
+        82
+      ],
+      "local_ground_root_px": [
+        93,
+        82
+      ],
+      "paste_px": [
+        7,
+        11
+      ],
+      "content_bbox_px": [
+        30,
+        15,
+        169,
+        93
+      ],
+      "removed_detached_pixels": 0,
+      "nearest_rounding_aspect_error": 0.005466778805719108
+    },
+    {
+      "pose": 1,
+      "source_cell": [
+        392,
+        0,
+        798,
+        682
+      ],
+      "source_bbox_in_cell": [
+        11,
+        253,
+        398,
+        457
+      ],
+      "source_ground_root_in_cell": [
+        228,
+        457
+      ],
+      "source_crop_in_cell": [
+        -17,
+        242,
+        418,
+        457
+      ],
+      "resized_crop_size": [
+        165,
+        82
+      ],
+      "local_ground_root_px": [
+        93,
+        82
+      ],
+      "paste_px": [
+        7,
+        11
+      ],
+      "content_bbox_px": [
+        18,
+        15,
+        164,
+        93
+      ],
+      "removed_detached_pixels": 0,
+      "nearest_rounding_aspect_error": 0.005466778805719108
+    },
+    {
+      "pose": 2,
+      "source_cell": [
+        798,
+        0,
+        1228,
+        682
+      ],
+      "source_bbox_in_cell": [
+        7,
+        253,
+        419,
+        441
+      ],
+      "source_ground_root_in_cell": [
+        242,
+        457
+      ],
+      "source_crop_in_cell": [
+        -3,
+        242,
+        432,
+        457
+      ],
+      "resized_crop_size": [
+        165,
+        82
+      ],
+      "local_ground_root_px": [
+        93,
+        82
+      ],
+      "paste_px": [
+        7,
+        11
+      ],
+      "content_bbox_px": [
+        11,
+        15,
+        167,
+        87
+      ],
+      "removed_detached_pixels": 0,
+      "nearest_rounding_aspect_error": 0.005466778805719108
+    },
+    {
+      "pose": 3,
+      "source_cell": [
+        1228,
+        0,
+        1645,
+        682
+      ],
+      "source_bbox_in_cell": [
+        11,
+        260,
+        408,
+        457
+      ],
+      "source_ground_root_in_cell": [
+        232,
+        457
+      ],
+      "source_crop_in_cell": [
+        -13,
+        242,
+        422,
+        457
+      ],
+      "resized_crop_size": [
+        165,
+        82
+      ],
+      "local_ground_root_px": [
+        93,
+        82
+      ],
+      "paste_px": [
+        7,
+        11
+      ],
+      "content_bbox_px": [
+        16,
+        18,
+        167,
+        93
+      ],
+      "removed_detached_pixels": 0,
+      "nearest_rounding_aspect_error": 0.005466778805719108
+    },
+    {
+      "pose": 4,
+      "source_cell": [
+        1645,
+        0,
+        2048,
+        682
+      ],
+      "source_bbox_in_cell": [
+        9,
+        260,
+        392,
+        457
+      ],
+      "source_ground_root_in_cell": [
+        235,
+        457
+      ],
+      "source_crop_in_cell": [
+        -10,
+        242,
+        425,
+        457
+      ],
+      "resized_crop_size": [
+        165,
+        82
+      ],
+      "local_ground_root_px": [
+        93,
+        82
+      ],
+      "paste_px": [
+        7,
+        11
+      ],
+      "content_bbox_px": [
+        14,
+        18,
+        159,
+        93
+      ],
+      "removed_detached_pixels": 0,
+      "nearest_rounding_aspect_error": 0.005466778805719108
+    }
+  ]
+}
