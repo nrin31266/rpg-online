@@ -1,53 +1,43 @@
-# Artwork mob Huyền Lộ remake
+# Mob Huyền Lộ
 
-Khu vực lưu trữ chính thức artwork mob remake của Huyền Lộ. Sprite nguồn giữ nguyên theo bản đã duyệt; review có thể được dựng lại khi bổ sung pose.
-Mỗi ID có:
+Mở **[ảnh tổng](preview.png)** để xem tất cả pose ở native1×.
+Bù Nhìn giữ nguyên; bốn mob còn lại dùng **màu và pose Hit cũ**, Hit/Die chung PNG cuối.
 
-- `sprites/`: các pose PNG đã chuẩn hóa, giữ tên file, kích thước, màu, alpha và anchor.
-- `study/`: review `*-hl-frames.png`, `*-hl-actions.gif`, `*-hl-combat.gif`; đây là preview, chưa chắc là asset runtime Unity.
-- `source/source.png`: sheet remake độ phân giải cao do người dùng cung cấp, dùng làm nguồn hậu kỳ; không phải sprite runtime hoặc ảnh NSO gốc.
+![Các mob đang dùng](preview.png)
 
-| ID | Mob | Pose PNG | Review PNG/GIF | PNG nguồn |
-| --- | --- | ---: | ---: | ---: |
-| 0 | [Bù Nhìn Luyện Võ](0/README.md) | 3 | 3 | 1 |
-| 53 | Nấm Yêu | 4 | 3 | 2 |
-| 131 | [Trúc Giáp Thú](131/README.md) | 4 | 3 | 2 |
-| 134 | [Huyền Nhãn Phong](134/README.md) | 5 | 3 | 2 |
-| 178 | Sương Lang | 5 | 3 | 1 |
+| ID | Mob | Pose | Sheet | Actions | Combat |
+| --- | --- | ---: | --- | --- | --- |
+| 0 | [Bù Nhìn](0/README.md) | 3 | [PNG](0/study/0-hl-frames.png) | [GIF](0/study/0-hl-actions.gif) | [GIF](0/study/0-hl-combat.gif) |
+| 53 | [Nấm Yêu](53/README.md) | 3 | [PNG](53/study/53-hl-frames.png) | [GIF](53/study/53-hl-actions.gif) | [GIF](53/study/53-hl-combat.gif) |
+| 131 | [Trúc Giáp Thú](131/README.md) | 3 | [PNG](131/study/131-hl-frames.png) | [GIF](131/study/131-hl-actions.gif) | [GIF](131/study/131-hl-combat.gif) |
+| 134 | [Huyền Nhãn Phong](134/README.md) | 4 | [PNG](134/study/134-hl-frames.png) | [GIF](134/study/134-hl-actions.gif) | [GIF](134/study/134-hl-combat.gif) |
+| 178 | [Sương Lang](178/README.md) | 5 | [PNG](178/study/178-hl-frames.png) | [GIF](178/study/178-hl-actions.gif) | [GIF](178/study/178-hl-combat.gif) |
 
-Asset NSO gốc vẫn ở `art-source/references/nso/` và được giữ nguyên. Các bản ảnh remake trùng
-trong NSO và sheet nguồn cũ đã được xóa sau khi xác nhận SHA-256 trùng với bản chính ở đây.
-Không đưa các PNG NSO gốc như `53_0.png` vào khu vực này.
+Mỗi thư mục ID có cùng cấu trúc:
 
-Artwork là **AI remake tham khảo NSO do người dùng cung cấp**, hậu kỳ bằng Pillow; không phải
-NSO nguyên bản hoặc tranh hoàn toàn vẽ tay. Model/job chưa xác minh. Provenance, mapping và
-thông số neo gốc vẫn ở `art-source/work/mobs/{id}_hl/source.md` và `manifest.json` tương ứng.
-Riêng bộ 53 đã bổ sung **pose 3 chết được duyệt ngày 2026-11-12**: [metadata và lệnh dựng review hiện hành](53/README.md)
-ở ngay trong art/mods/53. `source/death.png` và `sprites/53_hl_3.png` giữ nguyên byte ảnh gửi;
-view transform cho review được khai báo riêng. Ba pose cũ không đổi. Metadata/builder cũ bên ngoài
-art/mods chưa biết pose này, không dùng chúng để ghi đè review bốn pose.
-Phần nhân vật mục tiêu, đạn và impact trong review còn dùng artwork tham khảo NSO;
-quyền bên thứ ba chưa xác minh. Không đổi quyền sử dụng khi tạo bản sao.
+```text
+<ID>/
+  sprites/       Pose PNG đang dùng
+  study/         3 file: frames.png, actions.gif, combat.gif (có prefix ID)
+  source/        Sheet nguồn để kiểm extraction
+  tools/         Builder và regression
+  manifest.json  Hash, palette/anchor và action mapping
+  README.md      Link xem nhanh của mob
+```
 
-Việc có file ở đây **không đồng nghĩa đã được duyệt để đưa vào gameplay**. Chưa tích hợp Unity,
-chưa đổi scene, prefab hoặc gameplay. Script remake đã chuyển sang đọc/ghi tại đây;
-script build/verify và manifest NSO gốc được giữ nguyên trong đợt dọn dẹp. Bộ Bù Nhìn hiện đã có
-nguồn, ba pose và review riêng tại `0/`.
+Đã xóa các ảnh so sánh, bản vẽ bị bỏ và báo cáo lịch sử không cần thiết.
+Chỉ giữ nguồn, pose, preview và script dựng lại bộ hiện hành.
+Không đổi ID hoặc tên PNG để tránh làm hỏng caller. Không còn Die riêng cho53/131/134;
+Sói dùng lại Hit4 cho Die, Bù Nhìn giữ bộ ba riêng hiện hành.
 
-Entry point cũ `mob_53_hl.py`, `mob_131_hl.py` và `mob_134_hl.py` hiện chuyển build/verify mặc định sang
-`53/tools/review.py`, `131/tools/review.py` và `134/tools/review.py`. Metadata trước khi bổ sung Death trong `art-source/work/`
-vẫn giữ nguyên để truy vết/kiểm extraction; không dùng hash review cũ để kiểm bộ Death mới.
-Kiểm thử storage đối chiếu ledger cùng các manifest cục bộ, không cố định 31 file và không
-đưa remake vào inventory NSO. Lượt đồng bộ main không dựng lại PNG/GIF.
-GIF review được lưu bằng Git LFS như các media art khác; byte file và timing giữ nguyên.
-
-`SHA256SUMS` là danh sách checksum đơn giản của các PNG/GIF được khai báo cho bốn bộ 53/131/134/178,
-đã cập nhật nguồn/pose death và review mới của bộ 53/131/134; bộ 0 quản lý hash trong manifest riêng.
-Đây không phải manifest pipeline hoặc danh mục
-tự quét toàn bộ art/mods. Kiểm từ root repository:
+Dựng lại bốn bộ và ảnh tổng bằng CLI đang có (giữ tên script cũ):
 
 ```sh
+python art/mods/53/tools/death_compare.py --build-all
+python art/mods/53/tools/death_compare.py --verify
 sha256sum -c art/mods/SHA256SUMS
 ```
 
-Chi tiết đối chiếu hash, danh sách bản trùng đã xóa và phần metadata giữ lại: [báo cáo dọn dẹp](CLEANUP.md).
+`SHA256SUMS` kiểm bốn bộ53/131/134/178 và ảnh tổng; bộ0 có manifest riêng.
+NSO media và characters giữ nguyên. Đây là artwork/review, chưa import Unity hoặc chứng minh
+hoàn thiện gameplay. Quyền tham khảo NSO và nhân vật mục tiêu trong GIF không thay đổi.

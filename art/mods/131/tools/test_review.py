@@ -18,46 +18,27 @@ class ArmoredBeastChecks(unittest.TestCase):
         cls.mob,cls.images,cls.origin = r.rig(cls.meta)
         cls.source = r.mob_study.load()['selection']['131']
 
-    def test_source_hash_old_poses_and_nearest_reproduction(self):
-        self.assertEqual(r.sha(r.HERE/'source/death.png'),r.SOURCE_SHA)
-        for i,digest in enumerate(r.OLD_SHA):
-            self.assertEqual(r.sha(r.HERE/f'sprites/131_hl_{i}.png'),digest)
-        with Image.open(r.HERE/'sprites/131_hl_3.png') as actual:
-            self.assertEqual(actual.mode,'RGBA')
-            self.assertEqual(actual.size,(168,96))
-            self.assertEqual(actual.tobytes(),r.normalize_death().tobytes())
+    def test_source_hash_whole_sheet_and_native_reproduction(self):
+        images,records=r.pipeline.extract(self.meta)
+        self.assertEqual(len(images),3)
+        self.assertEqual(records,self.meta['extraction'])
+        for i,image in enumerate(images):
+            with Image.open(r.HERE/f'sprites/131_hl_{i}.png') as actual:
+                self.assertEqual(actual.convert('RGBA').tobytes(),image.tobytes())
+        self.assertFalse((r.HERE/'sprites/131_hl_3.png').exists())
 
-    def test_clean_alpha_source_colors_particles_eye_and_tongue_survive(self):
-        with Image.open(r.HERE/'source/death.png') as source:
-            colors = {c[:3] for c in source.getdata() if c[3]>=128}
-            self.assertEqual(r.alpha_components(source),list(r.COMPONENTS))
-        im = r.normalize_death()
-        self.assertEqual(set(im.getchannel('A').getdata()),{0,255})
-        self.assertTrue(all(c==(0,0,0,0) for c in im.getdata() if c[3]==0))
-        self.assertTrue({c[:3] for c in im.getdata() if c[3]} <= colors)
-        components = r.alpha_components(im)
-        self.assertEqual([c[0] for c in components],[5343,16,10,8])
-        self.assertEqual(im.getbbox(),(37,5,164,93))
-        # Check source-authored eye/white and red tongue regions, not palette edits.
-        tongue = im.crop((125,40,154,65))
-        self.assertGreater(sum(a and red>green*1.5 and red>blue*1.5 and red>110
-                               for red,green,blue,a in tongue.getdata()),50)
-        eye = im.crop((110,22,132,41))
-        self.assertGreater(sum(a and red>180 and green>170 and blue>110
-                               for red,green,blue,a in eye.getdata()),40)
+    def test_old_hit_and_palette_are_byte_identical(self):
+        r.pipeline.assert_original(self.meta)
+        path=r.HERE/'sprites/131_hl_2.png'
+        original=r.ROOT/'art-source/work/mobs/131_hl/manifest.json'
+        import json
+        expected=json.loads(original.read_text())['assets']['131_hl_2']['sha256']
+        self.assertEqual(r.sha(path),expected)
 
-    def test_existing_frames_panels_preserve_font_bg_and_sprite_scale(self):
-        draws=[]
-        for i in range(3):
-            with Image.open(r.HERE/f'sprites/131_hl_{i}.png') as im:
-                draws.append([(im.convert('RGBA'),None)])
-        old_images,old_origin = r.mob_study.canvases(draws)
-        new = r.sheet(self.images,self.origin)
-        self.assertEqual(new.size,(1640,220))
-        for i,im in enumerate(old_images):
-            old = r.mob_study.panel(im,f'131-hl Trúc Giáp Thú / pose {i}',old_origin,
-                                   'AI remake / density 3 / draft')
-            self.assertEqual(new.crop((410*i,0,410*(i+1),220)).tobytes(),old.tobytes())
+    def test_frames_preserve_native_scale(self):
+        board=r.sheet(self.images,self.origin)
+        self.assertEqual(board.size,(1230,220))
+        self.assertEqual(self.images[0].getbbox()[3]-self.images[0].getbbox()[1],84)
 
     def test_five_non_death_actions_keep_nso131_sampler(self):
         for key in r.mob_study.ACTIONS[:-1]:

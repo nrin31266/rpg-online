@@ -1,3 +1,5 @@
+**Hiện hành 2026-11-15:** đã khôi phục pose và màu cũ theo các thông số gốc bên dưới; bỏ raster Die riêng, Hit/Die chung PNG cuối. [Owner/preview](../../../../art/mods/131/README.md).
+
 # Trúc Giáp Thú 131-hl — nguồn và cách dựng
 
 **Lưu trữ hiện hành — 2026-11-12:** artwork chỉ còn bản chính ở `art/mods/131/sprites/`, `study/`, `source/`. Metadata và ghi chép tại thư mục này được giữ để bảo toàn provenance/cấu hình. Bản ảnh trùng cũ đã được đối chiếu SHA-256 trước khi xóa. Script remake đọc/ghi vị trí mới; script và manifest NSO gốc không thay đổi trong đợt dọn này. Các kết quả build phía dưới là lịch sử kiểm ở thời điểm tạo artwork.

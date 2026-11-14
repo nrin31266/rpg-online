@@ -3,7 +3,7 @@ import importlib.util
 from pathlib import Path
 import unittest
 
-from PIL import Image, ImageDraw, ImageChops
+from PIL import Image, ImageDraw, ImageChops, ImageFilter
 
 spec = importlib.util.spec_from_file_location('hl0_builder',Path(__file__).with_name('build.py'))
 builder = importlib.util.module_from_spec(spec)
@@ -44,25 +44,73 @@ class DummyArtworkChecks(unittest.TestCase):
 
     def test_real_extraction_preserves_every_source_island_and_post_anchor(self):
         sprites,records = builder.extract()
-        self.assertEqual([len(r['foreground_components']) for r in records],[1,4,11])
+        self.assertEqual([len(r['foreground_components']) for r in records],[1,4,5])
         self.assertTrue(all(n>0 for r in records for n in r['component_output_pixels']))
         self.assertEqual([im.size for im in sprites],[(200,132)]*3)
         self.assertEqual([im.getbbox()[3] for im in sprites[:2]],[128,128])
         self.assertEqual(records[2]['visual_offset_px'],[-24,-5])
 
-    def test_actions_are_passive_and_break_does_not_recover_within_a_review(self):
+    def test_actions_use_source_hit_clock_and_no_dummy_move_or_attack(self):
+        study,mob = builder.action_reference()
         for tick in range(builder.HALF):
-            self.assertIsNone(builder.action_pose('Move',tick))
-            self.assertIsNone(builder.action_pose('Attack',tick))
-            self.assertEqual(builder.action_pose('Broken',tick),2)
-        states = [builder.action_pose('Break',t) for t in range(builder.HALF)]
-        self.assertEqual(states,sorted(states))
-        hit = [builder.action_pose('Hit',t) for t in range(builder.HALF)]
-        self.assertEqual((hit[0],hit[11],hit[-1]),(0,1,0))
+            for name in ('move','attack-a','attack-b'):
+                self.assertIsNone(study.sample(mob['actions'][name],tick,[0])[0])
+        hits = [study.sample(mob['actions']['hit'],tick,[0]) for tick in range(builder.HALF)]
+        self.assertEqual(hits[5],(1,255,True))
+        self.assertEqual(hits[6],(1,255,True))
+        self.assertEqual(hits[7],(0,255,False))
+        self.assertEqual(hits[26],(0,255,True))
+        self.assertEqual(mob['actions']['death']['poses'],[2])
+        self.assertEqual(mob['actions']['death']['mode'],'ballistic')
+
+    def test_density3_preserves_approved_size_palette_and_distinct_terminal_pose(self):
+        sprites,_ = builder.extract()
+        idle,hit,dead = sprites
+        self.assertEqual(idle.getbbox()[3]-idle.getbbox()[1],124)
+        self.assertLess(dead.getbbox()[3]-dead.getbbox()[1],124)
+        self.assertNotEqual(hit.tobytes(),dead.tobytes())
+        colors = {c[:3] for im in sprites for c in im.getdata() if c[3]}
+        self.assertLessEqual(len(colors),256)
+        self.assertEqual(idle.getpixel(builder.IMPACT)[3],255)
+        red,green,blue,_ = idle.getpixel(builder.IMPACT)
+        self.assertGreater(red,2*green)
+
+    def test_native_outline_and_alpha_follow_the_player_pixel_rules(self):
+        sprites,_ = builder.extract()
+        for sprite in sprites:
+            alpha = sprite.getchannel('A')
+            self.assertEqual(set(alpha.getdata()),{0,255})
+            edge = ImageChops.subtract(alpha,alpha.filter(ImageFilter.MinFilter(3)))
+            pixels = [pixel for pixel,marked in zip(sprite.getdata(),edge.getdata()) if marked]
+            self.assertTrue(pixels)
+            self.assertEqual(set(pixels),{(20,20,26,255)})
+
+    def test_fatal_contact_uses_death_instead_of_nonlethal_hit(self):
+        for ranged in (False,True):
+            first,fatal = builder.combat_sample(0,ranged)['contacts']
+            self.assertEqual(builder.combat_sample(first,ranged)['pose'],1)
+            self.assertEqual(builder.combat_sample(fatal,ranged)['pose'],2)
+            self.assertTrue(all(builder.combat_sample(t,ranged)['pose']==2
+                                for t in range(fatal,builder.COMBAT_HALF)))
+
+    def test_death_moves_with_source_curve_and_keeps_the_simulation_root(self):
+        study,_ = builder.action_reference()
+        for ranged in (False,True):
+            fatal = builder.combat_sample(0,ranged)['contacts'][1]
+            for tick in range(builder.COMBAT_HALF):
+                state = builder.combat_sample(tick,ranged)
+                self.assertEqual(state['dummy_root'],[760 if ranged else 470,435])
+                expected = study.death_offset(tick-fatal) if tick>=fatal else (0,0)
+                self.assertEqual(state['visual_offset'],expected)
+            offsets = [builder.combat_sample(t,ranged)['visual_offset']
+                       for t in range(fatal,builder.COMBAT_HALF)]
+            self.assertGreater(len(set(offsets)),10)
+            self.assertLess(min(y for x,y in offsets),0)
+            self.assertGreater(max(y for x,y in offsets),0)
 
     def test_combat_target_is_stationary_and_stays_broken(self):
         for ranged in (False,True):
-            states = [builder.combat_sample(t,ranged) for t in range(builder.HALF)]
+            states = [builder.combat_sample(t,ranged) for t in range(builder.COMBAT_HALF)]
             self.assertEqual(len({tuple(s['dummy_root']) for s in states}),1)
             self.assertEqual([s['pose'] for s in states[-8:]],[2]*8)
             self.assertEqual(sum(s['contact'] for s in states),2)
@@ -80,7 +128,7 @@ class DummyArtworkChecks(unittest.TestCase):
         self.assertIsNotNone(overlap.getbbox())
 
     def test_combat_arrow_releases_before_impact_and_no_shot_follows_break(self):
-        for tick in range(builder.HALF):
+        for tick in range(builder.COMBAT_HALF):
             state = builder.combat_sample(tick,True)
             self.assertTrue(all(a<b for a,b in zip(state['release_ticks'],state['contacts'])))
             if state['pose']==2:

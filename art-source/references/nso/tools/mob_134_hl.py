@@ -22,7 +22,7 @@ save_gif = mob_53_hl.save_gif
 
 
 def load():
-    return json.loads(META.read_text())
+    return mob_53_hl.current_metadata('134')
 
 
 def clean_pose(image, particle_regions):
@@ -139,6 +139,8 @@ def render(meta):
 
 
 def verify(meta=None):
+    if meta is not None and 'restored_from' in meta:
+        return mob_53_hl.verify_current(meta)
     if meta is None:
         current = mob_53_hl.active_review('134')
         if current is not None:

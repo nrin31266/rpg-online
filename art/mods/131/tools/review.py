@@ -1,14 +1,9 @@
-"""Build/verify 131-hl reviews. Writes only 131 and its checksum ledger entries.
-
-NSO renderers and the completed 53 translation/compositing helpers are read-only
-dependencies. No original build entry point or sprite extractor is invoked.
-"""
+"""Three-pose Trúc Giáp Thú owner; preserve NSO131 clock and existing combat scenes."""
 import argparse
-import copy
 from functools import lru_cache
 import importlib.util
 import json
-import math
+from types import SimpleNamespace
 from pathlib import Path
 import sys
 
@@ -22,24 +17,15 @@ shared = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(shared)
 build, mob_study, mob_ranged = shared.build, shared.mob_study, shared.mob_ranged
 sha = shared.sha
+pipeline=shared.pipeline
+mob_53_hl=shared.mob_53_hl
 contact_origin, death_pivot = shared.contact_origin, shared.death_pivot
 death_layer, death_placement = shared.death_layer, shared.death_placement
 
 NAMES = ('131-hl-frames.png', '131-hl-actions.gif', '131-hl-combat.gif')
-COMPARE = '131-hl-death-compare.png'
 SAMPLE_MS, DEATH_SAMPLES, DEATH_START = 100, 48, 10
 COMBAT_HALF = mob_ranged.PERIOD + DEATH_START + DEATH_SAMPLES
-SOURCE_SHA = '9b1579a036d43332e03725ff61e6ac0e6747a6dfc61dcb619f814259031fe6e4'
-OLD_SHA = (
-    '662fcae4e4e4f0373a2c530dbe90bc920477145358453e776154c8d8ab6c73e6',
-    '74f4b7923fa41213d99d23cc7f9b1a62c87c02b3c7487bbb26a40ec3ffa53b57',
-    '58d71f6f53304f01f507bae0d0dae8b2ef16c39f2ea19dc07456550b0ca9e0d3',
-)
-COMPONENTS = ((203878, (333,311,1054,793)), (509, (1019,276,1046,301)),
-              (408, (1071,247,1095,268)), (365, (1095,311,1118,329)))
-SCALE = math.sqrt(5351 / 203878)
-CANVAS, SOURCE_CONTACT, CONTACT = (168,96), (623,793), (84,93)
-COUNTER_AIM = (90,60)  # Authored on Idle PNG, not on NSO 53's silhouette.
+COUNTER_AIM = (90,60)
 
 
 @lru_cache(None)
@@ -54,71 +40,24 @@ def load():
     return json.loads((HERE/'manifest.json').read_text())
 
 
-def alpha_components(image):
-    """Four-connected opaque regions; keep body AND the three approved particles."""
-    w,h = image.size
-    opaque = {y*w+x for y in range(h) for x in range(w)
-              if image.getpixel((x,y))[3] >= 128}
-    result = []
-    while opaque:
-        seed = opaque.pop()
-        todo, pixels = [seed], [seed]
-        while todo:
-            p = todo.pop(); x,y = p%w,p//w
-            for q,valid in ((p-1,x>0),(p+1,x+1<w),(p-w,y>0),(p+w,y+1<h)):
-                if valid and q in opaque:
-                    opaque.remove(q);todo.append(q);pixels.append(q)
-        xs,ys = [p%w for p in pixels],[p//w for p in pixels]
-        result.append((len(pixels),(min(xs),min(ys),max(xs)+1,max(ys)+1)))
-    return sorted(result,reverse=True)
-
-
-def normalize_death():
-    path = HERE/'source/death.png'
-    assert sha(path) == SOURCE_SHA, 'Approved death source changed'
-    with Image.open(path) as source:
-        assert source.mode == 'RGBA' and source.size == (1427,1102)
-        source = source.copy()
-    assert alpha_components(source) == list(COMPONENTS), 'Unexpected opaque source regions'
-    # Preserve RGB exactly at opaque samples; transparent RGB is explicitly clean.
-    source.putdata([(*c[:3],255) if c[3]>=128 else (0,0,0,0) for c in source.getdata()])
-    transform = (1/SCALE,0,SOURCE_CONTACT[0]-CONTACT[0]/SCALE,
-                 0,1/SCALE,SOURCE_CONTACT[1]-CONTACT[1]/SCALE)
-    return source.transform(CANVAS,Image.Transform.AFFINE,transform,
-                            resample=Image.Resampling.NEAREST,fillcolor=(0,0,0,0))
+def rig(meta):
+    return pipeline.rig(meta)
 
 
 def death_timeline(mirrored=False):
-    return shared.reference_timeline(3,mirrored=mirrored)
-
-def rig(meta):
-    draws = []
-    for i in range(4):
-        with Image.open(HERE/meta['assets'][f'131_hl_{i}']['file']) as image:
-            draws.append([(image.convert('RGBA'),None)])
-    return copy.deepcopy(meta['mob']), *mob_study.canvases(draws)
+    return shared.reference_timeline(2,mirrored=mirrored)
 
 
 def sheet(images,origin):
-    cells = [mob_study.panel(im,f'131-hl Trúc Giáp Thú / pose {i}'+(' / death' if i==3 else ''),
-                            origin,'AI remake / density 3 / draft') for i,im in enumerate(images)]
-    w,h = cells[0].size
-    board = Image.new('RGB',(w*len(cells),h),build.BG)
-    for i,cell in enumerate(cells):board.paste(cell,(i*w,0))
-    return board
+    return pipeline.sheet(load(),images,origin,mob_study,build)
 
 
 def death_cell(images,origin,tick,mirror=False):
-    return shared.reference_cell(images,origin,tick,mirror)
+    return shared.reference_cell(images,origin,tick,mirror,pose=2)
 
 
 def actions_frame(meta,mob,images,origin,tick,mirror):
-    proxy = copy.deepcopy(mob)
-    proxy['actions']['death'].update(mode='loop',poses=[3])
-    frame = mob_study.action_grid(proxy,images,origin,tick,mirror)
-    cell = death_cell(images,origin,tick,mirror)
-    frame.paste(cell,(cell.width,2*cell.height))
-    return frame
+    return mob_study.action_grid(mob,images,origin,tick,mirror)
 
 
 @lru_cache(None)
@@ -187,10 +126,10 @@ def lethal_scene(meta,images,origin,tick,ranged,mirror):
     out = Image.new('RGB',stage.size,build.BG);out.paste(stage,(0,0),stage)
     d = ImageDraw.Draw(out)
     d.text((15,15),('ĐÁNH XA' if ranged else 'ĐÁNH GẦN')+' / PHẢN ĐÒN CHÍ MẠNG (DEMO)',font=build.FONT,fill='white')
-    detail = 'counter windup / projectile (ngoài Death)' if sample is None else f'{sample["phase"]} / pose 3 / y={sample["offset_y"]}'
+    detail = 'counter windup / projectile (ngoài Death)' if sample is None else f'{sample["phase"]} / shared Hit-Die / y={sample["offset_y"]}'
     d.text((15,40),detail,font=build.FONT,fill='#b8c7d9')
     d.text((15,65),'Shared Death timeline / '+('trái' if mirror else 'phải'),font=build.FONT,fill='#b8c7d9')
-    d.text((15,stage.height-65),'Fatal → source178 bật / nảy / văng / rơi khỏi khung',font=build.FONT,fill='#b8c7d9')
+    d.text((15,stage.height-65),'Fatal → NSO131 bật / nảy / văng / rơi khỏi khung',font=build.FONT,fill='#b8c7d9')
     d.text((15,stage.height-40),'Minh họa review; không HP/damage/skill mới hoặc Unity gameplay',font=build.FONT,fill='#b8c7d9')
     return out
 
@@ -213,101 +152,24 @@ def combat_frames(meta,mob,images,origin):
             yield frame
 
 
-def comparison(meta,images,origin):
-    return shared.motion_montage(images,origin)
-
 def record(path):
-    with Image.open(path) as image:
-        duration=0;disposal=set()
-        for n in range(image.n_frames):
-            image.seek(n);image.load();duration+=image.info.get('duration',0)
-            if path.suffix=='.gif':disposal.add(image.disposal_method)
-        entry = dict(file=path.relative_to(HERE).as_posix(),sha256=sha(path),
-                     size=list(image.size),frames=image.n_frames,duration_ms=duration)
-        if path.suffix=='.gif':entry.update(loop=image.info['loop'],disposal=sorted(disposal))
-        return entry
+    return pipeline.record(path,HERE)
 
 
 def checksum():
-    ledger = ROOT/'art/mods/SHA256SUMS'
-    rows = {name:digest for digest,name in (s.split('  ',1) for s in ledger.read_text().splitlines())}
-    for name in ('source/death.png','sprites/131_hl_3.png',*[f'study/{n}' for n in (*NAMES,COMPARE)]):
-        relative = 'art/mods/131/'+name
-        rows[relative] = sha(ROOT/relative)
-    ledger.write_text(''.join(f'{digest}  {name}\n' for name,digest in sorted(rows.items())))
+    pipeline.checksum()
 
 
 def render():
-    meta = load()
-    for i,digest in enumerate(OLD_SHA):assert sha(HERE/f'sprites/131_hl_{i}.png')==digest
-    assert sha(HERE/'sprites/131_hl_3.png')==meta['assets']['131_hl_3']['sha256']
-    shared.motion_metadata(meta,death_timeline())
-    meta['motion_reference']['reference_files']['art/mods/53/tools/review.py']=sha(ROOT/'art/mods/53/tools/review.py')
-    meta['motion_reference']['exceptions']=[e for e in meta['motion_reference']['exceptions'] if not any(v in e for v in ('scaled source Y','downward tail','Death fixed'))]
-    meta['motion_reference']['death_controller']='mob_study.death_offset(tick,False,mirrored); same sampler as178'
-    meta['motion_reference']['death_ending']='Unclamped fall out and loop24; raster mirrors with facing'
-
-
-    mob,images,origin = rig(meta)
-    with Image.open(HERE/'study'/NAMES[0]) as old:assert sheet(images,origin).tobytes()==old.tobytes()
-    shared.mob_53_hl.save_gif(HERE/'study'/NAMES[1],
-        (actions_frame(meta,mob,images,origin,t,mirror) for mirror in (False,True) for t in range(48)))
-    shared.mob_53_hl.save_gif(HERE/'study'/NAMES[2],combat_frames(meta,mob,images,origin))
-    comparison(meta,images,origin).save(HERE/'study'/COMPARE)
-    meta['review_canvas'] = dict(size=list(images[0].size),origin=list(origin),pose_scale=1)
-    meta['outputs'] = {n:record(HERE/'study'/n) for n in (*NAMES,COMPARE)}
-    (HERE/'manifest.json').write_text(json.dumps(meta,ensure_ascii=False,indent=2)+'\n')
-    checksum()
+    pipeline.render(SimpleNamespace(**globals()))
 
 
 def verify():
-    meta = load()
-    assert sha(HERE/'source/death.png')==SOURCE_SHA
-    assert sha(HERE/'source/source.png')==meta['source']['sha256']
-    expected = normalize_death()
-    with Image.open(HERE/'sprites/131_hl_3.png') as actual:
-        assert actual.mode=='RGBA' and actual.tobytes()==expected.tobytes()
-        assert actual.size==CANVAS and actual.getbbox()==(37,5,164,93)
-    for i,digest in enumerate(OLD_SHA):assert sha(HERE/f'sprites/131_hl_{i}.png')==digest
-    for entry in meta['assets'].values():assert record(HERE/entry['file'])==entry
-    assert meta['death_timeline']==death_timeline()
-    shared.assert_reference_motion(death_timeline(),3)
-    shared.assert_reference_motion(meta['death_timeline_mirrored'],3,mirrored=True)
-    for name,digest in meta['death_motion']['reference_files'].items():assert sha(ROOT/name)==digest
-    mob,images,origin = rig(meta)
-    with Image.open(HERE/'study'/NAMES[0]) as actual:assert sheet(images,origin).tobytes()==actual.tobytes()
-    probes = {NAMES[1]:{},NAMES[2]:{}}
-    for mirror in (False,True):
-        for t in (0,4,8,11,14,15,47):
-            probes[NAMES[1]][(48*mirror+t)*100] = actions_frame(meta,mob,images,origin,t,mirror)
-    for n,frame in enumerate(combat_frames(meta,mob,images,origin)):
-        if n%COMBAT_HALF in (12,20,44,49,50,54,58,61,64,65,97):probes[NAMES[2]][n*100]=frame
-    for name,entry in meta['outputs'].items():
-        path = HERE/entry['file'];assert record(path)==entry
-        if path.suffix!='.gif':continue
-        assert entry['duration_ms']==(9600 if name==NAMES[1] else 19600)
-        assert entry['loop']==0 and entry['disposal']==[2]
-        with Image.open(path) as gif:
-            palette = Image.new('P',(1,1));palette.putpalette(gif.getpalette())
-            palettes=set();elapsed=0;pending=dict(probes[name])
-            for n in range(gif.n_frames):
-                gif.seek(n);gif.load();duration=gif.info['duration']
-                assert duration>0 and duration%100==0 and gif.disposal_method==2
-                if gif.getpalette():palettes.add(tuple(gif.getpalette()))
-                for time in list(pending):
-                    if elapsed<=time<elapsed+duration:
-                        expected = pending.pop(time).quantize(palette=palette,dither=Image.Dither.NONE).convert('RGB')
-                        assert gif.convert('RGB').tobytes()==expected.tobytes(),(name,time)
-                elapsed+=duration
-            assert not pending and len(palettes)==1
-    for name,digest in meta['motion_reference']['reference_files'].items():assert sha(ROOT/name)==digest
-    for row in (ROOT/'art/mods/SHA256SUMS').read_text().splitlines():
-        digest,name = row.split('  ',1);assert sha(ROOT/name)==digest,name
-    print('PASS 131-hl: four poses; exact178 X/Y, facing, fall-out/loop24; pose3 only; GIF decode/probes/timing; ledger hashes.')
+    pipeline.verify(SimpleNamespace(**globals()))
 
 
 if __name__=='__main__':
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--verify',action='store_true');args=parser.parse_args()
     if not args.verify:render()
     verify()
