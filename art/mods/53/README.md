@@ -27,13 +27,13 @@ death lớn không có nghĩa quái chết được phóng lớn trong review.
   recoil hoặc anticipation không có trong nguồn. Pose chết không nằm trong locomotion/attack.
   **Toàn bộ Death chỉ dùng pose 3**, từ sample0 đến47. Dùng chung `death_timeline()` và
   `death_layer()` cho cả hai GIF và montage. Không ghép pose0/1/2, không tint/flash/rotate/warp.
-  X, kích thước và hướng sprite giữ nguyên, kể cả khi các ô khác đổi hướng; chỉ Y thay đổi.
+  Kích thước không đổi; X/Y và mirror theo sampler178, không chặn đuôi rơi.
 - `53-hl-actions.gif`: bố cục sáu ô cũ, **96 samples ×100 ms =9.6 s**, nửa sau mirror;
-  Death chạy một lần mỗi lượt, không dùng Idle ở đầu hoặc sample24. Giữ corpse đến sample47;
+  Death lặp mỗi24 sample như178, không dùng Idle ở đầu hoặc sample24;
   reset khi chuyển hướng/vòng xem mới không phải hồi sinh gameplay.
 - `53-hl-combat.gif`: giữ cycle gần/xa gốc **40 samples mỗi phía**, nối **10 samples chuẩn bị phản đòn**
   và **48 samples chung Death**. Tổng **196 samples ×100 ms =19.6 s**. Normal scene/nhân vật đổi hướng
-  như trước, nhưng Death giữ nguyên hướng pose3, không lật hình quái; chữ không bị mirror.
+  như trước; Death mirror theo facing178, chữ không bị mirror.
   Fatal event và sample0 của Death tại **sample50 / 5.0s** mỗi phía (lượt mirror: **14.8s**), một lần/panel.
   Mọi hình sống trong đoạn chuẩn bị nằm **ngoài timeline Death**. Cận chiến dùng player paint0:
   bước2 chạm silhouette trước khi đổi sang Death. Xa dùng player paint16,
@@ -53,7 +53,8 @@ death lớn không có nghĩa quái chết được phóng lớn trong review.
 | NSO `53-actions.gif` | 84 | 9600ms | 0 / 2 |
 | NSO `53-combat.gif` | 50 | 8000ms | 0 / 2 |
 | HL phiên bản ghép pose0/2/3 | 66 / 98 | 9600 / 19200ms | 0 / 2 |
-| HL hiện tại chỉ pose3 | **66 / 102** | **9600 / 19600ms** | 0 / 2 |
+| HL cũ giữ corpse | 66 / 102 | 9600 / 19600ms | 0 / 2 |
+| HL hiện hành | Xem `manifest.json` | 9600 / 19600ms | 0 / 2 |
 
 Tất cả lấy mẫu100ms; frame mã hóa được gộp hold100/200ms hoặc dài hơn, không đồng nghĩa số samples.
 
@@ -64,7 +65,7 @@ Tất cả lấy mẫu100ms; frame mã hóa được gộp hold100/200ms hoặc 
 | Attack A | reuse0 → reuse0 | `sample`: ra đòn từ phase2; body chưa có raster windup/release riêng |
 | Attack B | none → none | Ô missing, không giả nhánh B |
 | Hit | reaction2 → reaction2 | `sample`: pose2 tại5/6 khi đi/đứng; flash theo mẫu, giữ clock khi đang đánh |
-| Death | Chỉ lấy Y của `death_offset`; **body3 xuyên suốt** | X=0, không đổi hướng/hình; hai lần tiếp đất, giữ corpse |
+| Death | Lấy X/Y của `death_offset`; **body3 xuyên suốt** | X/Y/mirror/exit/reset đúng178; không clamp/hold |
 
 Combat thường dùng nguyên `mob_ranged.sample/scene`: vào thế4–7, lấy đà8–11, release12,
 gần impact12, đạn xa/trail12–19, xa impact20, hồi thế rồi Idle từ28. Giữ g99 scale2,
@@ -73,30 +74,47 @@ thuật toán homing và dư ảnh tại vị trí cũ. Chỉ hiệu chỉnh anc
 Giữ `lean=0` của bộ HL để không xoay raster đã duyệt; mẫu NSO dùng lean6 độ. Đây là khác biệt
 offset/rotation có khai báo, không đổi nhịp lấy đà, release, đường đạn hoặc va chạm mẫu.
 
-## Timeline Death chung
+## Death hiện hành — thuật toán178 nguyên bản (2026-11-14)
 
-Giữ biên độ Y mẫu48/18px; chỉ dịch nguyên sprite3, không đổi tỷ lệ trong quá trình nảy.
-Không dùng RNG; metadata lưu đủ48record: frame/time/duration/pose/dx/dy/ground impact/terminal.
+Dùng trực tiếp **`mob_study.death_offset(tick, airborne, mirrored)`**, chính hàm mà
+`mob_178_hl.render → mob_study.action_grid` dùng. Không copy công thức sang thuật toán mới,
+không nhân biên độ, dịch clock, khóa X, clamp Y, nền phụ hoặc corpse hold.
 
-| Frame | Thời gian | Pose | Pha / quỹ đạo |
-| --- | --- | --- | --- |
-| 0–2 | 0–300ms | **3** | Death bắt đầu ngay, hình chết nằm tại đất |
-| 3–6 | 300–700ms | **3** | Bật lên, đỉnh y=-48 ở frame6 |
-| 7–10 | 700–1100ms | **3** | Rơi lần đầu, chạm đất ở frame10 |
-| 11–13 | 1100–1400ms | **3** | Nảy nhỏ, đỉnh y=-18 ở frame13 |
-| 14–16 | 1400–1700ms | **3** | Rơi cuối, chạm đất ở frame16 |
-| 17–47 | 1700–4800ms | **3** | Chết hoàn toàn, giữ đất3100ms, không trở lại Idle |
+Nguyên nhân bản trước sai: đã thay đường X/Y bằng Y đơn lẻ, giảm biên độ, bỏ hai sample đầu,
+cắt phần rơi cuối và buộc dừng trên nền thấp hơn. Toàn bộ các override đó đã được bỏ.
 
-Chỉ tái dùng **Y** từ `mob_study.death_offset(frame)` tại frame3–16:
-`t=max(0,frame−2)`, `dy=3t(t−8)` tới t8, rồi `dy=2k(k−6)` với k=t−8 tới k6.
-**X luôn0**; sau landing cuối giữ `(dx,dy)=(0,0)`. Không dùng cú văng ngang126px của bản cũ
-hoặc đoạn nguồn `36(t−14)^2` rơi khỏi frame. Không scale/rotate/flip body trong Death.
-Không có chuyển Hit→Death bên trong chuỗi: mọi sample đã là pose3, cùng một root.
-Mốc đất kiểm theo body alpha≥128; phép kiểm không sửa alpha các pixel nguồn rất mờ ngoài thân.
+Giữ 100ms/sample, `phase=tick%24`, `t=max(0,phase−2)`; `dx=±9t`. Facing đảo cả ảnh và
+hướng văng như178, không rotate/stretch/tint. Alpha PNG không đổi. Hai chu kỳ24 sample
+trong mỗi lượt48 sample; reset tại sample24, đổi hướng sau48. Reset là vòng preview,
+không phải hồi sinh gameplay. Cuối chu kỳ sprite đi khỏi viewport do tọa độ, không fade/xóa sớm.
 
-`study/53-hl-death-compare.png` chỉ có **cùng một pose3** tại frame0,2,6,10,13,16,17,47,
-cùng tỷ lệ1×, X và hướng cố định; chỉ Y khác nhau. Đã thay montage cũ chứa NSO/pose2 bằng montage
-một hàng mới, không gọi chuỗi ghép pose2/3 là Death. Sprite nguồn và sheet bốn pose không đổi.
+Khác biệt raster bắt buộc: mẫu178 dùng Idle trong phase0/1, còn remake dùng **duy nhất pose chết**
+ngay từ sample0 và mọi lần reset; giữ nguyên offset0 của hai sample đó. Không dùng Idle/Hit
+trong timeline Death. Vị trí panel theo common origin/64px của renderer178; một guide thềm
+196px đúng hướng mẫu, không thêm nền thứ hai hoặc chữ kỹ thuật trong ô Actions.
+
+| Phase trong chu kỳ | Quỹ đạo nguồn, không sửa |
+| --- | --- |
+| 0–2 | X0/Y0; đã dùng pose chết |
+| 3–6 | Bật; đỉnh (X36,Y−48) ở6 |
+| 7–10 | Rơi; thềm (X72,Y0) ở10 |
+| 11–13 | Nảy nhỏ; đỉnh (X99,Y−18) ở13 |
+| 14–16 | Rơi; qua thềm (X126,Y0) ở16 |
+| 17–23 | Văng/rơi: Y36,144,324,576,900,1296,1764; X135..189 |
+| 24 | Reset về (0,0), vẫn sprite chết; lặp chu kỳ tiếp |
+
+Dấu X đảo khi nhìn trái. Không đặt điểm tiếp đất cuối hoặc giai đoạn đứng yên.
+
+53 dùng nhánh `airborne=False`, chỉ sprite3. View normalization theo source đã duyệt giữ nguyên.
+Actions và fatal demo Combat gọi cùng `death_timeline(mirrored)` và compositor.
+Montage tĩnh chỉ đọc tám sample của motion hiện tại; so sánh động bốn mob mới là đối chiếu chính:
+[death-motion-178-53-131-134.gif](study/death-motion-178-53-131-134.gif), **820×860 / 9600ms**.
+Hai cột:178/53 ở hàng đầu,131/134 ở hàng dưới; cùng mốc đấtY230, scale1 và clock/facing.
+134 dùng nhánh airborne có sẵn nên bắt đầu cao96px và có nhịp chạm thềm riêng của nhánh này.
+
+Builder53 dựng thêm GIF chung và khai báo nó trong outputs/ledger. Mỗi PNG sprite/source và
+frames sheet giữ nguyên byte. Không sửa178, NSO hoặc gameplay. Source actor/đạn trong Combat
+vẫn borrowed-demo; không có luật HP/loot/respawn mới.
 
 **Quy tắc cho mob kế tiếp:** phân tích action/combat của đúng ID, mapping/timing/quỹ đạo/VFX trước;
 sau đó thay artwork và chỉnh anchor. Khác biệt bắt buộc phải có lý do và kiểm bounds, không tự dựng
@@ -132,3 +150,19 @@ Kết quả kiểm ngày2026-11-12: **14/14 focused tests pass**, verifier pass,
 Đã xem montage chỉ có pose3 và kiểm tra GIF. Snapshot xác nhận toàn bộ NSO, bốn PNG sprite,
 nguồn sheet/death, sheet bốn pose và các mob khác không đổi. `git diff --check` và link checker pass;
 Git vẫn có công việc cũ, chỉ bộ53 cùng ledger thay đổi trong lượt này. Không commit/push.
+
+Dựng cả ba bộ và GIF đối chiếu bằng một lệnh từ root:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3 art/mods/53/tools/death_compare.py --build-all
+```
+
+Regression `tools/test_death_reference.py` đối chiếu đầy đủ96 sample GIF178 thật, từng offset
+X/Y hai hướng, raster Death duy nhất, rơi ra viewport/reset, năm ô sống, fatal demo Combat và
+96 sample GIF chung. `manifest.json` ghi số frame mã hóa và SHA-256 thực sau mỗi build.
+
+Số đo trực tiếp của reference178: canvas rig225×120, origin(112,108), stage386×296,
+root stage(193,172), guideY172. Blit ảnh bắt đầu(81,64); ở phase23 nhánh phải là
+(270,1828), nhánh trái là(−108,1828), đã ra khỏi stage. Phase24 quay về(81,64).
+Trên GIF Actions, stage nằm tại offset(12,60) của ô Death; không lấy tọa độ cả grid
+để kết luận sai rằng sprite đứng yên. Test giải mã đủ96 sample để đối chiếu renderer.

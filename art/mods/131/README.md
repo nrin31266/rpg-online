@@ -37,33 +37,50 @@ Quyền bên thứ ba chưa xác minh; không thay đổi provenance hoặc quy�
 | Death | **3 duy nhất** | Artwork đã duyệt; timeline review mới, chỉ offset Y |
 
 Không dùng mapping ID 53. Chỉ tái sử dụng helper compositing/actor đọc dữ liệu của bộ 53.
-Năm action còn lại giữ sampler NSO 131; Death giữ nguyên kích thước, X và hướng trong
-cả hai lượt nhìn. Review có thể dùng palette GIF toàn cục theo writer cũ; PNG giữ màu nguồn.
+Năm action còn lại giữ sampler NSO131; Death giữ kích thước nhưng mirror ảnh và hướng văng
+theo178 trong hai lượt nhìn. Review có thể dùng palette GIF toàn cục theo writer cũ; PNG giữ màu nguồn.
 
-## Timeline Death dùng chung
+## Death hiện hành — thuật toán178 nguyên bản (2026-11-14)
 
-48 sample × 100 ms = 4,8 giây, dùng cùng `death_timeline()` và compositor cho actions,
-combat và montage. Không có pose sống/Hit hoặc hình trung gian bên trong Death.
+Dùng trực tiếp **`mob_study.death_offset(tick, airborne, mirrored)`**, chính hàm mà
+`mob_178_hl.render → mob_study.action_grid` dùng. Không copy công thức sang thuật toán mới,
+không nhân biên độ, dịch clock, khóa X, clamp Y, nền phụ hoặc corpse hold.
 
-| Sample | Diễn tiến |
+Nguyên nhân bản trước sai: đã thay đường X/Y bằng Y đơn lẻ, giảm biên độ, bỏ hai sample đầu,
+cắt phần rơi cuối và buộc dừng trên nền thấp hơn. Toàn bộ các override đó đã được bỏ.
+
+Giữ 100ms/sample, `phase=tick%24`, `t=max(0,phase−2)`; `dx=±9t`. Facing đảo cả ảnh và
+hướng văng như178, không rotate/stretch/tint. Alpha PNG không đổi. Hai chu kỳ24 sample
+trong mỗi lượt48 sample; reset tại sample24, đổi hướng sau48. Reset là vòng preview,
+không phải hồi sinh gameplay. Cuối chu kỳ sprite đi khỏi viewport do tọa độ, không fade/xóa sớm.
+
+Khác biệt raster bắt buộc: mẫu178 dùng Idle trong phase0/1, còn remake dùng **duy nhất pose chết**
+ngay từ sample0 và mọi lần reset; giữ nguyên offset0 của hai sample đó. Không dùng Idle/Hit
+trong timeline Death. Vị trí panel theo common origin/64px của renderer178; một guide thềm
+196px đúng hướng mẫu, không thêm nền thứ hai hoặc chữ kỹ thuật trong ô Actions.
+
+| Phase trong chu kỳ | Quỹ đạo nguồn, không sửa |
 | --- | --- |
-| 0 | Pose 3 tại đất, phát một fatal event |
-| 1–4 | Bật lên; đỉnh −32 px tại 4 |
-| 5–8 | Rơi; tiếp đất tại 8 |
-| 9–11 | Nảy thấp; đỉnh −12 px tại 11 |
-| 12–14 | Rơi; tiếp đất lần cuối tại 14 |
-| 15–47 | Giữ pose 3 bất động ở đất |
+| 0–2 | X0/Y0; đã dùng pose chết |
+| 3–6 | Bật; đỉnh (X36,Y−48) ở6 |
+| 7–10 | Rơi; thềm (X72,Y0) ở10 |
+| 11–13 | Nảy nhỏ; đỉnh (X99,Y−18) ở13 |
+| 14–16 | Rơi; qua thềm (X126,Y0) ở16 |
+| 17–23 | Văng/rơi: Y36,144,324,576,900,1296,1764; X135..189 |
+| 24 | Reset về (0,0), vẫn sprite chết; lặp chu kỳ tiếp |
 
-Lấy 2/3 đường Y của `mob_study.death_offset(frame+2)` đến sample 14. Không lấy X,
-rotation, stretch hoặc đoạn rơi xuyên nền. Guide tiếp đất theo cạnh dưới vùng opaque,
-không theo 3 px padding của PNG. Hướng pose chết được giữ cố định ngay cả khi scene lật.
+Dấu X đảo khi nhìn trái. Không đặt điểm tiếp đất cuối hoặc giai đoạn đứng yên.
+
+131 dùng nhánh `airborne=False`, chỉ sprite3. Không giảm biên độ vì tự diễn giải trọng lượng;
+không ghi lại PNG hoặc sửa anchor. Actions và fatal demo Combat dùng cùng timeline/compositor.
+So sánh động: [bốn mob cùng lúc](../53/study/death-motion-178-53-131-134.gif).
 
 ## Output review
 
 - `study/131-hl-frames.png`: bốn ô, 1640×220; ba ô đầu giữ trình bày cũ.
 - `study/131-hl-actions.gif`: sáu ô, 820×1188; 96 sample logic / 9,6 giây.
 - `study/131-hl-combat.gif`: gần/xa, 2000×620; 196 sample logic / 19,6 giây.
-- `study/131-hl-death-compare.png`: 1750×280; chỉ cùng pose 3 tại các vị trí Y chính.
+- `study/131-hl-death-compare.png`: 1640×792; tám sample motion178, chỉ pose3; GIF chung mới là đối chiếu động.
 
 Combat mỗi hướng gồm 40 sample thường, 10 chuẩn bị phản đòn, 48 Death. Đoạn thường
 giữ outfit A7, g99 scale2/trail, release12 và impact gần12/xa20. Giữ lean0 như HL cũ;
@@ -81,7 +98,7 @@ hash và kích thước thực tế do builder ghi vào `manifest.json`, không 
 ## Dựng và kiểm
 
 Từ root repository, dùng Python 3 có Pillow đã cài; phiên bản môi trường được ghi trong manifest.
-Một lệnh dựng lại sprite 3, review, metadata/checksum và tự verify:
+Một lệnh dựng lại review, metadata/checksum và tự verify; không ghi lại sprite3:
 
 ```sh
 PYTHONDONTWRITEBYTECODE=1 python3 art/mods/131/tools/review.py
@@ -98,7 +115,7 @@ git diff --check
 ```
 
 Kiểm thử vô hiệu hóa raster 0/1/2 trong Death; so từng sample dịch nguyên sprite3,
-hai panel/hai hướng; kiểm alpha/màu/hạt/mắt/lưỡi, bounds/ground, hai đỉnh nảy và hold,
+hai panel/hai hướng; kiểm alpha/màu/hạt/mắt/lưỡi, X/Y hai hướng, nảy/văng/rơi ra khung và reset,
 normal sampler, aim/contact phản đòn, GIF giải mã/phase probes và toàn bộ ledger.
 Đã dựng hai lần để đối chiếu hash và xem sheet/montage/frame va chạm. Đây là kiểm
 preview, chưa kiểm Unity, runtime socket, combat hoặc feel trong game.

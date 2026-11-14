@@ -80,68 +80,11 @@ class ArmoredBeastChecks(unittest.TestCase):
         self.assertEqual(self.meta['binding']['muzzle'],[53,-49])
         self.assertEqual(self.meta['binding']['lean'],0)
 
-    def test_single_fatal_pose3_bounce32_12_two_contacts_and_terminal_hold(self):
-        timeline = r.death_timeline()
-        self.assertEqual(len(timeline),48)
-        self.assertEqual(sum(s['duration_ms'] for s in timeline),4800)
-        self.assertEqual({s['pose'] for s in timeline},{3})
-        self.assertEqual({s['offset_x'] for s in timeline},{0})
-        self.assertEqual([s['frame'] for s in timeline if s['fatal_event']],[0])
-        self.assertEqual([s['frame'] for s in timeline if s['ground_impact']],[8,14])
-        self.assertEqual([s['offset_y'] for s in timeline[:15]],
-                         [0,-14,-24,-30,-32,-30,-24,-14,0,-7,-11,-12,-11,-7,0])
-        self.assertTrue(all(s['offset_y']<=0 for s in timeline))
-        self.assertTrue(all(s['terminal'] and s['on_ground'] and s['offset_y']==0 for s in timeline[15:]))
-        self.assertEqual(timeline,self.meta['death_timeline'])
 
-    def test_all_pose_contacts_and_every_death_bounds(self):
-        bottom = r.contact_origin(self.images,self.origin)[1]
-        for im in self.images:self.assertEqual(im.getbbox()[3],bottom)
-        stage=(386,self.images[3].height+176)
-        root=(193,bottom+64)
-        for sample in r.death_timeline():
-            for size,anchor in ((stage,root),((1000,560),(300,435)),((1000,560),(700,435))):
-                x,y = r.death_placement(self.images,self.origin,sample,anchor)
-                box=self.images[3].getbbox()
-                self.assertGreaterEqual(x+box[0],0);self.assertGreaterEqual(y+box[1],0)
-                self.assertLessEqual(x+box[2],size[0]);self.assertLessEqual(y+box[3],anchor[1])
-                if sample['on_ground']:self.assertEqual(y+box[3],anchor[1])
 
-    def test_all_death_layers_cells_and_montage_work_without_live_or_hit_rasters(self):
-        only = [None,None,None,self.images[3]]
-        for sample in r.death_timeline():
-            expected=Image.new('RGBA',(1000,560))
-            expected.alpha_composite(only[3],r.death_placement(only,self.origin,sample,(300,435)))
-            actual=r.death_layer(only,self.origin,sample,expected.size,(300,435))
-            self.assertEqual(actual.tobytes(),expected.tobytes())
-            self.assertEqual(r.death_cell(only,self.origin,sample['frame']).size,(410,396))
-        self.assertEqual(r.comparison(self.meta,only,self.origin).size,(1750,280))
 
-    def test_every_actions_death_cell_matches_translation_in_both_facings(self):
-        for mirror in (False,True):
-            for sample in r.death_timeline():
-                frame=r.actions_frame(self.meta,self.mob,self.images,self.origin,sample['frame'],mirror)
-                cell=frame.crop((410,792,820,1188))
-                self.assertEqual(cell.tobytes(),r.death_cell(self.images,self.origin,sample['frame']).tobytes())
 
-    def test_every_combat_death_sample_is_exact_pose3_translation_both_panels_and_facings(self):
-        only=[None,None,None,self.images[3]]
-        transparent=Image.new('RGBA',(240,190))
-        assets=({0:transparent,21:transparent,16:transparent},
-                {0:[transparent]*6,16:[transparent]*8},{},{},{})
-        path=r.counter_path('A7')
-        with patch.object(r,'actor_assets',return_value=assets),patch.object(r,'counter_path',return_value=path):
-            for sample in r.death_timeline():
-                for mirror in (False,True):
-                    root=(700 if mirror else 300,435)
-                    pos=r.death_placement(only,self.origin,sample,root)
-                    box=(*pos,pos[0]+only[3].width,pos[1]+only[3].height)
-                    expected=Image.new('RGB',(1000,560),r.build.BG)
-                    r.ImageDraw.Draw(expected).line((35,435,965,435),fill='#526174')
-                    expected.paste(only[3],pos,only[3])
-                    for ranged in (False,True):
-                        actual=r.lethal_scene(self.meta,only,self.origin,r.DEATH_START+sample['frame'],ranged,mirror)
-                        self.assertEqual(actual.crop(box).tobytes(),expected.crop(box).tobytes())
+
 
     def test_counter_arrow_uses_131_aim_and_impacts_exactly_at_fatal(self):
         path=r.counter_path('A7')
@@ -151,7 +94,7 @@ class ArmoredBeastChecks(unittest.TestCase):
         self.assertEqual(r.DEATH_START-len(path),4)
         self.assertIsNone(r.lethal_state(9)[1])
         self.assertEqual(r.lethal_state(10)[1]['phase'],'death-start')
-        self.assertEqual(r.lethal_state(57)[1]['phase'],'dead')
+        self.assertEqual(r.lethal_state(57)[1]['phase'],'fall-out')
         with Image.open(r.HERE/'sprites/131_hl_0.png') as idle:
             self.assertEqual(idle.getpixel(r.COUNTER_AIM)[3],255)
 
@@ -201,6 +144,8 @@ class ArmoredBeastChecks(unittest.TestCase):
 
     def test_decoded_gifs_metadata_checksums_and_phase_probes(self):
         r.verify()
+
+
 
 
 if __name__=='__main__':unittest.main()

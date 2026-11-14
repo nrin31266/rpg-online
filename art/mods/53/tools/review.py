@@ -24,6 +24,7 @@ import mob_53_hl
 
 NAMES = ('53-hl-frames.png','53-hl-actions.gif','53-hl-combat.gif')
 COMPARE = '53-hl-death-compare.png'
+COMPARE_GIF = 'death-motion-178-53-131-134.gif'
 SAMPLE_MS = 100
 DEATH_SAMPLES = 48
 COUNTER_PREP = 8
@@ -31,23 +32,114 @@ DEATH_START = COUNTER_PREP + 2  # Counter impact; all earlier living frames are 
 COMBAT_HALF = mob_ranged.PERIOD + DEATH_START + DEATH_SAMPLES
 
 
-def death_timeline():
-    """Only pose3, fixed X. Reuse NSO Y arcs, then hold grounded for the rest."""
-    result = []
+def reference_timeline(pose,airborne=False,mirrored=False):
+    """Call the very sampler used by 178; never scale, clamp, shift time or hold."""
+    result=[]
+    landing=12 if airborne else 8
     for frame in range(DEATH_SAMPLES):
-        if frame < 3:
-            phase,dy = 'death-start',0
-        elif frame <= 16:
-            _,dy = mob_study.death_offset(frame)
-            phase = ('launch' if frame<=6 else 'first-fall' if frame<=10 else
-                     'rebound' if frame<=13 else 'final-fall')
-        else:
-            phase,dy = 'dead',0
-        result.append({'frame':frame,'time_ms':frame*SAMPLE_MS,'duration_ms':SAMPLE_MS,
-                       'pose':3,'offset_x':0,'offset_y':dy,'phase':phase,
-                       'on_ground':dy==0,'ground_impact':frame in (10,16),
-                       'fatal_event':frame==0,'terminal':frame>=17})
+        cycle=frame%24;t=max(0,cycle-2)
+        dx,dy=mob_study.death_offset(frame,airborne,mirrored)
+        phase=('death-start' if t==0 else 'launch' if t<=(5 if airborne else 4) else
+               'first-fall' if t<=landing else 'rebound' if t<=landing+3 else
+               'rebound-fall' if t<=landing+6 else 'fall-out')
+        result.append(dict(frame=frame,time_ms=frame*100,duration_ms=100,pose=pose,
+                           offset_x=dx,offset_y=dy,mirrored=mirrored,phase=phase,
+                           cycle_frame=cycle,cycle_reset=cycle==0,
+                           ground_impact=cycle in (landing+2,landing+8),
+                           fatal_event=frame==0))
     return result
+
+
+def death_timeline(mirrored=False):
+    return reference_timeline(3,mirrored=mirrored)
+
+
+def reference_guide(stage,root,airborne=False,mirrored=False):
+    # Identical line length, floor and direction to mob_study.action_grid / 178.
+    a,b=(-160,36) if mirrored else (-36,160)
+    floor=root[1]+(96 if airborne else 0)
+    ImageDraw.Draw(stage).line((root[0]+a,floor,root[0]+b,floor),fill='#526174')
+
+
+def reference_layer(image,origin,sample,size,root):
+    # Facing mirror matches 178; no rotation, scaling, tint or raster substitution.
+    if sample['mirrored']:image=ImageOps.mirror(image)
+    layer=Image.new('RGBA',size)
+    layer.alpha_composite(image,(root[0]-origin[0]+sample['offset_x'],
+                                 root[1]-origin[1]+sample['offset_y']))
+    return layer
+
+
+@lru_cache(None)
+def wolf_death_action():
+    import mob_178_hl
+    return copy.deepcopy(mob_178_hl.load()['mob']['actions']['death'])
+
+
+def reference_cell(images,origin,tick,mirrored=False,pose=3,airborne=False):
+    image=images[pose]
+    size=(max(386,image.width),image.height+176)
+    root=(size[0]//2,origin[1]+64)
+    stage=Image.new('RGBA',size)
+    reference_guide(stage,root,airborne,mirrored)
+    sample=reference_timeline(pose,airborne,mirrored)[tick]
+    stage.alpha_composite(reference_layer(image,origin,sample,size,root))
+    action=wolf_death_action()
+    return mob_study.panel(stage,action['label'],root,action['basis'],
+                           f"pose {pose} / {'lật' if mirrored else 'gốc'}")
+
+
+def motion_metadata(meta,timeline,airborne=False):
+    for key in ('death_before_settle','death_motion_revision'):
+        meta.pop(key,None)
+    meta['death_timeline']=timeline
+    meta['death_timeline_mirrored']=reference_timeline(timeline[0]['pose'],airborne,True)
+    meta['death_motion']={
+        'sampler':'mob_study.death_offset','reference':'178-hl actions / mob_study.action_grid',
+        'airborne':airborne,'curve_scale':1,'time_shift':0,'cycle_samples':24,'sample_ms':100,
+        'samples_per_facing':48,'reset_samples':[0,24],'hold_corpse':False,'clamp_y':False,
+        'fixed_x':False,'facing_mirror':True,'ground_lines':1,
+        'ending':'Continue X/Y off screen; reset next 24-sample preview cycle, not gameplay respawn.',
+        'raster_exception':'178 displays Idle during cycle samples0/1; remakes keep only their approved Death raster, including those samples.',
+        'reference_files':{str(p.relative_to(ROOT)):sha(p) for p in
+            [ROOT/'art/mods/178/study/178-hl-actions.gif',ROOT/'art/mods/178/study/178-hl-combat.gif',
+             ROOT/'art-source/work/mobs/178_hl/manifest.json',
+             ROOT/'art-source/references/nso/tools/mob_178_hl.py',
+             ROOT/'art-source/references/nso/tools/mob_study.py']}}
+    if 'death_review' in meta:
+        review=meta['death_review']
+        for k in ('first_landing_sample','last_landing_sample','terminal_from_sample',
+                  'review_start_lift_px','first_support_height_below_start_px','source_tick_offset'):
+            review.pop(k,None)
+        review.update(controller='mob_study.death_offset',fixed_x=False,fixed_orientation=False,
+                      mirror_by_facing=True,only_translation=True)
+        if airborne:review['initial_height_above_floor_px']=96
+    meta['mob']['actions']['death']={**wolf_death_action(),'mode':'shared-timeline',
+        'poses':[timeline[0]['pose']],'basis':'remake-reuse-proposal',
+        'note':'178 motion/preview clock unchanged; only approved Death raster from sample0, including loop reset.'}
+
+
+def motion_montage(images,origin,pose=3,airborne=False):
+    ticks=(0,6,10,13,16,18,23,24)
+    cells=[reference_cell(images,origin,t,pose=pose,airborne=airborne) for t in ticks]
+    w,h=cells[0].size;board=Image.new('RGB',(w*4,h*2),build.BG)
+    for i,(tick,cell) in enumerate(zip(ticks,cells)):
+        ImageDraw.Draw(cell).text((12,h-25),f'pose {pose} / {tick*100}ms / source178 motion',font=build.FONT,fill='#b8c7d9')
+        board.paste(cell,(i%4*w,i//4*h))
+    return board
+
+
+def assert_reference_motion(timeline,pose,airborne=False,mirrored=False):
+    assert len(timeline)==48 and {s['pose'] for s in timeline}=={pose}
+    for tick,s in enumerate(timeline):
+        assert (s['offset_x'],s['offset_y'])==mob_study.death_offset(tick,airborne,mirrored)
+        assert s['mirrored']==mirrored
+        assert s['cycle_frame']==tick%24
+        assert 'terminal' not in s
+    assert [s['frame'] for s in timeline if s['cycle_reset']]==[0,24]
+    assert [(s['offset_x'],s['offset_y']) for s in timeline[:24]]==[(s['offset_x'],s['offset_y']) for s in timeline[24:]]
+    assert abs(timeline[23]['offset_x'])==189
+    assert timeline[23]['offset_y']==(420 if airborne else 1764)
 
 
 def contact_origin(images,origin):
@@ -57,46 +149,20 @@ def contact_origin(images,origin):
 
 
 def death_pivot(images,origin):
-    # Death has no dependency on any live/Hit raster, including for its ground anchor.
-    bottom = images[3].getchannel('A').point(lambda a:255 if a>=128 else 0).getbbox()[3]
-    return origin[0],bottom
+    return origin
 
 
 def death_placement(images,origin,sample,root,direction=1):
-    pivot=death_pivot(images,origin)
-    return (root[0]-pivot[0]+direction*sample['offset_x'],
-            root[1]-pivot[1]+sample['offset_y'])
+    return root[0]-origin[0]+sample['offset_x'],root[1]-origin[1]+sample['offset_y']
 
 
 def death_layer(images,origin,sample,size,root):
-    """The single shared raster compositor: translation only, never blend/rotate/scale."""
-    assert sample['pose']==3 and sample['offset_x']==0
-    layer = Image.new('RGBA',size)
-    layer.alpha_composite(images[3],death_placement(images,origin,sample,root))
-    return layer
+    assert sample['pose']==3
+    return reference_layer(images[3],origin,sample,size,root)
 
 
-def death_cell(images,origin,tick):
-    stage_size = (max(386,images[3].width),images[3].height+176)
-    root = (stage_size[0]//2,death_pivot(images,origin)[1]+64)
-    sample = death_timeline()[tick]
-    stage = Image.new('RGBA',stage_size)
-    ImageDraw.Draw(stage).line((30,root[1],stage.width-30,root[1]),fill='#526174')
-    stage.alpha_composite(death_layer(images,origin,sample,stage_size,root))
-    panel_root = root
-    # Keep this exact death orientation even when the five living cells switch facing.
-    cell = Image.new('RGB',(max(410,stage.width+24),stage.height+100),build.BG)
-    left = (cell.width-stage.width)//2
-    cell.paste(stage,(left,60),stage)
-    d = ImageDraw.Draw(cell)
-    d.text((12,8),'Chết — bật / nảy / rơi / pose 3',font=build.FONT,fill='white')
-    d.text((12,30),'Chỉ pose 3 / X cố định / chỉ dịch Y',font=build.FONT,fill='#b8c7d9')
-    ax,ay=left+panel_root[0],60+panel_root[1]
-    d.line((ax-7,ay,ax+7,ay),fill='#718096')
-    d.line((ax,ay-3,ax,ay+3),fill='#718096')
-    d.text((12,cell.height-25),f'{sample["phase"]} / pose {sample["pose"]} / y={sample["offset_y"]}',
-           font=build.FONT,fill='#b8c7d9')
-    return cell
+def death_cell(images,origin,tick,mirror=False):
+    return reference_cell(images,origin,tick,mirror)
 
 
 def actions_frame(meta,mob,images,origin,tick,mirror):
@@ -104,7 +170,7 @@ def actions_frame(meta,mob,images,origin,tick,mirror):
     proxy=copy.deepcopy(mob)
     proxy['actions']['death'].update(mode='loop',poses=[3])
     out=mob_study.action_grid(proxy,images,origin,tick,mirror)
-    cell=death_cell(images,origin,tick)
+    cell=death_cell(images,origin,tick,mirror)
     out.paste(cell,(cell.width,2*cell.height))
     return out
 
@@ -174,10 +240,10 @@ def counter_path(meta):
                             origin=(target_x,mob_ranged.SOURCE[1]))
 
 
-def lethal_state(tick):
+def lethal_state(tick,mirrored=False):
     # tick is local to the inserted counter-demo, not the normal combat loop.
     death_frame = tick-DEATH_START
-    sample = None if death_frame<0 else death_timeline()[death_frame]
+    sample = None if death_frame<0 else death_timeline(mirrored)[death_frame]
     return death_frame,sample
 
 
@@ -186,17 +252,11 @@ def lethal_scene(meta,images,origin,tick,ranged,mirror):
     x,y = mob_ranged.SOURCE
     target_x = mob_ranged.FAR_X if ranged else x+meta['binding']['near_distance']
     ImageDraw.Draw(stage).line((35,y,stage.width-35,y),fill='#526174')
-    death_frame,sample = lethal_state(tick)
+    death_frame,sample = lethal_state(tick,mirror)
     if sample is None:
         # Living counter preparation is explicitly outside the Death timeline.
         pivot=contact_origin(images,origin)
         stage.alpha_composite(images[0],(x-pivot[0],y-pivot[1]))
-    else:
-        final_root=(stage.width-x if mirror else x,y)
-        layer=death_layer(images,origin,sample,stage.size,final_root)
-        # Cancel the scene's later facing mirror for this layer only: final death pixels
-        # keep exactly their original orientation and change position only.
-        stage.alpha_composite(ImageOps.mirror(layer) if mirror else layer)
     actors,attacks,effects,_,_ = actor_assets(meta['target_outfit'])
     fatal = COUNTER_PREP+2
     path = counter_path(meta) if ranged else []
@@ -210,6 +270,8 @@ def lethal_scene(meta,images,origin,tick,ranged,mirror):
         arrow = path[tick-release]
         stage.alpha_composite(build.image_for(arrow),(arrow['x'],arrow['y']))
     if mirror:stage = ImageOps.mirror(stage)
+    if sample is not None:
+        stage.alpha_composite(death_layer(images,origin,sample,stage.size,(stage.width-x if mirror else x,y)))
     out = Image.new('RGB',stage.size,build.BG)
     out.paste(stage,(0,0),stage)
     d = ImageDraw.Draw(out)
@@ -218,7 +280,7 @@ def lethal_scene(meta,images,origin,tick,ranged,mirror):
     detail = phase if sample is None else f'{phase} / pose 3 / y={sample["offset_y"]}'
     d.text((15,40),detail,font=build.FONT,fill='#b8c7d9')
     d.text((15,65),'Shared Death timeline / '+('trái' if mirror else 'phải'),font=build.FONT,fill='#b8c7d9')
-    d.text((15,stage.height-65),'Fatal event một lần → bật 48px → nảy 18px → tiếp đất → pose 3',font=build.FONT,fill='#b8c7d9')
+    d.text((15,stage.height-65),'Fatal → source178 bật / nảy / văng / rơi khỏi khung',font=build.FONT,fill='#b8c7d9')
     d.text((15,stage.height-40),'Đoạn thêm để thẩm Death; không HP/damage/skill mới hoặc Unity gameplay',font=build.FONT,fill='#b8c7d9')
     return out
 
@@ -250,24 +312,7 @@ def record(path):
 
 
 def comparison(meta,images,origin):
-    """Only approved pose3 at different Y positions; no other poses in this montage."""
-    ticks = (0,2,6,10,13,16,17,47)
-    width,height = 250,220
-    board = Image.new('RGB',(width*len(ticks),60+height),build.BG)
-    d = ImageDraw.Draw(board)
-    d.text((12,12),'Nấm 53 / chỉ một sprite pose 3 / cùng tỷ lệ, hướng và X / chỉ thay đổi Y',font=build.FONT,fill='white')
-    for col,tick in enumerate(ticks):
-        tile = Image.new('RGBA',(width,height));root=(width//2,160)
-        ImageDraw.Draw(tile).line((6,root[1],width-6,root[1]),fill='#526174')
-        s=death_timeline()[tick]
-        tile.alpha_composite(death_layer(images,origin,s,tile.size,root))
-        td=ImageDraw.Draw(tile)
-        td.text((8,5),f'f{tick} / {tick*100}ms / pose 3',font=build.FONT,fill='white')
-        td.text((8,27),f'X=0, Y={s["offset_y"]}',font=build.FONT,fill='#b8c7d9')
-        td.text((8,190),s['phase'],font=build.FONT,fill='#b8c7d9')
-        board.paste(tile,(col*width,60),tile)
-    return board
-
+    return motion_montage(images,origin)
 
 def sync_metadata(meta):
     source = mob_study.load()['selection']['53']
@@ -277,30 +322,28 @@ def sync_metadata(meta):
     meta['mob']['actions']['death'] = {
         'label':'Chết — chỉ pose 3 / nảy theo Y','mode':'shared-timeline','poses':[3],
         'basis':'NSO Y arcs + one approved death raster throughout',
-        'note':'Every Death sample uses pose3; X/orientation fixed. Live counter preparation is outside Death.'}
+        'note':'Only pose3; use178 X/Y, facing and preview reset. Counter preparation is outside Death.'}
     meta['binding']['muzzle'] = [meta['release_socket_px'][0]-meta['normalization']['contact_px'][0],
                                 meta['release_socket_px'][1]-meta['normalization']['contact_px'][1]]
     meta['death_review'].pop('combat_hold_samples_per_facing',None)
     meta['death_review']['controller'] = 'tools/review.py:death_timeline'
     meta['death_review']['only_pose']=3
     meta['death_review']['only_translation']=True
-    meta['death_review']['fixed_x']=True
-    meta['death_review']['fixed_orientation']=True
-    meta['death_timeline'] = death_timeline()
+    motion_metadata(meta,death_timeline())
     meta['combat_timeline'] = {
         'normal_samples':40,'counter_prep_samples':DEATH_START,'shared_death_samples':DEATH_SAMPLES,
         'samples_per_facing':COMBAT_HALF,'sample_ms':SAMPLE_MS,'fatal_frame_per_facing':50,
         'death_start_per_facing':50,'counter_arrow_samples':len(counter_path(meta)),
         'mob_attacks_after_fatal':False,'counter_reference':'NSO player paint0 / paint16 + arrow1',
-        'knockback_x':0,'note':'Death starts at the impact, only pose3, no corpse tint/impact overlay; no gameplay.'}
+        'death_motion':'mob_study.death_offset / facing-aware / loop24 / no hold','note':'Death starts at the impact, only pose3, no corpse tint/impact overlay; no gameplay.'}
     meta['motion_reference'] = {
         'action_sampler':'mob_study.sample','combat_sampler':'mob_ranged.sample / scene',
-        'death_curve':'Only Y from mob_study.death_offset(frame), frame3..16; X=0, pose3 for all48 samples',
+        'death_curve':'Direct mob_study.death_offset(tick,False,mirrored), as178; no clamp/time shift',
         'exceptions':['Opaque contact root corrects old 3px source padding gap; muzzle moves with it',
                       'lean stays0 to preserve approved pixel shapes; source6-degree lean omitted',
-                      'Death tail does not fall through ground/out of frame; one terminal pose3 hold',
+                      'Death exits screen and resets every24 samples as178; no corpse hold',
                       'Lethal counter event appended; source normal combat contains no lethal event',
-                      'Death has only approved pose3 from its first frame; X and orientation stay fixed'],
+                      'Death has only approved pose3 from sample0; mirror raster and trajectory with facing as178'],
         'reference_files':{name:sha(ROOT/'art-source/references/nso'/name) for name in
                            ('mobs/study/53-actions.gif','mobs/study/53-combat.gif','mobs/study/53-frames.png',
                             'mobs/study/manifest.json','tools/mob_study.py','tools/mob_ranged.py')}}
@@ -310,7 +353,7 @@ def checksum():
     # Update only this mob's entries; leave the four other mobs and legacy scope alone.
     path = ROOT/'art/mods/SHA256SUMS'
     rows = dict((name,digest) for digest,name in (line.split('  ',1) for line in path.read_text().splitlines()))
-    for relative in ('source/death.png','sprites/53_hl_3.png',*[f'study/{n}' for n in (*NAMES,COMPARE)]):
+    for relative in ('source/death.png','sprites/53_hl_3.png',*[f'study/{n}' for n in (*NAMES,COMPARE,COMPARE_GIF)]):
         name = 'art/mods/53/'+relative
         rows[name] = sha(ROOT/name)
     path.write_text(''.join(f'{digest}  {name}\n' for name,digest in sorted(rows.items())))
@@ -329,6 +372,10 @@ def render():
     meta['review_canvas'] = {'size':list(images[0].size),'origin':list(origin),'scale_of_poses0_2':1,
                             'death_view_only':True,'sprite_files_not_padded_or_resized':True}
     meta['outputs'] = {n:record(HERE/'study'/n) for n in (*NAMES,COMPARE)}
+    import importlib.util
+    spec=importlib.util.spec_from_file_location('death_compare_builder',HERE/'tools/death_compare.py')
+    compare=importlib.util.module_from_spec(spec);spec.loader.exec_module(compare)
+    meta['outputs'][COMPARE_GIF]=compare.render()
     (HERE/'manifest.json').write_text(json.dumps(meta,ensure_ascii=False,indent=2)+'\n')
     checksum()
 
@@ -373,12 +420,12 @@ def verify():
     for name,entry in meta['outputs'].items():
         assert record(HERE/entry['file'])==entry
         if name.endswith('.gif'):
-            assert entry['duration_ms']==(9600 if 'actions' in name else COMBAT_HALF*2*100)
+            assert entry['duration_ms']==(9600 if name in (NAMES[1],COMPARE_GIF) else COMBAT_HALF*2*100)
             with Image.open(HERE/entry['file']) as gif:
                 assert gif.info['loop']==0
                 palettes=set()
                 palette = Image.new('P',(1,1));palette.putpalette(gif.getpalette())
-                pending = dict(probes[name]);elapsed=0
+                pending = dict(probes.get(name,{}));elapsed=0
                 for n in range(gif.n_frames):
                     gif.seek(n);gif.load()
                     assert gif.info['duration']%100==0
@@ -391,22 +438,18 @@ def verify():
                 assert len(palettes)<=1
                 assert not pending
     timeline = death_timeline()
-    assert len(timeline)==48 and timeline[-1]['pose']==3 and timeline[-1]['terminal']
-    assert min(s['offset_y'] for s in timeline)==-48
-    assert all(s['offset_y']<=0 for s in timeline)
-    assert {s['offset_y'] for s in timeline} != {0}
-    for s in timeline[2:17]:
-        assert s['pose']==3 and s['offset_x']==0
-        assert s['offset_y']==mob_study.death_offset(s['frame'])[1]
-    assert all(s['pose']==3 and s['offset_x']==0 for s in timeline)
-    for s in timeline[17:]:assert (s['pose'],s['offset_y'])==(3,0)
+    assert len(timeline)==48 and timeline[-1]['pose']==3
+    assert_reference_motion(timeline,3)
+    assert_reference_motion(meta['death_timeline_mirrored'],3,mirrored=True)
+    for name,digest in meta['death_motion']['reference_files'].items():assert sha(ROOT/name)==digest
+
     for name,digest in meta['motion_reference']['reference_files'].items():
         assert sha(ROOT/'art-source/references/nso'/name)==digest
     for line in (ROOT/'art/mods/SHA256SUMS').read_text().splitlines():
         digest,name=line.split('  ',1)
         assert sha(ROOT/name)==digest,name
     print('PASS 53-hl: approved death PNG byte-identical; poses0/1/2 unchanged; four-pose sheet;')
-    print('shared source pop48/rebound18/grounded pose3; normal combat + one lethal event; GIF/hash/timing checks.')
+    print('exact178 X/Y, facing, fall-out and loop24; only pose3; normal combat + one lethal event; GIF/hash/timing checks.')
 
 
 if __name__=='__main__':

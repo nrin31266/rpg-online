@@ -88,18 +88,8 @@ def normalize_death():
                             resample=Image.Resampling.NEAREST,fillcolor=(0,0,0,0))
 
 
-def death_timeline():
-    result = []
-    for frame in range(DEATH_SAMPLES):
-        dy = round(mob_study.death_offset(frame+2)[1]*2/3) if frame<=14 else 0
-        phase = ('death-start' if frame==0 else 'launch' if frame<=4 else
-                 'first-fall' if frame<=8 else 'rebound' if frame<=11 else
-                 'final-fall' if frame<=14 else 'dead')
-        result.append(dict(frame=frame,time_ms=frame*100,duration_ms=100,pose=3,
-                           offset_x=0,offset_y=dy,phase=phase,on_ground=dy==0,
-                           ground_impact=frame in (8,14),fatal_event=frame==0,terminal=frame>=15))
-    return result
-
+def death_timeline(mirrored=False):
+    return shared.reference_timeline(3,mirrored=mirrored)
 
 def rig(meta):
     draws = []
@@ -118,31 +108,15 @@ def sheet(images,origin):
     return board
 
 
-def death_cell(images,origin,tick):
-    size = (max(386,images[3].width),images[3].height+176)
-    root = (size[0]//2,death_pivot(images,origin)[1]+64)
-    sample = death_timeline()[tick]
-    stage = Image.new('RGBA',size)
-    ImageDraw.Draw(stage).line((30,root[1],size[0]-30,root[1]),fill='#526174')
-    stage.alpha_composite(death_layer(images,origin,sample,size,root))
-    cell = Image.new('RGB',(max(410,size[0]+24),size[1]+100),build.BG)
-    left = (cell.width-size[0])//2
-    cell.paste(stage,(left,60),stage)
-    d = ImageDraw.Draw(cell)
-    d.text((12,8),'Chết — bật / nảy / rơi / pose 3',font=build.FONT,fill='white')
-    d.text((12,30),'Chỉ pose 3 / X, hướng cố định / dịch Y',font=build.FONT,fill='#b8c7d9')
-    x,y = left+root[0],60+root[1]
-    d.line((x-7,y,x+7,y),fill='#718096');d.line((x,y-3,x,y+3),fill='#718096')
-    d.text((12,cell.height-25),f'{sample["phase"]} / pose 3 / y={sample["offset_y"]}',
-           font=build.FONT,fill='#b8c7d9')
-    return cell
+def death_cell(images,origin,tick,mirror=False):
+    return shared.reference_cell(images,origin,tick,mirror)
 
 
 def actions_frame(meta,mob,images,origin,tick,mirror):
     proxy = copy.deepcopy(mob)
     proxy['actions']['death'].update(mode='loop',poses=[3])
     frame = mob_study.action_grid(proxy,images,origin,tick,mirror)
-    cell = death_cell(images,origin,tick)
+    cell = death_cell(images,origin,tick,mirror)
     frame.paste(cell,(cell.width,2*cell.height))
     return frame
 
@@ -183,9 +157,9 @@ def counter_path(outfit):
     raise AssertionError('Counter arrow did not resolve')
 
 
-def lethal_state(tick):
+def lethal_state(tick,mirrored=False):
     index = tick-DEATH_START
-    return index, None if index<0 else death_timeline()[index]
+    return index, None if index<0 else death_timeline(mirrored)[index]
 
 
 def lethal_scene(meta,images,origin,tick,ranged,mirror):
@@ -193,15 +167,10 @@ def lethal_scene(meta,images,origin,tick,ranged,mirror):
     x,y = mob_ranged.SOURCE
     target_x = mob_ranged.FAR_X if ranged else x+meta['binding']['near_distance']
     ImageDraw.Draw(stage).line((35,y,stage.width-35,y),fill='#526174')
-    _,sample = lethal_state(tick)
+    _,sample = lethal_state(tick,mirror)
     if sample is None:
         pivot = contact_origin(images,origin)
         stage.alpha_composite(images[0],(x-pivot[0],y-pivot[1]))
-    else:
-        root = (stage.width-x if mirror else x,y)
-        layer = death_layer(images,origin,sample,stage.size,root)
-        # Cancel only Death's scene flip so its original orientation is fixed.
-        stage.alpha_composite(ImageOps.mirror(layer) if mirror else layer)
     actors,attacks,_,_,_ = actor_assets(meta['target_outfit'])
     path = counter_path(meta['target_outfit']) if ranged else []
     release = DEATH_START-len(path)
@@ -213,13 +182,15 @@ def lethal_scene(meta,images,origin,tick,ranged,mirror):
         arrow = path[tick-release]
         stage.alpha_composite(build.image_for(arrow),(arrow['x'],arrow['y']))
     if mirror:stage = ImageOps.mirror(stage)
+    if sample is not None:
+        stage.alpha_composite(death_layer(images,origin,sample,stage.size,(stage.width-x if mirror else x,y)))
     out = Image.new('RGB',stage.size,build.BG);out.paste(stage,(0,0),stage)
     d = ImageDraw.Draw(out)
     d.text((15,15),('ĐÁNH XA' if ranged else 'ĐÁNH GẦN')+' / PHẢN ĐÒN CHÍ MẠNG (DEMO)',font=build.FONT,fill='white')
     detail = 'counter windup / projectile (ngoài Death)' if sample is None else f'{sample["phase"]} / pose 3 / y={sample["offset_y"]}'
     d.text((15,40),detail,font=build.FONT,fill='#b8c7d9')
     d.text((15,65),'Shared Death timeline / '+('trái' if mirror else 'phải'),font=build.FONT,fill='#b8c7d9')
-    d.text((15,stage.height-65),'Fatal một lần → bật 32px → nảy 12px → tiếp đất → pose 3',font=build.FONT,fill='#b8c7d9')
+    d.text((15,stage.height-65),'Fatal → source178 bật / nảy / văng / rơi khỏi khung',font=build.FONT,fill='#b8c7d9')
     d.text((15,stage.height-40),'Minh họa review; không HP/damage/skill mới hoặc Unity gameplay',font=build.FONT,fill='#b8c7d9')
     return out
 
@@ -243,21 +214,7 @@ def combat_frames(meta,mob,images,origin):
 
 
 def comparison(meta,images,origin):
-    ticks = (0,4,8,11,14,15,47)
-    board = Image.new('RGB',(250*len(ticks),280),build.BG)
-    ImageDraw.Draw(board).text((12,12),'Trúc Giáp Thú 131 / chỉ sprite 3 / cùng tỷ lệ, hướng, X / chỉ dịch Y',font=build.FONT,fill='white')
-    for col,tick in enumerate(ticks):
-        tile = Image.new('RGBA',(250,220));root=(125,160)
-        ImageDraw.Draw(tile).line((6,160,244,160),fill='#526174')
-        sample = death_timeline()[tick]
-        tile.alpha_composite(death_layer(images,origin,sample,tile.size,root))
-        d = ImageDraw.Draw(tile)
-        d.text((8,5),f'f{tick} / {tick*100}ms / pose 3',font=build.FONT,fill='white')
-        d.text((8,27),f'X=0, Y={sample["offset_y"]}',font=build.FONT,fill='#b8c7d9')
-        d.text((8,190),sample['phase'],font=build.FONT,fill='#b8c7d9')
-        board.paste(tile,(250*col,60),tile)
-    return board
-
+    return shared.motion_montage(images,origin)
 
 def record(path):
     with Image.open(path) as image:
@@ -283,10 +240,16 @@ def checksum():
 def render():
     meta = load()
     for i,digest in enumerate(OLD_SHA):assert sha(HERE/f'sprites/131_hl_{i}.png')==digest
-    normalize_death().save(HERE/'sprites/131_hl_3.png')
-    meta['assets']['131_hl_3'] = record(HERE/'sprites/131_hl_3.png')
+    assert sha(HERE/'sprites/131_hl_3.png')==meta['assets']['131_hl_3']['sha256']
+    shared.motion_metadata(meta,death_timeline())
+    meta['motion_reference']['reference_files']['art/mods/53/tools/review.py']=sha(ROOT/'art/mods/53/tools/review.py')
+    meta['motion_reference']['exceptions']=[e for e in meta['motion_reference']['exceptions'] if not any(v in e for v in ('scaled source Y','downward tail','Death fixed'))]
+    meta['motion_reference']['death_controller']='mob_study.death_offset(tick,False,mirrored); same sampler as178'
+    meta['motion_reference']['death_ending']='Unclamped fall out and loop24; raster mirrors with facing'
+
+
     mob,images,origin = rig(meta)
-    sheet(images,origin).save(HERE/'study'/NAMES[0])
+    with Image.open(HERE/'study'/NAMES[0]) as old:assert sheet(images,origin).tobytes()==old.tobytes()
     shared.mob_53_hl.save_gif(HERE/'study'/NAMES[1],
         (actions_frame(meta,mob,images,origin,t,mirror) for mirror in (False,True) for t in range(48)))
     shared.mob_53_hl.save_gif(HERE/'study'/NAMES[2],combat_frames(meta,mob,images,origin))
@@ -308,6 +271,9 @@ def verify():
     for i,digest in enumerate(OLD_SHA):assert sha(HERE/f'sprites/131_hl_{i}.png')==digest
     for entry in meta['assets'].values():assert record(HERE/entry['file'])==entry
     assert meta['death_timeline']==death_timeline()
+    shared.assert_reference_motion(death_timeline(),3)
+    shared.assert_reference_motion(meta['death_timeline_mirrored'],3,mirrored=True)
+    for name,digest in meta['death_motion']['reference_files'].items():assert sha(ROOT/name)==digest
     mob,images,origin = rig(meta)
     with Image.open(HERE/'study'/NAMES[0]) as actual:assert sheet(images,origin).tobytes()==actual.tobytes()
     probes = {NAMES[1]:{},NAMES[2]:{}}
@@ -337,7 +303,7 @@ def verify():
     for name,digest in meta['motion_reference']['reference_files'].items():assert sha(ROOT/name)==digest
     for row in (ROOT/'art/mods/SHA256SUMS').read_text().splitlines():
         digest,name = row.split('  ',1);assert sha(ROOT/name)==digest,name
-    print('PASS 131-hl: four poses; shared pose3-only Death 32/12; GIF decode/probes/timing; ledger hashes.')
+    print('PASS 131-hl: four poses; exact178 X/Y, facing, fall-out/loop24; pose3 only; GIF decode/probes/timing; ledger hashes.')
 
 
 if __name__=='__main__':
