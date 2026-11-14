@@ -216,13 +216,33 @@ def render(data):
     import mob_ranged
     mob_ranged.render(data)
     record_outputs(data)
+    if "53-hl" in data.get("artwork_variants", {}):
+        import mob_53_hl
+        mob_53_hl.render(mob_53_hl.load())
+    if "131-hl" in data.get("artwork_variants", {}):
+        import mob_131_hl
+        mob_131_hl.render(mob_131_hl.load())
+    if "134-hl" in data.get("artwork_variants", {}):
+        import mob_134_hl
+        mob_134_hl.render(mob_134_hl.load())
+    if "178-hl" in data.get("artwork_variants", {}):
+        import mob_178_hl
+        mob_178_hl.render(mob_178_hl.load())
+
+
+def reference_outputs(data):
+    """NSO reference media only; remake assets have their own provenance manifest."""
+    import mob_ranged
+    return {"overview.png", "combat-overview.png"} | {
+        f"{mid}-{kind}.{ext}" for mid in data["selection"]
+        for kind, ext in (("frames", "png"), ("actions", "gif"))
+    } | {f"{mid}-combat.gif" for mid in mob_ranged.MODELS}
 
 
 def record_outputs(data):
     outputs = {}
-    for path in sorted(FOLDER.iterdir()):
-        if path.suffix not in (".png", ".gif"):
-            continue
+    for name in sorted(reference_outputs(data)):
+        path = FOLDER / name
         with Image.open(path) as im:
             frames, duration = im.n_frames, 0
             for i in range(frames):
@@ -272,7 +292,7 @@ def verify(data):
         assert asset["source_sha256"] == asset["sha256"]
         assert asset["source"].endswith(f"/{key}.png")
     import mob_ranged
-    assert len(data["outputs"]) == 31
+    assert set(data["outputs"]) == reference_outputs(data)
     assert data["combat_probes"]["models"] == list(mob_ranged.MODELS)
     assert data["combat_probes"]["target_outfits"] == {
         mid: build.BASE_OUTFITS[i % len(build.BASE_OUTFITS)] for i, mid in enumerate(mob_ranged.MODELS)}
@@ -291,7 +311,33 @@ def verify(data):
                     im.load()
                     duration += im.info["duration"]
                 assert duration == entry["duration_ms"] == mob_ranged.PERIOD * 2 * 100
-    assert {p.name for p in FOLDER.iterdir() if p.suffix in (".gif", ".png")} == set(data["outputs"])
+    variant_outputs = set()
+    variants = data.get("artwork_variants", {})
+    assert set(variants) <= {"53-hl", "131-hl", "134-hl", "178-hl"}
+    if "53-hl" in variants:
+        import mob_53_hl
+        assert (build.HERE / variants["53-hl"]["manifest"]).resolve() == mob_53_hl.META
+        variant_outputs.update(mob_53_hl.verify()["outputs"])
+    if "131-hl" in variants:
+        import mob_131_hl
+        assert (build.HERE / variants["131-hl"]["manifest"]).resolve() == mob_131_hl.META
+        remake = mob_131_hl.verify()
+        assert not (variant_outputs & remake["outputs"].keys())
+        variant_outputs.update(remake["outputs"])
+    if "134-hl" in variants:
+        import mob_134_hl
+        assert (build.HERE / variants["134-hl"]["manifest"]).resolve() == mob_134_hl.META
+        remake = mob_134_hl.verify()
+        assert not (variant_outputs & remake["outputs"].keys())
+        variant_outputs.update(remake["outputs"])
+    if "178-hl" in variants:
+        import mob_178_hl
+        assert (build.HERE / variants["178-hl"]["manifest"]).resolve() == mob_178_hl.META
+        remake = mob_178_hl.verify()
+        assert not (variant_outputs & remake["outputs"].keys())
+        variant_outputs.update(remake["outputs"])
+    assert not (variant_outputs & data["outputs"].keys())
+    assert {p.name for p in FOLDER.iterdir() if p.suffix in (".gif", ".png")} == set(data["outputs"]) | variant_outputs
     print(f"PASS selected mobs: {len(data['selection'])} rigs, {sum(v['rendered_pose_count'] for v in data['selection'].values())} poses, "
           f"{len(data['outputs'])} previews; pixels, alpha cleanup, bounds, indices, hashes, timing")
 
