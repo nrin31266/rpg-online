@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "ppu": 96,
+  "sampleSeconds": 0.1,
+  "basis": "NSO study manifest schema3; review timing, wolf corrected-review; reference only",
+  "mobs": [
+    {
+      "id": "nso-reference-178",
+      "sourceId": 178,
+      "displayName": "178 · Sói xanh",
+      "file": "nso-178-poses.png",
+      "cellWidth": 175,
+      "cellHeight": 144,
+      "columns": 5,
+      "poseCount": 5,
+      "origin": [
+        87,
+        132
+      ],
+      "idle": [
+        0
+      ],
+      "move": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "attack": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "reaction": 4,
+      "sha256": "4b8201294c39e475e23e9db3f6a9e493f4a5409bd52405929a909015f841a6eb",
+      "sourceHashes": {
+        "178_0": "8c7d848a2f0e6316146dd2a98c3bb6d79aa199484b1fbb96bd828d92dd147b7f",
+        "178_1": "ce5f54c448c543eca06595dfc404596c66cbd5bf4bb2ae68efd6f27f682f16ef",
+        "178_2": "e73304e27c0d053a9c7ccd74444044dcd59dbd4c15c2aac8c48e09a492b6449a",
+        "178_3": "6b0ce40c317bf7b6d96778a462541fa41d847d62bf2cd84f0c30a38fb964f090",
+        "178_4": "71c55552ae2dc239bc9af8ad05576cf1c0210ee23f62b0ba9f9891761aeb1624"
+      }
+    },
+    {
+      "id": "nso-reference-222",
+      "sourceId": 222,
+      "displayName": "222 · Đầu lĩnh đạo tặc",
+      "file": "nso-222-poses.png",
+      "cellWidth": 589,
+      "cellHeight": 306,
+      "columns": 5,
+      "poseCount": 15,
+      "origin": [
+        294,
+        264
+      ],
+      "idle": [
+        0,
+        1
+      ],
+      "move": [
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        6,
+        6,
+        6,
+        7,
+        7,
+        7,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        6,
+        6,
+        6,
+        7,
+        7,
+        7
+      ],
+      "attack": [
+        8,
+        8,
+        9,
+        9,
+        11,
+        11,
+        12,
+        12,
+        13,
+        13,
+        14,
+        14
+      ],
+      "reaction": 10,
+      "sha256": "7f123711c08214179c58c3136f92e41e26a746489fd9ba8c5216971d333bc7ea",
+      "sourceHashes": {
+        "222_0": "8cb00a4f4d101a9a06f16b9936ffb9fafacfd18f94ff5c34ad029a368ce1c57c"
+      }
+    }
+  ]
+}

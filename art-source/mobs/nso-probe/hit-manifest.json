@@ -1,0 +1,37 @@
+{
+  "status": "borrowed-demo",
+  "source": "research/Nso219Pc/Ninja School 2.1.9_Data/resources.assets",
+  "source_sha256": "581f3b796d1e922f5d3df8d9433b0c050dd5f930ded98b58ed3ceb865a8f355d",
+  "density": 3,
+  "textures": [
+    {
+      "name": "sp0",
+      "path_id": 2677,
+      "size": [
+        63,
+        60
+      ],
+      "rgba_sha256": "0e9dfe19a0e311f2655ab2ace92406bbae869ec416acf3bff96e35d15017daa6"
+    },
+    {
+      "name": "sp1",
+      "path_id": 7811,
+      "size": [
+        87,
+        69
+      ],
+      "rgba_sha256": "31cce5ef47ea5528bd0ab9c4de9fd0a6c7bf10d8e39f0579db6cb68d3a7373fa"
+    },
+    {
+      "name": "sp2",
+      "path_id": 3351,
+      "size": [
+        48,
+        63
+      ],
+      "rgba_sha256": "7fb5a0218f1ca6e0c9d38fdd3663ee553c060afd2ff4b3ab0716ba0f8a199ae8"
+    }
+  ],
+  "sheet_sha256": "945e0f1ab47c0c44501b9b119252717faa067f771fdea7439e6d1539ad74153f",
+  "source_binding": "nameBK.a(nameGE) target contact -> nameBS.a(x,y,attackerFacing); nameBS.m loads /e/sp0..2; six ticks, frame=tick>>1, dx=facing*4/tick, dy=-1/tick; painted after mobs, before local player"
+}

@@ -1,0 +1,593 @@
+fileFormatVersion: 2
+guid: 21f0b8e7cca062080a77c13d352aa179
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3962256744025523563
+    second: nso-222-target-fx_0
+  - first:
+      213: -4627303740981312365
+    second: nso-222-target-fx_1
+  - first:
+      213: 2755574441549366418
+    second: nso-222-target-fx_2
+  - first:
+      213: 2838523341035379828
+    second: nso-222-target-fx_3
+  - first:
+      213: 6490808547574595027
+    second: nso-222-target-fx_4
+  - first:
+      213: -8651658666693713532
+    second: nso-222-target-fx_5
+  - first:
+      213: 117693115977807637
+    second: nso-222-target-fx_6
+  - first:
+      213: 175481215459528132
+    second: nso-222-target-fx_7
+  - first:
+      213: -6729791324016143491
+    second: nso-222-target-fx_8
+  - first:
+      213: 5056317380180290415
+    second: nso-222-target-fx_9
+  - first:
+      213: 2197136155823102766
+    second: nso-222-target-fx_10
+  - first:
+      213: 3392076685515327782
+    second: nso-222-target-fx_11
+  - first:
+      213: 130573501386511389
+    second: nso-222-target-fx_12
+  - first:
+      213: 7280652966870449887
+    second: nso-222-target-fx_13
+  - first:
+      213: 2964090331721256001
+    second: nso-222-target-fx_14
+  - first:
+      213: 1690797203118241747
+    second: nso-222-target-fx_15
+  - first:
+      213: -7952856053644198342
+    second: nso-222-target-fx_16
+  - first:
+      213: 5706603561755797054
+    second: nso-222-target-fx_17
+  - first:
+      213: 5522009692099635407
+    second: nso-222-target-fx_18
+  - first:
+      213: 1712513696691771637
+    second: nso-222-target-fx_19
+  - first:
+      213: -4170505574609798521
+    second: nso-222-target-fx_20
+  - first:
+      213: -5048184750500645896
+    second: nso-222-target-fx_21
+  - first:
+      213: 2623990074379868445
+    second: nso-222-target-fx_22
+  - first:
+      213: 4335374109947751678
+    second: nso-222-target-fx_23
+  - first:
+      213: -4371815717765805634
+    second: nso-222-target-fx_24
+  - first:
+      213: -4355084662337062475
+    second: nso-222-target-fx_25
+  - first:
+      213: -4750399471418752289
+    second: nso-222-target-fx_26
+  - first:
+      213: -1713712617949292576
+    second: nso-222-target-fx_27
+  - first:
+      213: -9214439233749130795
+    second: nso-222-target-fx_28
+  - first:
+      213: -1561731901821210991
+    second: nso-222-target-fx_29
+  - first:
+      213: -4027911188664977983
+    second: nso-222-target-fx_30
+  - first:
+      213: -5885137930699522824
+    second: nso-222-target-fx_31
+  - first:
+      213: 4521617964411251627
+    second: nso-222-target-fx_32
+  - first:
+      213: 8598830044763905138
+    second: nso-222-target-fx_33
+  - first:
+      213: 7922821417021972534
+    second: nso-222-target-fx_34
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 96
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: nso-222-target-fx.png_P0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 612
+        width: 589
+        height: 306
+      alignment: 9
+      pivot: {x: 0.4991511, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b95ec7f5dcd519a0a8e86ebb96b03d8
+      internalID: -1208965877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nso-222-target-fx.png_P1
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 612
+        width: 589
+        height: 306
+      alignment: 9
+      pivot: {x: 0.4991511, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51536b802a3b24f02837296f5a78e1ef
+      internalID: -1007821132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nso-222-target-fx.png_P2
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 612
+        width: 589
+        height: 306
+      alignment: 9
+      pivot: {x: 0.4991511, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eeb19b7481f6c7d569907183e528e323
+      internalID: -28050178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nso-222-target-fx.png_P3
+      rect:
+        serializedVersion: 2
+        x: 1767
+        y: 612
+        width: 589
+        height: 306
+      alignment: 9
+      pivot: {x: 0.4991511, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9987ddb1953d630391d0b3894f9a554
+      internalID: 1289885835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nso-222-target-fx.png_P4
+      rect:
+        serializedVersion: 2
+        x: 2356
+        y: 612
+        width: 589
+        height: 306
+      alignment: 9
+      pivot: {x: 0.4991511, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71560c443a11b6e24b5665b20c7176ab
+      internalID: -1915208980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nso-222-target-fx.png_P5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 306
+        width: 589
+        height: 306
+      alignment: 9
+      pivot: {x: 0.4991511, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64538cdf555c85b8f8e6fb31f62a4e19
+      internalID: 674192319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nso-222-target-fx.png_P6
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 306
+        width: 589
+        height: 306
+      alignment: 9
+      pivot: {x: 0.4991511, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 017da3d2f8dc500669e142887e2276c3
+      internalID: 889814630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nso-222-target-fx.png_P7
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 306
+        width: 589
+        height: 306
+      alignment: 9
+      pivot: {x: 0.4991511, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c20fe17c5f439398aad57412ff332342
+      internalID: 1500471788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nso-222-target-fx.png_P8
+      rect:
+        serializedVersion: 2
+        x: 1767
+        y: 306
+        width: 589
+        height: 306
+      alignment: 9
+      pivot: {x: 0.4991511, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c83d941f383344509196ff4a5efeeaf
+      internalID: -384850972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nso-222-target-fx.png_P9
+      rect:
+        serializedVersion: 2
+        x: 2356
+        y: 306
+        width: 589
+        height: 306
+      alignment: 9
+      pivot: {x: 0.4991511, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2daa84704c8e78a459a8601b14ea79c3
+      internalID: 1847857638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nso-222-target-fx.png_P10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 589
+        height: 306
+      alignment: 9
+      pivot: {x: 0.4991511, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3d8bce7eeb8f7b06befcae848ca8cf0
+      internalID: 1568633451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nso-222-target-fx.png_P11
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 0
+        width: 589
+        height: 306
+      alignment: 9
+      pivot: {x: 0.4991511, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31a584d2fa48f9ad4888f23396ea9c97
+      internalID: -2070962395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nso-222-target-fx.png_P12
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 0
+        width: 589
+        height: 306
+      alignment: 9
+      pivot: {x: 0.4991511, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18bfe36151fb2a03dae728f72dd2c0b4
+      internalID: 1622057923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nso-222-target-fx.png_P13
+      rect:
+        serializedVersion: 2
+        x: 1767
+        y: 0
+        width: 589
+        height: 306
+      alignment: 9
+      pivot: {x: 0.4991511, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c53f0aa28d607f879d1b63e5ded329c
+      internalID: -442174895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nso-222-target-fx.png_P14
+      rect:
+        serializedVersion: 2
+        x: 2356
+        y: 0
+        width: 589
+        height: 306
+      alignment: 9
+      pivot: {x: 0.4991511, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0b515a18b93146128b1f7dae0dad7a7
+      internalID: 927044957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a8de086f291c1f0f49ab2bcab062194a
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      nso-222-target-fx.png_P0: -1208965877
+      nso-222-target-fx.png_P1: -1007821132
+      nso-222-target-fx.png_P10: 1568633451
+      nso-222-target-fx.png_P11: -2070962395
+      nso-222-target-fx.png_P12: 1622057923
+      nso-222-target-fx.png_P13: -442174895
+      nso-222-target-fx.png_P14: 927044957
+      nso-222-target-fx.png_P2: -28050178
+      nso-222-target-fx.png_P3: 1289885835
+      nso-222-target-fx.png_P4: -1915208980
+      nso-222-target-fx.png_P5: 674192319
+      nso-222-target-fx.png_P6: 889814630
+      nso-222-target-fx.png_P7: 1500471788
+      nso-222-target-fx.png_P8: -384850972
+      nso-222-target-fx.png_P9: 1847857638
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

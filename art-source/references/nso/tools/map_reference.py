@@ -93,6 +93,17 @@ def water(name):
     return asset(f"assets/tiles/{name}.png").crop((0, 0, CELL, CELL))
 
 
+def probe_base_tiles(atlas, cells, width):
+    """Probe-only structural repair; raw reference rendering stays byte-for-byte unchanged."""
+    supports = support_flags(atlas, cells, width)
+    result = [base_tile(atlas, cells, width, i, supports) for i in range(len(cells))]
+    for i, number in enumerate(cells):
+        # Atlas2's 134 special paint drops the pier below 101; extend its plain shaft behind water.
+        if atlas == 2 and i >= width and number in SURFACE[atlas] | BODY[atlas] and result[i - width] in {55, 101}:
+            result[i] = 55
+    return result
+
+
 def render(entry, background):
     width, height, cells = decode((HERE / entry["layout"]).read_bytes())
     assert (width, height) == (entry["width"], entry["height"])

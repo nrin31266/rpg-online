@@ -1,0 +1,116 @@
+{
+  "XichDiem": {
+    "file": "originals/run-patches/XichDiem-P02-P06.png",
+    "scale": 0.52,
+    "poses": [
+      {
+        "pose": 2,
+        "source_rect": [
+          58,
+          292,
+          275,
+          564
+        ],
+        "source_neck": [
+          173,
+          318
+        ],
+        "target_neck": [
+          82,
+          88
+        ]
+      },
+      {
+        "pose": 3,
+        "source_rect": [
+          473,
+          296,
+          783,
+          559
+        ],
+        "source_neck": [
+          620,
+          323
+        ],
+        "target_neck": [
+          87,
+          92
+        ]
+      },
+      {
+        "pose": 4,
+        "source_rect": [
+          942,
+          292,
+          1164,
+          562
+        ],
+        "source_neck": [
+          1025,
+          318
+        ],
+        "target_neck": [
+          99,
+          87
+        ]
+      },
+      {
+        "pose": 5,
+        "source_rect": [
+          1356,
+          298,
+          1668,
+          562
+        ],
+        "source_neck": [
+          1485,
+          325
+        ],
+        "target_neck": [
+          109,
+          92
+        ]
+      },
+      {
+        "pose": 6,
+        "source_rect": [
+          1821,
+          292,
+          2067,
+          559
+        ],
+        "source_neck": [
+          1930,
+          319
+        ],
+        "target_neck": [
+          102,
+          88
+        ]
+      }
+    ]
+  },
+  "KimLong": {
+    "file": "originals/run-patches/KimLong-P06.png",
+    "scale": 0.14,
+    "poses": [
+      {
+        "pose": 6,
+        "source_rect": [
+          82,
+          117,
+          1147,
+          1130
+        ],
+        "source_neck": [
+          480,
+          221
+        ],
+        "target_neck": [
+          102,
+          88
+        ]
+      }
+    ]
+  }
+}

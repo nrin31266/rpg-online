@@ -16,12 +16,28 @@ Giữ ba environment families cùng map/lore hiện hành; triển khai bản s�
 
 ## Chuẩn art đã chốt — 2026-11-06
 
-**APPROVED cho game chính:** dùng [bộ mức 3 đã duyệt](../../art-source/references/nso/README.md) làm chuẩn hình và cách ghép, chuyển sang Unity bằng raster theo pose + offset. Player đầu lớn/thân gọn, mặt đọc rõ, tóc/áo/vũ khí có silhouette sắc, viền tối và các mảng sáng/tối gọn như [mẫu nhân vật](../../art-source/references/nso/character/default-poses.png); Head 23 là mốc tỷ lệ/mặt mặc định.
+**APPROVED cho game chính:** dùng [bộ mức 3 đã duyệt](../../art-source/references/nso/README.md) làm chuẩn hình và cách ghép, chuyển sang Unity bằng raster theo pose + offset. Player đầu lớn/thân gọn, mặt đọc rõ, tóc/áo/vũ khí có silhouette sắc, viền tối và các mảng sáng/tối gọn như [bộ Võ Phục đã căn](../../art/characters/player/vo-phuc/README.md). Head23 NSO là mốc tham khảo lịch sử; bộ dùng tiếp có H01/H04/H05.
 
 Giữ chất pixel có chi tiết của mức 3 và hình vẽ theo từng tư thế. Vẽ lại mặt/tóc/trang phục, hoa văn và palette theo bản sắc Huyền Lộ trên cùng template; mục tiêu là nét riêng nhất quán với mẫu, không tự nhận artwork NSO là tranh tự vẽ.
 
-- **Player/trang bị — outfit reference bổ sung 2026-11-07:** giữ **bộ trắng gốc**, thêm **A1 Lam võ phục** và **A7 Thái Dương Cốt Ngọc**, dùng xen kẽ trong bộ full Kiếm/Cung và preview trước. Chung rig/Head23, không khóa outfit theo class hoặc đổi catalog/progression. [Bảng từng bộ](../../art-source/references/nso/README.md#nhân-vật) và [sáu phối Upper/Lower](../../art-source/references/nso/character/mix.png) là mẫu ghép; Stand/Fly/tail/recovery giữ cùng bộ. Bộ gốc giữ toàn bộ pose; nguồn lộn8–11 gộp thân nên bộ bổ sung giữ dáng nhảy7, phần cần vẽ riêng ghi tại [SOURCE](../../art-source/references/nso/SOURCE.md).
-- **Player/trang bị:** [master riêng từng bộ và phối](../../art-source/references/nso/README.md#nhân-vật) và [sheet tách lớp bộ trắng](../../art-source/references/nso/character/default-layers.png) là mẫu authoring; ghép Head/Upper/Lower/Weapon, thay cả mặt khi đổi Head, một vũ khí Back hoặc Hand. Dáng Kiếm/Cung có tay và hình vũ khí đúng pose, không chỉ xoay cây trên thân Idle.
+**Võ Phục chốt — 2026-11-11:** [bộ hiện hành](../../art/characters/player/vo-phuc/README.md) revision8 giữ26 pose × H01/H04/H05, atlas thân/tay/vũ khí, sheet/GIF và hướng dẫn căn cho các bộ sau. Thay cả hai Idle bằng v5; [Idle của bốn bộ](../../art/characters/player/comparison/four-outfits-idle.gif) dùng chung pha/translation, chân đứng yên, đầu/kiếm/cung theo cổ1 px. Chín đầu và thân dùng chung palette/alpha/viền ở mật độ3, không tự pixelate ảnh về1/3. Crop/mask giữ đủ tay vượt ô và correction đầu/grip riêng theo pose. Đã có kiểm local, chưa nghiệm thu Unity hoặc phối Upper/Lower.
+
+**Ba bộ giáp ráp đủ — 2026-11-10:** [Hắc Giáp](../../art/characters/player/hac-giap/README.md), [Xích Diệm](../../art/characters/player/xich-diem/README.md), [Kim Long](../../art/characters/player/kim-long/README.md) mỗi bộ26 pose × H01/H04/H05; crop/neo đầu/tay/đế/mask đo riêng, cùng scale114/229 và canvas192. Giữ nguyên pixel/màu/anchor đầu hiện hành, palette đầu+thân mỗi bộ≤256 màu, chân Idle cố định và attachment theo cổ1 px. [Overview và Idle hiện hành](../../art/characters/README.md) liên kết atlas/sheet/GIF/số đo; fixture tám Idle cũ đã dọn, atlas từng bộ là output hiện hành. **Chốt dùng kiếm/cung NSO đã chỉnh khe cầm của Võ Phục, không tiếp tục vẽ vũ khí mới**; VFX nguồn giữ nguyên. Đây là kiểm local, chưa nghiệm thu Unity hoặc phối Upper/Lower.
+
+**Sửa nối cổ Idle — 2026-11-11:** hạ đầu2 px đồng đều P00/P01 cả bốn bộ, cùng đầu có cùng XY/chiều cao. Giữ nguyên thân/chân v5 và pha thở+1Y; kiểm lỗ alpha dưới cằm để bắt khe nhỏ mà phép đếm contact bỏ sót. Võ Phục revision7, ba bộ giáp revision2.
+
+**Giữ màu và dọn nguồn — 2026-11-11:** nguồn/script chung ở `art/characters/player/source/`, số đo riêng ở từng `<set>/source/`. Giữ tám PNG gốc outfit/Idle và bốn master dùng tiếp; bỏ vũ khí mới bị loại cùng preview/brief trùng. Palette giáp giữ nguyên93 màu đầu và tối đa8 màu ngọc/mắt xanh nhỏ để sắc vàng không nuốt mất; GIF giữ nhóm màu này trước khi thu mẫu palette.
+
+**Căn chạy bốn bộ — 2026-11-11:** ba bộ giáp revision4; Xích Diệm thay năm pose chạy bằng sheet đỏ mới, Kim Long thay P06 bằng ảnh vàng mới. Đối chiếu đế với pha NSO và đo/căn đầu riêng từng bộ, không scale/xoay đầu hoặc sửa pixel giày. [Số đo](../../art/characters/player/comparison/run-measurements.json), [sheet](../../art/characters/player/comparison/four-outfits-running.png) và [GIF kiếm/cung](../../art/characters/player/comparison/four-outfits-running.gif) giữ bằng chứng local; Võ Phục giữ artwork đã duyệt. [Folder so sánh](../../art/characters/player/comparison/README.md) gom đủ26 pose của ba đầu và GIF cả bốn bộ cùng clock. Lần rà này khép khe cằm/cổ bằng correction XY riêng và bỏ cộng trùng nhấc hông của kiếm đeo khi chạy; đầu/thân/giày không vẽ lại. Chạy80 ms/pose theo default source NSO, các nhịp review khác ghi rõ trong folder so sánh; chưa thay cadence runtime của game.
+
+**Nguồn và cleanup:** [nguồn/script chung](../../art/characters/player/source/README.md) giữ master mới nguyên byte. Toàn bộ nguồn nhân vật đã gộp vào [art/characters](../../art/characters/README.md), cạnh output; v1 và master thân/brief thử cũ đã dọn. Thư mục character NSO cùng các master vẫn giữ nguyên để tham khảo. Nguồn mảnh/timeline NSO còn dùng cho combat được giữ riêng với provenance, không là player asset hiện hành. Bảng feedback và kiểm chứng của bộ sở hữu chi tiết fitting; không copy offset cũ vào mọi outfit.
+
+**Player — concept duyệt 2026-11-09:** concept toàn thân H01–H06 từng chốt tỷ lệ minh họa đầu/thân và bộ võ phục xanh chàm có viền/hoa văn; ảnh lịch sử đã được người dùng dọn. [Sheet 18 đầu duyệt sau đó](../../art/characters/head-references/approved-head-designs-level3-source.png) giữ thiết kế nguồn sáu kiểu H01–H06; roster dùng tiếp đã rút còn H01/H04/H05 theo roster hiện hành phía dưới. Nguồn chốt màu tóc đen than, mặt/phụ kiện và ba hình Idle / Action / Hit Reaction; thay màu tóc nâu đen trong sheet toàn thân. Hit Reaction có mắt trắng phóng đại, bóng tối lạnh trên mặt và tóc bật dựng theo tinh thần NSO. NSO tiếp tục làm tham chiếu chất pixel, góc pose và cách ghép. Các sheet là concept AI được người dùng duyệt, chưa là sprite production hoặc nghiệm thu chiều cao/anchor/animation trong Unity; [nguồn và phạm vi](../../art/characters/player/source.md).
+
+**Bộ đầu pixel mức 3 — revision10, 2026-11-10:** giữ **H01/H04/H05**, chín PNG Idle/Action/Hit; [sheet hiện hành](../../art/characters/player/active-heads-sheet.png) và [metadata/nguồn](../../art/characters/player/source.md). H03/H06 bỏ, H02 tạm ngừng; không renumber IDs. Native revision9 ban đầu thu52% từ sheet thiết kế đã duyệt, revision10 giữ alpha/kích thước/neo và chuẩn lại màu/viền cùng thân/Idle, một palette≤256 màu, không dithering. Nguồn native revision9 được giữ riêng để export ổn định. X/Y đầu đo riêng từng pose, không áp offset NSO chung lên mọi body. Kiếm/cung và đòn cơ bản NSO đã chốt cho đợt art/demo hiện hành, chưa nghiệm thu Unity/gameplay.
+
+- **Player/trang bị:** mẫu trắng/A1/A7 và sáu phối NSO giữ nguyên trong [bộ character tham khảo](../../art-source/references/nso/README.md#nhân-vật) và các GIF combat. Bộ [Võ Phục](../../art/characters/player/vo-phuc/README.md) là mốc authoring hiện hành; ngoại lệ raster lộn8–11 theo [SOURCE](../../art-source/references/nso/SOURCE.md).
+- **Ráp player:** dùng guide/atlas trong bộ Võ Phục, đầu thay cả mặt theo biểu cảm, một vũ khí Back hoặc Hand; có mảnh tay trước đầu khi pose cần. Dáng Kiếm/Cung có tay và hình vũ khí theo pose, không chỉ xoay cây trên thân Idle. Thử full-body này không tự thay contract Armor/Pants.
 - **Mảnh nguồn để dùng/sửa:** [assets đã tách](../../art-source/references/nso/assets/README.md) có đủ PNG nhân vật/vũ khí/VFX/quái thực dùng, mapping/offset/chuỗi frame trong manifest. Clone có LFS không cần thư mục `research/` để ghép hoặc dựng lại; chỉ import các PNG được chọn vào Unity theo pipeline.
 - **Quái:** [bộ quái đã duyệt](../../art-source/references/nso/mobs/study/README.md) làm chuẩn silhouette và động tác cho roster Huyền Lộ; ưu tiên dáng có lực, bớt cute. Vẽ roster theo [World](../01-design/world-and-content.md), không nhập monster IDs/tên/chỉ số NSO thành catalog game mình.
 - **Combat:** [mẫu Kiếm/Cung, mỗi class hai trang](../../art-source/references/nso/README.md#kiếmcung-đến-cấp-100--24-mẫu-có-paint) chốt chất nét, độ chi tiết, nhịp chuẩn bị–phát–trúng–tan và cách tách lớp. Chỉ triển khai sáu skill của Huyền Lộ theo [binding](#six-skill-visual); không mang 24 skill/cấp mở, nhịp 100 ms hay geometry preview sang luật game.
@@ -114,6 +130,8 @@ Exact field/component names và data-asset schema còn là lựa chọn implemen
 ### Pose Template Sheet
 
 Reference sheet artist/AI dùng khi vẽ, được tạo theo **Master Pose Schema**. Sheet chỉ rõ đầu/cổ, vai, tay/grip, eo/hip, ground line, sockets và silhouette constraints tại các PoseKey cần author. Schema là luật/reference data; sheet là hướng dẫn visual để vẽ theo luật đó. Sheet không được export thành naked/full-body sprite nằm dưới Áo/Quần; default outfit cũng là visual hoàn chỉnh có trang phục.
+
+**Guide keypoint cũ:** thư mục thử đã được người dùng dọn. Không là source production hiện hành; [bộ Võ Phục hiện hành](../../art/characters/player/vo-phuc/README.md) giữ 26 neo cổ/pelvis/tay theo sheet đã chốt. Tâm khớp, phân lớp chi và grip vẫn là annotation để review; không chuyển thẳng tọa độ/padding của guide thành pivot Unity hoặc thay contract Armor/Pants/timeline.
 
 Unity 2D có thể tổ chức một GameObject visual root và child SpriteRenderer, với SortingGroup khi phù hợp. Cấu trúc dưới đây chỉ minh họa trách nhiệm, không khóa tên GameObject, số renderer hoặc hierarchy:
 
@@ -331,6 +349,8 @@ Exact mirror/correction policy TUNABLE; phương án flipX riêng chỉ dùng n�
 **Đọc từ:** owner design tương ứng. Có **bảy weapon visual**: Khuyết Nhận Kiếm + ba Kiếm + ba Cung. Rarity/enhancement không nhân số bộ animation.
 
 **APPROVED authoring:** vẽ/reuse các góc Kiếm và các hình Cung rest/draw/release theo pose track đã duyệt. Số ảnh thực lấy từ manifest sau kiểm grip/carry/foreshortening, không áp quota cố định cho từng cây.
+
+[Bộ Võ Phục](../../art/characters/player/vo-phuc/README.md) dùng vũ khí NSO tạm, có atlas và correction grip/carry. Brief thử cũ đã dọn; gói vũ khí mới bị người dùng loại đã dọn khỏi source; dùng kiếm/cung NSO đã chốt.
 
 | Visual | Khác biệt nên thấy ở camera chơi | Phần reuse |
 | --- | --- | --- |
@@ -603,8 +623,8 @@ Cuồng Mạch tint/glow/roar feedback theo ngưỡng server; không chen Roar a
 
 | State lúc bị hit | Main animation | Feedback đề xuất | Không được làm |
 | --- | --- | --- | --- |
-| Idle | Cho phép pose Hit ngắn rồi về đúng current phase | Pose phản ứng + impact/flash; recoil visual nhỏ | Tự thêm cooldown/immobility hoặc giữ mặt khóc như mob sống |
-| Move/Chase | Clock Move tiếp tục dưới pose Hit ngắn; hết Hit về pha hiện tại | Pose phản ứng + flash/impact; offset sprite nhẹ, nhanh về 0 | Reset stride mỗi hit, dừng movement hoặc đẩy physics root |
+| Idle | Cho phép pose Hit ngắn rồi về đúng current phase | Pose phản ứng + impact/flash; recoil visual nhỏ | Tự thêm cooldown/stun hoặc giữ mặt khóc như mob sống |
+| Move/Chase | Clock Move tiếp tục dưới pose Hit ngắn; hết Hit về pha hiện tại | Pose phản ứng + flash/impact; offset sprite nhẹ, nhanh về 0 | Reset stride mỗi hit hoặc tự đẩy root từ presenter |
 | Melee windup/Attack | Giữ windup/hit/recovery và facing khóa | Impact + flash; mặc định bỏ recoil nếu làm lệch telegraph | Attack→Hit→Attack restart, trễ hit hoặc bỏ hit vì client đổi animation |
 | Ranged aim/release | Giữ aim pose, hand/socket và projectile spawn phase | Flash/impact không dời muzzle | Spawn thêm đạn khi animation quay lại release; tự retarget theo attacker |
 | Recovery | Giữ recovery đến mốc authoritative | Recoil visual chỉ nếu không che return pose | Cấp đòn kế sớm vì Hit clip ngắn |
@@ -615,6 +635,8 @@ Cuồng Mạch tint/glow/roar feedback theo ngưỡng server; không chen Roar a
 Hit pose thử 100–200 ms khi Idle/Move, không là stun; không có pose phù hợp thì flash/impact trên current. Flash thử 60–100 ms; giật hình nhẹ 1–2 px/60–120 ms chỉ trên visual khi không sai hướng đòn. Quá ngắn khó thấy, quá dài giống stun và tăng nhấp nháy; số này **TUNABLE**, không dừng clock gameplay. Hitstop/crit shake/âm theo vật liệu DEFERRED.
 
 Packet nhiều hit có thể giảm cường độ flash lặp nhưng giữ từng result; không reset action clock.
+
+**Nhóm trưởng chốt2026-11-12:** landed hit lên quái thường có cú lùi vị trí nhỏ như NSO theo [luật combat](../01-design/combat-and-character.md#focus-input), không còn chỉ flash đứng yên. Authority dịch root trong WalkRegion; presenter theo root và giữ pose/action clock, không tự knockback. Recoil này không áp lên player/Boss. Máu văng dùng bộ nguồn `/e/sp0..2` density3, ba hình/6 tick30Hz (~0,20s), bay4px gốc theo hướng đánh và lên1px/tick từ vị trí chạm; không phát cho Evade. Source vẽ splash sau mobs, trước player local; impact/skill FX vẫn giữ layer riêng. Kiếm basic dùng contact effect50 từ demo Art (Small997→288), bottom-center ở chân mục tiêu, layer trên actor; nhịp/import/provenance theo [source record](../../art-source/mobs/nso-probe/source.md). Effect49/ảnh1013–1016 là effect khác, không thay cho splash đỏ hoặc impact Kiếm. Player trúng thường dùng Hit21 ngắn khi locomotion; đang action giữ đòn. Sân thử không tô đỏ/trắng/đen thân actor: nhánh nguồn local đã kiểm vẽ pose+splash, chưa có bằng chứng tint landed-hit. Hit21 phải bind đầu `hit` cùng anchor Art, không dùng đầu Action; mẫu không có carry placement thì ẩn vũ khí, không vẽ ở tọa độ0. Chết theo ngoại lệ probe hiện hành bên dưới.
 
 <a id="mob-death-lifecycle-và-corpse"></a>
 
@@ -654,6 +676,8 @@ Vị trí loot do server author/resolve điểm pickup đứng được; nếu h
 ## Nhân vật chết và hình bóng dùng chung
 
 **STRONG DIRECTION, chỉ player:** authoritative lethal/dead state → bật/giật nhẹ visual → rơi → bóng đen có đôi mắt → mắt/bóng nhấp nháy → chờ revive/về làng hoặc transition tương ứng. Pop/fall reuse Hit/Jump/Fall hợp lệ; không death sheet riêng Kiếm/Cung, không corpse sprite đủ đồ.
+
+**Ngoại lệ probe do nhóm trưởng chốt2026-11-12:** khi chưa có art bóng đen được vẽ/duyệt, giữ P21 thân+đầu Hit đúng `art/characters/player`, nảy lên rồi rơi về anchor; không dùng bóng đen ellipse tạm. Đến đất giữ pose với alpha0,55–0,75 nhấp nháy nhẹ; ẩn carry/action weapon, không kiếm bay rời actor. Nhịp nguồn state5:7 tick đi lên rồi hội tụ1/4 khoảng cách mỗi tick30Hz; khoảng ngang không được tự bịa từ hướng hit. Phase/offset chỉ presentation; không thay gameplay death/revive. Hướng shared shadow dài hạn dưới đây vẫn chờ art, không coi pose hold tạm là art cuối.
 
 Khi vào shadow, ẩn Head, Upper, Lower và Weapon Visual Sets, chỉ giữ visual chung; một shadow + eyes overlay hoặc composite blink là lựa chọn PROBE. Hình cụ thể, biên độ/thời lượng, blink, thời điểm shadow biến mất và respawn visual đều OPEN/TUNABLE.
 
@@ -1009,7 +1033,7 @@ Exact NPC coordinates và số props chốt sau blockout, không bịa pixel t�
 | Transfer | Arrow/flow trong UI, success cùng glint sau commit | Không item chuyển giao mới; source mất thể hiện bằng preview/result, không effect tự consume |
 | Death/Revive | Player [pop/fall→shadow](#player-shadow-death), mob Death/corpse riêng; hồi sinh tại chỗ nhịp sáng/viền miễn thương2 s đúng server | Shadow/eyes chung player, không áp fade mob; invulnerability cue reuse Hồi Sinh motif, không tự kéo dài. PvPDefeated riêng flow |
 | Loot/Gold | Shared item icon/pile +prompt quyền nhặt; Gold coin burst chỉ cho recipient đã ACK | Một glint/beam rỗng tiết chế; không coin vật lý pickup khi Gold auto-credit, không beam giả personal loot |
-| Crit | Font weight/scale/glyph khác normal, impact accent nhỏ | Reuse damage renderer; không tăng hit-stop mọi remote crit |
+| Crit | Font weight/scale/glyph khác normal, impact accent nhỏ | Reuse damage renderer; không tăng hit-stop mọi remote crit. Sân Majo dùng chữ lớn/viền đen, màu và glyph khác damage thường/NÉ, cùng renderer player–mob; [tuning hiện hành](../04-production/character-bamboo-probe.md#majo-combat-probe) |
 | NÉ | Text/glyph rõ, không wound impact hoặc proc overlay | Có thể vẫn thấy đường đòn đi qua; damage0, không flash target như đã landed |
 
 Ưu tiên khi hình chồng nhau: Boss telegraph/đường đòn nguy hiểm → dáng actor/action → hit/status local → loot/UI → cosmetic remote → môi trường. Hồi phục/status không phủ mảng đặc che Boss marker. Server terminal thì clear Freeze; aura Linh chỉ còn tan cosmetic nếu không làm corpse giống mob sống. Pool reset màu/material/owner/expiry/action/life IDs để Bỏng cũ không gắn vào respawn.
@@ -1266,7 +1290,7 @@ Taxonomy route về sections sẵn có, không bắt một asset một file đ�
 
 ### File lifecycle và pose/socket data
 
-**Đường đi asset:** editable source ở `art-source/` → PNG được chọn tại `apps/client-unity/Assets/GameArt/` → Unity import tạo sprite refs + `.meta` → definition/prefab theo gate. [Pipeline và preview](../00-development/tooling-and-assets.md#duong-di-asset) sở hữu thao tác và provenance. PNG export chính là imported asset, không thêm bản PNG “runtime”; Library cache không version.
+**Đường đi asset:** editable source theo [pipeline và preview](../00-development/tooling-and-assets.md#duong-di-asset), gồm ngoại lệ nhân vật gộp tại `art/characters/` → PNG được chọn tại `apps/client-unity/Assets/GameArt/` → Unity import tạo sprite refs + `.meta` → definition/prefab theo gate. Pipeline sở hữu thao tác và provenance. PNG export chính là imported asset, không thêm bản PNG “runtime”; Library cache không version.
 
 Đợt setup chưa tạo asset/preview scene mới; import pass không chứng minh art hoặc gameplay acceptance.
 

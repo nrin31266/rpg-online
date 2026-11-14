@@ -1,0 +1,545 @@
+fileFormatVersion: 2
+guid: 200f80e2659e9113ca46a400d156a671
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7754514055684584928
+    second: nso-222-ranged-body_0
+  - first:
+      213: 8348311041270784309
+    second: nso-222-ranged-body_1
+  - first:
+      213: -3055573931003047200
+    second: nso-222-ranged-body_2
+  - first:
+      213: -3207634483822764920
+    second: nso-222-ranged-body_3
+  - first:
+      213: 5412043869777289185
+    second: nso-222-ranged-body_4
+  - first:
+      213: -7100475226372758720
+    second: nso-222-ranged-body_5
+  - first:
+      213: -7332573727093002860
+    second: nso-222-ranged-body_6
+  - first:
+      213: 8680071881977463157
+    second: nso-222-ranged-body_7
+  - first:
+      213: -5803033438723691247
+    second: nso-222-ranged-body_8
+  - first:
+      213: -2099698376117984701
+    second: nso-222-ranged-body_9
+  - first:
+      213: -5564751158462851072
+    second: nso-222-ranged-body_10
+  - first:
+      213: -2675823928322991058
+    second: nso-222-ranged-body_11
+  - first:
+      213: 8632451625444792507
+    second: nso-222-ranged-body_12
+  - first:
+      213: 2431385837665934391
+    second: nso-222-ranged-body_13
+  - first:
+      213: -5158579704225876100
+    second: nso-222-ranged-body_14
+  - first:
+      213: -8012920047135581385
+    second: nso-222-ranged-body_15
+  - first:
+      213: -8040764163736749604
+    second: nso-222-ranged-body_16
+  - first:
+      213: -8285676149339344385
+    second: nso-222-ranged-body_17
+  - first:
+      213: 2523343824178338298
+    second: nso-222-ranged-body_18
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 96
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: nso-222-ranged-body.png_P0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 612
+        width: 589
+        height: 306
+      alignment: 9
+      pivot: {x: 0.4991511, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f4ca4a5e748a4c4b8dd5926c8d17a4a
+      internalID: -608973995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nso-222-ranged-body.png_P1
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 612
+        width: 589
+        height: 306
+      alignment: 9
+      pivot: {x: 0.4991511, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca026c8aeb827b0b6a4c40c771df3d0e
+      internalID: 1841878427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nso-222-ranged-body.png_P2
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 612
+        width: 589
+        height: 306
+      alignment: 9
+      pivot: {x: 0.4991511, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e2698976b742707aaa9f0a2931eb455
+      internalID: -1094178424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nso-222-ranged-body.png_P3
+      rect:
+        serializedVersion: 2
+        x: 1767
+        y: 612
+        width: 589
+        height: 306
+      alignment: 9
+      pivot: {x: 0.4991511, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1f17e766abaa458fafa2c3d78eda89d
+      internalID: -1337419259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nso-222-ranged-body.png_P4
+      rect:
+        serializedVersion: 2
+        x: 2356
+        y: 612
+        width: 589
+        height: 306
+      alignment: 9
+      pivot: {x: 0.4991511, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6d1ac68e818d0657b1e670981b678f1
+      internalID: 1121986391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nso-222-ranged-body.png_P5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 306
+        width: 589
+        height: 306
+      alignment: 9
+      pivot: {x: 0.4991511, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc40079ce9deb43f997d114d8e9bae0f
+      internalID: 104603272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nso-222-ranged-body.png_P6
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 306
+        width: 589
+        height: 306
+      alignment: 9
+      pivot: {x: 0.4991511, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64d85f9bbf0ae7512921b8f4277cb0ae
+      internalID: -1456045195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nso-222-ranged-body.png_P7
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 306
+        width: 589
+        height: 306
+      alignment: 9
+      pivot: {x: 0.4991511, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c8f18ffbb6e81f188870180f6e149cb
+      internalID: 81044892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nso-222-ranged-body.png_P8
+      rect:
+        serializedVersion: 2
+        x: 1767
+        y: 306
+        width: 589
+        height: 306
+      alignment: 9
+      pivot: {x: 0.4991511, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d86f32c4c8ce6d496a41f8f1e9614f30
+      internalID: 738950917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nso-222-ranged-body.png_P9
+      rect:
+        serializedVersion: 2
+        x: 2356
+        y: 306
+        width: 589
+        height: 306
+      alignment: 9
+      pivot: {x: 0.4991511, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ff103055fb21a3738d2ae416298907b
+      internalID: -1632865213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nso-222-ranged-body.png_P10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 589
+        height: 306
+      alignment: 9
+      pivot: {x: 0.4991511, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b7d6176726a29d13a4135856f6e8e3a
+      internalID: 1692238913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nso-222-ranged-body.png_P11
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 0
+        width: 589
+        height: 306
+      alignment: 9
+      pivot: {x: 0.4991511, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77612927c9529baf4a6c98a355842bed
+      internalID: 508521238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nso-222-ranged-body.png_P12
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 0
+        width: 589
+        height: 306
+      alignment: 9
+      pivot: {x: 0.4991511, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5cd17c3d8b87df05b0df1b73efc3a73
+      internalID: 1016607373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nso-222-ranged-body.png_P13
+      rect:
+        serializedVersion: 2
+        x: 1767
+        y: 0
+        width: 589
+        height: 306
+      alignment: 9
+      pivot: {x: 0.4991511, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14652858f9e2ab6358ec1a3b543d45a9
+      internalID: -1652878554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: nso-222-ranged-body.png_P14
+      rect:
+        serializedVersion: 2
+        x: 2356
+        y: 0
+        width: 589
+        height: 306
+      alignment: 9
+      pivot: {x: 0.4991511, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01ea3fd07e7badaef9d96b75712a44b6
+      internalID: 919028179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 42b8ed155ad4affb5b62759e8d41226b
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      nso-222-ranged-body.png_P0: -608973995
+      nso-222-ranged-body.png_P1: 1841878427
+      nso-222-ranged-body.png_P10: 1692238913
+      nso-222-ranged-body.png_P11: 508521238
+      nso-222-ranged-body.png_P12: 1016607373
+      nso-222-ranged-body.png_P13: -1652878554
+      nso-222-ranged-body.png_P14: 919028179
+      nso-222-ranged-body.png_P2: -1094178424
+      nso-222-ranged-body.png_P3: -1337419259
+      nso-222-ranged-body.png_P4: 1121986391
+      nso-222-ranged-body.png_P5: 104603272
+      nso-222-ranged-body.png_P6: -1456045195
+      nso-222-ranged-body.png_P7: 81044892
+      nso-222-ranged-body.png_P8: 738950917
+      nso-222-ranged-body.png_P9: -1632865213
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

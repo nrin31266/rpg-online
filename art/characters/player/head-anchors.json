@@ -1,0 +1,281 @@
+{
+  "revision": 10,
+  "source_sha256": "9ec9f2e4f5b4c0a773446d967db60fcb3942be45888f78bd04c7b979b0669dcf",
+  "source_file": "art/characters/head-references/approved-head-designs-level3-source.png",
+  "native_scale": 0.52,
+  "pixel_conversion": {
+    "density": 3,
+    "palette_colors": 256,
+    "alpha_threshold": 128,
+    "outline_rgba": [
+      20,
+      20,
+      26,
+      255
+    ],
+    "outline_width": 1,
+    "head_source": "art/characters/head-references/native-r9",
+    "method": "Native density3 canvas; one shared palette for nine heads, 26 VoPhuc bodies and eight v5 idles; binary alpha, one inside outline, no dithering. No extra downsample/upscale."
+  },
+  "coordinate_space": "Native local head pixels; use neck_top_left_px; old NSO draw corrections are historical only",
+  "sheet": {
+    "file": "active-heads-sheet.png",
+    "size": [
+      1152,
+      768
+    ],
+    "cell_size": [
+      384,
+      256
+    ],
+    "neck_in_cell": [
+      184,
+      200
+    ],
+    "zoom_relative_to_native": 2,
+    "usage": "aligned authoring reference; import individual heads only"
+  },
+  "fragments": [
+    {
+      "id": "h01-idle",
+      "size": [
+        78,
+        71
+      ],
+      "neck_top_left_px": [
+        40,
+        67
+      ],
+      "nso_head_fragment": 426,
+      "offset_from_nso_head_draw_px": [
+        -14,
+        -12
+      ],
+      "file": "heads/h01-idle.png",
+      "trim_from_revision8_px": [
+        1,
+        1,
+        79,
+        72
+      ],
+      "revision8_png_sha256": "2436d37b45081fac9d0149e459950a7747b58995cd5dfd42057279a9479fde37",
+      "png_sha256": "7e3fe24f4077785b5fcd666eb22efd3a09d123ae12bc8450496a8f7f2a375ab4",
+      "native_r9_png_sha256": "ffd97799350b8b826d52c232ed2b1ac654abbf5606193582a3564b5221588499"
+    },
+    {
+      "id": "h01-action",
+      "size": [
+        84,
+        72
+      ],
+      "neck_top_left_px": [
+        41,
+        67
+      ],
+      "nso_head_fragment": 427,
+      "offset_from_nso_head_draw_px": [
+        -15,
+        -11
+      ],
+      "file": "heads/h01-action.png",
+      "trim_from_revision8_px": [
+        1,
+        1,
+        85,
+        73
+      ],
+      "revision8_png_sha256": "05aa39aeb58a0e198f07b41d5bbc897af4b7cce438285dd07fbaf0c89783bb6f",
+      "png_sha256": "2ad82dfe7ba17e45b84bfe4b2a295cd4a9e37fa22daa53d13cbb2e1823a89715",
+      "native_r9_png_sha256": "fc722a4f428b95d75bea0a1462cbbf45ddcc4a5baea113c35c77faa2b1f90a60"
+    },
+    {
+      "id": "h01-hit",
+      "size": [
+        87,
+        70
+      ],
+      "neck_top_left_px": [
+        40,
+        65
+      ],
+      "nso_head_fragment": 35,
+      "offset_from_nso_head_draw_px": [
+        -15,
+        -9
+      ],
+      "file": "heads/h01-hit.png",
+      "trim_from_revision8_px": [
+        1,
+        1,
+        88,
+        71
+      ],
+      "revision8_png_sha256": "450c10ecb0cc57fc8c49cb4dfa77439ed681d1eeef4e74cfe286ea48bd9730bb",
+      "png_sha256": "d9b3864ba4ae26b02c63e65db68df3ad97bd1808c5915662f2680b6cb61f08fe",
+      "native_r9_png_sha256": "4dad98b5baa1cb97e66936a5a9de1d20808842fafca485fae903144539e62e4b"
+    },
+    {
+      "id": "h04-idle",
+      "size": [
+        85,
+        75
+      ],
+      "neck_top_left_px": [
+        48,
+        69
+      ],
+      "nso_head_fragment": 426,
+      "offset_from_nso_head_draw_px": [
+        -22,
+        -14
+      ],
+      "file": "heads/h04-idle.png",
+      "trim_from_revision8_px": [
+        1,
+        1,
+        86,
+        76
+      ],
+      "revision8_png_sha256": "fded8219a79e397ffcc6c555af84e58227c15e91556b4d3c1cf9b9161e825732",
+      "png_sha256": "1fedf90df4bd88bd526dffef8cd54a5a806e8dc59e80d788819900f9280e85cf",
+      "native_r9_png_sha256": "ae8ddc026e9d650b053c71ec776dac6ef7fd4835da2de90e3e60acf8001cb9f7"
+    },
+    {
+      "id": "h04-action",
+      "size": [
+        94,
+        76
+      ],
+      "neck_top_left_px": [
+        52,
+        69
+      ],
+      "nso_head_fragment": 427,
+      "offset_from_nso_head_draw_px": [
+        -26,
+        -13
+      ],
+      "file": "heads/h04-action.png",
+      "trim_from_revision8_px": [
+        2,
+        1,
+        96,
+        77
+      ],
+      "revision8_png_sha256": "7d9ca8a6da5964ba8d7572a24303e4fb2261c28b23aa76865a846799e8da1bdc",
+      "png_sha256": "88f3ae7025c57a33ecf10e8d830e8a0ed8949459eb4cff3cef809e2137275b13",
+      "native_r9_png_sha256": "e231b349db1a75f820b02be72b7dc5a985ee53af383e796b8ca644c809f6e133"
+    },
+    {
+      "id": "h04-hit",
+      "size": [
+        99,
+        78
+      ],
+      "neck_top_left_px": [
+        48,
+        71
+      ],
+      "nso_head_fragment": 35,
+      "offset_from_nso_head_draw_px": [
+        -23,
+        -15
+      ],
+      "file": "heads/h04-hit.png",
+      "trim_from_revision8_px": [
+        1,
+        1,
+        100,
+        79
+      ],
+      "revision8_png_sha256": "1e40aed731599eb968590b669119bb71cb5b843ed1a8e7f28de6c271c9229554",
+      "png_sha256": "4e8fabe42657cbd057be9e9b4a5c4376e9136a63b09b4bd91e9d2f9cd7180399",
+      "native_r9_png_sha256": "c72d2e9c0e8a5df3e1c7f87cbfdd493140ea61d9a38ff396b47102875bfa4b40"
+    },
+    {
+      "id": "h05-idle",
+      "size": [
+        72,
+        62
+      ],
+      "neck_top_left_px": [
+        35,
+        58
+      ],
+      "nso_head_fragment": 426,
+      "offset_from_nso_head_draw_px": [
+        -9,
+        -3
+      ],
+      "file": "heads/h05-idle.png",
+      "trim_from_revision8_px": [
+        1,
+        1,
+        73,
+        63
+      ],
+      "revision8_png_sha256": "3d7fbfa5d38ed2598e64294d327f73ac0e4a662ab0acc5bbabe14050939ddcd2",
+      "png_sha256": "d825994e8f8a4138362fcc0c3d5cf25736be160f0b86b844ae1a28c5e07d3cfa",
+      "native_r9_png_sha256": "2899490fec667650a45be57f959e4004888b3ebc1d99d55e48b6c39062e98db3"
+    },
+    {
+      "id": "h05-action",
+      "size": [
+        76,
+        64
+      ],
+      "neck_top_left_px": [
+        39,
+        59
+      ],
+      "nso_head_fragment": 427,
+      "offset_from_nso_head_draw_px": [
+        -13,
+        -3
+      ],
+      "file": "heads/h05-action.png",
+      "trim_from_revision8_px": [
+        1,
+        1,
+        77,
+        65
+      ],
+      "revision8_png_sha256": "5ed627ccd6c3f4fee2349bac39c4793c0f11e61c70a56c299a87c0f4a95484da",
+      "png_sha256": "b5e474c5593647c9511f1206b9ab9a54424aa14d5415d1d064fce0a7f7819f54",
+      "native_r9_png_sha256": "3bb5fbea17aaab750b17b46a40ea16737e7c5672aeab2a17ed5ef551d90c3224"
+    },
+    {
+      "id": "h05-hit",
+      "size": [
+        85,
+        69
+      ],
+      "neck_top_left_px": [
+        38,
+        63
+      ],
+      "nso_head_fragment": 35,
+      "offset_from_nso_head_draw_px": [
+        -13,
+        -7
+      ],
+      "file": "heads/h05-hit.png",
+      "trim_from_revision8_px": [
+        1,
+        1,
+        86,
+        70
+      ],
+      "revision8_png_sha256": "feebf454ffd8b059a876b2fe1e6e7bf0d374233a261d1f7a2a33dd925b8fbd7c",
+      "png_sha256": "8dfbe3393bf89f279002160820161b8b10bdac3d6db522e81e41c8b7f8db6be5",
+      "native_r9_png_sha256": "1e5c171c7881c30b0aafe7dab093c36ad8ee961b86f475136cbd5602d21fe5f4"
+    }
+  ],
+  "active_heads": [
+    "H01",
+    "H04",
+    "H05"
+  ],
+  "inactive_reference": "art/characters/head-references/inactive-h02-h03-h06-reference.png",
+  "native_r9_source": "art/characters/head-references/native-r9"
+}

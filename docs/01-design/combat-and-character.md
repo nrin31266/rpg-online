@@ -192,7 +192,7 @@ Esc clear giữ None tới candidate event/press tiếp theo, không resolver ch
 
 **Esc, mỗi lần chỉ xử lý một tầng:** đóng/lùi modal hoặc chat → nếu đang pending/buffer thì hủy → nếu có focus thì clear → nếu không có gì thì no-op. Không rơi tiếp xuống thao tác gameplay trong cùng lần bấm.
 
-Trọng lực và quán tính ngang tiếp tục khi Tân Lữ/S1 ra đòn trên không; quyền dùng S2/S3 trên không còn OPEN, phải thử trước khi chốt. Sát thương thường chỉ đổi HP và phản hồi bằng flash/chữ/impact, không tạo trạng thái Hurt, giật đòn, đẩy lùi hay ngắt action. Thứ tự ưu tiên là trạng thái kết thúc/tử vong → khống chế cứng đúng loại mục tiêu → action chưa giải quyết. P0 không cho nhảy/dash để hủy đoạn hồi động tác.
+Trọng lực và quán tính ngang tiếp tục khi Tân Lữ/S1 ra đòn trên không; quyền dùng S2/S3 trên không còn OPEN, phải thử trước khi chốt. Sát thương thường phản hồi bằng flash/chữ/impact và Hit pose ngắn khi không đang action; không tạo gameplay Hurt/stun hoặc ngắt/reset action. **Quyết định nhóm trưởng2026-11-12:** quái thường nhận landed hit có cú lùi nhỏ theo hướng đánh như NSO, do authority xử lý và chặn trong WalkRegion; không áp đẩy lùi này lên player/Boss. Baseline sân thử là6px gốc=18px density3=0,1875u trong0,10s, ưu tiên dịch lùi thay bước tuần/đuổi trong cửa ngắn đó; AI vẫn xét đòn, clock windup/hit/recovery/interval giữ nguyên. Không stack quãng lùi qua nhiều hit: mỗi landed hit chỉ refresh một cú hữu hạn; Evade không giật/văng máu. [Art hit](../03-art/art-and-visual-production.md#mob-nhận-damage-khi-đang-action) giữ hình/pose; exact force/timing tiếp tục playtest. Thứ tự ưu tiên là trạng thái kết thúc/tử vong → khống chế cứng đúng loại mục tiêu → action chưa giải quyết. P0 không cho nhảy/dash để hủy đoạn hồi động tác.
 
 Player chỉ có **một ActiveFocus actionable**. Khi focus là Enemy/PvP, CombatFocus cung cấp machinery trên; non-combat selection thay combat selection và hủy pending/buffer/approach, không sửa RunningAction đã accepted. PrimaryAction chỉ dispatch một typed intent theo snapshot; item thất bại không cast fallback cùng press.
 
@@ -262,7 +262,7 @@ Các range primary trong bảng skill **giữ nguyên**. Bảng này chỉ là c
 
 #### SolidWall/one-way
 
-- **Trạng thái hiện hành:** SolidWall mode A/B vẫn PROTOTYPE, chưa lock
+- **Chốt2026-11-13:** tường địa hình chặn đòn cả player lẫn quái ở start và resolve; không dùng đòn xuyên vách để bù đường đi sai. Probe Kiếm Tân Lữ và quái áp chung kiểm tường. Geometry chi tiết cho one-way và lan truyền S2/S3 còn PROTOTYPE; lựa chọn A/B dưới đây chỉ áp phần chưa chốt đó.
 - **Cách thử đề xuất:** Recommendation B: SolidWall cản origin→primary và primary→secondary; Spread kiểm origin→từng batch target. A bỏ LoS là control. One-way mỏng không chặn B; full geometry LoS DROP P0
 - **Điều kiện lựa chọn:** Cùng centers, cùng skill qua tường dày/sàn mỏng/hốc; record mode. Không tự dùng SurfaceId để thay ray/query
 
@@ -315,7 +315,7 @@ Nhiều Kiếm cùng đánh chỉ refresh một Bỏng trên target: tick đầu
 
 DoT credit source thực; source chết không xóa Bỏng đã áp. Eligibility tại death theo các mục liên quan; không active Buff P0.
 
-Player–Monster không gây sát thương khi chạm hoặc chặn thân; Monster–Monster không xô đẩy. Chỉ dùng điều chỉnh tách nhẹ để hình dễ đọc khi cần, không đội hình runtime hay thêm stun/đẩy lùi. Gốc đòn cận chiến ở originY + 0,8 u; vùng trúng theo chiều dọc kiểm tại PHY-01.
+Player–Monster không gây sát thương khi chạm hoặc chặn thân; Monster–Monster không xô đẩy. Chỉ dùng điều chỉnh tách nhẹ để hình dễ đọc khi cần, không đội hình runtime hoặc stun. Cú lùi do landed hit lên quái thường theo quyết định ở trên là cơ chế riêng, không body collision. Gốc đòn cận chiến ở originY + 0,8 u; vùng trúng theo chiều dọc kiểm tại PHY-01.
 
 ---
 

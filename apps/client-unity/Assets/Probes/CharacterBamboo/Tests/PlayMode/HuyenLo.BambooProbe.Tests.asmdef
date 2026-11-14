@@ -1,0 +1,6 @@
+{
+  "name": "HuyenLo.BambooProbe.Tests",
+  "references": ["HuyenLo.BambooProbe", "Unity.InputSystem", "Unity.Cinemachine"],
+  "optionalUnityReferences": ["TestAssemblies"],
+  "autoReferenced": false
+}

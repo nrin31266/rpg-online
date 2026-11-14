@@ -1,0 +1,24 @@
+{
+  "status": "borrowed-demo",
+  "recipe": "combat.py / mob_ranged.boss_layers",
+  "source": "NSO_Local_148_TB2.jar + reviewed mob study manifest",
+  "source_jar_sha256": "66bfb95c3a6670c6336868c35a51ad7fed97a211683b9bf5cb78b58b28db470b",
+  "effect_regions": [
+    25,
+    26,
+    27,
+    29,
+    30,
+    31
+  ],
+  "effect_root_offset": [
+    -144,
+    0
+  ],
+  "outputs": {
+    "nso-222-ranged-body.png": "2624c4c2f607b8ed7cc901d4237833eaed91e70141b930e9daa049ef65513bbd",
+    "nso-222-target-fx.png": "135eb5e606bee3d38cb64a3fa87d13c359e8fb204253197f2d7cc2e368ced364",
+    "nso-g99-yellow.png": "c1df5d418a0ac5ff9fc9e6d77777b8ea21f7d48ba1bbdd8dbcdf480306b278b4"
+  },
+  "note": "222: preserve native per-layer draw order. g99: native 14x56 RGBA, 4 frames; PPU32 = approved wolf scale3 at PPU96. Cosmetic presentation; damage at logical release."
+}
