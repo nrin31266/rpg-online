@@ -99,6 +99,9 @@ def combat_frames(meta,mob,images,origin):
 
 
 def render(meta):
+    current = mob_53_hl.active_review('131')
+    if current is not None:
+        return current.render()
     images,meta['extraction'] = extract(meta)
     meta['assets'] = {}
     for i,im in enumerate(images):
@@ -119,6 +122,11 @@ def render(meta):
 
 
 def verify(meta=None):
+    if meta is None:
+        current = mob_53_hl.active_review('131')
+        if current is not None:
+            current.verify()
+            return mob_53_hl.nso_inventory(current.load())
     meta = meta or load()
     assert meta['id'] == KEY and meta['origin'] == 'user-supplied-ai-remake-referencing-nso'
     assert meta['density'] == 3 and meta['pivot'] == [0.5,0]
@@ -179,4 +187,4 @@ if __name__=='__main__':
     mob_study.load()
     meta=load()
     if not args.verify:render(meta)
-    verify(meta)
+    verify()

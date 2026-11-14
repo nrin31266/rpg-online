@@ -1,9 +1,12 @@
 """User-supplied Nấm Yêu artwork; reuse study renderers, never replace NSO assets."""
 import argparse
 import copy
+import importlib.util
 import json
 import os
+import sys
 from collections import deque
+from functools import lru_cache
 
 from PIL import Image, ImageDraw, ImageOps
 
@@ -22,6 +25,24 @@ NAMES = tuple(f'{KEY}-{kind}.{ext}' for kind, ext in (
 
 def load():
     return json.loads(META.read_text())
+
+
+@lru_cache(None)
+def active_review(mid):
+    """Prefer the mob-local owner after approved poses supersede the frozen study.
+
+    Legacy metadata remains readable for extraction/provenance tests. Never let
+    the NSO build entry point overwrite a four-pose review with its old three poses.
+    """
+    path = build.HERE.parents[2] / f'art/mods/{mid}/tools/review.py'
+    if not path.is_file():
+        return None
+    name = f'hl_current_review_{mid}'
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
+    spec.loader.exec_module(module)
+    return module
 
 
 def artwork_draws(meta):
@@ -173,6 +194,9 @@ def file_record(path):
 
 
 def render(meta):
+    current = active_review('53')
+    if current is not None:
+        return current.render()
     images, meta['extraction'] = extract(meta)
     meta['assets'] = {}
     for i, im in enumerate(images):
@@ -197,6 +221,11 @@ def render(meta):
 
 
 def verify(meta=None):
+    if meta is None:
+        current = active_review('53')
+        if current is not None:
+            current.verify()
+            return nso_inventory(current.load())
     meta = meta or load()
     assert meta['origin'] == 'user-supplied-ai-remake-referencing-nso'
     assert meta['density'] == 3 and meta['pivot'] == [0.5,0]
@@ -259,4 +288,4 @@ if __name__=='__main__':
     mob_study.load()
     meta=load()
     if not args.verify: render(meta)
-    verify(meta)
+    verify()

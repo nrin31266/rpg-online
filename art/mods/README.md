@@ -9,6 +9,7 @@ Mỗi ID có:
 
 | ID | Mob | Pose PNG | Review PNG/GIF | PNG nguồn |
 | --- | --- | ---: | ---: | ---: |
+| 0 | [Bù Nhìn Luyện Võ](0/README.md) | 3 | 3 | 1 |
 | 53 | Nấm Yêu | 4 | 3 | 2 |
 | 131 | [Trúc Giáp Thú](131/README.md) | 4 | 3 | 2 |
 | 134 | Huyền Nhãn Phong | 4 | 3 | 1 |
@@ -30,11 +31,19 @@ quyền bên thứ ba chưa xác minh. Không đổi quyền sử dụng khi t�
 
 Việc có file ở đây **không đồng nghĩa đã được duyệt để đưa vào gameplay**. Chưa tích hợp Unity,
 chưa đổi scene, prefab hoặc gameplay. Script remake đã chuyển sang đọc/ghi tại đây;
-script build/verify và manifest NSO gốc được giữ nguyên trong đợt dọn dẹp. `0_hl` chưa có file remake thực tế,
-nên chưa tạo thư mục Bù Nhìn.
+script build/verify và manifest NSO gốc được giữ nguyên trong đợt dọn dẹp. Bộ Bù Nhìn hiện đã có
+nguồn, ba pose và review riêng tại `0/`.
 
-`SHA256SUMS` là danh sách checksum đơn giản của các PNG/GIF được khai báo cho bốn bộ trong bảng,
-đã cập nhật nguồn/pose death và review mới của bộ 53; không phải manifest pipeline hoặc danh mục
+Entry point cũ `mob_53_hl.py` và `mob_131_hl.py` hiện chuyển build/verify mặc định sang
+`53/tools/review.py` và `131/tools/review.py`. Metadata ba pose trong `art-source/work/`
+vẫn giữ nguyên để truy vết/kiểm extraction; không dùng hash review cũ để kiểm bộ Death mới.
+Kiểm thử storage đối chiếu ledger cùng các manifest cục bộ, không cố định 31 file và không
+đưa remake vào inventory NSO. Lượt đồng bộ main không dựng lại PNG/GIF.
+GIF review được lưu bằng Git LFS như các media art khác; byte file và timing giữ nguyên.
+
+`SHA256SUMS` là danh sách checksum đơn giản của các PNG/GIF được khai báo cho bốn bộ 53/131/134/178,
+đã cập nhật nguồn/pose death và review mới của bộ 53/131; bộ 0 quản lý hash trong manifest riêng.
+Đây không phải manifest pipeline hoặc danh mục
 tự quét toàn bộ art/mods. Kiểm từ root repository:
 
 ```sh
