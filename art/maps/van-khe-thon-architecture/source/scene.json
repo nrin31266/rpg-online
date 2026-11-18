@@ -1,0 +1,2080 @@
+{
+  "revision": 2,
+  "status": "architecture artwork REVIEW02 — unapproved polish; immutable approved Layout02",
+  "layout_path": "art/maps/van-khe-thon-layout/layout.json",
+  "dimensions_px": [
+    6048,
+    1728
+  ],
+  "density_cluster_px": 3,
+  "sky": "sky",
+  "assemblies": {
+    "pharmacy": {
+      "name": "Nhà thuốc Yên Thảo",
+      "size_px": [
+        432,
+        288
+      ],
+      "anchor_px": [
+        216,
+        288
+      ],
+      "binding": "pharmacy_building",
+      "parts": [
+        {
+          "asset": "wall_panel",
+          "xy_px": [
+            36,
+            96
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            168
+          ]
+        },
+        {
+          "asset": "wall_panel",
+          "xy_px": [
+            108,
+            96
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            168
+          ]
+        },
+        {
+          "asset": "wall_panel",
+          "xy_px": [
+            180,
+            96
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            168
+          ]
+        },
+        {
+          "asset": "wall_panel",
+          "xy_px": [
+            252,
+            96
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            168
+          ]
+        },
+        {
+          "asset": "wall_panel",
+          "xy_px": [
+            324,
+            96
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            168
+          ]
+        },
+        {
+          "asset": "stone_foundation",
+          "xy_px": [
+            0,
+            264
+          ]
+        },
+        {
+          "asset": "stone_foundation",
+          "xy_px": [
+            72,
+            264
+          ]
+        },
+        {
+          "asset": "stone_foundation",
+          "xy_px": [
+            144,
+            264
+          ]
+        },
+        {
+          "asset": "stone_foundation",
+          "xy_px": [
+            216,
+            264
+          ]
+        },
+        {
+          "asset": "stone_foundation",
+          "xy_px": [
+            288,
+            264
+          ]
+        },
+        {
+          "asset": "stone_foundation",
+          "xy_px": [
+            360,
+            264
+          ]
+        },
+        {
+          "asset": "timber_pillar",
+          "xy_px": [
+            24,
+            96
+          ],
+          "crop_px": [
+            0,
+            0,
+            18,
+            168
+          ]
+        },
+        {
+          "asset": "timber_pillar",
+          "xy_px": [
+            390,
+            96
+          ],
+          "crop_px": [
+            0,
+            0,
+            18,
+            168
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            36,
+            96
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            108,
+            96
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            180,
+            96
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            252,
+            96
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            324,
+            96
+          ]
+        },
+        {
+          "asset": "roof_left",
+          "xy_px": [
+            0,
+            0
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            72,
+            0
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            144,
+            0
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            216,
+            0
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            288,
+            0
+          ]
+        },
+        {
+          "asset": "roof_right",
+          "xy_px": [
+            360,
+            0
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            0,
+            96
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            72,
+            96
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            144,
+            96
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            216,
+            96
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            288,
+            96
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            360,
+            96
+          ]
+        },
+        {
+          "asset": "porch_bracket",
+          "xy_px": [
+            18,
+            108
+          ]
+        },
+        {
+          "asset": "porch_bracket",
+          "xy_px": [
+            342,
+            108
+          ]
+        },
+        {
+          "asset": "lattice_window",
+          "xy_px": [
+            54,
+            156
+          ]
+        },
+        {
+          "asset": "door_curtain",
+          "xy_px": [
+            180,
+            132
+          ]
+        },
+        {
+          "asset": "pharmacy_plaque",
+          "xy_px": [
+            144,
+            96
+          ]
+        },
+        {
+          "asset": "herb_basket",
+          "xy_px": [
+            12,
+            222
+          ]
+        },
+        {
+          "asset": "glazed_jar",
+          "xy_px": [
+            378,
+            222
+          ]
+        },
+        {
+          "asset": "medicine_shelf",
+          "xy_px": [
+            294,
+            153
+          ]
+        },
+        {
+          "asset": "hanging_herbs",
+          "xy_px": [
+            84,
+            132
+          ]
+        },
+        {
+          "asset": "oil_lamp",
+          "xy_px": [
+            258,
+            126
+          ]
+        }
+      ]
+    },
+    "warehouse": {
+      "name": "Kho / nhà nghỉ Mộc An",
+      "size_px": [
+        288,
+        360
+      ],
+      "anchor_px": [
+        144,
+        360
+      ],
+      "binding": "warehouse_building",
+      "parts": [
+        {
+          "asset": "wall_panel",
+          "xy_px": [
+            36,
+            96
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            168
+          ]
+        },
+        {
+          "asset": "wall_panel",
+          "xy_px": [
+            36,
+            264
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            72
+          ]
+        },
+        {
+          "asset": "wall_panel",
+          "xy_px": [
+            108,
+            96
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            168
+          ]
+        },
+        {
+          "asset": "wall_panel",
+          "xy_px": [
+            108,
+            264
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            72
+          ]
+        },
+        {
+          "asset": "wall_panel",
+          "xy_px": [
+            180,
+            96
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            168
+          ]
+        },
+        {
+          "asset": "wall_panel",
+          "xy_px": [
+            180,
+            264
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            72
+          ]
+        },
+        {
+          "asset": "stone_foundation",
+          "xy_px": [
+            0,
+            336
+          ]
+        },
+        {
+          "asset": "stone_foundation",
+          "xy_px": [
+            72,
+            336
+          ]
+        },
+        {
+          "asset": "stone_foundation",
+          "xy_px": [
+            144,
+            336
+          ]
+        },
+        {
+          "asset": "stone_foundation",
+          "xy_px": [
+            216,
+            336
+          ]
+        },
+        {
+          "asset": "timber_pillar",
+          "xy_px": [
+            24,
+            96
+          ],
+          "crop_px": [
+            0,
+            0,
+            18,
+            168
+          ]
+        },
+        {
+          "asset": "timber_pillar",
+          "xy_px": [
+            24,
+            264
+          ],
+          "crop_px": [
+            0,
+            0,
+            18,
+            72
+          ]
+        },
+        {
+          "asset": "timber_pillar",
+          "xy_px": [
+            246,
+            96
+          ],
+          "crop_px": [
+            0,
+            0,
+            18,
+            168
+          ]
+        },
+        {
+          "asset": "timber_pillar",
+          "xy_px": [
+            246,
+            264
+          ],
+          "crop_px": [
+            0,
+            0,
+            18,
+            72
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            36,
+            96
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            108,
+            96
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            180,
+            96
+          ]
+        },
+        {
+          "asset": "roof_left",
+          "xy_px": [
+            0,
+            0
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            72,
+            0
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            144,
+            0
+          ]
+        },
+        {
+          "asset": "roof_right",
+          "xy_px": [
+            216,
+            0
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            0,
+            96
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            72,
+            96
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            144,
+            96
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            216,
+            96
+          ]
+        },
+        {
+          "asset": "porch_bracket",
+          "xy_px": [
+            18,
+            108
+          ]
+        },
+        {
+          "asset": "porch_bracket",
+          "xy_px": [
+            198,
+            108
+          ]
+        },
+        {
+          "asset": "lattice_window",
+          "xy_px": [
+            180,
+            156
+          ]
+        },
+        {
+          "asset": "door_curtain",
+          "xy_px": [
+            72,
+            192
+          ]
+        },
+        {
+          "asset": "warehouse_plaque",
+          "xy_px": [
+            72,
+            126
+          ]
+        },
+        {
+          "asset": "crate",
+          "xy_px": [
+            192,
+            300
+          ]
+        },
+        {
+          "asset": "crate",
+          "xy_px": [
+            192,
+            240
+          ]
+        },
+        {
+          "asset": "grain_sack",
+          "xy_px": [
+            12,
+            288
+          ]
+        },
+        {
+          "asset": "linen_awning",
+          "xy_px": [
+            42,
+            174
+          ]
+        },
+        {
+          "asset": "oil_lamp",
+          "xy_px": [
+            24,
+            186
+          ]
+        }
+      ]
+    },
+    "forge": {
+      "name": "Lò rèn Bách Luyện",
+      "size_px": [
+        360,
+        288
+      ],
+      "anchor_px": [
+        180,
+        288
+      ],
+      "binding": "forge_building",
+      "parts": [
+        {
+          "asset": "chimney",
+          "xy_px": [
+            72,
+            0
+          ]
+        },
+        {
+          "asset": "forge_frame",
+          "xy_px": [
+            0,
+            96
+          ]
+        },
+        {
+          "asset": "roof_left",
+          "xy_px": [
+            0,
+            36
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            72,
+            36
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            144,
+            36
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            216,
+            36
+          ]
+        },
+        {
+          "asset": "roof_right",
+          "xy_px": [
+            288,
+            36
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            0,
+            132
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            72,
+            132
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            144,
+            132
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            216,
+            132
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            288,
+            132
+          ]
+        },
+        {
+          "asset": "porch_bracket",
+          "xy_px": [
+            18,
+            144
+          ]
+        },
+        {
+          "asset": "porch_bracket",
+          "xy_px": [
+            270,
+            144
+          ]
+        },
+        {
+          "asset": "furnace",
+          "xy_px": [
+            54,
+            192
+          ]
+        },
+        {
+          "asset": "tool_rack",
+          "xy_px": [
+            240,
+            153
+          ]
+        },
+        {
+          "asset": "bellows",
+          "xy_px": [
+            132,
+            228
+          ]
+        },
+        {
+          "asset": "anvil",
+          "xy_px": [
+            168,
+            222
+          ]
+        },
+        {
+          "asset": "forge_plaque",
+          "xy_px": [
+            132,
+            126
+          ]
+        },
+        {
+          "asset": "firewood",
+          "xy_px": [
+            3,
+            234
+          ]
+        },
+        {
+          "asset": "quench_tub",
+          "xy_px": [
+            288,
+            228
+          ]
+        }
+      ]
+    },
+    "banyan": {
+      "name": "Đa cổ thụ",
+      "size_px": [
+        432,
+        480
+      ],
+      "anchor_px": [
+        216,
+        480
+      ],
+      "binding": "banyan",
+      "parts": [
+        {
+          "asset": "banyan_trunk",
+          "xy_px": [
+            0,
+            0
+          ]
+        },
+        {
+          "asset": "banyan_canopy",
+          "xy_px": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "arena": {
+      "name": "Lối Luận Võ Đài",
+      "size_px": [
+        216,
+        216
+      ],
+      "anchor_px": [
+        108,
+        216
+      ],
+      "binding": "arena_gate",
+      "parts": [
+        {
+          "asset": "arena_gate",
+          "xy_px": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "west": {
+      "name": "Biển Tây — Thanh Trúc Viện",
+      "size_px": [
+        144,
+        180
+      ],
+      "anchor_px": [
+        72,
+        180
+      ],
+      "binding": "west_sign",
+      "parts": [
+        {
+          "asset": "sign_west",
+          "xy_px": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "east": {
+      "name": "Biển Đông — Sương Hoa Nguyên",
+      "size_px": [
+        144,
+        180
+      ],
+      "anchor_px": [
+        72,
+        180
+      ],
+      "binding": "east_sign",
+      "parts": [
+        {
+          "asset": "sign_east",
+          "xy_px": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "directions": {
+      "name": "Bảng chỉ đường trung tâm",
+      "size_px": [
+        144,
+        144
+      ],
+      "anchor_px": [
+        72,
+        144
+      ],
+      "binding": "signboard",
+      "parts": [
+        {
+          "asset": "direction_board",
+          "xy_px": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "placements": [
+    {
+      "id": "pharmacy",
+      "assembly": "pharmacy",
+      "root_px": [
+        4968,
+        1152
+      ],
+      "layer": "architecture_back",
+      "binding": "pharmacy_building"
+    },
+    {
+      "id": "warehouse",
+      "assembly": "warehouse",
+      "root_px": [
+        1656,
+        1152
+      ],
+      "layer": "architecture_back",
+      "binding": "warehouse_building"
+    },
+    {
+      "id": "forge",
+      "assembly": "forge",
+      "root_px": [
+        900,
+        1152
+      ],
+      "layer": "architecture_back",
+      "binding": "forge_building"
+    },
+    {
+      "id": "banyan",
+      "assembly": "banyan",
+      "root_px": [
+        2880,
+        1152
+      ],
+      "layer": "architecture_back",
+      "binding": "banyan"
+    },
+    {
+      "id": "arena",
+      "assembly": "arena",
+      "root_px": [
+        4212,
+        1152
+      ],
+      "layer": "architecture_back",
+      "binding": "arena_gate"
+    },
+    {
+      "id": "west",
+      "assembly": "west",
+      "root_px": [
+        144,
+        1152
+      ],
+      "layer": "signage_back",
+      "binding": "west_sign"
+    },
+    {
+      "id": "east",
+      "assembly": "east",
+      "root_px": [
+        5904,
+        1152
+      ],
+      "layer": "signage_back",
+      "binding": "east_sign"
+    },
+    {
+      "id": "directions",
+      "assembly": "directions",
+      "root_px": [
+        3240,
+        1152
+      ],
+      "layer": "signage_back",
+      "binding": "signboard"
+    },
+    {
+      "id": "cliff",
+      "asset": "cliff_back",
+      "root_px": [
+        720,
+        1152
+      ],
+      "anchor_px": [
+        264,
+        360
+      ],
+      "layer": "architecture_back",
+      "binding": "forge_cliff",
+      "order": -10
+    },
+    {
+      "id": "duel_conditions",
+      "asset": "duel_board",
+      "root_px": [
+        4056,
+        1152
+      ],
+      "anchor_px": [
+        36,
+        96
+      ],
+      "layer": "signage_back"
+    },
+    {
+      "id": "fence_0",
+      "asset": "bamboo_fence",
+      "root_px": [
+        288,
+        1152
+      ],
+      "anchor_px": [
+        0,
+        72
+      ],
+      "layer": "props_back"
+    },
+    {
+      "id": "fence_1",
+      "asset": "bamboo_fence",
+      "root_px": [
+        432,
+        1152
+      ],
+      "anchor_px": [
+        0,
+        72
+      ],
+      "layer": "props_back"
+    },
+    {
+      "id": "fence_2",
+      "asset": "bamboo_fence",
+      "root_px": [
+        1296,
+        1152
+      ],
+      "anchor_px": [
+        0,
+        72
+      ],
+      "layer": "props_back"
+    },
+    {
+      "id": "fence_3",
+      "asset": "bamboo_fence",
+      "root_px": [
+        2100,
+        1152
+      ],
+      "anchor_px": [
+        0,
+        72
+      ],
+      "layer": "props_back"
+    },
+    {
+      "id": "fence_4",
+      "asset": "bamboo_fence",
+      "root_px": [
+        4392,
+        1152
+      ],
+      "anchor_px": [
+        0,
+        72
+      ],
+      "layer": "props_back"
+    },
+    {
+      "id": "fence_5",
+      "asset": "bamboo_fence",
+      "root_px": [
+        5280,
+        1152
+      ],
+      "anchor_px": [
+        0,
+        72
+      ],
+      "layer": "props_back"
+    },
+    {
+      "id": "fence_6",
+      "asset": "bamboo_fence",
+      "root_px": [
+        5424,
+        1152
+      ],
+      "anchor_px": [
+        0,
+        72
+      ],
+      "layer": "props_back"
+    },
+    {
+      "id": "shrub_0",
+      "asset": "shrub",
+      "root_px": [
+        600,
+        1152
+      ],
+      "anchor_px": [
+        72,
+        72
+      ],
+      "layer": "props_back"
+    },
+    {
+      "id": "shrub_1",
+      "asset": "shrub",
+      "root_px": [
+        1374,
+        1152
+      ],
+      "anchor_px": [
+        72,
+        72
+      ],
+      "layer": "props_back"
+    },
+    {
+      "id": "shrub_2",
+      "asset": "shrub",
+      "root_px": [
+        2268,
+        1152
+      ],
+      "anchor_px": [
+        72,
+        72
+      ],
+      "layer": "props_back"
+    },
+    {
+      "id": "shrub_3",
+      "asset": "shrub",
+      "root_px": [
+        4464,
+        1152
+      ],
+      "anchor_px": [
+        72,
+        72
+      ],
+      "layer": "props_back"
+    },
+    {
+      "id": "shrub_4",
+      "asset": "shrub",
+      "root_px": [
+        5352,
+        1152
+      ],
+      "anchor_px": [
+        72,
+        72
+      ],
+      "layer": "props_back"
+    },
+    {
+      "id": "distant_ridge_0",
+      "asset": "ridge_far",
+      "root_px": [
+        0,
+        216
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background"
+    },
+    {
+      "id": "distant_ridge_1",
+      "asset": "ridge_far",
+      "root_px": [
+        1152,
+        216
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background"
+    },
+    {
+      "id": "distant_ridge_2",
+      "asset": "ridge_far",
+      "root_px": [
+        2304,
+        216
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background"
+    },
+    {
+      "id": "distant_ridge_3",
+      "asset": "ridge_far",
+      "root_px": [
+        3456,
+        216
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background"
+    },
+    {
+      "id": "distant_ridge_4",
+      "asset": "ridge_far",
+      "root_px": [
+        4608,
+        216
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background"
+    },
+    {
+      "id": "distant_ridge_5",
+      "asset": "ridge_far",
+      "root_px": [
+        5760,
+        216
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background"
+    },
+    {
+      "id": "mountain_0",
+      "asset": "mountain_0",
+      "root_px": [
+        0,
+        312
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background"
+    },
+    {
+      "id": "mountain_1",
+      "asset": "mountain_3",
+      "root_px": [
+        1152,
+        312
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background"
+    },
+    {
+      "id": "mountain_2",
+      "asset": "mountain_2",
+      "root_px": [
+        2304,
+        312
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background"
+    },
+    {
+      "id": "mountain_3",
+      "asset": "mountain_1",
+      "root_px": [
+        3456,
+        312
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background"
+    },
+    {
+      "id": "mountain_4",
+      "asset": "mountain_3",
+      "root_px": [
+        4608,
+        312
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background"
+    },
+    {
+      "id": "mountain_5",
+      "asset": "mountain_0",
+      "root_px": [
+        5760,
+        312
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background"
+    },
+    {
+      "id": "grove_0",
+      "asset": "grove_0",
+      "root_px": [
+        0,
+        720
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background"
+    },
+    {
+      "id": "grove_1",
+      "asset": "grove_2",
+      "root_px": [
+        864,
+        720
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background"
+    },
+    {
+      "id": "grove_2",
+      "asset": "grove_1",
+      "root_px": [
+        1728,
+        720
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background"
+    },
+    {
+      "id": "grove_3",
+      "asset": "grove_0",
+      "root_px": [
+        2592,
+        720
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background"
+    },
+    {
+      "id": "grove_4",
+      "asset": "grove_1",
+      "root_px": [
+        3456,
+        720
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background"
+    },
+    {
+      "id": "grove_5",
+      "asset": "grove_2",
+      "root_px": [
+        4320,
+        720
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background"
+    },
+    {
+      "id": "grove_6",
+      "asset": "grove_0",
+      "root_px": [
+        5184,
+        720
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background"
+    },
+    {
+      "id": "bamboo_back_0",
+      "asset": "bamboo_back_0",
+      "root_px": [
+        126,
+        864
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "mid_background"
+    },
+    {
+      "id": "bamboo_back_1",
+      "asset": "bamboo_back_1",
+      "root_px": [
+        378,
+        864
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "mid_background"
+    },
+    {
+      "id": "bamboo_back_2",
+      "asset": "bamboo_back_1",
+      "root_px": [
+        1284,
+        864
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "mid_background"
+    },
+    {
+      "id": "bamboo_back_3",
+      "asset": "bamboo_back_0",
+      "root_px": [
+        2160,
+        864
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "mid_background"
+    },
+    {
+      "id": "bamboo_back_4",
+      "asset": "bamboo_back_1",
+      "root_px": [
+        3132,
+        864
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "mid_background"
+    },
+    {
+      "id": "bamboo_back_5",
+      "asset": "bamboo_back_0",
+      "root_px": [
+        4416,
+        864
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "mid_background"
+    },
+    {
+      "id": "bamboo_back_6",
+      "asset": "bamboo_back_1",
+      "root_px": [
+        5256,
+        864
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "mid_background"
+    },
+    {
+      "id": "bamboo_back_7",
+      "asset": "bamboo_back_0",
+      "root_px": [
+        5556,
+        864
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "mid_background"
+    },
+    {
+      "id": "rest_moc_an",
+      "asset": "rest_bench",
+      "root_px": [
+        1818,
+        1152
+      ],
+      "anchor_px": [
+        0,
+        66
+      ],
+      "layer": "props_back"
+    },
+    {
+      "id": "baskets_moc_an",
+      "asset": "carrying_baskets",
+      "root_px": [
+        1380,
+        1152
+      ],
+      "anchor_px": [
+        0,
+        96
+      ],
+      "layer": "props_back"
+    },
+    {
+      "id": "rest_banyan",
+      "asset": "rest_bench",
+      "root_px": [
+        3036,
+        1152
+      ],
+      "anchor_px": [
+        0,
+        66
+      ],
+      "layer": "props_back"
+    },
+    {
+      "id": "herbs_east",
+      "asset": "drying_rack",
+      "root_px": [
+        5238,
+        1152
+      ],
+      "anchor_px": [
+        0,
+        90
+      ],
+      "layer": "props_back"
+    },
+    {
+      "id": "herbs_east_basket",
+      "asset": "herb_basket",
+      "root_px": [
+        5346,
+        1152
+      ],
+      "anchor_px": [
+        0,
+        66
+      ],
+      "layer": "props_back"
+    },
+    {
+      "id": "sediment_0",
+      "asset": "earth_strata_0",
+      "root_px": [
+        18,
+        1182
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "sediment_1",
+      "asset": "earth_strata_1",
+      "root_px": [
+        777,
+        1290
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "sediment_2",
+      "asset": "earth_strata_2",
+      "root_px": [
+        1527,
+        1194
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "sediment_3",
+      "asset": "earth_strata_0",
+      "root_px": [
+        2346,
+        1326
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "sediment_4",
+      "asset": "earth_strata_1",
+      "root_px": [
+        2760,
+        1176
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "sediment_5",
+      "asset": "earth_strata_2",
+      "root_px": [
+        3702,
+        1224
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "sediment_6",
+      "asset": "earth_strata_1",
+      "root_px": [
+        4512,
+        1338
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "sediment_7",
+      "asset": "earth_strata_0",
+      "root_px": [
+        5277,
+        1188
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "sediment_8",
+      "asset": "earth_strata_2",
+      "root_px": [
+        168,
+        1440
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "sediment_9",
+      "asset": "earth_strata_0",
+      "root_px": [
+        1713,
+        1440
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "sediment_10",
+      "asset": "earth_strata_0",
+      "root_px": [
+        3987,
+        1440
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "sediment_11",
+      "asset": "earth_strata_2",
+      "root_px": [
+        5238,
+        1440
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "buried_rock_0",
+      "asset": "embedded_stones",
+      "root_px": [
+        486,
+        1284
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "buried_rock_1",
+      "asset": "embedded_stones",
+      "root_px": [
+        1248,
+        1488
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "buried_rock_2",
+      "asset": "embedded_stones",
+      "root_px": [
+        2028,
+        1314
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "buried_rock_3",
+      "asset": "embedded_stones",
+      "root_px": [
+        3054,
+        1410
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "buried_rock_4",
+      "asset": "embedded_stones",
+      "root_px": [
+        3888,
+        1290
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "buried_rock_5",
+      "asset": "embedded_stones",
+      "root_px": [
+        4764,
+        1440
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "buried_rock_6",
+      "asset": "embedded_stones",
+      "root_px": [
+        5634,
+        1296
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "subsoil_roots_0",
+      "asset": "earth_roots",
+      "root_px": [
+        2652,
+        1176
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "subsoil_roots_1",
+      "asset": "earth_roots",
+      "root_px": [
+        312,
+        1194
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "subsoil_roots_2",
+      "asset": "earth_roots",
+      "root_px": [
+        5376,
+        1182
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "contact_0",
+      "asset": "earth_contact",
+      "root_px": [
+        540,
+        1176
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "contact_1",
+      "asset": "earth_contact",
+      "root_px": [
+        720,
+        1176
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "contact_2",
+      "asset": "earth_contact",
+      "root_px": [
+        864,
+        1176
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "contact_3",
+      "asset": "earth_contact",
+      "root_px": [
+        1008,
+        1176
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "contact_4",
+      "asset": "earth_contact",
+      "root_px": [
+        1512,
+        1176
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "contact_5",
+      "asset": "earth_contact",
+      "root_px": [
+        1656,
+        1176
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "contact_6",
+      "asset": "earth_contact",
+      "root_px": [
+        2736,
+        1176
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "contact_7",
+      "asset": "earth_contact",
+      "root_px": [
+        2880,
+        1176
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "contact_8",
+      "asset": "earth_contact",
+      "root_px": [
+        4752,
+        1176
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "contact_9",
+      "asset": "earth_contact",
+      "root_px": [
+        4896,
+        1176
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "contact_10",
+      "asset": "earth_contact",
+      "root_px": [
+        5040,
+        1176
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    }
+  ],
+  "render_order": [
+    "sky",
+    "far_background",
+    "mid_background",
+    "architecture_back",
+    "props_back",
+    "layout_tiles",
+    "terrain_decals_clipped",
+    "signage_back",
+    "actor_reference_optional",
+    "banyan_canopy_foreground",
+    "review_labels_optional"
+  ],
+  "draw_notes": {
+    "banyan": "Banyan canopy rendered separately after actor; both tree layers share root (2880,1152). Canopy +72px either side/+48px above placeholder, body clearance verified.",
+    "cliff": "Replace thin 72x576 placeholder with 288x360 irregular back crag, anchor (264,360), root (720,1152); no collider or walk surface.",
+    "signs": "Same bound roots/PNG dimensions; signage_back is drawn after kit decor, before actors so bamboo cannot cover destination lettering. This is only presentation, not collider/trigger change.",
+    "npc": "No new NPC artwork is created. Clean map is environment only; annotated view has five existing NPC markers. H01 is an unchanged scale/occlusion reference.",
+    "bindings": "Architecture roots derived from existing placeholder feet/centers; all NPC/exit/spawn/route and tile data read unchanged.",
+    "polish": "Review02: existing building footprint/root, new joinery/eaves/workshop supplies/herbal shelf/awning/rest props. Authored distant ridge +4 mountain and3 grove silhouettes, irregular bamboo groups.",
+    "terrain_decals": "Visual-only subsoil strata/stones/roots; clip to ground alpha eroded6px plus exclude first24px below every exposed surface. Approved Forest PNG and collision unchanged; RGB may differ only under declared decal masks."
+  },
+  "layout_sha256": "d41288e8c8fefd39d62bb66e55ff7b1c5c8e22d320cabc3d1fa4e0223c143f50",
+  "baseline": {
+    "draw": "source/baseline_draw.py",
+    "scene": "source/baseline_scene.json",
+    "purpose": "Immutable original Review01 source, re-rendered for same-scale before/after. Not an alternate runtime pipeline."
+  }
+}

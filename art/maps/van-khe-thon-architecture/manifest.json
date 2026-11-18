@@ -1,0 +1,5936 @@
+{
+  "revision": 2,
+  "status": "artwork REVIEW02 UNAPPROVED; user approved Layout02 only",
+  "provenance": "Original hand-authored Python/Pillow pixel geometry. No AI or NSO raster input.",
+  "lighting": "local proposal: soft upper-left, clustered shading, no blur/dithering",
+  "ppu_reference": 96,
+  "density_cluster_px": 3,
+  "palette": {
+    "ink": "#30372f",
+    "timber_deep": "#44382e",
+    "timber_dark": "#604a35",
+    "timber": "#87633e",
+    "timber_light": "#aa8050",
+    "timber_tip": "#c6a16b",
+    "wood_warm": "#977248",
+    "wood_faded": "#a58b60",
+    "wood_core": "#715339",
+    "roof_ink": "#2d3d3e",
+    "roof_deep": "#354c4e",
+    "roof_dark": "#456060",
+    "roof": "#5c7773",
+    "roof_light": "#78918a",
+    "roof_tip": "#9caaa0",
+    "stone_ink": "#454b41",
+    "stone_dark": "#62695b",
+    "stone": "#818775",
+    "stone_light": "#a0a38b",
+    "stone_tip": "#bcbba2",
+    "leaf_ink": "#293f31",
+    "leaf_deep": "#354f39",
+    "leaf_dark": "#456347",
+    "leaf": "#638253",
+    "leaf_light": "#829b61",
+    "leaf_tip": "#a4b77a",
+    "leaf_cool": "#52745b",
+    "herb": "#739679",
+    "herb_light": "#a1b998",
+    "linen_dark": "#91866c",
+    "linen": "#c5bc94",
+    "linen_light": "#ded5ae",
+    "black": "#34392f",
+    "coal": "#343733",
+    "iron_dark": "#434d49",
+    "iron": "#6b7972",
+    "iron_light": "#a7b3a6",
+    "fire_dark": "#8e4831",
+    "fire": "#c27539",
+    "fire_light": "#e7ad58",
+    "fire_tip": "#f0d28b",
+    "jar_dark": "#4e6760",
+    "jar": "#729083",
+    "jar_light": "#a0b09a",
+    "clay_dark": "#735944",
+    "clay": "#aa7b51",
+    "clay_light": "#c59c6b",
+    "far_ink": "#899f97",
+    "far_dark": "#96aaa0",
+    "far": "#a6b9ad",
+    "far_light": "#b6c5b5",
+    "grove_dark": "#7e9986",
+    "grove": "#90a88e",
+    "grove_light": "#b0bfa6",
+    "sky": "#c0ccbb",
+    "roof_mid": "#526966",
+    "roof_glaze": "#85998b",
+    "roof_worn": "#64776a",
+    "wood_shadow": "#514332",
+    "wood_honey": "#b69462",
+    "wall_lit": "#a48153",
+    "stone_warm": "#92816a",
+    "forge_glow": "#aa7045",
+    "iron_edge": "#d0c8a8",
+    "earth_base": "#99714e",
+    "earth_shade": "#916a4b",
+    "earth_band": "#a27a54",
+    "earth_light": "#ac845b",
+    "earth_dark": "#805e44",
+    "earth_rock": "#968371",
+    "earth_rock_dark": "#7b6b5b",
+    "earth_rock_light": "#ad9980",
+    "ridge_far": "#afc0b0",
+    "ridge_shadow": "#a0b4a7",
+    "ridge_lit": "#becbbb",
+    "forest_far": "#a5b79e",
+    "forest_shadow": "#97ad98",
+    "bamboo_back": "#688469",
+    "bamboo_back_dark": "#59755f",
+    "bamboo_back_light": "#8da17b"
+  },
+  "inputs": {
+    "art/maps/van-khe-thon-layout/layout.json": "d41288e8c8fefd39d62bb66e55ff7b1c5c8e22d320cabc3d1fa4e0223c143f50",
+    "art/maps/forest-kit-01/tiles/earth_top_left.png": "2c371243d76216a3e482d68993c61b50fe163e6ff42d68ce2779c9a5a5fa11c2",
+    "art/maps/forest-kit-01/tiles/earth_top_middle.png": "19a99defaaef056b63102be8a45e994fd09615aacef2a8d079dc5a44171ad160",
+    "art/maps/forest-kit-01/tiles/earth_top_right.png": "044360c0568f8da54402e8bff36146834243f612f911a82f0c0ee950d7503db9",
+    "art/maps/forest-kit-01/tiles/earth_middle_left.png": "29202b88bc1b336108ccdb1a23456ba9b6e7e22f7065cc5c60ee69d1095460a0",
+    "art/maps/forest-kit-01/tiles/earth_middle_middle.png": "b26768b299726509acee32ae4d27a34ef09b3b953b5f205f932d7c8eef768bcd",
+    "art/maps/forest-kit-01/tiles/earth_middle_right.png": "45aa003e208b91a3ad87cb0f31edb6088a0a52ce6f76663ce99c181d4787aee9",
+    "art/maps/forest-kit-01/tiles/earth_bottom_left.png": "a44f75330fb587c3b214a67b1a7eda7fd8772a2d5cbf9be196d8dfb6de8b3801",
+    "art/maps/forest-kit-01/tiles/earth_bottom_middle.png": "1206cbdb71ee1cd042d0c3092aac15b27b2695ecb5868587db5064bf4c318404",
+    "art/maps/forest-kit-01/tiles/earth_bottom_right.png": "b4a4949856bd2948aeeb1c4fdada11f0cbe53177bbef15d63505526cb1085a44",
+    "art/maps/forest-kit-01/tiles/wood_floor_left.png": "71c38da97a629bdd5ca3c43fb667695777c9ad5da8d7f40bad6da8e90e0de438",
+    "art/maps/forest-kit-01/tiles/wood_floor_middle.png": "14afad1965ab80f63371cab94a9969e7095f0c5076a8465d451e0e1c188362ab",
+    "art/maps/forest-kit-01/tiles/wood_floor_right.png": "ab3b26ce20b95296ef2707fbeda9ced3d8b335d9c4858c902a5ecdb7ee870c1e",
+    "art/maps/forest-kit-01/tiles/wood_post_head.png": "1bad63a080992e54c0840f896193abb5d6847e6277eb11472125272044c80164",
+    "art/maps/forest-kit-01/tiles/wood_post_repeat.png": "172b63ae305c76cbfff985ede1f287da3c56808a11cdb39ca9075449f93aaf24",
+    "art/maps/forest-kit-01/tiles/bamboo_cluster.png": "54fb5078afc29c4108d5af437bc107081c1bff58867c4cdf802736355f5fbc5e",
+    "art/maps/forest-kit-01/tiles/grass_clump.png": "8455f5d28a7dcb8d3b95f9be303d2daf5d5ba4e012d34492aa350f681b6e1909",
+    "art/maps/forest-kit-01/tiles/small_rock.png": "98656413ab3ec4464fcb780ff6cd0b028e05ffb6202d41eb2a6b6b0804648335",
+    "art/maps/forest-kit-01/tiles/earth_top_middle_v2.png": "64a2a8acbe76c2b93b7cbd394530c056d038633b3d65ad73cd68767cc15792f7",
+    "art/maps/forest-kit-01/tiles/earth_top_middle_v3.png": "a34be7b47c63cc52069ae32948f5e5a22d4037577a0485c0b4c2736c9fcd2e34",
+    "art/maps/forest-kit-01/tiles/earth_middle_middle_v2.png": "6e9b41603361430440f2749d31faa82a4c8ab57ba1c1ce2e23569838fbfc8cd0",
+    "art/maps/forest-kit-01/tiles/earth_middle_middle_v3.png": "7de729706fdcc808467de4eca7d253c7eef21cb555ab31edfe3196c9012cc8ae",
+    "art/maps/van-khe-thon-layout/source/build.py": "c02894f624af12a72a5fb839eda1a7f109d9ab49fe15447304a8f7475afc8dba",
+    "art/characters/player/vo-phuc/atlas.json": "3c89794d16488aad87645ace835af4512f652027ca4d03ad3c30d779801e50ec",
+    "art/characters/player/vo-phuc/body-atlas.png": "80d31f2a8b4e897ac5023b8bbb4f83f770f553b11754dc7fdae798209379dc13",
+    "art/characters/player/heads/h01-idle.png": "7e3fe24f4077785b5fcd666eb22efd3a09d123ae12bc8450496a8f7f2a375ab4"
+  },
+  "assets": {
+    "roof_left": {
+      "file": "sprites/roof_left.png",
+      "size_px": [
+        72,
+        96
+      ],
+      "anchor_px": [
+        36,
+        96
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "pharmacy",
+        "warehouse",
+        "forge"
+      ],
+      "bbox_px": [
+        0,
+        6,
+        72,
+        96
+      ],
+      "collision": "none authored; visual only"
+    },
+    "roof_middle": {
+      "file": "sprites/roof_middle.png",
+      "size_px": [
+        72,
+        96
+      ],
+      "anchor_px": [
+        36,
+        96
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "pharmacy",
+        "warehouse",
+        "forge"
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        93
+      ],
+      "collision": "none authored; visual only"
+    },
+    "roof_right": {
+      "file": "sprites/roof_right.png",
+      "size_px": [
+        72,
+        96
+      ],
+      "anchor_px": [
+        36,
+        96
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "pharmacy",
+        "warehouse",
+        "forge"
+      ],
+      "bbox_px": [
+        0,
+        6,
+        72,
+        96
+      ],
+      "collision": "none authored; visual only"
+    },
+    "wall_panel": {
+      "file": "sprites/wall_panel.png",
+      "size_px": [
+        72,
+        168
+      ],
+      "anchor_px": [
+        36,
+        168
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "pharmacy",
+        "warehouse"
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        168
+      ],
+      "collision": "none authored; visual only"
+    },
+    "timber_pillar": {
+      "file": "sprites/timber_pillar.png",
+      "size_px": [
+        18,
+        168
+      ],
+      "anchor_px": [
+        9,
+        168
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "pharmacy",
+        "warehouse"
+      ],
+      "bbox_px": [
+        0,
+        0,
+        18,
+        168
+      ],
+      "collision": "none authored; visual only"
+    },
+    "timber_beam": {
+      "file": "sprites/timber_beam.png",
+      "size_px": [
+        72,
+        18
+      ],
+      "anchor_px": [
+        36,
+        18
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "pharmacy",
+        "warehouse"
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        18
+      ],
+      "collision": "none authored; visual only"
+    },
+    "stone_foundation": {
+      "file": "sprites/stone_foundation.png",
+      "size_px": [
+        72,
+        24
+      ],
+      "anchor_px": [
+        36,
+        24
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "pharmacy",
+        "warehouse"
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        24
+      ],
+      "collision": "none authored; visual only"
+    },
+    "lattice_window": {
+      "file": "sprites/lattice_window.png",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "pharmacy",
+        "warehouse"
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        72
+      ],
+      "collision": "none authored; visual only"
+    },
+    "door_curtain": {
+      "file": "sprites/door_curtain.png",
+      "size_px": [
+        72,
+        144
+      ],
+      "anchor_px": [
+        36,
+        144
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "pharmacy",
+        "warehouse"
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        144
+      ],
+      "collision": "none authored; visual only"
+    },
+    "forge_frame": {
+      "file": "sprites/forge_frame.png",
+      "size_px": [
+        360,
+        192
+      ],
+      "anchor_px": [
+        180,
+        192
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "forge"
+      ],
+      "bbox_px": [
+        18,
+        0,
+        345,
+        192
+      ],
+      "collision": "none authored; visual only"
+    },
+    "chimney": {
+      "file": "sprites/chimney.png",
+      "size_px": [
+        72,
+        144
+      ],
+      "anchor_px": [
+        36,
+        144
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "forge"
+      ],
+      "bbox_px": [
+        6,
+        0,
+        69,
+        144
+      ],
+      "collision": "none authored; visual only"
+    },
+    "furnace": {
+      "file": "sprites/furnace.png",
+      "size_px": [
+        90,
+        96
+      ],
+      "anchor_px": [
+        45,
+        96
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "forge"
+      ],
+      "bbox_px": [
+        3,
+        0,
+        90,
+        96
+      ],
+      "collision": "none authored; visual only"
+    },
+    "anvil": {
+      "file": "sprites/anvil.png",
+      "size_px": [
+        90,
+        66
+      ],
+      "anchor_px": [
+        45,
+        66
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "forge"
+      ],
+      "bbox_px": [
+        0,
+        0,
+        90,
+        66
+      ],
+      "collision": "none authored; visual only"
+    },
+    "bellows": {
+      "file": "sprites/bellows.png",
+      "size_px": [
+        84,
+        54
+      ],
+      "anchor_px": [
+        42,
+        54
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "forge"
+      ],
+      "bbox_px": [
+        0,
+        6,
+        84,
+        54
+      ],
+      "collision": "none authored; visual only"
+    },
+    "tool_rack": {
+      "file": "sprites/tool_rack.png",
+      "size_px": [
+        90,
+        90
+      ],
+      "anchor_px": [
+        45,
+        90
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "forge"
+      ],
+      "bbox_px": [
+        3,
+        6,
+        87,
+        81
+      ],
+      "collision": "none authored; visual only"
+    },
+    "crate": {
+      "file": "sprites/crate.png",
+      "size_px": [
+        72,
+        60
+      ],
+      "anchor_px": [
+        36,
+        60
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "warehouse"
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        60
+      ],
+      "collision": "none authored; visual only"
+    },
+    "grain_sack": {
+      "file": "sprites/grain_sack.png",
+      "size_px": [
+        66,
+        72
+      ],
+      "anchor_px": [
+        33,
+        72
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "warehouse"
+      ],
+      "bbox_px": [
+        0,
+        0,
+        66,
+        72
+      ],
+      "collision": "none authored; visual only"
+    },
+    "glazed_jar": {
+      "file": "sprites/glazed_jar.png",
+      "size_px": [
+        48,
+        66
+      ],
+      "anchor_px": [
+        24,
+        66
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "pharmacy"
+      ],
+      "bbox_px": [
+        3,
+        0,
+        48,
+        66
+      ],
+      "collision": "none authored; visual only"
+    },
+    "herb_basket": {
+      "file": "sprites/herb_basket.png",
+      "size_px": [
+        66,
+        66
+      ],
+      "anchor_px": [
+        33,
+        66
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "pharmacy"
+      ],
+      "bbox_px": [
+        3,
+        0,
+        63,
+        66
+      ],
+      "collision": "none authored; visual only"
+    },
+    "drying_rack": {
+      "file": "sprites/drying_rack.png",
+      "size_px": [
+        108,
+        90
+      ],
+      "anchor_px": [
+        54,
+        90
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [],
+      "bbox_px": [
+        3,
+        0,
+        105,
+        90
+      ],
+      "collision": "none authored; visual only"
+    },
+    "bamboo_fence": {
+      "file": "sprites/bamboo_fence.png",
+      "size_px": [
+        144,
+        72
+      ],
+      "anchor_px": [
+        72,
+        72
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [],
+      "bbox_px": [
+        0,
+        0,
+        144,
+        72
+      ],
+      "collision": "none authored; visual only"
+    },
+    "shrub": {
+      "file": "sprites/shrub.png",
+      "size_px": [
+        144,
+        72
+      ],
+      "anchor_px": [
+        72,
+        72
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [],
+      "bbox_px": [
+        0,
+        3,
+        144,
+        72
+      ],
+      "collision": "none authored; visual only"
+    },
+    "cliff_back": {
+      "file": "sprites/cliff_back.png",
+      "size_px": [
+        288,
+        360
+      ],
+      "anchor_px": [
+        144,
+        360
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [],
+      "bbox_px": [
+        12,
+        3,
+        288,
+        360
+      ],
+      "collision": "none authored; visual only"
+    },
+    "arena_gate": {
+      "file": "sprites/arena_gate.png",
+      "size_px": [
+        216,
+        216
+      ],
+      "anchor_px": [
+        108,
+        216
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "arena"
+      ],
+      "bbox_px": [
+        3,
+        6,
+        213,
+        216
+      ],
+      "collision": "none authored; visual only"
+    },
+    "sign_west": {
+      "file": "sprites/sign_west.png",
+      "size_px": [
+        144,
+        180
+      ],
+      "anchor_px": [
+        72,
+        180
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "west"
+      ],
+      "bbox_px": [
+        0,
+        21,
+        144,
+        180
+      ],
+      "collision": "none authored; visual only"
+    },
+    "sign_east": {
+      "file": "sprites/sign_east.png",
+      "size_px": [
+        144,
+        180
+      ],
+      "anchor_px": [
+        72,
+        180
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "east"
+      ],
+      "bbox_px": [
+        3,
+        21,
+        144,
+        180
+      ],
+      "collision": "none authored; visual only"
+    },
+    "direction_board": {
+      "file": "sprites/direction_board.png",
+      "size_px": [
+        144,
+        144
+      ],
+      "anchor_px": [
+        72,
+        144
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "directions"
+      ],
+      "bbox_px": [
+        0,
+        3,
+        144,
+        144
+      ],
+      "collision": "none authored; visual only"
+    },
+    "pharmacy_plaque": {
+      "file": "sprites/pharmacy_plaque.png",
+      "size_px": [
+        144,
+        36
+      ],
+      "anchor_px": [
+        72,
+        36
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "pharmacy"
+      ],
+      "bbox_px": [
+        0,
+        3,
+        144,
+        36
+      ],
+      "collision": "none authored; visual only"
+    },
+    "forge_plaque": {
+      "file": "sprites/forge_plaque.png",
+      "size_px": [
+        156,
+        36
+      ],
+      "anchor_px": [
+        78,
+        36
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "forge"
+      ],
+      "bbox_px": [
+        0,
+        3,
+        156,
+        36
+      ],
+      "collision": "none authored; visual only"
+    },
+    "warehouse_plaque": {
+      "file": "sprites/warehouse_plaque.png",
+      "size_px": [
+        144,
+        54
+      ],
+      "anchor_px": [
+        72,
+        54
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "warehouse"
+      ],
+      "bbox_px": [
+        0,
+        3,
+        144,
+        54
+      ],
+      "collision": "none authored; visual only"
+    },
+    "duel_board": {
+      "file": "sprites/duel_board.png",
+      "size_px": [
+        72,
+        96
+      ],
+      "anchor_px": [
+        36,
+        96
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [],
+      "bbox_px": [
+        0,
+        3,
+        72,
+        96
+      ],
+      "collision": "none authored; visual only"
+    },
+    "banyan_trunk": {
+      "file": "sprites/banyan_trunk.png",
+      "size_px": [
+        432,
+        480
+      ],
+      "anchor_px": [
+        216,
+        480
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "banyan"
+      ],
+      "bbox_px": [
+        69,
+        129,
+        354,
+        480
+      ],
+      "collision": "none authored; visual only"
+    },
+    "banyan_canopy": {
+      "file": "sprites/banyan_canopy.png",
+      "size_px": [
+        432,
+        480
+      ],
+      "anchor_px": [
+        216,
+        480
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "foreground_canopy",
+      "assemblies": [
+        "banyan"
+      ],
+      "bbox_px": [
+        0,
+        0,
+        432,
+        261
+      ],
+      "collision": "none authored; visual only"
+    },
+    "mountain_0": {
+      "file": "sprites/mountain_0.png",
+      "size_px": [
+        1152,
+        648
+      ],
+      "anchor_px": [
+        576,
+        648
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "far_background",
+      "assemblies": [],
+      "bbox_px": [
+        0,
+        162,
+        1152,
+        648
+      ],
+      "collision": "none authored; visual only"
+    },
+    "grove_0": {
+      "file": "sprites/grove_0.png",
+      "size_px": [
+        864,
+        432
+      ],
+      "anchor_px": [
+        432,
+        432
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "far_background",
+      "assemblies": [],
+      "bbox_px": [
+        0,
+        84,
+        864,
+        432
+      ],
+      "collision": "none authored; visual only"
+    },
+    "mountain_1": {
+      "file": "sprites/mountain_1.png",
+      "size_px": [
+        1152,
+        648
+      ],
+      "anchor_px": [
+        576,
+        648
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "far_background",
+      "assemblies": [],
+      "bbox_px": [
+        0,
+        213,
+        1152,
+        648
+      ],
+      "collision": "none authored; visual only"
+    },
+    "grove_1": {
+      "file": "sprites/grove_1.png",
+      "size_px": [
+        864,
+        432
+      ],
+      "anchor_px": [
+        432,
+        432
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "far_background",
+      "assemblies": [],
+      "bbox_px": [
+        0,
+        96,
+        864,
+        432
+      ],
+      "collision": "none authored; visual only"
+    },
+    "eave_shadow": {
+      "file": "sprites/eave_shadow.png",
+      "size_px": [
+        72,
+        30
+      ],
+      "anchor_px": [
+        36,
+        30
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "pharmacy",
+        "warehouse",
+        "forge"
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        30
+      ],
+      "collision": "none authored; visual only"
+    },
+    "porch_bracket": {
+      "file": "sprites/porch_bracket.png",
+      "size_px": [
+        72,
+        60
+      ],
+      "anchor_px": [
+        36,
+        60
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "pharmacy",
+        "warehouse",
+        "forge"
+      ],
+      "bbox_px": [
+        3,
+        0,
+        69,
+        60
+      ],
+      "collision": "none authored; visual only"
+    },
+    "quench_tub": {
+      "file": "sprites/quench_tub.png",
+      "size_px": [
+        66,
+        60
+      ],
+      "anchor_px": [
+        33,
+        60
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "forge"
+      ],
+      "bbox_px": [
+        3,
+        3,
+        63,
+        60
+      ],
+      "collision": "none authored; visual only"
+    },
+    "firewood": {
+      "file": "sprites/firewood.png",
+      "size_px": [
+        78,
+        54
+      ],
+      "anchor_px": [
+        39,
+        54
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "forge"
+      ],
+      "bbox_px": [
+        6,
+        6,
+        78,
+        54
+      ],
+      "collision": "none authored; visual only"
+    },
+    "medicine_shelf": {
+      "file": "sprites/medicine_shelf.png",
+      "size_px": [
+        90,
+        108
+      ],
+      "anchor_px": [
+        45,
+        108
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "pharmacy"
+      ],
+      "bbox_px": [
+        3,
+        0,
+        87,
+        108
+      ],
+      "collision": "none authored; visual only"
+    },
+    "hanging_herbs": {
+      "file": "sprites/hanging_herbs.png",
+      "size_px": [
+        90,
+        60
+      ],
+      "anchor_px": [
+        45,
+        60
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "pharmacy"
+      ],
+      "bbox_px": [
+        3,
+        3,
+        90,
+        60
+      ],
+      "collision": "none authored; visual only"
+    },
+    "linen_awning": {
+      "file": "sprites/linen_awning.png",
+      "size_px": [
+        144,
+        60
+      ],
+      "anchor_px": [
+        72,
+        60
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "warehouse"
+      ],
+      "bbox_px": [
+        0,
+        0,
+        144,
+        60
+      ],
+      "collision": "none authored; visual only"
+    },
+    "oil_lamp": {
+      "file": "sprites/oil_lamp.png",
+      "size_px": [
+        36,
+        72
+      ],
+      "anchor_px": [
+        18,
+        72
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "pharmacy",
+        "warehouse"
+      ],
+      "bbox_px": [
+        6,
+        0,
+        33,
+        72
+      ],
+      "collision": "none authored; visual only"
+    },
+    "rest_bench": {
+      "file": "sprites/rest_bench.png",
+      "size_px": [
+        126,
+        66
+      ],
+      "anchor_px": [
+        63,
+        66
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [],
+      "bbox_px": [
+        3,
+        27,
+        123,
+        66
+      ],
+      "collision": "none authored; visual only"
+    },
+    "carrying_baskets": {
+      "file": "sprites/carrying_baskets.png",
+      "size_px": [
+        132,
+        96
+      ],
+      "anchor_px": [
+        66,
+        96
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [],
+      "bbox_px": [
+        3,
+        0,
+        129,
+        93
+      ],
+      "collision": "none authored; visual only"
+    },
+    "embedded_stones": {
+      "file": "sprites/embedded_stones.png",
+      "size_px": [
+        216,
+        144
+      ],
+      "anchor_px": [
+        108,
+        144
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "terrain_decals_clipped",
+      "assemblies": [],
+      "bbox_px": [
+        9,
+        0,
+        216,
+        129
+      ],
+      "collision": "none authored; visual only"
+    },
+    "earth_roots": {
+      "file": "sprites/earth_roots.png",
+      "size_px": [
+        360,
+        216
+      ],
+      "anchor_px": [
+        180,
+        216
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "terrain_decals_clipped",
+      "assemblies": [],
+      "bbox_px": [
+        48,
+        0,
+        300,
+        201
+      ],
+      "collision": "none authored; visual only"
+    },
+    "earth_contact": {
+      "file": "sprites/earth_contact.png",
+      "size_px": [
+        144,
+        24
+      ],
+      "anchor_px": [
+        72,
+        24
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "terrain_decals_clipped",
+      "assemblies": [],
+      "bbox_px": [
+        0,
+        0,
+        144,
+        24
+      ],
+      "collision": "none authored; visual only"
+    },
+    "ridge_far": {
+      "file": "sprites/ridge_far.png",
+      "size_px": [
+        1152,
+        648
+      ],
+      "anchor_px": [
+        576,
+        648
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "far_background",
+      "assemblies": [],
+      "bbox_px": [
+        0,
+        234,
+        1152,
+        648
+      ],
+      "collision": "none authored; visual only"
+    },
+    "bamboo_back_0": {
+      "file": "sprites/bamboo_back_0.png",
+      "size_px": [
+        288,
+        288
+      ],
+      "anchor_px": [
+        144,
+        288
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "mid_background",
+      "assemblies": [],
+      "bbox_px": [
+        0,
+        0,
+        282,
+        288
+      ],
+      "collision": "none authored; visual only"
+    },
+    "bamboo_back_1": {
+      "file": "sprites/bamboo_back_1.png",
+      "size_px": [
+        288,
+        288
+      ],
+      "anchor_px": [
+        144,
+        288
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "mid_background",
+      "assemblies": [],
+      "bbox_px": [
+        60,
+        0,
+        261,
+        288
+      ],
+      "collision": "none authored; visual only"
+    },
+    "earth_strata_0": {
+      "file": "sprites/earth_strata_0.png",
+      "size_px": [
+        720,
+        288
+      ],
+      "anchor_px": [
+        360,
+        288
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "terrain_decals_clipped",
+      "assemblies": [],
+      "bbox_px": [
+        0,
+        39,
+        720,
+        231
+      ],
+      "collision": "none authored; visual only"
+    },
+    "earth_strata_1": {
+      "file": "sprites/earth_strata_1.png",
+      "size_px": [
+        720,
+        288
+      ],
+      "anchor_px": [
+        360,
+        288
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "terrain_decals_clipped",
+      "assemblies": [],
+      "bbox_px": [
+        0,
+        66,
+        720,
+        249
+      ],
+      "collision": "none authored; visual only"
+    },
+    "earth_strata_2": {
+      "file": "sprites/earth_strata_2.png",
+      "size_px": [
+        720,
+        288
+      ],
+      "anchor_px": [
+        360,
+        288
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "terrain_decals_clipped",
+      "assemblies": [],
+      "bbox_px": [
+        0,
+        21,
+        720,
+        219
+      ],
+      "collision": "none authored; visual only"
+    },
+    "grove_2": {
+      "file": "sprites/grove_2.png",
+      "size_px": [
+        864,
+        432
+      ],
+      "anchor_px": [
+        432,
+        432
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "far_background",
+      "assemblies": [],
+      "bbox_px": [
+        0,
+        87,
+        864,
+        432
+      ],
+      "collision": "none authored; visual only"
+    },
+    "mountain_2": {
+      "file": "sprites/mountain_2.png",
+      "size_px": [
+        1152,
+        648
+      ],
+      "anchor_px": [
+        576,
+        648
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "far_background",
+      "assemblies": [],
+      "bbox_px": [
+        0,
+        180,
+        1152,
+        648
+      ],
+      "collision": "none authored; visual only"
+    },
+    "mountain_3": {
+      "file": "sprites/mountain_3.png",
+      "size_px": [
+        1152,
+        648
+      ],
+      "anchor_px": [
+        576,
+        648
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "far_background",
+      "assemblies": [],
+      "bbox_px": [
+        0,
+        285,
+        1152,
+        648
+      ],
+      "collision": "none authored; visual only"
+    }
+  },
+  "assemblies": {
+    "pharmacy": {
+      "name": "Nhà thuốc Yên Thảo",
+      "size_px": [
+        432,
+        288
+      ],
+      "anchor_px": [
+        216,
+        288
+      ],
+      "binding": "pharmacy_building",
+      "parts": [
+        {
+          "asset": "wall_panel",
+          "xy_px": [
+            36,
+            96
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            168
+          ]
+        },
+        {
+          "asset": "wall_panel",
+          "xy_px": [
+            108,
+            96
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            168
+          ]
+        },
+        {
+          "asset": "wall_panel",
+          "xy_px": [
+            180,
+            96
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            168
+          ]
+        },
+        {
+          "asset": "wall_panel",
+          "xy_px": [
+            252,
+            96
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            168
+          ]
+        },
+        {
+          "asset": "wall_panel",
+          "xy_px": [
+            324,
+            96
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            168
+          ]
+        },
+        {
+          "asset": "stone_foundation",
+          "xy_px": [
+            0,
+            264
+          ]
+        },
+        {
+          "asset": "stone_foundation",
+          "xy_px": [
+            72,
+            264
+          ]
+        },
+        {
+          "asset": "stone_foundation",
+          "xy_px": [
+            144,
+            264
+          ]
+        },
+        {
+          "asset": "stone_foundation",
+          "xy_px": [
+            216,
+            264
+          ]
+        },
+        {
+          "asset": "stone_foundation",
+          "xy_px": [
+            288,
+            264
+          ]
+        },
+        {
+          "asset": "stone_foundation",
+          "xy_px": [
+            360,
+            264
+          ]
+        },
+        {
+          "asset": "timber_pillar",
+          "xy_px": [
+            24,
+            96
+          ],
+          "crop_px": [
+            0,
+            0,
+            18,
+            168
+          ]
+        },
+        {
+          "asset": "timber_pillar",
+          "xy_px": [
+            390,
+            96
+          ],
+          "crop_px": [
+            0,
+            0,
+            18,
+            168
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            36,
+            96
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            108,
+            96
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            180,
+            96
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            252,
+            96
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            324,
+            96
+          ]
+        },
+        {
+          "asset": "roof_left",
+          "xy_px": [
+            0,
+            0
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            72,
+            0
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            144,
+            0
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            216,
+            0
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            288,
+            0
+          ]
+        },
+        {
+          "asset": "roof_right",
+          "xy_px": [
+            360,
+            0
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            0,
+            96
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            72,
+            96
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            144,
+            96
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            216,
+            96
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            288,
+            96
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            360,
+            96
+          ]
+        },
+        {
+          "asset": "porch_bracket",
+          "xy_px": [
+            18,
+            108
+          ]
+        },
+        {
+          "asset": "porch_bracket",
+          "xy_px": [
+            342,
+            108
+          ]
+        },
+        {
+          "asset": "lattice_window",
+          "xy_px": [
+            54,
+            156
+          ]
+        },
+        {
+          "asset": "door_curtain",
+          "xy_px": [
+            180,
+            132
+          ]
+        },
+        {
+          "asset": "pharmacy_plaque",
+          "xy_px": [
+            144,
+            96
+          ]
+        },
+        {
+          "asset": "herb_basket",
+          "xy_px": [
+            12,
+            222
+          ]
+        },
+        {
+          "asset": "glazed_jar",
+          "xy_px": [
+            378,
+            222
+          ]
+        },
+        {
+          "asset": "medicine_shelf",
+          "xy_px": [
+            294,
+            153
+          ]
+        },
+        {
+          "asset": "hanging_herbs",
+          "xy_px": [
+            84,
+            132
+          ]
+        },
+        {
+          "asset": "oil_lamp",
+          "xy_px": [
+            258,
+            126
+          ]
+        }
+      ]
+    },
+    "warehouse": {
+      "name": "Kho / nhà nghỉ Mộc An",
+      "size_px": [
+        288,
+        360
+      ],
+      "anchor_px": [
+        144,
+        360
+      ],
+      "binding": "warehouse_building",
+      "parts": [
+        {
+          "asset": "wall_panel",
+          "xy_px": [
+            36,
+            96
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            168
+          ]
+        },
+        {
+          "asset": "wall_panel",
+          "xy_px": [
+            36,
+            264
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            72
+          ]
+        },
+        {
+          "asset": "wall_panel",
+          "xy_px": [
+            108,
+            96
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            168
+          ]
+        },
+        {
+          "asset": "wall_panel",
+          "xy_px": [
+            108,
+            264
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            72
+          ]
+        },
+        {
+          "asset": "wall_panel",
+          "xy_px": [
+            180,
+            96
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            168
+          ]
+        },
+        {
+          "asset": "wall_panel",
+          "xy_px": [
+            180,
+            264
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            72
+          ]
+        },
+        {
+          "asset": "stone_foundation",
+          "xy_px": [
+            0,
+            336
+          ]
+        },
+        {
+          "asset": "stone_foundation",
+          "xy_px": [
+            72,
+            336
+          ]
+        },
+        {
+          "asset": "stone_foundation",
+          "xy_px": [
+            144,
+            336
+          ]
+        },
+        {
+          "asset": "stone_foundation",
+          "xy_px": [
+            216,
+            336
+          ]
+        },
+        {
+          "asset": "timber_pillar",
+          "xy_px": [
+            24,
+            96
+          ],
+          "crop_px": [
+            0,
+            0,
+            18,
+            168
+          ]
+        },
+        {
+          "asset": "timber_pillar",
+          "xy_px": [
+            24,
+            264
+          ],
+          "crop_px": [
+            0,
+            0,
+            18,
+            72
+          ]
+        },
+        {
+          "asset": "timber_pillar",
+          "xy_px": [
+            246,
+            96
+          ],
+          "crop_px": [
+            0,
+            0,
+            18,
+            168
+          ]
+        },
+        {
+          "asset": "timber_pillar",
+          "xy_px": [
+            246,
+            264
+          ],
+          "crop_px": [
+            0,
+            0,
+            18,
+            72
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            36,
+            96
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            108,
+            96
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            180,
+            96
+          ]
+        },
+        {
+          "asset": "roof_left",
+          "xy_px": [
+            0,
+            0
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            72,
+            0
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            144,
+            0
+          ]
+        },
+        {
+          "asset": "roof_right",
+          "xy_px": [
+            216,
+            0
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            0,
+            96
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            72,
+            96
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            144,
+            96
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            216,
+            96
+          ]
+        },
+        {
+          "asset": "porch_bracket",
+          "xy_px": [
+            18,
+            108
+          ]
+        },
+        {
+          "asset": "porch_bracket",
+          "xy_px": [
+            198,
+            108
+          ]
+        },
+        {
+          "asset": "lattice_window",
+          "xy_px": [
+            180,
+            156
+          ]
+        },
+        {
+          "asset": "door_curtain",
+          "xy_px": [
+            72,
+            192
+          ]
+        },
+        {
+          "asset": "warehouse_plaque",
+          "xy_px": [
+            72,
+            126
+          ]
+        },
+        {
+          "asset": "crate",
+          "xy_px": [
+            192,
+            300
+          ]
+        },
+        {
+          "asset": "crate",
+          "xy_px": [
+            192,
+            240
+          ]
+        },
+        {
+          "asset": "grain_sack",
+          "xy_px": [
+            12,
+            288
+          ]
+        },
+        {
+          "asset": "linen_awning",
+          "xy_px": [
+            42,
+            174
+          ]
+        },
+        {
+          "asset": "oil_lamp",
+          "xy_px": [
+            24,
+            186
+          ]
+        }
+      ]
+    },
+    "forge": {
+      "name": "Lò rèn Bách Luyện",
+      "size_px": [
+        360,
+        288
+      ],
+      "anchor_px": [
+        180,
+        288
+      ],
+      "binding": "forge_building",
+      "parts": [
+        {
+          "asset": "chimney",
+          "xy_px": [
+            72,
+            0
+          ]
+        },
+        {
+          "asset": "forge_frame",
+          "xy_px": [
+            0,
+            96
+          ]
+        },
+        {
+          "asset": "roof_left",
+          "xy_px": [
+            0,
+            36
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            72,
+            36
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            144,
+            36
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            216,
+            36
+          ]
+        },
+        {
+          "asset": "roof_right",
+          "xy_px": [
+            288,
+            36
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            0,
+            132
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            72,
+            132
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            144,
+            132
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            216,
+            132
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            288,
+            132
+          ]
+        },
+        {
+          "asset": "porch_bracket",
+          "xy_px": [
+            18,
+            144
+          ]
+        },
+        {
+          "asset": "porch_bracket",
+          "xy_px": [
+            270,
+            144
+          ]
+        },
+        {
+          "asset": "furnace",
+          "xy_px": [
+            54,
+            192
+          ]
+        },
+        {
+          "asset": "tool_rack",
+          "xy_px": [
+            240,
+            153
+          ]
+        },
+        {
+          "asset": "bellows",
+          "xy_px": [
+            132,
+            228
+          ]
+        },
+        {
+          "asset": "anvil",
+          "xy_px": [
+            168,
+            222
+          ]
+        },
+        {
+          "asset": "forge_plaque",
+          "xy_px": [
+            132,
+            126
+          ]
+        },
+        {
+          "asset": "firewood",
+          "xy_px": [
+            3,
+            234
+          ]
+        },
+        {
+          "asset": "quench_tub",
+          "xy_px": [
+            288,
+            228
+          ]
+        }
+      ]
+    },
+    "banyan": {
+      "name": "Đa cổ thụ",
+      "size_px": [
+        432,
+        480
+      ],
+      "anchor_px": [
+        216,
+        480
+      ],
+      "binding": "banyan",
+      "parts": [
+        {
+          "asset": "banyan_trunk",
+          "xy_px": [
+            0,
+            0
+          ]
+        },
+        {
+          "asset": "banyan_canopy",
+          "xy_px": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "arena": {
+      "name": "Lối Luận Võ Đài",
+      "size_px": [
+        216,
+        216
+      ],
+      "anchor_px": [
+        108,
+        216
+      ],
+      "binding": "arena_gate",
+      "parts": [
+        {
+          "asset": "arena_gate",
+          "xy_px": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "west": {
+      "name": "Biển Tây — Thanh Trúc Viện",
+      "size_px": [
+        144,
+        180
+      ],
+      "anchor_px": [
+        72,
+        180
+      ],
+      "binding": "west_sign",
+      "parts": [
+        {
+          "asset": "sign_west",
+          "xy_px": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "east": {
+      "name": "Biển Đông — Sương Hoa Nguyên",
+      "size_px": [
+        144,
+        180
+      ],
+      "anchor_px": [
+        72,
+        180
+      ],
+      "binding": "east_sign",
+      "parts": [
+        {
+          "asset": "sign_east",
+          "xy_px": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "directions": {
+      "name": "Bảng chỉ đường trung tâm",
+      "size_px": [
+        144,
+        144
+      ],
+      "anchor_px": [
+        72,
+        144
+      ],
+      "binding": "signboard",
+      "parts": [
+        {
+          "asset": "direction_board",
+          "xy_px": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "placements": [
+    {
+      "id": "pharmacy",
+      "assembly": "pharmacy",
+      "root_px": [
+        4968,
+        1152
+      ],
+      "layer": "architecture_back",
+      "binding": "pharmacy_building"
+    },
+    {
+      "id": "warehouse",
+      "assembly": "warehouse",
+      "root_px": [
+        1656,
+        1152
+      ],
+      "layer": "architecture_back",
+      "binding": "warehouse_building"
+    },
+    {
+      "id": "forge",
+      "assembly": "forge",
+      "root_px": [
+        900,
+        1152
+      ],
+      "layer": "architecture_back",
+      "binding": "forge_building"
+    },
+    {
+      "id": "banyan",
+      "assembly": "banyan",
+      "root_px": [
+        2880,
+        1152
+      ],
+      "layer": "architecture_back",
+      "binding": "banyan"
+    },
+    {
+      "id": "arena",
+      "assembly": "arena",
+      "root_px": [
+        4212,
+        1152
+      ],
+      "layer": "architecture_back",
+      "binding": "arena_gate"
+    },
+    {
+      "id": "west",
+      "assembly": "west",
+      "root_px": [
+        144,
+        1152
+      ],
+      "layer": "signage_back",
+      "binding": "west_sign"
+    },
+    {
+      "id": "east",
+      "assembly": "east",
+      "root_px": [
+        5904,
+        1152
+      ],
+      "layer": "signage_back",
+      "binding": "east_sign"
+    },
+    {
+      "id": "directions",
+      "assembly": "directions",
+      "root_px": [
+        3240,
+        1152
+      ],
+      "layer": "signage_back",
+      "binding": "signboard"
+    },
+    {
+      "id": "cliff",
+      "asset": "cliff_back",
+      "root_px": [
+        720,
+        1152
+      ],
+      "anchor_px": [
+        264,
+        360
+      ],
+      "layer": "architecture_back",
+      "binding": "forge_cliff",
+      "order": -10
+    },
+    {
+      "id": "duel_conditions",
+      "asset": "duel_board",
+      "root_px": [
+        4056,
+        1152
+      ],
+      "anchor_px": [
+        36,
+        96
+      ],
+      "layer": "signage_back"
+    },
+    {
+      "id": "fence_0",
+      "asset": "bamboo_fence",
+      "root_px": [
+        288,
+        1152
+      ],
+      "anchor_px": [
+        0,
+        72
+      ],
+      "layer": "props_back"
+    },
+    {
+      "id": "fence_1",
+      "asset": "bamboo_fence",
+      "root_px": [
+        432,
+        1152
+      ],
+      "anchor_px": [
+        0,
+        72
+      ],
+      "layer": "props_back"
+    },
+    {
+      "id": "fence_2",
+      "asset": "bamboo_fence",
+      "root_px": [
+        1296,
+        1152
+      ],
+      "anchor_px": [
+        0,
+        72
+      ],
+      "layer": "props_back"
+    },
+    {
+      "id": "fence_3",
+      "asset": "bamboo_fence",
+      "root_px": [
+        2100,
+        1152
+      ],
+      "anchor_px": [
+        0,
+        72
+      ],
+      "layer": "props_back"
+    },
+    {
+      "id": "fence_4",
+      "asset": "bamboo_fence",
+      "root_px": [
+        4392,
+        1152
+      ],
+      "anchor_px": [
+        0,
+        72
+      ],
+      "layer": "props_back"
+    },
+    {
+      "id": "fence_5",
+      "asset": "bamboo_fence",
+      "root_px": [
+        5280,
+        1152
+      ],
+      "anchor_px": [
+        0,
+        72
+      ],
+      "layer": "props_back"
+    },
+    {
+      "id": "fence_6",
+      "asset": "bamboo_fence",
+      "root_px": [
+        5424,
+        1152
+      ],
+      "anchor_px": [
+        0,
+        72
+      ],
+      "layer": "props_back"
+    },
+    {
+      "id": "shrub_0",
+      "asset": "shrub",
+      "root_px": [
+        600,
+        1152
+      ],
+      "anchor_px": [
+        72,
+        72
+      ],
+      "layer": "props_back"
+    },
+    {
+      "id": "shrub_1",
+      "asset": "shrub",
+      "root_px": [
+        1374,
+        1152
+      ],
+      "anchor_px": [
+        72,
+        72
+      ],
+      "layer": "props_back"
+    },
+    {
+      "id": "shrub_2",
+      "asset": "shrub",
+      "root_px": [
+        2268,
+        1152
+      ],
+      "anchor_px": [
+        72,
+        72
+      ],
+      "layer": "props_back"
+    },
+    {
+      "id": "shrub_3",
+      "asset": "shrub",
+      "root_px": [
+        4464,
+        1152
+      ],
+      "anchor_px": [
+        72,
+        72
+      ],
+      "layer": "props_back"
+    },
+    {
+      "id": "shrub_4",
+      "asset": "shrub",
+      "root_px": [
+        5352,
+        1152
+      ],
+      "anchor_px": [
+        72,
+        72
+      ],
+      "layer": "props_back"
+    },
+    {
+      "id": "distant_ridge_0",
+      "asset": "ridge_far",
+      "root_px": [
+        0,
+        216
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background"
+    },
+    {
+      "id": "distant_ridge_1",
+      "asset": "ridge_far",
+      "root_px": [
+        1152,
+        216
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background"
+    },
+    {
+      "id": "distant_ridge_2",
+      "asset": "ridge_far",
+      "root_px": [
+        2304,
+        216
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background"
+    },
+    {
+      "id": "distant_ridge_3",
+      "asset": "ridge_far",
+      "root_px": [
+        3456,
+        216
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background"
+    },
+    {
+      "id": "distant_ridge_4",
+      "asset": "ridge_far",
+      "root_px": [
+        4608,
+        216
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background"
+    },
+    {
+      "id": "distant_ridge_5",
+      "asset": "ridge_far",
+      "root_px": [
+        5760,
+        216
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background"
+    },
+    {
+      "id": "mountain_0",
+      "asset": "mountain_0",
+      "root_px": [
+        0,
+        312
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background"
+    },
+    {
+      "id": "mountain_1",
+      "asset": "mountain_3",
+      "root_px": [
+        1152,
+        312
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background"
+    },
+    {
+      "id": "mountain_2",
+      "asset": "mountain_2",
+      "root_px": [
+        2304,
+        312
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background"
+    },
+    {
+      "id": "mountain_3",
+      "asset": "mountain_1",
+      "root_px": [
+        3456,
+        312
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background"
+    },
+    {
+      "id": "mountain_4",
+      "asset": "mountain_3",
+      "root_px": [
+        4608,
+        312
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background"
+    },
+    {
+      "id": "mountain_5",
+      "asset": "mountain_0",
+      "root_px": [
+        5760,
+        312
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background"
+    },
+    {
+      "id": "grove_0",
+      "asset": "grove_0",
+      "root_px": [
+        0,
+        720
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background"
+    },
+    {
+      "id": "grove_1",
+      "asset": "grove_2",
+      "root_px": [
+        864,
+        720
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background"
+    },
+    {
+      "id": "grove_2",
+      "asset": "grove_1",
+      "root_px": [
+        1728,
+        720
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background"
+    },
+    {
+      "id": "grove_3",
+      "asset": "grove_0",
+      "root_px": [
+        2592,
+        720
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background"
+    },
+    {
+      "id": "grove_4",
+      "asset": "grove_1",
+      "root_px": [
+        3456,
+        720
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background"
+    },
+    {
+      "id": "grove_5",
+      "asset": "grove_2",
+      "root_px": [
+        4320,
+        720
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background"
+    },
+    {
+      "id": "grove_6",
+      "asset": "grove_0",
+      "root_px": [
+        5184,
+        720
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background"
+    },
+    {
+      "id": "bamboo_back_0",
+      "asset": "bamboo_back_0",
+      "root_px": [
+        126,
+        864
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "mid_background"
+    },
+    {
+      "id": "bamboo_back_1",
+      "asset": "bamboo_back_1",
+      "root_px": [
+        378,
+        864
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "mid_background"
+    },
+    {
+      "id": "bamboo_back_2",
+      "asset": "bamboo_back_1",
+      "root_px": [
+        1284,
+        864
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "mid_background"
+    },
+    {
+      "id": "bamboo_back_3",
+      "asset": "bamboo_back_0",
+      "root_px": [
+        2160,
+        864
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "mid_background"
+    },
+    {
+      "id": "bamboo_back_4",
+      "asset": "bamboo_back_1",
+      "root_px": [
+        3132,
+        864
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "mid_background"
+    },
+    {
+      "id": "bamboo_back_5",
+      "asset": "bamboo_back_0",
+      "root_px": [
+        4416,
+        864
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "mid_background"
+    },
+    {
+      "id": "bamboo_back_6",
+      "asset": "bamboo_back_1",
+      "root_px": [
+        5256,
+        864
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "mid_background"
+    },
+    {
+      "id": "bamboo_back_7",
+      "asset": "bamboo_back_0",
+      "root_px": [
+        5556,
+        864
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "mid_background"
+    },
+    {
+      "id": "rest_moc_an",
+      "asset": "rest_bench",
+      "root_px": [
+        1818,
+        1152
+      ],
+      "anchor_px": [
+        0,
+        66
+      ],
+      "layer": "props_back"
+    },
+    {
+      "id": "baskets_moc_an",
+      "asset": "carrying_baskets",
+      "root_px": [
+        1380,
+        1152
+      ],
+      "anchor_px": [
+        0,
+        96
+      ],
+      "layer": "props_back"
+    },
+    {
+      "id": "rest_banyan",
+      "asset": "rest_bench",
+      "root_px": [
+        3036,
+        1152
+      ],
+      "anchor_px": [
+        0,
+        66
+      ],
+      "layer": "props_back"
+    },
+    {
+      "id": "herbs_east",
+      "asset": "drying_rack",
+      "root_px": [
+        5238,
+        1152
+      ],
+      "anchor_px": [
+        0,
+        90
+      ],
+      "layer": "props_back"
+    },
+    {
+      "id": "herbs_east_basket",
+      "asset": "herb_basket",
+      "root_px": [
+        5346,
+        1152
+      ],
+      "anchor_px": [
+        0,
+        66
+      ],
+      "layer": "props_back"
+    },
+    {
+      "id": "sediment_0",
+      "asset": "earth_strata_0",
+      "root_px": [
+        18,
+        1182
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "sediment_1",
+      "asset": "earth_strata_1",
+      "root_px": [
+        777,
+        1290
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "sediment_2",
+      "asset": "earth_strata_2",
+      "root_px": [
+        1527,
+        1194
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "sediment_3",
+      "asset": "earth_strata_0",
+      "root_px": [
+        2346,
+        1326
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "sediment_4",
+      "asset": "earth_strata_1",
+      "root_px": [
+        2760,
+        1176
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "sediment_5",
+      "asset": "earth_strata_2",
+      "root_px": [
+        3702,
+        1224
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "sediment_6",
+      "asset": "earth_strata_1",
+      "root_px": [
+        4512,
+        1338
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "sediment_7",
+      "asset": "earth_strata_0",
+      "root_px": [
+        5277,
+        1188
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "sediment_8",
+      "asset": "earth_strata_2",
+      "root_px": [
+        168,
+        1440
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "sediment_9",
+      "asset": "earth_strata_0",
+      "root_px": [
+        1713,
+        1440
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "sediment_10",
+      "asset": "earth_strata_0",
+      "root_px": [
+        3987,
+        1440
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "sediment_11",
+      "asset": "earth_strata_2",
+      "root_px": [
+        5238,
+        1440
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "buried_rock_0",
+      "asset": "embedded_stones",
+      "root_px": [
+        486,
+        1284
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "buried_rock_1",
+      "asset": "embedded_stones",
+      "root_px": [
+        1248,
+        1488
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "buried_rock_2",
+      "asset": "embedded_stones",
+      "root_px": [
+        2028,
+        1314
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "buried_rock_3",
+      "asset": "embedded_stones",
+      "root_px": [
+        3054,
+        1410
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "buried_rock_4",
+      "asset": "embedded_stones",
+      "root_px": [
+        3888,
+        1290
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "buried_rock_5",
+      "asset": "embedded_stones",
+      "root_px": [
+        4764,
+        1440
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "buried_rock_6",
+      "asset": "embedded_stones",
+      "root_px": [
+        5634,
+        1296
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "subsoil_roots_0",
+      "asset": "earth_roots",
+      "root_px": [
+        2652,
+        1176
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "subsoil_roots_1",
+      "asset": "earth_roots",
+      "root_px": [
+        312,
+        1194
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "subsoil_roots_2",
+      "asset": "earth_roots",
+      "root_px": [
+        5376,
+        1182
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "contact_0",
+      "asset": "earth_contact",
+      "root_px": [
+        540,
+        1176
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "contact_1",
+      "asset": "earth_contact",
+      "root_px": [
+        720,
+        1176
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "contact_2",
+      "asset": "earth_contact",
+      "root_px": [
+        864,
+        1176
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "contact_3",
+      "asset": "earth_contact",
+      "root_px": [
+        1008,
+        1176
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "contact_4",
+      "asset": "earth_contact",
+      "root_px": [
+        1512,
+        1176
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "contact_5",
+      "asset": "earth_contact",
+      "root_px": [
+        1656,
+        1176
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "contact_6",
+      "asset": "earth_contact",
+      "root_px": [
+        2736,
+        1176
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "contact_7",
+      "asset": "earth_contact",
+      "root_px": [
+        2880,
+        1176
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "contact_8",
+      "asset": "earth_contact",
+      "root_px": [
+        4752,
+        1176
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "contact_9",
+      "asset": "earth_contact",
+      "root_px": [
+        4896,
+        1176
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    },
+    {
+      "id": "contact_10",
+      "asset": "earth_contact",
+      "root_px": [
+        5040,
+        1176
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decals"
+    }
+  ],
+  "render_plan": [
+    {
+      "placement": "cliff",
+      "asset": "cliff_back",
+      "world_xy_px": [
+        456,
+        792
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "pharmacy",
+      "asset": "wall_panel",
+      "world_xy_px": [
+        4788,
+        960
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        168
+      ],
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "pharmacy",
+      "asset": "wall_panel",
+      "world_xy_px": [
+        4860,
+        960
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        168
+      ],
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "pharmacy",
+      "asset": "wall_panel",
+      "world_xy_px": [
+        4932,
+        960
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        168
+      ],
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "pharmacy",
+      "asset": "wall_panel",
+      "world_xy_px": [
+        5004,
+        960
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        168
+      ],
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "pharmacy",
+      "asset": "wall_panel",
+      "world_xy_px": [
+        5076,
+        960
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        168
+      ],
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "pharmacy",
+      "asset": "stone_foundation",
+      "world_xy_px": [
+        4752,
+        1128
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "pharmacy",
+      "asset": "stone_foundation",
+      "world_xy_px": [
+        4824,
+        1128
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "pharmacy",
+      "asset": "stone_foundation",
+      "world_xy_px": [
+        4896,
+        1128
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "pharmacy",
+      "asset": "stone_foundation",
+      "world_xy_px": [
+        4968,
+        1128
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "pharmacy",
+      "asset": "stone_foundation",
+      "world_xy_px": [
+        5040,
+        1128
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "pharmacy",
+      "asset": "stone_foundation",
+      "world_xy_px": [
+        5112,
+        1128
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "pharmacy",
+      "asset": "timber_pillar",
+      "world_xy_px": [
+        4776,
+        960
+      ],
+      "crop_px": [
+        0,
+        0,
+        18,
+        168
+      ],
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "pharmacy",
+      "asset": "timber_pillar",
+      "world_xy_px": [
+        5142,
+        960
+      ],
+      "crop_px": [
+        0,
+        0,
+        18,
+        168
+      ],
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "pharmacy",
+      "asset": "timber_beam",
+      "world_xy_px": [
+        4788,
+        960
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "pharmacy",
+      "asset": "timber_beam",
+      "world_xy_px": [
+        4860,
+        960
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "pharmacy",
+      "asset": "timber_beam",
+      "world_xy_px": [
+        4932,
+        960
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "pharmacy",
+      "asset": "timber_beam",
+      "world_xy_px": [
+        5004,
+        960
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "pharmacy",
+      "asset": "timber_beam",
+      "world_xy_px": [
+        5076,
+        960
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "pharmacy",
+      "asset": "roof_left",
+      "world_xy_px": [
+        4752,
+        864
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "pharmacy",
+      "asset": "roof_middle",
+      "world_xy_px": [
+        4824,
+        864
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "pharmacy",
+      "asset": "roof_middle",
+      "world_xy_px": [
+        4896,
+        864
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "pharmacy",
+      "asset": "roof_middle",
+      "world_xy_px": [
+        4968,
+        864
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "pharmacy",
+      "asset": "roof_middle",
+      "world_xy_px": [
+        5040,
+        864
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "pharmacy",
+      "asset": "roof_right",
+      "world_xy_px": [
+        5112,
+        864
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "pharmacy",
+      "asset": "eave_shadow",
+      "world_xy_px": [
+        4752,
+        960
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "pharmacy",
+      "asset": "eave_shadow",
+      "world_xy_px": [
+        4824,
+        960
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "pharmacy",
+      "asset": "eave_shadow",
+      "world_xy_px": [
+        4896,
+        960
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "pharmacy",
+      "asset": "eave_shadow",
+      "world_xy_px": [
+        4968,
+        960
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "pharmacy",
+      "asset": "eave_shadow",
+      "world_xy_px": [
+        5040,
+        960
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "pharmacy",
+      "asset": "eave_shadow",
+      "world_xy_px": [
+        5112,
+        960
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "pharmacy",
+      "asset": "porch_bracket",
+      "world_xy_px": [
+        4770,
+        972
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "pharmacy",
+      "asset": "porch_bracket",
+      "world_xy_px": [
+        5094,
+        972
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "pharmacy",
+      "asset": "lattice_window",
+      "world_xy_px": [
+        4806,
+        1020
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "pharmacy",
+      "asset": "door_curtain",
+      "world_xy_px": [
+        4932,
+        996
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "pharmacy",
+      "asset": "pharmacy_plaque",
+      "world_xy_px": [
+        4896,
+        960
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "pharmacy",
+      "asset": "herb_basket",
+      "world_xy_px": [
+        4764,
+        1086
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "pharmacy",
+      "asset": "glazed_jar",
+      "world_xy_px": [
+        5130,
+        1086
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "pharmacy",
+      "asset": "medicine_shelf",
+      "world_xy_px": [
+        5046,
+        1017
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "pharmacy",
+      "asset": "hanging_herbs",
+      "world_xy_px": [
+        4836,
+        996
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "pharmacy",
+      "asset": "oil_lamp",
+      "world_xy_px": [
+        5010,
+        990
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "warehouse",
+      "asset": "wall_panel",
+      "world_xy_px": [
+        1548,
+        888
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        168
+      ],
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "warehouse",
+      "asset": "wall_panel",
+      "world_xy_px": [
+        1548,
+        1056
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        72
+      ],
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "warehouse",
+      "asset": "wall_panel",
+      "world_xy_px": [
+        1620,
+        888
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        168
+      ],
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "warehouse",
+      "asset": "wall_panel",
+      "world_xy_px": [
+        1620,
+        1056
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        72
+      ],
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "warehouse",
+      "asset": "wall_panel",
+      "world_xy_px": [
+        1692,
+        888
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        168
+      ],
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "warehouse",
+      "asset": "wall_panel",
+      "world_xy_px": [
+        1692,
+        1056
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        72
+      ],
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "warehouse",
+      "asset": "stone_foundation",
+      "world_xy_px": [
+        1512,
+        1128
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "warehouse",
+      "asset": "stone_foundation",
+      "world_xy_px": [
+        1584,
+        1128
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "warehouse",
+      "asset": "stone_foundation",
+      "world_xy_px": [
+        1656,
+        1128
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "warehouse",
+      "asset": "stone_foundation",
+      "world_xy_px": [
+        1728,
+        1128
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "warehouse",
+      "asset": "timber_pillar",
+      "world_xy_px": [
+        1536,
+        888
+      ],
+      "crop_px": [
+        0,
+        0,
+        18,
+        168
+      ],
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "warehouse",
+      "asset": "timber_pillar",
+      "world_xy_px": [
+        1536,
+        1056
+      ],
+      "crop_px": [
+        0,
+        0,
+        18,
+        72
+      ],
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "warehouse",
+      "asset": "timber_pillar",
+      "world_xy_px": [
+        1758,
+        888
+      ],
+      "crop_px": [
+        0,
+        0,
+        18,
+        168
+      ],
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "warehouse",
+      "asset": "timber_pillar",
+      "world_xy_px": [
+        1758,
+        1056
+      ],
+      "crop_px": [
+        0,
+        0,
+        18,
+        72
+      ],
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "warehouse",
+      "asset": "timber_beam",
+      "world_xy_px": [
+        1548,
+        888
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "warehouse",
+      "asset": "timber_beam",
+      "world_xy_px": [
+        1620,
+        888
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "warehouse",
+      "asset": "timber_beam",
+      "world_xy_px": [
+        1692,
+        888
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "warehouse",
+      "asset": "roof_left",
+      "world_xy_px": [
+        1512,
+        792
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "warehouse",
+      "asset": "roof_middle",
+      "world_xy_px": [
+        1584,
+        792
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "warehouse",
+      "asset": "roof_middle",
+      "world_xy_px": [
+        1656,
+        792
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "warehouse",
+      "asset": "roof_right",
+      "world_xy_px": [
+        1728,
+        792
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "warehouse",
+      "asset": "eave_shadow",
+      "world_xy_px": [
+        1512,
+        888
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "warehouse",
+      "asset": "eave_shadow",
+      "world_xy_px": [
+        1584,
+        888
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "warehouse",
+      "asset": "eave_shadow",
+      "world_xy_px": [
+        1656,
+        888
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "warehouse",
+      "asset": "eave_shadow",
+      "world_xy_px": [
+        1728,
+        888
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "warehouse",
+      "asset": "porch_bracket",
+      "world_xy_px": [
+        1530,
+        900
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "warehouse",
+      "asset": "porch_bracket",
+      "world_xy_px": [
+        1710,
+        900
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "warehouse",
+      "asset": "lattice_window",
+      "world_xy_px": [
+        1692,
+        948
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "warehouse",
+      "asset": "door_curtain",
+      "world_xy_px": [
+        1584,
+        984
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "warehouse",
+      "asset": "warehouse_plaque",
+      "world_xy_px": [
+        1584,
+        918
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "warehouse",
+      "asset": "crate",
+      "world_xy_px": [
+        1704,
+        1092
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "warehouse",
+      "asset": "crate",
+      "world_xy_px": [
+        1704,
+        1032
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "warehouse",
+      "asset": "grain_sack",
+      "world_xy_px": [
+        1524,
+        1080
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "warehouse",
+      "asset": "linen_awning",
+      "world_xy_px": [
+        1554,
+        966
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "warehouse",
+      "asset": "oil_lamp",
+      "world_xy_px": [
+        1536,
+        978
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "forge",
+      "asset": "chimney",
+      "world_xy_px": [
+        792,
+        864
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "forge",
+      "asset": "forge_frame",
+      "world_xy_px": [
+        720,
+        960
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "forge",
+      "asset": "roof_left",
+      "world_xy_px": [
+        720,
+        900
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "forge",
+      "asset": "roof_middle",
+      "world_xy_px": [
+        792,
+        900
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "forge",
+      "asset": "roof_middle",
+      "world_xy_px": [
+        864,
+        900
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "forge",
+      "asset": "roof_middle",
+      "world_xy_px": [
+        936,
+        900
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "forge",
+      "asset": "roof_right",
+      "world_xy_px": [
+        1008,
+        900
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "forge",
+      "asset": "eave_shadow",
+      "world_xy_px": [
+        720,
+        996
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "forge",
+      "asset": "eave_shadow",
+      "world_xy_px": [
+        792,
+        996
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "forge",
+      "asset": "eave_shadow",
+      "world_xy_px": [
+        864,
+        996
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "forge",
+      "asset": "eave_shadow",
+      "world_xy_px": [
+        936,
+        996
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "forge",
+      "asset": "eave_shadow",
+      "world_xy_px": [
+        1008,
+        996
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "forge",
+      "asset": "porch_bracket",
+      "world_xy_px": [
+        738,
+        1008
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "forge",
+      "asset": "porch_bracket",
+      "world_xy_px": [
+        990,
+        1008
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "forge",
+      "asset": "furnace",
+      "world_xy_px": [
+        774,
+        1056
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "forge",
+      "asset": "tool_rack",
+      "world_xy_px": [
+        960,
+        1017
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "forge",
+      "asset": "bellows",
+      "world_xy_px": [
+        852,
+        1092
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "forge",
+      "asset": "anvil",
+      "world_xy_px": [
+        888,
+        1086
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "forge",
+      "asset": "forge_plaque",
+      "world_xy_px": [
+        852,
+        990
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "forge",
+      "asset": "firewood",
+      "world_xy_px": [
+        723,
+        1098
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "forge",
+      "asset": "quench_tub",
+      "world_xy_px": [
+        1008,
+        1092
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "banyan",
+      "asset": "banyan_trunk",
+      "world_xy_px": [
+        2664,
+        672
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "banyan",
+      "asset": "banyan_canopy",
+      "world_xy_px": [
+        2664,
+        672
+      ],
+      "crop_px": null,
+      "layer": "foreground_canopy",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "arena",
+      "asset": "arena_gate",
+      "world_xy_px": [
+        4104,
+        936
+      ],
+      "crop_px": null,
+      "layer": "architecture_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "west",
+      "asset": "sign_west",
+      "world_xy_px": [
+        72,
+        972
+      ],
+      "crop_px": null,
+      "layer": "signage_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "east",
+      "asset": "sign_east",
+      "world_xy_px": [
+        5832,
+        972
+      ],
+      "crop_px": null,
+      "layer": "signage_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "directions",
+      "asset": "direction_board",
+      "world_xy_px": [
+        3168,
+        1008
+      ],
+      "crop_px": null,
+      "layer": "signage_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "duel_conditions",
+      "asset": "duel_board",
+      "world_xy_px": [
+        4020,
+        1056
+      ],
+      "crop_px": null,
+      "layer": "signage_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "fence_0",
+      "asset": "bamboo_fence",
+      "world_xy_px": [
+        288,
+        1080
+      ],
+      "crop_px": null,
+      "layer": "props_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "fence_1",
+      "asset": "bamboo_fence",
+      "world_xy_px": [
+        432,
+        1080
+      ],
+      "crop_px": null,
+      "layer": "props_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "fence_2",
+      "asset": "bamboo_fence",
+      "world_xy_px": [
+        1296,
+        1080
+      ],
+      "crop_px": null,
+      "layer": "props_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "fence_3",
+      "asset": "bamboo_fence",
+      "world_xy_px": [
+        2100,
+        1080
+      ],
+      "crop_px": null,
+      "layer": "props_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "fence_4",
+      "asset": "bamboo_fence",
+      "world_xy_px": [
+        4392,
+        1080
+      ],
+      "crop_px": null,
+      "layer": "props_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "fence_5",
+      "asset": "bamboo_fence",
+      "world_xy_px": [
+        5280,
+        1080
+      ],
+      "crop_px": null,
+      "layer": "props_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "fence_6",
+      "asset": "bamboo_fence",
+      "world_xy_px": [
+        5424,
+        1080
+      ],
+      "crop_px": null,
+      "layer": "props_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "shrub_0",
+      "asset": "shrub",
+      "world_xy_px": [
+        528,
+        1080
+      ],
+      "crop_px": null,
+      "layer": "props_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "shrub_1",
+      "asset": "shrub",
+      "world_xy_px": [
+        1302,
+        1080
+      ],
+      "crop_px": null,
+      "layer": "props_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "shrub_2",
+      "asset": "shrub",
+      "world_xy_px": [
+        2196,
+        1080
+      ],
+      "crop_px": null,
+      "layer": "props_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "shrub_3",
+      "asset": "shrub",
+      "world_xy_px": [
+        4392,
+        1080
+      ],
+      "crop_px": null,
+      "layer": "props_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "shrub_4",
+      "asset": "shrub",
+      "world_xy_px": [
+        5280,
+        1080
+      ],
+      "crop_px": null,
+      "layer": "props_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "distant_ridge_0",
+      "asset": "ridge_far",
+      "world_xy_px": [
+        0,
+        216
+      ],
+      "crop_px": null,
+      "layer": "far_background",
+      "clip_to_map_bounds": true,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "distant_ridge_1",
+      "asset": "ridge_far",
+      "world_xy_px": [
+        1152,
+        216
+      ],
+      "crop_px": null,
+      "layer": "far_background",
+      "clip_to_map_bounds": true,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "distant_ridge_2",
+      "asset": "ridge_far",
+      "world_xy_px": [
+        2304,
+        216
+      ],
+      "crop_px": null,
+      "layer": "far_background",
+      "clip_to_map_bounds": true,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "distant_ridge_3",
+      "asset": "ridge_far",
+      "world_xy_px": [
+        3456,
+        216
+      ],
+      "crop_px": null,
+      "layer": "far_background",
+      "clip_to_map_bounds": true,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "distant_ridge_4",
+      "asset": "ridge_far",
+      "world_xy_px": [
+        4608,
+        216
+      ],
+      "crop_px": null,
+      "layer": "far_background",
+      "clip_to_map_bounds": true,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "distant_ridge_5",
+      "asset": "ridge_far",
+      "world_xy_px": [
+        5760,
+        216
+      ],
+      "crop_px": null,
+      "layer": "far_background",
+      "clip_to_map_bounds": true,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "mountain_0",
+      "asset": "mountain_0",
+      "world_xy_px": [
+        0,
+        312
+      ],
+      "crop_px": null,
+      "layer": "far_background",
+      "clip_to_map_bounds": true,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "mountain_1",
+      "asset": "mountain_3",
+      "world_xy_px": [
+        1152,
+        312
+      ],
+      "crop_px": null,
+      "layer": "far_background",
+      "clip_to_map_bounds": true,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "mountain_2",
+      "asset": "mountain_2",
+      "world_xy_px": [
+        2304,
+        312
+      ],
+      "crop_px": null,
+      "layer": "far_background",
+      "clip_to_map_bounds": true,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "mountain_3",
+      "asset": "mountain_1",
+      "world_xy_px": [
+        3456,
+        312
+      ],
+      "crop_px": null,
+      "layer": "far_background",
+      "clip_to_map_bounds": true,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "mountain_4",
+      "asset": "mountain_3",
+      "world_xy_px": [
+        4608,
+        312
+      ],
+      "crop_px": null,
+      "layer": "far_background",
+      "clip_to_map_bounds": true,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "mountain_5",
+      "asset": "mountain_0",
+      "world_xy_px": [
+        5760,
+        312
+      ],
+      "crop_px": null,
+      "layer": "far_background",
+      "clip_to_map_bounds": true,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "grove_0",
+      "asset": "grove_0",
+      "world_xy_px": [
+        0,
+        720
+      ],
+      "crop_px": null,
+      "layer": "far_background",
+      "clip_to_map_bounds": true,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "grove_1",
+      "asset": "grove_2",
+      "world_xy_px": [
+        864,
+        720
+      ],
+      "crop_px": null,
+      "layer": "far_background",
+      "clip_to_map_bounds": true,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "grove_2",
+      "asset": "grove_1",
+      "world_xy_px": [
+        1728,
+        720
+      ],
+      "crop_px": null,
+      "layer": "far_background",
+      "clip_to_map_bounds": true,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "grove_3",
+      "asset": "grove_0",
+      "world_xy_px": [
+        2592,
+        720
+      ],
+      "crop_px": null,
+      "layer": "far_background",
+      "clip_to_map_bounds": true,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "grove_4",
+      "asset": "grove_1",
+      "world_xy_px": [
+        3456,
+        720
+      ],
+      "crop_px": null,
+      "layer": "far_background",
+      "clip_to_map_bounds": true,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "grove_5",
+      "asset": "grove_2",
+      "world_xy_px": [
+        4320,
+        720
+      ],
+      "crop_px": null,
+      "layer": "far_background",
+      "clip_to_map_bounds": true,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "grove_6",
+      "asset": "grove_0",
+      "world_xy_px": [
+        5184,
+        720
+      ],
+      "crop_px": null,
+      "layer": "far_background",
+      "clip_to_map_bounds": true,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "bamboo_back_0",
+      "asset": "bamboo_back_0",
+      "world_xy_px": [
+        126,
+        864
+      ],
+      "crop_px": null,
+      "layer": "mid_background",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "bamboo_back_1",
+      "asset": "bamboo_back_1",
+      "world_xy_px": [
+        378,
+        864
+      ],
+      "crop_px": null,
+      "layer": "mid_background",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "bamboo_back_2",
+      "asset": "bamboo_back_1",
+      "world_xy_px": [
+        1284,
+        864
+      ],
+      "crop_px": null,
+      "layer": "mid_background",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "bamboo_back_3",
+      "asset": "bamboo_back_0",
+      "world_xy_px": [
+        2160,
+        864
+      ],
+      "crop_px": null,
+      "layer": "mid_background",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "bamboo_back_4",
+      "asset": "bamboo_back_1",
+      "world_xy_px": [
+        3132,
+        864
+      ],
+      "crop_px": null,
+      "layer": "mid_background",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "bamboo_back_5",
+      "asset": "bamboo_back_0",
+      "world_xy_px": [
+        4416,
+        864
+      ],
+      "crop_px": null,
+      "layer": "mid_background",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "bamboo_back_6",
+      "asset": "bamboo_back_1",
+      "world_xy_px": [
+        5256,
+        864
+      ],
+      "crop_px": null,
+      "layer": "mid_background",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "bamboo_back_7",
+      "asset": "bamboo_back_0",
+      "world_xy_px": [
+        5556,
+        864
+      ],
+      "crop_px": null,
+      "layer": "mid_background",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "rest_moc_an",
+      "asset": "rest_bench",
+      "world_xy_px": [
+        1818,
+        1086
+      ],
+      "crop_px": null,
+      "layer": "props_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "baskets_moc_an",
+      "asset": "carrying_baskets",
+      "world_xy_px": [
+        1380,
+        1056
+      ],
+      "crop_px": null,
+      "layer": "props_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "rest_banyan",
+      "asset": "rest_bench",
+      "world_xy_px": [
+        3036,
+        1086
+      ],
+      "crop_px": null,
+      "layer": "props_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "herbs_east",
+      "asset": "drying_rack",
+      "world_xy_px": [
+        5238,
+        1062
+      ],
+      "crop_px": null,
+      "layer": "props_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "herbs_east_basket",
+      "asset": "herb_basket",
+      "world_xy_px": [
+        5346,
+        1086
+      ],
+      "crop_px": null,
+      "layer": "props_back",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": false
+    },
+    {
+      "placement": "sediment_0",
+      "asset": "earth_strata_0",
+      "world_xy_px": [
+        18,
+        1182
+      ],
+      "crop_px": null,
+      "layer": "terrain_decals",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": true
+    },
+    {
+      "placement": "sediment_1",
+      "asset": "earth_strata_1",
+      "world_xy_px": [
+        777,
+        1290
+      ],
+      "crop_px": null,
+      "layer": "terrain_decals",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": true
+    },
+    {
+      "placement": "sediment_2",
+      "asset": "earth_strata_2",
+      "world_xy_px": [
+        1527,
+        1194
+      ],
+      "crop_px": null,
+      "layer": "terrain_decals",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": true
+    },
+    {
+      "placement": "sediment_3",
+      "asset": "earth_strata_0",
+      "world_xy_px": [
+        2346,
+        1326
+      ],
+      "crop_px": null,
+      "layer": "terrain_decals",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": true
+    },
+    {
+      "placement": "sediment_4",
+      "asset": "earth_strata_1",
+      "world_xy_px": [
+        2760,
+        1176
+      ],
+      "crop_px": null,
+      "layer": "terrain_decals",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": true
+    },
+    {
+      "placement": "sediment_5",
+      "asset": "earth_strata_2",
+      "world_xy_px": [
+        3702,
+        1224
+      ],
+      "crop_px": null,
+      "layer": "terrain_decals",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": true
+    },
+    {
+      "placement": "sediment_6",
+      "asset": "earth_strata_1",
+      "world_xy_px": [
+        4512,
+        1338
+      ],
+      "crop_px": null,
+      "layer": "terrain_decals",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": true
+    },
+    {
+      "placement": "sediment_7",
+      "asset": "earth_strata_0",
+      "world_xy_px": [
+        5277,
+        1188
+      ],
+      "crop_px": null,
+      "layer": "terrain_decals",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": true
+    },
+    {
+      "placement": "sediment_8",
+      "asset": "earth_strata_2",
+      "world_xy_px": [
+        168,
+        1440
+      ],
+      "crop_px": null,
+      "layer": "terrain_decals",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": true
+    },
+    {
+      "placement": "sediment_9",
+      "asset": "earth_strata_0",
+      "world_xy_px": [
+        1713,
+        1440
+      ],
+      "crop_px": null,
+      "layer": "terrain_decals",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": true
+    },
+    {
+      "placement": "sediment_10",
+      "asset": "earth_strata_0",
+      "world_xy_px": [
+        3987,
+        1440
+      ],
+      "crop_px": null,
+      "layer": "terrain_decals",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": true
+    },
+    {
+      "placement": "sediment_11",
+      "asset": "earth_strata_2",
+      "world_xy_px": [
+        5238,
+        1440
+      ],
+      "crop_px": null,
+      "layer": "terrain_decals",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": true
+    },
+    {
+      "placement": "buried_rock_0",
+      "asset": "embedded_stones",
+      "world_xy_px": [
+        486,
+        1284
+      ],
+      "crop_px": null,
+      "layer": "terrain_decals",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": true
+    },
+    {
+      "placement": "buried_rock_1",
+      "asset": "embedded_stones",
+      "world_xy_px": [
+        1248,
+        1488
+      ],
+      "crop_px": null,
+      "layer": "terrain_decals",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": true
+    },
+    {
+      "placement": "buried_rock_2",
+      "asset": "embedded_stones",
+      "world_xy_px": [
+        2028,
+        1314
+      ],
+      "crop_px": null,
+      "layer": "terrain_decals",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": true
+    },
+    {
+      "placement": "buried_rock_3",
+      "asset": "embedded_stones",
+      "world_xy_px": [
+        3054,
+        1410
+      ],
+      "crop_px": null,
+      "layer": "terrain_decals",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": true
+    },
+    {
+      "placement": "buried_rock_4",
+      "asset": "embedded_stones",
+      "world_xy_px": [
+        3888,
+        1290
+      ],
+      "crop_px": null,
+      "layer": "terrain_decals",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": true
+    },
+    {
+      "placement": "buried_rock_5",
+      "asset": "embedded_stones",
+      "world_xy_px": [
+        4764,
+        1440
+      ],
+      "crop_px": null,
+      "layer": "terrain_decals",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": true
+    },
+    {
+      "placement": "buried_rock_6",
+      "asset": "embedded_stones",
+      "world_xy_px": [
+        5634,
+        1296
+      ],
+      "crop_px": null,
+      "layer": "terrain_decals",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": true
+    },
+    {
+      "placement": "subsoil_roots_0",
+      "asset": "earth_roots",
+      "world_xy_px": [
+        2652,
+        1176
+      ],
+      "crop_px": null,
+      "layer": "terrain_decals",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": true
+    },
+    {
+      "placement": "subsoil_roots_1",
+      "asset": "earth_roots",
+      "world_xy_px": [
+        312,
+        1194
+      ],
+      "crop_px": null,
+      "layer": "terrain_decals",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": true
+    },
+    {
+      "placement": "subsoil_roots_2",
+      "asset": "earth_roots",
+      "world_xy_px": [
+        5376,
+        1182
+      ],
+      "crop_px": null,
+      "layer": "terrain_decals",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": true
+    },
+    {
+      "placement": "contact_0",
+      "asset": "earth_contact",
+      "world_xy_px": [
+        540,
+        1176
+      ],
+      "crop_px": null,
+      "layer": "terrain_decals",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": true
+    },
+    {
+      "placement": "contact_1",
+      "asset": "earth_contact",
+      "world_xy_px": [
+        720,
+        1176
+      ],
+      "crop_px": null,
+      "layer": "terrain_decals",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": true
+    },
+    {
+      "placement": "contact_2",
+      "asset": "earth_contact",
+      "world_xy_px": [
+        864,
+        1176
+      ],
+      "crop_px": null,
+      "layer": "terrain_decals",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": true
+    },
+    {
+      "placement": "contact_3",
+      "asset": "earth_contact",
+      "world_xy_px": [
+        1008,
+        1176
+      ],
+      "crop_px": null,
+      "layer": "terrain_decals",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": true
+    },
+    {
+      "placement": "contact_4",
+      "asset": "earth_contact",
+      "world_xy_px": [
+        1512,
+        1176
+      ],
+      "crop_px": null,
+      "layer": "terrain_decals",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": true
+    },
+    {
+      "placement": "contact_5",
+      "asset": "earth_contact",
+      "world_xy_px": [
+        1656,
+        1176
+      ],
+      "crop_px": null,
+      "layer": "terrain_decals",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": true
+    },
+    {
+      "placement": "contact_6",
+      "asset": "earth_contact",
+      "world_xy_px": [
+        2736,
+        1176
+      ],
+      "crop_px": null,
+      "layer": "terrain_decals",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": true
+    },
+    {
+      "placement": "contact_7",
+      "asset": "earth_contact",
+      "world_xy_px": [
+        2880,
+        1176
+      ],
+      "crop_px": null,
+      "layer": "terrain_decals",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": true
+    },
+    {
+      "placement": "contact_8",
+      "asset": "earth_contact",
+      "world_xy_px": [
+        4752,
+        1176
+      ],
+      "crop_px": null,
+      "layer": "terrain_decals",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": true
+    },
+    {
+      "placement": "contact_9",
+      "asset": "earth_contact",
+      "world_xy_px": [
+        4896,
+        1176
+      ],
+      "crop_px": null,
+      "layer": "terrain_decals",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": true
+    },
+    {
+      "placement": "contact_10",
+      "asset": "earth_contact",
+      "world_xy_px": [
+        5040,
+        1176
+      ],
+      "crop_px": null,
+      "layer": "terrain_decals",
+      "clip_to_map_bounds": false,
+      "clip_to_ground_interior": true
+    }
+  ],
+  "layer_order": [
+    "sky",
+    "far_background",
+    "mid_background",
+    "architecture_back",
+    "props_back",
+    "layout_tiles",
+    "terrain_decals_clipped",
+    "signage_back",
+    "actor_reference_optional",
+    "banyan_canopy_foreground",
+    "review_labels_optional"
+  ],
+  "exceptions": {
+    "banyan": "Banyan canopy rendered separately after actor; both tree layers share root (2880,1152). Canopy +72px either side/+48px above placeholder, body clearance verified.",
+    "cliff": "Replace thin 72x576 placeholder with 288x360 irregular back crag, anchor (264,360), root (720,1152); no collider or walk surface.",
+    "signs": "Same bound roots/PNG dimensions; signage_back is drawn after kit decor, before actors so bamboo cannot cover destination lettering. This is only presentation, not collider/trigger change.",
+    "npc": "No new NPC artwork is created. Clean map is environment only; annotated view has five existing NPC markers. H01 is an unchanged scale/occlusion reference.",
+    "bindings": "Architecture roots derived from existing placeholder feet/centers; all NPC/exit/spawn/route and tile data read unchanged.",
+    "polish": "Review02: existing building footprint/root, new joinery/eaves/workshop supplies/herbal shelf/awning/rest props. Authored distant ridge +4 mountain and3 grove silhouettes, irregular bamboo groups.",
+    "terrain_decals": "Visual-only subsoil strata/stones/roots; clip to ground alpha eroded6px plus exclude first24px below every exposed surface. Approved Forest PNG and collision unchanged; RGB may differ only under declared decal masks."
+  },
+  "checks": {
+    "assets": 59,
+    "assemblies": 8,
+    "scene_placements": 87,
+    "new_art_palette_colors": 71,
+    "new_art_opaque_pixels": 3006284,
+    "alpha": "binary 0/255",
+    "foreground_body_overlaps": 0,
+    "standing_markers_checked": 13,
+    "actor_opaque_pixels_checked": 31975,
+    "terrain_edges_and_surface_unchanged": true,
+    "terrain_RGB_changes_only_in_declared_decals": true,
+    "terrain_decal_pixels": 840717,
+    "background_edge_pairs": 25,
+    "layout_geometry": {
+      "module_count": 21,
+      "placements": 693,
+      "placements_by_layer": {
+        "back_scenery": 16,
+        "structural_posts": 6,
+        "solid_ground": 660,
+        "one_way_boards": 0,
+        "front_scenery": 7,
+        "solid_bridge": 4
+      },
+      "tile_frequency": {
+        "bamboo_cluster": 10,
+        "earth_bottom_left": 1,
+        "earth_bottom_middle": 82,
+        "earth_bottom_right": 1,
+        "earth_middle_left": 8,
+        "earth_middle_middle": 145,
+        "earth_middle_middle_v2": 167,
+        "earth_middle_middle_v3": 164,
+        "earth_middle_right": 8,
+        "earth_top_left": 2,
+        "earth_top_middle": 26,
+        "earth_top_middle_v2": 26,
+        "earth_top_middle_v3": 28,
+        "earth_top_right": 2,
+        "grass_clump": 7,
+        "small_rock": 6,
+        "wood_floor_left": 1,
+        "wood_floor_middle": 2,
+        "wood_floor_right": 1,
+        "wood_post_head": 2,
+        "wood_post_repeat": 4
+      },
+      "solid_cells": 660,
+      "one_way_cells": 0,
+      "solid_bridge_cells": 4,
+      "exact_horizontal_repeat_joins": 625,
+      "orthogonal_step_core_joins": 2,
+      "exact_wood_joins": 3,
+      "exposed_corner_transparent_pixels": 6,
+      "connected_surfaces": 3,
+      "bidirectional_route_edges": 2,
+      "max_review_rise_px": 0,
+      "max_review_gap_px": 0,
+      "actor_visible_height_px": 132,
+      "actor_visible_width_px": 79,
+      "npc_markers": 5,
+      "exits": 3,
+      "main_walk_geometry": {
+        "status": "PASS — tile-grid geometry only",
+        "supported_length_px": 5904,
+        "same_level_y_px": 1152,
+        "required_jump": false,
+        "required_drop_through": false,
+        "walk_reachable_npcs": 5
+      },
+      "unity_movement_acceptance": "PENDING — no Unity import, collider or motor test performed",
+      "limits": "Static support/clearance checks only. This is not a movement PASS. Unity collider seams, motor round trip, camera feel and transitions are untested."
+    },
+    "arena_opening_native_H01_overlap_pixels": 0,
+    "runtime": "PENDING — no Unity import, collider, NPC implementation, camera or movement test",
+    "provenance": "Original hand-authored Python/Pillow pixel geometry. No AI or NSO raster input."
+  },
+  "outputs": {
+    "sprites/roof_left.png": "f191c6856b2c2cf4b2374e5e3bd410af7b24a4272205863ff96a891b6096edc4",
+    "sprites/roof_middle.png": "1dc1866a5dd88f07f6274e911b0ffd4b0d80cd2b05e7c00193a44b318a2266d2",
+    "sprites/roof_right.png": "459f198670e0b9452dfb2b06a9fd413b4ad2f6f00760db9e6cc455586859c7a6",
+    "sprites/wall_panel.png": "d4e0646c61a224895bdb0faee75f722ad99d669b4548ba3deff83aac1cc7e3fc",
+    "sprites/timber_pillar.png": "b471fc80c6f455ac3d0b8f576974659f287257224e5c7a84ebbe1c8046d47ecd",
+    "sprites/timber_beam.png": "66431f32880329203fe0f375fb131df4020c564ead52c12d940ce964bdb29622",
+    "sprites/stone_foundation.png": "7d14b1a466e8d3243fc00192a5efe6c873ad280096af93416b070c392384973e",
+    "sprites/lattice_window.png": "194f7106b2ca0f681dac06d8c2d8db513ebae9d37b900f381e53e33a33656538",
+    "sprites/door_curtain.png": "e2e364ecbec2656e9264e2037e3f6b0201907e2cb60a8281d573e9e614cca8ff",
+    "sprites/forge_frame.png": "488961b07a4dad2ed2ad83b183768603ececbaba3459c7dfd09db7f8edb02ae8",
+    "sprites/chimney.png": "cf1bf98208e54dced875ed4824ecd19afe4b8e542d0bf19852db674c78af6e19",
+    "sprites/furnace.png": "81bc9ad5c2d18c944f01c7dc5c549fc138c96c25c7d77560b8ddc7c48155d607",
+    "sprites/anvil.png": "9fcb9604c414053a3bc8b43dcd773dcaf715348d615eddbc5fda4015fdd1233b",
+    "sprites/bellows.png": "c758efc785e61bfadd9b5bbee4c8b2c0e93e89dcf378188a37dde814987abcb3",
+    "sprites/tool_rack.png": "548ec0417d4e65af661889f726af3aac1c91b3c09ef32c5fe7835bfba90abd25",
+    "sprites/crate.png": "3b91100a56c93d87dc40f8584d408297c8f8f1575946a3f9d1c14b365752cb75",
+    "sprites/grain_sack.png": "fc65d04ae9fe089502b96e1c3c1b3792a2a53a3c3dc060f1188ebb972c463144",
+    "sprites/glazed_jar.png": "f96e6b726295d3b36e4e85350d48ae58cac6df8eddcdb3c1b72aafaed4318796",
+    "sprites/herb_basket.png": "b1da6eb79ba6a92537673f01221622fa814241a86fb2442ac376f0de947597b7",
+    "sprites/drying_rack.png": "936c3108ae7fac21dda323af1abb4269906bb890a3998b89cff2b00d195a1e02",
+    "sprites/bamboo_fence.png": "a69dd2f416c552d5e214eef3b512eadcc7af4862acccd54d7df10257a1cc3a6b",
+    "sprites/shrub.png": "5be25988b627673fd3b9aa8a8b9105dc6112522c08987e3b3628e81eba8f7cc4",
+    "sprites/cliff_back.png": "e3d5f8d966bf705e67db4770131828dc01f65b166b59aaaa39d8db1df234a5fb",
+    "sprites/arena_gate.png": "9eeef76c55c849899a1755e769b53a0759e6096a8e6275faf6eb635ccbe8f93f",
+    "sprites/sign_west.png": "aeab54bdbaba2a761072fbf7722bd0a5752e1cd4cbb67ae00153e76918952956",
+    "sprites/sign_east.png": "cf17b7aefee97c2fb00bcfa9bb284c41594a30c8f48e790ed83b505773536c30",
+    "sprites/direction_board.png": "e5a17a2b36e7aa07898e771afed3ecba12a56a320086a5ef6eaef49e06b19795",
+    "sprites/pharmacy_plaque.png": "789d8042a31f871783307f1ff3804cabe1c9d2fc99d9d75a1017712578f6fa98",
+    "sprites/forge_plaque.png": "8058433fed94d9854eb08781bb1423f53638335d6d8b2f17ee81fef15fdf1dae",
+    "sprites/warehouse_plaque.png": "e6214e89f991fbc8fe14807c4dd9a694979e8a3e716f4c220a2590b4d126e079",
+    "sprites/duel_board.png": "7e089fc8317e90a2860d8315e05f8e62fafa1c918b6bd7ec34a46a52b19e8a8a",
+    "sprites/banyan_trunk.png": "6c6759d797e8dac54d97b5ab38ea9f3d0b0679c9205dad48af6bb72addf9e812",
+    "sprites/banyan_canopy.png": "328588a5988745fec25a454b269eb84e6146f853c002dac67b2d75dd00ed3756",
+    "sprites/mountain_0.png": "3f4968059afd84bb4f08e3d3986108e8cf1f4bf7139f95e08a7b92fbe1d5f022",
+    "sprites/grove_0.png": "f7317a261c4cc57e3e83a8f24c46629639d2524ae1985c6525fbb621e056ed8b",
+    "sprites/mountain_1.png": "903d436c3f5b118b0a75999bcbec689919973f54e4e123c6a8c75a69153e7f08",
+    "sprites/grove_1.png": "5e2ade8b72412a73618d762cf76c7f108eefc5884a29d821a8fc2e4f6462adbd",
+    "sprites/eave_shadow.png": "34c3a5848ee1f4f5cbbdb68e965d99605ae0d43b4934a3f4ffb2ecf42b38998d",
+    "sprites/porch_bracket.png": "a0f99ffbeaf848872615c64d79e41865fe5a41c3bf52d65722d1084918b43243",
+    "sprites/quench_tub.png": "78426eca873147cf3f0636c08fefa28e515d3b34ecb89b8b52cfdf2a1b8d91e7",
+    "sprites/firewood.png": "45289156622b43a05ab455a855295a7da1ad7cf72ecfda613a8a02e3ea447e62",
+    "sprites/medicine_shelf.png": "a09a503b08ca00ab0194e6ebbc96828f593c73bebdbd6ad9ed29d1aacb56f88e",
+    "sprites/hanging_herbs.png": "b6d88f4cc43ecd8844deef0d2c1748f5f75e4ae62cae21dbe69f451843541c10",
+    "sprites/linen_awning.png": "b6477c98ff1839c147894a44628116efdfa96dc68ad730aa7731d10c0e2a6369",
+    "sprites/oil_lamp.png": "beb2f4e241d9108b632ecf27ea073f868327d58fe8696df6c42c43b17d2054eb",
+    "sprites/rest_bench.png": "d7ccd051f1b8366fbe8410cdee72306b3780df67f4618b12ec196e4805aa5f7b",
+    "sprites/carrying_baskets.png": "b5c7d9799e5bd0fd4187deeb07d6a5dbf271a3e0ab5bb87bf214b485886659bd",
+    "sprites/embedded_stones.png": "75210fd12931d273418cd79d695674274dcc0585f312b6da7dac496e769667fe",
+    "sprites/earth_roots.png": "6ad2a510331192963995b696ace65603a4aeca5e0819048ec76be8f705729d57",
+    "sprites/earth_contact.png": "026866490e3a59877e7ed8a816e6b3783642ba3a3f314123c0a4d4893378c705",
+    "sprites/ridge_far.png": "7c8a34c7678d0b049454980ab28510928faa42fa42548519a8a783dc07929bee",
+    "sprites/bamboo_back_0.png": "ae512744e3051484386402c429cf4cb1e9eacfe4ebc8f3d65063e5f0fc44a4ab",
+    "sprites/bamboo_back_1.png": "64c54ba46fbc6691cbc173ef6fd3c17e7f8840118c0248cc7e41fe2cf63e00fa",
+    "sprites/earth_strata_0.png": "b94ae5a503911c2b6194153eef19f41b63d83686ef6a9f9d35aeda95ed9b1b6c",
+    "sprites/earth_strata_1.png": "53932cb6aa0a8f70c084c2836531fb3e8dc736dc2af6bfd31fd1b303f7dea0c9",
+    "sprites/earth_strata_2.png": "a0d194d762978a4479d57d7b15066b6e6dc644812b23ac740a60e36a6d18dfd2",
+    "sprites/grove_2.png": "e274f8a22cf1ec7e91e101b4d332bc1d6f93e779721418ce37843f9b8e3f0bc9",
+    "sprites/mountain_2.png": "bfd56332ce22ce3e458598d7441c92132cf606c1872f7bad157a3403aeccf92c",
+    "sprites/mountain_3.png": "2eac1a6aac9910ab0e35f9bda88d1ed1ab3f2cc2b84d3ef6e52b5abd8d5e1db6",
+    "review/architecture-sheet.png": "12e0e51d2969ef109ae91f7bef56b0266959217639023e36ab2b15f905969ded",
+    "review/modules-sheet.png": "aa4f61df2530aa50a98f2e214a820f8e8dec666c73fbf303d558297e33d9100e",
+    "review/van-khe-thon-art-native.png": "a6d9e58f4879e32913c1b50f5851ed6fc08b9713ae61f0d0a4713bc3dac7af24",
+    "review/van-khe-thon-art-annotated.png": "d9b535b260055bf9ea05eb04783c9239079a3a0199e3b39955ab6a0b8006b02d",
+    "review/layer-review.png": "50e7ca1715ad9213a6832a113bee57bb349637ee3c13b343809ea410f69861a3",
+    "review/before-after-panorama.png": "d8e86986e30adc3bcd228011c6c0c9ecc4e0762b35c92052cb4cf9b686a0a4ed",
+    "review/before-after-detail.png": "7ebf81d500ada45b56bb491b13677a27c4d133368d52da92cbd7fcf497587408",
+    "review/landscape-modules.png": "b759904c99ff0dbc66720cf5ca967e5eb006badf39bb15ba07a71741da38c881",
+    "review/route-layer-qa.png": "88f5ac8b14cb5f0464ae2bc08ac08c4e2b0492e2afe9df753a499d83def1d2ae",
+    "review/gameplay-west.png": "dc3a3b7b87a1928a117a9cefc06a7970cf5e7c6e9100e13e4e92936f758a7e39",
+    "review/gameplay-center.png": "83e47b4afd3ca9881351463d34fa909e5458c632ba59426182ee46db8a4a9b7e",
+    "review/gameplay-east.png": "3f38ca93be521e0a004281b642ff5e0c70479ec95d37dab538487e5f7a040223",
+    "review/character-scale.png": "045f5d6e65b2f42dcf9a2adc1c7009468ca51af48c1631a742348e43c70f02bf",
+    "review/forge.png": "6cfde18931aa77fd7d9f8318cc37f943f6420b042e78eef284afe0b71ff07da8",
+    "review/warehouse.png": "ed31335be3b0521147d52a7e69ebfe01f7985032f50d494ad3926e9472012550",
+    "review/center.png": "a8e35ffa99151353bf802038e0d0f263284c9149f4de41ae32929e105f83c861",
+    "review/arena.png": "4e0d1b81833387d466a9b5fd67f60b101146296bc07de382e5553d584572e72d",
+    "review/pharmacy.png": "ca1516fb7c467ab7f32fe2901d1b4a587462020028da04f2e87a41e8d4a3042b",
+    "review/placeholder-to-art.png": "fe68d01ea6906e80d5cc2da088cb3ec2384d71b5ab9845abb3531cd5f4210239"
+  },
+  "source_sha256": {
+    "source/draw.py": "1cedf157f40beebda6a88428e386945cbe80f5eb03eefa065fb7c500cde99029",
+    "source/polish.py": "3d27de3bd122b94510ad6b1a1bf8f9220de2d3f7d093afbabb1b5a1646d7b1a5",
+    "source/build.py": "e9c7dddf2d5aca9ee58f5814abb8ace9c5886a9333deda5eeec12c381c3b7612",
+    "source/scene.json": "ff85a94636cf6b599420cc759092b709ac63962bb9bc7f8a76829092b8af0381",
+    "source/baseline_draw.py": "d0916d51cbbce32ec1a6cdda70c4ef0b815e9b0e7959c36200038c06ab867eba",
+    "source/baseline_scene.json": "be6a5b216dc5bf5448553b8511e840053ad8c20e391cc04f57b33b344eb36b86"
+  }
+}

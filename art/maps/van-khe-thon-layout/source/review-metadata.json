@@ -1,0 +1,163 @@
+{
+  "status": "layout-review PROPOSAL; no Unity integration",
+  "layout_sha256": "d41288e8c8fefd39d62bb66e55ff7b1c5c8e22d320cabc3d1fa4e0223c143f50",
+  "checks": {
+    "module_count": 21,
+    "placements": 693,
+    "placements_by_layer": {
+      "back_scenery": 16,
+      "structural_posts": 6,
+      "solid_ground": 660,
+      "one_way_boards": 0,
+      "front_scenery": 7,
+      "solid_bridge": 4
+    },
+    "tile_frequency": {
+      "bamboo_cluster": 10,
+      "earth_bottom_left": 1,
+      "earth_bottom_middle": 82,
+      "earth_bottom_right": 1,
+      "earth_middle_left": 8,
+      "earth_middle_middle": 145,
+      "earth_middle_middle_v2": 167,
+      "earth_middle_middle_v3": 164,
+      "earth_middle_right": 8,
+      "earth_top_left": 2,
+      "earth_top_middle": 26,
+      "earth_top_middle_v2": 26,
+      "earth_top_middle_v3": 28,
+      "earth_top_right": 2,
+      "grass_clump": 7,
+      "small_rock": 6,
+      "wood_floor_left": 1,
+      "wood_floor_middle": 2,
+      "wood_floor_right": 1,
+      "wood_post_head": 2,
+      "wood_post_repeat": 4
+    },
+    "solid_cells": 660,
+    "one_way_cells": 0,
+    "solid_bridge_cells": 4,
+    "exact_horizontal_repeat_joins": 625,
+    "orthogonal_step_core_joins": 2,
+    "exact_wood_joins": 3,
+    "exposed_corner_transparent_pixels": 6,
+    "connected_surfaces": 3,
+    "bidirectional_route_edges": 2,
+    "max_review_rise_px": 0,
+    "max_review_gap_px": 0,
+    "actor_visible_height_px": 132,
+    "actor_visible_width_px": 79,
+    "npc_markers": 5,
+    "exits": 3,
+    "main_walk_geometry": {
+      "status": "PASS — tile-grid geometry only",
+      "supported_length_px": 5904,
+      "same_level_y_px": 1152,
+      "required_jump": false,
+      "required_drop_through": false,
+      "walk_reachable_npcs": 5
+    },
+    "unity_movement_acceptance": "PENDING — no Unity import, collider or motor test performed",
+    "limits": "Static support/clearance checks only. This is not a movement PASS. Unity collider seams, motor round trip, camera feel and transitions are untested."
+  },
+  "comparison_before_layout_sha256": "8422a93bc00f3ac762db94451decec712953290f136e82c00cc2dc4264091a9a",
+  "outputs": {
+    "review/van-khe-thon-native.png": {
+      "sha256": "0f5cd01d1d4a670dc47c3a5bd352f321da9413162728096eb88fc4235cf89c59",
+      "size_px": [
+        6048,
+        1728
+      ]
+    },
+    "review/van-khe-thon-labeled.png": {
+      "sha256": "86500ca240b9874433e670001a3c2ab87ef09bc6ad078bd8c8bea6274473aabd",
+      "size_px": [
+        6048,
+        1728
+      ]
+    },
+    "review/van-khe-thon-character-scale.png": {
+      "sha256": "67e98f5f9b8561711930bca6086184fd627d9b059304a8fb3f0b3f2eaaa074ca",
+      "size_px": [
+        1920,
+        1080
+      ]
+    },
+    "review/van-khe-thon-routes.png": {
+      "sha256": "a471b4384c3e286f2df7c588343f18f3e5df9d1aa33494cd1c55e13d7c2f5063",
+      "size_px": [
+        1840,
+        880
+      ]
+    },
+    "review/van-khe-thon-forge.png": {
+      "sha256": "a365875410227980e3cfd4ffe27c7433fba3c62b4f99a77da1429e0106a079dd",
+      "size_px": [
+        1512,
+        1008
+      ]
+    },
+    "review/van-khe-thon-warehouse.png": {
+      "sha256": "4084d856294ccc67f370af1d0787a5b80b036cddee55d2c10245d9d0a1596649",
+      "size_px": [
+        1512,
+        1008
+      ]
+    },
+    "review/van-khe-thon-center.png": {
+      "sha256": "51947d7ac6d57d076790813acbbec066795cd5c20b793ea249b64728a1277a7f",
+      "size_px": [
+        1512,
+        1008
+      ]
+    },
+    "review/van-khe-thon-arena.png": {
+      "sha256": "4bf1a8587fd7f14094bdbfdcc1c31872c3daac856df9ca2a488661a59b321c71",
+      "size_px": [
+        1512,
+        1008
+      ]
+    },
+    "review/van-khe-thon-pharmacy.png": {
+      "sha256": "aca4f90aa8a4138056a0396554a9904de087a5eb01f45010eb326ae425e0bf25",
+      "size_px": [
+        1512,
+        1008
+      ]
+    },
+    "review/van-khe-thon-before-after.png": {
+      "sha256": "fe0138da52471530d6bfddfe013265887c02916ceedce93114feff7c4bed68a0",
+      "size_px": [
+        2016,
+        1384
+      ]
+    }
+  },
+  "inputs": {
+    "art/maps/forest-kit-01/tiles/earth_top_left.png": "2c371243d76216a3e482d68993c61b50fe163e6ff42d68ce2779c9a5a5fa11c2",
+    "art/maps/forest-kit-01/tiles/earth_top_middle.png": "19a99defaaef056b63102be8a45e994fd09615aacef2a8d079dc5a44171ad160",
+    "art/maps/forest-kit-01/tiles/earth_top_right.png": "044360c0568f8da54402e8bff36146834243f612f911a82f0c0ee950d7503db9",
+    "art/maps/forest-kit-01/tiles/earth_middle_left.png": "29202b88bc1b336108ccdb1a23456ba9b6e7e22f7065cc5c60ee69d1095460a0",
+    "art/maps/forest-kit-01/tiles/earth_middle_middle.png": "b26768b299726509acee32ae4d27a34ef09b3b953b5f205f932d7c8eef768bcd",
+    "art/maps/forest-kit-01/tiles/earth_middle_right.png": "45aa003e208b91a3ad87cb0f31edb6088a0a52ce6f76663ce99c181d4787aee9",
+    "art/maps/forest-kit-01/tiles/earth_bottom_left.png": "a44f75330fb587c3b214a67b1a7eda7fd8772a2d5cbf9be196d8dfb6de8b3801",
+    "art/maps/forest-kit-01/tiles/earth_bottom_middle.png": "1206cbdb71ee1cd042d0c3092aac15b27b2695ecb5868587db5064bf4c318404",
+    "art/maps/forest-kit-01/tiles/earth_bottom_right.png": "b4a4949856bd2948aeeb1c4fdada11f0cbe53177bbef15d63505526cb1085a44",
+    "art/maps/forest-kit-01/tiles/wood_floor_left.png": "71c38da97a629bdd5ca3c43fb667695777c9ad5da8d7f40bad6da8e90e0de438",
+    "art/maps/forest-kit-01/tiles/wood_floor_middle.png": "14afad1965ab80f63371cab94a9969e7095f0c5076a8465d451e0e1c188362ab",
+    "art/maps/forest-kit-01/tiles/wood_floor_right.png": "ab3b26ce20b95296ef2707fbeda9ced3d8b335d9c4858c902a5ecdb7ee870c1e",
+    "art/maps/forest-kit-01/tiles/wood_post_head.png": "1bad63a080992e54c0840f896193abb5d6847e6277eb11472125272044c80164",
+    "art/maps/forest-kit-01/tiles/wood_post_repeat.png": "172b63ae305c76cbfff985ede1f287da3c56808a11cdb39ca9075449f93aaf24",
+    "art/maps/forest-kit-01/tiles/bamboo_cluster.png": "54fb5078afc29c4108d5af437bc107081c1bff58867c4cdf802736355f5fbc5e",
+    "art/maps/forest-kit-01/tiles/grass_clump.png": "8455f5d28a7dcb8d3b95f9be303d2daf5d5ba4e012d34492aa350f681b6e1909",
+    "art/maps/forest-kit-01/tiles/small_rock.png": "98656413ab3ec4464fcb780ff6cd0b028e05ffb6202d41eb2a6b6b0804648335",
+    "art/maps/forest-kit-01/tiles/earth_top_middle_v2.png": "64a2a8acbe76c2b93b7cbd394530c056d038633b3d65ad73cd68767cc15792f7",
+    "art/maps/forest-kit-01/tiles/earth_top_middle_v3.png": "a34be7b47c63cc52069ae32948f5e5a22d4037577a0485c0b4c2736c9fcd2e34",
+    "art/maps/forest-kit-01/tiles/earth_middle_middle_v2.png": "6e9b41603361430440f2749d31faa82a4c8ab57ba1c1ce2e23569838fbfc8cd0",
+    "art/maps/forest-kit-01/tiles/earth_middle_middle_v3.png": "7de729706fdcc808467de4eca7d253c7eef21cb555ab31edfe3196c9012cc8ae",
+    "art/characters/player/vo-phuc/atlas.json": "3c89794d16488aad87645ace835af4512f652027ca4d03ad3c30d779801e50ec",
+    "art/characters/player/vo-phuc/body-atlas.png": "80d31f2a8b4e897ac5023b8bbb4f83f770f553b11754dc7fdae798209379dc13",
+    "art/characters/player/heads/h01-idle.png": "7e3fe24f4077785b5fcd666eb22efd3a09d123ae12bc8450496a8f7f2a375ab4"
+  }
+}

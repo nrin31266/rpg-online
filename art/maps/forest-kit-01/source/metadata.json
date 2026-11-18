@@ -1,0 +1,484 @@
+{
+  "revision": 2,
+  "status": "preview-unapproved",
+  "authoring": "Original authored pixel polygons and lines in Python/Pillow; no AI; no NSO pixels used",
+  "cell": 72,
+  "ppu_probe": 96,
+  "anchor_notes": {
+    "terrain": "module top at row 0",
+    "wood_floor": "surface row 0, underside row 25",
+    "wood_post": "head below floor by 18 px; repeat every 72 px",
+    "actor": "approved H01/P00, root (96,164), native 1:1"
+  },
+  "lighting_proposal": "soft upper-left; this kit only, not a new global art standard",
+  "palette": {
+    "outline": "#302e29",
+    "earth_dark": "#594735",
+    "earth_shade": "#79583f",
+    "earth": "#99714e",
+    "earth_light": "#ad8359",
+    "clay": "#936b4c",
+    "clay_light": "#9f7651",
+    "root": "#c29a69",
+    "green_dark": "#304737",
+    "green_shade": "#456146",
+    "green": "#638253",
+    "green_light": "#829b61",
+    "green_tip": "#a4b77a",
+    "wood_dark": "#44372e",
+    "wood_shade": "#624a35",
+    "wood": "#87633e",
+    "wood_light": "#aa8050",
+    "wood_tip": "#c6a16b",
+    "rope": "#b59b69",
+    "bamboo_dark": "#344b3e",
+    "bamboo_shade": "#4d6b50",
+    "bamboo": "#708966",
+    "bamboo_light": "#98ab7e",
+    "stone_dark": "#55594e",
+    "stone": "#777a68",
+    "stone_light": "#a1a38a",
+    "stone_tip": "#bdbaa0",
+    "stone_shade": "#646b5e",
+    "soil_band": "#8b6348",
+    "soil_deep": "#745039",
+    "soil_lit": "#b08a60",
+    "leaf_outline": "#26392b",
+    "leaf_shade": "#39593d",
+    "leaf_mid": "#5b7c49",
+    "leaf_light": "#87a662",
+    "leaf_tip": "#b0bd7e",
+    "culm_dark": "#293e31",
+    "culm_shade": "#416347",
+    "culm": "#73905c",
+    "culm_light": "#a3b97f",
+    "stone_deep": "#3c4439"
+  },
+  "modules": {
+    "earth_top_left": {
+      "file": "tiles/earth_top_left.png",
+      "size": [
+        72,
+        72
+      ]
+    },
+    "earth_top_middle": {
+      "file": "tiles/earth_top_middle.png",
+      "size": [
+        72,
+        72
+      ]
+    },
+    "earth_top_right": {
+      "file": "tiles/earth_top_right.png",
+      "size": [
+        72,
+        72
+      ]
+    },
+    "earth_middle_left": {
+      "file": "tiles/earth_middle_left.png",
+      "size": [
+        72,
+        72
+      ]
+    },
+    "earth_middle_middle": {
+      "file": "tiles/earth_middle_middle.png",
+      "size": [
+        72,
+        72
+      ]
+    },
+    "earth_middle_right": {
+      "file": "tiles/earth_middle_right.png",
+      "size": [
+        72,
+        72
+      ]
+    },
+    "earth_bottom_left": {
+      "file": "tiles/earth_bottom_left.png",
+      "size": [
+        72,
+        72
+      ]
+    },
+    "earth_bottom_middle": {
+      "file": "tiles/earth_bottom_middle.png",
+      "size": [
+        72,
+        72
+      ]
+    },
+    "earth_bottom_right": {
+      "file": "tiles/earth_bottom_right.png",
+      "size": [
+        72,
+        72
+      ]
+    },
+    "wood_floor_left": {
+      "file": "tiles/wood_floor_left.png",
+      "size": [
+        72,
+        72
+      ]
+    },
+    "wood_floor_middle": {
+      "file": "tiles/wood_floor_middle.png",
+      "size": [
+        72,
+        72
+      ]
+    },
+    "wood_floor_right": {
+      "file": "tiles/wood_floor_right.png",
+      "size": [
+        72,
+        72
+      ]
+    },
+    "wood_post_head": {
+      "file": "tiles/wood_post_head.png",
+      "size": [
+        72,
+        72
+      ]
+    },
+    "wood_post_repeat": {
+      "file": "tiles/wood_post_repeat.png",
+      "size": [
+        72,
+        72
+      ]
+    },
+    "bamboo_cluster": {
+      "file": "tiles/bamboo_cluster.png",
+      "size": [
+        144,
+        216
+      ]
+    },
+    "grass_clump": {
+      "file": "tiles/grass_clump.png",
+      "size": [
+        72,
+        48
+      ]
+    },
+    "small_rock": {
+      "file": "tiles/small_rock.png",
+      "size": [
+        72,
+        72
+      ]
+    },
+    "earth_top_middle_v2": {
+      "file": "tiles/earth_top_middle_v2.png",
+      "size": [
+        72,
+        72
+      ]
+    },
+    "earth_top_middle_v3": {
+      "file": "tiles/earth_top_middle_v3.png",
+      "size": [
+        72,
+        72
+      ]
+    },
+    "earth_middle_middle_v2": {
+      "file": "tiles/earth_middle_middle_v2.png",
+      "size": [
+        72,
+        72
+      ]
+    },
+    "earth_middle_middle_v3": {
+      "file": "tiles/earth_middle_middle_v3.png",
+      "size": [
+        72,
+        72
+      ]
+    }
+  },
+  "variant_sequences": {
+    "top": [
+      0,
+      2,
+      1,
+      0,
+      1,
+      2,
+      2,
+      0,
+      1,
+      2,
+      0,
+      1,
+      1,
+      0,
+      2,
+      1,
+      0,
+      2
+    ],
+    "fill": [
+      1,
+      0,
+      2,
+      0,
+      1,
+      2,
+      2,
+      1,
+      0,
+      2,
+      1,
+      0,
+      0,
+      1,
+      2,
+      0,
+      2,
+      1,
+      2,
+      0,
+      1,
+      1,
+      2
+    ],
+    "policy": "authored deterministic sequences, no RNG"
+  },
+  "baseline": {
+    "file": "source/before-refinement.png",
+    "sha256": "73bf6dbea3dbb219038ecedecfa400577071a740f7406e361d39ad8bba537fa3",
+    "contract": "source/baseline.json",
+    "contract_sha256": "22f245155b9dbc8016473c6295767c726cf53570102edb54b7b3935fe5daff77"
+  },
+  "reference_inputs_read_only": {
+    "art/characters/player/vo-phuc/atlas.json": "3c89794d16488aad87645ace835af4512f652027ca4d03ad3c30d779801e50ec",
+    "art/characters/player/vo-phuc/body-atlas.png": "80d31f2a8b4e897ac5023b8bbb4f83f770f553b11754dc7fdae798209379dc13",
+    "art/characters/player/heads/h01-idle.png": "7e3fe24f4077785b5fcd666eb22efd3a09d123ae12bc8450496a8f7f2a375ab4"
+  },
+  "checks": {
+    "module_count": 21,
+    "exact_edge_pairs": 65,
+    "baseline_edge_strips_preserved": 52,
+    "wood_png_byte_hashes_preserved": 5,
+    "new_variants": 4,
+    "solid_blocks_without_internal_alpha_holes": [
+      [
+        3,
+        3
+      ],
+      [
+        12,
+        5
+      ]
+    ],
+    "alpha": "binary 0/255",
+    "raster": "integer Pillow primitives; no blur/resampling in tiles",
+    "actor_canvas": [
+      192,
+      192
+    ],
+    "actor_bbox": [
+      50,
+      32,
+      129,
+      164
+    ],
+    "actor_visible_height_px": 132,
+    "native_tile_px": 72,
+    "ppu_probe": 96,
+    "cell_world_probe": 0.75,
+    "human_review": "pending; style/readability and traversal require approval / Unity playtest",
+    "native_actor_pixels_preserved_in_scene": 6395
+  },
+  "outputs": {
+    "tiles/earth_top_left.png": {
+      "size": [
+        72,
+        72
+      ],
+      "sha256": "2c371243d76216a3e482d68993c61b50fe163e6ff42d68ce2779c9a5a5fa11c2"
+    },
+    "tiles/earth_top_middle.png": {
+      "size": [
+        72,
+        72
+      ],
+      "sha256": "19a99defaaef056b63102be8a45e994fd09615aacef2a8d079dc5a44171ad160"
+    },
+    "tiles/earth_top_right.png": {
+      "size": [
+        72,
+        72
+      ],
+      "sha256": "044360c0568f8da54402e8bff36146834243f612f911a82f0c0ee950d7503db9"
+    },
+    "tiles/earth_middle_left.png": {
+      "size": [
+        72,
+        72
+      ],
+      "sha256": "29202b88bc1b336108ccdb1a23456ba9b6e7e22f7065cc5c60ee69d1095460a0"
+    },
+    "tiles/earth_middle_middle.png": {
+      "size": [
+        72,
+        72
+      ],
+      "sha256": "b26768b299726509acee32ae4d27a34ef09b3b953b5f205f932d7c8eef768bcd"
+    },
+    "tiles/earth_middle_right.png": {
+      "size": [
+        72,
+        72
+      ],
+      "sha256": "45aa003e208b91a3ad87cb0f31edb6088a0a52ce6f76663ce99c181d4787aee9"
+    },
+    "tiles/earth_bottom_left.png": {
+      "size": [
+        72,
+        72
+      ],
+      "sha256": "a44f75330fb587c3b214a67b1a7eda7fd8772a2d5cbf9be196d8dfb6de8b3801"
+    },
+    "tiles/earth_bottom_middle.png": {
+      "size": [
+        72,
+        72
+      ],
+      "sha256": "1206cbdb71ee1cd042d0c3092aac15b27b2695ecb5868587db5064bf4c318404"
+    },
+    "tiles/earth_bottom_right.png": {
+      "size": [
+        72,
+        72
+      ],
+      "sha256": "b4a4949856bd2948aeeb1c4fdada11f0cbe53177bbef15d63505526cb1085a44"
+    },
+    "tiles/wood_floor_left.png": {
+      "size": [
+        72,
+        72
+      ],
+      "sha256": "71c38da97a629bdd5ca3c43fb667695777c9ad5da8d7f40bad6da8e90e0de438"
+    },
+    "tiles/wood_floor_middle.png": {
+      "size": [
+        72,
+        72
+      ],
+      "sha256": "14afad1965ab80f63371cab94a9969e7095f0c5076a8465d451e0e1c188362ab"
+    },
+    "tiles/wood_floor_right.png": {
+      "size": [
+        72,
+        72
+      ],
+      "sha256": "ab3b26ce20b95296ef2707fbeda9ced3d8b335d9c4858c902a5ecdb7ee870c1e"
+    },
+    "tiles/wood_post_head.png": {
+      "size": [
+        72,
+        72
+      ],
+      "sha256": "1bad63a080992e54c0840f896193abb5d6847e6277eb11472125272044c80164"
+    },
+    "tiles/wood_post_repeat.png": {
+      "size": [
+        72,
+        72
+      ],
+      "sha256": "172b63ae305c76cbfff985ede1f287da3c56808a11cdb39ca9075449f93aaf24"
+    },
+    "tiles/bamboo_cluster.png": {
+      "size": [
+        144,
+        216
+      ],
+      "sha256": "54fb5078afc29c4108d5af437bc107081c1bff58867c4cdf802736355f5fbc5e"
+    },
+    "tiles/grass_clump.png": {
+      "size": [
+        72,
+        48
+      ],
+      "sha256": "8455f5d28a7dcb8d3b95f9be303d2daf5d5ba4e012d34492aa350f681b6e1909"
+    },
+    "tiles/small_rock.png": {
+      "size": [
+        72,
+        72
+      ],
+      "sha256": "98656413ab3ec4464fcb780ff6cd0b028e05ffb6202d41eb2a6b6b0804648335"
+    },
+    "tiles/earth_top_middle_v2.png": {
+      "size": [
+        72,
+        72
+      ],
+      "sha256": "64a2a8acbe76c2b93b7cbd394530c056d038633b3d65ad73cd68767cc15792f7"
+    },
+    "tiles/earth_top_middle_v3.png": {
+      "size": [
+        72,
+        72
+      ],
+      "sha256": "a34be7b47c63cc52069ae32948f5e5a22d4037577a0485c0b4c2736c9fcd2e34"
+    },
+    "tiles/earth_middle_middle_v2.png": {
+      "size": [
+        72,
+        72
+      ],
+      "sha256": "6e9b41603361430440f2749d31faa82a4c8ab57ba1c1ce2e23569838fbfc8cd0"
+    },
+    "tiles/earth_middle_middle_v3.png": {
+      "size": [
+        72,
+        72
+      ],
+      "sha256": "7de729706fdcc808467de4eca7d253c7eef21cb555ab31edfe3196c9012cc8ae"
+    },
+    "review/forest-kit-01-sheet.png": {
+      "size": [
+        1296,
+        1200
+      ],
+      "sha256": "41b2f727e82a75578df109289caebdfe13271a475a6a6556328656471eb88037"
+    },
+    "review/forest-kit-01-map-preview.png": {
+      "size": [
+        1296,
+        648
+      ],
+      "sha256": "9b1625e9dea900a1ac2b4180271d1af41442d673aac1439e44288a3790222163"
+    },
+    "review/forest-kit-01-seams.png": {
+      "size": [
+        1296,
+        900
+      ],
+      "sha256": "8424a84f260e31f5f329aea4501994dbd3e809cfa9507bcae7a5fc083ab9b6bd"
+    },
+    "review/forest-kit-01-character-scale.png": {
+      "size": [
+        1152,
+        1040
+      ],
+      "sha256": "25649be49a45975b05fe0a66de335aa4fdf993da9a88e4620010147d39563b57"
+    },
+    "review/forest-kit-01-before-after.png": {
+      "size": [
+        1360,
+        1464
+      ],
+      "sha256": "6d8520062c46f3865470f50894d088482140e7946ad3dbadaa409900a47465f6"
+    }
+  }
+}
