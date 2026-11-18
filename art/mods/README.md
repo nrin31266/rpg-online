@@ -1,7 +1,8 @@
 # Mob Huyền Lộ
 
 Mở **[ảnh tổng](preview.png)** để xem tất cả pose ở native1×.
-Bù Nhìn giữ nguyên; bốn mob còn lại dùng **màu và pose Hit cũ**, Hit/Die chung PNG cuối.
+Bù Nhìn giữ nguyên; bốn mob còn lại giữ pose nền/màu gốc, thay **Hit/Die chung PNG cuối**
+bằng [master biểu cảm đã chọn, hạ pixel3](../../art-source/mobs/hit-reactions/source.md).
 
 ![Các mob đang dùng](preview.png)
 
@@ -26,7 +27,8 @@ Mỗi thư mục ID có cùng cấu trúc:
 ```
 
 Đã xóa các ảnh so sánh, bản vẽ bị bỏ và báo cáo lịch sử không cần thiết.
-Chỉ giữ nguồn, pose, preview và script dựng lại bộ hiện hành.
+Chỉ giữ nguồn, pose, preview và script dựng lại bộ hiện hành. Master Hit chung ở
+`art-source/mobs/hit-reactions/`; không lưu các lượt thử hoặc bản trùng.
 Không đổi ID hoặc tên PNG để tránh làm hỏng caller. Không còn Die riêng cho53/131/134;
 Sói dùng lại Hit4 cho Die, Bù Nhìn giữ bộ ba riêng hiện hành.
 

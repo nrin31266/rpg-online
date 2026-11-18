@@ -1,4 +1,4 @@
-"""Whole-sheet 178 owner; shared Hit/Die, correct NSO sampler, existing combat."""
+"""178 review owner; shared Hit/Die, correct NSO sampler, existing combat."""
 import argparse
 import json
 from pathlib import Path

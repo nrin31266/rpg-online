@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "53-hl",
-  "status": "restored-old-colors-and-poses; shared-hit-die; pending-review",
+  "status": "selected-crying-hit-integrated-pixel3; shared-hit-die; pending-native-review",
   "origin": "user-supplied-ai-remake-referencing-nso",
   "density": 3,
   "canvas": [
@@ -159,10 +159,10 @@
     },
     "53_hl_2": {
       "file": "sprites/53_hl_2.png",
-      "sha256": "23d426a2de81e55c54e9a392f72a12cd29658b8d24b18afcc6f143aa6d7137b4",
+      "sha256": "fadbdddfdee8971f86ffe23495c78fc59ab24b005cbaa75c4ee5288d10daebdd",
       "size": [
-        102,
-        78
+        110,
+        94
       ],
       "frames": 1,
       "duration_ms": 0
@@ -171,27 +171,27 @@
   "outputs": {
     "53-hl-frames.png": {
       "file": "study/53-hl-frames.png",
-      "sha256": "b41a3e9bbdbba2bcdd68856823b28939e12af9f1c0b4121be38a58aceee4bec2",
+      "sha256": "fb202a66e57796b09908b8aa10fb3f77f4f222a983491f74f4abe683f7d64783",
       "size": [
         1230,
-        202
+        218
       ],
       "frames": 1,
       "duration_ms": 0
     },
     "53-hl-actions.gif": {
       "file": "study/53-hl-actions.gif",
-      "sha256": "76cb75d63ef3f4175d15eb7d819ce6322dfa19bb0623b199c9e7ccd2ce7b311b",
+      "sha256": "effa3032eaa66d382337dd1d3bf8ee45aa938620df29cfea6132f4fa6de1037c",
       "size": [
         820,
-        1134
+        1182
       ],
       "frames": 84,
       "duration_ms": 9600
     },
     "53-hl-combat.gif": {
       "file": "study/53-hl-combat.gif",
-      "sha256": "98cfb7e8c8a353fd3ccd473abdf98f4c85bcaa8c9037c2024d548e434dce827c",
+      "sha256": "24b4a7b4cc667b51af2fd47fc739a590d8027fed24e9d56df9ea5842cb78de17",
       "size": [
         2000,
         620
@@ -1641,5 +1641,134 @@
   "combat_timeline": {
     "samples_per_facing": 98,
     "sample_ms": 100
+  },
+  "hit_override": {
+    "source": "art-source/mobs/hit-reactions/source.png",
+    "sha256": "c853acae3361ba9145ffc8ee7e37fbd8fae376b6eb57eeac13e4aaa3ce03232f",
+    "pose": 2,
+    "normalization": {
+      "source_cell": [
+        160,
+        100,
+        500,
+        470
+      ],
+      "master_size": [
+        1374,
+        1145
+      ],
+      "native_master_size": [
+        458,
+        382
+      ],
+      "uniform_scale": 0.3333333333333333,
+      "resampling": "Lanczos / common master phase",
+      "alpha_cutoff": 128,
+      "palette_hex": [
+        "234d2c",
+        "241326",
+        "2c1129",
+        "2d6735",
+        "31142e",
+        "3e7a40",
+        "3f223e",
+        "4c2c48",
+        "51934b",
+        "674362",
+        "765275",
+        "78b36a",
+        "795778",
+        "8c6e8c",
+        "8eb3a0",
+        "9f7292",
+        "a1788b",
+        "a47f8a",
+        "accdb8",
+        "ae8a99",
+        "b3d1bb",
+        "b6a093",
+        "b6d2be",
+        "b8cca4",
+        "c2dec7",
+        "caa997",
+        "d0b7a3",
+        "e1c6a8",
+        "f1dbbe",
+        "f1e2c7",
+        "f6edd5",
+        "fcfae9",
+        "f8f8f4",
+        "e0e0dd",
+        "c4c4c3",
+        "14141a",
+        "94909d",
+        "915f8b",
+        "935c8b",
+        "8f5786",
+        "80557d",
+        "824e7c",
+        "774c73",
+        "6f4c6e",
+        "6c456b",
+        "674568",
+        "5d4562",
+        "4c3754"
+      ],
+      "palette_scope": "original shared body colors + white/gray tears + faded material flecks",
+      "outline": "character pixel_image / native 1px on body only; retain colored flecks",
+      "root_px": [
+        55,
+        94
+      ],
+      "reference_root_px": [
+        51,
+        78
+      ],
+      "reference_body_bbox": [
+        10,
+        3,
+        75,
+        75
+      ],
+      "body_bbox": [
+        12,
+        17,
+        80,
+        91
+      ],
+      "content_bbox": [
+        3,
+        3,
+        80,
+        91
+      ],
+      "paste_px": [
+        -59,
+        -47
+      ],
+      "source_components": 8,
+      "native_component_pixels": [
+        3728,
+        32,
+        30,
+        30,
+        26,
+        12,
+        10,
+        9
+      ],
+      "promoted_subpixel_flecks": [],
+      "background": "edge-connected row-median charcoal / tolerance9; discard source specks <24px"
+    }
+  },
+  "review_canvas": {
+    "size": [
+      135,
+      118
+    ],
+    "origin": [
+      67,
+      106
+    ]
   }
 }

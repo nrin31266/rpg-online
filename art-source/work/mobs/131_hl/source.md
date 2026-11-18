@@ -1,4 +1,4 @@
-**Hiện hành 2026-11-15:** đã khôi phục pose và màu cũ theo các thông số gốc bên dưới; bỏ raster Die riêng, Hit/Die chung PNG cuối. [Owner/preview](../../../../art/mods/131/README.md).
+**Hiện hành 2026-11-15:** thông số bên dưới giữ nguồn/pose nền gốc; owner bổ sung `hit_override` cho [biểu cảm mới đã chọn](../../../mobs/hit-reactions/source.md), hạ pixel3, Hit/Die chung PNG cuối. [Owner/preview](../../../../art/mods/131/README.md).
 
 # Trúc Giáp Thú 131-hl — nguồn và cách dựng
 

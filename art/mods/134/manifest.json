@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "134-hl",
-  "status": "restored-old-colors-and-poses; shared-hit-die; pending-review",
+  "status": "selected-crying-hit-integrated-pixel3; shared-hit-die; pending-native-review",
   "origin": "user-supplied-ai-remake-referencing-nso",
   "density": 3,
   "canvas": [
@@ -324,7 +324,7 @@
     },
     "134_hl_3": {
       "file": "sprites/134_hl_3.png",
-      "sha256": "6ba3ad0ccb8a7fafa1a82342252fd51955cf429b7c2e7e65bcae8455e0203e26",
+      "sha256": "9facc1918414440155179a382b0b7457df8a4b517bedc054958a0839d2fb3e6d",
       "size": [
         144,
         130
@@ -336,7 +336,7 @@
   "outputs": {
     "134-hl-frames.png": {
       "file": "study/134-hl-frames.png",
-      "sha256": "7d7b8355d86e17fabc2612a3361e81d0b4a752643e59da37dec7c6be9aca2874",
+      "sha256": "bc39aa12dad607e7e883c455c82242ac678fc765abcce3c8e4177b97da7bee3a",
       "size": [
         1640,
         254
@@ -346,7 +346,7 @@
     },
     "134-hl-actions.gif": {
       "file": "study/134-hl-actions.gif",
-      "sha256": "0f86977a3fb1196519fffafb11b8305611f924a6e9dcbea5371f5190ade0698c",
+      "sha256": "9ba0dc647f321ef2fd9caf57d867f5372163ab71829c9557213f859ed25ad70b",
       "size": [
         820,
         1290
@@ -1879,5 +1879,134 @@
   "combat_timeline": {
     "samples_per_facing": 40,
     "sample_ms": 100
+  },
+  "hit_override": {
+    "source": "art-source/mobs/hit-reactions/source.png",
+    "sha256": "c853acae3361ba9145ffc8ee7e37fbd8fae376b6eb57eeac13e4aaa3ce03232f",
+    "pose": 3,
+    "normalization": {
+      "source_cell": [
+        150,
+        680,
+        520,
+        1080
+      ],
+      "master_size": [
+        1374,
+        1145
+      ],
+      "native_master_size": [
+        458,
+        382
+      ],
+      "uniform_scale": 0.3333333333333333,
+      "resampling": "Lanczos / common master phase",
+      "alpha_cutoff": 128,
+      "palette_hex": [
+        "1c0a23",
+        "2c1332",
+        "42203d",
+        "433039",
+        "47698e",
+        "492353",
+        "53334c",
+        "583a25",
+        "632777",
+        "668ca9",
+        "694b59",
+        "715569",
+        "79532b",
+        "7b3090",
+        "826565",
+        "8cb6ca",
+        "9142a2",
+        "936d9b",
+        "9d6e31",
+        "a28a7b",
+        "bc8839",
+        "c1ac91",
+        "d7a546",
+        "ddc9aa",
+        "edbb59",
+        "f9df9e",
+        "f9efd8",
+        "fcfbed",
+        "ffce74",
+        "f8f8f4",
+        "e0e0dd",
+        "c4c4c3",
+        "14141a",
+        "b17a2c",
+        "9f6d32",
+        "95644e",
+        "8a5c52",
+        "834d75",
+        "71503d",
+        "79427c",
+        "773d7c",
+        "643e67",
+        "57345d",
+        "452c46",
+        "372040"
+      ],
+      "palette_scope": "original shared body colors + white/gray tears + faded material flecks",
+      "outline": "character pixel_image / native 1px on body only; retain colored flecks",
+      "root_px": [
+        72,
+        130
+      ],
+      "reference_root_px": [
+        72,
+        130
+      ],
+      "reference_body_bbox": [
+        36,
+        27,
+        106,
+        124
+      ],
+      "body_bbox": [
+        36,
+        27,
+        106,
+        124
+      ],
+      "content_bbox": [
+        23,
+        24,
+        106,
+        124
+      ],
+      "paste_px": [
+        -42,
+        -227
+      ],
+      "source_components": 11,
+      "native_component_pixels": [
+        3443,
+        20,
+        20,
+        22,
+        23,
+        20,
+        19,
+        13,
+        12,
+        9,
+        9
+      ],
+      "promoted_subpixel_flecks": [],
+      "background": "edge-connected row-median charcoal / tolerance9; discard source specks <24px"
+    }
+  },
+  "review_canvas": {
+    "size": [
+      169,
+      154
+    ],
+    "origin": [
+      84,
+      142
+    ]
   }
 }

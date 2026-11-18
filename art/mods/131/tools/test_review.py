@@ -27,17 +27,15 @@ class ArmoredBeastChecks(unittest.TestCase):
                 self.assertEqual(actual.convert('RGBA').tobytes(),image.tobytes())
         self.assertFalse((r.HERE/'sprites/131_hl_3.png').exists())
 
-    def test_old_hit_and_palette_are_byte_identical(self):
+    def test_approved_hit_replaces_only_reaction_png(self):
         r.pipeline.assert_original(self.meta)
-        path=r.HERE/'sprites/131_hl_2.png'
-        original=r.ROOT/'art-source/work/mobs/131_hl/manifest.json'
-        import json
-        expected=json.loads(original.read_text())['assets']['131_hl_2']['sha256']
-        self.assertEqual(r.sha(path),expected)
+        images,_=r.pipeline.extract(self.meta)
+        self.assertEqual(images[2].tobytes(),Image.open(r.HERE/'sprites/131_hl_2.png').convert('RGBA').tobytes())
+        self.assertEqual(self.meta['hit_override']['pose'],2)
 
     def test_frames_preserve_native_scale(self):
         board=r.sheet(self.images,self.origin)
-        self.assertEqual(board.size,(1230,220))
+        self.assertEqual(board.size,(1230,self.images[0].height+100))
         self.assertEqual(self.images[0].getbbox()[3]-self.images[0].getbbox()[1],84)
 
     def test_five_non_death_actions_keep_nso131_sampler(self):

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "131-hl",
-  "status": "restored-old-colors-and-poses; shared-hit-die; pending-review",
+  "status": "selected-crying-hit-integrated-pixel3; shared-hit-die; pending-native-review",
   "origin": "user-supplied-ai-remake-referencing-nso",
   "density": 3,
   "canvas": [
@@ -228,10 +228,10 @@
     },
     "131_hl_2": {
       "file": "sprites/131_hl_2.png",
-      "sha256": "58d71f6f53304f01f507bae0d0dae8b2ef16c39f2ea19dc07456550b0ca9e0d3",
+      "sha256": "0a919f3ca1dfdcf38f222f5c9682c3cef837677dbde3f4d9c2db93599d1a5d4f",
       "size": [
         132,
-        96
+        98
       ],
       "frames": 1,
       "duration_ms": 0
@@ -240,27 +240,27 @@
   "outputs": {
     "131-hl-frames.png": {
       "file": "study/131-hl-frames.png",
-      "sha256": "c499bed0fea21e1fefbcbe217672a9cd2f7688136aef8bafc1558b8871d3581f",
+      "sha256": "01a98a8888227fc0ab790f4282d1bde8df821fd9802b2865f589b580d265f75a",
       "size": [
         1230,
-        220
+        222
       ],
       "frames": 1,
       "duration_ms": 0
     },
     "131-hl-actions.gif": {
       "file": "study/131-hl-actions.gif",
-      "sha256": "c42c029b85e0ba5ebf092ea20878c29b1d7cb88d8a1b3157324cc0a7873e73fa",
+      "sha256": "9128d61505b50f63ccd28b0cbb4825ba20baf9557eed771db08d3594c4ee5ba1",
       "size": [
         820,
-        1188
+        1194
       ],
       "frames": 84,
       "duration_ms": 9600
     },
     "131-hl-combat.gif": {
       "file": "study/131-hl-combat.gif",
-      "sha256": "a7d70a01b9df2fabbd7ed65afc35871cfafbd31dbbc2d9dfb9e9dd99c8737970",
+      "sha256": "5727cc8a980e929fcdf4e6e7c1eef81d8254b78e652b15823612167d2720ad20",
       "size": [
         2000,
         620
@@ -1739,5 +1739,140 @@
   "combat_timeline": {
     "samples_per_facing": 98,
     "sample_ms": 100
+  },
+  "hit_override": {
+    "source": "art-source/mobs/hit-reactions/source.png",
+    "sha256": "c853acae3361ba9145ffc8ee7e37fbd8fae376b6eb57eeac13e4aaa3ce03232f",
+    "pose": 2,
+    "normalization": {
+      "source_cell": [
+        800,
+        100,
+        1260,
+        480
+      ],
+      "master_size": [
+        1374,
+        1145
+      ],
+      "native_master_size": [
+        458,
+        382
+      ],
+      "uniform_scale": 0.3333333333333333,
+      "resampling": "Lanczos / common master phase",
+      "alpha_cutoff": 128,
+      "palette_hex": [
+        "051a02",
+        "0a2304",
+        "102f07",
+        "18390c",
+        "244910",
+        "345819",
+        "486728",
+        "4f110d",
+        "527439",
+        "5d7c32",
+        "6c7657",
+        "718c3a",
+        "71964b",
+        "879c40",
+        "8b2115",
+        "8f9571",
+        "91b36d",
+        "9aac49",
+        "ad6b26",
+        "aeb38d",
+        "b0bf60",
+        "b9d2a0",
+        "c33d19",
+        "c7c8a0",
+        "cce8bd",
+        "e1efd2",
+        "e3ddba",
+        "e6a34b",
+        "ee6b35",
+        "faf3d5",
+        "ffce7c",
+        "f8f8f4",
+        "e0e0dd",
+        "c4c4c3",
+        "14141a",
+        "97aa5e",
+        "8fa258",
+        "899a58",
+        "718050",
+        "5c6944",
+        "4c583d",
+        "3f4c31",
+        "303d2a",
+        "21301c",
+        "212d21",
+        "1d2c17",
+        "1e2921"
+      ],
+      "palette_scope": "original shared body colors + white/gray tears + faded material flecks",
+      "outline": "character pixel_image / native 1px on body only; retain colored flecks",
+      "root_px": [
+        66,
+        98
+      ],
+      "reference_root_px": [
+        66,
+        96
+      ],
+      "reference_body_bbox": [
+        12,
+        11,
+        125,
+        93
+      ],
+      "body_bbox": [
+        12,
+        12,
+        125,
+        95
+      ],
+      "content_bbox": [
+        12,
+        3,
+        125,
+        95
+      ],
+      "paste_px": [
+        -277,
+        -52
+      ],
+      "source_components": 15,
+      "native_component_pixels": [
+        5540,
+        33,
+        28,
+        18,
+        18,
+        17,
+        16,
+        15,
+        14,
+        14,
+        11,
+        9,
+        8,
+        7,
+        6
+      ],
+      "promoted_subpixel_flecks": [],
+      "background": "edge-connected row-median charcoal / tolerance9; discard source specks <24px"
+    }
+  },
+  "review_canvas": {
+    "size": [
+      157,
+      122
+    ],
+    "origin": [
+      78,
+      110
+    ]
   }
 }

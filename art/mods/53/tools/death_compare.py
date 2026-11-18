@@ -36,7 +36,7 @@ def gallery():
     board=Image.new('RGB',(1100,220*len(rows)),shared.build.BG);draw=ImageDraw.Draw(board)
     for row,(mid,mob,images,origin,last) in enumerate(rows):
         y=row*220
-        draw.text((12,y+8),f"{mid} — {mob['name']} / native 1×"+(' / giữ nguyên' if mid=='0' else ' / màu và pose cũ'),font=shared.build.FONT,fill='white')
+        draw.text((12,y+8),f"{mid} — {mob['name']} / native 1×"+(' / giữ nguyên' if mid=='0' else ' / Hit-Die mới / pixel 3'),font=shared.build.FONT,fill='white')
         for i,image in enumerate(images):
             x=i*220+110;ground=y+180
             board.paste(image,(x-origin[0],ground-origin[1]),image)

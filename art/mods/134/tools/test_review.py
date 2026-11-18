@@ -15,7 +15,7 @@ class BeeReviewChecks(unittest.TestCase):
         cls.meta=r.load();cls.mob,cls.images,cls.origin=r.rig(cls.meta)
         cls.source=r.mob_study.load()['selection']['134']
 
-    def test_old_four_poses_are_exact_and_no_die_raster_remains(self):
+    def test_living_poses_are_exact_and_no_die_raster_remains(self):
         self.assertEqual(len(self.images),4)
         r.pipeline.assert_original(self.meta)
         self.assertFalse((r.HERE/'sprites/134_hl_4.png').exists())

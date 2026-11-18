@@ -46,7 +46,7 @@ class SharedReactionChecks(unittest.TestCase):
                 self.assertTrue(visibility[0]);self.assertFalse(visibility[23])
                 self.assertEqual(visibility[:24],visibility[24:])
 
-    def test_original_pngs_are_exact_and_no_separate_die_exists(self):
+    def test_living_pngs_are_exact_and_no_separate_die_exists(self):
         for mid,mob,images,origin,pose in self.entries:
             r=self.modules[mid];meta=r.load()
             r.pipeline.assert_original(meta)
@@ -56,6 +56,33 @@ class SharedReactionChecks(unittest.TestCase):
             self.assertEqual(native[0].getbbox()[3]-native[0].getbbox()[1],r.pipeline.CONFIG[mid][1])
             self.assertFalse((r.HERE/'source/death.png').exists())
             self.assertFalse((r.HERE/f'sprites/{mid}_hl_{pose+1}.png').exists())
+
+    def test_pixel3_reaction_keeps_roots_particles_white_eyes_and_binary_alpha(self):
+        for mid,mob,images,origin,pose in self.entries:
+            r=self.modules[mid];meta=r.load();image=Image.open(r.HERE/meta['assets'][f'{mid}_hl_{pose}']['file']).convert('RGBA')
+            data=meta['hit_override']['normalization']
+            self.assertEqual(data['uniform_scale'],1/3)
+            self.assertEqual(data['native_master_size'],[458,382])
+            self.assertEqual(set(image.getchannel('A').get_flattened_data()),{0,255})
+            self.assertTrue(all(c==(0,0,0,0) for c in image.get_flattened_data() if not c[3]))
+            self.assertGreater(data['source_components'],1)
+            self.assertEqual(len(data['native_component_pixels']),data['source_components'])
+            self.assertTrue(all(n>0 for n in data['native_component_pixels']))
+            old=data['reference_body_bbox'];new=data['body_bbox']
+            self.assertEqual(new[3]-image.height,old[3]-data['reference_root_px'][1])
+            self.assertLessEqual(abs(new[3]-new[1]-(old[3]-old[1])),2)
+            palette={tuple(bytes.fromhex(c)) for c in data['palette_hex']}
+            self.assertTrue({c[:3] for c in image.get_flattened_data() if c[3]}<=palette)
+            eye_boxes={'53':(58,55,80,83),'131':(88,24,113,59),'134':(72,80,103,121),'178':(125,48,148,77)}
+            face=image.crop(eye_boxes[mid])
+            # Warm ivory and cool neutral whites belong to the original palette; cyan is not white.
+            whites=sum(c[3] and min(c[:3])>=220 and max(c[:3])-min(c[:3])<32 for c in face.get_flattened_data())
+            self.assertGreater(whites,3,(mid,'Neutral white eye/tear lost'))
+
+    def test_changed_reaction_source_hash_is_rejected(self):
+        meta=copy.deepcopy(self.modules['53'].load())
+        meta['hit_override']['sha256']='0'*64
+        with self.assertRaises(AssertionError):self.shared.pipeline.extract(meta)
 
     def test_unused_iteration_folders_are_absent(self):
         source=c.ROOT/'art-source/mobs'

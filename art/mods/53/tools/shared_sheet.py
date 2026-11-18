@@ -1,7 +1,9 @@
-"""Read the restored native artwork unchanged; rebuild only its three review files."""
+"""Preserve living artwork; normalize the approved reaction and rebuild three reviews."""
 import copy
 import hashlib
 import importlib
+import importlib.util
+from functools import lru_cache
 import json
 import os
 from pathlib import Path
@@ -36,9 +38,24 @@ def legacy_metadata(meta):
     return local
 
 
+@lru_cache(None)
+def hit_builder():
+    path=ROOT/'art-source/mobs/hit-reactions/build.py'
+    spec=importlib.util.spec_from_file_location('hl_selected_hit',path)
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    return module
+
+
 def extract(meta):
     mid=meta['id'].split('-')[0]
-    return importlib.import_module(f'mob_{mid}_hl').extract(legacy_metadata(meta))
+    images,records=importlib.import_module(f'mob_{mid}_hl').extract(legacy_metadata(meta))
+    if 'hit_override' in meta:
+        override=meta['hit_override'];builder=hit_builder()
+        assert override['pose']==len(images)-1
+        assert sha(ROOT/override['source'])==override['sha256']==builder.SOURCE_SHA
+        images[-1],normal=builder.normalize(mid,images)
+        assert normal==override['normalization'],'Reaction normalization changed'
+    return images,records
 
 
 def rig(meta):
@@ -48,7 +65,7 @@ def rig(meta):
 
 def sheet(meta,images,origin,study,build):
     cells=[study.panel(im,f"{meta['id']} {meta['mob']['name']} / pose {i}"+(' / Hit + Die' if i==len(images)-1 else ''),
-                       origin,'Artwork cũ / màu gốc / density 3') for i,im in enumerate(images)]
+                       origin,'Pose nền giữ nguyên / Hit-Die đã duyệt / pixel 3') for i,im in enumerate(images)]
     w,h=cells[0].size;board=Image.new('RGB',(w*len(cells),h),build.BG)
     for i,cell in enumerate(cells):board.paste(cell,(i*w,0))
     return board
@@ -66,7 +83,8 @@ def assert_original(meta):
     mid=meta['id'].split('-')[0];folder=ROOT/'art/mods'/mid
     original=json.loads((ROOT/f'art-source/work/mobs/{mid}_hl/manifest.json').read_text())
     for current,reference in [(meta['source'],original['source']),
-                              *[(entry,original['assets'][key]) for key,entry in meta['assets'].items()]]:
+                              *[(entry,original['assets'][key]) for key,entry in meta['assets'].items()
+                                 if key!=f"{mid}_hl_{meta.get('hit_override',{}).get('pose',-1)}"]]:
         path=folder/current['file']
         assert sha(path)==current['sha256']==reference['sha256'],('Original artwork changed',path)
 
@@ -74,11 +92,16 @@ def assert_original(meta):
 def render(owner):
     meta=owner.load();mid=meta['id'].split('-')[0]
     assert_original(meta)
-    # Reuse the original extractor to validate the source; never rewrite/recolor selected PNGs.
+    # The base extractor still validates all living poses; only the selected reaction is replaced.
     expected,meta['extraction']=extract(meta)
     for i,image in enumerate(expected):
-        assert Image.open(owner.HERE/f'sprites/{mid}_hl_{i}.png').convert('RGBA').tobytes()==image.tobytes()
+        path=owner.HERE/f'sprites/{mid}_hl_{i}.png'
+        if i==meta.get('hit_override',{}).get('pose'):
+            image.save(path);meta['assets'][f'{mid}_hl_{i}']=record(path,owner.HERE)
+        else:
+            assert Image.open(path).convert('RGBA').tobytes()==image.tobytes()
     mob,images,origin=owner.rig(meta)
+    meta['review_canvas']=dict(size=list(images[0].size),origin=list(origin))
     owner.sheet(images,origin).save(owner.HERE/'study'/owner.NAMES[0])
     owner.mob_53_hl.save_gif(owner.HERE/'study'/owner.NAMES[1],
         (owner.actions_frame(meta,mob,images,origin,t,m) for m in (False,True) for t in range(48)))
@@ -130,4 +153,4 @@ def verify(owner):
     check_gif(owner.HERE/'study'/owner.NAMES[1],
         (owner.actions_frame(meta,mob,images,origin,t,m) for m in (False,True) for t in range(48)),9600)
     check_gif(owner.HERE/'study'/owner.NAMES[2],owner.combat_frames(meta,mob,images,origin),19600 if mid in ('53','131') else 8000)
-    print(f'PASS {mid}: original PNG bytes/colors/poses, shared Hit/Die, exactly3 review files; all decoded GIF samples')
+    print(f'PASS {mid}: living PNGs unchanged; approved pixel3 Hit/Die; exactly3 reviews; all decoded GIF samples')
