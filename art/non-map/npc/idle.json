@@ -1,0 +1,107 @@
+{
+  "revision": 3,
+  "source": "source/npc-lineup.png",
+  "source_sha256": "92182f083f27e033a78f00651b20309ff84bcec1e41ed1a53bcd0566635f6ea6",
+  "canvas": [
+    192,
+    192
+  ],
+  "root": [
+    96,
+    164
+  ],
+  "scale": 0.24105461393596986,
+  "source_shift_px": 2,
+  "durations_ms": [
+    500,
+    1000
+  ],
+  "output": "npc/idle",
+  "status": "Selected by owner; not imported; P00 fallback",
+  "npcs": [
+    {
+      "slug": "lam-ba",
+      "name": "Lâm Bá",
+      "source_box_xyxy": [
+        38,
+        136,
+        324,
+        675
+      ],
+      "neck_y_native": 94,
+      "abdomen_y_native": 130
+    },
+    {
+      "slug": "yen-thao",
+      "name": "Yên Thảo",
+      "source_box_xyxy": [
+        326,
+        145,
+        588,
+        674
+      ],
+      "neck_y_native": 94,
+      "abdomen_y_native": 128
+    },
+    {
+      "slug": "bach-luyen",
+      "name": "Bách Luyện",
+      "source_box_xyxy": [
+        624,
+        149,
+        922,
+        675
+      ],
+      "neck_y_native": 94,
+      "abdomen_y_native": 132
+    },
+    {
+      "slug": "moc-an",
+      "name": "Mộc An",
+      "source_box_xyxy": [
+        935,
+        154,
+        1224,
+        675
+      ],
+      "neck_y_native": 94,
+      "abdomen_y_native": 132
+    },
+    {
+      "slug": "phong-du",
+      "name": "Phong Du",
+      "source_box_xyxy": [
+        1246,
+        131,
+        1544,
+        675
+      ],
+      "neck_y_native": 94,
+      "abdomen_y_native": 130
+    },
+    {
+      "slug": "diep-lam",
+      "name": "Diệp Lam",
+      "source_box_xyxy": [
+        1557,
+        138,
+        1865,
+        675
+      ],
+      "neck_y_native": 94,
+      "abdomen_y_native": 130
+    },
+    {
+      "slug": "hao-vu",
+      "name": "Hạo Vũ",
+      "source_box_xyxy": [
+        1873,
+        136,
+        2148,
+        675
+      ],
+      "neck_y_native": 94,
+      "abdomen_y_native": 134
+    }
+  ]
+}

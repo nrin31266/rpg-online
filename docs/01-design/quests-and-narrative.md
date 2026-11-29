@@ -102,7 +102,7 @@ Lâm Bá: “Qua Thanh Trúc Viện gặp hai người hướng dẫn. Kiếm ha
 
 Không cần uống bình để hoàn thành nhiệm vụ hoặc mở Trúc Ảnh Lâm; [hướng dẫn dùng bình xuất hiện khi cần](#mp-potion-onboarding).
 
-**Thưởng:** Nhập phái, vũ khí/bí kíp theo bước và Hồi Linh Dịch I; 0 EXP. **Mở tiếp:** Q7 sau Q6 + Lv 7; mở Trúc Ảnh Lâm.
+**Thưởng:** Nhập phái, vũ khí/bí kíp theo bước và Tụ Linh Dịch I; 0 EXP. **Mở tiếp:** Q7 sau Q6 + Lv 7; mở Trúc Ảnh Lâm.
 
 <a id="q7--tinh-thạch-đầu-tiên--7"></a>
 
@@ -483,7 +483,7 @@ Gate Q11 mới thay farm gap và reward timing; QUEST-03 phải đo level trư�
 
 - **Vai trò trong truyện:** Thợ rèn/trang bị
 - **Dịch vụ:** Buy/Sell, Enhance, Transfer
-- **Danh mục phụ trách:** Common I/II, class-gated weapon, Tinh Thạch; không Crafting mới
+- **Danh mục phụ trách:** Common I/II, class-gated weapon, Huyền Tinh Thạch; không Crafting mới
 - **Nhận mua đồ từ người chơi:** Bag sellable theo policy; quest-bound disabled; Q4 sample đúng step
 - **Vai trò nhiệm vụ:** Q3/Q4/Q7/Q1 visit; Q11 restoration direction
 - **Post-quest interaction:** Gear/service/preview, không grant lại supplies

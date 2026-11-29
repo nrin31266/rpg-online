@@ -113,7 +113,7 @@ Thế giới gồm **8 logical map roots** (Vân Khê Thôn, Thanh Trúc Viện,
   + *Thềm trên cao quanh đỉnh thác (Upper Falls Terrace):* Không gian mở trên vách đá, nơi Huyền Nhãn Phong Lv 10 bay lượn trên cao (cụm `BV1`, `BV2`, `BV6`).
   + *Tuyến terrace bậc giữa và hốc hang (Middle Cliff Terraces):* Các thềm đá bậc nối tiếp và các hốc đá khoét sâu vào lòng vách núi, nơi các toán Đoạt Mạch Tặc Lv 13 đóng trại khai thác khoáng (cụm `BV3–BV5` farm/progression Đoạt Mạch Lv 13, cùng `BV7`, `BV8`).
   + *Mỏm đá cụt nhìn ra vực (Dead-end Overlook):* Điểm ngắm cảnh mây mù và bãi farm phụ với góc nhìn bao quát toàn bộ thác nước.
-- **Tương tác chiến đấu:** Cung thủ tận dụng tầm bắn xa 6,5 u đứng từ thềm trên tỉa xuống các toán đạo tặc bên dưới; Kiếm Sĩ tận dụng góc hang hẹp của hốc đá để gom cụm 3 quái tung Liệt Dương Trảm diện rộng.
+- **Tương tác chiến đấu:** Cung thủ tận dụng tầm bắn xa 6,5 u đứng từ thềm trên tỉa xuống các toán đạo tặc bên dưới; Kiếm Sĩ tận dụng góc hang hẹp của hốc đá để gom cụm 3 quái tung Phần Viêm Trảm diện rộng.
 
 #### Xích Nham Cốc (Lv 12–17) — Hẻm đá phân nhánh & Mạch ngầm phong ấn
 - **Ý đồ không gian & Topology:** Bản đồ có diện tích rộng, đặc trưng bởi hệ thống khe nứt địa chất và các thềm đá bậc cao độ; bố cục blockout tham khảo dùng khoảng **2 nhánh lớn hội tụ (Two Branches Merge, TUNABLE, không khóa tổng nhánh)**. Chi tiết chất liệu đá, ánh sáng sa thạch do [Art](../03-art/art-and-visual-production.md) sở hữu.

@@ -44,6 +44,7 @@ brief + reference đã duyệt → tự vẽ/sửa (AI hỗ trợ nếu cần) �
 ```
 
 - Editable sources bắt đầu ở `art-source/<nhom>/<asset-id>/` khi task đầu tạo file. Riêng nhân vật, nguồn/script dùng chung tại `art/characters/player/source/`, số đo từng bộ tại `art/characters/player/<set>/source/`, nguồn đầu tại `art/characters/head-references/`, cạnh atlas/demo hiện hành theo [mục lục nhân vật](../../art/characters/README.md). Unity PNG ở `apps/client-unity/Assets/GameArt/<nhom>/`; chỉ import output được chọn, không import cả nguồn/reference. Không tạo cây thư mục rỗng để giả có content.
+- **Ngoại lệ đã chốt 2026-11-30:** bộ NPC/item/skill/UI ngoài map đặt tại [art/non-map](../../art/non-map/README.md); master và prompt ở `source/`, bản cắt ở nhóm chức năng. Chủ dự án chọn dùng `art/` thay `art-source/` cho bộ này. Đây là trạng thái chọn artwork, chưa là Unity import/acceptance.
 - Một source master, một PNG được import cho mỗi output; sửa source rồi export đè đúng file. Giữ `.meta` khi rename/move; layout sheet đổi phải kiểm sprite refs. Không export thêm bản “runtime PNG” giống hệt.
 - Nguồn pixel giữ cell/pivot theo Art; không trim từng pose hoặc scale lại character để nhét weapon. JSON export từ Aseprite chỉ là metadata presentation, không chứa luật damage/hit authority.
 - Tạo `source.md` trong nhóm asset được làm để ghi asset IDs, tác giả/người sửa, công cụ/model nếu biết, source/job ID, references/license và export mapping. Không cần manifest/codegen riêng trước asset đầu.

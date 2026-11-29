@@ -16,9 +16,13 @@ Luật liên quan tra ở [mục lục tài liệu](../README.md); kết quả k
 
 ## Trang bị, đồ rơi và kinh tế
 
-## Danh mục — 18 dòng trang bị thường
+<a id="danh-mục--18-dòng-trang-bị-thường"></a>
 
-**Danh mục:** sáu ô trang bị × ba bậc tạo thành **18 dòng**. Vũ khí mỗi bậc có Kiếm và Cung riêng, nên có **21 mẫu thường** (15 món không phải vũ khí + 3 Kiếm + 3 Cung). Thêm Khuyết Nhận Kiếm ở Q3 là **22 ItemDefinition trang bị**. Thức ăn, bình, bí kíp, nguyên liệu và phù được tính riêng; phẩm chất/cường hóa thuộc từng món người chơi sở hữu.
+## Danh mục — 24 dòng trang bị thường
+
+**Danh mục:** tám ô trang bị × ba bậc tạo thành **24 dòng**. Vũ khí mỗi bậc có Kiếm và Cung riêng, nên có **27 mẫu thường** (21 món không phải vũ khí + 3 Kiếm + 3 Cung). Thêm Khuyết Nhận Kiếm ở Q3 là **28 ItemDefinition trang bị**. Thức ăn, bình, bí kíp, nguyên liệu và phù được tính riêng; phẩm chất/cường hóa thuộc từng món người chơi sở hữu.
+
+**Hai slot mới đã duyệt:** `JadeCharm` / Ngọc bội và `SpiritSeal` / Pháp ấn; cùng Weapon, Armor, Pants, Boots, Ring, Necklace thành tám slot. Ngọc bội thiên về HP/DEF, Pháp ấn MP/ACC; cả hai stat/icon-only, chưa gắn hình lên player. Mỗi loại có ba bậc I/II/III theo level band hiện hành. Giá trị chỉ số, giá mua/bán và Tinh Hoa mới **OPEN cho tuning**, không lấy số của slot khác hoặc điền0 để giả đã chốt. Đây là target design, chưa có production ItemDefinitions/evaluator trong Unity.
 
 **Khuyết Nhận Kiếm:** thanh kiếm sắt cũ, lưỡi cùn và mẻ nhẹ. Chỉ là ngoại hình/mô tả, không có durability, gãy vũ khí hay debuff mới. Q3 cấp một lần cho Tân Lữ, **ATK 10**, basic **0,70 s**; quest-only, không mua/bán/rơi/vứt/cường hóa/chuyển giao. Giữ hành vi binding/recovery của tutorial.
 
@@ -28,13 +32,13 @@ Luật liên quan tra ở [mục lục tài liệu](../README.md); kết quả k
 | II — Lăng Vân | Mọi món Lv 11 | Shop Common + II drop; có thể mua/nhặt từ Ong Lv 10 nhưng chưa mặc |
 | III — Huyền Ấn | Mọi món Lv 17 | III drop, không bán shop; Q11 bảo đảm Rare weapon đúng class |
 
-**Tên vũ khí đã chọn:** Bạch Hạc Kiếm / Linh Vũ Cung (I), Trấn Ma Kiếm / Phá Vân Cung (II), Thái Hư Kiếm / Tru Tà Cung (III). Mỗi cây có tên riêng; family chỉ phân bậc, không ép tên vũ khí giống áo/quần. Tên mới không thêm thuộc tính hay hiệu ứng trừ tà/nguyên tố.
+**Tên vũ khí đã chọn:** Bạch Hạc Kiếm / Linh Vũ Cung (I), Trấn Ma Kiếm / Phá Vân Cung (II), Huyền Diễm Kiếm / Tru Tà Cung (III). Mỗi cây có tên riêng; family chỉ phân bậc, không ép tên vũ khí giống áo/quần. Tên mới không thêm thuộc tính hay hiệu ứng trừ tà/nguyên tố.
 
-Tên món dùng Y/Bào/Pháp Y cho áo, Khố cho quần, Ngoa cho giày, Giới cho nhẫn và Liên cho dây chuyền. Nhãn ô trang bị vẫn ghi Áo/Quần/Giày/Nhẫn/Dây chuyền để dễ hiểu. Kim Sang Dược là thuốc hồi Máu dạng bình; Hồi Linh Dịch là chất lỏng hồi Linh lực. Mạch Hương Bính, Ngũ Hương Nhục và Linh Thảo Phạn lần lượt là bánh, thịt và cơm; tên mới không đổi công dụng.
+Tên món dùng Y/Bào/Pháp Y cho áo, Khố cho quần, Ngoa cho giày, Giới cho nhẫn và Liên cho dây chuyền. Nhãn ô trang bị vẫn ghi Áo/Quần/Giày/Nhẫn/Dây chuyền để dễ hiểu. Hồi Nguyên Dịch là thuốc hồi Máu dạng bình; Tụ Linh Dịch là chất lỏng hồi Linh lực. Mạch Hương Bính, Ngũ Hương Nhục và Linh Thảo Phạn lần lượt là bánh, thịt và cơm; tên mới không đổi công dụng.
 
 Off-class weapon bán được nhưng không equip; weapon shop chỉ mua khi đã chọn đúng phái. Nguồn gear theo mob/content, không suy từ tên map. Thanh Phong là tên dòng nhập môn, vũ khí Kiếm dùng lưỡi sắt/thép.
 
-**Vai trò sáu ô trang bị — STRONG DIRECTION:** áo/quần/giày có HP; vũ khí/nhẫn/dây chuyền có MP. Áo ưu tiên HP và DEF; quần tăng HP/DEF vừa phải; giày thêm EVA và tốc chạy. Vũ khí tăng ATK/MP cùng chỉ số phụ theo phái. Nhẫn tăng MP/ACC/chí mạng; dây chuyền tăng MP/EVA và tiện ích. Loại ô trong `ItemDefinition/GearSlot` quyết định chỉ số, không phải vị trí ô trên giao diện.
+**Vai trò tám ô trang bị:** áo/quần/giày/ngọc bội có HP; vũ khí/nhẫn/dây chuyền/pháp ấn có MP. Áo ưu tiên HP và DEF; quần tăng HP/DEF vừa phải; giày thêm EVA và tốc chạy. Vũ khí tăng ATK/MP cùng chỉ số phụ theo phái. Nhẫn tăng MP/ACC/chí mạng; dây chuyền tăng MP/EVA và tiện ích. Loại ô trong `ItemDefinition/GearSlot` quyết định chỉ số, không phải vị trí ô trên giao diện.
 
 **Bảng Common +0 — PROBE BASELINE/TUNABLE (2026-10-06):** HP/MP tăng để thử cadence; ATK/DEF/ACC/EVA/Crit/tốc chạy, giá, nguồn và trần enhance giữ nguyên. Kiếm/Cung cùng bậc có cùng ATK/giá; Kiếm thêm Chí mạng, Cung thêm Chính xác. Shop không bán Uncommon/Rare/Epic. [Playtest](../04-production/playtest-and-balance.md#current-balance-probe) giữ so trước/sau, sustain và biên rarity/enhance.
 
@@ -55,17 +59,23 @@ Off-class weapon bán được nhưng không equip; weapon shop chỉ mua khi đ
 | II — Lăng Vân Ngoa | Giày | HP 28 / DEF 4 / EVA 8 / tốc chạy +2% | 11 / mọi phái | Shop + II drop | 300 / 75 |
 | II — Lăng Vân Giới | Nhẫn | MP 14 / ACC 10 / Crit 1,5% | 11 / mọi phái | Shop + II drop | 320 / 80 |
 | II — Lăng Vân Liên | Dây chuyền | MP 44 / EVA 8 | 11 / mọi phái | Shop + II drop | 330 / 82 |
-| III — Thái Hư Kiếm | Vũ khí Kiếm | ATK 40 / MP 26 / Chí mạng +1,5 điểm % | 17 / Kiếm | III drop / Boss; Q11 Rare nếu chọn Kiếm | Không mua / 450 |
+| III — Huyền Diễm Kiếm | Vũ khí Kiếm | ATK 40 / MP 26 / Chí mạng +1,5 điểm % | 17 / Kiếm | III drop / Boss; Q11 Rare nếu chọn Kiếm | Không mua / 450 |
 | III — Tru Tà Cung | Vũ khí Cung | ATK 40 / MP 26 / ACC 30 | 17 / Cung | III drop / Boss; Q11 Rare nếu chọn Cung | Không mua / 450 |
 | III — Huyền Ấn Pháp Y | Áo giáp | HP 138 / DEF 15 | 17 / mọi phái | III drop / Boss | Không mua / 350 |
 | III — Huyền Ấn Khố | Quần | HP 88 / DEF 9 | 17 / mọi phái | III drop / Boss | Không mua / 275 |
 | III — Huyền Ấn Ngoa | Giày | HP 40 / DEF 6 / EVA 12 / tốc chạy +3% | 17 / mọi phái | III drop / Boss | Không mua / 225 |
 | III — Huyền Ấn Giới | Nhẫn | MP 22 / ACC 15 / Crit 2% | 17 / mọi phái | III drop / Boss | Không mua / 225 |
 | III — Huyền Ấn Liên | Dây chuyền | MP 66 / EVA 12 | 17 / mọi phái | III drop / Boss | Không mua / 225 |
+| I — Thanh Phong Ngọc Bội | Ngọc bội / JadeCharm | HP / DEF — số OPEN | 1 / mọi phái | Target Shop + I drop | OPEN |
+| II — Lăng Vân Ngọc Bội | Ngọc bội / JadeCharm | HP / DEF — số OPEN | 11 / mọi phái | Target Shop + II drop | OPEN |
+| III — Huyền Ấn Ngọc Bội | Ngọc bội / JadeCharm | HP / DEF — số OPEN | 17 / mọi phái | Target III drop | OPEN |
+| I — Thanh Phong Pháp Ấn | Pháp ấn / SpiritSeal | MP / ACC — số OPEN | 1 / mọi phái | Target Shop + I drop | OPEN |
+| II — Lăng Vân Pháp Ấn | Pháp ấn / SpiritSeal | MP / ACC — số OPEN | 11 / mọi phái | Target Shop + II drop | OPEN |
+| III — Huyền Nguyên Pháp Ấn | Pháp ấn / SpiritSeal | MP / ACC — số OPEN | 17 / mọi phái | Target III drop | OPEN |
 
-18 dòng trang bị không buộc thay cả bộ. Vũ khí Rare II +6 đạt **45,47 ATK** và Tinh Hoa I, so Common III +0 là **40 ATK**; đồ II đã đầu tư có thể đáng giữ để chuyển sang III. Nhẫn/dây chuyền đã nâng cũng có thể hơn món III mới chưa nâng. Dây chuyền III bán 225 Vàng, ngang Giày/Nhẫn III.
+24 dòng trang bị không buộc thay cả bộ. Vũ khí Rare II +6 đạt **45,47 ATK** và Tinh Hoa I, so Common III +0 là **40 ATK**; đồ II đã đầu tư có thể đáng giữ để chuyển sang III. Nhẫn/dây chuyền đã nâng cũng có thể hơn món III mới chưa nâng. Dây chuyền III bán 225 Vàng, ngang Giày/Nhẫn III.
 
-Khi rơi trang bị, chọn đều giữa các ô hợp lệ (Nấm Lv 2 / Sói Lv 4 chỉ năm ô không vũ khí; nguồn khác đủ sáu); vũ khí chia đều Kiếm/Cung, không tự ưu tiên phái người nhặt.
+Khi rơi trang bị, chọn đều giữa các ô hợp lệ (Nấm Lv 2 / Sói Lv 4 chỉ bảy ô không vũ khí; nguồn khác đủ tám); vũ khí chia đều Kiếm/Cung, không tự ưu tiên phái người nhặt.
 
 | Ô trang bị | Chỉ số chịu phẩm chất | Tinh Hoa I tại +4 | Tinh Hoa II tại +8 (chỉ bậc III) |
 | --- | --- | --- | --- |
@@ -75,16 +85,18 @@ Khi rơi trang bị, chọn đều giữa các ô hợp lệ (Nấm Lv 2 / Sói 
 | Giày | HP / DEF / EVA; không nhân tốc chạy | +4 né tránh | +1 phòng thủ |
 | Nhẫn | MP / ACC, không nhân Crit | +4 chính xác | +0,5 điểm % chí mạng |
 | Dây chuyền | MP / EVA | +10 linh lực | +4 né tránh |
+| Ngọc bội | HP / DEF | OPEN | OPEN |
+| Pháp ấn | MP / ACC | OPEN | OPEN |
 
-Rarity Common 1 / Uncommon 1,08 / Rare 1,16 / Epic 1,25 nhân primary list trước enhance; Chí mạng gốc của Kiếm/Nhẫn và tốc chạy Giày không nhân. Weapon / Armor / Pants có character visual binding theo [Art owner](../03-art/art-and-visual-production.md#character-visual-binding); gameplay slot và item names giữ nguyên. Boots / Ring / Necklace chỉ đổi stat / icon.
+Rarity Common 1 / Uncommon 1,08 / Rare 1,16 / Epic 1,25 nhân primary list trước enhance; Chí mạng gốc của Kiếm/Nhẫn và tốc chạy Giày không nhân. Weapon / Armor / Pants có character visual binding theo [Art owner](../03-art/art-and-visual-production.md#character-visual-binding); gameplay slot và item names giữ nguyên. Boots / Ring / Necklace / JadeCharm / SpiritSeal chỉ đổi stat / icon.
 
-Full 3 sets chỉ benchmark, không yêu cầu player đổi đồng loạt.
+Full 3 sets chỉ benchmark, không yêu cầu player đổi đồng loạt. Hai slot mới làm tăng ngân sách stat và đổi phân bổ đều từ6→8 slot (nguồn không Weapon từ5→7); cần đo lại TTK/sustain/income tại GEAR-01/LOOT-01 sau tuning. Bảng số cũ không chứng minh cân bằng tám slot; chưa đưa template có stat/price OPEN vào production loot/shop. Không đổi q/category weights để tự bù mà chưa có review.
 
-**Một bảng cường hóa chung cho sáu ô.** Bậc I dùng +0..+4, bậc II +0..+6, bậc III +0..+8; không thể thử bước vượt trần của bậc. Xác suất/chi phí dưới đây là BASELINE để kiểm trong game. Thất bại giữ cấp, vẫn tiêu Vàng và Tinh Thạch; không tụt cấp. Tinh Hoa là lợi ích cố định, thấy trước trong tooltip kể cả khi còn khóa; mở tại +4 và +8, không quay ngẫu nhiên.
+**Một bảng cường hóa chung cho tám ô.** Bậc I dùng +0..+4, bậc II +0..+6, bậc III +0..+8; không thể thử bước vượt trần của bậc. Xác suất/chi phí dưới đây là BASELINE để kiểm trong game. Thất bại giữ cấp, vẫn tiêu Vàng và Huyền Tinh Thạch; không tụt cấp. Tinh Hoa là lợi ích cố định, thấy trước trong tooltip kể cả khi còn khóa; mở tại +4 và +8, không quay ngẫu nhiên.
 
 Cùng cấp + dùng cùng hệ số ở mọi bậc; bậc chỉ đổi chỉ số gốc và trần.
 
-| Cấp đạt | Tỉ lệ thành công | Vàng / lần | Tinh Thạch / lần | Hệ số ATK / HP / MP / DEF | Mốc mở |
+| Cấp đạt | Tỉ lệ thành công | Vàng / lần | Huyền Tinh Thạch / lần | Hệ số ATK / HP / MP / DEF | Mốc mở |
 | --- | ---: | ---: | ---: | ---: | --- |
 | +0 | — | — | — | 1,00 | — |
 | +1 | 100% | 100 | 1 | 1,05 | — |
@@ -112,8 +124,8 @@ Người chơi chọn **đồ nguồn + đồ đích đã sở hữu**, khác in
 
 | Kiểu chuyển | Điều kiện bậc | Cấp đích sau chuyển | Chi phí |
 | --- | --- | --- | --- |
-| Đổi món trong cùng bậc, thường để lên phẩm chất | I→I, II→II hoặc III→III | max(cấp đích, cấp nguồn) | 800 Vàng; không Tinh Thạch |
-| Sang bậc kế tiếp | I→II hoặc II→III; không nhảy I→III | max(cấp đích, cấp nguồn) | 500 Vàng + 2 Tinh Thạch |
+| Đổi món trong cùng bậc, thường để lên phẩm chất | I→I, II→II hoặc III→III | max(cấp đích, cấp nguồn) | 800 Vàng; không Huyền Tinh Thạch |
+| Sang bậc kế tiếp | I→II hoặc II→III; không nhảy I→III | max(cấp đích, cấp nguồn) | 500 Vàng + 2 Huyền Tinh Thạch |
 
 Nếu cấp đích không tăng, từ chối trước khi tiêu gì; cấp chuyển không được vượt trần bậc đích. Đường nâng dễ nhớ: **I +4 → II +4 → II +6 → III +6 → III +8**. Không tạo vật phẩm chuyển giao. Preview nêu nguồn sẽ mất, Vàng/đá, chỉ số đích trước/sau và trạng thái hai Tinh Hoa. Tiêu nguồn, trả chi phí, cập nhật đúng instance đích và lưu cùng một giao dịch; replay/reconnect trả kết quả cũ, không trừ hai lần.
 
@@ -121,7 +133,7 @@ Tinh Hoa luôn tính từ cấp đích sau commit, không copy giá trị cộng
 
 <a id="regular-loot-outcome"></a>
 
-**Luồng đồ rơi — USER-APPROVED direction:** mỗi Normal/Linh non-boss death tạo **0..1 regular physical outcome** trong shared world, không nhiều independent regular channels. Gold/EXP riêng, không tính cap. Roll q có item hay None, nếu có chọn một category trong Material/Potion/Tinh Thạch/Gear rồi payload phù hợp source. Một stack quantity>1 vẫn là một outcome; unique gear quantity1.
+**Luồng đồ rơi — USER-APPROVED direction:** mỗi Normal/Linh non-boss death tạo **0..1 regular physical outcome** trong shared world, không nhiều independent regular channels. Gold/EXP riêng, không tính cap. Roll q có item hay None, nếu có chọn một category trong Material/Potion/Huyền Tinh Thạch/Gear rồi payload phù hợp source. Một stack quantity>1 vẫn là một outcome; unique gear quantity1.
 
 Không dùng fixed-order first-success khiến category cuối bị bias. q/weights/quantities/rarity exact **TUNABLE**, chưa lấy rates cũ làm production weights.
 
@@ -133,7 +145,7 @@ Không dùng fixed-order first-success khiến category cuối bị bias. q/weig
 | Boss Stone | — | — |Guaranteed5–8 |
 | Boss Gear | — | — |Rare40/Epic8/None52%, tối đa1 |
 | Hồi Sinh Phù | — | — |30%,1 |
-| Thỏi Vàng | — | — |Guaranteed3–5, sell250/thỏi |
+| Kim Nguyên Bảo | — | — |Guaranteed3–5, sell250/thỏi |
 | Personal quest RNG | Optional tối đa một món/eligible recipient/active mob-collection objective khi success | Độc lập regular outcome, không shared competition | Q12 credit giữ, không thêm quest loot channel |
 
 Linh Gold guarantee là **reward profile/budget**, không tự minimum1: công thức floor theo contribution/level vẫn có thể cho recipient lượng0. Nếu muốn minimum1 phải review budget riêng (**OPEN**), không đổi rounding. Linh Potion membership là pool direction, exact weight có thể0 hoặc >0 cần tune; không tự suy tier income đã được giữ.
@@ -178,17 +190,17 @@ Material chỉ bán, không crafting; mỗi source/map chọn đúng một mater
 
 | Mob / content | Gear band / slot pool | Potion / Food tier | Material theo map (sell Vàng) | Rarity profile |
 | --- | --- | --- | --- | --- |
-| Nấm Yêu Lv 2 | I / 5 non-weapon | I | Sương Hoa Nguyên: Nấm Sương (2) | Normal / Linh theo variant; Nấm không Linh |
-| Sương Lang Lv 4 | I / 5 non-weapon | I | Sương Hoa Nguyên: Lang Nha (3); Trúc Ảnh Lâm: Trúc Tâm (4) | Normal; không Linh |
-| Trúc Giáp Thú Lv 8 | I / 6 slots | I | Trúc Ảnh Lâm: Trúc Tâm (4) | Normal hoặc Linh |
-| Huyền Nhãn Phong Lv 10 | II / 6 slots | II | Trúc Ảnh Lâm: Phong Dực (4); Bạch Vân Nhai: Vân Thạch (6) | Normal hoặc Linh |
-| Đoạt Mạch Tặc Lv 13 | II / 6 slots | II | Bạch Vân Nhai: Đoạt Mạch Lệnh Bài (6); Xích Nham Cốc: Xích Nham Khoáng (9) | Normal hoặc Linh |
-| Xích Nham Lực Sĩ Lv 16 | II / 6 slots | III | Xích Nham Cốc: Xích Nham Khoáng (9); Cổ Ấn Cấm Địa: Mảnh Cổ Ấn (12) | Normal hoặc Linh |
-| Cổ Ấn Đao Vệ Lv 20 | III / 6 slots | III | Cổ Ấn Cấm Địa: Mảnh Cổ Ấn (12) | Normal hoặc Linh |
-| World Boss Lv 20 | III / 6 slots | III | Thỏi Vàng theo channel table | Boss |
+| Nấm Yêu Lv 2 | I / 7 non-weapon | I | Sương Hoa Nguyên: Nấm Sương (2) | Normal / Linh theo variant; Nấm không Linh |
+| Sương Lang Lv 4 | I / 7 non-weapon | I | Sương Hoa Nguyên: Sương Lang Nha (3); Trúc Ảnh Lâm: Trúc Tâm (4) | Normal; không Linh |
+| Trúc Giáp Thú Lv 8 | I / 8 slots | I | Trúc Ảnh Lâm: Trúc Tâm (4) | Normal hoặc Linh |
+| Huyền Nhãn Phong Lv 10 | II / 8 slots | II | Trúc Ảnh Lâm: Phong Dực (4); Bạch Vân Nhai: Vân Thạch (6) | Normal hoặc Linh |
+| Đoạt Mạch Tặc Lv 13 | II / 8 slots | II | Bạch Vân Nhai: Đoạt Mạch Lệnh Bài (6); Xích Nham Cốc: Xích Nham Khoáng (9) | Normal hoặc Linh |
+| Xích Nham Lực Sĩ Lv 16 | II / 8 slots | III | Xích Nham Cốc: Xích Nham Khoáng (9); Cổ Ấn Cấm Địa: Mảnh Cổ Ấn (12) | Normal hoặc Linh |
+| Cổ Ấn Đao Vệ Lv 20 | III / 8 slots | III | Cổ Ấn Cấm Địa: Mảnh Cổ Ấn (12) | Normal hoặc Linh |
+| World Boss Lv 20 | III / 8 slots | III | Kim Nguyên Bảo theo channel table | Boss |
 | Quest source exceptions | Q3/Q4/Q6/Q7 và restored fragments Q11 là staged/tutorial supply | Theo Quest owner | Q8 Dấu/Q10 Vật Chứng/Q11 material là personal Collect RNG, khác farm material | Mob collection RNG; tutorial/NPC grant deterministic |
 
-Quest evidence không dùng Trade Material đã farm; tooltip material “Vật liệu giao dịch — có thể bán”. Tinh Thạch không có tier riêng. Source Nấm / Sói Lv 4 loại Weapon ở **mọi map**, không dùng MapId để thay slot pool.
+Quest evidence không dùng Trade Material đã farm; tooltip material “Vật liệu giao dịch — có thể bán”. Huyền Tinh Thạch không có tier riêng. Source Nấm / Sói Lv 4 loại Weapon ở **mọi map**, không dùng MapId để thay slot pool.
 
 **Vendor economy — BASELINE / TUNABLE:** ItemDefinition buyPrice optional / sellValue explicit. Rarity sell Common 1 / Uncommon 1,5 / Rare 2 / Epic 3 trên Common sell, floor một lần; enhance không tăng sell / hoàn resource. Các supply khác sell = floor(buy × 0,25); drop-only không fake buyPrice. Shop stock vô hạn.
 
@@ -202,7 +214,7 @@ Ground thường/Linh 60 s, Boss 90 s giữ nguyên; personal quest representati
 
 Turn-in mô phỏng consume đúng collection items rồi merge reward, tính X ô còn thiếu trên net inventory. Thiếu thì báo “Cần X ô trống trong hành trang”, giữ READY_TO_TURN_IN; không consume vật phẩm / trao một phần reward / set Completed. Vàng / EXP / story / Journey không cần slot; retry không nhận lặp.
 
-Yên Thảo bán Food/HP/MP Potion; Bách Luyện bán Common I/II, Tinh Thạch **800 Vàng**, General Sell/Enhance/Transfer và Q4 sample; Mộc An sở hữu Utility Shop Hồi Sinh Phù/Tẩy Mạch Phù cùng Storage40/Rest. Giá/effect hiện hành giữ nguyên. Q9 không gear-exclusive, skip không mất nâng slot. Một tiền tệ Vàng.
+Yên Thảo bán Food/HP/MP Potion; Bách Luyện bán Common I/II, Huyền Tinh Thạch **800 Vàng**, General Sell/Enhance/Transfer và Q4 sample; Mộc An sở hữu Utility Shop Hồi Sinh Phù/Tẩy Mạch Phù cùng Storage40/Rest. Giá/effect hiện hành giữ nguyên. Q9 không gear-exclusive, skip không mất nâng slot. Một tiền tệ Vàng.
 
 Split/Sort-Merge/Discard có UX/policy trong [inventory contract](#inventory-ux-policy), priority theo Roadmap, chưa implementation; gear protection mở rộng vẫn P1.
 
@@ -221,8 +233,8 @@ Nhân vật không tự hồi khi thiếu thức ăn. Thức ăn là nguồn h�
 | Mạch Hương Bính | 1 | Mỗi 2 s +2% HP, +1,5% MP | 150 |
 | Ngũ Hương Nhục | 10 | Mỗi 2 s +3% HP, +2% MP | 400 |
 | Linh Thảo Phạn | 15 | Mỗi 2 s +4% HP, +2,5% MP **BASELINE / TUNABLE** | 700 |
-| Kim Sang Dược I / II / III | 1 / 10 / 15 | Instant 30 / 45 / 60% MaxHP | 80 / 220 / 480 |
-| Hồi Linh Dịch I / II / III | 1 / 10 / 15 | Instant 30 / 45 / 60% MaxMP | 80 / 220 / 480 |
+| Hồi Nguyên Dịch I / II / III | 1 / 10 / 15 | Instant 30 / 45 / 60% MaxHP | 80 / 220 / 480 |
+| Tụ Linh Dịch I / II / III | 1 / 10 / 15 | Instant 30 / 45 / 60% MaxMP | 80 / 220 / 480 |
 | Hồi Sinh Phù | 1 | Tại chỗ 50% HP / MP + 2 s invulnerable | 1.000 |
 | Hồi Thành Phù | P1 | Cast 3 s về làng; damage hủy cast | 150 |
 | Na Di Phù | P1, hướng tạm chốt | Dịch chuyển nhanh tới vùng đã mở; dùng không giới hạn khi còn hạn | Chưa chốt |
@@ -243,7 +255,7 @@ Với cược 1.000 mỗi người: pot 2.000; thắng nhận 1.800, phí 200; h
 
 **Chọn bình nhanh:** QuickHP/QuickMP dùng bình bậc thấp nhất đang có, đủ cấp dùng và đủ bù lượng HP/MP thiếu. Nếu không bình nào đủ bù, chọn bậc cao nhất hợp lệ. Máy chủ kiểm túi, cấp, số lượng và hồi chiêu; nhân vật đã chết hoặc đã đầy thì từ chối và không tiêu bình.
 
-**Ngoại lệ hướng dẫn Q6:** khi hướng dẫn dùng bình MP đã bắt đầu nhưng chưa hoàn thành, QuickMP ưu tiên Hồi Linh Dịch I dự trữ Q6 nếu còn dùng được. Uống bất kỳ bình MP hợp lệ nào cũng hoàn thành hướng dẫn; sau đó dùng quy tắc chọn bậc chung. Bình dự trữ chỉ được cấp một lần. Hướng dẫn này không chặn trả Q6 hoặc mở map; [chi tiết trạng thái](quests-and-narrative.md#mp-potion-onboarding) dành cho triển khai.
+**Ngoại lệ hướng dẫn Q6:** khi hướng dẫn dùng bình MP đã bắt đầu nhưng chưa hoàn thành, QuickMP ưu tiên Tụ Linh Dịch I dự trữ Q6 nếu còn dùng được. Uống bất kỳ bình MP hợp lệ nào cũng hoàn thành hướng dẫn; sau đó dùng quy tắc chọn bậc chung. Bình dự trữ chỉ được cấp một lần. Hướng dẫn này không chặn trả Q6 hoặc mở map; [chi tiết trạng thái](quests-and-narrative.md#mp-potion-onboarding) dành cho triển khai.
 
 **Dùng thức ăn:** chọn bậc cao nhất hợp lệ; món mới thay hiệu ứng cũ và đặt lại thời hạn 10 phút, không cộng dồn. QuickHP/QuickMP chỉ dùng bình, không chọn kỹ năng.
 
@@ -279,13 +291,15 @@ Mỗi natural Linh life dùng một death budget theo profile; quest không forc
 
 <a id="a03--quyết-định-liên-quan"></a>
 
-## A03 — Vai trò sáu ô trang bị
+<a id="a03--vai-trò-sáu-ô-trang-bị"></a>
 
-**A03 Boots** — Giữ stat-only P0; footwear mỹ thuật thuộc [Lower Visual Set](../03-art/art-and-visual-production.md#character-visual-binding), không bind theo Boots item. Kiểm đủ sáu ô, icon và evaluator HP/MP.
+## A03 — Vai trò tám ô trang bị
 
-**A03** — GEAR-01 / BAL-01 / LOOT-01: sáu slots, Boots stat-only; không thêm world visual riêng P0.
+**A03 Boots** — Giữ stat-only P0; footwear mỹ thuật thuộc [Lower Visual Set](../03-art/art-and-visual-production.md#character-visual-binding), không bind theo Boots item. Kiểm đủ tám ô, icon và evaluator HP/MP.
 
-Mọi loại Kim Sang Dược dùng chung **hồi chiêu HP 8 s**; mọi loại Hồi Linh Dịch dùng chung **hồi chiêu MP 8 s**. Hai nhóm **tách nhau**: dùng HP không khóa MP và ngược lại. Không có hồi chiêu riêng từng bậc bình.
+**A03** — GEAR-01 / BAL-01 / LOOT-01: tám slots, Boots/JadeCharm/SpiritSeal stat-only; không thêm world visual riêng P0.
+
+Mọi loại Hồi Nguyên Dịch dùng chung **hồi chiêu HP 8 s**; mọi loại Tụ Linh Dịch dùng chung **hồi chiêu MP 8 s**. Hai nhóm **tách nhau**: dùng HP không khóa MP và ngược lại. Không có hồi chiêu riêng từng bậc bình.
 
 Tẩy Mạch Phù: 1.200 Vàng tại Mộc An, stock vô hạn. Gameplay reset giữ class/level/gear/quest/learned skills theo Combat owner.
 
@@ -321,7 +335,9 @@ Stack identity còn sống ổn định; khi merge, receipt ánh xạ entitlemen
 - **Persistence:** Quantity/location/binding
 - **Server owner:** Inventory mutation; Use handler riêng
 
-### Stackable material/Tinh Thạch/Thỏi
+<a id="stackable-materialtinh-thạchthỏi"></a>
+
+### Stackable material/Huyền Tinh Thạch/Thỏi
 
 - **Chiếm ô?:** Có
 - **Chồng vật phẩm:** Compatible, technical bound
@@ -432,7 +448,7 @@ Một Shop UI Buy/Sell đọc catalog và capabilities của NPC, không mỗi N
 | NPC | Buy catalog P0 | Sell capability BASELINE | Other services |
 | --- | --- | --- | --- |
 | Yên Thảo | Ba Food + HP I/II/III + MP I/II/III; không Hồi Sinh/Tẩy Mạch | Chính các consumables Food/HP/MP sellable theo hiện hành; bag khác vẫn hiện nhưng disabled reason “Bán tại Bách Luyện” | Q5/Talk và tư vấn hồi phục thông thường; không thêm paid heal mới |
-| Bách Luyện | Common I/II theo class/equip gates + Tinh Thạch800; III/Khuyết Nhận Kiếm/manual không shop buy | **General Sell** mọi unequipped bag item sellable theo policy, cả materials/drop-only/consumables; quest-bound cấm. Q4 exact sample/step riêng | Enhance/Transfer/Q3/Q4/Q7; không Hoán Chuyển duplicate |
+| Bách Luyện | Common I/II theo class/equip gates + Huyền Tinh Thạch800; III/Khuyết Nhận Kiếm/manual không shop buy | **General Sell** mọi unequipped bag item sellable theo policy, cả materials/drop-only/consumables; quest-bound cấm. Q4 exact sample/step riêng | Enhance/Transfer/Q3/Q4/Q7; không Hoán Chuyển duplicate |
 | Mộc An | **Hồi Sinh Phù1000 + Tẩy Mạch Phù1200**; stock vô hạn/effect/cooldown giữ hiện hành | Chỉ hai utility sellable theo explicit sellValue/current quarter-price rule; mọi item khác disabled reason ở Sell | Storage40/Rest full; dùng Tẩy Mạch vẫn inventory Use handler theo Combat, không hai reset services |
 | Lâm Bá/hai mentors/Hạo Vũ | Không item vendor mới; manuals chỉ quest grants | Không General Sell | Theo NPC owner |
 

@@ -1,0 +1,1063 @@
+{
+  "status": "Selected artwork, lossless cell crops; margins retained; not Unity-native size/PPU/slicing acceptance",
+  "id_policy": "art_id is an artwork key; runtime_id null means unassigned, not a new gameplay ID",
+  "entries": [
+    {
+      "art_id": "ITM-EQ-001",
+      "display_name": "Khuyết Nhận Kiếm",
+      "group": "equipment",
+      "file": "items/equipment/ITM-EQ-001_khuyet-nhan-kiem.png",
+      "source": "source/equipment.png",
+      "source_rect_xyxy": [
+        0,
+        0,
+        309,
+        318
+      ],
+      "sha256": "48c9aac4900ae25f4002c2ee8a3255d3d11176358aa46bfbf8cc52f0906dba43",
+      "runtime_id": null
+    },
+    {
+      "art_id": "ITM-EQ-002",
+      "display_name": "Bạch Hạc Kiếm",
+      "group": "equipment",
+      "file": "items/equipment/ITM-EQ-002_bach-hac-kiem.png",
+      "source": "source/equipment.png",
+      "source_rect_xyxy": [
+        309,
+        0,
+        618,
+        318
+      ],
+      "sha256": "707edf0c9284606f2c6efb0107225fc40b4815a7acbda1aa701fb2a8565a0968",
+      "runtime_id": null
+    },
+    {
+      "art_id": "ITM-EQ-003",
+      "display_name": "Trấn Ma Kiếm",
+      "group": "equipment",
+      "file": "items/equipment/ITM-EQ-003_tran-ma-kiem.png",
+      "source": "source/equipment.png",
+      "source_rect_xyxy": [
+        618,
+        0,
+        928,
+        318
+      ],
+      "sha256": "9bac723e6a820fd8af2d7a88443aa4f55d26a1509b0292a3537855876320d660",
+      "runtime_id": null
+    },
+    {
+      "art_id": "ITM-EQ-004",
+      "display_name": "Huyền Diễm Kiếm",
+      "group": "equipment",
+      "file": "items/equipment/ITM-EQ-004_huyen-diem-kiem.png",
+      "source": "source/equipment.png",
+      "source_rect_xyxy": [
+        928,
+        0,
+        1237,
+        318
+      ],
+      "sha256": "151bd25fa0c71768f1ab38305c2624a6a151bf64cc94802f8da205aa5ecf3e15",
+      "runtime_id": null
+    },
+    {
+      "art_id": "ITM-EQ-005",
+      "display_name": "Linh Vũ Cung",
+      "group": "equipment",
+      "file": "items/equipment/ITM-EQ-005_linh-vu-cung.png",
+      "source": "source/equipment.png",
+      "source_rect_xyxy": [
+        0,
+        318,
+        309,
+        636
+      ],
+      "sha256": "a352ad52b78f4f4680d4ee7643be68b41d5fc059e9d9f473ef008131709d7d94",
+      "runtime_id": null
+    },
+    {
+      "art_id": "ITM-EQ-006",
+      "display_name": "Phá Vân Cung",
+      "group": "equipment",
+      "file": "items/equipment/ITM-EQ-006_pha-van-cung.png",
+      "source": "source/equipment.png",
+      "source_rect_xyxy": [
+        309,
+        318,
+        618,
+        636
+      ],
+      "sha256": "4c4b9d2bdac2f31e1b140d3edfdf523a8ecf99deed938c12d80d55b1c19bda9d",
+      "runtime_id": null
+    },
+    {
+      "art_id": "ITM-EQ-007",
+      "display_name": "Tru Tà Cung",
+      "group": "equipment",
+      "file": "items/equipment/ITM-EQ-007_tru-ta-cung.png",
+      "source": "source/equipment.png",
+      "source_rect_xyxy": [
+        618,
+        318,
+        928,
+        636
+      ],
+      "sha256": "1cb63509b181cfcbcc4b130cc911f4424c477f8459c71b00a1cbc8f021b944c9",
+      "runtime_id": null
+    },
+    {
+      "art_id": "ITM-EQ-011",
+      "display_name": "Thanh Phong Giới",
+      "group": "equipment",
+      "file": "items/equipment/ITM-EQ-011_thanh-phong-gioi.png",
+      "source": "source/equipment.png",
+      "source_rect_xyxy": [
+        618,
+        640,
+        928,
+        890
+      ],
+      "sha256": "c17fe2693882d56b9ed1447f1348ac17e28fe9b14a0ab2a0a66bc76772dd3e03",
+      "runtime_id": null
+    },
+    {
+      "art_id": "ITM-EQ-012",
+      "display_name": "Lăng Vân Giới",
+      "group": "equipment",
+      "file": "items/equipment/ITM-EQ-012_lang-van-gioi.png",
+      "source": "source/equipment.png",
+      "source_rect_xyxy": [
+        928,
+        640,
+        1237,
+        890
+      ],
+      "sha256": "63e81a2535637062d950cfb06ae01994c0a3f30f48d50518a42d6e80c33ef38e",
+      "runtime_id": null
+    },
+    {
+      "art_id": "ITM-EQ-013",
+      "display_name": "Huyền Ấn Giới",
+      "group": "equipment",
+      "file": "items/equipment/ITM-EQ-013_huyen-an-gioi.png",
+      "source": "source/equipment.png",
+      "source_rect_xyxy": [
+        0,
+        895,
+        309,
+        1240
+      ],
+      "sha256": "6e71f5824a4e27e0b8658220fc32ca294f7b4f6d803d19fb7536352d2aa0cf91",
+      "runtime_id": null
+    },
+    {
+      "art_id": "ITM-EQ-014",
+      "display_name": "Thanh Phong Liên",
+      "group": "equipment",
+      "file": "items/equipment/ITM-EQ-014_thanh-phong-lien.png",
+      "source": "source/equipment.png",
+      "source_rect_xyxy": [
+        309,
+        895,
+        618,
+        1240
+      ],
+      "sha256": "0ba9baca042ce35cfea988aa244a8fea2de525588c8d5ce3b7655ded98976492",
+      "runtime_id": null
+    },
+    {
+      "art_id": "ITM-EQ-015",
+      "display_name": "Lăng Vân Liên",
+      "group": "equipment",
+      "file": "items/equipment/ITM-EQ-015_lang-van-lien.png",
+      "source": "source/equipment.png",
+      "source_rect_xyxy": [
+        618,
+        895,
+        928,
+        1240
+      ],
+      "sha256": "e36b6a58c0b1e12e36ece9c98835a23890af5955bc29015920087adbe7293cc1",
+      "runtime_id": null
+    },
+    {
+      "art_id": "ITM-EQ-016",
+      "display_name": "Huyền Ấn Liên",
+      "group": "equipment",
+      "file": "items/equipment/ITM-EQ-016_huyen-an-lien.png",
+      "source": "source/equipment.png",
+      "source_rect_xyxy": [
+        928,
+        895,
+        1237,
+        1240
+      ],
+      "sha256": "77f98fae0fe1a983f3709015360ac8797692fd83facfd6bed6e13cd3dac2be3b",
+      "runtime_id": null
+    },
+    {
+      "art_id": "ITM-SUP-001",
+      "display_name": "Mạch Hương Bính",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-001_mach-huong-binh.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        0,
+        0,
+        237,
+        237
+      ],
+      "sha256": "c115b333b65414cc2eca7ab5ea81dffb519f3eb3a0f3d7a6817631f1ae14fd10",
+      "runtime_id": null
+    },
+    {
+      "art_id": "ITM-SUP-002",
+      "display_name": "Ngũ Hương Nhục",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-002_ngu-huong-nhuc.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        237,
+        0,
+        474,
+        237
+      ],
+      "sha256": "fe5d43c1f50e88112bdd2f9cff1f06fbdf0b6dc7a5816b1d268991b6f8efc42b",
+      "runtime_id": null
+    },
+    {
+      "art_id": "ITM-SUP-003",
+      "display_name": "Linh Thảo Phạn",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-003_linh-thao-phan.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        474,
+        0,
+        711,
+        237
+      ],
+      "sha256": "2db3044929fccbf3acd9a71ea006bd0e85a65ca6fb835cb828a3f964da89b417",
+      "runtime_id": null
+    },
+    {
+      "art_id": "ITM-SUP-004",
+      "display_name": "Hồi Nguyên Dịch I",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-004_hoi-nguyen-dich-i.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        711,
+        0,
+        948,
+        237
+      ],
+      "sha256": "1917880a27a761f48f4b19f148fe05aa0e76d69cab8ffd8e26dfe63677174728",
+      "runtime_id": null
+    },
+    {
+      "art_id": "ITM-SUP-005",
+      "display_name": "Hồi Nguyên Dịch II",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-005_hoi-nguyen-dich-ii.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        948,
+        0,
+        1185,
+        237
+      ],
+      "sha256": "e516da8845377fc5b70cc8d3fc126fee8f5287abedf6c883955f2f7e1b4358c5",
+      "runtime_id": null
+    },
+    {
+      "art_id": "ITM-SUP-006",
+      "display_name": "Hồi Nguyên Dịch III",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-006_hoi-nguyen-dich-iii.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        1185,
+        0,
+        1422,
+        237
+      ],
+      "sha256": "4ed8ef99cac668fbd6a270b324a4f5f8779c9947d9936a8262aa30f046ef704b",
+      "runtime_id": null
+    },
+    {
+      "art_id": "ITM-SUP-007",
+      "display_name": "Tụ Linh Dịch I",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-007_tu-linh-dich-i.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        1422,
+        0,
+        1659,
+        237
+      ],
+      "sha256": "2962a6a24c62937f42a0dda63278c05782afd0d7c102088e538912fdbd3a5b20",
+      "runtime_id": null
+    },
+    {
+      "art_id": "ITM-SUP-008",
+      "display_name": "Tụ Linh Dịch II",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-008_tu-linh-dich-ii.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        0,
+        237,
+        237,
+        474
+      ],
+      "sha256": "66628043c3d0cf17391afe30c8f4dc76e10a592798029bd2ca16a2b51b8cc832",
+      "runtime_id": null
+    },
+    {
+      "art_id": "ITM-SUP-009",
+      "display_name": "Tụ Linh Dịch III",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-009_tu-linh-dich-iii.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        237,
+        237,
+        474,
+        474
+      ],
+      "sha256": "42fef407c2702ba626d1f0ee0b3df756d40a5ba2ab08257283186fb2b15cad41",
+      "runtime_id": null
+    },
+    {
+      "art_id": "ITM-SUP-010",
+      "display_name": "Hồi Sinh Phù",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-010_hoi-sinh-phu.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        474,
+        237,
+        711,
+        474
+      ],
+      "sha256": "7a7f5fc1a1b7163f40cef45a7a33c7dfd5ab440adb6877714aea1539ae2f3bf1",
+      "runtime_id": null
+    },
+    {
+      "art_id": "ITM-SUP-011",
+      "display_name": "Tẩy Mạch Phù",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-011_tay-mach-phu.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        711,
+        237,
+        948,
+        474
+      ],
+      "sha256": "8b128029b97ed4a40f12a160b8ebd034b84535d8e71bc0ed9567862082b09466",
+      "runtime_id": null
+    },
+    {
+      "art_id": "ITM-SUP-012",
+      "display_name": "Huyền Tinh Thạch",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-012_huyen-tinh-thach.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        948,
+        237,
+        1185,
+        474
+      ],
+      "sha256": "89e4de12075368708855a5f65511e8e0782892771a46bddaffab3eb145f4e08f",
+      "runtime_id": null
+    },
+    {
+      "art_id": "ITM-SUP-013",
+      "display_name": "Nấm Sương",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-013_nam-suong.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        1185,
+        237,
+        1422,
+        474
+      ],
+      "sha256": "8405c052cee02d944d8fd13992c07ae40842cc113e897e5e4951d7f203378d69",
+      "runtime_id": null
+    },
+    {
+      "art_id": "ITM-SUP-014",
+      "display_name": "Sương Lang Nha",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-014_suong-lang-nha.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        1422,
+        237,
+        1659,
+        474
+      ],
+      "sha256": "edd3b39a47f9d69a40a62920fdd74629a084277e42f8865e57a2f8dc6e092a35",
+      "runtime_id": null
+    },
+    {
+      "art_id": "ITM-SUP-015",
+      "display_name": "Trúc Tâm",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-015_truc-tam.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        0,
+        474,
+        237,
+        711
+      ],
+      "sha256": "9b67a0ff17ec3c12009c756ba30d9e951f0d93e522f18b5f45a8830aa8f03b8f",
+      "runtime_id": null
+    },
+    {
+      "art_id": "ITM-SUP-016",
+      "display_name": "Phong Dực",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-016_phong-duc.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        237,
+        474,
+        474,
+        711
+      ],
+      "sha256": "9c0b33d69ef6186fa254aba831063d629142e2e5b2f30e14c3610900382e8987",
+      "runtime_id": null
+    },
+    {
+      "art_id": "ITM-SUP-017",
+      "display_name": "Vân Thạch",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-017_van-thach.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        474,
+        474,
+        711,
+        711
+      ],
+      "sha256": "a708353b07d39c7f56f6954de0aa86022b87f62b2f0c0871282fdd3b7364f6aa",
+      "runtime_id": null
+    },
+    {
+      "art_id": "ITM-SUP-018",
+      "display_name": "Đoạt Mạch Lệnh Bài",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-018_doat-mach-lenh-bai.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        711,
+        474,
+        948,
+        711
+      ],
+      "sha256": "753674e8114ac69a0b4284894f8f73411c965be14c971d5ca5cc152da52cb47b",
+      "runtime_id": null
+    },
+    {
+      "art_id": "ITM-SUP-019",
+      "display_name": "Xích Nham Khoáng",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-019_xich-nham-khoang.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        948,
+        474,
+        1185,
+        711
+      ],
+      "sha256": "007a55749c46e4cf9487e3cfd10b61efcf86df08da0a3fd6d8060a62a094e0de",
+      "runtime_id": null
+    },
+    {
+      "art_id": "ITM-SUP-020",
+      "display_name": "Mảnh Cổ Ấn",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-020_manh-co-an.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        1185,
+        474,
+        1422,
+        711
+      ],
+      "sha256": "fa56d17cf4905b624cfa87cac2454ab90283b66217921292a9e1ab0e789937d5",
+      "runtime_id": null
+    },
+    {
+      "art_id": "ITM-SUP-021",
+      "display_name": "Kim Nguyên Bảo",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-021_kim-nguyen-bao.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        1422,
+        474,
+        1659,
+        711
+      ],
+      "sha256": "e46c978f213a335260d68b69be22be612dda1385b9c73d8a288f2ae41b04c38c",
+      "runtime_id": null
+    },
+    {
+      "art_id": "ITM-SUP-022",
+      "display_name": "Thanh Phong Kiếm Phổ",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-022_thanh-phong-kiem-pho.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        0,
+        711,
+        237,
+        948
+      ],
+      "sha256": "eb2bd30f47aa4e1ecb2b6a50eb9c297a072aa2a90a68078e3f220610fb905404",
+      "runtime_id": null
+    },
+    {
+      "art_id": "ITM-SUP-023",
+      "display_name": "Phần Viêm Kiếm Phổ",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-023_phan-viem-kiem-pho.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        237,
+        711,
+        474,
+        948
+      ],
+      "sha256": "2b57e8233e5487355c92eddf8eb724cbd394e66adec7537be7804810cb910036",
+      "runtime_id": null
+    },
+    {
+      "art_id": "ITM-SUP-024",
+      "display_name": "Thiên Cương Kiếm Quyết",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-024_thien-cuong-kiem-quyet.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        474,
+        711,
+        711,
+        948
+      ],
+      "sha256": "172c36fa82c8f24d7dbd29edb1670ad843bca1c3692b9c59feba47ec5a1a8993",
+      "runtime_id": null
+    },
+    {
+      "art_id": "ITM-SUP-025",
+      "display_name": "Linh Vũ Cung Phổ",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-025_linh-vu-cung-pho.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        710,
+        711,
+        925,
+        928
+      ],
+      "sha256": "9c2d8fcb4477c7bc4a7b71e5573bb7c3d9a8dae348167a87c2f7f7fa3babc52f",
+      "runtime_id": null
+    },
+    {
+      "art_id": "ITM-SUP-026",
+      "display_name": "Tam Tinh Cung Phổ",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-026_tam-tinh-cung-pho.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        947,
+        711,
+        1160,
+        928
+      ],
+      "sha256": "a76095ae94fcbccf0f4d7f694720c39577a652e9842c6112ca075244f806f54d",
+      "runtime_id": null
+    },
+    {
+      "art_id": "ITM-SUP-027",
+      "display_name": "Huyền Băng Tiễn Quyết",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-027_huyen-bang-tien-quyet.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        1185,
+        711,
+        1422,
+        948
+      ],
+      "sha256": "3a79188089f0aab598c82793c808666f7c1b6ee8d178f9c071f6d7a52fd6a54c",
+      "runtime_id": null
+    },
+    {
+      "art_id": "ITM-SUP-028",
+      "display_name": "Vải Bọc Chuôi",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-028_vai-boc-chuoi.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        1422,
+        711,
+        1659,
+        948
+      ],
+      "sha256": "d4216119db2cb9b20955d5b2cb5907bbf45df669880085ffa0e43bc19f0524b1",
+      "runtime_id": "item_q2_grip_wrap"
+    },
+    {
+      "art_id": "SKILL-001",
+      "display_name": "Chém thường Tân Lữ",
+      "group": "skill_icons",
+      "file": "skills/icons/SKILL-001_chem-thuong-tan-lu.png",
+      "source": "source/skill-icons.png",
+      "source_rect_xyxy": [
+        0,
+        0,
+        307,
+        341
+      ],
+      "sha256": "9bf08814779f9edfce3b60f3b9f848dc7da0cbc31755936cfb67d42d99dce516",
+      "runtime_id": null,
+      "selected_nso_paint": 0
+    },
+    {
+      "art_id": "SKILL-002",
+      "display_name": "Thanh Phong Trảm",
+      "group": "skill_icons",
+      "file": "skills/icons/SKILL-002_thanh-phong-tram.png",
+      "source": "source/skill-icons.png",
+      "source_rect_xyxy": [
+        307,
+        0,
+        614,
+        341
+      ],
+      "sha256": "5a032fbe269059819995d7b71ef6593528461dfdba7c5e68f0458b03e3c970e5",
+      "runtime_id": null,
+      "selected_nso_paint": 1
+    },
+    {
+      "art_id": "SKILL-003",
+      "display_name": "Phần Viêm Trảm",
+      "group": "skill_icons",
+      "file": "skills/icons/SKILL-003_phan-viem-tram.png",
+      "source": "source/skill-icons.png",
+      "source_rect_xyxy": [
+        614,
+        0,
+        922,
+        341
+      ],
+      "sha256": "b8611f9b20b2bc1ca7f3cc8df6f554a6bd57697af05d6bede3172dbb34400e55",
+      "runtime_id": null,
+      "selected_nso_paint": 46
+    },
+    {
+      "art_id": "SKILL-004",
+      "display_name": "Thiên Cương Kiếm Khí",
+      "group": "skill_icons",
+      "file": "skills/icons/SKILL-004_thien-cuong-kiem-khi.png",
+      "source": "source/skill-icons.png",
+      "source_rect_xyxy": [
+        922,
+        0,
+        1229,
+        341
+      ],
+      "sha256": "aa449ba5b040e03737d591dc8867f994504200fd70a9fe5cb7c624c597b63e0f",
+      "runtime_id": null,
+      "selected_nso_paint": 64
+    },
+    {
+      "art_id": "SKILL-005",
+      "display_name": "Linh Vũ Tiễn",
+      "group": "skill_icons",
+      "file": "skills/icons/SKILL-005_linh-vu-tien.png",
+      "source": "source/skill-icons.png",
+      "source_rect_xyxy": [
+        1229,
+        0,
+        1536,
+        341
+      ],
+      "sha256": "c6da1347b438628e0793365dcb72efcd1ba0b960a7d597cbe73514b69cba4429",
+      "runtime_id": null,
+      "selected_nso_paint": 17
+    },
+    {
+      "art_id": "SKILL-006",
+      "display_name": "Tam Tinh Tiễn",
+      "group": "skill_icons",
+      "file": "skills/icons/SKILL-006_tam-tinh-tien.png",
+      "source": "source/skill-icons.png",
+      "source_rect_xyxy": [
+        0,
+        341,
+        307,
+        683
+      ],
+      "sha256": "3663b5d7d658b54f8a7ed5e4fc32df7333dde350944d0bd398de805cb8c90ce5",
+      "runtime_id": null,
+      "selected_nso_paint": 61
+    },
+    {
+      "art_id": "SKILL-007",
+      "display_name": "Huyền Băng Tiễn",
+      "group": "skill_icons",
+      "file": "skills/icons/SKILL-007_huyen-bang-tien.png",
+      "source": "source/skill-icons.png",
+      "source_rect_xyxy": [
+        307,
+        341,
+        614,
+        683
+      ],
+      "sha256": "32dec4107560aa8b5353a7620465816874977862ceeb95cc5ce29bd2fe74a1b5",
+      "runtime_id": null,
+      "selected_nso_paint": 67
+    },
+    {
+      "art_id": "SKILL-008",
+      "display_name": "Kiếm Cốt",
+      "group": "skill_icons",
+      "file": "skills/icons/SKILL-008_kiem-cot.png",
+      "source": "source/skill-icons.png",
+      "source_rect_xyxy": [
+        614,
+        341,
+        922,
+        683
+      ],
+      "sha256": "2e06e91421d7da52edd416d673cff75a824f4052b62bcc949f6d268831c1f7bf",
+      "runtime_id": null
+    },
+    {
+      "art_id": "SKILL-009",
+      "display_name": "Kiếm Ý",
+      "group": "skill_icons",
+      "file": "skills/icons/SKILL-009_kiem-y.png",
+      "source": "source/skill-icons.png",
+      "source_rect_xyxy": [
+        922,
+        341,
+        1229,
+        683
+      ],
+      "sha256": "ef47ab1cf4e0c2cd0cc3afb18165cbaa1e9be93e2b50a009c8a2ad19f336ed7e",
+      "runtime_id": null
+    },
+    {
+      "art_id": "SKILL-010",
+      "display_name": "Linh Mục",
+      "group": "skill_icons",
+      "file": "skills/icons/SKILL-010_linh-muc.png",
+      "source": "source/skill-icons.png",
+      "source_rect_xyxy": [
+        1229,
+        341,
+        1536,
+        683
+      ],
+      "sha256": "d232c349e7fd9a7449fa91121311b8c7888c54697dcd3e35a96900e7aedf01b8",
+      "runtime_id": null
+    },
+    {
+      "art_id": "SKILL-011",
+      "display_name": "Xuyên Dương",
+      "group": "skill_icons",
+      "file": "skills/icons/SKILL-011_xuyen-duong.png",
+      "source": "source/skill-icons.png",
+      "source_rect_xyxy": [
+        0,
+        683,
+        307,
+        1024
+      ],
+      "sha256": "b25f3dbb7d26799a54f6daf8d98e8ab12e751619a5b81b8a798f60e4d04ded44",
+      "runtime_id": null
+    },
+    {
+      "art_id": "SKILL-012",
+      "display_name": "Bỏng",
+      "group": "skill_icons",
+      "file": "skills/icons/SKILL-012_bong.png",
+      "source": "source/skill-icons.png",
+      "source_rect_xyxy": [
+        307,
+        683,
+        614,
+        1024
+      ],
+      "sha256": "95930967b600dcbcef8ffb60850f259234224117635864590d389ace675a2b19",
+      "runtime_id": null
+    },
+    {
+      "art_id": "SKILL-013",
+      "display_name": "Đóng Băng",
+      "group": "skill_icons",
+      "file": "skills/icons/SKILL-013_dong-bang.png",
+      "source": "source/skill-icons.png",
+      "source_rect_xyxy": [
+        614,
+        683,
+        922,
+        1024
+      ],
+      "sha256": "2b7ecf2be0dbbcc72dbbe3199163305c88e3c9102e912fe9c805ede406eaf800",
+      "runtime_id": null
+    },
+    {
+      "art_id": "SKILL-014",
+      "display_name": "Làm Chậm",
+      "group": "skill_icons",
+      "file": "skills/icons/SKILL-014_lam-cham.png",
+      "source": "source/skill-icons.png",
+      "source_rect_xyxy": [
+        922,
+        683,
+        1229,
+        1024
+      ],
+      "sha256": "ba385117fb0474bc1d60f5f1aa22b78d69d16c838d2681d0db8dff0b73914c79",
+      "runtime_id": null
+    },
+    {
+      "art_id": "SKILL-015",
+      "display_name": "Vàng",
+      "group": "skill_icons",
+      "file": "skills/icons/SKILL-015_vang.png",
+      "source": "source/skill-icons.png",
+      "source_rect_xyxy": [
+        1229,
+        683,
+        1536,
+        1024
+      ],
+      "sha256": "9ab98d1a82f28d0009f130a1ae99fae0ab40834c516d17edf8a0622a435cbed8",
+      "runtime_id": null
+    },
+    {
+      "art_id": "QUEST-001",
+      "display_name": "Dấu Trọc Khí — Q8, visual study",
+      "group": "quest_studies",
+      "file": "items/quest-studies/QUEST-001_dau-troc-khi-q8-visual-study.png",
+      "source": "source/quest.png",
+      "source_rect_xyxy": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "sha256": "2385671d0b55f9093952a86c05c76f07405782d34f44e64aefb9555eefd9e4ce",
+      "runtime_id": null
+    },
+    {
+      "art_id": "QUEST-002",
+      "display_name": "Vật Chứng — Q10, visual study",
+      "group": "quest_studies",
+      "file": "items/quest-studies/QUEST-002_vat-chung-q10-visual-study.png",
+      "source": "source/quest.png",
+      "source_rect_xyxy": [
+        512,
+        0,
+        1024,
+        512
+      ],
+      "sha256": "9afbd2585071ccda2bdb0a838c4d31b63231618496ade9b88b68cacc121e55db",
+      "runtime_id": null
+    },
+    {
+      "art_id": "QUEST-003",
+      "display_name": "Nguyên liệu phục hồi Q11 — tên chưa chốt",
+      "group": "quest_studies",
+      "file": "items/quest-studies/QUEST-003_nguyen-lieu-phuc-hoi-q11-ten-chua-chot.png",
+      "source": "source/quest.png",
+      "source_rect_xyxy": [
+        1024,
+        0,
+        1536,
+        512
+      ],
+      "sha256": "4d9e2acfb0d8f0c434c376ce174ba7311dd75b30e71880fbd18c28ae7d99b9e5",
+      "runtime_id": null
+    },
+    {
+      "art_id": "QUEST-004",
+      "display_name": "Mảnh ấn phục hồi Q11 — candidate A",
+      "group": "quest_studies",
+      "file": "items/quest-studies/QUEST-004_manh-an-phuc-hoi-q11-candidate-a.png",
+      "source": "source/quest.png",
+      "source_rect_xyxy": [
+        0,
+        512,
+        512,
+        1024
+      ],
+      "sha256": "436d7ecef6077f8bdcac93f4323d6ac38232b406c1be1a54b71da93dcc96090e",
+      "runtime_id": null
+    },
+    {
+      "art_id": "QUEST-005",
+      "display_name": "Mảnh ấn phục hồi Q11 — candidate B",
+      "group": "quest_studies",
+      "file": "items/quest-studies/QUEST-005_manh-an-phuc-hoi-q11-candidate-b.png",
+      "source": "source/quest.png",
+      "source_rect_xyxy": [
+        512,
+        512,
+        1024,
+        1024
+      ],
+      "sha256": "8dc4714a7993086b3710deb4a8d03165d9447ab257ba29f2a8ded3b17e3900df",
+      "runtime_id": null
+    },
+    {
+      "art_id": "QUEST-006",
+      "display_name": "Mảnh ấn phục hồi Q11 — candidate C",
+      "group": "quest_studies",
+      "file": "items/quest-studies/QUEST-006_manh-an-phuc-hoi-q11-candidate-c.png",
+      "source": "source/quest.png",
+      "source_rect_xyxy": [
+        1024,
+        512,
+        1536,
+        1024
+      ],
+      "sha256": "d94cf9d571ecce34e8502c3c4e42312b5b0b64dc6d5b89153176979efa8e6f29",
+      "runtime_id": null
+    },
+    {
+      "art_id": "TRAVEL-001",
+      "display_name": "Hồi Thành Phù — P1 study",
+      "group": "travel_icons",
+      "file": "travel/TRAVEL-001_hoi-thanh-phu-p1-study.png",
+      "source": "source/travel.png",
+      "source_rect_xyxy": [
+        0,
+        0,
+        887,
+        887
+      ],
+      "sha256": "40784bf4a818d7e42a4934366c9bd9cb93b7950f85768d9d23c3ce5ff96a99b7",
+      "runtime_id": null
+    },
+    {
+      "art_id": "TRAVEL-002",
+      "display_name": "Na Di Phù — P1 study",
+      "group": "travel_icons",
+      "file": "travel/TRAVEL-002_na-di-phu-p1-study.png",
+      "source": "source/travel.png",
+      "source_rect_xyxy": [
+        887,
+        0,
+        1774,
+        887
+      ],
+      "sha256": "8aa1d1eb4a2b99b5e241f29b11b0911e8f4b1d88317503e03d1842bf0d46bb81",
+      "runtime_id": null
+    },
+    {
+      "art_id": "ITM-JS-001",
+      "display_name": "Thanh Phong Ngọc Bội",
+      "group": "jade_seal_tiers",
+      "file": "items/equipment/ITM-JS-001_thanh-phong-ngoc-boi.png",
+      "source": "source/jade-seal.png",
+      "source_rect_xyxy": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "sha256": "aee937a4d1093f2b87e527faa064142822332455b8d9ca08c05e37cc290232d5",
+      "runtime_id": null
+    },
+    {
+      "art_id": "ITM-JS-002",
+      "display_name": "Lăng Vân Ngọc Bội",
+      "group": "jade_seal_tiers",
+      "file": "items/equipment/ITM-JS-002_lang-van-ngoc-boi.png",
+      "source": "source/jade-seal.png",
+      "source_rect_xyxy": [
+        512,
+        0,
+        1024,
+        512
+      ],
+      "sha256": "845e60ab6a1dfaa501d6f7b88c75fb322b2cca20daee4e143397b276f96f229a",
+      "runtime_id": null
+    },
+    {
+      "art_id": "ITM-JS-003",
+      "display_name": "Huyền Ấn Ngọc Bội",
+      "group": "jade_seal_tiers",
+      "file": "items/equipment/ITM-JS-003_huyen-an-ngoc-boi.png",
+      "source": "source/jade-seal.png",
+      "source_rect_xyxy": [
+        1024,
+        0,
+        1536,
+        512
+      ],
+      "sha256": "66e63d2635dd33a10ea93bc127ea4415a6a4e10f2cb289a824666151275c9622",
+      "runtime_id": null
+    },
+    {
+      "art_id": "ITM-JS-004",
+      "display_name": "Thanh Phong Pháp Ấn",
+      "group": "jade_seal_tiers",
+      "file": "items/equipment/ITM-JS-004_thanh-phong-phap-an.png",
+      "source": "source/jade-seal.png",
+      "source_rect_xyxy": [
+        0,
+        512,
+        512,
+        1024
+      ],
+      "sha256": "3e65774874b8a5fef12780e9134e7062676fe93559c0632b337630cefbce04e7",
+      "runtime_id": null
+    },
+    {
+      "art_id": "ITM-JS-005",
+      "display_name": "Lăng Vân Pháp Ấn",
+      "group": "jade_seal_tiers",
+      "file": "items/equipment/ITM-JS-005_lang-van-phap-an.png",
+      "source": "source/jade-seal.png",
+      "source_rect_xyxy": [
+        512,
+        512,
+        1024,
+        1024
+      ],
+      "sha256": "f0de2bed5805db76b6c6771169f0f9db085c62906d09974f4fcffb4fc1fa7978",
+      "runtime_id": null
+    },
+    {
+      "art_id": "ITM-JS-006",
+      "display_name": "Huyền Nguyên Pháp Ấn",
+      "group": "jade_seal_tiers",
+      "file": "items/equipment/ITM-JS-006_huyen-nguyen-phap-an.png",
+      "source": "source/jade-seal.png",
+      "source_rect_xyxy": [
+        1024,
+        512,
+        1536,
+        1024
+      ],
+      "sha256": "c098115a24f3f1abfb0b9167e3f2ce2b873fb25cb1c64b1a54dde8db42393f51",
+      "runtime_id": null
+    }
+  ]
+}

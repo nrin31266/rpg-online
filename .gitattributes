@@ -19,6 +19,7 @@
 *.png filter=lfs diff=lfs merge=lfs -text
 /art-source/references/nso/**/*.gif filter=lfs diff=lfs merge=lfs -text
 /art/characters/**/*.gif filter=lfs diff=lfs merge=lfs -text
+/art/non-map/npc/idle/**/*.gif filter=lfs diff=lfs merge=lfs -text
 /art/mods/**/*.gif filter=lfs diff=lfs merge=lfs -text
 *.jpg filter=lfs diff=lfs merge=lfs -text
 *.jpeg filter=lfs diff=lfs merge=lfs -text

@@ -1,0 +1,199 @@
+{
+  "revision": 3,
+  "status": "Selected by owner; not imported; P00 fallback",
+  "source": "source/npc-lineup.png",
+  "source_sha256": "92182f083f27e033a78f00651b20309ff84bcec1e41ed1a53bcd0566635f6ea6",
+  "root": [
+    96,
+    164
+  ],
+  "durations_ms": [
+    500,
+    1000
+  ],
+  "method": "Original pixels, no X transform, tiny continuous torso settling above abdomen, rigid head translation, protected abdomen and feet; no AI redraw or row deletion",
+  "npcs": [
+    {
+      "slug": "lam-ba",
+      "name": "Lâm Bá",
+      "source_box_xyxy": [
+        38,
+        136,
+        324,
+        675
+      ],
+      "neck_y_native": 94,
+      "abdomen_y_native": 130,
+      "placement_xy": [
+        64,
+        35
+      ],
+      "abdomen_anchor": [
+        96,
+        130
+      ],
+      "amplitude_native": 0.4821092278719397,
+      "frames": [
+        "npc/idle/sprites/lam-ba-P00.png",
+        "npc/idle/sprites/lam-ba-P01.png"
+      ],
+      "preview": "npc/idle/preview/lam-ba.gif"
+    },
+    {
+      "slug": "yen-thao",
+      "name": "Yên Thảo",
+      "source_box_xyxy": [
+        326,
+        145,
+        588,
+        674
+      ],
+      "neck_y_native": 94,
+      "abdomen_y_native": 128,
+      "placement_xy": [
+        58,
+        37
+      ],
+      "abdomen_anchor": [
+        96,
+        128
+      ],
+      "amplitude_native": 0.4821092278719397,
+      "frames": [
+        "npc/idle/sprites/yen-thao-P00.png",
+        "npc/idle/sprites/yen-thao-P01.png"
+      ],
+      "preview": "npc/idle/preview/yen-thao.gif"
+    },
+    {
+      "slug": "bach-luyen",
+      "name": "Bách Luyện",
+      "source_box_xyxy": [
+        624,
+        149,
+        922,
+        675
+      ],
+      "neck_y_native": 94,
+      "abdomen_y_native": 132,
+      "placement_xy": [
+        54,
+        38
+      ],
+      "abdomen_anchor": [
+        96,
+        132
+      ],
+      "amplitude_native": 0.4821092278719397,
+      "frames": [
+        "npc/idle/sprites/bach-luyen-P00.png",
+        "npc/idle/sprites/bach-luyen-P01.png"
+      ],
+      "preview": "npc/idle/preview/bach-luyen.gif"
+    },
+    {
+      "slug": "moc-an",
+      "name": "Mộc An",
+      "source_box_xyxy": [
+        935,
+        154,
+        1224,
+        675
+      ],
+      "neck_y_native": 94,
+      "abdomen_y_native": 132,
+      "placement_xy": [
+        56,
+        39
+      ],
+      "abdomen_anchor": [
+        96,
+        132
+      ],
+      "amplitude_native": 0.4821092278719397,
+      "frames": [
+        "npc/idle/sprites/moc-an-P00.png",
+        "npc/idle/sprites/moc-an-P01.png"
+      ],
+      "preview": "npc/idle/preview/moc-an.gif"
+    },
+    {
+      "slug": "phong-du",
+      "name": "Phong Du",
+      "source_box_xyxy": [
+        1246,
+        131,
+        1544,
+        675
+      ],
+      "neck_y_native": 94,
+      "abdomen_y_native": 130,
+      "placement_xy": [
+        56,
+        34
+      ],
+      "abdomen_anchor": [
+        96,
+        130
+      ],
+      "amplitude_native": 0.4821092278719397,
+      "frames": [
+        "npc/idle/sprites/phong-du-P00.png",
+        "npc/idle/sprites/phong-du-P01.png"
+      ],
+      "preview": "npc/idle/preview/phong-du.gif"
+    },
+    {
+      "slug": "diep-lam",
+      "name": "Diệp Lam",
+      "source_box_xyxy": [
+        1557,
+        138,
+        1865,
+        675
+      ],
+      "neck_y_native": 94,
+      "abdomen_y_native": 130,
+      "placement_xy": [
+        54,
+        36
+      ],
+      "abdomen_anchor": [
+        96,
+        130
+      ],
+      "amplitude_native": 0.4821092278719397,
+      "frames": [
+        "npc/idle/sprites/diep-lam-P00.png",
+        "npc/idle/sprites/diep-lam-P01.png"
+      ],
+      "preview": "npc/idle/preview/diep-lam.gif"
+    },
+    {
+      "slug": "hao-vu",
+      "name": "Hạo Vũ",
+      "source_box_xyxy": [
+        1873,
+        136,
+        2148,
+        675
+      ],
+      "neck_y_native": 94,
+      "abdomen_y_native": 134,
+      "placement_xy": [
+        55,
+        35
+      ],
+      "abdomen_anchor": [
+        96,
+        134
+      ],
+      "amplitude_native": 0.4821092278719397,
+      "frames": [
+        "npc/idle/sprites/hao-vu-P00.png",
+        "npc/idle/sprites/hao-vu-P01.png"
+      ],
+      "preview": "npc/idle/preview/hao-vu.gif"
+    }
+  ]
+}
