@@ -1,5 +1,7 @@
 # Danh mục icon đã cắt
 
+**Bổ sung icon 2026-11-30:** [3 áo giáp nửa thân +3 giày +3 thắt lưng](clothing/README.md) theo Hắc Giáp/Xích Diệm/Kim Long: sheet sáu áo/giày giữ nguyên, ba đai vẽ lại trên sheet riêng. Chỉ icon inventory, chưa gán catalog hoặc thêm slot/stat. Phạm vi hoãn bên dưới là mốc trước bổ sung này.
+
 Mã dưới đây là **mã art**, không tự thay ItemDefinitionId/SkillId. PNG giữ nguyên pixel của ô nguồn và lề; chưa chuẩn hóa32/48px hoặc gắn vào Unity. `icons.json` lưu source rect/hash; tên hiển thị không đốt vào PNG để dùng trong game.
 
 | Mã art | Tên | PNG |

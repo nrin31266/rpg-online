@@ -1,8 +1,10 @@
 # Bộ nguồn art ngoài map — 2026-11-29
 
+**Bổ sung icon 2026-11-30:** [3 áo giáp nửa thân +3 giày +3 thắt lưng](items/clothing/README.md) theo Hắc Giáp/Xích Diệm/Kim Long: sheet sáu áo/giày giữ nguyên, ba đai vẽ lại trên sheet riêng. Chỉ icon inventory, chưa gán catalog hoặc thêm slot/stat. Phạm vi hoãn bên dưới là mốc trước bổ sung này.
+
 **Cập nhật 2026-11-30:** giữ thiết kế bảy NPC gốc; bản thở hiện hành sửa nhẹ từ pixel nguồn, neo bụng/chân, được chủ dự án chốt cho đợt art này. Đã dọn hai lần thử idle bị loại và các bảng/prompt lỗi theo yêu cầu. Các bảng bên dưới là artwork đã chọn, giữ master để cắt/export, chưa nhập Unity hoặc nghiệm thu gameplay.
 
-Reviewer: chủ dự án Huyền Lộ. Có **22 lượt imagegen** trong cả đợt; giữ **10 prompt nguyên văn** của các bảng hiện hành. Công cụ không cung cấp model/job/seed; không dùng PixelLab hoặc key dự án. [Catalog](catalog.json) ghi SHA256, kích thước, thứ tự đọc và provenance. Prompt lịch sử không thay thế design owner.
+Reviewer: chủ dự án Huyền Lộ. Phần icon trang phục bổ sung có nguồn/hash/crop riêng trong [manifest](items/clothing/manifest.json), catalog đã đăng ký sáu áo/giày và ba đai; số lượt/crop bên dưới là đợt nền trước bổ sung. Có **22 lượt imagegen** trong cả đợt; giữ **10 prompt nguyên văn** của các bảng hiện hành. Công cụ không cung cấp model/job/seed; không dùng PixelLab hoặc key dự án. [Catalog](catalog.json) ghi SHA256, kích thước, thứ tự đọc và provenance. Prompt lịch sử không thay thế design owner.
 
 [Mục lục bàn giao](README.md) · [Tên/mã và PNG rời](items/README.md) · [Skill đã chọn](skills/README.md)
 

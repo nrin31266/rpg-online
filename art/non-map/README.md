@@ -1,5 +1,7 @@
 # Bộ art ngoài map đã chốt
 
+**Bổ sung icon 2026-11-30:** [3 áo giáp nửa thân +3 giày +3 thắt lưng](items/clothing/README.md) theo Hắc Giáp/Xích Diệm/Kim Long: sheet sáu áo/giày giữ nguyên, ba đai vẽ lại trên sheet riêng. Chỉ icon inventory, chưa gán catalog hoặc thêm slot/stat. Phạm vi hoãn bên dưới là mốc trước bổ sung này.
+
 Chủ dự án chọn artwork và vị trí `art/` ngày2026-11-30. Giữ player/quái, không vẽ Boss/map hoặc Áo/Quần/Giày. Chọn hình chưa là nghiệm thu Unity.
 
 | Nhóm | Xem / tra cứu |
