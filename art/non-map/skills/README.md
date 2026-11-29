@@ -1,5 +1,7 @@
 # Skill và hình đã chọn
 
+**Thử trong Unity:** [bảy hình đòn đã ráp vào sân Bamboo/Majo](probe/README.md): chọn icon dưới màn hình rồi R; chỉ thử hình/pose/VFX, E vẫn là combat cơ bản. Nguồn không có Fly thì thử trên đất. Chưa tích hợp gameplay sáu skill.
+
 Đã chốt: Tân Lữ một chém thường; mỗi phái ba active, hai nội tại. Ảnh icon bên dưới là đại diện UI. Các GIF NSO là hình đòn đã chọn, giữ nguồn tại thư mục reference; không sao chép sang đây tạo thêm phiên bản.
 
 Binding chuẩn tại [Art owner](../../../docs/03-art/art-and-visual-production.md#six-skill-visual); cơ chế, tầm, MP/CD, sát thương và status tại [Combat owner](../../../docs/01-design/combat-and-character.md#class-combat). Chọn hình không lấy timing/combo/cấp mở của NSO làm luật Huyền Lộ.

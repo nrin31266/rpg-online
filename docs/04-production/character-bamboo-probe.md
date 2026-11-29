@@ -1,5 +1,7 @@
 # Sân thử nhân vật — rừng trúc
 
+**Thử hình skill — 2026-11-30:** bảy mẫu đã chọn có bảng icon dưới màn hình trong cả Bamboo/Majo: chọn đòn rồi **R / Thử hình**. Đổi hướng/đầu/bộ bằng điều khiển sẵn có; giữ input di chuyển/nhảy để soi trong world. Đây là rehearsal100ms/sample khớp GIF NSO đã chọn và bù nhìn mẫu, không gây damage/MP/status; CD thử lấy rank tối đa của SQL NSO local (0,30–0,50s), cho phép ra lại khi CD sẵn sàng; **E** vẫn chỉ combat cơ bản. Chỉ paint0/1/46/17 có Fly nguồn; các mẫu còn lại yêu cầu đứng đất. [Nguồn, cách import và giới hạn](../../art/non-map/skills/probe/README.md). Không thay delivery state của hệ skill production.
+
 Task 1–4 và sân quái Majo, ngày 2026-11-12.
 
 **Hiện hành:** rừng trúc dùng test di chuyển; quái/combat chuyển sang [Majo](#majo-combat-probe). Các mục Task1–4 bên dưới giữ baseline và lịch sử đối chiếu; tọa độ bãi quái cũ không còn là scene hiện hành. Đây là mẫu kiểm hình thuộc Pha R; trạng thái triển khai chung theo [roadmap](roadmap.md#target-current-deferred).

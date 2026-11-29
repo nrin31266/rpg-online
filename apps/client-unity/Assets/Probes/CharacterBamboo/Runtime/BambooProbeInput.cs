@@ -15,6 +15,8 @@ namespace HuyenLo.Probes
         private BambooProbeMotor motor;
         private BambooProbeVisual visual;
         private BambooProbeDebugTools tools;
+        private BambooProbeSkillPreview skillPreview;
+        private InputAction previewSkill;
         private bool focused = true;
 
         private void Awake()
@@ -23,6 +25,7 @@ namespace HuyenLo.Probes
             visual = GetComponent<BambooProbeVisual>();
             tools = GetComponent<BambooProbeDebugTools>();
             combat = GetComponent<BambooProbeCombatSession>();
+            skillPreview = GetComponent<BambooProbeSkillPreview>();
             map = actions.FindActionMap("BambooProbe", true).Clone();
             move = map.FindAction("Move", true);
             jump = map.FindAction("Jump", true);
@@ -34,6 +37,7 @@ namespace HuyenLo.Probes
             attack = map.AddAction("CombatExecute", InputActionType.Button, "<Keyboard>/e");
             cycle = map.AddAction("CombatCycle", InputActionType.Button, "<Keyboard>/tab");
             select = map.AddAction("CombatSelect", InputActionType.Button, "<Mouse>/leftButton");
+            previewSkill = map.AddAction("PreviewSkill", InputActionType.Button, "<Keyboard>/r");
         }
 
         private void OnEnable() => map.Enable();
@@ -41,6 +45,7 @@ namespace HuyenLo.Probes
         {
             map.Disable();
             motor.ClearInput();
+            if (skillPreview != null) skillPreview.Stop();
         }
 
         private void OnApplicationFocus(bool value)
@@ -49,6 +54,7 @@ namespace HuyenLo.Probes
             focused = value;
             motor.ClearInput();
             if (!value && combat != null) combat.CancelPending();
+            if (!value && skillPreview != null) skillPreview.Stop();
             if (value) map.Enable();
             else map.Disable();
         }
@@ -67,8 +73,9 @@ namespace HuyenLo.Probes
                 if (combat != null) combat.CancelPending();
                 return;
             }
-            if (reset.WasPressedThisFrame()) { if (tools != null) tools.ResetPlayer(); else motor.ResetProbe(); }
+            if (reset.WasPressedThisFrame()) { if (skillPreview != null) skillPreview.ResetRehearsal(); if (tools != null) tools.ResetPlayer(); else motor.ResetProbe(); }
             if (weapon.WasPressedThisFrame()) visual.UseBow = !visual.UseBow;
+            if (skillPreview != null && previewSkill.WasPressedThisFrame()) skillPreview.PlaySelected();
             float axis = move.ReadValue<float>();
             if (combat != null && combat.CombatEnabled)
             {
@@ -76,9 +83,10 @@ namespace HuyenLo.Probes
                 if (cycle.WasPressedThisFrame()) combat.Cycle(Keyboard.current != null && Keyboard.current.shiftKey.isPressed ? -1 : 1);
                 if (select.WasPressedThisFrame() && Mouse.current != null && Camera.main != null &&
                     (tools == null || !tools.ContainsPointer(Mouse.current.position.ReadValue())) &&
+                    (skillPreview == null || !skillPreview.ContainsPointer(Mouse.current.position.ReadValue())) &&
                     (EventSystem.current == null || !EventSystem.current.IsPointerOverGameObject()))
                     combat.SelectAt(Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue()));
-                if (attack.WasPressedThisFrame()) combat.Execute();
+                if (attack.WasPressedThisFrame() && (skillPreview == null || !skillPreview.IsPlaying)) combat.Execute();
                 previousAxis = axis;
                 if (combat.PlayerHP <= 0) { motor.ClearInput(); return; }
                 if (combat.Pending)
