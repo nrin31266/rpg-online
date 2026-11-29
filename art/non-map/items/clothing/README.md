@@ -14,4 +14,4 @@ Cột trái → phải: Hắc Giáp / Xích Diệm / Kim Long. Sheet áo/giày c
 - `ITM-CL-010` — [Thắt lưng Xích Diệm](ITM-CL-010_that-lung-xich-diem.png)
 - `ITM-CL-011` — [Thắt lưng Kim Long](ITM-CL-011_that-lung-kim-long.png)
 
-Đã bỏ icon Võ Phục và đai lưng Hộ Mạch của lượt trước. Không sửa player/pose, không thêm slot/stat. Thắt lưng sửa lại chỉ còn dải đai và khoá, bỏ tà áo/vải rủ bị vẽ lẫn trước đó. PNG rời crop nguyên ô từ hai sheet; chưa cleanup biên, kiểm độ đọc32/48px hoặc import Unity.
+Đã bỏ icon Võ Phục và đai lưng Hộ Mạch của lượt trước. Không sửa player/pose, không thêm slot/stat. Thắt lưng sửa lại chỉ còn dải đai và khoá, bỏ tà áo/vải rủ bị vẽ lẫn trước đó. PNG rời chuẩn256×256, crop theo hình trong hai sheet rồi fit đều vào vùng224px; chưa cleanup biên, kiểm độ đọc32/48px hoặc import Unity.

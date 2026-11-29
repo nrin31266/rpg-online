@@ -1,5 +1,5 @@
 {
-  "revision": 9,
+  "revision": 12,
   "source_sha256": "9ec9f2e4f5b4c0a773446d967db60fcb3942be45888f78bd04c7b979b0669dcf",
   "source_file": "art/characters/head-references/approved-head-designs-level3-source.png",
   "native_scale": 0.52,
@@ -30,6 +30,87 @@
   },
   "fragments": [
     {
+      "id": "h06-idle",
+      "size": [
+        82,
+        70
+      ],
+      "neck_top_left_px": [
+        43,
+        60
+      ],
+      "file": "heads/h06/h06-idle.png",
+      "png_sha256": "ec4983647ca4a6d4f0f5f996d30a6336ebb04327cb2326a5638d21b711b9ebc1",
+      "source_cell_xyxy": [
+        0,
+        1206,
+        362,
+        1448
+      ],
+      "source_crop_local_xyxy": [
+        93,
+        74,
+        250,
+        208
+      ],
+      "scale": 0.52,
+      "chin_y_px": 62
+    },
+    {
+      "id": "h06-action",
+      "size": [
+        86,
+        70
+      ],
+      "neck_top_left_px": [
+        42,
+        60
+      ],
+      "file": "heads/h06/h06-action.png",
+      "png_sha256": "9323ad0b6f4a09d4ef33c84f9d20ee111589ffaea2618f54a6ecda79cb7b63cd",
+      "source_cell_xyxy": [
+        362,
+        1206,
+        724,
+        1448
+      ],
+      "source_crop_local_xyxy": [
+        88,
+        73,
+        254,
+        208
+      ],
+      "scale": 0.52,
+      "chin_y_px": 63
+    },
+    {
+      "id": "h06-hit",
+      "size": [
+        92,
+        74
+      ],
+      "neck_top_left_px": [
+        41,
+        63
+      ],
+      "file": "heads/h06/h06-hit.png",
+      "png_sha256": "964836f27c2fe66460c3eee212d972a39b0e4ac0f04e9b8318a3eb28964c19bf",
+      "source_cell_xyxy": [
+        724,
+        1206,
+        1086,
+        1448
+      ],
+      "source_crop_local_xyxy": [
+        83,
+        67,
+        259,
+        209
+      ],
+      "scale": 0.52,
+      "chin_y_px": 66
+    },
+    {
       "id": "h01-idle",
       "size": [
         78,
@@ -44,7 +125,7 @@
         -14,
         -12
       ],
-      "file": "heads/h01-idle.png",
+      "file": "heads/h01/h01-idle.png",
       "trim_from_revision8_px": [
         1,
         1,
@@ -69,7 +150,7 @@
         -15,
         -11
       ],
-      "file": "heads/h01-action.png",
+      "file": "heads/h01/h01-action.png",
       "trim_from_revision8_px": [
         1,
         1,
@@ -94,7 +175,7 @@
         -15,
         -9
       ],
-      "file": "heads/h01-hit.png",
+      "file": "heads/h01/h01-hit.png",
       "trim_from_revision8_px": [
         1,
         1,
@@ -119,7 +200,7 @@
         -22,
         -14
       ],
-      "file": "heads/h04-idle.png",
+      "file": "heads/h04/h04-idle.png",
       "trim_from_revision8_px": [
         1,
         1,
@@ -144,7 +225,7 @@
         -26,
         -13
       ],
-      "file": "heads/h04-action.png",
+      "file": "heads/h04/h04-action.png",
       "trim_from_revision8_px": [
         2,
         1,
@@ -169,7 +250,7 @@
         -23,
         -15
       ],
-      "file": "heads/h04-hit.png",
+      "file": "heads/h04/h04-hit.png",
       "trim_from_revision8_px": [
         1,
         1,
@@ -178,81 +259,6 @@
       ],
       "revision8_png_sha256": "1e40aed731599eb968590b669119bb71cb5b843ed1a8e7f28de6c271c9229554",
       "png_sha256": "c72d2e9c0e8a5df3e1c7f87cbfdd493140ea61d9a38ff396b47102875bfa4b40"
-    },
-    {
-      "id": "h05-idle",
-      "size": [
-        72,
-        62
-      ],
-      "neck_top_left_px": [
-        35,
-        58
-      ],
-      "nso_head_fragment": 426,
-      "offset_from_nso_head_draw_px": [
-        -9,
-        -3
-      ],
-      "file": "heads/h05-idle.png",
-      "trim_from_revision8_px": [
-        1,
-        1,
-        73,
-        63
-      ],
-      "revision8_png_sha256": "3d7fbfa5d38ed2598e64294d327f73ac0e4a662ab0acc5bbabe14050939ddcd2",
-      "png_sha256": "2899490fec667650a45be57f959e4004888b3ebc1d99d55e48b6c39062e98db3"
-    },
-    {
-      "id": "h05-action",
-      "size": [
-        76,
-        64
-      ],
-      "neck_top_left_px": [
-        39,
-        59
-      ],
-      "nso_head_fragment": 427,
-      "offset_from_nso_head_draw_px": [
-        -13,
-        -3
-      ],
-      "file": "heads/h05-action.png",
-      "trim_from_revision8_px": [
-        1,
-        1,
-        77,
-        65
-      ],
-      "revision8_png_sha256": "5ed627ccd6c3f4fee2349bac39c4793c0f11e61c70a56c299a87c0f4a95484da",
-      "png_sha256": "3bb5fbea17aaab750b17b46a40ea16737e7c5672aeab2a17ed5ef551d90c3224"
-    },
-    {
-      "id": "h05-hit",
-      "size": [
-        85,
-        69
-      ],
-      "neck_top_left_px": [
-        38,
-        63
-      ],
-      "nso_head_fragment": 35,
-      "offset_from_nso_head_draw_px": [
-        -13,
-        -7
-      ],
-      "file": "heads/h05-hit.png",
-      "trim_from_revision8_px": [
-        1,
-        1,
-        86,
-        70
-      ],
-      "revision8_png_sha256": "feebf454ffd8b059a876b2fe1e6e7bf0d374233a261d1f7a2a33dd925b8fbd7c",
-      "png_sha256": "1e5c171c7881c30b0aafe7dab093c36ad8ee961b86f475136cbd5602d21fe5f4"
     }
   ],
   "active_heads": [
@@ -260,5 +266,12 @@
     "H04",
     "H05"
   ],
-  "inactive_reference": "art/characters/head-references/inactive-h02-h03-h06-reference.png"
+  "inactive_reference": "art/characters/head-references/inactive-h02-h03-h06-reference.png",
+  "default_head": "h06",
+  "roster": [
+    "h06",
+    "h01",
+    "h04"
+  ],
+  "h06_alignment_note": "Idle neck height visually corrected: P00 top-left (52,38), P01 (52,39), identical across outfits. Raised 3px from rejected placement to expose neck without a gap. Action/run retain their separately measured fits; see source/h06-neck-calibration.json."
 }

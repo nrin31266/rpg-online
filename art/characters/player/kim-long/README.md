@@ -1,6 +1,6 @@
 # Kim Long — bộ ráp đủ26 pose
 
-**Revision4 — 2026-11-11.** Trang phục người dùng chọn, ráp với H01/H04/H05 ở mật độ pixel3; dùng chung kiếm/cung NSO đã sửa khe cầm và VFX nguồn với [Võ Phục](../vo-phuc/README.md). Không dùng các mẫu vũ khí mới. Đây là full-body art fixture, chưa nghiệm thu Unity hoặc phối Upper/Lower.
+**Revision4 của thân — 2026-11-11; đầu revision12 cập nhật2026-11-30.** Trang phục người dùng chọn, ráp với H06/H01/H04 ở mật độ pixel3; dùng chung kiếm/cung NSO đã sửa khe cầm và VFX nguồn với [Võ Phục](../vo-phuc/README.md). Không dùng các mẫu vũ khí mới. Đây là full-body art fixture, chưa nghiệm thu Unity hoặc phối Upper/Lower.
 
 **Căn chạy — 2026-11-11:** Thay P06 bằng pose vàng mới người dùng gửi, đo lại crop/cổ/hông/hai tay; căn P03 theo pha nhấc chân NSO và neo đầu chạy riêng. [Bảng đo bốn bộ](../comparison/run-measurements.json), [sheet](../comparison/four-outfits-running.png) và [GIF kiếm/cung](../comparison/four-outfits-running.gif). Không chấm/sửa pixel giày.
 
@@ -8,7 +8,7 @@
 
 - [body-atlas.png](body-atlas.png):26 thân,1152×960, ô192×192; [front-atlas.png](front-atlas.png): bốn lớp tay trước đầu + sáu mask bàn tay trước vũ khí.
 - [atlas.json](atlas.json): rect, root(96,164), cổ/hông/tay, XY riêng cho ba đầu và đường dẫn tới [atlas vũ khí chung](../vo-phuc/weapon-atlas.png). Dùng [đầu hiện hành](../head-anchors.json) nguyên pixel/màu/anchor, không copy atlas đầu hoặc vũ khí.
-- Đủ26 pose: [H01](demo/full-26-poses.png), [H04](demo/h04-26-poses.png), [H05](demo/h05-26-poses.png); [đánh dấu số đo](demo/calibration.png), [so pixel NSO](demo/pixel-quality.png).
+- Đủ26 pose: [H01](demo/full-26-poses.png), [H04](demo/h04-26-poses.png), [H06](demo/h06-26-poses.png); [đánh dấu số đo](demo/calibration.png), [so pixel NSO](demo/pixel-quality.png).
 - GIF: [Idle riêng](demo/idle.gif), [đứng/chạy/dừng hai hướng](demo/idle-run-stop.gif), [chạy/nhảy/rơi/trúng/chết](demo/movement.gif), [kiếm](demo/sword-basic.gif), [cung](demo/bow-basic.gif).
 - Trải frame: [kiếm](demo/sword-frames.png), [cung](demo/bow-frames.png); số đo/correction: [đầu và grip](demo/fit-review.json), [placements](demo/placements.json), [motion](demo/motion.json).
 - [Nguồn và cách dựng](source/README.md); [so cả bốn bộ](../comparison/four-outfits.png), [Idle cả bốn](../comparison/four-outfits-idle.gif).

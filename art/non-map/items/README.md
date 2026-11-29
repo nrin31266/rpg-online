@@ -1,8 +1,6 @@
 # Danh mục icon đã cắt
 
-**Bổ sung icon 2026-11-30:** [3 áo giáp nửa thân +3 giày +3 thắt lưng](clothing/README.md) theo Hắc Giáp/Xích Diệm/Kim Long: sheet sáu áo/giày giữ nguyên, ba đai vẽ lại trên sheet riêng. Chỉ icon inventory, chưa gán catalog hoặc thêm slot/stat. Phạm vi hoãn bên dưới là mốc trước bổ sung này.
-
-Mã dưới đây là **mã art**, không tự thay ItemDefinitionId/SkillId. PNG giữ nguyên pixel của ô nguồn và lề; chưa chuẩn hóa32/48px hoặc gắn vào Unity. `icons.json` lưu source rect/hash; tên hiển thị không đốt vào PNG để dùng trong game.
+Mã dưới đây là **mã art**, không tự thay ItemDefinitionId/SkillId. PNG chuẩn256×256, hình giữ tỉ lệ trong vùng224px và căn giữa theo alpha; chưa import Unity. `icons.json` lưu source rect/hash; tên hiển thị không đốt vào PNG để dùng trong game.
 
 | Mã art | Tên | PNG |
 | --- | --- | --- |
@@ -76,3 +74,7 @@ Mã dưới đây là **mã art**, không tự thay ItemDefinitionId/SkillId. PN
 | `ITM-JS-004` | Thanh Phong Pháp Ấn | [Ảnh](../items/equipment/ITM-JS-004_thanh-phong-phap-an.png) |
 | `ITM-JS-005` | Lăng Vân Pháp Ấn | [Ảnh](../items/equipment/ITM-JS-005_lang-van-phap-an.png) |
 | `ITM-JS-006` | Huyền Nguyên Pháp Ấn | [Ảnh](../items/equipment/ITM-JS-006_huyen-nguyen-phap-an.png) |
+
+[9 icon áo/giày/thắt lưng](clothing/README.md) · [79 icon trong ô vuông](slot-preview.png).
+
+Dựng lại bằng `python -B art/non-map/tools/export_icons.py`; luôn đọc master, không resize lặp output.

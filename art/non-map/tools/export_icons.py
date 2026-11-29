@@ -1,4 +1,4 @@
-"""Lossless cell extraction; filenames carry art IDs, never invented gameplay IDs."""
+"""Extract source cells, then fit square icons; filenames carry stable art IDs."""
 import hashlib
 import json
 from pathlib import Path
@@ -61,10 +61,12 @@ def main():
     assert len(items)==47
     payload={'status':'Selected artwork, lossless cell crops; margins retained; not Unity-native size/PPU/slicing acceptance', 'id_policy':'art_id is an artwork key; runtime_id null means unassigned, not a new gameplay ID', 'entries':records}
     (ROOT/'icons.json').write_text(json.dumps(payload, ensure_ascii=False, indent=2)+'\n')
+    import normalize_icons
+    normalize_icons.main()
     font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',14)
     board=Image.new('RGB',(7*220,7*200),(30,33,38))
     draw=ImageDraw.Draw(board)
-    lines=['# Danh mục icon đã cắt','', 'Mã dưới đây là **mã art**, không tự thay ItemDefinitionId/SkillId. PNG giữ nguyên pixel của ô nguồn và lề; chưa chuẩn hóa32/48px hoặc gắn vào Unity. `icons.json` lưu source rect/hash; tên hiển thị không đốt vào PNG để dùng trong game.', '', '| Mã art | Tên | PNG |','| --- | --- | --- |']
+    lines=['# Danh mục icon đã cắt','', 'Mã dưới đây là **mã art**, không tự thay ItemDefinitionId/SkillId. PNG chuẩn256×256, hình giữ tỉ lệ trong vùng224px và căn giữa theo alpha; chưa import Unity. `icons.json` lưu source rect/hash; tên hiển thị không đốt vào PNG để dùng trong game.', '', '| Mã art | Tên | PNG |','| --- | --- | --- |']
     for i,r in enumerate(records):
         lines.append(f"| `{r['art_id']}` | {r['display_name']} | [Ảnh](../{r['file']}) |")
         if r not in items:continue
@@ -77,8 +79,9 @@ def main():
         while draw.textlength(name,font=font)>204:name=name[:-2]+'…'
         draw.text((x+8,y+170),name,font=font,fill='white')
     board.save(ROOT/'items/overview.png')
+    lines += ['', '[9 icon áo/giày/thắt lưng](clothing/README.md) · [79 icon trong ô vuông](slot-preview.png).', '', 'Dựng lại bằng `python -B art/non-map/tools/export_icons.py`; luôn đọc master, không resize lặp output.']
     (ROOT/'items/README.md').write_text('\n'.join(lines)+'\n')
-    print('PASS: 70 lossless cell crops; 47 current items + 6 quest studies + 2 P1 travel + 15 skill/status/currency icons. Unique art IDs and read-back pixels verified.')
+    print('PASS: 70 source cell extractions; 47 current items + 6 quest studies + 2 P1 travel + 15 skill/status/currency icons. Unique art IDs and read-back pixels verified.')
 
 
 if __name__ == '__main__':

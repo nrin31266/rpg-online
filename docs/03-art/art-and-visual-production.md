@@ -16,7 +16,9 @@ Giữ ba environment families cùng map/lore hiện hành; triển khai bản s�
 
 ## Chuẩn art đã chốt — 2026-11-06
 
-**APPROVED cho game chính:** dùng [bộ mức 3 đã duyệt](../../art-source/references/nso/README.md) làm chuẩn hình và cách ghép, chuyển sang Unity bằng raster theo pose + offset. Player đầu lớn/thân gọn, mặt đọc rõ, tóc/áo/vũ khí có silhouette sắc, viền tối và các mảng sáng/tối gọn như [bộ Võ Phục đã căn](../../art/characters/player/vo-phuc/README.md). Head23 NSO là mốc tham khảo lịch sử; bộ dùng tiếp có H01/H04/H05.
+**Cập nhật player 2026-11-30:** [H06 mặc định, H01/H04](../../art/characters/player/source.md); H05 chuyển lưu trữ. Ba biểu cảm H06 dùng neo riêng, hai Idle chốt top-left(52,38)/(52,39) trên bốn bộ; cùng pha cổ+1Y. Đã đồng bộ sân thử Unity6000.5.9f1, kiểm neo render/Console; chưa nghiệm thu production hoặc mix Upper/Lower. Các mốc ngày cũ bên dưới là lịch sử của roster trước thay đổi này. [Icon inventory](../../art/non-map/items/README.md) đã chuẩn79 PNG ô256×256, hình tối đa224px; chưa tích hợp UI.
+
+**APPROVED cho game chính:** dùng [bộ mức 3 đã duyệt](../../art-source/references/nso/README.md) làm chuẩn hình và cách ghép, chuyển sang Unity bằng raster theo pose + offset. Player đầu lớn/thân gọn, mặt đọc rõ, tóc/áo/vũ khí có silhouette sắc, viền tối và các mảng sáng/tối gọn như [bộ Võ Phục đã căn](../../art/characters/player/vo-phuc/README.md). Head23 NSO là mốc tham khảo lịch sử; bộ dùng tiếp có H06/H01/H04.
 
 Giữ chất pixel có chi tiết của mức 3 và hình vẽ theo từng tư thế. Vẽ lại mặt/tóc/trang phục, hoa văn và palette theo bản sắc Huyền Lộ trên cùng template; mục tiêu là nét riêng nhất quán với mẫu, không tự nhận artwork NSO là tranh tự vẽ.
 

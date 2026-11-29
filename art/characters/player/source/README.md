@@ -19,8 +19,12 @@ python -m unittest discover -s art-source/references/nso/tools -p test_build.py 
 
 Scale xuất master114/229 chung cho cả bộ; ảnh chạy giao bổ sung chuẩn về ô229 theo `run-patches.json` trước khi xuất. alpha0/255, viền trong1 px, palette≤256 màu mỗi bộ gồm nguyên93 màu đầu. Các bộ giáp chỉ lấy màu từ thân của chính bộ đó; dành tối đa8 màu cho ngọc/mắt xanh nhỏ để màu vàng không nuốt mất. GIF cũng giữ nhóm màu này từ frame đầy đủ trước khi thu mẫu palette. Không đổi anatomy hoặc sinh AI.
 
-Idle P00/P01: hạ đầu2 px đồng đều cả bốn bộ để kín dưới cằm; cùng đầu có cùng XY/chiều cao. Thân/chân gốc không thay đổi; P01 vẫn theo cổ+1Y. [Võ Phục](../vo-phuc/README.md) giữ công thức ghép chi tiết. Đây là kiểm local, chưa import Unity.
+Quy tắc Idle H01/H04 từ2026-11-11: hạ đầu2 px đồng đều cả bốn bộ để kín dưới cằm; cùng đầu có cùng XY/chiều cao. Thân/chân gốc không thay đổi; P01 vẫn theo cổ+1Y. [Võ Phục](../vo-phuc/README.md) giữ công thức ghép chi tiết. Đây là kiểm local, chưa import Unity.
 
 **Căn chạy — 2026-11-11:** đo đế/cổ/hông/đầu từng bộ, giữ thứ tự P02→P06 và pha nhấc chân NSO. [Bảng đo](../comparison/run-measurements.json), [sheet](../comparison/four-outfits-running.png), [GIF kiếm/cung](../comparison/four-outfits-running.gif) là đầu ra dựng lại được. Ba bộ giáp giữ bước XY đầu giữa frame≤2 px, có kiểm cả điểm nối vòng; Hắc Giáp/H04 cần biên độY3 px để kín cổ. Võ Phục giữ artwork đã duyệt; fitting có dịch nhẹ để khép khe cằm trong lần rà cuối. Không scale/xoay đầu, không chấm lại giày; toàn bộ thử sửa giày đã bỏ.
 
 [Folder so sánh](../comparison/README.md) gom các overview trước đây, ba sheet312 tổ hợp và GIF chuyển động/kiếm/cung bốn bộ. Nhịp chạy80 ms/pose từ default tick40 ms của source NSO; Idle giữ sample100 ms, combat140 ms để rà hình. Đợt rà cuối thêm phép đo khe kín cằm/cổ và29 correction XY, không thay artwork hoặc pixel giày.
+
+**Tách mảnh 2026-11-30:** đầu ở `heads/h06`, `heads/h01`, `heads/h04`; mỗi outfit có `fragments/body`, `fragments/front`, `fragments/hand`; vũ khí chung tại `vo-phuc/fragments/weapon`. Mảnh pose giữ canvas192×192 để không đổi neo, không crop sát bbox. H06 mặc định; H05 chỉ còn trong lưu trữ.
+
+**Import kiểm tra 2026-11-30:** các PNG dùng trong sân thử Unity đã đồng bộ; roster H06 mặc định, H01/H04. Kiểm render/neo và Console trong Play Mode; chưa là nghiệm thu production hoặc phối Upper/Lower. Chi tiết neo hiện hành theo [nguồn đầu](../source.md).

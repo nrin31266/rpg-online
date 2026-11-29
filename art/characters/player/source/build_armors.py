@@ -113,7 +113,7 @@ def main():
             originals='art/characters/player/source/provenance.json',heads='art/characters/player/head-anchors.json',
             builder='art/characters/player/source/build_armors.py',weapon_atlas='../vo-phuc/weapon-atlas.png',
             weapon_policy='NSO locked; use repaired grips and original effects; no new weapon generation',
-            coverage='26 poses x H01/H04/H05; both directions locomotion; sword/bow stand/fly; source hit/death fixture',
+            coverage='26 poses x H06/H01/H04; both directions locomotion; sword/bow stand/fly; source hit/death fixture',
             tools='Python/Pillow; no AI generation',native_scale=114/229))
         print(f'Built {slug}:26 poses x3 heads, shared NSO sword/bow',flush=True)
     overview(sets)

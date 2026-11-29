@@ -90,3 +90,5 @@ Hướng nhẹ không khí tu luyện/dược liệu/hỏa văn theo yêu cầu 
 Đã cắt47 item và các icon đại diện; còn cắt/cleanup UI, chuẩn alpha/pixel source, review chuyển động NPC tại camera thật, căn đạo cụ/rương đóng-mở, motion/lifetime cho primitives và tích hợp. NPC hướng trái/work/gesture chưa sản xuất; work/gesture không bắt buộc trong đợt idle này. Nội dung Q11 và tuning hai slot mới vẫn theo owner. Áo/Quần/Giày, player/quái hiện tại, Boss và map tiếp tục ngoài đợt vẽ.
 
 Theo [pipeline](../../docs/00-development/tooling-and-assets.md#duong-di-asset) và [Art integration](../../docs/03-art/art-and-visual-production.md#art-integration), chỉ import output được chọn sau cleanup/review. Không suy kết quả Unity, cảm giác chơi hoặc completion production từ bộ nguồn này.
+
+**Chuẩn ô item 2026-11-30:** 79 PNG rời (70 icon nền +9 trang phục) đã fit về256×256, hình tối đa224px, căn giữa theo alpha và giữ tỉ lệ. Mọi lần dựng đọc master, không resize lặp output. Xem [preview trong ô](items/slot-preview.png), `slot_layout` trong hai manifest và `tools/normalize_icons.py`. Các mô tả lossless/raw crop ở trên là trạng thái lịch sử trước bước này.

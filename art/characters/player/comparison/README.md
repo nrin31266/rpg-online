@@ -7,7 +7,7 @@ Thứ tự từ trái sang phải: **Võ Phục · Hắc Giáp · Xích Diệm �
 | Tổng quan Idle và cầm cung | [four-outfits.png](four-outfits.png) |
 | Thở tại chỗ, chân cố định | [four-outfits-idle.gif](four-outfits-idle.gif) |
 | Chạy với kiếm/cung đeo | [four-outfits-running.gif](four-outfits-running.gif) · [sheet năm pose](four-outfits-running.png) · [số đo](run-measurements.json) |
-| Đủ26 pose, cùng đầu để so trang phục | [H01](h01-all-poses.png) · [H04](h04-all-poses.png) · [H05](h05-all-poses.png) |
+| Đủ26 pose, cùng đầu để so trang phục | [H01](h01-all-poses.png) · [H04](h04-all-poses.png) · [H06](h06-all-poses.png) |
 | Đứng→chạy→đứng, nhảy/rơi, trúng đòn và chết | [four-outfits-movement.gif](four-outfits-movement.gif) |
 | Kiếm cơ bản, đứng và trên không | [four-outfits-sword-basic.gif](four-outfits-sword-basic.gif) |
 | Cung cơ bản, đứng và trên không | [four-outfits-bow-basic.gif](four-outfits-bow-basic.gif) |
@@ -23,7 +23,7 @@ GIF cả bốn bộ dùng cùng timeline, có kiểm duration sau khi Pillow g�
 
 ## Căn chỉnh và giới hạn
 
-Đầu H01/H04/H05 giữ nguyên chín PNG/màu/kích thước/anchor đã chọn. Correction XY riêng cho từng bộ/pose; không lấy một offset cho mọi hình. Rà312 tổ hợp: da tiếp xúc thân, độ sâu cằm, khe kín dưới cằm, mask tay trước mặt và atlas ghép lại đúng pixel. Lần rà này sửa29 vị trí đầu, trong đó năm frame H04/Xích Diệm được giải cùng vòng để khép cổ và giữ bước XY≤2 px; không vẽ lại cơ thể.
+Đầu H06/H01/H04 giữ nguyên chín PNG/màu/kích thước/anchor đã chọn. Correction XY riêng cho từng bộ/pose; không lấy một offset cho mọi hình. Rà312 tổ hợp: da tiếp xúc thân, độ sâu cằm, khe kín dưới cằm, mask tay trước mặt và atlas ghép lại đúng pixel. Lần rà này sửa29 vị trí đầu, trong đó năm frame H04/Xích Diệm được giải cùng vòng để khép cổ và giữ bước XY≤2 px; không vẽ lại cơ thể.
 
 Độ hở chân chạy lần lượt **0,1,0,6,0 px**, khớp nhấc chân của tham khảo NSO; P05 có pha bay. Giữ pixel giày/đế/viền gốc. Kiếm đeo lúc chạy dùng đường XY nguồn; bỏ cộng thêm độ nhấc hông lần nữa. Idle vẫn theo socket cổ, cung đeo theo cổ; vũ khí action theo grip/string, tay trước được đè lại sau vũ khí khi cần. [Công thức ráp và lớp](../vo-phuc/README.md#công-thức-ráp) là hướng dẫn cho bộ sau.
 

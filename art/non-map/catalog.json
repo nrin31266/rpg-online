@@ -924,5 +924,16 @@
         "prompt": "source/prompts/belts.txt"
       }
     ]
+  },
+  "icon_slot_layout": {
+    "canvas": [
+      256,
+      256
+    ],
+    "content_limit": 224,
+    "count": 79,
+    "builder": "tools/normalize_icons.py",
+    "preview": "items/slot-preview.png",
+    "source_policy": "Fit from master crop, uniform scale, center visible alpha, original master hashes unchanged"
   }
 }

@@ -19,7 +19,7 @@ Trạng thái: imported và kiểm riêng tám composition Idle; chưa nghiệm 
 
 ## Task2 — bộ chọn ngoại hình DEV
 
-Bốn bộ Võ Phục/Hắc Giáp/Kim Long/Xích Diệm, ba đầu H01/H04/H05, chỉ import PNG được dùng bởi Idle/Run/Jump/Fall. Catalog `BambooProbeAppearances.asset` giữ sprite refs và top-left offsets từ metadata/canonical `source/build.py`; không là catalog progression hoặc modular Armor/Pants. Một clock trong presenter, không nhân clip/controller theo tổ hợp; đổi bộ/đầu/carry không restart phase.432 render192×192 (4 bộ×3 đầu×9 pose×2 carry×2 hướng) khớp pixel với atlas/metadata nguồn. Không generation hoặc thay pixel.
+Bốn bộ Võ Phục/Hắc Giáp/Kim Long/Xích Diệm, ba đầu H01/H04/H05 tại mốc Task2, chỉ import PNG được dùng bởi Idle/Run/Jump/Fall. Catalog `BambooProbeAppearances.asset` giữ sprite refs và top-left offsets từ metadata/canonical `source/build.py`; không là catalog progression hoặc modular Armor/Pants. Một clock trong presenter, không nhân clip/controller theo tổ hợp; đổi bộ/đầu/carry không restart phase.432 render192×192 (4 bộ×3 đầu×9 pose×2 carry×2 hướng) khớp pixel với atlas/metadata nguồn. Không generation hoặc thay pixel.
 
 Các PNG thêm dưới đây giữ nguyên byte; master nằm trong `art/characters/player/`. Body/front còn lại dùng `atlas.json` revision cùng thư mục; anchor đầu revision10. Tình trạng quyền/borrowed-demo và người review theo record trên.
 
@@ -44,3 +44,5 @@ Task4 mở rộng slicing cùng các PNG hiện có tới26 pose/bộ; không im
 ## Bổ sung Hit21 — 2026-11-12
 
 Nhập đúng ba PNG `art/characters/player/heads/h01-hit.png`, `h04-hit.png`, `h05-hit.png` vào Heads, cùng byte/PPU96/Point/uncompressed/no mipmaps. Đây là art có sẵn, không tạo/đổi pixel. Bind `Head.hit` khi pose21; giữ headTopLeft của từng outfit trong atlas.json. P21 không có weapon placement thì ẩn carry, không render ở XY0. Death probe giữ P21/nhấp nháy nhẹ chờ art shadow theo Art owner.
+
+2026-11-30: roster H06 (default), H01, H04. Các số432 render phía trên là bằng chứng Task2 trước thay roster, không phải lượt đo mới. H05 removed from selectable/runtime assets; GUIDs of replaced fragments preserved through Editor move. Head pose coordinates follow current art atlas metadata.
