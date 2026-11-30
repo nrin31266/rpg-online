@@ -226,7 +226,8 @@ namespace HuyenLo.Probes
             int next=current<0?(step>0?0:local.Count-1):(current+step+local.Count)%local.Count;
             Select(local[next]);
         }
-        private bool LocalCandidate(Mob m)=>m.hp>0 && Vector2.Distance(PlayerCenter,Center(m))<=12;
+        private static float NsoMaxAxisDistance(Vector2 a,Vector2 b)=>Mathf.Max(Mathf.Abs(a.x-b.x),Mathf.Abs(a.y-b.y));
+        private bool LocalCandidate(Mob m)=>m.hp>0 && NsoMaxAxisDistance(PlayerCenter,Center(m))<=12;
         private int CyclePriority(Mob m)=>Mathf.Abs(motor.Position.y-m.home.y)<.12f ?
             motor.Position.x>=m.walkX.x && motor.Position.x<=m.walkX.y?0:1 : HasSight(PlayerCenter,Center(m))?2:3;
         public void SelectAt(Vector2 world)
@@ -250,7 +251,7 @@ namespace HuyenLo.Probes
             int nearest = -1; float distance = 6;
             for (int i = 0; i < mobs.Length; i++)
             {
-                float d = Vector2.Distance(PlayerCenter, Center(mobs[i]));
+                float d = NsoMaxAxisDistance(PlayerCenter, Center(mobs[i]));
                 if (mobs[i].hp > 0 && d < distance) { nearest = i; distance = d; }
             }
             if (nearest >= 0) Select(nearest, FocusMode.Auto);
@@ -498,10 +499,12 @@ namespace HuyenLo.Probes
                 return;
             }
             m.engaged = true; m.unreachableSince = -1;
-            if (Mathf.Abs(delta.x) > .08f) m.facing = delta.x > 0 ? 1 : -1;
+            if (!m.IsFlying && Mathf.Abs(delta.x) > .08f) m.facing = delta.x > 0 ? 1 : -1;
             if (melee || ranged)
             {
                 bool afterRanged = m.ranged && m.resolved && !m.IsFlying && !m.view.Definition.boss;
+                if (m.IsFlying && clock >= m.nextAttack && Mathf.Abs(delta.x) > .08f)
+                    m.facing = delta.x > 0 ? 1 : -1;
                 Vector2 bite=new Vector2(Mathf.Clamp(motor.Position.x-m.facing*.44f,m.walkX.x,m.walkX.y),
                     Mathf.Clamp(motor.Position.y+.15f,m.home.y+.15f,m.home.y+3.15f));
                 bool dive=m.IsFlying && delta.sqrMagnitude<=2.35f*2.35f &&

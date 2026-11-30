@@ -9,6 +9,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.Tilemaps;
 
 namespace HuyenLo.ProbeTests
 {
@@ -53,8 +54,21 @@ namespace HuyenLo.ProbeTests
             Assert.IsFalse(arena.Roster[6].boss);Assert.IsFalse(arena.Roster[7].boss);
             foreach(var d in arena.Roster) {Assert.IsTrue(d.poses.All(s=>s!=null));Assert.Greater(d.attack.Length,0);}
             foreach(var n in arena.Npcs) {Assert.IsNotNull(n.view);Assert.AreEqual(2,n.frames.Length);Assert.IsTrue(n.frames.All(s=>s!=null));}
+            Assert.AreEqual(.9f,BambooProbeArena.NpcIdleCycleSeconds);
+            Assert.AreEqual(.3f,BambooProbeArena.NpcIdleFirstFrameSeconds);
             CollectionAssert.AreEquivalent(new[]{1,2,3,4},combat.Mobs.Where(m=>m.spawnGroup.StartsWith("Regular_")).GroupBy(m=>m.spawnGroup).Select(g=>g.Count()));
             foreach(string group in new[]{"Roof","Suspended","ShallowWest","ShallowEast","GroveFloor","WaterBridge","TerraceLow","TerraceMid","TerraceTop"})Assert.IsTrue(combat.Mobs.Any(m=>m.spawnGroup==group));
+        }
+        [Test] public void FlyingPatrolDirectionIsNotOverwrittenByPlayerSide()
+        {
+            arena.ChangeMob(3);combat.AIEnabled=true;
+            var m=combat.Mobs[0];
+            Assert.IsTrue(motor.PlaceOnGround(m.home+Vector2.left*.5f));
+            m.position=m.home;m.previous=m.position;m.engaged=true;m.state=BambooProbeCombatSession.MobState.Patrol;
+            m.patrolTarget=m.position.x+1;m.patrolRestUntil=combat.Clock;m.nextAttack=combat.Clock+10;m.facing=1;
+            float before=m.position.x;Advance(.10f);
+            Assert.Greater(m.position.x,before);
+            Assert.AreEqual(1,m.facing,"Flight lane direction must win over player-side facing while patrolling");
         }
         [Test] public void ReloadedCombatAndPresentersRebuildCachesWithoutDuplicatingChildren()
         {
@@ -196,6 +210,16 @@ namespace HuyenLo.ProbeTests
             combat.Mobs[0].position=motor.Position+new Vector2(1.2f,0);
             combat.Mobs[1].position=motor.Position+new Vector2(1,1);
             combat.ClearFocus();Advance(.02f);Assert.AreEqual(1,combat.Focus);Assert.AreEqual(0,combat.PlayerCasts);
+        }
+        [Test] public void BasicAutoFocusUsesNsoMaxAxisDistance()
+        {
+            typeof(BambooProbeCombatSession).GetField("skillsEnabled",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).SetValue(combat,false);
+            foreach(var m in combat.Mobs)m.hp=0;
+            combat.Mobs[0].hp=combat.Mobs[1].hp=100;
+            combat.Mobs[0].position=motor.Position+new Vector2(1.2f,0);
+            combat.Mobs[1].position=motor.Position+new Vector2(1,1);
+            combat.Select(0,BambooProbeCombatSession.FocusMode.Auto);combat.HurtMob(0,100);
+            Assert.AreEqual(1,combat.Focus);
         }
         [Test] public void NsoStatusSpritesHoldFrozenPoseAndClearOnThawDeathAndReset()
         {
@@ -341,6 +365,7 @@ namespace HuyenLo.ProbeTests
             Assert.AreEqual(3.75f,motor.Position.y,.02f);Assert.Greater(motor.Velocity.x,waterSpeed*1.7f);
             Assert.AreEqual(1,combat.Mobs.Count(m=>m.view.Definition.boss));Assert.IsTrue(combat.Mobs.Single(m=>m.view.Definition.boss).home.x>109);
             var river=GameObject.Find("RiverShallow").GetComponent<BoxCollider2D>();
+            Assert.AreEqual(2f,GameObject.Find("MapRoot_CombatArena/ShallowWater").GetComponent<Tilemap>().animationFrameRate);
             Assert.IsTrue(river.isTrigger);
             Assert.AreEqual(7f/16,river.bounds.size.y,.001f);
             Assert.IsFalse(combat.Mobs.Any(m=>m.home.y<river.bounds.max.y && m.walkX.x<river.bounds.max.x && m.walkX.y>river.bounds.min.x));

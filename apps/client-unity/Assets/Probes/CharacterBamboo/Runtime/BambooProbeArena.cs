@@ -1,11 +1,14 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Tilemaps;
 
 namespace HuyenLo.Probes
 {
     public sealed class BambooProbeArena : MonoBehaviour
     {
+        public const float NpcIdleCycleSeconds = .9f;
+        public const float NpcIdleFirstFrameSeconds = .3f;
         [Serializable] public sealed class Npc { public string label; public SpriteRenderer view; public Sprite[] frames; }
         [SerializeField] private BambooProbeMobDefinition[] roster;
         [SerializeField] private Npc[] npcs;
@@ -25,6 +28,9 @@ namespace HuyenLo.Probes
         private void Awake()
         {
             combat=GetComponent<BambooProbeCombatSession>(); dev=GetComponent<BambooProbeDebugTools>();input=GetComponent<BambooProbeInput>();
+            var mapRoot=GameObject.Find("MapRoot_CombatArena");
+            foreach (var tilemap in mapRoot != null ? mapRoot.GetComponentsInChildren<Tilemap>(true) : GetComponentsInChildren<Tilemap>(true))
+                if (tilemap.name == "ShallowWater") tilemap.animationFrameRate = BambooProbeWaterTile.ArenaAnimationSpeed;
             string[] labels={"53 · Nấm","131 · Trúc","134 · Ong","178 · Sói","222 · Đạo Tặc","203 · Lực Sĩ","218 · Đao Vệ"};
             names=new GUIContent[labels.Length];for(int i=0;i<names.Length;i++)names[i]=new GUIContent(labels[i],roster[i+1].displayName);
             selected=1;level=roster[selected].level;
@@ -34,7 +40,8 @@ namespace HuyenLo.Probes
         private void Update()
         {
             if(Keyboard.current!=null && Keyboard.current.f3Key.wasPressedThisFrame) SetOpen(!open || dev.IsOpen);
-            int frame=Time.time%1.5f<.5f ? 0 : 1;
+            float phase=Time.time%NpcIdleCycleSeconds;
+            int frame=phase<NpcIdleFirstFrameSeconds ? 0 : 1;
             if(frame==npcFrame) return;
             npcFrame=frame; foreach(var npc in npcs) npc.view.sprite=npc.frames[frame];
         }

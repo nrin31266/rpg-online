@@ -202,3 +202,9 @@ Ong không vào Patrol khi đang trong recovery hold hoặc còn ở vùng cắn
 Đối chiếu lại `nameDK` cho thấy type 4 có state bay chạy ngang/dọc, xen state nghỉ ngắn 10–19 tick rồi quay lại bay. Arena giữ Ong tại chỗ trong recovery 0,65s và khoảng nghỉ ngắn này, sau đó trả về lane bay trước đòn kế tiếp. F3 hiển thị thời gian còn lại trước khi bay lại.
 
 Kiểm lại smoke bay và combat sau thay đổi, **3/3 ca PlayMode** qua trên Unity 6000.5.9f1/Linux. XML ở `artifacts/combat-arena/revision-19/smoke.xml`. Chưa đo FPS standalone hoặc thử Dedicated.
+
+## Revision 20 — hướng bay, nhịp NPC và nước
+
+Ong giữ hướng theo lane bay, chỉ quay theo người chơi khi bắt đầu cú cắn hoặc đòn xa. NPC trong sân dùng nhịp thở demo 0,9s với hai frame 0,3/0,6s. Tilemap nước nông và tile thác dùng animation speed 2× để sóng và dòng chảy đọc rõ hơn.
+
+Kiểm chọn mục tiêu gồm **8/8** ca AUTO/EXPLICIT, click, Tab, ghim và metric `max(absDX, absDY)`. Kiểm bay, NPC gallery và nước qua nhóm liên quan. Chưa đo FPS standalone hoặc thử Dedicated.
