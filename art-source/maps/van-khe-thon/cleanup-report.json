@@ -1,0 +1,2166 @@
+{
+  "scope": "Vân Khê Thôn map cleanup only; no Unity, commit or push",
+  "before": {
+    "files": 384,
+    "bytes": 31508364
+  },
+  "deleted_files": [
+    {
+      "path": "art/maps/oshin-structure-study/04-hl-next-to-nso.png",
+      "sha256": "c84432eb10bafb3442a9d04345237d23861f43d78466810f6ab7f1ca615f0887",
+      "bytes": 189964,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/oshin-structure-study/01-nso-overlay.png",
+      "sha256": "b3634ef54638cd1f31d1d852454a11f7900387937bbfc8c75fd095cdf24fb51a",
+      "bytes": 720243,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/oshin-structure-study/02-nso-structure.png",
+      "sha256": "011f472dfe84d0c7b0a47f7421b4180f20340178d66cfc04cda4fe2f51dcc80b",
+      "bytes": 65381,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/oshin-structure-study/05-hl-layers.png",
+      "sha256": "147ac18e83965bce31cd794180ef10618e5fbe3687d39ca8f53eaebb7616f649",
+      "bytes": 117162,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/oshin-structure-study/03-hl-structure-blockout.png",
+      "sha256": "ba40913df6403236d3973c91f5c435f669a54ba2545b29b88608fafa7a4fae46",
+      "bytes": 116197,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/terrain-overlap-probe/01-h01-upper.png",
+      "sha256": "ca30b8e42b6130e54d0b7bcb7cbcbc514971231168b9258cb3fef0f44637b6ee",
+      "bytes": 69329,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/terrain-overlap-probe/03-layers-surfaces-collision-qa.png",
+      "sha256": "741a84773929456fec8038e3ac5cafe3ba62a06ff44acd9801ed0ca2afc135cc",
+      "bytes": 216322,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/terrain-overlap-probe/02-h01-lower.png",
+      "sha256": "00055c9c96b211709d47fd931292ac967946bbfeace952f0902aa33c9626433b",
+      "bytes": 73233,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-forge-warehouse-blockout/02-blockout-annotated.png",
+      "sha256": "8618a43ad77024d160e16463442ae7baba2cea50f018416b75cfba485c22f62e",
+      "bytes": 142218,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-forge-warehouse-blockout/01-blockout.png",
+      "sha256": "5a31951ed957088ed2e5be6d90081902b22f262aafd52e1a1ad52dee5b52faa7",
+      "bytes": 33175,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-forge-warehouse-blockout/04-reference-comparison.png",
+      "sha256": "764d5a3a2e45a5737480e93412ba8127466478c5ed79fcc29fbd0fdd254c43cd",
+      "bytes": 414436,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-forge-warehouse-blockout/03-reference-analysis.png",
+      "sha256": "99e42f97785b8278e3d423354301111f968961d29e3e02daa32bf2a9119bffde",
+      "bytes": 915252,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-forge-warehouse-prototype/02-terrain-only.png",
+      "sha256": "810535ee0394369e93829eb89091f7edf7ef235cb679e245b093e4df4ea74ce6",
+      "bytes": 57016,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-forge-warehouse-prototype/04-side-by-side.png",
+      "sha256": "e1a4d3077df57e9f6b9ae32184ca2c36118de360db1111d28f8d2efa739f95fb",
+      "bytes": 1308932,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-forge-warehouse-prototype/03-huyen-lo-prototype.png",
+      "sha256": "0f317756a3cfea0243169a94f914a3744c469e4ead41ea0abb792773f1c0bc38",
+      "bytes": 85355,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-forge-warehouse-prototype/01-nso-reference.png",
+      "sha256": "82404a6054a0893b0ca8452dad6ab71379d5402f5c837abcdc084693530e778d",
+      "bytes": 627685,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-terrain-extension-01/manifest.json",
+      "sha256": "720d8649dbdea88b48552e35d60688cffc7b3ebe73a7bdf6431c4aabb0e52a43",
+      "bytes": 5354,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-terrain-extension-01/README.md",
+      "sha256": "ee72c9691fe85415d972d1e1be1c69cda96c9a26d306754c8a703f91d93726d6",
+      "bytes": 1455,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-terrain-extension-01/source/build.py",
+      "sha256": "7838475474b21a8f29a669d5f2f5b5993567fa8f7426f1b203171023f20731d4",
+      "bytes": 4276,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-terrain-extension-01/tiles/earth_bridge_socket_left.png",
+      "sha256": "b09e18aeb969285737ce877e130d112fb5f2a4e682d5da535c39ba5c69d92296",
+      "bytes": 1620,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-terrain-extension-01/tiles/earth_wall_foot_right.png",
+      "sha256": "b74a9573c152609bde70bd22a9b6158edce7557b81db4f41b6c6fcf97f31eb06",
+      "bytes": 747,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-terrain-extension-01/tiles/earth_step_cap_left.png",
+      "sha256": "266d20e9e2e9bea2b3245c7bb7aba265430621fe38976d6e9b3f51f0909e72cf",
+      "bytes": 1620,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-terrain-extension-01/tiles/earth_bridge_socket_right.png",
+      "sha256": "a318e65115d94da5d4b0b530b0c9122d55f1f573f0616e1250a243edf07ecb27",
+      "bytes": 1638,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-terrain-extension-01/tiles/earth_inner_right.png",
+      "sha256": "52608db9517f98298009c1cd04d981904a1d52ad4d555fe221c6804598e942ae",
+      "bytes": 1610,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-terrain-extension-01/tiles/earth_step_cap_right.png",
+      "sha256": "73773ee5cbd1b42952a03dac63ad266610bd86b80625cb86a658b1f2cf6b09fa",
+      "bytes": 1661,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-terrain-extension-01/tiles/earth_inner_left.png",
+      "sha256": "14e3ebacc3d939efc9c66de9c0663d418a1da0e540f36d00229efcb3e4ae7ab2",
+      "bytes": 1571,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-terrain-extension-01/tiles/earth_wall_foot_left.png",
+      "sha256": "9f470d801000db4aae1ed546db442fac7fd168bd8df04cf3071a8aaac54f1542",
+      "bytes": 743,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-terrain-extension-01/review/modules.png",
+      "sha256": "ecbafcf70be0e72fd6d09f05f4e4569180c7569f29fa8d7939c34e34bfc64847",
+      "bytes": 18857,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-terrain-extension-02/manifest.json",
+      "sha256": "1aa7179a658b48a90fae40377e4f13a6e5b39a047a793c4e2b5ef8230a5857ee",
+      "bytes": 4100,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-terrain-extension-02/README.md",
+      "sha256": "cd3f0a8072a55584c4ca481a59cd749ff077d74426e6adb2f585d9c590c89a22",
+      "bytes": 1109,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-terrain-extension-02/source/build.py",
+      "sha256": "d2787ee5df7fcbb96a428a5884880ef724ea1d3e92d170ef22f60b330870eb27",
+      "bytes": 4591,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-terrain-extension-02/tiles/stone_deck_left.png",
+      "sha256": "3910f82339f0dbdb2e6df9fe2b4e114d916f0bcb10d138753b1511414f76bf33",
+      "bytes": 408,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-terrain-extension-02/tiles/stone_deck_middle.png",
+      "sha256": "d06221a49f3dfaf6c7bdefa81a15844f30321c6f02bd61425606e8103662d9a4",
+      "bytes": 373,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-terrain-extension-02/tiles/wood_rear_brace.png",
+      "sha256": "f5e866d895ac5f7ec59eca388e35298cc1f0299a7352e1dc072efb8124f29aae",
+      "bytes": 536,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-terrain-extension-02/tiles/wood_rear_pier.png",
+      "sha256": "a8c777b9d9a30356d00281cee0716a971a042252597624ac3830710f7b8cba9f",
+      "bytes": 260,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-terrain-extension-02/tiles/stone_deck_right.png",
+      "sha256": "6dee08462dbc265ceb045f655eb9ebb2909a7a92ba32ddb4d210e1853b711c0b",
+      "bytes": 399,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-terrain-extension-02/tiles/access_landing.png",
+      "sha256": "b249835ee3b5cbb9d34c155faa4a2d45786e2c00645feba6c630eb768c24e995",
+      "bytes": 462,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-terrain-extension-02/tiles/stone_rear_pier.png",
+      "sha256": "fd89035e470c246254cb22d341f44a6247e590ad30a864da1ca5809b75ed6332",
+      "bytes": 291,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-terrain-extension-02/review/modules.png",
+      "sha256": "b67325adc9f811b9355383664f3a786eccac68eef50eb45d0ded0c10096dc973",
+      "bytes": 18137,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-terrain-extension-03/manifest.json",
+      "sha256": "f5672d53911969ce831a4607a4d55edbabb1f96413f9b1cf1a4457ee8e86de32",
+      "bytes": 2252,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-terrain-extension-03/README.md",
+      "sha256": "9da251281175d83ab16c8afddaca1388e867083d59b0b46b357189c6b3c30f05",
+      "bytes": 960,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-terrain-extension-03/source/build.py",
+      "sha256": "a3a9c4107b814ce048b0087a6194d02ef222fe594103e498d11363d76441eb71",
+      "bytes": 5161,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-terrain-extension-03/tiles/earth_join_0011_0000.png",
+      "sha256": "b1dcaf3c1cbfb5085408d490ed8a826838e326fb8da4863ea0e4e964fba6fab5",
+      "bytes": 734,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/terrain/earth_join_0011_0000.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-terrain-extension-03/tiles/earth_join_0010_0000.png",
+      "sha256": "50ae2bf4b54569a6061e7589bb777fa05b90e81eb0293cf4643c267aa7df3478",
+      "bytes": 715,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/terrain/earth_join_0010_0000.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-terrain-extension-03/tiles/earth_join_0010_0100.png",
+      "sha256": "a03b2d1dd5ba93c8e04d728e6160ea8ab3c5e110ae82d1499aa0a8d1d5b8bd1a",
+      "bytes": 778,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/terrain/earth_join_0010_0100.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-terrain-extension-03/tiles/stream_low_decor.png",
+      "sha256": "13dfeeb83aed5994ac43b2e55469a73972b75855a81dba5144e65c058b8e8aa4",
+      "bytes": 225,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/terrain/stream_low_decor.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-terrain-extension-03/tiles/earth_join_1010_0000.png",
+      "sha256": "232eeb427ec138b2e61091600f507dcb5318222c34d123f3389497e16f3b0f15",
+      "bytes": 1436,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/terrain/earth_join_1010_0000.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-terrain-extension-03/tiles/earth_join_1110_0000.png",
+      "sha256": "85b59eef6416e9c5c40c4bbb8d54f8fae89047598af2ab72a7188b0fbc3c42ae",
+      "bytes": 1467,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/terrain/earth_join_1110_0000.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-terrain-extension-03/tiles/earth_join_0000_0100.png",
+      "sha256": "fa56915525152b6fdd2dcbf45d6f73a1ae8beb24570d5baba65d36bece79c1ac",
+      "bytes": 738,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/terrain/earth_join_0000_0100.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-terrain-extension-03/tiles/earth_join_0000_1000.png",
+      "sha256": "8883e43200f41712ac3dc4e3210d8a6cf8efd25a3e1a4412d05193f9a2583253",
+      "bytes": 726,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/terrain/earth_join_0000_1000.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-terrain-extension-03/tiles/earth_join_0000_0001.png",
+      "sha256": "4f2a9b52bcd40cb70b3572c055326ad39707e9e98f49532702604355a0e872af",
+      "bytes": 735,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/terrain/earth_join_0000_0001.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-terrain-extension-03/tiles/earth_join_0000_0010.png",
+      "sha256": "69a3fdff9cc6d0b63c4645d5383d852180113830ec61386f2027a4b4d4c882cd",
+      "bytes": 725,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/terrain/earth_join_0000_0010.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-terrain-extension-03/tiles/earth_join_0110_0000.png",
+      "sha256": "962b61bc1414caaee988c885eeba233a2f3a27940cc1b5da19df32cb65d6251c",
+      "bytes": 744,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/terrain/earth_join_0110_0000.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-terrain-extension-03/review/modules.png",
+      "sha256": "c46434fe964111ca9ecd19c52a96bdead5148140ce3c9d11e2ed858c7c6bd339",
+      "bytes": 17335,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/manifest.json",
+      "sha256": "28ca87c210c6177f916e2b44b0f345b0cd9defefde228ea0ee73b6ca0c4055d2",
+      "bytes": 129916,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/README.md",
+      "sha256": "7a86e5020b82b31b412bfcfa399254384199f55cf65e335f2e98787c2a0101a3",
+      "bytes": 7595,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/source/baseline_scene.json",
+      "sha256": "be6a5b216dc5bf5448553b8511e840053ad8c20e391cc04f57b33b344eb36b86",
+      "bytes": 21032,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/source/draw.py",
+      "sha256": "1cedf157f40beebda6a88428e386945cbe80f5eb03eefa065fb7c500cde99029",
+      "bytes": 25470,
+      "retained_identical_at": [
+        "art-source/maps/van-khe-thon/draw.py"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/source/review04.md",
+      "sha256": "8a8f8ba1ae7c238dbda2c248f7f4300fa984837ff05674876be75928a0348806",
+      "bytes": 4809,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/source/polish.py",
+      "sha256": "3d27de3bd122b94510ad6b1a1bf8f9220de2d3f7d093afbabb1b5a1646d7b1a5",
+      "bytes": 21079,
+      "retained_identical_at": [
+        "art-source/maps/van-khe-thon/polish.py"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/source/build_review05.py",
+      "sha256": "d6314322ed6ad2488ea4a71aa3d190c60832ca1f7380534cd1345d74348456af",
+      "bytes": 22113,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/source/review03-metadata.json",
+      "sha256": "a6b8924915a601d807a7ca7eeff144096730fa7754b8a7fd9c0373012f59ea08",
+      "bytes": 22107,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/source/test_review03.py",
+      "sha256": "854409220d798b90b6d0e8d123e49d211d38c023e120f2d28d88ce01406f92b4",
+      "bytes": 4183,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/source/baseline_draw.py",
+      "sha256": "d0916d51cbbce32ec1a6cdda70c4ef0b815e9b0e7959c36200038c06ab867eba",
+      "bytes": 25432,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/source/scene04.json",
+      "sha256": "fc91ed789e0d0ceefa2d8508153a8054eb47574960569d2dc26afd6402e68cd8",
+      "bytes": 36745,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/source/test_architecture.py",
+      "sha256": "2c8b896cf9ee2d13610cb03fd61a53b4cdb94e9f899c4ec3e46fa26d698d19de",
+      "bytes": 5065,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/source/review05-metadata.json",
+      "sha256": "42bb6a548713ea03c1ddcc4074a96128a4e2bc87e7c148ba7e1603a0b2d32e78",
+      "bytes": 27165,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/source/test_review04.py",
+      "sha256": "7d2a3dd5733194f958711fb0fd3ee0f8c468953a035c8a8e5ce24e9e5f9d3b12",
+      "bytes": 4276,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/source/build.py",
+      "sha256": "e9c7dddf2d5aca9ee58f5814abb8ace9c5886a9333deda5eeec12c381c3b7612",
+      "bytes": 24929,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/source/build_review04.py",
+      "sha256": "1262c361ece64a75c5f55185784cb7fa7309aa5a5c96d1df081b1ae650e3e164",
+      "bytes": 25044,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/source/review04-metadata.json",
+      "sha256": "4681ce0a3c9f7e783e278de97be0fe7870b4e6c90f645d0ef6d372c29aac5025",
+      "bytes": 26877,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/source/review05.md",
+      "sha256": "f04e1fc8d2d55feaf6c9fc01886b9969875dd22d98e3c6d8ae33951c737dc097",
+      "bytes": 5010,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/source/build_review03.py",
+      "sha256": "8e73d098448a2bb5b4b17b4913098051e813217be8050b906b0c36bf6753788c",
+      "bytes": 22701,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/source/review03.md",
+      "sha256": "7f22e3748ae2d141246304757d6eced7a1af1af9aca89e026d16a54d484d19f8",
+      "bytes": 5656,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/source/scene03.json",
+      "sha256": "c1414ff250858d3994a37566aeb4657447c5cab54cb2a992b605ee3eff4abfe9",
+      "bytes": 35089,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/source/scene.json",
+      "sha256": "ff85a94636cf6b599420cc759092b709ac63962bb9bc7f8a76829092b8af0381",
+      "bytes": 35853,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/source/scene05.json",
+      "sha256": "dbeecac37233169e2150f44b19cbfecf00fd4d1b172984828b3ff38ccf59f904",
+      "bytes": 35822,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/source/test_review05.py",
+      "sha256": "bf22912a6973412f6ed77f76f1ffc666d7e3a62c98f1fb3cf6e137b24bd65bf7",
+      "bytes": 5914,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/architecture-sheet.png",
+      "sha256": "12e0e51d2969ef109ae91f7bef56b0266959217639023e36ab2b15f905969ded",
+      "bytes": 82102,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/gameplay-west.png",
+      "sha256": "dc3a3b7b87a1928a117a9cefc06a7970cf5e7c6e9100e13e4e92936f758a7e39",
+      "bytes": 101995,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/placeholder-to-art.png",
+      "sha256": "fe68d01ea6906e80d5cc2da088cb3ec2384d71b5ab9845abb3531cd5f4210239",
+      "bytes": 188778,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/character-scale.png",
+      "sha256": "045f5d6e65b2f42dcf9a2adc1c7009468ca51af48c1631a742348e43c70f02bf",
+      "bytes": 95605,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/pharmacy.png",
+      "sha256": "ca1516fb7c467ab7f32fe2901d1b4a587462020028da04f2e87a41e8d4a3042b",
+      "bytes": 99184,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/route-layer-qa.png",
+      "sha256": "88f5ac8b14cb5f0464ae2bc08ac08c4e2b0492e2afe9df753a499d83def1d2ae",
+      "bytes": 340657,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/landscape-modules.png",
+      "sha256": "b759904c99ff0dbc66720cf5ca967e5eb006badf39bb15ba07a71741da38c881",
+      "bytes": 106540,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/before-after-detail.png",
+      "sha256": "7ebf81d500ada45b56bb491b13677a27c4d133368d52da92cbd7fcf497587408",
+      "bytes": 196457,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/layer-review.png",
+      "sha256": "50e7ca1715ad9213a6832a113bee57bb349637ee3c13b343809ea410f69861a3",
+      "bytes": 144662,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/warehouse.png",
+      "sha256": "ed31335be3b0521147d52a7e69ebfe01f7985032f50d494ad3926e9472012550",
+      "bytes": 97593,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/arena.png",
+      "sha256": "4e0d1b81833387d466a9b5fd67f60b101146296bc07de382e5553d584572e72d",
+      "bytes": 91982,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/modules-sheet.png",
+      "sha256": "aa4f61df2530aa50a98f2e214a820f8e8dec666c73fbf303d558297e33d9100e",
+      "bytes": 86804,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/van-khe-thon-art-annotated.png",
+      "sha256": "d9b535b260055bf9ea05eb04783c9239079a3a0199e3b39955ab6a0b8006b02d",
+      "bytes": 351297,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/forge.png",
+      "sha256": "6cfde18931aa77fd7d9f8318cc37f943f6420b042e78eef284afe0b71ff07da8",
+      "bytes": 103864,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/gameplay-east.png",
+      "sha256": "3f38ca93be521e0a004281b642ff5e0c70479ec95d37dab538487e5f7a040223",
+      "bytes": 98129,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/before-after-panorama.png",
+      "sha256": "d8e86986e30adc3bcd228011c6c0c9ecc4e0762b35c92052cb4cf9b686a0a4ed",
+      "bytes": 211334,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/center.png",
+      "sha256": "a8e35ffa99151353bf802038e0d0f263284c9149f4de41ae32929e105f83c861",
+      "bytes": 99018,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/van-khe-thon-art-native.png",
+      "sha256": "a6d9e58f4879e32913c1b50f5851ed6fc08b9713ae61f0d0a4713bc3dac7af24",
+      "bytes": 277756,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/gameplay-center.png",
+      "sha256": "83e47b4afd3ca9881351463d34fa909e5458c632ba59426182ee46db8a4a9b7e",
+      "bytes": 94294,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/porch_bracket.png",
+      "sha256": "a0f99ffbeaf848872615c64d79e41865fe5a41c3bf52d65722d1084918b43243",
+      "bytes": 409,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/porch_bracket.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/drying_rack.png",
+      "sha256": "936c3108ae7fac21dda323af1abb4269906bb890a3998b89cff2b00d195a1e02",
+      "bytes": 683,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/drying_rack.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/banyan_trunk.png",
+      "sha256": "6c6759d797e8dac54d97b5ab38ea9f3d0b0679c9205dad48af6bb72addf9e812",
+      "bytes": 3542,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/banyan_trunk.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/carrying_baskets.png",
+      "sha256": "b5c7d9799e5bd0fd4187deeb07d6a5dbf271a3e0ab5bb87bf214b485886659bd",
+      "bytes": 726,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/carrying_baskets.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/sign_east.png",
+      "sha256": "cf17b7aefee97c2fb00bcfa9bb284c41594a30c8f48e790ed83b505773536c30",
+      "bytes": 1299,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/sign_east.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/earth_strata_1.png",
+      "sha256": "53932cb6aa0a8f70c084c2836531fb3e8dc736dc2af6bfd31fd1b303f7dea0c9",
+      "bytes": 2662,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/earth_strata_1.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/embedded_stones.png",
+      "sha256": "75210fd12931d273418cd79d695674274dcc0585f312b6da7dac496e769667fe",
+      "bytes": 1220,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/embedded_stones.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/earth_contact.png",
+      "sha256": "026866490e3a59877e7ed8a816e6b3783642ba3a3f314123c0a4d4893378c705",
+      "bytes": 252,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/earth_contact.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/forge_frame.png",
+      "sha256": "488961b07a4dad2ed2ad83b183768603ececbaba3459c7dfd09db7f8edb02ae8",
+      "bytes": 1631,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/forge_frame.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/hanging_herbs.png",
+      "sha256": "b6d88f4cc43ecd8844deef0d2c1748f5f75e4ae62cae21dbe69f451843541c10",
+      "bytes": 649,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/hanging_herbs.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/mountain_1.png",
+      "sha256": "903d436c3f5b118b0a75999bcbec689919973f54e4e123c6a8c75a69153e7f08",
+      "bytes": 6093,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/mountain_1.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/bamboo_back_0.png",
+      "sha256": "ae512744e3051484386402c429cf4cb1e9eacfe4ebc8f3d65063e5f0fc44a4ab",
+      "bytes": 3057,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/bamboo_back_0.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/tool_rack.png",
+      "sha256": "548ec0417d4e65af661889f726af3aac1c91b3c09ef32c5fe7835bfba90abd25",
+      "bytes": 545,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/tool_rack.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/herb_basket.png",
+      "sha256": "b1da6eb79ba6a92537673f01221622fa814241a86fb2442ac376f0de947597b7",
+      "bytes": 587,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/herb_basket.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/bamboo_fence.png",
+      "sha256": "a69dd2f416c552d5e214eef3b512eadcc7af4862acccd54d7df10257a1cc3a6b",
+      "bytes": 556,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/bamboo_fence.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/firewood.png",
+      "sha256": "45289156622b43a05ab455a855295a7da1ad7cf72ecfda613a8a02e3ea447e62",
+      "bytes": 478,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/firewood.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/furnace.png",
+      "sha256": "81bc9ad5c2d18c944f01c7dc5c549fc138c96c25c7d77560b8ddc7c48155d607",
+      "bytes": 1017,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/furnace.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/lattice_window.png",
+      "sha256": "194f7106b2ca0f681dac06d8c2d8db513ebae9d37b900f381e53e33a33656538",
+      "bytes": 408,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/lattice_window.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/roof_right.png",
+      "sha256": "459f198670e0b9452dfb2b06a9fd413b4ad2f6f00760db9e6cc455586859c7a6",
+      "bytes": 823,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/roof_right.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/roof_middle.png",
+      "sha256": "1dc1866a5dd88f07f6274e911b0ffd4b0d80cd2b05e7c00193a44b318a2266d2",
+      "bytes": 585,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/roof_middle.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/quench_tub.png",
+      "sha256": "78426eca873147cf3f0636c08fefa28e515d3b34ecb89b8b52cfdf2a1b8d91e7",
+      "bytes": 496,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/quench_tub.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/crate.png",
+      "sha256": "3b91100a56c93d87dc40f8584d408297c8f8f1575946a3f9d1c14b365752cb75",
+      "bytes": 409,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/crate.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/shrub.png",
+      "sha256": "5be25988b627673fd3b9aa8a8b9105dc6112522c08987e3b3628e81eba8f7cc4",
+      "bytes": 699,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/shrub.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/pharmacy_plaque.png",
+      "sha256": "789d8042a31f871783307f1ff3804cabe1c9d2fc99d9d75a1017712578f6fa98",
+      "bytes": 683,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/pharmacy_plaque.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/earth_roots.png",
+      "sha256": "6ad2a510331192963995b696ace65603a4aeca5e0819048ec76be8f705729d57",
+      "bytes": 1478,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/earth_roots.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/oil_lamp.png",
+      "sha256": "beb2f4e241d9108b632ecf27ea073f868327d58fe8696df6c42c43b17d2054eb",
+      "bytes": 349,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/oil_lamp.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/glazed_jar.png",
+      "sha256": "f96e6b726295d3b36e4e85350d48ae58cac6df8eddcdb3c1b72aafaed4318796",
+      "bytes": 383,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/glazed_jar.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/warehouse_plaque.png",
+      "sha256": "e6214e89f991fbc8fe14807c4dd9a694979e8a3e716f4c220a2590b4d126e079",
+      "bytes": 968,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/warehouse_plaque.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/bamboo_back_1.png",
+      "sha256": "64c54ba46fbc6691cbc173ef6fd3c17e7f8840118c0248cc7e41fe2cf63e00fa",
+      "bytes": 3021,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/bamboo_back_1.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/wall_panel.png",
+      "sha256": "d4e0646c61a224895bdb0faee75f722ad99d669b4548ba3deff83aac1cc7e3fc",
+      "bytes": 718,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/wall_panel.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/grain_sack.png",
+      "sha256": "fc65d04ae9fe089502b96e1c3c1b3792a2a53a3c3dc060f1188ebb972c463144",
+      "bytes": 503,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/grain_sack.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/grove_1.png",
+      "sha256": "5e2ade8b72412a73618d762cf76c7f108eefc5884a29d821a8fc2e4f6462adbd",
+      "bytes": 4761,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/grove_1.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/stone_foundation.png",
+      "sha256": "7d14b1a466e8d3243fc00192a5efe6c873ad280096af93416b070c392384973e",
+      "bytes": 220,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/stone_foundation.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/ridge_far.png",
+      "sha256": "7c8a34c7678d0b049454980ab28510928faa42fa42548519a8a783dc07929bee",
+      "bytes": 5799,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/ridge_far.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/earth_strata_2.png",
+      "sha256": "a0d194d762978a4479d57d7b15066b6e6dc644812b23ac740a60e36a6d18dfd2",
+      "bytes": 2694,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/earth_strata_2.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/grove_0.png",
+      "sha256": "f7317a261c4cc57e3e83a8f24c46629639d2524ae1985c6525fbb621e056ed8b",
+      "bytes": 4798,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/grove_0.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/grove_2.png",
+      "sha256": "e274f8a22cf1ec7e91e101b4d332bc1d6f93e779721418ce37843f9b8e3f0bc9",
+      "bytes": 4738,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/grove_2.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/mountain_2.png",
+      "sha256": "bfd56332ce22ce3e458598d7441c92132cf606c1872f7bad157a3403aeccf92c",
+      "bytes": 6076,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/mountain_2.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/sign_west.png",
+      "sha256": "aeab54bdbaba2a761072fbf7722bd0a5752e1cd4cbb67ae00153e76918952956",
+      "bytes": 1164,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/sign_west.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/chimney.png",
+      "sha256": "cf1bf98208e54dced875ed4824ecd19afe4b8e542d0bf19852db674c78af6e19",
+      "bytes": 551,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/chimney.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/cliff_back.png",
+      "sha256": "e3d5f8d966bf705e67db4770131828dc01f65b166b59aaaa39d8db1df234a5fb",
+      "bytes": 3738,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/cliff_back.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/earth_strata_0.png",
+      "sha256": "b94ae5a503911c2b6194153eef19f41b63d83686ef6a9f9d35aeda95ed9b1b6c",
+      "bytes": 2668,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/earth_strata_0.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/anvil.png",
+      "sha256": "9fcb9604c414053a3bc8b43dcd773dcaf715348d615eddbc5fda4015fdd1233b",
+      "bytes": 626,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/anvil.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/linen_awning.png",
+      "sha256": "b6477c98ff1839c147894a44628116efdfa96dc68ad730aa7731d10c0e2a6369",
+      "bytes": 544,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/linen_awning.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/door_curtain.png",
+      "sha256": "e2e364ecbec2656e9264e2037e3f6b0201907e2cb60a8281d573e9e614cca8ff",
+      "bytes": 712,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/door_curtain.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/banyan_canopy.png",
+      "sha256": "328588a5988745fec25a454b269eb84e6146f853c002dac67b2d75dd00ed3756",
+      "bytes": 5283,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/banyan_canopy.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/bellows.png",
+      "sha256": "c758efc785e61bfadd9b5bbee4c8b2c0e93e89dcf378188a37dde814987abcb3",
+      "bytes": 409,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/bellows.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/duel_board.png",
+      "sha256": "7e089fc8317e90a2860d8315e05f8e62fafa1c918b6bd7ec34a46a52b19e8a8a",
+      "bytes": 738,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/duel_board.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/roof_left.png",
+      "sha256": "f191c6856b2c2cf4b2374e5e3bd410af7b24a4272205863ff96a891b6096edc4",
+      "bytes": 758,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/roof_left.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/forge_plaque.png",
+      "sha256": "8058433fed94d9854eb08781bb1423f53638335d6d8b2f17ee81fef15fdf1dae",
+      "bytes": 754,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/forge_plaque.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/eave_shadow.png",
+      "sha256": "34c3a5848ee1f4f5cbbdb68e965d99605ae0d43b4934a3f4ffb2ecf42b38998d",
+      "bytes": 266,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/eave_shadow.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/timber_beam.png",
+      "sha256": "66431f32880329203fe0f375fb131df4020c564ead52c12d940ce964bdb29622",
+      "bytes": 184,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/timber_beam.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/rest_bench.png",
+      "sha256": "d7ccd051f1b8366fbe8410cdee72306b3780df67f4618b12ec196e4805aa5f7b",
+      "bytes": 370,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/rest_bench.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/arena_gate.png",
+      "sha256": "9eeef76c55c849899a1755e769b53a0759e6096a8e6275faf6eb635ccbe8f93f",
+      "bytes": 1866,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/arena_gate.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/medicine_shelf.png",
+      "sha256": "a09a503b08ca00ab0194e6ebbc96828f593c73bebdbd6ad9ed29d1aacb56f88e",
+      "bytes": 717,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/medicine_shelf.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/timber_pillar.png",
+      "sha256": "b471fc80c6f455ac3d0b8f576974659f287257224e5c7a84ebbe1c8046d47ecd",
+      "bytes": 302,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/timber_pillar.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/mountain_3.png",
+      "sha256": "2eac1a6aac9910ab0e35f9bda88d1ed1ab3f2cc2b84d3ef6e52b5abd8d5e1db6",
+      "bytes": 5674,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/mountain_3.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/mountain_0.png",
+      "sha256": "3f4968059afd84bb4f08e3d3986108e8cf1f4bf7139f95e08a7b92fbe1d5f022",
+      "bytes": 6378,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/mountain_0.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/sprites/direction_board.png",
+      "sha256": "e5a17a2b36e7aa07898e771afed3ecba12a56a320086a5ef6eaef49e06b19795",
+      "bytes": 1756,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/direction_board.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review05/layout05-terrain-only.png",
+      "sha256": "fedf702a99052a5acbaf776be63f60fc811eba0394d7599df9f1322271ff40c7",
+      "bytes": 150464,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review05/standing-lower-H01.png",
+      "sha256": "731944168ee7c4c9b3b5cb251958129261a8a329d0e59bf37bd23e7bffb38c03",
+      "bytes": 63548,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review05/review05-upper-H01.png",
+      "sha256": "5fe38702e20d5b340e3d654b8bdcab0a9b92f7a35f99e8482e5df7af1b62f6e8",
+      "bytes": 282427,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review05/gameplay-west.png",
+      "sha256": "ce4013825f6c2c68f14346e4fc8893c864e63c78d30f4e33111d6064a4c5668b",
+      "bytes": 142662,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review05/review05-overview.png",
+      "sha256": "ad849e417caffce8a89af0b67f8608524fda97a2c1f70fd8dfae00c8c79529f8",
+      "bytes": 140248,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review05/standing-upper-H01.png",
+      "sha256": "c269312e92b68900fc5d3ed27bd01b8eda7e5ab11ea85169ba0623919433211b",
+      "bytes": 61491,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review05/review05-lower-H01.png",
+      "sha256": "23d4d2b1f8687e3303f938fe7e29369abb8d0d6d1520537fab01418834b2608d",
+      "bytes": 283649,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review05/closeup-earth-cantilever.png",
+      "sha256": "75c47a3daa620b17bd2f695cb78533c3f268d53491b021822535caef29b3a7c7",
+      "bytes": 86605,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review05/review04-review05-comparison.png",
+      "sha256": "f62cfbfada04ac2453080f3c9048e73ec2134136f21ddc31431254749df81cd6",
+      "bytes": 212901,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review05/layout05-upper-route.png",
+      "sha256": "e0538a8d4bb5e34a637469ab3bad50f402ee7b5bb54561ec29f537f2a8177ff2",
+      "bytes": 101151,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review05/review05-markers.png",
+      "sha256": "d98f8ac1114dc41116995efcb3d39cf84a72bc61ebc4ed562d686df06c819346",
+      "bytes": 374490,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review05/closeup-lower-mouth.png",
+      "sha256": "49b5e73a378bf955b3518a0138bbec1ad68e451e49a3b57d780d4a273ddc20eb",
+      "bytes": 54638,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review05/layout05-routes.png",
+      "sha256": "5e240ebbe46678990bd66ee01494ef52632c07c9a2b029c6f3479193961f2b08",
+      "bytes": 115741,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review05/layout05-lower-route.png",
+      "sha256": "769f28f82c73c3b54da395578f2a509334e7c1d5e06fa9089547fe53297c19cc",
+      "bytes": 107607,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review05/gameplay-east.png",
+      "sha256": "9bb9e9545fa67e3792b91d8c9d55bec80a200ea396f61ad04916ff94f56390cf",
+      "bytes": 121042,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review05/layout05-solids-voids.png",
+      "sha256": "5a4aea086a7b3e99dcdb59e565a8507edc49c716981e7077f23a453583327f8e",
+      "bytes": 110695,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review05/closeup-pharmacy-bank.png",
+      "sha256": "8fd4df0f8f9ba5b34466eb0294b5c5ce2a620f7971ad101390be9b06797764a5",
+      "bytes": 77728,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review05/closeup-earth-root-junction.png",
+      "sha256": "c4157721d349e717b7964573aee641d62b3932fec5f7cc564641c5e71186f585",
+      "bytes": 50032,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review05/layout05-surfaces.png",
+      "sha256": "c141ed94c491079d1f231626af26ef28139c4b027073d4935738626bde8136e0",
+      "bytes": 116730,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review05/gameplay-center.png",
+      "sha256": "bc915304c4de3a169afb4219e35314aeb46e8b49dabffdb3ca252f6ff9c4727e",
+      "bytes": 115102,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review05/review05-native.png",
+      "sha256": "a8508efd51d036690768411c40195d2a38ebe2ebb4a6f6be5fc0d086673a1c06",
+      "bytes": 266169,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review05/terrain-extension-modules.png",
+      "sha256": "c46434fe964111ca9ecd19c52a96bdead5148140ce3c9d11e2ed858c7c6bd339",
+      "bytes": 17335,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review03/gameplay-west.png",
+      "sha256": "07f5490dc2aa2c14eadc11811633174d8176379a912c9ee8066dc312696a976a",
+      "bytes": 126788,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review03/review03-overview.png",
+      "sha256": "d4c6d1ca0227f6c21c18892c5147cea07eeea33212836653207d293f398134e4",
+      "bytes": 181250,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review03/closeup-pharmacy-east.png",
+      "sha256": "32230e7c615077ca38172256c99776bb4c7edd54c6ab33a3e3a69bbf46eaaddf",
+      "bytes": 97548,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review03/closeup-west.png",
+      "sha256": "e0c16efaf8eaa4f7f74a68b41e76605b81ae454027973ccdfa15edd280c2e30c",
+      "bytes": 105038,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review03/review03-native.png",
+      "sha256": "8de7b8206c69d84501a854ac743f19ea2b6b8021b13815137f8e2362428a3d54",
+      "bytes": 331356,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review03/layout03-elevations.png",
+      "sha256": "b0ef708687473d27e5214704cbcd2df9f96b4079917cb4a6ff6f3381b814080c",
+      "bytes": 307718,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review03/layout03-routes.png",
+      "sha256": "2812298d64f0adb55bd20ba5e711699ff6c6391757e967ebb748ff066704b252",
+      "bytes": 273500,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review03/closeup-warehouse.png",
+      "sha256": "13e2844a7d98ead860bba708059bde3fce80576815b4707c64f3cb1d3c3b6498",
+      "bytes": 103589,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review03/review03-annotated.png",
+      "sha256": "deb7d1bdbebc12caea9378cc1d97e981d7ce054db9d165e1dbfd8e592357580e",
+      "bytes": 447052,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review03/closeup-center.png",
+      "sha256": "6bd858b5f916107c398e91e25da12c84cce69083560b9d2f55e7db43e60dbb23",
+      "bytes": 107620,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review03/gameplay-east.png",
+      "sha256": "2d114b5a3229c1127985855c54750b54121101f469ac6a14b91253809c3f707e",
+      "bytes": 123330,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review03/review02-review03-comparison.png",
+      "sha256": "2df3ddf6a1d9d380a526f5f58d30a4e22169e4c2a2d1b2b03bfd217a1ab2ee78",
+      "bytes": 245037,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review03/layout03-terrain-only.png",
+      "sha256": "824fbee98a0919f6fc85c967e6c35aca1b34ee9c4da3029db5fb4c1c0c39efa8",
+      "bytes": 199497,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review03/closeup-arena.png",
+      "sha256": "147fe350c6c070e1d318c4ccc09413ed46d1abdbc987338e988a85dbd6a4b41d",
+      "bytes": 85016,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review03/gameplay-center.png",
+      "sha256": "d474c2f5b582748ab55fffeaa2e061bc061c3363246530f01eb1d81d16f5a1cb",
+      "bytes": 146216,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review03/terrain-extension-modules.png",
+      "sha256": "ecbafcf70be0e72fd6d09f05f4e4569180c7569f29fa8d7939c34e34bfc64847",
+      "bytes": 18857,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/bridge-stream/01-panorama-clean.png",
+      "sha256": "2e27ae006c5dad3bfa8ab2791faba50bc7f3d141a5a0a3d79e00dbfaa30fd8bc",
+      "bytes": 296706,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/review/panorama.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/bridge-stream/07-before-after.png",
+      "sha256": "6ba03b803dc6917c3347cf1022daa51a125ec21ed84fa628f7881c8bd5f98d72",
+      "bytes": 79828,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/bridge-stream/05-layer-qa.png",
+      "sha256": "5cab6f4ad4ba7beedb7bce411817acde4fcad6f999255ffaf80d06987f5ddd6a",
+      "bytes": 148315,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/review/bridge-layers.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/bridge-stream/09-nso-bridge-comparison.png",
+      "sha256": "76bc5f899bb46e7e54af3111bbca19634d1e2ece6f8914ab34b686fa533312ca",
+      "bytes": 499694,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/bridge-stream/08-stream-flow.gif",
+      "sha256": "e513d93bdd05b2713d2845bfe066668d3ea92c96a2116a1608e259b263e41e3f",
+      "bytes": 229881,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/review/stream-flow.gif"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/bridge-stream/06-collision-qa.png",
+      "sha256": "0497dcc4476f66f2a727361157de03d9c8b0db6db7439b74e41363d3b4528072",
+      "bytes": 84419,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/review/bridge-collision.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/bridge-stream/04-modules-sheet.png",
+      "sha256": "a2ea9db60478e9051278105eea6de6e2b2754ff2e19130fc23862b4ea46312bc",
+      "bytes": 118362,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/review/bridge-modules.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/bridge-stream/03-h01-on-bridge.png",
+      "sha256": "e6ae69b5655c1e1acf1975396a5347b6acd0cf4dcdb0c19eff0caa72c96f8eb8",
+      "bytes": 59157,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/review/bridge-h01.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/bridge-stream/README.md",
+      "sha256": "d1e5148d7b8dafaa33f5d4203c0ab0fa2078246d1687550a38f9fa3657e624f6",
+      "bytes": 1587,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/bridge-stream/02-bridge-stream-native.png",
+      "sha256": "c23725a4c1baf1b43d7def5036a56f4288fdf61573a66279a04ce53c67233fd9",
+      "bytes": 40962,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/review/bridge-stream.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/selective-overlap-polish/01-panorama-clean.png",
+      "sha256": "ba69e2124a7a28361e62a054822b06a3d737c8f976c3ae980ed5f139985f5062",
+      "bytes": 298045,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/selective-overlap-polish/03-moc-an-closeup.png",
+      "sha256": "5dc2e2bd43ee1b605dadbb45ac3abeba0bbff099dce39f4a8bf4d0907f3ba13f",
+      "bytes": 89711,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/selective-overlap-polish/10-modules-sheet.png",
+      "sha256": "8f53390bab85610a177fdb3cd4aeafe70d927938a8932df49b664ac9f90d7b52",
+      "bytes": 120618,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/selective-overlap-polish/12-nso-hl-comparison.png",
+      "sha256": "8745461e19496f60fe12ebc79b3ee47a35697aa07fa54d1070e0f8e1b4fc8f7f",
+      "bytes": 828360,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/selective-overlap-polish/13-overlap-qa.png",
+      "sha256": "c4b55c89022a2143fd654291398d2be2e24a0aaec57df1a8997ef0cc4e64b2b4",
+      "bytes": 365394,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/selective-overlap-polish/07-gameplay-west.png",
+      "sha256": "778127d662f9fc9a1c6c523e7c7ec8b9ee5cd27e06dd7a0b2dbafe60e206a6aa",
+      "bytes": 106274,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/selective-overlap-polish/08-gameplay-center.png",
+      "sha256": "b408f2cfa4316843c4ad05742b68b6078b53f3de6796440c0495df65f8a9070d",
+      "bytes": 84789,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/selective-overlap-polish/05-h01-upper-lower.png",
+      "sha256": "4a3504bf29c14848daf930a81ed583cb650d51c9dc7ad23b0ad0eef13a08f0a0",
+      "bytes": 181400,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/selective-overlap-polish/09-gameplay-east.png",
+      "sha256": "fe02c7fea9033666bc172d26ecf91f8bc4c8f4730c70eb4c990c38946797d3de",
+      "bytes": 103281,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/selective-overlap-polish/06-transitions.png",
+      "sha256": "42e822f7fa52eb8a47cbde2491a372d4b4e1e721db9f218be53b4dffb0286d02",
+      "bytes": 269735,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/selective-overlap-polish/11-before-after.png",
+      "sha256": "66bf97fa701245196b744a2b2edd41b583ee4d6198ec077600585b81791dc6df",
+      "bytes": 619150,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/selective-overlap-polish/02-terrain-only.png",
+      "sha256": "4194f4364d3a8031858ede758202b5ca0a4d4a0e563320d1154754582833eefb",
+      "bytes": 154940,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/selective-overlap-polish/04-yen-thao-closeup.png",
+      "sha256": "dbeae746adf7546ed9f39e7dba995484e220fc04a56ff713a38b5cdd393875ae",
+      "bytes": 87174,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review04/closeup-overlap-west.png",
+      "sha256": "9cf232dba6084c7c51b1460223779538b9fb494eefef6326f76c9de3a7939ad8",
+      "bytes": 83814,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review04/review04-upper-H01.png",
+      "sha256": "d2e304fbc32b5f12bf8e8c7b31c960899d9057316f53e117ef2975669c7acdcd",
+      "bytes": 249250,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review04/gameplay-west.png",
+      "sha256": "6c50064ec7f389202ea3ce649c6151659b2a1801fbfd28a255e9a74e2eee91ba",
+      "bytes": 107709,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review04/review04-lower-H01.png",
+      "sha256": "5cbdd9d2b38c64dc7b98bf4390644a33aec16243c7761f041901efdf4164d128",
+      "bytes": 250452,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review04/layout04-solids-voids.png",
+      "sha256": "14493626b9e53d96bb2f8cd90f1f88ca5ae118cb3eea6650bc70bb740fa062cb",
+      "bytes": 103483,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review04/layout04-routes.png",
+      "sha256": "605cd892eb3c82501d10475f6e17f8fd11ba170590af62b5417b9a4e8934587f",
+      "bytes": 116421,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review04/review04-overview.png",
+      "sha256": "c81e8d3a5542578d811080c81fc353ac378ceb1d7e7f92d854736d209e63f49a",
+      "bytes": 152623,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review04/layout04-terrain-only.png",
+      "sha256": "93171d9d799967c73dcf0f35b2580f706fef3cbe7c86e551b6ca10c2011a35df",
+      "bytes": 117549,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review04/closeup-pharmacy.png",
+      "sha256": "1b6caddce7a900d9a741810b04d6ff55111e8877219ae8f7b1d25f0dd5a35bb6",
+      "bytes": 87164,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review04/review03-review04-comparison.png",
+      "sha256": "464e7826f96de5df0150a9db2450e406142aae4e1536802e5e256e49fa107304",
+      "bytes": 232172,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review04/closeup-warehouse.png",
+      "sha256": "fb3ab90789a3d64ae0c5c8d712b7cae1e3ad7cdd8d511cc4d79d50f8565900b4",
+      "bytes": 83554,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review04/review04-markers.png",
+      "sha256": "e65e8bb6f5d52f70d20127b3e11c420d337941d4184c35298d2ee114ac312802",
+      "bytes": 306257,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review04/closeup-center.png",
+      "sha256": "36a9a2503602accb87c2fda176a76851e72adaab1c66c965a74c63af5a459b1f",
+      "bytes": 75098,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review04/gameplay-east.png",
+      "sha256": "c2b707b88850b31c713200064de2dc8d38bb4236b135d1e1ff139498b9786eaf",
+      "bytes": 107017,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review04/closeup-overlap-east.png",
+      "sha256": "c3878246567b683e1b152fcbc309501a7b1cec88032a46ce1f7030c2bfdfba0d",
+      "bytes": 86785,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review04/closeup-arena.png",
+      "sha256": "f7537282fe04cf3b0ec20eb08c483d7053d41c61e277c63fdb6ca9f5a55f0537",
+      "bytes": 67595,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review04/layout04-surfaces.png",
+      "sha256": "d20cb458c75b514dadc6824a503c9a4fb20ee3cde4c7c8263bff2718953c4cfb",
+      "bytes": 118699,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review04/review04-native.png",
+      "sha256": "d01b45e45b891e4fb0bd8aaf7281c1eeaa87d88fca6740cdf4c564a7fca5915e",
+      "bytes": 230919,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review04/gameplay-center.png",
+      "sha256": "9ef9ba23ff40cfb0af3dd71e8be6bfc6ad6fd56b1be6a285b9e879d1767ccf82",
+      "bytes": 120443,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review04/closeup-forge.png",
+      "sha256": "2284564d4afffd04b7884db2c3ec4af19f5a1692017ba73192a8e831f72fa9b5",
+      "bytes": 72088,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/review04/terrain-extension-modules.png",
+      "sha256": "b67325adc9f811b9355383664f3a786eccac68eef50eb45d0ded0c10096dc973",
+      "bytes": 18137,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/selective-overlap/03-overlap-qa.png",
+      "sha256": "10c0d098ca8df89cba0006856d94b64d78c6285bf67ec1f6903f0a745d7633c7",
+      "bytes": 435362,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/selective-overlap/05-h01-lower.png",
+      "sha256": "99c32d2e2b040f6d4a05fb800f098162d960f0fa60c8c595fa4495ebb2cc9d95",
+      "bytes": 118235,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/selective-overlap/01-panorama.png",
+      "sha256": "2ad2d5c143f3c198fe20c9155d17532d45590a8a10c7eda5cfa5b60c73e5d18b",
+      "bytes": 325321,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/selective-overlap/04-h01-upper.png",
+      "sha256": "2c28d7c04cf6c2728acadfb0b326c8b2453fbdb361fb4e400a42c25e91dd6e5b",
+      "bytes": 116756,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/selective-overlap/06-entry-exit.png",
+      "sha256": "2bae38bf8c1a27ff015e51a8b0b6cce37089cc654a797e50b994cd901e6252f6",
+      "bytes": 153136,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/review/selective-overlap/02-terrain-only.png",
+      "sha256": "6ed950503e35e541d1ff0e02023d1aa56faa94ab90e023f65e81169223c8d82e",
+      "bytes": 163229,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/overlap-polish-modules/background/ridge_wide_0.png",
+      "sha256": "74bfefa2b09aa0367c16f5e6225492e51795d70e037e9f3a85b7234aae6ae9a9",
+      "bytes": 10252,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/terrain/ridge_wide_0.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/overlap-polish-modules/background/ridge_wide_2.png",
+      "sha256": "c3aea283c08a43d61eca814c9f10e7b539b2b5011c2836ad64c69365c74a1b9d",
+      "bytes": 10078,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/terrain/ridge_wide_2.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/overlap-polish-modules/background/ridge_wide_1.png",
+      "sha256": "77705dea3c7803dc3ca49a41a2dd611d3a0a541639a10510f346f6162bbb4883",
+      "bytes": 10500,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/terrain/ridge_wide_1.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/overlap-polish-modules/terrain/lower_body_2.png",
+      "sha256": "25618eb63419563b47ae4fbd6daa628536ca88fa1efea0da9bed5b355e4cb787",
+      "bytes": 406,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/terrain/lower_body_2.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/overlap-polish-modules/terrain/lower_cap_right.png",
+      "sha256": "46ab6d62bae7230b262523319c712173f5661993071391b464d7644a8f30f0ee",
+      "bytes": 820,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/terrain/lower_cap_right.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/overlap-polish-modules/terrain/lower_body_1.png",
+      "sha256": "95b37c351033e3deb20d46989ce03addfa0c1b5d8f2b42a63bf11af2fb2643cd",
+      "bytes": 403,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/terrain/lower_body_1.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/overlap-polish-modules/terrain/corner_inner_right.png",
+      "sha256": "f52a499f4d5b43e6fb6c42ff45fdc3d3dd5737b874bf266541e8b6942fabbb7a",
+      "bytes": 635,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/terrain/corner_inner_right.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/overlap-polish-modules/terrain/corner_outer_right.png",
+      "sha256": "cef6e53e57a08e9aa8cdafa09b1556ab8318ee3bde2431e51e6e121fe4d3bed6",
+      "bytes": 674,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/terrain/corner_outer_right.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/overlap-polish-modules/terrain/lower_cap_2.png",
+      "sha256": "3f2932b55027ad6f0bd9df16e5180bc09e8606f5f06d458a9edfaff645c094e5",
+      "bytes": 788,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/terrain/lower_cap_2.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/overlap-polish-modules/terrain/wall_roots_left.png",
+      "sha256": "87956bda5d74eadc83accb5c61f0666fff5371c3de69249724aaba5b1a3e9727",
+      "bytes": 1041,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/terrain/wall_roots_left.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/overlap-polish-modules/terrain/soil_scree.png",
+      "sha256": "e174dc93c1be13e38afc9831bfa087187758f44956fc66cbd84b2e650b47b227",
+      "bytes": 640,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/terrain/soil_scree.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/overlap-polish-modules/terrain/lower_cap_0.png",
+      "sha256": "2a53205e4b09396f02f7cd3cadc68a696cd4df0347d6146036ab5283bb562357",
+      "bytes": 766,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/terrain/lower_cap_0.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/overlap-polish-modules/terrain/strata_wide_0.png",
+      "sha256": "04312c7003f60f68897d94c3c9d2497f00f90b3fe3e82d7e0f7a8dc14487431a",
+      "bytes": 1417,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/terrain/strata_wide_0.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/overlap-polish-modules/terrain/lower_body_0.png",
+      "sha256": "b2c9204ca674d07ab04414ac1af35bc74579b7e2e7d44c0c270751654f7a0e34",
+      "bytes": 423,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/terrain/lower_body_0.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/overlap-polish-modules/terrain/strata_wide_1.png",
+      "sha256": "dbb51a17ac185db636a487a79fab77da4b14b57779c5d3e02fd0c08531c53ef5",
+      "bytes": 1433,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/terrain/strata_wide_1.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/overlap-polish-modules/terrain/rock_footing.png",
+      "sha256": "9304e940dbe3ccc2e940fa338f7b7f2473de5f372c600893c9cdfa755389ff28",
+      "bytes": 961,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/terrain/rock_footing.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/overlap-polish-modules/terrain/corner_outer_left.png",
+      "sha256": "054d0ac8cfc3f2db4e583a8158ab4d1a9bbfa105ab786819cbf958f91b306f22",
+      "bytes": 681,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/terrain/corner_outer_left.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/overlap-polish-modules/terrain/corner_inner_left.png",
+      "sha256": "4bd80b96842911c603f5cc2616d18902eff399910e19c3fe77a3efe034019b36",
+      "bytes": 674,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/terrain/corner_inner_left.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/overlap-polish-modules/terrain/lower_cap_1.png",
+      "sha256": "50e2f1535afcb70e8b9d1938a499167148c3f475d4b26b7c19d496ce32bea0fc",
+      "bytes": 764,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/terrain/lower_cap_1.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/overlap-polish-modules/terrain/lower_cap_left.png",
+      "sha256": "de5bcde0f295d62c02f3449b618ff8071e8c1e51558955789c8cd497deca5951",
+      "bytes": 821,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/terrain/lower_cap_left.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-architecture/overlap-polish-modules/terrain/wall_roots_right.png",
+      "sha256": "f75d88ed533f9b924173da67a427d2ab34e407355f359bae071321e410ea3349",
+      "bytes": 1049,
+      "retained_identical_at": [
+        "art/maps/van-khe-thon/sprites/terrain/wall_roots_right.png"
+      ]
+    },
+    {
+      "path": "art/maps/van-khe-thon-layout/layout.json",
+      "sha256": "d41288e8c8fefd39d62bb66e55ff7b1c5c8e22d320cabc3d1fa4e0223c143f50",
+      "bytes": 137250,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-layout/layout04.json",
+      "sha256": "2eb133ad6b7435497480ef01a15a1bfbdd0c0318a2a09bd2baf011c215c35e3d",
+      "bytes": 160874,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-layout/layout05.json",
+      "sha256": "035e37013ad67ff7dc18d5722954cfd39534be49b971eba096c1e68630d83be0",
+      "bytes": 142447,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-layout/layout03.json",
+      "sha256": "c60a0726e98c62b63b671431f3fe102fc01c34c03651d606f372e52fca8ae4de",
+      "bytes": 153343,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-layout/README.md",
+      "sha256": "d5638891a98dcb32f9814f5c959b577b7b8f8ed49e5f0d9a73d8c23dc82be99d",
+      "bytes": 8766,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-layout/source/test_layout.py",
+      "sha256": "fca34d13aa8606cb8f943b20e6f0e23cf0998b06cada34575384bb1c962a6966",
+      "bytes": 5638,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-layout/source/review-metadata.json",
+      "sha256": "2cf6f22c134503b2a41595b9ab68472dcb87616bc05a2523e9d03cfdb7af5e5b",
+      "bytes": 7044,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-layout/source/build.py",
+      "sha256": "c02894f624af12a72a5fb839eda1a7f109d9ab49fe15447304a8f7475afc8dba",
+      "bytes": 24280,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-layout/source/before-layout.json",
+      "sha256": "8422a93bc00f3ac762db94451decec712953290f136e82c00cc2dc4264091a9a",
+      "bytes": 161447,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-layout/concepts-nso/concept-01.png",
+      "sha256": "baefca37513e7ef73d479261d6d94884e94f4d5388298d983b9d8e482b86b959",
+      "bytes": 170095,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-layout/concepts-nso/gameplay-01.png",
+      "sha256": "a6d84ba4a7412b870eb3e19656ed710b2d4382afad77dd26f9e4ffba648fe75e",
+      "bytes": 62972,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-layout/concepts-nso/review05-concepts-comparison.png",
+      "sha256": "c8915154963bee8445bd19fd522de429d11e853e4eff3e733ebef28fa7b675e1",
+      "bytes": 280147,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-layout/concepts-nso/gameplay-02.png",
+      "sha256": "38c4e6a0d0cd290a5a48a75c088a07fce0eee9494c4183c1c567d5bc70465323",
+      "bytes": 87010,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-layout/concepts-nso/concepts-overview.png",
+      "sha256": "70deaa36e8047d71c88148676951b1711c5fb99f6adb6e6db4b425893d8dc59f",
+      "bytes": 221132,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-layout/concepts-nso/nso-concepts-comparison.png",
+      "sha256": "50df166ff65d4e853a8d9a442434b9e4e3eaa35404a21a9ecea50c2c8dc564ad",
+      "bytes": 771985,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-layout/concepts-nso/gameplay-03.png",
+      "sha256": "debdd96af4e75f1688cbc3f05a1678414cf8b32513ed175abbb2178316087d6a",
+      "bytes": 86892,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-layout/concepts-nso/concept-03.png",
+      "sha256": "f07ff8444acee228db73f472e71332254d8fe7cc227eba0030c588ce7e689a72",
+      "bytes": 177565,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-layout/concepts-nso/nso-analysis.png",
+      "sha256": "f270e1bf56563128e55a7339247ae85917beceed47798a142934542cc0a4362b",
+      "bytes": 1388273,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-layout/concepts-nso/concept-02.png",
+      "sha256": "1bc2fff0981f8e971b1c5f1e997409c0a05204984d9f7f02bb575d7edf94e867",
+      "bytes": 175203,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-layout/concepts-nso/README.md",
+      "sha256": "c83d82260f99117a2f6fc8f05661fe77ceb662fa8a33ee2b0d789d60e31485eb",
+      "bytes": 12070,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-layout/review/van-khe-thon-character-scale.png",
+      "sha256": "67e98f5f9b8561711930bca6086184fd627d9b059304a8fb3f0b3f2eaaa074ca",
+      "bytes": 87239,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-layout/review/van-khe-thon-forge.png",
+      "sha256": "a365875410227980e3cfd4ffe27c7433fba3c62b4f99a77da1429e0106a079dd",
+      "bytes": 89726,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-layout/review/van-khe-thon-pharmacy.png",
+      "sha256": "aca4f90aa8a4138056a0396554a9904de087a5eb01f45010eb326ae425e0bf25",
+      "bytes": 83318,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-layout/review/van-khe-thon-before-after.png",
+      "sha256": "fe0138da52471530d6bfddfe013265887c02916ceedce93114feff7c4bed68a0",
+      "bytes": 158487,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-layout/review/van-khe-thon-native.png",
+      "sha256": "0f5cd01d1d4a670dc47c3a5bd352f321da9413162728096eb88fc4235cf89c59",
+      "bytes": 251580,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-layout/review/van-khe-thon-warehouse.png",
+      "sha256": "4084d856294ccc67f370af1d0787a5b80b036cddee55d2c10245d9d0a1596649",
+      "bytes": 84755,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-layout/review/van-khe-thon-labeled.png",
+      "sha256": "86500ca240b9874433e670001a3c2ab87ef09bc6ad078bd8c8bea6274473aabd",
+      "bytes": 301015,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-layout/review/van-khe-thon-center.png",
+      "sha256": "51947d7ac6d57d076790813acbbec066795cd5c20b793ea249b64728a1277a7f",
+      "bytes": 84828,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-layout/review/van-khe-thon-routes.png",
+      "sha256": "a471b4384c3e286f2df7c588343f18f3e5df9d1aa33494cd1c55e13d7c2f5063",
+      "bytes": 91036,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-layout/review/van-khe-thon-arena.png",
+      "sha256": "4bf1a8587fd7f14094bdbfdcc1c31872c3daac856df9ca2a488661a59b321c71",
+      "bytes": 84300,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art/maps/van-khe-thon-layout/concepts-nso/source/build.py",
+      "sha256": "8680ea1753646e48c797813eb98dcd012874b4b6cdb5c814b15e4fa2ef2e5692",
+      "bytes": 21713,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art-source/maps/oshin-structure-study/build.py",
+      "sha256": "50563ab19396edf736607b244fc6fa7af808cec208560a01d9cd047b62bc9aab",
+      "bytes": 21190,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art-source/maps/oshin-structure-study/source.md",
+      "sha256": "cf2dd642c3c86ce4341bfa3d131a114789f7d54c3d82897b0b354ccd2bf8c513",
+      "bytes": 6340,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art-source/maps/oshin-structure-study/input/user-oshin.png",
+      "sha256": "128551c33023d0630db6c8442be87b91575eb4d5e761a14aefcc07b5733e47d0",
+      "bytes": 819809,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art-source/maps/terrain-overlap-probe/verification.json",
+      "sha256": "a3613eeaf0ccf5b6179d1f12ec4ceca62e1f3922c493b3780e2a1c75d334472a",
+      "bytes": 1880,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art-source/maps/terrain-overlap-probe/test_probe.py",
+      "sha256": "a46572eda622c3aab1eb1a10d283a47d7476ba215ee19b77e215f1db3388e95f",
+      "bytes": 2732,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art-source/maps/terrain-overlap-probe/build.py",
+      "sha256": "b4ad37955928e5d5f6cea214c3e99abfd1646a960bb0a18359f1ba4ffb5b0182",
+      "bytes": 14954,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art-source/maps/terrain-overlap-probe/scene.json",
+      "sha256": "02c0325b1d888fcaf9a647dba29be3cae3d14c62c80cf37c12747248229e1547",
+      "bytes": 21030,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art-source/maps/terrain-overlap-probe/source.md",
+      "sha256": "c74f2c2b75dc9fc12449dd259204ec24d32abe9f952019823ca52a54eb397ff8",
+      "bytes": 6793,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art-source/maps/van-khe-forge-warehouse-blockout/build.py",
+      "sha256": "7e834f6af72773f98eec0aed1b51284afb18d0c290f5fa8ee745c4423dcf0bac",
+      "bytes": 11731,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art-source/maps/van-khe-forge-warehouse-blockout/source.md",
+      "sha256": "1e58f739a39f904b2b159005e563d15b4c507e6e9162740dd53bcf340cb83c85",
+      "bytes": 4962,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art-source/maps/van-khe-forge-warehouse-prototype/build.py",
+      "sha256": "c41d4c27000ad2648bfd05c4c5425513ac9ab1e381af26f2a840926d1b6edb48",
+      "bytes": 13725,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art-source/maps/van-khe-forge-warehouse-prototype/source.md",
+      "sha256": "564fa1520210de2b657079bb7361f29b8c881907e9ecaf5bbd4ffcf527bfb1bd",
+      "bytes": 3128,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art-source/maps/van-khe-selective-overlap/verification.json",
+      "sha256": "ec3d1f93e103f46c9e08f81c45ceafc61f8b05bae39b85d118a8b8c143ee901c",
+      "bytes": 13813,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art-source/maps/van-khe-selective-overlap/layout-overlap.json",
+      "sha256": "6410f8375ea20a5ace797a716f1210d48611cc90771bb90e6aca77e5748ddd97",
+      "bytes": 69526,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art-source/maps/van-khe-selective-overlap/build.py",
+      "sha256": "b1fd12ed19cc3699ec5a7512a3524cd9627b48dc4bfc6def8ff31006c3e4771c",
+      "bytes": 17772,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art-source/maps/van-khe-selective-overlap/test_overlap.py",
+      "sha256": "1d82ae9801fa74abc7b26ffcefef604a467a4eed0fcc919ef7b86a8854eb110c",
+      "bytes": 3030,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art-source/maps/van-khe-selective-overlap/source.md",
+      "sha256": "df351f7524ba9d189f97b7e02f702909a21c13a37f342db04910092648272100",
+      "bytes": 6327,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art-source/maps/van-khe-selective-overlap/polish/draw_modules.py",
+      "sha256": "3e5932dbe3c4a5d07c22d8ebfbabb375bbf911e9380dfb27b56e6ce1ad378fa2",
+      "bytes": 9955,
+      "retained_identical_at": [
+        "art-source/maps/van-khe-thon/draw_terrain.py"
+      ]
+    },
+    {
+      "path": "art-source/maps/van-khe-selective-overlap/polish/manifest.json",
+      "sha256": "d7fb6cb355cc87962824c5b4991ed2ca44e25e98c342f921b535738b03bc07bc",
+      "bytes": 173562,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art-source/maps/van-khe-selective-overlap/polish/test_polish.py",
+      "sha256": "6aa9e3522f950119a9245512b870d8a88cb0d0ab7de50d83f4e9f4c1b026c977",
+      "bytes": 2789,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art-source/maps/van-khe-selective-overlap/polish/build.py",
+      "sha256": "7f50e0e870ff3870fdec0c4f20cc828d97a2391b80c69c2f73d602a46b386a5f",
+      "bytes": 19467,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art-source/maps/van-khe-selective-overlap/polish/source.md",
+      "sha256": "1e796a61c4506f2193813a3ce96e00665ac64fe112843201442a4ce64f4aa60c",
+      "bytes": 7530,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art-source/maps/van-khe-selective-overlap/polish/recipe.json",
+      "sha256": "27c604acd31d874b1658b0bf9c24f96582ddbc11662dedd6ac9da4b8cf4ad2fb",
+      "bytes": 15700,
+      "retained_identical_at": []
+    },
+    {
+      "path": "art-source/maps/forest-bridge-stream-01/test_bridge.py",
+      "sha256": "a30d95135cd2e50a75a0479d014fb301787a9464375b9012ebe0e55b1258397b",
+      "bytes": 4207,
+      "retained_identical_at": []
+    }
+  ],
+  "deleted_count": 320,
+  "deleted_bytes": 30616380,
+  "merged": [
+    "architecture composition helpers and approved artwork source",
+    "current layout/scene data and selected terrain edge modules",
+    "overlap query and compositing primitives",
+    "terrain finish/material helpers",
+    "bridge placement/render/QA/GIF integration"
+  ],
+  "shared_retained": [
+    "art/maps/forest-kit-01",
+    "art/maps/forest-bridge-stream-01",
+    "art-source/maps/forest-bridge-stream-01"
+  ],
+  "unrelated_retained": [
+    "art-source/maps/majo-probe"
+  ],
+  "legacy_runtime_dependencies_retained": [],
+  "panorama_sha256": "2e27ae006c5dad3bfa8ab2791faba50bc7f3d141a5a0a3d79e00dbfaa30fd8bc",
+  "preserved_approved_assets": 140,
+  "runtime": "PENDING_NOT_IMPORTED",
+  "verification": {
+    "regression_tests": 7,
+    "forest_kit_verify": "PASS: 21 modules; 65 exact joins",
+    "git_lfs_fsck_objects": "PASS HEAD",
+    "git_lfs_fsck_pointers": "PASS HEAD",
+    "preserved_files_outside_map_scope": 1726,
+    "placements_npcs_exits_routes_quests": "identical to pre-cleanup data",
+    "old_paths": "no executable or data dependencies remain; only deletion audit lists old names",
+    "panorama_pixel_comparison": "RGBA identical; all four difference channel bounds empty"
+  },
+  "after": {
+    "files": 184,
+    "bytes": 3704252
+  }
+}

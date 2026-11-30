@@ -1,0 +1,4900 @@
+{
+  "id": "bach-van-nhai",
+  "status": "REVIEW_PENDING",
+  "local_modules": [
+    "camp_awning",
+    "chisel_marks",
+    "cliff_mass_0",
+    "cliff_mass_1",
+    "cliff_mass_2",
+    "cliff_pine_0",
+    "cliff_pine_1",
+    "cliff_pine_2",
+    "cloud_bank_0",
+    "cloud_bank_1",
+    "cloud_bank_2",
+    "cloud_bank_3",
+    "cloud_bank_4",
+    "cloud_sea",
+    "fall_headwall",
+    "falls_body_0",
+    "falls_body_1",
+    "falls_body_2",
+    "falls_body_3",
+    "falls_body_s1_0",
+    "falls_body_s1_1",
+    "falls_body_s1_2",
+    "falls_body_s1_3",
+    "falls_body_s2_0",
+    "falls_body_s2_1",
+    "falls_body_s2_2",
+    "falls_body_s2_3",
+    "falls_foot_0",
+    "falls_foot_1",
+    "falls_foot_2",
+    "falls_foot_3",
+    "falls_impact_0",
+    "falls_impact_1",
+    "falls_impact_2",
+    "falls_impact_3",
+    "falls_top_0",
+    "falls_top_1",
+    "falls_top_2",
+    "falls_top_3",
+    "forest_rock_transition",
+    "geology_field_0",
+    "geology_field_1",
+    "geology_field_2",
+    "geology_field_3",
+    "geology_field_4",
+    "large_boulder",
+    "low_juniper",
+    "mountain_grass_0",
+    "mountain_grass_1",
+    "mountain_scree",
+    "ochre_seams",
+    "ridge_0",
+    "ridge_1",
+    "ridge_2",
+    "ridge_3",
+    "ridge_4",
+    "ridge_5",
+    "ridge_6",
+    "ridge_7",
+    "ridge_8",
+    "ridge_9",
+    "rock_body_0",
+    "rock_body_1",
+    "rock_body_2",
+    "rock_bottom_middle",
+    "rock_left",
+    "rock_lower_cap_0",
+    "rock_lower_cap_1",
+    "rock_lower_cap_2",
+    "rock_right",
+    "rock_top_left",
+    "rock_top_middle",
+    "rock_top_right",
+    "rock_top_v1",
+    "rock_top_v2",
+    "seal_scar",
+    "wet_cliff"
+  ],
+  "asset_catalog": {
+    "rock_top_left": {
+      "path": "art/maps/bach-van-nhai/sprites/rock_top_left.png",
+      "sha256": "3038a7a8f2ee47952f3d64fa9a48cf939a0906bdf7776f2671d7aba1da6bf302",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        72
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "rock_top_middle": {
+      "path": "art/maps/bach-van-nhai/sprites/rock_top_middle.png",
+      "sha256": "d4a237cd79a84c534896245b88afd92ae2cc663a7aa87e7d8622cf49d59a8a96",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        72
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "rock_top_right": {
+      "path": "art/maps/bach-van-nhai/sprites/rock_top_right.png",
+      "sha256": "4fef2035c8964cd8f5ed44ec0574f9f4811ea37a39ee9769bb4342586c7680a7",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        72
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "rock_left": {
+      "path": "art/maps/bach-van-nhai/sprites/rock_left.png",
+      "sha256": "22de5828a3f588cd301fb8f85ed53d659c30d260b10c318e31f47ab1fc042934",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        72
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "rock_right": {
+      "path": "art/maps/bach-van-nhai/sprites/rock_right.png",
+      "sha256": "b01f52ba8794a8aafbce5950789182344a52733d2fa5bd9e9bc2260a212d87de",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        72
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "rock_bottom_middle": {
+      "path": "art/maps/bach-van-nhai/sprites/rock_bottom_middle.png",
+      "sha256": "823ba890e4d630ef123cbad835fd25a15dbd8b62b528505473c8109734d626ac",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        72
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "rock_body_0": {
+      "path": "art/maps/bach-van-nhai/sprites/rock_body_0.png",
+      "sha256": "a1443092c16207242493bf4fdc3bfeb77071dd4b53e0f831afbb057d0c41df0f",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        72
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "rock_body_1": {
+      "path": "art/maps/bach-van-nhai/sprites/rock_body_1.png",
+      "sha256": "23d3b9161bfe75d9e0448cbb9c2fe870d970378db808f58345d58b87b0a24f25",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        72
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "rock_body_2": {
+      "path": "art/maps/bach-van-nhai/sprites/rock_body_2.png",
+      "sha256": "7cf157eb6f03378333c4a54d8e0198e8adfb9190aea4a28d8a3f813cc7b96d64",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        72
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "rock_top_v1": {
+      "path": "art/maps/bach-van-nhai/sprites/rock_top_v1.png",
+      "sha256": "588dc542ec7d0fc1d05385a1068cd35997628363ae51c35b5d4bd4bfbc0eb437",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        72
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "rock_top_v2": {
+      "path": "art/maps/bach-van-nhai/sprites/rock_top_v2.png",
+      "sha256": "853c68e38b460e91fffc8e4d621befcffa0c62df747098acfd27a04c4f50bc1e",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        72
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "cliff_mass_0": {
+      "path": "art/maps/bach-van-nhai/sprites/cliff_mass_0.png",
+      "sha256": "3974a2c4104c90a9f8cd17f1dc3427b2de1b5f72ff2a22bb165b6e192af8eda3",
+      "size_px": [
+        1296,
+        1296
+      ],
+      "anchor_px": [
+        648,
+        1296
+      ],
+      "bbox_px": [
+        6,
+        66,
+        1122,
+        1182
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "cliff_mass_1": {
+      "path": "art/maps/bach-van-nhai/sprites/cliff_mass_1.png",
+      "sha256": "4d387f7446f2ad2ed5b748ba289cdfdd629e99ecca21f362c0c1cdadb70eefca",
+      "size_px": [
+        1008,
+        1728
+      ],
+      "anchor_px": [
+        504,
+        1728
+      ],
+      "bbox_px": [
+        15,
+        96,
+        816,
+        1584
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "cliff_mass_2": {
+      "path": "art/maps/bach-van-nhai/sprites/cliff_mass_2.png",
+      "sha256": "b09cff906c4c9ab594b4987802480cd3cf84f3419bb8e95e8c8f5f242a26e1f2",
+      "size_px": [
+        1728,
+        1008
+      ],
+      "anchor_px": [
+        864,
+        1008
+      ],
+      "bbox_px": [
+        0,
+        141,
+        1422,
+        957
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "large_boulder": {
+      "path": "art/maps/bach-van-nhai/sprites/large_boulder.png",
+      "sha256": "d49c69dd49d6b0942f3137a27243ffd3f397920b10ca3ccfb8f17767561999dc",
+      "size_px": [
+        648,
+        360
+      ],
+      "anchor_px": [
+        324,
+        360
+      ],
+      "bbox_px": [
+        9,
+        12,
+        642,
+        360
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "mountain_scree": {
+      "path": "art/maps/bach-van-nhai/sprites/mountain_scree.png",
+      "sha256": "6ab834fc238d585338c95aa1bb5b067b4882c80d469c3c69f57048ba4dc599d6",
+      "size_px": [
+        216,
+        72
+      ],
+      "anchor_px": [
+        108,
+        72
+      ],
+      "bbox_px": [
+        3,
+        30,
+        198,
+        72
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "ridge_0": {
+      "path": "art/maps/bach-van-nhai/sprites/ridge_0.png",
+      "sha256": "acf58eb846128b26516ab929fb2f7fb90bccae900ff8e7562e3a2e1146f9d994",
+      "size_px": [
+        3456,
+        2592
+      ],
+      "anchor_px": [
+        1728,
+        2592
+      ],
+      "bbox_px": [
+        0,
+        291,
+        3456,
+        2592
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "ridge_1": {
+      "path": "art/maps/bach-van-nhai/sprites/ridge_1.png",
+      "sha256": "0a6f41ca4602d9608c275050b8a7b6e25b383f105f401c5227dabed87dbd647a",
+      "size_px": [
+        3456,
+        2592
+      ],
+      "anchor_px": [
+        1728,
+        2592
+      ],
+      "bbox_px": [
+        0,
+        222,
+        3456,
+        2592
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "ridge_2": {
+      "path": "art/maps/bach-van-nhai/sprites/ridge_2.png",
+      "sha256": "21ec326944bc805bbd5001b5bde5d6b3bbce4ccdc4dae6033237c406c12a09f2",
+      "size_px": [
+        3456,
+        2592
+      ],
+      "anchor_px": [
+        1728,
+        2592
+      ],
+      "bbox_px": [
+        0,
+        435,
+        3456,
+        2592
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "ridge_3": {
+      "path": "art/maps/bach-van-nhai/sprites/ridge_3.png",
+      "sha256": "0b8fb6bc132e1c6ea36eab6779eda14d0edc634c1ccfdd93a42bce38e2d9a24c",
+      "size_px": [
+        3456,
+        2592
+      ],
+      "anchor_px": [
+        1728,
+        2592
+      ],
+      "bbox_px": [
+        0,
+        243,
+        3456,
+        2592
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "cloud_bank_0": {
+      "path": "art/maps/bach-van-nhai/sprites/cloud_bank_0.png",
+      "sha256": "6b6976c73bae30611868342f4fdd366d07311e7f471c70aff1e6c24a147516dd",
+      "size_px": [
+        2016,
+        432
+      ],
+      "anchor_px": [
+        1008,
+        432
+      ],
+      "bbox_px": [
+        0,
+        171,
+        2016,
+        411
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "cloud_bank_1": {
+      "path": "art/maps/bach-van-nhai/sprites/cloud_bank_1.png",
+      "sha256": "3d56c617c811ad6031e2b7b4650fd18e0d50cd38b5f408ceba1c04083288048a",
+      "size_px": [
+        1728,
+        432
+      ],
+      "anchor_px": [
+        864,
+        432
+      ],
+      "bbox_px": [
+        0,
+        180,
+        1728,
+        411
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "cliff_pine_0": {
+      "path": "art/maps/bach-van-nhai/sprites/cliff_pine_0.png",
+      "sha256": "75e2c90b8c681adec9fdc2d6044559e627956a0788767690f1cb8b8d6c6dd0ca",
+      "size_px": [
+        648,
+        720
+      ],
+      "anchor_px": [
+        324,
+        720
+      ],
+      "bbox_px": [
+        45,
+        78,
+        603,
+        720
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "cliff_pine_1": {
+      "path": "art/maps/bach-van-nhai/sprites/cliff_pine_1.png",
+      "sha256": "2ca593b4540e117b4e437cff09db22e57e7fd78f4b5880893e3d33e11ec06311",
+      "size_px": [
+        648,
+        720
+      ],
+      "anchor_px": [
+        324,
+        720
+      ],
+      "bbox_px": [
+        0,
+        93,
+        540,
+        720
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "cliff_pine_2": {
+      "path": "art/maps/bach-van-nhai/sprites/cliff_pine_2.png",
+      "sha256": "97012f7154c34e232c294c8fc7f06b5cbe30b7fdb53adef8506c929adfb73851",
+      "size_px": [
+        864,
+        1008
+      ],
+      "anchor_px": [
+        432,
+        1008
+      ],
+      "bbox_px": [
+        108,
+        105,
+        804,
+        1008
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "mountain_grass_0": {
+      "path": "art/maps/bach-van-nhai/sprites/mountain_grass_0.png",
+      "sha256": "d99fafc923d4d7afaf25e6b8602e76f3e395b1bdecebd2c1b2879c4df4478292",
+      "size_px": [
+        216,
+        72
+      ],
+      "anchor_px": [
+        108,
+        72
+      ],
+      "bbox_px": [
+        6,
+        9,
+        192,
+        72
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "mountain_grass_1": {
+      "path": "art/maps/bach-van-nhai/sprites/mountain_grass_1.png",
+      "sha256": "bed8fd21aa53c166db836cfd3d2beb69ccaf5a6ecea4a6edcdc05c5a4794346a",
+      "size_px": [
+        216,
+        72
+      ],
+      "anchor_px": [
+        108,
+        72
+      ],
+      "bbox_px": [
+        9,
+        6,
+        207,
+        72
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "low_juniper": {
+      "path": "art/maps/bach-van-nhai/sprites/low_juniper.png",
+      "sha256": "c5d8614251f9752bfb14b15016e7b37b49322c70b172e8c8eff195b4cbc1424b",
+      "size_px": [
+        360,
+        144
+      ],
+      "anchor_px": [
+        180,
+        144
+      ],
+      "bbox_px": [
+        9,
+        3,
+        351,
+        144
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "chisel_marks": {
+      "path": "art/maps/bach-van-nhai/sprites/chisel_marks.png",
+      "sha256": "9d14e801cf82459b631e64bf25472cb2f299e55c68fc7107ce56546931da47bb",
+      "size_px": [
+        288,
+        216
+      ],
+      "anchor_px": [
+        144,
+        216
+      ],
+      "bbox_px": [
+        30,
+        36,
+        240,
+        153
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "seal_scar": {
+      "path": "art/maps/bach-van-nhai/sprites/seal_scar.png",
+      "sha256": "f5c1c4e09a544e2fbd617bb0a53db2ae5da9f460b8c91f7261c93deebba955b6",
+      "size_px": [
+        288,
+        360
+      ],
+      "anchor_px": [
+        144,
+        360
+      ],
+      "bbox_px": [
+        42,
+        21,
+        228,
+        339
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "camp_awning": {
+      "path": "art/maps/bach-van-nhai/sprites/camp_awning.png",
+      "sha256": "2fd49881259ebbb9935ea98942bad2e3fe78c38885d4e1babb233599270327cb",
+      "size_px": [
+        432,
+        288
+      ],
+      "anchor_px": [
+        216,
+        288
+      ],
+      "bbox_px": [
+        0,
+        9,
+        432,
+        288
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "falls_top_0": {
+      "path": "art/maps/bach-van-nhai/sprites/falls_top_0.png",
+      "sha256": "4bf8cec037443d0c989215ba31f050b4792aa716a26d2046477aa6c34524536f",
+      "size_px": [
+        288,
+        144
+      ],
+      "anchor_px": [
+        144,
+        144
+      ],
+      "bbox_px": [
+        0,
+        18,
+        288,
+        144
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "falls_top_1": {
+      "path": "art/maps/bach-van-nhai/sprites/falls_top_1.png",
+      "sha256": "ed849795dd4f15b09a84e31c2eaa07935faea8f72d71e59d165fd8342aff732d",
+      "size_px": [
+        288,
+        144
+      ],
+      "anchor_px": [
+        144,
+        144
+      ],
+      "bbox_px": [
+        0,
+        18,
+        288,
+        144
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "falls_top_2": {
+      "path": "art/maps/bach-van-nhai/sprites/falls_top_2.png",
+      "sha256": "b345a2dceb09db6bb3d1110b8bb4e970696b40b28ab230b644f8f3c98136feb7",
+      "size_px": [
+        288,
+        144
+      ],
+      "anchor_px": [
+        144,
+        144
+      ],
+      "bbox_px": [
+        0,
+        18,
+        288,
+        144
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "falls_top_3": {
+      "path": "art/maps/bach-van-nhai/sprites/falls_top_3.png",
+      "sha256": "e464a116ce20fdf2bfc40a7fcc75d5c5635519b4fdccaf55610f257b960a07ca",
+      "size_px": [
+        288,
+        144
+      ],
+      "anchor_px": [
+        144,
+        144
+      ],
+      "bbox_px": [
+        0,
+        18,
+        288,
+        144
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "falls_body_0": {
+      "path": "art/maps/bach-van-nhai/sprites/falls_body_0.png",
+      "sha256": "ca1f0b2613688dc142cff4d4e9c4b247f141d0a719722f65038be9eb2813d9a0",
+      "size_px": [
+        288,
+        288
+      ],
+      "anchor_px": [
+        144,
+        288
+      ],
+      "bbox_px": [
+        9,
+        0,
+        282,
+        288
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "falls_body_1": {
+      "path": "art/maps/bach-van-nhai/sprites/falls_body_1.png",
+      "sha256": "c25c3ff0336ece51006759b7ab6b6d1b666e4331ed9744487076c52d1d8bb553",
+      "size_px": [
+        288,
+        288
+      ],
+      "anchor_px": [
+        144,
+        288
+      ],
+      "bbox_px": [
+        9,
+        0,
+        282,
+        288
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "falls_body_2": {
+      "path": "art/maps/bach-van-nhai/sprites/falls_body_2.png",
+      "sha256": "15d27eb7bcd3eb17c7b601ed65b41764c00d9f6cb85966f75705953702ef2c4d",
+      "size_px": [
+        288,
+        288
+      ],
+      "anchor_px": [
+        144,
+        288
+      ],
+      "bbox_px": [
+        9,
+        0,
+        282,
+        288
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "falls_body_3": {
+      "path": "art/maps/bach-van-nhai/sprites/falls_body_3.png",
+      "sha256": "315fcbf6cb39aea1cddd11e2e10ca9ccbac88c8ff901ba811e8c0142abc761e9",
+      "size_px": [
+        288,
+        288
+      ],
+      "anchor_px": [
+        144,
+        288
+      ],
+      "bbox_px": [
+        9,
+        0,
+        282,
+        288
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "falls_foot_0": {
+      "path": "art/maps/bach-van-nhai/sprites/falls_foot_0.png",
+      "sha256": "b8c23708b6bd5f67801c7776fc0f310ea86c276ccda13861b0d0a68f629a5bc5",
+      "size_px": [
+        576,
+        216
+      ],
+      "anchor_px": [
+        288,
+        216
+      ],
+      "bbox_px": [
+        0,
+        0,
+        576,
+        216
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "falls_foot_1": {
+      "path": "art/maps/bach-van-nhai/sprites/falls_foot_1.png",
+      "sha256": "d8317178f4a7d0a59d807e9564f5d50dfeeb6ed4f27ee92a5a201995c27b7fce",
+      "size_px": [
+        576,
+        216
+      ],
+      "anchor_px": [
+        288,
+        216
+      ],
+      "bbox_px": [
+        0,
+        0,
+        576,
+        216
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "falls_foot_2": {
+      "path": "art/maps/bach-van-nhai/sprites/falls_foot_2.png",
+      "sha256": "d995f362565a1c624097ff482a57dd92bc9421430c53e40474cd569138485b87",
+      "size_px": [
+        576,
+        216
+      ],
+      "anchor_px": [
+        288,
+        216
+      ],
+      "bbox_px": [
+        0,
+        0,
+        576,
+        216
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "falls_foot_3": {
+      "path": "art/maps/bach-van-nhai/sprites/falls_foot_3.png",
+      "sha256": "ff3f66491fa609609afb2b93d44d7db1dfe5c3a0b013c4b1071a15f2685dcffb",
+      "size_px": [
+        576,
+        216
+      ],
+      "anchor_px": [
+        288,
+        216
+      ],
+      "bbox_px": [
+        0,
+        0,
+        576,
+        216
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "bamboo_young": {
+      "path": "art/maps/truc-anh-lam/sprites/bamboo_young.png",
+      "sha256": "7f027de9a3e4bc4a78fb07a3cfb6a4b1a303f9aa3b8dba2daa5ee563d02ab6a0",
+      "size_px": [
+        288,
+        432
+      ],
+      "anchor_px": [
+        144,
+        432
+      ],
+      "bbox_px": [
+        0,
+        21,
+        288,
+        432
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "root_fan": {
+      "path": "art/maps/truc-anh-lam/sprites/root_fan.png",
+      "sha256": "ef0ce07b3ed820665be01ce728f330940b88eba1f8ef24a7e22b51b40bc9703c",
+      "size_px": [
+        864,
+        432
+      ],
+      "anchor_px": [
+        432,
+        432
+      ],
+      "bbox_px": [
+        63,
+        0,
+        693,
+        318
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "moss_rocks": {
+      "path": "art/maps/truc-anh-lam/sprites/moss_rocks.png",
+      "sha256": "2c616cae14412983306ace902930683207305cd218782e57e186f268777742da",
+      "size_px": [
+        648,
+        360
+      ],
+      "anchor_px": [
+        324,
+        360
+      ],
+      "bbox_px": [
+        24,
+        78,
+        624,
+        360
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "crate": {
+      "path": "art/maps/van-khe-thon/sprites/crate.png",
+      "sha256": "3b91100a56c93d87dc40f8584d408297c8f8f1575946a3f9d1c14b365752cb75",
+      "size_px": [
+        72,
+        60
+      ],
+      "anchor_px": [
+        36,
+        60
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        60
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "carrying_baskets": {
+      "path": "art/maps/van-khe-thon/sprites/carrying_baskets.png",
+      "sha256": "b5c7d9799e5bd0fd4187deeb07d6a5dbf271a3e0ab5bb87bf214b485886659bd",
+      "size_px": [
+        132,
+        96
+      ],
+      "anchor_px": [
+        66,
+        96
+      ],
+      "bbox_px": [
+        3,
+        0,
+        129,
+        93
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "firewood": {
+      "path": "art/maps/van-khe-thon/sprites/firewood.png",
+      "sha256": "45289156622b43a05ab455a855295a7da1ad7cf72ecfda613a8a02e3ea447e62",
+      "size_px": [
+        78,
+        54
+      ],
+      "anchor_px": [
+        39,
+        54
+      ],
+      "bbox_px": [
+        6,
+        6,
+        78,
+        54
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "fall_headwall": {
+      "path": "art/maps/bach-van-nhai/sprites/fall_headwall.png",
+      "sha256": "2d19d3d07ab91b0d624b267d4a207f68b92fba6e4068bbff9ba03392c341ec39",
+      "size_px": [
+        1296,
+        2592
+      ],
+      "anchor_px": [
+        648,
+        2592
+      ],
+      "bbox_px": [
+        0,
+        270,
+        1296,
+        2592
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "rock_lower_cap_0": {
+      "path": "art/maps/bach-van-nhai/sprites/rock_lower_cap_0.png",
+      "sha256": "884dce9d54b8cac8d2eccbf6e7cd50ef1431c9deb1b0072011b3b95d6ed4b44e",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        63
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "rock_lower_cap_1": {
+      "path": "art/maps/bach-van-nhai/sprites/rock_lower_cap_1.png",
+      "sha256": "bb7b27d70d7914889e9354b83b3db12c2f137d5ee427b9c8f52b9d90dfa503ba",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        63
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "rock_lower_cap_2": {
+      "path": "art/maps/bach-van-nhai/sprites/rock_lower_cap_2.png",
+      "sha256": "cf46a8fa29da2ee1a05174f91968ad38e8489fccd2635e71de70d9b1ff8a275f",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        63
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "ochre_seams": {
+      "path": "art/maps/bach-van-nhai/sprites/ochre_seams.png",
+      "sha256": "91cb579f10499d6d7687b908b29583da87b17730ba4234bedefa5af7e90699fc",
+      "size_px": [
+        864,
+        576
+      ],
+      "anchor_px": [
+        432,
+        576
+      ],
+      "bbox_px": [
+        12,
+        63,
+        816,
+        504
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "cloud_bank_2": {
+      "path": "art/maps/bach-van-nhai/sprites/cloud_bank_2.png",
+      "sha256": "928ec938347c03762f319ac5f0af75f3576e4399a1c80bff5e37defad0ebeec0",
+      "size_px": [
+        2016,
+        432
+      ],
+      "anchor_px": [
+        1008,
+        432
+      ],
+      "bbox_px": [
+        0,
+        189,
+        2016,
+        411
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "cloud_bank_3": {
+      "path": "art/maps/bach-van-nhai/sprites/cloud_bank_3.png",
+      "sha256": "014ec1b2673cdc7b5087ec79fe537d7c02f48a1e64414ec2c8afd0c5e4b6cab5",
+      "size_px": [
+        1728,
+        432
+      ],
+      "anchor_px": [
+        864,
+        432
+      ],
+      "bbox_px": [
+        0,
+        189,
+        1728,
+        411
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "cloud_bank_4": {
+      "path": "art/maps/bach-van-nhai/sprites/cloud_bank_4.png",
+      "sha256": "9913de1e1b405f864fde9ec731c7bfbea22e8a79185bd602162e5ec13b9fdc05",
+      "size_px": [
+        2016,
+        432
+      ],
+      "anchor_px": [
+        1008,
+        432
+      ],
+      "bbox_px": [
+        0,
+        189,
+        2016,
+        411
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "falls_body_s1_0": {
+      "path": "art/maps/bach-van-nhai/sprites/falls_body_s1_0.png",
+      "sha256": "05623511dd625cd8e8cdcd48bbda983f24410aba92242fe43f1e3b057098266f",
+      "size_px": [
+        288,
+        288
+      ],
+      "anchor_px": [
+        144,
+        288
+      ],
+      "bbox_px": [
+        12,
+        0,
+        279,
+        288
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "falls_body_s1_1": {
+      "path": "art/maps/bach-van-nhai/sprites/falls_body_s1_1.png",
+      "sha256": "bd619f9ea24a2363fcdfa3f6aad340ca4c42564b9f24a1bf2df08222cb87369e",
+      "size_px": [
+        288,
+        288
+      ],
+      "anchor_px": [
+        144,
+        288
+      ],
+      "bbox_px": [
+        12,
+        0,
+        279,
+        288
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "falls_body_s1_2": {
+      "path": "art/maps/bach-van-nhai/sprites/falls_body_s1_2.png",
+      "sha256": "cb730b9620ab02665e8544a0b854872a6b33bee00515d996e1eec1fa73a7bc4b",
+      "size_px": [
+        288,
+        288
+      ],
+      "anchor_px": [
+        144,
+        288
+      ],
+      "bbox_px": [
+        12,
+        0,
+        279,
+        288
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "falls_body_s1_3": {
+      "path": "art/maps/bach-van-nhai/sprites/falls_body_s1_3.png",
+      "sha256": "c65bfc301a237b4634fcf92b2a2fd70a5ecf4067ac9d7e21e5d0ab0be2430a89",
+      "size_px": [
+        288,
+        288
+      ],
+      "anchor_px": [
+        144,
+        288
+      ],
+      "bbox_px": [
+        12,
+        0,
+        279,
+        288
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "falls_body_s2_0": {
+      "path": "art/maps/bach-van-nhai/sprites/falls_body_s2_0.png",
+      "sha256": "fce28f280bc3e24a173e36b1de44e6f446ec7a6e7cfd0ccf2912bfc98d85053e",
+      "size_px": [
+        288,
+        288
+      ],
+      "anchor_px": [
+        144,
+        288
+      ],
+      "bbox_px": [
+        15,
+        0,
+        276,
+        288
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "falls_body_s2_1": {
+      "path": "art/maps/bach-van-nhai/sprites/falls_body_s2_1.png",
+      "sha256": "9708cb067c6e7fb1b64d6e639576c694799248b171368613b43c0ffc4b59874c",
+      "size_px": [
+        288,
+        288
+      ],
+      "anchor_px": [
+        144,
+        288
+      ],
+      "bbox_px": [
+        15,
+        0,
+        276,
+        288
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "falls_body_s2_2": {
+      "path": "art/maps/bach-van-nhai/sprites/falls_body_s2_2.png",
+      "sha256": "5cd61f3455d23c42e56eb29806adcf5f0fd0526ba2e9a24f117a5c1e402a2193",
+      "size_px": [
+        288,
+        288
+      ],
+      "anchor_px": [
+        144,
+        288
+      ],
+      "bbox_px": [
+        15,
+        0,
+        276,
+        288
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "falls_body_s2_3": {
+      "path": "art/maps/bach-van-nhai/sprites/falls_body_s2_3.png",
+      "sha256": "ce23837cf635a5589083c79d17c32d8256cd5b71b1997fa8c7cc06cb731022af",
+      "size_px": [
+        288,
+        288
+      ],
+      "anchor_px": [
+        144,
+        288
+      ],
+      "bbox_px": [
+        15,
+        0,
+        276,
+        288
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "falls_impact_0": {
+      "path": "art/maps/bach-van-nhai/sprites/falls_impact_0.png",
+      "sha256": "3119469e5e26dda24e63f2625df42b8bfc2c38e286dd5d54b2415505a8d11913",
+      "size_px": [
+        432,
+        144
+      ],
+      "anchor_px": [
+        216,
+        144
+      ],
+      "bbox_px": [
+        51,
+        30,
+        402,
+        129
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "falls_impact_1": {
+      "path": "art/maps/bach-van-nhai/sprites/falls_impact_1.png",
+      "sha256": "d936e8dbea0bc08143da41483504ae0997eb74b5a5254f7afcfa0eebdcb129b0",
+      "size_px": [
+        432,
+        144
+      ],
+      "anchor_px": [
+        216,
+        144
+      ],
+      "bbox_px": [
+        51,
+        30,
+        402,
+        117
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "falls_impact_2": {
+      "path": "art/maps/bach-van-nhai/sprites/falls_impact_2.png",
+      "sha256": "8eb1829a41af08b29e02dc30d5c681f9372a9a191914c6acadd4792d13e6f055",
+      "size_px": [
+        432,
+        144
+      ],
+      "anchor_px": [
+        216,
+        144
+      ],
+      "bbox_px": [
+        51,
+        30,
+        402,
+        123
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "falls_impact_3": {
+      "path": "art/maps/bach-van-nhai/sprites/falls_impact_3.png",
+      "sha256": "43888bbd33a013915d4edb3fcd2db2275559f07172da74acc8c6ffda19c0b18c",
+      "size_px": [
+        432,
+        144
+      ],
+      "anchor_px": [
+        216,
+        144
+      ],
+      "bbox_px": [
+        51,
+        30,
+        402,
+        129
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "forest_rock_transition": {
+      "path": "art/maps/bach-van-nhai/sprites/forest_rock_transition.png",
+      "sha256": "a0d634bc1d7c03e4aa90669a767e526044229f4d2776b4fbb7cb44e14b2144d8",
+      "size_px": [
+        1728,
+        720
+      ],
+      "anchor_px": [
+        864,
+        720
+      ],
+      "bbox_px": [
+        0,
+        0,
+        1233,
+        720
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "geology_field_0": {
+      "path": "art/maps/bach-van-nhai/sprites/geology_field_0.png",
+      "sha256": "59dd3db4c0d28159aee42aa1d6e32df9ade2e71d0e6d6e8576ff59e726fc68fa",
+      "size_px": [
+        3456,
+        3024
+      ],
+      "anchor_px": [
+        1728,
+        3024
+      ],
+      "bbox_px": [
+        0,
+        0,
+        3456,
+        3024
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "geology_field_1": {
+      "path": "art/maps/bach-van-nhai/sprites/geology_field_1.png",
+      "sha256": "efe775d54826c4901ea83d21f3bcddef42a22f355edc5aee73fe4abe499d1cf0",
+      "size_px": [
+        3456,
+        3024
+      ],
+      "anchor_px": [
+        1728,
+        3024
+      ],
+      "bbox_px": [
+        0,
+        0,
+        3456,
+        3024
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "geology_field_2": {
+      "path": "art/maps/bach-van-nhai/sprites/geology_field_2.png",
+      "sha256": "ba84157b63a5c55868b42803467cb83e7d4d043f6b38ef13070455b74db7a67c",
+      "size_px": [
+        3456,
+        3024
+      ],
+      "anchor_px": [
+        1728,
+        3024
+      ],
+      "bbox_px": [
+        0,
+        0,
+        3456,
+        3024
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "geology_field_3": {
+      "path": "art/maps/bach-van-nhai/sprites/geology_field_3.png",
+      "sha256": "65f43cc2c5f60568be2ba4c3b36562150b00827a3e7edeb355611dca6586b7dd",
+      "size_px": [
+        3456,
+        3024
+      ],
+      "anchor_px": [
+        1728,
+        3024
+      ],
+      "bbox_px": [
+        0,
+        0,
+        3456,
+        3024
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "geology_field_4": {
+      "path": "art/maps/bach-van-nhai/sprites/geology_field_4.png",
+      "sha256": "0442689e9da5dc8f07c304f464a39ea7d24543d8f171f2ec0abfeb2bfeaad441",
+      "size_px": [
+        3456,
+        3024
+      ],
+      "anchor_px": [
+        1728,
+        3024
+      ],
+      "bbox_px": [
+        0,
+        0,
+        3456,
+        3024
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "ridge_4": {
+      "path": "art/maps/bach-van-nhai/sprites/ridge_4.png",
+      "sha256": "e2fa44305caed27dcadb7398d435ba87fe2a00506d1f51380ddea3056e17b9e8",
+      "size_px": [
+        3456,
+        2592
+      ],
+      "anchor_px": [
+        1728,
+        2592
+      ],
+      "bbox_px": [
+        0,
+        393,
+        3456,
+        2592
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "ridge_5": {
+      "path": "art/maps/bach-van-nhai/sprites/ridge_5.png",
+      "sha256": "d1506475429263e431340873b336e76703f57a3ecbec00d0997ac1d8f6601036",
+      "size_px": [
+        3456,
+        2592
+      ],
+      "anchor_px": [
+        1728,
+        2592
+      ],
+      "bbox_px": [
+        0,
+        402,
+        3456,
+        2592
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "ridge_6": {
+      "path": "art/maps/bach-van-nhai/sprites/ridge_6.png",
+      "sha256": "4aba2f3504bae0a19ee0f195c35ff7324211ce575b71e5ed75491c8df2694ed4",
+      "size_px": [
+        3456,
+        2592
+      ],
+      "anchor_px": [
+        1728,
+        2592
+      ],
+      "bbox_px": [
+        0,
+        276,
+        3456,
+        2592
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "ridge_7": {
+      "path": "art/maps/bach-van-nhai/sprites/ridge_7.png",
+      "sha256": "0ac1cd2858a164703ec32d3c6145dbedaeb1aea6ff3b97e2ffbba18ff692f4db",
+      "size_px": [
+        3456,
+        2592
+      ],
+      "anchor_px": [
+        1728,
+        2592
+      ],
+      "bbox_px": [
+        0,
+        555,
+        3456,
+        2592
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "ridge_8": {
+      "path": "art/maps/bach-van-nhai/sprites/ridge_8.png",
+      "sha256": "b67a5153e799db232168f76c271d984c538b2ad4baf82dccafeeacc1ddf9861b",
+      "size_px": [
+        3456,
+        2592
+      ],
+      "anchor_px": [
+        1728,
+        2592
+      ],
+      "bbox_px": [
+        0,
+        327,
+        3456,
+        2592
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "ridge_9": {
+      "path": "art/maps/bach-van-nhai/sprites/ridge_9.png",
+      "sha256": "9c51570083842389240b84d07191b6514d2784acb50b7e363a34f6fcf90d2213",
+      "size_px": [
+        3456,
+        2592
+      ],
+      "anchor_px": [
+        1728,
+        2592
+      ],
+      "bbox_px": [
+        0,
+        489,
+        3456,
+        2592
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "wet_cliff": {
+      "path": "art/maps/bach-van-nhai/sprites/wet_cliff.png",
+      "sha256": "dad8e340920bf40668d00fce3488cecac395f9914e5ae950fa24bfc0dc7b7ab1",
+      "size_px": [
+        576,
+        288
+      ],
+      "anchor_px": [
+        288,
+        288
+      ],
+      "bbox_px": [
+        24,
+        0,
+        546,
+        288
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "cloud_sea": {
+      "path": "art/maps/bach-van-nhai/sprites/cloud_sea.png",
+      "sha256": "fd98cbcbe48f799f981a5e92b78f04de61710e541fb6e129275dd3f957830638",
+      "size_px": [
+        5184,
+        1008
+      ],
+      "anchor_px": [
+        2592,
+        1008
+      ],
+      "bbox_px": [
+        0,
+        195,
+        5184,
+        993
+      ],
+      "collision": "none; layout proposal owns collision"
+    }
+  },
+  "actor": {
+    "id": "H01_P00",
+    "pose_index": 0,
+    "root_px": [
+      96,
+      164
+    ],
+    "canvas_px": [
+      192,
+      192
+    ],
+    "sort_order": 100,
+    "surface_y_sort": false,
+    "inputs": {
+      "art/characters/player/vo-phuc/atlas.json": "3c89794d16488aad87645ace835af4512f652027ca4d03ad3c30d779801e50ec",
+      "art/characters/player/vo-phuc/body-atlas.png": "80d31f2a8b4e897ac5023b8bbb4f83f770f553b11754dc7fdae798209379dc13",
+      "art/characters/player/heads/h01-idle.png": "7e3fe24f4077785b5fcd666eb22efd3a09d123ae12bc8450496a8f7f2a375ab4"
+    },
+    "assembly_helper": "art-source/maps/van-khe-thon/renderer.py:read_actor"
+  },
+  "mobs": {
+    "134": {
+      "path": "art/mods/134/sprites/134_hl_0.png",
+      "sha256": "ff02636fcdf75ed4ea6684be258f4a9508db822a66a943d35433f3787d5d601e",
+      "size_px": [
+        144,
+        130
+      ],
+      "anchor_px": [
+        72,
+        124
+      ],
+      "bbox_px": [
+        37,
+        26,
+        106,
+        124
+      ],
+      "collision": "none; layout proposal owns collision"
+    }
+  },
+  "missing_mob_art": {
+    "doat_mach_tac": {
+      "display_name": "Đoạt Mạch Tặc",
+      "level": 13,
+      "reference_id": 222,
+      "status": "MISSING_ART",
+      "policy": "user chose labelled MISSING ART markers; no NSO sprites, no new mob artwork; clean panorama omits markers"
+    }
+  },
+  "placements": [
+    {
+      "asset": "cloud_bank_0",
+      "xy_px": [
+        288,
+        2736
+      ],
+      "group": "cloud_background"
+    },
+    {
+      "asset": "cloud_bank_1",
+      "xy_px": [
+        1944,
+        2376
+      ],
+      "group": "cloud_background"
+    },
+    {
+      "asset": "cloud_bank_2",
+      "xy_px": [
+        4176,
+        2664
+      ],
+      "group": "cloud_background"
+    },
+    {
+      "asset": "cloud_bank_3",
+      "xy_px": [
+        5328,
+        2088
+      ],
+      "group": "cloud_background"
+    },
+    {
+      "asset": "cloud_bank_4",
+      "xy_px": [
+        6552,
+        2808
+      ],
+      "group": "cloud_background"
+    },
+    {
+      "asset": "cloud_bank_1",
+      "xy_px": [
+        8784,
+        2952
+      ],
+      "group": "cloud_background"
+    },
+    {
+      "asset": "cloud_bank_2",
+      "xy_px": [
+        10368,
+        3240
+      ],
+      "group": "cloud_background"
+    },
+    {
+      "asset": "cloud_bank_3",
+      "xy_px": [
+        12096,
+        2880
+      ],
+      "group": "cloud_background"
+    },
+    {
+      "asset": "cloud_bank_4",
+      "xy_px": [
+        13824,
+        1296
+      ],
+      "group": "cloud_background"
+    },
+    {
+      "asset": "cloud_bank_1",
+      "xy_px": [
+        14976,
+        3168
+      ],
+      "group": "cloud_background"
+    },
+    {
+      "asset": "cloud_bank_0",
+      "xy_px": [
+        16344,
+        2016
+      ],
+      "group": "cloud_background",
+      "crop_px": [
+        0,
+        0,
+        936,
+        432
+      ]
+    },
+    {
+      "asset": "bamboo_young",
+      "xy_px": [
+        504,
+        3024
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        648,
+        3456
+      ]
+    },
+    {
+      "asset": "cliff_pine_0",
+      "xy_px": [
+        2448,
+        2160
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        2772,
+        2880
+      ]
+    },
+    {
+      "asset": "cliff_pine_1",
+      "xy_px": [
+        4572,
+        1728
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        4896,
+        2448
+      ]
+    },
+    {
+      "asset": "cliff_pine_0",
+      "xy_px": [
+        6588,
+        1872
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        6912,
+        2592
+      ]
+    },
+    {
+      "asset": "cliff_pine_1",
+      "xy_px": [
+        8748,
+        1296
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        9072,
+        2016
+      ]
+    },
+    {
+      "asset": "cliff_pine_2",
+      "xy_px": [
+        12816,
+        720
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        13248,
+        1728
+      ]
+    },
+    {
+      "asset": "cliff_pine_1",
+      "xy_px": [
+        16092,
+        2160
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        16416,
+        2880
+      ]
+    },
+    {
+      "asset": "camp_awning",
+      "xy_px": [
+        3456,
+        2592
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        3672,
+        2880
+      ]
+    },
+    {
+      "asset": "camp_awning",
+      "xy_px": [
+        10368,
+        2592
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        10584,
+        2880
+      ]
+    },
+    {
+      "asset": "camp_awning",
+      "xy_px": [
+        15336,
+        1512
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        15552,
+        1800
+      ]
+    },
+    {
+      "asset": "crate",
+      "xy_px": [
+        3420,
+        2820
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        3456,
+        2880
+      ]
+    },
+    {
+      "asset": "carrying_baskets",
+      "xy_px": [
+        10806,
+        2784
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        10872,
+        2880
+      ]
+    },
+    {
+      "asset": "crate",
+      "xy_px": [
+        15228,
+        1740
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        15264,
+        1800
+      ]
+    },
+    {
+      "asset": "firewood",
+      "xy_px": [
+        13713,
+        2394
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        13752,
+        2448
+      ]
+    },
+    {
+      "asset": "large_boulder",
+      "xy_px": [
+        3750,
+        2520
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        4074,
+        2880
+      ]
+    },
+    {
+      "asset": "large_boulder",
+      "xy_px": [
+        366,
+        3096
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        690,
+        3456
+      ]
+    },
+    {
+      "asset": "low_juniper",
+      "xy_px": [
+        657,
+        3312
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        837,
+        3456
+      ]
+    },
+    {
+      "asset": "mountain_grass_1",
+      "xy_px": [
+        2016,
+        2952
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        2124,
+        3024
+      ]
+    },
+    {
+      "asset": "mountain_grass_0",
+      "xy_px": [
+        3060,
+        2808
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        3168,
+        2880
+      ]
+    },
+    {
+      "asset": "mountain_grass_1",
+      "xy_px": [
+        3996,
+        2808
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        4104,
+        2880
+      ]
+    },
+    {
+      "asset": "low_juniper",
+      "xy_px": [
+        5391,
+        2736
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        5571,
+        2880
+      ]
+    },
+    {
+      "asset": "mountain_grass_1",
+      "xy_px": [
+        5673,
+        2880
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        5781,
+        2952
+      ]
+    },
+    {
+      "asset": "mountain_grass_0",
+      "xy_px": [
+        6576,
+        2592
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        6684,
+        2664
+      ]
+    },
+    {
+      "asset": "mountain_grass_1",
+      "xy_px": [
+        7401,
+        1800
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        7509,
+        1872
+      ]
+    },
+    {
+      "asset": "low_juniper",
+      "xy_px": [
+        8604,
+        2376
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        8784,
+        2520
+      ]
+    },
+    {
+      "asset": "mountain_grass_1",
+      "xy_px": [
+        9441,
+        2592
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        9549,
+        2664
+      ]
+    },
+    {
+      "asset": "mountain_grass_0",
+      "xy_px": [
+        10260,
+        2808
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        10368,
+        2880
+      ]
+    },
+    {
+      "asset": "mountain_grass_1",
+      "xy_px": [
+        11196,
+        2808
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        11304,
+        2880
+      ]
+    },
+    {
+      "asset": "low_juniper",
+      "xy_px": [
+        12591,
+        2304
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        12771,
+        2448
+      ]
+    },
+    {
+      "asset": "mountain_grass_1",
+      "xy_px": [
+        13521,
+        2160
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        13629,
+        2232
+      ]
+    },
+    {
+      "asset": "mountain_grass_0",
+      "xy_px": [
+        14250,
+        2520
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        14358,
+        2592
+      ]
+    },
+    {
+      "asset": "mountain_grass_1",
+      "xy_px": [
+        14940,
+        1728
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        15048,
+        1800
+      ]
+    },
+    {
+      "asset": "low_juniper",
+      "xy_px": [
+        15660,
+        1656
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        15840,
+        1800
+      ]
+    },
+    {
+      "asset": "mountain_grass_1",
+      "xy_px": [
+        16740,
+        2808
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        16848,
+        2880
+      ]
+    },
+    {
+      "asset": "mountain_scree",
+      "xy_px": [
+        2322,
+        2880
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        2430,
+        2952
+      ]
+    },
+    {
+      "asset": "mountain_scree",
+      "xy_px": [
+        5202,
+        2664
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        5310,
+        2736
+      ]
+    },
+    {
+      "asset": "mountain_scree",
+      "xy_px": [
+        9645,
+        2664
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        9753,
+        2736
+      ]
+    },
+    {
+      "asset": "mountain_scree",
+      "xy_px": [
+        14469,
+        2592
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        14577,
+        2664
+      ]
+    },
+    {
+      "asset": "mountain_scree",
+      "xy_px": [
+        16524,
+        2808
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        16632,
+        2880
+      ]
+    },
+    {
+      "asset": "fall_headwall",
+      "xy_px": [
+        7776,
+        864
+      ],
+      "group": "near_background",
+      "role": "nonwalkable distant source cliff; no solid/surface inferred from its silhouette"
+    },
+    {
+      "asset": "ridge_0",
+      "xy_px": [
+        0,
+        0
+      ],
+      "group": "far_background",
+      "crop_px": [
+        0,
+        72,
+        3456,
+        2592
+      ]
+    },
+    {
+      "asset": "ridge_1",
+      "xy_px": [
+        3456,
+        0
+      ],
+      "group": "far_background",
+      "crop_px": [
+        0,
+        72,
+        3456,
+        2592
+      ]
+    },
+    {
+      "asset": "ridge_2",
+      "xy_px": [
+        6912,
+        0
+      ],
+      "group": "far_background",
+      "crop_px": [
+        0,
+        72,
+        3456,
+        2592
+      ]
+    },
+    {
+      "asset": "ridge_3",
+      "xy_px": [
+        10368,
+        0
+      ],
+      "group": "far_background",
+      "crop_px": [
+        0,
+        72,
+        3456,
+        2592
+      ]
+    },
+    {
+      "asset": "ridge_4",
+      "xy_px": [
+        13824,
+        0
+      ],
+      "group": "far_background",
+      "crop_px": [
+        0,
+        72,
+        3456,
+        2592
+      ]
+    },
+    {
+      "asset": "ridge_8",
+      "xy_px": [
+        0,
+        864
+      ],
+      "group": "mid_background"
+    },
+    {
+      "asset": "ridge_5",
+      "xy_px": [
+        3456,
+        864
+      ],
+      "group": "mid_background"
+    },
+    {
+      "asset": "ridge_9",
+      "xy_px": [
+        6912,
+        864
+      ],
+      "group": "mid_background"
+    },
+    {
+      "asset": "ridge_6",
+      "xy_px": [
+        10368,
+        864
+      ],
+      "group": "mid_background"
+    },
+    {
+      "asset": "ridge_7",
+      "xy_px": [
+        13824,
+        864
+      ],
+      "group": "mid_background"
+    },
+    {
+      "asset": "cloud_bank_2",
+      "xy_px": [
+        12672,
+        1728
+      ],
+      "group": "cloud_background"
+    },
+    {
+      "asset": "cloud_bank_3",
+      "xy_px": [
+        14544,
+        1800
+      ],
+      "group": "cloud_background"
+    },
+    {
+      "asset": "cloud_sea",
+      "xy_px": [
+        12096,
+        1296
+      ],
+      "group": "cloud_background",
+      "role": "three mist depths behind overlook; no collider or runtime parallax"
+    }
+  ],
+  "material_placements": [
+    {
+      "asset": "cliff_mass_1",
+      "xy_px": [
+        1944,
+        2448
+      ]
+    },
+    {
+      "asset": "cliff_mass_0",
+      "xy_px": [
+        2952,
+        3024
+      ]
+    },
+    {
+      "asset": "cliff_mass_2",
+      "xy_px": [
+        3456,
+        2520
+      ]
+    },
+    {
+      "asset": "cliff_mass_0",
+      "xy_px": [
+        4464,
+        3168
+      ]
+    },
+    {
+      "asset": "cliff_mass_1",
+      "xy_px": [
+        6192,
+        2592
+      ]
+    },
+    {
+      "asset": "cliff_mass_2",
+      "xy_px": [
+        7056,
+        2016
+      ]
+    },
+    {
+      "asset": "cliff_mass_1",
+      "xy_px": [
+        7848,
+        2592
+      ]
+    },
+    {
+      "asset": "cliff_mass_0",
+      "xy_px": [
+        8928,
+        2952
+      ]
+    },
+    {
+      "asset": "cliff_mass_2",
+      "xy_px": [
+        9936,
+        3096
+      ]
+    },
+    {
+      "asset": "cliff_mass_0",
+      "xy_px": [
+        11088,
+        3024
+      ]
+    },
+    {
+      "asset": "cliff_mass_1",
+      "xy_px": [
+        12240,
+        2664
+      ]
+    },
+    {
+      "asset": "cliff_mass_2",
+      "xy_px": [
+        12888,
+        2664
+      ]
+    },
+    {
+      "asset": "cliff_mass_0",
+      "xy_px": [
+        14040,
+        2880
+      ]
+    },
+    {
+      "asset": "cliff_mass_1",
+      "xy_px": [
+        14832,
+        2016
+      ]
+    },
+    {
+      "asset": "cliff_mass_2",
+      "xy_px": [
+        15480,
+        2448
+      ]
+    },
+    {
+      "asset": "cliff_mass_0",
+      "xy_px": [
+        16200,
+        3096
+      ]
+    },
+    {
+      "asset": "root_fan",
+      "xy_px": [
+        720,
+        3456
+      ]
+    },
+    {
+      "asset": "chisel_marks",
+      "xy_px": [
+        10512,
+        2916
+      ]
+    },
+    {
+      "asset": "seal_scar",
+      "xy_px": [
+        13680,
+        2520
+      ]
+    },
+    {
+      "asset": "cliff_mass_2",
+      "xy_px": [
+        3240,
+        2232
+      ]
+    },
+    {
+      "asset": "cliff_mass_0",
+      "xy_px": [
+        5328,
+        2736
+      ]
+    },
+    {
+      "asset": "cliff_mass_1",
+      "xy_px": [
+        9144,
+        2232
+      ]
+    },
+    {
+      "asset": "cliff_mass_2",
+      "xy_px": [
+        12456,
+        1800
+      ]
+    },
+    {
+      "asset": "cliff_mass_0",
+      "xy_px": [
+        13896,
+        2232
+      ]
+    },
+    {
+      "asset": "cliff_mass_2",
+      "xy_px": [
+        15408,
+        1872
+      ]
+    },
+    {
+      "asset": "ochre_seams",
+      "xy_px": [
+        16272,
+        2952
+      ]
+    },
+    {
+      "asset": "moss_rocks",
+      "xy_px": [
+        1728,
+        3312
+      ],
+      "role": "shared moss stone embedded in transition soil, never floating above a step"
+    },
+    {
+      "asset": "forest_rock_transition",
+      "xy_px": [
+        0,
+        3312
+      ]
+    },
+    {
+      "asset": "wet_cliff",
+      "xy_px": [
+        8064,
+        1296
+      ]
+    },
+    {
+      "asset": "wet_cliff",
+      "xy_px": [
+        8064,
+        1584
+      ]
+    },
+    {
+      "asset": "wet_cliff",
+      "xy_px": [
+        8064,
+        1872
+      ]
+    },
+    {
+      "asset": "wet_cliff",
+      "xy_px": [
+        8064,
+        2160
+      ]
+    },
+    {
+      "asset": "wet_cliff",
+      "xy_px": [
+        8064,
+        2448
+      ]
+    },
+    {
+      "asset": "wet_cliff",
+      "xy_px": [
+        8064,
+        2736
+      ]
+    },
+    {
+      "asset": "wet_cliff",
+      "xy_px": [
+        8064,
+        3024
+      ]
+    },
+    {
+      "asset": "wet_cliff",
+      "xy_px": [
+        8064,
+        3312
+      ]
+    }
+  ],
+  "ground_details": [
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        1872,
+        3096
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        1944,
+        3096
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        2016,
+        3096
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        2088,
+        3024
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        2160,
+        3024
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        2232,
+        3024
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        2304,
+        2952
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        2376,
+        2952
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        2448,
+        2952
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        2520,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        2592,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        2664,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        2736,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        2808,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        2880,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        2952,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        3024,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        3096,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        3168,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        3240,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        3312,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        3384,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        3456,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        3528,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        3600,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        3672,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        3744,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        3816,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        3888,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        3960,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        4032,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        4104,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        4176,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        4248,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        4320,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        4392,
+        2952
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        4464,
+        2952
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        4536,
+        2952
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        4608,
+        3024
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        4680,
+        3024
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        4752,
+        3024
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        4824,
+        3096
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        4896,
+        3096
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        4968,
+        3096
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        5040,
+        3168
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        5112,
+        3168
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        5184,
+        3168
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        5256,
+        3096
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        5328,
+        3096
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        5400,
+        3096
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        5472,
+        3024
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        5544,
+        3024
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        5616,
+        3024
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        5688,
+        2952
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        5760,
+        2952
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        6120,
+        2808
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        6192,
+        2808
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        6264,
+        2808
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        6336,
+        2736
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        6408,
+        2736
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        6480,
+        2736
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        6552,
+        2664
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        6624,
+        2664
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        6696,
+        2664
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        6768,
+        2592
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        6840,
+        2592
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        6912,
+        2592
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        6984,
+        2520
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        7056,
+        2520
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        7128,
+        2520
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        7200,
+        2520
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        7272,
+        2520
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        7344,
+        2520
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        7416,
+        2520
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        7488,
+        2520
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        7560,
+        2520
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        7632,
+        2520
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        7704,
+        2520
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        7776,
+        2520
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        7848,
+        2520
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        7920,
+        2520
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        7992,
+        2520
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        8064,
+        2520
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        8136,
+        2520
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        8208,
+        2520
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        8280,
+        2520
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        8352,
+        2520
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        8424,
+        2520
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        8496,
+        2520
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        8568,
+        2520
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        8640,
+        2520
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        8712,
+        2520
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        8784,
+        2520
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        8856,
+        2520
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        8928,
+        2520
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        9000,
+        2520
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        9072,
+        2520
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        9144,
+        2520
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        9216,
+        2592
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        9288,
+        2592
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        9360,
+        2592
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        9432,
+        2664
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        9504,
+        2664
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        9576,
+        2664
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        9648,
+        2736
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        9720,
+        2736
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        9792,
+        2736
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        9864,
+        2808
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        9936,
+        2808
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        10008,
+        2808
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        10080,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        10152,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        11088,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        11160,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        11232,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        11304,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        11376,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        11448,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        11520,
+        2808
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        11592,
+        2808
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        11664,
+        2808
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        11736,
+        2736
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        11808,
+        2736
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        11880,
+        2736
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        11952,
+        2664
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        12024,
+        2664
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        12096,
+        2664
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        12168,
+        2592
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        12240,
+        2592
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        12312,
+        2592
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        12384,
+        2520
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        12456,
+        2520
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        12528,
+        2520
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        12600,
+        2448
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        12672,
+        2448
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        12744,
+        2448
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        12816,
+        2448
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        12888,
+        2448
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        12960,
+        2448
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        13032,
+        2448
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        13104,
+        2448
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        13176,
+        2448
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        13248,
+        2448
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        13320,
+        2448
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        13392,
+        2448
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        13464,
+        2448
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        13536,
+        2448
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        13608,
+        2448
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        13680,
+        2448
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        13752,
+        2448
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        13824,
+        2448
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        13896,
+        2448
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        13968,
+        2448
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        14040,
+        2520
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        14112,
+        2520
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        14184,
+        2520
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        14256,
+        2592
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        14328,
+        2592
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        14400,
+        2592
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        14472,
+        2664
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        14544,
+        2664
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        14616,
+        2664
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        14688,
+        2736
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        14760,
+        2736
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        14832,
+        2736
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        14904,
+        2808
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        14976,
+        2808
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        15048,
+        2808
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        15120,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        15192,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        15264,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        15336,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        15408,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        15480,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        15552,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        15624,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        15696,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        15768,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        15840,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        15912,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        15984,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        16056,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        16128,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        16200,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        16272,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        16344,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        16416,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        16488,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        16560,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        16632,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        16704,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        16776,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        16848,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        16920,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        16992,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        17064,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        17136,
+        2880
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        12240,
+        2088
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        12312,
+        2088
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        12384,
+        2088
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        12456,
+        2088
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        12528,
+        2088
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        12600,
+        2088
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        12672,
+        2088
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        12744,
+        2088
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        12816,
+        2088
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        12888,
+        2088
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        12960,
+        2088
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        13032,
+        2088
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        13104,
+        2088
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        13176,
+        2088
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        13248,
+        2088
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_2",
+      "xy_px": [
+        13320,
+        2088
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_0",
+      "xy_px": [
+        13392,
+        2088
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    },
+    {
+      "asset": "rock_lower_cap_1",
+      "xy_px": [
+        13464,
+        2088
+      ],
+      "role": "lower floor visual lip; no additional surface or collider"
+    }
+  ],
+  "cameras": {
+    "west": [
+      3024,
+      1944,
+      1920,
+      1080
+    ],
+    "center": [
+      7056,
+      1584,
+      1920,
+      1080
+    ],
+    "east": [
+      12528,
+      1584,
+      1920,
+      1080
+    ]
+  },
+  "camera_actor_feet": {
+    "west": [
+      3888,
+      2880
+    ],
+    "center": [
+      7488,
+      2520
+    ],
+    "east": [
+      13608,
+      2448
+    ]
+  },
+  "zone_reviews": {
+    "entry": {
+      "rect_px": [
+        0,
+        2592,
+        1920,
+        1080
+      ],
+      "actor_feet_px": [
+        720,
+        3456
+      ]
+    },
+    "west": {
+      "rect_px": [
+        3024,
+        1944,
+        1920,
+        1080
+      ],
+      "actor_feet_px": [
+        3888,
+        2880
+      ]
+    },
+    "falls": {
+      "rect_px": [
+        7056,
+        1584,
+        1920,
+        1080
+      ],
+      "actor_feet_px": [
+        7488,
+        2520
+      ]
+    },
+    "quarry": {
+      "rect_px": [
+        9720,
+        2016,
+        1920,
+        1080
+      ],
+      "actor_feet_px": [
+        10944,
+        2880
+      ]
+    },
+    "overlook": {
+      "rect_px": [
+        12528,
+        1584,
+        1920,
+        1080
+      ],
+      "actor_feet_px": [
+        13608,
+        2448
+      ]
+    },
+    "exit": {
+      "rect_px": [
+        15360,
+        2088,
+        1920,
+        1080
+      ],
+      "actor_feet_px": [
+        16848,
+        2880
+      ]
+    }
+  },
+  "closeups": {
+    "entry": [
+      0,
+      2520,
+      1920,
+      1080
+    ],
+    "bandit-west": [
+      2520,
+      2160,
+      1920,
+      1080
+    ],
+    "falls": [
+      7488,
+      1008,
+      1920,
+      2880
+    ],
+    "quarry": [
+      9720,
+      2160,
+      1920,
+      1080
+    ],
+    "landmark": [
+      12240,
+      576,
+      1920,
+      2016
+    ],
+    "upper-east": [
+      14688,
+      1008,
+      1920,
+      1080
+    ],
+    "exit": [
+      15360,
+      2016,
+      1920,
+      1080
+    ],
+    "cliff-mass": [
+      6120,
+      2016,
+      1920,
+      1728
+    ],
+    "overlook-spur": [
+      12096,
+      864,
+      1920,
+      1080
+    ],
+    "water-source": [
+      7704,
+      1008,
+      1296,
+      1080
+    ],
+    "water-basin": [
+      7704,
+      2952,
+      1296,
+      1080
+    ]
+  },
+  "render_order": [
+    "sky",
+    "far mountain",
+    "mid mountain",
+    "cloud banks",
+    "nonwalkable distant falls headwall",
+    "opaque base and upper rock",
+    "clipped fracture masses",
+    "water decor",
+    "lower floor visual lips",
+    "props",
+    "existing mobs",
+    "H01",
+    "review-only missing-art markers"
+  ],
+  "research_ids": [
+    23,
+    69,
+    37,
+    68,
+    72,
+    25,
+    13,
+    71,
+    15,
+    24,
+    6,
+    20
+  ],
+  "reference_scope": "NSO pixels confined to comparison board; never HL panorama or module inputs",
+  "version": "Polish02",
+  "polish02": {
+    "status": "REVIEW_PENDING",
+    "layout_review01_sha256": "9515e2235c5676f22dac0995b01245f6f4f2e06d47601725240ee09ccd8eed8f",
+    "reference_board": "art-source/maps/bach-van-nhai/review01-reference.png",
+    "reference_use": "comparison ONLY, never terrain or panorama source",
+    "preserved": "geometry, collision, routes, groups, spawns, anchors, gates, quest and actor/mob scale byte-identical in layout.json",
+    "geology": "five contiguous fields exported from authored bedding coordinates, open fracture accents; no per-tile boulders, oval stones or random noise"
+  },
+  "geology_fields": [
+    {
+      "asset": "geology_field_0",
+      "xy_px": [
+        0,
+        1008
+      ],
+      "role": "connected bedding, clipped to visual terrain, no collider"
+    },
+    {
+      "asset": "geology_field_1",
+      "xy_px": [
+        3456,
+        1008
+      ],
+      "role": "connected bedding, clipped to visual terrain, no collider"
+    },
+    {
+      "asset": "geology_field_2",
+      "xy_px": [
+        6912,
+        1008
+      ],
+      "role": "connected bedding, clipped to visual terrain, no collider"
+    },
+    {
+      "asset": "geology_field_3",
+      "xy_px": [
+        10368,
+        1008
+      ],
+      "role": "connected bedding, clipped to visual terrain, no collider"
+    },
+    {
+      "asset": "geology_field_4",
+      "xy_px": [
+        13824,
+        1008
+      ],
+      "role": "connected bedding, clipped to visual terrain, no collider"
+    }
+  ],
+  "research_polish02": "023/069 rock edges/body/base and 006/020 waterfall continuity, 015/024 extra mass study; atlas2 109/111/112-116/127/129/130 and 17/18/19/134. Visual flags are not runtime collision.",
+  "material_render_order": [
+    "connected_geology_fields",
+    "fracture_contact_and_transition_modules",
+    "continuous_water",
+    "independent_floor_lips",
+    "props",
+    "mobs",
+    "H01",
+    "review_only_missing_markers"
+  ],
+  "polish03_sample_review": {
+    "version": "Polish03 refined samples",
+    "status": "SAMPLE_REVIEW_PENDING",
+    "whole_map_applied": false,
+    "stop_reason": "Material refinement only; three fixed samples awaiting user review. No whole-map application.",
+    "history_board": "art-source/maps/bach-van-nhai/polish03-history.png",
+    "history_board_sha256": "76243a8398d92a7fb98e55da980f221e9d17d7fb91ba8acb51afabd5542207b9",
+    "history_panorama_sha256": {
+      "Review01": "b9e760473308864f967bd71a6ca77099432c7f0b1dd404a91e3133d79c253044",
+      "Polish02": "5a787c63536eae897f8ef8577be9e4ccea0a94702345c830d877240fe1ecc68b"
+    },
+    "base_scene_sha256": "01af675dc89d2fbf9a297c93eaf3210f536ef12d837bc8560e450ca30005c8b2",
+    "layout_sha256": "9515e2235c5676f22dac0995b01245f6f4f2e06d47601725240ee09ccd8eed8f",
+    "preserved_artwork_sha256": {
+      "art/maps/bach-van-nhai/sprites/camp_awning.png": "2fd49881259ebbb9935ea98942bad2e3fe78c38885d4e1babb233599270327cb",
+      "art/maps/bach-van-nhai/sprites/chisel_marks.png": "9d14e801cf82459b631e64bf25472cb2f299e55c68fc7107ce56546931da47bb",
+      "art/maps/bach-van-nhai/sprites/cliff_mass_0.png": "3974a2c4104c90a9f8cd17f1dc3427b2de1b5f72ff2a22bb165b6e192af8eda3",
+      "art/maps/bach-van-nhai/sprites/cliff_mass_1.png": "4d387f7446f2ad2ed5b748ba289cdfdd629e99ecca21f362c0c1cdadb70eefca",
+      "art/maps/bach-van-nhai/sprites/cliff_mass_2.png": "b09cff906c4c9ab594b4987802480cd3cf84f3419bb8e95e8c8f5f242a26e1f2",
+      "art/maps/bach-van-nhai/sprites/cliff_pine_0.png": "75e2c90b8c681adec9fdc2d6044559e627956a0788767690f1cb8b8d6c6dd0ca",
+      "art/maps/bach-van-nhai/sprites/cliff_pine_1.png": "2ca593b4540e117b4e437cff09db22e57e7fd78f4b5880893e3d33e11ec06311",
+      "art/maps/bach-van-nhai/sprites/cliff_pine_2.png": "97012f7154c34e232c294c8fc7f06b5cbe30b7fdb53adef8506c929adfb73851",
+      "art/maps/bach-van-nhai/sprites/cloud_bank_0.png": "6b6976c73bae30611868342f4fdd366d07311e7f471c70aff1e6c24a147516dd",
+      "art/maps/bach-van-nhai/sprites/cloud_bank_1.png": "3d56c617c811ad6031e2b7b4650fd18e0d50cd38b5f408ceba1c04083288048a",
+      "art/maps/bach-van-nhai/sprites/cloud_bank_2.png": "928ec938347c03762f319ac5f0af75f3576e4399a1c80bff5e37defad0ebeec0",
+      "art/maps/bach-van-nhai/sprites/cloud_bank_3.png": "014ec1b2673cdc7b5087ec79fe537d7c02f48a1e64414ec2c8afd0c5e4b6cab5",
+      "art/maps/bach-van-nhai/sprites/cloud_bank_4.png": "9913de1e1b405f864fde9ec731c7bfbea22e8a79185bd602162e5ec13b9fdc05",
+      "art/maps/bach-van-nhai/sprites/cloud_sea.png": "fd98cbcbe48f799f981a5e92b78f04de61710e541fb6e129275dd3f957830638",
+      "art/maps/bach-van-nhai/sprites/fall_headwall.png": "2d19d3d07ab91b0d624b267d4a207f68b92fba6e4068bbff9ba03392c341ec39",
+      "art/maps/bach-van-nhai/sprites/falls_body_0.png": "ca1f0b2613688dc142cff4d4e9c4b247f141d0a719722f65038be9eb2813d9a0",
+      "art/maps/bach-van-nhai/sprites/falls_body_1.png": "c25c3ff0336ece51006759b7ab6b6d1b666e4331ed9744487076c52d1d8bb553",
+      "art/maps/bach-van-nhai/sprites/falls_body_2.png": "15d27eb7bcd3eb17c7b601ed65b41764c00d9f6cb85966f75705953702ef2c4d",
+      "art/maps/bach-van-nhai/sprites/falls_body_3.png": "315fcbf6cb39aea1cddd11e2e10ca9ccbac88c8ff901ba811e8c0142abc761e9",
+      "art/maps/bach-van-nhai/sprites/falls_body_s1_0.png": "05623511dd625cd8e8cdcd48bbda983f24410aba92242fe43f1e3b057098266f",
+      "art/maps/bach-van-nhai/sprites/falls_body_s1_1.png": "bd619f9ea24a2363fcdfa3f6aad340ca4c42564b9f24a1bf2df08222cb87369e",
+      "art/maps/bach-van-nhai/sprites/falls_body_s1_2.png": "cb730b9620ab02665e8544a0b854872a6b33bee00515d996e1eec1fa73a7bc4b",
+      "art/maps/bach-van-nhai/sprites/falls_body_s1_3.png": "c65bfc301a237b4634fcf92b2a2fd70a5ecf4067ac9d7e21e5d0ab0be2430a89",
+      "art/maps/bach-van-nhai/sprites/falls_body_s2_0.png": "fce28f280bc3e24a173e36b1de44e6f446ec7a6e7cfd0ccf2912bfc98d85053e",
+      "art/maps/bach-van-nhai/sprites/falls_body_s2_1.png": "9708cb067c6e7fb1b64d6e639576c694799248b171368613b43c0ffc4b59874c",
+      "art/maps/bach-van-nhai/sprites/falls_body_s2_2.png": "5cd61f3455d23c42e56eb29806adcf5f0fd0526ba2e9a24f117a5c1e402a2193",
+      "art/maps/bach-van-nhai/sprites/falls_body_s2_3.png": "ce23837cf635a5589083c79d17c32d8256cd5b71b1997fa8c7cc06cb731022af",
+      "art/maps/bach-van-nhai/sprites/falls_foot_0.png": "b8c23708b6bd5f67801c7776fc0f310ea86c276ccda13861b0d0a68f629a5bc5",
+      "art/maps/bach-van-nhai/sprites/falls_foot_1.png": "d8317178f4a7d0a59d807e9564f5d50dfeeb6ed4f27ee92a5a201995c27b7fce",
+      "art/maps/bach-van-nhai/sprites/falls_foot_2.png": "d995f362565a1c624097ff482a57dd92bc9421430c53e40474cd569138485b87",
+      "art/maps/bach-van-nhai/sprites/falls_foot_3.png": "ff3f66491fa609609afb2b93d44d7db1dfe5c3a0b013c4b1071a15f2685dcffb",
+      "art/maps/bach-van-nhai/sprites/falls_impact_0.png": "3119469e5e26dda24e63f2625df42b8bfc2c38e286dd5d54b2415505a8d11913",
+      "art/maps/bach-van-nhai/sprites/falls_impact_1.png": "d936e8dbea0bc08143da41483504ae0997eb74b5a5254f7afcfa0eebdcb129b0",
+      "art/maps/bach-van-nhai/sprites/falls_impact_2.png": "8eb1829a41af08b29e02dc30d5c681f9372a9a191914c6acadd4792d13e6f055",
+      "art/maps/bach-van-nhai/sprites/falls_impact_3.png": "43888bbd33a013915d4edb3fcd2db2275559f07172da74acc8c6ffda19c0b18c",
+      "art/maps/bach-van-nhai/sprites/falls_top_0.png": "4bf8cec037443d0c989215ba31f050b4792aa716a26d2046477aa6c34524536f",
+      "art/maps/bach-van-nhai/sprites/falls_top_1.png": "ed849795dd4f15b09a84e31c2eaa07935faea8f72d71e59d165fd8342aff732d",
+      "art/maps/bach-van-nhai/sprites/falls_top_2.png": "b345a2dceb09db6bb3d1110b8bb4e970696b40b28ab230b644f8f3c98136feb7",
+      "art/maps/bach-van-nhai/sprites/falls_top_3.png": "e464a116ce20fdf2bfc40a7fcc75d5c5635519b4fdccaf55610f257b960a07ca",
+      "art/maps/bach-van-nhai/sprites/forest_rock_transition.png": "a0d634bc1d7c03e4aa90669a767e526044229f4d2776b4fbb7cb44e14b2144d8",
+      "art/maps/bach-van-nhai/sprites/geology_field_0.png": "59dd3db4c0d28159aee42aa1d6e32df9ade2e71d0e6d6e8576ff59e726fc68fa",
+      "art/maps/bach-van-nhai/sprites/geology_field_1.png": "efe775d54826c4901ea83d21f3bcddef42a22f355edc5aee73fe4abe499d1cf0",
+      "art/maps/bach-van-nhai/sprites/geology_field_2.png": "ba84157b63a5c55868b42803467cb83e7d4d043f6b38ef13070455b74db7a67c",
+      "art/maps/bach-van-nhai/sprites/geology_field_3.png": "65f43cc2c5f60568be2ba4c3b36562150b00827a3e7edeb355611dca6586b7dd",
+      "art/maps/bach-van-nhai/sprites/geology_field_4.png": "0442689e9da5dc8f07c304f464a39ea7d24543d8f171f2ec0abfeb2bfeaad441",
+      "art/maps/bach-van-nhai/sprites/large_boulder.png": "d49c69dd49d6b0942f3137a27243ffd3f397920b10ca3ccfb8f17767561999dc",
+      "art/maps/bach-van-nhai/sprites/low_juniper.png": "c5d8614251f9752bfb14b15016e7b37b49322c70b172e8c8eff195b4cbc1424b",
+      "art/maps/bach-van-nhai/sprites/mountain_grass_0.png": "d99fafc923d4d7afaf25e6b8602e76f3e395b1bdecebd2c1b2879c4df4478292",
+      "art/maps/bach-van-nhai/sprites/mountain_grass_1.png": "bed8fd21aa53c166db836cfd3d2beb69ccaf5a6ecea4a6edcdc05c5a4794346a",
+      "art/maps/bach-van-nhai/sprites/mountain_scree.png": "6ab834fc238d585338c95aa1bb5b067b4882c80d469c3c69f57048ba4dc599d6",
+      "art/maps/bach-van-nhai/sprites/ochre_seams.png": "91cb579f10499d6d7687b908b29583da87b17730ba4234bedefa5af7e90699fc",
+      "art/maps/bach-van-nhai/sprites/ridge_0.png": "acf58eb846128b26516ab929fb2f7fb90bccae900ff8e7562e3a2e1146f9d994",
+      "art/maps/bach-van-nhai/sprites/ridge_1.png": "0a6f41ca4602d9608c275050b8a7b6e25b383f105f401c5227dabed87dbd647a",
+      "art/maps/bach-van-nhai/sprites/ridge_2.png": "21ec326944bc805bbd5001b5bde5d6b3bbce4ccdc4dae6033237c406c12a09f2",
+      "art/maps/bach-van-nhai/sprites/ridge_3.png": "0b8fb6bc132e1c6ea36eab6779eda14d0edc634c1ccfdd93a42bce38e2d9a24c",
+      "art/maps/bach-van-nhai/sprites/ridge_4.png": "e2fa44305caed27dcadb7398d435ba87fe2a00506d1f51380ddea3056e17b9e8",
+      "art/maps/bach-van-nhai/sprites/ridge_5.png": "d1506475429263e431340873b336e76703f57a3ecbec00d0997ac1d8f6601036",
+      "art/maps/bach-van-nhai/sprites/ridge_6.png": "4aba2f3504bae0a19ee0f195c35ff7324211ce575b71e5ed75491c8df2694ed4",
+      "art/maps/bach-van-nhai/sprites/ridge_7.png": "0ac1cd2858a164703ec32d3c6145dbedaeb1aea6ff3b97e2ffbba18ff692f4db",
+      "art/maps/bach-van-nhai/sprites/ridge_8.png": "b67a5153e799db232168f76c271d984c538b2ad4baf82dccafeeacc1ddf9861b",
+      "art/maps/bach-van-nhai/sprites/ridge_9.png": "9c51570083842389240b84d07191b6514d2784acb50b7e363a34f6fcf90d2213",
+      "art/maps/bach-van-nhai/sprites/rock_body_0.png": "a1443092c16207242493bf4fdc3bfeb77071dd4b53e0f831afbb057d0c41df0f",
+      "art/maps/bach-van-nhai/sprites/rock_body_1.png": "23d3b9161bfe75d9e0448cbb9c2fe870d970378db808f58345d58b87b0a24f25",
+      "art/maps/bach-van-nhai/sprites/rock_body_2.png": "7cf157eb6f03378333c4a54d8e0198e8adfb9190aea4a28d8a3f813cc7b96d64",
+      "art/maps/bach-van-nhai/sprites/rock_bottom_middle.png": "823ba890e4d630ef123cbad835fd25a15dbd8b62b528505473c8109734d626ac",
+      "art/maps/bach-van-nhai/sprites/rock_left.png": "22de5828a3f588cd301fb8f85ed53d659c30d260b10c318e31f47ab1fc042934",
+      "art/maps/bach-van-nhai/sprites/rock_lower_cap_0.png": "884dce9d54b8cac8d2eccbf6e7cd50ef1431c9deb1b0072011b3b95d6ed4b44e",
+      "art/maps/bach-van-nhai/sprites/rock_lower_cap_1.png": "bb7b27d70d7914889e9354b83b3db12c2f137d5ee427b9c8f52b9d90dfa503ba",
+      "art/maps/bach-van-nhai/sprites/rock_lower_cap_2.png": "cf46a8fa29da2ee1a05174f91968ad38e8489fccd2635e71de70d9b1ff8a275f",
+      "art/maps/bach-van-nhai/sprites/rock_right.png": "b01f52ba8794a8aafbce5950789182344a52733d2fa5bd9e9bc2260a212d87de",
+      "art/maps/bach-van-nhai/sprites/rock_top_left.png": "3038a7a8f2ee47952f3d64fa9a48cf939a0906bdf7776f2671d7aba1da6bf302",
+      "art/maps/bach-van-nhai/sprites/rock_top_middle.png": "d4a237cd79a84c534896245b88afd92ae2cc663a7aa87e7d8622cf49d59a8a96",
+      "art/maps/bach-van-nhai/sprites/rock_top_right.png": "4fef2035c8964cd8f5ed44ec0574f9f4811ea37a39ee9769bb4342586c7680a7",
+      "art/maps/bach-van-nhai/sprites/rock_top_v1.png": "588dc542ec7d0fc1d05385a1068cd35997628363ae51c35b5d4bd4bfbc0eb437",
+      "art/maps/bach-van-nhai/sprites/rock_top_v2.png": "853c68e38b460e91fffc8e4d621befcffa0c62df747098acfd27a04c4f50bc1e",
+      "art/maps/bach-van-nhai/sprites/seal_scar.png": "f5c1c4e09a544e2fbd617bb0a53db2ae5da9f460b8c91f7261c93deebba955b6",
+      "art/maps/bach-van-nhai/sprites/wet_cliff.png": "dad8e340920bf40668d00fce3488cecac395f9914e5ae950fa24bfc0dc7b7ab1",
+      "art/maps/bach-van-nhai/review/panorama.png": "5a787c63536eae897f8ef8577be9e4ccea0a94702345c830d877240fe1ecc68b",
+      "art/maps/bach-van-nhai/review/terrain-only.png": "47dc44c2187f40284f9c1676c6fcf5b9ac2ac1d1cae9c5011abd666cc1b06e22",
+      "art/maps/bach-van-nhai/review/overview.png": "fd376d6eb6d76c913483cd6f77b392b25795722726b461ff59f7c986083129a7",
+      "art/maps/bach-van-nhai/review/gameplay-west.png": "3025e435d1cd17fb49cac2831f08bcced820fe11c34eae2923f30d3b0b62f7fc",
+      "art/maps/bach-van-nhai/review/gameplay-center.png": "88b3e1fb50eb1e67b922f5e93f6cfac9033684215beda6642cd6321d1eaa0668",
+      "art/maps/bach-van-nhai/review/gameplay-east.png": "2132fab57802d7871211cc94f48e493c4a8654fd625d1d22e83bef011add5811",
+      "art/maps/bach-van-nhai/review/gameplay-zone-entry.png": "caeec8389d8bfe93510a775e13d70f800910dc67a6457ac998d88c48db3b7043",
+      "art/maps/bach-van-nhai/review/gameplay-zone-west.png": "3025e435d1cd17fb49cac2831f08bcced820fe11c34eae2923f30d3b0b62f7fc",
+      "art/maps/bach-van-nhai/review/gameplay-zone-falls.png": "88b3e1fb50eb1e67b922f5e93f6cfac9033684215beda6642cd6321d1eaa0668",
+      "art/maps/bach-van-nhai/review/gameplay-zone-quarry.png": "3e32ba5bdb7a6c8727588e31d4fc4766e3ded3b440abc8e1b47cf9b50a4b6386",
+      "art/maps/bach-van-nhai/review/gameplay-zone-overlook.png": "2132fab57802d7871211cc94f48e493c4a8654fd625d1d22e83bef011add5811",
+      "art/maps/bach-van-nhai/review/gameplay-zone-exit.png": "b31d2c484169e9ad741e00f91484aa4ca4427e12f9e8e27833d552e522a2563a",
+      "art/maps/bach-van-nhai/review/closeup-entry.png": "65083f85952eef3fe4f2ddd79279fd97ba0f3fd0ddaf2e9a93aaaa4f3f24b982",
+      "art/maps/bach-van-nhai/review/closeup-bandit-west.png": "4b263fbebad3640b8215703107b50222c234813ecc7469e43a93b571c564ce42",
+      "art/maps/bach-van-nhai/review/closeup-falls.png": "548277b4880318f73f1fd3a08c04abe45795cfd75bb91ee44616ec29eb891a65",
+      "art/maps/bach-van-nhai/review/closeup-quarry.png": "3ccadc445b8f53c2cb6c9ab5431c49d3e237dee91872bf346ab32f0c55d9e2e4",
+      "art/maps/bach-van-nhai/review/closeup-landmark.png": "e13cda5cbf095155a9f49ebd2a80f4e595452e46774962f966b0eb99e801dbd3",
+      "art/maps/bach-van-nhai/review/closeup-upper-east.png": "a1fb12ec5182fb5e6c5d17d34ca1d8ffeb869a7c30009a29d0a07a8147b15203",
+      "art/maps/bach-van-nhai/review/closeup-exit.png": "2bdd10360410e8b9dad19f6fa78c170203cfda1afe8b4e20254aa90f0c5ac926",
+      "art/maps/bach-van-nhai/review/closeup-cliff-mass.png": "c62e67f12722a3af99a153ad148ae7de9863433422b9e5d6b7889ccd8050181a",
+      "art/maps/bach-van-nhai/review/closeup-overlook-spur.png": "ca1812d61c872793a531ec42c1504c0e2ee4ff9fd78a490a20ef3ec3e89d8062",
+      "art/maps/bach-van-nhai/review/closeup-water-source.png": "ba270ae745f1202052f6dd12bf159f3beb31504026175e97bd5edfbebe4e67a4",
+      "art/maps/bach-van-nhai/review/closeup-water-basin.png": "357e7c52e7bcb9c56eae8389fecc1759f1b7faa04f343c1e30740559378872ea",
+      "art/maps/bach-van-nhai/review/coverage-00.png": "09d37e07565cf58cc7db86882dc65b99ea9d8a82a08c0ededea775b860c78b7a",
+      "art/maps/bach-van-nhai/review/coverage-01.png": "4f29175ef2be8ad844dacf8afb98669a9dacfdfa28e7938b2438176b7bcaf149",
+      "art/maps/bach-van-nhai/review/coverage-02.png": "fa351a56000b5124c1c558c2b9aadc8769414adbd75b7036e13d5a071dd92024",
+      "art/maps/bach-van-nhai/review/coverage-03.png": "4c2cc7af712a84ad0746fb2ce9c917a5c78f9f635c46ae2590f84e36d6021a32",
+      "art/maps/bach-van-nhai/review/coverage-04.png": "75d75c6f7c02156216c5254afc1e8a9ebc4df617385ff83b51ef94c5b4884568",
+      "art/maps/bach-van-nhai/review/coverage-05.png": "f3f081af44462660b366d0f7db0bada47233b9c1f7b75f453a56092923de5839",
+      "art/maps/bach-van-nhai/review/coverage-06.png": "1fc3504748d3c49eeaafeeb6c97a0cf71173b64f8ed93e373bd6f1b0a7ea1b5e",
+      "art/maps/bach-van-nhai/review/coverage-07.png": "9c06062b909853113897f4ec4b420cebdac358666fa2ff041037c5e3e9431c08",
+      "art/maps/bach-van-nhai/review/coverage-08.png": "b3a0ebe47ca024e7d92f841e3244ba2d195b4b70c7967340df6ad3daa39ad742",
+      "art/maps/bach-van-nhai/review/coverage-09.png": "30317369400f18c62f394267d6ac8c9d8585bb30d9c57310c9de632e66c0dbd2",
+      "art/maps/bach-van-nhai/review/coverage-10.png": "d369ef2e940f6b6be61cc478397f8ed53e48accb35ea4cafcd4698a780b3eb13",
+      "art/maps/bach-van-nhai/review/coverage-11.png": "d2739409a5a045041117761a99e052bece21a6e810c614f35653e3d8f3428d3b",
+      "art/maps/bach-van-nhai/review/overlap-h01.png": "ad7560dffb67ca60d002d07a5079ed7132a481e1c428f8bc4aa6ea9b16af4386",
+      "art/maps/bach-van-nhai/review/qa-surfaces-collision-routes.png": "f6313fa5544a09960b1caf4468964aa5bf89f3f776854db8e7f021985684e323",
+      "art/maps/bach-van-nhai/review/qa-mob-spawns.png": "2376e1164bcfbf89f90f7b3e37883d2f78530106c2a1eef4d6e41e38517d877a",
+      "art/maps/bach-van-nhai/review/modules-sheet.png": "b02a8d205915bc6c752666999a6cb1f44478b3236f1eccbe61b8b2b5bc8eb8ce",
+      "art/maps/bach-van-nhai/review/rock-modules.png": "fe213114e45e40098bb90a36ff8808bef332273ac28912c8fe324571e0057058",
+      "art/maps/bach-van-nhai/review/qa-seams.png": "371fb46a99fbc7ae2564fefa6d52b27f000b39bea733e534615b4726af7234cc",
+      "art/maps/bach-van-nhai/review/nso-structural-comparison.png": "57a928327a0042386f9dbc27f44c2caac1bef9e309496c958a9a5691f086e0f5",
+      "art/maps/bach-van-nhai/review/waterfall-flow.gif": "7acf3ba57a8c6845a219fd09c17f9f87fc08c24451f23b20ac3794fdeb89b3a3",
+      "art/maps/bach-van-nhai/review/rock-sample-high.png": "2a70636d7efe58a318292219d09951d685828e7e953ce0b1ebcca7b54974a67f",
+      "art/maps/bach-van-nhai/review/rock-sample-overlap.png": "a158bf2edad6d589d7b2fff407f0d8ea6e14990ad0b1c7023d67e3c13f49f490",
+      "art/maps/bach-van-nhai/review/rock-sample-transition.png": "36fb60d2d4999372255498b69022205ed0102f222b72c98349edd236759b3b12",
+      "art/maps/bach-van-nhai/review/rock-reference-comparison.png": "3e23a98f0f42f97b101a0face80db44a979918263bc987693d960237500aa24e",
+      "art/maps/bach-van-nhai/review/review01-polish02.png": "a9da492f1e9edd37c782c158c1eeaadddfd32de11d6fe770fdbbc913b6a80587",
+      "art/maps/bach-van-nhai/review/rock-before-after.png": "37715a5f035c456c163aff478239adfa0baf63b20367872507a4ef95c1f9453f"
+    },
+    "samples": [
+      {
+        "id": "falls",
+        "rect_px": [
+          7488,
+          1440,
+          1920,
+          1440
+        ],
+        "actors_px": [
+          [
+            8136,
+            2520
+          ]
+        ]
+      },
+      {
+        "id": "overlap",
+        "rect_px": [
+          2736,
+          1872,
+          1920,
+          1440
+        ],
+        "actors_px": [
+          [
+            3816,
+            2160
+          ],
+          [
+            3816,
+            2880
+          ]
+        ]
+      },
+      {
+        "id": "east",
+        "rect_px": [
+          14328,
+          1440,
+          1920,
+          1440
+        ],
+        "actors_px": [
+          [
+            15480,
+            1800
+          ]
+        ]
+      }
+    ],
+    "not_implemented": [
+      "whole-map Final Polish03 artwork replacement",
+      "Polish03 waterfall refinement",
+      "Polish03 background refinement"
+    ],
+    "runtime": "PENDING_NOT_IMPORTED",
+    "unrefined_board": "art-source/maps/bach-van-nhai/polish03-unrefined.png",
+    "unrefined_board_sha256": "7c7d08e23019249abac37318c0c8a77fa6b1fe137d40118b63f800909486dad7",
+    "material_refinement": {
+      "scope": "face interiors and local large_boulder only",
+      "mass_recipe_unchanged": true,
+      "canonical_artwork_unchanged": true,
+      "pixel_grid_px": 3,
+      "comparison_versions": [
+        "Review01",
+        "Polish02",
+        "Polish03 initial",
+        "Polish03 refined"
+      ],
+      "nso_research": [
+        "023",
+        "069",
+        "037",
+        "068",
+        "072",
+        "025",
+        "013",
+        "071",
+        "015",
+        "024",
+        "006",
+        "020"
+      ]
+    },
+    "mass_geometry_sha256": {
+      "geology_field_0": "aaeeaf0bb8ff2b34f19c64fde87f18c0f6cace036f93fcf8a1ecac92329fb776",
+      "geology_field_1": "715f384076ad72b14ede19a9cafc894c0d3f9a98683e4fdb5bf0328b4ba2f5e2",
+      "geology_field_2": "bc14a2c58d9c6e3a0b9cb5bfcf4096197eaae0fbb93fc44749a523e8e23ed108",
+      "geology_field_3": "08b31c31e264a4c7df7fa0f53944c4a060e1d884df2fbf2aacb4d25ec587f47a",
+      "geology_field_4": "c66293c8bc9b95746e4ae7b996699cbe998697278a6841a4f6d80b80c8f2788b"
+    },
+    "candidate_module_location": "review/polish03-modules/"
+  }
+}

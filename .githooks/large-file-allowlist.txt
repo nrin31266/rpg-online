@@ -9,3 +9,8 @@ art-source/references/nso/ui/manifest.json
 # Authored full-map tilemap scenes for the local movement/combat probes.
 apps/client-unity/Assets/Probes/CharacterBamboo/CharacterBambooMovement.unity
 apps/client-unity/Assets/Probes/CharacterBamboo/CharacterMajoCombat.unity
+# Approved map layout data required to rebuild the eight-map artwork milestone.
+art/maps/truc-anh-lam/layout.json
+art/maps/bach-van-nhai/layout.json
+art/maps/xich-nham-coc/layout.json
+art/maps/co-an-cam-dia/layout.json

@@ -1,0 +1,735 @@
+{
+  "version": "bach-van-nhai-approved-v1",
+  "status": "APPROVED_ARTWORK",
+  "reviewer": "Người dùng",
+  "approved_date": "2026-11-29",
+  "approved_from": "Polish03 refined / 9 rock modules at 29 placements",
+  "approval_scope": "Environment artwork and map presentation only; mob slots, surfaces/collision and gameplay remain proposals, Unity/runtime not validated",
+  "dimensions_px": [
+    17280,
+    4032
+  ],
+  "ppu": 96,
+  "layout_sha256": "9515e2235c5676f22dac0995b01245f6f4f2e06d47601725240ee09ccd8eed8f",
+  "scene_sha256": "3e121a5cfdbd0c23095cfdd029548f875be3cbc8a526704e3f76d21b9fd883c9",
+  "panorama_sha256": "eba3ae28c69d8e36e7994aba040c530b38c316b806bfd7e8eafa89373fb9909f",
+  "panorama_rgba_sha256": "3bc5d6f42226f3d1e2291934fbc20f88498248e404aa8fa20f08770679060773",
+  "artwork_records": {
+    "geology_field_0": {
+      "path": "art/maps/bach-van-nhai/sprites/geology_field_0.png",
+      "sha256": "a01963633a4b4f155845863d70508a923ba2d4b9fe1f102f31fb67a3c9ca9d4a",
+      "size_px": [
+        3456,
+        3024
+      ],
+      "anchor_px": [
+        1728,
+        3024
+      ],
+      "bbox_px": [
+        0,
+        0,
+        3456,
+        3024
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "geology_field_1": {
+      "path": "art/maps/bach-van-nhai/sprites/geology_field_1.png",
+      "sha256": "8cf6f5aa755ae6dd71d1e06e8074f85fe756c24c98650ba60da58f8eba82c5e9",
+      "size_px": [
+        3456,
+        3024
+      ],
+      "anchor_px": [
+        1728,
+        3024
+      ],
+      "bbox_px": [
+        0,
+        0,
+        3456,
+        3024
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "geology_field_2": {
+      "path": "art/maps/bach-van-nhai/sprites/geology_field_2.png",
+      "sha256": "91c445e811b0ac2d226a60b111076d7c232651ee24a379f0fa5f792e37fbab7d",
+      "size_px": [
+        3456,
+        3024
+      ],
+      "anchor_px": [
+        1728,
+        3024
+      ],
+      "bbox_px": [
+        0,
+        0,
+        3456,
+        3024
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "geology_field_3": {
+      "path": "art/maps/bach-van-nhai/sprites/geology_field_3.png",
+      "sha256": "2b940bc1a99f9f02a911a7de25f8154044efc3fd94fec29c49aa5990fa5b4733",
+      "size_px": [
+        3456,
+        3024
+      ],
+      "anchor_px": [
+        1728,
+        3024
+      ],
+      "bbox_px": [
+        0,
+        0,
+        3456,
+        3024
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "geology_field_4": {
+      "path": "art/maps/bach-van-nhai/sprites/geology_field_4.png",
+      "sha256": "60742d0343cd67912939c449110bb6f36c4c8f5ac3f5be9aeb72448f41abae2c",
+      "size_px": [
+        3456,
+        3024
+      ],
+      "anchor_px": [
+        1728,
+        3024
+      ],
+      "bbox_px": [
+        0,
+        0,
+        3456,
+        3024
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "cliff_mass_0": {
+      "path": "art/maps/bach-van-nhai/sprites/cliff_mass_0.png",
+      "sha256": "8530a97d25caca13a8113ed16247ce37d9c8f663ac290bfd534d2dac11a29d59",
+      "size_px": [
+        1296,
+        1296
+      ],
+      "anchor_px": [
+        648,
+        1296
+      ],
+      "bbox_px": [
+        6,
+        66,
+        1122,
+        1182
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "cliff_mass_1": {
+      "path": "art/maps/bach-van-nhai/sprites/cliff_mass_1.png",
+      "sha256": "8814950a5e0b418690501cef8e0201cf1a970367a6e7ad3f580be802fe84fc6e",
+      "size_px": [
+        1008,
+        1728
+      ],
+      "anchor_px": [
+        504,
+        1728
+      ],
+      "bbox_px": [
+        15,
+        96,
+        732,
+        1548
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "cliff_mass_2": {
+      "path": "art/maps/bach-van-nhai/sprites/cliff_mass_2.png",
+      "sha256": "bbf00e21b3c5a3963a6b0955d93ae9c37df1542bf491708b72814d5ee015bd78",
+      "size_px": [
+        1728,
+        1008
+      ],
+      "anchor_px": [
+        864,
+        1008
+      ],
+      "bbox_px": [
+        0,
+        141,
+        1422,
+        957
+      ],
+      "collision": "none; layout proposal owns collision"
+    },
+    "large_boulder": {
+      "path": "art/maps/bach-van-nhai/sprites/large_boulder.png",
+      "sha256": "3a0908db9fb884fdd8a02e65601ae6a6d4d6fb0380a4dd0a367b6576a162739b",
+      "size_px": [
+        648,
+        360
+      ],
+      "anchor_px": [
+        324,
+        360
+      ],
+      "bbox_px": [
+        9,
+        12,
+        642,
+        360
+      ],
+      "collision": "none; layout proposal owns collision"
+    }
+  },
+  "rock_material": {
+    "module_names": [
+      "geology_field_0",
+      "geology_field_1",
+      "geology_field_2",
+      "geology_field_3",
+      "geology_field_4",
+      "cliff_mass_0",
+      "cliff_mass_1",
+      "cliff_mass_2",
+      "large_boulder"
+    ],
+    "placements": [
+      {
+        "collection": "geology_fields",
+        "index": 0,
+        "asset": "geology_field_0",
+        "xy_px": [
+          0,
+          1008
+        ]
+      },
+      {
+        "collection": "geology_fields",
+        "index": 1,
+        "asset": "geology_field_1",
+        "xy_px": [
+          3456,
+          1008
+        ]
+      },
+      {
+        "collection": "geology_fields",
+        "index": 2,
+        "asset": "geology_field_2",
+        "xy_px": [
+          6912,
+          1008
+        ]
+      },
+      {
+        "collection": "geology_fields",
+        "index": 3,
+        "asset": "geology_field_3",
+        "xy_px": [
+          10368,
+          1008
+        ]
+      },
+      {
+        "collection": "geology_fields",
+        "index": 4,
+        "asset": "geology_field_4",
+        "xy_px": [
+          13824,
+          1008
+        ]
+      },
+      {
+        "collection": "material_placements",
+        "index": 0,
+        "asset": "cliff_mass_1",
+        "xy_px": [
+          1944,
+          2448
+        ]
+      },
+      {
+        "collection": "material_placements",
+        "index": 1,
+        "asset": "cliff_mass_0",
+        "xy_px": [
+          2952,
+          3024
+        ]
+      },
+      {
+        "collection": "material_placements",
+        "index": 2,
+        "asset": "cliff_mass_2",
+        "xy_px": [
+          3456,
+          2520
+        ]
+      },
+      {
+        "collection": "material_placements",
+        "index": 3,
+        "asset": "cliff_mass_0",
+        "xy_px": [
+          4464,
+          3168
+        ]
+      },
+      {
+        "collection": "material_placements",
+        "index": 4,
+        "asset": "cliff_mass_1",
+        "xy_px": [
+          6192,
+          2592
+        ]
+      },
+      {
+        "collection": "material_placements",
+        "index": 5,
+        "asset": "cliff_mass_2",
+        "xy_px": [
+          7056,
+          2016
+        ]
+      },
+      {
+        "collection": "material_placements",
+        "index": 6,
+        "asset": "cliff_mass_1",
+        "xy_px": [
+          7848,
+          2592
+        ]
+      },
+      {
+        "collection": "material_placements",
+        "index": 7,
+        "asset": "cliff_mass_0",
+        "xy_px": [
+          8928,
+          2952
+        ]
+      },
+      {
+        "collection": "material_placements",
+        "index": 8,
+        "asset": "cliff_mass_2",
+        "xy_px": [
+          9936,
+          3096
+        ]
+      },
+      {
+        "collection": "material_placements",
+        "index": 9,
+        "asset": "cliff_mass_0",
+        "xy_px": [
+          11088,
+          3024
+        ]
+      },
+      {
+        "collection": "material_placements",
+        "index": 10,
+        "asset": "cliff_mass_1",
+        "xy_px": [
+          12240,
+          2664
+        ]
+      },
+      {
+        "collection": "material_placements",
+        "index": 11,
+        "asset": "cliff_mass_2",
+        "xy_px": [
+          12888,
+          2664
+        ]
+      },
+      {
+        "collection": "material_placements",
+        "index": 12,
+        "asset": "cliff_mass_0",
+        "xy_px": [
+          14040,
+          2880
+        ]
+      },
+      {
+        "collection": "material_placements",
+        "index": 13,
+        "asset": "cliff_mass_1",
+        "xy_px": [
+          14832,
+          2016
+        ]
+      },
+      {
+        "collection": "material_placements",
+        "index": 14,
+        "asset": "cliff_mass_2",
+        "xy_px": [
+          15480,
+          2448
+        ]
+      },
+      {
+        "collection": "material_placements",
+        "index": 15,
+        "asset": "cliff_mass_0",
+        "xy_px": [
+          16200,
+          3096
+        ]
+      },
+      {
+        "collection": "material_placements",
+        "index": 19,
+        "asset": "cliff_mass_2",
+        "xy_px": [
+          3240,
+          2232
+        ]
+      },
+      {
+        "collection": "material_placements",
+        "index": 20,
+        "asset": "cliff_mass_0",
+        "xy_px": [
+          5328,
+          2736
+        ]
+      },
+      {
+        "collection": "material_placements",
+        "index": 21,
+        "asset": "cliff_mass_1",
+        "xy_px": [
+          9144,
+          2232
+        ]
+      },
+      {
+        "collection": "material_placements",
+        "index": 22,
+        "asset": "cliff_mass_2",
+        "xy_px": [
+          12456,
+          1800
+        ]
+      },
+      {
+        "collection": "material_placements",
+        "index": 23,
+        "asset": "cliff_mass_0",
+        "xy_px": [
+          13896,
+          2232
+        ]
+      },
+      {
+        "collection": "material_placements",
+        "index": 24,
+        "asset": "cliff_mass_2",
+        "xy_px": [
+          15408,
+          1872
+        ]
+      },
+      {
+        "collection": "placements",
+        "index": 25,
+        "asset": "large_boulder",
+        "xy_px": [
+          3750,
+          2520
+        ]
+      },
+      {
+        "collection": "placements",
+        "index": 26,
+        "asset": "large_boulder",
+        "xy_px": [
+          366,
+          3096
+        ]
+      }
+    ]
+  },
+  "input_sha256": {
+    "art-source/maps/thanh-truc-vien/renderer.py": "382585ab94347ebbf0ff39a7c410364359ee85f80491598a9c58dd6e90dba000",
+    "art-source/maps/truc-anh-lam/renderer.py": "9cf8e931e501d63b5f6d606c3e6a8e7387d3bf218c205249e73628bb4b3d6035",
+    "art-source/maps/van-khe-thon/draw.py": "1cedf157f40beebda6a88428e386945cbe80f5eb03eefa065fb7c500cde99029",
+    "art-source/maps/van-khe-thon/renderer.py": "15bc8f77b8e6fe993629cbdc33c48a62f03aa7527f79c198be9a6c25bf57e9c8",
+    "art/characters/player/heads/h01-idle.png": "7e3fe24f4077785b5fcd666eb22efd3a09d123ae12bc8450496a8f7f2a375ab4",
+    "art/characters/player/vo-phuc/atlas.json": "3c89794d16488aad87645ace835af4512f652027ca4d03ad3c30d779801e50ec",
+    "art/characters/player/vo-phuc/body-atlas.png": "80d31f2a8b4e897ac5023b8bbb4f83f770f553b11754dc7fdae798209379dc13",
+    "art/maps/bach-van-nhai/sprites/camp_awning.png": "2fd49881259ebbb9935ea98942bad2e3fe78c38885d4e1babb233599270327cb",
+    "art/maps/bach-van-nhai/sprites/chisel_marks.png": "9d14e801cf82459b631e64bf25472cb2f299e55c68fc7107ce56546931da47bb",
+    "art/maps/bach-van-nhai/sprites/cliff_mass_0.png": "8530a97d25caca13a8113ed16247ce37d9c8f663ac290bfd534d2dac11a29d59",
+    "art/maps/bach-van-nhai/sprites/cliff_mass_1.png": "8814950a5e0b418690501cef8e0201cf1a970367a6e7ad3f580be802fe84fc6e",
+    "art/maps/bach-van-nhai/sprites/cliff_mass_2.png": "bbf00e21b3c5a3963a6b0955d93ae9c37df1542bf491708b72814d5ee015bd78",
+    "art/maps/bach-van-nhai/sprites/cliff_pine_0.png": "75e2c90b8c681adec9fdc2d6044559e627956a0788767690f1cb8b8d6c6dd0ca",
+    "art/maps/bach-van-nhai/sprites/cliff_pine_1.png": "2ca593b4540e117b4e437cff09db22e57e7fd78f4b5880893e3d33e11ec06311",
+    "art/maps/bach-van-nhai/sprites/cliff_pine_2.png": "97012f7154c34e232c294c8fc7f06b5cbe30b7fdb53adef8506c929adfb73851",
+    "art/maps/bach-van-nhai/sprites/cloud_bank_0.png": "6b6976c73bae30611868342f4fdd366d07311e7f471c70aff1e6c24a147516dd",
+    "art/maps/bach-van-nhai/sprites/cloud_bank_1.png": "3d56c617c811ad6031e2b7b4650fd18e0d50cd38b5f408ceba1c04083288048a",
+    "art/maps/bach-van-nhai/sprites/cloud_bank_2.png": "928ec938347c03762f319ac5f0af75f3576e4399a1c80bff5e37defad0ebeec0",
+    "art/maps/bach-van-nhai/sprites/cloud_bank_3.png": "014ec1b2673cdc7b5087ec79fe537d7c02f48a1e64414ec2c8afd0c5e4b6cab5",
+    "art/maps/bach-van-nhai/sprites/cloud_bank_4.png": "9913de1e1b405f864fde9ec731c7bfbea22e8a79185bd602162e5ec13b9fdc05",
+    "art/maps/bach-van-nhai/sprites/cloud_sea.png": "fd98cbcbe48f799f981a5e92b78f04de61710e541fb6e129275dd3f957830638",
+    "art/maps/bach-van-nhai/sprites/fall_headwall.png": "2d19d3d07ab91b0d624b267d4a207f68b92fba6e4068bbff9ba03392c341ec39",
+    "art/maps/bach-van-nhai/sprites/falls_body_0.png": "ca1f0b2613688dc142cff4d4e9c4b247f141d0a719722f65038be9eb2813d9a0",
+    "art/maps/bach-van-nhai/sprites/falls_body_1.png": "c25c3ff0336ece51006759b7ab6b6d1b666e4331ed9744487076c52d1d8bb553",
+    "art/maps/bach-van-nhai/sprites/falls_body_2.png": "15d27eb7bcd3eb17c7b601ed65b41764c00d9f6cb85966f75705953702ef2c4d",
+    "art/maps/bach-van-nhai/sprites/falls_body_3.png": "315fcbf6cb39aea1cddd11e2e10ca9ccbac88c8ff901ba811e8c0142abc761e9",
+    "art/maps/bach-van-nhai/sprites/falls_body_s1_0.png": "05623511dd625cd8e8cdcd48bbda983f24410aba92242fe43f1e3b057098266f",
+    "art/maps/bach-van-nhai/sprites/falls_body_s1_1.png": "bd619f9ea24a2363fcdfa3f6aad340ca4c42564b9f24a1bf2df08222cb87369e",
+    "art/maps/bach-van-nhai/sprites/falls_body_s1_2.png": "cb730b9620ab02665e8544a0b854872a6b33bee00515d996e1eec1fa73a7bc4b",
+    "art/maps/bach-van-nhai/sprites/falls_body_s1_3.png": "c65bfc301a237b4634fcf92b2a2fd70a5ecf4067ac9d7e21e5d0ab0be2430a89",
+    "art/maps/bach-van-nhai/sprites/falls_body_s2_0.png": "fce28f280bc3e24a173e36b1de44e6f446ec7a6e7cfd0ccf2912bfc98d85053e",
+    "art/maps/bach-van-nhai/sprites/falls_body_s2_1.png": "9708cb067c6e7fb1b64d6e639576c694799248b171368613b43c0ffc4b59874c",
+    "art/maps/bach-van-nhai/sprites/falls_body_s2_2.png": "5cd61f3455d23c42e56eb29806adcf5f0fd0526ba2e9a24f117a5c1e402a2193",
+    "art/maps/bach-van-nhai/sprites/falls_body_s2_3.png": "ce23837cf635a5589083c79d17c32d8256cd5b71b1997fa8c7cc06cb731022af",
+    "art/maps/bach-van-nhai/sprites/falls_foot_0.png": "b8c23708b6bd5f67801c7776fc0f310ea86c276ccda13861b0d0a68f629a5bc5",
+    "art/maps/bach-van-nhai/sprites/falls_foot_1.png": "d8317178f4a7d0a59d807e9564f5d50dfeeb6ed4f27ee92a5a201995c27b7fce",
+    "art/maps/bach-van-nhai/sprites/falls_foot_2.png": "d995f362565a1c624097ff482a57dd92bc9421430c53e40474cd569138485b87",
+    "art/maps/bach-van-nhai/sprites/falls_foot_3.png": "ff3f66491fa609609afb2b93d44d7db1dfe5c3a0b013c4b1071a15f2685dcffb",
+    "art/maps/bach-van-nhai/sprites/falls_impact_0.png": "3119469e5e26dda24e63f2625df42b8bfc2c38e286dd5d54b2415505a8d11913",
+    "art/maps/bach-van-nhai/sprites/falls_impact_1.png": "d936e8dbea0bc08143da41483504ae0997eb74b5a5254f7afcfa0eebdcb129b0",
+    "art/maps/bach-van-nhai/sprites/falls_impact_2.png": "8eb1829a41af08b29e02dc30d5c681f9372a9a191914c6acadd4792d13e6f055",
+    "art/maps/bach-van-nhai/sprites/falls_impact_3.png": "43888bbd33a013915d4edb3fcd2db2275559f07172da74acc8c6ffda19c0b18c",
+    "art/maps/bach-van-nhai/sprites/falls_top_0.png": "4bf8cec037443d0c989215ba31f050b4792aa716a26d2046477aa6c34524536f",
+    "art/maps/bach-van-nhai/sprites/falls_top_1.png": "ed849795dd4f15b09a84e31c2eaa07935faea8f72d71e59d165fd8342aff732d",
+    "art/maps/bach-van-nhai/sprites/falls_top_2.png": "b345a2dceb09db6bb3d1110b8bb4e970696b40b28ab230b644f8f3c98136feb7",
+    "art/maps/bach-van-nhai/sprites/falls_top_3.png": "e464a116ce20fdf2bfc40a7fcc75d5c5635519b4fdccaf55610f257b960a07ca",
+    "art/maps/bach-van-nhai/sprites/forest_rock_transition.png": "a0d634bc1d7c03e4aa90669a767e526044229f4d2776b4fbb7cb44e14b2144d8",
+    "art/maps/bach-van-nhai/sprites/geology_field_0.png": "a01963633a4b4f155845863d70508a923ba2d4b9fe1f102f31fb67a3c9ca9d4a",
+    "art/maps/bach-van-nhai/sprites/geology_field_1.png": "8cf6f5aa755ae6dd71d1e06e8074f85fe756c24c98650ba60da58f8eba82c5e9",
+    "art/maps/bach-van-nhai/sprites/geology_field_2.png": "91c445e811b0ac2d226a60b111076d7c232651ee24a379f0fa5f792e37fbab7d",
+    "art/maps/bach-van-nhai/sprites/geology_field_3.png": "2b940bc1a99f9f02a911a7de25f8154044efc3fd94fec29c49aa5990fa5b4733",
+    "art/maps/bach-van-nhai/sprites/geology_field_4.png": "60742d0343cd67912939c449110bb6f36c4c8f5ac3f5be9aeb72448f41abae2c",
+    "art/maps/bach-van-nhai/sprites/large_boulder.png": "3a0908db9fb884fdd8a02e65601ae6a6d4d6fb0380a4dd0a367b6576a162739b",
+    "art/maps/bach-van-nhai/sprites/low_juniper.png": "c5d8614251f9752bfb14b15016e7b37b49322c70b172e8c8eff195b4cbc1424b",
+    "art/maps/bach-van-nhai/sprites/mountain_grass_0.png": "d99fafc923d4d7afaf25e6b8602e76f3e395b1bdecebd2c1b2879c4df4478292",
+    "art/maps/bach-van-nhai/sprites/mountain_grass_1.png": "bed8fd21aa53c166db836cfd3d2beb69ccaf5a6ecea4a6edcdc05c5a4794346a",
+    "art/maps/bach-van-nhai/sprites/mountain_scree.png": "6ab834fc238d585338c95aa1bb5b067b4882c80d469c3c69f57048ba4dc599d6",
+    "art/maps/bach-van-nhai/sprites/ochre_seams.png": "91cb579f10499d6d7687b908b29583da87b17730ba4234bedefa5af7e90699fc",
+    "art/maps/bach-van-nhai/sprites/ridge_0.png": "acf58eb846128b26516ab929fb2f7fb90bccae900ff8e7562e3a2e1146f9d994",
+    "art/maps/bach-van-nhai/sprites/ridge_1.png": "0a6f41ca4602d9608c275050b8a7b6e25b383f105f401c5227dabed87dbd647a",
+    "art/maps/bach-van-nhai/sprites/ridge_2.png": "21ec326944bc805bbd5001b5bde5d6b3bbce4ccdc4dae6033237c406c12a09f2",
+    "art/maps/bach-van-nhai/sprites/ridge_3.png": "0b8fb6bc132e1c6ea36eab6779eda14d0edc634c1ccfdd93a42bce38e2d9a24c",
+    "art/maps/bach-van-nhai/sprites/ridge_4.png": "e2fa44305caed27dcadb7398d435ba87fe2a00506d1f51380ddea3056e17b9e8",
+    "art/maps/bach-van-nhai/sprites/ridge_5.png": "d1506475429263e431340873b336e76703f57a3ecbec00d0997ac1d8f6601036",
+    "art/maps/bach-van-nhai/sprites/ridge_6.png": "4aba2f3504bae0a19ee0f195c35ff7324211ce575b71e5ed75491c8df2694ed4",
+    "art/maps/bach-van-nhai/sprites/ridge_7.png": "0ac1cd2858a164703ec32d3c6145dbedaeb1aea6ff3b97e2ffbba18ff692f4db",
+    "art/maps/bach-van-nhai/sprites/ridge_8.png": "b67a5153e799db232168f76c271d984c538b2ad4baf82dccafeeacc1ddf9861b",
+    "art/maps/bach-van-nhai/sprites/ridge_9.png": "9c51570083842389240b84d07191b6514d2784acb50b7e363a34f6fcf90d2213",
+    "art/maps/bach-van-nhai/sprites/rock_body_0.png": "a1443092c16207242493bf4fdc3bfeb77071dd4b53e0f831afbb057d0c41df0f",
+    "art/maps/bach-van-nhai/sprites/rock_body_1.png": "23d3b9161bfe75d9e0448cbb9c2fe870d970378db808f58345d58b87b0a24f25",
+    "art/maps/bach-van-nhai/sprites/rock_body_2.png": "7cf157eb6f03378333c4a54d8e0198e8adfb9190aea4a28d8a3f813cc7b96d64",
+    "art/maps/bach-van-nhai/sprites/rock_bottom_middle.png": "823ba890e4d630ef123cbad835fd25a15dbd8b62b528505473c8109734d626ac",
+    "art/maps/bach-van-nhai/sprites/rock_left.png": "22de5828a3f588cd301fb8f85ed53d659c30d260b10c318e31f47ab1fc042934",
+    "art/maps/bach-van-nhai/sprites/rock_lower_cap_0.png": "884dce9d54b8cac8d2eccbf6e7cd50ef1431c9deb1b0072011b3b95d6ed4b44e",
+    "art/maps/bach-van-nhai/sprites/rock_lower_cap_1.png": "bb7b27d70d7914889e9354b83b3db12c2f137d5ee427b9c8f52b9d90dfa503ba",
+    "art/maps/bach-van-nhai/sprites/rock_lower_cap_2.png": "cf46a8fa29da2ee1a05174f91968ad38e8489fccd2635e71de70d9b1ff8a275f",
+    "art/maps/bach-van-nhai/sprites/rock_right.png": "b01f52ba8794a8aafbce5950789182344a52733d2fa5bd9e9bc2260a212d87de",
+    "art/maps/bach-van-nhai/sprites/rock_top_left.png": "3038a7a8f2ee47952f3d64fa9a48cf939a0906bdf7776f2671d7aba1da6bf302",
+    "art/maps/bach-van-nhai/sprites/rock_top_middle.png": "d4a237cd79a84c534896245b88afd92ae2cc663a7aa87e7d8622cf49d59a8a96",
+    "art/maps/bach-van-nhai/sprites/rock_top_right.png": "4fef2035c8964cd8f5ed44ec0574f9f4811ea37a39ee9769bb4342586c7680a7",
+    "art/maps/bach-van-nhai/sprites/rock_top_v1.png": "588dc542ec7d0fc1d05385a1068cd35997628363ae51c35b5d4bd4bfbc0eb437",
+    "art/maps/bach-van-nhai/sprites/rock_top_v2.png": "853c68e38b460e91fffc8e4d621befcffa0c62df747098acfd27a04c4f50bc1e",
+    "art/maps/bach-van-nhai/sprites/seal_scar.png": "f5c1c4e09a544e2fbd617bb0a53db2ae5da9f460b8c91f7261c93deebba955b6",
+    "art/maps/bach-van-nhai/sprites/wet_cliff.png": "dad8e340920bf40668d00fce3488cecac395f9914e5ae950fa24bfc0dc7b7ab1",
+    "art/maps/forest-kit-01/tiles/earth_bottom_left.png": "a44f75330fb587c3b214a67b1a7eda7fd8772a2d5cbf9be196d8dfb6de8b3801",
+    "art/maps/forest-kit-01/tiles/earth_bottom_middle.png": "1206cbdb71ee1cd042d0c3092aac15b27b2695ecb5868587db5064bf4c318404",
+    "art/maps/forest-kit-01/tiles/earth_middle_left.png": "29202b88bc1b336108ccdb1a23456ba9b6e7e22f7065cc5c60ee69d1095460a0",
+    "art/maps/forest-kit-01/tiles/earth_middle_middle.png": "b26768b299726509acee32ae4d27a34ef09b3b953b5f205f932d7c8eef768bcd",
+    "art/maps/forest-kit-01/tiles/earth_middle_middle_v2.png": "6e9b41603361430440f2749d31faa82a4c8ab57ba1c1ce2e23569838fbfc8cd0",
+    "art/maps/forest-kit-01/tiles/earth_middle_middle_v3.png": "7de729706fdcc808467de4eca7d253c7eef21cb555ab31edfe3196c9012cc8ae",
+    "art/maps/forest-kit-01/tiles/earth_top_left.png": "2c371243d76216a3e482d68993c61b50fe163e6ff42d68ce2779c9a5a5fa11c2",
+    "art/maps/forest-kit-01/tiles/earth_top_middle.png": "19a99defaaef056b63102be8a45e994fd09615aacef2a8d079dc5a44171ad160",
+    "art/maps/forest-kit-01/tiles/earth_top_middle_v2.png": "64a2a8acbe76c2b93b7cbd394530c056d038633b3d65ad73cd68767cc15792f7",
+    "art/maps/forest-kit-01/tiles/earth_top_middle_v3.png": "a34be7b47c63cc52069ae32948f5e5a22d4037577a0485c0b4c2736c9fcd2e34",
+    "art/maps/truc-anh-lam/sprites/bamboo_young.png": "7f027de9a3e4bc4a78fb07a3cfb6a4b1a303f9aa3b8dba2daa5ee563d02ab6a0",
+    "art/maps/truc-anh-lam/sprites/moss_rocks.png": "2c616cae14412983306ace902930683207305cd218782e57e186f268777742da",
+    "art/maps/truc-anh-lam/sprites/root_fan.png": "ef0ce07b3ed820665be01ce728f330940b88eba1f8ef24a7e22b51b40bc9703c",
+    "art/maps/van-khe-thon/sprites/carrying_baskets.png": "b5c7d9799e5bd0fd4187deeb07d6a5dbf271a3e0ab5bb87bf214b485886659bd",
+    "art/maps/van-khe-thon/sprites/crate.png": "3b91100a56c93d87dc40f8584d408297c8f8f1575946a3f9d1c14b365752cb75",
+    "art/maps/van-khe-thon/sprites/firewood.png": "45289156622b43a05ab455a855295a7da1ad7cf72ecfda613a8a02e3ea447e62",
+    "art/mods/134/sprites/134_hl_0.png": "ff02636fcdf75ed4ea6684be258f4a9508db822a66a943d35433f3787d5d601e"
+  },
+  "locked_outputs": {
+    "art/maps/bach-van-nhai/review/closeup-bandit-west.png": "f87abfd84153a1ceed07dc27c0cb38e6d57076257378d0bd85830309a6f52c3a",
+    "art/maps/bach-van-nhai/review/closeup-cliff-mass.png": "0365b6a7bf46e9ca4d59f5ce4376dbebb94954d946da4fe5c0e2f17fec01e8fd",
+    "art/maps/bach-van-nhai/review/closeup-entry.png": "6c94b354b0593866ad891ccfdff05f37a90459c75ce74ed32a5bb6ad66693b1b",
+    "art/maps/bach-van-nhai/review/closeup-exit.png": "18f5ef6bb1fdef44e95b8a3fa1566f16c6a8e1470cc04e7dc9b64ba247ae622e",
+    "art/maps/bach-van-nhai/review/closeup-falls.png": "7f3b8012bda17b81699314e8766a10e5d2242f4814d98379cc6e23a1552d26e2",
+    "art/maps/bach-van-nhai/review/closeup-landmark.png": "81a40c7621bed6267dafbc2520d347023cc21fd818d64f62c15cc115325cc6d9",
+    "art/maps/bach-van-nhai/review/closeup-overlook-spur.png": "eb2dbcb26c04b595a659944c15682d8f0400471634cc52cbde7b549dfe90d51a",
+    "art/maps/bach-van-nhai/review/closeup-quarry.png": "9c3264c2ee675c19b7fef4a4a8eea6c6a6baf94e1f97ffe330c86d17a05a0f35",
+    "art/maps/bach-van-nhai/review/closeup-upper-east.png": "fa5f81762a8e2e9533f18175277ef47c50abaf02bdf52d1547ae364a066f4685",
+    "art/maps/bach-van-nhai/review/closeup-water-basin.png": "72b90519f010e50e5cbda75d53504b87779cb1a26c5247037739238f9486c93c",
+    "art/maps/bach-van-nhai/review/closeup-water-source.png": "68fa9d165290ea9238502eabbea31aa04ffd6d80e3243327262f4de3d8bf394c",
+    "art/maps/bach-van-nhai/review/gameplay-center.png": "64fd380b1387ddd738b969850cd2ebbf93c565e561227e56d06ac8f63f468f0f",
+    "art/maps/bach-van-nhai/review/gameplay-east.png": "27b34ed5f5864c933d15f8a860ce3276cce02aec271d244f8a5af2cf5b977151",
+    "art/maps/bach-van-nhai/review/gameplay-west.png": "12aa9f1b728aff752a578f5b7af2f6afe23655ce2b61d89368f8df1bbeeedb5a",
+    "art/maps/bach-van-nhai/review/gameplay-zone-entry.png": "40923a5be3981f66bdcfc7d7fc5b820277590be22936a7f4b79a3c376ec3068b",
+    "art/maps/bach-van-nhai/review/gameplay-zone-exit.png": "af12dabcc8e8ce3c2619e8275c3e7e6eb9b72dbe7c27886cb55e7c6cbd397160",
+    "art/maps/bach-van-nhai/review/gameplay-zone-quarry.png": "c16402348cc9cf36c7823b669a85f9cf295f662d1fb50d7bc2ca87ba56f0f0e8",
+    "art/maps/bach-van-nhai/review/modules-sheet.png": "9b6cded04b67e3751cb77b7d324609d941e9ab33bb6e485d11f0b0ba24fac138",
+    "art/maps/bach-van-nhai/review/overlap-h01.png": "9cfdf99c1b853ccae58b55c4dda8eebdd95ffa0676b867e3fa88d9866c141960",
+    "art/maps/bach-van-nhai/review/overview.png": "cdb22e88bab2269e912de9e67b88db8a078f5a3caec4e362b7cbc49819a9e7a6",
+    "art/maps/bach-van-nhai/review/panorama.png": "eba3ae28c69d8e36e7994aba040c530b38c316b806bfd7e8eafa89373fb9909f",
+    "art/maps/bach-van-nhai/review/qa-mob-spawns.png": "d201193ecce34e265d94d83c3a84d92b93da4c1ac91d138eeb39e2fc2efc2819",
+    "art/maps/bach-van-nhai/review/qa-seams.png": "c7d282e09681d9d85c1c1eb054026adc15298c142c9d61b0d26e9ac2cefa2549",
+    "art/maps/bach-van-nhai/review/qa-surfaces-collision-routes.png": "fb0629162dfd73898e49645afc118710c6e27e6a3d99f05d6f0b0dbec9b75fc4",
+    "art/maps/bach-van-nhai/review/rock-modules.png": "63ec28ad4f63ec68ee3476a894361a81332636cdf715afdc2f3134a891d3a090",
+    "art/maps/bach-van-nhai/review/terrain-only.png": "e2563ed4b73104c36958099b6066529c04637357cd2b35bfea8fda73fc8d86b4",
+    "art/maps/bach-van-nhai/review/waterfall-flow.gif": "6d60d382996758668aff6a35c39ef1acdd71714b8da53d3b80383582896263a2",
+    "art/maps/bach-van-nhai/sprites/camp_awning.png": "2fd49881259ebbb9935ea98942bad2e3fe78c38885d4e1babb233599270327cb",
+    "art/maps/bach-van-nhai/sprites/chisel_marks.png": "9d14e801cf82459b631e64bf25472cb2f299e55c68fc7107ce56546931da47bb",
+    "art/maps/bach-van-nhai/sprites/cliff_mass_0.png": "8530a97d25caca13a8113ed16247ce37d9c8f663ac290bfd534d2dac11a29d59",
+    "art/maps/bach-van-nhai/sprites/cliff_mass_1.png": "8814950a5e0b418690501cef8e0201cf1a970367a6e7ad3f580be802fe84fc6e",
+    "art/maps/bach-van-nhai/sprites/cliff_mass_2.png": "bbf00e21b3c5a3963a6b0955d93ae9c37df1542bf491708b72814d5ee015bd78",
+    "art/maps/bach-van-nhai/sprites/cliff_pine_0.png": "75e2c90b8c681adec9fdc2d6044559e627956a0788767690f1cb8b8d6c6dd0ca",
+    "art/maps/bach-van-nhai/sprites/cliff_pine_1.png": "2ca593b4540e117b4e437cff09db22e57e7fd78f4b5880893e3d33e11ec06311",
+    "art/maps/bach-van-nhai/sprites/cliff_pine_2.png": "97012f7154c34e232c294c8fc7f06b5cbe30b7fdb53adef8506c929adfb73851",
+    "art/maps/bach-van-nhai/sprites/cloud_bank_0.png": "6b6976c73bae30611868342f4fdd366d07311e7f471c70aff1e6c24a147516dd",
+    "art/maps/bach-van-nhai/sprites/cloud_bank_1.png": "3d56c617c811ad6031e2b7b4650fd18e0d50cd38b5f408ceba1c04083288048a",
+    "art/maps/bach-van-nhai/sprites/cloud_bank_2.png": "928ec938347c03762f319ac5f0af75f3576e4399a1c80bff5e37defad0ebeec0",
+    "art/maps/bach-van-nhai/sprites/cloud_bank_3.png": "014ec1b2673cdc7b5087ec79fe537d7c02f48a1e64414ec2c8afd0c5e4b6cab5",
+    "art/maps/bach-van-nhai/sprites/cloud_bank_4.png": "9913de1e1b405f864fde9ec731c7bfbea22e8a79185bd602162e5ec13b9fdc05",
+    "art/maps/bach-van-nhai/sprites/cloud_sea.png": "fd98cbcbe48f799f981a5e92b78f04de61710e541fb6e129275dd3f957830638",
+    "art/maps/bach-van-nhai/sprites/fall_headwall.png": "2d19d3d07ab91b0d624b267d4a207f68b92fba6e4068bbff9ba03392c341ec39",
+    "art/maps/bach-van-nhai/sprites/falls_body_0.png": "ca1f0b2613688dc142cff4d4e9c4b247f141d0a719722f65038be9eb2813d9a0",
+    "art/maps/bach-van-nhai/sprites/falls_body_1.png": "c25c3ff0336ece51006759b7ab6b6d1b666e4331ed9744487076c52d1d8bb553",
+    "art/maps/bach-van-nhai/sprites/falls_body_2.png": "15d27eb7bcd3eb17c7b601ed65b41764c00d9f6cb85966f75705953702ef2c4d",
+    "art/maps/bach-van-nhai/sprites/falls_body_3.png": "315fcbf6cb39aea1cddd11e2e10ca9ccbac88c8ff901ba811e8c0142abc761e9",
+    "art/maps/bach-van-nhai/sprites/falls_body_s1_0.png": "05623511dd625cd8e8cdcd48bbda983f24410aba92242fe43f1e3b057098266f",
+    "art/maps/bach-van-nhai/sprites/falls_body_s1_1.png": "bd619f9ea24a2363fcdfa3f6aad340ca4c42564b9f24a1bf2df08222cb87369e",
+    "art/maps/bach-van-nhai/sprites/falls_body_s1_2.png": "cb730b9620ab02665e8544a0b854872a6b33bee00515d996e1eec1fa73a7bc4b",
+    "art/maps/bach-van-nhai/sprites/falls_body_s1_3.png": "c65bfc301a237b4634fcf92b2a2fd70a5ecf4067ac9d7e21e5d0ab0be2430a89",
+    "art/maps/bach-van-nhai/sprites/falls_body_s2_0.png": "fce28f280bc3e24a173e36b1de44e6f446ec7a6e7cfd0ccf2912bfc98d85053e",
+    "art/maps/bach-van-nhai/sprites/falls_body_s2_1.png": "9708cb067c6e7fb1b64d6e639576c694799248b171368613b43c0ffc4b59874c",
+    "art/maps/bach-van-nhai/sprites/falls_body_s2_2.png": "5cd61f3455d23c42e56eb29806adcf5f0fd0526ba2e9a24f117a5c1e402a2193",
+    "art/maps/bach-van-nhai/sprites/falls_body_s2_3.png": "ce23837cf635a5589083c79d17c32d8256cd5b71b1997fa8c7cc06cb731022af",
+    "art/maps/bach-van-nhai/sprites/falls_foot_0.png": "b8c23708b6bd5f67801c7776fc0f310ea86c276ccda13861b0d0a68f629a5bc5",
+    "art/maps/bach-van-nhai/sprites/falls_foot_1.png": "d8317178f4a7d0a59d807e9564f5d50dfeeb6ed4f27ee92a5a201995c27b7fce",
+    "art/maps/bach-van-nhai/sprites/falls_foot_2.png": "d995f362565a1c624097ff482a57dd92bc9421430c53e40474cd569138485b87",
+    "art/maps/bach-van-nhai/sprites/falls_foot_3.png": "ff3f66491fa609609afb2b93d44d7db1dfe5c3a0b013c4b1071a15f2685dcffb",
+    "art/maps/bach-van-nhai/sprites/falls_impact_0.png": "3119469e5e26dda24e63f2625df42b8bfc2c38e286dd5d54b2415505a8d11913",
+    "art/maps/bach-van-nhai/sprites/falls_impact_1.png": "d936e8dbea0bc08143da41483504ae0997eb74b5a5254f7afcfa0eebdcb129b0",
+    "art/maps/bach-van-nhai/sprites/falls_impact_2.png": "8eb1829a41af08b29e02dc30d5c681f9372a9a191914c6acadd4792d13e6f055",
+    "art/maps/bach-van-nhai/sprites/falls_impact_3.png": "43888bbd33a013915d4edb3fcd2db2275559f07172da74acc8c6ffda19c0b18c",
+    "art/maps/bach-van-nhai/sprites/falls_top_0.png": "4bf8cec037443d0c989215ba31f050b4792aa716a26d2046477aa6c34524536f",
+    "art/maps/bach-van-nhai/sprites/falls_top_1.png": "ed849795dd4f15b09a84e31c2eaa07935faea8f72d71e59d165fd8342aff732d",
+    "art/maps/bach-van-nhai/sprites/falls_top_2.png": "b345a2dceb09db6bb3d1110b8bb4e970696b40b28ab230b644f8f3c98136feb7",
+    "art/maps/bach-van-nhai/sprites/falls_top_3.png": "e464a116ce20fdf2bfc40a7fcc75d5c5635519b4fdccaf55610f257b960a07ca",
+    "art/maps/bach-van-nhai/sprites/forest_rock_transition.png": "a0d634bc1d7c03e4aa90669a767e526044229f4d2776b4fbb7cb44e14b2144d8",
+    "art/maps/bach-van-nhai/sprites/geology_field_0.png": "a01963633a4b4f155845863d70508a923ba2d4b9fe1f102f31fb67a3c9ca9d4a",
+    "art/maps/bach-van-nhai/sprites/geology_field_1.png": "8cf6f5aa755ae6dd71d1e06e8074f85fe756c24c98650ba60da58f8eba82c5e9",
+    "art/maps/bach-van-nhai/sprites/geology_field_2.png": "91c445e811b0ac2d226a60b111076d7c232651ee24a379f0fa5f792e37fbab7d",
+    "art/maps/bach-van-nhai/sprites/geology_field_3.png": "2b940bc1a99f9f02a911a7de25f8154044efc3fd94fec29c49aa5990fa5b4733",
+    "art/maps/bach-van-nhai/sprites/geology_field_4.png": "60742d0343cd67912939c449110bb6f36c4c8f5ac3f5be9aeb72448f41abae2c",
+    "art/maps/bach-van-nhai/sprites/large_boulder.png": "3a0908db9fb884fdd8a02e65601ae6a6d4d6fb0380a4dd0a367b6576a162739b",
+    "art/maps/bach-van-nhai/sprites/low_juniper.png": "c5d8614251f9752bfb14b15016e7b37b49322c70b172e8c8eff195b4cbc1424b",
+    "art/maps/bach-van-nhai/sprites/mountain_grass_0.png": "d99fafc923d4d7afaf25e6b8602e76f3e395b1bdecebd2c1b2879c4df4478292",
+    "art/maps/bach-van-nhai/sprites/mountain_grass_1.png": "bed8fd21aa53c166db836cfd3d2beb69ccaf5a6ecea4a6edcdc05c5a4794346a",
+    "art/maps/bach-van-nhai/sprites/mountain_scree.png": "6ab834fc238d585338c95aa1bb5b067b4882c80d469c3c69f57048ba4dc599d6",
+    "art/maps/bach-van-nhai/sprites/ochre_seams.png": "91cb579f10499d6d7687b908b29583da87b17730ba4234bedefa5af7e90699fc",
+    "art/maps/bach-van-nhai/sprites/ridge_0.png": "acf58eb846128b26516ab929fb2f7fb90bccae900ff8e7562e3a2e1146f9d994",
+    "art/maps/bach-van-nhai/sprites/ridge_1.png": "0a6f41ca4602d9608c275050b8a7b6e25b383f105f401c5227dabed87dbd647a",
+    "art/maps/bach-van-nhai/sprites/ridge_2.png": "21ec326944bc805bbd5001b5bde5d6b3bbce4ccdc4dae6033237c406c12a09f2",
+    "art/maps/bach-van-nhai/sprites/ridge_3.png": "0b8fb6bc132e1c6ea36eab6779eda14d0edc634c1ccfdd93a42bce38e2d9a24c",
+    "art/maps/bach-van-nhai/sprites/ridge_4.png": "e2fa44305caed27dcadb7398d435ba87fe2a00506d1f51380ddea3056e17b9e8",
+    "art/maps/bach-van-nhai/sprites/ridge_5.png": "d1506475429263e431340873b336e76703f57a3ecbec00d0997ac1d8f6601036",
+    "art/maps/bach-van-nhai/sprites/ridge_6.png": "4aba2f3504bae0a19ee0f195c35ff7324211ce575b71e5ed75491c8df2694ed4",
+    "art/maps/bach-van-nhai/sprites/ridge_7.png": "0ac1cd2858a164703ec32d3c6145dbedaeb1aea6ff3b97e2ffbba18ff692f4db",
+    "art/maps/bach-van-nhai/sprites/ridge_8.png": "b67a5153e799db232168f76c271d984c538b2ad4baf82dccafeeacc1ddf9861b",
+    "art/maps/bach-van-nhai/sprites/ridge_9.png": "9c51570083842389240b84d07191b6514d2784acb50b7e363a34f6fcf90d2213",
+    "art/maps/bach-van-nhai/sprites/rock_body_0.png": "a1443092c16207242493bf4fdc3bfeb77071dd4b53e0f831afbb057d0c41df0f",
+    "art/maps/bach-van-nhai/sprites/rock_body_1.png": "23d3b9161bfe75d9e0448cbb9c2fe870d970378db808f58345d58b87b0a24f25",
+    "art/maps/bach-van-nhai/sprites/rock_body_2.png": "7cf157eb6f03378333c4a54d8e0198e8adfb9190aea4a28d8a3f813cc7b96d64",
+    "art/maps/bach-van-nhai/sprites/rock_bottom_middle.png": "823ba890e4d630ef123cbad835fd25a15dbd8b62b528505473c8109734d626ac",
+    "art/maps/bach-van-nhai/sprites/rock_left.png": "22de5828a3f588cd301fb8f85ed53d659c30d260b10c318e31f47ab1fc042934",
+    "art/maps/bach-van-nhai/sprites/rock_lower_cap_0.png": "884dce9d54b8cac8d2eccbf6e7cd50ef1431c9deb1b0072011b3b95d6ed4b44e",
+    "art/maps/bach-van-nhai/sprites/rock_lower_cap_1.png": "bb7b27d70d7914889e9354b83b3db12c2f137d5ee427b9c8f52b9d90dfa503ba",
+    "art/maps/bach-van-nhai/sprites/rock_lower_cap_2.png": "cf46a8fa29da2ee1a05174f91968ad38e8489fccd2635e71de70d9b1ff8a275f",
+    "art/maps/bach-van-nhai/sprites/rock_right.png": "b01f52ba8794a8aafbce5950789182344a52733d2fa5bd9e9bc2260a212d87de",
+    "art/maps/bach-van-nhai/sprites/rock_top_left.png": "3038a7a8f2ee47952f3d64fa9a48cf939a0906bdf7776f2671d7aba1da6bf302",
+    "art/maps/bach-van-nhai/sprites/rock_top_middle.png": "d4a237cd79a84c534896245b88afd92ae2cc663a7aa87e7d8622cf49d59a8a96",
+    "art/maps/bach-van-nhai/sprites/rock_top_right.png": "4fef2035c8964cd8f5ed44ec0574f9f4811ea37a39ee9769bb4342586c7680a7",
+    "art/maps/bach-van-nhai/sprites/rock_top_v1.png": "588dc542ec7d0fc1d05385a1068cd35997628363ae51c35b5d4bd4bfbc0eb437",
+    "art/maps/bach-van-nhai/sprites/rock_top_v2.png": "853c68e38b460e91fffc8e4d621befcffa0c62df747098acfd27a04c4f50bc1e",
+    "art/maps/bach-van-nhai/sprites/seal_scar.png": "f5c1c4e09a544e2fbd617bb0a53db2ae5da9f460b8c91f7261c93deebba955b6",
+    "art/maps/bach-van-nhai/sprites/wet_cliff.png": "dad8e340920bf40668d00fce3488cecac395f9914e5ae950fa24bfc0dc7b7ab1"
+  },
+  "overlap_layer_sha256": {
+    "base": "ddbec32c9a02f9e197766586eabfb3e1d1e09574f80f7b7133ce5b60a46c0d22",
+    "OV_A_upper": "6e7b79a147a74bc026cc26b0884eb94c37f88233a2d60209887c46fedb680c62",
+    "OV_B_upper": "a2cefe5e5476c17e93deea9c03151a4840615a59df141e95da0f3181d2dd2876",
+    "OV_C_upper": "5c8947c09f590cd5f7471ef81d23e14f95670e9b51d3dd86b0434c80ddc860bf",
+    "overlook_spur": "46498b46aa26eb4175341aa96c597f5dcb1d496d7b169cf89a1615ac880cbaa4"
+  },
+  "layer_origins": {
+    "base": [
+      0,
+      2448
+    ],
+    "OV_A_upper": [
+      1872,
+      2160
+    ],
+    "OV_B_upper": [
+      6120,
+      1872
+    ],
+    "OV_C_upper": [
+      11088,
+      1800
+    ],
+    "overlook_spur": [
+      12240,
+      1728
+    ]
+  },
+  "gameplay_proposal_sha256": "9c3d30da13e5ecab83bd9c4110ab87dea063ea40a1db2b1b01ed434d35e50ead",
+  "missing_art": {
+    "mob_id": "doat_mach_tac",
+    "display_name": "Đoạt Mạch Tặc",
+    "level": 13,
+    "nso_reference_id": 222,
+    "status": "PENDING_MISSING_ART",
+    "candidate_slots": 14,
+    "policy": "MISSING ART markers in overview/QA, no sprite or debug marker in clean panorama; no production spawn approval"
+  },
+  "gameplay_review_outputs": {
+    "entry": "gameplay-zone-entry.png",
+    "west": "gameplay-west.png",
+    "falls": "gameplay-center.png",
+    "quarry": "gameplay-zone-quarry.png",
+    "overlook": "gameplay-east.png",
+    "exit": "gameplay-zone-exit.png"
+  },
+  "ignored_frozen_scene_history": [
+    "polish02",
+    "polish03_sample_review",
+    "research_polish02"
+  ],
+  "scene_policy": "Frozen raw scene retains inert historical annotations to preserve bytes. Only active layout/placements/render inputs are consumed; approval owns current asset records and status. Historical file paths are not build dependencies.",
+  "water": {
+    "phases": 4,
+    "duration_ms": 180,
+    "loop": 0,
+    "disposal": 2
+  },
+  "runtime": "PENDING_NOT_IMPORTED"
+}

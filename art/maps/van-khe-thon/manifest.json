@@ -1,0 +1,1882 @@
+{
+  "id": "van-khe-thon",
+  "status": "APPROVED_ARTWORK",
+  "version": "van-khe-thon-approved-v1",
+  "bridge_version": "forest-bridge-stream-01-approved-v1",
+  "checks": {
+    "approved_panorama": "byte_identical",
+    "overlap_regions": 2,
+    "overlap_visuals": "byte_identical",
+    "npc_markers": 5,
+    "exits": 3,
+    "bridge_static_clearance_samples": 354,
+    "runtime": "PENDING_NOT_IMPORTED"
+  },
+  "dimensions_px": [
+    6048,
+    1728
+  ],
+  "input_sha256": {
+    "art/maps/forest-kit-01/tiles/earth_top_left.png": "2c371243d76216a3e482d68993c61b50fe163e6ff42d68ce2779c9a5a5fa11c2",
+    "art/maps/forest-kit-01/tiles/earth_top_middle.png": "19a99defaaef056b63102be8a45e994fd09615aacef2a8d079dc5a44171ad160",
+    "art/maps/forest-kit-01/tiles/earth_top_right.png": "044360c0568f8da54402e8bff36146834243f612f911a82f0c0ee950d7503db9",
+    "art/maps/forest-kit-01/tiles/earth_middle_left.png": "29202b88bc1b336108ccdb1a23456ba9b6e7e22f7065cc5c60ee69d1095460a0",
+    "art/maps/forest-kit-01/tiles/earth_middle_middle.png": "b26768b299726509acee32ae4d27a34ef09b3b953b5f205f932d7c8eef768bcd",
+    "art/maps/forest-kit-01/tiles/earth_middle_right.png": "45aa003e208b91a3ad87cb0f31edb6088a0a52ce6f76663ce99c181d4787aee9",
+    "art/maps/forest-kit-01/tiles/earth_bottom_left.png": "a44f75330fb587c3b214a67b1a7eda7fd8772a2d5cbf9be196d8dfb6de8b3801",
+    "art/maps/forest-kit-01/tiles/earth_bottom_middle.png": "1206cbdb71ee1cd042d0c3092aac15b27b2695ecb5868587db5064bf4c318404",
+    "art/maps/forest-kit-01/tiles/earth_bottom_right.png": "b4a4949856bd2948aeeb1c4fdada11f0cbe53177bbef15d63505526cb1085a44",
+    "art/maps/forest-kit-01/tiles/wood_floor_left.png": "71c38da97a629bdd5ca3c43fb667695777c9ad5da8d7f40bad6da8e90e0de438",
+    "art/maps/forest-kit-01/tiles/wood_floor_middle.png": "14afad1965ab80f63371cab94a9969e7095f0c5076a8465d451e0e1c188362ab",
+    "art/maps/forest-kit-01/tiles/wood_floor_right.png": "ab3b26ce20b95296ef2707fbeda9ced3d8b335d9c4858c902a5ecdb7ee870c1e",
+    "art/maps/forest-kit-01/tiles/wood_post_head.png": "1bad63a080992e54c0840f896193abb5d6847e6277eb11472125272044c80164",
+    "art/maps/forest-kit-01/tiles/wood_post_repeat.png": "172b63ae305c76cbfff985ede1f287da3c56808a11cdb39ca9075449f93aaf24",
+    "art/maps/forest-kit-01/tiles/bamboo_cluster.png": "54fb5078afc29c4108d5af437bc107081c1bff58867c4cdf802736355f5fbc5e",
+    "art/maps/forest-kit-01/tiles/grass_clump.png": "8455f5d28a7dcb8d3b95f9be303d2daf5d5ba4e012d34492aa350f681b6e1909",
+    "art/maps/forest-kit-01/tiles/small_rock.png": "98656413ab3ec4464fcb780ff6cd0b028e05ffb6202d41eb2a6b6b0804648335",
+    "art/maps/forest-kit-01/tiles/earth_top_middle_v2.png": "64a2a8acbe76c2b93b7cbd394530c056d038633b3d65ad73cd68767cc15792f7",
+    "art/maps/forest-kit-01/tiles/earth_top_middle_v3.png": "a34be7b47c63cc52069ae32948f5e5a22d4037577a0485c0b4c2736c9fcd2e34",
+    "art/maps/forest-kit-01/tiles/earth_middle_middle_v2.png": "6e9b41603361430440f2749d31faa82a4c8ab57ba1c1ce2e23569838fbfc8cd0",
+    "art/maps/forest-kit-01/tiles/earth_middle_middle_v3.png": "7de729706fdcc808467de4eca7d253c7eef21cb555ab31edfe3196c9012cc8ae",
+    "art/maps/van-khe-thon/sprites/terrain/earth_join_0000_1000.png": "8883e43200f41712ac3dc4e3210d8a6cf8efd25a3e1a4412d05193f9a2583253",
+    "art/maps/van-khe-thon/sprites/terrain/earth_join_0000_0010.png": "69a3fdff9cc6d0b63c4645d5383d852180113830ec61386f2027a4b4d4c882cd",
+    "art/maps/van-khe-thon/sprites/terrain/earth_join_0010_0000.png": "50ae2bf4b54569a6061e7589bb777fa05b90e81eb0293cf4643c267aa7df3478",
+    "art/maps/van-khe-thon/sprites/terrain/earth_join_0000_0001.png": "4f2a9b52bcd40cb70b3572c055326ad39707e9e98f49532702604355a0e872af",
+    "art/maps/van-khe-thon/sprites/terrain/earth_join_0110_0000.png": "962b61bc1414caaee988c885eeba233a2f3a27940cc1b5da19df32cb65d6251c",
+    "art/maps/van-khe-thon/sprites/terrain/earth_join_0011_0000.png": "b1dcaf3c1cbfb5085408d490ed8a826838e326fb8da4863ea0e4e964fba6fab5",
+    "art/maps/van-khe-thon/sprites/terrain/earth_join_0010_0100.png": "a03b2d1dd5ba93c8e04d728e6160ea8ab3c5e110ae82d1499aa0a8d1d5b8bd1a",
+    "art/maps/van-khe-thon/sprites/terrain/earth_join_1010_0000.png": "232eeb427ec138b2e61091600f507dcb5318222c34d123f3389497e16f3b0f15",
+    "art/maps/van-khe-thon/sprites/terrain/earth_join_1110_0000.png": "85b59eef6416e9c5c40c4bbb8d54f8fae89047598af2ab72a7188b0fbc3c42ae",
+    "art/maps/van-khe-thon/sprites/terrain/earth_join_0000_0100.png": "fa56915525152b6fdd2dcbf45d6f73a1ae8beb24570d5baba65d36bece79c1ac",
+    "art/maps/van-khe-thon/sprites/terrain/stream_low_decor.png": "13dfeeb83aed5994ac43b2e55469a73972b75855a81dba5144e65c058b8e8aa4",
+    "art/maps/van-khe-thon/sprites/roof_left.png": "f191c6856b2c2cf4b2374e5e3bd410af7b24a4272205863ff96a891b6096edc4",
+    "art/maps/van-khe-thon/sprites/roof_middle.png": "1dc1866a5dd88f07f6274e911b0ffd4b0d80cd2b05e7c00193a44b318a2266d2",
+    "art/maps/van-khe-thon/sprites/roof_right.png": "459f198670e0b9452dfb2b06a9fd413b4ad2f6f00760db9e6cc455586859c7a6",
+    "art/maps/van-khe-thon/sprites/wall_panel.png": "d4e0646c61a224895bdb0faee75f722ad99d669b4548ba3deff83aac1cc7e3fc",
+    "art/maps/van-khe-thon/sprites/timber_pillar.png": "b471fc80c6f455ac3d0b8f576974659f287257224e5c7a84ebbe1c8046d47ecd",
+    "art/maps/van-khe-thon/sprites/timber_beam.png": "66431f32880329203fe0f375fb131df4020c564ead52c12d940ce964bdb29622",
+    "art/maps/van-khe-thon/sprites/stone_foundation.png": "7d14b1a466e8d3243fc00192a5efe6c873ad280096af93416b070c392384973e",
+    "art/maps/van-khe-thon/sprites/lattice_window.png": "194f7106b2ca0f681dac06d8c2d8db513ebae9d37b900f381e53e33a33656538",
+    "art/maps/van-khe-thon/sprites/door_curtain.png": "e2e364ecbec2656e9264e2037e3f6b0201907e2cb60a8281d573e9e614cca8ff",
+    "art/maps/van-khe-thon/sprites/forge_frame.png": "488961b07a4dad2ed2ad83b183768603ececbaba3459c7dfd09db7f8edb02ae8",
+    "art/maps/van-khe-thon/sprites/chimney.png": "cf1bf98208e54dced875ed4824ecd19afe4b8e542d0bf19852db674c78af6e19",
+    "art/maps/van-khe-thon/sprites/furnace.png": "81bc9ad5c2d18c944f01c7dc5c549fc138c96c25c7d77560b8ddc7c48155d607",
+    "art/maps/van-khe-thon/sprites/anvil.png": "9fcb9604c414053a3bc8b43dcd773dcaf715348d615eddbc5fda4015fdd1233b",
+    "art/maps/van-khe-thon/sprites/bellows.png": "c758efc785e61bfadd9b5bbee4c8b2c0e93e89dcf378188a37dde814987abcb3",
+    "art/maps/van-khe-thon/sprites/tool_rack.png": "548ec0417d4e65af661889f726af3aac1c91b3c09ef32c5fe7835bfba90abd25",
+    "art/maps/van-khe-thon/sprites/crate.png": "3b91100a56c93d87dc40f8584d408297c8f8f1575946a3f9d1c14b365752cb75",
+    "art/maps/van-khe-thon/sprites/grain_sack.png": "fc65d04ae9fe089502b96e1c3c1b3792a2a53a3c3dc060f1188ebb972c463144",
+    "art/maps/van-khe-thon/sprites/glazed_jar.png": "f96e6b726295d3b36e4e85350d48ae58cac6df8eddcdb3c1b72aafaed4318796",
+    "art/maps/van-khe-thon/sprites/herb_basket.png": "b1da6eb79ba6a92537673f01221622fa814241a86fb2442ac376f0de947597b7",
+    "art/maps/van-khe-thon/sprites/drying_rack.png": "936c3108ae7fac21dda323af1abb4269906bb890a3998b89cff2b00d195a1e02",
+    "art/maps/van-khe-thon/sprites/bamboo_fence.png": "a69dd2f416c552d5e214eef3b512eadcc7af4862acccd54d7df10257a1cc3a6b",
+    "art/maps/van-khe-thon/sprites/shrub.png": "5be25988b627673fd3b9aa8a8b9105dc6112522c08987e3b3628e81eba8f7cc4",
+    "art/maps/van-khe-thon/sprites/cliff_back.png": "e3d5f8d966bf705e67db4770131828dc01f65b166b59aaaa39d8db1df234a5fb",
+    "art/maps/van-khe-thon/sprites/arena_gate.png": "9eeef76c55c849899a1755e769b53a0759e6096a8e6275faf6eb635ccbe8f93f",
+    "art/maps/van-khe-thon/sprites/sign_west.png": "aeab54bdbaba2a761072fbf7722bd0a5752e1cd4cbb67ae00153e76918952956",
+    "art/maps/van-khe-thon/sprites/sign_east.png": "cf17b7aefee97c2fb00bcfa9bb284c41594a30c8f48e790ed83b505773536c30",
+    "art/maps/van-khe-thon/sprites/direction_board.png": "e5a17a2b36e7aa07898e771afed3ecba12a56a320086a5ef6eaef49e06b19795",
+    "art/maps/van-khe-thon/sprites/pharmacy_plaque.png": "789d8042a31f871783307f1ff3804cabe1c9d2fc99d9d75a1017712578f6fa98",
+    "art/maps/van-khe-thon/sprites/forge_plaque.png": "8058433fed94d9854eb08781bb1423f53638335d6d8b2f17ee81fef15fdf1dae",
+    "art/maps/van-khe-thon/sprites/warehouse_plaque.png": "e6214e89f991fbc8fe14807c4dd9a694979e8a3e716f4c220a2590b4d126e079",
+    "art/maps/van-khe-thon/sprites/duel_board.png": "7e089fc8317e90a2860d8315e05f8e62fafa1c918b6bd7ec34a46a52b19e8a8a",
+    "art/maps/van-khe-thon/sprites/banyan_trunk.png": "6c6759d797e8dac54d97b5ab38ea9f3d0b0679c9205dad48af6bb72addf9e812",
+    "art/maps/van-khe-thon/sprites/banyan_canopy.png": "328588a5988745fec25a454b269eb84e6146f853c002dac67b2d75dd00ed3756",
+    "art/maps/van-khe-thon/sprites/mountain_0.png": "3f4968059afd84bb4f08e3d3986108e8cf1f4bf7139f95e08a7b92fbe1d5f022",
+    "art/maps/van-khe-thon/sprites/grove_0.png": "f7317a261c4cc57e3e83a8f24c46629639d2524ae1985c6525fbb621e056ed8b",
+    "art/maps/van-khe-thon/sprites/mountain_1.png": "903d436c3f5b118b0a75999bcbec689919973f54e4e123c6a8c75a69153e7f08",
+    "art/maps/van-khe-thon/sprites/grove_1.png": "5e2ade8b72412a73618d762cf76c7f108eefc5884a29d821a8fc2e4f6462adbd",
+    "art/maps/van-khe-thon/sprites/eave_shadow.png": "34c3a5848ee1f4f5cbbdb68e965d99605ae0d43b4934a3f4ffb2ecf42b38998d",
+    "art/maps/van-khe-thon/sprites/porch_bracket.png": "a0f99ffbeaf848872615c64d79e41865fe5a41c3bf52d65722d1084918b43243",
+    "art/maps/van-khe-thon/sprites/quench_tub.png": "78426eca873147cf3f0636c08fefa28e515d3b34ecb89b8b52cfdf2a1b8d91e7",
+    "art/maps/van-khe-thon/sprites/firewood.png": "45289156622b43a05ab455a855295a7da1ad7cf72ecfda613a8a02e3ea447e62",
+    "art/maps/van-khe-thon/sprites/medicine_shelf.png": "a09a503b08ca00ab0194e6ebbc96828f593c73bebdbd6ad9ed29d1aacb56f88e",
+    "art/maps/van-khe-thon/sprites/hanging_herbs.png": "b6d88f4cc43ecd8844deef0d2c1748f5f75e4ae62cae21dbe69f451843541c10",
+    "art/maps/van-khe-thon/sprites/linen_awning.png": "b6477c98ff1839c147894a44628116efdfa96dc68ad730aa7731d10c0e2a6369",
+    "art/maps/van-khe-thon/sprites/oil_lamp.png": "beb2f4e241d9108b632ecf27ea073f868327d58fe8696df6c42c43b17d2054eb",
+    "art/maps/van-khe-thon/sprites/rest_bench.png": "d7ccd051f1b8366fbe8410cdee72306b3780df67f4618b12ec196e4805aa5f7b",
+    "art/maps/van-khe-thon/sprites/carrying_baskets.png": "b5c7d9799e5bd0fd4187deeb07d6a5dbf271a3e0ab5bb87bf214b485886659bd",
+    "art/maps/van-khe-thon/sprites/embedded_stones.png": "75210fd12931d273418cd79d695674274dcc0585f312b6da7dac496e769667fe",
+    "art/maps/van-khe-thon/sprites/earth_roots.png": "6ad2a510331192963995b696ace65603a4aeca5e0819048ec76be8f705729d57",
+    "art/maps/van-khe-thon/sprites/earth_contact.png": "026866490e3a59877e7ed8a816e6b3783642ba3a3f314123c0a4d4893378c705",
+    "art/maps/van-khe-thon/sprites/ridge_far.png": "7c8a34c7678d0b049454980ab28510928faa42fa42548519a8a783dc07929bee",
+    "art/maps/van-khe-thon/sprites/bamboo_back_0.png": "ae512744e3051484386402c429cf4cb1e9eacfe4ebc8f3d65063e5f0fc44a4ab",
+    "art/maps/van-khe-thon/sprites/bamboo_back_1.png": "64c54ba46fbc6691cbc173ef6fd3c17e7f8840118c0248cc7e41fe2cf63e00fa",
+    "art/maps/van-khe-thon/sprites/earth_strata_0.png": "b94ae5a503911c2b6194153eef19f41b63d83686ef6a9f9d35aeda95ed9b1b6c",
+    "art/maps/van-khe-thon/sprites/earth_strata_1.png": "53932cb6aa0a8f70c084c2836531fb3e8dc736dc2af6bfd31fd1b303f7dea0c9",
+    "art/maps/van-khe-thon/sprites/earth_strata_2.png": "a0d194d762978a4479d57d7b15066b6e6dc644812b23ac740a60e36a6d18dfd2",
+    "art/maps/van-khe-thon/sprites/grove_2.png": "e274f8a22cf1ec7e91e101b4d332bc1d6f93e779721418ce37843f9b8e3f0bc9",
+    "art/maps/van-khe-thon/sprites/mountain_2.png": "bfd56332ce22ce3e458598d7441c92132cf606c1872f7bad157a3403aeccf92c",
+    "art/maps/van-khe-thon/sprites/mountain_3.png": "2eac1a6aac9910ab0e35f9bda88d1ed1ab3f2cc2b84d3ef6e52b5abd8d5e1db6",
+    "art/maps/van-khe-thon/sprites/terrain/lower_body_0.png": "b2c9204ca674d07ab04414ac1af35bc74579b7e2e7d44c0c270751654f7a0e34",
+    "art/maps/van-khe-thon/sprites/terrain/lower_body_1.png": "95b37c351033e3deb20d46989ce03addfa0c1b5d8f2b42a63bf11af2fb2643cd",
+    "art/maps/van-khe-thon/sprites/terrain/lower_body_2.png": "25618eb63419563b47ae4fbd6daa628536ca88fa1efea0da9bed5b355e4cb787",
+    "art/maps/van-khe-thon/sprites/terrain/lower_cap_0.png": "2a53205e4b09396f02f7cd3cadc68a696cd4df0347d6146036ab5283bb562357",
+    "art/maps/van-khe-thon/sprites/terrain/lower_cap_1.png": "50e2f1535afcb70e8b9d1938a499167148c3f475d4b26b7c19d496ce32bea0fc",
+    "art/maps/van-khe-thon/sprites/terrain/lower_cap_2.png": "3f2932b55027ad6f0bd9df16e5180bc09e8606f5f06d458a9edfaff645c094e5",
+    "art/maps/van-khe-thon/sprites/terrain/lower_cap_left.png": "de5bcde0f295d62c02f3449b618ff8071e8c1e51558955789c8cd497deca5951",
+    "art/maps/van-khe-thon/sprites/terrain/corner_inner_left.png": "4bd80b96842911c603f5cc2616d18902eff399910e19c3fe77a3efe034019b36",
+    "art/maps/van-khe-thon/sprites/terrain/corner_outer_left.png": "054d0ac8cfc3f2db4e583a8158ab4d1a9bbfa105ab786819cbf958f91b306f22",
+    "art/maps/van-khe-thon/sprites/terrain/wall_roots_left.png": "87956bda5d74eadc83accb5c61f0666fff5371c3de69249724aaba5b1a3e9727",
+    "art/maps/van-khe-thon/sprites/terrain/lower_cap_right.png": "46ab6d62bae7230b262523319c712173f5661993071391b464d7644a8f30f0ee",
+    "art/maps/van-khe-thon/sprites/terrain/corner_inner_right.png": "f52a499f4d5b43e6fb6c42ff45fdc3d3dd5737b874bf266541e8b6942fabbb7a",
+    "art/maps/van-khe-thon/sprites/terrain/corner_outer_right.png": "cef6e53e57a08e9aa8cdafa09b1556ab8318ee3bde2431e51e6e121fe4d3bed6",
+    "art/maps/van-khe-thon/sprites/terrain/wall_roots_right.png": "f75d88ed533f9b924173da67a427d2ab34e407355f359bae071321e410ea3349",
+    "art/maps/van-khe-thon/sprites/terrain/strata_wide_0.png": "04312c7003f60f68897d94c3c9d2497f00f90b3fe3e82d7e0f7a8dc14487431a",
+    "art/maps/van-khe-thon/sprites/terrain/strata_wide_1.png": "dbb51a17ac185db636a487a79fab77da4b14b57779c5d3e02fd0c08531c53ef5",
+    "art/maps/van-khe-thon/sprites/terrain/rock_footing.png": "9304e940dbe3ccc2e940fa338f7b7f2473de5f372c600893c9cdfa755389ff28",
+    "art/maps/van-khe-thon/sprites/terrain/soil_scree.png": "e174dc93c1be13e38afc9831bfa087187758f44956fc66cbd84b2e650b47b227",
+    "art/maps/van-khe-thon/sprites/terrain/ridge_wide_0.png": "74bfefa2b09aa0367c16f5e6225492e51795d70e037e9f3a85b7234aae6ae9a9",
+    "art/maps/van-khe-thon/sprites/terrain/ridge_wide_1.png": "77705dea3c7803dc3ca49a41a2dd611d3a0a541639a10510f346f6162bbb4883",
+    "art/maps/van-khe-thon/sprites/terrain/ridge_wide_2.png": "c3aea283c08a43d61eca814c9f10e7b539b2b5011c2836ad64c69365c74a1b9d",
+    "art/characters/player/vo-phuc/atlas.json": "3c89794d16488aad87645ace835af4512f652027ca4d03ad3c30d779801e50ec",
+    "art/characters/player/vo-phuc/body-atlas.png": "80d31f2a8b4e897ac5023b8bbb4f83f770f553b11754dc7fdae798209379dc13",
+    "art/characters/player/heads/h01-idle.png": "7e3fe24f4077785b5fcd666eb22efd3a09d123ae12bc8450496a8f7f2a375ab4",
+    "art/maps/forest-bridge-stream-01/modules/railing_back/rail_repeat.png": "645339942b6f1521222987a25def2c40935ff056cb4f058f68a45a005554881f",
+    "art/maps/forest-bridge-stream-01/modules/banks/shore_rocks.png": "a522d811df1996905b428f26a4a82842dd66afa0aaf9160f73fcbe85024d263d",
+    "art/maps/forest-bridge-stream-01/modules/banks/bank_reeds.png": "4b5f5bea770e87d6cca45a37747445557821b8da10f237d13bcb076887ea36ab",
+    "art/maps/forest-bridge-stream-01/modules/banks/bank_right.png": "3faca77bb9a7001cf48534b7f0ec3efba1e6c1e90806c15712a3dc95a7b2c717",
+    "art/maps/forest-bridge-stream-01/modules/banks/bank_left.png": "592f564e9f5594becd5eb806cbcd5b243bc0faa39d8c5c987bef84ba6454817c",
+    "art/maps/forest-bridge-stream-01/modules/supports/knee_left.png": "fe6cab34d9b3e216384e63cd790d34b532c69236691787f96ad8920b8f4e66df",
+    "art/maps/forest-bridge-stream-01/modules/supports/beam_repeat.png": "e59d13b45c326ff49c64528676b9ad6ce0c5b66d7dd56891f66c342812bc0ef2",
+    "art/maps/forest-bridge-stream-01/modules/supports/support_post.png": "3070e7db79ed95105cf32bb78082b802e56ecc258281b516ac81c60a3ce8238b",
+    "art/maps/forest-bridge-stream-01/modules/supports/knee_right.png": "04cbadc9260dfacb6b3ba3cf3b885eefa17e5ace0022674371e6ba1af7f547cc",
+    "art/maps/forest-bridge-stream-01/modules/supports/post_neck.png": "7b775fe6e36e516e3c659f4011e092cb642080af8f932f5a117d1999f5c8172a",
+    "art/maps/forest-bridge-stream-01/modules/supports/pier_foot.png": "4d08202925e0d9ae8413c368f52b60355e1d87e685515a56aa004963807cfb3c",
+    "art/maps/forest-bridge-stream-01/modules/water/water_flow_1.png": "727d04a1e73b5dd31dfaa86ac354ef863c12e5151f6e301988470f2629101511",
+    "art/maps/forest-bridge-stream-01/modules/water/water_flow_3.png": "2e1c6118abf2c4e6c48c7003952f7bde9ff8711867bd2ea2b995a98cf2e1efc6",
+    "art/maps/forest-bridge-stream-01/modules/water/water_base.png": "8ced97e789b353600b397e4b36d626569af42724525c65999b352b5ec87088d8",
+    "art/maps/forest-bridge-stream-01/modules/water/water_flow_0.png": "c4f424f4ba87ecfa07e30c23acfad8bc9d05e032d891f7842a880e5e37ce5eaa",
+    "art/maps/forest-bridge-stream-01/modules/water/water_flow_2.png": "1651f6f8b81a85533e616da23d34f38f5f55fa5cf4747c42d2c591d561b2e861",
+    "art/maps/forest-bridge-stream-01/modules/deck/deck_left.png": "93580f22cd0b43955d80ebb88ff25c7e5501eacd5dd3294cd785248fe7a146d8",
+    "art/maps/forest-bridge-stream-01/modules/deck/deck_repeat.png": "b9f69cf978dc0199d14ba1fc98d22f765e34a98e8fd8c763df8551d4fe996a73",
+    "art/maps/forest-bridge-stream-01/modules/deck/deck_right.png": "7d03360b8ee6753f6f9e739a9ee33d225b3240d9b9334a1e8e48952be2f902be",
+    "art/maps/forest-bridge-stream-01/modules/terrain/stream_bed_b.png": "6ea5310469cc2a112cdd414c0ef4b79dd8901f49a642e1167038810741fcdb2a",
+    "art/maps/forest-bridge-stream-01/modules/terrain/stream_bed.png": "89f02c21c53b23af156dc6cc208ceac9c8cf5b90b2402d4dea40d6ae63527447"
+  },
+  "source_sha256": {
+    "art-source/maps/van-khe-thon/build.py": "dcc9ad39a927670cbf0f94e607c789baf80f42ce6291650ed4f51b74cd102606",
+    "art-source/maps/van-khe-thon/cleanup-report.json": "8601d6a613ffc2644bc6a2b2918ad8f6c4d552886efe83785e4968ffa595fb9c",
+    "art-source/maps/van-khe-thon/draw.py": "1cedf157f40beebda6a88428e386945cbe80f5eb03eefa065fb7c500cde99029",
+    "art-source/maps/van-khe-thon/draw_edges.py": "72ac21dbc69c45de203e5ceb8898d371a81304de3471ef56980e15a13d135db4",
+    "art-source/maps/van-khe-thon/draw_terrain.py": "3e5932dbe3c4a5d07c22d8ebfbabb375bbf911e9380dfb27b56e6ce1ad378fa2",
+    "art-source/maps/van-khe-thon/polish.py": "3d27de3bd122b94510ad6b1a1bf8f9220de2d3f7d093afbabb1b5a1646d7b1a5",
+    "art-source/maps/van-khe-thon/renderer.py": "15bc8f77b8e6fe993629cbdc33c48a62f03aa7527f79c198be9a6c25bf57e9c8",
+    "art-source/maps/van-khe-thon/source.md": "12bf8165e96522082a91a73fd77dce1fb103babb1fb5a77aeaa6582e5107a7bd",
+    "art-source/maps/van-khe-thon/test_map.py": "be21d02216bb1f21669f2287eb9e1b6354300956622cd191c095662d5728f0b6",
+    "art-source/maps/forest-bridge-stream-01/approval.json": "580f379da3ce394cc28e18003278ac1b3e2c03a051f2d8b6acae5174afbc87ce",
+    "art-source/maps/forest-bridge-stream-01/build.py": "a250a2148794407cde4d61d589ecebab1d4f7ab985a2323fb6ca676df3d24e89",
+    "art-source/maps/forest-bridge-stream-01/draw.py": "681c2c1724074520a55fdd46e984e9470d14c26a8ea8c0ac5b4131e59cd893c1",
+    "art-source/maps/forest-bridge-stream-01/recipe.json": "ffc2037293f72602ffd6756497a6382a71c54421508d173ab63e77b677e6c406",
+    "art-source/maps/forest-bridge-stream-01/source.md": "2eb43bd0a0b3f836d2a818fba3c2ce3abf1447d8d72b206af07f54e7f995fff6"
+  },
+  "outputs": {
+    "art/maps/van-khe-thon/review/panorama.png": "2e27ae006c5dad3bfa8ab2791faba50bc7f3d141a5a0a3d79e00dbfaa30fd8bc",
+    "art/maps/van-khe-thon/review/terrain-only.png": "acccbae3b1892609121008e6ba9af16921edc5b04fbf16e7f8ff72a9b48fff74",
+    "art/maps/van-khe-thon/review/modules-sheet.png": "a1975aa3a4cf933d22dffa6576a56dc9bfc76ec7957173fb9745269ac7504f4a",
+    "art/maps/van-khe-thon/review/gameplay-west.png": "2833e86e8ed498689264c5fd0ea7f3bb754b8e1e0dc99cf93183ce2ad97c7528",
+    "art/maps/van-khe-thon/review/gameplay-center.png": "c323705e9d4503370f88fbf183897254eb6e35e2f952d1d12b699cc9f395a012",
+    "art/maps/van-khe-thon/review/gameplay-east.png": "2aa4753e389a707dc97e961ef269cd34b2d759ed468cd920ba8aaacf0831ef10",
+    "art/maps/van-khe-thon/review/bridge-stream.png": "c23725a4c1baf1b43d7def5036a56f4288fdf61573a66279a04ce53c67233fd9",
+    "art/maps/van-khe-thon/review/bridge-h01.png": "e6ae69b5655c1e1acf1975396a5347b6acd0cf4dcdb0c19eff0caa72c96f8eb8",
+    "art/maps/van-khe-thon/review/bridge-modules.png": "a2ea9db60478e9051278105eea6de6e2b2754ff2e19130fc23862b4ea46312bc",
+    "art/maps/van-khe-thon/review/stream-flow.gif": "e513d93bdd05b2713d2845bfe066668d3ea92c96a2116a1608e259b263e41e3f",
+    "art/maps/van-khe-thon/review/bridge-layers.png": "5cab6f4ad4ba7beedb7bce411817acde4fcad6f999255ffaf80d06987f5ddd6a",
+    "art/maps/van-khe-thon/review/bridge-collision.png": "0497dcc4476f66f2a727361157de03d9c8b0db6db7439b74e41363d3b4528072",
+    "art/maps/van-khe-thon/review/qa.png": "3bddbb9d6c1d3158df17a1bd11b9595264f90602b106e3fbd38a2a5caa0833b2"
+  },
+  "layout_sha256": "e52305b0196fb0d634c969c3cb33b5d321d124206bdd840e000f2acd8a82eae1",
+  "scene_sha256": "c577bbff3cb90527e66861c141c4b2056fe3a52fd7948658d51dd9d5bca5360e",
+  "asset_catalog": {
+    "roof_left": {
+      "size_px": [
+        72,
+        96
+      ],
+      "anchor_px": [
+        36,
+        96
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "pharmacy",
+        "warehouse",
+        "forge"
+      ],
+      "bbox_px": [
+        0,
+        6,
+        72,
+        96
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/roof_left.png",
+      "sha256": "f191c6856b2c2cf4b2374e5e3bd410af7b24a4272205863ff96a891b6096edc4"
+    },
+    "roof_middle": {
+      "size_px": [
+        72,
+        96
+      ],
+      "anchor_px": [
+        36,
+        96
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "pharmacy",
+        "warehouse",
+        "forge"
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        93
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/roof_middle.png",
+      "sha256": "1dc1866a5dd88f07f6274e911b0ffd4b0d80cd2b05e7c00193a44b318a2266d2"
+    },
+    "roof_right": {
+      "size_px": [
+        72,
+        96
+      ],
+      "anchor_px": [
+        36,
+        96
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "pharmacy",
+        "warehouse",
+        "forge"
+      ],
+      "bbox_px": [
+        0,
+        6,
+        72,
+        96
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/roof_right.png",
+      "sha256": "459f198670e0b9452dfb2b06a9fd413b4ad2f6f00760db9e6cc455586859c7a6"
+    },
+    "wall_panel": {
+      "size_px": [
+        72,
+        168
+      ],
+      "anchor_px": [
+        36,
+        168
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "pharmacy",
+        "warehouse"
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        168
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/wall_panel.png",
+      "sha256": "d4e0646c61a224895bdb0faee75f722ad99d669b4548ba3deff83aac1cc7e3fc"
+    },
+    "timber_pillar": {
+      "size_px": [
+        18,
+        168
+      ],
+      "anchor_px": [
+        9,
+        168
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "pharmacy",
+        "warehouse"
+      ],
+      "bbox_px": [
+        0,
+        0,
+        18,
+        168
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/timber_pillar.png",
+      "sha256": "b471fc80c6f455ac3d0b8f576974659f287257224e5c7a84ebbe1c8046d47ecd"
+    },
+    "timber_beam": {
+      "size_px": [
+        72,
+        18
+      ],
+      "anchor_px": [
+        36,
+        18
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "pharmacy",
+        "warehouse"
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        18
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/timber_beam.png",
+      "sha256": "66431f32880329203fe0f375fb131df4020c564ead52c12d940ce964bdb29622"
+    },
+    "stone_foundation": {
+      "size_px": [
+        72,
+        24
+      ],
+      "anchor_px": [
+        36,
+        24
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "pharmacy",
+        "warehouse"
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        24
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/stone_foundation.png",
+      "sha256": "7d14b1a466e8d3243fc00192a5efe6c873ad280096af93416b070c392384973e"
+    },
+    "lattice_window": {
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "pharmacy",
+        "warehouse"
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        72
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/lattice_window.png",
+      "sha256": "194f7106b2ca0f681dac06d8c2d8db513ebae9d37b900f381e53e33a33656538"
+    },
+    "door_curtain": {
+      "size_px": [
+        72,
+        144
+      ],
+      "anchor_px": [
+        36,
+        144
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "pharmacy",
+        "warehouse"
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        144
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/door_curtain.png",
+      "sha256": "e2e364ecbec2656e9264e2037e3f6b0201907e2cb60a8281d573e9e614cca8ff"
+    },
+    "forge_frame": {
+      "size_px": [
+        360,
+        192
+      ],
+      "anchor_px": [
+        180,
+        192
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "forge"
+      ],
+      "bbox_px": [
+        18,
+        0,
+        345,
+        192
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/forge_frame.png",
+      "sha256": "488961b07a4dad2ed2ad83b183768603ececbaba3459c7dfd09db7f8edb02ae8"
+    },
+    "chimney": {
+      "size_px": [
+        72,
+        144
+      ],
+      "anchor_px": [
+        36,
+        144
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "forge"
+      ],
+      "bbox_px": [
+        6,
+        0,
+        69,
+        144
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/chimney.png",
+      "sha256": "cf1bf98208e54dced875ed4824ecd19afe4b8e542d0bf19852db674c78af6e19"
+    },
+    "furnace": {
+      "size_px": [
+        90,
+        96
+      ],
+      "anchor_px": [
+        45,
+        96
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "forge"
+      ],
+      "bbox_px": [
+        3,
+        0,
+        90,
+        96
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/furnace.png",
+      "sha256": "81bc9ad5c2d18c944f01c7dc5c549fc138c96c25c7d77560b8ddc7c48155d607"
+    },
+    "anvil": {
+      "size_px": [
+        90,
+        66
+      ],
+      "anchor_px": [
+        45,
+        66
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "forge"
+      ],
+      "bbox_px": [
+        0,
+        0,
+        90,
+        66
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/anvil.png",
+      "sha256": "9fcb9604c414053a3bc8b43dcd773dcaf715348d615eddbc5fda4015fdd1233b"
+    },
+    "bellows": {
+      "size_px": [
+        84,
+        54
+      ],
+      "anchor_px": [
+        42,
+        54
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "forge"
+      ],
+      "bbox_px": [
+        0,
+        6,
+        84,
+        54
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/bellows.png",
+      "sha256": "c758efc785e61bfadd9b5bbee4c8b2c0e93e89dcf378188a37dde814987abcb3"
+    },
+    "tool_rack": {
+      "size_px": [
+        90,
+        90
+      ],
+      "anchor_px": [
+        45,
+        90
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "forge"
+      ],
+      "bbox_px": [
+        3,
+        6,
+        87,
+        81
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/tool_rack.png",
+      "sha256": "548ec0417d4e65af661889f726af3aac1c91b3c09ef32c5fe7835bfba90abd25"
+    },
+    "crate": {
+      "size_px": [
+        72,
+        60
+      ],
+      "anchor_px": [
+        36,
+        60
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "warehouse"
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        60
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/crate.png",
+      "sha256": "3b91100a56c93d87dc40f8584d408297c8f8f1575946a3f9d1c14b365752cb75"
+    },
+    "grain_sack": {
+      "size_px": [
+        66,
+        72
+      ],
+      "anchor_px": [
+        33,
+        72
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "warehouse"
+      ],
+      "bbox_px": [
+        0,
+        0,
+        66,
+        72
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/grain_sack.png",
+      "sha256": "fc65d04ae9fe089502b96e1c3c1b3792a2a53a3c3dc060f1188ebb972c463144"
+    },
+    "glazed_jar": {
+      "size_px": [
+        48,
+        66
+      ],
+      "anchor_px": [
+        24,
+        66
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "pharmacy"
+      ],
+      "bbox_px": [
+        3,
+        0,
+        48,
+        66
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/glazed_jar.png",
+      "sha256": "f96e6b726295d3b36e4e85350d48ae58cac6df8eddcdb3c1b72aafaed4318796"
+    },
+    "herb_basket": {
+      "size_px": [
+        66,
+        66
+      ],
+      "anchor_px": [
+        33,
+        66
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "pharmacy"
+      ],
+      "bbox_px": [
+        3,
+        0,
+        63,
+        66
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/herb_basket.png",
+      "sha256": "b1da6eb79ba6a92537673f01221622fa814241a86fb2442ac376f0de947597b7"
+    },
+    "drying_rack": {
+      "size_px": [
+        108,
+        90
+      ],
+      "anchor_px": [
+        54,
+        90
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [],
+      "bbox_px": [
+        3,
+        0,
+        105,
+        90
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/drying_rack.png",
+      "sha256": "936c3108ae7fac21dda323af1abb4269906bb890a3998b89cff2b00d195a1e02"
+    },
+    "bamboo_fence": {
+      "size_px": [
+        144,
+        72
+      ],
+      "anchor_px": [
+        72,
+        72
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [],
+      "bbox_px": [
+        0,
+        0,
+        144,
+        72
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/bamboo_fence.png",
+      "sha256": "a69dd2f416c552d5e214eef3b512eadcc7af4862acccd54d7df10257a1cc3a6b"
+    },
+    "shrub": {
+      "size_px": [
+        144,
+        72
+      ],
+      "anchor_px": [
+        72,
+        72
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [],
+      "bbox_px": [
+        0,
+        3,
+        144,
+        72
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/shrub.png",
+      "sha256": "5be25988b627673fd3b9aa8a8b9105dc6112522c08987e3b3628e81eba8f7cc4"
+    },
+    "cliff_back": {
+      "size_px": [
+        288,
+        360
+      ],
+      "anchor_px": [
+        144,
+        360
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [],
+      "bbox_px": [
+        12,
+        3,
+        288,
+        360
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/cliff_back.png",
+      "sha256": "e3d5f8d966bf705e67db4770131828dc01f65b166b59aaaa39d8db1df234a5fb"
+    },
+    "arena_gate": {
+      "size_px": [
+        216,
+        216
+      ],
+      "anchor_px": [
+        108,
+        216
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "arena"
+      ],
+      "bbox_px": [
+        3,
+        6,
+        213,
+        216
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/arena_gate.png",
+      "sha256": "9eeef76c55c849899a1755e769b53a0759e6096a8e6275faf6eb635ccbe8f93f"
+    },
+    "sign_west": {
+      "size_px": [
+        144,
+        180
+      ],
+      "anchor_px": [
+        72,
+        180
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "west"
+      ],
+      "bbox_px": [
+        0,
+        21,
+        144,
+        180
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/sign_west.png",
+      "sha256": "aeab54bdbaba2a761072fbf7722bd0a5752e1cd4cbb67ae00153e76918952956"
+    },
+    "sign_east": {
+      "size_px": [
+        144,
+        180
+      ],
+      "anchor_px": [
+        72,
+        180
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "east"
+      ],
+      "bbox_px": [
+        3,
+        21,
+        144,
+        180
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/sign_east.png",
+      "sha256": "cf17b7aefee97c2fb00bcfa9bb284c41594a30c8f48e790ed83b505773536c30"
+    },
+    "direction_board": {
+      "size_px": [
+        144,
+        144
+      ],
+      "anchor_px": [
+        72,
+        144
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "directions"
+      ],
+      "bbox_px": [
+        0,
+        3,
+        144,
+        144
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/direction_board.png",
+      "sha256": "e5a17a2b36e7aa07898e771afed3ecba12a56a320086a5ef6eaef49e06b19795"
+    },
+    "pharmacy_plaque": {
+      "size_px": [
+        144,
+        36
+      ],
+      "anchor_px": [
+        72,
+        36
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "pharmacy"
+      ],
+      "bbox_px": [
+        0,
+        3,
+        144,
+        36
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/pharmacy_plaque.png",
+      "sha256": "789d8042a31f871783307f1ff3804cabe1c9d2fc99d9d75a1017712578f6fa98"
+    },
+    "forge_plaque": {
+      "size_px": [
+        156,
+        36
+      ],
+      "anchor_px": [
+        78,
+        36
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "forge"
+      ],
+      "bbox_px": [
+        0,
+        3,
+        156,
+        36
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/forge_plaque.png",
+      "sha256": "8058433fed94d9854eb08781bb1423f53638335d6d8b2f17ee81fef15fdf1dae"
+    },
+    "warehouse_plaque": {
+      "size_px": [
+        144,
+        54
+      ],
+      "anchor_px": [
+        72,
+        54
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "warehouse"
+      ],
+      "bbox_px": [
+        0,
+        3,
+        144,
+        54
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/warehouse_plaque.png",
+      "sha256": "e6214e89f991fbc8fe14807c4dd9a694979e8a3e716f4c220a2590b4d126e079"
+    },
+    "duel_board": {
+      "size_px": [
+        72,
+        96
+      ],
+      "anchor_px": [
+        36,
+        96
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [],
+      "bbox_px": [
+        0,
+        3,
+        72,
+        96
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/duel_board.png",
+      "sha256": "7e089fc8317e90a2860d8315e05f8e62fafa1c918b6bd7ec34a46a52b19e8a8a"
+    },
+    "banyan_trunk": {
+      "size_px": [
+        432,
+        480
+      ],
+      "anchor_px": [
+        216,
+        480
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "banyan"
+      ],
+      "bbox_px": [
+        69,
+        129,
+        354,
+        480
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/banyan_trunk.png",
+      "sha256": "6c6759d797e8dac54d97b5ab38ea9f3d0b0679c9205dad48af6bb72addf9e812"
+    },
+    "banyan_canopy": {
+      "size_px": [
+        432,
+        480
+      ],
+      "anchor_px": [
+        216,
+        480
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "foreground_canopy",
+      "assemblies": [
+        "banyan"
+      ],
+      "bbox_px": [
+        0,
+        0,
+        432,
+        261
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/banyan_canopy.png",
+      "sha256": "328588a5988745fec25a454b269eb84e6146f853c002dac67b2d75dd00ed3756"
+    },
+    "mountain_0": {
+      "size_px": [
+        1152,
+        648
+      ],
+      "anchor_px": [
+        576,
+        648
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "far_background",
+      "assemblies": [],
+      "bbox_px": [
+        0,
+        162,
+        1152,
+        648
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/mountain_0.png",
+      "sha256": "3f4968059afd84bb4f08e3d3986108e8cf1f4bf7139f95e08a7b92fbe1d5f022"
+    },
+    "grove_0": {
+      "size_px": [
+        864,
+        432
+      ],
+      "anchor_px": [
+        432,
+        432
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "far_background",
+      "assemblies": [],
+      "bbox_px": [
+        0,
+        84,
+        864,
+        432
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/grove_0.png",
+      "sha256": "f7317a261c4cc57e3e83a8f24c46629639d2524ae1985c6525fbb621e056ed8b"
+    },
+    "mountain_1": {
+      "size_px": [
+        1152,
+        648
+      ],
+      "anchor_px": [
+        576,
+        648
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "far_background",
+      "assemblies": [],
+      "bbox_px": [
+        0,
+        213,
+        1152,
+        648
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/mountain_1.png",
+      "sha256": "903d436c3f5b118b0a75999bcbec689919973f54e4e123c6a8c75a69153e7f08"
+    },
+    "grove_1": {
+      "size_px": [
+        864,
+        432
+      ],
+      "anchor_px": [
+        432,
+        432
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "far_background",
+      "assemblies": [],
+      "bbox_px": [
+        0,
+        96,
+        864,
+        432
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/grove_1.png",
+      "sha256": "5e2ade8b72412a73618d762cf76c7f108eefc5884a29d821a8fc2e4f6462adbd"
+    },
+    "eave_shadow": {
+      "size_px": [
+        72,
+        30
+      ],
+      "anchor_px": [
+        36,
+        30
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "pharmacy",
+        "warehouse",
+        "forge"
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        30
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/eave_shadow.png",
+      "sha256": "34c3a5848ee1f4f5cbbdb68e965d99605ae0d43b4934a3f4ffb2ecf42b38998d"
+    },
+    "porch_bracket": {
+      "size_px": [
+        72,
+        60
+      ],
+      "anchor_px": [
+        36,
+        60
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "pharmacy",
+        "warehouse",
+        "forge"
+      ],
+      "bbox_px": [
+        3,
+        0,
+        69,
+        60
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/porch_bracket.png",
+      "sha256": "a0f99ffbeaf848872615c64d79e41865fe5a41c3bf52d65722d1084918b43243"
+    },
+    "quench_tub": {
+      "size_px": [
+        66,
+        60
+      ],
+      "anchor_px": [
+        33,
+        60
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "forge"
+      ],
+      "bbox_px": [
+        3,
+        3,
+        63,
+        60
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/quench_tub.png",
+      "sha256": "78426eca873147cf3f0636c08fefa28e515d3b34ecb89b8b52cfdf2a1b8d91e7"
+    },
+    "firewood": {
+      "size_px": [
+        78,
+        54
+      ],
+      "anchor_px": [
+        39,
+        54
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "forge"
+      ],
+      "bbox_px": [
+        6,
+        6,
+        78,
+        54
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/firewood.png",
+      "sha256": "45289156622b43a05ab455a855295a7da1ad7cf72ecfda613a8a02e3ea447e62"
+    },
+    "medicine_shelf": {
+      "size_px": [
+        90,
+        108
+      ],
+      "anchor_px": [
+        45,
+        108
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "pharmacy"
+      ],
+      "bbox_px": [
+        3,
+        0,
+        87,
+        108
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/medicine_shelf.png",
+      "sha256": "a09a503b08ca00ab0194e6ebbc96828f593c73bebdbd6ad9ed29d1aacb56f88e"
+    },
+    "hanging_herbs": {
+      "size_px": [
+        90,
+        60
+      ],
+      "anchor_px": [
+        45,
+        60
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "pharmacy"
+      ],
+      "bbox_px": [
+        3,
+        3,
+        90,
+        60
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/hanging_herbs.png",
+      "sha256": "b6d88f4cc43ecd8844deef0d2c1748f5f75e4ae62cae21dbe69f451843541c10"
+    },
+    "linen_awning": {
+      "size_px": [
+        144,
+        60
+      ],
+      "anchor_px": [
+        72,
+        60
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "warehouse"
+      ],
+      "bbox_px": [
+        0,
+        0,
+        144,
+        60
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/linen_awning.png",
+      "sha256": "b6477c98ff1839c147894a44628116efdfa96dc68ad730aa7731d10c0e2a6369"
+    },
+    "oil_lamp": {
+      "size_px": [
+        36,
+        72
+      ],
+      "anchor_px": [
+        18,
+        72
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "pharmacy",
+        "warehouse"
+      ],
+      "bbox_px": [
+        6,
+        0,
+        33,
+        72
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/oil_lamp.png",
+      "sha256": "beb2f4e241d9108b632ecf27ea073f868327d58fe8696df6c42c43b17d2054eb"
+    },
+    "rest_bench": {
+      "size_px": [
+        126,
+        66
+      ],
+      "anchor_px": [
+        63,
+        66
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [],
+      "bbox_px": [
+        3,
+        27,
+        123,
+        66
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/rest_bench.png",
+      "sha256": "d7ccd051f1b8366fbe8410cdee72306b3780df67f4618b12ec196e4805aa5f7b"
+    },
+    "carrying_baskets": {
+      "size_px": [
+        132,
+        96
+      ],
+      "anchor_px": [
+        66,
+        96
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [],
+      "bbox_px": [
+        3,
+        0,
+        129,
+        93
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/carrying_baskets.png",
+      "sha256": "b5c7d9799e5bd0fd4187deeb07d6a5dbf271a3e0ab5bb87bf214b485886659bd"
+    },
+    "embedded_stones": {
+      "size_px": [
+        216,
+        144
+      ],
+      "anchor_px": [
+        108,
+        144
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "terrain_decals_clipped",
+      "assemblies": [],
+      "bbox_px": [
+        9,
+        0,
+        216,
+        129
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/embedded_stones.png",
+      "sha256": "75210fd12931d273418cd79d695674274dcc0585f312b6da7dac496e769667fe"
+    },
+    "earth_roots": {
+      "size_px": [
+        360,
+        216
+      ],
+      "anchor_px": [
+        180,
+        216
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "terrain_decals_clipped",
+      "assemblies": [],
+      "bbox_px": [
+        48,
+        0,
+        300,
+        201
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/earth_roots.png",
+      "sha256": "6ad2a510331192963995b696ace65603a4aeca5e0819048ec76be8f705729d57"
+    },
+    "earth_contact": {
+      "size_px": [
+        144,
+        24
+      ],
+      "anchor_px": [
+        72,
+        24
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "terrain_decals_clipped",
+      "assemblies": [],
+      "bbox_px": [
+        0,
+        0,
+        144,
+        24
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/earth_contact.png",
+      "sha256": "026866490e3a59877e7ed8a816e6b3783642ba3a3f314123c0a4d4893378c705"
+    },
+    "ridge_far": {
+      "size_px": [
+        1152,
+        648
+      ],
+      "anchor_px": [
+        576,
+        648
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "far_background",
+      "assemblies": [],
+      "bbox_px": [
+        0,
+        234,
+        1152,
+        648
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/ridge_far.png",
+      "sha256": "7c8a34c7678d0b049454980ab28510928faa42fa42548519a8a783dc07929bee"
+    },
+    "bamboo_back_0": {
+      "size_px": [
+        288,
+        288
+      ],
+      "anchor_px": [
+        144,
+        288
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "mid_background",
+      "assemblies": [],
+      "bbox_px": [
+        0,
+        0,
+        282,
+        288
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/bamboo_back_0.png",
+      "sha256": "ae512744e3051484386402c429cf4cb1e9eacfe4ebc8f3d65063e5f0fc44a4ab"
+    },
+    "bamboo_back_1": {
+      "size_px": [
+        288,
+        288
+      ],
+      "anchor_px": [
+        144,
+        288
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "mid_background",
+      "assemblies": [],
+      "bbox_px": [
+        60,
+        0,
+        261,
+        288
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/bamboo_back_1.png",
+      "sha256": "64c54ba46fbc6691cbc173ef6fd3c17e7f8840118c0248cc7e41fe2cf63e00fa"
+    },
+    "earth_strata_0": {
+      "size_px": [
+        720,
+        288
+      ],
+      "anchor_px": [
+        360,
+        288
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "terrain_decals_clipped",
+      "assemblies": [],
+      "bbox_px": [
+        0,
+        39,
+        720,
+        231
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/earth_strata_0.png",
+      "sha256": "b94ae5a503911c2b6194153eef19f41b63d83686ef6a9f9d35aeda95ed9b1b6c"
+    },
+    "earth_strata_1": {
+      "size_px": [
+        720,
+        288
+      ],
+      "anchor_px": [
+        360,
+        288
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "terrain_decals_clipped",
+      "assemblies": [],
+      "bbox_px": [
+        0,
+        66,
+        720,
+        249
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/earth_strata_1.png",
+      "sha256": "53932cb6aa0a8f70c084c2836531fb3e8dc736dc2af6bfd31fd1b303f7dea0c9"
+    },
+    "earth_strata_2": {
+      "size_px": [
+        720,
+        288
+      ],
+      "anchor_px": [
+        360,
+        288
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "terrain_decals_clipped",
+      "assemblies": [],
+      "bbox_px": [
+        0,
+        21,
+        720,
+        219
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/earth_strata_2.png",
+      "sha256": "a0d194d762978a4479d57d7b15066b6e6dc644812b23ac740a60e36a6d18dfd2"
+    },
+    "grove_2": {
+      "size_px": [
+        864,
+        432
+      ],
+      "anchor_px": [
+        432,
+        432
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "far_background",
+      "assemblies": [],
+      "bbox_px": [
+        0,
+        87,
+        864,
+        432
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/grove_2.png",
+      "sha256": "e274f8a22cf1ec7e91e101b4d332bc1d6f93e779721418ce37843f9b8e3f0bc9"
+    },
+    "mountain_2": {
+      "size_px": [
+        1152,
+        648
+      ],
+      "anchor_px": [
+        576,
+        648
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "far_background",
+      "assemblies": [],
+      "bbox_px": [
+        0,
+        180,
+        1152,
+        648
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/mountain_2.png",
+      "sha256": "bfd56332ce22ce3e458598d7441c92132cf606c1872f7bad157a3403aeccf92c"
+    },
+    "mountain_3": {
+      "size_px": [
+        1152,
+        648
+      ],
+      "anchor_px": [
+        576,
+        648
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "far_background",
+      "assemblies": [],
+      "bbox_px": [
+        0,
+        285,
+        1152,
+        648
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/mountain_3.png",
+      "sha256": "2eac1a6aac9910ab0e35f9bda88d1ed1ab3f2cc2b84d3ef6e52b5abd8d5e1db6"
+    }
+  },
+  "terrain_modules": {
+    "lower_body_0": {
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "earth_visual_before_actor",
+      "collision": "none; reuse approved surface/collision data",
+      "path": "art/maps/van-khe-thon/sprites/terrain/lower_body_0.png",
+      "sha256": "b2c9204ca674d07ab04414ac1af35bc74579b7e2e7d44c0c270751654f7a0e34"
+    },
+    "lower_body_1": {
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "earth_visual_before_actor",
+      "collision": "none; reuse approved surface/collision data",
+      "path": "art/maps/van-khe-thon/sprites/terrain/lower_body_1.png",
+      "sha256": "95b37c351033e3deb20d46989ce03addfa0c1b5d8f2b42a63bf11af2fb2643cd"
+    },
+    "lower_body_2": {
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "earth_visual_before_actor",
+      "collision": "none; reuse approved surface/collision data",
+      "path": "art/maps/van-khe-thon/sprites/terrain/lower_body_2.png",
+      "sha256": "25618eb63419563b47ae4fbd6daa628536ca88fa1efea0da9bed5b355e4cb787"
+    },
+    "lower_cap_0": {
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "lower_terrain_visual_before_actor",
+      "collision": "none; reuse approved surface/collision data",
+      "path": "art/maps/van-khe-thon/sprites/terrain/lower_cap_0.png",
+      "sha256": "2a53205e4b09396f02f7cd3cadc68a696cd4df0347d6146036ab5283bb562357"
+    },
+    "lower_cap_1": {
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "lower_terrain_visual_before_actor",
+      "collision": "none; reuse approved surface/collision data",
+      "path": "art/maps/van-khe-thon/sprites/terrain/lower_cap_1.png",
+      "sha256": "50e2f1535afcb70e8b9d1938a499167148c3f475d4b26b7c19d496ce32bea0fc"
+    },
+    "lower_cap_2": {
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "lower_terrain_visual_before_actor",
+      "collision": "none; reuse approved surface/collision data",
+      "path": "art/maps/van-khe-thon/sprites/terrain/lower_cap_2.png",
+      "sha256": "3f2932b55027ad6f0bd9df16e5180bc09e8606f5f06d458a9edfaff645c094e5"
+    },
+    "lower_cap_left": {
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "lower_terrain_visual_before_actor",
+      "collision": "none; reuse approved surface/collision data",
+      "path": "art/maps/van-khe-thon/sprites/terrain/lower_cap_left.png",
+      "sha256": "de5bcde0f295d62c02f3449b618ff8071e8c1e51558955789c8cd497deca5951"
+    },
+    "corner_inner_left": {
+      "size_px": [
+        72,
+        144
+      ],
+      "anchor_px": [
+        0,
+        72
+      ],
+      "layer": "terrain_junction_before_actor",
+      "collision": "none; reuse approved surface/collision data",
+      "path": "art/maps/van-khe-thon/sprites/terrain/corner_inner_left.png",
+      "sha256": "4bd80b96842911c603f5cc2616d18902eff399910e19c3fe77a3efe034019b36"
+    },
+    "corner_outer_left": {
+      "size_px": [
+        72,
+        144
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_junction_before_actor",
+      "collision": "none; reuse approved surface/collision data",
+      "path": "art/maps/van-khe-thon/sprites/terrain/corner_outer_left.png",
+      "sha256": "054d0ac8cfc3f2db4e583a8158ab4d1a9bbfa105ab786819cbf958f91b306f22"
+    },
+    "wall_roots_left": {
+      "size_px": [
+        72,
+        216
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_junction_before_actor",
+      "collision": "none; reuse approved surface/collision data",
+      "path": "art/maps/van-khe-thon/sprites/terrain/wall_roots_left.png",
+      "sha256": "87956bda5d74eadc83accb5c61f0666fff5371c3de69249724aaba5b1a3e9727"
+    },
+    "lower_cap_right": {
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "lower_terrain_visual_before_actor",
+      "collision": "none; reuse approved surface/collision data",
+      "path": "art/maps/van-khe-thon/sprites/terrain/lower_cap_right.png",
+      "sha256": "46ab6d62bae7230b262523319c712173f5661993071391b464d7644a8f30f0ee"
+    },
+    "corner_inner_right": {
+      "size_px": [
+        72,
+        144
+      ],
+      "anchor_px": [
+        72,
+        72
+      ],
+      "layer": "terrain_junction_before_actor",
+      "collision": "none; reuse approved surface/collision data",
+      "path": "art/maps/van-khe-thon/sprites/terrain/corner_inner_right.png",
+      "sha256": "f52a499f4d5b43e6fb6c42ff45fdc3d3dd5737b874bf266541e8b6942fabbb7a"
+    },
+    "corner_outer_right": {
+      "size_px": [
+        72,
+        144
+      ],
+      "anchor_px": [
+        72,
+        0
+      ],
+      "layer": "terrain_junction_before_actor",
+      "collision": "none; reuse approved surface/collision data",
+      "path": "art/maps/van-khe-thon/sprites/terrain/corner_outer_right.png",
+      "sha256": "cef6e53e57a08e9aa8cdafa09b1556ab8318ee3bde2431e51e6e121fe4d3bed6"
+    },
+    "wall_roots_right": {
+      "size_px": [
+        72,
+        216
+      ],
+      "anchor_px": [
+        72,
+        0
+      ],
+      "layer": "terrain_junction_before_actor",
+      "collision": "none; reuse approved surface/collision data",
+      "path": "art/maps/van-khe-thon/sprites/terrain/wall_roots_right.png",
+      "sha256": "f75d88ed533f9b924173da67a427d2ab34e407355f359bae071321e410ea3349"
+    },
+    "strata_wide_0": {
+      "size_px": [
+        648,
+        180
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decal_clipped_before_actor",
+      "collision": "none; reuse approved surface/collision data",
+      "path": "art/maps/van-khe-thon/sprites/terrain/strata_wide_0.png",
+      "sha256": "04312c7003f60f68897d94c3c9d2497f00f90b3fe3e82d7e0f7a8dc14487431a"
+    },
+    "strata_wide_1": {
+      "size_px": [
+        648,
+        180
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decal_clipped_before_actor",
+      "collision": "none; reuse approved surface/collision data",
+      "path": "art/maps/van-khe-thon/sprites/terrain/strata_wide_1.png",
+      "sha256": "dbb51a17ac185db636a487a79fab77da4b14b57779c5d3e02fd0c08531c53ef5"
+    },
+    "rock_footing": {
+      "size_px": [
+        216,
+        144
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decal_clipped_before_actor",
+      "collision": "none; reuse approved surface/collision data",
+      "path": "art/maps/van-khe-thon/sprites/terrain/rock_footing.png",
+      "sha256": "9304e940dbe3ccc2e940fa338f7b7f2473de5f372c600893c9cdfa755389ff28"
+    },
+    "soil_scree": {
+      "size_px": [
+        288,
+        108
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decal_clipped_before_actor",
+      "collision": "none; reuse approved surface/collision data",
+      "path": "art/maps/van-khe-thon/sprites/terrain/soil_scree.png",
+      "sha256": "e174dc93c1be13e38afc9831bfa087187758f44956fc66cbd84b2e650b47b227"
+    },
+    "ridge_wide_0": {
+      "size_px": [
+        2016,
+        648
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background",
+      "collision": "none; reuse approved surface/collision data",
+      "path": "art/maps/van-khe-thon/sprites/terrain/ridge_wide_0.png",
+      "sha256": "74bfefa2b09aa0367c16f5e6225492e51795d70e037e9f3a85b7234aae6ae9a9"
+    },
+    "ridge_wide_1": {
+      "size_px": [
+        2016,
+        648
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background",
+      "collision": "none; reuse approved surface/collision data",
+      "path": "art/maps/van-khe-thon/sprites/terrain/ridge_wide_1.png",
+      "sha256": "77705dea3c7803dc3ca49a41a2dd611d3a0a541639a10510f346f6162bbb4883"
+    },
+    "ridge_wide_2": {
+      "size_px": [
+        2016,
+        648
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background",
+      "collision": "none; reuse approved surface/collision data",
+      "path": "art/maps/van-khe-thon/sprites/terrain/ridge_wide_2.png",
+      "sha256": "c3aea283c08a43d61eca814c9f10e7b539b2b5011c2836ad64c69365c74a1b9d"
+    }
+  },
+  "gif": {
+    "frames": 4,
+    "duration_ms": 960,
+    "loop": 0,
+    "disposal": 2
+  },
+  "runtime": "PENDING_NOT_IMPORTED"
+}

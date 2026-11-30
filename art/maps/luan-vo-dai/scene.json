@@ -1,0 +1,2044 @@
+{
+  "id": "luan-vo-dai",
+  "version": "luan-vo-dai-polish02",
+  "status": "REVIEW_PENDING",
+  "local_modules": [
+    "court_field_0",
+    "court_field_1",
+    "court_field_2",
+    "court_field_3",
+    "court_field_4",
+    "court_cap_left",
+    "court_cap_0",
+    "court_cap_1",
+    "court_cap_2",
+    "court_cap_right",
+    "footing_trim",
+    "boundary_wall",
+    "gate_post",
+    "gate_beam",
+    "gate_corbel",
+    "gate_ridge",
+    "gate_frieze",
+    "gate_plaque",
+    "fence_panel",
+    "fence_panel_alt",
+    "fence_post",
+    "arena_flag",
+    "gate_lantern",
+    "gate_roof_left",
+    "gate_roof_middle",
+    "gate_roof_right",
+    "gate_leaf_left",
+    "gate_leaf_right",
+    "bg_far_0",
+    "bg_far_1",
+    "bg_far_2",
+    "bg_mid_0",
+    "bg_mid_1",
+    "bg_mid_2",
+    "bg_foliage_0",
+    "bg_foliage_1",
+    "bg_foliage_2",
+    "bg_precinct_0",
+    "bg_precinct_1",
+    "bg_precinct_2"
+  ],
+  "asset_catalog": {
+    "court_field_0": {
+      "path": "art/maps/luan-vo-dai/sprites/court_field_0.png",
+      "size_px": [
+        576,
+        432
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "anchor_convention": "top-left placement; support feet recorded separately",
+      "layer": "terrain",
+      "join_rule": "world-space crop; no reset",
+      "sha256": "4d6ffe76a507862a55e1f8d05d7d8eba4904fe9ce246035caedb2eefcebf5d8a",
+      "authorship": "ORIGINAL_PILLOW",
+      "alpha": "binary",
+      "cluster_px": 3
+    },
+    "court_field_1": {
+      "path": "art/maps/luan-vo-dai/sprites/court_field_1.png",
+      "size_px": [
+        576,
+        432
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "anchor_convention": "top-left placement; support feet recorded separately",
+      "layer": "terrain",
+      "join_rule": "world-space crop; no reset",
+      "sha256": "528e54c6b68d97076a41d7d0cf52d96993524d333f271d0060fe6d465aded043",
+      "authorship": "ORIGINAL_PILLOW",
+      "alpha": "binary",
+      "cluster_px": 3
+    },
+    "court_field_2": {
+      "path": "art/maps/luan-vo-dai/sprites/court_field_2.png",
+      "size_px": [
+        576,
+        432
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "anchor_convention": "top-left placement; support feet recorded separately",
+      "layer": "terrain",
+      "join_rule": "world-space crop; no reset",
+      "sha256": "09608e0be53632a27583ea096afc69c3103a721e6fedfacbfb66c70bf8894ffa",
+      "authorship": "ORIGINAL_PILLOW",
+      "alpha": "binary",
+      "cluster_px": 3
+    },
+    "court_field_3": {
+      "path": "art/maps/luan-vo-dai/sprites/court_field_3.png",
+      "size_px": [
+        576,
+        432
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "anchor_convention": "top-left placement; support feet recorded separately",
+      "layer": "terrain",
+      "join_rule": "world-space crop; no reset",
+      "sha256": "5fffa3d6e792f2b09e5bbf466f3c29ab8c1827d3706c401f5460ee96e87a29fd",
+      "authorship": "ORIGINAL_PILLOW",
+      "alpha": "binary",
+      "cluster_px": 3
+    },
+    "court_field_4": {
+      "path": "art/maps/luan-vo-dai/sprites/court_field_4.png",
+      "size_px": [
+        576,
+        432
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "anchor_convention": "top-left placement; support feet recorded separately",
+      "layer": "terrain",
+      "join_rule": "world-space crop; no reset",
+      "sha256": "f9bcc0d3f180472964c8e904290ff76dda22afb42561c273d1b69ce1ff088098",
+      "authorship": "ORIGINAL_PILLOW",
+      "alpha": "binary",
+      "cluster_px": 3
+    },
+    "court_cap_left": {
+      "path": "art/maps/luan-vo-dai/sprites/court_cap_left.png",
+      "size_px": [
+        144,
+        72
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "anchor_convention": "top-left placement; support feet recorded separately",
+      "layer": "terrain",
+      "join_rule": "same-Y edge repeat",
+      "sha256": "6d30ee3336a7d7d865b45c982b6a8947243f95a3865b9920d652a2bf3e73577b",
+      "authorship": "ORIGINAL_PILLOW",
+      "alpha": "binary",
+      "cluster_px": 3
+    },
+    "court_cap_0": {
+      "path": "art/maps/luan-vo-dai/sprites/court_cap_0.png",
+      "size_px": [
+        144,
+        72
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "anchor_convention": "top-left placement; support feet recorded separately",
+      "layer": "terrain",
+      "join_rule": "same-Y edge repeat",
+      "sha256": "5e01841c419fe1e0141f182adb235fb50e56123b2a5bfc6a7b002c1ac542b15a",
+      "authorship": "ORIGINAL_PILLOW",
+      "alpha": "binary",
+      "cluster_px": 3
+    },
+    "court_cap_1": {
+      "path": "art/maps/luan-vo-dai/sprites/court_cap_1.png",
+      "size_px": [
+        144,
+        72
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "anchor_convention": "top-left placement; support feet recorded separately",
+      "layer": "terrain",
+      "join_rule": "same-Y edge repeat",
+      "sha256": "51ac124103e025ae2379b353526f8b0b1a259382a39f6f7eae0976a00e867e5b",
+      "authorship": "ORIGINAL_PILLOW",
+      "alpha": "binary",
+      "cluster_px": 3
+    },
+    "court_cap_2": {
+      "path": "art/maps/luan-vo-dai/sprites/court_cap_2.png",
+      "size_px": [
+        144,
+        72
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "anchor_convention": "top-left placement; support feet recorded separately",
+      "layer": "terrain",
+      "join_rule": "same-Y edge repeat",
+      "sha256": "20c3337d7593979688c0477e33e54db3d24e2b8d8d1ac290550ac145802a1c6e",
+      "authorship": "ORIGINAL_PILLOW",
+      "alpha": "binary",
+      "cluster_px": 3
+    },
+    "court_cap_right": {
+      "path": "art/maps/luan-vo-dai/sprites/court_cap_right.png",
+      "size_px": [
+        144,
+        72
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "anchor_convention": "top-left placement; support feet recorded separately",
+      "layer": "terrain",
+      "join_rule": "same-Y edge repeat",
+      "sha256": "d3165146d5be06a3f9ba01e240d5d4b9221f53c82bc5def87cc279421a08ba87",
+      "authorship": "ORIGINAL_PILLOW",
+      "alpha": "binary",
+      "cluster_px": 3
+    },
+    "footing_trim": {
+      "path": "art/maps/luan-vo-dai/sprites/footing_trim.png",
+      "size_px": [
+        144,
+        48
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "anchor_convention": "top-left placement; support feet recorded separately",
+      "layer": "terrain",
+      "join_rule": "explicit solid data owns collision",
+      "sha256": "0909c0403d8390268e0019bdab8d85793afb3cce7f7d7676e903d71b6fee0c02",
+      "authorship": "ORIGINAL_PILLOW",
+      "alpha": "binary",
+      "cluster_px": 3
+    },
+    "boundary_wall": {
+      "path": "art/maps/luan-vo-dai/sprites/boundary_wall.png",
+      "size_px": [
+        144,
+        1440
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "anchor_convention": "top-left placement; support feet recorded separately",
+      "layer": "boundary",
+      "join_rule": "explicit solid data owns collision",
+      "sha256": "a0d60259273efeac3dfbfd394c5cd7331b230e994bf5aea8db7ee111516c9f9b",
+      "authorship": "ORIGINAL_PILLOW",
+      "alpha": "binary",
+      "cluster_px": 3
+    },
+    "gate_post": {
+      "path": "art/maps/luan-vo-dai/sprites/gate_post.png",
+      "size_px": [
+        120,
+        528
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "anchor_convention": "top-left placement; support feet recorded separately",
+      "layer": "architecture",
+      "join_rule": "visual assembly; no support",
+      "sha256": "644f33b2e1086c6fceb96951617a08360c8025117e5881849493dfa96a7fddc2",
+      "authorship": "ORIGINAL_PILLOW",
+      "alpha": "binary",
+      "cluster_px": 3
+    },
+    "gate_beam": {
+      "path": "art/maps/luan-vo-dai/sprites/gate_beam.png",
+      "size_px": [
+        1008,
+        144
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "anchor_convention": "top-left placement; support feet recorded separately",
+      "layer": "architecture",
+      "join_rule": "visual assembly; no support",
+      "sha256": "f2c1e1374bf37f55c37d95c908386c36ba03bb55b862125647d2ee051b31e7f3",
+      "authorship": "ORIGINAL_PILLOW",
+      "alpha": "binary",
+      "cluster_px": 3
+    },
+    "gate_corbel": {
+      "path": "art/maps/luan-vo-dai/sprites/gate_corbel.png",
+      "size_px": [
+        144,
+        144
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "anchor_convention": "top-left placement; support feet recorded separately",
+      "layer": "architecture",
+      "join_rule": "visual assembly; no support",
+      "sha256": "46b397a24e0555c64705402b8e2ae349f2b8da0bdcd808d11ceeb147124b56a8",
+      "authorship": "ORIGINAL_PILLOW",
+      "alpha": "binary",
+      "cluster_px": 3
+    },
+    "gate_ridge": {
+      "path": "art/maps/luan-vo-dai/sprites/gate_ridge.png",
+      "size_px": [
+        144,
+        36
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "anchor_convention": "top-left placement; support feet recorded separately",
+      "layer": "architecture",
+      "join_rule": "visual assembly; no support",
+      "sha256": "ca9dbe16d65e983cebb3a7594f3a73ce5e0616682aa19775175ef8d076cee6e2",
+      "authorship": "ORIGINAL_PILLOW",
+      "alpha": "binary",
+      "cluster_px": 3
+    },
+    "gate_frieze": {
+      "path": "art/maps/luan-vo-dai/sprites/gate_frieze.png",
+      "size_px": [
+        768,
+        72
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "anchor_convention": "top-left placement; support feet recorded separately",
+      "layer": "architecture",
+      "join_rule": "visual assembly; no support",
+      "sha256": "40541a41e2e56ae784fbcaf5aefdc639f3ebf458e92914a256f9c94c873503a5",
+      "authorship": "ORIGINAL_PILLOW",
+      "alpha": "binary",
+      "cluster_px": 3
+    },
+    "gate_plaque": {
+      "path": "art/maps/luan-vo-dai/sprites/gate_plaque.png",
+      "size_px": [
+        432,
+        96
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "anchor_convention": "top-left placement; support feet recorded separately",
+      "layer": "architecture",
+      "join_rule": "visual assembly; no support",
+      "sha256": "270a43afcd1d57ede0904a398b5af8d8a799f0756143306f3b5fae4f18dc4b4d",
+      "authorship": "ORIGINAL_PILLOW",
+      "alpha": "binary",
+      "cluster_px": 1
+    },
+    "fence_panel": {
+      "path": "art/maps/luan-vo-dai/sprites/fence_panel.png",
+      "size_px": [
+        288,
+        216
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "anchor_convention": "top-left placement; support feet recorded separately",
+      "layer": "enclosure",
+      "join_rule": "visual assembly; no support",
+      "sha256": "b154d5ffe36c4438ca03416367e69a130741b0cf79c466fccf9bd9cc717543bb",
+      "authorship": "ORIGINAL_PILLOW",
+      "alpha": "binary",
+      "cluster_px": 3
+    },
+    "fence_panel_alt": {
+      "path": "art/maps/luan-vo-dai/sprites/fence_panel_alt.png",
+      "size_px": [
+        144,
+        216
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "anchor_convention": "top-left placement; support feet recorded separately",
+      "layer": "enclosure",
+      "join_rule": "visual assembly; no support",
+      "sha256": "3d68af9d7dabb80551473857ed41ba1a4ff9b161dd88034c491092c51c4f0dfb",
+      "authorship": "ORIGINAL_PILLOW",
+      "alpha": "binary",
+      "cluster_px": 3
+    },
+    "fence_post": {
+      "path": "art/maps/luan-vo-dai/sprites/fence_post.png",
+      "size_px": [
+        72,
+        288
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "anchor_convention": "top-left placement; support feet recorded separately",
+      "layer": "enclosure",
+      "join_rule": "visual assembly; no support",
+      "sha256": "80a0ff701b94ea540ce668b7e4ae8506d9b0203e033373807f422b2948c3bb38",
+      "authorship": "ORIGINAL_PILLOW",
+      "alpha": "binary",
+      "cluster_px": 3
+    },
+    "arena_flag": {
+      "path": "art/maps/luan-vo-dai/sprites/arena_flag.png",
+      "size_px": [
+        144,
+        432
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "anchor_convention": "top-left placement; support feet recorded separately",
+      "layer": "enclosure",
+      "join_rule": "visual assembly; no support",
+      "sha256": "23444bad1294dbf7e1ea36134dfe98b87f4a7c49dd502d35f2c1ee2678f0f706",
+      "authorship": "ORIGINAL_PILLOW",
+      "alpha": "binary",
+      "cluster_px": 3
+    },
+    "gate_lantern": {
+      "path": "art/maps/luan-vo-dai/sprites/gate_lantern.png",
+      "size_px": [
+        84,
+        144
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "anchor_convention": "top-left placement; support feet recorded separately",
+      "layer": "architecture",
+      "join_rule": "visual assembly; no support",
+      "sha256": "02a61fbac87b2b1521ccc34c14fc99715319cbb9fb9df02634ee65542ea7173a",
+      "authorship": "ORIGINAL_PILLOW",
+      "alpha": "binary",
+      "cluster_px": 3
+    },
+    "gate_roof_left": {
+      "path": "art/maps/luan-vo-dai/sprites/gate_roof_left.png",
+      "size_px": [
+        216,
+        216
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "anchor_convention": "top-left placement; support feet recorded separately",
+      "layer": "architecture",
+      "join_rule": "visual assembly; no support",
+      "sha256": "ce86906f65e1d8c6a9ce06292fa6d352fb48f33441758303699fd84871a528d8",
+      "authorship": "ORIGINAL_PILLOW",
+      "alpha": "binary",
+      "cluster_px": 3
+    },
+    "gate_roof_middle": {
+      "path": "art/maps/luan-vo-dai/sprites/gate_roof_middle.png",
+      "size_px": [
+        144,
+        216
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "anchor_convention": "top-left placement; support feet recorded separately",
+      "layer": "architecture",
+      "join_rule": "visual assembly; no support",
+      "sha256": "9bf5dc26c4b5fd3a4695c52ed010a912fd366204ec7aa7595f7f6c946a658c28",
+      "authorship": "ORIGINAL_PILLOW",
+      "alpha": "binary",
+      "cluster_px": 3
+    },
+    "gate_roof_right": {
+      "path": "art/maps/luan-vo-dai/sprites/gate_roof_right.png",
+      "size_px": [
+        216,
+        216
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "anchor_convention": "top-left placement; support feet recorded separately",
+      "layer": "architecture",
+      "join_rule": "visual assembly; no support",
+      "sha256": "1cd54b094a4300ea2063a7bcb7f8f4d5a54a8a26f080622492e106cd92e8156c",
+      "authorship": "ORIGINAL_PILLOW",
+      "alpha": "binary",
+      "cluster_px": 3
+    },
+    "gate_leaf_left": {
+      "path": "art/maps/luan-vo-dai/sprites/gate_leaf_left.png",
+      "size_px": [
+        384,
+        432
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "anchor_convention": "top-left placement; support feet recorded separately",
+      "layer": "architecture",
+      "join_rule": "visual assembly; no support",
+      "sha256": "0073d5f31c81ba3c6df15e81858b358605e74a2ef3986307d69c526293f52d9e",
+      "authorship": "ORIGINAL_PILLOW",
+      "alpha": "binary",
+      "cluster_px": 3
+    },
+    "gate_leaf_right": {
+      "path": "art/maps/luan-vo-dai/sprites/gate_leaf_right.png",
+      "size_px": [
+        384,
+        432
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "anchor_convention": "top-left placement; support feet recorded separately",
+      "layer": "architecture",
+      "join_rule": "visual assembly; no support",
+      "sha256": "7148578412e07011548ef4e3882b0d57b1357fa642610ac5c06c6d47a72319b6",
+      "authorship": "ORIGINAL_PILLOW",
+      "alpha": "binary",
+      "cluster_px": 3
+    },
+    "bg_far_0": {
+      "path": "art/maps/luan-vo-dai/sprites/bg_far_0.png",
+      "size_px": [
+        960,
+        1440
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "anchor_convention": "top-left placement; support feet recorded separately",
+      "layer": "far",
+      "join_rule": "world-space crop; no reset",
+      "sha256": "1ee702d8fd65eb7f58a2565099e8ea0375f4328c2d15b94b79a862eda9356c0a",
+      "authorship": "ORIGINAL_PILLOW",
+      "alpha": "binary",
+      "cluster_px": 3
+    },
+    "bg_far_1": {
+      "path": "art/maps/luan-vo-dai/sprites/bg_far_1.png",
+      "size_px": [
+        960,
+        1440
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "anchor_convention": "top-left placement; support feet recorded separately",
+      "layer": "far",
+      "join_rule": "world-space crop; no reset",
+      "sha256": "e9c6a561ed353e78a2e779499da07f5526c5e34f6a9852a57808927a6f91a92b",
+      "authorship": "ORIGINAL_PILLOW",
+      "alpha": "binary",
+      "cluster_px": 3
+    },
+    "bg_far_2": {
+      "path": "art/maps/luan-vo-dai/sprites/bg_far_2.png",
+      "size_px": [
+        960,
+        1440
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "anchor_convention": "top-left placement; support feet recorded separately",
+      "layer": "far",
+      "join_rule": "world-space crop; no reset",
+      "sha256": "5b805126fe688287aeb2f1630e6e57331094aa63a7c46a2db55841e2ef1c839d",
+      "authorship": "ORIGINAL_PILLOW",
+      "alpha": "binary",
+      "cluster_px": 3
+    },
+    "bg_mid_0": {
+      "path": "art/maps/luan-vo-dai/sprites/bg_mid_0.png",
+      "size_px": [
+        960,
+        1440
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "anchor_convention": "top-left placement; support feet recorded separately",
+      "layer": "mid",
+      "join_rule": "world-space crop; no reset",
+      "sha256": "df5af56d3a364feba75a9bb140ecc5a779ce2aa6f253a1311069f233a9ef46f0",
+      "authorship": "ORIGINAL_PILLOW",
+      "alpha": "binary",
+      "cluster_px": 3
+    },
+    "bg_mid_1": {
+      "path": "art/maps/luan-vo-dai/sprites/bg_mid_1.png",
+      "size_px": [
+        960,
+        1440
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "anchor_convention": "top-left placement; support feet recorded separately",
+      "layer": "mid",
+      "join_rule": "world-space crop; no reset",
+      "sha256": "a030aae2f624e99b6fb8d031ebe6a951022ee2aedb3bb8327e5bd29581d0b153",
+      "authorship": "ORIGINAL_PILLOW",
+      "alpha": "binary",
+      "cluster_px": 3
+    },
+    "bg_mid_2": {
+      "path": "art/maps/luan-vo-dai/sprites/bg_mid_2.png",
+      "size_px": [
+        960,
+        1440
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "anchor_convention": "top-left placement; support feet recorded separately",
+      "layer": "mid",
+      "join_rule": "world-space crop; no reset",
+      "sha256": "2626f5ed105fa69b52ce3153697baa92835545e868bcd808566c31e6fa33cac7",
+      "authorship": "ORIGINAL_PILLOW",
+      "alpha": "binary",
+      "cluster_px": 3
+    },
+    "bg_foliage_0": {
+      "path": "art/maps/luan-vo-dai/sprites/bg_foliage_0.png",
+      "size_px": [
+        960,
+        1440
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "anchor_convention": "top-left placement; support feet recorded separately",
+      "layer": "foliage",
+      "join_rule": "world-space crop; no reset",
+      "sha256": "c66b11de090e20ba39a22ebd1e1e548b9e49e99ad1f578af88958b5baf338d33",
+      "authorship": "ORIGINAL_PILLOW",
+      "alpha": "binary",
+      "cluster_px": 3
+    },
+    "bg_foliage_1": {
+      "path": "art/maps/luan-vo-dai/sprites/bg_foliage_1.png",
+      "size_px": [
+        960,
+        1440
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "anchor_convention": "top-left placement; support feet recorded separately",
+      "layer": "foliage",
+      "join_rule": "world-space crop; no reset",
+      "sha256": "0eb59c42e7c1600166d54e93044e0a66992bee954303d4fc4da44e235535d62d",
+      "authorship": "ORIGINAL_PILLOW",
+      "alpha": "binary",
+      "cluster_px": 3
+    },
+    "bg_foliage_2": {
+      "path": "art/maps/luan-vo-dai/sprites/bg_foliage_2.png",
+      "size_px": [
+        960,
+        1440
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "anchor_convention": "top-left placement; support feet recorded separately",
+      "layer": "foliage",
+      "join_rule": "world-space crop; no reset",
+      "sha256": "f2ac040fb0dfa0c371cf91a75e190f27966e8802f0d9d0605f8f6fff543d2663",
+      "authorship": "ORIGINAL_PILLOW",
+      "alpha": "binary",
+      "cluster_px": 3
+    },
+    "bg_precinct_0": {
+      "path": "art/maps/luan-vo-dai/sprites/bg_precinct_0.png",
+      "size_px": [
+        960,
+        1440
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "anchor_convention": "top-left placement; support feet recorded separately",
+      "layer": "precinct",
+      "join_rule": "world-space crop; no reset",
+      "sha256": "26589e2a5fa93a62e94429961701915f6b0ff555748b79a3d76c5b3230f65a77",
+      "authorship": "ORIGINAL_PILLOW",
+      "alpha": "binary",
+      "cluster_px": 3
+    },
+    "bg_precinct_1": {
+      "path": "art/maps/luan-vo-dai/sprites/bg_precinct_1.png",
+      "size_px": [
+        960,
+        1440
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "anchor_convention": "top-left placement; support feet recorded separately",
+      "layer": "precinct",
+      "join_rule": "world-space crop; no reset",
+      "sha256": "d6e8976f12ab68177c61cb0209ce66fd2a5780ab4aa26c3230b4342e950239ce",
+      "authorship": "ORIGINAL_PILLOW",
+      "alpha": "binary",
+      "cluster_px": 3
+    },
+    "bg_precinct_2": {
+      "path": "art/maps/luan-vo-dai/sprites/bg_precinct_2.png",
+      "size_px": [
+        960,
+        1440
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "anchor_convention": "top-left placement; support feet recorded separately",
+      "layer": "precinct",
+      "join_rule": "world-space crop; no reset",
+      "sha256": "7350ed9775cca8d35a4c525be78bf03372f2dd04df8b048080dace89e7b97991",
+      "authorship": "ORIGINAL_PILLOW",
+      "alpha": "binary",
+      "cluster_px": 3
+    },
+    "sword_rack": {
+      "path": "art/maps/thanh-truc-vien/sprites/sword_rack.png",
+      "size_px": [
+        144,
+        144
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "anchor_convention": "top-left placement; support feet recorded separately",
+      "layer": "enclosure",
+      "join_rule": "visual assembly; no support",
+      "sha256": "c478151b8c4073fe2e1bd35d70b4a4eacde2f8a100b6d47969cb6375538959c1",
+      "authorship": "SHARED_APPROVED_MAP02",
+      "alpha": "binary",
+      "cluster_px": 3
+    },
+    "bow_rack": {
+      "path": "art/maps/thanh-truc-vien/sprites/bow_rack.png",
+      "size_px": [
+        144,
+        144
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "anchor_convention": "top-left placement; support feet recorded separately",
+      "layer": "enclosure",
+      "join_rule": "visual assembly; no support",
+      "sha256": "a2e3f0e8264747f975eaa08f85b9e32c71297675e1dfcb20e2b0405f3cbc93d2",
+      "authorship": "SHARED_APPROVED_MAP02",
+      "alpha": "binary",
+      "cluster_px": 3
+    }
+  },
+  "placements": [
+    {
+      "id": "bg_far_0-000",
+      "asset": "bg_far_0",
+      "xy_px": [
+        0,
+        0
+      ],
+      "layer": "far",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "bg_far_1-001",
+      "asset": "bg_far_1",
+      "xy_px": [
+        960,
+        0
+      ],
+      "layer": "far",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "bg_far_2-002",
+      "asset": "bg_far_2",
+      "xy_px": [
+        1920,
+        0
+      ],
+      "layer": "far",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "bg_mid_0-003",
+      "asset": "bg_mid_0",
+      "xy_px": [
+        0,
+        0
+      ],
+      "layer": "mid",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "bg_mid_1-004",
+      "asset": "bg_mid_1",
+      "xy_px": [
+        960,
+        0
+      ],
+      "layer": "mid",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "bg_mid_2-005",
+      "asset": "bg_mid_2",
+      "xy_px": [
+        1920,
+        0
+      ],
+      "layer": "mid",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "bg_foliage_0-006",
+      "asset": "bg_foliage_0",
+      "xy_px": [
+        0,
+        0
+      ],
+      "layer": "foliage",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "bg_foliage_1-007",
+      "asset": "bg_foliage_1",
+      "xy_px": [
+        960,
+        0
+      ],
+      "layer": "foliage",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "bg_foliage_2-008",
+      "asset": "bg_foliage_2",
+      "xy_px": [
+        1920,
+        0
+      ],
+      "layer": "foliage",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "bg_precinct_0-009",
+      "asset": "bg_precinct_0",
+      "xy_px": [
+        0,
+        0
+      ],
+      "layer": "precinct",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "bg_precinct_1-010",
+      "asset": "bg_precinct_1",
+      "xy_px": [
+        960,
+        0
+      ],
+      "layer": "precinct",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "bg_precinct_2-011",
+      "asset": "bg_precinct_2",
+      "xy_px": [
+        1920,
+        0
+      ],
+      "layer": "precinct",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "court_field_0-012",
+      "asset": "court_field_0",
+      "xy_px": [
+        0,
+        1008
+      ],
+      "layer": "terrain",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "court_field_1-013",
+      "asset": "court_field_1",
+      "xy_px": [
+        576,
+        1008
+      ],
+      "layer": "terrain",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "court_field_2-014",
+      "asset": "court_field_2",
+      "xy_px": [
+        1152,
+        1008
+      ],
+      "layer": "terrain",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "court_field_3-015",
+      "asset": "court_field_3",
+      "xy_px": [
+        1728,
+        1008
+      ],
+      "layer": "terrain",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "court_field_4-016",
+      "asset": "court_field_4",
+      "xy_px": [
+        2304,
+        1008
+      ],
+      "layer": "terrain",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "court_cap_left-017",
+      "asset": "court_cap_left",
+      "xy_px": [
+        144,
+        1008
+      ],
+      "layer": "terrain",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "court_cap_1-018",
+      "asset": "court_cap_1",
+      "xy_px": [
+        288,
+        1008
+      ],
+      "layer": "terrain",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "court_cap_2-019",
+      "asset": "court_cap_2",
+      "xy_px": [
+        432,
+        1008
+      ],
+      "layer": "terrain",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "court_cap_0-020",
+      "asset": "court_cap_0",
+      "xy_px": [
+        576,
+        1008
+      ],
+      "layer": "terrain",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "court_cap_1-021",
+      "asset": "court_cap_1",
+      "xy_px": [
+        720,
+        1008
+      ],
+      "layer": "terrain",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "court_cap_2-022",
+      "asset": "court_cap_2",
+      "xy_px": [
+        864,
+        1008
+      ],
+      "layer": "terrain",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "court_cap_0-023",
+      "asset": "court_cap_0",
+      "xy_px": [
+        1008,
+        1008
+      ],
+      "layer": "terrain",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "court_cap_1-024",
+      "asset": "court_cap_1",
+      "xy_px": [
+        1152,
+        1008
+      ],
+      "layer": "terrain",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "court_cap_2-025",
+      "asset": "court_cap_2",
+      "xy_px": [
+        1296,
+        1008
+      ],
+      "layer": "terrain",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "court_cap_0-026",
+      "asset": "court_cap_0",
+      "xy_px": [
+        1440,
+        1008
+      ],
+      "layer": "terrain",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "court_cap_1-027",
+      "asset": "court_cap_1",
+      "xy_px": [
+        1584,
+        1008
+      ],
+      "layer": "terrain",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "court_cap_2-028",
+      "asset": "court_cap_2",
+      "xy_px": [
+        1728,
+        1008
+      ],
+      "layer": "terrain",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "court_cap_0-029",
+      "asset": "court_cap_0",
+      "xy_px": [
+        1872,
+        1008
+      ],
+      "layer": "terrain",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "court_cap_1-030",
+      "asset": "court_cap_1",
+      "xy_px": [
+        2016,
+        1008
+      ],
+      "layer": "terrain",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "court_cap_2-031",
+      "asset": "court_cap_2",
+      "xy_px": [
+        2160,
+        1008
+      ],
+      "layer": "terrain",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "court_cap_0-032",
+      "asset": "court_cap_0",
+      "xy_px": [
+        2304,
+        1008
+      ],
+      "layer": "terrain",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "court_cap_1-033",
+      "asset": "court_cap_1",
+      "xy_px": [
+        2448,
+        1008
+      ],
+      "layer": "terrain",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "court_cap_right-034",
+      "asset": "court_cap_right",
+      "xy_px": [
+        2592,
+        1008
+      ],
+      "layer": "terrain",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "footing_trim-035",
+      "asset": "footing_trim",
+      "xy_px": [
+        144,
+        1344
+      ],
+      "layer": "terrain",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "footing_trim-036",
+      "asset": "footing_trim",
+      "xy_px": [
+        288,
+        1344
+      ],
+      "layer": "terrain",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "footing_trim-037",
+      "asset": "footing_trim",
+      "xy_px": [
+        432,
+        1344
+      ],
+      "layer": "terrain",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "footing_trim-038",
+      "asset": "footing_trim",
+      "xy_px": [
+        576,
+        1344
+      ],
+      "layer": "terrain",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "footing_trim-039",
+      "asset": "footing_trim",
+      "xy_px": [
+        720,
+        1344
+      ],
+      "layer": "terrain",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "footing_trim-040",
+      "asset": "footing_trim",
+      "xy_px": [
+        864,
+        1344
+      ],
+      "layer": "terrain",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "footing_trim-041",
+      "asset": "footing_trim",
+      "xy_px": [
+        1008,
+        1344
+      ],
+      "layer": "terrain",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "footing_trim-042",
+      "asset": "footing_trim",
+      "xy_px": [
+        1152,
+        1344
+      ],
+      "layer": "terrain",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "footing_trim-043",
+      "asset": "footing_trim",
+      "xy_px": [
+        1296,
+        1344
+      ],
+      "layer": "terrain",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "footing_trim-044",
+      "asset": "footing_trim",
+      "xy_px": [
+        1440,
+        1344
+      ],
+      "layer": "terrain",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "footing_trim-045",
+      "asset": "footing_trim",
+      "xy_px": [
+        1584,
+        1344
+      ],
+      "layer": "terrain",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "footing_trim-046",
+      "asset": "footing_trim",
+      "xy_px": [
+        1728,
+        1344
+      ],
+      "layer": "terrain",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "footing_trim-047",
+      "asset": "footing_trim",
+      "xy_px": [
+        1872,
+        1344
+      ],
+      "layer": "terrain",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "footing_trim-048",
+      "asset": "footing_trim",
+      "xy_px": [
+        2016,
+        1344
+      ],
+      "layer": "terrain",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "footing_trim-049",
+      "asset": "footing_trim",
+      "xy_px": [
+        2160,
+        1344
+      ],
+      "layer": "terrain",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "footing_trim-050",
+      "asset": "footing_trim",
+      "xy_px": [
+        2304,
+        1344
+      ],
+      "layer": "terrain",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "footing_trim-051",
+      "asset": "footing_trim",
+      "xy_px": [
+        2448,
+        1344
+      ],
+      "layer": "terrain",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "footing_trim-052",
+      "asset": "footing_trim",
+      "xy_px": [
+        2592,
+        1344
+      ],
+      "layer": "terrain",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "boundary_wall-053",
+      "asset": "boundary_wall",
+      "xy_px": [
+        0,
+        0
+      ],
+      "layer": "boundary",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "boundary_wall-054",
+      "asset": "boundary_wall",
+      "xy_px": [
+        2736,
+        0
+      ],
+      "layer": "boundary",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "fence_panel-055",
+      "asset": "fence_panel",
+      "xy_px": [
+        144,
+        792
+      ],
+      "layer": "enclosure",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "fence_panel-056",
+      "asset": "fence_panel",
+      "xy_px": [
+        432,
+        792
+      ],
+      "layer": "enclosure",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "fence_panel-057",
+      "asset": "fence_panel",
+      "xy_px": [
+        2016,
+        792
+      ],
+      "layer": "enclosure",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "fence_panel-058",
+      "asset": "fence_panel",
+      "xy_px": [
+        2304,
+        792
+      ],
+      "layer": "enclosure",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "fence_panel-059",
+      "asset": "fence_panel",
+      "xy_px": [
+        1080,
+        792
+      ],
+      "layer": "enclosure",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "fence_panel-060",
+      "asset": "fence_panel",
+      "xy_px": [
+        1368,
+        792
+      ],
+      "layer": "enclosure",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "fence_panel_alt-061",
+      "asset": "fence_panel_alt",
+      "xy_px": [
+        720,
+        792
+      ],
+      "layer": "enclosure",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "fence_panel_alt-062",
+      "asset": "fence_panel_alt",
+      "xy_px": [
+        2592,
+        792
+      ],
+      "layer": "enclosure",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "fence_panel_alt-063",
+      "asset": "fence_panel_alt",
+      "xy_px": [
+        1656,
+        792
+      ],
+      "layer": "enclosure",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "fence_post-064",
+      "asset": "fence_post",
+      "xy_px": [
+        144,
+        720
+      ],
+      "layer": "enclosure",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "fence_post-065",
+      "asset": "fence_post",
+      "xy_px": [
+        504,
+        720
+      ],
+      "layer": "enclosure",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "fence_post-066",
+      "asset": "fence_post",
+      "xy_px": [
+        864,
+        720
+      ],
+      "layer": "enclosure",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "fence_post-067",
+      "asset": "fence_post",
+      "xy_px": [
+        1944,
+        720
+      ],
+      "layer": "enclosure",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "fence_post-068",
+      "asset": "fence_post",
+      "xy_px": [
+        2304,
+        720
+      ],
+      "layer": "enclosure",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "fence_post-069",
+      "asset": "fence_post",
+      "xy_px": [
+        2664,
+        720
+      ],
+      "layer": "enclosure",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "arena_flag-070",
+      "asset": "arena_flag",
+      "xy_px": [
+        432,
+        576
+      ],
+      "layer": "enclosure",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "arena_flag-071",
+      "asset": "arena_flag",
+      "xy_px": [
+        2304,
+        576
+      ],
+      "layer": "enclosure",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "sword_rack-072",
+      "asset": "sword_rack",
+      "xy_px": [
+        216,
+        864
+      ],
+      "layer": "enclosure",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "bow_rack-073",
+      "asset": "bow_rack",
+      "xy_px": [
+        2520,
+        864
+      ],
+      "layer": "enclosure",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "gate_leaf_left-074",
+      "asset": "gate_leaf_left",
+      "xy_px": [
+        1056,
+        576
+      ],
+      "layer": "architecture",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "gate_leaf_right-075",
+      "asset": "gate_leaf_right",
+      "xy_px": [
+        1440,
+        576
+      ],
+      "layer": "architecture",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "gate_frieze-076",
+      "asset": "gate_frieze",
+      "xy_px": [
+        1056,
+        504
+      ],
+      "layer": "architecture",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "gate_post-077",
+      "asset": "gate_post",
+      "xy_px": [
+        936,
+        480
+      ],
+      "layer": "architecture",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "gate_post-078",
+      "asset": "gate_post",
+      "xy_px": [
+        1824,
+        480
+      ],
+      "layer": "architecture",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "gate_beam-079",
+      "asset": "gate_beam",
+      "xy_px": [
+        936,
+        396
+      ],
+      "layer": "architecture",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "gate_corbel-080",
+      "asset": "gate_corbel",
+      "xy_px": [
+        936,
+        408
+      ],
+      "layer": "architecture",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "gate_corbel-081",
+      "asset": "gate_corbel",
+      "xy_px": [
+        1800,
+        408
+      ],
+      "layer": "architecture",
+      "mirror": true,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "gate_roof_left-082",
+      "asset": "gate_roof_left",
+      "xy_px": [
+        864,
+        216
+      ],
+      "layer": "architecture",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "gate_roof_middle-083",
+      "asset": "gate_roof_middle",
+      "xy_px": [
+        1080,
+        216
+      ],
+      "layer": "architecture",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "gate_roof_middle-084",
+      "asset": "gate_roof_middle",
+      "xy_px": [
+        1224,
+        216
+      ],
+      "layer": "architecture",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "gate_roof_middle-085",
+      "asset": "gate_roof_middle",
+      "xy_px": [
+        1368,
+        216
+      ],
+      "layer": "architecture",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "gate_roof_middle-086",
+      "asset": "gate_roof_middle",
+      "xy_px": [
+        1512,
+        216
+      ],
+      "layer": "architecture",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "gate_roof_middle-087",
+      "asset": "gate_roof_middle",
+      "xy_px": [
+        1656,
+        216
+      ],
+      "layer": "architecture",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "gate_roof_right-088",
+      "asset": "gate_roof_right",
+      "xy_px": [
+        1800,
+        216
+      ],
+      "layer": "architecture",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "gate_ridge-089",
+      "asset": "gate_ridge",
+      "xy_px": [
+        1080,
+        207
+      ],
+      "layer": "architecture",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "gate_ridge-090",
+      "asset": "gate_ridge",
+      "xy_px": [
+        1224,
+        207
+      ],
+      "layer": "architecture",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "gate_ridge-091",
+      "asset": "gate_ridge",
+      "xy_px": [
+        1368,
+        207
+      ],
+      "layer": "architecture",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "gate_ridge-092",
+      "asset": "gate_ridge",
+      "xy_px": [
+        1512,
+        207
+      ],
+      "layer": "architecture",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "gate_ridge-093",
+      "asset": "gate_ridge",
+      "xy_px": [
+        1656,
+        207
+      ],
+      "layer": "architecture",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "gate_plaque-094",
+      "asset": "gate_plaque",
+      "xy_px": [
+        1224,
+        432
+      ],
+      "layer": "architecture",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "gate_lantern-095",
+      "asset": "gate_lantern",
+      "xy_px": [
+        1032,
+        549
+      ],
+      "layer": "architecture",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    },
+    {
+      "id": "gate_lantern-096",
+      "asset": "gate_lantern",
+      "xy_px": [
+        1764,
+        549
+      ],
+      "layer": "architecture",
+      "mirror": false,
+      "collision": "NONE",
+      "surface": null
+    }
+  ],
+  "layer_order": [
+    "far",
+    "mid",
+    "precinct",
+    "foliage",
+    "enclosure",
+    "architecture",
+    "terrain",
+    "boundary"
+  ],
+  "actor": {
+    "id": "H01/P00",
+    "canvas_px": [
+      192,
+      192
+    ],
+    "root_px": [
+      96,
+      164
+    ],
+    "inputs": {
+      "art/characters/player/vo-phuc/atlas.json": "3c89794d16488aad87645ace835af4512f652027ca4d03ad3c30d779801e50ec",
+      "art/characters/player/vo-phuc/body-atlas.png": "80d31f2a8b4e897ac5023b8bbb4f83f770f553b11754dc7fdae798209379dc13",
+      "art/characters/player/heads/h01-idle.png": "7e3fe24f4077785b5fcd666eb22efd3a09d123ae12bc8450496a8f7f2a375ab4"
+    },
+    "scaling": "native 1:1; facing mirror in review memory only"
+  },
+  "lighting": "overhead daylight; short hard contact shadows; no glow",
+  "palette": {
+    "ink": "#344546",
+    "stone_deep": "#495d5e",
+    "stone_shade": "#657673",
+    "stone": "#84918a",
+    "stone_half": "#778781",
+    "stone_light": "#a8b09e",
+    "stone_tip": "#c0c3ac",
+    "joint": "#5b6b67",
+    "wood_ink": "#3e352d",
+    "wood_deep": "#594331",
+    "wood": "#87633e",
+    "wood_light": "#ac8150",
+    "wood_tip": "#c8a16a",
+    "wood_worn": "#927653",
+    "red_deep": "#593b37",
+    "red": "#7d4b42",
+    "red_light": "#a86d56",
+    "bronze": "#b0a077",
+    "bronze_shade": "#7d7051",
+    "roof_ink": "#2f4648",
+    "roof_deep": "#3c5859",
+    "roof": "#527172",
+    "roof_light": "#7c9590",
+    "roof_tip": "#a0afa2",
+    "green": "#4b6650"
+  },
+  "landmark": "open timber canopy and side screens / LUẬN VÕ ĐÀI plaque",
+  "animation": "NONE; static flags; no unnecessary GIF",
+  "surface_owner": "layout.json only; decorations do not generate collision",
+  "visual_revision": {
+    "from_version": "luan-vo-dai-review01",
+    "scope": "artwork and scenery placements only; gameplay layout bytes frozen",
+    "layout_sha256": "71b00736f3d36a8286a84a59b989405c82a81b9984d9b991aa0d689f43f72671",
+    "before_panorama_sha256": "27c998ab63fcb50ae965faee50b2e4f902f1e2452fe5faaa2055cb754314c5c7",
+    "legacy_note": "layout.world_graph.physical_gate retains Review01 descriptive closed landmark text to preserve bytes; current open canopy is scene.landmark, still no interaction/portal",
+    "changes": [
+      "Open central bay; narrow return screens replace closed door plane",
+      "Low horizontal balustrade with wide/short bays and shorter posts",
+      "Full-height architectural piers keep exact side bounds",
+      "World-space hand-set dressed stone courses and restrained unique wear",
+      "Independent distant roof/wall modules; no stands or new compound",
+      "Staggered clay roof lips, wood joints and cloth folds"
+    ]
+  }
+}
