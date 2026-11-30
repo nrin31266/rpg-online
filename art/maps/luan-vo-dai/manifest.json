@@ -824,20 +824,20 @@
     }
   },
   "shared_dependencies": {
+    "art-source/maps/approved-inputs/player/heads/h01-idle.png": "7e3fe24f4077785b5fcd666eb22efd3a09d123ae12bc8450496a8f7f2a375ab4",
+    "art-source/maps/approved-inputs/player/vo-phuc/atlas.json": "3c89794d16488aad87645ace835af4512f652027ca4d03ad3c30d779801e50ec",
+    "art-source/maps/approved-inputs/player/vo-phuc/body-atlas.png": "80d31f2a8b4e897ac5023b8bbb4f83f770f553b11754dc7fdae798209379dc13",
     "art-source/maps/van-khe-thon/draw.py": "1cedf157f40beebda6a88428e386945cbe80f5eb03eefa065fb7c500cde99029",
-    "art-source/maps/van-khe-thon/renderer.py": "15bc8f77b8e6fe993629cbdc33c48a62f03aa7527f79c198be9a6c25bf57e9c8",
-    "art/characters/player/heads/h01-idle.png": "7e3fe24f4077785b5fcd666eb22efd3a09d123ae12bc8450496a8f7f2a375ab4",
-    "art/characters/player/vo-phuc/atlas.json": "3c89794d16488aad87645ace835af4512f652027ca4d03ad3c30d779801e50ec",
-    "art/characters/player/vo-phuc/body-atlas.png": "80d31f2a8b4e897ac5023b8bbb4f83f770f553b11754dc7fdae798209379dc13",
+    "art-source/maps/van-khe-thon/renderer.py": "b9b35771bc62f7451e756d81e99f97b615ed930f9689782477d8a31f6b7df8fc",
     "art/maps/thanh-truc-vien/sprites/bow_rack.png": "a2e3f0e8264747f975eaa08f85b9e32c71297675e1dfcb20e2b0405f3cbc93d2",
     "art/maps/thanh-truc-vien/sprites/sword_rack.png": "c478151b8c4073fe2e1bd35d70b4a4eacde2f8a100b6d47969cb6375538959c1"
   },
   "input_sha256": {
+    "art-source/maps/approved-inputs/player/heads/h01-idle.png": "7e3fe24f4077785b5fcd666eb22efd3a09d123ae12bc8450496a8f7f2a375ab4",
+    "art-source/maps/approved-inputs/player/vo-phuc/atlas.json": "3c89794d16488aad87645ace835af4512f652027ca4d03ad3c30d779801e50ec",
+    "art-source/maps/approved-inputs/player/vo-phuc/body-atlas.png": "80d31f2a8b4e897ac5023b8bbb4f83f770f553b11754dc7fdae798209379dc13",
     "art-source/maps/van-khe-thon/draw.py": "1cedf157f40beebda6a88428e386945cbe80f5eb03eefa065fb7c500cde99029",
-    "art-source/maps/van-khe-thon/renderer.py": "15bc8f77b8e6fe993629cbdc33c48a62f03aa7527f79c198be9a6c25bf57e9c8",
-    "art/characters/player/heads/h01-idle.png": "7e3fe24f4077785b5fcd666eb22efd3a09d123ae12bc8450496a8f7f2a375ab4",
-    "art/characters/player/vo-phuc/atlas.json": "3c89794d16488aad87645ace835af4512f652027ca4d03ad3c30d779801e50ec",
-    "art/characters/player/vo-phuc/body-atlas.png": "80d31f2a8b4e897ac5023b8bbb4f83f770f553b11754dc7fdae798209379dc13",
+    "art-source/maps/van-khe-thon/renderer.py": "b9b35771bc62f7451e756d81e99f97b615ed930f9689782477d8a31f6b7df8fc",
     "art/maps/thanh-truc-vien/sprites/bow_rack.png": "a2e3f0e8264747f975eaa08f85b9e32c71297675e1dfcb20e2b0405f3cbc93d2",
     "art/maps/thanh-truc-vien/sprites/sword_rack.png": "c478151b8c4073fe2e1bd35d70b4a4eacde2f8a100b6d47969cb6375538959c1"
   },
@@ -910,8 +910,8 @@
     "art/maps/luan-vo-dai/review/modules-background.png": "f379c15c11f8866cb8bf6a51e3e3f49b0260a6fd37b5e8eac86b9a89de5c432a"
   },
   "layout_sha256": "71b00736f3d36a8286a84a59b989405c82a81b9984d9b991aa0d689f43f72671",
-  "scene_sha256": "bb58545da9a030de2ef3625d8642baaa0cb070abc046b7c3607a3438a3d188bd",
-  "approval_sha256": "7544a225bb5fa94e6b82ffd237df53f4ae70524998f0a3f488881d4d60bd7264",
+  "scene_sha256": "9cd8d9c3745a1baed860d45a090f975d62d70a2e54764c2342a8d3381cf95f1b",
+  "approval_sha256": "73b98cf3a3c1c4629075615fc1f2d31944e9a19a45c8bc449f71697e344b99ac",
   "checks": {
     "local_modules": 40,
     "shared_modules": 2,

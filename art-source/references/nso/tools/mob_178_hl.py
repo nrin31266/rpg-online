@@ -23,7 +23,7 @@ save_gif = mob_53_hl.save_gif
 
 
 def load():
-    return json.loads(META.read_text())
+    return mob_53_hl.current_metadata('178')
 
 
 def amber(c):
@@ -102,6 +102,9 @@ def combat_frames(meta,mob,images,origin):
 
 
 def render(meta):
+    current=mob_53_hl.active_review('178')
+    if current is not None:
+        return current.render()
     images,meta['extraction']=extract(meta);meta['assets']={}
     for i,image in enumerate(images):
         path=SPRITES/f'178_hl_{i}.png';image.save(path)
@@ -119,6 +122,13 @@ def render(meta):
 
 
 def verify(meta=None):
+    if meta is not None and 'restored_from' in meta:
+        return mob_53_hl.verify_current(meta)
+    if meta is None:
+        current=mob_53_hl.active_review('178')
+        if current is not None:
+            current.verify()
+            return mob_53_hl.nso_inventory(current.load())
     meta=meta or load()
     assert meta['id']==KEY and meta['origin']=='user-supplied-ai-remake-referencing-nso'
     assert meta['density']==3 and meta['pivot']==[0.5,0]

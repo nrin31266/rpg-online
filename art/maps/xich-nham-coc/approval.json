@@ -12,7 +12,7 @@
   "panorama_sha256": "49d2a16652995bd2599b29d4763358448fd86ea69d032b001f7c0125ef92fe68",
   "panorama_rgba_sha256": "5fadda9b3cfc10e8112d305a58a10363b45f32aab93f3ca9a60045b04dc36cf5",
   "layout_sha256": "c6fda73a2c8191172a488ff0631eee8b23b2c94a33b172286143a054ec89d774",
-  "scene_sha256": "a3a4c7d4c3488c0afea9c94016be629540f4eb7808f4528e8ccbf22fef571ef5",
+  "scene_sha256": "a07e3d90c29276699a6c8bcb4271e00ed0a14c55d5f67871f24f61d61beea7f6",
   "gameplay_proposal_sha256": "d8ae8812bcdeb2cad89c462bc7db8d3c4209a952ee17a2a05fc0a3e92236029b",
   "material": {
     "version": "xich-nham-coc-approved-v1",
@@ -664,7 +664,7 @@
     },
     "baseline_sha256": {
       "art/maps/xich-nham-coc/layout.json": "c6fda73a2c8191172a488ff0631eee8b23b2c94a33b172286143a054ec89d774",
-      "art/maps/xich-nham-coc/scene.json": "a3a4c7d4c3488c0afea9c94016be629540f4eb7808f4528e8ccbf22fef571ef5"
+      "art/maps/xich-nham-coc/scene.json": "a07e3d90c29276699a6c8bcb4271e00ed0a14c55d5f67871f24f61d61beea7f6"
     },
     "runtime": "PENDING_NOT_IMPORTED",
     "scope": "artwork only; no functional geometry or quest edits"
@@ -829,10 +829,10 @@
     "art-source/maps/thanh-truc-vien/renderer.py": "382585ab94347ebbf0ff39a7c410364359ee85f80491598a9c58dd6e90dba000",
     "art-source/maps/truc-anh-lam/renderer.py": "9cf8e931e501d63b5f6d606c3e6a8e7387d3bf218c205249e73628bb4b3d6035",
     "art-source/maps/van-khe-thon/draw.py": "1cedf157f40beebda6a88428e386945cbe80f5eb03eefa065fb7c500cde99029",
-    "art-source/maps/van-khe-thon/renderer.py": "15bc8f77b8e6fe993629cbdc33c48a62f03aa7527f79c198be9a6c25bf57e9c8",
-    "art/characters/player/heads/h01-idle.png": "7e3fe24f4077785b5fcd666eb22efd3a09d123ae12bc8450496a8f7f2a375ab4",
-    "art/characters/player/vo-phuc/atlas.json": "3c89794d16488aad87645ace835af4512f652027ca4d03ad3c30d779801e50ec",
-    "art/characters/player/vo-phuc/body-atlas.png": "80d31f2a8b4e897ac5023b8bbb4f83f770f553b11754dc7fdae798209379dc13",
+    "art-source/maps/van-khe-thon/renderer.py": "b9b35771bc62f7451e756d81e99f97b615ed930f9689782477d8a31f6b7df8fc",
+    "art-source/maps/approved-inputs/player/heads/h01-idle.png": "7e3fe24f4077785b5fcd666eb22efd3a09d123ae12bc8450496a8f7f2a375ab4",
+    "art-source/maps/approved-inputs/player/vo-phuc/atlas.json": "3c89794d16488aad87645ace835af4512f652027ca4d03ad3c30d779801e50ec",
+    "art-source/maps/approved-inputs/player/vo-phuc/body-atlas.png": "80d31f2a8b4e897ac5023b8bbb4f83f770f553b11754dc7fdae798209379dc13",
     "art/maps/bach-van-nhai/sprites/mountain_scree.png": "6ab834fc238d585338c95aa1bb5b067b4882c80d469c3c69f57048ba4dc599d6",
     "art/maps/xich-nham-coc/sprites/p02r_sand_boulder_0.png": "6f443019a921785053e5c12ad438d76fe7550a271f5b8367ab958cf4424ca229",
     "art/maps/xich-nham-coc/sprites/p02r_sand_boulder_1.png": "5bc0ba8a590223cf9d6cb53c762db4ec4857cf26186507f1995d5da94fe389b6",

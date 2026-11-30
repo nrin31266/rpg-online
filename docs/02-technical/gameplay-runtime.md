@@ -304,7 +304,7 @@ Placement validates target/fragment/quest epoch/map/range/active policy and atom
 
 **Inventory additions:** fill compatible stacks first, then new stacks up to capacity. Commit all quantity or retain unchanged ground/pending. Compatibility includes template/binding/instance flags; tutorial/manual-bound never merges with unbound. Explicit Sort-Merge/Split/Discard follow Items/Roadmap; auto-stack does not depend on Sort UI.
 
-**Equipment evaluator:** ItemDefinition retains `GearSlot`, `rarityPrimaryStatIds`, `enhanceStatRules`, `fixedSlotBonusDefinition`, `equipLevel` under [Items](../01-design/items-and-economy.md#gear-economy). Armor/Pants/Boots are HP-family, Weapon/Ring/Necklace MP-family; UI positions do not determine stats. Apply rarity/enhance, fixed ACC/EVA/Crit/movement, flat gains and Tinh Hoa in the design order.
+**Equipment evaluator:** ItemDefinition retains `GearSlot`, `rarityPrimaryStatIds`, `enhanceStatRules`, `fixedSlotBonusDefinition`, `equipLevel` under [Items](../01-design/items-and-economy.md#gear-economy). The eight slots include JadeCharm and SpiritSeal. Armor/Pants/Boots/JadeCharm are HP-family, Weapon/Ring/Necklace/SpiritSeal MP-family; UI positions do not determine stats. Apply rarity/enhance, fixed ACC/EVA/Crit/movement, flat gains and Tinh Hoa in the design order.
 
 Six class weapon templates remain distinct, not wearer-dependent stats. Drop/buy eligibility differs from equip; class/equipLevel checks run at equip/transfer preview and commit, not inferred from MapId/source. Respect enhancement caps, level-derived Tinh Hoa and locked/unlocked tooltips; HP/MP tuning does not change prices/sources.
 

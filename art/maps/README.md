@@ -22,14 +22,14 @@ PPU96 là tỷ lệ artwork/review, không khóa geometry/camera production. S�
 
 | Map | Panorama px | PPU / family | Module riêng | Review PNG+GIF | Package: file / byte | Source: file / byte |
 | --- | --- | --- | --- | --- | --- | --- |
-| 01 | 6048×1728 | 96 / Forest | 91 | 12+1 | 110 / 2,826,785 | 9 / 176,607 |
-| 02 | 6912×2016 | 96 / Forest | 58 | 14+0 | 78 / 4,148,353 | 5 / 62,413 |
-| 03 | 13248×2016 | 96 / Forest | 28 | 17+1 | 52 / 7,003,009 | 5 / 61,024 |
-| 04 | 20160×2592 | 96 / Forest | 37 | 30+1 | 74 / 20,113,112 | 10 / 108,531 |
-| 05 | 17280×4032 | 96 / Mountain | 77 | 26+1 | 110 / 15,581,270 | 5 / 81,605 |
-| 06 | 18432×3744 | 96 / Mountain | 35 | 31+0 | 72 / 11,264,214 | 5 / 80,195 |
-| 07 | 18144×4032 | 96 / Ancient | 55 | 32+0 | 93 / 11,898,236 | 5 / 88,475 |
-| 08 | 2880×1440 | 96 / Forest | 40 | 19+0 | 65 / 2,000,582 | 5 / 57,777 |
+| 01 | 6048×1728 | 96 / Forest | 91 | 12+1 | 110 / 2,826,938 | 9 / 176,641 |
+| 02 | 6912×2016 | 96 / Forest | 58 | 14+0 | 78 / 4,148,698 | 5 / 62,431 |
+| 03 | 13248×2016 | 96 / Forest | 28 | 17+1 | 52 / 7,003,264 | 5 / 61,024 |
+| 04 | 20160×2592 | 96 / Forest | 37 | 30+1 | 74 / 20,113,367 | 10 / 108,531 |
+| 05 | 17280×4032 | 96 / Mountain | 77 | 26+1 | 110 / 15,581,525 | 5 / 81,605 |
+| 06 | 18432×3744 | 96 / Mountain | 35 | 31+0 | 72 / 11,264,469 | 5 / 80,195 |
+| 07 | 18144×4032 | 96 / Ancient | 55 | 32+0 | 93 / 11,898,491 | 5 / 88,475 |
+| 08 | 2880×1440 | 96 / Forest | 40 | 19+0 | 65 / 2,000,837 | 5 / 57,777 |
 
 Map01 dùng thêm21 tile Forest Kit và21 module Forest Bridge & Stream; 91 module riêng gồm59 kiến trúc/scenery và32 PNG trong sprites/terrain. Map06 scene giữ catalog/local_modules lịch sử42, nhưng pipeline approved dùng effective_asset_catalog với35 PNG riêng; các path lịch sử không còn được loader đọc. Các tham chiếu shared vẫn giữ nguyên. Không sửa scene chỉ để chuẩn hóa số kiểm kê.
 
@@ -37,18 +37,26 @@ Map01 dùng thêm21 tile Forest Kit và21 module Forest Bridge & Stream; 91 modu
 
 Mỗi manifest/SHA256SUMS giữ path và hash cụ thể. Bảng sau liệt kê scope, gồm PNG, nhân vật/quái và helper source read-only; không phải yêu cầu copy các file sang map.
 
+Sau khi hợp nhất main `2c1d4fe`, bốn đầu vào review cũ (H01 Idle, atlas JSON,
+body atlas và Bù Nhìn Idle) được giữ nguyên byte trong
+[bundle nguồn approved](../../art-source/maps/approved-inputs/README.md).
+Tám map trỏ tới bundle để tái dựng đúng review đã duyệt; tài nguyên nhân vật/mob
+mới của main vẫn là bộ hiện hành. Chỉ đường dẫn dependency trong scene và hash
+metadata đổi; layout, placement/gameplay proposal và PNG/GIF map không đổi.
+Bundle không phải archive prototype, không dùng để ghi đè art hiện hành hoặc import Unity.
+
 | Map | Scope dependency ngoài package |
 | --- | --- |
-| 01 | `art/characters/player`; `art/maps/forest-bridge-stream-01`; `art/maps/forest-kit-01` |
-| 02 | `art-source/maps/van-khe-thon`; `art/characters/player`; `art/maps/forest-kit-01`; `art/maps/van-khe-thon`; `art/mods/0` |
-| 03 | `art-source/maps/thanh-truc-vien`; `art-source/maps/van-khe-thon`; `art/characters/player`; `art/maps/forest-bridge-stream-01`; `art/maps/forest-kit-01`; `art/maps/thanh-truc-vien`; `art/maps/van-khe-thon`; `art/mods/178`; `art/mods/53` |
-| 04 | `art-source/maps/thanh-truc-vien`; `art-source/maps/van-khe-thon`; `art/characters/player`; `art/maps/forest-bridge-stream-01`; `art/maps/forest-kit-01`; `art/maps/suong-hoa-nguyen`; `art/maps/van-khe-thon`; `art/mods/131`; `art/mods/134`; `art/mods/178` |
-| 05 | `art-source/maps/thanh-truc-vien`; `art-source/maps/truc-anh-lam`; `art-source/maps/van-khe-thon`; `art/characters/player`; `art/maps/forest-kit-01`; `art/maps/truc-anh-lam`; `art/maps/van-khe-thon`; `art/mods/134` |
-| 06 | `art-source/maps/bach-van-nhai`; `art-source/maps/thanh-truc-vien`; `art-source/maps/truc-anh-lam`; `art-source/maps/van-khe-thon`; `art/characters/player`; `art/maps/bach-van-nhai` |
-| 07 | `art-source/maps/bach-van-nhai`; `art-source/maps/thanh-truc-vien`; `art-source/maps/truc-anh-lam`; `art-source/maps/van-khe-thon`; `art-source/maps/xich-nham-coc`; `art/characters/player` |
-| 08 | `art-source/maps/van-khe-thon`; `art/characters/player`; `art/maps/thanh-truc-vien` |
+| 01 | `art-source/maps/approved-inputs`; `art/maps/forest-bridge-stream-01`; `art/maps/forest-kit-01` |
+| 02 | `art-source/maps/van-khe-thon`; `art-source/maps/approved-inputs`; `art/maps/forest-kit-01`; `art/maps/van-khe-thon` |
+| 03 | `art-source/maps/thanh-truc-vien`; `art-source/maps/van-khe-thon`; `art-source/maps/approved-inputs`; `art/maps/forest-bridge-stream-01`; `art/maps/forest-kit-01`; `art/maps/thanh-truc-vien`; `art/maps/van-khe-thon`; `art/mods/178`; `art/mods/53` |
+| 04 | `art-source/maps/thanh-truc-vien`; `art-source/maps/van-khe-thon`; `art-source/maps/approved-inputs`; `art/maps/forest-bridge-stream-01`; `art/maps/forest-kit-01`; `art/maps/suong-hoa-nguyen`; `art/maps/van-khe-thon`; `art/mods/131`; `art/mods/134`; `art/mods/178` |
+| 05 | `art-source/maps/thanh-truc-vien`; `art-source/maps/truc-anh-lam`; `art-source/maps/van-khe-thon`; `art-source/maps/approved-inputs`; `art/maps/forest-kit-01`; `art/maps/truc-anh-lam`; `art/maps/van-khe-thon`; `art/mods/134` |
+| 06 | `art-source/maps/bach-van-nhai`; `art-source/maps/thanh-truc-vien`; `art-source/maps/truc-anh-lam`; `art-source/maps/van-khe-thon`; `art-source/maps/approved-inputs`; `art/maps/bach-van-nhai` |
+| 07 | `art-source/maps/bach-van-nhai`; `art-source/maps/thanh-truc-vien`; `art-source/maps/truc-anh-lam`; `art-source/maps/van-khe-thon`; `art-source/maps/xich-nham-coc`; `art-source/maps/approved-inputs` |
+| 08 | `art-source/maps/van-khe-thon`; `art-source/maps/approved-inputs`; `art/maps/thanh-truc-vien` |
 
-Dependency Map08 chính xác: Map01 draw.py/renderer.py; Map02 sword_rack.png và bow_rack.png; H01/P00 atlas.json, body-atlas.png và heads/h01-idle.png. Không còn dependency NSO/panorama so sánh/fixture cũ để build Map08.
+Dependency Map08 chính xác: Map01 draw.py/renderer.py; Map02 sword_rack.png và bow_rack.png; H01/P00 atlas.json, body-atlas.png và heads/h01-idle.png trong bundle nguồn approved. Không còn dependency NSO/panorama so sánh/fixture cũ để build Map08.
 
 - [Forest Kit 01](forest-kit-01/):21 tile đất/cỏ/gỗ/trúc/đá, nguồn dùng chung giữ nguyên.
 - [Forest Bridge & Stream Kit 01](forest-bridge-stream-01/README.md):21 module, bốn frame flow; placement riêng theo map.

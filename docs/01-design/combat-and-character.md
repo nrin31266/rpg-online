@@ -117,7 +117,7 @@ Bốn icon tái dùng motif của phái.
 | Milestone | Kiếm / Cung | Cách nhận và học |
 | --- | --- | --- |
 | Q6 / Lv 5 | Thanh Phong Kiếm Phổ / Linh Vũ Cung Phổ | Staged grant sau class choice, trước cast objective; use unlock active nhập môn |
-| Q8 reward | Liệt Dương Kiếm Phổ / Tam Tinh Cung Phổ | Completion reward Lv 8; use cần Lv 10 + đã học nhập môn, unlock S2 độc lập, giữ S1 |
+| Q8 reward | Phần Viêm Kiếm Phổ / Tam Tinh Cung Phổ | Completion reward Lv 8; use cần Lv 10 + đã học nhập môn, unlock S2 độc lập, giữ S1 |
 | Q11 reward / Lv 17 | Thiên Cương Kiếm Quyết / Huyền Băng Tiễn Quyết | Completion reward + Rare weapon; use cần Lv 17 + nhập môn, unlock đại chiêu; không bắt buộc đã học tiến cảnh |
 
 Bí kíp được cấp một lần theo đúng phái, mỗi chồng 1 cuốn và gắn với nhiệm vụ. Có thể cất trong rương của cùng nhân vật; muốn học phải đưa vào túi. Không bán, rơi hoặc giao dịch bí kíp.
@@ -132,18 +132,18 @@ Lv 10 có book chưa học vẫn nhập môn, tiến cảnh feedback ngắn khi 
 
 ## Bộ kỹ năng — BASELINE / TUNABLE
 
-Tên hiển thị dưới đây dùng chung cho bảng kỹ năng, bí kíp, tooltip và VFX binding. Thanh Phong/Linh Vũ là S1 nhập môn, Liệt Dương/Tam Tinh là S2 tiến cảnh, Thiên Cương/Huyền Băng là S3 đại chiêu; giữ SkillId và toàn bộ cơ chế. Tam Tinh là ba hit logic trong một lần nhả dây, không ba lần bắn liên tiếp; tên võ học không thêm hiệu ứng hoặc thực thể triệu hồi.
+Tên hiển thị dưới đây dùng chung cho bảng kỹ năng, tooltip và VFX binding. Thanh Phong/Linh Vũ là S1 nhập môn, Phần Viêm/Tam Tinh là S2 tiến cảnh, Thiên Cương/Huyền Băng là S3 đại chiêu; giữ SkillId và toàn bộ cơ chế. Tên bí kíp theo danh mục phía trên; Phần Viêm Kiếm Phổ mở Phần Viêm Trảm. Tam Tinh là ba hit logic trong một lần nhả dây, không ba lần bắn liên tiếp; tên võ học không thêm hiệu ứng hoặc thực thể triệu hồi.
 
 | Class / profile | Lv / manual | Primary / propagation | Power | Max | MP / CD | Status |
 | --- | --- | --- | --- | ---: | --- | --- |
 | Thanh Phong Trảm | 5 / Q6 | Cận chiến, một mục tiêu, 1,7 u | 1,20 × | 1 | 2 / 0,60 s | Không |
-| Liệt Dương Trảm | 10 / Q8 | Primary cận chiến 1,7 u + secondary gần primary; bounds ở contract dưới | 1,35 × / mục tiêu | 3 | 3 / 0,90 s | Bỏng 4% |
+| Phần Viêm Trảm | 10 / Q8 | Primary cận chiến 1,7 u + secondary gần primary; bounds ở contract dưới | 1,35 × / mục tiêu | 3 | 3 / 0,90 s | Bỏng 4% |
 | Thiên Cương Kiếm Khí | 17 / Q11 | Primary cast range 5,5 u + secondary gần primary; primary-first falloff | 2,80 / 2,60 / 2,40 / 2,20 / 2,00 × | 5 | 16 / 6 s | Bỏng 70% |
 | Linh Vũ Tiễn | 5 / Q6 | Một mục tiêu logic, 6,5 u; một tên hình ảnh | 1,15 × | 1 | 2 / 0,60 s | Không |
 | Tam Tinh Tiễn | 10 / Q8 | Spread logic 6,5 u, ba hit | 0,70 / 0,60 / 0,50 × / tên | 3 hit indices; tối đa 3 target, cho phép trùng target | 3 / 0,90 s | Băng Hàn: 2% Normal / 1% Linh; 2% Boss / PvP |
 | Huyền Băng Tiễn | 17 / Q11 | Mục tiêu chính 6,5 u + nổ bán kính 2 u | 2,80 × chính; 1,60 × phụ | 1 + 4 | 16 / 6 s | Băng Hàn: 45% Normal / 30% Linh; 100% Boss / PvP |
 
-Tầm đánh trong skill profiles là tầm thực, không cộng thêm nội tại. Liệt Dương Trảm có cùng Bỏng 4% ở mọi level từ Lv 10; Thiên Cương Kiếm Khí dùng cùng effect với 70% chance. Nội tại Lv 13 chỉ nhân sát thương trực tiếp khi đúng cự ly.
+Tầm đánh trong skill profiles là tầm thực, không cộng thêm nội tại. Phần Viêm Trảm có cùng Bỏng 4% ở mọi level từ Lv 10; Thiên Cương Kiếm Khí dùng cùng effect với 70% chance. Nội tại Lv 13 chỉ nhân sát thương trực tiếp khi đúng cự ly.
 
 <a id="focus-input"></a>
 
@@ -288,7 +288,7 @@ Một action lock chung; CD / MP commit tại cast start, basic Tân Lữ cũng 
 | --- | --- | --- |
 | Basic Tân Lữ | +0,10 s | 0,32 s |
 | Nhập môn single (hai class) | +0,12 s | 0,30 s |
-| Liệt Dương Trảm | +0,14 s | 0,30 s |
+| Phần Viêm Trảm | +0,14 s | 0,30 s |
 | Tam Tinh Tiễn | Ba logical hits cùng +0,12 s | 0,34 s |
 | Thiên Cương Kiếm Khí | +0,16 s | 0,40 s |
 | Huyền Băng Tiễn | +0,18 s | 0,40 s |

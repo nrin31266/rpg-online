@@ -1,0 +1,57 @@
+{
+  "cadence": "Selected NSO review GIFs: 100ms/sample, not verified live-client timing",
+  "cooldownPolicy": "Maximum skill point in local SQL (12 for class skills, 0 for novice)",
+  "sql": "research/SRC NSOACE FIX/nsoz.sql",
+  "sqlSha256": "8ee1ff4c5dc4908b51a902ed0311baa28e9072f7f38cc48cfd2b0cf56a807730",
+  "skills": [
+    {
+      "paint": 0,
+      "templateId": 0,
+      "skillId": 0,
+      "point": 0,
+      "cooldownMs": 500
+    },
+    {
+      "paint": 1,
+      "templateId": 1,
+      "skillId": 13,
+      "point": 12,
+      "cooldownMs": 300
+    },
+    {
+      "paint": 46,
+      "templateId": 61,
+      "skillId": 667,
+      "point": 12,
+      "cooldownMs": 300
+    },
+    {
+      "paint": 64,
+      "templateId": 79,
+      "skillId": 889,
+      "point": 12,
+      "cooldownMs": 300
+    },
+    {
+      "paint": 17,
+      "templateId": 30,
+      "skillId": 312,
+      "point": 12,
+      "cooldownMs": 500
+    },
+    {
+      "paint": 61,
+      "templateId": 76,
+      "skillId": 850,
+      "point": 12,
+      "cooldownMs": 350
+    },
+    {
+      "paint": 67,
+      "templateId": 82,
+      "skillId": 928,
+      "point": 12,
+      "cooldownMs": 350
+    }
+  ]
+}

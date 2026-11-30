@@ -1,0 +1,13 @@
+Use case: stylized-concept. ONE source atlas of EIGHT small reusable presentation VFX sprite primitives for the existing Vietnamese pixel RPG Huyền Lộ. Match the attached UI/skill art palette, dark outlines and crisp deliberate pixel clusters, warm gold/jade for beneficial events and cool cyan for MP. These are reusable individual source textures, not finished timed animations. Do not draw active skill attacks, burning/freezing/slow effects, player or mobs, Boss effects, map props, clothing, boots, portraits, menus or writing.
+Exactly 4 equal square columns x2 rows. Each cell ONE isolated compact transparent sprite, generous padding, alpha zero outside its shape, no cell borders, icon-square backgrounds, stray particles crossing cells, text, numbers or watermark.
+Row1 left to right:
+1 small green-jade healing puff made of three clustered glints around a tiny rising droplet, for HP restoration;
+2 analogous cyan/blue spirit-mana puff, with a tiny diamond instead of the HP droplet, readable beyond color;
+3 golden-white revival ward ring with a simple inward broken-seal motif, centered empty interior, suitable to pulse around a character;
+4 warm gold four-point glint with a small ancient-seal curl for item enhancement success.
+Row2:
+5 short dull gray/bronze cracked-rim flash, readable as enhancement failure but NOT a destroyed item;
+6 jade/gold flowing transfer arrow, compact one-direction arc, distinct from a travel talisman;
+7 small neutral gold-white loot glint at the base of a slender short light streak, no coin or item drawn;
+8 thin violet Linh Biến ground sigil, elliptical side-view ring and three original broken-meridian strokes, modest intensity, empty center so actor remains visible.
+All shapes original and reusable. No new mechanics, no entities or damage. Same optical density and pixel scale, no painterly airbrush haze, no photorealistic CGI. Transparent backgrounds between all eight cells.

@@ -82,7 +82,7 @@ class AcademyTests(unittest.TestCase):
     def test_external_assets_are_referenced_without_copies(self):
         s=self.data['scene'];local='art/maps/thanh-truc-vien/sprites/'
         self.assertEqual({name for name,rec in s['asset_catalog'].items() if rec['path'].startswith(local)},set(s['local_modules']))
-        self.assertEqual(s['dummy']['path'],'art/mods/0/sprites/0_hl_0.png');self.assertEqual(s['dummy']['anchor_px'],[100,128])
+        self.assertEqual(s['dummy']['path'],'art-source/maps/approved-inputs/mobs/0_hl_0.png');self.assertEqual(s['dummy']['anchor_px'],[100,128])
         self.assertEqual(self.data['anchor'],[96,164]);self.assertEqual(self.data['actor'].size,(192,192))
         self.assertFalse(any('references/nso/' in rec['path'] for rec in s['asset_catalog'].values()))
 

@@ -24,7 +24,7 @@ file_record = mob_53_hl.file_record
 
 
 def load():
-    return json.loads(META.read_text())
+    return mob_53_hl.current_metadata('131')
 
 
 def amber(c):
@@ -122,6 +122,8 @@ def render(meta):
 
 
 def verify(meta=None):
+    if meta is not None and 'restored_from' in meta:
+        return mob_53_hl.verify_current(meta)
     if meta is None:
         current = mob_53_hl.active_review('131')
         if current is not None:

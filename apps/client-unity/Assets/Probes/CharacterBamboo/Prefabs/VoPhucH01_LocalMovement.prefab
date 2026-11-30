@@ -340,6 +340,7 @@ GameObject:
   - component: {fileID: 1009520310547815681}
   - component: {fileID: 4376334042336526028}
   - component: {fileID: 1673751266345320766}
+  - component: {fileID: 4505344461077114776}
   m_Layer: 0
   m_Name: VoPhucH01_LocalMovement
   m_TagString: Untagged
@@ -521,6 +522,28 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.65, y: 1.35}
   m_EdgeRadius: 0
+--- !u!114 &4505344461077114776
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8940041548869729875}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b4d8cf71131d730da4991a6d3b51d69, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSkillPreview
+  catalogSource: {fileID: 4900000, guid: 89be9d6d64b186c8b97781a9510665c1, type: 3}
+  fragmentAtlas: {fileID: 2800000, guid: c2dcac508f454b9cab649409e2ac0bf3, type: 3}
+  icons:
+  - {fileID: 2800000, guid: ab7043fbf0f959b2ba2ffb2cf66bb6b0, type: 3}
+  - {fileID: 2800000, guid: 1ab6cf4181c3e6658aef041994b0ce40, type: 3}
+  - {fileID: 2800000, guid: 26feca825dbec3489ac3497671ad02cb, type: 3}
+  - {fileID: 2800000, guid: 06565355df8d3e328b640eed1b4323d1, type: 3}
+  - {fileID: 2800000, guid: ca8f09010a38f0d41ada7930d3ed74ad, type: 3}
+  - {fileID: 2800000, guid: 2890407b853e6ecc08c0867752e25972, type: 3}
+  - {fileID: 2800000, guid: 9b57fc37613d2e937978f5d0e1e45fcc, type: 3}
 --- !u!1 &8980153413674022140
 GameObject:
   m_ObjectHideFlags: 0

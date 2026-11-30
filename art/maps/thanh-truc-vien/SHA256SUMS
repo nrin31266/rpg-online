@@ -1,14 +1,15 @@
+b3bf5b998cec36f9ab2b6edf88061be81be28506910adc88451b6c95388c113b  art-source/maps/approved-inputs/mobs/0_hl_0.png
+7e3fe24f4077785b5fcd666eb22efd3a09d123ae12bc8450496a8f7f2a375ab4  art-source/maps/approved-inputs/player/heads/h01-idle.png
+3c89794d16488aad87645ace835af4512f652027ca4d03ad3c30d779801e50ec  art-source/maps/approved-inputs/player/vo-phuc/atlas.json
+80d31f2a8b4e897ac5023b8bbb4f83f770f553b11754dc7fdae798209379dc13  art-source/maps/approved-inputs/player/vo-phuc/body-atlas.png
 3708f9f405e17ee6d93cd1ffe1e802bd020c89186d777ecee9410b05662ee457  art-source/maps/thanh-truc-vien/build.py
 3f44eab1dbaf4d2a24ada0357f0dacb2da5b0922830f08ef97a361953deafc35  art-source/maps/thanh-truc-vien/draw_modules.py
 382585ab94347ebbf0ff39a7c410364359ee85f80491598a9c58dd6e90dba000  art-source/maps/thanh-truc-vien/renderer.py
 d5f240ebbff17a3c60d444d250d927b43d47a659c806677486f8621dc133bc46  art-source/maps/thanh-truc-vien/source.md
-ef4d6f5033fbcffe20ef385ef6263f5d8110bd72b2686c09e05842d88864ee4c  art-source/maps/thanh-truc-vien/test_map.py
+1559ec6f75d2665e51502d8ebb73cd07329f19cc93bf330b99a93c2ea748d3b2  art-source/maps/thanh-truc-vien/test_map.py
 1cedf157f40beebda6a88428e386945cbe80f5eb03eefa065fb7c500cde99029  art-source/maps/van-khe-thon/draw.py
-15bc8f77b8e6fe993629cbdc33c48a62f03aa7527f79c198be9a6c25bf57e9c8  art-source/maps/van-khe-thon/renderer.py
-7e3fe24f4077785b5fcd666eb22efd3a09d123ae12bc8450496a8f7f2a375ab4  art/characters/player/heads/h01-idle.png
-3c89794d16488aad87645ace835af4512f652027ca4d03ad3c30d779801e50ec  art/characters/player/vo-phuc/atlas.json
-80d31f2a8b4e897ac5023b8bbb4f83f770f553b11754dc7fdae798209379dc13  art/characters/player/vo-phuc/body-atlas.png
-29a6851501de68eaf89900881a735dd9923460400d047c8c04dccf7d1250e130  art/maps/README.md
+b9b35771bc62f7451e756d81e99f97b615ed930f9689782477d8a31f6b7df8fc  art-source/maps/van-khe-thon/renderer.py
+2fc6c48ffbc20ff5f5476b7f3f6e4e9b026ae26d32a19c0e9c4928d0cb708e2d  art/maps/README.md
 54fb5078afc29c4108d5af437bc107081c1bff58867c4cdf802736355f5fbc5e  art/maps/forest-kit-01/tiles/bamboo_cluster.png
 a44f75330fb587c3b214a67b1a7eda7fd8772a2d5cbf9be196d8dfb6de8b3801  art/maps/forest-kit-01/tiles/earth_bottom_left.png
 1206cbdb71ee1cd042d0c3092aac15b27b2695ecb5868587db5064bf4c318404  art/maps/forest-kit-01/tiles/earth_bottom_middle.png
@@ -31,9 +32,9 @@ ab3b26ce20b95296ef2707fbeda9ced3d8b335d9c4858c902a5ecdb7ee870c1e  art/maps/fores
 1bad63a080992e54c0840f896193abb5d6847e6277eb11472125272044c80164  art/maps/forest-kit-01/tiles/wood_post_head.png
 172b63ae305c76cbfff985ede1f287da3c56808a11cdb39ca9075449f93aaf24  art/maps/forest-kit-01/tiles/wood_post_repeat.png
 c5715995c61c52d9663c56a420fde60483042605e7831de9a811bca5f45f6c7c  art/maps/thanh-truc-vien/README.md
-c3ce69116da8b9276bd7c3bb95b4e5aa21723a490c9417bd01e3f937518892ba  art/maps/thanh-truc-vien/approval.json
+273d30a9d7bb8c834866b10a81ff2649ad37bb285d3b9fdc40efd55847d98ddf  art/maps/thanh-truc-vien/approval.json
 471d050f0c84dc7eddb2859a8dd3a6b0d4e0be2698dfc7b148b4998385bf40ec  art/maps/thanh-truc-vien/layout.json
-dcb475830812b73e2599a5a04dee4a3ea04b229cf66d6578cc4d5215f4ea1433  art/maps/thanh-truc-vien/manifest.json
+f4158688e1b001a6a7076fae0445c0d7c442f32d3189230643b4d7475d164e45  art/maps/thanh-truc-vien/manifest.json
 d0413dd6dd90e3663a34396660e3a045177c7c8537b240f674bbdb5084692e79  art/maps/thanh-truc-vien/review/closeup-class-hall.png
 8701635643203f3fc3632ad30b15bd2212ca12fbd5d9cbd39426d1d1e94817b5  art/maps/thanh-truc-vien/review/closeup-dummy-yard.png
 e42e7c726f3bff2bbbc42d3261a396117db80a99e1a65914ae6b58a2eb40afa8  art/maps/thanh-truc-vien/review/closeup-gate.png
@@ -48,7 +49,7 @@ e2cbeb8534c792e1b66e8998149155c9863c9416c958da3c812af2634ba40245  art/maps/thanh
 5f1be8eb06de38cdfdfb608acbdb395477dfdfb37cc65832514d30729a4c5b1d  art/maps/thanh-truc-vien/review/panorama.png
 35831aaf534596453e0eb63d3fe18926497c2ca7c9de1e903a14ded13d8be943  art/maps/thanh-truc-vien/review/qa.png
 5bd9e69f2681772b0e8216372bbd947e9204c9873fe1410c1bc995d99586c391  art/maps/thanh-truc-vien/review/terrain-only.png
-7b185413d50a70041642b480aceeaee9d842664a5c2dcfdb920df9a2e24b33b0  art/maps/thanh-truc-vien/scene.json
+48c8ac202225348f47972c4086f60158e07abbd5d255fc7ca32e7f4781f4657b  art/maps/thanh-truc-vien/scene.json
 e3b63bf5fdf570b6824d0bcd14aae0f024b543d81fba0104c3a920e4edfd74d2  art/maps/thanh-truc-vien/sprites/academy_column.png
 0b7a40fa92cfe56c412a3f80340203510d43439b653aebb5d7065e7bc72cb86c  art/maps/thanh-truc-vien/sprites/academy_door.png
 36a3805358de8f0060cfbe7c9b49337f425e326c13863002c6145e2ceccd71d6  art/maps/thanh-truc-vien/sprites/academy_fence.png
@@ -127,4 +128,3 @@ e174dc93c1be13e38afc9831bfa087187758f44956fc66cbd84b2e650b47b227  art/maps/van-k
 dbb51a17ac185db636a487a79fab77da4b14b57779c5d3e02fd0c08531c53ef5  art/maps/van-khe-thon/sprites/terrain/strata_wide_1.png
 66431f32880329203fe0f375fb131df4020c564ead52c12d940ce964bdb29622  art/maps/van-khe-thon/sprites/timber_beam.png
 b471fc80c6f455ac3d0b8f576974659f287257224e5c7a84ebbe1c8046d47ecd  art/maps/van-khe-thon/sprites/timber_pillar.png
-b3bf5b998cec36f9ab2b6edf88061be81be28506910adc88451b6c95388c113b  art/mods/0/sprites/0_hl_0.png

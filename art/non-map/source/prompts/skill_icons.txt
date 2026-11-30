@@ -1,0 +1,20 @@
+Use case: stylized-concept. Asset type: ONE skill/status/currency icon source atlas for Huyền Lộ, matching the attached original NPC concept palette and crisp outlines but rendered as genuine small, sharp, flat pixel-art inventory icons, readable at small sizes. Exactly 5 columns x 3 rows =15 equal square cells, generous transparent gutter, isolated icons centered. No border, labels, letters, words, numerals, UI panels, full characters, scenic background, shadows or haze. Transparent background must be entirely alpha zero outside the compact icon shapes.
+ROW 1, exact left-to-right:
+1 novice basic attack: simple worn steel sword with a short pale slash, deliberately modest.
+2 Thanh Phong Trảm: one clean warm white-and-amber sword crescent.
+3 Phần Viêm Trảm: two horizontal blazing sword-shaped qi streaks and small gold circular seal accent, evocative of the selected Maajizangeki source; compact, no creature.
+4 Thiên Cương Kiếm Khí: one dramatic gold/orange sword-energy eruption with stylized ember dragon-head accent embedded in the slash silhouette, not a separate animal or character.
+5 Linh Vũ Tiễn: one slender cyan spirit arrow, clear arrowhead.
+ROW 2:
+6 Tam Tinh Tiễn: three small cyan arrow tips crossing an angular ice-crystal facet, inspired by the user's chosen Aisu Meiku visual. Three tips remain readable.
+7 Huyền Băng Tiễn: one sweeping azure ice-energy wing/flame silhouette, inspired by Kogoraseru, distinct from the three-arrow icon; frozen spiral accent.
+8 Kiếm Cốt passive: warm bronze shield with a vertical sword sigil, clearly defensive.
+9 Kiếm Ý passive: compact sword tip striking a near circular point with amber accent, clearly different from shield.
+10 Linh Mục passive: stylized luminous jade-cyan eye with a tiny arrow-shaped pupil.
+ROW 3:
+11 Xuyên Dương passive: one long silver-blue arrow piercing a distant small ring, distinct from eye.
+12 Burn status: small orange-red flame, simple readable silhouette.
+13 Freeze status: solid angular pale-blue ice block with internal crack.
+14 Slow status: three short trailing cool-blue strokes and a small downward chevron, clearly different from an ice block.
+15 Gold currency: single ancient gold coin with square central hole, not ingot.
+Use the attached original NPC sheet solely as palette/material/outline style reference. Make unique original clean game icons. No TV-franchise logos or literal borrowed icon tracing. Warm sword group / cold bow group consistent; passives and statuses simpler than active skills. No new spells, no animation, no additional items. Exactly 15 occupied cells.

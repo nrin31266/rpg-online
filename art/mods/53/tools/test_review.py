@@ -68,7 +68,7 @@ class MushroomMotionChecks(unittest.TestCase):
         self.assertEqual((last['x']+im.width//2,last['y']+im.height//2),(288,414))
         self.assertEqual(r.lethal_state(fatal)[1]['phase'],'death-start')
         self.assertIsNone(r.lethal_state(fatal-1)[1])
-        self.assertEqual(r.lethal_state(r.DEATH_START+47)[1]['pose'],3)
+        self.assertEqual(r.lethal_state(r.DEATH_START+47)[1]['pose'],2)
 
     def test_melee_counter_first_contacts_pre_hit_silhouette_on_fatal_tick(self):
         poses,parts,effects,_,skills,_=r.build.load()

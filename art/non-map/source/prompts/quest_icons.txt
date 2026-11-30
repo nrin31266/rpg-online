@@ -1,0 +1,10 @@
+Use case: stylized-concept. Asset type: ONE quest-item visual study sheet for Huyền Lộ. Reference is style/material ONLY. The six pictures are visual proposals, NOT locked gameplay identities or new quest mechanics. Match its compact dark-outlined detailed pixel art and jade/bronze/purple palette, simple readable silhouettes at inventory size.
+Exactly 3 columns x2 rows, six isolated centered objects on a genuinely transparent background, generous equal gutters. No text, numbers, labels, writing, map scenery, characters, frames, borders, background glow, extra items or watermark.
+Exact row-major order:
+1. Q8 Dấu Trọc Khí: a small physical jagged smoky-purple residue shard held within a dull bronze binding rim, original broken-meridian motif, distinct from the normal faceted enhancement crystal. Compact, no detached smoke cloud.
+2. Q10 Vật Chứng: a small tied and sealed bundle containing a torn cloth scrap and a folded note edge with a dark broken insignia, no readable writing. Clearly tangible quest evidence, not a normal trade-material command badge.
+3. Q11 raw restoration material — unnamed study: one rough dark-stone core with damaged pale-jade seal channels and a faint red-violet fracture, distinct from the red mining ore and ordinary ancient seal scrap.
+4. Q11 restored fragment candidate A: neat repaired ivory-jade seal fragment with dark-bronze edge, a circular central engraved shape and one distinctive notch.
+5. Q11 restored fragment candidate B: SAME family and optical size, but angular diamond-shaped engraved center and a different notch.
+6. Q11 restored fragment candidate C: SAME family and optical size, with a three-branch engraved center and a third notch.
+The three restored pieces must be individually recognizable by silhouette and notch/engraved geometry without relying on color or baked numerals. Do not define a destination map or lore name through the drawing. Match existing supply icon rendering, avoid excessive tiny filigree, keep all objects fully visible and cell-contained. Six clean original source concepts, no animations or UI.

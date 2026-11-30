@@ -13,7 +13,7 @@ animation = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(animation)
 SIZE, ORIGIN = 192, (96, 164)
 BG, FONT = animation.BG, animation.FONT
-HEADS = (1, 4, 5)
+HEADS = (6, 1, 4)
 OUTPUT = HERE.parent / 'vo-phuc'
 PREVIEW = OUTPUT / 'demo'
 DIAGNOSTICS = ROOT / 'artifacts/character-concepts/vo-phuc'
@@ -74,7 +74,7 @@ def load(alignment_file=None, shared_heads=None):
         path=HEAD_SOURCE/entry['file']
         assert hashlib.sha256(path.read_bytes()).hexdigest()==entry['png_sha256'],('Head changed',entry['id'])
         heads[entry['id']]=(Image.open(path).convert('RGBA'),entry['neck_top_left_px'])
-    assert len(heads)==9 and {k[:3] for k in heads}=={'h01','h04','h05'}
+    assert len(heads)==9 and {k[:3] for k in heads}=={'h01','h04','h06'}
     spec=importlib.util.spec_from_file_location('nso_reference',ROOT/'art-source/references/nso/tools/build.py')
     nso=importlib.util.module_from_spec(spec);spec.loader.exec_module(nso)
     nso.FLY_ORIGIN=(nso.ORIGIN[0],nso.ORIGIN[1]-36)
@@ -189,10 +189,11 @@ def neck_metrics(body,head_id,heads):
     x,y=body['neck'];region=contact.crop((x-16,y-8,x+12,y+16))
     visible=ImageChops.subtract(body['layer'].getchannel('A'),head_layer.getchannel('A')).crop((x-19,y-6,x+19,y+20))
     filled=image.getchannel('A');ImageDraw.floodfill(filled,(0,0),255)
-    holes=ImageChops.invert(filled).crop((x-3,y-6,x+13,y+9))
+    holes=ImageChops.invert(filled).crop((x-3,y-6,x+(15 if head_id==6 and body['entry']['pose']<2 else 13),y+9))
+    # H06 side locks extend below the jaw; measure the chin, not the hair tips.
     return dict(xy=xy,skin_body_contact_pixels=sum(bool(a) for a in region.get_flattened_data()),
                 contact_row_width=max(sum(bool(a) for a in region.crop((0,row,28,row+1)).get_flattened_data()) for row in range(24)),
-                visible_body_neck_roi_pixels=sum(bool(a) for a in visible.get_flattened_data()),chin_depth=xy[1]+head.height-1-y,
+                visible_body_neck_roi_pixels=sum(bool(a) for a in visible.get_flattened_data()),chin_depth=xy[1]+({'idle':62,'action':63,'hit':66}[body['entry']['variant']] if head_id==6 else head.height-1)-y,
                 enclosed_neck_hole_pixels=sum(bool(a) for a in holes.get_flattened_data()))
 
 
@@ -415,6 +416,11 @@ def export(data,heads,bodies,weapons,out):
             front_atlas.alpha_composite(hand,(front_index*192,0));front_index+=1
     assert front_index==10
     atlas.save(slices/'body-atlas.png');front_atlas.save(slices/'front-atlas.png')
+    for record in records:
+        for role, key, source in [('body','body_rect',atlas),('front','front_rect',front_atlas),('hand','weapon_hand_front_rect',front_atlas)]:
+            if not record[key]: continue
+            x,y,w,h=record[key]; path=slices/'fragments'/role/f'P{record["pose"]:02}.png'
+            path.parent.mkdir(parents=True,exist_ok=True); source.crop((x,y,x+w,y+h)).save(path)
     weapon_atlas=Image.new('RGBA',(800,256));weapon_records={}
     for i,(key,weapon) in enumerate(weapons.items()):
         sprite=weapon['image'];xy=(i%5*160+4,i//5*128+4)
@@ -427,7 +433,10 @@ def export(data,heads,bodies,weapons,out):
         if slot:=animation.WEAPON_HAND_SLOTS.get(int(key)):weapon_records[key]['grip_slot']=list(slot)
         if key=='268':weapon_records[key]['string_slot']=list(animation.BOW_STRING_SLOT)
     weapon_path='weapon-atlas.png' if slices==OUTPUT else '../vo-phuc/weapon-atlas.png'
-    if slices==OUTPUT:weapon_atlas.save(slices/weapon_path)
+    if slices==OUTPUT:
+        weapon_atlas.save(slices/weapon_path)
+        folder=slices/'fragments/weapon';folder.mkdir(parents=True,exist_ok=True)
+        for key,weapon in weapons.items():weapon['image'].save(folder/f'{key}.png')
     write_json(slices/'atlas.json',dict(revision=data['revision'],canvas=[192,192],root=[96,164],effective_body_scale=114/229,units='native pixels; top-left; rect=[x,y,width,height]',order=['weapon-back','body','head','front','weapon-action','weapon-hand-front','vfx'],body_atlas='body-atlas.png',front_atlas='front-atlas.png',weapon_atlas=weapon_path,idle_source=data['idle_source'],pixel_quality=data['pixel_quality'],weapon_fit={k:data[k] for k in ('weapon_back_offset','weapon_back_note','weapon_action_offset','weapon_fit_note')},head_source='art/characters/player/head-anchors.json',poses=records,weapons=weapon_records))
     source_board(bodies,diagnostics/'source-measurements.png');cut_audit(bodies,heads,diagnostics/'cut-audit.png');layer_audit(bodies,heads,diagnostics/'layer-audit.png')
     for head_id in HEADS:
@@ -535,10 +544,10 @@ def movies(data,heads,bodies,weapons,nso,reference,out):
 def export_heads(data,heads):
     target=ROOT/'art/characters/player'
     meta=json.loads((HEAD_SOURCE/'head-anchors.json').read_text())
-    meta.update(revision=10,pixel_conversion=data['pixel_quality'],native_r9_source=str(HEAD_SOURCE.relative_to(ROOT)))
+    meta.update(revision=12,pixel_conversion=data['pixel_quality'],native_r9_source=str(HEAD_SOURCE.relative_to(ROOT)))
     board=Image.new('RGB',(1152,768),BG);draw=ImageDraw.Draw(board)
     for entry in meta['fragments']:
-        image,anchor=heads[entry['id']];path=target/entry['file'];image.save(path)
+        image,anchor=heads[entry['id']];path=target/entry['file'];path.parent.mkdir(parents=True,exist_ok=True);image.save(path)
         entry['native_r9_png_sha256']=entry['png_sha256'];entry['png_sha256']=hashlib.sha256(path.read_bytes()).hexdigest()
         hid,variant=entry['id'].split('-');row=HEADS.index(int(hid[1:]));col=('idle','action','hit').index(variant)
         zoom=image.resize((image.width*2,image.height*2),Image.Resampling.NEAREST)

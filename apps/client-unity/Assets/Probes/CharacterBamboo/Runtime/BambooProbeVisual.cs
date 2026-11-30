@@ -16,6 +16,7 @@ namespace HuyenLo.Probes
         private float phaseClock;
         private SpriteRenderer[] layers;
         private BambooProbeHitSplash splash;
+        private BambooProbeSkillPreview skillPreview;
 
         public bool UseBow { get => useBow; set => useBow = value; }
         public int OutfitIndex { get => outfitIndex; set => outfitIndex = Mathf.Clamp(value, 0, appearances.outfits.Length - 1); }
@@ -23,6 +24,7 @@ namespace HuyenLo.Probes
         public BambooProbeAppearances Appearances => appearances;
         public string Phase { get; private set; }
         public int CurrentPose { get; private set; }
+        public int FacingScale => visualRoot.localScale.x<0?-1:1;
 
         private void OnGUI()
         {
@@ -33,6 +35,7 @@ namespace HuyenLo.Probes
         private void Awake()
         {
             motor = GetComponent<BambooProbeMotor>(); combat = GetComponent<BambooProbeCombatSession>();
+            skillPreview = GetComponent<BambooProbeSkillPreview>();
             layers = visualRoot.GetComponentsInChildren<SpriteRenderer>();
             if (combat != null && combat.Definition != null)
             {
@@ -48,6 +51,7 @@ namespace HuyenLo.Probes
             foreach (var layer in layers) layer.enabled = true;
             visualRoot.localPosition = Vector3.zero;
             foreach (var layer in layers) layer.color = Color.white;
+            if (skillPreview != null && skillPreview.OverridesPose && !dead) return;
             if (dead)
             {
                 float lift = DeathLift(deathAge);
@@ -113,7 +117,24 @@ namespace HuyenLo.Probes
             visualRoot.localScale = new Vector3(facing, 1, 1);
         }
 
-        private static Vector3 Position(Vector2 xy, Sprite sprite)
+        public SpriteRenderer CreatePreviewLayer(string label)
+        {
+            var go = new GameObject(label); go.transform.SetParent(visualRoot, false);
+            var renderer = go.AddComponent<SpriteRenderer>(); renderer.sharedMaterial = body.sharedMaterial;
+            return renderer;
+        }
+
+        public void SampleSkillPose(int poseId, bool hand, int facing)
+        {
+            SamplePose(poseId);
+            weapon.sprite = null;
+            var pose = System.Array.Find(appearances.outfits[outfitIndex].poses, p => p.id == poseId);
+            weaponHand.sprite = hand ? pose.hand : null;
+            if (weaponHand.sprite != null) weaponHand.transform.localPosition = Position(Vector2.zero, weaponHand.sprite);
+            visualRoot.localScale = new Vector3(facing, 1, 1);
+        }
+
+        public static Vector3 Position(Vector2 xy, Sprite sprite)
             => new Vector3((xy.x + sprite.pivot.x - 96) / 96, (164 - xy.y - sprite.rect.height + sprite.pivot.y) / 96, 0);
 
         // NSO state5: seven upward ticks, then integer quarter-distance settling to the death anchor.

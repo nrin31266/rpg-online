@@ -1,6 +1,6 @@
 # Võ Phục — bộ nhân vật chốt và mẫu căn ráp
 
-**Revision9 — 2026-11-12.** Bộ dùng tiếp của Huyền Lộ:26 pose Võ Phục × H01/H04/H05, kiếm/cung và VFX NSO dùng tạm cho demo. Lượt review Unity phát hiện đầu Võ Phục giật ngang khi chạy: sửa correction X P02–P06 của ba đầu, biên độ toàn vòng còn≤2 px thay5–6 px; giữ Y/contact cổ và nguyên PNG thân/đầu/vũ khí. Atlas metadata, demo, comparison và catalog sân thử Unity dùng cùng correction. Đây là full-body set, chưa đổi contract Armor/Pants hoặc chứng minh phối Upper/Lower; feel ở màn hình thật vẫn cần review.
+**Revision9 của thân — 2026-11-12; đầu revision12 cập nhật2026-11-30.** Bộ dùng tiếp của Huyền Lộ:26 pose Võ Phục × H06/H01/H04, kiếm/cung và VFX NSO dùng tạm cho demo. Lượt review Unity phát hiện đầu Võ Phục giật ngang khi chạy: sửa correction X P02–P06 của ba đầu, biên độ toàn vòng còn≤2 px thay5–6 px; giữ Y/contact cổ và nguyên PNG thân/đầu/vũ khí. Atlas metadata, demo, comparison và catalog sân thử Unity dùng cùng correction. Đây là full-body set, chưa đổi contract Armor/Pants hoặc chứng minh phối Upper/Lower; feel ở màn hình thật vẫn cần review.
 
 **Sửa Idle — 2026-11-11:** hạ đầu2 px ở P00/P01 đồng đều cả bốn bộ. Cùng đầu dùng cùng XY và chiều cao; thân/chân nguồn giữ nguyên. Đã kiểm không còn lỗ alpha kín giữa cằm/cổ áo, không chỉ đếm pixel chạm. P01 vẫn theo cổ+1Y.
 
@@ -12,20 +12,20 @@
 | [front-atlas.png](front-atlas.png) | 1920×192, bốn ô tay trước đầu và sáu ô bàn tay trước vũ khí |
 | [weapon-atlas.png](weapon-atlas.png) | 800×256,10 raster kiếm/cung NSO;244/267/268/269 đã nối khe tay, các raster khác giữ nguyên |
 | [atlas.json](atlas.json) | Rect, root, vị trí đầu/cổ/tay/hông/đế theo pose, correction và provenance vũ khí |
-| [Đầu hiện hành](../head-anchors.json) | Chín PNG H01/H04/H05 × Idle/Action/Hit, anchor revision10; dùng lại, không chép thêm atlas đầu |
+| [Đầu hiện hành](../head-anchors.json) | Chín PNG H06/H01/H04 × Idle/Action/Hit, anchor revision12; dùng lại, không chép thêm atlas đầu |
 | [Nguồn/script/số đo](source/README.md) | Master PNG gốc, hash, alignment, builder và regression |
 
 ## GIF và sheet demo
 
-- **[Idle đứng yên riêng, lặp liên tục](demo/idle.gif)**: hai Idle v5, ba đầu H01/H04/H05; hàng trên kiếm, hàng dưới cung, bốn chu kỳ1,5 giây. Đầu và vũ khí hạ1 px theo cổ, chân cố định. [Idle cả bốn bộ](../comparison/four-outfits-idle.gif) dùng cùng chất pixel.
+- **[Idle đứng yên riêng, lặp liên tục](demo/idle.gif)**: hai Idle v5, ba đầu H06/H01/H04; hàng trên kiếm, hàng dưới cung, bốn chu kỳ1,5 giây. Đầu và vũ khí hạ1 px theo cổ, chân cố định. [Idle cả bốn bộ](../comparison/four-outfits-idle.gif) dùng cùng chất pixel.
 - [So chất pixel với NSO mức3](demo/pixel-quality.png): cùng native192×192, bảng xem phóng nearest4×, không là bản downsample1× rồi phóng3×.
 - [Đứng → chạy → dừng](demo/idle-run-stop.gif): ba đầu, hai vũ khí, hai hướng; [chạy/nhảy/rơi/trúng đòn/chết](demo/movement.gif).
 - [Kiếm cơ bản](demo/sword-basic.gif), [cung cơ bản](demo/bow-basic.gif): H01, Stand/Fly, bù nhìn cùng nền, VFX/tên/impact nguồn.
 - [Sửa khe cầm kiếm/cung trước→sau](demo/weapon-repair.png): cùng XY và đầu, thêm vật liệu vào khe nguồn, bàn tay thật đè trước vũ khí; xem zoom10× bên phải. [Nguồn chỉnh và mask tay](../source/weapon-repairs/README.md).
 - Trải từng frame GIF: [kiếm](demo/sword-frames.png), [cung](demo/bow-frames.png), đọc trái→phải rồi xuống hàng; giữ nguyên ảnh2×, ghi thời điểm và thời gian giữ frame. Frame lặp liền nhau trong GIF được gộp theo duration.
-- Đủ26 pose: [H01](demo/full-26-poses.png), [H04](demo/h04-26-poses.png), [H05](demo/h05-26-poses.png); [bảng đánh dấu điểm native](demo/calibration.png).
+- Đủ26 pose: [H01](demo/full-26-poses.png), [H04](demo/h04-26-poses.png), [H06](demo/h06-26-poses.png); [bảng đánh dấu điểm native](demo/calibration.png).
 - [placements.json](demo/placements.json), [motion.json](demo/motion.json) lưu các vị trí và sample thực của demo; không là timeline damage gameplay.
-- So cổ/đầu trước→sau, đủ26 pose mỗi kiểu: [H01](demo/head-fit-h01.png), [H04](demo/head-fit-h04.png), [H05](demo/head-fit-h05.png). Vàng là cổ thân, cyan là neo đầu; mỗi ô ghi contact và số pixel thân lộ trong ROI cố định. [Kiếm](demo/weapon-grip-sword.png), [cung](demo/weapon-grip-bow.png): cũ / mới / đánh dấu tay–socket; [fit-review.json](demo/fit-review.json) giữ toàn bộ số đo.
+- So cổ/đầu trước→sau, đủ26 pose mỗi kiểu: [H01](demo/head-fit-h01.png), [H04](demo/head-fit-h04.png), [H06](demo/head-fit-h06.png). Vàng là cổ thân, cyan là neo đầu; mỗi ô ghi contact và số pixel thân lộ trong ROI cố định. [Kiếm](demo/weapon-grip-sword.png), [cung](demo/weapon-grip-bow.png): cũ / mới / đánh dấu tay–socket; [fit-review.json](demo/fit-review.json) giữ toàn bộ số đo.
 
 ## Feedback đã xử lý
 
@@ -66,7 +66,7 @@ Thứ tự lớp: **carry → body → head → front → action weapon → bàn
 1. Giữ PNG gốc và provenance trong `art/characters/player/<set>/source/`; đối chiếu26 pose và tỷ lệ Võ Phục, không dùng lại các sheet cũ đã xóa. Chọn **một scale chung** dựa thân đứng Võ Phục v5 cao khoảng70 px native, kiểm chiều cao ráp tổng với cùng kiểu đầu.
 2. Đo đầy đủ biên từng hình trước khi crop, kể cả tay/vạt vượt ô. Đánh dấu cổ, hông, hai tay, đế từng chân; ghi rõ tọa độ nguồn/native. Có ảnh nguồn mới thì đo lại, không copy nguyên XY của bộ này.
 3. Căn P00/P01 trước: so vùng cổ/vai thực, thân nào nhún/ngiêng thì đầu và carry đi cùng mức đó. Giữ đế Y164. Xuất Idle riêng để soi lâu trước khi chạy cả bộ.
-4. Căn chuỗi chạy liên tục, rồi nhảy/rơi/hit/death, đứng đánh và đánh trên không. Giữ độ nhấc chân/phases nguồn; không kéo mọi pose về cùng chiều cao. Kiểm cổ và X/Y cho từng H01/H04/H05.
+4. Căn chuỗi chạy liên tục, rồi nhảy/rơi/hit/death, đứng đánh và đánh trên không. Giữ độ nhấc chân/phases nguồn; không kéo mọi pose về cùng chiều cao. Kiểm cổ và X/Y cho từng H06/H01/H04.
 5. Cắt riêng phần chi cần trước đầu, giữ cả đường viền/ngón tay và chỉ lấy phần tay cần thiết. Ráp body→head→front ở zoom4×; không khoét body hoặc đưa nguyên áo đè lên đầu.
 6. Đặt carry trên thân mới, rồi đo grip/string/nock cho action. Nếu dùng lại raster NSO, căn XY; khe tay quá rộng thì sửa PNG và đè phần bàn tay thật sau vũ khí theo revision6, không ép artwork sai góc bằng xoay/méo. Kiểm switch carry↔action và hồi Idle cùng chuỗi nguồn.
 7. Chạy regression + sheet/GIF; kiểm palette chung để đầu không đổi màu giữa frame. Xuất bộ được chọn vào `art/characters/player/<set>/`, giữ nguồn/script trong `source/` cạnh output; cập nhật guide/provenance rồi dọn thử trùng. Import Unity chỉ một PNG mỗi output, giữ `.meta`/GUID khi đổi bản đã nhập.

@@ -19,13 +19,13 @@ def label(draw, xy, text, size=24, fill=INK, bg=DARK):
 
 
 def read_actor():
-    folder = ROOT/'art/characters/player/vo-phuc'
+    folder = ROOT/'art-source/maps/approved-inputs/player/vo-phuc'
     meta = json.loads((folder/'atlas.json').read_text())
     p = meta['poses'][0]
     x, y, w, h = p['body_rect']
     with Image.open(folder/meta['body_atlas']) as src:
         actor = src.convert('RGBA').crop((x, y, x+w, y+h))
-    with Image.open(ROOT/'art/characters/player/heads/h01-idle.png') as src:
+    with Image.open(ROOT/'art-source/maps/approved-inputs/player/heads/h01-idle.png') as src:
         actor.alpha_composite(src.convert('RGBA'), tuple(p['heads']['h01']['xy']))
     if p['front_rect']:
         x, y, w, h = p['front_rect']

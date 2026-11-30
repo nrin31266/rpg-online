@@ -111,7 +111,7 @@ class CanonicalRemakeStorageChecks(unittest.TestCase):
                 self.assertEqual(build.sha(path.read_bytes()),entry['sha256'])
 
     def test_legacy_render_routes_to_current_owner_without_extracting_or_writing(self):
-        for module,mid in ((mob_53_hl,'53'),(mob_131_hl,'131'),(mob_134_hl,'134')):
+        for module,mid in ((mob_53_hl,'53'),(mob_131_hl,'131'),(mob_134_hl,'134'),(mob_178_hl,'178')):
             current=SimpleNamespace(render=lambda:None)
             with patch.object(mob_53_hl,'active_review',return_value=current) as owner, \
                  patch.object(module,'extract',side_effect=AssertionError('stale extractor used')), \
@@ -121,7 +121,7 @@ class CanonicalRemakeStorageChecks(unittest.TestCase):
                 render.assert_called_once_with()
 
     def test_legacy_verify_routes_to_current_owner_and_keeps_nso_inventory_empty(self):
-        for module,mid in ((mob_53_hl,'53'),(mob_131_hl,'131'),(mob_134_hl,'134')):
+        for module,mid in ((mob_53_hl,'53'),(mob_131_hl,'131'),(mob_134_hl,'134'),(mob_178_hl,'178')):
             meta,_=current_metadata(module)
             current=SimpleNamespace(verify=lambda:None,load=lambda:meta)
             with patch.object(mob_53_hl,'active_review',return_value=current) as owner, \

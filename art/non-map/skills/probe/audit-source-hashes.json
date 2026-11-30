@@ -1,0 +1,20 @@
+{
+  "jar_sha256": "66bfb95c3a6670c6336868c35a51ad7fed97a211683b9bf5cb78b58b28db470b",
+  "classes": {
+    "nameGH": "526015aa798548edb4e3b35582bf347fadaa1b41806a1970d4e379362d990c43",
+    "nameBA": "cb68f81b6226aa2ea27d354da981b960091abf9d517b9ace986a5c5708178779",
+    "nameGM": "67a2c7bcddd4598a6d0165a67cf042ba0e74e3de9558ba576c136686b0d84dbb",
+    "nameBK": "0b79973139e2bb2049f50aa1f17beef3a3226752bc601bcbf93f4fb60562b494",
+    "nameCS": "c032f88d55c9b3ee5cf63b50858659e2fd39c03ef8c7707d6049aacd434dc1e9",
+    "nameAH": "a0b12891edb4b9402fd5c347af1c77b7c85e8f52c18bdd174f6d861b708213fb",
+    "nameER": "f19723e92d6af9e7dd007f2ca4b249c0f315afae0c71c7edc43c519ebfd288f1",
+    "nameCX": "6aa4598d7355593c8f6347e371110e9d949974f6014276d2ef78f398ea6e947a",
+    "nameBS": "dd6ab121db213058c0890571a9a384ab9c2c690252709cc52677c9239c7d0178"
+  },
+  "server": {
+    "research/SRC NSOACE FIX/src/main/java/com/nsoz/skill/Skill.java": "97269e494a135364ecdf2fca908311a63e249549c9bb3f00ba37f6c134f523d6",
+    "research/SRC NSOACE FIX/src/main/java/com/nsoz/model/Char.java": "b7b5b6af41cccb7aa427e4409b0ad4135c503b9805c39449643c6f84969fcd52",
+    "research/SRC NSOACE FIX/nsoz.sql": "8ee1ff4c5dc4908b51a902ed0311baa28e9072f7f38cc48cfd2b0cf56a807730"
+  },
+  "reader": "javap -c -p; method bytecode and existing UI decompilation excerpts; dumps kept outside tracked art"
+}

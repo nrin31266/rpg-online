@@ -1,7 +1,7 @@
 """Pillow-only Bù Nhìn review builder. Writes exclusively inside art/mods/0.
 
 NSO helpers are imported read-only for player/effect composition, never their builders.
-No generation, gameplay, sprite rotation, palette recoloring or NSO registry writes.
+No generation, gameplay, sprite rotation or NSO registry writes.
 """
 import argparse
 from collections import deque
@@ -17,19 +17,22 @@ from PIL import Image, ImageDraw, ImageFilter, ImageOps
 HERE = Path(__file__).resolve().parents[1]
 ROOT = HERE.parents[2]
 NSO = ROOT / 'art-source/references/nso'
-SOURCE_SHA = '80218e6d667d7d98a1c9fc2c8b3ec05b86ed9268e65ae1d56cc41b89db2bf815'
+SOURCE_SHA = 'afee07ce677a4c80fe33d33b0ae2dabf7faa7083baa3d3e769b4d06f63363992'
+SOURCE_SIZE = (2172, 724)
 CANVAS = (200, 132)
 GROUND = (100, 128)
-SCALE = 0.18
+IMPACT = (100, 65)
+SCALE = 141/724  # One whole-sheet phase; keep the redrawn dummy 124 native pixels tall.
 # Authored whitespace divisions, including every detached piece of straw.
-CELLS = ((0, 0, 600, 683), (600, 0, 1250, 683), (1250, 0, 2048, 683))
-BASES = ((278, 655), (896, 646), (1413, 628))
+CELLS = ((0, 0, 620, 724), (620, 0, 1240, 724), (1240, 0, 2172, 724))
+BASES = ((313, 688), (961, 688), (1519, 665))
 OFFSETS = ((0, 0), (0, 0), (-24, -5))
-STATES = ('Idle', 'Hit', 'Break')
+STATES = ('Idle', 'Hit', 'Death')
 BG = '#202633'
 TEXT = '#b8c7d9'
 DT = 100
 HALF = 48
+COMBAT_HALF = 60  # Full 24-sample source Death arc after the final contact at 36.
 FILES = ('sprites/0_hl_0.png', 'sprites/0_hl_1.png', 'sprites/0_hl_2.png',
          'study/0-hl-frames.png', 'study/0-hl-actions.gif', 'study/0-hl-combat.gif')
 
@@ -42,6 +45,14 @@ def digest(path):
 def reference():
     """Load the existing renderer under an alias to avoid this file's build.py name."""
     spec = importlib.util.spec_from_file_location('hl0_nso_reference', NSO / 'tools/build.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+@lru_cache(None)
+def pixel_reference():
+    spec = importlib.util.spec_from_file_location('hl0_player_pixels',ROOT/'art/characters/player/source/build.py')
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -74,10 +85,10 @@ def box_for(group, width):
     return [min(xs), min(ys), max(xs)+1, max(ys)+1]
 
 
-def remove_white(image, noise_limit=8):
+def remove_white(image, noise_limit=15):
     """Edge-connected near-white only; enclosed whites stay with the subject.
 
-    Tiny <=8 px disconnected source speckles are recorded, not confused with straw
+    Tiny <=15 px disconnected source speckles are recorded, not confused with straw
     (the smallest real straw island is >200 source pixels). Keep every larger island.
     Estimate the white matte only in the two-pixel exterior edge band. Threshold alpha
     at 0.5 and un-composite its white contribution; no blur or interior color changes.
@@ -148,27 +159,28 @@ def remove_white(image, noise_limit=8):
 
 
 def transform(image, index, binary=False):
-    left = CELLS[index][0]
-    bx, by = BASES[index]
-    dx, dy = OFFSETS[index]
-    return image.transform(CANVAS, Image.Transform.AFFINE,
-                           (1/SCALE,0,bx-left-(GROUND[0]+dx)/SCALE,
-                            0,1/SCALE,by-(GROUND[1]+dy)/SCALE),
-                           resample=Image.Resampling.NEAREST,
-                           fillcolor=0 if binary else (0,0,0,0))
+    # Resize at the master sheet's phase, as player art does; never fit each pose's bbox.
+    atlas = Image.new(image.mode,SOURCE_SIZE)
+    atlas.paste(image,tuple(CELLS[index][:2]))
+    native = atlas.resize(tuple(round(n*SCALE) for n in SOURCE_SIZE),Image.Resampling.LANCZOS)
+    if binary: native = native.point(lambda a:255 if a>=128 else 0)
+    position = tuple(GROUND[i]+OFFSETS[index][i]-round(BASES[index][i]*SCALE) for i in (0,1))
+    result = Image.new(image.mode,CANVAS)
+    result.paste(native,position)
+    return result
 
 
 def extract():
     path = HERE/'source/source.png'
     assert digest(path) == SOURCE_SHA, 'Approved source changed'
     with Image.open(path) as png:
-        assert png.size == (2048,683) and png.mode == 'RGB'
+        assert png.size == SOURCE_SIZE and png.mode == 'RGB'
         source = png.copy()
     sprites, records = [], []
     for i, cell in enumerate(CELLS):
         clean, info, groups = remove_white(source.crop(cell))
         sprite = transform(clean,i)
-        # Every real island must survive common-scale nearest sampling, not be pruned.
+        # Every real island must survive common-phase filtering and the final alpha cutoff.
         surviving = []
         for comp,group in zip(info['foreground_components'],groups):
             mask = Image.new('L',clean.size)
@@ -186,17 +198,27 @@ def extract():
                         'source_post_base':list(BASES[i]),'visual_offset_px':list(OFFSETS[i]),
                         'content_bbox':list(sprite.getbbox()),
                         **info,'component_output_pixels':surviving})
+    # Reuse player palette/alpha/inner-outline rules after Lanczos downsampling.
+    pixels = pixel_reference()
+    palette = pixels.palette_for(sprites)
+    for i,sprite in enumerate(sprites):
+        reduced = pixels.pixel_image(sprite,palette)
+        reduced.paste((0,0,0,0),(0,0),reduced.getchannel('A').point(lambda a:0 if a else 255))
+        sprites[i] = reduced
+        records[i]['content_bbox'] = list(reduced.getbbox())
     return sprites, records
 
 
-def action_pose(kind, tick):
-    assert 0 <= tick < HALF
-    if kind == 'Idle': return 0
-    if kind == 'Hit': return 1 if 10<=tick<14 else 0
-    if kind == 'Break': return 0 if tick<10 else 1 if tick<14 else 2
-    if kind == 'Broken': return 2
-    if kind in ('Move','Attack'): return None
-    raise ValueError(kind)
+@lru_cache(None)
+def action_reference():
+    sys.path.insert(0,str(NSO/'tools'))
+    import mob_study
+    mob = json.loads((NSO/'mobs/study/manifest.json').read_text())['selection']['0']
+    mob['assets'] = ['0_hl_0','0_hl_1','0_hl_2']
+    mob['actions']['hit'].update(reaction_pose=1,basis='NSO sampler / HL Hit riêng')
+    mob['actions']['death'].update(mode='ballistic',poses=[2],label='Death — bật / nảy / văng',
+                                   basis='NSO53 review motion / HL Death riêng')
+    return mob_study,mob
 
 
 def frame_panel(sprite, title, subtitle, mirror=False, footer=''):
@@ -225,22 +247,14 @@ def frames_review(sprites):
     for i,sprite in enumerate(sprites):
         cell = frame_panel(sprite,f'0-hl Bù Nhìn / pose {i} — {STATES[i]}',
                            'Artwork đã chọn / density 3 / PPU 96',
-                           footer='Neo cọc cố định' if i<2 else 'Gãy lệch (-24,-5); chưa tan hoàn toàn')
+                           footer='Neo cọc cố định' if i<2 else 'Death riêng: cọc bật chéo / rơm te tua')
         out.paste(cell,(i*410,0))
     return out
 
 
 def actions_frame(sprites, tick, mirror):
-    out = Image.new('RGB',(820,696),BG)
-    for i,kind in enumerate(('Idle','Hit','Break','Broken','Move','Attack')):
-        pose = action_pose(kind,tick)
-        subtitle = ('N/A — không chạy/ra đòn' if pose is None else
-                    f'pose {pose} / '+('mirror' if mirror else 'nguồn'))
-        footer = 'Giữ pose 2; không hồi sinh' if kind in ('Break','Broken') else 'Review 100ms/sample; không gameplay'
-        cell = frame_panel(None if pose is None else sprites[pose],f'0-hl / {kind}',
-                           subtitle,mirror,footer)
-        out.paste(cell,(i%2*410,i//2*232))
-    return out
+    study,mob = action_reference()
+    return study.action_grid(mob,sprites,GROUND,tick,mirror)
 
 
 @lru_cache(None)
@@ -253,13 +267,14 @@ def player_reference():
 
 
 def combat_sample(tick, ranged):
-    starts = (6,24) if ranged else (8,26)
-    contacts = (18,36) if ranged else (11,29)
-    pose = (2 if tick>=contacts[1]+3 else
-            1 if any(c<=tick<c+3 for c in contacts) else 0)
+    starts = (6,24) if ranged else (8,33)
+    contacts = (18,36) if ranged else (11,36)
+    pose = (2 if tick>=contacts[1] else
+            1 if contacts[0]<=tick<contacts[0]+3 else 0)
     start = next((s for s in starts if s<=tick<s+(8 if ranged else 6)),None)
     return {'pose':pose,'player_step':None if start is None else tick-start,
             'contact':tick in contacts,'contacts':contacts,'release_ticks':[s+4 for s in starts] if ranged else [],
+            'visual_offset':action_reference()[0].death_offset(tick-contacts[1]) if tick>=contacts[1] else (0,0),
             'dummy_root':[760 if ranged else 470,435]}
 
 
@@ -272,12 +287,17 @@ def combat_scene(sprites,tick,ranged,mirror):
     stage = Image.new('RGBA',(1000,560))
     ImageDraw.Draw(stage).line((35,ground+1,965,ground+1),fill='#526174')
     sprite = sprites[state['pose']]
-    stage.alpha_composite(sprite,(tx-GROUND[0],ty-GROUND[1]))
+    if state['pose']==1:
+        white = Image.new('RGBA',sprite.size,'white')
+        white.putalpha(sprite.getchannel('A'))
+        sprite = Image.blend(sprite,white,.65)
+    dx,dy = state['visual_offset']
+    stage.alpha_composite(sprite,(tx-GROUND[0]+dx,ty-GROUND[1]+dy))
     pid = 16 if ranged else 0
     actor = idles[pid] if state['player_step'] is None else actions[pid][state['player_step']]
     stage.alpha_composite(ref.compose(actor,size=stage.size,offset=(ref.ORIGIN[0]-ax,ref.ORIGIN[1]-ground)))
     # Card/body anchor, authored on the normalized idle raster; this is presentation only.
-    aim = (tx,ty-66)
+    aim = (tx+IMPACT[0]-GROUND[0],ty+IMPACT[1]-GROUND[1])
     if ranged:
         entry = skills[16]['stand'][4]
         launch = (ax+entry['adx']*3,ground+entry['ady']*3)
@@ -299,8 +319,8 @@ def combat_scene(sprites,tick,ranged,mirror):
     d = ImageDraw.Draw(out)
     d.text((15,15),'ĐÁNH XA VÀO MỤC TIÊU' if ranged else 'ĐÁNH GẦN VÀO MỤC TIÊU',font=ref.FONT,fill='white')
     d.text((15,42),f'Bù Nhìn: {STATES[state["pose"]]} / pose {state["pose"]} / '+('mirror' if mirror else 'nguồn'),font=ref.FONT,fill=TEXT)
-    d.text((15,69),'Bù nhìn cố định; chỉ nhân vật mẫu ra đòn',font=ref.FONT,fill=TEXT)
-    d.text((15,495),'Pose 2 giữ tới hết lượt; reset lượt xem không phải respawn',font=ref.FONT,fill=TEXT)
+    d.text((15,69),'Bù nhìn nhận đòn; gốc giữ nguyên, Death dịch hình theo NSO review',font=ref.FONT,fill=TEXT)
+    d.text((15,495),'Hit → hồi; fatal → Death bật/nảy/văng, không giữ xác tại chỗ',font=ref.FONT,fill=TEXT)
     d.text((15,522),'Player/VFX NSO tham khảo; không damage, skill mới hoặc Unity runtime',font=ref.FONT,fill=TEXT)
     return out
 
@@ -309,7 +329,7 @@ def combat_frame(sprites,tick,mirror):
     out = Image.new('RGB',(2000,620),BG)
     d = ImageDraw.Draw(out)
     d.text((15,12),'0-hl Bù Nhìn Rơm — combat TARGET review / không gameplay',font=reference().FONT,fill='white')
-    d.text((15,35),'Đổi phía sau 4.8s; timeline mới chỉ để so hình, không mô phỏng hồi sinh',font=reference().FONT,fill=TEXT)
+    d.text((15,35),'Đổi phía sau 6s; timeline chỉ để so hình, không mô phỏng hồi sinh',font=reference().FONT,fill=TEXT)
     for col,ranged in enumerate((False,True)):
         out.paste(combat_scene(sprites,tick,ranged,mirror),(col*1000,60))
     return out
@@ -344,25 +364,38 @@ def render():
     for i,im in enumerate(sprites): im.save(HERE/f'sprites/0_hl_{i}.png')
     frames_review(sprites).save(HERE/FILES[3])
     save_gif(HERE/FILES[4],(actions_frame(sprites,t,mirror) for mirror in (False,True) for t in range(HALF)))
-    save_gif(HERE/FILES[5],(combat_frame(sprites,t,mirror) for mirror in (False,True) for t in range(HALF)))
+    save_gif(HERE/FILES[5],(combat_frame(sprites,t,mirror) for mirror in (False,True) for t in range(COMBAT_HALF)))
     meta = {'schema':1,'id':'0-hl','game_name':'Bù Nhìn Rơm / Bù Nhìn Luyện Võ',
-            'status':{'source_artwork':'user-selected-official-design','normalized_outputs':'review-required','unity_imported':False},
-            'source':{'file':'source/source.png','sha256':SOURCE_SHA,'size':[2048,683],'mode':'RGB',
-                      'origin':'user-supplied ChatGPT image; model/job unknown','received':'2026-11-12'},
+            'status':{'source_artwork':'user-selected-for-pixel-review','normalized_outputs':'review-required','unity_imported':False},
+            'source':{'file':'source/source.png','sha256':SOURCE_SHA,'size':list(SOURCE_SIZE),'mode':'RGB',
+                      'origin':'Codex built-in imagegen; user-requested v15 character-style pixel revision; model/job unknown',
+                      'received':'2026-11-15',
+                      'provenance':'source/source.md'},
             'density':3,'ppu':96,'canvas':list(CANVAS),'unity_pivot':[0.5,0],
             'post_anchor_px':list(GROUND),'visual_offset_from_bottom_px':[0,-4],
-            'normalization':{'uniform_scale':SCALE,'resampling':'nearest','rotate':False,'recolor':False,
+            'normalization':{'uniform_scale':SCALE,'resampling':'Lanczos','rotate':False,
+                             'native_source_size':[round(n*SCALE) for n in SOURCE_SIZE],
+                             'palette_colors':256,'palette_scope':'shared opaque samples of all three poses','dither':False,
+                             'alpha_cutoff':128,'inner_outline_px':1,'inner_outline_rgba':[20,20,26,255],
+                             'pixel_pipeline':'art/characters/player/source/build.py: palette_for + pixel_image',
+                             'pixel_pipeline_sha256':digest(ROOT/'art/characters/player/source/build.py'),
+                             'reference':'Player master Lanczos/common phase, shared palette, binary alpha and inner outline; density3 / PPU96',
                              'white_background':'edge-connected min(RGB)>=240; 2px edge unmatting; binary alpha',
-                             'noise_limit_source_pixels':8},
+                             'noise_limit_source_pixels':15},
             'poses':records,
-            'actions':{'Idle':{'poses':[0],'status':'source'},'Hit':{'poses':[0,1,0],'status':'source poses reused'},
-                       'Break':{'poses':[0,1,2],'status':'source poses reused'},'Broken':{'poses':[2],'status':'held source; not a straw pile'},
-                       'Move':{'poses':[],'status':'N/A stationary target'},'Attack':{'poses':[],'status':'N/A no attack'}},
-            'missing':['Fully collapsed straw-pile raster','Separate recoil recovery raster; idle reused'],
+            'actions':action_reference()[1]['actions'],
+            'missing':['Separate recoil recovery raster; idle reused','Additional in-between rasters beyond the selected three'],
             'review':{'sample_ms':DT,'samples_per_facing':HALF,'facing':['source','mirror'],
                       'duration_ms':HALF*2*DT,'loop':'orientation/review reset only, no respawn logic',
-                      'combat':'target receives two illustrative hits; no gameplay HP/damage/reward/skill rules',
-                      'impact_socket_idle_px':[100,62],
+                      'combat_samples_per_facing':COMBAT_HALF,'combat_duration_ms':COMBAT_HALF*2*DT,
+                      'combat':'first contact uses Hit then Idle; final contact uses Death immediately; no gameplay HP/damage/reward/skill rules',
+                      'motion_reference':{'hit_sampler':'mob_study.sample / NSO0 reaction clock; only reaction raster changed to HL pose1',
+                                          'death_sampler':'mob_study.death_offset / same curve as NSO53; visual-only user-selected flight',
+                                          'layout':'NSO action_grid: Idle/Move; Attack A/B; Hit/Death',
+                                          'files':{str(p.relative_to(ROOT)):digest(p) for p in
+                                                   (NSO/'tools/mob_study.py',NSO/'mobs/study/0-actions.gif',
+                                                    NSO/'mobs/study/53-actions.gif')}},
+                      'impact_socket_idle_px':list(IMPACT),
                       'borrowed_demo':{'player':'NSO A1/head23; sword12/paint0, bow14/paint16',
                                        'impact':'NSO effect50 IDs997/288','arrow':'NSO arrow1 sprites264/265/266',
                                        'rights':'third-party rights unverified; review-only; not Huyen Lo original art'}},
@@ -391,12 +424,17 @@ def verify():
             bottom = [(x,y) for y in range(GROUND[1]-2,GROUND[1]+1) for x in range(GROUND[0]-6,GROUND[0]+7)
                       if png.getpixel((x,y))[3]]
             assert bottom and abs(sum(x for x,y in bottom)/len(bottom)-GROUND[0])<=2, 'Post base drift'
-        assert len(records[i]['foreground_components']) == (1,4,11)[i], 'Detached straw count changed'
+        assert len(records[i]['foreground_components']) == (1,4,5)[i], 'Detached straw count changed'
+    colors = {c[:3] for im in expected for c in im.getdata() if c[3]}
+    assert len(colors)<=256, 'Shared pixel palette exceeded'
+    assert expected[0].getbbox()[3]-expected[0].getbbox()[1] == 124, 'Selected artwork size drift'
+    assert expected[1].tobytes() != expected[2].tobytes(), 'Hit and Death must be separate artwork'
+    assert expected[2].getbbox()[3]-expected[2].getbbox()[1] < 124, 'Death was enlarged'
     assert frames_review(expected).tobytes() == Image.open(HERE/FILES[3]).tobytes()
     for name,entry in meta['outputs'].items():
         assert media_record(HERE/name)==entry
         if name.endswith('.gif'):
-            assert entry['duration_ms']==9600
+            assert entry['duration_ms']==(COMBAT_HALF if name==FILES[5] else HALF)*2*DT
             with Image.open(HERE/name) as gif:
                 assert gif.info['loop']==0
                 palettes = set()
@@ -406,12 +444,12 @@ def verify():
                     if gif.getpalette(): palettes.add(tuple(gif.getpalette()))
                 assert len(palettes)<=1
     for ranged in (False,True):
-        states = [combat_sample(t,ranged) for t in range(HALF)]
+        states = [combat_sample(t,ranged) for t in range(COMBAT_HALF)]
         assert {tuple(s['dummy_root']) for s in states} == {(760 if ranged else 470,435)}
         assert [s['pose'] for s in states[-8:]] == [2]*8
         assert not any('dummy_attack' in s for s in states)
     print('PASS 0-hl: 3 source poses; connected-white removal, all straw islands, alpha, fixed post anchor,')
-    print('shared scale, PNG bounds/hashes, Idle/Hit/Break/Broken, no Move/Attack; GIF timeline 9600ms each.')
+    print('124px idle/player Lanczos+palette+alpha+outline, NSO Hit/Death samplers; actions9600ms/combat12000ms.')
 
 
 def main():

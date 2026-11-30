@@ -3,20 +3,21 @@
   "id": "0-hl",
   "game_name": "Bù Nhìn Rơm / Bù Nhìn Luyện Võ",
   "status": {
-    "source_artwork": "user-selected-official-design",
+    "source_artwork": "user-selected-for-pixel-review",
     "normalized_outputs": "review-required",
     "unity_imported": false
   },
   "source": {
     "file": "source/source.png",
-    "sha256": "80218e6d667d7d98a1c9fc2c8b3ec05b86ed9268e65ae1d56cc41b89db2bf815",
+    "sha256": "afee07ce677a4c80fe33d33b0ae2dabf7faa7083baa3d3e769b4d06f63363992",
     "size": [
-      2048,
-      683
+      2172,
+      724
     ],
     "mode": "RGB",
-    "origin": "user-supplied ChatGPT image; model/job unknown",
-    "received": "2026-11-12"
+    "origin": "Codex built-in imagegen; user-requested v15 character-style pixel revision; model/job unknown",
+    "received": "2026-11-15",
+    "provenance": "source/source.md"
   },
   "density": 3,
   "ppu": 96,
@@ -37,12 +38,29 @@
     -4
   ],
   "normalization": {
-    "uniform_scale": 0.18,
-    "resampling": "nearest",
+    "uniform_scale": 0.19475138121546962,
+    "resampling": "Lanczos",
     "rotate": false,
-    "recolor": false,
+    "native_source_size": [
+      423,
+      141
+    ],
+    "palette_colors": 256,
+    "palette_scope": "shared opaque samples of all three poses",
+    "dither": false,
+    "alpha_cutoff": 128,
+    "inner_outline_px": 1,
+    "inner_outline_rgba": [
+      20,
+      20,
+      26,
+      255
+    ],
+    "pixel_pipeline": "art/characters/player/source/build.py: palette_for + pixel_image",
+    "pixel_pipeline_sha256": "5d9870b9c9f3a238ee82e3b6d2d5ca16f9afea35667cc919a7729f559b5a5c0e",
+    "reference": "Player master Lanczos/common phase, shared palette, binary alpha and inner outline; density3 / PPU96",
     "white_background": "edge-connected min(RGB)>=240; 2px edge unmatting; binary alpha",
-    "noise_limit_source_pixels": 8
+    "noise_limit_source_pixels": 15
   },
   "poses": [
     {
@@ -51,126 +69,126 @@
       "source_cell": [
         0,
         0,
-        600,
-        683
+        620,
+        724
       ],
       "source_post_base": [
-        278,
-        655
+        313,
+        688
       ],
       "visual_offset_px": [
         0,
         0
       ],
       "content_bbox": [
-        59,
-        14,
-        139,
+        57,
+        4,
+        143,
         128
       ],
       "foreground_components": [
         {
-          "area": 112247,
+          "area": 131549,
           "bbox": [
-            48,
-            18,
-            497,
-            655
+            94,
+            53,
+            537,
+            689
           ]
         }
       ],
-      "discarded_noise_components": 33,
-      "discarded_noise_pixels": 38,
-      "edge_unmatted_pixels": 2603,
-      "edge_removed_pixels": 3241,
+      "discarded_noise_components": 15,
+      "discarded_noise_pixels": 24,
+      "edge_unmatted_pixels": 1443,
+      "edge_removed_pixels": 1843,
       "component_output_pixels": [
-        3534
+        4923
       ]
     },
     {
       "pose": 1,
       "state": "Hit",
       "source_cell": [
-        600,
+        620,
         0,
-        1250,
-        683
+        1240,
+        724
       ],
       "source_post_base": [
-        896,
-        646
+        961,
+        688
       ],
       "visual_offset_px": [
         0,
         0
       ],
       "content_bbox": [
-        61,
-        18,
+        44,
+        9,
         147,
         128
       ],
       "foreground_components": [
         {
-          "area": 118073,
+          "area": 145767,
           "bbox": [
-            81,
-            33,
-            530,
-            646
+            54,
+            75,
+            521,
+            689
           ]
         },
         {
-          "area": 1027,
+          "area": 2996,
           "bbox": [
-            505,
-            260,
-            560,
-            301
+            448,
+            115,
+            551,
+            178
           ]
         },
         {
-          "area": 984,
+          "area": 2468,
           "bbox": [
-            455,
-            147,
-            507,
-            186
+            493,
+            317,
+            583,
+            363
           ]
         },
         {
-          "area": 781,
+          "area": 2272,
           "bbox": [
-            494,
-            335,
-            544,
-            359
+            480,
+            385,
+            565,
+            428
           ]
         }
       ],
-      "discarded_noise_components": 52,
-      "discarded_noise_pixels": 62,
-      "edge_unmatted_pixels": 3274,
-      "edge_removed_pixels": 4364,
+      "discarded_noise_components": 30,
+      "discarded_noise_pixels": 53,
+      "edge_unmatted_pixels": 2071,
+      "edge_removed_pixels": 2605,
       "component_output_pixels": [
-        3700,
-        28,
-        26,
-        21
+        5429,
+        103,
+        87,
+        81
       ]
     },
     {
       "pose": 2,
-      "state": "Break",
+      "state": "Death",
       "source_cell": [
-        1250,
+        1240,
         0,
-        2048,
-        683
+        2172,
+        724
       ],
       "source_post_base": [
-        1413,
-        628
+        1519,
+        665
       ],
       "visual_offset_px": [
         -24,
@@ -178,171 +196,127 @@
       ],
       "content_bbox": [
         58,
-        13,
-        178,
-        123
+        8,
+        186,
+        122
       ],
       "foreground_components": [
         {
-          "area": 146820,
+          "area": 164166,
           "bbox": [
-            141,
-            16,
-            659,
-            629
-          ]
-        },
-        {
-          "area": 2067,
-          "bbox": [
-            95,
-            253,
-            168,
-            321
-          ]
-        },
-        {
-          "area": 1777,
-          "bbox": [
-            379,
-            537,
-            445,
-            607
-          ]
-        },
-        {
-          "area": 1494,
-          "bbox": [
-            237,
-            92,
-            317,
-            126
-          ]
-        },
-        {
-          "area": 1373,
-          "bbox": [
-            625,
             236,
-            698,
-            278
+            76,
+            767,
+            666
           ]
         },
         {
-          "area": 1324,
+          "area": 3915,
           "bbox": [
-            63,
-            377,
-            114,
-            434
+            186,
+            321,
+            280,
+            418
           ]
         },
         {
-          "area": 1135,
+          "area": 3080,
           "bbox": [
-            667,
-            289,
-            731,
-            330
+            488,
+            579,
+            567,
+            665
           ]
         },
         {
-          "area": 906,
+          "area": 2860,
           "bbox": [
-            631,
-            106,
-            691,
-            128
+            368,
+            126,
+            470,
+            178
           ]
         },
         {
-          "area": 903,
+          "area": 2696,
           "bbox": [
-            487,
-            486,
-            542,
-            513
-          ]
-        },
-        {
-          "area": 533,
-          "bbox": [
-            353,
-            127,
-            388,
-            160
-          ]
-        },
-        {
-          "area": 245,
-          "bbox": [
-            160,
-            305,
-            177,
-            327
+            748,
+            333,
+            846,
+            380
           ]
         }
       ],
-      "discarded_noise_components": 91,
-      "discarded_noise_pixels": 107,
-      "edge_unmatted_pixels": 6004,
-      "edge_removed_pixels": 7984,
+      "discarded_noise_components": 48,
+      "discarded_noise_pixels": 112,
+      "edge_unmatted_pixels": 2828,
+      "edge_removed_pixels": 3359,
       "component_output_pixels": [
-        4560,
-        57,
-        47,
-        41,
-        38,
-        39,
-        29,
-        23,
-        24,
-        13,
-        4
+        6134,
+        138,
+        106,
+        102,
+        97
       ]
     }
   ],
   "actions": {
-    "Idle": {
+    "idle": {
+      "label": "Đứng / thở",
+      "mode": "loop",
       "poses": [
         0
       ],
-      "status": "source"
+      "basis": "source",
+      "note": ""
     },
-    "Hit": {
+    "move": {
+      "label": "Di chuyển",
+      "mode": "none",
+      "poses": [],
+      "basis": "source",
+      "note": "Bù nhìn đứng cố định."
+    },
+    "attack-a": {
+      "label": "Đánh A",
+      "mode": "none",
+      "poses": [],
+      "basis": "source",
+      "note": "Bù nhìn không đánh."
+    },
+    "attack-b": {
+      "label": "Đánh B",
+      "mode": "none",
+      "poses": [],
+      "basis": "source",
+      "note": "Không có nhánh B riêng."
+    },
+    "hit": {
+      "label": "Trúng đòn — hai ngữ cảnh",
+      "mode": "reaction",
       "poses": [
-        0,
-        1,
         0
       ],
-      "status": "source poses reused"
+      "basis": "NSO sampler / HL Hit riêng",
+      "note": "Idle/Move: brief reaction pose, underlying phase continues. Attack: impact/flash on current action pose, no clock reset. Missing reaction pose uses overlay only.",
+      "reaction_pose": 1,
+      "attack_poses": [
+        0
+      ]
     },
-    "Break": {
+    "death": {
+      "label": "Death — bật / nảy / văng",
+      "mode": "ballistic",
       "poses": [
-        0,
-        1,
         2
       ],
-      "status": "source poses reused"
-    },
-    "Broken": {
-      "poses": [
-        2
-      ],
-      "status": "held source; not a straw pile"
-    },
-    "Move": {
-      "poses": [],
-      "status": "N/A stationary target"
-    },
-    "Attack": {
-      "poses": [],
-      "status": "N/A no attack"
+      "basis": "NSO53 review motion / HL Death riêng",
+      "note": "Dummy Break and Boss bespoke death need authoring; normal uses opaque reaction pose with visual pop, one ledge bounce and fall out. Timing/path are review only, not source physics or gameplay."
     }
   },
   "missing": [
-    "Fully collapsed straw-pile raster",
-    "Separate recoil recovery raster; idle reused"
+    "Separate recoil recovery raster; idle reused",
+    "Additional in-between rasters beyond the selected three"
   ],
   "review": {
     "sample_ms": 100,
@@ -353,10 +327,22 @@
     ],
     "duration_ms": 9600,
     "loop": "orientation/review reset only, no respawn logic",
-    "combat": "target receives two illustrative hits; no gameplay HP/damage/reward/skill rules",
+    "combat_samples_per_facing": 60,
+    "combat_duration_ms": 12000,
+    "combat": "first contact uses Hit then Idle; final contact uses Death immediately; no gameplay HP/damage/reward/skill rules",
+    "motion_reference": {
+      "hit_sampler": "mob_study.sample / NSO0 reaction clock; only reaction raster changed to HL pose1",
+      "death_sampler": "mob_study.death_offset / same curve as NSO53; visual-only user-selected flight",
+      "layout": "NSO action_grid: Idle/Move; Attack A/B; Hit/Death",
+      "files": {
+        "art-source/references/nso/tools/mob_study.py": "710ee79475c832c3c1471b87a57338efd7fb032e17376cce4baebefcaee7805e",
+        "art-source/references/nso/mobs/study/0-actions.gif": "c1f4500a8f8553dce6ba9e202d8deac132d6868d0521e69d34c03a23b313ef21",
+        "art-source/references/nso/mobs/study/53-actions.gif": "a27e0a3d13de2d04183553411ea6dac9489d2c9f500c8d63036df8bc0fa30976"
+      }
+    },
     "impact_socket_idle_px": [
       100,
-      62
+      65
     ],
     "borrowed_demo": {
       "player": "NSO A1/head23; sword12/paint0, bow14/paint16",
@@ -368,7 +354,7 @@
   "outputs": {
     "sprites/0_hl_0.png": {
       "file": "sprites/0_hl_0.png",
-      "sha256": "b3bf5b998cec36f9ab2b6edf88061be81be28506910adc88451b6c95388c113b",
+      "sha256": "4d8da0be46426e44bbef1b5fe2e56ed600ac0069ad38a6b55bc1b0e608bb0242",
       "size": [
         200,
         132
@@ -378,7 +364,7 @@
     },
     "sprites/0_hl_1.png": {
       "file": "sprites/0_hl_1.png",
-      "sha256": "b311527d04f5f01e99947ed7ff483fb1b68b87ed77085f1c18437f687292f827",
+      "sha256": "51eda83695dda2e5b5676c29b8c1a252c6cae3bf15bc2c06981d7c464ff8a652",
       "size": [
         200,
         132
@@ -388,7 +374,7 @@
     },
     "sprites/0_hl_2.png": {
       "file": "sprites/0_hl_2.png",
-      "sha256": "40212e6197c25d1e60957e20e996daabba388e310af7a3d8ae679a385696af16",
+      "sha256": "cabf277fbc32a19364c220ab5b7b93849a20059301f71e1ce8963b81a6b7aeaf",
       "size": [
         200,
         132
@@ -398,7 +384,7 @@
     },
     "study/0-hl-frames.png": {
       "file": "study/0-hl-frames.png",
-      "sha256": "9cd6984b21b0f496cc5b76b7db55a6ca7fb7ecd6afa42f2a48951d81cfaedf68",
+      "sha256": "7d75a1c05a13867f3d68cd654c5e62b9f7030e2f5255dfe2a5d21ffd7b8ce33a",
       "size": [
         1230,
         232
@@ -408,23 +394,23 @@
     },
     "study/0-hl-actions.gif": {
       "file": "study/0-hl-actions.gif",
-      "sha256": "5a31fff379dcf16b7386c0fae1b8c10f5600c1fc2c5e7175cc194ab88e6e139b",
+      "sha256": "47c1b549472bea8a113bb56ad139eee13222f2c20688b8fdbef6ce2c8d3dacd8",
       "size": [
         820,
-        696
+        1224
       ],
-      "frames": 6,
+      "frames": 76,
       "duration_ms": 9600
     },
     "study/0-hl-combat.gif": {
       "file": "study/0-hl-combat.gif",
-      "sha256": "b11ce7f4b6b1175065b06d6c59f5111be6110db912e2d66c60de119a4abc89e4",
+      "sha256": "3e581328f7b3f41800675cf2c8ab74715952173a8d5473739255bac49bb61ba8",
       "size": [
         2000,
         620
       ],
-      "frames": 62,
-      "duration_ms": 9600
+      "frames": 92,
+      "duration_ms": 12000
     }
   }
 }

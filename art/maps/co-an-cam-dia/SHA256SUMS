@@ -1,3 +1,6 @@
+7e3fe24f4077785b5fcd666eb22efd3a09d123ae12bc8450496a8f7f2a375ab4  art-source/maps/approved-inputs/player/heads/h01-idle.png
+3c89794d16488aad87645ace835af4512f652027ca4d03ad3c30d779801e50ec  art-source/maps/approved-inputs/player/vo-phuc/atlas.json
+80d31f2a8b4e897ac5023b8bbb4f83f770f553b11754dc7fdae798209379dc13  art-source/maps/approved-inputs/player/vo-phuc/body-atlas.png
 04e95215a4c5c401f521c6b382964114bee3586c620ebb100143643521235edf  art-source/maps/bach-van-nhai/renderer.py
 5b028358f3c65029e42e04cf4978de214df5a435a3869579d47e218e9947c5cb  art-source/maps/co-an-cam-dia/build.py
 5d6b198fc3ceff6906c58931c9047e4ab4006cf23142f20820796ed2b0f03332  art-source/maps/co-an-cam-dia/draw_modules.py
@@ -7,16 +10,13 @@
 382585ab94347ebbf0ff39a7c410364359ee85f80491598a9c58dd6e90dba000  art-source/maps/thanh-truc-vien/renderer.py
 9cf8e931e501d63b5f6d606c3e6a8e7387d3bf218c205249e73628bb4b3d6035  art-source/maps/truc-anh-lam/renderer.py
 1cedf157f40beebda6a88428e386945cbe80f5eb03eefa065fb7c500cde99029  art-source/maps/van-khe-thon/draw.py
-15bc8f77b8e6fe993629cbdc33c48a62f03aa7527f79c198be9a6c25bf57e9c8  art-source/maps/van-khe-thon/renderer.py
+b9b35771bc62f7451e756d81e99f97b615ed930f9689782477d8a31f6b7df8fc  art-source/maps/van-khe-thon/renderer.py
 1eff193e5d4903bc5bc469c7f22b5acdb2f5a0e27084ef22d499ba1c672fd476  art-source/maps/xich-nham-coc/renderer.py
-7e3fe24f4077785b5fcd666eb22efd3a09d123ae12bc8450496a8f7f2a375ab4  art/characters/player/heads/h01-idle.png
-3c89794d16488aad87645ace835af4512f652027ca4d03ad3c30d779801e50ec  art/characters/player/vo-phuc/atlas.json
-80d31f2a8b4e897ac5023b8bbb4f83f770f553b11754dc7fdae798209379dc13  art/characters/player/vo-phuc/body-atlas.png
-29a6851501de68eaf89900881a735dd9923460400d047c8c04dccf7d1250e130  art/maps/README.md
+2fc6c48ffbc20ff5f5476b7f3f6e4e9b026ae26d32a19c0e9c4928d0cb708e2d  art/maps/README.md
 3ad73cc29b030535c5584d54039d525ef730cd812ee9d45fa9f7bb35e52b97d2  art/maps/co-an-cam-dia/README.md
-53cc2428ce9c449b7b0c94f9a7ed1e4322068ad02bea8f20d47c49413aa86a80  art/maps/co-an-cam-dia/approval.json
+56ca014f061510a84d9adfaa8d102ea1f6ea757e5d5d015bfe257e377fa912b7  art/maps/co-an-cam-dia/approval.json
 9c40e5e0e6a808cc52fdada1e9fc9cf442d5ebf4348f252813182a9211de5b04  art/maps/co-an-cam-dia/layout.json
-432b33350d3a014bb4edd0f2d06b17ec3f78a8dca0001f5dc855e05244b29eaf  art/maps/co-an-cam-dia/manifest.json
+a253a20b259e789dea47934d49fd4555c8050290339dae24f73fa7b13c3ce34f  art/maps/co-an-cam-dia/manifest.json
 ff38a136a1c0383946a4e2ce617c64cc02261c74698245d942b3c2b2b9743b6b  art/maps/co-an-cam-dia/review/closeup-boss.png
 7f39ffc2e71cb60710d49b47895c680896b8944107c33a84d8929cdb4d772b34  art/maps/co-an-cam-dia/review/closeup-columns.png
 bafde8bccdf5513025f011b9319df8818bd8a4727b3ba09e792f3d35209d0b4d  art/maps/co-an-cam-dia/review/closeup-doors.png
@@ -49,7 +49,7 @@ aed4ecbb584b4df3218a00abd1974023f813fe50ae4e81ce610677b2459aec16  art/maps/co-an
 c6b682db329e468a2a5a56689cd4c7012e60c9fa31f03a1613bfa3f15d8986d6  art/maps/co-an-cam-dia/review/qa-world-boss.png
 599feef13e0e88f564111601c5e8726d748023204464b1c049a01a44b924e507  art/maps/co-an-cam-dia/review/terrain-only.png
 867c372c66347fec50526ce260fce613351f44c1cd3f40a621259a7891ef0bcf  art/maps/co-an-cam-dia/review/world-boss-h01.png
-55bc34b2ca8462de9ccadc64bae617a5d5148a83b7db707bfa39778b7fc9bfce  art/maps/co-an-cam-dia/scene.json
+ca3739c11cdf8236a0c98951aa27d56502739c6a616e5a9617a43b4c264df84c  art/maps/co-an-cam-dia/scene.json
 285625f82e3e74dd3d19094e7e0b288f774fa127e37ff917471bdb8fcf39b280  art/maps/co-an-cam-dia/sprites/p03_boss_back.png
 e6a9e9fc64ac960617b916ae5b5efa09d57d55722cabaa5cec3c317250f8b64c  art/maps/co-an-cam-dia/sprites/p03_connection_0.png
 26d097000f60680c46bf4372988a961b278b12158352cfee6c75b591c1e46a8f  art/maps/co-an-cam-dia/sprites/p03_connection_1.png

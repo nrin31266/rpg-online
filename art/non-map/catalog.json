@@ -1,0 +1,939 @@
+{
+  "date": "2026-11-29",
+  "generator": "built-in image_gen.imagegen; exact model/job/seed not exposed",
+  "reviewer": "Project owner accepted artwork and art/ location 2026-11-30; Unity integration not verified",
+  "calls": 22,
+  "name_changes_approved": {
+    "Tinh Thạch": "Huyền Tinh Thạch",
+    "Hồi Linh Dịch": "Tụ Linh Dịch",
+    "Thái Hư Kiếm": "Huyền Diễm Kiếm",
+    "Liệt Dương Trảm": "Phần Viêm Trảm",
+    "Liệt Dương Kiếm Phổ": "Phần Viêm Kiếm Phổ",
+    "Kim Sang Dược": "Hồi Nguyên Dịch",
+    "Thỏi Vàng": "Kim Nguyên Bảo",
+    "Lang Nha": "Sương Lang Nha"
+  },
+  "selected_nso_paints": {
+    "novice_basic": 0,
+    "sword_s1": 1,
+    "sword_s2": 46,
+    "sword_s3": 64,
+    "bow_s1": 17,
+    "bow_s2": 61,
+    "bow_s3": 67
+  },
+  "sources": [
+    {
+      "group": "npc",
+      "file": "source/npc-lineup.png",
+      "status": "Artwork selected by owner 2026-11-30; not imported; native UI cleanup/scale acceptance pending",
+      "size_px": [
+        2172,
+        724
+      ],
+      "sha256": "92182f083f27e033a78f00651b20309ff84bcec1e41ed1a53bcd0566635f6ea6",
+      "prompt": "source/prompts/npc.txt",
+      "alpha": "RGBA; partial alpha present; binary-alpha/pixel cleanup not performed",
+      "review_grid": {
+        "columns": 7,
+        "rows": 1,
+        "note": "Reading order only; not approved sprite rectangles, pivots, scale or runtime IDs."
+      },
+      "entries": [
+        {
+          "position": 1,
+          "row": 1,
+          "column": 1,
+          "display_name": "Lâm Bá"
+        },
+        {
+          "position": 2,
+          "row": 1,
+          "column": 2,
+          "display_name": "Yên Thảo"
+        },
+        {
+          "position": 3,
+          "row": 1,
+          "column": 3,
+          "display_name": "Bách Luyện"
+        },
+        {
+          "position": 4,
+          "row": 1,
+          "column": 4,
+          "display_name": "Mộc An"
+        },
+        {
+          "position": 5,
+          "row": 1,
+          "column": 5,
+          "display_name": "Phong Du"
+        },
+        {
+          "position": 6,
+          "row": 1,
+          "column": 6,
+          "display_name": "Diệp Lam"
+        },
+        {
+          "position": 7,
+          "row": 1,
+          "column": 7,
+          "display_name": "Hạo Vũ"
+        }
+      ]
+    },
+    {
+      "group": "equipment",
+      "file": "source/equipment.png",
+      "status": "Artwork selected by owner 2026-11-30; not imported; native UI cleanup/scale acceptance pending",
+      "size_px": [
+        1237,
+        1271
+      ],
+      "sha256": "8ed05627b2ce683cdca9e216adac6d4bbe2ada28f0e7e7a4a823edeabb28a822",
+      "prompt": "source/prompts/equipment_v3.txt",
+      "alpha": "RGBA; partial alpha present; binary-alpha/pixel cleanup not performed",
+      "review_grid": {
+        "columns": 4,
+        "rows": 4,
+        "empty_positions": [
+          8,
+          9,
+          10
+        ],
+        "note": "Reading order only; positions 8/9/10 empty; not import rectangles or runtime IDs."
+      },
+      "entries": [
+        {
+          "position": 1,
+          "row": 1,
+          "column": 1,
+          "display_name": "Khuyết Nhận Kiếm"
+        },
+        {
+          "position": 2,
+          "row": 1,
+          "column": 2,
+          "display_name": "Bạch Hạc Kiếm"
+        },
+        {
+          "position": 3,
+          "row": 1,
+          "column": 3,
+          "display_name": "Trấn Ma Kiếm"
+        },
+        {
+          "position": 4,
+          "row": 1,
+          "column": 4,
+          "display_name": "Huyền Diễm Kiếm"
+        },
+        {
+          "position": 5,
+          "row": 2,
+          "column": 1,
+          "display_name": "Linh Vũ Cung"
+        },
+        {
+          "position": 6,
+          "row": 2,
+          "column": 2,
+          "display_name": "Phá Vân Cung"
+        },
+        {
+          "position": 7,
+          "row": 2,
+          "column": 3,
+          "display_name": "Tru Tà Cung"
+        },
+        {
+          "position": 11,
+          "row": 3,
+          "column": 3,
+          "display_name": "Thanh Phong Giới"
+        },
+        {
+          "position": 12,
+          "row": 3,
+          "column": 4,
+          "display_name": "Lăng Vân Giới"
+        },
+        {
+          "position": 13,
+          "row": 4,
+          "column": 1,
+          "display_name": "Huyền Ấn Giới"
+        },
+        {
+          "position": 14,
+          "row": 4,
+          "column": 2,
+          "display_name": "Thanh Phong Liên"
+        },
+        {
+          "position": 15,
+          "row": 4,
+          "column": 3,
+          "display_name": "Lăng Vân Liên"
+        },
+        {
+          "position": 16,
+          "row": 4,
+          "column": 4,
+          "display_name": "Huyền Ấn Liên"
+        }
+      ]
+    },
+    {
+      "group": "supplies",
+      "file": "source/supplies.png",
+      "status": "Artwork selected by owner 2026-11-30; not imported; native UI cleanup/scale acceptance pending",
+      "size_px": [
+        1659,
+        948
+      ],
+      "sha256": "b10ebf84b208ae2ef6cf5389441e8c42a8c4250154bfd8ef44827b6661c9ac2e",
+      "prompt": "source/prompts/supplies.txt",
+      "alpha": "RGBA; partial alpha present; binary-alpha/pixel cleanup not performed",
+      "review_grid": {
+        "columns": 7,
+        "rows": 4,
+        "note": "Reading order only; not approved sprite rectangles, pivots, scale or runtime IDs."
+      },
+      "entries": [
+        {
+          "position": 1,
+          "row": 1,
+          "column": 1,
+          "display_name": "Mạch Hương Bính"
+        },
+        {
+          "position": 2,
+          "row": 1,
+          "column": 2,
+          "display_name": "Ngũ Hương Nhục"
+        },
+        {
+          "position": 3,
+          "row": 1,
+          "column": 3,
+          "display_name": "Linh Thảo Phạn"
+        },
+        {
+          "position": 4,
+          "row": 1,
+          "column": 4,
+          "display_name": "Hồi Nguyên Dịch I"
+        },
+        {
+          "position": 5,
+          "row": 1,
+          "column": 5,
+          "display_name": "Hồi Nguyên Dịch II"
+        },
+        {
+          "position": 6,
+          "row": 1,
+          "column": 6,
+          "display_name": "Hồi Nguyên Dịch III"
+        },
+        {
+          "position": 7,
+          "row": 1,
+          "column": 7,
+          "display_name": "Tụ Linh Dịch I"
+        },
+        {
+          "position": 8,
+          "row": 2,
+          "column": 1,
+          "display_name": "Tụ Linh Dịch II"
+        },
+        {
+          "position": 9,
+          "row": 2,
+          "column": 2,
+          "display_name": "Tụ Linh Dịch III"
+        },
+        {
+          "position": 10,
+          "row": 2,
+          "column": 3,
+          "display_name": "Hồi Sinh Phù"
+        },
+        {
+          "position": 11,
+          "row": 2,
+          "column": 4,
+          "display_name": "Tẩy Mạch Phù"
+        },
+        {
+          "position": 12,
+          "row": 2,
+          "column": 5,
+          "display_name": "Huyền Tinh Thạch"
+        },
+        {
+          "position": 13,
+          "row": 2,
+          "column": 6,
+          "display_name": "Nấm Sương"
+        },
+        {
+          "position": 14,
+          "row": 2,
+          "column": 7,
+          "display_name": "Sương Lang Nha"
+        },
+        {
+          "position": 15,
+          "row": 3,
+          "column": 1,
+          "display_name": "Trúc Tâm"
+        },
+        {
+          "position": 16,
+          "row": 3,
+          "column": 2,
+          "display_name": "Phong Dực"
+        },
+        {
+          "position": 17,
+          "row": 3,
+          "column": 3,
+          "display_name": "Vân Thạch"
+        },
+        {
+          "position": 18,
+          "row": 3,
+          "column": 4,
+          "display_name": "Đoạt Mạch Lệnh Bài"
+        },
+        {
+          "position": 19,
+          "row": 3,
+          "column": 5,
+          "display_name": "Xích Nham Khoáng"
+        },
+        {
+          "position": 20,
+          "row": 3,
+          "column": 6,
+          "display_name": "Mảnh Cổ Ấn"
+        },
+        {
+          "position": 21,
+          "row": 3,
+          "column": 7,
+          "display_name": "Kim Nguyên Bảo"
+        },
+        {
+          "position": 22,
+          "row": 4,
+          "column": 1,
+          "display_name": "Thanh Phong Kiếm Phổ"
+        },
+        {
+          "position": 23,
+          "row": 4,
+          "column": 2,
+          "display_name": "Phần Viêm Kiếm Phổ"
+        },
+        {
+          "position": 24,
+          "row": 4,
+          "column": 3,
+          "display_name": "Thiên Cương Kiếm Quyết"
+        },
+        {
+          "position": 25,
+          "row": 4,
+          "column": 4,
+          "display_name": "Linh Vũ Cung Phổ"
+        },
+        {
+          "position": 26,
+          "row": 4,
+          "column": 5,
+          "display_name": "Tam Tinh Cung Phổ"
+        },
+        {
+          "position": 27,
+          "row": 4,
+          "column": 6,
+          "display_name": "Huyền Băng Tiễn Quyết"
+        },
+        {
+          "position": 28,
+          "row": 4,
+          "column": 7,
+          "display_name": "Vải Bọc Chuôi"
+        }
+      ]
+    },
+    {
+      "group": "skill_icons",
+      "file": "source/skill-icons.png",
+      "status": "Artwork selected by owner 2026-11-30; not imported; native UI cleanup/scale acceptance pending",
+      "size_px": [
+        1536,
+        1024
+      ],
+      "sha256": "b4de85fc69e5a2e81a785110c58dd64853c4d72d25897a77062fd0e86502d038",
+      "prompt": "source/prompts/skill_icons.txt",
+      "alpha": "RGBA; partial alpha present; binary-alpha/pixel cleanup not performed",
+      "review_grid": {
+        "columns": 5,
+        "rows": 3,
+        "note": "Reading order only; not approved sprite rectangles, pivots, scale or runtime IDs."
+      },
+      "entries": [
+        {
+          "position": 1,
+          "row": 1,
+          "column": 1,
+          "display_name": "Chém thường Tân Lữ"
+        },
+        {
+          "position": 2,
+          "row": 1,
+          "column": 2,
+          "display_name": "Thanh Phong Trảm"
+        },
+        {
+          "position": 3,
+          "row": 1,
+          "column": 3,
+          "display_name": "Phần Viêm Trảm"
+        },
+        {
+          "position": 4,
+          "row": 1,
+          "column": 4,
+          "display_name": "Thiên Cương Kiếm Khí"
+        },
+        {
+          "position": 5,
+          "row": 1,
+          "column": 5,
+          "display_name": "Linh Vũ Tiễn"
+        },
+        {
+          "position": 6,
+          "row": 2,
+          "column": 1,
+          "display_name": "Tam Tinh Tiễn"
+        },
+        {
+          "position": 7,
+          "row": 2,
+          "column": 2,
+          "display_name": "Huyền Băng Tiễn"
+        },
+        {
+          "position": 8,
+          "row": 2,
+          "column": 3,
+          "display_name": "Kiếm Cốt"
+        },
+        {
+          "position": 9,
+          "row": 2,
+          "column": 4,
+          "display_name": "Kiếm Ý"
+        },
+        {
+          "position": 10,
+          "row": 2,
+          "column": 5,
+          "display_name": "Linh Mục"
+        },
+        {
+          "position": 11,
+          "row": 3,
+          "column": 1,
+          "display_name": "Xuyên Dương"
+        },
+        {
+          "position": 12,
+          "row": 3,
+          "column": 2,
+          "display_name": "Bỏng"
+        },
+        {
+          "position": 13,
+          "row": 3,
+          "column": 3,
+          "display_name": "Đóng Băng"
+        },
+        {
+          "position": 14,
+          "row": 3,
+          "column": 4,
+          "display_name": "Làm Chậm"
+        },
+        {
+          "position": 15,
+          "row": 3,
+          "column": 5,
+          "display_name": "Vàng"
+        }
+      ]
+    },
+    {
+      "group": "ui_kit",
+      "file": "ui/kit.png",
+      "status": "Artwork selected by owner 2026-11-30; not imported; native UI cleanup/scale acceptance pending",
+      "size_px": [
+        1536,
+        1024
+      ],
+      "sha256": "a3d42af66de22561b0657e35f895495ac98b07157f663fcd1e7f6113b2064c86",
+      "prompt": "source/prompts/ui_kit_five.txt",
+      "alpha": "RGBA; partial alpha present; binary-alpha/pixel cleanup not performed",
+      "coverage": "Reusable kit for 21 semantic UI functions. Five non-clothing equipment glyphs: Weapon, JadeCharm, SpiritSeal, Ring, Necklace; Armor/Pants/Boots omitted. Slicing, text, layout, focus and runtime states pending.",
+      "omitted_equipment_glyphs": [
+        "Armor",
+        "Pants",
+        "Boots"
+      ],
+      "equipment_glyphs": [
+        "Weapon",
+        "JadeCharm",
+        "SpiritSeal",
+        "Ring",
+        "Necklace"
+      ]
+    },
+    {
+      "group": "npc_props",
+      "file": "props/sheet.png",
+      "status": "Artwork selected by owner 2026-11-30; not imported; native UI cleanup/scale acceptance pending",
+      "size_px": [
+        1448,
+        1086
+      ],
+      "sha256": "367e04c09d28edeec87bef57c38a9222cd7145f40d3f3757f3b585ad18dde69c",
+      "prompt": "source/prompts/npc_props.txt",
+      "alpha": "RGBA; partial alpha present; binary-alpha/pixel cleanup not performed",
+      "review_grid": {
+        "columns": 4,
+        "rows": 3,
+        "note": "Reading order only; not approved sprite rectangles, pivots, scale or runtime IDs."
+      },
+      "entries": [
+        {
+          "position": 1,
+          "row": 1,
+          "column": 1,
+          "display_name": "Biển khu Lâm Bá"
+        },
+        {
+          "position": 2,
+          "row": 1,
+          "column": 2,
+          "display_name": "Bàn thuốc Yên Thảo"
+        },
+        {
+          "position": 3,
+          "row": 1,
+          "column": 3,
+          "display_name": "Giỏ thảo mộc"
+        },
+        {
+          "position": 4,
+          "row": 1,
+          "column": 4,
+          "display_name": "Đe rèn"
+        },
+        {
+          "position": 5,
+          "row": 2,
+          "column": 1,
+          "display_name": "Lò than nhỏ"
+        },
+        {
+          "position": 6,
+          "row": 2,
+          "column": 2,
+          "display_name": "Giá kiếm"
+        },
+        {
+          "position": 7,
+          "row": 2,
+          "column": 3,
+          "display_name": "Giá cung"
+        },
+        {
+          "position": 8,
+          "row": 2,
+          "column": 4,
+          "display_name": "Rương đóng"
+        },
+        {
+          "position": 9,
+          "row": 3,
+          "column": 1,
+          "display_name": "Rương mở"
+        },
+        {
+          "position": 10,
+          "row": 3,
+          "column": 2,
+          "display_name": "Ghế nghỉ"
+        },
+        {
+          "position": 11,
+          "row": 3,
+          "column": 3,
+          "display_name": "Cờ tỷ thí"
+        },
+        {
+          "position": 12,
+          "row": 3,
+          "column": 4,
+          "display_name": "Búa rèn"
+        }
+      ]
+    },
+    {
+      "group": "quest_studies",
+      "file": "source/quest.png",
+      "status": "Artwork selected by owner 2026-11-30; not imported; native UI cleanup/scale acceptance pending",
+      "prompt": "source/prompts/quest_icons.txt",
+      "review_grid": {
+        "columns": 3,
+        "rows": 2,
+        "note": "Visual studies, not final runtime bindings."
+      },
+      "entries": [
+        {
+          "position": 1,
+          "row": 1,
+          "column": 1,
+          "display_name": "Dấu Trọc Khí — Q8, visual study"
+        },
+        {
+          "position": 2,
+          "row": 1,
+          "column": 2,
+          "display_name": "Vật Chứng — Q10, visual study"
+        },
+        {
+          "position": 3,
+          "row": 1,
+          "column": 3,
+          "display_name": "Nguyên liệu phục hồi Q11 — tên chưa chốt"
+        },
+        {
+          "position": 4,
+          "row": 2,
+          "column": 1,
+          "display_name": "Mảnh ấn phục hồi Q11 — candidate A"
+        },
+        {
+          "position": 5,
+          "row": 2,
+          "column": 2,
+          "display_name": "Mảnh ấn phục hồi Q11 — candidate B"
+        },
+        {
+          "position": 6,
+          "row": 2,
+          "column": 3,
+          "display_name": "Mảnh ấn phục hồi Q11 — candidate C"
+        }
+      ],
+      "sha256": "86f9426ca0f568163a472f6e75ce0d900d4c3982455ec97bd99980f9efce7cf4",
+      "size_px": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "group": "feedback_primitives",
+      "file": "effects/sheet.png",
+      "prompt": "source/prompts/feedback_primitives.txt",
+      "size_px": [
+        1774,
+        887
+      ],
+      "sha256": "5c1e6112c3b896617914a1c46f647d4a98b68635b7f64aee2b170dbe421e154e",
+      "status": "Artwork selected by owner 2026-11-30; not imported; native UI cleanup/scale acceptance pending",
+      "review_grid": {
+        "columns": 4,
+        "rows": 2,
+        "note": "Review order, not approved import rectangles"
+      },
+      "entries": [
+        {
+          "position": 1,
+          "row": 1,
+          "column": 1,
+          "display_name": "Hồi HP — puff"
+        },
+        {
+          "position": 2,
+          "row": 1,
+          "column": 2,
+          "display_name": "Hồi MP — puff"
+        },
+        {
+          "position": 3,
+          "row": 1,
+          "column": 3,
+          "display_name": "Hồi sinh — ward ring"
+        },
+        {
+          "position": 4,
+          "row": 1,
+          "column": 4,
+          "display_name": "Cường hóa thành công — glint"
+        },
+        {
+          "position": 5,
+          "row": 2,
+          "column": 1,
+          "display_name": "Cường hóa thất bại — crack"
+        },
+        {
+          "position": 6,
+          "row": 2,
+          "column": 2,
+          "display_name": "Chuyển giao — flow arrow"
+        },
+        {
+          "position": 7,
+          "row": 2,
+          "column": 3,
+          "display_name": "Đồ rơi — glint"
+        },
+        {
+          "position": 8,
+          "row": 2,
+          "column": 4,
+          "display_name": "Linh Biến — ground sigil"
+        }
+      ]
+    },
+    {
+      "group": "travel_icons",
+      "file": "source/travel.png",
+      "prompt": "source/prompts/travel_icons.txt",
+      "size_px": [
+        1774,
+        887
+      ],
+      "sha256": "333cac4039c10c401b0638de07eb49d60cbcfe3d56a23a77fac402d508cc3e12",
+      "status": "Artwork selected by owner 2026-11-30; not imported; native UI cleanup/scale acceptance pending",
+      "review_grid": {
+        "columns": 2,
+        "rows": 1,
+        "note": "Review order, not approved import rectangles"
+      },
+      "entries": [
+        {
+          "position": 1,
+          "row": 1,
+          "column": 1,
+          "display_name": "Hồi Thành Phù — P1 study"
+        },
+        {
+          "position": 2,
+          "row": 1,
+          "column": 2,
+          "display_name": "Na Di Phù — P1 study"
+        }
+      ]
+    },
+    {
+      "group": "jade_seal_tiers",
+      "file": "source/jade-seal.png",
+      "prompt": "source/prompts/jade_seal_tiers.txt",
+      "status": "Artwork selected by owner 2026-11-30; not imported; native UI cleanup/scale acceptance pending",
+      "alpha": "RGBA; partial alpha present; binary-alpha/pixel cleanup not performed",
+      "review_grid": {
+        "columns": 3,
+        "rows": 2,
+        "note": "Reading order only; not approved sprite rectangles or runtime IDs"
+      },
+      "entries": [
+        {
+          "position": 1,
+          "row": 1,
+          "column": 1,
+          "display_name": "Thanh Phong Ngọc Bội"
+        },
+        {
+          "position": 2,
+          "row": 1,
+          "column": 2,
+          "display_name": "Lăng Vân Ngọc Bội"
+        },
+        {
+          "position": 3,
+          "row": 1,
+          "column": 3,
+          "display_name": "Huyền Ấn Ngọc Bội"
+        },
+        {
+          "position": 4,
+          "row": 2,
+          "column": 1,
+          "display_name": "Thanh Phong Pháp Ấn"
+        },
+        {
+          "position": 5,
+          "row": 2,
+          "column": 2,
+          "display_name": "Lăng Vân Pháp Ấn"
+        },
+        {
+          "position": 6,
+          "row": 2,
+          "column": 3,
+          "display_name": "Huyền Nguyên Pháp Ấn"
+        }
+      ],
+      "sha256": "240f76dd36497f5bb6f347ba3df9ed0d0121995554cf8831589ea4678b732b85",
+      "size_px": [
+        1536,
+        1024
+      ]
+    }
+  ],
+  "deferred_equipment": [
+    "Thanh Phong Y",
+    "Thanh Phong Khố",
+    "Thanh Phong Ngoa",
+    "Lăng Vân Bào",
+    "Lăng Vân Khố",
+    "Lăng Vân Ngoa",
+    "Huyền Ấn Pháp Y",
+    "Huyền Ấn Khố",
+    "Huyền Ấn Ngoa"
+  ],
+  "active_physical_icon_count": 47,
+  "quest_visual_study_count": 6,
+  "npc_idle": {
+    "config": "npc/idle.json",
+    "builder": "tools/build_npc_idle.py",
+    "manifest": "npc/idle/manifest.json",
+    "frames": "npc/idle/frames.png",
+    "preview": "npc/idle/all-idle.gif",
+    "poses_per_npc": 2,
+    "durations_ms": [
+      500,
+      1000
+    ],
+    "method": "Original lineup pixels; no AI pose redraw; subtle vertical settling above fixed abdomen, no X transform; shared foot placement. Transition uses resampling, not a claim that every moving pixel is bit-identical.",
+    "status": "Artwork/idle accepted by owner; not imported; P00 retained as fallback",
+    "rejected_attempts": "Rigid upper-block shift and AI pose-pair redraw removed at user request"
+  },
+  "coverage_review": {
+    "P0_physical_icons": 47,
+    "quest_visual_studies": 6,
+    "P1_travel_studies": 2,
+    "skill_passive_status_currency_icons": 15,
+    "NPC_pose_masters": "7 characters in original accepted lineup, no separate AI pose pairs",
+    "NPC_native_pose_exports": 14,
+    "NPC_prop_drawings": 12,
+    "feedback_primitives": 8,
+    "UI": "21 semantic functions covered by common source parts/reuse; five non-clothing slot glyphs; not implemented UI",
+    "exclusions": [
+      "Player art",
+      "Existing mobs",
+      "Boss",
+      "Map/terrain/buildings",
+      "Armor/Pants/Boots and new player outfits",
+      "Three clothing equipment glyphs removed from UI kit"
+    ],
+    "not_done": [
+      "Unity import/compile/runtime acceptance",
+      "UI implementation and final slicing/typography",
+      "Final Q11 names/IDs/placements",
+      "Optional NPC work/gesture loops",
+      "Exact stats/prices/Tinh Hoa for two approved new slots"
+    ],
+    "full_target_physical_bindings_with_Q2": 56,
+    "deferred_clothing_icons": 9
+  },
+  "updated": "2026-11-30",
+  "retained_prompts": 10,
+  "generation_history": "22 imagegen calls in this task; rejected intermediates and their obsolete prompts removed at user request. Kept prompts are exact submitted text, not current design requirements. Five-category overview and its prompt removed after approval to avoid duplicate choices.",
+  "equipment_target": {
+    "slots": [
+      "Weapon",
+      "Armor",
+      "Pants",
+      "Boots",
+      "Ring",
+      "Necklace",
+      "JadeCharm",
+      "SpiritSeal"
+    ],
+    "approved_new_roles": {
+      "JadeCharm": "HP/DEF; stat/icon only",
+      "SpiritSeal": "MP/ACC; stat/icon only"
+    },
+    "tuning": "Exact stats, prices and Tinh Hoa OPEN; no production runtime implementation",
+    "regular_templates": 27,
+    "with_novice_weapon": 28,
+    "current_equipment_art": 19,
+    "deferred_clothing_art": 9
+  },
+  "icon_exports": {
+    "index": "icons.json",
+    "item_index": "items/README.md",
+    "item_preview": "items/overview.png",
+    "builder": "tools/export_icons.py",
+    "count": 70,
+    "current_item_count": 47,
+    "method": "Lossless measured cell crops, original margins/alpha/pixels retained; art IDs do not assign runtime IDs"
+  },
+  "supplemental_clothing_art": {
+    "date": "2026-11-30",
+    "status": "Selected inventory artwork; source/crops only, no Unity import or gameplay bindings",
+    "manifest": "items/clothing/manifest.json",
+    "index": "items/clothing/README.md",
+    "count": 9,
+    "armor_boot_count": 6,
+    "belt_count": 3,
+    "builder": "Lossless crop rectangles recorded in manifest; separate from tools/export_icons.py legacy 70-icon export",
+    "sources": [
+      {
+        "file": "source/clothing-icons.png",
+        "size_px": [
+          1254,
+          836
+        ],
+        "sha256": "305857a7ad4b408d3d14b40d651193a31ae97f68b9c1c5b995c70783ba3e49f0",
+        "count": 6,
+        "prompt": "source/prompts/clothing-icons.txt"
+      },
+      {
+        "file": "source/belts.png",
+        "size_px": [
+          2172,
+          724
+        ],
+        "sha256": "f3177b9d01016d39fd1396084298a6e77c049eda9d9a74720de409a2dd8ec401",
+        "count": 3,
+        "prompt": "source/prompts/belts.txt"
+      }
+    ]
+  },
+  "icon_slot_layout": {
+    "canvas": [
+      256,
+      256
+    ],
+    "content_limit": 224,
+    "count": 79,
+    "builder": "tools/normalize_icons.py",
+    "preview": "items/slot-preview.png",
+    "source_policy": "Fit from master crop, uniform scale, center visible alpha, original master hashes unchanged"
+  }
+}

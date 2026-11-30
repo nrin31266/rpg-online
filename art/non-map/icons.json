@@ -1,0 +1,2603 @@
+{
+  "status": "Square 256px inventory icons; uniform aspect-preserving fit within 224px, visible artwork centered; source masters unchanged; not Unity imported",
+  "id_policy": "art_id is an artwork key; runtime_id null means unassigned, not a new gameplay ID",
+  "entries": [
+    {
+      "art_id": "ITM-EQ-001",
+      "display_name": "Khuyết Nhận Kiếm",
+      "group": "equipment",
+      "file": "items/equipment/ITM-EQ-001_khuyet-nhan-kiem.png",
+      "source": "source/equipment.png",
+      "source_rect_xyxy": [
+        0,
+        0,
+        309,
+        318
+      ],
+      "sha256": "1257f9756553b3b554d7d12187f3ebe9ea83f099cfe00df1e5abce5ccafa9a4d",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          47,
+          24,
+          299,
+          312
+        ],
+        "uniform_scale": 0.7777777777777778,
+        "placement_xy": [
+          30,
+          16
+        ],
+        "resized_size": [
+          196,
+          224
+        ]
+      }
+    },
+    {
+      "art_id": "ITM-EQ-002",
+      "display_name": "Bạch Hạc Kiếm",
+      "group": "equipment",
+      "file": "items/equipment/ITM-EQ-002_bach-hac-kiem.png",
+      "source": "source/equipment.png",
+      "source_rect_xyxy": [
+        309,
+        0,
+        618,
+        318
+      ],
+      "sha256": "609963ab26663bc545276b0ec0b06b1b453be58c329635089e81e5c844fa1dea",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          46,
+          21,
+          300,
+          312
+        ],
+        "uniform_scale": 0.7697594501718213,
+        "placement_xy": [
+          30,
+          16
+        ],
+        "resized_size": [
+          196,
+          224
+        ]
+      }
+    },
+    {
+      "art_id": "ITM-EQ-003",
+      "display_name": "Trấn Ma Kiếm",
+      "group": "equipment",
+      "file": "items/equipment/ITM-EQ-003_tran-ma-kiem.png",
+      "source": "source/equipment.png",
+      "source_rect_xyxy": [
+        618,
+        0,
+        928,
+        318
+      ],
+      "sha256": "4a711a6787cd21cae96971c7e48f931de294ea5b224f15dc30da9fe8a46f3663",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          38,
+          17,
+          294,
+          307
+        ],
+        "uniform_scale": 0.7724137931034483,
+        "placement_xy": [
+          29,
+          16
+        ],
+        "resized_size": [
+          198,
+          224
+        ]
+      }
+    },
+    {
+      "art_id": "ITM-EQ-004",
+      "display_name": "Huyền Diễm Kiếm",
+      "group": "equipment",
+      "file": "items/equipment/ITM-EQ-004_huyen-diem-kiem.png",
+      "source": "source/equipment.png",
+      "source_rect_xyxy": [
+        928,
+        0,
+        1237,
+        318
+      ],
+      "sha256": "f5af14cd0ca24f73e30bec3af878ac54115f3d965e3054b93e8e08e1ffc51988",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          14,
+          19,
+          290,
+          312
+        ],
+        "uniform_scale": 0.764505119453925,
+        "placement_xy": [
+          22,
+          16
+        ],
+        "resized_size": [
+          211,
+          224
+        ]
+      }
+    },
+    {
+      "art_id": "ITM-EQ-005",
+      "display_name": "Linh Vũ Cung",
+      "group": "equipment",
+      "file": "items/equipment/ITM-EQ-005_linh-vu-cung.png",
+      "source": "source/equipment.png",
+      "source_rect_xyxy": [
+        0,
+        318,
+        309,
+        636
+      ],
+      "sha256": "1c1033c2250739f5a77e1ed7291b2ae1ed7259e23786a359fbf57fe5228a92a1",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          29,
+          5,
+          287,
+          295
+        ],
+        "uniform_scale": 0.7724137931034483,
+        "placement_xy": [
+          28,
+          16
+        ],
+        "resized_size": [
+          199,
+          224
+        ]
+      }
+    },
+    {
+      "art_id": "ITM-EQ-006",
+      "display_name": "Phá Vân Cung",
+      "group": "equipment",
+      "file": "items/equipment/ITM-EQ-006_pha-van-cung.png",
+      "source": "source/equipment.png",
+      "source_rect_xyxy": [
+        309,
+        318,
+        618,
+        636
+      ],
+      "sha256": "dd108d2ae8f12179a5376d548ef0ddcc26278d13b25eb21e278351d959f2b309",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          14,
+          7,
+          279,
+          298
+        ],
+        "uniform_scale": 0.7697594501718213,
+        "placement_xy": [
+          26,
+          16
+        ],
+        "resized_size": [
+          204,
+          224
+        ]
+      }
+    },
+    {
+      "art_id": "ITM-EQ-007",
+      "display_name": "Tru Tà Cung",
+      "group": "equipment",
+      "file": "items/equipment/ITM-EQ-007_tru-ta-cung.png",
+      "source": "source/equipment.png",
+      "source_rect_xyxy": [
+        618,
+        318,
+        928,
+        636
+      ],
+      "sha256": "0d6f48c2be112d39447ee25bf4ebdb78fbba2385a085e64e3574cad953186997",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          0,
+          15,
+          276,
+          299
+        ],
+        "uniform_scale": 0.7887323943661971,
+        "placement_xy": [
+          19,
+          16
+        ],
+        "resized_size": [
+          218,
+          224
+        ]
+      }
+    },
+    {
+      "art_id": "ITM-EQ-011",
+      "display_name": "Thanh Phong Giới",
+      "group": "equipment",
+      "file": "items/equipment/ITM-EQ-011_thanh-phong-gioi.png",
+      "source": "source/equipment.png",
+      "source_rect_xyxy": [
+        618,
+        640,
+        928,
+        890
+      ],
+      "sha256": "86dcc6a4f04eadc41fcde66a591e76f5d21d566fa6235128701a13bd4f2c0108",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          53,
+          26,
+          253,
+          230
+        ],
+        "uniform_scale": 1.0980392156862746,
+        "placement_xy": [
+          18,
+          16
+        ],
+        "resized_size": [
+          220,
+          224
+        ]
+      }
+    },
+    {
+      "art_id": "ITM-EQ-012",
+      "display_name": "Lăng Vân Giới",
+      "group": "equipment",
+      "file": "items/equipment/ITM-EQ-012_lang-van-gioi.png",
+      "source": "source/equipment.png",
+      "source_rect_xyxy": [
+        928,
+        640,
+        1237,
+        890
+      ],
+      "sha256": "def024ff1adfa3fffb782df9317dd61ab7c5fcd67b486ab7f99cbdc4c6d59dc9",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          30,
+          28,
+          259,
+          231
+        ],
+        "uniform_scale": 0.9781659388646288,
+        "placement_xy": [
+          16,
+          28
+        ],
+        "resized_size": [
+          224,
+          199
+        ]
+      }
+    },
+    {
+      "art_id": "ITM-EQ-013",
+      "display_name": "Huyền Ấn Giới",
+      "group": "equipment",
+      "file": "items/equipment/ITM-EQ-013_huyen-an-gioi.png",
+      "source": "source/equipment.png",
+      "source_rect_xyxy": [
+        0,
+        895,
+        309,
+        1240
+      ],
+      "sha256": "b265aea628277e948cbc6cf1f841432611d9162b6bb691dec95c71bc1d14fb4b",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          44,
+          46,
+          284,
+          284
+        ],
+        "uniform_scale": 0.9333333333333333,
+        "placement_xy": [
+          16,
+          17
+        ],
+        "resized_size": [
+          224,
+          222
+        ]
+      }
+    },
+    {
+      "art_id": "ITM-EQ-014",
+      "display_name": "Thanh Phong Liên",
+      "group": "equipment",
+      "file": "items/equipment/ITM-EQ-014_thanh-phong-lien.png",
+      "source": "source/equipment.png",
+      "source_rect_xyxy": [
+        309,
+        895,
+        618,
+        1240
+      ],
+      "sha256": "4e95188e6ed53c908b9c407c6f6525e8c595345f88001517663e5bc56edb763c",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          55,
+          16,
+          256,
+          307
+        ],
+        "uniform_scale": 0.7697594501718213,
+        "placement_xy": [
+          50,
+          16
+        ],
+        "resized_size": [
+          155,
+          224
+        ]
+      }
+    },
+    {
+      "art_id": "ITM-EQ-015",
+      "display_name": "Lăng Vân Liên",
+      "group": "equipment",
+      "file": "items/equipment/ITM-EQ-015_lang-van-lien.png",
+      "source": "source/equipment.png",
+      "source_rect_xyxy": [
+        618,
+        895,
+        928,
+        1240
+      ],
+      "sha256": "d25a949583e70c7059b4e6a10dd535ef76a2b17abe20be9bce0d3ce219276e99",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          21,
+          18,
+          282,
+          313
+        ],
+        "uniform_scale": 0.7593220338983051,
+        "placement_xy": [
+          29,
+          16
+        ],
+        "resized_size": [
+          198,
+          224
+        ]
+      }
+    },
+    {
+      "art_id": "ITM-EQ-016",
+      "display_name": "Huyền Ấn Liên",
+      "group": "equipment",
+      "file": "items/equipment/ITM-EQ-016_huyen-an-lien.png",
+      "source": "source/equipment.png",
+      "source_rect_xyxy": [
+        928,
+        895,
+        1237,
+        1240
+      ],
+      "sha256": "425bd529076f8531e5da4b16a2721ca5f24bb57362c19adccc6dd9ba2ed2f232",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          29,
+          12,
+          274,
+          312
+        ],
+        "uniform_scale": 0.7466666666666667,
+        "placement_xy": [
+          36,
+          16
+        ],
+        "resized_size": [
+          183,
+          224
+        ]
+      }
+    },
+    {
+      "art_id": "ITM-SUP-001",
+      "display_name": "Mạch Hương Bính",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-001_mach-huong-binh.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        0,
+        0,
+        237,
+        237
+      ],
+      "sha256": "88b7f7039f9124903b143e5e4a0e73f7db35a11a881212011ff636b14fb0e3b5",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          47,
+          40,
+          225,
+          216
+        ],
+        "uniform_scale": 1.2584269662921348,
+        "placement_xy": [
+          16,
+          17
+        ],
+        "resized_size": [
+          224,
+          221
+        ]
+      }
+    },
+    {
+      "art_id": "ITM-SUP-002",
+      "display_name": "Ngũ Hương Nhục",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-002_ngu-huong-nhuc.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        237,
+        0,
+        474,
+        237
+      ],
+      "sha256": "9dc2d8ddf327d6963bc7c4cb97dfda4ccbebdd18953ac68df3c8f8e60eca1be0",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          26,
+          52,
+          232,
+          208
+        ],
+        "uniform_scale": 1.087378640776699,
+        "placement_xy": [
+          16,
+          43
+        ],
+        "resized_size": [
+          224,
+          170
+        ]
+      }
+    },
+    {
+      "art_id": "ITM-SUP-003",
+      "display_name": "Linh Thảo Phạn",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-003_linh-thao-phan.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        474,
+        0,
+        711,
+        237
+      ],
+      "sha256": "4eb86901a7d68339d9240081e31ec63b382017464c52758c8c7ba81b041ca448",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          27,
+          40,
+          219,
+          212
+        ],
+        "uniform_scale": 1.1666666666666667,
+        "placement_xy": [
+          16,
+          27
+        ],
+        "resized_size": [
+          224,
+          201
+        ]
+      }
+    },
+    {
+      "art_id": "ITM-SUP-004",
+      "display_name": "Hồi Nguyên Dịch I",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-004_hoi-nguyen-dich-i.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        711,
+        0,
+        948,
+        237
+      ],
+      "sha256": "eb66766290f2f49d178249c31733d74b8bf801d982bb7ed9c99e0c1159c3c503",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          60,
+          52,
+          198,
+          206
+        ],
+        "uniform_scale": 1.4545454545454546,
+        "placement_xy": [
+          27,
+          16
+        ],
+        "resized_size": [
+          201,
+          224
+        ]
+      }
+    },
+    {
+      "art_id": "ITM-SUP-005",
+      "display_name": "Hồi Nguyên Dịch II",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-005_hoi-nguyen-dich-ii.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        948,
+        0,
+        1185,
+        237
+      ],
+      "sha256": "731219bdce3f3b68fe357fc818e2315ae12c243df3570a93a349e22dcdb3ba48",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          33,
+          30,
+          191,
+          218
+        ],
+        "uniform_scale": 1.1914893617021276,
+        "placement_xy": [
+          34,
+          16
+        ],
+        "resized_size": [
+          188,
+          224
+        ]
+      }
+    },
+    {
+      "art_id": "ITM-SUP-006",
+      "display_name": "Hồi Nguyên Dịch III",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-006_hoi-nguyen-dich-iii.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        1185,
+        0,
+        1422,
+        237
+      ],
+      "sha256": "4ce254e9cd5994919c146a3221f0427a09eb3a2748e070aefd08d039c55f86c4",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          8,
+          20,
+          199,
+          224
+        ],
+        "uniform_scale": 1.0980392156862746,
+        "placement_xy": [
+          23,
+          16
+        ],
+        "resized_size": [
+          210,
+          224
+        ]
+      }
+    },
+    {
+      "art_id": "ITM-SUP-007",
+      "display_name": "Tụ Linh Dịch I",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-007_tu-linh-dich-i.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        1422,
+        0,
+        1659,
+        237
+      ],
+      "sha256": "cb8248575fb85d652d0db7032a71f6dd5a6a5ec5d563251b66014e0e5711b69d",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          72,
+          49,
+          159,
+          206
+        ],
+        "uniform_scale": 1.4267515923566878,
+        "placement_xy": [
+          66,
+          16
+        ],
+        "resized_size": [
+          124,
+          224
+        ]
+      }
+    },
+    {
+      "art_id": "ITM-SUP-008",
+      "display_name": "Tụ Linh Dịch II",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-008_tu-linh-dich-ii.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        0,
+        237,
+        237,
+        474
+      ],
+      "sha256": "b2ffc540e3a43159a09dac4a6c23d534ad1a5e84eb877f185776370b0563e7ed",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          93,
+          26,
+          204,
+          214
+        ],
+        "uniform_scale": 1.1914893617021276,
+        "placement_xy": [
+          62,
+          16
+        ],
+        "resized_size": [
+          132,
+          224
+        ]
+      }
+    },
+    {
+      "art_id": "ITM-SUP-009",
+      "display_name": "Tụ Linh Dịch III",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-009_tu-linh-dich-iii.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        237,
+        237,
+        474,
+        474
+      ],
+      "sha256": "b91cbbd62c4dcf9b21eb02d3eadf18e181f268159a4ad7ab00ca159067cf87c5",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          67,
+          10,
+          206,
+          216
+        ],
+        "uniform_scale": 1.087378640776699,
+        "placement_xy": [
+          52,
+          16
+        ],
+        "resized_size": [
+          151,
+          224
+        ]
+      }
+    },
+    {
+      "art_id": "ITM-SUP-010",
+      "display_name": "Hồi Sinh Phù",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-010_hoi-sinh-phu.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        474,
+        237,
+        711,
+        474
+      ],
+      "sha256": "1680fdd9a2a0045ad7cb157439f78f5f918de376753725c480cd70751eda5548",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          29,
+          24,
+          205,
+          217
+        ],
+        "uniform_scale": 1.160621761658031,
+        "placement_xy": [
+          26,
+          16
+        ],
+        "resized_size": [
+          204,
+          224
+        ]
+      }
+    },
+    {
+      "art_id": "ITM-SUP-011",
+      "display_name": "Tẩy Mạch Phù",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-011_tay-mach-phu.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        711,
+        237,
+        948,
+        474
+      ],
+      "sha256": "edc6f72bd951d3c3892e3548baebaa017ff9a016c448b4080dc4351d56c3ef54",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          24,
+          21,
+          204,
+          217
+        ],
+        "uniform_scale": 1.1428571428571428,
+        "placement_xy": [
+          25,
+          16
+        ],
+        "resized_size": [
+          206,
+          224
+        ]
+      }
+    },
+    {
+      "art_id": "ITM-SUP-012",
+      "display_name": "Huyền Tinh Thạch",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-012_huyen-tinh-thach.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        948,
+        237,
+        1185,
+        474
+      ],
+      "sha256": "c65df1f721bcb462dbd737460e9815e788c85cf17c0535b76909194d21819fc8",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          37,
+          37,
+          171,
+          210
+        ],
+        "uniform_scale": 1.2947976878612717,
+        "placement_xy": [
+          41,
+          16
+        ],
+        "resized_size": [
+          174,
+          224
+        ]
+      }
+    },
+    {
+      "art_id": "ITM-SUP-013",
+      "display_name": "Nấm Sương",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-013_nam-suong.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        1185,
+        237,
+        1422,
+        474
+      ],
+      "sha256": "51ede12d26b002f1d59ccac9bab9a20dba84e081dfbf4a23180767892b84407e",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          5,
+          39,
+          186,
+          210
+        ],
+        "uniform_scale": 1.2375690607734806,
+        "placement_xy": [
+          16,
+          22
+        ],
+        "resized_size": [
+          224,
+          212
+        ]
+      }
+    },
+    {
+      "art_id": "ITM-SUP-014",
+      "display_name": "Sương Lang Nha",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-014_suong-lang-nha.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        1422,
+        237,
+        1659,
+        474
+      ],
+      "sha256": "cdacbe577106b396f2866384e28c5fc2b9926250d2f423548512e25ae969a242",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          18,
+          31,
+          178,
+          200
+        ],
+        "uniform_scale": 1.3254437869822486,
+        "placement_xy": [
+          22,
+          16
+        ],
+        "resized_size": [
+          212,
+          224
+        ]
+      }
+    },
+    {
+      "art_id": "ITM-SUP-015",
+      "display_name": "Trúc Tâm",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-015_truc-tam.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        0,
+        474,
+        237,
+        711
+      ],
+      "sha256": "f9836ec69337e8f7cc860a6af04115886d24c4ef137641e6338292ec67a00dd2",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          46,
+          25,
+          225,
+          202
+        ],
+        "uniform_scale": 1.2513966480446927,
+        "placement_xy": [
+          16,
+          17
+        ],
+        "resized_size": [
+          224,
+          221
+        ]
+      }
+    },
+    {
+      "art_id": "ITM-SUP-016",
+      "display_name": "Phong Dực",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-016_phong-duc.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        237,
+        474,
+        474,
+        711
+      ],
+      "sha256": "aad43310bd04f0954b63f5abd0e7eb16d23cbbd49e8c1018136991eabd108211",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          29,
+          35,
+          215,
+          190
+        ],
+        "uniform_scale": 1.2043010752688172,
+        "placement_xy": [
+          16,
+          34
+        ],
+        "resized_size": [
+          224,
+          187
+        ]
+      }
+    },
+    {
+      "art_id": "ITM-SUP-017",
+      "display_name": "Vân Thạch",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-017_van-thach.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        474,
+        474,
+        711,
+        711
+      ],
+      "sha256": "c8a5864720add6991677274451679605e0a45fbea8318dfff727329770dc4a53",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          24,
+          38,
+          206,
+          195
+        ],
+        "uniform_scale": 1.2307692307692308,
+        "placement_xy": [
+          16,
+          31
+        ],
+        "resized_size": [
+          224,
+          193
+        ]
+      }
+    },
+    {
+      "art_id": "ITM-SUP-018",
+      "display_name": "Đoạt Mạch Lệnh Bài",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-018_doat-mach-lenh-bai.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        711,
+        474,
+        948,
+        711
+      ],
+      "sha256": "7f9338c38e76dca2b23f82688954a70be25f23615ebc4c19723efdc3f056765d",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          13,
+          12,
+          203,
+          214
+        ],
+        "uniform_scale": 1.108910891089109,
+        "placement_xy": [
+          22,
+          16
+        ],
+        "resized_size": [
+          211,
+          224
+        ]
+      }
+    },
+    {
+      "art_id": "ITM-SUP-019",
+      "display_name": "Xích Nham Khoáng",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-019_xich-nham-khoang.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        948,
+        474,
+        1185,
+        711
+      ],
+      "sha256": "5210bce1e927078bb6e9d260905412aaa35e40dbb54b59c9b12ac020e1a627b9",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          2,
+          33,
+          189,
+          203
+        ],
+        "uniform_scale": 1.1978609625668448,
+        "placement_xy": [
+          16,
+          26
+        ],
+        "resized_size": [
+          224,
+          204
+        ]
+      }
+    },
+    {
+      "art_id": "ITM-SUP-020",
+      "display_name": "Mảnh Cổ Ấn",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-020_manh-co-an.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        1185,
+        474,
+        1422,
+        711
+      ],
+      "sha256": "8149d1c96ff4d06e6208a403d79044b1a100913d75be8d6e2f351dd14097d7e5",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          7,
+          34,
+          180,
+          207
+        ],
+        "uniform_scale": 1.2947976878612717,
+        "placement_xy": [
+          16,
+          16
+        ],
+        "resized_size": [
+          224,
+          224
+        ]
+      }
+    },
+    {
+      "art_id": "ITM-SUP-021",
+      "display_name": "Kim Nguyên Bảo",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-021_kim-nguyen-bao.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        1422,
+        474,
+        1659,
+        711
+      ],
+      "sha256": "69dd4c06fc65ed8534bfbb3f44dd1418028716db0c480d9afc2ea40e9f738aa7",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          0,
+          58,
+          200,
+          182
+        ],
+        "uniform_scale": 1.12,
+        "placement_xy": [
+          16,
+          58
+        ],
+        "resized_size": [
+          224,
+          139
+        ]
+      }
+    },
+    {
+      "art_id": "ITM-SUP-022",
+      "display_name": "Thanh Phong Kiếm Phổ",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-022_thanh-phong-kiem-pho.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        0,
+        711,
+        237,
+        948
+      ],
+      "sha256": "3d8c512ad28b05a150dca6bb01b40d3e43dec2759b728c4e2fd554d44dc8d195",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          22,
+          10,
+          220,
+          200
+        ],
+        "uniform_scale": 1.1313131313131313,
+        "placement_xy": [
+          16,
+          20
+        ],
+        "resized_size": [
+          224,
+          215
+        ]
+      }
+    },
+    {
+      "art_id": "ITM-SUP-023",
+      "display_name": "Phần Viêm Kiếm Phổ",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-023_phan-viem-kiem-pho.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        237,
+        711,
+        474,
+        948
+      ],
+      "sha256": "da40dd520b32cb4272f6d65d2e724e290ce38eb2f8604b0de1215aba263909f6",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          13,
+          7,
+          218,
+          200
+        ],
+        "uniform_scale": 1.0926829268292684,
+        "placement_xy": [
+          16,
+          22
+        ],
+        "resized_size": [
+          224,
+          211
+        ]
+      }
+    },
+    {
+      "art_id": "ITM-SUP-024",
+      "display_name": "Thiên Cương Kiếm Quyết",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-024_thien-cuong-kiem-quyet.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        474,
+        711,
+        711,
+        948
+      ],
+      "sha256": "3ae5996eb73a2758e429f42907dca2421acec4d35bcda4957ad3835296689793",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          8,
+          8,
+          210,
+          200
+        ],
+        "uniform_scale": 1.108910891089109,
+        "placement_xy": [
+          16,
+          21
+        ],
+        "resized_size": [
+          224,
+          213
+        ]
+      }
+    },
+    {
+      "art_id": "ITM-SUP-025",
+      "display_name": "Linh Vũ Cung Phổ",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-025_linh-vu-cung-pho.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        710,
+        711,
+        925,
+        928
+      ],
+      "sha256": "1924397b9fbaaf62d778601fb0bed04924a18496531d590e000f24e8fa9a192f",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          5,
+          10,
+          201,
+          201
+        ],
+        "uniform_scale": 1.1428571428571428,
+        "placement_xy": [
+          16,
+          19
+        ],
+        "resized_size": [
+          224,
+          218
+        ]
+      }
+    },
+    {
+      "art_id": "ITM-SUP-026",
+      "display_name": "Tam Tinh Cung Phổ",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-026_tam-tinh-cung-pho.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        947,
+        711,
+        1160,
+        928
+      ],
+      "sha256": "4d6bf95d816022ae34bb73b0203f9b922518ad80e9bd1374ec0a2b529046ed6b",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          0,
+          9,
+          199,
+          201
+        ],
+        "uniform_scale": 1.1256281407035176,
+        "placement_xy": [
+          16,
+          20
+        ],
+        "resized_size": [
+          224,
+          216
+        ]
+      }
+    },
+    {
+      "art_id": "ITM-SUP-027",
+      "display_name": "Huyền Băng Tiễn Quyết",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-027_huyen-bang-tien-quyet.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        1185,
+        711,
+        1422,
+        948
+      ],
+      "sha256": "a68d8557f4b7f218bd214e06dffba1b34717a5048dec1798d8d334e697aeb4b8",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          0,
+          8,
+          195,
+          201
+        ],
+        "uniform_scale": 1.1487179487179486,
+        "placement_xy": [
+          16,
+          17
+        ],
+        "resized_size": [
+          224,
+          222
+        ]
+      }
+    },
+    {
+      "art_id": "ITM-SUP-028",
+      "display_name": "Vải Bọc Chuôi",
+      "group": "supplies",
+      "file": "items/supplies/ITM-SUP-028_vai-boc-chuoi.png",
+      "source": "source/supplies.png",
+      "source_rect_xyxy": [
+        1422,
+        711,
+        1659,
+        948
+      ],
+      "sha256": "bec869cc2d49c7aad195ffa8a25cfce208192d81e200737e2003106b55d35c8f",
+      "runtime_id": "item_q2_grip_wrap",
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          4,
+          20,
+          193,
+          194
+        ],
+        "uniform_scale": 1.1851851851851851,
+        "placement_xy": [
+          16,
+          25
+        ],
+        "resized_size": [
+          224,
+          206
+        ]
+      }
+    },
+    {
+      "art_id": "SKILL-001",
+      "display_name": "Chém thường Tân Lữ",
+      "group": "skill_icons",
+      "file": "skills/icons/SKILL-001_chem-thuong-tan-lu.png",
+      "source": "source/skill-icons.png",
+      "source_rect_xyxy": [
+        0,
+        0,
+        307,
+        341
+      ],
+      "sha256": "ecb19428b811416383dbfa14f2249839a5ecb3f8e880bd6eedd57c09d0dcd4c7",
+      "runtime_id": null,
+      "selected_nso_paint": 0,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          70,
+          108,
+          287,
+          316
+        ],
+        "uniform_scale": 1.032258064516129,
+        "placement_xy": [
+          16,
+          20
+        ],
+        "resized_size": [
+          224,
+          215
+        ]
+      }
+    },
+    {
+      "art_id": "SKILL-002",
+      "display_name": "Thanh Phong Trảm",
+      "group": "skill_icons",
+      "file": "skills/icons/SKILL-002_thanh-phong-tram.png",
+      "source": "source/skill-icons.png",
+      "source_rect_xyxy": [
+        307,
+        0,
+        614,
+        341
+      ],
+      "sha256": "8a2a7ab64c35c4b756a17493cec42ee683a9577a0de99aa6ad65d051e3045809",
+      "runtime_id": null,
+      "selected_nso_paint": 1,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          39,
+          94,
+          289,
+          322
+        ],
+        "uniform_scale": 0.896,
+        "placement_xy": [
+          16,
+          26
+        ],
+        "resized_size": [
+          224,
+          204
+        ]
+      }
+    },
+    {
+      "art_id": "SKILL-003",
+      "display_name": "Phần Viêm Trảm",
+      "group": "skill_icons",
+      "file": "skills/icons/SKILL-003_phan-viem-tram.png",
+      "source": "source/skill-icons.png",
+      "source_rect_xyxy": [
+        614,
+        0,
+        922,
+        341
+      ],
+      "sha256": "5e325c1fde36ecd5223fd6fb90212c40bcae9e8a79f5a0a78dc31f29f3fd30f0",
+      "runtime_id": null,
+      "selected_nso_paint": 46,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          8,
+          91,
+          281,
+          322
+        ],
+        "uniform_scale": 0.8205128205128205,
+        "placement_xy": [
+          16,
+          33
+        ],
+        "resized_size": [
+          224,
+          190
+        ]
+      }
+    },
+    {
+      "art_id": "SKILL-004",
+      "display_name": "Thiên Cương Kiếm Khí",
+      "group": "skill_icons",
+      "file": "skills/icons/SKILL-004_thien-cuong-kiem-khi.png",
+      "source": "source/skill-icons.png",
+      "source_rect_xyxy": [
+        922,
+        0,
+        1229,
+        341
+      ],
+      "sha256": "15bc26815698b71a04b0bb12c117f385205cdcd07f8507518a70e2cab24da1f3",
+      "runtime_id": null,
+      "selected_nso_paint": 64,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          0,
+          73,
+          281,
+          336
+        ],
+        "uniform_scale": 0.797153024911032,
+        "placement_xy": [
+          16,
+          23
+        ],
+        "resized_size": [
+          224,
+          210
+        ]
+      }
+    },
+    {
+      "art_id": "SKILL-005",
+      "display_name": "Linh Vũ Tiễn",
+      "group": "skill_icons",
+      "file": "skills/icons/SKILL-005_linh-vu-tien.png",
+      "source": "source/skill-icons.png",
+      "source_rect_xyxy": [
+        1229,
+        0,
+        1536,
+        341
+      ],
+      "sha256": "fef957261bf606bc0bb3244ce93ad3e7d9431cf44bfc688d3862ff71b163d33b",
+      "runtime_id": null,
+      "selected_nso_paint": 17,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          1,
+          116,
+          260,
+          317
+        ],
+        "uniform_scale": 0.8648648648648649,
+        "placement_xy": [
+          16,
+          41
+        ],
+        "resized_size": [
+          224,
+          174
+        ]
+      }
+    },
+    {
+      "art_id": "SKILL-006",
+      "display_name": "Tam Tinh Tiễn",
+      "group": "skill_icons",
+      "file": "skills/icons/SKILL-006_tam-tinh-tien.png",
+      "source": "source/skill-icons.png",
+      "source_rect_xyxy": [
+        0,
+        341,
+        307,
+        683
+      ],
+      "sha256": "f380bcb84e1be30ce51e3d1246ebdfd16276198b35c5c038a08e501adbef12f3",
+      "runtime_id": null,
+      "selected_nso_paint": 61,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          46,
+          50,
+          307,
+          291
+        ],
+        "uniform_scale": 0.8582375478927203,
+        "placement_xy": [
+          16,
+          24
+        ],
+        "resized_size": [
+          224,
+          207
+        ]
+      }
+    },
+    {
+      "art_id": "SKILL-007",
+      "display_name": "Huyền Băng Tiễn",
+      "group": "skill_icons",
+      "file": "skills/icons/SKILL-007_huyen-bang-tien.png",
+      "source": "source/skill-icons.png",
+      "source_rect_xyxy": [
+        307,
+        341,
+        614,
+        683
+      ],
+      "sha256": "2240d8d1ceaaa23ea05567706dc7e8e7b3ad1c22d3f449834a6f1a086683543f",
+      "runtime_id": null,
+      "selected_nso_paint": 67,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          0,
+          43,
+          301,
+          287
+        ],
+        "uniform_scale": 0.7441860465116279,
+        "placement_xy": [
+          16,
+          37
+        ],
+        "resized_size": [
+          224,
+          182
+        ]
+      }
+    },
+    {
+      "art_id": "SKILL-008",
+      "display_name": "Kiếm Cốt",
+      "group": "skill_icons",
+      "file": "skills/icons/SKILL-008_kiem-cot.png",
+      "source": "source/skill-icons.png",
+      "source_rect_xyxy": [
+        614,
+        341,
+        922,
+        683
+      ],
+      "sha256": "22e60fb30f1cf25b253dba0246ff501f10b27247f29e68af81beb04091f279c8",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          42,
+          34,
+          266,
+          300
+        ],
+        "uniform_scale": 0.8421052631578947,
+        "placement_xy": [
+          33,
+          16
+        ],
+        "resized_size": [
+          189,
+          224
+        ]
+      }
+    },
+    {
+      "art_id": "SKILL-009",
+      "display_name": "Kiếm Ý",
+      "group": "skill_icons",
+      "file": "skills/icons/SKILL-009_kiem-y.png",
+      "source": "source/skill-icons.png",
+      "source_rect_xyxy": [
+        922,
+        341,
+        1229,
+        683
+      ],
+      "sha256": "bbe7e869e080d7c9573fdcb4811b82129dc7f5dd406f58ed4bb9513534f85181",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          18,
+          46,
+          307,
+          287
+        ],
+        "uniform_scale": 0.7750865051903114,
+        "placement_xy": [
+          16,
+          34
+        ],
+        "resized_size": [
+          224,
+          187
+        ]
+      }
+    },
+    {
+      "art_id": "SKILL-010",
+      "display_name": "Linh Mục",
+      "group": "skill_icons",
+      "file": "skills/icons/SKILL-010_linh-muc.png",
+      "source": "source/skill-icons.png",
+      "source_rect_xyxy": [
+        1229,
+        341,
+        1536,
+        683
+      ],
+      "sha256": "755a3a2ae72cf6b43ecf13ed5fef72a290dd880aef85b609f8a5ea7c776e36ea",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          0,
+          53,
+          271,
+          287
+        ],
+        "uniform_scale": 0.8265682656826568,
+        "placement_xy": [
+          16,
+          31
+        ],
+        "resized_size": [
+          224,
+          193
+        ]
+      }
+    },
+    {
+      "art_id": "SKILL-011",
+      "display_name": "Xuyên Dương",
+      "group": "skill_icons",
+      "file": "skills/icons/SKILL-011_xuyen-duong.png",
+      "source": "source/skill-icons.png",
+      "source_rect_xyxy": [
+        0,
+        683,
+        307,
+        1024
+      ],
+      "sha256": "2c70a94593e9a8bcca7707160202cd342bc53359b2b9c5d908957e7150fdadba",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          35,
+          55,
+          307,
+          226
+        ],
+        "uniform_scale": 0.8235294117647058,
+        "placement_xy": [
+          16,
+          57
+        ],
+        "resized_size": [
+          224,
+          141
+        ]
+      }
+    },
+    {
+      "art_id": "SKILL-012",
+      "display_name": "Bỏng",
+      "group": "skill_icons",
+      "file": "skills/icons/SKILL-012_bong.png",
+      "source": "source/skill-icons.png",
+      "source_rect_xyxy": [
+        307,
+        683,
+        614,
+        1024
+      ],
+      "sha256": "025712d2571857edaaa84908fe1b4d3ac863a1629dd1924656a2256a82c76644",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          57,
+          15,
+          273,
+          269
+        ],
+        "uniform_scale": 0.8818897637795275,
+        "placement_xy": [
+          33,
+          16
+        ],
+        "resized_size": [
+          190,
+          224
+        ]
+      }
+    },
+    {
+      "art_id": "SKILL-013",
+      "display_name": "Đóng Băng",
+      "group": "skill_icons",
+      "file": "skills/icons/SKILL-013_dong-bang.png",
+      "source": "source/skill-icons.png",
+      "source_rect_xyxy": [
+        614,
+        683,
+        922,
+        1024
+      ],
+      "sha256": "f3a98dd896d2295efebc9ffc65d584d3591f05a1851cc8d6307668cbb12f246d",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          25,
+          23,
+          268,
+          260
+        ],
+        "uniform_scale": 0.9218106995884774,
+        "placement_xy": [
+          16,
+          19
+        ],
+        "resized_size": [
+          224,
+          218
+        ]
+      }
+    },
+    {
+      "art_id": "SKILL-014",
+      "display_name": "Làm Chậm",
+      "group": "skill_icons",
+      "file": "skills/icons/SKILL-014_lam-cham.png",
+      "source": "source/skill-icons.png",
+      "source_rect_xyxy": [
+        922,
+        683,
+        1229,
+        1024
+      ],
+      "sha256": "bbd021382a1cdd0decbeb9c6c2cccf9d021193294a5c39d5e41c38fd3ff89146",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          22,
+          42,
+          255,
+          267
+        ],
+        "uniform_scale": 0.9613733905579399,
+        "placement_xy": [
+          16,
+          20
+        ],
+        "resized_size": [
+          224,
+          216
+        ]
+      }
+    },
+    {
+      "art_id": "SKILL-015",
+      "display_name": "Vàng",
+      "group": "skill_icons",
+      "file": "skills/icons/SKILL-015_vang.png",
+      "source": "source/skill-icons.png",
+      "source_rect_xyxy": [
+        1229,
+        683,
+        1536,
+        1024
+      ],
+      "sha256": "598bdb2838bf42e6965466eba78df1bc7d94ba379849c7d2df11b4eb5af37304",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          18,
+          27,
+          256,
+          267
+        ],
+        "uniform_scale": 0.9333333333333333,
+        "placement_xy": [
+          17,
+          16
+        ],
+        "resized_size": [
+          222,
+          224
+        ]
+      }
+    },
+    {
+      "art_id": "QUEST-001",
+      "display_name": "Dấu Trọc Khí — Q8, visual study",
+      "group": "quest_studies",
+      "file": "items/quest-studies/QUEST-001_dau-troc-khi-q8-visual-study.png",
+      "source": "source/quest.png",
+      "source_rect_xyxy": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "sha256": "e408d85095531ad0b40ac196fdc9c187f6b983de1a3d329ea069c06d1bc11f79",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          88,
+          70,
+          442,
+          462
+        ],
+        "uniform_scale": 0.5714285714285714,
+        "placement_xy": [
+          27,
+          16
+        ],
+        "resized_size": [
+          202,
+          224
+        ]
+      }
+    },
+    {
+      "art_id": "QUEST-002",
+      "display_name": "Vật Chứng — Q10, visual study",
+      "group": "quest_studies",
+      "file": "items/quest-studies/QUEST-002_vat-chung-q10-visual-study.png",
+      "source": "source/quest.png",
+      "source_rect_xyxy": [
+        512,
+        0,
+        1024,
+        512
+      ],
+      "sha256": "6148c3ed872d2019d78d3b1440955162b327e125bb7fe2f27921e3da3a53e4a5",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          40,
+          62,
+          449,
+          466
+        ],
+        "uniform_scale": 0.5476772616136919,
+        "placement_xy": [
+          16,
+          17
+        ],
+        "resized_size": [
+          224,
+          221
+        ]
+      }
+    },
+    {
+      "art_id": "QUEST-003",
+      "display_name": "Nguyên liệu phục hồi Q11 — tên chưa chốt",
+      "group": "quest_studies",
+      "file": "items/quest-studies/QUEST-003_nguyen-lieu-phuc-hoi-q11-ten-chua-chot.png",
+      "source": "source/quest.png",
+      "source_rect_xyxy": [
+        1024,
+        0,
+        1536,
+        512
+      ],
+      "sha256": "ff934be5ccba60c4cca15f18476981b283adfd6bff11d2ecf4f7f99fd558b428",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          39,
+          76,
+          432,
+          462
+        ],
+        "uniform_scale": 0.5699745547073791,
+        "placement_xy": [
+          16,
+          18
+        ],
+        "resized_size": [
+          224,
+          220
+        ]
+      }
+    },
+    {
+      "art_id": "QUEST-004",
+      "display_name": "Mảnh ấn phục hồi Q11 — candidate A",
+      "group": "quest_studies",
+      "file": "items/quest-studies/QUEST-004_manh-an-phuc-hoi-q11-candidate-a.png",
+      "source": "source/quest.png",
+      "source_rect_xyxy": [
+        0,
+        512,
+        512,
+        1024
+      ],
+      "sha256": "68ca8088a2339f24e98a51d0134164566d828ef20454e3ff4267ae88623b69b6",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          88,
+          50,
+          425,
+          416
+        ],
+        "uniform_scale": 0.6120218579234973,
+        "placement_xy": [
+          25,
+          16
+        ],
+        "resized_size": [
+          206,
+          224
+        ]
+      }
+    },
+    {
+      "art_id": "QUEST-005",
+      "display_name": "Mảnh ấn phục hồi Q11 — candidate B",
+      "group": "quest_studies",
+      "file": "items/quest-studies/QUEST-005_manh-an-phuc-hoi-q11-candidate-b.png",
+      "source": "source/quest.png",
+      "source_rect_xyxy": [
+        512,
+        512,
+        1024,
+        1024
+      ],
+      "sha256": "442c977ff24ed17c5f13e7b6ba9c1bbef7dbca11e1760dcef36c653ed2b1a915",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          62,
+          54,
+          428,
+          412
+        ],
+        "uniform_scale": 0.6120218579234973,
+        "placement_xy": [
+          16,
+          18
+        ],
+        "resized_size": [
+          224,
+          219
+        ]
+      }
+    },
+    {
+      "art_id": "QUEST-006",
+      "display_name": "Mảnh ấn phục hồi Q11 — candidate C",
+      "group": "quest_studies",
+      "file": "items/quest-studies/QUEST-006_manh-an-phuc-hoi-q11-candidate-c.png",
+      "source": "source/quest.png",
+      "source_rect_xyxy": [
+        1024,
+        512,
+        1536,
+        1024
+      ],
+      "sha256": "f65ef842e52a6a64b59657bf1d7d645eb197e74b4a977b101e5f174e1e533b61",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          54,
+          51,
+          403,
+          410
+        ],
+        "uniform_scale": 0.6239554317548747,
+        "placement_xy": [
+          19,
+          16
+        ],
+        "resized_size": [
+          218,
+          224
+        ]
+      }
+    },
+    {
+      "art_id": "TRAVEL-001",
+      "display_name": "Hồi Thành Phù — P1 study",
+      "group": "travel_icons",
+      "file": "travel/TRAVEL-001_hoi-thanh-phu-p1-study.png",
+      "source": "source/travel.png",
+      "source_rect_xyxy": [
+        0,
+        0,
+        887,
+        887
+      ],
+      "sha256": "291ad62e355a3c1d4f2d77da136667d62d5aefd4995fb1cdb2d24a7ffbe2013d",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          239,
+          156,
+          750,
+          709
+        ],
+        "uniform_scale": 0.4050632911392405,
+        "placement_xy": [
+          24,
+          16
+        ],
+        "resized_size": [
+          207,
+          224
+        ]
+      }
+    },
+    {
+      "art_id": "TRAVEL-002",
+      "display_name": "Na Di Phù — P1 study",
+      "group": "travel_icons",
+      "file": "travel/TRAVEL-002_na-di-phu-p1-study.png",
+      "source": "source/travel.png",
+      "source_rect_xyxy": [
+        887,
+        0,
+        1774,
+        887
+      ],
+      "sha256": "ddd6bd276beffc41e22838f4e0c69585cd2f122079050fa3a92150e13c3135f3",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          178,
+          156,
+          666,
+          714
+        ],
+        "uniform_scale": 0.4014336917562724,
+        "placement_xy": [
+          30,
+          16
+        ],
+        "resized_size": [
+          196,
+          224
+        ]
+      }
+    },
+    {
+      "art_id": "ITM-JS-001",
+      "display_name": "Thanh Phong Ngọc Bội",
+      "group": "jade_seal_tiers",
+      "file": "items/equipment/ITM-JS-001_thanh-phong-ngoc-boi.png",
+      "source": "source/jade-seal.png",
+      "source_rect_xyxy": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "sha256": "637a87b81aac2f169c3c4c210d56e07ac04eeb7b5e2628ecfdfb15c7760a61bb",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          233,
+          46,
+          408,
+          479
+        ],
+        "uniform_scale": 0.5173210161662818,
+        "placement_xy": [
+          82,
+          16
+        ],
+        "resized_size": [
+          91,
+          224
+        ]
+      }
+    },
+    {
+      "art_id": "ITM-JS-002",
+      "display_name": "Lăng Vân Ngọc Bội",
+      "group": "jade_seal_tiers",
+      "file": "items/equipment/ITM-JS-002_lang-van-ngoc-boi.png",
+      "source": "source/jade-seal.png",
+      "source_rect_xyxy": [
+        512,
+        0,
+        1024,
+        512
+      ],
+      "sha256": "592a49a23926d575ab37ecd1520497e4654c56a770ef44a19c1a26282ba7443d",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          154,
+          46,
+          359,
+          478
+        ],
+        "uniform_scale": 0.5185185185185185,
+        "placement_xy": [
+          75,
+          16
+        ],
+        "resized_size": [
+          106,
+          224
+        ]
+      }
+    },
+    {
+      "art_id": "ITM-JS-003",
+      "display_name": "Huyền Ấn Ngọc Bội",
+      "group": "jade_seal_tiers",
+      "file": "items/equipment/ITM-JS-003_huyen-an-ngoc-boi.png",
+      "source": "source/jade-seal.png",
+      "source_rect_xyxy": [
+        1024,
+        0,
+        1536,
+        512
+      ],
+      "sha256": "a2dc78879cdbc782cdf9b8ade0f400c1cd6dc4a75c9edf0756e457a4c377f719",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          83,
+          42,
+          290,
+          479
+        ],
+        "uniform_scale": 0.5125858123569794,
+        "placement_xy": [
+          75,
+          16
+        ],
+        "resized_size": [
+          106,
+          224
+        ]
+      }
+    },
+    {
+      "art_id": "ITM-JS-004",
+      "display_name": "Thanh Phong Pháp Ấn",
+      "group": "jade_seal_tiers",
+      "file": "items/equipment/ITM-JS-004_thanh-phong-phap-an.png",
+      "source": "source/jade-seal.png",
+      "source_rect_xyxy": [
+        0,
+        512,
+        512,
+        1024
+      ],
+      "sha256": "652c28a7d61ea92b6506638b8b9713572011d52344030ca3f753f385a61b4b66",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          195,
+          54,
+          433,
+          430
+        ],
+        "uniform_scale": 0.5957446808510638,
+        "placement_xy": [
+          57,
+          16
+        ],
+        "resized_size": [
+          142,
+          224
+        ]
+      }
+    },
+    {
+      "art_id": "ITM-JS-005",
+      "display_name": "Lăng Vân Pháp Ấn",
+      "group": "jade_seal_tiers",
+      "file": "items/equipment/ITM-JS-005_lang-van-phap-an.png",
+      "source": "source/jade-seal.png",
+      "source_rect_xyxy": [
+        512,
+        512,
+        1024,
+        1024
+      ],
+      "sha256": "2a125dfd29b65924a88f8179e2f05ad43d84189bbb2720ccd17443710b7dffe8",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          118,
+          47,
+          388,
+          442
+        ],
+        "uniform_scale": 0.5670886075949367,
+        "placement_xy": [
+          51,
+          16
+        ],
+        "resized_size": [
+          153,
+          224
+        ]
+      }
+    },
+    {
+      "art_id": "ITM-JS-006",
+      "display_name": "Huyền Nguyên Pháp Ấn",
+      "group": "jade_seal_tiers",
+      "file": "items/equipment/ITM-JS-006_huyen-nguyen-phap-an.png",
+      "source": "source/jade-seal.png",
+      "source_rect_xyxy": [
+        1024,
+        512,
+        1536,
+        1024
+      ],
+      "sha256": "186be38539795190b3d8b299eadb8cf0bbf362233b441c9e1741ee3a6ae94946",
+      "runtime_id": null,
+      "slot_layout": {
+        "canvas": [
+          256,
+          256
+        ],
+        "content_limit": 224,
+        "source_visible_crop_xyxy": [
+          51,
+          40,
+          328,
+          448
+        ],
+        "uniform_scale": 0.5490196078431373,
+        "placement_xy": [
+          52,
+          16
+        ],
+        "resized_size": [
+          152,
+          224
+        ]
+      }
+    }
+  ]
+}

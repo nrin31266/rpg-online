@@ -34,6 +34,31 @@ class ArmorFitTests(unittest.TestCase):
                     self.assertTrue(2<=metric['chin_depth']<=9,(slug,pose,hid))
             self.assertLessEqual(len(colors),256,slug)
 
+    def test_h06_jaw_stays_aligned_with_measured_h01_jaw(self):
+        # Lower-jaw landmarks measured on each native expression, excluding hair tips.
+        landmarks = {'idle': ((51,66),(54,59)), 'action': ((56,66),(57,59)), 'hit': ((53,64),(54,62))}
+        loaded = {'vo-phuc': (self.approved_heads, self.base),
+                  **{slug: (value[1], value[2]) for slug, value in self.sets.items()}}
+        for slug, (heads, bodies) in loaded.items():
+            for pose, body in bodies.items():
+                _, old_xy = fit.actor(body, 1, heads)
+                _, new_xy = fit.actor(body, 6, heads)
+                old_jaw, new_jaw = landmarks[body['entry']['variant']]
+                for axis in (0,1):
+                    self.assertLessEqual(abs(new_xy[axis]+new_jaw[axis]-old_xy[axis]-old_jaw[axis]), 6 if axis==0 else 2,
+                                         (slug, pose, axis, old_xy, new_xy))
+
+    def test_h06_idle_does_not_sink_chin_into_collar(self):
+        loaded = {'vo-phuc': (self.approved_heads, self.base),
+                  **{slug: (value[1], value[2]) for slug, value in self.sets.items()}}
+        for slug, (heads, bodies) in loaded.items():
+            for pose in (0,1):
+                _, ref = fit.actor(bodies[pose],1,heads)
+                _, xy = fit.actor(bodies[pose],6,heads)
+                # Native lower-jaw rows: H01 y66, H06 y59. A low head hides the neck.
+                delta = xy[1]+59-ref[1]-66
+                self.assertTrue(-3 <= delta <= 1, (slug, pose, delta))
+
     def test_idle_feet_height_and_attachment_continuity(self):
         heights=[]
         for slug,(_,heads,bodies,_,nso,ref,_) in self.sets.items():
@@ -217,7 +242,7 @@ class ArmorFitTests(unittest.TestCase):
                 if slug=='kim-long':
                     gif.seek(0);decoded=gif.convert('RGB')
                     _,heads,bodies,*_=self.sets[slug]
-                    actor,_=fit.actor(bodies[0],1,heads);checked=0
+                    actor,_=fit.actor(bodies[0],fit.HEADS[0],heads);checked=0
                     for y in range(192):
                         for x in range(192):
                             r,g,b,a=actor.getpixel((x,y))

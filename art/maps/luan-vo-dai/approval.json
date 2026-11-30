@@ -14,7 +14,7 @@
   "panorama_sha256": "713cc2286958d03c014c69ab18be9fbb33014df44908c978b5572e5e71fbfe3b",
   "panorama_rgba_sha256": "19ef6fb9b47f744241d44f47b5d2ba07ca4520049a12bbd0151a76c8197634c9",
   "layout_sha256": "71b00736f3d36a8286a84a59b989405c82a81b9984d9b991aa0d689f43f72671",
-  "scene_sha256": "bb58545da9a030de2ef3625d8642baaa0cb070abc046b7c3607a3438a3d188bd",
+  "scene_sha256": "9cd8d9c3745a1baed860d45a090f975d62d70a2e54764c2342a8d3381cf95f1b",
   "gameplay_proposal_sha256": "65fc4885d8dad0c353c32f27600294569c2b2b3c709d3617e3a382f25164b01e",
   "placement_sha256": "8c0168d442649060f505bf7dac369452ef1acc4a9d447da4791678a17fe99ee5",
   "local_modules": 40,
@@ -109,10 +109,10 @@
   },
   "input_sha256": {
     "art-source/maps/van-khe-thon/draw.py": "1cedf157f40beebda6a88428e386945cbe80f5eb03eefa065fb7c500cde99029",
-    "art-source/maps/van-khe-thon/renderer.py": "15bc8f77b8e6fe993629cbdc33c48a62f03aa7527f79c198be9a6c25bf57e9c8",
-    "art/characters/player/heads/h01-idle.png": "7e3fe24f4077785b5fcd666eb22efd3a09d123ae12bc8450496a8f7f2a375ab4",
-    "art/characters/player/vo-phuc/atlas.json": "3c89794d16488aad87645ace835af4512f652027ca4d03ad3c30d779801e50ec",
-    "art/characters/player/vo-phuc/body-atlas.png": "80d31f2a8b4e897ac5023b8bbb4f83f770f553b11754dc7fdae798209379dc13",
+    "art-source/maps/van-khe-thon/renderer.py": "b9b35771bc62f7451e756d81e99f97b615ed930f9689782477d8a31f6b7df8fc",
+    "art-source/maps/approved-inputs/player/heads/h01-idle.png": "7e3fe24f4077785b5fcd666eb22efd3a09d123ae12bc8450496a8f7f2a375ab4",
+    "art-source/maps/approved-inputs/player/vo-phuc/atlas.json": "3c89794d16488aad87645ace835af4512f652027ca4d03ad3c30d779801e50ec",
+    "art-source/maps/approved-inputs/player/vo-phuc/body-atlas.png": "80d31f2a8b4e897ac5023b8bbb4f83f770f553b11754dc7fdae798209379dc13",
     "art/maps/thanh-truc-vien/sprites/bow_rack.png": "a2e3f0e8264747f975eaa08f85b9e32c71297675e1dfcb20e2b0405f3cbc93d2",
     "art/maps/thanh-truc-vien/sprites/sword_rack.png": "c478151b8c4073fe2e1bd35d70b4a4eacde2f8a100b6d47969cb6375538959c1"
   },

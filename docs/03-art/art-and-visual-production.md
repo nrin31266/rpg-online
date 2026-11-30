@@ -16,7 +16,9 @@ Giữ ba environment families cùng map/lore hiện hành; triển khai bản s�
 
 ## Chuẩn art đã chốt — 2026-11-06
 
-**APPROVED cho game chính:** dùng [bộ mức 3 đã duyệt](../../art-source/references/nso/README.md) làm chuẩn hình và cách ghép, chuyển sang Unity bằng raster theo pose + offset. Player đầu lớn/thân gọn, mặt đọc rõ, tóc/áo/vũ khí có silhouette sắc, viền tối và các mảng sáng/tối gọn như [bộ Võ Phục đã căn](../../art/characters/player/vo-phuc/README.md). Head23 NSO là mốc tham khảo lịch sử; bộ dùng tiếp có H01/H04/H05.
+**Cập nhật player 2026-11-30:** [H06 mặc định, H01/H04](../../art/characters/player/source.md); H05 chuyển lưu trữ. Ba biểu cảm H06 dùng neo riêng, hai Idle chốt top-left(52,38)/(52,39) trên bốn bộ; cùng pha cổ+1Y. Đã đồng bộ sân thử Unity6000.5.9f1, kiểm neo render/Console; chưa nghiệm thu production hoặc mix Upper/Lower. Các mốc ngày cũ bên dưới là lịch sử của roster trước thay đổi này. [Icon inventory](../../art/non-map/items/README.md) đã chuẩn79 PNG ô256×256, hình tối đa224px; chưa tích hợp UI.
+
+**APPROVED cho game chính:** dùng [bộ mức 3 đã duyệt](../../art-source/references/nso/README.md) làm chuẩn hình và cách ghép, chuyển sang Unity bằng raster theo pose + offset. Player đầu lớn/thân gọn, mặt đọc rõ, tóc/áo/vũ khí có silhouette sắc, viền tối và các mảng sáng/tối gọn như [bộ Võ Phục đã căn](../../art/characters/player/vo-phuc/README.md). Head23 NSO là mốc tham khảo lịch sử; bộ dùng tiếp có H06/H01/H04.
 
 Giữ chất pixel có chi tiết của mức 3 và hình vẽ theo từng tư thế. Vẽ lại mặt/tóc/trang phục, hoa văn và palette theo bản sắc Huyền Lộ trên cùng template; mục tiêu là nét riêng nhất quán với mẫu, không tự nhận artwork NSO là tranh tự vẽ.
 
@@ -55,7 +57,7 @@ Luật liên quan tra ở [mục lục tài liệu](../README.md); kết quả k
 
 **Hướng UX đề xuất — PROPOSAL:** hợp nhất các view RPG trong một giao diện chung mở bằng một action menu; cấu trúc giao diện/phím I/C/Q còn OPEN. Inventory, Equipment, Attributes, Derived Stats/Thông số, Skills và Quest vẫn đủ chức năng. Menu action, Navigate/Confirm/Back tách khỏi gameplay, không cần key riêng cho từng view.
 
-**View inventory/NPC:** NPC hiện hội thoại ngắn và marker `!` khi Available, `?` khi Ready; chọn chức năng rồi mở submenu riêng (mua, bán, gửi/lấy rương), không trải mọi item/action trên một menu NPC. Hành trang 60 ô dùng lưới icon + stack count, một bảng chi tiết cho ô đang chọn; Confirm mở thao tác của đúng instance. Trang bị nằm ở view Nhân vật với hình người và sáu slot quanh hình, tách khỏi bag grid.
+**View inventory/NPC:** NPC hiện hội thoại ngắn và marker `!` khi Available, `?` khi Ready; chọn chức năng rồi mở submenu riêng (mua, bán, gửi/lấy rương), không trải mọi item/action trên một menu NPC. Hành trang 60 ô dùng lưới icon + stack count, một bảng chi tiết cho ô đang chọn; Confirm mở thao tác của đúng instance. Trang bị nằm ở view Nhân vật với hình người và tám slot quanh hình, tách khỏi bag grid.
 
 Navigate/Tab navigation, mouse click, Confirm và Esc/back dùng cùng commands; không bắt click. Chi tiết bố cục ở [Art — map/UI blockout](#icons-ui).
 
@@ -94,7 +96,9 @@ Phê duyệt phong cách/cách ghép không thay progression, controls, authorit
 
 [Chuẩn đã chốt](#approved-art-direction) sở hữu thẩm mỹ; [sổ quyết định](#art-open-decisions) giữ phần còn OPEN. Phần gameplay đọc owner trong [docs map](../README.md), thứ tự triển khai đọc [Kế hoạch triển khai](../04-production/roadmap.md). Minimal Kiếm/Cung cùng là CURRENT; full Cung/Boss/online load hoãn theo gate, vẫn thuộc TARGET.
 
-Ưu tiên dáng trang bị, tư thế Kiếm/Cung, mốc phát/trúng đòn, telegraph và trạng thái. S2 dùng farm thường xuyên phải đọc tốt cùng S1/S3. Giảm hạt thừa, idle phụ, biến thể trang trí và tranh tổng kết trước các thông tin này. Default/unequip, sáu equipment slots, mob death/loot, UI Việt và presentation authority tiếp tục theo các mục tương ứng; không tạo luật riêng để vừa artwork.
+Ưu tiên dáng trang bị, tư thế Kiếm/Cung, mốc phát/trúng đòn, telegraph và trạng thái. S2 dùng farm thường xuyên phải đọc tốt cùng S1/S3. Giảm hạt thừa, idle phụ, biến thể trang trí và tranh tổng kết trước các thông tin này. Default/unequip, tám equipment slots, mob death/loot, UI Việt và presentation authority tiếp tục theo các mục tương ứng; không tạo luật riêng để vừa artwork.
+
+[Bộ nguồn ngoài map 2026-11-29](../../art/non-map/source.md) có concept bảy NPC, 47 icon vật phẩm đang làm (19 trang bị +28 món khác), sáu quest visual studies riêng, icon chiêu/nội tại/trạng thái, UI kit, đạo cụ NPC, tám primitives phản hồi và hai phù P1 dạng concept. Idle hiện hành sửa rất ít từ lineup gốc, neo bụng/chân bất động; chủ dự án đã chốt artwork, có P00 đứng làm fallback; còn kiểm camera/Unity. Hai bản idle lỗi đã dọn theo yêu cầu. Chủ dự án tạm dừng **Áo/Quần/Giày** và giữ bốn bộ player full-body hiện tại; không tách áo/quần để vẽ đợt này. Ngọc bội và Pháp ấn đã duyệt thành hai gameplay slot mới theo [Items owner](../01-design/items-and-economy.md#gear-economy), tổng tám slot; số/giá/Tinh Hoa mới còn OPEN. Bộ chưa nghiệm thu Unity; không thay player/quái hiện tại và không gồm Boss/map.
 
 P01–P15 vẫn là ca kiểm Unity **CHƯA CHẠY**, không là quyết định thẩm mỹ chưa chốt. PNG/GIF/master được duyệt làm mẫu không tự chứng minh reuse mọi outfit, feel, performance hoặc online.
 
@@ -151,7 +155,7 @@ Master Pose Schema → Head Visual Set + Upper Visual Set + Lower Visual Set + W
 
 ### Gameplay Equipment → Visual binding → Character Visual Set
 
-**Sáu Equipment Slots giữ nguyên:** Weapon / Vũ khí, Armor / Áo giáp, Pants / Quần, Boots / Giày, Ring / Nhẫn và Necklace / Dây chuyền. ItemDefinition mô tả món đồ gameplay; **Visual Channel** chỉ vùng composition của presentation: Head, Upper, Lower, Weapon. Gameplay slot và visual channel không cùng loại khái niệm và không đổi tên cho nhau.
+**Tám Equipment Slots đã duyệt:** Weapon / Vũ khí, Armor / Áo giáp, Pants / Quần, Boots / Giày, Ring / Nhẫn, Necklace / Dây chuyền, JadeCharm / Ngọc bội và SpiritSeal / Pháp ấn. ItemDefinition mô tả món đồ gameplay; **Visual Channel** chỉ vùng composition của presentation: Head, Upper, Lower, Weapon. Gameplay slot và visual channel không cùng loại khái niệm và không đổi tên cho nhau.
 
 | Visual Set / channel | Sở hữu hình gì | Visual binding và cách resolve |
 | --- | --- | --- |
@@ -165,7 +169,7 @@ Ví dụ binding: **Thanh Phong Y**, gameplay slot **Armor** → `ThanhMocUpperS
 
 **Default outfit bắt buộc:** **Default Upper Set** và **Default Lower Set** là áo/quần võ sinh hoàn chỉnh khi không có Armor/Pants visual override, gồm trường hợp slot trống. Đây là fallback visual, không item/stat mới, không Band I và không cơ thể trần. Equip một món vẫn ghép với default của phần còn lại. Q3 Thanh Phong Khố, Q4 Thanh Phong Y phải khác biệt nhìn thấy.
 
-Boots/Ring/Necklace vẫn là ba gameplay slots riêng, chỉ đổi stat/icon; footwear world thuộc Lower Visual Set, không bind theo Boots. Không equip weapon thì hai tay trung tính; điều kiện attack vẫn thuộc gameplay hiện hành. Missing-resource handling không tự unequip hoặc đổi inventory.
+Boots/Ring/Necklace/JadeCharm/SpiritSeal là năm gameplay slots riêng, chỉ đổi stat/icon; footwear world thuộc Lower Visual Set, không bind theo Boots. Không equip weapon thì hai tay trung tính; điều kiện attack vẫn thuộc gameplay hiện hành. Missing-resource handling không tự unequip hoặc đổi inventory.
 
 **Visual Set → Pose Fragment → Render Slice:** Visual Set chứa toàn appearance trên một channel, ví dụ `ThanhMocUpperSet`. Set resolve một **Pose Fragment** cho một `PoseKey`, ví dụ `ThanhMocUpper_SwordSlashB`. Fragment là representation visual của set ở tư thế đó; có thể dùng raster đã reuse và local corrections.
 
@@ -187,7 +191,7 @@ Inventory/UI representation dùng trong Inventory, Shop, Equipment panel và Loo
 Gameplay equipment:
   Armor = Thanh Phong Y      → ThanhMocUpperSet
   Pants = Lăng Vân Khố     → VanNhamLowerSet
-  Weapon = Thái Hư Kiếm    → HuyenAnSwordSet
+  Weapon = Huyền Diễm Kiếm    → HuyenAnSwordSet
 
 Current Logical Timeline Sample: Sword Attack — Sample 2
 Resolved composition, cùng shared phase/schema revision:
@@ -326,7 +330,7 @@ Exact mirror/correction policy TUNABLE; phương án flipX riêng chỉ dùng n�
 
 | Thuật ngữ | Nghĩa |
 | --- | --- |
-| Equipment Slot | Gameplay slot: Weapon, Armor, Pants, Boots, Ring, Necklace |
+| Equipment Slot | Gameplay slot: Weapon, Armor, Pants, Boots, Ring, Necklace, JadeCharm, SpiritSeal |
 | ItemDefinition | Định nghĩa món đồ gameplay; stats/requirements/slot theo Items owner |
 | Visual Channel | Vùng composition Head, Upper, Lower, Weapon của presentation |
 | Visual Set | Toàn appearance của một item/default trên channel; Head Visual Set gồm đầu/mặt/tóc |
@@ -357,7 +361,7 @@ Exact mirror/correction policy TUNABLE; phương án flipX riêng chỉ dùng n�
 | Khuyết Nhận Kiếm | Lưỡi sắt cũ, cùn và mẻ nhẹ; chuôi quấn vải, ánh thép xỉn, không sáng linh khí | Cùng grip/đường swing Kiếm, khác ảnh cây kiếm |
 | Bạch Hạc Kiếm / Linh Vũ Cung | Đường nét gọn; Kiếm sắt/thép, Cung gỗ; chuôi/dây quấn vải, lục nhạt | Motif Band I, pose class chung |
 | Trấn Ma Kiếm / Phá Vân Cung | Guard/limb chắc, accent đá/đồng, silhouette khác I | Cùng socket, pose, effect class |
-| Thái Hư Kiếm / Tru Tà Cung | Dấu cổ văn, hình lưỡi/đầu cung có đặc trưng; sáng tiết chế | Cùng hit timing, pool VFX; không làm dài hitbox vì ảnh lớn |
+| Huyền Diễm Kiếm / Tru Tà Cung | Dấu cổ văn, hình lưỡi/đầu cung có đặc trưng; sáng tiết chế | Cùng hit timing, pool VFX; không làm dài hitbox vì ảnh lớn |
 
 Chỉ đổi palette giảm công nhưng progression dễ khó thấy. Khuyến nghị mỗi band đổi **ít nhất một dấu dáng bao** ở chuôi/lưỡi kiếm hoặc đầu cánh cung và một accent. Common/Rare/Epic cùng template giữ cùng hình; phẩm chất đọc qua UI. Các món cùng band không đồng nghĩa cùng stat/rarity/item: `ItemDefinition → visualId`, instance giữ chỉ số riêng.
 
@@ -403,7 +407,7 @@ Upper Visual Sets của các Áo có thể giữ cùng silhouette gốc nhưng c
 
 ### Giữ Boots và tra đề xuất cũ
 
-Hiện hành giữ sáu ô; Boots chỉ đổi chỉ số/icon, footwear hình ảnh thuộc Lower Visual Set. Armor/Pants/Boots là nhóm HP; Weapon/Ring/Necklace là nhóm MP theo design owner, không suy chỉ số từ vị trí slot trên UI. Thêm layer footwear chưa được duyệt P0.
+Hiện hành tám ô; Boots chỉ đổi chỉ số/icon, footwear hình ảnh thuộc Lower Visual Set. Armor/Pants/Boots/JadeCharm là nhóm HP; Weapon/Ring/Necklace/SpiritSeal là nhóm MP theo design owner, không suy chỉ số từ vị trí slot trên UI. Thêm layer footwear chưa được duyệt P0.
 
 <a id="combat-visual"></a>
 
@@ -446,7 +450,7 @@ Nguồn cảm hứng cho tên skill/item về sau, không đổi tên/cơ chế 
 | Cung S1 sau class | Draw/release + logical single/visual arrow | Không gap normal Cung executor: action class là S1; visual không damage |
 | Lv 5 Thanh Phong Trảm | Cùng cây kiếm, dấu linh ấm ở release; nét chém rõ hơn normal nhưng chỉ một target 1,7 u | Một nhịp cast/shape riêng; không vẽ quét rộng ám chỉ ba con đều nhận damage |
 | Lv 5 Linh Vũ Tiễn | Cùng cây cung draw/release; tên có tip/trail linh khí mảnh, khác tên thường | Logical single result; một visual arrow, không nhiều bóng tên giả |
-| Lv 10 Liệt Dương Trảm | Một nhịp kiếm khí nóng, motif linh thú gắn trong đường khí; tối đa ba actual landed impacts quanh primary | Không cone 120° chọn victim; concept A/B ở bảng dưới, không ba linh thú độc lập |
+| Lv 10 Phần Viêm Trảm | Một nhịp kiếm khí nóng theo nguồn Maajizangeki46 đã chọn; tối đa ba actual landed impacts quanh primary | Không cone 120° chọn victim; hai vệt hình không thêm cast hoặc hit |
 | Lv 10 Tam Tinh Tiễn | Một draw/release, ba spirit arrow trails có glyph ngắn tùy chọn; cùng logical resolve +0,12 s | ABC/ABA/AAA cho phép hội tụ; không bắt fan, ba cast hoặc ba chim riêng. Status một roll/unique target |
 | Lv 13 nội tại | Icon/tooltip mở, hit đủ điều kiện có accent nhỏ tùy chọn | Không thêm aura liên tục hay skill slot; không làm accent thành proc gameplay mới |
 | Lv 17 Thiên Cương Kiếm Khí | Chuẩn bị/tụ rõ hơn, một đường kiếm khí mạnh hướng primary; tối đa năm actual impacts quanh primary | Primary range 5,5 u không là rectangle collider; secondary ngoài nét khí vẫn có impact nếu authority cho hit |
@@ -481,9 +485,23 @@ Primary chết/invalid xử lý theo từng executor, không âm thầm retarget
 
 <a id="six-skill-visual"></a>
 
-### Sáu skill — visual contract đề nghị
+### Sáu skill — hình đã chọn và visual contract
 
-**STRONG DIRECTION** về ưu tiên S2 và một main effect/execution; hình cụ thể **PROPOSAL/PROBE**, chưa có asset nghiệm thu. Timing là contract Combat hiện hành. Màu Kiếm ấm/Cung lạnh là direction; tỷ lệ màu/HEX OPEN. Linh thú là nét khí/ornament, không entity. Character Pose + Weapon State + Skill VFX + Target Impact / Projectile Presentation khi cần là các vai trò riêng.
+[Bảng tra icon/mã và GIF từng skill](../../art/non-map/skills/README.md); [47 item đã cắt](../../art/non-map/items/README.md).
+
+**APPROVED — chọn hình nguồn 2026-11-29:** giữ player/quái hiện tại; dùng bảy mẫu dưới đây cho đòn Tân Lữ và sáu active. Đây là lựa chọn artwork NSO, không thêm đòn thường cho hai phái hoặc nhập combo/timing/cấp mở của nguồn. Fitting pose/socket và việc lấy các phần VFX phù hợp còn cần kiểm trong Unity; không coi GIF nguồn là nghiệm thu game.
+
+| Đòn Huyền Lộ | Mẫu hình đã chọn — paint ID NSO |
+| --- | --- |
+| Tân Lữ — chém thường | [0 — Sword basic](../../art-source/references/nso/combat/sword-basic.gif) |
+| Kiếm S1 — Thanh Phong Trảm | [1 — Hiyoko](../../art-source/references/nso/combat/hiyoko.gif) |
+| Kiếm S2 — Phần Viêm Trảm | [46 — Maajizangeki](../../art-source/references/nso/combat/maajizangeki-46.gif) |
+| Kiếm S3 — Thiên Cương Kiếm Khí | [64 — Enko Bakusatsu](../../art-source/references/nso/combat/enko-bakusatsu-64.gif) |
+| Cung S1 — Linh Vũ Tiễn | [17 — Kinkinsa](../../art-source/references/nso/combat/kinkinsa-17.gif) |
+| Cung S2 — Tam Tinh Tiễn | [61 — Aisu Meiku](../../art-source/references/nso/combat/aisu-meiku-61.gif) |
+| Cung S3 — Huyền Băng Tiễn | [67 — Kogoraseru](../../art-source/references/nso/combat/kogoraseru-67.gif) |
+
+Timing là contract Combat hiện hành; một main effect/execution và ưu tiên S2 giữ nguyên. Màu Kiếm ấm/Cung lạnh là direction; tỷ lệ màu/HEX OPEN. Linh thú là nét khí/ornament, không entity. Character Pose + Weapon State + Skill VFX + Target Impact / Projectile Presentation khi cần là các vai trò riêng. Provenance NSO theo [demo policy](../00-development/tooling-and-assets.md#demo-art-policy).
 
 Skill VFX không bake vào Upper hoặc Lower Pose Fragments; giữ one-main-action-per-cast và one-main-VFX baseline, không bắt mọi skill có nhiều VFX layers. Suppress chỉ default main weapon VFX.
 
@@ -498,11 +516,13 @@ Skill VFX không bake vào Upper hoặc Lower Pose Fragments; giữ one-main-act
 - **Thời điểm:** +0,12 s; không kéo action lock
 - **Asset tái sử dụng:** Swing/Grip/Tip, slash4/impact3; remote giảm sparks
 
-#### Kiếm S2 / Liệt Dương Trảm
+<a id="kiếm-s2--liệt-dương-trảm"></a>
+
+#### Kiếm S2 / Phần Viêm Trảm
 
 - **Tư thế nhân vật:** Một windup gọn, swing dứt khoát, pose farm lặp sạch
-- **Hiệu ứng chính:** A: kiếm khí nóng gắn nét bờm/sừng/vuốt; B: qi-sword slash rắn
-- **Màu và họa tiết:** Ấm; A gợi Lân/Kỳ Lân, không con thú chạy riêng
+- **Hiệu ứng chính:** Kiếm khí hai vệt theo nguồn Maajizangeki46, ghép thành một main execution
+- **Màu và họa tiết:** Ấm, nét kiếm/ấn theo nguồn46
 - **Hiệu ứng tại mục tiêu:** Tối đa3 actual landed impacts cùng phase
 - **Hình ảnh trạng thái:** Bỏng thật; không biến motif nóng thành proc mặc định
 - **Thay hiệu ứng mặc định?:** Có; main của skill thay default slash
@@ -553,7 +573,7 @@ Skill VFX không bake vào Upper hoặc Lower Pose Fragments; giữ one-main-act
 - **Thời điểm:** +0,18 s; invalid primary không burst
 - **Asset tái sử dụng:** Trail S1 + burst5 + impact3 + status chung; remote giữ vành/telegraph
 
-**Kiếm S2 A/B:** A tốn thêm một qi motif strip/cleanup nhưng signature Á Đông mạnh, vẫn reuse swing/impact và đọc nhanh nếu linh ảnh nằm trong nét khí; rủi ro motif quá lớn che primary/telegraph. B rẻ hơn, silhouette kiếm rõ và dễ lặp nhưng ít nhận diện riêng. **Recommendation vertical slice: thử A trước**, giữ B làm control/fallback nếu A không đọc được ở camera thật. Không mặc định ghép A+B hoặc DefaultSlash + SkillSlash + Creature. So cùng timing, target-set và 2/4+ player, đo giờ/reuse/overdraw; hình cụ thể chưa LOCKED.
+**Kiếm S2 — ghép nguồn46:** review một release gọn theo timing Huyền Lộ; hai vệt hình không tạo hai action hoặc thêm hit. Giữ grip/impact/primary-proximity và so readability ở 2/4+ player; đo giờ/reuse/overdraw trước khi coi bản ghép là đạt. Không cộng thêm default slash vào main effect.
 
 **Profile proposal tối thiểu:** SkillId → actor pose/phase mapping, sockets, main pool key, `SuppressDefaultMainWeaponVfx`, impact/status pool keys, tint/motif/scale/duration và local/remote LOD. Không per-skill controller/service mới. Main theo actionId, trail theo hitIndex, impact theo actual resultId/target life, status theo type/revision; dedup và reset pool cả phase/parent/sorting/material/life/map.
 
@@ -729,7 +749,7 @@ CURRENT minimal Kiếm/Cung ở Pha R; Cung S1/S2 draw/release/travel phải th�
 Role và MP/CD ở [Combat owner](../01-design/combat-and-character.md#class-combat). Art cần làm S1/S2 đọc được khi dùng thường xuyên và S3 có signature; không kéo dài lock để chạy hết clip.
 
 **S2 là ưu tiên hình ảnh tần suất cao (High-Frequency Visual Priority):**
-Trong vòng lặp chơi thực tế, chọn S2 rồi bấm Execute liên tục là cách đánh phổ biến nhất để dọn bãi. Do đó, **animation của S2 (Liệt Dương Trảm / Tam Tinh Tiễn) phải được đầu tư tư thế chuẩn bị (windup/draw), thời điểm phát đòn (release) và cảm giác trúng đích (impact) cực kỳ rõ ràng, dứt khoát và sướng mắt**, không được coi S2 là kỹ năng phụ mà dồn hết công sức sang S3. Animation của S2 phải gọn ghẽ, không vẽ động tác giật/khựng dài làm kẹt cảm giác ra đòn.
+Trong vòng lặp chơi thực tế, chọn S2 rồi bấm Execute liên tục là cách đánh phổ biến nhất để dọn bãi. Do đó, **animation của S2 (Phần Viêm Trảm / Tam Tinh Tiễn) phải được đầu tư tư thế chuẩn bị (windup/draw), thời điểm phát đòn (release) và cảm giác trúng đích (impact) cực kỳ rõ ràng, dứt khoát và sướng mắt**, không được coi S2 là kỹ năng phụ mà dồn hết công sức sang S3. Animation của S2 phải gọn ghẽ, không vẽ động tác giật/khựng dài làm kẹt cảm giác ra đòn.
 
 Art/icon tái dùng motif/pose nhưng ba entry và sáu SkillIds độc lập. Pose Attack/Skill là ngôn ngữ hình ảnh, không đồng nghĩa S1 là Attack mặc định. Status được thử bằng fixture có chủ đích, không đổi chance để dễ thấy. Bow range/kite là lợi thế hợp lệ; thay đổi HP sau nhập phái và chỉ số gear đọc design owner, Art không tự cân HP hoặc giảm VIT của Cung.
 
@@ -1002,7 +1022,7 @@ Chức năng phải nhận ra bằng dáng bao, props, biển và text; không x
 | Diệp Lam — khu Cung ở Thanh Trúc Viện | 2 | Cung/giá binh khí, stance Cung; mentor/giao dịch nhập phái và trả Q6 Cung, đọc ngang hàng với Phong Du |
 | Hạo Vũ — gần biển/lối sang Luận Võ Đài | 2 | Cờ/biển tỷ thí và motif Arena; Q9/PvP, không bộ đánh nhau NPC |
 
-**SUY RA hiện hành có điều kiện:** 7 NPC×2 idle = **14 hình** nếu mỗi silhouette khác; work Bách+4 và gesture Yên+2 tùy chọn → **20**. Đây là kịch bản **14–20**, không 7×26, không cam kết frame count. Idle 2 ở 2–4 FPS/hold đủ nhịp thở; một hình rẻ nhưng hub tĩnh, bốn hình tăng công mà không thêm dịch vụ. Props tính riêng theo motif thật; không cần bảy portraits hoặc combat/death rig.
+**SUY RA hiện hành có điều kiện:** 7 NPC×2 idle = **14 hình** nếu mỗi silhouette khác; work Bách+4 và gesture Yên+2 tùy chọn → **20**. Đây là kịch bản **14–20**, không 7×26. **Idle theo comparison player:** P00 giữ500 ms, P01 giữ1000 ms; neo gần bụng/hông cố định, chân giữ nguyên pixel, cổ/tay chỉ nhấp rất nhẹ, không đổi mặt/texture hoặc morph silhouette. Neo phải đo riêng theo NPC; nguồn Võ Phục v5 có hip(114,168) bất động, cổ(114,87)→(114,88) trên ô229×229. Không dịch cả actor hoặc cắt/dồn một hàng eo để thay pose. [Idle sửa từ hình gốc và số đo](../../art/non-map/source.md#hai-pose-thở-npc) đã được chủ dự án chốt artwork, còn kiểm tại camera game; check chân/duration không chứng minh cảm giác đúng. Work/gesture vẫn tùy chọn. Props tính riêng theo motif thật; không cần bảy portraits hoặc combat/death rig.
 
 Khi modal enhance đang chờ ACK, work loop không được giả kết quả thành công.
 
@@ -1050,13 +1070,14 @@ Exact NPC coordinates và số props chốt sau blockout, không bịa pixel t�
 | --- | --- | --- |
 | Weapon | 7: Khuyết Nhận Kiếm +3 Kiếm +3 Cung | Bảy silhouette đúng visual world, không dùng icon kiếm Common cho tất cả. Có thể dựng từ crop canonical rồi clean để đọc ở nhỏ |
 | Armor / Pants (gameplay item icons) | 3+3 | Ba band mỗi loại, crop/motif +accent; icon pants có footwear ngụ ý, không phải icon Boots |
-| Boots/Ring/Necklace | 3+3+3 | Ba motif slot, palette/accent band; vẫn cần nhận biết bậc khi không đọc tên |
+| Boots/Ring/Necklace | 3+3+3 | Ba motif slot, palette/accent band; Boots đang hoãn authoring cùng Áo/Quần |
+| JadeCharm / SpiritSeal | 3+3 | Ngọc bội và Pháp ấn mỗi loại ba bậc; stat/icon-only, không thêm world layer |
 | Food | 3 | Bánh/thịt/cơm khác silhouette, không chỉ màu |
 | HP/MP Potion | 6=2 loại×3 tier | Hai hình bình/motif, nhãn/tier I/II/III và palette; tránh màu là cue duy nhất |
 | Phù P0 | 2: Hồi Sinh, Tẩy Mạch | Hai motif/ấn khác công dụng; Hồi Thành Phù P1 không tính |
-| Tinh Thạch | 1, không tier | Một đá rõ, không ba đá giả tạo vì ba bands |
-| Trade materials | 8: Nấm Sương, Lang Nha, Trúc Tâm, Phong Dực, Vân Thạch, Đoạt Mạch Lệnh Bài, Xích Nham Khoáng, Mảnh Cổ Ấn | Tám icon đọc công dụng/name, reuse đá/ấn motif cho nhóm gần nhau; không random thêm loại |
-| Thỏi Vàng | 1 | Khác coin currency vì phải pickup+bán, không auto-credit |
+| Huyền Tinh Thạch | 1, không tier | Một đá rõ, không ba đá giả tạo vì ba bands |
+| Trade materials | 8: Nấm Sương, Sương Lang Nha, Trúc Tâm, Phong Dực, Vân Thạch, Đoạt Mạch Lệnh Bài, Xích Nham Khoáng, Mảnh Cổ Ấn | Tám icon đọc công dụng/name, reuse đá/ấn motif cho nhóm gần nhau; không random thêm loại |
+| Kim Nguyên Bảo | 1 | Khác coin currency vì phải pickup+bán, không auto-credit |
 | Manuals | 6=2 class×3 milestones | Hai sách motif +ba accent/ordinal, cần output nhận biết nhập môn/tiến cảnh/chân quyết |
 | Currency | 1 Vàng | Một coin glyph dùng HUD/shop/cost, không thêm tiền linh lực |
 | Active profiles | 6=Kiếm/Cung×Lv 5/10/17 | Hai motif class với độ mở/rune khác theo milestone; Lv 5/10/17 là ba SkillIds/slot riêng, reuse motif icon nếu vẫn phân biệt được |
@@ -1064,9 +1085,9 @@ Exact NPC coordinates và số props chốt sau blockout, không bịa pixel t�
 | Status HUD | 4 loại presentation: Burn/Freeze/Slow/Food | Ba glyph status mới; Food dùng lại icon Food đang active. Freeze/Slow không chung một hình ice-block |
 | Physical quest collection | Q2 Vải Bọc Chuôi/item_q2_grip_wrap thêm1 binding đã duyệt; Dấu Trọc Khí, Vật Chứng, quest material Q11 tên/ID OPEN, restored fragments1/2/3: thêm candidate6 bindings theo Quest owner | Icon Inventory/ground thật, Q2 dùng motif vải; các mảnh reuse sigil/ấn/glyph+ordinal/binding label. Exact icon mapping/schema PROBE; không virtual feedback thay item |
 
-**Phù di chuyển P1:** [Na Di Phù](../01-design/items-and-economy.md#timed-fast-travel) cần icon riêng dễ phân biệt Hồi Thành/Hồi Sinh; hiển thị còn hạn/hết hạn và điểm đến bị khóa bằng chữ/trạng thái, không chỉ đổi màu. Chưa vẽ hoặc khóa cửa sổ bản đồ/chọn điểm đến; không cộng asset này vào tổng icon P0.
+**Phù di chuyển P1:** [Na Di Phù](../01-design/items-and-economy.md#timed-fast-travel) cần icon riêng dễ phân biệt Hồi Thành/Hồi Sinh; hiển thị còn hạn/hết hạn và điểm đến bị khóa bằng chữ/trạng thái, không chỉ đổi màu. [Hai concept icon phù](../../art/non-map/source/travel.png) đã có để review; chưa khóa cửa sổ bản đồ/chọn điểm đến hoặc triển khai P1, không cộng hai hình thử vào tổng icon P0.
 
-**SUY RA có điều kiện:** base catalog trước quest collection có 49 physical bindings; Gold 1/active 6/passive 4/status 4 cho 64 base bindings, Food status reuse. Q2 đã duyệt thêm1→50 physical/65 bindings; thêm collection candidate6→56/71 nếu giữ sáu identities riêng theo Quest owner. Q2 item/source IDs đã chọn; exact ItemIds của nhóm còn lại/icon mapping/schema vẫn PROPOSAL/PROBE, không khóa tổng bitmap mới.
+**SUY RA có điều kiện:** base catalog trước quest collection có 55 physical bindings; Gold 1/active 6/passive 4/status 4 cho 70 base bindings, Food status reuse. Q2 đã duyệt thêm1→56 physical/71 bindings; thêm collection candidate6→62/77 nếu giữ sáu identities riêng theo Quest owner. Q2 item/source IDs đã chọn; exact ItemIds của nhóm còn lại/icon mapping/schema vẫn PROPOSAL/PROBE, không khóa tổng bitmap mới.
 
 Tái dùng motif với label/ordinal/binding overlay có thể giảm ảnh vẽ; không dùng 49/64/63 cũ như full current catalog. Rarity/+n không nhân bitmap. Revive/Linh/Boss badges chỉ thêm khi sample cần và ghi delta.
 
@@ -1087,7 +1108,7 @@ Nguồn icon dự kiến32 × 32 transparent, hiển thị scale nguyên và too
 | 1 Panel/frame | HUD/popup/đối thoại | Nine-slice một style nền/frame; kích thước do layout |
 | 2 Button | Confirm/use/cancel | Normal/hover/pressed/disabled; tint/border/offset, không bốn ảnh bắt buộc |
 | 3 Item slot | Bag/storage/shop | Empty/filled/selected/unavailable/pending; icon +overlays |
-| Primitive 04 — Equipment Slot | Character/equip picker | Reuse primitive3 +slot glyph; empty/filled/off-class/level-lock; game giữ sáu gameplay slots |
+| Primitive 04 — Equipment Slot | Character/equip picker | Reuse primitive3 +slot glyph; empty/filled/off-class/level-lock; game giữ tám gameplay slots |
 | 5 Skill slot | HUD/panel | Thể hiện rõ: Slot 1/2/3 được chọn (`SelectedSkillSlot`), hồi chiêu (`Cooldown`), chưa học (`ManualMissing`), và phân biệt rõ với thao tác thực thi (`PrimaryAction` (combat branch)) |
 | 6 Tabs | Bag categories/NPC menus | Normal/hover/selected/disabled; button derivative |
 | 7 Tooltip | Item/skill/reason | Panel1 +title/stat rows/cost/rarity/lock; compare layout reused |
@@ -1110,7 +1131,7 @@ Nguồn icon dự kiến32 × 32 transparent, hiển thị scale nguyên và too
 
 | View P0 | Visual riêng thực sự cần | Phần compose/reuse |
 | --- | --- | --- |
-| Character | Sáu ô + preview, Thuộc tính và Thông số tách chức năng | Kit/glyph trang bị, dùng rig hiện tại; không portrait bitmap mỗi outfit |
+| Character | Tám ô + preview, Thuộc tính và Thông số tách chức năng | Kit/glyph trang bị, dùng rig hiện tại; không portrait bitmap mỗi outfit |
 | Enhance | Vùng preview trước/sau, hai mốc Tinh Hoa khóa/mở, success/fail accent | Item icons/cost/result kit; không lò rèn fullscreen |
 | Transfer | Hai item/source-consumed/target-before-after và flow arrow | Kit/arrow glyph; không art mới từng pair item |
 | Skill | Ba active, hai passive; selected slot/CD riêng và manual/level lock lý do | Mười profile/passive icons các mục liên quan, rows/tooltips; không talent tree |
@@ -1136,7 +1157,7 @@ EdgeExit thường dùng mũi tên vùng thoát + tên đích, không arch dịc
 
 Huyền Môn/Arena có SpecialGate cue khác; marker NPC đủ thấy nơi nhận/trả, quest arrow xuyên map vẫn P1. Không bake key vào thoại/quest/ảnh; lời “nhảy/xuyên sàn/dùng Bình Linh lực” đi với glyph action hiện tại.
 
-**RPG shell — preferred UX direction / PROPOSAL:** có thể hợp nhất Hành trang, Trang bị, Thuộc tính, Thông số, Kỹ năng và Nhiệm vụ trong một shell/menu action. Giữ đủ sáu gear slots/preview, grid inventory, attributes/unspent, derived stats và keyboard access; exact shell/layout/menu binding I/C/Q còn OPEN. Navigate/Confirm/Back và Tab/Shift+Tab theo context UI, mouse gọi cùng command.
+**RPG shell — preferred UX direction / PROPOSAL:** có thể hợp nhất Hành trang, Trang bị, Thuộc tính, Thông số, Kỹ năng và Nhiệm vụ trong một shell/menu action. Giữ đủ tám gear slots/preview, grid inventory, attributes/unspent, derived stats và keyboard access; exact shell/layout/menu binding I/C/Q còn OPEN. Navigate/Confirm/Back và Tab/Shift+Tab theo context UI, mouse gọi cùng command.
 
 Modal/chat giữ input: Move/Jump/DropThrough/Select/Execute không lọt gameplay; input mở modal không xác nhận tiếp trong cùng frame.
 
@@ -1357,7 +1378,7 @@ Dùng số đo và thời hạn đồ án để ưu tiên tự vẽ/sửa tay, g
 
 Options/trade-off visual tại [Art decisions](#art-open-decisions); gameplay/runtime/persistence ở semantic owner theo [index](../README.md#open-decision-index). Ma trận thử thuộc [Kiểm thử và cân bằng](../04-production/playtest-and-balance.md#art-validation).
 
-A01/A02/A14 chi phối pose/modular và công; A03 giữ sáu ô/stat-only; A04/A05/A06 liên quan concept/timing/Cung; A07 Dummy; A08/A15 death/corpse/loot; A09/A10 terrain/route/LoS và tham số Return còn probe, roster đánh xa đã chốt; A11/A13 online/Character Select; A12 camera; A16 Boss; A17 accounting. CURRENT/DEFERRED do Roadmap sở hữu.
+A01/A02/A14 chi phối pose/modular và công; A03 giữ tám ô và các slot stat/icon-only; A04/A05/A06 liên quan concept/timing/Cung; A07 Dummy; A08/A15 death/corpse/loot; A09/A10 terrain/route/LoS và tham số Return còn probe, roster đánh xa đã chốt; A11/A13 online/Character Select; A12 camera; A16 Boss; A17 accounting. CURRENT/DEFERRED do Roadmap sở hữu.
 
 Phong cách và raster theo pose đã duyệt; chưa probe không biến count/import/camera thành nghiệm thu; mốc gameplay hiện hành đọc design owner.
 
@@ -1413,7 +1434,7 @@ Không suy ra mỗi item cần 26 unique sprites và không đặt count từ th
 | Full structural assets | Danh mục cần review: forge station, broken/quest seals, Huyền Môn, Boss landmark | Ba seal anchors dùng một motif, back/front slice; waterfall ở nhóm riêng | Chốt mỗi landmark sau blockout; không tự áp một asset độc nhất mỗi map |
 | Background/decoration | 3 environment families; hub reuse | Palette/crop/clusters, props dùng lại nhiều roots | Số silhouette/prop phải từ blockout+camera; chưa derive được tổng nên không đoán |
 | Animated environment | Thác12 ô; nếu dùng: flow4, ripple 3–4; puddle2 static, leaf 1–2, puff 1, flame 4 | Flame Burn dùng chung khi phù hợp; puff/dust dùng lại | Không cộng flame/texture hai lần vào tổng; cần manifest shared refs |
-| Items/icons | Base 49 physical trước quest collection +Q2:1 đã duyệt→50; thêm candidate6 collection→56, không final catalog/bitmap count | Food status reuse, rarity/+n overlay; collection icons reuse motif/vải/sigil | Motif mới/clean crop/tier accent phải ghi riêng; không mỗi binding một tranh hoàn toàn mới |
+| Items/icons | Base 55 physical trước quest collection +Q2:1 đã duyệt→56; thêm candidate6 collection→62, không final catalog/bitmap count | Food status reuse, rarity/+n overlay; collection icons reuse motif/vải/sigil | Motif mới/clean crop/tier accent phải ghi riêng; không mỗi binding một tranh hoàn toàn mới |
 | Common UI | 21 primitives/chức năng các mục liên quan | Panel/button/slot compose; nhiều states tint/mask/text | Layout/bindings/font/focus/pending/error; screen-specific art chỉ phần thật cần |
 | Map content placement | 8 roots/5 farm maps; số pocket/slot mới OPEN/TUNABLE | Stable quest/source IDs theo World owner | Re-author nhánh/nhiều tầng/cụm độc lập, colliders/exit/safe strips/Boss exclusion; reuse art vẫn tốn công editor/QA |
 
@@ -1452,7 +1473,7 @@ Food HUD đọc được icon/state/duration, gần hết/expiry và reason thi�
 
 Accepted Potion result của Game Server cập nhật HP/MP/HUD và heal/MP VFX ngay trên server timeline, không đợi PostgreSQL ACK. Reject không hiện heal. Durable pending chỉ là trạng thái đồng bộ; ACK không phát effect lần hai. Loot/reward/upgrade/escrow success vẫn theo durable receipt. Xem [Potion ordering](../02-technical/gameplay-runtime.md#potion-ordering).
 
-**RPG navigation — chức năng giữ, shell còn PROPOSAL:** Hành trang, Trang bị (sáu slot + preview), Thuộc tính (STR/VIT/INT/AGI/unspent), Thông số (HP/MP/ATK/DEF/ACC/EVA/Crit/MoveSpeed/Class/Lv/EXP), Kỹ năng và Nhiệm vụ đều phải dùng được bằng keyboard. Nếu dùng shell chung, Tab/Shift+Tab đổi view; Navigate chọn ô/action, Confirm xác nhận, Back lùi. Mouse gọi cùng commands/validation. Slot weapon trống mở bag lọc Vũ khí; Store/Take chỉ tại kho, Buy/Sell chỉ tại shop. Exact layout và physical menu key còn OPEN, không khóa I/C/Q.
+**RPG navigation — chức năng giữ, shell còn PROPOSAL:** Hành trang, Trang bị (tám slot + preview), Thuộc tính (STR/VIT/INT/AGI/unspent), Thông số (HP/MP/ATK/DEF/ACC/EVA/Crit/MoveSpeed/Class/Lv/EXP), Kỹ năng và Nhiệm vụ đều phải dùng được bằng keyboard. Nếu dùng shell chung, Tab/Shift+Tab đổi view; Navigate chọn ô/action, Confirm xác nhận, Back lùi. Mouse gọi cùng commands/validation. Slot weapon trống mở bag lọc Vũ khí; Store/Take chỉ tại kho, Buy/Sell chỉ tại shop. Exact layout và physical menu key còn OPEN, không khóa I/C/Q.
 
 Thuật ngữ character art theo [glossary owner](#character-art-terminology): Logical Timeline Sample là mốc timeline, PoseKey là visual pose ID, Pose Fragment là representation được resolve trong Visual Set, raster là ảnh pixel. Từ `frame` vẫn dùng khi thực sự chỉ render frame, raster animation frame hoặc timing kỹ thuật khác.
 
@@ -1486,4 +1507,4 @@ Inventory60/60, quantity picker và total Buy/Sell; Split quantity+empty-slot, S
 
 Equipment details gọn ReqLv/Class với unmet đỏ nhẹ, stats dễ đọc/modest colors; comparison compact optional, không mặc định delta kép mọi stat.
 
-Composition theo [Master Pose Schema](#master-pose): Head Visual Set + Upper Visual Set + Lower Visual Set + Weapon Visual Set; Q3 Quần/Q4 Áo visible, Boots/Ring/Necklace stat/icon; LeftRight/Idle3/4/RunJumpFallSide/AttackSide, Back/Hand, **26 Logical Timeline Samples LOCKED**. Không đổi one-main-action/VFX, SwordS2 embedded Lân hoặc qi slash alternative, BowS2 one release/ABC-ABA-AAA. Updated icon accounting là conditional bindings6, không6 bitmap mới và material Q11 exact vẫn OPEN.
+Composition theo [Master Pose Schema](#master-pose): Head Visual Set + Upper Visual Set + Lower Visual Set + Weapon Visual Set; Q3 Quần/Q4 Áo visible, Boots/Ring/Necklace/JadeCharm/SpiritSeal stat/icon; LeftRight/Idle3/4/RunJumpFallSide/AttackSide, Back/Hand, **26 Logical Timeline Samples LOCKED**. Không đổi one-main-action/VFX, SwordS2 dùng nguồn46 theo [bảng hình đã chọn](#six-skill-visual), BowS2 one release/ABC-ABA-AAA. Updated icon accounting là conditional bindings6, không6 bitmap mới và material Q11 exact vẫn OPEN.

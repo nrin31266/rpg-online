@@ -24,16 +24,28 @@ NAMES = tuple(f'{KEY}-{kind}.{ext}' for kind, ext in (
 
 
 def load():
-    return json.loads(META.read_text())
+    return current_metadata('53')
+
+
+def current_metadata(mid):
+    """Legacy relative paths, current artwork contracts; frozen META stays provenance."""
+    folder = ARTWORK.parent / mid
+    meta = json.loads((folder / 'manifest.json').read_text())
+    for entry in (meta['source'], *meta['assets'].values(), *meta['outputs'].values()):
+        entry['file'] = os.path.relpath(folder / entry['file'], build.HERE)
+    return meta
+
+
+def verify_current(meta):
+    mid = meta['id'].split('-')[0]
+    assert meta == current_metadata(mid), 'Stale or altered artwork metadata'
+    active_review(mid).verify()
+    return nso_inventory(meta)
 
 
 @lru_cache(None)
 def active_review(mid):
-    """Prefer the mob-local owner after approved poses supersede the frozen study.
-
-    Legacy metadata remains readable for extraction/provenance tests. Never let
-    the NSO build entry point overwrite a four-pose review with its old three poses.
-    """
+    """Use the current mob-local reviewer; frozen META remains provenance only."""
     path = build.HERE.parents[2] / f'art/mods/{mid}/tools/review.py'
     if not path.is_file():
         return None
@@ -221,6 +233,8 @@ def render(meta):
 
 
 def verify(meta=None):
+    if meta is not None and 'restored_from' in meta:
+        return verify_current(meta)
     if meta is None:
         current = active_review('53')
         if current is not None:
