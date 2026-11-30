@@ -73,3 +73,19 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 2facf3ca2eae8a920a3ad253cb9b05be, type: 3}
   - {fileID: 21300000, guid: 0ff97a280b7af28f2a5c6baa64f89d21, type: 3}
   shadow: {fileID: 21300000, guid: cf5abe9f212a9856db042312d02bf089, type: 3}
+  freeze: {fileID: 21300000, guid: a4f5f5ecd4b2acec988b1368c9c79ef3, type: 3}
+  burn:
+  - {fileID: 21300000, guid: 03fe7bfe6f9c63ca298adf1366180d61, type: 3}
+  - {fileID: 21300000, guid: 2bdf16f99c3f7c4afbcdd24a315a7958, type: 3}
+  - {fileID: 21300000, guid: 0f43e058dfedbb7ef9b67890f2fe9e74, type: 3}
+  - {fileID: 21300000, guid: e0cbb840c0579a4d0b322c5b188ec82a, type: 3}
+  linhOrnament:
+  - {fileID: 21300000, guid: d25aa5eff12575b80af02eded3a11de9, type: 3}
+  - {fileID: 21300000, guid: 32e44400c47187e33aee4ebd54972e87, type: 3}
+  - {fileID: 21300000, guid: a20b78ceae3f30eeeb26245f2c25ea57, type: 3}
+  - {fileID: 21300000, guid: 310431b2e864e393286cc0082e77facf, type: 3}
+  rangedSpark:
+  - {fileID: 21300000, guid: 46cf366899fe14dc68ed2defa9df01de, type: 3}
+  - {fileID: 21300000, guid: 121c416090a46670c9c7fc6022896585, type: 3}
+  - {fileID: 21300000, guid: 751768e3f0f84b754a9ac8c63585e3ca, type: 3}
+  - {fileID: 21300000, guid: 60d8cd352b0a9b18598fd76424c07f52, type: 3}

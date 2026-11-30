@@ -71,8 +71,8 @@ namespace HuyenLo.ProbeTests
             }
         }
 
-        private void Intent(BambooProbeMotor actor, bool press = false, bool held = false, bool release = false, bool drop = false, float move = 0)
-            => actor.SubmitIntent(move, press, held, release, drop);
+        private void Intent(BambooProbeMotor actor, bool press = false, bool held = false, bool release = false, float move = 0)
+            => actor.SubmitIntent(move, press, held, release);
 
         private float JumpApex(BambooProbeMotor actor, int holdTicks, int secondPress = -1)
         {
@@ -330,19 +330,22 @@ namespace HuyenLo.ProbeTests
         }
 
         [Test]
-        public void ReferenceNaturalTopAllowsUpwardJumpButNotDrop()
+        public void OneWayAllowsJumpFromBelowAndHoldsUntilWalkingOffTheEdge()
         {
-            var platform = Floor(3, true);
-            platform.gameObject.AddComponent<BambooProbeSurface>();
-            var actor = Actor(new Vector2(0, 3.05f));
+            Floor();
+            var upper = Floor(1.5f, true);
+            upper.size = new Vector2(3, upper.size.y);
+            var actor = Actor(new Vector2(0, .05f));
             Tick(10);
-            Intent(actor, drop: true);
-            Tick(10);
-            Assert.That(actor.transform.position.y, Is.EqualTo(3).Within(.03f));
-            Assert.That(actor.IgnoredSupport, Is.Null);
-            Intent(actor, press: true, held: true, drop: true);
-            Tick();
-            Assert.That(actor.JumpCount, Is.EqualTo(1));
+            JumpApex(actor, 2);
+            Tick(35);
+            Assert.That(actor.Grounded, Is.True);
+            Assert.That(actor.Position.y, Is.EqualTo(1.5f).Within(.03f));
+            Intent(actor, move: 1);
+            Tick(30);
+            Intent(actor);
+            Tick(35);
+            Assert.That(actor.Position.y, Is.EqualTo(0).Within(.03f));
         }
 
         [Test]
@@ -380,59 +383,6 @@ namespace HuyenLo.ProbeTests
             Tick(6);
             Assert.That(actor.JumpCount, Is.EqualTo(1), "Buffered edge should start once at landing");
             Assert.That(actor.ExtensionCount, Is.Zero, "Hold clock starts at accepted launch");
-        }
-
-        [Test]
-        public void DropOnSolidDoesNotBlockJump()
-        {
-            Floor();
-            var actor = Actor(new Vector2(0, .05f));
-            Tick(10);
-            Intent(actor, press: true, held: true, drop: true);
-            Tick();
-            Assert.That(actor.JumpCount, Is.EqualTo(1));
-            Assert.That(actor.IgnoredSupport, Is.Null);
-        }
-
-        [Test]
-        public void DropWinsOnOneWayAndOnlyIgnoresCurrentActorSupportPair()
-        {
-            var upper = Floor(3, true);
-            var lower = Floor(0, true);
-            Floor(-2);
-            var actor = Actor(new Vector2(-1, 3.05f));
-            var other = Actor(new Vector2(1, 3.05f));
-            Tick(10);
-            Assert.That(actor.Grounded, Is.True);
-            Intent(actor, press: true, held: true, drop: true);
-            Tick();
-            Assert.That(actor.JumpCount, Is.Zero);
-            Assert.That(actor.IgnoredSupport, Is.EqualTo(upper));
-            Assert.That(Physics2D.GetIgnoreCollision(other.GetComponent<Collider2D>(), upper), Is.False);
-            Tick(70);
-            Assert.That(actor.transform.position.y, Is.EqualTo(0).Within(.03f), "One edge must not drop through the next platform");
-            Assert.That(other.transform.position.y, Is.EqualTo(3).Within(.03f));
-            Assert.That(actor.IgnoredSupport, Is.Null);
-            Assert.That(Physics2D.GetIgnoreCollision(actor.GetComponent<Collider2D>(), upper), Is.False);
-            Assert.That(Physics2D.GetIgnoreCollision(actor.GetComponent<Collider2D>(), lower), Is.False);
-        }
-
-        [Test]
-        public void ResetAndDisableRestoreIgnoredCollision()
-        {
-            var platform = Floor(3, true);
-            var actor = Actor(new Vector2(0, 3.05f));
-            Tick(10);
-            Intent(actor, drop: true);
-            Tick();
-            Assert.That(actor.IgnoredSupport, Is.Not.Null);
-            actor.ResetProbe(new Vector2(0, 3.05f));
-            Assert.That(Physics2D.GetIgnoreCollision(actor.GetComponent<Collider2D>(), platform), Is.False);
-            Tick(10);
-            Intent(actor, drop: true);
-            Tick();
-            actor.gameObject.SetActive(false);
-            Assert.That(Physics2D.GetIgnoreCollision(actor.GetComponent<Collider2D>(), platform), Is.False);
         }
 
         [Test]

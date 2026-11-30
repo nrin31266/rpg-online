@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e6b9264c600230a6a45d9a1a691822e, type: 3}
+  m_Name: Mob_0
+  m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeMobDefinition
+  id: arena-0
+  displayName: "B\xF9 Nh\xECn R\u01A1m / B\xF9 Nh\xECn Luy\u1EC7n V\xF5"
+  poses:
+  - {fileID: -377644462, guid: 53d16d49c8c2a17cd94a961cf37f1833, type: 3}
+  - {fileID: 889079535, guid: 53d16d49c8c2a17cd94a961cf37f1833, type: 3}
+  - {fileID: 1656225384, guid: 53d16d49c8c2a17cd94a961cf37f1833, type: 3}
+  idle: 00000000
+  move: 00000000
+  attack: 00000000
+  reaction: 1
+  level: 1
+  boss: 0
+  dummy: 1
+  projectile: 0
+  flying: 0
+  rangedBodies: []
+  targetEffects: []
+  visualScale: 1
+  effectOffsetX: -1.5
+  sampleSeconds: 0.1
+  idleSeconds: 0.5
+  statusSize: {x: 0.8958333, y: 1.2916666}

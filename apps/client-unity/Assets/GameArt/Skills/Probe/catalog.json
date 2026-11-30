@@ -2945,23 +2945,51 @@
           "outfits": [
             {
               "id": "vo-phuc",
-              "draws": [],
-              "hand": false
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 84,
+                  "y": 122,
+                  "order": 230
+                }
+              ],
+              "hand": true
             },
             {
               "id": "hac-giap",
-              "draws": [],
-              "hand": false
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 83,
+                  "y": 124,
+                  "order": 230
+                }
+              ],
+              "hand": true
             },
             {
               "id": "xich-diem",
-              "draws": [],
-              "hand": false
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 85,
+                  "y": 125,
+                  "order": 230
+                }
+              ],
+              "hand": true
             },
             {
               "id": "kim-long",
-              "draws": [],
-              "hand": false
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 85,
+                  "y": 123,
+                  "order": 230
+                }
+              ],
+              "hand": true
             }
           ]
         },
@@ -2989,23 +3017,51 @@
           "outfits": [
             {
               "id": "vo-phuc",
-              "draws": [],
-              "hand": false
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 78,
+                  "y": 90,
+                  "order": 230
+                }
+              ],
+              "hand": true
             },
             {
               "id": "hac-giap",
-              "draws": [],
-              "hand": false
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 78,
+                  "y": 94,
+                  "order": 230
+                }
+              ],
+              "hand": true
             },
             {
               "id": "xich-diem",
-              "draws": [],
-              "hand": false
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 75,
+                  "y": 96,
+                  "order": 230
+                }
+              ],
+              "hand": true
             },
             {
               "id": "kim-long",
-              "draws": [],
-              "hand": false
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 77,
+                  "y": 91,
+                  "order": 230
+                }
+              ],
+              "hand": true
             }
           ]
         },
@@ -3033,23 +3089,51 @@
           "outfits": [
             {
               "id": "vo-phuc",
-              "draws": [],
-              "hand": false
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 78,
+                  "y": 90,
+                  "order": 230
+                }
+              ],
+              "hand": true
             },
             {
               "id": "hac-giap",
-              "draws": [],
-              "hand": false
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 78,
+                  "y": 94,
+                  "order": 230
+                }
+              ],
+              "hand": true
             },
             {
               "id": "xich-diem",
-              "draws": [],
-              "hand": false
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 75,
+                  "y": 96,
+                  "order": 230
+                }
+              ],
+              "hand": true
             },
             {
               "id": "kim-long",
-              "draws": [],
-              "hand": false
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 77,
+                  "y": 91,
+                  "order": 230
+                }
+              ],
+              "hand": true
             }
           ]
         },
@@ -3085,23 +3169,51 @@
           "outfits": [
             {
               "id": "vo-phuc",
-              "draws": [],
-              "hand": false
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 77,
+                  "y": 97,
+                  "order": 230
+                }
+              ],
+              "hand": true
             },
             {
               "id": "hac-giap",
-              "draws": [],
-              "hand": false
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 81,
+                  "y": 96,
+                  "order": 230
+                }
+              ],
+              "hand": true
             },
             {
               "id": "xich-diem",
-              "draws": [],
-              "hand": false
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 78,
+                  "y": 99,
+                  "order": 230
+                }
+              ],
+              "hand": true
             },
             {
               "id": "kim-long",
-              "draws": [],
-              "hand": false
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 81,
+                  "y": 94,
+                  "order": 230
+                }
+              ],
+              "hand": true
             }
           ]
         },
@@ -3145,22 +3257,50 @@
           "outfits": [
             {
               "id": "vo-phuc",
-              "draws": [],
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 85,
+                  "y": 123,
+                  "order": 230
+                }
+              ],
               "hand": false
             },
             {
               "id": "hac-giap",
-              "draws": [],
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 87,
+                  "y": 122,
+                  "order": 230
+                }
+              ],
               "hand": false
             },
             {
               "id": "xich-diem",
-              "draws": [],
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 83,
+                  "y": 121,
+                  "order": 230
+                }
+              ],
               "hand": false
             },
             {
               "id": "kim-long",
-              "draws": [],
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 89,
+                  "y": 119,
+                  "order": 230
+                }
+              ],
               "hand": false
             }
           ]
@@ -3205,22 +3345,50 @@
           "outfits": [
             {
               "id": "vo-phuc",
-              "draws": [],
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 85,
+                  "y": 123,
+                  "order": 230
+                }
+              ],
               "hand": false
             },
             {
               "id": "hac-giap",
-              "draws": [],
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 87,
+                  "y": 122,
+                  "order": 230
+                }
+              ],
               "hand": false
             },
             {
               "id": "xich-diem",
-              "draws": [],
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 83,
+                  "y": 121,
+                  "order": 230
+                }
+              ],
               "hand": false
             },
             {
               "id": "kim-long",
-              "draws": [],
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 89,
+                  "y": 119,
+                  "order": 230
+                }
+              ],
               "hand": false
             }
           ]
@@ -3265,22 +3433,50 @@
           "outfits": [
             {
               "id": "vo-phuc",
-              "draws": [],
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 85,
+                  "y": 123,
+                  "order": 230
+                }
+              ],
               "hand": false
             },
             {
               "id": "hac-giap",
-              "draws": [],
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 87,
+                  "y": 122,
+                  "order": 230
+                }
+              ],
               "hand": false
             },
             {
               "id": "xich-diem",
-              "draws": [],
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 83,
+                  "y": 121,
+                  "order": 230
+                }
+              ],
               "hand": false
             },
             {
               "id": "kim-long",
-              "draws": [],
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 89,
+                  "y": 119,
+                  "order": 230
+                }
+              ],
               "hand": false
             }
           ]
@@ -3333,22 +3529,50 @@
           "outfits": [
             {
               "id": "vo-phuc",
-              "draws": [],
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 85,
+                  "y": 123,
+                  "order": 230
+                }
+              ],
               "hand": false
             },
             {
               "id": "hac-giap",
-              "draws": [],
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 87,
+                  "y": 122,
+                  "order": 230
+                }
+              ],
               "hand": false
             },
             {
               "id": "xich-diem",
-              "draws": [],
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 83,
+                  "y": 121,
+                  "order": 230
+                }
+              ],
               "hand": false
             },
             {
               "id": "kim-long",
-              "draws": [],
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 89,
+                  "y": 119,
+                  "order": 230
+                }
+              ],
               "hand": false
             }
           ]
@@ -3401,22 +3625,50 @@
           "outfits": [
             {
               "id": "vo-phuc",
-              "draws": [],
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 85,
+                  "y": 123,
+                  "order": 230
+                }
+              ],
               "hand": false
             },
             {
               "id": "hac-giap",
-              "draws": [],
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 87,
+                  "y": 122,
+                  "order": 230
+                }
+              ],
               "hand": false
             },
             {
               "id": "xich-diem",
-              "draws": [],
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 83,
+                  "y": 121,
+                  "order": 230
+                }
+              ],
               "hand": false
             },
             {
               "id": "kim-long",
-              "draws": [],
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 89,
+                  "y": 119,
+                  "order": 230
+                }
+              ],
               "hand": false
             }
           ]
@@ -3469,22 +3721,50 @@
           "outfits": [
             {
               "id": "vo-phuc",
-              "draws": [],
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 64,
+                  "y": 116,
+                  "order": 230
+                }
+              ],
               "hand": false
             },
             {
               "id": "hac-giap",
-              "draws": [],
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 69,
+                  "y": 119,
+                  "order": 230
+                }
+              ],
               "hand": false
             },
             {
               "id": "xich-diem",
-              "draws": [],
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 68,
+                  "y": 119,
+                  "order": 230
+                }
+              ],
               "hand": false
             },
             {
               "id": "kim-long",
-              "draws": [],
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 65,
+                  "y": 119,
+                  "order": 230
+                }
+              ],
               "hand": false
             }
           ]
@@ -3835,23 +4115,51 @@
           "outfits": [
             {
               "id": "vo-phuc",
-              "draws": [],
-              "hand": false
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 97,
+                  "y": 108,
+                  "order": 230
+                }
+              ],
+              "hand": true
             },
             {
               "id": "hac-giap",
-              "draws": [],
-              "hand": false
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 98,
+                  "y": 105,
+                  "order": 230
+                }
+              ],
+              "hand": true
             },
             {
               "id": "xich-diem",
-              "draws": [],
-              "hand": false
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 100,
+                  "y": 108,
+                  "order": 230
+                }
+              ],
+              "hand": true
             },
             {
               "id": "kim-long",
-              "draws": [],
-              "hand": false
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 102,
+                  "y": 106,
+                  "order": 230
+                }
+              ],
+              "hand": true
             }
           ]
         },
@@ -3879,23 +4187,51 @@
           "outfits": [
             {
               "id": "vo-phuc",
-              "draws": [],
-              "hand": false
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 97,
+                  "y": 108,
+                  "order": 230
+                }
+              ],
+              "hand": true
             },
             {
               "id": "hac-giap",
-              "draws": [],
-              "hand": false
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 98,
+                  "y": 105,
+                  "order": 230
+                }
+              ],
+              "hand": true
             },
             {
               "id": "xich-diem",
-              "draws": [],
-              "hand": false
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 100,
+                  "y": 108,
+                  "order": 230
+                }
+              ],
+              "hand": true
             },
             {
               "id": "kim-long",
-              "draws": [],
-              "hand": false
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 102,
+                  "y": 106,
+                  "order": 230
+                }
+              ],
+              "hand": true
             }
           ]
         },
@@ -3923,23 +4259,51 @@
           "outfits": [
             {
               "id": "vo-phuc",
-              "draws": [],
-              "hand": false
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 97,
+                  "y": 108,
+                  "order": 230
+                }
+              ],
+              "hand": true
             },
             {
               "id": "hac-giap",
-              "draws": [],
-              "hand": false
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 98,
+                  "y": 105,
+                  "order": 230
+                }
+              ],
+              "hand": true
             },
             {
               "id": "xich-diem",
-              "draws": [],
-              "hand": false
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 100,
+                  "y": 108,
+                  "order": 230
+                }
+              ],
+              "hand": true
             },
             {
               "id": "kim-long",
-              "draws": [],
-              "hand": false
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 102,
+                  "y": 106,
+                  "order": 230
+                }
+              ],
+              "hand": true
             }
           ]
         },
@@ -3967,23 +4331,51 @@
           "outfits": [
             {
               "id": "vo-phuc",
-              "draws": [],
-              "hand": false
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 97,
+                  "y": 108,
+                  "order": 230
+                }
+              ],
+              "hand": true
             },
             {
               "id": "hac-giap",
-              "draws": [],
-              "hand": false
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 98,
+                  "y": 105,
+                  "order": 230
+                }
+              ],
+              "hand": true
             },
             {
               "id": "xich-diem",
-              "draws": [],
-              "hand": false
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 100,
+                  "y": 108,
+                  "order": 230
+                }
+              ],
+              "hand": true
             },
             {
               "id": "kim-long",
-              "draws": [],
-              "hand": false
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 102,
+                  "y": 106,
+                  "order": 230
+                }
+              ],
+              "hand": true
             }
           ]
         },
@@ -4011,23 +4403,51 @@
           "outfits": [
             {
               "id": "vo-phuc",
-              "draws": [],
-              "hand": false
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 80,
+                  "y": 76,
+                  "order": 230
+                }
+              ],
+              "hand": true
             },
             {
               "id": "hac-giap",
-              "draws": [],
-              "hand": false
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 81,
+                  "y": 73,
+                  "order": 230
+                }
+              ],
+              "hand": true
             },
             {
               "id": "xich-diem",
-              "draws": [],
-              "hand": false
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 82,
+                  "y": 79,
+                  "order": 230
+                }
+              ],
+              "hand": true
             },
             {
               "id": "kim-long",
-              "draws": [],
-              "hand": false
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 85,
+                  "y": 74,
+                  "order": 230
+                }
+              ],
+              "hand": true
             }
           ]
         },
@@ -4047,23 +4467,51 @@
           "outfits": [
             {
               "id": "vo-phuc",
-              "draws": [],
-              "hand": false
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 80,
+                  "y": 76,
+                  "order": 230
+                }
+              ],
+              "hand": true
             },
             {
               "id": "hac-giap",
-              "draws": [],
-              "hand": false
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 81,
+                  "y": 73,
+                  "order": 230
+                }
+              ],
+              "hand": true
             },
             {
               "id": "xich-diem",
-              "draws": [],
-              "hand": false
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 82,
+                  "y": 79,
+                  "order": 230
+                }
+              ],
+              "hand": true
             },
             {
               "id": "kim-long",
-              "draws": [],
-              "hand": false
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 85,
+                  "y": 74,
+                  "order": 230
+                }
+              ],
+              "hand": true
             }
           ]
         },
@@ -4083,23 +4531,51 @@
           "outfits": [
             {
               "id": "vo-phuc",
-              "draws": [],
-              "hand": false
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 83,
+                  "y": 81,
+                  "order": 230
+                }
+              ],
+              "hand": true
             },
             {
               "id": "hac-giap",
-              "draws": [],
-              "hand": false
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 87,
+                  "y": 78,
+                  "order": 230
+                }
+              ],
+              "hand": true
             },
             {
               "id": "xich-diem",
-              "draws": [],
-              "hand": false
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 86,
+                  "y": 87,
+                  "order": 230
+                }
+              ],
+              "hand": true
             },
             {
               "id": "kim-long",
-              "draws": [],
-              "hand": false
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 88,
+                  "y": 80,
+                  "order": 230
+                }
+              ],
+              "hand": true
             }
           ]
         },
@@ -4143,22 +4619,50 @@
           "outfits": [
             {
               "id": "vo-phuc",
-              "draws": [],
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 89,
+                  "y": 98,
+                  "order": 230
+                }
+              ],
               "hand": false
             },
             {
               "id": "hac-giap",
-              "draws": [],
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 90,
+                  "y": 102,
+                  "order": 230
+                }
+              ],
               "hand": false
             },
             {
               "id": "xich-diem",
-              "draws": [],
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 87,
+                  "y": 105,
+                  "order": 230
+                }
+              ],
               "hand": false
             },
             {
               "id": "kim-long",
-              "draws": [],
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 91,
+                  "y": 100,
+                  "order": 230
+                }
+              ],
               "hand": false
             }
           ]
@@ -4211,22 +4715,50 @@
           "outfits": [
             {
               "id": "vo-phuc",
-              "draws": [],
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 89,
+                  "y": 98,
+                  "order": 230
+                }
+              ],
               "hand": false
             },
             {
               "id": "hac-giap",
-              "draws": [],
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 90,
+                  "y": 102,
+                  "order": 230
+                }
+              ],
               "hand": false
             },
             {
               "id": "xich-diem",
-              "draws": [],
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 87,
+                  "y": 105,
+                  "order": 230
+                }
+              ],
               "hand": false
             },
             {
               "id": "kim-long",
-              "draws": [],
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 91,
+                  "y": 100,
+                  "order": 230
+                }
+              ],
               "hand": false
             }
           ]
@@ -4263,22 +4795,50 @@
           "outfits": [
             {
               "id": "vo-phuc",
-              "draws": [],
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 89,
+                  "y": 98,
+                  "order": 230
+                }
+              ],
               "hand": false
             },
             {
               "id": "hac-giap",
-              "draws": [],
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 90,
+                  "y": 102,
+                  "order": 230
+                }
+              ],
               "hand": false
             },
             {
               "id": "xich-diem",
-              "draws": [],
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 87,
+                  "y": 105,
+                  "order": 230
+                }
+              ],
               "hand": false
             },
             {
               "id": "kim-long",
-              "draws": [],
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 91,
+                  "y": 100,
+                  "order": 230
+                }
+              ],
               "hand": false
             }
           ]
@@ -4315,22 +4875,50 @@
           "outfits": [
             {
               "id": "vo-phuc",
-              "draws": [],
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 89,
+                  "y": 98,
+                  "order": 230
+                }
+              ],
               "hand": false
             },
             {
               "id": "hac-giap",
-              "draws": [],
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 90,
+                  "y": 102,
+                  "order": 230
+                }
+              ],
               "hand": false
             },
             {
               "id": "xich-diem",
-              "draws": [],
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 87,
+                  "y": 105,
+                  "order": 230
+                }
+              ],
               "hand": false
             },
             {
               "id": "kim-long",
-              "draws": [],
+              "draws": [
+                {
+                  "sprite": 1,
+                  "x": 91,
+                  "y": 100,
+                  "order": 230
+                }
+              ],
               "hand": false
             }
           ]

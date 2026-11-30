@@ -1,5 +1,7 @@
 # Sân thử nhân vật — rừng trúc
 
+**Sân combat mới2026-11-30:** [Combat Arena](combat-arena-probe.md) là map demo duy nhất: skill gameplay qua E, normal1–4, Dummy3+2, Linh Biến hợp lệLv8+, một Boss141 cố định và đủ7 NPC. Bamboo/Majo và các ca kiểm phụ thuộc đã xóa theo yêu cầu; các mục bên dưới chỉ là record lịch sử, không phải hướng dẫn chạy hiện hành.
+
 **Thử hình skill — 2026-11-30:** bảy mẫu đã chọn có bảng icon dưới màn hình trong cả Bamboo/Majo: chọn đòn rồi **R / Thử hình**. Đổi hướng/đầu/bộ bằng điều khiển sẵn có; giữ input di chuyển/nhảy để soi trong world. Đây là rehearsal100ms/sample khớp GIF NSO đã chọn và bù nhìn mẫu, không gây damage/MP/status; CD thử lấy rank tối đa của SQL NSO local (0,30–0,50s), cho phép ra lại khi CD sẵn sàng; **E** vẫn chỉ combat cơ bản. Chỉ paint0/1/46/17 có Fly nguồn; các mẫu còn lại yêu cầu đứng đất. [Nguồn, cách import và giới hạn](../../art/non-map/skills/probe/README.md). Không thay delivery state của hệ skill production.
 
 Task 1–4 và sân quái Majo, ngày 2026-11-12.
@@ -39,7 +41,7 @@ Môi trường, kết quả và giới hạn nằm tại [record kiểm Task1](p
 
 ## Task 2 — full map, movement và DEV
 
-Mở [CharacterBambooMovement.unity](../../apps/client-unity/Assets/Probes/CharacterBamboo/CharacterBambooMovement.unity), Game View 16:9 rồi Play. Đây là full map NSO05 **Rừng trúc Utra**,80×16 ô,60×12u; camera có khoảng trống phía trên tới14u để thấy cú nhảy ở tầng cao. Scene Task1/crop vẫn giữ riêng để đối chiếu HVL–NSO Idle.
+Mở `CharacterBambooMovement.unity` (đã bỏ khỏi workspace), Game View 16:9 rồi Play. Đây là full map NSO05 **Rừng trúc Utra**,80×16 ô,60×12u; camera có khoảng trống phía trên tới14u để thấy cú nhảy ở tầng cao. Scene Task1/crop vẫn giữ riêng để đối chiếu HVL–NSO Idle.
 
 | Phím | Thao tác sân thử |
 | --- | --- |
@@ -119,7 +121,7 @@ Landed hit lên quái thường gây cú lùi authority0,1875u trong0,10s trong 
 
 ## Sân quái Rừng Majo — chốt2026-11-12
 
-Mở [CharacterMajoCombat.unity](../../apps/client-unity/Assets/Probes/CharacterBamboo/CharacterMajoCombat.unity), hoặc từ rừng trúc mở **DEV → Map/collider/điểm test → Chuyển tới Rừng Majo**; đi tới cổng trái rừng trúc cũng tải qua. Majo quay lại qua DEV hoặc vùng cổng phải gần nhà. Chuyển scene bất đồng bộ có bảng loading; không dịch toàn map ra xa trong cùng scene.
+Mở `CharacterMajoCombat.unity` (đã bỏ khỏi workspace), hoặc từ rừng trúc mở **DEV → Map/collider/điểm test → Chuyển tới Rừng Majo**; đi tới cổng trái rừng trúc cũng tải qua. Majo quay lại qua DEV hoặc vùng cổng phải gần nhà. Chuyển scene bất đồng bộ có bảng loading; không dịch toàn map ra xa trong cùng scene.
 
 Majo135 đủ110×15 ô,82,5×11,25u, camera bounds82,5×14u, cùng tỷ lệ PPU96/cell0,75/lens5,625u. Tilemap layer/collider đọc ma trận+atlas2 nguồn; không dùng ảnh panorama làm sàn. Collider giữ ngoại lệ NSO của probe; màu vàng/cyan/magenta dùng chung quy ước DEV. Nước hai frame nguồn,7,5 mẫu/s; chưa parallax. [Nguồn và công cụ author](../../art-source/maps/majo-probe/source.md).
 
