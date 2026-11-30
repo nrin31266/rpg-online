@@ -898,7 +898,7 @@ namespace HuyenLo.ProbeTests
             Assert.AreEqual(climbPosition,m.position);
         }
 
-        [Test] public void FlyingMobHoversAndFlapsWhileItsNextBiteIsOnCooldown()
+        [Test] public void FlyingMobPausesThenResumesItsFlightLaneBeforeNextBite()
         {
             arena.ChangeMob(3);combat.AIEnabled=true;
             var m=combat.Mobs[0];m.nextAttack=combat.Clock;m.engaged=true;
@@ -906,12 +906,13 @@ namespace HuyenLo.ProbeTests
             Advance(.02f);
             Assert.IsTrue(m.diving);
             float attack=m.actionAt, ready=m.nextAttack;
-            Advance(1.53f);
-            Assert.Greater(combat.Clock,m.flightRecoveryUntil);
+            Advance(.90f);
+            Assert.Greater(m.flightRecoveryUntil,combat.Clock);
+            Advance(m.flightRecoveryUntil-combat.Clock+.05f);
             var position=m.position;
             var facing=m.facing;
             var poses=new System.Collections.Generic.HashSet<int>();
-            for(int i=0;i<12;i++)
+            for(int i=0;i<4;i++)
             {
                 Advance(.04f);
                 Assert.AreEqual(position,m.position,"Hover should not slide around a stationary player");
@@ -919,9 +920,12 @@ namespace HuyenLo.ProbeTests
                 m.view.PresentCombat(m,combat.Clock,combat.Definition.mobLock);
                 poses.Add(m.view.CurrentPose);
             }
+            Advance(Mathf.Max(0,m.flightHoverUntil-combat.Clock)+.05f);
             Assert.Greater(poses.Count,1);
             Assert.AreEqual(attack,m.actionAt);
             Assert.AreEqual(ready,m.nextAttack);
+            Advance(.75f);
+            Assert.Greater(Vector2.Distance(m.position,position),.05f,"The NSO-like short pause should return to flight movement");
             Advance(ready-combat.Clock+.02f);
             Assert.IsTrue(m.diving);
             Assert.That(m.actionAt,Is.InRange(ready,ready+.02f));

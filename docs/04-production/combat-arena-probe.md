@@ -196,3 +196,9 @@ Ba ca tái hiện trên nền `bbc8d0d` cho thấy Ong đứng yên giữa các 
 Ong không vào Patrol khi đang trong recovery hold hoặc còn ở vùng cắn. Nó giữ X/Y và hướng bay, còn renderer chạy chu kỳ cánh. Khi mục tiêu rời vùng cắn, luồng Chase/Patrol/Return cũ vẫn được dùng.
 
 17/17 ca PlayMode liên quan qua trên Unity 6000.5.9f1/Linux batch mode, gồm cắn–leo, giữ tọa độ, đổi pose cánh và nhịp đòn sau. XML ở `artifacts/combat-arena/revision-18/verified.xml`. Chưa đo FPS standalone hoặc thử Dedicated.
+
+## Revision 19 — nghỉ ngắn rồi bay lại
+
+Đối chiếu lại `nameDK` cho thấy type 4 có state bay chạy ngang/dọc, xen state nghỉ ngắn 10–19 tick rồi quay lại bay. Arena giữ Ong tại chỗ trong recovery 0,65s và khoảng nghỉ ngắn này, sau đó trả về lane bay trước đòn kế tiếp. F3 hiển thị thời gian còn lại trước khi bay lại.
+
+Kiểm lại smoke bay và combat sau thay đổi, **3/3 ca PlayMode** qua trên Unity 6000.5.9f1/Linux. XML ở `artifacts/combat-arena/revision-19/smoke.xml`. Chưa đo FPS standalone hoặc thử Dedicated.

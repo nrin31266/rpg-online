@@ -92,6 +92,7 @@ namespace HuyenLo.Probes
             [NonSerialized] public Vector2 diveTarget;
             [NonSerialized] public float strikeX;
             [NonSerialized] public float flightRecoveryUntil;
+            [NonSerialized] public float flightHoverUntil;
             [NonSerialized] public float? groundApproachX;
             [NonSerialized] public string rangedReason;
         }
@@ -176,7 +177,7 @@ namespace HuyenLo.Probes
                 m.animationOffset = UnityEngine.Random.Range(0f, 2f);m.flightVerticalDirection=1;
                 m.flightTick=(i*7)%20;m.flightSpeedPhase=i%2;m.flightTickRemainder=0;
                 m.flight=null;
-                m.diving=false;m.flightRecoveryUntil=0;
+                m.diving=false;m.flightRecoveryUntil=0;m.flightHoverUntil=0;
                 m.engaged = false; m.unreachableSince = -1;
                 m.recoilLeft = 0;
                 m.view.ResetPreview();
@@ -386,7 +387,7 @@ namespace HuyenLo.Probes
                     m.hp = m.stats.hp; m.life++; m.previous = m.position = HomePosition(m); m.state = MobState.Idle;
                     m.nextAttack = clock + .5f;
                     m.hitAt = -100; m.recoilLeft = 0; m.engaged = false; m.unreachableSince = -1;
-                    m.diving=false;m.flightRecoveryUntil=0;
+                    m.diving=false;m.flightRecoveryUntil=0;m.flightHoverUntil=0;
                     ClearStatuses(m);
                     RestPatrol(m);
                 }
@@ -458,13 +459,15 @@ namespace HuyenLo.Probes
                     m.state=MobState.Idle;
                     if(m.diving)
                     {
-                        m.diving=false;m.flightRecoveryUntil=clock+.65f;
+                        m.diving=false;
+                        m.flightRecoveryUntil=clock+.65f;
+                        m.flightHoverUntil=m.flightRecoveryUntil+(10+m.flightTick%10)/30f;
                     }
                 }
                 else if (m.resolved) m.state = MobState.Recovery;
                 return;
             }
-            if(m.IsFlying && clock<m.flightRecoveryUntil) return;
+            if(m.IsFlying && (clock<m.flightRecoveryUntil || clock<m.flightHoverUntil)) return;
             m.groundApproachX = null;
             bool passive = (m.IsFlying?Vector2.Distance(PlayerCenter,Center(m))<=5:Mathf.Abs(motor.Position.y - m.home.y) <= .12f) &&
                 PlayerCenter.x >= Mathf.Max(m.walkX.x, m.home.x - 1.5f) - .625f &&
@@ -537,6 +540,7 @@ namespace HuyenLo.Probes
                     }
                     m.nextAttack = clock + m.stats.interval;
                 }
+                else if (m.IsFlying) Patrol(m,dt);
                 else if (afterRanged && !melee) RepositionAfterRanged(m, dt);
                 else if (!m.IsFlying && sameFloor && HasSight(Center(m), nearest)) Approach(m, dt);
             }

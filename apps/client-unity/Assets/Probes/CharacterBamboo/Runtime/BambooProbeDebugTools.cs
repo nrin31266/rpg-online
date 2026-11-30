@@ -59,7 +59,8 @@ namespace HuyenLo.Probes
                 string reason=active && mob.rangedReason!=null ? "\nĐòn xa gần nhất · "+mob.rangedReason : "";
                 string approach=active && mob.groundApproachX is float x
                     ? $"\nĐiểm áp sát X {x:0.00}u" : "";
-                return $"{mob.stats.id} · {mob.state}{attack}\nĐòn sau {Mathf.Max(0,mob.nextAttack-combat.Clock):0.00}s"+approach+reason;
+                string flight=mob.IsFlying && active ? $"\nBay lại sau {Mathf.Max(0,mob.flightHoverUntil-combat.Clock):0.00}s" : "";
+                return $"{mob.stats.id} · {mob.state}{attack}\nĐòn sau {Mathf.Max(0,mob.nextAttack-combat.Clock):0.00}s"+approach+reason+flight;
             }
         }
         private static readonly Color[] MobBarColors = { new Color(1, .28f, .45f), new Color(.12f, .9f, 1), new Color(1, .8f, .08f) };
