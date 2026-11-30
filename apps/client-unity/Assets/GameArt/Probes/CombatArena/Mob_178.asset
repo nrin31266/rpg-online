@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e6b9264c600230a6a45d9a1a691822e, type: 3}
+  m_Name: Mob_178
+  m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeMobDefinition
+  id: arena-178
+  displayName: "S\u01B0\u01A1ng Lang"
+  poses:
+  - {fileID: 812697877, guid: 6f5355318bd7fd52695ee7a44583ede0, type: 3}
+  - {fileID: -1714102349, guid: 6f5355318bd7fd52695ee7a44583ede0, type: 3}
+  - {fileID: -1804402042, guid: 6f5355318bd7fd52695ee7a44583ede0, type: 3}
+  - {fileID: 795847898, guid: 6f5355318bd7fd52695ee7a44583ede0, type: 3}
+  - {fileID: 1149314197, guid: 6f5355318bd7fd52695ee7a44583ede0, type: 3}
+  idle: 00000000
+  move: 010000000200000003000000
+  attack: 01000000010000000000000000000000
+  reaction: 4
+  level: 4
+  boss: 0
+  dummy: 0
+  projectile: 1
+  flying: 0
+  rangedBodies: []
+  targetEffects: []
+  visualScale: 1
+  effectOffsetX: -1.5
+  sampleSeconds: 0.1
+  idleSeconds: 0.5
+  statusSize: {x: 1.4479166, y: 0.8125}

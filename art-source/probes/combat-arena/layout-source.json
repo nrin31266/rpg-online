@@ -1,0 +1,291 @@
+{
+  "source": "research/SRC NSOACE FIX/Data/Img/Map/3/tile/1.png",
+  "reusedUnityTexture": "Assets/GameArt/Environment/Bamboo/tiles.png",
+  "referenceMap": "058-san-sau-den-orochi",
+  "sourceLayoutSha256": "2637f79e781e21c539a306f2e1cf4057dd199f65e3584fa5fc6df4f747be0911",
+  "referenceImage": "art-source/references/nso/maps/originals/058-san-sau-den-orochi.png",
+  "design": "Map058 keeps layered native trees, a short west fall and a sky-fed east fall. The bridge meets both shallow channel banks level. Rope decks hang from above the view.",
+  "density": 3,
+  "ppu": 96,
+  "borrowed-demo": true,
+  "newTileIds": [
+    1,
+    2,
+    4,
+    5,
+    8,
+    9,
+    10,
+    11,
+    15,
+    16,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    54,
+    55,
+    66,
+    69,
+    91,
+    93,
+    95,
+    96,
+    97,
+    98,
+    99,
+    120
+  ],
+  "worldLength": 126,
+  "newGroups": [
+    "Roof",
+    "Suspended",
+    "ShallowWest",
+    "WaterBridge",
+    "TerraceLow",
+    "TerraceMid",
+    "TerraceTop",
+    "ShallowEast",
+    "GroveFloor"
+  ],
+  "additionalReusedUnityTexture": "Assets/GameArt/Environment/Majo/tiles.png",
+  "additionalTileIds": [
+    7,
+    24,
+    53,
+    55,
+    93,
+    127
+  ],
+  "vineSpriteCrop": {
+    "sourceTile": 53,
+    "atlas": 2,
+    "x": 24,
+    "yInset": 1,
+    "width": 20,
+    "height": 70,
+    "verticalFit": 1.0285714285714285,
+    "reason": "Avoid neighboring atlas-row bleeding into transparent hangers; reuse original texture."
+  },
+  "bridge": {
+    "waterX": [
+      78,
+      94.5
+    ],
+    "deckX": [
+      78,
+      94.5
+    ],
+    "top": 3.75,
+    "bottom": 2.25,
+    "surface": 2.6875,
+    "referenceMap": "030-suoi-akagi (thin deck/vines), 032-lang-chai (timber piers)",
+    "depth": "shallow slowdown only",
+    "underDeckCheckpoint": [
+      91.5,
+      2.3
+    ]
+  },
+  "regions": {
+    "Regular_1": [
+      25,
+      29.5,
+      3
+    ],
+    "Regular_2": [
+      34,
+      41,
+      2.25
+    ],
+    "Regular_3": [
+      53,
+      57.5,
+      6
+    ],
+    "Regular_4": [
+      60,
+      66.25,
+      3.75
+    ],
+    "TrainingMain": [
+      16.5,
+      20.5,
+      2.25
+    ],
+    "TrainingSide": [
+      21.5,
+      23.5,
+      2.25
+    ],
+    "LinhBien": [
+      70,
+      74,
+      3
+    ],
+    "Boss141": [
+      111.5,
+      125.5,
+      3
+    ],
+    "Roof": [
+      34,
+      42.5,
+      7.5
+    ],
+    "Suspended": [
+      97.5,
+      104.5,
+      5.25
+    ],
+    "WaterBridge": [
+      82.5,
+      90.5,
+      3.75
+    ],
+    "TerraceLow": [
+      55.75,
+      58.75,
+      2.25
+    ],
+    "TerraceMid": [
+      54.25,
+      57.5,
+      3.75
+    ],
+    "TerraceTop": [
+      59,
+      60.5,
+      6
+    ],
+    "ShallowWest": [
+      55.75,
+      59.25,
+      0.75
+    ],
+    "ShallowEast": [
+      62,
+      65.75,
+      0.75
+    ],
+    "GroveFloor": [
+      99,
+      104,
+      3
+    ]
+  },
+  "structuralReferences": [
+    {
+      "map": 30,
+      "layoutSha256": "a5717e2580603fe90aa9fb2754386e9e2a9a656b8b36dd921874bf97b9d6a795"
+    },
+    {
+      "map": 32,
+      "layoutSha256": "5b99dc049b358111f0fa01fbe1d6b19fee30b298895423b0a2e13601db6938c2"
+    },
+    {
+      "map": 58,
+      "layoutSha256": "2637f79e781e21c539a306f2e1cf4057dd199f65e3584fa5fc6df4f747be0911"
+    }
+  ],
+  "revision": 11,
+  "sourceMatrix": "map058.json",
+  "sourceRegionX": [
+    30,
+    77.25
+  ],
+  "waterfall": {
+    "source": "art-source/references/nso/maps/assets/tiles/wtf.png",
+    "sha256": "8728f7a2b38faa855de8ed506a5b59f948d94caa96b096d9f3f4d483523a43d1",
+    "unity": "Assets/GameArt/Probes/CombatArena/Map058Waterfall.png"
+  },
+  "boundaryEdits": [
+    "Open source ends and join to nearby ground and bridge",
+    "Keep the original layered crowns, close the top-row clipping with native foliage, and remove the partial tree at the far-right stitch.",
+    "Use one continuous outer stone strip, source crate fill becomes earth",
+    "West lip is one cell lower. East fall begins above the view. Both continue behind native waves."
+  ],
+  "houseSubstitutions": {
+    "78/79": 55,
+    "88/89/90": 69,
+    "57/80..86": 99,
+    "100": "removed",
+    "109": "atlas2/93"
+  },
+  "outerStrip": {
+    "atlas": 2,
+    "tile": 127,
+    "widthCells": 168,
+    "y": -1,
+    "sourceRect": [
+      0,
+      0,
+      72,
+      36
+    ],
+    "heightWorld": 0.375,
+    "visible": "overview only"
+  },
+  "map058Water": {
+    "shallowX": [
+      50.25,
+      72
+    ],
+    "floorY": 0.75,
+    "sourceTile": 19,
+    "earthUnderlay": 22,
+    "waterfallUnderlay": "wtf.png",
+    "fallLipY": {
+      "west": 5.25,
+      "east": "above view"
+    }
+  },
+  "wave": {
+    "source": "art-source/references/nso/maps/assets/tiles/wts.png",
+    "unity": "Assets/GameArt/Environment/Bamboo/wts.png",
+    "sha256": "8baf4f620b2e0a04a0fee74a7eb9290424586436657b8cddda645d791ce63188"
+  },
+  "suspendedDecks": [
+    {
+      "x": [
+        96,
+        106.5
+      ],
+      "top": 5.25
+    },
+    {
+      "x": [
+        99.75,
+        105
+      ],
+      "top": 6.75
+    },
+    {
+      "x": [
+        102.75,
+        108.75
+      ],
+      "top": 8.25
+    }
+  ],
+  "normalSlotSpacing": 1.6,
+  "trainingSlotSpacing": 1.25
+}

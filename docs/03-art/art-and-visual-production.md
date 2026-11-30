@@ -595,6 +595,8 @@ World đã đổi tên Lv16 thành Xích Nham Lực Sĩ, giữ cơ thể lực s
 
 Chase/Return có thể chung Move; Hit dùng pose phản ứng ngắn khi Idle/Move, giữ current action khi đang đánh. Review đã tách pose chết khỏi Move Sói178, chỉnh viền atlas, sửa mapping Ong134 và báo mapping sai/thiếu203/204; giữ PNG nguồn và finding riêng, không port nguyên bảng sang Unity.
 
+**Chốt2026-11-30 cho sân thử:** Bù Nhìn dùng cùng motion chết bật lên/nảy một lần/rơi khỏi hình như normal, dùng raster Hit hiện có; bỏ riêng tư thế nằm đứng yên. Motion chỉ đọc death clock, không sửa HP60/respawn25s, identity hoặc quy tắc không có Linh Biến. Bỏng/Đóng Băng vẫn dùng đúng PNG NSO density3; được fit scale có giới hạn theo silhouette artwork Huyền Lộ để đọc rõ, không scale logical range. Tên Cung xuất phát tại giữa bow đã fit và hướng vào giữa thân hình thật, kể cả quái thấp; center trình diễn độc lập logical combat center. Cung S2/S3 dùng pose Fly Cung nhập môn khi thiếu Fly riêng, giữ projectile/VFX đúng skill; xem [audit và fitting sân](../../art-source/probes/combat-arena/nso-audit.md).
+
 **Normal mob production direction — ART PROBE/TUNABLE:** bắt đầu bằng khoảng **5–8 unique BODY rasters** cho một visual rig đại diện, ưu tiên readability/timing/feedback. Đây không budget lock hoặc acceptance cap, không tổng cộng máy móc từng state: Idle/Move/Recovery/Death có thể reuse cùng raster. Pose cần đọc khác có thể dùng hold/offset/cue; thiếu silhouette hoặc anticipation thì thêm đúng pose thiếu.
 
 Không đánh giá chất lượng bằng số PNG, không áp target này lên Boss.
@@ -889,7 +891,7 @@ Kiểm silhouette/telegraph ở camera thật trước tăng số bãi.
 
 - Đất/đá là khối solid có cap, fill, vách, đáy/bóng và góc khép kín; bậc nối thành nền dày, không dải đất lơ lửng hoặc natural OneWay.
 - Mặt chơi chỉ ngang/đứng; mái/cành/núi nền được chéo nhưng không tạo playable ramp, triangle hoặc collider nghiêng.
-- OneWay chỉ là kết cấu nhẹ: ván/giàn/ban công có khoảng trống và dầm/dây đỡ rõ. Không gợi đường leo bằng ladder/rope/vine/pole/wall; traversal vẫn Jump/Fall/DropThrough.
+- OneWay chỉ là kết cấu nhẹ: ván/giàn/ban công có khoảng trống và dầm/dây đỡ rõ. Không gợi đường leo bằng ladder/rope/vine/pole/wall; traversal dùng Jump và rơi ở mép sàn.
 
 ### Bốn grammar địa hình/cảnh — cách ghép khối và tuyến chơi, có thể trộn trong một map
 
@@ -906,7 +908,7 @@ Kiểm silhouette/telegraph ở camera thật trước tăng số bãi.
 | --- | --- | --- |
 | Solid ground | Mặt trên cap liên tục, khối fill có trọng lượng, edge đậm hơn background | Solid, không đổi một tile giống hệt thành pass-through tùy chỗ |
 | Cliff/step | Mép/corner khép, mặt đứng tách mặt trên; cao độ theo block rõ | Step thật, không trang trí gờ nhỏ khiến tưởng đứng được |
-| One-way/platform | Kết cấu mỏng có khoảng trống dưới và support rõ; khác đất/đá solid | Chỉ structural one-way, DropThrough riêng actor; hint lấy glyph binding đang thử |
+| One-way/platform | Kết cấu mỏng có khoảng trống dưới và support rõ; khác đất/đá solid | Chỉ structural one-way, có lối nhảy lên và lối xuống ở mép |
 | Pass-through prop | Ít contrast/outline khép, chân không nối solid cap; texture nền | Không collider; tránh rock foreground đậm cùng hình rock solid |
 | Overpass/cầu | Sàn trên rõ, khoảng đi dưới có chiều cao và route hai đầu; cột không giả blocked tunnel | Có surface trên + đường dưới nếu author; không cần hệ depth lane mới |
 | Background | Saturation/contrast thấp, silhouette mềm, không cap standable | Không physics; rìa background không trùng rìa ground |
@@ -945,7 +947,7 @@ Phế tích lớn có nhiều sàn/cầu/cổng, spawn và combat cần **bảng
 
 Collider đề xuất: vài rectangle/edge được làm sạch trên physics root, solid nền + one-way sàn riêng; trang trí khung cửa/cột/vòm sau/trước không collider nếu route không cần. Giữ landing lip khớp mặt pixel, loại khe collider làm chân mắc.
 
-Ground tile tiếp tục Composite Operation Merge; one-way dùng PlatformEffector2D và drop-through theo actor hiện hành. [Nguồn Unity — TilemapCollider2D](https://docs.unity3d.com/6000.3/Documentation/Manual/tilemaps/work-with-tilemaps/tilemap-collider-2d-reference.html), [PlatformEffector2D](https://docs.unity3d.com/6000.3/Documentation/Manual/2d-physics/effectors/platform-effector-2d-reference.html).
+Ground tile tiếp tục Composite Operation Merge; one-way dùng PlatformEffector2D cho nhảy xuyên từ dưới và đáp từ trên. [Nguồn Unity — TilemapCollider2D](https://docs.unity3d.com/6000.3/Documentation/Manual/tilemaps/work-with-tilemaps/tilemap-collider-2d-reference.html), [PlatformEffector2D](https://docs.unity3d.com/6000.3/Documentation/Manual/2d-physics/effectors/platform-effector-2d-reference.html).
 
 Ground mob chỉ đi trong HomeRegion/WalkRegion/SurfaceId đã author. Mép không có nền nối thì quay đầu, không tự rơi/jump/drop; hai terrace chỉ nối AI nếu có đường đất trực giao liên tục thật. Route player phải jump/drop không tự là route mob. Passive aggro ưu tiên ngữ cảnh local có đường tiếp cận hoặc đánh xa hợp lệ; hostile hit ngoài aggro vẫn wake/threat, chỉ báo động cùng SpawnGroup.
 
@@ -955,7 +957,7 @@ Roster đánh xa đã chốt; LoS A/B, exact range/vertical/timing, grace/Return
 
 Mini kit giả định gỗ gồm bridge-floor3 +roof3 +support2 +wall/arch2 =**10 logical modules**, **8 hình** nếu hai cặp cap trái/phải thật sự mirror được. Nếu motif không đối xứng thì 10 hình. Đây là ví dụ derivation, không bắt phải có đủ roof trên mọi map; stone kit có thể dùng terrain hoặc một bộ cap/mid/support riêng sau route test. Landmark độc nhất không ép thành kit mười loại chỉ để “modular”.
 
-Test một công trình: lower lane và upper standable surface, một spawn đúng platform, đường tiếp cận Kiếm, so LoS A/B qua solid roof với cue đọc được, mob Return không mắc cột, người drop-through không làm người khác rơi. Khoảng trống Boss15 u TEST và telegraph tránh bị mặt sàn foreground che.
+Test một công trình: lower lane và upper standable surface, một spawn đúng platform, đường tiếp cận Kiếm, so LoS A/B qua solid roof với cue đọc được, mob Return không mắc cột, lối xuống từ mép sàn. Khoảng trống Boss15 u TEST và telegraph tránh bị mặt sàn foreground che.
 
 <a id="mock-map-ui"></a>
 
@@ -1026,7 +1028,7 @@ Chức năng phải nhận ra bằng dáng bao, props, biển và text; không x
 
 Khi modal enhance đang chờ ACK, work loop không được giả kết quả thành công.
 
-Q1 phải dẫn player qua khu dược → lò rèn → kho/nghỉ và đọc lối ra/về, không chỉ click ba người cạnh nhau. Q2 theo [mini journey đã duyệt](../01-design/quests-and-narrative.md#q2-journey): giá vật dụng/Vải Bọc Chuôi và đường về rõ, không ép Drop; Q3 nhận Khuyết Nhận Kiếm tại Bách Luyện, tới Dummy Yard rồi trả Bách Luyện. Q6 từ Lâm Bá tới Thanh Trúc Viện, player nói chuyện cả hai mentor, tự tháo Khuyết Nhận Kiếm, chọn một mentor rồi nhận/learn/equip/cast S1 và trả đúng mentor đó; reserved MP Potion/tutorial theo owner, **không yêu cầu dùng bình trước khi trả Q6**. Contextual QuickMP hint dùng UI/glyph hiện có khi thiếu MP thật, không animation/item/NPC mới. Hai khu mentor và yard phải nhìn ra route, không dàn Kiếm như default trước Cung. Q10/Q12 về Lâm Bá; Q11 Lâm Bá→Bách Luyện restoration theo direction, endpoint OPEN; không thêm NPC mới.
+Q1 phải dẫn player qua khu dược → lò rèn → kho/nghỉ và đọc lối ra/về, không chỉ click ba người cạnh nhau. Q2 theo [mini journey đã duyệt](../01-design/quests-and-narrative.md#q2-journey): giá vật dụng/Vải Bọc Chuôi và đường về qua các mép sàn rõ; Q3 nhận Khuyết Nhận Kiếm tại Bách Luyện, tới Dummy Yard rồi trả Bách Luyện. Q6 từ Lâm Bá tới Thanh Trúc Viện, player nói chuyện cả hai mentor, tự tháo Khuyết Nhận Kiếm, chọn một mentor rồi nhận/learn/equip/cast S1 và trả đúng mentor đó; reserved MP Potion/tutorial theo owner, **không yêu cầu dùng bình trước khi trả Q6**. Contextual QuickMP hint dùng UI/glyph hiện có khi thiếu MP thật, không animation/item/NPC mới. Hai khu mentor và yard phải nhìn ra route, không dàn Kiếm như default trước Cung. Q10/Q12 về Lâm Bá; Q11 Lâm Bá→Bách Luyện restoration theo direction, endpoint OPEN; không thêm NPC mới.
 
 Hội thoại nhận 1–3 câu, phản hồi ngắn ở bước giữa và một câu trả; tracker nêu **việc → khu vực/đường đi → NPC tiếp theo**. Text có giọng riêng vừa đủ, giữ fantasy Việt nhưng không lặp “ngươi/bổn tọa/linh căn” mọi câu. Player không thấy QuestId/counter nội bộ hay reward dạng debug. Marker/quest/service menu đọc committed state; UI không tự hoàn quest vì đã phát thoại.
 
@@ -1151,15 +1153,15 @@ Select khi pending/buffer/action đã chạy không đổi SkillId intent cũ; a
 
 Input/cancel/revalidate theo [Nhân vật và chiến đấu](../01-design/combat-and-character.md#pending-cast); Art hiện “Đang tiếp cận” hoặc lý do blocked/quá xa/chưa sẵn, không giả cast đã nhận trước validation/commit.
 
-**Điều hướng/input/readability:** ←/→ Move, ↑ Jump, ↓ DropThrough và 1/2/3 Select đã khóa theo design owner. PrimaryAction/QuickHP/QuickMP/Food/menu dùng semantic actions và glyph binding đang thử. E PrimaryAction,4/5 Potion,R Food,I menu chỉ là **PROPOSAL / TUNABLE DEFAULT**, không khóa phím; C/Q chưa được gán mechanic mới.
+**Điều hướng/input/readability:** ←/→ Move, ↑ Jump và 1/2/3 Select đã khóa theo design owner. PrimaryAction/QuickHP/QuickMP/Food/menu dùng semantic actions và glyph binding đang thử. E PrimaryAction,4/5 Potion,R Food,I menu chỉ là **PROPOSAL / TUNABLE DEFAULT**, không khóa phím; C/Q chưa được gán mechanic mới.
 
 EdgeExit thường dùng mũi tên vùng thoát + tên đích, không arch dịch chuyển hay Interact prompt.
 
-Huyền Môn/Arena có SpecialGate cue khác; marker NPC đủ thấy nơi nhận/trả, quest arrow xuyên map vẫn P1. Không bake key vào thoại/quest/ảnh; lời “nhảy/xuyên sàn/dùng Bình Linh lực” đi với glyph action hiện tại.
+Huyền Môn/Arena có SpecialGate cue khác; marker NPC đủ thấy nơi nhận/trả, quest arrow xuyên map vẫn P1. Không bake key vào thoại/quest/ảnh; lời “nhảy/dùng Bình Linh lực” đi với glyph action hiện tại.
 
 **RPG shell — preferred UX direction / PROPOSAL:** có thể hợp nhất Hành trang, Trang bị, Thuộc tính, Thông số, Kỹ năng và Nhiệm vụ trong một shell/menu action. Giữ đủ tám gear slots/preview, grid inventory, attributes/unspent, derived stats và keyboard access; exact shell/layout/menu binding I/C/Q còn OPEN. Navigate/Confirm/Back và Tab/Shift+Tab theo context UI, mouse gọi cùng command.
 
-Modal/chat giữ input: Move/Jump/DropThrough/Select/Execute không lọt gameplay; input mở modal không xác nhận tiếp trong cùng frame.
+Modal/chat giữ input: Move/Jump/Select/Execute không lọt gameplay; input mở modal không xác nhận tiếp trong cùng frame.
 
 **UI usability gate P11:** dùng kit panel/button/slot/tooltip/list hiện có để review ở tốc độ thường: tìm món/equip/bán sample không nhầm, nhận/trả quest và next action dễ hiểu, dismiss modal không lọt attack, pending approach có thể hủy rõ, locked skill/exit có reason; thử cả lỗi full bag/đầy HP/sai NPC.
 
@@ -1508,3 +1510,7 @@ Inventory60/60, quantity picker và total Buy/Sell; Split quantity+empty-slot, S
 Equipment details gọn ReqLv/Class với unmet đỏ nhẹ, stats dễ đọc/modest colors; comparison compact optional, không mặc định delta kép mọi stat.
 
 Composition theo [Master Pose Schema](#master-pose): Head Visual Set + Upper Visual Set + Lower Visual Set + Weapon Visual Set; Q3 Quần/Q4 Áo visible, Boots/Ring/Necklace/JadeCharm/SpiritSeal stat/icon; LeftRight/Idle3/4/RunJumpFallSide/AttackSide, Back/Hand, **26 Logical Timeline Samples LOCKED**. Không đổi one-main-action/VFX, SwordS2 dùng nguồn46 theo [bảng hình đã chọn](#six-skill-visual), BowS2 one release/ABC-ABA-AAA. Updated icon accounting là conditional bindings6, không6 bitmap mới và material Q11 exact vẫn OPEN.
+
+**Arena revision5 —2026-11-30:** Bỏng1013–1016 dùng bản density1 khớp atlasclient rồi upscale3×nearest vì ba ảnh density3 nguồn có nền đục sai alpha; Small290 giữdensity3 và fitting nhỏ hơn. CungS2 chuyển cả channel tinh thể/nổ xuống actual landed targets, caster chỉ giữ bow/charge riêng. SourceVFX giữ accepted origin/facing qua locomotion, không mirror với hướng chạy sau lock. Linh dùng HPbar lớn hơn và ornament1082/1084 nhẹ ở chân; reuse art không thêm status gameplay. Revision6 ghép nhà gỗ/cửa nan/mái ngói mộc bằng kit1, sàn mỏng treo dây leo theo Suối Akagi bằng kit2 và cầu phủ kín hai bờ sông có trụ theo Làng Chài; bậc đất đặc sát bờ. MapArena duy nhất126u,27slot. [Nguồn/audit và thông số](../../art-source/probes/combat-arena/nso-audit.md#revision5--ảnh-nguồn-khóa-action-và-sân-mở-rộng).
+
+**Arena revision7 —2026-11-30:** ghép nguyên ma trận/tỷ lệ nhà của nguồn058, thay phần tự xếp bậc/nhà hộp; đổi tường đỏ/cửa kính/đèn chữ sang gỗ/cửa nan và mở biên nối các tuyến hiện tại. Nhiều mặt đứng gốc cùngX được giữ riêng; ngoại lệ so sánh địa hình theo [Runtime](../02-technical/gameplay-runtime.md#runtime). Thứ tự pose/channel/tên của source được căn theo chuẩn bị→phát→trúng rồi giữ tail40ms (S3:60ms), thay cách làm chậm toàn bộ bằng80ms. Burst đầu haiS3 kết thúc trước80ms; hiệu ứng đầu cung xuất hiện trước tên bay. KiếmS2 giữ mảnh sweep dùng chung sprite với impact; chỉ victimchannels củaCungS2 chuyển tới quái. CungS2 hiện một tên tới primary rồi tia lan. Quái134 bay hai chiều theo type4 với nhịp cánh1,1,0,0 trên30Hz và nghỉpose0; độ cao/box, speed và attack interval là tuning local theo game, không tuyên bố mô phỏngNSO y hệt.

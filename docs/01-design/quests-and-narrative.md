@@ -174,7 +174,7 @@ Không thêm ID chỉ để lấp khoảng farm.
 
 **State chung (Q11 endpoint mới là ngoại lệ OPEN, không tự ép NPC cuối):** LOCKED → AVAILABLE khi đủ prerequisite + level của graph đã duyệt (Q11 graph mới còn OPEN) → nhận → IN_PROGRESS → đủ active objectives → READY_TO_TURN_IN → đúng NPC/range → COMPLETED + reward/unlock. Ready không auto-turn-in/chuyển map; thiếu cấp thì NPC/HUD chỉ rõ mốc và bãi phù hợp. Lối cũ vẫn quay lại được.
 
-**Objective theo hành động:** quest data lưu semantic actions như Talk/Visit/Interact/Pickup/Equip/UseFood/UseHpPotion/UseMpPotion, không lưu phím. Jump/DropThrough phục vụ traversal; Q2 không đếm input/action checklist làm objective. Tutorial/HUD lấy glyph từ binding hiện hành; key press đơn thuần không credit action thất bại.
+**Objective theo hành động:** quest data lưu semantic actions như Talk/Visit/Interact/Pickup/Equip/UseFood/UseHpPotion/UseMpPotion, không lưu phím. Nhảy và rơi ở mép phục vụ traversal; Q2 không đếm input/action checklist làm objective. Tutorial/HUD lấy glyph từ binding hiện hành; key press đơn thuần không credit action thất bại.
 
 **Marker/vùng nhiệm vụ:** mỗi ID dưới là khóa của trigger hoặc điểm tương tác trên map/NPC hiện có; Game Server kiểm MapId/vị trí. Visit radius 1,5 u TEST, Interact trong 2 u TEST (binding tại các mục liên quan). Huyền Môn có điểm đứng phía ngoài Xích Nham Cốc; có cần interaction cuối Q11 hay tự phản ứng vẫn OPEN. Dấu `+` trong objectives chỉ các mục tiêu cùng active group, không phải thêm QuestId.
 
@@ -407,7 +407,7 @@ Giữ Q2/title/catch-up Lv3/75 Vàng/prerequisite Q3/NPC Lâm Bá; không thêm 
 
 **Route đã duyệt:** Vân Khê Thôn → EdgeExit tây → `HV_Entrance` → tuyến bậc solid nhìn được tới giá gần `HV_JumpLedge` → Interact `HV_Q2_SupplyRack` → ground cá nhân ở mặt đứng cạnh giá → tự Pickup → đường vòng thấp qua `HV_DropLanding`/exit → trả Lâm Bá và consume vải cùng reward. Thấy sân tập/hai khu mentor trên tuyến để nối Q3/Q6.
 
-Khởi điểm 2–4 bước nhảy rộng vẫn là geometry PROPOSAL; optional one-way return có đường thường, không checklist Jump/Drop hoặc precision landing. Fall chỉ thử lại, không nhận credit từ input.
+Khởi điểm 2–4 bước nhảy rộng vẫn là geometry PROPOSAL; optional one-way return có đường thường, không checklist Jump hoặc precision landing. Fall chỉ thử lại, không nhận credit từ input.
 
 **Definition-ready content:** `ItemDefinitionId = item_q2_grip_wrap`, display Vải Bọc Chuôi; `placed-objectId = HV_Q2_SupplyRack` ở Thanh Trúc Viện; binding `(character,Q2,delivery)`, quantity 1, quest-bound theo Items owner. IDs là tên nội bộ được chọn cho implementation, không yêu cầu user lock riêng; không tuyên bố asset/scene đã tồn tại. Giữ `HV_Entrance`, `HV_JumpLedge`, `HV_DropLanding` stable.
 

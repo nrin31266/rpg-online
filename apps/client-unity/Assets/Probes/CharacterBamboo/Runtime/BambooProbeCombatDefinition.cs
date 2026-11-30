@@ -20,5 +20,9 @@ namespace HuyenLo.Probes
         public Sprite[] hitSplash;
         public Sprite[] swordImpact;
         public Sprite shadow;
+        public Sprite freeze;
+        public Sprite[] burn;
+        public Sprite[] linhOrnament;
+        public Sprite[] rangedSpark;
     }
 }

@@ -1014,15 +1014,6 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "DropThrough",
-                    "type": "Button",
-                    "id": "93a2906c-28c1-421a-ba62-3fec92f4e97f",
-                    "expectedControlType": "Button",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
                     "name": "ResetProbe",
                     "type": "Button",
                     "id": "e3b0ada8-f08b-4dc3-861d-cce0e9c218a5",
@@ -1101,17 +1092,6 @@
                     "processors": "",
                     "groups": "",
                     "action": "Jump",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "6e3558b5-349f-4015-a6f9-a4311873e181",
-                    "path": "<Keyboard>/downArrow",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "DropThrough",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

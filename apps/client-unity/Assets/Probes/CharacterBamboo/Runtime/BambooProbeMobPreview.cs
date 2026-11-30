@@ -13,6 +13,10 @@ namespace HuyenLo.Probes
         [SerializeField, Range(.25f, 1.5f)] private float visualScale = 1;
         private BambooProbeHitSplash splash;
         private SpriteRenderer effect, hitImpact;
+        private SpriteRenderer freeze, burn,linhOrnament;
+        private Sprite[] skillImpact;
+        private float skillImpactAt=-100;
+        public bool HasSkillImpact => skillImpact!=null && Time.time-skillImpactAt<skillImpact.Length*.04f;
         private Transform effectRoot;
         private readonly SpriteRenderer[] shots = new SpriteRenderer[7];
         private float damageAt = -100;
@@ -24,6 +28,12 @@ namespace HuyenLo.Probes
         private PreviewMode mode = PreviewMode.Move;
         public BambooProbeMobDefinition Definition => definition;
         public int CurrentPose { get; private set; }
+        public void Bind(BambooProbeMobDefinition value)
+        {
+            if(value==null || value.poses.Length==0 || value.idle.Length==0 || value.move.Length==0 || value.attack.Length==0) throw new System.ArgumentException("Incomplete mob definition");
+            definition=value; rangedBodies=value.rangedBodies; targetEffects=value.targetEffects; visualScale=value.visualScale;
+            ResetPreview();
+        }
         public bool FaceLeft { get; set; }
         public PreviewMode Mode
         {
@@ -31,8 +41,9 @@ namespace HuyenLo.Probes
             set { if (mode == value) return; mode = value; clock = 0; Sample(0); }
         }
 
-        private void Awake()
+        private void OnEnable()
         {
+            if(shots[0]!=null)return;
             if (definition == null || visual == null || definition.poses.Length == 0 || definition.sampleSeconds <= 0)
             {
                 Debug.LogError("Missing mob preview definition/sprites: " + name, this);
@@ -43,19 +54,25 @@ namespace HuyenLo.Probes
             if (combatDefinition != null) splash = BambooProbeHitSplash.Create(transform, combatDefinition.hitSplash, visual.sharedMaterial);
             effect = MakeEffect("TargetEffect", 250);
             hitImpact = MakeEffect("SwordHitImpact", 260);
+            freeze=MakeEffect("NsoFreeze290",270);burn=MakeEffect("NsoBurn1013",275);
+            linhOrnament=MakeEffect("LinhBodyAura",245);
             for (int i = 0; i < shots.Length; i++) shots[i] = MakeEffect("Shot" + i, 240 + i);
+
         }
 
         private SpriteRenderer MakeEffect(string label, int order)
         {
             if (effectRoot == null)
             {
-                effectRoot = new GameObject("CombatEffects").transform; effectRoot.SetParent(transform, false);
-                var group = effectRoot.gameObject.AddComponent<UnityEngine.Rendering.SortingGroup>();
+                effectRoot=transform.Find("CombatEffects");
+                if(effectRoot==null){effectRoot=new GameObject("CombatEffects").transform;effectRoot.SetParent(transform,false);}
+                var group=effectRoot.GetComponent<UnityEngine.Rendering.SortingGroup>();
+                if(group==null)group=effectRoot.gameObject.AddComponent<UnityEngine.Rendering.SortingGroup>();
                 group.sortingOrder = 200; group.sortAtRoot = true;
             }
-            var go = new GameObject(label); go.transform.SetParent(effectRoot, false);
-            var r = go.AddComponent<SpriteRenderer>(); r.sharedMaterial = visual.sharedMaterial; r.sortingOrder = order;
+            var existing=effectRoot.Find(label);
+            var go=existing!=null?existing.gameObject:new GameObject(label);go.transform.SetParent(effectRoot,false);
+            var r=go.GetComponent<SpriteRenderer>();if(r==null)r=go.AddComponent<SpriteRenderer>(); r.sharedMaterial = visual.sharedMaterial; r.sortingOrder = order;
             return r;
         }
 
@@ -67,6 +84,8 @@ namespace HuyenLo.Probes
         }
 
         public void ShowDamage(int value, bool crit = false) { damage = value; critical = crit && value > 0; damageAt = Time.time; }
+        public void ShowSkillImpact(Sprite[] sprites)
+        { skillImpact=sprites;skillImpactAt=Time.time; }
 
         // NSO nameDK state1: q starts at -5, gravity increments it; one small ground bounce, then fall out.
         public static Vector2 DeathOffset(float age, int direction)
@@ -85,42 +104,110 @@ namespace HuyenLo.Probes
         {
             var state = mob.state;
             bool attacking = state == BambooProbeCombatSession.MobState.Attack || state == BambooProbeCombatSession.MobState.Recovery;
-            int tick = Mathf.Max(0, (int)((now - mob.actionAt) / duration * definition.attack.Length));
-            int pose = attacking ? definition.attack[Mathf.Min(tick, definition.attack.Length - 1)]
+            float age=now-mob.actionAt;
+            float hitAt=mob.ranged?mob.stats.rangedHit:combatDefinition!=null?combatDefinition.mobHit:.3f;
+            float releaseAt=mob.ranged?BambooProbeCombatSession.MobRangedRelease(hitAt):hitAt;
+            bool windingUp=attacking && age<releaseAt;
+            int pose = attacking && !(mob.diving && mob.resolved)
+                ? windingUp && definition.projectile && !mob.IsFlying ? definition.move[0] : AttackPoseAt(age,releaseAt,duration)
+                : mob.IsFlying ? state==BambooProbeCombatSession.MobState.Idle?0:
+                    definition.move[(state==BambooProbeCombatSession.MobState.Patrol?mob.flightTick:(int)((now+mob.animationOffset)*30))%definition.move.Length]
                 : state == BambooProbeCombatSession.MobState.Chase || state == BambooProbeCombatSession.MobState.Return || state == BambooProbeCombatSession.MobState.Patrol
                 ? definition.move[(int)((now + mob.animationOffset) / definition.sampleSeconds) % definition.move.Length]
-                : definition.idle[(int)((now + mob.animationOffset) / definition.sampleSeconds) % definition.idle.Length];
+                : definition.idle[(int)((now + mob.animationOffset) / definition.idleSeconds) % definition.idle.Length];
             bool dead = state == BambooProbeCombatSession.MobState.Dead;
-            if (dead || (!attacking && now - mob.hitAt < .15f)) pose = definition.reaction;
+            if(now<mob.frozenUntil)pose=CurrentPose;
+            if (dead || (!mob.IsFlying && !attacking && now - mob.hitAt < .15f)) pose = definition.reaction;
             CurrentPose = pose;
-            visual.sprite = attacking && mob.ranged && rangedBodies.Length > pose ? rangedBodies[pose] : definition.poses[pose];
+            bool splitImpact=targetEffects.Length>0 && (mob.ranged || !definition.boss);
+            visual.sprite = attacking && splitImpact && rangedBodies.Length > pose ? rangedBodies[pose] : definition.poses[pose];
             float face = attacking ? mob.attackFacing : mob.facing;
-            visual.transform.localScale = new Vector3(face * visualScale, visualScale, 1);
+            float scale=visualScale*(mob.IsLinhBien?1.25f:1);
+            var size=definition.statusSize*scale;
+            var auraFrames=combatDefinition!=null?combatDefinition.linhOrnament:null;
+            linhOrnament.sprite=mob.IsLinhBien && !dead && auraFrames?.Length>0 ? auraFrames[(int)(now/.12f)%auraFrames.Length] : null;
+            if(linhOrnament.sprite!=null)
+            {
+                Vector2 source=linhOrnament.sprite.bounds.size;
+                linhOrnament.transform.position=PresentationCenter(mob);
+                linhOrnament.transform.localScale=new Vector3(size.x*1.15f/source.x,size.y*1.15f/source.y,1);
+            }
             if (splash != null) splash.Sample(now, mob.hitAt, mob.position + Vector2.up * .8f, mob.hitDirection);
             int impactFrame = Mathf.FloorToInt((now - mob.hitAt) / .04f);
             hitImpact.sprite = combatDefinition != null && combatDefinition.swordImpact != null && impactFrame >= 0 && impactFrame < combatDefinition.swordImpact.Length
                 ? combatDefinition.swordImpact[impactFrame] : null;
             hitImpact.transform.position = mob.position;
+            if(HasSkillImpact)
+            {
+                int frame=Mathf.Clamp((int)((Time.time-skillImpactAt)/.04f),0,skillImpact.Length-1);
+                float fit=Mathf.Clamp(definition.statusSize.y*scale/1.5f,.6f,1.15f);
+                hitImpact.sprite=skillImpact[frame];hitImpact.transform.position=mob.position+Vector2.up*(hitImpact.sprite.bounds.size.y*fit/2);
+                hitImpact.transform.localScale=Vector3.one*fit;
+                hitImpact.flipX=mob.hitDirection<0;
+            }
+            else {hitImpact.flipX=false;hitImpact.transform.localScale=Vector3.one;}
             Vector2 offset = Vector2.zero;
             if (dead) offset = DeathOffset(now - mob.deathAt, mob.hitDirection);
+            if(attacking && !mob.IsFlying && definition.projectile)
+            {
+                float gather=Mathf.Sin(Mathf.PI*Mathf.InverseLerp(0,releaseAt,age));
+                offset.x=-face*.06f*gather;
+            }
             visual.enabled = !dead || now - mob.deathAt < 1.1f;
             visual.transform.localPosition = offset;
+            visual.transform.localScale = new Vector3(face*scale,scale,1);
             visual.color = Color.white;
-            effect.sprite = attacking && mob.ranged && targetEffects.Length > pose && mob.effectReleased ? targetEffects[pose] : null;
-            effect.transform.position = mob.aim - Vector2.up * .8f + new Vector2(-144f / 96 * face * visualScale, 0);
-            effect.transform.localScale = new Vector3(face * visualScale, visualScale, 1);
+            freeze.sprite=!dead && now<mob.frozenUntil && combatDefinition!=null ? combatDefinition.freeze : null;
+            freeze.transform.position=mob.position;freeze.transform.localScale=Vector3.one*FreezeScale(size,combatDefinition!=null?combatDefinition.freeze:null);
+            int statusTick=Mathf.FloorToInt(now/.04f)%16;
+            burn.sprite=!dead && now<mob.burnUntil && combatDefinition!=null && combatDefinition.burn!=null && combatDefinition.burn.Length==4 ? combatDefinition.burn[statusTick%4] : null;
+            burn.transform.position=mob.position+BurnOffset(statusTick,size);burn.transform.localScale=Vector3.one*Mathf.Clamp(size.y*.35f/(36f/96),1,1.8f);
+            effect.sprite = attacking && splitImpact && mob.effectReleased
+                ? targetEffects[AttackPoseAt(age,hitAt,duration)] : null;
+            float effectScale=visualScale*(definition.boss?1:.6f);
+            effect.transform.position = mob.aim - Vector2.up * .8f + new Vector2(definition.effectOffsetX * face * effectScale, 0);
+            effect.transform.localScale = new Vector3(face * effectScale, effectScale, 1);
             foreach (var shot in shots) shot.sprite = null;
-            if (attacking && mob.ranged && !mob.resolved && mob.flight != null && mob.flight.Active &&
-                targetEffects.Length == 0 && combatDefinition != null && now >= mob.actionAt + .04f)
+            if (attacking && mob.ranged && !mob.resolved && mob.flight != null &&
+                targetEffects.Length == 0 && combatDefinition != null && age>=releaseAt)
             {
-                for (int i = 0; i < shots.Length && i <= mob.flight.TrailCount; i++)
+                for(int i=0;i<shots.Length;i++)
                 {
+                    float trailAge=age-i/60f;
+                    if(trailAge<releaseAt)break;
                     shots[i].sprite = combatDefinition.projectile[Mathf.Min(3, (i + 1) / 2)];
-                    shots[i].transform.position = i == 0 ? mob.flight.Position : mob.flight.trail[i - 1];
+                    shots[i].transform.position = mob.flight.Sample(Mathf.InverseLerp(releaseAt,hitAt,trailAge),mob.aim);
                     shots[i].transform.localScale = Vector3.one * (5f / 6);
                     shots[i].transform.rotation = Quaternion.identity;
+                    shots[i].color=Color.white;
                 }
             }
+            else if(attacking && mob.ranged && !mob.resolved && !definition.boss && targetEffects.Length>0 &&
+                combatDefinition?.rangedSpark?.Length>0 && age>=releaseAt)
+            {
+                var muzzle=mob.origin+new Vector2(face*.32f,.8f);
+                for(int i=0;i<combatDefinition.rangedSpark.Length;i++)
+                {
+                    float sampleAge=age-i/60f;
+                    if(sampleAge<releaseAt)break;
+                    var shot=shots[i];
+                    shot.sprite=combatDefinition.rangedSpark[i];
+                    float t=Mathf.InverseLerp(releaseAt,hitAt,sampleAge);
+                    shot.transform.position=Vector2.Lerp(muzzle,mob.aim,t);
+                    shot.transform.localScale=Vector3.one*.60f;
+                    shot.transform.rotation=Quaternion.identity;
+                    shot.color=new Color(1,1,1,.8f);
+                }
+            }
+        }
+
+        private int AttackPoseAt(float age,float contact,float duration)
+        {
+            // The split-atlas study uses its first four samples for the windup.
+            int strike=Mathf.Min(targetEffects.Length>0?4:definition.attack.Length/2,definition.attack.Length-1);
+            float sample=age<contact?Mathf.InverseLerp(0,contact,age)*strike:
+                Mathf.Lerp(strike,definition.attack.Length,Mathf.InverseLerp(contact,duration,age));
+            return definition.attack[Mathf.Min((int)sample,definition.attack.Length-1)];
         }
 
         private void OnGUI()
@@ -128,6 +215,14 @@ namespace HuyenLo.Probes
             if (!CombatDriven || Time.time - damageAt > .8f || Camera.main == null) return;
             BambooProbeCombatText.Draw(transform.position, Time.time - damageAt, damage, critical, false);
         }
+        public static Vector2 BurnOffset(int tick,Vector2 size)
+        {
+            int corner=(tick%16)/4;
+            return corner==0 ? new Vector2(-size.x/2,size.y*.75f) : corner==1 ? new Vector2(size.x/2,size.y) :
+                corner==2 ? new Vector2(-size.x/2,0) : new Vector2(size.x/2,size.y*.25f);
+        }
+        public static Vector2 PresentationCenter(BambooProbeCombatSession.Mob mob)=>mob.position+Vector2.up*(mob.view.Definition.statusSize.y*mob.view.Definition.visualScale*(mob.IsLinhBien?1.25f:1)/2);
+        public static float FreezeScale(Vector2 size,Sprite sprite)=>sprite==null?1:Mathf.Clamp(Mathf.Min(size.x*.7f/sprite.bounds.size.x,size.y*.5f/sprite.bounds.size.y),.6f,1.6f);
 
         public void ShowPose(int index)
         {
@@ -139,9 +234,12 @@ namespace HuyenLo.Probes
 
         public void ResetPreview()
         {
+            skillImpact=null;skillImpactAt=-100;
             damageAt = -100;
             if (effect != null) effect.sprite = null;
             if (hitImpact != null) hitImpact.sprite = null;
+            if(freeze!=null)freeze.sprite=null;if(burn!=null)burn.sprite=null;
+            if(linhOrnament!=null)linhOrnament.sprite=null;
             foreach (var shot in shots) if (shot != null) shot.sprite = null;
             visual.enabled = true;
             visual.color = Color.white;
@@ -156,7 +254,7 @@ namespace HuyenLo.Probes
         {
             if (seconds < 0 || float.IsNaN(seconds) || float.IsInfinity(seconds)) throw new System.ArgumentOutOfRangeException(nameof(seconds));
             int tick = (int)(seconds / definition.sampleSeconds);
-            if (mode == PreviewMode.Idle) CurrentPose = definition.idle[tick % definition.idle.Length];
+            if (mode == PreviewMode.Idle) CurrentPose = definition.idle[(int)(seconds/definition.idleSeconds) % definition.idle.Length];
             else if (mode == PreviewMode.Move) CurrentPose = definition.move[tick % definition.move.Length];
             else if (mode == PreviewMode.Attack)
             {

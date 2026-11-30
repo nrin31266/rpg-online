@@ -20,18 +20,18 @@ namespace HuyenLo.Probes
         [SerializeField] private float minimumAscentSpeed = 1.25f;
         [SerializeField] private float coyoteTime = .10f;
         [SerializeField] private float jumpBufferTime = .12f;
-        [SerializeField] private float dropTimeout = .75f;
         [SerializeField, Range(1, 3)] private float debugRunSpeed = 1.5f;
 
         private Rigidbody2D body;
         private BoxCollider2D feet;
         private readonly ContactPoint2D[] contacts = new ContactPoint2D[16];
         private readonly RaycastHit2D[] surfaceHits = new RaycastHit2D[32];
-        private Collider2D support, ignoredSupport;
+        private readonly Collider2D[] waterOverlaps = new Collider2D[8];
+        private Collider2D support;
         private float clock, lastSupportTime = float.NegativeInfinity;
-        private float bufferedUntil = float.NegativeInfinity, jumpStarted, restoreAt;
+        private float bufferedUntil = float.NegativeInfinity, jumpStarted;
         private float axis;
-        private bool pressed, released, held, dropPressed, heldFromStart, jumpActive;
+        private bool pressed, released, held, heldFromStart, jumpActive;
         private Vector2 spawn;
         private float extensionLeft, waterIdleTime;
         private readonly System.Collections.Generic.List<Collider2D> ignoredWater = new();
@@ -42,15 +42,18 @@ namespace HuyenLo.Probes
         public int JumpCount { get; private set; }
         public int ExtensionCount { get; private set; }
         public int Facing { get; private set; } = 1;
+        private BambooProbeCombatSession combat;
+        public void FaceAction(int direction)
+        {Facing=direction<0?-1:1;if(Grounded)body.linearVelocity=new Vector2(0,body.linearVelocity.y);}
         public Vector2 Position => body.position;
         public Vector2 Velocity => body.linearVelocity;
-        public Collider2D IgnoredSupport => ignoredSupport;
         public float DebugRunSpeed { get => debugRunSpeed; set => debugRunSpeed = Mathf.Clamp(value, 1, 3); }
 
         private void Awake()
         {
             body = GetComponent<Rigidbody2D>();
             feet = GetComponent<BoxCollider2D>();
+            combat=GetComponent<BambooProbeCombatSession>();
             spawn = body.position;
             body.gravityScale = 0;
         }
@@ -74,13 +77,13 @@ namespace HuyenLo.Probes
             return true;
         }
 
-        public void SubmitIntent(float move, bool jumpPressed, bool jumpHeld, bool jumpReleased, bool drop)
+        public void SubmitIntent(float move, bool jumpPressed, bool jumpHeld, bool jumpReleased)
         {
+            if(combat!=null && combat.PlayerActing)jumpPressed=false;
             axis = Mathf.Clamp(move, -1, 1);
             pressed |= jumpPressed;
             released |= jumpReleased;
             held = jumpHeld;
-            dropPressed |= drop;
         }
 
         public void SetMove(float move) => axis = Mathf.Clamp(move, -1, 1);
@@ -88,7 +91,7 @@ namespace HuyenLo.Probes
         public void ClearInput()
         {
             axis = 0;
-            pressed = released = held = dropPressed = heldFromStart = false;
+            pressed = released = held = heldFromStart = false;
             bufferedUntil = float.NegativeInfinity;
             ExtensionWindowOpen = false;
             extensionLeft = 0;
@@ -106,8 +109,6 @@ namespace HuyenLo.Probes
                 if (feet.bounds.min.y > water.bounds.max.y + .04f || feet.bounds.max.x < water.bounds.min.x || feet.bounds.min.x > water.bounds.max.x)
                 { Physics2D.IgnoreCollision(feet, water, false); ignoredWater.RemoveAt(i); }
             }
-            if (ignoredSupport != null && (clock >= restoreAt || feet.bounds.max.y < ignoredSupport.bounds.min.y - .02f))
-                RestoreSupport();
 
             var velocity = body.linearVelocity;
             bool wasGrounded = Grounded;
@@ -118,7 +119,7 @@ namespace HuyenLo.Probes
             for (int i = 0; i < count; i++)
             {
                 var other = contacts[i].collider == feet ? contacts[i].otherCollider : contacts[i].collider;
-                if (other == ignoredSupport || ignoredWater.Contains(other) || other.isTrigger) continue;
+                if (ignoredWater.Contains(other) || other.isTrigger) continue;
                 // One-way pass-through contacts can point up while the feet are still below the top.
                 if (velocity.y <= .1f && contacts[i].normal.y > .5f &&
                     contacts[i].point.y <= feet.bounds.min.y + .04f)
@@ -129,7 +130,7 @@ namespace HuyenLo.Probes
                 }
             }
             // Teleport contacts may arrive a tick later; retain only the already validated surface under the feet.
-            if (!Grounded && wasGrounded && previousSupport != null && !ignoredWater.Contains(previousSupport) && previousSupport != ignoredSupport && velocity.y <= .1f &&
+            if (!Grounded && wasGrounded && previousSupport != null && !ignoredWater.Contains(previousSupport) && velocity.y <= .1f &&
                 Mathf.Abs(feet.bounds.min.y - previousSupport.bounds.max.y) <= .04f &&
                 feet.bounds.max.x > previousSupport.bounds.min.x && feet.bounds.min.x < previousSupport.bounds.max.x)
             {
@@ -146,7 +147,9 @@ namespace HuyenLo.Probes
                     extensionLeft = 0;
                 }
             }
-            if (axis != 0) Facing = axis > 0 ? 1 : -1;
+            bool acting=combat!=null && combat.PlayerActing;
+            if(acting){Facing=combat.ActionFacing;pressed=false;bufferedUntil=float.NegativeInfinity;}
+            else if (axis != 0) Facing = axis > 0 ? 1 : -1;
             float acceleration = Grounded
                 ? (axis == 0 ? groundDeceleration : groundAcceleration)
                 : (axis == 0 ? airDeceleration : airAcceleration);
@@ -162,71 +165,64 @@ namespace HuyenLo.Probes
                 support = null; Grounded = false; lastSupportTime = float.NegativeInfinity;
                 velocity.y = Mathf.Min(velocity.y, -1);
             }
-            velocity.x = Mathf.MoveTowards(velocity.x, axis * moveSpeed * debugRunSpeed * surfaceSpeed, acceleration * deltaTime);
+            if(acting){if(Grounded)velocity.x=0;}
+            else velocity.x = Mathf.MoveTowards(velocity.x, axis * moveSpeed * debugRunSpeed * surfaceSpeed, acceleration * deltaTime);
 
-            bool dropAccepted = dropPressed && Grounded && IsOneWay(support);
-            if (dropAccepted)
+            // Airborne ascent presses belong to this jump, not a queued third launch.
+            if (pressed && (!jumpActive || velocity.y <= 0)) bufferedUntil = clock + jumpBufferTime;
+            if (released || !held) heldFromStart = false;
+            // One-way contacts can exist during upward passage; resolved velocity closes the window.
+            if (velocity.y <= minimumAscentSpeed) ExtensionWindowOpen = false;
+
+            bool started = bufferedUntil >= clock && clock - lastSupportTime <= coyoteTime;
+            if (started)
             {
-                RestoreSupport();
-                ignoredSupport = support;
-                Physics2D.IgnoreCollision(feet, ignoredSupport, true);
-                restoreAt = clock + dropTimeout;
-                Grounded = jumpActive = ExtensionWindowOpen = heldFromStart = false;
+                velocity.y = launchSpeed;
+                Grounded = false;
+                jumpActive = ExtensionWindowOpen = true;
+                ExtensionConsumed = false;
+                heldFromStart = held && !released;
+                jumpStarted = clock;
+                JumpCount++;
                 lastSupportTime = bufferedUntil = float.NegativeInfinity;
-                velocity.y = -1f;
             }
-            else
+            else if (jumpActive && ExtensionWindowOpen && !ExtensionConsumed &&
+                     (pressed || (heldFromStart && clock - jumpStarted + .0001f >= holdThreshold)))
             {
-                // Airborne ascent presses belong to this jump, not a queued third launch.
-                if (pressed && (!jumpActive || velocity.y <= 0)) bufferedUntil = clock + jumpBufferTime;
-                if (released || !held) heldFromStart = false;
-                // One-way contacts can exist during upward passage; resolved velocity closes the window.
-                if (velocity.y <= minimumAscentSpeed) ExtensionWindowOpen = false;
-
-                bool started = bufferedUntil >= clock && clock - lastSupportTime <= coyoteTime;
-                if (started)
+                extensionLeft = extensionHeight;
+                ExtensionConsumed = true;
+                ExtensionWindowOpen = false;
+                bufferedUntil = float.NegativeInfinity;
+                ExtensionCount++;
+            }
+            // Spread the same added energy over 60 ms instead of a visible second kick near the apex.
+            if (extensionLeft > 0)
+            {
+                if (velocity.y <= 0) extensionLeft = 0;
+                else
                 {
-                    velocity.y = launchSpeed;
-                    Grounded = false;
-                    jumpActive = ExtensionWindowOpen = true;
-                    ExtensionConsumed = false;
-                    heldFromStart = held && !released;
-                    jumpStarted = clock;
-                    JumpCount++;
-                    lastSupportTime = bufferedUntil = float.NegativeInfinity;
-                }
-                else if (jumpActive && ExtensionWindowOpen && !ExtensionConsumed &&
-                         (pressed || (heldFromStart && clock - jumpStarted + .0001f >= holdThreshold)))
-                {
-                    extensionLeft = extensionHeight;
-                    ExtensionConsumed = true;
-                    ExtensionWindowOpen = false;
-                    bufferedUntil = float.NegativeInfinity;
-                    ExtensionCount++;
-                }
-                // Spread the same added energy over 60 ms instead of a visible second kick near the apex.
-                if (extensionLeft > 0)
-                {
-                    if (velocity.y <= 0) extensionLeft = 0;
-                    else
-                    {
-                        float height = Mathf.Min(extensionLeft, extensionHeight * deltaTime / .06f);
-                        velocity.y = Mathf.Sqrt(velocity.y * velocity.y + 2 * gravity * height);
-                        extensionLeft -= height;
-                    }
+                    float height = Mathf.Min(extensionLeft, extensionHeight * deltaTime / .06f);
+                    velocity.y = Mathf.Sqrt(velocity.y * velocity.y + 2 * gravity * height);
+                    extensionLeft -= height;
                 }
             }
 
             velocity.y = Mathf.Max(-terminalSpeed, velocity.y - gravity * deltaTime);
             body.linearVelocity = velocity;
-            pressed = released = dropPressed = false;
+            pressed = released = false;
             if (body.position.y < -2) ResetProbe();
         }
 
         private Collider2D WaterAboveFeet()
         {
-            int count = gameObject.scene.GetPhysicsScene2D().Raycast(new Vector2(body.position.x, feet.bounds.min.y + .05f),
-                Vector2.up, 1.5f, new ContactFilter2D { useTriggers = false }, surfaceHits);
+            var world=gameObject.scene.GetPhysicsScene2D();
+            var footPoint=new Vector2(body.position.x,feet.bounds.min.y+.05f);
+            int count=world.OverlapPoint(footPoint,new ContactFilter2D{useTriggers=true},waterOverlaps);
+            for(int i=0;i<count;i++)
+                if(waterOverlaps[i].isTrigger && waterOverlaps[i].TryGetComponent<BambooProbeSurface>(out var water) && water.Water)
+                    return waterOverlaps[i];
+
+            count=world.Raycast(footPoint,Vector2.up,1.5f,new ContactFilter2D{useTriggers=false},surfaceHits);
             RaycastHit2D nearest = default;
             for (int i = 0; i < count; i++)
                 if (surfaceHits[i].collider.GetComponent<BambooProbeSurface>() != null &&
@@ -243,21 +239,14 @@ namespace HuyenLo.Probes
         private static bool IsOneWay(Collider2D collider)
         {
             return collider != null && collider.usedByEffector &&
-                   collider.TryGetComponent<PlatformEffector2D>(out var effector) && effector.useOneWay &&
-                   (!collider.TryGetComponent<BambooProbeSurface>(out var surface) || surface.AllowDrop);
-        }
-
-        private void RestoreSupport()
-        {
-            if (ignoredSupport != null) Physics2D.IgnoreCollision(feet, ignoredSupport, false);
-            ignoredSupport = null;
+                   collider.TryGetComponent<PlatformEffector2D>(out var effector) && effector.useOneWay;
         }
 
         public void ResetProbe() => PlaceOnGround(spawn);
 
         public void ResetProbe(Vector2 position)
         {
-            RestoreSupport(); RestoreWater();
+            RestoreWater();
             ClearInput();
             body.position = position;
             body.linearVelocity = Vector2.zero;
@@ -269,7 +258,7 @@ namespace HuyenLo.Probes
 
         private void OnDisable()
         {
-            RestoreSupport(); RestoreWater();
+            RestoreWater();
             ClearInput();
         }
     }

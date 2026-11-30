@@ -63,8 +63,9 @@ independent work while waiting.
 
 ## Finish with evidence
 
-Use the [verification workflow](docs/00-development/workflow.md#kiem-chung). Non-trivial logic needs a focused
-regression; text-only edits do not need new tests. Repeat checks after relevant edits or failures, not each reply.
+Use the [verification workflow](docs/00-development/workflow.md#kiem-chung). Run only the checks directly related
+to the changed behavior and its affected consumers. Run the full project suite only when the user asks for it.
+Text-only edits do not need new tests.
 After Unity asset edits run the bundled GUID/meta checker and import/compile; static checks do not prove runtime.
 Review final diff/status and documentation impact. Report commands actually run, revision/environment, results
 and limitations. Never infer FPS, feel, online correctness or completion from mocks, screenshots or compilation.

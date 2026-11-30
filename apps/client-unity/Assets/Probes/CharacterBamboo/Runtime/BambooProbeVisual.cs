@@ -16,6 +16,7 @@ namespace HuyenLo.Probes
         private float phaseClock;
         private SpriteRenderer[] layers;
         private BambooProbeHitSplash splash;
+        private SpriteRenderer incomingImpact;
         private BambooProbeSkillPreview skillPreview;
 
         public bool UseBow { get => useBow; set => useBow = value; }
@@ -40,12 +41,31 @@ namespace HuyenLo.Probes
             if (combat != null && combat.Definition != null)
             {
                 splash = BambooProbeHitSplash.Create(transform, combat.Definition.hitSplash, body.sharedMaterial);
+                var impact=transform.Find("MobContactImpact");
+                if (impact!=null) incomingImpact=impact.GetComponent<SpriteRenderer>();
+                else
+                {
+                    incomingImpact=new GameObject("MobContactImpact").AddComponent<SpriteRenderer>();
+                    incomingImpact.transform.SetParent(transform,false);
+                }
+                incomingImpact.sharedMaterial=body.sharedMaterial;
+                incomingImpact.sortingOrder=205;
+                incomingImpact.transform.localScale=Vector3.one*.75f;
             }
         }
 
         private void LateUpdate()
         {
-            if (splash != null) splash.Sample(combat.Clock, combat.PlayerHitAt, combat.PlayerCenter, combat.PlayerHitDirection);
+            if (splash != null)
+            {
+                splash.Sample(combat.Clock, combat.PlayerHitAt, combat.PlayerHitPoint, combat.PlayerHitDirection);
+                var frames=combat.Definition.swordImpact;
+                int tick=Mathf.FloorToInt((combat.Clock-combat.PlayerHitAt)/.05f);
+                incomingImpact.sprite=combat.CombatEnabled && frames!=null && tick>=0 && tick<frames.Length?frames[tick]:null;
+                if(incomingImpact.sprite!=null)
+                    incomingImpact.transform.position=(Vector3)combat.PlayerHitPoint-Vector3.up*.18f-
+                        incomingImpact.sprite.bounds.center*incomingImpact.transform.localScale.x;
+            }
             bool dead = combat != null && combat.CombatEnabled && combat.PlayerHP <= 0;
             float deathAge = dead ? combat.Clock - combat.PlayerDeathAt : 0;
             foreach (var layer in layers) layer.enabled = true;
@@ -63,7 +83,7 @@ namespace HuyenLo.Probes
                 visualRoot.localScale = new Vector3(motor.Facing, 1, 1);
                 return;
             }
-            if (combat != null && combat.PlayerActing)
+            if (combat != null && combat.PlayerActing && !combat.SkillsEnabled)
             {
                 Phase = "Attack";
                 int frame = combat.ActionAge < .04f ? 0 : combat.ActionAge < .10f ? 1 : combat.ActionAge < .16f ? 2 : combat.ActionAge < .22f ? 3 : combat.ActionAge < .27f ? 4 : 5;
@@ -95,10 +115,45 @@ namespace HuyenLo.Probes
             front.sprite = pose.front;
             if (front.sprite != null) front.transform.localPosition = Position(Vector2.zero, front.sprite);
             var selectedHead = appearances.heads[headIndex];
-            head.sprite = id == 21 && selectedHead.hit != null ? selectedHead.hit : pose.actionHead ? selectedHead.action : selectedHead.idle;
-            head.transform.localPosition = Position(pose.headTopLeft[headIndex], head.sprite);
+            bool hit = id == 21 && selectedHead.hit != null;
+            head.sprite = hit ? selectedHead.hit : pose.actionHead ? selectedHead.action : selectedHead.idle;
+            FitHead(selectedHead.id, pose.headTopLeft[headIndex], pose.actionHead, hit);
             weapon.sprite = id == 21 ? null : useBow ? appearances.bow : appearances.sword;
             if (weapon.sprite != null) weapon.transform.localPosition = Position(useBow ? pose.bowTopLeft : pose.swordTopLeft, weapon.sprite);
+        }
+
+        private void FitHead(string id, Vector2 topLeft, bool action, bool hit)
+        {
+            // Native neck sockets from art/characters/player/head-anchors.json.
+            var headTransform = head.transform;
+            var sprite = head.sprite;
+            Vector3 center = Position(topLeft, sprite);
+            Vector2 socket;
+            float scale, tilt, lift;
+            if (id == "h04")
+            {
+                socket = hit ? new Vector2(48, 71) : new Vector2(action ? 52 : 48, 69);
+                scale = hit ? 1.02f : action ? 1.07f : 1.03f;
+                tilt = -4;
+                lift = hit ? 3 : 0;
+            }
+            else if (id == "h01")
+            {
+                socket = hit ? new Vector2(40, 65) : new Vector2(action ? 41 : 40, 67);
+                scale = hit ? 1 : action ? 1.16f : 1.17f;
+                tilt = -3;
+                lift = hit ? 1 : 0;
+            }
+            else
+            {
+                headTransform.SetLocalPositionAndRotation(center+Vector3.up*(hit ? 2f/96 : 0), Quaternion.identity);
+                headTransform.localScale = Vector3.one;
+                return;
+            }
+            Vector3 neckToPivot = new Vector3(sprite.pivot.x - socket.x, socket.y - sprite.rect.height + sprite.pivot.y) / 96;
+            Quaternion rotation = Quaternion.Euler(0, 0, tilt);
+            headTransform.SetLocalPositionAndRotation(center - neckToPivot + rotation * (neckToPivot * scale)+Vector3.up*(lift/96), rotation);
+            headTransform.localScale = new Vector3(scale, scale, 1);
         }
 
         public void SampleAttack(int frame, bool air, int facing)
@@ -119,16 +174,18 @@ namespace HuyenLo.Probes
 
         public SpriteRenderer CreatePreviewLayer(string label)
         {
-            var go = new GameObject(label); go.transform.SetParent(visualRoot, false);
-            var renderer = go.AddComponent<SpriteRenderer>(); renderer.sharedMaterial = body.sharedMaterial;
+            var existing=visualRoot.Find(label);
+            var go=existing!=null?existing.gameObject:new GameObject(label);go.transform.SetParent(visualRoot,false);
+            var renderer=go.GetComponent<SpriteRenderer>();if(renderer==null)renderer=go.AddComponent<SpriteRenderer>(); renderer.sharedMaterial = body.sharedMaterial;
             return renderer;
         }
 
-        public void SampleSkillPose(int poseId, bool hand, int facing)
+        public void SampleSkillPose(int poseId, bool hand, int facing, bool stowed = false)
         {
             SamplePose(poseId);
-            weapon.sprite = null;
             var pose = System.Array.Find(appearances.outfits[outfitIndex].poses, p => p.id == poseId);
+            weapon.sprite = stowed ? appearances.bow : null;
+            if (stowed) weapon.transform.localPosition = Position(pose.bowTopLeft, weapon.sprite);
             weaponHand.sprite = hand ? pose.hand : null;
             if (weaponHand.sprite != null) weaponHand.transform.localPosition = Position(Vector2.zero, weaponHand.sprite);
             visualRoot.localScale = new Vector3(facing, 1, 1);

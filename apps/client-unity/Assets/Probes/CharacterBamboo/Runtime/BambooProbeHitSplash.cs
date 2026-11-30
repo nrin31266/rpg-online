@@ -13,12 +13,13 @@ namespace HuyenLo.Probes
 
         public static BambooProbeHitSplash Create(Transform owner, Sprite[] sprites, Material material)
         {
-            var go = new GameObject("HitSplash");
+            var existing=owner.Find("HitSplash");
+            var go=existing!=null?existing.gameObject:new GameObject("HitSplash");
             go.transform.SetParent(owner, false);
-            var group = go.AddComponent<UnityEngine.Rendering.SortingGroup>();
+            var group=go.GetComponent<UnityEngine.Rendering.SortingGroup>();if(group==null)group=go.AddComponent<UnityEngine.Rendering.SortingGroup>();
             group.sortingOrder = 95; group.sortAtRoot = true; // NSO paints splashes after mobs, before local player.
-            var splash = go.AddComponent<BambooProbeHitSplash>();
-            splash.visual = go.AddComponent<SpriteRenderer>();
+            var splash=go.GetComponent<BambooProbeHitSplash>();if(splash==null)splash=go.AddComponent<BambooProbeHitSplash>();
+            splash.visual=go.GetComponent<SpriteRenderer>();if(splash.visual==null)splash.visual=go.AddComponent<SpriteRenderer>();
             splash.visual.sharedMaterial = material;
             splash.frames = sprites;
             return splash;
