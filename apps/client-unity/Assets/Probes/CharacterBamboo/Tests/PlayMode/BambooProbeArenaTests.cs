@@ -703,7 +703,7 @@ namespace HuyenLo.ProbeTests
         [Test] public void FarBowHitResolvesWhenBufferedCastBecomesReadyOnTheSameTick()
         {
             combat.SelectDemoSkill(6);combat.TestDamageEnabled=true;combat.TestDamage=1;
-            combat.Mobs[0].position=motor.Position+Vector2.right*5.75f;
+            combat.Mobs[0].position=motor.Position+Vector2.right*5.55f;
             combat.Select(0);combat.Execute();
             Assert.Greater(combat.ActionHitDelay,.35f);
             Advance(.25f);combat.SelectDemoSkill(4);combat.Execute();Assert.IsTrue(combat.Pending);
@@ -712,14 +712,17 @@ namespace HuyenLo.ProbeTests
             Assert.Greater(combat.ResolvedHits,0,"The first arrow must resolve before a new action overwrites its snapshot");
         }
 
-        [TestCase(4,5.8f)]
-        [TestCase(5,5.6f)]
-        [TestCase(6,6f)]
-        public void SelectedBowRangeAndDebugEligibilityUseTheSameShorterBoundary(int skill,float range)
+        [TestCase(1,1.55f)]
+        [TestCase(2,1.7f)]
+        [TestCase(3,1.85f)]
+        [TestCase(4,5.7f)]
+        [TestCase(5,5.4f)]
+        [TestCase(6,5.6f)]
+        public void SelectedSkillAndDebugUseTheSamePrimaryBoundary(int skill,float range)
         {
             combat.SelectDemoSkill(skill);
             Assert.AreEqual(range,BambooProbeCombatSession.Skills[skill].range);
-            Assert.AreEqual(range,BambooProbeCombatSession.SkillVerticalLimit(skill));
+            Assert.AreEqual(skill<4?1:range,BambooProbeCombatSession.SkillVerticalLimit(skill));
             var m=combat.Mobs[0];
             m.position=motor.Position+Vector2.right*(range+.10f);
             Assert.AreEqual("Ngoài tầm",combat.SkillTargetBlock(0,skill));
@@ -728,15 +731,34 @@ namespace HuyenLo.ProbeTests
             combat.Select(0);combat.Execute();Assert.AreEqual(1,combat.PlayerCasts);
         }
 
-        [Test] public void SwordDebugShowsTheVerticalCutoffOfTheActualStrike()
+        [TestCase(1)]
+        [TestCase(2)]
+        [TestCase(3)]
+        public void SwordDebugShowsTheVerticalCutoffOfTheActualStrike(int skill)
         {
-            const int skill=2;
             var m=combat.Mobs[0];
             m.position=motor.Position+new Vector2(.5f,1.05f);
             Assert.AreEqual("Lệch tầng cận chiến",combat.SkillTargetBlock(0,skill));
             m.position=motor.Position+new Vector2(.5f,.95f);
             Assert.AreEqual("",combat.SkillTargetBlock(0,skill));
             combat.SelectDemoSkill(skill);combat.Select(0);combat.Execute();Assert.AreEqual(1,combat.PlayerCasts);
+        }
+
+        [TestCase(2)]
+        [TestCase(3)]
+        [TestCase(5)]
+        [TestCase(6)]
+        public void SplashDebugOutlineIntersectsTheEllipseWithCasterReach(int skill)
+        {
+            var origin=combat.PlayerCenter;
+            float range=BambooProbeCombatSession.Skills[skill].range;
+            var primary=origin+Vector2.right*range;
+            var outward=BambooProbeDebugTools.SplashOutlinePoint(origin,primary,skill,0);
+            var inward=BambooProbeDebugTools.SplashOutlinePoint(origin,primary,skill,Mathf.PI);
+            var upward=BambooProbeDebugTools.SplashOutlinePoint(origin,primary,skill,Mathf.PI/2);
+            Assert.AreEqual(BambooProbeCombatSession.SplashReach(skill),Vector2.Distance(origin,outward),.001f);
+            Assert.AreEqual(BambooProbeCombatSession.SplashRadii.x,primary.x-inward.x,.001f);
+            Assert.AreEqual(BambooProbeCombatSession.SplashRadii.y,upward.y-primary.y,.001f);
         }
 
         [Test] public void ClickedPinDoesNotRetargetDuringAutoAndSecondClickReleasesIt()
@@ -799,9 +821,14 @@ namespace HuyenLo.ProbeTests
         [Test] public void SwordS3CannotCastAtBowRangeOrSplashOntoDistantTargets()
         {
             combat.SelectDemoSkill(3);combat.Mobs[0].position=motor.Position+new Vector2(4,0);combat.Select(0);combat.Execute();
-            Assert.AreEqual(0,combat.PlayerCasts);Assert.AreEqual(1.7f,BambooProbeCombatSession.Skills[3].range);
-            combat.ResetCombat();combat.Mobs[1].position=motor.Position+new Vector2(4,0);int hp=combat.Mobs[1].hp;
-            combat.Select(0);combat.Execute();Advance(.17f);Assert.AreEqual(hp,combat.Mobs[1].hp);
+            Assert.AreEqual(0,combat.PlayerCasts);Assert.AreEqual(1.85f,BambooProbeCombatSession.Skills[3].range);
+            combat.ResetCombat();
+            combat.Mobs[0].position=motor.Position+Vector2.right*1.6f;
+            combat.Mobs[1].position=motor.Position+Vector2.right*(BambooProbeCombatSession.SplashReach(3)+.10f);
+            int hp=combat.Mobs[1].hp;
+            combat.Select(0);combat.Execute();Advance(.17f);
+            Assert.AreEqual(1,combat.PlayerCasts);Assert.Greater(combat.ResolvedHits,0);
+            Assert.AreEqual(hp,combat.Mobs[1].hp);
         }
         [UnityTest] public IEnumerator BowCanShootUpAndDownAcrossTheSameSourceRoofWhileSolidWallsStillBlock()
         {
@@ -969,6 +996,47 @@ namespace HuyenLo.ProbeTests
             m.flight=null;
             Advance(.05f);Assert.IsTrue(m.resolved);
         }
+        [TestCase(-1)]
+        [TestCase(1)]
+        public void RearGroundMobRepositionsAfterShootingAndTakesAnOpening(int side)
+        {
+            var pack=combat.Mobs.Where(m=>m.spawnGroup=="Regular_4").ToArray();
+            var front=pack[0];var rear=pack[1];
+            Assert.IsTrue(motor.PlaceOnGround(new Vector2(63,front.home.y+.05f)));
+            front.position=new Vector2(motor.Position.x+side*.85f,front.home.y);
+            rear.position=new Vector2(motor.Position.x+side*1.95f,rear.home.y);
+            for(int i=2;i<pack.Length;i++)pack[i].position=new Vector2(motor.Position.x-side*(i-.8f),pack[i].home.y);
+            foreach(var m in pack) {m.engaged=true;m.nextAttack=combat.Clock+10;}
+            rear.nextAttack=combat.Clock;
+            combat.AIEnabled=true;
+            Advance(.02f);
+            Assert.AreEqual(BambooProbeCombatSession.MobState.Attack,rear.state);
+            Assert.IsTrue(rear.ranged,"Only the rear mob should need its ranged option");
+            float firedAt=rear.actionAt,readyAt=rear.nextAttack,shotX=rear.origin.x;
+            Advance(combat.Definition.mobLock-.04f);
+            Assert.IsTrue(rear.resolved);
+            Assert.AreEqual(shotX,rear.position.x,.001f,"The shot keeps its origin through recovery");
+            Advance(.38f);
+            Assert.That(side*(rear.position.x-shotX),Is.InRange(.2f,.46f),"The blocked rear mob should take a short step between shots");
+            Advance(.30f);
+            Assert.That(side*(rear.position.x-shotX),Is.InRange(.2f,.46f),"An occupied front should not make the rear walk back and forth");
+            Assert.AreEqual(firedAt,rear.actionAt);
+            Assert.AreEqual(readyAt,rear.nextAttack);
+
+            Advance(readyAt-combat.Clock+.02f);
+            Assert.IsTrue(rear.ranged);
+            Assert.That(rear.actionAt,Is.InRange(readyAt,readyAt+.02f),"A blocked rear mob should fire from its new spot on schedule");
+            Assert.That(side*(rear.origin.x-shotX),Is.InRange(.2f,.46f));
+            firedAt=rear.actionAt;readyAt=rear.nextAttack;
+            Advance(combat.Definition.mobLock+.10f);
+            combat.HurtMob(System.Array.IndexOf(combat.Mobs,front),front.hp,recoil:false);
+            Advance(.80f);
+            Assert.Less(Mathf.Abs(rear.position.x-motor.Position.x),rear.stats.melee);
+            Assert.AreEqual(firedAt,rear.actionAt,"Taking the opening must not skip the shared interval");
+            Advance(readyAt-combat.Clock+.02f);
+            Assert.IsFalse(rear.ranged,"The next attack should switch to melee when contact opens");
+            Assert.That(rear.actionAt,Is.InRange(readyAt,readyAt+.02f));
+        }
         [Test] public void SwitchingRegularMobsNeverReplacesBossDummiesOrCreatesDummyLinhBien()
         {
             var boss=combat.Mobs.Single(m=>m.view.Definition.boss);
@@ -987,12 +1055,17 @@ namespace HuyenLo.ProbeTests
             Assert.Throws<System.ArgumentOutOfRangeException>(()=>arena.ChangeMob(8));
             Assert.Throws<System.ArgumentOutOfRangeException>(()=>arena.ChangeMob(0));
         }
-        [Test] public void FixedDamageSliderAffectsOnlyLandedHitsWithoutChangingHpCurve()
+        [Test] public void FixedDamageInputAcceptsLargeValuesAndOnlyOverridesLandedDirectHits()
         {
             combat.TestDamageEnabled=true;combat.TestDamage=1;int hp=combat.Mobs[0].hp;
             combat.HurtMob(0,500);Assert.AreEqual(hp-1,combat.Mobs[0].hp);
-            combat.TestDamage=10;combat.HurtMob(0,500);Assert.AreEqual(hp-11,combat.Mobs[0].hp);
-            combat.HurtMob(0,0);Assert.AreEqual(hp-11,combat.Mobs[0].hp);
+            Assert.IsTrue(combat.TrySetTestDamage("250"));
+            foreach(string invalid in new[]{"", "-2", "0", "1e4", "2147483648"}) Assert.IsFalse(combat.TrySetTestDamage(invalid));
+            combat.HurtMob(0,500);Assert.AreEqual(hp-251,combat.Mobs[0].hp);
+            combat.HurtMob(0,0);Assert.AreEqual(hp-251,combat.Mobs[0].hp);
+            combat.HurtMob(0,4,recoil:false,direct:false);Assert.AreEqual(hp-255,combat.Mobs[0].hp);
+            Assert.IsTrue(combat.TrySetTestDamage("2147483647"));
+            combat.HurtMob(0,1);Assert.AreEqual(0,combat.Mobs[0].hp);
             Assert.Throws<System.ArgumentOutOfRangeException>(()=>combat.TestDamage=0);
         }
         [Test] public void SplashPresentsAnImpactAtEveryUniqueLandedTargetIncludingTrainingDummies()

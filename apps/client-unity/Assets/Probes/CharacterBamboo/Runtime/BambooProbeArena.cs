@@ -14,7 +14,11 @@ namespace HuyenLo.Probes
         private BambooProbeInput input;
         private GUIContent[] names;
         private int selected, level, npcFrame = -1;
-        private bool open = true;
+        private bool open = true, damageValid = true;
+        private string damageText;
+        private Vector2 scroll;
+        private const string DamageField = "ArenaFixedDamage";
+        public bool EditingDamage { get; private set; }
         public BambooProbeMobDefinition[] Roster => roster;
         public Npc[] Npcs => npcs;
         public int MobLevel => level;
@@ -24,14 +28,23 @@ namespace HuyenLo.Probes
             string[] labels={"53 · Nấm","131 · Trúc","134 · Ong","178 · Sói","222 · Đạo Tặc","203 · Lực Sĩ","218 · Đao Vệ"};
             names=new GUIContent[labels.Length];for(int i=0;i<names.Length;i++)names[i]=new GUIContent(labels[i],roster[i+1].displayName);
             selected=1;level=roster[selected].level;
+            damageText=combat.TestDamage.ToString();
         }
         private void Start() => combat.SetPlayerClass(1);
         private void Update()
         {
-            if(Keyboard.current!=null && Keyboard.current.f3Key.wasPressedThisFrame) { open=!open; if(open){combat.CancelPending();input.StopAutoAttack();} }
+            if(Keyboard.current!=null && Keyboard.current.f3Key.wasPressedThisFrame) SetOpen(!open || dev.IsOpen);
             int frame=Time.time%1.5f<.5f ? 0 : 1;
             if(frame==npcFrame) return;
             npcFrame=frame; foreach(var npc in npcs) npc.view.sprite=npc.frames[frame];
+        }
+        private void SetOpen(bool value)
+        {
+            open=value;
+            if (!open) { EditingDamage=false; return; }
+            dev.IsOpen=false;
+            combat.CancelPending();
+            input.StopAutoAttack();
         }
         public void ChangeMob(int index)
         {
@@ -57,20 +70,22 @@ namespace HuyenLo.Probes
         }
         private static float Scale => Mathf.Clamp(Screen.height/900f,.65f,1.5f);
         private static Rect Panel => new Rect(Screen.safeArea.xMax/Scale-Mathf.Min(310,Screen.safeArea.width/Scale-24)-12,
-            (Screen.height-Screen.safeArea.yMax)/Scale+52,Mathf.Min(310,Screen.safeArea.width/Scale-24),615);
+            (Screen.height-Screen.safeArea.yMax)/Scale+52,Mathf.Min(310,Screen.safeArea.width/Scale-24),
+            Mathf.Min(640,Screen.safeArea.height/Scale-64));
         public bool ContainsPointer(Vector2 point)
         {
             var p=new Vector2(point.x/Scale,(Screen.height-point.y)/Scale);
             var panel=Panel;
-            return new Rect(panel.x,panel.y,panel.width,28).Contains(p) || open && panel.Contains(p);
+            return !dev.IsOpen && (new Rect(panel.x,panel.y,panel.width,28).Contains(p) || open && panel.Contains(p));
         }
         private void OnGUI()
         {
             var saved=GUI.matrix; GUI.matrix=Matrix4x4.Scale(new Vector3(Scale,Scale,1)); var p=Panel;
-            if(GUI.Button(new Rect(p.x,p.y,p.width,28),open ? "Ẩn sân thử [F3]" : "Sân thử · quái / phái [F3]")) { open=!open; combat.CancelPending();if(open)input.StopAutoAttack(); }
-            if(open)
+            if(!dev.IsOpen && GUI.Button(new Rect(p.x,p.y,p.width,28),open ? "Ẩn sân thử [F3]" : "Sân thử · quái / phái [F3]")) SetOpen(!open);
+            if(open && !dev.IsOpen)
             {
                 GUILayout.BeginArea(new Rect(p.x,p.y+30,p.width,p.height-30),GUI.skin.box);
+                scroll=GUILayout.BeginScrollView(scroll);
                 GUILayout.Label("Bãi thường · Cấp "+level);
                 int next=GUILayout.SelectionGrid(selected-1,names,2,GUILayout.Height(100))+1; if(next!=selected) ChangeMob(next);
                 GUILayout.BeginHorizontal(); GUILayout.Label("Cấp quái "+level);
@@ -83,13 +98,33 @@ namespace HuyenLo.Probes
                 GUILayout.BeginHorizontal();
                 if(GUILayout.Button(combat.AIEnabled ? "AI: bật" : "AI: tắt")) { combat.CancelPending(); combat.AIEnabled=!combat.AIEnabled; }
                 combat.Invulnerable=GUILayout.Toggle(combat.Invulnerable,"Bất tử"); GUILayout.EndHorizontal();
-                dev.ShowAttackRange=GUILayout.Toggle(dev.ShowAttackRange,"Debug tầm đánh · chiêu đang chọn");
+                bool fullDebug=dev.ShowAttackRange && dev.ShowMobAI && dev.ShowColliders;
+                if (GUILayout.Button(fullDebug ? "Tắt tất cả lớp debug" : "Bật tất cả lớp debug"))
+                    dev.ShowAttackRange=dev.ShowMobAI=dev.ShowColliders=!fullDebug;
+                dev.ShowAttackRange=GUILayout.Toggle(dev.ShowAttackRange,"Tầm đánh · đích chính và vùng lan");
+                dev.ShowMobAI=GUILayout.Toggle(dev.ShowMobAI,"AI quái đang chọn · vùng đi / nhịp đòn");
+                dev.ShowColliders=GUILayout.Toggle(dev.ShowColliders,"Collider · nền / cầu / vách");
                 combat.UnlimitedMP=GUILayout.Toggle(combat.UnlimitedMP,"DEV · Không giới hạn MP");
                 combat.FastSkillCooldowns=GUILayout.Toggle(combat.FastSkillCooldowns,"CD test · S2 0,6s / S3 0,9s");
                 GUILayout.Label("T tại chỗ · Shift+T tiếp cận · E/Esc dừng");
                 input.AutoMode=(BambooProbeInput.AttackMode)GUILayout.Toolbar((int)input.AutoMode,new[]{"Đánh tay","Tại chỗ","Tiếp cận"});
-                combat.TestDamageEnabled=GUILayout.Toggle(combat.TestDamageEnabled,"Test damage cố định: "+combat.TestDamage);
-                combat.TestDamage=Mathf.RoundToInt(GUILayout.HorizontalSlider(combat.TestDamage,1,10));
+                GUILayout.BeginHorizontal();
+                combat.TestDamageEnabled=GUILayout.Toggle(combat.TestDamageEnabled,"Damage cố định");
+                var inputEvent=Event.current;
+                if (GUI.GetNameOfFocusedControl()==DamageField && inputEvent.type==EventType.KeyDown &&
+                    (inputEvent.keyCode==KeyCode.Return || inputEvent.keyCode==KeyCode.KeypadEnter || inputEvent.keyCode==KeyCode.Escape))
+                {
+                    GUI.FocusControl(string.Empty);
+                    inputEvent.Use();
+                }
+                GUI.SetNextControlName(DamageField);
+                string entered=GUILayout.TextField(damageText, GUILayout.MinWidth(108));
+                if (entered != damageText) { damageText=entered; damageValid=combat.TrySetTestDamage(entered); }
+                EditingDamage=GUI.GetNameOfFocusedControl()==DamageField;
+                GUILayout.EndHorizontal();
+                if(!damageValid) GUILayout.Label("Nhập số nguyên dương · đang dùng "+combat.TestDamage);
+                if(dev.ShowAttackRange) GUILayout.Label(dev.AttackRangeSummary);
+                if(dev.ShowMobAI && combat.Focus>=0) GUILayout.Label(dev.MobAiSummary);
                 foreach(var mob in combat.Mobs) if(mob.linhBien) GUILayout.Label("Linh Biến: "+mob.view.Definition.displayName+" · Lv"+mob.level);
                 GUILayout.Label("Tới bãi · số con 1 / 2 / 3 / 4");
                 GUILayout.BeginHorizontal(); for(int i=0;i<4;i++) if(GUILayout.Button((i+1)+" con")) dev.TeleportToCheckpoint(i+1); GUILayout.EndHorizontal();
@@ -101,8 +136,10 @@ namespace HuyenLo.Probes
                 GUILayout.BeginHorizontal();if(GUILayout.Button("Mái nhà"))dev.TeleportToCheckpoint(8);if(GUILayout.Button("Sàn treo"))dev.TeleportToCheckpoint(9);if(GUILayout.Button("Nước nông"))dev.TeleportToCheckpoint(10);GUILayout.EndHorizontal();
                 GUILayout.BeginHorizontal();if(GUILayout.Button("Cầu hồ"))dev.TeleportToCheckpoint(11);if(GUILayout.Button("Bậc thấp"))dev.TeleportToCheckpoint(12);if(GUILayout.Button("Bậc cao"))dev.TeleportToCheckpoint(13);GUILayout.EndHorizontal();
                 GUILayout.Label("HP / ST theo cấp · F5 hồi HP/MP · F1 DEV");
+                GUILayout.EndScrollView();
                 GUILayout.EndArea();
             }
+            else EditingDamage=false;
             GUI.matrix=saved;
             if(Event.current.type!=EventType.Repaint || Camera.main==null) return;
             foreach(var npc in npcs)

@@ -92,6 +92,13 @@ namespace HuyenLo.Probes
         private void Update()
         {
             if (tools != null && dev.WasPressedThisFrame()) tools.IsOpen = !tools.IsOpen;
+            if (arena != null && arena.EditingDamage)
+            {
+                motor.ClearInput();
+                StopAutoAttack();
+                combat.CancelPending();
+                return;
+            }
             if (back.WasPressedThisFrame())
             {
                 if (tools != null && tools.IsOpen) tools.IsOpen = false;

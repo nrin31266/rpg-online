@@ -16,7 +16,8 @@ namespace HuyenLo.Probes
         private string[] outfitNames, headNames;
         private Vector2 scroll;
         private bool open, overview;
-        public bool ShowAttackRange { get; set; }
+        public bool ShowAttackRange { get; set; } = true;
+        public bool ShowMobAI { get; set; }
         private int mobIndex;
         private static readonly string[] MobModes = { "Đứng", "Chạy", "Đánh", "Phản ứng", "Từng pose" };
         public bool IsOpen
@@ -35,6 +36,28 @@ namespace HuyenLo.Probes
         private static readonly string[] TabNames = { "Chung", "Ngoại hình", "Map", "Quái", "Thông số" };
         public DevTab Tab { get; set; }
         public bool ShowColliders { get => colliderOverlay.activeSelf; set => colliderOverlay.SetActive(value); }
+        public string AttackRangeSummary
+        {
+            get
+            {
+                int index=combat.SelectedSkill;
+                var skill=BambooProbeCombatSession.Skills[index];
+                float vertical=BambooProbeCombatSession.SkillVerticalLimit(index);
+                string name=index==0 ? "Tân Lữ" : index<4 ? $"Kiếm S{index}" : $"Cung S{index-3}";
+                return $"{name} · tầm chính {skill.range:0.##}u" + (vertical<skill.range ? $" · cao ±{vertical:0.##}u" : "") +
+                    (skill.cap>1 ? $"\nLan quanh đích · cách người tung tối đa {BambooProbeCombatSession.SplashReach(index):0.##}u" : "");
+            }
+        }
+        public string MobAiSummary
+        {
+            get
+            {
+                var mob=combat.Mobs[combat.Focus];
+                string attack=mob.state==BambooProbeCombatSession.MobState.Attack || mob.state==BambooProbeCombatSession.MobState.Recovery
+                    ? mob.ranged ? " · Đòn xa" : " · Đòn gần" : "";
+                return $"{mob.stats.id} · {mob.state}{attack}\nĐòn sau {Mathf.Max(0,mob.nextAttack-combat.Clock):0.00}s";
+            }
+        }
         private static readonly Color[] MobBarColors = { new Color(1, .28f, .45f), new Color(.12f, .9f, 1), new Color(1, .8f, .08f) };
         private int barColorOffset;
         public Color MobBarColor(int index) => MobBarColors[(index + barColorOffset) % MobBarColors.Length];
@@ -69,7 +92,8 @@ namespace HuyenLo.Probes
             visual.UseBow = false;
             if(combat!=null && combat.SkillsEnabled) combat.SetPlayerClass(1);
             motor.DebugRunSpeed = 1.5f;
-            colliderOverlay.SetActive(false);
+            ShowColliders = ShowMobAI = false;
+            ShowAttackRange = true;
             foreach (var mob in mobPreviews) mob.ResetPreview();
             if (combat != null) { combat.CombatEnabled = true; combat.AIEnabled = true; combat.Invulnerable = false; combat.ResetCombat(); }
             SetOverview(false);
@@ -160,17 +184,32 @@ namespace HuyenLo.Probes
             }
         }
 
+        private void DrawCombatDebug()
+        {
+            if(Event.current.type!=EventType.Repaint || combat==null || !combat.CombatEnabled || !combat.SkillsEnabled ||
+                !ShowAttackRange && !ShowMobAI)return;
+            var saved=GUI.color;var matrix=GUI.matrix;GUI.matrix=Matrix4x4.identity;
+            if (ShowAttackRange) DrawAttackRange();
+            if (ShowMobAI && combat.Focus>=0)
+            {
+                var mob=combat.Mobs[combat.Focus];
+                var from=new Vector2(mob.walkX.x,mob.home.y+.10f);
+                var to=new Vector2(mob.walkX.y,from.y);
+                Line(from,to,Color.yellow);
+                Line(from,from+Vector2.up*.3f,Color.yellow);
+                Line(to,to+Vector2.up*.3f,Color.yellow);
+            }
+            GUI.color=saved;GUI.matrix=matrix;
+        }
+        private void Line(Vector2 a,Vector2 b,Color color)
+        {
+            var pa=gameCamera.WorldToScreenPoint(a);var pb=gameCamera.WorldToScreenPoint(b);
+            var from=new Vector2(pa.x,Screen.height-pa.y);var to=new Vector2(pb.x,Screen.height-pb.y);var delta=to-from;
+            GUI.color=color;GUIUtility.RotateAroundPivot(Mathf.Atan2(delta.y,delta.x)*Mathf.Rad2Deg,from);
+            GUI.DrawTexture(new Rect(from.x,from.y-1,delta.magnitude,2),Texture2D.whiteTexture);GUI.matrix=Matrix4x4.identity;
+        }
         private void DrawAttackRange()
         {
-            if(Event.current.type!=EventType.Repaint || !ShowAttackRange || combat==null || !combat.SkillsEnabled)return;
-            var saved=GUI.color;var matrix=GUI.matrix;GUI.matrix=Matrix4x4.identity;
-            void Line(Vector2 a,Vector2 b,Color color)
-            {
-                var pa=gameCamera.WorldToScreenPoint(a);var pb=gameCamera.WorldToScreenPoint(b);
-                var from=new Vector2(pa.x,Screen.height-pa.y);var to=new Vector2(pb.x,Screen.height-pb.y);var delta=to-from;
-                GUI.color=color;GUIUtility.RotateAroundPivot(Mathf.Atan2(delta.y,delta.x)*Mathf.Rad2Deg,from);
-                GUI.DrawTexture(new Rect(from.x,from.y-1,delta.magnitude,2),Texture2D.whiteTexture);GUI.matrix=Matrix4x4.identity;
-            }
             int skill=combat.SelectedSkill;
             float range=BambooProbeCombatSession.Skills[skill].range;
             float vertical=BambooProbeCombatSession.SkillVerticalLimit(skill);
@@ -189,20 +228,39 @@ namespace HuyenLo.Probes
                 var across=new Vector2(-corner.x,corner.y);
                 Line(origin+corner,origin+across,Color.cyan);Line(origin-corner,origin-across,Color.cyan);
             }
-            for(int i=0;i<combat.Mobs.Length;i++)
+            int focus=combat.Focus;
+            if(focus<0)return;
+            string reason=combat.SkillTargetBlock(focus,skill);
+            var primary=combat.MobCenter(focus);
+            Line(origin,primary,reason.Length==0?new Color(.3f,1,.4f,.65f):new Color(1,.55f,.2f,.65f));
+            var screen=gameCamera.WorldToScreenPoint(primary);GUI.color=Color.white;
+            GUI.Label(new Rect(screen.x+8,Screen.height-screen.y-24,215,24),reason.Length==0?"Trong tầm · có đường ngắm":reason);
+            if(reason.Length!=0 || BambooProbeCombatSession.Skills[skill].cap<=1)return;
+
+            var previous=SplashOutlinePoint(origin,primary,skill,0);
+            var splashColor=new Color(.96f,.60f,1,.80f);
+            for(int i=1;i<=64;i++)
             {
-                var m=combat.Mobs[i];if(m.hp<=0 || Vector2.Distance(origin,m.position)>range+2)continue;
-                string reason=combat.SkillTargetBlock(i,skill);var point=m.position+Vector2.up*.8f;
-                Line(origin,point,reason.Length==0?new Color(.3f,1,.4f,.65f):new Color(1,.55f,.2f,.65f));
-                var screen=gameCamera.WorldToScreenPoint(point);GUI.color=Color.white;
-                if(i==combat.Focus)GUI.Label(new Rect(screen.x+8,Screen.height-screen.y-24,215,24),reason.Length==0?"Trong tầm · có đường ngắm":reason);
+                var next=SplashOutlinePoint(origin,primary,skill,i*(2*Mathf.PI/64));
+                Line(previous,next,splashColor);previous=next;
             }
-            GUI.color=saved;GUI.matrix=matrix;
+            for(int i=0;i<combat.Mobs.Length;i++)
+                if(i!=focus && combat.Mobs[i].hp>0 && BambooProbeCombatSession.CanPropagate(origin,primary,combat.MobCenter(i),skill))
+                    Line(primary,combat.MobCenter(i),splashColor);
+        }
+        public static Vector2 SplashOutlinePoint(Vector2 origin, Vector2 primary, int skill, float angle)
+        {
+            var direction=new Vector2(Mathf.Cos(angle),Mathf.Sin(angle));
+            float ellipseDistance=1/(direction/BambooProbeCombatSession.SplashRadii).magnitude;
+            var offset=primary-origin;
+            float projected=Vector2.Dot(offset,direction), radius=BambooProbeCombatSession.SplashReach(skill);
+            float circleDistance=-projected+Mathf.Sqrt(Mathf.Max(0,projected*projected+radius*radius-offset.sqrMagnitude));
+            return primary+direction*Mathf.Min(ellipseDistance,circleDistance);
         }
         private void OnGUI()
         {
             DrawCombatHUD();
-            DrawAttackRange();
+            DrawCombatDebug();
             float scale = Mathf.Clamp(Screen.height / 900f, .8f, 1.5f);
             var previous = GUI.matrix;
             GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1));
@@ -247,9 +305,8 @@ namespace HuyenLo.Probes
                 }
                 if (Tab == DevTab.Map)
                 {
-                    bool show = GUILayout.Toggle(colliderOverlay.activeSelf, "Hiện collider");
+                    ShowColliders = GUILayout.Toggle(ShowColliders, "Hiện collider");
                     GUILayout.Label("Vàng = nền · Cyan = cầu · Magenta = vách");
-                    colliderOverlay.SetActive(show);
                     bool nextOverview = GUILayout.Toggle(overview, "Toàn cảnh map");
                     if (nextOverview != overview) SetOverview(nextOverview);
                     int point = GUILayout.SelectionGrid(-1, checkpointNames, 2, GUILayout.Height(28 * Mathf.CeilToInt(checkpoints.Length / 2f)));

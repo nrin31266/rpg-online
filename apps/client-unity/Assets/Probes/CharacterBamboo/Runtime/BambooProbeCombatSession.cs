@@ -356,10 +356,10 @@ namespace HuyenLo.Probes
             critical = player && UnityEngine.Random.value < .05f;
             return Damage(attack, defense, variation, critical);
         }
-        public void HurtMob(int index, int damage, int strikeFacing = 0, bool critical = false, bool recoil = true)
+        public void HurtMob(int index, int damage, int strikeFacing = 0, bool critical = false, bool recoil = true, bool direct = true)
         {
             if (index < 0 || index >= mobs.Length || damage < 0) throw new ArgumentOutOfRangeException();
-            if(TestDamageEnabled && damage>0) damage=TestDamage;
+            if(TestDamageEnabled && direct && damage>0) damage=TestDamage;
             var m = mobs[index]; if (m.hp <= 0) return;
             int lost = Mathf.Min(damage, m.hp); m.hp -= lost;
             if (lost > 0)
@@ -437,7 +437,7 @@ namespace HuyenLo.Probes
                     bool hit = PlayerHP > 0 && HasSight(hitOrigin,PlayerCenter) && (m.diving
                         ? hitDelta.sqrMagnitude<=.80f*.80f
                         : m.ranged
-                        ? hitDelta.magnitude <= m.stats.ranged && Mathf.Abs(hitDelta.y) <= 3
+                        ? InMobRangedRange(hitDelta, m.stats.ranged)
                         : Mathf.Abs(hitDelta.x) <= m.stats.melee && Mathf.Abs(hitDelta.y) <= 1 && hitDelta.x * m.attackFacing >= 0);
                     m.aim = PlayerCenter;
                     if (hit)
@@ -476,13 +476,13 @@ namespace HuyenLo.Probes
                 return;
             }
             bool melee = !m.IsFlying && Mathf.Abs(delta.x) <= m.stats.melee && Mathf.Abs(delta.y) <= 1 && HasSight(Center(m), PlayerCenter);
-            bool ranged = delta.magnitude <= m.stats.ranged && Mathf.Abs(delta.y) <= 3 && HasSight(Center(m), PlayerCenter);
+            bool ranged = InMobRangedRange(delta, m.stats.ranged) && HasSight(Center(m), PlayerCenter);
             var nearest = new Vector2(Mathf.Clamp(PlayerCenter.x, m.walkX.x, m.walkX.y), Center(m).y);
             bool canMove = Mathf.Abs(nearest.x - m.position.x) > .08f && HasSight(Center(m), nearest);
             bool sameFloor = (m.IsFlying?Mathf.Abs(motor.Position.y-m.position.y)<3:Mathf.Abs(motor.Position.y-m.home.y)<=.12f) && PlayerCenter.x>=m.walkX.x && PlayerCenter.x<=m.walkX.y;
             bool canApproach = m.IsFlying?sameFloor && HasSight(Center(m),PlayerCenter):canMove && sameFloor;
-            bool canReach = melee || ranged || canApproach || (canMove && Mathf.Abs(delta.y) <= 3 &&
-                Vector2.Distance(nearest, PlayerCenter) <= m.stats.ranged && HasSight(nearest, PlayerCenter));
+            bool canReach = melee || ranged || canApproach || (canMove &&
+                InMobRangedRange(PlayerCenter - nearest, m.stats.ranged) && HasSight(nearest, PlayerCenter));
             if (!canReach)
             {
                 if (m.engaged)
@@ -497,13 +497,14 @@ namespace HuyenLo.Probes
             if (Mathf.Abs(delta.x) > .08f) m.facing = delta.x > 0 ? 1 : -1;
             if (melee || ranged)
             {
+                bool afterRanged = m.ranged && m.resolved && !m.IsFlying && !m.view.Definition.boss;
                 Vector2 bite=new Vector2(Mathf.Clamp(motor.Position.x-m.facing*.44f,m.walkX.x,m.walkX.y),
                     Mathf.Clamp(motor.Position.y+.15f,m.home.y+.15f,m.home.y+3.15f));
                 bool dive=m.IsFlying && delta.sqrMagnitude<=2.35f*2.35f &&
                     (bite+Vector2.up*.8f-PlayerCenter).sqrMagnitude<=.65f*.65f && HasSight(Center(m),bite+Vector2.up*.8f);
                 if (!melee && !dive && canApproach && (!m.IsFlying || m.position.y>motor.Position.y+.85f))
                 {
-                    Approach(m, dt);
+                    Approach(m, dt, afterRanged);
                     if (m.state == MobState.Chase) return;
                 }
                 m.state = MobState.Idle;
@@ -533,6 +534,7 @@ namespace HuyenLo.Probes
                     }
                     m.nextAttack = clock + m.stats.interval;
                 }
+                else if (afterRanged && !melee) RepositionAfterRanged(m, dt);
                 else if (!m.IsFlying && sameFloor && HasSight(Center(m), nearest)) Approach(m, dt);
             }
             else
@@ -540,7 +542,9 @@ namespace HuyenLo.Probes
                 Approach(m, dt);
             }
         }
-        private void Approach(Mob m, float dt)
+        private static bool InMobRangedRange(Vector2 delta, float range) => delta.sqrMagnitude <= range * range && Mathf.Abs(delta.y) <= 3;
+
+        private void Approach(Mob m, float dt, bool afterRanged = false)
         {
             float side = PlayerCenter.x - m.position.x >= 0 ? 1 : -1;
             if(m.IsFlying)
@@ -549,12 +553,33 @@ namespace HuyenLo.Probes
                 var flightTarget=new Vector2(Mathf.Clamp(PlayerCenter.x-side*.9f,lane.x,lane.y),Mathf.Clamp(motor.Position.y+.4f,m.home.y+.15f,m.home.y+3.15f));
                 var before=m.position;FlyTo(m,flightTarget,m.stats.speed*dt);m.state=(m.position-before).sqrMagnitude>.00001f?MobState.Chase:MobState.Idle;return;
             }
-            float target = Mathf.Clamp(PlayerCenter.x - side * m.stats.melee * .85f, m.walkX.x, m.walkX.y);
+            float target = GroundStagingTarget(m, PlayerCenter.x - side * m.stats.melee * .85f, side);
+            // Resume pursuit once an opening leads past the firing spot, without undoing the backstep each tick.
+            if (afterRanged && side == m.attackFacing && side * (target - m.origin.x) <= .08f)
+            { m.state = MobState.Idle; return; }
+            GroundStep(m, target, dt);
+        }
+
+        private void RepositionAfterRanged(Mob m, float dt)
+        {
+            int side = m.attackFacing;
+            if (side * (PlayerCenter.x - m.position.x) <= .08f || side * (m.position.x - m.origin.x) > .08f) return;
+            float x = GroundStagingTarget(m, m.origin.x - side * .45f, -side);
+            float remaining=Mathf.Abs(x - m.position.x);
+            if (remaining <= .02f) return;
+            var target = new Vector2(x, Center(m).y);
+            if (InMobRangedRange(PlayerCenter - target, m.stats.ranged) && HasSight(target, PlayerCenter))
+                GroundStep(m, x, dt * Mathf.Lerp(.35f,.65f,remaining/.15f));
+        }
+
+        private float GroundStagingTarget(Mob m, float target, float side)
+        {
             int index = Array.IndexOf(mobs, m);
             for (int i = 0; i < mobs.Length; i++)
             {
                 var other = mobs[i];
-                if (other == m || other.hp <= 0 || other.state == MobState.Return || Mathf.Abs(other.previous.y - m.previous.y) > .12f) continue;
+                if (other == m || other.hp <= 0 || other.state == MobState.Return || other.IsFlying || other.view.Definition.dummy ||
+                    Mathf.Abs(other.previous.y - m.previous.y) > .12f || other.previous.x < m.walkX.x || other.previous.x > m.walkX.y) continue;
                 float ahead = side * (other.previous.x - m.previous.x);
                 if (ahead > .001f || (Mathf.Abs(ahead) <= .001f && i < index))
                 {
@@ -563,15 +588,18 @@ namespace HuyenLo.Probes
                 }
             }
             target = Mathf.Clamp(target, m.walkX.x, m.walkX.y);
-            // Contact/separation may stop forward progress, never push a mob away from the player.
-            target = side > 0 ? Mathf.Max(m.position.x, target) : Mathf.Min(m.position.x, target);
-            if (!HasSight(Center(m), new Vector2(target, Center(m).y))) { m.state = MobState.Idle; return; }
-            bool moved = MoveMob(m, target, m.stats.speed * dt);
-            m.state = (moved || dt == 0) && Mathf.Abs(target - m.position.x) > .08f ? MobState.Chase : MobState.Idle;
+            return side > 0 ? Mathf.Max(m.position.x, target) : Mathf.Min(m.position.x, target);
+        }
+
+        private void GroundStep(Mob m, float target, float dt)
+        {
+            bool canStep = Mathf.Abs(target - m.position.x) > .02f && HasSight(Center(m), new Vector2(target, Center(m).y));
+            m.state = canStep && (dt == 0 || MoveMob(m, target, m.stats.speed * dt)) ? MobState.Chase : MobState.Idle;
         }
         private void RestPatrol(Mob m)
         {
             m.state = MobState.Idle;
+            m.ranged = false;
             m.patrolTarget = m.position.x;
             m.patrolRestUntil = clock + (m.IsFlying?(40+m.flightTick/4%5)/30f:UnityEngine.Random.Range(1.2f, 2f));
         }

@@ -15,12 +15,12 @@ namespace HuyenLo.Probes
         }
         public static readonly Skill[] Skills = {
             new Skill(1,0,1,1.2f,.7f,.10f,.32f,1),
-            new Skill(5,2,1,1.7f,.6f,.12f,.30f,1.2f),
+            new Skill(5,2,1,1.55f,.6f,.12f,.30f,1.2f),
             new Skill(10,3,3,1.7f,.9f,.14f,.30f,1.35f),
-            new Skill(17,16,5,1.7f,6,.16f,.40f,2.8f),
-            new Skill(5,2,1,5.8f,.6f,.12f,.30f,1.15f),
-            new Skill(10,3,3,5.6f,.9f,.12f,.34f,.7f),
-            new Skill(17,16,5,6f,6,.18f,.40f,2.8f)
+            new Skill(17,16,5,1.85f,6,.16f,.40f,2.8f),
+            new Skill(5,2,1,5.7f,.6f,.12f,.30f,1.15f),
+            new Skill(10,3,3,5.4f,.9f,.12f,.34f,.7f),
+            new Skill(17,16,5,5.6f,6,.18f,.40f,2.8f)
         };
         [SerializeField] private bool skillsEnabled;
         [SerializeField] private int playerLevel = 20;
@@ -44,7 +44,14 @@ namespace HuyenLo.Probes
         public bool FastSkillCooldowns { get; set; } = true;
         public float SkillCooldownDuration(int skill)=>FastSkillCooldowns && (skill==2 || skill==5) ? .6f : FastSkillCooldowns && (skill==3 || skill==6) ? .9f : Skills[skill].cooldown;
         private int testDamage=5;
-        public int TestDamage { get=>testDamage; set {if(value<1 || value>10)throw new ArgumentOutOfRangeException(nameof(value));testDamage=value;} }
+        public int TestDamage { get=>testDamage; set {if(value<1)throw new ArgumentOutOfRangeException(nameof(value));testDamage=value;} }
+        public bool TrySetTestDamage(string text)
+        {
+            if (!int.TryParse(text, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out int value) || value < 1)
+                return false;
+            TestDamage = value;
+            return true;
+        }
         public int SelectedSkill => selectedSkill;
         public float SkillCooldown(int index) => Mathf.Max(0, skillReady[index]-clock);
         public bool SkillUnlocked(int index) => index >= 0 && index < Skills.Length && playerLevel >= Skills[index].level &&
@@ -127,18 +134,21 @@ namespace HuyenLo.Probes
         }
         private static int Round(float value) => Mathf.FloorToInt(value+.5f);
         public static float SkillVerticalLimit(int skill) => skill<4?1:Skills[skill].range;
+        public Vector2 MobCenter(int index) => Center(mobs[index]);
         public string SkillTargetBlock(int index,int skill)
         {
             if(skill<0 || skill>=Skills.Length)return "Chưa chọn kỹ năng";
             if(index<0 || index>=mobs.Length || mobs[index].hp<=0)return "Mục tiêu không còn sống";
-            var origin=PlayerCenter;var target=Center(mobs[index]);
+            return PrimaryBlock(PlayerCenter, MobCenter(index), skill);
+        }
+        private static string PrimaryBlock(Vector2 origin, Vector2 target, int skill)
+        {
             if(Vector2.Distance(origin,target)>Skills[skill].range)return "Ngoài tầm";
             if(Mathf.Abs(origin.y-target.y)>SkillVerticalLimit(skill))return "Lệch tầng cận chiến";
             return HasSight(origin,target)?"":"Vật cản";
         }
         private bool SkillEligible(int index, int life, Vector2 origin, int skill)
-            => Valid(index,life) && Mathf.Abs(origin.y-Center(mobs[index]).y)<=SkillVerticalLimit(skill) &&
-                Vector2.Distance(origin,Center(mobs[index])) <= Skills[skill].range && HasSight(origin,Center(mobs[index]));
+            => Valid(index,life) && PrimaryBlock(origin, MobCenter(index), skill).Length == 0;
         private bool SkillApproach(Mob m,int skill)
         {
             if(!motor.Grounded || Mathf.Abs(motor.Position.y-m.position.y)>.18f || Mathf.Abs(motor.Position.x-m.position.x)>Skills[skill].range+4 || !HasSight(PlayerCenter,Center(m)))return false;
@@ -233,14 +243,15 @@ namespace HuyenLo.Probes
         }
         private void AddSkillTarget(int index)
         { skillTargets[skillTargetCount]=index; skillLives[skillTargetCount]=mobs[index].life; skillTargetCount++; }
-        private const float SplashWidth = 3.35f, SplashHeight = 1.35f, SplashReach = 2.15f;
+        public static Vector2 SplashRadii { get; } = new Vector2(3.35f, 1.35f);
+        public static float SplashReach(int skill) => Skills[skill].range+2.15f;
         private Vector2 bowAimAtCast;
 
-        private bool CanPropagate(Vector2 primary, Vector2 secondary, int skill)
+        internal static bool CanPropagate(Vector2 origin, Vector2 primary, Vector2 secondary, int skill)
         {
-            Vector2 normalized = (secondary-primary)/new Vector2(SplashWidth,SplashHeight);
-            float reach=Skills[skill].range+SplashReach;
-            return normalized.sqrMagnitude<=1 && (secondary-actionOrigin).sqrMagnitude<=reach*reach &&
+            Vector2 normalized = (secondary-primary)/SplashRadii;
+            float reach=SplashReach(skill);
+            return normalized.sqrMagnitude<=1 && (secondary-origin).sqrMagnitude<=reach*reach &&
                 HasSight(primary,secondary);
         }
 
@@ -256,7 +267,7 @@ namespace HuyenLo.Probes
                     bool exists=false; for(int j=0;j<skillTargetCount;j++) if(skillTargets[j]==i) exists=true;
                     if(exists) continue;
                     Vector2 center=Center(mobs[i]); float d=(center-origin).sqrMagnitude;
-                    if(d<distance && CanPropagate(origin,center,skill)) { distance=d; best=i; }
+                    if(d<distance && CanPropagate(actionOrigin,origin,center,skill)) { distance=d; best=i; }
                 }
                 if(best<0) break;
                 AddSkillTarget(best);
@@ -299,7 +310,7 @@ namespace HuyenLo.Probes
             {
                 int index=skillTargets[i];
                 if(!Valid(index,skillLives[i])) continue;
-                if(actionSkill==5 && (index==actionTarget?!primary:!CanPropagate(linkOrigin,Center(mobs[index]),actionSkill))) continue;
+                if(actionSkill==5 && (index==actionTarget?!primary:!CanPropagate(actionOrigin,linkOrigin,Center(mobs[index]),actionSkill))) continue;
                 float power=actionSkill==5 ? SpreadPower(i) : actionSkill==3 ? 2.8f-i*.2f : actionSkill==6 && i>0 ? 1.6f : Skills[actionSkill].power;
                 float distance=Vector2.Distance(actionOrigin,Center(mobs[index]));
                 if(masterySnapshot && (actionSkill>=1 && actionSkill<=3 && distance<=1.2f || actionSkill>=4 && distance>=4)) power*=1.12f;
@@ -322,7 +333,7 @@ namespace HuyenLo.Probes
             float chance=skill==5 ? (m.view.Definition.boss ? .02f : m.IsLinhBien ? .03f : .05f) : m.view.Definition.boss ? 1 : m.IsLinhBien ? .40f : .55f;
             if(UnityEngine.Random.value>=chance) return;
             if(m.view.Definition.boss) m.slowUntil=clock+3;
-            else { m.frozenUntil=clock+1.5f; m.freezeProtectedUntil=m.frozenUntil+3; m.resolved=true; m.state=MobState.Idle; m.flight=null; }
+            else { m.frozenUntil=clock+1.5f; m.freezeProtectedUntil=m.frozenUntil+3; m.resolved=true; m.ranged=false; m.state=MobState.Idle; m.flight=null; }
         }
         private static void ClearStatuses(Mob m)
         { m.burnUntil=m.burnNext=m.frozenUntil=m.freezeProtectedUntil=m.slowUntil=0; }
@@ -332,7 +343,7 @@ namespace HuyenLo.Probes
             if(m.burnUntil>0 && clock>=m.burnNext && m.burnNext<=m.burnUntil+.0001f)
             {
                 m.burnNext+=1; int index=Array.IndexOf(mobs,m);
-                HurtMob(index,Mathf.Max(1,Round(.06f*m.burnAttack*100/(100+m.stats.defense))),0,false,false);
+                HurtMob(index,Mathf.Max(1,Round(.06f*m.burnAttack*100/(100+m.stats.defense))),recoil:false,direct:false);
                 if(m.hp<=0) return true;
             }
             if(clock<m.slowUntil && m.nextAttack>clock && m.state!=MobState.Attack && m.state!=MobState.Recovery) m.nextAttack+=dt*.25f;

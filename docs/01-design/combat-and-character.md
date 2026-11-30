@@ -136,12 +136,12 @@ Tên hiển thị dưới đây dùng chung cho bảng kỹ năng, tooltip và V
 
 | Class / profile | Lv / manual | Primary / propagation | Power | Max | MP / CD | Status |
 | --- | --- | --- | --- | ---: | --- | --- |
-| Thanh Phong Trảm | 5 / Q6 | Cận chiến, một mục tiêu, 1,7 u | 1,20 × | 1 | 2 / 0,60 s | Không |
+| Thanh Phong Trảm | 5 / Q6 | Cận chiến, một mục tiêu, 1,55 u | 1,20 × | 1 | 2 / 0,60 s | Không |
 | Phần Viêm Trảm | 10 / Q8 | Primary cận chiến 1,7 u + secondary gần primary; bounds ở contract dưới | 1,35 × / mục tiêu | 3 | 3 / 0,90 s | Bỏng 4% |
-| Thiên Cương Kiếm Khí | 17 / Q11 | Cận chiến: primary 1,7 u + secondary gần primary; primary-first falloff | 2,80 / 2,60 / 2,40 / 2,20 / 2,00 × | 5 | 16 / 6 s | Bỏng 70% |
-| Linh Vũ Tiễn | 5 / Q6 | Một mục tiêu logic, 5,8 u; một tên hình ảnh | 1,15 × | 1 | 2 / 0,60 s | Không |
-| Tam Tinh Tiễn | 10 / Q8 | Spread logic 5,6 u, ba hit | 0,70 / 0,60 / 0,50 × / tên | 3 hit indices; tối đa 3 target, cho phép trùng target | 3 / 0,90 s | Băng Hàn: 5% Normal / 3% Linh; 2% Boss / PvP |
-| Huyền Băng Tiễn | 17 / Q11 | Mục tiêu chính 6 u + nổ quanh đích chính theo vùng lan của Arena | 2,80 × chính; 1,60 × phụ | 1 + 4 | 16 / 6 s | Băng Hàn: 55% Normal / 40% Linh; 100% Boss / PvP |
+| Thiên Cương Kiếm Khí | 17 / Q11 | Cận chiến: primary 1,85 u + secondary gần primary; primary-first falloff | 2,80 / 2,60 / 2,40 / 2,20 / 2,00 × | 5 | 16 / 6 s | Bỏng 70% |
+| Linh Vũ Tiễn | 5 / Q6 | Một mục tiêu logic, 5,70 u; một tên hình ảnh | 1,15 × | 1 | 2 / 0,60 s | Không |
+| Tam Tinh Tiễn | 10 / Q8 | Spread logic 5,40 u, ba hit | 0,70 / 0,60 / 0,50 × / tên | 3 hit indices; tối đa 3 target, cho phép trùng target | 3 / 0,90 s | Băng Hàn: 5% Normal / 3% Linh; 2% Boss / PvP |
+| Huyền Băng Tiễn | 17 / Q11 | Mục tiêu chính 5,60 u + nổ quanh đích chính theo vùng lan của Arena | 2,80 × chính; 1,60 × phụ | 1 + 4 | 16 / 6 s | Băng Hàn: 55% Normal / 40% Linh; 100% Boss / PvP |
 
 Tầm đánh trong skill profiles là tầm thực, không cộng thêm nội tại. Chốt2026-11-30: cả ba kỹ năng Kiếm đều áp sát; S3 không có primary range xa5,5u. Các kỹ năng lan theo vùng chung ở [quy tắc lan](#target-propagation). Cung dùng bán kính theo từng chiêu trong bảng, đối xứng lên/xuống, không thêm trần độ cao3u; vẫn bị tường solid chặn. Mặt nền one-way mỏng không chặn đường ngắm hai phía. Phần Viêm Trảm có cùng Bỏng 4% ở mọi level từ Lv 10; Thiên Cương Kiếm Khí dùng cùng effect với 70% chance. Nội tại Lv 13 chỉ nhân sát thương trực tiếp khi đúng cự ly.
 
@@ -251,7 +251,7 @@ Các range primary trong bảng skill **giữ nguyên**. Bảng này chỉ là c
 #### Primary range/vertical
 
 - **Trạng thái hiện hành:** Current primary ranges giữ; vertical tolerance chưa khóa, cần probe độc lập
-- **Cách thử đề xuất:** Logical distance từ action combat origin tới authored hurtbox center; melee vertical1 u thử trước; các mức dọc cũ1,3 so3u là lịch sử; chốt hiện hành: Kiếm vertical1u, Cung dùng bán kính 5,8/5,6/6u theo chiêu, không có trần dọc riêng. Tất cả vẫn phải trong range primary hiện hành
+- **Cách thử đề xuất:** Đo từ tâm logic lúc tung chiêu tới tâm logic mục tiêu. Kiếm giới hạn chênh cao 1u. Cung dùng bán kính của từng chiêu trong bảng.
 - **Điều kiện lựa chọn:** Biên range/vertical, cùng vị trí đổi sprite size, target trên tầng; không hidden target-size buff. Nếu closest hurtbox-point tốt hơn center, trình riêng thay vì silently đổi metric
 
 #### Vùng lan Kiếm và Cung
@@ -481,7 +481,7 @@ Q2 dùng bậc nhảy và lối đi qua mép sàn để trở về. Sàn kết c
 - **Chọn mục tiêu phụ:** L: không
 - **Giới hạn mục tiêu:** L:1
 - **Thời điểm trúng:** B:+0,12/lock0,30
-- **Tầm đánh:** B:1,7; vertical/metric O
+- **Tầm đánh:** B:primary 1,55u với chênh cao tối đa 1u trong Arena
 - **Power / MP / CD:** B:bảng skill
 - **Trạng thái:** L:không
 - **VFX:** [Art contract](../03-art/art-and-visual-production.md#six-skill-visual): S1/default
@@ -495,7 +495,7 @@ Q2 dùng bậc nhảy và lối đi qua mép sàn để trở về. Sàn kết c
 - **Chọn mục tiêu phụ:** B:query quanh primary tại resolve; bounds O
 - **Giới hạn mục tiêu:** L:1+2
 - **Thời điểm trúng:** B:+0,14/0,30
-- **Tầm đánh:** B:primary1,7; splash O
+- **Tầm đánh:** B:primary 1,70u với chênh cao tối đa 1u, lan theo vùng chung
 - **Power / MP / CD:** B:bảng skill
 - **Trạng thái:** B:Bỏng4%, cache unique
 - **VFX:** Art:S2 hot-qi; concept PROBE
@@ -509,7 +509,7 @@ Q2 dùng bậc nhảy và lối đi qua mép sàn để trở về. Sàn kết c
 - **Chọn mục tiêu phụ:** B:primary index0 + gần-primary; bounds O
 - **Giới hạn mục tiêu:** L:1+4
 - **Thời điểm trúng:** B:+0,16/0,40
-- **Tầm đánh:** B:primary1,7; splash theo vùng chung, tối đa3,85u từ action origin
+- **Tầm đánh:** B:primary 1,85u với chênh cao tối đa 1u, lan theo vùng chung
 - **Power / MP / CD:** B:bảng skill, index0..4
 - **Trạng thái:** B:Bỏng70%, cache unique
 - **VFX:** Art:signature qi-wave PROBE
@@ -523,7 +523,7 @@ Q2 dùng bậc nhảy và lối đi qua mép sàn để trở về. Sàn kết c
 - **Chọn mục tiêu phụ:** L:không
 - **Giới hạn mục tiêu:** L:1
 - **Thời điểm trúng:** B:+0,12/0,30
-- **Tầm đánh:** B:5,8u theo bán kính
+- **Tầm đánh:** B:5,70u theo bán kính
 - **Power / MP / CD:** B:bảng skill
 - **Trạng thái:** L:không
 - **VFX:** Art:single spirit arrow
@@ -537,7 +537,7 @@ Q2 dùng bậc nhảy và lối đi qua mép sàn để trở về. Sàn kết c
 - **Chọn mục tiêu phụ:** L:ABC/ABA/AAA; order B; vertical/LoS O
 - **Giới hạn mục tiêu:** L:3 indices,≤3 unique
 - **Thời điểm trúng:** B:batch tại HitMoment theo khoảng cách / lock0,34
-- **Tầm đánh:** B:5,6u cho đích chính
+- **Tầm đánh:** B:5,40u cho đích chính
 - **Power / MP / CD:** B:bảng skill theo index
 - **Trạng thái:** L:unique target/fail cache; B:category chances
 - **VFX:** Art:một tên tới primary. Sau resolve, từng tia nối từ điểm chạm tới secondary thực nhận hit, kể cả khi A Evade.
@@ -551,7 +551,7 @@ Q2 dùng bậc nhảy và lối đi qua mép sàn để trở về. Sàn kết c
 - **Chọn mục tiêu phụ:** L:vùng lan chung quanh primary hợp lệ, theo thứ tự gần trước và có LoS
 - **Giới hạn mục tiêu:** L:1+4
 - **Thời điểm trúng:** B:HitMoment theo khoảng cách / lock0,40
-- **Tầm đánh:** B:primary6u; secondary theo vùng lan chung
+- **Tầm đánh:** B:primary 5,60u, secondary theo vùng lan chung
 - **Power / MP / CD:** B:bảng skill
 - **Trạng thái:** L:category branch; B:chances/durations
 - **VFX:** Art:nổ băng ở tâm chạm, từng tia tới secondary thực nhận hit
