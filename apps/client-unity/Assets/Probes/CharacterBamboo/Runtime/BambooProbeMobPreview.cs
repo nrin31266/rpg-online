@@ -110,7 +110,7 @@ namespace HuyenLo.Probes
             bool windingUp=attacking && age<releaseAt;
             int pose = attacking && !(mob.diving && mob.resolved)
                 ? windingUp && definition.projectile && !mob.IsFlying ? definition.move[0] : AttackPoseAt(age,releaseAt,duration)
-                : mob.IsFlying ? state==BambooProbeCombatSession.MobState.Idle?0:
+                : mob.IsFlying ?
                     definition.move[(state==BambooProbeCombatSession.MobState.Patrol?mob.flightTick:(int)((now+mob.animationOffset)*30))%definition.move.Length]
                 : state == BambooProbeCombatSession.MobState.Chase || state == BambooProbeCombatSession.MobState.Return || state == BambooProbeCombatSession.MobState.Patrol
                 ? definition.move[(int)((now + mob.animationOffset) / definition.sampleSeconds) % definition.move.Length]

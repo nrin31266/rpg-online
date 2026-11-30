@@ -880,7 +880,7 @@ namespace HuyenLo.ProbeTests
             combat.HurtMob(System.Array.IndexOf(combat.Mobs,m),1);
             Advance(.1f);Assert.AreEqual(0,m.recoilLeft);Assert.AreEqual(position,m.position);
         }
-        [Test] public void FlyingBiteDivesThenClimbsAndFluttersBeforeAnotherAttack()
+        [Test] public void FlyingBiteDivesThenClimbsAndHoversBeforeAnotherAttack()
         {
             arena.ChangeMob(3);combat.AIEnabled=true;
             var m=combat.Mobs[0];m.nextAttack=combat.Clock;m.engaged=true;
@@ -894,8 +894,37 @@ namespace HuyenLo.ProbeTests
             float lastAttack=m.actionAt;m.nextAttack=combat.Clock;
             var climbPosition=m.position;
             Advance(.35f);Assert.AreEqual(lastAttack,m.actionAt);
-            Assert.AreEqual(BambooProbeCombatSession.MobState.Patrol,m.state);
-            Assert.Greater(Vector2.Distance(m.position,climbPosition),.1f);
+            Assert.AreEqual(BambooProbeCombatSession.MobState.Idle,m.state);
+            Assert.AreEqual(climbPosition,m.position);
+        }
+
+        [Test] public void FlyingMobHoversAndFlapsWhileItsNextBiteIsOnCooldown()
+        {
+            arena.ChangeMob(3);combat.AIEnabled=true;
+            var m=combat.Mobs[0];m.nextAttack=combat.Clock;m.engaged=true;
+            Assert.IsTrue(motor.PlaceOnGround(m.home+new Vector2(.02f,.05f)));
+            Advance(.02f);
+            Assert.IsTrue(m.diving);
+            float attack=m.actionAt, ready=m.nextAttack;
+            Advance(1.53f);
+            Assert.Greater(combat.Clock,m.flightRecoveryUntil);
+            var position=m.position;
+            var facing=m.facing;
+            var poses=new System.Collections.Generic.HashSet<int>();
+            for(int i=0;i<12;i++)
+            {
+                Advance(.04f);
+                Assert.AreEqual(position,m.position,"Hover should not slide around a stationary player");
+                Assert.AreEqual(facing,m.facing);
+                m.view.PresentCombat(m,combat.Clock,combat.Definition.mobLock);
+                poses.Add(m.view.CurrentPose);
+            }
+            Assert.Greater(poses.Count,1);
+            Assert.AreEqual(attack,m.actionAt);
+            Assert.AreEqual(ready,m.nextAttack);
+            Advance(ready-combat.Clock+.02f);
+            Assert.IsTrue(m.diving);
+            Assert.That(m.actionAt,Is.InRange(ready,ready+.02f));
         }
         [TestCase(5)]
         [TestCase(6)]
@@ -1012,6 +1041,7 @@ namespace HuyenLo.ProbeTests
             Advance(.02f);
             Assert.AreEqual(BambooProbeCombatSession.MobState.Attack,rear.state);
             Assert.IsTrue(rear.ranged,"Only the rear mob should need its ranged option");
+            Assert.That(rear.rangedReason,Does.Contain("giữ chỗ"));
             float firedAt=rear.actionAt,readyAt=rear.nextAttack,shotX=rear.origin.x;
             Advance(combat.Definition.mobLock-.04f);
             Assert.IsTrue(rear.resolved);
@@ -1036,6 +1066,30 @@ namespace HuyenLo.ProbeTests
             Advance(readyAt-combat.Clock+.02f);
             Assert.IsFalse(rear.ranged,"The next attack should switch to melee when contact opens");
             Assert.That(rear.actionAt,Is.InRange(readyAt,readyAt+.02f));
+        }
+
+        [TestCase(-1)]
+        [TestCase(1)]
+        public void RearGroundMobTakesASmallStepThatOpensMelee(int side)
+        {
+            var pack=combat.Mobs.Where(m=>m.spawnGroup=="Regular_4").ToArray();
+            var front=pack[0];var rear=pack[1];
+            Assert.IsTrue(motor.PlaceOnGround(new Vector2(63,front.home.y+.05f)));
+            front.position=new Vector2(motor.Position.x+side*.09f,front.home.y);
+            rear.position=new Vector2(motor.Position.x+side*1.25f,rear.home.y);
+            for(int i=2;i<pack.Length;i++)pack[i].position=new Vector2(motor.Position.x-side*i,pack[i].home.y);
+            foreach(var m in pack) {m.engaged=true;m.nextAttack=combat.Clock+10;}
+            rear.origin=rear.position;rear.attackFacing=-side;rear.ranged=rear.resolved=true;
+            float ready=rear.nextAttack=combat.Clock+.6f;
+            combat.AIEnabled=true;
+            Advance(.01f);
+            Assert.That(rear.groundApproachX,Is.EqualTo(motor.Position.x+side*1.19f).Within(.001f));
+            Advance(.12f);
+            Assert.LessOrEqual(Mathf.Abs(rear.position.x-motor.Position.x),rear.stats.melee);
+            Assert.AreEqual(ready,rear.nextAttack);
+            Advance(ready-combat.Clock+.02f);
+            Assert.AreEqual(BambooProbeCombatSession.MobState.Attack,rear.state);
+            Assert.IsFalse(rear.ranged);
         }
         [Test] public void SwitchingRegularMobsNeverReplacesBossDummiesOrCreatesDummyLinhBien()
         {

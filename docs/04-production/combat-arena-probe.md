@@ -35,7 +35,7 @@ Linh Biến trong sân là **DEV force fixture đúng một slot**, không phả
 
 ## Điều khiển
 
-- `F3` có **Bật tất cả lớp debug** cho tầm đánh, AI quái đang chọn và collider. Viền cyan là tầm chính. Viền tím là vùng hình học có thể lan từ mục tiêu chính và các đường tím chỉ ứng viên đủ LoS. Cap, thứ tự, hit roll và thời điểm xét vẫn theo luật chiêu. Dấu xanh/cam và lý do hiện trên mục tiêu chính đang chọn. Lớp AI hiện WalkRegion, trạng thái, loại đòn đang thực hiện và thời gian chờ đòn sau. F3 giữ chọn quái/cấp, phái/cấp, AI, bất tử và các điểm dịch chuyển.
+- `F3` có **Bật tất cả lớp debug** cho tầm đánh, AI quái đang chọn và collider. Viền cyan là tầm chính. Viền tím là vùng hình học có thể lan từ mục tiêu chính và các đường tím chỉ ứng viên đủ LoS. Cap, thứ tự, hit roll và thời điểm xét vẫn theo luật chiêu. Dấu xanh/cam và lý do hiện trên mục tiêu chính đang chọn. Lớp AI vẽ WalkRegion màu vàng, vùng chọn đòn cận của quái đất màu cam và điểm dự tính áp sát màu trắng. Bảng ghi trạng thái, thời gian chờ đòn sau và lý do của đòn xa gần nhất. F3 giữ chọn quái/cấp, phái/cấp, AI, bất tử và các điểm dịch chuyển.
 - **Damage cố định** nhận số nguyên dương gõ trực tiếp. Ô trống/sai giữ số hợp lệ cuối. Số nhập áp dụng cho từng đòn trực tiếp trúng, giới hạn theo HP còn lại. Evade và tick Bỏng giữ công thức riêng. Tắt ô chọn để trở lại damage tính theo chỉ số.
 - `1/2/3` chỉ chọn chiêu; `E` thi triển một lần/press ở chế độ tay; Tab/Shift+Tab hoặc click ghim đích, click lại con đang ghim để trả về tự chọn; Esc hủy pending rồi lần sau clear focus. `F2` Kiếm/Cung. F5 hồi/reset playerHP250/MP200 của fixture.
 - Click icon Kiếm/Cung tự chọn phái tương ứng rồi chọn skill, không cần F2 trước; vẫn kiểm cấp và không tự cast/resetCD. Đây là tiện ích DEV của sân thử, không phải chuyển phái production. Đổi phái DEV hủy pending cũ; action đã nhận giữ profile riêng.
@@ -184,3 +184,15 @@ F3 có một nút **Debug tầm đánh · chiêu đang chọn**. Cung S1/S2/S3 c
 Quái đất đang đứng sau xét lại đường tiến sau đòn xa. Nếu vẫn bị giữ chỗ, nó dịch lùi ngắn, giảm tốc ở cuối bước và giữ hướng nhìn vào người chơi. Cú dịch dùng nền và đường ngắm thực. Khi mở được lối, quái tiến vào cận chiến trong thời gian hồi hiện có. [Luồng runtime](../02-technical/gameplay-runtime.md#mob-capabilities-regions-and-crowd)
 
 41/41 ca PlayMode liên quan qua bằng Unity `-batchmode -nographics -runTests -testPlatform PlayMode` trên 6000.5.9f1/Linux, nền `4869b9f` và thay đổi Arena. Đã kiểm quái sau ở cả hai phía, nhịp bắn tiếp và đổi sang cận chiến, sáu biên primary, bốn vùng lan, tường và sàn, auto/tiếp cận, đạn và damage nhập số. XML ở `artifacts/combat-arena/revision-16/verified.xml`. Chưa chốt cảm giác bằng chơi tay hoặc thử Dedicated.
+
+## Revision 17 — bước áp sát ngắn và nhịp chờ của Ong
+
+Arena ưu tiên bước ngắn nếu vị trí đích có thể đưa quái đất vào tầm cận. Ong giữ tọa độ khi đã vào vùng cắn, sau cú lao nó leo lên rồi lơ lửng chờ nhịp tiếp theo. Trong đoạn chờ, pose cánh vẫn chạy. F3 đọc điểm áp sát và lý do đánh xa từ quyết định của AI.
+
+Ba ca tái hiện trên nền `bbc8d0d` cho thấy Ong đứng yên giữa các đòn và quái đất lùi thay vì bước 0,06u vào tầm cận ở cả hai phía. Bản sửa qua 18/18 ca PlayMode liên quan trong Unity 6000.5.9f1/Linux batch mode. XML ở `artifacts/combat-arena/revision-17/verified.xml`. Chưa chơi tay để chốt nhịp và đọc overlay.
+
+## Revision 18 — Ong lơ lửng tại chỗ
+
+Ong không vào Patrol khi đang trong recovery hold hoặc còn ở vùng cắn. Nó giữ X/Y và hướng bay, còn renderer chạy chu kỳ cánh. Khi mục tiêu rời vùng cắn, luồng Chase/Patrol/Return cũ vẫn được dùng.
+
+17/17 ca PlayMode liên quan qua trên Unity 6000.5.9f1/Linux batch mode, gồm cắn–leo, giữ tọa độ, đổi pose cánh và nhịp đòn sau. XML ở `artifacts/combat-arena/revision-18/verified.xml`. Chưa đo FPS standalone hoặc thử Dedicated.

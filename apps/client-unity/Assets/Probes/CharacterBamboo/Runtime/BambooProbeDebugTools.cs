@@ -55,7 +55,11 @@ namespace HuyenLo.Probes
                 var mob=combat.Mobs[combat.Focus];
                 string attack=mob.state==BambooProbeCombatSession.MobState.Attack || mob.state==BambooProbeCombatSession.MobState.Recovery
                     ? mob.ranged ? " · Đòn xa" : " · Đòn gần" : "";
-                return $"{mob.stats.id} · {mob.state}{attack}\nĐòn sau {Mathf.Max(0,mob.nextAttack-combat.Clock):0.00}s";
+                bool active=mob.hp>0 && mob.state!=BambooProbeCombatSession.MobState.Return;
+                string reason=active && mob.rangedReason!=null ? "\nĐòn xa gần nhất · "+mob.rangedReason : "";
+                string approach=active && mob.groundApproachX is float x
+                    ? $"\nĐiểm áp sát X {x:0.00}u" : "";
+                return $"{mob.stats.id} · {mob.state}{attack}\nĐòn sau {Mathf.Max(0,mob.nextAttack-combat.Clock):0.00}s"+approach+reason;
             }
         }
         private static readonly Color[] MobBarColors = { new Color(1, .28f, .45f), new Color(.12f, .9f, 1), new Color(1, .8f, .08f) };
@@ -198,6 +202,23 @@ namespace HuyenLo.Probes
                 Line(from,to,Color.yellow);
                 Line(from,from+Vector2.up*.3f,Color.yellow);
                 Line(to,to+Vector2.up*.3f,Color.yellow);
+                if(!mob.IsFlying && !mob.view.Definition.dummy && mob.hp>0)
+                {
+                    var center=combat.MobCenter(combat.Focus);
+                    var min=center-new Vector2(mob.stats.melee,1);
+                    var max=center+new Vector2(mob.stats.melee,1);
+                    var lowerRight=new Vector2(max.x,min.y);
+                    var upperLeft=new Vector2(min.x,max.y);
+                    var meleeColor=new Color(1f,.58f,.2f,.8f);
+                    Line(min,lowerRight,meleeColor);Line(lowerRight,max,meleeColor);
+                    Line(max,upperLeft,meleeColor);Line(upperLeft,min,meleeColor);
+                    if(mob.groundApproachX is float x && mob.state!=BambooProbeCombatSession.MobState.Return)
+                    {
+                        var destination=new Vector2(x,center.y);
+                        Line(center,destination,Color.white);
+                        Line(destination+Vector2.down*.17f,destination+Vector2.up*.17f,Color.white);
+                    }
+                }
             }
             GUI.color=saved;GUI.matrix=matrix;
         }

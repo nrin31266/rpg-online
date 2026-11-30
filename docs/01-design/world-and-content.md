@@ -300,7 +300,7 @@ Chốt2026-11-13: quái đất ưu tiên tiếp cận vào melee khi cùng nền
 
 Boss giữ bộ chiêu riêng, 141/204 chỉ là hai phương án hình của một Boss.
 
-FlyingBox của Ong ~6 × 3 u là phạm vi bay, không phải độ cao lơ lửng cố định. Ong phải tiếp cận vào vùng cận chiến theo chiều dọc khi giao tranh và không nhận đẩy lùi. Arena thử lao cắn từ một khoảng gần, leo lại độ cao rồi lượn trước cú tiếp theo; thời gian bay/tiếp cận thử tại PHY-01/ART-01. Quái thường gốc dùng động tác ra đòn rồi phóng Linh Đạn dùng chung, chốt màu vàng, cấu hình scale/speed/trail; không đứng im phát đạn.
+FlyingBox của Ong ~6 × 3 u là phạm vi bay, không phải độ cao lơ lửng cố định. Ong phải tiếp cận vào vùng cận chiến theo chiều dọc khi giao tranh và không nhận đẩy lùi. Arena thử lao cắn từ một khoảng gần, leo lại độ cao rồi lơ lửng vỗ cánh khi đã vào vị trí chờ cú tiếp theo. Thời gian bay và tiếp cận thử tại PHY-01/ART-01. Quái thường gốc dùng động tác ra đòn rồi phóng Linh Đạn dùng chung, chốt màu vàng, cấu hình scale/speed/trail; không đứng im phát đạn.
 
 Các mẫu lấy từ Boss NSO làm quái thường (Đạo Tặc/Lực Sĩ/Đao Vệ) giữ động tác gốc và đặt impact tại người bị đánh. Arena thêm một đốm sáng bay trước hit để báo hướng đòn. Đây là hai cách trình bày cùng capability ranged, không hai resolver. Pose có thể reuse Attack cận chiến nếu anticipation→release→recovery rõ.
 
