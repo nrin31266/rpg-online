@@ -374,11 +374,54 @@ namespace HuyenLo.Probes.Editor
             theme.titleOutlinedMaterial = outlinedMats["title"];
             theme.panelCleanMaterial = panelMat;
 
-            Sprite K(string key) => kit.TryGetValue(key, out var s) ? s : throw new KeyNotFoundException($"Missing UI kit sprite: {key}");
             Sprite S(string key) => skillIcons.TryGetValue(key, out var s) ? s : throw new KeyNotFoundException($"Missing skill/status sprite: {key}");
+
+            ApplyKitSprites(theme, kit);
+
+            theme.goldIcon = S("SKILL-015_vang");
+            theme.statusBurn = S("SKILL-012_bong");
+            theme.statusFreeze = S("SKILL-013_dong-bang");
+            theme.statusSlow = S("SKILL-014_lam-cham");
+            theme.skillIcons = new[]
+            {
+                S("SKILL-001_chem-thuong-tan-lu"),
+                S("SKILL-002_thanh-phong-tram"),
+                S("SKILL-003_phan-viem-tram"),
+                S("SKILL-004_thien-cuong-kiem-khi"),
+                S("SKILL-005_linh-vu-tien"),
+                S("SKILL-006_tam-tinh-tien"),
+                S("SKILL-007_huyen-bang-tien")
+            };
+            theme.passiveIcons = new[]
+            {
+                S("SKILL-008_kiem-cot"),
+                S("SKILL-009_kiem-y"),
+                S("SKILL-010_linh-muc"),
+                S("SKILL-011_xuyen-duong")
+            };
+
+            EditorUtility.SetDirty(theme);
+        }
+
+        private static Dictionary<string, Sprite> LoadKitSpritesFromUnityFolder()
+        {
+            var result = new Dictionary<string, Sprite>(StringComparer.Ordinal);
+            foreach (string guid in AssetDatabase.FindAssets("t:Sprite", new[] { KitFolder }))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                var sp = AssetDatabase.LoadAssetAtPath<Sprite>(path);
+                if (sp != null) result[Path.GetFileNameWithoutExtension(path)] = sp;
+            }
+            return result;
+        }
+
+        private static void ApplyKitSprites(ArenaUiTheme theme, IReadOnlyDictionary<string, Sprite> kit)
+        {
+            Sprite K(string key) => kit.TryGetValue(key, out var s) ? s : throw new KeyNotFoundException($"Missing UI kit sprite: {key}");
 
             theme.panel = K("panel");
             theme.tooltip = K("tooltip");
+            theme.tooltipTail = K("tooltip-tail");
             theme.banner = K("banner");
             theme.divider = K("divider");
             theme.hudBarBg = K("hud-bar-bg");
@@ -411,12 +454,13 @@ namespace HuyenLo.Probes.Editor
             theme.classBow = K("class-bow");
             theme.cooldownRing = K("cooldown-ring");
             theme.menuIcon = K("menu");
-            theme.focusAuto = K("arena-target");
+            theme.focusAuto = K("focus-auto");
 
             theme.slotItem = K("slot-item");
             theme.slotSkill = K("slot-skill");
             theme.slotSelection = K("slot-selection");
-            theme.keyboardFocus = K("arena-focus");
+            theme.keyboardFocus = K("keyboard-focus");
+            theme.arenaFocus = K("arena-focus");
             theme.slotUnavailableOverlay = K("slot-unavailable-overlay");
             theme.rarityCommon = K("rarity-common");
             theme.rarityUncommon = K("rarity-uncommon");
@@ -433,9 +477,7 @@ namespace HuyenLo.Probes.Editor
             theme.arrowLeft = K("arrow-left");
             theme.arrowRight = K("arrow-right");
             theme.arrowDouble = K("arrow-double");
-            theme.worldExitArrow = K("world-exit-arrow");
             theme.questGuideArrow = K("quest-guide-arrow");
-            theme.close = K("close");
             theme.check = K("check");
             theme.cross = K("cross");
             theme.lockIcon = K("lock");
@@ -456,33 +498,8 @@ namespace HuyenLo.Probes.Editor
             theme.utilSettings = K("util-settings");
             theme.utilAuto = K("util-auto");
             theme.npcTalk = K("npc-talk");
-            theme.enhanceSpark = K("enhance-spark");
             theme.arenaKey = K("arena-key");
             theme.arenaQuantity = K("arena-quantity");
-
-            theme.goldIcon = S("SKILL-015_vang");
-            theme.statusBurn = S("SKILL-012_bong");
-            theme.statusFreeze = S("SKILL-013_dong-bang");
-            theme.statusSlow = S("SKILL-014_lam-cham");
-            theme.skillIcons = new[]
-            {
-                S("SKILL-001_chem-thuong-tan-lu"),
-                S("SKILL-002_thanh-phong-tram"),
-                S("SKILL-003_phan-viem-tram"),
-                S("SKILL-004_thien-cuong-kiem-khi"),
-                S("SKILL-005_linh-vu-tien"),
-                S("SKILL-006_tam-tinh-tien"),
-                S("SKILL-007_huyen-bang-tien")
-            };
-            theme.passiveIcons = new[]
-            {
-                S("SKILL-008_kiem-cot"),
-                S("SKILL-009_kiem-y"),
-                S("SKILL-010_linh-muc"),
-                S("SKILL-011_xuyen-duong")
-            };
-
-            EditorUtility.SetDirty(theme);
         }
 
         private static void CopyIfChanged(string src, string assetRelativeDst)
@@ -529,6 +546,9 @@ namespace HuyenLo.Probes.Editor
             var theme = AssetDatabase.LoadAssetAtPath<ArenaUiTheme>(ThemePath);
             if (theme == null)
                 throw new InvalidOperationException($"Thiếu {ThemePath}. Chạy bước 1 trước.");
+
+            ApplyKitSprites(theme, LoadKitSpritesFromUnityFolder());
+            EditorUtility.SetDirty(theme);
 
             var catalog = BuildCatalogAsset();
             Directory.CreateDirectory(PrefabFolder);
@@ -742,7 +762,7 @@ namespace HuyenLo.Probes.Editor
             focusImg.sprite = theme.focusAuto;
             focusImg.preserveAspect = true;
             focusImg.rectTransform.pivot = new Vector2(0.5f, 0f);
-            focusImg.rectTransform.sizeDelta = new Vector2(13f, 7f);
+            focusImg.rectTransform.sizeDelta = new Vector2(15f, 13f);
             focusImg.raycastTarget = false;
             focusImg.gameObject.SetActive(false);
 
@@ -818,21 +838,27 @@ namespace HuyenLo.Probes.Editor
             toastImg.rectTransform.anchorMin = toastImg.rectTransform.anchorMax = new Vector2(0.5f, 0f);
             toastImg.rectTransform.pivot = new Vector2(0.5f, 0f);
             toastImg.rectTransform.anchoredPosition = new Vector2(0f, 14f);
-            toastImg.rectTransform.sizeDelta = new Vector2(460f, 36f);
+            toastImg.rectTransform.sizeDelta = new Vector2(460f, 34f);
             toastImg.raycastTarget = false;
-            var toastHlg = toastImg.gameObject.AddComponent<HorizontalLayoutGroup>();
-            toastHlg.padding = new RectOffset(22, 22, 4, 4);
-            toastHlg.spacing = 8;
-            toastHlg.childAlignment = TextAnchor.MiddleCenter;
-            toastHlg.childControlWidth = false;
-            toastHlg.childControlHeight = false;
 
             var tIcon = ArenaUiStyle.CreateRect("Icon", toastImg.transform).gameObject.AddComponent<Image>();
             tIcon.sprite = theme.check;
+            tIcon.rectTransform.anchorMin = tIcon.rectTransform.anchorMax = new Vector2(0f, 0.5f);
+            tIcon.rectTransform.pivot = new Vector2(0f, 0.5f);
+            tIcon.rectTransform.anchoredPosition = new Vector2(16f, 0f);
             tIcon.rectTransform.sizeDelta = new Vector2(18f, 18f);
             tIcon.raycastTarget = false;
-            var tText = ArenaUiStyle.CreateText("Message", toastImg.transform, theme, "", 13.5f, ArenaUiStyle.TextGold, TextAlignmentOptions.MidlineLeft, bold: true, outlined: true);
-            tText.rectTransform.sizeDelta = new Vector2(380f, 26f);
+
+            var toastViewport = ArenaUiStyle.CreateRect("TextViewport", toastImg.transform);
+            ArenaUiStyle.Stretch(toastViewport, 40f, 4f, 16f, 4f);
+            toastViewport.gameObject.AddComponent<RectMask2D>();
+
+            var tText = ArenaUiStyle.CreateText("Message", toastViewport, theme, "", 13.5f, ArenaUiStyle.TextGold, TextAlignmentOptions.MidlineLeft, bold: true, outlined: true);
+            tText.textWrappingMode = TextWrappingModes.NoWrap;
+            tText.overflowMode = TextOverflowModes.Overflow;
+            tText.rectTransform.anchorMin = tText.rectTransform.anchorMax = tText.rectTransform.pivot = new Vector2(0f, 0.5f);
+            tText.rectTransform.anchoredPosition = Vector2.zero;
+            tText.rectTransform.sizeDelta = new Vector2(400f, 26f);
             toastImg.gameObject.SetActive(false);
 
             SetSerializedRefs(router, so =>

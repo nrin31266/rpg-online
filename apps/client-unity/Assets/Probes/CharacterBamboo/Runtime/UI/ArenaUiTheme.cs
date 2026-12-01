@@ -30,6 +30,7 @@ namespace HuyenLo.Probes.UI
         [Header("Frames, Buttons & Scroll")]
         public Sprite panel;
         public Sprite tooltip;
+        public Sprite tooltipTail;
         public Sprite banner;
         public Sprite divider;
         public Sprite hudBarBg;
@@ -70,6 +71,7 @@ namespace HuyenLo.Probes.UI
         public Sprite slotSkill;
         public Sprite slotSelection;
         public Sprite keyboardFocus;
+        public Sprite arenaFocus;
         public Sprite slotUnavailableOverlay;
         public Sprite rarityCommon;
         public Sprite rarityUncommon;
@@ -88,9 +90,7 @@ namespace HuyenLo.Probes.UI
         public Sprite arrowLeft;
         public Sprite arrowRight;
         public Sprite arrowDouble;
-        public Sprite worldExitArrow;
         public Sprite questGuideArrow;
-        public Sprite close;
         public Sprite check;
         public Sprite cross;
         public Sprite lockIcon;
@@ -111,7 +111,6 @@ namespace HuyenLo.Probes.UI
         public Sprite utilSettings;
         public Sprite utilAuto;
         public Sprite npcTalk;
-        public Sprite enhanceSpark;
         public Sprite arenaKey;
         public Sprite arenaQuantity;
         public Sprite goldIcon;

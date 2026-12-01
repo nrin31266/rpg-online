@@ -599,21 +599,6 @@
         887
       ]
     },
-    "close": {
-      "file": "sprites/close.png",
-      "size": [
-        15,
-        15
-      ],
-      "sha256": "4d3531d747b7ac7ad5f66ee0a15503403fd2fb9289fc3ccd117d38572518db42",
-      "source": "slots-hd.png",
-      "source_rect": [
-        1460,
-        573,
-        1774,
-        887
-      ]
-    },
     "equip-weapon": {
       "file": "sprites/equip-weapon.png",
       "size": [
@@ -1165,15 +1150,6 @@
       "sha256": "05888a862cdb249d7c6c357c743d8cee84e0ce912d2881415114ef0fc8d49713",
       "source": "hud-supplement-sheet.png"
     },
-    "world-exit-arrow": {
-      "file": "sprites/world-exit-arrow.png",
-      "size": [
-        26,
-        22
-      ],
-      "sha256": "613e1afd3e8e5287029adc403e5937691c30cb491f4d1389b63418929a732d77",
-      "source": "hud-supplement-sheet.png"
-    },
     "quest-guide-arrow": {
       "file": "sprites/quest-guide-arrow.png",
       "size": [
@@ -1191,25 +1167,6 @@
       ],
       "sha256": "9d270be260446339e9c70eca959212e30ece2bc984a4b5712797041708c95b5b",
       "source": "art-source/ui/arena-services-hd.png"
-    },
-    "enhance-spark": {
-      "file": "sprites/enhance-spark.png",
-      "size": [
-        32,
-        32
-      ],
-      "sha256": "c92af28686788ddcfe4e99369ed8e95a1064d2806610c651faecf0e1a44292c5",
-      "source": "art-source/ui/arena-services-hd.png"
-    },
-    "arena-target": {
-      "file": "sprites/arena-target.png",
-      "size": [
-        13,
-        7
-      ],
-      "sha256": "8da85dab11878baae386704c6ac74f5d66d491223d10ff81abc9764bd5627742",
-      "source": "art-source/ui/arena-pointer-hd.png",
-      "pivot": "bottom-center"
     },
     "arena-focus": {
       "file": "sprites/arena-focus.png",

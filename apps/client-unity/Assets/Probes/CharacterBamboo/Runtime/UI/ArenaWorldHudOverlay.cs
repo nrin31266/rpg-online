@@ -98,8 +98,8 @@ namespace HuyenLo.Probes.UI
             ArenaUiStyle.Stretch(go);
             extraArrowRoot = go;
 
-            leftExitArrow = CreateArrowIndicator("LeftExitArrow", go, router.Theme, router.Theme.worldExitArrow, new Vector2(26, 22), "Khu trước");
-            rightExitArrow = CreateArrowIndicator("RightExitArrow", go, router.Theme, router.Theme.worldExitArrow, new Vector2(26, 22), "Khu kế");
+            leftExitArrow = CreateArrowIndicator("LeftExitArrow", go, router.Theme, router.Theme.arrowLeft, new Vector2(22, 20), "Khu trước");
+            rightExitArrow = CreateArrowIndicator("RightExitArrow", go, router.Theme, router.Theme.arrowRight, new Vector2(22, 20), "Khu kế");
             questGuideArrow = CreateArrowIndicator("QuestGuideArrow", go, router.Theme, router.Theme.questGuideArrow, new Vector2(24, 24), "Nhiệm vụ");
         }
 
@@ -325,7 +325,7 @@ namespace HuyenLo.Probes.UI
                 if (!arr.lastActive) { arr.root.gameObject.SetActive(true); arr.lastActive = true; }
                 Vector2 pos = new Vector2((vp.x - 0.5f) * canvasSize.x, (vp.y - 0.5f) * canvasSize.y);
                 arr.root.anchoredPosition = pos + new Vector2(faceLeft ? -bob : bob, 0f);
-                arr.iconRt.localScale = new Vector3(faceLeft ? -1f : 1f, 1f, 1f);
+                arr.iconRt.localScale = Vector3.one;
                 arr.iconRt.localRotation = Quaternion.identity;
             }
 
@@ -473,9 +473,18 @@ namespace HuyenLo.Probes.UI
             var speechBg = ArenaUiStyle.CreateSlicedImage("Speech", root, theme != null ? theme.tooltip : null, 1f);
             speechBg.rectTransform.anchorMin = speechBg.rectTransform.anchorMax = new Vector2(0.5f, 0f);
             speechBg.rectTransform.pivot = new Vector2(0.5f, 0f);
-            speechBg.rectTransform.anchoredPosition = new Vector2(0f, 20f);
+            speechBg.rectTransform.anchoredPosition = new Vector2(0f, 28f);
             speechBg.rectTransform.sizeDelta = new Vector2(242f, 56f);
             speechBg.raycastTarget = false;
+            var tail = ArenaUiStyle.CreateRect("Tail", speechBg.transform).gameObject.AddComponent<Image>();
+            tail.sprite = theme != null ? theme.tooltipTail : null;
+            tail.enabled = tail.sprite != null;
+            tail.preserveAspect = true;
+            tail.raycastTarget = false;
+            tail.rectTransform.anchorMin = tail.rectTransform.anchorMax = new Vector2(0.5f, 0f);
+            tail.rectTransform.pivot = new Vector2(0.5f, 1f);
+            tail.rectTransform.anchoredPosition = new Vector2(0f, 4f);
+            tail.rectTransform.sizeDelta = new Vector2(22f, 18f);
             var speech = ArenaUiStyle.CreateText("Line", speechBg.transform, theme, "", 12f, ArenaUiStyle.TextPaper, TextAlignmentOptions.Center);
             ArenaUiStyle.Stretch(speech.rectTransform, 10, 6, 10, 6);
             speechBg.gameObject.SetActive(false);

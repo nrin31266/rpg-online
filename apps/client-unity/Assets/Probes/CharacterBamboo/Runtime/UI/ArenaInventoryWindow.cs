@@ -131,7 +131,7 @@ namespace HuyenLo.Probes.UI
             BuildCenterBagColumn(body, theme);
             BuildRightDetailsColumn(body, theme);
             var commands = ArenaUiStyle.CreateWindowCommands(frameRect);
-            primaryActionBtn = ArenaUiStyle.CreateWindowCommand("PrimaryAction", commands, theme, "Mặc", 160f, false, OnPrimaryAction);
+            primaryActionBtn = ArenaUiStyle.CreateWindowCommand("PrimaryAction", commands, theme, "Mặc [E]", 160f, false, OnPrimaryAction);
             primaryActionLabel = primaryActionBtn.GetComponentInChildren<TMP_Text>();
             ArenaUiStyle.CreateWindowCommand("CloseInventory", commands, theme, "Đóng [Esc]", 122f, true, router.Back);
 
@@ -185,19 +185,19 @@ namespace HuyenLo.Probes.UI
             var leftCol = ArenaUiStyle.CreateRect("Left3", equipRow);
             leftCol.anchorMin = new Vector2(0, 0); leftCol.anchorMax = new Vector2(0, 1);
             leftCol.pivot = new Vector2(0, 0.5f);
-            leftCol.anchoredPosition = new Vector2(2, 0);
-            leftCol.sizeDelta = new Vector2(62, 0);
+            leftCol.anchoredPosition = new Vector2(0, 0);
+            leftCol.sizeDelta = new Vector2(64, 0);
             var lVlg = leftCol.gameObject.AddComponent<VerticalLayoutGroup>();
-            lVlg.spacing = 6; lVlg.childAlignment = TextAnchor.MiddleCenter;
+            lVlg.spacing = 4; lVlg.childAlignment = TextAnchor.MiddleCenter;
             lVlg.childControlWidth = false; lVlg.childControlHeight = false;
 
             var rightCol = ArenaUiStyle.CreateRect("Right3", equipRow);
             rightCol.anchorMin = new Vector2(1, 0); rightCol.anchorMax = new Vector2(1, 1);
             rightCol.pivot = new Vector2(1, 0.5f);
-            rightCol.anchoredPosition = new Vector2(-2, 0);
-            rightCol.sizeDelta = new Vector2(62, 0);
+            rightCol.anchoredPosition = new Vector2(0, 0);
+            rightCol.sizeDelta = new Vector2(64, 0);
             var rVlg = rightCol.gameObject.AddComponent<VerticalLayoutGroup>();
-            rVlg.spacing = 6; rVlg.childAlignment = TextAnchor.MiddleCenter;
+            rVlg.spacing = 4; rVlg.childAlignment = TextAnchor.MiddleCenter;
             rVlg.childControlWidth = false; rVlg.childControlHeight = false;
 
             Sprite[] glyphs =
@@ -209,7 +209,7 @@ namespace HuyenLo.Probes.UI
             {
                 int slotIdx = i;
                 var slotParent = i < 3 ? leftCol : rightCol;
-                var slot = ItemSlotView.Create($"EquipSlot_{i}", slotParent, theme, 62f, 44f);
+                var slot = ItemSlotView.Create($"EquipSlot_{i}", slotParent, theme, 64f, 52f);
                 slot.Setup(theme, glyphs[i], i);
                 slot.button.onClick.AddListener(() => OnSelectEquipmentSlot((EquipmentSlot)slotIdx));
                 equipSlots[i] = slot;
@@ -364,7 +364,7 @@ namespace HuyenLo.Probes.UI
             scrollRect.scrollSensitivity = 20f;
 
             var viewport = ArenaUiStyle.CreateRect("Viewport", scrollBg.transform);
-            ArenaUiStyle.Stretch(viewport, 8, 8, 22, 8);
+            ArenaUiStyle.Stretch(viewport, 4, 4, 18, 4);
             viewport.gameObject.AddComponent<RectMask2D>();
             scrollRect.viewport = viewport;
 
@@ -374,11 +374,11 @@ namespace HuyenLo.Probes.UI
             content.offsetMin = Vector2.zero;
             content.offsetMax = Vector2.zero;
             var grid = content.gameObject.AddComponent<GridLayoutGroup>();
-            grid.cellSize = new Vector2(46, 46);
-            grid.spacing = new Vector2(5, 5);
+            grid.cellSize = new Vector2(50, 50);
+            grid.spacing = new Vector2(3, 3);
             grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
             grid.constraintCount = 6;
-            grid.padding = new RectOffset(4, 4, 4, 4);
+            grid.padding = new RectOffset(2, 2, 2, 2);
             content.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
             scrollRect.content = content;
 
@@ -397,7 +397,7 @@ namespace HuyenLo.Probes.UI
 
             for (int i = 0; i < ArenaEconomySession.BagCapacity; i++)
             {
-                var slot = ItemSlotView.Create($"BagSlot_{i}", content, theme, 46f, 36f);
+                var slot = ItemSlotView.Create($"BagSlot_{i}", content, theme, 50f, 42f);
                 int slotIdx = i;
                 slot.Setup(theme, null, slotIdx);
                 slot.button.onClick.AddListener(() => OnSelectBagSlot(slotIdx));
@@ -782,7 +782,7 @@ namespace HuyenLo.Probes.UI
                     bool canUnequip = econ.Bag.EmptySlots >= 1;
                     detailsPanel.ShowInstance(inst, def, combat.PlayerLevel, combat.PlayerClass, true, canUnequip ? "" : "Hành trang đầy (60/60)");
                     primaryActionBtn.gameObject.SetActive(true);
-                    primaryActionLabel.text = "Tháo xuống túi";
+                    primaryActionLabel.text = "Tháo [E]";
                     primaryActionBtn.interactable = canUnequip;
                 }
                 return;
@@ -803,14 +803,14 @@ namespace HuyenLo.Probes.UI
                 bool canEq = econ.CanEquip(bagInst, bagDef, out string eqReason);
                 detailsPanel.ShowInstance(bagInst, bagDef, combat.PlayerLevel, combat.PlayerClass, false, eqReason);
                 primaryActionBtn.gameObject.SetActive(true);
-                primaryActionLabel.text = "Mặc";
+                primaryActionLabel.text = "Mặc [E]";
                 primaryActionBtn.interactable = canEq;
             }
             else if (bagDef.category is ItemCategory.Food or ItemCategory.HpPotion or ItemCategory.MpPotion or ItemCategory.Utility or ItemCategory.SkillManual)
             {
                 detailsPanel.ShowInstance(bagInst, bagDef, combat.PlayerLevel, combat.PlayerClass, false);
                 primaryActionBtn.gameObject.SetActive(true);
-                primaryActionLabel.text = "Dùng";
+                primaryActionLabel.text = "Dùng [E]";
                 primaryActionBtn.interactable = true;
             }
             else

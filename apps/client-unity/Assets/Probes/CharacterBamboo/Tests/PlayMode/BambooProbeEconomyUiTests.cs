@@ -24,10 +24,17 @@ namespace HuyenLo.ProbeTests
         private BambooProbeVisual visual;
         private ArenaEconomySession economy;
         private ArenaUiRouter uiRouter;
+        private InputSettings.EditorInputBehaviorInPlayMode prevEditorInput;
+        private InputSettings.BackgroundBehavior prevBackgroundBehavior;
+        private bool prevRunInBackground;
 
         [UnitySetUp]
         public IEnumerator Setup()
         {
+            prevEditorInput = InputSystem.settings.editorInputBehaviorInPlayMode;
+            prevBackgroundBehavior = InputSystem.settings.backgroundBehavior;
+            prevRunInBackground = Application.runInBackground;
+            InputSystem.settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
             InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
             Application.runInBackground = true;
             yield return EditorSceneManager.LoadSceneAsyncInPlayMode(
@@ -535,6 +542,27 @@ namespace HuyenLo.ProbeTests
             Assert.IsTrue(uiRouter.HasBlockingModal);
             Assert.AreEqual(ArenaModalKind.Inventory, uiRouter.TopModal);
             Assert.IsTrue(uiRouter.IsDevOpen);
+            var menuFocus = uiRouter.GetComponentsInChildren<Image>(true).FirstOrDefault(im => im.name == "MenuFocus");
+            Assert.IsTrue(menuFocus == null || !menuFocus.enabled, "Tabs already show active sprite and should not render MenuFocus.");
+
+            var firstBag = uiRouter.GetComponentsInChildren<ItemSlotView>(false).First(s => s.name == "BagSlot_0");
+            firstBag.button.Select();
+            yield return null;
+            menuFocus = uiRouter.GetComponentsInChildren<Image>(true).First(im => im.name == "MenuFocus");
+            Assert.IsTrue(menuFocus.enabled);
+            Assert.AreEqual(uiRouter.Theme.keyboardFocus, menuFocus.sprite);
+
+            var questBtn = uiRouter.GetComponentsInChildren<Button>(false).First(b => b.name == "InventoryQuest");
+            questBtn.Select();
+            yield return null;
+            Assert.IsTrue(menuFocus.enabled);
+            Assert.AreEqual(uiRouter.Theme.arenaFocus, menuFocus.sprite);
+
+            uiRouter.ShowToast(true, "Thông báo thử nghiệm đủ dài để kiểm tra trượt ngang một dòng trên màn hình Arena.");
+            var toastMsg = uiRouter.GetComponentsInChildren<TMPro.TMP_Text>(true).First(t => t.name == "Message" && t.transform.parent.name == "TextViewport");
+            Assert.AreEqual(TMPro.TextWrappingModes.NoWrap, toastMsg.textWrappingMode);
+            Assert.IsTrue(toastMsg.transform.parent.parent.gameObject.activeSelf);
+
             var preview = uiRouter.GetComponentsInChildren<Image>().First(image => image.name == "Body" &&
                 image.transform.parent.name == "PreviewBox");
             var originalPose = preview.sprite;
@@ -762,6 +790,21 @@ namespace HuyenLo.ProbeTests
             yield return null;
             yield return SaveShot("08_enhance_tiers_720p.png", 1280, 720);
             uiRouter.CloseAllModals();
+
+            // 9. NSO-style Transfer Window with Source (+4) -> Target (+0)
+            economy.DevApplyPresetProfile(DevProfileId.SwordLv20);
+            economy.DevGrantItem("wpn_kiem_1_bach_hac", "1", ItemRarity.Uncommon, 4);
+            economy.DevGrantItem("wpn_kiem_2_tran_ma", "1", ItemRarity.Rare, 0);
+            uiRouter.OpenTransfer();
+            yield return null;
+            var trSlots = uiRouter.GetComponentsInChildren<ItemSlotView>(false).Where(s => s.name.StartsWith("TrSlot_")).ToArray();
+            var srcSlot = trSlots.FirstOrDefault(s => s.BoundTemplateId == "wpn_kiem_1_bach_hac");
+            var dstSlot = trSlots.FirstOrDefault(s => s.BoundTemplateId == "wpn_kiem_2_tran_ma");
+            if (srcSlot != null) srcSlot.button.onClick.Invoke();
+            if (dstSlot != null) dstSlot.button.onClick.Invoke();
+            yield return null;
+            yield return SaveShot("09_transfer_nso_720p.png", 1280, 720);
+            uiRouter.CloseAllModals();
         }
 
         [UnityTest]
@@ -820,6 +863,14 @@ namespace HuyenLo.ProbeTests
             AssertSlotLayers(iconBox, expectFill: true, expectMedallion: true, expectedComets: 4);
 
             uiRouter.CloseAllModals();
+        }
+
+        [TearDown]
+        public void TearDown()
+        {
+            InputSystem.settings.editorInputBehaviorInPlayMode = prevEditorInput;
+            InputSystem.settings.backgroundBehavior = prevBackgroundBehavior;
+            Application.runInBackground = prevRunInBackground;
         }
     }
 }

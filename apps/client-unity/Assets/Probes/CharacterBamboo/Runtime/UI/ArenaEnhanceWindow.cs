@@ -108,7 +108,7 @@ namespace HuyenLo.Probes.UI
             sr.horizontal = false; sr.scrollSensitivity = 20f;
 
             var viewport = ArenaUiStyle.CreateRect("Viewport", scrollBg.transform);
-            ArenaUiStyle.Stretch(viewport, 10, 10, 20, 10);
+            ArenaUiStyle.Stretch(viewport, 6, 6, 18, 6);
             viewport.gameObject.AddComponent<RectMask2D>();
             sr.viewport = viewport;
 
@@ -118,11 +118,11 @@ namespace HuyenLo.Probes.UI
             content.offsetMin = Vector2.zero;
             content.offsetMax = Vector2.zero;
             var grid = content.gameObject.AddComponent<GridLayoutGroup>();
-            grid.cellSize = new Vector2(54, 54);
-            grid.spacing = new Vector2(6, 6);
+            grid.cellSize = new Vector2(58, 58);
+            grid.spacing = new Vector2(4, 4);
             grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
             grid.constraintCount = 6;
-            grid.padding = new RectOffset(4, 4, 4, 4);
+            grid.padding = new RectOffset(2, 2, 2, 2);
             content.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
             sr.content = content;
 
@@ -141,7 +141,7 @@ namespace HuyenLo.Probes.UI
             for (int i = 0; i < ArenaEconomySession.BagCapacity; i++)
             {
                 int idx = i;
-                var slot = ItemSlotView.Create($"EnhSlot_{i}", content, theme, 54f, 40f);
+                var slot = ItemSlotView.Create($"EnhSlot_{i}", content, theme, 58f, 48f);
                 slot.button.onClick.AddListener(() => OnSlotClicked(idx));
                 gearSlots.Add(slot);
             }
@@ -163,7 +163,7 @@ namespace HuyenLo.Probes.UI
             ArenaUiStyle.Stretch(stepInfoText.rectTransform, 10, 8, 10, 8);
 
             var commands = ArenaUiStyle.CreateWindowCommands(bg.rectTransform);
-            enhanceBtn = ArenaUiStyle.CreateWindowCommand("ConfirmEnhance", commands, theme, "Cường hóa", 176f, false, OnConfirmEnhance);
+            enhanceBtn = ArenaUiStyle.CreateWindowCommand("ConfirmEnhance", commands, theme, "Cường hóa [E]", 176f, false, OnConfirmEnhance);
             var backButton = ArenaUiStyle.CreateWindowCommand("CloseWindow", commands, theme, router.BackCommandLabel, 122f, true, router.Back);
             backLabel = backButton.GetComponentInChildren<TMP_Text>();
             var enhLe = enhanceBtn.gameObject.AddComponent<LayoutElement>(); enhLe.minHeight = 36; enhLe.preferredHeight = 36;
@@ -224,7 +224,7 @@ namespace HuyenLo.Probes.UI
             {
                 detailsPanel.Clear("Chưa có trang bị trong hành trang.\nHãy mua từ Bách Luyện, tháo món đang mặc hoặc cấp qua F3.");
                 stepInfoText.text = "Trần bậc: I (+4) · II (+6) · III (+8)\nMốc Tinh Hoa I (+4) · Tinh Hoa II (Bậc III +8)";
-                enhanceBtnLabel.text = "Cường hóa";
+                enhanceBtnLabel.text = "Cường hóa [E]";
                 return;
             }
 
@@ -242,7 +242,7 @@ namespace HuyenLo.Probes.UI
                     $"Mục tiêu: +{cost.targetLevel} (Trần Bậc {EnhancementRules.TierRoman(selDef.tier)}: +{cap}) · Tỷ lệ: {cost.successRatePct}%\n" +
                     $"Chi phí: <color={goldColor}>{cost.goldCost:N0} Vàng</color> · <color={stoneColor}>{stones}/{cost.stoneCost} Huyền Tinh Thạch</color>\n" +
                     "Lưu ý: Thất bại vẫn tiêu phí và giữ nguyên cấp.";
-                enhanceBtnLabel.text = $"Cường hóa +{cost.targetLevel}";
+                enhanceBtnLabel.text = $"Cường hóa +{cost.targetLevel} [E]";
             }
             else
             {
@@ -283,7 +283,7 @@ namespace HuyenLo.Probes.UI
             }
             resultSpark.rectTransform.SetParent(gearSlots[index].transform, false);
             resultSpark.rectTransform.SetAsLastSibling();
-            resultSpark.sprite = res.ok ? router.Theme.enhanceSpark ?? router.Theme.enhanceStarOn : router.Theme.cross;
+            resultSpark.sprite = res.ok ? router.Theme.enhanceStarOn : router.Theme.cross;
             sparkColor = res.ok ? Color.white : new Color(1f, 0.53f, 0.44f);
             sparkStartedAt = Time.unscaledTime;
             resultSpark.enabled = true;

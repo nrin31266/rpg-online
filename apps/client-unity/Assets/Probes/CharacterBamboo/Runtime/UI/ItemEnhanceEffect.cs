@@ -129,8 +129,8 @@ namespace HuyenLo.Probes.UI
         }
 
         /// <summary>
-        /// Builds and caches a clean 36x36 point-filtered 8-fold Eastern lotus/seal crest sprite
-        /// used as the engraved slot medallion behind equipment icons.
+        /// Builds and caches a clean 36x36 point-filtered stippled dot pattern sprite
+        /// (airy NSO-inspired radial micro-dots) placed behind equipment icons.
         /// </summary>
         public static Sprite GetMedallionSprite()
         {
@@ -141,7 +141,7 @@ namespace HuyenLo.Probes.UI
             {
                 filterMode = FilterMode.Point,
                 wrapMode = TextureWrapMode.Clamp,
-                name = "ProceduralEnhanceMedallion"
+                name = "ProceduralEnhanceStipple"
             };
 
             var pixels = new Color32[size * size];
@@ -154,46 +154,45 @@ namespace HuyenLo.Probes.UI
                     float dx = x - center;
                     float dy = y - center;
                     float r = Mathf.Sqrt(dx * dx + dy * dy);
-                    float ax = Mathf.Abs(dx);
-                    float ay = Mathf.Abs(dy);
-                    float angle = Mathf.Atan2(dy, dx);
-                    float fold8 = Mathf.Cos(8f * angle);
-                    float fold4 = Mathf.Cos(4f * angle);
+                    if (r > 16.5f)
+                    {
+                        pixels[y * size + x] = new Color32(0, 0, 0, 0);
+                        continue;
+                    }
 
-                    byte alpha = 0;
+                    // 8-fold symmetric coordinates for balanced micro-dot distribution
+                    int sx = Mathf.RoundToInt(Mathf.Abs(dx));
+                    int sy = Mathf.RoundToInt(Mathf.Abs(dy));
+                    int u = Mathf.Max(sx, sy);
+                    int v = Mathf.Min(sx, sy);
 
-                    // Outer engraved seal ring with 8 subtle notches
-                    if (r >= 14.2f && r <= 16.0f && fold8 > -0.35f)
-                        alpha = 210;
+                    // Deterministic hash in octant space -> sparse 1px stipple dots denser near core
+                    uint hash = (uint)(u * 73856093 ^ v * 19349663 ^ (u + v) * 83492791);
+                    hash ^= hash >> 13;
+                    hash *= 0x5bd1e995u;
+                    hash ^= hash >> 15;
 
-                    // 8-petal lotus halo
-                    float petalRadius = 11.2f + 2.4f * fold8;
-                    if (r >= 7.6f && r <= petalRadius && fold8 > 0.05f)
-                        alpha = (byte)Mathf.Max(alpha, 235);
+                    float radialFalloff = 1f - Mathf.Clamp01(r / 17.5f);
+                    float density = 0.14f + 0.34f * radialFalloff * radialFalloff;
+                    bool checker = ((x + y) & 1) == 0;
+                    bool dot = checker && (hash % 1000u) < (uint)(density * 1000f);
 
-                    // Secondary diagonal filigree dots
-                    if (r >= 12.2f && r <= 13.7f && fold4 < -0.78f)
-                        alpha = (byte)Mathf.Max(alpha, 190);
-
-                    // Inner seal ring
-                    if (r >= 5.2f && r <= 6.6f)
-                        alpha = (byte)Mathf.Max(alpha, 225);
-
-                    // Central 4-point crest diamond
-                    float manhattan = ax + ay;
-                    if (manhattan <= 3.8f || (r <= 4.3f && fold4 > 0.35f))
-                        alpha = (byte)Mathf.Max(alpha, 245);
-
-                    pixels[y * size + x] = alpha > 0
-                        ? new Color32(255, 255, 255, alpha)
-                        : new Color32(0, 0, 0, 0);
+                    if (dot)
+                    {
+                        byte a = (byte)Mathf.Clamp(Mathf.RoundToInt(140f + 115f * radialFalloff), 120, 255);
+                        pixels[y * size + x] = new Color32(255, 255, 255, a);
+                    }
+                    else
+                    {
+                        pixels[y * size + x] = new Color32(0, 0, 0, 0);
+                    }
                 }
             }
 
             tex.SetPixels32(pixels);
             tex.Apply(false, true);
             cachedMedallion = Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 100f);
-            cachedMedallion.name = "ProceduralEnhanceMedallion";
+            cachedMedallion.name = "ProceduralEnhanceStipple";
             return cachedMedallion;
         }
     }
@@ -292,8 +291,8 @@ namespace HuyenLo.Probes.UI
 
     public static class ItemEnhanceSlotVisual
     {
-        private static readonly Color MedallionUnenhancedColor = new Color(0.65f, 0.72f, 0.78f, 0.16f);
-        private static readonly Color MedallionEnhancedColor = new Color(0.05f, 0.05f, 0.08f, 0.42f);
+        private static readonly Color MedallionUnenhancedColor = new Color(0.76f, 0.80f, 0.86f, 0.28f);
+        private static readonly Color MedallionEnhancedColor = new Color(0.06f, 0.06f, 0.10f, 0.34f);
 
         public static void CreateBackdropLayers(Transform parent, float inset, out Image bgFill, out Image medallion)
         {

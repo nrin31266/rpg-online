@@ -121,7 +121,7 @@ namespace HuyenLo.Probes.UI
             var btn = root.gameObject.AddComponent<Button>();
             btn.targetGraphic = bg;
 
-            ItemEnhanceSlotVisual.CreateBackdropLayers(root, 4f, out var enhBgFill, out var enhMedallion);
+            ItemEnhanceSlotVisual.CreateBackdropLayers(root, 3f, out var enhBgFill, out var enhMedallion);
 
             var glyphImg = ArenaUiStyle.CreateRect("EmptyGlyph", root).gameObject.AddComponent<Image>();
             glyphImg.rectTransform.sizeDelta = new Vector2(iconSize * 0.65f, iconSize * 0.65f);
@@ -143,7 +143,6 @@ namespace HuyenLo.Probes.UI
             }
 
             var rarityImg = MakeOverlay("Rarity", theme != null ? theme.rarityCommon : null);
-            var enhOrbit = ItemEnhanceSlotVisual.CreateOrbitLayer(root, 3f);
             var unavailImg = MakeOverlay("Unavailable", theme != null ? theme.slotUnavailableOverlay : null);
             var selImg = MakeOverlay("Selection", theme != null ? theme.slotSelection : null);
             var kbImg = MakeOverlay("KeyboardFocus", theme != null ? theme.keyboardFocus : null);
@@ -162,6 +161,8 @@ namespace HuyenLo.Probes.UI
 
             var qtyTxt = ArenaUiStyle.CreateText("Qty", root, theme, "", 11.5f, Color.white, TextAlignmentOptions.BottomRight, bold: true, outlined: true);
             ArenaUiStyle.Stretch(qtyTxt.rectTransform, 5, 5, 6, 5);
+
+            var enhOrbit = ItemEnhanceSlotVisual.CreateOrbitLayer(root, 1.5f);
 
             var view = root.gameObject.AddComponent<ItemSlotView>();
             view.button = btn;

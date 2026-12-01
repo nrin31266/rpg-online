@@ -84,7 +84,7 @@ namespace HuyenLo.Probes.UI
             crt.pivot = new Vector2(1, 1);
             crt.anchoredPosition = new Vector2(-14, -12);
             var xImg = ArenaUiStyle.CreateRect("X", closeBtn.transform).gameObject.AddComponent<Image>();
-            xImg.sprite = theme.close; xImg.rectTransform.sizeDelta = new Vector2(16, 16); xImg.raycastTarget = false;
+            xImg.sprite = theme.cross; xImg.rectTransform.sizeDelta = new Vector2(16, 16); xImg.raycastTarget = false;
 
             badgeText = ArenaUiStyle.CreateText("ModeBadge", bg.transform, theme, "", 12f, ArenaUiStyle.TextMuted, TextAlignmentOptions.Center);
             badgeText.rectTransform.anchorMin = new Vector2(0, 1); badgeText.rectTransform.anchorMax = new Vector2(1, 1);

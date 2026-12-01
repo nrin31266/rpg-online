@@ -81,7 +81,7 @@ namespace HuyenLo.Probes.UI
             sr.horizontal = false; sr.scrollSensitivity = 20f;
 
             var viewport = ArenaUiStyle.CreateRect("Viewport", scrollBg.transform);
-            ArenaUiStyle.Stretch(viewport, 10, 10, 20, 10);
+            ArenaUiStyle.Stretch(viewport, 6, 6, 18, 6);
             viewport.gameObject.AddComponent<RectMask2D>();
             sr.viewport = viewport;
 
@@ -91,11 +91,11 @@ namespace HuyenLo.Probes.UI
             content.offsetMin = Vector2.zero;
             content.offsetMax = Vector2.zero;
             var grid = content.gameObject.AddComponent<GridLayoutGroup>();
-            grid.cellSize = new Vector2(54, 54);
-            grid.spacing = new Vector2(6, 6);
+            grid.cellSize = new Vector2(58, 58);
+            grid.spacing = new Vector2(4, 4);
             grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
             grid.constraintCount = 6;
-            grid.padding = new RectOffset(4, 4, 4, 4);
+            grid.padding = new RectOffset(2, 2, 2, 2);
             content.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
             sr.content = content;
 
@@ -114,7 +114,7 @@ namespace HuyenLo.Probes.UI
             for (int i = 0; i < ArenaEconomySession.BagCapacity; i++)
             {
                 int idx = i;
-                var slot = ItemSlotView.Create($"StorSlot_{i}", content, theme, 54f, 40f);
+                var slot = ItemSlotView.Create($"StorSlot_{i}", content, theme, 58f, 48f);
                 slot.button.onClick.AddListener(() => OnSlotClicked(idx));
                 gridSlots.Add(slot);
             }
@@ -129,7 +129,7 @@ namespace HuyenLo.Probes.UI
             detailsPanel.actionsContainer.gameObject.SetActive(false);
 
             var commands = ArenaUiStyle.CreateWindowCommands(bg.rectTransform);
-            confirmBtn = ArenaUiStyle.CreateWindowCommand("ConfirmStorage", commands, theme, "Lấy về hành trang", 192f, false, BeginQuantity);
+            confirmBtn = ArenaUiStyle.CreateWindowCommand("ConfirmStorage", commands, theme, "Lấy về túi [E]", 192f, false, BeginQuantity);
             var backButton = ArenaUiStyle.CreateWindowCommand("CloseWindow", commands, theme, router.BackCommandLabel, 122f, true, router.Back);
             backLabel = backButton.GetComponentInChildren<TMP_Text>();
             confirmLabel = confirmBtn.GetComponentInChildren<TMP_Text>();
@@ -178,7 +178,7 @@ namespace HuyenLo.Probes.UI
             {
                 detailsPanel.Clear(depositMode ? "Chọn vật phẩm trong Hành trang để gửi vào Kho." : "Chọn vật phẩm trong Kho Mộc An để lấy về túi.");
             }
-            confirmLabel.text = depositMode ? "Gửi vào kho" : "Lấy về hành trang";
+            confirmLabel.text = depositMode ? "Gửi vào kho [E]" : "Lấy về túi [E]";
         }
 
         private void OnSlotClicked(int idx)

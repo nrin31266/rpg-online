@@ -50,7 +50,10 @@ namespace HuyenLo.Probes.UI
         private readonly List<ArenaModalKind> modalStack = new List<ArenaModalKind>();
         private readonly Dictionary<ArenaModalKind, GameObject> modalSelections = new Dictionary<ArenaModalKind, GameObject>();
         private int consumedFrame = -1;
-        private float toastHideAt;
+        private float toastStartedAt;
+        private float toastOverflow;
+        private float toastScrollDuration;
+        private float toastTotalDuration;
         private ArenaEconomySession economy;
         private BambooProbeCombatSession combat;
         private BambooProbeArena arena;
@@ -130,8 +133,7 @@ namespace HuyenLo.Probes.UI
 
         private void Update()
         {
-            if (toastRoot != null && toastRoot.activeSelf && Time.unscaledTime >= toastHideAt)
-                toastRoot.SetActive(false);
+            UpdateToast();
 
             if (FocusedNpcIndex >= 0)
             {
@@ -364,15 +366,15 @@ namespace HuyenLo.Probes.UI
                     break;
                 case ArenaModalKind.Transfer:
                 {
-                    Selectable modeSrc = null;
+                    Selectable backEnhance = null;
                     foreach (var c in candidates)
                     {
                         if (!IsUsable(c)) continue;
                         if (c.name.StartsWith("TrSlot_") && c.TryGetComponent<ItemSlotView>(out _))
                             return c;
-                        if (c.name == "ModeSrc") modeSrc = c;
+                        if (c.name == "BackEnhance") backEnhance = c;
                     }
-                    if (modeSrc != null) return modeSrc;
+                    if (backEnhance != null) return backEnhance;
                     break;
                 }
                 case ArenaModalKind.NpcDialogue:
@@ -452,25 +454,53 @@ namespace HuyenLo.Probes.UI
             if (delta != 0f) scroll.verticalNormalizedPosition = Mathf.Clamp01(scroll.verticalNormalizedPosition - delta / hidden);
         }
 
+        private static bool IsTabControl(GameObject obj) => obj != null && obj.name is
+            "TabGear" or "TabAttr" or "TabSkills" or
+            "BuyTab" or "SellTab" or
+            "WithdrawTab" or "DepositTab" or
+            "ModeSrc" or "ModeDst";
+
         private void UpdateNavigationFrame()
         {
             var selected = HasBlockingModal ? EventSystem.current?.currentSelectedGameObject : null;
-            if (selected == navigationSelection && (selected == null || navigationFrame != null)) return;
+            if (selected != null && IsTabControl(selected))
+            {
+                navigationSelection = selected;
+                if (navigationFrame != null) navigationFrame.enabled = false;
+                return;
+            }
+            if (selected == navigationSelection && (selected == null || (navigationFrame != null && navigationFrame.enabled))) return;
             navigationSelection = selected;
-            if (selected == null || theme == null || theme.keyboardFocus == null)
+            if (selected == null || theme == null || (theme.keyboardFocus == null && theme.arenaFocus == null))
             {
                 if (navigationFrame != null) navigationFrame.enabled = false;
                 return;
             }
+
+            var selectedRect = selected.transform as RectTransform;
+            bool useCornerFocus = selected.TryGetComponent<ItemSlotView>(out _) ||
+                                  (selectedRect != null && selectedRect.rect.height > 0f &&
+                                   selectedRect.rect.width <= selectedRect.rect.height * 1.45f);
+            Sprite focusSprite = useCornerFocus
+                ? (theme.keyboardFocus != null ? theme.keyboardFocus : theme.arenaFocus)
+                : (theme.arenaFocus != null ? theme.arenaFocus : theme.keyboardFocus);
+
             if (navigationFrame == null)
             {
-                navigationFrame = ArenaUiStyle.CreateSlicedImage("MenuFocus", selected.transform, theme.keyboardFocus, 1f);
+                navigationFrame = ArenaUiStyle.CreateSlicedImage("MenuFocus", selected.transform, focusSprite, 1f);
                 navigationFrame.raycastTarget = false;
                 navigationFrame.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
             }
+            navigationFrame.sprite = focusSprite;
+            navigationFrame.type = focusSprite != null && focusSprite.border != Vector4.zero
+                ? Image.Type.Sliced
+                : Image.Type.Simple;
             navigationFrame.rectTransform.SetParent(selected.transform, false);
             navigationFrame.rectTransform.SetAsLastSibling();
-            ArenaUiStyle.Stretch(navigationFrame.rectTransform, 1f, 1f, 1f, 1f);
+            if (useCornerFocus && focusSprite == theme.keyboardFocus)
+                ArenaUiStyle.Stretch(navigationFrame.rectTransform, 0f, 0f, 0f, 0f);
+            else
+                ArenaUiStyle.Stretch(navigationFrame.rectTransform, 1f, 1f, 1f, 1f);
             navigationFrame.enabled = true;
         }
 
@@ -580,14 +610,80 @@ namespace HuyenLo.Probes.UI
             if (string.IsNullOrEmpty(message)) return;
             utilityPopovers?.AppendSystemLog(message);
             if (toastRoot == null || toastText == null) return;
+
             toastRoot.SetActive(true);
-            toastText.text = message;
+            toastText.textWrappingMode = TextWrappingModes.NoWrap;
+            toastText.overflowMode = TextOverflowModes.Overflow;
+            toastText.text = message.Replace('\n', ' ');
+
             if (toastIcon != null && theme != null)
             {
                 toastIcon.sprite = success ? theme.check : theme.cross;
                 toastIcon.gameObject.SetActive(toastIcon.sprite != null);
             }
-            toastHideAt = Time.unscaledTime + 3.0f;
+
+            Canvas.ForceUpdateCanvases();
+            toastText.ForceMeshUpdate();
+            var viewport = toastText.transform.parent as RectTransform;
+            float viewportWidth = viewport != null && viewport.rect.width > 10f ? viewport.rect.width : 404f;
+            float textWidth = toastText.preferredWidth;
+            toastText.rectTransform.sizeDelta = new Vector2(Mathf.Max(viewportWidth, textWidth + 8f), 26f);
+
+            toastOverflow = Mathf.Max(0f, textWidth - viewportWidth + 12f);
+            toastScrollDuration = toastOverflow > 0f ? toastOverflow / 75f : 0f;
+            const float slideIn = 0.18f;
+            const float preHold = 0.55f;
+            float postHold = toastOverflow > 0f ? 0.75f : 1.9f;
+            const float slideOut = 0.18f;
+            toastTotalDuration = slideIn + preHold + toastScrollDuration + postHold + slideOut;
+            toastStartedAt = Time.unscaledTime;
+            UpdateToast();
+        }
+
+        private void UpdateToast()
+        {
+            if (toastRoot == null || !toastRoot.activeSelf) return;
+            float elapsed = Time.unscaledTime - toastStartedAt;
+            if (elapsed >= toastTotalDuration)
+            {
+                toastRoot.SetActive(false);
+                return;
+            }
+
+            const float slideIn = 0.18f;
+            const float preHold = 0.55f;
+            const float slideOut = 0.18f;
+            float outStart = toastTotalDuration - slideOut;
+
+            float y;
+            if (elapsed < slideIn)
+                y = Mathf.Lerp(-42f, 14f, Mathf.SmoothStep(0f, 1f, elapsed / slideIn));
+            else if (elapsed >= outStart)
+                y = Mathf.Lerp(14f, -42f, Mathf.SmoothStep(0f, 1f, (elapsed - outStart) / slideOut));
+            else
+                y = 14f;
+
+            if (toastRoot.transform is RectTransform bannerRt)
+                bannerRt.anchoredPosition = new Vector2(0f, y);
+
+            if (toastText != null)
+            {
+                var viewport = toastText.transform.parent as RectTransform;
+                float viewportWidth = viewport != null && viewport.rect.width > 10f ? viewport.rect.width : 404f;
+                float x;
+                if (toastOverflow <= 0f)
+                {
+                    x = Mathf.Max(0f, (viewportWidth - toastText.preferredWidth) * 0.5f);
+                }
+                else
+                {
+                    float scrollStart = slideIn + preHold;
+                    float scrollEnd = scrollStart + toastScrollDuration;
+                    float t = toastScrollDuration > 0.001f ? Mathf.Clamp01((elapsed - scrollStart) / toastScrollDuration) : 1f;
+                    x = elapsed <= scrollStart ? 0f : elapsed >= scrollEnd ? -toastOverflow : Mathf.Lerp(0f, -toastOverflow, t);
+                }
+                toastText.rectTransform.anchoredPosition = new Vector2(x, 0f);
+            }
         }
 
         public void ToggleInventory(bool openAttributesTab)

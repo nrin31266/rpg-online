@@ -255,13 +255,13 @@ namespace HuyenLo.Probes.UI
             var ibLe = iconBox.gameObject.AddComponent<LayoutElement>();
             ibLe.minWidth = 68; ibLe.preferredWidth = 68;
             ibLe.minHeight = 68; ibLe.preferredHeight = 68;
-            ItemEnhanceSlotVisual.CreateBackdropLayers(iconBox.transform, 5f, out var enhBgFill, out var enhMedallion);
+            ItemEnhanceSlotVisual.CreateBackdropLayers(iconBox.transform, 4f, out var enhBgFill, out var enhMedallion);
             var iconImg = ArenaUiStyle.CreateRect("Icon", iconBox.transform).gameObject.AddComponent<Image>();
             iconImg.rectTransform.sizeDelta = new Vector2(48, 48); // Exact 1:1 48px pixel icon inside rim
             iconImg.preserveAspect = true;
             var rarityImg = ArenaUiStyle.CreateRect("Rarity", iconBox.transform).gameObject.AddComponent<Image>();
             ArenaUiStyle.Stretch(rarityImg.rectTransform);
-            var enhOrbit = ItemEnhanceSlotVisual.CreateOrbitLayer(iconBox.transform, 4f);
+            var enhOrbit = ItemEnhanceSlotVisual.CreateOrbitLayer(iconBox.transform, 2f);
 
             var titleCol = ArenaUiStyle.CreateRect("TitleCol", header);
             titleCol.sizeDelta = new Vector2(140, 68);

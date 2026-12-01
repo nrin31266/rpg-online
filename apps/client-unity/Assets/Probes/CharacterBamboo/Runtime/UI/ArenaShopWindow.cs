@@ -111,7 +111,7 @@ namespace HuyenLo.Probes.UI
             sr.horizontal = false; sr.scrollSensitivity = 20f;
 
             var viewport = ArenaUiStyle.CreateRect("Viewport", scrollBg.transform);
-            ArenaUiStyle.Stretch(viewport, 10, 10, 20, 10);
+            ArenaUiStyle.Stretch(viewport, 6, 6, 18, 6);
             viewport.gameObject.AddComponent<RectMask2D>();
             sr.viewport = viewport;
 
@@ -121,11 +121,11 @@ namespace HuyenLo.Probes.UI
             content.offsetMin = Vector2.zero;
             content.offsetMax = Vector2.zero;
             var grid = content.gameObject.AddComponent<GridLayoutGroup>();
-            grid.cellSize = new Vector2(54, 54);
-            grid.spacing = new Vector2(6, 6);
+            grid.cellSize = new Vector2(58, 58);
+            grid.spacing = new Vector2(4, 4);
             grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
             grid.constraintCount = 6;
-            grid.padding = new RectOffset(4, 4, 4, 4);
+            grid.padding = new RectOffset(2, 2, 2, 2);
             content.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
             sr.content = content;
 
@@ -144,7 +144,7 @@ namespace HuyenLo.Probes.UI
             for (int i = 0; i < ArenaEconomySession.BagCapacity; i++)
             {
                 int idx = i;
-                var slot = ItemSlotView.Create($"ShopSlot_{i}", content, theme, 54f, 40f);
+                var slot = ItemSlotView.Create($"ShopSlot_{i}", content, theme, 58f, 48f);
                 slot.Setup(theme, null, i);
                 slot.button.onClick.AddListener(() => OnSlotClicked(idx));
                 gridSlots.Add(slot);
@@ -173,9 +173,9 @@ namespace HuyenLo.Probes.UI
             choicesLayout.childControlHeight = false;
             choicesLayout.childControlWidth = false;
             choicesLayout.childAlignment = TextAnchor.MiddleLeft;
-            oneButton = ArenaUiStyle.CreateButton("TradeOne", choices, theme, "Mua 1", 112, 34, 14f, () => ConfirmQuantity(1));
+            oneButton = ArenaUiStyle.CreateButton("TradeOne", choices, theme, "Mua 1 [E]", 118, 34, 14f, () => ConfirmQuantity(1));
             oneLabel = oneButton.GetComponentInChildren<TMP_Text>();
-            var many = ArenaUiStyle.CreateButton("TradeMany", choices, theme, "Mua nhiều", 132, 34, 14f, BeginQuantity);
+            var many = ArenaUiStyle.CreateButton("TradeMany", choices, theme, "Mua nhiều", 128, 34, 14f, BeginQuantity);
             manyLabel = many.GetComponentInChildren<TMP_Text>();
             choices.gameObject.SetActive(false);
 
@@ -194,7 +194,7 @@ namespace HuyenLo.Probes.UI
             confirmBtn.gameObject.SetActive(false);
             choices.gameObject.SetActive(true);
             backLabel.text = "Quay lại [Esc]";
-            oneLabel.text = sellTab ? "Bán 1" : "Mua 1";
+            oneLabel.text = sellTab ? "Bán 1 [E]" : "Mua 1 [E]";
             manyLabel.text = sellTab ? "Bán nhiều" : "Mua nhiều";
             oneButton.Select();
         }
