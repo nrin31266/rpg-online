@@ -19,6 +19,8 @@ namespace HuyenLo.Probes
         [SerializeField] private TextAsset catalogSource;
         [SerializeField] private Texture2D fragmentAtlas;
         [SerializeField] private Texture2D[] icons;
+        [SerializeField] private bool hideLegacyBar;
+        public bool HideLegacyBar { get => hideLegacyBar; set => hideLegacyBar = value; }
         private Sprite[] fragments;
         private Catalog catalog;
         private BambooProbeVisual visual;
@@ -324,11 +326,11 @@ namespace HuyenLo.Probes
         }
 
         public bool ContainsPointer(Vector2 screen)
-            => PanelRect().Contains(new Vector2(screen.x, Screen.height-screen.y));
+            => !hideLegacyBar && PanelRect().Contains(new Vector2(screen.x, Screen.height-screen.y));
         private static Rect PanelRect() => new Rect(8, Screen.height-112, Mathf.Min(Screen.width-16, 630), 104);
         private void OnGUI()
         {
-            if (catalog == null) return;
+            if (hideLegacyBar || catalog == null) return;
             bool gameplay=combat!=null && combat.SkillsEnabled;
             var panel = PanelRect(); GUI.Box(panel, "");
             float width=(panel.width-16)/7;

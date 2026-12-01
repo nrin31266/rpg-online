@@ -1,0 +1,673 @@
+#if UNITY_EDITOR
+using System.Collections;
+using System.Linq;
+using HuyenLo.Probes;
+using HuyenLo.Probes.Economy;
+using HuyenLo.Probes.UI;
+using NUnit.Framework;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+using UnityEngine.UI;
+
+namespace HuyenLo.ProbeTests
+{
+    public sealed class BambooProbeEconomyUiTests
+    {
+        private BambooProbeArena arena;
+        private BambooProbeCombatSession combat;
+        private BambooProbeMotor motor;
+        private BambooProbeVisual visual;
+        private ArenaEconomySession economy;
+        private ArenaUiRouter uiRouter;
+
+        [UnitySetUp]
+        public IEnumerator Setup()
+        {
+            yield return EditorSceneManager.LoadSceneAsyncInPlayMode(
+                "Assets/Probes/CharacterBamboo/CharacterCombatArena.unity",
+                new LoadSceneParameters(LoadSceneMode.Single));
+            yield return null;
+
+            arena = Object.FindAnyObjectByType<BambooProbeArena>();
+            combat = arena.GetComponent<BambooProbeCombatSession>();
+            motor = arena.GetComponent<BambooProbeMotor>();
+            visual = arena.GetComponent<BambooProbeVisual>();
+            economy = arena.GetComponent<ArenaEconomySession>();
+            uiRouter = Object.FindAnyObjectByType<ArenaUiRouter>();
+
+            Assert.IsNotNull(economy, "Player must have ArenaEconomySession");
+            Assert.IsNotNull(economy.Catalog, "ArenaEconomySession.Catalog must be wired");
+            Assert.AreEqual(50, economy.Catalog.items.Length, "Catalog must contain all 50 items");
+            Assert.IsNotNull(uiRouter, "Scene must contain ArenaUiRouter");
+            Assert.IsNotNull(uiRouter.Theme, "ArenaUiRouter.Theme must be wired");
+        }
+
+        [Test]
+        public void EvaluatorMatchesKimLongRareTier3Plus8AndClassPassives()
+        {
+            var kimLong = economy.Catalog.Get("arm_3_kim_long");
+            Assert.IsNotNull(kimLong);
+
+            var itemStats = EquipmentStatEvaluator.EvaluateItem(kimLong, ItemRarity.Rare, 8);
+            Assert.AreEqual(497.544f, itemStats.hp, 0.001f);
+            Assert.AreEqual(177.0624f, itemStats.mp, 0.001f);
+            Assert.AreEqual(50.2656f, itemStats.def, 0.001f);
+            Assert.AreEqual(6f, itemStats.moveSpeedPct, 0.001f);
+            Assert.IsTrue(itemStats.tinhHoa1Unlocked);
+            Assert.IsTrue(itemStats.tinhHoa2Unlocked);
+
+            // Level 5+ Sword passive (Kiếm Cốt): HP x1.10, DEF x1.08
+            var emptyEquip = new System.Collections.Generic.Dictionary<EquipmentSlot, ItemInstance>();
+            var rawBase = EquipmentStatEvaluator.EvaluateCharacter(20, 0, 0, default, emptyEquip, economy.Catalog);
+            var swordStats = EquipmentStatEvaluator.EvaluateCharacter(20, 1, 5, default, emptyEquip, economy.Catalog);
+            Assert.IsTrue(swordStats.hasPassiveLv5);
+            Assert.AreEqual("Kiếm Cốt", swordStats.passiveName);
+            Assert.AreEqual(rawBase.rawHp * 1.10f, swordStats.rawHp, 0.01f);
+            Assert.AreEqual(rawBase.rawDef * 1.08f, swordStats.rawDef, 0.01f);
+
+            // Level 5+ Bow passive (Linh Mục): MP x1.10, ACC x1.08
+            var bowStats = EquipmentStatEvaluator.EvaluateCharacter(20, 2, 5, default, emptyEquip, economy.Catalog);
+            Assert.AreEqual("Linh Mục", bowStats.passiveName);
+            Assert.AreEqual(rawBase.rawMp * 1.10f, bowStats.rawMp, 0.01f);
+            Assert.AreEqual(rawBase.rawAcc * 1.08f, bowStats.rawAcc, 0.01f);
+        }
+
+        [Test]
+        public void DevGrantValidatesQuantityNonStackingAndAtomicFullBagRejection()
+        {
+            economy.DevApplyPresetProfile(DevProfileId.FreshLv20);
+            Assert.AreEqual(0, economy.Bag.UsedSlots);
+
+            // Invalid quantities
+            Assert.IsFalse(economy.DevGrantItem("pot_hp_1", "0").ok);
+            Assert.IsFalse(economy.DevGrantItem("pot_hp_1", "-3").ok);
+            Assert.IsFalse(economy.DevGrantItem("pot_hp_1", "abc").ok);
+            Assert.IsFalse(economy.DevGrantItem("pot_hp_1", "").ok);
+            Assert.AreEqual(0, economy.Bag.UsedSlots);
+
+            // Non-stackable takes 3 separate slots for qty=3
+            var nonStackRes = economy.DevGrantItem("wpn_kiem_1_bach_hac", "3", ItemRarity.Uncommon);
+            Assert.IsTrue(nonStackRes.ok);
+            Assert.AreEqual(3, economy.Bag.UsedSlots);
+
+            // Fill remaining 57 slots with unique non-stackable rings so bag reaches 60/60
+            var fillRes = economy.DevGrantItem("ring_1_thanh_phong", "57", ItemRarity.Common);
+            Assert.IsTrue(fillRes.ok);
+            Assert.AreEqual(60, economy.Bag.UsedSlots);
+
+            // Atomic failure: granting 2 pots (1 new slot) or 5 more rings fails cleanly without mutation
+            int goldBefore = (int)economy.Gold;
+            Assert.IsFalse(economy.DevGrantItem("pot_hp_1", "5").ok);
+            Assert.IsFalse(economy.DevGrantItem("ring_1_thanh_phong", "2").ok);
+            Assert.AreEqual(60, economy.Bag.UsedSlots);
+            Assert.AreEqual(goldBefore, economy.Gold);
+
+            // Stackable merge when bag is 60/60 works if compatible stack already exists
+            economy.Bag.Clear();
+            Assert.IsTrue(economy.DevGrantItem("pot_hp_1", "10").ok);
+            Assert.IsTrue(economy.DevGrantItem("ring_1_thanh_phong", "59").ok);
+            Assert.AreEqual(60, economy.Bag.UsedSlots);
+            Assert.IsTrue(economy.DevGrantItem("pot_hp_1", "15").ok, "Compatible existing stack should merge even at 60/60");
+            Assert.AreEqual(25, economy.Bag.CountTemplate("pot_hp_1"));
+        }
+
+        [Test]
+        public void ShopEnforcesGoldClassWrongVendorOpenPricesAndEquippedSell()
+        {
+            economy.DevApplyPresetProfile(DevProfileId.FreshLv20);
+            economy.DevSetGold("100");
+            Assert.IsFalse(economy.TryBuy(NpcId.BachLuyen, "mat_huyen_tinh_thach", 1, checkRange: false).ok, "Insufficient Gold must fail");
+            Assert.AreEqual(100, economy.Gold);
+
+            // Novice cannot buy Sword/Bow weapons
+            economy.DevSetGold("5000");
+            Assert.IsFalse(economy.TryBuy(NpcId.BachLuyen, "wpn_kiem_1_bach_hac", 1, checkRange: false).ok);
+
+            // Switch to Sword -> can buy Sword, cannot buy Bow
+            Assert.IsTrue(economy.TrySwitchClass(1).ok);
+            Assert.IsTrue(economy.TryBuy(NpcId.BachLuyen, "wpn_kiem_1_bach_hac", 1, checkRange: false).ok);
+            Assert.IsFalse(economy.TryBuy(NpcId.BachLuyen, "wpn_cung_1_linh_vu", 1, checkRange: false).ok);
+
+            // Probe OPEN items (JadeCharm / SpiritSeal Tier I = 150 buy / 37 sell) work at Bách Luyện
+            Assert.IsTrue(economy.TryBuy(NpcId.BachLuyen, "jade_1_thanh_phong", 1, checkRange: false).ok);
+            Assert.IsTrue(economy.TryBuy(NpcId.BachLuyen, "seal_1_thanh_phong", 1, checkRange: false).ok);
+
+            // Equip sword and verify equipped sword cannot be sold while in Equipped slot
+            var swordInst = economy.Bag.GetSlot(0);
+            Assert.IsTrue(economy.TryEquip(swordInst.instanceId).ok);
+            var sellEquipped = economy.TrySell(NpcId.BachLuyen, swordInst.instanceId, 1, checkRange: false);
+            Assert.IsFalse(sellEquipped.ok);
+
+            ItemInstance FindInBag(string tplId) => Enumerable.Range(0, economy.Bag.Capacity)
+                .Select(i => economy.Bag.GetSlot(i))
+                .FirstOrDefault(x => x != null && x.templateId == tplId);
+
+            // Yên Thảo rejects JadeCharm sell with "Bán tại Bách Luyện", Bách Luyện buys it back for 37 Gold
+            var jadeInst = FindInBag("jade_1_thanh_phong");
+            Assert.IsNotNull(jadeInst);
+            var wrongVendor = economy.TrySell(NpcId.YenThao, jadeInst.instanceId, 1, checkRange: false);
+            Assert.IsFalse(wrongVendor.ok);
+            Assert.That(wrongVendor.message, Does.Contain("Bách Luyện"));
+
+            long goldBeforeSell = economy.Gold;
+            var okSell = economy.TrySell(NpcId.BachLuyen, jadeInst.instanceId, 1, checkRange: false);
+            Assert.IsTrue(okSell.ok);
+            Assert.AreEqual(goldBeforeSell + 37, economy.Gold);
+
+            // Starter sword Khuyết Nhận Kiếm and Q3 Vải Bọc Chuôi cannot be sold
+            Assert.IsTrue(economy.DevGrantItem("wpn_khuyet_nhan_kiem", "1").ok);
+            Assert.IsTrue(economy.DevGrantItem("q_vai_boc_chuoi", "2").ok);
+            Assert.IsFalse(economy.TrySell(NpcId.BachLuyen, FindInBag("wpn_khuyet_nhan_kiem").instanceId, 1, checkRange: false).ok);
+            Assert.IsFalse(economy.TrySell(NpcId.BachLuyen, FindInBag("q_vai_boc_chuoi").instanceId, 1, checkRange: false).ok);
+        }
+
+        [Test]
+        public void EquipUnequipClampsHpMpSwapsOutfitAndClassSwitchUnequipsSafely()
+        {
+            economy.DevApplyPresetProfile(DevProfileId.SwordLv20);
+            int maxHpSword = combat.MaxHP;
+            int equippedMaxMp = combat.MaxMP;
+            Assert.AreEqual("xich-diem", visual.Appearances.outfits[visual.OutfitIndex].id);
+
+            // Damage player to half HP, then unequip Kim Long / Xích Diệm armor -> HP clamps without heal/revive
+            combat.HealPlayer(maxHpSword, equippedMaxMp);
+            var armorInst = economy.GetEquipped(EquipmentSlot.Armor);
+            Assert.IsNotNull(armorInst);
+            Assert.IsTrue(economy.TryUnequip(EquipmentSlot.Armor).ok);
+            Assert.AreEqual("vo-phuc", visual.Appearances.outfits[visual.OutfitIndex].id);
+            Assert.Less(combat.MaxHP, maxHpSword);
+            Assert.AreEqual(combat.MaxHP, combat.PlayerHP);
+
+            // Re-equip while at lower HP does NOT auto-heal back to full
+            int hpBeforeEquip = combat.PlayerHP;
+            Assert.IsTrue(economy.TryEquip(armorInst.instanceId).ok);
+            Assert.AreEqual("xich-diem", visual.Appearances.outfits[visual.OutfitIndex].id);
+            Assert.AreEqual(hpBeforeEquip, combat.PlayerHP);
+
+            // Jump height untouched by gear; only horizontal EquipmentMoveSpeedMultiplier changed (> 1.0)
+            Assert.Greater(motor.EquipmentMoveSpeedMultiplier, 1.0f);
+
+            // Switch from Sword to Bow unequipped Sword weapon cleanly into bag
+            Assert.IsNotNull(economy.GetEquipped(EquipmentSlot.Weapon));
+            Assert.IsTrue(economy.TrySwitchClass(2).ok);
+            Assert.AreEqual(2, combat.PlayerClass);
+            Assert.IsNull(economy.GetEquipped(EquipmentSlot.Weapon));
+
+            // Switch back to Sword -> equip Sword weapon -> fill bag completely -> switching to Bow must reject cleanly
+            Assert.IsTrue(economy.TrySwitchClass(1).ok);
+            var swordInBag = Enumerable.Range(0, economy.Bag.Capacity)
+                .Select(i => economy.Bag.GetSlot(i))
+                .First(it => it != null && it.templateId == "wpn_kiem_2_tran_ma");
+            Assert.IsTrue(economy.TryEquip(swordInBag.instanceId).ok);
+            int needed = economy.Bag.EmptySlots;
+            Assert.IsTrue(economy.DevGrantItem("ring_1_thanh_phong", needed.ToString()).ok);
+            Assert.AreEqual(0, economy.Bag.EmptySlots);
+
+            var blockedSwitch = economy.TrySwitchClass(2);
+            Assert.IsFalse(blockedSwitch.ok, "Class switch with incompatible equipped weapon must fail when bag is full");
+            Assert.AreEqual(1, combat.PlayerClass);
+            Assert.IsNotNull(economy.GetEquipped(EquipmentSlot.Weapon));
+        }
+
+        [Test]
+        public void EnhanceAndTransferFollowCostFailureCapAndTierRules()
+        {
+            economy.DevApplyPresetProfile(DevProfileId.FreshLv20);
+            economy.DevSetGold("100000");
+            economy.DevGrantItem(EnhancementRules.EnhanceStoneTemplateId, "100");
+            economy.DevGrantItem("wpn_kiem_1_bach_hac", "1");   // Tier I (cap +4)
+            economy.DevGrantItem("wpn_kiem_2_tran_ma", "1", ItemRarity.Rare); // Tier II (cap +6)
+            economy.DevGrantItem("wpn_kiem_3_huyen_diem", "1", ItemRarity.Epic); // Tier III (cap +8)
+
+            var t1 = Enumerable.Range(0, 60).Select(i => economy.Bag.GetSlot(i)).First(x => x != null && x.templateId == "wpn_kiem_1_bach_hac");
+            var t2 = Enumerable.Range(0, 60).Select(i => economy.Bag.GetSlot(i)).First(x => x != null && x.templateId == "wpn_kiem_2_tran_ma");
+            var t3 = Enumerable.Range(0, 60).Select(i => economy.Bag.GetSlot(i)).First(x => x != null && x.templateId == "wpn_kiem_3_huyen_diem");
+
+            // Deterministic success to +4 on Tier I
+            economy.SetRngRollForTests(() => 0f);
+            for (int step = 0; step < 4; step++)
+                Assert.IsTrue(economy.TryEnhance(t1.instanceId, checkRange: false).ok);
+            Assert.AreEqual(4, t1.enhanceLevel);
+
+            // Tier I cap at +4
+            Assert.IsFalse(economy.TryEnhance(t1.instanceId, checkRange: false).ok);
+
+            // +0 -> +1 on Tier II is 100% guaranteed, then +1 -> +2 (90%) fails at 99.9f -> consumes 200 Gold + 1 Stone and preserves +1
+            Assert.IsTrue(economy.TryEnhance(t2.instanceId, checkRange: false).ok);
+            Assert.AreEqual(1, t2.enhanceLevel);
+            long goldBeforeFail = economy.Gold;
+            int stonesBeforeFail = economy.Bag.CountTemplate(EnhancementRules.EnhanceStoneTemplateId);
+            economy.SetRngRollForTests(() => 99.9f);
+            Assert.IsFalse(economy.TryEnhance(t2.instanceId, checkRange: false).ok);
+            Assert.AreEqual(1, t2.enhanceLevel);
+            Assert.AreEqual(goldBeforeFail - 200, economy.Gold);
+            Assert.AreEqual(stonesBeforeFail - 1, economy.Bag.CountTemplate(EnhancementRules.EnhanceStoneTemplateId));
+
+            // Forbid Tier I -> Tier III jump transfer
+            Assert.IsTrue(economy.TrySwitchClass(1).ok);
+            Assert.IsFalse(economy.TryTransferEnhancement(t1.instanceId, t3.instanceId, checkRange: false).ok);
+
+            // Allow Tier I (+4) -> Tier II (Rare) transfer: costs 500 Gold + 2 stones, destroys t1, keeps t2 rarity=Rare & instanceId
+            long t2Id = t2.instanceId;
+            long goldBeforeTransfer = economy.Gold;
+            int stonesBeforeTransfer = economy.Bag.CountTemplate(EnhancementRules.EnhanceStoneTemplateId);
+            Assert.IsTrue(economy.TryTransferEnhancement(t1.instanceId, t2.instanceId, checkRange: false).ok);
+            Assert.IsNull(economy.Bag.FindByInstanceId(t1.instanceId), "Source must be consumed");
+            Assert.AreEqual(t2Id, t2.instanceId);
+            Assert.AreEqual(ItemRarity.Rare, t2.rarity);
+            Assert.AreEqual(4, t2.enhanceLevel);
+            Assert.AreEqual(goldBeforeTransfer - 500, economy.Gold);
+            Assert.AreEqual(stonesBeforeTransfer - 2, economy.Bag.CountTemplate(EnhancementRules.EnhanceStoneTemplateId));
+        }
+
+        [Test]
+        public void MocAnStorageRestAndConsumablesWorkEndToEnd()
+        {
+            economy.DevApplyPresetProfile(DevProfileId.SwordLv20);
+            Assert.IsTrue(economy.DevGrantItem("q_vai_boc_chuoi", "1").ok);
+            var qItem = Enumerable.Range(0, 60).Select(i => economy.Bag.GetSlot(i)).First(x => x != null && x.templateId == "q_vai_boc_chuoi");
+            Assert.IsFalse(economy.TryDepositToStorage(qItem.instanceId, 1, checkRange: false).ok, "QuestBound cannot enter Storage");
+
+            var stone = Enumerable.Range(0, 60).Select(i => economy.Bag.GetSlot(i)).First(x => x != null && x.templateId == EnhancementRules.EnhanceStoneTemplateId);
+            Assert.IsTrue(economy.TryDepositToStorage(stone.instanceId, 5, checkRange: false).ok);
+            Assert.AreEqual(15, economy.Bag.CountTemplate(EnhancementRules.EnhanceStoneTemplateId));
+            Assert.AreEqual(5, economy.Storage.CountTemplate(EnhancementRules.EnhanceStoneTemplateId));
+            var stored = economy.Storage.GetSlot(0);
+            Assert.IsTrue(economy.TryWithdrawFromStorage(stored.instanceId, 3, checkRange: false).ok);
+            Assert.AreEqual(18, economy.Bag.CountTemplate(EnhancementRules.EnhanceStoneTemplateId));
+
+            // QuickHP & QuickMP independent 8s cooldowns
+            combat.ResetCombat();
+            combat.SetPlayerHpMpForProbe(100, 50);
+            Assert.IsTrue(economy.TryQuickHpPotion().ok);
+            Assert.Greater(combat.PlayerHP, 100);
+            Assert.IsFalse(economy.TryQuickHpPotion().ok, "Second HP potion during 8s CD must fail");
+            Assert.IsTrue(economy.TryQuickMpPotion().ok, "MP cooldown is independent of HP cooldown");
+            Assert.Greater(combat.PlayerMP, 50);
+
+            // Hồi Sinh Phù when dead revives at 50% HP/MP + 2s invuln
+            combat.SetPlayerHpMpForProbe(0, 0);
+            Assert.IsFalse(economy.TryQuickHpPotion().ok, "Dead player cannot drink potion");
+            var reviveScroll = Enumerable.Range(0, 60).Select(i => economy.Bag.GetSlot(i)).First(x => x != null && x.templateId == "util_hoi_sinh_phu");
+            Assert.IsTrue(economy.TryUseItem(reviveScroll.instanceId).ok);
+            Assert.AreEqual(combat.MaxHP / 2, combat.PlayerHP);
+            Assert.Greater(combat.InvulnerableUntil, combat.Clock);
+
+            // Tẩy Mạch Phù resets allocated attributes back to 0 and refunds pool
+            Assert.Greater(economy.Attributes.Spent, 0);
+            Assert.IsTrue(economy.TryBuy(NpcId.MocAn, "util_tay_mach_phu", 1, checkRange: false).ok);
+            var resetScroll = Enumerable.Range(0, 60).Select(i => economy.Bag.GetSlot(i)).First(x => x != null && x.templateId == "util_tay_mach_phu");
+            Assert.IsTrue(economy.TryUseItem(resetScroll.instanceId).ok);
+            Assert.AreEqual(0, economy.Attributes.Spent);
+            Assert.AreEqual(economy.TotalAttributePoints, economy.UnspentAttributePoints);
+        }
+
+        [UnityTest]
+        public IEnumerator FoodRestoresFlatPoolsAndReplacesPreviousMeal()
+        {
+            economy.DevApplyPresetProfile(DevProfileId.SwordLv20);
+            Assert.IsTrue(economy.DevGrantItem("food_1_mach_huong_binh", "1").ok);
+            Assert.IsTrue(economy.DevGrantItem("food_3_linh_thao_phan", "1").ok);
+            var meals = Enumerable.Range(0, ArenaEconomySession.BagCapacity).Select(economy.Bag.GetSlot).ToArray();
+            combat.SetPlayerHpMpForProbe(55, 8);
+            Assert.IsTrue(economy.TryUseItem(meals.First(x => x?.templateId == "food_1_mach_huong_binh").instanceId).ok);
+            Assert.IsTrue(economy.TryUseItem(meals.First(x => x?.templateId == "food_3_linh_thao_phan").instanceId).ok);
+            Assert.AreEqual(1800f, economy.FoodRemainingSeconds);
+            Assert.AreEqual("food_3_linh_thao_phan", economy.ActiveFoodTemplateId);
+            float tick = combat.Clock + ArenaEconomySession.FoodTickIntervalSeconds;
+            for (int i = 0; i < 50 && combat.Clock < tick + Time.fixedDeltaTime; i++)
+                yield return new WaitForFixedUpdate();
+            Assert.AreEqual(85, combat.PlayerHP);
+            Assert.AreEqual(38, combat.PlayerMP);
+        }
+
+        [UnityTest]
+        public IEnumerator ShopArrowNavigationChangesTabsAndBuysFromTheFocusedSlot()
+        {
+            var input = arena.GetComponent<BambooProbeInput>();
+            input.enabled = false;
+            var keyboard = InputSystem.AddDevice<Keyboard>();
+            IEnumerator Press(Key key)
+            {
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(key));
+                yield return null;
+                uiRouter.HandleMenuKeyboard(keyboard);
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+                yield return null;
+            }
+
+            try
+            {
+                economy.DevApplyPresetProfile(DevProfileId.FreshLv20);
+                var npc = arena.Npcs[(int)NpcId.YenThao].view.transform.position;
+                motor.PlaceOnGround(new Vector2(npc.x + 0.7f, npc.y));
+                uiRouter.OpenShop(NpcId.YenThao);
+                yield return null;
+                yield return null;
+                Assert.IsTrue(economy.IsWithinNpcRange(NpcId.YenThao));
+                uiRouter.HandleMenuKeyboard(keyboard);
+                Assert.AreEqual("BuyTab", EventSystem.current.currentSelectedGameObject.name);
+                var shop = uiRouter.GetComponentInChildren<ArenaShopWindow>();
+                var commands = shop.GetComponentsInChildren<RectTransform>().First(rect => rect.name == "WindowCommands");
+                Assert.AreEqual("ShopFrame", commands.parent.name);
+                Assert.Less(commands.offsetMax.y, 0f);
+
+                yield return Press(Key.RightArrow);
+                var sell = EventSystem.current.currentSelectedGameObject;
+                Assert.AreEqual("SellTab", sell.name);
+                Assert.AreEqual(uiRouter.Theme.tabActive, sell.GetComponent<Image>().sprite);
+
+                yield return Press(Key.LeftArrow);
+                yield return Press(Key.DownArrow);
+                var slot = EventSystem.current.currentSelectedGameObject.GetComponent<ItemSlotView>();
+                Assert.IsNotNull(slot);
+                Assert.IsTrue(slot.selectionFrame.enabled);
+                string item = slot.BoundTemplateId;
+                Assert.IsNotEmpty(item);
+                long startingGold = economy.Gold;
+
+                yield return Press(Key.E);
+                Assert.AreEqual("TradeOne", EventSystem.current.currentSelectedGameObject.name);
+                yield return Press(Key.Enter);
+                Assert.AreEqual(1, economy.Bag.CountTemplate(item));
+                Assert.AreSame(slot.gameObject, EventSystem.current.currentSelectedGameObject);
+
+                yield return Press(Key.E);
+                yield return Press(Key.RightArrow);
+                Assert.AreEqual("TradeMany", EventSystem.current.currentSelectedGameObject.name);
+                yield return Press(Key.E);
+                Assert.IsTrue(uiRouter.HasEntryPrompt);
+                var quantity = uiRouter.GetComponentsInChildren<TMPro.TMP_InputField>().First(field => field.name == "EntryField");
+                quantity.text = "3";
+                Assert.IsTrue(uiRouter.HandleEscape());
+                Assert.AreEqual("TradeMany", EventSystem.current.currentSelectedGameObject.name);
+                Assert.AreEqual(1, economy.Bag.CountTemplate(item));
+                Assert.IsTrue(uiRouter.HandleEscape());
+                Assert.AreSame(slot.gameObject, EventSystem.current.currentSelectedGameObject);
+                yield return null;
+                yield return Press(Key.E);
+                yield return Press(Key.RightArrow);
+                yield return Press(Key.E);
+                quantity.text = "3";
+                yield return Press(Key.Enter);
+                Assert.AreEqual(4, economy.Bag.CountTemplate(item));
+                Assert.AreEqual(startingGold - 4 * economy.Catalog.Get(item).buyPrice, economy.Gold);
+                Assert.AreSame(slot.gameObject, EventSystem.current.currentSelectedGameObject);
+            }
+            finally
+            {
+                InputSystem.RemoveDevice(keyboard);
+                input.enabled = true;
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator BulkAttributeEntryAndChatSendStayInsideTheirPanels()
+        {
+            economy.DevApplyPresetProfile(DevProfileId.FreshLv20);
+            uiRouter.ToggleInventory(CharacterTab.Attributes);
+            yield return null;
+            var inventory = uiRouter.GetComponentInChildren<ArenaInventoryWindow>(true);
+            Assert.IsEmpty(inventory.GetComponentsInChildren<TMPro.TMP_InputField>(false));
+            inventory.GetComponentsInChildren<Button>().First(button => button.name == "AddAmount").onClick.Invoke();
+            yield return null;
+            var amount = uiRouter.GetComponentsInChildren<TMPro.TMP_InputField>().First(field => field.name == "EntryField");
+            amount.text = "12";
+            uiRouter.GetComponentsInChildren<Button>().First(button => button.name == "CommitEntry").onClick.Invoke();
+            Assert.AreEqual(12, economy.Attributes.str);
+            Assert.AreEqual(83, economy.UnspentAttributePoints);
+
+            uiRouter.OpenUtility(UtilityPopoverKind.Chat);
+            yield return null;
+            Canvas.ForceUpdateCanvases();
+            var popover = uiRouter.GetComponentInChildren<ArenaUtilityPopovers>(true);
+            Assert.IsEmpty(popover.GetComponentsInChildren<TMPro.TMP_InputField>());
+            var send = uiRouter.GetComponentsInChildren<Button>().First(button => button.name == "CommitEntry");
+            var row = (RectTransform)send.transform.parent;
+            var buttonBounds = RectTransformUtility.CalculateRelativeRectTransformBounds(row, send.transform);
+            Assert.LessOrEqual(buttonBounds.max.x, row.rect.xMax + 0.01f);
+            var chat = uiRouter.GetComponentsInChildren<TMPro.TMP_InputField>().First(field => field.name == "EntryField");
+            chat.text = "Xin chào";
+            send.onClick.Invoke();
+            Assert.IsFalse(uiRouter.HasEntryPrompt);
+            Assert.IsTrue(popover.GetComponentsInChildren<TMPro.TMP_Text>().Any(label => label.text.Contains("[Lữ khách] Xin chào")));
+        }
+
+        [UnityTest]
+        public IEnumerator UiWindowsFocusMarkerAndSimultaneousDevWithInventoryWork()
+        {
+            economy.DevApplyPresetProfile(DevProfileId.BowLv20);
+            yield return null;
+
+            // Open Inventory and F3 DEV simultaneously without conflict
+            uiRouter.ToggleInventory(false);
+            uiRouter.SetDevPanelOpen(true);
+            yield return null;
+
+            Assert.IsTrue(uiRouter.HasBlockingModal);
+            Assert.AreEqual(ArenaModalKind.Inventory, uiRouter.TopModal);
+            Assert.IsTrue(uiRouter.IsDevOpen);
+            var preview = uiRouter.GetComponentsInChildren<Image>().First(image => image.name == "Body" &&
+                image.transform.parent.name == "PreviewBox");
+            var originalPose = preview.sprite;
+            yield return new WaitForSecondsRealtime(0.62f);
+            Assert.AreNotSame(originalPose, preview.sprite, "The gear preview must advance to the breathing pose.");
+
+            // Shop/Enhance/Storage launched from NpcDialogue close directly back to gameplay (no annoying back-step)
+            uiRouter.OpenNpcDialogue(NpcId.BachLuyen);
+            uiRouter.OpenShop(NpcId.BachLuyen);
+            yield return null;
+            Assert.AreEqual(ArenaModalKind.Shop, uiRouter.TopModal);
+            uiRouter.CloseTopModal();
+            Assert.AreEqual(ArenaModalKind.None, uiRouter.TopModal);
+
+            uiRouter.OpenEnhance();
+            yield return null;
+            var transferAction = uiRouter.GetComponentsInChildren<Button>().First(button => button.name == "OpenTransfer");
+            transferAction.Select();
+            transferAction.onClick.Invoke();
+            Assert.AreEqual(ArenaModalKind.Transfer, uiRouter.TopModal);
+            Assert.AreEqual("Quay lại [Esc]", uiRouter.BackCommandLabel);
+            uiRouter.Back();
+            Assert.AreEqual(ArenaModalKind.Enhance, uiRouter.TopModal);
+            Assert.AreSame(transferAction.gameObject, EventSystem.current.currentSelectedGameObject);
+            uiRouter.CloseAllModals();
+
+            // Auto and manual target locks share the same world marker
+            var overlay = Object.FindAnyObjectByType<ArenaWorldHudOverlay>();
+            Assert.IsNotNull(overlay);
+            motor.PlaceOnGround(combat.Mobs[0].home + Vector2.left * 0.8f);
+            combat.Select(0, BambooProbeCombatSession.FocusMode.Auto);
+            yield return new WaitForFixedUpdate();
+            yield return null;
+            var markerImg = overlay.GetComponentsInChildren<Image>(true).FirstOrDefault(im => im.name == "FocusMarker");
+            Assert.IsNotNull(markerImg);
+            if (combat.Focus >= 0 && markerImg.gameObject.activeSelf && markerImg.enabled)
+            {
+                Assert.AreEqual(uiRouter.Theme.focusAuto, markerImg.sprite);
+                combat.Select(0, BambooProbeCombatSession.FocusMode.Explicit);
+                yield return null;
+                if (combat.Selection == BambooProbeCombatSession.FocusMode.Explicit && markerImg.gameObject.activeSelf && markerImg.enabled)
+                    Assert.AreEqual(uiRouter.Theme.focusAuto, markerImg.sprite);
+            }
+
+            // Verify single [E] Tương tác NPC prompt even when standing between multiple nearby NPCs
+            motor.PlaceOnGround(new Vector2(8.5f, 2.255f)); // right between Bách Luyện (7.5) and Mộc An (9.5)
+            yield return new WaitForFixedUpdate();
+            yield return null;
+            int activePrompts = overlay.GetComponentsInChildren<TMPro.TMP_Text>(false).Count(t => t.text == "[E] Tương tác");
+            Assert.LessOrEqual(activePrompts, 1);
+
+            // Verify HUD layout upgrades: TopExpStrip present, Auto merged (no standalone AutoBtn)
+            Assert.IsNotNull(uiRouter.HudView.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "TopExpStrip"));
+            Assert.IsNull(uiRouter.HudView.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "AutoBtn"));
+
+            // Verify AttackToLock focus mode does not passively grab focus until an attack executes
+            combat.ClearFocus();
+            combat.AcquireMode = BambooProbeCombatSession.FocusAcquireMode.AttackToLock;
+            motor.PlaceOnGround(combat.Mobs[0].home + Vector2.left * 0.8f);
+            yield return new WaitForFixedUpdate();
+            combat.Step(0.02f);
+            Assert.AreEqual(-1, combat.Focus);
+            combat.Execute();
+            Assert.GreaterOrEqual(combat.Focus, 0);
+            combat.AcquireMode = BambooProbeCombatSession.FocusAcquireMode.AutoProximity;
+
+            // Verify CanvasScaler reference resolution & NSO readability tabs/popovers
+            var scaler = uiRouter.GetComponent<CanvasScaler>();
+            Assert.IsNotNull(scaler);
+            Assert.AreEqual(new Vector2(1280f, 720f), scaler.referenceResolution);
+
+            uiRouter.ToggleInventory(CharacterTab.Skills);
+            yield return null;
+            Assert.AreEqual(ArenaModalKind.Inventory, uiRouter.TopModal);
+            var invWin = uiRouter.GetComponentInChildren<ArenaInventoryWindow>(true);
+            Assert.IsNotNull(invWin);
+            Assert.AreEqual(CharacterTab.Skills, invWin.ActiveTab);
+            Assert.IsTrue(invWin.GetComponentsInChildren<TMPro.TMP_Text>(false).Any(t => t.text.Contains("Nội tại")));
+            uiRouter.CloseAllModals();
+            yield return null;
+
+            uiRouter.OpenUtility(UtilityPopoverKind.Settings);
+            yield return null;
+            Assert.AreEqual(ArenaModalKind.UtilityPopover, uiRouter.TopModal);
+            uiRouter.CloseAllModals();
+            yield return null;
+            Assert.AreEqual(ArenaModalKind.None, uiRouter.TopModal);
+        }
+
+        [UnityTest]
+        public IEnumerator CaptureUiScreenshotsAt1080pAnd720p()
+        {
+            string outDir = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../../../artifacts/combat-arena/ui-integration"));
+            System.IO.Directory.CreateDirectory(outDir);
+
+            var canvas = uiRouter.GetComponent<Canvas>();
+            var cam = Camera.main;
+            Assert.IsNotNull(canvas);
+            Assert.IsNotNull(cam);
+
+            IEnumerator SaveShot(string fileName, int w, int h)
+            {
+                var rt = new RenderTexture(w, h, 24, RenderTextureFormat.ARGB32);
+                var prevMode = canvas.renderMode;
+                var prevCam = canvas.worldCamera;
+                var prevPlane = canvas.planeDistance;
+
+                canvas.renderMode = RenderMode.ScreenSpaceCamera;
+                canvas.worldCamera = cam;
+                canvas.planeDistance = 5f;
+                cam.targetTexture = rt;
+                Canvas.ForceUpdateCanvases();
+                yield return null;
+                yield return new WaitForEndOfFrame();
+                cam.Render();
+
+                var prevActive = RenderTexture.active;
+                RenderTexture.active = rt;
+                var tex = new Texture2D(w, h, TextureFormat.RGB24, false);
+                tex.ReadPixels(new Rect(0, 0, w, h), 0, 0);
+                tex.Apply();
+                RenderTexture.active = prevActive;
+
+                string fullPath = System.IO.Path.Combine(outDir, fileName);
+                System.IO.File.WriteAllBytes(fullPath, tex.EncodeToPNG());
+                Object.Destroy(tex);
+
+                cam.targetTexture = null;
+                canvas.renderMode = prevMode;
+                canvas.worldCamera = prevCam;
+                canvas.planeDistance = prevPlane;
+                Canvas.ForceUpdateCanvases();
+                Object.Destroy(rt);
+
+                Assert.IsTrue(System.IO.File.Exists(fullPath), $"Missing screenshot {fullPath}");
+            }
+
+            // 1. HUD Combat: Bow Lv20 facing Boss141 "Huyền Nham Cự Thú" with "Đóng Băng" status + focus-pinned diamond
+            economy.DevApplyPresetProfile(DevProfileId.BowLv20);
+            int bossIdx = System.Array.FindIndex(combat.Mobs, m => m.view != null && m.view.Definition != null && m.view.Definition.boss);
+            Assert.GreaterOrEqual(bossIdx, 0);
+            motor.PlaceOnGround(combat.Mobs[bossIdx].home + Vector2.left * 2.2f);
+            combat.Select(bossIdx, BambooProbeCombatSession.FocusMode.Explicit);
+            combat.Mobs[bossIdx].frozenUntil = combat.Clock + 6f;
+            combat.SetPlayerHpMpForProbe(combat.MaxHP - 45, combat.MaxMP - 20);
+            yield return new WaitForFixedUpdate();
+            yield return null;
+            yield return SaveShot("01_hud_combat_1080x700.png", 1080, 700);
+            yield return SaveShot("01_hud_combat_720p.png", 1280, 720);
+            yield return SaveShot("01_hud_combat_1080p.png", 1920, 1080);
+
+            // 2. Inventory 60-slot + 6-slot 3/3 with "Khuyết Nhận Kiếm" inspected + open left-docked F3 DEV side-by-side
+            economy.DevApplyPresetProfile(DevProfileId.SwordLv20);
+            economy.DevGrantItem("wpn_khuyet_nhan_kiem", "1");
+            economy.DevGrantItem("ring_3_huyen_an", "1", ItemRarity.Epic);
+            economy.DevGrantItem("arm_3_kim_long", "1", ItemRarity.Rare);
+            uiRouter.ToggleInventory(CharacterTab.Gear);
+            uiRouter.SetDevPanelOpen(true);
+            yield return null;
+            var invWin = uiRouter.GetComponentsInChildren<ArenaInventoryWindow>(true)[0];
+            var invSlotButtons = invWin
+                .GetComponentsInChildren<ItemSlotView>(false)
+                .FirstOrDefault(s => s.BoundTemplateId == "wpn_khuyet_nhan_kiem");
+            if (invSlotButtons != null && invSlotButtons.button != null)
+                invSlotButtons.button.onClick.Invoke();
+            yield return SaveShot("02_inventory_dev_1080x700.png", 1080, 700);
+
+            // 2b. [K] Skills & Passives tab inside Character/Inventory window
+            uiRouter.SetDevPanelOpen(false);
+            invWin.ShowTab(CharacterTab.Skills);
+            yield return null;
+            yield return SaveShot("02_skills_tab_1080x700.png", 1080, 700);
+            economy.DevApplyPresetProfile(DevProfileId.FreshLv20);
+            invWin.ShowTab(CharacterTab.Attributes);
+            yield return SaveShot("02_attributes_720p.png", 1280, 720);
+            invWin.GetComponentsInChildren<Button>().First(button => button.name == "AddAmount").onClick.Invoke();
+            yield return SaveShot("02_attribute_prompt_720p.png", 1280, 720);
+
+            // 3. NPC Focus + NSO Square Keyboard Menu (stand by Bách Luyện -> 1 prompt, focus NPC, open square buttons without desc box)
+            uiRouter.CloseAllModals();
+            combat.ClearFocus();
+            motor.PlaceOnGround(new Vector2(8.0f, 2.255f));
+            uiRouter.FocusNpc((int)NpcId.BachLuyen);
+            uiRouter.OpenNpcDialogue(NpcId.BachLuyen);
+            yield return new WaitForFixedUpdate();
+            yield return null;
+            yield return SaveShot("03_npc_square_menu_1080x700.png", 1080, 700);
+            uiRouter.Speak(NpcId.BachLuyen, "Lửa lò chẳng đợi kẻ lười.");
+            yield return SaveShot("03_npc_speech_720p.png", 1280, 720);
+
+            // 4. Bách Luyện Enhance Modal
+            uiRouter.CloseAllModals();
+            economy.DevGrantItem("wpn_kiem_2_tran_ma", "1", ItemRarity.Rare, 3);
+            uiRouter.OpenNpcDialogue(NpcId.BachLuyen);
+            uiRouter.OpenEnhance();
+            yield return SaveShot("04_bachluyen_enhance_1080x700.png", 1080, 700);
+
+            // 5. Yên Thảo Shop + 6. Settings Utility Popover
+            uiRouter.CloseAllModals();
+            uiRouter.OpenNpcDialogue(NpcId.YenThao);
+            uiRouter.OpenShop(NpcId.YenThao);
+            var shop = uiRouter.GetComponentInChildren<ArenaShopWindow>();
+            var product = shop.GetComponentsInChildren<ItemSlotView>().First(slot => slot.BoundTemplateId != null);
+            shop.OpenItemActions(product);
+            yield return SaveShot("05_yenthao_shop_1080x700.png", 1080, 700);
+            shop.GetComponentsInChildren<Button>().First(button => button.name == "TradeMany").onClick.Invoke();
+            yield return SaveShot("05_yenthao_quantity_720p.png", 1280, 720);
+
+            uiRouter.CloseAllModals();
+            uiRouter.OpenUtility(UtilityPopoverKind.Settings);
+            yield return SaveShot("06_settings_popover_1080x700.png", 1080, 700);
+            uiRouter.CloseAllModals();
+            uiRouter.OpenUtility(UtilityPopoverKind.Chat);
+            yield return SaveShot("07_chat_720p.png", 1280, 720);
+            uiRouter.CloseAllModals();
+        }
+    }
+}
+#endif

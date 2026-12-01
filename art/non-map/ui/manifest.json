@@ -1241,24 +1241,6 @@
         5
       ]
     },
-    "arena-next": {
-      "file": "sprites/arena-next.png",
-      "size": [
-        14,
-        7
-      ],
-      "sha256": "9861ccc4c7eb9ed1fbf5dab0dad19425bc7dff137db2593e7304514fbfff47ae",
-      "source": "art-source/ui/arena-navigation-hd.png"
-    },
-    "arena-confirm": {
-      "file": "sprites/arena-confirm.png",
-      "size": [
-        14,
-        12
-      ],
-      "sha256": "6c98583dba3036d9273af76e28831f48575c027dfc0c3bedd525967601fdcb35",
-      "source": "art-source/ui/arena-navigation-hd.png"
-    },
     "arena-quantity": {
       "file": "sprites/arena-quantity.png",
       "size": [

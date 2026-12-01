@@ -11,6 +11,8 @@ namespace HuyenLo.Probes
     {
         public enum MobState { Idle, Chase, Attack, Recovery, Return, Dead, Patrol }
         public enum FocusMode { None, Auto, Explicit }
+        public enum MobElement { Fire = 0, Ice = 1 }
+        public enum FocusAcquireMode { AutoProximity = 0, AttackToLock = 1 }
         // NSO nameBM: native pixels, downward Y, two fixed-point movement legs per 30 Hz tick.
         public sealed class HomingFlight
         {
@@ -95,6 +97,7 @@ namespace HuyenLo.Probes
             [NonSerialized] public float flightHoverUntil;
             [NonSerialized] public float? groundApproachX;
             [NonSerialized] public string rangedReason;
+            [NonSerialized] public MobElement element;
         }
         [SerializeField] private BambooProbeCombatDefinition definition;
         [SerializeField] private Mob[] mobs;
@@ -107,6 +110,15 @@ namespace HuyenLo.Probes
         private int actionFacing = 1, attackSnapshot;
         public bool AIEnabled { get; set; } = true;
         public bool Invulnerable { get; set; }
+        public FocusAcquireMode AcquireMode { get; set; } = FocusAcquireMode.AutoProximity;
+        private bool npcFocusActive;
+
+        public void SetNpcFocusActive(bool active)
+        {
+            if (npcFocusActive && !active && focus < 0)
+                Selection = FocusMode.Auto;
+            npcFocusActive = active;
+        }
         public bool CombatEnabled
         {
             get => live;
@@ -114,6 +126,16 @@ namespace HuyenLo.Probes
         }
         public BambooProbeCombatDefinition Definition => definition;
         public Mob[] Mobs => mobs;
+        public int MaxHP { get; private set; } = 250;
+        public int EffectiveAttack { get; private set; } = 45;
+        public int EffectiveDefense { get; private set; } = 12;
+        public int EffectiveAccuracy { get; private set; } = 100;
+        public int EffectiveEvasion { get; private set; } = 30;
+        public float EffectiveCritChance { get; private set; } = 0.05f;
+        public float SkillDamageBonus { get; private set; } = 1f;
+        public int ClassChosenLevel { get; set; } = 5;
+        public float InvulnerableUntil { get; private set; } = -100f;
+
         public int PlayerHP { get; private set; }
         public int Focus => focus;
         public FocusMode Selection { get; private set; }
@@ -153,14 +175,79 @@ namespace HuyenLo.Probes
             if(definition!=null && mobs!=null && Array.Exists(mobs,m=>m.stats==null)) Awake();
         }
         private void FixedUpdate() => Step(Time.fixedDeltaTime);
+        private void ResetCombatStatsAndPools()
+        {
+            if (TryGetComponent<HuyenLo.Probes.Economy.ArenaEconomySession>(out var econ))
+            {
+                econ.RecalculateAndSync(refillToMax: true);
+                econ.ResetCooldownsForProbe();
+            }
+            else
+            {
+                var fallbackStats = HuyenLo.Probes.Economy.EquipmentStatEvaluator.EvaluateCharacter(
+                    playerLevel, playerClass, ClassChosenLevel, default, null, null);
+                ApplyEvaluatedStats(fallbackStats, refillToMax: true);
+            }
+        }
+
+        public void ApplyEvaluatedStats(HuyenLo.Probes.Economy.EvaluatedCharacterStats stats, bool refillToMax)
+        {
+            MaxHP = stats.MaxHp;
+            MaxMP = stats.MaxMp;
+            EffectiveAttack = stats.Attack;
+            EffectiveDefense = stats.Defense;
+            EffectiveAccuracy = stats.Accuracy;
+            EffectiveEvasion = stats.Evasion;
+            EffectiveCritChance = stats.CritChance;
+            SkillDamageBonus = stats.skillDamageBonus;
+            if (refillToMax)
+            {
+                PlayerHP = MaxHP;
+                PlayerMP = MaxMP;
+            }
+            else
+            {
+                PlayerHP = PlayerHP <= 0 ? 0 : Mathf.Min(PlayerHP, MaxHP);
+                PlayerMP = Mathf.Clamp(PlayerMP, 0, MaxMP);
+            }
+        }
+
+        public void HealPlayer(int hpGain, int mpGain)
+        {
+            if (PlayerHP <= 0) return;
+            if (hpGain > 0) PlayerHP = Mathf.Min(MaxHP, PlayerHP + hpGain);
+            if (mpGain > 0) PlayerMP = Mathf.Min(MaxMP, PlayerMP + mpGain);
+        }
+
+        public void SetPlayerHpMpForProbe(int hp, int mp)
+        {
+            PlayerHP = Mathf.Clamp(hp, 0, MaxHP);
+            PlayerMP = Mathf.Clamp(mp, 0, MaxMP);
+            if (PlayerHP <= 0) PlayerDeathAt = clock;
+        }
+
+        public void RevivePlayer(float ratio, float invulnSeconds)
+        {
+            PlayerHP = Mathf.Max(1, Mathf.FloorToInt(MaxHP * ratio + 0.5f));
+            PlayerMP = Mathf.Max(0, Mathf.FloorToInt(MaxMP * ratio + 0.5f));
+            PlayerDeathAt = -100f;
+            PlayerHitAt = -100f;
+            InvulnerableUntil = clock + invulnSeconds;
+            CancelPending();
+            actionAt = -100f;
+            actionTarget = -1;
+            nextAttack = clock;
+        }
+
         public void ResetCombat()
         {
             CancelPending();
             actionTarget = -1; actionAt = -100; nextAttack = clock;
-            PlayerHP = definition.player.hp;
+            InvulnerableUntil = -100f;
             PlayerHitAt = PlayerDeathAt = -100;
             PlayerDamageAt = -100;
             PlayerCasts = ResolvedHits = 0;
+            ResetCombatStatsAndPools();
             ResetSkills();
             ClearFocus();
             for (int i = 0; i < mobs.Length; i++)
@@ -184,12 +271,23 @@ namespace HuyenLo.Probes
                 m.view.CombatDriven = live;
                 m.view.transform.position = m.position;
             }
+            RandomizeMobElements();
+        }
+
+        public void RandomizeMobElements(int? seed = null)
+        {
+            if (mobs == null) return;
+            var rng = seed.HasValue ? new System.Random(seed.Value) : new System.Random();
+            for (int i = 0; i < mobs.Length; i++)
+                mobs[i].element = (MobElement)rng.Next(2);
         }
         public void ResetPlayerCombat()
         {
-            PlayerHP = definition.player.hp; PlayerHitAt = -100;
+            InvulnerableUntil = -100f;
+            PlayerHitAt = -100;
             PlayerDeathAt = -100;
             PlayerDamageAt = -100;
+            ResetCombatStatsAndPools();
             ResetSkills();
             CancelPending(); actionAt = -100; actionTarget = -1; nextAttack = clock;
             foreach (var m in mobs) if (m.state == MobState.Attack || m.state == MobState.Recovery) m.state = MobState.Return;
@@ -305,7 +403,7 @@ namespace HuyenLo.Probes
             actionTarget = index; actionLife = m.life; actionAt = clock;
             actionResolved = false; actionOrigin = PlayerCenter;
             actionFacing = m.position.x >= motor.Position.x ? 1 : -1;
-            attackSnapshot = definition.player.attack; actionAir = !motor.Grounded;
+            attackSnapshot = EffectiveAttack; actionAir = !motor.Grounded;
             nextAttack = clock + definition.playerCooldown; PlayerCasts++;
             Feedback = "Kiếm Tân Lữ";
         }
@@ -340,7 +438,7 @@ namespace HuyenLo.Probes
                     var m = mobs[actionTarget];
                     if (Vector2.Distance(actionOrigin, Center(m)) <= definition.playerRange && Mathf.Abs(actionOrigin.y - Center(m).y) <= 1 && HasSight(actionOrigin, Center(m)))
                     {
-                        int damage = RollDamage(attackSnapshot, m.stats.defense, definition.player.accuracy, m.stats.evasion, true, out bool critical);
+                        int damage = RollDamage(attackSnapshot, m.stats.defense, EffectiveAccuracy, m.stats.evasion, true, out bool critical, EffectiveCritChance);
                         HurtMob(actionTarget, damage, actionFacing, critical); ResolvedHits++;
                     }
                     else Feedback = "Hụt: mục tiêu rời tầm";
@@ -351,13 +449,13 @@ namespace HuyenLo.Probes
         }
         public static int Damage(float attack, int defense, float variation, bool crit)
             => Mathf.Max(1, Mathf.FloorToInt(attack * 100f / (100 + defense) * variation * (crit ? 1.5f : 1) + .5f));
-        private static int RollDamage(float attack, int defense, int accuracy, int evasion, bool player, out bool critical)
+        private static int RollDamage(float attack, int defense, int accuracy, int evasion, bool player, out bool critical, float critChance = 0.05f)
         {
             critical = false;
             float evade = .02f + .43f * evasion / (evasion + 2.5f * accuracy);
             if (UnityEngine.Random.value < evade) return 0;
             float variation = UnityEngine.Random.Range(.95f, 1.05f);
-            critical = player && UnityEngine.Random.value < .05f;
+            critical = player && UnityEngine.Random.value < critChance;
             return Damage(attack, defense, variation, critical);
         }
         public void HurtMob(int index, int damage, int strikeFacing = 0, bool critical = false, bool recoil = true, bool direct = true)
@@ -447,8 +545,8 @@ namespace HuyenLo.Probes
                     if (hit)
                     {
                         m.effectReleased = true;
-                        int damage = RollDamage(m.stats.attack, definition.player.defense, m.stats.accuracy, definition.player.evasion, false, out _);
-                        if (!Invulnerable) PlayerHP = Mathf.Max(0, PlayerHP - damage);
+                        int damage = RollDamage(m.stats.attack, EffectiveDefense, m.stats.accuracy, EffectiveEvasion, false, out _);
+                        if (!Invulnerable && clock >= InvulnerableUntil) PlayerHP = Mathf.Max(0, PlayerHP - damage);
                         PlayerDamage = damage; PlayerDamageAt = clock;
                         if (damage > 0) { PlayerHitAt = clock; PlayerHitDirection = m.attackFacing; PlayerHitPoint = PlayerCenter; }
                         Feedback = damage == 0 ? "Bạn né đòn" : "Bị đánh −" + damage + " HP";

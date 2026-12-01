@@ -1,0 +1,688 @@
+using System;
+using System.Collections.Generic;
+using HuyenLo.Probes.Economy;
+using TMPro;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
+
+namespace HuyenLo.Probes.UI
+{
+    public enum CharacterTab
+    {
+        Gear = 0,
+        Attributes = 1,
+        Skills = 2
+    }
+
+    public enum ArenaModalKind
+    {
+        None = 0,
+        Inventory = 1,
+        NpcDialogue = 2,
+        Shop = 3,
+        Enhance = 4,
+        Transfer = 5,
+        Storage = 6,
+        UtilityPopover = 7
+    }
+
+    public sealed class ArenaUiRouter : MonoBehaviour
+    {
+        [SerializeField] private ArenaUiTheme theme;
+        [SerializeField] private ArenaHudView hudView;
+        [SerializeField] private ArenaWorldHudOverlay worldOverlay;
+        [SerializeField] private ArenaInventoryWindow inventoryWindow;
+        [SerializeField] private ArenaNpcDialogueWindow dialogueWindow;
+        [SerializeField] private ArenaShopWindow shopWindow;
+        [SerializeField] private ArenaEnhanceWindow enhanceWindow;
+        [SerializeField] private ArenaTransferWindow transferWindow;
+        [SerializeField] private ArenaStorageWindow storageWindow;
+        [SerializeField] private ArenaUtilityPopovers utilityPopovers;
+        [SerializeField] private ArenaDevPanelView devPanel;
+
+        [Header("Toast Banner")]
+        [SerializeField] private GameObject toastRoot;
+        [SerializeField] private Image toastIcon;
+        [SerializeField] private TMP_Text toastText;
+
+        private readonly List<ArenaModalKind> modalStack = new List<ArenaModalKind>();
+        private readonly Dictionary<ArenaModalKind, GameObject> modalSelections = new Dictionary<ArenaModalKind, GameObject>();
+        private int consumedFrame = -1;
+        private float toastHideAt;
+        private ArenaEconomySession economy;
+        private BambooProbeCombatSession combat;
+        private BambooProbeArena arena;
+        private Image navigationFrame;
+        private GameObject navigationSelection;
+        private Vector2 heldNavigationDirection;
+        private float repeatNavigationAt;
+        private RectTransform entryRoot;
+        private TMP_InputField entryField;
+        private TMP_Text entryTitle;
+        private TMP_Text entryCommitLabel;
+        private Image entryGlyph;
+        private Func<string, bool> entryAction;
+        private Action entryClosed;
+        private GameObject entryReturnSelection;
+
+        public bool HasEntryPrompt => entryRoot != null && entryRoot.gameObject.activeSelf;
+
+        public ArenaUiTheme Theme => theme;
+        public ArenaHudView HudView => hudView;
+        public ArenaEconomySession Economy => economy;
+        public BambooProbeCombatSession Combat => combat;
+        public BambooProbeArena Arena => arena;
+        public int FocusedNpcIndex { get; private set; } = -1;
+        public bool ShowExitArrows { get; set; } = true;
+        public bool ShowQuestArrow { get; set; } = true;
+        public int TrackedQuestIndex { get; set; } = 0; // 0 = Auto (Q6 -> Q12), 1 = Q6, 2 = Q12
+
+        public bool HasBlockingModal => modalStack.Count > 0;
+        public ArenaModalKind TopModal => modalStack.Count > 0 ? modalStack[modalStack.Count - 1] : ArenaModalKind.None;
+        public bool IsDevOpen => devPanel != null && devPanel.IsOpen;
+        public bool ConsumedGameplayInputThisFrame => consumedFrame >= Time.frameCount;
+        public string BackCommandLabel => modalStack.Count > 1 ? "Quay lại [Esc]" : "Đóng [Esc]";
+        public void Back() => HandleEscape();
+
+        public bool IsTextInputFocused
+        {
+            get
+            {
+                if (arena != null && arena.EditingDamage) return true;
+                var es = EventSystem.current;
+                if (es == null || es.currentSelectedGameObject == null) return false;
+                return es.currentSelectedGameObject.TryGetComponent<TMP_InputField>(out var field) && field.isFocused;
+            }
+        }
+
+        private void Awake()
+        {
+            combat = FindAnyObjectByType<BambooProbeCombatSession>();
+            economy = FindAnyObjectByType<ArenaEconomySession>();
+            arena = FindAnyObjectByType<BambooProbeArena>();
+            if (toastRoot != null) toastRoot.SetActive(false);
+            RefreshModalVisibility();
+        }
+
+        private void OnEnable()
+        {
+            if (economy != null) economy.OnStateChanged += HandleEconomyChanged;
+        }
+
+        private void OnDisable()
+        {
+            if (economy != null) economy.OnStateChanged -= HandleEconomyChanged;
+        }
+
+        private void HandleEconomyChanged()
+        {
+            if (inventoryWindow != null && inventoryWindow.gameObject.activeSelf) inventoryWindow.Refresh();
+            if (shopWindow != null && shopWindow.gameObject.activeSelf) shopWindow.Refresh();
+            if (enhanceWindow != null && enhanceWindow.gameObject.activeSelf) enhanceWindow.Refresh();
+            if (transferWindow != null && transferWindow.gameObject.activeSelf) transferWindow.Refresh();
+            if (storageWindow != null && storageWindow.gameObject.activeSelf) storageWindow.Refresh();
+            if (devPanel != null && devPanel.IsOpen) devPanel.Refresh();
+            if (hudView != null) hudView.Refresh();
+        }
+
+        private void Update()
+        {
+            if (toastRoot != null && toastRoot.activeSelf && Time.unscaledTime >= toastHideAt)
+                toastRoot.SetActive(false);
+
+            if (FocusedNpcIndex >= 0)
+            {
+                if (combat != null && combat.Focus >= 0)
+                    ClearNpcFocus();
+                else if (arena != null && arena.Npcs != null && FocusedNpcIndex < arena.Npcs.Length && economy != null)
+                {
+                    var npcView = arena.Npcs[FocusedNpcIndex].view;
+                    if (npcView == null || Vector2.Distance(economy.transform.position, npcView.transform.position) > 9f)
+                        ClearNpcFocus();
+                }
+            }
+
+            // Prevent UGUI button click on HUD from leaving EventSystem selection stuck on a button.
+            if (!HasBlockingModal && !IsTextInputFocused && EventSystem.current != null && EventSystem.current.currentSelectedGameObject != null)
+            {
+                var selected = EventSystem.current.currentSelectedGameObject;
+                if (!selected.TryGetComponent<TMP_InputField>(out _))
+                    EventSystem.current.SetSelectedGameObject(null);
+            }
+            if (EventSystem.current != null)
+                EventSystem.current.sendNavigationEvents = !HasBlockingModal;
+            UpdateNavigationFrame();
+        }
+
+        private Transform ModalRoot => HasEntryPrompt ? entryRoot : TopModal switch
+        {
+            ArenaModalKind.Inventory => inventoryWindow?.transform,
+            ArenaModalKind.NpcDialogue => dialogueWindow?.transform,
+            ArenaModalKind.Shop => shopWindow?.NavigationRoot,
+            ArenaModalKind.Enhance => enhanceWindow?.transform,
+            ArenaModalKind.Transfer => transferWindow?.transform,
+            ArenaModalKind.Storage => storageWindow?.transform,
+            ArenaModalKind.UtilityPopover => utilityPopovers?.transform,
+            _ => null
+        };
+
+        public void HandleMenuKeyboard(Keyboard keyboard)
+        {
+            var root = ModalRoot;
+            var events = EventSystem.current;
+            if (root == null || events == null) return;
+            events.sendNavigationEvents = false;
+            if (keyboard != null && !ConsumedGameplayInputThisFrame && HasEntryPrompt &&
+                (keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame) &&
+                events.currentSelectedGameObject == entryField.gameObject)
+            {
+                SubmitEntry();
+                return;
+            }
+            if (IsTextInputFocused)
+            {
+                heldNavigationDirection = Vector2.zero;
+                return;
+            }
+
+            var selected = events.currentSelectedGameObject;
+            var current = selected != null && selected.transform.IsChildOf(root) ? selected.GetComponent<Selectable>() : null;
+            if (current == null || !current.IsActive() || !current.IsInteractable())
+            {
+                foreach (var candidate in root.GetComponentsInChildren<Selectable>())
+                {
+                    if (!candidate.IsActive() || !candidate.IsInteractable() || candidate is Scrollbar) continue;
+                    if (current == null || !current.IsActive() || !current.IsInteractable() || current.name.StartsWith("Close"))
+                        current = candidate;
+                    if (candidate.name == "ComposeChat" || (TopModal is ArenaModalKind.Enhance or ArenaModalKind.Transfer or ArenaModalKind.Storage &&
+                        candidate.TryGetComponent<ItemSlotView>(out _)))
+                    {
+                        current = candidate;
+                        break;
+                    }
+                    if (candidate.name is "BuyTab" or "TabGear" or "TabAttr" or "TabSkills")
+                    {
+                        if (TopModal == ArenaModalKind.Shop || candidate.name == (inventoryWindow.ActiveTab switch
+                        {
+                            CharacterTab.Attributes => "TabAttr",
+                            CharacterTab.Skills => "TabSkills",
+                            _ => "TabGear"
+                        }))
+                        {
+                            current = candidate;
+                            break;
+                        }
+                    }
+                }
+                if (current != null) SelectMenuControl(current);
+            }
+            if (keyboard == null || current == null || ConsumedGameplayInputThisFrame) return;
+
+            Vector2 direction = Vector2.zero;
+            if (keyboard.leftArrowKey.wasPressedThisFrame) direction = Vector2.left;
+            else if (keyboard.rightArrowKey.wasPressedThisFrame) direction = Vector2.right;
+            else if (keyboard.upArrowKey.wasPressedThisFrame) direction = Vector2.up;
+            else if (keyboard.downArrowKey.wasPressedThisFrame) direction = Vector2.down;
+            if (direction != Vector2.zero)
+            {
+                heldNavigationDirection = direction;
+                repeatNavigationAt = Time.unscaledTime + 0.28f;
+            }
+            else if (heldNavigationDirection != Vector2.zero)
+            {
+                bool held = heldNavigationDirection.x < 0f ? keyboard.leftArrowKey.isPressed :
+                    heldNavigationDirection.x > 0f ? keyboard.rightArrowKey.isPressed :
+                    heldNavigationDirection.y > 0f ? keyboard.upArrowKey.isPressed : keyboard.downArrowKey.isPressed;
+                if (!held) heldNavigationDirection = Vector2.zero;
+                else if (Time.unscaledTime >= repeatNavigationAt)
+                {
+                    direction = heldNavigationDirection;
+                    repeatNavigationAt = Time.unscaledTime + 0.09f;
+                }
+            }
+            if (direction != Vector2.zero)
+            {
+                if (direction.y != 0f && current.TryGetComponent<ScrollRect>(out var scroll) &&
+                    scroll.content != null && scroll.viewport != null &&
+                    scroll.content.rect.height > scroll.viewport.rect.height)
+                {
+                    float position = scroll.verticalNormalizedPosition;
+                    float nextPosition = Mathf.Clamp01(position + direction.y * 32f / (scroll.content.rect.height - scroll.viewport.rect.height));
+                    if (!Mathf.Approximately(position, nextPosition))
+                    {
+                        scroll.verticalNormalizedPosition = nextPosition;
+                        return;
+                    }
+                }
+                var next = FindMenuNeighbour(root, current, direction);
+                if (next == null) return;
+                SelectMenuControl(next);
+                if (direction.x != 0 && (current.name.StartsWith("Tab") || current.name.EndsWith("Tab")) &&
+                    next.transform.parent == current.transform.parent && next is Button tab)
+                    tab.onClick.Invoke();
+                if ((TopModal is ArenaModalKind.Shop or ArenaModalKind.Inventory) && next.TryGetComponent<ItemSlotView>(out var slot))
+                    slot.button.onClick.Invoke();
+                RevealSelection(next);
+            }
+            else if (keyboard.eKey.wasPressedThisFrame || keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame)
+            {
+                if (current is TMP_InputField field) field.ActivateInputField();
+                else if (current.TryGetComponent<ItemSlotView>(out var slot))
+                {
+                    switch (TopModal)
+                    {
+                        case ArenaModalKind.Shop: shopWindow.OpenItemActions(slot); break;
+                        case ArenaModalKind.Inventory: inventoryWindow.ConfirmFromSlot(slot); break;
+                        case ArenaModalKind.Enhance: enhanceWindow.ConfirmFromSlot(slot); break;
+                        case ArenaModalKind.Transfer: transferWindow.ConfirmFromSlot(slot); break;
+                        case ArenaModalKind.Storage: storageWindow.ConfirmFromSlot(slot); break;
+                    }
+                }
+                else ExecuteEvents.Execute(current.gameObject, new BaseEventData(events), ExecuteEvents.submitHandler);
+            }
+        }
+
+        private static void SelectMenuControl(Selectable control)
+        {
+            if (control is TMP_InputField field) field.shouldActivateOnSelect = false;
+            control.Select();
+        }
+
+        private static Selectable FindMenuNeighbour(Transform root, Selectable current, Vector2 direction)
+        {
+            Canvas.ForceUpdateCanvases();
+            var currentRect = (RectTransform)current.transform;
+            var origin = root.InverseTransformPoint(currentRect.TransformPoint(currentRect.rect.center));
+            Selectable best = null;
+            float bestScore = float.PositiveInfinity;
+            bool shopTab = current.name is "BuyTab" or "SellTab";
+            foreach (var candidate in root.GetComponentsInChildren<Selectable>())
+            {
+                if (candidate == current || candidate is Scrollbar || !candidate.IsActive() || !candidate.IsInteractable()) continue;
+                if (shopTab && direction.y < 0 && candidate.GetComponent<ItemSlotView>() == null) continue;
+                if (shopTab && direction.x != 0 && candidate.name is not ("BuyTab" or "SellTab")) continue;
+                var rect = (RectTransform)candidate.transform;
+                Vector2 offset = root.InverseTransformPoint(rect.TransformPoint(rect.rect.center)) - origin;
+                float forward = Vector2.Dot(offset, direction);
+                if (forward < 1f) continue;
+                float sideways = Mathf.Abs(direction.x * offset.y - direction.y * offset.x);
+                float score = forward + sideways * 3f;
+                if (score >= bestScore) continue;
+                best = candidate;
+                bestScore = score;
+            }
+            return best;
+        }
+
+        private static void RevealSelection(Selectable selected)
+        {
+            var scroll = selected.GetComponentInParent<ScrollRect>();
+            if (scroll == null || scroll.viewport == null || scroll.content == null || !scroll.vertical) return;
+            var viewport = scroll.viewport;
+            var row = RectTransformUtility.CalculateRelativeRectTransformBounds(viewport, selected.transform);
+            float hidden = scroll.content.rect.height - viewport.rect.height;
+            if (hidden <= 0) return;
+            float delta = row.min.y < viewport.rect.yMin ? viewport.rect.yMin - row.min.y :
+                row.max.y > viewport.rect.yMax ? viewport.rect.yMax - row.max.y : 0f;
+            if (delta != 0f) scroll.verticalNormalizedPosition = Mathf.Clamp01(scroll.verticalNormalizedPosition - delta / hidden);
+        }
+
+        private void UpdateNavigationFrame()
+        {
+            var selected = HasBlockingModal ? EventSystem.current?.currentSelectedGameObject : null;
+            if (selected == navigationSelection && (selected == null || navigationFrame != null)) return;
+            navigationSelection = selected;
+            if (selected == null || theme == null || theme.keyboardFocus == null)
+            {
+                if (navigationFrame != null) navigationFrame.enabled = false;
+                return;
+            }
+            if (navigationFrame == null)
+            {
+                navigationFrame = ArenaUiStyle.CreateSlicedImage("MenuFocus", selected.transform, theme.keyboardFocus, 1f);
+                navigationFrame.raycastTarget = false;
+                navigationFrame.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            }
+            navigationFrame.rectTransform.SetParent(selected.transform, false);
+            navigationFrame.rectTransform.SetAsLastSibling();
+            ArenaUiStyle.Stretch(navigationFrame.rectTransform, 1f, 1f, 1f, 1f);
+            navigationFrame.enabled = true;
+        }
+
+        public void MarkGameplayInputConsumed()
+        {
+            consumedFrame = Time.frameCount + 1;
+        }
+
+        public void OpenEntryPrompt(string title, string initialValue, bool numeric, string commitLabel,
+            Func<string, bool> submit, Action closed = null)
+        {
+            if (HasEntryPrompt) return;
+            if (entryRoot == null) BuildEntryPrompt();
+            entryReturnSelection = EventSystem.current?.currentSelectedGameObject;
+            entryAction = submit;
+            entryClosed = closed;
+            entryTitle.text = title;
+            entryCommitLabel.text = commitLabel;
+            entryField.contentType = numeric ? TMP_InputField.ContentType.IntegerNumber : TMP_InputField.ContentType.Standard;
+            entryField.characterLimit = numeric ? 4 : 200;
+            entryField.SetTextWithoutNotify(initialValue);
+            entryGlyph.gameObject.SetActive(numeric && entryGlyph.sprite != null);
+            entryRoot.gameObject.SetActive(true);
+            entryField.Select();
+            entryField.ActivateInputField();
+            MarkGameplayInputConsumed();
+        }
+
+        private void BuildEntryPrompt()
+        {
+            entryRoot = ArenaUiStyle.CreateRect("ArenaEntryPrompt", transform);
+            ArenaUiStyle.Stretch(entryRoot);
+            var canvas = entryRoot.gameObject.AddComponent<Canvas>();
+            canvas.overrideSorting = true;
+            canvas.sortingOrder = 550;
+            entryRoot.gameObject.AddComponent<GraphicRaycaster>();
+            var backdrop = entryRoot.gameObject.AddComponent<Image>();
+            backdrop.color = new Color(0.06f, 0.04f, 0.08f, 0.28f);
+
+            var frame = ArenaUiStyle.CreateSlicedImage("EntryFrame", entryRoot, theme.panel, 1f).rectTransform;
+            frame.anchorMin = new Vector2(0.15f, 0f);
+            frame.anchorMax = new Vector2(0.85f, 0f);
+            frame.pivot = new Vector2(0.5f, 0f);
+            frame.anchoredPosition = new Vector2(0f, 52f);
+            frame.sizeDelta = new Vector2(0f, 94f);
+            entryTitle = ArenaUiStyle.CreateText("EntryTitle", frame, theme, "", 17f, ArenaUiStyle.TextGold,
+                TextAlignmentOptions.MidlineLeft, bold: true, title: true);
+            ArenaUiStyle.Stretch(entryTitle.rectTransform, 22f, 48f, 22f, 8f);
+            entryGlyph = ArenaUiStyle.CreateRect("QuantityGlyph", frame).gameObject.AddComponent<Image>();
+            entryGlyph.sprite = theme.arenaQuantity;
+            entryGlyph.preserveAspect = true;
+            entryGlyph.raycastTarget = false;
+            entryGlyph.rectTransform.anchorMin = entryGlyph.rectTransform.anchorMax = new Vector2(1f, 1f);
+            entryGlyph.rectTransform.anchoredPosition = new Vector2(-34f, -23f);
+            entryGlyph.rectTransform.sizeDelta = new Vector2(21f, 16f);
+
+            var row = ArenaUiStyle.CreateRect("EntryRow", frame);
+            ArenaUiStyle.Stretch(row, 20f, 14f, 20f, 48f);
+            entryField = ArenaUiStyle.CreateInputField("EntryField", row, theme, "", 0f, 32f);
+            entryField.shouldActivateOnSelect = false;
+            ArenaUiStyle.Stretch(entryField.GetComponent<RectTransform>());
+            var commands = ArenaUiStyle.CreateWindowCommands(frame);
+            ArenaUiStyle.CreateWindowCommand("CancelEntry", commands, theme, "Quay lại [Esc]", 122f, true, CloseEntry);
+            var commit = ArenaUiStyle.CreateWindowCommand("CommitEntry", commands, theme, "", 132f, false, SubmitEntry);
+            if (theme.arenaKey != null)
+            {
+                commit.image.sprite = theme.arenaKey;
+                commit.image.type = Image.Type.Sliced;
+                commit.transition = Selectable.Transition.ColorTint;
+            }
+            entryCommitLabel = commit.GetComponentInChildren<TMP_Text>();
+        }
+
+        private void SubmitEntry()
+        {
+            if (!HasEntryPrompt || entryAction == null) return;
+            bool accepted = entryAction(entryField.text.Trim());
+            if (accepted) CloseEntry();
+            else entryField.ActivateInputField();
+        }
+
+        private void CloseEntry()
+        {
+            if (!HasEntryPrompt) return;
+            entryRoot.gameObject.SetActive(false);
+            entryAction = null;
+            var closed = entryClosed;
+            entryClosed = null;
+            if (entryReturnSelection != null && entryReturnSelection.activeInHierarchy && EventSystem.current != null)
+                EventSystem.current.SetSelectedGameObject(entryReturnSelection);
+            entryReturnSelection = null;
+            closed?.Invoke();
+            MarkGameplayInputConsumed();
+        }
+
+        public void ShowToast(ActionResult result) => ShowToast(result.ok, result.message);
+
+        public void ShowToast(bool success, string message)
+        {
+            if (string.IsNullOrEmpty(message)) return;
+            utilityPopovers?.AppendSystemLog(message);
+            if (toastRoot == null || toastText == null) return;
+            toastRoot.SetActive(true);
+            toastText.text = message;
+            if (toastIcon != null && theme != null)
+            {
+                toastIcon.sprite = success ? theme.check : theme.cross;
+                toastIcon.gameObject.SetActive(toastIcon.sprite != null);
+            }
+            toastHideAt = Time.unscaledTime + 3.0f;
+        }
+
+        public void ToggleInventory(bool openAttributesTab)
+            => ToggleInventory(openAttributesTab ? CharacterTab.Attributes : CharacterTab.Gear);
+
+        public void ToggleInventory(CharacterTab initialTab = CharacterTab.Gear)
+        {
+            if (TopModal == ArenaModalKind.Inventory)
+            {
+                if (inventoryWindow != null && inventoryWindow.ActiveTab != initialTab)
+                {
+                    inventoryWindow.ShowTab(initialTab);
+                    return;
+                }
+                CloseTopModal();
+                return;
+            }
+            modalStack.Clear();
+            modalSelections.Clear();
+            modalStack.Add(ArenaModalKind.Inventory);
+            RefreshModalVisibility();
+            if (inventoryWindow != null) inventoryWindow.Open(initialTab);
+            MarkGameplayInputConsumed();
+        }
+
+        public void OpenUtility(UtilityPopoverKind kind, bool returnToInventory = false)
+        {
+            if (kind == UtilityPopoverKind.None) return;
+            if (TopModal == ArenaModalKind.UtilityPopover)
+            {
+                if (utilityPopovers.ActiveKind == kind) CloseTopModal();
+                else
+                {
+                    CloseEntry();
+                    if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
+                    utilityPopovers.Open(kind);
+                    MarkGameplayInputConsumed();
+                }
+                return;
+            }
+            if (returnToInventory && TopModal == ArenaModalKind.Inventory)
+                RememberSelection();
+            else
+            {
+                modalStack.Clear();
+                modalSelections.Clear();
+            }
+            modalStack.Add(ArenaModalKind.UtilityPopover);
+            RefreshModalVisibility();
+            if (utilityPopovers != null) utilityPopovers.Open(kind);
+            MarkGameplayInputConsumed();
+        }
+
+        public void FocusNpc(int npcIndex)
+        {
+            if (arena == null || arena.Npcs == null || npcIndex < 0 || npcIndex >= arena.Npcs.Length)
+            {
+                ClearNpcFocus();
+                return;
+            }
+            FocusedNpcIndex = npcIndex;
+            combat?.CancelPending();
+            combat?.ClearFocus();
+            if (combat != null) combat.SetNpcFocusActive(true);
+        }
+
+        public void ClearNpcFocus()
+        {
+            FocusedNpcIndex = -1;
+            if (combat != null) combat.SetNpcFocusActive(false);
+        }
+
+        public void OpenNpcDialogue(NpcId npcId)
+        {
+            FocusNpc((int)npcId);
+            if (FocusedNpcIndex < 0) return;
+            var view = arena.Npcs[FocusedNpcIndex].view;
+            if (view != null && economy != null)
+                view.flipX = economy.transform.position.x < view.transform.position.x;
+            modalStack.Clear();
+            modalSelections.Clear();
+            modalStack.Add(ArenaModalKind.NpcDialogue);
+            RefreshModalVisibility();
+            if (dialogueWindow != null) dialogueWindow.Open(npcId);
+            MarkGameplayInputConsumed();
+        }
+
+        public void Speak(NpcId npcId, string line)
+        {
+            if (economy == null || !economy.IsWithinNpcRange(npcId))
+            {
+                ShowToast(false, "Hãy lại gần để trò chuyện.");
+                return;
+            }
+            CloseTopModal();
+            worldOverlay?.ShowNpcSpeech((int)npcId, line);
+        }
+
+        public void OpenShop(NpcId npcId)
+        {
+            if (TopModal == ArenaModalKind.NpcDialogue) modalStack.Clear();
+            PushSubModal(ArenaModalKind.Shop);
+            if (shopWindow != null) shopWindow.Open(npcId);
+        }
+
+        public void OpenEnhance()
+        {
+            if (TopModal == ArenaModalKind.NpcDialogue) modalStack.Clear();
+            PushSubModal(ArenaModalKind.Enhance);
+            if (enhanceWindow != null) enhanceWindow.Open();
+        }
+
+        public void OpenTransfer()
+        {
+            if (TopModal == ArenaModalKind.NpcDialogue) modalStack.Clear();
+            PushSubModal(ArenaModalKind.Transfer);
+            if (transferWindow != null) transferWindow.Open();
+        }
+
+        public void OpenStorage()
+        {
+            if (TopModal == ArenaModalKind.NpcDialogue) modalStack.Clear();
+            PushSubModal(ArenaModalKind.Storage);
+            if (storageWindow != null) storageWindow.Open();
+        }
+
+        private void PushSubModal(ArenaModalKind kind)
+        {
+            RememberSelection();
+            modalStack.Remove(kind);
+            modalStack.Add(kind);
+            RefreshModalVisibility();
+            MarkGameplayInputConsumed();
+        }
+
+        private void RememberSelection()
+        {
+            if (TopModal == ArenaModalKind.None) return;
+            var selected = EventSystem.current?.currentSelectedGameObject;
+            if (selected != null) modalSelections[TopModal] = selected;
+        }
+
+        public void CloseTopModal()
+        {
+            CloseEntry();
+            if (modalStack.Count == 0) return;
+            modalSelections.Remove(TopModal);
+            modalStack.RemoveAt(modalStack.Count - 1);
+            if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
+            RefreshModalVisibility();
+            if (EventSystem.current != null && modalSelections.TryGetValue(TopModal, out var selected) &&
+                selected != null && selected.activeInHierarchy)
+                EventSystem.current.SetSelectedGameObject(selected);
+            MarkGameplayInputConsumed();
+        }
+
+        public void CloseAllModals()
+        {
+            CloseEntry();
+            if (modalStack.Count == 0) return;
+            modalStack.Clear();
+            modalSelections.Clear();
+            if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
+            RefreshModalVisibility();
+            MarkGameplayInputConsumed();
+        }
+
+        public void ToggleDevPanel()
+        {
+            if (devPanel == null) return;
+            devPanel.SetOpen(!devPanel.IsOpen);
+            MarkGameplayInputConsumed();
+        }
+
+        public void SetDevPanelOpen(bool open)
+        {
+            if (devPanel == null) return;
+            devPanel.SetOpen(open);
+            if (inventoryWindow != null && inventoryWindow.gameObject.activeSelf)
+                inventoryWindow.Refresh();
+        }
+
+        public bool HandleEscape()
+        {
+            if (HasEntryPrompt)
+            {
+                CloseEntry();
+                return true;
+            }
+            if (TopModal == ArenaModalKind.Shop && shopWindow.CancelItemActions())
+            {
+                MarkGameplayInputConsumed();
+                return true;
+            }
+            if (IsTextInputFocused)
+            {
+                if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
+                MarkGameplayInputConsumed();
+                return true;
+            }
+            if (HasBlockingModal)
+            {
+                CloseTopModal();
+                return true;
+            }
+            if (IsDevOpen)
+            {
+                SetDevPanelOpen(false);
+                MarkGameplayInputConsumed();
+                return true;
+            }
+            return false;
+        }
+
+        private void RefreshModalVisibility()
+        {
+            heldNavigationDirection = Vector2.zero;
+            var top = TopModal;
+            if (inventoryWindow != null) inventoryWindow.gameObject.SetActive(top == ArenaModalKind.Inventory);
+            if (dialogueWindow != null) dialogueWindow.gameObject.SetActive(top == ArenaModalKind.NpcDialogue);
+            if (shopWindow != null) shopWindow.gameObject.SetActive(top == ArenaModalKind.Shop);
+            if (enhanceWindow != null) enhanceWindow.gameObject.SetActive(top == ArenaModalKind.Enhance);
+            if (transferWindow != null) transferWindow.gameObject.SetActive(top == ArenaModalKind.Transfer);
+            if (storageWindow != null) storageWindow.gameObject.SetActive(top == ArenaModalKind.Storage);
+            if (utilityPopovers != null) utilityPopovers.gameObject.SetActive(top == ArenaModalKind.UtilityPopover);
+        }
+    }
+}

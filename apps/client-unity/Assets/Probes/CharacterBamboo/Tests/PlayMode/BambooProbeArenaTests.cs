@@ -35,6 +35,7 @@ namespace HuyenLo.ProbeTests
             motor=arena.GetComponent<BambooProbeMotor>();
             arena.GetComponent<BambooProbeInput>().enabled=false;combat.enabled=false;combat.AIEnabled=false;combat.Invulnerable=true;
             combat.FastSkillCooldowns=false;
+            combat.AcquireMode=BambooProbeCombatSession.FocusAcquireMode.AutoProximity;
             arena.ChangeMob(1);arena.SetMobLevel(20);
             Assert.IsTrue(motor.PlaceOnGround(combat.Mobs[0].home+Vector2.left*.8f));
             yield return new WaitForFixedUpdate();
@@ -105,11 +106,12 @@ namespace HuyenLo.ProbeTests
         [Test] public void LevelAndClassLockSelectionWithoutCastingOrSpendingMp()
         {
             combat.SetPlayerClass(1);combat.SetPlayerLevel(5);
+            int mpAfterLv5=combat.PlayerMP;
             Assert.IsTrue(combat.SelectSkill(1));Assert.IsFalse(combat.SelectSkill(2));Assert.AreEqual(1,combat.SelectedSkill);
             combat.SetPlayerLevel(10);Assert.IsTrue(combat.SelectSkill(2));Assert.IsFalse(combat.SelectSkill(3));
             combat.SetPlayerLevel(17);Assert.IsTrue(combat.SelectSkill(3));Assert.IsFalse(combat.SelectSkill(6));
             combat.SetPlayerClass(0);combat.SelectSlot(2);Assert.AreEqual(0,combat.SelectedSkill);
-            Assert.AreEqual(0,combat.PlayerCasts);Assert.AreEqual(combat.MaxMP,combat.PlayerMP);
+            Assert.AreEqual(0,combat.PlayerCasts);Assert.AreEqual(mpAfterLv5,combat.PlayerMP);
         }
         [Test] public void AutoFocusIsStickyAcquiresOnEntryAndReacquiresWithoutCastingAfterDeath()
         {
@@ -1166,15 +1168,17 @@ namespace HuyenLo.ProbeTests
         [Test] public void InsufficientMpCannotCommitAndOpeningDevCancelsBufferedIntent()
         {
             combat.SetPlayerClass(1);combat.SelectSkill(3);
-            for(int i=0;i<12;i++)
+            int expectedCasts = combat.MaxMP / BambooProbeCombatSession.Skills[3].mp;
+            int expectedRemainingMp = combat.MaxMP % BambooProbeCombatSession.Skills[3].mp;
+            for(int i=0;i<expectedCasts;i++)
             {
                 combat.Mobs[0].hp=combat.Mobs[0].stats.hp;combat.Mobs[0].state=BambooProbeCombatSession.MobState.Idle;
                 combat.Mobs[0].position=combat.Mobs[0].previous=combat.Mobs[0].home;combat.Mobs[0].recoilLeft=0;
                 combat.Select(0);combat.Execute();Advance(6.1f);
             }
-            Assert.AreEqual(8,combat.PlayerMP);Assert.AreEqual(12,combat.PlayerCasts);
-            combat.Execute();Assert.AreEqual(8,combat.PlayerMP);Assert.AreEqual(12,combat.PlayerCasts);Assert.IsFalse(combat.Pending);
-            combat.UnlimitedMP=true;combat.Execute();Assert.AreEqual(8,combat.PlayerMP);Assert.AreEqual(13,combat.PlayerCasts);
+            Assert.AreEqual(expectedRemainingMp,combat.PlayerMP);Assert.AreEqual(expectedCasts,combat.PlayerCasts);
+            combat.Execute();Assert.AreEqual(expectedRemainingMp,combat.PlayerMP);Assert.AreEqual(expectedCasts,combat.PlayerCasts);Assert.IsFalse(combat.Pending);
+            combat.UnlimitedMP=true;combat.Execute();Assert.AreEqual(expectedRemainingMp,combat.PlayerMP);Assert.AreEqual(expectedCasts+1,combat.PlayerCasts);
             combat.UnlimitedMP=false;
             combat.ResetCombat();combat.SelectSkill(1);combat.Select(0);combat.Execute();Advance(.45f);combat.Execute();Assert.IsTrue(combat.Pending);
             arena.GetComponent<BambooProbeDebugTools>().IsOpen=true;Assert.IsFalse(combat.Pending);

@@ -284,7 +284,7 @@ def build_inspection_board(
     for index, key in enumerate(SERVICE_PARTS.values()):
         paste_4x(sprites[key], 20 + index * 136, 966, key)
 
-    for index, key in enumerate(("arena-target", "arena-focus", "arena-key", "arena-next", "arena-confirm", "arena-quantity")):
+    for index, key in enumerate(("arena-target", "arena-focus", "arena-key", "arena-quantity")):
         paste_4x(sprites[key], 20 + index * 176, 1120, key)
     return board
 
@@ -363,14 +363,12 @@ def main():
     with Image.open(NAVIGATION_SHEET) as source:
         navigation = source.convert("RGBA")
     navigation_parts = (
-        ("arena-target", (13, 7), None, "bottom-center"),
-        ("arena-focus", (40, 40), [3, 3, 3, 3], None),
-        ("arena-key", (40, 18), [7, 5, 7, 5], None),
-        ("arena-next", (14, 7), None, None),
-        ("arena-confirm", (14, 12), None, None),
-        ("arena-quantity", (18, 14), None, None),
+        (0, "arena-target", (13, 7), None, "bottom-center"),
+        (1, "arena-focus", (40, 40), [3, 3, 3, 3], None),
+        (2, "arena-key", (40, 18), [7, 5, 7, 5], None),
+        (5, "arena-quantity", (18, 14), None, None),
     )
-    for index, (key, size, border, pivot) in enumerate(navigation_parts):
+    for index, key, size, border, pivot in navigation_parts:
         row, col = divmod(index, 3)
         w, h = navigation.width // 3, navigation.height // 2
         source_path = NAVIGATION_SHEET
@@ -387,7 +385,8 @@ def main():
         items.append((key, sprite, border, f"art-source/ui/{source_path.name}", pivot))
 
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
-    for old_key in ("focus-pinned-strong", "npc-trade", "npc-enhance", "npc-transfer", "npc-storage", "npc-rest"):
+    for old_key in ("focus-pinned-strong", "npc-trade", "npc-enhance", "npc-transfer", "npc-storage", "npc-rest",
+                    "arena-next", "arena-confirm"):
         manifest["sprites"].pop(old_key, None)
     sprites_meta = manifest["sprites"]
     for tab_key in ("tab-active", "tab-idle"):

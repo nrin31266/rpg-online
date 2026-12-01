@@ -27,6 +27,30 @@ namespace HuyenLo.Probes
         public int CurrentPose { get; private set; }
         public int FacingScale => visualRoot.localScale.x<0?-1:1;
 
+        public bool SetOutfitById(string outfitId)
+        {
+            if (appearances == null || appearances.outfits == null || appearances.outfits.Length == 0) return false;
+            int idx = System.Array.FindIndex(appearances.outfits, o => string.Equals(o.id, outfitId, System.StringComparison.Ordinal));
+            if (idx < 0)
+            {
+                OutfitIndex = 0;
+                return false;
+            }
+            OutfitIndex = idx;
+            return true;
+        }
+
+        public Sprite GetPreviewIdleBody()
+        {
+            var outfit = appearances.outfits[OutfitIndex];
+            var pose = System.Array.Find(outfit.poses, p => p.id == 0) ?? outfit.poses[0];
+            return pose.body;
+        }
+
+        public Sprite GetPreviewIdleHead() => appearances.heads[HeadIndex].idle;
+
+        public Sprite GetPreviewWeapon(bool showBow) => showBow ? appearances.bow : appearances.sword;
+
         private void OnGUI()
         {
             if (combat != null && combat.CombatEnabled)
@@ -95,7 +119,7 @@ namespace HuyenLo.Probes
             phaseClock = phase == Phase ? phaseClock + Time.deltaTime : 0;
             Phase = phase;
             int pose;
-            if (phase == "Idle") { phaseClock %= 1.5f; pose = phaseClock < .5f ? 0 : 1; }
+            if (phase == "Idle") { phaseClock = Mathf.Repeat(phaseClock, 1.5f); pose = IdlePoseAt(phaseClock); }
             else if (phase == "Run") { phaseClock %= .4f; pose = 2 + Mathf.Min(4, (int)(phaseClock / .08f)); }
             else pose = phase == "Jump" ? 7 : 12;
             SamplePose(pose);
@@ -124,9 +148,16 @@ namespace HuyenLo.Probes
 
         private void FitHead(string id, Vector2 topLeft, bool action, bool hit)
         {
+            ComputeHeadPose(id, head.sprite, topLeft, action, hit, out var pos, out var scale, out float rotZ);
+            head.transform.SetLocalPositionAndRotation(pos, Quaternion.Euler(0, 0, rotZ));
+            head.transform.localScale = scale;
+        }
+
+        private static void ComputeHeadPose(
+            string id, Sprite sprite, Vector2 topLeft, bool action, bool hit,
+            out Vector3 localPos, out Vector3 localScale, out float rotationZ)
+        {
             // Native neck sockets from art/characters/player/head-anchors.json.
-            var headTransform = head.transform;
-            var sprite = head.sprite;
             Vector3 center = Position(topLeft, sprite);
             Vector2 socket;
             float scale, tilt, lift;
@@ -146,14 +177,73 @@ namespace HuyenLo.Probes
             }
             else
             {
-                headTransform.SetLocalPositionAndRotation(center+Vector3.up*(hit ? 2f/96 : 0), Quaternion.identity);
-                headTransform.localScale = Vector3.one;
+                localPos = center + Vector3.up * (hit ? 2f / 96f : 0f);
+                localScale = Vector3.one;
+                rotationZ = 0f;
                 return;
             }
-            Vector3 neckToPivot = new Vector3(sprite.pivot.x - socket.x, socket.y - sprite.rect.height + sprite.pivot.y) / 96;
+            Vector3 neckToPivot = new Vector3(sprite.pivot.x - socket.x, socket.y - sprite.rect.height + sprite.pivot.y) / 96f;
             Quaternion rotation = Quaternion.Euler(0, 0, tilt);
-            headTransform.SetLocalPositionAndRotation(center - neckToPivot + rotation * (neckToPivot * scale)+Vector3.up*(lift/96), rotation);
-            headTransform.localScale = new Vector3(scale, scale, 1);
+            localPos = center - neckToPivot + rotation * (neckToPivot * scale) + Vector3.up * (lift / 96f);
+            localScale = new Vector3(scale, scale, 1);
+            rotationZ = tilt;
+        }
+
+        public struct PreviewLayer
+        {
+            public Sprite sprite;
+            public Vector2 localUnits;
+            public Vector3 localScale;
+            public float rotationZ;
+        }
+
+        internal static int IdlePoseAt(float time) => Mathf.Repeat(time, 1.5f) < 0.5f ? 0 : 1;
+
+        public void GetIdlePreviewLayout(
+            bool bowWeapon,
+            out PreviewLayer bodyLayer,
+            out PreviewLayer headLayer,
+            out PreviewLayer weaponLayer,
+            out PreviewLayer frontLayer,
+            int idlePose = 0)
+        {
+            var outfit = appearances.outfits[Mathf.Clamp(outfitIndex, 0, appearances.outfits.Length - 1)];
+            var pose = System.Array.Find(outfit.poses, p => p.id == idlePose) ?? outfit.poses[0];
+            var selectedHead = appearances.heads[Mathf.Clamp(headIndex, 0, appearances.heads.Length - 1)];
+            Sprite hSprite = pose.actionHead ? selectedHead.action : selectedHead.idle;
+            Sprite wSprite = bowWeapon ? appearances.bow : appearances.sword;
+
+            bodyLayer = new PreviewLayer
+            {
+                sprite = pose.body,
+                localUnits = pose.body != null ? (Vector2)Position(Vector2.zero, pose.body) : Vector2.zero,
+                localScale = Vector3.one,
+                rotationZ = 0f
+            };
+            frontLayer = new PreviewLayer
+            {
+                sprite = pose.front,
+                localUnits = pose.front != null ? (Vector2)Position(Vector2.zero, pose.front) : Vector2.zero,
+                localScale = Vector3.one,
+                rotationZ = 0f
+            };
+            if (hSprite != null)
+            {
+                ComputeHeadPose(selectedHead.id, hSprite, pose.headTopLeft[Mathf.Clamp(headIndex, 0, pose.headTopLeft.Length - 1)], pose.actionHead, false,
+                    out var hPos, out var hScale, out float hRot);
+                headLayer = new PreviewLayer { sprite = hSprite, localUnits = hPos, localScale = hScale, rotationZ = hRot };
+            }
+            else
+            {
+                headLayer = new PreviewLayer { localScale = Vector3.one };
+            }
+            weaponLayer = new PreviewLayer
+            {
+                sprite = wSprite,
+                localUnits = wSprite != null ? (Vector2)Position(bowWeapon ? pose.bowTopLeft : pose.swordTopLeft, wSprite) : Vector2.zero,
+                localScale = Vector3.one,
+                rotationZ = 0f
+            };
         }
 
         public void SampleAttack(int frame, bool air, int facing)

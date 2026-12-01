@@ -48,6 +48,7 @@ namespace HuyenLo.Probes
         public Vector2 Position => body.position;
         public Vector2 Velocity => body.linearVelocity;
         public float DebugRunSpeed { get => debugRunSpeed; set => debugRunSpeed = Mathf.Clamp(value, 1, 3); }
+        public float EquipmentMoveSpeedMultiplier { get; set; } = 1f;
 
         private void Awake()
         {
@@ -166,7 +167,7 @@ namespace HuyenLo.Probes
                 velocity.y = Mathf.Min(velocity.y, -1);
             }
             if(acting){if(Grounded)velocity.x=0;}
-            else velocity.x = Mathf.MoveTowards(velocity.x, axis * moveSpeed * debugRunSpeed * surfaceSpeed, acceleration * deltaTime);
+            else velocity.x = Mathf.MoveTowards(velocity.x, axis * moveSpeed * EquipmentMoveSpeedMultiplier * debugRunSpeed * surfaceSpeed, acceleration * deltaTime);
 
             // Airborne ascent presses belong to this jump, not a queued third launch.
             if (pressed && (!jumpActive || velocity.y <= 0)) bufferedUntil = clock + jumpBufferTime;

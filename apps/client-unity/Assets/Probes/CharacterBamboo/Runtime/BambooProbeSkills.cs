@@ -31,6 +31,8 @@ namespace HuyenLo.Probes
         private int skillTargetCount;
         private bool masterySnapshot;
         private int accuracySnapshot;
+        private float critSnapshot = 0.05f;
+        private float skillDamageBonusSnapshot = 1f;
         private bool[] candidateInside;
         private int[] candidateLives;
         private BambooProbeSkillPreview skillArt;
@@ -38,7 +40,7 @@ namespace HuyenLo.Probes
         public int PlayerLevel => playerLevel;
         public int PlayerClass => playerClass;
         public int PlayerMP { get; private set; }
-        public int MaxMP => 200;
+        public int MaxMP { get; private set; } = 200;
         public bool TestDamageEnabled { get; set; }
         public bool UnlimitedMP { get; set; }
         public bool FastSkillCooldowns { get; set; } = true;
@@ -57,17 +59,44 @@ namespace HuyenLo.Probes
         public bool SkillUnlocked(int index) => index >= 0 && index < Skills.Length && playerLevel >= Skills[index].level &&
             (playerClass == 0 ? index == 0 : playerClass == 1 ? index >= 1 && index <= 3 : index >= 4);
 
+        public void ApplyClassFromEconomy(int value)
+        {
+            if (value < 0 || value > 2) throw new ArgumentOutOfRangeException(nameof(value));
+            CancelPending();
+            playerClass = value;
+            visual.UseBow = value == 2;
+            selectedSkill = value == 0 ? 0 : value == 1 ? 1 : 4;
+        }
+
         public void SetPlayerClass(int value)
         {
             if (value < 0 || value > 2) throw new ArgumentOutOfRangeException(nameof(value));
-            CancelPending(); playerClass=value; visual.UseBow=value==2;
-            selectedSkill=value==0 ? 0 : value==1 ? 1 : 4;
+            if (TryGetComponent<HuyenLo.Probes.Economy.ArenaEconomySession>(out var econ))
+            {
+                econ.TrySwitchClass(value);
+                return;
+            }
+            ApplyClassFromEconomy(value);
+            SyncStatsWithoutEconomy();
         }
+
         public void SetPlayerLevel(int value)
         {
             if (value < 1 || value > 20) throw new ArgumentOutOfRangeException(nameof(value));
-            CancelPending(); playerLevel=value;
-            if (!SkillUnlocked(selectedSkill)) selectedSkill=playerClass==0 ? 0 : playerClass==1 ? 1 : 4;
+            CancelPending();
+            playerLevel = value;
+            if (!SkillUnlocked(selectedSkill)) selectedSkill = playerClass == 0 ? 0 : playerClass == 1 ? 1 : 4;
+            if (TryGetComponent<HuyenLo.Probes.Economy.ArenaEconomySession>(out var econ))
+                econ.RecalculateAndSync(refillToMax: false);
+            else
+                SyncStatsWithoutEconomy();
+        }
+
+        private void SyncStatsWithoutEconomy()
+        {
+            var stats = HuyenLo.Probes.Economy.EquipmentStatEvaluator.EvaluateCharacter(
+                playerLevel, playerClass, ClassChosenLevel, default, null, null);
+            ApplyEvaluatedStats(stats, refillToMax: false);
         }
         public bool SelectSkill(int index)
         {
@@ -191,7 +220,8 @@ namespace HuyenLo.Probes
                 candidateInside[i]=inside;candidateLives[i]=mobs[i].life;
             }
             bool handoff=Selection==FocusMode.Auto && focus>=0 && !candidateInside[focus] && !PlayerActing && !Pending;
-            if(available && (handoff || focus<0 && (entered || Selection==FocusMode.Auto)))
+            bool allowPassiveAuto = !npcFocusActive && AcquireMode == FocusAcquireMode.AutoProximity && focus < 0 && (entered || Selection == FocusMode.Auto);
+            if(available && (handoff || allowPassiveAuto))
                 AcquireSkillFocus(selectedSkill);
         }
 
@@ -226,9 +256,11 @@ namespace HuyenLo.Probes
             if(skill>=4)bowAimAtCast=Center(mobs[target]);
             ActionHitDelay=skill<4?Skills[skill].hit:BowReleaseDelay(skill)+BowFlightTicks(bowAimAtCast-actionOrigin,skill)/30f;
             motor.FaceAction(actionFacing);
-            actionResolved=false; attackSnapshot=definition.player.attack;
+            actionResolved=false; attackSnapshot=EffectiveAttack;
             masterySnapshot=playerLevel>=13;
-            accuracySnapshot=definition.player.accuracy;
+            accuracySnapshot=EffectiveAccuracy;
+            critSnapshot=EffectiveCritChance;
+            skillDamageBonusSnapshot=SkillDamageBonus;
             if(!UnlimitedMP)PlayerMP-=Skills[skill].mp;
             skillReady[skill]=clock+SkillCooldownDuration(skill); PlayerCasts++;
             CancelPending(); skillTargetCount=0; AddSkillTarget(target);
@@ -314,8 +346,9 @@ namespace HuyenLo.Probes
                 float power=actionSkill==5 ? SpreadPower(i) : actionSkill==3 ? 2.8f-i*.2f : actionSkill==6 && i>0 ? 1.6f : Skills[actionSkill].power;
                 float distance=Vector2.Distance(actionOrigin,Center(mobs[index]));
                 if(masterySnapshot && (actionSkill>=1 && actionSkill<=3 && distance<=1.2f || actionSkill>=4 && distance>=4)) power*=1.12f;
+                if(actionSkill>=1) power*=skillDamageBonusSnapshot;
                 var m=mobs[index];
-                int damage=RollDamage(attackSnapshot*power,m.stats.defense,accuracySnapshot,m.stats.evasion,true,out bool critical);
+                int damage=RollDamage(attackSnapshot*power,m.stats.defense,accuracySnapshot,m.stats.evasion,true,out bool critical,critSnapshot);
                 HurtMob(index,damage,actionFacing,critical); ResolvedHits++;
                 if(damage>0 && skillArt!=null)skillArt.PresentLandedHit(index,m);
                 if(damage<=0 || m.hp<=0) continue;

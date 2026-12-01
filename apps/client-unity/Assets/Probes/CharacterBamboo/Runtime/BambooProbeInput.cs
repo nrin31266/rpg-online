@@ -42,6 +42,8 @@ namespace HuyenLo.Probes
         private InputAction previewSkill;
         private InputAction[] skillSlots;
         private BambooProbeArena arena;
+        private Economy.ArenaEconomySession economy;
+        private UI.ArenaUiRouter uiRouter;
         private bool focused = true;
 
         private void Awake()
@@ -52,6 +54,8 @@ namespace HuyenLo.Probes
             combat = GetComponent<BambooProbeCombatSession>();
             skillPreview = GetComponent<BambooProbeSkillPreview>();
             arena = GetComponent<BambooProbeArena>();
+            economy = GetComponent<Economy.ArenaEconomySession>();
+            uiRouter = FindAnyObjectByType<UI.ArenaUiRouter>();
             map = actions.FindActionMap("BambooProbe", true).Clone();
             move = map.FindAction("Move", true);
             jump = map.FindAction("Jump", true);
@@ -91,51 +95,164 @@ namespace HuyenLo.Probes
 
         private void Update()
         {
-            if (tools != null && dev.WasPressedThisFrame()) tools.IsOpen = !tools.IsOpen;
-            if (arena != null && arena.EditingDamage)
+            if (uiRouter == null) uiRouter = FindAnyObjectByType<UI.ArenaUiRouter>();
+            var kb = Keyboard.current;
+            bool textFocused = (arena != null && arena.EditingDamage) || (uiRouter != null && uiRouter.IsTextInputFocused);
+
+            if (!textFocused)
             {
-                motor.ClearInput();
-                StopAutoAttack();
-                combat.CancelPending();
-                return;
+                if (tools != null && !tools.UseExternalHud && dev.WasPressedThisFrame())
+                    tools.IsOpen = !tools.IsOpen;
+                if (uiRouter != null && ((kb != null && kb.f3Key.wasPressedThisFrame) || (arena != null && arena.UseExternalDevUi && dev.WasPressedThisFrame())))
+                    uiRouter.ToggleDevPanel();
             }
+
             if (back.WasPressedThisFrame())
             {
+                if (uiRouter != null && uiRouter.HandleEscape()) { motor.ClearInput(); StopAutoAttack(); combat?.CancelPending(); return; }
                 if (tools != null && tools.IsOpen) tools.IsOpen = false;
-                else if(autoMode!=AttackMode.Manual)StopAutoAttack();
-                else if (combat != null) { if (combat.Pending) combat.CancelPending(); else combat.ClearFocus(); }
+                else if (autoMode != AttackMode.Manual) StopAutoAttack();
+                else if (combat != null && (combat.Pending || combat.Focus >= 0)) { if (combat.Pending) combat.CancelPending(); else combat.ClearFocus(); }
+                else uiRouter?.ClearNpcFocus();
+                return;
             }
-            if (!focused || (EventSystem.current != null && EventSystem.current.currentSelectedGameObject != null))
+
+            if (focused && uiRouter != null && uiRouter.HasBlockingModal)
+                uiRouter.HandleMenuKeyboard(kb);
+
+            if (textFocused)
             {
                 motor.ClearInput();
                 StopAutoAttack();
-                if (combat != null) combat.CancelPending();
+                combat?.CancelPending();
                 return;
             }
+
+            if (uiRouter != null && kb != null)
+            {
+                if (kb.iKey.wasPressedThisFrame || kb.bKey.wasPressedThisFrame)
+                {
+                    uiRouter.ToggleInventory(UI.CharacterTab.Gear);
+                    motor.ClearInput(); StopAutoAttack(); combat?.CancelPending();
+                    return;
+                }
+                if (kb.cKey.wasPressedThisFrame)
+                {
+                    uiRouter.ToggleInventory(UI.CharacterTab.Attributes);
+                    motor.ClearInput(); StopAutoAttack(); combat?.CancelPending();
+                    return;
+                }
+                if (kb.kKey.wasPressedThisFrame)
+                {
+                    uiRouter.ToggleInventory(UI.CharacterTab.Skills);
+                    motor.ClearInput(); StopAutoAttack(); combat?.CancelPending();
+                    return;
+                }
+                if (kb.qKey.wasPressedThisFrame)
+                {
+                    uiRouter.OpenUtility(UI.UtilityPopoverKind.Quest, returnToInventory: true);
+                    motor.ClearInput(); StopAutoAttack(); combat?.CancelPending();
+                    return;
+                }
+                if (kb.jKey.wasPressedThisFrame)
+                {
+                    uiRouter.OpenUtility(UI.UtilityPopoverKind.Journey, returnToInventory: true);
+                    motor.ClearInput(); StopAutoAttack(); combat?.CancelPending();
+                    return;
+                }
+                if (kb.mKey.wasPressedThisFrame)
+                {
+                    uiRouter.HudView?.ToggleMapInfoVisible();
+                    return;
+                }
+                if (kb.hKey.wasPressedThisFrame || !uiRouter.HasBlockingModal &&
+                    (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame))
+                {
+                    uiRouter.OpenUtility(UI.UtilityPopoverKind.Chat);
+                    motor.ClearInput(); StopAutoAttack(); combat?.CancelPending();
+                    return;
+                }
+                if (kb.oKey.wasPressedThisFrame)
+                {
+                    uiRouter.OpenUtility(UI.UtilityPopoverKind.Settings);
+                    motor.ClearInput(); StopAutoAttack(); combat?.CancelPending();
+                    return;
+                }
+            }
+
+            if (!focused || (uiRouter != null && (uiRouter.HasBlockingModal || uiRouter.ConsumedGameplayInputThisFrame)))
+            {
+                motor.ClearInput();
+                StopAutoAttack();
+                combat?.CancelPending();
+                return;
+            }
+
             if (reset.WasPressedThisFrame()) { if (skillPreview != null) skillPreview.ResetRehearsal(); if (tools != null) tools.ResetPlayer(); else motor.ResetProbe(); }
-            if (weapon.WasPressedThisFrame()) { if(combat!=null && combat.SkillsEnabled) combat.SetPlayerClass(combat.PlayerClass==2 ? 1 : 2); else visual.UseBow = !visual.UseBow; }
-            if(combat!=null && combat.SkillsEnabled) for(int i=0;i<3;i++) if(skillSlots[i].WasPressedThisFrame()) combat.SelectSlot(i);
-            if (skillPreview != null && previewSkill.WasPressedThisFrame() && (combat==null || !combat.SkillsEnabled)) skillPreview.PlaySelected();
+            if (weapon.WasPressedThisFrame())
+            {
+                if (economy != null && combat != null && combat.SkillsEnabled)
+                {
+                    var res = economy.TrySwitchClass(combat.PlayerClass == 2 ? 1 : 2);
+                    if (uiRouter != null && !res.ok) uiRouter.ShowToast(res);
+                }
+                else if (combat != null && combat.SkillsEnabled) combat.SetPlayerClass(combat.PlayerClass == 2 ? 1 : 2);
+                else visual.UseBow = !visual.UseBow;
+            }
+            if (combat != null && combat.SkillsEnabled) for (int i = 0; i < 3; i++) if (skillSlots[i].WasPressedThisFrame()) combat.SelectSlot(i);
+            if (economy != null && kb != null)
+            {
+                if (kb.digit4Key.wasPressedThisFrame) { var res = economy.TryQuickHpPotion(); if (uiRouter != null && !res.ok) uiRouter.ShowToast(res); }
+                if (kb.digit5Key.wasPressedThisFrame) { var res = economy.TryQuickMpPotion(); if (uiRouter != null && !res.ok) uiRouter.ShowToast(res); }
+            }
+            if (previewSkill.WasPressedThisFrame())
+            {
+                if (economy != null && combat != null && combat.SkillsEnabled)
+                {
+                    var res = economy.TryQuickFood();
+                    if (uiRouter != null) uiRouter.ShowToast(res);
+                }
+                else if (skillPreview != null && (combat == null || !combat.SkillsEnabled)) skillPreview.PlaySelected();
+            }
+
             float axis = move.ReadValue<float>();
             if (combat != null && combat.CombatEnabled)
             {
-                bool horizontalPress=Keyboard.current!=null && (Keyboard.current.leftArrowKey.wasPressedThisFrame || Keyboard.current.rightArrowKey.wasPressedThisFrame);
-                if(autoAttack.WasPressedThisFrame() && combat.SkillsEnabled && (tools==null || !tools.IsOpen))
+                bool horizontalPress = kb != null && (kb.leftArrowKey.wasPressedThisFrame || kb.rightArrowKey.wasPressedThisFrame);
+                bool devBlockingAuto = (tools != null && tools.IsOpen) || (uiRouter != null && uiRouter.IsDevOpen);
+                if (autoAttack.WasPressedThisFrame() && combat.SkillsEnabled && !devBlockingAuto)
                 {
-                    var requested=Keyboard.current!=null && Keyboard.current.shiftKey.isPressed?AttackMode.Approach:AttackMode.Stationary;
-                    AutoMode=autoMode==requested?AttackMode.Manual:requested;
+                    var requested = kb != null && kb.shiftKey.isPressed ? AttackMode.Approach : AttackMode.Stationary;
+                    AutoMode = autoMode == requested ? AttackMode.Manual : requested;
                 }
-                if(horizontalPress || axis!=0 || jump.WasPressedThisFrame() || tools!=null && tools.IsOpen)StopAutoAttack();
+                if (horizontalPress || axis != 0 || jump.WasPressedThisFrame() || devBlockingAuto) StopAutoAttack();
                 if (horizontalPress || (axis != 0 && axis != previousAxis) || jump.WasPressedThisFrame()) combat.CancelPending();
-                if (cycle.WasPressedThisFrame()) combat.Cycle(Keyboard.current != null && Keyboard.current.shiftKey.isPressed ? -1 : 1);
+                if (cycle.WasPressedThisFrame())
+                {
+                    combat.Cycle(kb != null && kb.shiftKey.isPressed ? -1 : 1);
+                    if (combat.Focus >= 0) uiRouter?.ClearNpcFocus();
+                }
+                if (kb != null && kb.downArrowKey.wasPressedThisFrame && uiRouter != null && economy != null &&
+                    economy.TryFindNearestNpcInRange(out var nearbyNpc, out _))
+                    uiRouter.FocusNpc((int)nearbyNpc);
                 if (select.WasPressedThisFrame() && Mouse.current != null && Camera.main != null &&
                     (tools == null || !tools.ContainsPointer(Mouse.current.position.ReadValue())) &&
                     (skillPreview == null || !skillPreview.ContainsPointer(Mouse.current.position.ReadValue())) &&
                     (arena == null || !arena.ContainsPointer(Mouse.current.position.ReadValue())) &&
                     (EventSystem.current == null || !EventSystem.current.IsPointerOverGameObject()))
-                    combat.SelectAt(Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue()));
+                {
+                    Vector2 worldClick = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+                    if (!TryInteractNpcAtClick(worldClick))
+                    {
+                        uiRouter?.ClearNpcFocus();
+                        combat.SelectAt(worldClick);
+                    }
+                }
                 if (attack.WasPressedThisFrame() && (combat.SkillsEnabled || skillPreview == null || !skillPreview.IsPlaying))
-                {if(autoMode!=AttackMode.Manual)StopAutoAttack();else combat.Execute();}
+                {
+                    if (autoMode != AttackMode.Manual) StopAutoAttack();
+                    else if (!TryInteractNearestNpcOnExecute()) combat.Execute();
+                }
                 TickAutoAttack();
                 previousAxis = axis;
                 if (combat.PlayerHP <= 0) { motor.ClearInput(); return; }
@@ -147,6 +264,53 @@ namespace HuyenLo.Probes
             }
             motor.SubmitIntent(axis, jump.WasPressedThisFrame(), jump.IsPressed(),
                 jump.WasReleasedThisFrame());
+        }
+
+        private bool TryInteractNpcAtClick(Vector2 world)
+        {
+            if (uiRouter == null || economy == null || arena == null || arena.Npcs == null) return false;
+            for (int i = 0; i < arena.Npcs.Length; i++)
+            {
+                var npc = arena.Npcs[i];
+                if (npc.view == null || npc.view.sprite == null) continue;
+                var bounds = npc.view.sprite.bounds;
+                Vector3 pos = npc.view.transform.position;
+                Vector3 scale = npc.view.transform.localScale;
+                var rect = new Rect(
+                    pos.x + bounds.min.x * scale.x - 0.15f,
+                    pos.y + bounds.min.y * scale.y - 0.1f,
+                    bounds.size.x * Mathf.Abs(scale.x) + 0.3f,
+                    bounds.size.y * Mathf.Abs(scale.y) + 0.2f);
+                if (!rect.Contains(world)) continue;
+
+                bool alreadyFocused = uiRouter.FocusedNpcIndex == i;
+                uiRouter.FocusNpc(i);
+                var npcId = (Economy.NpcId)i;
+                if (economy.IsWithinNpcRange(npcId))
+                {
+                    if (alreadyFocused) uiRouter.OpenNpcDialogue(npcId);
+                }
+                else
+                {
+                    uiRouter.ShowToast(false, $"Đã chọn {npc.label} · Lại gần để tương tác [E]");
+                }
+                return true;
+            }
+            return false;
+        }
+
+        private bool TryInteractNearestNpcOnExecute()
+        {
+            if (uiRouter == null || economy == null) return false;
+            if (uiRouter.FocusedNpcIndex >= 0 && economy.IsWithinNpcRange((Economy.NpcId)uiRouter.FocusedNpcIndex))
+            {
+                uiRouter.OpenNpcDialogue((Economy.NpcId)uiRouter.FocusedNpcIndex);
+                return true;
+            }
+            if (!economy.TryFindNearestNpcInRange(out var npcId, out _)) return false;
+            if (combat != null && combat.Focus >= 0) return false;
+            uiRouter.OpenNpcDialogue(npcId);
+            return true;
         }
 
         private void OnDestroy() => map?.Dispose();

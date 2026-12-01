@@ -1,0 +1,217 @@
+using System.Collections.Generic;
+using HuyenLo.Probes.Economy;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace HuyenLo.Probes.UI
+{
+    public sealed class ArenaStorageWindow : MonoBehaviour
+    {
+        [SerializeField] private ArenaUiRouter router;
+        private bool built;
+        private TMP_Text backLabel;
+        private bool depositMode; // false = Kho 40 ô (Rút), true = Hành trang 60 ô (Gửi)
+
+        private TMP_Text titleText;
+        private TMP_Text capacityText;
+        private Button withdrawTabBtn;
+        private Button depositTabBtn;
+        private readonly List<ItemSlotView> gridSlots = new List<ItemSlotView>();
+        private ItemDetailsPanel detailsPanel;
+        private Button confirmBtn;
+        private TMP_Text confirmLabel;
+
+        private long selectedInstanceId;
+
+        public void Open()
+        {
+            EnsureBuilt();
+            backLabel.text = router.BackCommandLabel;
+            depositMode = false;
+            selectedInstanceId = 0;
+            Refresh();
+        }
+
+        private void EnsureBuilt()
+        {
+            if (built) return;
+            built = true;
+            if (router == null) router = GetComponentInParent<ArenaUiRouter>();
+            var theme = router.Theme;
+
+            var bg = ArenaUiStyle.CreateSlicedImage("StorageFrame", transform, theme.panel, 1.0f);
+            bg.rectTransform.sizeDelta = new Vector2(760, 500);
+
+            var banner = ArenaUiStyle.CreateSlicedImage("Banner", bg.transform, theme.banner, 1.0f);
+            banner.rectTransform.anchorMin = banner.rectTransform.anchorMax = new Vector2(0.5f, 1f);
+            banner.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+            banner.rectTransform.anchoredPosition = new Vector2(0, -4);
+            banner.rectTransform.sizeDelta = new Vector2(280, 36);
+            titleText = ArenaUiStyle.CreateText("Title", banner.transform, theme, "Kho Đồ Mộc An", 17f, ArenaUiStyle.TextGold, TextAlignmentOptions.Center, bold: true, title: true, outlined: true);
+            ArenaUiStyle.Stretch(titleText.rectTransform, 18, 4, 18, 4);
+
+            var topBar = ArenaUiStyle.CreateRect("TopBar", bg.transform);
+            topBar.anchorMin = new Vector2(0, 1); topBar.anchorMax = new Vector2(1, 1);
+            topBar.pivot = new Vector2(0.5f, 1);
+            topBar.anchoredPosition = new Vector2(0, -36);
+            topBar.sizeDelta = new Vector2(-40, 32);
+            var topHlg = topBar.gameObject.AddComponent<HorizontalLayoutGroup>();
+            topHlg.spacing = 8;
+            topHlg.childAlignment = TextAnchor.MiddleLeft;
+            topHlg.childControlWidth = false;
+            topHlg.childControlHeight = false;
+
+            withdrawTabBtn = ArenaUiStyle.CreateTabButton("WithdrawTab", topBar, theme, "Kho Mộc An (Rút)", 148, 28, 13f, () => { depositMode = false; selectedInstanceId = 0; Refresh(); });
+            depositTabBtn = ArenaUiStyle.CreateTabButton("DepositTab", topBar, theme, "Hành Trang (Gửi)", 148, 28, 13f, () => { depositMode = true; selectedInstanceId = 0; Refresh(); });
+            ArenaUiStyle.CreateButton("RestBtn", topBar, theme, "Nghỉ ngơi", 100, 28, 13f, () => { router.ShowToast(router.Economy.TryRestAtMocAn()); Refresh(); });
+            capacityText = ArenaUiStyle.CreateText("Capacity", topBar, theme, "Kho: 0/40 · Túi: 0/60", 13.5f, ArenaUiStyle.TextGold, TextAlignmentOptions.MidlineRight, bold: true);
+            capacityText.rectTransform.sizeDelta = new Vector2(260, 28);
+
+            var body = ArenaUiStyle.CreateRect("Body", bg.transform);
+            ArenaUiStyle.Stretch(body, 20, 18, 20, 74);
+            var hlg = body.gameObject.AddComponent<HorizontalLayoutGroup>();
+            hlg.spacing = 12;
+            hlg.childControlWidth = false;
+            hlg.childControlHeight = true;
+
+            var scrollBg = ArenaUiStyle.CreateSlicedImage("GridBg", body, theme.hudSubpanel, 1.0f);
+            scrollBg.rectTransform.sizeDelta = new Vector2(396, 0);
+            var sr = scrollBg.gameObject.AddComponent<ScrollRect>();
+            sr.horizontal = false; sr.scrollSensitivity = 20f;
+
+            var viewport = ArenaUiStyle.CreateRect("Viewport", scrollBg.transform);
+            ArenaUiStyle.Stretch(viewport, 10, 10, 20, 10);
+            viewport.gameObject.AddComponent<RectMask2D>();
+            sr.viewport = viewport;
+
+            var content = ArenaUiStyle.CreateRect("Content", viewport);
+            content.anchorMin = new Vector2(0, 1); content.anchorMax = new Vector2(1, 1);
+            content.pivot = new Vector2(0.5f, 1);
+            content.offsetMin = Vector2.zero;
+            content.offsetMax = Vector2.zero;
+            var grid = content.gameObject.AddComponent<GridLayoutGroup>();
+            grid.cellSize = new Vector2(54, 54);
+            grid.spacing = new Vector2(6, 6);
+            grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+            grid.constraintCount = 6;
+            grid.padding = new RectOffset(4, 4, 4, 4);
+            content.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+            sr.content = content;
+
+            var sbTrack = ArenaUiStyle.CreateSlicedImage("Scrollbar", scrollBg.transform, theme.scrollTrack, 1.0f);
+            sbTrack.rectTransform.anchorMin = new Vector2(1, 0); sbTrack.rectTransform.anchorMax = new Vector2(1, 1);
+            sbTrack.rectTransform.pivot = new Vector2(1, 0.5f);
+            sbTrack.rectTransform.anchoredPosition = new Vector2(-4, 0);
+            sbTrack.rectTransform.sizeDelta = new Vector2(10, -14);
+            var sb = sbTrack.gameObject.AddComponent<Scrollbar>();
+            sb.direction = Scrollbar.Direction.BottomToTop;
+            var sbThumb = ArenaUiStyle.CreateSlicedImage("Handle", sbTrack.transform, theme.scrollThumb, 1.0f);
+            ArenaUiStyle.Stretch(sbThumb.rectTransform);
+            sb.handleRect = sbThumb.rectTransform; sb.targetGraphic = sbThumb;
+            sr.verticalScrollbar = sb;
+
+            for (int i = 0; i < ArenaEconomySession.BagCapacity; i++)
+            {
+                int idx = i;
+                var slot = ItemSlotView.Create($"StorSlot_{i}", content, theme, 54f, 40f);
+                slot.button.onClick.AddListener(() => OnSlotClicked(idx));
+                gridSlots.Add(slot);
+            }
+
+            var rightCol = ArenaUiStyle.CreateRect("RightCol", body);
+            rightCol.sizeDelta = new Vector2(312, 0);
+            var rVlg = rightCol.gameObject.AddComponent<VerticalLayoutGroup>();
+            rVlg.spacing = 6; rVlg.childControlWidth = true; rVlg.childControlHeight = true; rVlg.childForceExpandHeight = false;
+
+            detailsPanel = ItemDetailsPanel.Create("Details", rightCol, theme);
+            detailsPanel.gameObject.AddComponent<LayoutElement>().flexibleHeight = 1f;
+            detailsPanel.actionsContainer.gameObject.SetActive(false);
+
+            var commands = ArenaUiStyle.CreateWindowCommands(bg.rectTransform);
+            confirmBtn = ArenaUiStyle.CreateWindowCommand("ConfirmStorage", commands, theme, "Lấy về hành trang", 192f, false, BeginQuantity);
+            var backButton = ArenaUiStyle.CreateWindowCommand("CloseWindow", commands, theme, router.BackCommandLabel, 122f, true, router.Back);
+            backLabel = backButton.GetComponentInChildren<TMP_Text>();
+            confirmLabel = confirmBtn.GetComponentInChildren<TMP_Text>();
+        }
+
+        public void Refresh()
+        {
+            if (!built) return;
+            var econ = router.Economy;
+            var combat = router.Combat;
+            if (econ == null || econ.Catalog == null) return;
+
+            ArenaUiStyle.SetTabActive(withdrawTabBtn, router.Theme, !depositMode);
+            ArenaUiStyle.SetTabActive(depositTabBtn, router.Theme, depositMode);
+            capacityText.text = $"Kho: {econ.Storage.UsedSlots}/{econ.Storage.Capacity} · Túi: {econ.Bag.UsedSlots}/{econ.Bag.Capacity}";
+
+            var container = depositMode ? econ.Bag : econ.Storage;
+            ItemInstance selectedInst = null;
+
+            for (int i = 0; i < gridSlots.Count; i++)
+            {
+                var slot = gridSlots[i];
+                if (i >= container.Capacity)
+                {
+                    slot.gameObject.SetActive(false);
+                    continue;
+                }
+                slot.gameObject.SetActive(true);
+                var inst = container.GetSlot(i);
+                var def = inst != null ? econ.Catalog.Get(inst.templateId) : null;
+                bool canMove = inst != null && def != null && (!depositMode || (def.canStoreInStorage && inst.binding != ItemBinding.QuestBound));
+                bool isSel = inst != null && inst.instanceId == selectedInstanceId;
+                slot.BindInstance(router.Theme, inst, def, isSel, unavailable: inst != null && !canMove);
+                if (isSel) selectedInst = inst;
+            }
+
+            if (selectedInst != null)
+            {
+                var def = econ.Catalog.Get(selectedInst.templateId);
+                string warn = depositMode && (!def.canStoreInStorage || selectedInst.binding == ItemBinding.QuestBound)
+                    ? "Vật phẩm nhiệm vụ không thể gửi kho"
+                    : "";
+                detailsPanel.ShowInstance(selectedInst, def, combat != null ? combat.PlayerLevel : 1, combat != null ? combat.PlayerClass : 0, false, warn);
+            }
+            else
+            {
+                detailsPanel.Clear(depositMode ? "Chọn vật phẩm trong Hành trang để gửi vào Kho." : "Chọn vật phẩm trong Kho Mộc An để lấy về túi.");
+            }
+            confirmLabel.text = depositMode ? "Gửi vào kho" : "Lấy về hành trang";
+        }
+
+        private void OnSlotClicked(int idx)
+        {
+            var container = depositMode ? router.Economy.Bag : router.Economy.Storage;
+            if (idx >= container.Capacity) return;
+            var inst = container.GetSlot(idx);
+            selectedInstanceId = inst != null ? inst.instanceId : 0;
+            Refresh();
+        }
+
+        private void BeginQuantity()
+        {
+            if (selectedInstanceId == 0) return;
+            long item = selectedInstanceId;
+            bool deposit = depositMode;
+            router.OpenEntryPrompt(deposit ? "Số lượng gửi vào kho" : "Số lượng lấy về túi", "1", true, "Đồng ý [Enter]", value =>
+            {
+                int quantity = int.TryParse(value, out int amount) ? amount : 0;
+                var result = deposit
+                    ? router.Economy.TryDepositToStorage(item, quantity)
+                    : router.Economy.TryWithdrawFromStorage(item, quantity);
+                router.ShowToast(result);
+                Refresh();
+                return result.ok;
+            });
+        }
+
+        public void ConfirmFromSlot(ItemSlotView slot)
+        {
+            if (slot.BoundInstanceId == 0) return;
+            slot.button.onClick.Invoke();
+            BeginQuantity();
+        }
+    }
+}

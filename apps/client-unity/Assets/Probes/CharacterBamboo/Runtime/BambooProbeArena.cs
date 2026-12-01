@@ -18,13 +18,16 @@ namespace HuyenLo.Probes
         private GUIContent[] names;
         private int selected, level, npcFrame = -1;
         private bool open = true, damageValid = true;
+        [SerializeField] private bool useExternalDevUi;
         private string damageText;
         private Vector2 scroll;
         private const string DamageField = "ArenaFixedDamage";
+        public bool UseExternalDevUi { get => useExternalDevUi; set => useExternalDevUi = value; }
         public bool EditingDamage { get; private set; }
         public BambooProbeMobDefinition[] Roster => roster;
         public Npc[] Npcs => npcs;
         public int MobLevel => level;
+        public int SelectedRosterIndex => selected;
         private void Awake()
         {
             combat=GetComponent<BambooProbeCombatSession>(); dev=GetComponent<BambooProbeDebugTools>();input=GetComponent<BambooProbeInput>();
@@ -39,11 +42,12 @@ namespace HuyenLo.Probes
         private void Start() => combat.SetPlayerClass(1);
         private void Update()
         {
-            if(Keyboard.current!=null && Keyboard.current.f3Key.wasPressedThisFrame) SetOpen(!open || dev.IsOpen);
-            float phase=Time.time%NpcIdleCycleSeconds;
-            int frame=phase<NpcIdleFirstFrameSeconds ? 0 : 1;
-            if(frame==npcFrame) return;
-            npcFrame=frame; foreach(var npc in npcs) npc.view.sprite=npc.frames[frame];
+            if (!useExternalDevUi && Keyboard.current != null && Keyboard.current.f3Key.wasPressedThisFrame)
+                SetOpen(!open || dev.IsOpen);
+            float phase = Time.time % NpcIdleCycleSeconds;
+            int frame = phase < NpcIdleFirstFrameSeconds ? 0 : 1;
+            if (frame == npcFrame) return;
+            npcFrame = frame; foreach (var npc in npcs) npc.view.sprite = npc.frames[frame];
         }
         private void SetOpen(bool value)
         {
@@ -81,12 +85,14 @@ namespace HuyenLo.Probes
             Mathf.Min(640,Screen.safeArea.height/Scale-64));
         public bool ContainsPointer(Vector2 point)
         {
+            if (useExternalDevUi) return false;
             var p=new Vector2(point.x/Scale,(Screen.height-point.y)/Scale);
             var panel=Panel;
             return !dev.IsOpen && (new Rect(panel.x,panel.y,panel.width,28).Contains(p) || open && panel.Contains(p));
         }
         private void OnGUI()
         {
+            if (useExternalDevUi) return;
             var saved=GUI.matrix; GUI.matrix=Matrix4x4.Scale(new Vector3(Scale,Scale,1)); var p=Panel;
             if(!dev.IsOpen && GUI.Button(new Rect(p.x,p.y,p.width,28),open ? "Ẩn sân thử [F3]" : "Sân thử · quái / phái [F3]")) SetOpen(!open);
             if(open && !dev.IsOpen)

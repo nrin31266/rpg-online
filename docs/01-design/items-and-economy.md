@@ -212,13 +212,13 @@ Split/Sort-Merge/Discard có UX/policy trong [inventory contract](#inventory-ux-
 
 ## Vật phẩm tiêu hao và tử vong
 
-Nhân vật không tự hồi khi thiếu thức ăn. Thức ăn là nguồn hồi phục chính: mỗi 2 s hồi theo MaxHP/MaxMP, tối đa tới đầy, kéo dài 10 phút. Món mới thay món cũ; bị đánh vẫn tiếp tục hồi. Bình dùng để cứu nguy. Nghỉ tại Mộc An ở Vân Khê Thôn hồi đầy HP/MP.
+Nhân vật không tự hồi khi thiếu thức ăn. Thức ăn là nguồn hồi phục chính: mỗi 0,5 giây hồi một lượng HP và MP cố định, tối đa tới đầy, kéo dài 30 phút. Món mới thay món cũ; bị đánh vẫn tiếp tục hồi. Bình dùng để cứu nguy. Nghỉ tại Mộc An ở Vân Khê Thôn hồi đầy HP/MP.
 
 | Item | Lv | Hiệu quả | Giá Vàng |
 | --- | ---: | --- | ---: |
-| Mạch Hương Bính | 1 | Mỗi 2 s +2% HP, +1,5% MP | 150 |
-| Ngũ Hương Nhục | 10 | Mỗi 2 s +3% HP, +2% MP | 400 |
-| Linh Thảo Phạn | 15 | Mỗi 2 s +4% HP, +2,5% MP **BASELINE / TUNABLE** | 700 |
+| Mạch Hương Bính | 1 | Mỗi 0,5 s +3 HP, +3 MP | 150 |
+| Ngũ Hương Nhục | 10 | Mỗi 0,5 s +20 HP, +20 MP | 400 |
+| Linh Thảo Phạn | 15 | Mỗi 0,5 s +30 HP, +30 MP | 700 |
 | Hồi Nguyên Dịch I / II / III | 1 / 10 / 15 | Instant 30 / 45 / 60% MaxHP | 80 / 220 / 480 |
 | Tụ Linh Dịch I / II / III | 1 / 10 / 15 | Instant 30 / 45 / 60% MaxMP | 80 / 220 / 480 |
 | Hồi Sinh Phù | 1 | Tại chỗ 50% HP / MP + 2 s invulnerable | 1.000 |
@@ -243,7 +243,7 @@ Với cược 1.000 mỗi người: pot 2.000; thắng nhận 1.800, phí 200; h
 
 **Ngoại lệ hướng dẫn Q6:** khi hướng dẫn dùng bình MP đã bắt đầu nhưng chưa hoàn thành, QuickMP ưu tiên Tụ Linh Dịch I dự trữ Q6 nếu còn dùng được. Uống bất kỳ bình MP hợp lệ nào cũng hoàn thành hướng dẫn; sau đó dùng quy tắc chọn bậc chung. Bình dự trữ chỉ được cấp một lần. Hướng dẫn này không chặn trả Q6 hoặc mở map; [chi tiết trạng thái](quests-and-narrative.md#mp-potion-onboarding) dành cho triển khai.
 
-**Dùng thức ăn:** chọn bậc cao nhất hợp lệ; món mới thay hiệu ứng cũ và đặt lại thời hạn 10 phút, không cộng dồn. QuickHP/QuickMP chỉ dùng bình, không chọn kỹ năng.
+**Dùng thức ăn:** chọn bậc cao nhất hợp lệ; món mới thay hiệu ứng cũ và đặt lại thời hạn 30 phút, không cộng dồn. QuickHP/QuickMP chỉ dùng bình, không chọn kỹ năng.
 
 Gợi ý dùng bình xuất hiện khi thực sự thiếu MP và hiển thị đúng phím đang gán. Nếu thức ăn đã hồi đầy, đợi lần thiếu tiếp theo; không dừng thức ăn hoặc tiêu bình giả. Quy tắc một mục tiêu tương tác tại một thời điểm do [Runtime](../02-technical/gameplay-runtime.md#active-focus) quản lý. [Tự tiếp cận mục tiêu không kích hoạt lối chuyển map](combat-and-character.md#pending-cast).
 

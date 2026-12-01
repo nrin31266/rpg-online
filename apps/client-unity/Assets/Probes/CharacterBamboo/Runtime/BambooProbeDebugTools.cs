@@ -16,8 +16,14 @@ namespace HuyenLo.Probes
         private string[] outfitNames, headNames;
         private Vector2 scroll;
         private bool open, overview;
+        [SerializeField] private bool useExternalHud;
+        public bool UseExternalHud { get => useExternalHud; set => useExternalHud = value; }
         public bool ShowAttackRange { get; set; } = true;
         public bool ShowMobAI { get; set; }
+        public bool Overview { get => overview; set => SetOverview(value); }
+        public string MapLabel => mapLabel;
+        public Checkpoint[] Checkpoints => checkpoints;
+        public BambooProbeMobPreview[] MobPreviews => mobPreviews;
         private int mobIndex;
         private static readonly string[] MobModes = { "Đứng", "Chạy", "Đánh", "Phản ứng", "Từng pose" };
         public bool IsOpen
@@ -133,6 +139,7 @@ namespace HuyenLo.Probes
 
         public bool ContainsPointer(Vector2 screen)
         {
+            if (useExternalHud) return false;
             float scale = Mathf.Clamp(Screen.height / 900f, .8f, 1.5f);
             var safe = Screen.safeArea;
             float right = safe.xMax / scale - 12, top = (Screen.height - safe.yMax) / scale + 12;
@@ -143,7 +150,7 @@ namespace HuyenLo.Probes
 
         private void DrawCombatHUD()
         {
-            if (combat == null || !combat.CombatEnabled) return;
+            if (useExternalHud || combat == null || !combat.CombatEnabled) return;
             float scale = Mathf.Clamp(Screen.height / 900f, .8f, 1.5f);
             var previous = GUI.matrix;
             GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1));
@@ -281,8 +288,9 @@ namespace HuyenLo.Probes
         }
         private void OnGUI()
         {
-            DrawCombatHUD();
             DrawCombatDebug();
+            if (useExternalHud) return;
+            DrawCombatHUD();
             float scale = Mathf.Clamp(Screen.height / 900f, .8f, 1.5f);
             var previous = GUI.matrix;
             GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1));
