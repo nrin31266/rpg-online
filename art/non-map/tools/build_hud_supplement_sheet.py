@@ -18,6 +18,7 @@ MANIFEST_PATH = ROOT / "art/non-map/ui/manifest.json"
 ART_SOURCE_UI = ROOT / "art-source/ui"
 HD_SHEET_PATH = ART_SOURCE_UI / "hud-supplement-hd.png"
 SERVICE_SHEET = ART_SOURCE_UI / "arena-services-hd.png"
+NAVIGATION_SHEET = ART_SOURCE_UI / "arena-navigation-hd.png"
 SKILL_SAMPLE_PATH = ROOT / "apps/client-unity/Assets/GameArt/UI/SkillIcons/skill_sword_1.png"
 
 INK = "#17121b"
@@ -172,28 +173,6 @@ def make_gradient_bar(width: int, height: int, rows_rgba: list[tuple[int, int, i
     return im
 
 
-def make_focus_pinned_strong() -> Image.Image:
-    im = Image.new("RGBA", (19, 19), (0, 0, 0, 0))
-    px = im.load()
-    cx, cy = 9, 8
-    for y in range(1, 18):
-        for x in range(1, 18):
-            dist = abs(x - cx) + abs(y - cy)
-            if dist <= 6:
-                if dist == 6:
-                    px[x, y] = (255, 224, 102, 255) if y <= cy else (204, 134, 42, 255)
-                elif dist == 5:
-                    px[x, y] = (240, 178, 64, 255)
-                elif dist <= 2:
-                    px[x, y] = (255, 190, 150, 255) if (x <= cx and y <= cy) else (255, 76, 56, 255)
-                else:
-                    px[x, y] = (212, 34, 38, 255)
-    # Pointer tip at bottom center
-    px[cx, 15] = (255, 224, 102, 255)
-    px[cx, 16] = (204, 134, 42, 255)
-    return outline_silhouette(im)
-
-
 def make_world_exit_arrow() -> Image.Image:
     im = Image.new("RGBA", (26, 22), (0, 0, 0, 0))
     px = im.load()
@@ -241,7 +220,7 @@ def build_inspection_board(
     sample_skill = Image.open(SKILL_SAMPLE_PATH).convert("RGBA") if SKILL_SAMPLE_PATH.exists() else None
 
     scale = 4
-    w, h = 1120, 1120
+    w, h = 1120, 1310
     board = Image.new("RGBA", (w, h), (24, 26, 36, 255))
     draw = ImageDraw.Draw(board)
 
@@ -297,7 +276,7 @@ def build_inspection_board(
     # Row 4: New NSO square tiles, element/EXP meters, strong focus pin & directional arrows
     paste_4x(sprites["hud-util-btn"], 20, 764, "hud-util-btn")
     paste_4x(sprites["hud-action-square"], 200, 724, "hud-action-square")
-    paste_4x(sprites["focus-pinned-strong"], 450, 796, "focus-pinned-strong")
+    paste_4x(sprites["arena-target"], 450, 796, "arena-target")
     paste_4x(sprites["world-exit-arrow"], 580, 790, "world-exit-arrow")
     paste_4x(sprites["quest-guide-arrow"], 720, 786, "quest-guide-arrow")
     paste_4x(sprites["meter-mob-fire"], 840, 740, "meter-mob-fire")
@@ -307,6 +286,8 @@ def build_inspection_board(
     for index, key in enumerate(SERVICE_KEYS):
         paste_4x(sprites[key], 20 + index * 136, 966, key)
 
+    for index, key in enumerate(("arena-target", "arena-focus", "arena-key", "arena-next", "arena-confirm", "arena-quantity")):
+        paste_4x(sprites[key], 20 + index * 176, 1120, key)
     return board
 
 
@@ -350,7 +331,6 @@ def main():
         (36, 148, 227, 255), (36, 148, 227, 255), (36, 148, 227, 255),
         (36, 148, 227, 255), (24, 98, 168, 255), (24, 98, 168, 255), (16, 60, 115, 255),
     ])
-    focus_pinned_strong = make_focus_pinned_strong()
     world_exit_arrow = make_world_exit_arrow()
     quest_guide_arrow = make_quest_guide_arrow()
 
@@ -366,7 +346,6 @@ def main():
         ("meter-exp-bright", meter_exp_bright, None, "hud-supplement-sheet.png", None),
         ("meter-mob-fire", meter_mob_fire, None, "hud-supplement-sheet.png", None),
         ("meter-mob-ice", meter_mob_ice, None, "hud-supplement-sheet.png", None),
-        ("focus-pinned-strong", focus_pinned_strong, None, "hud-supplement-sheet.png", "bottom-center"),
         ("world-exit-arrow", world_exit_arrow, None, "hud-supplement-sheet.png", None),
         ("quest-guide-arrow", quest_guide_arrow, None, "hud-supplement-sheet.png", None),
     ]
@@ -383,7 +362,28 @@ def main():
         assert sprite.getchannel("A").getbbox(), key
         items.append((key, sprite, None, f"art-source/ui/{SERVICE_SHEET.name}", None))
 
+    with Image.open(NAVIGATION_SHEET) as source:
+        navigation = source.convert("RGBA")
+    navigation_parts = (
+        ("arena-target", (10, 15), None, "bottom-center"),
+        ("arena-focus", (40, 40), [3, 3, 3, 3], None),
+        ("arena-key", (40, 18), [7, 5, 7, 5], None),
+        ("arena-next", (14, 7), None, None),
+        ("arena-confirm", (14, 12), None, None),
+        ("arena-quantity", (18, 14), None, None),
+    )
+    for index, (key, size, border, pivot) in enumerate(navigation_parts):
+        row, col = divmod(index, 3)
+        w, h = navigation.width // 3, navigation.height // 2
+        cell = navigation.crop((w * col, h * row, w * (col + 1), h * (row + 1)))
+        bounds = cell.getchannel("A").point(lambda a: 255 if a >= 200 else 0).getbbox()
+        assert bounds, key
+        sprite = pixelize_frame(cell, bounds, size)
+        assert sprite.getchannel("A").getbbox(), key
+        items.append((key, sprite, border, f"art-source/ui/{NAVIGATION_SHEET.name}", pivot))
+
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    manifest["sprites"].pop("focus-pinned-strong", None)
     sprites_meta = manifest["sprites"]
     for tab_key in ("tab-active", "tab-idle"):
         if tab_key in sprites_meta:

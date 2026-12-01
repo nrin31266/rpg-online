@@ -456,6 +456,12 @@
         290,
         609,
         573
+      ],
+      "nine_slice_ltrb": [
+        14,
+        14,
+        14,
+        14
       ]
     },
     "slot-unavailable-overlay": {
@@ -1159,16 +1165,6 @@
       "sha256": "05888a862cdb249d7c6c357c743d8cee84e0ce912d2881415114ef0fc8d49713",
       "source": "hud-supplement-sheet.png"
     },
-    "focus-pinned-strong": {
-      "file": "sprites/focus-pinned-strong.png",
-      "size": [
-        19,
-        19
-      ],
-      "sha256": "7438950694449b53859dd397ac4144bfdfcfa028ad531fe6f031a6c5c10a8720",
-      "source": "hud-supplement-sheet.png",
-      "pivot": "bottom-center"
-    },
     "world-exit-arrow": {
       "file": "sprites/world-exit-arrow.png",
       "size": [
@@ -1249,6 +1245,73 @@
       ],
       "sha256": "c92af28686788ddcfe4e99369ed8e95a1064d2806610c651faecf0e1a44292c5",
       "source": "art-source/ui/arena-services-hd.png"
+    },
+    "arena-target": {
+      "file": "sprites/arena-target.png",
+      "size": [
+        10,
+        15
+      ],
+      "sha256": "ae1e533253aa5917d808089677686969081e7e708821c94ef3dfe9f229185aab",
+      "source": "art-source/ui/arena-navigation-hd.png",
+      "pivot": "bottom-center"
+    },
+    "arena-focus": {
+      "file": "sprites/arena-focus.png",
+      "size": [
+        40,
+        40
+      ],
+      "sha256": "87d466b0f507ff91dec8ee29d9f5bf1aa15cf02da86b6fcd944622ff416225f3",
+      "source": "art-source/ui/arena-navigation-hd.png",
+      "nine_slice_ltrb": [
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    "arena-key": {
+      "file": "sprites/arena-key.png",
+      "size": [
+        40,
+        18
+      ],
+      "sha256": "7d5d6674b54c6bd67ac940553dbf211644ad2e3e4e3cf0bdf68f5b5ba6e76f8f",
+      "source": "art-source/ui/arena-navigation-hd.png",
+      "nine_slice_ltrb": [
+        7,
+        5,
+        7,
+        5
+      ]
+    },
+    "arena-next": {
+      "file": "sprites/arena-next.png",
+      "size": [
+        14,
+        7
+      ],
+      "sha256": "9861ccc4c7eb9ed1fbf5dab0dad19425bc7dff137db2593e7304514fbfff47ae",
+      "source": "art-source/ui/arena-navigation-hd.png"
+    },
+    "arena-confirm": {
+      "file": "sprites/arena-confirm.png",
+      "size": [
+        14,
+        12
+      ],
+      "sha256": "6c98583dba3036d9273af76e28831f48575c027dfc0c3bedd525967601fdcb35",
+      "source": "art-source/ui/arena-navigation-hd.png"
+    },
+    "arena-quantity": {
+      "file": "sprites/arena-quantity.png",
+      "size": [
+        18,
+        14
+      ],
+      "sha256": "55b124af3363541047e601c094594d4db6fb10f77942ce087f3e8c1c5e36186c",
+      "source": "art-source/ui/arena-navigation-hd.png"
     }
   }
 }

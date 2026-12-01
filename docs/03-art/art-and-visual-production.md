@@ -1128,7 +1128,7 @@ Input/cancel/revalidate theo [Nhân vật và chiến đấu](../01-design/comba
 
 **Điều hướng/input/readability:** ←/→ Move, ↑ Jump và 1/2/3 Select đã khóa theo design owner. PrimaryAction/QuickHP/QuickMP/Food/menu dùng semantic actions và glyph binding đang thử. E PrimaryAction,4/5 Potion,R Food,I menu chỉ là **PROPOSAL / TUNABLE DEFAULT**, không khóa phím; C/Q chưa được gán mechanic mới.
 
-EdgeExit thường dùng mũi tên vùng thoát + tên đích, không arch dịch chuyển hay Interact prompt. Focus tự chọn dùng tam giác; ghim tay dùng hình thoi có mũi chỉ xuống. Hai sprite dùng cùng điểm neo và thay nhau theo mode.
+EdgeExit thường dùng mũi tên vùng thoát và tên đích. Quái tự chọn, quái ghim và NPC dùng chung dấu trỏ màu vàng ngà, neo giữa đáy và nhấp nhẹ. Trạng thái ghim nằm trong thông tin mục tiêu.
 
 Huyền Môn/Arena có SpecialGate cue khác; marker NPC đủ thấy nơi nhận/trả, quest arrow xuyên map vẫn P1. Không bake key vào thoại/quest/ảnh; lời “nhảy/dùng Bình Linh lực” đi với glyph action hiện tại.
 

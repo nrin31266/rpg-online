@@ -117,6 +117,8 @@ def build_assets(masters):
             for column, (name, size) in enumerate(cells):
                 rect = (xs[column], ys[row], xs[column + 1], ys[row + 1])
                 meta = {"source": source, "source_rect": rect}
+                if name == "keyboard-focus":
+                    meta["nine_slice_ltrb"] = (14, 14, 14, 14)
                 if name in MARKERS:
                     meta["pivot"] = "bottom-center"
                 assets[name] = reduce_art(masters[source], name, rect, size, size == (40, 40)), meta
