@@ -21,6 +21,9 @@ namespace HuyenLo.Probes.UI
 
         private ArenaUiTheme theme;
         private ScrollRect bodyScroll;
+        private Image enhanceBgFill;
+        private Image enhanceMedallion;
+        private ItemEnhanceOrbitGraphic enhanceOrbit;
 
         public void Initialize(ArenaUiTheme uiTheme) => theme = uiTheme;
 
@@ -28,6 +31,7 @@ namespace HuyenLo.Probes.UI
         {
             if (icon != null) icon.enabled = false;
             if (rarityFrame != null) rarityFrame.enabled = false;
+            ItemEnhanceSlotVisual.Apply(enhanceBgFill, enhanceMedallion, enhanceOrbit, false, 0, 0);
             if (titleText != null) titleText.text = "Chưa chọn vật phẩm";
             if (metaText != null) metaText.text = "";
             SetBody(hint);
@@ -53,6 +57,7 @@ namespace HuyenLo.Probes.UI
                 rarityFrame.sprite = theme != null ? theme.RarityFrame((int)inst.rarity) : null;
                 rarityFrame.enabled = def.IsEquipment && rarityFrame.sprite != null;
             }
+            ItemEnhanceSlotVisual.Apply(enhanceBgFill, enhanceMedallion, enhanceOrbit, def.IsEquipment, inst.enhanceLevel, 0);
 
             string enhStr = inst.enhanceLevel > 0 ? $" +{inst.enhanceLevel}" : "";
             string eqStr = isEquipped ? " [Đang mặc]" : "";
@@ -150,6 +155,7 @@ namespace HuyenLo.Probes.UI
         {
             if (icon != null) { icon.sprite = customIcon; icon.enabled = customIcon != null; }
             if (rarityFrame != null) rarityFrame.enabled = false;
+            ItemEnhanceSlotVisual.Apply(enhanceBgFill, enhanceMedallion, enhanceOrbit, false, 0, 0);
             if (titleText != null) titleText.text = title ?? "";
             if (metaText != null) metaText.text = meta ?? "";
             SetBody(body ?? "");
@@ -249,11 +255,13 @@ namespace HuyenLo.Probes.UI
             var ibLe = iconBox.gameObject.AddComponent<LayoutElement>();
             ibLe.minWidth = 68; ibLe.preferredWidth = 68;
             ibLe.minHeight = 68; ibLe.preferredHeight = 68;
+            ItemEnhanceSlotVisual.CreateBackdropLayers(iconBox.transform, 5f, out var enhBgFill, out var enhMedallion);
             var iconImg = ArenaUiStyle.CreateRect("Icon", iconBox.transform).gameObject.AddComponent<Image>();
             iconImg.rectTransform.sizeDelta = new Vector2(48, 48); // Exact 1:1 48px pixel icon inside rim
             iconImg.preserveAspect = true;
             var rarityImg = ArenaUiStyle.CreateRect("Rarity", iconBox.transform).gameObject.AddComponent<Image>();
             ArenaUiStyle.Stretch(rarityImg.rectTransform);
+            var enhOrbit = ItemEnhanceSlotVisual.CreateOrbitLayer(iconBox.transform, 4f);
 
             var titleCol = ArenaUiStyle.CreateRect("TitleCol", header);
             titleCol.sizeDelta = new Vector2(140, 68);
@@ -329,6 +337,9 @@ namespace HuyenLo.Probes.UI
             panel.tinhHoaText = thTxt;
             panel.statusReasonText = reasonTxt;
             panel.actionsContainer = actions;
+            panel.enhanceBgFill = enhBgFill;
+            panel.enhanceMedallion = enhMedallion;
+            panel.enhanceOrbit = enhOrbit;
             panel.Initialize(theme);
             panel.Clear();
             return panel;

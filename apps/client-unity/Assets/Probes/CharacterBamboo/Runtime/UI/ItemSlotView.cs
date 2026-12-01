@@ -18,31 +18,12 @@ namespace HuyenLo.Probes.UI
         public Image questBoundBadge;
         public TMP_Text quantityText;
         public TMP_Text enhanceText;
-        private Image enhanceGlint;
+        private Image enhanceBgFill;
+        private Image enhanceMedallion;
+        private ItemEnhanceOrbitGraphic enhanceOrbit;
 
-        private void LateUpdate()
-        {
-            if (enhanceGlint == null || !enhanceGlint.enabled) return;
-            float edge = Mathf.Repeat(Time.unscaledTime * 0.6f + SlotIndex * 0.075f, 1f) * 4f;
-            Vector2 position = edge < 1f ? new Vector2(edge, 1f) :
-                edge < 2f ? new Vector2(1f, 2f - edge) :
-                edge < 3f ? new Vector2(3f - edge, 0f) : new Vector2(0f, edge - 3f);
-            enhanceGlint.rectTransform.anchorMin = enhanceGlint.rectTransform.anchorMax =
-                new Vector2(0.09f, 0.09f) + position * 0.82f;
-        }
-
-        private void ShowEnhanceGlint(ArenaUiTheme theme, bool visible)
-        {
-            if (visible && enhanceGlint == null && theme != null && theme.enhanceSpark != null)
-            {
-                enhanceGlint = ArenaUiStyle.CreateRect("EnhanceGlint", transform).gameObject.AddComponent<Image>();
-                enhanceGlint.sprite = theme.enhanceSpark;
-                enhanceGlint.color = new Color(1f, 0.94f, 0.79f, 0.78f);
-                enhanceGlint.rectTransform.sizeDelta = new Vector2(7f, 7f);
-                enhanceGlint.raycastTarget = false;
-            }
-            if (enhanceGlint != null) enhanceGlint.enabled = visible;
-        }
+        private void ApplyEnhanceVisual(bool isEquipment, int enhanceLevel)
+            => ItemEnhanceSlotVisual.Apply(enhanceBgFill, enhanceMedallion, enhanceOrbit, isEquipment, enhanceLevel, SlotIndex);
 
         public long BoundInstanceId { get; private set; }
         public string BoundTemplateId { get; private set; }
@@ -61,7 +42,7 @@ namespace HuyenLo.Probes.UI
 
         public void BindEmpty(bool selected = false)
         {
-            ShowEnhanceGlint(null, false);
+            ApplyEnhanceVisual(false, 0);
             BoundInstanceId = 0;
             BoundTemplateId = null;
             if (icon != null) icon.enabled = false;
@@ -99,14 +80,18 @@ namespace HuyenLo.Probes.UI
             if (keyboardFocusFrame != null) keyboardFocusFrame.enabled = keyboardFocused;
             if (questBoundBadge != null) questBoundBadge.enabled = inst.binding != ItemBinding.None;
             if (quantityText != null) quantityText.text = inst.quantity > 1 ? inst.quantity.ToString() : "";
-            if (enhanceText != null) enhanceText.text = inst.enhanceLevel > 0 ? $"+{inst.enhanceLevel}" : "";
-            ShowEnhanceGlint(theme, def.IsEquipment && inst.enhanceLevel > 0);
+            if (enhanceText != null)
+            {
+                enhanceText.text = inst.enhanceLevel > 0 ? $"+{inst.enhanceLevel}" : "";
+                enhanceText.color = ItemEnhancePalette.GetLabelAccentColor(inst.enhanceLevel);
+            }
+            ApplyEnhanceVisual(def.IsEquipment, inst.enhanceLevel);
         }
 
         public void BindCatalogEntry(ArenaUiTheme theme, ItemDefinition def, bool selected, bool unavailable = false)
         {
-            ShowEnhanceGlint(null, false);
             if (def == null) { BindEmpty(selected); return; }
+            ApplyEnhanceVisual(def.IsEquipment, 0);
             BoundInstanceId = 0;
             BoundTemplateId = def.id;
 
@@ -136,6 +121,8 @@ namespace HuyenLo.Probes.UI
             var btn = root.gameObject.AddComponent<Button>();
             btn.targetGraphic = bg;
 
+            ItemEnhanceSlotVisual.CreateBackdropLayers(root, 4f, out var enhBgFill, out var enhMedallion);
+
             var glyphImg = ArenaUiStyle.CreateRect("EmptyGlyph", root).gameObject.AddComponent<Image>();
             glyphImg.rectTransform.sizeDelta = new Vector2(iconSize * 0.65f, iconSize * 0.65f);
             glyphImg.color = new Color(1f, 1f, 1f, 0.45f);
@@ -156,6 +143,7 @@ namespace HuyenLo.Probes.UI
             }
 
             var rarityImg = MakeOverlay("Rarity", theme != null ? theme.rarityCommon : null);
+            var enhOrbit = ItemEnhanceSlotVisual.CreateOrbitLayer(root, 3f);
             var unavailImg = MakeOverlay("Unavailable", theme != null ? theme.slotUnavailableOverlay : null);
             var selImg = MakeOverlay("Selection", theme != null ? theme.slotSelection : null);
             var kbImg = MakeOverlay("KeyboardFocus", theme != null ? theme.keyboardFocus : null);
@@ -187,6 +175,9 @@ namespace HuyenLo.Probes.UI
             view.questBoundBadge = boundImg;
             view.enhanceText = enhTxt;
             view.quantityText = qtyTxt;
+            view.enhanceBgFill = enhBgFill;
+            view.enhanceMedallion = enhMedallion;
+            view.enhanceOrbit = enhOrbit;
             view.Setup(theme);
             return view;
         }

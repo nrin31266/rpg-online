@@ -28,6 +28,8 @@ namespace HuyenLo.ProbeTests
         [UnitySetUp]
         public IEnumerator Setup()
         {
+            InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+            Application.runInBackground = true;
             yield return EditorSceneManager.LoadSceneAsyncInPlayMode(
                 "Assets/Probes/CharacterBamboo/CharacterCombatArena.unity",
                 new LoadSceneParameters(LoadSceneMode.Single));
@@ -501,6 +503,7 @@ namespace HuyenLo.ProbeTests
                 combat.AcquireMode = BambooProbeCombatSession.FocusAcquireMode.AutoProximity;
                 var yenThaoPos = arena.Npcs[(int)NpcId.YenThao].view.transform.position;
                 motor.PlaceOnGround(new Vector2(yenThaoPos.x + 0.6f, yenThaoPos.y));
+                yield return new WaitForFixedUpdate();
                 yield return null;
                 Assert.AreEqual((int)NpcId.YenThao, uiRouter.FocusedNpcIndex);
 
@@ -746,6 +749,76 @@ namespace HuyenLo.ProbeTests
             uiRouter.CloseAllModals();
             uiRouter.OpenUtility(UtilityPopoverKind.Chat);
             yield return SaveShot("07_chat_720p.png", 1280, 720);
+            uiRouter.CloseAllModals();
+
+            // 8. All Enhancement Tiers (+0..+8) side-by-side in Enhance grid + +8 IconBox preview
+            economy.DevApplyPresetProfile(DevProfileId.FreshLv20);
+            for (int lv = 0; lv <= 8; lv++)
+                economy.DevGrantItem("wpn_kiem_3_huyen_diem", "1", ItemRarity.Rare, lv);
+            uiRouter.OpenEnhance();
+            yield return null;
+            var enh8 = uiRouter.GetComponentsInChildren<ItemSlotView>(false).FirstOrDefault(s => s.name == "EnhSlot_8");
+            if (enh8 != null && enh8.button != null) enh8.button.onClick.Invoke();
+            yield return null;
+            yield return SaveShot("08_enhance_tiers_720p.png", 1280, 720);
+            uiRouter.CloseAllModals();
+        }
+
+        [UnityTest]
+        public IEnumerator EnhanceSlotEffectMatchesAllTierLevels()
+        {
+            economy.DevApplyPresetProfile(DevProfileId.FreshLv20);
+            for (int lv = 0; lv <= 8; lv++)
+                Assert.IsTrue(economy.DevGrantItem("wpn_kiem_3_huyen_diem", "1", ItemRarity.Rare, lv).ok);
+            Assert.IsTrue(economy.DevGrantItem("pot_hp_1", "1").ok);
+
+            uiRouter.ToggleInventory(CharacterTab.Gear);
+            yield return null;
+
+            var invWin = uiRouter.GetComponentInChildren<ArenaInventoryWindow>(false);
+            var bagSlots = invWin.GetComponentsInChildren<ItemSlotView>(true)
+                .Where(s => s.name.StartsWith("BagSlot_"))
+                .ToDictionary(s => s.name);
+
+            static void AssertSlotLayers(Component root, bool expectFill, bool expectMedallion, int expectedComets)
+            {
+                var images = root.GetComponentsInChildren<Image>(true);
+                var fill = images.First(i => i.name == "EnhanceBgFill");
+                var medallion = images.First(i => i.name == "EnhanceMedallion");
+                var orbit = root.GetComponentInChildren<ItemEnhanceOrbitGraphic>(true);
+                Assert.AreEqual(expectFill, fill.enabled, root.name + " fill");
+                Assert.AreEqual(expectMedallion, medallion.enabled, root.name + " medallion");
+                Assert.AreEqual(expectedComets > 0, orbit.enabled, root.name + " orbit");
+                Assert.AreEqual(expectedComets, orbit.CometCount, root.name + " comet count");
+            }
+
+            AssertSlotLayers(bagSlots["BagSlot_0"], expectFill: false, expectMedallion: true, expectedComets: 0);
+            AssertSlotLayers(bagSlots["BagSlot_1"], expectFill: true, expectMedallion: true, expectedComets: 1);
+            AssertSlotLayers(bagSlots["BagSlot_2"], expectFill: true, expectMedallion: true, expectedComets: 2);
+            AssertSlotLayers(bagSlots["BagSlot_3"], expectFill: true, expectMedallion: true, expectedComets: 2);
+            AssertSlotLayers(bagSlots["BagSlot_4"], expectFill: true, expectMedallion: true, expectedComets: 3);
+            AssertSlotLayers(bagSlots["BagSlot_5"], expectFill: true, expectMedallion: true, expectedComets: 2);
+            AssertSlotLayers(bagSlots["BagSlot_6"], expectFill: true, expectMedallion: true, expectedComets: 3);
+            AssertSlotLayers(bagSlots["BagSlot_7"], expectFill: true, expectMedallion: true, expectedComets: 4);
+            AssertSlotLayers(bagSlots["BagSlot_8"], expectFill: true, expectMedallion: true, expectedComets: 4);
+            AssertSlotLayers(bagSlots["BagSlot_9"], expectFill: false, expectMedallion: false, expectedComets: 0);
+
+            Assert.AreEqual(0, ItemEnhancePalette.GetPrimaryTierIndex(1));
+            Assert.AreEqual(1, ItemEnhancePalette.GetPrimaryTierIndex(4));
+            Assert.AreEqual(2, ItemEnhancePalette.GetPrimaryTierIndex(6));
+            Assert.AreEqual(3, ItemEnhancePalette.GetPrimaryTierIndex(7));
+            Assert.AreEqual(4, ItemEnhancePalette.GetPrimaryTierIndex(8));
+            Assert.AreNotEqual(ItemEnhancePalette.GetBackdropFillColor(1), ItemEnhancePalette.GetBackdropFillColor(4));
+            Assert.AreNotEqual(ItemEnhancePalette.GetBackdropFillColor(4), ItemEnhancePalette.GetBackdropFillColor(6));
+            Assert.AreNotEqual(ItemEnhancePalette.GetBackdropFillColor(6), ItemEnhancePalette.GetBackdropFillColor(7));
+            Assert.AreNotEqual(ItemEnhancePalette.GetBackdropFillColor(7), ItemEnhancePalette.GetBackdropFillColor(8));
+
+            bagSlots["BagSlot_8"].button.onClick.Invoke();
+            yield return null;
+            var details = invWin.GetComponentInChildren<ItemDetailsPanel>(false);
+            var iconBox = details.GetComponentsInChildren<Transform>(true).First(t => t.name == "IconBox");
+            AssertSlotLayers(iconBox, expectFill: true, expectMedallion: true, expectedComets: 4);
+
             uiRouter.CloseAllModals();
         }
     }
