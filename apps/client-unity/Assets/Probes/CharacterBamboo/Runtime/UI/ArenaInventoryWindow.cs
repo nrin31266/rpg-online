@@ -487,6 +487,13 @@ namespace HuyenLo.Probes.UI
                 OnPrimaryAction();
         }
 
+        public void ConfirmActiveSkill()
+        {
+            if (selectedSkillEntry >= 0 && primaryActionBtn != null &&
+                primaryActionBtn.gameObject.activeInHierarchy && primaryActionBtn.IsInteractable())
+                OnPrimaryAction();
+        }
+
 
         public void Refresh()
         {

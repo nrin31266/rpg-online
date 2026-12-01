@@ -66,6 +66,7 @@ namespace HuyenLo.Probes.UI
         private Func<string, bool> entryAction;
         private Action entryClosed;
         private GameObject entryReturnSelection;
+        private bool npcFocusExplicit;
 
         public bool HasEntryPrompt => entryRoot != null && entryRoot.gameObject.activeSelf;
 
@@ -139,9 +140,20 @@ namespace HuyenLo.Probes.UI
                 else if (arena != null && arena.Npcs != null && FocusedNpcIndex < arena.Npcs.Length && economy != null)
                 {
                     var npcView = arena.Npcs[FocusedNpcIndex].view;
-                    if (npcView == null || Vector2.Distance(economy.transform.position, npcView.transform.position) > 9f)
+                    float maxDistance = npcFocusExplicit ? 9f : ArenaEconomySession.NpcInteractRange + 0.6f;
+                    if (npcView == null || Vector2.Distance(economy.transform.position, npcView.transform.position) > maxDistance)
                         ClearNpcFocus();
+                    else if (!npcFocusExplicit && economy.TryFindNearestNpcInRange(out var nearestNpc, out _) &&
+                             (int)nearestNpc != FocusedNpcIndex)
+                        FocusedNpcIndex = (int)nearestNpc;
                 }
+            }
+            else if (combat != null && combat.CombatEnabled && combat.Focus < 0 &&
+                     combat.AcquireMode == BambooProbeCombatSession.FocusAcquireMode.AutoProximity &&
+                     !HasBlockingModal && economy != null &&
+                     economy.TryFindNearestNpcInRange(out var nearNpc, out _))
+            {
+                FocusNpc((int)nearNpc, explicitFocus: false);
             }
 
             // Prevent UGUI button click on HUD from leaving EventSystem selection stuck on a button.
@@ -191,32 +203,12 @@ namespace HuyenLo.Probes.UI
             var current = selected != null && selected.transform.IsChildOf(root) ? selected.GetComponent<Selectable>() : null;
             if (current == null || !current.IsActive() || !current.IsInteractable())
             {
-                foreach (var candidate in root.GetComponentsInChildren<Selectable>())
+                current = FindInitialModalControl(root);
+                if (current != null)
                 {
-                    if (!candidate.IsActive() || !candidate.IsInteractable() || candidate is Scrollbar) continue;
-                    if (current == null || !current.IsActive() || !current.IsInteractable() || current.name.StartsWith("Close"))
-                        current = candidate;
-                    if (candidate.name == "ComposeChat" || (TopModal is ArenaModalKind.Enhance or ArenaModalKind.Transfer or ArenaModalKind.Storage &&
-                        candidate.TryGetComponent<ItemSlotView>(out _)))
-                    {
-                        current = candidate;
-                        break;
-                    }
-                    if (candidate.name is "BuyTab" or "TabGear" or "TabAttr" or "TabSkills")
-                    {
-                        if (TopModal == ArenaModalKind.Shop || candidate.name == (inventoryWindow.ActiveTab switch
-                        {
-                            CharacterTab.Attributes => "TabAttr",
-                            CharacterTab.Skills => "TabSkills",
-                            _ => "TabGear"
-                        }))
-                        {
-                            current = candidate;
-                            break;
-                        }
-                    }
+                    SelectMenuControl(current);
+                    UpdateNavigationFrame();
                 }
-                if (current != null) SelectMenuControl(current);
             }
             if (keyboard == null || current == null || ConsumedGameplayInputThisFrame) return;
 
@@ -259,16 +251,28 @@ namespace HuyenLo.Probes.UI
                 var next = FindMenuNeighbour(root, current, direction);
                 if (next == null) return;
                 SelectMenuControl(next);
-                if (direction.x != 0 && (current.name.StartsWith("Tab") || current.name.EndsWith("Tab")) &&
+                if (direction.x != 0 && (current.name.StartsWith("Tab") || current.name.EndsWith("Tab") || current.name.StartsWith("Mode")) &&
                     next.transform.parent == current.transform.parent && next is Button tab)
                     tab.onClick.Invoke();
-                if ((TopModal is ArenaModalKind.Shop or ArenaModalKind.Inventory) && next.TryGetComponent<ItemSlotView>(out var slot))
+                if ((TopModal is ArenaModalKind.Shop or ArenaModalKind.Inventory or ArenaModalKind.Enhance or ArenaModalKind.Storage) &&
+                    next.TryGetComponent<ItemSlotView>(out var slot))
                     slot.button.onClick.Invoke();
-                RevealSelection(next);
+                else if (TopModal == ArenaModalKind.Inventory &&
+                         (next.name.StartsWith("ActiveSkill_") || next.name.StartsWith("PassiveSkill_")) &&
+                         next is Button skillRowBtn)
+                    skillRowBtn.onClick.Invoke();
+
+                var revealTarget = events.currentSelectedGameObject != null
+                    ? events.currentSelectedGameObject.GetComponent<Selectable>() ?? next
+                    : next;
+                RevealSelection(revealTarget);
+                UpdateNavigationFrame();
             }
             else if (keyboard.eKey.wasPressedThisFrame || keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame)
             {
                 if (current is TMP_InputField field) field.ActivateInputField();
+                else if (TopModal == ArenaModalKind.Inventory && current.name.StartsWith("ActiveSkill_"))
+                    inventoryWindow.ConfirmActiveSkill();
                 else if (current.TryGetComponent<ItemSlotView>(out var slot))
                 {
                     switch (TopModal)
@@ -282,6 +286,123 @@ namespace HuyenLo.Probes.UI
                 }
                 else ExecuteEvents.Execute(current.gameObject, new BaseEventData(events), ExecuteEvents.submitHandler);
             }
+        }
+
+        private void SelectInitialModalControl()
+        {
+            var events = EventSystem.current;
+            if (events == null) return;
+            if (HasEntryPrompt && entryField != null && entryField.IsActive() && entryField.IsInteractable())
+            {
+                SelectMenuControl(entryField);
+                entryField.ActivateInputField();
+                UpdateNavigationFrame();
+                return;
+            }
+            var root = ModalRoot;
+            if (root == null) return;
+            var target = FindInitialModalControl(root);
+            if (target != null)
+            {
+                SelectMenuControl(target);
+                UpdateNavigationFrame();
+            }
+        }
+
+        private Selectable FindInitialModalControl(Transform root)
+        {
+            if (HasEntryPrompt && entryField != null && entryField.IsActive() && entryField.IsInteractable())
+                return entryField;
+
+            var candidates = root.GetComponentsInChildren<Selectable>();
+            bool IsUsable(Selectable c) => c != null && c.IsActive() && c.IsInteractable() && !(c is Scrollbar);
+
+            switch (TopModal)
+            {
+                case ArenaModalKind.Inventory:
+                {
+                    string wantedTab = inventoryWindow != null ? inventoryWindow.ActiveTab switch
+                    {
+                        CharacterTab.Attributes => "TabAttr",
+                        CharacterTab.Skills => "TabSkills",
+                        _ => "TabGear"
+                    } : "TabGear";
+                    foreach (var c in candidates)
+                        if (IsUsable(c) && c.name == wantedTab) return c;
+                    break;
+                }
+                case ArenaModalKind.Shop:
+                    if (shopWindow != null && shopWindow.NavigationRoot != shopWindow.transform)
+                    {
+                        foreach (var c in candidates)
+                            if (IsUsable(c) && c.name == "TradeOne") return c;
+                    }
+                    else
+                    {
+                        foreach (var c in candidates)
+                            if (IsUsable(c) && c.name == "BuyTab") return c;
+                    }
+                    break;
+                case ArenaModalKind.Storage:
+                {
+                    Selectable withdrawTab = null;
+                    foreach (var c in candidates)
+                    {
+                        if (!IsUsable(c)) continue;
+                        if (c.name is "WithdrawTab" or "DepositTab" && c is Button tabBtn &&
+                            theme != null && tabBtn.image != null && tabBtn.image.sprite == theme.tabActive)
+                            return c;
+                        if (c.name == "WithdrawTab") withdrawTab = c;
+                    }
+                    if (withdrawTab != null) return withdrawTab;
+                    break;
+                }
+                case ArenaModalKind.Enhance:
+                    foreach (var c in candidates)
+                        if (IsUsable(c) && c.name.StartsWith("EnhSlot_") && c.TryGetComponent<ItemSlotView>(out _))
+                            return c;
+                    break;
+                case ArenaModalKind.Transfer:
+                {
+                    Selectable modeSrc = null;
+                    foreach (var c in candidates)
+                    {
+                        if (!IsUsable(c)) continue;
+                        if (c.name.StartsWith("TrSlot_") && c.TryGetComponent<ItemSlotView>(out _))
+                            return c;
+                        if (c.name == "ModeSrc") modeSrc = c;
+                    }
+                    if (modeSrc != null) return modeSrc;
+                    break;
+                }
+                case ArenaModalKind.NpcDialogue:
+                    foreach (var c in candidates)
+                        if (IsUsable(c) && c is Button && !c.name.StartsWith("Close"))
+                            return c;
+                    break;
+                case ArenaModalKind.UtilityPopover:
+                {
+                    Selectable firstBtn = null;
+                    foreach (var c in candidates)
+                    {
+                        if (!IsUsable(c)) continue;
+                        if (c.name == "ComposeChat") return c;
+                        if (firstBtn == null && c is Button && !c.name.StartsWith("Close"))
+                            firstBtn = c;
+                    }
+                    if (firstBtn != null) return firstBtn;
+                    break;
+                }
+            }
+
+            Selectable fallback = null;
+            foreach (var c in candidates)
+            {
+                if (!IsUsable(c)) continue;
+                if (!c.name.StartsWith("Close")) return c;
+                if (fallback == null) fallback = c;
+            }
+            return fallback;
         }
 
         private static void SelectMenuControl(Selectable control)
@@ -298,10 +419,11 @@ namespace HuyenLo.Probes.UI
             Selectable best = null;
             float bestScore = float.PositiveInfinity;
             bool shopTab = current.name is "BuyTab" or "SellTab";
+            bool storageTab = current.name is "WithdrawTab" or "DepositTab";
             foreach (var candidate in root.GetComponentsInChildren<Selectable>())
             {
                 if (candidate == current || candidate is Scrollbar || !candidate.IsActive() || !candidate.IsInteractable()) continue;
-                if (shopTab && direction.y < 0 && candidate.GetComponent<ItemSlotView>() == null) continue;
+                if ((shopTab || storageTab) && direction.y < 0 && candidate.GetComponent<ItemSlotView>() == null) continue;
                 if (shopTab && direction.x != 0 && candidate.name is not ("BuyTab" or "SellTab")) continue;
                 var rect = (RectTransform)candidate.transform;
                 Vector2 offset = root.InverseTransformPoint(rect.TransformPoint(rect.rect.center)) - origin;
@@ -318,6 +440,7 @@ namespace HuyenLo.Probes.UI
 
         private static void RevealSelection(Selectable selected)
         {
+            if (selected == null) return;
             var scroll = selected.GetComponentInParent<ScrollRect>();
             if (scroll == null || scroll.viewport == null || scroll.content == null || !scroll.vertical) return;
             var viewport = scroll.viewport;
@@ -371,8 +494,10 @@ namespace HuyenLo.Probes.UI
             entryField.SetTextWithoutNotify(initialValue);
             entryGlyph.gameObject.SetActive(numeric && entryGlyph.sprite != null);
             entryRoot.gameObject.SetActive(true);
+            SyncBottomHudVisibility();
             entryField.Select();
             entryField.ActivateInputField();
+            UpdateNavigationFrame();
             MarkGameplayInputConsumed();
         }
 
@@ -440,6 +565,11 @@ namespace HuyenLo.Probes.UI
                 EventSystem.current.SetSelectedGameObject(entryReturnSelection);
             entryReturnSelection = null;
             closed?.Invoke();
+            if (HasBlockingModal && (EventSystem.current == null || EventSystem.current.currentSelectedGameObject == null ||
+                                     !EventSystem.current.currentSelectedGameObject.activeInHierarchy))
+                SelectInitialModalControl();
+            SyncBottomHudVisibility();
+            UpdateNavigationFrame();
             MarkGameplayInputConsumed();
         }
 
@@ -470,6 +600,7 @@ namespace HuyenLo.Probes.UI
                 if (inventoryWindow != null && inventoryWindow.ActiveTab != initialTab)
                 {
                     inventoryWindow.ShowTab(initialTab);
+                    UpdateNavigationFrame();
                     return;
                 }
                 CloseTopModal();
@@ -480,6 +611,7 @@ namespace HuyenLo.Probes.UI
             modalStack.Add(ArenaModalKind.Inventory);
             RefreshModalVisibility();
             if (inventoryWindow != null) inventoryWindow.Open(initialTab);
+            SelectInitialModalControl();
             MarkGameplayInputConsumed();
         }
 
@@ -494,6 +626,7 @@ namespace HuyenLo.Probes.UI
                     CloseEntry();
                     if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
                     utilityPopovers.Open(kind);
+                    SelectInitialModalControl();
                     MarkGameplayInputConsumed();
                 }
                 return;
@@ -508,10 +641,11 @@ namespace HuyenLo.Probes.UI
             modalStack.Add(ArenaModalKind.UtilityPopover);
             RefreshModalVisibility();
             if (utilityPopovers != null) utilityPopovers.Open(kind);
+            SelectInitialModalControl();
             MarkGameplayInputConsumed();
         }
 
-        public void FocusNpc(int npcIndex)
+        public void FocusNpc(int npcIndex, bool explicitFocus = true)
         {
             if (arena == null || arena.Npcs == null || npcIndex < 0 || npcIndex >= arena.Npcs.Length)
             {
@@ -519,14 +653,19 @@ namespace HuyenLo.Probes.UI
                 return;
             }
             FocusedNpcIndex = npcIndex;
-            combat?.CancelPending();
-            combat?.ClearFocus();
-            if (combat != null) combat.SetNpcFocusActive(true);
+            npcFocusExplicit = explicitFocus;
+            if (explicitFocus)
+            {
+                combat?.CancelPending();
+                combat?.ClearFocus();
+                if (combat != null) combat.SetNpcFocusActive(true);
+            }
         }
 
         public void ClearNpcFocus()
         {
             FocusedNpcIndex = -1;
+            npcFocusExplicit = false;
             if (combat != null) combat.SetNpcFocusActive(false);
         }
 
@@ -542,6 +681,7 @@ namespace HuyenLo.Probes.UI
             modalStack.Add(ArenaModalKind.NpcDialogue);
             RefreshModalVisibility();
             if (dialogueWindow != null) dialogueWindow.Open(npcId);
+            SelectInitialModalControl();
             MarkGameplayInputConsumed();
         }
 
@@ -561,6 +701,7 @@ namespace HuyenLo.Probes.UI
             if (TopModal == ArenaModalKind.NpcDialogue) modalStack.Clear();
             PushSubModal(ArenaModalKind.Shop);
             if (shopWindow != null) shopWindow.Open(npcId);
+            SelectInitialModalControl();
         }
 
         public void OpenEnhance()
@@ -568,6 +709,7 @@ namespace HuyenLo.Probes.UI
             if (TopModal == ArenaModalKind.NpcDialogue) modalStack.Clear();
             PushSubModal(ArenaModalKind.Enhance);
             if (enhanceWindow != null) enhanceWindow.Open();
+            SelectInitialModalControl();
         }
 
         public void OpenTransfer()
@@ -575,6 +717,7 @@ namespace HuyenLo.Probes.UI
             if (TopModal == ArenaModalKind.NpcDialogue) modalStack.Clear();
             PushSubModal(ArenaModalKind.Transfer);
             if (transferWindow != null) transferWindow.Open();
+            SelectInitialModalControl();
         }
 
         public void OpenStorage()
@@ -582,6 +725,7 @@ namespace HuyenLo.Probes.UI
             if (TopModal == ArenaModalKind.NpcDialogue) modalStack.Clear();
             PushSubModal(ArenaModalKind.Storage);
             if (storageWindow != null) storageWindow.Open();
+            SelectInitialModalControl();
         }
 
         private void PushSubModal(ArenaModalKind kind)
@@ -610,7 +754,18 @@ namespace HuyenLo.Probes.UI
             RefreshModalVisibility();
             if (EventSystem.current != null && modalSelections.TryGetValue(TopModal, out var selected) &&
                 selected != null && selected.activeInHierarchy)
+            {
                 EventSystem.current.SetSelectedGameObject(selected);
+                UpdateNavigationFrame();
+            }
+            else if (HasBlockingModal)
+            {
+                SelectInitialModalControl();
+            }
+            else
+            {
+                UpdateNavigationFrame();
+            }
             MarkGameplayInputConsumed();
         }
 
@@ -622,6 +777,7 @@ namespace HuyenLo.Probes.UI
             modalSelections.Clear();
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
             RefreshModalVisibility();
+            UpdateNavigationFrame();
             MarkGameplayInputConsumed();
         }
 
@@ -672,6 +828,13 @@ namespace HuyenLo.Probes.UI
             return false;
         }
 
+        private void SyncBottomHudVisibility()
+        {
+            bool hideBottom = HasEntryPrompt || TopModal is ArenaModalKind.Inventory or ArenaModalKind.Shop
+                or ArenaModalKind.Enhance or ArenaModalKind.Transfer or ArenaModalKind.Storage;
+            hudView?.SetBottomHudVisible(!hideBottom);
+        }
+
         private void RefreshModalVisibility()
         {
             heldNavigationDirection = Vector2.zero;
@@ -683,6 +846,7 @@ namespace HuyenLo.Probes.UI
             if (transferWindow != null) transferWindow.gameObject.SetActive(top == ArenaModalKind.Transfer);
             if (storageWindow != null) storageWindow.gameObject.SetActive(top == ArenaModalKind.Storage);
             if (utilityPopovers != null) utilityPopovers.gameObject.SetActive(top == ArenaModalKind.UtilityPopover);
+            SyncBottomHudVisibility();
         }
     }
 }

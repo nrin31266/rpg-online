@@ -226,8 +226,8 @@ namespace HuyenLo.Probes.UI
         {
             var panelImg = ArenaUiStyle.CreateSlicedImage(name, parent, theme != null ? theme.tooltip : null, 1.0f);
             var vlg = panelImg.gameObject.AddComponent<VerticalLayoutGroup>();
-            vlg.padding = new RectOffset(14, 14, 14, 14);
-            vlg.spacing = 6;
+            vlg.padding = new RectOffset(12, 12, 10, 10);
+            vlg.spacing = 4;
             vlg.childControlWidth = true;
             vlg.childControlHeight = true;
             vlg.childForceExpandWidth = true;
@@ -277,12 +277,13 @@ namespace HuyenLo.Probes.UI
             var divider = ArenaUiStyle.CreateRect("Divider", panelImg.transform).gameObject.AddComponent<Image>();
             divider.sprite = theme != null ? theme.divider : null;
             divider.preserveAspect = true;
-            divider.rectTransform.sizeDelta = new Vector2(0, 18);
+            divider.rectTransform.sizeDelta = new Vector2(0, 14);
             var divLe = divider.gameObject.AddComponent<LayoutElement>();
-            divLe.minHeight = 18; divLe.preferredHeight = 18;
+            divLe.minHeight = 14; divLe.preferredHeight = 14;
 
             // Scrollable body so long descriptions / stats never collide with Tinh Hoa or bottom frame
             var bodyTxt = ArenaUiStyle.CreateTextScroller("BodyScroll", panelImg.transform, theme, ArenaUiStyle.TextPaper, out var bodySr);
+            bodyTxt.lineSpacing = 1.5f;
             var bodyLe = bodySr.gameObject.AddComponent<LayoutElement>();
             bodyLe.flexibleHeight = 1f;
             bodyLe.minHeight = 56f;

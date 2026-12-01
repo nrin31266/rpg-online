@@ -118,6 +118,14 @@ namespace HuyenLo.Probes.UI
 
         public bool IsTrackerExpanded => trackerExpanded;
 
+        public void SetBottomHudVisible(bool visible)
+        {
+            if (executeButton != null) executeButton.transform.parent.gameObject.SetActive(visible);
+            if (quickHp?.button != null) quickHp.button.transform.parent.gameObject.SetActive(visible);
+            if (selectedSkillPillText != null) selectedSkillPillText.transform.parent.gameObject.SetActive(visible);
+            if (feedbackText != null) feedbackText.gameObject.SetActive(visible);
+        }
+
 
         private void Start()
         {
@@ -305,6 +313,8 @@ namespace HuyenLo.Probes.UI
                 string name = target.view != null && target.view.Definition != null ? target.view.Definition.displayName : "Mục tiêu";
                 int separator = name.IndexOf(" / ", System.StringComparison.Ordinal);
                 if (separator >= 0) name = name.Substring(0, separator);
+                int dashSeparator = name.IndexOf(" — ", System.StringComparison.Ordinal);
+                if (dashSeparator >= 0) name = name.Substring(0, dashSeparator);
                 string elemTag = target.element == BambooProbeCombatSession.MobElement.Ice ? "Băng" : "Hỏa";
                 if (targetNameText != null) targetNameText.text = $"{name} · Lv.{target.level} · {elemTag}";
                 if (targetFocusIcon != null && theme != null)

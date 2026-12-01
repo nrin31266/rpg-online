@@ -427,6 +427,8 @@ namespace HuyenLo.ProbeTests
             Canvas.ForceUpdateCanvases();
             var popover = uiRouter.GetComponentInChildren<ArenaUtilityPopovers>(true);
             Assert.IsEmpty(popover.GetComponentsInChildren<TMPro.TMP_InputField>());
+            var actionRow = uiRouter.HudView.GetComponentsInChildren<Transform>(true).First(rect => rect.name == "ActionRow");
+            Assert.IsFalse(actionRow.gameObject.activeSelf);
             var send = uiRouter.GetComponentsInChildren<Button>().First(button => button.name == "CommitEntry");
             var row = (RectTransform)send.transform.parent;
             var buttonBounds = RectTransformUtility.CalculateRelativeRectTransformBounds(row, send.transform);
@@ -435,7 +437,85 @@ namespace HuyenLo.ProbeTests
             chat.text = "Xin chào";
             send.onClick.Invoke();
             Assert.IsFalse(uiRouter.HasEntryPrompt);
+            Assert.IsTrue(actionRow.gameObject.activeSelf);
             Assert.IsTrue(popover.GetComponentsInChildren<TMPro.TMP_Text>().Any(label => label.text.Contains("[Lữ khách] Xin chào")));
+        }
+
+        [UnityTest]
+        public IEnumerator ModalInitialFocusBottomHudClearanceAndPassiveNpcFocusWork()
+        {
+            var input = arena.GetComponent<BambooProbeInput>();
+            input.enabled = false;
+            var keyboard = InputSystem.AddDevice<Keyboard>();
+            IEnumerator Press(Key key)
+            {
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(key));
+                yield return null;
+                uiRouter.HandleMenuKeyboard(keyboard);
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+                yield return null;
+            }
+
+            try
+            {
+                economy.DevApplyPresetProfile(DevProfileId.SwordLv20);
+                var actionRow = uiRouter.HudView.GetComponentsInChildren<Transform>(true).First(rect => rect.name == "ActionRow");
+
+                uiRouter.ToggleInventory(CharacterTab.Gear);
+                yield return null;
+                Assert.AreEqual("TabGear", EventSystem.current.currentSelectedGameObject?.name);
+                Assert.IsFalse(actionRow.gameObject.activeSelf);
+
+                uiRouter.OpenNpcDialogue(NpcId.BachLuyen);
+                yield return null;
+                Assert.AreEqual("NpcAction_0", EventSystem.current.currentSelectedGameObject?.name);
+
+                uiRouter.OpenEnhance();
+                yield return null;
+                Assert.AreEqual("EnhSlot_0", EventSystem.current.currentSelectedGameObject?.name);
+                Assert.IsFalse(actionRow.gameObject.activeSelf);
+
+                uiRouter.OpenTransfer();
+                yield return null;
+                Assert.AreEqual("TrSlot_0", EventSystem.current.currentSelectedGameObject?.name);
+                Assert.IsFalse(actionRow.gameObject.activeSelf);
+
+                uiRouter.OpenShop(NpcId.YenThao);
+                yield return null;
+                Assert.AreEqual("BuyTab", EventSystem.current.currentSelectedGameObject?.name);
+                Assert.IsFalse(actionRow.gameObject.activeSelf);
+
+                uiRouter.OpenStorage();
+                yield return null;
+                Assert.AreEqual("WithdrawTab", EventSystem.current.currentSelectedGameObject?.name);
+                Assert.IsFalse(actionRow.gameObject.activeSelf);
+                yield return Press(Key.DownArrow);
+                Assert.IsNotNull(EventSystem.current.currentSelectedGameObject?.GetComponent<ItemSlotView>());
+
+                uiRouter.CloseAllModals();
+                yield return null;
+                Assert.IsTrue(actionRow.gameObject.activeSelf);
+
+                combat.ClearFocus();
+                uiRouter.ClearNpcFocus();
+                combat.AcquireMode = BambooProbeCombatSession.FocusAcquireMode.AutoProximity;
+                var yenThaoPos = arena.Npcs[(int)NpcId.YenThao].view.transform.position;
+                motor.PlaceOnGround(new Vector2(yenThaoPos.x + 0.6f, yenThaoPos.y));
+                yield return null;
+                Assert.AreEqual((int)NpcId.YenThao, uiRouter.FocusedNpcIndex);
+
+                motor.PlaceOnGround(combat.Mobs[0].home + Vector2.left * 0.8f);
+                yield return new WaitForFixedUpdate();
+                yield return null;
+                Assert.GreaterOrEqual(combat.Focus, 0);
+                Assert.AreEqual(-1, uiRouter.FocusedNpcIndex);
+            }
+            finally
+            {
+                uiRouter.CloseAllModals();
+                InputSystem.RemoveDevice(keyboard);
+                input.enabled = true;
+            }
         }
 
         [UnityTest]
