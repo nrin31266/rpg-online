@@ -10,7 +10,7 @@ namespace HuyenLo.Probes.Economy
         public const int BagCapacity = 60;
         public const int StorageCapacity = 40;
         public const float PotionCooldownSeconds = 8f;
-        public const float FoodTickIntervalSeconds = 0.5f;
+        public const float FoodTickIntervalSeconds = 1.0f;
         public const float NpcInteractRange = 2.0f;
 
         [SerializeField] private ArenaItemCatalog catalog;
@@ -69,6 +69,9 @@ namespace HuyenLo.Probes.Economy
 
         private void Start()
         {
+            EnsureInitialized();
+            if (Bag.UsedSlots == 0 && equipped.Count == 0 && Attributes.Spent == 0)
+                ApplyDefaultDevStarterKit();
             RecalculateAndSync(refillToMax: true);
         }
 
@@ -764,7 +767,7 @@ namespace HuyenLo.Probes.Economy
             return Ok($"[DEV] Đã nạp hồ sơ {profile}");
         }
 
-        private void EquipStarter(string templateId)
+        private void EquipStarter(string templateId, ItemRarity rarity = ItemRarity.Common, int enhanceLevel = 0)
         {
             var def = catalog != null ? catalog.Get(templateId) : null;
             if (def == null) return;
@@ -773,10 +776,48 @@ namespace HuyenLo.Probes.Economy
                 instanceId = nextInstanceId++,
                 templateId = def.id,
                 quantity = 1,
-                rarity = ItemRarity.Common,
-                enhanceLevel = 0,
+                rarity = rarity,
+                enhanceLevel = def.canEnhance ? Mathf.Clamp(enhanceLevel, 0, EnhancementRules.MaxEnhanceLevelForTier(def.tier)) : 0,
                 binding = ItemBinding.None
             };
+        }
+
+        private void ApplyDefaultDevStarterKit()
+        {
+            Gold = 200000;
+            Attributes = new CharacterAttributes { str = 35, vit = 25, intel = 15, agi = 15 };
+            EquipStarter("wpn_kiem_2_tran_ma", ItemRarity.Uncommon, 3);
+            EquipStarter("arm_2_xich_diem", ItemRarity.Uncommon, 2);
+            EquipStarter("ring_2_lang_van", ItemRarity.Uncommon, 2);
+            EquipStarter("neck_2_lang_van", ItemRarity.Uncommon, 2);
+            EquipStarter("jade_2_lang_van", ItemRarity.Uncommon, 2);
+            EquipStarter("seal_2_lang_van", ItemRarity.Uncommon, 2);
+
+            void Add(string id, int qty, ItemRarity rarity = ItemRarity.Common, int enhance = 0, ItemBinding binding = ItemBinding.None)
+            {
+                var def = catalog != null ? catalog.Get(id) : null;
+                if (def != null) Bag.TryAdd(def, qty, out _, rarity, enhance, binding);
+            }
+
+            Add(EnhancementRules.EnhanceStoneTemplateId, 200);
+            Add("food_3_linh_thao_phan", 20);
+            Add("food_2_ngu_huong_nhuc", 10);
+            Add("pot_hp_3", 30);
+            Add("pot_mp_3", 30);
+            Add("util_hoi_sinh_phu", 5);
+            Add("util_tay_mach_phu", 3);
+
+            // Non-shop & showcase items so dev testing doesn't require opening DEV panel immediately
+            Add("wpn_kiem_3_huyen_diem", 1, ItemRarity.Rare, 6);
+            Add("wpn_cung_3_tru_ta", 1, ItemRarity.Rare, 5);
+            Add("arm_3_kim_long", 1, ItemRarity.Rare, 4);
+            Add("ring_3_huyen_an", 1, ItemRarity.Rare, 0);
+            Add("wpn_kiem_1_bach_hac", 1, ItemRarity.Uncommon, 4);
+            Add("ingot_kim_nguyen_bao", 5);
+            Add("mat_manh_co_an", 15);
+            Add("mat_xich_nham_khoang", 15);
+            Add("man_thien_cuong_kiem_quyet", 1);
+            Add("q_vai_boc_chuoi", 1, binding: ItemBinding.QuestBound);
         }
 
         private void AddStarterSupplies()

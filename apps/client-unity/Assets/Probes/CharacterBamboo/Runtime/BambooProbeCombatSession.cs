@@ -258,6 +258,7 @@ namespace HuyenLo.Probes
                 var template = m.view.Definition.id == "nso-reference-178" ? definition.wolf : definition.bandit;
                 m.stats = StatsAtLevel(m.view.Definition.displayName, m.level > 0 ? m.level : m.view.Definition.level > 0 ? m.view.Definition.level : template.level, template);
                 if(m.IsLinhBien) { m.stats.hp*=5; m.stats.attack=Mathf.FloorToInt(m.stats.attack*1.3f+.5f); }
+                if(m.view.Definition.boss) { m.stats.hp=Mathf.FloorToInt(m.stats.hp*2.5f+.5f); m.stats.attack=Mathf.FloorToInt(m.stats.attack*1.6f+.5f); m.stats.interval=Mathf.Min(m.stats.interval,2.2f); }
                 if(m.view.Definition.dummy)m.stats.hp=60;
                 ClearStatuses(m);
                 m.previous = m.position = HomePosition(m); m.hp = m.stats.hp; m.life++;

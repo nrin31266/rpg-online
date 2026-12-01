@@ -56,6 +56,8 @@ namespace HuyenLo.Probes.UI
             hlg.childAlignment = TextAnchor.MiddleCenter;
             hlg.childControlWidth = false;
             hlg.childControlHeight = false;
+            hlg.childForceExpandWidth = false;
+            hlg.childForceExpandHeight = false;
         }
 
         private void Refresh()

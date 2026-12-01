@@ -201,7 +201,8 @@ namespace HuyenLo.Probes.UI
                         "• Di chuyển: A / D / Mũi tên · Nhảy: W / Space\n" +
                         "• Trong cửa sổ: Mũi tên chọn · E / Enter xác nhận · Esc quay lại\n" +
                         "• Chọn chiêu: 1 / 2 / 3 · Đánh / Tương tác: E / Enter · Tự đánh: T / Shift+T\n" +
-                        "• Khóa/đổi mục tiêu: Tab / Shift+Tab · Chat: H · Nhanh Máu/Linh/Ăn: 4 / 5 / R\n" +
+                        "• Khóa/đổi mục tiêu: Tab / Shift+Tab · Chat: H\n" +
+                        "• Dùng nhanh Máu / Linh lực / Ăn: 4 / 5 / R\n" +
                         "• Túi: I / B · Thuộc tính: C · Kỹ năng: K · Nhiệm vụ: Q · Khu vực: M · DEV: F3");
                     break;
 

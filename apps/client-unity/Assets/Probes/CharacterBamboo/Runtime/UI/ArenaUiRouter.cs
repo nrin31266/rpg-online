@@ -862,8 +862,15 @@ namespace HuyenLo.Probes.UI
 
         public void OpenNpcDialogue(NpcId npcId)
         {
-            FocusNpc((int)npcId);
-            if (FocusedNpcIndex < 0) return;
+            int idx = (int)npcId;
+            if (arena == null || arena.Npcs == null || idx < 0 || idx >= arena.Npcs.Length) return;
+            bool keepPinned = FocusedNpcIndex == idx && npcFocusExplicit;
+            FocusedNpcIndex = idx;
+            npcFocusExplicit = keepPinned;
+            combat?.CancelPending();
+            combat?.ReleaseAutoFocusForNpc();
+            if (combat != null) combat.SetNpcFocusActive(true);
+
             var view = arena.Npcs[FocusedNpcIndex].view;
             if (view != null && economy != null)
                 view.flipX = economy.transform.position.x < view.transform.position.x;

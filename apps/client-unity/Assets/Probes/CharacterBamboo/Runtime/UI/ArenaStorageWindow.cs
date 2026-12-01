@@ -61,6 +61,8 @@ namespace HuyenLo.Probes.UI
             topHlg.childAlignment = TextAnchor.MiddleLeft;
             topHlg.childControlWidth = false;
             topHlg.childControlHeight = false;
+            topHlg.childForceExpandWidth = false;
+            topHlg.childForceExpandHeight = false;
 
             withdrawTabBtn = ArenaUiStyle.CreateTabButton("WithdrawTab", topBar, theme, "Kho Mộc An (Rút)", 148, 28, 13f, () => { depositMode = false; selectedInstanceId = 0; Refresh(); });
             depositTabBtn = ArenaUiStyle.CreateTabButton("DepositTab", topBar, theme, "Hành Trang (Gửi)", 148, 28, 13f, () => { depositMode = true; selectedInstanceId = 0; Refresh(); });
@@ -74,6 +76,7 @@ namespace HuyenLo.Probes.UI
             hlg.spacing = 12;
             hlg.childControlWidth = false;
             hlg.childControlHeight = true;
+            hlg.childForceExpandWidth = false;
 
             var scrollBg = ArenaUiStyle.CreateSlicedImage("GridBg", body, theme.hudSubpanel, 1.0f);
             scrollBg.rectTransform.sizeDelta = new Vector2(396, 0);

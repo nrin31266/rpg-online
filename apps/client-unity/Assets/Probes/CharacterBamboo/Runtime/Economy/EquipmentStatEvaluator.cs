@@ -9,6 +9,7 @@ namespace HuyenLo.Probes.Economy
         public readonly float hp;
         public readonly float mp;
         public readonly float atk;
+        public readonly float atkPct;
         public readonly float def;
         public readonly float acc;
         public readonly float eva;
@@ -20,12 +21,13 @@ namespace HuyenLo.Probes.Economy
         public readonly string tinhHoa2Text;
 
         public EvaluatedItemStats(
-            float hp, float mp, float atk, float def, float acc, float eva, float critPct, float moveSpeedPct,
+            float hp, float mp, float atk, float atkPct, float def, float acc, float eva, float critPct, float moveSpeedPct,
             bool th1, bool th2, string th1Text, string th2Text)
         {
             this.hp = hp;
             this.mp = mp;
             this.atk = atk;
+            this.atkPct = atkPct;
             this.def = def;
             this.acc = acc;
             this.eva = eva;
@@ -112,13 +114,13 @@ namespace HuyenLo.Probes.Economy
                 case EquipmentSlot.Weapon:
                     th1 = "Chí mạng: +0.5%"; th2 = "Chính xác: +6"; break;
                 case EquipmentSlot.Armor:
-                    th1 = "Máu tối đa: +18"; th2 = "Phòng thủ: +6"; break;
+                    th1 = "Máu: +18"; th2 = "Phòng thủ: +6"; break;
                 case EquipmentSlot.Ring:
                     th1 = "Chính xác: +4"; th2 = "Chí mạng: +0.5%"; break;
                 case EquipmentSlot.Necklace:
-                    th1 = "Linh lực tối đa: +10"; th2 = "Linh lực tối đa: +18"; break;
+                    th1 = "Linh lực: +10"; th2 = "Linh lực: +18"; break;
                 case EquipmentSlot.JadeCharm:
-                    th1 = "Máu tối đa: +12"; th2 = "Máu tối đa: +24"; break;
+                    th1 = "Máu: +12"; th2 = "Máu: +24"; break;
                 case EquipmentSlot.SpiritSeal:
                     th1 = "Chính xác: +5"; th2 = "Chính xác: +10"; break;
                 default:
@@ -137,6 +139,7 @@ namespace HuyenLo.Probes.Economy
             float hp = def.baseHp * rMult * eMult;
             float mp = def.baseMp * rMult * eMult;
             float atk = def.baseAtk * rMult * eMult;
+            float atkPct = def.baseAtkPct > 0f ? def.baseAtkPct * rMult + eIdx * 1.5f : 0f;
             float defStat = def.baseDef * rMult * eMult;
 
             // ACC/EVA gốc chịu phẩm chất nhưng KHÔNG nhân hệ số cường hóa.
@@ -184,7 +187,7 @@ namespace HuyenLo.Probes.Economy
             }
 
             DescribeTinhHoa(def.equipSlot, out string th1Text, out string th2Text);
-            return new EvaluatedItemStats(hp, mp, atk, defStat, acc, eva, crit, speed, th1, th2, th1Text, th2Text);
+            return new EvaluatedItemStats(hp, mp, atk, atkPct, defStat, acc, eva, crit, speed, th1, th2, th1Text, th2Text);
         }
 
         public static EvaluatedCharacterStats EvaluateCharacter(
@@ -216,6 +219,7 @@ namespace HuyenLo.Probes.Economy
             acc += attrs.agi * 6f;
             eva += attrs.agi * 6f;
             float armorMovePct = 0f;
+            float totalAtkPct = 0f;
 
             if (equipped != null && catalog != null)
             {
@@ -229,6 +233,7 @@ namespace HuyenLo.Probes.Economy
                     hp += itemStats.hp;
                     mp += itemStats.mp;
                     atk += itemStats.atk;
+                    totalAtkPct += itemStats.atkPct;
                     def += itemStats.def;
                     acc += itemStats.acc;
                     eva += itemStats.eva;
@@ -236,6 +241,8 @@ namespace HuyenLo.Probes.Economy
                     armorMovePct += itemStats.moveSpeedPct;
                 }
             }
+            if (totalAtkPct > 0f)
+                atk *= 1f + totalAtkPct / 100f;
 
             bool passive = lv >= 5 && (playerClass == 1 || playerClass == 2);
             string passiveName = playerClass == 1 ? "Kiếm Cốt" : playerClass == 2 ? "Linh Mục" : "";

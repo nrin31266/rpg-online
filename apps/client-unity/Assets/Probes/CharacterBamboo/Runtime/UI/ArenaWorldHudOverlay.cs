@@ -243,9 +243,16 @@ namespace HuyenLo.Probes.UI
                     entry.label.text = npc.label;
                 }
                 bool talking = i == speakingNpc && Time.unscaledTime < speechEndsAt && !router.HasBlockingModal;
-                var bubble = entry.speech.transform.parent.gameObject;
+                var speechRect = (RectTransform)entry.speech.transform.parent;
+                var bubble = speechRect.gameObject;
                 if (bubble.activeSelf != talking) bubble.SetActive(talking);
-                if (talking && entry.speech.text != speechLine) entry.speech.text = speechLine;
+                if (talking)
+                {
+                    if (entry.speech.text != speechLine) entry.speech.text = speechLine;
+                    float maxOffset = Mathf.Max(0f, canvasSize.x * 0.5f - 130f);
+                    float clampedX = Mathf.Clamp(pos.x, -maxOffset, maxOffset);
+                    speechRect.anchoredPosition = new Vector2(clampedX - pos.x, 28f);
+                }
 
                 if (!mobFocusShown && i == router.FocusedNpcIndex && focusMarker != null && theme != null)
                 {
@@ -253,7 +260,7 @@ namespace HuyenLo.Probes.UI
                     bool pinned = router.IsNpcFocusPinned;
                     Sprite sp = pinned && theme.focusPinned != null ? theme.focusPinned : theme.focusAuto;
                     Vector2 sz = pinned && theme.focusPinned != null ? new Vector2(22f, 19f) : new Vector2(15f, 13f);
-                    ShowFocus(sp, sz, pos, talking ? 86f : 22f);
+                    ShowFocus(sp, sz, pos, talking ? 94f : 22f);
                 }
             }
 
@@ -445,7 +452,7 @@ namespace HuyenLo.Probes.UI
             speechBg.rectTransform.anchorMin = speechBg.rectTransform.anchorMax = new Vector2(0.5f, 0f);
             speechBg.rectTransform.pivot = new Vector2(0.5f, 0f);
             speechBg.rectTransform.anchoredPosition = new Vector2(0f, 28f);
-            speechBg.rectTransform.sizeDelta = new Vector2(242f, 56f);
+            speechBg.rectTransform.sizeDelta = new Vector2(242f, 64f);
             speechBg.raycastTarget = false;
             var tail = ArenaUiStyle.CreateRect("Tail", speechBg.transform).gameObject.AddComponent<Image>();
             tail.sprite = theme != null ? theme.tooltipTail : null;
@@ -457,6 +464,9 @@ namespace HuyenLo.Probes.UI
             tail.rectTransform.anchoredPosition = new Vector2(0f, 4f);
             tail.rectTransform.sizeDelta = new Vector2(22f, 18f);
             var speech = ArenaUiStyle.CreateText("Line", speechBg.transform, theme, "", 12f, ArenaUiStyle.TextPaper, TextAlignmentOptions.Center);
+            speech.enableAutoSizing = true;
+            speech.fontSizeMin = 10.5f;
+            speech.fontSizeMax = 12f;
             ArenaUiStyle.Stretch(speech.rectTransform, 10, 6, 10, 6);
             speechBg.gameObject.SetActive(false);
             root.gameObject.SetActive(false);

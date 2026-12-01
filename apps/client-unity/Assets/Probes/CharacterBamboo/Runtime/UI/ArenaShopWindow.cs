@@ -104,6 +104,7 @@ namespace HuyenLo.Probes.UI
             hlg.spacing = 12;
             hlg.childControlWidth = false;
             hlg.childControlHeight = true;
+            hlg.childForceExpandWidth = false;
 
             var scrollBg = ArenaUiStyle.CreateSlicedImage("GridBg", body, theme.hudSubpanel, 1.0f);
             scrollBg.rectTransform.sizeDelta = new Vector2(396, 0);
@@ -172,6 +173,8 @@ namespace HuyenLo.Probes.UI
             choicesLayout.spacing = 6f;
             choicesLayout.childControlHeight = false;
             choicesLayout.childControlWidth = false;
+            choicesLayout.childForceExpandWidth = false;
+            choicesLayout.childForceExpandHeight = false;
             choicesLayout.childAlignment = TextAnchor.MiddleLeft;
             oneButton = ArenaUiStyle.CreateButton("TradeOne", choices, theme, "Mua 1 [E]", 118, 34, 14f, () => ConfirmQuantity(1));
             oneLabel = oneButton.GetComponentInChildren<TMP_Text>();

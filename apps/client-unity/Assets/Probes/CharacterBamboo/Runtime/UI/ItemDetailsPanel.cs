@@ -41,7 +41,8 @@ namespace HuyenLo.Probes.UI
             int playerClass,
             bool isEquipped = false,
             string disabledReason = "",
-            int? previewNextEnhance = null)
+            int? previewNextEnhance = null,
+            bool showBuyPrice = false)
         {
             if (inst == null || def == null) { Clear(); return; }
             if (icon != null) { icon.sprite = def.icon; icon.enabled = def.icon != null; }
@@ -60,7 +61,7 @@ namespace HuyenLo.Probes.UI
             string tierStr = def.tier > 0 ? $"Bậc {EnhancementRules.TierRoman(def.tier)}" : "Nhập môn";
             string slotStr = def.IsEquipment ? EquipmentStatEvaluator.SlotDisplayName(def.equipSlot) : CategoryLabel(def.category);
             string rarityStr = def.IsEquipment ? $" · {EquipmentStatEvaluator.RarityName(inst.rarity)}" : "";
-            string reqLv = def.requiredLevel > 1 ? $" · Cấp yêu cầu: {def.requiredLevel}" : "";
+            string reqLv = def.requiredLevel > 1 ? $" · Cấp: {def.requiredLevel}" : "";
             if (metaText != null)
                 metaText.text = $"{slotStr} · {tierStr}{rarityStr}{reqLv}";
 
@@ -72,28 +73,33 @@ namespace HuyenLo.Probes.UI
                 {
                     var next = EquipmentStatEvaluator.EvaluateItem(def, inst.rarity, nextEnh);
                     lines.Add($"<b>Cường hóa: +{inst.enhanceLevel} -> +{nextEnh}</b>");
-                    AppendCompareLine(lines, "Máu tối đa", cur.hp, next.hp, "#9c1b18");
-                    AppendCompareLine(lines, "Linh lực tối đa", cur.mp, next.mp, "#144d8f");
-                    AppendCompareLine(lines, "Công kích", cur.atk, next.atk, "#8c3d04");
+                    AppendCompareLine(lines, "Máu", cur.hp, next.hp, "#9c1b18");
+                    AppendCompareLine(lines, "Linh lực", cur.mp, next.mp, "#144d8f");
+                    AppendCompareLine(lines, "Tấn công", cur.atk, next.atk, "#8c3d04");
+                    if (cur.atkPct > 0 || next.atkPct > 0)
+                        lines.Add(next.atkPct > cur.atkPct
+                            ? $"<color=#8c3d04>Tấn công: +{cur.atkPct:0.#}% -> +{next.atkPct:0.#}%</color>"
+                            : $"<color=#8c3d04>Tấn công: +{cur.atkPct:0.#}%</color>");
                     AppendCompareLine(lines, "Phòng thủ", cur.def, next.def, "#165928");
                     AppendCompareLine(lines, "Chính xác", cur.acc, next.acc, "#115252");
                     AppendCompareLine(lines, "Né tránh", cur.eva, next.eva, "#115252");
                     if (cur.critPct > 0 || next.critPct > 0)
                         lines.Add($"<color=#734700>Chí mạng: +{cur.critPct:0.#}% -> +{next.critPct:0.#}%</color>");
                     if (cur.moveSpeedPct > 0)
-                        lines.Add($"<color=#115252>Tốc độ di chuyển: +{cur.moveSpeedPct:0.#}%</color>");
+                        lines.Add($"<color=#115252>Tốc chạy: +{cur.moveSpeedPct:0.#}%</color>");
                     AddTinhHoaDetails(lines, next, def);
                 }
                 else
                 {
-                    if (cur.hp > 0) lines.Add($"<color=#9c1b18>Máu tối đa: {ArenaUiStyle.FormatSigned(cur.hp)}</color>");
-                    if (cur.mp > 0) lines.Add($"<color=#144d8f>Linh lực tối đa: {ArenaUiStyle.FormatSigned(cur.mp)}</color>");
-                    if (cur.atk > 0) lines.Add($"<color=#8c3d04>Công kích: {ArenaUiStyle.FormatSigned(cur.atk)}</color>");
+                    if (cur.hp > 0) lines.Add($"<color=#9c1b18>Máu: {ArenaUiStyle.FormatSigned(cur.hp)}</color>");
+                    if (cur.mp > 0) lines.Add($"<color=#144d8f>Linh lực: {ArenaUiStyle.FormatSigned(cur.mp)}</color>");
+                    if (cur.atk > 0) lines.Add($"<color=#8c3d04>Tấn công: {ArenaUiStyle.FormatSigned(cur.atk)}</color>");
+                    if (cur.atkPct > 0) lines.Add($"<color=#8c3d04>Tấn công: +{cur.atkPct:0.#}%</color>");
                     if (cur.def > 0) lines.Add($"<color=#165928>Phòng thủ: {ArenaUiStyle.FormatSigned(cur.def)}</color>");
                     if (cur.acc > 0) lines.Add($"<color=#115252>Chính xác: {ArenaUiStyle.FormatSigned(cur.acc)}</color>");
                     if (cur.eva > 0) lines.Add($"<color=#115252>Né tránh: {ArenaUiStyle.FormatSigned(cur.eva)}</color>");
                     if (cur.critPct > 0) lines.Add($"<color=#734700>Chí mạng: +{cur.critPct:0.#}%</color>");
-                    if (cur.moveSpeedPct > 0) lines.Add($"<color=#115252>Tốc độ di chuyển: +{cur.moveSpeedPct:0.#}%</color>");
+                    if (cur.moveSpeedPct > 0) lines.Add($"<color=#115252>Tốc chạy: +{cur.moveSpeedPct:0.#}%</color>");
                     AddTinhHoaDetails(lines, cur, def);
                 }
             }
@@ -104,7 +110,12 @@ namespace HuyenLo.Probes.UI
                 lines.Add($"<i><color=#4a3b2e>{def.description}</color></i>");
             }
             if (inst.binding != ItemBinding.None) lines.Add("<color=#7a1c1c>Ràng buộc nhiệm vụ (không bán/chuyển giao)</color>");
-            if (def.canSell && def.sellPriceCommon > 0)
+            if (showBuyPrice && def.buyPrice > 0)
+            {
+                string openNote = def.priceStatus == PriceStatus.ProbeOpenEstimate ? " (Giá thử)" : "";
+                lines.Add($"<color=#6e4800>Giá mua: {def.buyPrice:N0} Vàng{openNote}</color>");
+            }
+            else if (def.canSell && def.sellPriceCommon > 0)
             {
                 int sellVal = EquipmentStatEvaluator.ComputeSellPrice(def, inst.rarity);
                 string openNote = def.priceStatus == PriceStatus.ProbeOpenEstimate ? " (Giá thử)" : "";
@@ -133,7 +144,7 @@ namespace HuyenLo.Probes.UI
         {
             if (def == null) { Clear(); return; }
             var fake = new ItemInstance { templateId = def.id, quantity = 1, rarity = ItemRarity.Common, enhanceLevel = 0 };
-            ShowInstance(fake, def, playerLevel, playerClass, false, disabledReason, null);
+            ShowInstance(fake, def, playerLevel, playerClass, false, disabledReason, null, showBuyPrice: true);
         }
 
         public void ShowCustomDetails(Sprite customIcon, string title, string meta, string body, string statusReason = "")
@@ -218,6 +229,7 @@ namespace HuyenLo.Probes.UI
             hlg.childControlWidth = true;
             hlg.childControlHeight = false;
             hlg.childForceExpandWidth = false;
+            hlg.childForceExpandHeight = false;
 
             var iconBox = ArenaUiStyle.CreateSlicedImage("IconBox", header, theme != null ? theme.slotItem : null, 1f);
             iconBox.rectTransform.sizeDelta = new Vector2(68, 68);
@@ -242,6 +254,7 @@ namespace HuyenLo.Probes.UI
             tVlg.childControlWidth = true;
             tVlg.childControlHeight = false;
             tVlg.childForceExpandWidth = true;
+            tVlg.childForceExpandHeight = false;
             var titleTxt = ArenaUiStyle.CreateText("Title", titleCol, theme, "Chưa chọn", 16f, ArenaUiStyle.TextPaper, bold: true);
             titleTxt.enableAutoSizing = true;
             titleTxt.fontSizeMin = 12f; titleTxt.fontSizeMax = 16.5f;
@@ -253,10 +266,10 @@ namespace HuyenLo.Probes.UI
 
             var divider = ArenaUiStyle.CreateRect("Divider", panelImg.transform).gameObject.AddComponent<Image>();
             divider.sprite = theme != null ? theme.divider : null;
-            divider.preserveAspect = true;
+            divider.preserveAspect = false;
             divider.rectTransform.sizeDelta = new Vector2(0, 14);
             var divLe = divider.gameObject.AddComponent<LayoutElement>();
-            divLe.minHeight = 14; divLe.preferredHeight = 14;
+            divLe.minHeight = 14; divLe.preferredHeight = 14; divLe.flexibleHeight = 0f;
 
             // Scrollable body so long descriptions / stats never collide with bottom frame
             var bodyTxt = ArenaUiStyle.CreateTextScroller("BodyScroll", panelImg.transform, theme, ArenaUiStyle.TextPaper, out var bodySr);

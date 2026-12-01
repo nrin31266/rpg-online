@@ -124,6 +124,7 @@ namespace HuyenLo.Probes.Economy
         public float baseHp;
         public float baseMp;
         public float baseAtk;
+        public float baseAtkPct;
         public float baseDef;
         public float baseAcc;
         public float baseEva;

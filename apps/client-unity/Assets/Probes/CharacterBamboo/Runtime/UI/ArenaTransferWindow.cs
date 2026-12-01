@@ -21,7 +21,7 @@ namespace HuyenLo.Probes.UI
         private readonly List<ItemInstance> gearItems = new List<ItemInstance>();
         private TMP_Text summaryText;
         private ScrollRect summaryScroll;
-        private GameObject costRow;
+        private Image costGoldIcon;
         private Image costStoneIcon;
         private TMP_Text costGoldText;
         private TMP_Text costStoneText;
@@ -61,26 +61,41 @@ namespace HuyenLo.Probes.UI
             topBar.anchoredPosition = new Vector2(0, -36);
             topBar.sizeDelta = new Vector2(-40, 32);
             var topHlg = topBar.gameObject.AddComponent<HorizontalLayoutGroup>();
-            topHlg.spacing = 8;
+            topHlg.spacing = 18;
             topHlg.childAlignment = TextAnchor.MiddleLeft;
-            topHlg.childControlWidth = false;
-            topHlg.childControlHeight = false;
+            topHlg.childControlWidth = true;
+            topHlg.childControlHeight = true;
+            topHlg.childForceExpandWidth = false;
+            topHlg.childForceExpandHeight = false;
 
-            ArenaUiStyle.CreateButton("BackEnhance", topBar, theme, "Cường hóa", 124, 28, 13f, () => router.OpenEnhance());
-            topStoneIcon = ArenaUiStyle.CreateRect("StoneIcon", topBar).gameObject.AddComponent<Image>();
-            topStoneIcon.preserveAspect = true;
-            topStoneIcon.raycastTarget = false;
-            topStoneIcon.rectTransform.sizeDelta = new Vector2(20, 20);
-            stoneCountText = ArenaUiStyle.CreateText("StoneCount", topBar, theme, "0", 14f, ArenaUiStyle.TextLight, TextAlignmentOptions.MidlineLeft, bold: true);
-            stoneCountText.rectTransform.sizeDelta = new Vector2(90, 28);
+            var backEnhanceBtn = ArenaUiStyle.CreateButton("BackEnhance", topBar, theme, "Cường hóa", 124, 28, 13f, () => router.OpenEnhance());
+            var beLe = backEnhanceBtn.gameObject.AddComponent<LayoutElement>();
+            beLe.minWidth = beLe.preferredWidth = 124f;
+            beLe.minHeight = beLe.preferredHeight = 28f;
 
-            var goldIcon = ArenaUiStyle.CreateRect("GoldIcon", topBar).gameObject.AddComponent<Image>();
-            goldIcon.sprite = theme.goldIcon;
-            goldIcon.preserveAspect = true;
-            goldIcon.raycastTarget = false;
-            goldIcon.rectTransform.sizeDelta = new Vector2(20, 20);
-            goldText = ArenaUiStyle.CreateText("GoldText", topBar, theme, "0", 14f, ArenaUiStyle.TextGold, TextAlignmentOptions.MidlineLeft, bold: true);
-            goldText.rectTransform.sizeDelta = new Vector2(180, 28);
+            var stonePill = ArenaUiStyle.CreateRect("StonePill", topBar);
+            stonePill.sizeDelta = new Vector2(96, 28);
+            var spHlg = stonePill.gameObject.AddComponent<HorizontalLayoutGroup>();
+            spHlg.spacing = 4; spHlg.childAlignment = TextAnchor.MiddleLeft;
+            spHlg.childControlWidth = true; spHlg.childControlHeight = true;
+            spHlg.childForceExpandWidth = false; spHlg.childForceExpandHeight = false;
+            topStoneIcon = ArenaUiStyle.CreateRect("StoneIcon", stonePill).gameObject.AddComponent<Image>();
+            topStoneIcon.preserveAspect = true; topStoneIcon.raycastTarget = false;
+            var tsLe = topStoneIcon.gameObject.AddComponent<LayoutElement>(); tsLe.minWidth = tsLe.preferredWidth = 20; tsLe.minHeight = tsLe.preferredHeight = 20;
+            stoneCountText = ArenaUiStyle.CreateText("StoneCount", stonePill, theme, "0", 14f, ArenaUiStyle.TextLight, TextAlignmentOptions.MidlineLeft, bold: true);
+            stoneCountText.gameObject.AddComponent<LayoutElement>().minHeight = 24;
+
+            var goldPill = ArenaUiStyle.CreateRect("GoldPill", topBar);
+            goldPill.sizeDelta = new Vector2(120, 28);
+            var gpHlg = goldPill.gameObject.AddComponent<HorizontalLayoutGroup>();
+            gpHlg.spacing = 4; gpHlg.childAlignment = TextAnchor.MiddleLeft;
+            gpHlg.childControlWidth = true; gpHlg.childControlHeight = true;
+            gpHlg.childForceExpandWidth = false; gpHlg.childForceExpandHeight = false;
+            var goldIcon = ArenaUiStyle.CreateRect("GoldIcon", goldPill).gameObject.AddComponent<Image>();
+            goldIcon.sprite = theme.goldIcon; goldIcon.preserveAspect = true; goldIcon.raycastTarget = false;
+            var tgLe = goldIcon.gameObject.AddComponent<LayoutElement>(); tgLe.minWidth = tgLe.preferredWidth = 20; tgLe.minHeight = tgLe.preferredHeight = 20;
+            goldText = ArenaUiStyle.CreateText("GoldText", goldPill, theme, "0", 14f, ArenaUiStyle.TextGold, TextAlignmentOptions.MidlineLeft, bold: true);
+            goldText.gameObject.AddComponent<LayoutElement>().minHeight = 24;
 
             var body = ArenaUiStyle.CreateRect("Body", bg.transform);
             ArenaUiStyle.Stretch(body, 20, 18, 20, 74);
@@ -88,6 +103,7 @@ namespace HuyenLo.Probes.UI
             hlg.spacing = 12;
             hlg.childControlWidth = false;
             hlg.childControlHeight = true;
+            hlg.childForceExpandWidth = false;
 
             // Left: Full-height equipment grid (matching EnhanceWindow)
             var scrollBg = ArenaUiStyle.CreateSlicedImage("GridBg", body, theme.hudSubpanel, 1.0f);
@@ -141,14 +157,16 @@ namespace HuyenLo.Probes.UI
             rVlg.spacing = 8; rVlg.childControlWidth = true; rVlg.childControlHeight = true; rVlg.childForceExpandHeight = false;
 
             var pairBox = ArenaUiStyle.CreateSlicedImage("PairBox", rightCol, theme.hudSubpanel, 1.0f);
-            pairBox.rectTransform.sizeDelta = new Vector2(312, 88);
-            var pbLe = pairBox.gameObject.AddComponent<LayoutElement>(); pbLe.minHeight = 88; pbLe.preferredHeight = 88;
+            pairBox.rectTransform.sizeDelta = new Vector2(312, 84);
+            var pbLe = pairBox.gameObject.AddComponent<LayoutElement>(); pbLe.minHeight = 84; pbLe.preferredHeight = 84; pbLe.flexibleHeight = 0f;
             var pairHlg = pairBox.gameObject.AddComponent<HorizontalLayoutGroup>();
             pairHlg.spacing = 8;
             pairHlg.padding = new RectOffset(8, 8, 6, 6);
             pairHlg.childAlignment = TextAnchor.MiddleCenter;
             pairHlg.childControlWidth = false;
             pairHlg.childControlHeight = false;
+            pairHlg.childForceExpandWidth = false;
+            pairHlg.childForceExpandHeight = false;
 
             var srcLabel = ArenaUiStyle.CreateText("SrcLbl", pairBox.transform, theme, "Nguồn\n(hủy)", 11.5f, ArenaUiStyle.TextLight, TextAlignmentOptions.Right, bold: true);
             srcLabel.rectTransform.sizeDelta = new Vector2(54, 48);
@@ -181,24 +199,37 @@ namespace HuyenLo.Probes.UI
             sumLe.flexibleHeight = 1f;
             sumLe.minHeight = 120f;
 
-            costRow = ArenaUiStyle.CreateRect("CostIcons", infoBox.transform).gameObject;
-            costRow.AddComponent<LayoutElement>().preferredHeight = 24f;
+            var costRow = ArenaUiStyle.CreateRect("CostIcons", infoBox.transform).gameObject;
+            var crLe = costRow.AddComponent<LayoutElement>(); crLe.minHeight = 22f; crLe.preferredHeight = 22f; crLe.flexibleHeight = 0f;
             var crHlg = costRow.AddComponent<HorizontalLayoutGroup>();
-            crHlg.spacing = 8;
+            crHlg.spacing = 16;
             crHlg.childAlignment = TextAnchor.MiddleLeft;
-            crHlg.childControlWidth = false;
-            crHlg.childControlHeight = false;
-            var cGoldIcon = ArenaUiStyle.CreateRect("CostGoldIcon", costRow.transform).gameObject.AddComponent<Image>();
-            cGoldIcon.sprite = theme.goldIcon; cGoldIcon.preserveAspect = true; cGoldIcon.raycastTarget = false;
-            cGoldIcon.rectTransform.sizeDelta = new Vector2(16, 16);
-            costGoldText = ArenaUiStyle.CreateText("CostGoldText", costRow.transform, theme, "0", 13f, ArenaUiStyle.TextGold, TextAlignmentOptions.MidlineLeft, bold: true);
-            costGoldText.rectTransform.sizeDelta = new Vector2(96, 20);
-            costStoneIcon = ArenaUiStyle.CreateRect("CostStoneIcon", costRow.transform).gameObject.AddComponent<Image>();
+            crHlg.childControlWidth = true;
+            crHlg.childControlHeight = true;
+            crHlg.childForceExpandWidth = false;
+            crHlg.childForceExpandHeight = false;
+
+            var costGoldGroup = ArenaUiStyle.CreateRect("CostGoldGroup", costRow.transform);
+            var cggHlg = costGoldGroup.gameObject.AddComponent<HorizontalLayoutGroup>();
+            cggHlg.spacing = 4; cggHlg.childAlignment = TextAnchor.MiddleLeft;
+            cggHlg.childControlWidth = true; cggHlg.childControlHeight = true;
+            cggHlg.childForceExpandWidth = false; cggHlg.childForceExpandHeight = false;
+            costGoldIcon = ArenaUiStyle.CreateRect("CostGoldIcon", costGoldGroup).gameObject.AddComponent<Image>();
+            costGoldIcon.sprite = theme.goldIcon; costGoldIcon.preserveAspect = true; costGoldIcon.raycastTarget = false;
+            var cgLe = costGoldIcon.gameObject.AddComponent<LayoutElement>(); cgLe.minWidth = cgLe.preferredWidth = 16; cgLe.minHeight = cgLe.preferredHeight = 16;
+            costGoldText = ArenaUiStyle.CreateText("CostGoldText", costGoldGroup, theme, "", 13f, ArenaUiStyle.TextGold, TextAlignmentOptions.MidlineLeft, bold: true);
+            costGoldText.gameObject.AddComponent<LayoutElement>().minHeight = 20;
+
+            var costStoneGroup = ArenaUiStyle.CreateRect("CostStoneGroup", costRow.transform);
+            var csgHlg = costStoneGroup.gameObject.AddComponent<HorizontalLayoutGroup>();
+            csgHlg.spacing = 4; csgHlg.childAlignment = TextAnchor.MiddleLeft;
+            csgHlg.childControlWidth = true; csgHlg.childControlHeight = true;
+            csgHlg.childForceExpandWidth = false; csgHlg.childForceExpandHeight = false;
+            costStoneIcon = ArenaUiStyle.CreateRect("CostStoneIcon", costStoneGroup).gameObject.AddComponent<Image>();
             costStoneIcon.preserveAspect = true; costStoneIcon.raycastTarget = false;
-            costStoneIcon.rectTransform.sizeDelta = new Vector2(16, 16);
-            costStoneText = ArenaUiStyle.CreateText("CostStoneText", costRow.transform, theme, "0/0", 13f, ArenaUiStyle.TextLight, TextAlignmentOptions.MidlineLeft, bold: true);
-            costStoneText.rectTransform.sizeDelta = new Vector2(88, 20);
-            costRow.SetActive(false);
+            var csLe = costStoneIcon.gameObject.AddComponent<LayoutElement>(); csLe.minWidth = csLe.preferredWidth = 16; csLe.minHeight = csLe.preferredHeight = 16;
+            costStoneText = ArenaUiStyle.CreateText("CostStoneText", costStoneGroup, theme, "", 13f, ArenaUiStyle.TextLight, TextAlignmentOptions.MidlineLeft, bold: true);
+            costStoneText.gameObject.AddComponent<LayoutElement>().minHeight = 20;
 
             var commands = ArenaUiStyle.CreateWindowCommands(bg.rectTransform);
             confirmBtn = ArenaUiStyle.CreateWindowCommand("ConfirmTransfer", commands, theme, "Chuyển cấp [E]", 168f, false, OnConfirm);
@@ -217,7 +248,7 @@ namespace HuyenLo.Probes.UI
             var stoneDef = econ.Catalog.Get(EnhancementRules.EnhanceStoneTemplateId);
             var stoneSprite = stoneDef != null ? stoneDef.icon : null;
             if (topStoneIcon != null) { topStoneIcon.sprite = stoneSprite; topStoneIcon.enabled = stoneSprite != null; }
-            if (costStoneIcon != null) { costStoneIcon.sprite = stoneSprite; costStoneIcon.enabled = stoneSprite != null; }
+            if (costStoneIcon != null) costStoneIcon.sprite = stoneSprite;
             goldText.text = $"{econ.Gold:N0}";
             stoneCountText.text = stones.ToString();
 
@@ -282,9 +313,13 @@ namespace HuyenLo.Probes.UI
                         $"<b><color=#ffe3a2>{dstDef.displayName}: +{dstInst.enhanceLevel} -> +{nextEnh}</color></b>",
                         ""
                     };
-                    AppendDelta(lines, "Máu tối đa", cur.hp, next.hp, "#ff9994");
-                    AppendDelta(lines, "Linh lực tối đa", cur.mp, next.mp, "#78beff");
-                    AppendDelta(lines, "Công kích", cur.atk, next.atk, "#ffbd73");
+                    AppendDelta(lines, "Máu", cur.hp, next.hp, "#ff9994");
+                    AppendDelta(lines, "Linh lực", cur.mp, next.mp, "#78beff");
+                    AppendDelta(lines, "Tấn công", cur.atk, next.atk, "#ffbd73");
+                    if (cur.atkPct > 0 || next.atkPct > 0)
+                        lines.Add(next.atkPct > cur.atkPct
+                            ? $"<color=#ffbd73>Tấn công: +{cur.atkPct:0.#}% -> +{next.atkPct:0.#}%</color>"
+                            : $"<color=#ffbd73>Tấn công: +{cur.atkPct:0.#}%</color>");
                     AppendDelta(lines, "Phòng thủ", cur.def, next.def, "#7ee39b");
                     AppendDelta(lines, "Chính xác", cur.acc, next.acc, "#7de2e2");
                     AppendDelta(lines, "Né tránh", cur.eva, next.eva, "#7de2e2");
@@ -298,15 +333,19 @@ namespace HuyenLo.Probes.UI
                     lines.Add($"<color=#b8b0a6>Nguồn tiêu hủy: {srcDef.displayName} (+{srcInst.enhanceLevel})</color>");
                     summaryText.text = string.Join("\n", lines);
 
-                    costRow.SetActive(true);
+                    costGoldIcon.enabled = router.Theme.goldIcon != null;
+                    costStoneIcon.enabled = stoneCost > 0 && stoneSprite != null;
                     string gCol = econ.Gold >= goldCost ? "#FFE07A" : "#FF7366";
                     string sCol = stones >= stoneCost ? "#E6F0C2" : "#FF7366";
                     costGoldText.text = $"<color={gCol}>{goldCost:N0}</color>";
-                    costStoneText.text = $"<color={sCol}>{stones}/{stoneCost}</color>";
+                    costStoneText.text = stoneCost > 0 ? $"<color={sCol}>{stones}/{stoneCost}</color>" : "";
                 }
                 else
                 {
-                    costRow.SetActive(false);
+                    costGoldIcon.enabled = false;
+                    costStoneIcon.enabled = false;
+                    costGoldText.text = "";
+                    costStoneText.text = "";
                     summaryText.text =
                         $"<color=#FF7366><b>Không thể chuyển cấp</b>\n{reason}</color>\n\n" +
                         "Cùng ô trang bị (Vũ khí cùng phái) · Cấm I -> III\n" +
@@ -316,7 +355,10 @@ namespace HuyenLo.Probes.UI
             else
             {
                 confirmBtn.interactable = false;
-                costRow.SetActive(false);
+                costGoldIcon.enabled = false;
+                costStoneIcon.enabled = false;
+                costGoldText.text = "";
+                costStoneText.text = "";
                 var show = srcInst ?? dstInst;
                 var showDef = show != null ? econ.Catalog.Get(show.templateId) : null;
                 string head = show != null

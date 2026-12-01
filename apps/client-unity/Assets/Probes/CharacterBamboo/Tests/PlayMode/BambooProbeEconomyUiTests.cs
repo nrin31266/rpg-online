@@ -84,6 +84,18 @@ namespace HuyenLo.ProbeTests
             Assert.AreEqual("Linh Mục", bowStats.passiveName);
             Assert.AreEqual(rawBase.rawMp * 1.10f, bowStats.rawMp, 0.01f);
             Assert.AreEqual(rawBase.rawAcc * 1.08f, bowStats.rawAcc, 0.01f);
+
+            // Weapon +% ATK bonus scales item stats and multiplies total character ATK
+            var tranMa = economy.Catalog.Get("wpn_kiem_2_tran_ma");
+            Assert.IsNotNull(tranMa);
+            var tranMaStats = EquipmentStatEvaluator.EvaluateItem(tranMa, ItemRarity.Common, 0);
+            Assert.AreEqual(15f, tranMaStats.atkPct, 0.01f);
+            var withWeapon = new System.Collections.Generic.Dictionary<EquipmentSlot, ItemInstance>
+            {
+                [EquipmentSlot.Weapon] = new ItemInstance { templateId = tranMa.id, quantity = 1, rarity = ItemRarity.Common, enhanceLevel = 0 }
+            };
+            var charWithWpn = EquipmentStatEvaluator.EvaluateCharacter(20, 1, 5, default, withWeapon, economy.Catalog);
+            Assert.AreEqual((rawBase.rawAtk + tranMaStats.atk) * (1f + tranMaStats.atkPct / 100f), charWithWpn.rawAtk, 0.01f);
         }
 
         [Test]
@@ -329,10 +341,10 @@ namespace HuyenLo.ProbeTests
             Assert.AreEqual(1800f, economy.FoodRemainingSeconds);
             Assert.AreEqual("food_3_linh_thao_phan", economy.ActiveFoodTemplateId);
             float tick = combat.Clock + ArenaEconomySession.FoodTickIntervalSeconds;
-            for (int i = 0; i < 50 && combat.Clock < tick + Time.fixedDeltaTime; i++)
+            for (int i = 0; i < 75 && combat.Clock < tick + Time.fixedDeltaTime; i++)
                 yield return new WaitForFixedUpdate();
-            Assert.AreEqual(85, combat.PlayerHP);
-            Assert.AreEqual(38, combat.PlayerMP);
+            Assert.AreEqual(73, combat.PlayerHP);
+            Assert.AreEqual(20, combat.PlayerMP);
         }
 
         [UnityTest]
@@ -879,6 +891,14 @@ namespace HuyenLo.ProbeTests
             input.SendMessage("OnApplicationFocus", true);
             try
             {
+                // 0. Default dev starter kit populates gold, stones, gear, food and non-shop showcase items
+                Assert.GreaterOrEqual(economy.Gold, 100000);
+                Assert.GreaterOrEqual(economy.Bag.CountTemplate(EnhancementRules.EnhanceStoneTemplateId), 100);
+                Assert.Greater(economy.Bag.CountTemplate("food_3_linh_thao_phan"), 0);
+                Assert.Greater(economy.Bag.CountTemplate("wpn_kiem_3_huyen_diem"), 0);
+                Assert.Greater(economy.Bag.CountTemplate("ingot_kim_nguyen_bao"), 0);
+                Assert.AreEqual(6, economy.Equipped.Count);
+
                 combat.SetPlayerClass(1);
                 combat.AcquireMode = BambooProbeCombatSession.FocusAcquireMode.AutoProximity;
 
@@ -889,12 +909,36 @@ namespace HuyenLo.ProbeTests
                 yield return new WaitForFixedUpdate();
                 yield return null;
                 Assert.AreEqual((int)NpcId.BachLuyen, uiRouter.FocusedNpcIndex);
+                Assert.IsFalse(uiRouter.IsNpcFocusPinned);
                 Assert.AreEqual(-1, combat.Focus);
 
-                // 2. Enter interacts with focused NPC instead of opening Chat; H opens Chat
+                // 2. Enter interacts with focused NPC without force-pinning it; H opens Chat
                 InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Enter));
                 yield return null;
                 Assert.AreEqual(ArenaModalKind.NpcDialogue, uiRouter.TopModal);
+                Assert.IsFalse(uiRouter.IsNpcFocusPinned, "Opening NPC dialogue via E/Enter must not force-pin the NPC.");
+                uiRouter.CloseAllModals();
+                yield return null;
+
+                // Verify Enhance CostBox stays compact and Shop Buy shows "Giá mua" & "Tấn công"
+                uiRouter.OpenEnhance();
+                yield return null;
+                var costBoxRt = uiRouter.GetComponentInChildren<ArenaEnhanceWindow>(false)
+                    .GetComponentsInChildren<RectTransform>(true).First(r => r.name == "CostBox");
+                Canvas.ForceUpdateCanvases();
+                Assert.LessOrEqual(costBoxRt.rect.height, 80f, "Enhance CostBox must stay compact instead of eating half the right panel.");
+                uiRouter.CloseAllModals();
+                yield return null;
+
+                uiRouter.OpenShop(NpcId.BachLuyen);
+                yield return null;
+                var firstShopSlot = uiRouter.GetComponentsInChildren<ItemSlotView>(false).First(s => s.name == "ShopSlot_0");
+                firstShopSlot.button.onClick.Invoke();
+                yield return null;
+                var detailsBody = uiRouter.GetComponentInChildren<ArenaShopWindow>(false)
+                    .GetComponentInChildren<ItemDetailsPanel>(false).bodyText.text;
+                Assert.IsTrue(detailsBody.Contains("Giá mua:"), "Shop buy tab must display buy price.");
+                Assert.IsTrue(detailsBody.Contains("Tấn công:") && !detailsBody.Contains("Công kích:"), "Details must use concise 'Tấn công' label.");
                 uiRouter.CloseAllModals();
                 yield return null;
 

@@ -144,6 +144,8 @@ namespace HuyenLo.Probes.UI
             navigation.spacing = 8f;
             navigation.childControlWidth = false;
             navigation.childControlHeight = false;
+            navigation.childForceExpandWidth = false;
+            navigation.childForceExpandHeight = false;
             ArenaUiStyle.CreateButton("InventoryQuest", shortcuts, theme, "Nhiệm vụ [Q]", 132, 30, 13f,
                 () => router.OpenUtility(UtilityPopoverKind.Quest, returnToInventory: true));
             ArenaUiStyle.CreateButton("InventoryJourney", shortcuts, theme, "Hành trình [J]", 132, 30, 13f,
@@ -190,6 +192,7 @@ namespace HuyenLo.Probes.UI
             var lVlg = leftCol.gameObject.AddComponent<VerticalLayoutGroup>();
             lVlg.spacing = 2; lVlg.childAlignment = TextAnchor.MiddleCenter;
             lVlg.childControlWidth = false; lVlg.childControlHeight = false;
+            lVlg.childForceExpandWidth = false; lVlg.childForceExpandHeight = false;
 
             var rightCol = ArenaUiStyle.CreateRect("Right3", equipRow);
             rightCol.anchorMin = new Vector2(1, 0); rightCol.anchorMax = new Vector2(1, 1);
@@ -199,6 +202,7 @@ namespace HuyenLo.Probes.UI
             var rVlg = rightCol.gameObject.AddComponent<VerticalLayoutGroup>();
             rVlg.spacing = 2; rVlg.childAlignment = TextAnchor.MiddleCenter;
             rVlg.childControlWidth = false; rVlg.childControlHeight = false;
+            rVlg.childForceExpandWidth = false; rVlg.childForceExpandHeight = false;
 
             Sprite[] glyphs =
             {
@@ -345,16 +349,22 @@ namespace HuyenLo.Probes.UI
             bagHeaderText.rectTransform.anchorMin = new Vector2(0, 0); bagHeaderText.rectTransform.anchorMax = new Vector2(0.58f, 1);
             ArenaUiStyle.Stretch(bagHeaderText.rectTransform, 4, 0, 0, 0);
 
-            var goldIcon = ArenaUiStyle.CreateRect("GoldIcon", topBar).gameObject.AddComponent<Image>();
+            var goldPill = ArenaUiStyle.CreateRect("GoldPill", topBar);
+            goldPill.anchorMin = goldPill.anchorMax = new Vector2(1f, 0.5f);
+            goldPill.pivot = new Vector2(1f, 0.5f);
+            goldPill.anchoredPosition = new Vector2(-4f, 0f);
+            goldPill.sizeDelta = new Vector2(140f, 28f);
+            var gHlg = goldPill.gameObject.AddComponent<HorizontalLayoutGroup>();
+            gHlg.spacing = 4f; gHlg.childAlignment = TextAnchor.MiddleRight;
+            gHlg.childControlWidth = true; gHlg.childControlHeight = false;
+            gHlg.childForceExpandWidth = false; gHlg.childForceExpandHeight = false;
+            var goldIcon = ArenaUiStyle.CreateRect("GoldIcon", goldPill).gameObject.AddComponent<Image>();
             goldIcon.sprite = theme.goldIcon;
-            goldIcon.rectTransform.anchorMin = goldIcon.rectTransform.anchorMax = new Vector2(1f, 0.5f);
-            goldIcon.rectTransform.pivot = new Vector2(1f, 0.5f);
-            goldIcon.rectTransform.anchoredPosition = new Vector2(-92, 0);
-            goldIcon.rectTransform.sizeDelta = new Vector2(20, 20);
-
-            goldText = ArenaUiStyle.CreateText("GoldValue", topBar, theme, "0", 14f, ArenaUiStyle.TextGold, TextAlignmentOptions.MidlineRight, bold: true);
-            goldText.rectTransform.anchorMin = new Vector2(0.55f, 0); goldText.rectTransform.anchorMax = new Vector2(1f, 1);
-            ArenaUiStyle.Stretch(goldText.rectTransform, 0, 0, 4, 0);
+            goldIcon.preserveAspect = true;
+            goldIcon.raycastTarget = false;
+            var gIconLe = goldIcon.gameObject.AddComponent<LayoutElement>(); gIconLe.minWidth = gIconLe.preferredWidth = 18f; gIconLe.minHeight = gIconLe.preferredHeight = 18f;
+            goldText = ArenaUiStyle.CreateText("GoldValue", goldPill, theme, "0", 14f, ArenaUiStyle.TextGold, TextAlignmentOptions.MidlineRight, bold: true);
+            goldText.gameObject.AddComponent<LayoutElement>().minHeight = 24f;
 
             var scrollBg = ArenaUiStyle.CreateSlicedImage("BagScrollBg", col, theme.hudSubpanel, 1.0f);
             ArenaUiStyle.Stretch(scrollBg.rectTransform, 0, 0, 0, 36);
@@ -526,16 +536,18 @@ namespace HuyenLo.Probes.UI
 
             var s = econ.CurrentStats;
             string clsName = combat.PlayerClass == 0 ? "Tân Lữ" : combat.PlayerClass == 1 ? "Kiếm" : "Cung";
-            string passiveLine = s.hasPassiveLv5 ? $"\n<color=#ffe3a2>Nội tại Lv5:</color> {s.passiveName}" : "";
+            string passiveLv13 = combat.PlayerLevel >= 13 && combat.PlayerClass is 1 or 2
+                ? (combat.PlayerClass == 1 ? ", Kiếm Ý" : ", Xuyên Dương") : "";
+            string passiveLine = s.hasPassiveLv5 ? $"\n<color=#ffe3a2>Nội tại:</color> {s.passiveName}{passiveLv13}" : "";
             if (summaryStatsText != null)
             {
                 summaryStatsText.text =
                     $"<b>Cấp {combat.PlayerLevel} · Phái {clsName}</b>\n" +
                     $"<color=#ff8580>Máu:</color> {combat.PlayerHP}/{s.MaxHp} · <color=#70b8ff>Linh lực:</color> {combat.PlayerMP}/{s.MaxMp}\n" +
-                    $"<color=#ffb36b>Công kích:</color> {s.Attack} · <color=#7ee39b>Phòng thủ:</color> {s.Defense}\n" +
+                    $"<color=#ffb36b>Tấn công:</color> {s.Attack} · <color=#7ee39b>Phòng thủ:</color> {s.Defense}\n" +
                     $"<color=#7de2e2>Chính xác:</color> {s.Accuracy} · <color=#7de2e2>Né tránh:</color> {s.Evasion}\n" +
-                    $"<color=#ffe07a>Chí mạng:</color> {s.critPct:0.#}% · <color=#ffb36b>ST chiêu:</color> {(s.skillDamageBonus - 1f) * 100f:+0.#;0}%\n" +
-                    $"Tốc độ di chuyển: {s.moveSpeedMultiplier * 100f:0.#}%{passiveLine}";
+                    $"<color=#ffe07a>Chí mạng:</color> {s.critPct:0.#}% · <color=#ffb36b>ST kỹ năng:</color> {(s.skillDamageBonus - 1f) * 100f:+0.#;0}%\n" +
+                    $"Tốc chạy: {s.moveSpeedMultiplier * 100f:0.#}%{passiveLine}";
             }
 
             if (activeTab == CharacterTab.Attributes)
@@ -552,10 +564,10 @@ namespace HuyenLo.Probes.UI
                 fullStatsText.text =
                     $"<b>Chỉ số nhân vật</b>\n" +
                     $"<color=#ff8580>Máu:</color> {s.MaxHp} · <color=#70b8ff>Linh lực:</color> {s.MaxMp}\n" +
-                    $"<color=#ffb36b>Công kích:</color> {s.Attack} · <color=#7ee39b>Phòng thủ:</color> {s.Defense}\n" +
+                    $"<color=#ffb36b>Tấn công:</color> {s.Attack} · <color=#7ee39b>Phòng thủ:</color> {s.Defense}\n" +
                     $"<color=#7de2e2>Chính xác:</color> {s.Accuracy} · <color=#7de2e2>Né tránh:</color> {s.Evasion}\n" +
-                    $"<color=#ffe07a>Chí mạng:</color> {s.critPct:0.#}% · <color=#ffb36b>ST chiêu:</color> {(s.skillDamageBonus - 1f) * 100f:+0.#;0}%\n" +
-                    $"Tốc độ di chuyển: {s.moveSpeedMultiplier * 100f:0.#}%";
+                    $"<color=#ffe07a>Chí mạng:</color> {s.critPct:0.#}% · <color=#ffb36b>ST kỹ năng:</color> {(s.skillDamageBonus - 1f) * 100f:+0.#;0}%\n" +
+                    $"Tốc chạy: {s.moveSpeedMultiplier * 100f:0.#}%";
             }
             else if (activeTab == CharacterTab.Skills)
             {
@@ -654,8 +666,8 @@ namespace HuyenLo.Probes.UI
                 bool unlocked = combat.SkillUnlocked(idx);
                 bool activeNow = combat.SelectedSkill == idx;
                 Sprite icon = theme.skillIcons != null && idx < theme.skillIcons.Length ? theme.skillIcons[idx] : null;
-                string tag = activeNow ? " [Đang chọn]" : unlocked ? "" : $" [Khóa Lv.{sk.level}]";
-                string sub = $"MP {sk.mp} · CD {sk.cooldown:0.#}s · {sk.range:0.#}u";
+                string tag = activeNow ? " [Đang dùng]" : unlocked ? "" : $" [Lv.{sk.level}]";
+                string sub = $"Linh lực {sk.mp} · Hồi {sk.cooldown:0.#}s · Tầm {sk.range:0.#}u";
 
                 var row = BuildSkillCardRow(theme, icon, $"{SkillDisplayName(idx)}{tag}", sub, unlocked, idx == selectedSkillEntry, () => OnSelectSkill(idx));
                 row.name = $"ActiveSkill_{idx}";
@@ -743,7 +755,7 @@ namespace HuyenLo.Probes.UI
                 string body =
                     $"Mở khóa: Cấp {sk.level}\n" +
                     $"Tiêu hao: {sk.mp} Linh lực\n" +
-                    $"Hồi chiêu: {sk.cooldown:0.#}s (Fast CD thử: {combat.SkillCooldownDuration(selectedSkillEntry):0.##}s)\n" +
+                    $"Hồi chiêu: {sk.cooldown:0.#}s\n" +
                     $"Tầm đánh: {sk.range:0.#}u · Tối đa: {sk.cap} mục tiêu\n" +
                     $"Hệ số sát thương: {sk.power:0.##}×\n\n" +
                     $"{SkillFullDescription(selectedSkillEntry)}";
@@ -855,10 +867,10 @@ namespace HuyenLo.Probes.UI
 
         private static string PassiveShortSummary(int idx) => idx switch
         {
-            0 => "+10% HP, +8% DEF",
-            1 => "+12% ST kỹ năng ≤ 1,2u",
-            2 => "+10% MP, +8% ACC",
-            3 => "+12% ST kỹ năng ≥ 4,0u",
+            0 => "+10% Máu, +8% Thủ",
+            1 => "+12% ST kỹ năng <= 1.2u",
+            2 => "+10% Linh lực, +8% Chính xác",
+            3 => "+12% ST kỹ năng >= 4.0u",
             _ => ""
         };
 

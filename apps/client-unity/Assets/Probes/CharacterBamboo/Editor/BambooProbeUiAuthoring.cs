@@ -574,7 +574,7 @@ namespace HuyenLo.Probes.Editor
 
             ItemDefinition Eq(string id, string iconKey, string name, string desc, EquipmentSlot slot, int tier, int reqLv,
                 WeaponClassGate gate, int buy, int sell, PriceStatus pStatus,
-                float hp, float mp, float atk, float def, float acc, float eva, float crit = 0f, float spd = 0f, string armorVis = "")
+                float hp, float mp, float atk, float def, float acc, float eva, float crit = 0f, float spd = 0f, string armorVis = "", float atkPct = 0f)
             {
                 bool starter = id == "wpn_khuyet_nhan_kiem";
                 return new ItemDefinition
@@ -600,6 +600,7 @@ namespace HuyenLo.Probes.Editor
                     baseHp = hp,
                     baseMp = mp,
                     baseAtk = atk,
+                    baseAtkPct = atkPct,
                     baseDef = def,
                     baseAcc = acc,
                     baseEva = eva,
@@ -645,12 +646,12 @@ namespace HuyenLo.Probes.Editor
             {
                 // 22 Equipment
                 Eq("wpn_khuyet_nhan_kiem", "ITM-EQ-001_khuyet-nhan-kiem", "Khuyết Nhận Kiếm", "Thanh kiếm sắt cũ, lưỡi cùn và mẻ nhẹ. Vũ khí nhập môn Tân Lữ.", EquipmentSlot.Weapon, 0, 1, WeaponClassGate.Novice, 0, 0, PriceStatus.Unsellable, 4, 3, 10, 0, 0, 0),
-                Eq("wpn_kiem_1_bach_hac", "ITM-EQ-002_bach-hac-kiem", "Bạch Hạc Kiếm", "Kiếm bậc I dành cho đệ tử phái Kiếm.", EquipmentSlot.Weapon, 1, 5, WeaponClassGate.Sword, 300, 75, PriceStatus.Canonical, 8, 10, 15, 0, 0, 0, crit: 0.5f),
-                Eq("wpn_kiem_2_tran_ma", "ITM-EQ-003_tran-ma-kiem", "Trấn Ma Kiếm", "Kiếm bậc II tinh rèn cho phái Kiếm.", EquipmentSlot.Weapon, 2, 11, WeaponClassGate.Sword, 650, 162, PriceStatus.Canonical, 18, 18, 28, 0, 0, 0, crit: 0.5f),
-                Eq("wpn_kiem_3_huyen_diem", "ITM-EQ-004_huyen-diem-kiem", "Huyền Diễm Kiếm", "Kiếm bậc III hỏa luyện từ Xích Nham, rơi Boss/Q11.", EquipmentSlot.Weapon, 3, 17, WeaponClassGate.Sword, 0, 450, PriceStatus.DropOnly, 28, 26, 40, 0, 0, 0, crit: 1.5f),
-                Eq("wpn_cung_1_linh_vu", "ITM-EQ-005_linh-vu-cung", "Linh Vũ Cung", "Cung bậc I dành cho đệ tử phái Cung.", EquipmentSlot.Weapon, 1, 5, WeaponClassGate.Bow, 300, 75, PriceStatus.Canonical, 8, 10, 15, 0, 10, 0),
-                Eq("wpn_cung_2_pha_van", "ITM-EQ-006_pha-van-cung", "Phá Vân Cung", "Cung bậc II xé gió dành cho phái Cung.", EquipmentSlot.Weapon, 2, 11, WeaponClassGate.Bow, 650, 162, PriceStatus.Canonical, 18, 18, 28, 0, 18, 0),
-                Eq("wpn_cung_3_tru_ta", "ITM-EQ-007_tru-ta-cung", "Tru Tà Cung", "Cung bậc III trầm uất lực đạo mạnh, rơi Boss/Q11.", EquipmentSlot.Weapon, 3, 17, WeaponClassGate.Bow, 0, 450, PriceStatus.DropOnly, 28, 26, 40, 0, 26, 0),
+                Eq("wpn_kiem_1_bach_hac", "ITM-EQ-002_bach-hac-kiem", "Bạch Hạc Kiếm", "Kiếm bậc I dành cho đệ tử phái Kiếm.", EquipmentSlot.Weapon, 1, 5, WeaponClassGate.Sword, 300, 75, PriceStatus.Canonical, 8, 10, 15, 0, 0, 0, crit: 0.5f, atkPct: 8f),
+                Eq("wpn_kiem_2_tran_ma", "ITM-EQ-003_tran-ma-kiem", "Trấn Ma Kiếm", "Kiếm bậc II tinh rèn cho phái Kiếm.", EquipmentSlot.Weapon, 2, 11, WeaponClassGate.Sword, 650, 162, PriceStatus.Canonical, 18, 18, 28, 0, 0, 0, crit: 0.5f, atkPct: 15f),
+                Eq("wpn_kiem_3_huyen_diem", "ITM-EQ-004_huyen-diem-kiem", "Huyền Diễm Kiếm", "Kiếm bậc III hỏa luyện từ Xích Nham, rơi Boss/Q11.", EquipmentSlot.Weapon, 3, 17, WeaponClassGate.Sword, 0, 450, PriceStatus.DropOnly, 28, 26, 40, 0, 0, 0, crit: 1.5f, atkPct: 24f),
+                Eq("wpn_cung_1_linh_vu", "ITM-EQ-005_linh-vu-cung", "Linh Vũ Cung", "Cung bậc I dành cho đệ tử phái Cung.", EquipmentSlot.Weapon, 1, 5, WeaponClassGate.Bow, 300, 75, PriceStatus.Canonical, 8, 10, 15, 0, 10, 0, atkPct: 8f),
+                Eq("wpn_cung_2_pha_van", "ITM-EQ-006_pha-van-cung", "Phá Vân Cung", "Cung bậc II xé gió dành cho phái Cung.", EquipmentSlot.Weapon, 2, 11, WeaponClassGate.Bow, 650, 162, PriceStatus.Canonical, 18, 18, 28, 0, 18, 0, atkPct: 15f),
+                Eq("wpn_cung_3_tru_ta", "ITM-EQ-007_tru-ta-cung", "Tru Tà Cung", "Cung bậc III trầm uất lực đạo mạnh, rơi Boss/Q11.", EquipmentSlot.Weapon, 3, 17, WeaponClassGate.Bow, 0, 450, PriceStatus.DropOnly, 28, 26, 40, 0, 26, 0, atkPct: 24f),
 
                 Eq("arm_1_hac_giap", "ITM-CL-002_ao-hac-giap", "Hắc Giáp", "Giáp bậc I, đổi toàn bộ trang phục sang Hắc Giáp.", EquipmentSlot.Armor, 1, 1, WeaponClassGate.Any, 220, 55, PriceStatus.Canonical, 85, 32, 0, 8, 0, 0, spd: 2f, armorVis: "hac-giap"),
                 Eq("arm_2_xich_diem", "ITM-CL-003_ao-xich-diem", "Xích Diệm", "Giáp bậc II, đổi trang phục sang Xích Diệm.", EquipmentSlot.Armor, 2, 11, WeaponClassGate.Any, 500, 125, PriceStatus.Canonical, 180, 60, 0, 16, 0, 0, spd: 4f, armorVis: "xich-diem"),
@@ -673,20 +674,20 @@ namespace HuyenLo.Probes.Editor
                 Eq("seal_3_huyen_nguyen", "ITM-JS-006_huyen-nguyen-phap-an", "Huyền Nguyên Pháp Ấn", "Pháp ấn bậc III tụ linh tăng Linh lực và Chính xác.", EquipmentSlot.SpiritSeal, 3, 17, WeaponClassGate.Any, 0, 225, PriceStatus.ProbeOpenEstimate, 28, 38, 0, 0, 12, 0),
 
                 // 11 Consumables & Utilities
-                Sup("food_1_mach_huong_binh", "ITM-SUP-001_mach-huong-binh", "Mạch Hương Bính", "Hồi 3 HP và 3 MP mỗi 0,5 giây trong 30 phút.", ItemCategory.Food, 1, 1, 150, 37, PriceStatus.Canonical, fHp: 3, fMp: 3, fDur: 1800f),
-                Sup("food_2_ngu_huong_nhuc", "ITM-SUP-002_ngu-huong-nhuc", "Ngũ Hương Nhục", "Hồi 20 HP và 20 MP mỗi 0,5 giây trong 30 phút.", ItemCategory.Food, 2, 10, 400, 100, PriceStatus.Canonical, fHp: 20, fMp: 20, fDur: 1800f),
-                Sup("food_3_linh_thao_phan", "ITM-SUP-003_linh-thao-phan", "Linh Thảo Phạn", "Hồi 30 HP và 30 MP mỗi 0,5 giây trong 30 phút.", ItemCategory.Food, 3, 15, 700, 175, PriceStatus.Canonical, fHp: 30, fMp: 30, fDur: 1800f),
+                Sup("food_1_mach_huong_binh", "ITM-SUP-001_mach-huong-binh", "Mạch Hương Bính", "Hồi 6 Máu và 4 Linh lực mỗi giây trong 30 phút.", ItemCategory.Food, 1, 1, 150, 37, PriceStatus.Canonical, fHp: 6, fMp: 4, fDur: 1800f),
+                Sup("food_2_ngu_huong_nhuc", "ITM-SUP-002_ngu-huong-nhuc", "Ngũ Hương Nhục", "Hồi 12 Máu và 8 Linh lực mỗi giây trong 30 phút.", ItemCategory.Food, 2, 10, 400, 100, PriceStatus.Canonical, fHp: 12, fMp: 8, fDur: 1800f),
+                Sup("food_3_linh_thao_phan", "ITM-SUP-003_linh-thao-phan", "Linh Thảo Phạn", "Hồi 18 Máu và 12 Linh lực mỗi giây trong 30 phút.", ItemCategory.Food, 3, 15, 700, 175, PriceStatus.Canonical, fHp: 18, fMp: 12, fDur: 1800f),
 
-                Sup("pot_hp_1", "ITM-SUP-004_hoi-nguyen-dich-i", "Hồi Nguyên Dịch I", "Hồi tức thì 30% Máu tối đa (CD chung bình Máu 8s).", ItemCategory.HpPotion, 1, 1, 80, 20, PriceStatus.Canonical, potPct: 0.30f),
-                Sup("pot_hp_2", "ITM-SUP-005_hoi-nguyen-dich-ii", "Hồi Nguyên Dịch II", "Hồi tức thì 45% Máu tối đa (CD chung bình Máu 8s).", ItemCategory.HpPotion, 2, 10, 220, 55, PriceStatus.Canonical, potPct: 0.45f),
-                Sup("pot_hp_3", "ITM-SUP-006_hoi-nguyen-dich-iii", "Hồi Nguyên Dịch III", "Hồi tức thì 60% Máu tối đa (CD chung bình Máu 8s).", ItemCategory.HpPotion, 3, 15, 480, 120, PriceStatus.Canonical, potPct: 0.60f),
+                Sup("pot_hp_1", "ITM-SUP-004_hoi-nguyen-dich-i", "Hồi Nguyên Dịch I", "Hồi tức thì 30% Máu (Hồi chiêu 8s).", ItemCategory.HpPotion, 1, 1, 80, 20, PriceStatus.Canonical, potPct: 0.30f),
+                Sup("pot_hp_2", "ITM-SUP-005_hoi-nguyen-dich-ii", "Hồi Nguyên Dịch II", "Hồi tức thì 45% Máu (Hồi chiêu 8s).", ItemCategory.HpPotion, 2, 10, 220, 55, PriceStatus.Canonical, potPct: 0.45f),
+                Sup("pot_hp_3", "ITM-SUP-006_hoi-nguyen-dich-iii", "Hồi Nguyên Dịch III", "Hồi tức thì 60% Máu (Hồi chiêu 8s).", ItemCategory.HpPotion, 3, 15, 480, 120, PriceStatus.Canonical, potPct: 0.60f),
 
-                Sup("pot_mp_1", "ITM-SUP-007_tu-linh-dich-i", "Tụ Linh Dịch I", "Hồi tức thì 30% Linh lực tối đa (CD chung bình MP 8s).", ItemCategory.MpPotion, 1, 1, 80, 20, PriceStatus.Canonical, potPct: 0.30f),
-                Sup("pot_mp_2", "ITM-SUP-008_tu-linh-dich-ii", "Tụ Linh Dịch II", "Hồi tức thì 45% Linh lực tối đa (CD chung bình MP 8s).", ItemCategory.MpPotion, 2, 10, 220, 55, PriceStatus.Canonical, potPct: 0.45f),
-                Sup("pot_mp_3", "ITM-SUP-009_tu-linh-dich-iii", "Tụ Linh Dịch III", "Hồi tức thì 60% Linh lực tối đa (CD chung bình MP 8s).", ItemCategory.MpPotion, 3, 15, 480, 120, PriceStatus.Canonical, potPct: 0.60f),
+                Sup("pot_mp_1", "ITM-SUP-007_tu-linh-dich-i", "Tụ Linh Dịch I", "Hồi tức thì 30% Linh lực (Hồi chiêu 8s).", ItemCategory.MpPotion, 1, 1, 80, 20, PriceStatus.Canonical, potPct: 0.30f),
+                Sup("pot_mp_2", "ITM-SUP-008_tu-linh-dich-ii", "Tụ Linh Dịch II", "Hồi tức thì 45% Linh lực (Hồi chiêu 8s).", ItemCategory.MpPotion, 2, 10, 220, 55, PriceStatus.Canonical, potPct: 0.45f),
+                Sup("pot_mp_3", "ITM-SUP-009_tu-linh-dich-iii", "Tụ Linh Dịch III", "Hồi tức thì 60% Linh lực (Hồi chiêu 8s).", ItemCategory.MpPotion, 3, 15, 480, 120, PriceStatus.Canonical, potPct: 0.60f),
 
-                Sup("util_hoi_sinh_phu", "ITM-SUP-010_hoi-sinh-phu", "Hồi Sinh Phù", "Hồi sinh tại chỗ với 50% HP/MP và 2s bất tử.", ItemCategory.Utility, 1, 1, 1000, 250, PriceStatus.Canonical),
-                Sup("util_tay_mach_phu", "ITM-SUP-011_tay-mach-phu", "Tẩy Mạch Phù", "Hoàn trả toàn bộ điểm thuộc tính STR/VIT/INT/AGI đã cộng.", ItemCategory.Utility, 1, 1, 1200, 300, PriceStatus.Canonical),
+                Sup("util_hoi_sinh_phu", "ITM-SUP-010_hoi-sinh-phu", "Hồi Sinh Phù", "Hồi sinh tại chỗ với 50% Máu/Linh lực và 2s bất tử.", ItemCategory.Utility, 1, 1, 1000, 250, PriceStatus.Canonical),
+                Sup("util_tay_mach_phu", "ITM-SUP-011_tay-mach-phu", "Tẩy Mạch Phù", "Hoàn trả toàn bộ điểm thuộc tính đã cộng.", ItemCategory.Utility, 1, 1, 1200, 300, PriceStatus.Canonical),
 
                 // 10 Stone / Materials / Gold Ingot
                 Sup("mat_huyen_tinh_thach", "ITM-SUP-012_huyen-tinh-thach", "Huyền Tinh Thạch", "Đá rèn dùng để cường hóa trang bị và chuyển giao nâng bậc.", ItemCategory.EnhanceStone, 1, 1, 800, 200, PriceStatus.Canonical),
@@ -1039,17 +1040,22 @@ namespace HuyenLo.Probes.Editor
             var topRightCol = ArenaUiStyle.CreateRect("TopRightStack", hudRoot);
             topRightCol.anchorMin = topRightCol.anchorMax = new Vector2(1f, 1f);
             topRightCol.pivot = new Vector2(1f, 1f);
-            topRightCol.anchoredPosition = new Vector2(-10f, -16f);
+            topRightCol.anchoredPosition = new Vector2(-10f, -12f);
             topRightCol.sizeDelta = new Vector2(364f, 300f);
             var trVlg = topRightCol.gameObject.AddComponent<VerticalLayoutGroup>();
             trVlg.spacing = 6; trVlg.childAlignment = TextAnchor.UpperRight;
             trVlg.childControlWidth = false; trVlg.childControlHeight = false;
+            trVlg.childForceExpandWidth = false; trVlg.childForceExpandHeight = false;
 
             var dock = ArenaUiStyle.CreateRect("UtilityDock", topRightCol);
             dock.sizeDelta = new Vector2(114f, 34f);
+            var dockLe = dock.gameObject.AddComponent<LayoutElement>();
+            dockLe.minWidth = dockLe.preferredWidth = 114f;
+            dockLe.minHeight = dockLe.preferredHeight = 34f;
             var dockHlg = dock.gameObject.AddComponent<HorizontalLayoutGroup>();
             dockHlg.spacing = 5; dockHlg.childAlignment = TextAnchor.MiddleCenter;
             dockHlg.childControlWidth = false; dockHlg.childControlHeight = false;
+            dockHlg.childForceExpandWidth = false; dockHlg.childForceExpandHeight = false;
 
             Button MakeUtilBtn(string name, Sprite iconSp, string hotkey)
             {
@@ -1083,9 +1089,13 @@ namespace HuyenLo.Probes.Editor
             // Real Arena Map Info Card
             var mapCard = ArenaUiStyle.CreateSlicedImage("MapInfoCard", topRightCol, theme.hudPillBg, 1.0f);
             mapCard.rectTransform.sizeDelta = new Vector2(236f, 60f);
+            var mapLe = mapCard.gameObject.AddComponent<LayoutElement>();
+            mapLe.minWidth = mapLe.preferredWidth = 236f;
+            mapLe.minHeight = mapLe.preferredHeight = 60f;
             var mapVlg = mapCard.gameObject.AddComponent<VerticalLayoutGroup>();
             mapVlg.padding = new RectOffset(10, 10, 6, 8);
             mapVlg.spacing = 2; mapVlg.childControlWidth = true; mapVlg.childControlHeight = false;
+            mapVlg.childForceExpandWidth = false; mapVlg.childForceExpandHeight = false;
             var mapTitle = ArenaUiStyle.CreateText("Title", mapCard.transform, theme, "Đấu Trường Thanh Trúc", 12f, ArenaUiStyle.TextGold, TextAlignmentOptions.Left, bold: true, outlined: true);
             mapTitle.rectTransform.sizeDelta = new Vector2(0, 16);
             var mapBody = ArenaUiStyle.CreateText("Counts", mapCard.transform, theme, "", 11f, ArenaUiStyle.TextLight, TextAlignmentOptions.Left, outlined: true);
@@ -1097,6 +1107,7 @@ namespace HuyenLo.Probes.Editor
             var trkVlg = trackerCard.gameObject.AddComponent<VerticalLayoutGroup>();
             trkVlg.padding = new RectOffset(10, 10, 5, 6);
             trkVlg.spacing = 3; trkVlg.childControlWidth = true; trkVlg.childControlHeight = false;
+            trkVlg.childForceExpandWidth = false; trkVlg.childForceExpandHeight = false;
             trackerCard.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
             var trkHdr = ArenaUiStyle.CreateRect("Hdr", trackerCard.transform);
@@ -1150,6 +1161,7 @@ namespace HuyenLo.Probes.Editor
             var qRowHlg = quickRow.gameObject.AddComponent<HorizontalLayoutGroup>();
             qRowHlg.spacing = 8; qRowHlg.childAlignment = TextAnchor.LowerLeft;
             qRowHlg.childControlWidth = false; qRowHlg.childControlHeight = false;
+            qRowHlg.childForceExpandWidth = false; qRowHlg.childForceExpandHeight = false;
 
             // Bottom-Right: Class Badge + 3 Full-Bleed Skill Slots + NSO Square Đánh [E]
             var barRow = ArenaUiStyle.CreateRect("ActionRow", hudRoot);
@@ -1163,6 +1175,8 @@ namespace HuyenLo.Probes.Editor
             barHlg.childAlignment = TextAnchor.LowerRight;
             barHlg.childControlWidth = false;
             barHlg.childControlHeight = false;
+            barHlg.childForceExpandWidth = false;
+            barHlg.childForceExpandHeight = false;
 
             // Floating Class Badge
             var classCol = ArenaUiStyle.CreateRect("ClassCol", barRow);
