@@ -81,7 +81,7 @@ namespace HuyenLo.Probes.UI
             sr.horizontal = false; sr.scrollSensitivity = 20f;
 
             var viewport = ArenaUiStyle.CreateRect("Viewport", scrollBg.transform);
-            ArenaUiStyle.Stretch(viewport, 6, 6, 18, 6);
+            ArenaUiStyle.Stretch(viewport, 4, 4, 16, 4);
             viewport.gameObject.AddComponent<RectMask2D>();
             sr.viewport = viewport;
 
@@ -91,11 +91,11 @@ namespace HuyenLo.Probes.UI
             content.offsetMin = Vector2.zero;
             content.offsetMax = Vector2.zero;
             var grid = content.gameObject.AddComponent<GridLayoutGroup>();
-            grid.cellSize = new Vector2(58, 58);
-            grid.spacing = new Vector2(4, 4);
+            grid.cellSize = new Vector2(61, 61);
+            grid.spacing = new Vector2(1, 1);
             grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
             grid.constraintCount = 6;
-            grid.padding = new RectOffset(2, 2, 2, 2);
+            grid.padding = new RectOffset(1, 1, 1, 1);
             content.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
             sr.content = content;
 
@@ -114,7 +114,7 @@ namespace HuyenLo.Probes.UI
             for (int i = 0; i < ArenaEconomySession.BagCapacity; i++)
             {
                 int idx = i;
-                var slot = ItemSlotView.Create($"StorSlot_{i}", content, theme, 58f, 48f);
+                var slot = ItemSlotView.Create($"StorSlot_{i}", content, theme, 61f, 50f);
                 slot.button.onClick.AddListener(() => OnSlotClicked(idx));
                 gridSlots.Add(slot);
             }

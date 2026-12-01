@@ -552,67 +552,72 @@ namespace HuyenLo.ProbeTests
             Assert.IsTrue(menuFocus.enabled);
             Assert.AreEqual(uiRouter.Theme.keyboardFocus, menuFocus.sprite);
 
-            var questBtn = uiRouter.GetComponentsInChildren<Button>(false).First(b => b.name == "InventoryQuest");
-            questBtn.Select();
-            yield return null;
-            Assert.IsTrue(menuFocus.enabled);
-            Assert.AreEqual(uiRouter.Theme.arenaFocus, menuFocus.sprite);
-
-            uiRouter.ShowToast(true, "Thông báo thử nghiệm đủ dài để kiểm tra trượt ngang một dòng trên màn hình Arena.");
-            var toastMsg = uiRouter.GetComponentsInChildren<TMPro.TMP_Text>(true).First(t => t.name == "Message" && t.transform.parent.name == "TextViewport");
-            Assert.AreEqual(TMPro.TextWrappingModes.NoWrap, toastMsg.textWrappingMode);
-            Assert.IsTrue(toastMsg.transform.parent.parent.gameObject.activeSelf);
-
-            var preview = uiRouter.GetComponentsInChildren<Image>().First(image => image.name == "Body" &&
-                image.transform.parent.name == "PreviewBox");
-            var originalPose = preview.sprite;
-            yield return new WaitForSecondsRealtime(0.62f);
-            Assert.AreNotSame(originalPose, preview.sprite, "The gear preview must advance to the breathing pose.");
-
-            // Shop/Enhance/Storage launched from NpcDialogue close directly back to gameplay (no annoying back-step)
-            uiRouter.OpenNpcDialogue(NpcId.BachLuyen);
-            uiRouter.OpenShop(NpcId.BachLuyen);
-            yield return null;
-            Assert.AreEqual(ArenaModalKind.Shop, uiRouter.TopModal);
-            uiRouter.CloseTopModal();
-            Assert.AreEqual(ArenaModalKind.None, uiRouter.TopModal);
-
-            uiRouter.OpenEnhance();
-            yield return null;
-            var transferAction = uiRouter.GetComponentsInChildren<Button>().First(button => button.name == "OpenTransfer");
-            transferAction.Select();
-            transferAction.onClick.Invoke();
-            Assert.AreEqual(ArenaModalKind.Transfer, uiRouter.TopModal);
-            Assert.AreEqual("Quay lại [Esc]", uiRouter.BackCommandLabel);
-            uiRouter.Back();
-            Assert.AreEqual(ArenaModalKind.Enhance, uiRouter.TopModal);
-            Assert.AreSame(transferAction.gameObject, EventSystem.current.currentSelectedGameObject);
-            uiRouter.CloseAllModals();
-
-            // Auto and manual target locks share the same world marker
-            var overlay = Object.FindAnyObjectByType<ArenaWorldHudOverlay>();
-            Assert.IsNotNull(overlay);
-            motor.PlaceOnGround(combat.Mobs[0].home + Vector2.left * 0.8f);
-            combat.Select(0, BambooProbeCombatSession.FocusMode.Auto);
-            yield return new WaitForFixedUpdate();
-            yield return null;
-            var markerImg = overlay.GetComponentsInChildren<Image>(true).FirstOrDefault(im => im.name == "FocusMarker");
-            Assert.IsNotNull(markerImg);
-            if (combat.Focus >= 0 && markerImg.gameObject.activeSelf && markerImg.enabled)
-            {
-                Assert.AreEqual(uiRouter.Theme.focusAuto, markerImg.sprite);
-                combat.Select(0, BambooProbeCombatSession.FocusMode.Explicit);
+                var questBtn = uiRouter.GetComponentsInChildren<Button>(false).First(b => b.name == "InventoryQuest");
+                questBtn.Select();
                 yield return null;
-                if (combat.Selection == BambooProbeCombatSession.FocusMode.Explicit && markerImg.gameObject.activeSelf && markerImg.enabled)
-                    Assert.AreEqual(uiRouter.Theme.focusAuto, markerImg.sprite);
-            }
+                Assert.IsTrue(menuFocus.enabled);
+                Assert.AreEqual(uiRouter.Theme.keyboardFocus, menuFocus.sprite);
 
-            // Verify single [E] Tương tác NPC prompt even when standing between multiple nearby NPCs
-            motor.PlaceOnGround(new Vector2(8.5f, 2.255f)); // right between Bách Luyện (7.5) and Mộc An (9.5)
-            yield return new WaitForFixedUpdate();
-            yield return null;
-            int activePrompts = overlay.GetComponentsInChildren<TMPro.TMP_Text>(false).Count(t => t.text == "[E] Tương tác");
-            Assert.LessOrEqual(activePrompts, 1);
+                uiRouter.ShowToast(true, "Thông báo thử nghiệm đủ dài để kiểm tra trượt ngang một dòng trên màn hình Arena.");
+                var toastMsg = uiRouter.GetComponentsInChildren<TMPro.TMP_Text>(true).First(t => t.name == "Message" && t.transform.parent.name == "TextViewport");
+                Assert.AreEqual(TMPro.TextWrappingModes.NoWrap, toastMsg.textWrappingMode);
+                Assert.IsTrue(toastMsg.transform.parent.parent.gameObject.activeSelf);
+                Assert.AreEqual(0f, toastMsg.rectTransform.anchoredPosition.x, 0.01f, "Long toast must pause at the start before scrolling.");
+
+                var preview = uiRouter.GetComponentsInChildren<Image>().First(image => image.name == "Body" &&
+                    image.transform.parent.name == "PreviewBox");
+                var originalPose = preview.sprite;
+                yield return new WaitForSecondsRealtime(0.62f);
+                Assert.AreNotSame(originalPose, preview.sprite, "The gear preview must advance to the breathing pose.");
+
+                // Shop/Enhance/Storage launched from NpcDialogue close directly back to gameplay (no annoying back-step)
+                uiRouter.OpenNpcDialogue(NpcId.BachLuyen);
+                uiRouter.OpenShop(NpcId.BachLuyen);
+                yield return null;
+                Assert.AreEqual(ArenaModalKind.Shop, uiRouter.TopModal);
+                uiRouter.CloseTopModal();
+                Assert.AreEqual(ArenaModalKind.None, uiRouter.TopModal);
+
+                uiRouter.OpenEnhance();
+                yield return null;
+                var transferAction = uiRouter.GetComponentsInChildren<Button>().First(button => button.name == "OpenTransfer");
+                transferAction.Select();
+                transferAction.onClick.Invoke();
+                Assert.AreEqual(ArenaModalKind.Transfer, uiRouter.TopModal);
+                Assert.IsNull(uiRouter.GetComponentInChildren<ArenaTransferWindow>(false).GetComponentInChildren<ItemDetailsPanel>(true), "Transfer must omit the redundant ItemDetailsPanel.");
+                Assert.AreEqual("Quay lại [Esc]", uiRouter.BackCommandLabel);
+                uiRouter.Back();
+                Assert.AreEqual(ArenaModalKind.Enhance, uiRouter.TopModal);
+                Assert.AreSame(transferAction.gameObject, EventSystem.current.currentSelectedGameObject);
+                uiRouter.CloseAllModals();
+
+                // Auto uses focusAuto (15x13) and Manual/Pinned uses focusPinned (22x19)
+                var overlay = Object.FindAnyObjectByType<ArenaWorldHudOverlay>();
+                Assert.IsNotNull(overlay);
+                motor.PlaceOnGround(combat.Mobs[0].home + Vector2.left * 0.8f);
+                combat.Select(0, BambooProbeCombatSession.FocusMode.Auto);
+                yield return new WaitForFixedUpdate();
+                yield return null;
+                var markerImg = overlay.GetComponentsInChildren<Image>(true).FirstOrDefault(im => im.name == "FocusMarker");
+                Assert.IsNotNull(markerImg);
+                if (combat.Focus >= 0 && markerImg.gameObject.activeSelf && markerImg.enabled)
+                {
+                    Assert.AreEqual(uiRouter.Theme.focusAuto, markerImg.sprite);
+                    Assert.AreEqual(new Vector2(15f, 13f), markerImg.rectTransform.sizeDelta);
+                    combat.Select(0, BambooProbeCombatSession.FocusMode.Explicit);
+                    yield return null;
+                    if (combat.Selection == BambooProbeCombatSession.FocusMode.Explicit && markerImg.gameObject.activeSelf && markerImg.enabled)
+                    {
+                        Assert.AreEqual(uiRouter.Theme.focusPinned, markerImg.sprite);
+                        Assert.AreEqual(new Vector2(22f, 19f), markerImg.rectTransform.sizeDelta);
+                    }
+                }
+
+                // Zero world NPC interaction prompt badges (uses shared focus & Top-Center TargetFrame)
+                motor.PlaceOnGround(new Vector2(8.5f, 2.255f));
+                yield return new WaitForFixedUpdate();
+                yield return null;
+                Assert.IsNull(overlay.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "Prompt"));
 
             // Verify HUD layout upgrades: TopExpStrip present, Auto merged (no standalone AutoBtn)
             Assert.IsNotNull(uiRouter.HudView.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "TopExpStrip"));
@@ -823,28 +828,28 @@ namespace HuyenLo.ProbeTests
                 .Where(s => s.name.StartsWith("BagSlot_"))
                 .ToDictionary(s => s.name);
 
-            static void AssertSlotLayers(Component root, bool expectFill, bool expectMedallion, int expectedComets)
+            static void AssertSlotLayers(Component root, bool expectFill, int expectedComets)
             {
                 var images = root.GetComponentsInChildren<Image>(true);
                 var fill = images.First(i => i.name == "EnhanceBgFill");
-                var medallion = images.First(i => i.name == "EnhanceMedallion");
+                var medallion = images.FirstOrDefault(i => i.name == "EnhanceMedallion");
                 var orbit = root.GetComponentInChildren<ItemEnhanceOrbitGraphic>(true);
+                Assert.IsNull(medallion, root.name + " should not have dotted medallion");
                 Assert.AreEqual(expectFill, fill.enabled, root.name + " fill");
-                Assert.AreEqual(expectMedallion, medallion.enabled, root.name + " medallion");
                 Assert.AreEqual(expectedComets > 0, orbit.enabled, root.name + " orbit");
                 Assert.AreEqual(expectedComets, orbit.CometCount, root.name + " comet count");
             }
 
-            AssertSlotLayers(bagSlots["BagSlot_0"], expectFill: false, expectMedallion: true, expectedComets: 0);
-            AssertSlotLayers(bagSlots["BagSlot_1"], expectFill: true, expectMedallion: true, expectedComets: 1);
-            AssertSlotLayers(bagSlots["BagSlot_2"], expectFill: true, expectMedallion: true, expectedComets: 2);
-            AssertSlotLayers(bagSlots["BagSlot_3"], expectFill: true, expectMedallion: true, expectedComets: 2);
-            AssertSlotLayers(bagSlots["BagSlot_4"], expectFill: true, expectMedallion: true, expectedComets: 3);
-            AssertSlotLayers(bagSlots["BagSlot_5"], expectFill: true, expectMedallion: true, expectedComets: 2);
-            AssertSlotLayers(bagSlots["BagSlot_6"], expectFill: true, expectMedallion: true, expectedComets: 3);
-            AssertSlotLayers(bagSlots["BagSlot_7"], expectFill: true, expectMedallion: true, expectedComets: 4);
-            AssertSlotLayers(bagSlots["BagSlot_8"], expectFill: true, expectMedallion: true, expectedComets: 4);
-            AssertSlotLayers(bagSlots["BagSlot_9"], expectFill: false, expectMedallion: false, expectedComets: 0);
+            AssertSlotLayers(bagSlots["BagSlot_0"], expectFill: false, expectedComets: 0);
+            AssertSlotLayers(bagSlots["BagSlot_1"], expectFill: true, expectedComets: 1);
+            AssertSlotLayers(bagSlots["BagSlot_2"], expectFill: true, expectedComets: 2);
+            AssertSlotLayers(bagSlots["BagSlot_3"], expectFill: true, expectedComets: 2);
+            AssertSlotLayers(bagSlots["BagSlot_4"], expectFill: true, expectedComets: 3);
+            AssertSlotLayers(bagSlots["BagSlot_5"], expectFill: true, expectedComets: 2);
+            AssertSlotLayers(bagSlots["BagSlot_6"], expectFill: true, expectedComets: 3);
+            AssertSlotLayers(bagSlots["BagSlot_7"], expectFill: true, expectedComets: 4);
+            AssertSlotLayers(bagSlots["BagSlot_8"], expectFill: true, expectedComets: 4);
+            AssertSlotLayers(bagSlots["BagSlot_9"], expectFill: false, expectedComets: 0);
 
             Assert.AreEqual(0, ItemEnhancePalette.GetPrimaryTierIndex(1));
             Assert.AreEqual(1, ItemEnhancePalette.GetPrimaryTierIndex(4));
@@ -860,9 +865,74 @@ namespace HuyenLo.ProbeTests
             yield return null;
             var details = invWin.GetComponentInChildren<ItemDetailsPanel>(false);
             var iconBox = details.GetComponentsInChildren<Transform>(true).First(t => t.name == "IconBox");
-            AssertSlotLayers(iconBox, expectFill: true, expectMedallion: true, expectedComets: 4);
+            AssertSlotLayers(iconBox, expectFill: true, expectedComets: 4);
+            Assert.IsNull(details.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "TinhHoaRow"));
 
             uiRouter.CloseAllModals();
+        }
+
+        [UnityTest]
+        public IEnumerator UnifiedNearestFocusEnterAttackAndPackStickySettingWork()
+        {
+            var input = arena.GetComponent<BambooProbeInput>();
+            var keyboard = InputSystem.AddDevice<Keyboard>();
+            input.SendMessage("OnApplicationFocus", true);
+            try
+            {
+                combat.SetPlayerClass(1);
+                combat.AcquireMode = BambooProbeCombatSession.FocusAcquireMode.AutoProximity;
+
+                // 1. Standing right beside Bách Luyện overrides an auto-focused distant mob
+                var bachPos = arena.Npcs[(int)NpcId.BachLuyen].view.transform.position;
+                combat.Select(0, BambooProbeCombatSession.FocusMode.Auto);
+                motor.PlaceOnGround(new Vector2(bachPos.x + 0.4f, bachPos.y));
+                yield return new WaitForFixedUpdate();
+                yield return null;
+                Assert.AreEqual((int)NpcId.BachLuyen, uiRouter.FocusedNpcIndex);
+                Assert.AreEqual(-1, combat.Focus);
+
+                // 2. Enter interacts with focused NPC instead of opening Chat; H opens Chat
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Enter));
+                yield return null;
+                Assert.AreEqual(ArenaModalKind.NpcDialogue, uiRouter.TopModal);
+                uiRouter.CloseAllModals();
+                yield return null;
+
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.H));
+                yield return null;
+                Assert.AreEqual(ArenaModalKind.UtilityPopover, uiRouter.TopModal);
+                var entryField = uiRouter.GetComponentsInChildren<TMPro.TMP_InputField>(false).FirstOrDefault(f => f.name == "EntryField");
+                Assert.IsNotNull(entryField);
+                var focusImg = uiRouter.GetComponentsInChildren<Image>(true).FirstOrDefault(im => im.name == "MenuFocus");
+                Assert.IsNotNull(focusImg);
+                Assert.IsTrue(focusImg.enabled);
+                Assert.AreEqual(uiRouter.Theme.arenaFocus, focusImg.sprite);
+                uiRouter.CloseAllModals();
+                yield return null;
+
+                // 3. KeepTargetInPack: true retains current pack target; false switches to nearer mob
+                combat.ClearFocus();
+                uiRouter.ClearNpcFocus();
+                var m0Pos = combat.Mobs[0].home;
+                motor.PlaceOnGround(m0Pos + Vector2.left * 0.9f);
+                yield return new WaitForFixedUpdate();
+                combat.Mobs[0].position = m0Pos + Vector2.right * 1.4f;
+                combat.Mobs[1].position = m0Pos + Vector2.left * 0.6f;
+                combat.Select(0, BambooProbeCombatSession.FocusMode.Auto);
+                combat.KeepTargetInPack = true;
+                yield return new WaitForFixedUpdate();
+                Assert.AreEqual(0, combat.Focus);
+
+                combat.KeepTargetInPack = false;
+                yield return new WaitForFixedUpdate();
+                Assert.AreEqual(1, combat.Focus);
+                combat.KeepTargetInPack = true;
+            }
+            finally
+            {
+                uiRouter.CloseAllModals();
+                InputSystem.RemoveDevice(keyboard);
+            }
         }
 
         [TearDown]

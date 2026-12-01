@@ -51,6 +51,7 @@ namespace HuyenLo.Probes.UI
         private readonly Dictionary<ArenaModalKind, GameObject> modalSelections = new Dictionary<ArenaModalKind, GameObject>();
         private int consumedFrame = -1;
         private float toastStartedAt;
+        private float toastPreHold;
         private float toastOverflow;
         private float toastScrollDuration;
         private float toastTotalDuration;
@@ -79,6 +80,7 @@ namespace HuyenLo.Probes.UI
         public BambooProbeCombatSession Combat => combat;
         public BambooProbeArena Arena => arena;
         public int FocusedNpcIndex { get; private set; } = -1;
+        public bool IsNpcFocusPinned => FocusedNpcIndex >= 0 && npcFocusExplicit;
         public bool ShowExitArrows { get; set; } = true;
         public bool ShowQuestArrow { get; set; } = true;
         public int TrackedQuestIndex { get; set; } = 0; // 0 = Auto (Q6 -> Q12), 1 = Q6, 2 = Q12
@@ -134,29 +136,7 @@ namespace HuyenLo.Probes.UI
         private void Update()
         {
             UpdateToast();
-
-            if (FocusedNpcIndex >= 0)
-            {
-                if (combat != null && combat.Focus >= 0)
-                    ClearNpcFocus();
-                else if (arena != null && arena.Npcs != null && FocusedNpcIndex < arena.Npcs.Length && economy != null)
-                {
-                    var npcView = arena.Npcs[FocusedNpcIndex].view;
-                    float maxDistance = npcFocusExplicit ? 9f : ArenaEconomySession.NpcInteractRange + 0.6f;
-                    if (npcView == null || Vector2.Distance(economy.transform.position, npcView.transform.position) > maxDistance)
-                        ClearNpcFocus();
-                    else if (!npcFocusExplicit && economy.TryFindNearestNpcInRange(out var nearestNpc, out _) &&
-                             (int)nearestNpc != FocusedNpcIndex)
-                        FocusedNpcIndex = (int)nearestNpc;
-                }
-            }
-            else if (combat != null && combat.CombatEnabled && combat.Focus < 0 &&
-                     combat.AcquireMode == BambooProbeCombatSession.FocusAcquireMode.AutoProximity &&
-                     !HasBlockingModal && economy != null &&
-                     economy.TryFindNearestNpcInRange(out var nearNpc, out _))
-            {
-                FocusNpc((int)nearNpc, explicitFocus: false);
-            }
+            UpdateUnifiedAutoFocus();
 
             // Prevent UGUI button click on HUD from leaving EventSystem selection stuck on a button.
             if (!HasBlockingModal && !IsTextInputFocused && EventSystem.current != null && EventSystem.current.currentSelectedGameObject != null)
@@ -477,10 +457,8 @@ namespace HuyenLo.Probes.UI
                 return;
             }
 
-            var selectedRect = selected.transform as RectTransform;
             bool useCornerFocus = selected.TryGetComponent<ItemSlotView>(out _) ||
-                                  (selectedRect != null && selectedRect.rect.height > 0f &&
-                                   selectedRect.rect.width <= selectedRect.rect.height * 1.45f);
+                                  selected.GetComponent<Button>() != null;
             Sprite focusSprite = useCornerFocus
                 ? (theme.keyboardFocus != null ? theme.keyboardFocus : theme.arenaFocus)
                 : (theme.arenaFocus != null ? theme.arenaFocus : theme.keyboardFocus);
@@ -630,12 +608,12 @@ namespace HuyenLo.Probes.UI
             toastText.rectTransform.sizeDelta = new Vector2(Mathf.Max(viewportWidth, textWidth + 8f), 26f);
 
             toastOverflow = Mathf.Max(0f, textWidth - viewportWidth + 12f);
-            toastScrollDuration = toastOverflow > 0f ? toastOverflow / 75f : 0f;
+            toastScrollDuration = toastOverflow > 0f ? toastOverflow / 68f : 0f;
             const float slideIn = 0.18f;
-            const float preHold = 0.55f;
-            float postHold = toastOverflow > 0f ? 0.75f : 1.9f;
+            toastPreHold = toastOverflow > 0f ? 1.45f : 0.55f;
+            float postHold = toastOverflow > 0f ? 0.90f : 1.9f;
             const float slideOut = 0.18f;
-            toastTotalDuration = slideIn + preHold + toastScrollDuration + postHold + slideOut;
+            toastTotalDuration = slideIn + toastPreHold + toastScrollDuration + postHold + slideOut;
             toastStartedAt = Time.unscaledTime;
             UpdateToast();
         }
@@ -651,7 +629,6 @@ namespace HuyenLo.Probes.UI
             }
 
             const float slideIn = 0.18f;
-            const float preHold = 0.55f;
             const float slideOut = 0.18f;
             float outStart = toastTotalDuration - slideOut;
 
@@ -677,7 +654,7 @@ namespace HuyenLo.Probes.UI
                 }
                 else
                 {
-                    float scrollStart = slideIn + preHold;
+                    float scrollStart = slideIn + toastPreHold;
                     float scrollEnd = scrollStart + toastScrollDuration;
                     float t = toastScrollDuration > 0.001f ? Mathf.Clamp01((elapsed - scrollStart) / toastScrollDuration) : 1f;
                     x = elapsed <= scrollStart ? 0f : elapsed >= scrollEnd ? -toastOverflow : Mathf.Lerp(0f, -toastOverflow, t);
@@ -739,6 +716,124 @@ namespace HuyenLo.Probes.UI
             if (utilityPopovers != null) utilityPopovers.Open(kind);
             SelectInitialModalControl();
             MarkGameplayInputConsumed();
+        }
+
+        private void UpdateUnifiedAutoFocus()
+        {
+            const float NpcAutoFocusRange = 2.4f;
+            if (FocusedNpcIndex >= 0 && npcFocusExplicit)
+            {
+                var npcView = arena != null && arena.Npcs != null && FocusedNpcIndex < arena.Npcs.Length
+                    ? arena.Npcs[FocusedNpcIndex].view : null;
+                if ((combat != null && combat.Focus >= 0) || npcView == null || economy == null ||
+                    Vector2.Distance(economy.transform.position, npcView.transform.position) > 9f)
+                    ClearNpcFocus();
+                return;
+            }
+
+            if (combat == null || !combat.enabled || !combat.CombatEnabled || HasBlockingModal || economy == null) return;
+            if (combat.Selection == BambooProbeCombatSession.FocusMode.Explicit || npcFocusExplicit) return;
+            if (combat.PlayerActing || combat.Pending) return;
+            if (combat.AcquireMode == BambooProbeCombatSession.FocusAcquireMode.AttackToLock &&
+                combat.Focus < 0 && FocusedNpcIndex < 0)
+                return;
+
+            int nearestNpc = -1;
+            float npcDist = float.MaxValue;
+            if (arena != null && arena.Npcs != null)
+            {
+                Vector2 pPos = economy.transform.position;
+                for (int i = 0; i < arena.Npcs.Length; i++)
+                {
+                    var view = arena.Npcs[i].view;
+                    if (view == null) continue;
+                    float d = Vector2.Distance(pPos, view.transform.position);
+                    if (d <= NpcAutoFocusRange && d < npcDist)
+                    {
+                        npcDist = d;
+                        nearestNpc = i;
+                    }
+                }
+            }
+
+            bool hasAutoMob = combat.TryGetNearestAutoMob(out int nearestMob, out float mobDist);
+            if (nearestNpc >= 0)
+            {
+                float effectiveMobDist = combat.Focus >= 0 && combat.Mobs != null && combat.Focus < combat.Mobs.Length && combat.Mobs[combat.Focus].hp > 0
+                    ? Vector2.Distance(economy.transform.position, combat.Mobs[combat.Focus].position)
+                    : (hasAutoMob ? mobDist : float.MaxValue);
+                if (npcDist + 0.25f < effectiveMobDist)
+                {
+                    combat.ReleaseAutoFocusForNpc();
+                    FocusedNpcIndex = nearestNpc;
+                    npcFocusExplicit = false;
+                    combat.SetNpcFocusActive(true);
+                    return;
+                }
+            }
+
+            if (FocusedNpcIndex >= 0 && !npcFocusExplicit)
+                ClearNpcFocus();
+        }
+
+        public void CycleUnifiedTarget(int direction)
+        {
+            if (combat == null) return;
+            var candidates = new List<(bool isNpc, int index, float x)>();
+            Vector2 pPos = combat.transform.position;
+
+            if (arena != null && arena.Npcs != null)
+            {
+                for (int i = 0; i < arena.Npcs.Length; i++)
+                {
+                    var view = arena.Npcs[i].view;
+                    if (view == null) continue;
+                    if (Vector2.Distance(pPos, view.transform.position) <= 5f)
+                        candidates.Add((true, i, view.transform.position.x));
+                }
+            }
+
+            var mobs = combat.Mobs;
+            if (mobs != null)
+            {
+                for (int i = 0; i < mobs.Length; i++)
+                {
+                    var m = mobs[i];
+                    if (m.hp <= 0) continue;
+                    if (Mathf.Max(Mathf.Abs(pPos.x - m.position.x), Mathf.Abs(pPos.y - m.position.y)) <= 12f)
+                        candidates.Add((false, i, m.position.x));
+                }
+            }
+
+            if (candidates.Count == 0) return;
+            candidates.Sort((a, b) =>
+            {
+                int cmpX = a.x.CompareTo(b.x);
+                if (cmpX != 0) return cmpX;
+                int cmpKind = a.isNpc.CompareTo(b.isNpc);
+                return cmpKind != 0 ? cmpKind : a.index.CompareTo(b.index);
+            });
+
+            int curIdx = -1;
+            if (FocusedNpcIndex >= 0)
+                curIdx = candidates.FindIndex(c => c.isNpc && c.index == FocusedNpcIndex);
+            else if (combat.Focus >= 0)
+                curIdx = candidates.FindIndex(c => !c.isNpc && c.index == combat.Focus);
+
+            int step = direction < 0 ? -1 : 1;
+            int nextIdx = curIdx < 0
+                ? (step > 0 ? 0 : candidates.Count - 1)
+                : (curIdx + step + candidates.Count) % candidates.Count;
+            var chosen = candidates[nextIdx];
+            if (chosen.isNpc)
+            {
+                FocusNpc(chosen.index, explicitFocus: true);
+            }
+            else
+            {
+                ClearNpcFocus();
+                combat.Select(chosen.index, BambooProbeCombatSession.FocusMode.Explicit);
+            }
         }
 
         public void FocusNpc(int npcIndex, bool explicitFocus = true)

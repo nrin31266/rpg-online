@@ -88,8 +88,6 @@ namespace HuyenLo.Probes.UI
             new[] { new ItemEnhanceCometSpec(0.00f, 4), new ItemEnhanceCometSpec(0.25f, 4), new ItemEnhanceCometSpec(0.50f, 4), new ItemEnhanceCometSpec(0.75f, 4) }, // +8+
         };
 
-        private static Sprite cachedMedallion;
-
         private static Color32 Hex(uint rgb)
             => new Color32((byte)((rgb >> 16) & 0xFF), (byte)((rgb >> 8) & 0xFF), (byte)(rgb & 0xFF), 255);
 
@@ -126,74 +124,6 @@ namespace HuyenLo.Probes.UI
         {
             int idx = Mathf.Clamp(tierIndex, 0, CometGradients.Length - 1);
             return CometGradients[idx];
-        }
-
-        /// <summary>
-        /// Builds and caches a clean 36x36 point-filtered stippled dot pattern sprite
-        /// (airy NSO-inspired radial micro-dots) placed behind equipment icons.
-        /// </summary>
-        public static Sprite GetMedallionSprite()
-        {
-            if (cachedMedallion != null) return cachedMedallion;
-
-            const int size = 36;
-            var tex = new Texture2D(size, size, TextureFormat.RGBA32, false)
-            {
-                filterMode = FilterMode.Point,
-                wrapMode = TextureWrapMode.Clamp,
-                name = "ProceduralEnhanceStipple"
-            };
-
-            var pixels = new Color32[size * size];
-            const float center = (size - 1) * 0.5f;
-
-            for (int y = 0; y < size; y++)
-            {
-                for (int x = 0; x < size; x++)
-                {
-                    float dx = x - center;
-                    float dy = y - center;
-                    float r = Mathf.Sqrt(dx * dx + dy * dy);
-                    if (r > 16.5f)
-                    {
-                        pixels[y * size + x] = new Color32(0, 0, 0, 0);
-                        continue;
-                    }
-
-                    // 8-fold symmetric coordinates for balanced micro-dot distribution
-                    int sx = Mathf.RoundToInt(Mathf.Abs(dx));
-                    int sy = Mathf.RoundToInt(Mathf.Abs(dy));
-                    int u = Mathf.Max(sx, sy);
-                    int v = Mathf.Min(sx, sy);
-
-                    // Deterministic hash in octant space -> sparse 1px stipple dots denser near core
-                    uint hash = (uint)(u * 73856093 ^ v * 19349663 ^ (u + v) * 83492791);
-                    hash ^= hash >> 13;
-                    hash *= 0x5bd1e995u;
-                    hash ^= hash >> 15;
-
-                    float radialFalloff = 1f - Mathf.Clamp01(r / 17.5f);
-                    float density = 0.14f + 0.34f * radialFalloff * radialFalloff;
-                    bool checker = ((x + y) & 1) == 0;
-                    bool dot = checker && (hash % 1000u) < (uint)(density * 1000f);
-
-                    if (dot)
-                    {
-                        byte a = (byte)Mathf.Clamp(Mathf.RoundToInt(140f + 115f * radialFalloff), 120, 255);
-                        pixels[y * size + x] = new Color32(255, 255, 255, a);
-                    }
-                    else
-                    {
-                        pixels[y * size + x] = new Color32(0, 0, 0, 0);
-                    }
-                }
-            }
-
-            tex.SetPixels32(pixels);
-            tex.Apply(false, true);
-            cachedMedallion = Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 100f);
-            cachedMedallion.name = "ProceduralEnhanceStipple";
-            return cachedMedallion;
         }
     }
 
@@ -291,22 +221,12 @@ namespace HuyenLo.Probes.UI
 
     public static class ItemEnhanceSlotVisual
     {
-        private static readonly Color MedallionUnenhancedColor = new Color(0.76f, 0.80f, 0.86f, 0.28f);
-        private static readonly Color MedallionEnhancedColor = new Color(0.06f, 0.06f, 0.10f, 0.34f);
-
-        public static void CreateBackdropLayers(Transform parent, float inset, out Image bgFill, out Image medallion)
+        public static void CreateBackdropLayers(Transform parent, float inset, out Image bgFill)
         {
             bgFill = ArenaUiStyle.CreateRect("EnhanceBgFill", parent).gameObject.AddComponent<Image>();
             ArenaUiStyle.Stretch(bgFill.rectTransform, inset, inset, inset, inset);
             bgFill.raycastTarget = false;
             bgFill.enabled = false;
-
-            medallion = ArenaUiStyle.CreateRect("EnhanceMedallion", parent).gameObject.AddComponent<Image>();
-            ArenaUiStyle.Stretch(medallion.rectTransform, inset + 1f, inset + 1f, inset + 1f, inset + 1f);
-            medallion.sprite = ItemEnhancePalette.GetMedallionSprite();
-            medallion.preserveAspect = true;
-            medallion.raycastTarget = false;
-            medallion.enabled = false;
         }
 
         public static ItemEnhanceOrbitGraphic CreateOrbitLayer(Transform parent, float inset)
@@ -319,7 +239,7 @@ namespace HuyenLo.Probes.UI
             return orbit;
         }
 
-        public static void Apply(Image bgFill, Image medallion, ItemEnhanceOrbitGraphic orbit, bool isEquipment, int enhanceLevel, int slotIndex = 0)
+        public static void Apply(Image bgFill, ItemEnhanceOrbitGraphic orbit, bool isEquipment, int enhanceLevel, int slotIndex = 0)
         {
             bool hasEnhance = isEquipment && enhanceLevel > 0;
             if (bgFill != null)
@@ -327,15 +247,6 @@ namespace HuyenLo.Probes.UI
                 bgFill.enabled = hasEnhance;
                 if (hasEnhance)
                     bgFill.color = ItemEnhancePalette.GetBackdropFillColor(enhanceLevel);
-            }
-            if (medallion != null)
-            {
-                medallion.enabled = isEquipment;
-                if (isEquipment)
-                {
-                    if (medallion.sprite == null) medallion.sprite = ItemEnhancePalette.GetMedallionSprite();
-                    medallion.color = hasEnhance ? MedallionEnhancedColor : MedallionUnenhancedColor;
-                }
             }
             if (orbit != null)
             {

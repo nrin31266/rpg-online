@@ -186,18 +186,18 @@ namespace HuyenLo.Probes.UI
             leftCol.anchorMin = new Vector2(0, 0); leftCol.anchorMax = new Vector2(0, 1);
             leftCol.pivot = new Vector2(0, 0.5f);
             leftCol.anchoredPosition = new Vector2(0, 0);
-            leftCol.sizeDelta = new Vector2(64, 0);
+            leftCol.sizeDelta = new Vector2(66, 0);
             var lVlg = leftCol.gameObject.AddComponent<VerticalLayoutGroup>();
-            lVlg.spacing = 4; lVlg.childAlignment = TextAnchor.MiddleCenter;
+            lVlg.spacing = 2; lVlg.childAlignment = TextAnchor.MiddleCenter;
             lVlg.childControlWidth = false; lVlg.childControlHeight = false;
 
             var rightCol = ArenaUiStyle.CreateRect("Right3", equipRow);
             rightCol.anchorMin = new Vector2(1, 0); rightCol.anchorMax = new Vector2(1, 1);
             rightCol.pivot = new Vector2(1, 0.5f);
             rightCol.anchoredPosition = new Vector2(0, 0);
-            rightCol.sizeDelta = new Vector2(64, 0);
+            rightCol.sizeDelta = new Vector2(66, 0);
             var rVlg = rightCol.gameObject.AddComponent<VerticalLayoutGroup>();
-            rVlg.spacing = 4; rVlg.childAlignment = TextAnchor.MiddleCenter;
+            rVlg.spacing = 2; rVlg.childAlignment = TextAnchor.MiddleCenter;
             rVlg.childControlWidth = false; rVlg.childControlHeight = false;
 
             Sprite[] glyphs =
@@ -209,7 +209,7 @@ namespace HuyenLo.Probes.UI
             {
                 int slotIdx = i;
                 var slotParent = i < 3 ? leftCol : rightCol;
-                var slot = ItemSlotView.Create($"EquipSlot_{i}", slotParent, theme, 64f, 52f);
+                var slot = ItemSlotView.Create($"EquipSlot_{i}", slotParent, theme, 66f, 54f);
                 slot.Setup(theme, glyphs[i], i);
                 slot.button.onClick.AddListener(() => OnSelectEquipmentSlot((EquipmentSlot)slotIdx));
                 equipSlots[i] = slot;
@@ -218,7 +218,7 @@ namespace HuyenLo.Probes.UI
             // Center Character Preview Box (aligned 1:1 with BambooProbeVisual world coordinates)
             var previewBox = ArenaUiStyle.CreateSlicedImage("PreviewBox", equipRow, theme.hudSubpanel, 1.0f);
             previewBox.rectTransform.anchorMin = previewBox.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
-            previewBox.rectTransform.sizeDelta = new Vector2(142, 198);
+            previewBox.rectTransform.sizeDelta = new Vector2(140, 198);
             previewBox.raycastTarget = false;
             previewBox.gameObject.AddComponent<RectMask2D>();
 
@@ -364,7 +364,7 @@ namespace HuyenLo.Probes.UI
             scrollRect.scrollSensitivity = 20f;
 
             var viewport = ArenaUiStyle.CreateRect("Viewport", scrollBg.transform);
-            ArenaUiStyle.Stretch(viewport, 4, 4, 18, 4);
+            ArenaUiStyle.Stretch(viewport, 3, 3, 16, 3);
             viewport.gameObject.AddComponent<RectMask2D>();
             scrollRect.viewport = viewport;
 
@@ -374,11 +374,11 @@ namespace HuyenLo.Probes.UI
             content.offsetMin = Vector2.zero;
             content.offsetMax = Vector2.zero;
             var grid = content.gameObject.AddComponent<GridLayoutGroup>();
-            grid.cellSize = new Vector2(50, 50);
-            grid.spacing = new Vector2(3, 3);
+            grid.cellSize = new Vector2(53, 53);
+            grid.spacing = new Vector2(1, 1);
             grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
             grid.constraintCount = 6;
-            grid.padding = new RectOffset(2, 2, 2, 2);
+            grid.padding = new RectOffset(1, 1, 1, 1);
             content.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
             scrollRect.content = content;
 
@@ -397,7 +397,7 @@ namespace HuyenLo.Probes.UI
 
             for (int i = 0; i < ArenaEconomySession.BagCapacity; i++)
             {
-                var slot = ItemSlotView.Create($"BagSlot_{i}", content, theme, 50f, 42f);
+                var slot = ItemSlotView.Create($"BagSlot_{i}", content, theme, 53f, 44f);
                 int slotIdx = i;
                 slot.Setup(theme, null, slotIdx);
                 slot.button.onClick.AddListener(() => OnSelectBagSlot(slotIdx));
@@ -526,16 +526,16 @@ namespace HuyenLo.Probes.UI
 
             var s = econ.CurrentStats;
             string clsName = combat.PlayerClass == 0 ? "Tân Lữ" : combat.PlayerClass == 1 ? "Kiếm" : "Cung";
-            string passiveLine = s.hasPassiveLv5 ? $"\n• <color=#ffe3a2>Nội tại Lv5:</color> {s.passiveName}" : "";
+            string passiveLine = s.hasPassiveLv5 ? $"\n<color=#ffe3a2>Nội tại Lv5:</color> {s.passiveName}" : "";
             if (summaryStatsText != null)
             {
                 summaryStatsText.text =
                     $"<b>Cấp {combat.PlayerLevel} · Phái {clsName}</b>\n" +
-                    $"• <color=#ff8580>Máu:</color> {combat.PlayerHP}/{s.MaxHp}  ·  <color=#70b8ff>Linh lực:</color> {combat.PlayerMP}/{s.MaxMp}\n" +
-                    $"• <color=#ffb36b>Công kích:</color> {s.Attack}  ·  <color=#7ee39b>Phòng thủ:</color> {s.Defense}\n" +
-                    $"• <color=#7de2e2>Chính xác:</color> {s.Accuracy}  ·  <color=#7de2e2>Né tránh:</color> {s.Evasion}\n" +
-                    $"• <color=#ffe07a>Chí mạng:</color> {s.critPct:0.#}% · <color=#ffb36b>ST chiêu:</color> {(s.skillDamageBonus - 1f) * 100f:+0.#;0}%\n" +
-                    $"• Tốc chạy: {s.moveSpeedMultiplier * 100f:0.#}%{passiveLine}";
+                    $"<color=#ff8580>Máu:</color> {combat.PlayerHP}/{s.MaxHp} · <color=#70b8ff>Linh lực:</color> {combat.PlayerMP}/{s.MaxMp}\n" +
+                    $"<color=#ffb36b>Công kích:</color> {s.Attack} · <color=#7ee39b>Phòng thủ:</color> {s.Defense}\n" +
+                    $"<color=#7de2e2>Chính xác:</color> {s.Accuracy} · <color=#7de2e2>Né tránh:</color> {s.Evasion}\n" +
+                    $"<color=#ffe07a>Chí mạng:</color> {s.critPct:0.#}% · <color=#ffb36b>ST chiêu:</color> {(s.skillDamageBonus - 1f) * 100f:+0.#;0}%\n" +
+                    $"Tốc độ di chuyển: {s.moveSpeedMultiplier * 100f:0.#}%{passiveLine}";
             }
 
             if (activeTab == CharacterTab.Attributes)
@@ -551,11 +551,11 @@ namespace HuyenLo.Probes.UI
                 }
                 fullStatsText.text =
                     $"<b>Chỉ số nhân vật</b>\n" +
-                    $"<color=#ff8580>Máu</color> {s.MaxHp}   <color=#70b8ff>Linh lực</color> {s.MaxMp}\n" +
-                    $"Công kích {s.Attack}   Phòng thủ {s.Defense}\n" +
-                    $"Chính xác {s.Accuracy}   Né tránh {s.Evasion}\n" +
-                    $"Chí mạng {s.critPct:0.#}%   ST chiêu {(s.skillDamageBonus - 1f) * 100f:+0.#;0}%\n" +
-                    $"Tốc chạy {s.moveSpeedMultiplier * 100f:0.#}%";
+                    $"<color=#ff8580>Máu:</color> {s.MaxHp} · <color=#70b8ff>Linh lực:</color> {s.MaxMp}\n" +
+                    $"<color=#ffb36b>Công kích:</color> {s.Attack} · <color=#7ee39b>Phòng thủ:</color> {s.Defense}\n" +
+                    $"<color=#7de2e2>Chính xác:</color> {s.Accuracy} · <color=#7de2e2>Né tránh:</color> {s.Evasion}\n" +
+                    $"<color=#ffe07a>Chí mạng:</color> {s.critPct:0.#}% · <color=#ffb36b>ST chiêu:</color> {(s.skillDamageBonus - 1f) * 100f:+0.#;0}%\n" +
+                    $"Tốc độ di chuyển: {s.moveSpeedMultiplier * 100f:0.#}%";
             }
             else if (activeTab == CharacterTab.Skills)
             {

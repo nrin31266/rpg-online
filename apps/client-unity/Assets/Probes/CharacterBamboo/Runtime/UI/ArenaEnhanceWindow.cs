@@ -13,40 +13,20 @@ namespace HuyenLo.Probes.UI
         private TMP_Text backLabel;
 
         private TMP_Text goldText;
+        private Image topStoneIcon;
         private TMP_Text stoneCountText;
         private readonly List<ItemSlotView> gearSlots = new List<ItemSlotView>();
         private readonly List<ItemInstance> gearItems = new List<ItemInstance>();
         private ItemDetailsPanel detailsPanel;
         private TMP_Text stepInfoText;
+        private GameObject costRow;
+        private Image costStoneIcon;
+        private TMP_Text costGoldText;
+        private TMP_Text costStoneText;
         private Button enhanceBtn;
         private TMP_Text enhanceBtnLabel;
 
         private long selectedInstanceId;
-        private Image resultSpark;
-        private Color sparkColor;
-        private float sparkStartedAt;
-
-        private void Update()
-        {
-            if (resultSpark == null || !resultSpark.enabled) return;
-            float progress = (Time.unscaledTime - sparkStartedAt) / 0.7f;
-            if (progress >= 1f)
-            {
-                resultSpark.enabled = false;
-                return;
-            }
-            float rise = Mathf.SmoothStep(0f, 1f, progress);
-            resultSpark.rectTransform.anchoredPosition = new Vector2(0f, 6f + 18f * rise);
-            resultSpark.rectTransform.localScale = Vector3.one * (0.64f + 0.60f * Mathf.Sin(progress * Mathf.PI));
-            var color = sparkColor;
-            color.a = 1f - rise;
-            resultSpark.color = color;
-        }
-
-        private void OnDisable()
-        {
-            if (resultSpark != null) resultSpark.enabled = false;
-        }
 
         public void Open()
         {
@@ -80,20 +60,26 @@ namespace HuyenLo.Probes.UI
             topBar.sizeDelta = new Vector2(-40, 32);
 
             var topHlg = topBar.gameObject.AddComponent<HorizontalLayoutGroup>();
-            topHlg.spacing = 10;
+            topHlg.spacing = 8;
             topHlg.childAlignment = TextAnchor.MiddleLeft;
             topHlg.childControlWidth = false;
             topHlg.childControlHeight = false;
 
             ArenaUiStyle.CreateButton("OpenTransfer", topBar, theme, "Chuyển giao", 124, 28, 13f, () => router.OpenTransfer());
-            stoneCountText = ArenaUiStyle.CreateText("StoneCount", topBar, theme, "Huyền Tinh Thạch: 0", 13.5f, ArenaUiStyle.TextLight, TextAlignmentOptions.MidlineLeft, bold: true);
-            stoneCountText.rectTransform.sizeDelta = new Vector2(280, 28);
+            topStoneIcon = ArenaUiStyle.CreateRect("StoneIcon", topBar).gameObject.AddComponent<Image>();
+            topStoneIcon.preserveAspect = true;
+            topStoneIcon.raycastTarget = false;
+            topStoneIcon.rectTransform.sizeDelta = new Vector2(20, 20);
+            stoneCountText = ArenaUiStyle.CreateText("StoneCount", topBar, theme, "0", 14f, ArenaUiStyle.TextLight, TextAlignmentOptions.MidlineLeft, bold: true);
+            stoneCountText.rectTransform.sizeDelta = new Vector2(90, 28);
 
             var goldIcon = ArenaUiStyle.CreateRect("GoldIcon", topBar).gameObject.AddComponent<Image>();
             goldIcon.sprite = theme.goldIcon;
+            goldIcon.preserveAspect = true;
+            goldIcon.raycastTarget = false;
             goldIcon.rectTransform.sizeDelta = new Vector2(20, 20);
             goldText = ArenaUiStyle.CreateText("GoldText", topBar, theme, "0", 14f, ArenaUiStyle.TextGold, TextAlignmentOptions.MidlineLeft, bold: true);
-            goldText.rectTransform.sizeDelta = new Vector2(200, 28);
+            goldText.rectTransform.sizeDelta = new Vector2(180, 28);
 
             var body = ArenaUiStyle.CreateRect("Body", bg.transform);
             ArenaUiStyle.Stretch(body, 20, 18, 20, 74);
@@ -108,7 +94,7 @@ namespace HuyenLo.Probes.UI
             sr.horizontal = false; sr.scrollSensitivity = 20f;
 
             var viewport = ArenaUiStyle.CreateRect("Viewport", scrollBg.transform);
-            ArenaUiStyle.Stretch(viewport, 6, 6, 18, 6);
+            ArenaUiStyle.Stretch(viewport, 4, 4, 16, 4);
             viewport.gameObject.AddComponent<RectMask2D>();
             sr.viewport = viewport;
 
@@ -118,11 +104,11 @@ namespace HuyenLo.Probes.UI
             content.offsetMin = Vector2.zero;
             content.offsetMax = Vector2.zero;
             var grid = content.gameObject.AddComponent<GridLayoutGroup>();
-            grid.cellSize = new Vector2(58, 58);
-            grid.spacing = new Vector2(4, 4);
+            grid.cellSize = new Vector2(61, 61);
+            grid.spacing = new Vector2(1, 1);
             grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
             grid.constraintCount = 6;
-            grid.padding = new RectOffset(2, 2, 2, 2);
+            grid.padding = new RectOffset(1, 1, 1, 1);
             content.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
             sr.content = content;
 
@@ -141,7 +127,7 @@ namespace HuyenLo.Probes.UI
             for (int i = 0; i < ArenaEconomySession.BagCapacity; i++)
             {
                 int idx = i;
-                var slot = ItemSlotView.Create($"EnhSlot_{i}", content, theme, 58f, 48f);
+                var slot = ItemSlotView.Create($"EnhSlot_{i}", content, theme, 61f, 50f);
                 slot.button.onClick.AddListener(() => OnSlotClicked(idx));
                 gearSlots.Add(slot);
             }
@@ -156,11 +142,37 @@ namespace HuyenLo.Probes.UI
             detailsPanel.actionsContainer.gameObject.SetActive(false);
 
             var costBox = ArenaUiStyle.CreateSlicedImage("CostBox", rightCol, theme.hudSubpanel, 1.0f);
-            costBox.rectTransform.sizeDelta = new Vector2(312, 66);
-            var cbLe = costBox.gameObject.AddComponent<LayoutElement>(); cbLe.minHeight = 66; cbLe.preferredHeight = 66;
+            costBox.rectTransform.sizeDelta = new Vector2(312, 68);
+            var cbLe = costBox.gameObject.AddComponent<LayoutElement>(); cbLe.minHeight = 68; cbLe.preferredHeight = 68;
+            var cbVlg = costBox.gameObject.AddComponent<VerticalLayoutGroup>();
+            cbVlg.padding = new RectOffset(10, 10, 6, 6);
+            cbVlg.spacing = 4;
+            cbVlg.childControlWidth = true;
+            cbVlg.childControlHeight = true;
+            cbVlg.childForceExpandHeight = false;
+
+            costRow = ArenaUiStyle.CreateRect("CostIcons", costBox.transform).gameObject;
+            costRow.AddComponent<LayoutElement>().preferredHeight = 20f;
+            var crHlg = costRow.AddComponent<HorizontalLayoutGroup>();
+            crHlg.spacing = 6;
+            crHlg.childAlignment = TextAnchor.MiddleLeft;
+            crHlg.childControlWidth = false;
+            crHlg.childControlHeight = false;
+            var cGoldIcon = ArenaUiStyle.CreateRect("CostGoldIcon", costRow.transform).gameObject.AddComponent<Image>();
+            cGoldIcon.sprite = theme.goldIcon; cGoldIcon.preserveAspect = true; cGoldIcon.raycastTarget = false;
+            cGoldIcon.rectTransform.sizeDelta = new Vector2(16, 16);
+            costGoldText = ArenaUiStyle.CreateText("CostGoldText", costRow.transform, theme, "0", 12.5f, ArenaUiStyle.TextLight, TextAlignmentOptions.MidlineLeft, bold: true);
+            costGoldText.rectTransform.sizeDelta = new Vector2(96, 18);
+            costStoneIcon = ArenaUiStyle.CreateRect("CostStoneIcon", costRow.transform).gameObject.AddComponent<Image>();
+            costStoneIcon.preserveAspect = true; costStoneIcon.raycastTarget = false;
+            costStoneIcon.rectTransform.sizeDelta = new Vector2(16, 16);
+            costStoneText = ArenaUiStyle.CreateText("CostStoneText", costRow.transform, theme, "0/0", 12.5f, ArenaUiStyle.TextLight, TextAlignmentOptions.MidlineLeft, bold: true);
+            costStoneText.rectTransform.sizeDelta = new Vector2(90, 18);
+            costRow.SetActive(false);
+
             stepInfoText = ArenaUiStyle.CreateText("StepInfo", costBox.transform, theme, "", 12f, ArenaUiStyle.TextLight, TextAlignmentOptions.TopLeft);
             stepInfoText.enableAutoSizing = true; stepInfoText.fontSizeMin = 10f; stepInfoText.fontSizeMax = 12.5f;
-            ArenaUiStyle.Stretch(stepInfoText.rectTransform, 10, 8, 10, 8);
+            stepInfoText.gameObject.AddComponent<LayoutElement>().flexibleHeight = 1f;
 
             var commands = ArenaUiStyle.CreateWindowCommands(bg.rectTransform);
             enhanceBtn = ArenaUiStyle.CreateWindowCommand("ConfirmEnhance", commands, theme, "Cường hóa [E]", 176f, false, OnConfirmEnhance);
@@ -178,8 +190,12 @@ namespace HuyenLo.Probes.UI
             if (econ == null || econ.Catalog == null) return;
 
             int stones = econ.Bag.CountTemplate(EnhancementRules.EnhanceStoneTemplateId);
-            goldText.text = $"{econ.Gold:N0} Vàng";
-            stoneCountText.text = $"Huyền Tinh Thạch: {stones}";
+            var stoneDef = econ.Catalog.Get(EnhancementRules.EnhanceStoneTemplateId);
+            var stoneSprite = stoneDef != null ? stoneDef.icon : null;
+            if (topStoneIcon != null) { topStoneIcon.sprite = stoneSprite; topStoneIcon.enabled = stoneSprite != null; }
+            if (costStoneIcon != null) { costStoneIcon.sprite = stoneSprite; costStoneIcon.enabled = stoneSprite != null; }
+            goldText.text = $"{econ.Gold:N0}";
+            stoneCountText.text = stones.ToString();
 
             gearItems.Clear();
             for (int i = 0; i < econ.Bag.Capacity; i++)
@@ -222,8 +238,9 @@ namespace HuyenLo.Probes.UI
 
             if (selectedInst == null)
             {
+                costRow.SetActive(false);
                 detailsPanel.Clear("Chưa có trang bị trong hành trang.\nHãy mua từ Bách Luyện, tháo món đang mặc hoặc cấp qua F3.");
-                stepInfoText.text = "Trần bậc: I (+4) · II (+6) · III (+8)\nMốc Tinh Hoa I (+4) · Tinh Hoa II (Bậc III +8)";
+                stepInfoText.text = "Chọn trang bị bên trái để cường hóa.";
                 enhanceBtnLabel.text = "Cường hóa [E]";
                 return;
             }
@@ -237,17 +254,19 @@ namespace HuyenLo.Probes.UI
                 detailsPanel.ShowInstance(selectedInst, selDef, pLv, pCls, false, "", cost.targetLevel);
                 string goldColor = econ.Gold >= cost.goldCost ? "#E6F0C2" : "#FF7366";
                 string stoneColor = stones >= cost.stoneCost ? "#E6F0C2" : "#FF7366";
-                int cap = EnhancementRules.MaxEnhanceLevelForTier(selDef.tier);
+                costRow.SetActive(true);
+                costGoldText.text = $"<color={goldColor}>{cost.goldCost:N0}</color>";
+                costStoneText.text = $"<color={stoneColor}>{stones}/{cost.stoneCost}</color>";
                 stepInfoText.text =
-                    $"Mục tiêu: +{cost.targetLevel} (Trần Bậc {EnhancementRules.TierRoman(selDef.tier)}: +{cap}) · Tỷ lệ: {cost.successRatePct}%\n" +
-                    $"Chi phí: <color={goldColor}>{cost.goldCost:N0} Vàng</color> · <color={stoneColor}>{stones}/{cost.stoneCost} Huyền Tinh Thạch</color>\n" +
-                    "Lưu ý: Thất bại vẫn tiêu phí và giữ nguyên cấp.";
+                    $"Mục tiêu: +{cost.targetLevel} · Tỷ lệ: {cost.successRatePct}%\n" +
+                    "Thất bại vẫn tiêu phí và giữ nguyên cấp.";
                 enhanceBtnLabel.text = $"Cường hóa +{cost.targetLevel} [E]";
             }
             else
             {
+                costRow.SetActive(false);
                 detailsPanel.ShowInstance(selectedInst, selDef, pLv, pCls, false, reason, null);
-                stepInfoText.text = $"{reason}\nTrần bậc: I (+4) · II (+6) · III (+8)";
+                stepInfoText.text = reason;
                 enhanceBtnLabel.text = "Không thể cường hóa";
             }
         }
@@ -266,28 +285,8 @@ namespace HuyenLo.Probes.UI
                 router.ShowToast(ActionResult.Fail("Chưa chọn trang bị trong hành trang"));
                 return;
             }
-            var economy = router.Economy;
-            long balance = economy.Gold;
-            var res = economy.TryEnhance(selectedInstanceId);
+            var res = router.Economy.TryEnhance(selectedInstanceId);
             router.ShowToast(res);
-            if (economy.Gold == balance) return;
-
-            int index = gearItems.FindIndex(item => item.instanceId == selectedInstanceId);
-            if (index < 0) return;
-            if (resultSpark == null)
-            {
-                resultSpark = ArenaUiStyle.CreateRect("EnhanceResult", gearSlots[index].transform).gameObject.AddComponent<Image>();
-                resultSpark.rectTransform.sizeDelta = new Vector2(42f, 42f);
-                resultSpark.raycastTarget = false;
-                resultSpark.preserveAspect = true;
-            }
-            resultSpark.rectTransform.SetParent(gearSlots[index].transform, false);
-            resultSpark.rectTransform.SetAsLastSibling();
-            resultSpark.sprite = res.ok ? router.Theme.enhanceStarOn : router.Theme.cross;
-            sparkColor = res.ok ? Color.white : new Color(1f, 0.53f, 0.44f);
-            sparkStartedAt = Time.unscaledTime;
-            resultSpark.enabled = true;
-            Update();
         }
 
         public void ConfirmFromSlot(ItemSlotView slot)

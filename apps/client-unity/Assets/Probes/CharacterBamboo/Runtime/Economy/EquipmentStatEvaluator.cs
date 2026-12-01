@@ -110,17 +110,17 @@ namespace HuyenLo.Probes.Economy
             switch (slot)
             {
                 case EquipmentSlot.Weapon:
-                    th1 = "+0,5% Chí mạng"; th2 = "+6 Chính xác"; break;
+                    th1 = "Chí mạng: +0.5%"; th2 = "Chính xác: +6"; break;
                 case EquipmentSlot.Armor:
-                    th1 = "+18 Máu"; th2 = "+6 Phòng thủ"; break;
+                    th1 = "Máu tối đa: +18"; th2 = "Phòng thủ: +6"; break;
                 case EquipmentSlot.Ring:
-                    th1 = "+4 Chính xác"; th2 = "+0,5% Chí mạng"; break;
+                    th1 = "Chính xác: +4"; th2 = "Chí mạng: +0.5%"; break;
                 case EquipmentSlot.Necklace:
-                    th1 = "+10 Linh lực"; th2 = "+18 Linh lực"; break;
+                    th1 = "Linh lực tối đa: +10"; th2 = "Linh lực tối đa: +18"; break;
                 case EquipmentSlot.JadeCharm:
-                    th1 = "+12 Máu"; th2 = "+24 Máu"; break;
+                    th1 = "Máu tối đa: +12"; th2 = "Máu tối đa: +24"; break;
                 case EquipmentSlot.SpiritSeal:
-                    th1 = "+5 Chính xác"; th2 = "+10 Chính xác"; break;
+                    th1 = "Chính xác: +5"; th2 = "Chính xác: +10"; break;
                 default:
                     th1 = th2 = ""; break;
             }

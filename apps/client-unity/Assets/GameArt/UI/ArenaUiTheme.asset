@@ -57,6 +57,7 @@ MonoBehaviour:
   cooldownRing: {fileID: 21300000, guid: b4efe001c7d4f7b0ab3e9d3937b5b135, type: 3}
   menuIcon: {fileID: 21300000, guid: 05ca127dbdee1b5aa886d02858551625, type: 3}
   focusAuto: {fileID: 21300000, guid: 942f55fee0e4b7b558aa6aa43cc148ec, type: 3}
+  focusPinned: {fileID: 21300000, guid: a927b8cc1bb2efaf793b7bcf0514bd6b, type: 3}
   slotItem: {fileID: 21300000, guid: 18f0f8e1070e486eca74e0bd6bae4013, type: 3}
   slotSkill: {fileID: 21300000, guid: abd5eff09b9625621ac47daaaf6c2f9c, type: 3}
   slotSelection: {fileID: 21300000, guid: 9bc20a41d13432ba39b38edcf8bc0fcd, type: 3}

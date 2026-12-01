@@ -65,6 +65,7 @@ namespace HuyenLo.Probes.UI
         public Sprite cooldownRing;
         public Sprite menuIcon;
         public Sprite focusAuto;
+        public Sprite focusPinned;
 
         [Header("Slots, Rarity & Selection")]
         public Sprite slotItem;

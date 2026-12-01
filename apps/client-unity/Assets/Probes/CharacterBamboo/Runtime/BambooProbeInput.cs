@@ -64,6 +64,8 @@ namespace HuyenLo.Probes
             dev = map.FindAction("ToggleDevTools", true);
             back = map.FindAction("Back", true);
             attack = map.AddAction("CombatExecute", InputActionType.Button, "<Keyboard>/e");
+            attack.AddBinding("<Keyboard>/enter");
+            attack.AddBinding("<Keyboard>/numpadEnter");
             autoAttack=map.AddAction("AutoAttack",InputActionType.Button,"<Keyboard>/t");
             cycle = map.AddAction("CombatCycle", InputActionType.Button, "<Keyboard>/tab");
             select = map.AddAction("CombatSelect", InputActionType.Button, "<Mouse>/leftButton");
@@ -165,8 +167,7 @@ namespace HuyenLo.Probes
                     uiRouter.HudView?.ToggleMapInfoVisible();
                     return;
                 }
-                if (kb.hKey.wasPressedThisFrame || !uiRouter.HasBlockingModal &&
-                    (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame))
+                if (kb.hKey.wasPressedThisFrame)
                 {
                     uiRouter.OpenUtility(UI.UtilityPopoverKind.Chat);
                     motor.ClearInput(); StopAutoAttack(); combat?.CancelPending();
@@ -229,12 +230,10 @@ namespace HuyenLo.Probes
                 if (horizontalPress || (axis != 0 && axis != previousAxis) || jump.WasPressedThisFrame()) combat.CancelPending();
                 if (cycle.WasPressedThisFrame())
                 {
-                    combat.Cycle(kb != null && kb.shiftKey.isPressed ? -1 : 1);
-                    if (combat.Focus >= 0) uiRouter?.ClearNpcFocus();
+                    int dir = kb != null && kb.shiftKey.isPressed ? -1 : 1;
+                    if (uiRouter != null) uiRouter.CycleUnifiedTarget(dir);
+                    else combat.Cycle(dir);
                 }
-                if (kb != null && kb.downArrowKey.wasPressedThisFrame && uiRouter != null && economy != null &&
-                    economy.TryFindNearestNpcInRange(out var nearbyNpc, out _))
-                    uiRouter.FocusNpc((int)nearbyNpc);
                 if (select.WasPressedThisFrame() && Mouse.current != null && Camera.main != null &&
                     (tools == null || !tools.ContainsPointer(Mouse.current.position.ReadValue())) &&
                     (skillPreview == null || !skillPreview.ContainsPointer(Mouse.current.position.ReadValue())) &&
@@ -302,9 +301,13 @@ namespace HuyenLo.Probes
         private bool TryInteractNearestNpcOnExecute()
         {
             if (uiRouter == null || economy == null) return false;
-            if (uiRouter.FocusedNpcIndex >= 0 && economy.IsWithinNpcRange((Economy.NpcId)uiRouter.FocusedNpcIndex))
+            if (uiRouter.FocusedNpcIndex >= 0)
             {
-                uiRouter.OpenNpcDialogue((Economy.NpcId)uiRouter.FocusedNpcIndex);
+                var focusedNpc = (Economy.NpcId)uiRouter.FocusedNpcIndex;
+                if (economy.IsWithinNpcRange(focusedNpc))
+                    uiRouter.OpenNpcDialogue(focusedNpc);
+                else
+                    uiRouter.ShowToast(false, "Hãy lại gần NPC để tương tác");
                 return true;
             }
             if (!economy.TryFindNearestNpcInRange(out var npcId, out _)) return false;

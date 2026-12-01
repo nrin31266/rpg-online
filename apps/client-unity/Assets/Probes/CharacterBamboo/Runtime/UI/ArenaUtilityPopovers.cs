@@ -28,7 +28,7 @@ namespace HuyenLo.Probes.UI
         private readonly List<string> chatHistory = new List<string>
         {
             "[Hệ thống] Đấu Trường Thanh Trúc · Sân thử kinh tế & kỹ năng.",
-            "[Gợi ý] Nhấn F3 mở DEV · I Túi · C Thuộc tính · K Kỹ năng."
+            "[Gợi ý] Nhấn F3 mở DEV · I Túi · C Thuộc tính · K Kỹ năng · H Chat."
         };
         private Button composeChat;
         private ScrollRect historyScroll;
@@ -178,20 +178,16 @@ namespace HuyenLo.Probes.UI
                 case UtilityPopoverKind.Settings:
                     titleText.text = "Cài Đặt & Phím Tắt";
                     badgeText.text = $"Tỷ lệ giao diện hiện tại: {Mathf.RoundToInt(currentScale * 100f)}%";
-                    bool attackToLock = router.Combat == null || router.Combat.AcquireMode == BambooProbeCombatSession.FocusAcquireMode.AttackToLock;
+                    bool keepInPack = router.Combat == null || router.Combat.KeepTargetInPack;
                     AddActionRow(theme,
                         ("UI 90%", () => SetScale(0.90f)),
                         ("UI 100%", () => SetScale(1.00f)),
                         ("UI 115%", () => SetScale(1.15f)));
                     AddActionRow(theme,
-                        (attackToLock ? "Mục tiêu: Đánh mới giữ" : "Mục tiêu: Tự bắt gần nhất", () =>
+                        (keepInPack ? "Giữ mục tiêu khi đánh bầy: BẬT" : "Giữ mục tiêu khi đánh bầy: TẮT", () =>
                         {
                             if (router.Combat != null)
-                            {
-                                router.Combat.AcquireMode = attackToLock
-                                    ? BambooProbeCombatSession.FocusAcquireMode.AutoProximity
-                                    : BambooProbeCombatSession.FocusAcquireMode.AttackToLock;
-                            }
+                                router.Combat.KeepTargetInPack = !keepInPack;
                             RebuildContent();
                         }));
                     AddActionRow(theme,
@@ -204,8 +200,8 @@ namespace HuyenLo.Probes.UI
                         "Phím tắt chuẩn PC:\n" +
                         "• Di chuyển: A / D / Mũi tên · Nhảy: W / Space\n" +
                         "• Trong cửa sổ: Mũi tên chọn · E / Enter xác nhận · Esc quay lại\n" +
-                        "• Chọn chiêu: 1 / 2 / 3 · Thi triển: E · Tự đánh: T / Shift+T\n" +
-                        "• Đổi mục tiêu: Tab / Shift+Tab · Nhanh Máu/Linh/Ăn: 4 / 5 / R\n" +
+                        "• Chọn chiêu: 1 / 2 / 3 · Đánh / Tương tác: E / Enter · Tự đánh: T / Shift+T\n" +
+                        "• Khóa/đổi mục tiêu: Tab / Shift+Tab · Chat: H · Nhanh Máu/Linh/Ăn: 4 / 5 / R\n" +
                         "• Túi: I / B · Thuộc tính: C · Kỹ năng: K · Nhiệm vụ: Q · Khu vực: M · DEV: F3");
                     break;
 

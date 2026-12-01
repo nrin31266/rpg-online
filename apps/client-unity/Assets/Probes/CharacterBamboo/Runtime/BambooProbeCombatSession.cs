@@ -111,6 +111,7 @@ namespace HuyenLo.Probes
         public bool AIEnabled { get; set; } = true;
         public bool Invulnerable { get; set; }
         public FocusAcquireMode AcquireMode { get; set; } = FocusAcquireMode.AutoProximity;
+        public bool KeepTargetInPack { get; set; } = true;
         private bool npcFocusActive;
 
         public void SetNpcFocusActive(bool active)
@@ -139,7 +140,7 @@ namespace HuyenLo.Probes
         public int PlayerHP { get; private set; }
         public int Focus => focus;
         public FocusMode Selection { get; private set; }
-        public string Feedback { get; private set; } = "Tab chọn · E đánh · click chỉ chọn";
+        public string Feedback { get; private set; } = "Tab khóa/đổi · E / Enter đánh · click chọn";
         public float PlayerHitAt { get; private set; } = -100;
         public float PlayerDeathAt { get; private set; } = -100;
         public int PlayerHitDirection { get; private set; }
@@ -174,6 +175,7 @@ namespace HuyenLo.Probes
             // Script reload discards the explicitly nonserialized simulation state; restart this local fixture.
             if(definition!=null && mobs!=null && Array.Exists(mobs,m=>m.stats==null)) Awake();
         }
+        private void OnDisable() => npcFocusActive = false;
         private void FixedUpdate() => Step(Time.fixedDeltaTime);
         private void ResetCombatStatsAndPools()
         {
@@ -294,6 +296,29 @@ namespace HuyenLo.Probes
         }
         public void CancelPending() { bool hadPending = Pending; pendingTarget = -1; if (hadPending && motor != null) motor.SetMove(0); }
         public void ClearFocus() { focus = -1; Selection = FocusMode.None; CancelPending(); }
+        public void ReleaseAutoFocusForNpc()
+        {
+            if (Selection == FocusMode.Explicit) return;
+            focus = -1;
+            CancelPending();
+            Selection = FocusMode.Auto;
+        }
+        public bool TryGetNearestAutoMob(out int mobIndex, out float distance)
+        {
+            if (SkillsEnabled)
+                return TryGetNearestSkillMob(selectedSkill, true, out mobIndex, out distance);
+            mobIndex = -1;
+            distance = float.MaxValue;
+            for (int i = 0; i < mobs.Length; i++)
+            {
+                if (mobs[i].hp <= 0) continue;
+                float axis = NsoMaxAxisDistance(PlayerCenter, Center(mobs[i]));
+                if (axis > 6f) continue;
+                float d = Vector2.Distance(PlayerCenter, Center(mobs[i]));
+                if (d < distance) { mobIndex = i; distance = d; }
+            }
+            return mobIndex >= 0;
+        }
         private bool Valid(int index, int life) => index >= 0 && index < mobs.Length && mobs[index].hp > 0 && mobs[index].life == life;
         public void Select(int index, FocusMode mode = FocusMode.Explicit)
         {

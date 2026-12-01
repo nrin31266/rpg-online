@@ -13,16 +13,12 @@ namespace HuyenLo.Probes.UI
         public TMP_Text titleText;
         public TMP_Text metaText;
         public TMP_Text bodyText;
-        public Image star1;
-        public Image star2;
-        public TMP_Text tinhHoaText;
         public TMP_Text statusReasonText;
         public RectTransform actionsContainer;
 
         private ArenaUiTheme theme;
         private ScrollRect bodyScroll;
         private Image enhanceBgFill;
-        private Image enhanceMedallion;
         private ItemEnhanceOrbitGraphic enhanceOrbit;
 
         public void Initialize(ArenaUiTheme uiTheme) => theme = uiTheme;
@@ -31,13 +27,10 @@ namespace HuyenLo.Probes.UI
         {
             if (icon != null) icon.enabled = false;
             if (rarityFrame != null) rarityFrame.enabled = false;
-            ItemEnhanceSlotVisual.Apply(enhanceBgFill, enhanceMedallion, enhanceOrbit, false, 0, 0);
+            ItemEnhanceSlotVisual.Apply(enhanceBgFill, enhanceOrbit, false, 0, 0);
             if (titleText != null) titleText.text = "Chưa chọn vật phẩm";
             if (metaText != null) metaText.text = "";
             SetBody(hint);
-            if (star1 != null) star1.enabled = false;
-            if (star2 != null) star2.enabled = false;
-            if (tinhHoaText != null) tinhHoaText.text = "";
             if (statusReasonText != null) statusReasonText.text = "";
         }
 
@@ -57,7 +50,7 @@ namespace HuyenLo.Probes.UI
                 rarityFrame.sprite = theme != null ? theme.RarityFrame((int)inst.rarity) : null;
                 rarityFrame.enabled = def.IsEquipment && rarityFrame.sprite != null;
             }
-            ItemEnhanceSlotVisual.Apply(enhanceBgFill, enhanceMedallion, enhanceOrbit, def.IsEquipment, inst.enhanceLevel, 0);
+            ItemEnhanceSlotVisual.Apply(enhanceBgFill, enhanceOrbit, def.IsEquipment, inst.enhanceLevel, 0);
 
             string enhStr = inst.enhanceLevel > 0 ? $" +{inst.enhanceLevel}" : "";
             string eqStr = isEquipped ? " [Đang mặc]" : "";
@@ -67,7 +60,7 @@ namespace HuyenLo.Probes.UI
             string tierStr = def.tier > 0 ? $"Bậc {EnhancementRules.TierRoman(def.tier)}" : "Nhập môn";
             string slotStr = def.IsEquipment ? EquipmentStatEvaluator.SlotDisplayName(def.equipSlot) : CategoryLabel(def.category);
             string rarityStr = def.IsEquipment ? $" · {EquipmentStatEvaluator.RarityName(inst.rarity)}" : "";
-            string reqLv = def.requiredLevel > 1 ? $" · Yêu cầu Lv.{def.requiredLevel}" : "";
+            string reqLv = def.requiredLevel > 1 ? $" · Cấp yêu cầu: {def.requiredLevel}" : "";
             if (metaText != null)
                 metaText.text = $"{slotStr} · {tierStr}{rarityStr}{reqLv}";
 
@@ -86,31 +79,23 @@ namespace HuyenLo.Probes.UI
                     AppendCompareLine(lines, "Chính xác", cur.acc, next.acc, "#115252");
                     AppendCompareLine(lines, "Né tránh", cur.eva, next.eva, "#115252");
                     if (cur.critPct > 0 || next.critPct > 0)
-                        lines.Add($"• <color=#734700>Chí mạng: +{cur.critPct:0.#}% -> +{next.critPct:0.#}%</color>");
+                        lines.Add($"<color=#734700>Chí mạng: +{cur.critPct:0.#}% -> +{next.critPct:0.#}%</color>");
                     if (cur.moveSpeedPct > 0)
-                        lines.Add($"• <color=#115252>Tốc chạy: +{cur.moveSpeedPct:0.#}%</color>");
-                    SetTinhHoa(next);
-                    AddTinhHoaDetails(lines, next);
+                        lines.Add($"<color=#115252>Tốc độ di chuyển: +{cur.moveSpeedPct:0.#}%</color>");
+                    AddTinhHoaDetails(lines, next, def);
                 }
                 else
                 {
-                    if (cur.hp > 0) lines.Add($"• <color=#9c1b18>Máu tối đa: {ArenaUiStyle.FormatSigned(cur.hp)}</color>");
-                    if (cur.mp > 0) lines.Add($"• <color=#144d8f>Linh lực tối đa: {ArenaUiStyle.FormatSigned(cur.mp)}</color>");
-                    if (cur.atk > 0) lines.Add($"• <color=#8c3d04>Công kích: {ArenaUiStyle.FormatSigned(cur.atk)}</color>");
-                    if (cur.def > 0) lines.Add($"• <color=#165928>Phòng thủ: {ArenaUiStyle.FormatSigned(cur.def)}</color>");
-                    if (cur.acc > 0) lines.Add($"• <color=#115252>Chính xác: {ArenaUiStyle.FormatSigned(cur.acc)}</color>");
-                    if (cur.eva > 0) lines.Add($"• <color=#115252>Né tránh: {ArenaUiStyle.FormatSigned(cur.eva)}</color>");
-                    if (cur.critPct > 0) lines.Add($"• <color=#734700>Chí mạng: +{cur.critPct:0.#}%</color>");
-                    if (cur.moveSpeedPct > 0) lines.Add($"• <color=#115252>Tốc chạy: +{cur.moveSpeedPct:0.#}%</color>");
-                    SetTinhHoa(cur);
-                    AddTinhHoaDetails(lines, cur);
+                    if (cur.hp > 0) lines.Add($"<color=#9c1b18>Máu tối đa: {ArenaUiStyle.FormatSigned(cur.hp)}</color>");
+                    if (cur.mp > 0) lines.Add($"<color=#144d8f>Linh lực tối đa: {ArenaUiStyle.FormatSigned(cur.mp)}</color>");
+                    if (cur.atk > 0) lines.Add($"<color=#8c3d04>Công kích: {ArenaUiStyle.FormatSigned(cur.atk)}</color>");
+                    if (cur.def > 0) lines.Add($"<color=#165928>Phòng thủ: {ArenaUiStyle.FormatSigned(cur.def)}</color>");
+                    if (cur.acc > 0) lines.Add($"<color=#115252>Chính xác: {ArenaUiStyle.FormatSigned(cur.acc)}</color>");
+                    if (cur.eva > 0) lines.Add($"<color=#115252>Né tránh: {ArenaUiStyle.FormatSigned(cur.eva)}</color>");
+                    if (cur.critPct > 0) lines.Add($"<color=#734700>Chí mạng: +{cur.critPct:0.#}%</color>");
+                    if (cur.moveSpeedPct > 0) lines.Add($"<color=#115252>Tốc độ di chuyển: +{cur.moveSpeedPct:0.#}%</color>");
+                    AddTinhHoaDetails(lines, cur, def);
                 }
-            }
-            else
-            {
-                if (star1 != null) star1.enabled = false;
-                if (star2 != null) star2.enabled = false;
-                if (tinhHoaText != null) tinhHoaText.text = "";
             }
 
             if (!string.IsNullOrEmpty(def.description))
@@ -118,16 +103,16 @@ namespace HuyenLo.Probes.UI
                 if (lines.Count > 0) lines.Add("");
                 lines.Add($"<i><color=#4a3b2e>{def.description}</color></i>");
             }
-            if (inst.binding != ItemBinding.None) lines.Add("<color=#7a1c1c>• Ràng buộc nhiệm vụ (không bán/chuyển giao)</color>");
+            if (inst.binding != ItemBinding.None) lines.Add("<color=#7a1c1c>Ràng buộc nhiệm vụ (không bán/chuyển giao)</color>");
             if (def.canSell && def.sellPriceCommon > 0)
             {
                 int sellVal = EquipmentStatEvaluator.ComputeSellPrice(def, inst.rarity);
                 string openNote = def.priceStatus == PriceStatus.ProbeOpenEstimate ? " (Giá thử)" : "";
-                lines.Add($"• <color=#6e4800>Giá bán: {sellVal:N0} Vàng{openNote}</color>");
+                lines.Add($"<color=#6e4800>Giá bán: {sellVal:N0} Vàng{openNote}</color>");
             }
             else
             {
-                lines.Add("<color=#594c40>• Không thể bán</color>");
+                lines.Add("<color=#594c40>Không thể bán</color>");
             }
             SetBody(string.Join("\n", lines));
 
@@ -155,13 +140,10 @@ namespace HuyenLo.Probes.UI
         {
             if (icon != null) { icon.sprite = customIcon; icon.enabled = customIcon != null; }
             if (rarityFrame != null) rarityFrame.enabled = false;
-            ItemEnhanceSlotVisual.Apply(enhanceBgFill, enhanceMedallion, enhanceOrbit, false, 0, 0);
+            ItemEnhanceSlotVisual.Apply(enhanceBgFill, enhanceOrbit, false, 0, 0);
             if (titleText != null) titleText.text = title ?? "";
             if (metaText != null) metaText.text = meta ?? "";
             SetBody(body ?? "");
-            if (star1 != null) star1.enabled = false;
-            if (star2 != null) star2.enabled = false;
-            if (tinhHoaText != null) tinhHoaText.text = "";
             if (statusReasonText != null)
             {
                 statusReasonText.text = statusReason ?? "";
@@ -176,31 +158,18 @@ namespace HuyenLo.Probes.UI
             if (bodyScroll != null) bodyScroll.verticalNormalizedPosition = 1f;
         }
 
-        private void SetTinhHoa(EvaluatedItemStats stats)
+        private static void AddTinhHoaDetails(List<string> lines, EvaluatedItemStats stats, ItemDefinition def)
         {
-            if (star1 != null && theme != null)
+            if (def == null || !def.canEnhance) return;
+            lines.Add(stats.tinhHoa1Unlocked
+                ? $"<color=#146326><b>(+4) {stats.tinhHoa1Text}</b></color>"
+                : $"<color=#7a7066>(+4) {stats.tinhHoa1Text}</color>");
+            if (def.tier >= 3)
             {
-                star1.enabled = true;
-                star1.sprite = stats.tinhHoa1Unlocked ? theme.enhanceStarOn : theme.enhanceStarOff;
+                lines.Add(stats.tinhHoa2Unlocked
+                    ? $"<color=#8a4b00><b>(+8) {stats.tinhHoa2Text}</b></color>"
+                    : $"<color=#7a7066>(+8) {stats.tinhHoa2Text}</color>");
             }
-            if (star2 != null && theme != null)
-            {
-                star2.enabled = true;
-                star2.sprite = stats.tinhHoa2Unlocked ? theme.enhanceStarOn : theme.enhanceStarOff;
-            }
-            if (tinhHoaText != null)
-            {
-                string s1 = stats.tinhHoa1Unlocked ? "Đã mở" : "Khóa (+4)";
-                string s2 = stats.tinhHoa2Unlocked ? "Đã mở" : "Khóa (Bậc III +8)";
-                tinhHoaText.text = $"Tinh Hoa I · {s1}\nTinh Hoa II · {s2}";
-            }
-        }
-
-        private static void AddTinhHoaDetails(List<string> lines, EvaluatedItemStats stats)
-        {
-            lines.Add("");
-            lines.Add($"<b>Tinh Hoa I</b> · {stats.tinhHoa1Text}");
-            lines.Add($"<b>Tinh Hoa II</b> · {stats.tinhHoa2Text}");
         }
 
         private static void AppendCompareLine(List<string> lines, string label, float cur, float next, string hexColor)
@@ -210,8 +179,8 @@ namespace HuyenLo.Probes.UI
             int b = EvaluatedCharacterStats.RoundHalfUp(next);
             int delta = b - a;
             lines.Add(delta > 0
-                ? $"• <color={hexColor}>{label}: {a} -> {b} (+{delta})</color>"
-                : $"• <color={hexColor}>{label}: {a}</color>");
+                ? $"<color={hexColor}>{label}: +{a} -> +{b} (+{delta})</color>"
+                : $"<color={hexColor}>{label}: +{a}</color>");
         }
 
         private static string CategoryLabel(ItemCategory c) => c switch
@@ -255,7 +224,7 @@ namespace HuyenLo.Probes.UI
             var ibLe = iconBox.gameObject.AddComponent<LayoutElement>();
             ibLe.minWidth = 68; ibLe.preferredWidth = 68;
             ibLe.minHeight = 68; ibLe.preferredHeight = 68;
-            ItemEnhanceSlotVisual.CreateBackdropLayers(iconBox.transform, 4f, out var enhBgFill, out var enhMedallion);
+            ItemEnhanceSlotVisual.CreateBackdropLayers(iconBox.transform, 4f, out var enhBgFill);
             var iconImg = ArenaUiStyle.CreateRect("Icon", iconBox.transform).gameObject.AddComponent<Image>();
             iconImg.rectTransform.sizeDelta = new Vector2(48, 48); // Exact 1:1 48px pixel icon inside rim
             iconImg.preserveAspect = true;
@@ -289,31 +258,12 @@ namespace HuyenLo.Probes.UI
             var divLe = divider.gameObject.AddComponent<LayoutElement>();
             divLe.minHeight = 14; divLe.preferredHeight = 14;
 
-            // Scrollable body so long descriptions / stats never collide with Tinh Hoa or bottom frame
+            // Scrollable body so long descriptions / stats never collide with bottom frame
             var bodyTxt = ArenaUiStyle.CreateTextScroller("BodyScroll", panelImg.transform, theme, ArenaUiStyle.TextPaper, out var bodySr);
             bodyTxt.lineSpacing = 1.5f;
             var bodyLe = bodySr.gameObject.AddComponent<LayoutElement>();
             bodyLe.flexibleHeight = 1f;
             bodyLe.minHeight = 56f;
-            var thRow = ArenaUiStyle.CreateRect("TinhHoaRow", panelImg.transform);
-            thRow.sizeDelta = new Vector2(0, 36);
-            var thLe = thRow.gameObject.AddComponent<LayoutElement>();
-            thLe.minHeight = 36; thLe.preferredHeight = 36;
-            var thHlg = thRow.gameObject.AddComponent<HorizontalLayoutGroup>();
-            thHlg.spacing = 4;
-            thHlg.childAlignment = TextAnchor.MiddleLeft;
-            thHlg.childControlWidth = true;
-            thHlg.childControlHeight = false;
-            thHlg.childForceExpandWidth = false;
-            var s1 = ArenaUiStyle.CreateRect("Star1", thRow).gameObject.AddComponent<Image>();
-            s1.rectTransform.sizeDelta = new Vector2(16, 16);
-            var s1Le = s1.gameObject.AddComponent<LayoutElement>(); s1Le.minWidth = 16; s1Le.minHeight = 16;
-            var s2 = ArenaUiStyle.CreateRect("Star2", thRow).gameObject.AddComponent<Image>();
-            s2.rectTransform.sizeDelta = new Vector2(16, 16);
-            var s2Le = s2.gameObject.AddComponent<LayoutElement>(); s2Le.minWidth = 16; s2Le.minHeight = 16;
-            var thTxt = ArenaUiStyle.CreateText("TinhHoaText", thRow, theme, "", 11.5f, ArenaUiStyle.TextPaper);
-            thTxt.rectTransform.sizeDelta = new Vector2(0, 34);
-            thTxt.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
 
             var reasonTxt = ArenaUiStyle.CreateText("Reason", panelImg.transform, theme, "", 12f, ArenaUiStyle.TextPaperRed, bold: true);
             reasonTxt.rectTransform.sizeDelta = new Vector2(0, 20);
@@ -332,13 +282,9 @@ namespace HuyenLo.Probes.UI
             panel.titleText = titleTxt;
             panel.metaText = metaTxt;
             panel.bodyText = bodyTxt;
-            panel.star1 = s1;
-            panel.star2 = s2;
-            panel.tinhHoaText = thTxt;
             panel.statusReasonText = reasonTxt;
             panel.actionsContainer = actions;
             panel.enhanceBgFill = enhBgFill;
-            panel.enhanceMedallion = enhMedallion;
             panel.enhanceOrbit = enhOrbit;
             panel.Initialize(theme);
             panel.Clear();

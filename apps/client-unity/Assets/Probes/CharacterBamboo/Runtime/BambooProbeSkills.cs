@@ -198,14 +198,23 @@ namespace HuyenLo.Probes
             => mobs[index].hp>0 && (SkillEligible(index,mobs[index].life,PlayerCenter,skill) ||
                 approach && SkillApproach(mobs[index],skill));
 
+        private bool TryGetNearestSkillMob(int skill, bool approach, out int mobIndex, out float distance)
+        {
+            mobIndex = -1;
+            distance = float.MaxValue;
+            for (int pass = 0; pass < (approach ? 2 : 1) && mobIndex < 0; pass++)
+                for (int i = 0; i < mobs.Length; i++)
+                    if (mobs[i].hp > 0 && (pass == 0 ? SkillEligible(i, mobs[i].life, PlayerCenter, skill) : SkillApproach(mobs[i], skill)))
+                    {
+                        float d = Vector2.Distance(PlayerCenter, Center(mobs[i]));
+                        if (d < distance) { mobIndex = i; distance = d; }
+                    }
+            return mobIndex >= 0;
+        }
+
         private void AcquireSkillFocus(int skill,bool approach=true)
         {
-            int best=-1; float distance=float.MaxValue;
-            for(int pass=0;pass<(approach?2:1) && best<0;pass++)
-                for(int i=0;i<mobs.Length;i++)
-                    if(mobs[i].hp>0 && (pass==0 ? SkillEligible(i,mobs[i].life,PlayerCenter,skill) : SkillApproach(mobs[i],skill)))
-                    { var delta=PlayerCenter-Center(mobs[i]);float d=Mathf.Max(Mathf.Abs(delta.x),Mathf.Abs(delta.y));if(d<distance) { best=i; distance=d; } }
-            if(best>=0) Select(best,FocusMode.Auto);
+            if (TryGetNearestSkillMob(skill, approach, out int best, out _)) Select(best, FocusMode.Auto);
             else Selection=FocusMode.Auto;
         }
         private void UpdateCandidatePresence()
@@ -223,6 +232,20 @@ namespace HuyenLo.Probes
             bool allowPassiveAuto = !npcFocusActive && AcquireMode == FocusAcquireMode.AutoProximity && focus < 0 && (entered || Selection == FocusMode.Auto);
             if(available && (handoff || allowPassiveAuto))
                 AcquireSkillFocus(selectedSkill);
+            else if (handoff)
+            {
+                focus = -1;
+                CancelPending();
+            }
+            else if (!KeepTargetInPack && !npcFocusActive && Selection == FocusMode.Auto && focus >= 0 && !PlayerActing && !Pending && available)
+            {
+                if (TryGetNearestAutoMob(out int nearestMob, out float nearestDist) && nearestMob != focus)
+                {
+                    float curDist = Vector2.Distance(PlayerCenter, Center(mobs[focus]));
+                    if (nearestDist + 0.25f < curDist)
+                        Select(nearestMob, FocusMode.Auto);
+                }
+            }
         }
 
         private void ExecuteSkill()

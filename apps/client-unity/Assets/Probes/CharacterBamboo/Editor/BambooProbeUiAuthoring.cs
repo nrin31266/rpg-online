@@ -455,6 +455,7 @@ namespace HuyenLo.Probes.Editor
             theme.cooldownRing = K("cooldown-ring");
             theme.menuIcon = K("menu");
             theme.focusAuto = K("focus-auto");
+            theme.focusPinned = K("focus-pinned");
 
             theme.slotItem = K("slot-item");
             theme.slotSkill = K("slot-skill");

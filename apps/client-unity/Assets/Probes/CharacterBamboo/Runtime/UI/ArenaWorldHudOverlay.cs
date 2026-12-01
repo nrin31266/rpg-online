@@ -33,12 +33,9 @@ namespace HuyenLo.Probes.UI
         {
             public RectTransform root;
             public TMP_Text label;
-            public GameObject promptObj;
-            public TMP_Text promptText;
             public TMP_Text speech;
             public bool lastActive;
             public string lastLabel;
-            public bool lastPromptActive;
         }
 
         private sealed class ArrowIndicator
@@ -201,7 +198,10 @@ namespace HuyenLo.Probes.UI
                 {
                     focusShown = true;
                     float markerOffsetY = string.IsNullOrEmpty(lbl) ? 12f : 28f;
-                    ShowFocus(theme.focusAuto, pos, markerOffsetY);
+                    bool pinned = combat.Selection == BambooProbeCombatSession.FocusMode.Explicit;
+                    Sprite sp = pinned && theme.focusPinned != null ? theme.focusPinned : theme.focusAuto;
+                    Vector2 sz = pinned && theme.focusPinned != null ? new Vector2(22f, 19f) : new Vector2(15f, 13f);
+                    ShowFocus(sp, sz, pos, markerOffsetY);
                 }
             }
 
@@ -211,22 +211,11 @@ namespace HuyenLo.Probes.UI
         private void UpdateNpcs(Camera cam, bool mobFocusShown)
         {
             var arena = router.Arena;
-            var econ = router.Economy;
             var theme = router.Theme;
             if (arena == null || arena.Npcs == null || npcContainer == null) return;
 
             while (npcEntries.Count < arena.Npcs.Length)
                 npcEntries.Add(CreateNpcEntry(npcContainer, theme));
-
-            // Strictly show at most ONE [E] Tương tác prompt at a time (focused NPC in range, else nearest in range).
-            int promptNpcIdx = -1;
-            if (econ != null)
-            {
-                if (router.FocusedNpcIndex >= 0 && econ.IsWithinNpcRange((NpcId)router.FocusedNpcIndex))
-                    promptNpcIdx = router.FocusedNpcIndex;
-                else if (econ.TryFindNearestNpcInRange(out var nearestNpcId, out _))
-                    promptNpcIdx = (int)nearestNpcId;
-            }
 
             bool npcFocusShown = false;
             Vector2 canvasSize = selfRect.rect.size;
@@ -257,22 +246,14 @@ namespace HuyenLo.Probes.UI
                 var bubble = entry.speech.transform.parent.gameObject;
                 if (bubble.activeSelf != talking) bubble.SetActive(talking);
                 if (talking && entry.speech.text != speechLine) entry.speech.text = speechLine;
-                bool showPrompt = i == promptNpcIdx && !talking && !router.HasBlockingModal;
-                if (showPrompt)
-                {
-                    string prompt = router.Combat.Focus >= 0 ? "[↓] Chọn NPC" : "[E] Tương tác";
-                    if (entry.promptText.text != prompt) entry.promptText.text = prompt;
-                }
-                if (entry.lastPromptActive != showPrompt)
-                {
-                    entry.lastPromptActive = showPrompt;
-                    entry.promptObj.SetActive(showPrompt);
-                }
 
                 if (!mobFocusShown && i == router.FocusedNpcIndex && focusMarker != null && theme != null)
                 {
                     npcFocusShown = true;
-                    ShowFocus(theme.focusAuto, pos, talking ? 84f : showPrompt ? 46f : 22f);
+                    bool pinned = router.IsNpcFocusPinned;
+                    Sprite sp = pinned && theme.focusPinned != null ? theme.focusPinned : theme.focusAuto;
+                    Vector2 sz = pinned && theme.focusPinned != null ? new Vector2(22f, 19f) : new Vector2(15f, 13f);
+                    ShowFocus(sp, sz, pos, talking ? 86f : 22f);
                 }
             }
 
@@ -284,7 +265,7 @@ namespace HuyenLo.Probes.UI
             }
         }
 
-        private void ShowFocus(Sprite sprite, Vector2 position, float offsetY)
+        private void ShowFocus(Sprite sprite, Vector2 size, Vector2 position, float offsetY)
         {
             if (!lastMarkerActive)
             {
@@ -295,6 +276,7 @@ namespace HuyenLo.Probes.UI
             if (lastMarkerSprite != sprite)
             {
                 focusMarker.sprite = sprite;
+                focusMarker.rectTransform.sizeDelta = size;
                 lastMarkerSprite = sprite;
             }
             float bob = Mathf.Sin(Time.unscaledTime * 5f) * 2.5f;
@@ -459,17 +441,6 @@ namespace HuyenLo.Probes.UI
             lbl.rectTransform.anchoredPosition = Vector2.zero;
             lbl.rectTransform.sizeDelta = new Vector2(150, 18);
 
-            var promptSprite = theme != null && theme.hudPillBg != null ? theme.hudPillBg : (theme != null ? theme.buttonNormal : null);
-            var promptBg = ArenaUiStyle.CreateSlicedImage("Prompt", root, promptSprite, 1.0f);
-            promptBg.rectTransform.anchorMin = new Vector2(0.5f, 0f);
-            promptBg.rectTransform.anchorMax = new Vector2(0.5f, 0f);
-            promptBg.rectTransform.pivot = new Vector2(0.5f, 0f);
-            promptBg.rectTransform.anchoredPosition = new Vector2(0, 19);
-            promptBg.rectTransform.sizeDelta = new Vector2(118, 22);
-            promptBg.raycastTarget = false;
-            var pTxt = ArenaUiStyle.CreateText("Text", promptBg.transform, theme, "[E] Tương tác", 11f, ArenaUiStyle.TextGold, TextAlignmentOptions.Center, bold: true, outlined: true);
-            ArenaUiStyle.Stretch(pTxt.rectTransform, 6, 2, 6, 2);
-
             var speechBg = ArenaUiStyle.CreateSlicedImage("Speech", root, theme != null ? theme.tooltip : null, 1f);
             speechBg.rectTransform.anchorMin = speechBg.rectTransform.anchorMax = new Vector2(0.5f, 0f);
             speechBg.rectTransform.pivot = new Vector2(0.5f, 0f);
@@ -488,9 +459,8 @@ namespace HuyenLo.Probes.UI
             var speech = ArenaUiStyle.CreateText("Line", speechBg.transform, theme, "", 12f, ArenaUiStyle.TextPaper, TextAlignmentOptions.Center);
             ArenaUiStyle.Stretch(speech.rectTransform, 10, 6, 10, 6);
             speechBg.gameObject.SetActive(false);
-            promptBg.gameObject.SetActive(false);
             root.gameObject.SetActive(false);
-            return new NpcEntry { root = root, label = lbl, promptObj = promptBg.gameObject, promptText = pTxt, speech = speech };
+            return new NpcEntry { root = root, label = lbl, speech = speech };
         }
     }
 }

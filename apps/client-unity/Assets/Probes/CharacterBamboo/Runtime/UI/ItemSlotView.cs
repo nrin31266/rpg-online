@@ -19,11 +19,10 @@ namespace HuyenLo.Probes.UI
         public TMP_Text quantityText;
         public TMP_Text enhanceText;
         private Image enhanceBgFill;
-        private Image enhanceMedallion;
         private ItemEnhanceOrbitGraphic enhanceOrbit;
 
         private void ApplyEnhanceVisual(bool isEquipment, int enhanceLevel)
-            => ItemEnhanceSlotVisual.Apply(enhanceBgFill, enhanceMedallion, enhanceOrbit, isEquipment, enhanceLevel, SlotIndex);
+            => ItemEnhanceSlotVisual.Apply(enhanceBgFill, enhanceOrbit, isEquipment, enhanceLevel, SlotIndex);
 
         public long BoundInstanceId { get; private set; }
         public string BoundTemplateId { get; private set; }
@@ -121,7 +120,7 @@ namespace HuyenLo.Probes.UI
             var btn = root.gameObject.AddComponent<Button>();
             btn.targetGraphic = bg;
 
-            ItemEnhanceSlotVisual.CreateBackdropLayers(root, 3f, out var enhBgFill, out var enhMedallion);
+            ItemEnhanceSlotVisual.CreateBackdropLayers(root, 3f, out var enhBgFill);
 
             var glyphImg = ArenaUiStyle.CreateRect("EmptyGlyph", root).gameObject.AddComponent<Image>();
             glyphImg.rectTransform.sizeDelta = new Vector2(iconSize * 0.65f, iconSize * 0.65f);
@@ -177,7 +176,6 @@ namespace HuyenLo.Probes.UI
             view.enhanceText = enhTxt;
             view.quantityText = qtyTxt;
             view.enhanceBgFill = enhBgFill;
-            view.enhanceMedallion = enhMedallion;
             view.enhanceOrbit = enhOrbit;
             view.Setup(theme);
             return view;

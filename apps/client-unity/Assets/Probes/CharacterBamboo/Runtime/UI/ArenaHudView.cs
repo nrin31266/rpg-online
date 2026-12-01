@@ -98,6 +98,7 @@ namespace HuyenLo.Probes.UI
         private int lastTargetIdx = -99, lastTargetHp = -1, lastTargetMaxHp = -1, lastTargetElem = -1;
         private int lastNpcIdx = -99;
         private bool lastNpcInRange;
+        private bool lastNpcPinned;
         private BambooProbeCombatSession.FocusMode lastSelectionMode = (BambooProbeCombatSession.FocusMode)(-1);
         private int lastTargetStatusKind = -1;
         private int lastPlayerClass = -1, lastSelectedSkill = -1;
@@ -271,7 +272,7 @@ namespace HuyenLo.Probes.UI
             if (targetRoot.activeSelf != hasTarget)
             {
                 targetRoot.SetActive(hasTarget);
-                if (!hasTarget) { lastTargetIdx = -99; lastNpcIdx = -99; lastTargetElem = -1; }
+                if (!hasTarget) { lastTargetIdx = -99; lastNpcIdx = -99; lastNpcPinned = false; lastTargetElem = -1; }
             }
             if (!hasTarget) return;
 
@@ -280,22 +281,26 @@ namespace HuyenLo.Probes.UI
                 lastTargetIdx = -99;
                 if (targetHpBarRoot != null && targetHpBarRoot.activeSelf) targetHpBarRoot.SetActive(false);
                 bool inRange = router.Economy != null && router.Economy.IsWithinNpcRange((NpcId)npcIdx);
-                if (lastNpcIdx != npcIdx || lastNpcInRange != inRange)
+                bool pinned = router.IsNpcFocusPinned;
+                if (lastNpcIdx != npcIdx || lastNpcInRange != inRange || lastNpcPinned != pinned)
                 {
                     lastNpcIdx = npcIdx;
                     lastNpcInRange = inRange;
+                    lastNpcPinned = pinned;
                     var npc = router.Arena.Npcs[npcIdx];
                     if (targetNameText != null) targetNameText.text = npc.label;
-                    if (targetFocusIcon != null && theme != null) targetFocusIcon.sprite = theme.focusAuto;
-                    if (targetModeText != null) targetModeText.text = "NPC";
+                    if (targetFocusIcon != null && theme != null)
+                        targetFocusIcon.sprite = pinned && theme.focusPinned != null ? theme.focusPinned : theme.focusAuto;
+                    if (targetModeText != null) targetModeText.text = pinned ? "Khóa" : "NPC";
                     if (targetStatusIcon != null) targetStatusIcon.enabled = false;
                     if (targetStatusText != null)
-                        targetStatusText.text = inRange ? "[E] Nhấn để tương tác" : "Lại gần để tương tác [E]";
+                        targetStatusText.text = inRange ? "[E / Enter] Tương tác" : "Lại gần để tương tác [E / Enter]";
                 }
                 return;
             }
 
             lastNpcIdx = -99;
+            lastNpcPinned = false;
             if (targetHpBarRoot != null && !targetHpBarRoot.activeSelf) targetHpBarRoot.SetActive(true);
 
             var target = mobs[combat.Focus];
@@ -318,8 +323,8 @@ namespace HuyenLo.Probes.UI
                 string elemTag = target.element == BambooProbeCombatSession.MobElement.Ice ? "Băng" : "Hỏa";
                 if (targetNameText != null) targetNameText.text = $"{name} · Lv.{target.level} · {elemTag}";
                 if (targetFocusIcon != null && theme != null)
-                    targetFocusIcon.sprite = theme.focusAuto;
-                if (targetModeText != null) targetModeText.text = explicitMode ? "Khóa" : "Tự giữ";
+                    targetFocusIcon.sprite = explicitMode && theme.focusPinned != null ? theme.focusPinned : theme.focusAuto;
+                if (targetModeText != null) targetModeText.text = explicitMode ? "Khóa" : "Tự chọn";
                 if (targetHpFill != null && theme != null)
                     targetHpFill.sprite = target.element == BambooProbeCombatSession.MobElement.Ice
                         ? (theme.meterMobIce != null ? theme.meterMobIce : theme.meterMp)
