@@ -38,7 +38,7 @@ Local-first phục vụ kiểm luật và tương tác; TARGET là game online.
 
 **REFERENCE APPROVED 2026-11-07:** [bộ quái NSO](../../art-source/references/nso/mobs/study/README.md#ranged-mapping) đã được người dùng chốt gồm bảy normal và hai phương án hình của cùng Boss Lv20, đạn vàng/dư ảnh và attack VFX tại mục tiêu. PNG nguồn chọn lọc nằm ngoài `research/`; sheet/action/combat GIF và builders đã có.
 
-Player giữ bộ trắng gốc, bổ sung A1/A7 và sáu phối áo/quần để xem xen kẽ trong [bộ tham khảo đầy đủ](../../art-source/references/nso/README.md); [Art owner](../03-art/art-and-visual-production.md#approved-art-direction) giữ mapping và giới hạn pose lộn nguồn. Đây là đầu vào tự vẽ/borrowed-demo theo Art; chưa thay trạng thái gameplay production hoặc pass Unity import/camera/P05R.
+Bộ tham khảo NSO giữ bộ trắng gốc, A1/A7 và sáu biến thể ghép hình NSO để đối chiếu trong [bộ tham khảo đầy đủ](../../art-source/references/nso/README.md); [Art owner](../03-art/art-and-visual-production.md#approved-art-direction) giữ mapping và giới hạn pose lộn nguồn. Huyền Lộ dùng các bộ thân nguyên bộ theo [quy tắc Giáp](../03-art/art-and-visual-production.md#character-visual-binding). Mẫu NSO là tư liệu hình và chưa nghiệm thu Unity import/camera/P05R.
 
 **DEFERRED** là hạng mục vẫn thuộc TARGET nhưng chưa nằm trên đường phụ thuộc đầu tiên. Cung là P0. Giữ toàn bộ skill, projectile, gear, pose/VFX và các phép kiểm Kiếm/Cung. Slice sớm triển khai Kiếm trước; Cung vẫn được giới thiệu trong Q6 và có thể ghi “Chưa mở trong bản thử nghiệm” khi chưa playable. Nhãn giới hạn này không dùng trong sản phẩm cuối.
 
@@ -365,16 +365,16 @@ Mỗi slice phải có demo hẹp chạy độc lập, logs và rollback theo de
 - **Mục đích:** đưa art probe đã làm sớm vào production rig, rồi mới mở rộng families.
 - **Phụ thuộc:** Pha R minimal KiếmS2 A/B và CungS2 ngang ưu tiên, Slice2 movement/shared rig + **C0 actual target/result contract trước full VFX**; G-N và A01/A02/A12 trước nhân families.
 - **Đặc tả cần có:** Left/Right, Idle3/4, shared clock/timeline samples→PoseKeys→Visual Set lookup theo [Art terminology](../03-art/art-and-visual-production.md#character-art-terminology), sockets/carry; Right default/immutable action facing/life; SkillPresentationProfile main/impact/status/SuppressDefaultMainWeaponVfx/local-remote LOD theo Art, không per-skill system mới.
-- **Phần triển khai tối thiểu:** tích hợp Master Pose Schema với Head Visual Set/default Upper/Lower Sets, visual bindings của Thanh Phong Y/Thanh Phong Khố và fixture variants nhỏ đã qua [Art probe](../03-art/art-and-visual-production.md#first-art-probe); Kiếm/Cung cùng pose system, không full catalog.
+- **Phần triển khai tối thiểu:** tích hợp Master Pose Schema với Head, Body và Weapon Visual Sets; thử Võ Phục ↔ Hắc Giáp và dùng các fixture nhỏ đã qua [Art probe](../03-art/art-and-visual-production.md#first-art-probe); Kiếm/Cung cùng pose system, không full catalog.
 - **Presentation contract:** hướng raster/pose-offset và canvas/PPU theo Art đã duyệt; tám states/26 Logical Timeline Samples giữ nguyên. 30 pose NSO là reference authoring, A01 sample→PoseKey/raster mapping cần Unity probe. Giữ asset IDs và chỉ đổi mapping đã kiểm.
 - **Server:** expose authoritative action/facing/terminal phase theo presentation spike; không gameplay damage/AnimationEvent/facing DB mới.
-- **Client:** Idle giữ hướng, Run side hơn, Jump/Fall riêng 2+2, swing/draw upper thật; Back/Hand một representation, player pop/fall/shadow hide parts; NPC authored độc lập.
+- **Client:** Idle giữ hướng, Run side hơn, Jump/Fall riêng 2+2, swing/draw full-body; Back/Hand một representation, player pop/fall/shadow hide parts; NPC authored độc lập.
 - **Lưu dữ liệu:** dùng existing gear/class/terminal/checkpoint contracts; lost session Right baseline khi chưa saved-facing requirement.
 - **Dev Mode:** Left/Right stop, air/opposite action, swap/unequip/S2, duplicate death/late viewer/revive/life reset, fixture labels rõ.
 - **Kiểm logic:** phase/facing/carry dedup/life-reset/pose mapping invariants; không test chỉ mirror PNG implementation.
 - **Kiểm tích hợp:** Unity import/pivot/socket/timing/Visual Set/Pose Fragment mix và visual revision; late/stale shadow đúng, Hit không restart clock; sprite không là damage collision.
 - **Kiểm nhiều người:** remote clients, old-life action/late join/MapId/dead focus HP updates; PNG local không chứng minh network truth.
-- **Kiểm bằng người chơi:** Idle 3/4/action side dễ đọc; hand grip/hip/Upper/Lower/Weapon visuals align hai hướng, không chỉ xoay weapon; camera/font ở scale thật.
+- **Kiểm bằng người chơi:** Idle 3/4/action side dễ đọc; đầu, bộ thân, tay nắm và vũ khí khớp hai hướng, không chỉ xoay weapon; camera/font ở scale thật.
 - **Điều kiện hoàn thành:** [modular acceptance](playtest-and-balance.md#modular-character-acceptance) và minimal Kiếm/Cung evidence, manifest, effort hours/% usable; A01 mapping/reuse trong 26 Logical Timeline Samples được kiểm, không fake asset PASS; physics/mob death giữ.
 - **Rollback risk:** presentation revision reset callbacks cũ, không rollback Inventory/class.
 

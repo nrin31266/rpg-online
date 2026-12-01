@@ -75,6 +75,6 @@ Mã dưới đây là **mã art**, không tự thay ItemDefinitionId/SkillId. PN
 | `ITM-JS-005` | Lăng Vân Pháp Ấn | [Ảnh](../items/equipment/ITM-JS-005_lang-van-phap-an.png) |
 | `ITM-JS-006` | Huyền Nguyên Pháp Ấn | [Ảnh](../items/equipment/ITM-JS-006_huyen-nguyen-phap-an.png) |
 
-[9 icon áo/giày/thắt lưng](clothing/README.md) · [79 icon trong ô vuông](slot-preview.png).
+[3 icon Giáp](clothing/README.md) · [73 icon trong ô vuông](slot-preview.png).
 
 Dựng lại bằng `python -B art/non-map/tools/export_icons.py`; luôn đọc master, không resize lặp output.

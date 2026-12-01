@@ -1,7 +1,7 @@
 {
   "status": "Square 256px inventory icons; uniform aspect-preserving fit within 224px, visible artwork centered; source masters unchanged; not Unity imported",
-  "source": "source/clothing-icons.png",
-  "source_sha256": "305857a7ad4b408d3d14b40d651193a31ae97f68b9c1c5b995c70783ba3e49f0",
+  "source": "source/armor-icons.png",
+  "source_sha256": "c99a4ec0f3210559f6944ac67c3dd5c60129491ac2fecd52e0ad2d127d8ee45e",
   "prompt": "source/prompts/clothing-icons.txt",
   "tool": "imagegen",
   "model_job_seed": "not provided",
@@ -13,15 +13,21 @@
     "art/characters/player/source/originals/outfits/XichDiem.png",
     "art/characters/player/source/originals/outfits/KimLong.png"
   ],
-  "layout": "3 columns: Hac Giap, Xich Diem, Kim Long; two rows: upper armor, boots; belts in separate source/belts.png",
+  "layout": "One row, left to right: Hắc Giáp, Xích Diệm, Kim Long",
   "retired_art_ids": [
     "ITM-CL-001",
-    "ITM-CL-008"
+    "ITM-CL-005",
+    "ITM-CL-006",
+    "ITM-CL-007",
+    "ITM-CL-008",
+    "ITM-CL-009",
+    "ITM-CL-010",
+    "ITM-CL-011"
   ],
   "entries": [
     {
       "art_id": "ITM-CL-002",
-      "display_name": "Áo giáp Hắc Giáp",
+      "display_name": "Hắc Giáp",
       "file": "items/clothing/ITM-CL-002_ao-hac-giap.png",
       "source_rect_xyxy": [
         0,
@@ -56,7 +62,7 @@
     },
     {
       "art_id": "ITM-CL-003",
-      "display_name": "Áo giáp Xích Diệm",
+      "display_name": "Xích Diệm",
       "file": "items/clothing/ITM-CL-003_ao-xich-diem.png",
       "source_rect_xyxy": [
         418,
@@ -91,7 +97,7 @@
     },
     {
       "art_id": "ITM-CL-004",
-      "display_name": "Áo giáp Kim Long",
+      "display_name": "Kim Long",
       "file": "items/clothing/ITM-CL-004_ao-kim-long.png",
       "source_rect_xyxy": [
         836,
@@ -123,245 +129,16 @@
           224
         ]
       }
-    },
-    {
-      "art_id": "ITM-CL-005",
-      "display_name": "Giày Hắc Giáp",
-      "file": "items/clothing/ITM-CL-005_giay-hac-giap.png",
-      "source_rect_xyxy": [
-        0,
-        500,
-        418,
-        836
-      ],
-      "sha256": "3a0ac2bfb2ff41b41ad3ba977bae57dc414b18db305331d4e824d910803885d7",
-      "runtime_id": null,
-      "slot_layout": {
-        "canvas": [
-          256,
-          256
-        ],
-        "content_limit": 224,
-        "source_visible_crop_xyxy": [
-          75,
-          35,
-          376,
-          292
-        ],
-        "uniform_scale": 0.7441860465116279,
-        "placement_xy": [
-          16,
-          32
-        ],
-        "resized_size": [
-          224,
-          191
-        ]
-      }
-    },
-    {
-      "art_id": "ITM-CL-006",
-      "display_name": "Giày Xích Diệm",
-      "file": "items/clothing/ITM-CL-006_giay-xich-diem.png",
-      "source_rect_xyxy": [
-        418,
-        500,
-        836,
-        836
-      ],
-      "sha256": "4e2ab956d2170794866e68b065001c11b8f41c7d49ee93549a00b206217f9ecc",
-      "runtime_id": null,
-      "slot_layout": {
-        "canvas": [
-          256,
-          256
-        ],
-        "content_limit": 224,
-        "source_visible_crop_xyxy": [
-          62,
-          35,
-          366,
-          292
-        ],
-        "uniform_scale": 0.7368421052631579,
-        "placement_xy": [
-          16,
-          33
-        ],
-        "resized_size": [
-          224,
-          189
-        ]
-      }
-    },
-    {
-      "art_id": "ITM-CL-007",
-      "display_name": "Giày Kim Long",
-      "file": "items/clothing/ITM-CL-007_giay-kim-long.png",
-      "source_rect_xyxy": [
-        836,
-        500,
-        1254,
-        836
-      ],
-      "sha256": "14c460d808028bb1b76dd5d5ad0bf343281d5d084896d409abfc6f175525f3b4",
-      "runtime_id": null,
-      "slot_layout": {
-        "canvas": [
-          256,
-          256
-        ],
-        "content_limit": 224,
-        "source_visible_crop_xyxy": [
-          53,
-          35,
-          361,
-          292
-        ],
-        "uniform_scale": 0.7272727272727273,
-        "placement_xy": [
-          16,
-          34
-        ],
-        "resized_size": [
-          224,
-          187
-        ]
-      }
-    },
-    {
-      "art_id": "ITM-CL-009",
-      "display_name": "Thắt lưng Hắc Giáp",
-      "file": "items/clothing/ITM-CL-009_that-lung-hac-giap.png",
-      "source_rect_xyxy": [
-        0,
-        0,
-        724,
-        724
-      ],
-      "sha256": "0a07359e7858963880be0d93b580e5dab97a9f584b744f9997d5911cbcfb64de",
-      "runtime_id": null,
-      "source": "source/belts.png",
-      "slot_layout": {
-        "canvas": [
-          256,
-          256
-        ],
-        "content_limit": 224,
-        "source_visible_crop_xyxy": [
-          104,
-          227,
-          661,
-          519
-        ],
-        "uniform_scale": 0.4021543985637343,
-        "placement_xy": [
-          16,
-          69
-        ],
-        "resized_size": [
-          224,
-          117
-        ]
-      }
-    },
-    {
-      "art_id": "ITM-CL-010",
-      "display_name": "Thắt lưng Xích Diệm",
-      "file": "items/clothing/ITM-CL-010_that-lung-xich-diem.png",
-      "source_rect_xyxy": [
-        724,
-        0,
-        1448,
-        724
-      ],
-      "sha256": "ebc72c669263e79c23e8b8319d40226917d9537bd064255683e95aa0a1702885",
-      "runtime_id": null,
-      "source": "source/belts.png",
-      "slot_layout": {
-        "canvas": [
-          256,
-          256
-        ],
-        "content_limit": 224,
-        "source_visible_crop_xyxy": [
-          75,
-          227,
-          647,
-          518
-        ],
-        "uniform_scale": 0.3916083916083916,
-        "placement_xy": [
-          16,
-          71
-        ],
-        "resized_size": [
-          224,
-          114
-        ]
-      }
-    },
-    {
-      "art_id": "ITM-CL-011",
-      "display_name": "Thắt lưng Kim Long",
-      "file": "items/clothing/ITM-CL-011_that-lung-kim-long.png",
-      "source_rect_xyxy": [
-        1448,
-        0,
-        2172,
-        724
-      ],
-      "sha256": "4f011c383cb33172128dbb6e7bafd73cbe047bcf2612d60dec2c49158579e4f5",
-      "runtime_id": null,
-      "source": "source/belts.png",
-      "slot_layout": {
-        "canvas": [
-          256,
-          256
-        ],
-        "content_limit": 224,
-        "source_visible_crop_xyxy": [
-          61,
-          227,
-          625,
-          521
-        ],
-        "uniform_scale": 0.3971631205673759,
-        "placement_xy": [
-          16,
-          69
-        ],
-        "resized_size": [
-          224,
-          117
-        ]
-      }
     }
   ],
   "source_crop_from_previous_sheet": {
-    "sha256": "5bfb9c2c56b75ac745879fe84fbd293d6886c2a5dcd9aa3ebc22e5775f62d4f9",
+    "sha256": "305857a7ad4b408d3d14b40d651193a31ae97f68b9c1c5b995c70783ba3e49f0",
     "rect_xyxy": [
       0,
       0,
       1254,
-      836
+      470
     ],
-    "reason": "Keep six approved icons, remove rejected belt row"
-  },
-  "belt_revision": {
-    "source": "source/belts.png",
-    "sha256": "f3177b9d01016d39fd1396084298a6e77c049eda9d9a74720de409a2dd8ec401",
-    "prompt": "source/prompts/belts.txt",
-    "tool": "imagegen",
-    "model_job_seed": "not provided",
-    "calls_used": 1,
-    "call_ceiling": 1,
-    "reviewer": "Project owner",
-    "correction": "Waist band and buckle only; remove hanging garment panels; silver, red and cyan diamond buckles",
-    "references": [
-      "art/characters/player/source/originals/outfits/HacGiap.png",
-      "art/characters/player/source/originals/outfits/XichDiem.png",
-      "art/characters/player/source/originals/outfits/KimLong.png"
-    ]
+    "reason": "Retain only the three armor icons"
   }
 }

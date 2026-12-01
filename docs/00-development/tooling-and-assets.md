@@ -32,7 +32,7 @@ Multiplayer Play Mode là tiện ích tùy chọn trên hệ được package h�
 
 1. **Nhanh nhất, chưa chạy Unity:** Aseprite/Pixelorama xem loop ở tốc độ thật, alpha, chân/pivot quy ước, silhouette, hai hướng và seam giữa các layer. Export contact sheet/GIF vào `artifacts/` để review khi cần. Không cần cài engine khác hay viết web viewer.
 2. **Kiểm import:** trong Unity xem sprite slicing, pivot, PPU theo [Art contract](../03-art/art-and-visual-production.md#art-integration), Point filter, compression và scale. `Animation` preview dùng khi clip/rig đã có; không gọi một PNG tĩnh là animation pass. [Importer Aseprite 5.0.3](https://docs.unity.com/en-us/engine/6000.5/manual/packages-list/packages-all/pack-safe/com-unity-2d-aseprite) đã có nhưng pipeline PNG dưới đây là mặc định, tránh import cả source lẫn PNG tạo bản trùng.
-3. **Kiểm dùng thật:** sau khi có production base, đặt mẫu vào scene/test fixture dùng đúng camera/timeline, kiểm Left/Right, Sword/Bow, mix Upper/Lower, socket/carry, hit/death và nền đại diện theo P01–P06. Online timing kiểm tiếp tại G-N. Chưa có fixture/runtime thì ghi coverage thiếu.
+3. **Kiểm dùng thật:** sau khi có production base, đặt mẫu vào scene/test fixture dùng đúng camera/timeline, kiểm Left/Right, Sword/Bow, đổi bộ thân Giáp/Võ Phục, socket/carry, hit/death và nền đại diện theo P01–P06. Online timing kiểm tiếp tại G-N. Chưa có fixture/runtime thì ghi coverage thiếu.
 
 <a id="duong-di-asset"></a>
 

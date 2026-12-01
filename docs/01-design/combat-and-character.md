@@ -58,7 +58,7 @@ Khi C=5, HP nền Cung tại Lv 5/10/17/20 là 160/200/256/280. Công thức nà
 | ACC | 60 + 4 × (L−1) | AGI +6 |
 | EVA | 20 + 2 × (L−1) | AGI +6 |
 | SkillDamageBonus | 1 | INT +0,35%, chỉ direct skill, không basic Tân Lữ / DoT |
-| MoveSpeedMultiplier | 1 | AGI +0,05%; cộng thêm tốc chạy cố định từ Giày (các mục liên quan) |
+| MoveSpeedMultiplier | 1 | AGI +0,05%; cộng thêm tốc chạy cố định từ Giáp (các mục liên quan) |
 
 Bốn thuộc tính hiển thị: **Công Lực (STR), Sinh Lực (VIT), Linh Lực (INT), Thân Pháp (AGI)**. STR tăng sát thương trực tiếp; VIT tăng khả năng sống sót; INT tăng MP và sát thương kỹ năng; AGI tăng chính xác/né tránh, kèm một phần tốc chạy. CritChance nền **5% cho mọi class/Tân Lữ + gear**, CritMultiplier 1,5; nội tại không cộng Crit ngầm.
 
@@ -418,9 +418,9 @@ Performance/capacity chỉ kết luận từ profiling trên build hiện hành;
 
 **Weapon carry/facing:** Idle 3/4 Left/Right và Back↔Hand thuộc [Art probe](../03-art/art-and-visual-production.md#weapon-carry), không đổi CombatFocus/PendingCast, MP/CD, input hoặc action clock; rút/cất không trì hoãn combat execution.
 
-**A14 Action khi nhảy/chạy** — Full pose attack trên không: ít setup nhưng chân lệch; upper action + lower locomotion: reuse tốt nhưng overlap khó; pose riêng: đẹp nhưng tăng cost · Không thêm movement lock để cứu art; thử hành vi được cho phép, thêm đúng pose/track thiếu · P01/P03/P09; khóa movement/jump là gameplay proposal
+**A14 Action khi nhảy/chạy** — Thử dùng full-body attack pose hiện có trên không; thêm pose riêng nếu dáng chân hoặc tay không đọc được · Không thêm movement lock để cứu art; thử hành vi được cho phép, thêm đúng pose/track thiếu · P01/P03/P09; khóa movement/jump là gameplay proposal
 
-**A14** — ART-01 / PHY-01 / BAL-01 · APPROVED giữ gravity/momentum khi cast; Cung S2/S3 được bắn trên không theo chốt2026-11-30. Kiếm S3 đã mở thử trong Arena; pose phối upper/lower cho production còn OPEN; không lock movement để cứu art.
+**A14** — ART-01 / PHY-01 / BAL-01 · APPROVED giữ gravity/momentum khi cast; Cung S2/S3 được bắn trên không theo chốt2026-11-30. Kiếm S3 đã mở thử trong Arena; mapping pose full-body khi đánh trên không cho production còn OPEN; không lock movement để cứu art.
 
 Build không branch cap; không Skill Rank. Movement semantics giữ no ladder/climb, no playable slope và shallow-water effect theo [World terrain](world-and-content.md#terrain-rules).
 

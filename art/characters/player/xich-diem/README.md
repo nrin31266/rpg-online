@@ -1,6 +1,6 @@
 # Xích Diệm — bộ ráp đủ26 pose
 
-**Revision4 của thân — 2026-11-11; đầu revision12 cập nhật2026-11-30.** Trang phục người dùng chọn, ráp với H06/H01/H04 ở mật độ pixel3; dùng chung kiếm/cung NSO đã sửa khe cầm và VFX nguồn với [Võ Phục](../vo-phuc/README.md). Không dùng các mẫu vũ khí mới. Đây là full-body art fixture, chưa nghiệm thu Unity hoặc phối Upper/Lower.
+**Revision4 của thân — 2026-11-11; đầu revision12 cập nhật2026-11-30.** Trang phục người dùng chọn, ráp với H06/H01/H04 ở mật độ pixel3; dùng chung kiếm/cung NSO đã sửa khe cầm và VFX nguồn với [Võ Phục](../vo-phuc/README.md). Không dùng các mẫu vũ khí mới. Đây là bộ thân hoàn chỉnh gắn với ô Giáp theo [quy ước trang bị](../../../../docs/03-art/art-and-visual-production.md#character-visual-binding). Chưa nghiệm thu swap Giáp trong Unity.
 
 **Căn chạy — 2026-11-11:** Thay P02–P06 bằng sheet đỏ mới người dùng gửi, đo lại crop/cổ/hông/hai tay và neo đầu; giữ nguyên các pose khác trong master. [Bảng đo bốn bộ](../comparison/run-measurements.json), [sheet](../comparison/four-outfits-running.png) và [GIF kiếm/cung](../comparison/four-outfits-running.gif). Không chấm/sửa pixel giày.
 

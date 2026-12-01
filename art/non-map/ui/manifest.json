@@ -1,0 +1,977 @@
+{
+  "masters": {
+    "frames-hd.png": {
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "00e26c006c48b812199d3c6286a2fffb844d518331bbf312b0cd646c2685c58a"
+    },
+    "slots-hd.png": {
+      "size": [
+        1774,
+        887
+      ],
+      "sha256": "71aa926787ccb817d734b8cdfb9826ea79d52b9a6b2dcc04504ef15d45ed328d"
+    },
+    "glyphs-hd.png": {
+      "size": [
+        1261,
+        1247
+      ],
+      "sha256": "2fe8bfcbf0ea821891d211e259e382cd8d3b808df17bca568b9c6e8173c9f8b2"
+    }
+  },
+  "reduction": "Lanczos, binary alpha after resizing",
+  "filter": "point",
+  "alpha": "binary",
+  "sprites": {
+    "panel": {
+      "file": "sprites/panel.png",
+      "size": [
+        304,
+        84
+      ],
+      "sha256": "f422fb64646aff0f75e0c8ec374a0636a4a263d07a2837b80b88e386227510f5",
+      "source": "frames-hd.png",
+      "source_rect": [
+        44,
+        62,
+        895,
+        303
+      ],
+      "nine_slice_ltrb": [
+        21,
+        20,
+        20,
+        20
+      ]
+    },
+    "tooltip": {
+      "file": "sprites/tooltip.png",
+      "size": [
+        138,
+        43
+      ],
+      "sha256": "9dc931708c050224e3da62d4c45769dbdd2c811a7868289e30542dce49fb0963",
+      "source": "frames-hd.png",
+      "source_rect": [
+        933,
+        85,
+        1500,
+        284
+      ],
+      "nine_slice_ltrb": [
+        12,
+        12,
+        12,
+        12
+      ]
+    },
+    "button-normal": {
+      "file": "sprites/button-normal.png",
+      "size": [
+        80,
+        26
+      ],
+      "sha256": "ff27b65477033b09cdb5ef850b6addad282bdcb47aa1ec245f532c4c5e17198b",
+      "source": "frames-hd.png",
+      "source_rect": [
+        32,
+        365,
+        275,
+        468
+      ],
+      "nine_slice_ltrb": [
+        13,
+        9,
+        13,
+        9
+      ]
+    },
+    "button-hover": {
+      "file": "sprites/button-hover.png",
+      "size": [
+        80,
+        26
+      ],
+      "sha256": "1fa6b8fff0622f1427e4daafd9b024cfee15adcc513528e16ae4ecb5fa6cff2e",
+      "source": "frames-hd.png",
+      "source_rect": [
+        282,
+        365,
+        525,
+        468
+      ],
+      "nine_slice_ltrb": [
+        13,
+        9,
+        13,
+        9
+      ]
+    },
+    "button-pressed": {
+      "file": "sprites/button-pressed.png",
+      "size": [
+        80,
+        26
+      ],
+      "sha256": "1766b4018eef02d7af910b14d3a5344580cca1bd0b0f4f90a9a66adecb1caa8f",
+      "source": "frames-hd.png",
+      "source_rect": [
+        533,
+        365,
+        772,
+        468
+      ],
+      "nine_slice_ltrb": [
+        13,
+        9,
+        13,
+        9
+      ]
+    },
+    "button-disabled": {
+      "file": "sprites/button-disabled.png",
+      "size": [
+        80,
+        26
+      ],
+      "sha256": "09a584b76c9359c817c6e0aac80ff5bf5bc1e5477e0c585aa0954c4b5a617743",
+      "source": "frames-hd.png",
+      "source_rect": [
+        778,
+        365,
+        1018,
+        468
+      ],
+      "nine_slice_ltrb": [
+        13,
+        9,
+        13,
+        9
+      ]
+    },
+    "tab-active": {
+      "file": "sprites/tab-active.png",
+      "size": [
+        73,
+        26
+      ],
+      "sha256": "e8f0cc1bf52f83623da35707ce0f82de26d73f56e590dc85dc3bb722a5bb2d64",
+      "source": "frames-hd.png",
+      "source_rect": [
+        1024,
+        362,
+        1267,
+        467
+      ]
+    },
+    "tab-idle": {
+      "file": "sprites/tab-idle.png",
+      "size": [
+        73,
+        26
+      ],
+      "sha256": "7422ea68eefa6306cf13c4fb97776cf2d01ef7cc8f8026feb14fbf75410ad149",
+      "source": "frames-hd.png",
+      "source_rect": [
+        1268,
+        363,
+        1517,
+        467
+      ]
+    },
+    "banner": {
+      "file": "sprites/banner.png",
+      "size": [
+        182,
+        24
+      ],
+      "sha256": "c2ca0f7bfa4e5a186d3bc93cecf6188077d43f598bde3b3cb9f9f83e7061e9cc",
+      "source": "frames-hd.png",
+      "source_rect": [
+        45,
+        508,
+        808,
+        609
+      ],
+      "nine_slice_ltrb": [
+        18,
+        9,
+        18,
+        9
+      ]
+    },
+    "divider": {
+      "file": "sprites/divider.png",
+      "size": [
+        166,
+        20
+      ],
+      "sha256": "01826e44360c1fcb4dc55e2a255c9e8d71c33c4dd5d52e3d905cc9f24fa59938",
+      "source": "frames-hd.png",
+      "source_rect": [
+        860,
+        521,
+        1491,
+        595
+      ]
+    },
+    "meter-track": {
+      "file": "sprites/meter-track.png",
+      "size": [
+        184,
+        20
+      ],
+      "sha256": "0021273e83e6936ecd66249994c3a929f15a2f97fe3da518c9ff50cb9b7cc609",
+      "source": "frames-hd.png",
+      "source_rect": [
+        46,
+        647,
+        1159,
+        730
+      ],
+      "nine_slice_ltrb": [
+        10,
+        7,
+        10,
+        7
+      ]
+    },
+    "meter-hp": {
+      "file": "sprites/meter-hp.png",
+      "size": [
+        174,
+        10
+      ],
+      "sha256": "5ff0c19cb110a7edd694a77928a880d07c2646a66a9f54add2de01534fa7a736",
+      "source": "frames-hd.png",
+      "source_rect": [
+        45,
+        740,
+        1160,
+        807
+      ]
+    },
+    "meter-mp": {
+      "file": "sprites/meter-mp.png",
+      "size": [
+        174,
+        10
+      ],
+      "sha256": "5f228c71232a664b5e6f9a0495febe13ab221f58457c9b0d29ab797bc7489f27",
+      "source": "frames-hd.png",
+      "source_rect": [
+        45,
+        818,
+        1160,
+        887
+      ]
+    },
+    "meter-exp": {
+      "file": "sprites/meter-exp.png",
+      "size": [
+        174,
+        10
+      ],
+      "sha256": "629dc5aa4e41344de6409762944e20ef4ebcee25543bcf251af8e89e6d3c4d21",
+      "source": "frames-hd.png",
+      "source_rect": [
+        45,
+        897,
+        1160,
+        966
+      ]
+    },
+    "scroll-track": {
+      "file": "sprites/scroll-track.png",
+      "size": [
+        11,
+        70
+      ],
+      "sha256": "73fc6e08814a855e0ba52a8d4894bc0dabd5d54dc58b7ea1a61dff514c7ca31d",
+      "source": "frames-hd.png",
+      "source_rect": [
+        1257,
+        642,
+        1322,
+        980
+      ],
+      "nine_slice_ltrb": [
+        0,
+        8,
+        0,
+        8
+      ]
+    },
+    "scroll-thumb": {
+      "file": "sprites/scroll-thumb.png",
+      "size": [
+        11,
+        29
+      ],
+      "sha256": "337e700553556708fa97412b673549d1e26244fbfcfacf59d9498ca89db5fa53",
+      "source": "frames-hd.png",
+      "source_rect": [
+        1376,
+        725,
+        1438,
+        886
+      ],
+      "nine_slice_ltrb": [
+        0,
+        6,
+        0,
+        6
+      ]
+    },
+    "slot-item": {
+      "file": "sprites/slot-item.png",
+      "size": [
+        40,
+        40
+      ],
+      "sha256": "98aba945016578902567f25a24f9d71ce8c9f76184a0e6f0df828e1d549b0970",
+      "source": "slots-hd.png",
+      "source_rect": [
+        0,
+        0,
+        312,
+        290
+      ]
+    },
+    "slot-skill": {
+      "file": "sprites/slot-skill.png",
+      "size": [
+        40,
+        40
+      ],
+      "sha256": "0179779e7231804c15087d186f68da59e78cf25fb1adb84f398712feb8df6b2b",
+      "source": "slots-hd.png",
+      "source_rect": [
+        312,
+        0,
+        609,
+        290
+      ]
+    },
+    "slot-selection": {
+      "file": "sprites/slot-selection.png",
+      "size": [
+        40,
+        40
+      ],
+      "sha256": "055e014985088f48d798a3ceddcc80e64b78c92d481093a86e6dd1843c518f13",
+      "source": "slots-hd.png",
+      "source_rect": [
+        609,
+        0,
+        891,
+        290
+      ]
+    },
+    "rarity-common": {
+      "file": "sprites/rarity-common.png",
+      "size": [
+        40,
+        40
+      ],
+      "sha256": "c2d96d29e483d62cefb034547d7ccf1afc34dfd8f2da1da2bfb6d3b98ce5a296",
+      "source": "slots-hd.png",
+      "source_rect": [
+        891,
+        0,
+        1168,
+        290
+      ]
+    },
+    "rarity-uncommon": {
+      "file": "sprites/rarity-uncommon.png",
+      "size": [
+        40,
+        40
+      ],
+      "sha256": "fb5c4a49ab2de09d9fc0f8c959db8f9e5547139a0f958c9b8c67d4a26490f3c7",
+      "source": "slots-hd.png",
+      "source_rect": [
+        1168,
+        0,
+        1460,
+        290
+      ]
+    },
+    "rarity-rare": {
+      "file": "sprites/rarity-rare.png",
+      "size": [
+        40,
+        40
+      ],
+      "sha256": "d4122e6aa740676fad9fd779b62fba8ef7337e372d6cd77fb69a7eff24bd2dd1",
+      "source": "slots-hd.png",
+      "source_rect": [
+        1460,
+        0,
+        1774,
+        290
+      ]
+    },
+    "rarity-epic": {
+      "file": "sprites/rarity-epic.png",
+      "size": [
+        40,
+        40
+      ],
+      "sha256": "afdc28ed34eb128152219ba90fa73ad62899dcdcbebaa22ba1aa29af3dac2544",
+      "source": "slots-hd.png",
+      "source_rect": [
+        0,
+        290,
+        312,
+        573
+      ]
+    },
+    "keyboard-focus": {
+      "file": "sprites/keyboard-focus.png",
+      "size": [
+        40,
+        40
+      ],
+      "sha256": "d3950b097975d85c933598251e70f4af611dce72cb640a1e5047627c866a66a2",
+      "source": "slots-hd.png",
+      "source_rect": [
+        312,
+        290,
+        609,
+        573
+      ]
+    },
+    "slot-unavailable-overlay": {
+      "file": "sprites/slot-unavailable-overlay.png",
+      "size": [
+        40,
+        40
+      ],
+      "sha256": "8f76b5dbef767686e7d008cdfd668c93dc7ef001ddccd2dccc3e33f1fc839f76",
+      "source": "slots-hd.png",
+      "source_rect": [
+        609,
+        290,
+        891,
+        573
+      ]
+    },
+    "cooldown-ring": {
+      "file": "sprites/cooldown-ring.png",
+      "size": [
+        34,
+        34
+      ],
+      "sha256": "dc3fb09d03795e1bb511fd325bb85a062d8c7ffc6dbb20304068bde30a561c8f",
+      "source": "slots-hd.png",
+      "source_rect": [
+        891,
+        290,
+        1168,
+        573
+      ]
+    },
+    "hud-level-badge": {
+      "file": "sprites/hud-level-badge.png",
+      "size": [
+        44,
+        44
+      ],
+      "sha256": "9e21e37eb0bae1b03826717dc5931424c87057e7fae33e6fb13ab1aec158748a",
+      "source": "slots-hd.png",
+      "source_rect": [
+        1168,
+        290,
+        1460,
+        573
+      ]
+    },
+    "keycap": {
+      "file": "sprites/keycap.png",
+      "size": [
+        24,
+        18
+      ],
+      "sha256": "d9fbb0fe7d0cba36cf4a971ecbdcbea62942c0aab50385f8fcc9dd9cc51f95dc",
+      "source": "slots-hd.png",
+      "source_rect": [
+        1460,
+        290,
+        1774,
+        573
+      ]
+    },
+    "class-sword": {
+      "file": "sprites/class-sword.png",
+      "size": [
+        60,
+        57
+      ],
+      "sha256": "a9e866914f6c6d1597f27e9d39f9d6f099752228db60bdfc6658d1cd56b0c022",
+      "source": "slots-hd.png",
+      "source_rect": [
+        0,
+        573,
+        312,
+        887
+      ]
+    },
+    "class-bow": {
+      "file": "sprites/class-bow.png",
+      "size": [
+        60,
+        57
+      ],
+      "sha256": "362b811cb17835d7e7b019ef0ff58170f1f750e68b76b8bf9680efff673cb1e6",
+      "source": "slots-hd.png",
+      "source_rect": [
+        312,
+        573,
+        609,
+        887
+      ]
+    },
+    "arrow-right": {
+      "file": "sprites/arrow-right.png",
+      "size": [
+        18,
+        15
+      ],
+      "sha256": "f9eb0cf32c6e1e90f3995b4452d76bdc4f9d873b796f9582937c40100ae63ca6",
+      "source": "slots-hd.png",
+      "source_rect": [
+        609,
+        573,
+        891,
+        887
+      ]
+    },
+    "arrow-double": {
+      "file": "sprites/arrow-double.png",
+      "size": [
+        16,
+        15
+      ],
+      "sha256": "673bdcb1f5a1d8db18f1bda84df36fbb76f9fd7f4f93538f021218bd25aa946d",
+      "source": "slots-hd.png",
+      "source_rect": [
+        891,
+        573,
+        1168,
+        887
+      ]
+    },
+    "arrow-left": {
+      "file": "sprites/arrow-left.png",
+      "size": [
+        16,
+        15
+      ],
+      "sha256": "b6678e18aa452416271ad404ab23b2e97b810df231e85971f1c99277e56aa917",
+      "source": "slots-hd.png",
+      "source_rect": [
+        1168,
+        573,
+        1460,
+        887
+      ]
+    },
+    "close": {
+      "file": "sprites/close.png",
+      "size": [
+        15,
+        15
+      ],
+      "sha256": "4d3531d747b7ac7ad5f66ee0a15503403fd2fb9289fc3ccd117d38572518db42",
+      "source": "slots-hd.png",
+      "source_rect": [
+        1460,
+        573,
+        1774,
+        887
+      ]
+    },
+    "equip-weapon": {
+      "file": "sprites/equip-weapon.png",
+      "size": [
+        24,
+        24
+      ],
+      "sha256": "c4a3016b444b384259209a6c797047f63e2890cccb4b61ee83866e97fcda170f",
+      "source": "glyphs-hd.png",
+      "source_rect": [
+        0,
+        0,
+        249,
+        288
+      ]
+    },
+    "equip-armor": {
+      "file": "sprites/equip-armor.png",
+      "size": [
+        24,
+        24
+      ],
+      "sha256": "1e0cf0565415446236fcae7db04042bd48df6917b132f4a0262ad6f09316d731",
+      "source": "glyphs-hd.png",
+      "source_rect": [
+        249,
+        0,
+        501,
+        288
+      ]
+    },
+    "equip-ring": {
+      "file": "sprites/equip-ring.png",
+      "size": [
+        24,
+        24
+      ],
+      "sha256": "1e74b128a784d758c3e8f5233008d87b8b57f8e37ffd4b960263647eb18553b8",
+      "source": "glyphs-hd.png",
+      "source_rect": [
+        501,
+        0,
+        750,
+        288
+      ]
+    },
+    "equip-necklace": {
+      "file": "sprites/equip-necklace.png",
+      "size": [
+        24,
+        24
+      ],
+      "sha256": "22c3a569f4bb3aed34b16ffbc1720e496db9fd17e600bc807d8bcc50fef09b9e",
+      "source": "glyphs-hd.png",
+      "source_rect": [
+        750,
+        0,
+        997,
+        288
+      ]
+    },
+    "equip-jade-charm": {
+      "file": "sprites/equip-jade-charm.png",
+      "size": [
+        24,
+        24
+      ],
+      "sha256": "519d3e763bd4e71f993cac378ae4603fdb5152f23bdd8e425248d10f19315cfa",
+      "source": "glyphs-hd.png",
+      "source_rect": [
+        997,
+        0,
+        1261,
+        288
+      ]
+    },
+    "equip-spirit-seal": {
+      "file": "sprites/equip-spirit-seal.png",
+      "size": [
+        24,
+        24
+      ],
+      "sha256": "7032dbde1b028f7fb32157e9a5a2eb66ed63cbe69f8b2e54363c0d4535ff12ed",
+      "source": "glyphs-hd.png",
+      "source_rect": [
+        0,
+        288,
+        249,
+        520
+      ]
+    },
+    "menu": {
+      "file": "sprites/menu.png",
+      "size": [
+        24,
+        24
+      ],
+      "sha256": "f390ea1f2b3e0deafc0b4a4823d8241bcbcd367fe244a98db16329321d92f7ee",
+      "source": "glyphs-hd.png",
+      "source_rect": [
+        249,
+        288,
+        501,
+        520
+      ]
+    },
+    "map-info": {
+      "file": "sprites/map-info.png",
+      "size": [
+        24,
+        24
+      ],
+      "sha256": "d46a1a969041fedb56793570d627020c5ace9805e13f758183be8cf8398ae8b9",
+      "source": "glyphs-hd.png",
+      "source_rect": [
+        501,
+        288,
+        750,
+        520
+      ]
+    },
+    "chat": {
+      "file": "sprites/chat.png",
+      "size": [
+        24,
+        24
+      ],
+      "sha256": "eabbb04ac0d0e330b58a5886d117288299de47f321f04ac452c8dd5aca2b3430",
+      "source": "glyphs-hd.png",
+      "source_rect": [
+        750,
+        288,
+        997,
+        520
+      ]
+    },
+    "enhance-star-on": {
+      "file": "sprites/enhance-star-on.png",
+      "size": [
+        24,
+        24
+      ],
+      "sha256": "bdda370c2753a7d5c39b93dd82b5266e1a8c791c9fb7e4b41a51551c55d62969",
+      "source": "glyphs-hd.png",
+      "source_rect": [
+        997,
+        288,
+        1261,
+        520
+      ]
+    },
+    "enhance-star-off": {
+      "file": "sprites/enhance-star-off.png",
+      "size": [
+        24,
+        24
+      ],
+      "sha256": "1072a28e91df7a2495d01b4d3444b2fb641edb63b4a3b46fb454cbad218ef095",
+      "source": "glyphs-hd.png",
+      "source_rect": [
+        0,
+        520,
+        249,
+        748
+      ]
+    },
+    "focus-auto": {
+      "file": "sprites/focus-auto.png",
+      "size": [
+        15,
+        13
+      ],
+      "sha256": "d1cd2e4eddc356b111d922a176f25e3f99beb411a453f934653771eb8a7b6f76",
+      "source": "glyphs-hd.png",
+      "source_rect": [
+        249,
+        520,
+        501,
+        748
+      ],
+      "pivot": "bottom-center"
+    },
+    "focus-pinned": {
+      "file": "sprites/focus-pinned.png",
+      "size": [
+        15,
+        13
+      ],
+      "sha256": "f57256ca11ef8b275434cf21f8adf075a3d132b3badfa609bf60af22fee3cb6a",
+      "source": "glyphs-hd.png",
+      "source_rect": [
+        501,
+        520,
+        750,
+        748
+      ],
+      "pivot": "bottom-center"
+    },
+    "tracker-pin-on": {
+      "file": "sprites/tracker-pin-on.png",
+      "size": [
+        24,
+        24
+      ],
+      "sha256": "f8bdfd2515d17068cab135238fc69b105396008e090d9b03b1b83834f3ceb544",
+      "source": "glyphs-hd.png",
+      "source_rect": [
+        750,
+        520,
+        997,
+        748
+      ]
+    },
+    "tracker-pin-off": {
+      "file": "sprites/tracker-pin-off.png",
+      "size": [
+        24,
+        24
+      ],
+      "sha256": "6cd1e4398cbf1f3cba0f284d6bd0ee443c54362cf4de17b525d7d36769a2a0c5",
+      "source": "glyphs-hd.png",
+      "source_rect": [
+        997,
+        520,
+        1261,
+        748
+      ]
+    },
+    "pending": {
+      "file": "sprites/pending.png",
+      "size": [
+        18,
+        18
+      ],
+      "sha256": "7726fe73531645d5ae92cc0950bdb3ab336b862271571e3675d6915d7de7eb86",
+      "source": "glyphs-hd.png",
+      "source_rect": [
+        0,
+        748,
+        249,
+        979
+      ]
+    },
+    "quest-bound": {
+      "file": "sprites/quest-bound.png",
+      "size": [
+        18,
+        18
+      ],
+      "sha256": "6b3478ba7c77a68db5735bcdbf442e95897631f4e86c199d2649c56af5e57134",
+      "source": "glyphs-hd.png",
+      "source_rect": [
+        249,
+        748,
+        501,
+        979
+      ]
+    },
+    "special-gate": {
+      "file": "sprites/special-gate.png",
+      "size": [
+        22,
+        22
+      ],
+      "sha256": "b0acd151a5473cf4b36543bd049af64012e4f3bbc8fa2e7739c7d6ac73dc1c9c",
+      "source": "glyphs-hd.png",
+      "source_rect": [
+        501,
+        748,
+        750,
+        979
+      ]
+    },
+    "tooltip-tail": {
+      "file": "sprites/tooltip-tail.png",
+      "size": [
+        22,
+        18
+      ],
+      "sha256": "27fcf22be42398f03af15a87e89dc28cb1699f1eb91b928ca8ddc929165c8c0e",
+      "source": "glyphs-hd.png",
+      "source_rect": [
+        750,
+        748,
+        997,
+        979
+      ]
+    },
+    "check": {
+      "file": "sprites/check.png",
+      "size": [
+        19,
+        16
+      ],
+      "sha256": "cd801d22661ffa2a26defad167cd4977b53785ee2c1672770f5f0f2d64ffbf73",
+      "source": "glyphs-hd.png",
+      "source_rect": [
+        997,
+        748,
+        1261,
+        979
+      ]
+    },
+    "cross": {
+      "file": "sprites/cross.png",
+      "size": [
+        16,
+        16
+      ],
+      "sha256": "fdcb73f2ba4c9f66fc5b2e141674ea114cbf017e46cf277f932283360564a30b",
+      "source": "glyphs-hd.png",
+      "source_rect": [
+        0,
+        979,
+        249,
+        1247
+      ]
+    },
+    "lock": {
+      "file": "sprites/lock.png",
+      "size": [
+        16,
+        20
+      ],
+      "sha256": "f90c25f98f9bc1c72986e0c89584b4be71bea1b4a6754404eae737a19c180562",
+      "source": "glyphs-hd.png",
+      "source_rect": [
+        249,
+        979,
+        501,
+        1247
+      ]
+    },
+    "unlock": {
+      "file": "sprites/unlock.png",
+      "size": [
+        17,
+        20
+      ],
+      "sha256": "75457445800dcfa083a86090cde7468d7e576a02aff98d257e986860b3b44d41",
+      "source": "glyphs-hd.png",
+      "source_rect": [
+        501,
+        979,
+        750,
+        1247
+      ]
+    },
+    "quest-available": {
+      "file": "sprites/quest-available.png",
+      "size": [
+        8,
+        22
+      ],
+      "sha256": "5d1e89c47d6bffd0e94ad601a6d652d1f1e9fc7e4369d518aca63188c1f0bbfc",
+      "source": "glyphs-hd.png",
+      "source_rect": [
+        750,
+        979,
+        997,
+        1247
+      ]
+    },
+    "quest-ready": {
+      "file": "sprites/quest-ready.png",
+      "size": [
+        14,
+        22
+      ],
+      "sha256": "65009bf7778e765db5264bcc1eaeefe336f730010a17a3b1e29c2faa676ff648",
+      "source": "glyphs-hd.png",
+      "source_rect": [
+        997,
+        979,
+        1261,
+        1247
+      ]
+    }
+  }
+}

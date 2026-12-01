@@ -73,7 +73,7 @@ VFX collisions, sockets and render bounds are not authoritative hitboxes. Hitsto
 
 **Dedicated transition:** replace intent, physics host/replication, admission and commit adapters while retaining rules/result semantics. G-N requires at least two Clients before content/art expansion. RAM fixtures do not prove durability; G-D requires real backend/DB. Feature tasks identify owner section/revision, CURRENT/TARGET, input/result and gate.
 
-Gameplay/timer/Boots/26-sample changes or OPEN decisions require evidence and owner updates. Do not add movement locks/states/features merely to pass art/count/tests. Test rules/retries/lives/physics meaningfully; minor visual changes do not require implementation-mirroring tests.
+Gameplay/timer/Armor movement/26-sample changes or OPEN decisions require evidence and owner updates. Do not add movement locks/states/features merely to pass art/count/tests. Test rules/retries/lives/physics meaningfully; minor visual changes do not require implementation-mirroring tests.
 
 <a id="responsibility-matrix"></a>
 
@@ -310,7 +310,7 @@ Placement validates target/fragment/quest epoch/map/range/active policy and atom
 
 **Inventory additions:** fill compatible stacks first, then new stacks up to capacity. Commit all quantity or retain unchanged ground/pending. Compatibility includes template/binding/instance flags; tutorial/manual-bound never merges with unbound. Explicit Sort-Merge/Split/Discard follow Items/Roadmap; auto-stack does not depend on Sort UI.
 
-**Equipment evaluator:** ItemDefinition retains `GearSlot`, `rarityPrimaryStatIds`, `enhanceStatRules`, `fixedSlotBonusDefinition`, `equipLevel` under [Items](../01-design/items-and-economy.md#gear-economy). The eight slots include JadeCharm and SpiritSeal. Armor/Pants/Boots/JadeCharm are HP-family, Weapon/Ring/Necklace/SpiritSeal MP-family; UI positions do not determine stats. Apply rarity/enhance, fixed ACC/EVA/Crit/movement, flat gains and Tinh Hoa in the design order.
+**Equipment evaluator:** ItemDefinition retains `GearSlot`, `rarityPrimaryStatIds`, `enhanceStatRules`, `fixedSlotBonusDefinition`, `equipLevel` under [Items](../01-design/items-and-economy.md#gear-economy). Each equipped item contributes both MaxHP and MaxMP. Read the six slots, stat families, and bonuses from the item rules. Base ACC/EVA in a rarity family scale with rarity only. Apply flat per-level gains and Tinh Hoa after scaling. Base crit and the movement bonus from Armor stay fixed.
 
 Six class weapon templates remain distinct, not wearer-dependent stats. Drop/buy eligibility differs from equip; class/equipLevel checks run at equip/transfer preview and commit, not inferred from MapId/source. Respect enhancement caps, level-derived Tinh Hoa and locked/unlocked tooltips; HP/MP tuning does not change prices/sources.
 
@@ -512,7 +512,7 @@ This requires SpawnManager/population observation and session/map replication, n
 
 [Movement design](../01-design/combat-and-character.md#movement-direction) owns semantics. Preserve press edges, held continuity and release so the resolver distinguishes base start from extension requests. Authority uses fixed ticks, not render FPS; exact input/message representation remains PROBE. Grounded derives from feet/support/movement direction, not sprite bounds. Accepted map entry/respawn placement must validate an authored support and place feet on it before the first visible frame; do not spawn above the floor and let gravity complete entry. The local probe uses a downward query in its own PhysicsScene2D and keeps the validated under-foot support during contact warmup; it never uses this arrival snap during ordinary airborne movement. Production session authority owns destination MapId/SurfaceId/SafeAnchor and must validate placement; the probe ray query is not online implementation.
 
-AGI/Boots/Slow/water MoveSpeed does not determine jump height.
+AGI/Armor/Slow/water MoveSpeed does not determine jump height.
 
 Each accepted Stage-1 start creates a jump instance/start clock/extension-consumed flag, scoped to actor/life/generation/MapId/jump instance. Coyote time starts at last support and only permits Stage 1. Bounded buffer consumes once to queue Stage 1 before landing, never Stage 2 after its window/falling.
 
@@ -576,7 +576,7 @@ One state/phase controller per actor drives every modular part. Physics root/hur
 
 Accepted facing snapshots persist through release.
 
-**Composition:** gameplay state/shared phase/profile → Logical Timeline Sample → PoseKeys → selected Visual Set lookup → Pose Fragments → render. Head/Upper/Lower/Weapon are Visual Channels, not Equipment Slots. Channel PoseKeys may differ but share one resolved composition/schema revision; apply raster refs/offsets/anchors/facing/corrections/carry/occlusion consistently.
+**Composition:** gameplay state/shared phase/profile → Logical Timeline Sample → PoseKeys → selected Visual Set lookup → Pose Fragments → render. Head/Body/Weapon are Visual Channels, not Equipment Slots. Channel PoseKeys may differ but share one resolved composition/schema revision; apply raster refs/offsets/anchors/facing/corrections/carry/occlusion consistently.
 
 Authoring pose data owns offsets; Transform/socket previews derive from it rather than maintaining a second editable truth. Use the Art head-above-upper order and atomic Back/Hand visibility. No independent channel clip clocks or runtime body renderer. Items owns gameplay slots; Art owns sample/pose/raster authoring.
 
@@ -584,9 +584,9 @@ Authoring pose data owns offsets; Transform/socket previews derive from it rathe
 
 Class/hierarchy/renderer-count/schema/order/atlas/draw-call/zero-GC guarantees are not locked.
 
-**Equipment revision/swap:** only confirmed equipment changes world presentation. Armor changes Upper Visual Set; Pants changes Lower; unequip resolves the matching Default Upper/Lower. Preserve current timeline sample/PoseKeys/shared clock/action; changing Upper cannot restart Idle/Attack or reset Head/Lower/Weapon, and likewise for Lower. Resolve current composition refs/transforms/order before atomic apply.
+**Equipment revision/swap:** only confirmed equipment changes world presentation. Armor selects one full-body Body Visual Set; unequip selects the default Võ Phục set. Preserve the current timeline sample, shared clock, action, and Head/Weapon channels when changing Body. Resolve current composition refs/transforms/order before atomic apply.
 
-Accepted action retains its weapon/profile visual snapshot, not the latest item. Mid-action Upper/Lower apply timing, preload/fallback and swap boundaries remain PROBE; do not prohibit equip during casts or delay gameplay ACK by default. Missing/mismatched bundles yield diagnostics and checked compatible fallback, never inventory/stat/receipt writes.
+Accepted action retains its weapon/profile visual snapshot, not the latest item. Mid-action Body swap timing, preload/fallback and swap boundaries remain PROBE; do not prohibit equip during casts or delay gameplay ACK by default. Missing/mismatched bundles yield diagnostics and checked compatible fallback, never inventory/stat/receipt writes.
 
 Late async loads validate actor/life/MapId/requested visual revision; old loads cannot overwrite newer equip/unequip.
 

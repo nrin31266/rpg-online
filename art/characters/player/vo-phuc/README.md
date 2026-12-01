@@ -1,6 +1,6 @@
 # Võ Phục — bộ nhân vật chốt và mẫu căn ráp
 
-**Revision9 của thân — 2026-11-12; đầu revision12 cập nhật2026-11-30.** Bộ dùng tiếp của Huyền Lộ:26 pose Võ Phục × H06/H01/H04, kiếm/cung và VFX NSO dùng tạm cho demo. Lượt review Unity phát hiện đầu Võ Phục giật ngang khi chạy: sửa correction X P02–P06 của ba đầu, biên độ toàn vòng còn≤2 px thay5–6 px; giữ Y/contact cổ và nguyên PNG thân/đầu/vũ khí. Atlas metadata, demo, comparison và catalog sân thử Unity dùng cùng correction. Đây là full-body set, chưa đổi contract Armor/Pants hoặc chứng minh phối Upper/Lower; feel ở màn hình thật vẫn cần review.
+**Revision9 của thân — 2026-11-12; đầu revision12 cập nhật2026-11-30.** Bộ dùng tiếp của Huyền Lộ:26 pose Võ Phục × H06/H01/H04, kiếm/cung và VFX NSO dùng tạm cho demo. Lượt review Unity phát hiện đầu Võ Phục giật ngang khi chạy: sửa correction X P02–P06 của ba đầu, biên độ toàn vòng còn≤2 px thay5–6 px; giữ Y/contact cổ và nguyên PNG thân/đầu/vũ khí. Atlas metadata, demo, comparison và catalog sân thử Unity dùng cùng correction. Đây là bộ thân mặc định khi ô Giáp trống; cảm giác ở màn hình thật vẫn cần review.
 
 **Sửa Idle — 2026-11-11:** hạ đầu2 px ở P00/P01 đồng đều cả bốn bộ. Cùng đầu dùng cùng XY và chiều cao; thân/chân nguồn giữ nguyên. Đã kiểm không còn lỗ alpha kín giữa cằm/cổ áo, không chỉ đếm pixel chạm. P01 vẫn theo cổ+1Y.
 
