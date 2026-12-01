@@ -1183,51 +1183,6 @@
       "sha256": "e080e04483cde519f81c4b490af609bb19a97c69d041e709f55000d1f37c817a",
       "source": "hud-supplement-sheet.png"
     },
-    "npc-trade": {
-      "file": "sprites/npc-trade.png",
-      "size": [
-        32,
-        32
-      ],
-      "sha256": "8fbf6f1afc1a864151f15c4d6a7c5346c59649b47c1e6a8b4bc6bc0bb7bb696b",
-      "source": "art-source/ui/arena-services-hd.png"
-    },
-    "npc-enhance": {
-      "file": "sprites/npc-enhance.png",
-      "size": [
-        32,
-        32
-      ],
-      "sha256": "1e1d977399191c52127caea9e11089d844b4ae563c2b253c600c73c1386a725f",
-      "source": "art-source/ui/arena-services-hd.png"
-    },
-    "npc-transfer": {
-      "file": "sprites/npc-transfer.png",
-      "size": [
-        32,
-        32
-      ],
-      "sha256": "363ad06dd96571e5d517ba02b962ad036f7d719ae84b49fe1119e02ecebcd042",
-      "source": "art-source/ui/arena-services-hd.png"
-    },
-    "npc-storage": {
-      "file": "sprites/npc-storage.png",
-      "size": [
-        32,
-        32
-      ],
-      "sha256": "84a19d339cfb84a10c570bce06b52c8deb0b9a16aadfb6e62b9a49582beb90a4",
-      "source": "art-source/ui/arena-services-hd.png"
-    },
-    "npc-rest": {
-      "file": "sprites/npc-rest.png",
-      "size": [
-        32,
-        32
-      ],
-      "sha256": "2425539f558439bffbf77e2e7c02cf22a3900478cda26a25e714df4c7e507e20",
-      "source": "art-source/ui/arena-services-hd.png"
-    },
     "npc-talk": {
       "file": "sprites/npc-talk.png",
       "size": [
@@ -1249,11 +1204,11 @@
     "arena-target": {
       "file": "sprites/arena-target.png",
       "size": [
-        10,
-        15
+        13,
+        7
       ],
-      "sha256": "ae1e533253aa5917d808089677686969081e7e708821c94ef3dfe9f229185aab",
-      "source": "art-source/ui/arena-navigation-hd.png",
+      "sha256": "8da85dab11878baae386704c6ac74f5d66d491223d10ff81abc9764bd5627742",
+      "source": "art-source/ui/arena-pointer-hd.png",
       "pivot": "bottom-center"
     },
     "arena-focus": {

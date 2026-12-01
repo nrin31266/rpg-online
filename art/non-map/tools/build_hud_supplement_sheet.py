@@ -19,6 +19,7 @@ ART_SOURCE_UI = ROOT / "art-source/ui"
 HD_SHEET_PATH = ART_SOURCE_UI / "hud-supplement-hd.png"
 SERVICE_SHEET = ART_SOURCE_UI / "arena-services-hd.png"
 NAVIGATION_SHEET = ART_SOURCE_UI / "arena-navigation-hd.png"
+POINTER_MASTER = ART_SOURCE_UI / "arena-pointer-hd.png"
 SKILL_SAMPLE_PATH = ROOT / "apps/client-unity/Assets/GameArt/UI/SkillIcons/skill_sword_1.png"
 
 INK = "#17121b"
@@ -35,10 +36,7 @@ UTIL_SPECS = [
 ]
 
 
-SERVICE_KEYS = (
-    "npc-trade", "npc-enhance", "npc-transfer", "npc-storage",
-    "npc-rest", "npc-talk", "util-auto", "enhance-spark",
-)
+SERVICE_PARTS = {5: "npc-talk", 6: "util-auto", 7: "enhance-spark"}
 
 
 def sha256_file(path: Path) -> str:
@@ -283,7 +281,7 @@ def build_inspection_board(
     paste_4x(sprites["meter-mob-ice"], 840, 800, "meter-mob-ice")
     paste_4x(sprites["meter-exp-bright"].resize((104, 10), Image.Resampling.NEAREST), 420, 896, "meter-exp-bright")
 
-    for index, key in enumerate(SERVICE_KEYS):
+    for index, key in enumerate(SERVICE_PARTS.values()):
         paste_4x(sprites[key], 20 + index * 136, 966, key)
 
     for index, key in enumerate(("arena-target", "arena-focus", "arena-key", "arena-next", "arena-confirm", "arena-quantity")):
@@ -354,7 +352,7 @@ def main():
 
     with Image.open(SERVICE_SHEET) as source:
         services = source.convert("RGBA")
-    for index, key in enumerate(SERVICE_KEYS):
+    for index, key in SERVICE_PARTS.items():
         col, row = index % 4, index // 4
         rect = (services.width * col // 4, services.height * row // 2,
                 services.width * (col + 1) // 4, services.height * (row + 1) // 2)
@@ -365,7 +363,7 @@ def main():
     with Image.open(NAVIGATION_SHEET) as source:
         navigation = source.convert("RGBA")
     navigation_parts = (
-        ("arena-target", (10, 15), None, "bottom-center"),
+        ("arena-target", (13, 7), None, "bottom-center"),
         ("arena-focus", (40, 40), [3, 3, 3, 3], None),
         ("arena-key", (40, 18), [7, 5, 7, 5], None),
         ("arena-next", (14, 7), None, None),
@@ -375,15 +373,22 @@ def main():
     for index, (key, size, border, pivot) in enumerate(navigation_parts):
         row, col = divmod(index, 3)
         w, h = navigation.width // 3, navigation.height // 2
-        cell = navigation.crop((w * col, h * row, w * (col + 1), h * (row + 1)))
+        source_path = NAVIGATION_SHEET
+        if key == "arena-target":
+            source_path = POINTER_MASTER
+            with Image.open(source_path) as source:
+                cell = source.convert("RGBA")
+        else:
+            cell = navigation.crop((w * col, h * row, w * (col + 1), h * (row + 1)))
         bounds = cell.getchannel("A").point(lambda a: 255 if a >= 200 else 0).getbbox()
         assert bounds, key
         sprite = pixelize_frame(cell, bounds, size)
         assert sprite.getchannel("A").getbbox(), key
-        items.append((key, sprite, border, f"art-source/ui/{NAVIGATION_SHEET.name}", pivot))
+        items.append((key, sprite, border, f"art-source/ui/{source_path.name}", pivot))
 
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
-    manifest["sprites"].pop("focus-pinned-strong", None)
+    for old_key in ("focus-pinned-strong", "npc-trade", "npc-enhance", "npc-transfer", "npc-storage", "npc-rest"):
+        manifest["sprites"].pop(old_key, None)
     sprites_meta = manifest["sprites"]
     for tab_key in ("tab-active", "tab-idle"):
         if tab_key in sprites_meta:
