@@ -165,6 +165,12 @@
         362,
         1267,
         467
+      ],
+      "nine_slice_ltrb": [
+        14,
+        6,
+        14,
+        6
       ]
     },
     "tab-idle": {
@@ -180,6 +186,12 @@
         363,
         1517,
         467
+      ],
+      "nine_slice_ltrb": [
+        14,
+        6,
+        14,
+        6
       ]
     },
     "banner": {
@@ -972,6 +984,271 @@
         1261,
         1247
       ]
+    },
+    "hud-bar-bg": {
+      "file": "sprites/hud-bar-bg.png",
+      "size": [
+        184,
+        20
+      ],
+      "sha256": "c19f434852fc7c443d695a149da4e1579595a739e0529f8a59f191a4f830ca0f",
+      "source": "hud-supplement-hd.png",
+      "nine_slice_ltrb": [
+        12,
+        4,
+        12,
+        4
+      ]
+    },
+    "hud-bar-frame": {
+      "file": "sprites/hud-bar-frame.png",
+      "size": [
+        184,
+        20
+      ],
+      "sha256": "7b8e53fc7810a4c1313d1a9f2391ab2805d65fcbb9a09fa29b73fb4d95778354",
+      "source": "hud-supplement-hd.png",
+      "nine_slice_ltrb": [
+        12,
+        4,
+        12,
+        4
+      ]
+    },
+    "hud-slot-bg": {
+      "file": "sprites/hud-slot-bg.png",
+      "size": [
+        48,
+        48
+      ],
+      "sha256": "856037d41cec17bbf800efd970fa635ac89b7dde9060e296a2b1ead8d39cd5d5",
+      "source": "hud-supplement-hd.png",
+      "nine_slice_ltrb": [
+        12,
+        12,
+        12,
+        12
+      ]
+    },
+    "hud-slot-frame-overlay": {
+      "file": "sprites/hud-slot-frame-overlay.png",
+      "size": [
+        48,
+        48
+      ],
+      "sha256": "c1b04cc6717c91a54edd7360a8654b9e830198bcead689daf4c4c515968ffce8",
+      "source": "hud-supplement-hd.png",
+      "nine_slice_ltrb": [
+        12,
+        12,
+        12,
+        12
+      ]
+    },
+    "hud-pill-bg": {
+      "file": "sprites/hud-pill-bg.png",
+      "size": [
+        64,
+        28
+      ],
+      "sha256": "71e45f4a2c4072f858843f3e58af2aedea26479cc16136b366b29fcc885aef1d",
+      "source": "hud-supplement-hd.png",
+      "nine_slice_ltrb": [
+        12,
+        6,
+        12,
+        6
+      ]
+    },
+    "hud-subpanel": {
+      "file": "sprites/hud-subpanel.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "428c19c1eb8e7356928b727927171dbdfb12f750c5ee5b57459cd94fdededaae",
+      "source": "hud-supplement-hd.png",
+      "nine_slice_ltrb": [
+        10,
+        10,
+        10,
+        10
+      ]
+    },
+    "util-bag": {
+      "file": "sprites/util-bag.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "208bf400beb151c2523a43e9017322dbbe7203e1267ec436ce75bae4cf2b7fd6",
+      "source": "hud-supplement-hd.png"
+    },
+    "util-settings": {
+      "file": "sprites/util-settings.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "d5940ca9ede75cecca9882f16e568f89079c6cf1627b4278bfe26379637db19d",
+      "source": "hud-supplement-hd.png"
+    },
+    "util-auto": {
+      "file": "sprites/util-auto.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "dc735b2032131584c13c0f966e00b12fd4816f67fb490d282723ffe8935005f1",
+      "source": "art-source/ui/arena-services-hd.png"
+    },
+    "hud-util-btn": {
+      "file": "sprites/hud-util-btn.png",
+      "size": [
+        36,
+        36
+      ],
+      "sha256": "353b9c0556147480a9d408df5e88c75d77ee9b3be7d0c235b3bf991b8de6eca9",
+      "source": "hud-supplement-sheet.png",
+      "nine_slice_ltrb": [
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "hud-action-square": {
+      "file": "sprites/hud-action-square.png",
+      "size": [
+        56,
+        56
+      ],
+      "sha256": "5e4c53e7f834fb4d38a9256db3587b7f8caac0ef8141333866a4677239cd3015",
+      "source": "hud-supplement-sheet.png",
+      "nine_slice_ltrb": [
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    "meter-exp-bright": {
+      "file": "sprites/meter-exp-bright.png",
+      "size": [
+        174,
+        10
+      ],
+      "sha256": "8fed90c7a6a1d19ee4070fb710a15d49fb23145451c796c07bdb2d48a7f2f596",
+      "source": "hud-supplement-sheet.png"
+    },
+    "meter-mob-fire": {
+      "file": "sprites/meter-mob-fire.png",
+      "size": [
+        64,
+        10
+      ],
+      "sha256": "b067a6ad3361ea4b62f711beeebc556049eb7b296c588b421af0578458bf9046",
+      "source": "hud-supplement-sheet.png"
+    },
+    "meter-mob-ice": {
+      "file": "sprites/meter-mob-ice.png",
+      "size": [
+        64,
+        10
+      ],
+      "sha256": "05888a862cdb249d7c6c357c743d8cee84e0ce912d2881415114ef0fc8d49713",
+      "source": "hud-supplement-sheet.png"
+    },
+    "focus-pinned-strong": {
+      "file": "sprites/focus-pinned-strong.png",
+      "size": [
+        19,
+        19
+      ],
+      "sha256": "7438950694449b53859dd397ac4144bfdfcfa028ad531fe6f031a6c5c10a8720",
+      "source": "hud-supplement-sheet.png",
+      "pivot": "bottom-center"
+    },
+    "world-exit-arrow": {
+      "file": "sprites/world-exit-arrow.png",
+      "size": [
+        26,
+        22
+      ],
+      "sha256": "613e1afd3e8e5287029adc403e5937691c30cb491f4d1389b63418929a732d77",
+      "source": "hud-supplement-sheet.png"
+    },
+    "quest-guide-arrow": {
+      "file": "sprites/quest-guide-arrow.png",
+      "size": [
+        24,
+        24
+      ],
+      "sha256": "e080e04483cde519f81c4b490af609bb19a97c69d041e709f55000d1f37c817a",
+      "source": "hud-supplement-sheet.png"
+    },
+    "npc-trade": {
+      "file": "sprites/npc-trade.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "8fbf6f1afc1a864151f15c4d6a7c5346c59649b47c1e6a8b4bc6bc0bb7bb696b",
+      "source": "art-source/ui/arena-services-hd.png"
+    },
+    "npc-enhance": {
+      "file": "sprites/npc-enhance.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "1e1d977399191c52127caea9e11089d844b4ae563c2b253c600c73c1386a725f",
+      "source": "art-source/ui/arena-services-hd.png"
+    },
+    "npc-transfer": {
+      "file": "sprites/npc-transfer.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "363ad06dd96571e5d517ba02b962ad036f7d719ae84b49fe1119e02ecebcd042",
+      "source": "art-source/ui/arena-services-hd.png"
+    },
+    "npc-storage": {
+      "file": "sprites/npc-storage.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "84a19d339cfb84a10c570bce06b52c8deb0b9a16aadfb6e62b9a49582beb90a4",
+      "source": "art-source/ui/arena-services-hd.png"
+    },
+    "npc-rest": {
+      "file": "sprites/npc-rest.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "2425539f558439bffbf77e2e7c02cf22a3900478cda26a25e714df4c7e507e20",
+      "source": "art-source/ui/arena-services-hd.png"
+    },
+    "npc-talk": {
+      "file": "sprites/npc-talk.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "9d270be260446339e9c70eca959212e30ece2bc984a4b5712797041708c95b5b",
+      "source": "art-source/ui/arena-services-hd.png"
+    },
+    "enhance-spark": {
+      "file": "sprites/enhance-spark.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "c92af28686788ddcfe4e99369ed8e95a1064d2806610c651faecf0e1a44292c5",
+      "source": "art-source/ui/arena-services-hd.png"
     }
   }
 }
