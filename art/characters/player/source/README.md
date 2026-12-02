@@ -27,4 +27,4 @@ Quy tắc Idle H01/H04 từ2026-11-11: hạ đầu2 px đồng đều cả bốn
 
 **Tách mảnh 2026-11-30:** đầu ở `heads/h06`, `heads/h01`, `heads/h04`; mỗi outfit có `fragments/body`, `fragments/front`, `fragments/hand`; vũ khí chung tại `vo-phuc/fragments/weapon`. Mảnh pose giữ canvas192×192 để không đổi neo, không crop sát bbox. H06 mặc định; H05 chỉ còn trong lưu trữ.
 
-**Import kiểm tra 2026-11-30:** các PNG dùng trong sân thử Unity đã đồng bộ; roster H06 mặc định, H01/H04. Kiểm render/neo và Console trong Play Mode; chưa là nghiệm thu production hoặc phối Upper/Lower. Chi tiết neo hiện hành theo [nguồn đầu](../source.md).
+**Import kiểm tra 2026-11-30:** các PNG dùng trong sân thử Unity đã đồng bộ; roster H06 mặc định, H01/H04. Kiểm render/neo và Console trong Play Mode; chưa nghiệm thu đổi bộ thân theo ô Giáp trong production. Chi tiết neo hiện hành theo [nguồn đầu](../source.md).

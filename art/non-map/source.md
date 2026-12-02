@@ -1,10 +1,10 @@
 # Bộ nguồn art ngoài map — 2026-11-29
 
-**Bổ sung icon 2026-11-30:** [3 áo giáp nửa thân +3 giày +3 thắt lưng](items/clothing/README.md) theo Hắc Giáp/Xích Diệm/Kim Long: sheet sáu áo/giày giữ nguyên, ba đai vẽ lại trên sheet riêng. Chỉ icon inventory, chưa gán catalog hoặc thêm slot/stat. Phạm vi hoãn bên dưới là mốc trước bổ sung này.
+**Giáp — 2026-12-01** — [Hắc Giáp, Xích Diệm, Kim Long](items/clothing/README.md). Icon dùng silhouette giáp thân trên; mỗi món đổi cả bộ thân.
 
 **Cập nhật 2026-11-30:** giữ thiết kế bảy NPC gốc; bản thở hiện hành sửa nhẹ từ pixel nguồn, neo bụng/chân, được chủ dự án chốt cho đợt art này. Đã dọn hai lần thử idle bị loại và các bảng/prompt lỗi theo yêu cầu. Các bảng bên dưới là artwork đã chọn, giữ master để cắt/export, chưa nhập Unity hoặc nghiệm thu gameplay.
 
-Reviewer: chủ dự án Huyền Lộ. Phần icon trang phục bổ sung có nguồn/hash/crop riêng trong [manifest](items/clothing/manifest.json), catalog đã đăng ký sáu áo/giày và ba đai; số lượt/crop bên dưới là đợt nền trước bổ sung. Có **22 lượt imagegen** trong cả đợt; giữ **10 prompt nguyên văn** của các bảng hiện hành. Công cụ không cung cấp model/job/seed; không dùng PixelLab hoặc key dự án. [Catalog](catalog.json) ghi SHA256, kích thước, thứ tự đọc và provenance. Prompt lịch sử không thay thế design owner.
+Chủ dự án Huyền Lộ chọn artwork. [Catalog](catalog.json) ghi lịch sử công cụ, SHA256 và thứ tự đọc; [manifest Giáp](items/clothing/manifest.json) ghi source và crop của ba icon. Prompt lưu nguyên văn theo provenance của ảnh đã chọn.
 
 [Mục lục bàn giao](README.md) · [Tên/mã và PNG rời](items/README.md) · [Skill đã chọn](skills/README.md)
 
@@ -15,20 +15,20 @@ Reviewer: chủ dự án Huyền Lộ. Phần icon trang phục bổ sung có ng
 | Bảy NPC | [Lineup gốc](source/npc-lineup.png) · [GIF thở](npc/idle/all-idle.gif) · [14 frame](npc/idle/frames.png) | Lâm Bá, Yên Thảo, Bách Luyện, Mộc An, Phong Du, Diệp Lam, Hạo Vũ |
 | 13 icon trang bị cũ | [Bảng icon](source/equipment.png) | 4×4, ô8/9/10 trống: 7 vũ khí +3 nhẫn +3 dây chuyền |
 | 6 icon hai slot mới | [Ngọc bội / Pháp ấn](source/jade-seal.png) | 3×2: hàng trên Ngọc bội I/II/III, dưới Pháp ấn I/II/III |
+| 3 icon Giáp | [Bảng icon](source/armor-icons.png) | Hắc Giáp / Xích Diệm / Kim Long |
 | 28 vật phẩm khác | [Bảng vật phẩm](source/supplies.png) | 7×4: Food, bình HP/MP, phù P0, đá, nguyên liệu, Kim Nguyên Bảo, bí kíp, Vải Bọc Chuôi Q2 |
 | 6 quest visual studies | [Hình thử quest](source/quest.png) | 3×2; Q8/Q10 và bốn hình Q11, không tự chốt tên/ID/placement Q11 |
 | Skill/nội tại/status/tiền | [15 icon](source/skill-icons.png) | 5×3: basic1, active6, passive4, status3, Vàng1 |
-| UI | [Kit hiện hành](ui/kit.png) | Khung/nút/ô/thanh/tab/glyph; năm glyph trang bị, không Áo/Quần/Giày |
+| UI | [Khung HD](ui/frames-hd.png) · [Ô và viền HD](ui/slots-hd.png) · [Glyph HD](ui/glyphs-hd.png) · [Preview pixel](ui/preview.png) · [Manifest](ui/manifest.json) | 59 PNG từ ba sheet HD cùng chất liệu và bảng màu |
 | Đạo cụ NPC | [12 hình](props/sheet.png) | 4×3; rương đóng/mở là hai hình của cùng đạo cụ |
 | Phản hồi | [8 primitives](effects/sheet.png) | HP, MP, hồi sinh, cường hóa thành công/thất bại, chuyển giao, loot, aura Linh; chưa là animation hoàn chỉnh |
 | Phù P1 | [2 hình thử](source/travel.png) | Hồi Thành Phù / Na Di Phù, không tính vào P0 |
 
-Các grid chỉ để đọc hình, chưa là sprite rect/pivot runtime. Tổng đang vẽ là **47 icon vật phẩm**: 19 trang bị +28 món khác. Chín icon Áo/Quần/Giày hoãn; sáu quest studies và hai phù P1 tính riêng. [Items owner](../../docs/01-design/items-and-economy.md#gear-economy) sở hữu catalog và tuning, [Quest owner](../../docs/01-design/quests-and-narrative.md#q11-restoration) sở hữu Q11. Không tạo thêm bitmap cho từng rarity/+n.
+Có **50 icon vật phẩm** gồm 22 trang bị và 28 món khác. Sáu quest studies và hai phù P1 tính riêng. [Trang bị và kinh tế](../../docs/01-design/items-and-economy.md#gear-economy) sở hữu catalog/tuning, [Nhiệm vụ](../../docs/01-design/quests-and-narrative.md#q11-restoration) sở hữu Q11. Rarity và +n ghép bằng UI.
 
 ## Các quyết định đã chốt
 
-- Giữ player, quái và hình chiêu hiện tại. Không vẽ Boss còn thiếu, map, Áo/Quần/Giày hoặc trang phục mới. Bốn bộ player là full-body; không tách áo/quần từ đó. Các vũ khí mới chỉ là icon trong túi, không thay kiếm/cung trên tay hoặc lưng.
-- Duyệt thêm **JadeCharm / Ngọc bội** thiên HP/DEF và **SpiritSeal / Pháp ấn** thiên MP/ACC, chỉ stat/icon. Target có tám slot kể cả ba slot trang phục giữ cho đợt sau; số/giá/Tinh Hoa mới OPEN. Chưa có production ItemDefinitions/evaluator trong Unity.
+- Võ Phục và ba bộ Giáp dùng nguyên bộ thân đã chọn. Các icon vũ khí trong túi dùng riêng với hình cầm/đeo trên nhân vật. Quy tắc sáu ô, HP/MP và Tinh Hoa theo [catalog gameplay](../../docs/01-design/items-and-economy.md#gear-economy).
 - Tám tên hiển thị đã duyệt: Tinh Thạch → **Huyền Tinh Thạch**; Hồi Linh Dịch → **Tụ Linh Dịch**; Thái Hư Kiếm → **Huyền Diễm Kiếm**; Liệt Dương Trảm → **Phần Viêm Trảm**; Liệt Dương Kiếm Phổ → **Phần Viêm Kiếm Phổ**; Kim Sang Dược → **Hồi Nguyên Dịch**; Thỏi Vàng → **Kim Nguyên Bảo**; Lang Nha → **Sương Lang Nha**. Chỉ đổi tên, giữ ID/công dụng/số cũ. Hồi Nguyên Dịch là bình HP; Kim Nguyên Bảo nhặt rồi bán, không thêm tiền tệ.
 - Giữ bảy hình chiêu NSO đã chọn: Kiếm **0/1/46/64**, Cung **17/61/67**, binding theo [Art owner](../../docs/03-art/art-and-visual-production.md#six-skill-visual). Icon mới chỉ là ảnh đại diện.
 
@@ -53,15 +53,15 @@ Builder self-check bảy cặp; regression kiểm gậy không lệch tâm chân
 
 ## Rà bộ UI
 
-[Art owner](../../docs/03-art/art-and-visual-production.md#common-ui-kit-và-các-view) có **21 chức năng primitive**. Đối chiếu kit hiện hành:
+[Art owner](../../docs/03-art/art-and-visual-production.md#common-ui-kit-và-các-view) giữ 21 chức năng UI. [Preview](ui/preview.png) hiển thị các PNG đã cắt và ví dụ ghép HUD/trang bị.
 
 | Chức năng | Hình hiện có / cách ráp |
 | --- | --- |
-| 1 Panel | Khung lớn; cần cắt nine-slice |
+| 1 Panel | PNG panel có inset nine-slice trong manifest |
 | 2 Button | Bốn nút normal/hover/pressed/disabled |
-| 3 Item slot | Ô nền, viền chọn, gạch unavailable và hourglass pending |
-| 4 Equipment slot | Ô dùng chung +5 glyph Vũ khí/Ngọc bội/Pháp ấn/Nhẫn/Dây chuyền; glyph trang phục hoãn |
-| 5 Skill slot | Ô skill +icon từ bảng skill, viền chọn và mask cooldown |
+| 3 Item slot | Nền ô, viền chọn và các lớp unavailable/pending là PNG rời |
+| 4 Equipment slot | Nền ô dùng chung, sáu glyph Vũ khí/Giáp/Nhẫn/Dây chuyền/Ngọc bội/Pháp ấn |
+| 5 Skill slot | Ô skill + icon từ bảng skill; ghép viền chọn và mask cooldown độc lập |
 | 6 Tabs | Tab sáng/tối; trạng thái còn lại reuse nút |
 | 7 Tooltip | Khung giấy +text/icon, không thêm tranh |
 | 8 List row | Nền nút/panel +text/icon; selected reuse viền |
@@ -71,24 +71,49 @@ Builder self-check bảy cặp; regression kiểm gậy không lệch tâm chân
 | 12 Modal | Panel +button +focus blocker do UI dựng |
 | 13 Toast/banner | Khung ngang +result glyph/text |
 | 14 Lock | Khóa đóng/mở |
-| 15 Selection | Viền xanh, không che icon |
-| 16 Rarity | Bốn viền trắng/xanh lá/xanh dương/tím |
+| 15 Selection | Viền chọn rời, tâm trong suốt |
+| 16 Rarity | Bốn viền trắng/xanh lá/xanh dương/tím với tâm trong suốt |
 | 17 Progress | Track +fill đỏ/xanh/vàng cho HP/MP/EXP; label cần triển khai |
 | 18 Cost row | Vàng/Huyền Tinh Thạch có ở bảng icon +amount/text |
-| 19 Icon button | Close/back/arrows +button |
-| 20 Cooldown/pending | Mask tròn/gạch/hourglass; deadline và request pending là hai trạng thái riêng |
+| 19 Icon button | Close/back/arrows, Menu/Map Info/Chat và nền nút |
+| 20 Cooldown/pending | Vòng hồi chiêu, gạch unavailable và hourglass rời; lượng mask do clock trong UI |
 | 21 Result/state | Check/cross/!/?, thêm chữ giải thích |
 
-Không còn nhóm bitmap dùng chung nào cần vẽ riêng để lấp các màn Inventory/Shop/Storage/Skills/Quest/Journey/Dialogue/Enhance/Transfer/PvP/Login/Summary. Các màn này vẫn cần layout, binding và states, không phải đã có UI chạy. Chưa chốt slicing/rect, typography tiếng Việt, nine-slice, readability32/48px, contrast/focus hoặc nghiệm thu PC.
+<a id="mảnh-nên-bổ-sung-cho-bản-thử"></a>
+
+### Phạm vi mảnh UI cho lần vẽ lại
+
+Rà theo [Q1–Q6 local](../../docs/04-production/roadmap.md#local-slice), [bộ UI dùng chung](../../docs/03-art/art-and-visual-production.md#common-ui-kit-và-các-view) và [ca P11](../../docs/04-production/playtest-and-balance.md#art-validation). Mỗi mảnh gắn với một trạng thái hoặc thao tác nhìn thấy được trong các luồng sau.
+
+| Luồng | Mảnh nên có | Ghép từ mảnh dùng chung |
+| --- | --- | --- |
+| Chọn chiêu, thi triển, dùng đồ nhanh | Dấu tự chọn và ghim tay phân biệt bằng dáng; keycap rời; ô kỹ năng và viền chọn | Mini HP dùng track/HP fill mảnh. Hồi chiêu dùng mask theo đồng hồ. Tên chiêu, phím, thiếu MP và lý do khóa là chữ động. Bình và thức ăn dùng icon món thật. |
+| Hành trang, shop và rương | Viền focus bàn phím dạng bốn góc tách khỏi viền chọn món; dấu ràng buộc nhiệm vụ tách khỏi khóa đồ | Dùng chung ô, viền hiếm, khóa, giờ cát và khung thông tin bên phải. Số lượng, giá, cộng cấp, điều kiện mặc và lỗi dùng chữ hoặc glyph có sẵn. |
+| Hội thoại, nhiệm vụ, nhặt đồ, đổi khu | `!` nhận, `?` trả, dấu ghim tracker, đuôi thoại; một huy hiệu cho cổng đặc biệt | Chọn loot dùng tam giác và icon đồ. Lối thường dùng mũi tên và tên đích. Tracker hiển thị tiến độ đã ghi nhận bằng chữ. Map Info dùng panel nhỏ. |
+| Nhận kết quả, đầy túi, chết và hồi sinh | Dấu thành công, thất bại, chờ và khóa | Dùng chung panel xác nhận, banner, lý do và icon Hồi Sinh Phù. Hai mốc Tinh Hoa dùng dấu sao hoặc khóa và số cấp, kể cả khi mở rộng sang cường hóa. |
+
+Ưu tiên đối chiếu trên nền sáng/tối, hai cỡ 32/48 px và trạng thái focus bàn phím trùng lúc đang chọn món. Minimap, màn nhập liệu riêng, chân dung và mũi tên dẫn quest xuyên map chưa cần thêm bitmap cho lát cắt này.
+
+### Sprite đã chuẩn bị cho bản thử
+
+[59 PNG rời và thông số import](ui/manifest.json) · [Preview trên nền sáng/tối](ui/preview.png) · [Script xuất](tools/export_ui_kit.py). Đối chiếu cách tách mảnh từ [NSO PC](../../art-source/references/nso/ui/parts-pc3.png), [HUD](../../art-source/references/nso/ui/01-hud.png) và [loot](../../art-source/references/nso/ui/12-ground-items.png). Sprite dùng artwork Huyền Lộ.
+
+- **Trang bị:** sáu glyph trong suốt đặt trên nền ô chung. Gợi ý 3/3 quanh hình nhân vật: trái Vũ khí/Giáp/Nhẫn, phải Dây chuyền/Ngọc bội/Pháp ấn.
+- **Dấu trên mục tiêu.** [Dấu chung Arena](ui/sprites/arena-target.png) là tam giác thấp màu vàng ngà 13×7 px cho quái và NPC, neo giữa đáy. [Khung bàn phím](ui/sprites/arena-focus.png) dùng nét mảnh và giữ góc khi dàn lên nút rộng. Loot và dấu nhận/trả nhiệm vụ có ngữ cảnh riêng.
+- **Ghim nhiệm vụ:** nút [ghim đang bật](ui/sprites/tracker-pin-on.png) / [đang tắt](ui/sprites/tracker-pin-off.png) là hình đinh ghim trên tracker, khác dấu combat.
+- **Ba mảnh thêm sau khi rà Q1–Q6 và P11:** [viền focus bàn phím](ui/sprites/keyboard-focus.png) có bốn góc rời để ghép với viền chọn món, [dấu món ràng buộc nhiệm vụ](ui/sprites/quest-bound.png) và [huy hiệu cổng đặc biệt](ui/sprites/special-gate.png). Điều kiện và lý do hiển thị bằng chữ.
+- **HUD và thao tác:** huy hiệu cấp có lòng trống ghép HP/MP/EXP, glyph Menu/Map Info/Chat, hai trạng thái sao, nền keycap, vòng cooldown và đồng hồ cát. UI đặt chữ/phím động, quyết lượng fill và chọn trạng thái theo dữ liệu.
+
+PNG dùng alpha nhị phân và texture point. Insets trong manifest theo trái/trên/phải/dưới. Viền chọn/hiếm dùng chung canvas 40×40 với ô. Glyph trống dùng canvas 24×24. Kiểm trên ảnh ghép tĩnh ở cỡ ô 32/48 px. Font tiếng Việt, độ tương phản và keyboard focus còn chờ kiểm trong game. Map Info dùng panel chữ theo [Art owner](../../docs/03-art/art-and-visual-production.md#map-population-info).
 
 ## Nguồn và phần còn lại
 
-Các bảng là **AI-generated masters đã chọn**, trừ frame/GIF NPC là dẫn xuất chỉnh từ lineup gốc. Tham khảo tỉ lệ [player hiện hành](../../art/characters/player/vo-phuc/README.md) và [sheet đầu](../../art/characters/player/active-heads-sheet.png); giữ provenance của [NSO](../../art-source/references/nso/SOURCE.md). Không PNG nào đã được nhập vào Assets.
+Ba sheet HD được vẽ bằng ImageGen tích hợp từ [khung Huyền Lộ cũ](ui/kit.png) và bản glyph HD của lượt trước. NSO dùng để đối chiếu cách tách và đọc mảnh nhỏ. Codex dọn nhiễu alpha thấp, cắt rồi thu bằng Lanczos và xuất alpha nhị phân. Dấu focus giữ viền tối một pixel. Trần chọn cho đợt vẽ là 4 lượt và đã dùng 3 lượt. Chủ dự án sẽ duyệt kết quả. Model/seed không được trả kèm. [Prompt khung](source/prompts/ui_kit_frames_hd.txt) · [Prompt ô và viền](source/prompts/ui_kit_slots_hd.txt) · [Prompt glyph](source/prompts/ui_kit_glyphs_hd.txt)
 
-Hướng nhẹ không khí tu luyện/dược liệu/hỏa văn theo yêu cầu Đấu Phá Thương Khung; năm loại trang bị là lựa chọn cho Huyền Lộ, không khẳng định là hệ thống năm slot của phim. Không dùng khung phim làm input hoặc sao chép nhân vật/costume/logo.
+Frame/GIF NPC dẫn xuất từ lineup gốc. Tham khảo tỉ lệ [player hiện hành](../../art/characters/player/vo-phuc/README.md) và [sheet đầu](../../art/characters/player/active-heads-sheet.png); giữ provenance của [NSO](../../art-source/references/nso/SOURCE.md).
 
-Đã cắt47 item và các icon đại diện; còn cắt/cleanup UI, chuẩn alpha/pixel source, review chuyển động NPC tại camera thật, căn đạo cụ/rương đóng-mở, motion/lifetime cho primitives và tích hợp. NPC hướng trái/work/gesture chưa sản xuất; work/gesture không bắt buộc trong đợt idle này. Nội dung Q11 và tuning hai slot mới vẫn theo owner. Áo/Quần/Giày, player/quái hiện tại, Boss và map tiếp tục ngoài đợt vẽ.
+Còn review kit trong Unity, review camera NPC, căn đạo cụ/rương đóng mở, làm motion/lifetime cho feedback và tích hợp Unity. Q11 và catalog/giá theo tài liệu thiết kế tương ứng.
 
 Theo [pipeline](../../docs/00-development/tooling-and-assets.md#duong-di-asset) và [Art integration](../../docs/03-art/art-and-visual-production.md#art-integration), chỉ import output được chọn sau cleanup/review. Không suy kết quả Unity, cảm giác chơi hoặc completion production từ bộ nguồn này.
 
-**Chuẩn ô item 2026-11-30:** 79 PNG rời (70 icon nền +9 trang phục) đã fit về256×256, hình tối đa224px, căn giữa theo alpha và giữ tỉ lệ. Mọi lần dựng đọc master, không resize lặp output. Xem [preview trong ô](items/slot-preview.png), `slot_layout` trong hai manifest và `tools/normalize_icons.py`. Các mô tả lossless/raw crop ở trên là trạng thái lịch sử trước bước này.
+**Chuẩn ô item:** 73 PNG rời (70 icon nền + 3 icon Giáp) đã fit về256×256, hình tối đa224px, căn giữa theo alpha và giữ tỉ lệ. Mọi lần dựng đọc master, không resize lặp output. Xem [preview trong ô](items/slot-preview.png), `slot_layout` trong hai manifest và `tools/normalize_icons.py`. Các mô tả lossless/raw crop ở trên là trạng thái lịch sử trước bước này.

@@ -70,7 +70,7 @@ Bách Luyện: “Thanh kiếm sắt này đã cùn, lại mẻ lưỡi, nhưng 
 
 **Thứ tự thực hiện:** Nhận và mặc Khuyết Nhận Kiếm, hạ 4 Bù Nhìn ở sân tập rồi báo Bách Luyện. Có thể đánh lại cùng một bù nhìn sau khi nó hồi sinh. [Điều kiện ghi nhận](#q3-chi-tiet).
 
-**Thưởng:** Khuyết Nhận Kiếm cấp trước một lần; trả nhiệm vụ Thanh Phong Khố I, 0 EXP. **Mở tiếp:** Q4 sau Q3 + Lv 3.
+**Thưởng:** Khuyết Nhận Kiếm cấp một lần ở đầu nhiệm vụ. Khi trả, xác nhận hoàn thành với 0 EXP. **Mở tiếp:** Q4 sau Q3 + Lv 3.
 
 <a id="q4--chiến-lợi-phẩm-đầu-tiên--3"></a>
 
@@ -78,9 +78,9 @@ Bách Luyện: “Thanh kiếm sắt này đã cùn, lại mẻ lưỡi, nhưng 
 
 Bách Luyện: “Thứ mặc được thì giữ. Thứ thừa đem bán, lấy đồng lộ phí.” Bách Luyện → Bách Luyện.
 
-**Thứ tự thực hiện:** Hạ 5 Nấm Yêu, nhặt áo và mẫu Nấm Sương được cấp ở bước hướng dẫn. Mặc áo, bán mẫu nấm cho Bách Luyện rồi báo cáo. [Điều kiện ghi nhận](#q4-chi-tiet).
+**Thứ tự thực hiện:** Hạ 5 Nấm Yêu, nhặt Hắc Giáp và mẫu Nấm Sương được cấp ở bước hướng dẫn. Mặc Hắc Giáp, bán mẫu nấm cho Bách Luyện rồi báo cáo. [Điều kiện ghi nhận](#q4-chi-tiet).
 
-**Thưởng:** Áo I + sample cấp theo bước; trả nhiệm vụ bù EXP tới Lv 4. **Mở tiếp:** Q5 sau Q4 + Lv 4.
+**Thưởng:** Hắc Giáp + mẫu Nấm Sương cấp theo bước; trả nhiệm vụ bù EXP tới Lv 4. **Mở tiếp:** Q5 sau Q4 + Lv 4.
 
 <a id="q5--sinh-tồn-ngoài-làng--4"></a>
 
@@ -188,7 +188,7 @@ Nhận/mặc Khuyết Nhận Kiếm → `HV_DummyYard` → hạ **4 Bù Nhìn**,
 
 ### Q4 — Điều kiện ghi nhận
 
-Theo gợi ý tuyến `DS2_MushroomPatch`, hạ **5 Nấm Yêu Lv 2** đúng MobIdentity ở mọi bãi hợp lệ khi step active, đóng góp ≥20%/life → quyền nhận Thanh Phong Y + Nấm Sương tutorial một lần tại qualifying kill **#5 (authoring BASELINE)** → tự nhặt → mặc áo → bán sample cho Bách Luyện → báo Bách Luyện.
+Theo gợi ý tuyến `DS2_MushroomPatch`, hạ **5 Nấm Yêu Lv 2** đúng MobIdentity ở mọi bãi hợp lệ khi step active, đóng góp ≥20%/life → quyền nhận Hắc Giáp + Nấm Sương tutorial một lần tại qualifying kill **#5 (authoring BASELINE)** → tự nhặt → mặc Hắc Giáp → bán sample cho Bách Luyện → báo Bách Luyện.
 
 <a id="q5-chi-tiet"></a>
 
@@ -238,7 +238,7 @@ Quyền đã tạo hợp lệ giữ cùng instance để thử nhận lại khi 
 
 **Recovery chung:** talk/visit/kill chỉ credit sau Game Server event hợp lệ; lưu step/counter sau commit, death/reconnect không xóa. Ngã ở Q2 thì thử lại, không giả credit chỉ vì bấm phím. Khuyết Nhận Kiếm Q3 không bán/vứt, grant pending nếu túi đầy. Q5 không cấp lại 320 Vàng khi replay; dùng bình lúc đầy HP bị từ chối mà không tiêu thuốc.
 
-Q4 áo giữ binding tới lúc mặc, sample chỉ bán đúng step; hết hạn ground/full bag/reconnect giữ entitlement chưa claim với cùng itemInstanceId. Quest reward chỉ trao tại đúng NPC sau capacity preflight xét net Inventory sau consume yêu cầu và merge rewards.
+Hắc Giáp Q4 giữ binding tới lúc mặc, sample chỉ bán đúng step; hết hạn ground/full bag/reconnect giữ entitlement chưa claim với cùng itemInstanceId. Quest reward chỉ trao tại đúng NPC sau capacity preflight xét net Inventory sau consume yêu cầu và merge rewards.
 
 | Quest cần xử lý riêng | Contract không lặp lại trong bảng objectives |
 | --- | --- |
@@ -256,7 +256,7 @@ Q4 áo giữ binding tới lúc mặc, sample chỉ bán đúng step; hết hạ
 
 Ba mảnh ấn đã phục hồi ở Q11 được NPC cấp theo bước, không rơi từ quái. Tiến độ thu thập lấy từ đồ thực có trong túi; các mục tiêu hạ quái, nói chuyện, mặc đồ, sử dụng, cường hóa, PvP và Boss vẫn ghi nhận theo hành động.
 
-**Mỗi bước chỉ có một mục tiêu chính với cùng nguồn quái:** hoặc đếm số quái hạ, hoặc thu thập vật phẩm rơi ngẫu nhiên. Q8 thu thập rồi săn Linh Biến, Q12 hạ Đao Vệ rồi đánh Boss là các bước khác nhau. Q4 hạ 5 quái rồi cấp áo và mẫu nấm ở lần thứ 5 là hướng dẫn riêng, không phải nhiệm vụ thu thập ngẫu nhiên; giữ đúng hai món của bước này.
+**Mỗi bước chỉ có một mục tiêu chính với cùng nguồn quái:** hoặc đếm số quái hạ, hoặc thu thập vật phẩm rơi ngẫu nhiên. Q8 thu thập rồi săn Linh Biến, Q12 hạ Đao Vệ rồi đánh Boss là các bước khác nhau. Q4 hạ 5 quái rồi cấp Hắc Giáp và mẫu nấm ở lần thứ 5 là hướng dẫn riêng, không phải nhiệm vụ thu thập ngẫu nhiên; giữ đúng hai món của bước này.
 
 Chỉ `QuestId + InProgress + active objectiveGroup + typed eligibility + quantity còn thiếu` mới cho roll. Một eligible death/recipient/objective/quest epoch chỉ một outcome success/failure, không ordinal guaranteed. Không pity; thêm pity là **OPEN nếu có đề xuất/approval sau**, không bật trong current direction. Exact N/drop rate Q8/Q10/Q11 TUNABLE/OPEN như bảng, không tự chọn rate.
 
@@ -319,7 +319,7 @@ Q3 chuyển Bách Luyện để vũ khí tutorial không khiến người chơi 
 | Nhóm | Quy ước / owner |
 | --- | --- |
 | Map, quái và Boss | Tên hiện hành tại [World](world-and-content.md#world-names); giữ MapId, MobIdentity và toàn bộ group/slot IDs |
-| Trang bị, đồ dùng, tài nguyên | [Catalog Items](items-and-economy.md#gear-economy); Khuyết Nhận Kiếm là kiếm sắt cùn mẻ Q3, Thanh Phong/Lăng Vân/Huyền Ấn là ba dòng gear |
+| Trang bị, đồ dùng, tài nguyên | [Catalog Items](items-and-economy.md#gear-economy); Khuyết Nhận Kiếm là kiếm sắt cùn mẻ cấp đầu Q3. Q4 cấp Hắc Giáp, bộ đầu trong ba bậc Giáp Hắc Giáp/Xích Diệm/Kim Long |
 | NPC | Giữ Lâm Bá, Yên Thảo, Bách Luyện, Mộc An, Phong Du, Diệp Lam, Hạo Vũ; vai trò/giọng ở đầu tài liệu và bảng dịch vụ |
 | Võ học | Tên kỹ năng, nội tại và bí kíp theo [Combat](combat-and-character.md); nhập môn/tiến cảnh/đại chiêu là mốc học, không skill rank hoặc hệ tu luyện mới |
 | Linh mạch và trạng thái | Giữ Linh Biến, Mạch Ấn/Trấn Ấn, Huyền Môn/Dư Ảnh và các status đã có; đổi tên không sinh cơ chế mới |
@@ -348,7 +348,7 @@ Revisit là farm tự nhiên; tutorial không bắt chờ respawn như một obj
 
 **Special predicates:** Talk/Visit/Interact đúng NPC/landmark/range/MapId; Q8 Linh đúng Trúc Giáp Thú + variant trong stage riêng; Q11 placement đúng restored fragment + authored restoration target; Q12 đúng Boss/life/area/10%. Availability, eligibility, entitlement không chung source whitelist. Standard MobIdentity cũng dùng cho mob Collect RNG, không xét display/rig hoặc bãi gợi ý.
 
-**Tutorial supply:** Q4 qualifying #5 của mỗi recipient giữ một áo + một sample; immutable source/death payload và recovery tại sourceMap thực. Full bag không fake Pickup; receipt dedup, không cấp ở cả năm deaths. Ordinal này là tutorial exception, không authority generic cho Q8/Q10/Q11.
+**Tutorial supply:** Q4 qualifying #5 của mỗi recipient giữ một Hắc Giáp + một mẫu Nấm Sương; immutable source/death payload và recovery tại sourceMap thực. Full bag không fake Pickup; receipt dedup, không cấp ở cả năm deaths. Ordinal này là tutorial exception, không authority generic cho Q8/Q10/Q11.
 
 <a id="q8-credit-review"></a>
 

@@ -16,15 +16,15 @@ Giữ ba environment families cùng map/lore hiện hành; triển khai bản s�
 
 ## Chuẩn art đã chốt — 2026-11-06
 
-**Cập nhật player 2026-11-30:** [H06 mặc định, H01/H04](../../art/characters/player/source.md); H05 chuyển lưu trữ. Ba biểu cảm H06 dùng neo riêng, hai Idle chốt top-left(52,38)/(52,39) trên bốn bộ; cùng pha cổ+1Y. Đã đồng bộ sân thử Unity6000.5.9f1, kiểm neo render/Console; chưa nghiệm thu production hoặc mix Upper/Lower. Các mốc ngày cũ bên dưới là lịch sử của roster trước thay đổi này. [Icon inventory](../../art/non-map/items/README.md) đã chuẩn79 PNG ô256×256, hình tối đa224px; chưa tích hợp UI.
+**Cập nhật player 2026-11-30:** [H06 mặc định, H01/H04](../../art/characters/player/source.md); H05 chuyển lưu trữ. Ba biểu cảm H06 dùng neo riêng, hai Idle chốt top-left(52,38)/(52,39) trên bốn bộ; cùng pha cổ+1Y. Đã đồng bộ sân thử Unity6000.5.9f1, kiểm neo render/Console; chưa nghiệm thu production. Các mốc ngày cũ bên dưới là lịch sử của roster trước thay đổi này. [Icon inventory](../../art/non-map/items/README.md) đã chuẩn 73 PNG ô256×256, hình tối đa224px; chưa tích hợp UI.
 
 **APPROVED cho game chính:** dùng [bộ mức 3 đã duyệt](../../art-source/references/nso/README.md) làm chuẩn hình và cách ghép, chuyển sang Unity bằng raster theo pose + offset. Player đầu lớn/thân gọn, mặt đọc rõ, tóc/áo/vũ khí có silhouette sắc, viền tối và các mảng sáng/tối gọn như [bộ Võ Phục đã căn](../../art/characters/player/vo-phuc/README.md). Head23 NSO là mốc tham khảo lịch sử; bộ dùng tiếp có H06/H01/H04.
 
 Giữ chất pixel có chi tiết của mức 3 và hình vẽ theo từng tư thế. Vẽ lại mặt/tóc/trang phục, hoa văn và palette theo bản sắc Huyền Lộ trên cùng template; mục tiêu là nét riêng nhất quán với mẫu, không tự nhận artwork NSO là tranh tự vẽ.
 
-**Võ Phục chốt — 2026-11-11:** [bộ hiện hành](../../art/characters/player/vo-phuc/README.md) revision8 giữ26 pose × H01/H04/H05, atlas thân/tay/vũ khí, sheet/GIF và hướng dẫn căn cho các bộ sau. Thay cả hai Idle bằng v5; [Idle của bốn bộ](../../art/characters/player/comparison/four-outfits-idle.gif) dùng chung pha/translation, chân đứng yên, đầu/kiếm/cung theo cổ1 px. Chín đầu và thân dùng chung palette/alpha/viền ở mật độ3, không tự pixelate ảnh về1/3. Crop/mask giữ đủ tay vượt ô và correction đầu/grip riêng theo pose. Đã có kiểm local, chưa nghiệm thu Unity hoặc phối Upper/Lower.
+**Võ Phục chốt — 2026-11-11:** [bộ hiện hành](../../art/characters/player/vo-phuc/README.md) revision8 giữ26 pose × H01/H04/H05, atlas thân/tay/vũ khí, sheet/GIF và hướng dẫn căn cho các bộ sau. Thay cả hai Idle bằng v5; [Idle của bốn bộ](../../art/characters/player/comparison/four-outfits-idle.gif) dùng chung pha/translation, chân đứng yên, đầu/kiếm/cung theo cổ1 px. Chín đầu và thân dùng chung palette/alpha/viền ở mật độ3, không tự pixelate ảnh về1/3. Crop/mask giữ đủ tay vượt ô và correction đầu/grip riêng theo pose. Đã có kiểm local, chưa nghiệm thu Unity.
 
-**Ba bộ giáp ráp đủ — 2026-11-10:** [Hắc Giáp](../../art/characters/player/hac-giap/README.md), [Xích Diệm](../../art/characters/player/xich-diem/README.md), [Kim Long](../../art/characters/player/kim-long/README.md) mỗi bộ26 pose × H01/H04/H05; crop/neo đầu/tay/đế/mask đo riêng, cùng scale114/229 và canvas192. Giữ nguyên pixel/màu/anchor đầu hiện hành, palette đầu+thân mỗi bộ≤256 màu, chân Idle cố định và attachment theo cổ1 px. [Overview và Idle hiện hành](../../art/characters/README.md) liên kết atlas/sheet/GIF/số đo; fixture tám Idle cũ đã dọn, atlas từng bộ là output hiện hành. **Chốt dùng kiếm/cung NSO đã chỉnh khe cầm của Võ Phục, không tiếp tục vẽ vũ khí mới**; VFX nguồn giữ nguyên. Đây là kiểm local, chưa nghiệm thu Unity hoặc phối Upper/Lower.
+**Ba bộ giáp ráp đủ — 2026-11-10:** [Hắc Giáp](../../art/characters/player/hac-giap/README.md), [Xích Diệm](../../art/characters/player/xich-diem/README.md), [Kim Long](../../art/characters/player/kim-long/README.md) mỗi bộ26 pose × H01/H04/H05; crop/neo đầu/tay/đế/mask đo riêng, cùng scale114/229 và canvas192. Giữ nguyên pixel/màu/anchor đầu hiện hành, palette đầu+thân mỗi bộ≤256 màu, chân Idle cố định và attachment theo cổ1 px. [Overview và Idle hiện hành](../../art/characters/README.md) liên kết atlas/sheet/GIF/số đo; fixture tám Idle cũ đã dọn, atlas từng bộ là output hiện hành. **Chốt dùng kiếm/cung NSO đã chỉnh khe cầm của Võ Phục, không tiếp tục vẽ vũ khí mới**; VFX nguồn giữ nguyên. Đây là kiểm local, chưa nghiệm thu Unity.
 
 **Sửa nối cổ Idle — 2026-11-11:** hạ đầu2 px đồng đều P00/P01 cả bốn bộ, cùng đầu có cùng XY/chiều cao. Giữ nguyên thân/chân v5 và pha thở+1Y; kiểm lỗ alpha dưới cằm để bắt khe nhỏ mà phép đếm contact bỏ sót. Võ Phục revision7, ba bộ giáp revision2.
 
@@ -39,7 +39,7 @@ Giữ chất pixel có chi tiết của mức 3 và hình vẽ theo từng tư t
 **Bộ đầu pixel mức 3 — revision10, 2026-11-10:** giữ **H01/H04/H05**, chín PNG Idle/Action/Hit; [sheet hiện hành](../../art/characters/player/active-heads-sheet.png) và [metadata/nguồn](../../art/characters/player/source.md). H03/H06 bỏ, H02 tạm ngừng; không renumber IDs. Native revision9 ban đầu thu52% từ sheet thiết kế đã duyệt, revision10 giữ alpha/kích thước/neo và chuẩn lại màu/viền cùng thân/Idle, một palette≤256 màu, không dithering. Nguồn native revision9 được giữ riêng để export ổn định. X/Y đầu đo riêng từng pose, không áp offset NSO chung lên mọi body. Kiếm/cung và đòn cơ bản NSO đã chốt cho đợt art/demo hiện hành, chưa nghiệm thu Unity/gameplay.
 
 - **Player/trang bị:** mẫu trắng/A1/A7 và sáu phối NSO giữ nguyên trong [bộ character tham khảo](../../art-source/references/nso/README.md#nhân-vật) và các GIF combat. Bộ [Võ Phục](../../art/characters/player/vo-phuc/README.md) là mốc authoring hiện hành; ngoại lệ raster lộn8–11 theo [SOURCE](../../art-source/references/nso/SOURCE.md).
-- **Ráp player:** dùng guide/atlas trong bộ Võ Phục, đầu thay cả mặt theo biểu cảm, một vũ khí Back hoặc Hand; có mảnh tay trước đầu khi pose cần. Dáng Kiếm/Cung có tay và hình vũ khí theo pose, không chỉ xoay cây trên thân Idle. Thử full-body này không tự thay contract Armor/Pants.
+- **Ráp player:** dùng guide/atlas trong bộ Võ Phục, đầu thay cả mặt theo biểu cảm, một vũ khí Back hoặc Hand; có mảnh tay trước đầu khi pose cần. Dáng Kiếm/Cung có tay và hình vũ khí theo pose, không chỉ xoay cây trên thân Idle. Giáp dùng hình thân full-body từ các bộ đã chọn.
 - **Mảnh nguồn để dùng/sửa:** [assets đã tách](../../art-source/references/nso/assets/README.md) có đủ PNG nhân vật/vũ khí/VFX/quái thực dùng, mapping/offset/chuỗi frame trong manifest. Clone có LFS không cần thư mục `research/` để ghép hoặc dựng lại; chỉ import các PNG được chọn vào Unity theo pipeline.
 - **Quái:** [bộ quái đã duyệt](../../art-source/references/nso/mobs/study/README.md) làm chuẩn silhouette và động tác cho roster Huyền Lộ; ưu tiên dáng có lực, bớt cute. Vẽ roster theo [World](../01-design/world-and-content.md), không nhập monster IDs/tên/chỉ số NSO thành catalog game mình.
 - **Combat:** [mẫu Kiếm/Cung, mỗi class hai trang](../../art-source/references/nso/README.md#kiếmcung-đến-cấp-100--24-mẫu-có-paint) chốt chất nét, độ chi tiết, nhịp chuẩn bị–phát–trúng–tan và cách tách lớp. Chỉ triển khai sáu skill của Huyền Lộ theo [binding](#six-skill-visual); không mang 24 skill/cấp mở, nhịp 100 ms hay geometry preview sang luật game.
@@ -57,7 +57,7 @@ Luật liên quan tra ở [mục lục tài liệu](../README.md); kết quả k
 
 **Hướng UX đề xuất — PROPOSAL:** hợp nhất các view RPG trong một giao diện chung mở bằng một action menu; cấu trúc giao diện/phím I/C/Q còn OPEN. Inventory, Equipment, Attributes, Derived Stats/Thông số, Skills và Quest vẫn đủ chức năng. Menu action, Navigate/Confirm/Back tách khỏi gameplay, không cần key riêng cho từng view.
 
-**View inventory/NPC:** NPC hiện hội thoại ngắn và marker `!` khi Available, `?` khi Ready; chọn chức năng rồi mở submenu riêng (mua, bán, gửi/lấy rương), không trải mọi item/action trên một menu NPC. Hành trang 60 ô dùng lưới icon + stack count, một bảng chi tiết cho ô đang chọn; Confirm mở thao tác của đúng instance. Trang bị nằm ở view Nhân vật với hình người và tám slot quanh hình, tách khỏi bag grid.
+**View inventory/NPC:** NPC hiện hội thoại ngắn và marker `!` khi Available, `?` khi Ready; chọn chức năng rồi mở submenu riêng (mua, bán, gửi/lấy rương), không trải mọi item/action trên một menu NPC. Hành trang 60 ô dùng lưới icon + stack count, một bảng chi tiết cho ô đang chọn; Confirm mở thao tác của đúng instance. Trang bị nằm ở view Nhân vật với hình người ở giữa và sáu ô chia đều hai bên, tách khỏi bag grid.
 
 Navigate/Tab navigation, mouse click, Confirm và Esc/back dùng cùng commands; không bắt click. Chi tiết bố cục ở [Art — map/UI blockout](#icons-ui).
 
@@ -98,7 +98,7 @@ Phê duyệt phong cách/cách ghép không thay progression, controls, authorit
 
 Ưu tiên dáng trang bị, tư thế Kiếm/Cung, mốc phát/trúng đòn, telegraph và trạng thái. S2 dùng farm thường xuyên phải đọc tốt cùng S1/S3. Giảm hạt thừa, idle phụ, biến thể trang trí và tranh tổng kết trước các thông tin này. Default/unequip, tám equipment slots, mob death/loot, UI Việt và presentation authority tiếp tục theo các mục tương ứng; không tạo luật riêng để vừa artwork.
 
-[Bộ nguồn ngoài map 2026-11-29](../../art/non-map/source.md) có concept bảy NPC, 47 icon vật phẩm đang làm (19 trang bị +28 món khác), sáu quest visual studies riêng, icon chiêu/nội tại/trạng thái, UI kit, đạo cụ NPC, tám primitives phản hồi và hai phù P1 dạng concept. Idle hiện hành sửa rất ít từ lineup gốc, neo bụng/chân bất động; chủ dự án đã chốt artwork, có P00 đứng làm fallback; còn kiểm camera/Unity. Hai bản idle lỗi đã dọn theo yêu cầu. Chủ dự án tạm dừng **Áo/Quần/Giày** và giữ bốn bộ player full-body hiện tại; không tách áo/quần để vẽ đợt này. Ngọc bội và Pháp ấn đã duyệt thành hai gameplay slot mới theo [Items owner](../01-design/items-and-economy.md#gear-economy), tổng tám slot; số/giá/Tinh Hoa mới còn OPEN. Bộ chưa nghiệm thu Unity; không thay player/quái hiện tại và không gồm Boss/map.
+[Bộ nguồn ngoài map](../../art/non-map/source.md) giữ bảy NPC, 50 icon vật phẩm, icon chiêu/nội tại/trạng thái, UI kit, đạo cụ và primitives phản hồi. Ba icon Giáp khớp Hắc Giáp/Xích Diệm/Kim Long tại [Items owner](../01-design/items-and-economy.md#gear-economy). Bộ thân player vẫn dùng Võ Phục và ba bộ giáp đã chọn. Icon và các art source còn chờ kiểm độ đọc và tích hợp Unity.
 
 P01–P15 vẫn là ca kiểm Unity **CHƯA CHẠY**, không là quyết định thẩm mỹ chưa chốt. PNG/GIF/master được duyệt làm mẫu không tự chứng minh reuse mọi outfit, feel, performance hoặc online.
 
@@ -114,15 +114,14 @@ P01–P15 vẫn là ca kiểm Unity **CHƯA CHẠY**, không là quyết định
 
 ### Master Pose Schema
 
-**Master Pose Schema** là contract dữ liệu/authoring dùng chung để chọn và căn visual theo `PoseKey`. Schema không phải sprite hoặc runtime body layer. Các hình tham chiếu cho artist nằm trong **Pose Template Sheet**, một output dựa trên schema, không phải tên khác của schema. Production ghép Head, Upper, Lower và Weapon Visual Sets; phần da lộ được author trong Pose Fragment tương ứng.
+**Master Pose Schema** là contract dữ liệu/authoring dùng chung để chọn và căn visual theo `PoseKey`. Schema không phải sprite hoặc runtime body layer. Các hình tham chiếu cho artist nằm trong **Pose Template Sheet**, một output dựa trên schema, không phải tên khác của schema. Production ghép Head, Body và Weapon Visual Sets; phần da lộ được author trong Pose Fragment tương ứng.
 
 | Ngữ nghĩa Master Pose Schema | Quy ước dùng chung |
 | --- | --- |
 | PoseKey | ID tư thế visual; timeline sample/profile resolve các PoseKey cần cho composition từ cùng shared phase, không tự chạy clip riêng |
 | Root/origin và feet/ground | Chung gốc character, mốc chân, scale/PPU và tỷ lệ; pose offset không dời physics root |
 | Head anchor | Điểm ghép đầu/cổ, cùng góc nhìn và quy ước offset |
-| Upper-body anchor | Vị trí thân trên/vai, căn torso và tay theo pose class/action |
-| Hip/lower-body anchor | Điểm ghép eo/hông và chân; tiếp xúc upper/lower được kiểm ở locomotion và action |
+| Vai và hông | Mốc kiểm silhouette, tầm tay và chuyển trọng tâm của thân theo pose |
 | Hand/grip và back sockets | Điểm nắm, rút/cất; vũ khí bám current pose + weapon state |
 | Optional VFX/socket anchors | Tip/Muzzle/nock hoặc điểm FX khi presentation cần; không là gameplay origin/hitbox |
 | Per-part local transform | Offset từng part; rotation/flip/correction metadata khi cần, cùng convention và revision |
@@ -133,51 +132,41 @@ Exact field/component names và data-asset schema còn là lựa chọn implemen
 
 ### Pose Template Sheet
 
-Reference sheet artist/AI dùng khi vẽ, được tạo theo **Master Pose Schema**. Sheet chỉ rõ đầu/cổ, vai, tay/grip, eo/hip, ground line, sockets và silhouette constraints tại các PoseKey cần author. Schema là luật/reference data; sheet là hướng dẫn visual để vẽ theo luật đó. Sheet không được export thành naked/full-body sprite nằm dưới Áo/Quần; default outfit cũng là visual hoàn chỉnh có trang phục.
+Artist dùng tài liệu tham chiếu tạo từ **Master Pose Schema** để kiểm đầu/cổ, vai, tay/grip, eo/hip, ground line, sockets và silhouette theo PoseKey. Runtime lấy hình từ Body Visual Set, với Võ Phục làm bộ mặc định.
 
-**Guide keypoint cũ:** thư mục thử đã được người dùng dọn. Không là source production hiện hành; [bộ Võ Phục hiện hành](../../art/characters/player/vo-phuc/README.md) giữ 26 neo cổ/pelvis/tay theo sheet đã chốt. Tâm khớp, phân lớp chi và grip vẫn là annotation để review; không chuyển thẳng tọa độ/padding của guide thành pivot Unity hoặc thay contract Armor/Pants/timeline.
+**Guide keypoint cũ:** thư mục thử đã được người dùng dọn. Không là source production hiện hành; [bộ Võ Phục hiện hành](../../art/characters/player/vo-phuc/README.md) giữ 26 neo cổ/pelvis/tay theo sheet đã chốt. Tâm khớp, phân lớp chi và grip vẫn là annotation để review; không chuyển thẳng tọa độ/padding của guide thành pivot Unity hoặc thay timeline.
 
 Unity 2D có thể tổ chức một GameObject visual root và child SpriteRenderer, với SortingGroup khi phù hợp. Cấu trúc dưới đây chỉ minh họa trách nhiệm, không khóa tên GameObject, số renderer hoặc hierarchy:
 
 ```text
 Player VisualRoot
 ├── Shadow
-├── Lower Visual Channel
-├── Upper Visual Channel
+├── Body Visual Channel
 ├── Head Visual Channel
 ├── Weapon Visual Channel
 └── VFX / presentation layers
 
-Master Pose Schema → Head Visual Set + Upper Visual Set + Lower Visual Set + Weapon Visual Set
+Master Pose Schema → Head Visual Set + Body Visual Set + Weapon Visual Set
 ```
 
 <a id="character-visual-binding"></a>
 
 ### Gameplay Equipment → Visual binding → Character Visual Set
 
-**Tám Equipment Slots đã duyệt:** Weapon / Vũ khí, Armor / Áo giáp, Pants / Quần, Boots / Giày, Ring / Nhẫn, Necklace / Dây chuyền, JadeCharm / Ngọc bội và SpiritSeal / Pháp ấn. ItemDefinition mô tả món đồ gameplay; **Visual Channel** chỉ vùng composition của presentation: Head, Upper, Lower, Weapon. Gameplay slot và visual channel không cùng loại khái niệm và không đổi tên cho nhau.
+Gameplay slots theo [Trang bị và kinh tế](../01-design/items-and-economy.md#gear-economy). Các channel presentation là **Head, Body và Weapon**. Weapon bind hình vũ khí; Armor bind thân full-body. Nhẫn, Dây chuyền, Ngọc bội và Pháp ấn chỉ đổi chỉ số và icon.
 
 | Visual Set / channel | Sở hữu hình gì | Visual binding và cách resolve |
 | --- | --- | --- |
-| Head Visual Set / Head | Đầu, mặt, tóc và visual phần đầu hiện hành | Không Helmet equipment slot; một semantic set không bắt buộc một renderer hoặc hai renderer đầu/tóc. Reuse khi góc phù hợp, căn theo head anchor |
-| Upper Visual Set / Upper | Silhouette thân trên hoàn chỉnh: torso, áo, tay áo, arms/hands, da cổ/tay lộ; belt/upper decoration khi thuộc thiết kế | Armor item bind tới set này. Equip Áo khác thay Upper Visual Set; Pose Fragment theo PoseKey, không PNG áo tĩnh phủ body khác |
-| Lower Visual Set / Lower | Quần, legs, da lộ, xà cạp và footwear silhouette theo art direction | Pants item bind tới set này. Equip Quần khác thay Lower Visual Set; căn root/hip/ground theo schema, không PNG quần tĩnh phủ chân base |
-| Weapon Visual Set / Weapon | Representation của một Weapon item, gồm carry/action và authored variants khi cần | Resolve theo PoseKey và carry state; dùng Back Socket hoặc Grip Socket. Icon không phải actor sprite; đổi cây không tạo Upper/Lower set mới |
-| Shadow / presentation layers | Ground shadow hoặc death shadow/eyes, flash, trail và status/FX theo vai trò | Tách khỏi equipment; đọc phase/result, không damage/hitbox hoặc gear slot mới |
+| Head Visual Set / Head | Đầu, mặt, tóc | Reuse khi góc phù hợp, căn theo head anchor |
+| Body Visual Set / Body | Một bộ thân hoàn chỉnh gồm torso, tay, chân, giáp/vải và footwear mỹ thuật | Armor I/II/III bind Hắc Giáp/Xích Diệm/Kim Long; Giáp trống dùng Võ Phục mặc định. Giữ một set cho cả thân ở mỗi sample |
+| Weapon Visual Set / Weapon | Vũ khí carry/action và các hình góc tương ứng | Resolve theo PoseKey và carry state; dùng Back Socket hoặc Grip Socket |
+| Shadow / presentation layers | Bóng, flash, trail và status/FX | Đọc phase/result qua presentation |
 
-Ví dụ binding: **Thanh Phong Y**, gameplay slot **Armor** → `ThanhMocUpperSet`; **Lăng Vân Khố**, gameplay slot **Pants** → `VanNhamLowerSet`. Tên item/band/requirements đọc [Trang bị và kinh tế](../01-design/items-and-economy.md#gear-economy); set IDs ở đây là ví dụ authoring, không thay catalog.
+Q4 mặc Hắc Giáp phải phân biệt được với Võ Phục. Phần chân, giày và đai nằm trong hình của cả bộ thân. Khi ô Vũ khí trống, dùng dáng tay trung tính. Khi thiếu resource, dùng fallback theo Runtime và giữ trang bị đã xác nhận. Giáp đổi cả bộ thân; đầu, vũ khí, gameplay root và phase giữ theo cùng composition.
 
-**Default outfit bắt buộc:** **Default Upper Set** và **Default Lower Set** là áo/quần võ sinh hoàn chỉnh khi không có Armor/Pants visual override, gồm trường hợp slot trống. Đây là fallback visual, không item/stat mới, không Band I và không cơ thể trần. Equip một món vẫn ghép với default của phần còn lại. Q3 Thanh Phong Khố, Q4 Thanh Phong Y phải khác biệt nhìn thấy.
+**Visual Set → Pose Fragment → Render Slice:** Visual Set chứa toàn bộ appearance của một channel, ví dụ bộ Hắc Giáp. Set resolve một **Pose Fragment** cho một `PoseKey`; fragment có thể chia **Render Slices** trước/sau để xử lý nắm vũ khí hoặc che mặt, như `Main` và `FrontHand`. Các slice vẫn thuộc cùng một bộ thân.
 
-Boots/Ring/Necklace/JadeCharm/SpiritSeal là năm gameplay slots riêng, chỉ đổi stat/icon; footwear world thuộc Lower Visual Set, không bind theo Boots. Không equip weapon thì hai tay trung tính; điều kiện attack vẫn thuộc gameplay hiện hành. Missing-resource handling không tự unequip hoặc đổi inventory.
-
-**Visual Set → Pose Fragment → Render Slice:** Visual Set chứa toàn appearance trên một channel, ví dụ `ThanhMocUpperSet`. Set resolve một **Pose Fragment** cho một `PoseKey`, ví dụ `ThanhMocUpper_SwordSlashB`. Fragment là representation visual của set ở tư thế đó; có thể dùng raster đã reuse và local corrections.
-
-**Render Slice** chỉ phần trước/sau tùy chọn khi một fragment cần split để xử lý overlap, ví dụ `ThanhMocUpper_BowDraw_BackArm`, `_Main`, `_FrontHand`; chúng vẫn thuộc một semantic fragment, không equipment slots mới. Fragment không bắt buộc một PNG mới hoặc một renderer. Khi mô tả character art, dùng các tầng này thay cho từ `module` chung chung.
-
-Composition dùng chung root, scale, proportions, anchors, schema revision và phase; spriteRef có thể reuse, local offset/order/correction theo PoseKey. Một mapping đã kiểm có thể ghép Upper A + Lower B + Weapon C + Head D. Cùng Armor/Pants dùng ở nhiều class hợp lệ vẫn bind tới một set; set có common fragments và Sword-/Bow-relevant PoseKeys khi cần.
-
-Class/action chọn PoseKey, không mặc định nhân đôi cùng item thành set riêng cho mỗi class. Không author full-character sprite theo `Class × Armor × Pants × Weapon × Timeline Sample`.
+Composition dùng chung root, scale, anchors, schema revision và phase. Class/action chọn PoseKey theo dáng Kiếm/Cung. Đổi vũ khí dùng lại Body Visual Set hiện hành và socket tương ứng.
 
 Inventory/UI representation dùng trong Inventory, Shop, Equipment panel và Loot UI; character visual representation dùng ghép actor trong world. ItemDefinition có thể tham chiếu hai asset roles riêng; icon có thể được dựng/crop từ art rồi clean cho UI, nhưng không dùng trực tiếp làm fragment trên actor.
 
@@ -189,26 +178,23 @@ Inventory/UI representation dùng trong Inventory, Shop, Equipment panel và Loo
 
 ```text
 Gameplay equipment:
-  Armor = Thanh Phong Y      → ThanhMocUpperSet
-  Pants = Lăng Vân Khố     → VanNhamLowerSet
-  Weapon = Huyền Diễm Kiếm    → HuyenAnSwordSet
+  Armor = Kim Long           → Kim Long Body Visual Set
+  Weapon = Huyền Diễm Kiếm    → Huyền Diễm Kiếm Weapon Visual Set
 
 Current Logical Timeline Sample: Sword Attack — Sample 2
 Resolved composition, cùng shared phase/schema revision:
   Head   = PoseKey phù hợp góc đầu hiện tại
-  Upper  = SwordSlash_B
-  Lower  = CombatStance_A
+  Body   = SwordSlash_B
   Weapon = SwordSlash_B, carry state Active / Grip Socket
 
 Visual Set lookup:
-  ThanhMocUpperSet + SwordSlash_B       → ThanhMocUpper_SwordSlashB
-  VanNhamLowerSet + CombatStance_A      → VanNhamLower_CombatStanceA
-  HuyenAnSwordSet + SwordSlash_B/Active → active/grip Pose Fragment
+  Kim Long + SwordSlash_B          → body Pose Fragment
+  Huyền Diễm Kiếm + SwordSlash_B   → active/grip Pose Fragment
 
 Pose Fragments → raster refs / optional Render Slices → Unity composes actor
 ```
 
-Item không phải sprite; Visual Set không phải timeline; PoseKey là ID tư thế, không ảnh pixel. Pose Fragment là phần hình để render và có thể reuse raster. Các PoseKey khác nhau của Upper/Lower trong ví dụ thuộc cùng composition đã resolve, không cho phép hai clock độc lập hoặc đổi pose vì equip món mới.
+Item không phải sprite; Visual Set không phải timeline; PoseKey là ID tư thế, không ảnh pixel. Pose Fragment là phần hình để render và có thể reuse raster. Mỗi PoseKey trong ví dụ thuộc cùng composition đã resolve; equip giữ phase hiện tại.
 
 <a id="player-facing"></a>
 
@@ -216,7 +202,7 @@ Item không phải sprite; Visual Set không phải timeline; PoseKey là ID tư
 
 ### Hai hướng nhìn và tư thế đứng 3/4
 
-Player chỉ có **Left/Right**. Idle là 3/4 nhẹ theo facing hiện tại để thấy mặt/thân áo/gear; Run nghiêng side hơn, Jump/Fall có silhouette riêng. Attack/Skill gần full side với upper pose Kiếm/Cung đúng swing/draw. Không đổi camera, thêm depth movement/bốn hướng hoặc xoay toàn actor 90°.
+Player chỉ có **Left/Right**. Idle là 3/4 nhẹ theo facing hiện tại để thấy mặt/thân áo/gear; Run nghiêng side hơn, Jump/Fall có silhouette riêng. Attack/Skill gần full side, với dáng swing/draw đặc trưng của Kiếm/Cung. Không đổi camera, thêm depth movement/bốn hướng hoặc xoay toàn actor 90°.
 
 Chạy Right rồi dừng → Idle Right; Left → Idle Left. Focus-only không ép quay theo target/thêm combat mode. Action giữ facing/origin snapshot, input mới không sửa giữa release; recovery trở về facing hợp lệ. Execute S2 liên tiếp không chèn Idle. Back/Hand cosmetic, settle/hold duration TUNABLE, không reset về front/random.
 
@@ -227,11 +213,11 @@ Default Right deterministic khi spawn/reconnect là BASELINE nếu chưa saved-f
 | Idle 4: giả thuyết timeline một facing và mirror | Nhịp thở 3/4, giữ logical count | Bốn samples dùng 1–2 raster hay 4; asymmetry/corrections Left |
 | Run 6 side hơn Idle | Tay/vai/chân/trọng lượng đổi thật | Pose transition/sockets, không mặc định thêm turning strip |
 | Jump 2/Fall 2 distinct | Rising/apex/falling đọc khác nhau | Raster reuse/hold/landing, không tăng counts |
-| Attack 3/Skill 4 Kiếm/Cung | Thấy swing/draw, không chỉ xoay weapon trên Idle torso | Shared 26 Logical Timeline Samples; exact upper raster/socket reuse OPEN |
+| Attack 3/Skill 4 Kiếm/Cung | Thấy swing/draw, không chỉ xoay weapon trên Idle torso | Shared 26 Logical Timeline Samples; exact raster/socket reuse OPEN |
 
-Tách movement direction khỏi action facing; lower locomotion ghép đúng hip/neck/shoulder với upper kể cả chạy ngược hướng action, không đổi momentum/air policy để cứu hình. **PROBE:** author Right rồi mirror VisualRoot/socket đúng một lần; tóc/vạt áo/chuôi/linh văn bất đối xứng chỉ correction Left khi sample cần. Physics root/text không mirror.
+Tách movement direction khỏi action facing; dáng full-body cần đọc được khi chạy ngược hướng action, giữ momentum/air policy. **PROBE:** author Right rồi mirror VisualRoot/socket đúng một lần; tóc/vạt áo/chuôi/linh văn bất đối xứng chỉ correction Left khi sample cần. Physics root/text không mirror.
 
-Upper Visual Set resolve Pose Fragments theo Master Pose Schema và class/action profile; Lower Visual Set reuse raster khi stance/foot contact hợp, không nhân theo weapon variant/outfit combinations. [Accounting](#player-s0) là ví dụ công, không lock raster mới.
+Body Visual Set resolve Pose Fragments theo Master Pose Schema và class/action profile. Reuse raster nếu góc, stance và tiếp xúc chân phù hợp. [Accounting](#player-s0) ghi cách đo công.
 
 NPC facing **authored độc lập** front-ish/3/4 Left/3/4 Right/side theo composition: shopkeeper hướng ra player space, mentor về yard. Không last-movement rule hoặc auto-face khi Talk; không hệ NPC aim/turning mới.
 
@@ -255,11 +241,11 @@ Back có thể reuse canonical bằng offset/góc nếu đọc tốt, nếu khô
 
 Idle 3/4 theo facing cần chuôi/lưỡi hoặc cánh cung lộ trên vai/bên thân, không bị áo che hết; không mở rộng collider. Cung đeo chéo có thể vượt cell 192 × 192 qua weapon renderer riêng; kiểm silhouette/crop/camera bounds ở scale thật, không scale character silhouette để nhét.
 
-Bow draw/release đổi rest/bent/recoil shape, dây/nock/arrow và hai tay cùng pose phase; tên nocked có thể reuse projectile art, không là vũ khí equip thứ hai. Cùng family dùng chuẩn grip chung, từng visual vẫn phải kiểm chiều dài/guard/cánh cung và occlusion; đổi item không phát sinh áo/quần mới.
+Bow draw/release đổi rest/bent/recoil shape, dây/nock/arrow và hai tay cùng pose phase; tên nocked có thể reuse projectile art, không là vũ khí equip thứ hai. Cùng family dùng chuẩn grip chung, từng visual vẫn phải kiểm chiều dài/guard/cánh cung và occlusion; đổi item dùng lại Body Visual Set.
 
 ### Contract 26 Logical Timeline Samples thực sự đếm gì
 
-Tám state và phép cộng `4+6+2+2+3+4+2+3=26` giữ nguyên. **26 Logical Timeline Samples LOCKED** = 26 mốc diễn hoạt logic, không phải 26 unique poses hoặc PNG cho mỗi Armor/Pants. Sample được chọn từ shared state/phase/profile rồi resolve PoseKey cho composition. A01 còn OPEN về exact sample→PoseKey→fragment/raster/socket mapping và asset accounting, không về sample count.
+Tám state và phép cộng `4+6+2+2+3+4+2+3=26` giữ nguyên. **26 Logical Timeline Samples LOCKED** = 26 mốc diễn hoạt logic, không phải 26 unique poses hoặc PNG cho mỗi bộ Giáp. Sample được chọn từ shared state/phase/profile rồi resolve PoseKey cho composition. A01 còn OPEN về exact sample→PoseKey→fragment/raster/socket mapping và asset accounting, không về sample count.
 
 Timeline bám clock gameplay, không buộc các samples có duration bằng nhau.
 
@@ -294,7 +280,7 @@ Giữ 26 mốc và tám state; 30 pose NSO là reference authoring để chọn/
 
 ### Raster theo pose + offset — cách làm đã chọn
 
-Author các mảnh Head/Upper/Lower/Weapon và VFX riêng trong Aseprite như master đã duyệt; export PNG một lần, runtime chọn raster và offset/anchor từ cùng phase. Weapon dùng hình vẽ theo góc/foreshortening, cung có rest/draw/release thật; reuse raster khi góc/hình khớp, không xoay/deform toàn thân để thay mọi pose. Socket là điểm đặt hình/FX, không yêu cầu skeletal rig.
+Author các mảnh Head/Body/Weapon và VFX riêng trong Aseprite như master đã duyệt; export PNG một lần, runtime chọn raster và offset/anchor từ cùng phase. Weapon dùng hình vẽ theo góc/foreshortening, cung có rest/draw/release thật; reuse raster khi góc/hình khớp, không xoay/deform toàn thân để thay mọi pose. Socket là điểm đặt hình/FX, không yêu cầu skeletal rig.
 
 Exact Unity data/renderer adapter và số ảnh chỉ chốt sau import/ghép thử; không xây lại engine frame/atlas của NSO.
 
@@ -306,7 +292,7 @@ Canvas căn mốc chân `(96,0)` theo [contract](#art-integration). Margin trong
 
 Cần giữ các part cùng actor được sort nhất quán để hai player không chen mảnh; SortingGroup là hướng Unity phù hợp để probe, không khóa số component/hierarchy. Unity xác nhận SortingGroup phù hợp nhân vật gồm nhiều SpriteRenderer chồng lấp. [Nguồn Unity — SortingGroup](https://docs.unity3d.com/6000.3/Documentation/ScriptReference/Rendering.SortingGroup.html).
 
-Thứ tự mặc định: shadow → weapon Back → Lower → Upper → Head → weapon action → source VFX → projectile; impact/status neo theo target. Head trên Upper để tay không che mặt như mẫu đã duyệt. Chỉ dùng per-pose Render Slice/order correction khi grip/che khuất thực sự cần; không hạ cả đầu xuống để sửa một bàn tay. Exact SortingOrder numbers và renderer count còn OPEN; không có Body layer nằm dưới Armor.
+Thứ tự mặc định: shadow → weapon Back → Body → Head → weapon action → source VFX → projectile; impact/status neo theo target. Head trên Body theo mẫu đã duyệt. Chỉ dùng per-pose Render Slice/order correction khi grip/che khuất thực sự cần; không hạ cả đầu xuống để sửa một bàn tay. Exact SortingOrder numbers và renderer count còn OPEN.
 
 Tay cầm cung phải có phần trước cây cung; tóc/vai/vạt áo cần mask/split đúng pose. Split trước/sau là Render Slice của một Pose Fragment, không một món gear mới. Ưu tiên cutout đã author; chỉ thêm HandFront nếu kiểm grip chứng minh cần, tính thêm việc slice/QA.
 
@@ -318,11 +304,11 @@ Exact mirror/correction policy TUNABLE; phương án flipX riêng chỉ dùng n�
 
 ### Compatibility và occlusion — ENGINEERING RECOMMENDATIONS / ART PROBE
 
-- Author neck/waist/hip seam ownership rõ: Upper sở hữu da cổ/tay, Lower sở hữu legs/da lộ; tránh thiếu da, hai cặp tay hoặc đường viền kép khi mix. Test wide sleeves/hem/hair với Sword grip và Bow nock; foreground hand Render Slice nếu cần thuộc Upper Pose Fragment, không hand/body base hoặc equipment slot mới.
-- Action upper + locomotion lower cần một resolved composition/sample chung cho head/hip/hand/feet. Probe chạy ngược action facing, Run→Jump/Fall khi action đang chạy và chuyển 3/4→side; không thêm full sprites theo mọi cặp pose hoặc khóa movement/air policy để cứu seam. Metadata/correction cần thật được kê sau probe, không tăng tám state/26 Logical Timeline Samples.
+- Kiểm tiếp xúc cổ, dáng tay, vạt áo và chân của bộ thân full-body. Test tay áo rộng/vạt áo/tóc với Sword grip và Bow nock; foreground hand Render Slice thuộc Body Pose Fragment.
+- Kiểm dáng full-body theo cùng sample khi chạy ngược action facing, Run→Jump/Fall đang ra chiêu và chuyển 3/4→side. Ghi thêm correction cần thiết sau probe theo 26 Logical Timeline Samples.
 - Cùng pixel-coordinate convention, PPU, pivot và schema revision qua source→export→slice→atlas. Trim/crop, top-left↔bottom-left Y và parent scale/rotation không được đổi anchor âm thầm. Kiểm alpha edge/padding ở neckline/waist, camera snapping và interpolation; local rotation/mirror phải được áp đúng một lần cho socket và grip offset.
 - Sort actor parts thành cùng nhóm khi phù hợp; thử occlusion hand/weapon/head/hem theo pose ở hai actor chồng nhau. Render slices trước/sau có thể cần nhiều renderer cho một semantic Pose Fragment; exact counts/orders OPEN. Ground shadow, death shadow và telegraph có vai trò/lifetime khác nhau; group membership được probe để không che telegraph/worldUI.
-- Test equipment swap giữ phase, cả callback/load sprite refs đến trễ và unequip một phần; required pose coverage có diagnostics. Swap/sorting/carry và part refs phải nhất quán trong cùng presentation sample, không một frame Upper cũ/anchors mới. Missing art không đổi item/class/stats hoặc combat result. Runtime giữ revision/lifecycle contract tại [art integration](../02-technical/gameplay-runtime.md#art-contract).
+- Test equipment swap giữ phase, cả callback/load sprite refs đến trễ và tháo Giáp; required pose coverage có diagnostics. Swap/sorting/carry và part refs phải nhất quán trong cùng presentation sample, không một frame thân cũ với anchors mới. Missing art không đổi item/class/stats hoặc combat result. Runtime giữ revision/lifecycle contract tại [art integration](../02-technical/gameplay-runtime.md#art-contract).
 
 <a id="character-art-terminology"></a>
 
@@ -330,11 +316,11 @@ Exact mirror/correction policy TUNABLE; phương án flipX riêng chỉ dùng n�
 
 | Thuật ngữ | Nghĩa |
 | --- | --- |
-| Equipment Slot | Gameplay slot: Weapon, Armor, Pants, Boots, Ring, Necklace, JadeCharm, SpiritSeal |
+| Equipment Slot | Gameplay slot: Weapon, Armor, Ring, Necklace, JadeCharm, SpiritSeal |
 | ItemDefinition | Định nghĩa món đồ gameplay; stats/requirements/slot theo Items owner |
-| Visual Channel | Vùng composition Head, Upper, Lower, Weapon của presentation |
+| Visual Channel | Vùng composition Head, Body, Weapon của presentation |
 | Visual Set | Toàn appearance của một item/default trên channel; Head Visual Set gồm đầu/mặt/tóc |
-| Default Upper Set / Default Lower Set | Trang phục võ sinh mặc định khi không có Armor/Pants visual override; không naked fallback |
+| Default Body Visual Set | Võ Phục mặc định khi ô Giáp trống |
 | Logical Timeline Sample | Một mốc diễn hoạt logic trong contract 26; không unique raster hoặc pose count |
 | PoseKey | ID tư thế visual được resolve từ timeline/profile cho composition |
 | Pose Fragment | Representation visual của một set tại một PoseKey; có thể reuse raster |
@@ -375,21 +361,15 @@ Skill VFX là sức mạnh phái, không baked vào ảnh cây kiếm/cung. Anch
 
 <a id="trang-bị-gameplay-và-upperlower-visual-sets"></a>
 
-## Trang bị và bộ hình thân trên/thân dưới
+## Trang bị và bộ hình thân
 
-**Đọc từ:** owner design tương ứng. World visual, inventory icon và gameplay item là ba lớp riêng: một áo Rare +4 vẫn dùng visual band của template; icon thêm rarity/+4 ở UI; stat evaluator xử lý sức mạnh.
+World visual, inventory icon và gameplay item có vai trò riêng. Một Hắc Giáp Rare +4 dùng Body Visual Set Hắc Giáp; UI ghép icon với rarity/+4 và evaluator tính chỉ số.
 
-### Armor — Thanh Phong Y / Lăng Vân Bào / Huyền Ấn Pháp Y
+### Armor — Hắc Giáp / Xích Diệm / Kim Long
 
-- **World:** Bind tới Upper Visual Set — Band I/II/III tương ứng, gồm tay/da lộ; author Pose Fragments khi silhouette cần
-- **Icon / gameplay:** Ba template icons, rarity và enhance ngoài ảnh
-- **Recommendation:** Vải → viền/miếng giáp → cổ văn; tránh áo dài che chân và bow grip
-
-### Pants — Thanh Phong Khố / Lăng Vân Khố / Huyền Ấn Khố
-
-- **World:** Bind tới Lower Visual Set — Band I/II/III tương ứng, **kèm legs/footwear mỹ thuật**
-- **Icon / gameplay:** Ba item Quần và UI icons riêng, không thêm slot footwear
-- **Recommendation:** Đổi viền/gối/cạp và footwear theo band; chân chạy/nhảy phải theo pose
+- **World:** ô Giáp bind một Body Visual Set full-body theo bậc I/II/III. Tháo Giáp về Võ Phục.
+- **Icon / gameplay:** ba icon dùng silhouette thân trên để dễ đọc trong ô. Giáp là một món và có một icon.
+- **Căn pose:** giữ dáng riêng của ba bộ khi di chuyển, đánh Kiếm và kéo Cung. Kiểm tay áo, tay nắm, vạt, chân và các mốc cổ/đế trên cùng schema.
 
 ### Ring / Necklace
 
@@ -397,17 +377,8 @@ Skill VFX là sức mạnh phái, không baked vào ảnh cây kiếm/cung. Anch
 - **Icon / gameplay:** Sáu template icons, stat và tooltip
 - **Recommendation:** Giữ stat-only; vẽ trên final character silhouette khoảng 44–48 px khó đọc, ít lợi ích so cost
 
-### Boots
+Phần giày và phụ kiện mặc liền thuộc silhouette của Body Visual Set.
 
-- **World:** Không sprite trong world; footwear do Lower Visual Set trình bày
-- **Icon / gameplay:** Ba icon; HP/DEF/EVA/tốc chạy và enhance/Tinh Hoa đọc [Trang bị và kinh tế](../01-design/items-and-economy.md#gear-economy)
-- **Recommendation:** **Giữ ô chỉ số P0**, tooltip không hứa hình footwear đổi theo item Boots
-
-Upper Visual Sets của các Áo có thể giữ cùng silhouette gốc nhưng cần accent band đủ nhìn; Lower Visual Sets của các Quần phải khác ở vùng không bị áo che. Đổi outfit không thay collider, shadow footprint hay range. Không sản xuất full sprites theo tổ hợp outfit/class/weapon, không sản xuất hình cho mỗi mức +.
-
-### Giữ Boots và tra đề xuất cũ
-
-Hiện hành tám ô; Boots chỉ đổi chỉ số/icon, footwear hình ảnh thuộc Lower Visual Set. Armor/Pants/Boots/JadeCharm là nhóm HP; Weapon/Ring/Necklace/SpiritSeal là nhóm MP theo design owner, không suy chỉ số từ vị trí slot trên UI. Thêm layer footwear chưa được duyệt P0.
 
 <a id="combat-visual"></a>
 
@@ -479,7 +450,7 @@ Khởi điểm authoring: slash/wave **4 hình** (mở–active–co–tan), bur
 | Huyền Băng Tiễn 1+4 | Một tên chính và nổ lạnh đúng radius2; primary không nhận damage lần hai | +0,18 s; invalid primary không nổ, primary Evade vẫn nổ/secondary rolls |
 | Spread ABC/ABA/AAA | Một draw/release, ba trail theo index, có thể hội tụ cùng A | +0,12 s; invalid index mất hit, no refill/reacquire; một status roll/unique target |
 
-Source/weapon visual/SkillId và action profile snapshot cố định suốt action; đổi selectedSlot/Weapon item không morph action đang chạy. Armor/Pants visual binding đổi theo [Runtime swap contract](../02-technical/gameplay-runtime.md#art-contract), giữ timeline/PoseKeys/action và channels không liên quan; boundary apply còn PROBE. Travel/streak phải ăn result clock, không trì hoãn HP cho tên bay hoặc VFX tan.
+Source/weapon visual/SkillId và action profile snapshot cố định suốt action; đổi selectedSlot/Weapon item không morph action đang chạy. Body Visual Set do Giáp thay đổi theo [Runtime swap contract](../02-technical/gameplay-runtime.md#art-contract), giữ timeline/PoseKeys/action và channels không liên quan; boundary apply còn PROBE. Travel/streak phải ăn result clock, không trì hoãn HP cho tên bay hoặc VFX tan.
 
 Primary chết/invalid xử lý theo từng executor, không âm thầm retarget. Secondary sau lưng primary/cùng identity khác SpawnGroup vẫn cần impact nếu actual eligible; khác tầng/qua SolidWall theo profile probe, không suy từ overlay.
 
@@ -503,7 +474,7 @@ Primary chết/invalid xử lý theo từng executor, không âm thầm retarget
 
 Timing là contract Combat hiện hành; một main effect/execution và ưu tiên S2 giữ nguyên. Màu Kiếm ấm/Cung lạnh là direction; tỷ lệ màu/HEX OPEN. Linh thú là nét khí/ornament, không entity. Character Pose + Weapon State + Skill VFX + Target Impact / Projectile Presentation khi cần là các vai trò riêng. Provenance NSO theo [demo policy](../00-development/tooling-and-assets.md#demo-art-policy).
 
-Skill VFX không bake vào Upper hoặc Lower Pose Fragments; giữ one-main-action-per-cast và one-main-VFX baseline, không bắt mọi skill có nhiều VFX layers. Suppress chỉ default main weapon VFX.
+Skill VFX tách khỏi Body Pose Fragments; giữ one-main-action-per-cast và one-main-VFX baseline, không bắt mọi skill có nhiều VFX layers. Suppress chỉ default main weapon VFX.
 
 #### Kiếm S1 / Thanh Phong Trảm
 
@@ -701,7 +672,7 @@ Vị trí loot do server author/resolve điểm pickup đứng được; nếu h
 
 **Ngoại lệ probe do nhóm trưởng chốt2026-11-12:** khi chưa có art bóng đen được vẽ/duyệt, giữ P21 thân+đầu Hit đúng `art/characters/player`, nảy lên rồi rơi về anchor; không dùng bóng đen ellipse tạm. Đến đất giữ pose với alpha0,55–0,75 nhấp nháy nhẹ; ẩn carry/action weapon, không kiếm bay rời actor. Nhịp nguồn state5:7 tick đi lên rồi hội tụ1/4 khoảng cách mỗi tick30Hz; khoảng ngang không được tự bịa từ hướng hit. Phase/offset chỉ presentation; không thay gameplay death/revive. Hướng shared shadow dài hạn dưới đây vẫn chờ art, không coi pose hold tạm là art cuối.
 
-Khi vào shadow, ẩn Head, Upper, Lower và Weapon Visual Sets, chỉ giữ visual chung; một shadow + eyes overlay hoặc composite blink là lựa chọn PROBE. Hình cụ thể, biên độ/thời lượng, blink, thời điểm shadow biến mất và respawn visual đều OPEN/TUNABLE.
+Khi vào shadow, ẩn Head, Body và Weapon Visual Sets, chỉ giữ visual chung; một shadow + eyes overlay hoặc composite blink là lựa chọn PROBE. Hình cụ thể, biên độ/thời lượng, blink, thời điểm shadow biến mất và respawn visual đều OPEN/TUNABLE.
 
 **PROPOSAL đồng bộ tối thiểu:** renderer đọc player terminal/dead state có identity/life-generation, MapId, vị trí và mốc clock authority; offset pop/fall chỉ trên VisualRoot, không Rigidbody/knockback/collider hay dịch gameplay root. Giữ death anchor/camera tại vị trí authority theo recovery policy, không follow offset bật lên. Một visual phase track đủ, không thêm gameplay state machine.
 
@@ -1055,7 +1026,7 @@ Exact NPC coordinates và số props chốt sau blockout, không bịa pixel t�
 | Transfer | Arrow/flow trong UI, success cùng glint sau commit | Không item chuyển giao mới; source mất thể hiện bằng preview/result, không effect tự consume |
 | Death/Revive | Player [pop/fall→shadow](#player-shadow-death), mob Death/corpse riêng; hồi sinh tại chỗ nhịp sáng/viền miễn thương2 s đúng server | Shadow/eyes chung player, không áp fade mob; invulnerability cue reuse Hồi Sinh motif, không tự kéo dài. PvPDefeated riêng flow |
 | Loot/Gold | Shared item icon/pile +prompt quyền nhặt; Gold coin burst chỉ cho recipient đã ACK | Một glint/beam rỗng tiết chế; không coin vật lý pickup khi Gold auto-credit, không beam giả personal loot |
-| Crit | Font weight/scale/glyph khác normal, impact accent nhỏ | Reuse damage renderer; không tăng hit-stop mọi remote crit. Sân Majo dùng chữ lớn/viền đen, màu và glyph khác damage thường/NÉ, cùng renderer player–mob; [tuning hiện hành](../04-production/character-bamboo-probe.md#majo-combat-probe) |
+| Crit | Font weight/scale/glyph khác normal, impact accent nhỏ | Reuse damage renderer; không tăng hit-stop mọi remote crit. Sân thử dùng chữ lớn/viền đen, màu và glyph riêng khác damage thường/NÉ, cùng renderer player–mob; [mẫu gameplay chuẩn](../04-production/gameplay-template.md) |
 | NÉ | Text/glyph rõ, không wound impact hoặc proc overlay | Có thể vẫn thấy đường đòn đi qua; damage0, không flash target như đã landed |
 
 Ưu tiên khi hình chồng nhau: Boss telegraph/đường đòn nguy hiểm → dáng actor/action → hit/status local → loot/UI → cosmetic remote → môi trường. Hồi phục/status không phủ mảng đặc che Boss marker. Server terminal thì clear Freeze; aura Linh chỉ còn tan cosmetic nếu không làm corpse giống mob sống. Pool reset màu/material/owner/expiry/action/life IDs để Bỏng cũ không gắn vào respawn.
@@ -1071,8 +1042,8 @@ Exact NPC coordinates và số props chốt sau blockout, không bịa pixel t�
 | Nhóm P0 | Nhu cầu binding / căn cứ | Cách author |
 | --- | --- | --- |
 | Weapon | 7: Khuyết Nhận Kiếm +3 Kiếm +3 Cung | Bảy silhouette đúng visual world, không dùng icon kiếm Common cho tất cả. Có thể dựng từ crop canonical rồi clean để đọc ở nhỏ |
-| Armor / Pants (gameplay item icons) | 3+3 | Ba band mỗi loại, crop/motif +accent; icon pants có footwear ngụ ý, không phải icon Boots |
-| Boots/Ring/Necklace | 3+3+3 | Ba motif slot, palette/accent band; Boots đang hoãn authoring cùng Áo/Quần |
+| Armor | 3 | Hắc Giáp, Xích Diệm, Kim Long. Icon dùng silhouette phần giáp để đọc ở ô nhỏ |
+| Ring/Necklace | 3+3 | Hai motif slot, palette/accent theo bậc |
 | JadeCharm / SpiritSeal | 3+3 | Ngọc bội và Pháp ấn mỗi loại ba bậc; stat/icon-only, không thêm world layer |
 | Food | 3 | Bánh/thịt/cơm khác silhouette, không chỉ màu |
 | HP/MP Potion | 6=2 loại×3 tier | Hai hình bình/motif, nhãn/tier I/II/III và palette; tránh màu là cue duy nhất |
@@ -1089,7 +1060,7 @@ Exact NPC coordinates và số props chốt sau blockout, không bịa pixel t�
 
 **Phù di chuyển P1:** [Na Di Phù](../01-design/items-and-economy.md#timed-fast-travel) cần icon riêng dễ phân biệt Hồi Thành/Hồi Sinh; hiển thị còn hạn/hết hạn và điểm đến bị khóa bằng chữ/trạng thái, không chỉ đổi màu. [Hai concept icon phù](../../art/non-map/source/travel.png) đã có để review; chưa khóa cửa sổ bản đồ/chọn điểm đến hoặc triển khai P1, không cộng hai hình thử vào tổng icon P0.
 
-**SUY RA có điều kiện:** base catalog trước quest collection có 55 physical bindings; Gold 1/active 6/passive 4/status 4 cho 70 base bindings, Food status reuse. Q2 đã duyệt thêm1→56 physical/71 bindings; thêm collection candidate6→62/77 nếu giữ sáu identities riêng theo Quest owner. Q2 item/source IDs đã chọn; exact ItemIds của nhóm còn lại/icon mapping/schema vẫn PROPOSAL/PROBE, không khóa tổng bitmap mới.
+**SUY RA có điều kiện:** base catalog trước quest collection có 49 physical bindings; Gold 1/active 6/passive 4/status 4 cho 64 base bindings, Food status reuse. Q2 đã duyệt thêm 1 → 50 physical / 65 bindings; thêm 6 collection candidate → 56 / 71 nếu giữ sáu identities riêng theo Quest owner. Q2 item/source IDs đã chọn; exact ItemIds của nhóm còn lại/icon mapping/schema vẫn PROPOSAL/PROBE, không khóa tổng bitmap mới.
 
 Tái dùng motif với label/ordinal/binding overlay có thể giảm ảnh vẽ; không dùng 49/64/63 cũ như full current catalog. Rarity/+n không nhân bitmap. Revive/Linh/Boss badges chỉ thêm khi sample cần và ghi delta.
 
@@ -1110,7 +1081,7 @@ Nguồn icon dự kiến32 × 32 transparent, hiển thị scale nguyên và too
 | 1 Panel/frame | HUD/popup/đối thoại | Nine-slice một style nền/frame; kích thước do layout |
 | 2 Button | Confirm/use/cancel | Normal/hover/pressed/disabled; tint/border/offset, không bốn ảnh bắt buộc |
 | 3 Item slot | Bag/storage/shop | Empty/filled/selected/unavailable/pending; icon +overlays |
-| Primitive 04 — Equipment Slot | Character/equip picker | Reuse primitive3 +slot glyph; empty/filled/off-class/level-lock; game giữ tám gameplay slots |
+| Primitive 04 — Equipment Slot | Character/equip picker | Reuse primitive3 +slot glyph; empty/filled/off-class/level-lock; game giữ sáu ô trang bị |
 | 5 Skill slot | HUD/panel | Thể hiện rõ: Slot 1/2/3 được chọn (`SelectedSkillSlot`), hồi chiêu (`Cooldown`), chưa học (`ManualMissing`), và phân biệt rõ với thao tác thực thi (`PrimaryAction` (combat branch)) |
 | 6 Tabs | Bag categories/NPC menus | Normal/hover/selected/disabled; button derivative |
 | 7 Tooltip | Item/skill/reason | Panel1 +title/stat rows/cost/rarity/lock; compare layout reused |
@@ -1131,9 +1102,11 @@ Nguồn icon dự kiến32 × 32 transparent, hiển thị scale nguyên và too
 
 **21 primitive/chức năng** không bằng21 unique textures: equip/skill/tab/modal/tooltip/toast compose từ panel/button/slot; glyph/typography/layout là workload riêng. Nine-slicing giữ góc khi resize, phù hợp panel reuse; đề xuất viền pixel scale nguyên/tile phần lặp, cần kiểm ở UI pipeline thực chọn. [Nguồn Unity — 9-slicing](https://docs.unity3d.com/6000.3/Documentation/Manual/sprite/9-slice/9-slicing.html).
 
+[Kit ngoài map](../../art/non-map/source.md#mảnh-nên-bổ-sung-cho-bản-thử) có PNG cắt rời, preview và thông số import.
+
 | View P0 | Visual riêng thực sự cần | Phần compose/reuse |
 | --- | --- | --- |
-| Character | Tám ô + preview, Thuộc tính và Thông số tách chức năng | Kit/glyph trang bị, dùng rig hiện tại; không portrait bitmap mỗi outfit |
+| Character | Sáu ô chia đều hai bên preview, Thuộc tính và Thông số tách chức năng | Kit/glyph trang bị, dùng rig hiện tại; không portrait bitmap mỗi outfit |
 | Enhance | Vùng preview trước/sau, hai mốc Tinh Hoa khóa/mở, success/fail accent | Item icons/cost/result kit; không lò rèn fullscreen |
 | Transfer | Hai item/source-consumed/target-before-after và flow arrow | Kit/arrow glyph; không art mới từng pair item |
 | Skill | Ba active, hai passive; selected slot/CD riêng và manual/level lock lý do | Mười profile/passive icons các mục liên quan, rows/tooltips; không talent tree |
@@ -1155,11 +1128,11 @@ Input/cancel/revalidate theo [Nhân vật và chiến đấu](../01-design/comba
 
 **Điều hướng/input/readability:** ←/→ Move, ↑ Jump và 1/2/3 Select đã khóa theo design owner. PrimaryAction/QuickHP/QuickMP/Food/menu dùng semantic actions và glyph binding đang thử. E PrimaryAction,4/5 Potion,R Food,I menu chỉ là **PROPOSAL / TUNABLE DEFAULT**, không khóa phím; C/Q chưa được gán mechanic mới.
 
-EdgeExit thường dùng mũi tên vùng thoát + tên đích, không arch dịch chuyển hay Interact prompt.
+EdgeExit thường dùng mũi tên vùng thoát và tên đích. Quái tự chọn, quái ghim và NPC dùng chung dấu trỏ màu vàng ngà, neo giữa đáy và nhấp nhẹ. Trạng thái ghim nằm trong thông tin mục tiêu.
 
 Huyền Môn/Arena có SpecialGate cue khác; marker NPC đủ thấy nơi nhận/trả, quest arrow xuyên map vẫn P1. Không bake key vào thoại/quest/ảnh; lời “nhảy/dùng Bình Linh lực” đi với glyph action hiện tại.
 
-**RPG shell — preferred UX direction / PROPOSAL:** có thể hợp nhất Hành trang, Trang bị, Thuộc tính, Thông số, Kỹ năng và Nhiệm vụ trong một shell/menu action. Giữ đủ tám gear slots/preview, grid inventory, attributes/unspent, derived stats và keyboard access; exact shell/layout/menu binding I/C/Q còn OPEN. Navigate/Confirm/Back và Tab/Shift+Tab theo context UI, mouse gọi cùng command.
+**RPG shell — preferred UX direction / PROPOSAL:** có thể hợp nhất Hành trang, Trang bị, Thuộc tính, Thông số, Kỹ năng và Nhiệm vụ trong một shell/menu action. Giữ sáu ô trang bị chia đều hai bên preview, grid inventory, attributes/unspent, derived stats và keyboard access; exact shell/layout/menu binding I/C/Q còn OPEN. Navigate/Confirm/Back và Tab/Shift+Tab theo context UI, mouse gọi cùng command.
 
 Modal/chat giữ input: Move/Jump/Select/Execute không lọt gameplay; input mở modal không xác nhận tiếp trong cùng frame.
 
@@ -1231,7 +1204,7 @@ Actor disconnect trong grace15 s vẫn bị đánh; hình ghost không thành in
 
 Cụm “Recommendation default preview +text cho P0 baseline” trong bảng trên là **option đề xuất A13**, chưa chọn giữa default và exact gear. Baseline chắc chắn hiện có là list name/level/class; không suy backend đã trả equipment.
 
-Một rig preview reuse Master Pose Schema và Head/Upper/Lower/Weapon Visual Sets, không sprite-sheet riêng màn chọn nhân vật. Không claim cây gear thật nếu chỉ nhận class. Khi data thiếu, default preview có nhãn cấp/phái đủ, tránh placeholder fake Rare III làm người chơi tưởng được cấp đồ. Login dependency là UI states/font/input/focus/background và preview source, không thiết kế lại ticket/lease/account schema.
+Một rig preview reuse Master Pose Schema và Head/Body/Weapon Visual Sets, không sprite-sheet riêng màn chọn nhân vật. Không claim cây gear thật nếu chỉ nhận class. Khi data thiếu, default preview có nhãn cấp/phái đủ, tránh placeholder fake Rare III làm người chơi tưởng được cấp đồ. Login dependency là UI states/font/input/focus/background và preview source, không thiết kế lại ticket/lease/account schema.
 
 <a id="art-integration"></a>
 
@@ -1250,12 +1223,12 @@ Một rig preview reuse Master Pose Schema và Head/Upper/Lower/Weapon Visual Se
 | Palette | Swatch chung da/outline, ba gear/environment families; skill ấm/lạnh/Linh tím có cue hình riêng | Không hard-lock số màu trước test; outline/contrast và band/rarity phân biệt. Không shader palette system bắt buộc |
 | Sheet | Cell xuất cố định theo authoring layout; manifest tách `timeline sample → PoseKey` và `Visual Set + PoseKey → Pose Fragment → spriteRef/socket/order`, duration thuộc timeline mapping | Shared spriteRef hợp lệ; duplicate sheet cells không tính thành hình vẽ mới. Sheet layout không quyết định damage |
 | FPS/duration | Giữ preview baseline6/10/8/8/12/12/10/8 theo player state; timeline duration riêng | Attack release/hit đúng design owner; mob loops chọn theo cadence/hành vi, không ép cùng FPS/frame count |
-| Naming | Ví dụ `Player_Male_DefaultUpper_SwordSlashB_Main`, `Weapon_Sword_BandII_angle01`, `Mob_Wolf_Move_p03`, `FX_Freeze_Thaw_p01` | Identifier kỹ thuật ASCII/stable, tên display tiếng Việt; PoseKey khác timeline sample index/hitIndex/animation state; tên chỉ minh họa fragment/slice trong cùng set, không set riêng theo class |
+| Naming | Ví dụ `Player_Male_VoPhuc_SwordSlashB_Main`, `Weapon_Sword_BandII_angle01`, `Mob_Wolf_Move_p03`, `FX_Freeze_Thaw_p01` | Identifier kỹ thuật ASCII/stable, tên display tiếng Việt; PoseKey khác timeline sample index/hitIndex/animation state; tên chỉ minh họa fragment/slice trong cùng set, không set riêng theo class |
 | Folders đề xuất | Semantic groups `Characters/{Player,NPC}`, `Mobs`, `Equipment/{Icons,WorldVisuals}`, `Skills/{Icons,Projectiles,MainVFX,Impacts}`, `StatusVFX`, `Environment/{Tiles,Decor,Backgrounds,Foregrounds,AmbientVFX}`, `UI/{Kit,Glyphs}` | Exact physical paths PROPOSAL, chưa tạo/move folder. Giữ player schema/set organization hiện hành; family tags Forest/Mountain/Ancient/Shared giúp reuse, không mỗi rarity/+level một folder. Một source/ref có nhiều role bindings không copy asset giữa Player và Equipment |
 | World sorting | Background →back props/terrain →actors →WaterFront/occluding trim →CombatReadable →WorldUI | Full structure chia Back/Front/surfaces; opaque front tránh lanes. Telegraph/critical VFX nằm ngoài actor SortingGroup khi cần phủ world |
-| Actor order | Theo [pivot/overlap](#player-visual): Back → Lower → Upper → Head → action weapon → source VFX; per-pose correction khi cần, exact sorting numbers/count OPEN | Probe SortingGroup để tránh chen actor; upper/hand/weapon overlap hai hướng. FX trong group không tự vượt foreground/group khác |
-| Anchors/sockets | Root/Feet/Head/Upper/Hip/Grip/Back theo Master Pose Schema; Muzzle/nock/Tip/VFX khi cần; local offsets và mirror nhất quán | Socket visual không gameplay hit origin; shape/hurtbox vẫn server data |
-| Timeline/composition sync | Một state/phase clock/actor và class/action profile resolve current Logical Timeline Sample→PoseKeys→Pose Fragments trong selected Visual Sets | Cùng raster refs/transforms/order của composition; swap Armor/Pants chỉ thay set ở channel tương ứng, giữ timeline/PoseKeys/action và các channels khác |
+| Actor order | Theo [pivot/overlap](#player-visual): Back → Body → Head → action weapon → source VFX; per-pose correction khi cần, exact sorting numbers/count OPEN | Probe SortingGroup để tránh chen actor; body/hand/weapon overlap hai hướng. FX trong group không tự vượt foreground/group khác |
+| Anchors/sockets | Root/Feet/Head/Shoulder/Hip/Grip/Back theo Master Pose Schema; Muzzle/nock/Tip/VFX khi cần; local offsets và mirror nhất quán | Socket visual không gameplay hit origin; shape/hurtbox vẫn server data |
+| Timeline/composition sync | Một state/phase clock/actor và class/action profile resolve current Logical Timeline Sample→PoseKeys→Pose Fragments trong selected Visual Sets | Cùng raster refs/transforms/order của composition; swap Giáp chỉ thay Body Visual Set, giữ timeline/PoseKeys/action và các channels khác |
 | Flip/scale | Mirror VisualRoot **hoặc** flipX +explicit socket mirror, không cả hai; physics root giữscale1 | Linh scale chỉ visual; non-integer scale/rotation cần test pixel. Không mirror text/worldUI |
 | Pooling | Presentation-only pools cho impact/projectile renderer/status/telegraph/feedback/environment thưa | Reset timers/listeners/color/material/phase/parent/action/life/MapId; cancel callbacks cũ; không pool quyết gameplay lifetime |
 | Sprite import | Point, Compression None cho nguồn pixel baseline, no mipmaps, alpha, full rect/modular cell cố định; disable read/write nếu không cần | Không max-size downscale sheet; atlas settings/platform overrides phải kiểm riêng, không chỉ texture nguồn |
@@ -1304,9 +1277,9 @@ Taxonomy route về sections sẵn có, không bắt một asset một file đ�
 
 **CHƯA CHẠY; đề xuất nghiệm thu, không triển khai trong lượt docs.** Thử cùng camera gameplay scale/movement và rig/canvas/PPU theo [contract](#art-integration) trước cả catalog; chưa đổi 26 Logical Timeline Samples lock.
 
-1. Một Master Pose Schema + Pose Template Sheet sample với Head Visual Set mặc định, Default Upper Set, Default Lower Set, Thanh Phong Y, Thanh Phong Khố, Khuyết Nhận Kiếm và Linh Vũ Cung + arrow. Mẫu Cung đầu tiên dùng Linh Vũ Cung hiện hành trong catalog, không tạo item mới. Khuyết Nhận Kiếm giữ basic Tân Lữ; Linh Vũ Cung dùng profile Cung hợp lệ. Thêm Upper/Lower Visual Set B fixtures nhỏ hoặc placeholder có nhãn để kiểm mix chéo với sets A bind từ Áo/Thanh Phong Khố; không full bands/catalog hoặc class-switch gameplay.
+1. Một Master Pose Schema + Pose Template Sheet sample dùng đầu mặc định, Võ Phục, Hắc Giáp, Khuyết Nhận Kiếm và Linh Vũ Cung + arrow. Mẫu Cung dùng Linh Vũ Cung có sẵn. Kiểm Võ Phục → Hắc Giáp → tháo Giáp và hai hướng Kiếm/Cung. Có thể mở rộng mẫu sau với Xích Diệm/Kim Long.
 2. Coverage: Idle 3/4 Left/Right, side action/Run, Jump/Fall, Sword S1/S2 (A/B) và S3 fixture, Bow draw/release S1/S2 ABC/ABA/AAA và S3 fixture, Back↔Hand, Hit/reuse và pop/fall→shadow. Land dùng lại trước; turn/draw-sheathe strip và stance chân riêng chỉ nếu thiếu readability. Giữ cùng action clock/hit contract, không AnimationEvent damage.
-3. Kiểm raster modular + offset trên cùng mẫu: 3/4 Idle→Run, chạy→Idle cùng facing ngay/delay, focus-only idle, recovery→idle và Execute S2 liên tiếp; quay đầu/chạy ngược action/air theo policy hiện hành. Đổi Sword/Bow, áo/quần, gear swap giữa action nếu gameplay cho phép; ghi delta pose thật chứ không chỉ xem một outfit vừa khít. Tối thiểu kiểm Default Upper Set + Default Lower Set, Upper A + Default Lower Set, Default Upper Set + Lower A, Upper A + Lower A, Upper A + Lower B, Upper B + Lower A và Upper B + Lower B; A/B là Visual Set fixtures, không slot names; thiếu B thì ghi coverage chưa đủ, chưa khóa reuse/budget.
+3. Kiểm raster/offset trên cùng mẫu: 3/4 Idle → Run, chạy → Idle ngay/có delay, focus-only idle, recovery → idle và Execute S2 liên tiếp. Kiểm quay đầu, chạy ngược action và air theo gameplay. Đổi vũ khí và Giáp khi gameplay cho phép, ghi delta pose và giữ chung phase.
 4. Xuất alpha cell cố định; import/slice/pivot và socket theo [pipeline](#art-integration). Kiểm hai hướng và transitions Idle→Run, Run→Jump, Jump→Fall, Idle/Run→Attack: cổ/head, eo/hip, tay/string/nock, vạt/tay áo không gap hoặc trượt. Stowed/Back→Active/Grip→Stowed/Back cùng Master Pose Schema cho Sword/Bow, không đổi character proportions theo weapon. Kiểm carry/canvas, clipping/ghost, mirror/correction không đảo sai tay/bao, pixel jitter/foot pivot và mốc hit/release ở camera thật; equipment vẫn đúng khi tắt skill VFX.
 5. Player death: authority→pop/fall→shadow, hide gear, duplicate/late/stale event, revive/map reset; camera/dead state/focus không theo offset visual. Online timing xác minh sau G-N, không local fixture pass thay evidence mạng; P06 mob giữ nguyên.
 6. Manifest dự kiến đủ tám state/26 Logical Timeline Samples theo direction hiện hành, ghi cả ô chưa dựng và unique/reused sprite, socket-only/VFX-only/optional pose; subset/placeholder không chứng minh reuse của ô chưa thử. Đo giờ tạo/sửa/export/socket/import/QA/rework và ảnh loại. Kết luận cách tích hợp Unity, reuse, facing/carry, effort/outfit, visual consistency và review mapping/reuse trong 26 Logical Timeline Samples (A01/A02/A12/A17) trước nhân catalog. Chỉ đánh dấu pass khi có asset/runtime evidence.
@@ -1321,7 +1294,7 @@ Mẫu tiếp theo dùng project hiện có và runtime fixture đúng gate khi �
 
 Mỗi export có stable asset ID, source path và revision. Sửa source rồi export đè đúng file; retain `.meta` khi rename/move. Sheet layout đổi thì kiểm lại slice refs, không chỉ tên PNG. Font/license và file gốc của asset ngoài được giữ cùng nguồn.
 
-**Master Pose Schema / visual manifest — presentation only, exact fields OPEN:** `PoseKey` và schema revision; timeline sample/profile→PoseKeys mapping với duration/phase riêng; character root/origin, feet/ground, head, upper-body, hip/lower-body anchors; hand/grip, back weapon socket; Visual Set→Pose Fragment→raster refs/optional Render Slices, local offsets và optional rotation/flip/correction/order metadata.
+**Master Pose Schema / visual manifest — presentation only, exact fields OPEN:** `PoseKey` và schema revision; timeline sample/profile→PoseKeys mapping với duration/phase riêng; character root/origin, feet/ground, head, shoulder/hip anchors; hand/grip, back weapon socket; Visual Set→Pose Fragment→raster refs/optional Render Slices, local offsets và optional rotation/flip/correction/order metadata.
 
 Muzzle/nock/Tip/VFX anchors thêm khi cần. Artist và runtime dùng cùng convention; nhiều samples dùng cùng PoseKey và nhiều PoseKeys reuse spriteRef đã kiểm là hợp lệ. Không có damage, MP, range, cooldown, gameplay hitbox hoặc quyền đổi hit moment trong manifest.
 
@@ -1337,7 +1310,7 @@ Mirror cả điểm/hình đúng một lần ở VisualRoot. P01/P02 kiểm tay 
 
 [Chuẩn art](#approved-art-direction) sở hữu tỷ lệ, chất nét và reference; không mở lại việc chọn style ở mỗi lô. Palette cụ thể/motif mới review trong cùng phong cách, không cần khóa HEX/số màu toàn game.
 
-- Character/gear/mob: so cạnh mẫu ở cùng scale; đầu/mặt đọc rõ, áo/quần ghép sạch, tay nắm/vũ khí không mất dáng khi đổi pose. Quái đủ lực và phù hợp world, không làm cute hơn mẫu đã chọn.
+- Character/gear/mob: so cạnh mẫu ở cùng scale; đầu/mặt đọc rõ, đầu và thân ghép sạch, tay nắm/vũ khí không mất dáng khi đổi pose. Quái đủ lực và phù hợp world, không làm cute hơn mẫu đã chọn.
 - Environment: cùng độ chi tiết/mảng sáng tối; lane/edge đứng được rõ, nền giảm contrast, foreground không che actor/telegraph. Solid và one-way khác shape, không chỉ màu.
 - Combat: Kiếm ấm/Cung lạnh/Linh tím kèm cue hình; cast theo người, projectile theo đường phát, impact/status theo actual target. Cung Fly có thể bắn chéo xuống đất; không tự nâng quái lên, không bê bục minh hoạ vào map. VFX hết sau hit được nhưng đuôi pose không thu tay trước khi kết thúc động tác; không kéo action/damage clock để khớp clip.
 - UI: kit/panel nhất quán với world, font Việt đọc được; giữ thông tin focus/disabled/error/rarity, không bake text động vào tranh.
@@ -1380,7 +1353,7 @@ Dùng số đo và thời hạn đồ án để ưu tiên tự vẽ/sửa tay, g
 
 Options/trade-off visual tại [Art decisions](#art-open-decisions); gameplay/runtime/persistence ở semantic owner theo [index](../README.md#open-decision-index). Ma trận thử thuộc [Kiểm thử và cân bằng](../04-production/playtest-and-balance.md#art-validation).
 
-A01/A02/A14 chi phối pose/modular và công; A03 giữ tám ô và các slot stat/icon-only; A04/A05/A06 liên quan concept/timing/Cung; A07 Dummy; A08/A15 death/corpse/loot; A09/A10 terrain/route/LoS và tham số Return còn probe, roster đánh xa đã chốt; A11/A13 online/Character Select; A12 camera; A16 Boss; A17 accounting. CURRENT/DEFERRED do Roadmap sở hữu.
+A01/A02/A14 chi phối pose/modular và công; A03 giữ sáu ô và các slot stat/icon-only; A04/A05/A06 liên quan concept/timing/Cung; A07 Dummy; A08/A15 death/corpse/loot; A09/A10 terrain/route/LoS và tham số Return còn probe, roster đánh xa đã chốt; A11/A13 online/Character Select; A12 camera; A16 Boss; A17 accounting. CURRENT/DEFERRED do Roadmap sở hữu.
 
 Phong cách và raster theo pose đã duyệt; chưa probe không biến count/import/camera thành nghiệm thu; mốc gameplay hiện hành đọc design owner.
 
@@ -1400,23 +1373,19 @@ Các giả định, phép cộng và giới hạn dưới đây là kịch bản
 
 ### Player: pose reuse matrix và effort — PROPOSAL
 
-| Nhóm pose / kiểm | Head Visual Set | Upper Visual Set hoặc Default Upper Set | Lower Visual Set hoặc Default Lower Set | Weapon Visual Set |
-| --- | --- | --- | --- | --- |
-| Idle Left/Right 3/4 | Reuse theo góc + head offset/correction | Silhouette 3/4 đúng neckline/waist | Stance/feet khớp hip | Back/Hand silhouette theo phase |
-| Run / Jump / Fall | Reuse khi góc khớp | Tay/vai/torso theo Master Pose Schema, reuse hoặc redraw khi cần | Chân/contact/apex theo cùng sample | Socket/offset theo pose, không ảnh mới cho từng ô |
-| Sword / Bow action | Đầu/neck đúng action facing | Swing/draw fragment gồm arms/hands, class profile chung giữa outfits | Reuse locomotion/stance nếu compatible; correction khi probe cần | Hand/Back; angle/shape variant chỉ khi chất lượng cần |
-| Hit / recovery | Offset/correction đúng phase | Không restart action khi flash; dùng pose hợp lệ | Giữ locomotion/contact phù hợp | Theo action/weapon snapshot |
-| Player death transition / shadow | Reuse transition rồi hide | Reuse transition rồi hide; không outfit corpse | Reuse transition rồi hide | Hide khi vào shared shadow |
+| Nhóm pose / kiểm | Head Visual Set | Body Visual Set (Võ Phục hoặc Giáp) | Weapon Visual Set |
+| --- | --- | --- | --- |
+| Idle Left/Right 3/4 | Góc + head offset | Silhouette 3/4, cổ, stance và chân chạm đất | Back/Hand theo phase |
+| Run / Jump / Fall | Reuse khi góc khớp | Dáng tay, chân, chuyển trọng tâm và contact | Socket/offset theo pose |
+| Sword / Bow action | Đầu/cổ theo action facing | Full-body swing/draw và chồng lớp tay | Hand/Back và hình góc |
+| Hit / recovery | Offset/correction đúng phase | Giữ phase và pose hợp lệ | Theo action/weapon snapshot |
+| Player death transition / shadow | Reuse transition rồi hide | Reuse transition rồi hide | Hide khi vào shared shadow |
 
-**Raster budget OPEN:** sau P01/P02/P03 và effort P15 mới quyết số rasters trong từng Upper/Lower/Head Visual Set và defaults, weapon angle/shape/carry variants và pose nào reuse/mirror/correction. **26 Logical Timeline Samples LOCKED** là coverage timeline; có thể reuse cùng sprite, đổi offset/hold, reuse head/lower qua action hoặc socket transform.
-
-Không suy ra mỗi item cần 26 unique sprites và không đặt count từ theoretical matrix.
+**Raster budget OPEN:** sau P01/P02/P03 và effort P15 mới quyết số raster trong từng Head/Body/Weapon Visual Set, pose nào reuse và correction nào cần. 26 Logical Timeline Samples là coverage timeline.
 
 **Công =** author Master Pose Schema + Pose Template Sheet + tạo/sửa Pose Fragments từng Visual Set + export/slice + anchors/socket/order/import + integration/QA/rework. Pose Template Sheet không phải một bộ body rasters runtime cần cộng thêm. Manifest kê ảnh thực mới/reuse/render slices và correction; một slice tăng setup/QA dù dùng cùng nguồn.
 
-Đổi Kiếm/Cung band không redraw Upper/Lower; không author `Class × Armor × Pants × Weapon × Timeline Sample` full sprites. Tỷ lệ theo mẫu đã duyệt; raster counts/corrections và effort chốt sau Unity sample, không claim reuse 100% hoặc tiết kiệm một tỷ lệ cố định.
-
-13 gear Visual Set bindings (4 Sword +3 Bow +3 Armor +3 Pants) và hai default outfit sets mô tả catalog binding, không phải thêm gameplay items; Head Visual Set và shared shadow là visual roles riêng, Master Pose Schema là contract dữ liệu và Pose Template Sheet là reference authoring. Những bindings này không là renderer count, atlas count hay unique raster budget.
+Bảy vũ khí (4 Kiếm + 3 Cung) và ba bộ Giáp có 10 visual bindings. Võ Phục là default Body Visual Set. Các bộ thân chia sẻ schema và socket với các vũ khí đã kiểm.
 
 <a id="family-scenarios"></a>
 
@@ -1436,7 +1405,7 @@ Không suy ra mỗi item cần 26 unique sprites và không đặt count từ th
 | Full structural assets | Danh mục cần review: forge station, broken/quest seals, Huyền Môn, Boss landmark | Ba seal anchors dùng một motif, back/front slice; waterfall ở nhóm riêng | Chốt mỗi landmark sau blockout; không tự áp một asset độc nhất mỗi map |
 | Background/decoration | 3 environment families; hub reuse | Palette/crop/clusters, props dùng lại nhiều roots | Số silhouette/prop phải từ blockout+camera; chưa derive được tổng nên không đoán |
 | Animated environment | Thác12 ô; nếu dùng: flow4, ripple 3–4; puddle2 static, leaf 1–2, puff 1, flame 4 | Flame Burn dùng chung khi phù hợp; puff/dust dùng lại | Không cộng flame/texture hai lần vào tổng; cần manifest shared refs |
-| Items/icons | Base 55 physical trước quest collection +Q2:1 đã duyệt→56; thêm candidate6 collection→62, không final catalog/bitmap count | Food status reuse, rarity/+n overlay; collection icons reuse motif/vải/sigil | Motif mới/clean crop/tier accent phải ghi riêng; không mỗi binding một tranh hoàn toàn mới |
+| Items/icons | 49 physical trước quest collection + Q2: 1 → 50; thêm 6 collection candidates → 56, không final catalog/bitmap count | Food status reuse, rarity/+n overlay; collection icons reuse motif/vải/sigil | Motif mới/clean crop/tier accent phải ghi riêng; không mỗi binding một tranh hoàn toàn mới |
 | Common UI | 21 primitives/chức năng các mục liên quan | Panel/button/slot compose; nhiều states tint/mask/text | Layout/bindings/font/focus/pending/error; screen-specific art chỉ phần thật cần |
 | Map content placement | 8 roots/5 farm maps; số pocket/slot mới OPEN/TUNABLE | Stable quest/source IDs theo World owner | Re-author nhánh/nhiều tầng/cụm độc lập, colliders/exit/safe strips/Boss exclusion; reuse art vẫn tốn công editor/QA |
 
@@ -1452,9 +1421,7 @@ Tổng sprite VFX chỉ chốt sau manifest xác định shared textures và tec
 
 Ghi cả lần sửa Bow và Death thất bại; không dùng lần recolor nhanh nhất làm tốc độ vẽ toàn bộ Boss. Chưa có asset/slice nên **không có căn cứ chốt tổng giờ**.
 
-Ma trận QA tối thiểu: mỗi Upper Visual Set bind từ Armor với Sword Attack và Bow draw/Skill; mỗi Lower Visual Set bind từ Pants với Idle 3/4 Left/Right, Run/Jump/Fall và player death reuse→hide; cả 7 weapon với Attack, 6 weapon class với Skill, ở hai hướng; một số mix-band mặc chéo và default/unequip.
-
-Nếu kiểm toàn bộ: 4 Upper Sets (ba Áo + default)×4 Lower Sets (ba Quần + default)×7 Weapon Sets=112 visual combinations trước hướng/pose, nhưng không vẽ 112 rigs. Kiểm theo part/contact và ca mix-band rủi ro, không giả bỏ integration nhờ reuse.
+Ma trận QA tối thiểu: Võ Phục và ba Giáp với Sword Attack/Bow draw/Skill, Idle 3/4 hai hướng, Run/Jump/Fall, swap/unequip và death. Bảy weapon bindings kiểm Attack, sáu vũ khí phái kiểm Skill. Ưu tiên ca khác biệt grip, tay foreground, vạt áo và đổi bộ giữa phase.
 
 <a id="huyền-lộ--phân-tích-art-hình-ảnh-và-production"></a>
 <a id="working-spec-end"></a>
@@ -1475,7 +1442,7 @@ Food HUD đọc được icon/state/duration, gần hết/expiry và reason thi�
 
 Accepted Potion result của Game Server cập nhật HP/MP/HUD và heal/MP VFX ngay trên server timeline, không đợi PostgreSQL ACK. Reject không hiện heal. Durable pending chỉ là trạng thái đồng bộ; ACK không phát effect lần hai. Loot/reward/upgrade/escrow success vẫn theo durable receipt. Xem [Potion ordering](../02-technical/gameplay-runtime.md#potion-ordering).
 
-**RPG navigation — chức năng giữ, shell còn PROPOSAL:** Hành trang, Trang bị (tám slot + preview), Thuộc tính (STR/VIT/INT/AGI/unspent), Thông số (HP/MP/ATK/DEF/ACC/EVA/Crit/MoveSpeed/Class/Lv/EXP), Kỹ năng và Nhiệm vụ đều phải dùng được bằng keyboard. Nếu dùng shell chung, Tab/Shift+Tab đổi view; Navigate chọn ô/action, Confirm xác nhận, Back lùi. Mouse gọi cùng commands/validation. Slot weapon trống mở bag lọc Vũ khí; Store/Take chỉ tại kho, Buy/Sell chỉ tại shop. Exact layout và physical menu key còn OPEN, không khóa I/C/Q.
+**RPG navigation — chức năng giữ, shell còn PROPOSAL:** Hành trang, Trang bị (sáu ô chia đều hai bên preview), Thuộc tính (STR/VIT/INT/AGI/unspent), Thông số (HP/MP/ATK/DEF/ACC/EVA/Crit/MoveSpeed/Class/Lv/EXP), Kỹ năng và Nhiệm vụ đều phải dùng được bằng keyboard. Nếu dùng shell chung, Tab/Shift+Tab đổi view; Navigate chọn ô/action, Confirm xác nhận, Back lùi. Mouse gọi cùng commands/validation. Slot weapon trống mở bag lọc Vũ khí; Store/Take chỉ tại kho, Buy/Sell chỉ tại shop. Exact layout và physical menu key còn OPEN, không khóa I/C/Q.
 
 Thuật ngữ character art theo [glossary owner](#character-art-terminology): Logical Timeline Sample là mốc timeline, PoseKey là visual pose ID, Pose Fragment là representation được resolve trong Visual Set, raster là ảnh pixel. Từ `frame` vẫn dùng khi thực sự chỉ render frame, raster animation frame hoặc timing kỹ thuật khác.
 
@@ -1509,7 +1476,7 @@ Inventory60/60, quantity picker và total Buy/Sell; Split quantity+empty-slot, S
 
 Equipment details gọn ReqLv/Class với unmet đỏ nhẹ, stats dễ đọc/modest colors; comparison compact optional, không mặc định delta kép mọi stat.
 
-Composition theo [Master Pose Schema](#master-pose): Head Visual Set + Upper Visual Set + Lower Visual Set + Weapon Visual Set; Q3 Quần/Q4 Áo visible, Boots/Ring/Necklace/JadeCharm/SpiritSeal stat/icon; LeftRight/Idle3/4/RunJumpFallSide/AttackSide, Back/Hand, **26 Logical Timeline Samples LOCKED**. Không đổi one-main-action/VFX, SwordS2 dùng nguồn46 theo [bảng hình đã chọn](#six-skill-visual), BowS2 one release/ABC-ABA-AAA. Updated icon accounting là conditional bindings6, không6 bitmap mới và material Q11 exact vẫn OPEN.
+Composition theo [Master Pose Schema](#master-pose): Head Visual Set + Body Visual Set + Weapon Visual Set; Q4 đổi Võ Phục sang Hắc Giáp khi mặc, Ring/Necklace/JadeCharm/SpiritSeal stat/icon; LeftRight/Idle3/4/RunJumpFallSide/AttackSide, Back/Hand, **26 Logical Timeline Samples LOCKED**. Không đổi one-main-action/VFX, SwordS2 dùng nguồn46 theo [bảng hình đã chọn](#six-skill-visual), BowS2 one release/ABC-ABA-AAA. Updated icon accounting là conditional bindings6, không6 bitmap mới và material Q11 exact vẫn OPEN.
 
 **Arena revision5 —2026-11-30:** Bỏng1013–1016 dùng bản density1 khớp atlasclient rồi upscale3×nearest vì ba ảnh density3 nguồn có nền đục sai alpha; Small290 giữdensity3 và fitting nhỏ hơn. CungS2 chuyển cả channel tinh thể/nổ xuống actual landed targets, caster chỉ giữ bow/charge riêng. SourceVFX giữ accepted origin/facing qua locomotion, không mirror với hướng chạy sau lock. Linh dùng HPbar lớn hơn và ornament1082/1084 nhẹ ở chân; reuse art không thêm status gameplay. Revision6 ghép nhà gỗ/cửa nan/mái ngói mộc bằng kit1, sàn mỏng treo dây leo theo Suối Akagi bằng kit2 và cầu phủ kín hai bờ sông có trụ theo Làng Chài; bậc đất đặc sát bờ. MapArena duy nhất126u,27slot. [Nguồn/audit và thông số](../../art-source/probes/combat-arena/nso-audit.md#revision5--ảnh-nguồn-khóa-action-và-sân-mở-rộng).
 

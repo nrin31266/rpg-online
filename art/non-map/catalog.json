@@ -485,7 +485,7 @@
     {
       "group": "ui_kit",
       "file": "ui/kit.png",
-      "status": "Artwork selected by owner 2026-11-30; not imported; native UI cleanup/scale acceptance pending",
+      "status": "Original artwork retained as a style reference; all export sprites use the three repainted HD masters",
       "size_px": [
         1536,
         1024
@@ -493,19 +493,54 @@
       "sha256": "a3d42af66de22561b0657e35f895495ac98b07157f663fcd1e7f6113b2064c86",
       "prompt": "source/prompts/ui_kit_five.txt",
       "alpha": "RGBA; partial alpha present; binary-alpha/pixel cleanup not performed",
-      "coverage": "Reusable kit for 21 semantic UI functions. Five non-clothing equipment glyphs: Weapon, JadeCharm, SpiritSeal, Ring, Necklace; Armor/Pants/Boots omitted. Slicing, text, layout, focus and runtime states pending.",
-      "omitted_equipment_glyphs": [
-        "Armor",
-        "Pants",
-        "Boots"
-      ],
-      "equipment_glyphs": [
+      "coverage": "59 authored sprites for 21 UI functions, generated from the three HD sheets",
+      "master_equipment_glyphs": [
         "Weapon",
         "JadeCharm",
         "SpiritSeal",
         "Ring",
         "Necklace"
-      ]
+      ],
+      "export_manifest": "ui/manifest.json",
+      "export_preview": "ui/preview.png",
+      "repaint": {
+        "generator": "built-in image_gen.imagegen",
+        "model_seed": "not provided",
+        "assigned_call_ceiling": 4,
+        "completed_requests": 3,
+        "reviewer": "Project owner, review pending",
+        "reference": "ui/kit.png",
+        "previous_glyph_reference_sha256": "69bd290709fd5803757ded388b596cc3cf9c5140a5b5440bcbef39c4efd4fa43",
+        "masters": [
+          {
+            "file": "ui/frames-hd.png",
+            "size_px": [
+              1536,
+              1024
+            ],
+            "sha256": "00e26c006c48b812199d3c6286a2fffb844d518331bbf312b0cd646c2685c58a",
+            "prompt": "source/prompts/ui_kit_frames_hd.txt"
+          },
+          {
+            "file": "ui/slots-hd.png",
+            "size_px": [
+              1774,
+              887
+            ],
+            "sha256": "71aa926787ccb817d734b8cdfb9826ea79d52b9a6b2dcc04504ef15d45ed328d",
+            "prompt": "source/prompts/ui_kit_slots_hd.txt"
+          },
+          {
+            "file": "ui/glyphs-hd.png",
+            "size_px": [
+              1261,
+              1247
+            ],
+            "sha256": "2fe8bfcbf0ea821891d211e259e382cd8d3b808df17bca568b9c6e8173c9f8b2",
+            "prompt": "source/prompts/ui_kit_glyphs_hd.txt"
+          }
+        ]
+      }
     },
     {
       "group": "npc_props",
@@ -804,18 +839,7 @@
       ]
     }
   ],
-  "deferred_equipment": [
-    "Thanh Phong Y",
-    "Thanh Phong Khố",
-    "Thanh Phong Ngoa",
-    "Lăng Vân Bào",
-    "Lăng Vân Khố",
-    "Lăng Vân Ngoa",
-    "Huyền Ấn Pháp Y",
-    "Huyền Ấn Khố",
-    "Huyền Ấn Ngoa"
-  ],
-  "active_physical_icon_count": 47,
+  "active_physical_icon_count": 50,
   "quest_visual_study_count": 6,
   "npc_idle": {
     "config": "npc/idle.json",
@@ -833,7 +857,7 @@
     "rejected_attempts": "Rigid upper-block shift and AI pose-pair redraw removed at user request"
   },
   "coverage_review": {
-    "P0_physical_icons": 47,
+    "P0_physical_icons": 50,
     "quest_visual_studies": 6,
     "P1_travel_studies": 2,
     "skill_passive_status_currency_icons": 15,
@@ -841,48 +865,42 @@
     "NPC_native_pose_exports": 14,
     "NPC_prop_drawings": 12,
     "feedback_primitives": 8,
-    "UI": "21 semantic functions covered by common source parts/reuse; five non-clothing slot glyphs; not implemented UI",
+    "UI": "59 export sprites from three redrawn HD sheets; no Unity import",
     "exclusions": [
       "Player art",
       "Existing mobs",
       "Boss",
-      "Map/terrain/buildings",
-      "Armor/Pants/Boots and new player outfits",
-      "Three clothing equipment glyphs removed from UI kit"
+      "Map/terrain/buildings"
     ],
     "not_done": [
       "Unity import/compile/runtime acceptance",
-      "UI implementation and final slicing/typography",
+      "UI implementation, typography and in-game readability",
       "Final Q11 names/IDs/placements",
       "Optional NPC work/gesture loops",
-      "Exact stats/prices/Tinh Hoa for two approved new slots"
+      "Playtest gear stats and Tinh Hoa; finalize JadeCharm/SpiritSeal prices"
     ],
-    "full_target_physical_bindings_with_Q2": 56,
-    "deferred_clothing_icons": 9
+    "full_target_physical_bindings_with_Q2": 50
   },
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "retained_prompts": 10,
   "generation_history": "22 imagegen calls in this task; rejected intermediates and their obsolete prompts removed at user request. Kept prompts are exact submitted text, not current design requirements. Five-category overview and its prompt removed after approval to avoid duplicate choices.",
   "equipment_target": {
     "slots": [
       "Weapon",
       "Armor",
-      "Pants",
-      "Boots",
       "Ring",
       "Necklace",
       "JadeCharm",
       "SpiritSeal"
     ],
     "approved_new_roles": {
-      "JadeCharm": "HP/DEF; stat/icon only",
-      "SpiritSeal": "MP/ACC; stat/icon only"
+      "JadeCharm": "HP/MP/DEF; favors HP; stat/icon only",
+      "SpiritSeal": "HP/MP/ACC; favors MP and ACC; stat/icon only"
     },
-    "tuning": "Exact stats, prices and Tinh Hoa OPEN; no production runtime implementation",
-    "regular_templates": 27,
-    "with_novice_weapon": 28,
-    "current_equipment_art": 19,
-    "deferred_clothing_art": 9
+    "tuning": "Base stats and Tinh Hoa are playtest baselines in the Items design; JadeCharm/SpiritSeal prices OPEN; no production runtime implementation",
+    "regular_templates": 21,
+    "with_novice_weapon": 22,
+    "current_equipment_art": 22
   },
   "icon_exports": {
     "index": "icons.json",
@@ -895,33 +913,21 @@
   },
   "supplemental_clothing_art": {
     "date": "2026-11-30",
-    "status": "Selected inventory artwork; source/crops only, no Unity import or gameplay bindings",
+    "status": "Three selected armor icons; no Unity import or runtime IDs",
     "manifest": "items/clothing/manifest.json",
     "index": "items/clothing/README.md",
-    "count": 9,
-    "armor_boot_count": 6,
-    "belt_count": 3,
-    "builder": "Lossless crop rectangles recorded in manifest; separate from tools/export_icons.py legacy 70-icon export",
+    "count": 3,
+    "builder": "Crop rectangles recorded in manifest; tools/normalize_icons.py exports square slots",
     "sources": [
       {
-        "file": "source/clothing-icons.png",
+        "file": "source/armor-icons.png",
         "size_px": [
           1254,
-          836
+          470
         ],
-        "sha256": "305857a7ad4b408d3d14b40d651193a31ae97f68b9c1c5b995c70783ba3e49f0",
-        "count": 6,
-        "prompt": "source/prompts/clothing-icons.txt"
-      },
-      {
-        "file": "source/belts.png",
-        "size_px": [
-          2172,
-          724
-        ],
-        "sha256": "f3177b9d01016d39fd1396084298a6e77c049eda9d9a74720de409a2dd8ec401",
+        "sha256": "c99a4ec0f3210559f6944ac67c3dd5c60129491ac2fecd52e0ad2d127d8ee45e",
         "count": 3,
-        "prompt": "source/prompts/belts.txt"
+        "prompt": "source/prompts/clothing-icons.txt"
       }
     ]
   },
@@ -931,7 +937,7 @@
       256
     ],
     "content_limit": 224,
-    "count": 79,
+    "count": 73,
     "builder": "tools/normalize_icons.py",
     "preview": "items/slot-preview.png",
     "source_policy": "Fit from master crop, uniform scale, center visible alpha, original master hashes unchanged"

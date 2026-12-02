@@ -27,4 +27,4 @@ GIF cả bốn bộ dùng cùng timeline, có kiểm duration sau khi Pillow g�
 
 Độ hở chân chạy lần lượt **0,1,0,6,0 px**, khớp nhấc chân của tham khảo NSO; P05 có pha bay. Giữ pixel giày/đế/viền gốc. Kiếm đeo lúc chạy dùng đường XY nguồn; bỏ cộng thêm độ nhấc hông lần nữa. Idle vẫn theo socket cổ, cung đeo theo cổ; vũ khí action theo grip/string, tay trước được đè lại sau vũ khí khi cần. [Công thức ráp và lớp](../vo-phuc/README.md#công-thức-ráp) là hướng dẫn cho bộ sau.
 
-Đây là bộ full-body và kiểm PNG/GIF local. Chưa chứng minh phối Upper/Lower, camera/import/sorting/transition trong Unity hoặc cảm giác điều khiển thật. Vũ khí/VFX NSO chỉ mượn cho demo; quyền phát hành chưa xác minh.
+Đây là kiểm PNG/GIF local của bốn bộ thân hoàn chỉnh. Việc đổi Giáp, camera/import/sorting/transition và cảm giác điều khiển còn chờ kiểm trong Unity. Vũ khí/VFX NSO chỉ mượn cho demo; quyền phát hành chưa xác minh.

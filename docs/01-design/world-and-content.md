@@ -268,7 +268,7 @@ Kit công trình tái dùng cột, dầm, sàn, cầu, ban công, tường, mái
 
 **HomeRegion / WalkRegion:** HomeRegion là vùng hoạt động gốc của cụm; WalkRegion/SurfaceId là địa hình quái được phép đi, có HomeSpan khi cần. Ground mob tuần tra trong vùng đã author, gặp mép không có nền nối thì quay đầu, không tự rơi/nhảy/drop hoặc tìm đường nhiều tầng. Hai bậc chỉ nối được với AI nếu có đường đất trực giao liên tục thật; route player phải jump/drop không tự là route quái.
 
-Passive aggro ưu tiên mục tiêu local có đường tiếp cận hoặc nằm trong vùng đánh xa hợp lệ. **Tuning sân thử do nhóm trưởng chốt2026-11-12:** Majo thu hẹp tự bắt mục tiêu quái đất về cùng nền và vùng home, interval3s để quan sát đàn; hostile hit/group wake vẫn cho đánh xa khi hợp lệ. Giá trị/bố trí và giới hạn local theo [room owner](../04-production/character-bamboo-probe.md#majo-combat-probe), chưa áp nhịp này thành balance production cho mọi identity.
+Passive aggro ưu tiên mục tiêu local có đường tiếp cận hoặc nằm trong vùng đánh xa hợp lệ. **Tuning mẫu gameplay chuẩn:** quái đất ưu tiên giữ cùng tầng/vùng home, đánh theo nhịp ổn định; hostile hit/group wake vẫn cho đánh xa khi hợp lệ. Giá trị/bố trí và giới hạn local theo [Mẫu gameplay chuẩn Unity](../04-production/gameplay-template.md), chưa áp cố định thành balance production cho mọi map về sau.
 
 Bị đánh ngoài passive aggro vẫn tạo threat/wake; báo động chỉ cùng SpawnGroup, không lan recursively sang group bên cạnh.
 

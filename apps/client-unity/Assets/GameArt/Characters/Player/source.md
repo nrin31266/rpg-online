@@ -19,7 +19,7 @@ Trạng thái: imported và kiểm riêng tám composition Idle; chưa nghiệm 
 
 ## Task2 — bộ chọn ngoại hình DEV
 
-Bốn bộ Võ Phục/Hắc Giáp/Kim Long/Xích Diệm, ba đầu H01/H04/H05 tại mốc Task2, chỉ import PNG được dùng bởi Idle/Run/Jump/Fall. Catalog `BambooProbeAppearances.asset` giữ sprite refs và top-left offsets từ metadata/canonical `source/build.py`; không là catalog progression hoặc modular Armor/Pants. Một clock trong presenter, không nhân clip/controller theo tổ hợp; đổi bộ/đầu/carry không restart phase.432 render192×192 (4 bộ×3 đầu×9 pose×2 carry×2 hướng) khớp pixel với atlas/metadata nguồn. Không generation hoặc thay pixel.
+Bốn bộ Võ Phục/Hắc Giáp/Kim Long/Xích Diệm, ba đầu H01/H04/H05 tại mốc Task2, chỉ import PNG được dùng bởi Idle/Run/Jump/Fall. Catalog `BambooProbeAppearances.asset` giữ sprite refs và top-left offsets từ metadata của `source/build.py`. Quy tắc trang bị và đổi cả bộ thân nằm ở [Art](../../../../../../docs/03-art/art-and-visual-production.md#character-visual-binding). Một clock trong presenter, không nhân clip/controller theo tổ hợp; đổi bộ/đầu/carry không restart phase. 432 render192×192 (4 bộ×3 đầu×9 pose×2 carry×2 hướng) khớp pixel với atlas/metadata nguồn. Không generation hoặc thay pixel.
 
 Các PNG thêm dưới đây giữ nguyên byte; master nằm trong `art/characters/player/`. Body/front còn lại dùng `atlas.json` revision cùng thư mục; anchor đầu revision10. Tình trạng quyền/borrowed-demo và người review theo record trên.
 

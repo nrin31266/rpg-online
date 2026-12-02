@@ -106,7 +106,7 @@ Nhân vật, skill, mob và map của các đợt trước vẫn ở [trang tham
 
 Yêu cầu bản PC là khung rộng, chọn món trong túi/rương/shop hoặc trang bị đang đeo thì xem panel thông tin liền bên phải; nâng cấp/chuyển cường hóa đổi thông tin theo ô được chọn. Đây là hướng UX của game mình, **không được sửa ảnh nguồn rồi gọi đó là bố cục NSO**. Chưa có bản thiết kế PC cuối cùng được duyệt trong phase này; xem [owner Art/UI](../../../../docs/03-art/art-and-visual-production.md#common-ui-kit-và-các-view).
 
-Huyền Lộ giữ ba ô chiêu, sáu slot trang bị, Hành trang 60 ô/Rương 40 ô và Vàng. Năm skill, 16 slot, xu/yên/lượng, tên/phái/luật nâng cấp NSO trên ảnh là dữ liệu đối chiếu. Chọn/xem không tự dùng, đeo, bán hoặc tiêu đồ; kết quả online phải theo [kỹ thuật UI dùng chung](../../../../docs/02-technical/gameplay-runtime.md#shared-item-ui).
+Huyền Lộ giữ ba ô chiêu, sáu ô trang bị, Hành trang 60 ô/Rương 40 ô và Vàng. Năm skill, 16 slot, xu/yên/lượng, tên/phái/luật nâng cấp NSO trên ảnh là dữ liệu đối chiếu. Chọn/xem không tự dùng, đeo, bán hoặc tiêu đồ; kết quả online phải theo [kỹ thuật UI dùng chung](../../../../docs/02-technical/gameplay-runtime.md#shared-item-ui).
 
 ## Nguồn và phạm vi asset
 

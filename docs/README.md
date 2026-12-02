@@ -16,6 +16,7 @@ Bắt đầu từ [tổng quan game](01-design/game-design.md) để hiểu trò
 | Cách triển khai gameplay, vật lý, input và UI trong Unity | [Gameplay Runtime — tiếng Anh](02-technical/gameplay-runtime.md) |
 | Đăng nhập, mạng, lưu dữ liệu và khôi phục phiên | [Online & Persistence — tiếng Anh](02-technical/online-and-persistence.md) |
 | Nghiên cứu tilemap NSO, mặt đứng chồng tầng và nước | [Địa hình nhiều lớp của NSO](04-production/nso-layered-map-research.md) |
+| Mẫu gameplay chuẩn Unity (`Assets/Gameplay/`, điều khiển, chiến đấu, VFX, hiệu năng) | [Mẫu gameplay chuẩn Unity](04-production/gameplay-template.md) |
 | Phong cách, nhân vật, animation, cảnh quan và giao diện | [Mỹ thuật và sản xuất hình ảnh](03-art/art-and-visual-production.md) |
 | Bộ NPC/item/UI đã chốt, icon có tên/mã và skill đã chọn | [Art ngoài map](../art/non-map/README.md) |
 | Việc đang làm, thứ tự triển khai, điều kiện chuyển bước | [Kế hoạch triển khai](04-production/roadmap.md) |
@@ -130,7 +131,7 @@ Tài liệu hiện đủ làm đầu vào cho các phần triển khai nhỏ. Nh
 | Authority | Thành phần có quyền quyết định một loại state/result |
 | Master Pose Schema | Contract pose/anchors dữ liệu dùng chung, không sprite; [Art owner](03-art/art-and-visual-production.md#master-pose) |
 | Pose Template Sheet | Reference sheet artist dùng khi vẽ theo schema; không runtime body layer |
-| Equipment Slot / Visual Channel | Gameplay Weapon/Armor/Pants/Boots/Ring/Necklace/JadeCharm/SpiritSeal / presentation Head/Upper/Lower/Weapon; hai loại khái niệm riêng |
+| Equipment Slot / Visual Channel | Gameplay Weapon/Armor/Ring/Necklace/JadeCharm/SpiritSeal / presentation Head/Body/Weapon; hai loại khái niệm riêng |
 | Visual Set / Pose Fragment / Render Slice | Appearance trên channel / representation theo PoseKey / phần trước-sau tùy chọn; [glossary owner](03-art/art-and-visual-production.md#character-art-terminology) |
 | Logical Timeline Sample / PoseKey / raster | Mốc timeline / visual pose ID / ảnh pixel; 26 samples LOCKED không khóa số PoseKeys/raster |
 | UI icon / character visual | Hai asset roles riêng: biểu diễn item trong UI / fragments ghép actor trong world |

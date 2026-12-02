@@ -58,7 +58,7 @@ Khi C=5, HP nền Cung tại Lv 5/10/17/20 là 160/200/256/280. Công thức nà
 | ACC | 60 + 4 × (L−1) | AGI +6 |
 | EVA | 20 + 2 × (L−1) | AGI +6 |
 | SkillDamageBonus | 1 | INT +0,35%, chỉ direct skill, không basic Tân Lữ / DoT |
-| MoveSpeedMultiplier | 1 | AGI +0,05%; cộng thêm tốc chạy cố định từ Giày (các mục liên quan) |
+| MoveSpeedMultiplier | 1 | AGI +0,05%; cộng thêm tốc chạy cố định từ Giáp (các mục liên quan) |
 
 Bốn thuộc tính hiển thị: **Công Lực (STR), Sinh Lực (VIT), Linh Lực (INT), Thân Pháp (AGI)**. STR tăng sát thương trực tiếp; VIT tăng khả năng sống sót; INT tăng MP và sát thương kỹ năng; AGI tăng chính xác/né tránh, kèm một phần tốc chạy. CritChance nền **5% cho mọi class/Tân Lữ + gear**, CritMultiplier 1,5; nội tại không cộng Crit ngầm.
 
@@ -342,24 +342,24 @@ Corpse eligibility/loot thuộc [Trang bị và kinh tế](items-and-economy.md#
 
 Luồng màn hình P0: Boot/Main Menu → Login tài khoản được cấp → chọn nhân vật → overlay kết nối → map/điểm khôi phục hợp lệ. Nhân vật mới bắt đầu ở Vân Khê Thôn. Không có Register cho player; không cần Loading Scene riêng.
 
-**LOCKED:** Move dùng ←/→, Jump dùng ↑. Chốt2026-12-01 bỏ thao tác xuyên sàn bằng ↓. Sàn một chiều cho nhảy lên từ dưới, đáp từ trên và đi xuống qua mép. Letter keys được giải phóng khỏi movement; A/D/Space/S không còn primary gameplay bindings. Một action Move không cộng đôi tốc độ. Text input/modal giữ input, không để movement/combat lọt qua.
+**LOCKED (Desktop / Template chuẩn 2026-12):** Trên PC (`Assets/Gameplay/`), Move dùng `←/→` hoặc `A/D`, Jump 2 nhịp dùng `↑/W/Space`, lặn nhanh đáy nước dùng `↓/S`. `F/B` mở nhanh Hành trang – Nhân vật. Phím kỹ năng là `3/4/5`, hồi phục/thức ăn là `6/7/R`, đổi mục tiêu là `T`/`Shift+T`. Text input/modal giữ focus, không để movement/combat lọt qua.
 
 Toàn bộ vòng chơi/menu P0 dùng được bằng bàn phím, chuột là cách bổ sung.
 
 | Binding / trạng thái | Semantic action | Hành vi |
 | --- | --- | --- |
-| ← / → — LOCKED | Move | Đi ngang thủ công |
-| ↑ — LOCKED | Jump | Nhảy theo movement state |
-| 1 / 2 / 3 — LOCKED | SelectSkillSlot1 / 2 / 3 | Chỉ chọn kỹ năng; không action/MP/CD/approach |
-| Physical key OPEN; E là TUNABLE test default | PrimaryAction | Một press → một typed intent theo ActiveFocus; combat branch dùng selected skill |
-| Tab / Shift+Tab | CycleTarget | World đổi target cục bộ; trong modal thuộc UI navigation |
-| Phím còn OPEN | QuickHP / QuickMP / Food | Gọi validator dùng consumables; không đổi selected skill |
-| Navigate / Confirm / Back | UI actions | Điều hướng, xác nhận và lùi/đóng theo context |
-| Enter / Esc | Chat / Back hoặc clear theo context | Chat theo các mục liên quan; Esc chỉ xử lý một tầng theo các mục liên quan |
+| `← / →` (`A / D`) | Move | Đi ngang thủ công; mặt nước giữ nguyên tốc, đáy nước giảm tốc theo mặt đứng |
+| `↑ / W / Space` | Jump | Nhảy 2 nhịp theo trạng thái; nhấn ngắn nhảy 1, giữ hoặc bấm lại để nối nhịp 2 |
+| `↓ / S` | WaterSink | Khi đang đi trên mặt nước cho phép chìm nhanh xuống đáy |
+| `3 / 4 / 5` | SelectSkillSlot1 / 2 / 3 | Chọn và kích hoạt kỹ năng theo phái; không lẫn phím UI |
+| `E / Enter` | PrimaryAction | Trong world ưu tiên tương tác NPC đang focus; nếu focus quái thì đánh skill đang chọn. Bên trong modal `E` không lỡ tay submit |
+| `1` | Confirm / QuickMenu | Trong modal xác nhận hành động chính; ngoài world bật/tắt Quick Menu gọn |
+| `2 / Esc` | Back / CloseAll | `2` lùi hoặc đóng modal trên cùng; `Esc` đóng toàn bộ modal đang mở |
+| `T / Shift+T` | CycleTarget | World đổi target cục bộ; nhảy nhẹ trên không giữ focus, mặc định bật ghim bầy (`KeepTargetInPack`) |
+| `6 / 7 / R` | QuickHP / QuickMP / Food | Gọi validator dùng consumables; không đổi selected skill |
+| `F / B` | Inventory / Character | Mở/đóng nhanh bảng Trang bị – Hành trang – Thuộc tính – Kỹ năng |
 
-**PROPOSAL / TUNABLE DEFAULT để thử usability, không LOCK:** E→PrimaryAction, 4/5→QuickHP/QuickMP, R→Food, I→RPG menu. C/Q và các letter khác chưa được gán mechanic mới. Không thêm full remapping P0. Nếu dùng bảng này trong probe, HUD/tutorial phải lấy glyph từ binding thực, không hard-code phím vào quest data.
-
-**Menu bằng bàn phím:** PrimaryAction trên NPC mở root context với action phù hợp được chọn sẵn (nhận/trả quest trước, rồi service). Trong modal: Navigate chọn ô/action, Tab/Shift+Tab đổi lựa chọn/view; Confirm xác nhận; Esc đóng. Move/Jump/SelectSkillSlot/PrimaryAction không lọt thành gameplay khi UI giữ focus. Enter chỉ mở/submit chat khi không có modal khác; Tab ở modal là UI navigation; ở world dùng [CycleTarget](#focus-input). Inventory/equip/learn, shop buy/sell, character/skill tab, rương và revive đều có focus rõ, text/action disabled reason và cùng command validation cho chuột/bàn phím. Không yêu cầu click để hoàn tất quest. Đổi mục tiêu và vòng đời focus theo [các mục liên quan](#focus-input); menu không nhận world CycleTarget.
+**Menu bằng bàn phím:** PrimaryAction trên NPC mở root context với action phù hợp được chọn sẵn (nhận/trả quest trước, rồi service). Trong modal: Navigate chọn ô/action, Tab/Shift+Tab đổi lựa chọn/view; `1` xác nhận; `2` đóng một tầng, `Esc` đóng hết. Move/Jump/SelectSkillSlot/PrimaryAction không lọt thành gameplay khi UI giữ focus. `Enter` tương tác/đánh theo focus ở world và submit khi đang gõ Chat; ở world `T/Shift+T` hoặc `Tab` đổi mục tiêu. Đời sống focus theo [các mục liên quan](#focus-input); bị đánh trúng trên đường chạy hoặc đang ra chiêu chỉ nháy hit flash, không làm khựng/đơ động tác người chơi; chi tiết phím/mẫu xem [Mẫu gameplay chuẩn Unity](../04-production/gameplay-template.md).
 
 **Gate cảm giác di chuyển:** kiểm Stage 1 tap ngắn và Stage 2 extension theo [semantic owner](#movement-direction), coyote chỉ cho start Stage 1, buffer Stage 1 trước landing, tăng/giảm tốc ground/air và tốc rơi. Exact timings/forces là PROBE/TUNABLE trước collider/tỷ lệ/map/mẫu art và playtest.
 
@@ -418,9 +418,9 @@ Performance/capacity chỉ kết luận từ profiling trên build hiện hành;
 
 **Weapon carry/facing:** Idle 3/4 Left/Right và Back↔Hand thuộc [Art probe](../03-art/art-and-visual-production.md#weapon-carry), không đổi CombatFocus/PendingCast, MP/CD, input hoặc action clock; rút/cất không trì hoãn combat execution.
 
-**A14 Action khi nhảy/chạy** — Full pose attack trên không: ít setup nhưng chân lệch; upper action + lower locomotion: reuse tốt nhưng overlap khó; pose riêng: đẹp nhưng tăng cost · Không thêm movement lock để cứu art; thử hành vi được cho phép, thêm đúng pose/track thiếu · P01/P03/P09; khóa movement/jump là gameplay proposal
+**A14 Action khi nhảy/chạy** — Thử dùng full-body attack pose hiện có trên không; thêm pose riêng nếu dáng chân hoặc tay không đọc được · Không thêm movement lock để cứu art; thử hành vi được cho phép, thêm đúng pose/track thiếu · P01/P03/P09; khóa movement/jump là gameplay proposal
 
-**A14** — ART-01 / PHY-01 / BAL-01 · APPROVED giữ gravity/momentum khi cast; Cung S2/S3 được bắn trên không theo chốt2026-11-30. Kiếm S3 đã mở thử trong Arena; pose phối upper/lower cho production còn OPEN; không lock movement để cứu art.
+**A14** — ART-01 / PHY-01 / BAL-01 · APPROVED giữ gravity/momentum khi cast; Cung S2/S3 được bắn trên không theo chốt2026-11-30. Kiếm S3 đã mở thử trong Arena; mapping pose full-body khi đánh trên không cho production còn OPEN; không lock movement để cứu art.
 
 Build không branch cap; không Skill Rank. Movement semantics giữ no ladder/climb, no playable slope và shallow-water effect theo [World terrain](world-and-content.md#terrain-rules).
 

@@ -79,7 +79,7 @@ def main():
         while draw.textlength(name,font=font)>204:name=name[:-2]+'…'
         draw.text((x+8,y+170),name,font=font,fill='white')
     board.save(ROOT/'items/overview.png')
-    lines += ['', '[9 icon áo/giày/thắt lưng](clothing/README.md) · [79 icon trong ô vuông](slot-preview.png).', '', 'Dựng lại bằng `python -B art/non-map/tools/export_icons.py`; luôn đọc master, không resize lặp output.']
+    lines += ['', '[3 icon Giáp](clothing/README.md) · [73 icon trong ô vuông](slot-preview.png).', '', 'Dựng lại bằng `python -B art/non-map/tools/export_icons.py`; luôn đọc master, không resize lặp output.']
     (ROOT/'items/README.md').write_text('\n'.join(lines)+'\n')
     print('PASS: 70 source cell extractions; 47 current items + 6 quest studies + 2 P1 travel + 15 skill/status/currency icons. Unique art IDs and read-back pixels verified.')
 

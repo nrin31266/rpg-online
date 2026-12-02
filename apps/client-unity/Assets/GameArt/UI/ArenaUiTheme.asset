@@ -1,0 +1,118 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a92eb77ddbbe25be4bd1850d4fbeb8e0, type: 3}
+  m_Name: ArenaUiTheme
+  m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.UI.ArenaUiTheme
+  bodyRegular: {fileID: 11400000, guid: c8f49bd85535d4d789dca64f9d784f04, type: 2}
+  bodyMedium: {fileID: 11400000, guid: d608ab16867547093b3684b99959d24a, type: 2}
+  bodyBold: {fileID: 11400000, guid: e6011a8b0309acbfdaa8905a4fe781fe, type: 2}
+  titleBold: {fileID: 11400000, guid: 434c6a0eee00cff7696e9ad27e5aaac9, type: 2}
+  fallbackFont: {fileID: 11400000, guid: 7d4352963268405ed8f1d8a5eb508820, type: 2}
+  hudOutlinedMaterial: {fileID: 2100000, guid: 43cbc8776de2e1811b7d491e14ff8b6e, type: 2}
+  hudMediumOutlinedMaterial: {fileID: 2100000, guid: b4e216426f1b86c45822dc394444e588, type: 2}
+  hudBoldOutlinedMaterial: {fileID: 2100000, guid: 33ffab5e6b608d4e1880177271bda1c4, type: 2}
+  titleOutlinedMaterial: {fileID: 2100000, guid: b66eb6e6dd0bf7fac8c0adf42d9b40a9, type: 2}
+  panelCleanMaterial: {fileID: 2100000, guid: d3ad4a18cf85088a48d174a9298685f3, type: 2}
+  panel: {fileID: 21300000, guid: cb66d07da3804e183aa5d0063dc42833, type: 3}
+  tooltip: {fileID: 21300000, guid: 407eb0cab6d7f2389ac76188cc2e1586, type: 3}
+  tooltipTail: {fileID: 21300000, guid: 836692e21a1b45d10b7b226c3c3aa4ac, type: 3}
+  banner: {fileID: 21300000, guid: 262dca332b75d16a793e13443d1525c9, type: 3}
+  divider: {fileID: 21300000, guid: 2d8bdf556b40a45a08a4958d6ea82da2, type: 3}
+  hudBarBg: {fileID: 21300000, guid: 5cee00172c6604ee298807dc1e96407b, type: 3}
+  hudBarFrame: {fileID: 21300000, guid: 66a53aa236174fd32936115d2b857df9, type: 3}
+  hudSlotBg: {fileID: 21300000, guid: a5c6ae43efead1aaa8c5992ef6e3564f, type: 3}
+  hudSlotFrameOverlay: {fileID: 21300000, guid: 1ff2995716fa2904ea407456c65380be, type: 3}
+  hudPillBg: {fileID: 21300000, guid: c1f91878821c699b2a144508f5381e19, type: 3}
+  hudSubpanel: {fileID: 21300000, guid: c4a3d1e336de683b5b164f4e4948512b, type: 3}
+  hudUtilBtn: {fileID: 21300000, guid: fe554bcb775ced7bf91b7e97de1f6271, type: 3}
+  hudActionSquare: {fileID: 21300000, guid: 1215174be2412e5cba078e7828840374, type: 3}
+  buttonNormal: {fileID: 21300000, guid: 0fa852ca108b619d9babe734129203d3, type: 3}
+  buttonHover: {fileID: 21300000, guid: 5a6e1f7c3929fad5d80f41ac7365fcac, type: 3}
+  buttonPressed: {fileID: 21300000, guid: 1446e9e29c7e6eb4c82b3a0b63d3aeba, type: 3}
+  buttonDisabled: {fileID: 21300000, guid: ee58501715d01b55d8a2e2b79d06913f, type: 3}
+  tabActive: {fileID: 21300000, guid: 7e50901e118ddf827bfc0e54f2bf97b5, type: 3}
+  tabIdle: {fileID: 21300000, guid: 32b5d2d66fb9191778ca9d8652d1ce64, type: 3}
+  scrollTrack: {fileID: 21300000, guid: d200e130e6a54845286c3800b413e104, type: 3}
+  scrollThumb: {fileID: 21300000, guid: f23048f24bed02721bbca1421b4c8baf, type: 3}
+  meterTrack: {fileID: 21300000, guid: 4908929035e344359805d85e2c66f407, type: 3}
+  meterHp: {fileID: 21300000, guid: 3ea702a1093af895e949695381f0c262, type: 3}
+  meterMp: {fileID: 21300000, guid: 683039213ac84e53cbc4bba0703c34b1, type: 3}
+  meterExp: {fileID: 21300000, guid: a078c56b1c501f665a36b0ebef6a0f77, type: 3}
+  meterExpBright: {fileID: 21300000, guid: 43260cec790dfcafdb3dd3aaa9fe3e2c, type: 3}
+  meterMobFire: {fileID: 21300000, guid: 51b979ca0da9afc94a2c3e54c9c8769f, type: 3}
+  meterMobIce: {fileID: 21300000, guid: 939b7627169c5d7b2886f039144be901, type: 3}
+  hudLevelBadge: {fileID: 21300000, guid: 7559ce0549d49685c8ed5e6eb210b9cf, type: 3}
+  keycap: {fileID: 21300000, guid: 8ff0f93faad0e4963a4443c47c0d6340, type: 3}
+  classSword: {fileID: 21300000, guid: 05faa97b095559948a7fcdd625cf4369, type: 3}
+  classBow: {fileID: 21300000, guid: cf7c3cfcd7eb7f92f91d40673c003a00, type: 3}
+  cooldownRing: {fileID: 21300000, guid: b4efe001c7d4f7b0ab3e9d3937b5b135, type: 3}
+  menuIcon: {fileID: 21300000, guid: 05ca127dbdee1b5aa886d02858551625, type: 3}
+  focusAuto: {fileID: 21300000, guid: 942f55fee0e4b7b558aa6aa43cc148ec, type: 3}
+  focusPinned: {fileID: 21300000, guid: a927b8cc1bb2efaf793b7bcf0514bd6b, type: 3}
+  slotItem: {fileID: 21300000, guid: 18f0f8e1070e486eca74e0bd6bae4013, type: 3}
+  slotSkill: {fileID: 21300000, guid: abd5eff09b9625621ac47daaaf6c2f9c, type: 3}
+  slotSelection: {fileID: 21300000, guid: 9bc20a41d13432ba39b38edcf8bc0fcd, type: 3}
+  keyboardFocus: {fileID: 21300000, guid: 79874e7011de37abcb73b2ea21bb2dde, type: 3}
+  arenaFocus: {fileID: 21300000, guid: 29a8a76fa2c4cdb35808def2eb180a1d, type: 3}
+  slotUnavailableOverlay: {fileID: 21300000, guid: 959ec043a3bd21f60b279aa35abc3caa, type: 3}
+  rarityCommon: {fileID: 21300000, guid: c213009651bb7afbe807fa3a48c40e3a, type: 3}
+  rarityUncommon: {fileID: 21300000, guid: 27d7a5df6bf481ef3876264a18712ac9, type: 3}
+  rarityRare: {fileID: 21300000, guid: b67b6831a498e0b12a30126386f2f5e7, type: 3}
+  rarityEpic: {fileID: 21300000, guid: 75e103f277dccd700b1569e7b1e5df99, type: 3}
+  equipWeapon: {fileID: 21300000, guid: 5094bd6b3849a6b78a875fccc18e4f76, type: 3}
+  equipArmor: {fileID: 21300000, guid: 97f5c2f5f0b84b627a1e47564d49e615, type: 3}
+  equipRing: {fileID: 21300000, guid: 57a2b6d3431e66764bbfee256a04841a, type: 3}
+  equipNecklace: {fileID: 21300000, guid: 5398cc9ca764ddcd8bc2f24fd99b1d77, type: 3}
+  equipJadeCharm: {fileID: 21300000, guid: 3ace07c83748eb776b5dbca3914ae9ac, type: 3}
+  equipSpiritSeal: {fileID: 21300000, guid: e807c2a2015b8630e9035a1fcf81c38f, type: 3}
+  arrowLeft: {fileID: 21300000, guid: e0db2e810aca5daf4845ade85ac886bc, type: 3}
+  arrowRight: {fileID: 21300000, guid: f365e9efe73571e39bf544d6796c8d66, type: 3}
+  arrowDouble: {fileID: 21300000, guid: e31e47280724507b58675b0d997829cc, type: 3}
+  questGuideArrow: {fileID: 21300000, guid: 534d22c34933e2329bc9ef73e62c4039, type: 3}
+  check: {fileID: 21300000, guid: ebd9bd7952f0df6a88affc552a54bf5b, type: 3}
+  cross: {fileID: 21300000, guid: 02e89c6d08ca66ea087b3a2cf04deb89, type: 3}
+  lockIcon: {fileID: 21300000, guid: 6781f5823f7133500b7ef000fbde33d8, type: 3}
+  unlockIcon: {fileID: 21300000, guid: 9ef8d0e5387bf8ccb8fb84cb73244e06, type: 3}
+  enhanceStarOn: {fileID: 21300000, guid: df6aff45f36c45cc69436a3c6b2088ec, type: 3}
+  enhanceStarOff: {fileID: 21300000, guid: 0c46c833569399a0f950b43369c4b02e, type: 3}
+  questBound: {fileID: 21300000, guid: a51f5cf29a2f614f7b47c5cf249d78c9, type: 3}
+  pending: {fileID: 21300000, guid: a1bde2b338956f50d8a795be02a99206, type: 3}
+  mapInfoIcon: {fileID: 21300000, guid: 97fc287a3a4d8b446aa4cfd1a2ccecfc, type: 3}
+  chatIcon: {fileID: 21300000, guid: 754a334794e2715f688644656db7e240, type: 3}
+  trackerPinOn: {fileID: 21300000, guid: 8b60d342515bb84bea09417281e80f10, type: 3}
+  trackerPinOff: {fileID: 21300000, guid: f4f47b2787c896fe3acc84e8070a7ce5, type: 3}
+  questAvailable: {fileID: 21300000, guid: c00561029e3c734acb5c5d920580920b, type: 3}
+  questReady: {fileID: 21300000, guid: c6430f877d8f22a2c8fc79c39355fa23, type: 3}
+  specialGate: {fileID: 21300000, guid: d7714cd65445ff1ecb5f51044d605eb3, type: 3}
+  utilBag: {fileID: 21300000, guid: 043cb1b4b176a9faebb2e69f5c9174ed, type: 3}
+  utilSettings: {fileID: 21300000, guid: 86d1f3e52e636148da61dd408af817f3, type: 3}
+  utilAuto: {fileID: 21300000, guid: 0b7a0c430bcd6ceefa32f5e62a7948f6, type: 3}
+  npcTalk: {fileID: 21300000, guid: c4f72d033f42a3854a06333fa22bef7f, type: 3}
+  arenaKey: {fileID: 21300000, guid: f23470a53d3228ba29a243b1c5e1f6c7, type: 3}
+  arenaQuantity: {fileID: 21300000, guid: 67a8756f434bfd9448c198cb65057131, type: 3}
+  goldIcon: {fileID: 21300000, guid: aee62e1e2865b9269a9296ae8f7ffd95, type: 3}
+  statusBurn: {fileID: 21300000, guid: b5a45b1a5afadf4e392ec2555b08be6c, type: 3}
+  statusFreeze: {fileID: 21300000, guid: 7ccdc15a85efd826db616acaf59f43db, type: 3}
+  statusSlow: {fileID: 21300000, guid: 19f708c5dd47a070f8f497bdd8dd5189, type: 3}
+  skillIcons:
+  - {fileID: 21300000, guid: dfbdcec3305f133e9b834cedbdf46439, type: 3}
+  - {fileID: 21300000, guid: d6c273d868b87eb01800b2250c99999d, type: 3}
+  - {fileID: 21300000, guid: d198616915e5e9208b078093be5fdb8f, type: 3}
+  - {fileID: 21300000, guid: 21fd15065d71f31ed8726ae6735781da, type: 3}
+  - {fileID: 21300000, guid: f7b56ac1be72479f4b380c4eae8d6b2f, type: 3}
+  - {fileID: 21300000, guid: b814d9143794faacb9caf57108f8ad41, type: 3}
+  - {fileID: 21300000, guid: d5e0e737870e9dc9999fcd87f2cbd8b1, type: 3}
+  passiveIcons:
+  - {fileID: 21300000, guid: 6bf926a95d3894afe91363a10b8c496b, type: 3}
+  - {fileID: 21300000, guid: 8749e655b0fbbd243a196aa6644f0caa, type: 3}
+  - {fileID: 21300000, guid: 3dfd3569ee3084d13b8cd2f97383b638, type: 3}
+  - {fileID: 21300000, guid: acbaed2544dd304d29df287201137b14, type: 3}

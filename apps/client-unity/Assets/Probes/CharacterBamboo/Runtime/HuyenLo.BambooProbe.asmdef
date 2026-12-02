@@ -1,9 +1,0 @@
-{
-  "name": "HuyenLo.BambooProbe",
-  "references": [
-    "Unity.InputSystem",
-    "UnityEngine.UI",
-    "Unity.Cinemachine"
-  ],
-  "autoReferenced": true
-}
