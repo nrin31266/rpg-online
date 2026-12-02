@@ -76,6 +76,7 @@ namespace HuyenLo.Probes
             [NonSerialized] public Vector2 position, previous, origin, aim;
             [NonSerialized] public int hp, life, facing = -1, attackFacing;
             [NonSerialized] public float actionAt, nextAttack, deathAt, hitAt = -100;
+            [NonSerialized] public float rangedHitAt;
             [NonSerialized] public bool resolved, ranged, effectReleased, engaged;
             [NonSerialized] public float unreachableSince = -1;
             [NonSerialized] public float recoilLeft;
@@ -143,7 +144,7 @@ namespace HuyenLo.Probes
         public int PlayerHP { get; private set; }
         public int Focus => focus;
         public FocusMode Selection { get; private set; }
-        public string Feedback { get; private set; } = "Tab khóa/đổi · E / Enter đánh · click chọn";
+        public string Feedback { get; private set; } = "Tab khóa/đổi · E đánh/tương tác · click chọn";
         public float PlayerHitAt { get; private set; } = -100;
         public float PlayerDeathAt { get; private set; } = -100;
         public int PlayerHitDirection { get; private set; }
@@ -579,7 +580,8 @@ namespace HuyenLo.Probes
                         : Mathf.SmoothStep(0,1,Mathf.InverseLerp(definition.mobHit*.36f,definition.mobHit,age));
                     MoveMob(m,Mathf.Lerp(m.origin.x,m.strikeX,strike),m.stats.speed*5*dt);
                 }
-                if (!m.resolved && age+.0001f >= (m.ranged ? m.stats.rangedHit : definition.mobHit))
+                float hitDelay = m.ranged ? (m.rangedHitAt > 0f ? m.rangedHitAt : m.stats.rangedHit) : definition.mobHit;
+                if (!m.resolved && age + .0001f >= hitDelay)
                 {
                     m.resolved = true;
                     Vector2 hitOrigin=(m.ranged?m.origin:m.position)+Vector2.up*.8f;
@@ -601,7 +603,8 @@ namespace HuyenLo.Probes
                         if (PlayerHP == 0) { PlayerDeathAt = clock; CancelPending(); actionTarget = -1; actionAt = -100; motor.ClearInput(); Feedback = "Đã gục · F5 hồi sinh"; }
                     }
                 }
-                if (age >= definition.mobLock && m.resolved)
+                float endLock = m.ranged && m.rangedHitAt > definition.mobLock ? m.rangedHitAt : definition.mobLock;
+                if (age >= endLock && m.resolved)
                 {
                     m.state=MobState.Idle;
                     if(m.diving)
@@ -666,6 +669,16 @@ namespace HuyenLo.Probes
                 {
                     m.state = MobState.Attack; m.diving=dive;m.diveTarget=bite;
                     m.ranged = !melee && !dive; m.actionAt = clock;
+                    if (m.ranged)
+                    {
+                        float dist = Vector2.Distance(Center(m), PlayerCenter);
+                        float rel = MobRangedRelease(m.stats.rangedHit);
+                        m.rangedHitAt = Mathf.Max(m.stats.rangedHit, rel + Mathf.Clamp(dist / 6.5f, 0.28f, 0.68f));
+                    }
+                    else
+                    {
+                        m.rangedHitAt = 0f;
+                    }
                     m.rangedReason = m.ranged ? rangedReason : null;
                     m.origin = m.position; m.aim = PlayerCenter; m.attackFacing = m.facing; m.resolved = false; m.effectReleased = false;
                     if(!m.ranged && !dive)

@@ -115,7 +115,7 @@ namespace HuyenLo.Probes.UI
             contentHost.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
             historyScroll.content = contentHost;
 
-            composeChat = ArenaUiStyle.CreateButton("ComposeChat", bg.transform, theme, "Viết tin [E]", 126, 30, 13f, OpenComposer);
+            composeChat = ArenaUiStyle.CreateButton("ComposeChat", bg.transform, theme, "Viết tin [1]", 126, 30, 13f, OpenComposer);
             var compose = (RectTransform)composeChat.transform;
             compose.anchorMin = compose.anchorMax = new Vector2(0.5f, 0f);
             compose.pivot = new Vector2(0.5f, 0f);
@@ -159,7 +159,7 @@ namespace HuyenLo.Probes.UI
                     AddActionRow(theme,
                         (router.HudView != null && router.HudView.IsTrackerExpanded ? "Thu gọn Tracker HUD" : "Mở Tracker HUD",
                             () => { router.HudView?.ToggleQuestTrackerExpanded(); RebuildContent(); }),
-                        ("Đóng [Esc]", () => router.CloseTopModal()));
+                        ("Đóng [2]", () => router.CloseTopModal()));
                     break;
 
                 case UtilityPopoverKind.Journey:
@@ -172,7 +172,7 @@ namespace HuyenLo.Probes.UI
                         "• Boss Thế Giới (≥ 10% HP): 500 điểm / Boss\n" +
                         "• Hoàn thành nhiệm vụ: 150 điểm · Chương: 300 điểm\n" +
                         "• Tỷ thí 1v1 (Hạo Vũ): 200 điểm / trận thắng");
-                    AddActionRow(theme, ("Mở Nhân vật [C]", () => router.ToggleInventory(CharacterTab.Attributes)), ("Đóng [Esc]", () => router.CloseTopModal()));
+                    AddActionRow(theme, ("Mở Nhân vật [C]", () => router.ToggleInventory(CharacterTab.Attributes)), ("Đóng [2]", () => router.CloseTopModal()));
                     break;
 
                 case UtilityPopoverKind.Settings:
@@ -199,8 +199,8 @@ namespace HuyenLo.Probes.UI
                     AddSectionText(theme,
                         "Phím tắt chuẩn PC:\n" +
                         "• Di chuyển: A / D / Mũi tên · Nhảy: W / Space\n" +
-                        "• Trong cửa sổ: Mũi tên chọn · E / Enter xác nhận · Esc quay lại\n" +
-                        "• Chọn chiêu: 1 / 2 / 3 · Đánh / Tương tác: E / Enter · Tự đánh: T / Shift+T\n" +
+                        "• Trong cửa sổ: Mũi tên chọn · 1 / Enter xác nhận · 2 quay lại · Esc đóng hết\n" +
+                        "• Chọn chiêu: 3 / 4 / 5 · Bình HP/MP: 6 / 7 · Đánh / Tương tác: E · Tự đánh: T / Shift+T\n" +
                         "• Khóa/đổi mục tiêu: Tab / Shift+Tab · Chat: H\n" +
                         "• Dùng nhanh Máu / Linh lực / Ăn: 4 / 5 / R\n" +
                         "• Túi: F / B · Thuộc tính: C · Kỹ năng: K · Nhiệm vụ: Q · Khu vực: M · DEV: F3");

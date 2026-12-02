@@ -406,16 +406,18 @@ MonoBehaviour:
   moveSpeed: 4.5
   groundAcceleration: 125
   groundDeceleration: 150
-  airAcceleration: 95
-  airDeceleration: 45
-  launchSpeed: 12.4
-  gravity: 25
+  airAcceleration: 105
+  airDeceleration: 55
+  launchSpeed: 10.2
+  airJumpSpeed: 7.4
+  airJumpAutoThreshold: 4.1
+  gravity: 24
   terminalSpeed: 19
-  apexVelocityThreshold: 2.2
-  apexGravityMultiplier: 0.72
-  lowJumpGravityMultiplier: 1.55
-  fallGravityMultiplier: 1.22
-  waterSurfaceGrace: 0.4
+  apexVelocityThreshold: 1.8
+  apexGravityMultiplier: 0.78
+  lowJumpGravityMultiplier: 1.15
+  fallGravityMultiplier: 1.12
+  waterSurfaceGrace: 1.2
   waterFallGravityMultiplier: 0.58
   waterTerminalSpeed: 6.5
   coyoteTime: 0.1
@@ -445,6 +447,7 @@ MonoBehaviour:
   headIndex: 0
   useBow: 0
   hasWeapon: 1
+  deathBlinkScale: 1.22
 --- !u!114 &1009520310547815681
 MonoBehaviour:
   m_ObjectHideFlags: 0

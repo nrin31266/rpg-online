@@ -295,7 +295,7 @@ namespace HuyenLo.Probes.UI
                     if (targetModeText != null) targetModeText.text = pinned ? "Khóa" : "NPC";
                     if (targetStatusIcon != null) targetStatusIcon.enabled = false;
                     if (targetStatusText != null)
-                        targetStatusText.text = inRange ? "[E / Enter] Tương tác" : "Lại gần để tương tác [E / Enter]";
+                        targetStatusText.text = inRange ? "[E] Tương tác" : "Lại gần để tương tác [E]";
                 }
                 return;
             }

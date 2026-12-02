@@ -89,21 +89,29 @@ namespace HuyenLo.ProbeTests
         }
 
         [Test]
-        public void TapAndFullHoldScaleSmoothlyWithNoAutoRejump()
+        public void TapHoldAndMidAirSecondBeatScaleSmoothlyWithNoAutoRejump()
         {
             Floor();
             var actor = Actor(new Vector2(0, .05f));
             Tick(10);
             float tap = JumpApex(actor, 2);
             Assert.That(actor.JumpCount, Is.EqualTo(1));
-            Assert.That(tap, Is.InRange(1.8f, 2.5f));
+            Assert.That(actor.AirJumpCount, Is.Zero);
+            Assert.That(tap, Is.InRange(1.7f, 2.3f));
             Assert.That(actor.Grounded, Is.True);
 
             actor.ResetProbe(new Vector2(0, .05f));
             Tick(10);
             float hold = JumpApex(actor, 40);
-            Assert.That(hold, Is.InRange(2.8f, 3.4f));
-            Assert.That(hold, Is.GreaterThan(tap + 0.45f));
+            Assert.That(actor.AirJumpCount, Is.EqualTo(1));
+            Assert.That(hold, Is.InRange(2.7f, 3.5f));
+            Assert.That(hold, Is.GreaterThan(tap + 0.5f));
+
+            actor.ResetProbe(new Vector2(0, .05f));
+            Tick(10);
+            float doubleTap = JumpApex(actor, 2, 12);
+            Assert.That(actor.AirJumpCount, Is.EqualTo(1));
+            Assert.That(doubleTap, Is.GreaterThan(tap + 0.5f));
 
             actor.ResetProbe(new Vector2(0, .05f));
             Tick(10);
@@ -113,7 +121,7 @@ namespace HuyenLo.ProbeTests
         }
 
         [Test]
-        public void GroundPlacementUsesOwnSceneAndAscentDeceleratesSmoothlyWithoutSecondKick()
+        public void GroundPlacementUsesOwnSceneAndTwoBeatJumpTriggersCleanly()
         {
             var floor = Floor(); floor.gameObject.AddComponent<BambooProbeSurface>();
             var actor = Actor(new Vector2(0, 5));
@@ -124,16 +132,14 @@ namespace HuyenLo.ProbeTests
             for (int i = 0; i < 3; i++) { Tick(); Assert.That(actor.Grounded, Is.True, "Placed support must survive contact warmup"); }
             Intent(actor, press: true, held: true);
             Tick();
-            float prevY = actor.Velocity.y;
-            for (int i = 0; i < 20; i++)
+            Assert.That(actor.AirJumpCount, Is.Zero);
+            for (int i = 0; i < 30 && actor.AirJumpCount == 0; i++)
             {
                 Intent(actor, held: true);
                 Tick();
-                Assert.That(actor.Velocity.y, Is.LessThan(prevY), "Ascent must slow smoothly without mid-air velocity spikes");
-                prevY = actor.Velocity.y;
-                if (prevY <= 0f) break;
             }
             Assert.That(actor.JumpCount, Is.EqualTo(1));
+            Assert.That(actor.AirJumpCount, Is.EqualTo(1));
         }
 
         [Test]
@@ -153,7 +159,8 @@ namespace HuyenLo.ProbeTests
                 apex = Mathf.Max(apex, actor.transform.position.y);
             }
             Assert.That(actor.JumpCount, Is.EqualTo(1));
-            Assert.That(apex, Is.LessThanOrEqualTo(hold + 0.05f));
+            Assert.That(actor.AirJumpCount, Is.LessThanOrEqualTo(1));
+            Assert.That(apex, Is.LessThanOrEqualTo(hold + 0.3f));
         }
 
         [TestCase(-1.12f)]
@@ -206,17 +213,19 @@ namespace HuyenLo.ProbeTests
             var actor = Actor(new Vector2(0, .05f));
             Tick(10);
             Intent(actor, press: true, held: true);
-            Tick(2);
-            Intent(actor, release: true);
             Tick(18);
-            for (int i = 0; i < 10; i++)
+            Intent(actor, release: true);
+            Tick(8);
+            Assert.That(actor.AirJumpCount, Is.EqualTo(1), "Beat 2 consumed before upper pass-through");
+            for (int i = 0; i < 6; i++)
             {
                 Tick();
                 Assert.That(actor.Grounded, Is.False, "Feet below upper top at " + actor.Position);
             }
             Intent(actor, press: true, held: true);
             Tick();
-            Assert.That(actor.JumpCount, Is.EqualTo(1), "Upper pass-through contact must not rearm jump");
+            Assert.That(actor.JumpCount, Is.EqualTo(1), "Upper pass-through contact must not rearm ground jump");
+            Assert.That(actor.AirJumpCount, Is.EqualTo(1), "Upper pass-through contact must not rearm beat 2");
             Assert.That(actor.Velocity.y, Is.LessThan(0));
         }
 
@@ -329,29 +338,57 @@ namespace HuyenLo.ProbeTests
         }
 
         [Test]
-        public void WaterSurfaceHoldsBeforeSinkAndDownKeySinksImmediately()
+        public void WaterSurfaceWalksOnTriggerSinksAfterGraceMovesUnderwaterAndRearmsOnlyOnJumpOut()
         {
-            Floor(-1.5f);
-            var waterGo = Object("Water", new Vector2(0, 0f));
+            Floor(-0.5f);
+            var waterGo = Object("WaterZone", new Vector2(0, -0.22f));
             var waterCol = waterGo.AddComponent<BoxCollider2D>();
-            waterCol.size = new Vector2(12f, 0.2f);
+            waterCol.size = new Vector2(12f, 0.44f);
+            waterCol.isTrigger = true; // top surface at y = 0.0f
             var surface = waterGo.AddComponent<BambooProbeSurface>();
             typeof(BambooProbeSurface).GetField("water", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)
                 ?.SetValue(surface, true);
 
-            var actor = Actor(new Vector2(0, .2f));
-            Tick(10);
-            Assert.That(actor.Grounded, Is.True, "Water surface holds up to 0.40s grace");
-            Tick(18);
-            Assert.That(actor.Grounded, Is.False, "Standing still >= 0.40s sinks through water plane");
-            Assert.That(actor.Submerged, Is.True);
-
-            actor.ResetProbe(new Vector2(0, .2f));
-            Tick(10);
+            var actor = Actor(new Vector2(0, .15f));
+            Tick(15);
             Assert.That(actor.Grounded, Is.True);
+            Assert.That(actor.OnWaterSurface, Is.True, "Should stand/skim on water trigger surface");
+
+            // Walking along surface stays afloat
+            Intent(actor, move: 1);
+            Tick(35);
+            Assert.That(actor.OnWaterSurface, Is.True);
+            Intent(actor, move: 0);
+
+            // Stopping longer than 1.2s sinks down to riverbed (-0.5f)
+            Tick(65);
+            Assert.That(actor.OnWaterSurface, Is.False);
+            Assert.That(actor.Submerged, Is.True);
+            Tick(30);
+            Assert.That(actor.Grounded, Is.True, "Should land on riverbed floor underwater");
+            Assert.That(actor.Position.y, Is.LessThan(-0.35f));
+
+            // Walking underwater keeps Submerged and does not pop back onto surface
+            Intent(actor, move: -1);
+            Tick(10);
+            Assert.That(actor.Submerged, Is.True);
+            Assert.That(actor.OnWaterSurface, Is.False);
+            Intent(actor, move: 0);
+
+            // Jumping clear above water surface re-arms surface walk when coming back down
+            Intent(actor, press: true, held: true);
+            for (int i = 0; i < 70; i++)
+            {
+                Intent(actor, held: i < 20);
+                Tick();
+                if (i > 12 && actor.OnWaterSurface) break;
+            }
+            Assert.That(actor.OnWaterSurface, Is.True, "Jumping clear above water re-arms water-surface walking");
+
+            // Voluntary Down/S key sinks immediately
             Intent(actor, sink: true);
             Tick(2);
-            Assert.That(actor.Grounded, Is.False, "Holding Down/S sinks immediately on water");
+            Assert.That(actor.OnWaterSurface, Is.False);
             Assert.That(actor.Submerged, Is.True);
         }
 

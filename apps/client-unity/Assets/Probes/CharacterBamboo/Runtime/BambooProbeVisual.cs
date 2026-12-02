@@ -13,8 +13,11 @@ namespace HuyenLo.Probes
         [SerializeField] private int outfitIndex, headIndex;
         [SerializeField] private bool useBow;
         [SerializeField] private bool hasWeapon = true;
+        [SerializeField] private float deathBlinkScale = 1.22f;
         private BambooProbeMotor motor;
         private float phaseClock;
+        private float lastPlayerDamageAt = float.NegativeInfinity;
+        private Vector3 playerDamageOrigin;
         private SpriteRenderer[] layers;
         private BambooProbeHitSplash splash;
         private SpriteRenderer incomingImpact;
@@ -56,7 +59,7 @@ namespace HuyenLo.Probes
         private void OnGUI()
         {
             if (combat != null && combat.CombatEnabled)
-                BambooProbeCombatText.Draw(motor.Position, combat.Clock - combat.PlayerDamageAt, combat.PlayerDamage, false, true, combat.Definition != null ? combat.Definition.critIcon : null);
+                BambooProbeCombatText.Draw(playerDamageOrigin, combat.Clock - combat.PlayerDamageAt, combat.PlayerDamage, false, true, combat.Definition != null ? combat.Definition.critIcon : null);
         }
 
         private void Awake()
@@ -93,10 +96,16 @@ namespace HuyenLo.Probes
                     incomingImpact.transform.position=(Vector3)combat.PlayerHitPoint-Vector3.up*.18f-
                         incomingImpact.sprite.bounds.center*incomingImpact.transform.localScale.x;
             }
+            if (combat != null && combat.PlayerDamageAt != lastPlayerDamageAt)
+            {
+                lastPlayerDamageAt = combat.PlayerDamageAt;
+                playerDamageOrigin = motor != null ? (Vector3)motor.Position : transform.position;
+            }
             bool dead = combat != null && combat.CombatEnabled && combat.PlayerHP <= 0;
             float deathAge = dead ? combat.Clock - combat.PlayerDeathAt : 0;
             foreach (var layer in layers) layer.enabled = true;
             visualRoot.localPosition = Vector3.zero;
+            body.transform.localScale = Vector3.one;
             foreach (var layer in layers) layer.color = Color.white;
             if (skillPreview != null && skillPreview.OverridesPose && !dead) return;
             if (dead)
@@ -111,7 +120,8 @@ namespace HuyenLo.Probes
                     float cycle = Mathf.Repeat(holdAge, 2.6f);
                     bool eyesClosed = cycle >= 2.42f && appearances.deathBlinkClosed != null;
                     body.sprite = eyesClosed ? appearances.deathBlinkClosed : appearances.deathBlinkOpen;
-                    body.transform.localPosition = Position(Vector2.zero, body.sprite);
+                    body.transform.localScale = new Vector3(deathBlinkScale, deathBlinkScale, 1f);
+                    body.transform.localPosition = Position(Vector2.zero, body.sprite) * deathBlinkScale;
                     head.sprite = null;
                     front.sprite = null;
                     weapon.sprite = null;
@@ -154,6 +164,7 @@ namespace HuyenLo.Probes
             if (actionWeapon != null) actionWeapon.sprite = null;
             if (weaponHand != null) weaponHand.sprite = null;
             CurrentPose = id;
+            body.transform.localScale = Vector3.one;
             body.sprite = pose.body;
             body.transform.localPosition = Position(Vector2.zero, body.sprite);
             front.sprite = pose.front;

@@ -1258,7 +1258,7 @@ namespace HuyenLo.Probes.Editor
                 keyCap.rectTransform.anchoredPosition = new Vector2(2f, -2f);
                 keyCap.rectTransform.sizeDelta = new Vector2(18f, 15f);
                 keyCap.raycastTarget = false;
-                var keyTxt = ArenaUiStyle.CreateText("Key", keyCap.transform, theme, (i + 1).ToString(), 10f, ArenaUiStyle.TextGold, TextAlignmentOptions.Center, bold: true);
+                var keyTxt = ArenaUiStyle.CreateText("Key", keyCap.transform, theme, (i + 3).ToString(), 10f, ArenaUiStyle.TextGold, TextAlignmentOptions.Center, bold: true);
                 ArenaUiStyle.Stretch(keyTxt.rectTransform);
 
                 var cdTxt = ArenaUiStyle.CreateText("CD", bgSlot.transform, theme, "", 15f, Color.white, TextAlignmentOptions.Center, bold: true, outlined: true);
@@ -1299,7 +1299,7 @@ namespace HuyenLo.Probes.Editor
             autoTxt.rectTransform.anchoredPosition = new Vector2(0f, 4f);
             autoTxt.rectTransform.sizeDelta = new Vector2(-6f, 11f);
 
-            // 3 Square Quick Consumables in Bottom-Left (4 / 5 / R, clean rivet-free hudUtilBtn frames)
+            // 3 Square Quick Consumables in Bottom-Left (6 / 7 / R, clean rivet-free hudUtilBtn frames)
             ArenaHudView.QuickConsumableUi MakeQuickSlot(string name, string keyLabel)
             {
                 var frameSp = theme.hudUtilBtn != null ? theme.hudUtilBtn : theme.hudSlotBg;
@@ -1340,8 +1340,8 @@ namespace HuyenLo.Probes.Editor
                 return new ArenaHudView.QuickConsumableUi { button = btn, icon = icon, cooldownRing = cdRing, keyText = keyTxt, countOrTimerText = cntTxt };
             }
 
-            var qHp = MakeQuickSlot("QuickHP", "4");
-            var qMp = MakeQuickSlot("QuickMP", "5");
+            var qHp = MakeQuickSlot("QuickHP", "6");
+            var qMp = MakeQuickSlot("QuickMP", "7");
             var qFood = MakeQuickSlot("QuickFood", "R");
 
             SetSerializedRefs(hudView, so =>
@@ -1541,16 +1541,18 @@ namespace HuyenLo.Probes.Editor
                 {
                     SetSerializedRefs(prefabMotor, so =>
                     {
-                        so.FindProperty("airAcceleration").floatValue = 95f;
-                        so.FindProperty("airDeceleration").floatValue = 45f;
-                        so.FindProperty("launchSpeed").floatValue = 12.4f;
-                        so.FindProperty("gravity").floatValue = 25f;
+                        so.FindProperty("airAcceleration").floatValue = 105f;
+                        so.FindProperty("airDeceleration").floatValue = 55f;
+                        so.FindProperty("launchSpeed").floatValue = 10.2f;
+                        so.FindProperty("airJumpSpeed").floatValue = 7.4f;
+                        so.FindProperty("airJumpAutoThreshold").floatValue = 4.1f;
+                        so.FindProperty("gravity").floatValue = 24f;
                         so.FindProperty("terminalSpeed").floatValue = 19f;
-                        so.FindProperty("apexVelocityThreshold").floatValue = 2.2f;
-                        so.FindProperty("apexGravityMultiplier").floatValue = 0.72f;
-                        so.FindProperty("lowJumpGravityMultiplier").floatValue = 1.55f;
-                        so.FindProperty("fallGravityMultiplier").floatValue = 1.22f;
-                        so.FindProperty("waterSurfaceGrace").floatValue = 0.40f;
+                        so.FindProperty("apexVelocityThreshold").floatValue = 1.8f;
+                        so.FindProperty("apexGravityMultiplier").floatValue = 0.78f;
+                        so.FindProperty("lowJumpGravityMultiplier").floatValue = 1.15f;
+                        so.FindProperty("fallGravityMultiplier").floatValue = 1.12f;
+                        so.FindProperty("waterSurfaceGrace").floatValue = 1.2f;
                         so.FindProperty("waterFallGravityMultiplier").floatValue = 0.58f;
                         so.FindProperty("waterTerminalSpeed").floatValue = 6.5f;
                     });
@@ -1570,8 +1572,8 @@ namespace HuyenLo.Probes.Editor
             {
                 SetSerializedRefs(camProbe, so =>
                 {
-                    so.FindProperty("lookAheadHoldDelay").floatValue = 0.18f;
-                    so.FindProperty("lookAheadSmoothTime").floatValue = 0.20f;
+                    so.FindProperty("lookAheadHoldDelay").floatValue = 0.14f;
+                    so.FindProperty("lookAheadSmoothTime").floatValue = 0.16f;
                     so.FindProperty("viewportDivisor").floatValue = 3.6f;
                 });
                 if (camProbe.TryGetComponent<Unity.Cinemachine.CinemachinePositionComposer>(out var composer))

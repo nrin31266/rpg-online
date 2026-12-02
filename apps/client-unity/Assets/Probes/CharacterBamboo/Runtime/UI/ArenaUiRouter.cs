@@ -95,7 +95,7 @@ namespace HuyenLo.Probes.UI
         public ArenaModalKind TopModal => modalStack.Count > 0 ? modalStack[modalStack.Count - 1] : ArenaModalKind.None;
         public bool IsDevOpen => devPanel != null && devPanel.IsOpen;
         public bool ConsumedGameplayInputThisFrame => consumedFrame >= Time.frameCount;
-        public string BackCommandLabel => modalStack.Count > 1 ? "Quay lại [Esc]" : "Đóng [Esc]";
+        public string BackCommandLabel => modalStack.Count > 1 ? "Quay lại [2]" : "Đóng [2]";
         public void Back() => HandleEscape();
 
         public bool IsTextInputFocused
@@ -114,6 +114,8 @@ namespace HuyenLo.Probes.UI
             combat = FindAnyObjectByType<BambooProbeCombatSession>();
             economy = FindAnyObjectByType<ArenaEconomySession>();
             arena = FindAnyObjectByType<BambooProbeArena>();
+            if (theme != null && theme.bodyBold != null && theme.bodyBold.sourceFontFile != null)
+                BambooProbeCombatText.LabelFont = theme.bodyBold.sourceFontFile;
             if (toastRoot != null) toastRoot.SetActive(false);
             RefreshModalVisibility();
         }
@@ -259,7 +261,7 @@ namespace HuyenLo.Probes.UI
                 RevealSelection(revealTarget);
                 UpdateNavigationFrame();
             }
-            else if (keyboard.eKey.wasPressedThisFrame || keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame)
+            else if (keyboard.digit1Key.wasPressedThisFrame || keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame)
             {
                 if (current is TMP_InputField field) field.ActivateInputField();
                 else if (TopModal == ArenaModalKind.Inventory && current.name.StartsWith("ActiveSkill_"))
@@ -565,7 +567,7 @@ namespace HuyenLo.Probes.UI
             entryField.shouldActivateOnSelect = false;
             ArenaUiStyle.Stretch(entryField.GetComponent<RectTransform>());
             var commands = ArenaUiStyle.CreateWindowCommands(frame);
-            ArenaUiStyle.CreateWindowCommand("CancelEntry", commands, theme, "Quay lại [Esc]", 122f, true, CloseEntry);
+            ArenaUiStyle.CreateWindowCommand("CancelEntry", commands, theme, "Quay lại [2]", 122f, true, CloseEntry);
             var commit = ArenaUiStyle.CreateWindowCommand("CommitEntry", commands, theme, "", 132f, false, SubmitEntry);
             if (theme.arenaKey != null)
             {
@@ -1016,6 +1018,37 @@ namespace HuyenLo.Probes.UI
                 inventoryWindow.Refresh();
         }
 
+        public bool HandleEscapeAll()
+        {
+            if (HasEntryPrompt)
+                CloseEntry();
+            if (TopModal == ArenaModalKind.Death)
+            {
+                EnterDeathObserveMode();
+                return true;
+            }
+            if (IsTextInputFocused && EventSystem.current != null)
+                EventSystem.current.SetSelectedGameObject(null);
+            if (HasBlockingModal)
+            {
+                CloseAllModals();
+                if (IsDevOpen) SetDevPanelOpen(false);
+                return true;
+            }
+            if (IsDevOpen)
+            {
+                SetDevPanelOpen(false);
+                MarkGameplayInputConsumed();
+                return true;
+            }
+            if (deathObserving && combat != null && combat.CombatEnabled && combat.PlayerHP <= 0)
+            {
+                ReopenDeathModalFromObserve();
+                return true;
+            }
+            return false;
+        }
+
         public bool HandleEscape()
         {
             if (HasEntryPrompt)
@@ -1101,7 +1134,9 @@ namespace HuyenLo.Probes.UI
             }
         }
 
-        public void OpenDeathModal()
+        public void OpenDeathModal() => OpenDeathModal(consumeInput: false);
+
+        private void OpenDeathModal(bool consumeInput)
         {
             if (combat == null || !combat.CombatEnabled || combat.PlayerHP > 0) return;
             deathObserving = false;
@@ -1114,7 +1149,7 @@ namespace HuyenLo.Probes.UI
             RefreshModalVisibility();
             win.Open(observing: false);
             SelectInitialModalControl();
-            MarkGameplayInputConsumed();
+            if (consumeInput) MarkGameplayInputConsumed();
         }
 
         public void EnterDeathObserveMode()
@@ -1135,7 +1170,7 @@ namespace HuyenLo.Probes.UI
         public void ReopenDeathModalFromObserve()
         {
             if (combat == null || !combat.CombatEnabled || combat.PlayerHP > 0) return;
-            OpenDeathModal();
+            OpenDeathModal(consumeInput: true);
         }
 
         public void ReviveAtPlaceFromDeath()

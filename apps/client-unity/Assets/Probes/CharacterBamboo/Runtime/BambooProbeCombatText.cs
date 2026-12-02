@@ -8,19 +8,25 @@ namespace HuyenLo.Probes
         private static GUIStyle style;
         private static readonly GUIContent content = new GUIContent();
         public static Sprite CritIcon { get; set; }
+        public static Font LabelFont { get; set; }
         public static string Label(int value, bool critical) => value == 0 ? "NÉ" : "−" + value;
         public static Color Tint(int value, bool critical, bool player) => value == 0 ? Color.cyan : critical ? new Color(1f, .72f, .08f) : player ? new Color(1f, .3f, .35f) : Color.white;
 
         public static void Draw(Vector3 position, float age, int value, bool critical, bool player, Sprite critIcon = null)
         {
             if (age < 0 || age > .85f || Camera.main == null) return;
-            var p = Camera.main.WorldToScreenPoint(position + Vector3.up * (2.15f + age * .7f));
+            float t = Mathf.Clamp01(age / .85f);
+            float rise = .85f * (1f - (1f - t) * (1f - t));
+            var p = Camera.main.WorldToScreenPoint(position + Vector3.up * (2.15f + rise));
             if (p.z <= 0) return;
             if (style == null) style = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold };
+            if (LabelFont != null && style.font != LabelFont) style.font = LabelFont;
             style.fontSize = Mathf.RoundToInt((critical ? 30 : 25) * Mathf.Clamp(Screen.height / 900f, .8f, 1.5f));
             string text = Label(value, critical);
             Sprite icon = critical && value > 0 ? (critIcon != null ? critIcon : CritIcon) : null;
-            float baseY = Screen.height - p.y - 20f;
+            float alpha = age <= .60f ? 1f : Mathf.InverseLerp(.85f, .60f, age);
+            float snapX = Mathf.Round(p.x);
+            float baseY = Mathf.Round(Screen.height - p.y - 20f);
             float drawHeight = 48f;
             Rect textRect;
             if (icon != null && icon.texture != null)
@@ -33,21 +39,30 @@ namespace HuyenLo.Probes
                 float iconW = Mathf.Round(iconH * aspect);
                 float gap = 4f;
                 float totalW = iconW + gap + sz.x;
-                float startX = p.x - totalW * 0.5f;
-                var iconRect = new Rect(startX, baseY + (drawHeight - iconH) * 0.5f, iconW, iconH);
+                float startX = Mathf.Round(snapX - totalW * 0.5f);
+                var iconRect = new Rect(startX, Mathf.Round(baseY + (drawHeight - iconH) * 0.5f), iconW, iconH);
                 var uv = new Rect(tr.x / icon.texture.width, tr.y / icon.texture.height,
                     tr.width / icon.texture.width, tr.height / icon.texture.height);
+                var prevColor = GUI.color;
+                GUI.color = new Color(1f, 1f, 1f, alpha);
                 GUI.DrawTextureWithTexCoords(iconRect, icon.texture, uv);
-                textRect = new Rect(startX + iconW + gap, baseY, sz.x + 8f, drawHeight);
+                GUI.color = prevColor;
+                textRect = new Rect(Mathf.Round(startX + iconW + gap), baseY, Mathf.Ceil(sz.x + 8f), drawHeight);
             }
             else
             {
-                textRect = new Rect(p.x - 175f, baseY, 350f, drawHeight);
+                textRect = new Rect(Mathf.Round(snapX - 175f), baseY, 350f, drawHeight);
             }
-            style.normal.textColor = Color.black;
-            for (int x = -1; x <= 1; x++) for (int y = -1; y <= 1; y++)
-                if (x != 0 || y != 0) GUI.Label(new Rect(textRect.x + x * 2, textRect.y + y * 2, textRect.width, textRect.height), text, style);
-            style.normal.textColor = Tint(value, critical, player);
+            var shadowCol = new Color(0f, 0f, 0f, alpha * 0.92f);
+            style.normal.textColor = shadowCol;
+            GUI.Label(new Rect(textRect.x - 1f, textRect.y, textRect.width, textRect.height), text, style);
+            GUI.Label(new Rect(textRect.x + 1f, textRect.y, textRect.width, textRect.height), text, style);
+            GUI.Label(new Rect(textRect.x, textRect.y - 1f, textRect.width, textRect.height), text, style);
+            GUI.Label(new Rect(textRect.x, textRect.y + 1f, textRect.width, textRect.height), text, style);
+            GUI.Label(new Rect(textRect.x + 1f, textRect.y + 1f, textRect.width, textRect.height), text, style);
+            var tint = Tint(value, critical, player);
+            tint.a *= alpha;
+            style.normal.textColor = tint;
             GUI.Label(textRect, text, style);
         }
     }

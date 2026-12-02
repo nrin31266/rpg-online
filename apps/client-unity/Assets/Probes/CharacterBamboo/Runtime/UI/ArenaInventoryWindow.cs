@@ -131,9 +131,9 @@ namespace HuyenLo.Probes.UI
             BuildCenterBagColumn(body, theme);
             BuildRightDetailsColumn(body, theme);
             var commands = ArenaUiStyle.CreateWindowCommands(frameRect);
-            primaryActionBtn = ArenaUiStyle.CreateWindowCommand("PrimaryAction", commands, theme, "Mặc [E]", 160f, false, OnPrimaryAction);
+            primaryActionBtn = ArenaUiStyle.CreateWindowCommand("PrimaryAction", commands, theme, "Mặc [1]", 160f, false, OnPrimaryAction);
             primaryActionLabel = primaryActionBtn.GetComponentInChildren<TMP_Text>();
-            ArenaUiStyle.CreateWindowCommand("CloseInventory", commands, theme, "Đóng [Esc]", 122f, true, router.Back);
+            ArenaUiStyle.CreateWindowCommand("CloseInventory", commands, theme, "Đóng [2]", 122f, true, router.Back);
 
             var shortcuts = ArenaUiStyle.CreateRect("InventorySections", bg.transform);
             shortcuts.anchorMin = shortcuts.anchorMax = new Vector2(0.5f, 0f);
@@ -762,7 +762,7 @@ namespace HuyenLo.Probes.UI
                 detailsPanel.ShowCustomDetails(icon, SkillDisplayName(selectedSkillEntry), "Kỹ năng chủ động", body,
                     unlocked ? "" : $"Chưa mở (cần cấp {sk.level} & đúng phái)");
                 primaryActionBtn.gameObject.SetActive(true);
-                primaryActionLabel.text = "Chọn dùng [E]";
+                primaryActionLabel.text = "Chọn dùng [1]";
                 primaryActionBtn.interactable = unlocked;
                 return;
             }
@@ -794,7 +794,7 @@ namespace HuyenLo.Probes.UI
                     bool canUnequip = econ.Bag.EmptySlots >= 1;
                     detailsPanel.ShowInstance(inst, def, combat.PlayerLevel, combat.PlayerClass, true, canUnequip ? "" : "Hành trang đầy (60/60)");
                     primaryActionBtn.gameObject.SetActive(true);
-                    primaryActionLabel.text = "Tháo [E]";
+                    primaryActionLabel.text = "Tháo [1]";
                     primaryActionBtn.interactable = canUnequip;
                 }
                 return;
@@ -815,14 +815,14 @@ namespace HuyenLo.Probes.UI
                 bool canEq = econ.CanEquip(bagInst, bagDef, out string eqReason);
                 detailsPanel.ShowInstance(bagInst, bagDef, combat.PlayerLevel, combat.PlayerClass, false, eqReason);
                 primaryActionBtn.gameObject.SetActive(true);
-                primaryActionLabel.text = "Mặc [E]";
+                primaryActionLabel.text = "Mặc [1]";
                 primaryActionBtn.interactable = canEq;
             }
             else if (bagDef.category is ItemCategory.Food or ItemCategory.HpPotion or ItemCategory.MpPotion or ItemCategory.Utility or ItemCategory.SkillManual)
             {
                 detailsPanel.ShowInstance(bagInst, bagDef, combat.PlayerLevel, combat.PlayerClass, false);
                 primaryActionBtn.gameObject.SetActive(true);
-                primaryActionLabel.text = "Dùng [E]";
+                primaryActionLabel.text = "Dùng [1]";
                 primaryActionBtn.interactable = true;
             }
             else

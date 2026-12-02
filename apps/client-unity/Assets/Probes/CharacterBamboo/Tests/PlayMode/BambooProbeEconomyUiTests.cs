@@ -414,16 +414,20 @@ namespace HuyenLo.ProbeTests
                 Assert.IsNotEmpty(item);
                 long startingGold = economy.Gold;
 
+                // E in modal must NOT accidentally submit; 1 or Enter submits
                 yield return Press(Key.E);
+                Assert.AreEqual(ArenaModalKind.Shop, uiRouter.TopModal);
+                Assert.AreEqual(0, economy.Bag.CountTemplate(item), "Key.E inside shop modal must not confirm trade.");
+                yield return Press(Key.Digit1);
                 Assert.AreEqual("TradeOne", EventSystem.current.currentSelectedGameObject.name);
                 yield return Press(Key.Enter);
                 Assert.AreEqual(1, economy.Bag.CountTemplate(item));
                 Assert.AreSame(slot.gameObject, EventSystem.current.currentSelectedGameObject);
 
-                yield return Press(Key.E);
+                yield return Press(Key.Digit1);
                 yield return Press(Key.RightArrow);
                 Assert.AreEqual("TradeMany", EventSystem.current.currentSelectedGameObject.name);
-                yield return Press(Key.E);
+                yield return Press(Key.Digit1);
                 Assert.IsTrue(uiRouter.HasEntryPrompt);
                 var quantity = uiRouter.GetComponentsInChildren<TMPro.TMP_InputField>().First(field => field.name == "EntryField");
                 quantity.text = "3";
@@ -433,9 +437,9 @@ namespace HuyenLo.ProbeTests
                 Assert.IsTrue(uiRouter.HandleEscape());
                 Assert.AreSame(slot.gameObject, EventSystem.current.currentSelectedGameObject);
                 yield return null;
-                yield return Press(Key.E);
+                yield return Press(Key.Digit1);
                 yield return Press(Key.RightArrow);
-                yield return Press(Key.E);
+                yield return Press(Key.Digit1);
                 quantity.text = "3";
                 yield return Press(Key.Enter);
                 Assert.AreEqual(4, economy.Bag.CountTemplate(item));
@@ -949,12 +953,31 @@ namespace HuyenLo.ProbeTests
                 Assert.IsFalse(uiRouter.IsNpcFocusPinned);
                 Assert.AreEqual(-1, combat.Focus);
 
-                // 2. Enter interacts with focused NPC without force-pinning it; H opens Chat
+                // 2. E interacts with focused NPC (Enter is for UI submit only); Esc backs all modals at once; H opens Chat
                 InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Enter));
                 yield return null;
+                Assert.AreEqual(ArenaModalKind.None, uiRouter.TopModal, "Enter must not execute/interact in world gameplay.");
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+                yield return null;
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.E));
+                yield return null;
                 Assert.AreEqual(ArenaModalKind.NpcDialogue, uiRouter.TopModal);
-                Assert.IsFalse(uiRouter.IsNpcFocusPinned, "Opening NPC dialogue via E/Enter must not force-pin the NPC.");
-                uiRouter.CloseAllModals();
+                Assert.IsFalse(uiRouter.IsNpcFocusPinned, "Opening NPC dialogue via E must not force-pin the NPC.");
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+                yield return null;
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Digit2));
+                yield return null;
+                Assert.AreEqual(ArenaModalKind.None, uiRouter.TopModal, "Key 2 should step back / close top modal.");
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+                yield return null;
+
+                // Skill hotkeys 3 / 4 / 5 select skill slots 0..2
+                combat.SetPlayerLevel(20);
+                combat.SetPlayerClass(1);
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Digit5));
+                yield return null;
+                Assert.AreEqual(3, combat.SelectedSkill, "Key 5 selects skill slot 3 (index 2).");
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState());
                 yield return null;
 
                 // Verify Enhance CostBox stays compact and Shop Buy shows "Giá mua" & "Tấn công"
@@ -1064,23 +1087,57 @@ namespace HuyenLo.ProbeTests
             var bodyRenderer = visual.GetComponentsInChildren<SpriteRenderer>(true).First(sr => sr.gameObject.name.Contains("Body") || sr.sprite == visual.Appearances.deathBlinkOpen || sr.sprite == visual.Appearances.deathBlinkClosed);
             Assert.AreEqual(visual.Appearances.deathBlinkOpen, bodyRenderer.sprite);
             Assert.AreEqual(1f, bodyRenderer.color.a, 0.001f, "DeadHold must not alpha-blink");
+            Assert.Greater(bodyRenderer.transform.localScale.y, 1.15f, "Death blink sprite should scale slightly larger.");
 
             // Modal auto-opens with 3 NSO-style actions
             Assert.AreEqual(ArenaModalKind.Death, uiRouter.TopModal);
             Assert.IsNotNull(uiRouter.DeathWindow);
-            var observeBtn = uiRouter.DeathWindow.GetComponentsInChildren<Button>(true).First(b => b.name == "DeathAction_2");
-            observeBtn.onClick.Invoke();
-            yield return null;
 
-            Assert.IsTrue(uiRouter.IsDeathObserving);
-            Assert.AreEqual(ArenaModalKind.None, uiRouter.TopModal);
-            var reopenBtn = uiRouter.DeathWindow.GetComponentsInChildren<Button>(true).First(b => b.name == "ObserveReopenBtn");
-            Assert.IsTrue(reopenBtn.gameObject.activeInHierarchy);
+            // Pressing Enter/1 on Quan sát via keyboard must stay hidden (regression check for same-frame reopen)
+            var input = arena.GetComponent<BambooProbeInput>();
+            var kb = InputSystem.AddDevice<Keyboard>();
+            input.SendMessage("OnApplicationFocus", true);
+            try
+            {
+                var observeBtn = uiRouter.DeathWindow.GetComponentsInChildren<Button>(true).First(b => b.name == "DeathAction_2");
+                EventSystem.current.SetSelectedGameObject(observeBtn.gameObject);
+                InputSystem.QueueStateEvent(kb, new KeyboardState(Key.Enter));
+                yield return null;
+                InputSystem.QueueStateEvent(kb, new KeyboardState());
+                yield return null;
 
-            reopenBtn.onClick.Invoke();
-            yield return null;
-            Assert.IsFalse(uiRouter.IsDeathObserving);
-            Assert.AreEqual(ArenaModalKind.Death, uiRouter.TopModal);
+                Assert.IsTrue(uiRouter.IsDeathObserving, "Pressing Enter on Quan sát must enter observe mode.");
+                Assert.AreEqual(ArenaModalKind.None, uiRouter.TopModal);
+                var dialogueFrame = uiRouter.DeathWindow.GetComponentsInChildren<Transform>(true).First(t => t.name == "DialogueFrame").gameObject;
+                Assert.IsFalse(dialogueFrame.activeInHierarchy, "Quan sát must hide DialogueFrame cleanly.");
+                var reopenBtn = uiRouter.DeathWindow.GetComponentsInChildren<Button>(true).First(b => b.name == "ObserveReopenBtn");
+                Assert.IsTrue(reopenBtn.gameObject.activeInHierarchy);
+
+                InputSystem.QueueStateEvent(kb, new KeyboardState(Key.Digit1));
+                yield return null;
+                InputSystem.QueueStateEvent(kb, new KeyboardState());
+                yield return null;
+                Assert.IsFalse(uiRouter.IsDeathObserving);
+                Assert.AreEqual(ArenaModalKind.Death, uiRouter.TopModal);
+                Assert.IsTrue(dialogueFrame.activeInHierarchy);
+
+                // Button-click Quan sát & reopen must behave identically
+                observeBtn.onClick.Invoke();
+                yield return null;
+                Assert.IsTrue(uiRouter.IsDeathObserving);
+                Assert.IsFalse(dialogueFrame.activeInHierarchy);
+                Assert.IsTrue(reopenBtn.gameObject.activeInHierarchy);
+
+                reopenBtn.onClick.Invoke();
+                yield return null;
+                Assert.IsFalse(uiRouter.IsDeathObserving);
+                Assert.AreEqual(ArenaModalKind.Death, uiRouter.TopModal);
+                Assert.IsTrue(dialogueFrame.activeInHierarchy);
+            }
+            finally
+            {
+                InputSystem.RemoveDevice(kb);
+            }
 
             // Revive in place using Hồi Sinh Phù
             var reviveBtn = uiRouter.DeathWindow.GetComponentsInChildren<Button>(true).First(b => b.name == "DeathAction_0");

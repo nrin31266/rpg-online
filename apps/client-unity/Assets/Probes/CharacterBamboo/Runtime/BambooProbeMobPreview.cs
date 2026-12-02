@@ -22,6 +22,8 @@ namespace HuyenLo.Probes
         private float damageAt = -100;
         private int damage;
         private bool critical;
+        private Vector3 damageOrigin;
+        private static int damageStaggerIndex;
         public bool CombatDriven { get; set; }
         public SpriteRenderer Visual => visual;
         private float clock;
@@ -83,7 +85,16 @@ namespace HuyenLo.Probes
             Sample(clock);
         }
 
-        public void ShowDamage(int value, bool crit = false) { damage = value; critical = crit && value > 0; damageAt = Time.time; }
+        public void ShowDamage(int value, bool crit = false)
+        {
+            damage = value;
+            critical = crit && value > 0;
+            damageAt = Time.time;
+            int slot = damageStaggerIndex++ % 6;
+            float ox = ((slot % 3) - 1) * 0.24f;
+            float oy = (slot / 3) * 0.22f;
+            damageOrigin = transform.position + new Vector3(ox, oy, 0f);
+        }
         public void ShowSkillImpact(Sprite[] sprites)
         { skillImpact=sprites;skillImpactAt=Time.time; }
 
@@ -105,7 +116,7 @@ namespace HuyenLo.Probes
             var state = mob.state;
             bool attacking = state == BambooProbeCombatSession.MobState.Attack || state == BambooProbeCombatSession.MobState.Recovery;
             float age=now-mob.actionAt;
-            float hitAt=mob.ranged?mob.stats.rangedHit:combatDefinition!=null?combatDefinition.mobHit:.3f;
+            float hitAt = mob.ranged ? (mob.rangedHitAt > 0f ? mob.rangedHitAt : mob.stats.rangedHit) : combatDefinition != null ? combatDefinition.mobHit : .3f;
             float releaseAt=mob.ranged?BambooProbeCombatSession.MobRangedRelease(hitAt):hitAt;
             bool windingUp=attacking && age<releaseAt;
             int pose = attacking && !(mob.diving && mob.resolved)
@@ -192,11 +203,12 @@ namespace HuyenLo.Probes
                     if(sampleAge<releaseAt)break;
                     var shot=shots[i];
                     shot.sprite=combatDefinition.rangedSpark[i];
-                    float t=Mathf.InverseLerp(releaseAt,hitAt,sampleAge);
-                    shot.transform.position=Vector2.Lerp(muzzle,mob.aim,t);
-                    shot.transform.localScale=Vector3.one*.60f;
-                    shot.transform.rotation=Quaternion.identity;
-                    shot.color=new Color(1,1,1,.8f);
+                    float t = Mathf.InverseLerp(releaseAt, hitAt, sampleAge);
+                    Vector2 arcPos = Vector2.Lerp(muzzle, mob.aim, t) + Vector2.up * (Mathf.Sin(t * Mathf.PI) * 0.24f);
+                    shot.transform.position = arcPos;
+                    shot.transform.localScale = Vector3.one * .60f;
+                    shot.transform.rotation = Quaternion.identity;
+                    shot.color = new Color(1, 1, 1, .92f);
                 }
             }
         }
@@ -213,7 +225,7 @@ namespace HuyenLo.Probes
         private void OnGUI()
         {
             if (!CombatDriven || Time.time - damageAt > .8f || Camera.main == null) return;
-            BambooProbeCombatText.Draw(transform.position, Time.time - damageAt, damage, critical, false, combatDefinition != null ? combatDefinition.critIcon : null);
+            BambooProbeCombatText.Draw(damageOrigin, Time.time - damageAt, damage, critical, false, combatDefinition != null ? combatDefinition.critIcon : null);
         }
         public static float BurnScale(Vector2 size) => Mathf.Clamp(size.y * 0.22f / (36f / 96f), 0.55f, 1.05f);
 

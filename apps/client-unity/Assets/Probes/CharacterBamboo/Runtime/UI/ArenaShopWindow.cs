@@ -163,7 +163,7 @@ namespace HuyenLo.Probes.UI
             var commands = ArenaUiStyle.CreateWindowCommands(bg.rectTransform);
             var close = ArenaUiStyle.CreateWindowCommand("CloseShop", commands, theme, router.BackCommandLabel, 122f, true, router.Back);
             backLabel = close.GetComponentInChildren<TMP_Text>();
-            confirmBtn = ArenaUiStyle.CreateWindowCommand("ShopAction", commands, theme, "Mua [E]", 116f, false,
+            confirmBtn = ArenaUiStyle.CreateWindowCommand("ShopAction", commands, theme, "Mua [1]", 116f, false,
                 () => OpenItemActions(SelectedItemSlot()));
             confirmBtnLabel = confirmBtn.GetComponentInChildren<TMP_Text>();
             choices = ArenaUiStyle.CreateRect("ShopChoices", commands);
@@ -176,7 +176,7 @@ namespace HuyenLo.Probes.UI
             choicesLayout.childForceExpandWidth = false;
             choicesLayout.childForceExpandHeight = false;
             choicesLayout.childAlignment = TextAnchor.MiddleLeft;
-            oneButton = ArenaUiStyle.CreateButton("TradeOne", choices, theme, "Mua 1 [E]", 118, 34, 14f, () => ConfirmQuantity(1));
+            oneButton = ArenaUiStyle.CreateButton("TradeOne", choices, theme, "Mua 1 [1]", 118, 34, 14f, () => ConfirmQuantity(1));
             oneLabel = oneButton.GetComponentInChildren<TMP_Text>();
             var many = ArenaUiStyle.CreateButton("TradeMany", choices, theme, "Mua nhiều", 128, 34, 14f, BeginQuantity);
             manyLabel = many.GetComponentInChildren<TMP_Text>();
@@ -196,8 +196,8 @@ namespace HuyenLo.Probes.UI
             actionSource = slot.button;
             confirmBtn.gameObject.SetActive(false);
             choices.gameObject.SetActive(true);
-            backLabel.text = "Quay lại [Esc]";
-            oneLabel.text = sellTab ? "Bán 1 [E]" : "Mua 1 [E]";
+            backLabel.text = "Quay lại [2]";
+            oneLabel.text = sellTab ? "Bán 1 [1]" : "Mua 1 [1]";
             manyLabel.text = sellTab ? "Bán nhiều" : "Mua nhiều";
             oneButton.Select();
         }
@@ -291,7 +291,7 @@ namespace HuyenLo.Probes.UI
                     detailsPanel.ShowCatalogEntry(selDef, combat.PlayerLevel, combat.PlayerClass, reason);
                     confirmBtn.interactable = string.IsNullOrEmpty(reason);
                 }
-                confirmBtnLabel.text = "Mua [E]";
+                confirmBtnLabel.text = "Mua [1]";
             }
             else
             {
@@ -317,7 +317,7 @@ namespace HuyenLo.Probes.UI
                     detailsPanel.ShowInstance(selInst, def, combat.PlayerLevel, combat.PlayerClass, false, reason);
                     confirmBtn.interactable = canSell;
                 }
-                confirmBtnLabel.text = "Bán [E]";
+                confirmBtnLabel.text = "Bán [1]";
             }
         }
     }

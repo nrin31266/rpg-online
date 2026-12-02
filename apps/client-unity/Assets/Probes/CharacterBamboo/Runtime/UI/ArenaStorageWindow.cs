@@ -132,7 +132,7 @@ namespace HuyenLo.Probes.UI
             detailsPanel.actionsContainer.gameObject.SetActive(false);
 
             var commands = ArenaUiStyle.CreateWindowCommands(bg.rectTransform);
-            confirmBtn = ArenaUiStyle.CreateWindowCommand("ConfirmStorage", commands, theme, "Lấy về túi [E]", 192f, false, BeginQuantity);
+            confirmBtn = ArenaUiStyle.CreateWindowCommand("ConfirmStorage", commands, theme, "Lấy về túi [1]", 192f, false, BeginQuantity);
             var backButton = ArenaUiStyle.CreateWindowCommand("CloseWindow", commands, theme, router.BackCommandLabel, 122f, true, router.Back);
             backLabel = backButton.GetComponentInChildren<TMP_Text>();
             confirmLabel = confirmBtn.GetComponentInChildren<TMP_Text>();
@@ -181,7 +181,7 @@ namespace HuyenLo.Probes.UI
             {
                 detailsPanel.Clear(depositMode ? "Chọn vật phẩm trong Hành trang để gửi vào Kho." : "Chọn vật phẩm trong Kho Mộc An để lấy về túi.");
             }
-            confirmLabel.text = depositMode ? "Gửi vào kho [E]" : "Lấy về túi [E]";
+            confirmLabel.text = depositMode ? "Gửi vào kho [1]" : "Lấy về túi [1]";
         }
 
         private void OnSlotClicked(int idx)

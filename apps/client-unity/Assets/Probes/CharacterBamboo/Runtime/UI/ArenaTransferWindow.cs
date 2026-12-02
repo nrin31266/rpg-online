@@ -232,7 +232,7 @@ namespace HuyenLo.Probes.UI
             costStoneText.gameObject.AddComponent<LayoutElement>().minHeight = 20;
 
             var commands = ArenaUiStyle.CreateWindowCommands(bg.rectTransform);
-            confirmBtn = ArenaUiStyle.CreateWindowCommand("ConfirmTransfer", commands, theme, "Chuyển cấp [E]", 168f, false, OnConfirm);
+            confirmBtn = ArenaUiStyle.CreateWindowCommand("ConfirmTransfer", commands, theme, "Chuyển cấp [1]", 168f, false, OnConfirm);
             var backButton = ArenaUiStyle.CreateWindowCommand("CloseWindow", commands, theme, router.BackCommandLabel, 122f, true, router.Back);
             backLabel = backButton.GetComponentInChildren<TMP_Text>();
         }

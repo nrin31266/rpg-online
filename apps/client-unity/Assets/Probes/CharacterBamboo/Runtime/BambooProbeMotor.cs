@@ -10,16 +10,18 @@ namespace HuyenLo.Probes
         [SerializeField] private float moveSpeed = 4.5f;
         [SerializeField] private float groundAcceleration = 125f;
         [SerializeField] private float groundDeceleration = 150f;
-        [SerializeField] private float airAcceleration = 95f;
-        [SerializeField] private float airDeceleration = 45f;
-        [SerializeField] private float launchSpeed = 12.4f;
-        [SerializeField] private float gravity = 25f;
+        [SerializeField] private float airAcceleration = 105f;
+        [SerializeField] private float airDeceleration = 55f;
+        [SerializeField] private float launchSpeed = 10.2f;
+        [SerializeField] private float airJumpSpeed = 7.4f;
+        [SerializeField] private float airJumpAutoThreshold = 4.1f;
+        [SerializeField] private float gravity = 24f;
         [SerializeField] private float terminalSpeed = 19f;
-        [SerializeField] private float apexVelocityThreshold = 2.2f;
-        [SerializeField] private float apexGravityMultiplier = 0.72f;
-        [SerializeField] private float lowJumpGravityMultiplier = 1.55f;
-        [SerializeField] private float fallGravityMultiplier = 1.22f;
-        [SerializeField] private float waterSurfaceGrace = 0.40f;
+        [SerializeField] private float apexVelocityThreshold = 1.8f;
+        [SerializeField] private float apexGravityMultiplier = 0.78f;
+        [SerializeField] private float lowJumpGravityMultiplier = 1.15f;
+        [SerializeField] private float fallGravityMultiplier = 1.12f;
+        [SerializeField] private float waterSurfaceGrace = 1.2f;
         [SerializeField] private float waterFallGravityMultiplier = 0.58f;
         [SerializeField] private float waterTerminalSpeed = 6.5f;
         [SerializeField] private float coyoteTime = .10f;
@@ -32,18 +34,22 @@ namespace HuyenLo.Probes
         private readonly RaycastHit2D[] surfaceHits = new RaycastHit2D[32];
         private readonly Collider2D[] waterOverlaps = new Collider2D[8];
         private Collider2D support;
+        private Collider2D sunkWaterZone;
         private float clock, lastSupportTime = float.NegativeInfinity;
         private float bufferedUntil = float.NegativeInfinity;
         private float axis;
-        private bool pressed, released, held, sinkHeld, jumpActive;
+        private bool pressed, released, held, heldFromStart, sinkHeld, jumpActive;
+        private int airJumpsUsed;
         private Vector2 spawn;
         private float waterIdleTime;
         private readonly System.Collections.Generic.List<Collider2D> ignoredWater = new();
 
         public bool Grounded { get; private set; }
+        public bool OnWaterSurface { get; private set; }
         public bool Submerged { get; private set; }
         public bool AtApex => !Grounded && Mathf.Abs(body.linearVelocity.y) <= apexVelocityThreshold;
         public int JumpCount { get; private set; }
+        public int AirJumpCount { get; private set; }
         public int Facing { get; private set; } = 1;
         private BambooProbeCombatSession combat;
         public void FaceAction(int direction)
@@ -78,7 +84,18 @@ namespace HuyenLo.Probes
             position.y = nearest.point.y - (feet.offset.y - feet.size.y * .5f) * transform.lossyScale.y + .005f;
             ResetProbe(position, resetCombat);
             if (facing != 0) Facing = facing > 0 ? 1 : -1;
-            support = nearest.collider; Grounded = true; lastSupportTime = clock;
+            support = nearest.collider; Grounded = true; OnWaterSurface = false; lastSupportTime = clock;
+            Physics2D.SyncTransforms();
+            var waterZone = FindWaterTriggerAtFeet();
+            if (waterZone != null)
+            {
+                if (waterZone.TryGetComponent<BambooProbeSurface>(out var ws) && ws.Water &&
+                    feet.bounds.min.y < waterZone.bounds.max.y - 0.18f)
+                {
+                    sunkWaterZone = waterZone;
+                    Submerged = true;
+                }
+            }
             return true;
         }
 
@@ -97,7 +114,7 @@ namespace HuyenLo.Probes
         public void ClearInput()
         {
             axis = 0;
-            pressed = released = held = sinkHeld = false;
+            pressed = released = held = heldFromStart = sinkHeld = false;
             bufferedUntil = float.NegativeInfinity;
         }
 
@@ -111,13 +128,24 @@ namespace HuyenLo.Probes
             {
                 var water = ignoredWater[i];
                 if (feet.bounds.min.y > water.bounds.max.y + .04f || feet.bounds.max.x < water.bounds.min.x || feet.bounds.min.x > water.bounds.max.x)
-                { Physics2D.IgnoreCollision(feet, water, false); ignoredWater.RemoveAt(i); }
+                { Physics2D.IgnoreCollision(feet, water, false); ignoredWater.RemoveAt(i); waterIdleTime = 0f; }
+            }
+            if (sunkWaterZone != null)
+            {
+                if (feet.bounds.min.y > sunkWaterZone.bounds.max.y + .04f ||
+                    feet.bounds.max.x < sunkWaterZone.bounds.min.x ||
+                    feet.bounds.min.x > sunkWaterZone.bounds.max.x)
+                {
+                    sunkWaterZone = null;
+                    waterIdleTime = 0f;
+                }
             }
 
             var velocity = body.linearVelocity;
             bool wasGrounded = Grounded;
             var previousSupport = support;
             Grounded = false;
+            OnWaterSurface = false;
             support = null;
             int count = feet.GetContacts(contacts);
             for (int i = 0; i < count; i++)
@@ -133,19 +161,45 @@ namespace HuyenLo.Probes
                     if (support == null || !IsOneWay(other)) support = other;
                 }
             }
-            // Teleport contacts may arrive a tick later; retain only the already validated surface under the feet.
-            if (!Grounded && wasGrounded && previousSupport != null && !ignoredWater.Contains(previousSupport) && velocity.y <= .1f &&
-                Mathf.Abs(feet.bounds.min.y - previousSupport.bounds.max.y) <= .04f &&
+            // Retain water-surface trigger support or one-tick teleport contacts while within horizontal bounds.
+            if (!Grounded && wasGrounded && previousSupport != null && !ignoredWater.Contains(previousSupport) &&
+                previousSupport != sunkWaterZone && velocity.y <= .1f &&
+                Mathf.Abs(feet.bounds.min.y - previousSupport.bounds.max.y) <= (previousSupport.isTrigger ? .08f : .04f) &&
                 feet.bounds.max.x > previousSupport.bounds.min.x && feet.bounds.min.x < previousSupport.bounds.max.x)
             {
-                Grounded = true; support = previousSupport;
+                Grounded = true;
+                support = previousSupport;
+            }
+            // Catch descending feet on an authored water trigger surface when not sunk.
+            if (!Grounded && velocity.y <= .1f && sunkWaterZone == null && !sinkHeld)
+            {
+                var waterTrigger = FindWaterTriggerAtFeet();
+                if (waterTrigger != null)
+                {
+                    float topY = waterTrigger.bounds.max.y;
+                    if (feet.bounds.min.y >= topY - .18f && feet.bounds.min.y <= topY + .10f)
+                    {
+                        float snapY = topY - (feet.offset.y - feet.size.y * .5f) * transform.lossyScale.y + .005f;
+                        body.position = new Vector2(body.position.x, snapY);
+                        Physics2D.SyncTransforms();
+                        velocity.y = 0f;
+                        Grounded = true;
+                        support = waterTrigger;
+                    }
+                }
             }
 
             if (Grounded)
             {
                 lastSupportTime = clock;
+                if (support != null && support.TryGetComponent<BambooProbeSurface>(out var supSurf) && supSurf.Water)
+                    OnWaterSurface = true;
                 if (!wasGrounded)
+                {
                     jumpActive = false;
+                    airJumpsUsed = 0;
+                    heldFromStart = false;
+                }
             }
             bool acting=combat!=null && combat.PlayerActing;
             if(acting){Facing=combat.ActionFacing;pressed=false;bufferedUntil=float.NegativeInfinity;}
@@ -153,48 +207,87 @@ namespace HuyenLo.Probes
             float acceleration = Grounded
                 ? (axis == 0 ? groundDeceleration : groundAcceleration)
                 : (axis == 0 ? airDeceleration : airAcceleration);
-            bool onWater = Grounded && support != null && support.TryGetComponent<BambooProbeSurface>(out var standingWater) && standingWater.Water;
-            var waterAbove = Grounded && !onWater ? WaterAboveFeet() : null;
-            Submerged = ignoredWater.Count > 0 || waterAbove != null;
-            float surfaceSpeed = onWater ? support.GetComponent<BambooProbeSurface>().RunSpeedMultiplier
+            var waterAbove = Grounded && !OnWaterSurface ? WaterAboveFeet() : null;
+            Submerged = ignoredWater.Count > 0 || sunkWaterZone != null || waterAbove != null;
+            float surfaceSpeed = OnWaterSurface ? support.GetComponent<BambooProbeSurface>().RunSpeedMultiplier
                 : waterAbove != null ? waterAbove.GetComponent<BambooProbeSurface>().RunSpeedMultiplier : 1;
-            waterIdleTime = onWater && axis == 0 ? waterIdleTime + deltaTime : 0;
-            if (onWater && !pressed && bufferedUntil < clock && (waterIdleTime >= waterSurfaceGrace || sinkHeld))
+            waterIdleTime = OnWaterSurface && Mathf.Abs(axis) < .01f ? waterIdleTime + deltaTime : 0f;
+            if (OnWaterSurface && !pressed && bufferedUntil < clock && (waterIdleTime >= waterSurfaceGrace || sinkHeld))
             {
-                // Ignore only this actor's water plane; gravity lands on the authored bottom.
-                Physics2D.IgnoreCollision(feet, support, true); ignoredWater.Add(support);
-                support = null; Grounded = false; Submerged = true; lastSupportTime = float.NegativeInfinity;
-                velocity.y = Mathf.Min(velocity.y, -1);
+                if (support.isTrigger)
+                    sunkWaterZone = support;
+                else
+                {
+                    Physics2D.IgnoreCollision(feet, support, true);
+                    ignoredWater.Add(support);
+                }
+                support = null; Grounded = false; OnWaterSurface = false; Submerged = true;
+                lastSupportTime = float.NegativeInfinity;
+                velocity.y = Mathf.Min(velocity.y, -1.2f);
             }
             if(acting){if(Grounded)velocity.x=0;}
             else velocity.x = Mathf.MoveTowards(velocity.x, axis * moveSpeed * EquipmentMoveSpeedMultiplier * debugRunSpeed * surfaceSpeed, acceleration * deltaTime);
 
-            // Airborne ascent presses belong to this jump, not a queued third launch.
-            if (pressed && (!jumpActive || velocity.y <= 0)) bufferedUntil = clock + jumpBufferTime;
+            // Airborne ascent presses belong to Beat 2 of this jump, not a queued third launch.
+            if (pressed && (!jumpActive || velocity.y <= 0f)) bufferedUntil = clock + jumpBufferTime;
+            if (released || !held) heldFromStart = false;
 
             bool started = bufferedUntil >= clock && clock - lastSupportTime <= coyoteTime;
             if (started)
             {
                 velocity.y = launchSpeed;
                 Grounded = false;
+                OnWaterSurface = false;
                 jumpActive = true;
+                airJumpsUsed = 0;
+                heldFromStart = held && !released;
                 JumpCount++;
                 lastSupportTime = bufferedUntil = float.NegativeInfinity;
             }
+            else if (!Grounded && airJumpsUsed == 0 && jumpActive)
+            {
+                bool explicitSecondBeat = pressed && velocity.y > -terminalSpeed * 0.7f;
+                bool continuousHoldBeat = heldFromStart && velocity.y <= airJumpAutoThreshold && velocity.y > 0f;
+                if (explicitSecondBeat || continuousHoldBeat)
+                {
+                    velocity.y = Mathf.Max(velocity.y, airJumpSpeed);
+                    airJumpsUsed = 1;
+                    AirJumpCount++;
+                    bufferedUntil = float.NegativeInfinity;
+                }
+            }
 
-            float gravScale;
-            if (Mathf.Abs(velocity.y) <= apexVelocityThreshold && jumpActive)
-                gravScale = apexGravityMultiplier;
-            else if (velocity.y > 0f)
-                gravScale = held ? 1f : lowJumpGravityMultiplier;
+            if (OnWaterSurface)
+            {
+                velocity.y = Mathf.Max(0f, velocity.y);
+            }
             else
-                gravScale = Submerged ? waterFallGravityMultiplier : fallGravityMultiplier;
+            {
+                float gravScale;
+                if (Mathf.Abs(velocity.y) <= apexVelocityThreshold && jumpActive)
+                    gravScale = apexGravityMultiplier;
+                else if (velocity.y > 0f)
+                    gravScale = (held || airJumpsUsed > 0) ? 1f : lowJumpGravityMultiplier;
+                else
+                    gravScale = Submerged ? waterFallGravityMultiplier : fallGravityMultiplier;
 
-            float maxFall = Submerged ? waterTerminalSpeed : terminalSpeed;
-            velocity.y = Mathf.Max(-maxFall, velocity.y - gravity * gravScale * deltaTime);
+                float maxFall = Submerged ? waterTerminalSpeed : terminalSpeed;
+                velocity.y = Mathf.Max(-maxFall, velocity.y - gravity * gravScale * deltaTime);
+            }
             body.linearVelocity = velocity;
             pressed = released = false;
             if (body.position.y < -2) ResetProbe();
+        }
+
+        private Collider2D FindWaterTriggerAtFeet()
+        {
+            var world = gameObject.scene.GetPhysicsScene2D();
+            var bounds = feet.bounds;
+            int count = world.OverlapBox(bounds.center, bounds.size, 0f, new ContactFilter2D { useTriggers = true }, waterOverlaps);
+            for (int i = 0; i < count; i++)
+                if (waterOverlaps[i].isTrigger && waterOverlaps[i].TryGetComponent<BambooProbeSurface>(out var water) && water.Water)
+                    return waterOverlaps[i];
+            return null;
         }
 
         private Collider2D WaterAboveFeet()
@@ -217,7 +310,9 @@ namespace HuyenLo.Probes
         private void RestoreWater()
         {
             foreach (var water in ignoredWater) if (water != null) Physics2D.IgnoreCollision(feet, water, false);
-            ignoredWater.Clear(); waterIdleTime = 0;
+            ignoredWater.Clear();
+            sunkWaterZone = null;
+            waterIdleTime = 0;
         }
 
         private static bool IsOneWay(Collider2D collider)
@@ -234,9 +329,10 @@ namespace HuyenLo.Probes
             ClearInput();
             body.position = position;
             body.linearVelocity = Vector2.zero;
-            Grounded = Submerged = jumpActive = false;
+            Grounded = OnWaterSurface = Submerged = jumpActive = false;
             lastSupportTime = float.NegativeInfinity;
-            JumpCount = 0;
+            JumpCount = AirJumpCount = 0;
+            airJumpsUsed = 0;
             if (resetCombat && TryGetComponent<BambooProbeCombatSession>(out var combat)) combat.ResetPlayerCombat();
         }
 

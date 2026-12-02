@@ -204,7 +204,7 @@ namespace HuyenLo.Probes.UI
             var siLe = stepInfoText.gameObject.AddComponent<LayoutElement>(); siLe.minHeight = 30f; siLe.preferredHeight = 32f; siLe.flexibleHeight = 0f;
 
             var commands = ArenaUiStyle.CreateWindowCommands(bg.rectTransform);
-            enhanceBtn = ArenaUiStyle.CreateWindowCommand("ConfirmEnhance", commands, theme, "Cường hóa [E]", 176f, false, OnConfirmEnhance);
+            enhanceBtn = ArenaUiStyle.CreateWindowCommand("ConfirmEnhance", commands, theme, "Cường hóa [1]", 176f, false, OnConfirmEnhance);
             var backButton = ArenaUiStyle.CreateWindowCommand("CloseWindow", commands, theme, router.BackCommandLabel, 122f, true, router.Back);
             backLabel = backButton.GetComponentInChildren<TMP_Text>();
             enhanceBtnLabel = enhanceBtn.GetComponentInChildren<TMP_Text>();
@@ -272,7 +272,7 @@ namespace HuyenLo.Probes.UI
                 costStoneText.text = "";
                 detailsPanel.Clear("Chưa có trang bị trong hành trang.\nHãy mua từ Bách Luyện, tháo món đang mặc hoặc cấp qua F3.");
                 stepInfoText.text = "Chọn trang bị bên trái để cường hóa.";
-                enhanceBtnLabel.text = "Cường hóa [E]";
+                enhanceBtnLabel.text = "Cường hóa [1]";
                 return;
             }
 
@@ -292,7 +292,7 @@ namespace HuyenLo.Probes.UI
                 stepInfoText.text =
                     $"Mục tiêu: +{cost.targetLevel} · Tỷ lệ: {cost.successRatePct}%\n" +
                     "Thất bại vẫn tiêu phí và giữ nguyên cấp.";
-                enhanceBtnLabel.text = $"Cường hóa +{cost.targetLevel} [E]";
+                enhanceBtnLabel.text = $"Cường hóa +{cost.targetLevel} [1]";
             }
             else
             {

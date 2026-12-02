@@ -64,14 +64,12 @@ namespace HuyenLo.Probes
             dev = map.FindAction("ToggleDevTools", true);
             back = map.FindAction("Back", true);
             attack = map.AddAction("CombatExecute", InputActionType.Button, "<Keyboard>/e");
-            attack.AddBinding("<Keyboard>/enter");
-            attack.AddBinding("<Keyboard>/numpadEnter");
             autoAttack=map.AddAction("AutoAttack",InputActionType.Button,"<Keyboard>/t");
             cycle = map.AddAction("CombatCycle", InputActionType.Button, "<Keyboard>/tab");
             select = map.AddAction("CombatSelect", InputActionType.Button, "<Mouse>/leftButton");
             previewSkill = map.AddAction("PreviewSkill", InputActionType.Button, "<Keyboard>/r");
             skillSlots=new InputAction[3];
-            for(int i=0;i<3;i++) skillSlots[i]=map.AddAction("SelectSkill"+i,InputActionType.Button,"<Keyboard>/"+(i+1));
+            for(int i=0;i<3;i++) skillSlots[i]=map.AddAction("SelectSkill"+i,InputActionType.Button,"<Keyboard>/"+(i+3));
         }
 
         private void OnEnable() => map.Enable();
@@ -111,6 +109,16 @@ namespace HuyenLo.Probes
 
             if (back.WasPressedThisFrame())
             {
+                if (uiRouter != null && uiRouter.HandleEscapeAll()) { motor.ClearInput(); StopAutoAttack(); combat?.CancelPending(); return; }
+                if (tools != null && tools.IsOpen) tools.IsOpen = false;
+                else if (autoMode != AttackMode.Manual) StopAutoAttack();
+                else if (combat != null && (combat.Pending || combat.Focus >= 0)) { if (combat.Pending) combat.CancelPending(); else combat.ClearFocus(); }
+                else uiRouter?.ClearNpcFocus();
+                return;
+            }
+
+            if (!textFocused && kb != null && kb.digit2Key.wasPressedThisFrame)
+            {
                 if (uiRouter != null && uiRouter.HandleEscape()) { motor.ClearInput(); StopAutoAttack(); combat?.CancelPending(); return; }
                 if (tools != null && tools.IsOpen) tools.IsOpen = false;
                 else if (autoMode != AttackMode.Manual) StopAutoAttack();
@@ -127,8 +135,9 @@ namespace HuyenLo.Probes
                 motor.ClearInput();
                 StopAutoAttack();
                 combat.CancelPending();
-                if (uiRouter != null && uiRouter.IsDeathObserving && !uiRouter.HasBlockingModal && !textFocused &&
-                    kb != null && (kb.eKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame))
+                if (uiRouter != null && uiRouter.IsDeathObserving && !uiRouter.HasBlockingModal &&
+                    !uiRouter.ConsumedGameplayInputThisFrame && !textFocused &&
+                    kb != null && (kb.digit1Key.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame))
                     uiRouter.ReopenDeathModalFromObserve();
                 return;
             }
@@ -214,8 +223,8 @@ namespace HuyenLo.Probes
             if (combat != null && combat.SkillsEnabled) for (int i = 0; i < 3; i++) if (skillSlots[i].WasPressedThisFrame()) combat.SelectSlot(i);
             if (economy != null && kb != null)
             {
-                if (kb.digit4Key.wasPressedThisFrame) { var res = economy.TryQuickHpPotion(); if (uiRouter != null && !res.ok) uiRouter.ShowToast(res); }
-                if (kb.digit5Key.wasPressedThisFrame) { var res = economy.TryQuickMpPotion(); if (uiRouter != null && !res.ok) uiRouter.ShowToast(res); }
+                if (kb.digit6Key.wasPressedThisFrame) { var res = economy.TryQuickHpPotion(); if (uiRouter != null && !res.ok) uiRouter.ShowToast(res); }
+                if (kb.digit7Key.wasPressedThisFrame) { var res = economy.TryQuickMpPotion(); if (uiRouter != null && !res.ok) uiRouter.ShowToast(res); }
             }
             if (previewSkill.WasPressedThisFrame())
             {

@@ -93,7 +93,7 @@ namespace HuyenLo.Probes.UI
                 };
             }
 
-            var observeChipBtn = ArenaUiStyle.CreateButton("ObserveReopenBtn", transform, theme, "Hồi sinh [E]", 164f, 38f, 13.5f, () =>
+            var observeChipBtn = ArenaUiStyle.CreateButton("ObserveReopenBtn", transform, theme, "Hồi sinh [1]", 164f, 38f, 13.5f, () =>
             {
                 if (router != null) router.ReopenDeathModalFromObserve();
             });
