@@ -550,14 +550,29 @@ namespace HuyenLo.Probes.UI
             entryCommitLabel.text = commitLabel;
             entryField.contentType = numeric ? TMP_InputField.ContentType.IntegerNumber : TMP_InputField.ContentType.Standard;
             entryField.characterLimit = numeric ? 4 : 200;
-            entryField.SetTextWithoutNotify(initialValue);
+            if (entryField.placeholder is TMP_Text ph)
+                ph.text = numeric ? "Nhập số lượng..." : "Nhập nội dung...";
+            entryField.SetTextWithoutNotify(initialValue ?? "");
             entryGlyph.gameObject.SetActive(numeric && entryGlyph.sprite != null);
             entryRoot.gameObject.SetActive(true);
             SyncBottomHudVisibility();
             entryField.Select();
             entryField.ActivateInputField();
+            CollapseEntrySelectionToEnd();
             UpdateNavigationFrame();
             MarkGameplayInputConsumed();
+        }
+
+        private void CollapseEntrySelectionToEnd()
+        {
+            if (entryField == null) return;
+            int end = entryField.text != null ? entryField.text.Length : 0;
+            entryField.caretPosition = end;
+            entryField.selectionAnchorPosition = end;
+            entryField.selectionFocusPosition = end;
+            entryField.stringPosition = end;
+            entryField.selectionStringAnchorPosition = end;
+            entryField.selectionStringFocusPosition = end;
         }
 
         private void BuildEntryPrompt()
@@ -592,6 +607,8 @@ namespace HuyenLo.Probes.UI
             ArenaUiStyle.Stretch(row, 20f, 14f, 20f, 48f);
             entryField = ArenaUiStyle.CreateInputField("EntryField", row, theme, "", 0f, 32f);
             entryField.shouldActivateOnSelect = false;
+            entryField.onFocusSelectAll = false;
+            entryField.restoreOriginalTextOnEscape = false;
             ArenaUiStyle.Stretch(entryField.GetComponent<RectTransform>());
             var commands = ArenaUiStyle.CreateWindowCommands(frame);
             ArenaUiStyle.CreateWindowCommand("CancelEntry", commands, theme, "Quay lại [2]", 122f, true, CloseEntry);
@@ -610,7 +627,11 @@ namespace HuyenLo.Probes.UI
             if (!HasEntryPrompt || entryAction == null) return;
             bool accepted = entryAction(entryField.text.Trim());
             if (accepted) CloseEntry();
-            else entryField.ActivateInputField();
+            else
+            {
+                entryField.ActivateInputField();
+                CollapseEntrySelectionToEnd();
+            }
         }
 
         private void CloseEntry()

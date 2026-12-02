@@ -158,6 +158,8 @@ namespace HuyenLo.Probes.UI
             var field = bg.gameObject.AddComponent<TMP_InputField>();
             field.targetGraphic = bg;
             field.contentType = contentType;
+            field.onFocusSelectAll = false;
+            field.restoreOriginalTextOnEscape = false;
 
             var viewport = CreateRect("TextArea", bg.transform);
             Stretch(viewport, 10, 4, 10, 4);
@@ -171,6 +173,16 @@ namespace HuyenLo.Probes.UI
             field.textViewport = viewport;
             field.placeholder = ph;
             field.textComponent = txt;
+            field.onSelect.AddListener(_ =>
+            {
+                int end = field.text != null ? field.text.Length : 0;
+                field.caretPosition = end;
+                field.selectionAnchorPosition = end;
+                field.selectionFocusPosition = end;
+                field.stringPosition = end;
+                field.selectionStringAnchorPosition = end;
+                field.selectionStringFocusPosition = end;
+            });
             return field;
         }
 

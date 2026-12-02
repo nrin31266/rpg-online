@@ -132,7 +132,7 @@ namespace HuyenLo.Probes.UI
     {
         private int enhanceLevel;
         private int slotIndex;
-        private float nextRedrawAt;
+        private int lastTick = -1;
         private readonly UIVertex[] quad = new UIVertex[4];
 
         public int EnhanceLevel => enhanceLevel;
@@ -140,19 +140,31 @@ namespace HuyenLo.Probes.UI
 
         public void SetState(int level, int slotIdx = 0)
         {
-            enhanceLevel = Mathf.Max(0, level);
+            int clamped = Mathf.Max(0, level);
+            bool shouldEnable = clamped > 0;
+            if (clamped == enhanceLevel && slotIdx == slotIndex && enabled == shouldEnable)
+                return;
+            enhanceLevel = clamped;
             slotIndex = slotIdx;
             raycastTarget = false;
-            enabled = enhanceLevel > 0;
-            nextRedrawAt = 0f;
-            SetVerticesDirty();
+            enabled = shouldEnable;
+            lastTick = -1;
+            if (shouldEnable) SetVerticesDirty();
+        }
+
+        protected override void OnDisable()
+        {
+            base.OnDisable();
+            lastTick = -1;
         }
 
         private void Update()
         {
-            if (enhanceLevel > 0 && Time.unscaledTime >= nextRedrawAt)
+            if (enhanceLevel <= 0 || canvasRenderer.cull) return;
+            int tick = Mathf.FloorToInt(Time.unscaledTime * 20f);
+            if (tick != lastTick)
             {
-                nextRedrawAt = Time.unscaledTime + 0.042f;
+                lastTick = tick;
                 SetVerticesDirty();
             }
         }
@@ -178,7 +190,7 @@ namespace HuyenLo.Probes.UI
             float perimeter = 2f * (w + h);
             float sizeScale = Mathf.Clamp(Mathf.Min(w, h) / 40f, 0.85f, 1.8f);
             float stepDist = 2.8f * sizeScale;
-            float baseHeadU = Time.unscaledTime * 0.52f + slotIndex * 0.07f;
+            float baseHeadU = Time.unscaledTime * 0.28f + slotIndex * 0.07f;
 
             for (int c = 0; c < comets.Length; c++)
             {

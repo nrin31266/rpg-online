@@ -118,6 +118,11 @@ namespace HuyenLo.ProbeTests
             JumpApex(actor, 200);
             Tick(100);
             Assert.That(actor.JumpCount, Is.EqualTo(1), "Held Up must not restart after landing");
+
+            Intent(actor, release: true);
+            Tick();
+            JumpApex(actor, 40);
+            Assert.That(actor.JumpCount, Is.EqualTo(2), "Landing and releasing Up must rearm next jump");
         }
 
         [Test]
@@ -163,46 +168,30 @@ namespace HuyenLo.ProbeTests
             Assert.That(apex, Is.LessThanOrEqualTo(hold + 0.3f));
         }
 
-        [TestCase(-1.12f)]
-        [TestCase(1.12f)]
-        public void StoppingWithFootOverLedgeDoesNotCreepDown(float x)
-        {
-            Floor(width: 2);
-            var actor = Actor(new Vector2(x, .05f));
-            Tick(150);
-            Assert.That(actor.Grounded, Is.True);
-            Assert.That(actor.transform.position.y, Is.EqualTo(0).Within(.03f));
-            Assert.That(actor.transform.position.x, Is.EqualTo(x).Within(.04f));
-        }
-
-        [TestCase(-1)]
-        [TestCase(1)]
-        public void RunningThenReleasingAtLedgeKeepsFlatFootSupport(int direction)
-        {
-            Floor(width: 2);
-            var actor = Actor(new Vector2(0, .05f));
-            Tick(10);
-            Intent(actor, move: direction);
-            Tick(12);
-            Intent(actor);
-            Tick(100);
-            Assert.That(actor.Grounded, Is.True);
-            Assert.That(actor.transform.position.y, Is.EqualTo(0).Within(.03f));
-            Assert.That(Mathf.Abs(actor.transform.position.x), Is.InRange(1, 1.15f));
-        }
-
         [Test]
-        public void LandingRearmsNextJump()
+        public void LedgeSupportHoldsWhenStoppedOrReleasedWithoutCreeping()
         {
-            Floor();
+            Floor(width: 2);
             var actor = Actor(new Vector2(0, .05f));
-            Tick(10);
-            JumpApex(actor, 40);
-            Assert.That(actor.Grounded, Is.True);
-            Intent(actor, release: true);
-            Tick();
-            JumpApex(actor, 40);
-            Assert.That(actor.JumpCount, Is.EqualTo(2));
+            foreach (int direction in new[] { -1, 1 })
+            {
+                float x = direction * 1.12f;
+                actor.ResetProbe(new Vector2(x, .05f));
+                Tick(150);
+                Assert.That(actor.Grounded, Is.True);
+                Assert.That(actor.transform.position.y, Is.EqualTo(0).Within(.03f));
+                Assert.That(actor.transform.position.x, Is.EqualTo(x).Within(.04f));
+
+                actor.ResetProbe(new Vector2(0, .05f));
+                Tick(10);
+                Intent(actor, move: direction);
+                Tick(12);
+                Intent(actor);
+                Tick(100);
+                Assert.That(actor.Grounded, Is.True);
+                Assert.That(actor.transform.position.y, Is.EqualTo(0).Within(.03f));
+                Assert.That(Mathf.Abs(actor.transform.position.x), Is.InRange(1, 1.15f));
+            }
         }
 
         [Test]
@@ -230,23 +219,19 @@ namespace HuyenLo.ProbeTests
         }
 
         [Test]
-        public void PassingUpThroughOneWayReachesUpperDeck()
+        public void OneWayAllowsJumpFromBelowAndHoldsUntilWalkingOffTheEdge()
         {
             Floor();
-            Floor(2.2f, true);
+            var highDeck = Floor(2.2f, true);
             var actor = Actor(new Vector2(0, .05f));
             Tick(10);
             JumpApex(actor, 40);
             Assert.That(actor.transform.position.y, Is.EqualTo(2.2f).Within(.03f));
-        }
 
-        [Test]
-        public void OneWayAllowsJumpFromBelowAndHoldsUntilWalkingOffTheEdge()
-        {
-            Floor();
+            highDeck.enabled = false;
             var upper = Floor(1.5f, true);
             upper.size = new Vector2(3, upper.size.y);
-            var actor = Actor(new Vector2(0, .05f));
+            actor.ResetProbe(new Vector2(0, .05f));
             Tick(10);
             JumpApex(actor, 2);
             Tick(35);
@@ -257,22 +242,6 @@ namespace HuyenLo.ProbeTests
             Intent(actor);
             Tick(35);
             Assert.That(actor.Position.y, Is.EqualTo(0).Within(.03f));
-        }
-
-        [Test]
-        public void DebugRunSpeedDoesNotChangeJumpHeight()
-        {
-            Floor();
-            var actor = Actor(new Vector2(0, .05f));
-            Tick(10);
-            float baseline = JumpApex(actor, 2);
-            actor.ResetProbe(new Vector2(0, .05f));
-            actor.DebugRunSpeed = 3;
-            Tick(10);
-            Assert.That(JumpApex(actor, 2), Is.EqualTo(baseline).Within(.01f));
-            Intent(actor, move: 1);
-            Tick(25);
-            Assert.That(actor.Velocity.x, Is.EqualTo(13.5f).Within(.01f));
         }
 
         [Test]

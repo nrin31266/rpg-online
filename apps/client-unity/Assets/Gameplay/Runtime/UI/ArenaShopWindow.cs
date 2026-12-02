@@ -167,7 +167,7 @@ namespace HuyenLo.Probes.UI
                 () => OpenItemActions(SelectedItemSlot()));
             confirmBtnLabel = confirmBtn.GetComponentInChildren<TMP_Text>();
             choices = ArenaUiStyle.CreateRect("ShopChoices", commands);
-            choices.sizeDelta = new Vector2(250f, 34f);
+            choices.sizeDelta = new Vector2(258f, 34f);
             ArenaUiStyle.PlaceWindowCommand(choices, false);
             var choicesLayout = choices.gameObject.AddComponent<HorizontalLayoutGroup>();
             choicesLayout.spacing = 6f;
@@ -176,7 +176,7 @@ namespace HuyenLo.Probes.UI
             choicesLayout.childForceExpandWidth = false;
             choicesLayout.childForceExpandHeight = false;
             choicesLayout.childAlignment = TextAnchor.MiddleLeft;
-            oneButton = ArenaUiStyle.CreateButton("TradeOne", choices, theme, "Mua 1 [1]", 118, 34, 14f, () => ConfirmQuantity(1));
+            oneButton = ArenaUiStyle.CreateButton("TradeOne", choices, theme, "Xác nhận [1]", 124, 34, 14f, () => ConfirmQuantity(1));
             oneLabel = oneButton.GetComponentInChildren<TMP_Text>();
             var many = ArenaUiStyle.CreateButton("TradeMany", choices, theme, "Mua nhiều", 128, 34, 14f, BeginQuantity);
             manyLabel = many.GetComponentInChildren<TMP_Text>();
@@ -197,7 +197,7 @@ namespace HuyenLo.Probes.UI
             confirmBtn.gameObject.SetActive(false);
             choices.gameObject.SetActive(true);
             backLabel.text = "Quay lại [2]";
-            oneLabel.text = sellTab ? "Bán 1 [1]" : "Mua 1 [1]";
+            oneLabel.text = "Xác nhận [1]";
             manyLabel.text = sellTab ? "Bán nhiều" : "Mua nhiều";
             oneButton.Select();
         }
@@ -207,7 +207,7 @@ namespace HuyenLo.Probes.UI
             string title = sellTab ? "Nhập số lượng bán" : "Nhập số lượng mua";
             if (!sellTab && router.Economy.Catalog.Get(selectedBuyTemplateId) is ItemDefinition item)
                 title += $" · {item.buyPrice:N0} Vàng/món";
-            router.OpenEntryPrompt(title, "1", true, "Đồng ý [Enter]",
+            router.OpenEntryPrompt(title, "", true, "Đồng ý [Enter]",
                 value => ConfirmQuantity(int.TryParse(value, out int amount) ? amount : 0));
         }
 

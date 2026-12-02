@@ -420,6 +420,7 @@ namespace HuyenLo.ProbeTests
                 Assert.AreEqual(0, economy.Bag.CountTemplate(item), "Key.E inside shop modal must not confirm trade.");
                 yield return Press(Key.Digit1);
                 Assert.AreEqual("TradeOne", EventSystem.current.currentSelectedGameObject.name);
+                Assert.AreEqual("Xác nhận [1]", EventSystem.current.currentSelectedGameObject.GetComponentInChildren<TMPro.TMP_Text>(true).text);
                 yield return Press(Key.Enter);
                 Assert.AreEqual(1, economy.Bag.CountTemplate(item));
                 Assert.AreSame(slot.gameObject, EventSystem.current.currentSelectedGameObject);
@@ -427,9 +428,12 @@ namespace HuyenLo.ProbeTests
                 yield return Press(Key.Digit1);
                 yield return Press(Key.RightArrow);
                 Assert.AreEqual("TradeMany", EventSystem.current.currentSelectedGameObject.name);
+                Assert.AreEqual("Mua nhiều", EventSystem.current.currentSelectedGameObject.GetComponentInChildren<TMPro.TMP_Text>(true).text);
                 yield return Press(Key.Digit1);
                 Assert.IsTrue(uiRouter.HasEntryPrompt);
                 var quantity = uiRouter.GetComponentsInChildren<TMPro.TMP_InputField>().First(field => field.name == "EntryField");
+                Assert.AreEqual("", quantity.text, "Quantity input must open empty by default.");
+                Assert.IsFalse(quantity.onFocusSelectAll, "Quantity input must not select-all on focus so Backspace deletes one char.");
                 quantity.text = "3";
                 Assert.IsTrue(uiRouter.HandleEscape());
                 Assert.AreEqual("TradeMany", EventSystem.current.currentSelectedGameObject.name);
@@ -445,6 +449,36 @@ namespace HuyenLo.ProbeTests
                 Assert.AreEqual(4, economy.Bag.CountTemplate(item));
                 Assert.AreEqual(startingGold - 4 * economy.Catalog.Get(item).buyPrice, economy.Gold);
                 Assert.AreSame(slot.gameObject, EventSystem.current.currentSelectedGameObject);
+
+                // Storage skip prompt for non-stackable / qty 1 vs prompt with empty text for qty > 1
+                uiRouter.CloseAllModals();
+                yield return null;
+                var mocAn = arena.Npcs[(int)NpcId.MocAn].view.transform.position;
+                motor.PlaceOnGround(new Vector2(mocAn.x + 0.5f, mocAn.y));
+                Assert.IsTrue(economy.DevGrantItem("wpn_kiem_1_bach_hac", "1").ok);
+                Assert.IsTrue(economy.DevGrantItem("pot_hp_1", "5").ok);
+                uiRouter.OpenStorage();
+                yield return null;
+                var storage = uiRouter.GetComponentInChildren<ArenaStorageWindow>();
+                storage.GetComponentsInChildren<Button>().First(b => b.name == "DepositTab").onClick.Invoke();
+                yield return null;
+                var bagSwordSlot = storage.GetComponentsInChildren<ItemSlotView>(false)
+                    .First(s => s.BoundTemplateId == "wpn_kiem_1_bach_hac");
+                storage.ConfirmFromSlot(bagSwordSlot);
+                yield return null;
+                Assert.IsFalse(uiRouter.HasEntryPrompt, "Non-stackable storage deposit must not prompt for quantity.");
+                Assert.AreEqual(1, economy.Storage.CountTemplate("wpn_kiem_1_bach_hac"));
+                var bagPotSlot = storage.GetComponentsInChildren<ItemSlotView>(false)
+                    .First(s => s.BoundTemplateId == "pot_hp_1");
+                storage.ConfirmFromSlot(bagPotSlot);
+                yield return null;
+                Assert.IsTrue(uiRouter.HasEntryPrompt, "Stackable qty > 1 storage deposit must prompt for quantity.");
+                var storQty = uiRouter.GetComponentsInChildren<TMPro.TMP_InputField>().First(field => field.name == "EntryField");
+                Assert.AreEqual("", storQty.text);
+                storQty.text = "3";
+                yield return Press(Key.Enter);
+                Assert.AreEqual(3, economy.Storage.CountTemplate("pot_hp_1"));
+                Assert.AreEqual(2, economy.Bag.CountTemplate("pot_hp_1"));
             }
             finally
             {
@@ -711,161 +745,6 @@ namespace HuyenLo.ProbeTests
         }
 
         [UnityTest]
-        public IEnumerator CaptureUiScreenshotsAt1080pAnd720p()
-        {
-            string outDir = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../../../artifacts/combat-arena/ui-integration"));
-            System.IO.Directory.CreateDirectory(outDir);
-
-            var canvas = uiRouter.GetComponent<Canvas>();
-            var cam = Camera.main;
-            Assert.IsNotNull(canvas);
-            Assert.IsNotNull(cam);
-
-            IEnumerator SaveShot(string fileName, int w, int h)
-            {
-                var rt = new RenderTexture(w, h, 24, RenderTextureFormat.ARGB32);
-                var prevMode = canvas.renderMode;
-                var prevCam = canvas.worldCamera;
-                var prevPlane = canvas.planeDistance;
-
-                canvas.renderMode = RenderMode.ScreenSpaceCamera;
-                canvas.worldCamera = cam;
-                canvas.planeDistance = 5f;
-                cam.targetTexture = rt;
-                Canvas.ForceUpdateCanvases();
-                yield return null;
-                yield return new WaitForEndOfFrame();
-                cam.Render();
-
-                var prevActive = RenderTexture.active;
-                RenderTexture.active = rt;
-                var tex = new Texture2D(w, h, TextureFormat.RGB24, false);
-                tex.ReadPixels(new Rect(0, 0, w, h), 0, 0);
-                tex.Apply();
-                RenderTexture.active = prevActive;
-
-                string fullPath = System.IO.Path.Combine(outDir, fileName);
-                System.IO.File.WriteAllBytes(fullPath, tex.EncodeToPNG());
-                Object.Destroy(tex);
-
-                cam.targetTexture = null;
-                canvas.renderMode = prevMode;
-                canvas.worldCamera = prevCam;
-                canvas.planeDistance = prevPlane;
-                Canvas.ForceUpdateCanvases();
-                Object.Destroy(rt);
-
-                Assert.IsTrue(System.IO.File.Exists(fullPath), $"Missing screenshot {fullPath}");
-            }
-
-            // 1. HUD Combat: Bow Lv20 facing Boss141 "Huyền Nham Cự Thú" with "Đóng Băng" status + focus-pinned diamond
-            economy.DevApplyPresetProfile(DevProfileId.BowLv20);
-            int bossIdx = System.Array.FindIndex(combat.Mobs, m => m.view != null && m.view.Definition != null && m.view.Definition.boss);
-            Assert.GreaterOrEqual(bossIdx, 0);
-            motor.PlaceOnGround(combat.Mobs[bossIdx].home + Vector2.left * 2.2f);
-            combat.Select(bossIdx, BambooProbeCombatSession.FocusMode.Explicit);
-            combat.Mobs[bossIdx].frozenUntil = combat.Clock + 6f;
-            combat.SetPlayerHpMpForProbe(combat.MaxHP - 45, combat.MaxMP - 20);
-            yield return new WaitForFixedUpdate();
-            yield return null;
-            yield return SaveShot("01_hud_combat_1080x700.png", 1080, 700);
-            yield return SaveShot("01_hud_combat_720p.png", 1280, 720);
-            yield return SaveShot("01_hud_combat_1080p.png", 1920, 1080);
-
-            // 2. Inventory 60-slot + 6-slot 3/3 with "Khuyết Nhận Kiếm" inspected + open left-docked F3 DEV side-by-side
-            economy.DevApplyPresetProfile(DevProfileId.SwordLv20);
-            economy.DevGrantItem("wpn_khuyet_nhan_kiem", "1");
-            economy.DevGrantItem("ring_3_huyen_an", "1", ItemRarity.Epic);
-            economy.DevGrantItem("arm_3_kim_long", "1", ItemRarity.Rare);
-            uiRouter.ToggleInventory(CharacterTab.Gear);
-            uiRouter.SetDevPanelOpen(true);
-            yield return null;
-            var invWin = uiRouter.GetComponentsInChildren<ArenaInventoryWindow>(true)[0];
-            var invSlotButtons = invWin
-                .GetComponentsInChildren<ItemSlotView>(false)
-                .FirstOrDefault(s => s.BoundTemplateId == "wpn_khuyet_nhan_kiem");
-            if (invSlotButtons != null && invSlotButtons.button != null)
-                invSlotButtons.button.onClick.Invoke();
-            yield return SaveShot("02_inventory_dev_1080x700.png", 1080, 700);
-
-            // 2b. [K] Skills & Passives tab inside Character/Inventory window
-            uiRouter.SetDevPanelOpen(false);
-            invWin.ShowTab(CharacterTab.Skills);
-            yield return null;
-            yield return SaveShot("02_skills_tab_1080x700.png", 1080, 700);
-            economy.DevApplyPresetProfile(DevProfileId.FreshLv20);
-            invWin.ShowTab(CharacterTab.Attributes);
-            yield return SaveShot("02_attributes_720p.png", 1280, 720);
-            invWin.GetComponentsInChildren<Button>().First(button => button.name == "AddAmount").onClick.Invoke();
-            yield return SaveShot("02_attribute_prompt_720p.png", 1280, 720);
-
-            // 3. NPC Focus + NSO Square Keyboard Menu (stand by Bách Luyện -> 1 prompt, focus NPC, open square buttons without desc box)
-            uiRouter.CloseAllModals();
-            combat.ClearFocus();
-            motor.PlaceOnGround(new Vector2(8.0f, 2.255f));
-            uiRouter.FocusNpc((int)NpcId.BachLuyen);
-            uiRouter.OpenNpcDialogue(NpcId.BachLuyen);
-            yield return new WaitForFixedUpdate();
-            yield return null;
-            yield return SaveShot("03_npc_square_menu_1080x700.png", 1080, 700);
-            uiRouter.Speak(NpcId.BachLuyen, "Lửa lò chẳng đợi kẻ lười.");
-            yield return SaveShot("03_npc_speech_720p.png", 1280, 720);
-
-            // 4. Bách Luyện Enhance Modal
-            uiRouter.CloseAllModals();
-            economy.DevGrantItem("wpn_kiem_2_tran_ma", "1", ItemRarity.Rare, 3);
-            uiRouter.OpenNpcDialogue(NpcId.BachLuyen);
-            uiRouter.OpenEnhance();
-            yield return SaveShot("04_bachluyen_enhance_1080x700.png", 1080, 700);
-
-            // 5. Yên Thảo Shop + 6. Settings Utility Popover
-            uiRouter.CloseAllModals();
-            uiRouter.OpenNpcDialogue(NpcId.YenThao);
-            uiRouter.OpenShop(NpcId.YenThao);
-            var shop = uiRouter.GetComponentInChildren<ArenaShopWindow>();
-            var product = shop.GetComponentsInChildren<ItemSlotView>().First(slot => slot.BoundTemplateId != null);
-            shop.OpenItemActions(product);
-            yield return SaveShot("05_yenthao_shop_1080x700.png", 1080, 700);
-            shop.GetComponentsInChildren<Button>().First(button => button.name == "TradeMany").onClick.Invoke();
-            yield return SaveShot("05_yenthao_quantity_720p.png", 1280, 720);
-
-            uiRouter.CloseAllModals();
-            uiRouter.OpenUtility(UtilityPopoverKind.Settings);
-            yield return SaveShot("06_settings_popover_1080x700.png", 1080, 700);
-            uiRouter.CloseAllModals();
-            uiRouter.OpenUtility(UtilityPopoverKind.Chat);
-            yield return SaveShot("07_chat_720p.png", 1280, 720);
-            uiRouter.CloseAllModals();
-
-            // 8. All Enhancement Tiers (+0..+8) side-by-side in Enhance grid + +8 IconBox preview
-            economy.DevApplyPresetProfile(DevProfileId.FreshLv20);
-            for (int lv = 0; lv <= 8; lv++)
-                economy.DevGrantItem("wpn_kiem_3_huyen_diem", "1", ItemRarity.Rare, lv);
-            uiRouter.OpenEnhance();
-            yield return null;
-            var enh8 = uiRouter.GetComponentsInChildren<ItemSlotView>(false).FirstOrDefault(s => s.name == "EnhSlot_8");
-            if (enh8 != null && enh8.button != null) enh8.button.onClick.Invoke();
-            yield return null;
-            yield return SaveShot("08_enhance_tiers_720p.png", 1280, 720);
-            uiRouter.CloseAllModals();
-
-            // 9. NSO-style Transfer Window with Source (+4) -> Target (+0)
-            economy.DevApplyPresetProfile(DevProfileId.SwordLv20);
-            economy.DevGrantItem("wpn_kiem_1_bach_hac", "1", ItemRarity.Uncommon, 4);
-            economy.DevGrantItem("wpn_kiem_2_tran_ma", "1", ItemRarity.Rare, 0);
-            uiRouter.OpenTransfer();
-            yield return null;
-            var trSlots = uiRouter.GetComponentsInChildren<ItemSlotView>(false).Where(s => s.name.StartsWith("TrSlot_")).ToArray();
-            var srcSlot = trSlots.FirstOrDefault(s => s.BoundTemplateId == "wpn_kiem_1_bach_hac");
-            var dstSlot = trSlots.FirstOrDefault(s => s.BoundTemplateId == "wpn_kiem_2_tran_ma");
-            if (srcSlot != null) srcSlot.button.onClick.Invoke();
-            if (dstSlot != null) dstSlot.button.onClick.Invoke();
-            yield return null;
-            yield return SaveShot("09_transfer_nso_720p.png", 1280, 720);
-            uiRouter.CloseAllModals();
-        }
-
-        [UnityTest]
         public IEnumerator EnhanceSlotEffectMatchesAllTierLevels()
         {
             economy.DevApplyPresetProfile(DevProfileId.FreshLv20);
@@ -1051,6 +930,16 @@ namespace HuyenLo.ProbeTests
                 InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.F));
                 yield return null;
                 Assert.AreEqual(ArenaModalKind.None, uiRouter.TopModal, "Pressing Key.F again should close Inventory.");
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+                yield return null;
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.B));
+                yield return null;
+                Assert.AreEqual(ArenaModalKind.Inventory, uiRouter.TopModal, "Key.B should also open Inventory.");
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+                yield return null;
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.B));
+                yield return null;
+                Assert.AreEqual(ArenaModalKind.None, uiRouter.TopModal, "Pressing Key.B again should close Inventory.");
                 InputSystem.QueueStateEvent(keyboard, new KeyboardState());
                 yield return null;
 

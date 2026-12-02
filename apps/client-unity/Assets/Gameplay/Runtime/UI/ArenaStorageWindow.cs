@@ -198,13 +198,31 @@ namespace HuyenLo.Probes.UI
             if (selectedInstanceId == 0) return;
             long item = selectedInstanceId;
             bool deposit = depositMode;
-            router.OpenEntryPrompt(deposit ? "Số lượng gửi vào kho" : "Số lượng lấy về túi", "1", true, "Đồng ý [Enter]", value =>
+            var econ = router.Economy;
+            if (econ == null) return;
+            var container = deposit ? econ.Bag : econ.Storage;
+            var inst = container.FindByInstanceId(item);
+            if (inst == null) return;
+            var def = econ.Catalog != null ? econ.Catalog.Get(inst.templateId) : null;
+            if (def == null || !def.stackable || inst.quantity <= 1)
+            {
+                var result = deposit
+                    ? econ.TryDepositToStorage(item, 1)
+                    : econ.TryWithdrawFromStorage(item, 1);
+                router.ShowToast(result);
+                if (result.ok) selectedInstanceId = 0;
+                Refresh();
+                return;
+            }
+
+            router.OpenEntryPrompt(deposit ? "Số lượng gửi vào kho" : "Số lượng lấy về túi", "", true, "Đồng ý [Enter]", value =>
             {
                 int quantity = int.TryParse(value, out int amount) ? amount : 0;
                 var result = deposit
                     ? router.Economy.TryDepositToStorage(item, quantity)
                     : router.Economy.TryWithdrawFromStorage(item, quantity);
                 router.ShowToast(result);
+                if (result.ok) selectedInstanceId = 0;
                 Refresh();
                 return result.ok;
             });

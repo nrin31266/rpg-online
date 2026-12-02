@@ -114,6 +114,8 @@ namespace HuyenLo.Probes.UI
             var field = outer.gameObject.AddComponent<TMP_InputField>();
             field.targetGraphic = outer;
             field.contentType = contentType;
+            field.onFocusSelectAll = false;
+            field.restoreOriginalTextOnEscape = false;
 
             var vp = ArenaUiStyle.CreateRect("TextArea", outer.transform);
             ArenaUiStyle.Stretch(vp, 6, 2, 6, 2);
