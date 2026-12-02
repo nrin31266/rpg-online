@@ -37,7 +37,7 @@ Lv 1–2 học nói chuyện và di chuyển. Q3 trao Khuyết Nhận Kiếm đ�
 | 9 | 1.380 | 3.770 | 19 | 9.000 | 44.100 |
 | 10 | 1.750 | 5.150 | 20 | MAX | **53.100** |
 
-Sau phần hướng dẫn, săn quái là nguồn EXP, Vàng, đá, trang bị và nguyên liệu chính. Nhiệm vụ dẫn đường, dạy cách chơi, kể chuyện và mở nội dung. EXP quái xem [World](world-and-content.md); thưởng và bù EXP xem [Nhiệm vụ](quests-and-narrative.md). Giữ đường EXP hiện tại để đo ảnh hưởng của HP và thời gian hồi sinh; chỉ hiệu chỉnh QUEST-03 sau khi thử trọn hành trình.
+Sau phần hướng dẫn, săn quái là nguồn EXP, Vàng, đá, trang bị và nguyên liệu chính. Nhiệm vụ dẫn đường, dạy cách chơi, kể chuyện và mở nội dung. Công thức EXP cơ bản theo cấp quái: `round(10 + 2,5 × L + 0,12 × L²)` (Bù Nhìn luôn trả `0` EXP; ngưỡng cắt chênh cấp chuẩn NSO `|PlayerLevel − MobLevel| > 10 → 0 EXP`; nhân `×3` với Linh Biến và `×6` với Boss Thế Giới; xem thêm bảng quái tại [World](world-and-content.md) và thưởng bù EXP tại [Nhiệm vụ](quests-and-narrative.md)). Giữ đường EXP hiện tại để đo ảnh hưởng của HP và thời gian hồi sinh; chỉ hiệu chỉnh QUEST-03 sau khi thử trọn hành trình.
 
 Ở Lv 20, `CurrentEXP = 0`; không tích EXP ẩn hoặc lên Lv 21, nhưng vẫn nhận phần thưởng khác. Hồ sơ dựng sẵn dùng để trình diễn; `DebugExpMultiplier = 10` chỉ dành cho công cụ phát triển và phải về 1 trong bản phát hành/demo.
 
@@ -68,7 +68,7 @@ Bảng gear và ATK quái đã đối chiếu lại với HP/MP theo cấp; play
 
 **Khi MaxHP/MaxMP thay đổi** do gear/cộng hoặc tẩy điểm: giữ HP/MP hiện có rồi clamp không vượt Max mới; không tự hồi theo tỷ lệ, không revive qua equip/reset. Hồi đầy vẫn qua nghỉ/hồi sinh đã quy định.
 
-Tẩy Mạch Phù mua tại Mộc An theo [giá/stock Items owner](items-and-economy.md#gear-economy); hoàn điểm về unspent, giữ class / level / gear / quest / learned skills. Reset Lv 5 một lần miễn phí. Evidence profiles và sustain ở [Kiểm thử và cân bằng](../04-production/playtest-and-balance.md#character-evidence).
+Tẩy Mạch Phù mua tại Mộc An theo [giá/stock Items owner](items-and-economy.md#gear-economy); hoàn điểm về unspent, giữ class / level / gear / quest / learned skills. Ở Lv 2–4, hệ thống tự cộng `+2 STR / +2 VIT / +1 INT` mỗi cấp (từ Lv 5+ cấp `+5` điểm tự do mỗi cấp); **reset thuộc tính miễn phí một lần tại Lv 5** kích hoạt tự động đúng thời điểm xác nhận nhập phái (hoàn lại trọn `20` điểm tự do tại Lv 5 hoặc `5 × (L − 1)` nếu nhập phái muộn ở Lv 6+). Evidence profiles và sustain ở [Kiểm thử và cân bằng](../04-production/playtest-and-balance.md#character-evidence).
 
 ---
 
@@ -122,7 +122,7 @@ Bốn icon tái dùng motif của phái.
 
 Bí kíp được cấp một lần theo đúng phái, mỗi chồng 1 cuốn và gắn với nhiệm vụ. Có thể cất trong rương của cùng nhân vật; muốn học phải đưa vào túi. Không bán, rơi hoặc giao dịch bí kíp.
 
-Chỉ học khi còn sống, đang rảnh và không có lệnh thi triển chờ. Máy chủ kiểm phái, cấp và kỹ năng học trước; sau đó tiêu sách và ghi đã học theo SkillId trong cùng giao dịch. Yêu cầu gửi lại hoặc học chiêu đã biết bị từ chối mà không tiêu sách. **Bí kíp không có hồi chiêu**; cờ đã học và biên nhận cấp/học ngăn xử lý trùng.
+Chỉ học khi còn sống (`!isDead`), đang rảnh và không có lệnh thi triển chờ. Máy chủ/session kiểm đủ 4 điều kiện trước khi tiêu sách: (1) đúng phái (`PlayerClass`), (2) đủ cấp yêu cầu của kỹ năng, (3) đã học chiêu nhập môn S1 nếu học S2 hoặc S3 (S3 không bắt buộc đã học S2), và (4) chưa mở khóa trước đó trong bitmask `SkillUnlockedMask`. Chỉ khi tất cả hợp lệ mới tiêu 1 cuốn bí kíp và ghi đã học theo `SkillId` trong cùng giao dịch. Yêu cầu gửi lại hoặc học chiêu đã biết bị từ chối mà không tiêu sách. **Bí kíp không có hồi chiêu**; cờ đã học và biên nhận cấp/học ngăn xử lý trùng.
 
 Hồi chiêu thuộc kỹ năng, không thuộc cuốn sách hay vị trí ô chọn. Học chiêu mới hoặc đổi ô không đặt lại hồi chiêu cũ; đòn đang thực hiện giữ dữ liệu đã chụp lúc bắt đầu.
 

@@ -2,7 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.IO;
+using HuyenLo.Gameplay.Domain;
 using HuyenLo.Probes;
+using HuyenLo.Probes.Economy;
+using HuyenLo.Probes.Presentation;
+using HuyenLo.Probes.Simulation;
 using Unity.Cinemachine;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -17,7 +21,14 @@ namespace HuyenLo.Probes.Editor
     {
         public const string ScenePath="Assets/Gameplay/Scenes/CombatArena.unity";
         const string Folder="Assets/Gameplay/Data/", Art="Assets/GameArt/Probes/CombatArena/";
-        static readonly Vector2[] TestPositions={new Vector2(9.5f,2.3f),new Vector2(26.05f,3.05f),new Vector2(35.675f,2.3f),new Vector2(53.3f,6.05f),new Vector2(60.675f,3.8f),new Vector2(18.5f,2.3f),new Vector2(70.3f,3.05f),new Vector2(115.5f,3.05f),new Vector2(35.3f,7.55f),new Vector2(99.5f,5.3f),new Vector2(56.4f,.8f),new Vector2(82.5f,3.8f),new Vector2(56.25f,2.3f),new Vector2(59.3f,6.05f),new Vector2(91.5f,2.3f)};
+        static readonly Vector2[] TestPositions={
+            new Vector2(9.5f,2.3f),new Vector2(26.05f,3.05f),new Vector2(35.675f,2.3f),new Vector2(53.3f,6.05f),
+            new Vector2(60.675f,3.8f),new Vector2(18.5f,2.3f),new Vector2(70.3f,3.05f),new Vector2(115.5f,3.05f),
+            new Vector2(35.3f,7.55f),new Vector2(99.5f,5.3f),new Vector2(56.4f,.8f),new Vector2(82.5f,3.8f),
+            new Vector2(56.25f,2.3f),new Vector2(59.3f,6.05f),new Vector2(91.5f,2.3f),
+            new Vector2(132.0f,3.05f),new Vector2(156.0f,2.30f),new Vector2(170.5f,2.30f),new Vector2(181.5f,2.30f)
+        };
+        static T EnsureComponent<T>(GameObject go) where T : Component => go.GetComponent<T>() ?? go.AddComponent<T>();
         static void Set(Object obj,string name,Action<SerializedProperty> write)
         {var s=new SerializedObject(obj);write(s.FindProperty(name));s.ApplyModifiedPropertiesWithoutUndo();EditorUtility.SetDirty(obj);}
         static void Refs(Object obj,string name,Object[] refs) => Set(obj,name,p=>{p.arraySize=refs.Length;for(int i=0;i<refs.Length;i++)p.GetArrayElementAtIndex(i).objectReferenceValue=refs[i];});
@@ -27,7 +38,7 @@ namespace HuyenLo.Probes.Editor
             var scene=SceneManager.GetActiveScene();
             if(EditorApplication.isPlaying || scene.isDirty || scene.path!=ScenePath)throw new InvalidOperationException("Open the clean Arena in Edit mode.");
             var dev=Object.FindAnyObjectByType<BambooProbeDebugTools>();
-            Set(dev,"checkpoints",p=>{for(int i=0;i<TestPositions.Length;i++)p.GetArrayElementAtIndex(i).FindPropertyRelative("position").vector2Value=TestPositions[i];});
+            Set(dev,"checkpoints",p=>{int count=Mathf.Min(p.arraySize,TestPositions.Length);for(int i=0;i<count;i++)p.GetArrayElementAtIndex(i).FindPropertyRelative("position").vector2Value=TestPositions[i];});
             EditorSceneManager.SaveScene(scene);
         }
         [Serializable] private sealed class SourceRun { public int x,y,width; }
@@ -134,18 +145,19 @@ namespace HuyenLo.Probes.Editor
                 Set(surface,"water",p=>p.boolValue=true);
                 Set(surface,"runSpeedMultiplier",p=>p.floatValue=.5f);
             }
-            const int riverStart=104,riverEnd=126,riverBed=3,skyRow=24;
+            const int riverStart=104,riverEnd=126,riverBed=3,skyRow=24,mapWidth=248;
             int Height(int x)
             {
-                if(x<0 || x>=168 || x>=40 && x<riverStart)return 0;
+                if(x<0 || x>=mapWidth || x>=40 && x<riverStart)return 0;
                 if(x<32)return 3;
                 if(x<40)return 4;
                 if(x<riverEnd)return riverBed;
                 if(x<128)return 5;
-                return 4;
+                if(x<195)return 4;
+                return 3;
             }
             int start=0;
-            for(int x=0;x<168;x++)
+            for(int x=0;x<mapWidth;x++)
             {
                 int h=Height(x),left=Height(x-1),right=Height(x+1);
                 foundation.SetTile(new Vector3Int(x,-1,0),Kit(127,2));
@@ -155,13 +167,13 @@ namespace HuyenLo.Probes.Editor
                         y>=left ? "Earth_Left" : y>=right ? "Earth_Right" : "Earth_Fill";
                     terrain.SetTile(new Vector3Int(x,y,0),Tile(x>=riverStart && x<riverEnd?"Earth_Fill":tile));
                 }
-                if(x==167 || Height(x+1)!=h){if(h>0)Surface("Solid_"+start+"_"+x,(start+x+1)*.375f,h*.375f,(x-start+1)*.75f,h*.75f);start=x+1;}
+                if(x==mapWidth-1 || Height(x+1)!=h){if(h>0)Surface("Solid_"+start+"_"+x,(start+x+1)*.375f,h*.375f,(x-start+1)*.75f,h*.75f);start=x+1;}
                 if(x%11==0 && (x<40 || x>=154))
                 {
                     for(int y=h;y<h+7;y++)back.SetTile(new Vector3Int(x,y,0),Tile("Bamboo_Stem_A"));
                     back.SetTile(new Vector3Int(x,h+6,0),Tile("Bamboo_Leaves"));
                 }
-                if(h>0 && x%27==0)landmarks.SetTile(new Vector3Int(x,h,0),Tile("Rock_Small"));
+                if(h>0 && x<168 && x%27==0)landmarks.SetTile(new Vector3Int(x,h,0),Tile("Rock_Small"));
             }
             // Reuse map58's full cell layout and independent T_TOP rows, including overlapping X lanes.
             string sourceRoot=Path.GetFullPath(Path.Combine(Application.dataPath,"../../.."));
@@ -261,8 +273,143 @@ namespace HuyenLo.Probes.Editor
             // Keep the floor at Y3.75 while clearing the player's head and contact skin below.
             Surface("BridgeOverWater",(riverStart+riverEnd)*.375f,3.71875f,(riverEnd-riverStart)*.75f,.0625f,true);
             var boundsGo=new GameObject("CameraBounds");boundsGo.transform.SetParent(map.transform,false);var bounds=boundsGo.AddComponent<PolygonCollider2D>();bounds.isTrigger=true;
-            bounds.points=new[]{Vector2.zero,new Vector2(126,0),new Vector2(126,18),new Vector2(0,18)};
+            bounds.points=new[]{Vector2.zero,new Vector2(186,0),new Vector2(186,18),new Vector2(0,18)};
             Object.FindAnyObjectByType<CinemachineConfiner2D>().BoundingShape2D=bounds;
+
+            // East Interactive Objects & Gate/Portal Lane (X = 164.25..186.00u, Y = 2.25u)
+            var interactablesRoot=new GameObject("WorldInteractables");
+            interactablesRoot.transform.SetParent(map.transform,false);
+            Transform MakeAnchor(string goName,float x,float y)
+            {
+                var go=new GameObject(goName);
+                go.transform.SetParent(interactablesRoot.transform,false);
+                go.transform.position=new Vector3(x,y,0f);
+                return go.transform;
+            }
+            var anchorCamp=MakeAnchor("SafeAnchor_EastCamp",166.5f,2.25f);
+            var propSupplyRack=MakeAnchor("QuestProp_HV_Q2_SupplyRack",170.0f,2.25f);
+            var chestRelic=MakeAnchor("Chest_EastRelic",173.5f,2.25f);
+            var gateTrial=MakeAnchor("SpecialGate_EastTrial",177.5f,2.25f);
+            var gateBlockerGo=new GameObject("GateBlocker");
+            gateBlockerGo.transform.SetParent(gateTrial,false);
+            gateBlockerGo.transform.localPosition=new Vector3(0f,7.5f,0f);
+            var gateBlocker=gateBlockerGo.AddComponent<BoxCollider2D>();
+            gateBlocker.size=new Vector2(0.75f,15f);
+            gateBlocker.isTrigger=false;
+            var exitPortal=MakeAnchor("EdgeExit_EastPortal",184.5f,2.25f);
+
+            var motor=player.GetComponent<BambooProbeMotor>();
+            var economy=EnsureComponent<ArenaEconomySession>(player);
+            var audioPresenter=EnsureComponent<ArenaAudioPresenter>(player);
+            var lootSession=EnsureComponent<GroundLootSession>(player);
+            var lootPresenter=EnsureComponent<GroundLootPresenter>(player);
+            var questSession=EnsureComponent<QuestSession>(player);
+            var worldInteractableSession=EnsureComponent<WorldInteractableSession>(player);
+            var interactablePresenter=EnsureComponent<InteractablePresenter>(player);
+
+            Set(audioPresenter,"motor",p=>p.objectReferenceValue=motor);
+            Set(audioPresenter,"combat",p=>p.objectReferenceValue=session);
+            Set(audioPresenter,"economy",p=>p.objectReferenceValue=economy);
+
+            Set(lootSession,"combat",p=>p.objectReferenceValue=session);
+            Set(lootSession,"economy",p=>p.objectReferenceValue=economy);
+            Set(lootSession,"motor",p=>p.objectReferenceValue=motor);
+            Set(lootSession,"audioPresenter",p=>p.objectReferenceValue=audioPresenter);
+
+            Set(lootPresenter,"lootSession",p=>p.objectReferenceValue=lootSession);
+            Set(lootPresenter,"economy",p=>p.objectReferenceValue=economy);
+            Set(lootPresenter,"motor",p=>p.objectReferenceValue=motor);
+
+            var authoredAnchors=new[]
+            {
+                new WorldInteractableAnchor
+                {
+                    id="anchor_east_camp",
+                    kind=WorldInteractableKind.SafeAnchor,
+                    displayName="Điểm An Toàn · Trại Đông",
+                    anchor=anchorCamp,
+                    grantsSafeHeal=true,
+                    requiredLevel=1,
+                    interactRange=WorldInteractableRegistry.DefaultInteractRange
+                },
+                new WorldInteractableAnchor
+                {
+                    id="HV_Q2_SupplyRack",
+                    kind=WorldInteractableKind.QuestProp,
+                    displayName="Giá Vật Dụng Tân Thủ",
+                    anchor=propSupplyRack,
+                    requiredQuestId="Q2",
+                    requiredLevel=1,
+                    rewardItemId="q_vai_boc_chuoi",
+                    rewardQty=1,
+                    interactRange=WorldInteractableRegistry.DefaultInteractRange
+                },
+                new WorldInteractableAnchor
+                {
+                    id="chest_east_relic",
+                    kind=WorldInteractableKind.Chest,
+                    displayName="Rương Cổ Vật Đông",
+                    anchor=chestRelic,
+                    requiredLevel=1,
+                    rewardItemId=EnhancementRules.EnhanceStoneTemplateId,
+                    rewardQty=2,
+                    rewardGold=500,
+                    interactRange=WorldInteractableRegistry.DefaultInteractRange
+                },
+                new WorldInteractableAnchor
+                {
+                    id="gate_east_trial",
+                    kind=WorldInteractableKind.SpecialGate,
+                    displayName="Cổng Thử Thách (Q12)",
+                    anchor=gateTrial,
+                    gateBlocker=gateBlocker,
+                    requiredQuestId="Q12",
+                    requiredLevel=1,
+                    interactRange=WorldInteractableRegistry.DefaultInteractRange
+                },
+                new WorldInteractableAnchor
+                {
+                    id="exit_east_portal",
+                    kind=WorldInteractableKind.EdgeExit,
+                    displayName="Cổng Dịch Chuyển Về Làng",
+                    anchor=exitPortal,
+                    destinationPos=new Vector2(9.5f,2.3f),
+                    requiredLevel=1,
+                    interactRange=WorldInteractableRegistry.DefaultInteractRange
+                }
+            };
+            Set(worldInteractableSession,"motor",p=>p.objectReferenceValue=motor);
+            Set(worldInteractableSession,"combat",p=>p.objectReferenceValue=session);
+            Set(worldInteractableSession,"economy",p=>p.objectReferenceValue=economy);
+            Set(worldInteractableSession,"questSession",p=>p.objectReferenceValue=questSession);
+            Set(worldInteractableSession,"audioPresenter",p=>p.objectReferenceValue=audioPresenter);
+            Set(worldInteractableSession,"anchors",p=>
+            {
+                p.arraySize=authoredAnchors.Length;
+                for(int i=0;i<authoredAnchors.Length;i++)
+                {
+                    var e=p.GetArrayElementAtIndex(i);
+                    var a=authoredAnchors[i];
+                    e.FindPropertyRelative("id").stringValue=a.id;
+                    e.FindPropertyRelative("kind").enumValueIndex=(int)a.kind;
+                    e.FindPropertyRelative("displayName").stringValue=a.displayName;
+                    e.FindPropertyRelative("anchor").objectReferenceValue=a.anchor;
+                    e.FindPropertyRelative("gateBlocker").objectReferenceValue=a.gateBlocker;
+                    e.FindPropertyRelative("destinationPos").vector2Value=a.destinationPos;
+                    e.FindPropertyRelative("requiredQuestId").stringValue=a.requiredQuestId ?? "";
+                    e.FindPropertyRelative("requiredLevel").intValue=a.requiredLevel;
+                    e.FindPropertyRelative("rewardItemId").stringValue=a.rewardItemId ?? "";
+                    e.FindPropertyRelative("rewardQty").intValue=a.rewardQty;
+                    e.FindPropertyRelative("rewardGold").intValue=a.rewardGold;
+                    e.FindPropertyRelative("grantsSafeHeal").boolValue=a.grantsSafeHeal;
+                    e.FindPropertyRelative("interactRange").floatValue=a.interactRange;
+                    e.FindPropertyRelative("devForceUnlocked").boolValue=a.devForceUnlocked;
+                }
+            });
+
+            Set(interactablePresenter,"interactableSession",p=>p.objectReferenceValue=worldInteractableSession);
+            Set(interactablePresenter,"combatSession",p=>p.objectReferenceValue=session);
+            Set(interactablePresenter,"sharedMaterial",p=>p.objectReferenceValue=material);
             var spawnRoot=new GameObject("SpawnGroups");var mobs=new List<BambooProbeCombatSession.Mob>();
             void Pocket(string name,int count,float min,float max,float y,BambooProbeMobDefinition definition,bool fixedAppearance=false,bool linhBien=false)
             {
@@ -296,16 +443,16 @@ namespace HuyenLo.Probes.Editor
             Refs(arena,"roster",roster.Cast<Object>().ToArray());
             for(int i=0;i<arena.Npcs.Length;i++){var t=arena.Npcs[i].view.transform;t.position=new Vector3(3.5f+i*2,2.25f,0);t.localScale=Vector3.one*1.15f;arena.Npcs[i].view.sortingOrder=70;}
             Refs(dev,"mobPreviews",mobs.Select(m=>(Object)m.view).ToArray());Set(dev,"colliderOverlay",p=>p.objectReferenceValue=overlay);Set(dev,"overviewOnly",p=>p.objectReferenceValue=foundation.gameObject);
-            Set(dev,"mapLabel",p=>p.stringValue="Sân test · Mái nhà / Sàn treo / Hồ cầu / Bậc đất / Boss141");Set(dev,"overviewBounds",p=>p.boundsValue=new Bounds(new Vector3(63,8.625f,0),new Vector3(126,18.75f,0)));
+            Set(dev,"mapLabel",p=>p.stringValue="Sân test · Mái nhà / Sàn treo / Hồ cầu / Boss141 / Loot / Tương tác");Set(dev,"overviewBounds",p=>p.boundsValue=new Bounds(new Vector3(93,8.625f,0),new Vector3(186,18.75f,0)));
             Set(dev,"mobTestPosition",p=>p.vector2Value=new Vector2(25.5f,3.05f));
-            string[] labels={"7 NPC","1 · đồi thấp","2 · bậc đất","3 · 058 thềm trên","4 · đất rộng","Bù Nhìn · 3+2","Linh Biến · 1 con","Boss141 · 1 con","Mái nhà gỗ","Sàn mỏng · dây treo","Nước nông · quái","Cầu nối hai bờ","058 · thềm dưới","058 · thềm trên","Rãnh nông · dưới cầu"};
+            string[] labels={"7 NPC","1 · đồi thấp","2 · bậc đất","3 · 058 thềm trên","4 · đất rộng","Bù Nhìn · 3+2","Linh Biến · 1 con","Boss141 · 1 con","Mái nhà gỗ","Sàn mỏng · dây treo","Nước nông · quái","Cầu nối hai bờ","058 · thềm dưới","058 · thềm trên","Rãnh nông · dưới cầu","Boss · sân rộng","Loot · bãi phẳng","Tương tác · rương/NV","Cổng · Portal"};
             Vector2[] positions=TestPositions;
             Set(dev,"checkpoints",p=>{p.arraySize=labels.Length;for(int i=0;i<labels.Length;i++){var e=p.GetArrayElementAtIndex(i);e.FindPropertyRelative("label").stringValue=labels[i];e.FindPropertyRelative("position").vector2Value=positions[i];}});
             player.transform.position=new Vector3(9.5f,2.255f,0);
             EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);
             AssetDatabase.SaveAssets();
             EditorBuildSettings.scenes=new[]{new EditorBuildSettingsScene(ScenePath,true)};
-            Debug.Log("Rebuilt the only demo map: 32 slots, 126u, wood house roof, vine-hung deck, bank-to-bank bridge/water lanes, earth terraces, one Linh Bien and one fixed Boss141.");
+            Debug.Log("Rebuilt CombatArena: 32 mob slots, 186u (0..126u preserved + Boss open arena, flat Loot pad, East Interactables/Gate/Portal lane), 19 checkpoints, 1 Linh Bien and 1 fixed Boss141.");
         }
     }
 }

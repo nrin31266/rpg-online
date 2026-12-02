@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
+using HuyenLo.Gameplay.Domain;
 using HuyenLo.Probes.Economy;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace HuyenLo.Probes.UI
@@ -73,6 +75,10 @@ namespace HuyenLo.Probes.UI
             }
 
             var theme = router.Theme;
+            var questOptions = router.QuestSession != null
+                ? router.QuestSession.GetNpcMenuOptions(currentNpc)
+                : Array.Empty<QuestNpcMenuOption>();
+
             var actions = new List<(string label, Action onClick)>();
             void ShowTalk(string line) => router.Speak(currentNpc, line);
 
@@ -105,10 +111,26 @@ namespace HuyenLo.Probes.UI
             }
             actions.Add(("Đóng", () => router.CloseTopModal()));
 
-            float totalW = Mathf.Max(400f, actions.Count * 108f + 40f);
+            int totalCount = questOptions.Count + actions.Count;
+            float totalW = Mathf.Clamp(Mathf.Max(400f, totalCount * 108f + 40f), 400f, 1080f);
             panelRect.sizeDelta = new Vector2(totalW, 112f);
 
-            var created = new List<Button>(actions.Count);
+            var created = new List<Button>(totalCount);
+            for (int i = 0; i < questOptions.Count; i++)
+            {
+                var opt = questOptions[i];
+                string prefix = opt.Kind == QuestNpcMenuOptionKind.TurnInQuest ? "[?] " : "[!] ";
+                string qLabel = prefix + opt.Label;
+                created.Add(ArenaUiStyle.CreateButton("QuestOpt_" + i, buttonsRoot, theme, qLabel, 104f, 54f, 12.5f, () =>
+                {
+                    if (router.QuestSession == null) return;
+                    var res = router.QuestSession.ExecuteNpcQuestOption(opt, currentNpc);
+                    router.ShowToast(res);
+                    Refresh();
+                    if (buttonsRoot.childCount > 0 && EventSystem.current != null)
+                        EventSystem.current.SetSelectedGameObject(buttonsRoot.GetChild(0).gameObject);
+                }));
+            }
             for (int i = 0; i < actions.Count; i++)
             {
                 var (label, callback) = actions[i];

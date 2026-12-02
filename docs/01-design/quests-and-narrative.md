@@ -176,7 +176,11 @@ Không thêm ID chỉ để lấp khoảng farm.
 
 **Objective theo hành động:** quest data lưu semantic actions như Talk/Visit/Interact/Pickup/Equip/UseFood/UseHpPotion/UseMpPotion, không lưu phím. Nhảy và rơi ở mép phục vụ traversal; Q2 không đếm input/action checklist làm objective. Tutorial/HUD lấy glyph từ binding hiện hành; key press đơn thuần không credit action thất bại.
 
-**Marker/vùng nhiệm vụ:** mỗi ID dưới là khóa của trigger hoặc điểm tương tác trên map/NPC hiện có; Game Server kiểm MapId/vị trí. Visit radius 1,5 u TEST, Interact trong 2 u TEST (binding tại các mục liên quan). Huyền Môn có điểm đứng phía ngoài Xích Nham Cốc; có cần interaction cuối Q11 hay tự phản ứng vẫn OPEN. Dấu `+` trong objectives chỉ các mục tiêu cùng active group, không phải thêm QuestId.
+**Marker/vùng nhiệm vụ và giao tiếp NPC (NSO `initMenu`):** mỗi ID dưới là khóa của trigger hoặc điểm tương tác trên map/NPC hiện có; Game Server kiểm MapId/vị trí. Visit radius 1,5 u TEST, Interact trong 2 u TEST (binding tại các mục liên quan). Huyền Môn có điểm đứng phía ngoài Xích Nham Cốc; có cần interaction cuối Q11 hay tự phản ứng vẫn OPEN. Dấu `+` trong objectives chỉ các mục tiêu cùng active group, không phải thêm QuestId.
+
+- **Phân giải người hướng dẫn theo phái (sentinel `-1`):** các bước/điểm trả nhiệm vụ gắn mã sentinel `-1` (`ClassMentorNpcId`, ví dụ trả Q6) tự động phân giải sang `PhongDu` (Phái Kiếm) hoặc `DiepLam` (Phái Cung) theo phái nhân vật đã chọn.
+- **Biểu tượng `!` / `?` trên đầu NPC:** suy diễn tự động từ trạng thái nhiệm vụ theo thứ tự ưu tiên: `?` (`TurnInQuestion`) khi NPC có nhiệm vụ `READY_TO_TURN_IN` → `!` (`AvailableExclamation`) khi NPC có nhiệm vụ `AVAILABLE` → `!` (`ActiveStepExclamation`) khi NPC là mục tiêu bước đang thực hiện.
+- **Thứ tự menu NPC động:** khi đối thoại với NPC, các lựa chọn nhiệm vụ luôn được chèn lên trước dịch vụ cố định theo thứ tự **`Trả NV → Nhận NV → Làm NV → Dịch vụ NPC`** (Shop / Cường hóa / Kho / Nghỉ / Tỷ thí).
 
 <a id="q3-chi-tiet"></a>
 
@@ -424,7 +428,7 @@ G-B kiểm binding/definition; blockout Stage-1/optional Stage-2 Jump/camera/gro
 
 Không QuestId, reward hoặc unlock mới.
 
-Hai trạng thái per-character **`MpPotionTutorialArmed` / `MpPotionTutorialCompleted` thuộc onboarding**, độc lập quest objective groups; Q6 chỉ là nguồn arm tutorial khi admission nhập phái thành công. Khi Armed và chưa Completed, lần thiếu MP thật (`currentMP < MaxMP`) sau nhập phái hiện hint QuickMP bằng glyph binding thực.
+Hai trạng thái per-character **`MpPotionTutorialArmed` / `MpPotionTutorialCompleted` thuộc onboarding**, độc lập quest objective groups (đã cài đặt trong `QuestStateMachine` mà không chặn điều kiện `READY_TO_TURN_IN` của Q6); Q6 chỉ là nguồn arm tutorial khi admission nhập phái thành công. Khi Armed và chưa Completed, lần thiếu MP thật (`currentMP < MaxMP`) sau nhập phái hiện hint QuickMP bằng glyph binding thực.
 
 Có thể xảy ra ngay sau S1 hoặc khi farm Lv5–7 và về sau; không timeout bắt buộc, không thêm chuyến quay mentor chỉ để uống bình.
 

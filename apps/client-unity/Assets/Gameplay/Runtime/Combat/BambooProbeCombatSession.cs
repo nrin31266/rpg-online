@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using HuyenLo.Gameplay.Domain;
 using UnityEngine;
 
 namespace HuyenLo.Probes
@@ -13,6 +14,29 @@ namespace HuyenLo.Probes
         public enum FocusMode { None, Auto, Explicit }
         public enum MobElement { Fire = 0, Ice = 1 }
         public enum FocusAcquireMode { AutoProximity = 0, AttackToLock = 1 }
+        public const int MaxRandomActiveLinhBienPerMapId = 1;
+
+        public readonly struct MobDeathInfo
+        {
+            public readonly string MobId;
+            public readonly int MobLevel;
+            public readonly Vector2 Position;
+            public readonly bool IsDummy;
+            public readonly bool IsLinhBien;
+            public readonly bool IsBoss;
+
+            public MobDeathInfo(string mobId, int mobLevel, Vector2 position, bool isDummy, bool isLinhBien, bool isBoss)
+            {
+                MobId = mobId;
+                MobLevel = mobLevel;
+                Position = position;
+                IsDummy = isDummy;
+                IsLinhBien = isLinhBien;
+                IsBoss = isBoss;
+            }
+        }
+
+        public event Action<MobDeathInfo> OnMobDied;
         // NSO nameBM: native pixels, downward Y, two fixed-point movement legs per 30 Hz tick.
         public sealed class HomingFlight
         {
@@ -126,6 +150,11 @@ namespace HuyenLo.Probes
         public FocusAcquireMode AcquireMode { get; set; } = FocusAcquireMode.AutoProximity;
         public bool KeepTargetInPack { get; set; } = true;
         private bool npcFocusActive;
+        private int bossMobIndex = -1;
+        private readonly List<BossParticipantSnapshot> bossParticipants = new List<BossParticipantSnapshot>(1);
+
+        public BossEncounterState BossEncounter { get; private set; }
+        public bool HasActiveBossTelegraph => BossEncounter != null && BossEncounter.ActiveAction.Active && BossEncounter.ActiveAction.Shape != BossActionShape.Melee;
 
         public void SetNpcFocusActive(bool active)
         {
@@ -302,13 +331,15 @@ namespace HuyenLo.Probes
             ResetCombatStatsAndPools();
             ResetSkills();
             ClearFocus();
+            bossMobIndex = -1;
+            BossEncounter = null;
             for (int i = 0; i < mobs.Length; i++)
             {
                 var m = mobs[i];
                 var template = m.view.Definition.id == "nso-reference-178" ? definition.wolf : definition.bandit;
                 m.stats = StatsAtLevel(m.view.Definition.displayName, m.level > 0 ? m.level : m.view.Definition.level > 0 ? m.view.Definition.level : template.level, template);
                 if(m.IsLinhBien) { m.stats.hp*=5; m.stats.attack=Mathf.FloorToInt(m.stats.attack*1.45f+.5f); m.stats.interval=Mathf.Min(m.stats.interval,2.0f); }
-                if(m.view.Definition.boss) { m.stats.hp=Mathf.FloorToInt(m.stats.hp*9f+.5f); m.stats.attack=Mathf.FloorToInt(m.stats.attack*1.85f+.5f); m.stats.interval=Mathf.Min(m.stats.interval,1.8f); }
+                if(m.view.Definition.boss) { m.stats.hp=Mathf.FloorToInt(m.stats.hp*9f+.5f); m.stats.attack=Mathf.FloorToInt(m.stats.attack*1.85f+.5f); m.stats.interval=Mathf.Min(m.stats.interval,1.8f); bossMobIndex = i; BossEncounter = new BossEncounterState(m.home, m.stats.hp, m.stats.attack); }
                 if(m.view.Definition.dummy)m.stats.hp=60;
                 ClearStatuses(m);
                 m.previous = m.position = HomePosition(m); m.hp = m.stats.hp; m.life++;
@@ -530,6 +561,55 @@ namespace HuyenLo.Probes
             }
             foreach (var m in mobs) m.previous = m.position;
             foreach (var m in mobs) StepMob(m, dt);
+            StepBossEncounter(dt);
+        }
+
+        private void StepBossEncounter(float dt)
+        {
+            if (bossMobIndex < 0 || bossMobIndex >= mobs.Length || BossEncounter == null || !AIEnabled) return;
+            var boss = mobs[bossMobIndex];
+            if (boss.hp <= 0) return;
+
+            BossEncounter.CurrentPosition = boss.position;
+            bossParticipants.Clear();
+            if (motor != null)
+            {
+                bossParticipants.Add(new BossParticipantSnapshot
+                {
+                    PlayerId = "player",
+                    Position = motor.Position,
+                    IsAlive = PlayerHP > 0,
+                    IsConnected = true
+                });
+            }
+
+            BossEncounter.Step(dt, bossParticipants, out var bossEv);
+            if (bossEv.DidReset)
+            {
+                BossEncounter.ClearResetPending();
+                if (boss.hp < boss.stats.hp || boss.engaged || boss.state != MobState.Idle)
+                {
+                    boss.hp = boss.stats.hp;
+                    boss.previous = boss.position = HomePosition(boss);
+                    boss.state = MobState.Idle;
+                    boss.engaged = false;
+                    boss.passiveOnly = false;
+                    boss.unreachableSince = -1;
+                    boss.nextAttack = clock + .5f;
+                    ClearStatuses(boss);
+                    RestPatrol(boss);
+                    if (focus == bossMobIndex) InvalidateFocus();
+                }
+            }
+        }
+
+        public int ActiveLinhBienCount()
+        {
+            if (mobs == null) return 0;
+            int count = 0;
+            for (int i = 0; i < mobs.Length; i++)
+                if (mobs[i].hp > 0 && mobs[i].IsLinhBien) count++;
+            return count;
         }
         public static int Damage(float attack, int defense, float variation, bool crit)
             => Mathf.Max(1, Mathf.FloorToInt(attack * 100f / (100 + defense) * variation * (crit ? 1.5f : 1) + .5f));
@@ -548,6 +628,8 @@ namespace HuyenLo.Probes
             if(TestDamageEnabled && direct && damage>0) damage=TestDamage;
             var m = mobs[index]; if (m.hp <= 0) return;
             int lost = Mathf.Min(damage, m.hp); m.hp -= lost;
+            if (index == bossMobIndex && BossEncounter != null && lost > 0)
+                BossEncounter.RecordDamage("player", lost);
             if (lost > 0)
             {
                 m.hitAt = clock; m.engaged = true; m.passiveOnly = false;
@@ -563,7 +645,19 @@ namespace HuyenLo.Probes
             }
             m.view.ShowDamage(lost, critical);
             Feedback = lost == 0 ? "Quái né đòn" : "−" + lost + " HP";
-            if (m.hp == 0) { m.state = MobState.Dead; m.deathAt = clock; if (focus == index) InvalidateFocus(); }
+            if (m.hp == 0)
+            {
+                m.state = MobState.Dead;
+                m.deathAt = clock;
+                if (focus == index) InvalidateFocus();
+                OnMobDied?.Invoke(new MobDeathInfo(
+                    m.view != null && m.view.Definition != null ? m.view.Definition.id : m.stats?.id,
+                    m.stats != null ? m.stats.level : m.level,
+                    m.position,
+                    m.view != null && m.view.Definition != null && m.view.Definition.dummy,
+                    m.IsLinhBien,
+                    m.view != null && m.view.Definition != null && m.view.Definition.boss));
+            }
         }
         private void StepMob(Mob m, float dt)
         {
@@ -571,12 +665,16 @@ namespace HuyenLo.Probes
             {
                 if (clock - m.deathAt >= definition.respawn)
                 {
+                    if (!m.fixedAppearance && m.linhBien && ActiveLinhBienCount() >= MaxRandomActiveLinhBienPerMapId)
+                        m.linhBien = false;
                     m.hp = m.stats.hp; m.life++; m.previous = m.position = HomePosition(m); m.state = MobState.Idle;
                     m.nextAttack = clock + .5f;
                     m.hitAt = -100; m.recoilLeft = 0; m.engaged = false; m.passiveOnly = false; m.unreachableSince = -1;
                     m.diving=false;m.flightRecoveryUntil=0;m.flightHoverUntil=0;
                     ClearStatuses(m);
                     RestPatrol(m);
+                    if (Array.IndexOf(mobs, m) == bossMobIndex && BossEncounter != null)
+                        BossEncounter.ResetEncounter();
                 }
                 return;
             }

@@ -1,6 +1,7 @@
 {
   "name": "HuyenLo.Gameplay",
   "references": [
+    "HuyenLo.Gameplay.Domain",
     "Unity.InputSystem",
     "UnityEngine.UI",
     "Unity.Cinemachine",

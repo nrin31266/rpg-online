@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 using HuyenLo.Probes.Economy;
+using HuyenLo.Probes.Simulation;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -35,6 +36,7 @@ namespace HuyenLo.Probes.UI
         private ItemRarity grantRarity = ItemRarity.Common;
         private string selectedTemplateId = "wpn_kiem_1_bach_hac";
         private float nextLiveSyncAt;
+        private bool devEastGateUnlocked;
 
         private GameObject panelRoot;
         private readonly Button[] tabButtons = new Button[4];
@@ -322,6 +324,65 @@ namespace HuyenLo.Probes.UI
                 Refresh();
             });
             randElBtn.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
+
+            AddSectionHeader(content, theme, "Thử nghiệm Hệ thống Mới");
+            var newSysRow1 = MakeRow("NewSysRow_1", content, 25f, 4f);
+            var dropLootBtn = MakeFlatBtn("DevDropLoot", newSysRow1, theme, "Rơi đồ thử", 140, 24, 10.5f, () =>
+            {
+                var loot = router.LootSession ?? FindAnyObjectByType<GroundLootSession>();
+                if (loot == null)
+                {
+                    router.ShowToast(false, "Chưa gắn GroundLootSession");
+                    return;
+                }
+                Vector2 pos = router.Combat != null
+                    ? (Vector2)router.Combat.transform.position + Vector2.right * 0.8f
+                    : Vector2.zero;
+                loot.SpawnDebugDrop(pos, "pot_hp_1", 1, 50, 1);
+                router.ShowToast(true, "Đã rơi vật phẩm thử gần nhân vật");
+                Refresh();
+            });
+            dropLootBtn.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
+
+            var grantExpBtn = MakeFlatBtn("DevGrantExp", newSysRow1, theme, "+500 EXP", 140, 24, 10.5f, () =>
+            {
+                if (router.Economy == null) return;
+                Vector2 pos = router.Combat != null ? (Vector2)router.Combat.transform.position : Vector2.zero;
+                router.Economy.GrantMobExp(500, pos);
+                router.ShowToast(true, "Đã cộng +500 EXP");
+                Refresh();
+            });
+            grantExpBtn.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
+
+            var newSysRow2 = MakeRow("NewSysRow_2", content, 25f, 4f);
+            var toggleGateBtn = MakeFlatBtn("DevToggleGate", newSysRow2, theme, "Mở/Đóng Cổng", 140, 24, 10.5f, () =>
+            {
+                var interactables = router.InteractableSession ?? FindAnyObjectByType<WorldInteractableSession>();
+                if (interactables == null)
+                {
+                    router.ShowToast(false, "Chưa gắn WorldInteractableSession");
+                    return;
+                }
+                devEastGateUnlocked = !devEastGateUnlocked;
+                interactables.DevToggleGate("gate_east_trial", devEastGateUnlocked);
+                router.ShowToast(true, devEastGateUnlocked ? "Đã mở Cổng Thử Thách" : "Đã khóa Cổng Thử Thách");
+                Refresh();
+            });
+            toggleGateBtn.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
+
+            var resetQuestBtn = MakeFlatBtn("DevResetQuest", newSysRow2, theme, "Reset NV Q1", 140, 24, 10.5f, () =>
+            {
+                var quests = router.QuestSession ?? FindAnyObjectByType<QuestSession>();
+                if (quests == null)
+                {
+                    router.ShowToast(false, "Chưa gắn QuestSession");
+                    return;
+                }
+                quests.DevResetToQ1();
+                router.ShowToast(true, "Đã đặt lại nhiệm vụ về Q1");
+                Refresh();
+            });
+            resetQuestBtn.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
         }
 
         private void BuildProfileTab(RectTransform parent, ArenaUiTheme theme)

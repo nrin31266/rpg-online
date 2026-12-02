@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using HuyenLo.Gameplay.Domain;
+using HuyenLo.Probes.Presentation;
 using UnityEngine;
 
 namespace HuyenLo.Probes.Economy
@@ -10,6 +12,7 @@ namespace HuyenLo.Probes.Economy
         public const int BagCapacity = 60;
         public const int StorageCapacity = 40;
         public const float PotionCooldownSeconds = 8f;
+        // Note: docs/01-design/items-and-economy.md specifies 0.5s Food ticks; deferred to catalog/test sync wave.
         public const float FoodTickIntervalSeconds = 1.0f;
         public const float NpcInteractRange = 2.0f;
 
@@ -24,12 +27,15 @@ namespace HuyenLo.Probes.Economy
         private BambooProbeVisual visual;
         private BambooProbeMotor motor;
         private BambooProbeArena arena;
+        private ArenaAudioPresenter audioPresenter;
 
         public ArenaItemCatalog Catalog => catalog;
         public InventoryContainer Bag { get; private set; }
         public InventoryContainer Storage { get; private set; }
         public IReadOnlyDictionary<EquipmentSlot, ItemInstance> Equipped => equipped;
         public long Gold { get; private set; }
+        public int CurrentExp { get; private set; }
+        public bool Lv5ResetApplied { get; private set; }
         public CharacterAttributes Attributes;
         public EvaluatedCharacterStats CurrentStats { get; private set; }
         public string LastNotice { get; private set; } = "";
@@ -41,9 +47,13 @@ namespace HuyenLo.Probes.Economy
         private float mpPotionReadyAt = -100f;
 
         public event Action OnStateChanged;
+        public event Action<string, int> OnItemGained;
+        public event Action<string> OnItemEquipped;
+        public event Action OnMpPotionUsed;
 
         public float HpPotionCooldownRemaining => combat != null ? Mathf.Max(0f, hpPotionReadyAt - combat.Clock) : 0f;
         public float MpPotionCooldownRemaining => combat != null ? Mathf.Max(0f, mpPotionReadyAt - combat.Clock) : 0f;
+        public int ExpToNextLevel => ProgressionCurve.ExpRequiredForNextLevel(combat != null ? combat.PlayerLevel : 1);
         public int TotalAttributePoints => combat != null ? Mathf.Max(0, 5 * (combat.PlayerLevel - 1)) : 0;
         public int UnspentAttributePoints => Mathf.Max(0, TotalAttributePoints - Attributes.Spent);
 
@@ -64,6 +74,7 @@ namespace HuyenLo.Probes.Economy
             visual = GetComponent<BambooProbeVisual>();
             motor = GetComponent<BambooProbeMotor>();
             arena = GetComponent<BambooProbeArena>();
+            audioPresenter = GetComponent<ArenaAudioPresenter>() ?? FindAnyObjectByType<ArenaAudioPresenter>();
             EnsureInitialized();
         }
 
@@ -240,6 +251,7 @@ namespace HuyenLo.Probes.Economy
             removed.binding = removed.binding == ItemBinding.TutorialStarter ? ItemBinding.None : removed.binding;
             equipped[slot] = removed;
             RecalculateAndSync(refillToMax: false);
+            OnItemEquipped?.Invoke(removed.templateId);
             return Ok($"Đã mặc {def.displayName}");
         }
 
@@ -277,7 +289,27 @@ namespace HuyenLo.Probes.Economy
                 }
             }
 
+            bool wasNovice = combat.PlayerClass == 0;
             combat.ApplyClassFromEconomy(newClass);
+            if (wasNovice && newClass != 0 && combat.PlayerLevel >= 5 && !Lv5ResetApplied)
+            {
+                var progState = new ProgressionState
+                {
+                    Level = combat.PlayerLevel,
+                    CurrentExp = CurrentExp,
+                    Str = Attributes.str,
+                    Vit = Attributes.vit,
+                    Int = Attributes.intel,
+                    Agi = Attributes.agi,
+                    UnspentPoints = UnspentAttributePoints,
+                    Lv5ResetApplied = Lv5ResetApplied
+                };
+                if (ProgressionCurve.TryApplyLv5ClassReset(ref progState))
+                {
+                    Attributes = default;
+                    Lv5ResetApplied = true;
+                }
+            }
             RecalculateAndSync(refillToMax: false);
             string className = newClass == 0 ? "Tân Lữ" : newClass == 1 ? "Kiếm" : "Cung";
             return Ok($"Đã chuyển sang phái {className}");
@@ -312,6 +344,7 @@ namespace HuyenLo.Probes.Economy
             Gold -= totalPrice;
             Bag.TryAdd(def, quantity, out _, buyRarity);
             NotifyChanged();
+            OnItemGained?.Invoke(def.id, quantity);
             return Ok($"Đã mua {quantity}× {def.displayName} (−{totalPrice:N0} Vàng)");
         }
 
@@ -579,6 +612,7 @@ namespace HuyenLo.Probes.Economy
                     combat.HealPlayer(0, mpGain);
                     mpPotionReadyAt = combat.Clock + PotionCooldownSeconds;
                     NotifyChanged();
+                    OnMpPotionUsed?.Invoke();
                     return Ok($"Đã uống {def.displayName} (+{mpGain} MP)");
 
                 case ItemCategory.Utility when def.id == "util_tay_mach_phu":
@@ -591,6 +625,8 @@ namespace HuyenLo.Probes.Economy
 
                 case ItemCategory.SkillManual:
                     if (combat == null) return Fail("Thiếu CombatSession");
+                    if (def.unlockSkillIndex >= 1 && !combat.IsSkillUnlocked(def.unlockSkillIndex))
+                        return TryUseSkillManual(Bag.FindSlotByInstanceId(bagInstanceId));
                     if (def.unlockSkillIndex >= 1 && def.unlockSkillIndex <= 3 && combat.PlayerClass != 1)
                         return Fail("Cần phái Kiếm để học bí kíp này");
                     if (def.unlockSkillIndex >= 4 && def.unlockSkillIndex <= 6 && combat.PlayerClass != 2)
@@ -714,7 +750,237 @@ namespace HuyenLo.Probes.Economy
 
             Bag.TryAdd(def, (int)qty, out _, appliedRarity, clampedEnhance, binding);
             NotifyChanged();
+            OnItemGained?.Invoke(def.id, (int)qty);
             return Ok($"[DEV] Đã cấp {qty}× {def.displayName} vào hành trang");
+        }
+
+        public ActionResult TrySplitBagSlot(int slotIndex, int splitQty)
+        {
+            EnsureInitialized();
+            if (combat != null && combat.PlayerHP <= 0) return Fail("Đang gục, không thể thao tác hành trang");
+            if (!Bag.TrySplitStack(slotIndex, splitQty, id => catalog != null && catalog.Get(id)?.stackable == true, out int destSlot, out string reason))
+                return Fail(reason);
+
+            NotifyChanged();
+            return Ok($"Đã tách {splitQty} vật phẩm sang ô #{destSlot + 1}");
+        }
+
+        public ActionResult TrySortAndMergeBag()
+        {
+            EnsureInitialized();
+            Bag.SortAndMerge(CanonicalCategoryOrder, id => catalog != null && catalog.Get(id)?.stackable == true);
+            NotifyChanged();
+            return Ok("Đã sắp xếp và gộp hành trang");
+        }
+
+        public ActionResult TryDiscardBagSlot(int slotIndex, bool confirmed, out bool needsConfirmation)
+        {
+            EnsureInitialized();
+            if (!Bag.CanDiscard(slotIndex, IsTemplateQuestItem, out needsConfirmation, out string checkReason))
+                return Fail(checkReason);
+
+            if (!Bag.TryDiscard(slotIndex, IsTemplateQuestItem, confirmed, out string reason))
+                return Fail(reason);
+
+            NotifyChanged();
+            return Ok("Đã hủy vật phẩm khỏi hành trang");
+        }
+
+        public ActionResult TryUseSkillManual(int slotIndex)
+        {
+            EnsureInitialized();
+            if (combat == null) return Fail("Thiếu CombatSession");
+            var inst = Bag.GetSlot(slotIndex);
+            if (inst == null) return Fail("Ô hành trang trống");
+            var def = catalog != null ? catalog.Get(inst.templateId) : null;
+            if (def == null || def.category != ItemCategory.SkillManual)
+                return Fail("Vật phẩm này không phải bí kíp võ học");
+
+            int requiredClass = def.unlockSkillIndex >= 1 && def.unlockSkillIndex <= 3 ? 1
+                : def.unlockSkillIndex >= 4 && def.unlockSkillIndex <= 6 ? 2 : 0;
+
+            if (!ProgressionCurve.CanLearnSkillManual(
+                    combat.PlayerClass,
+                    combat.PlayerLevel,
+                    requiredClass,
+                    def.requiredLevel,
+                    def.unlockSkillIndex,
+                    combat.SkillUnlockedMask,
+                    combat.PlayerHP <= 0,
+                    out string reason))
+            {
+                return Fail(reason);
+            }
+
+            if (!Bag.TryRemoveFromSlot(slotIndex, 1, out _))
+                return Fail("Không thể tiêu hao bí kíp");
+
+            combat.UnlockSkill(def.unlockSkillIndex);
+            BambooProbeCombatText.SpawnWorldFeedback(combat.PlayerCenter, $"Lĩnh ngộ: {def.displayName}!", new Color(0.35f, 0.90f, 1f), 1.15f);
+            NotifyChanged();
+            return Ok($"Đã học kỹ năng từ {def.displayName}");
+        }
+
+        public void GrantMobExp(int rawExp, Vector2 worldPos)
+        {
+            EnsureInitialized();
+            if (combat == null || rawExp <= 0) return;
+
+            var state = new ProgressionState
+            {
+                Level = combat.PlayerLevel,
+                CurrentExp = CurrentExp,
+                Str = Attributes.str,
+                Vit = Attributes.vit,
+                Int = Attributes.intel,
+                Agi = Attributes.agi,
+                UnspentPoints = UnspentAttributePoints,
+                Lv5ResetApplied = Lv5ResetApplied
+            };
+
+            ProgressionCurve.AddExp(ref state, rawExp, out int levelsGained, out _, out _, out _);
+            CurrentExp = state.CurrentExp;
+            Attributes = new CharacterAttributes
+            {
+                str = state.Str,
+                vit = state.Vit,
+                intel = state.Int,
+                agi = state.Agi
+            };
+
+            if (levelsGained > 0)
+            {
+                combat.SetPlayerLevel(state.Level);
+                RecalculateAndSync(refillToMax: true);
+            }
+            else
+            {
+                NotifyChanged();
+            }
+
+            BambooProbeCombatText.SpawnWorldFeedback(worldPos, $"+{rawExp} EXP", new Color(0.55f, 0.92f, 1f));
+            if (levelsGained > 0)
+            {
+                BambooProbeCombatText.SpawnWorldFeedback(combat.PlayerCenter, $"LÊN CẤP {state.Level}!", new Color(1f, 0.85f, 0.25f), 1.25f);
+                ResolveAudioPresenter()?.PlayLevelUp();
+            }
+        }
+
+        public void GrantQuestReward(int exp, long gold, string itemId, int itemQty, Vector2 worldPos)
+        {
+            EnsureInitialized();
+            if (gold > 0)
+            {
+                checked { Gold += gold; }
+                BambooProbeCombatText.SpawnWorldFeedback(worldPos, $"+{gold:N0} Vàng", new Color(1f, 0.86f, 0.22f));
+            }
+
+            if (!string.IsNullOrEmpty(itemId) && itemQty > 0)
+            {
+                var def = catalog != null ? catalog.Get(itemId) : null;
+                if (def != null)
+                {
+                    ItemBinding binding = def.category == ItemCategory.QuestItem
+                        ? ItemBinding.QuestBound
+                        : def.id == "wpn_khuyet_nhan_kiem"
+                            ? ItemBinding.TutorialStarter
+                            : ItemBinding.None;
+                    var sim = Bag.SimulateAdd(def, itemQty, def.defaultRarity, 0, binding);
+                    if (sim.ok)
+                    {
+                        Bag.TryAdd(def, itemQty, out _, def.defaultRarity, 0, binding);
+                        OnItemGained?.Invoke(def.id, itemQty);
+                        BambooProbeCombatText.SpawnWorldFeedback(worldPos, $"+{itemQty}× {def.displayName}", new Color(0.45f, 0.95f, 0.55f));
+                    }
+                }
+            }
+
+            if (exp > 0)
+                GrantMobExp(exp, worldPos);
+            else
+                NotifyChanged();
+        }
+
+        public bool CanGrantLootToBag(string templateId, int quantity, int rarityIndex, int enhanceLevel, bool isQuestItem, out string failReason)
+        {
+            EnsureInitialized();
+            var def = catalog != null ? catalog.Get(templateId) : null;
+            if (def == null)
+            {
+                failReason = "Vật phẩm không tồn tại trong catalog";
+                return false;
+            }
+            ItemRarity rarity = (ItemRarity)Mathf.Clamp(rarityIndex, 0, (int)ItemRarity.Epic);
+            ItemBinding binding = isQuestItem || def.category == ItemCategory.QuestItem ? ItemBinding.QuestBound : ItemBinding.None;
+            var sim = Bag.SimulateAdd(def, quantity, rarity, enhanceLevel, binding);
+            failReason = sim.reason;
+            return sim.ok;
+        }
+
+        public bool TryGrantLootToBag(string templateId, int quantity, int rarityIndex, int enhanceLevel, bool isQuestItem, out string failReason)
+        {
+            EnsureInitialized();
+            var def = catalog != null ? catalog.Get(templateId) : null;
+            if (def == null)
+            {
+                failReason = "Vật phẩm không tồn tại trong catalog";
+                return false;
+            }
+            ItemRarity rarity = (ItemRarity)Mathf.Clamp(rarityIndex, 0, (int)ItemRarity.Epic);
+            ItemBinding binding = isQuestItem || def.category == ItemCategory.QuestItem ? ItemBinding.QuestBound : ItemBinding.None;
+            if (!Bag.TryAdd(def, quantity, out _, rarity, enhanceLevel, binding))
+            {
+                var sim = Bag.SimulateAdd(def, quantity, rarity, enhanceLevel, binding);
+                failReason = sim.reason;
+                return false;
+            }
+
+            failReason = string.Empty;
+            NotifyChanged();
+            OnItemGained?.Invoke(def.id, quantity);
+            return true;
+        }
+
+        public void GrantGold(long amount)
+        {
+            EnsureInitialized();
+            if (amount <= 0) return;
+            checked { Gold += amount; }
+            NotifyChanged();
+        }
+
+        private int CanonicalCategoryOrder(string templateId)
+        {
+            var def = catalog != null ? catalog.Get(templateId) : null;
+            if (def == null) return 99;
+            return def.category switch
+            {
+                ItemCategory.Equipment => def.equipSlot == EquipmentSlot.Weapon ? 0 : 1,
+                ItemCategory.Food => 2,
+                ItemCategory.HpPotion => 3,
+                ItemCategory.MpPotion => 4,
+                ItemCategory.Utility => 5,
+                ItemCategory.EnhanceStone => 6,
+                ItemCategory.SkillManual => 7,
+                ItemCategory.GoldIngot => 8,
+                ItemCategory.Material => 9,
+                ItemCategory.QuestItem => 10,
+                _ => 50
+            };
+        }
+
+        private bool IsTemplateQuestItem(string templateId)
+        {
+            if (string.Equals(templateId, "wpn_khuyet_nhan_kiem", StringComparison.Ordinal)) return true;
+            var def = catalog != null ? catalog.Get(templateId) : null;
+            return def != null && (def.category == ItemCategory.QuestItem || def.category == ItemCategory.SkillManual);
+        }
+
+        private ArenaAudioPresenter ResolveAudioPresenter()
+        {
+            if (audioPresenter == null)
+                audioPresenter = GetComponent<ArenaAudioPresenter>() ?? FindAnyObjectByType<ArenaAudioPresenter>();
+            return audioPresenter;
         }
 
         public ActionResult DevGrantGold(long delta)
@@ -748,9 +1014,12 @@ namespace HuyenLo.Probes.Economy
 
             if (combat != null)
             {
+                CurrentExp = 0;
                 switch (profile)
                 {
                     case DevProfileId.SwordLv20:
+                        Lv5ResetApplied = true;
+                        combat.SetSkillUnlockedMask(0x7Fu);
                         combat.SetPlayerLevel(20);
                         combat.ApplyClassFromEconomy(1);
                         Attributes = new CharacterAttributes { str = 45, vit = 30, intel = 10, agi = 10 };
@@ -764,6 +1033,8 @@ namespace HuyenLo.Probes.Economy
                         Gold = 15000;
                         break;
                     case DevProfileId.BowLv20:
+                        Lv5ResetApplied = true;
+                        combat.SetSkillUnlockedMask(0x7Fu);
                         combat.SetPlayerLevel(20);
                         combat.ApplyClassFromEconomy(2);
                         Attributes = new CharacterAttributes { str = 45, vit = 15, intel = 15, agi = 20 };
@@ -777,11 +1048,15 @@ namespace HuyenLo.Probes.Economy
                         Gold = 15000;
                         break;
                     case DevProfileId.FreshLv20:
+                        Lv5ResetApplied = true;
+                        combat.SetSkillUnlockedMask(0x7Fu);
                         combat.SetPlayerLevel(20);
                         combat.ApplyClassFromEconomy(0);
                         Gold = 5000;
                         break;
                     case DevProfileId.NoviceLv1:
+                        Lv5ResetApplied = false;
+                        combat.SetSkillUnlockedMask(1u);
                         combat.SetPlayerLevel(1);
                         combat.ApplyClassFromEconomy(0);
                         Gold = 1000;
@@ -810,6 +1085,8 @@ namespace HuyenLo.Probes.Economy
         private void ApplyDefaultDevStarterKit()
         {
             Gold = 200000;
+            CurrentExp = 0;
+            Lv5ResetApplied = true;
             Attributes = new CharacterAttributes { str = 35, vit = 25, intel = 15, agi = 15 };
             EquipStarter("wpn_kiem_2_tran_ma", ItemRarity.Uncommon, 3);
             EquipStarter("arm_2_xich_diem", ItemRarity.Uncommon, 2);

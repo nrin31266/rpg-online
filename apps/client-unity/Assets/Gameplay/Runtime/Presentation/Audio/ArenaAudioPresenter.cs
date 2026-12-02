@@ -1,0 +1,517 @@
+using System;
+using System.Collections.Generic;
+using HuyenLo.Probes.Economy;
+using UnityEngine;
+
+namespace HuyenLo.Probes.Presentation
+{
+    public enum ArenaAudioCue
+    {
+        None = 0,
+        Bgm,
+        Ambient,
+        FootstepGround,
+        FootstepWater,
+        Jump,
+        Land,
+        SwordSwing1,
+        SwordSwing2,
+        SwordSwing3,
+        BowShot1,
+        BowShot2,
+        BowShot3,
+        HitImpact,
+        PlayerHurt,
+        HealPotion,
+        PickupLoot,
+        LevelUp,
+        QuestComplete,
+        UiClick
+    }
+
+    // Client-only event-driven audio presenter modeled on NSO Sound.cs / Char.updateCharSound / SoundWater.
+    // Never owns gameplay authority; silently no-ops whenever clips or AudioSources are unassigned.
+    public sealed class ArenaAudioPresenter : MonoBehaviour
+    {
+        private const int MaxCueHistory = 64;
+
+        [Header("Observed Gameplay Sources")]
+        [SerializeField] private BambooProbeMotor motor;
+        [SerializeField] private BambooProbeCombatSession combat;
+        [SerializeField] private ArenaEconomySession economy;
+
+        [Header("Audio Sources")]
+        [SerializeField] private AudioSource bgmSource;
+        [SerializeField] private AudioSource ambientSource;
+        [SerializeField] private AudioSource sfxSource;
+        [SerializeField] private AudioSource footstepSource;
+
+        [Header("Mix Settings")]
+        [Range(0f, 1f)] [SerializeField] private float masterVolume = 1f;
+        [Range(0f, 1f)] [SerializeField] private float bgmVolume = 0.55f;
+        [Range(0f, 1f)] [SerializeField] private float ambientVolume = 0.45f;
+        [Range(0f, 1f)] [SerializeField] private float sfxVolume = 1f;
+        [SerializeField] private bool syncAudioListener;
+        [SerializeField] private float groundFootstepInterval = 0.26f;
+        [SerializeField] private float waterFootstepInterval = 0.32f;
+
+        [Header("AudioClip Banks")]
+        [SerializeField] private AudioClip[] bgmClips;
+        [SerializeField] private AudioClip[] ambientClips;
+        [SerializeField] private AudioClip[] footstepGroundClips;
+        [SerializeField] private AudioClip[] footstepWaterClips;
+        [SerializeField] private AudioClip[] jumpClips;
+        [SerializeField] private AudioClip[] landClips;
+        [SerializeField] private AudioClip[] swordSwing1Clips;
+        [SerializeField] private AudioClip[] swordSwing2Clips;
+        [SerializeField] private AudioClip[] swordSwing3Clips;
+        [SerializeField] private AudioClip[] bowShot1Clips;
+        [SerializeField] private AudioClip[] bowShot2Clips;
+        [SerializeField] private AudioClip[] bowShot3Clips;
+        [SerializeField] private AudioClip[] hitImpactClips;
+        [SerializeField] private AudioClip[] playerHurtClips;
+        [SerializeField] private AudioClip[] healPotionClips;
+        [SerializeField] private AudioClip[] pickupLootClips;
+        [SerializeField] private AudioClip[] levelUpClips;
+        [SerializeField] private AudioClip[] questCompleteClips;
+        [SerializeField] private AudioClip[] uiClickClips;
+
+        private readonly List<ArenaAudioCue> cueHistory = new List<ArenaAudioCue>(MaxCueHistory);
+        private int clipRotationIndex;
+
+        private bool snapshotInitialized;
+        private bool wasGrounded;
+        private Vector2 lastMotorPosition;
+        private int lastJumpCount;
+        private int lastAirJumpCount;
+        private float footstepTimer;
+
+        private int lastPlayerCasts;
+        private int lastResolvedHits;
+        private float lastPlayerDamageAt = -100f;
+        private int lastPlayerLevel;
+
+        private float lastHpPotionCd;
+        private float lastMpPotionCd;
+        private ArenaEconomySession subscribedEconomy;
+
+        public ArenaAudioCue LastPlayedCue { get; private set; } = ArenaAudioCue.None;
+        public IReadOnlyList<ArenaAudioCue> CueHistory => cueHistory;
+        public event Action<ArenaAudioCue> OnCuePlayed;
+
+        public float MasterVolume
+        {
+            get => masterVolume;
+            set
+            {
+                masterVolume = Mathf.Clamp01(value);
+                ApplyVolumes();
+            }
+        }
+
+        public float BgmVolume
+        {
+            get => bgmVolume;
+            set
+            {
+                bgmVolume = Mathf.Clamp01(value);
+                ApplyVolumes();
+            }
+        }
+
+        public float AmbientVolume
+        {
+            get => ambientVolume;
+            set
+            {
+                ambientVolume = Mathf.Clamp01(value);
+                ApplyVolumes();
+            }
+        }
+
+        public float SfxVolume
+        {
+            get => sfxVolume;
+            set
+            {
+                sfxVolume = Mathf.Clamp01(value);
+                ApplyVolumes();
+            }
+        }
+
+        public bool SyncAudioListener
+        {
+            get => syncAudioListener;
+            set
+            {
+                syncAudioListener = value;
+                ApplyVolumes();
+            }
+        }
+
+        public void Bind(BambooProbeMotor newMotor, BambooProbeCombatSession newCombat, ArenaEconomySession newEconomy)
+        {
+            UnsubscribeEconomy();
+            motor = newMotor;
+            combat = newCombat;
+            economy = newEconomy;
+            SubscribeEconomy();
+            CaptureSnapshots();
+            ApplyVolumes();
+        }
+
+        public void ClearHistory()
+        {
+            cueHistory.Clear();
+            LastPlayedCue = ArenaAudioCue.None;
+        }
+
+        public void SetClip(ArenaAudioCue cue, AudioClip clip)
+        {
+            SetClips(cue, clip != null ? new[] { clip } : null);
+        }
+
+        public void SetClips(ArenaAudioCue cue, AudioClip[] clips)
+        {
+            switch (cue)
+            {
+                case ArenaAudioCue.Bgm: bgmClips = clips; break;
+                case ArenaAudioCue.Ambient: ambientClips = clips; break;
+                case ArenaAudioCue.FootstepGround: footstepGroundClips = clips; break;
+                case ArenaAudioCue.FootstepWater: footstepWaterClips = clips; break;
+                case ArenaAudioCue.Jump: jumpClips = clips; break;
+                case ArenaAudioCue.Land: landClips = clips; break;
+                case ArenaAudioCue.SwordSwing1: swordSwing1Clips = clips; break;
+                case ArenaAudioCue.SwordSwing2: swordSwing2Clips = clips; break;
+                case ArenaAudioCue.SwordSwing3: swordSwing3Clips = clips; break;
+                case ArenaAudioCue.BowShot1: bowShot1Clips = clips; break;
+                case ArenaAudioCue.BowShot2: bowShot2Clips = clips; break;
+                case ArenaAudioCue.BowShot3: bowShot3Clips = clips; break;
+                case ArenaAudioCue.HitImpact: hitImpactClips = clips; break;
+                case ArenaAudioCue.PlayerHurt: playerHurtClips = clips; break;
+                case ArenaAudioCue.HealPotion: healPotionClips = clips; break;
+                case ArenaAudioCue.PickupLoot: pickupLootClips = clips; break;
+                case ArenaAudioCue.LevelUp: levelUpClips = clips; break;
+                case ArenaAudioCue.QuestComplete: questCompleteClips = clips; break;
+                case ArenaAudioCue.UiClick: uiClickClips = clips; break;
+            }
+        }
+
+        public void PlayBgm() => PlayCue(ArenaAudioCue.Bgm);
+        public void StopBgm() { if (bgmSource != null) bgmSource.Stop(); }
+        public void PlayAmbient() => PlayCue(ArenaAudioCue.Ambient);
+        public void StopAmbient() { if (ambientSource != null) ambientSource.Stop(); }
+        public void PlayUiClick() => PlayCue(ArenaAudioCue.UiClick);
+        public void PlayPickupLoot() => PlayCue(ArenaAudioCue.PickupLoot);
+        public void PlayLevelUp() => PlayCue(ArenaAudioCue.LevelUp);
+        public void PlayQuestComplete() => PlayCue(ArenaAudioCue.QuestComplete);
+        public void PlayHealPotion() => PlayCue(ArenaAudioCue.HealPotion);
+
+        public void PlayCue(ArenaAudioCue cue, float volumeScale = 1f)
+        {
+            if (cue == ArenaAudioCue.None) return;
+
+            RecordCue(cue);
+
+            AudioClip clip = SelectClip(cue);
+            if (clip == null) return;
+
+            float clampedScale = Mathf.Clamp01(volumeScale);
+            if (cue == ArenaAudioCue.Bgm)
+            {
+                PlayLooping(bgmSource, clip, masterVolume * bgmVolume * clampedScale);
+                return;
+            }
+
+            if (cue == ArenaAudioCue.Ambient)
+            {
+                PlayLooping(ambientSource, clip, masterVolume * ambientVolume * clampedScale);
+                return;
+            }
+
+            AudioSource target = (cue == ArenaAudioCue.FootstepGround || cue == ArenaAudioCue.FootstepWater)
+                ? (footstepSource != null ? footstepSource : sfxSource)
+                : sfxSource;
+
+            if (target == null || !target.isActiveAndEnabled) return;
+
+            float effectiveVolume = masterVolume * sfxVolume * clampedScale;
+            if (effectiveVolume <= 0.0001f) return;
+
+            target.pitch = ShouldVaryPitch(cue) ? 0.96f + (clipRotationIndex % 5) * 0.02f : 1f;
+            target.PlayOneShot(clip, effectiveVolume);
+        }
+
+        private void Awake()
+        {
+            ResolveReferencesIfNeeded();
+            ApplyVolumes();
+        }
+
+        private void OnEnable()
+        {
+            ResolveReferencesIfNeeded();
+            SubscribeEconomy();
+            CaptureSnapshots();
+            ApplyVolumes();
+        }
+
+        private void OnDisable()
+        {
+            UnsubscribeEconomy();
+        }
+
+        private void LateUpdate()
+        {
+            if (!snapshotInitialized)
+            {
+                ResolveReferencesIfNeeded();
+                SubscribeEconomy();
+                CaptureSnapshots();
+                return;
+            }
+
+            ObserveMotor();
+            ObserveCombat();
+            ObserveEconomyCooldowns();
+        }
+
+        private void ResolveReferencesIfNeeded()
+        {
+            if (motor == null) motor = GetComponent<BambooProbeMotor>();
+            if (combat == null) combat = GetComponent<BambooProbeCombatSession>();
+            if (economy == null) economy = GetComponent<ArenaEconomySession>();
+        }
+
+        private void SubscribeEconomy()
+        {
+            if (economy == null || subscribedEconomy == economy) return;
+            UnsubscribeEconomy();
+            subscribedEconomy = economy;
+            subscribedEconomy.OnStateChanged += HandleEconomyStateChanged;
+        }
+
+        private void UnsubscribeEconomy()
+        {
+            if (subscribedEconomy == null) return;
+            subscribedEconomy.OnStateChanged -= HandleEconomyStateChanged;
+            subscribedEconomy = null;
+        }
+
+        private void CaptureSnapshots()
+        {
+            snapshotInitialized = true;
+            footstepTimer = 0f;
+
+            if (motor != null)
+            {
+                wasGrounded = motor.Grounded;
+                lastMotorPosition = motor.Position;
+                lastJumpCount = motor.JumpCount;
+                lastAirJumpCount = motor.AirJumpCount;
+            }
+
+            if (combat != null)
+            {
+                lastPlayerCasts = combat.PlayerCasts;
+                lastResolvedHits = combat.ResolvedHits;
+                lastPlayerDamageAt = combat.PlayerDamageAt;
+                lastPlayerLevel = combat.PlayerLevel;
+            }
+
+            if (economy != null)
+            {
+                lastHpPotionCd = economy.HpPotionCooldownRemaining;
+                lastMpPotionCd = economy.MpPotionCooldownRemaining;
+            }
+        }
+
+        private void ObserveMotor()
+        {
+            if (motor == null) return;
+
+            Vector2 pos = motor.Position;
+            bool teleported = Vector2.Distance(pos, lastMotorPosition) > 3f;
+            lastMotorPosition = pos;
+
+            int jumpCount = motor.JumpCount;
+            int airJumpCount = motor.AirJumpCount;
+            if (!teleported && (jumpCount > lastJumpCount || airJumpCount > lastAirJumpCount))
+                PlayCue(ArenaAudioCue.Jump);
+            lastJumpCount = jumpCount;
+            lastAirJumpCount = airJumpCount;
+
+            bool grounded = motor.Grounded;
+            if (!teleported && !wasGrounded && grounded)
+                PlayCue(ArenaAudioCue.Land);
+            wasGrounded = grounded;
+
+            bool inWater = motor.OnWaterSurface || motor.Submerged;
+            bool movingOnSurface = (grounded || inWater) && Mathf.Abs(motor.Velocity.x) > 0.35f;
+            if (movingOnSurface && !teleported)
+            {
+                float interval = inWater ? Mathf.Max(0.1f, waterFootstepInterval) : Mathf.Max(0.1f, groundFootstepInterval);
+                footstepTimer += Time.deltaTime;
+                if (footstepTimer >= interval)
+                {
+                    footstepTimer -= interval;
+                    PlayCue(inWater ? ArenaAudioCue.FootstepWater : ArenaAudioCue.FootstepGround);
+                }
+            }
+            else
+            {
+                footstepTimer = 0f;
+            }
+        }
+
+        private void ObserveCombat()
+        {
+            if (combat == null) return;
+
+            int casts = combat.PlayerCasts;
+            if (casts > lastPlayerCasts)
+                PlayCue(ResolveAttackCue(combat.PlayerClass, combat.SelectedSkill));
+            lastPlayerCasts = casts;
+
+            int hits = combat.ResolvedHits;
+            if (hits > lastResolvedHits)
+                PlayCue(ArenaAudioCue.HitImpact);
+            lastResolvedHits = hits;
+
+            float dmgAt = combat.PlayerDamageAt;
+            if (dmgAt > lastPlayerDamageAt + 0.0001f)
+                PlayCue(ArenaAudioCue.PlayerHurt);
+            lastPlayerDamageAt = dmgAt;
+
+            int level = combat.PlayerLevel;
+            if (lastPlayerLevel > 0 && level > lastPlayerLevel)
+                PlayCue(ArenaAudioCue.LevelUp);
+            lastPlayerLevel = level;
+        }
+
+        private void HandleEconomyStateChanged()
+        {
+            ObserveEconomyCooldowns();
+        }
+
+        private void ObserveEconomyCooldowns()
+        {
+            if (economy == null) return;
+
+            float hpCd = economy.HpPotionCooldownRemaining;
+            float mpCd = economy.MpPotionCooldownRemaining;
+            if (hpCd > lastHpPotionCd + 0.5f || mpCd > lastMpPotionCd + 0.5f)
+                PlayCue(ArenaAudioCue.HealPotion);
+            lastHpPotionCd = hpCd;
+            lastMpPotionCd = mpCd;
+        }
+
+        private static ArenaAudioCue ResolveAttackCue(int playerClass, int selectedSkill)
+        {
+            bool isBow = playerClass == 2 || selectedSkill >= 4;
+            if (isBow)
+            {
+                return selectedSkill switch
+                {
+                    5 => ArenaAudioCue.BowShot2,
+                    6 => ArenaAudioCue.BowShot3,
+                    _ => ArenaAudioCue.BowShot1
+                };
+            }
+
+            return selectedSkill switch
+            {
+                2 => ArenaAudioCue.SwordSwing2,
+                3 => ArenaAudioCue.SwordSwing3,
+                _ => ArenaAudioCue.SwordSwing1
+            };
+        }
+
+        private void RecordCue(ArenaAudioCue cue)
+        {
+            LastPlayedCue = cue;
+            if (cueHistory.Count >= MaxCueHistory)
+                cueHistory.RemoveAt(0);
+            cueHistory.Add(cue);
+            OnCuePlayed?.Invoke(cue);
+        }
+
+        private AudioClip SelectClip(ArenaAudioCue cue)
+        {
+            AudioClip[] bank = GetBank(cue);
+            if (bank == null || bank.Length == 0) return null;
+
+            int start = clipRotationIndex % bank.Length;
+            clipRotationIndex = (clipRotationIndex + 1) & 0x7fffffff;
+            for (int i = 0; i < bank.Length; i++)
+            {
+                AudioClip candidate = bank[(start + i) % bank.Length];
+                if (candidate != null) return candidate;
+            }
+            return null;
+        }
+
+        private AudioClip[] GetBank(ArenaAudioCue cue) => cue switch
+        {
+            ArenaAudioCue.Bgm => bgmClips,
+            ArenaAudioCue.Ambient => ambientClips,
+            ArenaAudioCue.FootstepGround => footstepGroundClips,
+            ArenaAudioCue.FootstepWater => footstepWaterClips,
+            ArenaAudioCue.Jump => jumpClips,
+            ArenaAudioCue.Land => landClips,
+            ArenaAudioCue.SwordSwing1 => swordSwing1Clips,
+            ArenaAudioCue.SwordSwing2 => swordSwing2Clips,
+            ArenaAudioCue.SwordSwing3 => swordSwing3Clips,
+            ArenaAudioCue.BowShot1 => bowShot1Clips,
+            ArenaAudioCue.BowShot2 => bowShot2Clips,
+            ArenaAudioCue.BowShot3 => bowShot3Clips,
+            ArenaAudioCue.HitImpact => hitImpactClips,
+            ArenaAudioCue.PlayerHurt => playerHurtClips,
+            ArenaAudioCue.HealPotion => healPotionClips,
+            ArenaAudioCue.PickupLoot => pickupLootClips,
+            ArenaAudioCue.LevelUp => levelUpClips,
+            ArenaAudioCue.QuestComplete => questCompleteClips,
+            ArenaAudioCue.UiClick => uiClickClips,
+            _ => null
+        };
+
+        private static bool ShouldVaryPitch(ArenaAudioCue cue) => cue switch
+        {
+            ArenaAudioCue.FootstepGround => true,
+            ArenaAudioCue.FootstepWater => true,
+            ArenaAudioCue.SwordSwing1 => true,
+            ArenaAudioCue.SwordSwing2 => true,
+            ArenaAudioCue.SwordSwing3 => true,
+            ArenaAudioCue.BowShot1 => true,
+            ArenaAudioCue.BowShot2 => true,
+            ArenaAudioCue.BowShot3 => true,
+            ArenaAudioCue.HitImpact => true,
+            _ => false
+        };
+
+        private static void PlayLooping(AudioSource source, AudioClip clip, float volume)
+        {
+            if (source == null || !source.isActiveAndEnabled) return;
+            source.loop = true;
+            source.volume = volume;
+            if (source.clip != clip)
+                source.clip = clip;
+            if (!source.isPlaying && volume > 0.0001f)
+                source.Play();
+        }
+
+        private void ApplyVolumes()
+        {
+            if (syncAudioListener)
+                AudioListener.volume = masterVolume;
+            if (bgmSource != null)
+                bgmSource.volume = masterVolume * bgmVolume;
+            if (ambientSource != null)
+                ambientSource.volume = masterVolume * ambientVolume;
+            if (sfxSource != null)
+                sfxSource.volume = masterVolume * sfxVolume;
+            if (footstepSource != null)
+                footstepSource.volume = masterVolume * sfxVolume;
+        }
+    }
+}

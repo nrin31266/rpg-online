@@ -1,0 +1,360 @@
+using System.Collections.Generic;
+using HuyenLo.Gameplay.Domain;
+using HuyenLo.Probes.Economy;
+using HuyenLo.Probes.Simulation;
+using UnityEngine;
+
+namespace HuyenLo.Probes.Presentation
+{
+    /// <summary>
+    /// Client-side visual presenter for <see cref="GroundLootSession"/> drops implementing NSO's
+    /// 3-state ItemMap presentation lifecycle: PopIn -> Resting -> FlyToPicker.
+    /// </summary>
+    public sealed class GroundLootPresenter : MonoBehaviour
+    {
+        private enum DropVisualPhase
+        {
+            PopIn = 0,
+            Resting = 1,
+            FlyToPicker = 2
+        }
+
+        private sealed class ActiveVisual
+        {
+            public long DropId;
+            public GameObject Root;
+            public SpriteRenderer IconRenderer;
+            public SpriteRenderer GlowRenderer;
+            public Vector2 AnchorPosition;
+            public Vector2 FlyStartPosition;
+            public Vector2 FlyTargetPosition;
+            public DropVisualPhase Phase;
+            public float PhaseTime;
+            public bool IsQuest;
+        }
+
+        private const float PopInDuration = 0.22f;
+        private const float PopInArcHeight = 0.38f;
+        private const float RestBobAmplitude = 0.045f;
+        private const float RestBobSpeed = 3.2f;
+        private const float FlyDuration = 0.24f;
+
+        [SerializeField] private GroundLootSession lootSession;
+        [SerializeField] private ArenaEconomySession economy;
+        [SerializeField] private BambooProbeMotor motor;
+
+        private readonly Dictionary<long, ActiveVisual> active = new Dictionary<long, ActiveVisual>();
+        private readonly List<long> finishedFlyIds = new List<long>(8);
+        private GroundLootSession subscribedLoot;
+
+        private static Sprite fallbackPouchSprite;
+        private static Sprite fallbackCoinSprite;
+        private static Sprite fallbackGlowSprite;
+
+        public int ActiveVisualCount => active.Count;
+
+        public void Bind(GroundLootSession session, ArenaEconomySession econ = null, BambooProbeMotor playerMotor = null)
+        {
+            Unsubscribe();
+            ClearAllVisuals();
+            lootSession = session;
+            economy = econ != null ? econ : economy;
+            motor = playerMotor != null ? playerMotor : motor;
+            Subscribe();
+            SyncExistingEntries();
+        }
+
+        private void Awake()
+        {
+            ResolveReferences();
+        }
+
+        private void OnEnable()
+        {
+            ResolveReferences();
+            Subscribe();
+            SyncExistingEntries();
+        }
+
+        private void OnDisable()
+        {
+            Unsubscribe();
+        }
+
+        private void OnDestroy()
+        {
+            ClearAllVisuals();
+        }
+
+        private void Update()
+        {
+            if (active.Count == 0) return;
+
+            float dt = Time.deltaTime;
+            finishedFlyIds.Clear();
+
+            foreach (var kv in active)
+            {
+                var v = kv.Value;
+                v.PhaseTime += dt;
+
+                switch (v.Phase)
+                {
+                    case DropVisualPhase.PopIn:
+                    {
+                        float t = Mathf.Clamp01(v.PhaseTime / PopInDuration);
+                        float arc = Mathf.Sin(t * Mathf.PI) * PopInArcHeight;
+                        v.Root.transform.position = new Vector3(v.AnchorPosition.x, v.AnchorPosition.y + 0.22f + arc, 0f);
+                        if (t >= 1f)
+                        {
+                            v.Phase = DropVisualPhase.Resting;
+                            v.PhaseTime = 0f;
+                        }
+                        break;
+                    }
+
+                    case DropVisualPhase.Resting:
+                    {
+                        float bob = Mathf.Sin(v.PhaseTime * RestBobSpeed + v.DropId * 0.7f) * RestBobAmplitude;
+                        v.Root.transform.position = new Vector3(v.AnchorPosition.x, v.AnchorPosition.y + 0.22f + bob, 0f);
+                        if (v.GlowRenderer != null)
+                        {
+                            float pulse = 0.52f + 0.25f * Mathf.Sin(v.PhaseTime * 4f);
+                            var c = v.GlowRenderer.color;
+                            c.a = pulse;
+                            v.GlowRenderer.color = c;
+                        }
+                        break;
+                    }
+
+                    case DropVisualPhase.FlyToPicker:
+                    {
+                        Vector2 liveTarget = motor != null
+                            ? motor.Position + Vector2.up * 0.7f
+                            : v.FlyTargetPosition + Vector2.up * 0.7f;
+                        float t = Mathf.Clamp01(v.PhaseTime / FlyDuration);
+                        float ease = t * t;
+                        Vector2 pos = Vector2.Lerp(v.FlyStartPosition, liveTarget, ease);
+                        v.Root.transform.position = new Vector3(pos.x, pos.y, 0f);
+                        float scale = Mathf.Lerp(1f, 0.35f, ease);
+                        v.Root.transform.localScale = new Vector3(scale, scale, 1f);
+                        if (t >= 1f)
+                            finishedFlyIds.Add(v.DropId);
+                        break;
+                    }
+                }
+            }
+
+            for (int i = 0; i < finishedFlyIds.Count; i++)
+                DestroyVisual(finishedFlyIds[i]);
+        }
+
+        private void HandleDropSpawned(GroundDropEntry entry)
+        {
+            if (entry == null) return;
+            if (active.ContainsKey(entry.DropId)) DestroyVisual(entry.DropId);
+
+            var root = new GameObject($"GroundDrop_{entry.DropId}");
+            root.transform.SetParent(transform, worldPositionStays: false);
+            root.transform.position = new Vector3(entry.Position.x, entry.Position.y + 0.22f, 0f);
+
+            Sprite iconSprite = ResolveSprite(entry);
+            var iconGo = new GameObject("Icon");
+            iconGo.transform.SetParent(root.transform, false);
+            var iconRenderer = iconGo.AddComponent<SpriteRenderer>();
+            iconRenderer.sprite = iconSprite;
+            iconRenderer.sortingOrder = 18;
+            iconRenderer.color = entry.IsCurrency || iconSprite == fallbackPouchSprite || iconSprite == fallbackCoinSprite
+                ? ResolveTint(entry)
+                : Color.white;
+
+            float spriteSize = iconSprite != null ? iconSprite.bounds.size.y : 0.5f;
+            if (spriteSize > 0.01f)
+            {
+                float targetWorldHeight = entry.IsCurrency ? 0.42f : 0.48f;
+                float s = targetWorldHeight / spriteSize;
+                iconGo.transform.localScale = new Vector3(s, s, 1f);
+            }
+
+            var glowGo = new GameObject("Aura");
+            glowGo.transform.SetParent(root.transform, false);
+            glowGo.transform.localPosition = new Vector3(0f, -0.06f, 0f);
+            var glowRenderer = glowGo.AddComponent<SpriteRenderer>();
+            glowRenderer.sprite = EnsureGlowSprite();
+            glowRenderer.sortingOrder = 17;
+            Color tint = ResolveTint(entry);
+            tint.a = 0.65f;
+            glowRenderer.color = tint;
+
+            active[entry.DropId] = new ActiveVisual
+            {
+                DropId = entry.DropId,
+                Root = root,
+                IconRenderer = iconRenderer,
+                GlowRenderer = glowRenderer,
+                AnchorPosition = entry.Position,
+                Phase = DropVisualPhase.PopIn,
+                PhaseTime = 0f,
+                IsQuest = entry.IsQuestItem
+            };
+        }
+
+        private void HandleDropPickedUp(long dropId, Vector2 pickerPos)
+        {
+            if (!active.TryGetValue(dropId, out var visual)) return;
+            visual.Phase = DropVisualPhase.FlyToPicker;
+            visual.PhaseTime = 0f;
+            visual.FlyStartPosition = visual.Root.transform.position;
+            visual.FlyTargetPosition = pickerPos;
+        }
+
+        private void HandleDropRemoved(long dropId)
+        {
+            DestroyVisual(dropId);
+        }
+
+        private void DestroyVisual(long dropId)
+        {
+            if (!active.TryGetValue(dropId, out var visual)) return;
+            active.Remove(dropId);
+            if (visual.Root != null)
+                Destroy(visual.Root);
+        }
+
+        private void ClearAllVisuals()
+        {
+            foreach (var kv in active)
+            {
+                if (kv.Value.Root != null) Destroy(kv.Value.Root);
+            }
+            active.Clear();
+        }
+
+        private void SyncExistingEntries()
+        {
+            if (lootSession == null) return;
+            var entries = lootSession.Container.Entries;
+            for (int i = 0; i < entries.Count; i++)
+            {
+                if (!active.ContainsKey(entries[i].DropId))
+                    HandleDropSpawned(entries[i]);
+            }
+        }
+
+        private Sprite ResolveSprite(GroundDropEntry entry)
+        {
+            if (!entry.IsCurrency && economy != null && economy.Catalog != null)
+            {
+                var def = economy.Catalog.Get(entry.TemplateId);
+                if (def != null && def.icon != null)
+                    return def.icon;
+            }
+            return entry.IsCurrency || entry.Category == GroundLootCategory.GoldIngot
+                ? EnsureCoinSprite()
+                : EnsurePouchSprite();
+        }
+
+        private static Color ResolveTint(GroundDropEntry entry)
+        {
+            if (entry.IsQuestItem) return new Color(1f, 0.78f, 0.25f);
+            if (entry.IsCurrency || entry.Category == GroundLootCategory.GoldIngot) return new Color(1f, 0.88f, 0.22f);
+
+            return entry.RarityIndex switch
+            {
+                1 => new Color(0.32f, 0.90f, 0.48f),
+                2 => new Color(0.38f, 0.72f, 1.00f),
+                3 => new Color(0.84f, 0.46f, 1.00f),
+                _ => new Color(0.94f, 0.94f, 0.90f)
+            };
+        }
+
+        private void ResolveReferences()
+        {
+            if (lootSession == null) lootSession = GetComponent<GroundLootSession>() ?? FindAnyObjectByType<GroundLootSession>();
+            if (economy == null) economy = GetComponent<ArenaEconomySession>() ?? FindAnyObjectByType<ArenaEconomySession>();
+            if (motor == null) motor = GetComponent<BambooProbeMotor>() ?? FindAnyObjectByType<BambooProbeMotor>();
+        }
+
+        private void Subscribe()
+        {
+            if (lootSession == null || subscribedLoot == lootSession) return;
+            Unsubscribe();
+            lootSession.OnDropSpawned += HandleDropSpawned;
+            lootSession.OnDropPickedUp += HandleDropPickedUp;
+            lootSession.OnDropRemoved += HandleDropRemoved;
+            subscribedLoot = lootSession;
+        }
+
+        private void Unsubscribe()
+        {
+            if (subscribedLoot == null) return;
+            subscribedLoot.OnDropSpawned -= HandleDropSpawned;
+            subscribedLoot.OnDropPickedUp -= HandleDropPickedUp;
+            subscribedLoot.OnDropRemoved -= HandleDropRemoved;
+            subscribedLoot = null;
+        }
+
+        private static Sprite EnsureCoinSprite()
+        {
+            if (fallbackCoinSprite != null) return fallbackCoinSprite;
+            var tex = new Texture2D(12, 12, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point };
+            for (int y = 0; y < 12; y++)
+            {
+                for (int x = 0; x < 12; x++)
+                {
+                    float dx = x - 5.5f;
+                    float dy = y - 5.5f;
+                    float r = Mathf.Sqrt(dx * dx + dy * dy);
+                    Color c = Color.clear;
+                    if (r <= 5.2f) c = r >= 4.0f ? new Color(0.75f, 0.48f, 0.08f, 1f) : new Color(1f, 0.88f, 0.25f, 1f);
+                    tex.SetPixel(x, y, c);
+                }
+            }
+            tex.Apply(false, true);
+            fallbackCoinSprite = Sprite.Create(tex, new Rect(0, 0, 12, 12), new Vector2(0.5f, 0.5f), 24f);
+            return fallbackCoinSprite;
+        }
+
+        private static Sprite EnsurePouchSprite()
+        {
+            if (fallbackPouchSprite != null) return fallbackPouchSprite;
+            var tex = new Texture2D(14, 14, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point };
+            for (int y = 0; y < 14; y++)
+            {
+                for (int x = 0; x < 14; x++)
+                {
+                    bool body = x >= 2 && x <= 11 && y >= 1 && y <= 9;
+                    bool neck = x >= 4 && x <= 9 && y >= 10 && y <= 12;
+                    bool border = body && (x == 2 || x == 11 || y == 1 || y == 9);
+                    Color c = Color.clear;
+                    if (neck) c = new Color(0.95f, 0.82f, 0.45f, 1f);
+                    else if (border) c = new Color(0.32f, 0.22f, 0.14f, 1f);
+                    else if (body) c = new Color(0.86f, 0.74f, 0.55f, 1f);
+                    tex.SetPixel(x, y, c);
+                }
+            }
+            tex.Apply(false, true);
+            fallbackPouchSprite = Sprite.Create(tex, new Rect(0, 0, 14, 14), new Vector2(0.5f, 0.5f), 28f);
+            return fallbackPouchSprite;
+        }
+
+        private static Sprite EnsureGlowSprite()
+        {
+            if (fallbackGlowSprite != null) return fallbackGlowSprite;
+            var tex = new Texture2D(16, 8, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear };
+            for (int y = 0; y < 8; y++)
+            {
+                for (int x = 0; x < 16; x++)
+                {
+                    float dx = (x - 7.5f) / 7.5f;
+                    float dy = (y - 3.5f) / 3.5f;
+                    float a = Mathf.Clamp01(1f - (dx * dx + dy * dy));
+                    tex.SetPixel(x, y, new Color(1f, 1f, 1f, a * a));
+                }
+            }
+            tex.Apply(false, true);
+            fallbackGlowSprite = Sprite.Create(tex, new Rect(0, 0, 16, 8), new Vector2(0.5f, 0.5f), 24f);
+            return fallbackGlowSprite;
+        }
+    }
+}

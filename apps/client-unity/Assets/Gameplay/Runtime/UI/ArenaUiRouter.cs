@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using HuyenLo.Probes.Economy;
+using HuyenLo.Probes.Presentation;
+using HuyenLo.Probes.Simulation;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -29,6 +31,7 @@ namespace HuyenLo.Probes.UI
         Death = 8
     }
 
+    [DefaultExecutionOrder(-50)]
     public sealed class ArenaUiRouter : MonoBehaviour
     {
         [SerializeField] private ArenaUiTheme theme;
@@ -60,6 +63,10 @@ namespace HuyenLo.Probes.UI
         private ArenaEconomySession economy;
         private BambooProbeCombatSession combat;
         private BambooProbeArena arena;
+        private GroundLootSession lootSession;
+        private QuestSession questSession;
+        private WorldInteractableSession interactableSession;
+        private ArenaAudioPresenter audioPresenter;
         private Image navigationFrame;
         private GameObject navigationSelection;
         private Vector2 heldNavigationDirection;
@@ -82,9 +89,14 @@ namespace HuyenLo.Probes.UI
 
         public ArenaUiTheme Theme => theme;
         public ArenaHudView HudView => hudView;
+        public ArenaWorldHudOverlay WorldHud => worldOverlay;
         public ArenaEconomySession Economy => economy;
         public BambooProbeCombatSession Combat => combat;
         public BambooProbeArena Arena => arena;
+        public GroundLootSession LootSession => lootSession != null ? lootSession : (lootSession = FindAnyObjectByType<GroundLootSession>());
+        public QuestSession QuestSession => questSession != null ? questSession : (questSession = FindAnyObjectByType<QuestSession>());
+        public WorldInteractableSession InteractableSession => interactableSession != null ? interactableSession : (interactableSession = FindAnyObjectByType<WorldInteractableSession>());
+        public ArenaAudioPresenter AudioPresenter => audioPresenter != null ? audioPresenter : (audioPresenter = FindAnyObjectByType<ArenaAudioPresenter>());
         public int FocusedNpcIndex { get; private set; } = -1;
         public bool IsNpcFocusPinned => FocusedNpcIndex >= 0 && npcFocusExplicit;
         public bool ShowExitArrows { get; set; } = true;
@@ -114,6 +126,10 @@ namespace HuyenLo.Probes.UI
             combat = FindAnyObjectByType<BambooProbeCombatSession>();
             economy = FindAnyObjectByType<ArenaEconomySession>();
             arena = FindAnyObjectByType<BambooProbeArena>();
+            lootSession = FindAnyObjectByType<GroundLootSession>();
+            questSession = FindAnyObjectByType<QuestSession>();
+            interactableSession = FindAnyObjectByType<WorldInteractableSession>();
+            audioPresenter = FindAnyObjectByType<ArenaAudioPresenter>();
             if (theme != null && theme.bodyBold != null && theme.bodyBold.sourceFontFile != null)
                 BambooProbeCombatText.LabelFont = theme.bodyBold.sourceFontFile;
             if (toastRoot != null) toastRoot.SetActive(false);
@@ -147,6 +163,7 @@ namespace HuyenLo.Probes.UI
             UpdateToast();
             UpdateUnifiedAutoFocus();
             UpdateDeathFlow();
+            HandleWorldInteractFallback();
 
             // Prevent UGUI button click on HUD from leaving EventSystem selection stuck on a button.
             if (!HasBlockingModal && !IsTextInputFocused && EventSystem.current != null && EventSystem.current.currentSelectedGameObject != null)
@@ -444,7 +461,7 @@ namespace HuyenLo.Probes.UI
                 best = candidate;
                 bestScore = score;
             }
-            if (best == null && direction.x != 0f && (current.name.StartsWith("NpcAction_") || current.name.StartsWith("DeathAction_")) && current.transform.parent != null)
+            if (best == null && direction.x != 0f && (current.name.StartsWith("NpcAction_") || current.name.StartsWith("QuestOpt_") || current.name.StartsWith("DeathAction_")) && current.transform.parent != null)
             {
                 var siblingActions = new List<Selectable>();
                 for (int i = 0; i < current.transform.parent.childCount; i++)
@@ -531,6 +548,79 @@ namespace HuyenLo.Probes.UI
             else
                 ArenaUiStyle.Stretch(navigationFrame.rectTransform, 1f, 1f, 1f, 1f);
             navigationFrame.enabled = true;
+        }
+
+        private void HandleWorldInteractFallback()
+        {
+            if (HasBlockingModal || HasEntryPrompt || IsTextInputFocused || ConsumedGameplayInputThisFrame) return;
+            if (combat == null || !combat.enabled || !combat.CombatEnabled || combat.PlayerHP <= 0) return;
+            if (combat.TryGetComponent<BambooProbeInput>(out var probeInput) &&
+                (!probeInput.enabled || probeInput.AutoMode != BambooProbeInput.AttackMode.Manual))
+                return;
+
+            var kb = Keyboard.current;
+            if (kb == null || !(kb.eKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame))
+                return;
+
+            // Let BambooProbeInput handle focused/in-range NPCs cleanly; intercept only when ground loot or world interactables apply.
+            if (FocusedNpcIndex >= 0 || (economy != null && economy.TryFindNearestNpcInRange(out _, out _) && combat.Focus < 0))
+                return;
+
+            Vector2 playerPos = combat.transform.position;
+            var loot = LootSession;
+            if (loot != null && loot.FindNearestInteractable(playerPos) != null)
+            {
+                bool ok = loot.TryPickupNearest(out string msg);
+                if (!string.IsNullOrEmpty(msg)) ShowToast(ok, msg);
+                MarkGameplayInputConsumed();
+                return;
+            }
+
+            var worldInter = InteractableSession;
+            if (worldInter != null && worldInter.FindNearestInteractable(playerPos) != null)
+            {
+                bool ok = worldInter.TryInteractNearest(out string msg);
+                if (!string.IsNullOrEmpty(msg)) ShowToast(ok, msg);
+                MarkGameplayInputConsumed();
+            }
+        }
+
+        public bool TryHandleWorldInteractKey()
+        {
+            if (combat == null || combat.PlayerHP <= 0) return false;
+            if (FocusedNpcIndex >= 0 && economy != null)
+            {
+                var focusedNpc = (NpcId)FocusedNpcIndex;
+                if (economy.IsWithinNpcRange(focusedNpc))
+                    OpenNpcDialogue(focusedNpc);
+                else
+                    ShowToast(false, "Hãy lại gần NPC để tương tác");
+                return true;
+            }
+            if (economy != null && economy.TryFindNearestNpcInRange(out var npcId, out _) && combat.Focus < 0)
+            {
+                OpenNpcDialogue(npcId);
+                return true;
+            }
+
+            Vector2 playerPos = combat.transform.position;
+            var loot = LootSession;
+            if (loot != null && loot.FindNearestInteractable(playerPos) != null)
+            {
+                bool ok = loot.TryPickupNearest(out string msg);
+                if (!string.IsNullOrEmpty(msg)) ShowToast(ok, msg);
+                return true;
+            }
+
+            var worldInter = InteractableSession;
+            if (worldInter != null && worldInter.FindNearestInteractable(playerPos) != null)
+            {
+                bool ok = worldInter.TryInteractNearest(out string msg);
+                if (!string.IsNullOrEmpty(msg)) ShowToast(ok, msg);
+                return true;
+            }
+
+            return false;
         }
 
         public void MarkGameplayInputConsumed()

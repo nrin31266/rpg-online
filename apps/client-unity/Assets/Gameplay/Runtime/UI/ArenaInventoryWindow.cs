@@ -50,6 +50,7 @@ namespace HuyenLo.Probes.UI
 
         // Center: 60-slot bag
         private TMP_Text bagHeaderText;
+        private Button sortBagBtn;
         private TMP_Text goldText;
         private readonly ItemSlotView[] bagSlots = new ItemSlotView[ArenaEconomySession.BagCapacity];
 
@@ -57,6 +58,9 @@ namespace HuyenLo.Probes.UI
         private ItemDetailsPanel detailsPanel;
         private Button primaryActionBtn;
         private TMP_Text primaryActionLabel;
+        private Button useManualBtn;
+        private Button splitBtn;
+        private Button discardBtn;
 
         private long selectedInstanceId;
         private EquipmentSlot? selectedEquipSlot;
@@ -444,22 +448,32 @@ namespace HuyenLo.Probes.UI
             skillsListContent.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
             skSr.content = skillsListContent;
 
-            // Bottom Footer: Bag count + Gold
+            // Bottom Footer: Bag count + Sort + Gold
             var footer = ArenaUiStyle.CreateRect("BagFooter", col);
             footer.anchorMin = new Vector2(0f, 0f); footer.anchorMax = new Vector2(1f, 0f);
             footer.pivot = new Vector2(0.5f, 0f);
             footer.anchoredPosition = Vector2.zero;
             footer.sizeDelta = new Vector2(0f, 28f);
 
-            bagHeaderText = ArenaUiStyle.CreateText("BagHeader", footer, theme, "Hành trang (0/60)", 13.5f, ArenaUiStyle.TextLight, TextAlignmentOptions.MidlineLeft, bold: true);
-            bagHeaderText.rectTransform.anchorMin = new Vector2(0f, 0f); bagHeaderText.rectTransform.anchorMax = new Vector2(0.58f, 1f);
+            bagHeaderText = ArenaUiStyle.CreateText("BagHeader", footer, theme, "Hành trang (0/60)", 13f, ArenaUiStyle.TextLight, TextAlignmentOptions.MidlineLeft, bold: true);
+            bagHeaderText.enableAutoSizing = true;
+            bagHeaderText.fontSizeMin = 10f;
+            bagHeaderText.fontSizeMax = 13f;
+            bagHeaderText.rectTransform.anchorMin = new Vector2(0f, 0f); bagHeaderText.rectTransform.anchorMax = new Vector2(0.43f, 1f);
             ArenaUiStyle.Stretch(bagHeaderText.rectTransform, 4, 0, 0, 0);
+
+            sortBagBtn = ArenaUiStyle.CreateButton("SortBagBtn", footer, theme, "Sắp xếp", 74, 24, 11f, OnSortBagClicked);
+            var sortRt = (RectTransform)sortBagBtn.transform;
+            sortRt.anchorMin = sortRt.anchorMax = new Vector2(0.55f, 0.5f);
+            sortRt.pivot = new Vector2(0.5f, 0.5f);
+            sortRt.anchoredPosition = Vector2.zero;
+            sortRt.sizeDelta = new Vector2(74f, 24f);
 
             var goldPill = ArenaUiStyle.CreateRect("GoldPill", footer);
             goldPill.anchorMin = goldPill.anchorMax = new Vector2(1f, 0.5f);
             goldPill.pivot = new Vector2(1f, 0.5f);
             goldPill.anchoredPosition = new Vector2(-4f, 0f);
-            goldPill.sizeDelta = new Vector2(152f, 26f);
+            goldPill.sizeDelta = new Vector2(118f, 26f);
             var gHlg = goldPill.gameObject.AddComponent<HorizontalLayoutGroup>();
             gHlg.spacing = 4f; gHlg.childAlignment = TextAnchor.MiddleRight;
             gHlg.childControlWidth = true; gHlg.childControlHeight = false;
@@ -478,6 +492,21 @@ namespace HuyenLo.Probes.UI
             detailsPanel = ItemDetailsPanel.Create("DetailsPanel", parent, theme);
             detailsPanel.GetComponent<RectTransform>().sizeDelta = new Vector2(254, 0);
 
+            var actHlg = detailsPanel.actionsContainer.gameObject.AddComponent<HorizontalLayoutGroup>();
+            actHlg.spacing = 4f;
+            actHlg.childAlignment = TextAnchor.MiddleCenter;
+            actHlg.childControlWidth = true;
+            actHlg.childControlHeight = true;
+            actHlg.childForceExpandWidth = true;
+            actHlg.childForceExpandHeight = true;
+
+            useManualBtn = ArenaUiStyle.CreateButton("UseManualBtn", detailsPanel.actionsContainer, theme, "Học bí kíp", 84, 30, 11.5f, OnUseManualClicked);
+            splitBtn = ArenaUiStyle.CreateButton("SplitBtn", detailsPanel.actionsContainer, theme, "Tách", 64, 30, 11.5f, OnSplitClicked);
+            discardBtn = ArenaUiStyle.CreateButton("DiscardBtn", detailsPanel.actionsContainer, theme, "Hủy", 64, 30, 11.5f, OnDiscardClicked);
+
+            useManualBtn.gameObject.SetActive(false);
+            splitBtn.gameObject.SetActive(false);
+            discardBtn.gameObject.SetActive(false);
             detailsPanel.actionsContainer.gameObject.SetActive(false);
         }
 
@@ -543,8 +572,96 @@ namespace HuyenLo.Probes.UI
             var def = inst != null ? econ.Catalog.Get(inst.templateId) : null;
             if (def == null) return;
 
-            ActionResult actionRes = def.IsEquipment ? econ.TryEquip(selectedInstanceId) : econ.TryUseItem(selectedInstanceId);
+            ActionResult actionRes;
+            if (def.IsEquipment)
+            {
+                actionRes = econ.TryEquip(selectedInstanceId);
+            }
+            else if (def.category == ItemCategory.SkillManual)
+            {
+                int slotIdx = FindSelectedBagSlotIndex(econ);
+                actionRes = slotIdx >= 0 ? econ.TryUseSkillManual(slotIdx) : econ.TryUseItem(selectedInstanceId);
+            }
+            else
+            {
+                actionRes = econ.TryUseItem(selectedInstanceId);
+            }
             router.ShowToast(actionRes);
+            Refresh();
+        }
+
+        private int FindSelectedBagSlotIndex(ArenaEconomySession econ)
+        {
+            if (econ == null || econ.Bag == null || selectedInstanceId == 0) return -1;
+            for (int i = 0; i < econ.Bag.Capacity; i++)
+            {
+                var inst = econ.Bag.GetSlot(i);
+                if (inst != null && inst.instanceId == selectedInstanceId)
+                    return i;
+            }
+            return -1;
+        }
+
+        private void OnSortBagClicked()
+        {
+            var econ = router != null ? router.Economy : null;
+            if (econ == null) return;
+            var res = econ.TrySortAndMergeBag();
+            router.ShowToast(res);
+            Refresh();
+        }
+
+        private void OnUseManualClicked()
+        {
+            var econ = router != null ? router.Economy : null;
+            int slotIdx = FindSelectedBagSlotIndex(econ);
+            if (econ == null || slotIdx < 0) return;
+            var res = econ.TryUseSkillManual(slotIdx);
+            router.ShowToast(res);
+            Refresh();
+        }
+
+        private void OnSplitClicked()
+        {
+            var econ = router != null ? router.Economy : null;
+            int slotIdx = FindSelectedBagSlotIndex(econ);
+            if (econ == null || slotIdx < 0) return;
+            var inst = econ.Bag.GetSlot(slotIdx);
+            if (inst == null || inst.quantity <= 1) return;
+
+            router.OpenEntryPrompt("Tách vật phẩm", "", true, "Tách [Enter]", qtyText =>
+            {
+                int qty = int.TryParse(qtyText, out int parsed) ? parsed : 0;
+                var res = econ.TrySplitBagSlot(slotIdx, qty);
+                router.ShowToast(res);
+                if (res.ok) Refresh();
+                return res.ok;
+            });
+        }
+
+        private void OnDiscardClicked()
+        {
+            var econ = router != null ? router.Economy : null;
+            int slotIdx = FindSelectedBagSlotIndex(econ);
+            if (econ == null || slotIdx < 0) return;
+            var inst = econ.Bag.GetSlot(slotIdx);
+            var def = inst != null ? econ.Catalog.Get(inst.templateId) : null;
+            var res = econ.TryDiscardBagSlot(slotIdx, false, out bool needsConfirm);
+            if (needsConfirm)
+            {
+                string itemName = def != null ? def.displayName : "vật phẩm";
+                router.OpenEntryPrompt($"Xác nhận hủy {itemName}?", "", false, "Xác nhận [Enter]", confirmInput =>
+                {
+                    var confirmedRes = econ.TryDiscardBagSlot(slotIdx, true, out bool _);
+                    router.ShowToast(confirmedRes);
+                    if (confirmedRes.ok) selectedInstanceId = 0;
+                    Refresh();
+                    return confirmedRes.ok;
+                });
+                return;
+            }
+            router.ShowToast(res);
+            if (res.ok) selectedInstanceId = 0;
             Refresh();
         }
 
@@ -816,8 +933,18 @@ namespace HuyenLo.Probes.UI
             return btn.gameObject;
         }
 
+        private void SetDetailBagActions(bool showManual, bool showSplit, bool showDiscard)
+        {
+            if (useManualBtn != null) useManualBtn.gameObject.SetActive(showManual);
+            if (splitBtn != null) splitBtn.gameObject.SetActive(showSplit);
+            if (discardBtn != null) discardBtn.gameObject.SetActive(showDiscard);
+            if (detailsPanel != null && detailsPanel.actionsContainer != null)
+                detailsPanel.actionsContainer.gameObject.SetActive(showManual || showSplit || showDiscard);
+        }
+
         private void RefreshRightDetailsPanel(ArenaEconomySession econ, BambooProbeCombatSession combat)
         {
+            SetDetailBagActions(false, false, false);
             if (selectedSkillEntry >= 0 && selectedSkillEntry < BambooProbeCombatSession.Skills.Length)
             {
                 var sk = BambooProbeCombatSession.Skills[selectedSkillEntry];
@@ -902,6 +1029,11 @@ namespace HuyenLo.Probes.UI
                 detailsPanel.ShowInstance(bagInst, bagDef, combat.PlayerLevel, combat.PlayerClass, false);
                 primaryActionBtn.gameObject.SetActive(false);
             }
+
+            bool showManual = bagDef.category == ItemCategory.SkillManual;
+            bool showSplit = bagDef.stackable && bagInst.quantity > 1;
+            bool showDiscard = bagDef.category != ItemCategory.QuestItem && bagInst.binding == ItemBinding.None;
+            SetDetailBagActions(showManual, showSplit, showDiscard);
         }
 
         private static string SkillDisplayName(int idx) => idx switch
@@ -923,7 +1055,7 @@ namespace HuyenLo.Probes.UI
             2 => "Kiếm S2 — Phần Viêm Kiếm Phổ: Quét hỏa kiếm 3 mục tiêu, kèm hiệu ứng Bỏng.",
             3 => "Kiếm S3 — Thiên Cương Kiếm Quyết: Kiếm khí diện rộng tối đa 5 mục tiêu, bùng nổ sát thương cận chiến.",
             4 => "Cung S1 — Linh Vũ Cung Phổ: Bắn tên đơn tầm xa 5,7u, tiêu hao MP thấp.",
-            5 => "Cung S2 — Tam Tinh Cung Phổ: Bắn chùm 3 mục tiêu, gây Làm Chậm.",
+            5 => "Cung S2 — Tam Tinh Cung Phổ: Bắn chùm 3 mục tiêu, có tỉ lệ Đóng Băng (Boss nhận Làm Chậm).",
             6 => "Cung S3 — Huyền Băng Tiễn Quyết: Mưa tiễn băng tối đa 5 mục tiêu, gây Đóng Băng (Boss nhận Làm Chậm).",
             _ => ""
         };

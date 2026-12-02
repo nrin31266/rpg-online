@@ -1,0 +1,238 @@
+using System.Collections.Generic;
+using NUnit.Framework;
+using UnityEngine;
+
+namespace HuyenLo.Gameplay.Domain.Tests
+{
+    public sealed class DomainProgressionAndBossTests
+    {
+        [Test]
+        public void ExpTableMatchesCanonicalTotalsAndCapsAtLevel20()
+        {
+            Assert.AreEqual(0, ProgressionCurve.CumulativeExpAtLevel(1));
+            Assert.AreEqual(790, ProgressionCurve.CumulativeExpAtLevel(5));
+            Assert.AreEqual(5150, ProgressionCurve.CumulativeExpAtLevel(10));
+            Assert.AreEqual(29600, ProgressionCurve.CumulativeExpAtLevel(17));
+            Assert.AreEqual(53100, ProgressionCurve.CumulativeExpAtLevel(20));
+            Assert.AreEqual(ProgressionCurve.TotalExpToMaxLevel, ProgressionCurve.CumulativeExpAtLevel(20));
+            Assert.AreEqual(0, ProgressionCurve.ExpRequiredForNextLevel(20));
+
+            var state = ProgressionState.CreateLv1();
+            ProgressionCurve.AddExp(ref state, 100000, out int gained, out int aStr, out int aVit, out int aInt);
+
+            Assert.AreEqual(20, state.Level);
+            Assert.AreEqual(19, gained);
+            Assert.AreEqual(0, state.CurrentExp, "Lv 20 must zero CurrentExp with no hidden overflow");
+            Assert.AreEqual(6, aStr);
+            Assert.AreEqual(6, aVit);
+            Assert.AreEqual(3, aInt);
+            Assert.AreEqual(95, state.TotalAttributePoints, "Lv 20 total points = 5*(20-1) = 95");
+
+            ProgressionCurve.AddExp(ref state, 5000, out int extraGained, out _, out _, out _);
+            Assert.AreEqual(0, extraGained);
+            Assert.AreEqual(20, state.Level);
+            Assert.AreEqual(0, state.CurrentExp);
+        }
+
+        [Test]
+        public void ComputeMobExpEnforcesDummyZeroLevelDeltaGateAndVariantMultipliers()
+        {
+            Assert.AreEqual(0, ProgressionCurve.ComputeMobExp(10, 10, isDummy: true, isLinhBien: false, isBoss: false));
+            Assert.AreEqual(0, ProgressionCurve.ComputeMobExp(15, 4, isDummy: false, isLinhBien: false, isBoss: false));
+            Assert.AreEqual(0, ProgressionCurve.ComputeMobExp(2, 13, isDummy: false, isLinhBien: true, isBoss: false));
+
+            int normalLv8 = ProgressionCurve.ComputeMobExp(8, 8, isDummy: false, isLinhBien: false, isBoss: false);
+            int linhLv8 = ProgressionCurve.ComputeMobExp(8, 18, isDummy: false, isLinhBien: true, isBoss: false);
+            int bossLv20 = ProgressionCurve.ComputeMobExp(20, 10, isDummy: false, isLinhBien: false, isBoss: true);
+            int normalLv20 = ProgressionCurve.ComputeMobExp(20, 20, isDummy: false, isLinhBien: false, isBoss: false);
+
+            Assert.AreEqual(38, normalLv8); // round(10 + 20 + 7.68) = 38
+            Assert.AreEqual(normalLv8 * 3, linhLv8);
+            Assert.AreEqual(normalLv20 * 6, bossLv20);
+        }
+
+        [Test]
+        public void MultiLevelOverflowAutoAllocatesLv2To4AndLv5ClassResetRunsOnce()
+        {
+            var state = ProgressionState.CreateLv1();
+            // 100 + 150 + 220 = 470 reaches exact Lv 4
+            ProgressionCurve.AddExp(ref state, 470, out int gainedTo4, out int s4, out int v4, out int i4);
+            Assert.AreEqual(4, state.Level);
+            Assert.AreEqual(3, gainedTo4);
+            Assert.AreEqual(6, s4);
+            Assert.AreEqual(6, v4);
+            Assert.AreEqual(3, i4);
+            Assert.AreEqual(0, state.UnspentPoints);
+            Assert.AreEqual(15, state.TotalAttributePoints);
+
+            // Add 320 to reach Lv 5 -> +5 unspent, before one-time reset
+            ProgressionCurve.AddExp(ref state, 320, out int gainedTo5, out int s5, out int v5, out int i5);
+            Assert.AreEqual(5, state.Level);
+            Assert.AreEqual(1, gainedTo5);
+            Assert.AreEqual(0, s5 + v5 + i5);
+            Assert.AreEqual(5, state.UnspentPoints);
+
+            Assert.IsTrue(ProgressionCurve.TryApplyLv5ClassReset(ref state));
+            Assert.AreEqual(20, state.UnspentPoints);
+            Assert.AreEqual(0, state.Str + state.Vit + state.Int + state.Agi);
+            Assert.IsTrue(state.Lv5ResetApplied);
+
+            // Second call must be rejected and preserve allocated points
+            state.Str = 10;
+            state.UnspentPoints = 10;
+            Assert.IsFalse(ProgressionCurve.TryApplyLv5ClassReset(ref state));
+            Assert.AreEqual(10, state.Str);
+            Assert.AreEqual(10, state.UnspentPoints);
+        }
+
+        [Test]
+        public void LateClassAdmissionRetainsTotalPointsAbove20()
+        {
+            var state = ProgressionState.CreateLv1();
+            ProgressionCurve.AddExp(ref state, ProgressionCurve.CumulativeExpAtLevel(7), out _, out _, out _, out _);
+            Assert.AreEqual(7, state.Level);
+            Assert.IsTrue(ProgressionCurve.TryApplyLv5ClassReset(ref state));
+            Assert.AreEqual(30, state.UnspentPoints);
+        }
+
+        [Test]
+        public void SkillManualValidationChecksAliveClassLevelDuplicateAndS1Prerequisite()
+        {
+            uint none = 0u;
+            uint swordS1 = 1u << 1;
+            uint bowS1 = 1u << 4;
+
+            Assert.IsFalse(ProgressionCurve.CanLearnSkillManual(1, 10, 1, 10, 2, swordS1, isDead: true, out _));
+            Assert.IsFalse(ProgressionCurve.CanLearnSkillManual(0, 5, 1, 5, 1, none, isDead: false, out _));
+            Assert.IsFalse(ProgressionCurve.CanLearnSkillManual(1, 10, 2, 10, 5, swordS1, isDead: false, out _));
+            Assert.IsFalse(ProgressionCurve.CanLearnSkillManual(1, 9, 1, 10, 2, swordS1, isDead: false, out _));
+            Assert.IsFalse(ProgressionCurve.CanLearnSkillManual(1, 10, 1, 10, 2, none, isDead: false, out _));
+            Assert.IsTrue(ProgressionCurve.CanLearnSkillManual(1, 5, 1, 5, 1, none, isDead: false, out _));
+            Assert.IsFalse(ProgressionCurve.CanLearnSkillManual(1, 5, 1, 5, 1, swordS1, isDead: false, out _));
+
+            // S3 (Lv 17) requires S1, does NOT require S2
+            Assert.IsTrue(ProgressionCurve.CanLearnSkillManual(1, 17, 1, 17, 3, swordS1, isDead: false, out _));
+            Assert.IsTrue(ProgressionCurve.CanLearnSkillManual(2, 17, 2, 17, 6, bowS1, isDead: false, out _));
+            Assert.IsFalse(ProgressionCurve.CanLearnSkillManual(2, 17, 2, 17, 6, none, isDead: false, out _));
+        }
+
+        [Test]
+        public void SeededRandomSourceIsDeterministicAcrossRuns()
+        {
+            var a = new SeededRandomSource(42);
+            var b = new SeededRandomSource(42);
+            for (int i = 0; i < 10; i++)
+            {
+                Assert.AreEqual(a.NextFloat(), b.NextFloat());
+                Assert.AreEqual(a.Range(-5f, 5f), b.Range(-5f, 5f));
+                Assert.AreEqual(a.Range(1, 100), b.Range(1, 100));
+            }
+        }
+
+        [Test]
+        public void BossThreatRetargetsEveryOneSecondAndIgnoresOutsideCombatArea()
+        {
+            var boss = new BossEncounterState(new Vector2(124f, 3f), maxHp: 32000, baseAttack: 160);
+            var players = new List<BossParticipantSnapshot>
+            {
+                new BossParticipantSnapshot { PlayerId = "p1", Position = new Vector2(120f, 3f), IsAlive = true, IsConnected = true },
+                new BossParticipantSnapshot { PlayerId = "p2", Position = new Vector2(128f, 3f), IsAlive = true, IsConnected = true },
+                new BossParticipantSnapshot { PlayerId = "p3", Position = new Vector2(145f, 3f), IsAlive = true, IsConnected = true } // >15u outside
+            };
+
+            boss.RecordDamage("p1", 500);
+            boss.RecordDamage("p3", 9999);
+            boss.Step(0.1f, players, out _);
+            Assert.AreEqual("p1", boss.CurrentTargetId, "Outside-area damage leader cannot take aggro");
+
+            // Even a slight threat lead retargets at the 1.0s mark (no 1.25x sticky normal rule)
+            boss.RecordDamage("p2", 520);
+            boss.Step(0.5f, players, out _);
+            Assert.AreEqual("p1", boss.CurrentTargetId, "Retarget waits for 1.0s cadence while p1 remains valid");
+            boss.Step(0.6f, players, out _);
+            Assert.AreEqual("p2", boss.CurrentTargetId);
+        }
+
+        [Test]
+        public void BossEmptyAreaResetTakesTenContinuousSecondsAndCorpsesDoNotPreventIt()
+        {
+            var boss = new BossEncounterState(new Vector2(124f, 3f), maxHp: 32000, baseAttack: 160);
+            var alive = new[]
+            {
+                new BossParticipantSnapshot { PlayerId = "p1", Position = new Vector2(122f, 3f), IsAlive = true, IsConnected = true }
+            };
+            boss.RecordDamage("p1", 25000);
+            Assert.IsTrue(boss.CuongMachActive);
+            boss.Step(0.1f, alive, out _);
+
+            // Corpse inside area must NOT block the 10s empty-area reset
+            var corpseOnly = new[]
+            {
+                new BossParticipantSnapshot { PlayerId = "p1", Position = new Vector2(122f, 3f), IsAlive = false, IsConnected = true }
+            };
+            for (int i = 0; i < 9; i++)
+            {
+                boss.Step(1.0f, corpseOnly, out var ev);
+                Assert.IsFalse(ev.DidReset);
+            }
+            boss.Step(1.0f, corpseOnly, out var resetEv);
+            Assert.IsTrue(resetEv.DidReset);
+            Assert.IsTrue(boss.ResetPending);
+            Assert.AreEqual(32000, boss.CurrentHp);
+            Assert.IsFalse(boss.CuongMachActive);
+            Assert.AreEqual(0, boss.ThreatByPlayer.Count);
+            Assert.AreEqual(0, boss.ContributionByPlayer.Count);
+        }
+
+        [Test]
+        public void BossSelectsPatternsByPriorityWithTelegraphsAndCuongMachAcceleratesFutureCadenceOnly()
+        {
+            var boss = new BossEncounterState(new Vector2(124f, 3f), maxHp: 1000, baseAttack: 160);
+            var players = new[]
+            {
+                new BossParticipantSnapshot { PlayerId = "p1", Position = new Vector2(121f, 3f), IsAlive = true, IsConnected = true }
+            };
+
+            // 1. DiaChan starts first (1.0s telegraph, 6.0s CD)
+            boss.Step(0.05f, players, out var s1);
+            Assert.IsTrue(s1.StartedAction);
+            Assert.AreEqual(BossPattern.DiaChan, s1.StartedPattern);
+            Assert.IsTrue(boss.ActiveAction.Active);
+
+            // Trigger CuongMach mid-telegraph -> must NOT cancel or accelerate active telegraph
+            Assert.IsTrue(boss.RecordDamage("p1", 750));
+            Assert.IsTrue(boss.CuongMachActive);
+            boss.Step(0.90f, players, out var mid);
+            Assert.IsFalse(mid.ResolvedAction);
+            boss.Step(0.15f, players, out var fin);
+            Assert.IsTrue(fin.ResolvedAction);
+            Assert.AreEqual(BossPattern.DiaChan, fin.ResolvedPattern);
+
+            // Advance remaining wait (DiaChan wait = max(1.8, 1.0)=1.8s; elapsed 1.05s -> ~0.75s left)
+            boss.Step(0.80f, players, out var s2);
+            Assert.IsTrue(s2.StartedAction);
+            Assert.AreEqual(BossPattern.NhamThachRoi, s2.StartedPattern);
+            Assert.AreEqual(3, boss.ActiveAction.RockZoneCount);
+            Assert.GreaterOrEqual(Vector2.Distance(boss.ActiveAction.RockZone0, boss.ActiveAction.RockZone1), BossEncounterState.RockZoneMinimumSeparation - 0.01f);
+            Assert.GreaterOrEqual(Vector2.Distance(boss.ActiveAction.RockZone0, boss.ActiveAction.RockZone2), BossEncounterState.RockZoneMinimumSeparation - 0.01f);
+            // Future cooldown scaled by CuongMach x0.8 (8.0 * 0.8 = 6.4s)
+            Assert.AreEqual(6.4f, boss.GetPatternCooldownRemaining(BossPattern.NhamThachRoi), 0.01f);
+
+            // Resolve NhamThachRoi (1.2s telegraph), then wait remaining (1.8 * 0.8 = 1.44s -> 0.24s after telegraph) -> NhamTrao
+            boss.Step(1.25f, players, out var s2Res);
+            Assert.IsTrue(s2Res.ResolvedAction);
+            boss.Step(0.25f, players, out var s3);
+            Assert.IsTrue(s3.StartedAction);
+            Assert.AreEqual(BossPattern.NhamTrao, s3.StartedPattern);
+
+            // Apply Slow -> running NhamTrao telegraph (0.5s) still resolves on un-slowed clock,
+            // while action wait decreases at 75% rate
+            boss.ApplySlow(3.0f);
+            boss.Step(0.51f, players, out var s3Res);
+            Assert.IsTrue(s3Res.ResolvedAction);
+            float waitAfterResolve = boss.ActionWaitRemaining;
+            boss.Step(0.20f, players, out _);
+            Assert.AreEqual(waitAfterResolve - 0.15f, boss.ActionWaitRemaining, 0.001f);
+        }
+    }
+}

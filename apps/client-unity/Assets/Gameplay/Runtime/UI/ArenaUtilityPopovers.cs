@@ -1,5 +1,9 @@
 using System.Collections.Generic;
+using System.Text;
+using HuyenLo.Gameplay.Domain;
 using HuyenLo.Probes.Economy;
+using HuyenLo.Probes.Presentation;
+using HuyenLo.Probes.Simulation;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -169,11 +173,23 @@ namespace HuyenLo.Probes.UI
 
                 case UtilityPopoverKind.Quest:
                     titleText.text = "Nhiệm Vụ & Chỉ Đường";
-                    badgeText.text = "[Mô phỏng thử nghiệm · Chọn mục tiêu chỉ đường]";
-                    AddSectionText(theme,
-                        "• [Chính tuyến · Q6] Bái Sư Nhập Môn — Đạt Lv.5, chọn phái Kiếm hoặc Cung tại Phong Du / Diệp Lam.\n" +
-                        "• [Chính tuyến · Q11] Huyền Diễm Cổ Ấn — Mở rương Cổ Ấn Cấm Địa nhận vũ khí Quý hiếm bậc III.\n" +
-                        "• [Chính tuyến · Q12] Hạ Huyền Nham Cự Thú — Gây >= 10% sát thương Boss Lv.20 tại bờ sông.");
+                    var questSession = router.QuestSession ?? FindAnyObjectByType<QuestSession>();
+                    if (questSession != null && questSession.Machine != null)
+                    {
+                        int playerLevel = router.Combat != null ? router.Combat.PlayerLevel : 1;
+                        badgeText.text = "Nhật ký Q1–Q12 · Chọn mục tiêu chỉ đường";
+                        AddSectionHeader(theme, "Đang theo dõi");
+                        AddSectionText(theme, questSession.ActiveTrackerSummary);
+                        BuildQuestCatalogListing(theme, questSession.Machine, playerLevel);
+                    }
+                    else
+                    {
+                        badgeText.text = "[Mô phỏng thử nghiệm · Chọn mục tiêu chỉ đường]";
+                        AddSectionText(theme,
+                            "• [Chính tuyến · Q6] Bái Sư Nhập Môn — Đạt Lv.5, chọn phái Kiếm hoặc Cung tại Phong Du / Diệp Lam.\n" +
+                            "• [Chính tuyến · Q11] Huyền Diễm Cổ Ấn — Mở rương Cổ Ấn Cấm Địa nhận vũ khí Quý hiếm bậc III.\n" +
+                            "• [Chính tuyến · Q12] Hạ Huyền Nham Cự Thú — Gây >= 10% sát thương Boss Lv.20 tại bờ sông.");
+                    }
                     AddActionRow(theme,
                         ("Chỉ đường: Q6 Phong Du", () => { router.TrackedQuestIndex = 1; router.ShowQuestArrow = true; RebuildContent(); }),
                         ("Chỉ đường: Q12 Boss", () => { router.TrackedQuestIndex = 2; router.ShowQuestArrow = true; RebuildContent(); }));
@@ -264,6 +280,8 @@ namespace HuyenLo.Probes.UI
                 if (chatHistory.Count >= 24) chatHistory.RemoveAt(0);
                 chatHistory.Add($"[Lữ khách] {message}");
                 RefreshChatHistory();
+                var worldHud = router?.WorldHud ?? FindAnyObjectByType<ArenaWorldHudOverlay>();
+                worldHud?.ShowPlayerSpeech(message, 5f);
                 return true;
             }, () => frameRect.anchoredPosition = new Vector2(0f, 64f));
         }
@@ -414,9 +432,60 @@ namespace HuyenLo.Probes.UI
             stateTxt.gameObject.AddComponent<LayoutElement>().minHeight = 20f;
         }
 
+        private void BuildQuestCatalogListing(ArenaUiTheme theme, QuestStateMachine machine, int playerLevel)
+        {
+            var activeSb = new StringBuilder();
+            var availableSb = new StringBuilder();
+            var completedSb = new StringBuilder();
+            int completedCount = 0;
+
+            for (int i = 0; i < QuestCatalog.All.Length; i++)
+            {
+                var def = QuestCatalog.All[i];
+                var state = machine.GetQuestState(def.id, playerLevel);
+                string optTag = def.isOptional ? " [Tùy chọn]" : "";
+                if (state == QuestState.InProgress || state == QuestState.ReadyToTurnIn)
+                {
+                    if (activeSb.Length > 0) activeSb.Append('\n');
+                    string statusTag = state == QuestState.ReadyToTurnIn ? "<color=#7ee39b>[Sẵn sàng trả]</color>" : "<color=#ffe07a>[Đang làm]</color>";
+                    activeSb.Append($"• {statusTag} {def.id} {def.title}{optTag}");
+                }
+                else if (state == QuestState.Available)
+                {
+                    if (availableSb.Length > 0) availableSb.Append('\n');
+                    availableSb.Append($"• <color=#ffe07a>[!]</color> {def.id} {def.title}{optTag} (Lv.{def.requiredLevel})");
+                }
+                else if (state == QuestState.Completed)
+                {
+                    completedCount++;
+                    if (completedSb.Length > 0) completedSb.Append(", ");
+                    completedSb.Append(def.id);
+                }
+            }
+
+            if (activeSb.Length > 0)
+            {
+                AddSectionHeader(theme, "Nhiệm vụ đang thực hiện");
+                AddSectionText(theme, activeSb.ToString());
+            }
+            if (availableSb.Length > 0)
+            {
+                AddSectionHeader(theme, "Có thể nhận");
+                AddSectionText(theme, availableSb.ToString());
+            }
+            if (completedCount > 0)
+            {
+                AddSectionHeader(theme, $"Đã hoàn thành ({completedCount}/{QuestCatalog.All.Length})");
+                AddSectionText(theme, completedSb.ToString());
+            }
+        }
+
         private void SetMockVolume(float value)
         {
             mockVolume = Mathf.Clamp01(value);
+            var audio = router?.AudioPresenter ?? FindAnyObjectByType<ArenaAudioPresenter>();
+            if (audio != null)
+                audio.MasterVolume = mockVolume;
             RebuildContent();
         }
 

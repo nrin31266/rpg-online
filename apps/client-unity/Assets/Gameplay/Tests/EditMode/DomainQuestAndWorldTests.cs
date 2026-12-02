@@ -1,0 +1,318 @@
+using System.Linq;
+using HuyenLo.Gameplay.Domain;
+using NUnit.Framework;
+using UnityEngine;
+
+namespace HuyenLo.Gameplay.Domain.Tests
+{
+    public sealed class DomainQuestAndWorldTests
+    {
+        [Test]
+        public void CatalogContainsQ1ThroughQ12WithCanonicalFlagsAndSentinel()
+        {
+            Assert.AreEqual(12, QuestCatalog.All.Length);
+            for (int i = 1; i <= 12; i++)
+            {
+                var def = QuestCatalog.Get("Q" + i);
+                Assert.IsNotNull(def);
+                Assert.AreEqual(i, def.order);
+                Assert.IsNotEmpty(def.title);
+                Assert.Greater(def.steps.Length, 0);
+            }
+
+            Assert.IsTrue(QuestCatalog.Get("Q9").isOptional);
+            Assert.IsFalse(QuestCatalog.Get("Q10").isOptional);
+            Assert.AreEqual(QuestDefinition.ClassMentorNpcId, QuestCatalog.Get("Q6").turnInNpcId);
+            Assert.AreEqual("PhongDu", QuestDefinition.ResolveNpcId(QuestDefinition.ClassMentorNpcId, 1));
+            Assert.AreEqual("DiepLam", QuestDefinition.ResolveNpcId(QuestDefinition.ClassMentorNpcId, 2));
+            Assert.IsNull(QuestDefinition.ResolveNpcId(QuestDefinition.ClassMentorNpcId, 0));
+        }
+
+        [Test]
+        public void FullQ1ToQ12MainLineQ6NonBlockingMpTutorialQ9OptionalAndQ12BossWorkEndToEnd()
+        {
+            var q = new QuestStateMachine();
+
+            // Q1 available at Lv1 from LamBa; Q2 locked
+            Assert.AreEqual(QuestState.Available, q.GetQuestState("Q1", 1));
+            Assert.AreEqual(QuestState.Locked, q.GetQuestState("Q2", 2));
+            Assert.AreEqual(NpcQuestMarker.AvailableExclamation, q.GetNpcMarker("LamBa", 1, 0));
+
+            Assert.IsTrue(q.TryAcceptQuest("Q1", 1, 0, out _));
+            Assert.AreEqual(NpcQuestMarker.ActiveStepExclamation, q.GetNpcMarker("YenThao", 1, 0));
+            q.OnNpcTalked("YenThao");
+            q.OnNpcTalked("BachLuyen");
+            q.OnNpcTalked("MocAn");
+            q.OnAreaEntered("VK_VillageExit");
+            Assert.AreEqual(QuestState.ReadyToTurnIn, q.GetQuestState("Q1", 1));
+            Assert.AreEqual(NpcQuestMarker.TurnInQuestion, q.GetNpcMarker("LamBa", 1, 0));
+            StringAssert.Contains("Quay về gặp Lâm Bá", q.GetActiveTrackerSummary(0));
+
+            Assert.IsTrue(q.TryTurnInQuest("Q1", 0, out var r1, out _));
+            Assert.AreEqual(2, r1.catchUpTargetLevel);
+            Assert.AreEqual(50, r1.gold);
+
+            // Q2: Interact HV_Q2_SupplyRack + Collect q_vai_boc_chuoi -> Lv3 + 75 Gold
+            Assert.IsTrue(q.TryAcceptQuest("Q2", 2, 0, out _));
+            q.OnPropInteracted("HV_Q2_SupplyRack");
+            q.OnItemCollected("q_vai_boc_chuoi", 1);
+            Assert.IsTrue(q.TryTurnInQuest("Q2", 0, out var r2, out _));
+            Assert.AreEqual(3, r2.catchUpTargetLevel);
+            Assert.AreEqual(75, r2.gold);
+
+            // Q3: Equip Khuyet Nhan Kiem + kill 4 dummies (arena-0) -> 0 EXP
+            Assert.IsTrue(q.TryAcceptQuest("Q3", 3, 0, out _));
+            q.OnItemEquipped("wpn_khuyet_nhan_kiem");
+            for (int i = 0; i < 4; i++) q.OnMobKilled("arena-0", false, false);
+            Assert.IsTrue(q.TryTurnInQuest("Q3", 0, out var r3, out _));
+            Assert.AreEqual(0, r3.exp);
+
+            // Q4: Kill 5 arena-53 + equip arm_1_hac_giap + sell sample -> Lv4
+            Assert.IsTrue(q.TryAcceptQuest("Q4", 3, 0, out _));
+            for (int i = 0; i < 5; i++) q.OnMobKilled("arena-53", false, false);
+            q.OnItemEquipped("arm_1_hac_giap");
+            Assert.AreEqual(NpcQuestMarker.ActiveStepExclamation, q.GetNpcMarker("BachLuyen", 3, 0));
+            q.OnActionTriggered("SellQ4Sample");
+            Assert.IsTrue(q.TryTurnInQuest("Q4", 0, out var r4, out _));
+            Assert.AreEqual(4, r4.catchUpTargetLevel);
+
+            // Q5: UseFood + kill 8 arena-178 -> Lv5
+            Assert.IsTrue(q.TryAcceptQuest("Q5", 4, 0, out _));
+            q.OnActionTriggered("UseFood");
+            for (int i = 0; i < 8; i++) q.OnMobKilled("arena-178", false, false);
+            Assert.IsTrue(q.TryTurnInQuest("Q5", 0, out var r5, out _));
+            Assert.AreEqual(5, r5.catchUpTargetLevel);
+
+            // Q6: Talk DiepLam FIRST then PhongDu (reverse order allowed!), choose Bow, equip bow, allocate attr, cast S1.
+            // Must turn in at DiepLam (-1 mentor resolver) WITHOUT needing UseMpPotion!
+            Assert.IsTrue(q.TryAcceptQuest("Q6", 5, 0, out _));
+            Assert.AreEqual(NpcQuestMarker.ActiveStepExclamation, q.GetNpcMarker("DiepLam", 5, 0));
+            Assert.AreEqual(NpcQuestMarker.ActiveStepExclamation, q.GetNpcMarker("PhongDu", 5, 0));
+            q.OnNpcTalked("DiepLam");
+            Assert.AreEqual(NpcQuestMarker.None, q.GetNpcMarker("DiepLam", 5, 0));
+            Assert.AreEqual(NpcQuestMarker.ActiveStepExclamation, q.GetNpcMarker("PhongDu", 5, 0));
+            q.OnNpcTalked("PhongDu");
+            Assert.AreEqual(2, q.GetActiveStepIndex("Q6"));
+
+            q.OnActionTriggered("ChooseClassBow");
+            Assert.AreEqual(2, q.SelectedClassId);
+            Assert.IsTrue(q.MpPotionTutorialArmed);
+            Assert.IsFalse(q.MpPotionTutorialCompleted);
+
+            q.OnItemEquipped("wpn_cung_1_linh_vu");
+            q.OnActionTriggered("AllocateAttribute");
+            q.OnActionTriggered("CastIntroSkill");
+            Assert.AreEqual(QuestState.ReadyToTurnIn, q.GetQuestState("Q6", 5));
+            Assert.AreEqual(NpcQuestMarker.TurnInQuestion, q.GetNpcMarker("DiepLam", 5, 2));
+            Assert.AreEqual(NpcQuestMarker.None, q.GetNpcMarker("PhongDu", 5, 2));
+            Assert.IsTrue(q.TryTurnInQuest("Q6", 2, out var r6, out _));
+            Assert.IsTrue(q.IsQuestCompleted("Q6"));
+            Assert.IsFalse(q.MpPotionTutorialCompleted, "Q6 must complete without blocking on MP potion tutorial");
+            CollectionAssert.Contains(r6.unlocksAreaIds, "TrucAnhLam");
+
+            // Later MP potion consumption completes onboarding once
+            q.OnActionTriggered("UseMpPotion");
+            Assert.IsTrue(q.MpPotionTutorialCompleted);
+
+            // Q7: Enhance ring + equip -> 83 EXP
+            Assert.IsTrue(q.TryAcceptQuest("Q7", 7, 2, out _));
+            q.OnActionTriggered("EnhanceRingPlus1");
+            q.OnItemEquipped("ring_1_thanh_phong");
+            Assert.IsTrue(q.TryTurnInQuest("Q7", 2, out var r7, out _));
+            Assert.AreEqual(83, r7.exp);
+
+            // Q8: Collect 2 q_dau_troc_khi BEFORE Linh Bien kill counts
+            Assert.IsTrue(q.TryAcceptQuest("Q8", 8, 2, out _));
+            q.OnMobKilled("arena-131", isLinhBien: true, isBoss: false);
+            Assert.AreEqual(0, q.GetActiveStepIndex("Q8"), "Early Linh Bien kill during collect step must not credit step 2");
+            q.OnItemCollected("q_dau_troc_khi", 2);
+            Assert.AreEqual(1, q.GetActiveStepIndex("Q8"));
+            q.OnMobKilled("arena-131", isLinhBien: false, isBoss: false);
+            Assert.AreEqual(QuestState.InProgress, q.GetQuestState("Q8", 8), "Normal mob must not complete Linh Bien objective");
+            q.OnMobKilled("arena-131", isLinhBien: true, isBoss: false);
+            Assert.IsTrue(q.TryTurnInQuest("Q8", 2, out var r8, out _));
+            Assert.AreEqual(108, r8.exp);
+            Assert.AreEqual("man_tam_tinh_cung_pho", r8.classRewardManualBowItemId);
+
+            // Q9 (optional) & Q10 can run in parallel at Lv15 without Q9 blocking Q10
+            Assert.AreEqual(QuestState.Available, q.GetQuestState("Q9", 15));
+            Assert.AreEqual(QuestState.Available, q.GetQuestState("Q10", 15));
+            Assert.IsTrue(q.TryAcceptQuest("Q10", 15, 2, out _));
+            Assert.IsTrue(q.TryAcceptQuest("Q9", 15, 2, out _));
+            Assert.IsTrue(q.Q9OptionalStarted);
+            StringAssert.Contains("[Tùy chọn]", q.GetActiveTrackerSummary(2));
+
+            q.OnItemCollected("q_vat_chung_doat_mach", 3);
+            Assert.IsTrue(q.TryTurnInQuest("Q10", 2, out var r10, out _));
+            Assert.AreEqual(480, r10.exp);
+
+            q.OnActionTriggered("CompletePvpMatch");
+            Assert.IsTrue(q.TryTurnInQuest("Q9", 2, out var r9, out _));
+            Assert.AreEqual(270, r9.exp);
+            Assert.AreEqual(200, r9.gold);
+
+            // Q11: Material -> LamBa -> BachLuyen -> 3 seals in arbitrary order -> 670 EXP + Rare III Bow
+            Assert.IsTrue(q.TryAcceptQuest("Q11", 15, 2, out _));
+            q.OnItemCollected("q_nguyen_lieu_co_an", 1);
+            q.OnNpcTalked("LamBa");
+            q.OnNpcTalked("BachLuyen");
+            q.OnPropInteracted("SealPlacement_3");
+            q.OnPropInteracted("SealPlacement_1");
+            q.OnPropInteracted("SealPlacement_2");
+            Assert.AreEqual(7, q.Q11PlacedSealsMask);
+            Assert.IsTrue(q.TryTurnInQuest("Q11", 2, out var r11, out _));
+            Assert.AreEqual(670, r11.exp);
+            Assert.AreEqual("wpn_cung_3_tru_ta", r11.classRewardBowItemId);
+
+            // Q12: Enter CoAnCamDia -> 10 arena-218 -> arena-141 Boss -> 1000 Gold
+            Assert.AreEqual(QuestState.Locked, q.GetQuestState("Q12", 19));
+            Assert.IsTrue(q.TryAcceptQuest("Q12", 20, 2, out _));
+            q.OnAreaEntered("CoAnCamDia");
+            for (int i = 0; i < 10; i++) q.OnMobKilled("arena-218", false, false);
+            q.OnMobKilled("arena-141", false, isBoss: true);
+            Assert.IsTrue(q.TryTurnInQuest("Q12", 2, out var r12, out _));
+            Assert.AreEqual(1000, r12.gold);
+            Assert.AreEqual(0, r12.exp);
+        }
+
+        [Test]
+        public void NpcMenuOrderingPrioritizesTurnInThenAcceptThenActiveAction()
+        {
+            var q = new QuestStateMachine();
+            Assert.IsTrue(q.TryAcceptQuest("Q1", 1, 0, out _));
+            q.OnNpcTalked("YenThao");
+            q.OnNpcTalked("BachLuyen");
+            q.OnNpcTalked("MocAn");
+            q.OnAreaEntered("VK_VillageExit");
+            Assert.IsTrue(q.TryTurnInQuest("Q1", 0, out _, out _));
+
+            Assert.IsTrue(q.TryAcceptQuest("Q2", 2, 0, out _));
+            q.OnPropInteracted("HV_Q2_SupplyRack");
+            q.OnItemCollected("q_vai_boc_chuoi", 1);
+            Assert.IsTrue(q.TryTurnInQuest("Q2", 0, out _, out _));
+
+            Assert.IsTrue(q.TryAcceptQuest("Q3", 3, 0, out _));
+            q.OnItemEquipped("wpn_khuyet_nhan_kiem");
+            for (int i = 0; i < 4; i++) q.OnMobKilled("arena-0", false, false);
+            // Now Q3 is ReadyToTurnIn at BachLuyen; Q4 is still Locked until Q3 completes.
+            var options = q.GetNpcQuestMenuOptions("BachLuyen", 3, 0);
+            Assert.AreEqual(1, options.Count);
+            Assert.AreEqual(QuestNpcMenuOptionKind.TurnInQuest, options[0].Kind);
+            Assert.AreEqual("Q3", options[0].QuestId);
+
+            // Turn in Q3 -> Q4 becomes Available at BachLuyen; Q5 stays Locked
+            Assert.IsTrue(q.TryTurnInQuest("Q3", 0, out _, out _));
+            options = q.GetNpcQuestMenuOptions("BachLuyen", 3, 0);
+            Assert.AreEqual(QuestNpcMenuOptionKind.AcceptQuest, options[0].Kind);
+            Assert.AreEqual("Q4", options[0].QuestId);
+
+            // Accept Q4 and advance to SellQ4Sample -> QuestAction appears for BachLuyen
+            Assert.IsTrue(q.TryAcceptQuest("Q4", 3, 0, out _));
+            for (int i = 0; i < 5; i++) q.OnMobKilled("arena-53", false, false);
+            q.OnItemEquipped("arm_1_hac_giap");
+            options = q.GetNpcQuestMenuOptions("BachLuyen", 3, 0);
+            Assert.AreEqual(QuestNpcMenuOptionKind.QuestAction, options[0].Kind);
+            Assert.AreEqual("SellQ4Sample", options[0].ActionId);
+        }
+
+        [Test]
+        public void WorldInteractablesEnforceRangeGateLockChestSingleClaimSafeAnchorAndQuestProp()
+        {
+            var q = new QuestStateMachine();
+            var registry = new WorldInteractableRegistry();
+
+            registry.Register(new WorldInteractableDef
+            {
+                id = "XN_HuyenMon_Outer",
+                kind = WorldInteractableKind.SpecialGate,
+                displayName = "Huyền Môn",
+                position = new Vector2(177.5f, 2.25f),
+                targetMapId = "CoAnCamDia",
+                targetAnchorPosition = new Vector2(4f, 2.25f),
+                requiredMinLevel = 17,
+                requiredCompletedQuestId = "Q11"
+            });
+            registry.Register(new WorldInteractableDef
+            {
+                id = "Chest_Ruins_01",
+                kind = WorldInteractableKind.Chest,
+                displayName = "Rương Cổ Ấn",
+                position = new Vector2(173.5f, 2.25f),
+                rewardItemId = "mat_huyen_tinh_thach",
+                rewardQuantity = 2,
+                rewardGold = 150
+            });
+            registry.Register(new WorldInteractableDef
+            {
+                id = "Anchor_Campsite",
+                kind = WorldInteractableKind.SafeAnchor,
+                displayName = "Bia An Toàn",
+                position = new Vector2(166.5f, 2.25f),
+                grantsSafeHeal = true
+            });
+            registry.Register(new WorldInteractableDef
+            {
+                id = "HV_Q2_SupplyRack",
+                kind = WorldInteractableKind.QuestProp,
+                displayName = "Giá Vật Dụng",
+                position = new Vector2(170.0f, 2.25f),
+                requiredActiveQuestId = "Q2",
+                rewardItemId = "q_vai_boc_chuoi",
+                rewardQuantity = 1
+            });
+
+            // Range guard (> 2.0u fails)
+            Assert.IsFalse(registry.EvaluateInteraction("Anchor_Campsite", new Vector2(163.0f, 2.25f), 20, q.IsQuestCompleted, q.IsQuestActive, out var outOfRange));
+            Assert.IsFalse(outOfRange.blocked);
+
+            // SafeAnchor binds respawn & safe heal
+            Assert.IsTrue(registry.EvaluateInteraction("Anchor_Campsite", new Vector2(167.2f, 2.25f), 5, q.IsQuestCompleted, q.IsQuestActive, out var anchorOut));
+            Assert.AreEqual("Anchor_Campsite", anchorOut.boundSafeAnchorId);
+            Assert.IsTrue(anchorOut.safeHealApplied);
+
+            // Chest single-claim
+            Assert.IsTrue(registry.EvaluateInteraction("Chest_Ruins_01", new Vector2(173.0f, 2.25f), 5, q.IsQuestCompleted, q.IsQuestActive, out var chest1));
+            Assert.AreEqual("mat_huyen_tinh_thach", chest1.grantedItemId);
+            Assert.AreEqual(2, chest1.grantedQuantity);
+            Assert.AreEqual(150, chest1.grantedGold);
+            Assert.IsFalse(registry.EvaluateInteraction("Chest_Ruins_01", new Vector2(173.0f, 2.25f), 5, q.IsQuestCompleted, q.IsQuestActive, out var chest2));
+            Assert.IsTrue(chest2.blocked);
+
+            // QuestProp requires Q2 active
+            Assert.IsFalse(registry.EvaluateInteraction("HV_Q2_SupplyRack", new Vector2(170.0f, 2.25f), 2, q.IsQuestCompleted, q.IsQuestActive, out var propBlocked));
+            Assert.IsTrue(propBlocked.blocked);
+            Assert.IsTrue(q.TryAcceptQuest("Q1", 1, 0, out _));
+            q.OnNpcTalked("YenThao"); q.OnNpcTalked("BachLuyen"); q.OnNpcTalked("MocAn"); q.OnAreaEntered("VK_VillageExit");
+            Assert.IsTrue(q.TryTurnInQuest("Q1", 0, out _, out _));
+            Assert.IsTrue(q.TryAcceptQuest("Q2", 2, 0, out _));
+            Assert.IsTrue(registry.EvaluateInteraction("HV_Q2_SupplyRack", new Vector2(170.0f, 2.25f), 2, q.IsQuestCompleted, q.IsQuestActive, out var propOk));
+            Assert.AreEqual("q_vai_boc_chuoi", propOk.grantedItemId);
+
+            // SpecialGate locked bounce-back -> unlocked pass once Q11 completed & Lv >= 17
+            bool q11Done = false;
+            Assert.IsFalse(registry.EvaluateInteraction("XN_HuyenMon_Outer", new Vector2(177.0f, 2.25f), 17, id => id == "Q11" && q11Done, q.IsQuestActive, out var gateLocked));
+            Assert.IsTrue(gateLocked.blocked);
+            StringAssert.Contains("Q11", gateLocked.reason);
+
+            q11Done = true;
+            Assert.IsFalse(registry.EvaluateInteraction("XN_HuyenMon_Outer", new Vector2(177.0f, 2.25f), 16, id => id == "Q11" && q11Done, q.IsQuestActive, out var gateLowLv));
+            Assert.IsTrue(gateLowLv.blocked);
+
+            Assert.IsTrue(registry.EvaluateInteraction("XN_HuyenMon_Outer", new Vector2(177.0f, 2.25f), 17, id => id == "Q11" && q11Done, q.IsQuestActive, out var gateOpen));
+            Assert.AreEqual("CoAnCamDia", gateOpen.teleportMapId);
+
+            // EdgeExit transition
+            registry.Register(new WorldInteractableDef
+            {
+                id = "VK_WestExit",
+                kind = WorldInteractableKind.EdgeExit,
+                displayName = "Thanh Trúc Viện",
+                position = new Vector2(1.1f, 2.25f),
+                targetMapId = "ThanhTrucVien",
+                targetAnchorPosition = new Vector2(4.0f, 2.25f)
+            });
+            Assert.IsTrue(registry.EvaluateInteraction("VK_WestExit", new Vector2(1.5f, 2.25f), 1, q.IsQuestCompleted, q.IsQuestActive, out var exitOut));
+            Assert.AreEqual("ThanhTrucVien", exitOut.teleportMapId);
+        }
+    }
+}

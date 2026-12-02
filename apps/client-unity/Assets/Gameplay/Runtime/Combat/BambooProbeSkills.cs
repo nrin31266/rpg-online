@@ -55,8 +55,18 @@ namespace HuyenLo.Probes
             return true;
         }
         public int SelectedSkill => selectedSkill;
+        public uint SkillUnlockedMask { get; private set; } = 0x7Fu;
+        public bool IsSkillUnlocked(int skillIndex) => skillIndex >= 0 && skillIndex < 32 && (SkillUnlockedMask & (1u << skillIndex)) != 0;
+        public void UnlockSkill(int skillIndex) { if (skillIndex >= 0 && skillIndex < 32) SkillUnlockedMask |= (1u << skillIndex); }
+        public void SetSkillUnlockedMask(uint mask)
+        {
+            SkillUnlockedMask = mask;
+            if (!SkillUnlocked(selectedSkill))
+                selectedSkill = playerClass == 0 ? 0 : playerClass == 1 ? 1 : 4;
+        }
         public float SkillCooldown(int index) => Mathf.Max(0, skillReady[index]-clock);
         public bool SkillUnlocked(int index) => index >= 0 && index < Skills.Length && playerLevel >= Skills[index].level &&
+            IsSkillUnlocked(index) &&
             (playerClass == 0 ? index == 0 : playerClass == 1 ? index >= 1 && index <= 3 : index >= 4);
 
         public void ApplyClassFromEconomy(int value)
@@ -439,7 +449,7 @@ namespace HuyenLo.Probes
             if((skill!=5 && skill!=6) || clock<m.frozenUntil || clock<m.freezeProtectedUntil) return;
             float chance=skill==5 ? (m.view.Definition.boss ? .02f : m.IsLinhBien ? .03f : .05f) : m.view.Definition.boss ? 1 : m.IsLinhBien ? .40f : .55f;
             if(UnityEngine.Random.value>=chance) return;
-            if(m.view.Definition.boss) m.slowUntil=clock+3;
+            if(m.view.Definition.boss) { m.slowUntil=clock+3; BossEncounter?.ApplySlow(3f); }
             else { m.frozenUntil=clock+1.5f; m.freezeProtectedUntil=m.frozenUntil+3; m.resolved=true; m.ranged=false; m.state=MobState.Idle; m.flight=null; }
         }
         private static void ClearStatuses(Mob m)

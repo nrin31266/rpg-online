@@ -168,7 +168,9 @@ Mọi pickup verify sameMap / alive / distance ≤ 1,5 u, instance / capacity v�
 
 Lên cấp từ chính kill không làm mất quyền nhặt món đã roll; các kiểm tra alive/MapId/distance/capacity tại pickup vẫn bắt buộc.
 
-Eligible-FFA cố ý cho người đến sau nhặt đồ level-hợp lệ, không cho họ EXP / Gold / quest credit. Timers không reset khi owner chết / reconnect / rời map. Một item chỉ một claim; bag đầy không consume item. Boss pile / thỏi theo channel table trên.
+Eligible-FFA cố ý cho người đến sau nhặt đồ level-hợp lệ, không cho họ EXP / Gold / quest credit. Timers không reset khi owner chết / reconnect / rời map. Một item chỉ một claim; bag đầy không consume item (giữ nguyên trên đất và hiện phản hồi “Túi đầy!”). Boss pile / thỏi theo channel table trên.
+
+**Hiển thị đồ rơi (`ItemMap`) và giới hạn vùng:** mỗi map/zone giới hạn tối đa **100** vật phẩm rơi đang tồn tại cùng lúc; vị trí rơi được dò đáp xuống mặt đứng hợp lệ để không lơ lửng ngoài mép sàn. Phía Client hiển thị theo vòng đời 3 pha chuẩn NSO: `PopIn` (nhảy vòng cung xuất hiện) → `Resting` (nhấp nhô tại chỗ) → `FlyToPicker` (bay về phía nhân vật khi nhặt thành công). Khi nhiều mục tiêu chồng vùng bấm/phím tương tác `E`, ưu tiên cố định: **`NPC → GroundItem → Interactable → Mob`**.
 
 **Source table — canonical mob/content → gear/potion/material.** Gear success +0; Linh kế thừa band/slot pool/material của base identity, nhưng dùng Linh rarity profile. Potion column là tier có thể rơi ở channel Potion; Food là tier chuẩn bị phù hợp, chỉ mua chứ không drop. Use/equip gates vẫn theo item (Potion/Food I1, II10, III15), không theo map mở sớm.
 
@@ -202,7 +204,7 @@ Turn-in mô phỏng consume đúng collection items rồi merge reward, tính X 
 
 Yên Thảo bán Food/HP/MP Potion; Bách Luyện bán Common I/II, Huyền Tinh Thạch **800 Vàng**, General Sell/Enhance/Transfer và Q4 sample; Mộc An sở hữu Utility Shop Hồi Sinh Phù/Tẩy Mạch Phù cùng Storage40/Rest. Giá/effect hiện hành giữ nguyên. Q9 không gear-exclusive, skip không mất nâng slot. Một tiền tệ Vàng.
 
-Split/Sort-Merge/Discard có UX/policy trong [inventory contract](#inventory-ux-policy), priority theo Roadmap, chưa implementation; gear protection mở rộng vẫn P1.
+Split/Sort-Merge/Discard đã chốt UX/policy trong [inventory contract](#inventory-ux-policy) và triển khai trên bản mẫu `Assets/Gameplay/`; tính năng khóa bảo vệ trang bị mở rộng vẫn giữ ở P1.
 
 > **Đọc sâu:** [Playtest & Balance — kinh tế và enhance](../04-production/playtest-and-balance.md#economy-analysis)
 
@@ -212,7 +214,7 @@ Split/Sort-Merge/Discard có UX/policy trong [inventory contract](#inventory-ux-
 
 ## Vật phẩm tiêu hao và tử vong
 
-Nhân vật không tự hồi khi thiếu thức ăn. Thức ăn là nguồn hồi phục chính: mỗi 0,5 giây hồi một lượng HP và MP cố định, tối đa tới đầy, kéo dài 30 phút. Món mới thay món cũ; bị đánh vẫn tiếp tục hồi. Bình dùng để cứu nguy. Nghỉ tại Mộc An ở Vân Khê Thôn hồi đầy HP/MP.
+Nhân vật không tự hồi khi thiếu thức ăn. Thức ăn là nguồn hồi phục chính: mỗi 0,5 giây (nhịp chuẩn NSO/mục tiêu; bản mẫu hiện tại trên `Assets/Gameplay/` tạm dùng nhịp `1,0 s` kèm bảng hồi tương ứng để giữ ổn định bộ test hiện có và sẽ đồng bộ đồng thời catalog + test ở lượt cân bằng kế tiếp) hồi một lượng HP và MP cố định, tối đa tới đầy, kéo dài 30 phút. Món mới thay món cũ; bị đánh vẫn tiếp tục hồi. Bình dùng để cứu nguy. Nghỉ tại Mộc An ở Vân Khê Thôn hồi đầy HP/MP.
 
 | Item | Lv | Hiệu quả | Giá Vàng |
 | --- | ---: | --- | ---: |
@@ -450,12 +452,10 @@ Chuyển catalog không regrant/migrate giá hoặc tạo utility item mới.
 
 Buy/Sell chọn quantity dương, preview unit/total server price/value; server revalidate stock/catalog/rights/quantity/currency/capacity/revisions và checked arithmetic. Partial stack sale trừ đúng amount; mutation currency+quantity+receipt atomic, retry không bán/mua hai lần. Uncertain ACK query receipt trước command mới.
 
-Split chọn k trong1..Q−1, cần empty slot: source quantityQ−k, stack mới quantityk với **stack ID mới**, cùng template/binding/state. Không clone unique gear/manual hoặc source entitlement receipt. Receipt ghi quantity/location mapping; total quantity bảo toàn, overflow/capacity/conflict reject toàn lệnh. Merge lại chỉ compatibility key đầy đủ.
+Split (**Tách ô**) chọn `k` trong `1..Q−1`, cần ít nhất 1 ô trống trong túi: ô gốc còn `Q−k`, stack mới giữ số lượng `k` ở ô trống đầu tiên với **stack ID mới**, cùng template/binding/state. Tách biệt hoàn toàn với khái niệm tách đá cường hóa (`Tách đá`) trong NSO để tránh nhầm lẫn ngữ nghĩa. Không clone unique gear/manual hoặc source entitlement receipt. Receipt ghi quantity/location mapping; total quantity bảo toàn, overflow/capacity/conflict reject toàn lệnh. Merge lại chỉ theo compatibility key đầy đủ.
 
-Sort/Merge do user yêu cầu, không auto-sort mỗi pickup; merge compatible trước/while sort rồi stable deterministic ordering. Unique gear khác state không merge vì cùng icon. Selection bám stable ID; nếu selected source stack bị merge away, receipt/view mapping tới surviving stack, không clamp index sang món khác. Invalid selection clear có reason; pending UI callback cũ không dispatch.
+Sort/Merge (**Sắp xếp & Gộp**) do người chơi yêu cầu (không auto-sort mỗi lần nhặt), thực hiện thuật toán hai bước chuẩn NSO: Bước 1 gộp các chồng tương thích có cùng `(templateId, binding, rarity, enhanceLevel)` trong giới hạn kỹ thuật; Bước 2 dồn ô trống về cuối và sắp xếp ổn định theo thứ tự nhóm chuẩn (`Vũ khí → Giáp → Trang sức → Thức ăn/Bình hồi phục → Phù tiện ích → Đá cường hóa → Nguyên liệu/Kim Nguyên Bảo → Bí kíp → Vật phẩm nhiệm vụ`). Unique gear khác state không merge vì cùng icon. Selection bám stable ID; nếu selected source stack bị merge away, receipt/view mapping tới surviving stack, không clamp index sang món khác. Invalid selection clear có reason; pending UI callback cũ không dispatch.
 
-Discard là **permanent destruction**, chọn món/quantity và confirm, server kiểm canDiscard/protection/binding/equipped/revision rồi destroy+receipt atomic. Không GroundItem spawn. Quest/protected/Khuyết Nhận Kiếm/tutorial-bound/manual bị chặn với reason. White background không là permission. Manual Drop to world là concept khác, chưa mở P0.
-
-Exact canDiscard defaults cho ordinary catalog và priority P0/P1 **OPEN authoring/scope**; recommendation ordinary unprotected bag items enabled, trade-off permanent loss cần UX confirm; không tự mở protected.
+Discard (**Hủy bỏ**) là **permanent destruction**, không sinh `GroundItem` ra đất; server/session kiểm `canDiscard`/protection/binding/equipped/revision rồi tiêu hủy nguyên tử. **Quy tắc đã chốt (`INV-UX`):** chặn cứng `QuestItem`, vật phẩm có `binding` nhiệm vụ, Khuyết Nhận Kiếm và bí kíp; các vật phẩm thường không ràng buộc được phép hủy, nhưng bắt buộc mở **hộp xác nhận** nếu là trang bị bậc **Hiếm / Quý hiếm** (`Rare`/`Epic`) hoặc có cấp cường hóa **≥ +1**. White background không là permission. Manual Drop to world là concept khác, chưa mở P0; khóa bảo vệ trang bị mở rộng giữ ở P1.
 
 Inventory60/Storage40 giữ; 60/60 compatible merge vẫn nhận; capacity fail không đổi valid GroundItem focus, còn expired/claimed/rights/range/generation fail thì invalidation theo [Runtime](../02-technical/gameplay-runtime.md#active-focus). UI details thuộc Runtime, visual thuộc Art, scheduling thuộc Roadmap.
