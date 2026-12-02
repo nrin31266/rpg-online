@@ -20,9 +20,9 @@ Luật liên quan tra ở [mục lục tài liệu](../README.md); kết quả k
 
 ## Danh mục — 18 dòng trang bị thường
 
-Sáu ô × ba bậc tạo thành **18 dòng**. Mỗi bậc có hai vũ khí theo phái nên có **21 mẫu thường** (15 món ngoài vũ khí + 3 Kiếm + 3 Cung). Tính cả Khuyết Nhận Kiếm Q3, catalog có **22 mẫu trang bị**. Phẩm chất/cường hóa thuộc từng món người chơi sở hữu.
+Sáu ô × ba bậc tạo thành **18 dòng**. Mỗi bậc có hai vũ khí theo phái nên có **21 mẫu thường** (15 món ngoài vũ khí + 3 Kiếm + 3 Cung). Tính cả Khuyết Nhận Kiếm Q3, catalog có **22 mẫu trang bị**. Phẩm chất/cường hóa thuộc từng món người chơi sở hữu; ngoài trang bị, toàn bộ vật phẩm còn lại trong catalog (hồi phục, thức ăn, đá cường hóa, nguyên liệu, sách, vật phẩm nhiệm vụ) đều được gán bậc phẩm chất gốc (`defaultRarity` thuộc 4 bậc Thường/Tốt/Hiếm/Quý hiếm) để hiển thị khung phẩm chất thống nhất trên túi đồ và chi tiết.
 
-**Sáu ô:** Weapon / Vũ khí, Armor / Giáp, Ring / Nhẫn, Necklace / Dây chuyền, JadeCharm / Ngọc bội và SpiritSeal / Pháp ấn. Giáp là một món, đổi cả bộ thân [theo Art](../03-art/art-and-visual-production.md#character-visual-binding). Danh mục này là thiết kế đích; chưa có production ItemDefinitions/evaluator trong Unity.
+**Sáu ô:** Weapon / Vũ khí, Armor / Giáp, Ring / Nhẫn, Necklace / Dây chuyền, JadeCharm / Ngọc bội và SpiritSeal / Pháp ấn. Giáp là một món, đổi cả bộ thân [theo Art](../03-art/art-and-visual-production.md#character-visual-binding). Bộ dữ liệu mẫu chạy thực nằm tại `ArenaItemCatalog` trong [Mẫu gameplay chuẩn Unity](../04-production/gameplay-template.md); backend/PostgreSQL production chưa triển khai.
 
 **Khuyết Nhận Kiếm:** thanh kiếm sắt cũ, lưỡi cùn và mẻ nhẹ. Q3 cấp một lần cho Tân Lữ; basic **0,70 s**. Không có durability, gãy vũ khí hoặc debuff. Món này chỉ cấp qua nhiệm vụ, không mua/bán/rơi/vứt/cường hóa/chuyển giao.
 
@@ -74,7 +74,7 @@ Khi rơi trang bị, chọn đều giữa các ô hợp lệ. Nấm Lv 2 / Sói 
 | Ngọc bội | HP / MP / DEF | +12 Máu | +24 Máu |
 | Pháp ấn | HP / MP / ACC | +5 Chính xác | +10 Chính xác |
 
-Rarity Common 1 / Uncommon 1,08 / Rare 1,16 / Epic 1,25 nhân theo cột chỉ số chịu phẩm chất. Chí mạng gốc của Kiếm/Nhẫn và tốc chạy Giáp giữ nguyên. Weapon và Armor đổi hình nhân vật; bốn ô còn lại chỉ đổi chỉ số và icon.
+Rarity Common 1 / Uncommon 1,08 / Rare 1,16 / Epic 1,25 nhân theo cột chỉ số chịu phẩm chất (với trang bị); cả 50 vật phẩm trong catalog đều mang một trong 4 bậc này để render đồng bộ `rarityFrame` trong ô túi đồ và bảng chi tiết. Chí mạng gốc của Kiếm/Nhẫn và tốc chạy Giáp giữ nguyên. Weapon và Armor đổi hình nhân vật; bốn ô còn lại chỉ đổi chỉ số và icon.
 
 GEAR-01/LOOT-01 cần đo lại TTK, sustain, thu nhập và tỷ lệ theo ô với bảng sáu ô. Mẫu có giá OPEN chưa lên loot/shop production. Giữ trọng số nhóm loot hiện hành cho tới khi có kết quả đo.
 

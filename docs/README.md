@@ -16,6 +16,7 @@ Bắt đầu từ [tổng quan game](01-design/game-design.md) để hiểu trò
 | Cách triển khai gameplay, vật lý, input và UI trong Unity | [Gameplay Runtime — tiếng Anh](02-technical/gameplay-runtime.md) |
 | Đăng nhập, mạng, lưu dữ liệu và khôi phục phiên | [Online & Persistence — tiếng Anh](02-technical/online-and-persistence.md) |
 | Nghiên cứu tilemap NSO, mặt đứng chồng tầng và nước | [Địa hình nhiều lớp của NSO](04-production/nso-layered-map-research.md) |
+| Mẫu gameplay chuẩn Unity (`Assets/Gameplay/`, điều khiển, chiến đấu, VFX, hiệu năng) | [Mẫu gameplay chuẩn Unity](04-production/gameplay-template.md) |
 | Phong cách, nhân vật, animation, cảnh quan và giao diện | [Mỹ thuật và sản xuất hình ảnh](03-art/art-and-visual-production.md) |
 | Bộ NPC/item/UI đã chốt, icon có tên/mã và skill đã chọn | [Art ngoài map](../art/non-map/README.md) |
 | Việc đang làm, thứ tự triển khai, điều kiện chuyển bước | [Kế hoạch triển khai](04-production/roadmap.md) |
