@@ -32,6 +32,12 @@ namespace HuyenLo.ProbeTests
             yield return EditorSceneManager.LoadSceneAsyncInPlayMode("Assets/Probes/CharacterBamboo/CharacterCombatArena.unity",new LoadSceneParameters(LoadSceneMode.Single));
             yield return null;
             arena=Object.FindAnyObjectByType<BambooProbeArena>();combat=arena.GetComponent<BambooProbeCombatSession>();
+            var econ = arena.GetComponent<HuyenLo.Probes.Economy.ArenaEconomySession>();
+            if (econ != null) econ.enabled = false;
+            combat.RequireWeaponToAttack = false;
+            combat.HasEquippedWeapon = true;
+            var vis = arena.GetComponent<BambooProbeVisual>();
+            if (vis != null) vis.HasWeapon = true;
             motor=arena.GetComponent<BambooProbeMotor>();
             arena.GetComponent<BambooProbeInput>().enabled=false;combat.enabled=false;combat.AIEnabled=false;combat.Invulnerable=true;
             combat.FastSkillCooldowns=false;
@@ -234,15 +240,19 @@ namespace HuyenLo.ProbeTests
             var sprites=view.GetComponentsInChildren<SpriteRenderer>();var ice=sprites.Single(s=>s.name=="NsoFreeze290");var fire=sprites.Single(s=>s.name=="NsoBurn1013");
             Assert.AreSame(combat.Definition.freeze,ice.sprite);Assert.IsNotNull(fire.sprite);
             Assert.That(ice.transform.localScale.x,Is.InRange(.6f,1.6f));Assert.Less(ice.bounds.size.y,view.Definition.statusSize.y*.6f);
+            Assert.That(fire.transform.localScale.x,Is.InRange(.55f,1.05f));
+            Assert.IsNotNull(combat.Definition.critIcon,"BambooProbeCombat.asset must have a critIcon assigned");
+            Assert.AreEqual("−120",BambooProbeCombatText.Label(120,true));
+            Assert.Greater(BambooProbeCombatText.Tint(120,true,false).g,.6f);
             view.PresentCombat(m,.6f,.8f);Assert.IsNull(ice.sprite);Assert.IsNotNull(fire.sprite);
             m.state=BambooProbeCombatSession.MobState.Dead;view.PresentCombat(m,.7f,.8f);Assert.IsNull(ice.sprite);Assert.IsNull(fire.sprite);
             m.state=BambooProbeCombatSession.MobState.Return;m.frozenUntil=m.burnUntil=combat.Clock+2;Advance(.02f);
             Assert.AreEqual(0,m.frozenUntil);Assert.AreEqual(0,m.burnUntil);view.PresentCombat(m,combat.Clock,.8f);Assert.IsNull(ice.sprite);Assert.IsNull(fire.sprite);
             view.ResetPreview();Assert.IsNull(ice.sprite);Assert.IsNull(fire.sprite);
-            Assert.AreEqual(new Vector2(-1,3),BambooProbeMobPreview.BurnOffset(0,new Vector2(2,4)));
-            Assert.AreEqual(new Vector2(1,4),BambooProbeMobPreview.BurnOffset(4,new Vector2(2,4)));
-            Assert.AreEqual(new Vector2(-1,0),BambooProbeMobPreview.BurnOffset(8,new Vector2(2,4)));
-            Assert.AreEqual(new Vector2(1,1),BambooProbeMobPreview.BurnOffset(12,new Vector2(2,4)));
+            Assert.AreEqual(new Vector2(-0.36f,2.32f),BambooProbeMobPreview.BurnOffset(0,new Vector2(2,4)));
+            Assert.AreEqual(new Vector2(0.36f,2.56f),BambooProbeMobPreview.BurnOffset(4,new Vector2(2,4)));
+            Assert.AreEqual(new Vector2(-0.32f,1.28f),BambooProbeMobPreview.BurnOffset(8,new Vector2(2,4)));
+            Assert.AreEqual(new Vector2(0.32f,1.68f),BambooProbeMobPreview.BurnOffset(12,new Vector2(2,4)));
         }
         [Test] public void NativePixelChainDrawsEveryResolvedTargetAndNeverConsumesGameplayRandom()
         {

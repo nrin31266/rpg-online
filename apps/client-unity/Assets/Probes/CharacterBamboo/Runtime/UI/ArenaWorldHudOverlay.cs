@@ -34,6 +34,7 @@ namespace HuyenLo.Probes.UI
             public RectTransform root;
             public TMP_Text label;
             public TMP_Text speech;
+            public RectTransform speechTail;
             public bool lastActive;
             public string lastLabel;
         }
@@ -252,6 +253,8 @@ namespace HuyenLo.Probes.UI
                     float maxOffset = Mathf.Max(0f, canvasSize.x * 0.5f - 130f);
                     float clampedX = Mathf.Clamp(pos.x, -maxOffset, maxOffset);
                     speechRect.anchoredPosition = new Vector2(clampedX - pos.x, 28f);
+                    if (entry.speechTail != null)
+                        entry.speechTail.anchoredPosition = new Vector2(Mathf.Clamp(pos.x - clampedX, -96f, 96f), 6f);
                 }
 
                 if (!mobFocusShown && i == router.FocusedNpcIndex && focusMarker != null && theme != null)
@@ -448,29 +451,34 @@ namespace HuyenLo.Probes.UI
             lbl.rectTransform.anchoredPosition = Vector2.zero;
             lbl.rectTransform.sizeDelta = new Vector2(150, 18);
 
-            var speechBg = ArenaUiStyle.CreateSlicedImage("Speech", root, theme != null ? theme.tooltip : null, 1f);
-            speechBg.rectTransform.anchorMin = speechBg.rectTransform.anchorMax = new Vector2(0.5f, 0f);
-            speechBg.rectTransform.pivot = new Vector2(0.5f, 0f);
-            speechBg.rectTransform.anchoredPosition = new Vector2(0f, 28f);
-            speechBg.rectTransform.sizeDelta = new Vector2(242f, 64f);
-            speechBg.raycastTarget = false;
-            var tail = ArenaUiStyle.CreateRect("Tail", speechBg.transform).gameObject.AddComponent<Image>();
+            var speechRoot = ArenaUiStyle.CreateRect("Speech", root);
+            speechRoot.anchorMin = speechRoot.anchorMax = new Vector2(0.5f, 0f);
+            speechRoot.pivot = new Vector2(0.5f, 0f);
+            speechRoot.anchoredPosition = new Vector2(0f, 28f);
+            speechRoot.sizeDelta = new Vector2(242f, 64f);
+
+            var tail = ArenaUiStyle.CreateRect("Tail", speechRoot).gameObject.AddComponent<Image>();
             tail.sprite = theme != null ? theme.tooltipTail : null;
             tail.enabled = tail.sprite != null;
             tail.preserveAspect = true;
             tail.raycastTarget = false;
             tail.rectTransform.anchorMin = tail.rectTransform.anchorMax = new Vector2(0.5f, 0f);
             tail.rectTransform.pivot = new Vector2(0.5f, 1f);
-            tail.rectTransform.anchoredPosition = new Vector2(0f, 4f);
+            tail.rectTransform.anchoredPosition = new Vector2(0f, 6f);
             tail.rectTransform.sizeDelta = new Vector2(22f, 18f);
-            var speech = ArenaUiStyle.CreateText("Line", speechBg.transform, theme, "", 12f, ArenaUiStyle.TextPaper, TextAlignmentOptions.Center);
+
+            var speechPanel = ArenaUiStyle.CreateSlicedImage("Panel", speechRoot, theme != null ? theme.tooltip : null, 1f);
+            ArenaUiStyle.Stretch(speechPanel.rectTransform);
+            speechPanel.raycastTarget = false;
+
+            var speech = ArenaUiStyle.CreateText("Line", speechRoot, theme, "", 12f, ArenaUiStyle.TextPaper, TextAlignmentOptions.Center);
             speech.enableAutoSizing = true;
             speech.fontSizeMin = 10.5f;
             speech.fontSizeMax = 12f;
             ArenaUiStyle.Stretch(speech.rectTransform, 10, 6, 10, 6);
-            speechBg.gameObject.SetActive(false);
+            speechRoot.gameObject.SetActive(false);
             root.gameObject.SetActive(false);
-            return new NpcEntry { root = root, label = lbl, speech = speech };
+            return new NpcEntry { root = root, label = lbl, speech = speech, speechTail = tail.rectTransform };
         }
     }
 }

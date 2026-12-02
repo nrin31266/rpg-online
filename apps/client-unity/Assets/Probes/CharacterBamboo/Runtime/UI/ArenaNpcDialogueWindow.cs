@@ -108,10 +108,21 @@ namespace HuyenLo.Probes.UI
             float totalW = Mathf.Max(400f, actions.Count * 108f + 40f);
             panelRect.sizeDelta = new Vector2(totalW, 112f);
 
+            var created = new List<Button>(actions.Count);
             for (int i = 0; i < actions.Count; i++)
             {
                 var (label, callback) = actions[i];
-                ArenaUiStyle.CreateButton("NpcAction_" + i, buttonsRoot, theme, label, 100f, 54f, 14f, callback);
+                created.Add(ArenaUiStyle.CreateButton("NpcAction_" + i, buttonsRoot, theme, label, 100f, 54f, 14f, callback));
+            }
+            for (int i = 0; i < created.Count; i++)
+            {
+                var nav = new Navigation
+                {
+                    mode = Navigation.Mode.Explicit,
+                    selectOnLeft = created[(i - 1 + created.Count) % created.Count],
+                    selectOnRight = created[(i + 1) % created.Count]
+                };
+                created[i].navigation = nav;
             }
         }
 

@@ -12,6 +12,7 @@ namespace HuyenLo.Probes
         private BambooProbeCombatSession combat;
         [SerializeField] private int outfitIndex, headIndex;
         [SerializeField] private bool useBow;
+        [SerializeField] private bool hasWeapon = true;
         private BambooProbeMotor motor;
         private float phaseClock;
         private SpriteRenderer[] layers;
@@ -20,6 +21,7 @@ namespace HuyenLo.Probes
         private BambooProbeSkillPreview skillPreview;
 
         public bool UseBow { get => useBow; set => useBow = value; }
+        public bool HasWeapon { get => hasWeapon; set => hasWeapon = value; }
         public int OutfitIndex { get => outfitIndex; set => outfitIndex = Mathf.Clamp(value, 0, appearances.outfits.Length - 1); }
         public int HeadIndex { get => headIndex; set => headIndex = Mathf.Clamp(value, 0, appearances.heads.Length - 1); }
         public BambooProbeAppearances Appearances => appearances;
@@ -54,7 +56,7 @@ namespace HuyenLo.Probes
         private void OnGUI()
         {
             if (combat != null && combat.CombatEnabled)
-                BambooProbeCombatText.Draw(motor.Position, combat.Clock - combat.PlayerDamageAt, combat.PlayerDamage, false, true);
+                BambooProbeCombatText.Draw(motor.Position, combat.Clock - combat.PlayerDamageAt, combat.PlayerDamage, false, true, combat.Definition != null ? combat.Definition.critIcon : null);
         }
 
         private void Awake()
@@ -64,6 +66,7 @@ namespace HuyenLo.Probes
             layers = visualRoot.GetComponentsInChildren<SpriteRenderer>();
             if (combat != null && combat.Definition != null)
             {
+                BambooProbeCombatText.CritIcon = combat.Definition.critIcon;
                 splash = BambooProbeHitSplash.Create(transform, combat.Definition.hitSplash, body.sharedMaterial);
                 var impact=transform.Find("MobContactImpact");
                 if (impact!=null) incomingImpact=impact.GetComponent<SpriteRenderer>();
@@ -142,7 +145,7 @@ namespace HuyenLo.Probes
             bool hit = id == 21 && selectedHead.hit != null;
             head.sprite = hit ? selectedHead.hit : pose.actionHead ? selectedHead.action : selectedHead.idle;
             FitHead(selectedHead.id, pose.headTopLeft[headIndex], pose.actionHead, hit);
-            weapon.sprite = id == 21 ? null : useBow ? appearances.bow : appearances.sword;
+            weapon.sprite = (!hasWeapon || id == 21) ? null : useBow ? appearances.bow : appearances.sword;
             if (weapon.sprite != null) weapon.transform.localPosition = Position(useBow ? pose.bowTopLeft : pose.swordTopLeft, weapon.sprite);
         }
 
@@ -274,7 +277,7 @@ namespace HuyenLo.Probes
         {
             SamplePose(poseId);
             var pose = System.Array.Find(appearances.outfits[outfitIndex].poses, p => p.id == poseId);
-            weapon.sprite = stowed ? appearances.bow : null;
+            weapon.sprite = (hasWeapon && stowed) ? appearances.bow : null;
             if (stowed) weapon.transform.localPosition = Position(pose.bowTopLeft, weapon.sprite);
             weaponHand.sprite = hand ? pose.hand : null;
             if (weaponHand.sprite != null) weaponHand.transform.localPosition = Position(Vector2.zero, weaponHand.sprite);

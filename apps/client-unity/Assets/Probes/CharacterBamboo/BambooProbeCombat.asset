@@ -73,6 +73,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 2facf3ca2eae8a920a3ad253cb9b05be, type: 3}
   - {fileID: 21300000, guid: 0ff97a280b7af28f2a5c6baa64f89d21, type: 3}
   shadow: {fileID: 21300000, guid: cf5abe9f212a9856db042312d02bf089, type: 3}
+  critIcon: {fileID: 21300000, guid: 79b733678261ae81093b2d979e5eefd3, type: 3}
   freeze: {fileID: 21300000, guid: a4f5f5ecd4b2acec988b1368c9c79ef3, type: 3}
   burn:
   - {fileID: 21300000, guid: 03fe7bfe6f9c63ca298adf1366180d61, type: 3}

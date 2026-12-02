@@ -28,7 +28,7 @@ namespace HuyenLo.Probes.UI
         private readonly List<string> chatHistory = new List<string>
         {
             "[Hệ thống] Đấu Trường Thanh Trúc · Sân thử kinh tế & kỹ năng.",
-            "[Gợi ý] Nhấn F3 mở DEV · I Túi · C Thuộc tính · K Kỹ năng · H Chat."
+            "[Gợi ý] Nhấn F3 mở DEV · F Túi · C Thuộc tính · K Kỹ năng · H Chat."
         };
         private Button composeChat;
         private ScrollRect historyScroll;
@@ -203,7 +203,7 @@ namespace HuyenLo.Probes.UI
                         "• Chọn chiêu: 1 / 2 / 3 · Đánh / Tương tác: E / Enter · Tự đánh: T / Shift+T\n" +
                         "• Khóa/đổi mục tiêu: Tab / Shift+Tab · Chat: H\n" +
                         "• Dùng nhanh Máu / Linh lực / Ăn: 4 / 5 / R\n" +
-                        "• Túi: I / B · Thuộc tính: C · Kỹ năng: K · Nhiệm vụ: Q · Khu vực: M · DEV: F3");
+                        "• Túi: F / B · Thuộc tính: C · Kỹ năng: K · Nhiệm vụ: Q · Khu vực: M · DEV: F3");
                     break;
 
                 case UtilityPopoverKind.Chat:

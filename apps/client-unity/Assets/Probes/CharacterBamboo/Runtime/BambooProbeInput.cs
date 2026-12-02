@@ -20,7 +20,7 @@ namespace HuyenLo.Probes
         public void TickAutoAttack()
         {
             if(autoMode==AttackMode.Manual)return;
-            if(combat.PlayerHP<=0 || !combat.SkillUnlocked(combat.SelectedSkill) || !combat.UnlimitedMP && combat.PlayerMP<BambooProbeCombatSession.Skills[combat.SelectedSkill].mp)
+            if(combat.PlayerHP<=0 || !combat.SkillUnlocked(combat.SelectedSkill) || !combat.CanAttackWithWeapon || !combat.UnlimitedMP && combat.PlayerMP<BambooProbeCombatSession.Skills[combat.SelectedSkill].mp)
             {StopAutoAttack();return;}
             if(autoPending)
             {
@@ -132,7 +132,7 @@ namespace HuyenLo.Probes
 
             if (uiRouter != null && kb != null)
             {
-                if (kb.iKey.wasPressedThisFrame || kb.bKey.wasPressedThisFrame)
+                if (kb.fKey.wasPressedThisFrame || kb.bKey.wasPressedThisFrame)
                 {
                     uiRouter.ToggleInventory(UI.CharacterTab.Gear);
                     motor.ClearInput(); StopAutoAttack(); combat?.CancelPending();
@@ -223,8 +223,16 @@ namespace HuyenLo.Probes
                 bool devBlockingAuto = (tools != null && tools.IsOpen) || (uiRouter != null && uiRouter.IsDevOpen);
                 if (autoAttack.WasPressedThisFrame() && combat.SkillsEnabled && !devBlockingAuto)
                 {
-                    var requested = kb != null && kb.shiftKey.isPressed ? AttackMode.Approach : AttackMode.Stationary;
-                    AutoMode = autoMode == requested ? AttackMode.Manual : requested;
+                    if (!combat.CanAttackWithWeapon)
+                    {
+                        combat.Execute();
+                        uiRouter?.ShowToast(HuyenLo.Probes.Economy.ActionResult.Fail("Cần trang bị vũ khí để tấn công"));
+                    }
+                    else
+                    {
+                        var requested = kb != null && kb.shiftKey.isPressed ? AttackMode.Approach : AttackMode.Stationary;
+                        AutoMode = autoMode == requested ? AttackMode.Manual : requested;
+                    }
                 }
                 if (horizontalPress || axis != 0 || jump.WasPressedThisFrame() || devBlockingAuto) StopAutoAttack();
                 if (horizontalPress || (axis != 0 && axis != previousAxis) || jump.WasPressedThisFrame()) combat.CancelPending();

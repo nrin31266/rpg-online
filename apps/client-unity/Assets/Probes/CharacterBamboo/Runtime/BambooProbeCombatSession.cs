@@ -134,6 +134,9 @@ namespace HuyenLo.Probes
         public int EffectiveEvasion { get; private set; } = 30;
         public float EffectiveCritChance { get; private set; } = 0.05f;
         public float SkillDamageBonus { get; private set; } = 1f;
+        public bool HasEquippedWeapon { get; set; } = true;
+        public bool RequireWeaponToAttack { get; set; } = true;
+        public bool CanAttackWithWeapon => !RequireWeaponToAttack || HasEquippedWeapon;
         public int ClassChosenLevel { get; set; } = 5;
         public float InvulnerableUntil { get; private set; } = -100f;
 
@@ -397,6 +400,7 @@ namespace HuyenLo.Probes
             if (SkillsEnabled) { ExecuteSkill(); return; }
             CancelPending();
             if (!live || PlayerHP <= 0) return;
+            if (!CanAttackWithWeapon) { Feedback = "Cần trang bị vũ khí để tấn công"; return; }
             if (visual.UseBow) { Feedback = "Bản thử này dùng Kiếm; F2 đổi lại Kiếm"; return; }
             if (!Valid(focus, focusLife)) AcquireAuto();
             if (!Valid(focus, focusLife)) { Feedback = "Không có mục tiêu trong vùng tìm"; return; }
@@ -447,7 +451,7 @@ namespace HuyenLo.Probes
             if (SkillsEnabled) StepSkills();
             if (!SkillsEnabled && Pending)
             {
-                if (clock > pendingUntil + .0001f || !Valid(pendingTarget, pendingLife) || PlayerHP <= 0 || visual.UseBow) CancelPending();
+                if (clock > pendingUntil + .0001f || !Valid(pendingTarget, pendingLife) || PlayerHP <= 0 || visual.UseBow || !CanAttackWithWeapon) CancelPending();
                 else if (clock + .0001f >= nextAttack && !PlayerActing)
                 {
                     if (InPlayerRange(mobs[pendingTarget])) StartPlayer(pendingTarget);

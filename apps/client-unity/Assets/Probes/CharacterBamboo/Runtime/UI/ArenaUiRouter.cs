@@ -417,6 +417,18 @@ namespace HuyenLo.Probes.UI
                 best = candidate;
                 bestScore = score;
             }
+            if (best == null && direction.x != 0f && current.name.StartsWith("NpcAction_") && current.transform.parent != null)
+            {
+                var siblingActions = new List<Selectable>();
+                for (int i = 0; i < current.transform.parent.childCount; i++)
+                {
+                    if (current.transform.parent.GetChild(i).TryGetComponent<Selectable>(out var sib) &&
+                        sib.IsActive() && sib.IsInteractable())
+                        siblingActions.Add(sib);
+                }
+                if (siblingActions.Count >= 2)
+                    return direction.x < 0f ? siblingActions[siblingActions.Count - 1] : siblingActions[0];
+            }
             return best;
         }
 

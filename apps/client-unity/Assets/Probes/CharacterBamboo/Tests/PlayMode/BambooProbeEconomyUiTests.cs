@@ -219,12 +219,34 @@ namespace HuyenLo.ProbeTests
             Assert.AreEqual(2, combat.PlayerClass);
             Assert.IsNull(economy.GetEquipped(EquipmentSlot.Weapon));
 
-            // Switch back to Sword -> equip Sword weapon -> fill bag completely -> switching to Bow must reject cleanly
+            // Without a weapon equipped: no back weapon is drawn, learned Bow skill stays unlocked, but attack & auto are blocked even in range
+            motor.PlaceOnGround(combat.Mobs[0].home + Vector2.left * 0.8f);
+            var worldWeaponSr = (SpriteRenderer)typeof(BambooProbeVisual)
+                .GetField("weapon", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+                .GetValue(visual);
+            Assert.IsFalse(visual.HasWeapon);
+            visual.SamplePose(0);
+            Assert.IsNull(worldWeaponSr.sprite, "No weapon sprite should render on character back when unarmed.");
+            Assert.IsTrue(combat.SkillUnlocked(4), "Learned class skills stay unlocked even without an equipped weapon.");
+            int castsUnarmed = combat.PlayerCasts;
+            combat.Select(0);
+            combat.Execute();
+            Assert.AreEqual(castsUnarmed, combat.PlayerCasts);
+            Assert.AreEqual("Cần trang bị vũ khí để tấn công", combat.Feedback);
+            Assert.IsFalse(combat.TryAutoExecute(false));
+
+            // Switch back to Sword -> equip Sword weapon -> restores back visual & attack -> fill bag -> switch must reject cleanly
             Assert.IsTrue(economy.TrySwitchClass(1).ok);
             var swordInBag = Enumerable.Range(0, economy.Bag.Capacity)
                 .Select(i => economy.Bag.GetSlot(i))
                 .First(it => it != null && it.templateId == "wpn_kiem_2_tran_ma");
             Assert.IsTrue(economy.TryEquip(swordInBag.instanceId).ok);
+            Assert.IsTrue(visual.HasWeapon);
+            visual.SamplePose(0);
+            Assert.IsNotNull(worldWeaponSr.sprite);
+            combat.Select(0);
+            combat.Execute();
+            Assert.Greater(combat.PlayerCasts, castsUnarmed, "Re-equipping a matching weapon must allow attacking again.");
             int needed = economy.Bag.EmptySlots;
             Assert.IsTrue(economy.DevGrantItem("ring_1_thanh_phong", needed.ToString()).ok);
             Assert.AreEqual(0, economy.Bag.EmptySlots);
@@ -487,9 +509,23 @@ namespace HuyenLo.ProbeTests
                 Assert.AreEqual("TabGear", EventSystem.current.currentSelectedGameObject?.name);
                 Assert.IsFalse(actionRow.gameObject.activeSelf);
 
+                uiRouter.Speak(NpcId.MocAn, "Kiểm tra đuôi thoại.");
+                yield return null;
+                var speechTrans = uiRouter.GetComponentsInChildren<Transform>(true)
+                    .First(t => t.name == "Speech" && t.gameObject.activeInHierarchy);
+                var tailTrans = speechTrans.Find("Tail");
+                var panelTrans = speechTrans.Find("Panel");
+                Assert.IsNotNull(tailTrans);
+                Assert.IsNotNull(panelTrans);
+                Assert.Less(tailTrans.GetSiblingIndex(), panelTrans.GetSiblingIndex(), "Speech tail must render behind Speech Panel.");
+
                 uiRouter.OpenNpcDialogue(NpcId.BachLuyen);
                 yield return null;
                 Assert.AreEqual("NpcAction_0", EventSystem.current.currentSelectedGameObject?.name);
+                yield return Press(Key.LeftArrow);
+                Assert.AreEqual("NpcAction_4", EventSystem.current.currentSelectedGameObject?.name, "Left on first NPC action should wrap to last.");
+                yield return Press(Key.RightArrow);
+                Assert.AreEqual("NpcAction_0", EventSystem.current.currentSelectedGameObject?.name, "Right on last NPC action should wrap to first.");
 
                 uiRouter.OpenEnhance();
                 yield return null;
@@ -529,6 +565,7 @@ namespace HuyenLo.ProbeTests
                 motor.PlaceOnGround(combat.Mobs[0].home + Vector2.left * 0.8f);
                 yield return new WaitForFixedUpdate();
                 yield return null;
+                yield return new WaitForFixedUpdate();
                 Assert.GreaterOrEqual(combat.Focus, 0);
                 Assert.AreEqual(-1, uiRouter.FocusedNpcIndex);
             }
@@ -941,6 +978,32 @@ namespace HuyenLo.ProbeTests
                 Assert.IsTrue(detailsBody.Contains("Tấn công:") && !detailsBody.Contains("Công kích:"), "Details must use concise 'Tấn công' label.");
                 uiRouter.CloseAllModals();
                 yield return null;
+
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.F));
+                yield return null;
+                Assert.AreEqual(ArenaModalKind.Inventory, uiRouter.TopModal, "Key.F should open Inventory.");
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+                yield return null;
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.F));
+                yield return null;
+                Assert.AreEqual(ArenaModalKind.None, uiRouter.TopModal, "Pressing Key.F again should close Inventory.");
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+                yield return null;
+
+                Canvas.ForceUpdateCanvases();
+                var utilBagRt = uiRouter.HudView.GetComponentsInChildren<RectTransform>(true).First(r => r.name == "UtilBag");
+                Assert.AreEqual("F", utilBagRt.GetComponentInChildren<TMPro.TMP_Text>(true).text);
+                var utilityDockRt = uiRouter.HudView.GetComponentsInChildren<RectTransform>(true).First(r => r.name == "UtilityDock");
+                var trackerCardRt = uiRouter.HudView.GetComponentsInChildren<RectTransform>(true).First(r => r.name == "QuestTrackerCard");
+                var canvasRt = uiRouter.GetComponent<RectTransform>();
+                var canvasCorners = new Vector3[4];
+                var dockCorners = new Vector3[4];
+                var trackerCorners = new Vector3[4];
+                canvasRt.GetWorldCorners(canvasCorners);
+                utilityDockRt.GetWorldCorners(dockCorners);
+                trackerCardRt.GetWorldCorners(trackerCorners);
+                Assert.LessOrEqual(dockCorners[1].y, canvasCorners[1].y + 1f, "UtilityDock must not clip above top of canvas.");
+                Assert.LessOrEqual(trackerCorners[1].y, dockCorners[0].y + 0.5f, "QuestTrackerCard must sit cleanly below UtilityDock without overlapping.");
 
                 InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.H));
                 yield return null;

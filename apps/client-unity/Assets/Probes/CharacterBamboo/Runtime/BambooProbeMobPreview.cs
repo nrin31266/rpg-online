@@ -161,7 +161,7 @@ namespace HuyenLo.Probes
             freeze.transform.position=mob.position;freeze.transform.localScale=Vector3.one*FreezeScale(size,combatDefinition!=null?combatDefinition.freeze:null);
             int statusTick=Mathf.FloorToInt(now/.04f)%16;
             burn.sprite=!dead && now<mob.burnUntil && combatDefinition!=null && combatDefinition.burn!=null && combatDefinition.burn.Length==4 ? combatDefinition.burn[statusTick%4] : null;
-            burn.transform.position=mob.position+BurnOffset(statusTick,size);burn.transform.localScale=Vector3.one*Mathf.Clamp(size.y*.35f/(36f/96),1,1.8f);
+            burn.transform.position=mob.position+BurnOffset(statusTick,size);burn.transform.localScale=Vector3.one*BurnScale(size);
             effect.sprite = attacking && splitImpact && mob.effectReleased
                 ? targetEffects[AttackPoseAt(age,hitAt,duration)] : null;
             float effectScale=visualScale*(definition.boss?1:.6f);
@@ -213,13 +213,17 @@ namespace HuyenLo.Probes
         private void OnGUI()
         {
             if (!CombatDriven || Time.time - damageAt > .8f || Camera.main == null) return;
-            BambooProbeCombatText.Draw(transform.position, Time.time - damageAt, damage, critical, false);
+            BambooProbeCombatText.Draw(transform.position, Time.time - damageAt, damage, critical, false, combatDefinition != null ? combatDefinition.critIcon : null);
         }
+        public static float BurnScale(Vector2 size) => Mathf.Clamp(size.y * 0.22f / (36f / 96f), 0.55f, 1.05f);
+
         public static Vector2 BurnOffset(int tick,Vector2 size)
         {
             int corner=(tick%16)/4;
-            return corner==0 ? new Vector2(-size.x/2,size.y*.75f) : corner==1 ? new Vector2(size.x/2,size.y) :
-                corner==2 ? new Vector2(-size.x/2,0) : new Vector2(size.x/2,size.y*.25f);
+            return corner==0 ? new Vector2(-size.x * 0.18f, size.y * 0.58f)
+                 : corner==1 ? new Vector2(size.x * 0.18f, size.y * 0.64f)
+                 : corner==2 ? new Vector2(-size.x * 0.16f, size.y * 0.32f)
+                             : new Vector2(size.x * 0.16f, size.y * 0.42f);
         }
         public static Vector2 PresentationCenter(BambooProbeCombatSession.Mob mob)=>mob.position+Vector2.up*(mob.view.Definition.statusSize.y*mob.view.Definition.visualScale*(mob.IsLinhBien?1.25f:1)/2);
         public static float FreezeScale(Vector2 size,Sprite sprite)=>sprite==null?1:Mathf.Clamp(Mathf.Min(size.x*.7f/sprite.bounds.size.x,size.y*.5f/sprite.bounds.size.y),.6f,1.6f);

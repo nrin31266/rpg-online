@@ -102,6 +102,7 @@ namespace HuyenLo.Probes.UI
         private BambooProbeCombatSession.FocusMode lastSelectionMode = (BambooProbeCombatSession.FocusMode)(-1);
         private int lastTargetStatusKind = -1;
         private int lastPlayerClass = -1, lastSelectedSkill = -1;
+        private bool lastHasWeapon = true;
         private BambooProbeInput.AttackMode lastAutoMode = (BambooProbeInput.AttackMode)(-1);
         private string lastFeedback;
         private readonly int[] lastSkillCdTenths = { -1, -1, -1 };
@@ -366,6 +367,7 @@ namespace HuyenLo.Probes.UI
                     classLabel.text = lastPlayerClass == 0 ? "Tân Lữ" : lastPlayerClass == 1 ? "Kiếm" : "Cung";
             }
 
+            bool hasWeapon = combat.CanAttackWithWeapon;
             if (skillSlots != null)
             {
                 for (int slot = 0; slot < skillSlots.Length; slot++)
@@ -387,13 +389,13 @@ namespace HuyenLo.Probes.UI
                         {
                             ui.icon.enabled = true;
                             if (ui.icon.sprite != theme.skillIcons[skillIdx]) ui.icon.sprite = theme.skillIcons[skillIdx];
-                            Color desiredColor = unlocked && enoughMp ? Color.white : new Color(0.55f, 0.55f, 0.55f, 1f);
+                            Color desiredColor = unlocked && enoughMp && hasWeapon ? Color.white : new Color(0.55f, 0.55f, 0.55f, 1f);
                             if (ui.icon.color != desiredColor) ui.icon.color = desiredColor;
                         }
                         else if (ui.icon.enabled) ui.icon.enabled = false;
                     }
                     if (ui.selection != null && ui.selection.enabled != selected) ui.selection.enabled = selected;
-                    bool unavail = !unlocked || !enoughMp;
+                    bool unavail = !unlocked || !enoughMp || !hasWeapon;
                     if (ui.unavailable != null && ui.unavailable.enabled != unavail) ui.unavailable.enabled = unavail;
                     if (ui.lockIcon != null && ui.lockIcon.enabled != !unlocked) ui.lockIcon.enabled = !unlocked;
 
@@ -412,6 +414,7 @@ namespace HuyenLo.Probes.UI
                     lastSkillEnoughMp[slot] = enoughMp;
                 }
             }
+            lastHasWeapon = hasWeapon;
 
             if (lastSelectedSkill != combat.SelectedSkill || lastFeedback != combat.Feedback)
             {
@@ -591,6 +594,8 @@ namespace HuyenLo.Probes.UI
                 return;
             }
             combat.Execute();
+            if (!combat.CanAttackWithWeapon)
+                router?.ShowToast(ActionResult.Fail("Cần trang bị vũ khí để tấn công"));
         }
 
         private void OnToggleAutoClicked()

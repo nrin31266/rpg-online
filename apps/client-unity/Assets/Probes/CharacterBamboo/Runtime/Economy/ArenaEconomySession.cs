@@ -135,6 +135,9 @@ namespace HuyenLo.Probes.Economy
                 equipped,
                 catalog);
             combat.ApplyEvaluatedStats(CurrentStats, refillToMax);
+            bool hasWeapon = equipped.TryGetValue(EquipmentSlot.Weapon, out var wpn) && wpn != null;
+            combat.HasEquippedWeapon = hasWeapon;
+            if (visual != null) visual.HasWeapon = hasWeapon;
 
             if (motor != null)
                 motor.EquipmentMoveSpeedMultiplier = CurrentStats.moveSpeedMultiplier;

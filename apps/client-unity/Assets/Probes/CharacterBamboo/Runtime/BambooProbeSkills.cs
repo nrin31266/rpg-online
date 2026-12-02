@@ -71,7 +71,7 @@ namespace HuyenLo.Probes
         public void SetPlayerClass(int value)
         {
             if (value < 0 || value > 2) throw new ArgumentOutOfRangeException(nameof(value));
-            if (TryGetComponent<HuyenLo.Probes.Economy.ArenaEconomySession>(out var econ))
+            if (TryGetComponent<HuyenLo.Probes.Economy.ArenaEconomySession>(out var econ) && econ.isActiveAndEnabled)
             {
                 econ.TrySwitchClass(value);
                 return;
@@ -86,7 +86,7 @@ namespace HuyenLo.Probes
             CancelPending();
             playerLevel = value;
             if (!SkillUnlocked(selectedSkill)) selectedSkill = playerClass == 0 ? 0 : playerClass == 1 ? 1 : 4;
-            if (TryGetComponent<HuyenLo.Probes.Economy.ArenaEconomySession>(out var econ))
+            if (TryGetComponent<HuyenLo.Probes.Economy.ArenaEconomySession>(out var econ) && econ.isActiveAndEnabled)
                 econ.RecalculateAndSync(refillToMax: false);
             else
                 SyncStatsWithoutEconomy();
@@ -112,7 +112,7 @@ namespace HuyenLo.Probes
         }
         public bool TryAutoExecute(bool approach)
         {
-            if(!live || !skillsEnabled || PlayerHP<=0 || Pending || PlayerActing || SkillCooldown(selectedSkill)>0 || !SkillUnlocked(selectedSkill))return false;
+            if(!live || !skillsEnabled || PlayerHP<=0 || Pending || PlayerActing || SkillCooldown(selectedSkill)>0 || !SkillUnlocked(selectedSkill) || !CanAttackWithWeapon)return false;
             if(!AutoTargetUsable(approach) && Selection!=FocusMode.Explicit)
                 AcquireSkillFocus(selectedSkill,approach);
             if(!AutoTargetUsable(approach))return false;
@@ -252,6 +252,7 @@ namespace HuyenLo.Probes
         {
             CancelPending();
             if (!live || PlayerHP<=0 || !SkillUnlocked(selectedSkill)) return;
+            if (!CanAttackWithWeapon) { Feedback="Cần trang bị vũ khí để tấn công"; return; }
             int skill=selectedSkill;
             if (!UnlimitedMP && PlayerMP<Skills[skill].mp) { Feedback="Không đủ MP"; return; }
             float ready=Mathf.Max(skillReady[skill],actionAt+Skills[actionSkill].actionLock);
@@ -272,6 +273,7 @@ namespace HuyenLo.Probes
         }
         private void StartSkill(int target, int skill)
         {
+            if (!CanAttackWithWeapon) { CancelPending(); Feedback = "Cần trang bị vũ khí để tấn công"; return; }
             if(!SkillUnlocked(skill) || !UnlimitedMP && PlayerMP<Skills[skill].mp)
             { CancelPending(); Feedback="Không còn đủ điều kiện thi triển"; return; }
             actionSkill=skill; actionTarget=target; actionLife=mobs[target].life; actionAt=clock; actionOrigin=PlayerCenter;
@@ -334,7 +336,7 @@ namespace HuyenLo.Probes
             ResolveSkillHit();
             if(Pending)
             {
-                if(clock>pendingUntil+.0001f || !Valid(pendingTarget,pendingLife) || PlayerHP<=0 || !UnlimitedMP && PlayerMP<Skills[pendingSkill].mp) CancelPending();
+                if(clock>pendingUntil+.0001f || !Valid(pendingTarget,pendingLife) || PlayerHP<=0 || !CanAttackWithWeapon || !UnlimitedMP && PlayerMP<Skills[pendingSkill].mp) CancelPending();
                 else if(!PlayerActing && clock+.0001f>=skillReady[pendingSkill])
                 {
                     if(SkillEligible(pendingTarget,pendingLife,PlayerCenter,pendingSkill)) StartSkill(pendingTarget,pendingSkill);

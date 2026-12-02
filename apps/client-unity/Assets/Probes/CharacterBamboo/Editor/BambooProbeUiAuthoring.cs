@@ -541,6 +541,8 @@ namespace HuyenLo.Probes.Editor
             if (EditorApplication.isPlaying)
                 throw new InvalidOperationException("Dừng Play mode trước khi dựng Catalog/Prefab/Scene.");
             var scene = SceneManager.GetActiveScene();
+            if (Application.isBatchMode && string.IsNullOrEmpty(scene.path) && !scene.isDirty)
+                scene = EditorSceneManager.OpenScene(ArenaScenePath);
             if (scene.path != ArenaScenePath || scene.isDirty)
                 throw new InvalidOperationException("Mở Arena đã lưu trước khi nối lại UI vào scene.");
 
@@ -1044,7 +1046,7 @@ namespace HuyenLo.Probes.Editor
             topRightCol.sizeDelta = new Vector2(364f, 300f);
             var trVlg = topRightCol.gameObject.AddComponent<VerticalLayoutGroup>();
             trVlg.spacing = 6; trVlg.childAlignment = TextAnchor.UpperRight;
-            trVlg.childControlWidth = false; trVlg.childControlHeight = false;
+            trVlg.childControlWidth = true; trVlg.childControlHeight = true;
             trVlg.childForceExpandWidth = false; trVlg.childForceExpandHeight = false;
 
             var dock = ArenaUiStyle.CreateRect("UtilityDock", topRightCol);
@@ -1082,7 +1084,7 @@ namespace HuyenLo.Probes.Editor
                 return b;
             }
 
-            var uBag = MakeUtilBtn("UtilBag", theme.utilBag, "I");
+            var uBag = MakeUtilBtn("UtilBag", theme.utilBag, "F");
             var uChat = MakeUtilBtn("UtilChat", theme.npcTalk ?? theme.chatIcon, "H");
             var uSettings = MakeUtilBtn("UtilSettings", theme.utilSettings, "O");
 
@@ -1104,14 +1106,17 @@ namespace HuyenLo.Probes.Editor
             // Collapsible Mock Quest Tracker
             var trackerCard = ArenaUiStyle.CreateSlicedImage("QuestTrackerCard", topRightCol, theme.hudPillBg, 1.0f);
             trackerCard.rectTransform.sizeDelta = new Vector2(236f, 64f);
+            var trkLe = trackerCard.gameObject.AddComponent<LayoutElement>();
+            trkLe.minWidth = trkLe.preferredWidth = 236f;
             var trkVlg = trackerCard.gameObject.AddComponent<VerticalLayoutGroup>();
             trkVlg.padding = new RectOffset(10, 10, 5, 6);
-            trkVlg.spacing = 3; trkVlg.childControlWidth = true; trkVlg.childControlHeight = false;
-            trkVlg.childForceExpandWidth = false; trkVlg.childForceExpandHeight = false;
-            trackerCard.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+            trkVlg.spacing = 3; trkVlg.childControlWidth = true; trkVlg.childControlHeight = true;
+            trkVlg.childForceExpandWidth = true; trkVlg.childForceExpandHeight = false;
 
             var trkHdr = ArenaUiStyle.CreateRect("Hdr", trackerCard.transform);
             trkHdr.sizeDelta = new Vector2(0, 18);
+            var hdrLe = trkHdr.gameObject.AddComponent<LayoutElement>();
+            hdrLe.minHeight = hdrLe.preferredHeight = 18f;
             var trkHlg = trkHdr.gameObject.AddComponent<HorizontalLayoutGroup>();
             trkHlg.spacing = 4; trkHlg.childAlignment = TextAnchor.MiddleLeft;
             trkHlg.childControlWidth = true; trkHlg.childControlHeight = true; trkHlg.childForceExpandWidth = false; trkHlg.childForceExpandHeight = false;
@@ -1134,6 +1139,8 @@ namespace HuyenLo.Probes.Editor
             var trkBody = ArenaUiStyle.CreateText("TrackerBody", trackerCard.transform, theme,
                 "• [Q6] Bái sư Phong Du / Diệp Lam\n• [Q12] Hạ Huyền Nham Cự Thú", 10.5f, ArenaUiStyle.TextLight, TextAlignmentOptions.TopLeft, outlined: true);
             trkBody.rectTransform.sizeDelta = new Vector2(0, 30);
+            var bodyLe = trkBody.gameObject.AddComponent<LayoutElement>();
+            bodyLe.minHeight = bodyLe.preferredHeight = 30f;
 
             // 4. Split Bottom NSO Controls (Bottom-Left: Potions/Food; Bottom-Right: Skills + Square Đánh [E])
             var selectedPill = ArenaUiStyle.CreateSlicedImage("SelectedSkillPill", hudRoot, theme.hudPillBg, 1.0f);
