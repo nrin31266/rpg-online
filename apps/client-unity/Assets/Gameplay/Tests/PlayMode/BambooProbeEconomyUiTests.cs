@@ -629,6 +629,33 @@ namespace HuyenLo.ProbeTests
             Assert.IsTrue(uiRouter.HasBlockingModal);
             Assert.AreEqual(ArenaModalKind.Inventory, uiRouter.TopModal);
             Assert.IsTrue(uiRouter.IsDevOpen);
+
+            Canvas.ForceUpdateCanvases();
+            var devTabCombat = uiRouter.GetComponentsInChildren<RectTransform>(true).FirstOrDefault(r => r.name == "Tab_Combat");
+            Assert.IsNotNull(devTabCombat, "F3 Dev Panel Tab_Combat must exist.");
+            var devViewport = devTabCombat.Find("Viewport") as RectTransform;
+            var devContent = devViewport != null ? devViewport.Find("Content") as RectTransform : null;
+            Assert.IsNotNull(devViewport, "Tab_Combat Viewport must exist.");
+            Assert.IsNotNull(devContent, "Tab_Combat Content must exist.");
+            Assert.LessOrEqual(devContent.rect.width, devViewport.rect.width + 1f, "Tab_Combat Content must not horizontally overflow Viewport.");
+
+            var dbg = UnityEngine.Object.FindAnyObjectByType<BambooProbeDebugTools>();
+            Assert.IsNotNull(dbg);
+            Assert.IsTrue(dbg.ShowAttackRange && dbg.ShowMobAI && dbg.ShowColliders, "Default debug overlays should start ON.");
+            Assert.IsTrue(uiRouter.ShowExitArrows && uiRouter.ShowQuestArrow, "Exit and quest guide arrows should start ON.");
+            Assert.IsFalse(dbg.Overview, "Overview camera must start OFF.");
+
+            uiRouter.GetComponentsInChildren<Button>(false).First(b => b.name == "DebugAllOff").onClick.Invoke();
+            yield return null;
+            Assert.IsFalse(dbg.ShowAttackRange || dbg.ShowMobAI || dbg.ShowColliders || dbg.Overview);
+            Assert.IsFalse(uiRouter.ShowExitArrows || uiRouter.ShowQuestArrow);
+            Assert.AreEqual("TẮT", uiRouter.GetComponentsInChildren<Button>(false).First(b => b.name == "ToggleMobAi").GetComponentInChildren<TMPro.TMP_Text>(true).text);
+
+            uiRouter.GetComponentsInChildren<Button>(false).First(b => b.name == "DebugAllOn").onClick.Invoke();
+            yield return null;
+            Assert.IsTrue(dbg.ShowAttackRange && dbg.ShowMobAI && dbg.ShowColliders);
+            Assert.IsTrue(uiRouter.ShowExitArrows && uiRouter.ShowQuestArrow);
+            Assert.AreEqual("BẬT", uiRouter.GetComponentsInChildren<Button>(false).First(b => b.name == "ToggleMobAi").GetComponentInChildren<TMPro.TMP_Text>(true).text);
             var menuFocus = uiRouter.GetComponentsInChildren<Image>(true).FirstOrDefault(im => im.name == "MenuFocus");
             Assert.IsNotNull(menuFocus);
             Assert.IsTrue(menuFocus.enabled, "Opening Inventory focuses BagSlot_0 immediately with MenuFocus.");

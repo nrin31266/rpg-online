@@ -19,7 +19,7 @@ namespace HuyenLo.Probes
         [SerializeField] private bool useExternalHud;
         public bool UseExternalHud { get => useExternalHud; set => useExternalHud = value; }
         public bool ShowAttackRange { get; set; } = true;
-        public bool ShowMobAI { get; set; }
+        public bool ShowMobAI { get; set; } = true;
         public bool Overview { get => overview; set => SetOverview(value); }
         public string MapLabel => mapLabel;
         public Checkpoint[] Checkpoints => checkpoints;
@@ -41,7 +41,18 @@ namespace HuyenLo.Probes
         public enum DevTab { General, Appearance, Map, Mobs, Runtime }
         private static readonly string[] TabNames = { "Chung", "Ngoại hình", "Map", "Quái", "Thông số" };
         public DevTab Tab { get; set; }
-        public bool ShowColliders { get => colliderOverlay.activeSelf; set => colliderOverlay.SetActive(value); }
+        public bool ShowColliders
+        {
+            get => colliderOverlay != null && colliderOverlay.activeSelf;
+            set { if (colliderOverlay != null) colliderOverlay.SetActive(value); }
+        }
+
+        public void SetAllDebugOverlays(bool enabled)
+        {
+            ShowAttackRange = enabled;
+            ShowMobAI = enabled;
+            ShowColliders = enabled;
+        }
         public string AttackRangeSummary
         {
             get
@@ -76,6 +87,7 @@ namespace HuyenLo.Probes
         private void Awake()
         {
             useGUILayout = !useExternalHud;
+            ShowColliders = true;
             checkpointNames = System.Array.ConvertAll(checkpoints, p => p.label);
             combat = GetComponent<BambooProbeCombatSession>();
             motor = GetComponent<BambooProbeMotor>();
@@ -104,8 +116,7 @@ namespace HuyenLo.Probes
             visual.UseBow = false;
             if(combat!=null && combat.SkillsEnabled) combat.SetPlayerClass(1);
             motor.DebugRunSpeed = 1.5f;
-            ShowColliders = ShowMobAI = false;
-            ShowAttackRange = true;
+            SetAllDebugOverlays(true);
             foreach (var mob in mobPreviews) mob.ResetPreview();
             if (combat != null) { combat.CombatEnabled = true; combat.AIEnabled = true; combat.Invulnerable = false; combat.ResetCombat(); }
             SetOverview(false);
