@@ -122,6 +122,17 @@ namespace HuyenLo.Probes
             if (focused && uiRouter != null && uiRouter.HasBlockingModal)
                 uiRouter.HandleMenuKeyboard(kb);
 
+            if (combat != null && combat.CombatEnabled && combat.PlayerHP <= 0)
+            {
+                motor.ClearInput();
+                StopAutoAttack();
+                combat.CancelPending();
+                if (uiRouter != null && uiRouter.IsDeathObserving && !uiRouter.HasBlockingModal && !textFocused &&
+                    kb != null && (kb.eKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame))
+                    uiRouter.ReopenDeathModalFromObserve();
+                return;
+            }
+
             if (textFocused)
             {
                 motor.ClearInput();
@@ -269,8 +280,9 @@ namespace HuyenLo.Probes
                     return;
                 }
             }
+            bool sinkPressed = kb != null && (kb.sKey.isPressed || kb.downArrowKey.isPressed);
             motor.SubmitIntent(axis, jump.WasPressedThisFrame(), jump.IsPressed(),
-                jump.WasReleasedThisFrame());
+                jump.WasReleasedThisFrame(), sinkPressed);
         }
 
         private bool TryInteractNpcAtClick(Vector2 world)

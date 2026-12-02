@@ -106,8 +106,8 @@ namespace HuyenLo.ProbeTests
                 if(i==1) {hp=combat.Mobs[0].stats.hp;attack=combat.Mobs[0].stats.attack;}
                 Assert.IsTrue(combat.Mobs.Where(m=>!m.fixedAppearance).All(m=>m.stats.hp==hp && m.stats.attack==attack && m.stats.level==13));
             }
-            Assert.AreEqual(704,hp);Assert.AreEqual(36,attack);
-            Assert.AreEqual(107,BambooProbeCombatSession.StatsAtLevel("fixture",4,combat.Definition.wolf).hp);
+            Assert.AreEqual(819,hp);Assert.AreEqual(59,attack);
+            Assert.AreEqual(114,BambooProbeCombatSession.StatsAtLevel("fixture",4,combat.Definition.wolf).hp);
         }
         [Test] public void LevelAndClassLockSelectionWithoutCastingOrSpendingMp()
         {
@@ -1145,7 +1145,7 @@ namespace HuyenLo.ProbeTests
                 var linh=combat.Mobs.Single(m=>m.IsLinhBien);Assert.GreaterOrEqual(linh.level,8);
                 Assert.IsFalse(linh.view.Definition.dummy);Assert.IsFalse(linh.view.Definition.boss);
                 var baseStats=BambooProbeCombatSession.StatsAtLevel("base",linh.level,combat.Definition.bandit);
-                Assert.AreEqual(baseStats.hp*5,linh.stats.hp);Assert.AreEqual(Mathf.FloorToInt(baseStats.attack*1.3f+.5f),linh.stats.attack);
+                Assert.AreEqual(baseStats.hp*5,linh.stats.hp);Assert.AreEqual(Mathf.FloorToInt(baseStats.attack*1.45f+.5f),linh.stats.attack);
             }
             Assert.Throws<System.ArgumentOutOfRangeException>(()=>arena.ChangeMob(8));
             Assert.Throws<System.ArgumentOutOfRangeException>(()=>arena.ChangeMob(0));
@@ -1202,6 +1202,9 @@ namespace HuyenLo.ProbeTests
             var boss=combat.Mobs[bossIndex];Assert.AreEqual(0,boss.recoilLeft);Assert.AreEqual(0,boss.frozenUntil);
             Assert.Greater(boss.slowUntil,combat.Clock);float remaining=boss.nextAttack-combat.Clock;
             Advance(.1f);Assert.AreEqual(remaining-.075f,boss.nextAttack-combat.Clock,.0001f);
+            Assert.AreEqual(14859,boss.stats.hp);
+            Assert.AreEqual(185,boss.stats.attack);
+            Assert.LessOrEqual(boss.stats.interval,1.8f);
             arena.ChangeMob(6);var normal=combat.Mobs[0];combat.HurtMob(0,1);Assert.Greater(normal.recoilLeft,0);
         }
         [UnityTest] public IEnumerator RiverBridgeCarriesThePlayerBetweenBothBanksWithoutJumpingOrFalling()

@@ -389,7 +389,7 @@ namespace HuyenLo.Probes
                 {
                     GUILayout.Label(visual.Phase + " · P" + visual.CurrentPose.ToString("00") + " · Grounded " + motor.Grounded);
                     GUILayout.Label("XY " + transform.position.x.ToString("0.00") + ", " + transform.position.y.ToString("0.00") +
-                    " · vy " + motor.Velocity.y.ToString("0.00") + " · Stage2 " + motor.ExtensionConsumed);
+                    " · vy " + motor.Velocity.y.ToString("0.00") + " · Nước " + motor.Submerged);
                 }
                 GUILayout.Label("Vẫn chạy/nhảy khi mở DEV. Esc đóng bảng.");
                 GUILayout.EndScrollView();

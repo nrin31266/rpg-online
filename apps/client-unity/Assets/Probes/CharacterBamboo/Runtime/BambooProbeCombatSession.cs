@@ -182,7 +182,7 @@ namespace HuyenLo.Probes
         private void FixedUpdate() => Step(Time.fixedDeltaTime);
         private void ResetCombatStatsAndPools()
         {
-            if (TryGetComponent<HuyenLo.Probes.Economy.ArenaEconomySession>(out var econ))
+            if (TryGetComponent<HuyenLo.Probes.Economy.ArenaEconomySession>(out var econ) && econ.isActiveAndEnabled)
             {
                 econ.RecalculateAndSync(refillToMax: true);
                 econ.ResetCooldownsForProbe();
@@ -244,6 +244,24 @@ namespace HuyenLo.Probes
             nextAttack = clock;
         }
 
+        public void ReturnPlayerToSafeSpawn(Vector2 safePosition)
+        {
+            RevivePlayer(1f, 2f);
+            if (mobs != null)
+            {
+                for (int i = 0; i < mobs.Length; i++)
+                {
+                    var m = mobs[i];
+                    if (m == null) continue;
+                    m.engaged = false;
+                    m.unreachableSince = -1f;
+                    if (m.hp > 0) RestPatrol(m);
+                }
+            }
+            if (motor != null && !motor.PlaceOnGround(safePosition, resetCombat: false))
+                motor.ResetProbe(safePosition, resetCombat: false);
+        }
+
         public void ResetCombat()
         {
             CancelPending();
@@ -260,8 +278,8 @@ namespace HuyenLo.Probes
                 var m = mobs[i];
                 var template = m.view.Definition.id == "nso-reference-178" ? definition.wolf : definition.bandit;
                 m.stats = StatsAtLevel(m.view.Definition.displayName, m.level > 0 ? m.level : m.view.Definition.level > 0 ? m.view.Definition.level : template.level, template);
-                if(m.IsLinhBien) { m.stats.hp*=5; m.stats.attack=Mathf.FloorToInt(m.stats.attack*1.3f+.5f); }
-                if(m.view.Definition.boss) { m.stats.hp=Mathf.FloorToInt(m.stats.hp*2.5f+.5f); m.stats.attack=Mathf.FloorToInt(m.stats.attack*1.6f+.5f); m.stats.interval=Mathf.Min(m.stats.interval,2.2f); }
+                if(m.IsLinhBien) { m.stats.hp*=5; m.stats.attack=Mathf.FloorToInt(m.stats.attack*1.45f+.5f); m.stats.interval=Mathf.Min(m.stats.interval,2.0f); }
+                if(m.view.Definition.boss) { m.stats.hp=Mathf.FloorToInt(m.stats.hp*9f+.5f); m.stats.attack=Mathf.FloorToInt(m.stats.attack*1.85f+.5f); m.stats.interval=Mathf.Min(m.stats.interval,1.8f); }
                 if(m.view.Definition.dummy)m.stats.hp=60;
                 ClearStatuses(m);
                 m.previous = m.position = HomePosition(m); m.hp = m.stats.hp; m.life++;

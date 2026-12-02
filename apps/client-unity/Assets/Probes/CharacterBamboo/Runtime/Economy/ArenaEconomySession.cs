@@ -498,6 +498,27 @@ namespace HuyenLo.Probes.Economy
             return Ok("Nghỉ ngơi tại Mộc An: đã hồi đầy HP và MP");
         }
 
+        public int CountItem(string templateId)
+        {
+            EnsureInitialized();
+            return Bag != null ? Bag.CountTemplate(templateId) : 0;
+        }
+
+        public ActionResult TryReviveWithScroll()
+        {
+            EnsureInitialized();
+            if (Bag != null)
+            {
+                for (int i = 0; i < Bag.Capacity; i++)
+                {
+                    var item = Bag.GetSlot(i);
+                    if (item != null && item.templateId == "util_hoi_sinh_phu" && item.quantity > 0)
+                        return TryUseItem(item.instanceId);
+                }
+            }
+            return Fail("Cần Hồi Sinh Phù để hồi sinh tại chỗ");
+        }
+
         public ActionResult TryUseItem(long bagInstanceId)
         {
             EnsureInitialized();
@@ -531,7 +552,7 @@ namespace HuyenLo.Probes.Economy
                     FoodRemainingSeconds = def.foodDurationSeconds > 0 ? def.foodDurationSeconds : 1800f;
                     foodNextTickAt = combat != null ? combat.Clock + FoodTickIntervalSeconds : FoodTickIntervalSeconds;
                     NotifyChanged();
-                    return Ok($"Đã dùng {def.displayName} (+{def.foodHpPerTick} HP / +{def.foodMpPerTick} MP mỗi 0,5 giây)");
+                    return Ok($"Đã dùng {def.displayName} (+{def.foodHpPerTick} HP / +{def.foodMpPerTick} MP mỗi 1 giây)");
 
                 case ItemCategory.HpPotion:
                     if (combat == null) return Fail("Thiếu CombatSession");

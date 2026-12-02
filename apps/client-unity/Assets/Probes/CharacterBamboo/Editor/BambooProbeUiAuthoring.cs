@@ -826,6 +826,11 @@ namespace HuyenLo.Probes.Editor
             var utilityPopovers = utilPopRect.gameObject.AddComponent<ArenaUtilityPopovers>();
             SetSerializedRefs(utilityPopovers, so => so.FindProperty("router").objectReferenceValue = router);
 
+            var deathRect = ArenaUiStyle.CreateRect("DeathWindow", modalsRect);
+            ArenaUiStyle.Stretch(deathRect);
+            var deathWindow = deathRect.gameObject.AddComponent<ArenaDeathModalWindow>();
+            SetSerializedRefs(deathWindow, so => so.FindProperty("router").objectReferenceValue = router);
+
             // 4. DEV Panel (left-docked isolated sub-canvas)
             var devRect = ArenaUiStyle.CreateRect("DevPanel", root.transform);
             ArenaUiStyle.Stretch(devRect);
@@ -877,6 +882,7 @@ namespace HuyenLo.Probes.Editor
                 so.FindProperty("transferWindow").objectReferenceValue = transferWindow;
                 so.FindProperty("storageWindow").objectReferenceValue = storageWindow;
                 so.FindProperty("utilityPopovers").objectReferenceValue = utilityPopovers;
+                so.FindProperty("deathWindow").objectReferenceValue = deathWindow;
                 so.FindProperty("devPanel").objectReferenceValue = devPanel;
                 so.FindProperty("toastRoot").objectReferenceValue = toastImg.gameObject;
                 so.FindProperty("toastIcon").objectReferenceValue = tIcon;
@@ -1483,6 +1489,115 @@ namespace HuyenLo.Probes.Editor
 
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
+        }
+
+        [MenuItem("Huyen Lo/Probes/Sync Refinements (Death, Crit, Motor, Camera)")]
+        public static void SyncPreMergeRefinements()
+        {
+            if (EditorApplication.isPlaying)
+                throw new InvalidOperationException("Dừng Play mode trước khi sync.");
+
+            Sprite ConfigurePixelSprite(string assetPath, Vector2 pivot)
+            {
+                AssetDatabase.ImportAsset(assetPath, ImportAssetOptions.ForceUpdate);
+                if (AssetImporter.GetAtPath(assetPath) is TextureImporter importer)
+                {
+                    importer.textureType = TextureImporterType.Sprite;
+                    importer.spriteImportMode = SpriteImportMode.Single;
+                    importer.spritePixelsPerUnit = 96f;
+                    importer.filterMode = FilterMode.Point;
+                    importer.mipmapEnabled = false;
+                    importer.alphaIsTransparency = true;
+                    importer.textureCompression = TextureImporterCompression.Uncompressed;
+                    var impSo = new SerializedObject(importer);
+                    impSo.FindProperty("m_Alignment").intValue = (int)SpriteAlignment.Custom;
+                    impSo.ApplyModifiedPropertiesWithoutUndo();
+                    importer.spritePivot = pivot;
+                    importer.SaveAndReimport();
+                }
+                return AssetDatabase.LoadAssetAtPath<Sprite>(assetPath);
+            }
+
+            ConfigurePixelSprite(KitFolder + "/combat-crit.png", new Vector2(0.5f, 0.5f));
+            var blinkOpen = ConfigurePixelSprite("Assets/GameArt/Characters/Player/death-blink-open.png", new Vector2(0.5f, 0.5f));
+            var blinkClosed = ConfigurePixelSprite("Assets/GameArt/Characters/Player/death-blink-closed.png", new Vector2(0.5f, 0.5f));
+
+            var appearances = AssetDatabase.LoadAssetAtPath<BambooProbeAppearances>("Assets/Probes/CharacterBamboo/BambooProbeAppearances.asset");
+            if (appearances != null)
+            {
+                SetSerializedRefs(appearances, so =>
+                {
+                    so.FindProperty("deathBlinkOpen").objectReferenceValue = blinkOpen;
+                    so.FindProperty("deathBlinkClosed").objectReferenceValue = blinkClosed;
+                });
+            }
+
+            const string playerPrefabPath = "Assets/Probes/CharacterBamboo/Prefabs/VoPhucH01_LocalMovement.prefab";
+            var playerRoot = PrefabUtility.LoadPrefabContents(playerPrefabPath);
+            try
+            {
+                var prefabMotor = playerRoot.GetComponent<BambooProbeMotor>();
+                if (prefabMotor != null)
+                {
+                    SetSerializedRefs(prefabMotor, so =>
+                    {
+                        so.FindProperty("airAcceleration").floatValue = 95f;
+                        so.FindProperty("airDeceleration").floatValue = 45f;
+                        so.FindProperty("launchSpeed").floatValue = 12.4f;
+                        so.FindProperty("gravity").floatValue = 25f;
+                        so.FindProperty("terminalSpeed").floatValue = 19f;
+                        so.FindProperty("apexVelocityThreshold").floatValue = 2.2f;
+                        so.FindProperty("apexGravityMultiplier").floatValue = 0.72f;
+                        so.FindProperty("lowJumpGravityMultiplier").floatValue = 1.55f;
+                        so.FindProperty("fallGravityMultiplier").floatValue = 1.22f;
+                        so.FindProperty("waterSurfaceGrace").floatValue = 0.40f;
+                        so.FindProperty("waterFallGravityMultiplier").floatValue = 0.58f;
+                        so.FindProperty("waterTerminalSpeed").floatValue = 6.5f;
+                    });
+                }
+                PrefabUtility.SaveAsPrefabAsset(playerRoot, playerPrefabPath);
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(playerRoot);
+            }
+
+            BuildArenaCatalogPrefabsAndWireScene();
+
+            var scene = SceneManager.GetActiveScene();
+            var camProbe = UnityEngine.Object.FindAnyObjectByType<BambooProbeCamera>();
+            if (camProbe != null)
+            {
+                SetSerializedRefs(camProbe, so =>
+                {
+                    so.FindProperty("lookAheadHoldDelay").floatValue = 0.18f;
+                    so.FindProperty("lookAheadSmoothTime").floatValue = 0.20f;
+                    so.FindProperty("viewportDivisor").floatValue = 3.6f;
+                });
+                if (camProbe.TryGetComponent<Unity.Cinemachine.CinemachinePositionComposer>(out var composer))
+                {
+                    SetSerializedRefs(composer, so =>
+                    {
+                        so.FindProperty("Damping").vector3Value = new Vector3(0.18f, 0.22f, 0f);
+                        var dz = so.FindProperty("Composition.DeadZone.Size");
+                        if (dz != null) dz.vector2Value = new Vector2(0.04f, 0.14f);
+                    });
+                }
+            }
+
+            var sceneMotor = UnityEngine.Object.FindAnyObjectByType<BambooProbeMotor>();
+            if (sceneMotor != null)
+            {
+                var mods = new List<PropertyModification>(PrefabUtility.GetPropertyModifications(sceneMotor) ?? Array.Empty<PropertyModification>());
+                mods.RemoveAll(m => m.propertyPath == "holdThreshold" || m.propertyPath == "extensionHeight" || m.propertyPath == "minimumAscentSpeed");
+                PrefabUtility.SetPropertyModifications(sceneMotor, mods.ToArray());
+                EditorUtility.SetDirty(sceneMotor);
+            }
+
+            AssetDatabase.SaveAssets();
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+            Debug.Log("[HuyenLo Sync] Refinements applied cleanly.");
         }
 
         private static void SetSerializedRefs(UnityEngine.Object obj, Action<SerializedObject> setter)

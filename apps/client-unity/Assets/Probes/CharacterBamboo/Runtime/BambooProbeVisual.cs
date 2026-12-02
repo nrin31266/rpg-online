@@ -102,11 +102,28 @@ namespace HuyenLo.Probes
             if (dead)
             {
                 float lift = DeathLift(deathAge);
-                bool landed = deathAge >= 7f / 30 && lift == 0;
-                Phase = landed ? "DeadHold" : "Dead"; SamplePose(21);
-                visualRoot.localPosition = Vector3.up * lift;
-                if (landed)
-                    foreach (var layer in layers) layer.color = new Color(1, 1, 1, .65f + .1f * Mathf.Sin((deathAge - .5f) * Mathf.PI * 4));
+                bool landed = deathAge >= 7f / 30f && lift == 0f;
+                Phase = landed ? "DeadHold" : "Dead";
+                if (landed && appearances != null && appearances.deathBlinkOpen != null)
+                {
+                    visualRoot.localPosition = Vector3.zero;
+                    float holdAge = Mathf.Max(0f, deathAge - 0.5f);
+                    float cycle = Mathf.Repeat(holdAge, 2.6f);
+                    bool eyesClosed = cycle >= 2.42f && appearances.deathBlinkClosed != null;
+                    body.sprite = eyesClosed ? appearances.deathBlinkClosed : appearances.deathBlinkOpen;
+                    body.transform.localPosition = Position(Vector2.zero, body.sprite);
+                    head.sprite = null;
+                    front.sprite = null;
+                    weapon.sprite = null;
+                    if (actionWeapon != null) actionWeapon.sprite = null;
+                    if (weaponHand != null) weaponHand.sprite = null;
+                    CurrentPose = -1;
+                }
+                else
+                {
+                    SamplePose(21);
+                    visualRoot.localPosition = Vector3.up * lift;
+                }
                 visualRoot.localScale = new Vector3(motor.Facing, 1, 1);
                 return;
             }

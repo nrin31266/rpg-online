@@ -156,9 +156,9 @@ namespace HuyenLo.Probes
             if (level < 1 || level > 20) throw new ArgumentOutOfRangeException(nameof(level));
             float x=level-5;
             return new BambooProbeCombatDefinition.Fighter {
-                id=label,level=level,hp=Round(level<=5 ? 40+1.04f*level*level*level : 170+50*x+2.1f*x*x),
-                attack=Round(6+1.5f*level+.06f*level*level),defense=Round(2+.8f*level),accuracy=60+4*level,evasion=20+2*level,
-                speed=movement.speed,melee=movement.melee,ranged=movement.ranged,interval=movement.interval,rangedHit=movement.rangedHit
+                id=label,level=level,hp=Round(level<=5 ? 40+1.15f*level*level*level : 185+58*x+2.65f*x*x),
+                attack=Round(10+2.5f*level+.10f*level*level),defense=Round(2+.8f*level),accuracy=60+4*level,evasion=20+2*level,
+                speed=movement.speed,melee=movement.melee,ranged=movement.ranged,interval=Mathf.Min(movement.interval,2.1f),rangedHit=movement.rangedHit
             };
         }
         private static int Round(float value) => Mathf.FloorToInt(value+.5f);
@@ -206,7 +206,8 @@ namespace HuyenLo.Probes
                 for (int i = 0; i < mobs.Length; i++)
                     if (mobs[i].hp > 0 && (pass == 0 ? SkillEligible(i, mobs[i].life, PlayerCenter, skill) : SkillApproach(mobs[i], skill)))
                     {
-                        float d = Vector2.Distance(PlayerCenter, Center(mobs[i]));
+                        Vector2 delta = Center(mobs[i]) - PlayerCenter;
+                        float d = Mathf.Max(Mathf.Abs(delta.x), Mathf.Abs(delta.y));
                         if (d < distance) { mobIndex = i; distance = d; }
                     }
             return mobIndex >= 0;
@@ -241,7 +242,8 @@ namespace HuyenLo.Probes
             {
                 if (TryGetNearestAutoMob(out int nearestMob, out float nearestDist) && nearestMob != focus)
                 {
-                    float curDist = Vector2.Distance(PlayerCenter, Center(mobs[focus]));
+                    Vector2 delta = Center(mobs[focus]) - PlayerCenter;
+                    float curDist = Mathf.Max(Mathf.Abs(delta.x), Mathf.Abs(delta.y));
                     if (nearestDist + 0.25f < curDist)
                         Select(nearestMob, FocusMode.Auto);
                 }

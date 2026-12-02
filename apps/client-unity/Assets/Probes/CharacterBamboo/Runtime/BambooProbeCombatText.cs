@@ -27,16 +27,18 @@ namespace HuyenLo.Probes
             {
                 content.text = text;
                 Vector2 sz = style.CalcSize(content);
-                float iconSize = Mathf.Round(style.fontSize * 1.05f);
-                float gap = 4f;
-                float totalW = iconSize + gap + sz.x;
-                float startX = p.x - totalW * 0.5f;
-                var iconRect = new Rect(startX, baseY + (drawHeight - iconSize) * 0.5f, iconSize, iconSize);
                 Rect tr = icon.textureRect;
+                float aspect = tr.height > 0f ? tr.width / tr.height : 1f;
+                float iconH = Mathf.Round(style.fontSize * 1.05f);
+                float iconW = Mathf.Round(iconH * aspect);
+                float gap = 4f;
+                float totalW = iconW + gap + sz.x;
+                float startX = p.x - totalW * 0.5f;
+                var iconRect = new Rect(startX, baseY + (drawHeight - iconH) * 0.5f, iconW, iconH);
                 var uv = new Rect(tr.x / icon.texture.width, tr.y / icon.texture.height,
                     tr.width / icon.texture.width, tr.height / icon.texture.height);
                 GUI.DrawTextureWithTexCoords(iconRect, icon.texture, uv);
-                textRect = new Rect(startX + iconSize + gap, baseY, sz.x + 8f, drawHeight);
+                textRect = new Rect(startX + iconW + gap, baseY, sz.x + 8f, drawHeight);
             }
             else
             {

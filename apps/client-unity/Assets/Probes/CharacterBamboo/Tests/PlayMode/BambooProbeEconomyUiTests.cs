@@ -1042,6 +1042,72 @@ namespace HuyenLo.ProbeTests
             }
         }
 
+        [UnityTest]
+        public IEnumerator DeathBlinkAndDeathModalSupportReviveObserveAndSafeReturn()
+        {
+            combat.CombatEnabled = true;
+            motor.PlaceOnGround(new Vector2(36f, 2.3f));
+            yield return null;
+
+            int initialUsedSlots = economy.Bag.UsedSlots;
+            int initialScrolls = economy.CountItem("util_hoi_sinh_phu");
+            Assert.Greater(initialScrolls, 0, "Starter kit must include Hồi Sinh Phù for in-place revive verification.");
+            Assert.IsNotNull(visual.Appearances.deathBlinkOpen, "BambooProbeAppearances.deathBlinkOpen must be wired.");
+            Assert.IsNotNull(visual.Appearances.deathBlinkClosed, "BambooProbeAppearances.deathBlinkClosed must be wired.");
+
+            // Kill player cleanly and advance combat clock past DeathLift (> 0.50s)
+            combat.SetPlayerHpMpForProbe(0, 0);
+            combat.Step(0.55f);
+            yield return null;
+
+            Assert.AreEqual("DeadHold", visual.Phase);
+            var bodyRenderer = visual.GetComponentsInChildren<SpriteRenderer>(true).First(sr => sr.gameObject.name.Contains("Body") || sr.sprite == visual.Appearances.deathBlinkOpen || sr.sprite == visual.Appearances.deathBlinkClosed);
+            Assert.AreEqual(visual.Appearances.deathBlinkOpen, bodyRenderer.sprite);
+            Assert.AreEqual(1f, bodyRenderer.color.a, 0.001f, "DeadHold must not alpha-blink");
+
+            // Modal auto-opens with 3 NSO-style actions
+            Assert.AreEqual(ArenaModalKind.Death, uiRouter.TopModal);
+            Assert.IsNotNull(uiRouter.DeathWindow);
+            var observeBtn = uiRouter.DeathWindow.GetComponentsInChildren<Button>(true).First(b => b.name == "DeathAction_2");
+            observeBtn.onClick.Invoke();
+            yield return null;
+
+            Assert.IsTrue(uiRouter.IsDeathObserving);
+            Assert.AreEqual(ArenaModalKind.None, uiRouter.TopModal);
+            var reopenBtn = uiRouter.DeathWindow.GetComponentsInChildren<Button>(true).First(b => b.name == "ObserveReopenBtn");
+            Assert.IsTrue(reopenBtn.gameObject.activeInHierarchy);
+
+            reopenBtn.onClick.Invoke();
+            yield return null;
+            Assert.IsFalse(uiRouter.IsDeathObserving);
+            Assert.AreEqual(ArenaModalKind.Death, uiRouter.TopModal);
+
+            // Revive in place using Hồi Sinh Phù
+            var reviveBtn = uiRouter.DeathWindow.GetComponentsInChildren<Button>(true).First(b => b.name == "DeathAction_0");
+            reviveBtn.onClick.Invoke();
+            yield return null;
+
+            Assert.Greater(combat.PlayerHP, 0);
+            Assert.AreEqual(ArenaModalKind.None, uiRouter.TopModal);
+            Assert.AreEqual(initialScrolls - 1, economy.CountItem("util_hoi_sinh_phu"));
+
+            // Kill again and return to safe village spawn
+            combat.SetPlayerHpMpForProbe(0, 0);
+            combat.Step(0.55f);
+            yield return null;
+            Assert.AreEqual(ArenaModalKind.Death, uiRouter.TopModal);
+
+            var returnBtn = uiRouter.DeathWindow.GetComponentsInChildren<Button>(true).First(b => b.name == "DeathAction_1");
+            returnBtn.onClick.Invoke();
+            yield return null;
+
+            Assert.AreEqual(combat.MaxHP, combat.PlayerHP);
+            Assert.AreEqual(combat.MaxMP, combat.PlayerMP);
+            Assert.AreEqual(ArenaModalKind.None, uiRouter.TopModal);
+            Assert.Less(Vector2.Distance(motor.Position, motor.SpawnPosition), 0.35f);
+            Assert.AreEqual(initialUsedSlots, economy.Bag.UsedSlots, "Safe return must preserve inventory");
+        }
+
         [TearDown]
         public void TearDown()
         {

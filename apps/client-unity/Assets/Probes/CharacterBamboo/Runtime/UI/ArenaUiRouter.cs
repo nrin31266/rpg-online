@@ -25,7 +25,8 @@ namespace HuyenLo.Probes.UI
         Enhance = 4,
         Transfer = 5,
         Storage = 6,
-        UtilityPopover = 7
+        UtilityPopover = 7,
+        Death = 8
     }
 
     public sealed class ArenaUiRouter : MonoBehaviour
@@ -40,6 +41,7 @@ namespace HuyenLo.Probes.UI
         [SerializeField] private ArenaTransferWindow transferWindow;
         [SerializeField] private ArenaStorageWindow storageWindow;
         [SerializeField] private ArenaUtilityPopovers utilityPopovers;
+        [SerializeField] private ArenaDeathModalWindow deathWindow;
         [SerializeField] private ArenaDevPanelView devPanel;
 
         [Header("Toast Banner")]
@@ -71,8 +73,12 @@ namespace HuyenLo.Probes.UI
         private Action entryClosed;
         private GameObject entryReturnSelection;
         private bool npcFocusExplicit;
+        private bool deathObserving;
+        private bool deathModalTriggered;
 
         public bool HasEntryPrompt => entryRoot != null && entryRoot.gameObject.activeSelf;
+        public bool IsDeathObserving => deathObserving;
+        public ArenaDeathModalWindow DeathWindow => deathWindow;
 
         public ArenaUiTheme Theme => theme;
         public ArenaHudView HudView => hudView;
@@ -129,6 +135,7 @@ namespace HuyenLo.Probes.UI
             if (enhanceWindow != null && enhanceWindow.gameObject.activeSelf) enhanceWindow.Refresh();
             if (transferWindow != null && transferWindow.gameObject.activeSelf) transferWindow.Refresh();
             if (storageWindow != null && storageWindow.gameObject.activeSelf) storageWindow.Refresh();
+            if (deathWindow != null && deathWindow.gameObject.activeSelf) deathWindow.Refresh(deathObserving);
             if (devPanel != null && devPanel.IsOpen) devPanel.Refresh();
             if (hudView != null) hudView.Refresh();
         }
@@ -137,6 +144,7 @@ namespace HuyenLo.Probes.UI
         {
             UpdateToast();
             UpdateUnifiedAutoFocus();
+            UpdateDeathFlow();
 
             // Prevent UGUI button click on HUD from leaving EventSystem selection stuck on a button.
             if (!HasBlockingModal && !IsTextInputFocused && EventSystem.current != null && EventSystem.current.currentSelectedGameObject != null)
@@ -159,6 +167,7 @@ namespace HuyenLo.Probes.UI
             ArenaModalKind.Transfer => transferWindow?.transform,
             ArenaModalKind.Storage => storageWindow?.transform,
             ArenaModalKind.UtilityPopover => utilityPopovers?.transform,
+            ArenaModalKind.Death => deathWindow?.transform,
             _ => null
         };
 
@@ -358,6 +367,7 @@ namespace HuyenLo.Probes.UI
                     break;
                 }
                 case ArenaModalKind.NpcDialogue:
+                case ArenaModalKind.Death:
                     foreach (var c in candidates)
                         if (IsUsable(c) && c is Button && !c.name.StartsWith("Close"))
                             return c;
@@ -417,7 +427,7 @@ namespace HuyenLo.Probes.UI
                 best = candidate;
                 bestScore = score;
             }
-            if (best == null && direction.x != 0f && current.name.StartsWith("NpcAction_") && current.transform.parent != null)
+            if (best == null && direction.x != 0f && (current.name.StartsWith("NpcAction_") || current.name.StartsWith("DeathAction_")) && current.transform.parent != null)
             {
                 var siblingActions = new List<Selectable>();
                 for (int i = 0; i < current.transform.parent.childCount; i++)
@@ -1024,6 +1034,11 @@ namespace HuyenLo.Probes.UI
                 MarkGameplayInputConsumed();
                 return true;
             }
+            if (TopModal == ArenaModalKind.Death)
+            {
+                EnterDeathObserveMode();
+                return true;
+            }
             if (HasBlockingModal)
             {
                 CloseTopModal();
@@ -1035,7 +1050,112 @@ namespace HuyenLo.Probes.UI
                 MarkGameplayInputConsumed();
                 return true;
             }
+            if (deathObserving && combat != null && combat.CombatEnabled && combat.PlayerHP <= 0)
+            {
+                ReopenDeathModalFromObserve();
+                return true;
+            }
             return false;
+        }
+
+        private ArenaDeathModalWindow EnsureDeathWindow()
+        {
+            if (deathWindow != null) return deathWindow;
+            var go = new GameObject("DeathModal", typeof(RectTransform), typeof(ArenaDeathModalWindow));
+            var rect = (RectTransform)go.transform;
+            rect.SetParent(transform, false);
+            ArenaUiStyle.Stretch(rect);
+            deathWindow = go.GetComponent<ArenaDeathModalWindow>();
+            return deathWindow;
+        }
+
+        private void UpdateDeathFlow()
+        {
+            bool playerDead = combat != null && combat.CombatEnabled && combat.PlayerHP <= 0;
+            if (!playerDead)
+            {
+                if (deathModalTriggered || deathObserving || TopModal == ArenaModalKind.Death ||
+                    (deathWindow != null && deathWindow.gameObject.activeSelf))
+                {
+                    deathModalTriggered = false;
+                    deathObserving = false;
+                    if (TopModal == ArenaModalKind.Death)
+                    {
+                        modalStack.Clear();
+                        modalSelections.Clear();
+                    }
+                    RefreshModalVisibility();
+                    UpdateNavigationFrame();
+                }
+                return;
+            }
+
+            if (!deathModalTriggered)
+            {
+                float deathAge = combat.Clock - combat.PlayerDeathAt;
+                if (deathAge >= 0.45f)
+                {
+                    deathModalTriggered = true;
+                    OpenDeathModal();
+                }
+            }
+        }
+
+        public void OpenDeathModal()
+        {
+            if (combat == null || !combat.CombatEnabled || combat.PlayerHP > 0) return;
+            deathObserving = false;
+            deathModalTriggered = true;
+            CloseEntry();
+            modalStack.Clear();
+            modalSelections.Clear();
+            modalStack.Add(ArenaModalKind.Death);
+            var win = EnsureDeathWindow();
+            RefreshModalVisibility();
+            win.Open(observing: false);
+            SelectInitialModalControl();
+            MarkGameplayInputConsumed();
+        }
+
+        public void EnterDeathObserveMode()
+        {
+            deathObserving = true;
+            deathModalTriggered = true;
+            CloseEntry();
+            modalStack.Clear();
+            modalSelections.Clear();
+            if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
+            var win = EnsureDeathWindow();
+            RefreshModalVisibility();
+            win.SetObserving(true);
+            UpdateNavigationFrame();
+            MarkGameplayInputConsumed();
+        }
+
+        public void ReopenDeathModalFromObserve()
+        {
+            if (combat == null || !combat.CombatEnabled || combat.PlayerHP > 0) return;
+            OpenDeathModal();
+        }
+
+        public void ReviveAtPlaceFromDeath()
+        {
+            if (economy == null) return;
+            var res = economy.TryReviveWithScroll();
+            ShowToast(res);
+            if (res.ok) UpdateDeathFlow();
+        }
+
+        public void ReturnToSafeSpawnFromDeath()
+        {
+            if (combat == null) return;
+            var motor = combat.GetComponent<BambooProbeMotor>();
+            Vector2 safeSpawn = motor != null ? motor.SpawnPosition : new Vector2(12f, 2.3f);
+            combat.ReturnPlayerToSafeSpawn(safeSpawn);
+            var vcam = FindAnyObjectByType<Unity.Cinemachine.CinemachineCamera>();
+            if (vcam != null) vcam.PreviousStateIsValid = false;
+            UpdateDeathFlow();
+            ShowToast(true, "Đã quay về điểm an toàn");
         }
 
         private void SyncBottomHudVisibility()
@@ -1056,6 +1176,7 @@ namespace HuyenLo.Probes.UI
             if (transferWindow != null) transferWindow.gameObject.SetActive(top == ArenaModalKind.Transfer);
             if (storageWindow != null) storageWindow.gameObject.SetActive(top == ArenaModalKind.Storage);
             if (utilityPopovers != null) utilityPopovers.gameObject.SetActive(top == ArenaModalKind.UtilityPopover);
+            if (deathWindow != null) deathWindow.gameObject.SetActive(top == ArenaModalKind.Death || (deathObserving && top == ArenaModalKind.None));
             SyncBottomHudVisibility();
         }
     }

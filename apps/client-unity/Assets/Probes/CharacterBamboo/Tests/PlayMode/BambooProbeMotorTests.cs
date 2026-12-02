@@ -71,8 +71,8 @@ namespace HuyenLo.ProbeTests
             }
         }
 
-        private void Intent(BambooProbeMotor actor, bool press = false, bool held = false, bool release = false, float move = 0)
-            => actor.SubmitIntent(move, press, held, release);
+        private void Intent(BambooProbeMotor actor, bool press = false, bool held = false, bool release = false, float move = 0, bool sink = false)
+            => actor.SubmitIntent(move, press, held, release, sink);
 
         private float JumpApex(BambooProbeMotor actor, int holdTicks, int secondPress = -1)
         {
@@ -89,21 +89,22 @@ namespace HuyenLo.ProbeTests
         }
 
         [Test]
-        public void TapAndBriefHoldHaveSameApexAndNoAutoJump()
+        public void TapAndFullHoldScaleSmoothlyWithNoAutoRejump()
         {
             Floor();
             var actor = Actor(new Vector2(0, .05f));
             Tick(10);
             float tap = JumpApex(actor, 2);
             Assert.That(actor.JumpCount, Is.EqualTo(1));
-            Assert.That(actor.ExtensionCount, Is.Zero);
+            Assert.That(tap, Is.InRange(1.8f, 2.5f));
             Assert.That(actor.Grounded, Is.True);
+
             actor.ResetProbe(new Vector2(0, .05f));
             Tick(10);
-            float shortHold = JumpApex(actor, 7);
-            Assert.That(shortHold, Is.EqualTo(tap).Within(.01f));
-            Assert.That(shortHold, Is.InRange(1.8f, 2.2f));
-            Assert.That(actor.ExtensionCount, Is.Zero);
+            float hold = JumpApex(actor, 40);
+            Assert.That(hold, Is.InRange(2.8f, 3.4f));
+            Assert.That(hold, Is.GreaterThan(tap + 0.45f));
+
             actor.ResetProbe(new Vector2(0, .05f));
             Tick(10);
             JumpApex(actor, 200);
@@ -111,7 +112,8 @@ namespace HuyenLo.ProbeTests
             Assert.That(actor.JumpCount, Is.EqualTo(1), "Held Up must not restart after landing");
         }
 
-        [Test] public void GroundPlacementUsesOwnSceneAndTwoStageBoostRampsWithoutExtraLaunch()
+        [Test]
+        public void GroundPlacementUsesOwnSceneAndAscentDeceleratesSmoothlyWithoutSecondKick()
         {
             var floor = Floor(); floor.gameObject.AddComponent<BambooProbeSurface>();
             var actor = Actor(new Vector2(0, 5));
@@ -120,49 +122,18 @@ namespace HuyenLo.ProbeTests
             Assert.That(actor.Position.y, Is.EqualTo(.005f).Within(.001f));
             Assert.That(actor.Velocity, Is.EqualTo(Vector2.zero));
             for (int i = 0; i < 3; i++) { Tick(); Assert.That(actor.Grounded, Is.True, "Placed support must survive contact warmup"); }
-            Intent(actor, press: true, held: true); Tick(10);
-            Assert.That(actor.ExtensionCount, Is.Zero);
-            float before = actor.Velocity.y;
+            Intent(actor, press: true, held: true);
             Tick();
-            Assert.That(actor.ExtensionCount, Is.EqualTo(1));
-            Assert.That(actor.Velocity.y - before, Is.InRange(0, 1.5f), "No full velocity kick at Stage2 start");
-            Tick(3); Assert.That(actor.JumpCount, Is.EqualTo(1));
-            Assert.That(actor.ExtensionCount, Is.EqualTo(1));
-        }
-
-        [Test]
-        public void HoldAndRelaxedSecondPressShareOneExtension()
-        {
-            Floor();
-            var actor = Actor(new Vector2(0, .05f));
-            Tick(10);
-            float hold = JumpApex(actor, 200);
-            Assert.That(actor.ExtensionCount, Is.EqualTo(1));
-            Assert.That(hold, Is.InRange(2.8f, 3.5f));
-            actor.ResetProbe(new Vector2(0, .05f));
-            Tick(10);
-            float second = JumpApex(actor, 2, 16);
-            Assert.That(actor.ExtensionCount, Is.EqualTo(1));
-            Assert.That(second, Is.EqualTo(hold).Within(.2f));
-        }
-
-        [Test]
-        public void EarlySecondPressAndHoldAddTheSameModestJumpHeight()
-        {
-            Floor();
-            var actor = Actor(new Vector2(0, .05f));
-            Tick(10);
-            float hold = JumpApex(actor, 200);
-            foreach (int secondPress in new[] { 2, 5, 8, 12, 16 })
+            float prevY = actor.Velocity.y;
+            for (int i = 0; i < 20; i++)
             {
-                actor.ResetProbe(new Vector2(0, .05f));
-                Tick(10);
-                float apex = JumpApex(actor, 1, secondPress);
-                TestContext.WriteLine("Hold apex " + hold + ", second press tick " + secondPress + " apex " + apex);
-                Assert.That(actor.JumpCount, Is.EqualTo(1));
-                Assert.That(actor.ExtensionCount, Is.EqualTo(1));
-                Assert.That(apex, Is.EqualTo(hold).Within(.1f), "Second press tick " + secondPress);
+                Intent(actor, held: true);
+                Tick();
+                Assert.That(actor.Velocity.y, Is.LessThan(prevY), "Ascent must slow smoothly without mid-air velocity spikes");
+                prevY = actor.Velocity.y;
+                if (prevY <= 0f) break;
             }
+            Assert.That(actor.JumpCount, Is.EqualTo(1));
         }
 
         [Test]
@@ -170,6 +141,9 @@ namespace HuyenLo.ProbeTests
         {
             Floor();
             var actor = Actor(new Vector2(0, .05f));
+            Tick(10);
+            float hold = JumpApex(actor, 40);
+            actor.ResetProbe(new Vector2(0, .05f));
             Tick(10);
             float apex = 0;
             for (int i = 0; i < 75; i++)
@@ -179,8 +153,7 @@ namespace HuyenLo.ProbeTests
                 apex = Mathf.Max(apex, actor.transform.position.y);
             }
             Assert.That(actor.JumpCount, Is.EqualTo(1));
-            Assert.That(actor.ExtensionCount, Is.EqualTo(1));
-            Assert.That(apex, Is.InRange(2.8f, 3.5f));
+            Assert.That(apex, Is.LessThanOrEqualTo(hold + 0.05f));
         }
 
         [TestCase(-1.12f)]
@@ -212,87 +185,17 @@ namespace HuyenLo.ProbeTests
         }
 
         [Test]
-        public void HoldThenSecondPressCannotBoostAgain()
+        public void LandingRearmsNextJump()
         {
             Floor();
             var actor = Actor(new Vector2(0, .05f));
             Tick(10);
-            Intent(actor, press: true, held: true);
-            Tick(19);
-            Assert.That(actor.ExtensionCount, Is.EqualTo(1));
-            Intent(actor, release: true);
-            Tick();
-            float before = actor.Velocity.y;
-            Intent(actor, press: true, held: true);
-            Tick();
-            Assert.That(actor.Velocity.y, Is.LessThan(before));
-            Assert.That(actor.ExtensionCount, Is.EqualTo(1));
-        }
-
-        [TestCase(20)]
-        [TestCase(30)]
-        public void NearApexOrFallingPressCannotExtend(int tick)
-        {
-            Floor();
-            var actor = Actor(new Vector2(0, .05f));
-            Tick(10);
-            JumpApex(actor, 2, tick);
-            Assert.That(actor.JumpCount, Is.EqualTo(1));
-            Assert.That(actor.ExtensionCount, Is.Zero);
-        }
-
-        [Test]
-        public void ClosedWindowStaysClosedAfterExternalUpwardVelocity()
-        {
-            Floor();
-            var actor = Actor(new Vector2(0, .05f));
-            Tick(10);
-            Intent(actor, press: true, held: true);
-            Tick(2);
-            Intent(actor, release: true);
-            Tick(20);
-            Assert.That(actor.ExtensionWindowOpen, Is.False);
-            actor.GetComponent<Rigidbody2D>().linearVelocity = Vector2.up * 4;
-            Intent(actor, press: true, held: true);
-            Tick();
-            Assert.That(actor.ExtensionCount, Is.Zero);
-            Assert.That(actor.Velocity.y, Is.LessThan(4));
-        }
-
-        [Test]
-        public void LandingRearmsNextJumpButFocusCancelClosesCurrentExtension()
-        {
-            Floor();
-            var actor = Actor(new Vector2(0, .05f));
-            Tick(10);
-            JumpApex(actor, 200);
+            JumpApex(actor, 40);
             Assert.That(actor.Grounded, Is.True);
             Intent(actor, release: true);
             Tick();
-            JumpApex(actor, 200);
+            JumpApex(actor, 40);
             Assert.That(actor.JumpCount, Is.EqualTo(2));
-            Assert.That(actor.ExtensionCount, Is.EqualTo(2));
-            Intent(actor, release: true);
-            Tick();
-            Intent(actor, press: true, held: true);
-            Tick(5);
-            actor.ClearInput();
-            Intent(actor, press: true, held: true);
-            Tick(15);
-            Assert.That(actor.ExtensionCount, Is.EqualTo(2));
-        }
-
-        [Test]
-        public void CeilingClosesExtension()
-        {
-            Floor();
-            Floor(2.2f).transform.position += Vector3.up * .2f;
-            var actor = Actor(new Vector2(0, .05f));
-            Tick(10);
-            Intent(actor, press: true, held: true);
-            Tick(20);
-            Assert.That(actor.ExtensionCount, Is.Zero);
-            Assert.That(actor.ExtensionWindowOpen, Is.False);
         }
 
         [Test]
@@ -318,14 +221,13 @@ namespace HuyenLo.ProbeTests
         }
 
         [Test]
-        public void PassingUpThroughOneWayDoesNotCloseExtension()
+        public void PassingUpThroughOneWayReachesUpperDeck()
         {
             Floor();
             Floor(2.2f, true);
             var actor = Actor(new Vector2(0, .05f));
             Tick(10);
-            JumpApex(actor, 200);
-            Assert.That(actor.ExtensionCount, Is.EqualTo(1));
+            JumpApex(actor, 40);
             Assert.That(actor.transform.position.y, Is.EqualTo(2.2f).Within(.03f));
         }
 
@@ -365,7 +267,7 @@ namespace HuyenLo.ProbeTests
         }
 
         [Test]
-        public void CoyoteAndLandingBufferStartOnlyStageOne()
+        public void CoyoteAndLandingBufferTriggerJumpCleanly()
         {
             var floor = Floor();
             var actor = Actor(new Vector2(0, .05f));
@@ -375,44 +277,82 @@ namespace HuyenLo.ProbeTests
             Intent(actor, press: true, held: true);
             Tick();
             Assert.That(actor.JumpCount, Is.EqualTo(1));
-            Assert.That(actor.ExtensionCount, Is.Zero);
             floor.enabled = true;
             actor.ResetProbe(new Vector2(0, .4f));
             actor.GetComponent<Rigidbody2D>().linearVelocity = Vector2.down * 5;
             Intent(actor, press: true, held: true);
             Tick(6);
             Assert.That(actor.JumpCount, Is.EqualTo(1), "Buffered edge should start once at landing");
-            Assert.That(actor.ExtensionCount, Is.Zero, "Hold clock starts at accepted launch");
         }
 
         [Test]
-        public void AirSteeringReversesPromptlyAndReleaseDoesNotGlide()
+        public void AirSteeringReversesCleanlyAndGlidesGentlyOnRelease()
         {
             var actor = Actor(new Vector2(0, 10));
             Intent(actor, move: 1);
             Tick(4);
             Assert.That(actor.Velocity.x, Is.EqualTo(4.5f).Within(.01f));
             Intent(actor, move: -1);
-            Tick(4);
+            Tick(6);
             Assert.That(actor.Velocity.x, Is.EqualTo(-4.5f).Within(.01f));
             Intent(actor);
-            float releaseX = actor.transform.position.x;
             Tick(2);
+            Assert.That(Mathf.Abs(actor.Velocity.x), Is.InRange(2.0f, 3.2f));
+            Tick(6);
             Assert.That(actor.Velocity.x, Is.Zero.Within(.01f));
-            Assert.That(Mathf.Abs(actor.transform.position.x - releaseX), Is.LessThan(.05f));
         }
 
         [Test]
-        public void GravityIsContinuousAcrossJumpApex()
+        public void ApexHangSoftensGravityAndFallIsSnappierThanAscent()
         {
-            var actor = Actor(new Vector2(0, 10));
+            Floor();
+            var actor = Actor(new Vector2(0, .05f));
+            Tick(10);
+            Intent(actor, press: true, held: true);
+            Tick();
+            Intent(actor, held: true);
+            float highAscentBefore = actor.Velocity.y;
+            actor.Step(Dt);
+            float ascentGravity = highAscentBefore - actor.Velocity.y;
+
             var body = actor.GetComponent<Rigidbody2D>();
-            body.linearVelocity = new Vector2(0, .2f);
+            body.linearVelocity = new Vector2(0, 1.0f);
             actor.Step(Dt);
-            float ascentGravity = .2f - actor.Velocity.y;
-            body.linearVelocity = new Vector2(0, -.2f);
+            float apexGravity = 1.0f - actor.Velocity.y;
+
+            body.linearVelocity = new Vector2(0, -4.0f);
             actor.Step(Dt);
-            Assert.That(-.2f - actor.Velocity.y, Is.EqualTo(ascentGravity).Within(.001f));
+            float fallGravity = -4.0f - actor.Velocity.y;
+
+            Assert.That(apexGravity, Is.LessThan(ascentGravity));
+            Assert.That(fallGravity, Is.GreaterThan(ascentGravity));
+        }
+
+        [Test]
+        public void WaterSurfaceHoldsBeforeSinkAndDownKeySinksImmediately()
+        {
+            Floor(-1.5f);
+            var waterGo = Object("Water", new Vector2(0, 0f));
+            var waterCol = waterGo.AddComponent<BoxCollider2D>();
+            waterCol.size = new Vector2(12f, 0.2f);
+            var surface = waterGo.AddComponent<BambooProbeSurface>();
+            typeof(BambooProbeSurface).GetField("water", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)
+                ?.SetValue(surface, true);
+
+            var actor = Actor(new Vector2(0, .2f));
+            Tick(10);
+            Assert.That(actor.Grounded, Is.True, "Water surface holds up to 0.40s grace");
+            Tick(18);
+            Assert.That(actor.Grounded, Is.False, "Standing still >= 0.40s sinks through water plane");
+            Assert.That(actor.Submerged, Is.True);
+
+            actor.ResetProbe(new Vector2(0, .2f));
+            Tick(10);
+            Assert.That(actor.Grounded, Is.True);
+            Intent(actor, sink: true);
+            Tick(2);
+            Assert.That(actor.Grounded, Is.False, "Holding Down/S sinks immediately on water");
+            Assert.That(actor.Submerged, Is.True);
         }
 
         [Test]

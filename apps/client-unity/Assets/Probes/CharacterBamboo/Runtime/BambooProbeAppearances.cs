@@ -41,5 +41,6 @@ namespace HuyenLo.Probes
         public Head[] heads;
         public Outfit[] outfits;
         public Sprite sword, bow;
+        public Sprite deathBlinkOpen, deathBlinkClosed;
     }
 }

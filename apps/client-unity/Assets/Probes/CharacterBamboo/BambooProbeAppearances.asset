@@ -1384,3 +1384,5 @@ MonoBehaviour:
       hand: 0
   sword: {fileID: 548870133, guid: 9505096cb63ebbdde91b98bbcf46f4f9, type: 3}
   bow: {fileID: 981094788, guid: 9505096cb63ebbdde91b98bbcf46f4f9, type: 3}
+  deathBlinkOpen: {fileID: 21300000, guid: 9ac41267a5c0178c99c77a3c938bd34d, type: 3}
+  deathBlinkClosed: {fileID: 21300000, guid: 86c4f50a7981a2ee9bc7838c549774c2, type: 3}

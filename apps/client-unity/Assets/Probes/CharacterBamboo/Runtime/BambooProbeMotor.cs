@@ -10,14 +10,18 @@ namespace HuyenLo.Probes
         [SerializeField] private float moveSpeed = 4.5f;
         [SerializeField] private float groundAcceleration = 125f;
         [SerializeField] private float groundDeceleration = 150f;
-        [SerializeField] private float airAcceleration = 125f;
-        [SerializeField] private float airDeceleration = 150f;
-        [SerializeField] private float launchSpeed = 10f;
-        [SerializeField] private float gravity = 24f;
-        [SerializeField] private float terminalSpeed = 18f;
-        [SerializeField] private float holdThreshold = .20f;
-        [SerializeField] private float extensionHeight = 1.2f;
-        [SerializeField] private float minimumAscentSpeed = 1.25f;
+        [SerializeField] private float airAcceleration = 95f;
+        [SerializeField] private float airDeceleration = 45f;
+        [SerializeField] private float launchSpeed = 12.4f;
+        [SerializeField] private float gravity = 25f;
+        [SerializeField] private float terminalSpeed = 19f;
+        [SerializeField] private float apexVelocityThreshold = 2.2f;
+        [SerializeField] private float apexGravityMultiplier = 0.72f;
+        [SerializeField] private float lowJumpGravityMultiplier = 1.55f;
+        [SerializeField] private float fallGravityMultiplier = 1.22f;
+        [SerializeField] private float waterSurfaceGrace = 0.40f;
+        [SerializeField] private float waterFallGravityMultiplier = 0.58f;
+        [SerializeField] private float waterTerminalSpeed = 6.5f;
         [SerializeField] private float coyoteTime = .10f;
         [SerializeField] private float jumpBufferTime = .12f;
         [SerializeField, Range(1, 3)] private float debugRunSpeed = 1.5f;
@@ -29,23 +33,23 @@ namespace HuyenLo.Probes
         private readonly Collider2D[] waterOverlaps = new Collider2D[8];
         private Collider2D support;
         private float clock, lastSupportTime = float.NegativeInfinity;
-        private float bufferedUntil = float.NegativeInfinity, jumpStarted;
+        private float bufferedUntil = float.NegativeInfinity;
         private float axis;
-        private bool pressed, released, held, heldFromStart, jumpActive;
+        private bool pressed, released, held, sinkHeld, jumpActive;
         private Vector2 spawn;
-        private float extensionLeft, waterIdleTime;
+        private float waterIdleTime;
         private readonly System.Collections.Generic.List<Collider2D> ignoredWater = new();
 
         public bool Grounded { get; private set; }
-        public bool ExtensionConsumed { get; private set; }
-        public bool ExtensionWindowOpen { get; private set; }
+        public bool Submerged { get; private set; }
+        public bool AtApex => !Grounded && Mathf.Abs(body.linearVelocity.y) <= apexVelocityThreshold;
         public int JumpCount { get; private set; }
-        public int ExtensionCount { get; private set; }
         public int Facing { get; private set; } = 1;
         private BambooProbeCombatSession combat;
         public void FaceAction(int direction)
         {Facing=direction<0?-1:1;if(Grounded)body.linearVelocity=new Vector2(0,body.linearVelocity.y);}
         public Vector2 Position => body.position;
+        public Vector2 SpawnPosition => spawn;
         public Vector2 Velocity => body.linearVelocity;
         public float DebugRunSpeed { get => debugRunSpeed; set => debugRunSpeed = Mathf.Clamp(value, 1, 3); }
         public float EquipmentMoveSpeedMultiplier { get; set; } = 1f;
@@ -61,7 +65,7 @@ namespace HuyenLo.Probes
 
         private void Start() { PlaceOnGround(body.position); spawn = body.position; }
 
-        public bool PlaceOnGround(Vector2 position, int facing = 0)
+        public bool PlaceOnGround(Vector2 position, int facing = 0, bool resetCombat = true)
         {
             Physics2D.SyncTransforms();
             var filter = new ContactFilter2D { useTriggers = false };
@@ -72,19 +76,20 @@ namespace HuyenLo.Probes
                     (nearest.collider == null || surfaceHits[i].distance < nearest.distance)) nearest = surfaceHits[i];
             if (nearest.collider == null) { Debug.LogError("No authored ground below probe arrival " + position, this); return false; }
             position.y = nearest.point.y - (feet.offset.y - feet.size.y * .5f) * transform.lossyScale.y + .005f;
-            ResetProbe(position);
+            ResetProbe(position, resetCombat);
             if (facing != 0) Facing = facing > 0 ? 1 : -1;
             support = nearest.collider; Grounded = true; lastSupportTime = clock;
             return true;
         }
 
-        public void SubmitIntent(float move, bool jumpPressed, bool jumpHeld, bool jumpReleased)
+        public void SubmitIntent(float move, bool jumpPressed, bool jumpHeld, bool jumpReleased, bool sinkPressed = false)
         {
             if(combat!=null && combat.PlayerActing)jumpPressed=false;
             axis = Mathf.Clamp(move, -1, 1);
             pressed |= jumpPressed;
             released |= jumpReleased;
             held = jumpHeld;
+            sinkHeld = sinkPressed;
         }
 
         public void SetMove(float move) => axis = Mathf.Clamp(move, -1, 1);
@@ -92,10 +97,8 @@ namespace HuyenLo.Probes
         public void ClearInput()
         {
             axis = 0;
-            pressed = released = held = heldFromStart = false;
+            pressed = released = held = sinkHeld = false;
             bufferedUntil = float.NegativeInfinity;
-            ExtensionWindowOpen = false;
-            extensionLeft = 0;
         }
 
         private void FixedUpdate() => Step(Time.fixedDeltaTime);
@@ -142,11 +145,7 @@ namespace HuyenLo.Probes
             {
                 lastSupportTime = clock;
                 if (!wasGrounded)
-                {
                     jumpActive = false;
-                    ExtensionConsumed = ExtensionWindowOpen = heldFromStart = false;
-                    extensionLeft = 0;
-                }
             }
             bool acting=combat!=null && combat.PlayerActing;
             if(acting){Facing=combat.ActionFacing;pressed=false;bufferedUntil=float.NegativeInfinity;}
@@ -156,14 +155,15 @@ namespace HuyenLo.Probes
                 : (axis == 0 ? airDeceleration : airAcceleration);
             bool onWater = Grounded && support != null && support.TryGetComponent<BambooProbeSurface>(out var standingWater) && standingWater.Water;
             var waterAbove = Grounded && !onWater ? WaterAboveFeet() : null;
+            Submerged = ignoredWater.Count > 0 || waterAbove != null;
             float surfaceSpeed = onWater ? support.GetComponent<BambooProbeSurface>().RunSpeedMultiplier
                 : waterAbove != null ? waterAbove.GetComponent<BambooProbeSurface>().RunSpeedMultiplier : 1;
             waterIdleTime = onWater && axis == 0 ? waterIdleTime + deltaTime : 0;
-            if (onWater && waterIdleTime >= .08f && !pressed && bufferedUntil < clock)
+            if (onWater && !pressed && bufferedUntil < clock && (waterIdleTime >= waterSurfaceGrace || sinkHeld))
             {
                 // Ignore only this actor's water plane; gravity lands on the authored bottom.
                 Physics2D.IgnoreCollision(feet, support, true); ignoredWater.Add(support);
-                support = null; Grounded = false; lastSupportTime = float.NegativeInfinity;
+                support = null; Grounded = false; Submerged = true; lastSupportTime = float.NegativeInfinity;
                 velocity.y = Mathf.Min(velocity.y, -1);
             }
             if(acting){if(Grounded)velocity.x=0;}
@@ -171,44 +171,27 @@ namespace HuyenLo.Probes
 
             // Airborne ascent presses belong to this jump, not a queued third launch.
             if (pressed && (!jumpActive || velocity.y <= 0)) bufferedUntil = clock + jumpBufferTime;
-            if (released || !held) heldFromStart = false;
-            // One-way contacts can exist during upward passage; resolved velocity closes the window.
-            if (velocity.y <= minimumAscentSpeed) ExtensionWindowOpen = false;
 
             bool started = bufferedUntil >= clock && clock - lastSupportTime <= coyoteTime;
             if (started)
             {
                 velocity.y = launchSpeed;
                 Grounded = false;
-                jumpActive = ExtensionWindowOpen = true;
-                ExtensionConsumed = false;
-                heldFromStart = held && !released;
-                jumpStarted = clock;
+                jumpActive = true;
                 JumpCount++;
                 lastSupportTime = bufferedUntil = float.NegativeInfinity;
             }
-            else if (jumpActive && ExtensionWindowOpen && !ExtensionConsumed &&
-                     (pressed || (heldFromStart && clock - jumpStarted + .0001f >= holdThreshold)))
-            {
-                extensionLeft = extensionHeight;
-                ExtensionConsumed = true;
-                ExtensionWindowOpen = false;
-                bufferedUntil = float.NegativeInfinity;
-                ExtensionCount++;
-            }
-            // Spread the same added energy over 60 ms instead of a visible second kick near the apex.
-            if (extensionLeft > 0)
-            {
-                if (velocity.y <= 0) extensionLeft = 0;
-                else
-                {
-                    float height = Mathf.Min(extensionLeft, extensionHeight * deltaTime / .06f);
-                    velocity.y = Mathf.Sqrt(velocity.y * velocity.y + 2 * gravity * height);
-                    extensionLeft -= height;
-                }
-            }
 
-            velocity.y = Mathf.Max(-terminalSpeed, velocity.y - gravity * deltaTime);
+            float gravScale;
+            if (Mathf.Abs(velocity.y) <= apexVelocityThreshold && jumpActive)
+                gravScale = apexGravityMultiplier;
+            else if (velocity.y > 0f)
+                gravScale = held ? 1f : lowJumpGravityMultiplier;
+            else
+                gravScale = Submerged ? waterFallGravityMultiplier : fallGravityMultiplier;
+
+            float maxFall = Submerged ? waterTerminalSpeed : terminalSpeed;
+            velocity.y = Mathf.Max(-maxFall, velocity.y - gravity * gravScale * deltaTime);
             body.linearVelocity = velocity;
             pressed = released = false;
             if (body.position.y < -2) ResetProbe();
@@ -245,16 +228,16 @@ namespace HuyenLo.Probes
 
         public void ResetProbe() => PlaceOnGround(spawn);
 
-        public void ResetProbe(Vector2 position)
+        public void ResetProbe(Vector2 position, bool resetCombat = true)
         {
             RestoreWater();
             ClearInput();
             body.position = position;
             body.linearVelocity = Vector2.zero;
-            Grounded = jumpActive = ExtensionConsumed = false;
+            Grounded = Submerged = jumpActive = false;
             lastSupportTime = float.NegativeInfinity;
-            JumpCount = ExtensionCount = 0;
-            if (TryGetComponent<BambooProbeCombatSession>(out var combat)) combat.ResetPlayerCombat();
+            JumpCount = 0;
+            if (resetCombat && TryGetComponent<BambooProbeCombatSession>(out var combat)) combat.ResetPlayerCombat();
         }
 
         private void OnDisable()

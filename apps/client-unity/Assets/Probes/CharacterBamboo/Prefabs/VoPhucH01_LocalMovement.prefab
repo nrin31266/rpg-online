@@ -406,17 +406,20 @@ MonoBehaviour:
   moveSpeed: 4.5
   groundAcceleration: 125
   groundDeceleration: 150
-  airAcceleration: 125
-  airDeceleration: 150
-  launchSpeed: 10
-  gravity: 24
-  terminalSpeed: 18
-  holdThreshold: 0.2
-  extensionHeight: 1.2
-  minimumAscentSpeed: 1.25
+  airAcceleration: 95
+  airDeceleration: 45
+  launchSpeed: 12.4
+  gravity: 25
+  terminalSpeed: 19
+  apexVelocityThreshold: 2.2
+  apexGravityMultiplier: 0.72
+  lowJumpGravityMultiplier: 1.55
+  fallGravityMultiplier: 1.22
+  waterSurfaceGrace: 0.4
+  waterFallGravityMultiplier: 0.58
+  waterTerminalSpeed: 6.5
   coyoteTime: 0.1
   jumpBufferTime: 0.12
-  dropTimeout: 0.75
   debugRunSpeed: 1
 --- !u!114 &3644147654548172721
 MonoBehaviour:
@@ -441,6 +444,7 @@ MonoBehaviour:
   outfitIndex: 0
   headIndex: 0
   useBow: 0
+  hasWeapon: 1
 --- !u!114 &1009520310547815681
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -469,7 +473,9 @@ MonoBehaviour:
   ownerCamera: {fileID: 0}
   gameCamera: {fileID: 0}
   colliderOverlay: {fileID: 0}
+  overviewOnly: {fileID: 0}
   mobPreviews: []
+  useExternalHud: 0
   mapLabel: 
   checkpoints: []
   mobTestPosition: {x: 0, y: 0}
@@ -544,6 +550,7 @@ MonoBehaviour:
   - {fileID: 2800000, guid: ca8f09010a38f0d41ada7930d3ed74ad, type: 3}
   - {fileID: 2800000, guid: 2890407b853e6ecc08c0867752e25972, type: 3}
   - {fileID: 2800000, guid: 9b57fc37613d2e937978f5d0e1e45fcc, type: 3}
+  hideLegacyBar: 0
 --- !u!1 &8980153413674022140
 GameObject:
   m_ObjectHideFlags: 0
