@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.IO;
+using System.Text.RegularExpressions;
 using HuyenLo.Gameplay.Domain;
 using HuyenLo.Probes;
 using HuyenLo.Probes.Economy;
@@ -20,17 +21,17 @@ namespace HuyenLo.Probes.Editor
     public static class BambooProbeArenaAuthoring
     {
         public const string ScenePath="Assets/Gameplay/Scenes/CombatArena.unity";
-        const string Folder="Assets/Gameplay/Data/", Art="Assets/GameArt/Probes/CombatArena/";
+        const string Folder="Assets/Gameplay/Data/", Art="Assets/GameArt/Probes/CombatArena/", WorldObjectsArt=Art+"WorldObjects/";
         static readonly Vector2[] TestPositions={
             new Vector2(9.5f,2.3f),new Vector2(26.05f,3.05f),new Vector2(35.675f,2.3f),new Vector2(53.3f,6.05f),
             new Vector2(60.675f,3.8f),new Vector2(18.5f,2.3f),new Vector2(70.3f,3.05f),new Vector2(115.5f,3.05f),
             new Vector2(35.3f,7.55f),new Vector2(99.5f,5.3f),new Vector2(56.4f,.8f),new Vector2(82.5f,3.8f),
             new Vector2(56.25f,2.3f),new Vector2(59.3f,6.05f),new Vector2(91.5f,2.3f),
-            new Vector2(132.0f,3.05f),new Vector2(156.0f,2.30f),new Vector2(170.5f,2.30f),new Vector2(181.5f,2.30f)
+            new Vector2(-10.0f,2.30f),new Vector2(-24.0f,2.30f),new Vector2(-39.0f,2.30f),new Vector2(124.0f,3.05f)
         };
         static T EnsureComponent<T>(GameObject go) where T : Component => go.GetComponent<T>() ?? go.AddComponent<T>();
         static void Set(Object obj,string name,Action<SerializedProperty> write)
-        {var s=new SerializedObject(obj);write(s.FindProperty(name));s.ApplyModifiedPropertiesWithoutUndo();EditorUtility.SetDirty(obj);}
+        {var s=new SerializedObject(obj);var prop=s.FindProperty(name);if(prop==null)return;write(prop);s.ApplyModifiedPropertiesWithoutUndo();EditorUtility.SetDirty(obj);}
         static void Refs(Object obj,string name,Object[] refs) => Set(obj,name,p=>{p.arraySize=refs.Length;for(int i=0;i<refs.Length;i++)p.GetArrayElementAtIndex(i).objectReferenceValue=refs[i];});
         [MenuItem("Huyen Lo/Probes/Place Arena test checkpoints near groups")]
         public static void PlaceTestCheckpoints()
@@ -80,6 +81,117 @@ namespace HuyenLo.Probes.Editor
             }
             AssetDatabase.SaveAssets();
         }
+        [Serializable] private sealed class ManifestObjectEntry { public int width, height; public float pivotX, pivotY; }
+        [Serializable] private sealed class ManifestEffectEntry { public int frameCount, cellWidth, cellHeight; public float pivotX, pivotY; public bool centered; }
+
+        static string ExtractJsonObject(string json, string key)
+        {
+            var m = Regex.Match(json, "\"" + Regex.Escape(key) + "\"\\s*:\\s*\\{");
+            if (!m.Success) throw new InvalidDataException($"Manifest section/key '{key}' not found.");
+            int start = m.Index + m.Length - 1;
+            int depth = 0;
+            bool inString = false;
+            bool escaped = false;
+            for (int i = start; i < json.Length; i++)
+            {
+                char c = json[i];
+                if (escaped) { escaped = false; continue; }
+                if (c == '\\') { escaped = true; continue; }
+                if (c == '"') { inString = !inString; continue; }
+                if (inString) continue;
+                if (c == '{') depth++;
+                else if (c == '}' && --depth == 0)
+                    return json.Substring(start, i - start + 1);
+            }
+            throw new InvalidDataException($"Unclosed JSON object for '{key}'.");
+        }
+
+        static Sprite ImportSingleSprite(string assetPath, float pivotX, float pivotY)
+        {
+            AssetDatabase.ImportAsset(assetPath, ImportAssetOptions.ForceUpdate);
+            var importer = (TextureImporter)AssetImporter.GetAtPath(assetPath);
+            if (importer == null) throw new InvalidOperationException($"Missing texture at {assetPath}");
+            importer.textureType = TextureImporterType.Sprite;
+            importer.spriteImportMode = SpriteImportMode.Single;
+            importer.spritePixelsPerUnit = 96;
+            importer.spritePivot = new Vector2(pivotX, pivotY);
+            importer.filterMode = FilterMode.Point;
+            importer.mipmapEnabled = false;
+            importer.alphaIsTransparency = true;
+            importer.textureCompression = TextureImporterCompression.Uncompressed;
+            var so = new SerializedObject(importer);
+            so.FindProperty("m_Alignment").intValue = (int)SpriteAlignment.Custom;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            importer.SaveAndReimport();
+            return AssetDatabase.LoadAssetAtPath<Sprite>(assetPath);
+        }
+
+        static Sprite[] ImportHorizontalStrip(string assetPath, int frameCount, int cellW, int cellH, float pivotX, float pivotY)
+        {
+            AssetDatabase.ImportAsset(assetPath, ImportAssetOptions.ForceUpdate);
+            var importer = (TextureImporter)AssetImporter.GetAtPath(assetPath);
+            if (importer == null) throw new InvalidOperationException($"Missing texture at {assetPath}");
+            importer.textureType = TextureImporterType.Sprite;
+            importer.spriteImportMode = SpriteImportMode.Multiple;
+            importer.spritePixelsPerUnit = 96;
+            importer.filterMode = FilterMode.Point;
+            importer.mipmapEnabled = false;
+            importer.alphaIsTransparency = true;
+            importer.textureCompression = TextureImporterCompression.Uncompressed;
+            var impSo = new SerializedObject(importer);
+            var spritesProp = impSo.FindProperty("m_SpriteSheet.m_Sprites");
+            spritesProp.arraySize = frameCount;
+            string baseName = Path.GetFileNameWithoutExtension(assetPath);
+            var pivot = new Vector2(pivotX, pivotY);
+            for (int i = 0; i < frameCount; i++)
+            {
+                var elem = spritesProp.GetArrayElementAtIndex(i);
+                elem.FindPropertyRelative("m_Name").stringValue = $"{baseName}_{i}";
+                elem.FindPropertyRelative("m_Rect").rectValue = new Rect(i * cellW, 0, cellW, cellH);
+                elem.FindPropertyRelative("m_Alignment").intValue = (int)SpriteAlignment.Custom;
+                elem.FindPropertyRelative("m_Pivot").vector2Value = pivot;
+                var sid = elem.FindPropertyRelative("m_SpriteID");
+                if (string.IsNullOrEmpty(sid.stringValue))
+                    sid.stringValue = GUID.Generate().ToString();
+            }
+            impSo.ApplyModifiedPropertiesWithoutUndo();
+            importer.SaveAndReimport();
+            return AssetDatabase.LoadAllAssetsAtPath(assetPath)
+                .OfType<Sprite>()
+                .OrderBy(s => s.rect.x)
+                .ToArray();
+        }
+
+        static Sprite[] LoadStripSprites(string assetPath) =>
+            AssetDatabase.LoadAllAssetsAtPath(assetPath).OfType<Sprite>().OrderBy(s => s.rect.x).ToArray();
+
+        [MenuItem("Huyen Lo/Probes/Import NSO World Objects & Boss141 FX")]
+        public static void ImportWorldObjectsAndBossFx()
+        {
+            if (EditorApplication.isPlaying) throw new InvalidOperationException("Stop Play mode before importing world objects and Boss141 FX.");
+            string root = Path.GetFullPath(Path.Combine(Application.dataPath, "../../.."));
+            string manifestPath = Path.Combine(root, "tools/nso_arena_export_manifest.json");
+            if (!File.Exists(manifestPath)) throw new FileNotFoundException("Missing NSO arena export manifest.", manifestPath);
+            string json = File.ReadAllText(manifestPath);
+
+            string objectsBlock = ExtractJsonObject(json, "objects");
+            foreach (string key in new[] { "obj_supply_shrine", "obj_safe_pillar", "obj_gate", "obj_chest", "obj_gold_coin", "obj_loot_pouch" })
+            {
+                var entry = JsonUtility.FromJson<ManifestObjectEntry>(ExtractJsonObject(objectsBlock, key));
+                ImportSingleSprite($"{WorldObjectsArt}{key}.png", entry.pivotX, entry.pivotY);
+            }
+
+            string effectsBlock = ExtractJsonObject(json, "effects");
+            foreach (string key in new[] { "fx_ring_portal", "fx_ring_fire", "fx_ring_meteor", "fx_ring_safe", "fx_boss_eruption", "fx_boss_claw", "fx_boss_meteor" })
+            {
+                var entry = JsonUtility.FromJson<ManifestEffectEntry>(ExtractJsonObject(effectsBlock, key));
+                ImportHorizontalStrip($"{WorldObjectsArt}{key}.png", entry.frameCount, entry.cellWidth, entry.cellHeight, entry.pivotX, entry.pivotY);
+            }
+
+            AssetDatabase.SaveAssets();
+            AssetDatabase.Refresh();
+            Debug.Log("Imported NSO World Objects (6) and Boss141 / Aura FX Strips (7).");
+        }
         [MenuItem("Huyen Lo/Probes/Rebuild Combat Arena Layout")]
         public static void Build()
         {
@@ -88,6 +200,9 @@ namespace HuyenLo.Probes.Editor
                 throw new InvalidOperationException("Open the clean Combat Arena in Edit mode; this replaces only its authored layout.");
             var player=Object.FindAnyObjectByType<BambooProbeMotor>().gameObject;
             var session=player.GetComponent<BambooProbeCombatSession>();var dev=player.GetComponent<BambooProbeDebugTools>();var arena=player.GetComponent<BambooProbeArena>();
+            if(AssetDatabase.LoadAssetAtPath<Sprite>(WorldObjectsArt+"obj_chest.png")==null
+                || LoadStripSprites(WorldObjectsArt+"fx_ring_portal.png").Length<8)
+                ImportWorldObjectsAndBossFx();
             var roster=new[]{0,53,131,134,178,222,203,218,141}.Select(id=>AssetDatabase.LoadAssetAtPath<BambooProbeMobDefinition>(Art+"Mob_"+id+".asset")).ToArray();
             if(roster.Any(d=>d==null))throw new InvalidOperationException("Import the selected arena artwork before rebuilding layout.");
             foreach(string name in new[]{"MapRoot_CombatArena","SpawnGroups"}){var go=GameObject.Find(name);if(go!=null)Object.DestroyImmediate(go);}
@@ -145,19 +260,18 @@ namespace HuyenLo.Probes.Editor
                 Set(surface,"water",p=>p.boolValue=true);
                 Set(surface,"runSpeedMultiplier",p=>p.floatValue=.5f);
             }
-            const int riverStart=104,riverEnd=126,riverBed=3,skyRow=24,mapWidth=248;
+            const int minTileX=-64,riverStart=104,riverEnd=126,riverBed=3,skyRow=24,maxTileX=184;
             int Height(int x)
             {
-                if(x<0 || x>=mapWidth || x>=40 && x<riverStart)return 0;
+                if(x<minTileX || x>=maxTileX || x>=40 && x<riverStart)return 0;
                 if(x<32)return 3;
                 if(x<40)return 4;
                 if(x<riverEnd)return riverBed;
                 if(x<128)return 5;
-                if(x<195)return 4;
-                return 3;
+                return 4;
             }
-            int start=0;
-            for(int x=0;x<mapWidth;x++)
+            int start=minTileX;
+            for(int x=minTileX;x<maxTileX;x++)
             {
                 int h=Height(x),left=Height(x-1),right=Height(x+1);
                 foundation.SetTile(new Vector3Int(x,-1,0),Kit(127,2));
@@ -167,13 +281,13 @@ namespace HuyenLo.Probes.Editor
                         y>=left ? "Earth_Left" : y>=right ? "Earth_Right" : "Earth_Fill";
                     terrain.SetTile(new Vector3Int(x,y,0),Tile(x>=riverStart && x<riverEnd?"Earth_Fill":tile));
                 }
-                if(x==mapWidth-1 || Height(x+1)!=h){if(h>0)Surface("Solid_"+start+"_"+x,(start+x+1)*.375f,h*.375f,(x-start+1)*.75f,h*.75f);start=x+1;}
+                if(x==maxTileX-1 || Height(x+1)!=h){if(h>0)Surface("Solid_"+start+"_"+x,(start+x+1)*.375f,h*.375f,(x-start+1)*.75f,h*.75f);start=x+1;}
                 if(x%11==0 && (x<40 || x>=154))
                 {
                     for(int y=h;y<h+7;y++)back.SetTile(new Vector3Int(x,y,0),Tile("Bamboo_Stem_A"));
                     back.SetTile(new Vector3Int(x,h+6,0),Tile("Bamboo_Leaves"));
                 }
-                if(h>0 && x<168 && x%27==0)landmarks.SetTile(new Vector3Int(x,h,0),Tile("Rock_Small"));
+                if(h>0 && x>=0 && x<168 && x%27==0)landmarks.SetTile(new Vector3Int(x,h,0),Tile("Rock_Small"));
             }
             // Reuse map58's full cell layout and independent T_TOP rows, including overlapping X lanes.
             string sourceRoot=Path.GetFullPath(Path.Combine(Application.dataPath,"../../.."));
@@ -273,10 +387,10 @@ namespace HuyenLo.Probes.Editor
             // Keep the floor at Y3.75 while clearing the player's head and contact skin below.
             Surface("BridgeOverWater",(riverStart+riverEnd)*.375f,3.71875f,(riverEnd-riverStart)*.75f,.0625f,true);
             var boundsGo=new GameObject("CameraBounds");boundsGo.transform.SetParent(map.transform,false);var bounds=boundsGo.AddComponent<PolygonCollider2D>();bounds.isTrigger=true;
-            bounds.points=new[]{Vector2.zero,new Vector2(186,0),new Vector2(186,18),new Vector2(0,18)};
+            bounds.points=new[]{new Vector2(-48f,0f),new Vector2(138f,0f),new Vector2(138f,18f),new Vector2(-48f,18f)};
             Object.FindAnyObjectByType<CinemachineConfiner2D>().BoundingShape2D=bounds;
 
-            // East Interactive Objects & Gate/Portal Lane (X = 164.25..186.00u, Y = 2.25u)
+            // West Interactive Objects, Loot Pad & Gate/Portal Lane (X = -48.00..-1.00u, Y = 2.25u)
             var interactablesRoot=new GameObject("WorldInteractables");
             interactablesRoot.transform.SetParent(map.transform,false);
             Transform MakeAnchor(string goName,float x,float y)
@@ -286,17 +400,17 @@ namespace HuyenLo.Probes.Editor
                 go.transform.position=new Vector3(x,y,0f);
                 return go.transform;
             }
-            var anchorCamp=MakeAnchor("SafeAnchor_EastCamp",166.5f,2.25f);
-            var propSupplyRack=MakeAnchor("QuestProp_HV_Q2_SupplyRack",170.0f,2.25f);
-            var chestRelic=MakeAnchor("Chest_EastRelic",173.5f,2.25f);
-            var gateTrial=MakeAnchor("SpecialGate_EastTrial",177.5f,2.25f);
+            var anchorCamp=MakeAnchor("SafeAnchor_WestCamp",-19.0f,2.25f);
+            var propSupplyRack=MakeAnchor("QuestProp_HV_Q2_SupplyRack",-24.0f,2.25f);
+            var chestRelic=MakeAnchor("Chest_WestRelic",-29.0f,2.25f);
+            var gateTrial=MakeAnchor("SpecialGate_WestTrial",-35.0f,2.25f);
             var gateBlockerGo=new GameObject("GateBlocker");
             gateBlockerGo.transform.SetParent(gateTrial,false);
             gateBlockerGo.transform.localPosition=new Vector3(0f,7.5f,0f);
             var gateBlocker=gateBlockerGo.AddComponent<BoxCollider2D>();
             gateBlocker.size=new Vector2(0.75f,15f);
             gateBlocker.isTrigger=false;
-            var exitPortal=MakeAnchor("EdgeExit_EastPortal",184.5f,2.25f);
+            var exitPortal=MakeAnchor("EdgeExit_WestPortal",-43.0f,2.25f);
 
             var motor=player.GetComponent<BambooProbeMotor>();
             var economy=EnsureComponent<ArenaEconomySession>(player);
@@ -319,14 +433,16 @@ namespace HuyenLo.Probes.Editor
             Set(lootPresenter,"lootSession",p=>p.objectReferenceValue=lootSession);
             Set(lootPresenter,"economy",p=>p.objectReferenceValue=economy);
             Set(lootPresenter,"motor",p=>p.objectReferenceValue=motor);
+            Set(lootPresenter,"goldCoinSprite",p=>p.objectReferenceValue=AssetDatabase.LoadAssetAtPath<Sprite>(WorldObjectsArt+"obj_gold_coin.png"));
+            Set(lootPresenter,"lootPouchSprite",p=>p.objectReferenceValue=AssetDatabase.LoadAssetAtPath<Sprite>(WorldObjectsArt+"obj_loot_pouch.png"));
 
             var authoredAnchors=new[]
             {
                 new WorldInteractableAnchor
                 {
-                    id="anchor_east_camp",
+                    id="anchor_west_camp",
                     kind=WorldInteractableKind.SafeAnchor,
-                    displayName="Điểm An Toàn · Trại Đông",
+                    displayName="Điểm An Toàn · Trại Tây",
                     anchor=anchorCamp,
                     grantsSafeHeal=true,
                     requiredLevel=1,
@@ -346,9 +462,9 @@ namespace HuyenLo.Probes.Editor
                 },
                 new WorldInteractableAnchor
                 {
-                    id="chest_east_relic",
+                    id="chest_west_relic",
                     kind=WorldInteractableKind.Chest,
-                    displayName="Rương Cổ Vật Đông",
+                    displayName="Rương Cổ Vật Tây",
                     anchor=chestRelic,
                     requiredLevel=1,
                     rewardItemId=EnhancementRules.EnhanceStoneTemplateId,
@@ -358,7 +474,7 @@ namespace HuyenLo.Probes.Editor
                 },
                 new WorldInteractableAnchor
                 {
-                    id="gate_east_trial",
+                    id="gate_west_trial",
                     kind=WorldInteractableKind.SpecialGate,
                     displayName="Cổng Thử Thách (Q12)",
                     anchor=gateTrial,
@@ -369,7 +485,7 @@ namespace HuyenLo.Probes.Editor
                 },
                 new WorldInteractableAnchor
                 {
-                    id="exit_east_portal",
+                    id="exit_west_portal",
                     kind=WorldInteractableKind.EdgeExit,
                     displayName="Cổng Dịch Chuyển Về Làng",
                     anchor=exitPortal,
@@ -410,6 +526,18 @@ namespace HuyenLo.Probes.Editor
             Set(interactablePresenter,"interactableSession",p=>p.objectReferenceValue=worldInteractableSession);
             Set(interactablePresenter,"combatSession",p=>p.objectReferenceValue=session);
             Set(interactablePresenter,"sharedMaterial",p=>p.objectReferenceValue=material);
+            Set(interactablePresenter,"spriteMaterial",p=>p.objectReferenceValue=material);
+            Set(interactablePresenter,"chestSprite",p=>p.objectReferenceValue=AssetDatabase.LoadAssetAtPath<Sprite>(WorldObjectsArt+"obj_chest.png"));
+            Set(interactablePresenter,"gateSprite",p=>p.objectReferenceValue=AssetDatabase.LoadAssetAtPath<Sprite>(WorldObjectsArt+"obj_gate.png"));
+            Set(interactablePresenter,"safeAnchorSprite",p=>p.objectReferenceValue=AssetDatabase.LoadAssetAtPath<Sprite>(WorldObjectsArt+"obj_safe_pillar.png"));
+            Set(interactablePresenter,"supplyRackSprite",p=>p.objectReferenceValue=AssetDatabase.LoadAssetAtPath<Sprite>(WorldObjectsArt+"obj_supply_shrine.png"));
+            Refs(interactablePresenter,"portalRingFrames",LoadStripSprites(WorldObjectsArt+"fx_ring_portal.png").Cast<Object>().ToArray());
+            Refs(interactablePresenter,"safeRingFrames",LoadStripSprites(WorldObjectsArt+"fx_ring_safe.png").Cast<Object>().ToArray());
+            Refs(interactablePresenter,"fireRingFrames",LoadStripSprites(WorldObjectsArt+"fx_ring_fire.png").Cast<Object>().ToArray());
+            Refs(interactablePresenter,"meteorRingFrames",LoadStripSprites(WorldObjectsArt+"fx_ring_meteor.png").Cast<Object>().ToArray());
+            Refs(interactablePresenter,"eruptionFrames",LoadStripSprites(WorldObjectsArt+"fx_boss_eruption.png").Cast<Object>().ToArray());
+            Refs(interactablePresenter,"clawFrames",LoadStripSprites(WorldObjectsArt+"fx_boss_claw.png").Cast<Object>().ToArray());
+            Refs(interactablePresenter,"meteorImpactFrames",LoadStripSprites(WorldObjectsArt+"fx_boss_meteor.png").Cast<Object>().ToArray());
             var spawnRoot=new GameObject("SpawnGroups");var mobs=new List<BambooProbeCombatSession.Mob>();
             void Pocket(string name,int count,float min,float max,float y,BambooProbeMobDefinition definition,bool fixedAppearance=false,bool linhBien=false)
             {
@@ -443,16 +571,16 @@ namespace HuyenLo.Probes.Editor
             Refs(arena,"roster",roster.Cast<Object>().ToArray());
             for(int i=0;i<arena.Npcs.Length;i++){var t=arena.Npcs[i].view.transform;t.position=new Vector3(3.5f+i*2,2.25f,0);t.localScale=Vector3.one*1.15f;arena.Npcs[i].view.sortingOrder=70;}
             Refs(dev,"mobPreviews",mobs.Select(m=>(Object)m.view).ToArray());Set(dev,"colliderOverlay",p=>p.objectReferenceValue=overlay);Set(dev,"overviewOnly",p=>p.objectReferenceValue=foundation.gameObject);
-            Set(dev,"mapLabel",p=>p.stringValue="Sân test · Mái nhà / Sàn treo / Hồ cầu / Boss141 / Loot / Tương tác");Set(dev,"overviewBounds",p=>p.boundsValue=new Bounds(new Vector3(93,8.625f,0),new Vector3(186,18.75f,0)));
+            Set(dev,"mapLabel",p=>p.stringValue="Sân test · Bãi Tây (Loot/NV/Cổng) / Mái nhà / Sàn treo / Hồ cầu / Boss");Set(dev,"overviewBounds",p=>p.boundsValue=new Bounds(new Vector3(45,8.625f,0),new Vector3(186,18.75f,0)));
             Set(dev,"mobTestPosition",p=>p.vector2Value=new Vector2(25.5f,3.05f));
-            string[] labels={"7 NPC","1 · đồi thấp","2 · bậc đất","3 · 058 thềm trên","4 · đất rộng","Bù Nhìn · 3+2","Linh Biến · 1 con","Boss141 · 1 con","Mái nhà gỗ","Sàn mỏng · dây treo","Nước nông · quái","Cầu nối hai bờ","058 · thềm dưới","058 · thềm trên","Rãnh nông · dưới cầu","Boss · sân rộng","Loot · bãi phẳng","Tương tác · rương/NV","Cổng · Portal"};
+            string[] labels={"7 NPC","1 · đồi thấp","2 · bậc đất","3 · 058 thềm trên","4 · đất rộng","Bù Nhìn · 3+2","Linh Biến · 1 con","Boss141 · 1 con","Mái nhà gỗ","Sàn mỏng · dây treo","Nước nông · quái","Cầu nối hai bờ","058 · thềm dưới","058 · thềm trên","Rãnh nông · dưới cầu","Loot · bãi Tây","Tương tác · Rương/NV","Cổng · Portal Tây","Boss · sân rộng"};
             Vector2[] positions=TestPositions;
             Set(dev,"checkpoints",p=>{p.arraySize=labels.Length;for(int i=0;i<labels.Length;i++){var e=p.GetArrayElementAtIndex(i);e.FindPropertyRelative("label").stringValue=labels[i];e.FindPropertyRelative("position").vector2Value=positions[i];}});
             player.transform.position=new Vector3(9.5f,2.255f,0);
             EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);
             AssetDatabase.SaveAssets();
             EditorBuildSettings.scenes=new[]{new EditorBuildSettingsScene(ScenePath,true)};
-            Debug.Log("Rebuilt CombatArena: 32 mob slots, 186u (0..126u preserved + Boss open arena, flat Loot pad, East Interactables/Gate/Portal lane), 19 checkpoints, 1 Linh Bien and 1 fixed Boss141.");
+            Debug.Log("Rebuilt CombatArena: 32 mob slots, 186u (-48..138u: West Loot & Interactables + 0..126u preserved + East Boss margin), 19 checkpoints, 1 Linh Bien and 1 fixed Boss141.");
         }
     }
 }

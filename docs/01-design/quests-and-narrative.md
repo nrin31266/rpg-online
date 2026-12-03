@@ -180,7 +180,8 @@ Không thêm ID chỉ để lấp khoảng farm.
 
 - **Phân giải người hướng dẫn theo phái (sentinel `-1`):** các bước/điểm trả nhiệm vụ gắn mã sentinel `-1` (`ClassMentorNpcId`, ví dụ trả Q6) tự động phân giải sang `PhongDu` (Phái Kiếm) hoặc `DiepLam` (Phái Cung) theo phái nhân vật đã chọn.
 - **Biểu tượng `!` / `?` trên đầu NPC:** suy diễn tự động từ trạng thái nhiệm vụ theo thứ tự ưu tiên: `?` (`TurnInQuestion`) khi NPC có nhiệm vụ `READY_TO_TURN_IN` → `!` (`AvailableExclamation`) khi NPC có nhiệm vụ `AVAILABLE` → `!` (`ActiveStepExclamation`) khi NPC là mục tiêu bước đang thực hiện.
-- **Thứ tự menu NPC động:** khi đối thoại với NPC, các lựa chọn nhiệm vụ luôn được chèn lên trước dịch vụ cố định theo thứ tự **`Trả NV → Nhận NV → Làm NV → Dịch vụ NPC`** (Shop / Cường hóa / Kho / Nghỉ / Tỷ thí).
+- **Thứ tự menu NPC & đối thoại chuẩn NSO:** khi đối thoại với NPC, chỉ chèn các nút gọn **`[?] Trả nhiệm vụ`** và **`[!] Nhận nhiệm vụ`** lên trước các dịch vụ cố định của NPC (Shop / Cường hóa / Kho / Nghỉ / Tỷ thí / Trò chuyện). Sau khi bấm **Nhận nhiệm vụ** hoặc **Trả nhiệm vụ**, khung thoại NPC **tự đóng gọn** và bật bong bóng thoại trên đầu NPC gợi ý bước kế tiếp. Các bước nhiệm vụ dạng nói chuyện (`Talk`) tích hợp trực tiếp vào hành động **`Trò chuyện`** thường của NPC (không tạo thêm nút riêng), đồng thời bật thoại nhiệm vụ và tiến bước ngay khi nói chuyện.
+- **Theo dõi & chỉ đường trực tiếp (`Nhiệm vụ [Q]`):** thẻ **`Nhiệm vụ [Q]`** góc trên phải HUD đồng bộ tự động theo `QuestStateMachine` (`Nhận NV` / bước đang làm kèm tiến độ / `Trả NV`). Mũi tên chỉ đường hai mép màn hình (`← NV · XXm` / `NV · XXm →`, hoặc mũi tên chỉ xuống khi mục tiêu ở gần) cùng bảng chi tiết **`[Q]`** (mục tiêu chính, bước kế tiếp, hướng đi, phần thưởng và tiến độ Q1–Q12) đều đọc trực tiếp từ `QuestSession.TryResolveQuestTarget`.
 
 <a id="q3-chi-tiet"></a>
 

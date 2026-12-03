@@ -1,0 +1,527 @@
+fileFormatVersion: 2
+guid: 8624c7dac437121c8a24c3b14cf53981
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3049600918047875692
+    second: fx_boss_meteor_0
+  - first:
+      213: -271096242556434592
+    second: fx_boss_meteor_1
+  - first:
+      213: -169962703956746538
+    second: fx_boss_meteor_2
+  - first:
+      213: 6053424532065010013
+    second: fx_boss_meteor_3
+  - first:
+      213: 563844396444936837
+    second: fx_boss_meteor_4
+  - first:
+      213: 1955627422609283205
+    second: fx_boss_meteor_5
+  - first:
+      213: -1382560367470535916
+    second: fx_boss_meteor_6
+  - first:
+      213: 8263099098651697336
+    second: fx_boss_meteor_7
+  - first:
+      213: -1837579887244108700
+    second: fx_boss_meteor_8
+  - first:
+      213: -7085950045696834676
+    second: fx_boss_meteor_9
+  - first:
+      213: 1245548237114686514
+    second: fx_boss_meteor_10
+  - first:
+      213: -2209727775787567784
+    second: fx_boss_meteor_11
+  - first:
+      213: -7427688687765840371
+    second: fx_boss_meteor_12
+  - first:
+      213: -5084351796897400923
+    second: fx_boss_meteor_13
+  - first:
+      213: -2184438967161125657
+    second: fx_boss_meteor_14
+  - first:
+      213: 5486505642639264896
+    second: fx_boss_meteor_15
+  - first:
+      213: -4708903035521648128
+    second: fx_boss_meteor_16
+  - first:
+      213: 4965385728721523147
+    second: fx_boss_meteor_17
+  - first:
+      213: 327750587943499260
+    second: fx_boss_meteor_18
+  - first:
+      213: -1487046589388115246
+    second: fx_boss_meteor_19
+  - first:
+      213: -3359242217706190722
+    second: fx_boss_meteor_20
+  - first:
+      213: 9039614903337130741
+    second: fx_boss_meteor_21
+  - first:
+      213: 2215490672974520651
+    second: fx_boss_meteor_22
+  - first:
+      213: -2565922153064677837
+    second: fx_boss_meteor_23
+  - first:
+      213: 2685526369973235938
+    second: fx_boss_meteor_24
+  - first:
+      213: -5717222165678000966
+    second: fx_boss_meteor_25
+  - first:
+      213: 7782537028366573418
+    second: fx_boss_meteor_26
+  - first:
+      213: 3413594325761368966
+    second: fx_boss_meteor_27
+  - first:
+      213: -1737422083907802570
+    second: fx_boss_meteor_28
+  - first:
+      213: 3700862836489129343
+    second: fx_boss_meteor_29
+  - first:
+      213: -5128708163532429863
+    second: fx_boss_meteor_30
+  - first:
+      213: 1358191290380785800
+    second: fx_boss_meteor_31
+  - first:
+      213: 4584147754845156005
+    second: fx_boss_meteor_32
+  - first:
+      213: -3834915346291472344
+    second: fx_boss_meteor_33
+  - first:
+      213: -5362322244881849901
+    second: fx_boss_meteor_34
+  - first:
+      213: 9013203316460790216
+    second: fx_boss_meteor_35
+  - first:
+      213: 8223484628779294164
+    second: fx_boss_meteor_36
+  - first:
+      213: -838387631007044528
+    second: fx_boss_meteor_37
+  - first:
+      213: 8192489206245965198
+    second: fx_boss_meteor_38
+  - first:
+      213: 2361213858126546133
+    second: fx_boss_meteor_39
+  - first:
+      213: 8683760002510011847
+    second: fx_boss_meteor_40
+  - first:
+      213: -2984080617685581879
+    second: fx_boss_meteor_41
+  - first:
+      213: -1832937742561258724
+    second: fx_boss_meteor_42
+  - first:
+      213: -4088695404114385423
+    second: fx_boss_meteor_43
+  - first:
+      213: 6855803606157409447
+    second: fx_boss_meteor_44
+  - first:
+      213: 3073686120925133758
+    second: fx_boss_meteor_45
+  - first:
+      213: -3719683099469630062
+    second: fx_boss_meteor_46
+  - first:
+      213: 8562341710941361582
+    second: fx_boss_meteor_47
+  - first:
+      213: 5968643862629819550
+    second: fx_boss_meteor_48
+  - first:
+      213: -302970858751425458
+    second: fx_boss_meteor_49
+  - first:
+      213: -8055289936562936204
+    second: fx_boss_meteor_50
+  - first:
+      213: 2570896026640457879
+    second: fx_boss_meteor_51
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 96
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: fx_boss_meteor_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 272
+        height: 236
+      alignment: 9
+      pivot: {x: 0.511029, y: 0.029661}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49d1d0d5f14ada5d0800000000000000
+      internalID: -3049600918047875692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_boss_meteor_1
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 0
+        width: 272
+        height: 236
+      alignment: 9
+      pivot: {x: 0.511029, y: 0.029661}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0670b7a576fdc3cf0800000000000000
+      internalID: -271096242556434592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_boss_meteor_2
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 0
+        width: 272
+        height: 236
+      alignment: 9
+      pivot: {x: 0.511029, y: 0.029661}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ded79d32db24adf0800000000000000
+      internalID: -169962703956746538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_boss_meteor_3
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 0
+        width: 272
+        height: 236
+      alignment: 9
+      pivot: {x: 0.511029, y: 0.029661}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d51ce5c1a85120450800000000000000
+      internalID: 6053424532065010013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_boss_meteor_4
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 0
+        width: 272
+        height: 236
+      alignment: 9
+      pivot: {x: 0.511029, y: 0.029661}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58ae1bebd7d23d700800000000000000
+      internalID: 563844396444936837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_boss_meteor_5
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 0
+        width: 272
+        height: 236
+      alignment: 9
+      pivot: {x: 0.511029, y: 0.029661}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58893ad87c8c32b10800000000000000
+      internalID: 1955627422609283205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_boss_meteor_6
+      rect:
+        serializedVersion: 2
+        x: 1632
+        y: 0
+        width: 272
+        height: 236
+      alignment: 9
+      pivot: {x: 0.511029, y: 0.029661}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41b9260cba820dce0800000000000000
+      internalID: -1382560367470535916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_boss_meteor_7
+      rect:
+        serializedVersion: 2
+        x: 1904
+        y: 0
+        width: 272
+        height: 236
+      alignment: 9
+      pivot: {x: 0.511029, y: 0.029661}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b02cf6b9dc6ca270800000000000000
+      internalID: 8263099098651697336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      fx_boss_meteor_0: -3049600918047875692
+      fx_boss_meteor_1: -271096242556434592
+      fx_boss_meteor_10: 1245548237114686514
+      fx_boss_meteor_11: -2209727775787567784
+      fx_boss_meteor_12: -7427688687765840371
+      fx_boss_meteor_13: -5084351796897400923
+      fx_boss_meteor_14: -2184438967161125657
+      fx_boss_meteor_15: 5486505642639264896
+      fx_boss_meteor_16: -4708903035521648128
+      fx_boss_meteor_17: 4965385728721523147
+      fx_boss_meteor_18: 327750587943499260
+      fx_boss_meteor_19: -1487046589388115246
+      fx_boss_meteor_2: -169962703956746538
+      fx_boss_meteor_20: -3359242217706190722
+      fx_boss_meteor_21: 9039614903337130741
+      fx_boss_meteor_22: 2215490672974520651
+      fx_boss_meteor_23: -2565922153064677837
+      fx_boss_meteor_24: 2685526369973235938
+      fx_boss_meteor_25: -5717222165678000966
+      fx_boss_meteor_26: 7782537028366573418
+      fx_boss_meteor_27: 3413594325761368966
+      fx_boss_meteor_28: -1737422083907802570
+      fx_boss_meteor_29: 3700862836489129343
+      fx_boss_meteor_3: 6053424532065010013
+      fx_boss_meteor_30: -5128708163532429863
+      fx_boss_meteor_31: 1358191290380785800
+      fx_boss_meteor_32: 4584147754845156005
+      fx_boss_meteor_33: -3834915346291472344
+      fx_boss_meteor_34: -5362322244881849901
+      fx_boss_meteor_35: 9013203316460790216
+      fx_boss_meteor_36: 8223484628779294164
+      fx_boss_meteor_37: -838387631007044528
+      fx_boss_meteor_38: 8192489206245965198
+      fx_boss_meteor_39: 2361213858126546133
+      fx_boss_meteor_4: 563844396444936837
+      fx_boss_meteor_40: 8683760002510011847
+      fx_boss_meteor_41: -2984080617685581879
+      fx_boss_meteor_42: -1832937742561258724
+      fx_boss_meteor_43: -4088695404114385423
+      fx_boss_meteor_44: 6855803606157409447
+      fx_boss_meteor_45: 3073686120925133758
+      fx_boss_meteor_46: -3719683099469630062
+      fx_boss_meteor_47: 8562341710941361582
+      fx_boss_meteor_48: 5968643862629819550
+      fx_boss_meteor_49: -302970858751425458
+      fx_boss_meteor_5: 1955627422609283205
+      fx_boss_meteor_50: -8055289936562936204
+      fx_boss_meteor_51: 2570896026640457879
+      fx_boss_meteor_6: -1382560367470535916
+      fx_boss_meteor_7: 8263099098651697336
+      fx_boss_meteor_8: -1837579887244108700
+      fx_boss_meteor_9: -7085950045696834676
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

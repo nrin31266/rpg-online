@@ -35,13 +35,13 @@ namespace HuyenLo.Probes.Presentation
 
         private const float PopInDuration = 0.22f;
         private const float PopInArcHeight = 0.38f;
-        private const float RestBobAmplitude = 0.045f;
-        private const float RestBobSpeed = 3.2f;
         private const float FlyDuration = 0.24f;
 
         [SerializeField] private GroundLootSession lootSession;
         [SerializeField] private ArenaEconomySession economy;
         [SerializeField] private BambooProbeMotor motor;
+        [SerializeField] private Sprite goldCoinSprite;
+        [SerializeField] private Sprite lootPouchSprite;
 
         private readonly Dictionary<long, ActiveVisual> active = new Dictionary<long, ActiveVisual>();
         private readonly List<long> finishedFlyIds = new List<long>(8);
@@ -115,15 +115,8 @@ namespace HuyenLo.Probes.Presentation
 
                     case DropVisualPhase.Resting:
                     {
-                        float bob = Mathf.Sin(v.PhaseTime * RestBobSpeed + v.DropId * 0.7f) * RestBobAmplitude;
-                        v.Root.transform.position = new Vector3(v.AnchorPosition.x, v.AnchorPosition.y + 0.22f + bob, 0f);
-                        if (v.GlowRenderer != null)
-                        {
-                            float pulse = 0.52f + 0.25f * Mathf.Sin(v.PhaseTime * 4f);
-                            var c = v.GlowRenderer.color;
-                            c.a = pulse;
-                            v.GlowRenderer.color = c;
-                        }
+                        // NSO ItemMap state 1: stationary and grounded on the floor with subtle static aura underneath.
+                        v.Root.transform.position = new Vector3(v.AnchorPosition.x, v.AnchorPosition.y + 0.22f, 0f);
                         break;
                     }
 
@@ -164,9 +157,8 @@ namespace HuyenLo.Probes.Presentation
             var iconRenderer = iconGo.AddComponent<SpriteRenderer>();
             iconRenderer.sprite = iconSprite;
             iconRenderer.sortingOrder = 18;
-            iconRenderer.color = entry.IsCurrency || iconSprite == fallbackPouchSprite || iconSprite == fallbackCoinSprite
-                ? ResolveTint(entry)
-                : Color.white;
+            bool isFallbackProcedural = iconSprite == fallbackPouchSprite || iconSprite == fallbackCoinSprite;
+            iconRenderer.color = isFallbackProcedural ? ResolveTint(entry) : Color.white;
 
             float spriteSize = iconSprite != null ? iconSprite.bounds.size.y : 0.5f;
             if (spriteSize > 0.01f)
@@ -241,17 +233,44 @@ namespace HuyenLo.Probes.Presentation
             }
         }
 
+        public bool TryGetVisualPosition(long dropId, out Vector3 worldPos)
+        {
+            if (active.TryGetValue(dropId, out var visual) && visual.Root != null)
+            {
+                worldPos = visual.Root.transform.position;
+                return true;
+            }
+
+            if (lootSession != null)
+            {
+                var entry = lootSession.Container.GetByDropId(dropId);
+                if (entry != null)
+                {
+                    worldPos = new Vector3(entry.Position.x, entry.Position.y + 0.22f, 0f);
+                    return true;
+                }
+            }
+
+            worldPos = default;
+            return false;
+        }
+
         private Sprite ResolveSprite(GroundDropEntry entry)
         {
-            if (!entry.IsCurrency && economy != null && economy.Catalog != null)
+            if (entry.IsCurrency)
+                return goldCoinSprite != null ? goldCoinSprite : EnsureCoinSprite();
+
+            if (economy != null && economy.Catalog != null && !string.IsNullOrEmpty(entry.TemplateId))
             {
                 var def = economy.Catalog.Get(entry.TemplateId);
                 if (def != null && def.icon != null)
                     return def.icon;
             }
-            return entry.IsCurrency || entry.Category == GroundLootCategory.GoldIngot
-                ? EnsureCoinSprite()
-                : EnsurePouchSprite();
+
+            if (entry.Category == GroundLootCategory.GoldIngot)
+                return goldCoinSprite != null ? goldCoinSprite : EnsureCoinSprite();
+
+            return lootPouchSprite != null ? lootPouchSprite : EnsurePouchSprite();
         }
 
         private static Color ResolveTint(GroundDropEntry entry)

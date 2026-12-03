@@ -1137,7 +1137,7 @@ namespace HuyenLo.Probes.Editor
             qIcon.sprite = theme.questAvailable; qIcon.preserveAspect = true;
             qIcon.rectTransform.sizeDelta = new Vector2(10, 14);
             var qLe = qIcon.gameObject.AddComponent<LayoutElement>(); qLe.minWidth = 10; qLe.preferredWidth = 10; qLe.minHeight = 14; qLe.preferredHeight = 14;
-            var trkTitle = ArenaUiStyle.CreateText("Title", trkHdr, theme, "Nhiệm vụ [Q · Thử]", 11.5f, ArenaUiStyle.TextGold, TextAlignmentOptions.MidlineLeft, bold: true, outlined: true);
+            var trkTitle = ArenaUiStyle.CreateText("Title", trkHdr, theme, "Nhiệm vụ [Q]", 11.5f, ArenaUiStyle.TextGold, TextAlignmentOptions.MidlineLeft, bold: true, outlined: true);
             trkTitle.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
             trkTitle.rectTransform.sizeDelta = new Vector2(0, 18);
 
@@ -1149,7 +1149,7 @@ namespace HuyenLo.Probes.Editor
             var trkToggleBtn = pinImg.gameObject.AddComponent<Button>(); trkToggleBtn.targetGraphic = pinImg;
 
             var trkBody = ArenaUiStyle.CreateText("TrackerBody", trackerCard.transform, theme,
-                "• [Q6] Bái sư Phong Du / Diệp Lam\n• [Q12] Hạ Huyền Nham Cự Thú", 10.5f, ArenaUiStyle.TextLight, TextAlignmentOptions.TopLeft, outlined: true);
+                "Đang cập nhật nhiệm vụ...", 10.5f, ArenaUiStyle.TextLight, TextAlignmentOptions.TopLeft, outlined: true);
             trkBody.rectTransform.sizeDelta = new Vector2(0, 30);
             var bodyLe = trkBody.gameObject.AddComponent<LayoutElement>();
             bodyLe.minHeight = bodyLe.preferredHeight = 30f;

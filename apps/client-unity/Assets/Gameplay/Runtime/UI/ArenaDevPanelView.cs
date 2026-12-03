@@ -36,13 +36,16 @@ namespace HuyenLo.Probes.UI
         private ItemRarity grantRarity = ItemRarity.Common;
         private string selectedTemplateId = "wpn_kiem_1_bach_hac";
         private float nextLiveSyncAt;
-        private bool devEastGateUnlocked;
+        private bool devWestGateUnlocked;
 
         private GameObject panelRoot;
         private readonly Button[] tabButtons = new Button[4];
         private readonly GameObject[] tabContents = new GameObject[4];
         private readonly List<ToggleRowBinding> toggleRows = new List<ToggleRowBinding>();
         private readonly List<HighlightBinding> highlightBtns = new List<HighlightBinding>();
+        private readonly List<HighlightBinding> dynamicHighlightBtns = new List<HighlightBinding>();
+        private RectTransform mobSelectorContainer;
+        private int lastMobRosterCount = -1;
 
         private TMP_Text masterDebugText;
         private TMP_Text combatStatusText;
@@ -363,9 +366,9 @@ namespace HuyenLo.Probes.UI
                     router.ShowToast(false, "Chưa gắn WorldInteractableSession");
                     return;
                 }
-                devEastGateUnlocked = !devEastGateUnlocked;
-                interactables.DevToggleGate("gate_east_trial", devEastGateUnlocked);
-                router.ShowToast(true, devEastGateUnlocked ? "Đã mở Cổng Thử Thách" : "Đã khóa Cổng Thử Thách");
+                devWestGateUnlocked = !devWestGateUnlocked;
+                interactables.DevToggleGate("gate_west_trial", devWestGateUnlocked);
+                router.ShowToast(true, devWestGateUnlocked ? "Đã mở Cổng Thử Thách" : "Đã khóa Cổng Thử Thách");
                 Refresh();
             });
             toggleGateBtn.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
@@ -383,6 +386,15 @@ namespace HuyenLo.Probes.UI
                 Refresh();
             });
             resetQuestBtn.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
+
+            AddSectionHeader(content, theme, "Chọn Quái thử nghiệm");
+            mobSelectorContainer = ArenaUiStyle.CreateRect("MobSelectors", content);
+            var mbVlg = mobSelectorContainer.gameObject.AddComponent<VerticalLayoutGroup>();
+            mbVlg.spacing = 4f;
+            mbVlg.childControlWidth = true;
+            mbVlg.childControlHeight = true;
+            mbVlg.childForceExpandWidth = true;
+            mbVlg.childForceExpandHeight = false;
         }
 
         private void BuildProfileTab(RectTransform parent, ArenaUiTheme theme)
@@ -737,12 +749,91 @@ namespace HuyenLo.Probes.UI
                 }
             }
 
-            if (activeTab == DevTab.Items)
+            if (activeTab == DevTab.Combat)
+                RebuildMobSelectorsIfNeeded(router != null ? router.Theme : null);
+            else if (activeTab == DevTab.Items)
                 RebuildItemCatalogList();
             else if (activeTab == DevTab.Map)
                 RebuildCheckpointsIfNeeded(router != null ? router.Theme : null);
 
             RefreshLiveReadouts();
+        }
+
+        private void RebuildMobSelectorsIfNeeded(ArenaUiTheme theme)
+        {
+            if (mobSelectorContainer == null) return;
+            var arena = router != null ? router.Arena : null;
+            int mobCount = arena != null && arena.Roster != null ? arena.Roster.Length : 0;
+            if (mobCount == lastMobRosterCount) return;
+
+            lastMobRosterCount = mobCount;
+            dynamicHighlightBtns.Clear();
+
+            for (int i = mobSelectorContainer.childCount - 1; i >= 0; i--)
+                Destroy(mobSelectorContainer.GetChild(i).gameObject);
+
+            if (arena == null || mobCount <= 2) return;
+
+            var mobLbl = ArenaUiStyle.CreateText("MobLbl", mobSelectorContainer, theme, "Thử Quái:", 10.5f, TxtMuted, TextAlignmentOptions.MidlineLeft, bold: true);
+            mobLbl.gameObject.AddComponent<LayoutElement>().preferredHeight = 16f;
+
+            int firstMob = 1;
+            int lastMobExclusive = mobCount - 1;
+            for (int i = firstMob; i < lastMobExclusive; i += 3)
+            {
+                var row = MakeRow($"MobRow_{i}", mobSelectorContainer, 24f, 4f);
+                for (int col = 0; col < 3; col++)
+                {
+                    int idx = i + col;
+                    if (idx < lastMobExclusive)
+                    {
+                        var def = arena.Roster[idx];
+                        string label = FormatMobShortLabel(def);
+                        AddDynamicHighlightBtn($"MobPick_{idx}", row, theme, label, 9.8f,
+                            () => router?.Arena != null && router.Arena.SelectedRosterIndex == idx,
+                            () =>
+                            {
+                                if (router?.Arena == null) return;
+                                router.Arena.ChangeMob(idx);
+                                router.ShowToast(true, $"Đổi quái: {def?.displayName ?? label}");
+                                Refresh();
+                            });
+                    }
+                    else
+                    {
+                        var spacer = ArenaUiStyle.CreateRect("Spacer", row);
+                        spacer.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
+                    }
+                }
+            }
+        }
+
+        private void AddDynamicHighlightBtn(string name, Transform parent, ArenaUiTheme theme, string label, float fontSize, Func<bool> isActive, Action onClick)
+        {
+            var btn = MakeFlatBtn(name, parent, theme, label, 80, 24, fontSize, onClick);
+            btn.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
+            dynamicHighlightBtns.Add(new HighlightBinding
+            {
+                bg = (Image)btn.targetGraphic,
+                label = btn.GetComponentInChildren<TMP_Text>(),
+                isActive = isActive
+            });
+        }
+
+        private static string FormatMobShortLabel(BambooProbeMobDefinition def)
+        {
+            if (def == null) return "Quái";
+            return def.id switch
+            {
+                "arena-53" => "53 Nấm",
+                "arena-131" => "131 Trúc",
+                "arena-134" => "134 Ong",
+                "arena-178" => "178 Sói",
+                "arena-222" => "222 Đạo Tặc",
+                "arena-203" => "203 Lực Sĩ",
+                "arena-218" => "218 Đao Vệ",
+                _ => string.IsNullOrEmpty(def.displayName) ? def.id : def.displayName
+            };
         }
 
         private void RefreshLiveReadouts()
@@ -778,6 +869,14 @@ namespace HuyenLo.Probes.UI
             for (int i = 0; i < highlightBtns.Count; i++)
             {
                 var hb = highlightBtns[i];
+                bool on = hb.isActive != null && hb.isActive();
+                hb.bg.color = on ? BtnActive : BtnIdle;
+                hb.label.color = on ? Color.white : TxtMuted;
+            }
+            for (int i = 0; i < dynamicHighlightBtns.Count; i++)
+            {
+                var hb = dynamicHighlightBtns[i];
+                if (hb.bg == null || hb.label == null) continue;
                 bool on = hb.isActive != null && hb.isActive();
                 hb.bg.color = on ? BtnActive : BtnIdle;
                 hb.label.color = on ? Color.white : TxtMuted;

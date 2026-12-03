@@ -1,4 +1,6 @@
+using HuyenLo.Gameplay.Domain;
 using HuyenLo.Probes.Economy;
+using HuyenLo.Probes.Simulation;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -100,6 +102,17 @@ namespace HuyenLo.Probes.UI
         private int lastNpcIdx = -99;
         private bool lastNpcInRange;
         private bool lastNpcPinned;
+        private long lastDropId = -1;
+        private bool lastDropInRange;
+        private bool lastDropPinned;
+        private string lastInteractableId;
+        private bool lastInteractableInRange;
+        private bool lastInteractablePinned;
+        private int lastTrackerLevel = -1, lastTrackerClass = -1;
+        private bool trackerDirty = true;
+        private string lastTrackerBody;
+        private TMP_Text questTrackerTitleText;
+        private QuestSession subscribedQuestSession;
         private BambooProbeCombatSession.FocusMode lastSelectionMode = (BambooProbeCombatSession.FocusMode)(-1);
         private int lastTargetStatusKind = -1;
         private int lastPlayerClass = -1, lastSelectedSkill = -1;
@@ -131,9 +144,63 @@ namespace HuyenLo.Probes.UI
         }
 
 
+        private void Awake()
+        {
+            CacheQuestTrackerTitle();
+        }
+
+        private void OnEnable()
+        {
+            SubscribeQuestSession();
+            trackerDirty = true;
+        }
+
+        private void OnDisable()
+        {
+            UnsubscribeQuestSession();
+        }
+
+        private void CacheQuestTrackerTitle()
+        {
+            if (questTrackerTitleText != null || questTrackerRoot == null) return;
+            var texts = questTrackerRoot.GetComponentsInChildren<TMP_Text>(true);
+            for (int i = 0; i < texts.Length; i++)
+            {
+                if (texts[i].name == "Title")
+                {
+                    questTrackerTitleText = texts[i];
+                    break;
+                }
+            }
+            if (questTrackerTitleText != null)
+                questTrackerTitleText.text = "Nhiệm vụ [Q]";
+        }
+
+        private void SubscribeQuestSession()
+        {
+            var qs = router != null ? router.QuestSession : FindAnyObjectByType<QuestSession>();
+            if (qs == null || subscribedQuestSession == qs) return;
+            UnsubscribeQuestSession();
+            subscribedQuestSession = qs;
+            subscribedQuestSession.OnQuestStateChanged += MarkTrackerDirty;
+        }
+
+        private void UnsubscribeQuestSession()
+        {
+            if (subscribedQuestSession != null)
+            {
+                subscribedQuestSession.OnQuestStateChanged -= MarkTrackerDirty;
+                subscribedQuestSession = null;
+            }
+        }
+
+        private void MarkTrackerDirty() => trackerDirty = true;
+
         private void Start()
         {
             if (router == null) router = GetComponentInParent<ArenaUiRouter>();
+            CacheQuestTrackerTitle();
+            SubscribeQuestSession();
             playerInput = FindAnyObjectByType<BambooProbeInput>();
             if (mapInfoRoot != null) mapInfoRoot.SetActive(mapInfoVisible);
 
@@ -189,10 +256,13 @@ namespace HuyenLo.Probes.UI
             lastGold = -1;
             lastTargetIdx = -99;
             lastNpcIdx = -99;
+            lastDropId = -1;
+            lastInteractableId = null;
             lastTargetElem = -1;
             lastPlayerClass = lastSelectedSkill = -1;
             lastHpCdTenths = lastMpCdTenths = lastFoodSecQuick = -1;
             lastOrdinaryCount = -1;
+            trackerDirty = true;
             RefreshDynamic();
         }
 
@@ -205,9 +275,32 @@ namespace HuyenLo.Probes.UI
 
             RefreshPlayerCluster(combat, econ);
             RefreshTargetFrame(combat, theme);
+            RefreshQuestTrackerLive(combat);
             RefreshSkillBar(combat, theme);
             RefreshQuickBar(econ);
             if (mapInfoVisible) RefreshMapInfo(force: false);
+        }
+
+        private void RefreshQuestTrackerLive(BambooProbeCombatSession combat)
+        {
+            SubscribeQuestSession();
+            if (combat.PlayerLevel != lastTrackerLevel || combat.PlayerClass != lastTrackerClass)
+            {
+                lastTrackerLevel = combat.PlayerLevel;
+                lastTrackerClass = combat.PlayerClass;
+                trackerDirty = true;
+            }
+            if (!trackerDirty || questTrackerBodyText == null) return;
+            trackerDirty = false;
+
+            var qs = router.QuestSession;
+            if (qs == null) return;
+            string body = qs.GetHudTrackerBody();
+            if (lastTrackerBody != body)
+            {
+                lastTrackerBody = body;
+                questTrackerBodyText.text = body;
+            }
         }
 
         private void RefreshPlayerCluster(BambooProbeCombatSession combat, ArenaEconomySession econ)
@@ -271,18 +364,37 @@ namespace HuyenLo.Probes.UI
             bool hasMob = combat.CombatEnabled && mobs != null && combat.Focus >= 0 && combat.Focus < mobs.Length && mobs[combat.Focus].hp > 0;
             int npcIdx = !hasMob && router != null ? router.FocusedNpcIndex : -1;
             bool hasNpc = npcIdx >= 0 && router.Arena != null && router.Arena.Npcs != null && npcIdx < router.Arena.Npcs.Length;
-            bool hasTarget = hasMob || hasNpc;
+
+            long dropId = !hasMob && !hasNpc && router != null ? router.FocusedDropId : -1;
+            GroundDropEntry drop = dropId >= 0 && router.LootSession != null ? router.LootSession.Container.GetByDropId(dropId) : null;
+            bool hasDrop = drop != null;
+
+            string interId = !hasMob && !hasNpc && !hasDrop && router != null ? router.FocusedInteractableId : null;
+            WorldInteractableDef interDef = null;
+            bool hasInteractable = !string.IsNullOrEmpty(interId) && router.InteractableSession != null && router.InteractableSession.TryGetDef(interId, out interDef);
+
+            bool hasTarget = hasMob || hasNpc || hasDrop || hasInteractable;
 
             if (targetRoot.activeSelf != hasTarget)
             {
                 targetRoot.SetActive(hasTarget);
-                if (!hasTarget) { lastTargetIdx = -99; lastNpcIdx = -99; lastNpcPinned = false; lastTargetElem = -1; }
+                if (!hasTarget)
+                {
+                    lastTargetIdx = -99;
+                    lastNpcIdx = -99;
+                    lastNpcPinned = false;
+                    lastTargetElem = -1;
+                    lastDropId = -1;
+                    lastInteractableId = null;
+                }
             }
             if (!hasTarget) return;
 
             if (hasNpc)
             {
                 lastTargetIdx = -99;
+                lastDropId = -1;
+                lastInteractableId = null;
                 if (targetHpBarRoot != null && targetHpBarRoot.activeSelf) targetHpBarRoot.SetActive(false);
                 bool inRange = router.Economy != null && router.Economy.IsWithinNpcRange((NpcId)npcIdx);
                 bool pinned = router.IsNpcFocusPinned;
@@ -292,7 +404,11 @@ namespace HuyenLo.Probes.UI
                     lastNpcInRange = inRange;
                     lastNpcPinned = pinned;
                     var npc = router.Arena.Npcs[npcIdx];
-                    if (targetNameText != null) targetNameText.text = npc.label;
+                    if (targetNameText != null)
+                    {
+                        targetNameText.text = npc.label;
+                        targetNameText.color = ArenaUiStyle.TextLight;
+                    }
                     if (targetFocusIcon != null && theme != null)
                         targetFocusIcon.sprite = pinned && theme.focusPinned != null ? theme.focusPinned : theme.focusAuto;
                     if (targetModeText != null) targetModeText.text = pinned ? "Khóa" : "NPC";
@@ -303,8 +419,84 @@ namespace HuyenLo.Probes.UI
                 return;
             }
 
+            if (hasDrop)
+            {
+                lastTargetIdx = -99;
+                lastNpcIdx = -99;
+                lastNpcPinned = false;
+                lastInteractableId = null;
+                if (targetHpBarRoot != null && targetHpBarRoot.activeSelf) targetHpBarRoot.SetActive(false);
+
+                float pickupRange = router.LootSession.Container.PickupRange;
+                bool inRange = (drop.Position - (Vector2)combat.transform.position).sqrMagnitude <= pickupRange * pickupRange + 0.05f;
+                bool pinned = router.IsDropFocusPinned;
+                if (lastDropId != dropId || lastDropInRange != inRange || lastDropPinned != pinned)
+                {
+                    lastDropId = dropId;
+                    lastDropInRange = inRange;
+                    lastDropPinned = pinned;
+                    if (targetNameText != null)
+                    {
+                        if (drop.IsCurrency)
+                        {
+                            targetNameText.text = $"{drop.GoldAmount:N0} Vàng";
+                            targetNameText.color = ArenaUiStyle.TextGold;
+                        }
+                        else
+                        {
+                            var def = router.Economy?.Catalog?.Get(drop.TemplateId);
+                            string itemName = def != null && !string.IsNullOrEmpty(def.displayName) ? def.displayName : drop.TemplateId;
+                            if (drop.EnhanceLevel > 0) itemName = $"{itemName} +{drop.EnhanceLevel}";
+                            if (drop.Quantity > 1) itemName = $"{itemName} x{drop.Quantity}";
+                            targetNameText.text = itemName;
+                            targetNameText.color = RarityTargetColor((ItemRarity)Mathf.Clamp(drop.RarityIndex, 0, (int)ItemRarity.Epic));
+                        }
+                    }
+                    if (targetFocusIcon != null && theme != null)
+                        targetFocusIcon.sprite = pinned && theme.focusPinned != null ? theme.focusPinned : theme.focusAuto;
+                    if (targetModeText != null) targetModeText.text = pinned ? "Khóa" : "Vật phẩm";
+                    if (targetStatusIcon != null) targetStatusIcon.enabled = false;
+                    if (targetStatusText != null)
+                        targetStatusText.text = inRange ? "[E] Nhặt" : "Lại gần để nhặt [E]";
+                }
+                return;
+            }
+
+            if (hasInteractable)
+            {
+                lastTargetIdx = -99;
+                lastNpcIdx = -99;
+                lastNpcPinned = false;
+                lastDropId = -1;
+                if (targetHpBarRoot != null && targetHpBarRoot.activeSelf) targetHpBarRoot.SetActive(false);
+
+                float interRange = interDef.interactRange > 0f ? interDef.interactRange : WorldInteractableRegistry.DefaultInteractRange;
+                bool inRange = (interDef.position - (Vector2)combat.transform.position).sqrMagnitude <= interRange * interRange;
+                bool pinned = router.IsInteractableFocusPinned;
+                if (lastInteractableId != interId || lastInteractableInRange != inRange || lastInteractablePinned != pinned)
+                {
+                    lastInteractableId = interId;
+                    lastInteractableInRange = inRange;
+                    lastInteractablePinned = pinned;
+                    if (targetNameText != null)
+                    {
+                        targetNameText.text = !string.IsNullOrEmpty(interDef.displayName) ? interDef.displayName : interDef.id;
+                        targetNameText.color = ArenaUiStyle.TextLight;
+                    }
+                    if (targetFocusIcon != null && theme != null)
+                        targetFocusIcon.sprite = pinned && theme.focusPinned != null ? theme.focusPinned : theme.focusAuto;
+                    if (targetModeText != null) targetModeText.text = pinned ? "Khóa" : "Tương tác";
+                    if (targetStatusIcon != null) targetStatusIcon.enabled = false;
+                    if (targetStatusText != null)
+                        targetStatusText.text = inRange ? "[E] Tương tác" : "Lại gần để tương tác [E]";
+                }
+                return;
+            }
+
             lastNpcIdx = -99;
             lastNpcPinned = false;
+            lastDropId = -1;
+            lastInteractableId = null;
             if (targetHpBarRoot != null && !targetHpBarRoot.activeSelf) targetHpBarRoot.SetActive(true);
 
             var target = mobs[combat.Focus];
@@ -325,7 +517,11 @@ namespace HuyenLo.Probes.UI
                 int dashSeparator = name.IndexOf(" — ", System.StringComparison.Ordinal);
                 if (dashSeparator >= 0) name = name.Substring(0, dashSeparator);
                 string elemTag = target.element == BambooProbeCombatSession.MobElement.Ice ? "Băng" : "Hỏa";
-                if (targetNameText != null) targetNameText.text = $"{name} · Lv.{target.level} · {elemTag}";
+                if (targetNameText != null)
+                {
+                    targetNameText.text = $"{name} · Lv.{target.level} · {elemTag}";
+                    targetNameText.color = ArenaUiStyle.TextLight;
+                }
                 if (targetFocusIcon != null && theme != null)
                     targetFocusIcon.sprite = explicitMode && theme.focusPinned != null ? theme.focusPinned : theme.focusAuto;
                 if (targetModeText != null) targetModeText.text = explicitMode ? "Khóa" : "Tự chọn";
@@ -612,6 +808,14 @@ namespace HuyenLo.Probes.UI
                 _ => BambooProbeInput.AttackMode.Manual
             };
         }
+
+        private static Color RarityTargetColor(ItemRarity rarity) => rarity switch
+        {
+            ItemRarity.Uncommon => new Color(0.46f, 0.90f, 0.52f, 1f),
+            ItemRarity.Rare => new Color(0.42f, 0.72f, 1.00f, 1f),
+            ItemRarity.Epic => new Color(0.86f, 0.52f, 0.96f, 1f),
+            _ => ArenaUiStyle.TextLight
+        };
 
         private static int CountCategory(ArenaEconomySession econ, ItemCategory cat)
         {

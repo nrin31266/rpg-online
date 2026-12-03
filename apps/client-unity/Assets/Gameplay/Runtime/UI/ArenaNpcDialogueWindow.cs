@@ -75,12 +75,27 @@ namespace HuyenLo.Probes.UI
             }
 
             var theme = router.Theme;
-            var questOptions = router.QuestSession != null
+            var allQuestOptions = router.QuestSession != null
                 ? router.QuestSession.GetNpcMenuOptions(currentNpc)
                 : Array.Empty<QuestNpcMenuOption>();
+            var questOptions = new List<QuestNpcMenuOption>(allQuestOptions.Count);
+            for (int i = 0; i < allQuestOptions.Count; i++)
+            {
+                var k = allQuestOptions[i].Kind;
+                if (k == QuestNpcMenuOptionKind.AcceptQuest || k == QuestNpcMenuOptionKind.TurnInQuest)
+                    questOptions.Add(allQuestOptions[i]);
+            }
 
             var actions = new List<(string label, Action onClick)>();
-            void ShowTalk(string line) => router.Speak(currentNpc, line);
+            void ShowTalk(string line)
+            {
+                if (router.QuestSession != null && router.QuestSession.TryAdvanceNpcTalk(currentNpc, out string questLine))
+                {
+                    router.Speak(currentNpc, questLine);
+                    return;
+                }
+                router.Speak(currentNpc, line);
+            }
 
             switch (currentNpc)
             {
@@ -119,13 +134,19 @@ namespace HuyenLo.Probes.UI
             for (int i = 0; i < questOptions.Count; i++)
             {
                 var opt = questOptions[i];
-                string prefix = opt.Kind == QuestNpcMenuOptionKind.TurnInQuest ? "[?] " : "[!] ";
-                string qLabel = prefix + opt.Label;
-                created.Add(ArenaUiStyle.CreateButton("QuestOpt_" + i, buttonsRoot, theme, qLabel, 104f, 54f, 12.5f, () =>
+                string baseAction = opt.Kind == QuestNpcMenuOptionKind.TurnInQuest ? "[?] Trả nhiệm vụ" : "[!] Nhận nhiệm vụ";
+                string qLabel = questOptions.Count > 1 ? $"{baseAction} ({opt.QuestId})" : baseAction;
+                created.Add(ArenaUiStyle.CreateButton("QuestOpt_" + i, buttonsRoot, theme, qLabel, 114f, 54f, 13f, () =>
                 {
                     if (router.QuestSession == null) return;
                     var res = router.QuestSession.ExecuteNpcQuestOption(opt, currentNpc);
                     router.ShowToast(res);
+                    if (res.ok)
+                    {
+                        string speechHint = router.QuestSession.GetPostQuestActionSpeechHint(opt, currentNpc);
+                        router.Speak(currentNpc, speechHint);
+                        return;
+                    }
                     Refresh();
                     if (buttonsRoot.childCount > 0 && EventSystem.current != null)
                         EventSystem.current.SetSelectedGameObject(buttonsRoot.GetChild(0).gameObject);

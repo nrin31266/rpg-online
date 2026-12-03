@@ -80,6 +80,10 @@ namespace HuyenLo.Probes.UI
         private Action entryClosed;
         private GameObject entryReturnSelection;
         private bool npcFocusExplicit;
+        private bool dropFocusExplicit;
+        private bool interactableFocusExplicit;
+        private BambooProbeDebugTools probeDebugTools;
+        private BambooProbeSkillPreview probeSkillPreview;
         private bool deathObserving;
         private bool deathModalTriggered;
 
@@ -99,6 +103,10 @@ namespace HuyenLo.Probes.UI
         public ArenaAudioPresenter AudioPresenter => audioPresenter != null ? audioPresenter : (audioPresenter = FindAnyObjectByType<ArenaAudioPresenter>());
         public int FocusedNpcIndex { get; private set; } = -1;
         public bool IsNpcFocusPinned => FocusedNpcIndex >= 0 && npcFocusExplicit;
+        public long FocusedDropId { get; private set; } = -1;
+        public string FocusedInteractableId { get; private set; }
+        public bool IsDropFocusPinned => FocusedDropId >= 0 && dropFocusExplicit;
+        public bool IsInteractableFocusPinned => !string.IsNullOrEmpty(FocusedInteractableId) && interactableFocusExplicit;
         public bool ShowExitArrows { get; set; } = true;
         public bool ShowQuestArrow { get; set; } = true;
         public int TrackedQuestIndex { get; set; } = 0; // 0 = Auto (Q6 -> Q12), 1 = Q6, 2 = Q12
@@ -130,6 +138,11 @@ namespace HuyenLo.Probes.UI
             questSession = FindAnyObjectByType<QuestSession>();
             interactableSession = FindAnyObjectByType<WorldInteractableSession>();
             audioPresenter = FindAnyObjectByType<ArenaAudioPresenter>();
+            if (combat != null)
+            {
+                probeDebugTools = combat.GetComponent<BambooProbeDebugTools>();
+                probeSkillPreview = combat.GetComponent<BambooProbeSkillPreview>();
+            }
             if (theme != null && theme.bodyBold != null && theme.bodyBold.sourceFontFile != null)
                 BambooProbeCombatText.LabelFont = theme.bodyBold.sourceFontFile;
             if (toastRoot != null) toastRoot.SetActive(false);
@@ -165,6 +178,14 @@ namespace HuyenLo.Probes.UI
             UpdateDeathFlow();
             HandleWorldInteractFallback();
 
+            if (!HasBlockingModal && !HasEntryPrompt && !IsTextInputFocused && Keyboard.current != null &&
+                (Keyboard.current.escapeKey.wasPressedThisFrame || Keyboard.current.digit2Key.wasPressedThisFrame) &&
+                (combat == null || (!combat.Pending && combat.Focus < 0)) && FocusedNpcIndex < 0)
+            {
+                ClearDropFocus();
+                ClearInteractableFocus();
+            }
+
             // Prevent UGUI button click on HUD from leaving EventSystem selection stuck on a button.
             if (!HasBlockingModal && !IsTextInputFocused && EventSystem.current != null && EventSystem.current.currentSelectedGameObject != null)
             {
@@ -175,6 +196,11 @@ namespace HuyenLo.Probes.UI
             if (EventSystem.current != null)
                 EventSystem.current.sendNavigationEvents = !HasBlockingModal;
             UpdateNavigationFrame();
+        }
+
+        private void LateUpdate()
+        {
+            HandleWorldClickFocus();
         }
 
         private Transform ModalRoot => HasEntryPrompt ? entryRoot : TopModal switch
@@ -568,15 +594,67 @@ namespace HuyenLo.Probes.UI
 
             Vector2 playerPos = combat.transform.position;
             var loot = LootSession;
+            if (FocusedDropId >= 0 && loot != null)
+            {
+                var focusedDrop = loot.Container.GetByDropId(FocusedDropId);
+                if (focusedDrop != null)
+                {
+                    if (Vector2.Distance(playerPos, focusedDrop.Position) <= loot.Container.PickupRange + 1e-3f)
+                    {
+                        bool ok = loot.TryPickup(FocusedDropId, out string msg);
+                        if (ok) ClearDropFocus();
+                        if (!string.IsNullOrEmpty(msg)) ShowToast(ok, msg);
+                        MarkGameplayInputConsumed();
+                        return;
+                    }
+                    if (dropFocusExplicit)
+                    {
+                        ShowToast(false, "Hãy lại gần vật phẩm để nhặt");
+                        MarkGameplayInputConsumed();
+                        return;
+                    }
+                }
+                else
+                {
+                    ClearDropFocus();
+                }
+            }
+
             if (loot != null && loot.FindNearestInteractable(playerPos) != null)
             {
                 bool ok = loot.TryPickupNearest(out string msg);
+                if (ok) ClearDropFocus();
                 if (!string.IsNullOrEmpty(msg)) ShowToast(ok, msg);
                 MarkGameplayInputConsumed();
                 return;
             }
 
             var worldInter = InteractableSession;
+            if (!string.IsNullOrEmpty(FocusedInteractableId) && worldInter != null)
+            {
+                if (worldInter.TryGetDef(FocusedInteractableId, out var focusedDef))
+                {
+                    float range = focusedDef.interactRange > 0f ? focusedDef.interactRange : HuyenLo.Gameplay.Domain.WorldInteractableRegistry.DefaultInteractRange;
+                    if (Vector2.Distance(playerPos, focusedDef.position) <= range + 1e-3f)
+                    {
+                        bool ok = worldInter.TryInteract(FocusedInteractableId, out string msg);
+                        if (!string.IsNullOrEmpty(msg)) ShowToast(ok, msg);
+                        MarkGameplayInputConsumed();
+                        return;
+                    }
+                    if (interactableFocusExplicit)
+                    {
+                        ShowToast(false, "Hãy lại gần để tương tác");
+                        MarkGameplayInputConsumed();
+                        return;
+                    }
+                }
+                else
+                {
+                    ClearInteractableFocus();
+                }
+            }
+
             if (worldInter != null && worldInter.FindNearestInteractable(playerPos) != null)
             {
                 bool ok = worldInter.TryInteractNearest(out string msg);
@@ -605,14 +683,62 @@ namespace HuyenLo.Probes.UI
 
             Vector2 playerPos = combat.transform.position;
             var loot = LootSession;
+            if (FocusedDropId >= 0 && loot != null)
+            {
+                var focusedDrop = loot.Container.GetByDropId(FocusedDropId);
+                if (focusedDrop != null)
+                {
+                    if (Vector2.Distance(playerPos, focusedDrop.Position) <= loot.Container.PickupRange + 1e-3f)
+                    {
+                        bool ok = loot.TryPickup(FocusedDropId, out string msg);
+                        if (ok) ClearDropFocus();
+                        if (!string.IsNullOrEmpty(msg)) ShowToast(ok, msg);
+                        return true;
+                    }
+                    if (dropFocusExplicit)
+                    {
+                        ShowToast(false, "Hãy lại gần vật phẩm để nhặt");
+                        return true;
+                    }
+                }
+                else
+                {
+                    ClearDropFocus();
+                }
+            }
+
             if (loot != null && loot.FindNearestInteractable(playerPos) != null)
             {
                 bool ok = loot.TryPickupNearest(out string msg);
+                if (ok) ClearDropFocus();
                 if (!string.IsNullOrEmpty(msg)) ShowToast(ok, msg);
                 return true;
             }
 
             var worldInter = InteractableSession;
+            if (!string.IsNullOrEmpty(FocusedInteractableId) && worldInter != null)
+            {
+                if (worldInter.TryGetDef(FocusedInteractableId, out var focusedDef))
+                {
+                    float range = focusedDef.interactRange > 0f ? focusedDef.interactRange : HuyenLo.Gameplay.Domain.WorldInteractableRegistry.DefaultInteractRange;
+                    if (Vector2.Distance(playerPos, focusedDef.position) <= range + 1e-3f)
+                    {
+                        bool ok = worldInter.TryInteract(FocusedInteractableId, out string msg);
+                        if (!string.IsNullOrEmpty(msg)) ShowToast(ok, msg);
+                        return true;
+                    }
+                    if (interactableFocusExplicit)
+                    {
+                        ShowToast(false, "Hãy lại gần để tương tác");
+                        return true;
+                    }
+                }
+                else
+                {
+                    ClearInteractableFocus();
+                }
+            }
+
             if (worldInter != null && worldInter.FindNearestInteractable(playerPos) != null)
             {
                 bool ok = worldInter.TryInteractNearest(out string msg);
@@ -890,21 +1016,66 @@ namespace HuyenLo.Probes.UI
                 if ((combat != null && combat.Focus >= 0) || npcView == null || economy == null ||
                     Vector2.Distance(economy.transform.position, npcView.transform.position) > 9f)
                     ClearNpcFocus();
+                else
+                {
+                    ClearDropFocus();
+                    ClearInteractableFocus();
+                }
                 return;
             }
 
             if (combat == null || !combat.enabled || !combat.CombatEnabled || HasBlockingModal || economy == null) return;
-            if (combat.Selection == BambooProbeCombatSession.FocusMode.Explicit || npcFocusExplicit) return;
+
+            // Validate active explicit/auto drop or interactable focus before evaluating auto acquisition.
+            if (FocusedDropId >= 0)
+            {
+                var loot = LootSession;
+                var entry = loot != null ? loot.Container.GetByDropId(FocusedDropId) : null;
+                float maxDist = dropFocusExplicit ? 9f : HuyenLo.Gameplay.Domain.GroundLootContainer.DefaultPickupRange + 0.1f;
+                if (entry == null || combat.Focus >= 0 || FocusedNpcIndex >= 0 ||
+                    Vector2.Distance(economy.transform.position, entry.Position) > maxDist)
+                {
+                    ClearDropFocus();
+                }
+                else if (dropFocusExplicit)
+                {
+                    return;
+                }
+            }
+
+            if (!string.IsNullOrEmpty(FocusedInteractableId))
+            {
+                var worldInter = InteractableSession;
+                if (worldInter == null || !worldInter.TryGetDef(FocusedInteractableId, out var def) ||
+                    combat.Focus >= 0 || FocusedNpcIndex >= 0 ||
+                    Vector2.Distance(economy.transform.position, def.position) >
+                    (interactableFocusExplicit ? 9f : (def.interactRange > 0f ? def.interactRange : HuyenLo.Gameplay.Domain.WorldInteractableRegistry.DefaultInteractRange) + 0.1f))
+                {
+                    ClearInteractableFocus();
+                }
+                else if (interactableFocusExplicit)
+                {
+                    return;
+                }
+            }
+
+            if (combat.Selection == BambooProbeCombatSession.FocusMode.Explicit || npcFocusExplicit)
+            {
+                ClearDropFocus();
+                ClearInteractableFocus();
+                return;
+            }
             if (combat.PlayerActing || combat.Pending) return;
             if (combat.AcquireMode == BambooProbeCombatSession.FocusAcquireMode.AttackToLock &&
-                combat.Focus < 0 && FocusedNpcIndex < 0)
+                combat.Focus < 0 && FocusedNpcIndex < 0 &&
+                FocusedDropId < 0 && string.IsNullOrEmpty(FocusedInteractableId))
                 return;
 
             int nearestNpc = -1;
             float npcDist = float.MaxValue;
+            Vector2 pPos = economy.transform.position;
             if (arena != null && arena.Npcs != null)
             {
-                Vector2 pPos = economy.transform.position;
                 for (int i = 0; i < arena.Npcs.Length; i++)
                 {
                     var view = arena.Npcs[i].view;
@@ -922,7 +1093,7 @@ namespace HuyenLo.Probes.UI
             if (nearestNpc >= 0)
             {
                 float effectiveMobDist = combat.Focus >= 0 && combat.Mobs != null && combat.Focus < combat.Mobs.Length && combat.Mobs[combat.Focus].hp > 0
-                    ? Vector2.Distance(economy.transform.position, combat.Mobs[combat.Focus].position)
+                    ? Vector2.Distance(pPos, combat.Mobs[combat.Focus].position)
                     : (hasAutoMob ? mobDist : float.MaxValue);
                 if (npcDist + 0.25f < effectiveMobDist)
                 {
@@ -930,18 +1101,66 @@ namespace HuyenLo.Probes.UI
                     FocusedNpcIndex = nearestNpc;
                     npcFocusExplicit = false;
                     combat.SetNpcFocusActive(true);
+                    ClearDropFocus();
+                    ClearInteractableFocus();
                     return;
                 }
             }
 
             if (FocusedNpcIndex >= 0 && !npcFocusExplicit)
                 ClearNpcFocus();
+
+            // Only focus ground loot / world interactables automatically when neither Mob nor NPC is in focus.
+            if (combat.Focus >= 0 || FocusedNpcIndex >= 0)
+            {
+                ClearDropFocus();
+                ClearInteractableFocus();
+                return;
+            }
+
+            var nearestDrop = LootSession != null ? LootSession.FindNearestInteractable(pPos) : null;
+            if (nearestDrop != null)
+            {
+                FocusedDropId = nearestDrop.DropId;
+                dropFocusExplicit = false;
+                ClearInteractableFocus();
+                return;
+            }
+
+            var nearestInter = InteractableSession != null ? InteractableSession.FindNearestInteractable(pPos) : null;
+            if (nearestInter != null)
+            {
+                FocusedInteractableId = nearestInter.id;
+                interactableFocusExplicit = false;
+                ClearDropFocus();
+                return;
+            }
+
+            ClearDropFocus();
+            ClearInteractableFocus();
+        }
+
+        private enum TargetCandidateKind
+        {
+            Npc = 0,
+            Drop = 1,
+            Interactable = 2,
+            Mob = 3
+        }
+
+        private struct TargetCandidate
+        {
+            public TargetCandidateKind Kind;
+            public int Index;
+            public long DropId;
+            public string InteractableId;
+            public float X;
         }
 
         public void CycleUnifiedTarget(int direction)
         {
             if (combat == null) return;
-            var candidates = new List<(bool isNpc, int index, float x)>();
+            var candidates = new List<TargetCandidate>();
             Vector2 pPos = combat.transform.position;
 
             if (arena != null && arena.Npcs != null)
@@ -951,7 +1170,54 @@ namespace HuyenLo.Probes.UI
                     var view = arena.Npcs[i].view;
                     if (view == null) continue;
                     if (Vector2.Distance(pPos, view.transform.position) <= 5f)
-                        candidates.Add((true, i, view.transform.position.x));
+                    {
+                        candidates.Add(new TargetCandidate
+                        {
+                            Kind = TargetCandidateKind.Npc,
+                            Index = i,
+                            X = view.transform.position.x
+                        });
+                    }
+                }
+            }
+
+            var loot = LootSession;
+            if (loot != null)
+            {
+                var drops = loot.Container.Entries;
+                for (int i = 0; i < drops.Count; i++)
+                {
+                    var d = drops[i];
+                    if (d == null) continue;
+                    if (Vector2.Distance(pPos, d.Position) <= 6f)
+                    {
+                        candidates.Add(new TargetCandidate
+                        {
+                            Kind = TargetCandidateKind.Drop,
+                            DropId = d.DropId,
+                            X = d.Position.x
+                        });
+                    }
+                }
+            }
+
+            var worldInter = InteractableSession;
+            if (worldInter != null && worldInter.Anchors != null)
+            {
+                for (int i = 0; i < worldInter.Anchors.Count; i++)
+                {
+                    var a = worldInter.Anchors[i];
+                    if (a == null || string.IsNullOrEmpty(a.id)) continue;
+                    if (!worldInter.TryGetAnchorPosition(a.id, out var pos)) continue;
+                    if (Vector2.Distance(pPos, pos) <= 6f)
+                    {
+                        candidates.Add(new TargetCandidate
+                        {
+                            Kind = TargetCandidateKind.Interactable,
+                            InteractableId = a.id,
+                            X = pos.x
+                        });
+                    }
                 }
             }
 
@@ -963,38 +1229,61 @@ namespace HuyenLo.Probes.UI
                     var m = mobs[i];
                     if (m.hp <= 0) continue;
                     if (Mathf.Max(Mathf.Abs(pPos.x - m.position.x), Mathf.Abs(pPos.y - m.position.y)) <= 12f)
-                        candidates.Add((false, i, m.position.x));
+                    {
+                        candidates.Add(new TargetCandidate
+                        {
+                            Kind = TargetCandidateKind.Mob,
+                            Index = i,
+                            X = m.position.x
+                        });
+                    }
                 }
             }
 
             if (candidates.Count == 0) return;
             candidates.Sort((a, b) =>
             {
-                int cmpX = a.x.CompareTo(b.x);
+                int cmpX = a.X.CompareTo(b.X);
                 if (cmpX != 0) return cmpX;
-                int cmpKind = a.isNpc.CompareTo(b.isNpc);
-                return cmpKind != 0 ? cmpKind : a.index.CompareTo(b.index);
+                int cmpKind = ((int)a.Kind).CompareTo((int)b.Kind);
+                if (cmpKind != 0) return cmpKind;
+                if (a.Kind == TargetCandidateKind.Drop) return a.DropId.CompareTo(b.DropId);
+                if (a.Kind == TargetCandidateKind.Interactable) return string.CompareOrdinal(a.InteractableId, b.InteractableId);
+                return a.Index.CompareTo(b.Index);
             });
 
             int curIdx = -1;
             if (FocusedNpcIndex >= 0)
-                curIdx = candidates.FindIndex(c => c.isNpc && c.index == FocusedNpcIndex);
+                curIdx = candidates.FindIndex(c => c.Kind == TargetCandidateKind.Npc && c.Index == FocusedNpcIndex);
+            else if (FocusedDropId >= 0)
+                curIdx = candidates.FindIndex(c => c.Kind == TargetCandidateKind.Drop && c.DropId == FocusedDropId);
+            else if (!string.IsNullOrEmpty(FocusedInteractableId))
+                curIdx = candidates.FindIndex(c => c.Kind == TargetCandidateKind.Interactable && string.Equals(c.InteractableId, FocusedInteractableId, StringComparison.Ordinal));
             else if (combat.Focus >= 0)
-                curIdx = candidates.FindIndex(c => !c.isNpc && c.index == combat.Focus);
+                curIdx = candidates.FindIndex(c => c.Kind == TargetCandidateKind.Mob && c.Index == combat.Focus);
 
             int step = direction < 0 ? -1 : 1;
             int nextIdx = curIdx < 0
                 ? (step > 0 ? 0 : candidates.Count - 1)
                 : (curIdx + step + candidates.Count) % candidates.Count;
             var chosen = candidates[nextIdx];
-            if (chosen.isNpc)
+            switch (chosen.Kind)
             {
-                FocusNpc(chosen.index, explicitFocus: true);
-            }
-            else
-            {
-                ClearNpcFocus();
-                combat.Select(chosen.index, BambooProbeCombatSession.FocusMode.Explicit);
+                case TargetCandidateKind.Npc:
+                    FocusNpc(chosen.Index, explicitFocus: true);
+                    break;
+                case TargetCandidateKind.Drop:
+                    FocusDrop(chosen.DropId);
+                    break;
+                case TargetCandidateKind.Interactable:
+                    FocusInteractable(chosen.InteractableId);
+                    break;
+                case TargetCandidateKind.Mob:
+                    ClearNpcFocus();
+                    ClearDropFocus();
+                    ClearInteractableFocus();
+                    combat.Select(chosen.Index, BambooProbeCombatSession.FocusMode.Explicit);
+                    break;
             }
         }
 
@@ -1009,9 +1298,55 @@ namespace HuyenLo.Probes.UI
             npcFocusExplicit = explicitFocus;
             if (explicitFocus)
             {
+                ClearDropFocus();
+                ClearInteractableFocus();
                 combat?.CancelPending();
                 combat?.ClearFocus();
                 if (combat != null) combat.SetNpcFocusActive(true);
+            }
+        }
+
+        public void FocusDrop(long dropId) => FocusDrop(dropId, explicitFocus: true);
+
+        public void FocusDrop(long dropId, bool explicitFocus)
+        {
+            var loot = LootSession;
+            if (dropId < 0 || loot == null || loot.Container.GetByDropId(dropId) == null)
+            {
+                ClearDropFocus();
+                return;
+            }
+
+            FocusedDropId = dropId;
+            dropFocusExplicit = explicitFocus;
+            ClearInteractableFocus();
+            ClearNpcFocus();
+            if (explicitFocus)
+            {
+                combat?.CancelPending();
+                combat?.ClearFocus();
+            }
+        }
+
+        public void FocusInteractable(string id) => FocusInteractable(id, explicitFocus: true);
+
+        public void FocusInteractable(string id, bool explicitFocus)
+        {
+            var worldInter = InteractableSession;
+            if (string.IsNullOrEmpty(id) || worldInter == null || !worldInter.TryGetDef(id, out _))
+            {
+                ClearInteractableFocus();
+                return;
+            }
+
+            FocusedInteractableId = id;
+            interactableFocusExplicit = explicitFocus;
+            ClearDropFocus();
+            ClearNpcFocus();
+            if (explicitFocus)
+            {
+                combat?.CancelPending();
+                combat?.ClearFocus();
             }
         }
 
@@ -1020,6 +1355,136 @@ namespace HuyenLo.Probes.UI
             FocusedNpcIndex = -1;
             npcFocusExplicit = false;
             if (combat != null) combat.SetNpcFocusActive(false);
+        }
+
+        public void ClearDropFocus()
+        {
+            FocusedDropId = -1;
+            dropFocusExplicit = false;
+        }
+
+        public void ClearInteractableFocus()
+        {
+            FocusedInteractableId = null;
+            interactableFocusExplicit = false;
+        }
+
+        private void HandleWorldClickFocus()
+        {
+            if (HasBlockingModal || HasEntryPrompt || IsTextInputFocused || ConsumedGameplayInputThisFrame || IsDevOpen)
+                return;
+            if (combat == null || !combat.enabled || !combat.CombatEnabled || combat.PlayerHP <= 0)
+                return;
+
+            var mouse = Mouse.current;
+            if (mouse == null || !mouse.leftButton.wasPressedThisFrame || Camera.main == null)
+                return;
+
+            Vector2 screenPos = mouse.position.ReadValue();
+            if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+                return;
+            if (probeDebugTools != null && probeDebugTools.ContainsPointer(screenPos))
+                return;
+            if (probeSkillPreview != null && probeSkillPreview.ContainsPointer(screenPos))
+                return;
+            if (arena != null && arena.ContainsPointer(screenPos))
+                return;
+
+            Vector2 worldClick = Camera.main.ScreenToWorldPoint(screenPos);
+
+            // NSO click priority: NPC -> GroundItem -> Interactable -> Mob.
+            if (IsWorldPointOnNpc(worldClick))
+            {
+                ClearDropFocus();
+                ClearInteractableFocus();
+                return;
+            }
+
+            if (TryFindDropAtClick(worldClick, out long dropId))
+            {
+                FocusDrop(dropId, explicitFocus: true);
+                return;
+            }
+
+            if (TryFindInteractableAtClick(worldClick, out string interactableId))
+            {
+                FocusInteractable(interactableId, explicitFocus: true);
+                return;
+            }
+
+            if (combat.Focus >= 0)
+            {
+                ClearDropFocus();
+                ClearInteractableFocus();
+            }
+        }
+
+        private bool IsWorldPointOnNpc(Vector2 world)
+        {
+            if (arena == null || arena.Npcs == null) return false;
+            for (int i = 0; i < arena.Npcs.Length; i++)
+            {
+                var view = arena.Npcs[i].view;
+                if (view == null || view.sprite == null) continue;
+                var bounds = view.sprite.bounds;
+                Vector3 pos = view.transform.position;
+                Vector3 scale = view.transform.localScale;
+                var rect = new Rect(
+                    pos.x + bounds.min.x * scale.x - 0.15f,
+                    pos.y + bounds.min.y * scale.y - 0.1f,
+                    bounds.size.x * Mathf.Abs(scale.x) + 0.3f,
+                    bounds.size.y * Mathf.Abs(scale.y) + 0.2f);
+                if (rect.Contains(world)) return true;
+            }
+            return false;
+        }
+
+        private bool TryFindDropAtClick(Vector2 world, out long dropId)
+        {
+            dropId = -1;
+            var loot = LootSession;
+            if (loot == null) return false;
+
+            const float ClickRadius = 0.55f;
+            float bestDistSq = ClickRadius * ClickRadius;
+            var entries = loot.Container.Entries;
+            for (int i = 0; i < entries.Count; i++)
+            {
+                var e = entries[i];
+                if (e == null) continue;
+                Vector2 center = e.Position + Vector2.up * 0.22f;
+                float distSq = (world - center).sqrMagnitude;
+                if (distSq <= bestDistSq)
+                {
+                    bestDistSq = distSq;
+                    dropId = e.DropId;
+                }
+            }
+            return dropId >= 0;
+        }
+
+        private bool TryFindInteractableAtClick(Vector2 world, out string interactableId)
+        {
+            interactableId = null;
+            var worldInter = InteractableSession;
+            if (worldInter == null || worldInter.Anchors == null) return false;
+
+            const float ClickRadius = 0.85f;
+            float bestDistSq = ClickRadius * ClickRadius;
+            for (int i = 0; i < worldInter.Anchors.Count; i++)
+            {
+                var a = worldInter.Anchors[i];
+                if (a == null || string.IsNullOrEmpty(a.id)) continue;
+                if (!worldInter.TryGetAnchorPosition(a.id, out var pos)) continue;
+                Vector2 center = new Vector2(pos.x, pos.y + 0.5f);
+                float distSq = (world - center).sqrMagnitude;
+                if (distSq <= bestDistSq)
+                {
+                    bestDistSq = distSq;
+                    interactableId = a.id;
+                }
+            }
+            return !string.IsNullOrEmpty(interactableId);
         }
 
         public void OpenNpcDialogue(NpcId npcId)

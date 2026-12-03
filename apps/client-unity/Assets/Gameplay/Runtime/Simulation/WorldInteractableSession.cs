@@ -155,6 +155,44 @@ namespace HuyenLo.Probes.Simulation
                 unlocked ? new Color(0.24f, 0.90f, 0.66f) : new Color(1f, 0.45f, 0.35f));
         }
 
+        public bool TryGetAnchorPosition(string id, out Vector3 worldPos)
+        {
+            if (!string.IsNullOrEmpty(id))
+            {
+                if (anchorById.TryGetValue(id, out var entry) && entry.anchor != null)
+                {
+                    worldPos = entry.anchor.position;
+                    return true;
+                }
+
+                var def = Registry.GetDefinition(id);
+                if (def != null)
+                {
+                    worldPos = new Vector3(def.position.x, def.position.y, 0f);
+                    return true;
+                }
+            }
+
+            worldPos = default;
+            return false;
+        }
+
+        public bool TryGetDef(string id, out WorldInteractableDef def)
+        {
+            def = null;
+            if (string.IsNullOrEmpty(id))
+                return false;
+
+            def = Registry.GetDefinition(id);
+            if (def == null)
+                return false;
+
+            if (anchorById.TryGetValue(id, out var entry) && entry.anchor != null)
+                def.position = entry.anchor.position;
+
+            return true;
+        }
+
         public WorldInteractableDef FindNearestInteractable(Vector2 pos)
         {
             if (anchors == null) return null;
