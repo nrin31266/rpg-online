@@ -32,8 +32,14 @@ namespace HuyenLo.Probes.Simulation
         private BambooProbeCombatSession subscribedCombat;
         private HuyenLo.Probes.UI.ArenaUiRouter uiRouter;
 
-        public GroundLootContainer Container { get; } = new GroundLootContainer();
+        private readonly Dictionary<string, GroundLootContainer> dropsByZone = new Dictionary<string, GroundLootContainer>();
+        private string activeZoneId;
+        private long nextDropId = 1;
+        private GroundLootContainer container;
 
+        public GroundLootContainer Container => container ??= CreateZoneContainer();
+
+        public event Action OnActiveZoneChanged;
         public event Action<GroundDropEntry> OnDropSpawned;
         public event Action<long, Vector2> OnDropPickedUp;
         public event Action<long, Vector2, string, Color> OnDropPickupFeedback;
@@ -76,6 +82,30 @@ namespace HuyenLo.Probes.Simulation
         private void OnDisable()
         {
             UnsubscribeCombat();
+        }
+
+        private GroundLootContainer CreateZoneContainer()
+            => new GroundLootContainer(allocateDropId: () => nextDropId++);
+
+        public void SetActiveZone(string zoneId)
+        {
+            if (string.IsNullOrEmpty(zoneId) || zoneId == activeZoneId) return;
+            if (!dropsByZone.TryGetValue(zoneId, out var next))
+            {
+                next = activeZoneId == null ? Container : CreateZoneContainer();
+                dropsByZone.Add(zoneId, next);
+            }
+            activeZoneId = zoneId;
+            container = next;
+            container.TickDespawn(CurrentTime);
+            OnActiveZoneChanged?.Invoke();
+        }
+
+        public void ResetWorldDrops()
+        {
+            foreach (var zone in dropsByZone.Values)
+                if (zone != container) zone.ClearAll();
+            ClearAllDrops();
         }
 
         public void ClearAllDrops()
@@ -162,8 +192,10 @@ namespace HuyenLo.Probes.Simulation
 
         public const float DropLandDelaySeconds = 0.46f;
 
+        public float GetDropAge(GroundDropEntry entry) => Mathf.Max(0f, CurrentTime - entry.SpawnTime);
+
         public bool IsDropLanded(GroundDropEntry entry)
-            => entry != null && (CurrentTime - entry.SpawnTime) >= DropLandDelaySeconds;
+            => entry != null && GetDropAge(entry) >= DropLandDelaySeconds;
 
         public bool IsDropLanded(long dropId) => IsDropLanded(Container.GetByDropId(dropId));
 
@@ -309,10 +341,12 @@ namespace HuyenLo.Probes.Simulation
 
             var outcome = GroundLootTable.RollMobDrop(ctx, NextUnit);
             if (outcome.HasDrop)
-                SpawnOutcome(outcome, info.Position, info.MobLevel, isBossDrop: false, isLinhBienDrop: info.IsLinhBien);
+                SpawnOutcome(outcome, info.Position, info.MobLevel, isBossDrop: false, isLinhBienDrop: info.IsLinhBien,
+                    ownerLevelAtDeath: playerLevel);
         }
 
-        private void SpawnOutcome(RolledLootOutcome outcome, Vector2 mobPos, int mobLevel, bool isBossDrop, bool isLinhBienDrop, float? bossSlotOffset = null)
+        private void SpawnOutcome(RolledLootOutcome outcome, Vector2 mobPos, int mobLevel, bool isBossDrop,
+            bool isLinhBienDrop, float? bossSlotOffset = null, int ownerLevelAtDeath = 0)
         {
             string resolvedId = ResolveCatalogTemplateId(outcome.TemplateId);
             float scatterX;
@@ -349,7 +383,8 @@ namespace HuyenLo.Probes.Simulation
                 questId: null,
                 category: outcome.Category,
                 spawnOrigin: originPos,
-                mobLevel: mobLevel);
+                mobLevel: mobLevel,
+                ownerLevelAtDeath: ownerLevelAtDeath);
 
             if (entry != null)
                 OnDropSpawned?.Invoke(entry);

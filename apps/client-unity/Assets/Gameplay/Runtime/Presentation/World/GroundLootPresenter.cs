@@ -189,7 +189,10 @@ namespace HuyenLo.Probes.Presentation
             var root = new GameObject($"GroundDrop_{entry.DropId}");
             root.transform.SetParent(EnsureLootVisualRoot(), worldPositionStays: false);
             Vector2 origin = entry.SpawnOrigin;
-            root.transform.position = new Vector3(origin.x, origin.y, 0f);
+            float age = lootSession != null ? lootSession.GetDropAge(entry) : 0f;
+            bool landed = age >= PopInDuration;
+            Vector2 start = landed ? entry.Position + Vector2.up * 0.22f : origin;
+            root.transform.position = start;
 
             Sprite iconSprite = ResolveSprite(entry);
             var iconGo = new GameObject("Icon");
@@ -226,8 +229,8 @@ namespace HuyenLo.Probes.Presentation
                 GlowRenderer = glowRenderer,
                 SpawnOrigin = origin,
                 AnchorPosition = entry.Position,
-                Phase = DropVisualPhase.PopIn,
-                PhaseTime = 0f,
+                Phase = landed ? DropVisualPhase.Resting : DropVisualPhase.PopIn,
+                PhaseTime = landed ? 0f : age,
                 IsQuest = entry.IsQuestItem
             };
         }
@@ -270,9 +273,17 @@ namespace HuyenLo.Probes.Presentation
         {
             foreach (var kv in active)
             {
-                if (kv.Value.Root != null) Destroy(kv.Value.Root);
+                if (kv.Value.Root == null) continue;
+                kv.Value.Root.SetActive(false);
+                Destroy(kv.Value.Root);
             }
             active.Clear();
+        }
+
+        private void RefreshActiveZone()
+        {
+            ClearAllVisuals();
+            SyncExistingEntries();
         }
 
         private void SyncExistingEntries()
@@ -352,6 +363,7 @@ namespace HuyenLo.Probes.Presentation
         {
             if (lootSession == null || subscribedLoot == lootSession) return;
             Unsubscribe();
+            lootSession.OnActiveZoneChanged += RefreshActiveZone;
             lootSession.OnDropSpawned += HandleDropSpawned;
             lootSession.OnDropPickedUp += HandleDropPickedUp;
             lootSession.OnDropPickupFeedback += HandleDropPickupFeedback;
@@ -362,6 +374,7 @@ namespace HuyenLo.Probes.Presentation
         private void Unsubscribe()
         {
             if (subscribedLoot == null) return;
+            subscribedLoot.OnActiveZoneChanged -= RefreshActiveZone;
             subscribedLoot.OnDropSpawned -= HandleDropSpawned;
             subscribedLoot.OnDropPickedUp -= HandleDropPickedUp;
             subscribedLoot.OnDropPickupFeedback -= HandleDropPickupFeedback;

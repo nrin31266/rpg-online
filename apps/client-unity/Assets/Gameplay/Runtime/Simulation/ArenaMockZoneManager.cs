@@ -117,6 +117,7 @@ namespace HuyenLo.Probes.Simulation
                 ApplyConfinerBounds(initialZone);
                 ApplyNpcPlacements(initialZone);
                 interactables?.SetActiveZone(CurrentZoneId);
+                lootSession?.SetActiveZone(CurrentZoneId);
                 devTools?.SetActiveColliderOverlay(initialZone.colliderOverlay);
                 if (devTools != null && IsMockGameplayMode)
                 {
@@ -229,7 +230,8 @@ namespace HuyenLo.Probes.Simulation
             }
             devTools?.SetActiveColliderOverlay(targetOverlay);
 
-            lootSession?.ClearAllDrops();
+            lootSession?.SetActiveZone(CurrentZoneId);
+            if (resetMobs) lootSession?.ClearAllDrops();
             interactables?.SetActiveZone(CurrentZoneId);
 
             Vector2 prevPos = motor != null ? motor.Position : Vector2.zero;
@@ -279,6 +281,7 @@ namespace HuyenLo.Probes.Simulation
                 economy.ResetJourneyTracking();
             }
             questSession?.DevResetToQ1();
+            lootSession?.ResetWorldDrops();
             foreach (var zone in zones ?? Array.Empty<ZoneEntry>())
             {
                 if (zone?.mobs == null) continue;

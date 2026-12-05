@@ -475,6 +475,61 @@ namespace HuyenLo.ProbeTests
         }
 
         [UnityTest]
+        public IEnumerator OwnedDropsSurviveMapChangesAndKeepTheirExpiry()
+        {
+            var zone = Object.FindAnyObjectByType<ArenaMockZoneManager>();
+            var loot = Object.FindAnyObjectByType<GroundLootSession>();
+            var presenter = Object.FindAnyObjectByType<GroundLootPresenter>();
+            Assert.IsTrue(zone.SwitchZone(ArenaMockZoneManager.SuongHoaZoneId));
+            combat.AIEnabled = false;
+            var drop = loot.SpawnDebugDrop(motor.Position, "pot_hp_1", 1);
+            var expiring = loot.Container.SpawnDrop("pot_hp_1", 1, 0, GroundLootSession.LocalPlayerActorId,
+                motor.Position, combat.Clock - GroundLootContainer.NormalDespawnSeconds + 1f);
+            yield return new WaitForSeconds(0.55f);
+            Assert.IsTrue(loot.IsDropLanded(drop));
+
+            Assert.IsTrue(zone.SwitchZone(ArenaMockZoneManager.VanKheZoneId));
+            Assert.IsNull(loot.Container.GetByDropId(drop.DropId));
+            Assert.IsFalse(presenter.TryGetVisualPosition(drop.DropId, out _));
+            var otherMapDrop = loot.SpawnDebugDrop(motor.Position, "pot_hp_1", 1);
+            Assert.AreNotEqual(drop.DropId, otherMapDrop.DropId);
+            combat.Step(2f);
+
+            Assert.IsTrue(zone.SwitchZone(ArenaMockZoneManager.SuongHoaZoneId));
+            Assert.AreSame(drop, loot.Container.GetByDropId(drop.DropId));
+            Assert.IsNull(loot.Container.GetByDropId(expiring.DropId));
+            Assert.IsNull(loot.Container.GetByDropId(otherMapDrop.DropId));
+            Assert.IsTrue(presenter.TryGetVisualPosition(drop.DropId, out var restored));
+            Assert.AreEqual(drop.Position.x, restored.x, 0.01f);
+            Assert.AreEqual(drop.Position.y + 0.22f, restored.y, 0.01f);
+            Assert.IsTrue(loot.TryPickup(drop.DropId, out string result), result);
+        }
+
+        [UnityTest]
+        public IEnumerator OwnerCanFocusAndPickUpAfterLevelingFromTheKill()
+        {
+            var zone = Object.FindAnyObjectByType<ArenaMockZoneManager>();
+            var loot = Object.FindAnyObjectByType<GroundLootSession>();
+            Assert.IsTrue(zone.SwitchZone(ArenaMockZoneManager.SuongHoaZoneId));
+            combat.AIEnabled = false;
+            loot.SetRngForTests(() => 0.05f);
+            economy.SetDevPlayerLevel(7);
+            economy.GrantMobExp(ProgressionCurve.CumulativeExpAtLevel(8) -
+                ProgressionCurve.CumulativeExpAtLevel(7) - 1, motor.Position);
+            int index = System.Array.FindIndex(combat.Mobs, mob => mob.level == 4);
+            Assert.GreaterOrEqual(index, 0);
+            var wolf = combat.Mobs[index];
+            Assert.IsTrue(motor.PlaceOnGround(wolf.position, resetCombat: false));
+            combat.HurtMob(index, wolf.hp, direct: false);
+            Assert.AreEqual(8, combat.PlayerLevel);
+            var drop = loot.Container.Entries.Single();
+            Assert.AreEqual(7, drop.OwnerLevelAtDeath);
+            yield return new WaitForSeconds(0.55f);
+            Assert.AreSame(drop, loot.FindNearestInteractable(motor.Position, ownerOnly: true));
+            Assert.IsTrue(loot.TryPickup(drop.DropId, out string result), result);
+        }
+
+        [UnityTest]
         public IEnumerator ZoneRoundTripKeepsMobLifeAndBossRespawnDeadline()
         {
             var zone = Object.FindAnyObjectByType<ArenaMockZoneManager>();
@@ -1072,10 +1127,16 @@ namespace HuyenLo.ProbeTests
             var lamPos = arena.Npcs[(int)NpcId.LamBa].view.transform.position;
             motor.PlaceOnGround(new Vector2(lamPos.x + 1.0f, lamPos.y + 0.1f), resetCombat: false);
             yield return new WaitForFixedUpdate();
-            for (int f = 0; f < 20; f++) yield return null;
+            Assert.IsTrue(economy.IsWithinNpcRange(NpcId.LamBa));
             uiRouter.Speak(NpcId.LamBa, "Kiểm tra bong bóng thoại không đuôi");
-            yield return null;
-            var speechRt = uiRouter.WorldHud.GetComponentsInChildren<Transform>(false).FirstOrDefault(t => t.name == "Speech");
+            Transform speechRt = null;
+            float speechDeadline = Time.realtimeSinceStartup + 1f;
+            while (speechRt == null && Time.realtimeSinceStartup < speechDeadline)
+            {
+                yield return null;
+                speechRt = uiRouter.WorldHud.GetComponentsInChildren<Transform>(false)
+                    .FirstOrDefault(t => t.name == "Speech");
+            }
             Assert.IsNotNull(speechRt);
             Assert.IsNull(speechRt.Find("Tail"));
 

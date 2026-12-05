@@ -41,6 +41,7 @@ namespace HuyenLo.Gameplay.Domain
         public bool IsBossDrop { get; }
         public bool IsLinhBienDrop { get; }
         public int MobLevel { get; }
+        public int OwnerLevelAtDeath { get; }
         public string QuestId { get; }
         public GroundLootCategory Category { get; }
 
@@ -67,7 +68,8 @@ namespace HuyenLo.Gameplay.Domain
             GroundLootCategory category = GroundLootCategory.None,
             IEnumerable<int> contributors = null,
             Vector2? spawnOrigin = null,
-            int mobLevel = 0)
+            int mobLevel = 0,
+            int ownerLevelAtDeath = 0)
         {
             DropId = dropId;
             TemplateId = templateId ?? string.Empty;
@@ -86,6 +88,7 @@ namespace HuyenLo.Gameplay.Domain
             IsBossDrop = isBossDrop;
             IsLinhBienDrop = isLinhBienDrop;
             MobLevel = mobLevel;
+            OwnerLevelAtDeath = ownerLevelAtDeath;
             QuestId = questId ?? string.Empty;
             Category = category;
 
@@ -122,6 +125,7 @@ namespace HuyenLo.Gameplay.Domain
 
         private readonly List<GroundDropEntry> entries = new List<GroundDropEntry>();
         private long nextDropId = 1;
+        private readonly Func<long> allocateDropId;
 
         public int Capacity { get; }
         public float PickupRange { get; }
@@ -131,13 +135,15 @@ namespace HuyenLo.Gameplay.Domain
         public GroundLootContainer(
             int capacity = DefaultMaxActiveDropsPerZone,
             float pickupRange = DefaultPickupRange,
-            long startingDropId = 1)
+            long startingDropId = 1,
+            Func<long> allocateDropId = null)
         {
             if (capacity <= 0) throw new ArgumentOutOfRangeException(nameof(capacity));
             if (pickupRange <= 0f) throw new ArgumentOutOfRangeException(nameof(pickupRange));
             Capacity = capacity;
             PickupRange = pickupRange;
             nextDropId = Math.Max(1L, startingDropId);
+            this.allocateDropId = allocateDropId;
         }
 
         /// <summary>
@@ -178,7 +184,8 @@ namespace HuyenLo.Gameplay.Domain
             GroundLootCategory category = GroundLootCategory.None,
             IEnumerable<int> contributors = null,
             Vector2? spawnOrigin = null,
-            int mobLevel = 0)
+            int mobLevel = 0,
+            int ownerLevelAtDeath = 0)
         {
             return TrySpawnDrop(
                 templateId,
@@ -197,7 +204,8 @@ namespace HuyenLo.Gameplay.Domain
                 category,
                 contributors,
                 spawnOrigin,
-                mobLevel)
+                mobLevel,
+                ownerLevelAtDeath)
                 ? entry
                 : null;
         }
@@ -219,7 +227,8 @@ namespace HuyenLo.Gameplay.Domain
             GroundLootCategory category = GroundLootCategory.None,
             IEnumerable<int> contributors = null,
             Vector2? spawnOrigin = null,
-            int mobLevel = 0)
+            int mobLevel = 0,
+            int ownerLevelAtDeath = 0)
         {
             entry = null;
             if (entries.Count >= Capacity)
@@ -233,7 +242,7 @@ namespace HuyenLo.Gameplay.Domain
             float despawnDuration = isBossDrop ? BossDespawnSeconds : NormalDespawnSeconds;
 
             entry = new GroundDropEntry(
-                dropId: nextDropId++,
+                dropId: allocateDropId?.Invoke() ?? nextDropId++,
                 templateId: templateId,
                 goldAmount: Math.Max(0, goldAmount),
                 quantity: Math.Max(0, quantity),
@@ -252,7 +261,8 @@ namespace HuyenLo.Gameplay.Domain
                 category: category,
                 contributors: contributors,
                 spawnOrigin: spawnOrigin,
-                mobLevel: mobLevel);
+                mobLevel: mobLevel,
+                ownerLevelAtDeath: ownerLevelAtDeath);
 
             entries.Add(entry);
             return true;
@@ -400,8 +410,10 @@ namespace HuyenLo.Gameplay.Domain
                 return true;
             }
 
-            if (!entry.IsBossDrop && actorLevel > 0 && entry.MobLevel > 0 &&
-                Math.Abs(actorLevel - entry.MobLevel) > ProgressionCurve.MaxLevelDeltaForFarmReward)
+            int eligibilityLevel = actorId == entry.OwnerId && entry.OwnerLevelAtDeath > 0
+                ? entry.OwnerLevelAtDeath : actorLevel;
+            if (!entry.IsBossDrop && eligibilityLevel > 0 && entry.MobLevel > 0 &&
+                Math.Abs(eligibilityLevel - entry.MobLevel) > ProgressionCurve.MaxLevelDeltaForFarmReward)
             {
                 failReason = "Chênh lệch cấp độ quá lớn để nhặt vật phẩm này";
                 return false;
