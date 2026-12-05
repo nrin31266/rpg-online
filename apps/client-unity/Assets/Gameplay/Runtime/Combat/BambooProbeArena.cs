@@ -32,9 +32,7 @@ namespace HuyenLo.Probes
         {
             useGUILayout = !useExternalDevUi;
             combat=GetComponent<BambooProbeCombatSession>(); dev=GetComponent<BambooProbeDebugTools>();input=GetComponent<BambooProbeInput>();
-            var mapRoot=GameObject.Find("MapRoot_CombatArena");
-            foreach (var tilemap in mapRoot != null ? mapRoot.GetComponentsInChildren<Tilemap>(true) : GetComponentsInChildren<Tilemap>(true))
-                if (tilemap.name == "ShallowWater") tilemap.animationFrameRate = BambooProbeWaterTile.ArenaAnimationSpeed;
+            BambooProbeWaterTile.SyncAnimatedTilemaps(GameObject.Find("MapRoot_CombatArena") ?? gameObject);
             string[] labels={"53 · Nấm","131 · Trúc","134 · Ong","178 · Sói","222 · Đạo Tặc","203 · Lực Sĩ","218 · Đao Vệ"};
             names=new GUIContent[labels.Length];for(int i=0;i<names.Length;i++)names[i]=new GUIContent(labels[i],roster[i+1].displayName);
             selected=1;level=roster[selected].level;
@@ -43,12 +41,17 @@ namespace HuyenLo.Probes
         private void Start() => combat.SetPlayerClass(1);
         private void Update()
         {
-            if (!useExternalDevUi && Keyboard.current != null && Keyboard.current.f3Key.wasPressedThisFrame)
+            if (!useExternalDevUi && Keyboard.current != null && Keyboard.current.f12Key.wasPressedThisFrame)
                 SetOpen(!open || dev.IsOpen);
             float phase = Time.time % NpcIdleCycleSeconds;
             int frame = phase < NpcIdleFirstFrameSeconds ? 0 : 1;
             if (frame == npcFrame) return;
-            npcFrame = frame; foreach (var npc in npcs) npc.view.sprite = npc.frames[frame];
+            npcFrame = frame;
+            foreach (var npc in npcs)
+            {
+                if (npc?.view != null && npc.view.gameObject.activeInHierarchy)
+                    npc.view.sprite = npc.frames[frame];
+            }
         }
         private void SetOpen(bool value)
         {
@@ -95,7 +98,7 @@ namespace HuyenLo.Probes
         {
             if (useExternalDevUi) return;
             var saved=GUI.matrix; GUI.matrix=Matrix4x4.Scale(new Vector3(Scale,Scale,1)); var p=Panel;
-            if(!dev.IsOpen && GUI.Button(new Rect(p.x,p.y,p.width,28),open ? "Ẩn sân thử [F3]" : "Sân thử · quái / phái [F3]")) SetOpen(!open);
+            if(!dev.IsOpen && GUI.Button(new Rect(p.x,p.y,p.width,28),open ? "Ẩn sân thử [F12]" : "Sân thử · quái / phái [F12]")) SetOpen(!open);
             if(open && !dev.IsOpen)
             {
                 GUILayout.BeginArea(new Rect(p.x,p.y+30,p.width,p.height-30),GUI.skin.box);
@@ -158,6 +161,7 @@ namespace HuyenLo.Probes
             if(Event.current.type!=EventType.Repaint || Camera.main==null) return;
             foreach(var npc in npcs)
             {
+                if (npc?.view == null || !npc.view.gameObject.activeInHierarchy) continue;
                 var point=Camera.main.WorldToScreenPoint(npc.view.transform.position+Vector3.up*1.85f);
                 if(point.z>0) GUI.Label(new Rect(point.x-65,Screen.height-point.y-22,130,22),npc.label);
             }

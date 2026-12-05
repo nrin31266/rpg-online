@@ -137,13 +137,13 @@ Tên hiển thị dưới đây dùng chung cho bảng kỹ năng, tooltip và V
 | Class / profile | Lv / manual | Primary / propagation | Power | Max | MP / CD | Status |
 | --- | --- | --- | --- | ---: | --- | --- |
 | Thanh Phong Trảm | 5 / Q6 | Cận chiến, một mục tiêu, 1,55 u | 1,20 × | 1 | 2 / 0,60 s | Không |
-| Phần Viêm Trảm | 10 / Q8 | Primary cận chiến 1,7 u + secondary gần primary; bounds ở contract dưới | 1,35 × / mục tiêu | 3 | 3 / 0,90 s | Bỏng 4% |
-| Thiên Cương Kiếm Khí | 17 / Q11 | Cận chiến: primary 1,85 u + secondary gần primary; primary-first falloff | 2,80 / 2,60 / 2,40 / 2,20 / 2,00 × | 5 | 16 / 6 s | Bỏng 70% |
+| Phần Viêm Trảm | 10 / Q8 | Primary cận chiến 1,7 u + secondary gần primary; bounds ở contract dưới | 1,35 × / mục tiêu | 3 | 3 / 0,60 s | Bỏng 4% |
+| Thiên Cương Kiếm Khí | 17 / Q11 | Cận chiến: primary 1,85 u + secondary gần primary; primary-first falloff | 2,80 / 2,60 / 2,40 / 2,20 / 2,00 × | 5 | 16 / 0,90 s | Bỏng 70% |
 | Linh Vũ Tiễn | 5 / Q6 | Một mục tiêu logic, 5,70 u; một tên hình ảnh | 1,15 × | 1 | 2 / 0,60 s | Không |
-| Tam Tinh Tiễn | 10 / Q8 | Spread logic 5,40 u, ba hit | 0,70 / 0,60 / 0,50 × / tên | 3 hit indices; tối đa 3 target, cho phép trùng target | 3 / 0,90 s | Băng Hàn: 5% Normal / 3% Linh; 2% Boss / PvP |
-| Huyền Băng Tiễn | 17 / Q11 | Mục tiêu chính 5,60 u + nổ quanh đích chính theo vùng lan của Arena | 2,80 × chính; 1,60 × phụ | 1 + 4 | 16 / 6 s | Băng Hàn: 55% Normal / 40% Linh; 100% Boss / PvP |
+| Tam Tinh Tiễn | 10 / Q8 | Spread logic 5,40 u, ba hit | 0,70 / 0,60 / 0,50 × / tên | 3 hit indices; tối đa 3 target, cho phép trùng target | 3 / 0,60 s | Băng Hàn: 5% Normal / 3% Linh; 2% Boss / PvP |
+| Huyền Băng Tiễn | 17 / Q11 | Mục tiêu chính 5,60 u + nổ quanh đích chính theo vùng lan của Arena | 2,80 × chính; 1,60 × phụ | 1 + 4 | 16 / 0,90 s | Băng Hàn: 55% Normal / 40% Linh; 100% Boss / PvP |
 
-Tầm đánh trong skill profiles là tầm thực, không cộng thêm nội tại. Chốt2026-11-30: cả ba kỹ năng Kiếm đều áp sát; S3 không có primary range xa5,5u. Các kỹ năng lan theo vùng chung ở [quy tắc lan](#target-propagation). Cung dùng bán kính theo từng chiêu trong bảng, đối xứng lên/xuống, không thêm trần độ cao3u; vẫn bị tường solid chặn. Mặt nền one-way mỏng không chặn đường ngắm hai phía. Phần Viêm Trảm có cùng Bỏng 4% ở mọi level từ Lv 10; Thiên Cương Kiếm Khí dùng cùng effect với 70% chance. Nội tại Lv 13 chỉ nhân sát thương trực tiếp khi đúng cự ly.
+Tầm đánh trong skill profiles là tầm thực, không cộng thêm nội tại. Chốt2026-11-30: cả ba kỹ năng Kiếm đều áp sát; S3 không có primary range xa5,5u. Các kỹ năng lan theo vùng chung ở [quy tắc lan](#target-propagation). Cung dùng bán kính theo từng chiêu trong bảng, đối xứng lên/xuống, không thêm trần độ cao3u; vẫn bị tường solid chặn. Mặt nền one-way mỏng không chặn đường ngắm hai phía. Phần Viêm Trảm có cùng Bỏng 4% ở mọi level từ Lv 10; Thiên Cương Kiếm Khí dùng cùng effect với 70% chance. Nội tại Lv 13 chỉ nhân sát thương trực tiếp khi đúng cự ly. **Đã chốt tốc độ & hồi chiêu skill chính thức:** Tân Lữ `0,70 s`, S1 `0,60 s`, S2 `0,60 s`, S3 `0,90 s` (`SkillCooldown(0..6) = {0.7, 0.6, 0.6, 0.9, 0.6, 0.6, 0.9}`), dùng làm thông số thực thống nhất ở cả Sân Test lẫn Gameplay Mock/Offline.
 
 <a id="focus-input"></a>
 

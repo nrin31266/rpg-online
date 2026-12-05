@@ -13,12 +13,14 @@ namespace HuyenLo.Probes
         private static string pendingWorldLabel;
         private static Color pendingWorldColor;
         private static float pendingWorldScale = 1f;
+        private static float pendingWorldDuration = 0.85f;
 
         public static event System.Action<Vector3, int, bool, bool, Sprite> OnFloatingSpawn;
         public static event System.Action<Vector3, string, Color, float> OnWorldFeedbackSpawn;
         public static Sprite CritIcon { get; set; }
         public static Font LabelFont { get; set; }
         public static float CurrentFeedbackScale => hasPendingWorldFeedback ? pendingWorldScale : 1f;
+        public static float CurrentFeedbackDuration => hasPendingWorldFeedback ? pendingWorldDuration : 0.85f;
 
         public static string Label(int value, bool critical)
             => hasPendingWorldFeedback && value == WorldFeedbackSentinel
@@ -34,17 +36,19 @@ namespace HuyenLo.Probes
             => OnFloatingSpawn?.Invoke(worldPos, value, critical, isPlayer, critIcon);
 
         public static void SpawnWorldFeedback(Vector2 worldPos, string label, Color color)
-            => SpawnWorldFeedback(worldPos, label, color, 1f);
+            => SpawnWorldFeedback(worldPos, label, color, 1f, 0.85f);
 
-        public static void SpawnWorldFeedback(Vector2 worldPos, string label, Color color, float scale)
+        public static void SpawnWorldFeedback(Vector2 worldPos, string label, Color color, float scale, float duration = 0.85f)
         {
             if (string.IsNullOrEmpty(label)) return;
             float clampedScale = Mathf.Clamp(scale, 0.5f, 2.5f);
+            float clampedDur = Mathf.Clamp(duration, 0.5f, 3.0f);
             var pos = new Vector3(worldPos.x, worldPos.y, 0f);
             hasPendingWorldFeedback = true;
             pendingWorldLabel = label;
             pendingWorldColor = color;
             pendingWorldScale = clampedScale;
+            pendingWorldDuration = clampedDur;
             try
             {
                 OnWorldFeedbackSpawn?.Invoke(pos, label, color, clampedScale);
@@ -55,6 +59,7 @@ namespace HuyenLo.Probes
                 hasPendingWorldFeedback = false;
                 pendingWorldLabel = null;
                 pendingWorldScale = 1f;
+                pendingWorldDuration = 0.85f;
             }
         }
 

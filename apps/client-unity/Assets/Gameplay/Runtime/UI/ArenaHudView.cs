@@ -94,11 +94,24 @@ namespace HuyenLo.Probes.UI
 
         // Cached primitives so LateUpdate performs zero string/bag allocations unless state actually changed.
         private int lastLevel = -1, lastHp = -1, lastMaxHp = -1, lastMp = -1, lastMaxMp = -1;
+        private long lastExpValue = -1;
         private bool lastUnlimitedMp;
         private long lastGold = -1;
         private int lastFoodSeconds = -1;
         private string lastFoodId;
+        private GameObject hpPotionBuffRoot;
+        private Image hpPotionBuffIcon;
+        private TMP_Text hpPotionBuffText;
+        private int lastHpBuffSec = -1;
+        private string lastHpBuffId;
+        private GameObject mpPotionBuffRoot;
+        private Image mpPotionBuffIcon;
+        private TMP_Text mpPotionBuffText;
+        private int lastMpBuffSec = -1;
+        private string lastMpBuffId;
+        private ArenaMockZoneManager cachedZoneManager;
         private int lastTargetIdx = -99, lastTargetHp = -1, lastTargetMaxHp = -1, lastTargetElem = -1;
+        private bool lastTargetLinhBien, lastTargetBossEcho;
         private int lastNpcIdx = -99;
         private bool lastNpcInRange;
         private bool lastNpcPinned;
@@ -128,9 +141,12 @@ namespace HuyenLo.Probes.UI
         private int lastHpCdTenths = -1, lastMpCdTenths = -1, lastFoodSecQuick = -1;
 
         private int lastOrdinaryCount = -1, lastLinhCount = -1;
-        private bool lastBossAlive;
+        private bool lastHasBoss, lastBossAlive;
+        private string lastZoneTitle;
         private bool mapInfoVisible;
         private bool trackerExpanded = true;
+        private Button utilDevBtn;
+        private TMP_Text mapInfoTitleText;
 
         public bool IsTrackerExpanded => trackerExpanded;
         public bool IsMapInfoVisible => mapInfoVisible;
@@ -173,7 +189,63 @@ namespace HuyenLo.Probes.UI
                 }
             }
             if (questTrackerTitleText != null)
-                questTrackerTitleText.text = "Nhiệm vụ [Q]";
+                questTrackerTitleText.text = "<color=#F6D57A>Nhiệm vụ [Q]</color>";
+            if (questTrackerBodyText != null)
+            {
+                questTrackerBodyText.richText = true;
+                questTrackerBodyText.lineSpacing = 4f;
+                questTrackerBodyText.textWrappingMode = TextWrappingModes.Normal;
+                if (questTrackerBodyText.TryGetComponent<LayoutElement>(out var bodyLe))
+                {
+                    bodyLe.minHeight = 0f;
+                    bodyLe.preferredHeight = -1f;
+                }
+            }
+            if (targetNameText != null) targetNameText.richText = true;
+        }
+
+        private void EnsureDevDockButton()
+        {
+            if (utilDevBtn != null) return;
+            var dock = utilSettingsBtn != null ? utilSettingsBtn.transform.parent as RectTransform
+                : utilMenuBtn != null ? utilMenuBtn.transform.parent as RectTransform : null;
+            if (dock == null) return;
+
+            for (int i = 0; i < dock.childCount; i++)
+            {
+                if (dock.GetChild(i).name == "UtilDev")
+                {
+                    utilDevBtn = dock.GetChild(i).GetComponent<Button>();
+                    break;
+                }
+            }
+
+            if (utilDevBtn == null && utilSettingsBtn != null)
+            {
+                var devGo = Instantiate(utilSettingsBtn.gameObject, dock);
+                devGo.name = "UtilDev";
+                devGo.transform.SetSiblingIndex(0);
+                utilDevBtn = devGo.GetComponent<Button>();
+                utilDevBtn.onClick.RemoveAllListeners();
+            }
+
+            if (utilDevBtn != null)
+            {
+                var texts = utilDevBtn.GetComponentsInChildren<TMP_Text>(true);
+                for (int i = 0; i < texts.Length; i++)
+                {
+                    if (texts[i].name == "Key") texts[i].text = "F12";
+                }
+                var keyBg = utilDevBtn.transform.Find("KeyBg") as RectTransform;
+                if (keyBg != null) keyBg.sizeDelta = new Vector2(22f, 12f);
+            }
+
+            dock.sizeDelta = new Vector2(192f, 34f);
+            if (dock.TryGetComponent<LayoutElement>(out var le))
+            {
+                le.minWidth = 192f;
+                le.preferredWidth = 192f;
+            }
         }
 
         private void SubscribeQuestSession()
@@ -200,14 +272,24 @@ namespace HuyenLo.Probes.UI
         {
             if (router == null) router = GetComponentInParent<ArenaUiRouter>();
             CacheQuestTrackerTitle();
+            EnsureDevDockButton();
             SubscribeQuestSession();
             playerInput = FindAnyObjectByType<BambooProbeInput>();
-            if (mapInfoRoot != null) mapInfoRoot.SetActive(mapInfoVisible);
+            if (mapInfoRoot != null)
+            {
+                var titles = mapInfoRoot.GetComponentsInChildren<TMP_Text>(true);
+                for (int i = 0; i < titles.Length; i++)
+                {
+                    if (titles[i].name == "Title") { mapInfoTitleText = titles[i]; break; }
+                }
+                mapInfoRoot.SetActive(mapInfoVisible);
+            }
 
             if (utilMenuBtn != null) utilMenuBtn.onClick.AddListener(() => router.OpenUtility(UtilityPopoverKind.Menu));
             if (utilBagBtn != null) utilBagBtn.onClick.AddListener(() => router.ToggleInventory(CharacterTab.Gear));
             if (utilChatBtn != null) utilChatBtn.onClick.AddListener(() => router.OpenUtility(UtilityPopoverKind.Chat));
             if (utilSettingsBtn != null) utilSettingsBtn.onClick.AddListener(() => router.OpenUtility(UtilityPopoverKind.Settings));
+            if (utilDevBtn != null) utilDevBtn.onClick.AddListener(() => router.SetDevPanelOpen(!router.IsDevOpen));
             if (questTrackerToggleBtn != null) questTrackerToggleBtn.onClick.AddListener(ToggleQuestTrackerExpanded);
 
             if (executeButton != null) executeButton.onClick.AddListener(OnExecuteClicked);
@@ -253,12 +335,15 @@ namespace HuyenLo.Probes.UI
         {
             RebuildBagConsumableCache();
             lastLevel = lastHp = lastMaxHp = lastMp = lastMaxMp = -1;
+            lastExpValue = -1;
             lastGold = -1;
             lastTargetIdx = -99;
             lastNpcIdx = -99;
             lastDropId = -1;
             lastInteractableId = null;
             lastTargetElem = -1;
+            lastTargetLinhBien = false;
+            lastTargetBossEcho = false;
             lastPlayerClass = lastSelectedSkill = -1;
             lastHpCdTenths = lastMpCdTenths = lastFoodSecQuick = -1;
             lastOrdinaryCount = -1;
@@ -300,16 +385,63 @@ namespace HuyenLo.Probes.UI
             {
                 lastTrackerBody = body;
                 questTrackerBodyText.text = body;
+                ResizeQuestTrackerCard();
             }
+        }
+
+        private void ResizeQuestTrackerCard()
+        {
+            if (questTrackerRoot == null) return;
+            var cardRt = questTrackerRoot.transform as RectTransform;
+            var le = questTrackerRoot.GetComponent<LayoutElement>();
+
+            if (!trackerExpanded || questTrackerBodyText == null)
+            {
+                const float collapsedW = 190f;
+                const float collapsedH = 28f;
+                if (le != null) { le.minWidth = 170f; le.preferredWidth = collapsedW; le.preferredHeight = collapsedH; }
+                if (cardRt != null) cardRt.sizeDelta = new Vector2(collapsedW, collapsedH);
+                if (cardRt != null && cardRt.parent is RectTransform pCollapsed) LayoutRebuilder.MarkLayoutForRebuild(pCollapsed);
+                return;
+            }
+
+            string text = lastTrackerBody ?? "";
+            Vector2 natural = questTrackerBodyText.GetPreferredValues(text, 316f, 0f);
+            float desiredW = Mathf.Clamp(Mathf.Max(204f, natural.x + 26f), 204f, 340f);
+            float innerW = desiredW - 20f;
+            Vector2 wrapped = questTrackerBodyText.GetPreferredValues(text, innerW, 0f);
+            float bodyH = Mathf.Max(22f, Mathf.Ceil(wrapped.y + 4f));
+            float cardH = 18f + 3f + 5f + 6f + bodyH;
+
+            if (questTrackerBodyText.TryGetComponent<LayoutElement>(out var bodyLe))
+            {
+                bodyLe.minHeight = 0f;
+                bodyLe.preferredHeight = bodyH;
+            }
+            if (le != null)
+            {
+                le.minWidth = 204f;
+                le.preferredWidth = desiredW;
+                le.preferredHeight = cardH;
+            }
+            if (cardRt != null) cardRt.sizeDelta = new Vector2(desiredW, cardH);
+            if (cardRt != null && cardRt.parent is RectTransform parentRt)
+                LayoutRebuilder.MarkLayoutForRebuild(parentRt);
         }
 
         private void RefreshPlayerCluster(BambooProbeCombatSession combat, ArenaEconomySession econ)
         {
-            if (lastLevel != combat.PlayerLevel)
+            long curExp = econ != null ? econ.CurrentExp : 0;
+            if (lastLevel != combat.PlayerLevel || lastExpValue != curExp)
             {
                 lastLevel = combat.PlayerLevel;
+                lastExpValue = curExp;
                 if (levelText != null) levelText.text = lastLevel.ToString();
-                if (expFill != null) expFill.fillAmount = lastLevel >= 20 ? 1f : Mathf.Clamp01(lastLevel / 20f);
+                if (expFill != null)
+                {
+                    int needed = ProgressionCurve.ExpRequiredForNextLevel(lastLevel);
+                    expFill.fillAmount = lastLevel >= 20 ? 1f : (needed > 0 ? Mathf.Clamp01((float)curExp / needed) : 0f);
+                }
                 if (expText != null) expText.text = "";
             }
 
@@ -329,7 +461,7 @@ namespace HuyenLo.Probes.UI
                 lastMaxMp = maxMp;
                 lastUnlimitedMp = combat.UnlimitedMP;
                 if (mpFill != null) mpFill.fillAmount = lastUnlimitedMp ? 1f : Mathf.Clamp01((float)lastMp / maxMp);
-                if (mpText != null) mpText.text = lastUnlimitedMp ? "Linh lực ∞" : $"{lastMp} / {maxMp}";
+                if (mpText != null) mpText.text = lastUnlimitedMp ? "Linh lực MAX" : $"{lastMp} / {maxMp}";
             }
 
             if (econ != null && lastGold != econ.Gold)
@@ -340,8 +472,11 @@ namespace HuyenLo.Probes.UI
 
             if (foodBuffRoot != null && econ != null)
             {
+                EnsurePotionBuffPills();
+
                 int foodSec = !string.IsNullOrEmpty(econ.ActiveFoodTemplateId) ? Mathf.CeilToInt(econ.FoodRemainingSeconds) : 0;
-                if (foodSec != lastFoodSeconds || lastFoodId != econ.ActiveFoodTemplateId)
+                bool foodChanged = foodSec != lastFoodSeconds || lastFoodId != econ.ActiveFoodTemplateId;
+                if (foodChanged)
                 {
                     lastFoodSeconds = foodSec;
                     lastFoodId = econ.ActiveFoodTemplateId;
@@ -354,7 +489,92 @@ namespace HuyenLo.Probes.UI
                         if (foodBuffText != null) foodBuffText.text = $"{foodSec / 60:00}:{foodSec % 60:00}";
                     }
                 }
+
+                int hpSec = !string.IsNullOrEmpty(econ.ActiveHpPotionTemplateId) && econ.HpPotionEffectRemaining > 0.01f
+                    ? Mathf.CeilToInt(econ.HpPotionEffectRemaining) : 0;
+                bool hpChanged = hpSec != lastHpBuffSec || lastHpBuffId != econ.ActiveHpPotionTemplateId;
+                if (hpPotionBuffRoot != null && hpChanged)
+                {
+                    lastHpBuffSec = hpSec;
+                    lastHpBuffId = econ.ActiveHpPotionTemplateId;
+                    bool active = hpSec > 0;
+                    hpPotionBuffRoot.SetActive(active);
+                    if (active)
+                    {
+                        var def = econ.Catalog?.Get(lastHpBuffId);
+                        if (hpPotionBuffIcon != null && def != null) hpPotionBuffIcon.sprite = def.icon;
+                        if (hpPotionBuffText != null) hpPotionBuffText.text = $"{hpSec}s";
+                    }
+                }
+
+                int mpSec = !string.IsNullOrEmpty(econ.ActiveMpPotionTemplateId) && econ.MpPotionEffectRemaining > 0.01f
+                    ? Mathf.CeilToInt(econ.MpPotionEffectRemaining) : 0;
+                bool mpChanged = mpSec != lastMpBuffSec || lastMpBuffId != econ.ActiveMpPotionTemplateId;
+                if (mpPotionBuffRoot != null && mpChanged)
+                {
+                    lastMpBuffSec = mpSec;
+                    lastMpBuffId = econ.ActiveMpPotionTemplateId;
+                    bool active = mpSec > 0;
+                    mpPotionBuffRoot.SetActive(active);
+                    if (active)
+                    {
+                        var def = econ.Catalog?.Get(lastMpBuffId);
+                        if (mpPotionBuffIcon != null && def != null) mpPotionBuffIcon.sprite = def.icon;
+                        if (mpPotionBuffText != null) mpPotionBuffText.text = $"{mpSec}s";
+                    }
+                }
+
+                if (foodChanged || hpChanged || mpChanged)
+                {
+                    float nextX = 198f;
+                    if (foodBuffRoot.activeSelf)
+                    {
+                        ((RectTransform)foodBuffRoot.transform).anchoredPosition = new Vector2(nextX, -60f);
+                        nextX += 82f + 4f;
+                    }
+                    if (hpPotionBuffRoot != null && hpPotionBuffRoot.activeSelf)
+                    {
+                        ((RectTransform)hpPotionBuffRoot.transform).anchoredPosition = new Vector2(nextX, -60f);
+                        nextX += 56f + 4f;
+                    }
+                    if (mpPotionBuffRoot != null && mpPotionBuffRoot.activeSelf)
+                    {
+                        ((RectTransform)mpPotionBuffRoot.transform).anchoredPosition = new Vector2(nextX, -60f);
+                    }
+                }
             }
+        }
+
+        private void EnsurePotionBuffPills()
+        {
+            if (hpPotionBuffRoot != null || foodBuffRoot == null || router == null || router.Theme == null) return;
+            var parent = foodBuffRoot.transform.parent;
+            var theme = router.Theme;
+
+            (GameObject root, Image icon, TMP_Text txt) MakePill(string name, Color textColor)
+            {
+                var bg = ArenaUiStyle.CreateSlicedImage(name, parent, theme.hudPillBg, 1.0f);
+                bg.rectTransform.anchorMin = bg.rectTransform.anchorMax = new Vector2(0f, 1f);
+                bg.rectTransform.pivot = new Vector2(0f, 1f);
+                bg.rectTransform.anchoredPosition = new Vector2(198f, -60f);
+                bg.rectTransform.sizeDelta = new Vector2(56f, 24f);
+                bg.raycastTarget = false;
+
+                var ic = ArenaUiStyle.CreateRect("Icon", bg.transform).gameObject.AddComponent<Image>();
+                ic.rectTransform.anchorMin = ic.rectTransform.anchorMax = new Vector2(0f, 0.5f);
+                ic.rectTransform.pivot = new Vector2(0f, 0.5f);
+                ic.rectTransform.anchoredPosition = new Vector2(5f, 0f);
+                ic.rectTransform.sizeDelta = new Vector2(16f, 16f);
+                ic.raycastTarget = false;
+
+                var tm = ArenaUiStyle.CreateText("Timer", bg.transform, theme, "4s", 11.5f, textColor, TextAlignmentOptions.MidlineLeft, bold: true, outlined: true);
+                ArenaUiStyle.Stretch(tm.rectTransform, 23, 2, 4, 2);
+                bg.gameObject.SetActive(false);
+                return (bg.gameObject, ic, tm);
+            }
+
+            (hpPotionBuffRoot, hpPotionBuffIcon, hpPotionBuffText) = MakePill("HpPotionBuffPill", new Color(1.00f, 0.56f, 0.52f));
+            (mpPotionBuffRoot, mpPotionBuffIcon, mpPotionBuffText) = MakePill("MpPotionBuffPill", new Color(0.46f, 0.78f, 1.00f));
         }
 
         private void RefreshTargetFrame(BambooProbeCombatSession combat, ArenaUiTheme theme)
@@ -415,6 +635,7 @@ namespace HuyenLo.Probes.UI
                     if (targetStatusIcon != null) targetStatusIcon.enabled = false;
                     if (targetStatusText != null)
                         targetStatusText.text = inRange ? "[E] Tương tác" : "Lại gần để tương tác [E]";
+                    ResizeTargetFrame(false);
                 }
                 return;
             }
@@ -458,6 +679,7 @@ namespace HuyenLo.Probes.UI
                     if (targetStatusIcon != null) targetStatusIcon.enabled = false;
                     if (targetStatusText != null)
                         targetStatusText.text = inRange ? "[E] Nhặt" : "Lại gần để nhặt [E]";
+                    ResizeTargetFrame(false);
                 }
                 return;
             }
@@ -489,6 +711,7 @@ namespace HuyenLo.Probes.UI
                     if (targetStatusIcon != null) targetStatusIcon.enabled = false;
                     if (targetStatusText != null)
                         targetStatusText.text = inRange ? "[E] Tương tác" : "Lại gần để tương tác [E]";
+                    ResizeTargetFrame(false);
                 }
                 return;
             }
@@ -505,22 +728,30 @@ namespace HuyenLo.Probes.UI
                 : combat.Clock < target.burnUntil ? 3 : 0;
             bool explicitMode = combat.Selection == BambooProbeCombatSession.FocusMode.Explicit;
             int elem = (int)target.element;
+            bool isLinh = target.IsLinhBien;
+            bool isBoss = target.view != null && target.view.Definition != null && target.view.Definition.boss;
+            bool isBossEcho = isBoss && router?.QuestSession?.Machine != null && router.QuestSession.Machine.IsQuestCompleted("Q12");
 
-            if (lastTargetIdx != combat.Focus || lastSelectionMode != combat.Selection || lastTargetElem != elem)
+            if (lastTargetIdx != combat.Focus || lastSelectionMode != combat.Selection || lastTargetElem != elem
+                || lastTargetLinhBien != isLinh || lastTargetBossEcho != isBossEcho)
             {
                 lastTargetIdx = combat.Focus;
                 lastSelectionMode = combat.Selection;
                 lastTargetElem = elem;
+                lastTargetLinhBien = isLinh;
+                lastTargetBossEcho = isBossEcho;
                 string name = target.view != null && target.view.Definition != null ? target.view.Definition.displayName : "Mục tiêu";
                 int separator = name.IndexOf(" / ", System.StringComparison.Ordinal);
                 if (separator >= 0) name = name.Substring(0, separator);
                 int dashSeparator = name.IndexOf(" — ", System.StringComparison.Ordinal);
                 if (dashSeparator >= 0) name = name.Substring(0, dashSeparator);
+                if (isBossEcho) name = "Dư Ảnh Huyền Nham";
                 string elemTag = target.element == BambooProbeCombatSession.MobElement.Ice ? "Băng" : "Hỏa";
+                string linhTag = isLinh ? " · <color=#D59BFF>Linh Biến</color>" : "";
                 if (targetNameText != null)
                 {
-                    targetNameText.text = $"{name} · Lv.{target.level} · {elemTag}";
-                    targetNameText.color = ArenaUiStyle.TextLight;
+                    targetNameText.text = $"{name} · Lv.{target.level} · {elemTag}{linhTag}";
+                    targetNameText.color = isLinh ? new Color(0.95f, 0.88f, 1.0f, 1f) : ArenaUiStyle.TextLight;
                 }
                 if (targetFocusIcon != null && theme != null)
                     targetFocusIcon.sprite = explicitMode && theme.focusPinned != null ? theme.focusPinned : theme.focusAuto;
@@ -529,6 +760,7 @@ namespace HuyenLo.Probes.UI
                     targetHpFill.sprite = target.element == BambooProbeCombatSession.MobElement.Ice
                         ? (theme.meterMobIce != null ? theme.meterMobIce : theme.meterMp)
                         : (theme.meterMobFire != null ? theme.meterMobFire : theme.meterHp);
+                ResizeTargetFrame(true);
             }
 
             if (lastTargetHp != target.hp || lastTargetMaxHp != target.stats.hp)
@@ -550,6 +782,23 @@ namespace HuyenLo.Probes.UI
                     default: targetStatusIcon.enabled = false; targetStatusText.text = ""; break;
                 }
             }
+        }
+
+        private void ResizeTargetFrame(bool showHpBar)
+        {
+            if (targetRoot == null) return;
+            float nameW = targetNameText != null ? targetNameText.GetPreferredValues(targetNameText.text).x : 110f;
+            float modeW = targetModeText != null ? Mathf.Max(46f, targetModeText.GetPreferredValues(targetModeText.text).x + 6f) : 56f;
+            float statusW = targetStatusText != null && !string.IsNullOrEmpty(targetStatusText.text)
+                ? targetStatusText.GetPreferredValues(targetStatusText.text).x + 38f
+                : 0f;
+            float hdrNeeded = 18f + 16f + 6f + nameW + 10f + modeW + 12f;
+            float desiredW = Mathf.Clamp(Mathf.Max(196f, Mathf.Max(hdrNeeded, statusW)), 196f, 390f);
+            float desiredH = showHpBar ? 64f : 46f;
+            if (targetRoot.transform is RectTransform rt)
+                rt.sizeDelta = new Vector2(desiredW, desiredH);
+            if (targetHpBarRoot != null && targetHpBarRoot.transform is RectTransform hpRt)
+                hpRt.sizeDelta = new Vector2(desiredW - 20f, hpRt.sizeDelta.y);
         }
 
         private void RefreshSkillBar(BambooProbeCombatSession combat, ArenaUiTheme theme)
@@ -655,14 +904,14 @@ namespace HuyenLo.Probes.UI
         private void RefreshQuickBar(ArenaEconomySession econ)
         {
             if (econ == null) return;
-            int hpTenths = econ.HpPotionCooldownRemaining > 0.01f ? Mathf.CeilToInt(econ.HpPotionCooldownRemaining) : 0;
+            int hpTenths = econ.HpPotionCooldownRemaining > 0.01f ? Mathf.CeilToInt(econ.HpPotionCooldownRemaining * 10f) : 0;
             if (hpTenths != lastHpCdTenths)
             {
                 lastHpCdTenths = hpTenths;
                 UpdateQuickVisual(quickHp, cachedHpCount, cachedHpIcon, econ.HpPotionCooldownRemaining, ArenaEconomySession.PotionCooldownSeconds);
             }
 
-            int mpTenths = econ.MpPotionCooldownRemaining > 0.01f ? Mathf.CeilToInt(econ.MpPotionCooldownRemaining) : 0;
+            int mpTenths = econ.MpPotionCooldownRemaining > 0.01f ? Mathf.CeilToInt(econ.MpPotionCooldownRemaining * 10f) : 0;
             if (mpTenths != lastMpCdTenths)
             {
                 lastMpCdTenths = mpTenths;
@@ -726,7 +975,9 @@ namespace HuyenLo.Probes.UI
             }
             if (quickFood.cooldownRing != null) quickFood.cooldownRing.enabled = false;
             if (quickFood.countOrTimerText != null)
-                quickFood.countOrTimerText.text = activeSec > 0 ? $"{activeSec / 60}m" : cachedFoodCount.ToString();
+                quickFood.countOrTimerText.text = activeSec > 0
+                    ? (activeSec >= 60 ? $"{activeSec / 60}m" : $"{activeSec}s")
+                    : cachedFoodCount.ToString();
         }
 
         private void RefreshMapInfo(bool force)
@@ -734,29 +985,59 @@ namespace HuyenLo.Probes.UI
             if (mapInfoBodyText == null || router.Combat == null) return;
             var mobs = router.Combat.Mobs;
             int ordinary = 0, linh = 0;
-            bool bossAlive = false;
+            bool hasBoss = false, bossAlive = false;
             if (mobs != null)
             {
                 for (int i = 0; i < mobs.Length; i++)
                 {
-                    if (mobs[i].hp <= 0 || mobs[i].view == null || mobs[i].view.Definition == null) continue;
-                    if (mobs[i].view.Definition.boss) bossAlive = true;
-                    else
+                    if (mobs[i].view == null || mobs[i].view.Definition == null) continue;
+                    if (mobs[i].view.Definition.boss)
+                    {
+                        hasBoss = true;
+                        if (mobs[i].hp > 0) bossAlive = true;
+                    }
+                    else if (mobs[i].hp > 0 && !mobs[i].view.Definition.dummy)
                     {
                         ordinary++;
                         if (mobs[i].IsLinhBien) linh++;
                     }
                 }
             }
-            if (!force && ordinary == lastOrdinaryCount && linh == lastLinhCount && bossAlive == lastBossAlive)
+            if (cachedZoneManager == null) cachedZoneManager = FindAnyObjectByType<ArenaMockZoneManager>();
+            string zoneTitle = cachedZoneManager != null && !string.IsNullOrEmpty(cachedZoneManager.CurrentZoneName) ? cachedZoneManager.CurrentZoneName : "Đấu Trường Thanh Trúc";
+            int npcCount = 0;
+            if (router.Arena != null && router.Arena.Npcs != null)
+            {
+                for (int i = 0; i < router.Arena.Npcs.Length; i++)
+                {
+                    if (router.Arena.Npcs[i]?.view != null && router.Arena.Npcs[i].view.gameObject.activeInHierarchy)
+                        npcCount++;
+                }
+            }
+            if (!force && ordinary == lastOrdinaryCount && linh == lastLinhCount && hasBoss == lastHasBoss && bossAlive == lastBossAlive && lastZoneTitle == zoneTitle)
                 return;
             lastOrdinaryCount = ordinary;
             lastLinhCount = linh;
+            lastHasBoss = hasBoss;
             lastBossAlive = bossAlive;
-            int npcCount = router.Arena != null && router.Arena.Npcs != null ? router.Arena.Npcs.Length : 7;
-            mapInfoBodyText.text =
-                $"Quái thường: {ordinary} (Linh: {linh})\n" +
-                $"Boss: {(bossAlive ? "Đang xuất hiện" : "Đã hạ")} · NPC: {npcCount}";
+            lastZoneTitle = zoneTitle;
+            if (mapInfoTitleText != null) mapInfoTitleText.text = zoneTitle;
+            if (hasBoss)
+            {
+                mapInfoBodyText.text =
+                    $"Quái thường: {ordinary} (Linh: {linh})\n" +
+                    $"Boss: {(bossAlive ? "Đang xuất hiện" : "Đã hạ")} · NPC: {npcCount}";
+            }
+            else if (ordinary > 0)
+            {
+                mapInfoBodyText.text =
+                    $"Quái thường: {ordinary} (Linh: {linh})\n" +
+                    $"Khu luyện cấp · NPC: {npcCount}";
+            }
+            else
+            {
+                mapInfoBodyText.text = $"Khu vực an toàn · NPC: {npcCount}";
+            }
         }
 
         private void RefreshTrackerVisual()
@@ -765,6 +1046,7 @@ namespace HuyenLo.Probes.UI
                 questTrackerBodyText.gameObject.SetActive(trackerExpanded);
             if (questTrackerPinIcon != null && router?.Theme != null)
                 questTrackerPinIcon.sprite = trackerExpanded ? router.Theme.trackerPinOn : router.Theme.trackerPinOff;
+            ResizeQuestTrackerCard();
         }
 
         private void OnSkillSlotClicked(int slotIdx)
@@ -786,12 +1068,8 @@ namespace HuyenLo.Probes.UI
                 playerInput.StopAutoAttack();
                 return;
             }
-            if (router != null && router.Economy != null && router.FocusedNpcIndex >= 0 &&
-                router.Economy.IsWithinNpcRange((NpcId)router.FocusedNpcIndex))
-            {
-                router.OpenNpcDialogue((NpcId)router.FocusedNpcIndex);
+            if (router != null && router.TryHandleWorldInteractKey())
                 return;
-            }
             combat.Execute();
             if (!combat.CanAttackWithWeapon)
                 router?.ShowToast(ActionResult.Fail("Cần trang bị vũ khí để tấn công"));

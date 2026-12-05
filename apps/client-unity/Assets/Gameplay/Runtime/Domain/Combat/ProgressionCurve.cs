@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using UnityEngine;
 
 namespace HuyenLo.Gameplay.Domain
 {
@@ -31,7 +33,9 @@ namespace HuyenLo.Gameplay.Domain
         public const int MaxLevel = 20;
         public const int TotalExpToMaxLevel = 53100;
         public const int PointsPerLevel = 5;
-        public const int MaxLevelDeltaForMobExp = 10;
+        public const int MaxLevelDeltaForFarmReward = 3;
+        public const float AssistRadiusUnits = 8f;
+        public const float AssistRecencySeconds = 10f;
 
         // Index 1..20; ExpToNext[level] is EXP required to advance from level -> level + 1.
         private static readonly int[] ExpToNext =
@@ -76,18 +80,135 @@ namespace HuyenLo.Gameplay.Domain
 
         /// <summary>
         /// Computes mob kill EXP using the base curve round(10 + 2.5*L + 0.12*L^2) with NSO level-delta
-        /// gating (|mobLevel - playerLevel| > 10 -> 0), dummy -> 0, x3 Linh Bien, and x6 Boss.
+        /// gating (|mobLevel - playerLevel| <= 3 -> 1.0, >= 4 -> 0), dummy/Boss/Lv20 -> 0, and x3 Linh Bien.
         /// </summary>
-        public static int ComputeMobExp(int mobLevel, int playerLevel, bool isDummy, bool isLinhBien, bool isBoss)
+        public static int ComputeMobExp(int mobLevel, int playerLevel, bool isDummy, bool isLinhBien, bool isBoss, float contribution = 1f)
         {
-            if (isDummy || mobLevel < MinLevel || playerLevel < MinLevel) return 0;
-            if (Math.Abs(mobLevel - playerLevel) > MaxLevelDeltaForMobExp) return 0;
+            if (isDummy || isBoss || mobLevel < MinLevel || playerLevel < MinLevel || playerLevel >= MaxLevel) return 0;
+            if (Math.Abs(mobLevel - playerLevel) > MaxLevelDeltaForFarmReward) return 0;
+            float clamped = contribution < 0f ? 0f : contribution > 1f ? 1f : contribution;
+            if (clamped <= 0f) return 0;
 
             double l = mobLevel;
             int baseExp = (int)Math.Floor(10.0 + 2.5 * l + 0.12 * l * l + 0.5);
-            if (isBoss) return baseExp * 6;
-            if (isLinhBien) return baseExp * 3;
-            return baseExp;
+            int variantExp = isLinhBien ? baseExp * 3 : baseExp;
+            return (int)Math.Floor(variantExp * clamped);
+        }
+
+        /// <summary>
+        /// Computes direct auto-credited Gold on Normal/Linh Bien mob death using
+        /// floor(4 + 1.1*L + 0.05*L^2), x3 for Linh Bien, 0 for Dummy/Boss, and |mobLevel - playerLevel| <= 3
+        /// (Lv 20 remains eligible for direct Gold even though EXP caps at 0).
+        /// </summary>
+        public static int ComputeMobGold(int mobLevel, int playerLevel, bool isDummy, bool isLinhBien, bool isBoss, float contribution = 1f)
+        {
+            if (isDummy || isBoss || mobLevel < MinLevel || playerLevel < MinLevel) return 0;
+            if (Math.Abs(mobLevel - playerLevel) > MaxLevelDeltaForFarmReward) return 0;
+            float clamped = contribution < 0f ? 0f : contribution > 1f ? 1f : contribution;
+            if (clamped <= 0f) return 0;
+
+            double l = mobLevel;
+            int baseGold = (int)Math.Floor(4.0 + 1.1 * l + 0.05 * l * l);
+            int variantGold = isLinhBien ? baseGold * 3 : baseGold;
+            return (int)Math.Floor(variantGold * clamped);
+        }
+
+        public readonly struct MobRewardParticipant
+        {
+            public readonly int ActorId;
+            public readonly int LevelAtDeath;
+            public readonly float ActualHpLost;
+            public readonly float RuntimeMaxHp;
+            public readonly Vector2 Position;
+            public readonly bool SameMap;
+            public readonly bool IsAlive;
+            public readonly bool IsConnected;
+            public readonly float SecondsSinceLastDamage;
+
+            public MobRewardParticipant(
+                int actorId,
+                int levelAtDeath,
+                float actualHpLost,
+                float runtimeMaxHp,
+                Vector2 position,
+                bool sameMap,
+                bool isAlive,
+                bool isConnected,
+                float secondsSinceLastDamage)
+            {
+                ActorId = actorId;
+                LevelAtDeath = levelAtDeath;
+                ActualHpLost = actualHpLost;
+                RuntimeMaxHp = runtimeMaxHp;
+                Position = position;
+                SameMap = sameMap;
+                IsAlive = isAlive;
+                IsConnected = isConnected;
+                SecondsSinceLastDamage = secondsSinceLastDamage;
+            }
+        }
+
+        public readonly struct MobRewardGrant
+        {
+            public readonly int ActorId;
+            public readonly int Exp;
+            public readonly int Gold;
+            public readonly float Contribution;
+
+            public MobRewardGrant(int actorId, int exp, int gold, float contribution)
+            {
+                ActorId = actorId;
+                Exp = exp;
+                Gold = gold;
+                Contribution = contribution;
+            }
+        }
+
+        /// <summary>
+        /// Splits Normal/Linh Bien EXP & Gold across damaging participants by ActualHpLost / RuntimeMaxHP.
+        /// Disqualified participants (dead/disconnected/wrongMap/out of 8u radius/stale > 10s/|delta| >= 4)
+        /// receive 0 and their share is NEVER redistributed to remaining participants.
+        /// </summary>
+        public static void DistributeMobRewards(
+            int mobLevel,
+            bool isDummy,
+            bool isLinhBien,
+            bool isBoss,
+            Vector2 mobDeathPos,
+            IReadOnlyList<MobRewardParticipant> participants,
+            List<MobRewardGrant> dest)
+        {
+            if (dest == null) return;
+            dest.Clear();
+            if (isDummy || isBoss || participants == null || participants.Count == 0) return;
+
+            float remainingBudget = 1f;
+            float maxDistSq = AssistRadiusUnits * AssistRadiusUnits;
+
+            for (int i = 0; i < participants.Count; i++)
+            {
+                var p = participants[i];
+                if (p.ActorId <= 0 || p.ActualHpLost <= 0f || p.RuntimeMaxHp <= 0f) continue;
+
+                float share = Mathf.Clamp01(p.ActualHpLost / p.RuntimeMaxHp);
+                if (share > remainingBudget) share = remainingBudget;
+                remainingBudget = Mathf.Max(0f, remainingBudget - share);
+                if (share <= 0f) continue;
+
+                bool eligible = p.SameMap
+                    && p.IsAlive
+                    && p.IsConnected
+                    && p.SecondsSinceLastDamage >= 0f
+                    && p.SecondsSinceLastDamage <= AssistRecencySeconds
+                    && (p.Position - mobDeathPos).sqrMagnitude <= maxDistSq;
+
+                if (!eligible) continue;
+
+                int exp = ComputeMobExp(mobLevel, p.LevelAtDeath, false, isLinhBien, false, share);
+                int gold = ComputeMobGold(mobLevel, p.LevelAtDeath, false, isLinhBien, false, share);
+                if (exp > 0 || gold > 0)
+                    dest.Add(new MobRewardGrant(p.ActorId, exp, gold, share));
+            }
         }
 
         /// <summary>

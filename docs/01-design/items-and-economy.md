@@ -74,7 +74,7 @@ Khi rơi trang bị, chọn đều giữa các ô hợp lệ. Nấm Lv 2 / Sói 
 | Ngọc bội | HP / MP / DEF | +12 Máu | +24 Máu |
 | Pháp ấn | HP / MP / ACC | +5 Chính xác | +10 Chính xác |
 
-Rarity Common 1 / Uncommon 1,08 / Rare 1,16 / Epic 1,25 nhân theo cột chỉ số chịu phẩm chất (với trang bị); cả 50 vật phẩm trong catalog đều mang một trong 4 bậc này để render đồng bộ `rarityFrame` trong ô túi đồ và bảng chi tiết. Chí mạng gốc của Kiếm/Nhẫn và tốc chạy Giáp giữ nguyên. Weapon và Armor đổi hình nhân vật; bốn ô còn lại chỉ đổi chỉ số và icon.
+Rarity Common 1 / Uncommon 1,08 / Rare 1,16 / Epic 1,25 nhân theo cột chỉ số chịu phẩm chất (với trang bị); cả 57 vật phẩm trong catalog (`ArenaItemCatalog`, gồm đủ 8 vật phẩm nhiệm vụ `q_vai_boc_chuoi`, `q_nam_suong`, `q_dau_troc_khi`, `q_vat_chung_doat_mach`, `q_nguyen_lieu_co_an` và `q_manh_tran_an_1..3` đều đánh dấu `QuestBound` không bán/gửi kho) đều mang một trong 4 bậc này để render đồng bộ `rarityFrame` trong ô túi đồ và bảng chi tiết. Chí mạng gốc của Kiếm/Nhẫn và tốc chạy Giáp giữ nguyên. Weapon và Armor đổi hình nhân vật; bốn ô còn lại chỉ đổi chỉ số và icon.
 
 GEAR-01/LOOT-01 cần đo lại TTK, sustain, thu nhập và tỷ lệ theo ô với bảng sáu ô. Mẫu có giá OPEN chưa lên loot/shop production. Giữ trọng số nhóm loot hiện hành cho tới khi có kết quả đo.
 
@@ -119,14 +119,14 @@ Tinh Hoa luôn tính từ cấp đích sau commit, không copy giá trị cộng
 
 <a id="regular-loot-outcome"></a>
 
-**Luồng đồ rơi — USER-APPROVED direction:** mỗi Normal/Linh non-boss death tạo **0..1 regular physical outcome** trong shared world, không nhiều independent regular channels. Gold/EXP riêng, không tính cap. Roll q có item hay None, nếu có chọn một category trong Material/Potion/Huyền Tinh Thạch/Gear rồi payload phù hợp source. Một stack quantity>1 vẫn là một outcome; unique gear quantity1.
+**Luồng đồ rơi — USER-APPROVED direction (cập nhật 2026-12):** mỗi Normal/Linh non-boss death tạo **0..1 regular physical outcome** trong shared world thuộc nhóm **`Potion / Huyền Tinh Thạch / Gear`** (không rơi rác `Material` thường để người chơi không phải nhặt đồ tạp đi bán). **Gold và EXP cộng thẳng tự động** (`auto-credit`) ngay khi hạ quái hợp lệ kèm chữ nổi `+Vàng` và toast gom tổng. Roll `q` có item hay None; một stack quantity>1 vẫn là một outcome; unique gear quantity 1.
 
 Không dùng fixed-order first-success khiến category cuối bị bias. q/weights/quantities/rarity exact **TUNABLE**, chưa lấy rates cũ làm production weights.
 
 | Channel | Normal | Linh Biến | Boss — giữ một shared pile |
 | --- | --- | --- | --- |
-| Gold / EXP | Budget theo mobL, eligibility bên dưới | Base ×3; luôn có Gold budget cho eligible recipient, physical roll riêng | **0 direct Gold /0 EXP** |
-| Regular physical | q_N, chọn tối đa một Material/Potion/Stone/Gear hoặc None | q_L > q_N, quality/rarity profile tốt hơn; vẫn tối đa một outcome | Không áp non-boss cap |
+| Gold / EXP | Cộng thẳng theo mobL + contribution (`BaseGold` × factor) | Base ×3; luôn có Gold budget cho eligible recipient | **0 direct Gold / 0 EXP** |
+| Regular physical | q_N, chọn tối đa một Potion / Huyền Tinh Thạch / Gear hoặc None (không rơi Material tạp) | q_L > q_N, quality/rarity profile tốt hơn; vẫn tối đa một outcome | Không áp non-boss cap |
 | Boss Potion | — | — |50%, III2–3; HP/MP50–50 |
 | Boss Stone | — | — |Guaranteed5–8 |
 | Boss Gear | — | — |Rare40/Epic8/None52%, tối đa1 |
@@ -172,21 +172,21 @@ Eligible-FFA cố ý cho người đến sau nhặt đồ level-hợp lệ, khô
 
 **Hiển thị đồ rơi (`ItemMap`) và giới hạn vùng:** mỗi map/zone giới hạn tối đa **100** vật phẩm rơi đang tồn tại cùng lúc; vị trí rơi được dò đáp xuống mặt đứng hợp lệ để không lơ lửng ngoài mép sàn. Phía Client hiển thị theo vòng đời 3 pha chuẩn NSO: `PopIn` (nhảy vòng cung xuất hiện) → `Resting` (nhấp nhô tại chỗ) → `FlyToPicker` (bay về phía nhân vật khi nhặt thành công). Khi nhiều mục tiêu chồng vùng bấm/phím tương tác `E`, ưu tiên cố định: **`NPC → GroundItem → Interactable → Mob`**.
 
-**Source table — canonical mob/content → gear/potion/material.** Gear success +0; Linh kế thừa band/slot pool/material của base identity, nhưng dùng Linh rarity profile. Potion column là tier có thể rơi ở channel Potion; Food là tier chuẩn bị phù hợp, chỉ mua chứ không drop. Use/equip gates vẫn theo item (Potion/Food I1, II10, III15), không theo map mở sớm.
+**Source table — canonical mob/content → gear/potion/quest sample.** Gear success +0; Linh kế thừa band/slot pool của base identity, nhưng dùng Linh rarity profile. Potion column là tier có thể rơi ở channel Potion; Food là tier chuẩn bị phù hợp, chỉ mua chứ không drop. Use/equip gates vẫn theo item (Potion/Food I 1, II 10, III 15), không theo map mở sớm.
 
-Material chỉ bán, không crafting; mỗi source/map chọn đúng một material ID, không roll nhiều loại.
+Quái thường/Linh Biến không còn rơi rác `Material` để bán kiếm Vàng; mẫu **Nấm Sương (`mat_nam_suong`)** chỉ rơi duy nhất trong Q4 hướng dẫn bán cho Bách Luyện, còn vật phẩm nhiệm vụ Q8/Q10/Q11 chỉ rơi riêng (`SpawnQuestDrop`, `IsQuestItem = true`) khi đang ở bước nhiệm vụ tương ứng và bị tiêu thụ khi trả/phục hồi ấn.
 
-| Mob / content | Gear band / slot pool | Potion / Food tier | Material theo map (sell Vàng) | Rarity profile |
+| Mob / content | Gear band / slot pool | Potion / Food tier | Vật phẩm nhiệm vụ (chỉ rơi khi active quest) | Rarity profile |
 | --- | --- | --- | --- | --- |
-| Nấm Yêu Lv 2 | I / 5 non-weapon | I | Sương Hoa Nguyên: Nấm Sương (2) | Normal / Linh theo variant; Nấm không Linh |
-| Sương Lang Lv 4 | I / 5 non-weapon | I | Sương Hoa Nguyên: Sương Lang Nha (3); Trúc Ảnh Lâm: Trúc Tâm (4) | Normal; không Linh |
-| Trúc Giáp Thú Lv 8 | I / 6 slots | I | Trúc Ảnh Lâm: Trúc Tâm (4) | Normal hoặc Linh |
-| Huyền Nhãn Phong Lv 10 | II / 6 slots | II | Trúc Ảnh Lâm: Phong Dực (4); Bạch Vân Nhai: Vân Thạch (6) | Normal hoặc Linh |
-| Đoạt Mạch Tặc Lv 13 | II / 6 slots | II | Bạch Vân Nhai: Đoạt Mạch Lệnh Bài (6); Xích Nham Cốc: Xích Nham Khoáng (9) | Normal hoặc Linh |
-| Xích Nham Lực Sĩ Lv 16 | II / 6 slots | III | Xích Nham Cốc: Xích Nham Khoáng (9); Cổ Ấn Cấm Địa: Mảnh Cổ Ấn (12) | Normal hoặc Linh |
-| Cổ Ấn Đao Vệ Lv 20 | III / 6 slots | III | Cổ Ấn Cấm Địa: Mảnh Cổ Ấn (12) | Normal hoặc Linh |
-| World Boss Lv 20 | III / 6 slots | III | Kim Nguyên Bảo theo channel table | Boss |
-| Quest source exceptions | Q3/Q4/Q6/Q7 và restored fragments Q11 là staged/tutorial supply | Theo Quest owner | Q8 Dấu/Q10 Vật Chứng/Q11 material là personal Collect RNG, khác farm material | Mob collection RNG; tutorial/NPC grant deterministic |
+| Nấm Yêu Lv 2 | I / 5 non-weapon | I | Q4 sample: Nấm Sương (`mat_nam_suong`, chỉ bước Q4) | Normal; không Linh |
+| Sương Lang Lv 4 | I / 5 non-weapon | I | — | Normal; không Linh |
+| Trúc Giáp Thú Lv 8 | I / 6 slots | I | Q8: Dấu Trọc Khí (`q_dau_troc_khi`) | Normal hoặc Linh |
+| Huyền Nhãn Phong Lv 10 | II / 6 slots | II | — | Normal hoặc Linh |
+| Đoạt Mạch Tặc Lv 13 | II / 6 slots | II | Q10: Vật Chứng Đoạt Mạch (`q_vat_chung_doat_mach`) | Normal hoặc Linh |
+| Xích Nham Lực Sĩ Lv 16 | II / 6 slots | III | Q11: Nguyên Liệu Cổ Ấn (`q_nguyen_lieu_co_an`) | Normal hoặc Linh |
+| Cổ Ấn Đao Vệ Lv 20 | III / 6 slots | III | — | Normal hoặc Linh |
+| World Boss Lv 20 | III / 6 slots | III | Kim Nguyên Bảo theo channel table (bán lấy Vàng) | Boss |
+| Quest source exceptions | Q3/Q4/Q6/Q7 và restored fragments Q11 là staged/tutorial supply | Theo Quest owner | Q2 `q_vai_boc_chuoi` (giá binh khí) + Q8/Q10/Q11 dùng `SpawnQuestDrop` | Mob collection RNG; tutorial/NPC grant deterministic |
 
 Quest evidence không dùng Trade Material đã farm; tooltip material “Vật liệu giao dịch — có thể bán”. Huyền Tinh Thạch không có tier riêng. Source Nấm / Sói Lv 4 loại Weapon ở **mọi map**, không dùng MapId để thay slot pool.
 
@@ -214,15 +214,15 @@ Split/Sort-Merge/Discard đã chốt UX/policy trong [inventory contract](#inven
 
 ## Vật phẩm tiêu hao và tử vong
 
-Nhân vật không tự hồi khi thiếu thức ăn. Thức ăn là nguồn hồi phục chính: mỗi 0,5 giây (nhịp chuẩn NSO/mục tiêu; bản mẫu hiện tại trên `Assets/Gameplay/` tạm dùng nhịp `1,0 s` kèm bảng hồi tương ứng để giữ ổn định bộ test hiện có và sẽ đồng bộ đồng thời catalog + test ở lượt cân bằng kế tiếp) hồi một lượng HP và MP cố định, tối đa tới đầy, kéo dài 30 phút. Món mới thay món cũ; bị đánh vẫn tiếp tục hồi. Bình dùng để cứu nguy. Nghỉ tại Mộc An ở Vân Khê Thôn hồi đầy HP/MP.
+Nhân vật không tự hồi khi thiếu thức ăn. Thức ăn là nguồn hồi phục chính: mỗi 0,5 giây (nhịp chuẩn NSO/mục tiêu; bản mẫu hiện tại trên `Assets/Gameplay/` tạm dùng nhịp `1,0 s` kèm bảng hồi tương ứng để giữ ổn định bộ test hiện có và sẽ đồng bộ đồng thời catalog + test ở lượt cân bằng kế tiếp) hồi một lượng HP và MP cố định, tối đa tới đầy, kéo dài 30 phút. Chỉ thức ăn bậc/cấp cao hơn mới thay thế món cũ (cập nhật thời hạn 30 phút); khi đang có thức ăn cùng cấp hoặc cao cấp hơn còn hiệu lực, việc ăn thêm thức ăn cùng cấp hoặc cấp thấp hơn bị từ chối rõ lý do và không tiêu hao vật phẩm. Bị đánh vẫn tiếp tục hồi. Bình dùng để cứu nguy. Nghỉ tại Mộc An ở Vân Khê Thôn hồi đầy HP/MP.
 
 | Item | Lv | Hiệu quả | Giá Vàng |
 | --- | ---: | --- | ---: |
 | Mạch Hương Bính | 1 | Mỗi 0,5 s +3 HP, +3 MP | 150 |
 | Ngũ Hương Nhục | 10 | Mỗi 0,5 s +20 HP, +20 MP | 400 |
 | Linh Thảo Phạn | 15 | Mỗi 0,5 s +30 HP, +30 MP | 700 |
-| Hồi Nguyên Dịch I / II / III | 1 / 10 / 15 | Instant 30 / 45 / 60% MaxHP | 80 / 220 / 480 |
-| Tụ Linh Dịch I / II / III | 1 / 10 / 15 | Instant 30 / 45 / 60% MaxMP | 80 / 220 / 480 |
+| Hồi Nguyên Dịch I / II / III | 1 / 10 / 15 | Hồi dần 30 / 45 / 60% MaxHP trong 4 s (mỗi 0,5 s/nhịp) | 80 / 220 / 480 |
+| Tụ Linh Dịch I / II / III | 1 / 10 / 15 | Hồi dần 30 / 45 / 60% MaxMP trong 4 s (mỗi 0,5 s/nhịp) | 80 / 220 / 480 |
 | Hồi Sinh Phù | 1 | Tại chỗ 50% HP / MP + 2 s invulnerable | 1.000 |
 | Hồi Thành Phù | P1 | Cast 3 s về làng; damage hủy cast | 150 |
 | Na Di Phù | P1, hướng tạm chốt | Dịch chuyển nhanh tới vùng đã mở; dùng không giới hạn khi còn hạn | Chưa chốt |
@@ -245,7 +245,7 @@ Với cược 1.000 mỗi người: pot 2.000; thắng nhận 1.800, phí 200; h
 
 **Ngoại lệ hướng dẫn Q6:** khi hướng dẫn dùng bình MP đã bắt đầu nhưng chưa hoàn thành, QuickMP ưu tiên Tụ Linh Dịch I dự trữ Q6 nếu còn dùng được. Uống bất kỳ bình MP hợp lệ nào cũng hoàn thành hướng dẫn; sau đó dùng quy tắc chọn bậc chung. Bình dự trữ chỉ được cấp một lần. Hướng dẫn này không chặn trả Q6 hoặc mở map; [chi tiết trạng thái](quests-and-narrative.md#mp-potion-onboarding) dành cho triển khai.
 
-**Dùng thức ăn:** chọn bậc cao nhất hợp lệ; món mới thay hiệu ứng cũ và đặt lại thời hạn 30 phút, không cộng dồn. QuickHP/QuickMP chỉ dùng bình, không chọn kỹ năng.
+**Dùng thức ăn:** QuickFood ưu tiên bậc cao nhất hợp cấp (và cao hơn thức ăn đang kích hoạt nếu có); nếu đang có thức ăn cùng cấp hoặc bậc cao hơn còn hiệu lực, hệ thống báo không dùng được và không tiêu hao vật phẩm, không cộng dồn. QuickHP/QuickMP chỉ dùng bình, không chọn kỹ năng.
 
 Gợi ý dùng bình xuất hiện khi thực sự thiếu MP và hiển thị đúng phím đang gán. Nếu thức ăn đã hồi đầy, đợi lần thiếu tiếp theo; không dừng thức ăn hoặc tiêu bình giả. Quy tắc một mục tiêu tương tác tại một thời điểm do [Runtime](../02-technical/gameplay-runtime.md#active-focus) quản lý. [Tự tiếp cận mục tiêu không kích hoạt lối chuyển map](combat-and-character.md#pending-cast).
 
@@ -285,11 +285,11 @@ Mỗi natural Linh life dùng một death budget theo profile; quest không forc
 
 **A03** — GEAR-01 / BAL-01 / LOOT-01: kiểm sáu ô, HP/MP trên mọi món và bonus tốc chạy cố định từ Giáp. Nhẫn, Dây chuyền, Ngọc bội và Pháp ấn là các ô chỉ số/icon.
 
-Mọi loại Hồi Nguyên Dịch dùng chung **hồi chiêu HP 8 s**; mọi loại Tụ Linh Dịch dùng chung **hồi chiêu MP 8 s**. Hai nhóm **tách nhau**: dùng HP không khóa MP và ngược lại. Không có hồi chiêu riêng từng bậc bình.
+Mọi loại Hồi Nguyên Dịch dùng chung hiệu lực hồi dần HP (**4 s**, mỗi 0,5 s hồi một nhịp, hiện icon kèm đồng hồ cạnh Thức ăn); mọi loại Tụ Linh Dịch dùng chung hiệu lực hồi dần MP (**4 s**, mỗi 0,5 s/nhịp, hiện icon cạnh Thức ăn). Sau khi hết hiệu lực 4 s chỉ khóa ngắn **1 s** trước lần uống kế tiếp (tổng chu kỳ 5 s). Hai nhóm **tách nhau**: dùng HP không khóa MP và ngược lại. Không có hồi chiêu riêng từng bậc bình.
 
 Tẩy Mạch Phù: 1.200 Vàng tại Mộc An, stock vô hạn. Gameplay reset giữ class/level/gear/quest/learned skills theo Combat owner.
 
-Food không hồi HP/MP khi actor đã chết. Mất phiên xóa Food runtime; resume phiên còn sống giữ state theo Online owner.
+Food tạm ngừng hồi HP/MP khi actor đang gục nhưng **giữ nguyên thời hạn còn lại qua lần tử vong** để tiếp tục hồi sau khi hồi sinh. Mất phiên xóa Food runtime; resume phiên còn sống giữ state theo Online owner.
 
 <a id="inventory-contract"></a>
 

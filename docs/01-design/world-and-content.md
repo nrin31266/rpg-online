@@ -2,6 +2,8 @@
 
 Các số gắn BASELINE/TUNABLE là mốc thử, cần kiểm và hiệu chỉnh khi chơi thật.
 
+**Hiện trạng bản mẫu offline (2026-12):** Đã dựng đủ **8/8 map gọn từ `.bin` NSO** (`Vân Khê Thôn` #017 `70×15` đổi sảnh gỗ + NPC rải trái sông/dãy nhà/bậc thang, `Thanh Trúc Viện` #028 lật ngang nguyên vẹn `4↔5` + chèn 10 cột sân tập Đông + đệm 1 hàng đáy = `60×15` giữ trọn 2 hào nước/đèn đá, Phong Du & Diệp Lam cân đối hai bên trong sảnh nhà gỗ + 5 Bù Nhìn sân Đông, `Luận Võ Đài` #110 mở rộng `31×15` gỗ ấm/2 hàng đá xám — đấu trường trống, `Sương Hoa Nguyên` #004 nâng đáy `120×15` — 25 quái rải đều đủ tầng + ao thác lướt/lặn, `Trúc Ảnh Lâm` #135 `110×15` giữ cây tự nhiên + trúc dày — 24 quái tuyến dưới & tán cây, `Bạch Vân Nhai` #059 `60×15` cổng Đông tầng trên `6,00 u` — 25 quái gồm đủ 3 sàn treo & vách đá, `Xích Nham Cốc` #096 `51×15` — 22 quái sạch nham thạch, `Cổ Ấn Cấm Địa` #097 `30×31` đệm 1 hàng bedrock đáy để lộ trọn hồ dung nham `0,75..1,50 u` — 28 Đao Vệ khắp các tầng + 1 Boss ở cầu đá `2,25 u`) cùng Sân Test Chính = **9 vùng**; đồng bộ atlas `tiles_padded.png` chống hở nét khi di chuyển, đáy nước `WaterBed`, collider bám chuẩn `TileMap.java` NSO (`OneWayTop`, `WallLeft`/`WallRight`, `Ceiling` từ `T_BOTTOM`), 4 Unity Tile Palette (`NsoAtlas1..4`), và mũi tên hướng dẫn chỉ trỏ NPC trong cùng map.
+
 **Hiện trạng thiết kế:** đã có hướng bố trí vùng chơi và mật độ quái; vị trí cụ thể cần thử trong game. [Linh Biến](#linh-bien) xuất hiện tự nhiên trong thế giới chung. [Q8](#q8-bounded-path) không bảo đảm thời gian chờ; [thông tin map](#map-population-info) giúp người chơi biết tình hình bãi quái.
 
 **Phạm vi:** Các vùng chơi, đường nối, địa hình, bãi quái, hành vi quái, Linh Biến và Boss.
@@ -386,7 +388,7 @@ World mới Boss có sẵn; sống thì không spawn thêm; chết đặt nextSp
 | Địa Chấn | 1,50 × | 1,0 s | 6 s | Ground AoE, nhảy né |
 | Nham Thạch Rơi | 1,80 × | 1,2 s | 8 s | Ba vùng đất, đặt quanh tối đa ba vị trí người chơi hợp lệ; mỗi người chỉ chịu tối đa một vùng trong một lần tung |
 
-Boss chỉ bắt đầu **một action tại một thời điểm**: chọn kỹ năng đã hết hồi chiêu theo thứ tự Địa Chấn → Nham Thạch Rơi → Nham Trảo, nếu chưa có thì đánh thường. Hồi chiêu tính từ lúc bắt đầu action; vùng báo đòn đã phát không bị action mới chen vào. Ba vùng Nham Thạch Rơi không chồng hitbox gây double-hit; khi chỉ có một/hai mục tiêu, vẫn ba vùng tách nhau theo anchor quanh vị trí hợp lệ, không nhắm một người ba lần.
+Boss chỉ bắt đầu **một action tại một thời điểm**: ngoài tầm đánh/aggro Boss giữ nhịp tuần tra (`Idle/Patrol`); khi giao chiến xen kẽ nhịp đòn đánh thường `Basic` (`2` đòn giữa mỗi kỹ năng đặc biệt, TUNABLE) rồi chọn kỹ năng đã hết hồi chiêu theo thứ tự Địa Chấn → Nham Thạch Rơi → Nham Trảo, nếu chưa có thì đánh thường. Hồi chiêu tính từ lúc bắt đầu action; vùng báo đòn đã phát không bị action mới chen vào. Ba vùng Nham Thạch Rơi không chồng hitbox gây double-hit; khi chỉ có một/hai mục tiêu, vẫn ba vùng tách nhau theo anchor quanh vị trí hợp lệ, không nhắm một người ba lần.
 
 Cuồng Mạch đổi nhịp action **sau** action hiện tại;
 

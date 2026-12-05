@@ -93,10 +93,11 @@ namespace HuyenLo.Gameplay.Domain
         public const float CuongMachCadenceMultiplier = 0.8f;
         public const float BossSlowWaitRate = 0.75f;
         public const float RockZoneMinimumSeparation = 2.0f;
+        public const int DefaultBasicAttacksBetweenSkills = 2;
 
         private static readonly BossPatternSpec[] Specs =
         {
-            new BossPatternSpec(BossPattern.Basic, 1.00f, 0.0f, 1.8f, BossActionShape.Melee),
+            new BossPatternSpec(BossPattern.Basic, 1.00f, 0.30f, 1.8f, BossActionShape.Melee),
             new BossPatternSpec(BossPattern.NhamTrao, 1.20f, 0.5f, 2.5f, BossActionShape.FrontalCone),
             new BossPatternSpec(BossPattern.DiaChan, 1.50f, 1.0f, 6.0f, BossActionShape.GroundAoE),
             new BossPatternSpec(BossPattern.NhamThachRoi, 1.80f, 1.2f, 8.0f, BossActionShape.ThreeRockZones)
@@ -132,15 +133,23 @@ namespace HuyenLo.Gameplay.Domain
         public BossActionState ActiveAction => activeAction;
         private BossActionState activeAction;
         private bool cuongMachAnnounced;
+        private int basicsSinceLastSkill;
+        private int nextSkillCursor;
 
+        public int BasicAttacksBetweenSkills { get; }
         public IReadOnlyDictionary<string, int> ThreatByPlayer => threatByPlayer;
         public IReadOnlyDictionary<string, int> ContributionByPlayer => contributionByPlayer;
 
-        public BossEncounterState(Vector2 homePosition, int maxHp = 32000, int baseAttack = 160)
+        public BossEncounterState(
+            Vector2 homePosition,
+            int maxHp = 32000,
+            int baseAttack = 160,
+            int basicAttacksBetweenSkills = DefaultBasicAttacksBetweenSkills)
         {
             HomePosition = homePosition;
             MaxHp = Math.Max(1, maxHp);
             BaseAttack = Math.Max(1, baseAttack);
+            BasicAttacksBetweenSkills = Math.Max(0, basicAttacksBetweenSkills);
             ResetEncounter();
         }
 
@@ -204,12 +213,19 @@ namespace HuyenLo.Gameplay.Domain
             ActionWaitRemaining = 0f;
             SlowUntil = -100f;
             activeAction = default;
+            basicsSinceLastSkill = 0;
+            nextSkillCursor = 0;
             Array.Clear(patternCooldownRemaining, 0, patternCooldownRemaining.Length);
             threatByPlayer.Clear();
             contributionByPlayer.Clear();
         }
 
-        public void Step(float deltaTime, IReadOnlyList<BossParticipantSnapshot> participants, out BossStepEvents events)
+        public void Step(
+            float deltaTime,
+            IReadOnlyList<BossParticipantSnapshot> participants,
+            out BossStepEvents events,
+            bool allowMeleeStart = true,
+            bool allowDiaChanStart = true)
         {
             events = default;
             if (deltaTime < 0f || CurrentHp <= 0) return;
@@ -268,7 +284,7 @@ namespace HuyenLo.Gameplay.Domain
 
             if (ActionWaitRemaining > 0f || string.IsNullOrEmpty(CurrentTargetId)) return;
 
-            StartNextAction(ref events);
+            StartNextAction(ref events, allowMeleeStart, allowDiaChanStart);
         }
 
         private void CollectValidLivingInsideArea(IReadOnlyList<BossParticipantSnapshot> participants)
@@ -337,17 +353,53 @@ namespace HuyenLo.Gameplay.Domain
             return bestId;
         }
 
-        private void StartNextAction(ref BossStepEvents events)
+        private void StartNextAction(ref BossStepEvents events, bool allowMeleeStart, bool allowDiaChanStart)
         {
             BossPattern chosen = BossPattern.Basic;
-            for (int i = 0; i < SelectionPriority.Length; i++)
+            int chosenSpecialIdx = -1;
+            if (!allowMeleeStart)
             {
-                BossPattern candidate = SelectionPriority[i];
-                if (patternCooldownRemaining[(int)candidate] <= 0f)
+                // When target kites at range (e.g. Bow), Boss uses ranged-capable skills (DiaChan if in AoE radius, or NhamThachRoi) instead of stalling on Basic.
+                if (allowDiaChanStart && patternCooldownRemaining[(int)BossPattern.DiaChan] <= 0f)
                 {
-                    chosen = candidate;
-                    break;
+                    chosen = BossPattern.DiaChan;
+                    chosenSpecialIdx = 0;
                 }
+                else if (patternCooldownRemaining[(int)BossPattern.NhamThachRoi] <= 0f)
+                {
+                    chosen = BossPattern.NhamThachRoi;
+                    chosenSpecialIdx = 1;
+                }
+                else
+                {
+                    return;
+                }
+            }
+            else if (basicsSinceLastSkill >= BasicAttacksBetweenSkills)
+            {
+                const int specialCount = 3;
+                for (int offset = 0; offset < specialCount; offset++)
+                {
+                    int idx = (nextSkillCursor + offset) % specialCount;
+                    BossPattern candidate = SelectionPriority[idx];
+                    if (patternCooldownRemaining[(int)candidate] <= 0f)
+                    {
+                        chosen = candidate;
+                        chosenSpecialIdx = idx;
+                        break;
+                    }
+                }
+            }
+
+            if (chosen == BossPattern.Basic)
+            {
+                basicsSinceLastSkill++;
+            }
+            else
+            {
+                basicsSinceLastSkill = 0;
+                if (chosenSpecialIdx >= 0)
+                    nextSkillCursor = (chosenSpecialIdx + 1) % 3;
             }
 
             BossPatternSpec spec = Specs[(int)chosen];

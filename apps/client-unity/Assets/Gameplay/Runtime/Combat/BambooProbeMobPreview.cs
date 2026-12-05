@@ -25,11 +25,22 @@ namespace HuyenLo.Probes
         private float clock;
         private PreviewMode mode = PreviewMode.Move;
         public BambooProbeMobDefinition Definition => definition;
+        public float VisualScale => visualScale;
+        public int RangedBodyCount => rangedBodies != null ? rangedBodies.Length : 0;
+        public int TargetEffectCount => targetEffects != null ? targetEffects.Length : 0;
         public int CurrentPose { get; private set; }
+        public void SyncFromDefinition()
+        {
+            if (definition == null) return;
+            rangedBodies = definition.rangedBodies ?? System.Array.Empty<Sprite>();
+            targetEffects = definition.targetEffects ?? System.Array.Empty<Sprite>();
+            visualScale = definition.visualScale;
+        }
         public void Bind(BambooProbeMobDefinition value)
         {
             if(value==null || value.poses.Length==0 || value.idle.Length==0 || value.move.Length==0 || value.attack.Length==0) throw new System.ArgumentException("Incomplete mob definition");
-            definition=value; rangedBodies=value.rangedBodies; targetEffects=value.targetEffects; visualScale=value.visualScale;
+            definition=value;
+            SyncFromDefinition();
             ResetPreview();
         }
         public bool FaceLeft { get; set; }
@@ -41,6 +52,7 @@ namespace HuyenLo.Probes
 
         private void OnEnable()
         {
+            SyncFromDefinition();
             if(shots[0]!=null)return;
             if (definition == null || visual == null || definition.poses.Length == 0 || definition.sampleSeconds <= 0)
             {
@@ -96,7 +108,7 @@ namespace HuyenLo.Probes
         // NSO nameDK state1: q starts at -5, gravity increments it; one small ground bounce, then fall out.
         public static Vector2 DeathOffset(float age, int direction)
         {
-            int ticks = Mathf.Clamp(Mathf.FloorToInt(age * 30), 0, 33);
+            int ticks = Mathf.Clamp(Mathf.FloorToInt(age * 30f + 1e-4f), 0, 33);
             int y = 0, velocity = -5; bool bounced = false;
             for (int i = 0; i < ticks; i++)
             {
@@ -106,7 +118,7 @@ namespace HuyenLo.Probes
             return new Vector2(direction * ticks * 1.5f / 32, -y / 32f);
         }
 
-        public void PresentCombat(BambooProbeCombatSession.Mob mob, float now, float duration)
+        public void PresentCombat(BambooProbeCombatSession.Mob mob, float now, float duration, bool cuongMach = false)
         {
             var state = mob.state;
             bool attacking = state == BambooProbeCombatSession.MobState.Attack || state == BambooProbeCombatSession.MobState.Recovery;
@@ -162,7 +174,9 @@ namespace HuyenLo.Probes
             visual.enabled = !dead || now - mob.deathAt < 1.1f;
             visual.transform.localPosition = offset;
             visual.transform.localScale = new Vector3(face*scale,scale,1);
-            visual.color = Color.white;
+            visual.color = definition.boss && cuongMach && !dead
+                ? Color.Lerp(Color.white, new Color(1f, 0.45f, 0.35f, 1f), 0.55f + 0.35f * Mathf.Sin(now * 9f))
+                : Color.white;
             freeze.sprite=!dead && now<mob.frozenUntil && combatDefinition!=null ? combatDefinition.freeze : null;
             freeze.transform.position=mob.position;freeze.transform.localScale=Vector3.one*FreezeScale(size,combatDefinition!=null?combatDefinition.freeze:null);
             int statusTick=Mathf.FloorToInt(now/.04f)%16;

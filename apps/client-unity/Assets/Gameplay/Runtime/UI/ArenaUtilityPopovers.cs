@@ -33,7 +33,7 @@ namespace HuyenLo.Probes.UI
         private readonly List<string> chatHistory = new List<string>
         {
             "[Hệ thống] Đấu Trường Thanh Trúc · Sân thử kinh tế & kỹ năng.",
-            "[Gợi ý] Nhấn F3 mở DEV · F Túi · C Thuộc tính · K Kỹ năng · H Chat."
+            "[Gợi ý] Nhấn F1–F8 / Alt+1–8 chuyển map nhanh · F9/Alt+0 Sân Test · F12 mở DEV · F Túi."
         };
         private Button composeChat;
         private ScrollRect historyScroll;
@@ -200,17 +200,21 @@ namespace HuyenLo.Probes.UI
                     break;
 
                 case UtilityPopoverKind.Journey:
+                {
+                    var econ = router.Economy;
+                    int pts = econ != null ? econ.JourneyPoints : 0;
                     titleText.text = "Hành Trình";
-                    badgeText.text = "[Mô phỏng điểm Hành Trình P0 · Nguồn items-and-economy.md]";
+                    badgeText.text = $"Tổng điểm Hành Trình: {pts:N0} điểm";
                     AddSectionText(theme,
-                        "Điểm Hành Trình dự kiến (Mock):\n" +
-                        "• Quái thường (≥ 20% HP): 5 điểm / lượt\n" +
-                        "• Quái Linh Biến: 100 điểm / lượt\n" +
-                        "• Boss Thế Giới (≥ 10% HP): 500 điểm / Boss\n" +
-                        "• Hoàn thành nhiệm vụ: 150 điểm · Chương: 300 điểm\n" +
-                        "• Tỷ thí 1v1 (Hạo Vũ): 200 điểm / trận thắng");
+                        $"Thành tích trong phiên:\n" +
+                        $"• Quái thường: {econ?.JourneyNormalKills ?? 0} lượt (+5 điểm/lượt)\n" +
+                        $"• Quái Linh Biến: {econ?.JourneyLinhBienKills ?? 0} lượt (+100 điểm/lượt)\n" +
+                        $"• Boss Thế Giới: {econ?.JourneyBossKills ?? 0} lần (+500 điểm/lần)\n" +
+                        $"• Nhiệm vụ / Chương: {econ?.JourneyQuestsCompleted ?? 0} NV · {econ?.JourneyChaptersCompleted ?? 0} chương (+150/+300 điểm)\n" +
+                        $"• Tỷ thí 1v1 (Hạo Vũ): {econ?.JourneyPvpWins ?? 0} trận thắng (+200 điểm)");
                     AddActionRow(theme, ("Mở Nhân vật [C]", () => router.ToggleInventory(CharacterTab.Attributes)), ("Đóng [2]", () => router.CloseTopModal()));
                     break;
+                }
 
                 case UtilityPopoverKind.Settings:
                     titleText.text = "Cài Đặt & Phím Tắt";
@@ -222,7 +226,7 @@ namespace HuyenLo.Probes.UI
                         ("90%", Mathf.Approximately(currentScale, 0.90f), () => SetScale(0.90f)),
                         ("100%", Mathf.Approximately(currentScale, 1.00f), () => SetScale(1.00f)),
                         ("115%", Mathf.Approximately(currentScale, 1.15f), () => SetScale(1.15f)));
-                    AddOptionPillsRow(theme, "Âm lượng (Mock)",
+                    AddOptionPillsRow(theme, "Âm lượng",
                         ("Tắt", mockVolume <= 0.05f, () => SetMockVolume(0f)),
                         ("40%", Mathf.Abs(mockVolume - 0.4f) < 0.08f, () => SetMockVolume(0.4f)),
                         ("70%", Mathf.Abs(mockVolume - 0.7f) < 0.08f, () => SetMockVolume(0.7f)),
@@ -259,7 +263,8 @@ namespace HuyenLo.Probes.UI
                         "• Trong bảng: Mũi tên chọn · 1 / Enter xác nhận · 2 quay lại · Esc đóng hết\n" +
                         "• Mở Menu nhanh: 1 (khi không mở bảng) · Khóa/đổi mục tiêu: Tab / Shift+Tab\n" +
                         "• Chọn chiêu: 3 / 4 / 5 · Dùng nhanh Máu / Linh lực / Ăn: 6 / 7 / R\n" +
-                        "• Phím nhanh: F/B Túi · C Thuộc tính · K Kỹ năng · Q NV · J Hành trình · M Khu vực · H Chat · O Cài đặt · F3 DEV");
+                        "• Phím nhanh: F/B Túi · C Thuộc tính · K Kỹ năng · Q NV · J Hành trình · M Khu vực · H Chat · O Cài đặt · F12/` DEV\n" +
+                        "• Chuyển map nhanh (Fn+số): F1–F8 (hoặc Alt+1–8) tới 8 map NSO · F9 / F10 / Alt+0 về Sân Test");
                     break;
 
                 case UtilityPopoverKind.Chat:

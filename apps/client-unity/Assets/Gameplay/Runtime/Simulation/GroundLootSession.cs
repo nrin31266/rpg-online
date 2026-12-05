@@ -16,7 +16,8 @@ namespace HuyenLo.Probes.Simulation
     public sealed class GroundLootSession : MonoBehaviour
     {
         public const int LocalPlayerActorId = 1;
-        private const float DefaultScatterHalfSpread = 0.85f;
+        private const float DefaultScatterHalfSpread = 0.0f;
+        private const float BossScatterHalfSpread = 2.05f;
         private const float SurfaceProbeUpOffset = 1.2f;
         private const float SurfaceProbeMaxDistance = 8.0f;
 
@@ -29,11 +30,13 @@ namespace HuyenLo.Probes.Simulation
         private readonly List<long> removedIdsBuffer = new List<long>(16);
         private Func<float> rngUnit = () => UnityEngine.Random.value;
         private BambooProbeCombatSession subscribedCombat;
+        private HuyenLo.Probes.UI.ArenaUiRouter uiRouter;
 
         public GroundLootContainer Container { get; } = new GroundLootContainer();
 
         public event Action<GroundDropEntry> OnDropSpawned;
         public event Action<long, Vector2> OnDropPickedUp;
+        public event Action<long, Vector2, string, Color> OnDropPickupFeedback;
         public event Action<long> OnDropRemoved;
 
         private float CurrentTime => combat != null ? combat.Clock : Time.time;
@@ -75,6 +78,16 @@ namespace HuyenLo.Probes.Simulation
             UnsubscribeCombat();
         }
 
+        public void ClearAllDrops()
+        {
+            if (Container.Count == 0) return;
+            removedIdsBuffer.Clear();
+            int removed = Container.ClearAll(removedIdsBuffer);
+            if (removed <= 0) return;
+            for (int i = 0; i < removedIdsBuffer.Count; i++)
+                OnDropRemoved?.Invoke(removedIdsBuffer[i]);
+        }
+
         private void FixedUpdate()
         {
             if (Container.Count == 0) return;
@@ -91,7 +104,8 @@ namespace HuyenLo.Probes.Simulation
             string templateId,
             int qty,
             int goldAmount = 0,
-            int rarityIndex = 0)
+            int rarityIndex = 0,
+            Vector2? spawnOrigin = null)
         {
             ResolveReferences();
             string resolvedId = ResolveCatalogTemplateId(templateId);
@@ -108,22 +122,79 @@ namespace HuyenLo.Probes.Simulation
                 isBossDrop: false,
                 isQuestItem: category == GroundLootCategory.QuestItem,
                 goldAmount: goldAmount,
-                category: category);
+                category: category,
+                spawnOrigin: spawnOrigin ?? (snapped + Vector2.up * 0.60f));
 
             if (entry != null)
                 OnDropSpawned?.Invoke(entry);
             return entry;
         }
 
+        public GroundDropEntry SpawnQuestDrop(
+            Vector2 pos,
+            string templateId,
+            int qty = 1,
+            string questId = null,
+            Vector2? spawnOrigin = null)
+        {
+            ResolveReferences();
+            string resolvedId = ResolveCatalogTemplateId(templateId);
+            Vector2 snapped = SnapDropPosition(pos, pos);
+
+            var entry = Container.SpawnDrop(
+                templateId: resolvedId,
+                quantity: Math.Max(1, qty),
+                rarityIndex: 2,
+                ownerId: LocalPlayerActorId,
+                position: snapped,
+                spawnTime: CurrentTime,
+                isBossDrop: false,
+                isQuestItem: true,
+                goldAmount: 0,
+                questId: questId,
+                category: GroundLootCategory.QuestItem,
+                spawnOrigin: spawnOrigin ?? (snapped + Vector2.up * 0.65f));
+
+            if (entry != null)
+                OnDropSpawned?.Invoke(entry);
+            return entry;
+        }
+
+        public const float DropLandDelaySeconds = 0.46f;
+
+        public bool IsDropLanded(GroundDropEntry entry)
+            => entry != null && (CurrentTime - entry.SpawnTime) >= DropLandDelaySeconds;
+
+        public bool IsDropLanded(long dropId) => IsDropLanded(Container.GetByDropId(dropId));
+
         public GroundDropEntry FindNearestInteractable(Vector2 pos)
-            => Container.FindNearestPickupable(LocalPlayerActorId, pos, Container.PickupRange, CurrentTime, IsPlayerDead);
+        {
+            GroundDropEntry best = null;
+            float bestDistSq = float.MaxValue;
+            int actorLv = combat != null ? combat.PlayerLevel : 0;
+            var entries = Container.Entries;
+            for (int i = 0; i < entries.Count; i++)
+            {
+                var entry = entries[i];
+                if (!IsDropLanded(entry)) continue;
+                if (!Container.CanPickup(entry.DropId, LocalPlayerActorId, pos, CurrentTime, out _, IsPlayerDead, actorLv))
+                    continue;
+                float distSq = (entry.Position - pos).sqrMagnitude;
+                if (distSq < bestDistSq)
+                {
+                    bestDistSq = distSq;
+                    best = entry;
+                }
+            }
+            return best;
+        }
 
         public bool TryPickupNearest(out string message)
         {
             var nearest = FindNearestInteractable(PlayerPosition);
             if (nearest == null)
             {
-                message = "Không có vật phẩm nào đủ gần để nhặt";
+                message = "Không có vật phẩm nào đã rơi xuống đất đủ gần để nhặt";
                 return false;
             }
             return TryPickup(nearest.DropId, out message);
@@ -133,10 +204,15 @@ namespace HuyenLo.Probes.Simulation
         {
             ResolveReferences();
             Vector2 pickerPos = PlayerPosition;
-            if (!Container.CanPickup(dropId, LocalPlayerActorId, pickerPos, CurrentTime, out message, IsPlayerDead))
-                return false;
-
+            int actorLv = combat != null ? combat.PlayerLevel : 0;
             var entry = Container.GetByDropId(dropId);
+            if (entry != null && !IsDropLanded(entry))
+            {
+                message = string.Empty;
+                return false;
+            }
+            if (!Container.CanPickup(dropId, LocalPlayerActorId, pickerPos, CurrentTime, out message, IsPlayerDead, actorLv))
+                return false;
             if (entry == null)
             {
                 message = "Vật phẩm không còn tồn tại";
@@ -154,8 +230,8 @@ namespace HuyenLo.Probes.Simulation
                 string resolvedTemplate = ResolveCatalogTemplateId(entry.TemplateId);
                 if (!economy.CanGrantLootToBag(resolvedTemplate, entry.Quantity, entry.RarityIndex, entry.EnhanceLevel, entry.IsQuestItem, out message))
                 {
-                    BambooProbeCombatText.SpawnWorldFeedback(entry.Position, "Túi đầy!", new Color(1f, 0.28f, 0.28f), 1.05f);
                     economy.NotifyChanged();
+                    uiRouter?.ShowToast(false, message);
                     return false;
                 }
             }
@@ -166,30 +242,48 @@ namespace HuyenLo.Probes.Simulation
                 return false;
             }
 
-            if (removed.GoldAmount > 0)
-            {
+            bool hasGold = removed.GoldAmount > 0;
+            if (hasGold)
                 economy.GrantGold(removed.GoldAmount);
-                BambooProbeCombatText.SpawnWorldFeedback(removed.Position, $"+{removed.GoldAmount:N0} Vàng", new Color(1f, 0.86f, 0.22f));
-            }
 
+            string toastMsg;
             if (!removed.IsCurrency && !string.IsNullOrEmpty(removed.TemplateId))
             {
                 string resolvedTemplate = ResolveCatalogTemplateId(removed.TemplateId);
                 economy.TryGrantLootToBag(resolvedTemplate, removed.Quantity, removed.RarityIndex, removed.EnhanceLevel, removed.IsQuestItem, out _);
                 var def = economy.Catalog != null ? economy.Catalog.Get(resolvedTemplate) : null;
                 string label = def != null
-                    ? (removed.Quantity > 1 ? $"+{removed.Quantity}× {def.displayName}" : $"+{def.displayName}")
-                    : $"+{removed.Quantity}× {resolvedTemplate}";
-                BambooProbeCombatText.SpawnWorldFeedback(removed.Position, label, new Color(0.42f, 0.95f, 0.56f));
-                message = $"Đã nhặt {label}";
+                    ? (removed.Quantity > 1 ? $"+{removed.Quantity} {def.displayName}" : $"+1 {def.displayName}")
+                    : $"+{removed.Quantity} {resolvedTemplate}";
+                message = hasGold ? $"Nhặt {label} (+{removed.GoldAmount:N0} Vàng)" : $"Nhặt {label}";
+                toastMsg = hasGold ? $"Nhặt <b>{label}</b> (<b>+{removed.GoldAmount:N0} Vàng</b>)" : $"Nhặt <b>{label}</b>";
             }
             else
             {
-                message = $"Đã nhặt +{removed.GoldAmount:N0} Vàng";
+                message = $"Nhặt +{removed.GoldAmount:N0} Vàng";
+                toastMsg = $"Nhặt <b>+{removed.GoldAmount:N0} Vàng</b>";
             }
 
             audioPresenter?.PlayPickupLoot();
+            uiRouter?.ShowToast(true, toastMsg, UI.ToastCategory.Loot);
+            Color pickupColor = removed.IsCurrency || removed.Category == GroundLootCategory.GoldIngot
+                ? new Color(1.00f, 0.86f, 0.24f)
+                : removed.IsQuestItem
+                    ? new Color(1.00f, 0.72f, 0.25f)
+                    : removed.RarityIndex >= 3
+                        ? new Color(0.86f, 0.56f, 1.00f)
+                        : removed.RarityIndex == 2
+                            ? new Color(0.42f, 0.82f, 1.00f)
+                            : new Color(0.76f, 0.98f, 0.72f);
             OnDropPickedUp?.Invoke(removed.DropId, pickerPos);
+            if (OnDropPickupFeedback != null)
+            {
+                OnDropPickupFeedback.Invoke(removed.DropId, pickerPos, message, pickupColor);
+            }
+            else
+            {
+                BambooProbeCombatText.SpawnWorldFeedback(pickerPos + Vector2.up * 0.45f, message, pickupColor, 0.80f, 1.65f);
+            }
             return true;
         }
 
@@ -204,12 +298,20 @@ namespace HuyenLo.Probes.Simulation
 
             if (info.IsDummy) return;
 
+            int rawGold = ProgressionCurve.ComputeMobGold(info.MobLevel, playerLevel, info.IsDummy, info.IsLinhBien, info.IsBoss);
+            if (rawGold > 0 && economy != null)
+                economy.GrantMobGold(rawGold, info.Position);
+
             if (info.IsBoss)
             {
                 var bossPile = GroundLootTable.RollBossLootPile(NextUnit);
+                int totalSlots = bossPile.Count;
                 for (int i = 0; i < bossPile.Count; i++)
                 {
-                    SpawnOutcome(bossPile[i], info.Position, isBossDrop: true, isLinhBienDrop: false);
+                    float slotOffset = totalSlots > 1
+                        ? Mathf.Lerp(-BossScatterHalfSpread, BossScatterHalfSpread, i / (float)(totalSlots - 1))
+                        : 0f;
+                    SpawnOutcome(bossPile[i], info.Position, info.MobLevel, isBossDrop: true, isLinhBienDrop: false, bossSlotOffset: slotOffset);
                 }
                 return;
             }
@@ -220,24 +322,35 @@ namespace HuyenLo.Probes.Simulation
                 playerLevel: playerLevel,
                 isLinhBien: info.IsLinhBien,
                 excludeWeaponSlot: ShouldExcludeWeaponSlot(info.MobId, info.MobLevel),
-                mapMaterialTemplateId: ResolveMapMaterial(info.Position.x, info.MobLevel),
+                mapMaterialTemplateId: null,
                 potionTier: info.MobLevel >= 16 ? 3 : info.MobLevel >= 10 ? 2 : 1);
 
             var outcome = GroundLootTable.RollMobDrop(ctx, NextUnit);
             if (outcome.HasDrop)
-                SpawnOutcome(outcome, info.Position, isBossDrop: false, isLinhBienDrop: info.IsLinhBien);
+                SpawnOutcome(outcome, info.Position, info.MobLevel, isBossDrop: false, isLinhBienDrop: info.IsLinhBien);
         }
 
-        private void SpawnOutcome(RolledLootOutcome outcome, Vector2 mobPos, bool isBossDrop, bool isLinhBienDrop)
+        private void SpawnOutcome(RolledLootOutcome outcome, Vector2 mobPos, int mobLevel, bool isBossDrop, bool isLinhBienDrop, float? bossSlotOffset = null)
         {
             string resolvedId = ResolveCatalogTemplateId(outcome.TemplateId);
-            float scatterX = GroundLootContainer.ComputeScatterX(
-                mobPos.x,
-                mobPos.x - DefaultScatterHalfSpread,
-                mobPos.x + DefaultScatterHalfSpread,
-                DefaultScatterHalfSpread,
-                NextUnit);
+            float scatterX;
+            if (isBossDrop)
+            {
+                float targetCenter = mobPos.x + (bossSlotOffset ?? 0f);
+                scatterX = GroundLootContainer.ComputeScatterX(
+                    targetCenter,
+                    mobPos.x - BossScatterHalfSpread,
+                    mobPos.x + BossScatterHalfSpread,
+                    0.26f,
+                    NextUnit);
+            }
+            else
+            {
+                // Regular and Linh Bien mobs drop directly at their final death position.
+                scatterX = mobPos.x;
+            }
             Vector2 dropPos = SnapDropPosition(new Vector2(scatterX, mobPos.y), mobPos);
+            Vector2 originPos = mobPos + Vector2.up * (isBossDrop ? 0.90f : 0.65f);
 
             var entry = Container.SpawnDrop(
                 templateId: resolvedId,
@@ -252,7 +365,9 @@ namespace HuyenLo.Probes.Simulation
                 enhanceLevel: 0,
                 isLinhBienDrop: isLinhBienDrop,
                 questId: null,
-                category: outcome.Category);
+                category: outcome.Category,
+                spawnOrigin: originPos,
+                mobLevel: mobLevel);
 
             if (entry != null)
                 OnDropSpawned?.Invoke(entry);
@@ -276,8 +391,10 @@ namespace HuyenLo.Probes.Simulation
         {
             var origin = new Vector2(x, referenceY + SurfaceProbeUpOffset);
             int hits = Physics2D.Raycast(origin, Vector2.down, ContactFilter2D.noFilter, rayHits, SurfaceProbeMaxDistance);
-            float bestY = float.NegativeInfinity;
-            bool found = false;
+            float bestBelow = float.NegativeInfinity;
+            bool foundBelow = false;
+            float bestAbove = float.PositiveInfinity;
+            bool foundAbove = false;
 
             for (int i = 0; i < hits; i++)
             {
@@ -285,15 +402,28 @@ namespace HuyenLo.Probes.Simulation
                 if (hit.collider == null || hit.collider.isTrigger) continue;
                 if (hit.normal.y <= 0.5f) continue;
                 if (!hit.collider.TryGetComponent<BambooProbeSurface>(out _)) continue;
-                if (!found || hit.point.y > bestY)
+                if (hit.point.y <= referenceY + 0.25f)
                 {
-                    bestY = hit.point.y;
-                    found = true;
+                    if (!foundBelow || hit.point.y > bestBelow)
+                    {
+                        bestBelow = hit.point.y;
+                        foundBelow = true;
+                    }
+                }
+                else
+                {
+                    if (!foundAbove || hit.point.y < bestAbove)
+                    {
+                        bestAbove = hit.point.y;
+                        foundAbove = true;
+                    }
                 }
             }
 
-            groundY = found ? bestY : referenceY;
-            return found;
+            if (foundBelow) { groundY = bestBelow; return true; }
+            if (foundAbove) { groundY = bestAbove; return true; }
+            groundY = referenceY;
+            return false;
         }
 
         private float NextUnit()
@@ -331,23 +461,13 @@ namespace HuyenLo.Probes.Simulation
                     mobId.IndexOf("178", StringComparison.Ordinal) >= 0);
         }
 
-        private static string ResolveMapMaterial(float x, int mobLevel)
-        {
-            if (mobLevel <= 2) return "mat_nam_suong";
-            if (mobLevel <= 4) return x >= 45f ? "mat_truc_tam" : "mat_suong_lang_nha";
-            if (mobLevel <= 8) return "mat_truc_tam";
-            if (mobLevel <= 11) return x >= 85f ? "mat_van_thach" : "mat_phong_duc";
-            if (mobLevel <= 14) return "mat_doat_mach_lenh_bai";
-            if (mobLevel <= 17) return "mat_xich_nham_khoang";
-            return "mat_manh_co_an";
-        }
-
         private void ResolveReferences()
         {
             if (combat == null) combat = GetComponent<BambooProbeCombatSession>() ?? FindAnyObjectByType<BambooProbeCombatSession>();
             if (economy == null) economy = GetComponent<ArenaEconomySession>() ?? FindAnyObjectByType<ArenaEconomySession>();
             if (motor == null) motor = GetComponent<BambooProbeMotor>() ?? FindAnyObjectByType<BambooProbeMotor>();
             if (audioPresenter == null) audioPresenter = GetComponent<ArenaAudioPresenter>() ?? FindAnyObjectByType<ArenaAudioPresenter>();
+            if (uiRouter == null) uiRouter = FindAnyObjectByType<HuyenLo.Probes.UI.ArenaUiRouter>();
         }
 
         private void SubscribeCombat()

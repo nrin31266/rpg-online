@@ -446,10 +446,21 @@ namespace HuyenLo.Gameplay.Domain
                 if (IsNpcTargetOfActiveStep(def, prog, npcId, effectiveClass))
                 {
                     var step = def.steps[prog.stepIndex];
+                    string actionLabel = step.stepId switch
+                    {
+                        "Q1_S1" => "Chào Yên Thảo",
+                        "Q1_S2" => "Chào Bách Luyện",
+                        "Q1_S3" => "Chào Mộc An",
+                        "Q6_S1" => "Thỉnh giáo Kiếm",
+                        "Q6_S2" => "Thỉnh giáo Cung",
+                        "Q11_S2" => "Giao Cổ Ấn",
+                        "Q11_S3" => "Rèn 3 Trấn Ấn",
+                        _ => $"{def.title}: {step.summary}"
+                    };
                     options.Add(new QuestNpcMenuOption(
                         QuestNpcMenuOptionKind.QuestAction,
                         def.id,
-                        $"{def.title}: {step.summary}",
+                        actionLabel,
                         step.targetId));
                 }
             }
@@ -539,11 +550,48 @@ namespace HuyenLo.Gameplay.Domain
             {
                 if (step.targetId == "SellQ4Sample")
                     return npcId == "BachLuyen";
+                if (step.targetId == "BuyFood")
+                    return npcId == "YenThao";
+                if (step.targetId == "CompletePvpMatch")
+                    return npcId == "HaoVu";
                 if (step.targetId == "ChooseClass")
                     return npcId == "PhongDu" || npcId == "DiepLam";
             }
 
             return false;
+        }
+
+        public void DevSetProgressBeforeQuest(string targetQuestId, int selectedClassId = 0)
+        {
+            for (int i = 0; i < QuestCatalog.All.Length; i++)
+            {
+                var prog = states[QuestCatalog.All[i].id];
+                prog.state = QuestState.Locked;
+                prog.stepIndex = 0;
+                prog.stepProgress = 0;
+            }
+            q6TalkedPhongDu = false;
+            q6TalkedDiepLam = false;
+            Q9OptionalStarted = false;
+            MpPotionTutorialArmed = false;
+            MpPotionTutorialCompleted = false;
+            Q11PlacedSealsMask = 0;
+
+            var target = QuestCatalog.Get(targetQuestId);
+            if (target == null) return;
+
+            SelectedClassId = target.order >= 7 ? (selectedClassId == 2 ? 2 : 1) : 0;
+            for (int i = 0; i < QuestCatalog.All.Length; i++)
+            {
+                var q = QuestCatalog.All[i];
+                if (!q.isOptional && q.order < target.order)
+                {
+                    var prog = states[q.id];
+                    prog.state = QuestState.Completed;
+                    prog.stepIndex = q.steps != null ? q.steps.Length : 0;
+                    prog.stepProgress = 0;
+                }
+            }
         }
 
         private static string NpcDisplayName(string npcId)

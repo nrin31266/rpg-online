@@ -14,7 +14,7 @@ namespace HuyenLo.Probes
         public AttackMode AutoMode
         {
             get=>autoMode;
-            set {if(value<AttackMode.Manual || value>AttackMode.Approach)throw new System.ArgumentOutOfRangeException(nameof(value));if(value==autoMode)return;autoMode=value;autoPending=false;if(combat!=null)combat.CancelPending();if(motor!=null)motor.SetMove(0);}
+            set {if(value<AttackMode.Manual || value>AttackMode.Approach)throw new System.ArgumentOutOfRangeException(nameof(value));if(value==autoMode)return;autoMode=value;autoPending=false;if(combat!=null)combat.CancelPending();uiRouter?.CancelWorldApproach();if(motor!=null)motor.SetMove(0);}
         }
         public void StopAutoAttack()=>AutoMode=AttackMode.Manual;
         public void TickAutoAttack()
@@ -32,7 +32,7 @@ namespace HuyenLo.Probes
         }
         [SerializeField] private InputActionAsset actions;
         private InputActionMap map;
-        private InputAction move, jump, reset, weapon, dev, back, attack, cycle, select, autoAttack;
+        private InputAction move, jump, reset, weapon, back, attack, cycle, select, autoAttack;
         private BambooProbeCombatSession combat;
         private float previousAxis;
         private BambooProbeMotor motor;
@@ -43,6 +43,7 @@ namespace HuyenLo.Probes
         private InputAction[] skillSlots;
         private BambooProbeArena arena;
         private Economy.ArenaEconomySession economy;
+        private Simulation.ArenaMockZoneManager zoneManager;
         private UI.ArenaUiRouter uiRouter;
         private bool focused = true;
 
@@ -55,13 +56,13 @@ namespace HuyenLo.Probes
             skillPreview = GetComponent<BambooProbeSkillPreview>();
             arena = GetComponent<BambooProbeArena>();
             economy = GetComponent<Economy.ArenaEconomySession>();
+            zoneManager = GetComponent<Simulation.ArenaMockZoneManager>() ?? FindAnyObjectByType<Simulation.ArenaMockZoneManager>();
             uiRouter = FindAnyObjectByType<UI.ArenaUiRouter>();
             map = actions.FindActionMap("BambooProbe", true).Clone();
             move = map.FindAction("Move", true);
             jump = map.FindAction("Jump", true);
             reset = map.FindAction("ResetProbe", true);
             weapon = map.FindAction("ToggleWeapon", true);
-            dev = map.FindAction("ToggleDevTools", true);
             back = map.FindAction("Back", true);
             attack = map.AddAction("CombatExecute", InputActionType.Button, "<Keyboard>/e");
             autoAttack=map.AddAction("AutoAttack",InputActionType.Button,"<Keyboard>/t");
@@ -76,6 +77,7 @@ namespace HuyenLo.Probes
         private void OnDisable()
         {
             StopAutoAttack();
+            uiRouter?.CancelWorldApproach();
             map.Disable();
             motor.ClearInput();
             if (skillPreview != null) skillPreview.Stop();
@@ -88,6 +90,7 @@ namespace HuyenLo.Probes
             if(!value)StopAutoAttack();
             motor.ClearInput();
             if (!value && combat != null) combat.CancelPending();
+            if (!value) uiRouter?.CancelWorldApproach();
             if (!value && skillPreview != null) skillPreview.Stop();
             if (value) map.Enable();
             else map.Disable();
@@ -99,12 +102,17 @@ namespace HuyenLo.Probes
             var kb = Keyboard.current;
             bool textFocused = (arena != null && arena.EditingDamage) || (uiRouter != null && uiRouter.IsTextInputFocused);
 
-            if (!textFocused)
+            if (!textFocused && kb != null)
             {
-                if (tools != null && !tools.UseExternalHud && dev.WasPressedThisFrame())
+                if (tools != null && !tools.UseExternalHud && kb.f12Key.wasPressedThisFrame)
                     tools.IsOpen = !tools.IsOpen;
-                if (uiRouter != null && ((kb != null && kb.f3Key.wasPressedThisFrame) || (arena != null && arena.UseExternalDevUi && dev.WasPressedThisFrame())))
+                if (uiRouter != null && (kb.f12Key.wasPressedThisFrame || kb.backquoteKey.wasPressedThisFrame))
+                {
                     uiRouter.ToggleDevPanel();
+                    return;
+                }
+                if (TryHandleQuickZoneSwitch(kb))
+                    return;
             }
 
             if (back.WasPressedThisFrame())
@@ -112,6 +120,7 @@ namespace HuyenLo.Probes
                 if (uiRouter != null && uiRouter.HandleEscapeAll()) { motor.ClearInput(); StopAutoAttack(); combat?.CancelPending(); return; }
                 if (tools != null && tools.IsOpen) tools.IsOpen = false;
                 else if (autoMode != AttackMode.Manual) StopAutoAttack();
+                else if (uiRouter != null && uiRouter.HasPendingWorldApproach) uiRouter.CancelWorldApproach();
                 else if (combat != null && (combat.Pending || combat.Focus >= 0)) { if (combat.Pending) combat.CancelPending(); else combat.ClearFocus(); }
                 else uiRouter?.ClearNpcFocus();
                 return;
@@ -122,6 +131,7 @@ namespace HuyenLo.Probes
                 if (uiRouter != null && uiRouter.HandleEscape()) { motor.ClearInput(); StopAutoAttack(); combat?.CancelPending(); return; }
                 if (tools != null && tools.IsOpen) tools.IsOpen = false;
                 else if (autoMode != AttackMode.Manual) StopAutoAttack();
+                else if (uiRouter != null && uiRouter.HasPendingWorldApproach) uiRouter.CancelWorldApproach();
                 else if (combat != null && (combat.Pending || combat.Focus >= 0)) { if (combat.Pending) combat.CancelPending(); else combat.ClearFocus(); }
                 else uiRouter?.ClearNpcFocus();
                 return;
@@ -136,6 +146,7 @@ namespace HuyenLo.Probes
                 motor.ClearInput();
                 StopAutoAttack();
                 combat.CancelPending();
+                uiRouter?.CancelWorldApproach();
                 if (uiRouter != null && uiRouter.IsDeathObserving && !uiRouter.HasBlockingModal &&
                     !uiRouter.ConsumedGameplayInputThisFrame && !textFocused &&
                     kb != null && (kb.digit1Key.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame))
@@ -148,6 +159,7 @@ namespace HuyenLo.Probes
                 motor.ClearInput();
                 StopAutoAttack();
                 combat?.CancelPending();
+                uiRouter?.CancelWorldApproach();
                 return;
             }
 
@@ -207,6 +219,7 @@ namespace HuyenLo.Probes
                 motor.ClearInput();
                 StopAutoAttack();
                 combat?.CancelPending();
+                uiRouter?.CancelWorldApproach();
                 return;
             }
 
@@ -219,8 +232,14 @@ namespace HuyenLo.Probes
                 return;
             }
 
-            if (reset.WasPressedThisFrame()) { if (skillPreview != null) skillPreview.ResetRehearsal(); if (tools != null) tools.ResetPlayer(); else motor.ResetProbe(); }
-            if (weapon.WasPressedThisFrame())
+            bool isSandbox = zoneManager == null ||
+                string.Equals(zoneManager.CurrentZoneId, Simulation.ArenaMockZoneManager.SandboxZoneId, System.StringComparison.Ordinal);
+            if (isSandbox && reset.WasPressedThisFrame())
+            {
+                if (skillPreview != null) skillPreview.ResetRehearsal();
+                if (tools != null) tools.ResetPlayer(); else motor.ResetProbe();
+            }
+            if (isSandbox && weapon.WasPressedThisFrame())
             {
                 if (economy != null && combat != null && combat.SkillsEnabled)
                 {
@@ -265,7 +284,7 @@ namespace HuyenLo.Probes
                     }
                 }
                 if (horizontalPress || axis != 0 || jump.WasPressedThisFrame() || devBlockingAuto) StopAutoAttack();
-                if (horizontalPress || (axis != 0 && axis != previousAxis) || jump.WasPressedThisFrame()) combat.CancelPending();
+                if (horizontalPress || (axis != 0 && axis != previousAxis) || jump.WasPressedThisFrame()) { combat.CancelPending(); uiRouter?.CancelWorldApproach(); }
                 if (cycle.WasPressedThisFrame())
                 {
                     int dir = kb != null && kb.shiftKey.isPressed ? -1 : 1;
@@ -290,11 +309,16 @@ namespace HuyenLo.Probes
                 if (executePressed && (combat.SkillsEnabled || skillPreview == null || !skillPreview.IsPlaying))
                 {
                     if (autoMode != AttackMode.Manual) StopAutoAttack();
-                    else if (!TryInteractNearestNpcOnExecute()) combat.Execute();
+                    else if (!(uiRouter != null && uiRouter.TryHandleWorldInteractKey()))
+                    {
+                        uiRouter?.CancelWorldApproach();
+                        combat.Execute();
+                    }
                 }
                 TickAutoAttack();
                 previousAxis = axis;
                 if (combat.PlayerHP <= 0) { motor.ClearInput(); return; }
+                if (uiRouter != null && uiRouter.HasPendingWorldApproach) return;
                 if (combat.Pending)
                 {
                     motor.SubmitIntent(0, false, jump.IsPressed(), jump.WasReleasedThisFrame());
@@ -330,30 +354,59 @@ namespace HuyenLo.Probes
                 {
                     if (alreadyFocused) uiRouter.OpenNpcDialogue(npcId);
                 }
+                else if (alreadyFocused)
+                {
+                    uiRouter.TryHandleWorldInteractKey();
+                }
                 else
                 {
-                    uiRouter.ShowToast(false, $"Đã chọn {npc.label} · Lại gần để tương tác [E]");
+                    uiRouter.ShowToast(false, $"Đã chọn {npc.label} · Ấn [E]/[Enter] để lại gần trò chuyện");
                 }
                 return true;
             }
             return false;
         }
 
-        private bool TryInteractNearestNpcOnExecute()
+        private bool TryHandleQuickZoneSwitch(Keyboard kb)
         {
-            if (uiRouter == null || economy == null) return false;
-            if (uiRouter.FocusedNpcIndex >= 0)
-            {
-                var focusedNpc = (Economy.NpcId)uiRouter.FocusedNpcIndex;
-                if (economy.IsWithinNpcRange(focusedNpc))
-                    uiRouter.OpenNpcDialogue(focusedNpc);
-                else
-                    uiRouter.ShowToast(false, "Hãy lại gần NPC để tương tác");
-                return true;
-            }
-            if (!economy.TryFindNearestNpcInRange(out var npcId, out _)) return false;
-            if (combat != null && combat.Focus >= 0) return false;
-            uiRouter.OpenNpcDialogue(npcId);
+            if (kb == null || (zoneManager == null && (zoneManager = GetComponent<Simulation.ArenaMockZoneManager>() ?? FindAnyObjectByType<Simulation.ArenaMockZoneManager>()) == null))
+                return false;
+
+            bool alt = kb.leftAltKey.isPressed || kb.rightAltKey.isPressed;
+            string targetZoneId = null;
+            string label = null;
+            string hotkey = null;
+
+            if (kb.f1Key.wasPressedThisFrame || (alt && kb.digit1Key.wasPressedThisFrame))
+            { targetZoneId = Simulation.ArenaMockZoneManager.VanKheZoneId; label = "Vân Khê Thôn"; hotkey = "F1"; }
+            else if (kb.f2Key.wasPressedThisFrame || (alt && kb.digit2Key.wasPressedThisFrame))
+            { targetZoneId = Simulation.ArenaMockZoneManager.ThanhTrucVienZoneId; label = "Thanh Trúc Viện"; hotkey = "F2"; }
+            else if (kb.f3Key.wasPressedThisFrame || (alt && kb.digit3Key.wasPressedThisFrame))
+            { targetZoneId = Simulation.ArenaMockZoneManager.LuanVoDaiZoneId; label = "Luận Võ Đài"; hotkey = "F3"; }
+            else if (kb.f4Key.wasPressedThisFrame || (alt && kb.digit4Key.wasPressedThisFrame))
+            { targetZoneId = Simulation.ArenaMockZoneManager.SuongHoaZoneId; label = "Sương Hoa Nguyên"; hotkey = "F4"; }
+            else if (kb.f5Key.wasPressedThisFrame || (alt && kb.digit5Key.wasPressedThisFrame))
+            { targetZoneId = Simulation.ArenaMockZoneManager.TrucAnhLamZoneId; label = "Trúc Ảnh Lâm"; hotkey = "F5"; }
+            else if (kb.f6Key.wasPressedThisFrame || (alt && kb.digit6Key.wasPressedThisFrame))
+            { targetZoneId = Simulation.ArenaMockZoneManager.BachVanNhaiZoneId; label = "Bạch Vân Nhai"; hotkey = "F6"; }
+            else if (kb.f7Key.wasPressedThisFrame || (alt && kb.digit7Key.wasPressedThisFrame))
+            { targetZoneId = Simulation.ArenaMockZoneManager.XichNhamCocZoneId; label = "Xích Nham Cốc"; hotkey = "F7"; }
+            else if (kb.f8Key.wasPressedThisFrame || (alt && kb.digit8Key.wasPressedThisFrame))
+            { targetZoneId = Simulation.ArenaMockZoneManager.CoAnCamDiaZoneId; label = "Cổ Ấn Cấm Địa"; hotkey = "F8"; }
+            else if (kb.f9Key.wasPressedThisFrame || kb.f10Key.wasPressedThisFrame || (alt && (kb.digit0Key.wasPressedThisFrame || kb.digit9Key.wasPressedThisFrame)))
+            { targetZoneId = Simulation.ArenaMockZoneManager.SandboxZoneId; label = "Sân Test Chính"; hotkey = "F9"; }
+
+            if (string.IsNullOrEmpty(targetZoneId))
+                return false;
+
+            uiRouter?.CloseAllModals();
+            StopAutoAttack();
+            combat?.CancelPending();
+            uiRouter?.CancelWorldApproach();
+            motor?.ClearInput();
+
+            if (zoneManager.SwitchZone(targetZoneId))
+                uiRouter?.ShowToast(true, $"Chuyển nhanh [{hotkey}] · {label}");
             return true;
         }
 

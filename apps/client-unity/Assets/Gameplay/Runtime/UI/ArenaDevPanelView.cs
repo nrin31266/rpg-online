@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
+using HuyenLo.Gameplay.Domain;
 using HuyenLo.Probes.Economy;
 using HuyenLo.Probes.Simulation;
 using TMPro;
@@ -36,7 +37,6 @@ namespace HuyenLo.Probes.UI
         private ItemRarity grantRarity = ItemRarity.Common;
         private string selectedTemplateId = "wpn_kiem_1_bach_hac";
         private float nextLiveSyncAt;
-        private bool devWestGateUnlocked;
 
         private GameObject panelRoot;
         private readonly Button[] tabButtons = new Button[4];
@@ -72,6 +72,7 @@ namespace HuyenLo.Probes.UI
         private BambooProbeInput cachedInput;
         private BambooProbeVisual cachedVisual;
         private BambooProbeMotor cachedMotor;
+        private ArenaMockZoneManager cachedZoneManager;
 
         private static readonly Color BgDark = new Color(0.08f, 0.09f, 0.12f, 0.95f);
         private static readonly Color BorderSlate = new Color(0.28f, 0.35f, 0.46f, 0.96f);
@@ -121,6 +122,7 @@ namespace HuyenLo.Probes.UI
             if (cachedInput == null) cachedInput = FindAnyObjectByType<BambooProbeInput>();
             if (cachedVisual == null) cachedVisual = FindAnyObjectByType<BambooProbeVisual>();
             if (cachedMotor == null) cachedMotor = FindAnyObjectByType<BambooProbeMotor>();
+            if (cachedZoneManager == null) cachedZoneManager = FindAnyObjectByType<ArenaMockZoneManager>();
         }
 
         private void EnsureBuilt()
@@ -136,7 +138,7 @@ namespace HuyenLo.Probes.UI
             rt.anchorMin = rt.anchorMax = new Vector2(0f, 1f);
             rt.pivot = new Vector2(0f, 1f);
             rt.anchoredPosition = new Vector2(8f, -16f);
-            rt.sizeDelta = new Vector2(342f, 524f);
+            rt.sizeDelta = new Vector2(342f, 552f);
 
             // Header bar
             var header = ArenaUiStyle.CreateRect("Header", bg.transform);
@@ -144,7 +146,7 @@ namespace HuyenLo.Probes.UI
             header.pivot = new Vector2(0.5f, 1f);
             header.anchoredPosition = new Vector2(0f, -6f);
             header.sizeDelta = new Vector2(-16f, 24f);
-            var hTitle = ArenaUiStyle.CreateText("Title", header, theme, "DEV TOOLS [F3]", 12.5f, TxtAccent, TextAlignmentOptions.MidlineLeft, bold: true);
+            var hTitle = ArenaUiStyle.CreateText("Title", header, theme, "DEV TOOLS [F12]", 12.5f, TxtAccent, TextAlignmentOptions.MidlineLeft, bold: true);
             ArenaUiStyle.Stretch(hTitle.rectTransform, 2, 0, 28, 0);
 
             var closeBtn = MakeFlatBtn("Close", header, theme, "×", 22, 22, 14f, () => router.SetDevPanelOpen(false));
@@ -180,11 +182,26 @@ namespace HuyenLo.Probes.UI
             SetBtnColor(allOffBtn, BtnOffAccent);
             allOffBtn.gameObject.AddComponent<LayoutElement>().preferredWidth = 92f;
 
+            // Play Mode Switcher Strip (Sandbox vs Mock Gameplay Lv 1)
+            var modeRowTop = ArenaUiStyle.CreateRect("PlayModeStrip", bg.transform);
+            modeRowTop.anchorMin = new Vector2(0f, 1f); modeRowTop.anchorMax = new Vector2(1f, 1f);
+            modeRowTop.pivot = new Vector2(0.5f, 1f);
+            modeRowTop.anchoredPosition = new Vector2(0f, -64f);
+            modeRowTop.sizeDelta = new Vector2(-16f, 24f);
+            var modeTopHlg = modeRowTop.gameObject.AddComponent<HorizontalLayoutGroup>();
+            modeTopHlg.spacing = 4f; modeTopHlg.childControlWidth = true; modeTopHlg.childControlHeight = true; modeTopHlg.childForceExpandWidth = true;
+            AddHighlightBtn("ModeSandbox", modeRowTop, theme, "Sân Test Chính", 10.5f,
+                () => { ResolveSceneRefs(); return cachedZoneManager == null || !cachedZoneManager.IsMockGameplayMode; },
+                () => { ResolveSceneRefs(); cachedZoneManager?.EnterSandboxMode(); Refresh(); });
+            AddHighlightBtn("ModeMockLv1", modeRowTop, theme, "Mock Gameplay (Lv 1)", 10.5f,
+                () => { ResolveSceneRefs(); return cachedZoneManager != null && cachedZoneManager.IsMockGameplayMode; },
+                () => { ResolveSceneRefs(); cachedZoneManager?.EnterMockGameplayMode(); Refresh(); });
+
             // Tab row
             var tabRow = ArenaUiStyle.CreateRect("Tabs", bg.transform);
             tabRow.anchorMin = new Vector2(0f, 1f); tabRow.anchorMax = new Vector2(1f, 1f);
             tabRow.pivot = new Vector2(0.5f, 1f);
-            tabRow.anchoredPosition = new Vector2(0f, -64f);
+            tabRow.anchoredPosition = new Vector2(0f, -92f);
             tabRow.sizeDelta = new Vector2(-16f, 24f);
             var tabHlg = tabRow.gameObject.AddComponent<HorizontalLayoutGroup>();
             tabHlg.spacing = 4f; tabHlg.childControlWidth = true; tabHlg.childControlHeight = true; tabHlg.childForceExpandWidth = true;
@@ -202,7 +219,7 @@ namespace HuyenLo.Probes.UI
 
             // Tab body container
             var bodyHost = ArenaUiStyle.CreateRect("Body", bg.transform);
-            ArenaUiStyle.Stretch(bodyHost, 8, 8, 8, 94);
+            ArenaUiStyle.Stretch(bodyHost, 8, 8, 8, 122);
 
             BuildCombatTab(bodyHost, theme);
             BuildProfileTab(bodyHost, theme);
@@ -229,14 +246,6 @@ namespace HuyenLo.Probes.UI
             AddTogglePillRow(content, theme, "ToggleColliders", "Khung Collider Map",
                 () => { ResolveSceneRefs(); return cachedDebugTools != null && cachedDebugTools.ShowColliders; },
                 () => { ResolveSceneRefs(); if (cachedDebugTools != null) cachedDebugTools.ShowColliders = !cachedDebugTools.ShowColliders; });
-
-            AddTogglePillRow(content, theme, "ToggleExitArrows", "Mũi tên cuối map",
-                () => router != null && router.ShowExitArrows,
-                () => { if (router != null) router.ShowExitArrows = !router.ShowExitArrows; });
-
-            AddTogglePillRow(content, theme, "ToggleQuestArrow", "Mũi tên nhiệm vụ",
-                () => router != null && router.ShowQuestArrow,
-                () => { if (router != null) router.ShowQuestArrow = !router.ShowQuestArrow; });
 
             AddTogglePillRow(content, theme, "ToggleOverview", "Camera Toàn cảnh",
                 () => { ResolveSceneRefs(); return cachedDebugTools != null && cachedDebugTools.Overview; },
@@ -357,18 +366,39 @@ namespace HuyenLo.Probes.UI
             });
             grantExpBtn.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
 
-            var newSysRow2 = MakeRow("NewSysRow_2", content, 25f, 4f);
-            var toggleGateBtn = MakeFlatBtn("DevToggleGate", newSysRow2, theme, "Mở/Đóng Cổng", 140, 24, 10.5f, () =>
+            var newSysRowLv = MakeRow("NewSysRow_Lv", content, 25f, 4f);
+            var debugLvMinusBtn = MakeFlatBtn("DebugLvMinus", newSysRowLv, theme, "-1 Lv", 140, 24, 10.5f, () =>
             {
-                var interactables = router.InteractableSession ?? FindAnyObjectByType<WorldInteractableSession>();
-                if (interactables == null)
+                if (router.Combat == null) return;
+                int targetLv = Mathf.Max(1, router.Combat.PlayerLevel - 1);
+                if (router.Economy != null) router.Economy.SetDevPlayerLevel(targetLv);
+                else router.Combat.SetPlayerLevel(targetLv);
+                router.ShowToast(true, $"Cấp nhân vật: Lv {targetLv}");
+                Refresh();
+            });
+            debugLvMinusBtn.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
+            var debugLvPlusBtn = MakeFlatBtn("DebugLvPlus", newSysRowLv, theme, "+1 Lv", 140, 24, 10.5f, () =>
+            {
+                if (router.Combat == null) return;
+                int targetLv = Mathf.Min(20, router.Combat.PlayerLevel + 1);
+                if (router.Economy != null) router.Economy.SetDevPlayerLevel(targetLv, playLevelUpFx: true);
+                else router.Combat.SetPlayerLevel(targetLv);
+                router.ShowToast(true, $"Cấp nhân vật: Lv {targetLv}");
+                Refresh();
+            });
+            debugLvPlusBtn.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
+
+            var newSysRow2 = MakeRow("NewSysRow_2", content, 25f, 4f);
+            var toggleGateBtn = MakeFlatBtn("DevToggleGate", newSysRow2, theme, "Mở Khóa Cổng Map", 140, 24, 10.5f, () =>
+            {
+                var zoneMgr = FindAnyObjectByType<Simulation.ArenaMockZoneManager>();
+                if (zoneMgr == null)
                 {
-                    router.ShowToast(false, "Chưa gắn WorldInteractableSession");
+                    router.ShowToast(false, "Chưa gắn ArenaMockZoneManager");
                     return;
                 }
-                devWestGateUnlocked = !devWestGateUnlocked;
-                interactables.DevToggleGate("gate_west_trial", devWestGateUnlocked);
-                router.ShowToast(true, devWestGateUnlocked ? "Đã mở Cổng Thử Thách" : "Đã khóa Cổng Thử Thách");
+                zoneMgr.DevUnlockAllExits = !zoneMgr.DevUnlockAllExits;
+                router.ShowToast(true, zoneMgr.DevUnlockAllExits ? "Đã mở khóa toàn bộ cổng chuyển map" : "Đã khóa lại cổng chuyển map theo NV");
                 Refresh();
             });
             toggleGateBtn.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
@@ -386,6 +416,98 @@ namespace HuyenLo.Probes.UI
                 Refresh();
             });
             resetQuestBtn.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
+
+            var jumpHeader = ArenaUiStyle.CreateText("DevQuestJumpHeader", content, theme, "Nhảy tới trước Nhiệm vụ (Q1–Q12)", 10.5f, TxtMuted, TextAlignmentOptions.MidlineLeft, bold: true);
+            jumpHeader.gameObject.AddComponent<LayoutElement>().preferredHeight = 16f;
+
+            for (int rowIdx = 0; rowIdx < 2; rowIdx++)
+            {
+                var qRow = MakeRow($"DevQuestJumpRow{rowIdx + 1}", content, 23f, 3f);
+                int startQ = rowIdx * 6 + 1;
+                for (int qNum = startQ; qNum < startQ + 6; qNum++)
+                {
+                    string qId = $"Q{qNum}";
+                    AddHighlightBtn($"DevJump_{qId}", qRow, theme, qId, 9.8f,
+                        () =>
+                        {
+                            var quests = router != null ? (router.QuestSession ?? FindAnyObjectByType<QuestSession>()) : FindAnyObjectByType<QuestSession>();
+                            if (quests == null || quests.Machine == null) return false;
+                            int lv = router != null && router.Combat != null ? router.Combat.PlayerLevel : 1;
+                            return quests.Machine.IsQuestActive(qId) || quests.Machine.GetQuestState(qId, lv) == QuestState.Available;
+                        },
+                        () =>
+                        {
+                            var quests = router != null ? (router.QuestSession ?? FindAnyObjectByType<QuestSession>()) : FindAnyObjectByType<QuestSession>();
+                            if (quests == null)
+                            {
+                                router?.ShowToast(false, "Chưa gắn QuestSession");
+                                return;
+                            }
+                            quests.DevJumpBeforeQuest(qId);
+                            Refresh();
+                        });
+                }
+            }
+
+            var newSysRow3 = MakeRow("NewSysRow_3", content, 25f, 4f);
+            var bossCuongMachBtn = MakeFlatBtn("DevBossCuongMach", newSysRow3, theme, "Boss 30% (Cuồng Mạch)", 280, 24, 10.5f, () =>
+            {
+                ResolveSceneRefs();
+                if (router.Combat == null) return;
+                int bIdx = -1;
+                var mobs = router.Combat.Mobs;
+                if (mobs != null)
+                {
+                    for (int i = 0; i < mobs.Length; i++)
+                    {
+                        if (mobs[i].view != null && mobs[i].view.Definition != null && mobs[i].view.Definition.boss)
+                        { bIdx = i; break; }
+                    }
+                }
+                if (bIdx < 0 && cachedZoneManager != null)
+                {
+                    cachedZoneManager.SwitchZone(ArenaMockZoneManager.SandboxZoneId);
+                    mobs = router.Combat.Mobs;
+                    if (mobs != null)
+                    {
+                        for (int i = 0; i < mobs.Length; i++)
+                        {
+                            if (mobs[i].view != null && mobs[i].view.Definition != null && mobs[i].view.Definition.boss)
+                            { bIdx = i; break; }
+                        }
+                    }
+                }
+                if (bIdx < 0)
+                {
+                    router.ShowToast(false, "Không tìm thấy Boss trong khu vực");
+                    return;
+                }
+                var boss = mobs[bIdx];
+                cachedMotor?.PlaceOnGround(boss.home + Vector2.left * 2.2f, resetCombat: false);
+                int targetHp = Mathf.Max(1, Mathf.FloorToInt(boss.stats.hp * 0.29f));
+                if (boss.hp > targetHp)
+                {
+                    bool prevTest = router.Combat.TestDamageEnabled;
+                    router.Combat.TestDamageEnabled = false;
+                    router.Combat.HurtMob(bIdx, boss.hp - targetHp, 1, false, false, false);
+                    router.Combat.TestDamageEnabled = prevTest;
+                }
+                router.ShowToast(true, "Đã dịch chuyển tới Boss (Cuồng Mạch)");
+                Refresh();
+            });
+            bossCuongMachBtn.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
+
+            var promoteLinhBienBtn = MakeFlatBtn("DevPromoteLinhBien", newSysRow3, theme, "Hóa Linh Biến (Map)", 240, 24, 10.5f, () =>
+            {
+                ResolveSceneRefs();
+                if (router.Combat == null) return;
+                bool promoted = router.Combat.DevPromoteRandomMobToLinhBien();
+                router.ShowToast(promoted, promoted
+                    ? "Đã hóa 1 quái trong map thành Linh Biến!"
+                    : "Map hiện tại không có quái thường Lv.8+ chưa hóa Linh Biến");
+                Refresh();
+            });
+            promoteLinhBienBtn.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
 
             AddSectionHeader(content, theme, "Chọn Quái thử nghiệm");
             mobSelectorContainer = ArenaUiStyle.CreateRect("MobSelectors", content);
@@ -434,11 +556,34 @@ namespace HuyenLo.Probes.UI
                     () => router.Combat != null && router.Combat.PlayerLevel == targetLv,
                     () =>
                     {
-                        router.Combat?.SetPlayerLevel(targetLv);
+                        if (router.Economy != null) router.Economy.SetDevPlayerLevel(targetLv);
+                        else router.Combat?.SetPlayerLevel(targetLv);
                         router.ShowToast(true, $"Đặt cấp nhân vật = Lv {targetLv}");
                         Refresh();
                     });
             }
+
+            var lvStepRow = MakeRow("LevelStepRow", content, 24f, 4f);
+            var lvMinusBtn = MakeFlatBtn("DevLvMinus", lvStepRow, theme, "-1 Lv", 140, 23, 10.5f, () =>
+            {
+                if (router.Combat == null) return;
+                int targetLv = Mathf.Max(1, router.Combat.PlayerLevel - 1);
+                if (router.Economy != null) router.Economy.SetDevPlayerLevel(targetLv);
+                else router.Combat.SetPlayerLevel(targetLv);
+                router.ShowToast(true, $"Cấp nhân vật: Lv {targetLv}");
+                Refresh();
+            });
+            lvMinusBtn.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
+            var lvPlusBtn = MakeFlatBtn("DevLvPlus", lvStepRow, theme, "+1 Lv", 140, 23, 10.5f, () =>
+            {
+                if (router.Combat == null) return;
+                int targetLv = Mathf.Min(20, router.Combat.PlayerLevel + 1);
+                if (router.Economy != null) router.Economy.SetDevPlayerLevel(targetLv, playLevelUpFx: true);
+                else router.Combat.SetPlayerLevel(targetLv);
+                router.ShowToast(true, $"Cấp nhân vật: Lv {targetLv}");
+                Refresh();
+            });
+            lvPlusBtn.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
 
             AddSectionHeader(content, theme, "Cộng nhanh Thuộc tính (+1 / +5)");
             (string label, AttributeType type)[] attrs =
@@ -662,7 +807,53 @@ namespace HuyenLo.Probes.UI
             SetBtnColor(bResetAll, BtnOffAccent);
             bResetAll.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
 
-            AddSectionHeader(content, theme, "Điểm dịch chuyển (Checkpoints)");
+            AddSectionHeader(content, theme, "Chuyển khu vực (Sandbox & 8 Maps)");
+            AddTogglePillRow(content, theme, "ToggleDevUnlockExits", "Mở khóa lối/cổng (DEV)",
+                () => { ResolveSceneRefs(); return cachedZoneManager != null && cachedZoneManager.DevUnlockAllExits; },
+                () =>
+                {
+                    ResolveSceneRefs();
+                    if (cachedZoneManager != null)
+                    {
+                        cachedZoneManager.DevUnlockAllExits = !cachedZoneManager.DevUnlockAllExits;
+                        FindAnyObjectByType<WorldInteractableSession>()?.SyncAllGates();
+                    }
+                });
+
+            var zoneRow1 = MakeRow("ZoneRow1", content, 25f, 4f);
+            AddHighlightBtn("Zone_Sandbox", zoneRow1, theme, "Sân Test Chính", 9.4f,
+                () => { ResolveSceneRefs(); return cachedZoneManager == null || cachedZoneManager.CurrentZoneId == ArenaMockZoneManager.SandboxZoneId; },
+                () => { ResolveSceneRefs(); cachedZoneManager?.SwitchZone(ArenaMockZoneManager.SandboxZoneId); Refresh(); });
+            AddHighlightBtn("Zone_VanKhe", zoneRow1, theme, "Vân Khê Thôn", 9.4f,
+                () => { ResolveSceneRefs(); return cachedZoneManager != null && cachedZoneManager.CurrentZoneId == ArenaMockZoneManager.VanKheZoneId; },
+                () => { ResolveSceneRefs(); cachedZoneManager?.SwitchZone(ArenaMockZoneManager.VanKheZoneId); Refresh(); });
+            AddHighlightBtn("Zone_ThanhTruc", zoneRow1, theme, "Thanh Trúc Viện", 9.4f,
+                () => { ResolveSceneRefs(); return cachedZoneManager != null && cachedZoneManager.CurrentZoneId == ArenaMockZoneManager.ThanhTrucVienZoneId; },
+                () => { ResolveSceneRefs(); cachedZoneManager?.SwitchZone(ArenaMockZoneManager.ThanhTrucVienZoneId); Refresh(); });
+
+            var zoneRow2 = MakeRow("ZoneRow2", content, 25f, 4f);
+            AddHighlightBtn("Zone_LuanVoDai", zoneRow2, theme, "Luận Võ Đài", 9.4f,
+                () => { ResolveSceneRefs(); return cachedZoneManager != null && cachedZoneManager.CurrentZoneId == ArenaMockZoneManager.LuanVoDaiZoneId; },
+                () => { ResolveSceneRefs(); cachedZoneManager?.SwitchZone(ArenaMockZoneManager.LuanVoDaiZoneId); Refresh(); });
+            AddHighlightBtn("Zone_SuongHoa", zoneRow2, theme, "Sương Hoa Nguyên", 9.4f,
+                () => { ResolveSceneRefs(); return cachedZoneManager != null && cachedZoneManager.CurrentZoneId == ArenaMockZoneManager.SuongHoaZoneId; },
+                () => { ResolveSceneRefs(); cachedZoneManager?.SwitchZone(ArenaMockZoneManager.SuongHoaZoneId); Refresh(); });
+            AddHighlightBtn("Zone_TrucAnhLam", zoneRow2, theme, "Trúc Ảnh Lâm", 9.4f,
+                () => { ResolveSceneRefs(); return cachedZoneManager != null && cachedZoneManager.CurrentZoneId == ArenaMockZoneManager.TrucAnhLamZoneId; },
+                () => { ResolveSceneRefs(); cachedZoneManager?.SwitchZone(ArenaMockZoneManager.TrucAnhLamZoneId); Refresh(); });
+
+            var zoneRow3 = MakeRow("ZoneRow3", content, 25f, 4f);
+            AddHighlightBtn("Zone_BachVanNhai", zoneRow3, theme, "Bạch Vân Nhai", 9.4f,
+                () => { ResolveSceneRefs(); return cachedZoneManager != null && cachedZoneManager.CurrentZoneId == ArenaMockZoneManager.BachVanNhaiZoneId; },
+                () => { ResolveSceneRefs(); cachedZoneManager?.SwitchZone(ArenaMockZoneManager.BachVanNhaiZoneId); Refresh(); });
+            AddHighlightBtn("Zone_XichNhamCoc", zoneRow3, theme, "Xích Nham Cốc", 9.4f,
+                () => { ResolveSceneRefs(); return cachedZoneManager != null && cachedZoneManager.CurrentZoneId == ArenaMockZoneManager.XichNhamCocZoneId; },
+                () => { ResolveSceneRefs(); cachedZoneManager?.SwitchZone(ArenaMockZoneManager.XichNhamCocZoneId); Refresh(); });
+            AddHighlightBtn("Zone_CoAn", zoneRow3, theme, "Cổ Ấn Cấm Địa", 9.4f,
+                () => { ResolveSceneRefs(); return cachedZoneManager != null && cachedZoneManager.CurrentZoneId == ArenaMockZoneManager.CoAnCamDiaZoneId; },
+                () => { ResolveSceneRefs(); cachedZoneManager?.SwitchZone(ArenaMockZoneManager.CoAnCamDiaZoneId); Refresh(); });
+
+            AddSectionHeader(content, theme, "Điểm dịch chuyển (Sân Test Chính)");
             cpContainer = ArenaUiStyle.CreateRect("Checkpoints", content);
             var cpVlg = cpContainer.gameObject.AddComponent<VerticalLayoutGroup>();
             cpVlg.spacing = 4f;
@@ -701,6 +892,8 @@ namespace HuyenLo.Probes.UI
                         var btn = MakeFlatBtn($"CP_{idx}", row, theme, label, 140, 24, 10f, () =>
                         {
                             ResolveSceneRefs();
+                            if (cachedZoneManager != null && cachedZoneManager.CurrentZoneId != ArenaMockZoneManager.SandboxZoneId)
+                                cachedZoneManager.SwitchZone(ArenaMockZoneManager.SandboxZoneId);
                             cachedDebugTools?.TeleportToCheckpoint(idx);
                             RefreshLiveReadouts();
                         });
@@ -725,8 +918,6 @@ namespace HuyenLo.Probes.UI
             }
             if (router != null)
             {
-                router.ShowExitArrows = enabled;
-                router.ShowQuestArrow = enabled;
                 router.ShowToast(true, enabled ? "Đã bật tất cả debug" : "Đã tắt tất cả debug");
             }
             Refresh();
@@ -841,7 +1032,7 @@ namespace HuyenLo.Probes.UI
             if (!built || router == null) return;
             ResolveSceneRefs();
 
-            // 1. Master Debug strip count
+            // 1. Master Debug strip count (arrows are player assistance, not debug)
             int activeOverlays = 0;
             if (cachedDebugTools != null)
             {
@@ -849,12 +1040,10 @@ namespace HuyenLo.Probes.UI
                 if (cachedDebugTools.ShowMobAI) activeOverlays++;
                 if (cachedDebugTools.ShowColliders) activeOverlays++;
             }
-            if (router.ShowExitArrows) activeOverlays++;
-            if (router.ShowQuestArrow) activeOverlays++;
             if (masterDebugText != null)
             {
-                masterDebugText.text = $"Debug: {activeOverlays}/5";
-                masterDebugText.color = activeOverlays == 5 ? TxtGreen : (activeOverlays > 0 ? TxtAccent : TxtMuted);
+                masterDebugText.text = $"Debug: {activeOverlays}/3";
+                masterDebugText.color = activeOverlays == 3 ? TxtGreen : (activeOverlays > 0 ? TxtAccent : TxtMuted);
             }
 
             // 2. Sync all toggle pills & highlighted option pills
@@ -938,9 +1127,11 @@ namespace HuyenLo.Probes.UI
             }
             else if (activeTab == DevTab.Map && mapTelemetryText != null)
             {
-                string mapName = cachedDebugTools != null && !string.IsNullOrEmpty(cachedDebugTools.MapLabel)
-                    ? cachedDebugTools.MapLabel
-                    : "Bản đồ thử nghiệm";
+                string mapName = cachedZoneManager != null && !string.IsNullOrEmpty(cachedZoneManager.CurrentZoneName)
+                    ? cachedZoneManager.CurrentZoneName
+                    : (cachedDebugTools != null && !string.IsNullOrEmpty(cachedDebugTools.MapLabel)
+                        ? cachedDebugTools.MapLabel
+                        : "Bản đồ thử nghiệm");
                 string posStr = cachedMotor != null
                     ? $"Vị trí: X={cachedMotor.Position.x:0.0}u, Y={cachedMotor.Position.y:0.0}u"
                     : "Vị trí: N/A";

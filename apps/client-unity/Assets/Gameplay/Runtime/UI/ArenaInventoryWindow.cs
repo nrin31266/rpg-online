@@ -58,7 +58,6 @@ namespace HuyenLo.Probes.UI
         private ItemDetailsPanel detailsPanel;
         private Button primaryActionBtn;
         private TMP_Text primaryActionLabel;
-        private Button useManualBtn;
         private Button splitBtn;
         private Button discardBtn;
 
@@ -167,8 +166,24 @@ namespace HuyenLo.Probes.UI
             BuildCenterBagColumn(body, theme);
             BuildRightDetailsColumn(body, theme);
             var commands = ArenaUiStyle.CreateWindowCommands(frameRect);
-            primaryActionBtn = ArenaUiStyle.CreateWindowCommand("PrimaryAction", commands, theme, "Mặc [1]", 160f, false, OnPrimaryAction);
+            var leftCommands = ArenaUiStyle.CreateRect("LeftCommands", commands);
+            leftCommands.sizeDelta = new Vector2(316f, 34f);
+            ArenaUiStyle.PlaceWindowCommand(leftCommands, right: false);
+            var lcHlg = leftCommands.gameObject.AddComponent<HorizontalLayoutGroup>();
+            lcHlg.spacing = 6f;
+            lcHlg.childAlignment = TextAnchor.MiddleLeft;
+            lcHlg.childControlWidth = false;
+            lcHlg.childControlHeight = false;
+            lcHlg.childForceExpandWidth = false;
+            lcHlg.childForceExpandHeight = false;
+
+            primaryActionBtn = ArenaUiStyle.CreateButton("PrimaryAction", leftCommands, theme, "Mặc [1]", 148f, 34f, 13.5f, OnPrimaryAction);
             primaryActionLabel = primaryActionBtn.GetComponentInChildren<TMP_Text>();
+            splitBtn = ArenaUiStyle.CreateButton("SplitBtn", leftCommands, theme, "Tách", 74f, 34f, 13f, OnSplitClicked);
+            discardBtn = ArenaUiStyle.CreateButton("DiscardBtn", leftCommands, theme, "Hủy", 70f, 34f, 13f, OnDiscardClicked);
+            splitBtn.gameObject.SetActive(false);
+            discardBtn.gameObject.SetActive(false);
+
             ArenaUiStyle.CreateWindowCommand("CloseInventory", commands, theme, "Đóng [2]", 122f, true, router.Back);
         }
 
@@ -448,32 +463,39 @@ namespace HuyenLo.Probes.UI
             skillsListContent.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
             skSr.content = skillsListContent;
 
-            // Bottom Footer: Bag count + Sort + Gold
+            // Bottom Footer: Bag count + Sort + Gold cleanly packed in HorizontalLayoutGroup (zero overlap)
             var footer = ArenaUiStyle.CreateRect("BagFooter", col);
             footer.anchorMin = new Vector2(0f, 0f); footer.anchorMax = new Vector2(1f, 0f);
             footer.pivot = new Vector2(0.5f, 0f);
             footer.anchoredPosition = Vector2.zero;
             footer.sizeDelta = new Vector2(0f, 28f);
+            var fHlg = footer.gameObject.AddComponent<HorizontalLayoutGroup>();
+            fHlg.padding = new RectOffset(4, 4, 1, 1);
+            fHlg.spacing = 6f;
+            fHlg.childAlignment = TextAnchor.MiddleLeft;
+            fHlg.childControlWidth = true;
+            fHlg.childControlHeight = false;
+            fHlg.childForceExpandWidth = false;
+            fHlg.childForceExpandHeight = false;
 
-            bagHeaderText = ArenaUiStyle.CreateText("BagHeader", footer, theme, "Hành trang (0/60)", 13f, ArenaUiStyle.TextLight, TextAlignmentOptions.MidlineLeft, bold: true);
+            bagHeaderText = ArenaUiStyle.CreateText("BagHeader", footer, theme, "Hành trang (0/60)", 12.5f, ArenaUiStyle.TextLight, TextAlignmentOptions.MidlineLeft, bold: true);
             bagHeaderText.enableAutoSizing = true;
             bagHeaderText.fontSizeMin = 10f;
-            bagHeaderText.fontSizeMax = 13f;
-            bagHeaderText.rectTransform.anchorMin = new Vector2(0f, 0f); bagHeaderText.rectTransform.anchorMax = new Vector2(0.43f, 1f);
-            ArenaUiStyle.Stretch(bagHeaderText.rectTransform, 4, 0, 0, 0);
+            bagHeaderText.fontSizeMax = 12.5f;
+            bagHeaderText.rectTransform.sizeDelta = new Vector2(0f, 24f);
+            bagHeaderText.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
 
-            sortBagBtn = ArenaUiStyle.CreateButton("SortBagBtn", footer, theme, "Sắp xếp", 74, 24, 11f, OnSortBagClicked);
-            var sortRt = (RectTransform)sortBagBtn.transform;
-            sortRt.anchorMin = sortRt.anchorMax = new Vector2(0.55f, 0.5f);
-            sortRt.pivot = new Vector2(0.5f, 0.5f);
-            sortRt.anchoredPosition = Vector2.zero;
-            sortRt.sizeDelta = new Vector2(74f, 24f);
+            sortBagBtn = ArenaUiStyle.CreateButton("SortBagBtn", footer, theme, "Sắp xếp", 68, 24, 11f, OnSortBagClicked);
+            var sortLe = sortBagBtn.gameObject.AddComponent<LayoutElement>();
+            sortLe.minWidth = sortLe.preferredWidth = 68f;
+            sortLe.minHeight = sortLe.preferredHeight = 24f;
 
             var goldPill = ArenaUiStyle.CreateRect("GoldPill", footer);
-            goldPill.anchorMin = goldPill.anchorMax = new Vector2(1f, 0.5f);
-            goldPill.pivot = new Vector2(1f, 0.5f);
-            goldPill.anchoredPosition = new Vector2(-4f, 0f);
-            goldPill.sizeDelta = new Vector2(118f, 26f);
+            goldPill.sizeDelta = new Vector2(106f, 24f);
+            var goldLe = goldPill.gameObject.AddComponent<LayoutElement>();
+            goldLe.minWidth = 82f;
+            goldLe.preferredWidth = 106f;
+            goldLe.minHeight = goldLe.preferredHeight = 24f;
             var gHlg = goldPill.gameObject.AddComponent<HorizontalLayoutGroup>();
             gHlg.spacing = 4f; gHlg.childAlignment = TextAnchor.MiddleRight;
             gHlg.childControlWidth = true; gHlg.childControlHeight = false;
@@ -482,31 +504,16 @@ namespace HuyenLo.Probes.UI
             goldIcon.sprite = theme.goldIcon;
             goldIcon.preserveAspect = true;
             goldIcon.raycastTarget = false;
-            var gIconLe = goldIcon.gameObject.AddComponent<LayoutElement>(); gIconLe.minWidth = gIconLe.preferredWidth = 18f; gIconLe.minHeight = gIconLe.preferredHeight = 18f;
-            goldText = ArenaUiStyle.CreateText("GoldValue", goldPill, theme, "0", 14f, ArenaUiStyle.TextGold, TextAlignmentOptions.MidlineRight, bold: true);
-            goldText.gameObject.AddComponent<LayoutElement>().minHeight = 24f;
+            var gIconLe = goldIcon.gameObject.AddComponent<LayoutElement>(); gIconLe.minWidth = gIconLe.preferredWidth = 17f; gIconLe.minHeight = gIconLe.preferredHeight = 17f;
+            goldText = ArenaUiStyle.CreateText("GoldValue", goldPill, theme, "0", 13.5f, ArenaUiStyle.TextGold, TextAlignmentOptions.MidlineRight, bold: true);
+            goldText.enableAutoSizing = true; goldText.fontSizeMin = 10f; goldText.fontSizeMax = 13.5f;
+            goldText.gameObject.AddComponent<LayoutElement>().minHeight = 22f;
         }
 
         private void BuildRightDetailsColumn(Transform parent, ArenaUiTheme theme)
         {
             detailsPanel = ItemDetailsPanel.Create("DetailsPanel", parent, theme);
             detailsPanel.GetComponent<RectTransform>().sizeDelta = new Vector2(254, 0);
-
-            var actHlg = detailsPanel.actionsContainer.gameObject.AddComponent<HorizontalLayoutGroup>();
-            actHlg.spacing = 4f;
-            actHlg.childAlignment = TextAnchor.MiddleCenter;
-            actHlg.childControlWidth = true;
-            actHlg.childControlHeight = true;
-            actHlg.childForceExpandWidth = true;
-            actHlg.childForceExpandHeight = true;
-
-            useManualBtn = ArenaUiStyle.CreateButton("UseManualBtn", detailsPanel.actionsContainer, theme, "Học bí kíp", 84, 30, 11.5f, OnUseManualClicked);
-            splitBtn = ArenaUiStyle.CreateButton("SplitBtn", detailsPanel.actionsContainer, theme, "Tách", 64, 30, 11.5f, OnSplitClicked);
-            discardBtn = ArenaUiStyle.CreateButton("DiscardBtn", detailsPanel.actionsContainer, theme, "Hủy", 64, 30, 11.5f, OnDiscardClicked);
-
-            useManualBtn.gameObject.SetActive(false);
-            splitBtn.gameObject.SetActive(false);
-            discardBtn.gameObject.SetActive(false);
             detailsPanel.actionsContainer.gameObject.SetActive(false);
         }
 
@@ -607,16 +614,6 @@ namespace HuyenLo.Probes.UI
             var econ = router != null ? router.Economy : null;
             if (econ == null) return;
             var res = econ.TrySortAndMergeBag();
-            router.ShowToast(res);
-            Refresh();
-        }
-
-        private void OnUseManualClicked()
-        {
-            var econ = router != null ? router.Economy : null;
-            int slotIdx = FindSelectedBagSlotIndex(econ);
-            if (econ == null || slotIdx < 0) return;
-            var res = econ.TryUseSkillManual(slotIdx);
             router.ShowToast(res);
             Refresh();
         }
@@ -933,18 +930,17 @@ namespace HuyenLo.Probes.UI
             return btn.gameObject;
         }
 
-        private void SetDetailBagActions(bool showManual, bool showSplit, bool showDiscard)
+        private void SetDetailBagActions(bool showSplit, bool showDiscard)
         {
-            if (useManualBtn != null) useManualBtn.gameObject.SetActive(showManual);
             if (splitBtn != null) splitBtn.gameObject.SetActive(showSplit);
             if (discardBtn != null) discardBtn.gameObject.SetActive(showDiscard);
             if (detailsPanel != null && detailsPanel.actionsContainer != null)
-                detailsPanel.actionsContainer.gameObject.SetActive(showManual || showSplit || showDiscard);
+                detailsPanel.actionsContainer.gameObject.SetActive(false);
         }
 
         private void RefreshRightDetailsPanel(ArenaEconomySession econ, BambooProbeCombatSession combat)
         {
-            SetDetailBagActions(false, false, false);
+            SetDetailBagActions(false, false);
             if (selectedSkillEntry >= 0 && selectedSkillEntry < BambooProbeCombatSession.Skills.Length)
             {
                 var sk = BambooProbeCombatSession.Skills[selectedSkillEntry];
@@ -1021,7 +1017,7 @@ namespace HuyenLo.Probes.UI
             {
                 detailsPanel.ShowInstance(bagInst, bagDef, combat.PlayerLevel, combat.PlayerClass, false);
                 primaryActionBtn.gameObject.SetActive(true);
-                primaryActionLabel.text = "Dùng [1]";
+                primaryActionLabel.text = bagDef.category == ItemCategory.SkillManual ? "Học [1]" : "Dùng [1]";
                 primaryActionBtn.interactable = true;
             }
             else
@@ -1030,10 +1026,9 @@ namespace HuyenLo.Probes.UI
                 primaryActionBtn.gameObject.SetActive(false);
             }
 
-            bool showManual = bagDef.category == ItemCategory.SkillManual;
             bool showSplit = bagDef.stackable && bagInst.quantity > 1;
             bool showDiscard = bagDef.category != ItemCategory.QuestItem && bagInst.binding == ItemBinding.None;
-            SetDetailBagActions(showManual, showSplit, showDiscard);
+            SetDetailBagActions(showSplit, showDiscard);
         }
 
         private static string SkillDisplayName(int idx) => idx switch

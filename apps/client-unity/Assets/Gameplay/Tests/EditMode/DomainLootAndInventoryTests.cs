@@ -146,6 +146,16 @@ namespace HuyenLo.Gameplay.Domain.Tests
             Assert.IsNotNull(nearest);
             Assert.AreEqual(nearDrop.DropId, nearest.DropId);
             Assert.AreNotEqual(lockedDrop.DropId, nearest.DropId);
+
+            // Regular non-boss non-quest drops enforce |actorLevel - MobLevel| <= 3 at pickup; quest drops ignore level delta
+            var mobDropLv2 = container.SpawnDrop("pot_hp_1", 1, 0, ownerId: 1, new Vector2(0.4f, 0f), spawnTime: 0f,
+                isBossDrop: false, isQuestItem: false, category: GroundLootCategory.Potion, mobLevel: 2);
+            var questDrop = container.SpawnDrop("q_dau_troc_khi", 1, 0, ownerId: 1, new Vector2(0.5f, 0f), spawnTime: 0f,
+                isBossDrop: false, isQuestItem: true, questId: "Q8", category: GroundLootCategory.QuestItem, mobLevel: 8);
+
+            Assert.IsFalse(container.CanPickup(mobDropLv2.DropId, 1, Vector2.zero, 0.5f, out _, actorLevel: 6), "|6 - 2| == 4 must block regular loot pickup");
+            Assert.IsTrue(container.CanPickup(mobDropLv2.DropId, 1, Vector2.zero, 0.5f, out _, actorLevel: 5), "|5 - 2| == 3 must allow regular loot pickup");
+            Assert.IsTrue(container.CanPickup(questDrop.DropId, 1, Vector2.zero, 0.5f, out _, actorLevel: 15), "Quest drops must remain claimable regardless of level delta");
         }
 
         [Test]
@@ -153,15 +163,23 @@ namespace HuyenLo.Gameplay.Domain.Tests
         {
             var tooFar = GroundLootTable.RollMobDrop(
                 new MobDropContext("nam_yeu", mobLevel: 2, playerLevel: 6, isLinhBien: false,
-                    excludeWeaponSlot: true, mapMaterialTemplateId: "mat_nam_suong", potionTier: 1),
+                    excludeWeaponSlot: true, mapMaterialTemplateId: null, potionTier: 1),
                 () => 0f);
             Assert.IsFalse(tooFar.HasDrop, "|PlayerLevel - MobLevel| >= 4 must drop no regular loot");
+
+            // Previously the "Material" roll range (uCat=0.10): verify mobs no longer drop junk Material items
+            var matBandRoll = GroundLootTable.RollMobDrop(
+                new MobDropContext("nam_yeu", mobLevel: 2, playerLevel: 2, isLinhBien: false,
+                    excludeWeaponSlot: true, mapMaterialTemplateId: "mat_nam_suong", potionTier: 1),
+                () => 0.05f);
+            if (matBandRoll.HasDrop)
+                Assert.AreNotEqual(GroundLootCategory.Material, matBandRoll.Category, "Normal mobs must never drop junk Material items");
 
             // Force gear branch: uDrop=0.1 (<0.28), uCat=0.90 (Gear), uSlot=0.0 (first non-weapon slot), uSword=0.0, uRarity=0.9 (Common)
             var samples = new Queue<float>(new[] { 0.1f, 0.90f, 0.0f, 0.0f, 0.9f });
             var gear = GroundLootTable.RollMobDrop(
                 new MobDropContext("nam_yeu", mobLevel: 2, playerLevel: 2, isLinhBien: false,
-                    excludeWeaponSlot: true, mapMaterialTemplateId: "mat_nam_suong", potionTier: 1),
+                    excludeWeaponSlot: true, mapMaterialTemplateId: null, potionTier: 1),
                 () => samples.Dequeue());
 
             Assert.IsTrue(gear.HasDrop);
@@ -169,12 +187,22 @@ namespace HuyenLo.Gameplay.Domain.Tests
             Assert.GreaterOrEqual(gear.EquipSlotIndex, 1, "ExcludeWeaponSlot must skip weapon slot 0");
             Assert.AreEqual("arm_1_hac_giap", gear.TemplateId);
 
-            // Boss pile guarantees GoldIngot + EnhanceStone even with max rolls for optional channels
+            // Boss pile guarantees split GoldIngot + split EnhanceStone piles + Band-3 Gear even with max rolls for optional channels
             var bossSamples = new Queue<float>(new[] { 0.5f, 0.5f, 0.99f, 0.99f, 0.99f });
             var bossPile = GroundLootTable.RollBossLootPile(() => bossSamples.Count > 0 ? bossSamples.Dequeue() : 0.99f);
-            Assert.AreEqual(2, bossPile.Count);
-            Assert.AreEqual(GroundLootCategory.GoldIngot, bossPile[0].Category);
-            Assert.AreEqual(GroundLootCategory.EnhanceStone, bossPile[1].Category);
+            Assert.GreaterOrEqual(bossPile.Count, 6);
+            int ingotPiles = 0, ingotTotal = 0, stonePiles = 0, stoneTotal = 0, gearPiles = 0;
+            foreach (var p in bossPile)
+            {
+                if (p.Category == GroundLootCategory.GoldIngot) { ingotPiles++; ingotTotal += p.Quantity; }
+                else if (p.Category == GroundLootCategory.EnhanceStone) { stonePiles++; stoneTotal += p.Quantity; }
+                else if (p.Category == GroundLootCategory.Gear) gearPiles++;
+            }
+            Assert.GreaterOrEqual(ingotPiles, 2);
+            Assert.GreaterOrEqual(ingotTotal, 6);
+            Assert.GreaterOrEqual(stonePiles, 2);
+            Assert.GreaterOrEqual(stoneTotal, 6);
+            Assert.GreaterOrEqual(gearPiles, 1);
         }
 
         [Test]

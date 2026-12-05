@@ -685,13 +685,13 @@ namespace HuyenLo.Probes.Editor
                 Sup("food_2_ngu_huong_nhuc", "ITM-SUP-002_ngu-huong-nhuc", "Ngũ Hương Nhục", "Hồi 12 Máu và 8 Linh lực mỗi giây trong 30 phút.", ItemCategory.Food, 2, 10, 400, 100, PriceStatus.Canonical, fHp: 12, fMp: 8, fDur: 1800f, defaultRarity: ItemRarity.Uncommon),
                 Sup("food_3_linh_thao_phan", "ITM-SUP-003_linh-thao-phan", "Linh Thảo Phạn", "Hồi 18 Máu và 12 Linh lực mỗi giây trong 30 phút.", ItemCategory.Food, 3, 15, 700, 175, PriceStatus.Canonical, fHp: 18, fMp: 12, fDur: 1800f, defaultRarity: ItemRarity.Rare),
 
-                Sup("pot_hp_1", "ITM-SUP-004_hoi-nguyen-dich-i", "Hồi Nguyên Dịch I", "Hồi tức thì 30% Máu (Hồi chiêu 8s).", ItemCategory.HpPotion, 1, 1, 80, 20, PriceStatus.Canonical, potPct: 0.30f, defaultRarity: ItemRarity.Common),
-                Sup("pot_hp_2", "ITM-SUP-005_hoi-nguyen-dich-ii", "Hồi Nguyên Dịch II", "Hồi tức thì 45% Máu (Hồi chiêu 8s).", ItemCategory.HpPotion, 2, 10, 220, 55, PriceStatus.Canonical, potPct: 0.45f, defaultRarity: ItemRarity.Uncommon),
-                Sup("pot_hp_3", "ITM-SUP-006_hoi-nguyen-dich-iii", "Hồi Nguyên Dịch III", "Hồi tức thì 60% Máu (Hồi chiêu 8s).", ItemCategory.HpPotion, 3, 15, 480, 120, PriceStatus.Canonical, potPct: 0.60f, defaultRarity: ItemRarity.Rare),
+                Sup("pot_hp_1", "ITM-SUP-004_hoi-nguyen-dich-i", "Hồi Nguyên Dịch I", "Hồi dần 30% Máu trong 4s (khóa 1s sau khi hết).", ItemCategory.HpPotion, 1, 1, 80, 20, PriceStatus.Canonical, potPct: 0.30f, defaultRarity: ItemRarity.Common),
+                Sup("pot_hp_2", "ITM-SUP-005_hoi-nguyen-dich-ii", "Hồi Nguyên Dịch II", "Hồi dần 45% Máu trong 4s (khóa 1s sau khi hết).", ItemCategory.HpPotion, 2, 10, 220, 55, PriceStatus.Canonical, potPct: 0.45f, defaultRarity: ItemRarity.Uncommon),
+                Sup("pot_hp_3", "ITM-SUP-006_hoi-nguyen-dich-iii", "Hồi Nguyên Dịch III", "Hồi dần 60% Máu trong 4s (khóa 1s sau khi hết).", ItemCategory.HpPotion, 3, 15, 480, 120, PriceStatus.Canonical, potPct: 0.60f, defaultRarity: ItemRarity.Rare),
 
-                Sup("pot_mp_1", "ITM-SUP-007_tu-linh-dich-i", "Tụ Linh Dịch I", "Hồi tức thì 30% Linh lực (Hồi chiêu 8s).", ItemCategory.MpPotion, 1, 1, 80, 20, PriceStatus.Canonical, potPct: 0.30f, defaultRarity: ItemRarity.Common),
-                Sup("pot_mp_2", "ITM-SUP-008_tu-linh-dich-ii", "Tụ Linh Dịch II", "Hồi tức thì 45% Linh lực (Hồi chiêu 8s).", ItemCategory.MpPotion, 2, 10, 220, 55, PriceStatus.Canonical, potPct: 0.45f, defaultRarity: ItemRarity.Uncommon),
-                Sup("pot_mp_3", "ITM-SUP-009_tu-linh-dich-iii", "Tụ Linh Dịch III", "Hồi tức thì 60% Linh lực (Hồi chiêu 8s).", ItemCategory.MpPotion, 3, 15, 480, 120, PriceStatus.Canonical, potPct: 0.60f, defaultRarity: ItemRarity.Rare),
+                Sup("pot_mp_1", "ITM-SUP-007_tu-linh-dich-i", "Tụ Linh Dịch I", "Hồi dần 30% Linh lực trong 4s (khóa 1s sau khi hết).", ItemCategory.MpPotion, 1, 1, 80, 20, PriceStatus.Canonical, potPct: 0.30f, defaultRarity: ItemRarity.Common),
+                Sup("pot_mp_2", "ITM-SUP-008_tu-linh-dich-ii", "Tụ Linh Dịch II", "Hồi dần 45% Linh lực trong 4s (khóa 1s sau khi hết).", ItemCategory.MpPotion, 2, 10, 220, 55, PriceStatus.Canonical, potPct: 0.45f, defaultRarity: ItemRarity.Uncommon),
+                Sup("pot_mp_3", "ITM-SUP-009_tu-linh-dich-iii", "Tụ Linh Dịch III", "Hồi dần 60% Linh lực trong 4s (khóa 1s sau khi hết).", ItemCategory.MpPotion, 3, 15, 480, 120, PriceStatus.Canonical, potPct: 0.60f, defaultRarity: ItemRarity.Rare),
 
                 Sup("util_hoi_sinh_phu", "ITM-SUP-010_hoi-sinh-phu", "Hồi Sinh Phù", "Hồi sinh tại chỗ với 50% Máu/Linh lực và 2s bất tử.", ItemCategory.Utility, 1, 1, 1000, 250, PriceStatus.Canonical, defaultRarity: ItemRarity.Uncommon),
                 Sup("util_tay_mach_phu", "ITM-SUP-011_tay-mach-phu", "Tẩy Mạch Phù", "Hoàn trả toàn bộ điểm thuộc tính đã cộng.", ItemCategory.Utility, 1, 1, 1200, 300, PriceStatus.Canonical, defaultRarity: ItemRarity.Rare),
@@ -716,7 +716,14 @@ namespace HuyenLo.Probes.Editor
                 Sup("man_tam_tinh_cung_pho", "ITM-SUP-026_tam-tinh-cung-pho", "Tam Tinh Cung Phổ", "Bí kíp phái Cung — mở Tam Tinh Tiễn.", ItemCategory.SkillManual, 2, 10, 0, 0, PriceStatus.Unsellable, stackable: false, canSell: false, canStore: false, gate: WeaponClassGate.Bow, skillIdx: 5, defaultRarity: ItemRarity.Rare),
                 Sup("man_huyen_bang_tien_quyet", "ITM-SUP-027_huyen-bang-tien-quyet", "Huyền Băng Tiễn Quyết", "Bí kíp phái Cung — mở Huyền Băng Tiễn.", ItemCategory.SkillManual, 3, 15, 0, 0, PriceStatus.Unsellable, stackable: false, canSell: false, canStore: false, gate: WeaponClassGate.Bow, skillIdx: 6, defaultRarity: ItemRarity.Epic),
 
-                Sup("q_vai_boc_chuoi", "ITM-SUP-028_vai-boc-chuoi", "Vải Bọc Chuôi", "Vật phẩm nhiệm vụ Q3 — ràng buộc nhiệm vụ (không bán/gửi kho).", ItemCategory.QuestItem, 0, 1, 0, 0, PriceStatus.Unsellable, stackable: true, canSell: false, canStore: false, defaultRarity: ItemRarity.Rare)
+                Sup("q_vai_boc_chuoi", "ITM-SUP-028_vai-boc-chuoi", "Vải Bọc Chuôi", "Vật phẩm nhiệm vụ Q2 — ràng buộc nhiệm vụ (không bán/gửi kho).", ItemCategory.QuestItem, 0, 1, 0, 0, PriceStatus.Unsellable, stackable: true, canSell: false, canStore: false, defaultRarity: ItemRarity.Rare),
+                Sup("q_nam_suong", "ITM-SUP-013_nam-suong", "Nấm Sương", "Vật phẩm nhiệm vụ Q4 từ Nấm Yêu — ràng buộc nhiệm vụ (không bán/gửi kho).", ItemCategory.QuestItem, 0, 1, 0, 0, PriceStatus.Unsellable, stackable: true, canSell: false, canStore: false, defaultRarity: ItemRarity.Uncommon),
+                Sup("q_dau_troc_khi", "ITM-SUP-015_truc-tam", "Dấu Trọc Khí", "Vật phẩm nhiệm vụ Q8 từ Trúc Giáp Thú — ràng buộc nhiệm vụ (không bán/gửi kho).", ItemCategory.QuestItem, 0, 1, 0, 0, PriceStatus.Unsellable, stackable: true, canSell: false, canStore: false, defaultRarity: ItemRarity.Rare),
+                Sup("q_vat_chung_doat_mach", "ITM-SUP-018_doat-mach-lenh-bai", "Vật Chứng Đoạt Mạch", "Vật phẩm nhiệm vụ Q10 từ Đoạt Mạch Tặc — ràng buộc nhiệm vụ (không bán/gửi kho).", ItemCategory.QuestItem, 0, 1, 0, 0, PriceStatus.Unsellable, stackable: true, canSell: false, canStore: false, defaultRarity: ItemRarity.Rare),
+                Sup("q_nguyen_lieu_co_an", "ITM-SUP-020_manh-co-an", "Nguyên Liệu Cổ Ấn", "Vật phẩm nhiệm vụ Q11 từ Xích Nham Lực Sĩ — ràng buộc nhiệm vụ (không bán/gửi kho).", ItemCategory.QuestItem, 0, 1, 0, 0, PriceStatus.Unsellable, stackable: true, canSell: false, canStore: false, defaultRarity: ItemRarity.Epic),
+                Sup("q_manh_tran_an_1", "ITM-SUP-020_manh-co-an", "Mảnh Trấn Ấn · Trúc Lâm", "Trấn ấn Bách Luyện rèn phục hồi — đặt tại Trúc Ảnh Lâm (Q11).", ItemCategory.QuestItem, 0, 1, 0, 0, PriceStatus.Unsellable, stackable: false, canSell: false, canStore: false, defaultRarity: ItemRarity.Rare),
+                Sup("q_manh_tran_an_2", "ITM-SUP-020_manh-co-an", "Mảnh Trấn Ấn · Vân Nhai", "Trấn ấn Bách Luyện rèn phục hồi — đặt tại Bạch Vân Nhai (Q11).", ItemCategory.QuestItem, 0, 1, 0, 0, PriceStatus.Unsellable, stackable: false, canSell: false, canStore: false, defaultRarity: ItemRarity.Rare),
+                Sup("q_manh_tran_an_3", "ITM-SUP-020_manh-co-an", "Mảnh Trấn Ấn · Xích Nham", "Trấn ấn Bách Luyện rèn phục hồi — đặt tại Xích Nham Cốc (Q11).", ItemCategory.QuestItem, 0, 1, 0, 0, PriceStatus.Unsellable, stackable: false, canSell: false, canStore: false, defaultRarity: ItemRarity.Rare)
             };
 
             AssetDatabase.ImportAsset("Assets/Gameplay/Runtime/Economy/ArenaItemCatalog.cs", ImportAssetOptions.ForceUpdate);
@@ -852,27 +859,20 @@ namespace HuyenLo.Probes.Editor
             toastImg.rectTransform.anchorMin = toastImg.rectTransform.anchorMax = new Vector2(0.5f, 0f);
             toastImg.rectTransform.pivot = new Vector2(0.5f, 0f);
             toastImg.rectTransform.anchoredPosition = new Vector2(0f, 14f);
-            toastImg.rectTransform.sizeDelta = new Vector2(460f, 34f);
+            toastImg.rectTransform.sizeDelta = new Vector2(500f, 36f);
             toastImg.raycastTarget = false;
 
-            var tIcon = ArenaUiStyle.CreateRect("Icon", toastImg.transform).gameObject.AddComponent<Image>();
-            tIcon.sprite = theme.check;
-            tIcon.rectTransform.anchorMin = tIcon.rectTransform.anchorMax = new Vector2(0f, 0.5f);
-            tIcon.rectTransform.pivot = new Vector2(0f, 0.5f);
-            tIcon.rectTransform.anchoredPosition = new Vector2(16f, 0f);
-            tIcon.rectTransform.sizeDelta = new Vector2(18f, 18f);
-            tIcon.raycastTarget = false;
-
             var toastViewport = ArenaUiStyle.CreateRect("TextViewport", toastImg.transform);
-            ArenaUiStyle.Stretch(toastViewport, 40f, 4f, 16f, 4f);
+            ArenaUiStyle.Stretch(toastViewport, 18f, 4f, 18f, 4f);
             toastViewport.gameObject.AddComponent<RectMask2D>();
 
             var tText = ArenaUiStyle.CreateText("Message", toastViewport, theme, "", 13.5f, ArenaUiStyle.TextGold, TextAlignmentOptions.MidlineLeft, bold: true, outlined: true);
+            tText.richText = true;
             tText.textWrappingMode = TextWrappingModes.NoWrap;
             tText.overflowMode = TextOverflowModes.Overflow;
             tText.rectTransform.anchorMin = tText.rectTransform.anchorMax = tText.rectTransform.pivot = new Vector2(0f, 0.5f);
             tText.rectTransform.anchoredPosition = Vector2.zero;
-            tText.rectTransform.sizeDelta = new Vector2(400f, 26f);
+            tText.rectTransform.sizeDelta = new Vector2(464f, 28f);
             toastImg.gameObject.SetActive(false);
 
             SetSerializedRefs(router, so =>
@@ -890,7 +890,7 @@ namespace HuyenLo.Probes.Editor
                 so.FindProperty("deathWindow").objectReferenceValue = deathWindow;
                 so.FindProperty("devPanel").objectReferenceValue = devPanel;
                 so.FindProperty("toastRoot").objectReferenceValue = toastImg.gameObject;
-                so.FindProperty("toastIcon").objectReferenceValue = tIcon;
+                so.FindProperty("toastIcon").objectReferenceValue = null;
                 so.FindProperty("toastText").objectReferenceValue = tText;
             });
 
@@ -1022,7 +1022,8 @@ namespace HuyenLo.Probes.Editor
             var tfLe = tFocusImg.gameObject.AddComponent<LayoutElement>(); tfLe.minWidth = 16; tfLe.preferredWidth = 16; tfLe.minHeight = 16; tfLe.preferredHeight = 16;
 
             var tNameTxt = ArenaUiStyle.CreateText("TargetName", tHdr, theme, "Mục tiêu", 13f, ArenaUiStyle.TextGold, TextAlignmentOptions.MidlineLeft, bold: true, outlined: true);
-            tNameTxt.enableAutoSizing = true; tNameTxt.fontSizeMin = 10f; tNameTxt.fontSizeMax = 13.5f;
+            tNameTxt.richText = true;
+            tNameTxt.enableAutoSizing = true; tNameTxt.fontSizeMin = 10.5f; tNameTxt.fontSizeMax = 13.5f;
             tNameTxt.maxVisibleLines = 1; tNameTxt.overflowMode = TextOverflowModes.Ellipsis;
             tNameTxt.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
             tNameTxt.rectTransform.sizeDelta = new Vector2(0, 18);
@@ -1061,9 +1062,9 @@ namespace HuyenLo.Probes.Editor
             trVlg.childForceExpandWidth = false; trVlg.childForceExpandHeight = false;
 
             var dock = ArenaUiStyle.CreateRect("UtilityDock", topRightCol);
-            dock.sizeDelta = new Vector2(153f, 34f);
+            dock.sizeDelta = new Vector2(192f, 34f);
             var dockLe = dock.gameObject.AddComponent<LayoutElement>();
-            dockLe.minWidth = dockLe.preferredWidth = 153f;
+            dockLe.minWidth = dockLe.preferredWidth = 192f;
             dockLe.minHeight = dockLe.preferredHeight = 34f;
             var dockHlg = dock.gameObject.AddComponent<HorizontalLayoutGroup>();
             dockHlg.spacing = 5; dockHlg.childAlignment = TextAnchor.MiddleCenter;
@@ -1088,13 +1089,14 @@ namespace HuyenLo.Probes.Editor
                     keyBg.rectTransform.anchorMin = keyBg.rectTransform.anchorMax = new Vector2(1f, 0f);
                     keyBg.rectTransform.pivot = new Vector2(1f, 0f);
                     keyBg.rectTransform.anchoredPosition = new Vector2(-2f, 2f);
-                    keyBg.rectTransform.sizeDelta = new Vector2(hotkey.Length > 1 ? 18f : 13f, 12f);
+                    keyBg.rectTransform.sizeDelta = new Vector2(hotkey.Length >= 3 ? 22f : hotkey.Length > 1 ? 18f : 13f, 12f);
                     var kTxt = ArenaUiStyle.CreateText("Key", keyBg.transform, theme, hotkey, 9f, ArenaUiStyle.TextGold, TextAlignmentOptions.Center, bold: true, outlined: true);
                     ArenaUiStyle.Stretch(kTxt.rectTransform);
                 }
                 return b;
             }
 
+            var uDev = MakeUtilBtn("UtilDev", theme.utilSettings, "F12");
             var uMenu = MakeUtilBtn("UtilMenu", theme.menuIcon, "1");
             var uBag = MakeUtilBtn("UtilBag", theme.utilBag, "F");
             var uChat = MakeUtilBtn("UtilChat", theme.npcTalk ?? theme.chatIcon, "H");
@@ -1115,11 +1117,11 @@ namespace HuyenLo.Probes.Editor
             var mapBody = ArenaUiStyle.CreateText("Counts", mapCard.transform, theme, "", 11f, ArenaUiStyle.TextLight, TextAlignmentOptions.Left, outlined: true);
             mapBody.rectTransform.sizeDelta = new Vector2(0, 28);
 
-            // Collapsible Mock Quest Tracker
+            // Collapsible Mock Quest Tracker (auto-sizing width & height)
             var trackerCard = ArenaUiStyle.CreateSlicedImage("QuestTrackerCard", topRightCol, theme.hudPillBg, 1.0f);
-            trackerCard.rectTransform.sizeDelta = new Vector2(236f, 64f);
+            trackerCard.rectTransform.sizeDelta = new Vector2(246f, 64f);
             var trkLe = trackerCard.gameObject.AddComponent<LayoutElement>();
-            trkLe.minWidth = trkLe.preferredWidth = 236f;
+            trkLe.minWidth = 204f; trkLe.preferredWidth = 246f;
             var trkVlg = trackerCard.gameObject.AddComponent<VerticalLayoutGroup>();
             trkVlg.padding = new RectOffset(10, 10, 5, 6);
             trkVlg.spacing = 3; trkVlg.childControlWidth = true; trkVlg.childControlHeight = true;
@@ -1152,7 +1154,7 @@ namespace HuyenLo.Probes.Editor
                 "Đang cập nhật nhiệm vụ...", 10.5f, ArenaUiStyle.TextLight, TextAlignmentOptions.TopLeft, outlined: true);
             trkBody.rectTransform.sizeDelta = new Vector2(0, 30);
             var bodyLe = trkBody.gameObject.AddComponent<LayoutElement>();
-            bodyLe.minHeight = bodyLe.preferredHeight = 30f;
+            bodyLe.minHeight = 20f; bodyLe.preferredHeight = -1f;
 
             // 4. Split Bottom NSO Controls (Bottom-Left: Potions/Food; Bottom-Right: Skills + Square Đánh [E])
             var selectedPill = ArenaUiStyle.CreateSlicedImage("SelectedSkillPill", hudRoot, theme.hudPillBg, 1.0f);

@@ -36,9 +36,11 @@ namespace HuyenLo.Gameplay.Domain
         public float ContributorLockUntil { get; }
         public float ExpiresAt { get; }
         public Vector2 Position { get; }
+        public Vector2 SpawnOrigin { get; }
         public bool IsQuestItem { get; }
         public bool IsBossDrop { get; }
         public bool IsLinhBienDrop { get; }
+        public int MobLevel { get; }
         public string QuestId { get; }
         public GroundLootCategory Category { get; }
 
@@ -63,7 +65,9 @@ namespace HuyenLo.Gameplay.Domain
             bool isLinhBienDrop = false,
             string questId = null,
             GroundLootCategory category = GroundLootCategory.None,
-            IEnumerable<int> contributors = null)
+            IEnumerable<int> contributors = null,
+            Vector2? spawnOrigin = null,
+            int mobLevel = 0)
         {
             DropId = dropId;
             TemplateId = templateId ?? string.Empty;
@@ -77,9 +81,11 @@ namespace HuyenLo.Gameplay.Domain
             ContributorLockUntil = contributorLockUntil;
             ExpiresAt = expiresAt;
             Position = position;
+            SpawnOrigin = spawnOrigin ?? position;
             IsQuestItem = isQuestItem;
             IsBossDrop = isBossDrop;
             IsLinhBienDrop = isLinhBienDrop;
+            MobLevel = mobLevel;
             QuestId = questId ?? string.Empty;
             Category = category;
 
@@ -170,7 +176,9 @@ namespace HuyenLo.Gameplay.Domain
             bool isLinhBienDrop = false,
             string questId = null,
             GroundLootCategory category = GroundLootCategory.None,
-            IEnumerable<int> contributors = null)
+            IEnumerable<int> contributors = null,
+            Vector2? spawnOrigin = null,
+            int mobLevel = 0)
         {
             return TrySpawnDrop(
                 templateId,
@@ -187,7 +195,9 @@ namespace HuyenLo.Gameplay.Domain
                 isLinhBienDrop,
                 questId,
                 category,
-                contributors)
+                contributors,
+                spawnOrigin,
+                mobLevel)
                 ? entry
                 : null;
         }
@@ -207,7 +217,9 @@ namespace HuyenLo.Gameplay.Domain
             bool isLinhBienDrop = false,
             string questId = null,
             GroundLootCategory category = GroundLootCategory.None,
-            IEnumerable<int> contributors = null)
+            IEnumerable<int> contributors = null,
+            Vector2? spawnOrigin = null,
+            int mobLevel = 0)
         {
             entry = null;
             if (entries.Count >= Capacity)
@@ -238,10 +250,25 @@ namespace HuyenLo.Gameplay.Domain
                 isLinhBienDrop: isLinhBienDrop,
                 questId: questId,
                 category: category,
-                contributors: contributors);
+                contributors: contributors,
+                spawnOrigin: spawnOrigin,
+                mobLevel: mobLevel);
 
             entries.Add(entry);
             return true;
+        }
+
+        public int ClearAll(List<long> removedIds = null)
+        {
+            int count = entries.Count;
+            if (count == 0) return 0;
+            if (removedIds != null)
+            {
+                for (int i = 0; i < count; i++)
+                    removedIds.Add(entries[i].DropId);
+            }
+            entries.Clear();
+            return count;
         }
 
         public int TickDespawn(float now, List<long> removedIds = null)
@@ -275,7 +302,8 @@ namespace HuyenLo.Gameplay.Domain
             Vector2 actorPos,
             float now,
             out string failReason,
-            bool actorDead = false)
+            bool actorDead = false,
+            int actorLevel = 0)
         {
             if (actorDead)
             {
@@ -290,7 +318,7 @@ namespace HuyenLo.Gameplay.Domain
                 return false;
             }
 
-            if (!HasPickupRights(entry, actorId, now, out failReason))
+            if (!HasPickupRights(entry, actorId, now, actorLevel, out failReason))
                 return false;
 
             float dist = Vector2.Distance(actorPos, entry.Position);
@@ -325,7 +353,8 @@ namespace HuyenLo.Gameplay.Domain
             Vector2 actorPos,
             float maxRange,
             float now,
-            bool actorDead = false)
+            bool actorDead = false,
+            int actorLevel = 0)
         {
             if (actorDead || maxRange <= 0f)
                 return null;
@@ -338,7 +367,7 @@ namespace HuyenLo.Gameplay.Domain
             {
                 var entry = entries[i];
                 if (now >= entry.ExpiresAt) continue;
-                if (!HasPickupRights(entry, actorId, now, out _)) continue;
+                if (!HasPickupRights(entry, actorId, now, actorLevel, out _)) continue;
 
                 float distSqr = (actorPos - entry.Position).sqrMagnitude;
                 if (distSqr > bestDistSqr) continue;
@@ -354,7 +383,7 @@ namespace HuyenLo.Gameplay.Domain
             return best;
         }
 
-        private static bool HasPickupRights(GroundDropEntry entry, int actorId, float now, out string failReason)
+        private static bool HasPickupRights(GroundDropEntry entry, int actorId, float now, int actorLevel, out string failReason)
         {
             if (entry.IsQuestItem)
             {
@@ -366,6 +395,13 @@ namespace HuyenLo.Gameplay.Domain
 
                 failReason = string.Empty;
                 return true;
+            }
+
+            if (!entry.IsBossDrop && actorLevel > 0 && entry.MobLevel > 0 &&
+                Math.Abs(actorLevel - entry.MobLevel) > ProgressionCurve.MaxLevelDeltaForFarmReward)
+            {
+                failReason = "Chênh lệch cấp độ quá lớn để nhặt vật phẩm này";
+                return false;
             }
 
             if (entry.OwnerId <= 0 || actorId == entry.OwnerId)
@@ -467,27 +503,18 @@ namespace HuyenLo.Gameplay.Domain
 
         public static RolledLootOutcome RollMobDrop(MobDropContext ctx, Func<float> nextZeroToOne)
         {
-            if (Mathf.Abs(ctx.PlayerLevel - ctx.MobLevel) >= 4)
+            if (Mathf.Abs(ctx.PlayerLevel - ctx.MobLevel) > ProgressionCurve.MaxLevelDeltaForFarmReward)
                 return RolledLootOutcome.None;
 
             float uDrop = SampleUnit(nextZeroToOne);
-            float dropChance = ctx.IsLinhBien ? 0.65f : 0.28f;
+            float dropChance = ctx.IsLinhBien ? 0.55f : 0.22f;
             if (uDrop >= dropChance)
                 return RolledLootOutcome.None;
 
+            // Regular junk Material drops removed: Gold is auto-credited on kill, so physical drops
+            // only surface useful Potions, Huyền Tinh Thạch, or Equipment.
             float uCat = SampleUnit(nextZeroToOne);
-            if (uCat < 0.42f && !string.IsNullOrEmpty(ctx.MapMaterialTemplateId))
-            {
-                return new RolledLootOutcome(
-                    GroundLootCategory.Material,
-                    ctx.MapMaterialTemplateId,
-                    1,
-                    rarityIndex: 0,
-                    equipSlotIndex: -1,
-                    hasDrop: true);
-            }
-
-            if (uCat < 0.68f)
+            if (uCat < 0.38f)
             {
                 bool isHp = SampleUnit(nextZeroToOne) < 0.5f;
                 string potionId = BuildPotionTemplateId(isHp, ctx.PotionTier);
@@ -500,14 +527,14 @@ namespace HuyenLo.Gameplay.Domain
                     hasDrop: true);
             }
 
-            if (uCat < 0.86f)
+            if (uCat < 0.70f)
             {
                 int qty = ctx.IsLinhBien ? 2 : 1;
                 return new RolledLootOutcome(
                     GroundLootCategory.EnhanceStone,
                     EnhanceStoneTemplateId,
                     qty,
-                    rarityIndex: 1,
+                    rarityIndex: 2,
                     equipSlotIndex: -1,
                     hasDrop: true);
             }
@@ -529,32 +556,91 @@ namespace HuyenLo.Gameplay.Domain
                 hasDrop: true);
         }
 
+        /// <summary>
+        /// Splits a total stack quantity into varied small ground piles (e.g. 8 stones -> 2, 2, 3, 1)
+        /// for generous NSO-style Boss loot showers, while preserving exact total sum.
+        /// </summary>
+        public static void SplitQuantityIntoPiles(
+            int total,
+            int minPile,
+            int maxPile,
+            Func<float> nextZeroToOne,
+            List<int> dest)
+        {
+            if (dest == null || total <= 0) return;
+            minPile = Math.Max(1, minPile);
+            maxPile = Math.Max(minPile, maxPile);
+            int remaining = total;
+            while (remaining > 0)
+            {
+                if (remaining <= maxPile)
+                {
+                    if (remaining > minPile && remaining >= minPile + 2 && SampleUnit(nextZeroToOne) < 0.45f)
+                    {
+                        int first = Math.Clamp(minPile + Mathf.FloorToInt(SampleUnit(nextZeroToOne) * (remaining - minPile)), 1, remaining - 1);
+                        dest.Add(first);
+                        dest.Add(remaining - first);
+                        remaining = 0;
+                    }
+                    else
+                    {
+                        dest.Add(remaining);
+                        remaining = 0;
+                    }
+                    break;
+                }
+                int span = maxPile - minPile + 1;
+                int take = minPile + Mathf.Clamp((int)(SampleUnit(nextZeroToOne) * span), 0, span - 1);
+                take = Math.Min(take, remaining);
+                dest.Add(take);
+                remaining -= take;
+            }
+        }
+
         public static List<RolledLootOutcome> RollBossLootPile(Func<float> nextZeroToOne)
         {
-            var pile = new List<RolledLootOutcome>(5);
+            var pile = new List<RolledLootOutcome>(16);
+            var splits = new List<int>(8);
 
-            int ingots = 3 + Mathf.Clamp((int)(SampleUnit(nextZeroToOne) * 3f), 0, 2); // 3..5
-            pile.Add(new RolledLootOutcome(GroundLootCategory.GoldIngot, GoldIngotTemplateId, ingots, 2, -1, true));
+            // 1. Kim Nguyên Bảo (6..10 total, split into 1..3-sized piles)
+            int totalIngots = 6 + Mathf.Clamp((int)(SampleUnit(nextZeroToOne) * 5f), 0, 4);
+            splits.Clear();
+            SplitQuantityIntoPiles(totalIngots, 1, 3, nextZeroToOne, splits);
+            for (int i = 0; i < splits.Count; i++)
+                pile.Add(new RolledLootOutcome(GroundLootCategory.GoldIngot, GoldIngotTemplateId, splits[i], 3, -1, true));
 
-            int stones = 5 + Mathf.Clamp((int)(SampleUnit(nextZeroToOne) * 4f), 0, 3); // 5..8
-            pile.Add(new RolledLootOutcome(GroundLootCategory.EnhanceStone, EnhanceStoneTemplateId, stones, 1, -1, true));
+            // 2. Huyền Tinh Thạch (6..10 total, split e.g. 2-2-3-1)
+            int totalStones = 6 + Mathf.Clamp((int)(SampleUnit(nextZeroToOne) * 5f), 0, 4);
+            splits.Clear();
+            SplitQuantityIntoPiles(totalStones, 1, 3, nextZeroToOne, splits);
+            for (int i = 0; i < splits.Count; i++)
+                pile.Add(new RolledLootOutcome(GroundLootCategory.EnhanceStone, EnhanceStoneTemplateId, splits[i], 2, -1, true));
 
-            if (SampleUnit(nextZeroToOne) < 0.50f)
+            // 3. Tier 3 Potions (75% chance for 3..5 split into 1..2 piles)
+            if (SampleUnit(nextZeroToOne) < 0.75f)
             {
                 bool isHp = SampleUnit(nextZeroToOne) < 0.5f;
-                int potQty = 2 + Mathf.Clamp((int)(SampleUnit(nextZeroToOne) * 2f), 0, 1); // 2..3
-                pile.Add(new RolledLootOutcome(GroundLootCategory.Potion, BuildPotionTemplateId(isHp, 3), potQty, 0, -1, true));
+                int potQty = 3 + Mathf.Clamp((int)(SampleUnit(nextZeroToOne) * 3f), 0, 2);
+                splits.Clear();
+                SplitQuantityIntoPiles(potQty, 1, 2, nextZeroToOne, splits);
+                for (int i = 0; i < splits.Count; i++)
+                    pile.Add(new RolledLootOutcome(GroundLootCategory.Potion, BuildPotionTemplateId(isHp, 3), splits[i], 0, -1, true));
             }
 
-            if (SampleUnit(nextZeroToOne) < 0.30f)
+            // 4. Hồi Sinh Phù (45% chance for 1..2 scrolls)
+            if (SampleUnit(nextZeroToOne) < 0.45f)
             {
-                pile.Add(new RolledLootOutcome(GroundLootCategory.ReviveScroll, ReviveScrollTemplateId, 1, 2, -1, true));
+                int scrollQty = SampleUnit(nextZeroToOne) < 0.35f ? 2 : 1;
+                for (int i = 0; i < scrollQty; i++)
+                    pile.Add(new RolledLootOutcome(GroundLootCategory.ReviveScroll, ReviveScrollTemplateId, 1, 2, -1, true));
             }
 
-            float uGear = SampleUnit(nextZeroToOne);
-            if (uGear < 0.48f)
+            // 5. Band-3 Equipment: 1 guaranteed (25% Epic / 75% Rare) + 45% bonus 2nd piece
+            int gearCount = SampleUnit(nextZeroToOne) < 0.45f ? 2 : 1;
+            for (int g = 0; g < gearCount; g++)
             {
-                int rarity = uGear < 0.08f ? 3 : 2; // 8% Epic, 40% Rare, 52% None
+                float uGear = SampleUnit(nextZeroToOne);
+                int rarity = uGear < (g == 0 ? 0.25f : 0.15f) ? 3 : 2;
                 int equipSlot = Mathf.Clamp((int)(SampleUnit(nextZeroToOne) * 6f), 0, 5);
                 bool isSword = equipSlot == 0 && SampleUnit(nextZeroToOne) < 0.5f;
                 pile.Add(new RolledLootOutcome(

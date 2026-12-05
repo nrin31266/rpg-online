@@ -11,10 +11,12 @@ namespace HuyenLo.Probes.Simulation
     public sealed class WorldInteractableAnchor
     {
         public string id;
+        public string zoneId;
         public WorldInteractableKind kind;
         public string displayName;
         public Transform anchor;
         public Collider2D gateBlocker;
+        public string destinationZoneId;
         public Vector2 destinationPos;
         public string requiredQuestId;
         public int requiredLevel = 1;
@@ -37,13 +39,19 @@ namespace HuyenLo.Probes.Simulation
         [SerializeField] private BambooProbeCombatSession combat;
         [SerializeField] private ArenaEconomySession economy;
         [SerializeField] private QuestSession questSession;
+        [SerializeField] private GroundLootSession lootSession;
+        [SerializeField] private ArenaMockZoneManager zoneManager;
         [SerializeField] private ArenaAudioPresenter audioPresenter;
+        [SerializeField] private ArenaFeedbackFxPresenter feedbackFx;
 
         private readonly Dictionary<string, WorldInteractableAnchor> anchorById =
             new Dictionary<string, WorldInteractableAnchor>(StringComparer.Ordinal);
+        private HuyenLo.Probes.UI.ArenaUiRouter uiRouter;
+        private float nextEdgeBounceAt;
 
         public WorldInteractableRegistry Registry { get; } = new WorldInteractableRegistry();
         public IReadOnlyList<WorldInteractableAnchor> Anchors => anchors;
+        public string ActiveZoneId { get; private set; } = ArenaMockZoneManager.SandboxZoneId;
         public string BoundSafeAnchorId { get; private set; }
         public Vector2 BoundSafePosition { get; private set; }
 
@@ -61,7 +69,56 @@ namespace HuyenLo.Probes.Simulation
             if (combat == null) combat = GetComponent<BambooProbeCombatSession>() ?? FindAnyObjectByType<BambooProbeCombatSession>();
             if (economy == null) economy = GetComponent<ArenaEconomySession>() ?? FindAnyObjectByType<ArenaEconomySession>();
             if (questSession == null) questSession = GetComponent<QuestSession>() ?? FindAnyObjectByType<QuestSession>();
+            if (lootSession == null) lootSession = GetComponent<GroundLootSession>() ?? FindAnyObjectByType<GroundLootSession>();
+            if (zoneManager == null) zoneManager = GetComponent<ArenaMockZoneManager>() ?? FindAnyObjectByType<ArenaMockZoneManager>();
             if (audioPresenter == null) audioPresenter = GetComponent<ArenaAudioPresenter>() ?? FindAnyObjectByType<ArenaAudioPresenter>();
+            if (feedbackFx == null) feedbackFx = GetComponent<ArenaFeedbackFxPresenter>() ?? FindAnyObjectByType<ArenaFeedbackFxPresenter>();
+            if (uiRouter == null) uiRouter = FindAnyObjectByType<HuyenLo.Probes.UI.ArenaUiRouter>();
+        }
+
+        private void FixedUpdate()
+        {
+            ResolveDependencies();
+            if (motor == null || combat == null || combat.PlayerHP <= 0 || zoneManager == null) return;
+            if (Time.unscaledTime < zoneManager.TransitionGraceUntil || Time.unscaledTime < nextEdgeBounceAt) return;
+            if ((combat != null && combat.Pending) || (uiRouter != null && uiRouter.HasPendingWorldApproach)) return;
+            if (anchors == null || anchors.Count == 0) return;
+
+            Vector2 pos = motor.Position;
+            for (int i = 0; i < anchors.Count; i++)
+            {
+                var entry = anchors[i];
+                if (entry == null || entry.kind != WorldInteractableKind.EdgeExit || string.IsNullOrEmpty(entry.id)) continue;
+                if (!IsAnchorActiveInCurrentZone(entry.id)) continue;
+                if (!TryGetDef(entry.id, out var def)) continue;
+
+                if (Mathf.Abs(pos.x - def.position.x) <= 0.42f && pos.y >= def.position.y - 1.2f && pos.y <= def.position.y + 2.8f)
+                {
+                    if (!TryInteract(entry.id, out string msg))
+                    {
+                        float dir = def.position.x < 10f ? 1f : -1f;
+                        motor.PlaceOnGround(new Vector2(def.position.x + dir * 1.15f, def.position.y + 0.1f), resetCombat: false);
+                        nextEdgeBounceAt = Time.unscaledTime + 1.0f;
+                        uiRouter?.ShowToast(false, msg);
+                    }
+                    break;
+                }
+            }
+        }
+
+        public bool IsAnchorActiveInCurrentZone(string id)
+        {
+            if (string.IsNullOrEmpty(id) || !anchorById.TryGetValue(id, out var entry) || entry == null)
+                return false;
+            return string.IsNullOrEmpty(entry.zoneId) || string.Equals(entry.zoneId, ActiveZoneId, StringComparison.Ordinal);
+        }
+
+        public void SetActiveZone(string zoneId)
+        {
+            ActiveZoneId = string.IsNullOrEmpty(zoneId) ? ArenaMockZoneManager.SandboxZoneId : zoneId;
+            if (anchors == null) return;
+            for (int i = 0; i < anchors.Count; i++)
+                SyncGateBlockerState(anchors[i]);
         }
 
         private void RebuildRegistryFromAnchors()
@@ -101,12 +158,21 @@ namespace HuyenLo.Probes.Simulation
             };
         }
 
-        private static void SyncGateBlockerState(WorldInteractableAnchor entry)
+        private void SyncGateBlockerState(WorldInteractableAnchor entry)
         {
             if (entry == null || entry.kind != WorldInteractableKind.SpecialGate || entry.gateBlocker == null)
                 return;
 
-            entry.gateBlocker.enabled = !entry.devForceUnlocked;
+            bool activeInZone = string.IsNullOrEmpty(entry.zoneId) || string.Equals(entry.zoneId, ActiveZoneId, StringComparison.Ordinal);
+            bool unlocked = entry.devForceUnlocked || (zoneManager != null && zoneManager.DevUnlockAllExits);
+            entry.gateBlocker.enabled = activeInZone && !unlocked;
+        }
+
+        public void SyncAllGates()
+        {
+            if (anchors == null) return;
+            for (int i = 0; i < anchors.Count; i++)
+                SyncGateBlockerState(anchors[i]);
         }
 
         public void RegisterRuntimeAnchor(WorldInteractableAnchor anchor, WorldInteractableDef def)
@@ -133,6 +199,9 @@ namespace HuyenLo.Probes.Simulation
             if (string.IsNullOrEmpty(gateId) || !anchorById.TryGetValue(gateId, out var entry))
                 return false;
 
+            if (zoneManager != null && zoneManager.DevUnlockAllExits)
+                return true;
+
             if (entry.gateBlocker != null)
                 return !entry.gateBlocker.enabled;
 
@@ -144,15 +213,13 @@ namespace HuyenLo.Probes.Simulation
             if (string.IsNullOrEmpty(gateId) || !anchorById.TryGetValue(gateId, out var entry))
                 return;
 
+            ResolveDependencies();
             entry.devForceUnlocked = unlocked;
             if (entry.gateBlocker != null)
-                entry.gateBlocker.enabled = !unlocked;
+                entry.gateBlocker.enabled = IsAnchorActiveInCurrentZone(entry.id) && !unlocked;
 
             Vector2 pos = entry.anchor != null ? (Vector2)entry.anchor.position : Vector2.zero;
-            BambooProbeCombatText.SpawnWorldFeedback(
-                pos + Vector2.up * 1.6f,
-                unlocked ? "Mở cổng" : "Đóng cổng",
-                unlocked ? new Color(0.24f, 0.90f, 0.66f) : new Color(1f, 0.45f, 0.35f));
+            feedbackFx?.PlayMp(pos);
         }
 
         public bool TryGetAnchorPosition(string id, out Vector3 worldPos)
@@ -204,6 +271,8 @@ namespace HuyenLo.Probes.Simulation
             {
                 var entry = anchors[i];
                 if (entry == null || string.IsNullOrEmpty(entry.id)) continue;
+                if (entry.kind == WorldInteractableKind.SafeAnchor || entry.kind == WorldInteractableKind.EdgeExit) continue;
+                if (!IsAnchorActiveInCurrentZone(entry.id)) continue;
 
                 var def = Registry.GetDefinition(entry.id);
                 if (def == null) continue;
@@ -245,6 +314,11 @@ namespace HuyenLo.Probes.Simulation
                 message = "Đối tượng tương tác không tồn tại";
                 return false;
             }
+            if (!IsAnchorActiveInCurrentZone(id))
+            {
+                message = "Đối tượng không ở khu vực hiện tại";
+                return false;
+            }
 
             var def = Registry.GetDefinition(id);
             if (def == null)
@@ -257,22 +331,18 @@ namespace HuyenLo.Probes.Simulation
                 def.position = entry.anchor.position;
 
             Vector2 actorPos = motor != null ? motor.Position : (Vector2)transform.position;
+            if (entry.kind == WorldInteractableKind.EdgeExit)
+                actorPos = new Vector2(actorPos.x, def.position.y);
             int playerLevel = combat != null ? combat.PlayerLevel : 1;
-            int effectiveLevel = entry.devForceUnlocked ? Math.Max(playerLevel, def.requiredMinLevel) : playerLevel;
+            bool devBypass = entry.devForceUnlocked || (zoneManager != null && zoneManager.DevUnlockAllExits);
+            int effectiveLevel = devBypass ? Math.Max(playerLevel, def.requiredMinLevel) : playerLevel;
 
-            bool IsCompleted(string qId) => entry.devForceUnlocked || (questSession != null && questSession.Machine.IsQuestCompleted(qId));
-            bool IsActive(string qId) => entry.devForceUnlocked || (questSession != null && questSession.Machine.IsQuestActive(qId));
+            bool IsCompleted(string qId) => devBypass || (questSession != null && questSession.Machine.IsQuestCompleted(qId));
+            bool IsActive(string qId) => devBypass || (questSession != null && questSession.Machine.IsQuestActive(qId));
 
             if (!Registry.EvaluateInteraction(id, actorPos, effectiveLevel, IsCompleted, IsActive, out var outcome))
             {
                 message = outcome.reason;
-                if (outcome.blocked)
-                {
-                    BambooProbeCombatText.SpawnWorldFeedback(
-                        def.position + Vector2.up * 1.4f,
-                        outcome.reason,
-                        new Color(1f, 0.45f, 0.3f));
-                }
                 return false;
             }
 
@@ -283,41 +353,97 @@ namespace HuyenLo.Probes.Simulation
                     BoundSafePosition = outcome.boundSafePosition;
                     if (outcome.safeHealApplied && combat != null && combat.PlayerHP > 0)
                         combat.HealPlayer(combat.MaxHP, combat.MaxMP);
-                    message = $"Đã lưu điểm hồi sinh: {def.displayName}";
-                    BambooProbeCombatText.SpawnWorldFeedback(def.position + Vector2.up * 1.4f, "Hồi phục & Lưu điểm", new Color(0.24f, 0.90f, 0.66f));
-                    audioPresenter?.PlayUiClick();
+                    message = $"Đã ghi nhận mốc khôi phục an toàn: {def.displayName}";
                     break;
 
                 case WorldInteractableKind.Chest:
                     economy?.GrantQuestReward(0, outcome.grantedGold, outcome.grantedItemId, outcome.grantedQuantity, def.position);
                     message = $"Đã mở {def.displayName}";
+                    feedbackFx?.PlayQuestSparkle(def.position);
                     audioPresenter?.PlayPickupLoot();
                     break;
 
                 case WorldInteractableKind.QuestProp:
-                    if (!string.IsNullOrEmpty(outcome.grantedItemId) && outcome.grantedQuantity > 0)
-                        economy?.GrantQuestReward(0, 0, outcome.grantedItemId, outcome.grantedQuantity, def.position);
-                    message = $"Đã kiểm tra {def.displayName}";
-                    BambooProbeCombatText.SpawnWorldFeedback(def.position + Vector2.up * 1.4f, def.displayName, new Color(1f, 0.88f, 0.40f));
+                    if (id == "HV_Q2_SupplyRack" && lootSession != null)
+                    {
+                        bool alreadyOwned = economy != null && economy.CountItem("q_vai_boc_chuoi") > 0;
+                        bool alreadyOnGround = false;
+                        var entries = lootSession.Container.Entries;
+                        for (int i = 0; i < entries.Count; i++)
+                        {
+                            if (entries[i].TemplateId == "q_vai_boc_chuoi") { alreadyOnGround = true; break; }
+                        }
+                        if (!alreadyOwned && !alreadyOnGround)
+                            lootSession.SpawnQuestDrop(def.position + Vector2.left * 0.6f, "q_vai_boc_chuoi", 1, "Q2");
+                        message = "Đã tìm thấy Vải Bọc Chuôi — bấm [E] để nhặt!";
+                    }
+                    else if (id.StartsWith("SealPlacement_", StringComparison.Ordinal))
+                    {
+                        int bit = id == "SealPlacement_1" ? 1 : id == "SealPlacement_2" ? 2 : id == "SealPlacement_3" ? 4 : 0;
+                        string shardId = id == "SealPlacement_1" ? "q_manh_tran_an_1" : id == "SealPlacement_2" ? "q_manh_tran_an_2" : "q_manh_tran_an_3";
+                        bool alreadyPlaced = bit != 0 && questSession != null && (questSession.Machine.Q11PlacedSealsMask & bit) != 0;
+                        if (alreadyPlaced)
+                        {
+                            message = $"{def.displayName} đã được khai mở!";
+                            feedbackFx?.PlayQuestSparkle(def.position);
+                            audioPresenter?.PlayUiClick();
+                            return false;
+                        }
+                        if (!devBypass && economy != null && economy.CountItem(shardId) <= 0)
+                        {
+                            message = "Cần rèn Mảnh Trấn Ấn tại Thợ Rèn Bách Luyện trước!";
+                            return false;
+                        }
+                        economy?.ConsumeQuestItem(shardId, 1);
+                        message = $"Đã khảm Mảnh Trấn Ấn & khai mở {def.displayName}!";
+                    }
+                    else
+                    {
+                        if (!string.IsNullOrEmpty(outcome.grantedItemId) && outcome.grantedQuantity > 0)
+                            economy?.GrantQuestReward(0, 0, outcome.grantedItemId, outcome.grantedQuantity, def.position);
+                        message = $"Đã kiểm tra {def.displayName}";
+                    }
+                    feedbackFx?.PlayQuestSparkle(def.position);
                     audioPresenter?.PlayUiClick();
                     break;
 
                 case WorldInteractableKind.SpecialGate:
+                    if (!string.IsNullOrEmpty(entry.destinationZoneId))
+                    {
+                        Vector2 gateDest = entry.destinationPos != Vector2.zero ? entry.destinationPos : outcome.teleportPosition;
+                        var zm = zoneManager != null ? zoneManager : FindAnyObjectByType<ArenaMockZoneManager>();
+                        if (zm != null)
+                        {
+                            zm.SwitchZone(entry.destinationZoneId, gateDest != Vector2.zero ? (Vector2?)gateDest : null);
+                            message = $"Vào {def.displayName}";
+                            feedbackFx?.PlayMp(def.position);
+                            audioPresenter?.PlayUiClick();
+                            break;
+                        }
+                    }
                     bool open = entry.gateBlocker == null || entry.gateBlocker.enabled;
                     if (entry.gateBlocker != null)
                         entry.gateBlocker.enabled = !open;
                     message = open ? $"Đã mở {def.displayName}" : $"Đã đóng {def.displayName}";
-                    BambooProbeCombatText.SpawnWorldFeedback(def.position + Vector2.up * 1.5f, open ? "Mở cổng" : "Đóng cổng", new Color(0.24f, 0.90f, 0.66f));
+                    feedbackFx?.PlayMp(def.position);
                     audioPresenter?.PlayUiClick();
                     break;
 
                 case WorldInteractableKind.EdgeExit:
                     Vector2 dest = entry.destinationPos != Vector2.zero ? entry.destinationPos : outcome.teleportPosition;
+                    if (!string.IsNullOrEmpty(entry.destinationZoneId))
+                    {
+                        var zm = zoneManager != null ? zoneManager : FindAnyObjectByType<ArenaMockZoneManager>();
+                        if (zm != null)
+                        {
+                            zm.SwitchZone(entry.destinationZoneId, dest != Vector2.zero ? (Vector2?)dest : null);
+                            message = $"Chuyển khu vực: {def.displayName}";
+                            break;
+                        }
+                    }
                     if (dest != Vector2.zero && motor != null)
                         motor.PlaceOnGround(dest, resetCombat: false);
                     message = $"Chuyển khu vực: {def.displayName}";
-                    BambooProbeCombatText.SpawnWorldFeedback(def.position + Vector2.up * 1.4f, def.displayName, new Color(0.43f, 0.86f, 1.0f));
-                    audioPresenter?.PlayUiClick();
                     break;
 
                 default:

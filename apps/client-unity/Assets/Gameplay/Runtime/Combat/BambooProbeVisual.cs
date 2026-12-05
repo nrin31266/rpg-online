@@ -23,6 +23,7 @@ namespace HuyenLo.Probes
         private SpriteRenderer incomingImpact;
         private SpriteRenderer reviveRingAura;
         private SpriteRenderer reviveSparkles;
+        private SpriteRenderer reviveSparklesAlt;
         private BambooProbeSkillPreview skillPreview;
 
         public bool UseBow { get => useBow; set => useBow = value; }
@@ -80,6 +81,7 @@ namespace HuyenLo.Probes
 
                 reviveRingAura = FindOrCreateAuraRenderer("ReviveRingAura", 208);
                 reviveSparkles = FindOrCreateAuraRenderer("ReviveSparkles", 209);
+                reviveSparklesAlt = FindOrCreateAuraRenderer("ReviveSparklesAlt", 209);
             }
         }
 
@@ -333,7 +335,7 @@ namespace HuyenLo.Probes
             SamplePose(poseId);
             var pose = System.Array.Find(appearances.outfits[outfitIndex].poses, p => p.id == poseId);
             weapon.sprite = (hasWeapon && stowed) ? appearances.bow : null;
-            if (stowed) weapon.transform.localPosition = Position(pose.bowTopLeft, weapon.sprite);
+            if (stowed && weapon.sprite != null) weapon.transform.localPosition = Position(pose.bowTopLeft, weapon.sprite);
             weaponHand.sprite = hand ? pose.hand : null;
             if (weaponHand.sprite != null) weaponHand.transform.localPosition = Position(Vector2.zero, weaponHand.sprite);
             visualRoot.localScale = new Vector3(facing, 1, 1);
@@ -356,46 +358,45 @@ namespace HuyenLo.Probes
 
         private void SampleReviveAura(bool active)
         {
-            if (reviveRingAura == null || reviveSparkles == null) return;
+            if (reviveRingAura != null)
+                reviveRingAura.sprite = null;
+
+            if (reviveSparkles == null) return;
             var def = combat != null ? combat.Definition : null;
             if (!active || def == null)
             {
-                reviveRingAura.sprite = null;
                 reviveSparkles.sprite = null;
+                if (reviveSparklesAlt != null) reviveSparklesAlt.sprite = null;
                 return;
             }
 
             float elapsed = Mathf.Max(0f, combat.Clock - combat.ReviveAt);
             float fade = Mathf.Clamp01(combat.ReviveInvulnerableRemaining / 0.3f);
 
-            var rings = def.reviveRing;
-            if (rings != null && rings.Length > 0)
-            {
-                int ringIdx = Mathf.FloorToInt(elapsed * 12f) % rings.Length;
-                reviveRingAura.sprite = rings[ringIdx];
-                reviveRingAura.transform.localPosition = new Vector3(0f, 0.18f + ringIdx * 0.09f, 0f);
-                reviveRingAura.transform.localScale = Vector3.one * 1.15f;
-                reviveRingAura.color = new Color(1f, 1f, 1f, fade);
-            }
-            else
-            {
-                reviveRingAura.sprite = null;
-            }
-
             var sparks = def.reviveSparkles;
             if (sparks != null && sparks.Length > 0)
             {
-                int sparkIdx = Mathf.FloorToInt(elapsed * 10f) % sparks.Length;
+                int sparkIdx = Mathf.FloorToInt(elapsed * 9f) % sparks.Length;
+                float cycleA = (elapsed * 1.4f) % 1f;
                 reviveSparkles.sprite = sparks[sparkIdx];
-                float sx = sparkIdx < 3 ? -0.22f : 0.20f;
-                float sy = 0.45f + (sparkIdx % 3) * 0.24f;
-                reviveSparkles.transform.localPosition = new Vector3(sx, sy, 0f);
-                reviveSparkles.transform.localScale = Vector3.one * 1.15f;
-                reviveSparkles.color = new Color(1f, 1f, 1f, fade);
+                reviveSparkles.transform.localPosition = new Vector3(-0.24f + Mathf.Sin(elapsed * 4.5f) * 0.06f, 0.35f + cycleA * 0.72f, 0f);
+                reviveSparkles.transform.localScale = Vector3.one * (0.95f + 0.15f * Mathf.Sin(elapsed * 8f));
+                reviveSparkles.color = new Color(1f, 1f, 1f, fade * (0.65f + 0.35f * Mathf.Sin(cycleA * Mathf.PI)));
+
+                if (reviveSparklesAlt != null)
+                {
+                    int altIdx = (sparkIdx + sparks.Length / 2) % sparks.Length;
+                    float cycleB = (elapsed * 1.4f + 0.5f) % 1f;
+                    reviveSparklesAlt.sprite = sparks[altIdx];
+                    reviveSparklesAlt.transform.localPosition = new Vector3(0.24f + Mathf.Cos(elapsed * 4.2f) * 0.06f, 0.42f + cycleB * 0.72f, 0f);
+                    reviveSparklesAlt.transform.localScale = Vector3.one * (0.88f + 0.15f * Mathf.Cos(elapsed * 8f));
+                    reviveSparklesAlt.color = new Color(1f, 1f, 1f, fade * (0.65f + 0.35f * Mathf.Sin(cycleB * Mathf.PI)));
+                }
             }
             else
             {
                 reviveSparkles.sprite = null;
+                if (reviveSparklesAlt != null) reviveSparklesAlt.sprite = null;
             }
         }
     }

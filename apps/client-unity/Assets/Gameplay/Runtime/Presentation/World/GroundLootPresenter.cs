@@ -25,27 +25,31 @@ namespace HuyenLo.Probes.Presentation
             public GameObject Root;
             public SpriteRenderer IconRenderer;
             public SpriteRenderer GlowRenderer;
+            public Vector2 SpawnOrigin;
             public Vector2 AnchorPosition;
             public Vector2 FlyStartPosition;
             public Vector2 FlyTargetPosition;
             public DropVisualPhase Phase;
             public float PhaseTime;
             public bool IsQuest;
+            public bool HasPickupFeedback;
+            public string PickupText;
+            public Color PickupColor;
         }
 
-        private const float PopInDuration = 0.22f;
-        private const float PopInArcHeight = 0.38f;
-        private const float FlyDuration = 0.24f;
+        private const float PopInDuration = 0.46f;
+        private const float PopInArcHeight = 0.46f;
+        private const float FlyDuration = 0.34f;
 
         [SerializeField] private GroundLootSession lootSession;
         [SerializeField] private ArenaEconomySession economy;
         [SerializeField] private BambooProbeMotor motor;
-        [SerializeField] private Sprite goldCoinSprite;
-        [SerializeField] private Sprite lootPouchSprite;
 
         private readonly Dictionary<long, ActiveVisual> active = new Dictionary<long, ActiveVisual>();
         private readonly List<long> finishedFlyIds = new List<long>(8);
         private GroundLootSession subscribedLoot;
+        private Transform lootVisualRoot;
+        private ArenaAudioPresenter audioPresenter;
 
         private static Sprite fallbackPouchSprite;
         private static Sprite fallbackCoinSprite;
@@ -84,6 +88,20 @@ namespace HuyenLo.Probes.Presentation
         private void OnDestroy()
         {
             ClearAllVisuals();
+            if (lootVisualRoot != null)
+                Destroy(lootVisualRoot.gameObject);
+        }
+
+        private Transform EnsureLootVisualRoot()
+        {
+            if (lootVisualRoot != null) return lootVisualRoot;
+            var go = new GameObject("GroundLootVisuals");
+            go.transform.SetParent(null, false);
+            go.transform.position = Vector3.zero;
+            go.transform.rotation = Quaternion.identity;
+            go.transform.localScale = Vector3.one;
+            lootVisualRoot = go.transform;
+            return lootVisualRoot;
         }
 
         private void Update()
@@ -103,8 +121,16 @@ namespace HuyenLo.Probes.Presentation
                     case DropVisualPhase.PopIn:
                     {
                         float t = Mathf.Clamp01(v.PhaseTime / PopInDuration);
-                        float arc = Mathf.Sin(t * Mathf.PI) * PopInArcHeight;
-                        v.Root.transform.position = new Vector3(v.AnchorPosition.x, v.AnchorPosition.y + 0.22f + arc, 0f);
+                        float easeX = 1f - (1f - t) * (1f - t);
+                        float curX = Mathf.Lerp(v.SpawnOrigin.x, v.AnchorPosition.x, easeX);
+                        float baseEndY = v.AnchorPosition.y + 0.22f;
+                        float arc = t < 0.80f
+                            ? Mathf.Sin((t / 0.80f) * Mathf.PI) * PopInArcHeight
+                            : Mathf.Sin(((t - 0.80f) / 0.20f) * Mathf.PI) * 0.07f;
+                        float curY = Mathf.Lerp(v.SpawnOrigin.y, baseEndY, t < 0.80f ? t / 0.80f : 1f) + arc;
+                        v.Root.transform.position = new Vector3(curX, curY, 0f);
+                        float popScale = t < 0.22f ? Mathf.Lerp(0.62f, 1.0f, t / 0.22f) : 1.0f;
+                        v.Root.transform.localScale = new Vector3(popScale, popScale, 1f);
                         if (t >= 1f)
                         {
                             v.Phase = DropVisualPhase.Resting;
@@ -115,24 +141,37 @@ namespace HuyenLo.Probes.Presentation
 
                     case DropVisualPhase.Resting:
                     {
-                        // NSO ItemMap state 1: stationary and grounded on the floor with subtle static aura underneath.
-                        v.Root.transform.position = new Vector3(v.AnchorPosition.x, v.AnchorPosition.y + 0.22f, 0f);
+                        // NSO ItemMap state 1: grounded on the floor with gentle idle float.
+                        float hover = Mathf.Sin(v.PhaseTime * 3.2f) * 0.03f;
+                        v.Root.transform.position = new Vector3(v.AnchorPosition.x, v.AnchorPosition.y + 0.22f + hover, 0f);
+                        v.Root.transform.localScale = Vector3.one;
                         break;
                     }
 
                     case DropVisualPhase.FlyToPicker:
                     {
                         Vector2 liveTarget = motor != null
-                            ? motor.Position + Vector2.up * 0.7f
-                            : v.FlyTargetPosition + Vector2.up * 0.7f;
+                            ? motor.Position + Vector2.up * 0.62f
+                            : v.FlyTargetPosition + Vector2.up * 0.62f;
                         float t = Mathf.Clamp01(v.PhaseTime / FlyDuration);
-                        float ease = t * t;
+                        float ease = t * t * (0.4f + 0.6f * t);
                         Vector2 pos = Vector2.Lerp(v.FlyStartPosition, liveTarget, ease);
+                        pos.y += Mathf.Sin(t * Mathf.PI) * 0.20f;
                         v.Root.transform.position = new Vector3(pos.x, pos.y, 0f);
-                        float scale = Mathf.Lerp(1f, 0.35f, ease);
+                        float scale = t < 0.50f ? 1f : Mathf.Lerp(1f, 0.24f, (t - 0.50f) / 0.50f);
                         v.Root.transform.localScale = new Vector3(scale, scale, 1f);
+                        if (t > 0.72f && v.IconRenderer != null)
+                        {
+                            Color ic = v.IconRenderer.color;
+                            ic.a = Mathf.Clamp01((1f - t) / 0.28f);
+                            v.IconRenderer.color = ic;
+                        }
                         if (t >= 1f)
+                        {
+                            if (v.HasPickupFeedback && !string.IsNullOrEmpty(v.PickupText))
+                                BambooProbeCombatText.SpawnWorldFeedback(liveTarget + Vector2.up * 0.22f, v.PickupText, v.PickupColor, 0.80f, 1.65f);
                             finishedFlyIds.Add(v.DropId);
+                        }
                         break;
                     }
                 }
@@ -148,15 +187,16 @@ namespace HuyenLo.Probes.Presentation
             if (active.ContainsKey(entry.DropId)) DestroyVisual(entry.DropId);
 
             var root = new GameObject($"GroundDrop_{entry.DropId}");
-            root.transform.SetParent(transform, worldPositionStays: false);
-            root.transform.position = new Vector3(entry.Position.x, entry.Position.y + 0.22f, 0f);
+            root.transform.SetParent(EnsureLootVisualRoot(), worldPositionStays: false);
+            Vector2 origin = entry.SpawnOrigin;
+            root.transform.position = new Vector3(origin.x, origin.y, 0f);
 
             Sprite iconSprite = ResolveSprite(entry);
             var iconGo = new GameObject("Icon");
             iconGo.transform.SetParent(root.transform, false);
             var iconRenderer = iconGo.AddComponent<SpriteRenderer>();
             iconRenderer.sprite = iconSprite;
-            iconRenderer.sortingOrder = 18;
+            iconRenderer.sortingOrder = 215;
             bool isFallbackProcedural = iconSprite == fallbackPouchSprite || iconSprite == fallbackCoinSprite;
             iconRenderer.color = isFallbackProcedural ? ResolveTint(entry) : Color.white;
 
@@ -173,7 +213,7 @@ namespace HuyenLo.Probes.Presentation
             glowGo.transform.localPosition = new Vector3(0f, -0.06f, 0f);
             var glowRenderer = glowGo.AddComponent<SpriteRenderer>();
             glowRenderer.sprite = EnsureGlowSprite();
-            glowRenderer.sortingOrder = 17;
+            glowRenderer.sortingOrder = 214;
             Color tint = ResolveTint(entry);
             tint.a = 0.65f;
             glowRenderer.color = tint;
@@ -184,6 +224,7 @@ namespace HuyenLo.Probes.Presentation
                 Root = root,
                 IconRenderer = iconRenderer,
                 GlowRenderer = glowRenderer,
+                SpawnOrigin = origin,
                 AnchorPosition = entry.Position,
                 Phase = DropVisualPhase.PopIn,
                 PhaseTime = 0f,
@@ -198,6 +239,18 @@ namespace HuyenLo.Probes.Presentation
             visual.PhaseTime = 0f;
             visual.FlyStartPosition = visual.Root.transform.position;
             visual.FlyTargetPosition = pickerPos;
+        }
+
+        private void HandleDropPickupFeedback(long dropId, Vector2 pickerPos, string message, Color color)
+        {
+            if (active.TryGetValue(dropId, out var visual))
+            {
+                visual.PickupText = message;
+                visual.PickupColor = color;
+                visual.HasPickupFeedback = true;
+                return;
+            }
+            BambooProbeCombatText.SpawnWorldFeedback(pickerPos + Vector2.up * 0.65f, message, color, 0.80f, 1.65f);
         }
 
         private void HandleDropRemoved(long dropId)
@@ -258,7 +311,7 @@ namespace HuyenLo.Probes.Presentation
         private Sprite ResolveSprite(GroundDropEntry entry)
         {
             if (entry.IsCurrency)
-                return goldCoinSprite != null ? goldCoinSprite : EnsureCoinSprite();
+                return EnsureCoinSprite();
 
             if (economy != null && economy.Catalog != null && !string.IsNullOrEmpty(entry.TemplateId))
             {
@@ -268,9 +321,9 @@ namespace HuyenLo.Probes.Presentation
             }
 
             if (entry.Category == GroundLootCategory.GoldIngot)
-                return goldCoinSprite != null ? goldCoinSprite : EnsureCoinSprite();
+                return EnsureCoinSprite();
 
-            return lootPouchSprite != null ? lootPouchSprite : EnsurePouchSprite();
+            return EnsurePouchSprite();
         }
 
         private static Color ResolveTint(GroundDropEntry entry)
@@ -292,6 +345,7 @@ namespace HuyenLo.Probes.Presentation
             if (lootSession == null) lootSession = GetComponent<GroundLootSession>() ?? FindAnyObjectByType<GroundLootSession>();
             if (economy == null) economy = GetComponent<ArenaEconomySession>() ?? FindAnyObjectByType<ArenaEconomySession>();
             if (motor == null) motor = GetComponent<BambooProbeMotor>() ?? FindAnyObjectByType<BambooProbeMotor>();
+            if (audioPresenter == null) audioPresenter = GetComponent<ArenaAudioPresenter>() ?? FindAnyObjectByType<ArenaAudioPresenter>();
         }
 
         private void Subscribe()
@@ -300,6 +354,7 @@ namespace HuyenLo.Probes.Presentation
             Unsubscribe();
             lootSession.OnDropSpawned += HandleDropSpawned;
             lootSession.OnDropPickedUp += HandleDropPickedUp;
+            lootSession.OnDropPickupFeedback += HandleDropPickupFeedback;
             lootSession.OnDropRemoved += HandleDropRemoved;
             subscribedLoot = lootSession;
         }
@@ -309,6 +364,7 @@ namespace HuyenLo.Probes.Presentation
             if (subscribedLoot == null) return;
             subscribedLoot.OnDropSpawned -= HandleDropSpawned;
             subscribedLoot.OnDropPickedUp -= HandleDropPickedUp;
+            subscribedLoot.OnDropPickupFeedback -= HandleDropPickupFeedback;
             subscribedLoot.OnDropRemoved -= HandleDropRemoved;
             subscribedLoot = null;
         }

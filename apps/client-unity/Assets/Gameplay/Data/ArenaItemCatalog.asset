@@ -884,7 +884,7 @@ MonoBehaviour:
   - id: pot_hp_1
     artCode: ITM-SUP-004
     displayName: "H\u1ED3i Nguy\xEAn D\u1ECBch I"
-    description: "H\u1ED3i t\u1EE9c th\xEC 30% M\xE1u (H\u1ED3i chi\xEAu 8s)."
+    description: "H\u1ED3i d\u1EA7n 30% M\xE1u trong 4s (kh\xF3a 1s sau khi h\u1EBFt)."
     category: 2
     equipSlot: 0
     tier: 1
@@ -918,7 +918,7 @@ MonoBehaviour:
   - id: pot_hp_2
     artCode: ITM-SUP-005
     displayName: "H\u1ED3i Nguy\xEAn D\u1ECBch II"
-    description: "H\u1ED3i t\u1EE9c th\xEC 45% M\xE1u (H\u1ED3i chi\xEAu 8s)."
+    description: "H\u1ED3i d\u1EA7n 45% M\xE1u trong 4s (kh\xF3a 1s sau khi h\u1EBFt)."
     category: 2
     equipSlot: 0
     tier: 2
@@ -952,7 +952,7 @@ MonoBehaviour:
   - id: pot_hp_3
     artCode: ITM-SUP-006
     displayName: "H\u1ED3i Nguy\xEAn D\u1ECBch III"
-    description: "H\u1ED3i t\u1EE9c th\xEC 60% M\xE1u (H\u1ED3i chi\xEAu 8s)."
+    description: "H\u1ED3i d\u1EA7n 60% M\xE1u trong 4s (kh\xF3a 1s sau khi h\u1EBFt)."
     category: 2
     equipSlot: 0
     tier: 3
@@ -986,7 +986,8 @@ MonoBehaviour:
   - id: pot_mp_1
     artCode: ITM-SUP-007
     displayName: "T\u1EE5 Linh D\u1ECBch I"
-    description: "H\u1ED3i t\u1EE9c th\xEC 30% Linh l\u1EF1c (H\u1ED3i chi\xEAu 8s)."
+    description: "H\u1ED3i d\u1EA7n 30% Linh l\u1EF1c trong 4s (kh\xF3a 1s sau khi
+      h\u1EBFt)."
     category: 3
     equipSlot: 0
     tier: 1
@@ -1020,7 +1021,8 @@ MonoBehaviour:
   - id: pot_mp_2
     artCode: ITM-SUP-008
     displayName: "T\u1EE5 Linh D\u1ECBch II"
-    description: "H\u1ED3i t\u1EE9c th\xEC 45% Linh l\u1EF1c (H\u1ED3i chi\xEAu 8s)."
+    description: "H\u1ED3i d\u1EA7n 45% Linh l\u1EF1c trong 4s (kh\xF3a 1s sau khi
+      h\u1EBFt)."
     category: 3
     equipSlot: 0
     tier: 2
@@ -1054,7 +1056,8 @@ MonoBehaviour:
   - id: pot_mp_3
     artCode: ITM-SUP-009
     displayName: "T\u1EE5 Linh D\u1ECBch III"
-    description: "H\u1ED3i t\u1EE9c th\xEC 60% Linh l\u1EF1c (H\u1ED3i chi\xEAu 8s)."
+    description: "H\u1ED3i d\u1EA7n 60% Linh l\u1EF1c trong 4s (kh\xF3a 1s sau khi
+      h\u1EBFt)."
     category: 3
     equipSlot: 0
     tier: 3
@@ -1716,7 +1719,7 @@ MonoBehaviour:
   - id: q_vai_boc_chuoi
     artCode: ITM-SUP-028
     displayName: "V\u1EA3i B\u1ECDc Chu\xF4i"
-    description: "V\u1EADt ph\u1EA9m nhi\u1EC7m v\u1EE5 Q3 \u2014 r\xE0ng bu\u1ED9c
+    description: "V\u1EADt ph\u1EA9m nhi\u1EC7m v\u1EE5 Q2 \u2014 r\xE0ng bu\u1ED9c
       nhi\u1EC7m v\u1EE5 (kh\xF4ng b\xE1n/g\u1EEDi kho)."
     category: 9
     equipSlot: 0
@@ -1748,3 +1751,251 @@ MonoBehaviour:
     foodDurationSeconds: 0
     potionRestorePct: 0
     icon: {fileID: 21300000, guid: c2b1da126b851c962a644f3cb5043ba9, type: 3}
+  - id: q_nam_suong
+    artCode: ITM-SUP-013
+    displayName: "N\u1EA5m S\u01B0\u01A1ng"
+    description: "V\u1EADt ph\u1EA9m nhi\u1EC7m v\u1EE5 Q4 t\u1EEB N\u1EA5m Y\xEAu
+      \u2014 r\xE0ng bu\u1ED9c nhi\u1EC7m v\u1EE5 (kh\xF4ng b\xE1n/g\u1EEDi kho)."
+    category: 9
+    equipSlot: 0
+    tier: 0
+    requiredLevel: 1
+    classGate: 0
+    defaultRarity: 1
+    stackable: 1
+    canSell: 0
+    canEnhance: 0
+    canStoreInStorage: 0
+    canTransfer: 0
+    priceStatus: 3
+    buyPrice: 0
+    sellPriceCommon: 0
+    armorVisualId: 
+    unlockSkillIndex: -1
+    baseHp: 0
+    baseMp: 0
+    baseAtk: 0
+    baseAtkPct: 0
+    baseDef: 0
+    baseAcc: 0
+    baseEva: 0
+    baseCritPct: 0
+    baseMoveSpeedPct: 0
+    foodHpPerTick: 0
+    foodMpPerTick: 0
+    foodDurationSeconds: 0
+    potionRestorePct: 0
+    icon: {fileID: 21300000, guid: 091b1313615cbab75a6522d05518ce15, type: 3}
+  - id: q_dau_troc_khi
+    artCode: ITM-SUP-015
+    displayName: "D\u1EA5u Tr\u1ECDc Kh\xED"
+    description: "V\u1EADt ph\u1EA9m nhi\u1EC7m v\u1EE5 Q8 t\u1EEB Tr\xFAc Gi\xE1p
+      Th\xFA \u2014 r\xE0ng bu\u1ED9c nhi\u1EC7m v\u1EE5 (kh\xF4ng b\xE1n/g\u1EEDi
+      kho)."
+    category: 9
+    equipSlot: 0
+    tier: 0
+    requiredLevel: 1
+    classGate: 0
+    defaultRarity: 2
+    stackable: 1
+    canSell: 0
+    canEnhance: 0
+    canStoreInStorage: 0
+    canTransfer: 0
+    priceStatus: 3
+    buyPrice: 0
+    sellPriceCommon: 0
+    armorVisualId: 
+    unlockSkillIndex: -1
+    baseHp: 0
+    baseMp: 0
+    baseAtk: 0
+    baseAtkPct: 0
+    baseDef: 0
+    baseAcc: 0
+    baseEva: 0
+    baseCritPct: 0
+    baseMoveSpeedPct: 0
+    foodHpPerTick: 0
+    foodMpPerTick: 0
+    foodDurationSeconds: 0
+    potionRestorePct: 0
+    icon: {fileID: 21300000, guid: 41ec4151cf09cff2984a7f7bd8bdbf7d, type: 3}
+  - id: q_vat_chung_doat_mach
+    artCode: ITM-SUP-018
+    displayName: "V\u1EADt Ch\u1EE9ng \u0110o\u1EA1t M\u1EA1ch"
+    description: "V\u1EADt ph\u1EA9m nhi\u1EC7m v\u1EE5 Q10 t\u1EEB \u0110o\u1EA1t
+      M\u1EA1ch T\u1EB7c \u2014 r\xE0ng bu\u1ED9c nhi\u1EC7m v\u1EE5 (kh\xF4ng b\xE1n/g\u1EEDi
+      kho)."
+    category: 9
+    equipSlot: 0
+    tier: 0
+    requiredLevel: 1
+    classGate: 0
+    defaultRarity: 2
+    stackable: 1
+    canSell: 0
+    canEnhance: 0
+    canStoreInStorage: 0
+    canTransfer: 0
+    priceStatus: 3
+    buyPrice: 0
+    sellPriceCommon: 0
+    armorVisualId: 
+    unlockSkillIndex: -1
+    baseHp: 0
+    baseMp: 0
+    baseAtk: 0
+    baseAtkPct: 0
+    baseDef: 0
+    baseAcc: 0
+    baseEva: 0
+    baseCritPct: 0
+    baseMoveSpeedPct: 0
+    foodHpPerTick: 0
+    foodMpPerTick: 0
+    foodDurationSeconds: 0
+    potionRestorePct: 0
+    icon: {fileID: 21300000, guid: 11ef150bd26456dcf8aaa7cbd6cd8471, type: 3}
+  - id: q_nguyen_lieu_co_an
+    artCode: ITM-SUP-020
+    displayName: "Nguy\xEAn Li\u1EC7u C\u1ED5 \u1EA4n"
+    description: "V\u1EADt ph\u1EA9m nhi\u1EC7m v\u1EE5 Q11 t\u1EEB X\xEDch Nham
+      L\u1EF1c S\u0129 \u2014 r\xE0ng bu\u1ED9c nhi\u1EC7m v\u1EE5 (kh\xF4ng b\xE1n/g\u1EEDi
+      kho)."
+    category: 9
+    equipSlot: 0
+    tier: 0
+    requiredLevel: 1
+    classGate: 0
+    defaultRarity: 3
+    stackable: 1
+    canSell: 0
+    canEnhance: 0
+    canStoreInStorage: 0
+    canTransfer: 0
+    priceStatus: 3
+    buyPrice: 0
+    sellPriceCommon: 0
+    armorVisualId: 
+    unlockSkillIndex: -1
+    baseHp: 0
+    baseMp: 0
+    baseAtk: 0
+    baseAtkPct: 0
+    baseDef: 0
+    baseAcc: 0
+    baseEva: 0
+    baseCritPct: 0
+    baseMoveSpeedPct: 0
+    foodHpPerTick: 0
+    foodMpPerTick: 0
+    foodDurationSeconds: 0
+    potionRestorePct: 0
+    icon: {fileID: 21300000, guid: 440ea5d428058c744831f3eed6b3d2bd, type: 3}
+  - id: q_manh_tran_an_1
+    artCode: ITM-SUP-020
+    displayName: "M\u1EA3nh Tr\u1EA5n \u1EA4n \xB7 Tr\xFAc L\xE2m"
+    description: "Tr\u1EA5n \u1EA5n B\xE1ch Luy\u1EC7n r\xE8n ph\u1EE5c h\u1ED3i
+      \u2014 \u0111\u1EB7t t\u1EA1i Tr\xFAc \u1EA2nh L\xE2m (Q11)."
+    category: 9
+    equipSlot: 0
+    tier: 0
+    requiredLevel: 1
+    classGate: 0
+    defaultRarity: 2
+    stackable: 0
+    canSell: 0
+    canEnhance: 0
+    canStoreInStorage: 0
+    canTransfer: 0
+    priceStatus: 3
+    buyPrice: 0
+    sellPriceCommon: 0
+    armorVisualId: 
+    unlockSkillIndex: -1
+    baseHp: 0
+    baseMp: 0
+    baseAtk: 0
+    baseAtkPct: 0
+    baseDef: 0
+    baseAcc: 0
+    baseEva: 0
+    baseCritPct: 0
+    baseMoveSpeedPct: 0
+    foodHpPerTick: 0
+    foodMpPerTick: 0
+    foodDurationSeconds: 0
+    potionRestorePct: 0
+    icon: {fileID: 21300000, guid: 440ea5d428058c744831f3eed6b3d2bd, type: 3}
+  - id: q_manh_tran_an_2
+    artCode: ITM-SUP-020
+    displayName: "M\u1EA3nh Tr\u1EA5n \u1EA4n \xB7 V\xE2n Nhai"
+    description: "Tr\u1EA5n \u1EA5n B\xE1ch Luy\u1EC7n r\xE8n ph\u1EE5c h\u1ED3i
+      \u2014 \u0111\u1EB7t t\u1EA1i B\u1EA1ch V\xE2n Nhai (Q11)."
+    category: 9
+    equipSlot: 0
+    tier: 0
+    requiredLevel: 1
+    classGate: 0
+    defaultRarity: 2
+    stackable: 0
+    canSell: 0
+    canEnhance: 0
+    canStoreInStorage: 0
+    canTransfer: 0
+    priceStatus: 3
+    buyPrice: 0
+    sellPriceCommon: 0
+    armorVisualId: 
+    unlockSkillIndex: -1
+    baseHp: 0
+    baseMp: 0
+    baseAtk: 0
+    baseAtkPct: 0
+    baseDef: 0
+    baseAcc: 0
+    baseEva: 0
+    baseCritPct: 0
+    baseMoveSpeedPct: 0
+    foodHpPerTick: 0
+    foodMpPerTick: 0
+    foodDurationSeconds: 0
+    potionRestorePct: 0
+    icon: {fileID: 21300000, guid: 440ea5d428058c744831f3eed6b3d2bd, type: 3}
+  - id: q_manh_tran_an_3
+    artCode: ITM-SUP-020
+    displayName: "M\u1EA3nh Tr\u1EA5n \u1EA4n \xB7 X\xEDch Nham"
+    description: "Tr\u1EA5n \u1EA5n B\xE1ch Luy\u1EC7n r\xE8n ph\u1EE5c h\u1ED3i
+      \u2014 \u0111\u1EB7t t\u1EA1i X\xEDch Nham C\u1ED1c (Q11)."
+    category: 9
+    equipSlot: 0
+    tier: 0
+    requiredLevel: 1
+    classGate: 0
+    defaultRarity: 2
+    stackable: 0
+    canSell: 0
+    canEnhance: 0
+    canStoreInStorage: 0
+    canTransfer: 0
+    priceStatus: 3
+    buyPrice: 0
+    sellPriceCommon: 0
+    armorVisualId: 
+    unlockSkillIndex: -1
+    baseHp: 0
+    baseMp: 0
+    baseAtk: 0
+    baseAtkPct: 0
+    baseDef: 0
+    baseAcc: 0
+    baseEva: 0
+    baseCritPct: 0
+    baseMoveSpeedPct: 0
+    foodHpPerTick: 0
+    foodMpPerTick: 0
+    foodDurationSeconds: 0
+    potionRestorePct: 0
+    icon: {fileID: 21300000, guid: 440ea5d428058c744831f3eed6b3d2bd, type: 3}

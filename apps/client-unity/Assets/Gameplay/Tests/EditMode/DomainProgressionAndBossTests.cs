@@ -40,15 +40,51 @@ namespace HuyenLo.Gameplay.Domain.Tests
             Assert.AreEqual(0, ProgressionCurve.ComputeMobExp(10, 10, isDummy: true, isLinhBien: false, isBoss: false));
             Assert.AreEqual(0, ProgressionCurve.ComputeMobExp(15, 4, isDummy: false, isLinhBien: false, isBoss: false));
             Assert.AreEqual(0, ProgressionCurve.ComputeMobExp(2, 13, isDummy: false, isLinhBien: true, isBoss: false));
+            Assert.AreEqual(0, ProgressionCurve.ComputeMobExp(8, 12, isDummy: false, isLinhBien: false, isBoss: false), "|8 - 12| == 4 must yield 0 EXP");
+            Assert.Greater(ProgressionCurve.ComputeMobExp(8, 11, isDummy: false, isLinhBien: false, isBoss: false), 0, "|8 - 11| == 3 must remain eligible");
 
             int normalLv8 = ProgressionCurve.ComputeMobExp(8, 8, isDummy: false, isLinhBien: false, isBoss: false);
-            int linhLv8 = ProgressionCurve.ComputeMobExp(8, 18, isDummy: false, isLinhBien: true, isBoss: false);
-            int bossLv20 = ProgressionCurve.ComputeMobExp(20, 10, isDummy: false, isLinhBien: false, isBoss: true);
-            int normalLv20 = ProgressionCurve.ComputeMobExp(20, 20, isDummy: false, isLinhBien: false, isBoss: false);
+            int linhLv8 = ProgressionCurve.ComputeMobExp(8, 11, isDummy: false, isLinhBien: true, isBoss: false);
+            int bossLv20 = ProgressionCurve.ComputeMobExp(20, 20, isDummy: false, isLinhBien: false, isBoss: true);
+            int normalLv20AtCap = ProgressionCurve.ComputeMobExp(20, 20, isDummy: false, isLinhBien: false, isBoss: false);
 
             Assert.AreEqual(38, normalLv8); // round(10 + 20 + 7.68) = 38
             Assert.AreEqual(normalLv8 * 3, linhLv8);
-            Assert.AreEqual(normalLv20 * 6, bossLv20);
+            Assert.AreEqual(0, bossLv20, "Boss must grant 0 direct EXP");
+            Assert.AreEqual(0, normalLv20AtCap, "Lv 20 cap grants 0 regular EXP");
+        }
+
+        [Test]
+        public void ComputeMobGoldAndMultiRecipientDistributionEnforceDeltaAndNoRedistribution()
+        {
+            Assert.AreEqual(0, ProgressionCurve.ComputeMobGold(10, 10, isDummy: true, isLinhBien: false, isBoss: false));
+            Assert.AreEqual(0, ProgressionCurve.ComputeMobGold(20, 20, isDummy: false, isLinhBien: false, isBoss: true));
+            Assert.AreEqual(0, ProgressionCurve.ComputeMobGold(8, 12, isDummy: false, isLinhBien: false, isBoss: false));
+
+            int soloGold = ProgressionCurve.ComputeMobGold(10, 10, isDummy: false, isLinhBien: false, isBoss: false);
+            int linhGold = ProgressionCurve.ComputeMobGold(10, 10, isDummy: false, isLinhBien: true, isBoss: false);
+            int lv20Gold = ProgressionCurve.ComputeMobGold(20, 20, isDummy: false, isLinhBien: false, isBoss: false);
+            Assert.Greater(soloGold, 0);
+            Assert.AreEqual(soloGold * 3, linhGold);
+            Assert.Greater(lv20Gold, 0, "Lv 20 still earns Gold from Lv 17-20 mobs");
+
+            var mobPos = new Vector2(10f, 2f);
+            var participants = new[]
+            {
+                new ProgressionCurve.MobRewardParticipant(1, 10, 60f, 100f, new Vector2(12f, 2f), sameMap: true, isAlive: true, isConnected: true, secondsSinceLastDamage: 1f),
+                new ProgressionCurve.MobRewardParticipant(2, 10, 20f, 100f, new Vector2(22f, 2f), sameMap: true, isAlive: true, isConnected: true, secondsSinceLastDamage: 1f), // >8u disqualified
+                new ProgressionCurve.MobRewardParticipant(3, 15, 20f, 100f, new Vector2(11f, 2f), sameMap: true, isAlive: true, isConnected: true, secondsSinceLastDamage: 1f), // delta 5 disqualified
+            };
+            var grants = new List<ProgressionCurve.MobRewardGrant>();
+            ProgressionCurve.DistributeMobRewards(10, isDummy: false, isLinhBien: false, isBoss: false, mobPos, participants, grants);
+
+            Assert.AreEqual(1, grants.Count);
+            Assert.AreEqual(1, grants[0].ActorId);
+            // Must receive 60% share ONLY, NOT 100% (disqualified shares are never redistributed)
+            int fullExp = ProgressionCurve.ComputeMobExp(10, 10, false, false, false, 1f);
+            Assert.AreEqual(ProgressionCurve.ComputeMobExp(10, 10, false, false, false, 0.6f), grants[0].Exp);
+            Assert.Less(grants[0].Exp, fullExp);
+            Assert.AreEqual(ProgressionCurve.ComputeMobGold(10, 10, false, false, false, 0.6f), grants[0].Gold);
         }
 
         [Test]
@@ -187,7 +223,7 @@ namespace HuyenLo.Gameplay.Domain.Tests
         [Test]
         public void BossSelectsPatternsByPriorityWithTelegraphsAndCuongMachAcceleratesFutureCadenceOnly()
         {
-            var boss = new BossEncounterState(new Vector2(124f, 3f), maxHp: 1000, baseAttack: 160);
+            var boss = new BossEncounterState(new Vector2(124f, 3f), maxHp: 1000, baseAttack: 160, basicAttacksBetweenSkills: 0);
             var players = new[]
             {
                 new BossParticipantSnapshot { PlayerId = "p1", Position = new Vector2(121f, 3f), IsAlive = true, IsConnected = true }
@@ -233,6 +269,57 @@ namespace HuyenLo.Gameplay.Domain.Tests
             float waitAfterResolve = boss.ActionWaitRemaining;
             boss.Step(0.20f, players, out _);
             Assert.AreEqual(waitAfterResolve - 0.15f, boss.ActionWaitRemaining, 0.001f);
+        }
+
+        [Test]
+        public void BossPacesSpecialSkillsBetweenNormalBasicAttacks()
+        {
+            var boss = new BossEncounterState(new Vector2(124f, 3f), maxHp: 32000, baseAttack: 160);
+            var players = new[]
+            {
+                new BossParticipantSnapshot { PlayerId = "p1", Position = new Vector2(122f, 3f), IsAlive = true, IsConnected = true }
+            };
+
+            var started = new List<BossPattern>();
+            for (int i = 0; i < 95; i++)
+            {
+                boss.Step(0.2f, players, out var ev);
+                if (ev.StartedAction)
+                    started.Add(ev.StartedPattern);
+            }
+
+            Assert.GreaterOrEqual(started.Count, 9);
+            Assert.AreEqual(BossPattern.Basic, started[0]);
+            Assert.AreEqual(BossPattern.Basic, started[1]);
+            Assert.AreEqual(BossPattern.DiaChan, started[2]);
+            Assert.AreEqual(BossPattern.Basic, started[3]);
+            Assert.AreEqual(BossPattern.Basic, started[4]);
+            Assert.AreEqual(BossPattern.NhamThachRoi, started[5]);
+            Assert.AreEqual(BossPattern.Basic, started[6]);
+            Assert.AreEqual(BossPattern.Basic, started[7]);
+            Assert.AreEqual(BossPattern.NhamTrao, started[8]);
+        }
+
+        [Test]
+        public void BossUsesRangedSpecialPatternsWhenTargetKitesOutsideMeleeRange()
+        {
+            var boss = new BossEncounterState(new Vector2(124f, 3f), maxHp: 32000, baseAttack: 160);
+            var players = new[]
+            {
+                new BossParticipantSnapshot { PlayerId = "archer", Position = new Vector2(118.5f, 3f), IsAlive = true, IsConnected = true }
+            };
+
+            // Outside melee range (allowMeleeStart: false), within DiaChan range (allowDiaChanStart: true) -> DiaChan starts immediately.
+            boss.Step(0.1f, players, out var ev1, allowMeleeStart: false, allowDiaChanStart: true);
+            Assert.IsTrue(ev1.StartedAction);
+            Assert.AreEqual(BossPattern.DiaChan, ev1.StartedPattern);
+
+            // Resolve DiaChan (1.0s) and wait ActionWaitRemaining (1.8s), now target kited even farther (allowDiaChanStart: false) -> NhamThachRoi.
+            boss.Step(1.05f, players, out _, allowMeleeStart: false, allowDiaChanStart: false);
+            boss.Step(0.90f, players, out var ev2, allowMeleeStart: false, allowDiaChanStart: false);
+            Assert.IsTrue(ev2.StartedAction);
+            Assert.AreEqual(BossPattern.NhamThachRoi, ev2.StartedPattern);
+            Assert.AreEqual(3, boss.ActiveAction.RockZoneCount);
         }
     }
 }

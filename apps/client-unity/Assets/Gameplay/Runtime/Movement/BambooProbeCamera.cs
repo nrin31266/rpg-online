@@ -51,6 +51,36 @@ namespace HuyenLo.Probes
             shakeDuration = Mathf.Max(shakeDuration, shakeRemaining);
         }
 
+        public void SnapAfterTeleport(Vector2 newPosition)
+        {
+            if (composer == null) composer = GetComponent<CinemachinePositionComposer>();
+            if (owner == null || outputCamera == null || composer == null)
+            {
+                initialized = false;
+                return;
+            }
+            float span = outputCamera.orthographicSize * outputCamera.aspect / Mathf.Max(1f, viewportDivisor);
+            ResetLookAheadState(newPosition, span);
+        }
+
+        private void ResetLookAheadState(Vector2 position, float span)
+        {
+            initialized = true;
+            lastOwnerPosition = position;
+            confirmedFacing = owner != null && owner.Facing < 0 ? -1 : 1;
+            currentOffsetX = confirmedFacing * span;
+            offsetVelocity = 0f;
+            facingHoldTime = 0f;
+            currentOffsetY = 0f;
+            offsetVelocityY = 0f;
+            shakeAmplitude = 0f;
+            shakeDuration = 0f;
+            shakeRemaining = 0f;
+            shakeOffset = Vector2.zero;
+            if (composer != null)
+                composer.TargetOffset = new Vector3(currentOffsetX, baseOffsetY, composer.TargetOffset.z);
+        }
+
         private void Awake()
         {
             composer = GetComponent<CinemachinePositionComposer>();
@@ -65,19 +95,7 @@ namespace HuyenLo.Probes
 
             if (!initialized || Vector2.Distance(owner.Position, lastOwnerPosition) > 4f)
             {
-                initialized = true;
-                lastOwnerPosition = owner.Position;
-                confirmedFacing = owner.Facing >= 0 ? 1 : -1;
-                currentOffsetX = confirmedFacing * span;
-                offsetVelocity = 0f;
-                facingHoldTime = 0f;
-                currentOffsetY = 0f;
-                offsetVelocityY = 0f;
-                shakeAmplitude = 0f;
-                shakeDuration = 0f;
-                shakeRemaining = 0f;
-                shakeOffset = Vector2.zero;
-                composer.TargetOffset = new Vector3(currentOffsetX, baseOffsetY, composer.TargetOffset.z);
+                ResetLookAheadState(owner.Position, span);
                 return;
             }
             lastOwnerPosition = owner.Position;
