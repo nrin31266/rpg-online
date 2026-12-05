@@ -74,12 +74,37 @@ namespace HuyenLo.ProbeTests
             var kimLong = economy.Catalog.Get("arm_3_kim_long");
             Assert.IsNotNull(kimLong);
             var itemStats = EquipmentStatEvaluator.EvaluateItem(kimLong, ItemRarity.Rare, 8);
-            Assert.AreEqual(497.544f, itemStats.hp, 0.001f);
-            Assert.AreEqual(177.0624f, itemStats.mp, 0.001f);
-            Assert.AreEqual(50.2656f, itemStats.def, 0.001f);
+            Assert.AreEqual(621.296f, itemStats.hp, 0.001f);
+            Assert.AreEqual(229.4016f, itemStats.mp, 0.001f);
+            Assert.AreEqual(89.3504f, itemStats.def, 0.001f);
             Assert.AreEqual(6f, itemStats.moveSpeedPct, 0.001f);
             Assert.IsTrue(itemStats.tinhHoa1Unlocked);
             Assert.IsTrue(itemStats.tinhHoa2Unlocked);
+
+            foreach (int playerClass in new[] { 1, 2 })
+            {
+                var bestSet = economy.Catalog.items.Where(item => item.IsEquipment && item.tier == 3 &&
+                    EnhancementRules.MatchesClass(item.classGate, playerClass))
+                    .ToDictionary(item => item.equipSlot, item => new ItemInstance
+                    {
+                        templateId = item.id, rarity = ItemRarity.Epic, enhanceLevel = 8, quantity = 1
+                    });
+                Assert.AreEqual(6, bestSet.Count);
+                var fullStats = EquipmentStatEvaluator.EvaluateCharacter(20, playerClass, 5, default, bestSet, economy.Catalog);
+                Assert.AreEqual(playerClass == 1 ? 0.615f : 0.60f, fullStats.CritChance, 0.0001f);
+                foreach (var gear in bestSet.Values)
+                {
+                    var def = economy.Catalog.Get(gear.templateId);
+                    for (int level = 1; level <= 8; level++)
+                    {
+                        var previous = EquipmentStatEvaluator.EvaluateItem(def, gear.rarity, level - 1);
+                        var next = EquipmentStatEvaluator.EvaluateItem(def, gear.rarity, level);
+                        Assert.Greater(next.hp, previous.hp, def.id + " at +" + level);
+                        Assert.AreEqual(level >= 4, next.tinhHoa1Unlocked);
+                        Assert.AreEqual(level == 8, next.tinhHoa2Unlocked);
+                    }
+                }
+            }
 
             var emptyEquip = new System.Collections.Generic.Dictionary<EquipmentSlot, ItemInstance>();
             var rawBase = EquipmentStatEvaluator.EvaluateCharacter(20, 0, 0, default, emptyEquip, economy.Catalog);

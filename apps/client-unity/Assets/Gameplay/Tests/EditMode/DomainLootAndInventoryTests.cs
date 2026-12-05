@@ -113,6 +113,19 @@ namespace HuyenLo.Gameplay.Domain.Tests
         }
 
         [Test]
+        public void GroundLoot_AutoOwnershipAndLandingFilterKeepsSharedLootEligible()
+        {
+            var container = new GroundLootContainer();
+            var foreign = container.SpawnDrop("foreign", 1, 0, 2, new Vector2(0.1f, 0f), 0f);
+            var own = container.SpawnDrop("owned", 1, 0, 1, new Vector2(0.5f, 0f), 0f);
+            container.SpawnDrop("airborne", 1, 0, 1, new Vector2(0.05f, 0f), 20.9f);
+
+            Assert.AreSame(foreign, container.FindNearestPickupable(1, Vector2.zero, 1.5f, 21f, minimumAge: 0.46f));
+            Assert.AreSame(own, container.FindNearestPickupable(1, Vector2.zero, 1.5f, 21f,
+                minimumAge: 0.46f, ownerOnly: true));
+        }
+
+        [Test]
         public void GroundLoot_QuestItem_StaysLockedToOwnerUntilDespawn()
         {
             var container = new GroundLootContainer();

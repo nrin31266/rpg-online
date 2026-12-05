@@ -69,7 +69,7 @@ namespace HuyenLo.Gameplay.Domain.Tests
             // Q4: Collect 5 q_nam_suong -> Lv4 + 50 Gold + arm_1_hac_giap (guaranteed quest armor reward)
             Assert.IsTrue(q.TryAcceptQuest("Q4", 3, 0, out _));
             q.OnItemCollected("q_nam_suong", 5);
-            Assert.AreEqual(NpcQuestMarker.TurnInQuestion, q.GetNpcMarker("BachLuyen", 3, 0));
+            Assert.AreEqual(NpcQuestMarker.TurnInQuestion, q.GetNpcMarker("YenThao", 3, 0));
             Assert.IsTrue(q.TryTurnInQuest("Q4", 0, out var r4, out _));
             Assert.AreEqual(4, r4.catchUpTargetLevel);
             Assert.AreEqual(50, r4.gold);
@@ -171,8 +171,8 @@ namespace HuyenLo.Gameplay.Domain.Tests
             Assert.AreEqual("wpn_cung_3_tru_ta", r11.classRewardBowItemId);
 
             // Q12: Enter CoAnCamDia -> 10 arena-218 -> arena-141 Boss -> 1000 Gold
-            Assert.AreEqual(QuestState.Locked, q.GetQuestState("Q12", 19));
-            Assert.IsTrue(q.TryAcceptQuest("Q12", 20, 2, out _));
+            Assert.AreEqual(QuestState.Locked, q.GetQuestState("Q12", 16));
+            Assert.IsTrue(q.TryAcceptQuest("Q12", 17, 2, out _));
             q.OnAreaEntered("CoAnCamDia");
             for (int i = 0; i < 10; i++) q.OnMobKilled("arena-218", false, false);
             q.OnMobKilled("arena-141", false, isBoss: true);
@@ -205,16 +205,16 @@ namespace HuyenLo.Gameplay.Domain.Tests
             Assert.AreEqual(QuestNpcMenuOptionKind.TurnInQuest, options[0].Kind);
             Assert.AreEqual("Q3", options[0].QuestId);
 
-            // Turn in Q3 -> Q4 becomes Available at BachLuyen; Q5 stays Locked
+            // Turn in Q3 -> Q4 becomes Available at YenThao; Q5 stays Locked
             Assert.IsTrue(q.TryTurnInQuest("Q3", 0, out _, out _));
-            options = q.GetNpcQuestMenuOptions("BachLuyen", 3, 0);
+            options = q.GetNpcQuestMenuOptions("YenThao", 3, 0);
             Assert.AreEqual(QuestNpcMenuOptionKind.AcceptQuest, options[0].Kind);
             Assert.AreEqual("Q4", options[0].QuestId);
 
-            // Collect Q4 -> TurnInQuest at BachLuyen; Accept Q5 + equip armor -> BuyFood QuestAction appears at YenThao
+            // Collect Q4 -> TurnInQuest at YenThao; Accept Q5 + equip armor -> BuyFood QuestAction appears at YenThao
             Assert.IsTrue(q.TryAcceptQuest("Q4", 3, 0, out _));
             q.OnItemCollected("q_nam_suong", 5);
-            options = q.GetNpcQuestMenuOptions("BachLuyen", 3, 0);
+            options = q.GetNpcQuestMenuOptions("YenThao", 3, 0);
             Assert.AreEqual(QuestNpcMenuOptionKind.TurnInQuest, options[0].Kind);
             Assert.AreEqual("Q4", options[0].QuestId);
             Assert.IsTrue(q.TryTurnInQuest("Q4", 0, out _, out _));

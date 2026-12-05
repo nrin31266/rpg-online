@@ -369,16 +369,17 @@ namespace HuyenLo.Probes.Economy
             if (combat == null) return Fail("Thiếu CombatSession");
             if (combat.PlayerClass == newClass) return Ok("Đang ở phái này");
 
-            if (equipped.TryGetValue(EquipmentSlot.Weapon, out var weapon) && weapon != null)
+            bool mustUnequip = equipped.TryGetValue(EquipmentSlot.Weapon, out var weapon) && weapon != null &&
+                catalog.Get(weapon.templateId) is { } weaponDef && !EnhancementRules.MatchesClass(weaponDef.classGate, newClass);
+            if (mustUnequip && Bag.EmptySlots < 1)
+                return Fail("Hành trang đầy, cần một ô trống để tháo vũ khí trước khi đổi phái");
+            if (TryGetComponent<HuyenLo.Probes.Simulation.QuestSession>(out var quests) &&
+                !quests.CanGrantIntroClassSupplies(newClass, mustUnequip ? 1 : 0, out string reason))
+                return Fail(reason);
+            if (mustUnequip)
             {
-                var def = catalog.Get(weapon.templateId);
-                if (def != null && !EnhancementRules.MatchesClass(def.classGate, newClass))
-                {
-                    if (Bag.EmptySlots < 1)
-                        return Fail($"Hành trang đầy ({Bag.UsedSlots}/{Bag.Capacity}), cần 1 ô trống để tháo {def.displayName} trước khi đổi phái");
-                    equipped.Remove(EquipmentSlot.Weapon);
-                    Bag.TryAddExistingUnique(weapon);
-                }
+                equipped.Remove(EquipmentSlot.Weapon);
+                Bag.TryAddExistingUnique(weapon);
             }
 
             bool wasNovice = combat.PlayerClass == 0;
@@ -1098,6 +1099,47 @@ namespace HuyenLo.Probes.Economy
             ResolveUiRouter()?.ShowToast(true, $"Nhận <b>+{amount:N0} Vàng</b>", UI.ToastCategory.Loot);
         }
 
+        private static ItemBinding QuestRewardBinding(ItemDefinition def)
+            => def.category == ItemCategory.QuestItem ? ItemBinding.QuestBound
+                : def.id == "wpn_khuyet_nhan_kiem" ? ItemBinding.TutorialStarter : ItemBinding.None;
+
+        internal bool CanExchangeQuestItems(
+            IReadOnlyList<(string id, int quantity)> grants, out string reason,
+            IReadOnlyList<(string id, int quantity)> consumes = null, int reservedSlots = 0)
+        {
+            EnsureInitialized();
+            reason = "";
+            if (grants.Count == 0 && consumes == null && reservedSlots == 0) return true;
+
+            var preview = Bag.CreatePreview();
+            if (consumes != null)
+            {
+                foreach (var item in consumes)
+                {
+                    if (preview.TryRemoveTemplateQuantity(item.id, item.quantity)) continue;
+                    string name = catalog?.Get(item.id)?.displayName ?? item.id;
+                    reason = $"Cần đủ {item.quantity} {name} trong hành trang";
+                    return false;
+                }
+            }
+            foreach (var item in grants)
+            {
+                var def = catalog?.Get(item.id);
+                if (def == null)
+                {
+                    reason = $"Thiếu định nghĩa vật phẩm {item.id}";
+                    return false;
+                }
+                if (preview.TryAdd(def, item.quantity, out _, def.defaultRarity, 0, QuestRewardBinding(def))) continue;
+                reason = $"Hãy dọn hành trang để nhận đủ vật phẩm nhiệm vụ, còn thiếu chỗ cho {def.displayName}";
+                return false;
+            }
+            if (preview.EmptySlots >= reservedSlots) return true;
+
+            reason = "Hãy dọn thêm chỗ cho vũ khí đang đeo và bộ trang bị nhập môn";
+            return false;
+        }
+
         public void GrantQuestReward(int exp, long gold, string itemId, int itemQty, Vector2 worldPos, string sourceNpcName = null)
         {
             EnsureInitialized();
@@ -1117,11 +1159,7 @@ namespace HuyenLo.Probes.Economy
                 var def = catalog != null ? catalog.Get(itemId) : null;
                 if (def != null)
                 {
-                    ItemBinding binding = def.category == ItemCategory.QuestItem
-                        ? ItemBinding.QuestBound
-                        : def.id == "wpn_khuyet_nhan_kiem"
-                            ? ItemBinding.TutorialStarter
-                            : ItemBinding.None;
+                    ItemBinding binding = QuestRewardBinding(def);
                     var sim = Bag.SimulateAdd(def, itemQty, def.defaultRarity, 0, binding);
                     if (sim.ok)
                     {

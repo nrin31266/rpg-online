@@ -1091,16 +1091,6 @@
       "linhBien": false
     },
     {
-      "name": "CA_DaoVeVault",
-      "mobTemplateId": 7,
-      "count": 5,
-      "minX": 3.5,
-      "maxX": 17.5,
-      "y": 5.25,
-      "fixedAppearance": false,
-      "linhBien": false
-    },
-    {
       "name": "HT_Boss",
       "mobTemplateId": 8,
       "count": 1,

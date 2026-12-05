@@ -915,6 +915,7 @@ namespace HuyenLo.Probes.UI
                 else
                 {
                     ClearDropFocus();
+                    return true;
                 }
             }
 
@@ -1535,7 +1536,8 @@ namespace HuyenLo.Probes.UI
                 return;
             }
 
-            if (combat == null || !combat.enabled || !combat.CombatEnabled || HasBlockingModal || economy == null) return;
+            if (combat == null || !combat.enabled || !combat.CombatEnabled || combat.PlayerHP <= 0 ||
+                HasBlockingModal || economy == null) return;
 
             // Validate active explicit/auto drop or interactable focus before evaluating auto acquisition.
             if (FocusedDropId >= 0)
@@ -1602,18 +1604,40 @@ namespace HuyenLo.Probes.UI
                 }
             }
 
-            bool hasAutoMob = combat.TryGetNearestAutoMob(out int nearestMob, out float mobDist);
+            var lootSession = LootSession;
+            var ownedDrop = lootSession != null ? lootSession.FindNearestInteractable(pPos, ownerOnly: true) : null;
+            float effectiveMobDist = float.MaxValue;
+            int nextMob = -1;
+            if (ownedDrop != null || nearestNpc >= 0 || FocusedDropId >= 0)
+            {
+                if (combat.Focus >= 0)
+                    effectiveMobDist = Vector2.Distance(pPos, combat.Mobs[combat.Focus].position);
+                else if (combat.TryGetNearestAutoMob(out nextMob, out _))
+                    effectiveMobDist = Vector2.Distance(pPos, combat.Mobs[nextMob].position);
+            }
+
+            if (ownedDrop != null)
+            {
+                float dropDist = Vector2.Distance(pPos, ownedDrop.Position);
+                if (dropDist < effectiveMobDist && dropDist <= npcDist)
+                {
+                    if (FocusedDropId != ownedDrop.DropId)
+                    {
+                        combat.ReleaseAutoFocusForWorldTarget();
+                        FocusDrop(ownedDrop.DropId, explicitFocus: false);
+                    }
+                    return;
+                }
+            }
+
             if (nearestNpc >= 0)
             {
-                float effectiveMobDist = combat.Focus >= 0 && combat.Mobs != null && combat.Focus < combat.Mobs.Length && combat.Mobs[combat.Focus].hp > 0
-                    ? Vector2.Distance(pPos, combat.Mobs[combat.Focus].position)
-                    : (hasAutoMob ? mobDist : float.MaxValue);
                 if (npcDist + 0.25f < effectiveMobDist)
                 {
-                    combat.ReleaseAutoFocusForNpc();
+                    combat.ReleaseAutoFocusForWorldTarget();
                     FocusedNpcIndex = nearestNpc;
                     npcFocusExplicit = false;
-                    combat.SetNpcFocusActive(true);
+                    combat.SetWorldFocusActive(true);
                     ClearDropFocus();
                     ClearInteractableFocus();
                     return;
@@ -1623,7 +1647,13 @@ namespace HuyenLo.Probes.UI
             if (FocusedNpcIndex >= 0 && !npcFocusExplicit)
                 ClearNpcFocus();
 
-            // Only focus ground loot / world interactables automatically when neither Mob nor NPC is in focus.
+            if (FocusedDropId >= 0 && nextMob >= 0 && combat.AcquireMode == BambooProbeCombatSession.FocusAcquireMode.AutoProximity)
+            {
+                ClearDropFocus();
+                combat.Select(nextMob, BambooProbeCombatSession.FocusMode.Auto);
+            }
+
+            // Shared loot and landmarks are fallback targets.
             if (combat.Focus >= 0 || FocusedNpcIndex >= 0)
             {
                 ClearDropFocus();
@@ -1631,12 +1661,10 @@ namespace HuyenLo.Probes.UI
                 return;
             }
 
-            var nearestDrop = LootSession != null ? LootSession.FindNearestInteractable(pPos) : null;
+            var nearestDrop = lootSession != null ? lootSession.FindNearestInteractable(pPos) : null;
             if (nearestDrop != null)
             {
-                FocusedDropId = nearestDrop.DropId;
-                dropFocusExplicit = false;
-                ClearInteractableFocus();
+                FocusDrop(nearestDrop.DropId, explicitFocus: false);
                 return;
             }
 
@@ -1821,7 +1849,7 @@ namespace HuyenLo.Probes.UI
                 ClearInteractableFocus();
                 combat?.CancelPending();
                 combat?.ClearFocus();
-                if (combat != null) combat.SetNpcFocusActive(true);
+                if (combat != null) combat.SetWorldFocusActive(true);
             }
         }
 
@@ -1843,10 +1871,8 @@ namespace HuyenLo.Probes.UI
             ClearInteractableFocus();
             ClearNpcFocus();
             if (explicitFocus)
-            {
-                combat?.CancelPending();
                 combat?.ClearFocus();
-            }
+            combat?.SetWorldFocusActive(true);
         }
 
         public void FocusInteractable(string id) => FocusInteractable(id, explicitFocus: true);
@@ -1884,15 +1910,17 @@ namespace HuyenLo.Probes.UI
                 CancelWorldApproach(clearMotorMove: true);
             FocusedNpcIndex = -1;
             npcFocusExplicit = false;
-            if (combat != null) combat.SetNpcFocusActive(false);
+            combat?.SetWorldFocusActive(FocusedDropId >= 0);
         }
 
         public void ClearDropFocus()
         {
             if (pendingApproachKind == WorldApproachKind.Drop)
                 CancelWorldApproach(clearMotorMove: true);
+            if (FocusedDropId < 0) return;
             FocusedDropId = -1;
             dropFocusExplicit = false;
+            combat?.SetWorldFocusActive(FocusedNpcIndex >= 0);
         }
 
         public void ClearInteractableFocus()
@@ -2047,8 +2075,8 @@ namespace HuyenLo.Probes.UI
             FocusedNpcIndex = idx;
             npcFocusExplicit = keepPinned;
             combat?.CancelPending();
-            combat?.ReleaseAutoFocusForNpc();
-            if (combat != null) combat.SetNpcFocusActive(true);
+            combat?.ReleaseAutoFocusForWorldTarget();
+            if (combat != null) combat.SetWorldFocusActive(true);
 
             FacePairForNpcInteraction(FocusedNpcIndex);
             modalStack.Clear();

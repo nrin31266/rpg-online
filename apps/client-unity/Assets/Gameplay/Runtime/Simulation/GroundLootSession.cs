@@ -167,27 +167,9 @@ namespace HuyenLo.Probes.Simulation
 
         public bool IsDropLanded(long dropId) => IsDropLanded(Container.GetByDropId(dropId));
 
-        public GroundDropEntry FindNearestInteractable(Vector2 pos)
-        {
-            GroundDropEntry best = null;
-            float bestDistSq = float.MaxValue;
-            int actorLv = combat != null ? combat.PlayerLevel : 0;
-            var entries = Container.Entries;
-            for (int i = 0; i < entries.Count; i++)
-            {
-                var entry = entries[i];
-                if (!IsDropLanded(entry)) continue;
-                if (!Container.CanPickup(entry.DropId, LocalPlayerActorId, pos, CurrentTime, out _, IsPlayerDead, actorLv))
-                    continue;
-                float distSq = (entry.Position - pos).sqrMagnitude;
-                if (distSq < bestDistSq)
-                {
-                    bestDistSq = distSq;
-                    best = entry;
-                }
-            }
-            return best;
-        }
+        public GroundDropEntry FindNearestInteractable(Vector2 pos, bool ownerOnly = false)
+            => Container.FindNearestPickupable(LocalPlayerActorId, pos, Container.PickupRange, CurrentTime,
+                IsPlayerDead, combat != null ? combat.PlayerLevel : 0, DropLandDelaySeconds, ownerOnly);
 
         public bool TryPickupNearest(out string message)
         {

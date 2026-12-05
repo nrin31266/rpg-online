@@ -316,7 +316,7 @@ namespace HuyenLo.Probes
             bool airborneHold = motor != null && !motor.Grounded && focus >= 0 && AutoTargetRetained(focus);
             bool keepCurrent = focus >= 0 && (airborneHold || candidateInside[focus] || (KeepTargetInPack && AutoTargetRetained(focus)));
             bool handoff = Selection == FocusMode.Auto && focus >= 0 && !keepCurrent && !PlayerActing && !Pending;
-            bool allowPassiveAuto = !npcFocusActive && AcquireMode == FocusAcquireMode.AutoProximity && focus < 0 && (entered || Selection == FocusMode.Auto);
+            bool allowPassiveAuto = !worldFocusActive && AcquireMode == FocusAcquireMode.AutoProximity && focus < 0 && (entered || Selection == FocusMode.Auto);
             if(available && (handoff || allowPassiveAuto))
                 AcquireSkillFocus(selectedSkill);
             else if (handoff)
@@ -324,7 +324,7 @@ namespace HuyenLo.Probes
                 focus = -1;
                 CancelPending();
             }
-            else if (!KeepTargetInPack && motor != null && motor.Grounded && !npcFocusActive && Selection == FocusMode.Auto && focus >= 0 && !PlayerActing && !Pending && available && clock - lastAutoSwitchAt >= 0.35f)
+            else if (!KeepTargetInPack && motor != null && motor.Grounded && !worldFocusActive && Selection == FocusMode.Auto && focus >= 0 && !PlayerActing && !Pending && available && clock - lastAutoSwitchAt >= 0.35f)
             {
                 if (TryGetNearestAutoMob(out int nearestMob, out float nearestDist) && nearestMob != focus)
                 {

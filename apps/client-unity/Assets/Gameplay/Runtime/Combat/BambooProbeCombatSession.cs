@@ -125,6 +125,8 @@ namespace HuyenLo.Probes
             [NonSerialized] public float strikeX;
             [NonSerialized] public float flightRecoveryUntil;
             [NonSerialized] public float flightHoverUntil;
+            [NonSerialized] public BossEncounterState bossEncounter;
+            [NonSerialized] public float bossLeftAt = -1f;
             [NonSerialized] public float? groundApproachX;
             [NonSerialized] public string rangedReason;
             [NonSerialized] public MobElement element;
@@ -154,7 +156,7 @@ namespace HuyenLo.Probes
         public bool Invulnerable { get; set; }
         public FocusAcquireMode AcquireMode { get; set; } = FocusAcquireMode.AutoProximity;
         public bool KeepTargetInPack { get; set; } = true;
-        private bool npcFocusActive;
+        private bool worldFocusActive;
         private int bossMobIndex = -1;
         private readonly List<BossParticipantSnapshot> bossParticipants = new List<BossParticipantSnapshot>(1);
         private readonly Vector2[] bossRockZonesBuffer = new Vector2[3];
@@ -177,11 +179,11 @@ namespace HuyenLo.Probes
         public int BossAttackFacing { get; private set; } = -1;
         public bool IsBossCuongMachActive => BossEncounter != null && BossEncounter.CuongMachActive;
 
-        public void SetNpcFocusActive(bool active)
+        public void SetWorldFocusActive(bool active)
         {
-            if (npcFocusActive && !active && focus < 0)
+            if (worldFocusActive && !active && focus < 0)
                 Selection = FocusMode.Auto;
-            npcFocusActive = active;
+            worldFocusActive = active;
         }
         public bool CombatEnabled
         {
@@ -258,7 +260,7 @@ namespace HuyenLo.Probes
             // Script reload discards the explicitly nonserialized simulation state; restart this local fixture.
             if(definition!=null && mobs!=null && Array.Exists(mobs,m=>m.stats==null)) Awake();
         }
-        private void OnDisable() => npcFocusActive = false;
+        private void OnDisable() => worldFocusActive = false;
         private void OnDestroy() => SurfaceCache.Clear();
         private void FixedUpdate() => Step(Time.fixedDeltaTime);
         private void ResetCombatStatsAndPools()
@@ -362,17 +364,40 @@ namespace HuyenLo.Probes
             InitializeActiveMobs();
         }
 
-        public void SetActiveZoneMobs(Mob[] zoneMobs)
+        public void SetActiveZoneMobs(Mob[] zoneMobs, bool reset = false)
         {
             CancelPending();
             ClearFocus();
             actionTarget = -1;
             actionAt = -100f;
             lastAutoSwitchAt = -10f;
-            mobs = zoneMobs ?? Array.Empty<Mob>();
             if (motor != null) playerPrevious = playerCurrent = motor.Position;
-            ResizeSkillCandidates();
-            InitializeActiveMobs();
+            var next = zoneMobs ?? Array.Empty<Mob>();
+            bool changed = mobs != next;
+            if (changed)
+            {
+                foreach (var mob in mobs)
+                {
+                    if (mob.bossEncounter != null)
+                    {
+                        mob.bossEncounter.SuspendCombat();
+                        mob.bossLeftAt = clock;
+                        if (mob.hp > 0) mob.state = MobState.Idle;
+                    }
+                    else if (mob.state == MobState.Attack || mob.state == MobState.Recovery)
+                    {
+                        mob.flight = null;
+                        mob.diving = false;
+                        mob.state = MobState.Return;
+                    }
+                }
+                mobs = next;
+                ResizeSkillCandidates();
+            }
+            if (reset || Array.Exists(mobs, mob => mob.stats == null))
+                InitializeActiveMobs();
+            else if (changed)
+                BindActiveBoss();
         }
 
         private void RebuildMobStats(Mob m)
@@ -418,10 +443,6 @@ namespace HuyenLo.Probes
 
         private void InitializeActiveMobs()
         {
-            bossMobIndex = -1;
-            BossEncounter = null;
-            bossRecoveryUntil = 0f;
-            BossAttackFacing = -1;
             if (mobs == null) return;
             bool hasLinhBien = false;
             for (int i = 0; i < mobs.Length; i++)
@@ -449,7 +470,8 @@ namespace HuyenLo.Probes
                     }
                 }
                 RebuildMobStats(m);
-                if (m.view.Definition.boss) { bossMobIndex = i; BossEncounter = new BossEncounterState(m.home, m.stats.hp, m.stats.attack); }
+                m.bossEncounter = m.view.Definition.boss ? new BossEncounterState(m.home, m.stats.hp, m.stats.attack) : null;
+                m.bossLeftAt = -1f;
                 ClearStatuses(m);
                 m.previous = m.position = HomePosition(m); m.hp = m.stats.hp; m.life++;
                 RestPatrol(m); m.nextAttack = clock + .4f + i * .3f;
@@ -466,6 +488,24 @@ namespace HuyenLo.Probes
                 m.view.transform.position = m.position;
             }
             RandomizeMobElements();
+            BindActiveBoss();
+        }
+
+        private void BindActiveBoss()
+        {
+            bossMobIndex = Array.FindIndex(mobs, mob => mob.bossEncounter != null);
+            BossEncounter = bossMobIndex >= 0 ? mobs[bossMobIndex].bossEncounter : null;
+            BossAttackFacing = -1;
+            bossRecoveryUntil = 0f;
+            if (BossEncounter == null) return;
+
+            var boss = mobs[bossMobIndex];
+            if (boss.hp > 0 && boss.bossLeftAt >= 0f && boss.engaged)
+            {
+                BossEncounter.Step(clock - boss.bossLeftAt, Array.Empty<BossParticipantSnapshot>(), out var result);
+                if (result.DidReset) ApplyBossWipeReset(boss);
+            }
+            boss.bossLeftAt = -1f;
         }
 
         public void RandomizeMobElements(int? seed = null)
@@ -490,7 +530,7 @@ namespace HuyenLo.Probes
         }
         public void CancelPending() { bool hadPending = Pending; pendingTarget = -1; if (hadPending && motor != null) motor.SetMove(0); }
         public void ClearFocus() { focus = -1; Selection = FocusMode.None; CancelPending(); }
-        public void ReleaseAutoFocusForNpc()
+        public void ReleaseAutoFocusForWorldTarget()
         {
             if (Selection == FocusMode.Explicit) return;
             focus = -1;
@@ -727,21 +767,7 @@ namespace HuyenLo.Probes
                 allowDiaChanStart: inDiaChanRange || BossEncounter.ActiveAction.Active);
             if (bossEv.DidReset)
             {
-                BossEncounter.ClearResetPending();
-                bossRecoveryUntil = 0f;
-                if (boss.hp < boss.stats.hp || boss.engaged || boss.state != MobState.Idle)
-                {
-                    boss.hp = boss.stats.hp;
-                    boss.previous = boss.position = HomePosition(boss);
-                    boss.state = MobState.Idle;
-                    boss.engaged = false;
-                    boss.passiveOnly = false;
-                    boss.unreachableSince = -1;
-                    boss.nextAttack = clock + .5f;
-                    ClearStatuses(boss);
-                    RestPatrol(boss);
-                    if (focus == bossMobIndex) InvalidateFocus();
-                }
+                ApplyBossWipeReset(boss);
                 return;
             }
 
@@ -831,6 +857,23 @@ namespace HuyenLo.Probes
                         ApplyBossPatternDamage(boss, bossEv.ResolvedPowerMultiplier, BossAttackFacing);
                 }
             }
+        }
+
+        private void ApplyBossWipeReset(Mob boss)
+        {
+            BossEncounter.ClearResetPending();
+            bossRecoveryUntil = 0f;
+            if (boss.hp == boss.stats.hp && !boss.engaged && boss.state == MobState.Idle) return;
+            boss.hp = boss.stats.hp;
+            boss.previous = boss.position = HomePosition(boss);
+            boss.state = MobState.Idle;
+            boss.engaged = false;
+            boss.passiveOnly = false;
+            boss.unreachableSince = -1;
+            boss.nextAttack = clock + .5f;
+            ClearStatuses(boss);
+            RestPatrol(boss);
+            if (focus == bossMobIndex) InvalidateFocus();
         }
 
         private void ApplyBossPatternDamage(Mob boss, float powerMultiplier, int attackFacing)

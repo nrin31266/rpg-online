@@ -443,8 +443,8 @@ AnimationClip/Animator, a small SpriteSequence or simple data-driven player are 
 
 | Event/state | Resolver/dispatch |
 | --- | --- |
-| Valid combat focus | Sticky; item/NPC/landmark cannot steal it; no per-frame nearest sorting |
-| Invalid/dead combat focus while actor alive | Invalidate; select eligible combat, otherwise nearby eligible GroundItem → supported NPC soft-focus → contextual landmark → None. No auto cast/pickup. Exact geometry/order TUNABLE; dead observer acquisition remains OPEN |
+| Valid combat focus | Explicit combat focus stays selected. An owned, landed drop within pickup range takes priority over a farther automatic enemy while idle. |
+| Invalid/dead combat focus while actor alive | Resolve another enemy or a closer owned, landed drop. Without an enemy, resolve nearby eligible GroundItem → supported NPC soft-focus → contextual landmark → None. No automatic cast or pickup. Dead observer acquisition remains OPEN. |
 | GroundItem active | Small marker; PrimaryAction snapshots the exact item instance/generation into one PickupItem, never ExecuteSkill or a substituted nearest item |
 | Item expired/claimed/no rights/out of range/despawn/wrong generation | Invalidate and resolve next selection; an already-admitted item press cannot fallback-cast or pick another item |
 | Capacity failure | Retain valid item and missing-slot reason; 60/60 can succeed with a compatible stack. Full bag is not lost rights |
@@ -459,7 +459,7 @@ Client resolves concrete `ExecuteSkill(SkillId,target life)`, `PickupItem(itemId
 
 Modal/chat consumes its opening press without same-frame Confirm or leaked cast. Talk is an explicit option; only successful Talk emits NpcTalked. UI open/close/map/reset clears pending/capture; held keys do not create new presses. NPC action commit revalidates NPC/range/state, and current result provides disabled/capacity reasons.
 
-Valid explicit item focus resists auto enemy stealing; valid combat resists loot stealing. Auto noncombat stickiness/priority when a new enemy arrives is OPEN; re-resolve only on invalidation/explicit input is a recommendation to reduce flicker, with extra Tab/click as the tradeoff.
+An explicit item or enemy selection remains sticky. Auto-selection checks owned loot using the same eligibility and range as pickup. Shared or contributor-window loot remains eligible when there is no competing enemy. Measure the position of the automatically selected enemy and the drop from the same player position.
 
 Semantic actions: `Move`, `Jump`, `SelectSkillSlot1`, `SelectSkillSlot2`, `SelectSkillSlot3`, `PrimaryAction`, `CycleTarget(direction)`, `QuickHP`, `QuickMP`, `Food`, `Navigate`, `Confirm`, `Back`. [Combat](../01-design/combat-and-character.md#ux-art) locks Move ←/→, Jump ↑, select1/2/3. PrimaryAction/Potion/Food/menu physical keys remain OPEN; E/4–5/R/I are PROPOSAL/TUNABLE defaults.
 

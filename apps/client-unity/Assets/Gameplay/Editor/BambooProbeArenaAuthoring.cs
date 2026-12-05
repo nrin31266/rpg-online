@@ -657,7 +657,7 @@ namespace HuyenLo.Probes.Editor
                 MakeWall("MapWall_Right", eastInnerX + 0.25f);
             }
 
-            var bounds = NsoMapMatrixBuilder.CreateCameraBounds(map, 0f, 0f, 126f, 18f);
+            var bounds = NsoMapMatrixBuilder.CreateCameraBounds(map, 0f, 0f, 126f, ArenaMockZoneManager.StandardCameraBoundsHeight);
             AddMapEdgeWalls(map, 0.25f, 126f, 18f, wallMaterial);
             // Curated grounded village props along the Sandbox plaza (tucked -0.02u into grass turf)
             AddLandmarkPropToRoot(map, "Sandbox_Anvil", spVAnvil, 1.00f, 2.23f, -8, 1f, material);

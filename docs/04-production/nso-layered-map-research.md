@@ -39,7 +39,7 @@ Server `TileMap.loadMap` đọc cờ theo atlas và ô. `T_TOP` đánh dấu m�
    - `Trúc Ảnh Lâm` (`mock_trucanhlam`): **#135 Rừng Majo** (`110×15 = 82,50 u`, Atlas 2, giữ cụm cây tự nhiên Tây/Giữa + thay các thân khổng lồ bằng bụi trúc dày Atlas 2, 24 quái rải đều cả tuyến dưới, cầu `3,00 u` và tán cây cao `4,50..7,50 u`).
    - `Bạch Vân Nhai` (`mock_bachvannhai`): **#059 Mũi Hone** (`60×14 → đệm 1 hàng đáy thành 60×15 = 45,00 u`, Atlas 2, cổng ra Đông dời lên cửa đá tầng trên `6,00 u`, 25 quái rải đều ở thung lũng, các thềm vách và đủ cả 3 sàn treo dây `5,25 u` / `9,00 u`).
    - `Xích Nham Cốc` (`mock_xichnhamcoc`): **#096 Hang kỳ đà** (`51×15 = 38,25 u`, Atlas 3 Volcanic/Lava không tuyết, 22 quái phân bổ đều sạch dung nham/chông `T_DIE`).
-   - `Cổ Ấn Cấm Địa` (`mock_coancamdia`): **#097 Thiên Vương Động** (`30×30 → chèn thêm 1 hàng bedrock #111 ở đáy thành 30×31 = 22,50 u × 23,25 u`, Atlas 3 Volcanic/Lava không tuyết, đẩy toàn bộ hồ dung nham đáy lên hàng `rb=1` (`0,75..1,50 u`) để hiển thị trọn vẹn trong `CameraBounds`, 28 Đao Vệ rải khắp các tầng xuống + 1 Boss Huyền Nham Cự Thú ở cầu đá `2,25 u`).
+   - `Cổ Ấn Cấm Địa` (`mock_coancamdia`): **#097 Thiên Vương Động** (`30×30 → chèn thêm 1 hàng bedrock #111 ở đáy thành 30×31 = 22,50 u × 23,25 u`, Atlas 3 Volcanic/Lava không tuyết, đẩy toàn bộ hồ dung nham đáy lên hàng `rb=1` (`0,75..1,50 u`) để hiển thị trọn vẹn trong `CameraBounds`, 23 Đao Vệ rải khắp các tầng xuống + 1 Boss Huyền Nham Cự Thú ở cầu đá `2,25 u`).
 
 ## Quy chuẩn 4 Bộ Atlas Chống Rách Đường Viền (`tiles_padded.png`) & Tile Palette NSO (Atlas 3 Chỉ Dùng Lava/Hang — Không Tuyết)
 

@@ -187,9 +187,11 @@ namespace HuyenLo.Probes.Simulation
             if (matchedDef == null)
                 return false;
 
-            machine.OnNpcTalked(npcKey);
-            if (matchedStep != null && matchedStep.stepId == "Q11_S3")
-                GrantQ11RestoredSealsFromBachLuyen();
+            if (!TryCommitNpcTalk(matchedStep, npcKey, out string reason))
+            {
+                questSpeechLine = reason;
+                return true;
+            }
             var postState = machine.GetQuestState(matchedDef.id, level);
             if (postState == QuestState.ReadyToTurnIn)
                 audioPresenter?.PlayQuestComplete();
@@ -201,23 +203,35 @@ namespace HuyenLo.Probes.Simulation
             return true;
         }
 
-        private void GrantQ11RestoredSealsFromBachLuyen()
+        private bool TryCommitNpcTalk(QuestStepDefinition step, string npcKey, out string reason)
         {
-            if (economy == null) return;
-            Vector2 pos = combat != null ? (Vector2)combat.transform.position : Vector2.zero;
-            int matCount = economy.CountItem("q_nguyen_lieu_co_an");
-            if (matCount > 0)
-                economy.ConsumeQuestItem("q_nguyen_lieu_co_an", matCount);
-
-            string[] shardIds = { "q_manh_tran_an_1", "q_manh_tran_an_2", "q_manh_tran_an_3" };
-            for (int i = 0; i < shardIds.Length; i++)
+            reason = "";
+            if (step.stepId == "Q11_S3")
             {
-                int maskBit = 1 << i;
-                if ((machine.Q11PlacedSealsMask & maskBit) == 0 && economy.CountItem(shardIds[i]) == 0)
-                    economy.GrantQuestReward(0, 0, shardIds[i], 1, pos, "Bách Luyện");
+                if (economy == null)
+                {
+                    reason = "Không tìm thấy hành trang để rèn Trấn Ấn";
+                    return false;
+                }
+                var materials = new[] { (id: "q_nguyen_lieu_co_an", quantity: 3) };
+                var seals = new List<(string id, int quantity)>(3);
+                for (int i = 0; i < 3; i++)
+                {
+                    string id = $"q_manh_tran_an_{i + 1}";
+                    if ((machine.Q11PlacedSealsMask & (1 << i)) == 0 && economy.CountItem(id) == 0)
+                        seals.Add((id, 1));
+                }
+                if (!economy.CanExchangeQuestItems(seals, out reason, materials)) return false;
+
+                economy.ConsumeQuestItem(materials[0].id, materials[0].quantity);
+                Vector2 pos = combat != null ? (Vector2)combat.transform.position : Vector2.zero;
+                foreach (var seal in seals)
+                    economy.GrantQuestReward(0, 0, seal.id, seal.quantity, pos, "Bách Luyện");
+                feedbackFx?.PlayQuestSparkle(pos, combat != null ? combat.transform : null);
+                uiRouter?.ShowToast(true, "Bách Luyện đã rèn đủ 3 Mảnh Trấn Ấn.", UI.ToastCategory.Quest);
             }
-            feedbackFx?.PlayQuestSparkle(pos, combat != null ? combat.transform : null);
-            uiRouter?.ShowToast(true, "<b>Bách Luyện</b> đã rèn phục nguyên <b>3 Mảnh Trấn Ấn</b> vào hành trang!", UI.ToastCategory.Quest);
+            machine.OnNpcTalked(npcKey);
+            return true;
         }
 
         public string GetPostQuestActionSpeechHint(QuestNpcMenuOption option, NpcId contextNpc)
@@ -245,7 +259,7 @@ namespace HuyenLo.Probes.Simulation
                     if (def.id == "Q5")
                         return "Hãy mặc Hắc Giáp, dùng 120 Vàng lộ phí mua và ăn 1 phần thức ăn trước khi ra Sương Hoa Nguyên diệt 8 Sương Lang!";
                     if (def.id == "Q6")
-                        return "Hãy tới Thanh Trúc Viện thỉnh giáo cả Phong Du (Kiếm) và Diệp Lam (Cung) trước khi quyết định nhập môn.";
+                        return "Con đã tới Thanh Trúc Viện. Hãy thỉnh giáo cả Kiếm và Cung rồi hãy chọn phái mình muốn theo.";
                     if (def.id == "Q7")
                         return "Ta đã chuẩn bị nhẫn, Huyền Tinh Thạch và lộ phí cho con. Hãy cường hóa Thanh Phong Giới lên +1 rồi đeo vào tay!";
                     return $"[{def.id}] {def.title}: {s0.summary}.";
@@ -722,28 +736,36 @@ namespace HuyenLo.Probes.Simulation
             int playerClass = combat != null ? combat.PlayerClass : machine.SelectedClassId;
             Vector2 playerPos = combat != null ? (Vector2)combat.transform.position : Vector2.zero;
 
+            if (!useFallbackActionContext)
+            {
+                var options = machine.GetNpcQuestMenuOptions(ToQuestNpcKey(contextNpc), level, playerClass);
+                if (!options.Exists(current => current.Kind == option.Kind && current.QuestId == option.QuestId))
+                    return ActionResult.Fail("NPC này hiện không có thao tác nhiệm vụ đó");
+            }
+
             switch (option.Kind)
             {
                 case QuestNpcMenuOptionKind.AcceptQuest:
                 {
-                    if (!machine.TryAcceptQuest(option.QuestId, level, playerClass, out string reason))
+                    var supplies = GetMissingStartSupplies(option.QuestId);
+                    if (economy != null && !economy.CanExchangeQuestItems(supplies, out string reason))
                         return ActionResult.Fail(reason);
+                    if (!machine.TryAcceptQuest(option.QuestId, level, playerClass, out reason))
+                        return ActionResult.Fail(reason);
+                    foreach (var item in supplies)
+                        economy.GrantQuestReward(0, 0, item.id, item.quantity, playerPos, NpcDisplayName(ToQuestNpcKey(contextNpc)));
 
                     if (option.QuestId == "Q3" && economy != null)
                     {
                         var equipped = economy.GetEquipped(EquipmentSlot.Weapon);
                         if (equipped != null && equipped.templateId == "wpn_khuyet_nhan_kiem")
                             machine.OnItemEquipped("wpn_khuyet_nhan_kiem");
-                        else if (economy.CountItem("wpn_khuyet_nhan_kiem") == 0)
-                            economy.GrantQuestReward(0, 0, "wpn_khuyet_nhan_kiem", 1, playerPos, "Bách Luyện");
                     }
                     else if (option.QuestId == "Q5" && economy != null)
                     {
                         var equippedArmor = economy.GetEquipped(EquipmentSlot.Armor);
                         if (equippedArmor != null && equippedArmor.templateId == "arm_1_hac_giap")
                             machine.OnItemEquipped("arm_1_hac_giap");
-                        else if (economy.CountItem("arm_1_hac_giap") == 0)
-                            economy.GrantQuestReward(0, 0, "arm_1_hac_giap", 1, playerPos, "Yên Thảo");
                         if (!q5AdvanceGoldGranted)
                         {
                             q5AdvanceGoldGranted = true;
@@ -752,20 +774,16 @@ namespace HuyenLo.Probes.Simulation
                     }
                     else if (option.QuestId == "Q7" && economy != null)
                     {
-                        var equippedRing = economy.GetEquipped(EquipmentSlot.Ring);
-                        bool hasRing = (equippedRing != null && equippedRing.templateId == "ring_1_thanh_phong")
-                            || economy.CountItem("ring_1_thanh_phong") > 0;
-                        if (!hasRing)
-                            economy.GrantQuestReward(0, 0, "ring_1_thanh_phong", 1, playerPos, "Bách Luyện");
-                        if (economy.CountItem(EnhancementRules.EnhanceStoneTemplateId) < 1)
-                            economy.GrantQuestReward(0, 0, EnhancementRules.EnhanceStoneTemplateId, 1, playerPos, "Bách Luyện");
-                        if (!q7AdvanceGoldGranted && economy.Gold < 100)
+                        if (HasEnhancedTutorialRing(out bool equippedRing))
+                        {
+                            machine.OnActionTriggered("EnhanceRingPlus1");
+                            if (equippedRing) machine.OnItemEquipped("ring_1_thanh_phong");
+                        }
+                        else if (!q7AdvanceGoldGranted && economy.Gold < 100)
                         {
                             q7AdvanceGoldGranted = true;
                             economy.GrantQuestReward(0, 100 - economy.Gold, null, 0, playerPos, "Bách Luyện");
                         }
-                        if (equippedRing != null && equippedRing.enhanceLevel >= 1)
-                            machine.OnActionTriggered("EnhanceRingPlus1");
                     }
 
                     audioPresenter?.PlayUiClick();
@@ -776,85 +794,68 @@ namespace HuyenLo.Probes.Simulation
 
                 case QuestNpcMenuOptionKind.TurnInQuest:
                 {
-                    int levelBefore = combat != null ? combat.PlayerLevel : level;
-                    if (!machine.TryTurnInQuest(option.QuestId, playerClass, out var reward, out string reason))
-                        return ActionResult.Fail(reason);
-
+                    var def = QuestCatalog.Get(option.QuestId);
+                    var reward = def?.reward;
+                    int effectiveClass = machine.SelectedClassId != 0 ? machine.SelectedClassId : playerClass;
+                    var grants = new List<(string id, int quantity)>(4);
+                    var consumes = new List<(string id, int quantity)>();
                     int shownExp = 0;
                     long shownGold = 0;
-                    if (economy != null && reward != null)
+                    if (economy != null && reward != null && machine.GetQuestState(option.QuestId, level) == QuestState.ReadyToTurnIn)
                     {
-                        int expGrant = reward.exp;
+                        void AddReward(string id, int quantity)
+                        {
+                            if (!string.IsNullOrEmpty(id) && quantity > 0) grants.Add((id, quantity));
+                        }
+
+                        AddReward(effectiveClass == 1 ? reward.classRewardSwordItemId :
+                            effectiveClass == 2 ? reward.classRewardBowItemId : null, 1);
+                        if (reward.itemIds != null)
+                        {
+                            for (int i = 0; i < reward.itemIds.Length; i++)
+                                AddReward(reward.itemIds[i], reward.itemQuantities != null && i < reward.itemQuantities.Length
+                                    ? reward.itemQuantities[i] : 1);
+                        }
+                        AddReward(effectiveClass == 1 ? reward.classRewardManualSwordItemId :
+                            effectiveClass == 2 ? reward.classRewardManualBowItemId : null, 1);
+
+                        foreach (var step in def.steps)
+                        {
+                            if (string.IsNullOrEmpty(step.consumesItemId)) continue;
+                            int owned = economy.CountItem(step.consumesItemId);
+                            // Q11 spends its required items during restoration. Clear any surplus at turn-in.
+                            int quantity = def.id == "Q11" ? owned : Math.Max(owned, step.consumesItemQuantity);
+                            if (quantity > 0) consumes.Add((step.consumesItemId, quantity));
+                        }
+                        if (!economy.CanExchangeQuestItems(grants, out string capacityReason, consumes))
+                            return ActionResult.Fail(capacityReason);
+
+                        shownExp = reward.exp;
                         if (reward.catchUpTargetLevel > level)
                         {
-                            int curTotal = ProgressionCurve.CumulativeExpAtLevel(level) + economy.CurrentExp;
+                            int currentTotal = ProgressionCurve.CumulativeExpAtLevel(level) + economy.CurrentExp;
                             int targetTotal = ProgressionCurve.CumulativeExpAtLevel(reward.catchUpTargetLevel);
-                            expGrant = Math.Max(expGrant, Math.Max(0, targetTotal - curTotal));
+                            shownExp = Math.Max(shownExp, targetTotal - currentTotal);
                         }
-                        shownExp = expGrant;
                         shownGold = reward.gold;
-
-                        int effClass = machine.SelectedClassId != 0 ? machine.SelectedClassId : playerClass;
-                        var turnInDef = QuestCatalog.Get(option.QuestId);
-                        string turnInNpcName = turnInDef != null
-                            ? NpcDisplayName(QuestDefinition.ResolveNpcId(turnInDef.turnInNpcId, effClass))
-                            : NpcDisplayName(ToQuestNpcKey(contextNpc));
-
-                        string primaryItem = effClass == 1 ? reward.classRewardSwordItemId
-                            : effClass == 2 ? reward.classRewardBowItemId
-                            : null;
-                        int primaryQty = string.IsNullOrEmpty(primaryItem) ? 0 : 1;
-
-                        if (string.IsNullOrEmpty(primaryItem) && reward.itemIds != null && reward.itemIds.Length > 0)
-                        {
-                            primaryItem = reward.itemIds[0];
-                            primaryQty = reward.itemQuantities != null && reward.itemQuantities.Length > 0 ? reward.itemQuantities[0] : 1;
-                            economy.GrantQuestReward(expGrant, reward.gold, primaryItem, primaryQty, playerPos, turnInNpcName);
-                            for (int i = 1; i < reward.itemIds.Length; i++)
-                            {
-                                int q = reward.itemQuantities != null && i < reward.itemQuantities.Length ? reward.itemQuantities[i] : 1;
-                                economy.GrantQuestReward(0, 0, reward.itemIds[i], q, playerPos, turnInNpcName);
-                            }
-                        }
-                        else
-                        {
-                            economy.GrantQuestReward(expGrant, reward.gold, primaryItem, primaryQty, playerPos, turnInNpcName);
-                            if (reward.itemIds != null)
-                            {
-                                for (int i = 0; i < reward.itemIds.Length; i++)
-                                {
-                                    int q = reward.itemQuantities != null && i < reward.itemQuantities.Length ? reward.itemQuantities[i] : 1;
-                                    economy.GrantQuestReward(0, 0, reward.itemIds[i], q, playerPos, turnInNpcName);
-                                }
-                            }
-                        }
-
-                        string manualItem = effClass == 1 ? reward.classRewardManualSwordItemId
-                            : effClass == 2 ? reward.classRewardManualBowItemId
-                            : null;
-                        if (!string.IsNullOrEmpty(manualItem))
-                            economy.GrantQuestReward(0, 0, manualItem, 1, playerPos, turnInNpcName);
                     }
 
-                    audioPresenter?.PlayQuestComplete();
-                    var def = QuestCatalog.Get(option.QuestId);
-                    if (economy != null && def != null && def.steps != null)
+                    if (!machine.TryTurnInQuest(option.QuestId, playerClass, out _, out string reason))
+                        return ActionResult.Fail(reason);
+
+                    int levelBefore = level;
+                    if (economy != null)
                     {
-                        for (int s = 0; s < def.steps.Length; s++)
-                        {
-                            var st = def.steps[s];
-                            if (!string.IsNullOrEmpty(st.consumesItemId) && economy.CountItem(st.consumesItemId) > 0)
-                            {
-                                int toConsume = st.objectiveKind == QuestObjectiveKind.Collect
-                                    ? Math.Max(economy.CountItem(st.consumesItemId), st.consumesItemQuantity)
-                                    : economy.CountItem(st.consumesItemId);
-                                economy.ConsumeQuestItem(st.consumesItemId, toConsume);
-                            }
-                        }
+                        string npc = NpcDisplayName(QuestDefinition.ResolveNpcId(def.turnInNpcId, effectiveClass));
+                        foreach (var item in consumes)
+                            economy.ConsumeQuestItem(item.id, item.quantity);
+                        foreach (var item in grants)
+                            economy.GrantQuestReward(0, 0, item.id, item.quantity, playerPos, npc);
+                        economy.GrantQuestReward(shownExp, shownGold, null, 0, playerPos, npc);
                         economy.RecordQuestJourney(option.QuestId);
-                        if (option.QuestId == "Q9")
-                            economy.RecordPvpJourneyWin();
+                        if (option.QuestId == "Q9") economy.RecordPvpJourneyWin();
                     }
+                    audioPresenter?.PlayQuestComplete();
                     bool leveledUpOnTurnIn = combat != null && combat.PlayerLevel > levelBefore;
                     if (!leveledUpOnTurnIn)
                         feedbackFx?.PlayQuestSparkle(playerPos, combat != null ? combat.transform : null);
@@ -881,21 +882,14 @@ namespace HuyenLo.Probes.Simulation
                         string npcKey = useFallbackActionContext && !string.IsNullOrEmpty(actionId)
                             ? actionId
                             : ToQuestNpcKey(contextNpc);
-                        machine.OnNpcTalked(npcKey);
-                        if (matchedStep.stepId == "Q11_S3")
-                            GrantQ11RestoredSealsFromBachLuyen();
-                        else
-                            audioPresenter?.PlayUiClick();
+                        if (!TryCommitNpcTalk(matchedStep, npcKey, out string reason))
+                            return ActionResult.Fail(reason);
+                        audioPresenter?.PlayUiClick();
                         lastQuestActionSpeechLine = BuildTalkQuestSpeech(def, matchedStep, npcKey, level, machine.SelectedClassId != 0 ? machine.SelectedClassId : playerClass);
                     }
                     else if (actionId == "ChooseClass" && !useFallbackActionContext)
                     {
-                        if (contextNpc == NpcId.PhongDu)
-                            machine.OnActionTriggered("ChooseClassSword");
-                        else if (contextNpc == NpcId.DiepLam)
-                            machine.OnActionTriggered("ChooseClassBow");
-                        else
-                            machine.OnActionTriggered("ChooseClass");
+                        return ActionResult.Fail("Hãy chọn Nhập môn Kiếm hoặc Nhập môn Cung với người hướng dẫn");
                     }
                     else
                     {
@@ -1051,7 +1045,7 @@ namespace HuyenLo.Probes.Simulation
                 }
             }
 
-            if (wasQ10Step0 && (info.MobId == "arena-222" || (info.MobLevel >= 12 && !info.IsBoss)) && lootSession != null)
+            if (wasQ10Step0 && info.MobId == "arena-222" && lootSession != null)
             {
                 int owned = economy != null ? economy.CountItem("q_vat_chung_doat_mach") : 0;
                 if (owned < 6 && UnityEngine.Random.value < 0.30f)
@@ -1061,7 +1055,7 @@ namespace HuyenLo.Probes.Simulation
                 }
             }
 
-            if (wasQ11Step0 && (info.MobId == "arena-203" || (info.MobLevel >= 15 && !info.IsBoss)) && lootSession != null)
+            if (wasQ11Step0 && info.MobId == "arena-203" && lootSession != null)
             {
                 int owned = economy != null ? economy.CountItem("q_nguyen_lieu_co_an") : 0;
                 if (owned < 3 && UnityEngine.Random.value < 0.28f)
@@ -1076,10 +1070,22 @@ namespace HuyenLo.Probes.Simulation
             => ApplyQuestProgress(() => machine.OnItemCollected(templateId, quantity));
 
         private void HandleItemEquipped(string templateId)
-            => ApplyQuestProgress(() => machine.OnItemEquipped(templateId));
+        {
+            if (templateId == "ring_1_thanh_phong" && machine.GetActiveStepIndex("Q7") == 1 &&
+                economy.GetEquipped(EquipmentSlot.Ring)?.enhanceLevel < 1)
+                return;
+            ApplyQuestProgress(() =>
+            {
+                machine.OnItemEquipped(templateId);
+                CreditPreviouslyLearnedIntro();
+            });
+        }
 
         private void HandleSkillLearned(int skillIndex)
-            => ApplyQuestProgress(() => machine.OnActionTriggered("LearnIntroManual"));
+        {
+            if (skillIndex != (machine.SelectedClassId == 1 ? 1 : 4)) return;
+            ApplyQuestProgress(CreditPreviouslyLearnedIntro);
+        }
 
         private void HandleMpPotionUsed()
             => ApplyQuestProgress(() => machine.OnActionTriggered("UseMpPotion"));
@@ -1087,7 +1093,7 @@ namespace HuyenLo.Probes.Simulation
         private void HandleItemPurchased(string templateId, NpcId npcId)
         {
             var def = economy != null && economy.Catalog != null ? economy.Catalog.Get(templateId) : null;
-            if (def != null && def.category == ItemCategory.Food)
+            if (npcId == NpcId.YenThao && def != null && def.category == ItemCategory.Food)
                 ApplyQuestProgress(() => machine.OnActionTriggered("BuyFood"));
         }
 
@@ -1099,36 +1105,94 @@ namespace HuyenLo.Probes.Simulation
 
         private void HandleEquipmentEnhanced(string templateId, int newLevel)
         {
-            if (newLevel >= 1 && !string.IsNullOrEmpty(templateId) && templateId.StartsWith("ring_", StringComparison.Ordinal))
+            if (newLevel >= 1 && templateId == "ring_1_thanh_phong")
                 ApplyQuestProgress(() => machine.OnActionTriggered("EnhanceRingPlus1"));
+        }
+
+        private bool HasEnhancedTutorialRing(out bool equipped)
+        {
+            const string ring = "ring_1_thanh_phong";
+            var worn = economy.GetEquipped(EquipmentSlot.Ring);
+            equipped = worn?.templateId == ring && worn.enhanceLevel >= 1;
+            if (equipped) return true;
+            for (int i = 0; i < economy.Bag.Capacity; i++)
+            {
+                var item = economy.Bag.GetSlot(i);
+                if (item?.templateId == ring && item.enhanceLevel >= 1) return true;
+            }
+            return false;
+        }
+
+        private List<(string id, int quantity)> GetMissingStartSupplies(string questId)
+        {
+            var items = new List<(string id, int quantity)>(2);
+            if (economy == null) return items;
+
+            void Need(EquipmentSlot slot, string id)
+            {
+                if (economy.GetEquipped(slot)?.templateId != id && economy.CountItem(id) == 0)
+                    items.Add((id, 1));
+            }
+
+            switch (questId)
+            {
+                case "Q3": Need(EquipmentSlot.Weapon, "wpn_khuyet_nhan_kiem"); break;
+                case "Q5": Need(EquipmentSlot.Armor, "arm_1_hac_giap"); break;
+                case "Q7":
+                    Need(EquipmentSlot.Ring, "ring_1_thanh_phong");
+                    if (!HasEnhancedTutorialRing(out _) && economy.CountItem(EnhancementRules.EnhanceStoneTemplateId) == 0)
+                        items.Add((EnhancementRules.EnhanceStoneTemplateId, 1));
+                    break;
+            }
+            return items;
+        }
+
+        private List<(string id, int quantity)> GetMissingIntroClassSupplies(int newClass)
+        {
+            var items = new List<(string id, int quantity)>(2);
+            string weapon = newClass == 1 ? "wpn_kiem_1_bach_hac" : "wpn_cung_1_linh_vu";
+            if (economy.GetEquipped(EquipmentSlot.Weapon)?.templateId != weapon && economy.CountItem(weapon) == 0)
+                items.Add((weapon, 1));
+            string manual = newClass == 1 ? "man_thanh_phong_kiem_pho" : "man_linh_vu_cung_pho";
+            if (!combat.IsSkillUnlocked(newClass == 1 ? 1 : 4) && economy.CountItem(manual) == 0)
+                items.Add((manual, 1));
+            return items;
+        }
+
+        internal bool CanGrantIntroClassSupplies(int newClass, int reservedSlots, out string reason)
+        {
+            reason = "";
+            if (newClass == 0 || !machine.IsQuestActive("Q6") || machine.GetActiveStepIndex("Q6") != 2)
+                return true;
+            ResolveDependencies();
+            return economy.CanExchangeQuestItems(GetMissingIntroClassSupplies(newClass), out reason, reservedSlots: reservedSlots);
         }
 
         private void HandleClassChanged(int newClass)
         {
-            if (newClass != 1 && newClass != 2) return;
-            ResolveDependencies();
-            if (machine.IsQuestActive("Q6") && machine.GetActiveStepIndex("Q6") == 2)
-            {
-                ApplyQuestProgress(() => machine.OnActionTriggered(newClass == 1 ? "ChooseClassSword" : "ChooseClassBow"));
-                if (economy != null)
-                {
-                    Vector2 pos = combat != null ? (Vector2)combat.transform.position : Vector2.zero;
-                    string mentorName = newClass == 1 ? "Phong Du" : "Diệp Lam";
-                    string wpnId = newClass == 1 ? "wpn_kiem_1_bach_hac" : "wpn_cung_1_linh_vu";
-                    string manId = newClass == 1 ? "man_thanh_phong_kiem_pho" : "man_linh_vu_cung_pho";
-                    int introSkillIdx = newClass == 1 ? 1 : 4;
-                    var equippedWpn = economy.GetEquipped(EquipmentSlot.Weapon);
-                    if (economy.CountItem(wpnId) == 0 && (equippedWpn == null || equippedWpn.templateId != wpnId))
-                        economy.GrantQuestReward(0, 0, wpnId, 1, pos, mentorName);
-                    else if (equippedWpn != null && equippedWpn.templateId == wpnId)
-                        ApplyQuestProgress(() => machine.OnItemEquipped("ClassWeapon1"));
+            if (newClass == 0 || !machine.IsQuestActive("Q6") || machine.GetActiveStepIndex("Q6") != 2)
+                return;
+            string mentor = newClass == 1 ? "Phong Du" : "Diệp Lam";
+            Vector2 pos = combat.transform.position;
+            foreach (var item in GetMissingIntroClassSupplies(newClass))
+                economy.GrantQuestReward(0, 0, item.id, item.quantity, pos, mentor);
 
-                    if (combat != null && combat.IsSkillUnlocked(introSkillIdx))
-                        ApplyQuestProgress(() => machine.OnActionTriggered("LearnIntroManual"));
-                    else if (economy.CountItem(manId) == 0)
-                        economy.GrantQuestReward(0, 0, manId, 1, pos, mentorName);
-                }
-            }
+            ApplyQuestProgress(() =>
+            {
+                machine.OnActionTriggered(newClass == 1 ? "ChooseClassSword" : "ChooseClassBow");
+                machine.OnItemEquipped(economy.GetEquipped(EquipmentSlot.Weapon)?.templateId);
+                CreditPreviouslyLearnedIntro();
+            });
+        }
+
+        private void CreditPreviouslyLearnedIntro()
+        {
+            if (!machine.IsQuestActive("Q6") || machine.GetActiveStepIndex("Q6") < 4) return;
+            int introSkill = machine.SelectedClassId == 1 ? 1 : 4;
+            if (combat != null && combat.IsSkillUnlocked(introSkill))
+                machine.OnActionTriggered("LearnIntroManual");
+            if (economy != null && economy.Attributes.Spent > 0)
+                machine.OnActionTriggered("AllocateAttribute");
         }
 
         private void HandlePlayerSkillCast(int skillIndex)

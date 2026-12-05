@@ -61,18 +61,18 @@ Off-class weapon bán được nhưng không equip; weapon shop chỉ mua khi đ
 | II — Lăng Vân Pháp Ấn | Pháp ấn / SpiritSeal | HP 18 / MP 26 / ACC 8 | 11 / mọi phái | Target Shop + II drop | OPEN |
 | III — Huyền Nguyên Pháp Ấn | Pháp ấn / SpiritSeal | HP 28 / MP 38 / ACC 12 | 17 / mọi phái | Target III drop | OPEN |
 
-Bộ đủ mọi ô dùng làm mốc benchmark; người chơi có thể thay từng món. Vũ khí Rare II +6 đạt **45,47 ATK** và Tinh Hoa I so với Common III +0 **40 ATK**; có thể giữ món II đã đầu tư trước khi chuyển sang III.
+Bộ đủ mọi ô dùng làm mốc benchmark; người chơi có thể thay từng món. Vũ khí Rare II +6 đã kích Tinh Hoa I có thể vượt Common III +0 về sát thương; có thể giữ món II đã đầu tư trước khi chuyển sang III.
 
 Khi rơi trang bị, chọn đều giữa các ô hợp lệ. Nấm Lv 2 / Sói Lv 4 chỉ có năm ô ngoài Vũ khí; nguồn đủ trang bị có sáu ô. Khi trúng Vũ khí, chia đều Kiếm/Cung.
 
 | Ô trang bị | Chỉ số chịu phẩm chất | Tinh Hoa I tại +4 | Tinh Hoa II tại +8 (chỉ bậc III) |
 | --- | --- | --- | --- |
-| Vũ khí | HP / MP / ATK; thêm ACC nếu là Cung | +0,5 điểm % Chí mạng | +6 Chính xác |
-| Giáp | HP / MP / DEF | +18 Máu | +6 Phòng thủ |
-| Nhẫn | HP / MP / ACC | +4 Chính xác | +0,5 điểm % Chí mạng |
-| Dây chuyền | HP / MP / EVA | +10 Linh lực | +18 Linh lực |
-| Ngọc bội | HP / MP / DEF | +12 Máu | +24 Máu |
-| Pháp ấn | HP / MP / ACC | +5 Chính xác | +10 Chính xác |
+| Vũ khí | HP / MP / ATK; thêm ACC nếu là Cung | +12 Sát thương | +10 điểm % Chí mạng |
+| Giáp | HP / MP / DEF | +10 Phòng thủ | +22 Phòng thủ |
+| Nhẫn | HP / MP / ACC | +7 điểm % Chí mạng | +20 điểm % Chí mạng |
+| Dây chuyền | HP / MP / EVA | +42 Linh lực | +40 Né tránh |
+| Ngọc bội | HP / MP / DEF | +65 Máu | +160 Máu |
+| Pháp ấn | HP / MP / ACC | +22 Chính xác | +50 Chính xác |
 
 Rarity Common 1 / Uncommon 1,08 / Rare 1,16 / Epic 1,25 nhân theo cột chỉ số chịu phẩm chất (với trang bị); cả 57 vật phẩm trong catalog (`ArenaItemCatalog`, gồm đủ 8 vật phẩm nhiệm vụ `q_vai_boc_chuoi`, `q_nam_suong`, `q_dau_troc_khi`, `q_vat_chung_doat_mach`, `q_nguyen_lieu_co_an` và `q_manh_tran_an_1..3` đều đánh dấu `QuestBound` không bán/gửi kho) đều mang một trong 4 bậc này để render đồng bộ `rarityFrame` trong ô túi đồ và bảng chi tiết. Chí mạng gốc của Kiếm/Nhẫn và tốc chạy Giáp giữ nguyên. Weapon và Armor đổi hình nhân vật; bốn ô còn lại chỉ đổi chỉ số và icon.
 
@@ -85,24 +85,24 @@ Cùng cấp + dùng cùng hệ số ở mọi bậc; bậc chỉ đổi chỉ s�
 | Cấp đạt | Tỉ lệ thành công | Vàng / lần | Huyền Tinh Thạch / lần | Hệ số ATK / HP / MP / DEF | Mốc mở |
 | --- | ---: | ---: | ---: | ---: | --- |
 | +0 | — | — | — | 1,00 | — |
-| +1 | 100% | 100 | 1 | 1,05 | — |
-| +2 | 90% | 200 | 1 | 1,10 | — |
-| +3 | 80% | 350 | 2 | 1,16 | — |
-| +4 | 65% | 550 | 3 | 1,23 | Tinh Hoa I, mọi bậc |
-| +5 | 45% | 850 | 5 | 1,32 | Bậc II/III |
-| +6 | 35% | 1.300 | 7 | 1,40 | Bậc II/III |
-| +7 | 25% | 2.000 | 10 | 1,49 | Chỉ bậc III |
-| +8 | 15% | 3.200 | 14 | 1,59 | Tinh Hoa II, chỉ bậc III |
+| +1 | 100% | 100 | 1 | 1,09 | — |
+| +2 | 90% | 200 | 1 | 1,19 | — |
+| +3 | 80% | 350 | 2 | 1,30 | — |
+| +4 | 65% | 550 | 3 | 1,43 | Tinh Hoa I, mọi bậc |
+| +5 | 45% | 850 | 5 | 1,57 | Bậc II/III |
+| +6 | 35% | 1.300 | 7 | 1,72 | Bậc II/III |
+| +7 | 25% | 2.000 | 10 | 1,88 | Chỉ bậc III |
+| +8 | 15% | 3.200 | 14 | 2,06 | Tinh Hoa II, chỉ bậc III |
 
-Thứ tự tính từng món: ATK/HP/MP/DEF gốc × hệ số phẩm chất × hệ số cường hóa; ACC/EVA gốc (gồm ACC Cung) thuộc cột chỉ số chịu phẩm chất chỉ × hệ số phẩm chất, **không** × hệ số cường hóa; Chí mạng gốc của Kiếm/Nhẫn và tốc chạy Giáp giữ nguyên. Sau đó cộng riêng theo cấp: Nhẫn +2 ACC và +0,2 điểm % Chí mạng/cấp; Dây chuyền +2 EVA/cấp.
+Thứ tự tính từng món: ATK/HP/MP/DEF gốc × hệ số phẩm chất × hệ số cường hóa; ACC/EVA gốc (gồm ACC Cung) thuộc cột chỉ số chịu phẩm chất chỉ × hệ số phẩm chất, **không** × hệ số cường hóa; Chí mạng gốc của Kiếm/Nhẫn và tốc chạy Giáp giữ nguyên. Sau đó cộng riêng theo cấp: Vũ khí +0,75 điểm % Chí mạng; Nhẫn +2 ACC và +1,25 điểm % Chí mạng; Dây chuyền +4 EVA; Pháp ấn +3 ACC. Vũ khí có ATK% vẫn cộng 1,5 điểm % ATK mỗi cấp như trước.
 
-Cộng Tinh Hoa I/II vào chỉ số tương ứng sau phép nhân, không nhân chúng lại với phẩm chất/cường hóa.
+Cộng Tinh Hoa I/II vào chỉ số tương ứng sau phép nhân. Hai mốc cộng dồn cùng các bonus theo cấp. Ở Lv 20 với đủ sáu món III +8, Cung đạt **60%** và Kiếm đạt **61,5% chí mạng** trước buff. Đây là mốc cân bằng của bản mẫu, cần đo TTK và nhịp kiếm đồ khi chơi.
 
 Cộng các món với nền nhân vật và điểm thuộc tính; cuối cùng mới áp nội tại nền tảng Kiếm/Cung một lần. Tốc chạy cộng tuyến tính: `MoveSpeedMultiplier = 1 + 0,0005 × AGI + Giáp%/100`; không nhân lại theo phẩm chất/cường hóa. Giữ số lẻ nội bộ, chỉ làm tròn khi UI/sát thương cần. Tinh Hoa tính từ cấp item, không cộng dồn lại khi mặc hoặc tải save.
 
 Ca kiểm từ +0 tới trần từng bậc nằm tại [Kiểm thử và cân bằng](../04-production/playtest-and-balance.md#gear-upgrade-values).
 
-**Ví dụ kiểm chứng:** Kim Long Rare III +8 có HP = 260 × 1,16 × 1,59 + 18 = **497,544**; MP = 96 × 1,16 × 1,59 = **177,0624**; DEF = 24 × 1,16 × 1,59 + 6 = **50,2656**. Tốc chạy từ Giáp vẫn **+6%**. Cộng vào nền nhân vật trước khi áp Kiếm Cốt. Preview, stat panel và save load dùng cùng evaluator.
+**Ví dụ kiểm chứng:** Kim Long Rare III +8 có HP = 260 × 1,16 × 2,06 = **621,296**. MP = 96 × 1,16 × 2,06 = **229,4016**. DEF = 24 × 1,16 × 2,06 + 10 + 22 = **89,3504**. Tốc chạy từ Giáp vẫn **+6%**. Cộng vào nền nhân vật trước khi áp Kiếm Cốt. Preview, stat panel và save load dùng cùng evaluator.
 
 ## Chuyển giao cường hóa — P0 tại Bách Luyện
 

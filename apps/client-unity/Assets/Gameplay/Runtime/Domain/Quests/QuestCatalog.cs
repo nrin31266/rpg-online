@@ -31,9 +31,9 @@ namespace HuyenLo.Gameplay.Domain
                 id = "Q2",
                 order = 2,
                 title = "Sơ Luyện Thân Pháp",
-                description = "Xuất thôn qua lối phía tây Vân Khê Thôn để sang Thanh Trúc Viện, mở Hòm Binh Khí lấy Vải Bọc Chuôi rồi đem về cho Lâm Bá.",
-                giverNpcId = "LamBa",
-                turnInNpcId = "LamBa",
+                description = "Xuất thôn qua lối phía tây Vân Khê Thôn để sang Thanh Trúc Viện, mở Hòm Binh Khí lấy Vải Bọc Chuôi rồi đem về cho Mộc An.",
+                giverNpcId = "MocAn",
+                turnInNpcId = "MocAn",
                 requiredLevel = 2,
                 prerequisiteQuestIds = new[] { "Q1" },
                 steps = new[]
@@ -65,9 +65,9 @@ namespace HuyenLo.Gameplay.Domain
                 id = "Q4",
                 order = 4,
                 title = "Trừ Yêu Luyện Kiếm",
-                description = "Vượt hướng đông sang Sương Hoa Nguyên diệt Nấm Yêu, thu thập 5 Nấm Sương mang về giao Bách Luyện để nhận Hắc Giáp hộ thân.",
-                giverNpcId = "BachLuyen",
-                turnInNpcId = "BachLuyen",
+                description = "Vượt hướng đông sang Sương Hoa Nguyên diệt Nấm Yêu, thu thập 5 Nấm Sương mang về giao Yên Thảo để nhận Hắc Giáp hộ thân.",
+                giverNpcId = "YenThao",
+                turnInNpcId = "YenThao",
                 requiredLevel = 3,
                 prerequisiteQuestIds = new[] { "Q3" },
                 steps = new[]
@@ -107,7 +107,7 @@ namespace HuyenLo.Gameplay.Domain
                 order = 6,
                 title = "Bái Sư Nhập Môn",
                 description = "Đến Thanh Trúc Viện thỉnh giáo Phong Du và Diệp Lam, chọn môn phái, mặc binh khí bậc I, học bí kíp, cộng điểm và khai chiêu nhập môn.",
-                giverNpcId = "LamBa",
+                giverNpcId = "PhongDu",
                 turnInNpcId = QuestDefinition.ClassMentorNpcId,
                 requiredLevel = 5,
                 prerequisiteQuestIds = new[] { "Q5" },
@@ -123,7 +123,7 @@ namespace HuyenLo.Gameplay.Domain
                 },
                 reward = new QuestRewardDefinition
                 {
-                    exp = 0,
+                    catchUpTargetLevel = 7,
                     itemIds = new[] { "pot_mp_1" },
                     itemQuantities = new[] { 1 },
                     unlocksAreaIds = new[] { "TrucAnhLam" }
@@ -144,7 +144,7 @@ namespace HuyenLo.Gameplay.Domain
                     new QuestStepDefinition { stepId = "Q7_S1", summary = "Tại Vân Khê Thôn cường hóa Thanh Phong Giới lên +1", objectiveKind = QuestObjectiveKind.TriggerAction, targetId = "EnhanceRingPlus1", targetMapId = "VanKheThon" },
                     new QuestStepDefinition { stepId = "Q7_S2", summary = "Trang bị Thanh Phong Giới vào ô nhẫn", objectiveKind = QuestObjectiveKind.Equip, targetId = "ring_1_thanh_phong", targetMapId = "VanKheThon" }
                 },
-                reward = new QuestRewardDefinition { exp = 83 }
+                reward = new QuestRewardDefinition { exp = 83, catchUpTargetLevel = 8 }
             },
             new QuestDefinition
             {
@@ -152,8 +152,8 @@ namespace HuyenLo.Gameplay.Domain
                 order = 8,
                 title = "Trúc Lâm Dị Biến",
                 description = "Tiến sâu vào Trúc Ảnh Lâm thu 5 Dấu Trọc Khí từ Trúc Giáp Thú, sau đó trảm 1 Trúc Giáp Thú Linh Biến đang bạo tẩu.",
-                giverNpcId = "LamBa",
-                turnInNpcId = "LamBa",
+                giverNpcId = "DiepLam",
+                turnInNpcId = "DiepLam",
                 requiredLevel = 8,
                 prerequisiteQuestIds = new[] { "Q7" },
                 steps = new[]
@@ -164,6 +164,7 @@ namespace HuyenLo.Gameplay.Domain
                 reward = new QuestRewardDefinition
                 {
                     exp = 108,
+                    catchUpTargetLevel = 13,
                     itemIds = new[] { "mat_huyen_tinh_thach" },
                     itemQuantities = new[] { 2 },
                     classRewardManualSwordItemId = "man_phan_viem_kiem_pho",
@@ -193,9 +194,9 @@ namespace HuyenLo.Gameplay.Domain
                 id = "Q10",
                 order = 10,
                 title = "Xích Nham Tặc Ảnh",
-                description = "Lên Bạch Vân Nhai hoặc Xích Nham Cốc truy quét Đoạt Mạch Tặc, đoạt về 6 Vật Chứng Đoạt Mạch báo cho Lâm Bá.",
-                giverNpcId = "LamBa",
-                turnInNpcId = "LamBa",
+                description = "Lên Bạch Vân Nhai hoặc Xích Nham Cốc truy quét Đoạt Mạch Tặc, đoạt về 6 Vật Chứng Đoạt Mạch để báo Hạo Vũ.",
+                giverNpcId = "HaoVu",
+                turnInNpcId = "HaoVu",
                 requiredLevel = 13,
                 prerequisiteQuestIds = new[] { "Q8" },
                 steps = new[]
@@ -205,6 +206,7 @@ namespace HuyenLo.Gameplay.Domain
                 reward = new QuestRewardDefinition
                 {
                     exp = 480,
+                    catchUpTargetLevel = 15,
                     itemIds = new[] { "mat_huyen_tinh_thach" },
                     itemQuantities = new[] { 3 }
                 }
@@ -215,14 +217,14 @@ namespace HuyenLo.Gameplay.Domain
                 order = 11,
                 title = "Tái Lập Trấn Ấn",
                 description = "Săn Xích Nham Lực Sĩ tại Xích Nham Cốc lấy 3 Nguyên Liệu Cổ Ấn, giao Lâm Bá, nhờ Bách Luyện rèn 3 Mảnh Trấn Ấn rồi đặt tại 3 cấm điểm để mở thẳng đường vào Cổ Ấn Cấm Địa.",
-                giverNpcId = "LamBa",
-                turnInNpcId = "LamBa",
+                giverNpcId = "BachLuyen",
+                turnInNpcId = "BachLuyen",
                 requiredLevel = 15,
                 prerequisiteQuestIds = new[] { "Q10" },
                 steps = new[]
                 {
                     new QuestStepDefinition { stepId = "Q11_S1", summary = "Đến Xích Nham Cốc đoạt 3 Nguyên Liệu Cổ Ấn từ Xích Nham Lực Sĩ", objectiveKind = QuestObjectiveKind.Collect, targetId = "q_nguyen_lieu_co_an", requiredCount = 3, targetMapId = "XichNhamCoc", consumesItemId = "q_nguyen_lieu_co_an", consumesItemQuantity = 3 },
-                    new QuestStepDefinition { stepId = "Q11_S2", summary = "Về Vân Khê Thôn giao Nguyên Liệu Cổ Ấn cho Lâm Bá", objectiveKind = QuestObjectiveKind.Talk, targetId = "LamBa", targetMapId = "VanKheThon" },
+                    new QuestStepDefinition { stepId = "Q11_S2", summary = "Về Vân Khê Thôn trình Nguyên Liệu Cổ Ấn cho Lâm Bá", objectiveKind = QuestObjectiveKind.Talk, targetId = "LamBa", targetMapId = "VanKheThon" },
                     new QuestStepDefinition { stepId = "Q11_S3", summary = "Nhờ Bách Luyện rèn phục hồi 3 Mảnh Trấn Ấn", objectiveKind = QuestObjectiveKind.Talk, targetId = "BachLuyen", targetMapId = "VanKheThon" },
                     new QuestStepDefinition { stepId = "Q11_S4", summary = "Đến Trúc Ảnh Lâm đặt Mảnh Trấn Ấn thứ nhất", objectiveKind = QuestObjectiveKind.Interact, targetId = "SealPlacement_1", targetMapId = "TrucAnhLam", consumesItemId = "q_manh_tran_an_1", consumesItemQuantity = 1 },
                     new QuestStepDefinition { stepId = "Q11_S5", summary = "Đến Bạch Vân Nhai đặt Mảnh Trấn Ấn thứ hai", objectiveKind = QuestObjectiveKind.Interact, targetId = "SealPlacement_2", targetMapId = "BachVanNhai", consumesItemId = "q_manh_tran_an_2", consumesItemQuantity = 1 },
@@ -231,6 +233,7 @@ namespace HuyenLo.Gameplay.Domain
                 reward = new QuestRewardDefinition
                 {
                     exp = 670,
+                    catchUpTargetLevel = 17,
                     classRewardSwordItemId = "wpn_kiem_3_huyen_diem",
                     classRewardBowItemId = "wpn_cung_3_tru_ta",
                     classRewardManualSwordItemId = "man_thien_cuong_kiem_quyet",
@@ -246,7 +249,7 @@ namespace HuyenLo.Gameplay.Domain
                 description = "Tiến thẳng vào Cổ Ấn Cấm Địa, men theo các tầng đá hạ 10 Cổ Ấn Đao Vệ rồi xuống đáy hang dung nham trấn áp Thủ Lĩnh Huyền Nham Cự Thú.",
                 giverNpcId = "LamBa",
                 turnInNpcId = "LamBa",
-                requiredLevel = 20,
+                requiredLevel = 17,
                 prerequisiteQuestIds = new[] { "Q11" },
                 steps = new[]
                 {

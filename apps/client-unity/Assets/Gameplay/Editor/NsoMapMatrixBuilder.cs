@@ -215,8 +215,8 @@ namespace HuyenLo.Probes.Editor
             float minCamY = 0f;
             int maxCamRow = data.cameraMaxRow > 0 ? data.cameraMaxRow : data.height;
             float rawCamY = maxCamRow * tileSize;
-            // Match Sandbox StandardCameraOrthoSize = 5.625f -> viewport height = 11.25u so character & world scale are 1:1 across all zones.
-            float maxCamY = Mathf.Max(rawCamY, minCamY + ArenaMockZoneManager.StandardCameraOrthoSize * 2f);
+            // Leave at least the Sandbox vertical travel at the shared zoom.
+            float maxCamY = Mathf.Max(rawCamY, minCamY + ArenaMockZoneManager.StandardCameraBoundsHeight);
             float heightUnits = maxCamY;
 
             var root = new GameObject(mapRootName);

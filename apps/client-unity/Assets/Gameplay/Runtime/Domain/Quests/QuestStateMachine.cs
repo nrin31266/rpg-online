@@ -453,7 +453,7 @@ namespace HuyenLo.Gameplay.Domain
                         "Q1_S3" => "Chào Mộc An",
                         "Q6_S1" => "Thỉnh giáo Kiếm",
                         "Q6_S2" => "Thỉnh giáo Cung",
-                        "Q11_S2" => "Giao Cổ Ấn",
+                        "Q11_S2" => "Trình nguyên liệu",
                         "Q11_S3" => "Rèn 3 Trấn Ấn",
                         _ => $"{def.title}: {step.summary}"
                     };

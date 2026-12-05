@@ -201,6 +201,12 @@ namespace HuyenLo.Gameplay.Domain
 
         public void ClearResetPending() => ResetPending = false;
 
+        public void SuspendCombat()
+        {
+            activeAction = default;
+            CurrentTargetId = null;
+        }
+
         public void ResetEncounter()
         {
             CurrentPosition = HomePosition;

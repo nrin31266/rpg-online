@@ -19,7 +19,7 @@ namespace HuyenLo.Probes
         public void StopAutoAttack()=>AutoMode=AttackMode.Manual;
         public void TickAutoAttack()
         {
-            if(autoMode==AttackMode.Manual)return;
+            if(autoMode==AttackMode.Manual || (uiRouter != null && uiRouter.FocusedDropId >= 0))return;
             if(combat.PlayerHP<=0 || !combat.SkillUnlocked(combat.SelectedSkill) || !combat.CanAttackWithWeapon || !combat.UnlimitedMP && combat.PlayerMP<BambooProbeCombatSession.Skills[combat.SelectedSkill].mp)
             {StopAutoAttack();return;}
             if(autoPending)
@@ -308,7 +308,12 @@ namespace HuyenLo.Probes
                     (kb != null && (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame));
                 if (executePressed && (combat.SkillsEnabled || skillPreview == null || !skillPreview.IsPlaying))
                 {
-                    if (autoMode != AttackMode.Manual) StopAutoAttack();
+                    if (uiRouter != null && uiRouter.FocusedDropId >= 0)
+                    {
+                        StopAutoAttack();
+                        uiRouter.TryHandleWorldInteractKey();
+                    }
+                    else if (autoMode != AttackMode.Manual) StopAutoAttack();
                     else if (!(uiRouter != null && uiRouter.TryHandleWorldInteractKey()))
                     {
                         uiRouter?.CancelWorldApproach();

@@ -26,6 +26,7 @@ namespace HuyenLo.Probes.Simulation
         public const string XichNhamCocZoneId = "mock_xichnhamcoc";
         public const string CoAnCamDiaZoneId = "mock_coancamdia";
         public const float StandardCameraOrthoSize = 5.625f;
+        public const float StandardCameraBoundsHeight = 18f;
 
         [Serializable]
         public struct ZoneNpcPlacement
@@ -185,7 +186,7 @@ namespace HuyenLo.Probes.Simulation
             return null;
         }
 
-        public bool SwitchZone(string targetZoneId, Vector2? overrideSpawnPos = null)
+        public bool SwitchZone(string targetZoneId, Vector2? overrideSpawnPos = null, bool resetMobs = false)
         {
             ResolveDependencies();
             hasBootedInitialMode = true;
@@ -241,7 +242,7 @@ namespace HuyenLo.Probes.Simulation
             }
             Vector2 actualPos = motor != null ? motor.Position : dest;
 
-            combat?.SetActiveZoneMobs(target.mobs);
+            combat?.SetActiveZoneMobs(target.mobs, resetMobs);
             TransitionGraceUntil = Time.unscaledTime + 0.85f;
             probeCamera?.SnapAfterTeleport(actualPos);
             if (vcam != null)
@@ -278,6 +279,12 @@ namespace HuyenLo.Probes.Simulation
                 economy.ResetJourneyTracking();
             }
             questSession?.DevResetToQ1();
+            foreach (var zone in zones ?? Array.Empty<ZoneEntry>())
+            {
+                if (zone?.mobs == null) continue;
+                foreach (var mob in zone.mobs)
+                    mob.stats = null;
+            }
             var vk = FindZone(VanKheZoneId);
             Vector2 vkSpawn = vk != null && vk.defaultEntryPos != Vector2.zero
                 ? vk.defaultEntryPos
@@ -300,7 +307,7 @@ namespace HuyenLo.Probes.Simulation
                 devTools.ShowMobAI = true;
             }
             economy?.DevRestoreSandboxStarterKit();
-            SwitchZone(SandboxZoneId, new Vector2(9.5f, 2.30f));
+            SwitchZone(SandboxZoneId, new Vector2(9.5f, 2.30f), resetMobs: true);
             uiRouter?.ShowToast(true, "Đã quay về Sân Test Chính (Sandbox)");
         }
 

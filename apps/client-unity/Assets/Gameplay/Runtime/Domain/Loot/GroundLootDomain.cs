@@ -354,7 +354,9 @@ namespace HuyenLo.Gameplay.Domain
             float maxRange,
             float now,
             bool actorDead = false,
-            int actorLevel = 0)
+            int actorLevel = 0,
+            float minimumAge = 0f,
+            bool ownerOnly = false)
         {
             if (actorDead || maxRange <= 0f)
                 return null;
@@ -366,7 +368,8 @@ namespace HuyenLo.Gameplay.Domain
             for (int i = 0; i < entries.Count; i++)
             {
                 var entry = entries[i];
-                if (now >= entry.ExpiresAt) continue;
+                if (now >= entry.ExpiresAt || now - entry.SpawnTime < minimumAge ||
+                    (ownerOnly && entry.OwnerId != actorId)) continue;
                 if (!HasPickupRights(entry, actorId, now, actorLevel, out _)) continue;
 
                 float distSqr = (actorPos - entry.Position).sqrMagnitude;

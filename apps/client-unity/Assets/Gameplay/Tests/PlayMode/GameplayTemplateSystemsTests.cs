@@ -302,9 +302,11 @@ namespace HuyenLo.ProbeTests
             Assert.IsTrue(questSession.Machine.IsQuestCompleted("Q1"));
             Assert.GreaterOrEqual(combat.PlayerLevel, 2);
             Assert.AreEqual(ArenaModalKind.None, uiRouter.TopModal);
-            Assert.AreEqual(NpcQuestMarker.AvailableExclamation, questSession.GetNpcMarker(NpcId.LamBa));
-
-            uiRouter.OpenNpcDialogue(NpcId.LamBa);
+            Assert.AreEqual(NpcQuestMarker.AvailableExclamation, questSession.GetNpcMarker(NpcId.MocAn));
+            var mocPos = arena.Npcs[(int)NpcId.MocAn].view.transform.position;
+            motor.PlaceOnGround((Vector2)mocPos + Vector2.left * 0.5f, resetCombat: false);
+            yield return new WaitForFixedUpdate();
+            uiRouter.OpenNpcDialogue(NpcId.MocAn);
             yield return null;
             var q2Btn = dlg.GetComponentsInChildren<Button>(false).First(b => b.name == "QuestOpt_0");
             Assert.AreEqual("Nhận nhiệm vụ", q2Btn.GetComponentInChildren<TMP_Text>(true).text);
@@ -326,9 +328,9 @@ namespace HuyenLo.ProbeTests
             Assert.AreEqual(QuestState.ReadyToTurnIn, questSession.Machine.GetQuestState("Q2", combat.PlayerLevel));
             Assert.GreaterOrEqual(economy.CountItem("q_vai_boc_chuoi"), 1);
 
-            Assert.IsTrue(zoneMgr.SwitchZone(ArenaMockZoneManager.VanKheZoneId, new Vector2(lamPos.x, lamPos.y + 0.1f)));
+            Assert.IsTrue(zoneMgr.SwitchZone(ArenaMockZoneManager.VanKheZoneId, new Vector2(mocPos.x, mocPos.y + 0.1f)));
             yield return new WaitForFixedUpdate();
-            uiRouter.OpenNpcDialogue(NpcId.LamBa);
+            uiRouter.OpenNpcDialogue(NpcId.MocAn);
             yield return null;
             dlg.GetComponentsInChildren<Button>(false).First(b => b.name == "QuestOpt_0").onClick.Invoke();
             yield return null;
@@ -367,6 +369,18 @@ namespace HuyenLo.ProbeTests
             Assert.AreEqual(5, combat.PlayerLevel);
             Assert.IsFalse(economy.Lv5ResetApplied, "Q6 prep must keep Lv5ResetApplied false so Lv5 attribute reset works in Q6");
 
+            Assert.IsTrue(questSession.ExecuteNpcQuestOption(new QuestNpcMenuOption(QuestNpcMenuOptionKind.AcceptQuest, "Q6", ""), NpcId.PhongDu).ok);
+            Assert.IsTrue(questSession.TryAdvanceNpcTalk(NpcId.PhongDu, out _));
+            Assert.IsTrue(questSession.TryAdvanceNpcTalk(NpcId.DiepLam, out _));
+            Assert.IsTrue(economy.DevGrantItem("arm_1_hac_giap", (economy.Bag.EmptySlots - 1).ToString()).ok);
+            Assert.IsFalse(economy.TrySwitchClass(1).ok);
+            Assert.AreEqual(0, combat.PlayerClass);
+            Assert.AreEqual(2, questSession.Machine.GetActiveStepIndex("Q6"));
+            economy.Bag.Clear();
+            Assert.IsTrue(economy.TrySwitchClass(1).ok);
+            Assert.AreEqual(1, economy.CountItem("wpn_kiem_1_bach_hac"));
+            Assert.AreEqual(1, economy.CountItem("man_thanh_phong_kiem_pho"));
+
             // DevJumpBeforeQuest("Q11"): prepares Lv15 + leaves optional Q9 unforced; test BachLuyen smithing & SealPlacement shard consumption
             questSession.DevJumpBeforeQuest("Q11");
             yield return null;
@@ -377,13 +391,24 @@ namespace HuyenLo.ProbeTests
             var lbPos11 = arena.Npcs[(int)NpcId.LamBa].view.transform.position;
             motor.PlaceOnGround(new Vector2(lbPos11.x - 0.8f, lbPos11.y + 0.1f), resetCombat: false);
             yield return new WaitForFixedUpdate();
-            Assert.IsTrue(questSession.ExecuteNpcQuestOption(new QuestNpcMenuOption(QuestNpcMenuOptionKind.AcceptQuest, "Q11", "Nhận nhiệm vụ"), NpcId.LamBa).ok);
+            Assert.IsTrue(questSession.ExecuteNpcQuestOption(new QuestNpcMenuOption(QuestNpcMenuOptionKind.AcceptQuest, "Q11", "Nhận nhiệm vụ"), NpcId.BachLuyen).ok);
             economy.GrantQuestReward(0, 0, "q_nguyen_lieu_co_an", 3, motor.Position);
             Assert.AreEqual(1, questSession.Machine.GetActiveStepIndex("Q11"));
             var lbOpt = questSession.GetNpcMenuOptions(NpcId.LamBa).FirstOrDefault(o => o.QuestId == "Q11" && o.Kind == QuestNpcMenuOptionKind.QuestAction);
             Assert.IsNotNull(lbOpt);
             Assert.IsTrue(questSession.ExecuteNpcQuestOption(lbOpt, NpcId.LamBa).ok);
             Assert.AreEqual(2, questSession.Machine.GetActiveStepIndex("Q11"));
+
+            int freeBefore = economy.Bag.EmptySlots;
+            Assert.IsTrue(economy.DevGrantItem("arm_1_hac_giap", freeBefore.ToString()).ok);
+            var smithOption = questSession.GetNpcMenuOptions(NpcId.BachLuyen)
+                .Single(o => o.QuestId == "Q11" && o.Kind == QuestNpcMenuOptionKind.QuestAction);
+            Assert.IsFalse(questSession.ExecuteNpcQuestOption(smithOption, NpcId.BachLuyen).ok);
+            Assert.AreEqual(2, questSession.Machine.GetActiveStepIndex("Q11"));
+            Assert.AreEqual(3, economy.CountItem("q_nguyen_lieu_co_an"));
+            Assert.AreEqual(0, economy.CountItem("q_manh_tran_an_1"));
+            Assert.IsTrue(economy.Bag.TryRemoveFromSlot(economy.Bag.Capacity - 1, 1, out _));
+            Assert.IsTrue(economy.Bag.TryRemoveFromSlot(economy.Bag.Capacity - 2, 1, out _));
 
             var blPos11 = arena.Npcs[(int)NpcId.BachLuyen].view.transform.position;
             motor.PlaceOnGround(new Vector2(blPos11.x - 0.8f, blPos11.y + 0.1f), resetCombat: false);
@@ -401,16 +426,126 @@ namespace HuyenLo.ProbeTests
             Assert.AreEqual(1, economy.CountItem("q_manh_tran_an_2"));
             Assert.AreEqual(1, economy.CountItem("q_manh_tran_an_3"));
             uiRouter.CloseAllModals();
+
+            combat.AIEnabled = false;
+            var sealZones = new[] { ArenaMockZoneManager.TrucAnhLamZoneId,
+                ArenaMockZoneManager.BachVanNhaiZoneId, ArenaMockZoneManager.XichNhamCocZoneId };
+            for (int i = 0; i < sealZones.Length; i++)
+            {
+                string sealId = $"SealPlacement_{i + 1}";
+                Assert.IsTrue(worldInter.TryGetAnchorPosition(sealId, out var sealPos));
+                Assert.IsTrue(zoneMgr.SwitchZone(sealZones[i], sealPos));
+                Assert.IsTrue(worldInter.TryInteract(sealId, out string message), message);
+            }
+            Assert.AreEqual(QuestState.ReadyToTurnIn, questSession.Machine.GetQuestState("Q11", combat.PlayerLevel));
+            economy.GrantQuestReward(0, 0, "q_nguyen_lieu_co_an", 1, motor.Position);
+            Assert.IsTrue(zoneMgr.SwitchZone(ArenaMockZoneManager.VanKheZoneId, blPos11));
+            var turnInQ11 = questSession.GetNpcMenuOptions(NpcId.BachLuyen)
+                .Single(o => o.QuestId == "Q11" && o.Kind == QuestNpcMenuOptionKind.TurnInQuest);
+            Assert.IsTrue(questSession.ExecuteNpcQuestOption(turnInQ11, NpcId.BachLuyen).ok);
+            Assert.AreEqual(0, economy.CountItem("q_nguyen_lieu_co_an"));
+            Assert.GreaterOrEqual(combat.PlayerLevel, 17);
+            Assert.AreEqual(QuestState.Available, questSession.Machine.GetQuestState("Q12", combat.PlayerLevel));
             yield return null;
         }
 
         [UnityTest]
+        public IEnumerator OwnedDropBeatsFartherAutoMobButNotExplicitMob()
+        {
+            var zone = Object.FindAnyObjectByType<ArenaMockZoneManager>();
+            zone.SwitchZone(ArenaMockZoneManager.SandboxZoneId, new Vector2(25.5f, 3f));
+            combat.AIEnabled = false;
+            var loot = Object.FindAnyObjectByType<GroundLootSession>();
+            combat.Select(0, BambooProbeCombatSession.FocusMode.Auto);
+            long gold = economy.Gold;
+            var own = loot.SpawnDebugDrop(motor.Position, null, 1, goldAmount: 3);
+            yield return new WaitForSeconds(GroundLootSession.DropLandDelaySeconds + 0.1f);
+
+            Assert.AreEqual(own.DropId, uiRouter.FocusedDropId);
+            Assert.Less(combat.Focus, 0);
+            Assert.IsTrue(uiRouter.TryHandleWorldInteractKey());
+            Assert.AreEqual(gold + 3, economy.Gold);
+            Assert.IsNull(loot.Container.GetByDropId(own.DropId));
+
+            combat.Select(0);
+            var second = loot.SpawnDebugDrop(motor.Position, null, 1, goldAmount: 3);
+            yield return new WaitForSeconds(GroundLootSession.DropLandDelaySeconds + 0.1f);
+            Assert.AreEqual(0, combat.Focus);
+            Assert.AreNotEqual(second.DropId, uiRouter.FocusedDropId);
+        }
+
+        [UnityTest]
+        public IEnumerator ZoneRoundTripKeepsMobLifeAndBossRespawnDeadline()
+        {
+            var zone = Object.FindAnyObjectByType<ArenaMockZoneManager>();
+            zone.SwitchZone(ArenaMockZoneManager.TrucAnhLamZoneId);
+            combat.AIEnabled = false;
+            var normal = combat.Mobs[0];
+            combat.HurtMob(0, 1, direct: false);
+            int hp = normal.hp;
+            int life = normal.life;
+            bool variant = normal.IsLinhBien;
+
+            zone.SwitchZone(ArenaMockZoneManager.CoAnCamDiaZoneId);
+            int bossIndex = System.Array.FindIndex(combat.Mobs, m => m.view.Definition.boss);
+            var boss = combat.Mobs[bossIndex];
+            var encounter = combat.BossEncounter;
+            int bossLife = boss.life;
+            combat.HurtMob(bossIndex, boss.hp, direct: false);
+            zone.SwitchZone(ArenaMockZoneManager.TrucAnhLamZoneId);
+            yield return new WaitForFixedUpdate();
+
+            Assert.AreSame(normal, combat.Mobs[0]);
+            Assert.AreEqual(hp, normal.hp);
+            Assert.AreEqual(life, normal.life);
+            Assert.AreEqual(variant, normal.IsLinhBien);
+
+            zone.SwitchZone(ArenaMockZoneManager.CoAnCamDiaZoneId);
+            yield return new WaitForFixedUpdate();
+            Assert.AreSame(encounter, combat.BossEncounter);
+            Assert.AreEqual(0, boss.hp);
+            Assert.AreEqual(bossLife, boss.life);
+            Assert.IsFalse(combat.Mobs.Any(m => m.spawnGroup == "CA_DaoVeVault"));
+        }
+
+        [UnityTest]
+        public IEnumerator CameraFollowsAHighJumpInCompactMap()
+        {
+            var zone = Object.FindAnyObjectByType<ArenaMockZoneManager>();
+            Assert.IsTrue(zone.SwitchZone(ArenaMockZoneManager.BachVanNhaiZoneId, new Vector2(25.125f, 6f)));
+            combat.AIEnabled = false;
+            arena.GetComponent<BambooProbeInput>().enabled = false;
+            yield return new WaitForSeconds(0.2f);
+
+            var camera = Camera.main;
+            float settledY = camera.transform.position.y;
+            motor.SubmitIntent(0f, jumpPressed: true, jumpHeld: true, jumpReleased: false);
+            float highestY = settledY;
+            float until = Time.time + 0.75f;
+            while (Time.time < until)
+            {
+                yield return null;
+                highestY = Mathf.Max(highestY, camera.transform.position.y);
+            }
+
+            Assert.Greater(motor.AirJumpCount, 0);
+            Assert.Greater(highestY - settledY, 0.25f);
+        }
+
+        [UnityTest]
         public IEnumerator Boss141FullPatternsCuongMachAndJumpDodgeWork()
+            => RunBoss141Encounter(ArenaMockZoneManager.SandboxZoneId);
+
+        [UnityTest]
+        public IEnumerator CoAnBossUsesSandboxPatternsAndJumpDodge()
+            => RunBoss141Encounter(ArenaMockZoneManager.CoAnCamDiaZoneId);
+
+        private IEnumerator RunBoss141Encounter(string zoneId)
         {
             var zoneMgr = Object.FindAnyObjectByType<ArenaMockZoneManager>();
             var loot = Object.FindAnyObjectByType<GroundLootSession>();
             var interPresenter = Object.FindAnyObjectByType<InteractablePresenter>();
-            Assert.IsTrue(zoneMgr.SwitchZone(ArenaMockZoneManager.SandboxZoneId));
+            Assert.IsTrue(zoneMgr.SwitchZone(zoneId));
             yield return null;
 
             economy.DevApplyPresetProfile(DevProfileId.SwordLv20);
@@ -422,14 +557,15 @@ namespace HuyenLo.ProbeTests
             var boss = combat.Mobs[bossIdx];
             Assert.IsNotNull(combat.BossEncounter);
 
-            motor.PlaceOnGround(new Vector2(boss.home.x - 10.0f, boss.home.y), resetCombat: false);
+            if (zoneId == ArenaMockZoneManager.SandboxZoneId)
+                motor.PlaceOnGround(new Vector2(boss.home.x - 10.0f, boss.home.y), resetCombat: false);
             yield return new WaitForFixedUpdate();
             yield return null;
             Assert.IsFalse(boss.engaged);
             Assert.IsFalse(combat.BossEncounter.ActiveAction.Active);
 
             Vector2 bossGround = new Vector2(boss.home.x - 1.8f, boss.home.y);
-            motor.PlaceOnGround(bossGround, resetCombat: false);
+            Assert.IsTrue(motor.PlaceOnGround(bossGround, resetCombat: false));
             yield return new WaitForFixedUpdate();
             yield return null;
 
@@ -457,7 +593,7 @@ namespace HuyenLo.ProbeTests
             Assert.IsTrue(combat.IsBossCuongMachActive);
 
             combat.SetPlayerHpMpForProbe(combat.MaxHP, combat.MaxMP);
-            motor.PlaceOnGround(bossGround, resetCombat: false);
+            Assert.IsTrue(motor.PlaceOnGround(bossGround, resetCombat: false));
             yield return new WaitForFixedUpdate();
             int hpBeforeHit = combat.PlayerHP;
             for (int step = 0; step < 40 && combat.PlayerHP == hpBeforeHit; step++)
@@ -1110,7 +1246,7 @@ namespace HuyenLo.ProbeTests
                 // Cropped CameraBounds check + Full-width downward raycast seam sweep every 0.25u -> zero fall-through seams
                 Bounds cb = z.cameraBounds.bounds;
                 Assert.AreEqual(ZoneMatrixTopology.TileSize, cb.min.x, 0.02f, $"{z.zoneId} CameraBounds must crop col 0 sentinel frame");
-                Assert.GreaterOrEqual(cb.size.y, 11.20f, $"{z.zoneId} CameraBounds must fit unified 5.625 ortho camera frustum (11.25u)");
+                Assert.GreaterOrEqual(cb.size.y, ArenaMockZoneManager.StandardCameraBoundsHeight - 0.01f, $"{z.zoneId} CameraBounds must preserve Sandbox vertical travel");
                 for (float sx = cb.min.x + 0.50f; sx <= cb.max.x - 0.50f; sx += 0.25f)
                 {
                     int c = motor.gameObject.scene.GetPhysicsScene2D().Raycast(new Vector2(sx, 14f), Vector2.down, 16f, filter, hits);

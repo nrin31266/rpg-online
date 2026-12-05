@@ -18,6 +18,15 @@ namespace HuyenLo.Probes.Economy
             nextId = idGenerator ?? throw new ArgumentNullException(nameof(idGenerator));
         }
 
+        internal InventoryContainer CreatePreview()
+        {
+            long previewId = 0;
+            var preview = new InventoryContainer(Capacity, () => ++previewId);
+            for (int i = 0; i < slots.Length; i++)
+                preview.slots[i] = slots[i]?.Clone();
+            return preview;
+        }
+
         public ItemInstance GetSlot(int index) => index >= 0 && index < slots.Length ? slots[index] : null;
 
         public int UsedSlots

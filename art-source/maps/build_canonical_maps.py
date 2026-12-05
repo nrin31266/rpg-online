@@ -823,7 +823,6 @@ def build_all_maps() -> list[tuple[str, dict]]:
             {"name": "CA_DaoVeMidEast", "mobTemplateId": 7, "count": 2, "minX": 13.0, "maxX": 16.2, "y": 12.00, "fixedAppearance": False, "linhBien": False},
             {"name": "CA_DaoVeLowerEast", "mobTemplateId": 7, "count": 3, "minX": 17.0, "maxX": 21.4, "y": 10.50, "fixedAppearance": False, "linhBien": False},
             {"name": "CA_DaoVeLowerMid", "mobTemplateId": 7, "count": 3, "minX": 12.5, "maxX": 16.8, "y": 8.25, "fixedAppearance": False, "linhBien": False},
-            {"name": "CA_DaoVeVault", "mobTemplateId": 7, "count": 5, "minX": 3.5, "maxX": 17.5, "y": 5.25, "fixedAppearance": False, "linhBien": False},
             {"name": "HT_Boss", "mobTemplateId": 8, "count": 1, "minX": 7.5, "maxX": 17.5, "y": 2.25, "fixedAppearance": True, "linhBien": False},
         ],
         "interactables": [],
