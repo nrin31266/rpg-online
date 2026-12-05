@@ -17,5 +17,15 @@ namespace HuyenLo.Probes
             data.animationStartTime = 0;
             return true;
         }
+
+        public static void SyncAnimatedTilemaps(GameObject root)
+        {
+            if (root == null) return;
+            foreach (var tilemap in root.GetComponentsInChildren<Tilemap>(true))
+            {
+                if (tilemap.name is "ShallowWater" or "BackgroundBamboo" or "SubmergedGround")
+                    tilemap.animationFrameRate = ArenaAnimationSpeed;
+            }
+        }
     }
 }

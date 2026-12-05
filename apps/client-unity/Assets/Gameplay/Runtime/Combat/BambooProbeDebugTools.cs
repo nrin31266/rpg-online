@@ -47,6 +47,19 @@ namespace HuyenLo.Probes
             set { if (colliderOverlay != null) colliderOverlay.SetActive(value); }
         }
 
+        public void SetActiveColliderOverlay(GameObject overlay)
+        {
+            if (colliderOverlay == overlay)
+            {
+                if (colliderOverlay != null) colliderOverlay.SetActive(ShowColliders);
+                return;
+            }
+            bool visible = ShowColliders;
+            if (colliderOverlay != null) colliderOverlay.SetActive(false);
+            colliderOverlay = overlay;
+            if (colliderOverlay != null) colliderOverlay.SetActive(visible);
+        }
+
         public void SetAllDebugOverlays(bool enabled)
         {
             ShowAttackRange = enabled;

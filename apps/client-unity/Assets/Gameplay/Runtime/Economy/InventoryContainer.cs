@@ -7,6 +7,7 @@ namespace HuyenLo.Probes.Economy
     {
         private readonly ItemInstance[] slots;
         private readonly Func<long> nextId;
+        private readonly Dictionary<string, bool> knownStackable = new Dictionary<string, bool>(StringComparer.Ordinal);
 
         public int Capacity => slots.Length;
 
@@ -15,6 +16,15 @@ namespace HuyenLo.Probes.Economy
             if (capacity <= 0) throw new ArgumentOutOfRangeException(nameof(capacity));
             slots = new ItemInstance[capacity];
             nextId = idGenerator ?? throw new ArgumentNullException(nameof(idGenerator));
+        }
+
+        internal InventoryContainer CreatePreview()
+        {
+            long previewId = 0;
+            var preview = new InventoryContainer(Capacity, () => ++previewId);
+            for (int i = 0; i < slots.Length; i++)
+                preview.slots[i] = slots[i]?.Clone();
+            return preview;
         }
 
         public ItemInstance GetSlot(int index) => index >= 0 && index < slots.Length ? slots[index] : null;
@@ -61,6 +71,7 @@ namespace HuyenLo.Probes.Economy
             ItemDefinition def, long quantity, ItemRarity rarity = ItemRarity.Common, int enhanceLevel = 0, ItemBinding binding = ItemBinding.None)
         {
             if (def == null) return (false, 0, "Vật phẩm không tồn tại");
+            if (!string.IsNullOrEmpty(def.id)) knownStackable[def.id] = def.stackable;
             if (quantity <= 0 || quantity > int.MaxValue) return (false, 0, "Số lượng phải là số nguyên dương (1..2.147.483.647)");
 
             if (!def.stackable)
@@ -171,6 +182,8 @@ namespace HuyenLo.Probes.Economy
             if (instance == null) return false;
             int free = FirstEmptySlot();
             if (free < 0) return false;
+            if (!string.IsNullOrEmpty(instance.templateId) && !knownStackable.ContainsKey(instance.templateId))
+                knownStackable[instance.templateId] = false;
             instance.quantity = 1;
             slots[free] = instance;
             return true;
@@ -225,6 +238,180 @@ namespace HuyenLo.Probes.Economy
                 if (cur.quantity == 0) slots[i] = null;
             }
             return true;
+        }
+
+        public bool TrySplitStack(int slotIndex, int splitQuantity, out int destinationSlot, out string reason)
+            => TrySplitStack(slotIndex, splitQuantity, null, out destinationSlot, out reason);
+
+        public bool TrySplitStack(
+            int slotIndex,
+            int splitQuantity,
+            Func<string, bool> isStackable,
+            out int destinationSlot,
+            out string reason)
+        {
+            destinationSlot = -1;
+            if (slotIndex < 0 || slotIndex >= slots.Length)
+            {
+                reason = "Ô hành trang không hợp lệ";
+                return false;
+            }
+
+            var cur = slots[slotIndex];
+            if (cur == null)
+            {
+                reason = "Ô hành trang trống";
+                return false;
+            }
+
+            if (!IsEntryStackable(cur, isStackable))
+            {
+                reason = "Vật phẩm này không thể chia chồng";
+                return false;
+            }
+
+            if (splitQuantity < 1 || splitQuantity >= cur.quantity)
+            {
+                reason = "Số lượng tách phải nằm trong 1..(số lượng hiện có - 1)";
+                return false;
+            }
+
+            int free = FirstEmptySlot();
+            if (free < 0)
+            {
+                reason = $"Hành trang đầy ({UsedSlots}/{Capacity}), cần thêm 1 ô trống để tách";
+                return false;
+            }
+
+            cur.quantity -= splitQuantity;
+            slots[free] = new ItemInstance
+            {
+                instanceId = nextId(),
+                templateId = cur.templateId,
+                quantity = splitQuantity,
+                rarity = cur.rarity,
+                enhanceLevel = cur.enhanceLevel,
+                binding = cur.binding
+            };
+            destinationSlot = free;
+            reason = string.Empty;
+            return true;
+        }
+
+        public void SortAndMerge(Func<string, int> categoryOrder)
+            => SortAndMerge(categoryOrder, null);
+
+        public void SortAndMerge(Func<string, int> categoryOrder, Func<string, bool> isStackable)
+        {
+            // Pass 1 (NSO bagSort/boxSort style): merge compatible stackable stacks forward.
+            for (int i = 0; i < slots.Length; i++)
+            {
+                var target = slots[i];
+                if (target == null || !IsEntryStackable(target, isStackable)) continue;
+
+                for (int j = i + 1; j < slots.Length; j++)
+                {
+                    var source = slots[j];
+                    if (source == null || !IsEntryStackable(source, isStackable)) continue;
+                    if (!target.IsCompatibleWith(source.templateId, source.binding, source.rarity, source.enhanceLevel)) continue;
+
+                    long room = (long)int.MaxValue - target.quantity;
+                    if (room <= 0) break;
+
+                    int move = (int)Math.Min(room, source.quantity);
+                    target.quantity += move;
+                    source.quantity -= move;
+                    if (source.quantity <= 0) slots[j] = null;
+                }
+            }
+
+            // Pass 2: deterministic category + template + enhance + rarity ordering, compacted to slot 0..N-1.
+            var items = new List<ItemInstance>(UsedSlots);
+            for (int i = 0; i < slots.Length; i++)
+            {
+                if (slots[i] != null) items.Add(slots[i]);
+            }
+
+            items.Sort((a, b) =>
+            {
+                int catA = categoryOrder != null ? categoryOrder(a.templateId) : 0;
+                int catB = categoryOrder != null ? categoryOrder(b.templateId) : 0;
+                int cmp = catA.CompareTo(catB);
+                if (cmp != 0) return cmp;
+
+                cmp = string.Compare(a.templateId, b.templateId, StringComparison.Ordinal);
+                if (cmp != 0) return cmp;
+
+                cmp = b.enhanceLevel.CompareTo(a.enhanceLevel);
+                if (cmp != 0) return cmp;
+
+                cmp = ((int)b.rarity).CompareTo((int)a.rarity);
+                if (cmp != 0) return cmp;
+
+                cmp = ((int)a.binding).CompareTo((int)b.binding);
+                if (cmp != 0) return cmp;
+
+                return a.instanceId.CompareTo(b.instanceId);
+            });
+
+            Array.Clear(slots, 0, slots.Length);
+            for (int i = 0; i < items.Count; i++) slots[i] = items[i];
+        }
+
+        public bool CanDiscard(
+            int slotIndex,
+            Func<string, bool> isQuestItem,
+            out bool requiresConfirmation,
+            out string reason)
+        {
+            requiresConfirmation = false;
+            if (slotIndex < 0 || slotIndex >= slots.Length || slots[slotIndex] == null)
+            {
+                reason = "Ô hành trang trống";
+                return false;
+            }
+
+            var cur = slots[slotIndex];
+            if (cur.binding == ItemBinding.QuestBound ||
+                cur.binding == ItemBinding.TutorialStarter ||
+                (isQuestItem != null && isQuestItem(cur.templateId)))
+            {
+                reason = "Không thể hủy vật phẩm nhiệm vụ hoặc vật phẩm gắn kết";
+                return false;
+            }
+
+            requiresConfirmation = cur.rarity >= ItemRarity.Rare || cur.enhanceLevel >= 1;
+            reason = string.Empty;
+            return true;
+        }
+
+        public bool TryDiscard(
+            int slotIndex,
+            Func<string, bool> isQuestItem,
+            bool confirmed,
+            out string reason)
+        {
+            if (!CanDiscard(slotIndex, isQuestItem, out var requiresConfirmation, out reason))
+                return false;
+
+            if (requiresConfirmation && !confirmed)
+            {
+                reason = "Vật phẩm Hiếm trở lên hoặc đã cường hóa cần xác nhận để hủy";
+                return false;
+            }
+
+            slots[slotIndex] = null;
+            reason = string.Empty;
+            return true;
+        }
+
+        private bool IsEntryStackable(ItemInstance entry, Func<string, bool> isStackable)
+        {
+            if (entry == null) return false;
+            if (isStackable != null) return isStackable(entry.templateId);
+            if (entry.quantity > 1) return true;
+            if (entry.enhanceLevel > 0) return false;
+            return !knownStackable.TryGetValue(entry.templateId, out var known) || known;
         }
 
         private int FirstEmptySlot()

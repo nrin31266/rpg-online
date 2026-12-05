@@ -47,6 +47,7 @@ intentional contract changes update that owner and its consumers; other document
   scopes. Do not overwrite artwork, reimport everything or regenerate a catalog outside the task.
 - Editable sources go in `art-source/`; import each selected PNG once into Unity. Keep provenance per
   [pipeline](docs/00-development/tooling-and-assets.md#duong-di-asset); exclude rejects, caches and verbose output.
+- Multi-file image inspection: when browsing or picking sprites/effects/objects/mobs from directories containing many PNGs (such as `research/SRC NSOACE FIX/Data/Img/` or `art-source/`), never read individual PNGs one by one. First generate a labeled contact-sheet PNG grid (filename + dimensions per cell) into scratch/temp using Python/PIL, then inspect only the contact sheet(s).
 - PixelLab supports web/Aseprite and MCP/API workflows. Generation tasks need a reference, output, reviewer and
   assigned credit/call ceiling. No assigned ceiling means no generation. Do not buy plans, retry indefinitely
   or generate when inspection is sufficient. Keep keys in local config/environment, never Git, Client or logs.

@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using HuyenLo.Probes.Economy;
+using HuyenLo.Probes.Presentation;
+using HuyenLo.Probes.Simulation;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -29,6 +31,19 @@ namespace HuyenLo.Probes.UI
         Death = 8
     }
 
+    public enum ToastCategory
+    {
+        Auto = 0,
+        Loot = 1,
+        Quest = 2,
+        Progression = 3,
+        Economy = 4,
+        Zone = 5,
+        Error = 6,
+        System = 7
+    }
+
+    [DefaultExecutionOrder(-50)]
     public sealed class ArenaUiRouter : MonoBehaviour
     {
         [SerializeField] private ArenaUiTheme theme;
@@ -48,18 +63,43 @@ namespace HuyenLo.Probes.UI
         [SerializeField] private GameObject toastRoot;
         [SerializeField] private Image toastIcon;
         [SerializeField] private TMP_Text toastText;
+        private CanvasGroup toastCanvasGroup;
+
+        private struct ToastEntry
+        {
+            public bool success;
+            public ToastCategory category;
+            public string message;
+            public int mergedCount;
+        }
 
         private readonly List<ArenaModalKind> modalStack = new List<ArenaModalKind>();
         private readonly Dictionary<ArenaModalKind, GameObject> modalSelections = new Dictionary<ArenaModalKind, GameObject>();
+        private readonly List<ToastEntry> toastQueue = new List<ToastEntry>();
+        private const int MaxToastQueueCount = 8;
+        private const int MaxMergedToastFragments = 5;
+        private const int MaxMergedToastChars = 220;
         private int consumedFrame = -1;
+        private string activeToastText = string.Empty;
+        private string lastEnqueuedToastText = string.Empty;
         private float toastStartedAt;
         private float toastPreHold;
         private float toastOverflow;
         private float toastScrollDuration;
         private float toastTotalDuration;
+        private float toastCooldownUntil;
+        private Image toastBgImage;
+        public int QueuedToastCount => toastQueue.Count;
+        public string ActiveToastText => activeToastText;
+        public string PeekQueuedToastText(int index) => index >= 0 && index < toastQueue.Count ? toastQueue[index].message : string.Empty;
         private ArenaEconomySession economy;
         private BambooProbeCombatSession combat;
+        private BambooProbeMotor motor;
         private BambooProbeArena arena;
+        private GroundLootSession lootSession;
+        private QuestSession questSession;
+        private WorldInteractableSession interactableSession;
+        private ArenaAudioPresenter audioPresenter;
         private Image navigationFrame;
         private GameObject navigationSelection;
         private Vector2 heldNavigationDirection;
@@ -73,6 +113,18 @@ namespace HuyenLo.Probes.UI
         private Action entryClosed;
         private GameObject entryReturnSelection;
         private bool npcFocusExplicit;
+        private bool dropFocusExplicit;
+        private bool interactableFocusExplicit;
+        private enum WorldApproachKind { None, Npc, Drop, Interactable }
+        private WorldApproachKind pendingApproachKind;
+        private int pendingApproachNpcIndex = -1;
+        private long pendingApproachDropId = -1;
+        private string pendingApproachInteractableId;
+        private float pendingApproachUntil;
+        private float pendingApproachProgressAt;
+        private float pendingApproachProgressX;
+        private BambooProbeDebugTools probeDebugTools;
+        private BambooProbeSkillPreview probeSkillPreview;
         private bool deathObserving;
         private bool deathModalTriggered;
 
@@ -82,11 +134,22 @@ namespace HuyenLo.Probes.UI
 
         public ArenaUiTheme Theme => theme;
         public ArenaHudView HudView => hudView;
+        public ArenaWorldHudOverlay WorldHud => worldOverlay;
         public ArenaEconomySession Economy => economy;
         public BambooProbeCombatSession Combat => combat;
         public BambooProbeArena Arena => arena;
+        public GroundLootSession LootSession => lootSession != null ? lootSession : (lootSession = FindAnyObjectByType<GroundLootSession>());
+        public QuestSession QuestSession => questSession != null ? questSession : (questSession = FindAnyObjectByType<QuestSession>());
+        public WorldInteractableSession InteractableSession => interactableSession != null ? interactableSession : (interactableSession = FindAnyObjectByType<WorldInteractableSession>());
+        public ArenaAudioPresenter AudioPresenter => audioPresenter != null ? audioPresenter : (audioPresenter = FindAnyObjectByType<ArenaAudioPresenter>());
         public int FocusedNpcIndex { get; private set; } = -1;
         public bool IsNpcFocusPinned => FocusedNpcIndex >= 0 && npcFocusExplicit;
+        public long FocusedDropId { get; private set; } = -1;
+        public string FocusedInteractableId { get; private set; }
+        public bool IsDropFocusPinned => FocusedDropId >= 0 && dropFocusExplicit;
+        public bool IsInteractableFocusPinned => !string.IsNullOrEmpty(FocusedInteractableId) && interactableFocusExplicit;
+        public bool HasPendingWorldApproach => pendingApproachKind != WorldApproachKind.None;
+        public string PendingApproachInteractableId => pendingApproachKind == WorldApproachKind.Interactable ? pendingApproachInteractableId : null;
         public bool ShowExitArrows { get; set; } = true;
         public bool ShowQuestArrow { get; set; } = true;
         public int TrackedQuestIndex { get; set; } = 0; // 0 = Auto (Q6 -> Q12), 1 = Q6, 2 = Q12
@@ -112,12 +175,27 @@ namespace HuyenLo.Probes.UI
         private void Awake()
         {
             combat = FindAnyObjectByType<BambooProbeCombatSession>();
+            motor = combat != null ? combat.GetComponent<BambooProbeMotor>() : FindAnyObjectByType<BambooProbeMotor>();
             economy = FindAnyObjectByType<ArenaEconomySession>();
             arena = FindAnyObjectByType<BambooProbeArena>();
+            lootSession = FindAnyObjectByType<GroundLootSession>();
+            questSession = FindAnyObjectByType<QuestSession>();
+            interactableSession = FindAnyObjectByType<WorldInteractableSession>();
+            audioPresenter = FindAnyObjectByType<ArenaAudioPresenter>();
+            if (combat != null)
+            {
+                probeDebugTools = combat.GetComponent<BambooProbeDebugTools>();
+                probeSkillPreview = combat.GetComponent<BambooProbeSkillPreview>();
+            }
             if (theme != null && theme.bodyBold != null && theme.bodyBold.sourceFontFile != null)
                 BambooProbeCombatText.LabelFont = theme.bodyBold.sourceFontFile;
             if (toastRoot != null) toastRoot.SetActive(false);
             RefreshModalVisibility();
+        }
+
+        private void FixedUpdate()
+        {
+            StepWorldApproach();
         }
 
         private void OnEnable()
@@ -127,6 +205,7 @@ namespace HuyenLo.Probes.UI
 
         private void OnDisable()
         {
+            CancelWorldApproach(clearMotorMove: true);
             if (economy != null) economy.OnStateChanged -= HandleEconomyChanged;
         }
 
@@ -147,6 +226,15 @@ namespace HuyenLo.Probes.UI
             UpdateToast();
             UpdateUnifiedAutoFocus();
             UpdateDeathFlow();
+            HandleWorldInteractFallback();
+
+            if (!HasBlockingModal && !HasEntryPrompt && !IsTextInputFocused && Keyboard.current != null &&
+                (Keyboard.current.escapeKey.wasPressedThisFrame || Keyboard.current.digit2Key.wasPressedThisFrame) &&
+                (combat == null || (!combat.Pending && combat.Focus < 0)) && FocusedNpcIndex < 0)
+            {
+                ClearDropFocus();
+                ClearInteractableFocus();
+            }
 
             // Prevent UGUI button click on HUD from leaving EventSystem selection stuck on a button.
             if (!HasBlockingModal && !IsTextInputFocused && EventSystem.current != null && EventSystem.current.currentSelectedGameObject != null)
@@ -158,6 +246,11 @@ namespace HuyenLo.Probes.UI
             if (EventSystem.current != null)
                 EventSystem.current.sendNavigationEvents = !HasBlockingModal;
             UpdateNavigationFrame();
+        }
+
+        private void LateUpdate()
+        {
+            HandleWorldClickFocus();
         }
 
         private Transform ModalRoot => HasEntryPrompt ? entryRoot : TopModal switch
@@ -444,7 +537,7 @@ namespace HuyenLo.Probes.UI
                 best = candidate;
                 bestScore = score;
             }
-            if (best == null && direction.x != 0f && (current.name.StartsWith("NpcAction_") || current.name.StartsWith("DeathAction_")) && current.transform.parent != null)
+            if (best == null && direction.x != 0f && (current.name.StartsWith("NpcAction_") || current.name.StartsWith("QuestOpt_") || current.name.StartsWith("DeathAction_")) && current.transform.parent != null)
             {
                 var siblingActions = new List<Selectable>();
                 for (int i = 0; i < current.transform.parent.childCount; i++)
@@ -531,6 +624,344 @@ namespace HuyenLo.Probes.UI
             else
                 ArenaUiStyle.Stretch(navigationFrame.rectTransform, 1f, 1f, 1f, 1f);
             navigationFrame.enabled = true;
+        }
+
+        private void HandleWorldInteractFallback()
+        {
+            if (HasBlockingModal || HasEntryPrompt || IsTextInputFocused || ConsumedGameplayInputThisFrame) return;
+            if (combat == null || !combat.enabled || !combat.CombatEnabled || combat.PlayerHP <= 0) return;
+            if (combat.TryGetComponent<BambooProbeInput>(out var probeInput))
+            {
+                if (!probeInput.isActiveAndEnabled && probeInput.AutoMode == BambooProbeInput.AttackMode.Manual)
+                {
+                    var fallbackKb = Keyboard.current;
+                    if (fallbackKb != null && (fallbackKb.eKey.wasPressedThisFrame || fallbackKb.enterKey.wasPressedThisFrame || fallbackKb.numpadEnterKey.wasPressedThisFrame))
+                    {
+                        if (TryHandleWorldInteractKey())
+                            MarkGameplayInputConsumed();
+                    }
+                }
+                return;
+            }
+
+            var kb = Keyboard.current;
+            if (kb == null || !(kb.eKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame))
+                return;
+
+            if (TryHandleWorldInteractKey())
+                MarkGameplayInputConsumed();
+        }
+
+        public void CancelWorldApproach(bool clearMotorMove = true)
+        {
+            if (pendingApproachKind == WorldApproachKind.None) return;
+            pendingApproachKind = WorldApproachKind.None;
+            pendingApproachNpcIndex = -1;
+            pendingApproachDropId = -1;
+            pendingApproachInteractableId = null;
+            if (clearMotorMove && motor != null)
+                motor.SetMove(0f);
+        }
+
+        private BambooProbeMotor EnsureMotor()
+        {
+            if (motor == null)
+                motor = combat != null ? combat.GetComponent<BambooProbeMotor>() : FindAnyObjectByType<BambooProbeMotor>();
+            return motor;
+        }
+
+        private bool PathCrossesOtherEdgeExit(Vector2 fromPos, float destinationX, string allowedInteractableId)
+        {
+            var worldInter = InteractableSession;
+            if (worldInter == null || worldInter.Anchors == null) return false;
+            float delta = destinationX - fromPos.x;
+            float absDelta = Mathf.Abs(delta);
+            if (absDelta <= 0.05f) return false;
+            for (int i = 0; i < worldInter.Anchors.Count; i++)
+            {
+                var entry = worldInter.Anchors[i];
+                if (entry == null || entry.kind != HuyenLo.Gameplay.Domain.WorldInteractableKind.EdgeExit || string.IsNullOrEmpty(entry.id))
+                    continue;
+                if (string.Equals(entry.id, allowedInteractableId, StringComparison.Ordinal))
+                    continue;
+                if (!worldInter.IsAnchorActiveInCurrentZone(entry.id) || !worldInter.TryGetDef(entry.id, out var def))
+                    continue;
+                if (Mathf.Abs(def.position.y - fromPos.y) > 2.2f)
+                    continue;
+                float edgeDelta = def.position.x - fromPos.x;
+                if (edgeDelta * delta > 0f && Mathf.Abs(edgeDelta) < absDelta)
+                    return true;
+            }
+            return false;
+        }
+
+        private bool BeginWorldApproach(WorldApproachKind kind, Vector2 targetPos, float interactRange, int npcIndex = -1, long dropId = -1, string interactableId = null)
+        {
+            var m = EnsureMotor();
+            if (m == null || combat == null) return false;
+            if (!combat.CanApproachWorldPoint(targetPos, interactRange))
+                return false;
+
+            float dy = Mathf.Abs(m.Position.y - targetPos.y);
+            float effectiveRange = Mathf.Max(0.35f, interactRange - 0.15f);
+            float horizReach = Mathf.Sqrt(Mathf.Max(0.0625f, effectiveRange * effectiveRange - dy * dy));
+            float destinationX = Mathf.MoveTowards(targetPos.x, m.Position.x, horizReach);
+            if (PathCrossesOtherEdgeExit(m.Position, destinationX, interactableId))
+                return false;
+
+            combat.CancelPending();
+            pendingApproachKind = kind;
+            pendingApproachNpcIndex = npcIndex;
+            pendingApproachDropId = dropId;
+            pendingApproachInteractableId = interactableId;
+            pendingApproachUntil = Time.time + 3.5f;
+            pendingApproachProgressAt = Time.time;
+            pendingApproachProgressX = m.Position.x;
+            m.SetMove(Mathf.Sign(targetPos.x - m.Position.x));
+            return true;
+        }
+
+        private bool TryStartWorldApproachNpc(int npcIndex)
+        {
+            if (arena == null || arena.Npcs == null || npcIndex < 0 || npcIndex >= arena.Npcs.Length) return false;
+            var view = arena.Npcs[npcIndex].view;
+            if (view == null || !view.gameObject.activeInHierarchy) return false;
+            return BeginWorldApproach(WorldApproachKind.Npc, view.transform.position, ArenaEconomySession.NpcInteractRange, npcIndex: npcIndex);
+        }
+
+        private bool TryStartWorldApproachDrop(long dropId)
+        {
+            var loot = LootSession;
+            var drop = loot != null ? loot.Container.GetByDropId(dropId) : null;
+            if (drop == null) return false;
+            return BeginWorldApproach(WorldApproachKind.Drop, drop.Position, loot.Container.PickupRange, dropId: dropId);
+        }
+
+        private bool TryStartWorldApproachInteractable(string interactableId)
+        {
+            var worldInter = InteractableSession;
+            if (string.IsNullOrEmpty(interactableId) || worldInter == null || !worldInter.IsAnchorActiveInCurrentZone(interactableId))
+                return false;
+            if (!worldInter.TryGetDef(interactableId, out var def))
+                return false;
+            float range = def.interactRange > 0f ? def.interactRange : HuyenLo.Gameplay.Domain.WorldInteractableRegistry.DefaultInteractRange;
+            return BeginWorldApproach(WorldApproachKind.Interactable, def.position, range, interactableId: interactableId);
+        }
+
+        private void StepWorldApproach()
+        {
+            if (pendingApproachKind == WorldApproachKind.None) return;
+            var m = EnsureMotor();
+            if (HasBlockingModal || HasEntryPrompt || IsTextInputFocused || combat == null || !combat.enabled ||
+                !combat.CombatEnabled || combat.PlayerHP <= 0 || m == null || Time.time > pendingApproachUntil)
+            {
+                bool timedOut = m != null && combat != null && combat.PlayerHP > 0 && !HasBlockingModal && !HasEntryPrompt && !IsTextInputFocused && Time.time > pendingApproachUntil;
+                CancelWorldApproach(clearMotorMove: true);
+                if (timedOut) ShowToast(false, "Tiếp cận bị chặn / hết thời gian");
+                return;
+            }
+
+            Vector2 playerPos = m.Position;
+            Vector2 targetPos;
+            float interactRange;
+            switch (pendingApproachKind)
+            {
+                case WorldApproachKind.Npc:
+                {
+                    if (FocusedNpcIndex != pendingApproachNpcIndex || economy == null || arena == null || arena.Npcs == null ||
+                        pendingApproachNpcIndex < 0 || pendingApproachNpcIndex >= arena.Npcs.Length)
+                    {
+                        CancelWorldApproach(clearMotorMove: true);
+                        return;
+                    }
+                    var view = arena.Npcs[pendingApproachNpcIndex].view;
+                    if (view == null || !view.gameObject.activeInHierarchy)
+                    {
+                        CancelWorldApproach(clearMotorMove: true);
+                        return;
+                    }
+                    var npcId = (NpcId)pendingApproachNpcIndex;
+                    if (economy.IsWithinNpcRange(npcId))
+                    {
+                        CancelWorldApproach(clearMotorMove: true);
+                        OpenNpcDialogue(npcId);
+                        return;
+                    }
+                    targetPos = view.transform.position;
+                    interactRange = ArenaEconomySession.NpcInteractRange;
+                    break;
+                }
+                case WorldApproachKind.Drop:
+                {
+                    var loot = LootSession;
+                    var drop = loot != null && FocusedDropId == pendingApproachDropId ? loot.Container.GetByDropId(pendingApproachDropId) : null;
+                    if (drop == null)
+                    {
+                        CancelWorldApproach(clearMotorMove: true);
+                        return;
+                    }
+                    interactRange = loot.Container.PickupRange;
+                    if (Vector2.Distance(playerPos, drop.Position) <= interactRange + 1e-3f)
+                    {
+                        if (!loot.IsDropLanded(drop))
+                            return;
+                        long targetDropId = pendingApproachDropId;
+                        CancelWorldApproach(clearMotorMove: true);
+                        bool ok = loot.TryPickup(targetDropId, out string msg);
+                        if (ok) ClearDropFocus();
+                        if (!string.IsNullOrEmpty(msg)) ShowToast(ok, msg);
+                        return;
+                    }
+                    targetPos = drop.Position;
+                    break;
+                }
+                case WorldApproachKind.Interactable:
+                {
+                    var worldInter = InteractableSession;
+                    if (worldInter == null || string.IsNullOrEmpty(pendingApproachInteractableId) ||
+                        !string.Equals(FocusedInteractableId, pendingApproachInteractableId, StringComparison.Ordinal) ||
+                        !worldInter.IsAnchorActiveInCurrentZone(pendingApproachInteractableId) ||
+                        !worldInter.TryGetDef(pendingApproachInteractableId, out var def))
+                    {
+                        CancelWorldApproach(clearMotorMove: true);
+                        return;
+                    }
+                    interactRange = def.interactRange > 0f ? def.interactRange : HuyenLo.Gameplay.Domain.WorldInteractableRegistry.DefaultInteractRange;
+                    if (Vector2.Distance(playerPos, def.position) <= interactRange + 1e-3f)
+                    {
+                        string targetId = pendingApproachInteractableId;
+                        CancelWorldApproach(clearMotorMove: true);
+                        bool ok = worldInter.TryInteract(targetId, out string msg);
+                        if (!string.IsNullOrEmpty(msg)) ShowToast(ok, msg);
+                        return;
+                    }
+                    targetPos = def.position;
+                    break;
+                }
+                default:
+                    CancelWorldApproach(clearMotorMove: true);
+                    return;
+            }
+
+            if (!combat.CanApproachWorldPoint(targetPos, interactRange))
+            {
+                CancelWorldApproach(clearMotorMove: true);
+                ShowToast(false, "Tiếp cận bị chặn · Hãy di chuyển thủ công");
+                return;
+            }
+
+            if (Mathf.Abs(playerPos.x - pendingApproachProgressX) > 0.05f)
+            {
+                pendingApproachProgressAt = Time.time;
+                pendingApproachProgressX = playerPos.x;
+            }
+            else if (Time.time - pendingApproachProgressAt > 0.35f)
+            {
+                CancelWorldApproach(clearMotorMove: true);
+                ShowToast(false, "Tiếp cận bị chặn / không tiến triển");
+                return;
+            }
+
+            m.SetMove(Mathf.Sign(targetPos.x - playerPos.x));
+        }
+
+        public bool TryHandleWorldInteractKey()
+        {
+            if (combat == null || combat.PlayerHP <= 0) return false;
+            Vector2 playerPos = combat.transform.position;
+            var loot = LootSession;
+            var worldInter = InteractableSession;
+
+            if (FocusedNpcIndex >= 0 && economy != null)
+            {
+                var focusedNpc = (NpcId)FocusedNpcIndex;
+                if (economy.IsWithinNpcRange(focusedNpc))
+                {
+                    CancelWorldApproach(clearMotorMove: true);
+                    OpenNpcDialogue(focusedNpc);
+                }
+                else if (!TryStartWorldApproachNpc(FocusedNpcIndex))
+                {
+                    CancelWorldApproach(clearMotorMove: true);
+                    ShowToast(false, "Hãy lại gần NPC để tương tác");
+                }
+                return true;
+            }
+
+            if (FocusedDropId >= 0 && loot != null)
+            {
+                var focusedDrop = loot.Container.GetByDropId(FocusedDropId);
+                if (focusedDrop != null)
+                {
+                    if (!loot.IsDropLanded(focusedDrop))
+                        return true;
+                    if (Vector2.Distance(playerPos, focusedDrop.Position) <= loot.Container.PickupRange + 1e-3f)
+                    {
+                        CancelWorldApproach(clearMotorMove: true);
+                        bool ok = loot.TryPickup(FocusedDropId, out string msg);
+                        if (ok) ClearDropFocus();
+                        if (!string.IsNullOrEmpty(msg)) ShowToast(ok, msg);
+                        return true;
+                    }
+                    if (TryStartWorldApproachDrop(FocusedDropId))
+                        return true;
+                    if (dropFocusExplicit)
+                    {
+                        CancelWorldApproach(clearMotorMove: true);
+                        ShowToast(false, "Hãy lại gần vật phẩm để nhặt");
+                        return true;
+                    }
+                }
+                else
+                {
+                    ClearDropFocus();
+                    return true;
+                }
+            }
+
+            if (!string.IsNullOrEmpty(FocusedInteractableId) && worldInter != null)
+            {
+                if (worldInter.TryGetDef(FocusedInteractableId, out var focusedDef))
+                {
+                    float range = focusedDef.interactRange > 0f ? focusedDef.interactRange : HuyenLo.Gameplay.Domain.WorldInteractableRegistry.DefaultInteractRange;
+                    if (Vector2.Distance(playerPos, focusedDef.position) <= range + 1e-3f)
+                    {
+                        CancelWorldApproach(clearMotorMove: true);
+                        bool ok = worldInter.TryInteract(FocusedInteractableId, out string msg);
+                        if (!string.IsNullOrEmpty(msg)) ShowToast(ok, msg);
+                        return true;
+                    }
+                    if (TryStartWorldApproachInteractable(FocusedInteractableId))
+                        return true;
+                    if (interactableFocusExplicit)
+                    {
+                        CancelWorldApproach(clearMotorMove: true);
+                        ShowToast(false, "Hãy lại gần để tương tác");
+                        return true;
+                    }
+                }
+                else
+                {
+                    ClearInteractableFocus();
+                }
+            }
+
+            if (economy != null && economy.TryFindNearestNpcInRange(out var npcId, out _) && combat.Focus < 0)
+            {
+                CancelWorldApproach(clearMotorMove: true);
+                OpenNpcDialogue(npcId);
+                return true;
+            }
+
+            if (combat.Focus < 0 && worldInter != null && worldInter.FindNearestInteractable(playerPos) != null)
+            {
+                CancelWorldApproach(clearMotorMove: true);
+                bool ok = worldInter.TryInteractNearest(out string msg);
+                if (!string.IsNullOrEmpty(msg)) ShowToast(ok, msg);
+                return true;
+            }
+
+            return false;
         }
 
         public void MarkGameplayInputConsumed()
@@ -653,38 +1084,308 @@ namespace HuyenLo.Probes.UI
             MarkGameplayInputConsumed();
         }
 
-        public void ShowToast(ActionResult result) => ShowToast(result.ok, result.message);
+        public void ClearToastQueue()
+        {
+            toastQueue.Clear();
+            activeToastText = string.Empty;
+            lastEnqueuedToastText = string.Empty;
+            toastCooldownUntil = 0f;
+            if (toastRoot != null) toastRoot.SetActive(false);
+        }
 
-        public void ShowToast(bool success, string message)
+        public void ShowToast(ActionResult result) => ShowToast(result.ok, result.message, ToastCategory.Auto);
+
+        public void ShowToast(bool success, string message) => ShowToast(success, message, ToastCategory.Auto);
+
+        public void ShowToast(bool success, string message, ToastCategory category)
         {
             if (string.IsNullOrEmpty(message)) return;
+            string clean = message.Replace('\n', ' ').Trim();
+            if (clean.Length == 0) return;
+
             utilityPopovers?.AppendSystemLog(message);
             if (toastRoot == null || toastText == null) return;
 
+            ToastCategory resolvedCategory = category == ToastCategory.Auto
+                ? ClassifyToast(success, clean)
+                : category;
+
+            if (!toastRoot.activeSelf && Time.unscaledTime >= toastCooldownUntil)
+            {
+                lastEnqueuedToastText = clean;
+                ShowToastImmediate(new ToastEntry
+                {
+                    success = success,
+                    category = resolvedCategory,
+                    message = clean,
+                    mergedCount = 1
+                });
+                return;
+            }
+
+            if (toastRoot.activeSelf && toastQueue.Count == 0 && string.Equals(activeToastText, clean, StringComparison.Ordinal))
+                return;
+            if (toastQueue.Count > 0 && string.Equals(lastEnqueuedToastText, clean, StringComparison.Ordinal))
+                return;
+
+            // NSO-style queue coalescing by notification category
+            if (resolvedCategory == ToastCategory.Zone)
+            {
+                for (int i = toastQueue.Count - 1; i >= 0; i--)
+                {
+                    if (toastQueue[i].category == ToastCategory.Zone)
+                    {
+                        toastQueue[i] = new ToastEntry
+                        {
+                            success = success,
+                            category = ToastCategory.Zone,
+                            message = clean,
+                            mergedCount = 1
+                        };
+                        lastEnqueuedToastText = clean;
+                        TrimActiveToastHoldForQueue();
+                        return;
+                    }
+                }
+            }
+            else if (resolvedCategory is ToastCategory.Loot or ToastCategory.Quest or ToastCategory.Progression or ToastCategory.Economy or ToastCategory.Error)
+            {
+                for (int i = toastQueue.Count - 1; i >= 0; i--)
+                {
+                    var existing = toastQueue[i];
+                    if (existing.category != resolvedCategory || existing.success != success || existing.mergedCount >= MaxMergedToastFragments)
+                        continue;
+
+                    // Merge two queued pure Gold auto-credit entries into one summed amount
+                    if (resolvedCategory == ToastCategory.Loot &&
+                        TryExtractPureGoldAmount(existing.message, out long existingGold) &&
+                        TryExtractPureGoldAmount(clean, out long incomingGold))
+                    {
+                        long totalGold = existingGold + incomingGold;
+                        existing.message = $"Nhận <b>+{totalGold:N0} Vàng</b>";
+                        toastQueue[i] = existing;
+                        lastEnqueuedToastText = clean;
+                        TrimActiveToastHoldForQueue();
+                        return;
+                    }
+
+                    string fragment = StripLootLeadPrefix(existing.message, clean, resolvedCategory);
+                    if (fragment.Length == 0) continue;
+
+                    if (ContainsMergedFragment(existing.message, fragment))
+                    {
+                        lastEnqueuedToastText = clean;
+                        return;
+                    }
+
+                    if (existing.message.Length + 2 + fragment.Length <= MaxMergedToastChars)
+                    {
+                        existing.message = existing.message + ", " + fragment;
+                        existing.mergedCount++;
+                        toastQueue[i] = existing;
+                        lastEnqueuedToastText = clean;
+                        TrimActiveToastHoldForQueue();
+                        return;
+                    }
+                }
+            }
+
+            if (toastQueue.Count >= MaxToastQueueCount)
+                toastQueue.RemoveAt(0);
+            toastQueue.Add(new ToastEntry
+            {
+                success = success,
+                category = resolvedCategory,
+                message = clean,
+                mergedCount = 1
+            });
+            lastEnqueuedToastText = clean;
+            TrimActiveToastHoldForQueue();
+        }
+
+        private static string StripLootLeadPrefix(string existing, string incoming, ToastCategory category)
+        {
+            if (category != ToastCategory.Loot) return incoming;
+            if (existing.StartsWith("Nhặt ", StringComparison.Ordinal) && incoming.StartsWith("Nhặt ", StringComparison.Ordinal))
+                return incoming.Substring(5).TrimStart();
+            if (existing.StartsWith("Nhận ", StringComparison.Ordinal) && incoming.StartsWith("Nhận ", StringComparison.Ordinal))
+                return incoming.Substring(5).TrimStart();
+            return incoming;
+        }
+
+        private static bool TryExtractPureGoldAmount(string msg, out long amount)
+        {
+            amount = 0;
+            if (string.IsNullOrEmpty(msg)) return false;
+            string stripped = msg.Replace("<b>", "").Replace("</b>", "").Trim();
+            if (!stripped.EndsWith(" Vàng", StringComparison.Ordinal)) return false;
+            int plusIdx = stripped.IndexOf('+');
+            if (plusIdx < 0) return false;
+            string prefix = stripped.Substring(0, plusIdx).Trim();
+            if (prefix.Length > 0 && prefix != "Nhận") return false;
+            string numPart = stripped.Substring(plusIdx + 1, stripped.Length - plusIdx - 1 - " Vàng".Length)
+                .Replace(",", "").Replace(".", "").Trim();
+            return long.TryParse(numPart, System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out amount) && amount > 0;
+        }
+
+        private void TrimActiveToastHoldForQueue()
+        {
+            if (toastRoot == null || !toastRoot.activeSelf) return;
+            const float slideIn = 0.24f;
+            const float slideOut = 0.24f;
+            float elapsed = Time.unscaledTime - toastStartedAt;
+            float minReadableEnd = slideIn + toastPreHold + toastScrollDuration + 0.50f + slideOut;
+            float safeFloor = elapsed + 0.30f + slideOut;
+            float targetMax = Mathf.Max(minReadableEnd, safeFloor);
+            if (toastTotalDuration > targetMax)
+                toastTotalDuration = targetMax;
+        }
+
+        private static ToastCategory ClassifyToast(bool success, string cleanMessage)
+        {
+            if (!success || cleanMessage.IndexOf("Cuồng Mạch", StringComparison.Ordinal) >= 0)
+                return ToastCategory.Error;
+            if (cleanMessage.StartsWith("Nhặt ", StringComparison.Ordinal)
+                || cleanMessage.StartsWith("Nhận ", StringComparison.Ordinal)
+                || cleanMessage.IndexOf("trao ", StringComparison.Ordinal) >= 0
+                || cleanMessage.StartsWith("+", StringComparison.Ordinal))
+                return ToastCategory.Loot;
+            if (cleanMessage.IndexOf("nhiệm vụ", StringComparison.OrdinalIgnoreCase) >= 0
+                || cleanMessage.IndexOf("[Q", StringComparison.Ordinal) >= 0
+                || cleanMessage.IndexOf("Hoàn thành", StringComparison.Ordinal) >= 0
+                || cleanMessage.IndexOf("Đã nhận", StringComparison.Ordinal) >= 0
+                || cleanMessage.IndexOf("Trả nhiệm vụ", StringComparison.Ordinal) >= 0)
+                return ToastCategory.Quest;
+            if (cleanMessage.IndexOf("lên cấp", StringComparison.OrdinalIgnoreCase) >= 0
+                || cleanMessage.IndexOf("Cấp nhân vật", StringComparison.Ordinal) >= 0
+                || cleanMessage.IndexOf("Đặt cấp", StringComparison.Ordinal) >= 0
+                || cleanMessage.IndexOf("Đã học", StringComparison.Ordinal) >= 0
+                || cleanMessage.IndexOf("thuộc tính", StringComparison.OrdinalIgnoreCase) >= 0
+                || cleanMessage.IndexOf("Chuyển sang", StringComparison.Ordinal) >= 0)
+                return ToastCategory.Progression;
+            if (cleanMessage.StartsWith("Đã tới:", StringComparison.Ordinal)
+                || cleanMessage.StartsWith("Đã hồi sinh", StringComparison.Ordinal)
+                || cleanMessage.StartsWith("Đã quay về", StringComparison.Ordinal))
+                return ToastCategory.Zone;
+            if (cleanMessage.IndexOf("Đã mua", StringComparison.Ordinal) >= 0
+                || cleanMessage.IndexOf("Đã bán", StringComparison.Ordinal) >= 0
+                || cleanMessage.IndexOf("Cường hóa", StringComparison.OrdinalIgnoreCase) >= 0
+                || cleanMessage.IndexOf("Đã dùng", StringComparison.Ordinal) >= 0
+                || cleanMessage.IndexOf("Đã ăn", StringComparison.Ordinal) >= 0
+                || cleanMessage.IndexOf("trang bị", StringComparison.OrdinalIgnoreCase) >= 0
+                || cleanMessage.IndexOf("gửi", StringComparison.OrdinalIgnoreCase) >= 0
+                || cleanMessage.IndexOf("rút", StringComparison.OrdinalIgnoreCase) >= 0
+                || cleanMessage.IndexOf("Nghỉ hồi", StringComparison.Ordinal) >= 0
+                || cleanMessage.IndexOf("Rương", StringComparison.Ordinal) >= 0)
+                return ToastCategory.Economy;
+            return ToastCategory.System;
+        }
+
+        private static string FormatToastRichText(string raw, ToastCategory category)
+        {
+            if (string.IsNullOrEmpty(raw)) return string.Empty;
+            if (raw.IndexOf('<') >= 0) return raw; // already stylized with TMP rich text tags
+
+            if (category == ToastCategory.Error)
+                return $"<b><color=#FFB4AA>{raw}</color></b>";
+
+            if (category == ToastCategory.Zone && raw.StartsWith("Đã tới: ", StringComparison.Ordinal))
+                return $"Đã tới: <b><color=#E6F7FF>{raw.Substring("Đã tới: ".Length)}</color></b>";
+
+            if (raw.StartsWith("[DEV]", StringComparison.Ordinal))
+                return $"<b><color=#A8D8FF>[DEV]</color></b>{raw.Substring(5)}";
+
+            // Highlight quest ID tags like [Q1]..[Q12]
+            int qStart = raw.IndexOf("[Q", StringComparison.Ordinal);
+            if (qStart >= 0)
+            {
+                int qEnd = raw.IndexOf(']', qStart + 2);
+                if (qEnd > qStart && qEnd - qStart <= 4)
+                {
+                    string qTag = raw.Substring(qStart, qEnd - qStart + 1);
+                    return raw.Substring(0, qStart) + $"<b><color=#FFF0A6>{qTag}</color></b>" + raw.Substring(qEnd + 1);
+                }
+            }
+
+            if (category == ToastCategory.Loot || category == ToastCategory.Progression)
+                return $"<b>{raw}</b>";
+
+            return raw;
+        }
+
+        private static bool ContainsMergedFragment(string joined, string fragment)
+        {
+            if (string.Equals(joined, fragment, StringComparison.Ordinal)) return true;
+            int idx = joined.IndexOf(fragment, StringComparison.Ordinal);
+            while (idx >= 0)
+            {
+                bool leftOk = idx == 0 || (idx >= 2 && joined[idx - 2] == ',' && joined[idx - 1] == ' ');
+                int end = idx + fragment.Length;
+                bool rightOk = end == joined.Length || (end + 1 < joined.Length && joined[end] == ',' && joined[end + 1] == ' ');
+                if (leftOk && rightOk) return true;
+                idx = joined.IndexOf(fragment, idx + 1, StringComparison.Ordinal);
+            }
+            return false;
+        }
+
+        private static Color GetToastCategoryColor(ToastCategory category)
+        {
+            return category switch
+            {
+                ToastCategory.Error => new Color32(255, 134, 122, 255),
+                ToastCategory.Loot => new Color32(255, 232, 158, 255),
+                ToastCategory.Quest => new Color32(143, 245, 184, 255),
+                ToastCategory.Progression => new Color32(255, 216, 107, 255),
+                ToastCategory.Zone => new Color32(156, 224, 255, 255),
+                _ => new Color32(245, 240, 225, 255)
+            };
+        }
+
+        private ToastEntry DequeueNextToast()
+        {
+            var next = toastQueue[0];
+            toastQueue.RemoveAt(0);
+            return next;
+        }
+
+        private void ShowToastImmediate(ToastEntry entry)
+        {
+            activeToastText = entry.message;
             toastRoot.SetActive(true);
+            if (toastCanvasGroup == null && !toastRoot.TryGetComponent(out toastCanvasGroup))
+                toastCanvasGroup = toastRoot.AddComponent<CanvasGroup>();
+            toastCanvasGroup.blocksRaycasts = false;
+            toastCanvasGroup.interactable = false;
+
+            if (toastBgImage == null)
+                toastBgImage = toastRoot.GetComponent<Image>();
+            if (toastBgImage != null)
+                toastBgImage.color = entry.category == ToastCategory.Error
+                    ? new Color(1.00f, 0.72f, 0.70f, 1.00f)
+                    : Color.white;
+
+            if (toastIcon != null)
+                toastIcon.gameObject.SetActive(false);
+
+            toastText.richText = true;
             toastText.textWrappingMode = TextWrappingModes.NoWrap;
             toastText.overflowMode = TextOverflowModes.Overflow;
-            toastText.text = message.Replace('\n', ' ');
-
-            if (toastIcon != null && theme != null)
-            {
-                toastIcon.sprite = success ? theme.check : theme.cross;
-                toastIcon.gameObject.SetActive(toastIcon.sprite != null);
-            }
+            toastText.color = GetToastCategoryColor(entry.category);
+            toastText.text = FormatToastRichText(entry.message, entry.category);
 
             Canvas.ForceUpdateCanvases();
             toastText.ForceMeshUpdate();
             var viewport = toastText.transform.parent as RectTransform;
-            float viewportWidth = viewport != null && viewport.rect.width > 10f ? viewport.rect.width : 404f;
+            float viewportWidth = viewport != null && viewport.rect.width > 10f ? viewport.rect.width : 464f;
             float textWidth = toastText.preferredWidth;
-            toastText.rectTransform.sizeDelta = new Vector2(Mathf.Max(viewportWidth, textWidth + 8f), 26f);
+            toastText.rectTransform.sizeDelta = new Vector2(Mathf.Max(viewportWidth, textWidth + 8f), 28f);
 
             toastOverflow = Mathf.Max(0f, textWidth - viewportWidth + 12f);
-            toastScrollDuration = toastOverflow > 0f ? toastOverflow / 68f : 0f;
-            const float slideIn = 0.18f;
-            toastPreHold = toastOverflow > 0f ? 1.45f : 0.55f;
-            float postHold = toastOverflow > 0f ? 0.90f : 1.9f;
-            const float slideOut = 0.18f;
+            toastScrollDuration = toastOverflow > 0f ? toastOverflow / 52f : 0f;
+            const float slideIn = 0.24f;
+            toastPreHold = toastOverflow > 0f ? 1.15f : 0.70f;
+            float postHold = toastOverflow > 0f ? 0.95f : (toastQueue.Count > 0 ? 0.75f : 1.95f);
+            const float slideOut = 0.24f;
             toastTotalDuration = slideIn + toastPreHold + toastScrollDuration + postHold + slideOut;
             toastStartedAt = Time.unscaledTime;
             UpdateToast();
@@ -692,33 +1393,58 @@ namespace HuyenLo.Probes.UI
 
         private void UpdateToast()
         {
-            if (toastRoot == null || !toastRoot.activeSelf) return;
+            if (toastRoot == null || !toastRoot.activeSelf)
+            {
+                if (toastQueue.Count > 0 && toastRoot != null && Time.unscaledTime >= toastCooldownUntil)
+                {
+                    ShowToastImmediate(DequeueNextToast());
+                }
+                return;
+            }
             float elapsed = Time.unscaledTime - toastStartedAt;
             if (elapsed >= toastTotalDuration)
             {
+                activeToastText = string.Empty;
                 toastRoot.SetActive(false);
+                toastCooldownUntil = toastQueue.Count > 0 ? Time.unscaledTime + 0.08f : 0f;
                 return;
             }
 
-            const float slideIn = 0.18f;
-            const float slideOut = 0.18f;
+            const float slideIn = 0.24f;
+            const float slideOut = 0.24f;
             float outStart = toastTotalDuration - slideOut;
 
             float y;
+            float alpha;
             if (elapsed < slideIn)
-                y = Mathf.Lerp(-42f, 14f, Mathf.SmoothStep(0f, 1f, elapsed / slideIn));
+            {
+                float u = Mathf.Clamp01(elapsed / slideIn);
+                float easeOut = 1f - (1f - u) * (1f - u) * (1f - u);
+                y = Mathf.Lerp(-44f, 14f, easeOut);
+                alpha = easeOut;
+            }
             else if (elapsed >= outStart)
-                y = Mathf.Lerp(14f, -42f, Mathf.SmoothStep(0f, 1f, (elapsed - outStart) / slideOut));
+            {
+                float u = Mathf.Clamp01((elapsed - outStart) / slideOut);
+                float easeIn = u * u * u;
+                y = Mathf.Lerp(14f, -44f, easeIn);
+                alpha = 1f - easeIn;
+            }
             else
+            {
                 y = 14f;
+                alpha = 1f;
+            }
 
+            if (toastCanvasGroup != null)
+                toastCanvasGroup.alpha = alpha;
             if (toastRoot.transform is RectTransform bannerRt)
                 bannerRt.anchoredPosition = new Vector2(0f, y);
 
             if (toastText != null)
             {
                 var viewport = toastText.transform.parent as RectTransform;
-                float viewportWidth = viewport != null && viewport.rect.width > 10f ? viewport.rect.width : 404f;
+                float viewportWidth = viewport != null && viewport.rect.width > 10f ? viewport.rect.width : 464f;
                 float x;
                 if (toastOverflow <= 0f)
                 {
@@ -740,6 +1466,7 @@ namespace HuyenLo.Probes.UI
 
         public void ToggleInventory(CharacterTab initialTab = CharacterTab.Gear)
         {
+            CancelWorldApproach(clearMotorMove: true);
             if (TopModal == ArenaModalKind.Inventory)
             {
                 if (inventoryWindow != null && inventoryWindow.ActiveTab != initialTab)
@@ -763,6 +1490,7 @@ namespace HuyenLo.Probes.UI
         public void OpenUtility(UtilityPopoverKind kind, bool returnToInventory = false)
         {
             if (kind == UtilityPopoverKind.None) return;
+            CancelWorldApproach(clearMotorMove: true);
             if (TopModal == ArenaModalKind.UtilityPopover)
             {
                 if (utilityPopovers.ActiveKind == kind) CloseTopModal();
@@ -797,28 +1525,76 @@ namespace HuyenLo.Probes.UI
             {
                 var npcView = arena != null && arena.Npcs != null && FocusedNpcIndex < arena.Npcs.Length
                     ? arena.Npcs[FocusedNpcIndex].view : null;
-                if ((combat != null && combat.Focus >= 0) || npcView == null || economy == null ||
+                if ((combat != null && combat.Focus >= 0) || npcView == null || !npcView.gameObject.activeInHierarchy || economy == null ||
                     Vector2.Distance(economy.transform.position, npcView.transform.position) > 9f)
                     ClearNpcFocus();
+                else
+                {
+                    ClearDropFocus();
+                    ClearInteractableFocus();
+                }
                 return;
             }
 
-            if (combat == null || !combat.enabled || !combat.CombatEnabled || HasBlockingModal || economy == null) return;
-            if (combat.Selection == BambooProbeCombatSession.FocusMode.Explicit || npcFocusExplicit) return;
-            if (combat.PlayerActing || combat.Pending) return;
+            if (combat == null || !combat.enabled || !combat.CombatEnabled || combat.PlayerHP <= 0 ||
+                HasBlockingModal || economy == null) return;
+
+            // Validate active explicit/auto drop or interactable focus before evaluating auto acquisition.
+            if (FocusedDropId >= 0)
+            {
+                var loot = LootSession;
+                var entry = loot != null ? loot.Container.GetByDropId(FocusedDropId) : null;
+                float maxDist = dropFocusExplicit ? 9f : HuyenLo.Gameplay.Domain.GroundLootContainer.DefaultPickupRange + 0.1f;
+                if (entry == null || combat.Focus >= 0 || FocusedNpcIndex >= 0 ||
+                    (loot != null && !loot.IsDropLanded(entry)) ||
+                    Vector2.Distance(economy.transform.position, entry.Position) > maxDist)
+                {
+                    ClearDropFocus();
+                }
+                else if (dropFocusExplicit)
+                {
+                    return;
+                }
+            }
+
+            if (!string.IsNullOrEmpty(FocusedInteractableId))
+            {
+                var worldInter = InteractableSession;
+                if (worldInter == null || !worldInter.IsAnchorActiveInCurrentZone(FocusedInteractableId) ||
+                    !worldInter.TryGetDef(FocusedInteractableId, out var def) ||
+                    combat.Focus >= 0 || FocusedNpcIndex >= 0 ||
+                    Vector2.Distance(economy.transform.position, def.position) >
+                    (interactableFocusExplicit ? 9f : (def.interactRange > 0f ? def.interactRange : HuyenLo.Gameplay.Domain.WorldInteractableRegistry.DefaultInteractRange) + 0.1f))
+                {
+                    ClearInteractableFocus();
+                }
+                else if (interactableFocusExplicit)
+                {
+                    return;
+                }
+            }
+
+            if (combat.Selection == BambooProbeCombatSession.FocusMode.Explicit || npcFocusExplicit)
+            {
+                ClearDropFocus();
+                ClearInteractableFocus();
+                return;
+            }
+            if (combat.PlayerActing || combat.Pending || HasPendingWorldApproach) return;
             if (combat.AcquireMode == BambooProbeCombatSession.FocusAcquireMode.AttackToLock &&
-                combat.Focus < 0 && FocusedNpcIndex < 0)
+                combat.Focus < 0 && FocusedNpcIndex < 0 &&
+                FocusedDropId < 0 && string.IsNullOrEmpty(FocusedInteractableId))
                 return;
 
             int nearestNpc = -1;
             float npcDist = float.MaxValue;
+            Vector2 pPos = economy.transform.position;
             if (arena != null && arena.Npcs != null)
             {
-                Vector2 pPos = economy.transform.position;
                 for (int i = 0; i < arena.Npcs.Length; i++)
                 {
                     var view = arena.Npcs[i].view;
-                    if (view == null) continue;
+                    if (view == null || !view.gameObject.activeInHierarchy) continue;
                     float d = Vector2.Distance(pPos, view.transform.position);
                     if (d <= NpcAutoFocusRange && d < npcDist)
                     {
@@ -828,30 +1604,104 @@ namespace HuyenLo.Probes.UI
                 }
             }
 
-            bool hasAutoMob = combat.TryGetNearestAutoMob(out int nearestMob, out float mobDist);
+            var lootSession = LootSession;
+            var ownedDrop = lootSession != null ? lootSession.FindNearestInteractable(pPos, ownerOnly: true) : null;
+            float effectiveMobDist = float.MaxValue;
+            int nextMob = -1;
+            if (ownedDrop != null || nearestNpc >= 0 || FocusedDropId >= 0)
+            {
+                if (combat.Focus >= 0)
+                    effectiveMobDist = Vector2.Distance(pPos, combat.Mobs[combat.Focus].position);
+                else if (combat.TryGetNearestAutoMob(out nextMob, out _))
+                    effectiveMobDist = Vector2.Distance(pPos, combat.Mobs[nextMob].position);
+            }
+
+            if (ownedDrop != null)
+            {
+                float dropDist = Vector2.Distance(pPos, ownedDrop.Position);
+                if (dropDist < effectiveMobDist && dropDist <= npcDist)
+                {
+                    if (FocusedDropId != ownedDrop.DropId)
+                    {
+                        combat.ReleaseAutoFocusForWorldTarget();
+                        FocusDrop(ownedDrop.DropId, explicitFocus: false);
+                    }
+                    return;
+                }
+            }
+
             if (nearestNpc >= 0)
             {
-                float effectiveMobDist = combat.Focus >= 0 && combat.Mobs != null && combat.Focus < combat.Mobs.Length && combat.Mobs[combat.Focus].hp > 0
-                    ? Vector2.Distance(economy.transform.position, combat.Mobs[combat.Focus].position)
-                    : (hasAutoMob ? mobDist : float.MaxValue);
                 if (npcDist + 0.25f < effectiveMobDist)
                 {
-                    combat.ReleaseAutoFocusForNpc();
+                    combat.ReleaseAutoFocusForWorldTarget();
                     FocusedNpcIndex = nearestNpc;
                     npcFocusExplicit = false;
-                    combat.SetNpcFocusActive(true);
+                    combat.SetWorldFocusActive(true);
+                    ClearDropFocus();
+                    ClearInteractableFocus();
                     return;
                 }
             }
 
             if (FocusedNpcIndex >= 0 && !npcFocusExplicit)
                 ClearNpcFocus();
+
+            if (FocusedDropId >= 0 && nextMob >= 0 && combat.AcquireMode == BambooProbeCombatSession.FocusAcquireMode.AutoProximity)
+            {
+                ClearDropFocus();
+                combat.Select(nextMob, BambooProbeCombatSession.FocusMode.Auto);
+            }
+
+            // Shared loot and landmarks are fallback targets.
+            if (combat.Focus >= 0 || FocusedNpcIndex >= 0)
+            {
+                ClearDropFocus();
+                ClearInteractableFocus();
+                return;
+            }
+
+            var nearestDrop = lootSession != null ? lootSession.FindNearestInteractable(pPos) : null;
+            if (nearestDrop != null)
+            {
+                FocusDrop(nearestDrop.DropId, explicitFocus: false);
+                return;
+            }
+
+            var nearestInter = InteractableSession != null ? InteractableSession.FindNearestInteractable(pPos) : null;
+            if (nearestInter != null)
+            {
+                FocusedInteractableId = nearestInter.id;
+                interactableFocusExplicit = false;
+                ClearDropFocus();
+                return;
+            }
+
+            ClearDropFocus();
+            ClearInteractableFocus();
+        }
+
+        private enum TargetCandidateKind
+        {
+            Npc = 0,
+            Drop = 1,
+            Interactable = 2,
+            Mob = 3
+        }
+
+        private struct TargetCandidate
+        {
+            public TargetCandidateKind Kind;
+            public int Index;
+            public long DropId;
+            public string InteractableId;
+            public float X;
         }
 
         public void CycleUnifiedTarget(int direction)
         {
             if (combat == null) return;
-            var candidates = new List<(bool isNpc, int index, float x)>();
+            var candidates = new List<TargetCandidate>();
             Vector2 pPos = combat.transform.position;
 
             if (arena != null && arena.Npcs != null)
@@ -859,9 +1709,60 @@ namespace HuyenLo.Probes.UI
                 for (int i = 0; i < arena.Npcs.Length; i++)
                 {
                     var view = arena.Npcs[i].view;
-                    if (view == null) continue;
+                    if (view == null || !view.gameObject.activeInHierarchy) continue;
                     if (Vector2.Distance(pPos, view.transform.position) <= 5f)
-                        candidates.Add((true, i, view.transform.position.x));
+                    {
+                        candidates.Add(new TargetCandidate
+                        {
+                            Kind = TargetCandidateKind.Npc,
+                            Index = i,
+                            X = view.transform.position.x
+                        });
+                    }
+                }
+            }
+
+            var loot = LootSession;
+            if (loot != null)
+            {
+                var drops = loot.Container.Entries;
+                for (int i = 0; i < drops.Count; i++)
+                {
+                    var d = drops[i];
+                    if (d == null || !loot.IsDropLanded(d)) continue;
+                    if (Vector2.Distance(pPos, d.Position) <= 6f)
+                    {
+                        candidates.Add(new TargetCandidate
+                        {
+                            Kind = TargetCandidateKind.Drop,
+                            DropId = d.DropId,
+                            X = d.Position.x
+                        });
+                    }
+                }
+            }
+
+            var worldInter = InteractableSession;
+            if (worldInter != null && worldInter.Anchors != null)
+            {
+                for (int i = 0; i < worldInter.Anchors.Count; i++)
+                {
+                    var a = worldInter.Anchors[i];
+                    if (a == null || string.IsNullOrEmpty(a.id)) continue;
+                    if (a.kind == HuyenLo.Gameplay.Domain.WorldInteractableKind.SafeAnchor ||
+                        a.kind == HuyenLo.Gameplay.Domain.WorldInteractableKind.EdgeExit)
+                        continue;
+                    if (!worldInter.IsAnchorActiveInCurrentZone(a.id)) continue;
+                    if (!worldInter.TryGetAnchorPosition(a.id, out var pos)) continue;
+                    if (Vector2.Distance(pPos, pos) <= 6f)
+                    {
+                        candidates.Add(new TargetCandidate
+                        {
+                            Kind = TargetCandidateKind.Interactable,
+                            InteractableId = a.id,
+                            X = pos.x
+                        });
+                    }
                 }
             }
 
@@ -873,38 +1774,61 @@ namespace HuyenLo.Probes.UI
                     var m = mobs[i];
                     if (m.hp <= 0) continue;
                     if (Mathf.Max(Mathf.Abs(pPos.x - m.position.x), Mathf.Abs(pPos.y - m.position.y)) <= 12f)
-                        candidates.Add((false, i, m.position.x));
+                    {
+                        candidates.Add(new TargetCandidate
+                        {
+                            Kind = TargetCandidateKind.Mob,
+                            Index = i,
+                            X = m.position.x
+                        });
+                    }
                 }
             }
 
             if (candidates.Count == 0) return;
             candidates.Sort((a, b) =>
             {
-                int cmpX = a.x.CompareTo(b.x);
+                int cmpX = a.X.CompareTo(b.X);
                 if (cmpX != 0) return cmpX;
-                int cmpKind = a.isNpc.CompareTo(b.isNpc);
-                return cmpKind != 0 ? cmpKind : a.index.CompareTo(b.index);
+                int cmpKind = ((int)a.Kind).CompareTo((int)b.Kind);
+                if (cmpKind != 0) return cmpKind;
+                if (a.Kind == TargetCandidateKind.Drop) return a.DropId.CompareTo(b.DropId);
+                if (a.Kind == TargetCandidateKind.Interactable) return string.CompareOrdinal(a.InteractableId, b.InteractableId);
+                return a.Index.CompareTo(b.Index);
             });
 
             int curIdx = -1;
             if (FocusedNpcIndex >= 0)
-                curIdx = candidates.FindIndex(c => c.isNpc && c.index == FocusedNpcIndex);
+                curIdx = candidates.FindIndex(c => c.Kind == TargetCandidateKind.Npc && c.Index == FocusedNpcIndex);
+            else if (FocusedDropId >= 0)
+                curIdx = candidates.FindIndex(c => c.Kind == TargetCandidateKind.Drop && c.DropId == FocusedDropId);
+            else if (!string.IsNullOrEmpty(FocusedInteractableId))
+                curIdx = candidates.FindIndex(c => c.Kind == TargetCandidateKind.Interactable && string.Equals(c.InteractableId, FocusedInteractableId, StringComparison.Ordinal));
             else if (combat.Focus >= 0)
-                curIdx = candidates.FindIndex(c => !c.isNpc && c.index == combat.Focus);
+                curIdx = candidates.FindIndex(c => c.Kind == TargetCandidateKind.Mob && c.Index == combat.Focus);
 
             int step = direction < 0 ? -1 : 1;
             int nextIdx = curIdx < 0
                 ? (step > 0 ? 0 : candidates.Count - 1)
                 : (curIdx + step + candidates.Count) % candidates.Count;
             var chosen = candidates[nextIdx];
-            if (chosen.isNpc)
+            switch (chosen.Kind)
             {
-                FocusNpc(chosen.index, explicitFocus: true);
-            }
-            else
-            {
-                ClearNpcFocus();
-                combat.Select(chosen.index, BambooProbeCombatSession.FocusMode.Explicit);
+                case TargetCandidateKind.Npc:
+                    FocusNpc(chosen.Index, explicitFocus: true);
+                    break;
+                case TargetCandidateKind.Drop:
+                    FocusDrop(chosen.DropId);
+                    break;
+                case TargetCandidateKind.Interactable:
+                    FocusInteractable(chosen.InteractableId);
+                    break;
+                case TargetCandidateKind.Mob:
+                    ClearNpcFocus();
+                    ClearDropFocus();
+                    ClearInteractableFocus();
+                    combat.Select(chosen.Index, BambooProbeCombatSession.FocusMode.Explicit);
+                    break;
             }
         }
 
@@ -915,37 +1839,246 @@ namespace HuyenLo.Probes.UI
                 ClearNpcFocus();
                 return;
             }
+            if (pendingApproachKind != WorldApproachKind.Npc || pendingApproachNpcIndex != npcIndex)
+                CancelWorldApproach(clearMotorMove: true);
             FocusedNpcIndex = npcIndex;
             npcFocusExplicit = explicitFocus;
             if (explicitFocus)
             {
+                ClearDropFocus();
+                ClearInteractableFocus();
                 combat?.CancelPending();
                 combat?.ClearFocus();
-                if (combat != null) combat.SetNpcFocusActive(true);
+                if (combat != null) combat.SetWorldFocusActive(true);
+            }
+        }
+
+        public void FocusDrop(long dropId) => FocusDrop(dropId, explicitFocus: true);
+
+        public void FocusDrop(long dropId, bool explicitFocus)
+        {
+            var loot = LootSession;
+            if (dropId < 0 || loot == null || loot.Container.GetByDropId(dropId) == null)
+            {
+                ClearDropFocus();
+                return;
+            }
+
+            if (pendingApproachKind != WorldApproachKind.Drop || pendingApproachDropId != dropId)
+                CancelWorldApproach(clearMotorMove: true);
+            FocusedDropId = dropId;
+            dropFocusExplicit = explicitFocus;
+            ClearInteractableFocus();
+            ClearNpcFocus();
+            if (explicitFocus)
+                combat?.ClearFocus();
+            combat?.SetWorldFocusActive(true);
+        }
+
+        public void FocusInteractable(string id) => FocusInteractable(id, explicitFocus: true);
+
+        public void FocusInteractable(string id, bool explicitFocus)
+        {
+            var worldInter = InteractableSession;
+            if (string.IsNullOrEmpty(id) || worldInter == null ||
+                !worldInter.IsAnchorActiveInCurrentZone(id) ||
+                !worldInter.TryGetDef(id, out var focusDef) ||
+                focusDef.kind == HuyenLo.Gameplay.Domain.WorldInteractableKind.SafeAnchor ||
+                focusDef.kind == HuyenLo.Gameplay.Domain.WorldInteractableKind.EdgeExit)
+            {
+                ClearInteractableFocus();
+                return;
+            }
+
+            if (pendingApproachKind != WorldApproachKind.Interactable ||
+                !string.Equals(pendingApproachInteractableId, id, StringComparison.Ordinal))
+                CancelWorldApproach(clearMotorMove: true);
+            FocusedInteractableId = id;
+            interactableFocusExplicit = explicitFocus;
+            ClearDropFocus();
+            ClearNpcFocus();
+            if (explicitFocus)
+            {
+                combat?.CancelPending();
+                combat?.ClearFocus();
             }
         }
 
         public void ClearNpcFocus()
         {
+            if (pendingApproachKind == WorldApproachKind.Npc)
+                CancelWorldApproach(clearMotorMove: true);
             FocusedNpcIndex = -1;
             npcFocusExplicit = false;
-            if (combat != null) combat.SetNpcFocusActive(false);
+            combat?.SetWorldFocusActive(FocusedDropId >= 0);
+        }
+
+        public void ClearDropFocus()
+        {
+            if (pendingApproachKind == WorldApproachKind.Drop)
+                CancelWorldApproach(clearMotorMove: true);
+            if (FocusedDropId < 0) return;
+            FocusedDropId = -1;
+            dropFocusExplicit = false;
+            combat?.SetWorldFocusActive(FocusedNpcIndex >= 0);
+        }
+
+        public void ClearInteractableFocus()
+        {
+            if (pendingApproachKind == WorldApproachKind.Interactable)
+                CancelWorldApproach(clearMotorMove: true);
+            FocusedInteractableId = null;
+            interactableFocusExplicit = false;
+        }
+
+        private void HandleWorldClickFocus()
+        {
+            if (HasBlockingModal || HasEntryPrompt || IsTextInputFocused || ConsumedGameplayInputThisFrame || IsDevOpen)
+                return;
+            if (combat == null || !combat.enabled || !combat.CombatEnabled || combat.PlayerHP <= 0)
+                return;
+
+            var mouse = Mouse.current;
+            if (mouse == null || !mouse.leftButton.wasPressedThisFrame || Camera.main == null)
+                return;
+
+            Vector2 screenPos = mouse.position.ReadValue();
+            if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+                return;
+            if (probeDebugTools != null && probeDebugTools.ContainsPointer(screenPos))
+                return;
+            if (probeSkillPreview != null && probeSkillPreview.ContainsPointer(screenPos))
+                return;
+            if (arena != null && arena.ContainsPointer(screenPos))
+                return;
+
+            Vector2 worldClick = Camera.main.ScreenToWorldPoint(screenPos);
+
+            // NSO click priority: NPC -> GroundItem -> Interactable -> Mob.
+            if (IsWorldPointOnNpc(worldClick))
+            {
+                ClearDropFocus();
+                ClearInteractableFocus();
+                return;
+            }
+
+            if (TryFindDropAtClick(worldClick, out long dropId))
+            {
+                FocusDrop(dropId, explicitFocus: true);
+                return;
+            }
+
+            if (TryFindInteractableAtClick(worldClick, out string interactableId))
+            {
+                FocusInteractable(interactableId, explicitFocus: true);
+                return;
+            }
+
+            if (combat.Focus >= 0)
+            {
+                ClearDropFocus();
+                ClearInteractableFocus();
+            }
+        }
+
+        private bool IsWorldPointOnNpc(Vector2 world)
+        {
+            if (arena == null || arena.Npcs == null) return false;
+            for (int i = 0; i < arena.Npcs.Length; i++)
+            {
+                var view = arena.Npcs[i].view;
+                if (view == null || !view.gameObject.activeInHierarchy || view.sprite == null) continue;
+                var bounds = view.sprite.bounds;
+                Vector3 pos = view.transform.position;
+                Vector3 scale = view.transform.localScale;
+                var rect = new Rect(
+                    pos.x + bounds.min.x * scale.x - 0.15f,
+                    pos.y + bounds.min.y * scale.y - 0.1f,
+                    bounds.size.x * Mathf.Abs(scale.x) + 0.3f,
+                    bounds.size.y * Mathf.Abs(scale.y) + 0.2f);
+                if (rect.Contains(world)) return true;
+            }
+            return false;
+        }
+
+        private bool TryFindDropAtClick(Vector2 world, out long dropId)
+        {
+            dropId = -1;
+            var loot = LootSession;
+            if (loot == null) return false;
+
+            const float ClickRadius = 0.55f;
+            float bestDistSq = ClickRadius * ClickRadius;
+            var entries = loot.Container.Entries;
+            for (int i = 0; i < entries.Count; i++)
+            {
+                var e = entries[i];
+                if (e == null || !loot.IsDropLanded(e)) continue;
+                Vector2 center = e.Position + Vector2.up * 0.22f;
+                float distSq = (world - center).sqrMagnitude;
+                if (distSq <= bestDistSq)
+                {
+                    bestDistSq = distSq;
+                    dropId = e.DropId;
+                }
+            }
+            return dropId >= 0;
+        }
+
+        private bool TryFindInteractableAtClick(Vector2 world, out string interactableId)
+        {
+            interactableId = null;
+            var worldInter = InteractableSession;
+            if (worldInter == null || worldInter.Anchors == null) return false;
+
+            const float ClickRadius = 0.85f;
+            float bestDistSq = ClickRadius * ClickRadius;
+            for (int i = 0; i < worldInter.Anchors.Count; i++)
+            {
+                var a = worldInter.Anchors[i];
+                if (a == null || string.IsNullOrEmpty(a.id)) continue;
+                if (a.kind == HuyenLo.Gameplay.Domain.WorldInteractableKind.SafeAnchor ||
+                    a.kind == HuyenLo.Gameplay.Domain.WorldInteractableKind.EdgeExit)
+                    continue;
+                if (!worldInter.IsAnchorActiveInCurrentZone(a.id)) continue;
+                if (!worldInter.TryGetAnchorPosition(a.id, out var pos)) continue;
+                Vector2 center = new Vector2(pos.x, pos.y + 0.5f);
+                float distSq = (world - center).sqrMagnitude;
+                if (distSq <= bestDistSq)
+                {
+                    bestDistSq = distSq;
+                    interactableId = a.id;
+                }
+            }
+            return !string.IsNullOrEmpty(interactableId);
+        }
+
+        private void FacePairForNpcInteraction(int npcIndex)
+        {
+            if (arena == null || arena.Npcs == null || npcIndex < 0 || npcIndex >= arena.Npcs.Length) return;
+            var view = arena.Npcs[npcIndex].view;
+            if (view == null) return;
+            var m = EnsureMotor();
+            float playerX = m != null ? m.Position.x : (economy != null ? economy.transform.position.x : view.transform.position.x);
+            float dx = view.transform.position.x - playerX;
+            if (Mathf.Abs(dx) <= 0.02f) return;
+            view.flipX = dx > 0f;
+            m?.FaceAction(dx > 0f ? 1 : -1);
         }
 
         public void OpenNpcDialogue(NpcId npcId)
         {
             int idx = (int)npcId;
             if (arena == null || arena.Npcs == null || idx < 0 || idx >= arena.Npcs.Length) return;
+            CancelWorldApproach(clearMotorMove: true);
             bool keepPinned = FocusedNpcIndex == idx && npcFocusExplicit;
             FocusedNpcIndex = idx;
             npcFocusExplicit = keepPinned;
             combat?.CancelPending();
-            combat?.ReleaseAutoFocusForNpc();
-            if (combat != null) combat.SetNpcFocusActive(true);
+            combat?.ReleaseAutoFocusForWorldTarget();
+            if (combat != null) combat.SetWorldFocusActive(true);
 
-            var view = arena.Npcs[FocusedNpcIndex].view;
-            if (view != null && economy != null)
-                view.flipX = economy.transform.position.x < view.transform.position.x;
+            FacePairForNpcInteraction(FocusedNpcIndex);
             modalStack.Clear();
             modalSelections.Clear();
             modalStack.Add(ArenaModalKind.NpcDialogue);
@@ -962,6 +2095,7 @@ namespace HuyenLo.Probes.UI
                 ShowToast(false, "Hãy lại gần để trò chuyện.");
                 return;
             }
+            FacePairForNpcInteraction((int)npcId);
             CloseTopModal();
             worldOverlay?.ShowNpcSpeech((int)npcId, line);
         }
@@ -1068,6 +2202,7 @@ namespace HuyenLo.Probes.UI
 
         public bool HandleEscapeAll()
         {
+            CancelWorldApproach(clearMotorMove: true);
             if (HasEntryPrompt)
                 CloseEntry();
             if (TopModal == ArenaModalKind.Death)
@@ -1099,6 +2234,7 @@ namespace HuyenLo.Probes.UI
 
         public bool HandleEscape()
         {
+            CancelWorldApproach(clearMotorMove: true);
             if (HasEntryPrompt)
             {
                 CloseEntry();
@@ -1232,6 +2368,19 @@ namespace HuyenLo.Probes.UI
         public void ReturnToSafeSpawnFromDeath()
         {
             if (combat == null) return;
+            var zoneMgr = FindAnyObjectByType<Simulation.ArenaMockZoneManager>();
+            if (zoneMgr != null && zoneMgr.CurrentZoneId != Simulation.ArenaMockZoneManager.SandboxZoneId)
+            {
+                var vkZone = zoneMgr.FindZone(Simulation.ArenaMockZoneManager.VanKheZoneId);
+                Vector2 villageSpawn = vkZone != null && vkZone.defaultEntryPos != Vector2.zero
+                    ? vkZone.defaultEntryPos
+                    : new Vector2(16.5f, 2.30f);
+                zoneMgr.SwitchZone(Simulation.ArenaMockZoneManager.VanKheZoneId, villageSpawn);
+                combat.ReturnPlayerToSafeSpawn(villageSpawn);
+                UpdateDeathFlow();
+                ShowToast(true, "Đã hồi sinh về Vân Khê Thôn");
+                return;
+            }
             var motor = combat.GetComponent<BambooProbeMotor>();
             Vector2 safeSpawn = motor != null ? motor.SpawnPosition : new Vector2(12f, 2.3f);
             combat.ReturnPlayerToSafeSpawn(safeSpawn);

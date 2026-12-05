@@ -16,11 +16,11 @@ namespace HuyenLo.Probes
         public static readonly Skill[] Skills = {
             new Skill(1,0,1,1.2f,.7f,.10f,.32f,1),
             new Skill(5,2,1,1.55f,.6f,.12f,.30f,1.2f),
-            new Skill(10,3,3,1.7f,.9f,.14f,.30f,1.35f),
-            new Skill(17,16,5,1.85f,6,.16f,.40f,2.8f),
+            new Skill(10,3,3,1.7f,.6f,.14f,.30f,1.35f),
+            new Skill(17,16,5,1.85f,.9f,.16f,.40f,2.8f),
             new Skill(5,2,1,5.7f,.6f,.12f,.30f,1.15f),
-            new Skill(10,3,3,5.4f,.9f,.12f,.34f,.7f),
-            new Skill(17,16,5,5.6f,6,.18f,.40f,2.8f)
+            new Skill(10,3,3,5.4f,.6f,.12f,.34f,.7f),
+            new Skill(17,16,5,5.6f,.9f,.18f,.40f,2.8f)
         };
         [SerializeField] private bool skillsEnabled;
         [SerializeField] private int playerLevel = 20;
@@ -44,7 +44,7 @@ namespace HuyenLo.Probes
         public bool TestDamageEnabled { get; set; }
         public bool UnlimitedMP { get; set; }
         public bool FastSkillCooldowns { get; set; } = true;
-        public float SkillCooldownDuration(int skill)=>FastSkillCooldowns && (skill==2 || skill==5) ? .6f : FastSkillCooldowns && (skill==3 || skill==6) ? .9f : Skills[skill].cooldown;
+        public float SkillCooldownDuration(int skill)=>Skills[skill].cooldown;
         private int testDamage=5;
         public int TestDamage { get=>testDamage; set {if(value<1)throw new ArgumentOutOfRangeException(nameof(value));testDamage=value;} }
         public bool TrySetTestDamage(string text)
@@ -55,8 +55,18 @@ namespace HuyenLo.Probes
             return true;
         }
         public int SelectedSkill => selectedSkill;
+        public uint SkillUnlockedMask { get; private set; } = 0x7Fu;
+        public bool IsSkillUnlocked(int skillIndex) => skillIndex >= 0 && skillIndex < 32 && (SkillUnlockedMask & (1u << skillIndex)) != 0;
+        public void UnlockSkill(int skillIndex) { if (skillIndex >= 0 && skillIndex < 32) SkillUnlockedMask |= (1u << skillIndex); }
+        public void SetSkillUnlockedMask(uint mask)
+        {
+            SkillUnlockedMask = mask;
+            if (!SkillUnlocked(selectedSkill))
+                selectedSkill = playerClass == 0 ? 0 : playerClass == 1 ? 1 : 4;
+        }
         public float SkillCooldown(int index) => Mathf.Max(0, skillReady[index]-clock);
         public bool SkillUnlocked(int index) => index >= 0 && index < Skills.Length && playerLevel >= Skills[index].level &&
+            IsSkillUnlocked(index) &&
             (playerClass == 0 ? index == 0 : playerClass == 1 ? index >= 1 && index <= 3 : index >= 4);
 
         public void ApplyClassFromEconomy(int value)
@@ -143,11 +153,18 @@ namespace HuyenLo.Probes
             return cap;
         }
         public void SelectSlot(int slot) => SelectSkill(playerClass==0 ? (slot==0 ? 0 : -1) : (playerClass==1 ? 1 : 4)+slot);
+        private void ResizeSkillCandidates()
+        {
+            int len = mobs != null ? mobs.Length : 0;
+            candidateInside = new bool[len];
+            candidateLives = new int[len];
+        }
+
         private void ResetSkills()
         {
             if(TryGetComponent<BambooProbeInput>(out var input))input.StopAutoAttack();
             Array.Clear(skillReady,0,skillReady.Length); PlayerMP=MaxMP;
-            candidateInside=new bool[mobs.Length];candidateLives=new int[mobs.Length];
+            ResizeSkillCandidates();
             if (skillArt == null) skillArt=GetComponent<BambooProbeSkillPreview>();
             if (skillArt != null) skillArt.Stop();
         }
@@ -178,6 +195,25 @@ namespace HuyenLo.Probes
         }
         private bool SkillEligible(int index, int life, Vector2 origin, int skill)
             => Valid(index,life) && PrimaryBlock(origin, MobCenter(index), skill).Length == 0;
+        public bool CanApproachWorldPoint(Vector2 targetPos, float interactRange, float maxExtraHorizDist = 9.0f, float maxVerticalDelta = 1.15f)
+        {
+            if (motor == null || !motor.Grounded || PlayerHP <= 0)
+                return false;
+
+            float dy = Mathf.Abs(motor.Position.y - targetPos.y);
+            float effectiveRange = Mathf.Max(0.35f, interactRange - 0.15f);
+            float allowedDy = Mathf.Min(maxVerticalDelta, Mathf.Max(0.25f, effectiveRange - 0.05f));
+            if (dy > allowedDy || Mathf.Abs(motor.Position.x - targetPos.x) > interactRange + maxExtraHorizDist)
+                return false;
+
+            if (!HasSight(PlayerCenter, targetPos + Vector2.up * 0.5f))
+                return false;
+
+            float horizReach = Mathf.Sqrt(Mathf.Max(0.0625f, effectiveRange * effectiveRange - dy * dy));
+            float destination = Mathf.MoveTowards(targetPos.x, motor.Position.x, horizReach);
+            return HasContinuousGroundSupport(motor.Position.x, destination, motor.Position.y);
+        }
+
         private bool SkillApproach(Mob m, int skill)
         {
             float dy = Mathf.Abs(PlayerCenter.y - Center(m).y);
@@ -191,11 +227,15 @@ namespace HuyenLo.Probes
             float reach = Mathf.Max(0.25f, Skills[skill].range - 0.22f);
             float horizReach = dy < reach ? Mathf.Sqrt(Mathf.Max(0.0625f, reach * reach - dy * dy)) : 0.25f;
             float destination = Mathf.MoveTowards(m.position.x, motor.Position.x, horizReach);
-            int steps = Mathf.Max(1, Mathf.CeilToInt(Mathf.Abs(destination - motor.Position.x) / 0.25f));
-            float footY = motor.Position.y;
+            return HasContinuousGroundSupport(motor.Position.x, destination, motor.Position.y);
+        }
+
+        private bool HasContinuousGroundSupport(float startX, float destinationX, float footY)
+        {
+            int steps = Mathf.Max(1, Mathf.CeilToInt(Mathf.Abs(destinationX - startX) / 0.25f));
             for (int step = 0; step <= steps; step++)
             {
-                float x = Mathf.Lerp(motor.Position.x, destination, (float)step / steps);
+                float x = Mathf.Lerp(startX, destinationX, (float)step / steps);
                 bool supported = false;
                 int hitCount = Physics2D.Raycast(new Vector2(x, footY + 0.14f), Vector2.down, ContactFilter2D.noFilter, LineHits, 0.34f);
                 for (int i = 0; i < hitCount; i++)
@@ -203,7 +243,7 @@ namespace HuyenLo.Probes
                     var hit = LineHits[i];
                     if (hit.collider != null && !hit.collider.isTrigger && hit.normal.y > 0.5f &&
                         IsSurfaceCollider(hit.collider) &&
-                        Mathf.Abs(hit.point.y - footY) < 0.16f)
+                        Mathf.Abs(hit.point.y - footY) < 0.20f)
                     {
                         supported = true;
                         break;
@@ -263,6 +303,8 @@ namespace HuyenLo.Probes
         private void UpdateCandidatePresence()
         {
             if(PlayerHP<=0)return;
+            if (candidateInside == null || candidateInside.Length != mobs.Length)
+                ResizeSkillCandidates();
             bool entered=false, available=false;
             for(int i=0;i<mobs.Length;i++)
             {
@@ -274,7 +316,7 @@ namespace HuyenLo.Probes
             bool airborneHold = motor != null && !motor.Grounded && focus >= 0 && AutoTargetRetained(focus);
             bool keepCurrent = focus >= 0 && (airborneHold || candidateInside[focus] || (KeepTargetInPack && AutoTargetRetained(focus)));
             bool handoff = Selection == FocusMode.Auto && focus >= 0 && !keepCurrent && !PlayerActing && !Pending;
-            bool allowPassiveAuto = !npcFocusActive && AcquireMode == FocusAcquireMode.AutoProximity && focus < 0 && (entered || Selection == FocusMode.Auto);
+            bool allowPassiveAuto = !worldFocusActive && AcquireMode == FocusAcquireMode.AutoProximity && focus < 0 && (entered || Selection == FocusMode.Auto);
             if(available && (handoff || allowPassiveAuto))
                 AcquireSkillFocus(selectedSkill);
             else if (handoff)
@@ -282,7 +324,7 @@ namespace HuyenLo.Probes
                 focus = -1;
                 CancelPending();
             }
-            else if (!KeepTargetInPack && motor != null && motor.Grounded && !npcFocusActive && Selection == FocusMode.Auto && focus >= 0 && !PlayerActing && !Pending && available && clock - lastAutoSwitchAt >= 0.35f)
+            else if (!KeepTargetInPack && motor != null && motor.Grounded && !worldFocusActive && Selection == FocusMode.Auto && focus >= 0 && !PlayerActing && !Pending && available && clock - lastAutoSwitchAt >= 0.35f)
             {
                 if (TryGetNearestAutoMob(out int nearestMob, out float nearestDist) && nearestMob != focus)
                 {
@@ -346,6 +388,7 @@ namespace HuyenLo.Probes
             }
             if(skillArt!=null) {skillArt.PlayCombat(skill,actionFacing,motor.Position,Center(mobs[target]),ActionHitDelay,Skills[skill].actionLock);skillArt.BindCombatTargets(mobs,skillTargets,skillLives,skillTargetCount);}
             Feedback=skillArt!=null ? skillArt.Data.profiles[skill].label : "Thi triển";
+            OnPlayerSkillCast?.Invoke(skill);
         }
         private void AddSkillTarget(int index)
         { skillTargets[skillTargetCount]=index; skillLives[skillTargetCount]=mobs[index].life; skillTargetCount++; }
@@ -439,7 +482,7 @@ namespace HuyenLo.Probes
             if((skill!=5 && skill!=6) || clock<m.frozenUntil || clock<m.freezeProtectedUntil) return;
             float chance=skill==5 ? (m.view.Definition.boss ? .02f : m.IsLinhBien ? .03f : .05f) : m.view.Definition.boss ? 1 : m.IsLinhBien ? .40f : .55f;
             if(UnityEngine.Random.value>=chance) return;
-            if(m.view.Definition.boss) m.slowUntil=clock+3;
+            if(m.view.Definition.boss) { m.slowUntil=clock+3; BossEncounter?.ApplySlow(3f); }
             else { m.frozenUntil=clock+1.5f; m.freezeProtectedUntil=m.frozenUntil+3; m.resolved=true; m.ranged=false; m.state=MobState.Idle; m.flight=null; }
         }
         private static void ClearStatuses(Mob m)

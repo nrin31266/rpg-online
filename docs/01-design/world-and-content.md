@@ -2,6 +2,8 @@
 
 Các số gắn BASELINE/TUNABLE là mốc thử, cần kiểm và hiệu chỉnh khi chơi thật.
 
+**Hiện trạng bản mẫu offline (2026-12):** Đã dựng đủ **8/8 map gọn từ `.bin` NSO** (`Vân Khê Thôn` #017 `70×15` đổi sảnh gỗ + NPC rải trái sông/dãy nhà/bậc thang, `Thanh Trúc Viện` #028 lật ngang nguyên vẹn `4↔5` + chèn 10 cột sân tập Đông + đệm 1 hàng đáy = `60×15` giữ trọn 2 hào nước/đèn đá, Phong Du & Diệp Lam cân đối hai bên trong sảnh nhà gỗ + 5 Bù Nhìn sân Đông, `Luận Võ Đài` #110 mở rộng `31×15` gỗ ấm/2 hàng đá xám — đấu trường trống, `Sương Hoa Nguyên` #004 nâng đáy `120×15` — 25 quái rải đều đủ tầng + ao thác lướt/lặn, `Trúc Ảnh Lâm` #135 `110×15` giữ cây tự nhiên + trúc dày — 24 quái tuyến dưới & tán cây, `Bạch Vân Nhai` #059 `60×15` cổng Đông tầng trên `6,00 u` — 25 quái gồm đủ 3 sàn treo & vách đá, `Xích Nham Cốc` #096 `51×15` — 22 quái sạch nham thạch, `Cổ Ấn Cấm Địa` #097 `30×31` đệm 1 hàng bedrock đáy để lộ trọn hồ dung nham `0,75..1,50 u` — 23 Đao Vệ ngoài phòng Boss + 1 Boss ở cầu đá `2,25 u`) cùng Sân Test Chính = **9 vùng**; đồng bộ atlas `tiles_padded.png` chống hở nét khi di chuyển, đáy nước `WaterBed`, collider bám chuẩn `TileMap.java` NSO (`OneWayTop`, `WallLeft`/`WallRight`, `Ceiling` từ `T_BOTTOM`), 4 Unity Tile Palette (`NsoAtlas1..4`), và mũi tên hướng dẫn chỉ trỏ NPC trong cùng map.
+
 **Hiện trạng thiết kế:** đã có hướng bố trí vùng chơi và mật độ quái; vị trí cụ thể cần thử trong game. [Linh Biến](#linh-bien) xuất hiện tự nhiên trong thế giới chung. [Q8](#q8-bounded-path) không bảo đảm thời gian chờ; [thông tin map](#map-population-info) giúp người chơi biết tình hình bãi quái.
 
 **Phạm vi:** Các vùng chơi, đường nối, địa hình, bãi quái, hành vi quái, Linh Biến và Boss.
@@ -143,11 +145,12 @@ Thế giới gồm **8 logical map roots** (Vân Khê Thôn, Thanh Trúc Viện,
 | Di chuyển dọc | Jump (`↑`) và Fall ở mép; không ladder/rope/vine/climb, bám tường hay đu cột. Cầu thang là bậc trực giao hoặc decor |
 | Nước nông | Có đáy đất thật; chỉ chạm nước bằng chân khi lội mới giảm nhẹ tốc chạy (TUNABLE). Trên cầu/đang nhảy không chậm; không bơi/chết đuối/thủy động lực học |
 
-**Lối thông map:**
+**Lối thông map và đối tượng tương tác:**
 
-- `EdgeExit`: đi thủ công chạm vùng mép → chuyển map, có mũi tên + tên đích; không bấm tương tác, **không vòm cổng dịch chuyển**. Spawn đích nằm bên trong mép, ngoài trigger trả về để tránh ping-pong.
-- `SpecialGate`: admission/state riêng. Huyền Môn đọc committed restoration flags + Q11Completed access; interaction cuối hay tự phản ứng còn OPEN. Luận Võ Đài cần giao kèo thách đấu.
-- `SafeAnchor`: farm/combat có một điểm khôi phục cố định; Vân Khê Thôn/Thanh Trúc Viện dùng exact checkpoint hợp lệ hoặc anchor fallback. Short-resume trong grace giữ actor/vị trí runtime. Phiên mới theo [Online recovery](../02-technical/online-and-persistence.md#profile-authority); Arena không là recovery map. MapId invalid fallback Vân Khê Thôn, không hồi HP/MP miễn phí.
+- `EdgeExit`: đi thủ công chạm vùng mép hoặc kích hoạt tương tác trong phạm vi `≤ 2,0 u` → chuyển map, có mũi tên + tên đích; **không vòm cổng dịch chuyển**. Khi bị khóa theo cấp (`requiredMinLevel`) hoặc nhiệm vụ (`requiredCompletedQuestId`), bật phản hồi chặn (`bounce-back`) kèm lý do cụ thể. Spawn đích nằm bên trong mép, ngoài trigger trả về để tránh ping-pong.
+- `SpecialGate`: admission/state riêng kèm vật cản va chạm vật lý khi khóa (chặn đi qua và nhảy vượt) và phản hồi lý do chặn khi chưa đạt điều kiện. Huyền Môn đọc committed restoration flags + `Q11` Completed access; interaction cuối hay tự phản ứng còn OPEN. Luận Võ Đài cần giao kèo thách đấu.
+- `SafeAnchor`: farm/combat có một điểm khôi phục cố định (`≤ 2,0 u` khi kích hoạt gắn điểm hồi sinh / hồi phục an toàn trên khu vực hợp lệ); Vân Khê Thôn/Thanh Trúc Viện dùng exact checkpoint hợp lệ hoặc anchor fallback. Short-resume trong grace giữ actor/vị trí runtime. Phiên mới theo [Online recovery](../02-technical/online-and-persistence.md#profile-authority); Arena không là recovery map. MapId invalid fallback Vân Khê Thôn, không hồi HP/MP miễn phí.
+- `Chest` & `QuestProp`: phạm vi tương tác `≤ 2,0 u`. `Chest` lưu trạng thái mở một lần (`claimed`) — lần mở đầu trao Vàng/vật phẩm vào hành trang, các lần sau từ chối rõ lý do. `QuestProp` (ví dụ `HV_Q2_SupplyRack`, các điểm ấn `Q11`) chỉ kích hoạt khi nhân vật đang thực hiện đúng nhiệm vụ yêu cầu (`requiredActiveQuestId`).
 
 ---
 
@@ -344,13 +347,13 @@ Quái thường không tự hồi HP trong hoặc sau Return. Chỉ respawn đ�
 
 <a id="linh-bien"></a>
 
-**Linh Biến P0 — natural shared-world modifier trên normal slot:** dynamic roll `LinhBienChance = 0.05` (**5% TEST / TUNABLE**) chỉ tại spawn / respawn của mob **Lv 8+**, cap `MaxRandomActiveLinhBienPerMapId = 1`. Lv 1–7 không roll, không tiêu RNG rồi upgrade level; initial population dùng cùng arbitration. Return / root hide / reconnect không reroll.
+**Linh Biến P0 — natural shared-world modifier trên normal slot:** dynamic roll `LinhBienChance = 0.05` (**5% TEST / TUNABLE**) chỉ tại spawn / respawn của mob **Lv 8+**, cap `MaxRandomActiveLinhBienPerMapId = 1` theo dõi theo mẫu NSO (giảm số đang sống ngay khi chết và chỉ xét roll lại ở chu kỳ respawn kế tiếp; không đếm slot cố định của sân thử). Lv 1–7 không roll, không tiêu RNG rồi upgrade level; initial population dùng cùng arbitration. Return / root hide / reconnect không reroll.
 
 Khi chết, slot dùng deadline 25 s như normal; lần spawn sau mới xét variant.
 
 | Modifier | BASELINE / TUNABLE |
 | --- | --- |
-| Stat | HP × 5; ATK × 1,3; DEF / ACC / EVA / MoveSpeed giữ base |
+| Stat | HP × 5; ATK × 1,45 (đồng bộ playtest hiện hành); DEF / ACC / EVA / MoveSpeed giữ base |
 | Reward | EXP × 3; Gold × 3; physical loot theo Linh Biến profile các mục liên quan, không nhân EXP / Gold × 5 |
 | Visual / count | Same sprite / animation / AI / projectile / threat; scale ~1,20–1,30, aura / name / HP bar; chiếm một normal slot, không thêm mob identity / rig |
 
@@ -385,7 +388,7 @@ World mới Boss có sẵn; sống thì không spawn thêm; chết đặt nextSp
 | Địa Chấn | 1,50 × | 1,0 s | 6 s | Ground AoE, nhảy né |
 | Nham Thạch Rơi | 1,80 × | 1,2 s | 8 s | Ba vùng đất, đặt quanh tối đa ba vị trí người chơi hợp lệ; mỗi người chỉ chịu tối đa một vùng trong một lần tung |
 
-Boss chỉ bắt đầu **một action tại một thời điểm**: chọn kỹ năng đã hết hồi chiêu theo thứ tự Địa Chấn → Nham Thạch Rơi → Nham Trảo, nếu chưa có thì đánh thường. Hồi chiêu tính từ lúc bắt đầu action; vùng báo đòn đã phát không bị action mới chen vào. Ba vùng Nham Thạch Rơi không chồng hitbox gây double-hit; khi chỉ có một/hai mục tiêu, vẫn ba vùng tách nhau theo anchor quanh vị trí hợp lệ, không nhắm một người ba lần.
+Boss chỉ bắt đầu **một action tại một thời điểm**: ngoài tầm đánh/aggro Boss giữ nhịp tuần tra (`Idle/Patrol`); khi giao chiến xen kẽ nhịp đòn đánh thường `Basic` (`2` đòn giữa mỗi kỹ năng đặc biệt, TUNABLE) rồi chọn kỹ năng đã hết hồi chiêu theo thứ tự Địa Chấn → Nham Thạch Rơi → Nham Trảo, nếu chưa có thì đánh thường. Hồi chiêu tính từ lúc bắt đầu action; vùng báo đòn đã phát không bị action mới chen vào. Ba vùng Nham Thạch Rơi không chồng hitbox gây double-hit; khi chỉ có một/hai mục tiêu, vẫn ba vùng tách nhau theo anchor quanh vị trí hợp lệ, không nhắm một người ba lần.
 
 Cuồng Mạch đổi nhịp action **sau** action hiện tại;
 

@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
+using HuyenLo.Gameplay.Domain;
 using HuyenLo.Probes.Economy;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace HuyenLo.Probes.UI
@@ -73,8 +75,46 @@ namespace HuyenLo.Probes.UI
             }
 
             var theme = router.Theme;
+            var allQuestOptions = router.QuestSession != null
+                ? router.QuestSession.GetNpcMenuOptions(currentNpc)
+                : Array.Empty<QuestNpcMenuOption>();
+            var questOptions = new List<QuestNpcMenuOption>(allQuestOptions.Count);
+            for (int i = 0; i < allQuestOptions.Count; i++)
+            {
+                var opt = allQuestOptions[i];
+                var k = opt.Kind;
+                if (k == QuestNpcMenuOptionKind.AcceptQuest || k == QuestNpcMenuOptionKind.TurnInQuest)
+                {
+                    questOptions.Add(opt);
+                }
+                else if (k == QuestNpcMenuOptionKind.QuestAction &&
+                         opt.ActionId != "ChooseClass" &&
+                         opt.ActionId != "BuyFood" &&
+                         opt.ActionId != "EnhanceRingPlus1" &&
+                         opt.ActionId != "CompletePvpMatch")
+                {
+                    questOptions.Add(opt);
+                }
+            }
+
             var actions = new List<(string label, Action onClick)>();
-            void ShowTalk(string line) => router.Speak(currentNpc, line);
+            void ShowTalk(string line)
+            {
+                if (router.QuestSession != null && router.QuestSession.TryAdvanceNpcTalk(currentNpc, out string questLine))
+                {
+                    router.Speak(currentNpc, questLine);
+                    return;
+                }
+                for (int i = 0; i < questOptions.Count; i++)
+                {
+                    if (questOptions[i].Kind == QuestNpcMenuOptionKind.TurnInQuest)
+                    {
+                        router.Speak(currentNpc, "Con đã hoàn thành mục tiêu rồi! Hãy mở lại và bấm “Trả nhiệm vụ” để báo cáo.");
+                        return;
+                    }
+                }
+                router.Speak(currentNpc, line);
+            }
 
             switch (currentNpc)
             {
@@ -99,16 +139,116 @@ namespace HuyenLo.Probes.UI
                     actions.Add(("Tiện ích", () => router.OpenShop(NpcId.MocAn)));
                     actions.Add(("Trò chuyện", () => ShowTalk("“Đồ nặng cứ gửi ở đây. Mệt thì nghỉ một lát rồi hãy quay lại bãi.”")));
                     break;
+                case NpcId.PhongDu:
+                    if (router.QuestSession != null && router.QuestSession.Machine.IsQuestActive("Q6") &&
+                        router.QuestSession.Machine.GetActiveStepIndex("Q6") == 2)
+                    {
+                        actions.Add(("Nhập môn Kiếm", () =>
+                        {
+                            var res = router.Economy.TrySwitchClass(1);
+                            router.ShowToast(res);
+                            if (res.ok)
+                            {
+                                router.Speak(NpcId.PhongDu, "Chào mừng nhập môn Kiếm Phái! Hãy mở Túi [B] trang bị Bạch Hạc Kiếm và học bí kíp.");
+                                return;
+                            }
+                            Refresh();
+                        }));
+                    }
+                    actions.Add(("Trò chuyện", () => ShowTalk(NpcAmbientReply(currentNpc))));
+                    break;
+                case NpcId.DiepLam:
+                    if (router.QuestSession != null && router.QuestSession.Machine.IsQuestActive("Q6") &&
+                        router.QuestSession.Machine.GetActiveStepIndex("Q6") == 2)
+                    {
+                        actions.Add(("Nhập môn Cung", () =>
+                        {
+                            var res = router.Economy.TrySwitchClass(2);
+                            router.ShowToast(res);
+                            if (res.ok)
+                            {
+                                router.Speak(NpcId.DiepLam, "Chào mừng nhập môn Cung Phái! Hãy mở Túi [B] trang bị Linh Vũ Cung và học bí kíp.");
+                                return;
+                            }
+                            Refresh();
+                        }));
+                    }
+                    actions.Add(("Trò chuyện", () => ShowTalk(NpcAmbientReply(currentNpc))));
+                    break;
+                case NpcId.HaoVu:
+                    if (FindAnyObjectByType<Simulation.ArenaMockZoneManager>() is { } zmHao &&
+                        zmHao.CurrentZoneId == Simulation.ArenaMockZoneManager.LuanVoDaiZoneId)
+                    {
+                        actions.Add(("Về Vân Khê Thôn", () =>
+                        {
+                            router.CloseAllModals();
+                            zmHao.SwitchZone(Simulation.ArenaMockZoneManager.VanKheZoneId);
+                        }));
+                    }
+                    else
+                    {
+                        actions.Add(("Thách đấu Lôi Đài", () =>
+                        {
+                            router.ShowToast(true, "Lôi Đài 1v1 dùng cơ chế thách đấu đặt cược (sắp mở ở bản Online).", ToastCategory.System);
+                            ShowTalk("Lôi Đài chỉ mở khi hai bên thách đấu đặt cược: nhập tiền cược -> đối thủ chấp nhận -> đếm ngược truyền tống vào đài. Bản offline dùng menu Dev để vào xem đấu trường.");
+                        }));
+                    }
+                    if (router.QuestSession != null && router.QuestSession.Machine.IsQuestActive("Q9") &&
+                        router.QuestSession.Machine.GetActiveStepIndex("Q9") == 0)
+                    {
+                        actions.Add(("Tỷ thí luyện tập", () =>
+                        {
+                            router.QuestSession.CompleteQ9PracticeDuel();
+                            router.ShowToast(true, "Đã hoàn tất 1 trận <b>Luận Võ 1v1</b> cùng Hạo Vũ!", ToastCategory.Quest);
+                            router.Speak(NpcId.HaoVu, "Chiêu thức sắc bén lắm! Mở lại đối thoại để trả nhiệm vụ Luận Võ Đồng Môn nhé.");
+                        }));
+                    }
+                    actions.Add(("Trò chuyện", () => ShowTalk(NpcAmbientReply(currentNpc))));
+                    break;
                 default:
                     actions.Add(("Trò chuyện", () => ShowTalk(NpcAmbientReply(currentNpc))));
                     break;
             }
             actions.Add(("Đóng", () => router.CloseTopModal()));
 
-            float totalW = Mathf.Max(400f, actions.Count * 108f + 40f);
+            int totalCount = questOptions.Count + actions.Count;
+            float totalW = Mathf.Clamp(Mathf.Max(400f, totalCount * 108f + 40f), 400f, 1080f);
             panelRect.sizeDelta = new Vector2(totalW, 112f);
 
-            var created = new List<Button>(actions.Count);
+            var created = new List<Button>(totalCount);
+            for (int i = 0; i < questOptions.Count; i++)
+            {
+                var opt = questOptions[i];
+                string qLabel = opt.Kind switch
+                {
+                    QuestNpcMenuOptionKind.TurnInQuest => questOptions.Count > 1 ? $"Trả nhiệm vụ ({opt.QuestId})" : "Trả nhiệm vụ",
+                    QuestNpcMenuOptionKind.AcceptQuest => questOptions.Count > 1 ? $"Nhận nhiệm vụ ({opt.QuestId})" : "Nhận nhiệm vụ",
+                    _ => !string.IsNullOrEmpty(opt.Label) ? opt.Label : $"Nhiệm vụ ({opt.QuestId})"
+                };
+                var qBtn = ArenaUiStyle.CreateButton("QuestOpt_" + i, buttonsRoot, theme, qLabel, 124f, 54f, 13f, () =>
+                {
+                    if (router.QuestSession == null) return;
+                    var res = router.QuestSession.ExecuteNpcQuestOption(opt, currentNpc);
+                    router.ShowToast(res);
+                    if (res.ok)
+                    {
+                        string speechHint = router.QuestSession.GetPostQuestActionSpeechHint(opt, currentNpc);
+                        router.Speak(currentNpc, speechHint);
+                        return;
+                    }
+                    Refresh();
+                    if (buttonsRoot.childCount > 0 && EventSystem.current != null)
+                        EventSystem.current.SetSelectedGameObject(buttonsRoot.GetChild(0).gameObject);
+                });
+                var qTxt = qBtn.GetComponentInChildren<TMP_Text>(true);
+                if (qTxt != null)
+                    qTxt.color = opt.Kind == QuestNpcMenuOptionKind.TurnInQuest
+                        ? new Color(0.46f, 0.95f, 0.64f)
+                        : opt.Kind == QuestNpcMenuOptionKind.QuestAction
+                            ? new Color(0.55f, 0.92f, 1.00f)
+                            : ArenaUiStyle.TextGold;
+                created.Add(qBtn);
+            }
             for (int i = 0; i < actions.Count; i++)
             {
                 var (label, callback) = actions[i];
@@ -140,10 +280,10 @@ namespace HuyenLo.Probes.UI
 
         private static string NpcAmbientReply(NpcId id) => id switch
         {
-            NpcId.LamBa => "“Trấn ấn quanh thôn đang rạn nứt. Khi đủ thực lực, hãy qua bãi thử phía đông.”",
-            NpcId.PhongDu => "“Kiếm giữ thế áp sát, dứt khoát từ Thanh Phong Trảm tới Phần Viêm.”",
-            NpcId.DiepLam => "“Cung giữ khoảng cách và đường ngắm; Tam Tinh sẽ tự phát huy khi đủ cự ly.”",
-            NpcId.HaoVu => "“Có đồng môn thì thử vài đường. Thắng thua rõ ràng mới tiến bộ.”",
+            NpcId.LamBa => "“Khí vận Vân Khê và cổ ấn đang dao động. Đủ căn cơ rồi hãy tiến sang đông luyện tập.”",
+            NpcId.PhongDu => "“Kiếm xuất như phong, thế không lùi nửa bước — từ Thanh Phong Trảm đến Phần Viêm đều phải dứt khoát.”",
+            NpcId.DiepLam => "“Cung thủ quý ở tĩnh tâm và cự ly; Tam Tinh Liên Tiễn sẽ tự phát uy khi giữ đúng tầm.”",
+            NpcId.HaoVu => "“Tu hành mà thiếu thực chiến thì chẳng khác gì múa gió. Muốn tỷ thí vài chiêu cứ tìm ta.”",
             _ => "“Chào bằng hữu.”"
         };
     }

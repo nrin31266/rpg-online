@@ -37,7 +37,7 @@ Lv 1–2 học nói chuyện và di chuyển. Q3 trao Khuyết Nhận Kiếm đ�
 | 9 | 1.380 | 3.770 | 19 | 9.000 | 44.100 |
 | 10 | 1.750 | 5.150 | 20 | MAX | **53.100** |
 
-Sau phần hướng dẫn, săn quái là nguồn EXP, Vàng, đá, trang bị và nguyên liệu chính. Nhiệm vụ dẫn đường, dạy cách chơi, kể chuyện và mở nội dung. EXP quái xem [World](world-and-content.md); thưởng và bù EXP xem [Nhiệm vụ](quests-and-narrative.md). Giữ đường EXP hiện tại để đo ảnh hưởng của HP và thời gian hồi sinh; chỉ hiệu chỉnh QUEST-03 sau khi thử trọn hành trình.
+Sau phần hướng dẫn, săn quái là nguồn EXP, Vàng, đá, trang bị và nguyên liệu chính. Nhiệm vụ dẫn đường, dạy cách chơi, kể chuyện và mở nội dung. Công thức EXP cơ bản theo cấp quái: `round(10 + 2,5 × L + 0,12 × L²)` (Bù Nhìn luôn trả `0` EXP; ngưỡng cắt chênh cấp chuẩn NSO `|PlayerLevel − MobLevel| > 10 → 0 EXP`; nhân `×3` với Linh Biến và `×6` với Boss Thế Giới; xem thêm bảng quái tại [World](world-and-content.md) và thưởng bù EXP tại [Nhiệm vụ](quests-and-narrative.md)). Giữ đường EXP hiện tại để đo ảnh hưởng của HP và thời gian hồi sinh; chỉ hiệu chỉnh QUEST-03 sau khi thử trọn hành trình.
 
 Ở Lv 20, `CurrentEXP = 0`; không tích EXP ẩn hoặc lên Lv 21, nhưng vẫn nhận phần thưởng khác. Hồ sơ dựng sẵn dùng để trình diễn; `DebugExpMultiplier = 10` chỉ dành cho công cụ phát triển và phải về 1 trong bản phát hành/demo.
 
@@ -68,7 +68,7 @@ Bảng gear và ATK quái đã đối chiếu lại với HP/MP theo cấp; play
 
 **Khi MaxHP/MaxMP thay đổi** do gear/cộng hoặc tẩy điểm: giữ HP/MP hiện có rồi clamp không vượt Max mới; không tự hồi theo tỷ lệ, không revive qua equip/reset. Hồi đầy vẫn qua nghỉ/hồi sinh đã quy định.
 
-Tẩy Mạch Phù mua tại Mộc An theo [giá/stock Items owner](items-and-economy.md#gear-economy); hoàn điểm về unspent, giữ class / level / gear / quest / learned skills. Reset Lv 5 một lần miễn phí. Evidence profiles và sustain ở [Kiểm thử và cân bằng](../04-production/playtest-and-balance.md#character-evidence).
+Tẩy Mạch Phù mua tại Mộc An theo [giá/stock Items owner](items-and-economy.md#gear-economy); hoàn điểm về unspent, giữ class / level / gear / quest / learned skills. Ở Lv 2–4, hệ thống tự cộng `+2 STR / +2 VIT / +1 INT` mỗi cấp (từ Lv 5+ cấp `+5` điểm tự do mỗi cấp); **reset thuộc tính miễn phí một lần tại Lv 5** kích hoạt tự động đúng thời điểm xác nhận nhập phái (hoàn lại trọn `20` điểm tự do tại Lv 5 hoặc `5 × (L − 1)` nếu nhập phái muộn ở Lv 6+). Evidence profiles và sustain ở [Kiểm thử và cân bằng](../04-production/playtest-and-balance.md#character-evidence).
 
 ---
 
@@ -122,7 +122,7 @@ Bốn icon tái dùng motif của phái.
 
 Bí kíp được cấp một lần theo đúng phái, mỗi chồng 1 cuốn và gắn với nhiệm vụ. Có thể cất trong rương của cùng nhân vật; muốn học phải đưa vào túi. Không bán, rơi hoặc giao dịch bí kíp.
 
-Chỉ học khi còn sống, đang rảnh và không có lệnh thi triển chờ. Máy chủ kiểm phái, cấp và kỹ năng học trước; sau đó tiêu sách và ghi đã học theo SkillId trong cùng giao dịch. Yêu cầu gửi lại hoặc học chiêu đã biết bị từ chối mà không tiêu sách. **Bí kíp không có hồi chiêu**; cờ đã học và biên nhận cấp/học ngăn xử lý trùng.
+Chỉ học khi còn sống (`!isDead`), đang rảnh và không có lệnh thi triển chờ. Máy chủ/session kiểm đủ 4 điều kiện trước khi tiêu sách: (1) đúng phái (`PlayerClass`), (2) đủ cấp yêu cầu của kỹ năng, (3) đã học chiêu nhập môn S1 nếu học S2 hoặc S3 (S3 không bắt buộc đã học S2), và (4) chưa mở khóa trước đó trong bitmask `SkillUnlockedMask`. Chỉ khi tất cả hợp lệ mới tiêu 1 cuốn bí kíp và ghi đã học theo `SkillId` trong cùng giao dịch. Yêu cầu gửi lại hoặc học chiêu đã biết bị từ chối mà không tiêu sách. **Bí kíp không có hồi chiêu**; cờ đã học và biên nhận cấp/học ngăn xử lý trùng.
 
 Hồi chiêu thuộc kỹ năng, không thuộc cuốn sách hay vị trí ô chọn. Học chiêu mới hoặc đổi ô không đặt lại hồi chiêu cũ; đòn đang thực hiện giữ dữ liệu đã chụp lúc bắt đầu.
 
@@ -137,13 +137,13 @@ Tên hiển thị dưới đây dùng chung cho bảng kỹ năng, tooltip và V
 | Class / profile | Lv / manual | Primary / propagation | Power | Max | MP / CD | Status |
 | --- | --- | --- | --- | ---: | --- | --- |
 | Thanh Phong Trảm | 5 / Q6 | Cận chiến, một mục tiêu, 1,55 u | 1,20 × | 1 | 2 / 0,60 s | Không |
-| Phần Viêm Trảm | 10 / Q8 | Primary cận chiến 1,7 u + secondary gần primary; bounds ở contract dưới | 1,35 × / mục tiêu | 3 | 3 / 0,90 s | Bỏng 4% |
-| Thiên Cương Kiếm Khí | 17 / Q11 | Cận chiến: primary 1,85 u + secondary gần primary; primary-first falloff | 2,80 / 2,60 / 2,40 / 2,20 / 2,00 × | 5 | 16 / 6 s | Bỏng 70% |
+| Phần Viêm Trảm | 10 / Q8 | Primary cận chiến 1,7 u + secondary gần primary; bounds ở contract dưới | 1,35 × / mục tiêu | 3 | 3 / 0,60 s | Bỏng 4% |
+| Thiên Cương Kiếm Khí | 17 / Q11 | Cận chiến: primary 1,85 u + secondary gần primary; primary-first falloff | 2,80 / 2,60 / 2,40 / 2,20 / 2,00 × | 5 | 16 / 0,90 s | Bỏng 70% |
 | Linh Vũ Tiễn | 5 / Q6 | Một mục tiêu logic, 5,70 u; một tên hình ảnh | 1,15 × | 1 | 2 / 0,60 s | Không |
-| Tam Tinh Tiễn | 10 / Q8 | Spread logic 5,40 u, ba hit | 0,70 / 0,60 / 0,50 × / tên | 3 hit indices; tối đa 3 target, cho phép trùng target | 3 / 0,90 s | Băng Hàn: 5% Normal / 3% Linh; 2% Boss / PvP |
-| Huyền Băng Tiễn | 17 / Q11 | Mục tiêu chính 5,60 u + nổ quanh đích chính theo vùng lan của Arena | 2,80 × chính; 1,60 × phụ | 1 + 4 | 16 / 6 s | Băng Hàn: 55% Normal / 40% Linh; 100% Boss / PvP |
+| Tam Tinh Tiễn | 10 / Q8 | Spread logic 5,40 u, ba hit | 0,70 / 0,60 / 0,50 × / tên | 3 hit indices; tối đa 3 target, cho phép trùng target | 3 / 0,60 s | Băng Hàn: 5% Normal / 3% Linh; 2% Boss / PvP |
+| Huyền Băng Tiễn | 17 / Q11 | Mục tiêu chính 5,60 u + nổ quanh đích chính theo vùng lan của Arena | 2,80 × chính; 1,60 × phụ | 1 + 4 | 16 / 0,90 s | Băng Hàn: 55% Normal / 40% Linh; 100% Boss / PvP |
 
-Tầm đánh trong skill profiles là tầm thực, không cộng thêm nội tại. Chốt2026-11-30: cả ba kỹ năng Kiếm đều áp sát; S3 không có primary range xa5,5u. Các kỹ năng lan theo vùng chung ở [quy tắc lan](#target-propagation). Cung dùng bán kính theo từng chiêu trong bảng, đối xứng lên/xuống, không thêm trần độ cao3u; vẫn bị tường solid chặn. Mặt nền one-way mỏng không chặn đường ngắm hai phía. Phần Viêm Trảm có cùng Bỏng 4% ở mọi level từ Lv 10; Thiên Cương Kiếm Khí dùng cùng effect với 70% chance. Nội tại Lv 13 chỉ nhân sát thương trực tiếp khi đúng cự ly.
+Tầm đánh trong skill profiles là tầm thực, không cộng thêm nội tại. Chốt2026-11-30: cả ba kỹ năng Kiếm đều áp sát; S3 không có primary range xa5,5u. Các kỹ năng lan theo vùng chung ở [quy tắc lan](#target-propagation). Cung dùng bán kính theo từng chiêu trong bảng, đối xứng lên/xuống, không thêm trần độ cao3u; vẫn bị tường solid chặn. Mặt nền one-way mỏng không chặn đường ngắm hai phía. Phần Viêm Trảm có cùng Bỏng 4% ở mọi level từ Lv 10; Thiên Cương Kiếm Khí dùng cùng effect với 70% chance. Nội tại Lv 13 chỉ nhân sát thương trực tiếp khi đúng cự ly. **Đã chốt tốc độ & hồi chiêu skill chính thức:** Tân Lữ `0,70 s`, S1 `0,60 s`, S2 `0,60 s`, S3 `0,90 s` (`SkillCooldown(0..6) = {0.7, 0.6, 0.6, 0.9, 0.6, 0.6, 0.9}`), dùng làm thông số thực thống nhất ở cả Sân Test lẫn Gameplay Mock/Offline.
 
 <a id="focus-input"></a>
 

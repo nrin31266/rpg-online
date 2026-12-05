@@ -46,21 +46,21 @@ Mỗi mục nêu việc người chơi làm, phần thưởng và bước tiếp
 
 ### Q1 — Sơ Nhập Vân Khê / 1
 
-Lâm Bá: “Nhớ chỗ thuốc, lò rèn và đường về. Ra núi rồi, chẳng ai giữ hộ mạng mình.” Lâm Bá → Lâm Bá.
+Lâm Bá: “Đấu khí mới khai, nhớ rõ tiệm dược, lò rèn và thương khố trong thôn. Đủ lễ rồi hãy quay về.” Lâm Bá → Lâm Bá.
 
-**Thứ tự thực hiện:** Đi tới khu dược nói chuyện Yên Thảo → lò rèn gặp Bách Luyện → nhà kho/nghỉ gặp Mộc An → nhìn lối đi ra/về làng rồi báo Lâm Bá. Các NPC ở khu chức năng riêng, không xếp cạnh nhau thành menu.
+**Thứ tự thực hiện:** Đi tới khu dược chào Yên Thảo → lò rèn chào Bách Luyện → thương khố chào Mộc An rồi báo Lâm Bá (bỏ bước quan sát cổng làng dư thừa vì Q2 đã trực tiếp dẫn qua cầu sang Thanh Trúc Viện). Các NPC đứng đúng khu chức năng riêng.
 
-**Thưởng:** Bù EXP tới Lv 2 + 50 Vàng. **Mở tiếp:** Q2 sau Q1 + Lv 2.
+**Thưởng:** Bù EXP tới Lv 2 + 60 Vàng. **Mở tiếp:** Q2 sau Q1 + Lv 2.
 
 <a id="q2--bước-chân-đầu-tiên--2"></a>
 
 ### Q2 — Sơ Luyện Thân Pháp / 2
 
-Lâm Bá: “Qua Thanh Trúc Viện lấy Vải Bọc Chuôi mang về. Bách Luyện sẽ chuẩn bị kiếm tập cho con.” Lâm Bá → Lâm Bá.
+Mộc An: “Qua cầu phía tây sang Thanh Trúc Viện lấy Vải Bọc Chuôi mang về. Bách Luyện đang chuẩn bị kiếm tập cho con.” Mộc An → Mộc An.
 
-**Thứ tự thực hiện:** Đến Thanh Trúc Viện lấy Vải Bọc Chuôi rồi mang về cho Lâm Bá. Tuyến đi giúp làm quen với di chuyển và nhảy, không yêu cầu đếm số lần thao tác. [Chi tiết triển khai Q2](#q2-journey).
+**Thứ tự thực hiện:** Qua cầu phía tây Vân Khê Thôn sang Thanh Trúc Viện, tương tác giá binh khí lấy Vải Bọc Chuôi (`q_vai_boc_chuoi`), nhặt vào túi rồi mang về cho Mộc An.
 
-**Thưởng:** Bù EXP tới Lv 3 + 75 Vàng. **Mở tiếp:** Q3 sau Q2 + Lv 3.
+**Thưởng:** Bù EXP tới Lv 3 + 90 Vàng. **Mở tiếp:** Q3 sau Q2 + Lv 3.
 
 <a id="q3--vũ-khí-trong-tay--3"></a>
 
@@ -76,21 +76,21 @@ Bách Luyện: “Thanh kiếm sắt này đã cùn, lại mẻ lưỡi, nhưng 
 
 ### Q4 — Trừ Yêu Luyện Kiếm / 3
 
-Bách Luyện: “Thứ mặc được thì giữ. Thứ thừa đem bán, lấy đồng lộ phí.” Bách Luyện → Bách Luyện.
+Yên Thảo: “Lấy Nấm Sương cho ta xem. Mang đủ thì ta gửi con bộ Hắc Giáp để lần sau ra đồng an toàn hơn.” Yên Thảo → Yên Thảo.
 
-**Thứ tự thực hiện:** Hạ 5 Nấm Yêu, nhặt Hắc Giáp và mẫu Nấm Sương được cấp ở bước hướng dẫn. Mặc Hắc Giáp, bán mẫu nấm cho Bách Luyện rồi báo cáo. [Điều kiện ghi nhận](#q4-chi-tiet).
+**Thứ tự thực hiện:** Sang Sương Hoa Nguyên hạ Nấm Yêu thu thập đủ 5 `Nấm Sương` (`q_nam_suong`, tỉ lệ rơi ~35%, ràng buộc nhiệm vụ), sau đó mang về trả Yên Thảo để nhận thưởng bộ `Hắc Giáp`. [Điều kiện ghi nhận](#q4-chi-tiet).
 
-**Thưởng:** Hắc Giáp + mẫu Nấm Sương cấp theo bước; trả nhiệm vụ bù EXP tới Lv 4. **Mở tiếp:** Q5 sau Q4 + Lv 4.
+**Thưởng:** `Hắc Giáp` (`arm_1_hac_giap`) + trả nhiệm vụ bù EXP tới Lv 4 + 50 Vàng. **Mở tiếp:** Q5 sau Q4 + Lv 4.
 
 <a id="q5--sinh-tồn-ngoài-làng--4"></a>
 
 ### Q5 — Hành Trang Xuất Sơn / 4
 
-Yên Thảo: “Ăn trước khi đi. Thuốc để dành lúc cần.” Yên Thảo → Yên Thảo.
+Yên Thảo: “Khoác Hắc Giáp vào rồi cầm lộ phí mua phần thức ăn lót dạ, vững bước hẵng ra Sương Hoa Nguyên săn Sương Lang.” Yên Thảo → Yên Thảo.
 
-**Thứ tự thực hiện:** Nhận 320 Vàng để chuẩn bị thức ăn và bình Máu bậc I; đồ phù hợp đã có cũng được tính. Ăn trước khi đi, hạ 8 Sương Lang rồi về gặp Yên Thảo. Chỉ dùng bình Máu khi thiếu Máu. [Điều kiện ghi nhận](#q5-chi-tiet).
+**Thứ tự thực hiện:** Mặc `Hắc Giáp` vừa nhận ở Q4 (`Equip arm_1_hac_giap`) → nhận **120 Vàng** lộ phí từ Yên Thảo → mở tiệm Yên Thảo mua 1 phần thức ăn (`BuyFood`) → dùng thức ăn (`UseFood`) → ra Sương Hoa Nguyên hạ 8 Sương Lang rồi về báo Yên Thảo. [Điều kiện ghi nhận](#q5-chi-tiet).
 
-**Thưởng:** Trả nhiệm vụ bù EXP tới Lv 5. **Mở tiếp:** Q6 sau Q5 + Lv 5.
+**Thưởng:** Trả nhiệm vụ bù EXP tới Lv 5 + 80 Vàng. **Mở tiếp:** Q6 sau Q5 + Lv 5.
 
 <a id="q6--lễ-nhập-lộ--5"></a>
 
@@ -98,11 +98,11 @@ Yên Thảo: “Ăn trước khi đi. Thuốc để dành lúc cần.” Yên Th
 
 Lâm Bá: “Qua Thanh Trúc Viện gặp hai người hướng dẫn. Kiếm hay cung, con tự chọn.” Lâm Bá → người hướng dẫn đã chọn (Phong Du hoặc Diệp Lam).
 
-**Thứ tự thực hiện:** Gặp cả Phong Du và Diệp Lam tại Thanh Trúc Viện để tìm hiểu hai phái → cất Khuyết Nhận Kiếm vào túi → nhập phái với người hướng dẫn đã chọn → nhận/mặc vũ khí bậc I, học bí kíp và phân bổ ít nhất một điểm thuộc tính → dùng chiêu nhập môn ở sân tập → nhận bình Linh lực dự trữ rồi báo người hướng dẫn.
+**Thứ tự thực hiện:** Nhận nhiệm vụ từ Phong Du rồi gặp cả Phong Du và Diệp Lam tại Thanh Trúc Viện (`Chào/Thỉnh giáo`) → tự tháo Khuyết Nhận Kiếm vào túi → nhập phái với người hướng dẫn đã chọn → mặc vũ khí bậc I, học bí kíp nhập môn (`LearnIntroManual`), phân bổ ít nhất một điểm thuộc tính → dùng chiêu nhập môn ở sân tập → báo người hướng dẫn để nhận Tụ Linh Dịch I.
 
 Không cần uống bình để hoàn thành nhiệm vụ hoặc mở Trúc Ảnh Lâm; [hướng dẫn dùng bình xuất hiện khi cần](#mp-potion-onboarding).
 
-**Thưởng:** Nhập phái, vũ khí/bí kíp theo bước và Tụ Linh Dịch I; 0 EXP. **Mở tiếp:** Q7 sau Q6 + Lv 7; mở Trúc Ảnh Lâm.
+**Thưởng:** Nhập phái, vũ khí/bí kíp theo bước và Tụ Linh Dịch I và bù tới Lv 7. **Mở tiếp:** Q7 sau Q6 + Lv 7; mở Trúc Ảnh Lâm.
 
 <a id="q7--tinh-thạch-đầu-tiên--7"></a>
 
@@ -110,63 +110,65 @@ Không cần uống bình để hoàn thành nhiệm vụ hoặc mở Trúc Ản
 
 Bách Luyện: “Một nhát búa không thành đồ tốt. Cứ làm cho đều tay.” Bách Luyện → Bách Luyện.
 
-**Thứ tự thực hiện:** Chọn nhẫn bậc I, xem trước và nâng lên +1, mặc nhẫn rồi báo Bách Luyện. Nếu đã có nhẫn phù hợp từ +1 trở lên thì xác nhận món đang có. [Điều kiện ghi nhận](#q7-chi-tiet).
+**Thứ tự thực hiện:** Chọn nhẫn bậc I, xem trước và nâng lên +1, mặc nhẫn rồi báo Bách Luyện. Nếu thiếu vàng rèn, Bách Luyện cấp bù tối thiểu đủ 100 Vàng khi nhận nhiệm vụ; nếu đã có nhẫn phù hợp từ +1 trở lên thì xác nhận món đang có. [Điều kiện ghi nhận](#q7-chi-tiet).
 
-**Thưởng:** Nhẫn I nếu thiếu; 1 đá + 100 Vàng dự trữ chỉ khi cần nâng; trả nhiệm vụ 83 EXP. **Mở tiếp:** Q8 sau Q7 + Lv 8; hết Chương I.
+**Thưởng:** Nhẫn I nếu thiếu; 1 Huyền Tinh Thạch + bù tối thiểu 100 Vàng; trả nhiệm vụ 83 EXP hoặc bù tới Lv 8 nếu còn thiếu. **Mở tiếp:** Q8 sau Q7 + Lv 8; hết Chương I.
 
 <a id="q8--dấu-lạ-trong-trúc-ảnh-lâm--8"></a>
 
 ### Q8 — Trúc Lâm Dị Biến / 8
 
-Lâm Bá giải thích trọc khí và Trúc Giáp Thú đôi khi hóa Linh Biến, có aura khác thường; người chơi tự đi tìm. Dấu đục của người trên trấn ấn nối sang điều tra Q10, không reveal nguồn nhiễu cuối. Lâm Bá → Lâm Bá.
+Diệp Lam giải thích trọc khí và Trúc Giáp Thú đôi khi hóa Linh Biến (tỉ lệ xuất hiện ngẫu nhiên ~5%), có aura khác thường; người chơi tự đi tìm. Dấu đục của người trên trấn ấn nối sang điều tra Q10, chưa lộ nguồn nhiễu cuối. Diệp Lam → Diệp Lam.
 
-**Thứ tự thực hiện:** Săn Trúc Giáp Thú để nhặt đủ 2 Dấu Trọc Khí, sau đó tìm và hạ 1 Trúc Giáp Thú Linh Biến rồi báo Lâm Bá. Số dấu là mốc thử; vật phẩm rơi ngẫu nhiên và không có chỉ dẫn vị trí Linh Biến. [Điều kiện ghi nhận](#q8-chi-tiet).
+**Thứ tự thực hiện:** Nhận từ Diệp Lam. Săn Trúc Giáp Thú để nhặt đủ 5 `Dấu Trọc Khí` (rơi ~30%), sau đó tìm và hạ 1 Trúc Giáp Thú Linh Biến rồi báo Diệp Lam; không có chỉ dẫn vị trí Linh Biến. [Điều kiện ghi nhận](#q8-chi-tiet).
 
-**Thưởng:** 108 EXP + bí kíp tiến cảnh đúng phái (dùng từ Lv 10) + 2 đá. **Mở tiếp:** Mở Bạch Vân Nhai; Xích Nham Cốc thêm Lv 12; Q9 tùy chọn Lv 12 / Q10 Lv 15 cần Q8.
+**Thưởng:** Ít nhất 108 EXP hoặc bù tới Lv 13 nếu còn thiếu, kèm bí kíp tiến cảnh đúng phái (dùng từ Lv 10) + 2 đá. **Mở tiếp:** Mở Bạch Vân Nhai và Xích Nham Cốc; Q9 tùy chọn Lv 12 / Q10 Lv 13 cần Q8.
 
 <a id="q9--khảo-chiến-đồng-môn--12"></a>
 
 ### Q9 — Luận Võ Đồng Môn / 12
 
-Hạo Vũ: “Có đồng môn thì thử vài đường. Chưa gặp ai, cứ đi tiếp.” Hạo Vũ → Hạo Vũ.
+Hạo Vũ: “Có đồng môn thì thử vài đường. Trong bản mẫu offline cũng có thể tỷ thí trực tiếp cùng ta!” Hạo Vũ → Hạo Vũ.
 
-**Thứ tự thực hiện:** Gặp Hạo Vũ, mời hoặc nhận lời cược 1v1, hoàn thành một trận có kết quả thắng/thua/hòa rồi báo lại. Đây là nhiệm vụ tùy chọn; không có đối thủ thì tiếp tục chính tuyến. [Điều kiện ghi nhận](#q9-chi-tiet).
+**Thứ tự thực hiện:** Gặp Hạo Vũ hoặc vào `Luận Võ Đài`, bấm **Tỷ thí luyện tập** (hoặc mời/nhận cược 1v1 ngoài mạng) rồi báo Hạo Vũ. Đây là nhiệm vụ tùy chọn; không chặn chính tuyến. [Điều kiện ghi nhận](#q9-chi-tiet).
 
-**Thưởng:** 270 EXP + 200 Vàng sau PvP thật. **Mở tiếp:** Tùy chọn; không chặn Q10, bỏ qua không thưởng.
+**Thưởng:** 270 EXP + 200 Vàng. **Mở tiếp:** Tùy chọn; không chặn Q10, bỏ qua không thưởng.
 
 <a id="q10--dấu-chân-xích-nham-cốc--15"></a>
 
-### Q10 — Xích Nham Tặc Ảnh / 15
+### Q10 — Xích Nham Tặc Ảnh / 13
 
-Lâm Bá: “Dấu đục trên đá không do thú rừng. Mang chứng cứ về, ta sẽ cùng xem.” Lâm Bá → Lâm Bá.
+Hạo Vũ: “Đoạt Mạch Tặc đã mò lên Bạch Vân Nhai và Xích Nham Cốc. Đoạt về 6 Vật Chứng cho ta xem xét.” Hạo Vũ → Hạo Vũ.
 
-**Thứ tự thực hiện:** Săn Đoạt Mạch Tặc tại bãi hợp lệ ở Bạch Vân Nhai hoặc Xích Nham Cốc, nhặt đủ 3 Vật Chứng rồi mang về Lâm Bá. Số lượng là mốc thử; không cần hạ một số quái cố định. [Điều kiện ghi nhận](#q10-chi-tiet).
+**Thứ tự thực hiện:** Nhận từ Hạo Vũ. Săn Đoạt Mạch Tặc (Lv 13) tại Bạch Vân Nhai hoặc Xích Nham Cốc, nhặt đủ 6 `Vật Chứng` (`q_vat_chung_doat_mach`, rơi ~30%) rồi mang về Hạo Vũ. [Điều kiện ghi nhận](#q10-chi-tiet).
 
-**Thưởng:** 480 EXP + 3 đá. **Mở tiếp:** Q11 sau Q10 theo hướng thiết kế; điều kiện cấp mới xem [Q11](#q11-restoration).
+**Thưởng:** Ít nhất 480 EXP hoặc bù tới Lv 15 nếu còn thiếu, kèm 3 đá. **Mở tiếp:** Q11 (Lv 15) sau Q10.
 
 <a id="q11--mở-lối-huyền-môn--gate-open"></a>
 
-### Q11 — Tái Lập Trấn Ấn / gate OPEN
+### Q11 — Tái Lập Trấn Ấn / 15
 
-Lâm Bá dẫn truyện → Bách Luyện phục hồi ấn; NPC và điểm kết thúc còn chờ chốt.
+Bách Luyện → trình nguyên liệu với Lâm Bá → Bách Luyện rèn ấn → đặt ấn tại 3 map → Bách Luyện.
 
-**Thứ tự thực hiện:** Lấy nguyên liệu nhiệm vụ từ Xích Nham Lực Sĩ, gặp Lâm Bá và Bách Luyện để phục hồi 3 mảnh ấn, rồi đặt chúng tại 3 vị trí trên nhiều map để mở đường qua Huyền Môn. Cấp yêu cầu, vị trí và điểm kết thúc còn chờ chốt. [Điều kiện ghi nhận](#q11-chi-tiet).
+**Thứ tự thực hiện:** Nhận từ Bách Luyện. Đoạt 3 `Nguyên Liệu Cổ Ấn` (`q_nguyen_lieu_co_an`, rơi ~28%) từ Xích Nham Lực Sĩ tại Xích Nham Cốc → báo Lâm Bá (`Trình nguyên liệu`) → gặp Bách Luyện bấm nút thao tác **Rèn 3 Trấn Ấn** (tiêu 3 nguyên liệu và nhận 3 Mảnh Trấn Ấn `q_manh_tran_an_1..3`) → lần lượt đặt 3 Trấn Ấn (`SealPlacement_1..3`, tiêu đúng mảnh tương ứng) tại Trúc Ảnh Lâm, Bạch Vân Nhai và Xích Nham Cốc → báo Bách Luyện mở Cổ Ấn Cấm Địa. [Điều kiện ghi nhận](#q11-chi-tiet).
 
-**Thưởng:** Giữ 670 EXP + vũ khí Rare bậc III + bí kíp đại chiêu đúng phái; chưa hiệu chỉnh lại. **Mở tiếp:** Q11 Completed vẫn là điều kiện access Cổ Ấn Cấm Địa; endpoint/gate interaction OPEN, Q12 thêm Lv 20; Chương II theo GDD.
+**Thưởng:** Ít nhất 670 EXP hoặc bù tới Lv 17 nếu còn thiếu, kèm vũ khí Rare bậc III + bí kíp đại chiêu đúng phái. **Mở tiếp:** Mở Cổ Ấn Cấm Địa & Q12 (Lv 17).
 
 <a id="q12--tiếng-gọi-từ-cổ-ấn-di-tích--20"></a>
 
-### Q12 — Cổ Ấn Trấn Hồn / 20
+### Q12 — Cổ Ấn Trấn Hồn / 17
 
 Lâm Bá: “Giúp Thủ Vệ buông gánh cũ. Trở về rồi kể ta nghe.” Lâm Bá → Lâm Bá.
 
-**Thứ tự thực hiện:** Đi tới vùng phế tích, hạ 10 Cổ Ấn Đao Vệ, tìm Huyền Nham Cự Thú và tham gia đánh bại nó rồi trở về báo Lâm Bá. [Điều kiện ghi nhận](#q12-chi-tiet).
+**Thứ tự thực hiện:** Nhận từ Lâm Bá. Đi tới vùng phế tích, hạ 10 Cổ Ấn Đao Vệ, tìm Huyền Nham Cự Thú và tham gia đánh bại nó rồi trở về báo Lâm Bá. [Điều kiện ghi nhận](#q12-chi-tiet).
 
-**Thưởng:** 1.000 Vàng một lần; 0 EXP, không thêm Boss pile. **Mở tiếp:** Main Story/Chương III complete; Dư Ảnh và farm tiếp tục.
+**Thưởng:** 1.000 Vàng một lần; 0 EXP, không thêm Boss pile. **Mở tiếp:** Hoàn tất Q12, mở Dư Ảnh và farm tiếp. Điều kiện hoàn tất Chương III theo [tổng quan game](game-design.md).
 
 <a id="quest-rules"></a>
 
 ## Quy tắc nhiệm vụ và điều kiện ghi nhận
+
+Khi nhiệm vụ cần cấp nhiều món hoặc đổi nguyên liệu, kiểm đủ ô túi cho tất cả vật phẩm trước khi chuyển bước. Đếm cả ô sẽ được giải phóng bởi nguyên liệu. Nếu thiếu chỗ, người chơi giữ nguyên tiến độ và có thể quay lại thao tác với NPC sau khi dọn túi.
 
 Q1 catch-up Lv 2, Q2 Lv 3, Q3 không EXP (giữ Lv 3), Q4 Nấm/loot catch-up Lv 4, Q5 Sói catch-up Lv 5, `CatchUp = max(0, TargetCumulativeEXP - CharacterTotalEXP)`; BaseEXP = 0 khi đã qua mốc. Q7–Q11 EXP hiện dùng 10% thanh cấp (half-up), Q3/Q6 = 0, Q12 = 0 ở cap; các số là BASELINE / TUNABLE cho QUEST-03. **Giữ 12 QuestId**: các bước ngắn đầu game phục vụ onboarding/recovery, Q9 là nhánh tùy chọn và không chặn Q10.
 
@@ -176,7 +178,12 @@ Không thêm ID chỉ để lấp khoảng farm.
 
 **Objective theo hành động:** quest data lưu semantic actions như Talk/Visit/Interact/Pickup/Equip/UseFood/UseHpPotion/UseMpPotion, không lưu phím. Nhảy và rơi ở mép phục vụ traversal; Q2 không đếm input/action checklist làm objective. Tutorial/HUD lấy glyph từ binding hiện hành; key press đơn thuần không credit action thất bại.
 
-**Marker/vùng nhiệm vụ:** mỗi ID dưới là khóa của trigger hoặc điểm tương tác trên map/NPC hiện có; Game Server kiểm MapId/vị trí. Visit radius 1,5 u TEST, Interact trong 2 u TEST (binding tại các mục liên quan). Huyền Môn có điểm đứng phía ngoài Xích Nham Cốc; có cần interaction cuối Q11 hay tự phản ứng vẫn OPEN. Dấu `+` trong objectives chỉ các mục tiêu cùng active group, không phải thêm QuestId.
+**Marker/vùng nhiệm vụ và giao tiếp NPC (NSO `initMenu`):** mỗi ID dưới là khóa của trigger hoặc điểm tương tác trên map/NPC hiện có; Game Server kiểm MapId/vị trí. Visit radius 1,5 u TEST, Interact trong 2 u TEST (binding tại các mục liên quan). Huyền Môn có điểm đứng phía ngoài Xích Nham Cốc; có cần interaction cuối Q11 hay tự phản ứng vẫn OPEN. Dấu `+` trong objectives chỉ các mục tiêu cùng active group, không phải thêm QuestId.
+
+- **Phân giải người hướng dẫn theo phái (sentinel `-1`):** các bước/điểm trả nhiệm vụ gắn mã sentinel `-1` (`ClassMentorNpcId`, ví dụ trả Q6) tự động phân giải sang `PhongDu` (Phái Kiếm) hoặc `DiepLam` (Phái Cung) theo phái nhân vật đã chọn.
+- **Biểu tượng `!` / `?` trên đầu NPC:** suy diễn tự động từ trạng thái nhiệm vụ theo thứ tự ưu tiên: `?` (`TurnInQuestion`) khi NPC có nhiệm vụ `READY_TO_TURN_IN` → `!` (`AvailableExclamation`) khi NPC có nhiệm vụ `AVAILABLE` → `!` (`ActiveStepExclamation`) khi NPC là mục tiêu bước đang thực hiện.
+- **Thứ tự menu NPC & đối thoại chuẩn NSO:** khi đối thoại với NPC, chỉ chèn các nút gọn **`Nhận nhiệm vụ`** và **`Trả nhiệm vụ`** (không nhồi tiền tố ký hiệu hay tên chi tiết nhiệm vụ/NPC vào nhãn nút) lên trước các dịch vụ cố định của NPC (Shop / Cường hóa / Kho / Nghỉ / Tỷ thí / Trò chuyện). Sau khi bấm **Nhận nhiệm vụ** hoặc **Trả nhiệm vụ**, khung thoại NPC **tự đóng gọn** và bật bong bóng thoại trên đầu NPC gợi ý bước kế tiếp. Các bước nhiệm vụ dạng nói chuyện (`Talk`) tích hợp trực tiếp vào hành động **`Trò chuyện`** thường của NPC (không tạo thêm nút riêng), đồng thời bật thoại nhiệm vụ và tiến bước ngay khi nói chuyện.
+- **Theo dõi & chỉ đường trực tiếp (`Nhiệm vụ [Q]`):** thẻ **`Nhiệm vụ [Q]`** góc trên phải HUD đồng bộ tự động theo `QuestStateMachine` (`Nhận NV` / bước đang làm kèm tiến độ / `Trả NV`). Mũi tên chỉ đường hai mép màn hình (`← NV · XXm` / `NV · XXm →`, hoặc `Nhiệm vụ` chỉ xuống khi mục tiêu ở gần) cùng bảng chi tiết **`[Q]`** (mục tiêu chính, bước kế tiếp, hướng đi, phần thưởng và tiến độ Q1–Q12) đều đọc trực tiếp từ `QuestSession.TryResolveQuestTarget` và hỗ trợ chỉ qua cổng chuyển khu vực khi mục tiêu nằm ở mock map NSO khác.
 
 <a id="q3-chi-tiet"></a>
 
@@ -194,7 +201,7 @@ Theo gợi ý tuyến `DS2_MushroomPatch`, hạ **5 Nấm Yêu Lv 2** đúng Mob
 
 ### Q5 — Điều kiện ghi nhận
 
-Ứng 320 Vàng một lần → chuẩn bị thức ăn I + bình Máu I (mua nếu chưa có; món hợp lệ đang có cũng tính) → dùng thức ăn → `DS4_ExitTrail`, hạ **8 Sương Lang Lv 4** đúng MobIdentity ở mọi bãi hợp lệ (DS3–DS6 là tuyến gợi ý) → báo Yên Thảo. Bình Máu được giới thiệu, chỉ dùng khi thiếu HP, không objective tiêu lúc đầy; Q6 mở tutorial Bình MP theo tình huống thiếu MP thật.
+Ứng **120 Vàng** lộ phí một lần tại Yên Thảo (kèm toast thông báo) → mua thức ăn I ở tiệm Yên Thảo (`BuyFood`) → dùng thức ăn (`UseFood`) → `DS4_ExitTrail`, hạ **8 Sương Lang Lv 4** đúng MobIdentity ở mọi bãi hợp lệ (DS3–DS6 là tuyến gợi ý) → báo Yên Thảo. Bình Máu được giới thiệu, chỉ dùng khi thiếu HP, không objective tiêu lúc đầy; Q6 mở tutorial Bình MP theo tình huống thiếu MP thật.
 
 <a id="q7-chi-tiet"></a>
 
@@ -224,7 +231,7 @@ Nói chuyện Hạo Vũ → mời/chấp nhận cược 1v1 → hoàn thành m�
 
 ### Q11 — Điều kiện ghi nhận
 
-**Collect RNG một nhiệm vụ nguyên liệu từ Xích Nham Lực Sĩ** → Lâm Bá → Bách Luyện → hội thoại/điều kiện cấp trước phục hồi → staged grant **3 restored fragments riêng** → **3 placements có ý nghĩa trên nhiều map** → Huyền Môn/Cổ Ấn Cấm Địa. Không quota kill, không mảnh rơi từ quái. [Flow/OPEN chi tiết](#q11-restoration).
+Lâm Bá: “Đủ điều kiện sẽ mở Bách Luyện rèn phục hồi. Mang về Xích Nham Cốc hay Bạch Vân Nhai tùy bước.” **Thứ tự thực hiện:** Collect RNG một nhiệm vụ nguyên liệu (`q_nguyen_lieu_co_an`) từ Xích Nham Lực Sĩ → Lâm Bá → Bách Luyện (tiêu nguyên liệu và phục hồi **3 Mảnh Trấn Ấn**) → đặt tại `SealPlacement_1..3` (Trúc Ảnh Lâm, Bạch Vân Nhai, Xích Nham Cốc) → báo Lâm Bá mở Cổ Ấn Cấm Địa. Không quota kill, không mảnh rơi từ quái. [Flow/OPEN chi tiết](#q11-restoration).
 
 <a id="q12-chi-tiet"></a>
 
@@ -236,7 +243,7 @@ Theo gợi ý `HT4_GuardRoute`, hạ **10 Cổ Ấn Đao Vệ Lv 20** đúng Mob
 
 Quyền đã tạo hợp lệ giữ cùng instance để thử nhận lại khi đồ trên đất hết hạn hoặc túi đầy; không dùng recovery này để hồi tố kill cũ.
 
-**Recovery chung:** talk/visit/kill chỉ credit sau Game Server event hợp lệ; lưu step/counter sau commit, death/reconnect không xóa. Ngã ở Q2 thì thử lại, không giả credit chỉ vì bấm phím. Khuyết Nhận Kiếm Q3 không bán/vứt, grant pending nếu túi đầy. Q5 không cấp lại 320 Vàng khi replay; dùng bình lúc đầy HP bị từ chối mà không tiêu thuốc.
+**Recovery chung:** talk/visit/kill chỉ credit sau Game Server event hợp lệ; lưu step/counter sau commit, death/reconnect không xóa. Ngã ở Q2 thì thử lại, không giả credit chỉ vì bấm phím. Khuyết Nhận Kiếm Q3 không bán/vứt, grant pending nếu túi đầy. Q5 không cấp lại 120 Vàng khi replay; dùng bình lúc đầy HP bị từ chối mà không tiêu thuốc.
 
 Hắc Giáp Q4 giữ binding tới lúc mặc, sample chỉ bán đúng step; hết hạn ground/full bag/reconnect giữ entitlement chưa claim với cùng itemInstanceId. Quest reward chỉ trao tại đúng NPC sau capacity preflight xét net Inventory sau consume yêu cầu và merge rewards.
 
@@ -256,7 +263,7 @@ Hắc Giáp Q4 giữ binding tới lúc mặc, sample chỉ bán đúng step; h�
 
 Ba mảnh ấn đã phục hồi ở Q11 được NPC cấp theo bước, không rơi từ quái. Tiến độ thu thập lấy từ đồ thực có trong túi; các mục tiêu hạ quái, nói chuyện, mặc đồ, sử dụng, cường hóa, PvP và Boss vẫn ghi nhận theo hành động.
 
-**Mỗi bước chỉ có một mục tiêu chính với cùng nguồn quái:** hoặc đếm số quái hạ, hoặc thu thập vật phẩm rơi ngẫu nhiên. Q8 thu thập rồi săn Linh Biến, Q12 hạ Đao Vệ rồi đánh Boss là các bước khác nhau. Q4 hạ 5 quái rồi cấp Hắc Giáp và mẫu nấm ở lần thứ 5 là hướng dẫn riêng, không phải nhiệm vụ thu thập ngẫu nhiên; giữ đúng hai món của bước này.
+**Mỗi bước chỉ có một mục tiêu chính với cùng nguồn quái:** hoặc đếm số quái hạ, hoặc thu thập vật phẩm rơi ngẫu nhiên. Q8 thu thập rồi săn Linh Biến, Q12 hạ Đao Vệ rồi đánh Boss là các bước khác nhau. Q4 săn Nấm Yêu thu thập 5 `Nấm Sương` (`q_nam_suong`, rơi ngẫu nhiên ~35% ở bản offline) rồi trả Bách Luyện để nhận thưởng bộ `Hắc Giáp` dùng ở Q5.
 
 Chỉ `QuestId + InProgress + active objectiveGroup + typed eligibility + quantity còn thiếu` mới cho roll. Một eligible death/recipient/objective/quest epoch chỉ một outcome success/failure, không ordinal guaranteed. Không pity; thêm pity là **OPEN nếu có đề xuất/approval sau**, không bật trong current direction. Exact N/drop rate Q8/Q10/Q11 TUNABLE/OPEN như bảng, không tự chọn rate.
 
@@ -276,13 +283,13 @@ Không hứa availability/credit cho tất cả N trên cùng life; review natur
 
 **Nguồn tiến độ thu thập:** dùng vật phẩm trong túi đã được ghi nhận, đúng nhân vật/nhiệm vụ/bước. Đồ đang mặc, trong kho hoặc quyền chưa nhận không tính. Không lưu một bộ đếm thu thập độc lập làm nguồn quyết định thứ hai.
 
-Kết quả rơi và biên nhận hành động được lưu riêng để ngăn tích trước nhiệm vụ hoặc nhận lại. Q4 vẫn cấp đồ hướng dẫn ở lần hạ hợp lệ thứ 5. `ItemPickedUp` chỉ yêu cầu tính lại tiến độ. Trạng thái sẵn sàng trả là bộ nhớ đệm; trước khi giao vật phẩm hoặc tương tác quan trọng phải kiểm lại đồ và biên nhận.
+Kết quả rơi và biên nhận hành động được lưu riêng để ngăn tích trước nhiệm vụ hoặc nhận lại. `ItemPickedUp` chỉ yêu cầu tính lại tiến độ. Trạng thái sẵn sàng trả là bộ nhớ đệm; trước khi giao vật phẩm hoặc tương tác quan trọng phải kiểm lại đồ và biên nhận.
 
-Mảnh Q11 đã đặt được kiểm bằng cờ hoàn thành vị trí, không đòi vật phẩm đã tiêu. Mẫu Q4 đã bán được kiểm bằng biên nhận `ItemSold`. Học bí kíp dùng giao dịch tiêu sách + ghi đã học. Cách triển khai và xử lý yêu cầu lặp xem [Runtime](../02-technical/gameplay-runtime.md).
+Mảnh Q11 đã đặt được kiểm bằng cờ hoàn thành vị trí, không đòi vật phẩm đã tiêu. Học bí kíp dùng giao dịch tiêu sách + ghi đã học. Cách triển khai và xử lý yêu cầu lặp xem [Runtime](../02-technical/gameplay-runtime.md).
 
 **Failure chung:** 60 slots không reserve quest. Full bag báo thiếu ô, không claim/credit giả; dọn túi rồi nhặt. Ground hữu hạn; quyền nhận chưa claim bền vững và bounded theo required quantity/source outcome. [Recovery owner](../02-technical/online-and-persistence.md#personal-quest-recovery) giữ reconnect/death/map/restart/TTL/replay.
 
-Quest-bound không Sell/Trade/manual Drop/death loss/wrong Quest, consume đúng quest atomic. Q4 sample là normal quest-referenced có temporary restriction tới sale đúng bước, không collection quest-bound. Q2 đã chọn item/source IDs tại [definition](#q2-journey); IDs/mapping mới của các collection khác còn implementation proposal cần revision migration, không đổi Q1–Q12 IDs.
+Quest-bound (`q_vai_boc_chuoi`, `q_nam_suong`, `q_dau_troc_khi`, `q_vat_chung_doat_mach`, `q_nguyen_lieu_co_an`, `q_manh_tran_an_1..3`) không Sell/Trade/manual Drop/death loss/wrong Quest, consume đúng quest atomic. Q2 đã chọn item/source IDs tại [definition](#q2-journey); không đổi Q1–Q12 IDs.
 
 Turn-in preflight **net inventory** sau consume required collection + merge reward; full bag có thể vẫn turn-in nếu consumption tạo đủ chỗ. Thiếu capacity giữ Ready và tất cả inputs/rewards/state; không partial consume/reward/cleanup/unlock.
 
@@ -312,7 +319,7 @@ Commit remaining required consume+reward+Completed theo approved endpoint+receip
 
 **Thoại hướng dẫn:** Q1–Q6 dùng 1–3 câu khi nhận nhiệm vụ, phản hồi của NPC trung gian và một câu khi trả; tracker nêu việc → khu vực/đường đi → NPC tiếp theo. Không thêm QuestId, số kill, EXP hay reward từ việc mở rộng hội thoại. Q4 tutorial supply vẫn chỉ đúng active step; Q6 giữ gate tự tháo Khuyết Nhận Kiếm trước nhập phái.
 
-Q3 chuyển Bách Luyện để vũ khí tutorial không khiến người chơi hiểu Phong Du là lựa chọn class mặc định. Q6 Lâm Bá giới thiệu hai mentor, mentor đã chọn nhập phái/giao supply/trả quest; giảm vòng đi qua NPC trung gian. Lâm Bá giữ mạch truyện Q8/Q10–Q12; Yên Thảo giữ thuốc/Food; Mộc An giữ utility/Tẩy Mạch/Storage/Rest, Hạo Vũ giữ PvP. Bảy NPC ở khu chức năng giúp Q1 vẫn là tìm đường thật. Dev Mode cho test nhanh nhưng không cắt Q1–Q12 hay thay fresh-run evidence.
+Q3 chuyển Bách Luyện để vũ khí tutorial không khiến người chơi hiểu Phong Du là lựa chọn class mặc định. Phong Du mở Q6 tại Thanh Trúc Viện. Người hướng dẫn được chọn phụ trách nhập phái, cấp vật phẩm và nhận trả Q6. Trong bản mẫu, Lâm Bá giữ Q1 và Q12, Mộc An nhận Q2, Yên Thảo phụ trách Q4–Q5, Diệp Lam nhận Q8, Hạo Vũ nhận Q9–Q10 và Bách Luyện giữ Q3, Q7, Q11. Bảy NPC ở khu chức năng giúp Q1 vẫn là tìm đường thật. Dev Mode cho test nhanh nhưng không cắt Q1–Q12 hay thay fresh-run evidence.
 
 ### Tên hiển thị và giọng kể
 
@@ -403,15 +410,15 @@ Candidate level mới cho phép phục hồi trước Lv17 và kiểm `Q11Comple
 
 **USER-APPROVED 2026-10-11:** Lâm Bá nhờ lấy **Vải Bọc Chuôi** ở giá vật dụng Thanh Trúc Viện rồi mang về, để Bách Luyện quấn lại chuôi thanh kiếm sắt cũ, cùn mẻ cho Q3. Người dự tuyển biết lối tới sân và mang vật liệu chuẩn bị về trước khi nhận vũ khí. Vật phẩm chỉ quest delivery, không crafting recipe hoặc gear component system.
 
-Giữ Q2/title/catch-up Lv3/75 Vàng/prerequisite Q3/NPC Lâm Bá; không thêm NPC hoặc class gate.
+Bản mẫu hiện hành giữ Q2, bù tới Lv 3 và mở Q3. Mộc An phụ trách nhận và trả nhiệm vụ với 90 Vàng.
 
-**Route đã duyệt:** Vân Khê Thôn → EdgeExit tây → `HV_Entrance` → tuyến bậc solid nhìn được tới giá gần `HV_JumpLedge` → Interact `HV_Q2_SupplyRack` → ground cá nhân ở mặt đứng cạnh giá → tự Pickup → đường vòng thấp qua `HV_DropLanding`/exit → trả Lâm Bá và consume vải cùng reward. Thấy sân tập/hai khu mentor trên tuyến để nối Q3/Q6.
+**Route đã duyệt:** Vân Khê Thôn → EdgeExit tây → `HV_Entrance` → tuyến bậc solid nhìn được tới giá gần `HV_JumpLedge` → Interact `HV_Q2_SupplyRack` → ground cá nhân ở mặt đứng cạnh giá → tự Pickup → đường vòng thấp qua `HV_DropLanding`/exit → trả Mộc An và tiêu vải khi nhận thưởng. Thấy sân tập/hai khu mentor trên tuyến để nối Q3/Q6.
 
 Khởi điểm 2–4 bước nhảy rộng vẫn là geometry PROPOSAL; optional one-way return có đường thường, không checklist Jump hoặc precision landing. Fall chỉ thử lại, không nhận credit từ input.
 
 **Definition-ready content:** `ItemDefinitionId = item_q2_grip_wrap`, display Vải Bọc Chuôi; `placed-objectId = HV_Q2_SupplyRack` ở Thanh Trúc Viện; binding `(character,Q2,delivery)`, quantity 1, quest-bound theo Items owner. IDs là tên nội bộ được chọn cho implementation, không yêu cầu user lock riêng; không tuyên bố asset/scene đã tồn tại. Giữ `HV_Entrance`, `HV_JumpLedge`, `HV_DropLanding` stable.
 
-Ordered groups `Visit/Interact(HV_Q2_SupplyRack)` → `ItemRequirement(character,Q2,delivery,quantity1)` → `TurnIn(Lâm Bá,consume delivery1)`. Validator alive/sameMap/range/active group tạo tối đa một right/quest epoch; repeat re-offer Pending, không direct bag. Full bag/TTL/reconnect giữ right cùng payload; possession từ Inventory committed và net turn-in atomic.
+Ordered groups `Visit/Interact(HV_Q2_SupplyRack)` → `ItemRequirement(character,Q2,delivery,quantity1)` → `TurnIn(Mộc An,consume delivery1)`. Validator alive/sameMap/range/active group tạo tối đa một right/quest epoch; repeat re-offer Pending, không direct bag. Full bag/TTL/reconnect giữ right cùng payload; possession từ Inventory committed và net turn-in atomic.
 
 G-B kiểm binding/definition; blockout Stage-1/optional Stage-2 Jump/camera/ground pickup/return phải thử trước nhân geometry production. Nội dung đã duyệt không tự chứng minh G-L pass.
 
@@ -424,7 +431,7 @@ G-B kiểm binding/definition; blockout Stage-1/optional Stage-2 Jump/camera/gro
 
 Không QuestId, reward hoặc unlock mới.
 
-Hai trạng thái per-character **`MpPotionTutorialArmed` / `MpPotionTutorialCompleted` thuộc onboarding**, độc lập quest objective groups; Q6 chỉ là nguồn arm tutorial khi admission nhập phái thành công. Khi Armed và chưa Completed, lần thiếu MP thật (`currentMP < MaxMP`) sau nhập phái hiện hint QuickMP bằng glyph binding thực.
+Hai trạng thái per-character **`MpPotionTutorialArmed` / `MpPotionTutorialCompleted` thuộc onboarding**, độc lập quest objective groups (đã cài đặt trong `QuestStateMachine` mà không chặn điều kiện `READY_TO_TURN_IN` của Q6); Q6 chỉ là nguồn arm tutorial khi admission nhập phái thành công. Khi Armed và chưa Completed, lần thiếu MP thật (`currentMP < MaxMP`) sau nhập phái hiện hint QuickMP bằng glyph binding thực.
 
 Có thể xảy ra ngay sau S1 hoặc khi farm Lv5–7 và về sau; không timeout bắt buộc, không thêm chuyến quay mentor chỉ để uống bình.
 

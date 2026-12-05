@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using HuyenLo.Gameplay.Domain;
 using UnityEngine;
 
 namespace HuyenLo.Probes
@@ -13,6 +14,34 @@ namespace HuyenLo.Probes
         public enum FocusMode { None, Auto, Explicit }
         public enum MobElement { Fire = 0, Ice = 1 }
         public enum FocusAcquireMode { AutoProximity = 0, AttackToLock = 1 }
+        public const int MaxRandomActiveLinhBienPerMapId = 1;
+        public const float LinhBienChance = 0.05f;
+
+        public readonly struct MobDeathInfo
+        {
+            public readonly string MobId;
+            public readonly int MobLevel;
+            public readonly Vector2 Position;
+            public readonly bool IsDummy;
+            public readonly bool IsLinhBien;
+            public readonly bool IsBoss;
+
+            public MobDeathInfo(string mobId, int mobLevel, Vector2 position, bool isDummy, bool isLinhBien, bool isBoss)
+            {
+                MobId = mobId;
+                MobLevel = mobLevel;
+                Position = position;
+                IsDummy = isDummy;
+                IsLinhBien = isLinhBien;
+                IsBoss = isBoss;
+            }
+        }
+
+        public event Action<MobDeathInfo> OnMobDied;
+        public event Action<BossPattern, Vector2, int> OnBossPatternStarted;
+        public event Action<BossPattern, Vector2, int, Vector2[], int> OnBossPatternResolved;
+        public event Action<Vector2> OnBossCuongMachTriggered;
+        public event Action<int> OnPlayerSkillCast;
         // NSO nameBM: native pixels, downward Y, two fixed-point movement legs per 30 Hz tick.
         public sealed class HomingFlight
         {
@@ -96,6 +125,8 @@ namespace HuyenLo.Probes
             [NonSerialized] public float strikeX;
             [NonSerialized] public float flightRecoveryUntil;
             [NonSerialized] public float flightHoverUntil;
+            [NonSerialized] public BossEncounterState bossEncounter;
+            [NonSerialized] public float bossLeftAt = -1f;
             [NonSerialized] public float? groundApproachX;
             [NonSerialized] public string rangedReason;
             [NonSerialized] public MobElement element;
@@ -125,13 +156,34 @@ namespace HuyenLo.Probes
         public bool Invulnerable { get; set; }
         public FocusAcquireMode AcquireMode { get; set; } = FocusAcquireMode.AutoProximity;
         public bool KeepTargetInPack { get; set; } = true;
-        private bool npcFocusActive;
+        private bool worldFocusActive;
+        private int bossMobIndex = -1;
+        private readonly List<BossParticipantSnapshot> bossParticipants = new List<BossParticipantSnapshot>(1);
+        private readonly Vector2[] bossRockZonesBuffer = new Vector2[3];
+        private float bossRecoveryUntil;
+        private BambooProbeCamera cachedCamera;
+        private HuyenLo.Probes.UI.ArenaUiRouter cachedUiRouter;
+        private HuyenLo.Probes.Simulation.ArenaMockZoneManager cachedZoneManager;
 
-        public void SetNpcFocusActive(bool active)
+        private bool IsInMockZone()
         {
-            if (npcFocusActive && !active && focus < 0)
+            if (cachedZoneManager == null)
+                cachedZoneManager = GetComponent<HuyenLo.Probes.Simulation.ArenaMockZoneManager>()
+                    ?? FindAnyObjectByType<HuyenLo.Probes.Simulation.ArenaMockZoneManager>();
+            return cachedZoneManager != null &&
+                   !string.Equals(cachedZoneManager.CurrentZoneId, HuyenLo.Probes.Simulation.ArenaMockZoneManager.SandboxZoneId, StringComparison.Ordinal);
+        }
+
+        public BossEncounterState BossEncounter { get; private set; }
+        public bool HasActiveBossTelegraph => BossEncounter != null && BossEncounter.ActiveAction.Active && BossEncounter.ActiveAction.Shape != BossActionShape.Melee;
+        public int BossAttackFacing { get; private set; } = -1;
+        public bool IsBossCuongMachActive => BossEncounter != null && BossEncounter.CuongMachActive;
+
+        public void SetWorldFocusActive(bool active)
+        {
+            if (worldFocusActive && !active && focus < 0)
                 Selection = FocusMode.Auto;
-            npcFocusActive = active;
+            worldFocusActive = active;
         }
         public bool CombatEnabled
         {
@@ -179,7 +231,14 @@ namespace HuyenLo.Probes
         public static float MobRangedRelease(float hitAt)=>Mathf.Min(.12f,hitAt*.45f);
         public float MobActionDuration(Mob m)
         {
-            if (m == null || !m.ranged) return definition.mobLock;
+            if (m == null) return definition.mobLock;
+            if (m.view != null && m.view.Definition != null && m.view.Definition.boss && BossEncounter != null && BossEncounter.ActiveAction.Active)
+            {
+                if (BossEncounter.ActiveAction.Shape == BossActionShape.Melee)
+                    return definition.mobLock;
+                return Mathf.Max(definition.mobLock, BossEncounter.ActiveAction.ResolveAt - BossEncounter.ActiveAction.StartedAt);
+            }
+            if (!m.ranged) return definition.mobLock;
             float hitDelay = m.rangedHitAt > 0f ? m.rangedHitAt : m.stats.rangedHit;
             return Mathf.Max(definition.mobLock, hitDelay + 0.36f);
         }
@@ -201,7 +260,7 @@ namespace HuyenLo.Probes
             // Script reload discards the explicitly nonserialized simulation state; restart this local fixture.
             if(definition!=null && mobs!=null && Array.Exists(mobs,m=>m.stats==null)) Awake();
         }
-        private void OnDisable() => npcFocusActive = false;
+        private void OnDisable() => worldFocusActive = false;
         private void OnDestroy() => SurfaceCache.Clear();
         private void FixedUpdate() => Step(Time.fixedDeltaTime);
         private void ResetCombatStatsAndPools()
@@ -302,14 +361,117 @@ namespace HuyenLo.Probes
             ResetCombatStatsAndPools();
             ResetSkills();
             ClearFocus();
+            InitializeActiveMobs();
+        }
+
+        public void SetActiveZoneMobs(Mob[] zoneMobs, bool reset = false)
+        {
+            CancelPending();
+            ClearFocus();
+            actionTarget = -1;
+            actionAt = -100f;
+            lastAutoSwitchAt = -10f;
+            if (motor != null) playerPrevious = playerCurrent = motor.Position;
+            var next = zoneMobs ?? Array.Empty<Mob>();
+            bool changed = mobs != next;
+            if (changed)
+            {
+                foreach (var mob in mobs)
+                {
+                    if (mob.bossEncounter != null)
+                    {
+                        mob.bossEncounter.SuspendCombat();
+                        mob.bossLeftAt = clock;
+                        if (mob.hp > 0) mob.state = MobState.Idle;
+                    }
+                    else if (mob.state == MobState.Attack || mob.state == MobState.Recovery)
+                    {
+                        mob.flight = null;
+                        mob.diving = false;
+                        mob.state = MobState.Return;
+                    }
+                }
+                mobs = next;
+                ResizeSkillCandidates();
+            }
+            if (reset || Array.Exists(mobs, mob => mob.stats == null))
+                InitializeActiveMobs();
+            else if (changed)
+                BindActiveBoss();
+        }
+
+        private void RebuildMobStats(Mob m)
+        {
+            if (m?.view == null || m.view.Definition == null) return;
+            var template = m.view.Definition.id == "nso-reference-178" ? definition.wolf : definition.bandit;
+            m.stats = StatsAtLevel(m.view.Definition.displayName, m.level > 0 ? m.level : m.view.Definition.level > 0 ? m.view.Definition.level : template.level, template);
+            if (m.IsLinhBien) { m.stats.hp *= 5; m.stats.attack = Mathf.FloorToInt(m.stats.attack * 1.45f + .5f); m.stats.interval = Mathf.Min(m.stats.interval, 2.0f); }
+            if (m.view.Definition.boss) { m.stats.hp = Mathf.FloorToInt(m.stats.hp * 9f + .5f); m.stats.attack = Mathf.FloorToInt(m.stats.attack * 1.85f + .5f); m.stats.interval = Mathf.Min(m.stats.interval, 1.8f); }
+            if (m.view.Definition.dummy) m.stats.hp = 60;
+        }
+
+        public bool DevPromoteRandomMobToLinhBien()
+        {
+            if (mobs == null || mobs.Length == 0) return false;
+            var candidates = new List<int>();
             for (int i = 0; i < mobs.Length; i++)
             {
                 var m = mobs[i];
-                var template = m.view.Definition.id == "nso-reference-178" ? definition.wolf : definition.bandit;
-                m.stats = StatsAtLevel(m.view.Definition.displayName, m.level > 0 ? m.level : m.view.Definition.level > 0 ? m.view.Definition.level : template.level, template);
-                if(m.IsLinhBien) { m.stats.hp*=5; m.stats.attack=Mathf.FloorToInt(m.stats.attack*1.45f+.5f); m.stats.interval=Mathf.Min(m.stats.interval,2.0f); }
-                if(m.view.Definition.boss) { m.stats.hp=Mathf.FloorToInt(m.stats.hp*9f+.5f); m.stats.attack=Mathf.FloorToInt(m.stats.attack*1.85f+.5f); m.stats.interval=Mathf.Min(m.stats.interval,1.8f); }
-                if(m.view.Definition.dummy)m.stats.hp=60;
+                if (m.hp <= 0 || m.view == null || m.view.Definition == null) continue;
+                if (m.view.Definition.boss || m.view.Definition.dummy || m.level < 8 || m.IsLinhBien) continue;
+                candidates.Add(i);
+            }
+            if (candidates.Count == 0) return false;
+
+            for (int i = 0; i < mobs.Length; i++)
+            {
+                if (!mobs[i].fixedAppearance && mobs[i].linhBien)
+                {
+                    mobs[i].linhBien = false;
+                    RebuildMobStats(mobs[i]);
+                    mobs[i].hp = Mathf.Min(mobs[i].hp, mobs[i].stats.hp);
+                }
+            }
+
+            int pick = candidates[UnityEngine.Random.Range(0, candidates.Count)];
+            var chosen = mobs[pick];
+            chosen.linhBien = true;
+            RebuildMobStats(chosen);
+            chosen.hp = chosen.stats.hp;
+            return true;
+        }
+
+        private void InitializeActiveMobs()
+        {
+            if (mobs == null) return;
+            bool hasLinhBien = false;
+            for (int i = 0; i < mobs.Length; i++)
+            {
+                if (mobs[i].fixedAppearance && mobs[i].IsLinhBien)
+                {
+                    hasLinhBien = true;
+                    break;
+                }
+            }
+            for (int i = 0; i < mobs.Length; i++)
+            {
+                var m = mobs[i];
+                if (!m.fixedAppearance)
+                {
+                    bool canRollLinh = m.level >= 8 && m.view != null && m.view.Definition != null && !m.view.Definition.boss && !m.view.Definition.dummy;
+                    if (canRollLinh && !hasLinhBien && UnityEngine.Random.value < LinhBienChance)
+                    {
+                        m.linhBien = true;
+                        hasLinhBien = true;
+                    }
+                    else
+                    {
+                        m.linhBien = false;
+                    }
+                }
+                RebuildMobStats(m);
+                m.bossEncounter = m.view.Definition.boss ? new BossEncounterState(m.home, m.stats.hp, m.stats.attack) : null;
+                m.bossLeftAt = -1f;
                 ClearStatuses(m);
                 m.previous = m.position = HomePosition(m); m.hp = m.stats.hp; m.life++;
                 RestPatrol(m); m.nextAttack = clock + .4f + i * .3f;
@@ -320,11 +482,30 @@ namespace HuyenLo.Probes
                 m.diving=false;m.flightRecoveryUntil=0;m.flightHoverUntil=0;
                 m.engaged = false; m.passiveOnly = false; m.unreachableSince = -1;
                 m.recoilLeft = 0;
+                m.view.SyncFromDefinition();
                 m.view.ResetPreview();
                 m.view.CombatDriven = live;
                 m.view.transform.position = m.position;
             }
             RandomizeMobElements();
+            BindActiveBoss();
+        }
+
+        private void BindActiveBoss()
+        {
+            bossMobIndex = Array.FindIndex(mobs, mob => mob.bossEncounter != null);
+            BossEncounter = bossMobIndex >= 0 ? mobs[bossMobIndex].bossEncounter : null;
+            BossAttackFacing = -1;
+            bossRecoveryUntil = 0f;
+            if (BossEncounter == null) return;
+
+            var boss = mobs[bossMobIndex];
+            if (boss.hp > 0 && boss.bossLeftAt >= 0f && boss.engaged)
+            {
+                BossEncounter.Step(clock - boss.bossLeftAt, Array.Empty<BossParticipantSnapshot>(), out var result);
+                if (result.DidReset) ApplyBossWipeReset(boss);
+            }
+            boss.bossLeftAt = -1f;
         }
 
         public void RandomizeMobElements(int? seed = null)
@@ -349,7 +530,7 @@ namespace HuyenLo.Probes
         }
         public void CancelPending() { bool hadPending = Pending; pendingTarget = -1; if (hadPending && motor != null) motor.SetMove(0); }
         public void ClearFocus() { focus = -1; Selection = FocusMode.None; CancelPending(); }
-        public void ReleaseAutoFocusForNpc()
+        public void ReleaseAutoFocusForWorldTarget()
         {
             if (Selection == FocusMode.Explicit) return;
             focus = -1;
@@ -485,6 +666,7 @@ namespace HuyenLo.Probes
             attackSnapshot = EffectiveAttack; actionAir = !motor.Grounded;
             nextAttack = clock + definition.playerCooldown; PlayerCasts++;
             Feedback = "Kiếm Tân Lữ";
+            OnPlayerSkillCast?.Invoke(0);
         }
         public void Step(float dt)
         {
@@ -530,6 +712,206 @@ namespace HuyenLo.Probes
             }
             foreach (var m in mobs) m.previous = m.position;
             foreach (var m in mobs) StepMob(m, dt);
+            StepBossEncounter(dt);
+        }
+
+        private const float BossAggroRange = 6.5f;
+        private const float BossArenaHorizontalMargin = 2.5f;
+        private const float BossArenaVerticalMargin = 4.5f;
+        private const float BossChaseSpeed = 3.0f;
+
+        private void StepBossEncounter(float dt)
+        {
+            if (bossMobIndex < 0 || bossMobIndex >= mobs.Length || BossEncounter == null || !AIEnabled) return;
+            var boss = mobs[bossMobIndex];
+            if (boss.hp <= 0) return;
+
+            BossEncounter.CurrentPosition = boss.position;
+            bossParticipants.Clear();
+            bool inMeleeRange = false;
+            bool inDiaChanRange = false;
+            if (motor != null)
+            {
+                float dx = Mathf.Abs(motor.Position.x - boss.position.x);
+                float dy = Mathf.Abs(motor.Position.y - boss.position.y);
+                bool insideBossArena = motor.Position.x >= boss.walkX.x - BossArenaHorizontalMargin &&
+                                       motor.Position.x <= boss.walkX.y + BossArenaHorizontalMargin &&
+                                       dy <= BossArenaVerticalMargin;
+                inMeleeRange = dx <= 2.35f && dy <= 1.6f;
+                inDiaChanRange = dx <= 5.5f && dy <= 2.5f;
+                bool aggroTriggered = insideBossArena &&
+                    (boss.engaged || (PlayerHP > 0 && dx <= BossAggroRange && dy <= 3.0f));
+                if (aggroTriggered)
+                {
+                    if (!boss.engaged && PlayerHP > 0)
+                        boss.engaged = true;
+                    bossParticipants.Add(new BossParticipantSnapshot
+                    {
+                        PlayerId = "player",
+                        Position = motor.Position,
+                        IsAlive = PlayerHP > 0,
+                        IsConnected = true
+                    });
+                }
+            }
+
+            if (!boss.engaged && !BossEncounter.ActiveAction.Active && bossParticipants.Count == 0 && BossEncounter.CurrentHp == BossEncounter.MaxHp)
+                return;
+
+            var preStepAction = BossEncounter.ActiveAction;
+            BossEncounter.Step(
+                dt,
+                bossParticipants,
+                out var bossEv,
+                allowMeleeStart: inMeleeRange || BossEncounter.ActiveAction.Active,
+                allowDiaChanStart: inDiaChanRange || BossEncounter.ActiveAction.Active);
+            if (bossEv.DidReset)
+            {
+                ApplyBossWipeReset(boss);
+                return;
+            }
+
+            if (bossEv.TriggeredCuongMachThisStep)
+            {
+                OnBossCuongMachTriggered?.Invoke(boss.position);
+                if (cachedCamera == null) cachedCamera = FindAnyObjectByType<BambooProbeCamera>();
+                cachedCamera?.TriggerShake(0.32f, 0.38f);
+                BambooProbeCombatText.SpawnWorldFeedback(boss.position + Vector2.up * 2.4f, "CUỒNG MẠCH!", new Color(1f, 0.25f, 0.18f), 1.35f);
+                if (cachedUiRouter == null) cachedUiRouter = FindAnyObjectByType<HuyenLo.Probes.UI.ArenaUiRouter>();
+                cachedUiRouter?.ShowToast(false, "Huyền Nham Cự Thú tiến vào Cuồng Mạch!");
+            }
+
+            if (bossEv.StartedAction)
+            {
+                BossAttackFacing = motor != null && PlayerCenter.x >= Center(boss).x ? 1 : -1;
+                boss.facing = BossAttackFacing;
+                boss.attackFacing = BossAttackFacing;
+                boss.state = MobState.Attack;
+                boss.actionAt = clock;
+                boss.ranged = false;
+                boss.resolved = false;
+                boss.engaged = true;
+                OnBossPatternStarted?.Invoke(bossEv.StartedPattern, BossEncounter.ActiveAction.OriginPosition, BossAttackFacing);
+            }
+
+            if (bossEv.ResolvedAction)
+            {
+                var resolved = bossEv.StartedAction ? BossEncounter.ActiveAction : preStepAction;
+                boss.resolved = true;
+                boss.state = MobState.Recovery;
+                bossRecoveryUntil = clock + 0.30f;
+
+                bossRockZonesBuffer[0] = resolved.RockZone0;
+                bossRockZonesBuffer[1] = resolved.RockZone1;
+                bossRockZonesBuffer[2] = resolved.RockZone2;
+                OnBossPatternResolved?.Invoke(bossEv.ResolvedPattern, resolved.OriginPosition, BossAttackFacing, bossRockZonesBuffer, resolved.RockZoneCount);
+
+                if (motor != null && PlayerHP > 0)
+                {
+                    bool hit = false;
+                    switch (bossEv.ResolvedPattern)
+                    {
+                        case BossPattern.Basic:
+                            hit = Mathf.Abs(PlayerCenter.x - Center(boss).x) <= 2.1f &&
+                                  (PlayerCenter.x - Center(boss).x) * BossAttackFacing >= -0.45f &&
+                                  Mathf.Abs(PlayerCenter.y - Center(boss).y) <= 1.35f;
+                            break;
+
+                        case BossPattern.NhamTrao:
+                            float coneDx = (PlayerCenter.x - resolved.OriginPosition.x) * BossAttackFacing;
+                            hit = coneDx >= -0.35f && coneDx <= 2.95f &&
+                                  Mathf.Abs(motor.Position.y - resolved.OriginPosition.y) <= 1.45f;
+                            break;
+
+                        case BossPattern.DiaChan:
+                            if (Mathf.Abs(motor.Position.x - resolved.OriginPosition.x) <= 5.5f)
+                            {
+                                if (motor.Position.y > resolved.OriginPosition.y + 0.55f)
+                                {
+                                    Feedback = "Né Địa Chấn!";
+                                    BambooProbeCombatText.SpawnWorldFeedback(PlayerCenter + Vector2.up * 0.6f, "Né!", new Color(0.45f, 0.95f, 0.65f), 0.9f);
+                                }
+                                else
+                                {
+                                    hit = true;
+                                }
+                            }
+                            break;
+
+                        case BossPattern.NhamThachRoi:
+                            int zoneCount = Mathf.Clamp(resolved.RockZoneCount, 0, 3);
+                            for (int z = 0; z < zoneCount; z++)
+                            {
+                                Vector2 zonePos = z == 0 ? resolved.RockZone0 : z == 1 ? resolved.RockZone1 : resolved.RockZone2;
+                                if (Mathf.Abs(motor.Position.x - zonePos.x) <= 1.6f &&
+                                    Mathf.Abs(motor.Position.y - zonePos.y) <= 1.6f)
+                                {
+                                    hit = true;
+                                    break;
+                                }
+                            }
+                            break;
+                    }
+
+                    if (hit)
+                        ApplyBossPatternDamage(boss, bossEv.ResolvedPowerMultiplier, BossAttackFacing);
+                }
+            }
+        }
+
+        private void ApplyBossWipeReset(Mob boss)
+        {
+            BossEncounter.ClearResetPending();
+            bossRecoveryUntil = 0f;
+            if (boss.hp == boss.stats.hp && !boss.engaged && boss.state == MobState.Idle) return;
+            boss.hp = boss.stats.hp;
+            boss.previous = boss.position = HomePosition(boss);
+            boss.state = MobState.Idle;
+            boss.engaged = false;
+            boss.passiveOnly = false;
+            boss.unreachableSince = -1;
+            boss.nextAttack = clock + .5f;
+            ClearStatuses(boss);
+            RestPatrol(boss);
+            if (focus == bossMobIndex) InvalidateFocus();
+        }
+
+        private void ApplyBossPatternDamage(Mob boss, float powerMultiplier, int attackFacing)
+        {
+            if (clock < InvulnerableUntil)
+            {
+                Feedback = "Miễn thương sau hồi sinh";
+                return;
+            }
+            int damage = RollDamage(boss.stats.attack * powerMultiplier, EffectiveDefense, boss.stats.accuracy, EffectiveEvasion, false, out _);
+            if (!Invulnerable) PlayerHP = Mathf.Max(0, PlayerHP - damage);
+            PlayerDamage = damage;
+            PlayerDamageAt = clock;
+            if (damage > 0)
+            {
+                PlayerHitAt = clock;
+                PlayerHitDirection = attackFacing;
+                PlayerHitPoint = PlayerCenter;
+            }
+            Feedback = damage == 0 ? "Bạn né đòn" : "Bị đánh −" + damage + " HP";
+            if (PlayerHP == 0)
+            {
+                PlayerDeathAt = clock;
+                CancelPending();
+                actionTarget = -1;
+                actionAt = -100;
+                motor.ClearInput();
+                Feedback = IsInMockZone() ? "Đã gục" : "Đã gục · F5 hồi sinh";
+            }
+        }
+
+        public int ActiveLinhBienCount()
+        {
+            if (mobs == null) return 0;
+            int count = 0;
+            for (int i = 0; i < mobs.Length; i++)
+                if (mobs[i].hp > 0 && mobs[i].IsLinhBien) count++;
+            return count;
         }
         public static int Damage(float attack, int defense, float variation, bool crit)
             => Mathf.Max(1, Mathf.FloorToInt(attack * 100f / (100 + defense) * variation * (crit ? 1.5f : 1) + .5f));
@@ -548,6 +930,8 @@ namespace HuyenLo.Probes
             if(TestDamageEnabled && direct && damage>0) damage=TestDamage;
             var m = mobs[index]; if (m.hp <= 0) return;
             int lost = Mathf.Min(damage, m.hp); m.hp -= lost;
+            if (index == bossMobIndex && BossEncounter != null && lost > 0)
+                BossEncounter.RecordDamage("player", lost);
             if (lost > 0)
             {
                 m.hitAt = clock; m.engaged = true; m.passiveOnly = false;
@@ -563,20 +947,41 @@ namespace HuyenLo.Probes
             }
             m.view.ShowDamage(lost, critical);
             Feedback = lost == 0 ? "Quái né đòn" : "−" + lost + " HP";
-            if (m.hp == 0) { m.state = MobState.Dead; m.deathAt = clock; if (focus == index) InvalidateFocus(); }
+            if (m.hp == 0)
+            {
+                m.state = MobState.Dead;
+                m.deathAt = clock;
+                if (focus == index) InvalidateFocus();
+                OnMobDied?.Invoke(new MobDeathInfo(
+                    m.view != null && m.view.Definition != null ? m.view.Definition.id : m.stats?.id,
+                    m.stats != null ? m.stats.level : m.level,
+                    m.position,
+                    m.view != null && m.view.Definition != null && m.view.Definition.dummy,
+                    m.IsLinhBien,
+                    m.view != null && m.view.Definition != null && m.view.Definition.boss));
+            }
         }
         private void StepMob(Mob m, float dt)
         {
             if (m.state == MobState.Dead)
             {
-                if (clock - m.deathAt >= definition.respawn)
+                float respawnDelay = m.view != null && m.view.Definition != null && m.view.Definition.boss ? 60f : definition.respawn;
+                if (clock - m.deathAt >= respawnDelay)
                 {
+                    if (!m.fixedAppearance)
+                    {
+                        bool canRollLinh = m.level >= 8 && m.view != null && m.view.Definition != null && !m.view.Definition.boss && !m.view.Definition.dummy;
+                        m.linhBien = canRollLinh && ActiveLinhBienCount() < MaxRandomActiveLinhBienPerMapId && UnityEngine.Random.value < LinhBienChance;
+                    }
+                    RebuildMobStats(m);
                     m.hp = m.stats.hp; m.life++; m.previous = m.position = HomePosition(m); m.state = MobState.Idle;
                     m.nextAttack = clock + .5f;
                     m.hitAt = -100; m.recoilLeft = 0; m.engaged = false; m.passiveOnly = false; m.unreachableSince = -1;
                     m.diving=false;m.flightRecoveryUntil=0;m.flightHoverUntil=0;
                     ClearStatuses(m);
                     RestPatrol(m);
+                    if (Array.IndexOf(mobs, m) == bossMobIndex && BossEncounter != null)
+                        BossEncounter.ResetEncounter();
                 }
                 return;
             }
@@ -591,6 +996,11 @@ namespace HuyenLo.Probes
                 dt = 0; // Recoil owns translation briefly; action/AI clocks continue normally.
             }
             if (!AIEnabled) { m.state = MobState.Idle; return; }
+            if (m.view.Definition.boss && BossEncounter != null)
+            {
+                StepBossMovement(m, dt);
+                return;
+            }
             Vector2 delta = PlayerCenter - Center(m);
             float effectiveLeash = m.passiveOnly ? 4.5f : definition.leash;
             float effectiveRanged = m.passiveOnly ? Mathf.Min(m.stats.ranged, 3.6f) : m.stats.ranged;
@@ -648,7 +1058,7 @@ namespace HuyenLo.Probes
                             PlayerDamage = damage; PlayerDamageAt = clock;
                             if (damage > 0) { PlayerHitAt = clock; PlayerHitDirection = m.attackFacing; PlayerHitPoint = PlayerCenter; }
                             Feedback = damage == 0 ? "Bạn né đòn" : "Bị đánh −" + damage + " HP";
-                            if (PlayerHP == 0) { PlayerDeathAt = clock; CancelPending(); actionTarget = -1; actionAt = -100; motor.ClearInput(); Feedback = "Đã gục · F5 hồi sinh"; }
+                            if (PlayerHP == 0) { PlayerDeathAt = clock; CancelPending(); actionTarget = -1; actionAt = -100; motor.ClearInput(); Feedback = IsInMockZone() ? "Đã gục" : "Đã gục · F5 hồi sinh"; }
                         }
                     }
                 }
@@ -824,10 +1234,62 @@ namespace HuyenLo.Probes
             return side > 0 ? Mathf.Max(m.position.x, target) : Mathf.Min(m.position.x, target);
         }
 
-        private void GroundStep(Mob m, float target, float dt, float stopDistance = .02f)
+        private void StepBossMovement(Mob m, float dt)
         {
+            if (BossEncounter.ActiveAction.Active)
+            {
+                m.facing = BossAttackFacing;
+                m.state = MobState.Attack;
+                return;
+            }
+            if (m.state == MobState.Recovery)
+            {
+                if (clock >= bossRecoveryUntil)
+                    m.state = MobState.Idle;
+                return;
+            }
+            if (!string.IsNullOrEmpty(BossEncounter.CurrentTargetId) && PlayerHP > 0 && motor != null)
+            {
+                m.engaged = true;
+                float dx = motor.Position.x - m.position.x;
+                if (Mathf.Abs(dx) > 0.08f) m.facing = dx > 0f ? 1 : -1;
+                if (Mathf.Abs(dx) > 1.7f)
+                {
+                    float targetX = Mathf.Clamp(motor.Position.x - m.facing * 1.5f, m.walkX.x, m.walkX.y);
+                    GroundStep(m, targetX, dt, 0.05f, Mathf.Max(m.stats.speed, BossChaseSpeed));
+                }
+                else
+                {
+                    m.state = MobState.Idle;
+                }
+            }
+            else
+            {
+                bool wasEngaged = m.engaged;
+                m.engaged = false;
+                if (wasEngaged || m.state == MobState.Return || m.state == MobState.Chase)
+                {
+                    if (Mathf.Abs(m.home.x - m.position.x) > 0.15f)
+                    {
+                        m.facing = m.home.x > m.position.x ? 1 : -1;
+                        m.state = MoveMob(m, m.home.x, Mathf.Max(m.stats.speed, BossChaseSpeed) * 0.78f * dt)
+                            ? MobState.Return
+                            : MobState.Idle;
+                        if (Mathf.Abs(m.home.x - m.position.x) <= 0.15f)
+                            RestPatrol(m);
+                        return;
+                    }
+                    RestPatrol(m);
+                }
+                Patrol(m, dt);
+            }
+        }
+
+        private void GroundStep(Mob m, float target, float dt, float stopDistance = .02f, float speedOverride = -1f)
+        {
+            float spd = speedOverride > 0f ? speedOverride : m.stats.speed;
             bool canStep = Mathf.Abs(target - m.position.x) > stopDistance && HasSight(Center(m), new Vector2(target, Center(m).y));
-            m.state = canStep && (dt == 0 || MoveMob(m, target, m.stats.speed * dt)) ? MobState.Chase : MobState.Idle;
+            m.state = canStep && (dt == 0 || MoveMob(m, target, spd * dt)) ? MobState.Chase : MobState.Idle;
         }
         private void RestPatrol(Mob m)
         {
@@ -866,8 +1328,9 @@ namespace HuyenLo.Probes
             }
             if (m.state != MobState.Patrol)
             {
-                Vector2 lane=PatrolLane(m);
-                m.patrolTarget = UnityEngine.Random.Range(Mathf.Max(lane.x, m.home.x - 1.5f), Mathf.Min(lane.y, m.home.x + 1.5f));
+                Vector2 lane = PatrolLane(m);
+                float span = m.view != null && m.view.Definition != null && m.view.Definition.boss ? 3.5f : 1.5f;
+                m.patrolTarget = UnityEngine.Random.Range(Mathf.Max(lane.x, m.home.x - span), Mathf.Min(lane.y, m.home.x + span));
                 m.facing = m.patrolTarget > m.position.x ? 1 : -1;
                 m.state = MobState.Patrol;
             }
@@ -900,7 +1363,7 @@ namespace HuyenLo.Probes
                 for (int i = 0; i < count; i++)
                 {
                     var hit = LineHits[i];
-                    if (hit.collider != null && !hit.collider.isTrigger && IsSurfaceCollider(hit.collider))
+                    if (hit.collider != null && !hit.collider.isTrigger && !hit.collider.usedByEffector && IsSurfaceCollider(hit.collider))
                         x = m.position.x + direction * Mathf.Min(Mathf.Abs(x - m.position.x), Mathf.Max(0, hit.distance - .01f));
                 }
             }
@@ -937,7 +1400,8 @@ namespace HuyenLo.Probes
                 m.view.transform.position = Vector2.Lerp(m.previous, m.position, alpha);
                 if ((m.state == MobState.Attack || m.state == MobState.Recovery) && m.ranged && !m.resolved)
                     m.aim = renderPlayerCenter;
-                m.view.PresentCombat(m, renderClock, MobActionDuration(m));
+                bool bossCuongMach = m.view.Definition != null && m.view.Definition.boss && IsBossCuongMachActive;
+                m.view.PresentCombat(m, renderClock, MobActionDuration(m), bossCuongMach);
             }
         }
     }

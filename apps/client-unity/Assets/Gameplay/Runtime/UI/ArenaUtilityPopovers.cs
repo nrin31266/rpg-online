@@ -1,5 +1,9 @@
 using System.Collections.Generic;
+using System.Text;
+using HuyenLo.Gameplay.Domain;
 using HuyenLo.Probes.Economy;
+using HuyenLo.Probes.Presentation;
+using HuyenLo.Probes.Simulation;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -29,7 +33,7 @@ namespace HuyenLo.Probes.UI
         private readonly List<string> chatHistory = new List<string>
         {
             "[Hệ thống] Đấu Trường Thanh Trúc · Sân thử kinh tế & kỹ năng.",
-            "[Gợi ý] Nhấn F3 mở DEV · F Túi · C Thuộc tính · K Kỹ năng · H Chat."
+            "[Gợi ý] Nhấn F1–F8 / Alt+1–8 chuyển map nhanh · F9/Alt+0 Sân Test · F12 mở DEV · F Túi."
         };
         private Button composeChat;
         private ScrollRect historyScroll;
@@ -168,33 +172,49 @@ namespace HuyenLo.Probes.UI
                     break;
 
                 case UtilityPopoverKind.Quest:
-                    titleText.text = "Nhiệm Vụ & Chỉ Đường";
-                    badgeText.text = "[Mô phỏng thử nghiệm · Chọn mục tiêu chỉ đường]";
-                    AddSectionText(theme,
-                        "• [Chính tuyến · Q6] Bái Sư Nhập Môn — Đạt Lv.5, chọn phái Kiếm hoặc Cung tại Phong Du / Diệp Lam.\n" +
-                        "• [Chính tuyến · Q11] Huyền Diễm Cổ Ấn — Mở rương Cổ Ấn Cấm Địa nhận vũ khí Quý hiếm bậc III.\n" +
-                        "• [Chính tuyến · Q12] Hạ Huyền Nham Cự Thú — Gây >= 10% sát thương Boss Lv.20 tại bờ sông.");
+                    titleText.text = "Nhiệm Vụ [Q]";
+                    var questSession = router.QuestSession ?? FindAnyObjectByType<QuestSession>();
+                    if (questSession != null && questSession.Machine != null)
+                    {
+                        int playerLevel = router.Combat != null ? router.Combat.PlayerLevel : 1;
+                        int playerClass = router.Combat != null ? router.Combat.PlayerClass : questSession.Machine.SelectedClassId;
+                        bool hasTarget = questSession.TryResolveQuestTarget(out _, out string qLabel, out string directionHint);
+                        badgeText.text = hasTarget
+                            ? $"Hướng dẫn: {qLabel} · {directionHint}"
+                            : "Nhật ký hành trình Q1–Q12";
+
+                        BuildFeaturedQuestGuide(theme, questSession.Machine, playerLevel, playerClass, hasTarget, qLabel, directionHint);
+                        BuildQuestCatalogListing(theme, questSession.Machine, playerLevel);
+                    }
+                    else
+                    {
+                        badgeText.text = "Nhật ký nhiệm vụ Q1–Q12";
+                        AddSectionText(theme, "Chưa kết nối QuestSession trong cảnh hiện tại.");
+                    }
                     AddActionRow(theme,
-                        ("Chỉ đường: Q6 Phong Du", () => { router.TrackedQuestIndex = 1; router.ShowQuestArrow = true; RebuildContent(); }),
-                        ("Chỉ đường: Q12 Boss", () => { router.TrackedQuestIndex = 2; router.ShowQuestArrow = true; RebuildContent(); }));
-                    AddActionRow(theme,
-                        (router.HudView != null && router.HudView.IsTrackerExpanded ? "Thu gọn Tracker HUD" : "Mở Tracker HUD",
+                        (router.ShowQuestArrow ? "Ẩn mũi tên NV" : "Hiện mũi tên NV",
+                            () => { router.ShowQuestArrow = !router.ShowQuestArrow; RebuildContent(); }),
+                        (router.HudView != null && router.HudView.IsTrackerExpanded ? "Thu gọn Tracker" : "Mở Tracker",
                             () => { router.HudView?.ToggleQuestTrackerExpanded(); RebuildContent(); }),
                         ("Đóng [2]", () => router.CloseTopModal()));
                     break;
 
                 case UtilityPopoverKind.Journey:
+                {
+                    var econ = router.Economy;
+                    int pts = econ != null ? econ.JourneyPoints : 0;
                     titleText.text = "Hành Trình";
-                    badgeText.text = "[Mô phỏng điểm Hành Trình P0 · Nguồn items-and-economy.md]";
+                    badgeText.text = $"Tổng điểm Hành Trình: {pts:N0} điểm";
                     AddSectionText(theme,
-                        "Điểm Hành Trình dự kiến (Mock):\n" +
-                        "• Quái thường (≥ 20% HP): 5 điểm / lượt\n" +
-                        "• Quái Linh Biến: 100 điểm / lượt\n" +
-                        "• Boss Thế Giới (≥ 10% HP): 500 điểm / Boss\n" +
-                        "• Hoàn thành nhiệm vụ: 150 điểm · Chương: 300 điểm\n" +
-                        "• Tỷ thí 1v1 (Hạo Vũ): 200 điểm / trận thắng");
+                        $"Thành tích trong phiên:\n" +
+                        $"• Quái thường: {econ?.JourneyNormalKills ?? 0} lượt (+5 điểm/lượt)\n" +
+                        $"• Quái Linh Biến: {econ?.JourneyLinhBienKills ?? 0} lượt (+100 điểm/lượt)\n" +
+                        $"• Boss Thế Giới: {econ?.JourneyBossKills ?? 0} lần (+500 điểm/lần)\n" +
+                        $"• Nhiệm vụ / Chương: {econ?.JourneyQuestsCompleted ?? 0} NV · {econ?.JourneyChaptersCompleted ?? 0} chương (+150/+300 điểm)\n" +
+                        $"• Tỷ thí 1v1 (Hạo Vũ): {econ?.JourneyPvpWins ?? 0} trận thắng (+200 điểm)");
                     AddActionRow(theme, ("Mở Nhân vật [C]", () => router.ToggleInventory(CharacterTab.Attributes)), ("Đóng [2]", () => router.CloseTopModal()));
                     break;
+                }
 
                 case UtilityPopoverKind.Settings:
                     titleText.text = "Cài Đặt & Phím Tắt";
@@ -206,7 +226,7 @@ namespace HuyenLo.Probes.UI
                         ("90%", Mathf.Approximately(currentScale, 0.90f), () => SetScale(0.90f)),
                         ("100%", Mathf.Approximately(currentScale, 1.00f), () => SetScale(1.00f)),
                         ("115%", Mathf.Approximately(currentScale, 1.15f), () => SetScale(1.15f)));
-                    AddOptionPillsRow(theme, "Âm lượng (Mock)",
+                    AddOptionPillsRow(theme, "Âm lượng",
                         ("Tắt", mockVolume <= 0.05f, () => SetMockVolume(0f)),
                         ("40%", Mathf.Abs(mockVolume - 0.4f) < 0.08f, () => SetMockVolume(0.4f)),
                         ("70%", Mathf.Abs(mockVolume - 0.7f) < 0.08f, () => SetMockVolume(0.7f)),
@@ -243,7 +263,8 @@ namespace HuyenLo.Probes.UI
                         "• Trong bảng: Mũi tên chọn · 1 / Enter xác nhận · 2 quay lại · Esc đóng hết\n" +
                         "• Mở Menu nhanh: 1 (khi không mở bảng) · Khóa/đổi mục tiêu: Tab / Shift+Tab\n" +
                         "• Chọn chiêu: 3 / 4 / 5 · Dùng nhanh Máu / Linh lực / Ăn: 6 / 7 / R\n" +
-                        "• Phím nhanh: F/B Túi · C Thuộc tính · K Kỹ năng · Q NV · J Hành trình · M Khu vực · H Chat · O Cài đặt · F3 DEV");
+                        "• Phím nhanh: F/B Túi · C Thuộc tính · K Kỹ năng · Q NV · J Hành trình · M Khu vực · H Chat · O Cài đặt · F12/` DEV\n" +
+                        "• Chuyển map nhanh (Fn+số): F1–F8 (hoặc Alt+1–8) tới 8 map NSO · F9 / F10 / Alt+0 về Sân Test");
                     break;
 
                 case UtilityPopoverKind.Chat:
@@ -264,6 +285,8 @@ namespace HuyenLo.Probes.UI
                 if (chatHistory.Count >= 24) chatHistory.RemoveAt(0);
                 chatHistory.Add($"[Lữ khách] {message}");
                 RefreshChatHistory();
+                var worldHud = router?.WorldHud ?? FindAnyObjectByType<ArenaWorldHudOverlay>();
+                worldHud?.ShowPlayerSpeech(message, 5f);
                 return true;
             }, () => frameRect.anchoredPosition = new Vector2(0f, 64f));
         }
@@ -414,9 +437,170 @@ namespace HuyenLo.Probes.UI
             stateTxt.gameObject.AddComponent<LayoutElement>().minHeight = 20f;
         }
 
+        private void BuildFeaturedQuestGuide(
+            ArenaUiTheme theme,
+            QuestStateMachine machine,
+            int playerLevel,
+            int playerClass,
+            bool hasTarget,
+            string targetLabel,
+            string directionHint)
+        {
+            QuestDefinition focus = null;
+            QuestState focusState = QuestState.Locked;
+
+            for (int pass = 0; pass < 3 && focus == null; pass++)
+            {
+                for (int i = 0; i < QuestCatalog.All.Length; i++)
+                {
+                    var def = QuestCatalog.All[i];
+                    var st = machine.GetQuestState(def.id, playerLevel);
+                    if ((pass == 0 && st == QuestState.ReadyToTurnIn) ||
+                        (pass == 1 && st == QuestState.InProgress) ||
+                        (pass == 2 && st == QuestState.Available))
+                    {
+                        focus = def;
+                        focusState = st;
+                        break;
+                    }
+                }
+            }
+
+            if (focus == null)
+            {
+                AddSectionHeader(theme, "Mục tiêu hiện tại");
+                AddSectionText(theme, "<color=#7ee39b>Đã hoàn thành toàn bộ tuyến nhiệm vụ Q1–Q12!</color>");
+                return;
+            }
+
+            string optTag = focus.isOptional ? " [Tùy chọn]" : "";
+            string stateLabel = focusState == QuestState.ReadyToTurnIn
+                ? "<color=#7ee39b>[Sẵn sàng trả]</color>"
+                : focusState == QuestState.InProgress
+                    ? "<color=#ffe07a>[Đang thực hiện]</color>"
+                    : "<color=#ffe07a>[Có thể nhận]</color>";
+
+            AddSectionHeader(theme, $"Mục tiêu chính · {focus.id} {focus.title}{optTag}");
+
+            var sb = new StringBuilder();
+            sb.Append($"• Trạng thái: {stateLabel}");
+            if (focusState == QuestState.InProgress && focus.steps != null && focus.steps.Length > 0)
+            {
+                int stepIdx = Mathf.Clamp(machine.GetActiveStepIndex(focus.id), 0, focus.steps.Length - 1);
+                var step = focus.steps[stepIdx];
+                int prog = machine.GetStepProgress(focus.id);
+                string countStr = step.requiredCount > 1 ? $" ({prog}/{step.requiredCount})" : "";
+                sb.Append($"\n• Bước kế tiếp: <b>{step.summary}{countStr}</b>");
+            }
+            else if (focusState == QuestState.ReadyToTurnIn)
+            {
+                sb.Append("\n• Bước kế tiếp: <b>Quay về gặp NPC để trả nhiệm vụ</b>");
+            }
+            else if (focusState == QuestState.Available)
+            {
+                sb.Append($"\n• Bước kế tiếp: <b>Gặp NPC để nhận nhiệm vụ (Lv.{focus.requiredLevel})</b>");
+            }
+
+            if (hasTarget)
+                sb.Append($"\n• Hướng dẫn: <color=#7de2e2>{targetLabel}</color> — <color=#ffe07a>{directionHint}</color>");
+
+            string rewardText = FormatQuestRewardSummary(focus.reward, playerClass);
+            if (!string.IsNullOrEmpty(rewardText))
+                sb.Append($"\n• Phần thưởng: <color=#7ee39b>{rewardText}</color>");
+
+            AddSectionText(theme, sb.ToString());
+        }
+
+        private string FormatQuestRewardSummary(QuestRewardDefinition reward, int playerClass)
+        {
+            if (reward == null) return string.Empty;
+            var parts = new List<string>(4);
+            if (reward.catchUpTargetLevel > 0)
+                parts.Add($"Bù EXP lên Lv.{reward.catchUpTargetLevel}");
+            else if (reward.exp > 0)
+                parts.Add($"+{reward.exp:N0} EXP");
+
+            if (reward.gold > 0)
+                parts.Add($"+{reward.gold:N0} Vàng");
+
+            var catalog = router?.Economy?.Catalog;
+            if (reward.itemIds != null)
+            {
+                for (int i = 0; i < reward.itemIds.Length; i++)
+                {
+                    string itemId = reward.itemIds[i];
+                    if (string.IsNullOrEmpty(itemId)) continue;
+                    int qty = reward.itemQuantities != null && i < reward.itemQuantities.Length ? Mathf.Max(1, reward.itemQuantities[i]) : 1;
+                    string itemName = catalog?.Get(itemId)?.displayName ?? itemId;
+                    parts.Add(qty > 1 ? $"{itemName} ×{qty}" : itemName);
+                }
+            }
+
+            string clsItem = playerClass == 2 ? reward.classRewardBowItemId : reward.classRewardSwordItemId;
+            if (!string.IsNullOrEmpty(clsItem))
+                parts.Add(catalog?.Get(clsItem)?.displayName ?? clsItem);
+
+            string clsManual = playerClass == 2 ? reward.classRewardManualBowItemId : reward.classRewardManualSwordItemId;
+            if (!string.IsNullOrEmpty(clsManual))
+                parts.Add(catalog?.Get(clsManual)?.displayName ?? clsManual);
+
+            return string.Join(" · ", parts);
+        }
+
+        private void BuildQuestCatalogListing(ArenaUiTheme theme, QuestStateMachine machine, int playerLevel)
+        {
+            var activeSb = new StringBuilder();
+            var availableSb = new StringBuilder();
+            var completedSb = new StringBuilder();
+            int completedCount = 0;
+
+            for (int i = 0; i < QuestCatalog.All.Length; i++)
+            {
+                var def = QuestCatalog.All[i];
+                var state = machine.GetQuestState(def.id, playerLevel);
+                string optTag = def.isOptional ? " [Tùy chọn]" : "";
+                if (state == QuestState.InProgress || state == QuestState.ReadyToTurnIn)
+                {
+                    if (activeSb.Length > 0) activeSb.Append('\n');
+                    string statusTag = state == QuestState.ReadyToTurnIn ? "<color=#7ee39b>[Sẵn sàng trả]</color>" : "<color=#ffe07a>[Đang làm]</color>";
+                    activeSb.Append($"• {statusTag} {def.id} {def.title}{optTag}");
+                }
+                else if (state == QuestState.Available)
+                {
+                    if (availableSb.Length > 0) availableSb.Append('\n');
+                    availableSb.Append($"• <color=#ffe07a>[!]</color> {def.id} {def.title}{optTag} (Lv.{def.requiredLevel})");
+                }
+                else if (state == QuestState.Completed)
+                {
+                    completedCount++;
+                    if (completedSb.Length > 0) completedSb.Append(", ");
+                    completedSb.Append(def.id);
+                }
+            }
+
+            if (activeSb.Length > 0)
+            {
+                AddSectionHeader(theme, "Nhiệm vụ đang thực hiện");
+                AddSectionText(theme, activeSb.ToString());
+            }
+            if (availableSb.Length > 0)
+            {
+                AddSectionHeader(theme, "Có thể nhận");
+                AddSectionText(theme, availableSb.ToString());
+            }
+            if (completedCount > 0)
+            {
+                AddSectionHeader(theme, $"Đã hoàn thành ({completedCount}/{QuestCatalog.All.Length})");
+                AddSectionText(theme, completedSb.ToString());
+            }
+        }
+
         private void SetMockVolume(float value)
         {
             mockVolume = Mathf.Clamp01(value);
+            var audio = router?.AudioPresenter ?? FindAnyObjectByType<ArenaAudioPresenter>();
+            if (audio != null)
+                audio.MasterVolume = mockVolume;
             RebuildContent();
         }
 

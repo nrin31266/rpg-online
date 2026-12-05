@@ -270,7 +270,7 @@ namespace HuyenLo.Probes.UI
                 costStoneIcon.enabled = false;
                 costGoldText.text = "";
                 costStoneText.text = "";
-                detailsPanel.Clear("Chưa có trang bị trong hành trang.\nHãy mua từ Bách Luyện, tháo món đang mặc hoặc cấp qua F3.");
+                detailsPanel.Clear("Chưa có trang bị trong hành trang.\nHãy mua từ Bách Luyện, tháo món đang mặc hoặc cấp qua F12.");
                 stepInfoText.text = "Chọn trang bị bên trái để cường hóa.";
                 enhanceBtnLabel.text = "Cường hóa [1]";
                 return;

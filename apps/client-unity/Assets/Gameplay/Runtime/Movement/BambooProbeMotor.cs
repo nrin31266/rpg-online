@@ -59,6 +59,7 @@ namespace HuyenLo.Probes
         {Facing=direction<0?-1:1;if(Grounded)body.linearVelocity=new Vector2(0,body.linearVelocity.y);}
         public Vector2 Position => body != null ? body.position : (Vector2)transform.position;
         public Vector2 SpawnPosition => spawn;
+        public void SetSpawnPosition(Vector2 position) => spawn = position;
         public Vector2 Velocity => body.linearVelocity;
         public float DebugRunSpeed { get => debugRunSpeed; set => debugRunSpeed = Mathf.Clamp(value, 1, 3); }
         public float EquipmentMoveSpeedMultiplier { get; set; } = 1f;
@@ -310,10 +311,18 @@ namespace HuyenLo.Probes
 
             count=world.Raycast(footPoint,Vector2.up,1.5f,SolidFilter,surfaceHits);
             RaycastHit2D nearest = default;
+            BambooProbeSurface nearestSurface = null;
             for (int i = 0; i < count; i++)
-                if (surfaceHits[i].collider.GetComponent<BambooProbeSurface>() != null &&
-                    (nearest.collider == null || surfaceHits[i].distance < nearest.distance)) nearest = surfaceHits[i];
-            return nearest.collider != null && nearest.collider.GetComponent<BambooProbeSurface>().Water ? nearest.collider : null;
+            {
+                var hitCol = surfaceHits[i].collider;
+                if (hitCol != null && hitCol.TryGetComponent<BambooProbeSurface>(out var candidateSurface) &&
+                    (nearest.collider == null || surfaceHits[i].distance < nearest.distance))
+                {
+                    nearest = surfaceHits[i];
+                    nearestSurface = candidateSurface;
+                }
+            }
+            return nearestSurface != null && nearestSurface.Water ? nearest.collider : null;
         }
 
         private void RestoreWater()

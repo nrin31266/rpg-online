@@ -5,16 +5,63 @@ namespace HuyenLo.Probes
     // Read-only result labels shared by player and mobs; no predicted damage or inferred crit.
     public static class BambooProbeCombatText
     {
+        private const int WorldFeedbackSentinel = -1;
         private static GUIStyle style;
         private static readonly GUIContent content = new GUIContent();
         private static Camera cachedCam;
+        private static bool hasPendingWorldFeedback;
+        private static string pendingWorldLabel;
+        private static Color pendingWorldColor;
+        private static float pendingWorldScale = 1f;
+        private static float pendingWorldDuration = 0.85f;
+
         public static event System.Action<Vector3, int, bool, bool, Sprite> OnFloatingSpawn;
+        public static event System.Action<Vector3, string, Color, float> OnWorldFeedbackSpawn;
         public static Sprite CritIcon { get; set; }
         public static Font LabelFont { get; set; }
-        public static string Label(int value, bool critical) => value == 0 ? "NÉ" : "−" + value;
-        public static Color Tint(int value, bool critical, bool player) => value == 0 ? Color.cyan : critical ? new Color(1f, .72f, .08f) : player ? new Color(1f, .3f, .35f) : Color.white;
+        public static float CurrentFeedbackScale => hasPendingWorldFeedback ? pendingWorldScale : 1f;
+        public static float CurrentFeedbackDuration => hasPendingWorldFeedback ? pendingWorldDuration : 0.85f;
+
+        public static string Label(int value, bool critical)
+            => hasPendingWorldFeedback && value == WorldFeedbackSentinel
+                ? (pendingWorldLabel ?? string.Empty)
+                : (value == 0 ? "NÉ" : "−" + value);
+
+        public static Color Tint(int value, bool critical, bool player)
+            => hasPendingWorldFeedback && value == WorldFeedbackSentinel
+                ? pendingWorldColor
+                : (value == 0 ? Color.cyan : critical ? new Color(1f, .72f, .08f) : player ? new Color(1f, .3f, .35f) : Color.white);
+
         public static void SpawnFloating(Vector3 worldPos, int value, bool critical, bool isPlayer, Sprite critIcon = null)
             => OnFloatingSpawn?.Invoke(worldPos, value, critical, isPlayer, critIcon);
+
+        public static void SpawnWorldFeedback(Vector2 worldPos, string label, Color color)
+            => SpawnWorldFeedback(worldPos, label, color, 1f, 0.85f);
+
+        public static void SpawnWorldFeedback(Vector2 worldPos, string label, Color color, float scale, float duration = 0.85f)
+        {
+            if (string.IsNullOrEmpty(label)) return;
+            float clampedScale = Mathf.Clamp(scale, 0.5f, 2.5f);
+            float clampedDur = Mathf.Clamp(duration, 0.5f, 3.0f);
+            var pos = new Vector3(worldPos.x, worldPos.y, 0f);
+            hasPendingWorldFeedback = true;
+            pendingWorldLabel = label;
+            pendingWorldColor = color;
+            pendingWorldScale = clampedScale;
+            pendingWorldDuration = clampedDur;
+            try
+            {
+                OnWorldFeedbackSpawn?.Invoke(pos, label, color, clampedScale);
+                OnFloatingSpawn?.Invoke(pos, WorldFeedbackSentinel, clampedScale > 1.05f, false, null);
+            }
+            finally
+            {
+                hasPendingWorldFeedback = false;
+                pendingWorldLabel = null;
+                pendingWorldScale = 1f;
+                pendingWorldDuration = 0.85f;
+            }
+        }
 
         public static void Draw(Vector3 position, float age, int value, bool critical, bool player, Sprite critIcon = null)
         {
