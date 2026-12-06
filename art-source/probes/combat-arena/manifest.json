@@ -1,0 +1,519 @@
+{
+  "ppu": 96,
+  "mobs": [
+    {
+      "id": "0",
+      "name": "Bù Nhìn Rơm / Bù Nhìn Luyện Võ",
+      "level": 1,
+      "boss": false,
+      "dummy": true,
+      "projectile": false,
+      "origin": [
+        100,
+        128
+      ],
+      "idle": [
+        0
+      ],
+      "move": [
+        0
+      ],
+      "attack": [
+        0
+      ],
+      "reaction": 1,
+      "scale": 1,
+      "effectOffsetX": -1.5,
+      "main": {
+        "file": "mob-0.png",
+        "width": 200,
+        "height": 132,
+        "count": 3,
+        "sha256": "ba9a5f89bad9af91e8e82683142fab987fdd831b04f1fccf6cdff9e86a4ad64a"
+      }
+    },
+    {
+      "id": "53",
+      "name": "Nấm Yêu",
+      "level": 2,
+      "boss": false,
+      "dummy": false,
+      "projectile": true,
+      "origin": [
+        55.0,
+        94
+      ],
+      "idle": [
+        0
+      ],
+      "move": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "attack": [
+        0
+      ],
+      "reaction": 2,
+      "scale": 1,
+      "effectOffsetX": -1.5,
+      "main": {
+        "file": "mob-53.png",
+        "width": 110,
+        "height": 94,
+        "count": 3,
+        "sha256": "9117d8adb645f4985ae55e8ddc9130023a3c8f5e64f151cc90f24036c208e9a2"
+      }
+    },
+    {
+      "id": "131",
+      "name": "Trúc Giáp Thú",
+      "level": 8,
+      "boss": false,
+      "dummy": false,
+      "projectile": true,
+      "origin": [
+        66.0,
+        98
+      ],
+      "idle": [
+        0
+      ],
+      "move": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "attack": [
+        0
+      ],
+      "reaction": 2,
+      "scale": 1,
+      "effectOffsetX": -1.5,
+      "main": {
+        "file": "mob-131.png",
+        "width": 132,
+        "height": 98,
+        "count": 3,
+        "sha256": "39e972586912a005a2230031197d6e5158bae035ba4ac395ba682e391f434de5"
+      }
+    },
+    {
+      "id": "134",
+      "name": "Huyền Nhãn Phong",
+      "level": 10,
+      "boss": false,
+      "dummy": false,
+      "projectile": true,
+      "origin": [
+        72.0,
+        130
+      ],
+      "idle": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "move": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "attack": [
+        2
+      ],
+      "reaction": 3,
+      "scale": 1,
+      "effectOffsetX": -1.5,
+      "main": {
+        "file": "mob-134.png",
+        "width": 144,
+        "height": 130,
+        "count": 4,
+        "sha256": "cacb9b2ac53b0b88226883621dfff2c101278e4974f6f12da2e65ff71246498d"
+      }
+    },
+    {
+      "id": "178",
+      "name": "Sương Lang",
+      "level": 4,
+      "boss": false,
+      "dummy": false,
+      "projectile": true,
+      "origin": [
+        100.0,
+        96
+      ],
+      "idle": [
+        0
+      ],
+      "move": [
+        1,
+        2,
+        3
+      ],
+      "attack": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "reaction": 4,
+      "scale": 1,
+      "effectOffsetX": -1.5,
+      "main": {
+        "file": "mob-178.png",
+        "width": 200,
+        "height": 96,
+        "count": 5,
+        "sha256": "8fe65fd4fc24a14eb23e7fd9cc009812a6ff3198082bf07751a37f35186d1550"
+      }
+    },
+    {
+      "id": "222",
+      "name": "Đoạt Mạch Tặc",
+      "level": 13,
+      "boss": false,
+      "dummy": false,
+      "projectile": false,
+      "origin": [
+        294,
+        264
+      ],
+      "idle": [
+        0,
+        1
+      ],
+      "move": [
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        6,
+        6,
+        6,
+        7,
+        7,
+        7,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        6,
+        6,
+        6,
+        7,
+        7,
+        7
+      ],
+      "attack": [
+        8,
+        8,
+        9,
+        9,
+        11,
+        11,
+        12,
+        12,
+        13,
+        13,
+        14,
+        14
+      ],
+      "reaction": 10,
+      "scale": 0.8,
+      "effectOffsetX": -1.5,
+      "main": {
+        "file": "nso-222-poses.png",
+        "width": 589,
+        "height": 306,
+        "count": 15
+      },
+      "existing": true,
+      "bodies": {
+        "file": "nso-222-ranged-body.png",
+        "width": 589,
+        "height": 306,
+        "count": 15
+      },
+      "effects": {
+        "file": "nso-222-target-fx.png",
+        "width": 589,
+        "height": 306,
+        "count": 15
+      }
+    },
+    {
+      "id": "203",
+      "name": "Xích Nham Lực Sĩ",
+      "level": 16,
+      "boss": false,
+      "dummy": false,
+      "projectile": false,
+      "origin": [
+        282,
+        228
+      ],
+      "idle": [
+        0,
+        1
+      ],
+      "move": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        3
+      ],
+      "attack": [
+        4,
+        4,
+        5,
+        5,
+        6,
+        6,
+        6,
+        6,
+        7,
+        7,
+        7,
+        7
+      ],
+      "reaction": 9,
+      "scale": 0.8,
+      "effectOffsetX": -1.5,
+      "main": {
+        "file": "mob-203.png",
+        "width": 565,
+        "height": 249,
+        "count": 10,
+        "sha256": "181e764e7d60b8bdb6244117a59425add98c968b7cc3b3ac145c3b59a2631848"
+      },
+      "bodies": {
+        "file": "mob-203-body.png",
+        "width": 565,
+        "height": 249,
+        "count": 10,
+        "sha256": "43a9c4a5ecbefa92760e7a23de1122ea4d65495ac398b6b42088da6720251c7e"
+      },
+      "effects": {
+        "file": "mob-203-target-fx.png",
+        "width": 565,
+        "height": 249,
+        "count": 10,
+        "sha256": "8036e6878cf3bd6c95c400e3664cdb354c6cc7f7009ab820d03cfd4d7c36231b"
+      }
+    },
+    {
+      "id": "218",
+      "name": "Cổ Ấn Đao Vệ",
+      "level": 20,
+      "boss": false,
+      "dummy": false,
+      "projectile": false,
+      "origin": [
+        363,
+        333
+      ],
+      "idle": [
+        0,
+        1
+      ],
+      "move": [
+        2,
+        2,
+        3,
+        3,
+        4,
+        4,
+        3,
+        3
+      ],
+      "attack": [
+        5,
+        5,
+        5,
+        5,
+        6,
+        6,
+        6,
+        6,
+        7,
+        7,
+        7,
+        7,
+        8,
+        8,
+        8,
+        8
+      ],
+      "reaction": 13,
+      "scale": 0.8,
+      "effectOffsetX": -1.5,
+      "main": {
+        "file": "mob-218.png",
+        "width": 727,
+        "height": 360,
+        "count": 14,
+        "sha256": "34497e775772d51fd4a6ac8b225771cf91c13772cd3759db648e3cb1caef49f2"
+      },
+      "bodies": {
+        "file": "mob-218-body.png",
+        "width": 727,
+        "height": 360,
+        "count": 14,
+        "sha256": "2fb16346320f1bcd20753c1af694841a8c14a060aa2df45a627590d31117b7fa"
+      },
+      "effects": {
+        "file": "mob-218-target-fx.png",
+        "width": 727,
+        "height": 360,
+        "count": 14,
+        "sha256": "7272a220166699d6f625c2ca26b52da47be397b192db73eab8468a94d50d52c4"
+      }
+    },
+    {
+      "id": "141",
+      "name": "Huyền Nham Cự Thú — PA Kỳ Lân",
+      "level": 20,
+      "boss": true,
+      "dummy": false,
+      "projectile": false,
+      "origin": [
+        198,
+        216
+      ],
+      "idle": [
+        0,
+        1,
+        2
+      ],
+      "move": [
+        3,
+        4,
+        5
+      ],
+      "attack": [
+        6,
+        6,
+        6,
+        6,
+        7,
+        7,
+        7,
+        7,
+        8,
+        8,
+        8,
+        8,
+        9,
+        9,
+        9,
+        9
+      ],
+      "reaction": 13,
+      "scale": 1.15,
+      "effectOffsetX": -0.78125,
+      "main": {
+        "file": "mob-141.png",
+        "width": 397,
+        "height": 252,
+        "count": 14,
+        "sha256": "001f435afac4563c929669e206749f28628ded97a8faa9a7da2ffe3d402002b5"
+      },
+      "bodies": {
+        "file": "mob-141-body.png",
+        "width": 397,
+        "height": 252,
+        "count": 14,
+        "sha256": "8411e92afe33fb551a3a85e5c4f49b0b5a7934c5aef0ddd2f71eaf29ee70e48e"
+      },
+      "effects": {
+        "file": "mob-141-target-fx.png",
+        "width": 397,
+        "height": 252,
+        "count": 14,
+        "sha256": "0adba964129681fccd067a3e8c99f56d5d9b297a309769d12cfff3f7653b57c8"
+      }
+    }
+  ],
+  "npcs": [
+    {
+      "id": "lam-ba",
+      "name": "Lâm Bá",
+      "frames": [
+        "npc/idle/sprites/lam-ba-P00.png",
+        "npc/idle/sprites/lam-ba-P01.png"
+      ]
+    },
+    {
+      "id": "yen-thao",
+      "name": "Yên Thảo",
+      "frames": [
+        "npc/idle/sprites/yen-thao-P00.png",
+        "npc/idle/sprites/yen-thao-P01.png"
+      ]
+    },
+    {
+      "id": "bach-luyen",
+      "name": "Bách Luyện",
+      "frames": [
+        "npc/idle/sprites/bach-luyen-P00.png",
+        "npc/idle/sprites/bach-luyen-P01.png"
+      ]
+    },
+    {
+      "id": "moc-an",
+      "name": "Mộc An",
+      "frames": [
+        "npc/idle/sprites/moc-an-P00.png",
+        "npc/idle/sprites/moc-an-P01.png"
+      ]
+    },
+    {
+      "id": "phong-du",
+      "name": "Phong Du",
+      "frames": [
+        "npc/idle/sprites/phong-du-P00.png",
+        "npc/idle/sprites/phong-du-P01.png"
+      ]
+    },
+    {
+      "id": "diep-lam",
+      "name": "Diệp Lam",
+      "frames": [
+        "npc/idle/sprites/diep-lam-P00.png",
+        "npc/idle/sprites/diep-lam-P01.png"
+      ]
+    },
+    {
+      "id": "hao-vu",
+      "name": "Hạo Vũ",
+      "frames": [
+        "npc/idle/sprites/hao-vu-P00.png",
+        "npc/idle/sprites/hao-vu-P01.png"
+      ]
+    }
+  ]
+}

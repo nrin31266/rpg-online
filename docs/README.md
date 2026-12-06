@@ -15,6 +15,8 @@ Bắt đầu từ [tổng quan game](01-design/game-design.md) để hiểu trò
 | Trang bị, đồ dùng, mua bán, đồ rơi và tiền tệ | [Trang bị và kinh tế](01-design/items-and-economy.md) |
 | Cách triển khai gameplay, vật lý, input và UI trong Unity | [Gameplay Runtime — tiếng Anh](02-technical/gameplay-runtime.md) |
 | Đăng nhập, mạng, lưu dữ liệu và khôi phục phiên | [Online & Persistence — tiếng Anh](02-technical/online-and-persistence.md) |
+| Nghiên cứu tilemap NSO, mặt đứng chồng tầng và nước | [Địa hình nhiều lớp của NSO](04-production/nso-layered-map-research.md) |
+| Mẫu gameplay chuẩn Unity (`Assets/Gameplay/`, điều khiển, chiến đấu, VFX, hiệu năng) | [Mẫu gameplay chuẩn Unity](04-production/gameplay-template.md) |
 | Phong cách, nhân vật, animation, cảnh quan và giao diện | [Mỹ thuật và sản xuất hình ảnh](03-art/art-and-visual-production.md) |
 | Bộ NPC/item/UI đã chốt, icon có tên/mã và skill đã chọn | [Art ngoài map](../art/non-map/README.md) |
 | Việc đang làm, thứ tự triển khai, điều kiện chuyển bước | [Kế hoạch triển khai](04-production/roadmap.md) |
@@ -129,7 +131,7 @@ Tài liệu hiện đủ làm đầu vào cho các phần triển khai nhỏ. Nh
 | Authority | Thành phần có quyền quyết định một loại state/result |
 | Master Pose Schema | Contract pose/anchors dữ liệu dùng chung, không sprite; [Art owner](03-art/art-and-visual-production.md#master-pose) |
 | Pose Template Sheet | Reference sheet artist dùng khi vẽ theo schema; không runtime body layer |
-| Equipment Slot / Visual Channel | Gameplay Weapon/Armor/Pants/Boots/Ring/Necklace/JadeCharm/SpiritSeal / presentation Head/Upper/Lower/Weapon; hai loại khái niệm riêng |
+| Equipment Slot / Visual Channel | Gameplay Weapon/Armor/Ring/Necklace/JadeCharm/SpiritSeal / presentation Head/Body/Weapon; hai loại khái niệm riêng |
 | Visual Set / Pose Fragment / Render Slice | Appearance trên channel / representation theo PoseKey / phần trước-sau tùy chọn; [glossary owner](03-art/art-and-visual-production.md#character-art-terminology) |
 | Logical Timeline Sample / PoseKey / raster | Mốc timeline / visual pose ID / ảnh pixel; 26 samples LOCKED không khóa số PoseKeys/raster |
 | UI icon / character visual | Hai asset roles riêng: biểu diễn item trong UI / fragments ghép actor trong world |
@@ -182,9 +184,11 @@ Index chỉ dẫn nơi quyết định; không giữ options hoặc gameplay val
 | QUEST-RNG | TUNABLE / OPEN | Collection quantities/rates và natural-hunt pacing? | [Quest](01-design/quests-and-narrative.md#quest-collection), [Q8 probe](04-production/playtest-and-balance.md#q8-01--natural-hunt--contribution--population-chưa-chạy) | QUEST-03/G-C/T |
 | Q11 | CURRENT direction / NEEDS USER LOCK | Start/gate, material/consume, level, maps/positions/order, endpoint/final gate action? | [Quest](01-design/quests-and-narrative.md#q11-restoration) | G-B/content review trước authoring |
 | LOOT-02 | TUNABLE / OPEN | One-outcome weights/income và Linh Gold rounding? | [Items](01-design/items-and-economy.md#regular-loot-outcome), [EV](04-production/playtest-and-balance.md#loot-model-transition) | G-C/F |
-| INV-UX | CURRENT planned / OPEN scope | Ordinary canDiscard và Split/Sort/Discard shipment P0/P1? | [Items](01-design/items-and-economy.md#inventory-ux-policy), [Kế hoạch triển khai](04-production/roadmap.md#map-info-work-package) | Slice1/3/4; scope review |
+| INV-UX | RESOLVED (Template implemented) | Đã chốt & cài đặt `SortAndMerge` hai bước chuẩn NSO, `Tách ô` và `Hủy bỏ` (chặn quest-bound/manual, xác nhận Hiếm/Quý hiếm hoặc ≥ +1); khóa trang bị mở rộng giữ ở P1. | [Items](01-design/items-and-economy.md#inventory-ux-policy), [Kế hoạch triển khai](04-production/roadmap.md#map-info-work-package) | Đã chốt trên `Assets/Gameplay/` |
 | TRAVEL-01 | P1 / tạm chốt dùng không giới hạn trong hạn | Giá/thời lượng/mốc bắt đầu hạn, UI chọn đích và điều kiện dùng khi giao chiến? | [Items](01-design/items-and-economy.md#timed-fast-travel), [World](01-design/world-and-content.md#fast-travel) | Trước triển khai P1; [ca kiểm](04-production/playtest-and-balance.md#travel-01--na-di-phù-p1--chưa-chạy) chưa chạy |
 | MAP-INFO | CURRENT direction / ENGINEERING recommendation / OPEN visual | Count encoding/lifecycle/replication và labels/layout? | [World](01-design/world-and-content.md#map-population-info), [Runtime](02-technical/gameplay-runtime.md#map-info-runtime), [Art](03-art/art-and-visual-production.md#activefocus--map-info--inventory-visual-sync--current-direction) | Slice5/8/G-N |
 | RNG-DURABILITY | OPEN engineering spike | Schema/retention/TTL, pre-handoff crash và staged batch delivery? | [Online](02-technical/online-and-persistence.md#identity-death-receipts) | G-D |
 
 **Đã duyệt 2026-10-11:** [Q2 Vải Bọc Chuôi journey](01-design/quests-and-narrative.md#q2-journey) là canonical content; [Q6 MP Potion onboarding](01-design/quests-and-narrative.md#mp-potion-onboarding) không chặn quest completion/map unlock. Geometry, implementation và runtime acceptance tiếp tục theo gates; hai mục này không còn chờ approval design.
+
+**Đồng bộ bản mẫu `Assets/Gameplay/`:** [INV-UX](01-design/items-and-economy.md#inventory-ux-policy) (`SortAndMerge`, `Tách ô`, `Hủy bỏ`), [Linh Biến `ATK × 1,45` & đối tượng tương tác](01-design/world-and-content.md#linh-bien), [EXP NSO / reset Lv 5 / kiểm bí kíp](01-design/combat-and-character.md), và [NSO `-1` mentor / `!` `?` / thứ tự menu NPC](01-design/quests-and-narrative.md) đã được đồng bộ với hành vi runtime đã kiểm chứng.

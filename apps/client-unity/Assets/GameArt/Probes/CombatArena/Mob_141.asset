@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e6b9264c600230a6a45d9a1a691822e, type: 3}
+  m_Name: Mob_141
+  m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeMobDefinition
+  id: arena-141
+  displayName: "Huy\u1EC1n Nham C\u1EF1 Th\xFA \u2014 PA K\u1EF3 L\xE2n"
+  poses:
+  - {fileID: -2009524501, guid: 35b4afd608db0e7f190e91e21f77b8ad, type: 3}
+  - {fileID: -4647554, guid: 35b4afd608db0e7f190e91e21f77b8ad, type: 3}
+  - {fileID: 1254168081, guid: 35b4afd608db0e7f190e91e21f77b8ad, type: 3}
+  - {fileID: 233966393, guid: 35b4afd608db0e7f190e91e21f77b8ad, type: 3}
+  - {fileID: 552727593, guid: 35b4afd608db0e7f190e91e21f77b8ad, type: 3}
+  - {fileID: 104433080, guid: 35b4afd608db0e7f190e91e21f77b8ad, type: 3}
+  - {fileID: -1680996614, guid: 35b4afd608db0e7f190e91e21f77b8ad, type: 3}
+  - {fileID: -2111316615, guid: 35b4afd608db0e7f190e91e21f77b8ad, type: 3}
+  - {fileID: 1345312421, guid: 35b4afd608db0e7f190e91e21f77b8ad, type: 3}
+  - {fileID: -276285373, guid: 35b4afd608db0e7f190e91e21f77b8ad, type: 3}
+  - {fileID: -1230835981, guid: 35b4afd608db0e7f190e91e21f77b8ad, type: 3}
+  - {fileID: 151621408, guid: 35b4afd608db0e7f190e91e21f77b8ad, type: 3}
+  - {fileID: -1823129299, guid: 35b4afd608db0e7f190e91e21f77b8ad, type: 3}
+  - {fileID: -1789610841, guid: 35b4afd608db0e7f190e91e21f77b8ad, type: 3}
+  idle: 000000000100000002000000
+  move: 030000000400000005000000
+  attack: 06000000060000000600000006000000070000000700000007000000070000000800000008000000080000000800000009000000090000000900000009000000
+  reaction: 13
+  level: 20
+  boss: 1
+  dummy: 0
+  projectile: 0
+  flying: 0
+  rangedBodies:
+  - {fileID: 2086258725, guid: 2a9262ce1c189a4468a9bf6d1ce7309c, type: 3}
+  - {fileID: 381372578, guid: 2a9262ce1c189a4468a9bf6d1ce7309c, type: 3}
+  - {fileID: -261647249, guid: 2a9262ce1c189a4468a9bf6d1ce7309c, type: 3}
+  - {fileID: -169317631, guid: 2a9262ce1c189a4468a9bf6d1ce7309c, type: 3}
+  - {fileID: -2022470116, guid: 2a9262ce1c189a4468a9bf6d1ce7309c, type: 3}
+  - {fileID: -1407353539, guid: 2a9262ce1c189a4468a9bf6d1ce7309c, type: 3}
+  - {fileID: 1348080210, guid: 2a9262ce1c189a4468a9bf6d1ce7309c, type: 3}
+  - {fileID: -1474436539, guid: 2a9262ce1c189a4468a9bf6d1ce7309c, type: 3}
+  - {fileID: -2094888092, guid: 2a9262ce1c189a4468a9bf6d1ce7309c, type: 3}
+  - {fileID: 1034214907, guid: 2a9262ce1c189a4468a9bf6d1ce7309c, type: 3}
+  - {fileID: -2084353948, guid: 2a9262ce1c189a4468a9bf6d1ce7309c, type: 3}
+  - {fileID: -1417445789, guid: 2a9262ce1c189a4468a9bf6d1ce7309c, type: 3}
+  - {fileID: 1030406165, guid: 2a9262ce1c189a4468a9bf6d1ce7309c, type: 3}
+  - {fileID: 2051547376, guid: 2a9262ce1c189a4468a9bf6d1ce7309c, type: 3}
+  targetEffects:
+  - {fileID: 764426673, guid: b9da857fe88e8aad59025ef874049148, type: 3}
+  - {fileID: 1437145438, guid: b9da857fe88e8aad59025ef874049148, type: 3}
+  - {fileID: 2110506836, guid: b9da857fe88e8aad59025ef874049148, type: 3}
+  - {fileID: -1683114836, guid: b9da857fe88e8aad59025ef874049148, type: 3}
+  - {fileID: -390878465, guid: b9da857fe88e8aad59025ef874049148, type: 3}
+  - {fileID: 298958688, guid: b9da857fe88e8aad59025ef874049148, type: 3}
+  - {fileID: -1706054407, guid: b9da857fe88e8aad59025ef874049148, type: 3}
+  - {fileID: 2007700614, guid: b9da857fe88e8aad59025ef874049148, type: 3}
+  - {fileID: 1894774817, guid: b9da857fe88e8aad59025ef874049148, type: 3}
+  - {fileID: 1183757187, guid: b9da857fe88e8aad59025ef874049148, type: 3}
+  - {fileID: -1089056180, guid: b9da857fe88e8aad59025ef874049148, type: 3}
+  - {fileID: -1294070973, guid: b9da857fe88e8aad59025ef874049148, type: 3}
+  - {fileID: -501915141, guid: b9da857fe88e8aad59025ef874049148, type: 3}
+  - {fileID: -27772497, guid: b9da857fe88e8aad59025ef874049148, type: 3}
+  visualScale: 1.15
+  effectOffsetX: -0.78125
+  sampleSeconds: 0.1
+  idleSeconds: 0.5
+  statusSize: {x: 2.625, y: 1.9583334}

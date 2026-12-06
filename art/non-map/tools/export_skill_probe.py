@@ -69,7 +69,14 @@ def main():
                     for place in places if has_pose else []:
                         image=fit.animation.weapon_image(place['image'],nso)
                         draws_for_outfit.append(dict(sprite=sprite(image),x=place['xy'][0],y=place['xy'][1],order=230 if place['role']=='weapon-action' else -1))
-                    outfits.append(dict(id=slug,draws=draws_for_outfit,hand=has_pose and any(p['image'] in fit.animation.REPAIRED_WEAPONS and p['role']=='weapon-action' for p in places)))
+                    hand=has_pose and any(p['image'] in fit.animation.REPAIRED_WEAPONS and p['role']=='weapon-action' for p in places)
+                    if paint==46 and has_pose and not draws_for_outfit:
+                        # Paint 46 supplies the flame blades but lacks a held sword. Reuse the fitted hilt.
+                        grip=fit.animation.WEAPON_HAND_SLOTS[244]
+                        x,y=(joint-offset for joint,offset in zip(rec['hands']['b'],grip))
+                        draws_for_outfit.append(dict(sprite=sprite(fit.animation.weapon_image(244,nso)),x=x,y=y,order=230))
+                        hand=bool(rec.get('weapon_hand_front_rect'))
+                    outfits.append(dict(id=slug,draws=draws_for_outfit,hand=hand))
                 profile[branch].append(dict(pose=pose,hasPose=has_pose,draws=draws,outfits=outfits))
             impacts=[i for i,f in enumerate(profile[branch]) if any(d['role']=='target-impact' for d in f['draws'])]
             assert impacts and min(impacts)==min(timing['impact_steps'])

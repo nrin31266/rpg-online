@@ -2,6 +2,8 @@
 
 Các số gắn BASELINE/TUNABLE là mốc thử, cần kiểm và hiệu chỉnh khi chơi thật.
 
+**Hiện trạng bản mẫu offline (2026-12):** Đã dựng đủ **8/8 map gọn từ `.bin` NSO** (`Vân Khê Thôn` #017 `70×15` đổi sảnh gỗ + NPC rải trái sông/dãy nhà/bậc thang, `Thanh Trúc Viện` #028 lật ngang nguyên vẹn `4↔5` + chèn 10 cột sân tập Đông + đệm 1 hàng đáy = `60×15` giữ trọn 2 hào nước/đèn đá, Phong Du & Diệp Lam cân đối hai bên trong sảnh nhà gỗ + 5 Bù Nhìn sân Đông, `Luận Võ Đài` #110 mở rộng `31×15` gỗ ấm/2 hàng đá xám — đấu trường trống, `Sương Hoa Nguyên` #004 nâng đáy `120×15` — 25 quái rải đều đủ tầng + ao thác lướt/lặn, `Trúc Ảnh Lâm` #135 `110×15` giữ cây tự nhiên + trúc dày — 24 quái tuyến dưới & tán cây, `Bạch Vân Nhai` #059 `60×15` cổng Đông tầng trên `6,00 u` — 25 quái gồm đủ 3 sàn treo & vách đá, `Xích Nham Cốc` #096 `51×15` — 22 quái sạch nham thạch, `Cổ Ấn Cấm Địa` #097 `30×31` đệm 1 hàng bedrock đáy để lộ trọn hồ dung nham `0,75..1,50 u` — 23 Đao Vệ ngoài phòng Boss + 1 Boss ở cầu đá `2,25 u`) cùng Sân Test Chính = **9 vùng**; đồng bộ atlas `tiles_padded.png` chống hở nét khi di chuyển, đáy nước `WaterBed`, collider bám chuẩn `TileMap.java` NSO (`OneWayTop`, `WallLeft`/`WallRight`, `Ceiling` từ `T_BOTTOM`), 4 Unity Tile Palette (`NsoAtlas1..4`), và mũi tên hướng dẫn chỉ trỏ NPC trong cùng map.
+
 **Hiện trạng thiết kế:** đã có hướng bố trí vùng chơi và mật độ quái; vị trí cụ thể cần thử trong game. [Linh Biến](#linh-bien) xuất hiện tự nhiên trong thế giới chung. [Q8](#q8-bounded-path) không bảo đảm thời gian chờ; [thông tin map](#map-population-info) giúp người chơi biết tình hình bãi quái.
 
 **Phạm vi:** Các vùng chơi, đường nối, địa hình, bãi quái, hành vi quái, Linh Biến và Boss.
@@ -39,7 +41,7 @@ Vẫn kiểm cấp, nhiệm vụ Completed và cờ mở vùng; Na Di Phù khôn
 | Vùng | Hình thái và mục đích |
 | --- | --- |
 | Vân Khê Thôn | Hub yên bình: NPC, mua thuốc, rèn đồ, rương và nghỉ; đường về đọc được từ mũi tên mép map. |
-| Thanh Trúc Viện | Khu nhập môn với ledge / drop-through và bãi Bù Nhìn; thao tác lớp học dùng NPC / terrain hiện có. |
+| Thanh Trúc Viện | Khu nhập môn với thềm / lối xuống ở mép và bãi Bù Nhìn; thao tác lớp học dùng NPC / terrain hiện có. |
 | Luận Võ Đài | Không gian tỷ thí 1v1, tách khỏi farm world bằng match membership. |
 | Sương Hoa Nguyên | Đồng thoáng, 1–2 tầng; thấy quái và lối thoát sớm, chưa ép gom đông. |
 | Trúc Ảnh Lâm | Rừng trúc, cầu và 2–3 tuyến cao độ; tập xoay bãi, nhảy / kite, lần theo vết ấn dưới cầu. |
@@ -80,7 +82,7 @@ Thế giới gồm **8 logical map roots** (Vân Khê Thôn, Thanh Trúc Viện,
 #### Thanh Trúc Viện — Huấn luyện nhập môn & Điện Nhập Phái
 - **Vai trò:** Khu vực bán an toàn dành riêng cho tập luyện kỹ năng cơ bản, thử nghiệm di chuyển và nghi thức chọn phái (Q2, Q3, Q6).
 - **Phân khu 3 khu vực cốt lõi:**
-  + *Tuyến Q2 (`HV_ObstacleCourse`):* Giữ stable `HV_Entrance`, `HV_JumpLedge`, `HV_DropLanding`; [Quest owner](quests-and-narrative.md#q2-journey) đã duyệt lấy Vải Bọc Chuôi tại `HV_Q2_SupplyRack`, tự nhặt rồi trả Lâm Bá. Route dùng bậc solid và [Stage-1/optional Stage-2 jump](combat-and-character.md#movement-direction), return rõ; one-way kết cấu là optional route, không bắt Q2 DropThrough. Exact coordinates/traversal count còn geometry PROBE; content approval không thay blockout/camera/pickup acceptance.
+  + *Tuyến Q2 (`HV_ObstacleCourse`):* Giữ stable `HV_Entrance`, `HV_JumpLedge`, `HV_DropLanding`; [Quest owner](quests-and-narrative.md#q2-journey) đã duyệt lấy Vải Bọc Chuôi tại `HV_Q2_SupplyRack`, tự nhặt rồi trả Lâm Bá. Route dùng bậc solid và [Stage-1/optional Stage-2 jump](combat-and-character.md#movement-direction), return rõ; one-way kết cấu là optional route. Exact coordinates/traversal count còn geometry PROBE; content approval không thay blockout/camera/pickup acceptance.
   + *Sân tập Bù Nhìn (`HV_DummyYard`):* Bãi đất bằng phẳng bố trí các cọc Bù Nhìn rơm độc lập theo [Q3 owner](quests-and-narrative.md#quests-story). **Năm placements đã duyệt: 3 sân chính + 2 khu phụ/ven tuyến đi**, cùng một Bù Nhìn/pool/lifecycle. Số placements giảm contention, không bảo đảm mọi N người có credit; không bắt Q3 chờ hồi sinh hoặc hạ bốn slot khác nhau.
   + *Khu vực Nhập Phái (`HV_ClassHall` / Điện Nhập Phái):* Khu vực riêng biệt cho hai phái với functional zoning rõ ràng; vị trí tả/hữu/Tây là đề xuất blockout tham khảo (tọa độ chính xác OPEN). Mentor Phong Du (Kiếm) và Mentor Diệp Lam (Cung) được bố trí bình đẳng, dễ thấy như nhau, khẳng định không đặt Kiếm Sĩ làm lựa chọn mặc định trước Cung Thủ.
 
@@ -105,7 +107,7 @@ Thế giới gồm **8 logical map roots** (Vân Khê Thôn, Thanh Trúc Viện,
   + *Tuyến cầu trên cao (Upper Bridge Route):* Kết cấu giàn ván mỏng (sàn one-way) vắt ngang giữa hai mỏm đá, nơi Huyền Nhãn Phong Lv 10 bay lơ lửng, tạo áp lực tấn công tầm cao (cụm `TA5`, `TA9`, `TA10`).
   + *Tuyến rừng trúc trung tâm (Mid Bamboo Forest):* Thềm đất ẩm ướt dưới tán trúc quanh trụ Trấn Ấn cổ bị nứt (`TA4_BrokenSeal`), nơi bầy Trúc Giáp Thú Lv 8 hung hãn mai phục (cụm `TA4` normal slots, cụm `TA6`, `TA7`, `TA8`).
   + *Tuyến ven suối trũng (Lower Stream Trail):* Ranh giới phía Tây còn sót lại các cụm Sương Lang Lv 4 (`TA1–TA3`).
-- **Vòng lặp cơ động:** Người chơi có thể đứng trên cầu gỗ bấm `↓` để nhảy xuyên sàn rơi xuống bãi trúc dưới chân, hoặc đi vòng qua bậc đá trực giao phía sau để leo ngược lên cầu, tạo nhịp cơ động tự nhiên khi thả diều quái.
+- **Vòng lặp cơ động:** Người chơi có thể đi qua mép cầu gỗ để xuống bãi trúc, hoặc đi vòng qua bậc đá trực giao phía sau để leo ngược lên cầu, tạo nhịp cơ động tự nhiên khi thả diều quái.
 
 #### Bạch Vân Nhai (Lv 8–13) — Vách đá thác nước & Đèo mây nhiều bậc cao độ
 - **Ý đồ không gian & Topology:** Bản đồ thẳng đứng và hiểm trở nhất; bố cục blockout tham khảo dùng khoảng **3 tầng thềm đá vững chắc (terrace solid, TUNABLE, không khóa số tầng)** ôm quanh ngọn thác nước đổ xuống vực.
@@ -139,15 +141,16 @@ Thế giới gồm **8 logical map roots** (Vân Khê Thôn, Thanh Trúc Viện,
 | --- | --- |
 | Đất/đá/thềm tự nhiên | Khối **Solid** có độ dày, fill kín, vách/đáy/bóng khép; không dải đất mỏng lơ lửng, không natural OneWay |
 | Mặt di chuyển | Chỉ ngang/đứng trực giao; không playable slope/ramp/triangle. Mái/cành/núi hậu cảnh được vẽ chéo nhưng không thay mặt chân/collider |
-| Structural OneWay | Chỉ ván/giàn tre/catwalk/ban công/sàn treo có dầm hoặc dây đỡ đọc rõ. `↓` DropThrough một tầng mỗi lần bấm; giữ nút không xuyên tiếp |
-| Di chuyển dọc | Jump (`↑`), Fall, DropThrough (`↓`); không ladder/rope/vine/climb, bám tường hay đu cột. Cầu thang là bậc trực giao hoặc decor |
+| Structural OneWay | Chỉ ván/giàn tre/catwalk/ban công/sàn treo có dầm hoặc dây đỡ đọc rõ. Nhảy lên từ dưới, đáp từ trên, xuống bằng mép sàn |
+| Di chuyển dọc | Jump (`↑`) và Fall ở mép; không ladder/rope/vine/climb, bám tường hay đu cột. Cầu thang là bậc trực giao hoặc decor |
 | Nước nông | Có đáy đất thật; chỉ chạm nước bằng chân khi lội mới giảm nhẹ tốc chạy (TUNABLE). Trên cầu/đang nhảy không chậm; không bơi/chết đuối/thủy động lực học |
 
-**Lối thông map:**
+**Lối thông map và đối tượng tương tác:**
 
-- `EdgeExit`: đi thủ công chạm vùng mép → chuyển map, có mũi tên + tên đích; không bấm tương tác, **không vòm cổng dịch chuyển**. Spawn đích nằm bên trong mép, ngoài trigger trả về để tránh ping-pong.
-- `SpecialGate`: admission/state riêng. Huyền Môn đọc committed restoration flags + Q11Completed access; interaction cuối hay tự phản ứng còn OPEN. Luận Võ Đài cần giao kèo thách đấu.
-- `SafeAnchor`: farm/combat có một điểm khôi phục cố định; Vân Khê Thôn/Thanh Trúc Viện dùng exact checkpoint hợp lệ hoặc anchor fallback. Short-resume trong grace giữ actor/vị trí runtime. Phiên mới theo [Online recovery](../02-technical/online-and-persistence.md#profile-authority); Arena không là recovery map. MapId invalid fallback Vân Khê Thôn, không hồi HP/MP miễn phí.
+- `EdgeExit`: đi thủ công chạm vùng mép hoặc kích hoạt tương tác trong phạm vi `≤ 2,0 u` → chuyển map, có mũi tên + tên đích; **không vòm cổng dịch chuyển**. Khi bị khóa theo cấp (`requiredMinLevel`) hoặc nhiệm vụ (`requiredCompletedQuestId`), bật phản hồi chặn (`bounce-back`) kèm lý do cụ thể. Spawn đích nằm bên trong mép, ngoài trigger trả về để tránh ping-pong.
+- `SpecialGate`: admission/state riêng kèm vật cản va chạm vật lý khi khóa (chặn đi qua và nhảy vượt) và phản hồi lý do chặn khi chưa đạt điều kiện. Huyền Môn đọc committed restoration flags + `Q11` Completed access; interaction cuối hay tự phản ứng còn OPEN. Luận Võ Đài cần giao kèo thách đấu.
+- `SafeAnchor`: farm/combat có một điểm khôi phục cố định (`≤ 2,0 u` khi kích hoạt gắn điểm hồi sinh / hồi phục an toàn trên khu vực hợp lệ); Vân Khê Thôn/Thanh Trúc Viện dùng exact checkpoint hợp lệ hoặc anchor fallback. Short-resume trong grace giữ actor/vị trí runtime. Phiên mới theo [Online recovery](../02-technical/online-and-persistence.md#profile-authority); Arena không là recovery map. MapId invalid fallback Vân Khê Thôn, không hồi HP/MP miễn phí.
+- `Chest` & `QuestProp`: phạm vi tương tác `≤ 2,0 u`. `Chest` lưu trạng thái mở một lần (`claimed`) — lần mở đầu trao Vàng/vật phẩm vào hành trang, các lần sau từ chối rõ lý do. `QuestProp` (ví dụ `HV_Q2_SupplyRack`, các điểm ấn `Q11`) chỉ kích hoạt khi nhân vật đang thực hiện đúng nhiệm vụ yêu cầu (`requiredActiveQuestId`).
 
 ---
 
@@ -262,13 +265,13 @@ Các ID cụm mới (`DS7+`, `TA7+`, `BV6+`, `XN7+`, `HT6+`) là các mã địn
 
 **One-way hiếm, chỉ cho cấu trúc hợp lý:** ván mỏng, giàn/catwalk, ban công nhẹ, sàn tạm hoặc sàn treo/tựa vách, có dây/dầm/cột/bracket đỡ rõ. Đất/đá tự nhiên không one-way. Solid phải dày/khép; one-way mỏng/có khoảng trống dưới; background/decor tương phản thấp và không giả mặt đứng được. Vật trông như cầu thang/sàn phải chơi được đúng hình hoặc đổi hình đủ rõ.
 
-DropThrough chỉ qua one-way đang đứng, không xuyên solid và không chain sàn khi giữ nút.
+Dòng sông đi được dùng rãnh nước nông trên đất có mặt đỡ. Dùng mố hoặc cột chống nối tới đáy cho cầu. Sàn một chiều cần lối xuống đi được qua mép.
 
-Kit công trình tái dùng cột, dầm, sàn, cầu, ban công, tường, mái, vòm/cổng và block step; landmark chỉ cần vài mặt collision sạch. Không procedural building, không polygon collider bám toàn silhouette. Mái làm route phải có mặt ngang/bậc riêng. **Không ladder, rope/vine/pole/wall climb, Climb action/state/animation.** Di chuyển vẫn Move/Jump/Fall/DropThrough; cầu thang là khối bậc trực giao hoặc decor rõ.
+Kit công trình tái dùng cột, dầm, sàn, cầu, ban công, tường, mái, vòm/cổng và block step; landmark chỉ cần vài mặt collision sạch. Không procedural building, không polygon collider bám toàn silhouette. Mái làm route phải có mặt ngang/bậc riêng. **Không ladder, rope/vine/pole/wall climb, Climb action/state/animation.** Di chuyển vẫn Move/Jump/Fall; cầu thang là khối bậc trực giao hoặc decor rõ.
 
 **HomeRegion / WalkRegion:** HomeRegion là vùng hoạt động gốc của cụm; WalkRegion/SurfaceId là địa hình quái được phép đi, có HomeSpan khi cần. Ground mob tuần tra trong vùng đã author, gặp mép không có nền nối thì quay đầu, không tự rơi/nhảy/drop hoặc tìm đường nhiều tầng. Hai bậc chỉ nối được với AI nếu có đường đất trực giao liên tục thật; route player phải jump/drop không tự là route quái.
 
-Passive aggro ưu tiên mục tiêu local có đường tiếp cận hoặc nằm trong vùng đánh xa hợp lệ. **Tuning sân thử do nhóm trưởng chốt2026-11-12:** Majo thu hẹp tự bắt mục tiêu quái đất về cùng nền và vùng home, interval3s để quan sát đàn; hostile hit/group wake vẫn cho đánh xa khi hợp lệ. Giá trị/bố trí và giới hạn local theo [room owner](../04-production/character-bamboo-probe.md#majo-combat-probe), chưa áp nhịp này thành balance production cho mọi identity.
+Passive aggro ưu tiên mục tiêu local có đường tiếp cận hoặc nằm trong vùng đánh xa hợp lệ. **Tuning mẫu gameplay chuẩn:** quái đất ưu tiên giữ cùng tầng/vùng home, đánh theo nhịp ổn định; hostile hit/group wake vẫn cho đánh xa khi hợp lệ. Giá trị/bố trí và giới hạn local theo [Mẫu gameplay chuẩn Unity](../04-production/gameplay-template.md), chưa áp cố định thành balance production cho mọi map về sau.
 
 Bị đánh ngoài passive aggro vẫn tạo threat/wake; báo động chỉ cùng SpawnGroup, không lan recursively sang group bên cạnh.
 
@@ -300,9 +303,9 @@ Chốt2026-11-13: quái đất ưu tiên tiếp cận vào melee khi cùng nền
 
 Boss giữ bộ chiêu riêng, 141/204 chỉ là hai phương án hình của một Boss.
 
-FlyingBox của Ong ~6 × 3 u là phạm vi bay, không phải độ cao lơ lửng cố định. Ong phải tiếp cận vào vùng cận chiến theo chiều dọc khi giao tranh, không treo mãi ngoài tầm Kiếm; thời gian bay/tiếp cận thử tại PHY-01/ART-01. Quái thường gốc dùng động tác ra đòn rồi phóng Linh Đạn dùng chung, chốt màu vàng, cấu hình scale/speed/trail; không đứng im phát đạn.
+FlyingBox của Ong ~6 × 3 u là phạm vi bay, không phải độ cao lơ lửng cố định. Ong phải tiếp cận vào vùng cận chiến theo chiều dọc khi giao tranh và không nhận đẩy lùi. Arena thử lao cắn từ một khoảng gần, leo lại độ cao rồi lơ lửng vỗ cánh khi đã vào vị trí chờ cú tiếp theo. Thời gian bay và tiếp cận thử tại PHY-01/ART-01. Quái thường gốc dùng động tác ra đòn rồi phóng Linh Đạn dùng chung, chốt màu vàng, cấu hình scale/speed/trail; không đứng im phát đạn.
 
-Các mẫu lấy từ Boss NSO làm quái thường (Đạo Tặc/Lực Sĩ/Đao Vệ) ưu tiên giữ động tác gốc và đặt impact tại người bị đánh, không bắt chèn projectile bay. Đây là hai cách trình bày cùng capability ranged, không hai resolver. Pose có thể reuse Attack cận chiến nếu anticipation→release→recovery rõ.
+Các mẫu lấy từ Boss NSO làm quái thường (Đạo Tặc/Lực Sĩ/Đao Vệ) giữ động tác gốc và đặt impact tại người bị đánh. Arena thêm một đốm sáng bay trước hit để báo hướng đòn. Đây là hai cách trình bày cùng capability ranged, không hai resolver. Pose có thể reuse Attack cận chiến nếu anticipation→release→recovery rõ.
 
 Sau thẩm Nấm53/Lực Sĩ203, đã chọn đạn vàng có dư ảnh tại vị trí cũ và duyệt reference gần/xa đủ roster ngày2026-11-07; Sói dùng đầu đạn lớn hơn Nấm/Trúc/Ong. Đạo Tặc/Lực Sĩ/Đao Vệ giữ thân tại chỗ, chuyển riêng mảnh attack VFX tới mục tiêu và bám người bị đánh trong phần hiệu ứng còn lại; không đặt lửa tại caster hoặc gây thêm damage theo hình. Hai phương án hình Boss có reference riêng, không đổi bộ chiêu Boss. Mẫu đạn trắng/xanh cũ đã loại; reference không thay nghiệm thu Unity.
 
@@ -344,13 +347,13 @@ Quái thường không tự hồi HP trong hoặc sau Return. Chỉ respawn đ�
 
 <a id="linh-bien"></a>
 
-**Linh Biến P0 — natural shared-world modifier trên normal slot:** dynamic roll `LinhBienChance = 0.05` (**5% TEST / TUNABLE**) chỉ tại spawn / respawn của mob **Lv 8+**, cap `MaxRandomActiveLinhBienPerMapId = 1`. Lv 1–7 không roll, không tiêu RNG rồi upgrade level; initial population dùng cùng arbitration. Return / root hide / reconnect không reroll.
+**Linh Biến P0 — natural shared-world modifier trên normal slot:** dynamic roll `LinhBienChance = 0.05` (**5% TEST / TUNABLE**) chỉ tại spawn / respawn của mob **Lv 8+**, cap `MaxRandomActiveLinhBienPerMapId = 1` theo dõi theo mẫu NSO (giảm số đang sống ngay khi chết và chỉ xét roll lại ở chu kỳ respawn kế tiếp; không đếm slot cố định của sân thử). Lv 1–7 không roll, không tiêu RNG rồi upgrade level; initial population dùng cùng arbitration. Return / root hide / reconnect không reroll.
 
 Khi chết, slot dùng deadline 25 s như normal; lần spawn sau mới xét variant.
 
 | Modifier | BASELINE / TUNABLE |
 | --- | --- |
-| Stat | HP × 5; ATK × 1,3; DEF / ACC / EVA / MoveSpeed giữ base |
+| Stat | HP × 5; ATK × 1,45 (đồng bộ playtest hiện hành); DEF / ACC / EVA / MoveSpeed giữ base |
 | Reward | EXP × 3; Gold × 3; physical loot theo Linh Biến profile các mục liên quan, không nhân EXP / Gold × 5 |
 | Visual / count | Same sprite / animation / AI / projectile / threat; scale ~1,20–1,30, aura / name / HP bar; chiếm một normal slot, không thêm mob identity / rig |
 
@@ -385,7 +388,7 @@ World mới Boss có sẵn; sống thì không spawn thêm; chết đặt nextSp
 | Địa Chấn | 1,50 × | 1,0 s | 6 s | Ground AoE, nhảy né |
 | Nham Thạch Rơi | 1,80 × | 1,2 s | 8 s | Ba vùng đất, đặt quanh tối đa ba vị trí người chơi hợp lệ; mỗi người chỉ chịu tối đa một vùng trong một lần tung |
 
-Boss chỉ bắt đầu **một action tại một thời điểm**: chọn kỹ năng đã hết hồi chiêu theo thứ tự Địa Chấn → Nham Thạch Rơi → Nham Trảo, nếu chưa có thì đánh thường. Hồi chiêu tính từ lúc bắt đầu action; vùng báo đòn đã phát không bị action mới chen vào. Ba vùng Nham Thạch Rơi không chồng hitbox gây double-hit; khi chỉ có một/hai mục tiêu, vẫn ba vùng tách nhau theo anchor quanh vị trí hợp lệ, không nhắm một người ba lần.
+Boss chỉ bắt đầu **một action tại một thời điểm**: ngoài tầm đánh/aggro Boss giữ nhịp tuần tra (`Idle/Patrol`); khi giao chiến xen kẽ nhịp đòn đánh thường `Basic` (`2` đòn giữa mỗi kỹ năng đặc biệt, TUNABLE) rồi chọn kỹ năng đã hết hồi chiêu theo thứ tự Địa Chấn → Nham Thạch Rơi → Nham Trảo, nếu chưa có thì đánh thường. Hồi chiêu tính từ lúc bắt đầu action; vùng báo đòn đã phát không bị action mới chen vào. Ba vùng Nham Thạch Rơi không chồng hitbox gây double-hit; khi chỉ có một/hai mục tiêu, vẫn ba vùng tách nhau theo anchor quanh vị trí hợp lệ, không nhắm một người ba lần.
 
 Cuồng Mạch đổi nhịp action **sau** action hiện tại;
 
@@ -416,9 +419,9 @@ Chết hủy lệnh chờ nhưng giữ focus hợp lệ để xem trận cùng f
 - *Dữ liệu lịch sử vs Kế hoạch hiện hành:* Mốc 28 cụm / 66 slots và khoảng cách tâm 18–20 u là seed lịch sử để đối chiếu prototype; kế hoạch authoring hiện hành đưa ra các khoảng ngân sách mục tiêu (14–20 ở Sương Hoa Nguyên, 20–28 ở Trúc Ảnh Lâm/Bạch Vân Nhai, 24–32 ở Xích Nham Cốc, 20–26 ở Cổ Ấn Cấm Địa). Các mã authored ID mới (`DS7+`, `TA7+`, `BV6+`, `XN7+`, `HT6+`) mở rộng số cụm mà không làm xáo trộn các Quest Anchor IDs gốc (`DS2`, `DS3–DS6`, `TA4`, `TA6`, `XN1–XN6`, `HT4–HT5`, `HT_BossLandmark`) cũng như các stable authored seed IDs (`TA5`, `BV1–BV5`, v.v.).
 
 **Phân tích thiết kế địa hình trực giao (Orthogonal Terrain Rationale):**
-- *Gameplay positions và terrain:* mặt trực giao giúp grounded/drop/WalkRegion/LoS queries dễ author và kiểm. Player damage theo [primary/propagation contract](combat-and-character.md#target-propagation), không Arc/Line VFX collider. Terrain không tự chứng minh deterministic networking; cùng definitions/clock/authority và probes mới chứng minh kết quả. Mob melee/Boss telegraph vẫn có vùng vị trí để né.
+- *Gameplay positions và terrain:* mặt trực giao giúp grounded/WalkRegion/LoS queries dễ author và kiểm. Player damage theo [primary/propagation contract](combat-and-character.md#target-propagation), không Arc/Line VFX collider. Terrain không tự chứng minh deterministic networking; cùng definitions/clock/authority và probes mới chứng minh kết quả. Mob melee/Boss telegraph vẫn có vùng vị trí để né.
 - *Bảo vệ tính toàn vẹn của AI quái vật:* Quái vật mặt đất (Sói, Nấm, Trúc Giáp Thú, Đạo Tặc, Lực Sĩ, Đao Vệ) không có logic leo trèo phức tạp. Nếu map có thang dây hay cơ chế leo (`ladder/climb`), người chơi chỉ cần đu trên thang hoặc đứng trên vách hẹp bắn tỉa quái bên dưới mà quái không thể phản ứng, biến toàn bộ bãi quái thành bia tập bắn vô dụng. Việc triệt tiêu thang leo và thay bằng các khối bậc nhảy trực giao (`stepped blocks`) giúp author các phép kiểm tra tiếp cận (`reachability evaluation`) rõ ràng; geometry thật vẫn phải kiểm để loại perch.
-- *Quy tắc sàn One-way khắt khe:* Đất đá tự nhiên không bao giờ là one-way platform để tránh cảm giác phi lý (đất đá không thể nhảy xuyên từ dưới lên). Sàn one-way chỉ dành cho kết cấu mỏng nhân tạo có trụ/dầm/dây treo (ván gỗ, giàn catwalk, ban công, sàn treo). Người chơi bấm `↓` (`DropThrough`) chỉ xuyên qua một tầng sàn, không xâu chuỗi nhiều sàn khi giữ nút.
+- *Quy tắc sàn One-way khắt khe:* Đất đá tự nhiên không bao giờ là one-way platform để tránh cảm giác phi lý (đất đá không thể nhảy xuyên từ dưới lên). Sàn one-way chỉ dành cho kết cấu mỏng nhân tạo có trụ/dầm/dây treo (ván gỗ, giàn catwalk, ban công, sàn treo). Người chơi nhảy từ dưới lên sàn và đi qua mép để xuống tầng thấp.
 - *Vùng nước nông (Shallow Water):* Lòng suối cạn có đáy đất thật, người chơi lội qua bị giảm tốc nhẹ khi chân chạm nước, nhưng khi đi trên cầu gỗ hoặc nhảy trên không thì giữ nguyên tốc độ. Không bổ sung cơ chế bơi lội hay đuối nước để tránh phình to phạm vi animation, trạng thái và vật lý.
 
 **Kiting hợp lệ vs Lỗi góc chết (Legitimate Kiting vs Safe Perch Exploit):**

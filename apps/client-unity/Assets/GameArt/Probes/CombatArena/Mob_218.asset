@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e6b9264c600230a6a45d9a1a691822e, type: 3}
+  m_Name: Mob_218
+  m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeMobDefinition
+  id: arena-218
+  displayName: "C\u1ED5 \u1EA4n \u0110ao V\u1EC7"
+  poses:
+  - {fileID: 1701984095, guid: 737b8b2db94cd3caab2157b3693ff7d8, type: 3}
+  - {fileID: 776339080, guid: 737b8b2db94cd3caab2157b3693ff7d8, type: 3}
+  - {fileID: -1921758785, guid: 737b8b2db94cd3caab2157b3693ff7d8, type: 3}
+  - {fileID: -1565754171, guid: 737b8b2db94cd3caab2157b3693ff7d8, type: 3}
+  - {fileID: -316192633, guid: 737b8b2db94cd3caab2157b3693ff7d8, type: 3}
+  - {fileID: -1770383087, guid: 737b8b2db94cd3caab2157b3693ff7d8, type: 3}
+  - {fileID: 1841784967, guid: 737b8b2db94cd3caab2157b3693ff7d8, type: 3}
+  - {fileID: -1781168671, guid: 737b8b2db94cd3caab2157b3693ff7d8, type: 3}
+  - {fileID: -932369220, guid: 737b8b2db94cd3caab2157b3693ff7d8, type: 3}
+  - {fileID: 723216214, guid: 737b8b2db94cd3caab2157b3693ff7d8, type: 3}
+  - {fileID: 1915554956, guid: 737b8b2db94cd3caab2157b3693ff7d8, type: 3}
+  - {fileID: 1089174162, guid: 737b8b2db94cd3caab2157b3693ff7d8, type: 3}
+  - {fileID: -2125365174, guid: 737b8b2db94cd3caab2157b3693ff7d8, type: 3}
+  - {fileID: -1541337157, guid: 737b8b2db94cd3caab2157b3693ff7d8, type: 3}
+  idle: 0000000001000000
+  move: 0200000002000000030000000300000004000000040000000300000003000000
+  attack: 05000000050000000500000005000000060000000600000006000000060000000700000007000000070000000700000008000000080000000800000008000000
+  reaction: 13
+  level: 20
+  boss: 0
+  dummy: 0
+  projectile: 0
+  flying: 0
+  rangedBodies:
+  - {fileID: 832043543, guid: 2a9884c48bc3d75bdbba1ccff5caa84b, type: 3}
+  - {fileID: -1654603557, guid: 2a9884c48bc3d75bdbba1ccff5caa84b, type: 3}
+  - {fileID: 462532809, guid: 2a9884c48bc3d75bdbba1ccff5caa84b, type: 3}
+  - {fileID: 1475673980, guid: 2a9884c48bc3d75bdbba1ccff5caa84b, type: 3}
+  - {fileID: 2058680559, guid: 2a9884c48bc3d75bdbba1ccff5caa84b, type: 3}
+  - {fileID: -196562460, guid: 2a9884c48bc3d75bdbba1ccff5caa84b, type: 3}
+  - {fileID: -1642929406, guid: 2a9884c48bc3d75bdbba1ccff5caa84b, type: 3}
+  - {fileID: 2022192102, guid: 2a9884c48bc3d75bdbba1ccff5caa84b, type: 3}
+  - {fileID: 1363135574, guid: 2a9884c48bc3d75bdbba1ccff5caa84b, type: 3}
+  - {fileID: 563747924, guid: 2a9884c48bc3d75bdbba1ccff5caa84b, type: 3}
+  - {fileID: 280950202, guid: 2a9884c48bc3d75bdbba1ccff5caa84b, type: 3}
+  - {fileID: 1299887683, guid: 2a9884c48bc3d75bdbba1ccff5caa84b, type: 3}
+  - {fileID: 879096532, guid: 2a9884c48bc3d75bdbba1ccff5caa84b, type: 3}
+  - {fileID: -650960097, guid: 2a9884c48bc3d75bdbba1ccff5caa84b, type: 3}
+  targetEffects:
+  - {fileID: -22966500, guid: c864e04c8f7b09155ac8eca8fcc95706, type: 3}
+  - {fileID: -961758829, guid: c864e04c8f7b09155ac8eca8fcc95706, type: 3}
+  - {fileID: 849657687, guid: c864e04c8f7b09155ac8eca8fcc95706, type: 3}
+  - {fileID: 452234262, guid: c864e04c8f7b09155ac8eca8fcc95706, type: 3}
+  - {fileID: -438459279, guid: c864e04c8f7b09155ac8eca8fcc95706, type: 3}
+  - {fileID: 709723523, guid: c864e04c8f7b09155ac8eca8fcc95706, type: 3}
+  - {fileID: -268665821, guid: c864e04c8f7b09155ac8eca8fcc95706, type: 3}
+  - {fileID: -44105845, guid: c864e04c8f7b09155ac8eca8fcc95706, type: 3}
+  - {fileID: 461125581, guid: c864e04c8f7b09155ac8eca8fcc95706, type: 3}
+  - {fileID: 360238792, guid: c864e04c8f7b09155ac8eca8fcc95706, type: 3}
+  - {fileID: -1986536517, guid: c864e04c8f7b09155ac8eca8fcc95706, type: 3}
+  - {fileID: 667856434, guid: c864e04c8f7b09155ac8eca8fcc95706, type: 3}
+  - {fileID: 1933647249, guid: c864e04c8f7b09155ac8eca8fcc95706, type: 3}
+  - {fileID: 2125406611, guid: c864e04c8f7b09155ac8eca8fcc95706, type: 3}
+  visualScale: 0.8
+  effectOffsetX: -1.5
+  sampleSeconds: 0.1
+  idleSeconds: 0.5
+  statusSize: {x: 4.0625, y: 2.21875}

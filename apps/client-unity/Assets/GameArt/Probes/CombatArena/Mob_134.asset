@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e6b9264c600230a6a45d9a1a691822e, type: 3}
+  m_Name: Mob_134
+  m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeMobDefinition
+  id: arena-134
+  displayName: "Huy\u1EC1n Nh\xE3n Phong"
+  poses:
+  - {fileID: 1594652042, guid: 4376c1bc0b556b7daa8aa401e127a275, type: 3}
+  - {fileID: 428144362, guid: 4376c1bc0b556b7daa8aa401e127a275, type: 3}
+  - {fileID: -1370946048, guid: 4376c1bc0b556b7daa8aa401e127a275, type: 3}
+  - {fileID: -958821315, guid: 4376c1bc0b556b7daa8aa401e127a275, type: 3}
+  idle: 01000000010000000000000000000000
+  move: 01000000010000000000000000000000
+  attack: 02000000
+  reaction: 3
+  level: 10
+  boss: 0
+  dummy: 0
+  projectile: 1
+  flying: 1
+  rangedBodies: []
+  targetEffects: []
+  visualScale: 1
+  effectOffsetX: -1.5
+  sampleSeconds: 0.1
+  idleSeconds: 0.5
+  statusSize: {x: 1.03125, y: 0.7083333}

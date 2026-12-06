@@ -1,0 +1,108 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96fe4d93f599b481a9630a12506ddc72, type: 3}
+  m_Name: BambooProbeCombat
+  m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeCombatDefinition
+  player:
+    id: "Player \xB7 fixture"
+    level: 0
+    hp: 250
+    attack: 45
+    defense: 12
+    accuracy: 100
+    evasion: 30
+    speed: 0
+    melee: 0
+    ranged: 0
+    interval: 0
+    rangedHit: 0.3
+  wolf:
+    id: "S\u01B0\u01A1ng Lang"
+    level: 4
+    hp: 107
+    attack: 13
+    defense: 5
+    accuracy: 76
+    evasion: 28
+    speed: 2.4
+    melee: 1
+    ranged: 6.2
+    interval: 3
+    rangedHit: 0.4
+  bandit:
+    id: "\u0110o\u1EA1t M\u1EA1ch T\u1EB7c"
+    level: 13
+    hp: 704
+    attack: 36
+    defense: 12
+    accuracy: 112
+    evasion: 46
+    speed: 2.2
+    melee: 1.2
+    ranged: 6.2
+    interval: 3
+    rangedHit: 0.3
+  playerRange: 1.2
+  playerCooldown: 0.7
+  playerHit: 0.1
+  playerLock: 0.32
+  mobHit: 0.3
+  mobLock: 0.8
+  respawn: 25
+  detect: 6
+  leash: 12
+  projectile:
+  - {fileID: -391829712, guid: d3cdfc1b2a0df0104960e913e0234d37, type: 3}
+  - {fileID: 235251452, guid: d3cdfc1b2a0df0104960e913e0234d37, type: 3}
+  - {fileID: -1935811456, guid: d3cdfc1b2a0df0104960e913e0234d37, type: 3}
+  - {fileID: 1914765830, guid: d3cdfc1b2a0df0104960e913e0234d37, type: 3}
+  hitSplash:
+  - {fileID: -558223026, guid: b09ae4f853e4f86ef8963bfd46257130, type: 3}
+  - {fileID: -1162063793, guid: b09ae4f853e4f86ef8963bfd46257130, type: 3}
+  - {fileID: 17545159, guid: b09ae4f853e4f86ef8963bfd46257130, type: 3}
+  swordImpact:
+  - {fileID: 21300000, guid: 2facf3ca2eae8a920a3ad253cb9b05be, type: 3}
+  - {fileID: 21300000, guid: 0ff97a280b7af28f2a5c6baa64f89d21, type: 3}
+  shadow: {fileID: 21300000, guid: cf5abe9f212a9856db042312d02bf089, type: 3}
+  critIcon: {fileID: 21300000, guid: 79b733678261ae81093b2d979e5eefd3, type: 3}
+  freeze: {fileID: 21300000, guid: a4f5f5ecd4b2acec988b1368c9c79ef3, type: 3}
+  burn:
+  - {fileID: 21300000, guid: 03fe7bfe6f9c63ca298adf1366180d61, type: 3}
+  - {fileID: 21300000, guid: 2bdf16f99c3f7c4afbcdd24a315a7958, type: 3}
+  - {fileID: 21300000, guid: 0f43e058dfedbb7ef9b67890f2fe9e74, type: 3}
+  - {fileID: 21300000, guid: e0cbb840c0579a4d0b322c5b188ec82a, type: 3}
+  linhOrnament:
+  - {fileID: 21300000, guid: d25aa5eff12575b80af02eded3a11de9, type: 3}
+  - {fileID: 21300000, guid: 32e44400c47187e33aee4ebd54972e87, type: 3}
+  - {fileID: 21300000, guid: a20b78ceae3f30eeeb26245f2c25ea57, type: 3}
+  - {fileID: 21300000, guid: 310431b2e864e393286cc0082e77facf, type: 3}
+  rangedSpark:
+  - {fileID: 21300000, guid: 46cf366899fe14dc68ed2defa9df01de, type: 3}
+  - {fileID: 21300000, guid: 121c416090a46670c9c7fc6022896585, type: 3}
+  - {fileID: 21300000, guid: 751768e3f0f84b754a9ac8c63585e3ca, type: 3}
+  - {fileID: 21300000, guid: 60d8cd352b0a9b18598fd76424c07f52, type: 3}
+  reviveRing:
+  - {fileID: 2938748682056999525, guid: 419c8a6f59c49407b81d9403daf1af36, type: 3}
+  - {fileID: -6812580625417882722, guid: 419c8a6f59c49407b81d9403daf1af36, type: 3}
+  - {fileID: -5154235870419522773, guid: 419c8a6f59c49407b81d9403daf1af36, type: 3}
+  - {fileID: 7368748457468641985, guid: 419c8a6f59c49407b81d9403daf1af36, type: 3}
+  - {fileID: 5243872233413742996, guid: 419c8a6f59c49407b81d9403daf1af36, type: 3}
+  - {fileID: 144664843201357595, guid: 419c8a6f59c49407b81d9403daf1af36, type: 3}
+  - {fileID: -3151211383766552658, guid: 419c8a6f59c49407b81d9403daf1af36, type: 3}
+  - {fileID: 7286091253683794615, guid: 419c8a6f59c49407b81d9403daf1af36, type: 3}
+  reviveSparkles:
+  - {fileID: -564072374025371063, guid: faa9aa3dba94db9ee9c1207942e76b42, type: 3}
+  - {fileID: 8992337503350485464, guid: faa9aa3dba94db9ee9c1207942e76b42, type: 3}
+  - {fileID: 3305302756573727694, guid: faa9aa3dba94db9ee9c1207942e76b42, type: 3}
+  - {fileID: 4869947048652116088, guid: faa9aa3dba94db9ee9c1207942e76b42, type: 3}
+  - {fileID: 6263415063578126384, guid: faa9aa3dba94db9ee9c1207942e76b42, type: 3}
+  - {fileID: -1429080765211859111, guid: faa9aa3dba94db9ee9c1207942e76b42, type: 3}

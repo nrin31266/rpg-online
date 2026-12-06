@@ -1,0 +1,22 @@
+{
+  "name": "HuyenLo.Gameplay.Domain.Tests",
+  "rootNamespace": "HuyenLo.Gameplay.Domain.Tests",
+  "references": [
+    "HuyenLo.Gameplay.Domain",
+    "HuyenLo.Gameplay"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

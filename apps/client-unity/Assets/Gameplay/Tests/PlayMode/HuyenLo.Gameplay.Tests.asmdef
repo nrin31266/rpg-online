@@ -1,0 +1,6 @@
+{
+  "name": "HuyenLo.Gameplay.Tests",
+  "references": ["HuyenLo.Gameplay", "HuyenLo.Gameplay.Domain", "Unity.InputSystem", "Unity.Cinemachine", "UnityEngine.UI", "Unity.TextMeshPro"],
+  "optionalUnityReferences": ["TestAssemblies"],
+  "autoReferenced": false
+}

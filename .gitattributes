@@ -5,10 +5,10 @@
 *.sh text eol=lf
 *.yml text eol=lf
 *.yaml text eol=lf
-*.meta text eol=lf
-*.unity text eol=lf
-*.prefab text eol=lf
-*.asset text eol=lf
+*.meta text eol=lf whitespace=-trailing-space
+*.unity text eol=lf whitespace=-trailing-space
+*.prefab text eol=lf whitespace=-trailing-space
+*.asset text eol=lf whitespace=-trailing-space
 .githooks/* text eol=lf
 
 # Editable art and media; Unity YAML and .meta must remain normal text in Git.

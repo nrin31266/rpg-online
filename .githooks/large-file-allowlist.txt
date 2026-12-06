@@ -3,12 +3,13 @@ Assets/**/Art/**
 Assets/**/Fonts/**
 # Unity's Lit 2D template embeds its preview texture in this source asset.
 apps/client-unity/Assets/Settings/Lit2DSceneTemplate.scenetemplate
+# TextMesh Pro Essential Resources embed the stock SDF atlas in this asset.
+apps/client-unity/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset
 # Explicit exemptions apply only to size, never forbidden extensions.
 # Selected UI assets, source excerpts and per-frame verification metadata.
 art-source/references/nso/ui/manifest.json
-# Authored full-map tilemap scenes for the local movement/combat probes.
-apps/client-unity/Assets/Probes/CharacterBamboo/CharacterBambooMovement.unity
-apps/client-unity/Assets/Probes/CharacterBamboo/CharacterMajoCombat.unity
+# Authored tilemap scene for the Gameplay template.
+apps/client-unity/Assets/Gameplay/Scenes/CombatArena.unity
 # Approved map layout data required to rebuild the eight-map artwork milestone.
 art/maps/truc-anh-lam/layout.json
 art/maps/bach-van-nhai/layout.json

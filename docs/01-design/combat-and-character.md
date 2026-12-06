@@ -37,7 +37,7 @@ Lv 1–2 học nói chuyện và di chuyển. Q3 trao Khuyết Nhận Kiếm đ�
 | 9 | 1.380 | 3.770 | 19 | 9.000 | 44.100 |
 | 10 | 1.750 | 5.150 | 20 | MAX | **53.100** |
 
-Sau phần hướng dẫn, săn quái là nguồn EXP, Vàng, đá, trang bị và nguyên liệu chính. Nhiệm vụ dẫn đường, dạy cách chơi, kể chuyện và mở nội dung. EXP quái xem [World](world-and-content.md); thưởng và bù EXP xem [Nhiệm vụ](quests-and-narrative.md). Giữ đường EXP hiện tại để đo ảnh hưởng của HP và thời gian hồi sinh; chỉ hiệu chỉnh QUEST-03 sau khi thử trọn hành trình.
+Sau phần hướng dẫn, săn quái là nguồn EXP, Vàng, đá, trang bị và nguyên liệu chính. Nhiệm vụ dẫn đường, dạy cách chơi, kể chuyện và mở nội dung. Công thức EXP cơ bản theo cấp quái: `round(10 + 2,5 × L + 0,12 × L²)` (Bù Nhìn luôn trả `0` EXP; ngưỡng cắt chênh cấp chuẩn NSO `|PlayerLevel − MobLevel| > 10 → 0 EXP`; nhân `×3` với Linh Biến và `×6` với Boss Thế Giới; xem thêm bảng quái tại [World](world-and-content.md) và thưởng bù EXP tại [Nhiệm vụ](quests-and-narrative.md)). Giữ đường EXP hiện tại để đo ảnh hưởng của HP và thời gian hồi sinh; chỉ hiệu chỉnh QUEST-03 sau khi thử trọn hành trình.
 
 Ở Lv 20, `CurrentEXP = 0`; không tích EXP ẩn hoặc lên Lv 21, nhưng vẫn nhận phần thưởng khác. Hồ sơ dựng sẵn dùng để trình diễn; `DebugExpMultiplier = 10` chỉ dành cho công cụ phát triển và phải về 1 trong bản phát hành/demo.
 
@@ -58,7 +58,7 @@ Khi C=5, HP nền Cung tại Lv 5/10/17/20 là 160/200/256/280. Công thức nà
 | ACC | 60 + 4 × (L−1) | AGI +6 |
 | EVA | 20 + 2 × (L−1) | AGI +6 |
 | SkillDamageBonus | 1 | INT +0,35%, chỉ direct skill, không basic Tân Lữ / DoT |
-| MoveSpeedMultiplier | 1 | AGI +0,05%; cộng thêm tốc chạy cố định từ Giày (các mục liên quan) |
+| MoveSpeedMultiplier | 1 | AGI +0,05%; cộng thêm tốc chạy cố định từ Giáp (các mục liên quan) |
 
 Bốn thuộc tính hiển thị: **Công Lực (STR), Sinh Lực (VIT), Linh Lực (INT), Thân Pháp (AGI)**. STR tăng sát thương trực tiếp; VIT tăng khả năng sống sót; INT tăng MP và sát thương kỹ năng; AGI tăng chính xác/né tránh, kèm một phần tốc chạy. CritChance nền **5% cho mọi class/Tân Lữ + gear**, CritMultiplier 1,5; nội tại không cộng Crit ngầm.
 
@@ -68,7 +68,7 @@ Bảng gear và ATK quái đã đối chiếu lại với HP/MP theo cấp; play
 
 **Khi MaxHP/MaxMP thay đổi** do gear/cộng hoặc tẩy điểm: giữ HP/MP hiện có rồi clamp không vượt Max mới; không tự hồi theo tỷ lệ, không revive qua equip/reset. Hồi đầy vẫn qua nghỉ/hồi sinh đã quy định.
 
-Tẩy Mạch Phù mua tại Mộc An theo [giá/stock Items owner](items-and-economy.md#gear-economy); hoàn điểm về unspent, giữ class / level / gear / quest / learned skills. Reset Lv 5 một lần miễn phí. Evidence profiles và sustain ở [Kiểm thử và cân bằng](../04-production/playtest-and-balance.md#character-evidence).
+Tẩy Mạch Phù mua tại Mộc An theo [giá/stock Items owner](items-and-economy.md#gear-economy); hoàn điểm về unspent, giữ class / level / gear / quest / learned skills. Ở Lv 2–4, hệ thống tự cộng `+2 STR / +2 VIT / +1 INT` mỗi cấp (từ Lv 5+ cấp `+5` điểm tự do mỗi cấp); **reset thuộc tính miễn phí một lần tại Lv 5** kích hoạt tự động đúng thời điểm xác nhận nhập phái (hoàn lại trọn `20` điểm tự do tại Lv 5 hoặc `5 × (L − 1)` nếu nhập phái muộn ở Lv 6+). Evidence profiles và sustain ở [Kiểm thử và cân bằng](../04-production/playtest-and-balance.md#character-evidence).
 
 ---
 
@@ -122,7 +122,7 @@ Bốn icon tái dùng motif của phái.
 
 Bí kíp được cấp một lần theo đúng phái, mỗi chồng 1 cuốn và gắn với nhiệm vụ. Có thể cất trong rương của cùng nhân vật; muốn học phải đưa vào túi. Không bán, rơi hoặc giao dịch bí kíp.
 
-Chỉ học khi còn sống, đang rảnh và không có lệnh thi triển chờ. Máy chủ kiểm phái, cấp và kỹ năng học trước; sau đó tiêu sách và ghi đã học theo SkillId trong cùng giao dịch. Yêu cầu gửi lại hoặc học chiêu đã biết bị từ chối mà không tiêu sách. **Bí kíp không có hồi chiêu**; cờ đã học và biên nhận cấp/học ngăn xử lý trùng.
+Chỉ học khi còn sống (`!isDead`), đang rảnh và không có lệnh thi triển chờ. Máy chủ/session kiểm đủ 4 điều kiện trước khi tiêu sách: (1) đúng phái (`PlayerClass`), (2) đủ cấp yêu cầu của kỹ năng, (3) đã học chiêu nhập môn S1 nếu học S2 hoặc S3 (S3 không bắt buộc đã học S2), và (4) chưa mở khóa trước đó trong bitmask `SkillUnlockedMask`. Chỉ khi tất cả hợp lệ mới tiêu 1 cuốn bí kíp và ghi đã học theo `SkillId` trong cùng giao dịch. Yêu cầu gửi lại hoặc học chiêu đã biết bị từ chối mà không tiêu sách. **Bí kíp không có hồi chiêu**; cờ đã học và biên nhận cấp/học ngăn xử lý trùng.
 
 Hồi chiêu thuộc kỹ năng, không thuộc cuốn sách hay vị trí ô chọn. Học chiêu mới hoặc đổi ô không đặt lại hồi chiêu cũ; đòn đang thực hiện giữ dữ liệu đã chụp lúc bắt đầu.
 
@@ -132,18 +132,18 @@ Lv 10 có book chưa học vẫn nhập môn, tiến cảnh feedback ngắn khi 
 
 ## Bộ kỹ năng — BASELINE / TUNABLE
 
-Tên hiển thị dưới đây dùng chung cho bảng kỹ năng, tooltip và VFX binding. Thanh Phong/Linh Vũ là S1 nhập môn, Phần Viêm/Tam Tinh là S2 tiến cảnh, Thiên Cương/Huyền Băng là S3 đại chiêu; giữ SkillId và toàn bộ cơ chế. Tên bí kíp theo danh mục phía trên; Phần Viêm Kiếm Phổ mở Phần Viêm Trảm. Tam Tinh là ba hit logic trong một lần nhả dây, không ba lần bắn liên tiếp; tên võ học không thêm hiệu ứng hoặc thực thể triệu hồi.
+Tên hiển thị dưới đây dùng chung cho bảng kỹ năng, tooltip và VFX binding. Thanh Phong/Linh Vũ là S1 nhập môn, Phần Viêm/Tam Tinh là S2 tiến cảnh, Thiên Cương/Huyền Băng là S3 đại chiêu; giữ SkillId và toàn bộ cơ chế. Tên bí kíp theo danh mục phía trên; Phần Viêm Kiếm Phổ mở Phần Viêm Trảm. Tam Tinh là ba hit logic trong một lần nhả dây: chỉ một tên bay tới primary rồi hiện tia lan từ primary tới các mục tiêu nhận hit, không chia ba tên bay riêng; tên võ học không thêm hiệu ứng hoặc thực thể triệu hồi.
 
 | Class / profile | Lv / manual | Primary / propagation | Power | Max | MP / CD | Status |
 | --- | --- | --- | --- | ---: | --- | --- |
-| Thanh Phong Trảm | 5 / Q6 | Cận chiến, một mục tiêu, 1,7 u | 1,20 × | 1 | 2 / 0,60 s | Không |
-| Phần Viêm Trảm | 10 / Q8 | Primary cận chiến 1,7 u + secondary gần primary; bounds ở contract dưới | 1,35 × / mục tiêu | 3 | 3 / 0,90 s | Bỏng 4% |
-| Thiên Cương Kiếm Khí | 17 / Q11 | Primary cast range 5,5 u + secondary gần primary; primary-first falloff | 2,80 / 2,60 / 2,40 / 2,20 / 2,00 × | 5 | 16 / 6 s | Bỏng 70% |
-| Linh Vũ Tiễn | 5 / Q6 | Một mục tiêu logic, 6,5 u; một tên hình ảnh | 1,15 × | 1 | 2 / 0,60 s | Không |
-| Tam Tinh Tiễn | 10 / Q8 | Spread logic 6,5 u, ba hit | 0,70 / 0,60 / 0,50 × / tên | 3 hit indices; tối đa 3 target, cho phép trùng target | 3 / 0,90 s | Băng Hàn: 2% Normal / 1% Linh; 2% Boss / PvP |
-| Huyền Băng Tiễn | 17 / Q11 | Mục tiêu chính 6,5 u + nổ bán kính 2 u | 2,80 × chính; 1,60 × phụ | 1 + 4 | 16 / 6 s | Băng Hàn: 45% Normal / 30% Linh; 100% Boss / PvP |
+| Thanh Phong Trảm | 5 / Q6 | Cận chiến, một mục tiêu, 1,55 u | 1,20 × | 1 | 2 / 0,60 s | Không |
+| Phần Viêm Trảm | 10 / Q8 | Primary cận chiến 1,7 u + secondary gần primary; bounds ở contract dưới | 1,35 × / mục tiêu | 3 | 3 / 0,60 s | Bỏng 4% |
+| Thiên Cương Kiếm Khí | 17 / Q11 | Cận chiến: primary 1,85 u + secondary gần primary; primary-first falloff | 2,80 / 2,60 / 2,40 / 2,20 / 2,00 × | 5 | 16 / 0,90 s | Bỏng 70% |
+| Linh Vũ Tiễn | 5 / Q6 | Một mục tiêu logic, 5,70 u; một tên hình ảnh | 1,15 × | 1 | 2 / 0,60 s | Không |
+| Tam Tinh Tiễn | 10 / Q8 | Spread logic 5,40 u, ba hit | 0,70 / 0,60 / 0,50 × / tên | 3 hit indices; tối đa 3 target, cho phép trùng target | 3 / 0,60 s | Băng Hàn: 5% Normal / 3% Linh; 2% Boss / PvP |
+| Huyền Băng Tiễn | 17 / Q11 | Mục tiêu chính 5,60 u + nổ quanh đích chính theo vùng lan của Arena | 2,80 × chính; 1,60 × phụ | 1 + 4 | 16 / 0,90 s | Băng Hàn: 55% Normal / 40% Linh; 100% Boss / PvP |
 
-Tầm đánh trong skill profiles là tầm thực, không cộng thêm nội tại. Phần Viêm Trảm có cùng Bỏng 4% ở mọi level từ Lv 10; Thiên Cương Kiếm Khí dùng cùng effect với 70% chance. Nội tại Lv 13 chỉ nhân sát thương trực tiếp khi đúng cự ly.
+Tầm đánh trong skill profiles là tầm thực, không cộng thêm nội tại. Chốt2026-11-30: cả ba kỹ năng Kiếm đều áp sát; S3 không có primary range xa5,5u. Các kỹ năng lan theo vùng chung ở [quy tắc lan](#target-propagation). Cung dùng bán kính theo từng chiêu trong bảng, đối xứng lên/xuống, không thêm trần độ cao3u; vẫn bị tường solid chặn. Mặt nền one-way mỏng không chặn đường ngắm hai phía. Phần Viêm Trảm có cùng Bỏng 4% ở mọi level từ Lv 10; Thiên Cương Kiếm Khí dùng cùng effect với 70% chance. Nội tại Lv 13 chỉ nhân sát thương trực tiếp khi đúng cự ly. **Đã chốt tốc độ & hồi chiêu skill chính thức:** Tân Lữ `0,70 s`, S1 `0,60 s`, S2 `0,60 s`, S3 `0,90 s` (`SkillCooldown(0..6) = {0.7, 0.6, 0.6, 0.9, 0.6, 0.6, 0.9}`), dùng làm thông số thực thống nhất ở cả Sân Test lẫn Gameplay Mock/Offline.
 
 <a id="focus-input"></a>
 
@@ -156,22 +156,28 @@ Tầm đánh trong skill profiles là tầm thực, không cộng thêm nội t�
 | Thao tác / trạng thái | Luật chọn và giữ mục tiêu |
 | --- | --- |
 | NONE + `PrimaryAction` (combat branch) | Xét kỹ năng đang chọn; ưu tiên mục tiêu cục bộ đánh được ngay, rồi mục tiêu tới được bằng tiếp cận ngang có giới hạn. Không quét toàn map hoặc chọn melee khác tầng không tới được. |
-| AUTO | Giữ mục tiêu đang hợp lệ; quái khác gần hơn không tự chiếm focus. Khi mục tiêu invalid, resolver chọn combat candidate hợp lệ ngay theo Runtime; không tự cast. |
-| Click quái | Ghim EXPLICIT đúng ID/đời quái đã chọn; click không đánh. Xa, khác tầng hoặc bị địa hình chắn vẫn giữ focus trong retention range; Execute có thể từ chối nhưng không đổi đích. |
-| Tab / Shift+Tab ngoài UI | Đổi EXPLICIT trong tập mục tiêu chiến đấu cục bộ (`local combat set`), không cycle toàn map. Ưu tiên cùng SpawnGroup → cùng mặt/vùng đi được → cụm lân cận có liên quan, nhìn thấy/cục bộ → ứng viên cục bộ khác. Thứ tự ổn định theo nhóm/mặt và ID, không sort lại theo nearest mỗi frame; chi tiết còn TUNABLE. |
+| AUTO | Giữ mục tiêu còn đánh hoặc tiếp cận được. Khi đích cũ rời vùng tìm của chiêu và có ứng viên khác, resolver chuyển AUTO lúc rảnh. Quái gần hơn không tự chiếm một đích còn dùng được. |
+| Click quái | Ghim EXPLICIT đúng ID/đời quái đã chọn. Click lần nữa lên con đang ghim trả nó về AUTO. Click chỉ chọn mục tiêu. Xa, khác tầng hoặc bị địa hình chắn vẫn giữ focus trong retention range; Execute có thể từ chối nhưng không đổi đích. |
+| Tab / Shift+Tab ngoài UI | Đổi EXPLICIT trong tập mục tiêu chiến đấu cục bộ (`local combat set`), không cycle toàn map. Nếu có đích khác đánh hoặc tiếp cận được, cycle trong tập dùng được. Khi không có, vẫn cho duyệt các đích cục bộ. Ưu tiên cùng mặt/vùng đi được và giữ thứ tự liên tiếp trong mỗi SpawnGroup. Thứ tự ổn định theo nhóm/mặt và ID, không sort lại theo nearest mỗi frame; chi tiết còn TUNABLE. |
 | RETAIN | Giữ đúng ID, life/generation (đời instance) và MapId; range reject không đổi target để cứu cast. Returning target có thể còn focus; Execute có thể từ chối `TargetReturning` nếu policy bản thử không cho đánh trong Return. Quyền đánh chính xác còn OPEN/TUNABLE. |
 | Player chết | **Không tự clear CombatFocus.** Hủy lệnh chờ, buffer và tiếp cận; khóa combat input. Nếu target còn sống, đúng đời/MapId và trong retention range, marker/HUD vẫn hiện current/max HP và cập nhật khi người khác đánh. |
 | Target chết/despawn/đổi đời, MapId không hợp lệ, vượt retention, Esc clear hoặc chọn đích khác | Xóa hoặc thay focus theo thao tác. Quái hồi sinh tại cùng SpawnSlot không kế thừa focus đời cũ. Rời/chuyển map làm MapId cũ không hợp lệ. |
+
+Trong Arena, mất đích EXPLICIT dừng tự đánh và bỏ ghim. Nếu nguyên nhân là ra quá 12u, chọn ngay ứng viên cục bộ dưới chế độ AUTO nếu có, kể cả ứng viên đã được dò trước đó. Việc chuyển focus không tạo đòn mới. Tự đánh tại chỗ lấy mục tiêu đang thực thi được, tự đánh tiếp cận cũng có thể xét đường ngang hợp lệ. Cả hai giữ đích EXPLICIT cho tới khi người chơi bỏ/chuyển ghim hoặc đích mất hợp lệ. Ghim không đi theo đời respawn.
 
 **LOCKED cấu trúc input:** `1 / 2 / 3` chỉ chọn S1/S2/S3 đã mở; không cast, không tiếp cận, không tiêu MP, không bắt đầu CD. Tân Lữ chọn basic Khuyết Nhận Kiếm ở slot 1, slot 2/3 khóa. `PrimaryAction` là semantic action theo ActiveFocus; phím vật lý OPEN. Combat execution dùng skill đã chọn. Ví dụ `2 → Execute → Execute → Execute` là ba lần chủ động dùng S2.
 
 Giữ Execute không RepeatOnHold; mỗi lần bấm vật lý tạo tối đa một execution intent. Chọn slot đã khóa không đổi selection hay action đã nhận.
 
+**Chốt2026-11-30 — tự đánh bật riêng:** mặc định đánh tay như trên. Người chơi bật **Tại chỗ** để lặp kỹ năng đang chọn khi đủ điều kiện, không tự đi; **Tiếp cận** thêm tiếp cận ngang hữu hạn cùng nền. Mỗi lần là một intent mới qua cùng kiểm sống/đời/phái/cấp/MP/CD/lock/range/LoS, commit một lần. Không tự đổi skill để néCD, nhảy hay đổi tầng, chuyển map, nhặt đồ hoặc dùng bình. Đích EXPLICIT còn hợp lệ nhưng ngoài tầm thì chờ. Đích AUTO có thể chuyển sang ứng viên dùng được cho chế độ hiện tại.
+
+Execute/Esc dừng tự đánh trước combat tiếp theo. Move/Jump, UI modal/DEV, mất focus ứng dụng, chết/reset/chuyển map hoặc thiếu MP dừng chế độ. Tiếp cận thất bại/timeout thì dừng, không retry vô hạn. Đổi skill áp cho lần tự đánh sau; running action giữ snapshot. Phím`T` và thanh ba chế độ là binding demo, chưa khóa physical keys production.
+
 Chọn slot hợp lệ khác không sửa SkillId trong pending/buffer/action đang chạy; phải bấm Execute mới để thay intent chờ.
 
 Execute chụp `SkillId` đang chọn và identity/life/MapId của target. Nếu không có primary hợp lệ thì không action, MP, CD hay movement. Kiểm primary từ vị trí tiếp cận dự kiến và origin thực trước commit; không thay focus bằng một victim tình cờ nằm dưới nét chém. Secondary không cứu một cast có primary invalid. RunningAction giữ snapshot riêng, không đọc selection thay đổi sau đó.
 
-Hơi ngoài tầm và cùng đường ngang đi được: một lần Execute có thể tạo **PendingCast + bounded approach** (lệnh chờ và tự tiếp cận trong khoảng giới hạn). Đến tầm phải kiểm lại, thành công mới bắt đầu action/MP/CD và cast đúng một lần. Không tự nhảy, drop, dash, tìm đường nhiều tầng, chạy qua bãi xa hoặc đổi đích. Thiếu MP, skill khóa hoặc CD còn lâu bị từ chối trước tiếp cận; không chờ vô hạn để tự đánh.
+Ngoài tầm nhưng còn trong khoảng hỗ trợ và có đường ngang liên tục cùng cao độ: một lần Execute có thể tạo **PendingCast + bounded approach** (lệnh chờ và tự tiếp cận trong khoảng giới hạn). Đến tầm phải kiểm lại, thành công mới bắt đầu action/MP/CD và cast đúng một lần. Không bắt player đứng trong WalkRegion riêng của quái; phải kiểm đất đỡ trên toàn đoạn tới vị trí đủ tầm, LoS và chặn khe/vách/EdgeExit. Không tự nhảy, dash, tìm đường nhiều tầng, chạy qua bãi xa hoặc đổi đích. Chốt probe hiện hành: tối đa4u ngoài range của skill, timeout1,6s và hủy nếu0,35s không tiến triển0,05u; các số này TUNABLE, không là pathfinding đa tầng. Thiếu MP, skill khóa hoặc CD còn lâu bị từ chối trước tiếp cận; không chờ vô hạn để tự đánh.
 
 <a id="pending-cast"></a>
 
@@ -179,7 +185,7 @@ Hơi ngoài tầm và cùng đường ngang đi được: một lần Execute c�
 | --- | --- |
 | Execute khi đang giữ phím ngang | Chụp các binding ngang đang giữ. Trong pending/buffer tạm bỏ trục cũ, kể cả ngược hướng; khi intent kết thúc trả quyền cho trục hiện còn giữ. |
 | Thả hoặc giữ Execute | Thả không hủy pending một lần; giữ không sinh intent thứ hai. |
-| KeyDown di chuyển mới, Jump, DropThrough, đổi/clear focus, mở UI/chat, Esc, chết hoặc chuyển map | Hủy pending/buffer/approach; không thay action đã bắt đầu. Action chưa resolve bị hủy bởi death/map/hard CC theo luật timeline. |
+| KeyDown di chuyển mới, Jump, đổi/clear focus, mở UI/chat, Esc, chết hoặc chuyển map | Hủy pending/buffer/approach; không thay action đã bắt đầu. Action chưa resolve bị hủy bởi death/map/hard CC theo luật timeline. |
 | Action lock hoặc CD sắp sẵn | Chỉ một `BufferedIntent` mới nhất; cửa sổ **0,18 s BASELINE/TUNABLE**. Cả lock và CD phải sẵn trong cửa sổ mới nhận; không tiếp cận khi lock chưa hết. Không FIFO hay hàng đợi dài. |
 | Execute mới | Thay pending/buffer cũ bằng snapshot kỹ năng/target tại lần bấm mới; không chồng nhiều đường chạy. Select-only không tạo intent mới. |
 | Blocked/không tiến triển/timeout/quá xa/đường cắt EdgeExit/target invalid | Hủy + lý do; không MP/CD, không retry vô hạn. Approach không kích hoạt EdgeExit. |
@@ -190,9 +196,9 @@ Hơi ngoài tầm và cùng đường ngang đi được: một lần Execute c�
 
 Esc clear giữ None tới candidate event/press tiếp theo, không resolver chọn lại trong cùng Esc. Focus không persist trong checkpoint; resume cùng phiên revalidate identity/life/MapId/retention, mất phiên clear theo [Online](../02-technical/online-and-persistence.md#profile-authority).
 
-**Esc, mỗi lần chỉ xử lý một tầng:** đóng/lùi modal hoặc chat → nếu đang pending/buffer thì hủy → nếu có focus thì clear → nếu không có gì thì no-op. Không rơi tiếp xuống thao tác gameplay trong cùng lần bấm.
+**Esc, mỗi lần chỉ xử lý một tầng:** đóng/lùi modal hoặc chat → nếu đang tự đánh thì dừng → nếu đang pending/buffer thì hủy → nếu có focus thì clear → nếu không có gì thì no-op. Không rơi tiếp xuống thao tác gameplay trong cùng lần bấm.
 
-Trọng lực và quán tính ngang tiếp tục khi Tân Lữ/S1 ra đòn trên không; quyền dùng S2/S3 trên không còn OPEN, phải thử trước khi chốt. Sát thương thường phản hồi bằng flash/chữ/impact và Hit pose ngắn khi không đang action; không tạo gameplay Hurt/stun hoặc ngắt/reset action. **Quyết định nhóm trưởng2026-11-12:** quái thường nhận landed hit có cú lùi nhỏ theo hướng đánh như NSO, do authority xử lý và chặn trong WalkRegion; không áp đẩy lùi này lên player/Boss. Baseline sân thử là6px gốc=18px density3=0,1875u trong0,10s, ưu tiên dịch lùi thay bước tuần/đuổi trong cửa ngắn đó; AI vẫn xét đòn, clock windup/hit/recovery/interval giữ nguyên. Không stack quãng lùi qua nhiều hit: mỗi landed hit chỉ refresh một cú hữu hạn; Evade không giật/văng máu. [Art hit](../03-art/art-and-visual-production.md#mob-nhận-damage-khi-đang-action) giữ hình/pose; exact force/timing tiếp tục playtest. Thứ tự ưu tiên là trạng thái kết thúc/tử vong → khống chế cứng đúng loại mục tiêu → action chưa giải quyết. P0 không cho nhảy/dash để hủy đoạn hồi động tác.
+**Chốt2026-11-30 về action lock:** đứng đất, từ accepted cast start tới hết common action lock khóa dịch ngang tức thì và giữ facing đã chụp; Move/Jump mới không đổi hoặc hủy action, không buffer Jump qua cuối lock. Hết lock trả lại trục đang giữ. Khóa này độc lập CD và độ dài pose/VFX. Trên không giữ quán tính ngang và trọng lực đang có, không nhận đổi hướng hoặc nhảy trong lock; không đóng băng actor trên trời. VFX dùng origin/facing của action, không mirror theo chạy sau đó. **Chốt2026-11-30:** Cung S2/S3 được bắn khi nhảy/rơi với cùng MP/CD/quy tắc tính HitMoment/lock và range/LoS từ action origin trên không; không chờ landing. Thiếu Fly riêng không được chặn Cung: dùng pose bắn trên không đã có, ghép VFX/projectile đúng skill. Arena cho thử cả ba chiêu Kiếm trên không. Kiếm S2 dùng Fly paint46 và kiếm gắn vào khớp tay. Kiếm S3 ghép động tác vung trên không từ Kiếm S1 vào hai nhịp vung S3 vì paint64 thiếu Fly. Sát thương thường phản hồi bằng flash/chữ/impact và Hit pose ngắn khi không đang action; không tạo gameplay Hurt/stun hoặc ngắt/reset action. **Quyết định nhóm trưởng2026-11-12:** quái thường nhận landed hit có cú lùi nhỏ theo hướng đánh như NSO, do authority xử lý và chặn trong WalkRegion; không áp đẩy lùi này lên player, Boss hoặc Huyền Nhãn Phong đang bay. Baseline sân thử là6px gốc=18px density3=0,1875u trong0,10s, ưu tiên dịch lùi thay bước tuần/đuổi trong cửa ngắn đó; AI vẫn xét đòn, clock windup/hit/recovery/interval giữ nguyên. Không stack quãng lùi qua nhiều hit: mỗi landed hit chỉ refresh một cú hữu hạn; Evade không giật/văng máu. [Art hit](../03-art/art-and-visual-production.md#mob-nhận-damage-khi-đang-action) giữ hình/pose; exact force/timing tiếp tục playtest. Thứ tự ưu tiên là trạng thái kết thúc/tử vong → khống chế cứng đúng loại mục tiêu → action chưa giải quyết. P0 không cho nhảy/dash để hủy đoạn hồi động tác.
 
 Player chỉ có **một ActiveFocus actionable**. Khi focus là Enemy/PvP, CombatFocus cung cấp machinery trên; non-combat selection thay combat selection và hủy pending/buffer/approach, không sửa RunningAction đã accepted. PrimaryAction chỉ dispatch một typed intent theo snapshot; item thất bại không cast fallback cùng press.
 
@@ -226,11 +232,11 @@ Primary chết/despawn/đổi life/map hoặc ra khỏi eligibility trước Hit
 
 Đây là lựa chọn executor đề nghị mới cho Kiếm, không claim Git chứng minh đã duyệt trước đây.
 
-**Cung S2 giữ batch policy riêng:** start snapshot A=primary; chọn tối đa hai distinct eligible targets trong execution envelope của Cung, recommendation ưu tiên gần A rồi stable ID. Có ≥3 targets → ABC; hai → ABA; một → AAA. Ba indices giữ power và cùng logical +0,12 s. Mỗi index revalidate identity/life/MapId/range tại resolve; invalid chỉ mất index đó, không reacquire/redivide power.
+**Cung S2 giữ batch policy riêng:** start snapshot A=primary; chọn tối đa hai secondary trong vùng lan chung, ưu tiên gần A rồi stable ID. Arena kiểm vùng lan và LoS A→B/C lúc chọn và lúc resolve. Có ≥3 targets → ABC; hai → ABA; một → AAA. Ba indices giữ power và resolve cùng HitMoment. Mỗi index kiểm lại identity/life/MapId và tầm của vai trò primary hoặc secondary tại resolve. Đường lan dùng tâm A hoặc tọa độ chụp lúc cast nếu A đã mất life. Invalid chỉ mất index đó, không reacquire/redivide power.
 
-A chết không tự hủy B/C hợp lệ; các indices tham chiếu A bị bỏ. Status cache cả fail trên unique landed target, không reroll A/A/A. Không ép Spread dùng Sword splash bounds hoặc một fan collider.
+A chết không tự hủy B/C hợp lệ; các indices tham chiếu A bị bỏ. Status cache cả fail trên unique landed target, không reroll A/A/A. Tia chỉ biểu diễn các hit đã giải quyết.
 
-**Huyền Băng Tiễn giữ primary/explosion:** primary valid tại +0,18 s xác định tâm nổ ở primary position, kể cả primary Evade; primary không nhận secondary hit lần hai. Query radius **2 u BASELINE** theo logical centers tại resolve, tối đa bốn distinct secondary; recommendation distance tới primary rồi stable ID. Không snapshot secondary trước tâm nổ; mỗi target có Evade/Crit/status riêng.
+**Huyền Băng Tiễn giữ primary/explosion:** primary valid tại HitMoment xác định tâm nổ ở primary position, kể cả primary Evade; primary không nhận secondary hit lần hai. Dùng vùng lan chung của Arena tại HitMoment, tối đa bốn secondary duy nhất, ưu tiên khoảng cách tới primary rồi stable ID. Không snapshot secondary trước tâm nổ; mỗi target có Evade/Crit/status riêng.
 
 Target chết sau một kết quả đã resolve không làm kết quả ấy biến mất.
 
@@ -245,19 +251,17 @@ Các range primary trong bảng skill **giữ nguyên**. Bảng này chỉ là c
 #### Primary range/vertical
 
 - **Trạng thái hiện hành:** Current primary ranges giữ; vertical tolerance chưa khóa, cần probe độc lập
-- **Cách thử đề xuất:** Logical distance từ action combat origin tới authored hurtbox center; melee vertical1 u thử trước; ranged/SwordS3 vertical1,3 so 3 u. Tất cả vẫn phải trong range primary hiện hành
+- **Cách thử đề xuất:** Đo từ tâm logic lúc tung chiêu tới tâm logic mục tiêu. Kiếm giới hạn chênh cao 1u. Cung dùng bán kính của từng chiêu trong bảng.
 - **Điều kiện lựa chọn:** Biên range/vertical, cùng vị trí đổi sprite size, target trên tầng; không hidden target-size buff. Nếu closest hurtbox-point tốt hơn center, trình riêng thay vì silently đổi metric
 
-#### Sword secondary proximity
+#### Vùng lan Kiếm và Cung
 
-- **Trạng thái hiện hành:** Secondary horizontal/vertical bounds chưa duyệt; chỉ là candidate cần probe
-- **Cách thử đề xuất:** **C1 khuyến nghị khởi điểm bảo thủ:** ellipse quanh primary, S2 halfX1,7/halfY1 u; S3 halfX2/halfY1 u. **C2 đối chiếu farm đa tầng:** halfX3/halfY2,2 u cho cả hai. `dx²/X²+dy²/Y²≤1`, cộng caster-distance bound `≤ primaryRange + max(X,Y)`; không cone/line
-- **Điều kiện lựa chọn:** Sau primary, cao độ ngay trong/ngoài ellipse và tổng envelope, nhóm khác; measure target distribution/TTK/pressure. C1 cho lệch tầng gần, C2 cho terrace cao hơn nhưng tăng reach; không đổi power để che chênh DPS
+Arena thử chung ellipse theo tâm logic của đích chính cho Kiếm S2/S3 và Cung S2/S3. Bán trục ngang **3,35u** và dọc **1,35u**. Secondary cần nằm trong ellipse, trong tầm chiêu gốc cộng **2,15u** tính từ vị trí tung chiêu và có LoS từ đích chính. Sàn one-way mỏng vẫn cho phép đường ngắm. Bốn chiêu giữ cách chụp ứng viên, số hit, cap và power riêng như trên. Các kích thước này là thông số sân thử.
 
 #### Behind-player secondary
 
-- **Trạng thái hiện hành:** Behind-player secondary chưa duyệt; kiểm front-filter qua C1/C2
-- **Cách thử đề xuất:** Recommendation không front-filter secondary trong C1/C2; primary auto-face start. Query bị giới hạn proximity + caster envelope
+- **Trạng thái hiện hành:** Behind-player secondary chưa duyệt; kiểm front-filter với vùng lan chung
+- **Cách thử đề xuất:** Arena thử cho lan ra sau nếu đích phụ đủ điều kiện. Primary quyết định facing khi bắt đầu. Query bị giới hạn proximity + caster envelope
 - **Điều kiện lựa chọn:** Đặt secondary trước/sau player sát biên; đo readability/aggro. Quyết policy cuối sau probe, không giả đã khóa 360°
 
 #### SolidWall/one-way
@@ -272,7 +276,7 @@ Các range primary trong bảng skill **giữ nguyên**. Bảng này chỉ là c
 - **Cách thử đề xuất:** Primary index0; distance-to-primary/ID cho Kiếm/Huyền Băng Tiễn; Bow snapshot order giữ immutable. Metric/ties deterministic trong session
 - **Điều kiện lựa chọn:** Focus giữa cụm, targets đổi vị trí trước resolve, ties/invalid/Evade; peer clients thấy cùng powers/indices
 
-Bounds là logical eligibility, không collider damage chạy theo animation. Melee **của mob** và telegraph đất **của Boss** vẫn kiểm front/vùng nhận đòn/vị trí tại HitMoment để player né; correction player target propagation không biến các đòn đó thành guaranteed hit. Ranged mob visual-only giữ nguyên. Return targetability và S2/S3 air permissions còn OPEN tại owners, không mặc định thêm immune hoặc movement lock.
+Bounds là logical eligibility, không collider damage chạy theo animation. Melee **của mob** và telegraph đất **của Boss** vẫn kiểm front/vùng nhận đòn/vị trí tại HitMoment để player né; correction player target propagation không biến các đòn đó thành guaranteed hit. Ranged mob visual-only giữ nguyên. Return targetability và nghiệm thu Kiếm S3 trên không cho production còn OPEN tại owners, không mặc định thêm immune hoặc movement lock.
 
 ## Sát thương, nhịp đòn và trạng thái
 
@@ -287,11 +291,14 @@ Một action lock chung; CD / MP commit tại cast start, basic Tân Lữ cũng 
 | Action | Logical resolve | Action lock |
 | --- | --- | --- |
 | Basic Tân Lữ | +0,10 s | 0,32 s |
-| Nhập môn single (hai class) | +0,12 s | 0,30 s |
+| Thanh Phong Trảm | +0,12 s | 0,30 s |
+| Linh Vũ Tiễn | +0,04 s + bay 3–7 tick | 0,30 s |
 | Phần Viêm Trảm | +0,14 s | 0,30 s |
-| Tam Tinh Tiễn | Ba logical hits cùng +0,12 s | 0,34 s |
+| Tam Tinh Tiễn | Ba hit cùng +0,04 s + bay 3–7 tick | 0,34 s |
 | Thiên Cương Kiếm Khí | +0,16 s | 0,40 s |
-| Huyền Băng Tiễn | +0,18 s | 0,40 s |
+| Huyền Băng Tiễn | +0,12 s + bay 3–8 tick | 0,40 s |
+
+Nhịp Cung hiện hành trong Arena lấy khoảng cách từ origin đến primary khi chấp nhận cast. Một tick là1/30s. Session chụp thời điểm trúng, giữ trong common action lock và kiểm đích theo hợp đồng resolve. VFX dùng cùng mốc hit để hiện mũi tên chậm dần gần đích.
 
 Chỉ số/nội tại nguồn và điểm ra đòn được chụp lúc bắt đầu; DEF/EVA/vị trí mục tiêu kiểm tại resolve. Người ra đòn di chuyển sau đó không dời gốc hoặc kéo dài tầm. Chết, chuyển map hoặc khống chế cứng đúng loại hủy action chưa resolve, không hoàn chi phí; kết quả đã resolve không bị hình ảnh sửa. AnimationEvent chỉ trình diễn, không lên lịch sát thương.
 
@@ -299,11 +306,13 @@ ART-01 kiểm visual timing; các mô hình rotation cũ cần chạy lại theo
 
 **Status application:** Bỏng và Băng Hàn mỗi loại có tối đa một roll theo `(actionId,actualTargetId,effectId)` tại landed hit đầu tiên; cache cả fail, không reroll trên A/A/A. **Băng Hàn là một application**, chọn kết quả theo loại target trước roll; không roll Làm Chậm và Đóng Băng độc lập.
 
+Primary và mọi secondary landed còn sống đều roll riêng cùng chance theo category; không chỉ primary. Evade không roll, hit giết target không gắn status lên xác. Chốt2026-11-30 tăng nhẹ chance Đóng Băng của normal/Linh trong bảng kỹ năng; chance Slow Boss/PvP, duration và miễn băng sau thaw giữ nguyên.
+
 | Effect / target | Lifecycle — BASELINE / TUNABLE |
 | --- | --- |
 | Bỏng / quái thường, Linh Biến, Boss | 6 s, tick mỗi 1 s; raw/tick = 0,06 × ATK nguồn đã chụp, qua DEF hiện tại; không Crit / random / INT. Một Bỏng/target. Proc lại thay source/ATK snapshot, refresh **về đủ 6 s từ lúc proc**, giữ nhịp tick hiện có; không cộng dồn sát thương hoặc kéo duration bằng phép cộng. PvP immune. |
-| Băng Hàn / quái thường | Chỉ **Đóng Băng 1,5 s**: Tam Tinh Tiễn 2%, Huyền Băng Tiễn 45%. Không Làm Chậm. |
-| Băng Hàn / Linh Biến | Chỉ **Đóng Băng 1,5 s**: Tam Tinh Tiễn 1%, Huyền Băng Tiễn 30%. Khác quái thường ở chance, không ở duration. |
+| Băng Hàn / quái thường | Chỉ **Đóng Băng 1,5 s**: Tam Tinh Tiễn 5%, Huyền Băng Tiễn 55%. Không Làm Chậm. |
+| Băng Hàn / Linh Biến | Chỉ **Đóng Băng 1,5 s**: Tam Tinh Tiễn 3%, Huyền Băng Tiễn 40%. Khác quái thường ở chance, không ở duration. |
 | Băng Hàn / Boss | Chỉ **Làm Chậm 3 s**: tốc chạy khi đổi vị trí ×0,85; **đồng hồ chờ action kế tiếp chạy ở 75% tốc độ**. Tam Tinh Tiễn 2%, Huyền Băng Tiễn 100%. Không Đóng Băng. |
 | Băng Hàn / người chơi PvP | Chỉ **Làm Chậm 1,5 s**: MoveSpeed ×0,75. Tam Tinh Tiễn 2%, Huyền Băng Tiễn 100%; không ảnh hưởng tốc đánh, hồi chiêu, animation hoặc action đang cast. Không Đóng Băng. |
 
@@ -333,29 +342,28 @@ Corpse eligibility/loot thuộc [Trang bị và kinh tế](items-and-economy.md#
 
 Luồng màn hình P0: Boot/Main Menu → Login tài khoản được cấp → chọn nhân vật → overlay kết nối → map/điểm khôi phục hợp lệ. Nhân vật mới bắt đầu ở Vân Khê Thôn. Không có Register cho player; không cần Loading Scene riêng.
 
-**LOCKED:** Move dùng ←/→, Jump dùng ↑, DropThrough dùng ↓ trên one-way đang đứng. Letter keys được giải phóng khỏi movement; A/D/Space/S không còn primary gameplay bindings. Một action Move không cộng đôi tốc độ. Jump và DropThrough cùng frame trên one-way thì Drop ưu tiên; trên solid Drop no-op, Jump vẫn hợp lệ. Text input/modal giữ input, không để movement/combat lọt qua.
+**LOCKED (Desktop / Template chuẩn 2026-12):** Trên PC (`Assets/Gameplay/`), Move dùng `←/→` hoặc `A/D`, Jump 2 nhịp dùng `↑/W/Space`, lặn nhanh đáy nước dùng `↓/S`. `F/B` mở nhanh Hành trang – Nhân vật. Phím kỹ năng là `3/4/5`, hồi phục/thức ăn là `6/7/R`, đổi mục tiêu là `T`/`Shift+T`. Text input/modal giữ focus, không để movement/combat lọt qua.
 
 Toàn bộ vòng chơi/menu P0 dùng được bằng bàn phím, chuột là cách bổ sung.
 
 | Binding / trạng thái | Semantic action | Hành vi |
 | --- | --- | --- |
-| ← / → — LOCKED | Move | Đi ngang thủ công |
-| ↑ — LOCKED | Jump | Nhảy theo movement state |
-| ↓ — LOCKED | DropThrough | Một lần xuyên one-way hợp lệ đang đứng |
-| 1 / 2 / 3 — LOCKED | SelectSkillSlot1 / 2 / 3 | Chỉ chọn kỹ năng; không action/MP/CD/approach |
-| Physical key OPEN; E là TUNABLE test default | PrimaryAction | Một press → một typed intent theo ActiveFocus; combat branch dùng selected skill |
-| Tab / Shift+Tab | CycleTarget | World đổi target cục bộ; trong modal thuộc UI navigation |
-| Phím còn OPEN | QuickHP / QuickMP / Food | Gọi validator dùng consumables; không đổi selected skill |
-| Navigate / Confirm / Back | UI actions | Điều hướng, xác nhận và lùi/đóng theo context |
-| Enter / Esc | Chat / Back hoặc clear theo context | Chat theo các mục liên quan; Esc chỉ xử lý một tầng theo các mục liên quan |
+| `← / →` (`A / D`) | Move | Đi ngang thủ công; mặt nước giữ nguyên tốc, đáy nước giảm tốc theo mặt đứng |
+| `↑ / W / Space` | Jump | Nhảy 2 nhịp theo trạng thái; nhấn ngắn nhảy 1, giữ hoặc bấm lại để nối nhịp 2 |
+| `↓ / S` | WaterSink | Khi đang đi trên mặt nước cho phép chìm nhanh xuống đáy |
+| `3 / 4 / 5` | SelectSkillSlot1 / 2 / 3 | Chọn và kích hoạt kỹ năng theo phái; không lẫn phím UI |
+| `E / Enter` | PrimaryAction | Trong world ưu tiên tương tác NPC đang focus; nếu focus quái thì đánh skill đang chọn. Bên trong modal `E` không lỡ tay submit |
+| `1` | Confirm / QuickMenu | Trong modal xác nhận hành động chính; ngoài world bật/tắt Quick Menu gọn |
+| `2 / Esc` | Back / CloseAll | `2` lùi hoặc đóng modal trên cùng; `Esc` đóng toàn bộ modal đang mở |
+| `T / Shift+T` | CycleTarget | World đổi target cục bộ; nhảy nhẹ trên không giữ focus, mặc định bật ghim bầy (`KeepTargetInPack`) |
+| `6 / 7 / R` | QuickHP / QuickMP / Food | Gọi validator dùng consumables; không đổi selected skill |
+| `F / B` | Inventory / Character | Mở/đóng nhanh bảng Trang bị – Hành trang – Thuộc tính – Kỹ năng |
 
-**PROPOSAL / TUNABLE DEFAULT để thử usability, không LOCK:** E→PrimaryAction, 4/5→QuickHP/QuickMP, R→Food, I→RPG menu. C/Q và các letter khác chưa được gán mechanic mới. Không thêm full remapping P0. Nếu dùng bảng này trong probe, HUD/tutorial phải lấy glyph từ binding thực, không hard-code phím vào quest data.
-
-**Menu bằng bàn phím:** PrimaryAction trên NPC mở root context với action phù hợp được chọn sẵn (nhận/trả quest trước, rồi service). Trong modal: Navigate chọn ô/action, Tab/Shift+Tab đổi lựa chọn/view; Confirm xác nhận; Esc đóng. Move/Jump/DropThrough/SelectSkillSlot/PrimaryAction không lọt thành gameplay khi UI giữ focus. Enter chỉ mở/submit chat khi không có modal khác; Tab ở modal là UI navigation; ở world dùng [CycleTarget](#focus-input). Inventory/equip/learn, shop buy/sell, character/skill tab, rương và revive đều có focus rõ, text/action disabled reason và cùng command validation cho chuột/bàn phím. Không yêu cầu click để hoàn tất quest. Đổi mục tiêu và vòng đời focus theo [các mục liên quan](#focus-input); menu không nhận world CycleTarget.
+**Menu bằng bàn phím:** PrimaryAction trên NPC mở root context với action phù hợp được chọn sẵn (nhận/trả quest trước, rồi service). Trong modal: Navigate chọn ô/action, Tab/Shift+Tab đổi lựa chọn/view; `1` xác nhận; `2` đóng một tầng, `Esc` đóng hết. Move/Jump/SelectSkillSlot/PrimaryAction không lọt thành gameplay khi UI giữ focus. `Enter` tương tác/đánh theo focus ở world và submit khi đang gõ Chat; ở world `T/Shift+T` hoặc `Tab` đổi mục tiêu. Đời sống focus theo [các mục liên quan](#focus-input); bị đánh trúng trên đường chạy hoặc đang ra chiêu chỉ nháy hit flash, không làm khựng/đơ động tác người chơi; chi tiết phím/mẫu xem [Mẫu gameplay chuẩn Unity](../04-production/gameplay-template.md).
 
 **Gate cảm giác di chuyển:** kiểm Stage 1 tap ngắn và Stage 2 extension theo [semantic owner](#movement-direction), coyote chỉ cho start Stage 1, buffer Stage 1 trước landing, tăng/giảm tốc ground/air và tốc rơi. Exact timings/forces là PROBE/TUNABLE trước collider/tỷ lệ/map/mẫu art và playtest.
 
-Drop không hưởng coyote để nhảy bật ngược lên sàn; authority và client dùng cùng semantics. [Runtime](../02-technical/gameplay-runtime.md#movement-feel) sở hữu triển khai/lifecycle; không thêm double jump/dash.
+[Runtime](../02-technical/gameplay-runtime.md#movement-feel) sở hữu triển khai/lifecycle; không thêm double jump/dash.
 
 Target HUD tối giản: marker + mini HP trong world; tên/level/current-max HP/bar trên màn hình, bind đúng focus ID/generation/MapId. Player chết vẫn quan sát HP target hợp lệ, kể cả HP đổi do người khác đánh; death không tự ẩn/xóa focus. Không thêm portrait/element/rarity/generic buff panel.
 
@@ -410,9 +418,9 @@ Performance/capacity chỉ kết luận từ profiling trên build hiện hành;
 
 **Weapon carry/facing:** Idle 3/4 Left/Right và Back↔Hand thuộc [Art probe](../03-art/art-and-visual-production.md#weapon-carry), không đổi CombatFocus/PendingCast, MP/CD, input hoặc action clock; rút/cất không trì hoãn combat execution.
 
-**A14 Action khi nhảy/chạy** — Full pose attack trên không: ít setup nhưng chân lệch; upper action + lower locomotion: reuse tốt nhưng overlap khó; pose riêng: đẹp nhưng tăng cost · Không thêm movement lock để cứu art; thử hành vi được cho phép, thêm đúng pose/track thiếu · P01/P03/P09; khóa movement/jump là gameplay proposal
+**A14 Action khi nhảy/chạy** — Thử dùng full-body attack pose hiện có trên không; thêm pose riêng nếu dáng chân hoặc tay không đọc được · Không thêm movement lock để cứu art; thử hành vi được cho phép, thêm đúng pose/track thiếu · P01/P03/P09; khóa movement/jump là gameplay proposal
 
-**A14** — ART-01 / PHY-01 / BAL-01 · APPROVED giữ gravity/momentum khi cast; CURRENT Novice/S1. OPEN S2/S3 air permissions và pose phối upper/lower; không lock movement để cứu art.
+**A14** — ART-01 / PHY-01 / BAL-01 · APPROVED giữ gravity/momentum khi cast; Cung S2/S3 được bắn trên không theo chốt2026-11-30. Kiếm S3 đã mở thử trong Arena; mapping pose full-body khi đánh trên không cho production còn OPEN; không lock movement để cứu art.
 
 Build không branch cap; không Skill Rank. Movement semantics giữ no ladder/climb, no playable slope và shallow-water effect theo [World terrain](world-and-content.md#terrain-rules).
 
@@ -457,7 +465,7 @@ Player có **hai logical facing Left/Right**; dừng sau movement giữ hướng
 
 Default Right deterministic khi chưa có saved-facing requirement là BASELINE, không thêm field DB.
 
-DropThrough giữ cho one-way kết cấu có topology cần (ví dụ cầu/sàn Trúc); không ép Q2 dùng. **Binding ↓ đã LOCKED từ canonical input**, S chỉ alias prototype cũ, không mở lại ↓ hoặc mới khóa S. Jump và Drop là actions riêng, solid vẫn no-op Drop.
+Q2 dùng bậc nhảy và lối đi qua mép sàn để trở về. Sàn kết cấu one-way vẫn cho nhảy lên và đáp từ trên.
 
 <a id="combat-completeness"></a>
 
@@ -473,7 +481,7 @@ DropThrough giữ cho one-way kết cấu có topology cần (ví dụ cầu/sà
 - **Chọn mục tiêu phụ:** L: không
 - **Giới hạn mục tiêu:** L:1
 - **Thời điểm trúng:** B:+0,12/lock0,30
-- **Tầm đánh:** B:1,7; vertical/metric O
+- **Tầm đánh:** B:primary 1,55u với chênh cao tối đa 1u trong Arena
 - **Power / MP / CD:** B:bảng skill
 - **Trạng thái:** L:không
 - **VFX:** [Art contract](../03-art/art-and-visual-production.md#six-skill-visual): S1/default
@@ -487,7 +495,7 @@ DropThrough giữ cho one-way kết cấu có topology cần (ví dụ cầu/sà
 - **Chọn mục tiêu phụ:** B:query quanh primary tại resolve; bounds O
 - **Giới hạn mục tiêu:** L:1+2
 - **Thời điểm trúng:** B:+0,14/0,30
-- **Tầm đánh:** B:primary1,7; splash O
+- **Tầm đánh:** B:primary 1,70u với chênh cao tối đa 1u, lan theo vùng chung
 - **Power / MP / CD:** B:bảng skill
 - **Trạng thái:** B:Bỏng4%, cache unique
 - **VFX:** Art:S2 hot-qi; concept PROBE
@@ -501,7 +509,7 @@ DropThrough giữ cho one-way kết cấu có topology cần (ví dụ cầu/sà
 - **Chọn mục tiêu phụ:** B:primary index0 + gần-primary; bounds O
 - **Giới hạn mục tiêu:** L:1+4
 - **Thời điểm trúng:** B:+0,16/0,40
-- **Tầm đánh:** B:primary5,5; splash O
+- **Tầm đánh:** B:primary 1,85u với chênh cao tối đa 1u, lan theo vùng chung
 - **Power / MP / CD:** B:bảng skill, index0..4
 - **Trạng thái:** B:Bỏng70%, cache unique
 - **VFX:** Art:signature qi-wave PROBE
@@ -515,7 +523,7 @@ DropThrough giữ cho one-way kết cấu có topology cần (ví dụ cầu/sà
 - **Chọn mục tiêu phụ:** L:không
 - **Giới hạn mục tiêu:** L:1
 - **Thời điểm trúng:** B:+0,12/0,30
-- **Tầm đánh:** B:6,5; vertical O
+- **Tầm đánh:** B:5,70u theo bán kính
 - **Power / MP / CD:** B:bảng skill
 - **Trạng thái:** L:không
 - **VFX:** Art:single spirit arrow
@@ -528,11 +536,11 @@ DropThrough giữ cho one-way kết cấu có topology cần (ví dụ cầu/sà
 - **Chọn mục tiêu chính:** L:A primary snapshot start
 - **Chọn mục tiêu phụ:** L:ABC/ABA/AAA; order B; vertical/LoS O
 - **Giới hạn mục tiêu:** L:3 indices,≤3 unique
-- **Thời điểm trúng:** B:batch+0,12/0,34
-- **Tầm đánh:** B:6,5 execution envelope
+- **Thời điểm trúng:** B:batch tại HitMoment theo khoảng cách / lock0,34
+- **Tầm đánh:** B:5,40u cho đích chính
 - **Power / MP / CD:** B:bảng skill theo index
 - **Trạng thái:** L:unique target/fail cache; B:category chances
-- **VFX:** Art:one draw/release,3 trails
+- **VFX:** Art:một tên tới primary. Sau resolve, từng tia nối từ điểm chạm tới secondary thực nhận hit, kể cả khi A Evade.
 - **Hiệu ứng tại mục tiêu:** L:mỗi landed index; scale clutter cosmetic
 - **Multiplayer:** L:per-index rolls/N ledger
 - **Failure/cancellation:** L:invalid index drop, không reacquire, A invalid không xóa B/C
@@ -540,13 +548,13 @@ DropThrough giữ cho one-way kết cấu có topology cần (ví dụ cầu/sà
 ### Cung S3
 
 - **Chọn mục tiêu chính:** L:primary snapshot
-- **Chọn mục tiêu phụ:** L:radius2 quanh valid primary; order B/LoS O
+- **Chọn mục tiêu phụ:** L:vùng lan chung quanh primary hợp lệ, theo thứ tự gần trước và có LoS
 - **Giới hạn mục tiêu:** L:1+4
-- **Thời điểm trúng:** B:+0,18/0,40
-- **Tầm đánh:** B:primary6,5 + radius2
+- **Thời điểm trúng:** B:HitMoment theo khoảng cách / lock0,40
+- **Tầm đánh:** B:primary 5,60u, secondary theo vùng lan chung
 - **Power / MP / CD:** B:bảng skill
 - **Trạng thái:** L:category branch; B:chances/durations
-- **VFX:** Art:cold explosion honest radius
+- **VFX:** Art:nổ băng ở tâm chạm, từng tia tới secondary thực nhận hit
 - **Hiệu ứng tại mục tiêu:** L:primary không double-hit; secondary riêng
 - **Multiplayer:** L:server/unique target/status
 - **Failure/cancellation:** L:invalid primary không nổ, Evade vẫn nổ; timeline cancel

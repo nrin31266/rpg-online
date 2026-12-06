@@ -35,7 +35,7 @@ Mình đã ráp [bộ mẫu NSO](../../art-source/references/nso/README.md) đ�
 
 **Bạn giữ phần cảm giác điều khiển và cách nhân vật/quái đánh nhau.** Hình nhân vật mình đưa, skill/VFX dùng nguồn đã chọn để bạn ghép vào.
 
-- Làm di chuyển, nhảy/rơi, xuyên sàn đúng thao tác và camera; chọn mục tiêu, chọn skill rồi thực hiện đòn.
+- Làm di chuyển, nhảy và rơi qua mép đúng thao tác và camera; chọn mục tiêu, chọn skill rồi thực hiện đòn.
 - Làm chỉ số, lên cấp/cộng điểm và chiến đấu Tân Lữ → Kiếm/Cung: sát thương, MP, hồi chiêu, nội tại, trạng thái, chết/hồi sinh. Quái dùng chung đường xử lý damage; bạn 3 lo hành vi và bố trí quái.
 - Ghép pose, vũ khí, đạn và hiệu ứng theo kết quả gameplay. Mượn hình skill NSO nhưng dùng luật skill của Huyền Lộ; animation/VFX không tự gây sát thương.
 - Sau bản local, giữ phần Unity Dedicated và kết nối các client. Phối hợp bạn 4 ở đăng nhập/vào phiên; sau đó hoàn thiện combat Boss, tỷ thí và truyền chat trong map.

@@ -1,0 +1,62 @@
+{
+  "fx_mp": {
+    "effect_id": 1,
+    "width": 99,
+    "height": 99,
+    "frames": [
+      "fx_mp_0.png",
+      "fx_mp_1.png",
+      "fx_mp_2.png",
+      "fx_mp_3.png",
+      "fx_mp_4.png",
+      "fx_mp_5.png"
+    ],
+    "source": "research/SRC NSOACE FIX/Data/Img/Effect/3/22.png + 23.png (particle-only)"
+  },
+  "fx_levelup": {
+    "effect_id": 239,
+    "width": 192,
+    "height": 136,
+    "frames": [
+      "fx_levelup_0.png",
+      "fx_levelup_1.png",
+      "fx_levelup_2.png",
+      "fx_levelup_3.png",
+      "fx_levelup_4.png",
+      "fx_levelup_5.png"
+    ],
+    "source": "research/SRC NSOACE FIX/Data/Img/Effect/3/239.png (golden wind swirl + sparkles, 6f)"
+  },
+  "fx_heal": {
+    "effect_id": 99,
+    "width": 249,
+    "height": 249,
+    "frames": [
+      "fx_heal_0.png",
+      "fx_heal_1.png",
+      "fx_heal_2.png",
+      "fx_heal_3.png",
+      "fx_heal_4.png",
+      "fx_heal_5.png",
+      "fx_heal_6.png",
+      "fx_heal_7.png",
+      "fx_heal_8.png",
+      "fx_heal_9.png",
+      "fx_heal_10.png"
+    ]
+  },
+  "fx_quest": {
+    "effect_id": 116,
+    "width": 72,
+    "height": 45,
+    "frames": [
+      "fx_quest_0.png",
+      "fx_quest_1.png",
+      "fx_quest_2.png",
+      "fx_quest_3.png",
+      "fx_quest_4.png",
+      "fx_quest_5.png"
+    ],
+    "source": "research/SRC NSOACE FIX/Data/Img/Effect/3/116.png + 22.png (particle-only)"
+  }
+}

@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e6b9264c600230a6a45d9a1a691822e, type: 3}
+  m_Name: Mob_222
+  m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeMobDefinition
+  id: arena-222
+  displayName: "\u0110o\u1EA1t M\u1EA1ch T\u1EB7c"
+  poses:
+  - {fileID: 17111980, guid: 5afb206dd4a78714fb119f06103d13f8, type: 3}
+  - {fileID: 1993980544, guid: 5afb206dd4a78714fb119f06103d13f8, type: 3}
+  - {fileID: -1125138758, guid: 5afb206dd4a78714fb119f06103d13f8, type: 3}
+  - {fileID: 994295811, guid: 5afb206dd4a78714fb119f06103d13f8, type: 3}
+  - {fileID: 91541533, guid: 5afb206dd4a78714fb119f06103d13f8, type: 3}
+  - {fileID: 148018029, guid: 5afb206dd4a78714fb119f06103d13f8, type: 3}
+  - {fileID: 1874626883, guid: 5afb206dd4a78714fb119f06103d13f8, type: 3}
+  - {fileID: -1685699368, guid: 5afb206dd4a78714fb119f06103d13f8, type: 3}
+  - {fileID: -763054426, guid: 5afb206dd4a78714fb119f06103d13f8, type: 3}
+  - {fileID: -884592528, guid: 5afb206dd4a78714fb119f06103d13f8, type: 3}
+  - {fileID: 1125450848, guid: 5afb206dd4a78714fb119f06103d13f8, type: 3}
+  - {fileID: -1757757488, guid: 5afb206dd4a78714fb119f06103d13f8, type: 3}
+  - {fileID: -2093452162, guid: 5afb206dd4a78714fb119f06103d13f8, type: 3}
+  - {fileID: 486346614, guid: 5afb206dd4a78714fb119f06103d13f8, type: 3}
+  - {fileID: -616218609, guid: 5afb206dd4a78714fb119f06103d13f8, type: 3}
+  idle: 0000000001000000
+  move: 020000000200000002000000030000000300000003000000040000000400000004000000050000000500000005000000060000000600000006000000070000000700000007000000020000000200000002000000030000000300000003000000040000000400000004000000050000000500000005000000060000000600000006000000070000000700000007000000
+  attack: 080000000800000009000000090000000b0000000b0000000c0000000c0000000d0000000d0000000e0000000e000000
+  reaction: 10
+  level: 13
+  boss: 0
+  dummy: 0
+  projectile: 0
+  flying: 0
+  rangedBodies:
+  - {fileID: -608973995, guid: 200f80e2659e9113ca46a400d156a671, type: 3}
+  - {fileID: 1841878427, guid: 200f80e2659e9113ca46a400d156a671, type: 3}
+  - {fileID: -1094178424, guid: 200f80e2659e9113ca46a400d156a671, type: 3}
+  - {fileID: -1337419259, guid: 200f80e2659e9113ca46a400d156a671, type: 3}
+  - {fileID: 1121986391, guid: 200f80e2659e9113ca46a400d156a671, type: 3}
+  - {fileID: 104603272, guid: 200f80e2659e9113ca46a400d156a671, type: 3}
+  - {fileID: -1456045195, guid: 200f80e2659e9113ca46a400d156a671, type: 3}
+  - {fileID: 81044892, guid: 200f80e2659e9113ca46a400d156a671, type: 3}
+  - {fileID: 738950917, guid: 200f80e2659e9113ca46a400d156a671, type: 3}
+  - {fileID: -1632865213, guid: 200f80e2659e9113ca46a400d156a671, type: 3}
+  - {fileID: 1692238913, guid: 200f80e2659e9113ca46a400d156a671, type: 3}
+  - {fileID: 508521238, guid: 200f80e2659e9113ca46a400d156a671, type: 3}
+  - {fileID: 1016607373, guid: 200f80e2659e9113ca46a400d156a671, type: 3}
+  - {fileID: -1652878554, guid: 200f80e2659e9113ca46a400d156a671, type: 3}
+  - {fileID: 919028179, guid: 200f80e2659e9113ca46a400d156a671, type: 3}
+  targetEffects:
+  - {fileID: -1208965877, guid: 21f0b8e7cca062080a77c13d352aa179, type: 3}
+  - {fileID: -1007821132, guid: 21f0b8e7cca062080a77c13d352aa179, type: 3}
+  - {fileID: -28050178, guid: 21f0b8e7cca062080a77c13d352aa179, type: 3}
+  - {fileID: 1289885835, guid: 21f0b8e7cca062080a77c13d352aa179, type: 3}
+  - {fileID: -1915208980, guid: 21f0b8e7cca062080a77c13d352aa179, type: 3}
+  - {fileID: 674192319, guid: 21f0b8e7cca062080a77c13d352aa179, type: 3}
+  - {fileID: 889814630, guid: 21f0b8e7cca062080a77c13d352aa179, type: 3}
+  - {fileID: 1500471788, guid: 21f0b8e7cca062080a77c13d352aa179, type: 3}
+  - {fileID: -384850972, guid: 21f0b8e7cca062080a77c13d352aa179, type: 3}
+  - {fileID: 1847857638, guid: 21f0b8e7cca062080a77c13d352aa179, type: 3}
+  - {fileID: 1568633451, guid: 21f0b8e7cca062080a77c13d352aa179, type: 3}
+  - {fileID: -2070962395, guid: 21f0b8e7cca062080a77c13d352aa179, type: 3}
+  - {fileID: 1622057923, guid: 21f0b8e7cca062080a77c13d352aa179, type: 3}
+  - {fileID: -442174895, guid: 21f0b8e7cca062080a77c13d352aa179, type: 3}
+  - {fileID: 927044957, guid: 21f0b8e7cca062080a77c13d352aa179, type: 3}
+  visualScale: 0.8
+  effectOffsetX: -1.5
+  sampleSeconds: 0.1
+  idleSeconds: 0.5
+  statusSize: {x: 2.15625, y: 1.9375}

@@ -32,7 +32,7 @@ Multiplayer Play Mode là tiện ích tùy chọn trên hệ được package h�
 
 1. **Nhanh nhất, chưa chạy Unity:** Aseprite/Pixelorama xem loop ở tốc độ thật, alpha, chân/pivot quy ước, silhouette, hai hướng và seam giữa các layer. Export contact sheet/GIF vào `artifacts/` để review khi cần. Không cần cài engine khác hay viết web viewer.
 2. **Kiểm import:** trong Unity xem sprite slicing, pivot, PPU theo [Art contract](../03-art/art-and-visual-production.md#art-integration), Point filter, compression và scale. `Animation` preview dùng khi clip/rig đã có; không gọi một PNG tĩnh là animation pass. [Importer Aseprite 5.0.3](https://docs.unity.com/en-us/engine/6000.5/manual/packages-list/packages-all/pack-safe/com-unity-2d-aseprite) đã có nhưng pipeline PNG dưới đây là mặc định, tránh import cả source lẫn PNG tạo bản trùng.
-3. **Kiểm dùng thật:** sau khi có production base, đặt mẫu vào scene/test fixture dùng đúng camera/timeline, kiểm Left/Right, Sword/Bow, mix Upper/Lower, socket/carry, hit/death và nền đại diện theo P01–P06. Online timing kiểm tiếp tại G-N. Chưa có fixture/runtime thì ghi coverage thiếu.
+3. **Kiểm dùng thật:** sau khi có production base, đặt mẫu vào scene/test fixture dùng đúng camera/timeline, kiểm Left/Right, Sword/Bow, đổi bộ thân Giáp/Võ Phục, socket/carry, hit/death và nền đại diện theo P01–P06. Online timing kiểm tiếp tại G-N. Chưa có fixture/runtime thì ghi coverage thiếu.
 
 <a id="duong-di-asset"></a>
 
@@ -44,6 +44,7 @@ brief + reference đã duyệt → tự vẽ/sửa (AI hỗ trợ nếu cần) �
 ```
 
 - Editable sources bắt đầu ở `art-source/<nhom>/<asset-id>/` khi task đầu tạo file. Riêng nhân vật, nguồn/script dùng chung tại `art/characters/player/source/`, số đo từng bộ tại `art/characters/player/<set>/source/`, nguồn đầu tại `art/characters/head-references/`, cạnh atlas/demo hiện hành theo [mục lục nhân vật](../../art/characters/README.md). Unity PNG ở `apps/client-unity/Assets/GameArt/<nhom>/`; chỉ import output được chọn, không import cả nguồn/reference. Không tạo cây thư mục rỗng để giả có content.
+- **Quy tắc xem nhiều ảnh qua Contact Sheet:** Khi cần duyệt/chọn asset từ thư mục nhiều ảnh (như `research/SRC NSOACE FIX/Data/Img/` hay `art-source/`), không đọc lẻ từng file PNG. Luôn chạy script Python/PIL ghép ứng viên thành 1 hoặc ít ảnh contact-sheet lớn có nhãn tên file + kích thước ở thư mục scratch tạm rồi chỉ đọc các sheet tổng hợp đó.
 - **Ngoại lệ đã chốt 2026-11-30:** bộ NPC/item/skill/UI ngoài map đặt tại [art/non-map](../../art/non-map/README.md); master và prompt ở `source/`, bản cắt ở nhóm chức năng. Chủ dự án chọn dùng `art/` thay `art-source/` cho bộ này. Đây là trạng thái chọn artwork, chưa là Unity import/acceptance.
 - Một source master, một PNG được import cho mỗi output; sửa source rồi export đè đúng file. Giữ `.meta` khi rename/move; layout sheet đổi phải kiểm sprite refs. Không export thêm bản “runtime PNG” giống hệt.
 - Nguồn pixel giữ cell/pivot theo Art; không trim từng pose hoặc scale lại character để nhét weapon. JSON export từ Aseprite chỉ là metadata presentation, không chứa luật damage/hit authority.
