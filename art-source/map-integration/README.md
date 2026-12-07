@@ -58,6 +58,50 @@ reconstruction before using the same Unity builder. The Map02 adapter follows th
 
 ## Unity verification
 
+### Repository and CI gate for map checkpoints
+
+Unity tests and pixel parity do not replace repository validation. Before each
+map milestone commit, stage only its reviewed files, then run the same checks as
+`.github/workflows/validate.yml` from the repository root:
+
+```sh
+python tools/check_doc_links.py
+python -m unittest discover -s tools/tests -v
+python .agents/skills/unity-csharp-scripting/scripts/check_unity_project.py apps/client-unity
+python .githooks/check_staged_files.py --all
+git diff --cached --check
+git lfs status
+git lfs fsck
+```
+
+The tracked-file guard reads index blobs, including LFS pointers, rather than
+large smudged artwork in the working tree. Keep `.gitattributes` unchanged unless
+a policy change is explicitly approved. Intentional resolved JSON tapes and
+saved review scenes can exceed 500000 bytes; inspect their purpose and add only
+their exact paths to `.githooks/large-file-allowlist.txt`, as for Map01/Map02.
+Do not exempt an entire map directory, raise the limit or allow forbidden media.
+Run the guard again after staging; never include pending Map03–08 work merely to
+make an unrelated checkpoint complete.
+
+Verify required modules, exporters, source locks, `.meta` files and checksums in
+a clean checkout/worktree with LFS objects present. Rebuild from module/source
+inputs there using the map's documented commands; do not rely on untracked local
+dependencies or use a panorama as input. Use repository-relative forward-slash
+paths, UTF-8 and portable temporary paths. Run the checks on Python 3.12; GitHub's
+Ubuntu/Windows matrix is the cross-platform evidence, not a Linux-only local run.
+
+After committing, run `git show --format= --check HEAD`. After pushing, use
+`gh run list --branch Son-world-maps --commit <full-sha>` and
+`gh run view <run-id> --log-failed` to inspect the actual workflow. A checkpoint
+is CI-verified only when both matrix jobs succeed. Preserve pending review work
+and the unrelated font/lockfile changes while investigating any failure.
+
+Map02 checkpoint `b9258f9` passed local Unity tests but failed both hosted jobs:
+the tracked-file guard rejected four Map02 module tapes and two review scenes
+whose exact paths were missing from the existing size allowlist. The correction
+adds those six source paths; it changes neither the validator/limit nor artwork,
+approval, gameplay, Unity source or LFS policy.
+
 Use **Huyen Lo → Map Artwork → Build Map01 Artwork Review**. The builder imports
 selected PNGs once by content hash under
 `Assets/GameArt/Environment/HuyenLo/Textures/`, using PPU96, Point, Full Rect,

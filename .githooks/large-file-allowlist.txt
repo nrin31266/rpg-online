@@ -21,3 +21,11 @@ art-source/map-integration/previews/map01-height-v1/exports/assembly.json
 apps/client-unity/Assets/Gameplay/Scenes/Review/Map01HeightPreview.unity
 apps/client-unity/Assets/Gameplay/Scenes/Review/Map01NpcReview.unity
 apps/client-unity/Assets/Gameplay/Scenes/Review/Map01PhysicsReview.unity
+# Map02 resolved environment/reference tapes and saved review fixtures.
+# Exact source-data paths only; the 500000-byte limit still applies elsewhere.
+art-source/map-integration/exports/thanh-truc-vien/assembly.json
+art-source/map-integration/exports/thanh-truc-vien/reference.json
+art-source/map-integration/previews/map02-height-v1/exports/assembly.json
+art-source/map-integration/previews/map02-height-v1/exports/reference.json
+apps/client-unity/Assets/Gameplay/Scenes/Review/Map02HeightPreview.unity
+apps/client-unity/Assets/Gameplay/Scenes/Review/Map02PhysicsReview.unity
