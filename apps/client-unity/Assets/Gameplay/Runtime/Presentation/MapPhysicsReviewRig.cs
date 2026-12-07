@@ -7,6 +7,8 @@ namespace HuyenLo.Probes.Presentation
     public sealed class MapPhysicsReviewRig : MonoBehaviour
     {
         [Serializable] public sealed class Sample { public string id; public Vector2 feet; }
+        [Serializable] public sealed class Route { public string id; public Vector2[] points; }
+        public Route[] routes;
         public BambooProbeMotor player;
         public Camera output;
         public Collider2D cameraBounds;

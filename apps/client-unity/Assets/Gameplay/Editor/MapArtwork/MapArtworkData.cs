@@ -23,7 +23,7 @@ namespace HuyenLo.MapArtwork.Editor
 
     [Serializable] public sealed class ArtworkDocument
     {
-        public string schema, adapter, mapId, targetRoot, artworkVersion;
+        public string schema, adapter, mapId, targetRoot, artworkVersion, role;
         public int width, height, ppu, gridPx, frameCount;
         public float frameSeconds;
         public ArtworkAsset[] assets;
@@ -34,10 +34,10 @@ namespace HuyenLo.MapArtwork.Editor
 
         public void Validate()
         {
-            if (schema != "huyen-lo-resolved-artwork-v1" || mapId != "mock_vankhe" ||
-                width != 6048 || height != 1728 || ppu != 96 || gridPx != 72 ||
-                referenceActors == null || referenceActors.Length != 0 || locks == null || locks.Length == 0)
-                throw new InvalidOperationException("Unexpected Map01 artwork contract");
+            if (schema != "huyen-lo-resolved-artwork-v1" || string.IsNullOrEmpty(mapId) ||
+                gridPx != 72 || width <= 0 || height <= 0 || width % gridPx != 0 || height % gridPx != 0 || ppu != 96 ||
+                referenceActors == null || (referenceActors.Length != 0 && role != "approved_reference") || locks == null || locks.Length == 0)
+                throw new InvalidOperationException("Unexpected approved artwork contract");
             var ids = new System.Collections.Generic.HashSet<string>();
             foreach (var a in assets)
                 if (!ids.Add(a.id) || a.width <= 0 || a.height <= 0)

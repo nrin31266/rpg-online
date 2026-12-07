@@ -43,3 +43,13 @@ The exception is limited to this Map01 checkpoint and this exact assertion.
 Other failures remain blocking. UI, equipment code, wait duration and assertions
 are untouched; no ignore/skip or CI suppression was added. Raw XML, traces,
 observer code and logs remain outside Git in temporary verification storage.
+
+## Map02 integration follow-up
+
+For the Map02 integration accepted on2026-12-07, the user explicitly authorized
+reuse of the same baseline evidence and the same exact sprite-identity timing
+exception. The UI/equipment code and the `.62s` wait/assertion remain unchanged.
+Map02 checks do not suppress, skip or mark that test as passed. Failures caused
+by obsolete NSO028 geometry expectations are separate integration consumers and
+must be updated to the approved native Map02 geometry, not covered by this
+exception. All other failures require investigation.

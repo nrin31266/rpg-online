@@ -1,9 +1,14 @@
 # Map 02 — Thanh Trúc Viện
 
-**APPROVED_ARTWORK — `thanh-truc-vien-approved-v1`.** Người dùng duyệt Polish03
-ngày2026-11-28. Chốt nguyên toàn cảnh6912×2016, kiến trúc, rừng trúc, sân luyện,
-cổng, Điện Nhập Phái và hai vùng overlap. Cleanup source/dữ liệu, không đổi pixel,
-placement, tỷ lệ, màu hay collision/routing đề xuất. Runtime Unity chưa nghiệm thu.
+**APPROVED_ARTWORK — `thanh-truc-vien-approved-v2`.** Người dùng duyệt
+`map02-height-v1` ngày2026-12-07. Panorama khớp tuyệt đối preview đã duyệt;
+6912×2016,PPU96,12 surface mới và toàn bộ marker đồng bộ. Giữ nguyên58 module,
+kiến trúc/background, hai overlap, sân giữa; không scale artwork/movement/camera.
+Unity CombatArena tích hợp cục bộ ở trạng thái REVIEW_PENDING, chưa chứng minh online.
+
+Approvalv1 và recipe cũ giữ tại `art-source/maps/thanh-truc-vien/approvals/`.
+Approval.json sở hữu phiên bản hiện hành; bảng kiểm kê chung là snapshot lịch sử.
+Renderer.py được giữ nguyên byte vì các map khác dùng chung helper này.
 
 - [Toàn cảnh chính thức](review/panorama.png), [terrain](review/terrain-only.png).
 - [Overview](review/overview.png), [QA surface/collision](review/qa.png),

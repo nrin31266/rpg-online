@@ -21,10 +21,13 @@ namespace HuyenLo.MapArtwork.Editor
         public string id,kind,zoneId,destinationZoneId,returnId,requiredQuestId;public int requiredLevel;
         public float[] local,destinationLocal,returnTriggerLocal,returnArrivalLocal;public float interactRange;
     }
+    [Serializable] public sealed class SpatialMob { public int slot,expectedLevel;public string marker,placementGroup,surface,expectedDefinitionId,legacySpawnGroup;public float[] local,walkLocal; }
+    [Serializable] public sealed class SpatialProp {public string id,kind,requiredQuestId;public int requiredLevel;public float[] local;}
     [Serializable] public sealed class Map01SpatialData
     {
         public string schema,mapId,artworkVersion,status;
         public SpatialNpc[] npcs;public SpatialPoint spawn,safeAnchor;public SpatialExit[] exits;
+        public SpatialMob[] mobs;public SpatialProp[] props;
     }
     public static class Map01NpcReviewBuilder
     {

@@ -210,7 +210,7 @@ namespace HuyenLo.MapArtwork.Editor
         [MenuItem("Huyen Lo/Map Artwork/Build Map01 Artwork Review")]
         public static void BuildReviewMenu() => BuildReview();
 
-        public static string BuildReview(string reviewName = ReviewName, string exportRelative = ExportRelative)
+        public static string BuildReview(string reviewName = ReviewName, string exportRelative = ExportRelative, string rootName = RootName, string cameraName = "Map01ReviewCamera")
         {
             if (EditorApplication.isPlaying || EditorApplication.isCompiling)
                 throw new InvalidOperationException("Editor must be idle");
@@ -231,10 +231,10 @@ namespace HuyenLo.MapArtwork.Editor
             }
             SceneManager.SetActiveScene(review);
             var offset = new Vector3(300, 0, 0);
-            var root = BuildIntoScene(review, document, sprites, offset);
-            var existing = review.GetRootGameObjects().FirstOrDefault(g => g.name == "Map01ReviewCamera");
+            var root = BuildIntoScene(review, document, sprites, offset, rootName);
+            var existing = review.GetRootGameObjects().FirstOrDefault(g => g.name == cameraName);
             if (existing != null) Object.DestroyImmediate(existing);
-            var cameraObject = new GameObject("Map01ReviewCamera");
+            var cameraObject = new GameObject(cameraName);
             SceneManager.MoveGameObjectToScene(cameraObject, review);
             var camera = cameraObject.AddComponent<Camera>();
             camera.orthographic = true;
@@ -252,7 +252,7 @@ namespace HuyenLo.MapArtwork.Editor
             additional.volumeLayerMask = 0;
             Selection.activeGameObject = root;
             if (SceneView.lastActiveSceneView != null)
-                SceneView.lastActiveSceneView.Frame(new Bounds(offset + new Vector3(31.5f, 9), new Vector3(63, 18, 1)), true);
+                SceneView.lastActiveSceneView.Frame(new Bounds(offset + new Vector3(document.width/(2f*document.ppu), document.height/(2f*document.ppu)), new Vector3(document.width/(float)document.ppu, document.height/(float)document.ppu, 1)), true);
             lastBuildMilliseconds = clock.Elapsed.TotalMilliseconds;
             return JsonUtility.ToJson(Statistics(root, document), true);
         }
@@ -298,26 +298,39 @@ namespace HuyenLo.MapArtwork.Editor
             };
         }
 
-        public static string CaptureReview(string outputDirectory, int frame = 0)
+        public static string CaptureReview(string outputDirectory, int frame = 0, string sceneName = ReviewName, string exportRelative = ExportRelative, string rootName = RootName, string cameraName = "Map01ReviewCamera", string fileStem = "unity-map01-frame-")
         {
-            var scene = SceneManager.GetSceneByName(ReviewName);
-            return CaptureArtworkScene(scene, outputDirectory, frame);
+            var scene = SceneManager.GetSceneByName(sceneName);
+            return CaptureArtworkScene(scene, outputDirectory, frame, exportRelative, rootName, cameraName, fileStem);
         }
 
-        public static string CaptureArtworkScene(Scene scene, string outputDirectory, int frame = 0, string exportRelative = ExportRelative)
+        public static string CaptureArtworkScene(Scene scene, string outputDirectory, int frame = 0, string exportRelative = ExportRelative, string rootName = RootName, string cameraName = "Map01ReviewCamera", string fileStem = "unity-map01-frame-")
         {
             if (!scene.IsValid()) throw new InvalidOperationException("Build the owned review first");
             var roots = scene.GetRootGameObjects();
-            var root = roots.Single(g => g.name == RootName);
-            var camera = roots.Single(g => g.name == "Map01ReviewCamera").GetComponent<Camera>();
+            var root = roots.Single(g => g.name == rootName);
+            var camera = roots.Single(g => g.name == cameraName).GetComponent<Camera>();
             var sequences = root.GetComponentsInChildren<MapArtworkWaterSequence>();
             var states = sequences.Select(s => s.animate).ToArray();
+            // Owned review scenes share the same layer/origin. An additive old
+            // review must not appear in this scene's native parity capture.
+            // This render-only flag leaves enabled state/lifecycle untouched.
+            var excluded = new List<Renderer>();
+            for (int i = 0; i < SceneManager.sceneCount; i++)
+            {
+                var other = SceneManager.GetSceneAt(i);
+                if (other == scene || !other.isLoaded) continue;
+                foreach (var g in other.GetRootGameObjects())
+                    foreach (var renderer in g.GetComponentsInChildren<Renderer>(true))
+                        if (!renderer.forceRenderingOff) excluded.Add(renderer);
+            }
             var document = LoadDocument(exportRelative);
             var target = new RenderTexture(document.width, document.height, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB) { antiAliasing = 1 };
             var prior = RenderTexture.active;
             var image = new Texture2D(document.width, document.height, TextureFormat.RGBA32, false, false);
             try
             {
+                foreach (var renderer in excluded) renderer.forceRenderingOff = true;
                 for (int i = 0; i < sequences.Length; i++) { sequences[i].animate = false; sequences[i].ApplyFrame(frame); }
                 target.Create();
                 camera.aspect = document.width / (float)document.height;
@@ -328,13 +341,14 @@ namespace HuyenLo.MapArtwork.Editor
                 image.ReadPixels(new Rect(0, 0, document.width, document.height), 0, 0, false);
                 image.Apply(false);
                 Directory.CreateDirectory(outputDirectory);
-                string path = Path.Combine(outputDirectory, "unity-map01-frame-" + frame + ".png");
+                string path = Path.Combine(outputDirectory, fileStem + frame + ".png");
                 File.WriteAllBytes(path, image.EncodeToPNG());
                 File.WriteAllText(Path.Combine(outputDirectory, "unity-build-statistics.json"), JsonUtility.ToJson(Statistics(root, document), true));
                 return path;
             }
             finally
             {
+                foreach (var renderer in excluded) if (renderer != null) renderer.forceRenderingOff = false;
                 camera.ResetAspect(); // native capture must not stretch the interactive Game View
                 RenderTexture.active = prior;
                 target.Release();

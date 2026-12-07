@@ -4057,7 +4057,7 @@
       "id": "class_hall",
       "root_px": [
         5112,
-        1008
+        1152
       ],
       "layer": "architecture_back",
       "assembly": "class_hall"
@@ -4075,7 +4075,7 @@
       "id": "supply_shelter",
       "root_px": [
         1224,
-        1080
+        1224
       ],
       "layer": "architecture_back",
       "assembly": "supply_shelter"
@@ -4084,7 +4084,7 @@
       "id": "entrance_gate",
       "root_px": [
         6480,
-        1152
+        1224
       ],
       "layer": "architecture_back",
       "assembly": "entrance_gate"
@@ -4093,7 +4093,7 @@
       "id": "sword_rack",
       "root_px": [
         4680,
-        1008
+        1152
       ],
       "layer": "props_back",
       "asset": "sword_rack",
@@ -4106,7 +4106,7 @@
       "id": "sword_sign",
       "root_px": [
         4680,
-        852
+        996
       ],
       "layer": "props_back",
       "asset": "sword_plaque",
@@ -4119,7 +4119,7 @@
       "id": "bow_rack",
       "root_px": [
         5544,
-        1008
+        1152
       ],
       "layer": "props_back",
       "asset": "bow_rack",
@@ -4132,7 +4132,7 @@
       "id": "bow_sign",
       "root_px": [
         5544,
-        852
+        996
       ],
       "layer": "props_back",
       "asset": "bow_plaque",
@@ -4145,7 +4145,7 @@
       "id": "q2_supply",
       "root_px": [
         1188,
-        1080
+        1224
       ],
       "layer": "props_back",
       "asset": "supply_rack",
@@ -4210,7 +4210,7 @@
       "id": "flag_3",
       "root_px": [
         5976,
-        1152
+        1224
       ],
       "layer": "props_back",
       "asset": "jade_banner",
@@ -4223,7 +4223,7 @@
       "id": "flag_4",
       "root_px": [
         6228,
-        1152
+        1224
       ],
       "layer": "props_back",
       "asset": "jade_banner",
@@ -4262,7 +4262,7 @@
       "id": "fence_2",
       "root_px": [
         6048,
-        1152
+        1224
       ],
       "layer": "props_back",
       "asset": "academy_fence",
@@ -4302,7 +4302,7 @@
       "asset": "wood_post_repeat",
       "root_px": [
         1656,
-        954
+        1098
       ],
       "anchor_px": [
         0,
@@ -4315,7 +4315,7 @@
       "asset": "wood_post_repeat",
       "root_px": [
         1656,
-        1026
+        1170
       ],
       "anchor_px": [
         0,
@@ -4328,7 +4328,7 @@
       "asset": "wood_post_repeat",
       "root_px": [
         1656,
-        1098
+        1242
       ],
       "anchor_px": [
         0,
@@ -4341,7 +4341,7 @@
       "asset": "wood_post_repeat",
       "root_px": [
         1800,
-        954
+        1098
       ],
       "anchor_px": [
         0,
@@ -4354,7 +4354,7 @@
       "asset": "wood_post_repeat",
       "root_px": [
         1800,
-        1026
+        1170
       ],
       "anchor_px": [
         0,
@@ -4367,7 +4367,7 @@
       "asset": "wood_post_repeat",
       "root_px": [
         1800,
-        1098
+        1242
       ],
       "anchor_px": [
         0,
@@ -4380,7 +4380,7 @@
       "asset": "wood_post_repeat",
       "root_px": [
         1800,
-        1170
+        1314
       ],
       "anchor_px": [
         0,
@@ -4731,7 +4731,7 @@
       "asset": "bamboo_open",
       "root_px": [
         1782,
-        1224
+        1296
       ],
       "anchor_px": [
         270,
@@ -4744,7 +4744,7 @@
       "asset": "bamboo_dense",
       "root_px": [
         2184,
-        1296
+        1368
       ],
       "anchor_px": [
         270,
@@ -4796,7 +4796,7 @@
       "asset": "bamboo_mid",
       "root_px": [
         4464,
-        1152
+        1224
       ],
       "anchor_px": [
         270,
@@ -4809,7 +4809,7 @@
       "asset": "bamboo_open",
       "root_px": [
         5868,
-        1152
+        1296
       ],
       "anchor_px": [
         270,
@@ -4822,7 +4822,7 @@
       "asset": "bamboo_low",
       "root_px": [
         6066,
-        1152
+        1224
       ],
       "anchor_px": [
         216,
@@ -4835,7 +4835,7 @@
       "asset": "bamboo_thicket",
       "root_px": [
         6876,
-        1152
+        1224
       ],
       "anchor_px": [
         270,
@@ -4913,7 +4913,7 @@
       "asset": "yard_notice",
       "root_px": [
         828,
-        1296
+        1368
       ],
       "anchor_px": [
         108,
@@ -4965,7 +4965,7 @@
       "asset": "movement_sign",
       "root_px": [
         1638,
-        1152
+        1296
       ],
       "anchor_px": [
         90,
@@ -4978,7 +4978,7 @@
       "asset": "academy_fence",
       "root_px": [
         6120,
-        1152
+        1224
       ],
       "anchor_px": [
         108,
@@ -4991,7 +4991,7 @@
       "asset": "academy_fence",
       "root_px": [
         6804,
-        1152
+        1224
       ],
       "anchor_px": [
         108,
@@ -5003,7 +5003,7 @@
       "id": "entrance_return",
       "root_px": [
         6732,
-        1152
+        1224
       ],
       "layer": "props_back",
       "asset": "return_sign",
@@ -5017,7 +5017,7 @@
       "asset": "lower_return_sign",
       "root_px": [
         756,
-        1584
+        1512
       ],
       "anchor_px": [
         90,
@@ -5077,7 +5077,7 @@
       "asset": "grass_clump",
       "feet_px": [
         720,
-        1584
+        1512
       ],
       "anchor_px": [
         36,
@@ -5088,7 +5088,7 @@
       "asset": "small_rock",
       "feet_px": [
         1944,
-        1584
+        1512
       ],
       "anchor_px": [
         36,
@@ -5143,7 +5143,7 @@
       "asset": "grass_clump",
       "feet_px": [
         5904,
-        1224
+        1296
       ],
       "anchor_px": [
         36,
@@ -5154,7 +5154,7 @@
       "asset": "small_rock",
       "feet_px": [
         6120,
-        1152
+        1224
       ],
       "anchor_px": [
         36,
@@ -5165,7 +5165,7 @@
       "asset": "grass_clump",
       "feet_px": [
         6804,
-        1152
+        1224
       ],
       "anchor_px": [
         36,
@@ -5425,11 +5425,11 @@
       ]
     }
   ],
-  "coordinate_policy": "All positions proposed; no Unity changes; Map01 helpers and artwork read-only",
+  "coordinate_policy": "Approved native positions / PPU96; source-driven Unity binding, no movement or combat tuning.",
   "environment_family": "Forest",
   "source_notes": "Original academy artwork; references studied, no NSO pixels or full-scene background imports.",
-  "art_revision": "thanh-truc-vien-approved-v1",
-  "polish_scope": "Approved Polish03 appearance, consolidated sources; no artwork or functional placement changes.",
+  "art_revision": "thanh-truc-vien-approved-v2",
+  "polish_scope": "User-approved Height V1; unchanged module pixels, selective native-grid height changes and attached placement translation.",
   "ground_details": [
     {
       "asset": "bamboo_litter",
@@ -5451,7 +5451,7 @@
       "asset": "bamboo_litter",
       "xy_px": [
         648,
-        1584
+        1512
       ],
       "collision": "none; material decal clipped to terrain alpha"
     },
@@ -5459,7 +5459,7 @@
       "asset": "bamboo_litter",
       "xy_px": [
         1800,
-        1224
+        1296
       ],
       "collision": "none; material decal clipped to terrain alpha"
     },
@@ -5467,7 +5467,7 @@
       "asset": "bamboo_litter",
       "xy_px": [
         2220,
-        1296
+        1368
       ],
       "collision": "none; material decal clipped to terrain alpha"
     },
@@ -5483,7 +5483,7 @@
       "asset": "bamboo_litter",
       "xy_px": [
         5796,
-        1224
+        1368
       ],
       "collision": "none; material decal clipped to terrain alpha"
     },
@@ -5491,7 +5491,7 @@
       "asset": "bamboo_litter",
       "xy_px": [
         6048,
-        1152
+        1224
       ],
       "collision": "none; material decal clipped to terrain alpha"
     },
@@ -5499,7 +5499,7 @@
       "asset": "bamboo_litter",
       "xy_px": [
         6696,
-        1152
+        1224
       ],
       "collision": "none; material decal clipped to terrain alpha"
     },
@@ -5539,7 +5539,7 @@
       "asset": "court_flagstone",
       "xy_px": [
         4608,
-        1008
+        1152
       ],
       "collision": "none; material decal clipped to terrain alpha"
     },
@@ -5547,7 +5547,7 @@
       "asset": "court_flagstone",
       "xy_px": [
         4752,
-        1008
+        1152
       ],
       "collision": "none; material decal clipped to terrain alpha"
     },
@@ -5555,7 +5555,7 @@
       "asset": "court_flagstone",
       "xy_px": [
         4896,
-        1008
+        1152
       ],
       "collision": "none; material decal clipped to terrain alpha"
     },
@@ -5563,7 +5563,7 @@
       "asset": "court_flagstone",
       "xy_px": [
         5040,
-        1008
+        1152
       ],
       "collision": "none; material decal clipped to terrain alpha"
     },
@@ -5571,7 +5571,7 @@
       "asset": "court_flagstone",
       "xy_px": [
         5184,
-        1008
+        1152
       ],
       "collision": "none; material decal clipped to terrain alpha"
     },
@@ -5579,7 +5579,7 @@
       "asset": "court_flagstone",
       "xy_px": [
         5328,
-        1008
+        1152
       ],
       "collision": "none; material decal clipped to terrain alpha"
     },
@@ -5587,7 +5587,7 @@
       "asset": "court_flagstone",
       "xy_px": [
         5472,
-        1008
+        1152
       ],
       "collision": "none; material decal clipped to terrain alpha"
     },
@@ -5603,7 +5603,7 @@
       "asset": "step_cheek_left",
       "xy_px": [
         720,
-        1236
+        1308
       ],
       "collision": "none; material decal clipped to terrain alpha"
     },
@@ -5611,7 +5611,7 @@
       "asset": "step_cheek_right",
       "xy_px": [
         1440,
-        1164
+        1308
       ],
       "collision": "none; material decal clipped to terrain alpha"
     },
@@ -5619,7 +5619,7 @@
       "asset": "step_cheek_right",
       "xy_px": [
         2016,
-        1308
+        1380
       ],
       "collision": "none; material decal clipped to terrain alpha"
     },
@@ -5643,7 +5643,7 @@
       "asset": "step_cheek_left",
       "xy_px": [
         4464,
-        1164
+        1236
       ],
       "collision": "none; material decal clipped to terrain alpha"
     },
@@ -5651,7 +5651,7 @@
       "asset": "step_cheek_right",
       "xy_px": [
         5616,
-        1092
+        1236
       ],
       "collision": "none; material decal clipped to terrain alpha"
     },
@@ -5659,7 +5659,7 @@
       "asset": "step_cheek_right",
       "xy_px": [
         5760,
-        1236
+        1380
       ],
       "collision": "none; material decal clipped to terrain alpha"
     },
@@ -5667,7 +5667,7 @@
       "asset": "step_cheek_left",
       "xy_px": [
         5976,
-        1164
+        1236
       ],
       "collision": "none; material decal clipped to terrain alpha"
     },
@@ -5675,7 +5675,7 @@
       "asset": "earth_shelf_0",
       "xy_px": [
         576,
-        1602
+        1530
       ],
       "collision": "none; material decal clipped to terrain alpha"
     },
@@ -5683,7 +5683,7 @@
       "asset": "earth_shelf_1",
       "xy_px": [
         1224,
-        1602
+        1530
       ],
       "collision": "none; material decal clipped to terrain alpha"
     },
@@ -5691,7 +5691,7 @@
       "asset": "earth_shelf_0",
       "xy_px": [
         1872,
-        1602
+        1530
       ],
       "collision": "none; material decal clipped to terrain alpha"
     },
@@ -5715,7 +5715,7 @@
       "asset": "ledge_junction",
       "xy_px": [
         720,
-        1590
+        1518
       ],
       "collision": "none; material decal clipped to terrain alpha"
     },
@@ -5723,7 +5723,7 @@
       "asset": "ledge_junction",
       "xy_px": [
         2088,
-        1590
+        1518
       ],
       "collision": "none; material decal clipped to terrain alpha"
     },

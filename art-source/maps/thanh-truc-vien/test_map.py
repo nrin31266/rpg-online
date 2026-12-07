@@ -61,9 +61,14 @@ class AcademyTests(unittest.TestCase):
                 for x in range(p['x_span_px'][0]//72,p['x_span_px'][1]//72):tops[x]=min(tops[x],p['y_px']//72)
         merged=r.terrain(self.data,self.layers)
         for layer in d['visual_layers']:
+            own={}
+            for q in layer['tiles']:own[q['xy_px'][0]//72]=min(own.get(q['xy_px'][0]//72,28),q['xy_px'][1]//72)
+            # Independent overlap layers do not share a flattened wall profile.
+            # A base-solid side can remain real below a separate upper visual.
+            layer_tops=[own.get(i,d['base_profile_cells'][i]) for i in range(96)]
             for p in layer['tiles']:
                 x,y=[v//72 for v in p['xy_px']]
-                if 0<x<95 and y>=max(tops[x-1],tops[x+1]) and '_middle_' in p['tile']:
+                if 0<x<95 and y>=max(layer_tops[x-1],layer_tops[x+1]) and '_middle_' in p['tile']:
                     self.assertFalse(p['tile'].endswith(('_left','_right')),p)
         for x,top in enumerate(tops):
             for y in range(top,28):
@@ -161,8 +166,11 @@ class AcademyTests(unittest.TestCase):
         expected={r.ROOT/p for p in manifest['outputs'] if '/review/' in p}
         self.assertEqual(set((r.PACKAGE/'review').iterdir()),expected)
         source=r.Path(__file__).parent
-        self.assertEqual({p.name for p in source.iterdir()},{'build.py','renderer.py','draw_modules.py','test_map.py','source.md'})
+        self.assertEqual({p.name for p in source.iterdir()},{'build.py','renderer.py','draw_modules.py','test_map.py','source.md','approvals'})
         self.assertFalse(any('references/nso/' in p for p in manifest['input_sha256']))
-        self.assertEqual(manifest['runtime'],'PENDING_NOT_IMPORTED')
+        self.assertEqual(manifest['runtime'],'LOCAL_COMBATARENA_REVIEW_PENDING')
+        history=r.read(r.PACKAGE/'approval.json')['history_sha256']
+        self.assertEqual(len(history),4)
+        for path,h in history.items():self.assertEqual(r.sha((r.ROOT/path).read_bytes()),h)
 
 if __name__=='__main__':unittest.main()

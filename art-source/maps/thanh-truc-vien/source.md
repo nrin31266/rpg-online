@@ -81,3 +81,9 @@ manifest hay approval Map01, Forest/Bridge, NSO, character hoặc mob.
 ### Module cục bộ được giữ
 
 `woven_wall`, `hall_window`, `academy_door`, `stone_plinth`, `gate_pier`, `gate_crossbeam`, `gate_plaque`, `class_plaque`, `training_plaque`, `supply_plaque`, `sword_plaque`, `bow_plaque`, `return_sign`, `jade_banner`, `sword_rack`, `bow_rack`, `supply_rack`, `practice_drum`, `bamboo_thicket`, `bamboo_back_thicket`, `hall_crest`, `academy_fence`, `bamboo_low`, `bamboo_dense`, `bamboo_mid`, `bamboo_far`, `academy_ridge_far`, `academy_ridge_mid`, `yard_notice`, `training_weights`, `arrow_bundle`, `bamboo_litter`, `ledge_junction`, `course_cap_left`, `course_cap_0`, `course_cap_1`, `course_cap_2`, `course_cap_right`, `hall_cap_left`, `hall_cap_0`, `hall_cap_1`, `hall_cap_2`, `hall_cap_right`, `academy_column`, `practice_bay`, `equipment_shelf`, `academy_pennant`, `practice_court`, `court_flagstone`, `step_cheek_left`, `step_cheek_right`, `earth_shelf_0`, `earth_shelf_1`, `bamboo_open`, `movement_sign`, `lower_return_sign`, `hall_return_sign`, `yard_identity_plaque`.
+
+
+Height V1 promoted exactly as user-approved on2026-12-07. Approvalv1/layout/scene
+preimages and delta are retained in approvals/. Official rendering reads only
+the current package, never the historical preview or a flattened panorama.
+Shared renderer.py and58 generated module PNGs remain byte-identical.

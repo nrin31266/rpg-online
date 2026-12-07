@@ -801,7 +801,7 @@ namespace HuyenLo.ProbeTests
             Assert.AreEqual("anchor_vankhe", worldInter.BoundSafeAnchorId);
             Assert.AreEqual(combat.MaxHP, combat.PlayerHP);
 
-            // Thanh Truc Vien (NSO 028 pure flip + 10-col East yard + 1 earth pad -> 60x15)
+            // Thanh Truc Vien approved-v2: native modules, no NSO028 moat/sentinel.
             Assert.IsTrue(zoneMgr.SwitchZone(ArenaMockZoneManager.ThanhTrucVienZoneId));
             yield return null;
             Assert.IsTrue(arena.Npcs[(int)NpcId.PhongDu].view.gameObject.activeInHierarchy);
@@ -811,31 +811,21 @@ namespace HuyenLo.ProbeTests
             Assert.IsFalse(questArrowRt.gameObject.activeSelf, "QuestGuideArrow must only point to NPCs inside the current map");
             Assert.AreEqual(5, combat.Mobs.Count(m => m.view != null && m.view.Definition != null && m.view.Definition.dummy));
             var ttvMobSr = combat.Mobs[0].view.GetComponentInChildren<SpriteRenderer>();
-            var ttvBackRenderer = GameObject.Find("MapRoot_MockThanhTrucVien/BackgroundBamboo").GetComponent<TilemapRenderer>();
-            Assert.Greater(ttvMobSr.sortingOrder, ttvBackRenderer.sortingOrder, "Mobs must always render above background scenery");
+            var ttvRoot=zoneMgr.FindZone(ArenaMockZoneManager.ThanhTrucVienZoneId).mapRoot;
+            Assert.IsNull(ttvRoot.transform.Find("GroundWithCliffEdges"));
+            var ttvScenery=ttvRoot.GetComponentsInChildren<Renderer>(true).Where(r=>r is TilemapRenderer || r is SpriteRenderer).ToArray();
+            Assert.IsNotEmpty(ttvScenery);Assert.IsTrue(ttvScenery.All(r=>r.sortingOrder<ttvMobSr.sortingOrder), "Real dummies must render ahead of native environment layers");
             Assert.IsTrue(worldInter.TryGetAnchorPosition("HV_Q2_SupplyRack", out Vector3 ttvRackPos));
-            Assert.Less(ttvRackPos.x, 4.0f, "Flipped 028 must place supply rack at West hilltop");
-            Assert.AreEqual(9.00f, ttvRackPos.y, 0.1f);
-            Assert.IsTrue(motor.PlaceOnGround(new Vector2(21.0f, 7.60f), resetCombat: false));
-            yield return new WaitForFixedUpdate();
-            Assert.IsTrue(motor.Grounded);
-            // Submerging in #028 padded water moat (x=9.0, riverbed at y=1.50u) must stand cleanly on riverbed, never sink to bedrock (0.75u)
-            var ttvInput = Object.FindAnyObjectByType<BambooProbeInput>();
-            bool prevTtvInput = ttvInput != null && ttvInput.enabled;
-            if (ttvInput != null) ttvInput.enabled = false;
-            motor.transform.position = new Vector3(9.0f, 2.05f, 0f);
-            motor.ClearInput();
-            for (int f = 0; f < 28; f++) { motor.SubmitIntent(0f, false, false, false, sinkPressed: true); yield return new WaitForFixedUpdate(); }
-            if (ttvInput != null) ttvInput.enabled = prevTtvInput;
-            Assert.IsTrue(motor.Submerged, "Submerging inside #028 water moat must trigger Submerged state");
-            Assert.GreaterOrEqual(motor.Position.y, 1.45f, "Player submerging in #028 water moat must stop on WaterBed (1.50u), not sink through earth to 0.75u");
-
-            motor.PlaceOnGround(new Vector2(2.6f, 9.10f), resetCombat: false);
-            yield return new WaitForFixedUpdate();
-            motor.SetMove(-1f);
-            for (int f = 0; f < 30; f++) yield return new WaitForFixedUpdate();
-            motor.ClearInput();
-            Assert.GreaterOrEqual(motor.Position.x, 0.70f);
+            Assert.AreEqual(12.375f,ttvRackPos.x,.001f);Assert.AreEqual(8.25f,ttvRackPos.y,.001f);
+            foreach(var feet in new[]{new Vector2(12.75f,8.25f),new Vector2(12.75f,5.25f),new Vector2(56.25f,9f),new Vector2(56.25f,6f)})
+            {
+                Assert.IsTrue(motor.PlaceOnGround(feet,resetCombat:false));yield return new WaitForFixedUpdate();
+                Assert.IsTrue(motor.Grounded);Assert.AreEqual(feet.y,motor.Position.y,.04f,"Both approved overlap floors must support the actor");
+            }
+            Assert.IsFalse(ttvRoot.GetComponentsInChildren<BambooProbeSurface>(true).Any(s=>s.Water),"Approved Map02 has no NSO028 moat");
+            motor.PlaceOnGround(new Vector2(2.6f,6.1f),resetCombat:false);yield return new WaitForFixedUpdate();motor.SetMove(-1f);
+            for(int f=0;f<30;f++)yield return new WaitForFixedUpdate();motor.ClearInput();
+            Assert.GreaterOrEqual(motor.Position.x,.30f,"Native canvas boundary must contain the unchanged player body");
 
             // Suong Hoa Nguyen (NSO 004 Sakura raised +3 -> 120x15) -> max <= 3 mobs/pocket + open waterfall pond + tight EdgeExit trigger
             Assert.IsTrue(zoneMgr.SwitchZone(ArenaMockZoneManager.SuongHoaZoneId));
@@ -1313,6 +1303,10 @@ namespace HuyenLo.ProbeTests
                     Assert.AreEqual(0f, cb.min.x, 0.02f, "Approved module canvas has no NSO sentinel column");
                     Assert.AreEqual(63f, cb.max.x, 0.02f);
                     Assert.AreEqual(18f, cb.size.y, 0.02f);
+                }
+                else if(z.zoneId==ArenaMockZoneManager.ThanhTrucVienZoneId)
+                {
+                    Assert.AreEqual(0f,cb.min.x,.02f);Assert.AreEqual(72f,cb.max.x,.02f);Assert.AreEqual(21f,cb.size.y,.02f);
                 }
                 else
                     Assert.AreEqual(ZoneMatrixTopology.TileSize, cb.min.x, 0.02f, $"{z.zoneId} CameraBounds must crop col 0 sentinel frame");

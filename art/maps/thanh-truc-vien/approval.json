@@ -1,25 +1,25 @@
 {
   "id": "thanh-truc-vien",
-  "version": "thanh-truc-vien-approved-v1",
-  "approved_from": "Polish03",
+  "version": "thanh-truc-vien-approved-v2",
+  "approved_from": "map02-height-v1",
   "status": "APPROVED_ARTWORK",
   "reviewer": "người dùng",
-  "approved_date": "2026-11-28",
-  "scope": "Approved current panorama, terrain, architecture, bamboo, training yard, gate, hall, two overlap areas and functional placements. Cleanup only; no pixel redesign.",
-  "runtime": "PENDING_NOT_IMPORTED",
+  "approved_date": "2026-12-07",
+  "scope": "Exact user-approved Height V1:12 surface changes, attached placements and markers including auxiliary dummy05 X+36px. Original artwork modules, dimensions, PPU and gameplay unchanged.",
+  "runtime": "LOCAL_COMBATARENA_REVIEW_PENDING",
   "dimensions_px": [
     6912,
     2016
   ],
-  "panorama_sha256": "5f1be8eb06de38cdfdfb608acbdb395477dfdfb37cc65832514d30729a4c5b1d",
-  "panorama_rgba_sha256": "e8b3911558b661035af8f0b136649e7e43fd67423dc10bc3665360de2b6c3411",
-  "layout_content_sha256": "559d8260455716550edac4d1e067d8849fd6a121f40f52c6bbbe8ba30ab75cfa",
-  "layout_sha256": "471d050f0c84dc7eddb2859a8dd3a6b0d4e0be2698dfc7b148b4998385bf40ec",
-  "scene_sha256": "48c8ac202225348f47972c4086f60158e07abbd5d255fc7ca32e7f4781f4657b",
+  "panorama_sha256": "90bf9ce71830dc9a617bc8d18b5913f3f79cd786a8b70ab53dc62235d23a6901",
+  "panorama_rgba_sha256": "e30d8fe8b859104d9c019d282c62af9fb8430dd2cf053bdd29b9b284a518d965",
+  "layout_content_sha256": "be5c25020c7d8f583c6c6408b374ec752d38f22e386975481b164a97b2e0769a",
+  "layout_sha256": "7a7e6dc842e2fcf18141de147aaefb75f4ec0dd84eb5264f45f5cf5473ee568f",
+  "scene_sha256": "55bd3cb49ceca656ce27aa0e21f272e0e5cdf8a820721a405520be7f241af307",
   "overlap_layer_sha256": {
-    "HV_COURSE_OVERLAP_upper": "70efd8323ab1bbf0835bd7613ec3ad053c2a066dabb03635b7a32b9a014106d9",
-    "HV_COURSE_OVERLAP_lower": "6c3e45e5247f552cf1c279564446f4050458f1759248a98eaf86e382f1fb86cd",
-    "HV_HALL_OVERLAP_upper": "d4879750224e5dcc8643fcad42ba57df27fd357b569265ab1166d11a8026f4ac",
+    "HV_COURSE_OVERLAP_upper": "b66b5389c913088bcec7920ba4a70de2346d3670367c684cc4989f2efa52b2e0",
+    "HV_COURSE_OVERLAP_lower": "9802d61bd4645f91f29fdbf8e49928215369d079f5c2a5a5e7f7078017aa1094",
+    "HV_HALL_OVERLAP_upper": "d1075920c78bdcabc44b7b2735eef7f563aa342aab31824a52c4644a667e5077",
     "HV_HALL_OVERLAP_lower": "b493daeb63af0cd84965d62dfe63dacf890db75be342b996a3a7f06aeb0eea6c"
   },
   "locked_outputs": {
@@ -81,17 +81,20 @@
     "art/maps/thanh-truc-vien/sprites/lower_return_sign.png": "829d374b31dc322bb1f1911c46375480402664f63fd099754ed80506ac36c2c2",
     "art/maps/thanh-truc-vien/sprites/hall_return_sign.png": "9393ebf9f6c6e0dfcc7c6cc5fc85bbfc9bfe61edb04ab94ade23435824516f3e",
     "art/maps/thanh-truc-vien/sprites/yard_identity_plaque.png": "d19d5b31461bcbda1b63e1f89673b47dbcb80506787a4d1799ba0df6d612c4f2",
-    "art/maps/thanh-truc-vien/review/panorama.png": "5f1be8eb06de38cdfdfb608acbdb395477dfdfb37cc65832514d30729a4c5b1d",
-    "art/maps/thanh-truc-vien/review/terrain-only.png": "5bd9e69f2681772b0e8216372bbd947e9204c9873fe1410c1bc995d99586c391",
-    "art/maps/thanh-truc-vien/review/gameplay-west.png": "6adb3ee307031ef4916eb2492a1d6539d897647e096faa5d3994bd1a8dc09bf5",
-    "art/maps/thanh-truc-vien/review/gameplay-center.png": "971a4b8944975b5e2d6ff0af9aaefff084b1985ee95c2dc999232b2b83524693",
-    "art/maps/thanh-truc-vien/review/gameplay-east.png": "cd508e9cc033eb1d9ff5d0deb8377d25e5c624299d7a5a2e35c86f9377a24f80",
-    "art/maps/thanh-truc-vien/review/closeup-gate.png": "e42e7c726f3bff2bbbc42d3261a396117db80a99e1a65914ae6b58a2eb40afa8",
-    "art/maps/thanh-truc-vien/review/closeup-movement.png": "e5f3f7b33077fb803509f6ed83adb2fb544762f763fd95ce0213e5366b4cbe25",
-    "art/maps/thanh-truc-vien/review/closeup-q2.png": "a0376db604a855d2cdca97aad567c985ab04b9410b724b119fe6c588cd9613ed",
-    "art/maps/thanh-truc-vien/review/closeup-dummy-yard.png": "8701635643203f3fc3632ad30b15bd2212ca12fbd5d9cbd39426d1d1e94817b5",
-    "art/maps/thanh-truc-vien/review/closeup-class-hall.png": "d0413dd6dd90e3663a34396660e3a045177c7c8537b240f674bbdb5084692e79",
-    "art/maps/thanh-truc-vien/review/overlap-qa.png": "1a7d89fc4b9b49e0058637b199465cf369c2958db60b742fcf868b4edfd38447"
+    "art/maps/thanh-truc-vien/review/panorama.png": "90bf9ce71830dc9a617bc8d18b5913f3f79cd786a8b70ab53dc62235d23a6901",
+    "art/maps/thanh-truc-vien/review/terrain-only.png": "92e35c9a8808fcaa07f2008ac78abea5efdaf2841bd6035dc5497a29d9d8cbb4",
+    "art/maps/thanh-truc-vien/review/overview.png": "bf926508b177da32229efe95c5c1a34a25cd8128338b4e4cd53175d4d3d57289",
+    "art/maps/thanh-truc-vien/review/gameplay-west.png": "0fdc017f8fa00e099b44401e693941009edb97e93a1a9017f1c1c568574cd976",
+    "art/maps/thanh-truc-vien/review/gameplay-center.png": "eb39fb67ec5ed2f6309f3251d4ecd166034778cbf5a5948496c5389e0b8e51f2",
+    "art/maps/thanh-truc-vien/review/gameplay-east.png": "7a8e7c34efaef74f2036dec7d08d1d5ce7bf733f6b0a945a95f87b3e3b77dd8c",
+    "art/maps/thanh-truc-vien/review/closeup-gate.png": "4e3920b613cc11094045fe68d9f3a12fab22543084aaa4359066d06410a4d89b",
+    "art/maps/thanh-truc-vien/review/closeup-movement.png": "d9a9f1b48dd09eb918b68831f8fbbe60894ad1a4fa84833716e69593e95fbd84",
+    "art/maps/thanh-truc-vien/review/closeup-q2.png": "4949c95cdf72fcc5ff814dcb989cc03b6de4634b111b1efa892e32399363a9a0",
+    "art/maps/thanh-truc-vien/review/closeup-dummy-yard.png": "ef96b4e1e39982378989fee54836c5aa5311460cd13aa7c23c86f655247b2eff",
+    "art/maps/thanh-truc-vien/review/closeup-class-hall.png": "1c3878785cdb8315c01cbd571b0f74b4b9c96abe22bd0302f1c667259089999b",
+    "art/maps/thanh-truc-vien/review/overlap-qa.png": "2f7f721c482f1bdfcbae452a564c510d1ee9da422e5c177362dd94a0b0146f17",
+    "art/maps/thanh-truc-vien/review/modules-sheet.png": "e2cbeb8534c792e1b66e8998149155c9863c9416c958da3c812af2634ba40245",
+    "art/maps/thanh-truc-vien/review/qa.png": "dcb6c21dec3aab1a965d966883b72e9a16f088cf3a20664a65d5153fcb28b95e"
   },
   "shared_input_sha256": {
     "art/maps/van-khe-thon/sprites/roof_left.png": "f191c6856b2c2cf4b2374e5e3bd410af7b24a4272205863ff96a891b6096edc4",
@@ -141,5 +144,11 @@
     "art/maps/van-khe-thon/sprites/terrain/lower_cap_2.png": "3f2932b55027ad6f0bd9df16e5180bc09e8606f5f06d458a9edfaff645c094e5",
     "art/maps/van-khe-thon/sprites/terrain/lower_cap_right.png": "46ab6d62bae7230b262523319c712173f5661993071391b464d7644a8f30f0ee",
     "art-source/maps/van-khe-thon/renderer.py": "b9b35771bc62f7451e756d81e99f97b615ed930f9689782477d8a31f6b7df8fc"
+  },
+  "history_sha256": {
+    "art-source/maps/thanh-truc-vien/approvals/height-v1-change.json": "f90931c50b38f8cac5dbdac894778908aecf9d7ba3132d0f28120a13cb0aa45d",
+    "art-source/maps/thanh-truc-vien/approvals/layout-v1.json": "471d050f0c84dc7eddb2859a8dd3a6b0d4e0be2698dfc7b148b4998385bf40ec",
+    "art-source/maps/thanh-truc-vien/approvals/scene-v1.json": "48c8ac202225348f47972c4086f60158e07abbd5d255fc7ca32e7f4781f4657b",
+    "art-source/maps/thanh-truc-vien/approvals/thanh-truc-vien-approved-v1.json": "273d30a9d7bb8c834866b10a81ff2649ad37bb285d3b9fdc40efd55847d98ddf"
   }
 }

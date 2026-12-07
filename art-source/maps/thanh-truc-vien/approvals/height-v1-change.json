@@ -1,0 +1,294 @@
+{
+  "version": "thanh-truc-vien-approved-v2",
+  "approved_from": "map02-height-v1",
+  "reviewer": "người dùng",
+  "date": "2026-12-07",
+  "panorama_sha256": "90bf9ce71830dc9a617bc8d18b5913f3f79cd786a8b70ab53dc62235d23a6901",
+  "proposal": {
+    "id": "map02-height-v1",
+    "status": "REVIEW_PENDING",
+    "base": "thanh-truc-vien-approved-v1 + Map02PhysicsReview",
+    "surface_delta_y_px": {
+      "HV_GROUND_02": -72,
+      "HV_GROUND_05": 72,
+      "HV_GROUND_06": 72,
+      "HV_COURSE_OVERLAP_TOP_1": 72,
+      "HV_COURSE_OVERLAP_TOP_2": 144,
+      "HV_COURSE_OVERLAP_TOP_3": 144,
+      "HV_COURSE_OVERLAP_TOP_4": 72,
+      "HV_COURSE_OVERLAP_TOP_5": 72,
+      "HV_HALL_OVERLAP_TOP_1": 72,
+      "HV_HALL_OVERLAP_TOP_2": 144,
+      "HV_HALL_OVERLAP_TOP_3": 144,
+      "HV_HALL_OVERLAP_TOP_4": 144
+    },
+    "optional_wood_delta_y_px": 144,
+    "route_roles": {
+      "q2_outbound": "quest_main",
+      "q2_return": "quest_main",
+      "hall_lower_return": "training_side",
+      "east_shortcut": "optional_shortcut",
+      "dummy_access": "training_access"
+    },
+    "actor_profiles": {
+      "player": {
+        "heightPx": 129.6,
+        "widthPx": 62.4,
+        "headroomPx": 0
+      },
+      "npc": {
+        "heightPx": 192,
+        "widthPx": 192,
+        "headroomPx": 24,
+        "note": "Conservative full native player-size canvas; mentors are on open upper ground, no ceiling."
+      },
+      "dummy": {
+        "heightPx": 114,
+        "widthPx": 80,
+        "headroomPx": 36,
+        "note": "Native opaque bbox[59,14,139,128], feet anchor[100,128]; no sprite resizing."
+      }
+    },
+    "notes": [
+      "Central yard and lower hall remain atY1440.",
+      "Western summit separation504→288px, lower lane raised72px; summit lowered144px.",
+      "Hall central separation432→288px; intermediate western rises144,144,144→144,72,72px.",
+      "East shortcut216→144px; entrance and its complete attached assemblies/spawn/exit move down72px.",
+      "No scaling, pixel repainting, new art or movement changes. Retile existing soil at fixed bottom.",
+      "Auxiliary dummy05 shifts right36px to keep its full silhouette +36px headroom away from the lowest hall step. Count/group/identity unchanged; preview marker only."
+    ],
+    "marker_delta_x_px": {
+      "HV_Dummy_05": 36
+    }
+  },
+  "height_table": [
+    {
+      "id": "HV_GROUND_00",
+      "xSpanPx": [
+        0,
+        432
+      ],
+      "oldY": 1440,
+      "newY": 1440,
+      "deltaY": 0,
+      "oldHeightU": 6.0,
+      "newHeightU": 6.0
+    },
+    {
+      "id": "HV_GROUND_01",
+      "xSpanPx": [
+        432,
+        576
+      ],
+      "oldY": 1512,
+      "newY": 1512,
+      "deltaY": 0,
+      "oldHeightU": 5.25,
+      "newHeightU": 5.25
+    },
+    {
+      "id": "HV_GROUND_02",
+      "xSpanPx": [
+        576,
+        2304
+      ],
+      "oldY": 1584,
+      "newY": 1512,
+      "deltaY": -72,
+      "oldHeightU": 4.5,
+      "newHeightU": 5.25
+    },
+    {
+      "id": "HV_GROUND_03",
+      "xSpanPx": [
+        2304,
+        2448
+      ],
+      "oldY": 1512,
+      "newY": 1512,
+      "deltaY": 0,
+      "oldHeightU": 5.25,
+      "newHeightU": 5.25
+    },
+    {
+      "id": "HV_GROUND_04",
+      "xSpanPx": [
+        2448,
+        5904
+      ],
+      "oldY": 1440,
+      "newY": 1440,
+      "deltaY": 0,
+      "oldHeightU": 6.0,
+      "newHeightU": 6.0
+    },
+    {
+      "id": "HV_GROUND_05",
+      "xSpanPx": [
+        5904,
+        5976
+      ],
+      "oldY": 1224,
+      "newY": 1296,
+      "deltaY": 72,
+      "oldHeightU": 8.25,
+      "newHeightU": 7.5
+    },
+    {
+      "id": "HV_GROUND_06",
+      "xSpanPx": [
+        5976,
+        6912
+      ],
+      "oldY": 1152,
+      "newY": 1224,
+      "deltaY": 72,
+      "oldHeightU": 9.0,
+      "newHeightU": 8.25
+    },
+    {
+      "id": "HV_COURSE_OVERLAP_TOP_0",
+      "xSpanPx": [
+        576,
+        720
+      ],
+      "oldY": 1296,
+      "newY": 1296,
+      "deltaY": 0,
+      "oldHeightU": 7.5,
+      "newHeightU": 7.5
+    },
+    {
+      "id": "HV_COURSE_OVERLAP_TOP_1",
+      "xSpanPx": [
+        720,
+        1008
+      ],
+      "oldY": 1224,
+      "newY": 1296,
+      "deltaY": 72,
+      "oldHeightU": 8.25,
+      "newHeightU": 7.5
+    },
+    {
+      "id": "HV_COURSE_OVERLAP_TOP_2",
+      "xSpanPx": [
+        1008,
+        1440
+      ],
+      "oldY": 1080,
+      "newY": 1224,
+      "deltaY": 144,
+      "oldHeightU": 9.75,
+      "newHeightU": 8.25
+    },
+    {
+      "id": "HV_COURSE_OVERLAP_TOP_3",
+      "xSpanPx": [
+        1440,
+        1728
+      ],
+      "oldY": 1152,
+      "newY": 1296,
+      "deltaY": 144,
+      "oldHeightU": 9.0,
+      "newHeightU": 7.5
+    },
+    {
+      "id": "HV_COURSE_OVERLAP_TOP_4",
+      "xSpanPx": [
+        1728,
+        2016
+      ],
+      "oldY": 1224,
+      "newY": 1296,
+      "deltaY": 72,
+      "oldHeightU": 8.25,
+      "newHeightU": 7.5
+    },
+    {
+      "id": "HV_COURSE_OVERLAP_TOP_5",
+      "xSpanPx": [
+        2016,
+        2304
+      ],
+      "oldY": 1296,
+      "newY": 1368,
+      "deltaY": 72,
+      "oldHeightU": 7.5,
+      "newHeightU": 6.75
+    },
+    {
+      "id": "HV_COURSE_OVERLAP_TOP_6",
+      "xSpanPx": [
+        2304,
+        2448
+      ],
+      "oldY": 1368,
+      "newY": 1368,
+      "deltaY": 0,
+      "oldHeightU": 6.75,
+      "newHeightU": 6.75
+    },
+    {
+      "id": "HV_HALL_OVERLAP_TOP_0",
+      "xSpanPx": [
+        4320,
+        4464
+      ],
+      "oldY": 1296,
+      "newY": 1296,
+      "deltaY": 0,
+      "oldHeightU": 7.5,
+      "newHeightU": 7.5
+    },
+    {
+      "id": "HV_HALL_OVERLAP_TOP_1",
+      "xSpanPx": [
+        4464,
+        4608
+      ],
+      "oldY": 1152,
+      "newY": 1224,
+      "deltaY": 72,
+      "oldHeightU": 9.0,
+      "newHeightU": 8.25
+    },
+    {
+      "id": "HV_HALL_OVERLAP_TOP_2",
+      "xSpanPx": [
+        4608,
+        5616
+      ],
+      "oldY": 1008,
+      "newY": 1152,
+      "deltaY": 144,
+      "oldHeightU": 10.5,
+      "newHeightU": 9.0
+    },
+    {
+      "id": "HV_HALL_OVERLAP_TOP_3",
+      "xSpanPx": [
+        5616,
+        5760
+      ],
+      "oldY": 1080,
+      "newY": 1224,
+      "deltaY": 144,
+      "oldHeightU": 9.75,
+      "newHeightU": 8.25
+    },
+    {
+      "id": "HV_HALL_OVERLAP_TOP_4",
+      "xSpanPx": [
+        5760,
+        5904
+      ],
+      "oldY": 1152,
+      "newY": 1296,
+      "deltaY": 144,
+      "oldHeightU": 9.0,
+      "newHeightU": 7.5
+    }
+  ]
+}

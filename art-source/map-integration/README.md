@@ -1,11 +1,12 @@
-# Map artwork → Unity — Map01 checkpoint
+# Map artwork → Unity — approved module integration
 
 **USER APPROVED:** Map01 `van-khe-thon-approved-v2` / Height V1 in CombatArena,
 including physics, the five original NPC bindings, existing gameplay/UI and the
 shared camera refinement. The user played the main scene and approved this scope
 on 2026-12-07. This is local Unity integration approval, not online/production
-completion. Map02–08 artwork remains approved; their current CombatArena zones
-still use the existing NSO sources. No Map02 integration is included.
+completion. Map02 Height V1 is now `thanh-truc-vien-approved-v2` and is integrated
+into CombatArena and was explicitly user-approved on2026-12-07. Map03–08 artwork
+remains approved; those six gameplay zones still use their existing NSO sources.
 
 The phase sections below preserve workflow history. Their review-only scenes
 and export provenance are not additional production maps. Current production
@@ -24,8 +25,9 @@ the baseline and 58/58 on Map01. The unchanged inventory preview testcase also
 reproduced a phase-sensitive standalone failure on both; the user-approved
 exception does not modify or suppress tests.
 
-This tooling is separate from the locked approved packages. Map01 is the only
-registered adapter. It executes the existing `van-khe-thon/build.render()` in
+This tooling is separate from the locked approved packages. Map01 and Map02
+are selected in the production `zones` list. The Map01 adapter executes the
+existing `van-khe-thon/build.render()` in
 memory and traces the actual Pillow operation graph. It does not maintain a
 second layout or read a panorama as an image source.
 
@@ -52,7 +54,7 @@ review inputs and QA/NPC/mob markers are not imported.
 
 The schema is versioned. A future map adapter must resolve its own approved
 pipeline (including effective approval overrides), then pass exact offline
-reconstruction before using the same Unity builder. No other adapter is present.
+reconstruction before using the same Unity builder. The Map02 adapter follows this same contract.
 
 ## Unity verification
 
@@ -232,3 +234,81 @@ Evidence and preflight backups live outside Git under
 `/tmp/huyen-lo-map01-phase02d/`. Checkpoint/service tests are labeled fixtures;
 physical keyboard and a natural quest journey require separate observation.
 No online/production completion claim follows from this local scene integration.
+
+
+## Map02: Thanh Trúc Viện — accepted Height V1
+
+Artwork `thanh-truc-vien-approved-v2` is byte-identical to the accepted Height V1
+preview, at6912×2016px / PPU96 (72×21u). CombatArena now selects its approved
+modules; gameplay integration has been user-approved. V1 approval/layout/scene
+and the accepted height record are preserved under the canonical source's
+`approvals/` directory. Earlier review reports remain historical measurements.
+
+```sh
+python3 -B art-source/map-integration/export_map02.py --evidence /tmp/huyen-lo-map02-integration/parity
+python3 -B -m unittest discover -s art-source/map-integration -p 'test_map02.py' -v
+python3 -B art-source/maps/thanh-truc-vien/build.py --verify
+```
+
+The adapter reuses the Map01 operation tape, resolver, hash imports and Unity
+Tilemap/SpriteRenderer compiler. `reference.json` includes the five static dummy
+reference visuals from the approved panorama; `assembly.json` excludes them.
+Only the real five existing gameplay actors are used in CombatArena. Reference
+and actor-free environment parity are measured separately; no panorama is
+imported as a map sprite.
+
+`physics.json` preserves seven solid regions, twelve upper-overlap source edges,
+one optional wood source surface, exterior boundaries and camera bounds.
+Touching coplanar edges compile to ten one-way strips with identical geometric
+union:20 Collider2D,10 PlatformEffector2D. No collider is generated from the closed
+upper-soil body visual. DropThrough is not added; use existing Jump/Fall and
+leave the optional wood edge. Map01 keeps its prior compiler policy unchanged.
+
+`spatial.json` binds two original mentor IDs, five original dummy slots in3+2
+placement groups, the Q2 rack, SafeAnchor and existing bidirectional EdgeExit.
+No NPC/mob definition, quest policy, combat stat or reward is generated here.
+Use **Huyen Lo → Map Artwork → Integrate approved Map02 into CombatArena** with a
+clean owned scene. Review-builder menus remain available for isolated study;
+their cloned player/input rig is never added to CombatArena.
+
+## Terrain height audits
+
+Height V1 has been promoted. The preview and its source/proposal remain for
+provenance; new builds use the official approved-v2 inputs. Both overlap sample
+gaps are288px (3u); Q2 and training approaches use the accepted end routes and
+144px maximum upward route links. The optional wood upper route uses the
+original two-beat jump. See [height evidence](MAP02_HEIGHT_REVIEW.md).
+
+[Terrain Height Standard](TERRAIN_HEIGHT_STANDARD.md) is mandatory for Map03–08:
+audit all surfaces, explicit route roles, horizontal distance, actor clearance,
+overlap and traversal comfort before review. `terrain_height_audit.py` is read-only
+and its current official report is locked into Map02's export. Static analysis
+does not replace real motor traversal or native keyboard/user review.
+
+Native capture temporarily excludes renderers in other loaded scenes with a
+render-only flag, restored in `finally`; GameObjects, renderer enable state and
+serialized scene data are preserved. See [Unity6000.5 API](https://docs.unity.com/en-us/engine/6000.5/script-reference/unityengine/renderer/forcerenderingoff).
+
+## Map02 approved-v2 — CombatArena integration
+
+The user approved Height V1 on 2026-12-07. The official package is now
+`thanh-truc-vien-approved-v2`; approval history and the old layout/scene live in
+`art-source/maps/thanh-truc-vien/approvals/`. The historical review notes above
+describe the earlier stages, not the current source selection.
+
+`export_map02.py` exports the exact approved reference, the actor-free environment,
+source physics and a locked terrain-height audit. `export_map02_spatial.py` binds
+the two existing mentors, five existing dummy slots in 3+2 design groups, Q2 rack,
+SafeAnchor and the existing bidirectional EdgeExit. No actor definition, combat,
+quest policy or reward is generated here. `zone-sources.json` selects approved
+modules for Map01 and Map02 only; the remaining zones retain NSO sources.
+
+`GameplayMapAuthoring.ReplaceConfiguredZone` replaces one map's art/physics while
+retaining its root, real actor instances and world-interactable identities.
+`ApplyConfiguredBindings` is also called by the existing full arena authoring
+pipeline. Adjacent approved zones resolve arrivals from each other's source
+bindings, so build order does not restore legacy coordinates.
+
+See [Map02 integration handoff](MAP02_INTEGRATION.md) for the current validation,
+actor placements and remaining acceptance work. The native keyboard check and
+the service-driven quest/combat fixtures are separate forms of evidence.

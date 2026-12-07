@@ -69,7 +69,7 @@ def validate(data,raw_layers):
     r.shared.composite_group(structure,'structure_back',s,data['assets'])
     for px in [1692,1836]:
         ground=next(p['y_px'] for region in d['overlap_regions'] for p in region['upper_profile'] if p['x_span_px'][0]<=px<p['x_span_px'][1])
-        assert all(structure.getpixel((px,py))[3]==255 for py in range(954,ground)),('floating optional deck support',px)
+        assert all(structure.getpixel((px,py))[3]==255 for py in range(d['one_way_structures'][0]['rect_px'][1]+18,ground)),('floating optional deck support',px)
     for prop in s['scenery']:
         image=data['tiles'][prop['asset']]
         assert prop['anchor_px'][1]==image.getbbox()[3],('floating prop contact',prop['asset'])
@@ -90,15 +90,20 @@ def validate(data,raw_layers):
 def outputs(data,clean):
     out={}
     def emit(name,im):out[name]=r.png(im)
-    emit('panorama.png',clean);emit('terrain-only.png',r.render(data,terrain_only=True));emit('overview.png',r.marker_view(data,clean))
+    emit('panorama.png',clean);emit('terrain-only.png',r.render(data,terrain_only=True))
     d=data['layout'];s=data['scene']
-    actor_feet=dict(west=[[1350,1080]],center=[[3096,1440]],east=[[5148,1008]])
+    def top(x):return min(p['y_px'] for p in d['surfaces'] if p['x_span_px'][0]<=x<p['x_span_px'][1])
+    actor_feet={name:[[x,top(x)]] for name,x in [('west',1350),('center',3096),('east',5148)]}
+    # Native renderer remains shared and immutable. Its historical QA palette
+    # has three named routes; the additional audited routes stay in layout.
+    qa=dict(data,layout=dict(d,routes={k:v for k,v in d['routes'].items() if k in ['q2_outbound','q2_return','hall_lower_return']}))
+    emit('overview.png',r.marker_view(qa,clean))
     for name,rect in s['cameras'].items():
         im=r.crop(clean,rect)
         for feet in actor_feet[name]:r.shared.actor_at(im,data['actor'],data['anchor'],[feet[0]-rect[0],feet[1]-rect[1]])
         emit('gameplay-'+name+'.png',im)
     for name,rect in s['closeups'].items():emit('closeup-'+name.replace('_','-')+'.png',r.crop(clean,rect))
-    emit('overlap-qa.png',r.overlap_board(data,clean));emit('modules-sheet.png',r.module_board(data));emit('qa.png',r.marker_view(data,clean,True))
+    emit('overlap-qa.png',r.overlap_board(data,clean));emit('modules-sheet.png',r.module_board(data));emit('qa.png',r.marker_view(qa,clean,True))
     return out
 
 def canonical(obj):
@@ -125,6 +130,7 @@ def approved(data,raw_layers,clean,pending):
     """Fail before writes if any locked artwork, input, placement or support differs."""
     approval=r.read(PACKAGE/'approval.json')
     assert approval['status']=='APPROVED_ARTWORK'
+    for path,h in approval.get('history_sha256',{}).items():assert r.sha((ROOT/path).read_bytes())==h,('approval history changed',path)
     assert r.sha(r.png(clean))==approval['panorama_sha256'],'approved panorama PNG differs'
     assert r.sha(clean.convert('RGBA').tobytes())==approval['panorama_rgba_sha256'],'approved panorama pixels differ'
     assert r.sha(canonical({k:v for k,v in data['layout'].items() if k!='status'}))==approval['layout_content_sha256'],'approved gameplay/layout content differs'
@@ -144,7 +150,7 @@ def run(verify=False):
     pending={PACKAGE/'sprites'/f'{n}.png':r.png(im) for n,im in generated.items()}
     review=outputs(data,clean);pending.update({PACKAGE/'review'/n:raw for n,raw in review.items()})
     approval=approved(data,raw_layers,clean,pending)
-    checks.update(approved_panorama='byte_identical',approved_pixels='identical',approved_recipe='locked',runtime='PENDING_NOT_IMPORTED')
+    checks.update(approved_panorama='byte_identical',approved_pixels='identical',approved_recipe='locked',runtime=approval.get('runtime','PENDING_NOT_IMPORTED'))
     for raw in pending.values():
         with Image.open(io.BytesIO(raw)) as im:im.load()
     source={str(p.relative_to(ROOT)):r.sha(p.read_bytes()) for p in sorted(SOURCE.iterdir()) if p.suffix in ['.py','.md']}
@@ -154,9 +160,9 @@ def run(verify=False):
     sizes={}
     for p,raw in pending.items():
         with Image.open(io.BytesIO(raw)) as im:sizes[str(p.relative_to(ROOT))]=list(im.size)
-    manifest=dict(id='thanh-truc-vien',map_id='Academy',status='APPROVED_ARTWORK',version=approval['version'],approved_from=approval['approved_from'],reviewer=approval['reviewer'],dimensions_px=[6912,2016],local_modules=data['scene']['local_modules'],referenced_assets=len(data['scene']['asset_catalog'])-len(generated),shared_dependencies=external,generator_inputs={p:inputs[p] for p in draw_modules.SOURCE_INPUTS},checks=checks,input_sha256=inputs,source_sha256=source,layout_sha256=approval['layout_sha256'],scene_sha256=approval['scene_sha256'],approval_sha256=r.sha((PACKAGE/'approval.json').read_bytes()),outputs={str(p.relative_to(ROOT)):r.sha(raw) for p,raw in pending.items()},sizes=sizes,overlap_layer_sha256=approval['overlap_layer_sha256'],runtime='PENDING_NOT_IMPORTED',npc_visuals='Phong Du/Diệp Lam remain markers only; no approved NPC sprite added.',water='not used; no water GIF dependency',reference_scope='NSO research documented in source.md; no NSO pixels or old reviews required to build')
+    manifest=dict(id='thanh-truc-vien',map_id='Academy',status='APPROVED_ARTWORK',version=approval['version'],approved_from=approval['approved_from'],reviewer=approval['reviewer'],dimensions_px=[6912,2016],local_modules=data['scene']['local_modules'],referenced_assets=len(data['scene']['asset_catalog'])-len(generated),shared_dependencies=external,generator_inputs={p:inputs[p] for p in draw_modules.SOURCE_INPUTS},checks=checks,input_sha256=inputs,source_sha256=source,layout_sha256=approval['layout_sha256'],scene_sha256=approval['scene_sha256'],approval_sha256=r.sha((PACKAGE/'approval.json').read_bytes()),outputs={str(p.relative_to(ROOT)):r.sha(raw) for p,raw in pending.items()},sizes=sizes,overlap_layer_sha256=approval['overlap_layer_sha256'],runtime=approval.get('runtime','PENDING_NOT_IMPORTED'),npc_visuals='Phong Du/Diệp Lam remain markers only; no approved NPC sprite added.',water='not used; no water GIF dependency',reference_scope='NSO research documented in source.md; no NSO pixels or old reviews required to build')
     pending[PACKAGE/'manifest.json']=encoded(manifest)
-    ledger=dict(inputs,**source)
+    ledger=dict(inputs,**source);ledger.update(approval.get('history_sha256',{}))
     for p in [PACKAGE/'layout.json',PACKAGE/'scene.json',PACKAGE/'approval.json',PACKAGE/'README.md',ROOT/'art/maps/README.md']:ledger[str(p.relative_to(ROOT))]=r.sha(p.read_bytes())
     ledger.update({str(p.relative_to(ROOT)):r.sha(raw) for p,raw in pending.items()})
     pending[PACKAGE/'SHA256SUMS']=''.join(f'{h}  {p}\n' for p,h in sorted(ledger.items())).encode()

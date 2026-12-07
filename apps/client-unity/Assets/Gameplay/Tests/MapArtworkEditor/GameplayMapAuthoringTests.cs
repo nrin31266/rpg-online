@@ -17,12 +17,46 @@ namespace HuyenLo.MapArtwork.Tests
     {
         static T Single<T>(Scene scene) where T:Component=>scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<T>(true)).Single();
         static string Signature(GameObject root)=>string.Join("\n",root.GetComponentsInChildren<Component>(true).Select(c=>EditorJsonUtility.ToJson(c)));
-        [Test] public void OnlyMap01UsesApprovedModules()
+        [Test] public void OnlyMap01AndMap02UseApprovedModules()
         {
             var source=GameplayMapAuthoring.FindSource("mock_vankhe");Assert.NotNull(source);
             Assert.AreEqual("van-khe-thon-approved-v2",source.artworkVersion);
-            foreach(var id in new[]{"zone_sandbox","mock_thanhtrucvien","mock_luanvodai","mock_suonghoa","mock_trucanhlam","mock_bachvannhai","mock_xichnhamcoc","mock_coancamdia"})Assert.IsNull(GameplayMapAuthoring.FindSource(id),id);
-            Assert.AreEqual(1,GameplayMapAuthoring.LoadSources().zones.Length);
+            foreach(var id in new[]{"zone_sandbox","mock_luanvodai","mock_suonghoa","mock_trucanhlam","mock_bachvannhai","mock_xichnhamcoc","mock_coancamdia"})Assert.IsNull(GameplayMapAuthoring.FindSource(id),id);
+            Assert.AreEqual("thanh-truc-vien-approved-v2",GameplayMapAuthoring.FindSource("mock_thanhtrucvien").artworkVersion);
+            Assert.AreEqual(2,GameplayMapAuthoring.LoadSources().zones.Length);
+        }
+        [Test] public void AcademyReplacementPreservesRealActorsPoliciesAndOtherMaps()
+        {
+            var scene=EditorSceneManager.OpenPreviewScene(GameplayMapAuthoring.ArenaPath);
+            try
+            {
+                var manager=Single<ArenaMockZoneManager>(scene);var zone=manager.FindZone("mock_thanhtrucvien");var root=zone.mapRoot;
+                var others=manager.Zones.Where(z=>z!=zone).ToArray();var before=others.Select(z=>Signature(z.mapRoot)+Signature(z.spawnRoot)).ToArray();
+                var actors=zone.mobs.Select(m=>m.view).ToArray();var definitions=actors.Select(v=>v.Definition).ToArray();
+                var npcs=Single<BambooProbeArena>(scene).Npcs.Select(n=>n.view).ToArray();
+                var world=Single<WorldInteractableSession>(scene);
+                var policies=world.Anchors.Select(a=>new{a.id,a.kind,a.requiredLevel,a.requiredQuestId,a.destinationZoneId}).ToArray();
+                for(int run=0;run<2;run++)
+                {
+                    GameplayMapAuthoring.ReplaceConfiguredZone(scene,"mock_thanhtrucvien");
+                    Assert.AreSame(root,zone.mapRoot);Assert.AreEqual(5,zone.mobs.Length);Assert.AreEqual(2,zone.npcPlacements.Length);
+                    CollectionAssert.AreEqual(actors,zone.mobs.Select(m=>m.view));CollectionAssert.AreEqual(definitions,zone.mobs.Select(m=>m.view.Definition));
+                    CollectionAssert.AreEqual(npcs,Single<BambooProbeArena>(scene).Npcs.Select(n=>n.view));
+                    CollectionAssert.AreEqual(policies,world.Anchors.Select(a=>new{a.id,a.kind,a.requiredLevel,a.requiredQuestId,a.destinationZoneId}));
+                    for(int i=0;i<others.Length;i++)Assert.AreEqual(before[i],Signature(others[i].mapRoot)+Signature(others[i].spawnRoot),others[i].zoneId);
+                    var data=GameplayMapAuthoring.LoadSpatial(GameplayMapAuthoring.FindSource(zone.zoneId));
+                    foreach(var binding in data.mobs)
+                    {
+                        var mob=zone.mobs[binding.slot];Assert.AreEqual(new Vector2(binding.local[0],binding.local[1]),mob.home);
+                        Assert.AreEqual(binding.legacySpawnGroup,mob.spawnGroup);Assert.AreEqual(binding.expectedDefinitionId,mob.view.Definition.id);
+                        Assert.AreEqual("Placement_"+binding.placementGroup,mob.view.transform.parent.name);
+                    }
+                    Assert.AreEqual(20,root.GetComponentsInChildren<Collider2D>(true).Length);
+                    Assert.IsEmpty(root.GetComponentsInChildren<MapPhysicsReviewRig>(true));Assert.IsEmpty(root.GetComponentsInChildren<MapNpcSpatialReview>(true));
+                    Assert.IsEmpty(root.GetComponentsInChildren<Camera>(true));Assert.IsEmpty(root.GetComponentsInChildren<BambooProbeMotor>(true));
+                }
+            }
+            finally{EditorSceneManager.ClosePreviewScene(scene);}
         }
         [Test] public void ReplacementKeepsZoneRootOtherMapsAndRealNpcObjectsAndIsRepeatable()
         {
