@@ -746,26 +746,28 @@ namespace HuyenLo.ProbeTests
                     if (mobContainer.GetChild(i).gameObject.activeSelf) activeMobBarsInVillage++;
             Assert.AreEqual(0, activeMobBarsInVillage);
 
-            var vkTerrainMap = GameObject.Find("MapRoot_MockVanKhe/GroundWithCliffEdges").GetComponent<Tilemap>();
-            Assert.IsNotNull(vkTerrainMap.GetTile(new Vector3Int(35, 4, 0)), "Van Khe veranda plank from NSO 017 must be populated");
-            var vkBackMap = GameObject.Find("MapRoot_MockVanKhe/BackgroundBamboo").GetComponent<Tilemap>();
-            var vkWallTile = vkBackMap.GetTile(new Vector3Int(34, 6, 0)) ?? vkTerrainMap.GetTile(new Vector3Int(34, 6, 0));
-            Assert.IsNotNull(vkWallTile);
-            Assert.IsFalse(vkWallTile.name.Contains("_88") || vkWallTile.name.Contains("_87") || vkWallTile.name.Contains("_78"),
-                "NSO 017 red-lacquer walls must be recolored to warm wood");
+            // Map01 now uses approved native modules, independent of NSO017 cells.
+            var vkRoot = zoneMgr.FindZone(ArenaMockZoneManager.VanKheZoneId).mapRoot;
+            Assert.IsNull(vkRoot.transform.Find("GroundWithCliffEdges"), "NSO017 geometry must be replaced, not left underneath");
+            Assert.Greater(vkRoot.GetComponentsInChildren<Tilemap>(true).Length, 0);
+            var moduleViews = vkRoot.GetComponentsInChildren<SpriteRenderer>(true);
+            Assert.Greater(moduleViews.Length, 0);
+            foreach (var view in moduleViews)
+            {
+                Assert.IsTrue(UnityEditor.AssetDatabase.GetAssetPath(view.sprite).StartsWith("Assets/GameArt/Environment/HuyenLo/Textures/"));
+                Assert.AreEqual(96f, view.sprite.pixelsPerUnit);
+                Assert.Less(view.sprite.rect.width * view.sprite.rect.height, 6048f * 1728f, "Panorama cannot replace modules");
+            }
+            var sequence = vkRoot.GetComponentsInChildren<MapArtworkWaterSequence>(true).Single();
+            Assert.AreEqual(4, sequence.frames.Length);
             Assert.IsNull(GameObject.Find("MapRoot_MockVanKhe/WorldInteractables/SpecialGate_VkToLvd"), "Hidden gravestone portal to Luan Vo Dai must be removed");
             Assert.IsFalse(worldInter.Anchors.Any(a => a.id == "gate_vk_to_lvd"), "gate_vk_to_lvd must not exist in offline village");
-            var vkBg0 = GameObject.Find("MapRoot_MockVanKhe/DistantBackdrop/Bg_0");
-            Assert.IsNotNull(vkBg0);
-            Assert.LessOrEqual(vkBg0.transform.position.y, 0.60f);
-            // Multi-tier walkable village house roofs (NSO 017 MidEave & MidPeak)
-            Assert.IsTrue(motor.PlaceOnGround(new Vector2(30.0f, 6.85f), resetCombat: false));
+            // The two approved overlapping surfaces replace NSO house-roof checks.
+            Assert.IsTrue(motor.PlaceOnGround(new Vector2(22.5f, 7.52f), resetCombat: false));
             yield return new WaitForFixedUpdate();
             Assert.IsTrue(motor.Grounded);
-            var crestCollider = GameObject.Find("MapRoot_MockVanKhe/HouseRoof_MidPeak")?.GetComponent<BoxCollider2D>();
-            Assert.IsNotNull(crestCollider);
-            Assert.Greater(crestCollider.size.x, 4.0f);
-            Assert.IsTrue(motor.PlaceOnGround(new Vector2(30.0f, 7.60f), resetCombat: false));
+            Assert.IsNotNull(vkRoot.GetComponentsInChildren<PlatformEffector2D>(true).FirstOrDefault());
+            Assert.IsTrue(motor.PlaceOnGround(new Vector2(22.5f, 4.52f), resetCombat: false));
             yield return new WaitForFixedUpdate();
             Assert.IsTrue(motor.Grounded);
 
@@ -1306,7 +1308,14 @@ namespace HuyenLo.ProbeTests
 
                 // Cropped CameraBounds check + Full-width downward raycast seam sweep every 0.25u -> zero fall-through seams
                 Bounds cb = z.cameraBounds.bounds;
-                Assert.AreEqual(ZoneMatrixTopology.TileSize, cb.min.x, 0.02f, $"{z.zoneId} CameraBounds must crop col 0 sentinel frame");
+                if (z.zoneId == ArenaMockZoneManager.VanKheZoneId)
+                {
+                    Assert.AreEqual(0f, cb.min.x, 0.02f, "Approved module canvas has no NSO sentinel column");
+                    Assert.AreEqual(63f, cb.max.x, 0.02f);
+                    Assert.AreEqual(18f, cb.size.y, 0.02f);
+                }
+                else
+                    Assert.AreEqual(ZoneMatrixTopology.TileSize, cb.min.x, 0.02f, $"{z.zoneId} CameraBounds must crop col 0 sentinel frame");
                 Assert.GreaterOrEqual(cb.size.y, ArenaMockZoneManager.StandardCameraBoundsHeight - 0.01f, $"{z.zoneId} CameraBounds must preserve Sandbox vertical travel");
                 for (float sx = cb.min.x + 0.50f; sx <= cb.max.x - 0.50f; sx += 0.25f)
                 {

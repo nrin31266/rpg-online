@@ -1,0 +1,77 @@
+{
+  "previous_version": "van-khe-thon-approved-v1",
+  "version": "van-khe-thon-approved-v2",
+  "height_revision": "map01-height-v1",
+  "user_approved": true,
+  "preview_panorama_sha256": "9326b7d22d8059ed2fdb96d5a0606fc3a534972389a63e462a7ce60d53c6ab96",
+  "previous_panorama_sha256": "2e27ae006c5dad3bfa8ab2791faba50bc7f3d141a5a0a3d79e00dbfaa30fd8bc",
+  "surface_changes": [
+    {
+      "id": "warehouse",
+      "old_y_px": 936,
+      "new_y_px": 1008,
+      "old_height_u": 8.25,
+      "new_height_u": 7.5,
+      "delta_height_u": -0.75
+    },
+    {
+      "id": "shelf_step",
+      "old_y_px": 1080,
+      "new_y_px": 1152,
+      "old_height_u": 6.75,
+      "new_height_u": 6.0,
+      "delta_height_u": -0.75
+    },
+    {
+      "id": "west_cove",
+      "old_y_px": 1368,
+      "new_y_px": 1296,
+      "old_height_u": 3.75,
+      "new_height_u": 4.5,
+      "delta_height_u": 0.75
+    },
+    {
+      "id": "arena",
+      "old_y_px": 1296,
+      "new_y_px": 1224,
+      "old_height_u": 4.5,
+      "new_height_u": 5.25,
+      "delta_height_u": 0.75
+    },
+    {
+      "id": "pharmacy",
+      "old_y_px": 1008,
+      "new_y_px": 1080,
+      "old_height_u": 7.5,
+      "new_height_u": 6.75,
+      "delta_height_u": -0.75
+    },
+    {
+      "id": "pharmacy_low",
+      "old_y_px": 1296,
+      "new_y_px": 1224,
+      "old_height_u": 4.5,
+      "new_height_u": 5.25,
+      "delta_height_u": 0.75
+    }
+  ],
+  "unchanged": {
+    "canvas": [
+      6048,
+      1728
+    ],
+    "ppu": 96,
+    "bridge_recipe_sha256": "ffc2037293f72602ffd6756497a6382a71c54421508d173ab63e77b677e6c406",
+    "movement": "Original prefab unchanged; no runtime tuning"
+  },
+  "previous_layout_sha256": "e52305b0196fb0d634c969c3cb33b5d321d124206bdd840e000f2acd8a82eae1",
+  "previous_scene_sha256": "17e22e255b1ce92e8563433ba45272c1ff31f30c859646d3c14e050d8fea85dc",
+  "layout_sha256": "d7f69631d824a60cab5d7592719466f0c39ddb83d9a45004d128709e1715aba7",
+  "scene_sha256": "a88a01c60aac455a81acfa267b152bd41203a6b0cdf9929a3fb5eb41face269c",
+  "pixel_hashes": [
+    "92f4214184c5381a55f90db5bc625d8251c280ab57bfe3603acdf67b14f9ba9a",
+    "95b9cacb896b907679f4ad3df266bd16659a863e4eabcd206fec7d2567606f8e",
+    "679f90b9309ceb73df3b41a4d8783bc7190058534009bc56a35252687364707f",
+    "22590367557c48c7b3df03b375ad135edb2fb6a9b1322b7366f317af316f0fbe"
+  ]
+}

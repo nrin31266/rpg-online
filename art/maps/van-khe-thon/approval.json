@@ -1,17 +1,17 @@
 {
   "id": "van-khe-thon",
-  "version": "van-khe-thon-approved-v1",
+  "version": "van-khe-thon-approved-v2",
   "status": "APPROVED_ARTWORK",
   "reviewer": "người dùng",
-  "scope": "Toàn cảnh cuối, kiến trúc, địa hình nhiều cao độ, overlap Mộc An/Yên Thảo và cụm cầu–suối đã duyệt. Cleanup tổ chức lại dữ liệu; không thay artwork hoặc placement.",
+  "scope": "Người dùng duyệt Height V1 sau chơi thử Unity: sáu thay đổi cao độ; artwork chính thức khớp tuyệt đối preview. Không đổi cầu, nước, màu, tỷ lệ hoặc movement.",
   "bridge_version": "forest-bridge-stream-01-approved-v1",
-  "runtime": "PENDING_NOT_IMPORTED",
-  "panorama_sha256": "2e27ae006c5dad3bfa8ab2791faba50bc7f3d141a5a0a3d79e00dbfaa30fd8bc",
+  "runtime": "PHASE02B_VERIFIED; PHASE02C_REVIEW; COMBATARENA_PENDING",
+  "panorama_sha256": "9326b7d22d8059ed2fdb96d5a0606fc3a534972389a63e462a7ce60d53c6ab96",
   "overlap_layer_sha256": {
-    "OV_WAREHOUSE_upper": "1c18e60fc04e7d699550bcc6370374a9a69dd9c12d5fc41722d45b536ce7552e",
-    "OV_WAREHOUSE_lower": "ab025c583550539e75f48b01c46ae0a87aa141f1dae91ceab9eb6dc3971d0166",
-    "OV_PHARMACY_upper": "78e48796e0af9477c967df03a7b23f8be1b82595c994ada946f193d90f314179",
-    "OV_PHARMACY_lower": "9c8eec775b81fd4275fc7d463eb5dea200439be320590db40fa0ea3a40b6e6cf"
+    "OV_WAREHOUSE_upper": "e5474c98c407e9edb1ba579562b16e0850f3b4c74781df03542113732221a6be",
+    "OV_WAREHOUSE_lower": "76472311ac7bf046f471ab35f5d4318486bcc53c8d211a655f9585be4d9b90e4",
+    "OV_PHARMACY_upper": "de422354722840fc737eb529deb8686201e1dd2fd42cdc243d704551fa01b2e9",
+    "OV_PHARMACY_lower": "13196607822bb1215197ad8ddf810eb1cb138423e7bd97e4bc0c63da3c644d4e"
   },
   "locked_outputs": {
     "art/maps/forest-bridge-stream-01/modules/deck/deck_left.png": "93580f22cd0b43955d80ebb88ff25c7e5501eacd5dd3294cd785248fe7a146d8",
@@ -35,13 +35,13 @@
     "art/maps/forest-bridge-stream-01/modules/water/water_flow_1.png": "727d04a1e73b5dd31dfaa86ac354ef863c12e5151f6e301988470f2629101511",
     "art/maps/forest-bridge-stream-01/modules/water/water_flow_2.png": "1651f6f8b81a85533e616da23d34f38f5f55fa5cf4747c42d2c591d561b2e861",
     "art/maps/forest-bridge-stream-01/modules/water/water_flow_3.png": "2e1c6118abf2c4e6c48c7003952f7bde9ff8711867bd2ea2b995a98cf2e1efc6",
-    "art/maps/van-khe-thon/review/panorama.png": "2e27ae006c5dad3bfa8ab2791faba50bc7f3d141a5a0a3d79e00dbfaa30fd8bc",
-    "art/maps/van-khe-thon/review/bridge-stream.png": "c23725a4c1baf1b43d7def5036a56f4288fdf61573a66279a04ce53c67233fd9",
-    "art/maps/van-khe-thon/review/bridge-h01.png": "e6ae69b5655c1e1acf1975396a5347b6acd0cf4dcdb0c19eff0caa72c96f8eb8",
+    "art/maps/van-khe-thon/review/panorama.png": "9326b7d22d8059ed2fdb96d5a0606fc3a534972389a63e462a7ce60d53c6ab96",
+    "art/maps/van-khe-thon/review/bridge-stream.png": "f813b3696dedc6d252037476bf79d2292657eba15c88906330de4be536de9453",
+    "art/maps/van-khe-thon/review/bridge-h01.png": "d1f142031101335a8bc1b6800034a2b8f6d982241e74802314213d26f00b54aa",
     "art/maps/van-khe-thon/review/bridge-modules.png": "a2ea9db60478e9051278105eea6de6e2b2754ff2e19130fc23862b4ea46312bc",
-    "art/maps/van-khe-thon/review/bridge-layers.png": "5cab6f4ad4ba7beedb7bce411817acde4fcad6f999255ffaf80d06987f5ddd6a",
-    "art/maps/van-khe-thon/review/bridge-collision.png": "0497dcc4476f66f2a727361157de03d9c8b0db6db7439b74e41363d3b4528072",
-    "art/maps/van-khe-thon/review/stream-flow.gif": "e513d93bdd05b2713d2845bfe066668d3ea92c96a2116a1608e259b263e41e3f",
+    "art/maps/van-khe-thon/review/bridge-layers.png": "fbbb4071ebdd84cf03427d109fc821e37e4d2fb48a233518a6add7fb1e11c203",
+    "art/maps/van-khe-thon/review/bridge-collision.png": "63075c72402aea3b3f870163eb7751b155c47cbb5928214d7f0b9651da37e072",
+    "art/maps/van-khe-thon/review/stream-flow.gif": "92e1bcbee9bc0a34f8b537a5b3877e54ae73cbb5a749992a6db5a061bb42bd20",
     "art/maps/forest-kit-01/tiles/earth_top_left.png": "2c371243d76216a3e482d68993c61b50fe163e6ff42d68ce2779c9a5a5fa11c2",
     "art/maps/forest-kit-01/tiles/earth_top_middle.png": "19a99defaaef056b63102be8a45e994fd09615aacef2a8d079dc5a44171ad160",
     "art/maps/forest-kit-01/tiles/earth_top_right.png": "044360c0568f8da54402e8bff36146834243f612f911a82f0c0ee950d7503db9",
@@ -153,6 +153,30 @@
     "art/maps/van-khe-thon/sprites/terrain/soil_scree.png": "e174dc93c1be13e38afc9831bfa087187758f44956fc66cbd84b2e650b47b227",
     "art/maps/van-khe-thon/sprites/terrain/ridge_wide_0.png": "74bfefa2b09aa0367c16f5e6225492e51795d70e037e9f3a85b7234aae6ae9a9",
     "art/maps/van-khe-thon/sprites/terrain/ridge_wide_1.png": "77705dea3c7803dc3ca49a41a2dd611d3a0a541639a10510f346f6162bbb4883",
-    "art/maps/van-khe-thon/sprites/terrain/ridge_wide_2.png": "c3aea283c08a43d61eca814c9f10e7b539b2b5011c2836ad64c69365c74a1b9d"
+    "art/maps/van-khe-thon/sprites/terrain/ridge_wide_2.png": "c3aea283c08a43d61eca814c9f10e7b539b2b5011c2836ad64c69365c74a1b9d",
+    "art/maps/van-khe-thon/review/terrain-only.png": "f6dc1b7fbcf69c846f16d8644c2e93e2f36c5aa4fdacee693303e5c6f80ddce9",
+    "art/maps/van-khe-thon/review/modules-sheet.png": "0824bbe78b97f8faa30f21cc24d9f5d275dc271b49646598b35c0fa7cff489a4",
+    "art/maps/van-khe-thon/review/gameplay-west.png": "92aeef3f993bdf0d0e693c196105b07a943479976c4fec3109151c597c7ecd64",
+    "art/maps/van-khe-thon/review/gameplay-center.png": "82e721b1cfec3a1211f9dc27fad134fbbbe75722a498934d78aa7ae4721dc5d1",
+    "art/maps/van-khe-thon/review/gameplay-east.png": "562c511f736c95003c818aadb9c3ade9d47a8726b86059281eebd030c1293474",
+    "art/maps/van-khe-thon/review/qa.png": "8fa97851d9c131168797a96518407664836dc310123a3fde66523c68c36aae71",
+    "art/maps/van-khe-thon/sprites/terrain/wall_roots_right_preview_72.png": "f653dfd6b00688a1da314c53f6f68ccb87bc6b742aa03a25c1d8d19dc928e667",
+    "art/maps/van-khe-thon/sprites/terrain/wall_roots_left_preview_72.png": "9e51ac7b0295027ec2a4b14be15eae199eb3375740cdadb076b8006685623ae5",
+    "art/maps/van-khe-thon/sprites/terrain/wall_roots_right_preview_144.png": "6baa8d44dbdc6081befe032d9de4ecbb38b68bbeb89bf942420101971868db15"
+  },
+  "height_revision": "map01-height-v1",
+  "previous_approval": {
+    "path": "art-source/maps/van-khe-thon/approvals/van-khe-thon-approved-v1.json",
+    "sha256": "315e253d2e447f85552e1f515f90dddde517589c8e848f898128d1f220bf9414"
+  },
+  "change_record": "art-source/maps/van-khe-thon/approvals/height-v1-change.json",
+  "locked_sources": {
+    "art/maps/van-khe-thon/layout.json": "d7f69631d824a60cab5d7592719466f0c39ddb83d9a45004d128709e1715aba7",
+    "art/maps/van-khe-thon/scene.json": "a88a01c60aac455a81acfa267b152bd41203a6b0cdf9929a3fb5eb41face269c",
+    "art-source/maps/van-khe-thon/build.py": "9f019fa5cf61a4b61cd16fac3ea19cd2cf3a1f26fda46803f72f0255c53cb8fb",
+    "art-source/maps/van-khe-thon/renderer.py": "b9b35771bc62f7451e756d81e99f97b615ed930f9689782477d8a31f6b7df8fc",
+    "art-source/maps/van-khe-thon/height_modules.py": "744956aa620a686fba3881dd98425c026d5f489afc50972471b334f9d242a179",
+    "art-source/maps/van-khe-thon/approvals/van-khe-thon-approved-v1.json": "315e253d2e447f85552e1f515f90dddde517589c8e848f898128d1f220bf9414",
+    "art-source/maps/van-khe-thon/approvals/height-v1-change.json": "362d001dcf09008219c4df1fc88d327bd0cf69075513249b79d3bd368bbd8ce7"
   }
 }

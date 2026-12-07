@@ -1,0 +1,16 @@
+{
+  "name": "HuyenLo.MapArtwork.Editor.Tests",
+  "references": [
+    "HuyenLo.MapArtwork.Editor",
+    "HuyenLo.Gameplay",
+    "Unity.InputSystem",
+    "HuyenLo.Gameplay.Domain"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "autoReferenced": false
+}

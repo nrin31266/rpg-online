@@ -15,3 +15,9 @@ art/maps/truc-anh-lam/layout.json
 art/maps/bach-van-nhai/layout.json
 art/maps/xich-nham-coc/layout.json
 art/maps/co-an-cam-dia/layout.json
+# Map01 resolved module tape and saved review fixtures (not flattened panoramas).
+art-source/map-integration/exports/van-khe-thon/assembly.json
+art-source/map-integration/previews/map01-height-v1/exports/assembly.json
+apps/client-unity/Assets/Gameplay/Scenes/Review/Map01HeightPreview.unity
+apps/client-unity/Assets/Gameplay/Scenes/Review/Map01NpcReview.unity
+apps/client-unity/Assets/Gameplay/Scenes/Review/Map01PhysicsReview.unity

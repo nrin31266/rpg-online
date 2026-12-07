@@ -1,0 +1,68 @@
+using System;
+using System.Linq;
+using HuyenLo.MapArtwork.Editor;
+using HuyenLo.Probes;
+using HuyenLo.Probes.Economy;
+using HuyenLo.Probes.Presentation;
+using HuyenLo.Probes.Simulation;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace HuyenLo.MapArtwork.Tests
+{
+    public sealed class GameplayMapAuthoringTests
+    {
+        static T Single<T>(Scene scene) where T:Component=>scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<T>(true)).Single();
+        static string Signature(GameObject root)=>string.Join("\n",root.GetComponentsInChildren<Component>(true).Select(c=>EditorJsonUtility.ToJson(c)));
+        [Test] public void OnlyMap01UsesApprovedModules()
+        {
+            var source=GameplayMapAuthoring.FindSource("mock_vankhe");Assert.NotNull(source);
+            Assert.AreEqual("van-khe-thon-approved-v2",source.artworkVersion);
+            foreach(var id in new[]{"zone_sandbox","mock_thanhtrucvien","mock_luanvodai","mock_suonghoa","mock_trucanhlam","mock_bachvannhai","mock_xichnhamcoc","mock_coancamdia"})Assert.IsNull(GameplayMapAuthoring.FindSource(id),id);
+            Assert.AreEqual(1,GameplayMapAuthoring.LoadSources().zones.Length);
+        }
+        [Test] public void ReplacementKeepsZoneRootOtherMapsAndRealNpcObjectsAndIsRepeatable()
+        {
+            var scene=EditorSceneManager.OpenPreviewScene(GameplayMapAuthoring.ArenaPath);
+            try
+            {
+                var manager=Single<ArenaMockZoneManager>(scene);var zone=manager.FindZone("mock_vankhe");var root=zone.mapRoot;
+                var others=manager.Zones.Where(z=>z.zoneId!="mock_vankhe").ToArray();var before=others.Select(z=>Signature(z.mapRoot)+Signature(z.spawnRoot)).ToArray();
+                var arena=Single<BambooProbeArena>(scene);var actors=arena.Npcs.Select(n=>n.view).ToArray();
+                var session=Single<WorldInteractableSession>(scene);
+                var policies=session.Anchors.Select(a=>new{a.id,a.kind,a.requiredLevel,a.requiredQuestId,a.destinationZoneId}).ToArray();
+                for(int run=0;run<2;run++)
+                {
+                    GameplayMapAuthoring.ReplaceMap01(scene);
+                    Assert.AreSame(root,zone.mapRoot);Assert.AreEqual("MapRoot_MockVanKhe",root.name);
+                    Assert.AreEqual(new Vector2(32.25f,6.75f),zone.defaultEntryPos);Assert.AreEqual(0,zone.mobs.Length);Assert.AreEqual(5,zone.npcPlacements.Length);
+                    CollectionAssert.AreEqual(actors,arena.Npcs.Select(n=>n.view));
+                    CollectionAssert.AreEqual(policies,session.Anchors.Select(a=>new{a.id,a.kind,a.requiredLevel,a.requiredQuestId,a.destinationZoneId}));
+                    for(int i=0;i<others.Length;i++)Assert.AreEqual(before[i],Signature(others[i].mapRoot)+Signature(others[i].spawnRoot),others[i].zoneId);
+                    Assert.AreEqual(25,root.GetComponentsInChildren<Collider2D>(true).Length);
+                    Assert.IsEmpty(root.GetComponentsInChildren<MapPhysicsReviewRig>(true));Assert.IsEmpty(root.GetComponentsInChildren<MapNpcSpatialReview>(true));
+                    Assert.IsEmpty(root.GetComponentsInChildren<Camera>(true));Assert.IsEmpty(root.GetComponentsInChildren<BambooProbeMotor>(true));
+                    Assert.IsTrue(root.GetComponentsInChildren<Renderer>(true).All(r=>r.gameObject.layer==0));
+                    Assert.AreEqual(1,root.GetComponentsInChildren<MapArtworkWaterSequence>(true).Length);
+                    var data=GameplayMapAuthoring.LoadSpatial(GameplayMapAuthoring.FindSource("mock_vankhe"));
+                    foreach(var n in data.npcs)
+                    {
+                        var id=(NpcId)Enum.Parse(typeof(NpcId),n.id);
+                        Assert.AreEqual(new Vector2(n.local[0],n.local[1]),zone.npcPlacements.Single(p=>p.npcId==id).position);
+                    }
+                    foreach(var e in data.exits)
+                    {
+                        var forward=session.Anchors.Single(a=>a.id==e.id);var back=session.Anchors.Single(a=>a.id==e.returnId);
+                        Assert.AreEqual(new Vector2(e.local[0],e.local[1]),(Vector2)forward.anchor.position);
+                        Assert.AreEqual(new Vector2(e.returnArrivalLocal[0],e.returnArrivalLocal[1]),back.destinationPos);
+                    }
+                    Assert.AreEqual(1,scene.GetRootGameObjects().Count(g=>g.name=="MapRoot_MockVanKhe"));
+                }
+            }
+            finally{EditorSceneManager.ClosePreviewScene(scene);}
+        }
+    }
+}

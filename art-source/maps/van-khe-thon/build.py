@@ -42,6 +42,14 @@ def load():
     tiles.update({n:bm[n] for n in ['stream_bed','stream_bed_b']})
     return layout,scene,bridge,tiles,assets,modules,bm,actor,anchor
 
+def approval_guard():
+    """Reject edited layout/source before any official output can be written."""
+    approval=read(PACKAGE/'approval.json')
+    assert approval['status']=='APPROVED_ARTWORK'
+    for name,h in approval.get('locked_sources',{}).items():
+        assert digest((ROOT/name).read_bytes())==h,('approved source changed; nothing written',name)
+    return approval
+
 def terrain_layers(layout,scene,tiles,modules):
     result={};placements=[]
     recipe=scene['terrain_finish']
@@ -88,7 +96,7 @@ def clear(layout,bounds):
 
 def validate(data,panorama):
     layout,scene,bridge,tiles,assets,modules,bm,actor,anchor=data
-    approval=read(PACKAGE/'approval.json')
+    approval=approval_guard()
     assert panorama.size==(6048,1728) and panorama.mode=='RGBA'
     assert digest(r.png(panorama))==approval['panorama_sha256'],'approved panorama drift'
     assert layout['safe_zone'] and layout['mobs']==[]
@@ -108,7 +116,15 @@ def validate(data,panorama):
             assert clear(layout,r.body_rect(actor,anchor,[x,y]))
         for px in range(region['lower']['x_span_px'][0]+46,region['lower']['x_span_px'][1]-33+1):
             bounds=r.body_rect(actor,anchor,[px,low]);assert clear(layout,bounds)
-            assert not any(r.blocked_body(s,bounds) for s in layout['overlap_surfaces'] if s['visual_layer_id']==region['id']+'_upper')
+            for s in layout['overlap_surfaces']:
+                if s['visual_layer_id']!=region['id']+'_upper':continue
+                c=s['collision']
+                if c['kind']=='solid_rect':assert not r.blocked_body(s,bounds)
+                else:
+                    # A low one-way lip can intersect the upper body while the
+                    # feet stay on the lower floor. This is permitted upward
+                    # passage, not a solid head-block; tested in Unity as well.
+                    assert c['kind']=='one_sided_horizontal_edge' and c['allows_upward_passage'] and not c['allow_dropthrough']
         sample=render(data,feet=[[x,low]])
         for ay in range(actor.height):
             for ax in range(actor.width):
@@ -128,7 +144,7 @@ def validate(data,panorama):
         assert list(im.size)==bridge['modules'][name]['size_px']
         assert set(im.getchannel('A').getdata())<={0,144,192,255}
         assert im.resize((im.width//3,im.height//3),Image.Resampling.NEAREST).resize(im.size,Image.Resampling.NEAREST).tobytes()==im.tobytes(),name
-    return dict(approved_panorama='byte_identical',overlap_regions=2,overlap_visuals='byte_identical',npc_markers=5,exits=3,bridge_static_clearance_samples=354,runtime='PENDING_NOT_IMPORTED')
+    return dict(approved_panorama='byte_identical',overlap_regions=2,overlap_visuals='byte_identical',npc_markers=5,exits=3,bridge_static_clearance_samples=354,runtime='PHASE02B_VERIFIED; PHASE02C_REVIEW; COMBATARENA_PENDING')
 
 def crop(im,rect):
     x,y,w,h=rect;return im.crop((x,y,x+w,y+h))
@@ -204,6 +220,7 @@ def outputs(data,panorama):
     return result
 
 def run(verify=False):
+    approval_guard()
     data=load();panorama=render(data);checks=validate(data,panorama)
     pending={PACKAGE/'review'/n:raw for n,raw in outputs(data,panorama).items()}
     approval=read(PACKAGE/'approval.json')
@@ -211,10 +228,11 @@ def run(verify=False):
         p=ROOT/path;raw=pending.get(p) if p in pending else p.read_bytes()
         assert digest(raw)==h,('approved output differs; nothing written',path)
     source_hashes={str(p.relative_to(ROOT)):digest(p.read_bytes()) for folder in [SOURCE,KIT] for p in sorted(folder.iterdir()) if p.suffix in ['.py','.md','.json'] and p.name not in ['manifest.json']}
+    source_hashes.update({str(p.relative_to(ROOT)):digest(p.read_bytes()) for p in sorted((SOURCE/'approvals').glob('*.json'))})
     asset_inputs={v['path']:v['sha256'] for catalog in [data[0]['tile_catalog'],data[1]['asset_catalog'],data[1]['terrain_modules']] for v in catalog.values()}
     asset_inputs.update(data[1]['actor']['inputs'])
     for p in (ROOT/'art/maps/forest-bridge-stream-01/modules').rglob('*.png'):asset_inputs[str(p.relative_to(ROOT))]=digest(p.read_bytes())
-    manifest=dict(id='van-khe-thon',status='APPROVED_ARTWORK',version=approval['version'],bridge_version=approval['bridge_version'],checks=checks,dimensions_px=[6048,1728],input_sha256=asset_inputs,source_sha256=source_hashes,outputs={str(p.relative_to(ROOT)):digest(raw) for p,raw in pending.items()},layout_sha256=digest((PACKAGE/'layout.json').read_bytes()),scene_sha256=digest((PACKAGE/'scene.json').read_bytes()),asset_catalog=data[1]['asset_catalog'],terrain_modules=data[1]['terrain_modules'],gif=dict(frames=4,duration_ms=960,loop=0,disposal=2),runtime='PENDING_NOT_IMPORTED')
+    manifest=dict(id='van-khe-thon',status='APPROVED_ARTWORK',version=approval['version'],bridge_version=approval['bridge_version'],checks=checks,dimensions_px=[6048,1728],input_sha256=asset_inputs,source_sha256=source_hashes,outputs={str(p.relative_to(ROOT)):digest(raw) for p,raw in pending.items()},layout_sha256=digest((PACKAGE/'layout.json').read_bytes()),scene_sha256=digest((PACKAGE/'scene.json').read_bytes()),asset_catalog=data[1]['asset_catalog'],terrain_modules=data[1]['terrain_modules'],gif=dict(frames=4,duration_ms=960,loop=0,disposal=2),runtime=checks['runtime'])
     pending[PACKAGE/'manifest.json']=encoded(manifest)
     shared=dict(id='forest-bridge-stream-01',status='APPROVED_ARTWORK',version=approval['bridge_version'],map_entry='art/maps/van-khe-thon/README.md',modules=data[2]['modules'],outputs={p:h for p,h in asset_inputs.items() if p.startswith('art/maps/forest-bridge-stream-01/')},recipe_sha256=digest((KIT/'recipe.json').read_bytes()))
     pending[KIT/'manifest.json']=encoded(shared)

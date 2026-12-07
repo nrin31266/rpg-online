@@ -739,6 +739,18 @@ namespace HuyenLo.Probes.Editor
 
             NsoMapMatrixBuilder.BuildResult BuildCanonicalZone(string mapRootName, string jsonRelPath)
             {
+                // Canonical JSON retains existing NPC/exit eligibility metadata.
+                // Approved modules never render or derive collision from its NSO cells.
+                var canonical = NsoMapMatrixBuilder.LoadMatrixJson(jsonRelPath);
+                var source = HuyenLo.MapArtwork.Editor.GameplayMapAuthoring.FindSource(canonical.zoneId);
+                if (source != null)
+                {
+                    var approved = HuyenLo.MapArtwork.Editor.GameplayMapAuthoring.BuildApproved(
+                        scene, mapRootName, source, Vector2.zero);
+                    return new NsoMapMatrixBuilder.BuildResult {
+                        data=canonical, root=approved.root, overlay=approved.overlay, bounds=approved.bounds
+                    };
+                }
                 var built = NsoMapMatrixBuilder.BuildFromJson(mapRootName, jsonRelPath, matrixCtx);
                 float ts = ZoneMatrixTopology.TileSize;
                 float westInnerX = built.data.closedLeftWall ? ts : ts - 0.50f;
@@ -1381,10 +1393,11 @@ namespace HuyenLo.Probes.Editor
                         if (tmp.name == "Key") { tmp.text = "F12"; EditorUtility.SetDirty(tmp); }
                 }
             }
+            HuyenLo.MapArtwork.Editor.GameplayMapAuthoring.ApplyConfiguredBindings(scene);
             EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);
             AssetDatabase.SaveAssets();
             EditorBuildSettings.scenes=new[]{new EditorBuildSettingsScene(ScenePath,true)};
-            Debug.Log("Rebuilt CombatArena: Sandbox (0..126u, 32 slots, 15 checkpoints) + 8 Authentic NSO Matrix Maps + NSO Tile Palettes.");
+            Debug.Log("Rebuilt CombatArena: Sandbox + per-zone configured map sources (approved Map01 modules; seven NSO maps).");
         }
 
         internal static void EnsureAtlasTextureImported(string assetPath, string fallbackSourcePath = null)

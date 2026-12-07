@@ -942,7 +942,7 @@
       "assembly": "pharmacy",
       "root_px": [
         5184,
-        1008
+        1080
       ],
       "layer": "architecture_back",
       "binding": "pharmacy_building",
@@ -953,7 +953,7 @@
       "assembly": "warehouse",
       "root_px": [
         1872,
-        936
+        1008
       ],
       "layer": "architecture_back",
       "binding": "warehouse_building",
@@ -986,7 +986,7 @@
       "assembly": "arena",
       "root_px": [
         4596,
-        1296
+        1224
       ],
       "layer": "architecture_back",
       "binding": "arena_gate",
@@ -1046,7 +1046,7 @@
       "asset": "duel_board",
       "root_px": [
         4416,
-        1296
+        1224
       ],
       "anchor_px": [
         36,
@@ -1102,7 +1102,7 @@
       "asset": "bamboo_fence",
       "root_px": [
         1800,
-        1368
+        1296
       ],
       "anchor_px": [
         0,
@@ -1116,7 +1116,7 @@
       "asset": "bamboo_fence",
       "root_px": [
         4320,
-        1296
+        1224
       ],
       "anchor_px": [
         0,
@@ -1130,7 +1130,7 @@
       "asset": "bamboo_fence",
       "root_px": [
         5454,
-        1008
+        1080
       ],
       "anchor_px": [
         0,
@@ -1186,7 +1186,7 @@
       "asset": "shrub",
       "root_px": [
         2376,
-        1368
+        1296
       ],
       "anchor_px": [
         72,
@@ -1200,7 +1200,7 @@
       "asset": "shrub",
       "root_px": [
         4680,
-        1296
+        1224
       ],
       "anchor_px": [
         72,
@@ -1214,7 +1214,7 @@
       "asset": "shrub",
       "root_px": [
         5544,
-        1008
+        1080
       ],
       "anchor_px": [
         72,
@@ -1517,7 +1517,7 @@
       "asset": "bamboo_back_0",
       "root_px": [
         2160,
-        648
+        720
       ],
       "anchor_px": [
         0,
@@ -1545,7 +1545,7 @@
       "asset": "bamboo_back_0",
       "root_px": [
         4416,
-        1008
+        936
       ],
       "anchor_px": [
         0,
@@ -1559,7 +1559,7 @@
       "asset": "bamboo_back_1",
       "root_px": [
         5256,
-        720
+        792
       ],
       "anchor_px": [
         0,
@@ -1573,7 +1573,7 @@
       "asset": "bamboo_back_0",
       "root_px": [
         5556,
-        720
+        792
       ],
       "anchor_px": [
         0,
@@ -1587,7 +1587,7 @@
       "asset": "rest_bench",
       "root_px": [
         2088,
-        936
+        1008
       ],
       "anchor_px": [
         0,
@@ -1601,7 +1601,7 @@
       "asset": "carrying_baskets",
       "root_px": [
         1656,
-        936
+        1008
       ],
       "anchor_px": [
         0,
@@ -1629,7 +1629,7 @@
       "asset": "drying_rack",
       "root_px": [
         4950,
-        1008
+        1080
       ],
       "anchor_px": [
         0,
@@ -1643,7 +1643,7 @@
       "asset": "herb_basket",
       "root_px": [
         5436,
-        1008
+        1080
       ],
       "anchor_px": [
         0,
@@ -3786,11 +3786,68 @@
       "collision": "none; reuse approved surface/collision data",
       "path": "art/maps/van-khe-thon/sprites/terrain/ridge_wide_2.png",
       "sha256": "c3aea283c08a43d61eca814c9f10e7b539b2b5011c2836ad64c69365c74a1b9d"
+    },
+    "wall_roots_right_preview_72": {
+      "path": "art/maps/van-khe-thon/sprites/terrain/wall_roots_right_preview_72.png",
+      "sha256": "f653dfd6b00688a1da314c53f6f68ccb87bc6b742aa03a25c1d8d19dc928e667",
+      "size_px": [
+        72,
+        72
+      ],
+      "derived_from": "art/maps/van-khe-thon/sprites/terrain/wall_roots_right.png",
+      "crop_px": [
+        0,
+        0,
+        72,
+        72
+      ],
+      "anchor_px": [
+        72,
+        0
+      ]
+    },
+    "wall_roots_left_preview_72": {
+      "path": "art/maps/van-khe-thon/sprites/terrain/wall_roots_left_preview_72.png",
+      "sha256": "9e51ac7b0295027ec2a4b14be15eae199eb3375740cdadb076b8006685623ae5",
+      "size_px": [
+        72,
+        72
+      ],
+      "derived_from": "art/maps/van-khe-thon/sprites/terrain/wall_roots_left.png",
+      "crop_px": [
+        0,
+        0,
+        72,
+        72
+      ],
+      "anchor_px": [
+        0,
+        0
+      ]
+    },
+    "wall_roots_right_preview_144": {
+      "path": "art/maps/van-khe-thon/sprites/terrain/wall_roots_right_preview_144.png",
+      "sha256": "6baa8d44dbdc6081befe032d9de4ecbb38b68bbeb89bf942420101971868db15",
+      "size_px": [
+        72,
+        144
+      ],
+      "derived_from": "art/maps/van-khe-thon/sprites/terrain/wall_roots_right.png",
+      "crop_px": [
+        0,
+        0,
+        72,
+        144
+      ],
+      "anchor_px": [
+        72,
+        0
+      ]
     }
   },
   "terrain_finish": {
     "id": "van-khe-selective-overlap-polish",
-    "geometry_policy": "NO_CHANGE",
+    "geometry_policy": "UNAPPROVED_SELECTIVE_HEIGHT_DELTA",
     "modules": {
       "lower_body_0": {
         "file": "terrain/lower_body_0.png",
@@ -4064,6 +4121,45 @@
         ],
         "layer": "far_background",
         "collision": "none; reuse approved surface/collision data"
+      },
+      "wall_roots_right_preview_72": {
+        "file": "terrain/wall_roots_right_preview_72.png",
+        "size_px": [
+          72,
+          72
+        ],
+        "anchor_px": [
+          72,
+          0
+        ],
+        "layer": "terrain_junction_before_actor",
+        "collision": "none; reuse approved surface/collision data"
+      },
+      "wall_roots_left_preview_72": {
+        "file": "terrain/wall_roots_left_preview_72.png",
+        "size_px": [
+          72,
+          72
+        ],
+        "anchor_px": [
+          0,
+          0
+        ],
+        "layer": "terrain_junction_before_actor",
+        "collision": "none; reuse approved surface/collision data"
+      },
+      "wall_roots_right_preview_144": {
+        "file": "terrain/wall_roots_right_preview_144.png",
+        "size_px": [
+          72,
+          144
+        ],
+        "anchor_px": [
+          72,
+          0
+        ],
+        "layer": "terrain_junction_before_actor",
+        "collision": "none; reuse approved surface/collision data"
       }
     },
     "placements": [
@@ -4071,7 +4167,7 @@
         "module": "corner_inner_left",
         "root_px": [
           1728,
-          1368
+          1296
         ],
         "layer": "junction"
       },
@@ -4079,7 +4175,7 @@
         "module": "corner_inner_right",
         "root_px": [
           2592,
-          1368
+          1296
         ],
         "layer": "junction"
       },
@@ -4087,15 +4183,15 @@
         "module": "corner_outer_right",
         "root_px": [
           2448,
-          1080
+          1152
         ],
         "layer": "junction"
       },
       {
-        "module": "wall_roots_right",
+        "module": "wall_roots_right_preview_72",
         "root_px": [
           2448,
-          1152
+          1224
         ],
         "layer": "junction"
       },
@@ -4103,7 +4199,7 @@
         "module": "corner_inner_left",
         "root_px": [
           4752,
-          1296
+          1224
         ],
         "layer": "junction"
       },
@@ -4111,12 +4207,12 @@
         "module": "corner_inner_right",
         "root_px": [
           5760,
-          1296
+          1224
         ],
         "layer": "junction"
       },
       {
-        "module": "wall_roots_left",
+        "module": "wall_roots_left_preview_72",
         "root_px": [
           4752,
           1152
@@ -4124,7 +4220,7 @@
         "layer": "junction"
       },
       {
-        "module": "wall_roots_right",
+        "module": "wall_roots_right_preview_144",
         "root_px": [
           5760,
           1080
@@ -4135,7 +4231,7 @@
         "module": "corner_outer_right",
         "root_px": [
           2304,
-          936
+          1008
         ],
         "layer": "junction"
       },
@@ -4297,7 +4393,7 @@
         "asset": "kit:bamboo_cluster",
         "feet_px": [
           1812,
-          1368
+          1296
         ],
         "anchor_px": [
           72,
@@ -4308,7 +4404,7 @@
         "asset": "kit:grass_clump",
         "feet_px": [
           2496,
-          1368
+          1296
         ],
         "anchor_px": [
           36,
@@ -4319,7 +4415,7 @@
         "asset": "kit:grass_clump",
         "feet_px": [
           4836,
-          1296
+          1224
         ],
         "anchor_px": [
           36,
@@ -4330,7 +4426,7 @@
         "asset": "kit:bamboo_cluster",
         "feet_px": [
           5592,
-          1296
+          1224
         ],
         "anchor_px": [
           72,
@@ -4341,7 +4437,7 @@
         "asset": "kit:small_rock",
         "feet_px": [
           1908,
-          1368
+          1296
         ],
         "anchor_px": [
           36,
@@ -4566,7 +4662,7 @@
           1368,
           2304
         ],
-        "y_px": 936,
+        "y_px": 1008,
         "reachable": true
       },
       {
@@ -4575,7 +4671,7 @@
           2304,
           2448
         ],
-        "y_px": 1080,
+        "y_px": 1152,
         "reachable": true
       },
       {
@@ -4584,7 +4680,7 @@
           1728,
           2592
         ],
-        "y_px": 1368,
+        "y_px": 1296,
         "reachable": true
       },
       {
@@ -4621,7 +4717,9 @@
           3816
         ],
         "y_px": 1152,
-        "reachable": true
+        "reachable": true,
+        "kind": "solid_structure",
+        "collision_id": "bridge_deck"
       },
       {
         "id": "stream_bridge",
@@ -4630,7 +4728,9 @@
           4032
         ],
         "y_px": 1152,
-        "reachable": true
+        "reachable": true,
+        "kind": "solid_structure",
+        "collision_id": "bridge_deck"
       },
       {
         "id": "stream_bed",
@@ -4638,13 +4738,13 @@
           3816,
           4032
         ],
-        "y_px": 1440,
+        "y_px": 1368,
         "reachable": false
       },
       {
         "id": "arena_step",
         "x_span_px": [
-          4032,
+          4104,
           4176
         ],
         "y_px": 1224,
@@ -4656,7 +4756,7 @@
           4176,
           4752
         ],
-        "y_px": 1296,
+        "y_px": 1224,
         "reachable": true
       },
       {
@@ -4674,7 +4774,7 @@
           4896,
           5616
         ],
-        "y_px": 1008,
+        "y_px": 1080,
         "reachable": true
       },
       {
@@ -4694,6 +4794,16 @@
         ],
         "y_px": 1152,
         "reachable": true
+      },
+      {
+        "id": "bridge_east_landing",
+        "x_span_px": [
+          4032,
+          4104
+        ],
+        "y_px": 1152,
+        "reachable": true,
+        "kind": "solid"
       }
     ]
   },
@@ -4716,5 +4826,6 @@
       "art-source/maps/approved-inputs/player/heads/h01-idle.png": "7e3fe24f4077785b5fcd666eb22efd3a09d123ae12bc8450496a8f7f2a375ab4"
     },
     "assembly_helper": "art-source/maps/van-khe-thon/renderer.py:read_actor"
-  }
+  },
+  "artwork_version": "van-khe-thon-approved-v2"
 }

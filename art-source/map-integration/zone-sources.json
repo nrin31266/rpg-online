@@ -1,0 +1,14 @@
+{
+  "schema": "huyen-lo-zone-artwork-sources-v1",
+  "defaultSource": "NsoMatrix",
+  "zones": [
+    {
+      "zoneId": "mock_vankhe",
+      "source": "ApprovedModules",
+      "artworkVersion": "van-khe-thon-approved-v2",
+      "assembly": "art-source/map-integration/exports/van-khe-thon/assembly.json",
+      "physics": "art-source/map-integration/exports/van-khe-thon/physics.json",
+      "spatial": "art-source/map-integration/exports/van-khe-thon/spatial.json"
+    }
+  ]
+}

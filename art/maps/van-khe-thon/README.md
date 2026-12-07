@@ -1,9 +1,10 @@
 # Map 01 — Vân Khê Thôn
 
-**APPROVED_ARTWORK — `van-khe-thon-approved-v1`.** Người dùng duyệt toàn cảnh,
-kiến trúc, địa hình nhiều cao độ, hai overlap Mộc An/Yên Thảo và cụm cầu–suối
-`forest-bridge-stream-01-approved-v1`. Chỉ chuẩn hóa/dọn dữ liệu; không đổi pixel,
-placement, màu, kích thước hoặc nhịp nước. Chưa import và kiểm runtime Unity.
+**APPROVED_ARTWORK — `van-khe-thon-approved-v2` / `map01-height-v1`.**
+Người dùng đã chơi thử và duyệt sáu cao độ Height V1. Panorama khớp tuyệt đối
+bản preview đã duyệt; cầu–suối, palette, module gốc, PPU96, canvas6048×1728 và
+kích thước nhà/cây giữ nguyên. Phase02B đã kiểm trong review; Phase02C NPC và
+dữ liệu không gian đang review. Chưa thay NSO017 hoặc kiểm quest/portal trong CombatArena.
 
 - [Toàn cảnh chính thức 6048×1728](review/panorama.png).
 - [Terrain-only](review/terrain-only.png), [QA](review/qa.png).
@@ -31,8 +32,8 @@ sha256sum -c art/maps/van-khe-thon/SHA256SUMS
 
 Builder không gọi các builder lịch sử, không cần ảnh review cũ hoặc NSO để render.
 Dựng trong bộ nhớ và kiểm khóa approved trước khi ghi; file khớp byte không ghi lại.
-Panorama và các ảnh cầu được giữ nguyên byte; QA/module/gameplay là các góc review
-hiện hành dựng từ cùng dữ liệu. Hai board QA cầu được tái dựng đúng byte approved;
+Panorama giữ nguyên byte so với Height V1 đã duyệt; QA/module/gameplay là các góc review
+hiện hành dựng từ cùng dữ liệu. Board cầu được dựng từ cùng dữ liệu Height V1;
 QA toàn map dùng cùng dữ liệu hiện hành.
 
 ## Visual và collision tách riêng
@@ -43,8 +44,19 @@ bên dưới, không DropThrough. Thân đất không tự sinh collider; `solid
 là khối chặn riêng. Không thay thành cầu treo hoặc một surface duy nhất theo X.
 `surfaces` giữ tên logical cũ; `overlap_surfaces` sở hữu hỗ trợ vật lý tại vùng
 chồng hình. `local_traversal_links` ghi override endpoint cầu; đồ thị cũ không phải
-bằng chứng runtime. Jump/Fall, tiếp xúc nước và camera vẫn PENDING.
+bằng chứng runtime. Jump/Fall, overlap và camera đã kiểm tại scene review. Lối vào/ra nước dưới cầu vẫn bị proposal deck/bờ solid khép kín; chưa tự mở lối.
 
 Shared Forest Kit/cầu chỉ có một bản ở package riêng. Kiến trúc và module terrain
 riêng giữ ở `sprites/`; hình vẽ nguồn còn đầy đủ trong source master. Không có
 Unity scene/prefab hoặc code gameplay trong package này.
+
+## Lịch sử duyệt
+
+Approval hiện hành dẫn đến [approval v1 nguyên byte](../../../art-source/maps/van-khe-thon/approvals/van-khe-thon-approved-v1.json)
+và [delta Height V1](../../../art-source/maps/van-khe-thon/approvals/height-v1-change.json).
+Không giữ bản map/panorama cũ trùng lặp trong package chính thức. Nguồn layout và
+scene là Height V1; hai mặt overlap vẫn tách visual/surface/collision.
+
+Cao độ world từ đáy map: kho7,50u; bậc cuối6,00u; nền thấp kho4,50u;
+nhà thuốc6,75u; sân Hạo Vũ/nền thấp thuốc5,25u. Mỗi thay đổi một grid72px/0,75u.
+Ba crop wall-root được tái tạo từ module gốc bằng `height_modules.py`, không redraw.

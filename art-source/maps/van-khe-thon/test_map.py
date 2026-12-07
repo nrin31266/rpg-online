@@ -16,7 +16,7 @@ class Map01Tests(unittest.TestCase):
     def test_approved_panorama_and_static_map_contract(self):
         checks=build.validate(self.data,self.panorama)
         self.assertEqual(checks['overlap_regions'],2)
-        self.assertEqual(checks['runtime'],'PENDING_NOT_IMPORTED')
+        self.assertIn('COMBATARENA_PENDING',checks['runtime'])
         with Image.open(build.PACKAGE/'review/panorama.png') as im:
             self.assertEqual(im.convert('RGBA').tobytes(),self.panorama.tobytes())
 
@@ -81,5 +81,15 @@ class Map01Tests(unittest.TestCase):
         for info in list(scene['terrain_modules'].values())+list(self.data[2]['modules'].values()):
             self.assertEqual(len(info['anchor_px']),2)
             self.assertTrue(all(isinstance(v,int) for v in info['anchor_px']))
+
+    def test_height_v1_and_predecessor_approval_are_locked(self):
+        a=build.approval_guard();self.assertEqual(a['version'],'van-khe-thon-approved-v2')
+        previous=a['previous_approval'];self.assertEqual(build.digest((build.ROOT/previous['path']).read_bytes()),previous['sha256'])
+        surfaces={s['id']:s['y_px'] for s in self.data[0]['surfaces']}
+        for sid,y in {'warehouse':1008,'shelf_step':1152,'west_cove':1296,'pharmacy':1080,'arena':1224}.items():self.assertEqual(surfaces[sid],y)
+        self.assertEqual(next(q['lower']['y_px'] for q in self.data[0]['overlap_regions'] if q['id']=='OV_PHARMACY'),1224)
+        import height_modules
+        for name,im in height_modules.assets().items():
+            self.assertEqual(build.r.png(im),(build.ROOT/self.data[1]['terrain_modules'][name]['path']).read_bytes())
 
 if __name__=='__main__':unittest.main()

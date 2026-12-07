@@ -1,0 +1,22 @@
+{
+  "id": "map01-height-preview-v1",
+  "status": "REVIEW_PENDING",
+  "base": "van-khe-thon-approved-v1 + Phase02B",
+  "coordinate_system": "top-left pixels, Y down; unchanged 6048x1728, PPU96",
+  "surface_delta_y_px": {
+    "warehouse": 72,
+    "shelf_step": 72,
+    "west_cove": -72,
+    "pharmacy": 72,
+    "arena": -72,
+    "pharmacy_low": -72
+  },
+  "policy": "Translate attached objects without scaling; retile soil columns to the existing bottom. No edits to approved inputs, bridge, water, character or movement.",
+  "notes": [
+    "Warehouse lower-to-shelf rise 288 -> 144px; shelf-to-yard stays144px while both upper surfaces move down72px.",
+    "Warehouse main upper/lower separation432 -> 288px; use the shelf, not a direct jump.",
+    "Pharmacy main upper/lower separation288 -> 144px; unchanged H01 reference silhouette132px and collider129.6px fit beneath the upper grass.",
+    "Arena lower route rises72px with the pharmacy lower route, preserving their level connection.",
+    "Existing bridge/water access limitation remains; not solved by this proposal."
+  ]
+}

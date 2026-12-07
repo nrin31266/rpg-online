@@ -1,6 +1,6 @@
 # Nguồn Map 01 — Vân Khê Thôn
 
-Trạng thái: APPROVED_ARTWORK, `van-khe-thon-approved-v1`; reviewer: người dùng.
+Trạng thái: APPROVED_ARTWORK, `van-khe-thon-approved-v2`; reviewer: người dùng.
 Tác giả artwork/module: Codex, Python/Pillow + JSON; không AI/PixelLab trong bộ map.
 Nguồn hình khối tham khảo: thư viện NSO nội bộ (Tone022, Haruna027, Chakumi038,
 Oshin048 và các map làng/cầu). Chỉ học cấu trúc; không dùng raster NSO trong map.
@@ -44,6 +44,15 @@ python3 -B -m unittest discover -s art-source/maps/van-khe-thon -p 'test_*.py' -
 sha256sum -c art/maps/van-khe-thon/SHA256SUMS
 ```
 
-Các kiểm pixel, alpha, neo, clearance và support chỉ xác nhận dữ liệu/static render.
-Chưa Unity, chưa kiểm Jump/Fall, water contact, camera hoặc gameplay nhiệm vụ.
-Không commit/push. Không thay artwork nhân vật/quái/NSO hoặc scene.
+Các kiểm Python xác nhận dữ liệu/static render. Phase02B đã kiểm Jump/Fall,
+overlap, camera và trigger/đáy nước trong scene Unity review; lối vào/ra nước
+vẫn bị deck/bờ kín. Phase02C review vị trí NPC/spawn/arrival, chưa chứng minh
+hội thoại, quest hoặc chuyển vùng trong CombatArena. Không commit/push.
+
+
+Height V1 đã được promote chính xác từ preview người dùng duyệt. Approval v1
+nguyên byte và delta số liệu nằm ở `approvals/`; approval mới khóa layout/scene,
+renderer/builder và crop source trước mọi ghi output. `height_modules.py` tái tạo
+ba crop root đã duyệt từ module gốc. Không dùng PNG panorama làm nguồn.
+Pipeline Unity adapter tại `art-source/map-integration/`; Phase02C chỉ review NPC
+và chuẩn bị dữ liệu không gian. Gameplay trong CombatArena chưa được thay map.
