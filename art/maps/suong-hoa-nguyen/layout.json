@@ -10286,14 +10286,6 @@
           "module": null,
           "xy_px": [
             4032,
-            1296
-          ]
-        },
-        {
-          "tile": "earth_middle_left",
-          "module": null,
-          "xy_px": [
-            4032,
             1368
           ]
         },
@@ -10314,7 +10306,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             4032,
@@ -10330,7 +10322,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             4032,
@@ -10346,7 +10338,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             4032,
@@ -10366,19 +10358,11 @@
           "module": null,
           "xy_px": [
             4104,
-            1296
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v3",
-          "module": null,
-          "xy_px": [
-            4104,
             1368
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             4104,
@@ -10394,7 +10378,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             4104,
@@ -10410,7 +10394,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             4104,
@@ -10426,7 +10410,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             4104,
@@ -10446,14 +10430,6 @@
           "module": null,
           "xy_px": [
             4176,
-            1224
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v3",
-          "module": null,
-          "xy_px": [
-            4176,
             1296
           ]
         },
@@ -10466,7 +10442,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             4176,
@@ -10482,7 +10458,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             4176,
@@ -10498,7 +10474,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             4176,
@@ -10514,7 +10490,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             4176,
@@ -10534,14 +10510,6 @@
           "module": null,
           "xy_px": [
             4248,
-            1224
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v3",
-          "module": null,
-          "xy_px": [
-            4248,
             1296
           ]
         },
@@ -10554,7 +10522,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             4248,
@@ -10570,7 +10538,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             4248,
@@ -10586,7 +10554,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             4248,
@@ -10602,7 +10570,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             4248,
@@ -10622,14 +10590,6 @@
           "module": null,
           "xy_px": [
             4320,
-            1224
-          ]
-        },
-        {
-          "tile": "earth_middle_middle",
-          "module": null,
-          "xy_px": [
-            4320,
             1296
           ]
         },
@@ -10642,7 +10602,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             4320,
@@ -10658,7 +10618,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             4320,
@@ -10674,7 +10634,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             4320,
@@ -10690,7 +10650,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             4320,
@@ -10710,14 +10670,6 @@
           "module": null,
           "xy_px": [
             4392,
-            1224
-          ]
-        },
-        {
-          "tile": "earth_middle_middle",
-          "module": null,
-          "xy_px": [
-            4392,
             1296
           ]
         },
@@ -10730,7 +10682,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             4392,
@@ -10746,7 +10698,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             4392,
@@ -10762,7 +10714,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             4392,
@@ -10778,7 +10730,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             4392,
@@ -10798,14 +10750,6 @@
           "module": null,
           "xy_px": [
             4464,
-            1224
-          ]
-        },
-        {
-          "tile": "earth_middle_middle",
-          "module": null,
-          "xy_px": [
-            4464,
             1296
           ]
         },
@@ -10818,7 +10762,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             4464,
@@ -10834,7 +10778,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             4464,
@@ -10850,7 +10794,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             4464,
@@ -10866,7 +10810,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             4464,
@@ -10886,14 +10830,6 @@
           "module": null,
           "xy_px": [
             4536,
-            1224
-          ]
-        },
-        {
-          "tile": "earth_middle_middle",
-          "module": null,
-          "xy_px": [
-            4536,
             1296
           ]
         },
@@ -10906,7 +10842,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             4536,
@@ -10922,7 +10858,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             4536,
@@ -10938,7 +10874,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             4536,
@@ -10954,7 +10890,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             4536,
@@ -10974,14 +10910,6 @@
           "module": null,
           "xy_px": [
             4608,
-            1224
-          ]
-        },
-        {
-          "tile": "earth_middle_middle",
-          "module": null,
-          "xy_px": [
-            4608,
             1296
           ]
         },
@@ -10994,7 +10922,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             4608,
@@ -11010,7 +10938,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             4608,
@@ -11026,7 +10954,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             4608,
@@ -11042,7 +10970,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             4608,
@@ -11062,14 +10990,6 @@
           "module": null,
           "xy_px": [
             4680,
-            1224
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v2",
-          "module": null,
-          "xy_px": [
-            4680,
             1296
           ]
         },
@@ -11082,7 +11002,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             4680,
@@ -11098,7 +11018,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             4680,
@@ -11114,7 +11034,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             4680,
@@ -11130,7 +11050,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             4680,
@@ -11150,14 +11070,6 @@
           "module": null,
           "xy_px": [
             4752,
-            1224
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v2",
-          "module": null,
-          "xy_px": [
-            4752,
             1296
           ]
         },
@@ -11170,7 +11082,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             4752,
@@ -11186,7 +11098,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             4752,
@@ -11202,7 +11114,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             4752,
@@ -11218,7 +11130,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             4752,
@@ -11238,14 +11150,6 @@
           "module": null,
           "xy_px": [
             4824,
-            1224
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v2",
-          "module": null,
-          "xy_px": [
-            4824,
             1296
           ]
         },
@@ -11258,7 +11162,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             4824,
@@ -11274,7 +11178,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             4824,
@@ -11290,7 +11194,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             4824,
@@ -11306,7 +11210,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             4824,
@@ -11326,14 +11230,6 @@
           "module": null,
           "xy_px": [
             4896,
-            1224
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v2",
-          "module": null,
-          "xy_px": [
-            4896,
             1296
           ]
         },
@@ -11346,7 +11242,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             4896,
@@ -11362,7 +11258,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             4896,
@@ -11378,7 +11274,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             4896,
@@ -11394,7 +11290,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             4896,
@@ -11414,14 +11310,6 @@
           "module": null,
           "xy_px": [
             4968,
-            1224
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v2",
-          "module": null,
-          "xy_px": [
-            4968,
             1296
           ]
         },
@@ -11434,7 +11322,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             4968,
@@ -11450,7 +11338,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             4968,
@@ -11466,7 +11354,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             4968,
@@ -11482,7 +11370,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             4968,
@@ -11502,14 +11390,6 @@
           "module": null,
           "xy_px": [
             5040,
-            1224
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v3",
-          "module": null,
-          "xy_px": [
-            5040,
             1296
           ]
         },
@@ -11522,7 +11402,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             5040,
@@ -11538,7 +11418,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             5040,
@@ -11554,7 +11434,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             5040,
@@ -11570,7 +11450,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             5040,
@@ -11590,14 +11470,6 @@
           "module": null,
           "xy_px": [
             5112,
-            1224
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v3",
-          "module": null,
-          "xy_px": [
-            5112,
             1296
           ]
         },
@@ -11610,7 +11482,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             5112,
@@ -11626,7 +11498,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             5112,
@@ -11642,7 +11514,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             5112,
@@ -11658,7 +11530,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             5112,
@@ -11678,14 +11550,6 @@
           "module": null,
           "xy_px": [
             5184,
-            1224
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v3",
-          "module": null,
-          "xy_px": [
-            5184,
             1296
           ]
         },
@@ -11698,7 +11562,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             5184,
@@ -11714,7 +11578,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             5184,
@@ -11730,7 +11594,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             5184,
@@ -11746,7 +11610,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             5184,
@@ -11766,14 +11630,6 @@
           "module": null,
           "xy_px": [
             5256,
-            1224
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v3",
-          "module": null,
-          "xy_px": [
-            5256,
             1296
           ]
         },
@@ -11786,7 +11642,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             5256,
@@ -11802,7 +11658,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             5256,
@@ -11818,7 +11674,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             5256,
@@ -11834,7 +11690,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             5256,
@@ -11854,19 +11710,11 @@
           "module": null,
           "xy_px": [
             5328,
-            1152
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v2",
-          "module": null,
-          "xy_px": [
-            5328,
             1224
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             5328,
@@ -11882,7 +11730,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             5328,
@@ -11898,7 +11746,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             5328,
@@ -11914,7 +11762,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             5328,
@@ -11930,7 +11778,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             5328,
@@ -11950,19 +11798,11 @@
           "module": null,
           "xy_px": [
             5400,
-            1152
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v3",
-          "module": null,
-          "xy_px": [
-            5400,
             1224
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             5400,
@@ -11978,7 +11818,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             5400,
@@ -11994,7 +11834,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             5400,
@@ -12010,7 +11850,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             5400,
@@ -12026,7 +11866,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             5400,
@@ -12042,23 +11882,7 @@
           ]
         },
         {
-          "tile": "earth_top_left",
-          "module": null,
-          "xy_px": [
-            5472,
-            1080
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v3",
-          "module": null,
-          "xy_px": [
-            5472,
-            1152
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_top_middle",
           "module": null,
           "xy_px": [
             5472,
@@ -12066,7 +11890,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             5472,
@@ -12074,7 +11898,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             5472,
@@ -12082,7 +11906,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             5472,
@@ -12090,7 +11914,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             5472,
@@ -12098,7 +11922,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             5472,
@@ -12106,7 +11930,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             5472,
@@ -12114,7 +11938,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             5472,
@@ -12122,7 +11946,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             5472,
@@ -12130,7 +11954,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             5472,
@@ -12150,27 +11974,11 @@
           "module": null,
           "xy_px": [
             5544,
-            1080
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v3",
-          "module": null,
-          "xy_px": [
-            5544,
-            1152
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v3",
-          "module": null,
-          "xy_px": [
-            5544,
             1224
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             5544,
@@ -12178,7 +11986,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             5544,
@@ -12186,7 +11994,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             5544,
@@ -12194,7 +12002,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             5544,
@@ -12202,7 +12010,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             5544,
@@ -12210,7 +12018,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             5544,
@@ -12218,7 +12026,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             5544,
@@ -12226,7 +12034,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             5544,
@@ -12234,7 +12042,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             5544,
@@ -12254,27 +12062,11 @@
           "module": null,
           "xy_px": [
             5616,
-            1080
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v3",
-          "module": null,
-          "xy_px": [
-            5616,
-            1152
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v3",
-          "module": null,
-          "xy_px": [
-            5616,
             1224
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             5616,
@@ -12282,7 +12074,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             5616,
@@ -12290,7 +12082,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             5616,
@@ -12298,7 +12090,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             5616,
@@ -12306,7 +12098,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             5616,
@@ -12314,7 +12106,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             5616,
@@ -12322,7 +12114,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             5616,
@@ -12330,7 +12122,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             5616,
@@ -12338,7 +12130,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             5616,
@@ -12358,27 +12150,11 @@
           "module": null,
           "xy_px": [
             5688,
-            1080
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v3",
-          "module": null,
-          "xy_px": [
-            5688,
-            1152
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v3",
-          "module": null,
-          "xy_px": [
-            5688,
             1224
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             5688,
@@ -12386,7 +12162,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             5688,
@@ -12394,7 +12170,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             5688,
@@ -12402,7 +12178,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             5688,
@@ -12410,7 +12186,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             5688,
@@ -12418,7 +12194,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             5688,
@@ -12426,7 +12202,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             5688,
@@ -12434,7 +12210,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             5688,
@@ -12442,7 +12218,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             5688,
@@ -12462,27 +12238,11 @@
           "module": null,
           "xy_px": [
             5760,
-            1080
-          ]
-        },
-        {
-          "tile": "earth_middle_middle",
-          "module": null,
-          "xy_px": [
-            5760,
-            1152
-          ]
-        },
-        {
-          "tile": "earth_middle_middle",
-          "module": null,
-          "xy_px": [
-            5760,
             1224
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             5760,
@@ -12490,7 +12250,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             5760,
@@ -12498,7 +12258,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             5760,
@@ -12506,7 +12266,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             5760,
@@ -12514,7 +12274,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             5760,
@@ -12522,7 +12282,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             5760,
@@ -12530,7 +12290,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             5760,
@@ -12538,7 +12298,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             5760,
@@ -12546,7 +12306,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             5760,
@@ -12566,27 +12326,11 @@
           "module": null,
           "xy_px": [
             5832,
-            1080
-          ]
-        },
-        {
-          "tile": "earth_middle_middle",
-          "module": null,
-          "xy_px": [
-            5832,
-            1152
-          ]
-        },
-        {
-          "tile": "earth_middle_middle",
-          "module": null,
-          "xy_px": [
-            5832,
             1224
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             5832,
@@ -12594,7 +12338,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             5832,
@@ -12602,7 +12346,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             5832,
@@ -12610,7 +12354,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             5832,
@@ -12618,7 +12362,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             5832,
@@ -12626,7 +12370,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             5832,
@@ -12634,7 +12378,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             5832,
@@ -12642,7 +12386,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             5832,
@@ -12650,7 +12394,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             5832,
@@ -12670,27 +12414,11 @@
           "module": null,
           "xy_px": [
             5904,
-            1080
-          ]
-        },
-        {
-          "tile": "earth_middle_middle",
-          "module": null,
-          "xy_px": [
-            5904,
-            1152
-          ]
-        },
-        {
-          "tile": "earth_middle_middle",
-          "module": null,
-          "xy_px": [
-            5904,
             1224
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             5904,
@@ -12698,7 +12426,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             5904,
@@ -12706,7 +12434,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             5904,
@@ -12714,7 +12442,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             5904,
@@ -12722,7 +12450,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             5904,
@@ -12730,7 +12458,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             5904,
@@ -12738,7 +12466,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             5904,
@@ -12746,7 +12474,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             5904,
@@ -12754,7 +12482,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             5904,
@@ -12774,27 +12502,11 @@
           "module": null,
           "xy_px": [
             5976,
-            1080
-          ]
-        },
-        {
-          "tile": "earth_middle_middle",
-          "module": null,
-          "xy_px": [
-            5976,
-            1152
-          ]
-        },
-        {
-          "tile": "earth_middle_middle",
-          "module": null,
-          "xy_px": [
-            5976,
             1224
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             5976,
@@ -12802,7 +12514,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             5976,
@@ -12810,7 +12522,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             5976,
@@ -12818,7 +12530,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             5976,
@@ -12826,7 +12538,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             5976,
@@ -12834,7 +12546,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             5976,
@@ -12842,7 +12554,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             5976,
@@ -12850,7 +12562,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             5976,
@@ -12858,7 +12570,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             5976,
@@ -12878,27 +12590,11 @@
           "module": null,
           "xy_px": [
             6048,
-            1080
-          ]
-        },
-        {
-          "tile": "earth_middle_middle",
-          "module": null,
-          "xy_px": [
-            6048,
-            1152
-          ]
-        },
-        {
-          "tile": "earth_middle_middle",
-          "module": null,
-          "xy_px": [
-            6048,
             1224
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             6048,
@@ -12906,7 +12602,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             6048,
@@ -12914,7 +12610,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             6048,
@@ -12922,7 +12618,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             6048,
@@ -12930,7 +12626,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             6048,
@@ -12938,7 +12634,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             6048,
@@ -12946,7 +12642,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             6048,
@@ -12954,7 +12650,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             6048,
@@ -12962,7 +12658,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             6048,
@@ -12982,27 +12678,11 @@
           "module": null,
           "xy_px": [
             6120,
-            1080
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v2",
-          "module": null,
-          "xy_px": [
-            6120,
-            1152
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v2",
-          "module": null,
-          "xy_px": [
-            6120,
             1224
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             6120,
@@ -13010,7 +12690,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             6120,
@@ -13018,7 +12698,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             6120,
@@ -13026,7 +12706,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             6120,
@@ -13034,7 +12714,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             6120,
@@ -13042,7 +12722,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             6120,
@@ -13050,7 +12730,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             6120,
@@ -13058,7 +12738,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             6120,
@@ -13066,7 +12746,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             6120,
@@ -13086,27 +12766,11 @@
           "module": null,
           "xy_px": [
             6192,
-            1080
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v2",
-          "module": null,
-          "xy_px": [
-            6192,
-            1152
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v2",
-          "module": null,
-          "xy_px": [
-            6192,
             1224
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             6192,
@@ -13114,7 +12778,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             6192,
@@ -13122,7 +12786,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             6192,
@@ -13130,7 +12794,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             6192,
@@ -13138,7 +12802,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             6192,
@@ -13146,7 +12810,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             6192,
@@ -13154,7 +12818,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             6192,
@@ -13162,7 +12826,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             6192,
@@ -13170,7 +12834,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             6192,
@@ -13190,27 +12854,11 @@
           "module": null,
           "xy_px": [
             6264,
-            1080
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v2",
-          "module": null,
-          "xy_px": [
-            6264,
-            1152
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v2",
-          "module": null,
-          "xy_px": [
-            6264,
             1224
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             6264,
@@ -13218,7 +12866,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             6264,
@@ -13226,7 +12874,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             6264,
@@ -13234,7 +12882,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             6264,
@@ -13242,7 +12890,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             6264,
@@ -13250,7 +12898,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             6264,
@@ -13258,7 +12906,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             6264,
@@ -13266,7 +12914,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             6264,
@@ -13274,7 +12922,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             6264,
@@ -13294,27 +12942,11 @@
           "module": null,
           "xy_px": [
             6336,
-            1080
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v2",
-          "module": null,
-          "xy_px": [
-            6336,
-            1152
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v2",
-          "module": null,
-          "xy_px": [
-            6336,
             1224
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             6336,
@@ -13322,7 +12954,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             6336,
@@ -13330,7 +12962,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             6336,
@@ -13338,7 +12970,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             6336,
@@ -13346,7 +12978,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             6336,
@@ -13354,7 +12986,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             6336,
@@ -13362,7 +12994,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             6336,
@@ -13370,7 +13002,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             6336,
@@ -13378,7 +13010,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             6336,
@@ -13398,27 +13030,11 @@
           "module": null,
           "xy_px": [
             6408,
-            1080
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v2",
-          "module": null,
-          "xy_px": [
-            6408,
-            1152
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v2",
-          "module": null,
-          "xy_px": [
-            6408,
             1224
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             6408,
@@ -13426,7 +13042,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             6408,
@@ -13434,7 +13050,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             6408,
@@ -13442,7 +13058,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             6408,
@@ -13450,7 +13066,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             6408,
@@ -13458,7 +13074,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             6408,
@@ -13466,7 +13082,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             6408,
@@ -13474,7 +13090,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             6408,
@@ -13482,7 +13098,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             6408,
@@ -13502,27 +13118,11 @@
           "module": null,
           "xy_px": [
             6480,
-            1080
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v3",
-          "module": null,
-          "xy_px": [
-            6480,
-            1152
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v3",
-          "module": null,
-          "xy_px": [
-            6480,
             1224
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             6480,
@@ -13530,7 +13130,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             6480,
@@ -13538,7 +13138,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             6480,
@@ -13546,7 +13146,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             6480,
@@ -13554,7 +13154,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             6480,
@@ -13562,7 +13162,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             6480,
@@ -13570,7 +13170,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             6480,
@@ -13578,7 +13178,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             6480,
@@ -13586,7 +13186,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             6480,
@@ -13606,22 +13206,6 @@
           "module": null,
           "xy_px": [
             6552,
-            1080
-          ]
-        },
-        {
-          "tile": "earth_middle_right",
-          "module": null,
-          "xy_px": [
-            6552,
-            1152
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v3",
-          "module": null,
-          "xy_px": [
-            6552,
             1224
           ]
         },
@@ -13634,7 +13218,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             6552,
@@ -13642,7 +13226,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             6552,
@@ -13650,7 +13234,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             6552,
@@ -13658,7 +13242,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             6552,
@@ -13666,7 +13250,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             6552,
@@ -13674,7 +13258,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             6552,
@@ -13682,7 +13266,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             6552,
@@ -13690,7 +13274,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             6552,
@@ -13710,14 +13294,6 @@
           "module": null,
           "xy_px": [
             6624,
-            1224
-          ]
-        },
-        {
-          "tile": "earth_middle_right",
-          "module": null,
-          "xy_px": [
-            6624,
             1296
           ]
         },
@@ -13730,7 +13306,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             6624,
@@ -13746,7 +13322,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             6624,
@@ -13762,7 +13338,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             6624,
@@ -13778,7 +13354,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             6624,
@@ -14526,229 +14102,205 @@
           "module": null,
           "xy_px": [
             9000,
-            1368
+            1440
+          ]
+        },
+        {
+          "tile": "earth_middle_middle",
+          "module": null,
+          "xy_px": [
+            9000,
+            1512
+          ]
+        },
+        {
+          "tile": "earth_middle_middle_v3",
+          "module": null,
+          "xy_px": [
+            9000,
+            1584
+          ]
+        },
+        {
+          "tile": "earth_middle_middle",
+          "module": null,
+          "xy_px": [
+            9000,
+            1656
+          ]
+        },
+        {
+          "tile": "earth_middle_middle",
+          "module": null,
+          "xy_px": [
+            9000,
+            1728
+          ]
+        },
+        {
+          "tile": "earth_middle_middle_v2",
+          "module": null,
+          "xy_px": [
+            9000,
+            1800
+          ]
+        },
+        {
+          "tile": "earth_middle_middle_v2",
+          "module": null,
+          "xy_px": [
+            9000,
+            1872
+          ]
+        },
+        {
+          "tile": "earth_bottom_middle",
+          "module": null,
+          "xy_px": [
+            9000,
+            1944
+          ]
+        },
+        {
+          "tile": "earth_top_middle",
+          "module": null,
+          "xy_px": [
+            9072,
+            1440
+          ]
+        },
+        {
+          "tile": "earth_middle_middle_v3",
+          "module": null,
+          "xy_px": [
+            9072,
+            1512
+          ]
+        },
+        {
+          "tile": "earth_middle_middle_v3",
+          "module": null,
+          "xy_px": [
+            9072,
+            1584
+          ]
+        },
+        {
+          "tile": "earth_middle_middle",
+          "module": null,
+          "xy_px": [
+            9072,
+            1656
+          ]
+        },
+        {
+          "tile": "earth_middle_middle",
+          "module": null,
+          "xy_px": [
+            9072,
+            1728
+          ]
+        },
+        {
+          "tile": "earth_middle_middle_v2",
+          "module": null,
+          "xy_px": [
+            9072,
+            1800
+          ]
+        },
+        {
+          "tile": "earth_middle_middle_v2",
+          "module": null,
+          "xy_px": [
+            9072,
+            1872
+          ]
+        },
+        {
+          "tile": "earth_bottom_middle",
+          "module": null,
+          "xy_px": [
+            9072,
+            1944
+          ]
+        },
+        {
+          "tile": "earth_top_middle",
+          "module": null,
+          "xy_px": [
+            9144,
+            1440
+          ]
+        },
+        {
+          "tile": "earth_middle_middle_v3",
+          "module": null,
+          "xy_px": [
+            9144,
+            1512
+          ]
+        },
+        {
+          "tile": "earth_middle_middle_v3",
+          "module": null,
+          "xy_px": [
+            9144,
+            1584
+          ]
+        },
+        {
+          "tile": "earth_middle_middle",
+          "module": null,
+          "xy_px": [
+            9144,
+            1656
+          ]
+        },
+        {
+          "tile": "earth_middle_middle",
+          "module": null,
+          "xy_px": [
+            9144,
+            1728
+          ]
+        },
+        {
+          "tile": "earth_middle_middle_v2",
+          "module": null,
+          "xy_px": [
+            9144,
+            1800
+          ]
+        },
+        {
+          "tile": "earth_middle_middle_v2",
+          "module": null,
+          "xy_px": [
+            9144,
+            1872
+          ]
+        },
+        {
+          "tile": "earth_bottom_middle",
+          "module": null,
+          "xy_px": [
+            9144,
+            1944
+          ]
+        },
+        {
+          "tile": "earth_top_left",
+          "module": null,
+          "xy_px": [
+            9216,
+            1296
           ]
         },
         {
           "tile": "earth_middle_left",
           "module": null,
           "xy_px": [
-            9000,
-            1440
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v3",
-          "module": null,
-          "xy_px": [
-            9000,
-            1512
-          ]
-        },
-        {
-          "tile": "earth_middle_middle",
-          "module": null,
-          "xy_px": [
-            9000,
-            1584
-          ]
-        },
-        {
-          "tile": "earth_middle_middle",
-          "module": null,
-          "xy_px": [
-            9000,
-            1656
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v2",
-          "module": null,
-          "xy_px": [
-            9000,
-            1728
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v2",
-          "module": null,
-          "xy_px": [
-            9000,
-            1800
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v3",
-          "module": null,
-          "xy_px": [
-            9000,
-            1872
-          ]
-        },
-        {
-          "tile": "earth_bottom_middle",
-          "module": null,
-          "xy_px": [
-            9000,
-            1944
-          ]
-        },
-        {
-          "tile": "earth_top_middle",
-          "module": null,
-          "xy_px": [
-            9072,
-            1368
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v3",
-          "module": null,
-          "xy_px": [
-            9072,
-            1440
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v3",
-          "module": null,
-          "xy_px": [
-            9072,
-            1512
-          ]
-        },
-        {
-          "tile": "earth_middle_middle",
-          "module": null,
-          "xy_px": [
-            9072,
-            1584
-          ]
-        },
-        {
-          "tile": "earth_middle_middle",
-          "module": null,
-          "xy_px": [
-            9072,
-            1656
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v2",
-          "module": null,
-          "xy_px": [
-            9072,
-            1728
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v2",
-          "module": null,
-          "xy_px": [
-            9072,
-            1800
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v3",
-          "module": null,
-          "xy_px": [
-            9072,
-            1872
-          ]
-        },
-        {
-          "tile": "earth_bottom_middle",
-          "module": null,
-          "xy_px": [
-            9072,
-            1944
-          ]
-        },
-        {
-          "tile": "earth_top_middle",
-          "module": null,
-          "xy_px": [
-            9144,
-            1368
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v3",
-          "module": null,
-          "xy_px": [
-            9144,
-            1440
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v3",
-          "module": null,
-          "xy_px": [
-            9144,
-            1512
-          ]
-        },
-        {
-          "tile": "earth_middle_middle",
-          "module": null,
-          "xy_px": [
-            9144,
-            1584
-          ]
-        },
-        {
-          "tile": "earth_middle_middle",
-          "module": null,
-          "xy_px": [
-            9144,
-            1656
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v2",
-          "module": null,
-          "xy_px": [
-            9144,
-            1728
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v2",
-          "module": null,
-          "xy_px": [
-            9144,
-            1800
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v3",
-          "module": null,
-          "xy_px": [
-            9144,
-            1872
-          ]
-        },
-        {
-          "tile": "earth_bottom_middle",
-          "module": null,
-          "xy_px": [
-            9144,
-            1944
-          ]
-        },
-        {
-          "tile": "earth_top_left",
-          "module": null,
-          "xy_px": [
-            9216,
-            1296
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v2",
-          "module": null,
-          "xy_px": [
             9216,
             1368
           ]
@@ -16338,15 +15890,7 @@
           ]
         },
         {
-          "tile": "earth_top_left",
-          "module": null,
-          "xy_px": [
-            10656,
-            1224
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_top_middle",
           "module": null,
           "xy_px": [
             10656,
@@ -16362,7 +15906,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             10656,
@@ -16378,7 +15922,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             10656,
@@ -16394,7 +15938,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             10656,
@@ -16410,7 +15954,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             10656,
@@ -16430,14 +15974,6 @@
           "module": null,
           "xy_px": [
             10728,
-            1224
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v3",
-          "module": null,
-          "xy_px": [
-            10728,
             1296
           ]
         },
@@ -16450,7 +15986,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             10728,
@@ -16466,7 +16002,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             10728,
@@ -16482,7 +16018,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             10728,
@@ -16498,7 +16034,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             10728,
@@ -16518,14 +16054,6 @@
           "module": null,
           "xy_px": [
             10800,
-            1224
-          ]
-        },
-        {
-          "tile": "earth_middle_right",
-          "module": null,
-          "xy_px": [
-            10800,
             1296
           ]
         },
@@ -16538,7 +16066,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             10800,
@@ -16554,7 +16082,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle_v2",
           "module": null,
           "xy_px": [
             10800,
@@ -16570,7 +16098,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle",
+          "tile": "earth_middle_middle_v3",
           "module": null,
           "xy_px": [
             10800,
@@ -16586,7 +16114,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             10800,
@@ -17245,7 +16773,7 @@
         4032,
         4176
       ],
-      "y_px": 1296,
+      "y_px": 1368,
       "kind": "overlap_edge_proposal",
       "visual_layer_id": "OV_A_upper"
     },
@@ -17255,7 +16783,7 @@
         4176,
         5328
       ],
-      "y_px": 1224,
+      "y_px": 1296,
       "kind": "overlap_edge_proposal",
       "visual_layer_id": "OV_A_upper"
     },
@@ -17265,7 +16793,7 @@
         5328,
         5472
       ],
-      "y_px": 1152,
+      "y_px": 1224,
       "kind": "overlap_edge_proposal",
       "visual_layer_id": "OV_A_upper"
     },
@@ -17275,7 +16803,7 @@
         5472,
         6624
       ],
-      "y_px": 1080,
+      "y_px": 1224,
       "kind": "overlap_edge_proposal",
       "visual_layer_id": "OV_A_upper"
     },
@@ -17285,7 +16813,7 @@
         6624,
         6696
       ],
-      "y_px": 1224,
+      "y_px": 1296,
       "kind": "overlap_edge_proposal",
       "visual_layer_id": "OV_A_upper"
     },
@@ -17325,7 +16853,7 @@
         9000,
         9216
       ],
-      "y_px": 1368,
+      "y_px": 1440,
       "kind": "overlap_edge_proposal",
       "visual_layer_id": "OV_B_upper"
     },
@@ -17345,7 +16873,7 @@
         10656,
         10872
       ],
-      "y_px": 1224,
+      "y_px": 1296,
       "kind": "overlap_edge_proposal",
       "visual_layer_id": "OV_B_upper"
     },
@@ -17654,7 +17182,7 @@
       "geometry": {
         "x_min_px": 4032,
         "x_max_px": 4176,
-        "y_px": 1296
+        "y_px": 1368
       },
       "collision": {
         "kind": "one_sided_horizontal_edge",
@@ -17669,7 +17197,7 @@
       "geometry": {
         "x_min_px": 4176,
         "x_max_px": 5328,
-        "y_px": 1224
+        "y_px": 1296
       },
       "collision": {
         "kind": "one_sided_horizontal_edge",
@@ -17684,7 +17212,7 @@
       "geometry": {
         "x_min_px": 5328,
         "x_max_px": 5472,
-        "y_px": 1152
+        "y_px": 1224
       },
       "collision": {
         "kind": "one_sided_horizontal_edge",
@@ -17699,7 +17227,7 @@
       "geometry": {
         "x_min_px": 5472,
         "x_max_px": 6624,
-        "y_px": 1080
+        "y_px": 1224
       },
       "collision": {
         "kind": "one_sided_horizontal_edge",
@@ -17714,7 +17242,7 @@
       "geometry": {
         "x_min_px": 6624,
         "x_max_px": 6696,
-        "y_px": 1224
+        "y_px": 1296
       },
       "collision": {
         "kind": "one_sided_horizontal_edge",
@@ -17774,7 +17302,7 @@
       "geometry": {
         "x_min_px": 9000,
         "x_max_px": 9216,
-        "y_px": 1368
+        "y_px": 1440
       },
       "collision": {
         "kind": "one_sided_horizontal_edge",
@@ -17804,7 +17332,7 @@
       "geometry": {
         "x_min_px": 10656,
         "x_max_px": 10872,
-        "y_px": 1224
+        "y_px": 1296
       },
       "collision": {
         "kind": "one_sided_horizontal_edge",
@@ -17862,7 +17390,7 @@
             4032,
             4176
           ],
-          "y_px": 1296
+          "y_px": 1368
         },
         {
           "id": "OV_A_top_2",
@@ -17870,7 +17398,7 @@
             4176,
             5328
           ],
-          "y_px": 1224
+          "y_px": 1296
         },
         {
           "id": "OV_A_top_3",
@@ -17878,7 +17406,7 @@
             5328,
             5472
           ],
-          "y_px": 1152
+          "y_px": 1224
         },
         {
           "id": "OV_A_top_4",
@@ -17886,7 +17414,7 @@
             5472,
             6624
           ],
-          "y_px": 1080
+          "y_px": 1224
         },
         {
           "id": "OV_A_top_5",
@@ -17894,7 +17422,7 @@
             6624,
             6696
           ],
-          "y_px": 1224
+          "y_px": 1296
         },
         {
           "id": "OV_A_top_6",
@@ -17944,7 +17472,7 @@
             9000,
             9216
           ],
-          "y_px": 1368
+          "y_px": 1440
         },
         {
           "id": "OV_B_top_2",
@@ -17960,7 +17488,7 @@
             10656,
             10872
           ],
-          "y_px": 1224
+          "y_px": 1296
         },
         {
           "id": "OV_B_top_4",
@@ -17996,9 +17524,10 @@
   ],
   "route_links": [
     {
-      "id": "main_return_route_0",
+      "id": "main_outbound_0",
+      "route": "main_outbound",
       "a_px": [
-        48,
+        288,
         1584
       ],
       "b_px": [
@@ -18006,12 +17535,11 @@
         1584
       ],
       "action": "walk",
-      "bidirectional": true,
-      "reverse_action": "walk",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "verification": "REVIEW_PENDING"
     },
     {
-      "id": "main_return_route_1",
+      "id": "main_outbound_1",
+      "route": "main_outbound",
       "a_px": [
         1104,
         1584
@@ -18021,12 +17549,11 @@
         1656
       ],
       "action": "fall",
-      "bidirectional": true,
-      "reverse_action": "jump",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "verification": "REVIEW_PENDING"
     },
     {
-      "id": "main_return_route_2",
+      "id": "main_outbound_2",
+      "route": "main_outbound",
       "a_px": [
         1200,
         1656
@@ -18036,12 +17563,11 @@
         1656
       ],
       "action": "walk",
-      "bidirectional": true,
-      "reverse_action": "walk",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "verification": "REVIEW_PENDING"
     },
     {
-      "id": "main_return_route_3",
+      "id": "main_outbound_3",
+      "route": "main_outbound",
       "a_px": [
         1248,
         1656
@@ -18051,12 +17577,11 @@
         1728
       ],
       "action": "fall",
-      "bidirectional": true,
-      "reverse_action": "jump",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "verification": "REVIEW_PENDING"
     },
     {
-      "id": "main_return_route_4",
+      "id": "main_outbound_4",
+      "route": "main_outbound",
       "a_px": [
         1344,
         1728
@@ -18066,12 +17591,11 @@
         1728
       ],
       "action": "walk",
-      "bidirectional": true,
-      "reverse_action": "walk",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "verification": "REVIEW_PENDING"
     },
     {
-      "id": "main_return_route_5",
+      "id": "main_outbound_5",
+      "route": "main_outbound",
       "a_px": [
         3696,
         1728
@@ -18081,12 +17605,11 @@
         1656
       ],
       "action": "jump",
-      "bidirectional": true,
-      "reverse_action": "fall",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "verification": "REVIEW_PENDING"
     },
     {
-      "id": "main_return_route_6",
+      "id": "main_outbound_6",
+      "route": "main_outbound",
       "a_px": [
         3792,
         1656
@@ -18096,12 +17619,11 @@
         1656
       ],
       "action": "walk",
-      "bidirectional": true,
-      "reverse_action": "walk",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "verification": "REVIEW_PENDING"
     },
     {
-      "id": "main_return_route_7",
+      "id": "main_outbound_7",
+      "route": "main_outbound",
       "a_px": [
         3840,
         1656
@@ -18111,12 +17633,11 @@
         1512
       ],
       "action": "jump",
-      "bidirectional": true,
-      "reverse_action": "fall",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "verification": "REVIEW_PENDING"
     },
     {
-      "id": "main_return_route_8",
+      "id": "main_outbound_8",
+      "route": "main_outbound",
       "a_px": [
         3936,
         1512
@@ -18126,12 +17647,11 @@
         1512
       ],
       "action": "walk",
-      "bidirectional": true,
-      "reverse_action": "walk",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "verification": "REVIEW_PENDING"
     },
     {
-      "id": "main_return_route_9",
+      "id": "main_outbound_9",
+      "route": "main_outbound",
       "a_px": [
         6864,
         1512
@@ -18141,12 +17661,11 @@
         1512
       ],
       "action": "walk",
-      "bidirectional": true,
-      "reverse_action": "walk",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "verification": "REVIEW_PENDING"
     },
     {
-      "id": "main_return_route_10",
+      "id": "main_outbound_10",
+      "route": "main_outbound",
       "a_px": [
         6960,
         1512
@@ -18156,12 +17675,11 @@
         1512
       ],
       "action": "walk",
-      "bidirectional": true,
-      "reverse_action": "walk",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "verification": "REVIEW_PENDING"
     },
     {
-      "id": "main_return_route_11",
+      "id": "main_outbound_11",
+      "route": "main_outbound",
       "a_px": [
         7008,
         1512
@@ -18171,12 +17689,11 @@
         1440
       ],
       "action": "jump",
-      "bidirectional": true,
-      "reverse_action": "fall",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "verification": "REVIEW_PENDING"
     },
     {
-      "id": "main_return_route_12",
+      "id": "main_outbound_12",
+      "route": "main_outbound",
       "a_px": [
         7104,
         1440
@@ -18186,12 +17703,11 @@
         1440
       ],
       "action": "walk",
-      "bidirectional": true,
-      "reverse_action": "walk",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "verification": "REVIEW_PENDING"
     },
     {
-      "id": "main_return_route_13",
+      "id": "main_outbound_13",
+      "route": "main_outbound",
       "a_px": [
         8448,
         1440
@@ -18201,12 +17717,11 @@
         1512
       ],
       "action": "fall",
-      "bidirectional": true,
-      "reverse_action": "jump",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "verification": "REVIEW_PENDING"
     },
     {
-      "id": "main_return_route_14",
+      "id": "main_outbound_14",
+      "route": "main_outbound",
       "a_px": [
         8544,
         1512
@@ -18216,12 +17731,11 @@
         1512
       ],
       "action": "walk",
-      "bidirectional": true,
-      "reverse_action": "walk",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "verification": "REVIEW_PENDING"
     },
     {
-      "id": "main_return_route_15",
+      "id": "main_outbound_15",
+      "route": "main_outbound",
       "a_px": [
         8592,
         1512
@@ -18231,12 +17745,11 @@
         1584
       ],
       "action": "fall",
-      "bidirectional": true,
-      "reverse_action": "jump",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "verification": "REVIEW_PENDING"
     },
     {
-      "id": "main_return_route_16",
+      "id": "main_outbound_16",
+      "route": "main_outbound",
       "a_px": [
         8688,
         1584
@@ -18246,12 +17759,11 @@
         1584
       ],
       "action": "walk",
-      "bidirectional": true,
-      "reverse_action": "walk",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "verification": "REVIEW_PENDING"
     },
     {
-      "id": "main_return_route_17",
+      "id": "main_outbound_17",
+      "route": "main_outbound",
       "a_px": [
         8736,
         1584
@@ -18261,12 +17773,11 @@
         1584
       ],
       "action": "walk",
-      "bidirectional": true,
-      "reverse_action": "walk",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "verification": "REVIEW_PENDING"
     },
     {
-      "id": "main_return_route_18",
+      "id": "main_outbound_18",
+      "route": "main_outbound",
       "a_px": [
         8832,
         1584
@@ -18276,12 +17787,11 @@
         1584
       ],
       "action": "walk",
-      "bidirectional": true,
-      "reverse_action": "walk",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "verification": "REVIEW_PENDING"
     },
     {
-      "id": "main_return_route_19",
+      "id": "main_outbound_19",
+      "route": "main_outbound",
       "a_px": [
         11184,
         1584
@@ -18291,12 +17801,11 @@
         1512
       ],
       "action": "jump",
-      "bidirectional": true,
-      "reverse_action": "fall",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "verification": "REVIEW_PENDING"
     },
     {
-      "id": "main_return_route_20",
+      "id": "main_outbound_20",
+      "route": "main_outbound",
       "a_px": [
         11280,
         1512
@@ -18306,12 +17815,11 @@
         1512
       ],
       "action": "walk",
-      "bidirectional": true,
-      "reverse_action": "walk",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "verification": "REVIEW_PENDING"
     },
     {
-      "id": "main_return_route_21",
+      "id": "main_outbound_21",
+      "route": "main_outbound",
       "a_px": [
         11328,
         1512
@@ -18321,12 +17829,11 @@
         1440
       ],
       "action": "jump",
-      "bidirectional": true,
-      "reverse_action": "fall",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "verification": "REVIEW_PENDING"
     },
     {
-      "id": "main_return_route_22",
+      "id": "main_outbound_22",
+      "route": "main_outbound",
       "a_px": [
         11424,
         1440
@@ -18336,12 +17843,11 @@
         1440
       ],
       "action": "walk",
-      "bidirectional": true,
-      "reverse_action": "walk",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "verification": "REVIEW_PENDING"
     },
     {
-      "id": "main_return_route_23",
+      "id": "main_outbound_23",
+      "route": "main_outbound",
       "a_px": [
         11472,
         1440
@@ -18351,27 +17857,389 @@
         1296
       ],
       "action": "jump",
-      "bidirectional": true,
-      "reverse_action": "fall",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "verification": "REVIEW_PENDING"
     },
     {
-      "id": "main_return_route_24",
+      "id": "main_outbound_24",
+      "route": "main_outbound",
       "a_px": [
         11568,
         1296
       ],
       "b_px": [
-        13200,
+        13104,
         1296
       ],
       "action": "walk",
-      "bidirectional": true,
-      "reverse_action": "walk",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "verification": "REVIEW_PENDING"
+    },
+    {
+      "id": "main_return_0",
+      "route": "main_return",
+      "a_px": [
+        13104,
+        1296
+      ],
+      "b_px": [
+        11568,
+        1296
+      ],
+      "action": "walk",
+      "verification": "REVIEW_PENDING"
+    },
+    {
+      "id": "main_return_1",
+      "route": "main_return",
+      "a_px": [
+        11568,
+        1296
+      ],
+      "b_px": [
+        11472,
+        1440
+      ],
+      "action": "fall",
+      "verification": "REVIEW_PENDING"
+    },
+    {
+      "id": "main_return_2",
+      "route": "main_return",
+      "a_px": [
+        11472,
+        1440
+      ],
+      "b_px": [
+        11424,
+        1440
+      ],
+      "action": "walk",
+      "verification": "REVIEW_PENDING"
+    },
+    {
+      "id": "main_return_3",
+      "route": "main_return",
+      "a_px": [
+        11424,
+        1440
+      ],
+      "b_px": [
+        11328,
+        1512
+      ],
+      "action": "fall",
+      "verification": "REVIEW_PENDING"
+    },
+    {
+      "id": "main_return_4",
+      "route": "main_return",
+      "a_px": [
+        11328,
+        1512
+      ],
+      "b_px": [
+        11280,
+        1512
+      ],
+      "action": "walk",
+      "verification": "REVIEW_PENDING"
+    },
+    {
+      "id": "main_return_5",
+      "route": "main_return",
+      "a_px": [
+        11280,
+        1512
+      ],
+      "b_px": [
+        11184,
+        1584
+      ],
+      "action": "fall",
+      "verification": "REVIEW_PENDING"
+    },
+    {
+      "id": "main_return_6",
+      "route": "main_return",
+      "a_px": [
+        11184,
+        1584
+      ],
+      "b_px": [
+        8832,
+        1584
+      ],
+      "action": "walk",
+      "verification": "REVIEW_PENDING"
+    },
+    {
+      "id": "main_return_7",
+      "route": "main_return",
+      "a_px": [
+        8832,
+        1584
+      ],
+      "b_px": [
+        8736,
+        1584
+      ],
+      "action": "walk",
+      "verification": "REVIEW_PENDING"
+    },
+    {
+      "id": "main_return_8",
+      "route": "main_return",
+      "a_px": [
+        8736,
+        1584
+      ],
+      "b_px": [
+        8688,
+        1584
+      ],
+      "action": "walk",
+      "verification": "REVIEW_PENDING"
+    },
+    {
+      "id": "main_return_9",
+      "route": "main_return",
+      "a_px": [
+        8688,
+        1584
+      ],
+      "b_px": [
+        8592,
+        1512
+      ],
+      "action": "jump",
+      "verification": "REVIEW_PENDING"
+    },
+    {
+      "id": "main_return_10",
+      "route": "main_return",
+      "a_px": [
+        8592,
+        1512
+      ],
+      "b_px": [
+        8544,
+        1512
+      ],
+      "action": "walk",
+      "verification": "REVIEW_PENDING"
+    },
+    {
+      "id": "main_return_11",
+      "route": "main_return",
+      "a_px": [
+        8544,
+        1512
+      ],
+      "b_px": [
+        8448,
+        1440
+      ],
+      "action": "jump",
+      "verification": "REVIEW_PENDING"
+    },
+    {
+      "id": "main_return_12",
+      "route": "main_return",
+      "a_px": [
+        8448,
+        1440
+      ],
+      "b_px": [
+        7104,
+        1440
+      ],
+      "action": "walk",
+      "verification": "REVIEW_PENDING"
+    },
+    {
+      "id": "main_return_13",
+      "route": "main_return",
+      "a_px": [
+        7104,
+        1440
+      ],
+      "b_px": [
+        7008,
+        1512
+      ],
+      "action": "fall",
+      "verification": "REVIEW_PENDING"
+    },
+    {
+      "id": "main_return_14",
+      "route": "main_return",
+      "a_px": [
+        7008,
+        1512
+      ],
+      "b_px": [
+        6960,
+        1512
+      ],
+      "action": "walk",
+      "verification": "REVIEW_PENDING"
+    },
+    {
+      "id": "main_return_15",
+      "route": "main_return",
+      "a_px": [
+        6960,
+        1512
+      ],
+      "b_px": [
+        6864,
+        1512
+      ],
+      "action": "walk",
+      "verification": "REVIEW_PENDING"
+    },
+    {
+      "id": "main_return_16",
+      "route": "main_return",
+      "a_px": [
+        6864,
+        1512
+      ],
+      "b_px": [
+        3936,
+        1512
+      ],
+      "action": "walk",
+      "verification": "REVIEW_PENDING"
+    },
+    {
+      "id": "main_return_17",
+      "route": "main_return",
+      "a_px": [
+        3936,
+        1512
+      ],
+      "b_px": [
+        3840,
+        1656
+      ],
+      "action": "fall",
+      "verification": "REVIEW_PENDING"
+    },
+    {
+      "id": "main_return_18",
+      "route": "main_return",
+      "a_px": [
+        3840,
+        1656
+      ],
+      "b_px": [
+        3792,
+        1656
+      ],
+      "action": "walk",
+      "verification": "REVIEW_PENDING"
+    },
+    {
+      "id": "main_return_19",
+      "route": "main_return",
+      "a_px": [
+        3792,
+        1656
+      ],
+      "b_px": [
+        3696,
+        1728
+      ],
+      "action": "fall",
+      "verification": "REVIEW_PENDING"
+    },
+    {
+      "id": "main_return_20",
+      "route": "main_return",
+      "a_px": [
+        3696,
+        1728
+      ],
+      "b_px": [
+        1344,
+        1728
+      ],
+      "action": "walk",
+      "verification": "REVIEW_PENDING"
+    },
+    {
+      "id": "main_return_21",
+      "route": "main_return",
+      "a_px": [
+        1344,
+        1728
+      ],
+      "b_px": [
+        1248,
+        1656
+      ],
+      "action": "jump",
+      "verification": "REVIEW_PENDING"
+    },
+    {
+      "id": "main_return_22",
+      "route": "main_return",
+      "a_px": [
+        1248,
+        1656
+      ],
+      "b_px": [
+        1200,
+        1656
+      ],
+      "action": "walk",
+      "verification": "REVIEW_PENDING"
+    },
+    {
+      "id": "main_return_23",
+      "route": "main_return",
+      "a_px": [
+        1200,
+        1656
+      ],
+      "b_px": [
+        1104,
+        1584
+      ],
+      "action": "jump",
+      "verification": "REVIEW_PENDING"
+    },
+    {
+      "id": "main_return_24",
+      "route": "main_return",
+      "a_px": [
+        1104,
+        1584
+      ],
+      "b_px": [
+        288,
+        1584
+      ],
+      "action": "walk",
+      "verification": "REVIEW_PENDING"
     },
     {
       "id": "wolf_loop_A_0",
+      "route": "wolf_loop_A",
+      "a_px": [
+        3936,
+        1512
+      ],
+      "b_px": [
+        3936,
+        1440
+      ],
+      "action": "jump",
+      "verification": "REVIEW_PENDING"
+    },
+    {
+      "id": "wolf_loop_A_1",
+      "route": "wolf_loop_A",
       "a_px": [
         3936,
         1440
@@ -18381,177 +18249,165 @@
         1440
       ],
       "action": "walk",
-      "bidirectional": true,
-      "reverse_action": "walk",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "verification": "REVIEW_PENDING"
     },
     {
-      "id": "wolf_loop_A_1",
+      "id": "wolf_loop_A_2",
+      "route": "wolf_loop_A",
       "a_px": [
         3984,
         1440
       ],
       "b_px": [
         4080,
-        1296
+        1368
       ],
       "action": "jump",
-      "bidirectional": true,
-      "reverse_action": "fall",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
-    },
-    {
-      "id": "wolf_loop_A_2",
-      "a_px": [
-        4080,
-        1296
-      ],
-      "b_px": [
-        4128,
-        1296
-      ],
-      "action": "walk",
-      "bidirectional": true,
-      "reverse_action": "walk",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "verification": "REVIEW_PENDING"
     },
     {
       "id": "wolf_loop_A_3",
+      "route": "wolf_loop_A",
       "a_px": [
-        4128,
-        1296
+        4080,
+        1368
       ],
       "b_px": [
-        4224,
-        1224
+        4128,
+        1368
       ],
-      "action": "jump",
-      "bidirectional": true,
-      "reverse_action": "fall",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "action": "walk",
+      "verification": "REVIEW_PENDING"
     },
     {
       "id": "wolf_loop_A_4",
+      "route": "wolf_loop_A",
       "a_px": [
-        4224,
-        1224
+        4128,
+        1368
       ],
       "b_px": [
-        5280,
-        1224
+        4224,
+        1296
       ],
-      "action": "walk",
-      "bidirectional": true,
-      "reverse_action": "walk",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "action": "jump",
+      "verification": "REVIEW_PENDING"
     },
     {
       "id": "wolf_loop_A_5",
+      "route": "wolf_loop_A",
       "a_px": [
-        5280,
-        1224
+        4224,
+        1296
       ],
       "b_px": [
-        5376,
-        1152
+        5280,
+        1296
       ],
-      "action": "jump",
-      "bidirectional": true,
-      "reverse_action": "fall",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "action": "walk",
+      "verification": "REVIEW_PENDING"
     },
     {
       "id": "wolf_loop_A_6",
+      "route": "wolf_loop_A",
       "a_px": [
-        5376,
-        1152
+        5280,
+        1296
       ],
       "b_px": [
-        5424,
-        1152
+        5376,
+        1224
       ],
-      "action": "walk",
-      "bidirectional": true,
-      "reverse_action": "walk",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "action": "jump",
+      "verification": "REVIEW_PENDING"
     },
     {
       "id": "wolf_loop_A_7",
+      "route": "wolf_loop_A",
       "a_px": [
-        5424,
-        1152
+        5376,
+        1224
       ],
       "b_px": [
-        5520,
-        1080
+        5424,
+        1224
       ],
-      "action": "jump",
-      "bidirectional": true,
-      "reverse_action": "fall",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "action": "walk",
+      "verification": "REVIEW_PENDING"
     },
     {
       "id": "wolf_loop_A_8",
+      "route": "wolf_loop_A",
       "a_px": [
-        5520,
-        1080
+        5424,
+        1224
       ],
       "b_px": [
-        6576,
-        1080
+        5520,
+        1224
       ],
       "action": "walk",
-      "bidirectional": true,
-      "reverse_action": "walk",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "verification": "REVIEW_PENDING"
     },
     {
       "id": "wolf_loop_A_9",
+      "route": "wolf_loop_A",
       "a_px": [
+        5520,
+        1224
+      ],
+      "b_px": [
         6576,
-        1080
-      ],
-      "b_px": [
-        6672,
-        1224
-      ],
-      "action": "fall",
-      "bidirectional": true,
-      "reverse_action": "jump",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
-    },
-    {
-      "id": "wolf_loop_A_10",
-      "a_px": [
-        6672,
-        1224
-      ],
-      "b_px": [
-        6648,
         1224
       ],
       "action": "walk",
-      "bidirectional": true,
-      "reverse_action": "walk",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "verification": "REVIEW_PENDING"
+    },
+    {
+      "id": "wolf_loop_A_10",
+      "route": "wolf_loop_A",
+      "a_px": [
+        6576,
+        1224
+      ],
+      "b_px": [
+        6672,
+        1296
+      ],
+      "action": "fall",
+      "verification": "REVIEW_PENDING"
     },
     {
       "id": "wolf_loop_A_11",
+      "route": "wolf_loop_A",
+      "a_px": [
+        6672,
+        1296
+      ],
+      "b_px": [
+        6648,
+        1296
+      ],
+      "action": "walk",
+      "verification": "REVIEW_PENDING"
+    },
+    {
+      "id": "wolf_loop_A_12",
+      "route": "wolf_loop_A",
       "a_px": [
         6648,
-        1224
+        1296
       ],
       "b_px": [
         6744,
         1368
       ],
       "action": "fall",
-      "bidirectional": true,
-      "reverse_action": "jump",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "verification": "REVIEW_PENDING"
     },
     {
-      "id": "wolf_loop_A_12",
+      "id": "wolf_loop_A_13",
+      "route": "wolf_loop_A",
       "a_px": [
         6744,
         1368
@@ -18561,12 +18417,11 @@
         1368
       ],
       "action": "walk",
-      "bidirectional": true,
-      "reverse_action": "walk",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "verification": "REVIEW_PENDING"
     },
     {
-      "id": "wolf_loop_A_13",
+      "id": "wolf_loop_A_14",
+      "route": "wolf_loop_A",
       "a_px": [
         6792,
         1368
@@ -18576,12 +18431,11 @@
         1440
       ],
       "action": "fall",
-      "bidirectional": true,
-      "reverse_action": "jump",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "verification": "REVIEW_PENDING"
     },
     {
-      "id": "wolf_loop_A_14",
+      "id": "wolf_loop_A_15",
+      "route": "wolf_loop_A",
       "a_px": [
         6888,
         1440
@@ -18591,12 +18445,67 @@
         1440
       ],
       "action": "walk",
-      "bidirectional": true,
-      "reverse_action": "walk",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "verification": "REVIEW_PENDING"
+    },
+    {
+      "id": "wolf_loop_A_16",
+      "route": "wolf_loop_A",
+      "a_px": [
+        6864,
+        1440
+      ],
+      "b_px": [
+        7008,
+        1512
+      ],
+      "action": "fall",
+      "verification": "REVIEW_PENDING"
+    },
+    {
+      "id": "wolf_loop_A_17",
+      "route": "wolf_loop_A",
+      "a_px": [
+        7008,
+        1512
+      ],
+      "b_px": [
+        6864,
+        1512
+      ],
+      "action": "walk",
+      "verification": "REVIEW_PENDING"
+    },
+    {
+      "id": "wolf_loop_A_18",
+      "route": "wolf_loop_A",
+      "a_px": [
+        6864,
+        1512
+      ],
+      "b_px": [
+        3936,
+        1512
+      ],
+      "action": "walk",
+      "verification": "REVIEW_PENDING"
     },
     {
       "id": "wolf_loop_B_0",
+      "route": "wolf_loop_B",
+      "a_px": [
+        8736,
+        1584
+      ],
+      "b_px": [
+        8832,
+        1512
+      ],
+      "action": "jump",
+      "verification": "REVIEW_PENDING"
+    },
+    {
+      "id": "wolf_loop_B_1",
+      "route": "wolf_loop_B",
       "a_px": [
         8832,
         1512
@@ -18606,57 +18515,53 @@
         1512
       ],
       "action": "walk",
-      "bidirectional": true,
-      "reverse_action": "walk",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "verification": "REVIEW_PENDING"
     },
     {
-      "id": "wolf_loop_B_1",
+      "id": "wolf_loop_B_2",
+      "route": "wolf_loop_B",
       "a_px": [
         8952,
         1512
       ],
       "b_px": [
         9048,
-        1368
+        1440
       ],
       "action": "jump",
-      "bidirectional": true,
-      "reverse_action": "fall",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
-    },
-    {
-      "id": "wolf_loop_B_2",
-      "a_px": [
-        9048,
-        1368
-      ],
-      "b_px": [
-        9168,
-        1368
-      ],
-      "action": "walk",
-      "bidirectional": true,
-      "reverse_action": "walk",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "verification": "REVIEW_PENDING"
     },
     {
       "id": "wolf_loop_B_3",
+      "route": "wolf_loop_B",
       "a_px": [
-        9168,
-        1368
+        9048,
+        1440
       ],
       "b_px": [
-        9264,
-        1296
+        9168,
+        1440
       ],
-      "action": "jump",
-      "bidirectional": true,
-      "reverse_action": "fall",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "action": "walk",
+      "verification": "REVIEW_PENDING"
     },
     {
       "id": "wolf_loop_B_4",
+      "route": "wolf_loop_B",
+      "a_px": [
+        9168,
+        1440
+      ],
+      "b_px": [
+        9264,
+        1296
+      ],
+      "action": "jump",
+      "verification": "REVIEW_PENDING"
+    },
+    {
+      "id": "wolf_loop_B_5",
+      "route": "wolf_loop_B",
       "a_px": [
         9264,
         1296
@@ -18666,57 +18571,53 @@
         1296
       ],
       "action": "walk",
-      "bidirectional": true,
-      "reverse_action": "walk",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "verification": "REVIEW_PENDING"
     },
     {
-      "id": "wolf_loop_B_5",
+      "id": "wolf_loop_B_6",
+      "route": "wolf_loop_B",
       "a_px": [
         10608,
         1296
       ],
       "b_px": [
         10704,
-        1224
-      ],
-      "action": "jump",
-      "bidirectional": true,
-      "reverse_action": "fall",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
-    },
-    {
-      "id": "wolf_loop_B_6",
-      "a_px": [
-        10704,
-        1224
-      ],
-      "b_px": [
-        10824,
-        1224
+        1296
       ],
       "action": "walk",
-      "bidirectional": true,
-      "reverse_action": "walk",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "verification": "REVIEW_PENDING"
     },
     {
       "id": "wolf_loop_B_7",
+      "route": "wolf_loop_B",
+      "a_px": [
+        10704,
+        1296
+      ],
+      "b_px": [
+        10824,
+        1296
+      ],
+      "action": "walk",
+      "verification": "REVIEW_PENDING"
+    },
+    {
+      "id": "wolf_loop_B_8",
+      "route": "wolf_loop_B",
       "a_px": [
         10824,
-        1224
+        1296
       ],
       "b_px": [
         10920,
         1368
       ],
       "action": "fall",
-      "bidirectional": true,
-      "reverse_action": "jump",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "verification": "REVIEW_PENDING"
     },
     {
-      "id": "wolf_loop_B_8",
+      "id": "wolf_loop_B_9",
+      "route": "wolf_loop_B",
       "a_px": [
         10920,
         1368
@@ -18726,12 +18627,11 @@
         1368
       ],
       "action": "walk",
-      "bidirectional": true,
-      "reverse_action": "walk",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "verification": "REVIEW_PENDING"
     },
     {
-      "id": "wolf_loop_B_9",
+      "id": "wolf_loop_B_10",
+      "route": "wolf_loop_B",
       "a_px": [
         11040,
         1368
@@ -18741,12 +18641,11 @@
         1440
       ],
       "action": "fall",
-      "bidirectional": true,
-      "reverse_action": "jump",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "verification": "REVIEW_PENDING"
     },
     {
-      "id": "wolf_loop_B_10",
+      "id": "wolf_loop_B_11",
+      "route": "wolf_loop_B",
       "a_px": [
         11136,
         1440
@@ -18756,75 +18655,83 @@
         1440
       ],
       "action": "walk",
-      "bidirectional": true,
-      "reverse_action": "walk",
-      "status": "STATIC_SUPPORT_ONLY; Unity clearance/Jump/Fall pending"
+      "verification": "REVIEW_PENDING"
     },
     {
-      "id": "loop_A_west",
+      "id": "wolf_loop_B_12",
+      "route": "wolf_loop_B",
       "a_px": [
-        3948,
+        11184,
+        1440
+      ],
+      "b_px": [
+        11280,
+        1512
+      ],
+      "action": "fall",
+      "verification": "REVIEW_PENDING"
+    },
+    {
+      "id": "wolf_loop_B_13",
+      "route": "wolf_loop_B",
+      "a_px": [
+        11280,
         1512
       ],
       "b_px": [
-        3948,
-        1440
+        11328,
+        1512
       ],
-      "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL; upward passage; no required DropThrough"
+      "action": "walk",
+      "verification": "REVIEW_PENDING"
     },
     {
-      "id": "loop_A_east",
+      "id": "wolf_loop_B_14",
+      "route": "wolf_loop_B",
       "a_px": [
-        6852,
+        11328,
         1512
       ],
       "b_px": [
-        6852,
+        11424,
         1440
       ],
       "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL; upward passage; no required DropThrough"
+      "verification": "REVIEW_PENDING"
     },
     {
-      "id": "loop_B_west",
+      "id": "wolf_loop_B_15",
+      "route": "wolf_loop_B",
       "a_px": [
-        8844,
-        1584
-      ],
-      "b_px": [
-        8844,
-        1512
-      ],
-      "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL; upward passage; no required DropThrough"
-    },
-    {
-      "id": "loop_B_east",
-      "a_px": [
-        11172,
-        1584
-      ],
-      "b_px": [
-        11172,
+        11424,
         1440
       ],
+      "b_px": [
+        11472,
+        1440
+      ],
+      "action": "walk",
+      "verification": "REVIEW_PENDING"
+    },
+    {
+      "id": "wolf_loop_B_16",
+      "route": "wolf_loop_B",
+      "a_px": [
+        11472,
+        1440
+      ],
+      "b_px": [
+        11568,
+        1296
+      ],
       "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL; upward passage; no required DropThrough"
+      "verification": "REVIEW_PENDING"
     }
   ],
   "routes": {
-    "main_return_route": [
+    "main_outbound": [
       [
-        48,
+        288,
         1584
       ],
       [
@@ -18924,13 +18831,123 @@
         1296
       ],
       [
-        13200,
+        13104,
         1296
+      ]
+    ],
+    "main_return": [
+      [
+        13104,
+        1296
+      ],
+      [
+        11568,
+        1296
+      ],
+      [
+        11472,
+        1440
+      ],
+      [
+        11424,
+        1440
+      ],
+      [
+        11328,
+        1512
+      ],
+      [
+        11280,
+        1512
+      ],
+      [
+        11184,
+        1584
+      ],
+      [
+        8832,
+        1584
+      ],
+      [
+        8736,
+        1584
+      ],
+      [
+        8688,
+        1584
+      ],
+      [
+        8592,
+        1512
+      ],
+      [
+        8544,
+        1512
+      ],
+      [
+        8448,
+        1440
+      ],
+      [
+        7104,
+        1440
+      ],
+      [
+        7008,
+        1512
+      ],
+      [
+        6960,
+        1512
+      ],
+      [
+        6864,
+        1512
+      ],
+      [
+        3936,
+        1512
+      ],
+      [
+        3840,
+        1656
+      ],
+      [
+        3792,
+        1656
+      ],
+      [
+        3696,
+        1728
+      ],
+      [
+        1344,
+        1728
+      ],
+      [
+        1248,
+        1656
+      ],
+      [
+        1200,
+        1656
+      ],
+      [
+        1104,
+        1584
+      ],
+      [
+        288,
+        1584
       ]
     ],
     "wolf_loop_A": [
       [
         3936,
+        1512
+      ],
+      [
+        3936,
         1440
       ],
       [
@@ -18939,43 +18956,43 @@
       ],
       [
         4080,
-        1296
+        1368
       ],
       [
         4128,
-        1296
+        1368
       ],
       [
         4224,
-        1224
+        1296
       ],
       [
         5280,
-        1224
+        1296
       ],
       [
         5376,
-        1152
+        1224
       ],
       [
         5424,
-        1152
+        1224
       ],
       [
         5520,
-        1080
+        1224
       ],
       [
         6576,
-        1080
+        1224
       ],
       [
         6672,
-        1224
+        1296
       ],
       [
         6648,
-        1224
+        1296
       ],
       [
         6744,
@@ -18992,9 +19009,25 @@
       [
         6864,
         1440
+      ],
+      [
+        7008,
+        1512
+      ],
+      [
+        6864,
+        1512
+      ],
+      [
+        3936,
+        1512
       ]
     ],
     "wolf_loop_B": [
+      [
+        8736,
+        1584
+      ],
       [
         8832,
         1512
@@ -19005,11 +19038,11 @@
       ],
       [
         9048,
-        1368
+        1440
       ],
       [
         9168,
-        1368
+        1440
       ],
       [
         9264,
@@ -19021,11 +19054,11 @@
       ],
       [
         10704,
-        1224
+        1296
       ],
       [
         10824,
-        1224
+        1296
       ],
       [
         10920,
@@ -19042,6 +19075,26 @@
       [
         11184,
         1440
+      ],
+      [
+        11280,
+        1512
+      ],
+      [
+        11328,
+        1512
+      ],
+      [
+        11424,
+        1440
+      ],
+      [
+        11472,
+        1440
+      ],
+      [
+        11568,
+        1296
       ]
     ]
   },
@@ -19114,7 +19167,7 @@
         4176,
         5328
       ],
-      "feet_y_px": 1224,
+      "feet_y_px": 1296,
       "respawn": "PENDING: runtime definition; no new numeric respawn invented",
       "ai": "ground walk bounded by assigned surface / WalkRegion; turn before edge; no jump, recursive aggro or DropThrough",
       "detect_reference_u": 6,
@@ -19139,7 +19192,7 @@
         5472,
         6624
       ],
-      "feet_y_px": 1080,
+      "feet_y_px": 1224,
       "respawn": "PENDING: runtime definition; no new numeric respawn invented",
       "ai": "ground walk bounded by assigned surface / WalkRegion; turn before edge; no jump, recursive aggro or DropThrough",
       "detect_reference_u": 6,
@@ -19339,7 +19392,7 @@
       "level": 4,
       "feet_px": [
         4572,
-        1224
+        1296
       ],
       "home_span_px": [
         4428,
@@ -19356,7 +19409,7 @@
       "level": 4,
       "feet_px": [
         4860,
-        1224
+        1296
       ],
       "home_span_px": [
         4716,
@@ -19373,7 +19426,7 @@
       "level": 4,
       "feet_px": [
         5724,
-        1080
+        1224
       ],
       "home_span_px": [
         5580,
@@ -19390,7 +19443,7 @@
       "level": 4,
       "feet_px": [
         6012,
-        1080
+        1224
       ],
       "home_span_px": [
         5868,
@@ -19622,7 +19675,7 @@
       "group": "DS4",
       "feet_px": [
         5868,
-        1080
+        1224
       ],
       "role": "route locator, not exclusive kill filter"
     }
@@ -19805,6 +19858,6 @@
     "frame_ms": 240,
     "collision": "none; behind bank / walkable field; no swim mechanic"
   },
-  "art_revision": "POLISH03",
-  "version": "suong-hoa-nguyen-approved-v1"
+  "art_revision": "HEIGHT_V1",
+  "version": "suong-hoa-nguyen-approved-v2"
 }

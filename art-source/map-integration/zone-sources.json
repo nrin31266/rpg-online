@@ -18,6 +18,15 @@
       "physics": "art-source/map-integration/exports/thanh-truc-vien/physics.json",
       "spatial": "art-source/map-integration/exports/thanh-truc-vien/spatial.json",
       "reference": "art-source/map-integration/exports/thanh-truc-vien/reference.json"
+    },
+    {
+      "zoneId": "mock_suonghoa",
+      "source": "ApprovedModules",
+      "artworkVersion": "suong-hoa-nguyen-approved-v2",
+      "assembly": "art-source/map-integration/exports/suong-hoa-nguyen/assembly.json",
+      "physics": "art-source/map-integration/exports/suong-hoa-nguyen/physics.json",
+      "spatial": "art-source/map-integration/exports/suong-hoa-nguyen/spatial.json",
+      "reference": "art-source/map-integration/exports/suong-hoa-nguyen/reference.json"
     }
   ],
   "reviews": [

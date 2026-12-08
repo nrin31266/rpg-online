@@ -29,3 +29,9 @@ art-source/map-integration/previews/map02-height-v1/exports/assembly.json
 art-source/map-integration/previews/map02-height-v1/exports/reference.json
 apps/client-unity/Assets/Gameplay/Scenes/Review/Map02HeightPreview.unity
 apps/client-unity/Assets/Gameplay/Scenes/Review/Map02PhysicsReview.unity
+# Map03 approved module tapes and accepted Height V1 review provenance.
+art-source/map-integration/exports/suong-hoa-nguyen/assembly.json
+art-source/map-integration/exports/suong-hoa-nguyen/reference.json
+art-source/map-integration/previews/map03-height-v1/exports/assembly.json
+art-source/map-integration/previews/map03-height-v1/exports/reference.json
+apps/client-unity/Assets/Gameplay/Scenes/Review/Map03HeightPreview.unity

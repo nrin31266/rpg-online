@@ -1,11 +1,13 @@
 # Map03 — Sương Hoa Nguyên
 
-**APPROVED_ARTWORK — `suong-hoa-nguyen-approved-v1`**, chốt từ Polish03 bởi người dùng,
-2026-11-28. Chưa import Unity hoặc nghiệm thu runtime.
+**APPROVED_ARTWORK — `suong-hoa-nguyen-approved-v2`**, promote từ Height V1 do người dùng duyệt
+2026-12-08. Tích hợp CombatArena đang chờ nghiệm thu gameplay.
 
 Panorama **13248×2016 px**, 184×28 ô 72 px, PPU96 →138×21u. Giữ sáu khu chức năng,
 dải vào an toàn8u, hai đồi Sói có hình khác nhau và hai vùng đất chồng hình.
-10 nhóm DS1–DS10 /18 placement đề xuất:6 Nấm Yêu Lv2 và12 Sương Lang Lv4.
+Artwork giữ 10 nhóm DS1–DS10 /18 marker QA để đối chiếu nguồn. Gameplay dùng
+25 actor thật:14 Nấm Yêu Lv2 +11 Sương Lang Lv4, giữ identity và thông số gốc;
+spatial binding thuộc package tích hợp, không lấy actor QA làm quái gameplay.
 SafeAnchor, Q4/Q5, cửa Tây về Vân Khê và cửa Đông Q6Completed+Lv5 giữ nguyên.
 Không thêm NPC, item quest cố định hoặc logic thưởng.
 
@@ -21,7 +23,8 @@ Không thêm NPC, item quest cố định hoặc logic thưởng.
 
 `approval.json` sở hữu trạng thái duyệt. Caption Polish03/REVIEW_PENDING có sẵn trong
 một số ảnh QA được giữ nguyên pixel từ lần review; không biểu thị trạng thái hiện tại.
-Chỉ bảng module được sắp lại để bỏ chín module không dùng; các PNG cảnh còn giữ nguyên byte.
+Height V1 hạ bảy mặt đứng 72–144px; panorama khớp tuyệt đối preview đã duyệt.
+28 module PNG giữ nguyên byte. Lịch sử v1 và delta nằm trong source `approvals/`.
 
 ## Review
 

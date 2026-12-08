@@ -1,7 +1,7 @@
 {
   "id": "suong-hoa-nguyen",
   "status": "APPROVED_ARTWORK",
-  "art_revision": "POLISH03",
+  "art_revision": "HEIGHT_V1",
   "layout_path": "art/maps/suong-hoa-nguyen/layout.json",
   "asset_catalog": {
     "flower_tree_small": {
@@ -899,14 +899,14 @@
       "asset": "meadow_lip_0",
       "xy_px": [
         4320,
-        1224
+        1296
       ]
     },
     {
       "asset": "meadow_lip_1",
       "xy_px": [
         5688,
-        1080
+        1224
       ]
     },
     {
@@ -1173,7 +1173,7 @@
       "asset": "flower_tree_wide",
       "xy_px": [
         3780,
-        432
+        504
       ],
       "group": "surface_props"
     },
@@ -1181,7 +1181,7 @@
       "asset": "flower_tree_branches",
       "xy_px": [
         6048,
-        144
+        288
       ],
       "group": "surface_props"
     },
@@ -1259,7 +1259,7 @@
       "asset": "rock_flower_outcrop",
       "xy_px": [
         4824,
-        1008
+        1080
       ],
       "group": "surface_props"
     },
@@ -1267,7 +1267,7 @@
       "asset": "rock_flower_outcrop",
       "xy_px": [
         5976,
-        864
+        1008
       ],
       "group": "surface_props"
     },
@@ -1347,7 +1347,7 @@
       "asset": "flower_carpet_white",
       "xy_px": [
         4308,
-        1170
+        1242
       ],
       "group": "surface_props"
     },
@@ -1355,7 +1355,7 @@
       "asset": "flower_carpet_pink",
       "xy_px": [
         4932,
-        1170
+        1242
       ],
       "group": "surface_props"
     },
@@ -1363,7 +1363,7 @@
       "asset": "flower_carpet_pink",
       "xy_px": [
         5652,
-        1026
+        1170
       ],
       "group": "surface_props"
     },
@@ -1371,7 +1371,7 @@
       "asset": "flower_carpet_white",
       "xy_px": [
         6228,
-        1026
+        1170
       ],
       "group": "surface_props"
     },
@@ -1475,7 +1475,7 @@
       "asset": "flowers_white",
       "xy_px": [
         10656,
-        1152
+        1224
       ],
       "group": "surface_props"
     },
@@ -1515,7 +1515,7 @@
       "asset": "short_meadow_grass",
       "xy_px": [
         4644,
-        1182
+        1254
       ],
       "group": "surface_props"
     },
@@ -1523,7 +1523,7 @@
       "asset": "short_meadow_grass",
       "xy_px": [
         5940,
-        1038
+        1182
       ],
       "group": "surface_props"
     },
@@ -2055,6 +2055,7 @@
     "53": "manifest contact [51,75]",
     "178": "native canvas200x96, visual feet row93; measured contact [100,93], placement-only; no mob edit"
   },
-  "version": "suong-hoa-nguyen-approved-v1",
-  "approval_notes": "Polish03 artwork frozen; captions in retained review rasters are historical and do not define package approval; Unity/runtime pending."
+  "version": "suong-hoa-nguyen-approved-v2",
+  "approval_notes": "User-approved Height V1. Reference QA actors remain artwork-only; production uses the existing 14 mushrooms and 11 wolves.",
+  "source_artwork_version": "suong-hoa-nguyen-approved-v1"
 }

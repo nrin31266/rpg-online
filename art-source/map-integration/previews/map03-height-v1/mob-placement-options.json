@@ -1,0 +1,1139 @@
+{
+  "status": "REVIEW_PENDING; neither option applied",
+  "ppu": 96,
+  "gameplayCurrent": {
+    "counts": {
+      "53": 14,
+      "178": 11
+    },
+    "slots": [
+      {
+        "slot": 0,
+        "originalGroup": "SHN_WestUpper",
+        "mob": 53,
+        "level": 2,
+        "feetPx": [
+          1656,
+          1728
+        ],
+        "walkPx": [
+          1440,
+          2304
+        ],
+        "surface": "GROUND_02",
+        "definition": "Assets/GameArt/Probes/CombatArena/Mob_53.asset",
+        "availableHeadroomPx": null,
+        "bodyPx": [
+          75,
+          69
+        ],
+        "sameHeightWalkSupport": true,
+        "edgeMarginPx": 144,
+        "portalGapU": 14.25,
+        "runtime": "NOT_TESTED: no actors bound in review",
+        "chasePolicy": "Retain native ground support, WalkRegion, PatrolLane and leash checks. Never infer mob navigation from player jump routes."
+      },
+      {
+        "slot": 1,
+        "originalGroup": "SHN_WestUpper",
+        "mob": 53,
+        "level": 2,
+        "feetPx": [
+          2088,
+          1728
+        ],
+        "walkPx": [
+          1440,
+          2304
+        ],
+        "surface": "GROUND_02",
+        "definition": "Assets/GameArt/Probes/CombatArena/Mob_53.asset",
+        "availableHeadroomPx": null,
+        "bodyPx": [
+          75,
+          69
+        ],
+        "sameHeightWalkSupport": true,
+        "edgeMarginPx": 144,
+        "portalGapU": 14.25,
+        "runtime": "NOT_TESTED: no actors bound in review",
+        "chasePolicy": "Retain native ground support, WalkRegion, PatrolLane and leash checks. Never infer mob navigation from player jump routes."
+      },
+      {
+        "slot": 2,
+        "originalGroup": "SHN_NamWestLow",
+        "mob": 53,
+        "level": 2,
+        "feetPx": [
+          2970,
+          1728
+        ],
+        "walkPx": [
+          2736,
+          3672
+        ],
+        "surface": "GROUND_02",
+        "definition": "Assets/GameArt/Probes/CombatArena/Mob_53.asset",
+        "availableHeadroomPx": null,
+        "bodyPx": [
+          75,
+          69
+        ],
+        "sameHeightWalkSupport": true,
+        "edgeMarginPx": 1440,
+        "portalGapU": 27.75,
+        "runtime": "NOT_TESTED: no actors bound in review",
+        "chasePolicy": "Retain native ground support, WalkRegion, PatrolLane and leash checks. Never infer mob navigation from player jump routes."
+      },
+      {
+        "slot": 3,
+        "originalGroup": "SHN_NamWestLow",
+        "mob": 53,
+        "level": 2,
+        "feetPx": [
+          3438,
+          1728
+        ],
+        "walkPx": [
+          2736,
+          3672
+        ],
+        "surface": "GROUND_02",
+        "definition": "Assets/GameArt/Probes/CombatArena/Mob_53.asset",
+        "availableHeadroomPx": null,
+        "bodyPx": [
+          75,
+          69
+        ],
+        "sameHeightWalkSupport": true,
+        "edgeMarginPx": 1440,
+        "portalGapU": 27.75,
+        "runtime": "NOT_TESTED: no actors bound in review",
+        "chasePolicy": "Retain native ground support, WalkRegion, PatrolLane and leash checks. Never infer mob navigation from player jump routes."
+      },
+      {
+        "slot": 4,
+        "originalGroup": "SHN_NamWestDeck",
+        "mob": 53,
+        "level": 2,
+        "feetPx": [
+          4446,
+          1512
+        ],
+        "walkPx": [
+          4248,
+          5040
+        ],
+        "surface": "GROUND_04",
+        "definition": "Assets/GameArt/Probes/CombatArena/Mob_53.asset",
+        "availableHeadroomPx": 210,
+        "bodyPx": [
+          75,
+          69
+        ],
+        "sameHeightWalkSupport": true,
+        "edgeMarginPx": 360,
+        "portalGapU": 43.5,
+        "runtime": "NOT_TESTED: no actors bound in review",
+        "chasePolicy": "Retain native ground support, WalkRegion, PatrolLane and leash checks. Never infer mob navigation from player jump routes."
+      },
+      {
+        "slot": 5,
+        "originalGroup": "SHN_NamWestDeck",
+        "mob": 53,
+        "level": 2,
+        "feetPx": [
+          4842,
+          1512
+        ],
+        "walkPx": [
+          4248,
+          5040
+        ],
+        "surface": "GROUND_04",
+        "definition": "Assets/GameArt/Probes/CombatArena/Mob_53.asset",
+        "availableHeadroomPx": 210,
+        "bodyPx": [
+          75,
+          69
+        ],
+        "sameHeightWalkSupport": true,
+        "edgeMarginPx": 360,
+        "portalGapU": 43.5,
+        "runtime": "NOT_TESTED: no actors bound in review",
+        "chasePolicy": "Retain native ground support, WalkRegion, PatrolLane and leash checks. Never infer mob navigation from player jump routes."
+      },
+      {
+        "slot": 6,
+        "originalGroup": "SHN_SoiMidDeck",
+        "mob": 178,
+        "level": 4,
+        "feetPx": [
+          4500,
+          1296
+        ],
+        "walkPx": [
+          4248,
+          5256
+        ],
+        "surface": "OV_A_top_2",
+        "definition": "Assets/GameArt/Probes/CombatArena/Mob_178.asset",
+        "availableHeadroomPx": null,
+        "bodyPx": [
+          139,
+          78
+        ],
+        "sameHeightWalkSupport": true,
+        "edgeMarginPx": 72,
+        "portalGapU": 43.5,
+        "runtime": "NOT_TESTED: no actors bound in review",
+        "chasePolicy": "Retain native ground support, WalkRegion, PatrolLane and leash checks. Never infer mob navigation from player jump routes."
+      },
+      {
+        "slot": 7,
+        "originalGroup": "SHN_SoiMidDeck",
+        "mob": 178,
+        "level": 4,
+        "feetPx": [
+          5004,
+          1296
+        ],
+        "walkPx": [
+          4248,
+          5256
+        ],
+        "surface": "OV_A_top_2",
+        "definition": "Assets/GameArt/Probes/CombatArena/Mob_178.asset",
+        "availableHeadroomPx": null,
+        "bodyPx": [
+          139,
+          78
+        ],
+        "sameHeightWalkSupport": true,
+        "edgeMarginPx": 72,
+        "portalGapU": 43.5,
+        "runtime": "NOT_TESTED: no actors bound in review",
+        "chasePolicy": "Retain native ground support, WalkRegion, PatrolLane and leash checks. Never infer mob navigation from player jump routes."
+      },
+      {
+        "slot": 8,
+        "originalGroup": "SHN_NamMidFloor",
+        "mob": 53,
+        "level": 2,
+        "feetPx": [
+          5456,
+          1512
+        ],
+        "walkPx": [
+          5280,
+          6336
+        ],
+        "surface": "GROUND_04",
+        "definition": "Assets/GameArt/Probes/CombatArena/Mob_53.asset",
+        "availableHeadroomPx": 210,
+        "bodyPx": [
+          75,
+          69
+        ],
+        "sameHeightWalkSupport": true,
+        "edgeMarginPx": 1392,
+        "portalGapU": 54.25,
+        "runtime": "NOT_TESTED: no actors bound in review",
+        "chasePolicy": "Retain native ground support, WalkRegion, PatrolLane and leash checks. Never infer mob navigation from player jump routes."
+      },
+      {
+        "slot": 9,
+        "originalGroup": "SHN_NamMidFloor",
+        "mob": 53,
+        "level": 2,
+        "feetPx": [
+          5808,
+          1512
+        ],
+        "walkPx": [
+          5280,
+          6336
+        ],
+        "surface": "GROUND_04",
+        "definition": "Assets/GameArt/Probes/CombatArena/Mob_53.asset",
+        "availableHeadroomPx": 210,
+        "bodyPx": [
+          75,
+          69
+        ],
+        "sameHeightWalkSupport": true,
+        "edgeMarginPx": 1392,
+        "portalGapU": 54.25,
+        "runtime": "NOT_TESTED: no actors bound in review",
+        "chasePolicy": "Retain native ground support, WalkRegion, PatrolLane and leash checks. Never infer mob navigation from player jump routes."
+      },
+      {
+        "slot": 10,
+        "originalGroup": "SHN_NamMidFloor",
+        "mob": 53,
+        "level": 2,
+        "feetPx": [
+          6160,
+          1512
+        ],
+        "walkPx": [
+          5280,
+          6336
+        ],
+        "surface": "GROUND_04",
+        "definition": "Assets/GameArt/Probes/CombatArena/Mob_53.asset",
+        "availableHeadroomPx": 210,
+        "bodyPx": [
+          75,
+          69
+        ],
+        "sameHeightWalkSupport": true,
+        "edgeMarginPx": 1392,
+        "portalGapU": 54.25,
+        "runtime": "NOT_TESTED: no actors bound in review",
+        "chasePolicy": "Retain native ground support, WalkRegion, PatrolLane and leash checks. Never infer mob navigation from player jump routes."
+      },
+      {
+        "slot": 11,
+        "originalGroup": "SHN_NamMidBridge",
+        "mob": 53,
+        "level": 2,
+        "feetPx": [
+          9536,
+          1584
+        ],
+        "walkPx": [
+          9408,
+          10176
+        ],
+        "surface": "GROUND_09",
+        "definition": "Assets/GameArt/Probes/CombatArena/Mob_53.asset",
+        "availableHeadroomPx": 282,
+        "bodyPx": [
+          75,
+          69
+        ],
+        "sameHeightWalkSupport": true,
+        "edgeMarginPx": 624,
+        "portalGapU": 31.25,
+        "runtime": "NOT_TESTED: no actors bound in review",
+        "chasePolicy": "Retain native ground support, WalkRegion, PatrolLane and leash checks. Never infer mob navigation from player jump routes."
+      },
+      {
+        "slot": 12,
+        "originalGroup": "SHN_NamMidBridge",
+        "mob": 53,
+        "level": 2,
+        "feetPx": [
+          9792,
+          1584
+        ],
+        "walkPx": [
+          9408,
+          10176
+        ],
+        "surface": "GROUND_09",
+        "definition": "Assets/GameArt/Probes/CombatArena/Mob_53.asset",
+        "availableHeadroomPx": 282,
+        "bodyPx": [
+          75,
+          69
+        ],
+        "sameHeightWalkSupport": true,
+        "edgeMarginPx": 624,
+        "portalGapU": 31.25,
+        "runtime": "NOT_TESTED: no actors bound in review",
+        "chasePolicy": "Retain native ground support, WalkRegion, PatrolLane and leash checks. Never infer mob navigation from player jump routes."
+      },
+      {
+        "slot": 13,
+        "originalGroup": "SHN_NamMidBridge",
+        "mob": 53,
+        "level": 2,
+        "feetPx": [
+          10048,
+          1584
+        ],
+        "walkPx": [
+          9408,
+          10176
+        ],
+        "surface": "GROUND_09",
+        "definition": "Assets/GameArt/Probes/CombatArena/Mob_53.asset",
+        "availableHeadroomPx": 282,
+        "bodyPx": [
+          75,
+          69
+        ],
+        "sameHeightWalkSupport": true,
+        "edgeMarginPx": 624,
+        "portalGapU": 31.25,
+        "runtime": "NOT_TESTED: no actors bound in review",
+        "chasePolicy": "Retain native ground support, WalkRegion, PatrolLane and leash checks. Never infer mob navigation from player jump routes."
+      },
+      {
+        "slot": 14,
+        "originalGroup": "SHN_SoiMidIsle",
+        "mob": 178,
+        "level": 4,
+        "feetPx": [
+          5832,
+          1224
+        ],
+        "walkPx": [
+          5616,
+          6480
+        ],
+        "surface": "OV_A_top_4",
+        "definition": "Assets/GameArt/Probes/CombatArena/Mob_178.asset",
+        "availableHeadroomPx": null,
+        "bodyPx": [
+          139,
+          78
+        ],
+        "sameHeightWalkSupport": true,
+        "edgeMarginPx": 144,
+        "portalGapU": 57.75,
+        "runtime": "NOT_TESTED: no actors bound in review",
+        "chasePolicy": "Retain native ground support, WalkRegion, PatrolLane and leash checks. Never infer mob navigation from player jump routes."
+      },
+      {
+        "slot": 15,
+        "originalGroup": "SHN_SoiMidIsle",
+        "mob": 178,
+        "level": 4,
+        "feetPx": [
+          6264,
+          1224
+        ],
+        "walkPx": [
+          5616,
+          6480
+        ],
+        "surface": "OV_A_top_4",
+        "definition": "Assets/GameArt/Probes/CombatArena/Mob_178.asset",
+        "availableHeadroomPx": null,
+        "bodyPx": [
+          139,
+          78
+        ],
+        "sameHeightWalkSupport": true,
+        "edgeMarginPx": 144,
+        "portalGapU": 57.75,
+        "runtime": "NOT_TESTED: no actors bound in review",
+        "chasePolicy": "Retain native ground support, WalkRegion, PatrolLane and leash checks. Never infer mob navigation from player jump routes."
+      },
+      {
+        "slot": 16,
+        "originalGroup": "SHN_SoiCenterFloor",
+        "mob": 178,
+        "level": 4,
+        "feetPx": [
+          7380,
+          1440
+        ],
+        "walkPx": [
+          7200,
+          8280
+        ],
+        "surface": "GROUND_06",
+        "definition": "Assets/GameArt/Probes/CombatArena/Mob_178.asset",
+        "availableHeadroomPx": null,
+        "bodyPx": [
+          139,
+          78
+        ],
+        "sameHeightWalkSupport": true,
+        "edgeMarginPx": 144,
+        "portalGapU": 51.0,
+        "runtime": "NOT_TESTED: no actors bound in review",
+        "chasePolicy": "Retain native ground support, WalkRegion, PatrolLane and leash checks. Never infer mob navigation from player jump routes."
+      },
+      {
+        "slot": 17,
+        "originalGroup": "SHN_SoiCenterFloor",
+        "mob": 178,
+        "level": 4,
+        "feetPx": [
+          7740,
+          1440
+        ],
+        "walkPx": [
+          7200,
+          8280
+        ],
+        "surface": "GROUND_06",
+        "definition": "Assets/GameArt/Probes/CombatArena/Mob_178.asset",
+        "availableHeadroomPx": null,
+        "bodyPx": [
+          139,
+          78
+        ],
+        "sameHeightWalkSupport": true,
+        "edgeMarginPx": 144,
+        "portalGapU": 51.0,
+        "runtime": "NOT_TESTED: no actors bound in review",
+        "chasePolicy": "Retain native ground support, WalkRegion, PatrolLane and leash checks. Never infer mob navigation from player jump routes."
+      },
+      {
+        "slot": 18,
+        "originalGroup": "SHN_SoiCenterFloor",
+        "mob": 178,
+        "level": 4,
+        "feetPx": [
+          8100,
+          1440
+        ],
+        "walkPx": [
+          7200,
+          8280
+        ],
+        "surface": "GROUND_06",
+        "definition": "Assets/GameArt/Probes/CombatArena/Mob_178.asset",
+        "availableHeadroomPx": null,
+        "bodyPx": [
+          139,
+          78
+        ],
+        "sameHeightWalkSupport": true,
+        "edgeMarginPx": 144,
+        "portalGapU": 51.0,
+        "runtime": "NOT_TESTED: no actors bound in review",
+        "chasePolicy": "Retain native ground support, WalkRegion, PatrolLane and leash checks. Never infer mob navigation from player jump routes."
+      },
+      {
+        "slot": 19,
+        "originalGroup": "SHN_NamWaterfallDeck",
+        "mob": 53,
+        "level": 2,
+        "feetPx": [
+          10440,
+          1584
+        ],
+        "walkPx": [
+          10272,
+          10944
+        ],
+        "surface": "GROUND_09",
+        "definition": "Assets/GameArt/Probes/CombatArena/Mob_53.asset",
+        "availableHeadroomPx": 210,
+        "bodyPx": [
+          75,
+          69
+        ],
+        "sameHeightWalkSupport": true,
+        "edgeMarginPx": 1488,
+        "portalGapU": 23.25,
+        "runtime": "NOT_TESTED: no actors bound in review",
+        "chasePolicy": "Retain native ground support, WalkRegion, PatrolLane and leash checks. Never infer mob navigation from player jump routes."
+      },
+      {
+        "slot": 20,
+        "originalGroup": "SHN_NamWaterfallDeck",
+        "mob": 53,
+        "level": 2,
+        "feetPx": [
+          10776,
+          1584
+        ],
+        "walkPx": [
+          10272,
+          10944
+        ],
+        "surface": "GROUND_09",
+        "definition": "Assets/GameArt/Probes/CombatArena/Mob_53.asset",
+        "availableHeadroomPx": 210,
+        "bodyPx": [
+          75,
+          69
+        ],
+        "sameHeightWalkSupport": true,
+        "edgeMarginPx": 1488,
+        "portalGapU": 23.25,
+        "runtime": "NOT_TESTED: no actors bound in review",
+        "chasePolicy": "Retain native ground support, WalkRegion, PatrolLane and leash checks. Never infer mob navigation from player jump routes."
+      },
+      {
+        "slot": 21,
+        "originalGroup": "SHN_SoiEastStep",
+        "mob": 178,
+        "level": 4,
+        "feetPx": [
+          9702,
+          1296
+        ],
+        "walkPx": [
+          9408,
+          10584
+        ],
+        "surface": "OV_B_top_2",
+        "definition": "Assets/GameArt/Probes/CombatArena/Mob_178.asset",
+        "availableHeadroomPx": null,
+        "bodyPx": [
+          139,
+          78
+        ],
+        "sameHeightWalkSupport": true,
+        "edgeMarginPx": 192,
+        "portalGapU": 27.0,
+        "runtime": "NOT_TESTED: no actors bound in review",
+        "chasePolicy": "Retain native ground support, WalkRegion, PatrolLane and leash checks. Never infer mob navigation from player jump routes."
+      },
+      {
+        "slot": 22,
+        "originalGroup": "SHN_SoiEastStep",
+        "mob": 178,
+        "level": 4,
+        "feetPx": [
+          10290,
+          1296
+        ],
+        "walkPx": [
+          9408,
+          10584
+        ],
+        "surface": "OV_B_top_2",
+        "definition": "Assets/GameArt/Probes/CombatArena/Mob_178.asset",
+        "availableHeadroomPx": null,
+        "bodyPx": [
+          139,
+          78
+        ],
+        "sameHeightWalkSupport": true,
+        "edgeMarginPx": 192,
+        "portalGapU": 27.0,
+        "runtime": "NOT_TESTED: no actors bound in review",
+        "chasePolicy": "Retain native ground support, WalkRegion, PatrolLane and leash checks. Never infer mob navigation from player jump routes."
+      },
+      {
+        "slot": 23,
+        "originalGroup": "SHN_SoiEastBank",
+        "mob": 178,
+        "level": 4,
+        "feetPx": [
+          11880,
+          1296
+        ],
+        "walkPx": [
+          11760,
+          12240
+        ],
+        "surface": "GROUND_12",
+        "definition": "Assets/GameArt/Probes/CombatArena/Mob_178.asset",
+        "availableHeadroomPx": null,
+        "bodyPx": [
+          139,
+          78
+        ],
+        "sameHeightWalkSupport": true,
+        "edgeMarginPx": 240,
+        "portalGapU": 9.75,
+        "runtime": "NOT_TESTED: no actors bound in review",
+        "chasePolicy": "Retain native ground support, WalkRegion, PatrolLane and leash checks. Never infer mob navigation from player jump routes."
+      },
+      {
+        "slot": 24,
+        "originalGroup": "SHN_SoiEastBank",
+        "mob": 178,
+        "level": 4,
+        "feetPx": [
+          12120,
+          1296
+        ],
+        "walkPx": [
+          11760,
+          12240
+        ],
+        "surface": "GROUND_12",
+        "definition": "Assets/GameArt/Probes/CombatArena/Mob_178.asset",
+        "availableHeadroomPx": null,
+        "bodyPx": [
+          139,
+          78
+        ],
+        "sameHeightWalkSupport": true,
+        "edgeMarginPx": 240,
+        "portalGapU": 9.75,
+        "runtime": "NOT_TESTED: no actors bound in review",
+        "chasePolicy": "Retain native ground support, WalkRegion, PatrolLane and leash checks. Never infer mob navigation from player jump routes."
+      }
+    ]
+  },
+  "artworkProposal": {
+    "counts": {
+      "53": 6,
+      "178": 12
+    },
+    "slots": [
+      {
+        "slot": "DS1_1",
+        "originalGroup": "DS1",
+        "mob": 53,
+        "level": 2,
+        "feetPx": [
+          1872,
+          1728
+        ],
+        "walkPx": [
+          1440,
+          2304
+        ],
+        "surface": "GROUND_02",
+        "availableHeadroomPx": null,
+        "bodyPx": [
+          75,
+          69
+        ],
+        "sameHeightWalkSupport": true,
+        "edgeMarginPx": 144,
+        "portalGapU": 14.25,
+        "runtime": "NOT_TESTED: no actors bound in review",
+        "chasePolicy": "Retain native ground support, WalkRegion, PatrolLane and leash checks. Never infer mob navigation from player jump routes."
+      },
+      {
+        "slot": "DS2_1",
+        "originalGroup": "DS2",
+        "mob": 53,
+        "level": 2,
+        "feetPx": [
+          3312,
+          1728
+        ],
+        "walkPx": [
+          2736,
+          3672
+        ],
+        "surface": "GROUND_02",
+        "availableHeadroomPx": null,
+        "bodyPx": [
+          75,
+          69
+        ],
+        "sameHeightWalkSupport": true,
+        "edgeMarginPx": 1440,
+        "portalGapU": 27.75,
+        "runtime": "NOT_TESTED: no actors bound in review",
+        "chasePolicy": "Retain native ground support, WalkRegion, PatrolLane and leash checks. Never infer mob navigation from player jump routes."
+      },
+      {
+        "slot": "DS3_1",
+        "originalGroup": "DS3",
+        "mob": 178,
+        "level": 4,
+        "feetPx": [
+          4572,
+          1296
+        ],
+        "walkPx": [
+          4248,
+          5184
+        ],
+        "surface": "OV_A_top_2",
+        "availableHeadroomPx": null,
+        "bodyPx": [
+          139,
+          78
+        ],
+        "sameHeightWalkSupport": true,
+        "edgeMarginPx": 72,
+        "portalGapU": 43.5,
+        "runtime": "NOT_TESTED: no actors bound in review",
+        "chasePolicy": "Retain native ground support, WalkRegion, PatrolLane and leash checks. Never infer mob navigation from player jump routes."
+      },
+      {
+        "slot": "DS3_2",
+        "originalGroup": "DS3",
+        "mob": 178,
+        "level": 4,
+        "feetPx": [
+          4860,
+          1296
+        ],
+        "walkPx": [
+          4248,
+          5184
+        ],
+        "surface": "OV_A_top_2",
+        "availableHeadroomPx": null,
+        "bodyPx": [
+          139,
+          78
+        ],
+        "sameHeightWalkSupport": true,
+        "edgeMarginPx": 72,
+        "portalGapU": 43.5,
+        "runtime": "NOT_TESTED: no actors bound in review",
+        "chasePolicy": "Retain native ground support, WalkRegion, PatrolLane and leash checks. Never infer mob navigation from player jump routes."
+      },
+      {
+        "slot": "DS4_1",
+        "originalGroup": "DS4",
+        "mob": 178,
+        "level": 4,
+        "feetPx": [
+          5724,
+          1224
+        ],
+        "walkPx": [
+          5544,
+          6336
+        ],
+        "surface": "OV_A_top_4",
+        "availableHeadroomPx": null,
+        "bodyPx": [
+          139,
+          78
+        ],
+        "sameHeightWalkSupport": true,
+        "edgeMarginPx": 72,
+        "portalGapU": 57.0,
+        "runtime": "NOT_TESTED: no actors bound in review",
+        "chasePolicy": "Retain native ground support, WalkRegion, PatrolLane and leash checks. Never infer mob navigation from player jump routes."
+      },
+      {
+        "slot": "DS4_2",
+        "originalGroup": "DS4",
+        "mob": 178,
+        "level": 4,
+        "feetPx": [
+          6012,
+          1224
+        ],
+        "walkPx": [
+          5544,
+          6336
+        ],
+        "surface": "OV_A_top_4",
+        "availableHeadroomPx": null,
+        "bodyPx": [
+          139,
+          78
+        ],
+        "sameHeightWalkSupport": true,
+        "edgeMarginPx": 72,
+        "portalGapU": 57.0,
+        "runtime": "NOT_TESTED: no actors bound in review",
+        "chasePolicy": "Retain native ground support, WalkRegion, PatrolLane and leash checks. Never infer mob navigation from player jump routes."
+      },
+      {
+        "slot": "DS5_1",
+        "originalGroup": "DS5",
+        "mob": 178,
+        "level": 4,
+        "feetPx": [
+          9360,
+          1296
+        ],
+        "walkPx": [
+          9288,
+          9936
+        ],
+        "surface": "OV_B_top_2",
+        "availableHeadroomPx": null,
+        "bodyPx": [
+          139,
+          78
+        ],
+        "sameHeightWalkSupport": true,
+        "edgeMarginPx": 72,
+        "portalGapU": 33.75,
+        "runtime": "NOT_TESTED: no actors bound in review",
+        "chasePolicy": "Retain native ground support, WalkRegion, PatrolLane and leash checks. Never infer mob navigation from player jump routes."
+      },
+      {
+        "slot": "DS5_2",
+        "originalGroup": "DS5",
+        "mob": 178,
+        "level": 4,
+        "feetPx": [
+          9648,
+          1296
+        ],
+        "walkPx": [
+          9288,
+          9936
+        ],
+        "surface": "OV_B_top_2",
+        "availableHeadroomPx": null,
+        "bodyPx": [
+          139,
+          78
+        ],
+        "sameHeightWalkSupport": true,
+        "edgeMarginPx": 72,
+        "portalGapU": 33.75,
+        "runtime": "NOT_TESTED: no actors bound in review",
+        "chasePolicy": "Retain native ground support, WalkRegion, PatrolLane and leash checks. Never infer mob navigation from player jump routes."
+      },
+      {
+        "slot": "DS6_1",
+        "originalGroup": "DS6",
+        "mob": 178,
+        "level": 4,
+        "feetPx": [
+          10080,
+          1296
+        ],
+        "walkPx": [
+          10008,
+          10584
+        ],
+        "surface": "OV_B_top_2",
+        "availableHeadroomPx": null,
+        "bodyPx": [
+          139,
+          78
+        ],
+        "sameHeightWalkSupport": true,
+        "edgeMarginPx": 792,
+        "portalGapU": 27.0,
+        "runtime": "NOT_TESTED: no actors bound in review",
+        "chasePolicy": "Retain native ground support, WalkRegion, PatrolLane and leash checks. Never infer mob navigation from player jump routes."
+      },
+      {
+        "slot": "DS6_2",
+        "originalGroup": "DS6",
+        "mob": 178,
+        "level": 4,
+        "feetPx": [
+          10368,
+          1296
+        ],
+        "walkPx": [
+          10008,
+          10584
+        ],
+        "surface": "OV_B_top_2",
+        "availableHeadroomPx": null,
+        "bodyPx": [
+          139,
+          78
+        ],
+        "sameHeightWalkSupport": true,
+        "edgeMarginPx": 792,
+        "portalGapU": 27.0,
+        "runtime": "NOT_TESTED: no actors bound in review",
+        "chasePolicy": "Retain native ground support, WalkRegion, PatrolLane and leash checks. Never infer mob navigation from player jump routes."
+      },
+      {
+        "slot": "DS7_1",
+        "originalGroup": "DS7",
+        "mob": 53,
+        "level": 2,
+        "feetPx": [
+          5184,
+          1512
+        ],
+        "walkPx": [
+          4608,
+          5904
+        ],
+        "surface": "GROUND_04",
+        "availableHeadroomPx": 210,
+        "bodyPx": [
+          75,
+          69
+        ],
+        "sameHeightWalkSupport": true,
+        "edgeMarginPx": 720,
+        "portalGapU": 47.25,
+        "runtime": "NOT_TESTED: no actors bound in review",
+        "chasePolicy": "Retain native ground support, WalkRegion, PatrolLane and leash checks. Never infer mob navigation from player jump routes."
+      },
+      {
+        "slot": "DS7_2",
+        "originalGroup": "DS7",
+        "mob": 53,
+        "level": 2,
+        "feetPx": [
+          5472,
+          1512
+        ],
+        "walkPx": [
+          4608,
+          5904
+        ],
+        "surface": "GROUND_04",
+        "availableHeadroomPx": 210,
+        "bodyPx": [
+          75,
+          69
+        ],
+        "sameHeightWalkSupport": true,
+        "edgeMarginPx": 720,
+        "portalGapU": 47.25,
+        "runtime": "NOT_TESTED: no actors bound in review",
+        "chasePolicy": "Retain native ground support, WalkRegion, PatrolLane and leash checks. Never infer mob navigation from player jump routes."
+      },
+      {
+        "slot": "DS8_1",
+        "originalGroup": "DS8",
+        "mob": 53,
+        "level": 2,
+        "feetPx": [
+          9744,
+          1584
+        ],
+        "walkPx": [
+          9360,
+          10584
+        ],
+        "surface": "GROUND_09",
+        "availableHeadroomPx": 282,
+        "bodyPx": [
+          75,
+          69
+        ],
+        "sameHeightWalkSupport": true,
+        "edgeMarginPx": 576,
+        "portalGapU": 27.0,
+        "runtime": "NOT_TESTED: no actors bound in review",
+        "chasePolicy": "Retain native ground support, WalkRegion, PatrolLane and leash checks. Never infer mob navigation from player jump routes."
+      },
+      {
+        "slot": "DS8_2",
+        "originalGroup": "DS8",
+        "mob": 53,
+        "level": 2,
+        "feetPx": [
+          10032,
+          1584
+        ],
+        "walkPx": [
+          9360,
+          10584
+        ],
+        "surface": "GROUND_09",
+        "availableHeadroomPx": 282,
+        "bodyPx": [
+          75,
+          69
+        ],
+        "sameHeightWalkSupport": true,
+        "edgeMarginPx": 576,
+        "portalGapU": 27.0,
+        "runtime": "NOT_TESTED: no actors bound in review",
+        "chasePolicy": "Retain native ground support, WalkRegion, PatrolLane and leash checks. Never infer mob navigation from player jump routes."
+      },
+      {
+        "slot": "DS9_1",
+        "originalGroup": "DS9",
+        "mob": 178,
+        "level": 4,
+        "feetPx": [
+          7596,
+          1440
+        ],
+        "walkPx": [
+          7200,
+          8280
+        ],
+        "surface": "GROUND_06",
+        "availableHeadroomPx": null,
+        "bodyPx": [
+          139,
+          78
+        ],
+        "sameHeightWalkSupport": true,
+        "edgeMarginPx": 144,
+        "portalGapU": 51.0,
+        "runtime": "NOT_TESTED: no actors bound in review",
+        "chasePolicy": "Retain native ground support, WalkRegion, PatrolLane and leash checks. Never infer mob navigation from player jump routes."
+      },
+      {
+        "slot": "DS9_2",
+        "originalGroup": "DS9",
+        "mob": 178,
+        "level": 4,
+        "feetPx": [
+          7884,
+          1440
+        ],
+        "walkPx": [
+          7200,
+          8280
+        ],
+        "surface": "GROUND_06",
+        "availableHeadroomPx": null,
+        "bodyPx": [
+          139,
+          78
+        ],
+        "sameHeightWalkSupport": true,
+        "edgeMarginPx": 144,
+        "portalGapU": 51.0,
+        "runtime": "NOT_TESTED: no actors bound in review",
+        "chasePolicy": "Retain native ground support, WalkRegion, PatrolLane and leash checks. Never infer mob navigation from player jump routes."
+      },
+      {
+        "slot": "DS10_1",
+        "originalGroup": "DS10",
+        "mob": 178,
+        "level": 4,
+        "feetPx": [
+          12204,
+          1296
+        ],
+        "walkPx": [
+          11736,
+          12960
+        ],
+        "surface": "GROUND_12",
+        "availableHeadroomPx": null,
+        "bodyPx": [
+          139,
+          78
+        ],
+        "sameHeightWalkSupport": true,
+        "edgeMarginPx": 216,
+        "portalGapU": 2.25,
+        "runtime": "NOT_TESTED: no actors bound in review",
+        "chasePolicy": "Retain native ground support, WalkRegion, PatrolLane and leash checks. Never infer mob navigation from player jump routes."
+      },
+      {
+        "slot": "DS10_2",
+        "originalGroup": "DS10",
+        "mob": 178,
+        "level": 4,
+        "feetPx": [
+          12492,
+          1296
+        ],
+        "walkPx": [
+          11736,
+          12960
+        ],
+        "surface": "GROUND_12",
+        "availableHeadroomPx": null,
+        "bodyPx": [
+          139,
+          78
+        ],
+        "sameHeightWalkSupport": true,
+        "edgeMarginPx": 216,
+        "portalGapU": 2.25,
+        "runtime": "NOT_TESTED: no actors bound in review",
+        "chasePolicy": "Retain native ground support, WalkRegion, PatrolLane and leash checks. Never infer mob navigation from player jump routes."
+      }
+    ]
+  },
+  "preserve": [
+    "AI",
+    "HP",
+    "damage",
+    "EXP",
+    "drop",
+    "Q4 RNG 35% Nam Suong x5",
+    "Q5 Soi x8",
+    "respawn25s",
+    "detect6u",
+    "leash12u"
+  ],
+  "issues": [
+    "Artwork DS10 patrol ends only 2.25u before east portal; review before binding. Current-count proposal stops at127.5u,9.75u before trigger.",
+    "Artwork metadata leash_reference_u=8 is historical proposal; live combat definition is12u. Neither changed.",
+    "No mob AI/chase/respawn runtime proof yet. These slots are data/QA only; later integration must run actual actors.",
+    "Players can jump between surfaces; grounded mobs remain on same-height continuous lanes. Spawn home and entire lane require support.",
+    "Overlapping walk lanes on the same ground floor in current-count option may increase encounter density; user decision pending."
+  ]
+}

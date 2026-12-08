@@ -827,19 +827,21 @@ namespace HuyenLo.ProbeTests
             for(int f=0;f<30;f++)yield return new WaitForFixedUpdate();motor.ClearInput();
             Assert.GreaterOrEqual(motor.Position.x,.30f,"Native canvas boundary must contain the unchanged player body");
 
-            // Suong Hoa Nguyen (NSO 004 Sakura raised +3 -> 120x15) -> max <= 3 mobs/pocket + open waterfall pond + tight EdgeExit trigger
+            // Map03 approved-v2 replaces NSO004: native modules, 25 original actors.
             Assert.IsTrue(zoneMgr.SwitchZone(ArenaMockZoneManager.SuongHoaZoneId));
             yield return null;
-            var shnBg0 = GameObject.Find("MapRoot_MockSuongHoa/DistantBackdrop/Bg_0");
-            Assert.IsNotNull(shnBg0);
-            Assert.LessOrEqual(shnBg0.transform.position.y, 0.60f, "Suong Hoa DistantBackdrop must extend below water");
+            var shnRoot = zoneMgr.FindZone(ArenaMockZoneManager.SuongHoaZoneId).mapRoot;
+            Assert.IsNull(shnRoot.transform.Find("DistantBackdrop"));
+            Assert.IsNull(shnRoot.transform.Find("GroundWithCliffEdges"));
+            Assert.Greater(shnRoot.GetComponentsInChildren<Tilemap>(true).Length, 0);
             Assert.IsFalse(worldInter.Anchors.Any(a => a.kind == WorldInteractableKind.Chest), "Free farm chests must be removed from offline maps");
-            Assert.GreaterOrEqual(combat.Mobs.Length, 16, "Suong Hoa multi-tier map must host >= 16 mobs");
-            var maxShnGroupCount = combat.Mobs.GroupBy(m => m.spawnGroup).Max(g => g.Count());
-            Assert.LessOrEqual(maxShnGroupCount, 3, "Suong Hoa 004 mob pockets must stay light (1-3 max per pocket)");
-            var shnMobSr = combat.Mobs[0].view.GetComponentInChildren<SpriteRenderer>();
-            var shnBackRenderer = GameObject.Find("MapRoot_MockSuongHoa/BackgroundBamboo").GetComponent<TilemapRenderer>();
-            Assert.Greater(shnMobSr.sortingOrder, shnBackRenderer.sortingOrder, "Mobs must always render in front of background trees/scenery");
+            Assert.AreEqual(25, combat.Mobs.Length);
+            Assert.AreEqual(14, combat.Mobs.Count(m => m.view.Definition.id == "arena-53"));
+            Assert.AreEqual(11, combat.Mobs.Count(m => m.view.Definition.id == "arena-178"));
+            Assert.LessOrEqual(combat.Mobs.GroupBy(m => m.spawnGroup).Max(g => g.Count()), 3);
+            Assert.IsFalse(shnRoot.GetComponentsInChildren<BambooProbeSurface>(true).Any(s => s.Water), "Approved creek is visual-only; no NSO004 pond collision remains");
+            foreach (var renderer in shnRoot.GetComponentsInChildren<SpriteRenderer>(true))
+                Assert.IsTrue(UnityEditor.AssetDatabase.GetAssetPath(renderer.sprite).StartsWith("Assets/GameArt/Environment/HuyenLo/Textures/"));
 
             worldInter.TryGetAnchorPosition("exit_shn_to_tal", out Vector3 talExitPos);
             uiRouter.FocusInteractable("exit_shn_to_tal", explicitFocus: true);
@@ -851,33 +853,15 @@ namespace HuyenLo.ProbeTests
             for (int f = 0; f < 10; f++) yield return new WaitForFixedUpdate();
             Assert.AreEqual(ArenaMockZoneManager.SuongHoaZoneId, zoneMgr.CurrentZoneId, "Player standing ~0.95u inside edge must NOT prematurely trigger exit");
 
-            // Walk West off step [106..110] (80.2f, 5.30f) onto open pond [100..105] (surface ~3.44u) -> water-walking, then sink with S
-            var probeInput = Object.FindAnyObjectByType<BambooProbeInput>();
-            bool prevInputEnabled = probeInput != null && probeInput.enabled;
-            if (probeInput != null) probeInput.enabled = false;
-            motor.PlaceOnGround(new Vector2(80.2f, 5.30f), resetCombat: false);
-            for (int f = 0; f < 3; f++) { motor.ClearInput(); yield return new WaitForFixedUpdate(); }
-            motor.SetMove(-1f);
-            bool reachedSurface = false;
-            for (int f = 0; f < 45; f++)
+            // Independent native overlap floors replace the old NSO004 water probe.
+            foreach (var feet in new[] { new Vector2(61.125f, 8.25f), new Vector2(61.125f, 5.25f), new Vector2(103f, 7.5f), new Vector2(103f, 4.5f) })
             {
+                Assert.IsTrue(motor.PlaceOnGround(feet, resetCombat: false));
                 yield return new WaitForFixedUpdate();
-                if (motor.OnWaterSurface)
-                {
-                    reachedSurface = true;
-                    for (int k = 0; k < 3; k++) yield return new WaitForFixedUpdate();
-                    break;
-                }
+                Assert.IsTrue(motor.Grounded);
+                Assert.AreEqual(feet.y, motor.Position.y, .04f);
+                Assert.IsFalse(motor.OnWaterSurface);
             }
-            if (probeInput != null) probeInput.enabled = prevInputEnabled;
-            Assert.IsTrue(reachedSurface && motor.OnWaterSurface,
-                $"Pond in Suong Hoa 004 must support Sandbox water-walking (pos={motor.Position}, grounded={motor.Grounded}, submerged={motor.Submerged})");
-            if (probeInput != null) probeInput.enabled = false;
-            motor.ClearInput();
-            for (int f = 0; f < 22; f++) { motor.SubmitIntent(0f, false, false, false, sinkPressed: true); yield return new WaitForFixedUpdate(); }
-            if (probeInput != null) probeInput.enabled = prevInputEnabled;
-            Assert.IsTrue(motor.Submerged);
-            Assert.Less(motor.Position.y, 3.40f);
 
             motor.PlaceOnGround(new Vector2(talExitPos.x, talExitPos.y + 0.1f));
             yield return new WaitForFixedUpdate();
@@ -1201,13 +1185,13 @@ namespace HuyenLo.ProbeTests
             Assert.IsTrue(zoneMgr.SwitchZone(ArenaMockZoneManager.SuongHoaZoneId));
             yield return null;
             yield return new WaitForFixedUpdate();
-            var lowDrop = loot.SpawnDebugDrop(new Vector2(20.5f, 3.80f), "pot_hp_1", 1, goldAmount: 0, rarityIndex: 0);
+            var lowDrop = loot.SpawnDebugDrop(new Vector2(61.125f, 5.30f), "pot_hp_1", 1, goldAmount: 0, rarityIndex: 0);
             Assert.IsNotNull(lowDrop);
             yield return new WaitForSeconds(0.55f);
-            Assert.Less(lowDrop.Position.y, 4.75f, "Loot dropped on lower terrace (3.75u) must NOT jump onto upper terrace (5.25u)");
+            Assert.AreEqual(5.25f, lowDrop.Position.y, .10f, "Loot must stay on native lower overlap floor, below upper floor at8.25u");
 
             // 3. Mobs walking under overhanging one-way T_TOP terraces move freely horizontally and multi-mob pockets use Sandbox PocketTo patrol lanes
-            int underMobIdx = System.Array.FindIndex(combat.Mobs, m => m.hp > 0 && Mathf.Abs(m.home.y - 3.75f) < 0.1f && !m.view.Definition.dummy);
+            int underMobIdx = System.Array.FindIndex(combat.Mobs, m => m.hp > 0 && Mathf.Abs(m.home.y - 5.25f) < 0.1f && m.home.x > 55f && m.home.x < 66f && !m.view.Definition.dummy);
             Assert.GreaterOrEqual(underMobIdx, 0);
             Assert.GreaterOrEqual(combat.Mobs[underMobIdx].walkX.y - combat.Mobs[underMobIdx].walkX.x, 2.0f, "Inner mobs must receive generous walkX lane matching Sandbox");
             float xStart = combat.Mobs[underMobIdx].position.x;
@@ -1221,7 +1205,7 @@ namespace HuyenLo.ProbeTests
                 maxDisplacement = Mathf.Max(maxDisplacement, Mathf.Abs(combat.Mobs[underMobIdx].position.x - xStart));
             }
             combat.Invulnerable = prevInvul;
-            Assert.AreEqual(3.75f, combat.Mobs[underMobIdx].position.y, 0.05f);
+            Assert.AreEqual(5.25f, combat.Mobs[underMobIdx].position.y, 0.05f);
             Assert.Greater(maxDisplacement, 0.15f, "Mob beneath one-way terrace must patrol horizontally without hitting T_TOP wall");
 
             // 4. Horizontal cliff-wall collision check on Van Khe (walking left at y=2.25u hits NsoRightWall at x=9.00u, not passing through cliff)
@@ -1307,6 +1291,10 @@ namespace HuyenLo.ProbeTests
                 else if(z.zoneId==ArenaMockZoneManager.ThanhTrucVienZoneId)
                 {
                     Assert.AreEqual(0f,cb.min.x,.02f);Assert.AreEqual(72f,cb.max.x,.02f);Assert.AreEqual(21f,cb.size.y,.02f);
+                }
+                else if(z.zoneId==ArenaMockZoneManager.SuongHoaZoneId)
+                {
+                    Assert.AreEqual(0f,cb.min.x,.02f);Assert.AreEqual(138f,cb.max.x,.02f);Assert.AreEqual(21f,cb.size.y,.02f);
                 }
                 else
                     Assert.AreEqual(ZoneMatrixTopology.TileSize, cb.min.x, 0.02f, $"{z.zoneId} CameraBounds must crop col 0 sentinel frame");

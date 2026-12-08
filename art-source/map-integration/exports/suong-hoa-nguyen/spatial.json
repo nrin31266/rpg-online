@@ -1,0 +1,755 @@
+{
+  "schema": "huyen-lo-map-spatial-v1",
+  "mapId": "mock_suonghoa",
+  "artworkVersion": "suong-hoa-nguyen-approved-v2",
+  "status": "LOCAL_COMBATARENA_REVIEW_PENDING",
+  "npcs": [],
+  "props": [],
+  "mobs": [
+    {
+      "slot": 0,
+      "marker": "SHN_slot_00",
+      "placementGroup": "SHN_WestUpper",
+      "legacySpawnGroup": "SHN_WestUpper",
+      "surface": "GROUND_02",
+      "local": [
+        17.25,
+        3.0
+      ],
+      "walkLocal": [
+        15.0,
+        24.0
+      ],
+      "expectedPatrolLocal": [
+        15.8,
+        17.5
+      ],
+      "expectedDefinitionId": "arena-53",
+      "expectedLevel": 2,
+      "feetPx": [
+        1656,
+        1728
+      ],
+      "expectedFixedAppearance": false,
+      "expectedLinhBien": false
+    },
+    {
+      "slot": 1,
+      "marker": "SHN_slot_01",
+      "placementGroup": "SHN_WestUpper",
+      "legacySpawnGroup": "SHN_WestUpper",
+      "surface": "GROUND_02",
+      "local": [
+        21.75,
+        3.0
+      ],
+      "walkLocal": [
+        15.0,
+        24.0
+      ],
+      "expectedPatrolLocal": [
+        21.5,
+        23.2
+      ],
+      "expectedDefinitionId": "arena-53",
+      "expectedLevel": 2,
+      "feetPx": [
+        2088,
+        1728
+      ],
+      "expectedFixedAppearance": false,
+      "expectedLinhBien": false
+    },
+    {
+      "slot": 2,
+      "marker": "SHN_slot_02",
+      "placementGroup": "SHN_NamWestLow",
+      "legacySpawnGroup": "SHN_NamWestLow",
+      "surface": "GROUND_02",
+      "local": [
+        30.9375,
+        3.0
+      ],
+      "walkLocal": [
+        28.5,
+        38.25
+      ],
+      "expectedPatrolLocal": [
+        28.7375,
+        31.187500000000004
+      ],
+      "expectedDefinitionId": "arena-53",
+      "expectedLevel": 2,
+      "feetPx": [
+        2970,
+        1728
+      ],
+      "expectedFixedAppearance": false,
+      "expectedLinhBien": false
+    },
+    {
+      "slot": 3,
+      "marker": "SHN_slot_03",
+      "placementGroup": "SHN_NamWestLow",
+      "legacySpawnGroup": "SHN_NamWestLow",
+      "surface": "GROUND_02",
+      "local": [
+        35.8125,
+        3.0
+      ],
+      "walkLocal": [
+        28.5,
+        38.25
+      ],
+      "expectedPatrolLocal": [
+        35.5625,
+        38.0125
+      ],
+      "expectedDefinitionId": "arena-53",
+      "expectedLevel": 2,
+      "feetPx": [
+        3438,
+        1728
+      ],
+      "expectedFixedAppearance": false,
+      "expectedLinhBien": false
+    },
+    {
+      "slot": 4,
+      "marker": "SHN_slot_04",
+      "placementGroup": "SHN_NamWestDeck",
+      "legacySpawnGroup": "SHN_NamWestDeck",
+      "surface": "GROUND_04",
+      "local": [
+        46.3125,
+        5.25
+      ],
+      "walkLocal": [
+        44.25,
+        52.5
+      ],
+      "expectedPatrolLocal": [
+        44.91250000000001,
+        46.5625
+      ],
+      "expectedDefinitionId": "arena-53",
+      "expectedLevel": 2,
+      "feetPx": [
+        4446,
+        1512
+      ],
+      "expectedFixedAppearance": false,
+      "expectedLinhBien": false
+    },
+    {
+      "slot": 5,
+      "marker": "SHN_slot_05",
+      "placementGroup": "SHN_NamWestDeck",
+      "legacySpawnGroup": "SHN_NamWestDeck",
+      "surface": "GROUND_04",
+      "local": [
+        50.4375,
+        5.25
+      ],
+      "walkLocal": [
+        44.25,
+        52.5
+      ],
+      "expectedPatrolLocal": [
+        50.18750000000001,
+        51.8375
+      ],
+      "expectedDefinitionId": "arena-53",
+      "expectedLevel": 2,
+      "feetPx": [
+        4842,
+        1512
+      ],
+      "expectedFixedAppearance": false,
+      "expectedLinhBien": false
+    },
+    {
+      "slot": 6,
+      "marker": "SHN_slot_06",
+      "placementGroup": "SHN_SoiMidDeck",
+      "legacySpawnGroup": "SHN_SoiMidDeck",
+      "surface": "OV_A_top_2",
+      "local": [
+        46.875,
+        7.5
+      ],
+      "walkLocal": [
+        44.25,
+        54.75
+      ],
+      "expectedPatrolLocal": [
+        45.775000000000006,
+        47.125
+      ],
+      "expectedDefinitionId": "arena-178",
+      "expectedLevel": 4,
+      "feetPx": [
+        4500,
+        1296
+      ],
+      "expectedFixedAppearance": false,
+      "expectedLinhBien": false
+    },
+    {
+      "slot": 7,
+      "marker": "SHN_slot_07",
+      "placementGroup": "SHN_SoiMidDeck",
+      "legacySpawnGroup": "SHN_SoiMidDeck",
+      "surface": "OV_A_top_2",
+      "local": [
+        52.125,
+        7.5
+      ],
+      "walkLocal": [
+        44.25,
+        54.75
+      ],
+      "expectedPatrolLocal": [
+        51.87499999999999,
+        53.225
+      ],
+      "expectedDefinitionId": "arena-178",
+      "expectedLevel": 4,
+      "feetPx": [
+        5004,
+        1296
+      ],
+      "expectedFixedAppearance": false,
+      "expectedLinhBien": false
+    },
+    {
+      "slot": 8,
+      "marker": "SHN_slot_08",
+      "placementGroup": "SHN_NamMidFloor",
+      "legacySpawnGroup": "SHN_NamMidFloor",
+      "surface": "GROUND_04",
+      "local": [
+        56.833333333333336,
+        5.25
+      ],
+      "walkLocal": [
+        55.0,
+        66.0
+      ],
+      "expectedPatrolLocal": [
+        55.0,
+        57.083333333333336
+      ],
+      "expectedDefinitionId": "arena-53",
+      "expectedLevel": 2,
+      "feetPx": [
+        5456,
+        1512
+      ],
+      "expectedFixedAppearance": false,
+      "expectedLinhBien": false
+    },
+    {
+      "slot": 9,
+      "marker": "SHN_slot_09",
+      "placementGroup": "SHN_NamMidFloor",
+      "legacySpawnGroup": "SHN_NamMidFloor",
+      "surface": "GROUND_04",
+      "local": [
+        60.5,
+        5.25
+      ],
+      "walkLocal": [
+        55.0,
+        66.0
+      ],
+      "expectedPatrolLocal": [
+        60.25,
+        60.75
+      ],
+      "expectedDefinitionId": "arena-53",
+      "expectedLevel": 2,
+      "feetPx": [
+        5808,
+        1512
+      ],
+      "expectedFixedAppearance": false,
+      "expectedLinhBien": false
+    },
+    {
+      "slot": 10,
+      "marker": "SHN_slot_10",
+      "placementGroup": "SHN_NamMidFloor",
+      "legacySpawnGroup": "SHN_NamMidFloor",
+      "surface": "GROUND_04",
+      "local": [
+        64.16666666666667,
+        5.25
+      ],
+      "walkLocal": [
+        55.0,
+        66.0
+      ],
+      "expectedPatrolLocal": [
+        63.91666666666667,
+        66.0
+      ],
+      "expectedDefinitionId": "arena-53",
+      "expectedLevel": 2,
+      "feetPx": [
+        6160,
+        1512
+      ],
+      "expectedFixedAppearance": false,
+      "expectedLinhBien": false
+    },
+    {
+      "slot": 11,
+      "marker": "SHN_slot_11",
+      "placementGroup": "SHN_NamMidBridge",
+      "legacySpawnGroup": "SHN_NamMidBridge",
+      "surface": "GROUND_09",
+      "local": [
+        99.33333333333333,
+        4.5
+      ],
+      "walkLocal": [
+        98.0,
+        106.0
+      ],
+      "expectedPatrolLocal": [
+        98.0,
+        99.58333333333331
+      ],
+      "expectedDefinitionId": "arena-53",
+      "expectedLevel": 2,
+      "feetPx": [
+        9536,
+        1584
+      ],
+      "expectedFixedAppearance": false,
+      "expectedLinhBien": false
+    },
+    {
+      "slot": 12,
+      "marker": "SHN_slot_12",
+      "placementGroup": "SHN_NamMidBridge",
+      "legacySpawnGroup": "SHN_NamMidBridge",
+      "surface": "GROUND_09",
+      "local": [
+        102.0,
+        4.5
+      ],
+      "walkLocal": [
+        98.0,
+        106.0
+      ],
+      "expectedPatrolLocal": [
+        101.75,
+        102.25
+      ],
+      "expectedDefinitionId": "arena-53",
+      "expectedLevel": 2,
+      "feetPx": [
+        9792,
+        1584
+      ],
+      "expectedFixedAppearance": false,
+      "expectedLinhBien": false
+    },
+    {
+      "slot": 13,
+      "marker": "SHN_slot_13",
+      "placementGroup": "SHN_NamMidBridge",
+      "legacySpawnGroup": "SHN_NamMidBridge",
+      "surface": "GROUND_09",
+      "local": [
+        104.66666666666667,
+        4.5
+      ],
+      "walkLocal": [
+        98.0,
+        106.0
+      ],
+      "expectedPatrolLocal": [
+        104.41666666666669,
+        106.0
+      ],
+      "expectedDefinitionId": "arena-53",
+      "expectedLevel": 2,
+      "feetPx": [
+        10048,
+        1584
+      ],
+      "expectedFixedAppearance": false,
+      "expectedLinhBien": false
+    },
+    {
+      "slot": 14,
+      "marker": "SHN_slot_14",
+      "placementGroup": "SHN_SoiMidIsle",
+      "legacySpawnGroup": "SHN_SoiMidIsle",
+      "surface": "OV_A_top_4",
+      "local": [
+        60.75,
+        8.25
+      ],
+      "walkLocal": [
+        58.5,
+        67.5
+      ],
+      "expectedPatrolLocal": [
+        59.150000000000006,
+        61.0
+      ],
+      "expectedDefinitionId": "arena-178",
+      "expectedLevel": 4,
+      "feetPx": [
+        5832,
+        1224
+      ],
+      "expectedFixedAppearance": false,
+      "expectedLinhBien": false
+    },
+    {
+      "slot": 15,
+      "marker": "SHN_slot_15",
+      "placementGroup": "SHN_SoiMidIsle",
+      "legacySpawnGroup": "SHN_SoiMidIsle",
+      "surface": "OV_A_top_4",
+      "local": [
+        65.25,
+        8.25
+      ],
+      "walkLocal": [
+        58.5,
+        67.5
+      ],
+      "expectedPatrolLocal": [
+        65.0,
+        66.85
+      ],
+      "expectedDefinitionId": "arena-178",
+      "expectedLevel": 4,
+      "feetPx": [
+        6264,
+        1224
+      ],
+      "expectedFixedAppearance": false,
+      "expectedLinhBien": false
+    },
+    {
+      "slot": 16,
+      "marker": "SHN_slot_16",
+      "placementGroup": "SHN_SoiCenterFloor",
+      "legacySpawnGroup": "SHN_SoiCenterFloor",
+      "surface": "GROUND_06",
+      "local": [
+        76.875,
+        6.0
+      ],
+      "walkLocal": [
+        75.0,
+        86.25
+      ],
+      "expectedPatrolLocal": [
+        75.0,
+        77.125
+      ],
+      "expectedDefinitionId": "arena-178",
+      "expectedLevel": 4,
+      "feetPx": [
+        7380,
+        1440
+      ],
+      "expectedFixedAppearance": false,
+      "expectedLinhBien": false
+    },
+    {
+      "slot": 17,
+      "marker": "SHN_slot_17",
+      "placementGroup": "SHN_SoiCenterFloor",
+      "legacySpawnGroup": "SHN_SoiCenterFloor",
+      "surface": "GROUND_06",
+      "local": [
+        80.625,
+        6.0
+      ],
+      "walkLocal": [
+        75.0,
+        86.25
+      ],
+      "expectedPatrolLocal": [
+        80.375,
+        80.875
+      ],
+      "expectedDefinitionId": "arena-178",
+      "expectedLevel": 4,
+      "feetPx": [
+        7740,
+        1440
+      ],
+      "expectedFixedAppearance": false,
+      "expectedLinhBien": false
+    },
+    {
+      "slot": 18,
+      "marker": "SHN_slot_18",
+      "placementGroup": "SHN_SoiCenterFloor",
+      "legacySpawnGroup": "SHN_SoiCenterFloor",
+      "surface": "GROUND_06",
+      "local": [
+        84.375,
+        6.0
+      ],
+      "walkLocal": [
+        75.0,
+        86.25
+      ],
+      "expectedPatrolLocal": [
+        84.125,
+        86.25
+      ],
+      "expectedDefinitionId": "arena-178",
+      "expectedLevel": 4,
+      "feetPx": [
+        8100,
+        1440
+      ],
+      "expectedFixedAppearance": false,
+      "expectedLinhBien": false
+    },
+    {
+      "slot": 19,
+      "marker": "SHN_slot_19",
+      "placementGroup": "SHN_NamWaterfallDeck",
+      "legacySpawnGroup": "SHN_NamWaterfallDeck",
+      "surface": "GROUND_09",
+      "local": [
+        108.75,
+        4.5
+      ],
+      "walkLocal": [
+        107.0,
+        114.0
+      ],
+      "expectedPatrolLocal": [
+        108.5500046,
+        109.0
+      ],
+      "expectedDefinitionId": "arena-53",
+      "expectedLevel": 2,
+      "feetPx": [
+        10440,
+        1584
+      ],
+      "expectedFixedAppearance": false,
+      "expectedLinhBien": false
+    },
+    {
+      "slot": 20,
+      "marker": "SHN_slot_20",
+      "placementGroup": "SHN_NamWaterfallDeck",
+      "legacySpawnGroup": "SHN_NamWaterfallDeck",
+      "surface": "GROUND_09",
+      "local": [
+        112.25,
+        4.5
+      ],
+      "walkLocal": [
+        107.0,
+        114.0
+      ],
+      "expectedPatrolLocal": [
+        112.0,
+        112.44999999999999
+      ],
+      "expectedDefinitionId": "arena-53",
+      "expectedLevel": 2,
+      "feetPx": [
+        10776,
+        1584
+      ],
+      "expectedFixedAppearance": false,
+      "expectedLinhBien": false
+    },
+    {
+      "slot": 21,
+      "marker": "SHN_slot_21",
+      "placementGroup": "SHN_SoiEastStep",
+      "legacySpawnGroup": "SHN_SoiEastStep",
+      "surface": "OV_B_top_2",
+      "local": [
+        101.0625,
+        7.5
+      ],
+      "walkLocal": [
+        98.0,
+        110.25
+      ],
+      "expectedPatrolLocal": [
+        100.31250000000001,
+        101.31250000000001
+      ],
+      "expectedDefinitionId": "arena-178",
+      "expectedLevel": 4,
+      "feetPx": [
+        9702,
+        1296
+      ],
+      "expectedFixedAppearance": false,
+      "expectedLinhBien": false
+    },
+    {
+      "slot": 22,
+      "marker": "SHN_slot_22",
+      "placementGroup": "SHN_SoiEastStep",
+      "legacySpawnGroup": "SHN_SoiEastStep",
+      "surface": "OV_B_top_2",
+      "local": [
+        107.1875,
+        7.5
+      ],
+      "walkLocal": [
+        98.0,
+        110.25
+      ],
+      "expectedPatrolLocal": [
+        106.9375,
+        107.9375
+      ],
+      "expectedDefinitionId": "arena-178",
+      "expectedLevel": 4,
+      "feetPx": [
+        10290,
+        1296
+      ],
+      "expectedFixedAppearance": false,
+      "expectedLinhBien": false
+    },
+    {
+      "slot": 23,
+      "marker": "SHN_slot_23",
+      "placementGroup": "SHN_SoiEastBank",
+      "legacySpawnGroup": "SHN_SoiEastBank",
+      "surface": "GROUND_12",
+      "local": [
+        123.75,
+        7.5
+      ],
+      "walkLocal": [
+        122.5,
+        127.5
+      ],
+      "expectedPatrolLocal": [
+        122.65,
+        124.0
+      ],
+      "expectedDefinitionId": "arena-178",
+      "expectedLevel": 4,
+      "feetPx": [
+        11880,
+        1296
+      ],
+      "expectedFixedAppearance": false,
+      "expectedLinhBien": false
+    },
+    {
+      "slot": 24,
+      "marker": "SHN_slot_24",
+      "placementGroup": "SHN_SoiEastBank",
+      "legacySpawnGroup": "SHN_SoiEastBank",
+      "surface": "GROUND_12",
+      "local": [
+        126.25,
+        7.5
+      ],
+      "walkLocal": [
+        122.5,
+        127.5
+      ],
+      "expectedPatrolLocal": [
+        126.0,
+        127.34999540000001
+      ],
+      "expectedDefinitionId": "arena-178",
+      "expectedLevel": 4,
+      "feetPx": [
+        12120,
+        1296
+      ],
+      "expectedFixedAppearance": false,
+      "expectedLinhBien": false
+    }
+  ],
+  "spawn": {
+    "id": "SHN_EntrySpawn",
+    "local": [
+      3.0,
+      4.5
+    ]
+  },
+  "safeAnchor": {
+    "id": "anchor_shn",
+    "local": [
+      3.0,
+      4.5
+    ]
+  },
+  "exits": [
+    {
+      "id": "exit_shn_to_vk",
+      "kind": "EdgeExit",
+      "zoneId": "mock_suonghoa",
+      "local": [
+        0.375,
+        4.5
+      ],
+      "destinationZoneId": "mock_vankhe",
+      "destinationLocal": [
+        61.75,
+        6.0
+      ],
+      "returnId": "exit_vk_to_shn",
+      "returnArrivalLocal": [
+        3.0,
+        4.5
+      ],
+      "requiredLevel": 1,
+      "requiredQuestId": "",
+      "interactRange": 2.0
+    },
+    {
+      "id": "exit_shn_to_tal",
+      "kind": "EdgeExit",
+      "zoneId": "mock_suonghoa",
+      "local": [
+        137.625,
+        7.5
+      ],
+      "destinationZoneId": "mock_trucanhlam",
+      "destinationLocal": [
+        1.8,
+        3.0
+      ],
+      "returnId": "exit_tal_to_shn",
+      "returnArrivalLocal": [
+        136.5,
+        7.5
+      ],
+      "requiredLevel": 5,
+      "requiredQuestId": "Q6",
+      "interactRange": 2.0
+    }
+  ],
+  "sourceLocks": {
+    "art/maps/suong-hoa-nguyen/layout.json": "718e91924178de0a988a78243e206d6658392b43eaecec0ccd40634b50b62f51",
+    "art/maps/suong-hoa-nguyen/approval.json": "b13e987c0a6c7cf0f79d8b9f4eeecf7ad11fcc623fa51144336040ff7d99be6f",
+    "art-source/maps/suong_hoa_nguyen.json": "381fd62252b94a849b67d323922de5573c6f56141e20732947d30c929df66a5f",
+    "art-source/map-integration/inputs/map03-existing-roster.json": "d8f34354db7c9a1eda0a5c99bec7ad6a1f6760d15d48b782f4f21e85ee32307d",
+    "art-source/map-integration/previews/map03-height-v1/mob-placement-options.json": "bae0bd62c3503f21da9393a31d32f941bf96fa47943f9b469073b00a0ff21d31",
+    "art-source/map-integration/export_map03_spatial.py": "a7195b37d81d73fabd0a35adcfab87be58a4355edff4eb6ad0d21d7d7cec33ac",
+    "apps/client-unity/Assets/GameArt/Probes/CombatArena/Mob_178.asset": "02591cecb6f4269be696b1241e84815bb5afa124f26c0dc640bf32479b779393",
+    "apps/client-unity/Assets/GameArt/Probes/CombatArena/Mob_53.asset": "5e127402628b5517d12941263e655136baf4309cc0953e0f41ea63a1f12bcd4d"
+  }
+}

@@ -53,3 +53,10 @@ Map02 checks do not suppress, skip or mark that test as passed. Failures caused
 by obsolete NSO028 geometry expectations are separate integration consumers and
 must be updated to the approved native Map02 geometry, not covered by this
 exception. All other failures require investigation.
+
+## Map03 checkpoint follow-up
+
+On2026-12-08 the user authorized reuse of BASELINE-UI-001 for the Map03
+checkpoint only if the full-suite failure matches the same sprite-identity
+assertion and no new regression is observed. This is not a skip, suppression,
+or a change to the UI/testcase. Other failures remain blocking.

@@ -5,8 +5,9 @@ including physics, the five original NPC bindings, existing gameplay/UI and the
 shared camera refinement. The user played the main scene and approved this scope
 on 2026-12-07. This is local Unity integration approval, not online/production
 completion. Map02 Height V1 is now `thanh-truc-vien-approved-v2` and is integrated
-into CombatArena and was explicitly user-approved on2026-12-07. Map03–08 artwork
-remains approved; those six gameplay zones still use their existing NSO sources.
+into CombatArena and was explicitly user-approved on2026-12-07. Map03 Height V1 is now `suong-hoa-nguyen-approved-v2` and its 25 original
+gameplay actors are bound in CombatArena for acceptance. Map04–08 artwork
+remains approved; those five zones still use their existing NSO sources.
 
 The phase sections below preserve workflow history. Their review-only scenes
 and export provenance are not additional production maps. Current production
@@ -25,8 +26,7 @@ the baseline and 58/58 on Map01. The unchanged inventory preview testcase also
 reproduced a phase-sensitive standalone failure on both; the user-approved
 exception does not modify or suppress tests.
 
-This tooling is separate from the locked approved packages. Map01 and Map02
-are selected in the production `zones` list. The Map01 adapter executes the
+This tooling is separate from the locked approved packages. Map01–03 are selected in the production `zones` list. The Map01 adapter executes the
 existing `van-khe-thon/build.render()` in
 memory and traces the actual Pillow operation graph. It does not maintain a
 second layout or read a panorama as an image source.
@@ -356,3 +356,45 @@ bindings, so build order does not restore legacy coordinates.
 See [Map02 integration handoff](MAP02_INTEGRATION.md) for the current validation,
 actor placements and remaining acceptance work. The native keyboard check and
 the service-driven quest/combat fixtures are separate forms of evidence.
+
+
+## Map03: Sương Hoa Nguyên — approved Height V1, gameplay review pending
+
+`suong-hoa-nguyen-approved-v2` exactly matches accepted `map03-height-v1`.
+The package keeps 28 original module PNGs, two overlaps, all lower terrain and
+four water phases. Approval/layout/scene v1 and the seven-surface height delta
+are preserved under the canonical source `approvals/` directory. The promotion
+does not reapply the height delta when the accepted preview command is run again.
+
+`export_map03.py` resolves the source renderer using the shared operation tape;
+`reference.json` keeps the 18 historical artwork QA markers while `assembly.json`
+contains only environment modules. `export_map03_spatial.py` selects the accepted
+25-slot proposal (14 mushrooms +11 wolves), retaining the original actor slots,
+definitions, levels, legacy spawn-group identity and relative patrol envelopes.
+The snapshot in `inputs/map03-existing-roster.json` records the original scene
+roster; runtime definitions and scene actors remain the gameplay owners.
+
+The shared `GameplayMapAuthoring` builder replaces only NSO004's geometry/art
+under the existing `mock_suonghoa` root, then binds the existing actors and
+portal/spawn/SafeAnchor data. No review rig, frozen actor, new AI or duplicate
+combat implementation is introduced. Map01/02 and the NSO geometry of Maps04–08
+and Sandbox stay unchanged; neighbor return destinations are spatial bindings.
+
+```sh
+python3 -B art-source/maps/suong-hoa-nguyen/build.py --verify
+python3 -B art-source/map-integration/export_map03.py
+python3 -B art-source/map-integration/export_map03_spatial.py
+python3 -B -m unittest discover -s art-source/map-integration -p test_map03.py -v
+```
+
+Unity menu: **Huyen Lo → Map Artwork → Integrate approved Map03 into CombatArena**,
+with clean CombatArena in Edit Mode. The existing full arena rebuild reads the
+same three-zone source selection. Run full rebuild validation in an isolated
+project copy, never over the user's scene merely to gather evidence.
+
+See [Map03 integration](MAP03_INTEGRATION.md) for actual gameplay tests, actor
+coordinates, renderer/memory counters and remaining acceptance limits. Native
+keyboard, service/motor fixtures and natural quest progression are distinct
+evidence. Map03 remains REVIEW_PENDING for gameplay acceptance; no commit/push
+is authorized in this phase. The CI preflight above applies to all new resolved
+tapes and review scenes, including files not yet tracked by Git.

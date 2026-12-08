@@ -61,11 +61,13 @@ class MeadowReview(unittest.TestCase):
         self.assertFalse(r.clear(d,[x,low]),'counterexample: full solid soil blocks low route')
         self.assertTrue(r.clear(self.d,[x,low]))
     def test_upper_loops_have_return_connections(self):
-        for name in ['A','B']:
-            ends=[p for p in self.d['route_links'] if p['id'] in [f'loop_{name}_west',f'loop_{name}_east']]
-            self.assertEqual(len(ends),2)
-            self.assertTrue(all(e['bidirectional'] and e['reverse_action']=='fall' for e in ends))
-        self.assertTrue(all('pending' in e['status'].lower() or 'PROPOSAL' in e['status'] for e in self.d['route_links']))
+        for name in ['wolf_loop_A','wolf_loop_B']:
+            links=[p for p in self.d['route_links'] if p['route']==name]
+            self.assertGreaterEqual(len(links),10)
+            self.assertTrue(any(p['action']=='jump' for p in links))
+            self.assertTrue(any(p['action']=='fall' for p in links))
+            self.assertTrue(all(r.supports(self.d,p['a_px']) and r.supports(self.d,p['b_px']) for p in links))
+            self.assertTrue(all(p['a_px'][1]-p['b_px'][1]<=144 for p in links))
     def test_tree_root_contact_and_module_bounds(self):
         W,H=self.d['dimensions']['native_px']
         for p in self.s['placements']:
@@ -134,8 +136,8 @@ class MeadowReview(unittest.TestCase):
     def test_approved_artwork_inputs_geometry_and_render_lock(self):
         data=self.data;approval=r.read(r.PACKAGE/'approval.json')
         pending=build.generated(data);build.approved(data,pending)
-        self.assertEqual(approval['version'],'suong-hoa-nguyen-approved-v1')
-        self.assertEqual(approval['panorama_sha256'],'eddd788fcf27eb8a696f5f62d512da815d1aaa70e6e18eacdae022079b862953')
+        self.assertEqual(approval['version'],'suong-hoa-nguyen-approved-v2')
+        self.assertEqual(approval['panorama_sha256'],r.read(Path(__file__).parent/'approvals/height-v1-change.json')['preview_panorama_sha256'])
         # Negative case exercises the write gate without touching an on-disk PNG.
         altered=dict(pending);path=r.PACKAGE/'sprites/flower_tree_ancient.png'
         im=data['assets']['flower_tree_ancient'].copy();im.putpixel((720,1149),(255,0,0,255))
@@ -152,7 +154,7 @@ class MeadowReview(unittest.TestCase):
         self.assertEqual(len(generated),28)
         for n,im in generated.items():self.assertEqual(r.png(im),(r.PACKAGE/'sprites'/f'{n}.png').read_bytes(),n)
         self.assertEqual({p.name for p in Path(__file__).parent.iterdir()},
-            {'build.py','renderer.py','draw_modules.py','test_map.py','source.md'})
+            {'build.py','renderer.py','draw_modules.py','test_map.py','source.md','approvals'})
         expected={Path(p).name for p in r.read(r.PACKAGE/'approval.json')['locked_outputs'] if '/review/' in p}
         self.assertEqual({p.name for p in (r.PACKAGE/'review').iterdir()},expected)
         self.assertFalse(any(n.startswith('before-') or 'comparison' in n for n in expected))

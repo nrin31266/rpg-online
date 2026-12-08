@@ -1,22 +1,22 @@
 {
   "id": "suong-hoa-nguyen",
-  "version": "suong-hoa-nguyen-approved-v1",
+  "version": "suong-hoa-nguyen-approved-v2",
   "status": "APPROVED_ARTWORK",
-  "approved_from": "Polish03",
+  "approved_from": "map03-height-v1",
   "reviewer": "người dùng",
-  "approved_date": "2026-11-28",
-  "scope": "Freeze approved meadow artwork; cleanup obsolete assets and normalize metadata only.",
-  "runtime": "PENDING_NOT_IMPORTED",
+  "approved_date": "2026-12-08",
+  "scope": "Promote accepted seven-surface Height V1; module pixels, main ground and movement unchanged.",
+  "runtime": "LOCAL_COMBATARENA_REVIEW_PENDING",
   "dimensions_px": [
     13248,
     2016
   ],
-  "panorama_sha256": "eddd788fcf27eb8a696f5f62d512da815d1aaa70e6e18eacdae022079b862953",
-  "panorama_rgba_sha256": "4036914958be35c7344958e6d8b5c774f946d5189d54f2f198a37dae829ee56f",
+  "panorama_sha256": "1c010e529bc3111e9b8de87f56fe09822231f27e0f8d87a3d6ea53b76fb6da94",
+  "panorama_rgba_sha256": "e16ceacc43d2f025b2a13966edbc8bb5bbc7ea803e8a6b3566ebeabe12bb1ec8",
   "pre_cleanup_layout_sha256": "528dcdece6919ebae009cce05b8455fff5961a2f68bbd832e18dbcb0ad7ce9c9",
-  "gameplay_content_sha256": "1cd3b3b0a958da811f3fc723a0e6fcc4dc3cdf3c040c1de5dd48ad89a84b4248",
-  "layout_sha256": "e236c8432b0e146388dbdbd0f0a64f90380f08ac15e4dc2ef8adc241f8e6f935",
-  "scene_sha256": "5d9ffffdf9e7442dcaab6c87e0a25d617a08b4d92d178009be71ffaee4aee515",
+  "gameplay_content_sha256": "94221753125309a71858f4d34a40a7c93d6d58772c718e7ede876c290baa47e1",
+  "layout_sha256": "718e91924178de0a988a78243e206d6658392b43eaecec0ccd40634b50b62f51",
+  "scene_sha256": "623755e9ec3ec1f18c86e14785fd41fa2473e9a2ebbe7475bfddee4677c7e596",
   "render_recipe_keys": [
     "placements",
     "material_placements",
@@ -29,20 +29,20 @@
     "landmark",
     "render_order"
   ],
-  "render_recipe_sha256": "7eaa3d1449509f64c9adc33d2c306ae16c3327c4df0f4482de32a2a9f1646b1c",
+  "render_recipe_sha256": "0d28130c6d9aaa84fe6c862e1d6454066e9cb69272190a314ef7503727a3e7c1",
   "overlap_layer_sha256": {
-    "OV_A_upper": "0880295aaa796d64b7ed20c7468ddc77aa6d8234b0eacc1355b2a86e4d8bcddc",
+    "OV_A_upper": "e25ec2c8cf934e38feed5c332afad66e98d37bdbb6a83569cc96721a61786b62",
     "OV_A_lower_contact": "e62c7be0e060b4f34a6b7339d520e55fd134f930d3901f5c07957957c9671a15",
-    "OV_B_upper": "7e4f6c9871ca25c260fdf7719c18a4fff73fa95ffdacb5936a162b610b590615",
+    "OV_B_upper": "5033915301b7f5fb6ed52618facd7b89ca77ab09c99aca9f7e2ca98b50fee2b7",
     "OV_B_lower_contact": "ace6818c764510b391afdbfe08022b654c0e1edd29a74cbbb8d557391447a772"
   },
   "input_sha256": {
-    "art-source/maps/thanh-truc-vien/renderer.py": "382585ab94347ebbf0ff39a7c410364359ee85f80491598a9c58dd6e90dba000",
-    "art-source/maps/van-khe-thon/draw.py": "1cedf157f40beebda6a88428e386945cbe80f5eb03eefa065fb7c500cde99029",
-    "art-source/maps/van-khe-thon/renderer.py": "b9b35771bc62f7451e756d81e99f97b615ed930f9689782477d8a31f6b7df8fc",
     "art-source/maps/approved-inputs/player/heads/h01-idle.png": "7e3fe24f4077785b5fcd666eb22efd3a09d123ae12bc8450496a8f7f2a375ab4",
     "art-source/maps/approved-inputs/player/vo-phuc/atlas.json": "3c89794d16488aad87645ace835af4512f652027ca4d03ad3c30d779801e50ec",
     "art-source/maps/approved-inputs/player/vo-phuc/body-atlas.png": "80d31f2a8b4e897ac5023b8bbb4f83f770f553b11754dc7fdae798209379dc13",
+    "art-source/maps/thanh-truc-vien/renderer.py": "382585ab94347ebbf0ff39a7c410364359ee85f80491598a9c58dd6e90dba000",
+    "art-source/maps/van-khe-thon/draw.py": "1cedf157f40beebda6a88428e386945cbe80f5eb03eefa065fb7c500cde99029",
+    "art-source/maps/van-khe-thon/renderer.py": "b9b35771bc62f7451e756d81e99f97b615ed930f9689782477d8a31f6b7df8fc",
     "art/maps/forest-bridge-stream-01/modules/water/water_base.png": "8ced97e789b353600b397e4b36d626569af42724525c65999b352b5ec87088d8",
     "art/maps/forest-bridge-stream-01/modules/water/water_flow_0.png": "c4f424f4ba87ecfa07e30c23acfad8bc9d05e032d891f7842a880e5e37ce5eaa",
     "art/maps/forest-bridge-stream-01/modules/water/water_flow_1.png": "727d04a1e73b5dd31dfaa86ac354ef863c12e5151f6e301988470f2629101511",
@@ -132,22 +132,22 @@
     "art/maps/suong-hoa-nguyen/sprites/meadow_lower_cap_0.png": "853ff9e6eae114cc4c49d9ae3c979a901c29281a76b0f94c75fdc5435f5b91c0",
     "art/maps/suong-hoa-nguyen/sprites/meadow_lower_cap_1.png": "7b9cc2866d0331b2589ba67f57326c4596dc8f1b05466c93b20e0a47631abcc1",
     "art/maps/suong-hoa-nguyen/sprites/meadow_lower_cap_2.png": "a6a3d0b514ab4a4330037362afeaca0b57620a8006aaa08b52ce6ac1c8c16872",
-    "art/maps/suong-hoa-nguyen/review/panorama.png": "eddd788fcf27eb8a696f5f62d512da815d1aaa70e6e18eacdae022079b862953",
-    "art/maps/suong-hoa-nguyen/review/terrain-only.png": "bc43f90246c0003b6bd9adce73d745bbc762993373ee95d5c85892b27aabe8ee",
-    "art/maps/suong-hoa-nguyen/review/overview.png": "4262c147d0f528c9600c9f9320ea36422c72241b88bf7489e80bc653e0b6c7bf",
+    "art/maps/suong-hoa-nguyen/review/panorama.png": "1c010e529bc3111e9b8de87f56fe09822231f27e0f8d87a3d6ea53b76fb6da94",
+    "art/maps/suong-hoa-nguyen/review/terrain-only.png": "f5f5112c428d4d3e9aa5405ea2d9460ab6c0e5813aeb3b007f4fa3964225baed",
+    "art/maps/suong-hoa-nguyen/review/overview.png": "b49a197f41aa0d27627e40eb81d722dddf96e5db383a418a09cb237857e86cc2",
     "art/maps/suong-hoa-nguyen/review/gameplay-west.png": "cc31e4bbd4e61b95771617da9615c644c119a9322ac3e58ee52894887f34d81f",
-    "art/maps/suong-hoa-nguyen/review/gameplay-center.png": "2eeca2a8e2be9dc9e4a19f57f25ccf2d9070a180c827873f94337f8cf29c0bc0",
+    "art/maps/suong-hoa-nguyen/review/gameplay-center.png": "0b24bfdece29fc3b15ce2db43e291ea255b9edbdf4b7488b41cd35818876ea50",
     "art/maps/suong-hoa-nguyen/review/gameplay-east.png": "5a519b514384786e44a62d37c2c96dda656e8797f5b4181500ae7a570b3aea93",
     "art/maps/suong-hoa-nguyen/review/closeup-safe-entry.png": "8d8192b4db6bca834a10344d6c55c768104e2361996ac3e7a6136a4b5fa1c103",
-    "art/maps/suong-hoa-nguyen/review/closeup-mushroom-pocket.png": "268a1cf99b4b46303845a6ca0c927aeb1afd7ee41ef8b386ee7d2a506306d907",
-    "art/maps/suong-hoa-nguyen/review/closeup-wolf-pocket.png": "d5dadc2e5b700eb41937f8100c45f3be04f183d1e994800b83b3f6ba552d084e",
-    "art/maps/suong-hoa-nguyen/review/closeup-wolf-west.png": "5cd19c3bc0438d55a4d625faa4f3bd48e687f7d1277cced5d9f164b8aa8f77db",
-    "art/maps/suong-hoa-nguyen/review/closeup-wolf-east.png": "f59d6f8dd92c74e924cb21f8aa0b8e1c02ac83e509e263b4da46fcf03dbe91ac",
+    "art/maps/suong-hoa-nguyen/review/closeup-mushroom-pocket.png": "43ebd16b32f11cca17174245d763fd8f191b30d67db9740600b5819fc97fc90d",
+    "art/maps/suong-hoa-nguyen/review/closeup-wolf-pocket.png": "01a48bbe4505dee0529f8f4d639dd552bf96e8b323436ceb70312af6ea828536",
+    "art/maps/suong-hoa-nguyen/review/closeup-wolf-west.png": "920eb70b7c8d4f0331d10337b367622bc4c1099417c7fcfbb41cd3c83692e997",
+    "art/maps/suong-hoa-nguyen/review/closeup-wolf-east.png": "a07b118617a6653dd3091425b3b582007d493132efea7811da18550399da11b8",
     "art/maps/suong-hoa-nguyen/review/closeup-landmark-middle.png": "7dee168fd890dcd0d87dd707c18b22d3c2949f9b73cd429910e2ce517baada59",
     "art/maps/suong-hoa-nguyen/review/closeup-truc-anh-exit.png": "9257079cb4c6d53b42cdf26b7c5ae04ae0331468841a1f2600a2de469276b86c",
-    "art/maps/suong-hoa-nguyen/review/overlap-h01.png": "a13ca8d2e4ab1cd2047cc18fe97356a7bea320b6fc3458e3de1ed6780d1af67c",
-    "art/maps/suong-hoa-nguyen/review/qa-surfaces-collision-routes.png": "7404fb664d0cace423e44188efd23adfbb6bf5e07cb140c9454039bd9723aa9f",
-    "art/maps/suong-hoa-nguyen/review/qa-mob-spawns.png": "70cd2a2267db8501d5895af9db685bcd4050ab84a46748c3514e36b01cebe830",
+    "art/maps/suong-hoa-nguyen/review/overlap-h01.png": "134308ba5bb3cec1b7c018dd6788cd2ec1f9f2815ae414ba31222dc11ce7a843",
+    "art/maps/suong-hoa-nguyen/review/qa-surfaces-collision-routes.png": "144096d8bfab706a2c2f2147d89336ad0a0e1733f24fae9b2e1f7eaa67fabf8a",
+    "art/maps/suong-hoa-nguyen/review/qa-mob-spawns.png": "d9a10058d88820013ca25ab166353aa8bed3fd51a2ffb157e053eed8b09a2d31",
     "art/maps/suong-hoa-nguyen/review/modules-sheet.png": "9ee40fdecd8a22136e2773ba02a9dc18e9be2ebcd1156b1066a61b7a6e7b1a62",
     "art/maps/suong-hoa-nguyen/review/stream-flow.gif": "3fcb40dde55dd2303befb055059e9c939b1af61ef9fd23755e7dc321abdff47c"
   },
@@ -160,5 +160,34 @@
     "overlap_regions": 2,
     "retained_scene_images": "byte_identical",
     "module_sheet": "relisted 28 retained modules; sprite artwork unchanged"
+  },
+  "previous_version": "suong-hoa-nguyen-approved-v1",
+  "history_sha256": {
+    "art-source/maps/suong-hoa-nguyen/approvals/suong-hoa-nguyen-approved-v1.json": "70dba635b1a27901bb32ad0d1f2a5740db3ae52a953ec263bd1617987ca77bc9",
+    "art-source/maps/suong-hoa-nguyen/approvals/layout-v1.json": "e236c8432b0e146388dbdbd0f0a64f90380f08ac15e4dc2ef8adc241f8e6f935",
+    "art-source/maps/suong-hoa-nguyen/approvals/scene-v1.json": "5d9ffffdf9e7442dcaab6c87e0a25d617a08b4d92d178009be71ffaee4aee515",
+    "art-source/maps/suong-hoa-nguyen/approvals/height-v1-change.json": "f7bacc22be660cae5085d70a743246ea8a84b0ad5f81958dfb7e6a17483e86b5"
+  },
+  "phase_rgba_sha256": {
+    "reference": [
+      "e16ceacc43d2f025b2a13966edbc8bb5bbc7ea803e8a6b3566ebeabe12bb1ec8",
+      "fb6727eb83d19052f5ba1831c8fcd1a5fbcf4eacbd55654735fd43471edf557e",
+      "4734999c64121f6eb192207e1fc8f1d6374f03bcbb19943f7c226f5538da7839",
+      "fe712291a80a4cb6c18fc931d650490f761fd8e5213638ade84e55a36b7fc6da"
+    ],
+    "environment": [
+      "435d2293465ab89b84301f9c67638e63839474bf45ed23aa0d9cb1483f8ed2c6",
+      "be4ef1870919d4e2cabdcdf0d2638ce803e003591bdd6e50c63d964b346e7e57",
+      "340c9dfa4b5293fff57f3bc97d112b013f9d692991394d024dc78c6793bcda48",
+      "93813de66cfc8cf95120dc69c3d8c9f68944c630fa97415f7734aa016d1695b8"
+    ]
+  },
+  "reference_qa_population": {
+    "53": 6,
+    "178": 12
+  },
+  "runtime_population": {
+    "53": 14,
+    "178": 11
   }
 }

@@ -1,0 +1,1421 @@
+{
+  "schema": "huyen-lo-map-physics-proposal-v1",
+  "mapId": "mock_suonghoa",
+  "width": 13248,
+  "height": 2016,
+  "ppu": 96,
+  "layoutPath": "art-source/map-integration/previews/map03-height-v1/layout.json",
+  "layoutHash": "eea1d1994b44de0d75e54655367a93b30f054b5c7346102be55131cd16b6c780",
+  "sourceLocks": {
+    "art-source/maps/approved-inputs/player/heads/h01-idle.png": "7e3fe24f4077785b5fcd666eb22efd3a09d123ae12bc8450496a8f7f2a375ab4",
+    "art-source/maps/approved-inputs/player/vo-phuc/atlas.json": "3c89794d16488aad87645ace835af4512f652027ca4d03ad3c30d779801e50ec",
+    "art-source/maps/approved-inputs/player/vo-phuc/body-atlas.png": "80d31f2a8b4e897ac5023b8bbb4f83f770f553b11754dc7fdae798209379dc13",
+    "art-source/maps/suong-hoa-nguyen/build.py": "a2e2a6bbbd00c2a294670659a655d513b211747cdb89968898d72df2288f259a",
+    "art-source/maps/suong-hoa-nguyen/draw_modules.py": "aba70243454dab4e1674ebda3d11aa7d5b7a6f95885cb97d98e9dd364fd5cf01",
+    "art-source/maps/suong-hoa-nguyen/renderer.py": "222f9b8ce26be260a3e883ce88695102255c3935e5c7f00b9af025808a9cb77d",
+    "art-source/maps/suong-hoa-nguyen/source.md": "6ce1a08bc790551a2912057edf72284745cc26acd1543f85f97cd860de314774",
+    "art-source/maps/suong-hoa-nguyen/test_map.py": "3466e88f2b834b146fe1abca2d7a7e4e7a6007e00c831ba4c13811f30ee74298",
+    "art-source/maps/thanh-truc-vien/renderer.py": "382585ab94347ebbf0ff39a7c410364359ee85f80491598a9c58dd6e90dba000",
+    "art-source/maps/van-khe-thon/draw.py": "1cedf157f40beebda6a88428e386945cbe80f5eb03eefa065fb7c500cde99029",
+    "art-source/maps/van-khe-thon/renderer.py": "b9b35771bc62f7451e756d81e99f97b615ed930f9689782477d8a31f6b7df8fc",
+    "art/maps/README.md": "2fc6c48ffbc20ff5f5476b7f3f6e4e9b026ae26d32a19c0e9c4928d0cb708e2d",
+    "art/maps/forest-bridge-stream-01/modules/water/water_base.png": "8ced97e789b353600b397e4b36d626569af42724525c65999b352b5ec87088d8",
+    "art/maps/forest-bridge-stream-01/modules/water/water_flow_0.png": "c4f424f4ba87ecfa07e30c23acfad8bc9d05e032d891f7842a880e5e37ce5eaa",
+    "art/maps/forest-bridge-stream-01/modules/water/water_flow_1.png": "727d04a1e73b5dd31dfaa86ac354ef863c12e5151f6e301988470f2629101511",
+    "art/maps/forest-bridge-stream-01/modules/water/water_flow_2.png": "1651f6f8b81a85533e616da23d34f38f5f55fa5cf4747c42d2c591d561b2e861",
+    "art/maps/forest-bridge-stream-01/modules/water/water_flow_3.png": "2e1c6118abf2c4e6c48c7003952f7bde9ff8711867bd2ea2b995a98cf2e1efc6",
+    "art/maps/forest-kit-01/tiles/earth_bottom_left.png": "a44f75330fb587c3b214a67b1a7eda7fd8772a2d5cbf9be196d8dfb6de8b3801",
+    "art/maps/forest-kit-01/tiles/earth_bottom_middle.png": "1206cbdb71ee1cd042d0c3092aac15b27b2695ecb5868587db5064bf4c318404",
+    "art/maps/forest-kit-01/tiles/earth_bottom_right.png": "b4a4949856bd2948aeeb1c4fdada11f0cbe53177bbef15d63505526cb1085a44",
+    "art/maps/forest-kit-01/tiles/earth_middle_left.png": "29202b88bc1b336108ccdb1a23456ba9b6e7e22f7065cc5c60ee69d1095460a0",
+    "art/maps/forest-kit-01/tiles/earth_middle_middle.png": "b26768b299726509acee32ae4d27a34ef09b3b953b5f205f932d7c8eef768bcd",
+    "art/maps/forest-kit-01/tiles/earth_middle_middle_v2.png": "6e9b41603361430440f2749d31faa82a4c8ab57ba1c1ce2e23569838fbfc8cd0",
+    "art/maps/forest-kit-01/tiles/earth_middle_middle_v3.png": "7de729706fdcc808467de4eca7d253c7eef21cb555ab31edfe3196c9012cc8ae",
+    "art/maps/forest-kit-01/tiles/earth_middle_right.png": "45aa003e208b91a3ad87cb0f31edb6088a0a52ce6f76663ce99c181d4787aee9",
+    "art/maps/forest-kit-01/tiles/earth_top_left.png": "2c371243d76216a3e482d68993c61b50fe163e6ff42d68ce2779c9a5a5fa11c2",
+    "art/maps/forest-kit-01/tiles/earth_top_middle.png": "19a99defaaef056b63102be8a45e994fd09615aacef2a8d079dc5a44171ad160",
+    "art/maps/forest-kit-01/tiles/earth_top_middle_v2.png": "64a2a8acbe76c2b93b7cbd394530c056d038633b3d65ad73cd68767cc15792f7",
+    "art/maps/forest-kit-01/tiles/earth_top_middle_v3.png": "a34be7b47c63cc52069ae32948f5e5a22d4037577a0485c0b4c2736c9fcd2e34",
+    "art/maps/forest-kit-01/tiles/earth_top_right.png": "044360c0568f8da54402e8bff36146834243f612f911a82f0c0ee950d7503db9",
+    "art/maps/forest-kit-01/tiles/small_rock.png": "98656413ab3ec4464fcb780ff6cd0b028e05ffb6202d41eb2a6b6b0804648335",
+    "art/maps/forest-kit-01/tiles/wood_post_repeat.png": "172b63ae305c76cbfff985ede1f287da3c56808a11cdb39ca9075449f93aaf24",
+    "art/maps/suong-hoa-nguyen/README.md": "90cac8dc37be3df779e2cdc03e777012aac478b0b73a0e2639a260d83e67b1c1",
+    "art/maps/suong-hoa-nguyen/approval.json": "70dba635b1a27901bb32ad0d1f2a5740db3ae52a953ec263bd1617987ca77bc9",
+    "art/maps/suong-hoa-nguyen/layout.json": "e236c8432b0e146388dbdbd0f0a64f90380f08ac15e4dc2ef8adc241f8e6f935",
+    "art/maps/suong-hoa-nguyen/manifest.json": "7c54b590d445c633f01402737379e6da81216174359f60cb828c53a9947c1ae2",
+    "art/maps/suong-hoa-nguyen/review/closeup-landmark-middle.png": "7dee168fd890dcd0d87dd707c18b22d3c2949f9b73cd429910e2ce517baada59",
+    "art/maps/suong-hoa-nguyen/review/closeup-mushroom-pocket.png": "268a1cf99b4b46303845a6ca0c927aeb1afd7ee41ef8b386ee7d2a506306d907",
+    "art/maps/suong-hoa-nguyen/review/closeup-safe-entry.png": "8d8192b4db6bca834a10344d6c55c768104e2361996ac3e7a6136a4b5fa1c103",
+    "art/maps/suong-hoa-nguyen/review/closeup-truc-anh-exit.png": "9257079cb4c6d53b42cdf26b7c5ae04ae0331468841a1f2600a2de469276b86c",
+    "art/maps/suong-hoa-nguyen/review/closeup-wolf-east.png": "f59d6f8dd92c74e924cb21f8aa0b8e1c02ac83e509e263b4da46fcf03dbe91ac",
+    "art/maps/suong-hoa-nguyen/review/closeup-wolf-pocket.png": "d5dadc2e5b700eb41937f8100c45f3be04f183d1e994800b83b3f6ba552d084e",
+    "art/maps/suong-hoa-nguyen/review/closeup-wolf-west.png": "5cd19c3bc0438d55a4d625faa4f3bd48e687f7d1277cced5d9f164b8aa8f77db",
+    "art/maps/suong-hoa-nguyen/review/gameplay-center.png": "2eeca2a8e2be9dc9e4a19f57f25ccf2d9070a180c827873f94337f8cf29c0bc0",
+    "art/maps/suong-hoa-nguyen/review/gameplay-east.png": "5a519b514384786e44a62d37c2c96dda656e8797f5b4181500ae7a570b3aea93",
+    "art/maps/suong-hoa-nguyen/review/gameplay-west.png": "cc31e4bbd4e61b95771617da9615c644c119a9322ac3e58ee52894887f34d81f",
+    "art/maps/suong-hoa-nguyen/review/modules-sheet.png": "9ee40fdecd8a22136e2773ba02a9dc18e9be2ebcd1156b1066a61b7a6e7b1a62",
+    "art/maps/suong-hoa-nguyen/review/overlap-h01.png": "a13ca8d2e4ab1cd2047cc18fe97356a7bea320b6fc3458e3de1ed6780d1af67c",
+    "art/maps/suong-hoa-nguyen/review/overview.png": "4262c147d0f528c9600c9f9320ea36422c72241b88bf7489e80bc653e0b6c7bf",
+    "art/maps/suong-hoa-nguyen/review/panorama.png": "eddd788fcf27eb8a696f5f62d512da815d1aaa70e6e18eacdae022079b862953",
+    "art/maps/suong-hoa-nguyen/review/qa-mob-spawns.png": "70cd2a2267db8501d5895af9db685bcd4050ab84a46748c3514e36b01cebe830",
+    "art/maps/suong-hoa-nguyen/review/qa-surfaces-collision-routes.png": "7404fb664d0cace423e44188efd23adfbb6bf5e07cb140c9454039bd9723aa9f",
+    "art/maps/suong-hoa-nguyen/review/stream-flow.gif": "3fcb40dde55dd2303befb055059e9c939b1af61ef9fd23755e7dc321abdff47c",
+    "art/maps/suong-hoa-nguyen/review/terrain-only.png": "bc43f90246c0003b6bd9adce73d745bbc762993373ee95d5c85892b27aabe8ee",
+    "art/maps/suong-hoa-nguyen/scene.json": "5d9ffffdf9e7442dcaab6c87e0a25d617a08b4d92d178009be71ffaee4aee515",
+    "art/maps/suong-hoa-nguyen/sprites/creek_bank.png": "21d6227c87f600035ce0fd6766c87e54848400333bcea6ed667331e4db0ace08",
+    "art/maps/suong-hoa-nguyen/sprites/decor_mushrooms.png": "38053eeea0d9a2330045c2c916c04322f7378a8300c0b4361cd633ae3efea36b",
+    "art/maps/suong-hoa-nguyen/sprites/distant_flower_grove.png": "1225d4cc78066f0eaf50c6d792a0b5991e3b4e13cf910eb5725d9fb9c1bedcfc",
+    "art/maps/suong-hoa-nguyen/sprites/flower_carpet_lilac.png": "32a2f20ccc53c6a5b38b7ab693dc24c5c5d6d725fcbd74214047d1ebf632ef71",
+    "art/maps/suong-hoa-nguyen/sprites/flower_carpet_pink.png": "4fb1741741dab2bd837b4937d7de33b5ab75c1c567c3a0769bf9a69178d52a64",
+    "art/maps/suong-hoa-nguyen/sprites/flower_carpet_white.png": "b6e414763a43f7231f6877e6606a28d2a7e647fb66be38dd099761f532ed7ad8",
+    "art/maps/suong-hoa-nguyen/sprites/flower_tree_ancient.png": "ad1fe12c6f1235c84ab9423c0ac8d4804522b26ae114adb4640c202bf9cd506a",
+    "art/maps/suong-hoa-nguyen/sprites/flower_tree_bloom.png": "a55e250521a3bb41f52745e0da091c35af1093f099eb906570a31d109e2031ad",
+    "art/maps/suong-hoa-nguyen/sprites/flower_tree_branches.png": "f4cf18f4b4f160b506dde7649931aaec4b7e38b34dec233e11378ec008aed872",
+    "art/maps/suong-hoa-nguyen/sprites/flower_tree_leaning.png": "0f8b1cfbfaf28ba4a5c0d43913badfb88407f0b711a2d18560cddb84676c2468",
+    "art/maps/suong-hoa-nguyen/sprites/flower_tree_small.png": "91ba0394f822844dba887fe121c859b75975d65fd6582ea0f32475b02b11b0ad",
+    "art/maps/suong-hoa-nguyen/sprites/flower_tree_wide.png": "0dea2ccc39337f8c91a6db5a63f114ee57dcac555fb626d27f9a3d9638243c45",
+    "art/maps/suong-hoa-nguyen/sprites/flowers_white.png": "4e4f34372d745c7a7d878426cd94ed7bd32b82806c3423dff5adcf0cc592fdcc",
+    "art/maps/suong-hoa-nguyen/sprites/meadow_cliff_0.png": "46ddfe75755869782525bb7e457b55283cca550292c42878ea114b2fd7289c72",
+    "art/maps/suong-hoa-nguyen/sprites/meadow_cliff_1.png": "cc49c782f0b9f3e7ee82221bca7b9ae311903c7ffae436a5e0bb8f715a14934f",
+    "art/maps/suong-hoa-nguyen/sprites/meadow_lip_0.png": "5bcdb07d4cb6987ede969e6e2843361a55c2b38655d907e9b1f250d3d0a35b9f",
+    "art/maps/suong-hoa-nguyen/sprites/meadow_lip_1.png": "f3c40a969aabf59d27732521441f203ec11710a55be3ae6ea268d0a84bffada3",
+    "art/maps/suong-hoa-nguyen/sprites/meadow_lower_cap_0.png": "853ff9e6eae114cc4c49d9ae3c979a901c29281a76b0f94c75fdc5435f5b91c0",
+    "art/maps/suong-hoa-nguyen/sprites/meadow_lower_cap_1.png": "7b9cc2866d0331b2589ba67f57326c4596dc8f1b05466c93b20e0a47631abcc1",
+    "art/maps/suong-hoa-nguyen/sprites/meadow_lower_cap_2.png": "a6a3d0b514ab4a4330037362afeaca0b57620a8006aaa08b52ce6ac1c8c16872",
+    "art/maps/suong-hoa-nguyen/sprites/meadow_ridge_far.png": "b7d96b8625fb55f697c696fd6f39c309f222e9d4d36ebecc56a209705bff7b52",
+    "art/maps/suong-hoa-nguyen/sprites/mist_valley.png": "4f38c286042a84beefc8a7d3c0df3184973fc839437efd31132b0735d94702e4",
+    "art/maps/suong-hoa-nguyen/sprites/rock_flower_outcrop.png": "96ed07e060592f0b6b9a1a415becb7e5464ad98f18484b4a24caa779f3f55a3a",
+    "art/maps/suong-hoa-nguyen/sprites/root_curtain.png": "9947cde09e9dfa36540e477d915a48c720e0baf70326051c225030091a3368c3",
+    "art/maps/suong-hoa-nguyen/sprites/short_meadow_grass.png": "bee188d3b3e538990a8c4dd2efcf6f9a3e305e8c5d2e1edd5b607962aa4ea2c0",
+    "art/maps/suong-hoa-nguyen/sprites/sign_bamboo.png": "e206f6598c73bd1df59f60cfabfb05f54dbb68e826501824f68a859f2972d7fd",
+    "art/maps/suong-hoa-nguyen/sprites/sign_village.png": "3d79a8c8afa4cd92bb8462ce6af8b313c0e44d9d17ac891846d06bd4921ee180",
+    "art/maps/suong-hoa-nguyen/sprites/tall_meadow_reeds.png": "c6e8baa98e599ac64e4cffafd6c88ca79d59c9cd95c1dc781813bfce7208eca0",
+    "art/maps/thanh-truc-vien/sprites/bamboo_dense.png": "6bebdf05e5f6fb20f3ff161f5cef3e17f529fd1b6d0364d3489cdf8b2155d7a0",
+    "art/maps/thanh-truc-vien/sprites/bamboo_far.png": "7a03f234ef0c8d67a87c880d697f8cae7ecbcce10700942aee9f54dbb9cd5f8d",
+    "art/maps/thanh-truc-vien/sprites/bamboo_low.png": "eaf2c70450f636fb75b45d2ecff1aa9669ff9066f576d866f84ab09afd773279",
+    "art/maps/van-khe-thon/sprites/terrain/lower_cap_0.png": "2a53205e4b09396f02f7cd3cadc68a696cd4df0347d6146036ab5283bb562357",
+    "art/maps/van-khe-thon/sprites/terrain/lower_cap_1.png": "50e2f1535afcb70e8b9d1938a499167148c3f475d4b26b7c19d496ce32bea0fc",
+    "art/maps/van-khe-thon/sprites/terrain/lower_cap_2.png": "3f2932b55027ad6f0bd9df16e5180bc09e8606f5f06d458a9edfaff645c094e5",
+    "art/maps/van-khe-thon/sprites/terrain/lower_cap_left.png": "de5bcde0f295d62c02f3449b618ff8071e8c1e51558955789c8cd497deca5951",
+    "art/maps/van-khe-thon/sprites/terrain/strata_wide_0.png": "04312c7003f60f68897d94c3c9d2497f00f90b3fe3e82d7e0f7a8dc14487431a",
+    "art/maps/van-khe-thon/sprites/terrain/strata_wide_1.png": "dbb51a17ac185db636a487a79fab77da4b14b57779c5d3e02fd0c08531c53ef5",
+    "art/mods/178/sprites/178_hl_0.png": "84718a4aabcbbaafcce41a8f7575b9ebf7bb094d9d4b8c1357bac86568a1e52a",
+    "art/mods/53/sprites/53_hl_0.png": "36a8eeea585e641dbbcffe441d6ee0e2515d2e12444ffa01d5a213f707caa550",
+    "art-source/map-integration/export_map03.py": "21fe9de03e4a8f9a6c48a1420b2c190e5e7c657d52ca308133ad46dfb1cc89a1",
+    "art-source/map-integration/map03_height.py": "b59caae5fdb9a389e11cd27bf2992863cbcaa904177964e8b2ae1c0059349b7e",
+    "art-source/map-integration/terrain_height_audit.py": "7c097cc45f800a48f97c2d01989c577c7af41bcb0b1ce63f04802aad8613f5cc",
+    "art-source/map-integration/previews/map03-height-v1/exports/height-audit.json": "1bf5664a7ae15200c19da435fb3f003f7e5c891127ee06f55c60c7eb307204b7",
+    "art-source/map-integration/previews/map03-height-v1/layout.json": "eea1d1994b44de0d75e54655367a93b30f054b5c7346102be55131cd16b6c780",
+    "art-source/map-integration/previews/map03-height-v1/scene.json": "3d96fb72109886bb19e0d154a28043c67c59df9d0e04b864dbd81d77b787004c",
+    "art-source/map-integration/previews/map03-height-v1/proposal.json": "fecb688bdc9d6eebc90de0d0831700415ec74199b242668f6ccb3cda94c17950",
+    "art-source/map-integration/export_map.py": "a7255037b9471dba2f460510b17bfd7df3de5a155fb2d62538cc9fc17d97762c"
+  },
+  "locks": [
+    {
+      "path": "art-source/maps/approved-inputs/player/heads/h01-idle.png",
+      "sha256": "7e3fe24f4077785b5fcd666eb22efd3a09d123ae12bc8450496a8f7f2a375ab4"
+    },
+    {
+      "path": "art-source/maps/approved-inputs/player/vo-phuc/atlas.json",
+      "sha256": "3c89794d16488aad87645ace835af4512f652027ca4d03ad3c30d779801e50ec"
+    },
+    {
+      "path": "art-source/maps/approved-inputs/player/vo-phuc/body-atlas.png",
+      "sha256": "80d31f2a8b4e897ac5023b8bbb4f83f770f553b11754dc7fdae798209379dc13"
+    },
+    {
+      "path": "art-source/maps/suong-hoa-nguyen/build.py",
+      "sha256": "a2e2a6bbbd00c2a294670659a655d513b211747cdb89968898d72df2288f259a"
+    },
+    {
+      "path": "art-source/maps/suong-hoa-nguyen/draw_modules.py",
+      "sha256": "aba70243454dab4e1674ebda3d11aa7d5b7a6f95885cb97d98e9dd364fd5cf01"
+    },
+    {
+      "path": "art-source/maps/suong-hoa-nguyen/renderer.py",
+      "sha256": "222f9b8ce26be260a3e883ce88695102255c3935e5c7f00b9af025808a9cb77d"
+    },
+    {
+      "path": "art-source/maps/suong-hoa-nguyen/source.md",
+      "sha256": "6ce1a08bc790551a2912057edf72284745cc26acd1543f85f97cd860de314774"
+    },
+    {
+      "path": "art-source/maps/suong-hoa-nguyen/test_map.py",
+      "sha256": "3466e88f2b834b146fe1abca2d7a7e4e7a6007e00c831ba4c13811f30ee74298"
+    },
+    {
+      "path": "art-source/maps/thanh-truc-vien/renderer.py",
+      "sha256": "382585ab94347ebbf0ff39a7c410364359ee85f80491598a9c58dd6e90dba000"
+    },
+    {
+      "path": "art-source/maps/van-khe-thon/draw.py",
+      "sha256": "1cedf157f40beebda6a88428e386945cbe80f5eb03eefa065fb7c500cde99029"
+    },
+    {
+      "path": "art-source/maps/van-khe-thon/renderer.py",
+      "sha256": "b9b35771bc62f7451e756d81e99f97b615ed930f9689782477d8a31f6b7df8fc"
+    },
+    {
+      "path": "art/maps/README.md",
+      "sha256": "2fc6c48ffbc20ff5f5476b7f3f6e4e9b026ae26d32a19c0e9c4928d0cb708e2d"
+    },
+    {
+      "path": "art/maps/forest-bridge-stream-01/modules/water/water_base.png",
+      "sha256": "8ced97e789b353600b397e4b36d626569af42724525c65999b352b5ec87088d8"
+    },
+    {
+      "path": "art/maps/forest-bridge-stream-01/modules/water/water_flow_0.png",
+      "sha256": "c4f424f4ba87ecfa07e30c23acfad8bc9d05e032d891f7842a880e5e37ce5eaa"
+    },
+    {
+      "path": "art/maps/forest-bridge-stream-01/modules/water/water_flow_1.png",
+      "sha256": "727d04a1e73b5dd31dfaa86ac354ef863c12e5151f6e301988470f2629101511"
+    },
+    {
+      "path": "art/maps/forest-bridge-stream-01/modules/water/water_flow_2.png",
+      "sha256": "1651f6f8b81a85533e616da23d34f38f5f55fa5cf4747c42d2c591d561b2e861"
+    },
+    {
+      "path": "art/maps/forest-bridge-stream-01/modules/water/water_flow_3.png",
+      "sha256": "2e1c6118abf2c4e6c48c7003952f7bde9ff8711867bd2ea2b995a98cf2e1efc6"
+    },
+    {
+      "path": "art/maps/forest-kit-01/tiles/earth_bottom_left.png",
+      "sha256": "a44f75330fb587c3b214a67b1a7eda7fd8772a2d5cbf9be196d8dfb6de8b3801"
+    },
+    {
+      "path": "art/maps/forest-kit-01/tiles/earth_bottom_middle.png",
+      "sha256": "1206cbdb71ee1cd042d0c3092aac15b27b2695ecb5868587db5064bf4c318404"
+    },
+    {
+      "path": "art/maps/forest-kit-01/tiles/earth_bottom_right.png",
+      "sha256": "b4a4949856bd2948aeeb1c4fdada11f0cbe53177bbef15d63505526cb1085a44"
+    },
+    {
+      "path": "art/maps/forest-kit-01/tiles/earth_middle_left.png",
+      "sha256": "29202b88bc1b336108ccdb1a23456ba9b6e7e22f7065cc5c60ee69d1095460a0"
+    },
+    {
+      "path": "art/maps/forest-kit-01/tiles/earth_middle_middle.png",
+      "sha256": "b26768b299726509acee32ae4d27a34ef09b3b953b5f205f932d7c8eef768bcd"
+    },
+    {
+      "path": "art/maps/forest-kit-01/tiles/earth_middle_middle_v2.png",
+      "sha256": "6e9b41603361430440f2749d31faa82a4c8ab57ba1c1ce2e23569838fbfc8cd0"
+    },
+    {
+      "path": "art/maps/forest-kit-01/tiles/earth_middle_middle_v3.png",
+      "sha256": "7de729706fdcc808467de4eca7d253c7eef21cb555ab31edfe3196c9012cc8ae"
+    },
+    {
+      "path": "art/maps/forest-kit-01/tiles/earth_middle_right.png",
+      "sha256": "45aa003e208b91a3ad87cb0f31edb6088a0a52ce6f76663ce99c181d4787aee9"
+    },
+    {
+      "path": "art/maps/forest-kit-01/tiles/earth_top_left.png",
+      "sha256": "2c371243d76216a3e482d68993c61b50fe163e6ff42d68ce2779c9a5a5fa11c2"
+    },
+    {
+      "path": "art/maps/forest-kit-01/tiles/earth_top_middle.png",
+      "sha256": "19a99defaaef056b63102be8a45e994fd09615aacef2a8d079dc5a44171ad160"
+    },
+    {
+      "path": "art/maps/forest-kit-01/tiles/earth_top_middle_v2.png",
+      "sha256": "64a2a8acbe76c2b93b7cbd394530c056d038633b3d65ad73cd68767cc15792f7"
+    },
+    {
+      "path": "art/maps/forest-kit-01/tiles/earth_top_middle_v3.png",
+      "sha256": "a34be7b47c63cc52069ae32948f5e5a22d4037577a0485c0b4c2736c9fcd2e34"
+    },
+    {
+      "path": "art/maps/forest-kit-01/tiles/earth_top_right.png",
+      "sha256": "044360c0568f8da54402e8bff36146834243f612f911a82f0c0ee950d7503db9"
+    },
+    {
+      "path": "art/maps/forest-kit-01/tiles/small_rock.png",
+      "sha256": "98656413ab3ec4464fcb780ff6cd0b028e05ffb6202d41eb2a6b6b0804648335"
+    },
+    {
+      "path": "art/maps/forest-kit-01/tiles/wood_post_repeat.png",
+      "sha256": "172b63ae305c76cbfff985ede1f287da3c56808a11cdb39ca9075449f93aaf24"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/README.md",
+      "sha256": "90cac8dc37be3df779e2cdc03e777012aac478b0b73a0e2639a260d83e67b1c1"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/approval.json",
+      "sha256": "70dba635b1a27901bb32ad0d1f2a5740db3ae52a953ec263bd1617987ca77bc9"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/layout.json",
+      "sha256": "e236c8432b0e146388dbdbd0f0a64f90380f08ac15e4dc2ef8adc241f8e6f935"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/manifest.json",
+      "sha256": "7c54b590d445c633f01402737379e6da81216174359f60cb828c53a9947c1ae2"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/review/closeup-landmark-middle.png",
+      "sha256": "7dee168fd890dcd0d87dd707c18b22d3c2949f9b73cd429910e2ce517baada59"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/review/closeup-mushroom-pocket.png",
+      "sha256": "268a1cf99b4b46303845a6ca0c927aeb1afd7ee41ef8b386ee7d2a506306d907"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/review/closeup-safe-entry.png",
+      "sha256": "8d8192b4db6bca834a10344d6c55c768104e2361996ac3e7a6136a4b5fa1c103"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/review/closeup-truc-anh-exit.png",
+      "sha256": "9257079cb4c6d53b42cdf26b7c5ae04ae0331468841a1f2600a2de469276b86c"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/review/closeup-wolf-east.png",
+      "sha256": "f59d6f8dd92c74e924cb21f8aa0b8e1c02ac83e509e263b4da46fcf03dbe91ac"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/review/closeup-wolf-pocket.png",
+      "sha256": "d5dadc2e5b700eb41937f8100c45f3be04f183d1e994800b83b3f6ba552d084e"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/review/closeup-wolf-west.png",
+      "sha256": "5cd19c3bc0438d55a4d625faa4f3bd48e687f7d1277cced5d9f164b8aa8f77db"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/review/gameplay-center.png",
+      "sha256": "2eeca2a8e2be9dc9e4a19f57f25ccf2d9070a180c827873f94337f8cf29c0bc0"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/review/gameplay-east.png",
+      "sha256": "5a519b514384786e44a62d37c2c96dda656e8797f5b4181500ae7a570b3aea93"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/review/gameplay-west.png",
+      "sha256": "cc31e4bbd4e61b95771617da9615c644c119a9322ac3e58ee52894887f34d81f"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/review/modules-sheet.png",
+      "sha256": "9ee40fdecd8a22136e2773ba02a9dc18e9be2ebcd1156b1066a61b7a6e7b1a62"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/review/overlap-h01.png",
+      "sha256": "a13ca8d2e4ab1cd2047cc18fe97356a7bea320b6fc3458e3de1ed6780d1af67c"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/review/overview.png",
+      "sha256": "4262c147d0f528c9600c9f9320ea36422c72241b88bf7489e80bc653e0b6c7bf"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/review/panorama.png",
+      "sha256": "eddd788fcf27eb8a696f5f62d512da815d1aaa70e6e18eacdae022079b862953"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/review/qa-mob-spawns.png",
+      "sha256": "70cd2a2267db8501d5895af9db685bcd4050ab84a46748c3514e36b01cebe830"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/review/qa-surfaces-collision-routes.png",
+      "sha256": "7404fb664d0cace423e44188efd23adfbb6bf5e07cb140c9454039bd9723aa9f"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/review/stream-flow.gif",
+      "sha256": "3fcb40dde55dd2303befb055059e9c939b1af61ef9fd23755e7dc321abdff47c"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/review/terrain-only.png",
+      "sha256": "bc43f90246c0003b6bd9adce73d745bbc762993373ee95d5c85892b27aabe8ee"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/scene.json",
+      "sha256": "5d9ffffdf9e7442dcaab6c87e0a25d617a08b4d92d178009be71ffaee4aee515"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/sprites/creek_bank.png",
+      "sha256": "21d6227c87f600035ce0fd6766c87e54848400333bcea6ed667331e4db0ace08"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/sprites/decor_mushrooms.png",
+      "sha256": "38053eeea0d9a2330045c2c916c04322f7378a8300c0b4361cd633ae3efea36b"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/sprites/distant_flower_grove.png",
+      "sha256": "1225d4cc78066f0eaf50c6d792a0b5991e3b4e13cf910eb5725d9fb9c1bedcfc"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/sprites/flower_carpet_lilac.png",
+      "sha256": "32a2f20ccc53c6a5b38b7ab693dc24c5c5d6d725fcbd74214047d1ebf632ef71"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/sprites/flower_carpet_pink.png",
+      "sha256": "4fb1741741dab2bd837b4937d7de33b5ab75c1c567c3a0769bf9a69178d52a64"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/sprites/flower_carpet_white.png",
+      "sha256": "b6e414763a43f7231f6877e6606a28d2a7e647fb66be38dd099761f532ed7ad8"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/sprites/flower_tree_ancient.png",
+      "sha256": "ad1fe12c6f1235c84ab9423c0ac8d4804522b26ae114adb4640c202bf9cd506a"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/sprites/flower_tree_bloom.png",
+      "sha256": "a55e250521a3bb41f52745e0da091c35af1093f099eb906570a31d109e2031ad"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/sprites/flower_tree_branches.png",
+      "sha256": "f4cf18f4b4f160b506dde7649931aaec4b7e38b34dec233e11378ec008aed872"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/sprites/flower_tree_leaning.png",
+      "sha256": "0f8b1cfbfaf28ba4a5c0d43913badfb88407f0b711a2d18560cddb84676c2468"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/sprites/flower_tree_small.png",
+      "sha256": "91ba0394f822844dba887fe121c859b75975d65fd6582ea0f32475b02b11b0ad"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/sprites/flower_tree_wide.png",
+      "sha256": "0dea2ccc39337f8c91a6db5a63f114ee57dcac555fb626d27f9a3d9638243c45"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/sprites/flowers_white.png",
+      "sha256": "4e4f34372d745c7a7d878426cd94ed7bd32b82806c3423dff5adcf0cc592fdcc"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/sprites/meadow_cliff_0.png",
+      "sha256": "46ddfe75755869782525bb7e457b55283cca550292c42878ea114b2fd7289c72"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/sprites/meadow_cliff_1.png",
+      "sha256": "cc49c782f0b9f3e7ee82221bca7b9ae311903c7ffae436a5e0bb8f715a14934f"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/sprites/meadow_lip_0.png",
+      "sha256": "5bcdb07d4cb6987ede969e6e2843361a55c2b38655d907e9b1f250d3d0a35b9f"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/sprites/meadow_lip_1.png",
+      "sha256": "f3c40a969aabf59d27732521441f203ec11710a55be3ae6ea268d0a84bffada3"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/sprites/meadow_lower_cap_0.png",
+      "sha256": "853ff9e6eae114cc4c49d9ae3c979a901c29281a76b0f94c75fdc5435f5b91c0"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/sprites/meadow_lower_cap_1.png",
+      "sha256": "7b9cc2866d0331b2589ba67f57326c4596dc8f1b05466c93b20e0a47631abcc1"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/sprites/meadow_lower_cap_2.png",
+      "sha256": "a6a3d0b514ab4a4330037362afeaca0b57620a8006aaa08b52ce6ac1c8c16872"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/sprites/meadow_ridge_far.png",
+      "sha256": "b7d96b8625fb55f697c696fd6f39c309f222e9d4d36ebecc56a209705bff7b52"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/sprites/mist_valley.png",
+      "sha256": "4f38c286042a84beefc8a7d3c0df3184973fc839437efd31132b0735d94702e4"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/sprites/rock_flower_outcrop.png",
+      "sha256": "96ed07e060592f0b6b9a1a415becb7e5464ad98f18484b4a24caa779f3f55a3a"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/sprites/root_curtain.png",
+      "sha256": "9947cde09e9dfa36540e477d915a48c720e0baf70326051c225030091a3368c3"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/sprites/short_meadow_grass.png",
+      "sha256": "bee188d3b3e538990a8c4dd2efcf6f9a3e305e8c5d2e1edd5b607962aa4ea2c0"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/sprites/sign_bamboo.png",
+      "sha256": "e206f6598c73bd1df59f60cfabfb05f54dbb68e826501824f68a859f2972d7fd"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/sprites/sign_village.png",
+      "sha256": "3d79a8c8afa4cd92bb8462ce6af8b313c0e44d9d17ac891846d06bd4921ee180"
+    },
+    {
+      "path": "art/maps/suong-hoa-nguyen/sprites/tall_meadow_reeds.png",
+      "sha256": "c6e8baa98e599ac64e4cffafd6c88ca79d59c9cd95c1dc781813bfce7208eca0"
+    },
+    {
+      "path": "art/maps/thanh-truc-vien/sprites/bamboo_dense.png",
+      "sha256": "6bebdf05e5f6fb20f3ff161f5cef3e17f529fd1b6d0364d3489cdf8b2155d7a0"
+    },
+    {
+      "path": "art/maps/thanh-truc-vien/sprites/bamboo_far.png",
+      "sha256": "7a03f234ef0c8d67a87c880d697f8cae7ecbcce10700942aee9f54dbb9cd5f8d"
+    },
+    {
+      "path": "art/maps/thanh-truc-vien/sprites/bamboo_low.png",
+      "sha256": "eaf2c70450f636fb75b45d2ecff1aa9669ff9066f576d866f84ab09afd773279"
+    },
+    {
+      "path": "art/maps/van-khe-thon/sprites/terrain/lower_cap_0.png",
+      "sha256": "2a53205e4b09396f02f7cd3cadc68a696cd4df0347d6146036ab5283bb562357"
+    },
+    {
+      "path": "art/maps/van-khe-thon/sprites/terrain/lower_cap_1.png",
+      "sha256": "50e2f1535afcb70e8b9d1938a499167148c3f475d4b26b7c19d496ce32bea0fc"
+    },
+    {
+      "path": "art/maps/van-khe-thon/sprites/terrain/lower_cap_2.png",
+      "sha256": "3f2932b55027ad6f0bd9df16e5180bc09e8606f5f06d458a9edfaff645c094e5"
+    },
+    {
+      "path": "art/maps/van-khe-thon/sprites/terrain/lower_cap_left.png",
+      "sha256": "de5bcde0f295d62c02f3449b618ff8071e8c1e51558955789c8cd497deca5951"
+    },
+    {
+      "path": "art/maps/van-khe-thon/sprites/terrain/strata_wide_0.png",
+      "sha256": "04312c7003f60f68897d94c3c9d2497f00f90b3fe3e82d7e0f7a8dc14487431a"
+    },
+    {
+      "path": "art/maps/van-khe-thon/sprites/terrain/strata_wide_1.png",
+      "sha256": "dbb51a17ac185db636a487a79fab77da4b14b57779c5d3e02fd0c08531c53ef5"
+    },
+    {
+      "path": "art/mods/178/sprites/178_hl_0.png",
+      "sha256": "84718a4aabcbbaafcce41a8f7575b9ebf7bb094d9d4b8c1357bac86568a1e52a"
+    },
+    {
+      "path": "art/mods/53/sprites/53_hl_0.png",
+      "sha256": "36a8eeea585e641dbbcffe441d6ee0e2515d2e12444ffa01d5a213f707caa550"
+    },
+    {
+      "path": "art-source/map-integration/export_map03.py",
+      "sha256": "21fe9de03e4a8f9a6c48a1420b2c190e5e7c657d52ca308133ad46dfb1cc89a1"
+    },
+    {
+      "path": "art-source/map-integration/map03_height.py",
+      "sha256": "b59caae5fdb9a389e11cd27bf2992863cbcaa904177964e8b2ae1c0059349b7e"
+    },
+    {
+      "path": "art-source/map-integration/terrain_height_audit.py",
+      "sha256": "7c097cc45f800a48f97c2d01989c577c7af41bcb0b1ce63f04802aad8613f5cc"
+    },
+    {
+      "path": "art-source/map-integration/previews/map03-height-v1/exports/height-audit.json",
+      "sha256": "1bf5664a7ae15200c19da435fb3f003f7e5c891127ee06f55c60c7eb307204b7"
+    },
+    {
+      "path": "art-source/map-integration/previews/map03-height-v1/layout.json",
+      "sha256": "eea1d1994b44de0d75e54655367a93b30f054b5c7346102be55131cd16b6c780"
+    },
+    {
+      "path": "art-source/map-integration/previews/map03-height-v1/scene.json",
+      "sha256": "3d96fb72109886bb19e0d154a28043c67c59df9d0e04b864dbd81d77b787004c"
+    },
+    {
+      "path": "art-source/map-integration/previews/map03-height-v1/proposal.json",
+      "sha256": "fecb688bdc9d6eebc90de0d0831700415ec74199b242668f6ccb3cda94c17950"
+    },
+    {
+      "path": "art-source/map-integration/export_map.py",
+      "sha256": "a7255037b9471dba2f460510b17bfd7df3de5a155fb2d62538cc9fc17d97762c"
+    }
+  ],
+  "solids": [
+    {
+      "id": "GROUND_00",
+      "rect": [
+        0,
+        1584,
+        1152,
+        432
+      ],
+      "material": "approved_earth"
+    },
+    {
+      "id": "GROUND_01",
+      "rect": [
+        1152,
+        1656,
+        144,
+        360
+      ],
+      "material": "approved_earth"
+    },
+    {
+      "id": "GROUND_02",
+      "rect": [
+        1296,
+        1728,
+        2448,
+        288
+      ],
+      "material": "approved_earth"
+    },
+    {
+      "id": "GROUND_03",
+      "rect": [
+        3744,
+        1656,
+        144,
+        360
+      ],
+      "material": "approved_earth"
+    },
+    {
+      "id": "GROUND_04",
+      "rect": [
+        3888,
+        1512,
+        3024,
+        504
+      ],
+      "material": "approved_earth"
+    },
+    {
+      "id": "GROUND_05",
+      "rect": [
+        6912,
+        1512,
+        144,
+        504
+      ],
+      "material": "approved_earth"
+    },
+    {
+      "id": "GROUND_06",
+      "rect": [
+        7056,
+        1440,
+        1440,
+        576
+      ],
+      "material": "approved_earth"
+    },
+    {
+      "id": "GROUND_07",
+      "rect": [
+        8496,
+        1512,
+        144,
+        504
+      ],
+      "material": "approved_earth"
+    },
+    {
+      "id": "GROUND_08",
+      "rect": [
+        8640,
+        1584,
+        144,
+        432
+      ],
+      "material": "approved_earth"
+    },
+    {
+      "id": "GROUND_09",
+      "rect": [
+        8784,
+        1584,
+        2448,
+        432
+      ],
+      "material": "approved_earth"
+    },
+    {
+      "id": "GROUND_10",
+      "rect": [
+        11232,
+        1512,
+        144,
+        504
+      ],
+      "material": "approved_earth"
+    },
+    {
+      "id": "GROUND_11",
+      "rect": [
+        11376,
+        1440,
+        144,
+        576
+      ],
+      "material": "approved_earth"
+    },
+    {
+      "id": "GROUND_12",
+      "rect": [
+        11520,
+        1296,
+        1728,
+        720
+      ],
+      "material": "approved_earth"
+    }
+  ],
+  "oneWays": [
+    {
+      "id": "OV_A_top_0",
+      "x0": 3888,
+      "x1": 4032,
+      "y": 1440,
+      "thicknessPx": 6,
+      "allowDropThrough": false
+    },
+    {
+      "id": "OV_A_top_1",
+      "x0": 4032,
+      "x1": 4176,
+      "y": 1368,
+      "thicknessPx": 6,
+      "allowDropThrough": false
+    },
+    {
+      "id": "OV_A_top_2",
+      "x0": 4176,
+      "x1": 5328,
+      "y": 1296,
+      "thicknessPx": 6,
+      "allowDropThrough": false
+    },
+    {
+      "id": "OV_A_top_3",
+      "x0": 5328,
+      "x1": 5472,
+      "y": 1224,
+      "thicknessPx": 6,
+      "allowDropThrough": false
+    },
+    {
+      "id": "OV_A_top_4",
+      "x0": 5472,
+      "x1": 6624,
+      "y": 1224,
+      "thicknessPx": 6,
+      "allowDropThrough": false
+    },
+    {
+      "id": "OV_A_top_5",
+      "x0": 6624,
+      "x1": 6696,
+      "y": 1296,
+      "thicknessPx": 6,
+      "allowDropThrough": false
+    },
+    {
+      "id": "OV_A_top_6",
+      "x0": 6696,
+      "x1": 6840,
+      "y": 1368,
+      "thicknessPx": 6,
+      "allowDropThrough": false
+    },
+    {
+      "id": "OV_A_top_7",
+      "x0": 6840,
+      "x1": 6912,
+      "y": 1440,
+      "thicknessPx": 6,
+      "allowDropThrough": false
+    },
+    {
+      "id": "OV_B_top_0",
+      "x0": 8784,
+      "x1": 9000,
+      "y": 1512,
+      "thicknessPx": 6,
+      "allowDropThrough": false
+    },
+    {
+      "id": "OV_B_top_1",
+      "x0": 9000,
+      "x1": 9216,
+      "y": 1440,
+      "thicknessPx": 6,
+      "allowDropThrough": false
+    },
+    {
+      "id": "OV_B_top_2",
+      "x0": 9216,
+      "x1": 10656,
+      "y": 1296,
+      "thicknessPx": 6,
+      "allowDropThrough": false
+    },
+    {
+      "id": "OV_B_top_3",
+      "x0": 10656,
+      "x1": 10872,
+      "y": 1296,
+      "thicknessPx": 6,
+      "allowDropThrough": false
+    },
+    {
+      "id": "OV_B_top_4",
+      "x0": 10872,
+      "x1": 11088,
+      "y": 1368,
+      "thicknessPx": 6,
+      "allowDropThrough": false
+    },
+    {
+      "id": "OV_B_top_5",
+      "x0": 11088,
+      "x1": 11232,
+      "y": 1440,
+      "thicknessPx": 6,
+      "allowDropThrough": false
+    }
+  ],
+  "mergeCoplanarOneWays": true,
+  "water": null,
+  "cameraRect": [
+    0,
+    0,
+    13248,
+    2016
+  ],
+  "boundaries": {
+    "thicknessUnits": 0.5
+  },
+  "samples": [
+    {
+      "id": "SafeAnchor",
+      "feet": [
+        288,
+        1584
+      ]
+    },
+    {
+      "id": "east_arrival_candidate",
+      "feet": [
+        13104,
+        1296
+      ]
+    },
+    {
+      "id": "DS2_MushroomPatch",
+      "feet": [
+        3312,
+        1728
+      ]
+    },
+    {
+      "id": "DS4_ExitTrail",
+      "feet": [
+        5868,
+        1224
+      ]
+    },
+    {
+      "id": "review_start",
+      "feet": [
+        288,
+        1584
+      ]
+    },
+    {
+      "id": "OV_A_upper",
+      "feet": [
+        5868,
+        1224
+      ]
+    },
+    {
+      "id": "OV_A_lower",
+      "feet": [
+        5868,
+        1512
+      ]
+    },
+    {
+      "id": "OV_B_upper",
+      "feet": [
+        9888,
+        1296
+      ]
+    },
+    {
+      "id": "OV_B_lower",
+      "feet": [
+        9888,
+        1584
+      ]
+    },
+    {
+      "id": "surface_OV_A_top_0",
+      "feet": [
+        3960,
+        1440
+      ]
+    },
+    {
+      "id": "surface_OV_A_top_1",
+      "feet": [
+        4104,
+        1368
+      ]
+    },
+    {
+      "id": "surface_OV_A_top_2",
+      "feet": [
+        4752,
+        1296
+      ]
+    },
+    {
+      "id": "surface_OV_A_top_3",
+      "feet": [
+        5400,
+        1224
+      ]
+    },
+    {
+      "id": "surface_OV_A_top_4",
+      "feet": [
+        6048,
+        1224
+      ]
+    },
+    {
+      "id": "surface_OV_A_top_5",
+      "feet": [
+        6660,
+        1296
+      ]
+    },
+    {
+      "id": "surface_OV_A_top_6",
+      "feet": [
+        6768,
+        1368
+      ]
+    },
+    {
+      "id": "surface_OV_A_top_7",
+      "feet": [
+        6876,
+        1440
+      ]
+    },
+    {
+      "id": "surface_OV_B_top_0",
+      "feet": [
+        8892,
+        1512
+      ]
+    },
+    {
+      "id": "surface_OV_B_top_1",
+      "feet": [
+        9108,
+        1440
+      ]
+    },
+    {
+      "id": "surface_OV_B_top_2",
+      "feet": [
+        9936,
+        1296
+      ]
+    },
+    {
+      "id": "surface_OV_B_top_3",
+      "feet": [
+        10764,
+        1296
+      ]
+    },
+    {
+      "id": "surface_OV_B_top_4",
+      "feet": [
+        10980,
+        1368
+      ]
+    },
+    {
+      "id": "surface_OV_B_top_5",
+      "feet": [
+        11160,
+        1440
+      ]
+    },
+    {
+      "id": "surface_GROUND_00",
+      "feet": [
+        576,
+        1584
+      ]
+    },
+    {
+      "id": "surface_GROUND_01",
+      "feet": [
+        1224,
+        1656
+      ]
+    },
+    {
+      "id": "surface_GROUND_02",
+      "feet": [
+        2520,
+        1728
+      ]
+    },
+    {
+      "id": "surface_GROUND_03",
+      "feet": [
+        3816,
+        1656
+      ]
+    },
+    {
+      "id": "surface_GROUND_04",
+      "feet": [
+        5400,
+        1512
+      ]
+    },
+    {
+      "id": "surface_GROUND_05",
+      "feet": [
+        6984,
+        1512
+      ]
+    },
+    {
+      "id": "surface_GROUND_06",
+      "feet": [
+        7776,
+        1440
+      ]
+    },
+    {
+      "id": "surface_GROUND_07",
+      "feet": [
+        8568,
+        1512
+      ]
+    },
+    {
+      "id": "surface_GROUND_08",
+      "feet": [
+        8712,
+        1584
+      ]
+    },
+    {
+      "id": "surface_GROUND_09",
+      "feet": [
+        10008,
+        1584
+      ]
+    },
+    {
+      "id": "surface_GROUND_10",
+      "feet": [
+        11304,
+        1512
+      ]
+    },
+    {
+      "id": "surface_GROUND_11",
+      "feet": [
+        11448,
+        1440
+      ]
+    },
+    {
+      "id": "surface_GROUND_12",
+      "feet": [
+        12384,
+        1296
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "main_outbound",
+      "points": [
+        {
+          "x": 288,
+          "y": 1584
+        },
+        {
+          "x": 1104,
+          "y": 1584
+        },
+        {
+          "x": 1200,
+          "y": 1656
+        },
+        {
+          "x": 1248,
+          "y": 1656
+        },
+        {
+          "x": 1344,
+          "y": 1728
+        },
+        {
+          "x": 3696,
+          "y": 1728
+        },
+        {
+          "x": 3792,
+          "y": 1656
+        },
+        {
+          "x": 3840,
+          "y": 1656
+        },
+        {
+          "x": 3936,
+          "y": 1512
+        },
+        {
+          "x": 6864,
+          "y": 1512
+        },
+        {
+          "x": 6960,
+          "y": 1512
+        },
+        {
+          "x": 7008,
+          "y": 1512
+        },
+        {
+          "x": 7104,
+          "y": 1440
+        },
+        {
+          "x": 8448,
+          "y": 1440
+        },
+        {
+          "x": 8544,
+          "y": 1512
+        },
+        {
+          "x": 8592,
+          "y": 1512
+        },
+        {
+          "x": 8688,
+          "y": 1584
+        },
+        {
+          "x": 8736,
+          "y": 1584
+        },
+        {
+          "x": 8832,
+          "y": 1584
+        },
+        {
+          "x": 11184,
+          "y": 1584
+        },
+        {
+          "x": 11280,
+          "y": 1512
+        },
+        {
+          "x": 11328,
+          "y": 1512
+        },
+        {
+          "x": 11424,
+          "y": 1440
+        },
+        {
+          "x": 11472,
+          "y": 1440
+        },
+        {
+          "x": 11568,
+          "y": 1296
+        },
+        {
+          "x": 13104,
+          "y": 1296
+        }
+      ]
+    },
+    {
+      "id": "main_return",
+      "points": [
+        {
+          "x": 13104,
+          "y": 1296
+        },
+        {
+          "x": 11568,
+          "y": 1296
+        },
+        {
+          "x": 11472,
+          "y": 1440
+        },
+        {
+          "x": 11424,
+          "y": 1440
+        },
+        {
+          "x": 11328,
+          "y": 1512
+        },
+        {
+          "x": 11280,
+          "y": 1512
+        },
+        {
+          "x": 11184,
+          "y": 1584
+        },
+        {
+          "x": 8832,
+          "y": 1584
+        },
+        {
+          "x": 8736,
+          "y": 1584
+        },
+        {
+          "x": 8688,
+          "y": 1584
+        },
+        {
+          "x": 8592,
+          "y": 1512
+        },
+        {
+          "x": 8544,
+          "y": 1512
+        },
+        {
+          "x": 8448,
+          "y": 1440
+        },
+        {
+          "x": 7104,
+          "y": 1440
+        },
+        {
+          "x": 7008,
+          "y": 1512
+        },
+        {
+          "x": 6960,
+          "y": 1512
+        },
+        {
+          "x": 6864,
+          "y": 1512
+        },
+        {
+          "x": 3936,
+          "y": 1512
+        },
+        {
+          "x": 3840,
+          "y": 1656
+        },
+        {
+          "x": 3792,
+          "y": 1656
+        },
+        {
+          "x": 3696,
+          "y": 1728
+        },
+        {
+          "x": 1344,
+          "y": 1728
+        },
+        {
+          "x": 1248,
+          "y": 1656
+        },
+        {
+          "x": 1200,
+          "y": 1656
+        },
+        {
+          "x": 1104,
+          "y": 1584
+        },
+        {
+          "x": 288,
+          "y": 1584
+        }
+      ]
+    },
+    {
+      "id": "wolf_loop_A",
+      "points": [
+        {
+          "x": 3936,
+          "y": 1512
+        },
+        {
+          "x": 3936,
+          "y": 1440
+        },
+        {
+          "x": 3984,
+          "y": 1440
+        },
+        {
+          "x": 4080,
+          "y": 1368
+        },
+        {
+          "x": 4128,
+          "y": 1368
+        },
+        {
+          "x": 4224,
+          "y": 1296
+        },
+        {
+          "x": 5280,
+          "y": 1296
+        },
+        {
+          "x": 5376,
+          "y": 1224
+        },
+        {
+          "x": 5424,
+          "y": 1224
+        },
+        {
+          "x": 5520,
+          "y": 1224
+        },
+        {
+          "x": 6576,
+          "y": 1224
+        },
+        {
+          "x": 6672,
+          "y": 1296
+        },
+        {
+          "x": 6648,
+          "y": 1296
+        },
+        {
+          "x": 6744,
+          "y": 1368
+        },
+        {
+          "x": 6792,
+          "y": 1368
+        },
+        {
+          "x": 6888,
+          "y": 1440
+        },
+        {
+          "x": 6864,
+          "y": 1440
+        },
+        {
+          "x": 7008,
+          "y": 1512
+        },
+        {
+          "x": 6864,
+          "y": 1512
+        },
+        {
+          "x": 3936,
+          "y": 1512
+        }
+      ]
+    },
+    {
+      "id": "wolf_loop_B",
+      "points": [
+        {
+          "x": 8736,
+          "y": 1584
+        },
+        {
+          "x": 8832,
+          "y": 1512
+        },
+        {
+          "x": 8952,
+          "y": 1512
+        },
+        {
+          "x": 9048,
+          "y": 1440
+        },
+        {
+          "x": 9168,
+          "y": 1440
+        },
+        {
+          "x": 9264,
+          "y": 1296
+        },
+        {
+          "x": 10608,
+          "y": 1296
+        },
+        {
+          "x": 10704,
+          "y": 1296
+        },
+        {
+          "x": 10824,
+          "y": 1296
+        },
+        {
+          "x": 10920,
+          "y": 1368
+        },
+        {
+          "x": 11040,
+          "y": 1368
+        },
+        {
+          "x": 11136,
+          "y": 1440
+        },
+        {
+          "x": 11184,
+          "y": 1440
+        },
+        {
+          "x": 11280,
+          "y": 1512
+        },
+        {
+          "x": 11328,
+          "y": 1512
+        },
+        {
+          "x": 11424,
+          "y": 1440
+        },
+        {
+          "x": 11472,
+          "y": 1440
+        },
+        {
+          "x": 11568,
+          "y": 1296
+        }
+      ]
+    }
+  ],
+  "runtimeStatus": "REVIEW_PENDING",
+  "limitations": [
+    "Approved creek is decorative visual-only, behind the bank; no swim trigger or mechanic is invented.",
+    "No production actor, spawn, quest or portal binding."
+  ]
+}

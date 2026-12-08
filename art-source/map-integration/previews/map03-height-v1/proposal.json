@@ -1,0 +1,33 @@
+{
+  "id": "map03-height-v1",
+  "status": "REVIEW_PENDING",
+  "base": "suong-hoa-nguyen-approved-v1",
+  "surface_delta_y_px": {
+    "OV_A_top_1": 72,
+    "OV_A_top_2": 72,
+    "OV_A_top_3": 72,
+    "OV_A_top_4": 144,
+    "OV_A_top_5": 72,
+    "OV_B_top_1": 72,
+    "OV_B_top_3": 72
+  },
+  "route_roles": {
+    "main_outbound": "quest_main",
+    "main_return": "quest_main",
+    "wolf_loop_A": "combat_access",
+    "wolf_loop_B": "combat_access"
+  },
+  "actor_profiles": {
+    "player": {
+      "heightPx": 129.6,
+      "widthPx": 62.4,
+      "headroomPx": 0
+    },
+    "mob": {
+      "heightPx": 93,
+      "widthPx": 150,
+      "headroomPx": 36
+    }
+  },
+  "policy": "No change to approved package or production NSO004. Whole modules translate; no scaling or recolor."
+}

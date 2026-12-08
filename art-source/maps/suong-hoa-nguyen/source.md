@@ -71,3 +71,16 @@ MapId slug là preview binding, chưa production enum.
 Body proxy0,62×1,45u; sword1,2u/S1 1,7u, bow6,5u là baseline kiểm sơ bộ. Runtime
 Jump/Fall, camera, LoS/aim, đứng đánh miễn phí, pursuit/return, combat, respawn,
 quest/drop/pickup, online contention **PENDING_NOT_IMPORTED**. Chưa Unity, commit/push.
+
+
+## Height V1 — approved-v2
+
+Người dùng duyệt Height V1 ngày 2026-12-08. Bảy mặt đứng hạ 72–144px,
+retile cột đất trên bằng module cũ; dịch nguyên cây/props/marker theo anchor.
+Không scale/recolor, giữ ground, hai overlap và module PNG. Panorama khớp byte
+với preview; cả bốn phase của reference/environment khớp hash RGBA đã duyệt.
+`approvals/` giữ approval/layout/scene v1 nguyên byte và height change record.
+
+18 marker trong nguồn là actor QA artwork. Runtime dùng 14 Nấm +11 Sói với
+spatial binding trong `art-source/map-integration/exports/suong-hoa-nguyen/`;
+không thay số lượng hoặc định nghĩa gameplay bằng proposal artwork.
