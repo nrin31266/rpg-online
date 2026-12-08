@@ -35,3 +35,12 @@ art-source/map-integration/exports/suong-hoa-nguyen/reference.json
 art-source/map-integration/previews/map03-height-v1/exports/assembly.json
 art-source/map-integration/previews/map03-height-v1/exports/reference.json
 apps/client-unity/Assets/Gameplay/Scenes/Review/Map03HeightPreview.unity
+
+# Map04 approved module tapes and accepted Height V1 provenance.
+art-source/map-integration/exports/truc-anh-lam/assembly.json
+art-source/map-integration/exports/truc-anh-lam/reference.json
+art-source/map-integration/previews/map04-height-v1/exports/assembly.json
+art-source/map-integration/previews/map04-height-v1/exports/reference.json
+apps/client-unity/Assets/Gameplay/Scenes/Review/Map04HeightPreview.unity
+art-source/map-integration/previews/map04-height-v1/layout.json
+art-source/maps/truc-anh-lam/approvals/layout-v1.json

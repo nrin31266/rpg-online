@@ -60,3 +60,12 @@ On2026-12-08 the user authorized reuse of BASELINE-UI-001 for the Map03
 checkpoint only if the full-suite failure matches the same sprite-identity
 assertion and no new regression is observed. This is not a skip, suppression,
 or a change to the UI/testcase. Other failures remain blocking.
+
+## Map04 checkpoint follow-up
+
+On2026-12-09 the user approved Map04 in CombatArena and authorized reuse of
+BASELINE-UI-001 only for the same already-verified sprite-identity timing
+assertion. A full PlayMode run is required for the checkpoint. This does not
+permit ignoring other failures, changing waits/assertions, modifying UI/equipment
+or treating an excepted failure as a pass. See MAP04_CHECKPOINT.md for the actual
+full-suite outcome; no suppression is added to the test runner or CI.

@@ -6,8 +6,9 @@ shared camera refinement. The user played the main scene and approved this scope
 on 2026-12-07. This is local Unity integration approval, not online/production
 completion. Map02 Height V1 is now `thanh-truc-vien-approved-v2` and is integrated
 into CombatArena and was explicitly user-approved on2026-12-07. Map03 Height V1 is now `suong-hoa-nguyen-approved-v2` and its 25 original
-gameplay actors are bound in CombatArena for acceptance. Map04–08 artwork
-remains approved; those five zones still use their existing NSO sources.
+gameplay actors are approved in CombatArena. Map04 `truc-anh-lam-approved-v2`,
+its24 original actors and Q11 prop were user-approved on2026-12-09. Maps05–08
+retain their existing NSO sources; no Map05 integration work has started.
 
 The phase sections below preserve workflow history. Their review-only scenes
 and export provenance are not additional production maps. Current production
@@ -26,7 +27,7 @@ the baseline and 58/58 on Map01. The unchanged inventory preview testcase also
 reproduced a phase-sensitive standalone failure on both; the user-approved
 exception does not modify or suppress tests.
 
-This tooling is separate from the locked approved packages. Map01–03 are selected in the production `zones` list. The Map01 adapter executes the
+This tooling is separate from the locked approved packages. Map01–04 are selected in the production `zones` list. The Map01 adapter executes the
 existing `van-khe-thon/build.render()` in
 memory and traces the actual Pillow operation graph. It does not maintain a
 second layout or read a panorama as an image source.
@@ -398,3 +399,13 @@ keyboard, service/motor fixtures and natural quest progression are distinct
 evidence. Map03 remains REVIEW_PENDING for gameplay acceptance; no commit/push
 is authorized in this phase. The CI preflight above applies to all new resolved
 tapes and review scenes, including files not yet tracked by Git.
+
+## Map04 approved Height V1
+
+Map04 now selects `truc-anh-lam-approved-v2` under `mock_trucanhlam`; Maps01–04
+use approved modules, Maps05–08/Sandbox retain NSO. The existing shared builder
+and spatial binder retain 24 original actors and the real Q11 SealPlacement_1.
+See [Map04 integration](MAP04_INTEGRATION.md) for commands, approval history,
+clearance evidence, fixture boundaries and remaining gameplay acceptance.
+The frozen Map04 helper remains byte-identical for Map05–07 consumers; its
+approval-v2 adapter is separate. Do not reapply the accepted Height V1 delta.

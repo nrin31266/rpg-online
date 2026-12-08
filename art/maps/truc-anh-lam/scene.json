@@ -1,6 +1,6 @@
 {
   "id": "truc-anh-lam",
-  "status": "REVIEW_PENDING",
+  "status": "APPROVED_ARTWORK",
   "asset_catalog": {
     "bamboo_tall": {
       "path": "art/maps/truc-anh-lam/sprites/bamboo_tall.png",
@@ -2287,7 +2287,7 @@
       "asset": "root_mantle_b",
       "xy_px": [
         12312,
-        1920
+        1848
       ]
     },
     {
@@ -2401,56 +2401,56 @@
       "asset": "overlap_shade_0",
       "xy_px": [
         4104,
-        1800
+        1872
       ]
     },
     {
       "asset": "overlap_shade_0",
       "xy_px": [
         4176,
-        1800
+        1872
       ]
     },
     {
       "asset": "overlap_shade_0",
       "xy_px": [
         4248,
-        1800
+        1872
       ]
     },
     {
       "asset": "overlap_shade_0",
       "xy_px": [
         4320,
-        1584
+        1728
       ]
     },
     {
       "asset": "overlap_shade_0",
       "xy_px": [
         4392,
-        1584
+        1728
       ]
     },
     {
       "asset": "overlap_shade_0",
       "xy_px": [
         4464,
-        1440
+        1584
       ]
     },
     {
       "asset": "overlap_shade_0",
       "xy_px": [
         4536,
-        1440
+        1584
       ]
     },
     {
       "asset": "overlap_shade_0",
       "xy_px": [
         4608,
-        1440
+        1584
       ]
     },
     {
@@ -2590,21 +2590,21 @@
       "asset": "overlap_shade_0",
       "xy_px": [
         6048,
-        1440
+        1512
       ]
     },
     {
       "asset": "overlap_shade_0",
       "xy_px": [
         6120,
-        1440
+        1512
       ]
     },
     {
       "asset": "overlap_shade_0",
       "xy_px": [
         6192,
-        1440
+        1512
       ]
     },
     {
@@ -3136,42 +3136,42 @@
       "asset": "overlap_shade_0",
       "xy_px": [
         12384,
-        1944
+        1872
       ]
     },
     {
       "asset": "overlap_shade_0",
       "xy_px": [
         12456,
-        1944
+        1872
       ]
     },
     {
       "asset": "overlap_shade_1",
       "xy_px": [
         12528,
-        1944
+        1872
       ]
     },
     {
       "asset": "overlap_shade_0",
       "xy_px": [
         12600,
-        2016
+        1944
       ]
     },
     {
       "asset": "overlap_shade_0",
       "xy_px": [
         12672,
-        2016
+        1944
       ]
     },
     {
       "asset": "overlap_shade_0",
       "xy_px": [
         12744,
-        2016
+        1944
       ]
     },
     {
@@ -4440,7 +4440,7 @@
       "asset": "overlap_lip_1",
       "xy_px": [
         12384,
-        2088
+        2016
       ],
       "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
     },
@@ -4448,7 +4448,7 @@
       "asset": "overlap_lip_2",
       "xy_px": [
         12456,
-        2088
+        2016
       ],
       "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
     },
@@ -4456,7 +4456,7 @@
       "asset": "overlap_lip_0",
       "xy_px": [
         12528,
-        2088
+        2016
       ],
       "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
     },
@@ -4464,7 +4464,7 @@
       "asset": "overlap_lip_1",
       "xy_px": [
         12600,
-        2088
+        2016
       ],
       "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
     },
@@ -4472,7 +4472,7 @@
       "asset": "overlap_lip_2",
       "xy_px": [
         12672,
-        2088
+        2016
       ],
       "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
     },
@@ -4480,7 +4480,7 @@
       "asset": "overlap_lip_0",
       "xy_px": [
         12744,
-        2088
+        2016
       ],
       "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
     },
@@ -5162,5 +5162,6 @@
     "bamboo": "culm node underside and short weathered highlights; silhouette/camera anchors retained",
     "seal": "interior stone weathering and basal moss; no new glyph/effect/objective",
     "runtime": "PENDING; static artwork checks do not prove movement, combat, camera or AI"
-  }
+  },
+  "version": "truc-anh-lam-approved-v2"
 }

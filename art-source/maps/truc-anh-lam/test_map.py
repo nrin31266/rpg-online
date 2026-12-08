@@ -4,7 +4,7 @@ from pathlib import Path
 from unittest import mock
 from collections import Counter
 from PIL import Image,ImageChops,ImageOps
-import renderer as r
+import renderer_v2 as r
 import build
 
 class BambooForestReview(unittest.TestCase):
@@ -86,7 +86,7 @@ class BambooForestReview(unittest.TestCase):
         for name,points in self.d['routes'].items():
             for p in points:self.assertTrue(r.supports(self.d,p) and r.clear(self.d,p),(name,p))
             self.assertGreaterEqual(len(points),3)
-        self.assertTrue(all('PENDING' in e['status'] or 'pending' in e['status'] for e in self.d['route_links']))
+        self.assertTrue(all(e['action'] in ['walk','jump','fall'] and e['reverse_action'] in ['walk','jump','fall'] for e in self.d['route_links']))
         for q in self.d['structural_surfaces']:self.assertTrue(q['collision']['allow_dropthrough'])
     def test_cell_coverage_and_no_missing_body(self):
         W,H=self.d['dimensions']['native_px']

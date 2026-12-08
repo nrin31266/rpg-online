@@ -1,18 +1,18 @@
 {
-  "version": "truc-anh-lam-approved-v1",
+  "version": "truc-anh-lam-approved-v2",
   "status": "APPROVED_ARTWORK",
   "reviewer": "Người dùng",
-  "approved_date": "2026-11-28",
-  "approved_from": "CORRECTION / P02 mass + face detail",
+  "approved_date": "2026-12-08",
+  "approved_from": "map04-height-v1",
   "dimensions_px": [
     20160,
     2592
   ],
   "ppu": 96,
-  "layout_sha256": "700c4f6f1df3fa69f76fff018a69da0e951b14c49a94c86c681fe0aebb3fd16c",
-  "scene_sha256": "50b4d55799e6ce8d75f0fa76b0e14d454c184d7cd86e379ea8922bae33948afd",
-  "panorama_sha256": "692e8770ddacddd43e5778c66222cc2aece97bb266f52aaead46b96ff70c75a0",
-  "panorama_rgba_sha256": "e736b763882ab7e3b9db57df262096bcfb5dbdacf49a883caf4660bfb98bf428",
+  "layout_sha256": "13a0cb5f75b69a84f87db62acd739c9ab515ea01079c3b4d61ef944b4d812b6c",
+  "scene_sha256": "2e883b263819960f8b7ea51fbb00806d408b17387a90abd257c277d74b10ddc6",
+  "panorama_sha256": "01bfbb160a75c3c6ab2035bb3877dc37effe6ae0d50fd3596f615649e363cb36",
+  "panorama_rgba_sha256": "dd7075a44ef5038b0c5fd826a4bbe3fe0c6be7dfb5d1ea0d92ce693c385e7aca",
   "artwork_records": {
     "cliff_wall": {
       "path": "art/maps/truc-anh-lam/sprites/cliff_wall.png",
@@ -333,8 +333,11 @@
     }
   },
   "raw_recipe_administration": "layout/scene status and polish_version remain frozen historical values to preserve exact source bytes. This approval and manifest own current artwork status. Collision/routes/runtime remain PROPOSAL/PENDING.",
-  "runtime": "PENDING_NOT_IMPORTED",
+  "runtime": "LOCAL_COMBATARENA_REVIEW_PENDING",
   "input_sha256": {
+    "art-source/maps/approved-inputs/player/heads/h01-idle.png": "7e3fe24f4077785b5fcd666eb22efd3a09d123ae12bc8450496a8f7f2a375ab4",
+    "art-source/maps/approved-inputs/player/vo-phuc/atlas.json": "3c89794d16488aad87645ace835af4512f652027ca4d03ad3c30d779801e50ec",
+    "art-source/maps/approved-inputs/player/vo-phuc/body-atlas.png": "80d31f2a8b4e897ac5023b8bbb4f83f770f553b11754dc7fdae798209379dc13",
     "art-source/maps/thanh-truc-vien/renderer.py": "382585ab94347ebbf0ff39a7c410364359ee85f80491598a9c58dd6e90dba000",
     "art-source/maps/truc-anh-lam/rock-mass/cliff_bands.png": "ec63e188d1768b5f9b6318a34de721bdb2805b425b9ceedd1edac22e494dde29",
     "art-source/maps/truc-anh-lam/rock-mass/cliff_wall.png": "5d50501f4c371cc299bf4bcbc5877485e25ee2bb85c99af12811ba9192276c5b",
@@ -343,9 +346,6 @@
     "art-source/maps/truc-anh-lam/rock-mass/rock_face.png": "b5c6ec9ba61c252670216575a15bee3780be407c61cc6cd0f3230d67d2a707a0",
     "art-source/maps/van-khe-thon/draw.py": "1cedf157f40beebda6a88428e386945cbe80f5eb03eefa065fb7c500cde99029",
     "art-source/maps/van-khe-thon/renderer.py": "b9b35771bc62f7451e756d81e99f97b615ed930f9689782477d8a31f6b7df8fc",
-    "art-source/maps/approved-inputs/player/heads/h01-idle.png": "7e3fe24f4077785b5fcd666eb22efd3a09d123ae12bc8450496a8f7f2a375ab4",
-    "art-source/maps/approved-inputs/player/vo-phuc/atlas.json": "3c89794d16488aad87645ace835af4512f652027ca4d03ad3c30d779801e50ec",
-    "art-source/maps/approved-inputs/player/vo-phuc/body-atlas.png": "80d31f2a8b4e897ac5023b8bbb4f83f770f553b11754dc7fdae798209379dc13",
     "art/maps/forest-bridge-stream-01/modules/deck/deck_left.png": "93580f22cd0b43955d80ebb88ff25c7e5501eacd5dd3294cd785248fe7a146d8",
     "art/maps/forest-bridge-stream-01/modules/deck/deck_repeat.png": "b9f69cf978dc0199d14ba1fc98d22f765e34a98e8fd8c763df8551d4fe996a73",
     "art/maps/forest-bridge-stream-01/modules/deck/deck_right.png": "7d03360b8ee6753f6f9e739a9ee33d225b3240d9b9334a1e8e48952be2f902be",
@@ -467,42 +467,46 @@
     "art/maps/truc-anh-lam/sprites/overlap_lip_0.png": "f2c352425ef79ab06d5016d31cc43938599c7e314f1fe198cc4acb8aa09f3f9f",
     "art/maps/truc-anh-lam/sprites/overlap_lip_1.png": "f2da60842e5f15f36d200fcb12ae5b5ff5d8efb38b7bad137cd5f7cc789c4602",
     "art/maps/truc-anh-lam/sprites/overlap_lip_2.png": "d0ebc1cf7b7ed5d0d8b9dfa40242526e1b6ba0408b1c89ec80c7314b54a33f3f",
-    "art/maps/truc-anh-lam/review/panorama.png": "692e8770ddacddd43e5778c66222cc2aece97bb266f52aaead46b96ff70c75a0",
-    "art/maps/truc-anh-lam/review/terrain-only.png": "19a965ed7eeb31e0e6fb2b17c5385340cec9b2f114427e84e5a1200be23f576e",
-    "art/maps/truc-anh-lam/review/overview.png": "e469a272b83ab2da32f4c9c8d91db5c72ba9820538c1840c06359419a0217884",
-    "art/maps/truc-anh-lam/review/bridge-routes.png": "13691bf57cbef49f444496b903e3a2b93daa6365938bf4e2b32734cfaf64a920",
-    "art/maps/truc-anh-lam/review/gameplay-west.png": "b498977a3f3d3353e0d7b9c2b11219873ef285c7f03fc0b0c7ac3864bbc347f0",
-    "art/maps/truc-anh-lam/review/gameplay-center.png": "efd45703ab24eb6f4cf33b9bc13c93054d4f94f14a9a85442aceb052d34f47e5",
+    "art/maps/truc-anh-lam/review/panorama.png": "01bfbb160a75c3c6ab2035bb3877dc37effe6ae0d50fd3596f615649e363cb36",
+    "art/maps/truc-anh-lam/review/terrain-only.png": "299582090265fa14714fc11e63f77c1313032c28e0e576ba7a5dc04f865aa114",
+    "art/maps/truc-anh-lam/review/overview.png": "bf9c98f9aac9b269ddce95bf393d5c91c285df2dd1ad508a4e08b0d577954b7c",
+    "art/maps/truc-anh-lam/review/bridge-routes.png": "3fa6c3d701866cc6627aa697bb46b91cbd022c8f78d00cb455c6f66a09f72bcb",
+    "art/maps/truc-anh-lam/review/gameplay-west.png": "15b427a59dadf838673b6d650eaf973a1056c22a567430309b5e22cfb5ffcaca",
+    "art/maps/truc-anh-lam/review/gameplay-center.png": "454377015e93b3cb574caa0231fc2629c617f9c32787756471cc7da3e22f893e",
     "art/maps/truc-anh-lam/review/gameplay-east.png": "78988cec42ef41256e8f0a62b46be886c78ea8e9fbff0df6f761e89b0f579f1b",
     "art/maps/truc-anh-lam/review/gameplay-zone-entry.png": "7f50f967656a0382b9d4d134ee8ebcc146b82d3edf83b10c395f8abf205bcab0",
     "art/maps/truc-anh-lam/review/gameplay-zone-stream.png": "51c58d7e5b4dba8adde22e2139a7c24dbb982072b92b6d0518c9289d01b07a82",
-    "art/maps/truc-anh-lam/review/gameplay-zone-west.png": "02f59e68278686c792fce5e3fcb134581f2184038ddefe513a449a168244296d",
-    "art/maps/truc-anh-lam/review/gameplay-zone-seal.png": "532886022551cd099622e70fe87a4aa529158fef6e2924be43c122187203549a",
+    "art/maps/truc-anh-lam/review/gameplay-zone-west.png": "9922f405f3a8c12bc71a97fe4969d480aba4d054a6d9af47a2fef149d67478fd",
+    "art/maps/truc-anh-lam/review/gameplay-zone-seal.png": "ede4c3dea740136b7081db6ae30fadbd43b91f7326ac5c0c437579676b24b641",
     "art/maps/truc-anh-lam/review/gameplay-zone-east.png": "05b7670fb4c26de6f43a101efb3f95dd074e4c33e9d3ed1bde92d4d7ebfb7b73",
     "art/maps/truc-anh-lam/review/gameplay-zone-exit.png": "31e96f0684fee6b9c464cf68168e6dd04087ab73d9b4eb40853405e75943f931",
     "art/maps/truc-anh-lam/review/closeup-entry.png": "855f1a02969c1ae22fd4d8f1688e678cd516a206ee7edad6006a32cbd1d9b748",
-    "art/maps/truc-anh-lam/review/closeup-wolf-trail.png": "3ac56381443ceb574da715922a98d3d70c82c3b5dba4b981aef205c886270d6d",
+    "art/maps/truc-anh-lam/review/closeup-wolf-trail.png": "780b8110aa1e7507bca60e1ac8c36a9955f5016f66839b5fb00c90a0f80de3fa",
     "art/maps/truc-anh-lam/review/closeup-stream.png": "cbc86c73a76466bd025637dbe4580fff8b7e7d072456c667f0a457f34da08d06",
-    "art/maps/truc-anh-lam/review/closeup-armored-west.png": "1691798720f600387372bbfb7aec91fbf359c76e8907669c31dff95da43f82bd",
-    "art/maps/truc-anh-lam/review/closeup-seal.png": "7a529a42d816201fdf8359c24ae9b88f623344bab2d6586797b75198f02e35ce",
-    "art/maps/truc-anh-lam/review/closeup-deep-forest.png": "7b9329d6fa31ceeef93361fa1318bbdbbbfcb372401896f0cd9a6a9764b618e6",
-    "art/maps/truc-anh-lam/review/closeup-bridge-west.png": "decba0ce7f73892709406f6b2e5744a80b323738d00b715c9bf495d91980a399",
-    "art/maps/truc-anh-lam/review/closeup-bridge-seal.png": "d54e612c90f544a8e738aa35a8f30d2cda2b6ebe778dcd00c9044ceaf8fe125c",
+    "art/maps/truc-anh-lam/review/closeup-armored-west.png": "f1bf3182a89adfad268b089a09bed1f0cde7c1c3fdfa29fc592f61d047440b58",
+    "art/maps/truc-anh-lam/review/closeup-seal.png": "a5fb5b3c67aa41ae56a94efc1029dc5446f5081e61cd5c41a05528b98a24c0b7",
+    "art/maps/truc-anh-lam/review/closeup-deep-forest.png": "da227e0c9cf4b83a0146f0a4216e7417224a85ca29936bf85badfb4322e1f3d4",
+    "art/maps/truc-anh-lam/review/closeup-bridge-west.png": "3f347eef61890059c284ff04e41c80bd5c63191ceb4aa2fa4144cb51505181ae",
+    "art/maps/truc-anh-lam/review/closeup-bridge-seal.png": "e3f8efe9f58adce798a45aa20e6146545c6f657787c53d2308b68560cf7d016c",
     "art/maps/truc-anh-lam/review/closeup-east-overlap.png": "62ba5db341e032931d644c2299f97f92dbaa611a2d744fb78dd352b3d75a76f3",
     "art/maps/truc-anh-lam/review/closeup-landmark.png": "7e5d8b0c4ff023288e01e60ad00843ced0982eb6f42f7f727534cd242285538e",
     "art/maps/truc-anh-lam/review/closeup-cliff-exit.png": "026b26f3a6f8291beac34e9a43250a1c02c3a87f3194edf240981ff73ef8e0eb",
     "art/maps/truc-anh-lam/review/closeup-bridge-east.png": "849a7f8fdd3b47e9cdf91632e44ceb6ed5a5a7b1b81463741e47f81584f58808",
-    "art/maps/truc-anh-lam/review/overlap-h01.png": "74f755c1faa37e730b62d26c610aa7ec7049fea93689e3cdcb257526b079065a",
-    "art/maps/truc-anh-lam/review/qa-surfaces-collision-routes.png": "bce66f8cc85a362a90a79a8d071d94a075721ebc2574e8549dac73b51cc5bf27",
-    "art/maps/truc-anh-lam/review/qa-mob-spawns.png": "1fa17e4b271344605d6d056d02568edfe4a1dbea8333c30a80882826e9b82195",
+    "art/maps/truc-anh-lam/review/overlap-h01.png": "c65931246d1576e6040c1811ff005a78270f0d0f42407940c390ecb9dc03b33d",
+    "art/maps/truc-anh-lam/review/qa-surfaces-collision-routes.png": "8e72c96910ca3c8ecd95e49f0428275c5ae35aa655d153704622b6f7b0312e59",
+    "art/maps/truc-anh-lam/review/qa-mob-spawns.png": "8be09c6367e9bbf36349e209994869e9907d3e8d2a5cbc751869f244a637749b",
     "art/maps/truc-anh-lam/review/modules-sheet.png": "b5559ace5994bf9f6fe8316c18448e8edb5669789e25a31fe909ad40a4bc7932",
     "art/maps/truc-anh-lam/review/stream-flow.gif": "52a5448e74669e893776fdcd02e726fdd91338cb5cdae32499200998a1b50dfb",
-    "art/maps/truc-anh-lam/review/qa-rock-correction.png": "8f298f5ae7d32f3c4cd27d15611fa87f42081c1c6a5f734031787e7b26bd1a44"
+    "art/maps/truc-anh-lam/review/qa-rock-correction.png": "5b6864fd61b7d904c27655f1ac9a181d0be2ea40c8c4222752378359663595cc"
   },
   "overlap_layer_sha256": {
-    "OV_A_upper": "94e984ab1e01e88a9ce8eaeeb5654ba9215ffb84096a78272250a6a7d33d8c05",
+    "ground": "d4d2651e94a6c6af72ffe10c8600d591cea43df9d189f9df48438b6b4f2a3156",
+    "OV_A_upper": "e893f1830a52c0f430989bb8e89fe677f0670fb063c0ce9cc660c59df0ce7633",
+    "OV_A_lower": "7caf2f8dd2d459e6e2fa1d88576c14ccd8f6d798e976fdfd477666d0a28236dd",
     "OV_B_upper": "e9f2be2355699d63828b76e8998e9bfb7cf4523477fae62c57eea05da8a9c504",
-    "OV_C_upper": "44329b7ff75ebf40f7b630e900d7a15e5879705d72bd3980a994b959fa067973"
+    "OV_B_lower": "e5f164840f46bf56f3622999495d0bdf60f84f07eb92d35932d353944625f409",
+    "OV_C_upper": "44329b7ff75ebf40f7b630e900d7a15e5879705d72bd3980a994b959fa067973",
+    "OV_C_lower": "aa14134e13dc69ea42b349c25fd9cf842eb185bc1b1d0b5a8ffb033534d99d8a"
   },
   "layer_origins": {
     "ground": [
@@ -511,7 +515,7 @@
     ],
     "OV_A_upper": [
       3456,
-      1440
+      1512
     ],
     "OV_A_lower": [
       3456,
@@ -543,7 +547,7 @@
         1296,
         864
       ],
-      "sha256": "38c3c3fe083abd811916a3b970491270a51f2eb7ef5baf71bf6eb8ec51daeea8"
+      "sha256": "8d68db2fe69f389b90e78ef6b0cfef7273a55ee1e564b659f6c90af2a2153975"
     },
     {
       "id": "central-bridge",
@@ -553,7 +557,7 @@
         1296,
         864
       ],
-      "sha256": "6de6fdfad60c4632a12aec7e2c13035102719f8a4fe3ee9621264ee61c3a8ce7"
+      "sha256": "b887128b162cc44b485414a253cb9d4fdfccbfc218db039c3ab26f67d0983884"
     },
     {
       "id": "east-moss",
@@ -565,5 +569,29 @@
       ],
       "sha256": "3faea1e005b74b96f587b651da7d6e72332702c867b14bf59f24a38d0d23db3d"
     }
-  ]
+  ],
+  "scope": "Exactly accepted Height V1; unchanged module pixels; 24 gameplay actors are separate spatial bindings, not 22 artwork QA actors.",
+  "history_sha256": {
+    "art-source/maps/truc-anh-lam/approvals/truc-anh-lam-approved-v1.json": "212f7214af74609008abb85540b3426be97e54982fdeb5b4003d2d93ac759db8",
+    "art-source/maps/truc-anh-lam/approvals/layout-v1.json": "700c4f6f1df3fa69f76fff018a69da0e951b14c49a94c86c681fe0aebb3fd16c",
+    "art-source/maps/truc-anh-lam/approvals/scene-v1.json": "50b4d55799e6ce8d75f0fa76b0e14d454c184d7cd86e379ea8922bae33948afd"
+  },
+  "accepted_height_preview": {
+    "id": "map04-height-v1",
+    "panorama_sha256": "01bfbb160a75c3c6ab2035bb3877dc37effe6ae0d50fd3596f615649e363cb36",
+    "phase_rgba_sha256": {
+      "assembly": [
+        "0a3cda046cf6188408abc47a5f028cd33baa0f9d21dec770d7ed8e8458c99149",
+        "368550bb31847e7d08613d6b10a80115a0261a2d548ed0eacf23f9290172576a",
+        "b9cce50e9e1ba048c5433399db43614cc3640b6628ad1cbb86ec244ff55eb4a7",
+        "a9dca8ef286be91c26ce67b7dd2ced88725f88903a65d1eed4373a68fee54739"
+      ],
+      "reference": [
+        "dd7075a44ef5038b0c5fd826a4bbe3fe0c6be7dfb5d1ea0d92ce693c385e7aca",
+        "76e567c5a9efba604cb5fa80f1b90dc4aeee1ce88af6d14f9469e7eac834fd8b",
+        "adcfdbfe98511398125c64e8790da0b894eaf8be2c5126f493db1c2a94e35c6e",
+        "af9d2c841045e476826b307fac6601e4019a69d988891530ee0f3312c1f5555f"
+      ]
+    }
+  }
 }

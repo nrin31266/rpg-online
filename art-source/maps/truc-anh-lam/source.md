@@ -1,7 +1,7 @@
 # Source master — Trúc Ảnh Lâm
 
-Revision: **truc-anh-lam-approved-v1**, **APPROVED_ARTWORK**. Người duyệt: người dùng.
-Ngày chốt: 2026-11-28. Tác giả/chỉnh: Codex theo yêu cầu người dùng.
+Revision: **truc-anh-lam-approved-v2**, **APPROVED_ARTWORK**. Người duyệt: người dùng.
+Ngày duyệt Height V1: 2026-12-08. Lịch sử approved-v1 (2026-11-28) ở `approvals/`. Tác giả/chỉnh: Codex theo yêu cầu người dùng.
 Công cụ: Python3.12.3 / Pillow10.2.0; polygon/line và compositing module Huyền Lộ.
 Không AI/PixelLab, random noise, resample blur hoặc pixel NSO trong cảnh.
 
@@ -25,8 +25,8 @@ rêu có chủ đích, clip vào mặt cũ; giữ alpha/hình khối nguồn. Ph
 lớp đá ngang/nghiêng, đá khối và đá vụn. Logic correction hợp nhất trực tiếp trong
 `draw_modules.py`; đã xóa generator đá tròn và compositor lịch sử. Renderer giữ
 material-mask erode9px/bảo vệ47px sát mặt đứng, contact gỗ và thứ tự compositing.
-Năm metadata ảnh đá cuối chuyển từ sidecar vào `approval.json`; scene/layout không
-đổi byte. Chỉ hash/bbox năm record khác catalog lịch sử; path/size/anchor/collision giữ nguyên.
+Trong lần chốt v1, năm metadata ảnh đá cuối chuyển từ sidecar vào `approval.json`; scene/layout v1 không
+đổi byte. Bản v2 dùng cao độ Height V1 đã duyệt; bản recipe v1 được giữ trong `approvals/`. Chỉ hash/bbox năm record khác catalog lịch sử; path/size/anchor/collision giữ nguyên.
 
 Toàn bộ PNG/GIF chính thức giữ nguyên byte trước/sau cleanup; panorama kiểm thêm
 hash RGBA. Một số nhãn review cũ có chữ REVIEW_PENDING được giữ để không đổi pixel;
@@ -104,3 +104,5 @@ Các file bị xóa (path tương đối từ root repository):
 - `art/maps/truc-anh-lam/review/rocks-before-after-polish03.png`
 - `art/maps/truc-anh-lam/review/rocks-polish02-polish03-final.png`
 - `art/maps/truc-anh-lam/rock-application.json`
+
+`renderer.py` giữ nguyên byte vì Map05–07 khóa helper này. `renderer_v2.py` là adapter approval Height V1 hiện hành, dùng lại recipe trên một module riêng; không thay shared helper cho map khác.

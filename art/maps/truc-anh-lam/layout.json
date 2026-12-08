@@ -4,7 +4,7 @@
   "map_id_binding_status": "PROPOSAL: preview slug; production binding PENDING",
   "display_name": "Trúc Ảnh Lâm",
   "schema": "huyen-lo-map-review-v1",
-  "status": "REVIEW_PENDING",
+  "status": "APPROVED_ARTWORK",
   "dimensions": {
     "cells": [
       280,
@@ -8830,6 +8830,14 @@
           "module": null,
           "xy_px": [
             12384,
+            2016
+          ]
+        },
+        {
+          "tile": "earth_middle_middle",
+          "module": null,
+          "xy_px": [
+            12384,
             2088
           ]
         },
@@ -8842,7 +8850,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             12384,
@@ -8850,7 +8858,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             12384,
@@ -8886,6 +8894,14 @@
           "module": null,
           "xy_px": [
             12456,
+            2016
+          ]
+        },
+        {
+          "tile": "earth_middle_middle",
+          "module": null,
+          "xy_px": [
+            12456,
             2088
           ]
         },
@@ -8922,7 +8938,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             12456,
@@ -8942,11 +8958,19 @@
           "module": null,
           "xy_px": [
             12528,
+            2016
+          ]
+        },
+        {
+          "tile": "earth_middle_middle",
+          "module": null,
+          "xy_px": [
+            12528,
             2088
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             12528,
@@ -8954,7 +8978,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             12528,
@@ -8998,6 +9022,14 @@
           "module": null,
           "xy_px": [
             12600,
+            2016
+          ]
+        },
+        {
+          "tile": "earth_middle_middle",
+          "module": null,
+          "xy_px": [
+            12600,
             2088
           ]
         },
@@ -9026,7 +9058,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             12600,
@@ -9034,7 +9066,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             12600,
@@ -9050,7 +9082,15 @@
           ]
         },
         {
-          "tile": "earth_top_middle_v3",
+          "tile": "earth_top_middle",
+          "module": null,
+          "xy_px": [
+            12672,
+            2016
+          ]
+        },
+        {
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             12672,
@@ -9058,7 +9098,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             12672,
@@ -9110,6 +9150,14 @@
           "module": null,
           "xy_px": [
             12744,
+            2016
+          ]
+        },
+        {
+          "tile": "earth_middle_middle",
+          "module": null,
+          "xy_px": [
+            12744,
             2088
           ]
         },
@@ -9130,7 +9178,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             12744,
@@ -9138,7 +9186,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             12744,
@@ -17950,14 +17998,6 @@
           "module": null,
           "xy_px": [
             4104,
-            1800
-          ]
-        },
-        {
-          "tile": "earth_middle_left",
-          "module": null,
-          "xy_px": [
-            4104,
             1872
           ]
         },
@@ -17978,7 +18018,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             4104,
@@ -17986,7 +18026,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             4104,
@@ -18034,15 +18074,7 @@
           ]
         },
         {
-          "tile": "earth_top_middle_v3",
-          "module": null,
-          "xy_px": [
-            4176,
-            1800
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_top_middle",
           "module": null,
           "xy_px": [
             4176,
@@ -18090,7 +18122,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             4176,
@@ -18098,7 +18130,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             4176,
@@ -18126,14 +18158,6 @@
           "module": null,
           "xy_px": [
             4248,
-            1800
-          ]
-        },
-        {
-          "tile": "earth_middle_middle",
-          "module": null,
-          "xy_px": [
-            4248,
             1872
           ]
         },
@@ -18146,7 +18170,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             4248,
@@ -18154,7 +18178,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             4248,
@@ -18214,27 +18238,11 @@
           "module": null,
           "xy_px": [
             4320,
-            1584
-          ]
-        },
-        {
-          "tile": "earth_middle_left",
-          "module": null,
-          "xy_px": [
-            4320,
-            1656
-          ]
-        },
-        {
-          "tile": "earth_middle_left",
-          "module": null,
-          "xy_px": [
-            4320,
             1728
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_left",
           "module": null,
           "xy_px": [
             4320,
@@ -18282,7 +18290,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             4320,
@@ -18290,7 +18298,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             4320,
@@ -18326,22 +18334,6 @@
           "module": null,
           "xy_px": [
             4392,
-            1584
-          ]
-        },
-        {
-          "tile": "earth_middle_middle",
-          "module": null,
-          "xy_px": [
-            4392,
-            1656
-          ]
-        },
-        {
-          "tile": "earth_middle_middle",
-          "module": null,
-          "xy_px": [
-            4392,
             1728
           ]
         },
@@ -18362,7 +18354,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             4392,
@@ -18370,7 +18362,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             4392,
@@ -18418,7 +18410,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             4392,
@@ -18438,7 +18430,7 @@
           "module": null,
           "xy_px": [
             4464,
-            1440
+            1584
           ]
         },
         {
@@ -18446,27 +18438,11 @@
           "module": null,
           "xy_px": [
             4464,
-            1512
-          ]
-        },
-        {
-          "tile": "earth_middle_middle",
-          "module": null,
-          "xy_px": [
-            4464,
-            1584
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v3",
-          "module": null,
-          "xy_px": [
-            4464,
             1656
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             4464,
@@ -18514,7 +18490,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             4464,
@@ -18522,7 +18498,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             4464,
@@ -18562,23 +18538,7 @@
           ]
         },
         {
-          "tile": "earth_top_middle_v2",
-          "module": null,
-          "xy_px": [
-            4536,
-            1440
-          ]
-        },
-        {
-          "tile": "earth_middle_middle",
-          "module": null,
-          "xy_px": [
-            4536,
-            1512
-          ]
-        },
-        {
-          "tile": "earth_middle_middle",
+          "tile": "earth_top_middle",
           "module": null,
           "xy_px": [
             4536,
@@ -18610,7 +18570,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             4536,
@@ -18618,7 +18578,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             4536,
@@ -18666,7 +18626,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             4536,
@@ -18674,7 +18634,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             4536,
@@ -18694,27 +18654,11 @@
           "module": null,
           "xy_px": [
             4608,
-            1440
-          ]
-        },
-        {
-          "tile": "earth_middle_right",
-          "module": null,
-          "xy_px": [
-            4608,
-            1512
-          ]
-        },
-        {
-          "tile": "earth_middle_right",
-          "module": null,
-          "xy_px": [
-            4608,
             1584
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             4608,
@@ -18762,7 +18706,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             4608,
@@ -18770,7 +18714,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             4608,
@@ -20798,14 +20742,6 @@
           "module": null,
           "xy_px": [
             6048,
-            1440
-          ]
-        },
-        {
-          "tile": "earth_middle_left",
-          "module": null,
-          "xy_px": [
-            6048,
             1512
           ]
         },
@@ -20842,7 +20778,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             6048,
@@ -20850,7 +20786,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             6048,
@@ -20898,7 +20834,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             6048,
@@ -20906,7 +20842,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             6048,
@@ -20926,7 +20862,7 @@
           "module": null,
           "xy_px": [
             6120,
-            1440
+            1512
           ]
         },
         {
@@ -20934,19 +20870,11 @@
           "module": null,
           "xy_px": [
             6120,
-            1512
-          ]
-        },
-        {
-          "tile": "earth_middle_middle_v2",
-          "module": null,
-          "xy_px": [
-            6120,
             1584
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             6120,
@@ -20994,7 +20922,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             6120,
@@ -21002,7 +20930,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v2",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             6120,
@@ -21054,14 +20982,6 @@
           "module": null,
           "xy_px": [
             6192,
-            1440
-          ]
-        },
-        {
-          "tile": "earth_middle_right",
-          "module": null,
-          "xy_px": [
-            6192,
             1512
           ]
         },
@@ -21090,7 +21010,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             6192,
@@ -21098,7 +21018,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             6192,
@@ -21146,7 +21066,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             6192,
@@ -21154,7 +21074,7 @@
           ]
         },
         {
-          "tile": "earth_middle_middle_v3",
+          "tile": "earth_middle_middle",
           "module": null,
           "xy_px": [
             6192,
@@ -35582,12 +35502,20 @@
           "module": "meadow_lower_cap_1",
           "xy_px": [
             12384,
-            2088
+            2016
           ]
         },
         {
           "tile": null,
           "module": "lower_body_1",
+          "xy_px": [
+            12384,
+            2088
+          ]
+        },
+        {
+          "tile": null,
+          "module": "lower_body_2",
           "xy_px": [
             12384,
             2160
@@ -35595,7 +35523,7 @@
         },
         {
           "tile": null,
-          "module": "lower_body_2",
+          "module": "lower_body_0",
           "xy_px": [
             12384,
             2232
@@ -35603,7 +35531,7 @@
         },
         {
           "tile": null,
-          "module": "lower_body_0",
+          "module": "lower_body_1",
           "xy_px": [
             12384,
             2304
@@ -35611,7 +35539,7 @@
         },
         {
           "tile": null,
-          "module": "lower_body_1",
+          "module": "lower_body_2",
           "xy_px": [
             12384,
             2376
@@ -35619,7 +35547,7 @@
         },
         {
           "tile": null,
-          "module": "lower_body_2",
+          "module": "lower_body_0",
           "xy_px": [
             12384,
             2448
@@ -35638,12 +35566,20 @@
           "module": "meadow_lower_cap_2",
           "xy_px": [
             12456,
-            2088
+            2016
           ]
         },
         {
           "tile": null,
           "module": "lower_body_2",
+          "xy_px": [
+            12456,
+            2088
+          ]
+        },
+        {
+          "tile": null,
+          "module": "lower_body_0",
           "xy_px": [
             12456,
             2160
@@ -35651,7 +35587,7 @@
         },
         {
           "tile": null,
-          "module": "lower_body_0",
+          "module": "lower_body_1",
           "xy_px": [
             12456,
             2232
@@ -35659,7 +35595,7 @@
         },
         {
           "tile": null,
-          "module": "lower_body_1",
+          "module": "lower_body_2",
           "xy_px": [
             12456,
             2304
@@ -35667,7 +35603,7 @@
         },
         {
           "tile": null,
-          "module": "lower_body_2",
+          "module": "lower_body_0",
           "xy_px": [
             12456,
             2376
@@ -35675,7 +35611,7 @@
         },
         {
           "tile": null,
-          "module": "lower_body_0",
+          "module": "lower_body_1",
           "xy_px": [
             12456,
             2448
@@ -35694,12 +35630,20 @@
           "module": "meadow_lower_cap_0",
           "xy_px": [
             12528,
-            2088
+            2016
           ]
         },
         {
           "tile": null,
           "module": "lower_body_0",
+          "xy_px": [
+            12528,
+            2088
+          ]
+        },
+        {
+          "tile": null,
+          "module": "lower_body_1",
           "xy_px": [
             12528,
             2160
@@ -35707,7 +35651,7 @@
         },
         {
           "tile": null,
-          "module": "lower_body_1",
+          "module": "lower_body_2",
           "xy_px": [
             12528,
             2232
@@ -35715,7 +35659,7 @@
         },
         {
           "tile": null,
-          "module": "lower_body_2",
+          "module": "lower_body_0",
           "xy_px": [
             12528,
             2304
@@ -35723,7 +35667,7 @@
         },
         {
           "tile": null,
-          "module": "lower_body_0",
+          "module": "lower_body_1",
           "xy_px": [
             12528,
             2376
@@ -35731,7 +35675,7 @@
         },
         {
           "tile": null,
-          "module": "lower_body_1",
+          "module": "lower_body_2",
           "xy_px": [
             12528,
             2448
@@ -35750,12 +35694,20 @@
           "module": "meadow_lower_cap_1",
           "xy_px": [
             12600,
-            2088
+            2016
           ]
         },
         {
           "tile": null,
           "module": "lower_body_1",
+          "xy_px": [
+            12600,
+            2088
+          ]
+        },
+        {
+          "tile": null,
+          "module": "lower_body_2",
           "xy_px": [
             12600,
             2160
@@ -35763,7 +35715,7 @@
         },
         {
           "tile": null,
-          "module": "lower_body_2",
+          "module": "lower_body_0",
           "xy_px": [
             12600,
             2232
@@ -35771,7 +35723,7 @@
         },
         {
           "tile": null,
-          "module": "lower_body_0",
+          "module": "lower_body_1",
           "xy_px": [
             12600,
             2304
@@ -35779,7 +35731,7 @@
         },
         {
           "tile": null,
-          "module": "lower_body_1",
+          "module": "lower_body_2",
           "xy_px": [
             12600,
             2376
@@ -35787,7 +35739,7 @@
         },
         {
           "tile": null,
-          "module": "lower_body_2",
+          "module": "lower_body_0",
           "xy_px": [
             12600,
             2448
@@ -35806,12 +35758,20 @@
           "module": "meadow_lower_cap_2",
           "xy_px": [
             12672,
-            2088
+            2016
           ]
         },
         {
           "tile": null,
           "module": "lower_body_2",
+          "xy_px": [
+            12672,
+            2088
+          ]
+        },
+        {
+          "tile": null,
+          "module": "lower_body_0",
           "xy_px": [
             12672,
             2160
@@ -35819,7 +35779,7 @@
         },
         {
           "tile": null,
-          "module": "lower_body_0",
+          "module": "lower_body_1",
           "xy_px": [
             12672,
             2232
@@ -35827,7 +35787,7 @@
         },
         {
           "tile": null,
-          "module": "lower_body_1",
+          "module": "lower_body_2",
           "xy_px": [
             12672,
             2304
@@ -35835,7 +35795,7 @@
         },
         {
           "tile": null,
-          "module": "lower_body_2",
+          "module": "lower_body_0",
           "xy_px": [
             12672,
             2376
@@ -35843,7 +35803,7 @@
         },
         {
           "tile": null,
-          "module": "lower_body_0",
+          "module": "lower_body_1",
           "xy_px": [
             12672,
             2448
@@ -35862,12 +35822,20 @@
           "module": "meadow_lower_cap_0",
           "xy_px": [
             12744,
-            2088
+            2016
           ]
         },
         {
           "tile": null,
           "module": "lower_body_0",
+          "xy_px": [
+            12744,
+            2088
+          ]
+        },
+        {
+          "tile": null,
+          "module": "lower_body_1",
           "xy_px": [
             12744,
             2160
@@ -35875,7 +35843,7 @@
         },
         {
           "tile": null,
-          "module": "lower_body_1",
+          "module": "lower_body_2",
           "xy_px": [
             12744,
             2232
@@ -35883,7 +35851,7 @@
         },
         {
           "tile": null,
-          "module": "lower_body_2",
+          "module": "lower_body_0",
           "xy_px": [
             12744,
             2304
@@ -35891,7 +35859,7 @@
         },
         {
           "tile": null,
-          "module": "lower_body_0",
+          "module": "lower_body_1",
           "xy_px": [
             12744,
             2376
@@ -35899,7 +35867,7 @@
         },
         {
           "tile": null,
-          "module": "lower_body_1",
+          "module": "lower_body_2",
           "xy_px": [
             12744,
             2448
@@ -47871,7 +47839,7 @@
         12384,
         12816
       ],
-      "y_px": 2088,
+      "y_px": 2016,
       "kind": "base_solid",
       "visual_layer_id": null
     },
@@ -48031,7 +47999,7 @@
         4104,
         4320
       ],
-      "y_px": 1800,
+      "y_px": 1872,
       "kind": "overlap_edge_proposal",
       "visual_layer_id": "OV_A_upper"
     },
@@ -48041,7 +48009,7 @@
         4320,
         4464
       ],
-      "y_px": 1584,
+      "y_px": 1728,
       "kind": "overlap_edge_proposal",
       "visual_layer_id": "OV_A_upper"
     },
@@ -48051,7 +48019,7 @@
         4464,
         4680
       ],
-      "y_px": 1440,
+      "y_px": 1584,
       "kind": "overlap_edge_proposal",
       "visual_layer_id": "OV_A_upper"
     },
@@ -48071,7 +48039,7 @@
         6048,
         6264
       ],
-      "y_px": 1440,
+      "y_px": 1512,
       "kind": "overlap_edge_proposal",
       "visual_layer_id": "OV_A_upper"
     },
@@ -48411,7 +48379,7 @@
         4608,
         6192
       ],
-      "y_px": 1440,
+      "y_px": 1512,
       "kind": "structural_oneway",
       "visual_layer_id": null
     },
@@ -48421,7 +48389,7 @@
         10368,
         10584
       ],
-      "y_px": 1440,
+      "y_px": 1512,
       "kind": "structural_oneway",
       "visual_layer_id": null
     },
@@ -48431,7 +48399,7 @@
         10584,
         11664
       ],
-      "y_px": 1296,
+      "y_px": 1368,
       "kind": "structural_oneway",
       "visual_layer_id": null
     },
@@ -48731,9 +48699,9 @@
       "id": "GROUND_18",
       "rect_px": [
         12384,
-        2088,
+        2016,
         432,
-        504
+        576
       ],
       "collision": "solid_rect"
     },
@@ -48910,7 +48878,7 @@
       "geometry": {
         "x_min_px": 4104,
         "x_max_px": 4320,
-        "y_px": 1800
+        "y_px": 1872
       },
       "collision": {
         "kind": "one_sided_horizontal_edge",
@@ -48925,7 +48893,7 @@
       "geometry": {
         "x_min_px": 4320,
         "x_max_px": 4464,
-        "y_px": 1584
+        "y_px": 1728
       },
       "collision": {
         "kind": "one_sided_horizontal_edge",
@@ -48940,7 +48908,7 @@
       "geometry": {
         "x_min_px": 4464,
         "x_max_px": 4680,
-        "y_px": 1440
+        "y_px": 1584
       },
       "collision": {
         "kind": "one_sided_horizontal_edge",
@@ -48970,7 +48938,7 @@
       "geometry": {
         "x_min_px": 6048,
         "x_max_px": 6264,
-        "y_px": 1440
+        "y_px": 1512
       },
       "collision": {
         "kind": "one_sided_horizontal_edge",
@@ -49509,7 +49477,7 @@
             4104,
             4320
           ],
-          "y_px": 1800
+          "y_px": 1872
         },
         {
           "id": "OV_A_top_4",
@@ -49517,7 +49485,7 @@
             4320,
             4464
           ],
-          "y_px": 1584
+          "y_px": 1728
         },
         {
           "id": "OV_A_top_5",
@@ -49525,7 +49493,7 @@
             4464,
             4680
           ],
-          "y_px": 1440
+          "y_px": 1584
         },
         {
           "id": "OV_A_top_6",
@@ -49541,7 +49509,7 @@
             6048,
             6264
           ],
-          "y_px": 1440
+          "y_px": 1512
         },
         {
           "id": "OV_A_top_8",
@@ -49804,7 +49772,7 @@
             12384,
             12816
           ],
-          "y_px": 2088
+          "y_px": 2016
         },
         {
           "x_span_px": [
@@ -50005,7 +49973,7 @@
       "geometry": {
         "x_min_px": 4608,
         "x_max_px": 6192,
-        "y_px": 1440
+        "y_px": 1512
       },
       "collision": {
         "kind": "one_sided_horizontal_edge",
@@ -50019,7 +49987,7 @@
       "geometry": {
         "x_min_px": 10368,
         "x_max_px": 10584,
-        "y_px": 1440
+        "y_px": 1512
       },
       "collision": {
         "kind": "one_sided_horizontal_edge",
@@ -50033,7 +50001,7 @@
       "geometry": {
         "x_min_px": 10584,
         "x_max_px": 11664,
-        "y_px": 1296
+        "y_px": 1368
       },
       "collision": {
         "kind": "one_sided_horizontal_edge",
@@ -50202,7 +50170,7 @@
       "tile": "wood_floor_left",
       "xy_px": [
         4608,
-        1440
+        1512
       ],
       "bridge": "BR_A"
     },
@@ -50210,7 +50178,7 @@
       "tile": "wood_floor_middle",
       "xy_px": [
         4680,
-        1440
+        1512
       ],
       "bridge": "BR_A"
     },
@@ -50218,7 +50186,7 @@
       "tile": "wood_floor_middle",
       "xy_px": [
         4752,
-        1440
+        1512
       ],
       "bridge": "BR_A"
     },
@@ -50226,7 +50194,7 @@
       "tile": "wood_floor_middle",
       "xy_px": [
         4824,
-        1440
+        1512
       ],
       "bridge": "BR_A"
     },
@@ -50234,7 +50202,7 @@
       "tile": "wood_floor_middle",
       "xy_px": [
         4896,
-        1440
+        1512
       ],
       "bridge": "BR_A"
     },
@@ -50242,7 +50210,7 @@
       "tile": "wood_floor_middle",
       "xy_px": [
         4968,
-        1440
+        1512
       ],
       "bridge": "BR_A"
     },
@@ -50250,7 +50218,7 @@
       "tile": "wood_floor_middle",
       "xy_px": [
         5040,
-        1440
+        1512
       ],
       "bridge": "BR_A"
     },
@@ -50258,7 +50226,7 @@
       "tile": "wood_floor_middle",
       "xy_px": [
         5112,
-        1440
+        1512
       ],
       "bridge": "BR_A"
     },
@@ -50266,7 +50234,7 @@
       "tile": "wood_floor_middle",
       "xy_px": [
         5184,
-        1440
+        1512
       ],
       "bridge": "BR_A"
     },
@@ -50274,7 +50242,7 @@
       "tile": "wood_floor_middle",
       "xy_px": [
         5256,
-        1440
+        1512
       ],
       "bridge": "BR_A"
     },
@@ -50282,7 +50250,7 @@
       "tile": "wood_floor_middle",
       "xy_px": [
         5328,
-        1440
+        1512
       ],
       "bridge": "BR_A"
     },
@@ -50290,7 +50258,7 @@
       "tile": "wood_floor_middle",
       "xy_px": [
         5400,
-        1440
+        1512
       ],
       "bridge": "BR_A"
     },
@@ -50298,7 +50266,7 @@
       "tile": "wood_floor_middle",
       "xy_px": [
         5472,
-        1440
+        1512
       ],
       "bridge": "BR_A"
     },
@@ -50306,7 +50274,7 @@
       "tile": "wood_floor_middle",
       "xy_px": [
         5544,
-        1440
+        1512
       ],
       "bridge": "BR_A"
     },
@@ -50314,7 +50282,7 @@
       "tile": "wood_floor_middle",
       "xy_px": [
         5616,
-        1440
+        1512
       ],
       "bridge": "BR_A"
     },
@@ -50322,7 +50290,7 @@
       "tile": "wood_floor_middle",
       "xy_px": [
         5688,
-        1440
+        1512
       ],
       "bridge": "BR_A"
     },
@@ -50330,7 +50298,7 @@
       "tile": "wood_floor_middle",
       "xy_px": [
         5760,
-        1440
+        1512
       ],
       "bridge": "BR_A"
     },
@@ -50338,7 +50306,7 @@
       "tile": "wood_floor_middle",
       "xy_px": [
         5832,
-        1440
+        1512
       ],
       "bridge": "BR_A"
     },
@@ -50346,7 +50314,7 @@
       "tile": "wood_floor_middle",
       "xy_px": [
         5904,
-        1440
+        1512
       ],
       "bridge": "BR_A"
     },
@@ -50354,7 +50322,7 @@
       "tile": "wood_floor_middle",
       "xy_px": [
         5976,
-        1440
+        1512
       ],
       "bridge": "BR_A"
     },
@@ -50362,7 +50330,7 @@
       "tile": "wood_floor_middle",
       "xy_px": [
         6048,
-        1440
+        1512
       ],
       "bridge": "BR_A"
     },
@@ -50370,7 +50338,7 @@
       "tile": "wood_floor_right",
       "xy_px": [
         6120,
-        1440
+        1512
       ],
       "bridge": "BR_A"
     },
@@ -50378,7 +50346,7 @@
       "tile": "wood_floor_left",
       "xy_px": [
         10368,
-        1440
+        1512
       ],
       "bridge": "BR_B"
     },
@@ -50386,7 +50354,7 @@
       "tile": "wood_floor_middle",
       "xy_px": [
         10440,
-        1440
+        1512
       ],
       "bridge": "BR_B"
     },
@@ -50394,7 +50362,7 @@
       "tile": "wood_floor_right",
       "xy_px": [
         10512,
-        1440
+        1512
       ],
       "bridge": "BR_B"
     },
@@ -50402,7 +50370,7 @@
       "tile": "wood_floor_left",
       "xy_px": [
         10584,
-        1296
+        1368
       ],
       "bridge": "BR_B"
     },
@@ -50410,7 +50378,7 @@
       "tile": "wood_floor_middle",
       "xy_px": [
         10656,
-        1296
+        1368
       ],
       "bridge": "BR_B"
     },
@@ -50418,7 +50386,7 @@
       "tile": "wood_floor_middle",
       "xy_px": [
         10728,
-        1296
+        1368
       ],
       "bridge": "BR_B"
     },
@@ -50426,7 +50394,7 @@
       "tile": "wood_floor_middle",
       "xy_px": [
         10800,
-        1296
+        1368
       ],
       "bridge": "BR_B"
     },
@@ -50434,7 +50402,7 @@
       "tile": "wood_floor_middle",
       "xy_px": [
         10872,
-        1296
+        1368
       ],
       "bridge": "BR_B"
     },
@@ -50442,7 +50410,7 @@
       "tile": "wood_floor_middle",
       "xy_px": [
         10944,
-        1296
+        1368
       ],
       "bridge": "BR_B"
     },
@@ -50450,7 +50418,7 @@
       "tile": "wood_floor_middle",
       "xy_px": [
         11016,
-        1296
+        1368
       ],
       "bridge": "BR_B"
     },
@@ -50458,7 +50426,7 @@
       "tile": "wood_floor_middle",
       "xy_px": [
         11088,
-        1296
+        1368
       ],
       "bridge": "BR_B"
     },
@@ -50466,7 +50434,7 @@
       "tile": "wood_floor_middle",
       "xy_px": [
         11160,
-        1296
+        1368
       ],
       "bridge": "BR_B"
     },
@@ -50474,7 +50442,7 @@
       "tile": "wood_floor_middle",
       "xy_px": [
         11232,
-        1296
+        1368
       ],
       "bridge": "BR_B"
     },
@@ -50482,7 +50450,7 @@
       "tile": "wood_floor_middle",
       "xy_px": [
         11304,
-        1296
+        1368
       ],
       "bridge": "BR_B"
     },
@@ -50490,7 +50458,7 @@
       "tile": "wood_floor_middle",
       "xy_px": [
         11376,
-        1296
+        1368
       ],
       "bridge": "BR_B"
     },
@@ -50498,7 +50466,7 @@
       "tile": "wood_floor_middle",
       "xy_px": [
         11448,
-        1296
+        1368
       ],
       "bridge": "BR_B"
     },
@@ -50506,7 +50474,7 @@
       "tile": "wood_floor_middle",
       "xy_px": [
         11520,
-        1296
+        1368
       ],
       "bridge": "BR_B"
     },
@@ -50514,7 +50482,7 @@
       "tile": "wood_floor_right",
       "xy_px": [
         11592,
-        1296
+        1368
       ],
       "bridge": "BR_B"
     },
@@ -51004,8 +50972,8 @@
       "bridge": "BR_A",
       "style": "short_pier",
       "x_px": 4644,
-      "top_px": 1458,
-      "bottom_px": 1466,
+      "top_px": 1530,
+      "bottom_px": 1610,
       "role": "visible timber pier / non-climbable decor",
       "collision": "none"
     },
@@ -51013,7 +50981,7 @@
       "bridge": "BR_A",
       "style": "short_pier",
       "x_px": 5400,
-      "top_px": 1458,
+      "top_px": 1530,
       "bottom_px": 1656,
       "role": "visible timber pier / non-climbable decor",
       "collision": "none"
@@ -51022,8 +50990,8 @@
       "bridge": "BR_A",
       "style": "short_pier",
       "x_px": 6156,
-      "top_px": 1458,
-      "bottom_px": 1466,
+      "top_px": 1530,
+      "bottom_px": 1538,
       "role": "visible timber pier / non-climbable decor",
       "collision": "none"
     },
@@ -51031,7 +50999,7 @@
       "bridge": "BR_B",
       "style": "wall_bracket",
       "x_px": 10476,
-      "top_px": 1458,
+      "top_px": 1530,
       "bottom_px": 1584,
       "role": "visible timber pier / non-climbable decor",
       "collision": "none"
@@ -51040,7 +51008,7 @@
       "bridge": "BR_B",
       "style": "wall_bracket",
       "x_px": 10620,
-      "top_px": 1314,
+      "top_px": 1386,
       "bottom_px": 1512,
       "role": "visible timber pier / non-climbable decor",
       "collision": "none"
@@ -51049,7 +51017,7 @@
       "bridge": "BR_B",
       "style": "wall_bracket",
       "x_px": 11124,
-      "top_px": 1314,
+      "top_px": 1386,
       "bottom_px": 1512,
       "role": "visible timber pier / non-climbable decor",
       "collision": "none"
@@ -51058,7 +51026,7 @@
       "bridge": "BR_B",
       "style": "wall_bracket",
       "x_px": 11628,
-      "top_px": 1314,
+      "top_px": 1386,
       "bottom_px": 1656,
       "role": "visible timber pier / non-climbable decor",
       "collision": "none"
@@ -51165,9 +51133,10 @@
   ],
   "route_links": [
     {
-      "id": "lower_forest_0",
+      "id": "main_outbound_0",
+      "route": "main_outbound",
       "a_px": [
-        48,
+        288,
         2232
       ],
       "b_px": [
@@ -51175,12 +51144,11 @@
         2304
       ],
       "action": "fall",
-      "reverse_action": "jump",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "jump"
     },
     {
-      "id": "lower_forest_1",
+      "id": "main_outbound_1",
+      "route": "main_outbound",
       "a_px": [
         1200,
         2304
@@ -51190,12 +51158,11 @@
         2376
       ],
       "action": "fall",
-      "reverse_action": "jump",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "jump"
     },
     {
-      "id": "lower_forest_2",
+      "id": "main_outbound_2",
+      "route": "main_outbound",
       "a_px": [
         1488,
         2376
@@ -51205,12 +51172,11 @@
         2304
       ],
       "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "fall"
     },
     {
-      "id": "lower_forest_3",
+      "id": "main_outbound_3",
+      "route": "main_outbound",
       "a_px": [
         3936,
         2304
@@ -51220,12 +51186,11 @@
         2232
       ],
       "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "fall"
     },
     {
-      "id": "lower_forest_4",
+      "id": "main_outbound_4",
+      "route": "main_outbound",
       "a_px": [
         4152,
         2232
@@ -51235,12 +51200,11 @@
         2160
       ],
       "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "fall"
     },
     {
-      "id": "lower_forest_5",
+      "id": "main_outbound_5",
+      "route": "main_outbound",
       "a_px": [
         4368,
         2160
@@ -51250,12 +51214,11 @@
         2088
       ],
       "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "fall"
     },
     {
-      "id": "lower_forest_6",
+      "id": "main_outbound_6",
+      "route": "main_outbound",
       "a_px": [
         4584,
         2088
@@ -51265,12 +51228,11 @@
         2016
       ],
       "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "fall"
     },
     {
-      "id": "lower_forest_7",
+      "id": "main_outbound_7",
+      "route": "main_outbound",
       "a_px": [
         4872,
         2016
@@ -51280,12 +51242,11 @@
         2088
       ],
       "action": "fall",
-      "reverse_action": "jump",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "jump"
     },
     {
-      "id": "lower_forest_8",
+      "id": "main_outbound_8",
+      "route": "main_outbound",
       "a_px": [
         7608,
         2088
@@ -51295,12 +51256,11 @@
         2160
       ],
       "action": "fall",
-      "reverse_action": "jump",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "jump"
     },
     {
-      "id": "lower_forest_9",
+      "id": "main_outbound_9",
+      "route": "main_outbound",
       "a_px": [
         7824,
         2160
@@ -51310,12 +51270,11 @@
         2232
       ],
       "action": "fall",
-      "reverse_action": "jump",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "jump"
     },
     {
-      "id": "lower_forest_10",
+      "id": "main_outbound_10",
+      "route": "main_outbound",
       "a_px": [
         8040,
         2232
@@ -51325,12 +51284,11 @@
         2232
       ],
       "action": "walk",
-      "reverse_action": "walk",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "walk"
     },
     {
-      "id": "lower_forest_11",
+      "id": "main_outbound_11",
+      "route": "main_outbound",
       "a_px": [
         8256,
         2232
@@ -51340,12 +51298,11 @@
         2160
       ],
       "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "fall"
     },
     {
-      "id": "lower_forest_12",
+      "id": "main_outbound_12",
+      "route": "main_outbound",
       "a_px": [
         10272,
         2160
@@ -51355,12 +51312,11 @@
         2088
       ],
       "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "fall"
     },
     {
-      "id": "lower_forest_13",
+      "id": "main_outbound_13",
+      "route": "main_outbound",
       "a_px": [
         10488,
         2088
@@ -51370,12 +51326,11 @@
         2016
       ],
       "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "fall"
     },
     {
-      "id": "lower_forest_14",
+      "id": "main_outbound_14",
+      "route": "main_outbound",
       "a_px": [
         10704,
         2016
@@ -51385,12 +51340,11 @@
         1944
       ],
       "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "fall"
     },
     {
-      "id": "lower_forest_15",
+      "id": "main_outbound_15",
+      "route": "main_outbound",
       "a_px": [
         10920,
         1944
@@ -51400,12 +51354,11 @@
         1872
       ],
       "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "fall"
     },
     {
-      "id": "lower_forest_16",
+      "id": "main_outbound_16",
+      "route": "main_outbound",
       "a_px": [
         11136,
         1872
@@ -51415,42 +51368,53 @@
         1872
       ],
       "action": "walk",
-      "reverse_action": "walk",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "walk"
     },
     {
-      "id": "lower_forest_17",
+      "id": "main_outbound_17",
+      "route": "main_outbound",
       "a_px": [
         11352,
         1872
       ],
       "b_px": [
         12432,
-        2088
+        1944
       ],
       "action": "fall",
-      "reverse_action": "jump",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "jump"
     },
     {
-      "id": "lower_forest_18",
+      "id": "main_outbound_18",
+      "route": "main_outbound",
       "a_px": [
         12432,
-        2088
+        1944
+      ],
+      "b_px": [
+        12648,
+        2016
+      ],
+      "action": "fall",
+      "reverse_action": "jump"
+    },
+    {
+      "id": "main_outbound_19",
+      "route": "main_outbound",
+      "a_px": [
+        12648,
+        2016
       ],
       "b_px": [
         12864,
         1872
       ],
       "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "fall"
     },
     {
-      "id": "lower_forest_19",
+      "id": "main_outbound_20",
+      "route": "main_outbound",
       "a_px": [
         12864,
         1872
@@ -51460,12 +51424,11 @@
         1944
       ],
       "action": "fall",
-      "reverse_action": "jump",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "jump"
     },
     {
-      "id": "lower_forest_20",
+      "id": "main_outbound_21",
+      "route": "main_outbound",
       "a_px": [
         13944,
         1944
@@ -51475,12 +51438,11 @@
         2016
       ],
       "action": "fall",
-      "reverse_action": "jump",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "jump"
     },
     {
-      "id": "lower_forest_21",
+      "id": "main_outbound_22",
+      "route": "main_outbound",
       "a_px": [
         14160,
         2016
@@ -51490,12 +51452,11 @@
         2088
       ],
       "action": "fall",
-      "reverse_action": "jump",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "jump"
     },
     {
-      "id": "lower_forest_22",
+      "id": "main_outbound_23",
+      "route": "main_outbound",
       "a_px": [
         14376,
         2088
@@ -51505,12 +51466,11 @@
         2016
       ],
       "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "fall"
     },
     {
-      "id": "lower_forest_23",
+      "id": "main_outbound_24",
+      "route": "main_outbound",
       "a_px": [
         16464,
         2016
@@ -51520,12 +51480,11 @@
         1944
       ],
       "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "fall"
     },
     {
-      "id": "lower_forest_24",
+      "id": "main_outbound_25",
+      "route": "main_outbound",
       "a_px": [
         16680,
         1944
@@ -51535,12 +51494,11 @@
         1872
       ],
       "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "fall"
     },
     {
-      "id": "lower_forest_25",
+      "id": "main_outbound_26",
+      "route": "main_outbound",
       "a_px": [
         16896,
         1872
@@ -51550,12 +51508,11 @@
         1800
       ],
       "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "fall"
     },
     {
-      "id": "lower_forest_26",
+      "id": "main_outbound_27",
+      "route": "main_outbound",
       "a_px": [
         17112,
         1800
@@ -51565,12 +51522,11 @@
         1728
       ],
       "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "fall"
     },
     {
-      "id": "lower_forest_27",
+      "id": "main_outbound_28",
+      "route": "main_outbound",
       "a_px": [
         17328,
         1728
@@ -51580,12 +51536,11 @@
         1656
       ],
       "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "fall"
     },
     {
-      "id": "lower_forest_28",
+      "id": "main_outbound_29",
+      "route": "main_outbound",
       "a_px": [
         18480,
         1656
@@ -51595,12 +51550,11 @@
         1584
       ],
       "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "fall"
     },
     {
-      "id": "lower_forest_29",
+      "id": "main_outbound_30",
+      "route": "main_outbound",
       "a_px": [
         18696,
         1584
@@ -51610,12 +51564,11 @@
         1584
       ],
       "action": "walk",
-      "reverse_action": "walk",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "walk"
     },
     {
-      "id": "lower_forest_30",
+      "id": "main_outbound_31",
+      "route": "main_outbound",
       "a_px": [
         18912,
         1584
@@ -51625,12 +51578,459 @@
         1584
       ],
       "action": "walk",
-      "reverse_action": "walk",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "walk"
+    },
+    {
+      "id": "main_return_0",
+      "route": "main_return",
+      "a_px": [
+        20016,
+        1584
+      ],
+      "b_px": [
+        18912,
+        1584
+      ],
+      "action": "walk",
+      "reverse_action": "walk"
+    },
+    {
+      "id": "main_return_1",
+      "route": "main_return",
+      "a_px": [
+        18912,
+        1584
+      ],
+      "b_px": [
+        18696,
+        1584
+      ],
+      "action": "walk",
+      "reverse_action": "walk"
+    },
+    {
+      "id": "main_return_2",
+      "route": "main_return",
+      "a_px": [
+        18696,
+        1584
+      ],
+      "b_px": [
+        18480,
+        1656
+      ],
+      "action": "fall",
+      "reverse_action": "jump"
+    },
+    {
+      "id": "main_return_3",
+      "route": "main_return",
+      "a_px": [
+        18480,
+        1656
+      ],
+      "b_px": [
+        17328,
+        1728
+      ],
+      "action": "fall",
+      "reverse_action": "jump"
+    },
+    {
+      "id": "main_return_4",
+      "route": "main_return",
+      "a_px": [
+        17328,
+        1728
+      ],
+      "b_px": [
+        17112,
+        1800
+      ],
+      "action": "fall",
+      "reverse_action": "jump"
+    },
+    {
+      "id": "main_return_5",
+      "route": "main_return",
+      "a_px": [
+        17112,
+        1800
+      ],
+      "b_px": [
+        16896,
+        1872
+      ],
+      "action": "fall",
+      "reverse_action": "jump"
+    },
+    {
+      "id": "main_return_6",
+      "route": "main_return",
+      "a_px": [
+        16896,
+        1872
+      ],
+      "b_px": [
+        16680,
+        1944
+      ],
+      "action": "fall",
+      "reverse_action": "jump"
+    },
+    {
+      "id": "main_return_7",
+      "route": "main_return",
+      "a_px": [
+        16680,
+        1944
+      ],
+      "b_px": [
+        16464,
+        2016
+      ],
+      "action": "fall",
+      "reverse_action": "jump"
+    },
+    {
+      "id": "main_return_8",
+      "route": "main_return",
+      "a_px": [
+        16464,
+        2016
+      ],
+      "b_px": [
+        14376,
+        2088
+      ],
+      "action": "fall",
+      "reverse_action": "jump"
+    },
+    {
+      "id": "main_return_9",
+      "route": "main_return",
+      "a_px": [
+        14376,
+        2088
+      ],
+      "b_px": [
+        14160,
+        2016
+      ],
+      "action": "jump",
+      "reverse_action": "fall"
+    },
+    {
+      "id": "main_return_10",
+      "route": "main_return",
+      "a_px": [
+        14160,
+        2016
+      ],
+      "b_px": [
+        13944,
+        1944
+      ],
+      "action": "jump",
+      "reverse_action": "fall"
+    },
+    {
+      "id": "main_return_11",
+      "route": "main_return",
+      "a_px": [
+        13944,
+        1944
+      ],
+      "b_px": [
+        12864,
+        1872
+      ],
+      "action": "jump",
+      "reverse_action": "fall"
+    },
+    {
+      "id": "main_return_12",
+      "route": "main_return",
+      "a_px": [
+        12864,
+        1872
+      ],
+      "b_px": [
+        12648,
+        2016
+      ],
+      "action": "fall",
+      "reverse_action": "jump"
+    },
+    {
+      "id": "main_return_13",
+      "route": "main_return",
+      "a_px": [
+        12648,
+        2016
+      ],
+      "b_px": [
+        12432,
+        1944
+      ],
+      "action": "jump",
+      "reverse_action": "fall"
+    },
+    {
+      "id": "main_return_14",
+      "route": "main_return",
+      "a_px": [
+        12432,
+        1944
+      ],
+      "b_px": [
+        11352,
+        1872
+      ],
+      "action": "jump",
+      "reverse_action": "fall"
+    },
+    {
+      "id": "main_return_15",
+      "route": "main_return",
+      "a_px": [
+        11352,
+        1872
+      ],
+      "b_px": [
+        11136,
+        1872
+      ],
+      "action": "walk",
+      "reverse_action": "walk"
+    },
+    {
+      "id": "main_return_16",
+      "route": "main_return",
+      "a_px": [
+        11136,
+        1872
+      ],
+      "b_px": [
+        10920,
+        1944
+      ],
+      "action": "fall",
+      "reverse_action": "jump"
+    },
+    {
+      "id": "main_return_17",
+      "route": "main_return",
+      "a_px": [
+        10920,
+        1944
+      ],
+      "b_px": [
+        10704,
+        2016
+      ],
+      "action": "fall",
+      "reverse_action": "jump"
+    },
+    {
+      "id": "main_return_18",
+      "route": "main_return",
+      "a_px": [
+        10704,
+        2016
+      ],
+      "b_px": [
+        10488,
+        2088
+      ],
+      "action": "fall",
+      "reverse_action": "jump"
+    },
+    {
+      "id": "main_return_19",
+      "route": "main_return",
+      "a_px": [
+        10488,
+        2088
+      ],
+      "b_px": [
+        10272,
+        2160
+      ],
+      "action": "fall",
+      "reverse_action": "jump"
+    },
+    {
+      "id": "main_return_20",
+      "route": "main_return",
+      "a_px": [
+        10272,
+        2160
+      ],
+      "b_px": [
+        8256,
+        2232
+      ],
+      "action": "fall",
+      "reverse_action": "jump"
+    },
+    {
+      "id": "main_return_21",
+      "route": "main_return",
+      "a_px": [
+        8256,
+        2232
+      ],
+      "b_px": [
+        8040,
+        2232
+      ],
+      "action": "walk",
+      "reverse_action": "walk"
+    },
+    {
+      "id": "main_return_22",
+      "route": "main_return",
+      "a_px": [
+        8040,
+        2232
+      ],
+      "b_px": [
+        7824,
+        2160
+      ],
+      "action": "jump",
+      "reverse_action": "fall"
+    },
+    {
+      "id": "main_return_23",
+      "route": "main_return",
+      "a_px": [
+        7824,
+        2160
+      ],
+      "b_px": [
+        7608,
+        2088
+      ],
+      "action": "jump",
+      "reverse_action": "fall"
+    },
+    {
+      "id": "main_return_24",
+      "route": "main_return",
+      "a_px": [
+        7608,
+        2088
+      ],
+      "b_px": [
+        4872,
+        2016
+      ],
+      "action": "jump",
+      "reverse_action": "fall"
+    },
+    {
+      "id": "main_return_25",
+      "route": "main_return",
+      "a_px": [
+        4872,
+        2016
+      ],
+      "b_px": [
+        4584,
+        2088
+      ],
+      "action": "fall",
+      "reverse_action": "jump"
+    },
+    {
+      "id": "main_return_26",
+      "route": "main_return",
+      "a_px": [
+        4584,
+        2088
+      ],
+      "b_px": [
+        4368,
+        2160
+      ],
+      "action": "fall",
+      "reverse_action": "jump"
+    },
+    {
+      "id": "main_return_27",
+      "route": "main_return",
+      "a_px": [
+        4368,
+        2160
+      ],
+      "b_px": [
+        4152,
+        2232
+      ],
+      "action": "fall",
+      "reverse_action": "jump"
+    },
+    {
+      "id": "main_return_28",
+      "route": "main_return",
+      "a_px": [
+        4152,
+        2232
+      ],
+      "b_px": [
+        3936,
+        2304
+      ],
+      "action": "fall",
+      "reverse_action": "jump"
+    },
+    {
+      "id": "main_return_29",
+      "route": "main_return",
+      "a_px": [
+        3936,
+        2304
+      ],
+      "b_px": [
+        1488,
+        2376
+      ],
+      "action": "fall",
+      "reverse_action": "jump"
+    },
+    {
+      "id": "main_return_30",
+      "route": "main_return",
+      "a_px": [
+        1488,
+        2376
+      ],
+      "b_px": [
+        1200,
+        2304
+      ],
+      "action": "jump",
+      "reverse_action": "fall"
+    },
+    {
+      "id": "main_return_31",
+      "route": "main_return",
+      "a_px": [
+        1200,
+        2304
+      ],
+      "b_px": [
+        288,
+        2232
+      ],
+      "action": "jump",
+      "reverse_action": "fall"
     },
     {
       "id": "upper_loop_A_0",
+      "route": "upper_loop_A",
       "a_px": [
         3408,
         2376
@@ -51640,12 +52040,11 @@
         2304
       ],
       "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "fall"
     },
     {
       "id": "upper_loop_A_1",
+      "route": "upper_loop_A",
       "a_px": [
         3504,
         2304
@@ -51655,12 +52054,11 @@
         2160
       ],
       "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "fall"
     },
     {
       "id": "upper_loop_A_2",
+      "route": "upper_loop_A",
       "a_px": [
         3720,
         2160
@@ -51670,102 +52068,95 @@
         2016
       ],
       "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "fall"
     },
     {
       "id": "upper_loop_A_3",
+      "route": "upper_loop_A",
       "a_px": [
         3936,
         2016
       ],
       "b_px": [
         4152,
-        1800
+        1872
       ],
       "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "fall"
     },
     {
       "id": "upper_loop_A_4",
+      "route": "upper_loop_A",
       "a_px": [
         4152,
-        1800
+        1872
       ],
       "b_px": [
         4368,
-        1584
+        1728
       ],
       "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "fall"
     },
     {
       "id": "upper_loop_A_5",
+      "route": "upper_loop_A",
       "a_px": [
         4368,
-        1584
+        1728
       ],
       "b_px": [
         4512,
-        1440
+        1584
       ],
       "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "fall"
     },
     {
       "id": "upper_loop_A_6",
+      "route": "upper_loop_A",
       "a_px": [
         4512,
-        1440
+        1584
       ],
       "b_px": [
         4728,
         1656
       ],
       "action": "fall",
-      "reverse_action": "jump",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "jump"
     },
     {
       "id": "upper_loop_A_7",
+      "route": "upper_loop_A",
       "a_px": [
         4728,
         1656
       ],
       "b_px": [
         6096,
-        1440
+        1512
       ],
       "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "fall"
     },
     {
       "id": "upper_loop_A_8",
+      "route": "upper_loop_A",
       "a_px": [
         6096,
-        1440
+        1512
       ],
       "b_px": [
         6312,
         1584
       ],
       "action": "fall",
-      "reverse_action": "jump",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "jump"
     },
     {
       "id": "upper_loop_A_9",
+      "route": "upper_loop_A",
       "a_px": [
         6312,
         1584
@@ -51775,12 +52166,11 @@
         1728
       ],
       "action": "fall",
-      "reverse_action": "jump",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "jump"
     },
     {
       "id": "upper_loop_A_10",
+      "route": "upper_loop_A",
       "a_px": [
         6528,
         1728
@@ -51790,12 +52180,11 @@
         1872
       ],
       "action": "fall",
-      "reverse_action": "jump",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "jump"
     },
     {
       "id": "upper_loop_A_11",
+      "route": "upper_loop_A",
       "a_px": [
         6744,
         1872
@@ -51805,12 +52194,11 @@
         1944
       ],
       "action": "fall",
-      "reverse_action": "jump",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "jump"
     },
     {
       "id": "upper_loop_A_12",
+      "route": "upper_loop_A",
       "a_px": [
         7032,
         1944
@@ -51820,12 +52208,11 @@
         2016
       ],
       "action": "fall",
-      "reverse_action": "jump",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "jump"
     },
     {
       "id": "upper_loop_A_13",
+      "route": "upper_loop_A",
       "a_px": [
         7320,
         2016
@@ -51835,12 +52222,11 @@
         2088
       ],
       "action": "fall",
-      "reverse_action": "jump",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "jump"
     },
     {
       "id": "upper_loop_B_0",
+      "route": "upper_loop_B",
       "a_px": [
         8232,
         2232
@@ -51850,14 +52236,27 @@
         2160
       ],
       "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "fall"
     },
     {
       "id": "upper_loop_B_1",
+      "route": "upper_loop_B",
       "a_px": [
         8328,
+        2160
+      ],
+      "b_px": [
+        8448,
+        2160
+      ],
+      "action": "walk",
+      "reverse_action": "walk"
+    },
+    {
+      "id": "upper_loop_B_2",
+      "route": "upper_loop_B",
+      "a_px": [
+        8448,
         2160
       ],
       "b_px": [
@@ -51865,104 +52264,195 @@
         2016
       ],
       "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "fall"
     },
     {
-      "id": "upper_loop_B_2",
+      "id": "upper_loop_B_3",
+      "route": "upper_loop_B",
       "a_px": [
         8544,
         2016
       ],
       "b_px": [
-        8760,
-        1872
+        8664,
+        2016
       ],
-      "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
-    },
-    {
-      "id": "upper_loop_B_3",
-      "a_px": [
-        8760,
-        1872
-      ],
-      "b_px": [
-        8976,
-        1728
-      ],
-      "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "action": "walk",
+      "reverse_action": "walk"
     },
     {
       "id": "upper_loop_B_4",
+      "route": "upper_loop_B",
+      "a_px": [
+        8664,
+        2016
+      ],
+      "b_px": [
+        8760,
+        1872
+      ],
+      "action": "jump",
+      "reverse_action": "fall"
+    },
+    {
+      "id": "upper_loop_B_5",
+      "route": "upper_loop_B",
+      "a_px": [
+        8760,
+        1872
+      ],
+      "b_px": [
+        8880,
+        1872
+      ],
+      "action": "walk",
+      "reverse_action": "walk"
+    },
+    {
+      "id": "upper_loop_B_6",
+      "route": "upper_loop_B",
+      "a_px": [
+        8880,
+        1872
+      ],
+      "b_px": [
+        8976,
+        1728
+      ],
+      "action": "jump",
+      "reverse_action": "fall"
+    },
+    {
+      "id": "upper_loop_B_7",
+      "route": "upper_loop_B",
       "a_px": [
         8976,
         1728
       ],
       "b_px": [
-        9264,
-        1656
+        9168,
+        1728
       ],
-      "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
-    },
-    {
-      "id": "upper_loop_B_5",
-      "a_px": [
-        9264,
-        1656
-      ],
-      "b_px": [
-        10416,
-        1584
-      ],
-      "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
-    },
-    {
-      "id": "upper_loop_B_6",
-      "a_px": [
-        10416,
-        1584
-      ],
-      "b_px": [
-        10632,
-        1512
-      ],
-      "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
-    },
-    {
-      "id": "upper_loop_B_7",
-      "a_px": [
-        10632,
-        1512
-      ],
-      "b_px": [
-        11280,
-        1584
-      ],
-      "action": "fall",
-      "reverse_action": "jump",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "action": "walk",
+      "reverse_action": "walk"
     },
     {
       "id": "upper_loop_B_8",
+      "route": "upper_loop_B",
+      "a_px": [
+        9168,
+        1728
+      ],
+      "b_px": [
+        9264,
+        1656
+      ],
+      "action": "jump",
+      "reverse_action": "fall"
+    },
+    {
+      "id": "upper_loop_B_9",
+      "route": "upper_loop_B",
+      "a_px": [
+        9264,
+        1656
+      ],
+      "b_px": [
+        10320,
+        1656
+      ],
+      "action": "walk",
+      "reverse_action": "walk"
+    },
+    {
+      "id": "upper_loop_B_10",
+      "route": "upper_loop_B",
+      "a_px": [
+        10320,
+        1656
+      ],
+      "b_px": [
+        10416,
+        1512
+      ],
+      "action": "jump",
+      "reverse_action": "fall"
+    },
+    {
+      "id": "upper_loop_B_11",
+      "route": "upper_loop_B",
+      "a_px": [
+        10416,
+        1512
+      ],
+      "b_px": [
+        10536,
+        1512
+      ],
+      "action": "walk",
+      "reverse_action": "walk"
+    },
+    {
+      "id": "upper_loop_B_12",
+      "route": "upper_loop_B",
+      "a_px": [
+        10536,
+        1512
+      ],
+      "b_px": [
+        10632,
+        1512
+      ],
+      "action": "walk",
+      "reverse_action": "walk"
+    },
+    {
+      "id": "upper_loop_B_13",
+      "route": "upper_loop_B",
+      "a_px": [
+        10632,
+        1512
+      ],
+      "b_px": [
+        11184,
+        1512
+      ],
+      "action": "walk",
+      "reverse_action": "walk"
+    },
+    {
+      "id": "upper_loop_B_14",
+      "route": "upper_loop_B",
+      "a_px": [
+        11184,
+        1512
+      ],
+      "b_px": [
+        11280,
+        1584
+      ],
+      "action": "fall",
+      "reverse_action": "jump"
+    },
+    {
+      "id": "upper_loop_B_15",
+      "route": "upper_loop_B",
       "a_px": [
         11280,
+        1584
+      ],
+      "b_px": [
+        11400,
+        1584
+      ],
+      "action": "walk",
+      "reverse_action": "walk"
+    },
+    {
+      "id": "upper_loop_B_16",
+      "route": "upper_loop_B",
+      "a_px": [
+        11400,
         1584
       ],
       "b_px": [
@@ -51970,14 +52460,27 @@
         1656
       ],
       "action": "fall",
-      "reverse_action": "jump",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "jump"
     },
     {
-      "id": "upper_loop_B_9",
+      "id": "upper_loop_B_17",
+      "route": "upper_loop_B",
       "a_px": [
         11496,
+        1656
+      ],
+      "b_px": [
+        11616,
+        1656
+      ],
+      "action": "walk",
+      "reverse_action": "walk"
+    },
+    {
+      "id": "upper_loop_B_18",
+      "route": "upper_loop_B",
+      "a_px": [
+        11616,
         1656
       ],
       "b_px": [
@@ -51985,14 +52488,27 @@
         1728
       ],
       "action": "fall",
-      "reverse_action": "jump",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "jump"
     },
     {
-      "id": "upper_loop_B_10",
+      "id": "upper_loop_B_19",
+      "route": "upper_loop_B",
       "a_px": [
         11712,
+        1728
+      ],
+      "b_px": [
+        11904,
+        1728
+      ],
+      "action": "walk",
+      "reverse_action": "walk"
+    },
+    {
+      "id": "upper_loop_B_20",
+      "route": "upper_loop_B",
+      "a_px": [
+        11904,
         1728
       ],
       "b_px": [
@@ -52000,14 +52516,27 @@
         1800
       ],
       "action": "fall",
-      "reverse_action": "jump",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "jump"
     },
     {
-      "id": "upper_loop_B_11",
+      "id": "upper_loop_B_21",
+      "route": "upper_loop_B",
       "a_px": [
         12000,
+        1800
+      ],
+      "b_px": [
+        12336,
+        1800
+      ],
+      "action": "walk",
+      "reverse_action": "walk"
+    },
+    {
+      "id": "upper_loop_B_22",
+      "route": "upper_loop_B",
+      "a_px": [
+        12336,
         1800
       ],
       "b_px": [
@@ -52015,14 +52544,27 @@
         1944
       ],
       "action": "fall",
-      "reverse_action": "jump",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "jump"
     },
     {
-      "id": "upper_loop_B_12",
+      "id": "upper_loop_B_23",
+      "route": "upper_loop_B",
       "a_px": [
         12432,
+        1944
+      ],
+      "b_px": [
+        12552,
+        1944
+      ],
+      "action": "walk",
+      "reverse_action": "walk"
+    },
+    {
+      "id": "upper_loop_B_24",
+      "route": "upper_loop_B",
+      "a_px": [
+        12552,
         1944
       ],
       "b_px": [
@@ -52030,14 +52572,27 @@
         2016
       ],
       "action": "fall",
-      "reverse_action": "jump",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "jump"
     },
     {
-      "id": "upper_loop_B_13",
+      "id": "upper_loop_B_25",
+      "route": "upper_loop_B",
       "a_px": [
         12648,
+        2016
+      ],
+      "b_px": [
+        12768,
+        2016
+      ],
+      "action": "walk",
+      "reverse_action": "walk"
+    },
+    {
+      "id": "upper_loop_B_26",
+      "route": "upper_loop_B",
+      "a_px": [
+        12768,
         2016
       ],
       "b_px": [
@@ -52045,14 +52600,27 @@
         1872
       ],
       "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "fall"
     },
     {
-      "id": "upper_loop_B_14",
+      "id": "upper_loop_B_27",
+      "route": "upper_loop_B",
       "a_px": [
         12864,
+        1872
+      ],
+      "b_px": [
+        13200,
+        1872
+      ],
+      "action": "walk",
+      "reverse_action": "walk"
+    },
+    {
+      "id": "upper_loop_B_28",
+      "route": "upper_loop_B",
+      "a_px": [
+        13200,
         1872
       ],
       "b_px": [
@@ -52060,12 +52628,11 @@
         1872
       ],
       "action": "walk",
-      "reverse_action": "walk",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "walk"
     },
     {
       "id": "upper_loop_C_0",
+      "route": "upper_loop_C",
       "a_px": [
         14496,
         2088
@@ -52075,12 +52642,11 @@
         2016
       ],
       "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "fall"
     },
     {
       "id": "upper_loop_C_1",
+      "route": "upper_loop_C",
       "a_px": [
         14592,
         2016
@@ -52090,12 +52656,11 @@
         1872
       ],
       "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "fall"
     },
     {
       "id": "upper_loop_C_2",
+      "route": "upper_loop_C",
       "a_px": [
         14808,
         1872
@@ -52105,12 +52670,11 @@
         1728
       ],
       "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "fall"
     },
     {
       "id": "upper_loop_C_3",
+      "route": "upper_loop_C",
       "a_px": [
         15024,
         1728
@@ -52120,12 +52684,11 @@
         1656
       ],
       "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "fall"
     },
     {
       "id": "upper_loop_C_4",
+      "route": "upper_loop_C",
       "a_px": [
         15240,
         1656
@@ -52135,12 +52698,11 @@
         1584
       ],
       "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "fall"
     },
     {
       "id": "upper_loop_C_5",
+      "route": "upper_loop_C",
       "a_px": [
         15456,
         1584
@@ -52150,12 +52712,11 @@
         1512
       ],
       "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "fall"
     },
     {
       "id": "upper_loop_C_6",
+      "route": "upper_loop_C",
       "a_px": [
         16608,
         1512
@@ -52165,42 +52726,39 @@
         1440
       ],
       "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "fall"
     },
     {
       "id": "upper_loop_C_7",
+      "route": "upper_loop_C",
       "a_px": [
         16824,
         1440
       ],
       "b_px": [
         17112,
-        1512
+        1440
       ],
-      "action": "fall",
-      "reverse_action": "jump",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "action": "walk",
+      "reverse_action": "walk"
     },
     {
       "id": "upper_loop_C_8",
+      "route": "upper_loop_C",
       "a_px": [
         17112,
-        1512
+        1440
       ],
       "b_px": [
         17400,
         1584
       ],
       "action": "fall",
-      "reverse_action": "jump",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "jump"
     },
     {
       "id": "upper_loop_C_9",
+      "route": "upper_loop_C",
       "a_px": [
         17400,
         1584
@@ -52210,12 +52768,11 @@
         1512
       ],
       "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "fall"
     },
     {
       "id": "upper_loop_C_10",
+      "route": "upper_loop_C",
       "a_px": [
         17688,
         1512
@@ -52225,12 +52782,11 @@
         1440
       ],
       "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "fall"
     },
     {
       "id": "upper_loop_C_11",
+      "route": "upper_loop_C",
       "a_px": [
         17976,
         1440
@@ -52240,12 +52796,11 @@
         1368
       ],
       "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "fall"
     },
     {
       "id": "upper_loop_C_12",
+      "route": "upper_loop_C",
       "a_px": [
         18264,
         1368
@@ -52255,12 +52810,11 @@
         1512
       ],
       "action": "fall",
-      "reverse_action": "jump",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "jump"
     },
     {
       "id": "upper_loop_C_13",
+      "route": "upper_loop_C",
       "a_px": [
         18480,
         1512
@@ -52270,12 +52824,11 @@
         1584
       ],
       "action": "fall",
-      "reverse_action": "jump",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "jump"
     },
     {
       "id": "upper_loop_C_14",
+      "route": "upper_loop_C",
       "a_px": [
         18696,
         1584
@@ -52285,134 +52838,223 @@
         1584
       ],
       "action": "walk",
-      "reverse_action": "walk",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "walk"
     },
     {
       "id": "BR_A_0",
+      "route": "BR_A",
       "a_px": [
-        4560,
-        1440
+        4512,
+        1584
       ],
       "b_px": [
-        5400,
-        1440
+        4656,
+        1512
       ],
-      "action": "walk",
-      "reverse_action": "walk",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "action": "jump",
+      "reverse_action": "fall"
     },
     {
       "id": "BR_A_1",
+      "route": "BR_A",
       "a_px": [
-        5400,
-        1440
+        4656,
+        1512
+      ],
+      "b_px": [
+        6144,
+        1512
+      ],
+      "action": "walk",
+      "reverse_action": "walk"
+    },
+    {
+      "id": "BR_A_2",
+      "route": "BR_A",
+      "a_px": [
+        6144,
+        1512
       ],
       "b_px": [
         6240,
-        1440
+        1512
       ],
       "action": "walk",
-      "reverse_action": "walk",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "walk"
     },
     {
       "id": "BR_B_0",
+      "route": "BR_B",
       "a_px": [
         10320,
         1656
       ],
       "b_px": [
-        10476,
-        1440
+        10416,
+        1512
       ],
       "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "fall"
     },
     {
       "id": "BR_B_1",
+      "route": "BR_B",
       "a_px": [
-        10476,
-        1440
+        10416,
+        1512
       ],
       "b_px": [
-        11124,
-        1296
+        10536,
+        1512
       ],
-      "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "action": "walk",
+      "reverse_action": "walk"
     },
     {
       "id": "BR_B_2",
+      "route": "BR_B",
       "a_px": [
-        11124,
-        1296
+        10536,
+        1512
       ],
       "b_px": [
-        11808,
-        1440
+        10632,
+        1368
       ],
-      "action": "fall",
-      "reverse_action": "jump",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "action": "jump",
+      "reverse_action": "fall"
     },
     {
       "id": "BR_B_3",
+      "route": "BR_B",
       "a_px": [
-        11808,
-        1440
+        10632,
+        1368
       ],
       "b_px": [
-        12168,
-        1584
+        11616,
+        1368
       ],
-      "action": "fall",
-      "reverse_action": "jump",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "action": "walk",
+      "reverse_action": "walk"
     },
     {
       "id": "BR_B_4",
+      "route": "BR_B",
       "a_px": [
-        12168,
-        1584
+        11616,
+        1368
       ],
       "b_px": [
-        12600,
-        1728
+        11712,
+        1440
       ],
       "action": "fall",
-      "reverse_action": "jump",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "jump"
     },
     {
       "id": "BR_B_5",
+      "route": "BR_B",
       "a_px": [
-        12600,
-        1728
+        11712,
+        1440
       ],
       "b_px": [
-        12960,
-        1872
+        11904,
+        1440
       ],
-      "action": "fall",
-      "reverse_action": "jump",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "action": "walk",
+      "reverse_action": "walk"
     },
     {
       "id": "BR_B_6",
+      "route": "BR_B",
       "a_px": [
-        12960,
+        11904,
+        1440
+      ],
+      "b_px": [
+        12000,
+        1584
+      ],
+      "action": "fall",
+      "reverse_action": "jump"
+    },
+    {
+      "id": "BR_B_7",
+      "route": "BR_B",
+      "a_px": [
+        12000,
+        1584
+      ],
+      "b_px": [
+        12336,
+        1584
+      ],
+      "action": "walk",
+      "reverse_action": "walk"
+    },
+    {
+      "id": "BR_B_8",
+      "route": "BR_B",
+      "a_px": [
+        12336,
+        1584
+      ],
+      "b_px": [
+        12432,
+        1728
+      ],
+      "action": "fall",
+      "reverse_action": "jump"
+    },
+    {
+      "id": "BR_B_9",
+      "route": "BR_B",
+      "a_px": [
+        12432,
+        1728
+      ],
+      "b_px": [
+        12768,
+        1728
+      ],
+      "action": "walk",
+      "reverse_action": "walk"
+    },
+    {
+      "id": "BR_B_10",
+      "route": "BR_B",
+      "a_px": [
+        12768,
+        1728
+      ],
+      "b_px": [
+        12864,
+        1872
+      ],
+      "action": "fall",
+      "reverse_action": "jump"
+    },
+    {
+      "id": "BR_B_11",
+      "route": "BR_B",
+      "a_px": [
+        12864,
+        1872
+      ],
+      "b_px": [
+        13056,
+        1872
+      ],
+      "action": "walk",
+      "reverse_action": "walk"
+    },
+    {
+      "id": "BR_B_12",
+      "route": "BR_B",
+      "a_px": [
+        13056,
         1872
       ],
       "b_px": [
@@ -52420,119 +53062,209 @@
         1872
       ],
       "action": "walk",
-      "reverse_action": "walk",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "walk"
     },
     {
       "id": "BR_C_0",
+      "route": "BR_C",
       "a_px": [
         16872,
         1440
       ],
       "b_px": [
-        17064,
+        16968,
         1440
       ],
       "action": "walk",
-      "reverse_action": "walk",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "walk"
     },
     {
       "id": "BR_C_1",
+      "route": "BR_C",
       "a_px": [
-        17064,
+        16968,
         1440
       ],
       "b_px": [
-        17352,
-        1296
+        17160,
+        1440
       ],
-      "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "action": "walk",
+      "reverse_action": "walk"
     },
     {
       "id": "BR_C_2",
+      "route": "BR_C",
       "a_px": [
-        17352,
-        1296
+        17160,
+        1440
       ],
       "b_px": [
-        17928,
-        1152
+        17256,
+        1296
       ],
       "action": "jump",
-      "reverse_action": "fall",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "fall"
     },
     {
       "id": "BR_C_3",
+      "route": "BR_C",
       "a_px": [
-        17928,
-        1152
-      ],
-      "b_px": [
-        18576,
-        1296
-      ],
-      "action": "fall",
-      "reverse_action": "jump",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
-    },
-    {
-      "id": "BR_C_4",
-      "a_px": [
-        18576,
+        17256,
         1296
       ],
       "b_px": [
-        19080,
+        17448,
         1296
       ],
       "action": "walk",
-      "reverse_action": "walk",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "walk"
     },
     {
-      "id": "BR_C_5",
+      "id": "BR_C_4",
+      "route": "BR_C",
       "a_px": [
-        19080,
+        17448,
         1296
       ],
       "b_px": [
-        19476,
-        1440
+        17544,
+        1152
       ],
-      "action": "fall",
-      "reverse_action": "jump",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "action": "jump",
+      "reverse_action": "fall"
+    },
+    {
+      "id": "BR_C_5",
+      "route": "BR_C",
+      "a_px": [
+        17544,
+        1152
+      ],
+      "b_px": [
+        18312,
+        1152
+      ],
+      "action": "walk",
+      "reverse_action": "walk"
     },
     {
       "id": "BR_C_6",
+      "route": "BR_C",
       "a_px": [
-        19476,
-        1440
+        18312,
+        1152
       ],
       "b_px": [
-        19692,
-        1584
+        18408,
+        1296
       ],
       "action": "fall",
-      "reverse_action": "jump",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "jump"
     },
     {
       "id": "BR_C_7",
+      "route": "BR_C",
       "a_px": [
-        19692,
+        18408,
+        1296
+      ],
+      "b_px": [
+        18744,
+        1296
+      ],
+      "action": "walk",
+      "reverse_action": "walk"
+    },
+    {
+      "id": "BR_C_8",
+      "route": "BR_C",
+      "a_px": [
+        18744,
+        1296
+      ],
+      "b_px": [
+        18840,
+        1296
+      ],
+      "action": "walk",
+      "reverse_action": "walk"
+    },
+    {
+      "id": "BR_C_9",
+      "route": "BR_C",
+      "a_px": [
+        18840,
+        1296
+      ],
+      "b_px": [
+        19320,
+        1296
+      ],
+      "action": "walk",
+      "reverse_action": "walk"
+    },
+    {
+      "id": "BR_C_10",
+      "route": "BR_C",
+      "a_px": [
+        19320,
+        1296
+      ],
+      "b_px": [
+        19416,
+        1440
+      ],
+      "action": "fall",
+      "reverse_action": "jump"
+    },
+    {
+      "id": "BR_C_11",
+      "route": "BR_C",
+      "a_px": [
+        19416,
+        1440
+      ],
+      "b_px": [
+        19536,
+        1440
+      ],
+      "action": "walk",
+      "reverse_action": "walk"
+    },
+    {
+      "id": "BR_C_12",
+      "route": "BR_C",
+      "a_px": [
+        19536,
+        1440
+      ],
+      "b_px": [
+        19632,
+        1584
+      ],
+      "action": "fall",
+      "reverse_action": "jump"
+    },
+    {
+      "id": "BR_C_13",
+      "route": "BR_C",
+      "a_px": [
+        19632,
+        1584
+      ],
+      "b_px": [
+        19752,
+        1584
+      ],
+      "action": "walk",
+      "reverse_action": "walk"
+    },
+    {
+      "id": "BR_C_14",
+      "route": "BR_C",
+      "a_px": [
+        19752,
         1584
       ],
       "b_px": [
@@ -52540,15 +53272,209 @@
         1584
       ],
       "action": "walk",
-      "reverse_action": "walk",
-      "bidirectional": true,
-      "status": "PROPOSAL / Unity movement and LoS pending"
+      "reverse_action": "walk"
+    },
+    {
+      "id": "upper_loop_A_return_0",
+      "route": "upper_loop_A_return",
+      "a_px": [
+        7608,
+        2088
+      ],
+      "b_px": [
+        7320,
+        2016
+      ],
+      "action": "jump",
+      "reverse_action": "fall"
+    },
+    {
+      "id": "upper_loop_A_return_1",
+      "route": "upper_loop_A_return",
+      "a_px": [
+        7320,
+        2016
+      ],
+      "b_px": [
+        7032,
+        1944
+      ],
+      "action": "jump",
+      "reverse_action": "fall"
+    },
+    {
+      "id": "upper_loop_A_return_2",
+      "route": "upper_loop_A_return",
+      "a_px": [
+        7032,
+        1944
+      ],
+      "b_px": [
+        6744,
+        1872
+      ],
+      "action": "jump",
+      "reverse_action": "fall"
+    },
+    {
+      "id": "upper_loop_A_return_3",
+      "route": "upper_loop_A_return",
+      "a_px": [
+        6744,
+        1872
+      ],
+      "b_px": [
+        6528,
+        1728
+      ],
+      "action": "jump",
+      "reverse_action": "fall"
+    },
+    {
+      "id": "upper_loop_A_return_4",
+      "route": "upper_loop_A_return",
+      "a_px": [
+        6528,
+        1728
+      ],
+      "b_px": [
+        6312,
+        1584
+      ],
+      "action": "jump",
+      "reverse_action": "fall"
+    },
+    {
+      "id": "upper_loop_A_return_5",
+      "route": "upper_loop_A_return",
+      "a_px": [
+        6312,
+        1584
+      ],
+      "b_px": [
+        6096,
+        1512
+      ],
+      "action": "jump",
+      "reverse_action": "fall"
+    },
+    {
+      "id": "upper_loop_A_return_6",
+      "route": "upper_loop_A_return",
+      "a_px": [
+        6096,
+        1512
+      ],
+      "b_px": [
+        4728,
+        1512
+      ],
+      "action": "walk",
+      "reverse_action": "walk"
+    },
+    {
+      "id": "upper_loop_A_return_7",
+      "route": "upper_loop_A_return",
+      "a_px": [
+        4728,
+        1512
+      ],
+      "b_px": [
+        4512,
+        1584
+      ],
+      "action": "fall",
+      "reverse_action": "jump"
+    },
+    {
+      "id": "upper_loop_A_return_8",
+      "route": "upper_loop_A_return",
+      "a_px": [
+        4512,
+        1584
+      ],
+      "b_px": [
+        4368,
+        1728
+      ],
+      "action": "fall",
+      "reverse_action": "jump"
+    },
+    {
+      "id": "upper_loop_A_return_9",
+      "route": "upper_loop_A_return",
+      "a_px": [
+        4368,
+        1728
+      ],
+      "b_px": [
+        4152,
+        1872
+      ],
+      "action": "fall",
+      "reverse_action": "jump"
+    },
+    {
+      "id": "upper_loop_A_return_10",
+      "route": "upper_loop_A_return",
+      "a_px": [
+        4152,
+        1872
+      ],
+      "b_px": [
+        3936,
+        2016
+      ],
+      "action": "fall",
+      "reverse_action": "jump"
+    },
+    {
+      "id": "upper_loop_A_return_11",
+      "route": "upper_loop_A_return",
+      "a_px": [
+        3936,
+        2016
+      ],
+      "b_px": [
+        3720,
+        2160
+      ],
+      "action": "fall",
+      "reverse_action": "jump"
+    },
+    {
+      "id": "upper_loop_A_return_12",
+      "route": "upper_loop_A_return",
+      "a_px": [
+        3720,
+        2160
+      ],
+      "b_px": [
+        3504,
+        2304
+      ],
+      "action": "fall",
+      "reverse_action": "jump"
+    },
+    {
+      "id": "upper_loop_A_return_13",
+      "route": "upper_loop_A_return",
+      "a_px": [
+        3504,
+        2304
+      ],
+      "b_px": [
+        3408,
+        2376
+      ],
+      "action": "fall",
+      "reverse_action": "jump"
     }
   ],
   "routes": {
-    "lower_forest": [
+    "main_outbound": [
       [
-        48,
+        288,
         2232
       ],
       [
@@ -52621,7 +53547,11 @@
       ],
       [
         12432,
-        2088
+        1944
+      ],
+      [
+        12648,
+        2016
       ],
       [
         12864,
@@ -52676,6 +53606,140 @@
         1584
       ]
     ],
+    "main_return": [
+      [
+        20016,
+        1584
+      ],
+      [
+        18912,
+        1584
+      ],
+      [
+        18696,
+        1584
+      ],
+      [
+        18480,
+        1656
+      ],
+      [
+        17328,
+        1728
+      ],
+      [
+        17112,
+        1800
+      ],
+      [
+        16896,
+        1872
+      ],
+      [
+        16680,
+        1944
+      ],
+      [
+        16464,
+        2016
+      ],
+      [
+        14376,
+        2088
+      ],
+      [
+        14160,
+        2016
+      ],
+      [
+        13944,
+        1944
+      ],
+      [
+        12864,
+        1872
+      ],
+      [
+        12648,
+        2016
+      ],
+      [
+        12432,
+        1944
+      ],
+      [
+        11352,
+        1872
+      ],
+      [
+        11136,
+        1872
+      ],
+      [
+        10920,
+        1944
+      ],
+      [
+        10704,
+        2016
+      ],
+      [
+        10488,
+        2088
+      ],
+      [
+        10272,
+        2160
+      ],
+      [
+        8256,
+        2232
+      ],
+      [
+        8040,
+        2232
+      ],
+      [
+        7824,
+        2160
+      ],
+      [
+        7608,
+        2088
+      ],
+      [
+        4872,
+        2016
+      ],
+      [
+        4584,
+        2088
+      ],
+      [
+        4368,
+        2160
+      ],
+      [
+        4152,
+        2232
+      ],
+      [
+        3936,
+        2304
+      ],
+      [
+        1488,
+        2376
+      ],
+      [
+        1200,
+        2304
+      ],
+      [
+        288,
+        2232
+      ]
+    ],
     "upper_loop_A": [
       [
         3408,
@@ -52695,15 +53759,15 @@
       ],
       [
         4152,
-        1800
+        1872
       ],
       [
         4368,
-        1584
+        1728
       ],
       [
         4512,
-        1440
+        1584
       ],
       [
         4728,
@@ -52711,7 +53775,7 @@
       ],
       [
         6096,
-        1440
+        1512
       ],
       [
         6312,
@@ -52748,7 +53812,15 @@
         2160
       ],
       [
+        8448,
+        2160
+      ],
+      [
         8544,
+        2016
+      ],
+      [
+        8664,
         2016
       ],
       [
@@ -52756,7 +53828,15 @@
         1872
       ],
       [
+        8880,
+        1872
+      ],
+      [
         8976,
+        1728
+      ],
+      [
+        9168,
         1728
       ],
       [
@@ -52764,11 +53844,23 @@
         1656
       ],
       [
+        10320,
+        1656
+      ],
+      [
         10416,
-        1584
+        1512
+      ],
+      [
+        10536,
+        1512
       ],
       [
         10632,
+        1512
+      ],
+      [
+        11184,
         1512
       ],
       [
@@ -52776,7 +53868,15 @@
         1584
       ],
       [
+        11400,
+        1584
+      ],
+      [
         11496,
+        1656
+      ],
+      [
+        11616,
         1656
       ],
       [
@@ -52784,7 +53884,15 @@
         1728
       ],
       [
+        11904,
+        1728
+      ],
+      [
         12000,
+        1800
+      ],
+      [
+        12336,
         1800
       ],
       [
@@ -52792,11 +53900,23 @@
         1944
       ],
       [
+        12552,
+        1944
+      ],
+      [
         12648,
         2016
       ],
       [
+        12768,
+        2016
+      ],
+      [
         12864,
+        1872
+      ],
+      [
+        13200,
         1872
       ],
       [
@@ -52839,7 +53959,7 @@
       ],
       [
         17112,
-        1512
+        1440
       ],
       [
         17400,
@@ -52872,16 +53992,20 @@
     ],
     "BR_A": [
       [
-        4560,
-        1440
+        4512,
+        1584
       ],
       [
-        5400,
-        1440
+        4656,
+        1512
+      ],
+      [
+        6144,
+        1512
       ],
       [
         6240,
-        1440
+        1512
       ]
     ],
     "BR_B": [
@@ -52890,27 +54014,51 @@
         1656
       ],
       [
-        10476,
+        10416,
+        1512
+      ],
+      [
+        10536,
+        1512
+      ],
+      [
+        10632,
+        1368
+      ],
+      [
+        11616,
+        1368
+      ],
+      [
+        11712,
         1440
       ],
       [
-        11124,
-        1296
-      ],
-      [
-        11808,
+        11904,
         1440
       ],
       [
-        12168,
+        12000,
         1584
       ],
       [
-        12600,
+        12336,
+        1584
+      ],
+      [
+        12432,
         1728
       ],
       [
-        12960,
+        12768,
+        1728
+      ],
+      [
+        12864,
+        1872
+      ],
+      [
+        13056,
         1872
       ],
       [
@@ -52924,36 +54072,126 @@
         1440
       ],
       [
-        17064,
+        16968,
         1440
       ],
       [
-        17352,
+        17160,
+        1440
+      ],
+      [
+        17256,
         1296
       ],
       [
-        17928,
+        17448,
+        1296
+      ],
+      [
+        17544,
         1152
       ],
       [
-        18576,
+        18312,
+        1152
+      ],
+      [
+        18408,
         1296
       ],
       [
-        19080,
+        18744,
         1296
       ],
       [
-        19476,
+        18840,
+        1296
+      ],
+      [
+        19320,
+        1296
+      ],
+      [
+        19416,
         1440
       ],
       [
-        19692,
+        19536,
+        1440
+      ],
+      [
+        19632,
+        1584
+      ],
+      [
+        19752,
         1584
       ],
       [
         19848,
         1584
+      ]
+    ],
+    "upper_loop_A_return": [
+      [
+        7608,
+        2088
+      ],
+      [
+        7320,
+        2016
+      ],
+      [
+        7032,
+        1944
+      ],
+      [
+        6744,
+        1872
+      ],
+      [
+        6528,
+        1728
+      ],
+      [
+        6312,
+        1584
+      ],
+      [
+        6096,
+        1512
+      ],
+      [
+        4728,
+        1512
+      ],
+      [
+        4512,
+        1584
+      ],
+      [
+        4368,
+        1728
+      ],
+      [
+        4152,
+        1872
+      ],
+      [
+        3936,
+        2016
+      ],
+      [
+        3720,
+        2160
+      ],
+      [
+        3504,
+        2304
+      ],
+      [
+        3408,
+        2376
       ]
     ]
   },
@@ -53039,7 +54277,7 @@
       "mob_id": 134,
       "level": 10,
       "active_slot_candidates": 3,
-      "feet_y_px": 1440,
+      "feet_y_px": 1512,
       "walk_region_px": [
         5112,
         5904
@@ -53121,7 +54359,7 @@
       "mob_id": 134,
       "level": 10,
       "active_slot_candidates": 2,
-      "feet_y_px": 1296,
+      "feet_y_px": 1368,
       "walk_region_px": [
         10728,
         11520
@@ -53319,11 +54557,11 @@
       "level": 10,
       "feet_px": [
         5268,
-        1344
+        1416
       ],
       "support_px": [
         5268,
-        1440
+        1512
       ],
       "kind": "flying_hover",
       "facing": "right",
@@ -53337,11 +54575,11 @@
       "level": 10,
       "feet_px": [
         5508,
-        1344
+        1416
       ],
       "support_px": [
         5508,
-        1440
+        1512
       ],
       "kind": "flying_hover",
       "facing": "left",
@@ -53355,11 +54593,11 @@
       "level": 10,
       "feet_px": [
         5748,
-        1344
+        1416
       ],
       "support_px": [
         5748,
-        1440
+        1512
       ],
       "kind": "flying_hover",
       "facing": "right",
@@ -53481,11 +54719,11 @@
       "level": 10,
       "feet_px": [
         11004,
-        1200
+        1272
       ],
       "support_px": [
         11004,
-        1296
+        1368
       ],
       "kind": "flying_hover",
       "facing": "right",
@@ -53499,11 +54737,11 @@
       "level": 10,
       "feet_px": [
         11244,
-        1200
+        1272
       ],
       "support_px": [
         11244,
-        1296
+        1368
       ],
       "kind": "flying_hover",
       "facing": "left",
@@ -53814,5 +55052,6 @@
     "terrain": "A gains two earth abutments; B has a cliffside descent and small low hollow at cells172–178 (no cave); C gains an irregular ridge and eastern join",
     "flying_adjustments": "TA5 deck/hover +216px Y; TA9 deck/hover +216px Y; TA10 walk span and three roots -216px X; same levels/counts",
     "runtime": "All bridge approaches, targeting between floors, LoS and landing remain Unity PENDING"
-  }
+  },
+  "version": "truc-anh-lam-approved-v2"
 }

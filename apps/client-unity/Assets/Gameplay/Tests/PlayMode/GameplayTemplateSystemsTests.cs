@@ -870,28 +870,25 @@ namespace HuyenLo.ProbeTests
             Assert.IsTrue(worldInter.TryInteract("exit_shn_to_tal", out _));
             yield return null;
 
-            // Truc Anh Lam (NSO 135) -> keeps West & Center intact natural trees + bamboo groves + ShallowWater + flush bridge at 3.00u + Linh Bien promote
+            // Truc Anh Lam approved-v2 -> original Linh Bien promotion, native module topology.
             Assert.AreEqual(ArenaMockZoneManager.TrucAnhLamZoneId, zoneMgr.CurrentZoneId);
             Assert.IsFalse(combat.Mobs.Any(m => m.linhBien && m.fixedAppearance), "Farm zones must not hardcode fixed Linh Bien slots");
             bool promoted = combat.DevPromoteRandomMobToLinhBien();
             Assert.IsTrue(promoted || combat.Mobs.Any(m => m.IsLinhBien));
             Assert.IsTrue(combat.Mobs.Any(m => m.IsLinhBien));
-            var talBg0 = GameObject.Find("MapRoot_MockTrucAnhLam/DistantBackdrop/Bg_0");
-            Assert.IsNotNull(talBg0);
-            Assert.LessOrEqual(talBg0.transform.position.y, 0.60f);
-            var talTerrain = GameObject.Find("MapRoot_MockTrucAnhLam/GroundWithCliffEdges").GetComponent<Tilemap>();
-            var talWater = GameObject.Find("MapRoot_MockTrucAnhLam/ShallowWater").GetComponent<Tilemap>();
-            var talBack = GameObject.Find("MapRoot_MockTrucAnhLam/BackgroundBamboo").GetComponent<Tilemap>();
-            Assert.IsNotNull(talTerrain.GetTile(new Vector3Int(60, 1, 0)), "Truc Anh Lam pond dirt bed must populate GroundWithCliffEdges");
-            Assert.IsNotNull(talWater.GetTile(new Vector3Int(60, 2, 0)), "Truc Anh Lam ShallowWater must cover surface row 2");
-            Assert.IsNotNull(GameObject.Find("MapRoot_MockTrucAnhLam/WaterVolume_2_56_64")?.GetComponent<BambooProbeSurface>(), "Truc Anh Lam pond trigger must exist beneath bridge");
-            Assert.IsNotNull(talBack.GetTile(new Vector3Int(8, 8, 0)), "Truc Anh Lam must preserve natural West tree");
-            var talBambooSample = talBack.GetTile(new Vector3Int(35, 8, 0));
-            Assert.IsNotNull(talBambooSample, "Truc Anh Lam must plant lush bamboo in middle/east groves");
-            Assert.IsFalse(talBambooSample.name.EndsWith("_41") || talBambooSample.name.EndsWith("_42"), "Replaced middle/east trunk must be bamboo");
-            var talBridgeCol = GameObject.Find("MapRoot_MockTrucAnhLam/BridgeOverWater")?.GetComponent<BoxCollider2D>();
-            Assert.IsNotNull(talBridgeCol);
-            Assert.AreEqual(3.00f, talBridgeCol.bounds.max.y, 0.02f, "Truc Anh Lam bridge top must sit flush at 3.00u");
+            // Map04 approved-v2 replaces NSO135 topology; gameplay promotion rules above remain unchanged.
+            var talRoot = zoneMgr.FindZone(ArenaMockZoneManager.TrucAnhLamZoneId).mapRoot;
+            Assert.IsNull(talRoot.transform.Find("DistantBackdrop"));
+            Assert.IsNull(talRoot.transform.Find("GroundWithCliffEdges"));
+            Assert.Greater(talRoot.GetComponentsInChildren<Tilemap>(true).Length, 0);
+            Assert.AreEqual(24, combat.Mobs.Length);
+            Assert.AreEqual(4, combat.Mobs.Count(m => m.view.Definition.id == "arena-178"));
+            Assert.AreEqual(10, combat.Mobs.Count(m => m.view.Definition.id == "arena-131"));
+            Assert.AreEqual(10, combat.Mobs.Count(m => m.view.Definition.id == "arena-134"));
+            Assert.AreEqual(new Vector2(210,27), (Vector2)zoneMgr.FindZone(ArenaMockZoneManager.TrucAnhLamZoneId).cameraBounds.bounds.size);
+            Assert.IsFalse(talRoot.GetComponentsInChildren<BambooProbeSurface>(true).Any(surface => surface.Water), "Approved Map04 creek remains visual-only");
+            foreach (var renderer in talRoot.GetComponentsInChildren<SpriteRenderer>(true))
+                Assert.IsTrue(UnityEditor.AssetDatabase.GetAssetPath(renderer.sprite).StartsWith("Assets/GameArt/Environment/HuyenLo/Textures/"));
 
             // Luan Vo Dai (NSO 110 widened wood/stone hall raised +1 -> 31x15) -> empty sealed 2-wall arena (no NPCs/dummies)
             Assert.IsTrue(zoneMgr.SwitchZone(ArenaMockZoneManager.LuanVoDaiZoneId));
@@ -1295,6 +1292,10 @@ namespace HuyenLo.ProbeTests
                 else if(z.zoneId==ArenaMockZoneManager.SuongHoaZoneId)
                 {
                     Assert.AreEqual(0f,cb.min.x,.02f);Assert.AreEqual(138f,cb.max.x,.02f);Assert.AreEqual(21f,cb.size.y,.02f);
+                }
+                else if(z.zoneId==ArenaMockZoneManager.TrucAnhLamZoneId)
+                {
+                    Assert.AreEqual(0f,cb.min.x,.02f);Assert.AreEqual(210f,cb.max.x,.02f);Assert.AreEqual(27f,cb.size.y,.02f);
                 }
                 else
                     Assert.AreEqual(ZoneMatrixTopology.TileSize, cb.min.x, 0.02f, $"{z.zoneId} CameraBounds must crop col 0 sentinel frame");

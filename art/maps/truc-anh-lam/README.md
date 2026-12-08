@@ -1,8 +1,8 @@
 # Map04 — Trúc Ảnh Lâm
 
-**truc-anh-lam-approved-v1 · APPROVED_ARTWORK** — người dùng duyệt bản cuối
+**truc-anh-lam-approved-v2 · APPROVED_ARTWORK** — người dùng duyệt bản cuối
 `CORRECTION / P02 mass + face detail`, năm module đá tại 16 placement.
-Không polish/redesign trong bước chốt. Chưa import hoặc kiểm thử runtime Unity.
+Height V1 đã duyệt được tích hợp vào CombatArena; nghiệm thu gameplay đang REVIEW_PENDING. Không polish/redesign.
 
 [Toàn cảnh chính thức](review/panorama.png): **20160×2592px**, 280×36 ô 72px,
 **PPU96**, 210×27u. H01/P00 native 192×192, root (96,164); không scale actor/mob.
@@ -46,7 +46,7 @@ PENDING Unity: collision ngoại lệ, Jump/Fall/DropThrough, camera, LoS, bay/t
 - `review/`: 31 file chính thức — panorama, terrain-only, overview, ba camera và sáu
   khu gameplay native, 12 cận cảnh, ba overlap có H01 trên/dưới, ba tuyến cầu,
   bảng module, QA surface/collision/route/spawn và 16 vị trí đá; GIF nước 4×240ms.
-- `layout.json` và `scene.json` giữ nguyên byte toàn bộ geometry, 22 slot, surface,
+- `layout.json` và `scene.json` giữ đúng Height V1 đã duyệt; 22 slot artwork, surface,
   collision proposal, routes, SafeAnchor, quest, cửa, framing và placement.
 - `approval.json` sở hữu trạng thái duyệt, hash recipe/input/output, RGBA panorama,
   ba layer overlap và đúng năm record ảnh đá cuối cùng. `manifest.json` công bố
@@ -78,3 +78,7 @@ input, toàn bộ byte đầu ra và RGBA panorama trước lần ghi đầu ti�
 thất bại, không tự duyệt lại hoặc ghi đè artwork. `--verify` không ghi file.
 Danh sách cleanup/provenance nằm trong [source.md](../../../art-source/maps/truc-anh-lam/source.md).
 Không archive, không Unity/runtime, không commit/push, không bắt đầu Map05.
+
+## Height V1 approved-v2
+
+Người dùng duyệt map04-height-v1 ngày 2026-12-08. Cao độ, tuyến cầu và overlap giữ đúng preview; module PNG giữ nguyên. Lịch sử approved-v1 ở art-source/maps/truc-anh-lam/approvals/. Runtime tích hợp đang REVIEW_PENDING; 22 actor trong panorama là minh họa artwork, 24 actor gameplay dùng spatial.json riêng.
