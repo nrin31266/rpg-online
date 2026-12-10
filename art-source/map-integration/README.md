@@ -8,7 +8,13 @@ completion. Map02 Height V1 is now `thanh-truc-vien-approved-v2` and is integrat
 into CombatArena and was explicitly user-approved on2026-12-07. Map03 Height V1 is now `suong-hoa-nguyen-approved-v2` and its 25 original
 gameplay actors are approved in CombatArena. Map04 `truc-anh-lam-approved-v2`,
 its24 original actors and Q11 prop were user-approved on2026-12-09. Maps05–08
-retain their existing NSO sources; no Map05 integration work has started.
+retain their existing sources except Map05: the user approved exact Height V2 on
+2026-12-10. `bach-van-nhai-approved-v2` is selected for Map05 in CombatArena,
+with all25 existing actors and real spatial policies; gameplay was explicitly
+user-approved on 2026-12-10: **GAMEPLAY_APPROVED**. Final full-suite validation passed116/116 (all115 previous cases plus the
+evasion case); local Map05 integration is complete. See [Map05 gameplay integration](MAP05_GAMEPLAY.md).
+[Height V1](MAP05_REVIEW.md) and [Height V2 review evidence](previews/map05-height-v2/README.md)
+remain unchanged historical records. Map06–08 retain their existing NSO sources.
 
 The phase sections below preserve workflow history. Their review-only scenes
 and export provenance are not additional production maps. Current production

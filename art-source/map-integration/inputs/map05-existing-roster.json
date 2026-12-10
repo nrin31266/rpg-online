@@ -1,0 +1,679 @@
+{
+  "mapId": "mock_bachvannhai",
+  "respawn": 25.0,
+  "mobs": [
+    {
+      "slot": 0,
+      "id": "arena-222",
+      "level": 13,
+      "group": "BVN_DmtWest",
+      "home": [
+        9.65,
+        3.0
+      ],
+      "walk": [
+        7.5,
+        15.0
+      ],
+      "patrol": [
+        7.5,
+        9.9
+      ],
+      "flying": false,
+      "fixedAppearance": false,
+      "linhBien": false,
+      "sprites": [],
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_222.asset"
+    },
+    {
+      "slot": 1,
+      "id": "arena-222",
+      "level": 13,
+      "group": "BVN_DmtWest",
+      "home": [
+        11.25,
+        3.0
+      ],
+      "walk": [
+        7.5,
+        15.0
+      ],
+      "patrol": [
+        11.0,
+        11.5
+      ],
+      "flying": false,
+      "fixedAppearance": false,
+      "linhBien": false,
+      "sprites": [],
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_222.asset"
+    },
+    {
+      "slot": 2,
+      "id": "arena-222",
+      "level": 13,
+      "group": "BVN_DmtWest",
+      "home": [
+        12.85,
+        3.0
+      ],
+      "walk": [
+        7.5,
+        15.0
+      ],
+      "patrol": [
+        12.6,
+        15.0
+      ],
+      "flying": false,
+      "fixedAppearance": false,
+      "linhBien": false,
+      "sprites": [],
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_222.asset"
+    },
+    {
+      "slot": 3,
+      "id": "arena-134",
+      "level": 10,
+      "group": "BVN_OngHangLeft",
+      "home": [
+        4.45,
+        5.25
+      ],
+      "walk": [
+        4.0,
+        6.5
+      ],
+      "patrol": [
+        4.0,
+        4.7
+      ],
+      "flying": true,
+      "fixedAppearance": false,
+      "linhBien": false,
+      "sprites": [],
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_134.asset"
+    },
+    {
+      "slot": 4,
+      "id": "arena-134",
+      "level": 10,
+      "group": "BVN_OngHangLeft",
+      "home": [
+        6.05,
+        5.25
+      ],
+      "walk": [
+        4.0,
+        6.5
+      ],
+      "patrol": [
+        5.8,
+        6.5
+      ],
+      "flying": true,
+      "fixedAppearance": false,
+      "linhBien": false,
+      "sprites": [],
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_134.asset"
+    },
+    {
+      "slot": 5,
+      "id": "arena-134",
+      "level": 10,
+      "group": "BVN_OngHangMid",
+      "home": [
+        9.3,
+        5.25
+      ],
+      "walk": [
+        9.2,
+        11.0
+      ],
+      "patrol": [
+        9.2,
+        9.55
+      ],
+      "flying": true,
+      "fixedAppearance": false,
+      "linhBien": false,
+      "sprites": [],
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_134.asset"
+    },
+    {
+      "slot": 6,
+      "id": "arena-134",
+      "level": 10,
+      "group": "BVN_OngHangMid",
+      "home": [
+        10.9,
+        5.25
+      ],
+      "walk": [
+        9.2,
+        11.0
+      ],
+      "patrol": [
+        10.65,
+        11.0
+      ],
+      "flying": true,
+      "fixedAppearance": false,
+      "linhBien": false,
+      "sprites": [],
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_134.asset"
+    },
+    {
+      "slot": 7,
+      "id": "arena-134",
+      "level": 10,
+      "group": "BVN_OngHangHigh",
+      "home": [
+        19.05,
+        9.0
+      ],
+      "walk": [
+        18.2,
+        19.9
+      ],
+      "patrol": [
+        18.2,
+        19.9
+      ],
+      "flying": true,
+      "fixedAppearance": false,
+      "linhBien": false,
+      "sprites": [],
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_134.asset"
+    },
+    {
+      "slot": 8,
+      "id": "arena-222",
+      "level": 13,
+      "group": "BVN_DmtEastValley",
+      "home": [
+        30.55,
+        2.25
+      ],
+      "walk": [
+        25.0,
+        42.5
+      ],
+      "patrol": [
+        25.0,
+        30.8
+      ],
+      "flying": false,
+      "fixedAppearance": false,
+      "linhBien": false,
+      "sprites": [],
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_222.asset"
+    },
+    {
+      "slot": 9,
+      "id": "arena-222",
+      "level": 13,
+      "group": "BVN_DmtEastValley",
+      "home": [
+        32.15,
+        2.25
+      ],
+      "walk": [
+        25.0,
+        42.5
+      ],
+      "patrol": [
+        31.9000015,
+        32.4
+      ],
+      "flying": false,
+      "fixedAppearance": false,
+      "linhBien": false,
+      "sprites": [],
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_222.asset"
+    },
+    {
+      "slot": 10,
+      "id": "arena-222",
+      "level": 13,
+      "group": "BVN_DmtEastValley",
+      "home": [
+        33.75,
+        2.25
+      ],
+      "walk": [
+        25.0,
+        42.5
+      ],
+      "patrol": [
+        33.5,
+        34.0
+      ],
+      "flying": false,
+      "fixedAppearance": false,
+      "linhBien": false,
+      "sprites": [],
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_222.asset"
+    },
+    {
+      "slot": 11,
+      "id": "arena-222",
+      "level": 13,
+      "group": "BVN_DmtEastValley",
+      "home": [
+        35.35,
+        2.25
+      ],
+      "walk": [
+        25.0,
+        42.5
+      ],
+      "patrol": [
+        35.1,
+        35.6
+      ],
+      "flying": false,
+      "fixedAppearance": false,
+      "linhBien": false,
+      "sprites": [],
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_222.asset"
+    },
+    {
+      "slot": 12,
+      "id": "arena-222",
+      "level": 13,
+      "group": "BVN_DmtEastValley",
+      "home": [
+        36.95,
+        2.25
+      ],
+      "walk": [
+        25.0,
+        42.5
+      ],
+      "patrol": [
+        36.7,
+        42.5
+      ],
+      "flying": false,
+      "fixedAppearance": false,
+      "linhBien": false,
+      "sprites": [],
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_222.asset"
+    },
+    {
+      "slot": 13,
+      "id": "arena-222",
+      "level": 13,
+      "group": "BVN_DmtStepMid",
+      "home": [
+        22.85,
+        4.5
+      ],
+      "walk": [
+        22.8,
+        24.5
+      ],
+      "patrol": [
+        22.8,
+        23.1
+      ],
+      "flying": false,
+      "fixedAppearance": false,
+      "linhBien": false,
+      "sprites": [],
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_222.asset"
+    },
+    {
+      "slot": 14,
+      "id": "arena-222",
+      "level": 13,
+      "group": "BVN_DmtStepMid",
+      "home": [
+        24.4499989,
+        4.5
+      ],
+      "walk": [
+        22.8,
+        24.5
+      ],
+      "patrol": [
+        24.1999989,
+        24.5
+      ],
+      "flying": false,
+      "fixedAppearance": false,
+      "linhBien": false,
+      "sprites": [],
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_222.asset"
+    },
+    {
+      "slot": 15,
+      "id": "arena-134",
+      "level": 10,
+      "group": "BVN_OngMidCliff",
+      "home": [
+        24.6,
+        6.0
+      ],
+      "walk": [
+        23.6,
+        28.8
+      ],
+      "patrol": [
+        23.6,
+        24.85
+      ],
+      "flying": true,
+      "fixedAppearance": false,
+      "linhBien": false,
+      "sprites": [],
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_134.asset"
+    },
+    {
+      "slot": 16,
+      "id": "arena-134",
+      "level": 10,
+      "group": "BVN_OngMidCliff",
+      "home": [
+        26.2,
+        6.0
+      ],
+      "walk": [
+        23.6,
+        28.8
+      ],
+      "patrol": [
+        25.95,
+        26.45
+      ],
+      "flying": true,
+      "fixedAppearance": false,
+      "linhBien": false,
+      "sprites": [],
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_134.asset"
+    },
+    {
+      "slot": 17,
+      "id": "arena-134",
+      "level": 10,
+      "group": "BVN_OngMidCliff",
+      "home": [
+        27.8,
+        6.0
+      ],
+      "walk": [
+        23.6,
+        28.8
+      ],
+      "patrol": [
+        27.55,
+        28.8
+      ],
+      "flying": true,
+      "fixedAppearance": false,
+      "linhBien": false,
+      "sprites": [],
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_134.asset"
+    },
+    {
+      "slot": 18,
+      "id": "arena-222",
+      "level": 13,
+      "group": "BVN_DmtEastStep",
+      "home": [
+        30.3000011,
+        4.5
+      ],
+      "walk": [
+        29.5,
+        32.7
+      ],
+      "patrol": [
+        29.5,
+        30.5500011
+      ],
+      "flying": false,
+      "fixedAppearance": false,
+      "linhBien": false,
+      "sprites": [],
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_222.asset"
+    },
+    {
+      "slot": 19,
+      "id": "arena-222",
+      "level": 13,
+      "group": "BVN_DmtEastStep",
+      "home": [
+        31.9,
+        4.5
+      ],
+      "walk": [
+        29.5,
+        32.7
+      ],
+      "patrol": [
+        31.65,
+        32.7
+      ],
+      "flying": false,
+      "fixedAppearance": false,
+      "linhBien": false,
+      "sprites": [],
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_222.asset"
+    },
+    {
+      "slot": 20,
+      "id": "arena-134",
+      "level": 10,
+      "group": "BVN_OngEastPlateau",
+      "home": [
+        31.4,
+        6.0
+      ],
+      "walk": [
+        30.4,
+        35.6
+      ],
+      "patrol": [
+        30.4,
+        31.65
+      ],
+      "flying": true,
+      "fixedAppearance": false,
+      "linhBien": false,
+      "sprites": [],
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_134.asset"
+    },
+    {
+      "slot": 21,
+      "id": "arena-134",
+      "level": 10,
+      "group": "BVN_OngEastPlateau",
+      "home": [
+        33.0,
+        6.0
+      ],
+      "walk": [
+        30.4,
+        35.6
+      ],
+      "patrol": [
+        32.75,
+        33.25
+      ],
+      "flying": true,
+      "fixedAppearance": false,
+      "linhBien": false,
+      "sprites": [],
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_134.asset"
+    },
+    {
+      "slot": 22,
+      "id": "arena-134",
+      "level": 10,
+      "group": "BVN_OngEastPlateau",
+      "home": [
+        34.6,
+        6.0
+      ],
+      "walk": [
+        30.4,
+        35.6
+      ],
+      "patrol": [
+        34.35,
+        35.6
+      ],
+      "flying": true,
+      "fixedAppearance": false,
+      "linhBien": false,
+      "sprites": [],
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_134.asset"
+    },
+    {
+      "slot": 23,
+      "id": "arena-134",
+      "level": 10,
+      "group": "BVN_OngSummit",
+      "home": [
+        39.6499977,
+        6.75
+      ],
+      "walk": [
+        38.6,
+        42.3
+      ],
+      "patrol": [
+        38.6,
+        39.8999977
+      ],
+      "flying": true,
+      "fixedAppearance": false,
+      "linhBien": false,
+      "sprites": [],
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_134.asset"
+    },
+    {
+      "slot": 24,
+      "id": "arena-134",
+      "level": 10,
+      "group": "BVN_OngSummit",
+      "home": [
+        41.25,
+        6.75
+      ],
+      "walk": [
+        38.6,
+        42.3
+      ],
+      "patrol": [
+        41.0,
+        42.3
+      ],
+      "flying": true,
+      "fixedAppearance": false,
+      "linhBien": false,
+      "sprites": [],
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_134.asset"
+    }
+  ],
+  "anchors": [
+    {
+      "id": "exit_tal_to_bvn",
+      "zoneId": "mock_trucanhlam",
+      "kind": "EdgeExit",
+      "level": 8,
+      "quest": "Q8",
+      "destination": "mock_bachvannhai",
+      "position": [
+        209.625,
+        10.5
+      ],
+      "arrival": [
+        2.6,
+        3.0
+      ]
+    },
+    {
+      "id": "exit_bvn_to_tal",
+      "zoneId": "mock_bachvannhai",
+      "kind": "EdgeExit",
+      "level": 1,
+      "quest": "",
+      "destination": "mock_trucanhlam",
+      "position": [
+        1.6,
+        3.0
+      ],
+      "arrival": [
+        208.5,
+        10.5
+      ]
+    },
+    {
+      "id": "anchor_bvn",
+      "zoneId": "mock_bachvannhai",
+      "kind": "SafeAnchor",
+      "level": 1,
+      "quest": "",
+      "destination": "",
+      "position": [
+        6.0,
+        2.95
+      ],
+      "arrival": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "SealPlacement_2",
+      "zoneId": "mock_bachvannhai",
+      "kind": "QuestProp",
+      "level": 15,
+      "quest": "Q11",
+      "destination": "",
+      "position": [
+        40.5,
+        6.75
+      ],
+      "arrival": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "exit_bvn_to_xnc",
+      "zoneId": "mock_bachvannhai",
+      "kind": "EdgeExit",
+      "level": 8,
+      "quest": "Q8",
+      "destination": "mock_xichnhamcoc",
+      "position": [
+        44.2,
+        6.0
+      ],
+      "arrival": [
+        1.8,
+        7.5
+      ]
+    },
+    {
+      "id": "exit_xnc_to_bvn",
+      "zoneId": "mock_xichnhamcoc",
+      "kind": "EdgeExit",
+      "level": 1,
+      "quest": "",
+      "destination": "mock_bachvannhai",
+      "position": [
+        0.8,
+        7.5
+      ],
+      "arrival": [
+        43.2,
+        6.0
+      ]
+    }
+  ]
+}

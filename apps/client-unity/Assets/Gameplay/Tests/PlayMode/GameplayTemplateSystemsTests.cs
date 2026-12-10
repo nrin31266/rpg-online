@@ -909,13 +909,17 @@ namespace HuyenLo.ProbeTests
             motor.ClearInput();
             Assert.LessOrEqual(motor.Position.x, 22.65f, "Luan Vo Dai East arena wall must block exiting");
 
-            // Bach Van Nhai (059 raised +1 -> 60x15) & Xich Nham Coc (096) + SealPlacement_1..3
+            // Bach Van Nhai approved Height V2; Xich Nham Coc retains NSO096 and existing quest props.
             Assert.IsTrue(zoneMgr.SwitchZone(ArenaMockZoneManager.BachVanNhaiZoneId));
             yield return null;
             Assert.IsTrue(worldInter.IsAnchorActiveInCurrentZone("SealPlacement_2"));
-            var bvnBg0 = GameObject.Find("MapRoot_MockBachVanNhai/DistantBackdrop/Bg_0");
-            Assert.IsNotNull(bvnBg0);
-            Assert.LessOrEqual(bvnBg0.transform.position.y, 0.60f);
+            var bvnRoot = zoneMgr.FindZone(ArenaMockZoneManager.BachVanNhaiZoneId).mapRoot;
+            Assert.IsNull(bvnRoot.transform.Find("DistantBackdrop"));
+            Assert.Greater(bvnRoot.GetComponentsInChildren<Tilemap>(true).Length, 0);
+            Assert.AreEqual(25, combat.Mobs.Length);
+            Assert.AreEqual(new Vector2(180,42), (Vector2)zoneMgr.FindZone(ArenaMockZoneManager.BachVanNhaiZoneId).cameraBounds.bounds.size);
+            Assert.AreEqual(13, combat.Mobs.Count(m => m.view.Definition.id == "arena-134"));
+            Assert.AreEqual(12, combat.Mobs.Count(m => m.view.Definition.id == "arena-222"));
 
             Assert.IsTrue(zoneMgr.SwitchZone(ArenaMockZoneManager.XichNhamCocZoneId));
             yield return null;
@@ -1215,22 +1219,22 @@ namespace HuyenLo.ProbeTests
             motor.ClearInput();
             Assert.GreaterOrEqual(motor.Position.x, 8.95f, "Exposed horizontal NSO cliff wall at col 11 must block walking straight into raised dirt terrace");
 
-            // 5. Top-right East Exit on Bach Van Nhai (059 raised +1 -> 60x15) at 6.00u + ColliderOverlay toggle check
+            // 5. Approved Height V2 east pass at9u, native180u canvas and existing ColliderOverlay behavior
             Assert.IsTrue(zoneMgr.SwitchZone(ArenaMockZoneManager.BachVanNhaiZoneId));
             yield return null;
             dev.ShowColliders = true;
             Assert.IsTrue(GameObject.Find("MapRoot_MockBachVanNhai/ColliderOverlay").activeSelf, "F3 ColliderOverlay must activate for the active mock zone");
             dev.ShowColliders = false;
-            motor.PlaceOnGround(new Vector2(42.5f, 6.10f), resetCombat: false);
+            motor.PlaceOnGround(new Vector2(177f, 9.10f), resetCombat: false);
             yield return new WaitForFixedUpdate();
             motor.SetMove(1f);
             for (int f = 0; f < 40; f++) yield return new WaitForFixedUpdate();
             motor.ClearInput();
-            Assert.Less(motor.Position.x, 45.0f, "Bach Van Nhai East boundary wall must keep player near exit edge");
+            Assert.Less(motor.Position.x, 180f, "Approved Map05 East boundary keeps player inside180u canvas");
 
             Assert.IsTrue(worldInter.TryGetAnchorPosition("exit_bvn_to_xnc", out Vector3 bvnExitPos));
-            Assert.AreEqual(6.00f, bvnExitPos.y, 0.05f);
-            motor.PlaceOnGround(new Vector2(43.2f, 6.10f), resetCombat: false);
+            Assert.AreEqual(9.00f, bvnExitPos.y, 0.05f);
+            motor.PlaceOnGround(new Vector2(178.5f, 9.10f), resetCombat: false);
             yield return new WaitForFixedUpdate();
             yield return null;
             Assert.IsTrue(motor.Grounded);
@@ -1296,6 +1300,10 @@ namespace HuyenLo.ProbeTests
                 else if(z.zoneId==ArenaMockZoneManager.TrucAnhLamZoneId)
                 {
                     Assert.AreEqual(0f,cb.min.x,.02f);Assert.AreEqual(210f,cb.max.x,.02f);Assert.AreEqual(27f,cb.size.y,.02f);
+                }
+                else if(z.zoneId==ArenaMockZoneManager.BachVanNhaiZoneId)
+                {
+                    Assert.AreEqual(0f,cb.min.x,.02f);Assert.AreEqual(180f,cb.max.x,.02f);Assert.AreEqual(42f,cb.size.y,.02f);
                 }
                 else
                     Assert.AreEqual(ZoneMatrixTopology.TileSize, cb.min.x, 0.02f, $"{z.zoneId} CameraBounds must crop col 0 sentinel frame");

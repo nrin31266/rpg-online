@@ -1,0 +1,1093 @@
+{
+  "status": "GAMEPLAY_APPROVED",
+  "date": "2026-12-10",
+  "head": "3439d4fd7a45445360895627aee558cb20cd8005",
+  "branch": "Son-world-maps",
+  "version": "bach-van-nhai-approved-v2",
+  "environment": {
+    "unity": "6000.5.9f1 ARM64",
+    "mcp": "10.0.0",
+    "python": "3.12.3 ARM64",
+    "pillow": "10.2.0 Raqm",
+    "graphics": "Metal",
+    "device": "Apple M1 Pro"
+  },
+  "approvedHeightV2GeometryExact": true,
+  "nativeGameplayParity": [
+    {
+      "phase": 0,
+      "role": "environment_only_actual_gameplay_root",
+      "changedPixels": 0,
+      "bbox": null,
+      "unityRgbaSha256": "e3fd8c56af7bcb6d30dc02f949508991cde5d4a19bdccd3c25644ffb9b7e97b5",
+      "sourceRgbaSha256": "e3fd8c56af7bcb6d30dc02f949508991cde5d4a19bdccd3c25644ffb9b7e97b5"
+    },
+    {
+      "phase": 1,
+      "role": "environment_only_actual_gameplay_root",
+      "changedPixels": 0,
+      "bbox": null,
+      "unityRgbaSha256": "f94789aaced68125537ac43601ff15408d0295664d6d807dbdb42594ec7f0780",
+      "sourceRgbaSha256": "f94789aaced68125537ac43601ff15408d0295664d6d807dbdb42594ec7f0780"
+    },
+    {
+      "phase": 2,
+      "role": "environment_only_actual_gameplay_root",
+      "changedPixels": 0,
+      "bbox": null,
+      "unityRgbaSha256": "c1b790bb1276e6e0bcd3c24de3b7ca0dc1ea0f58336774954f1b9e9f38a3e3e0",
+      "sourceRgbaSha256": "c1b790bb1276e6e0bcd3c24de3b7ca0dc1ea0f58336774954f1b9e9f38a3e3e0"
+    },
+    {
+      "phase": 3,
+      "role": "environment_only_actual_gameplay_root",
+      "changedPixels": 0,
+      "bbox": null,
+      "unityRgbaSha256": "cb420e22350856aecef70de2b5a40d2e90fef3496a40aceb378ed74dfcaceebc",
+      "sourceRgbaSha256": "cb420e22350856aecef70de2b5a40d2e90fef3496a40aceb378ed74dfcaceebc"
+    }
+  ],
+  "rebuild": {
+    "method": "Real BambooProbeArenaAuthoring.Build across all zones; compare bounds,colliders,tile cells,roster and spatial values; restore saved integrated scene bytes afterward to preserve object fileIDs",
+    "zones": [
+      {
+        "zoneId": "zone_sandbox",
+        "sameGeometryAndMobSpatial": true
+      },
+      {
+        "zoneId": "mock_vankhe",
+        "sameGeometryAndMobSpatial": true
+      },
+      {
+        "zoneId": "mock_thanhtrucvien",
+        "sameGeometryAndMobSpatial": true
+      },
+      {
+        "zoneId": "mock_luanvodai",
+        "sameGeometryAndMobSpatial": true
+      },
+      {
+        "zoneId": "mock_suonghoa",
+        "sameGeometryAndMobSpatial": true
+      },
+      {
+        "zoneId": "mock_trucanhlam",
+        "sameGeometryAndMobSpatial": true
+      },
+      {
+        "zoneId": "mock_bachvannhai",
+        "sameGeometryAndMobSpatial": true
+      },
+      {
+        "zoneId": "mock_xichnhamcoc",
+        "sameGeometryAndMobSpatial": true
+      },
+      {
+        "zoneId": "mock_coancamdia",
+        "sameGeometryAndMobSpatial": true
+      }
+    ]
+  },
+  "rebuildSideEffects": [
+    {
+      "path": "apps/client-unity/Assets/GameArt/Environment/Bamboo/NsoAtlas1_BambooPalette.prefab",
+      "restoredExactInitial": true,
+      "source": "HEAD"
+    },
+    {
+      "path": "apps/client-unity/Assets/GameArt/Environment/Bamboo/tiles_padded.png",
+      "restoredExactInitial": true,
+      "source": "existing local LFS object"
+    },
+    {
+      "path": "apps/client-unity/Assets/GameArt/Environment/Majo/NsoAtlas2_MajoPalette.prefab",
+      "restoredExactInitial": true,
+      "source": "HEAD"
+    },
+    {
+      "path": "apps/client-unity/Assets/GameArt/Environment/Majo/tiles_padded.png",
+      "restoredExactInitial": true,
+      "source": "existing local LFS object"
+    },
+    {
+      "path": "apps/client-unity/Assets/GameArt/Environment/Ruins/NsoAtlas4_RuinsPalette.prefab",
+      "restoredExactInitial": true,
+      "source": "HEAD"
+    },
+    {
+      "path": "apps/client-unity/Assets/GameArt/Environment/Volcano/NsoAtlas3_VolcanoPalette.prefab",
+      "restoredExactInitial": true,
+      "source": "HEAD"
+    }
+  ],
+  "protection": {
+    "snapshotFiles": 6504,
+    "changedExisting": [
+      ".githooks/large-file-allowlist.txt",
+      "apps/client-unity/Assets/Gameplay/Editor/MapArtwork/GameplayMapAuthoring.cs",
+      "apps/client-unity/Assets/Gameplay/Editor/MapArtwork/Map01NpcReviewBuilder.cs",
+      "apps/client-unity/Assets/Gameplay/Scenes/CombatArena.unity",
+      "apps/client-unity/Assets/Gameplay/Tests/MapArtworkEditor/GameplayMapAuthoringTests.cs",
+      "apps/client-unity/Assets/Gameplay/Tests/MapArtworkEditor/Map05ReviewTests.cs",
+      "apps/client-unity/Assets/Gameplay/Tests/MapArtworkEditor/Map05V2ReviewTests.cs",
+      "apps/client-unity/Assets/Gameplay/Tests/MapArtworkPlayMode/HuyenLo.MapArtwork.PlayMode.Tests.asmdef",
+      "apps/client-unity/Assets/Gameplay/Tests/PlayMode/BambooProbeArenaTests.cs",
+      "apps/client-unity/Assets/Gameplay/Tests/PlayMode/GameplayTemplateSystemsTests.cs",
+      "art-source/map-integration/README.md",
+      "art-source/map-integration/test_map05.py",
+      "art-source/map-integration/zone-sources.json",
+      "docs/04-production/roadmap.md"
+    ],
+    "allOtherExistingFilesMatchInitialSha": true,
+    "preservedDirty": [
+      {
+        "path": "apps/client-unity/Assets/GameArt/UI/Fonts/BeVietnamPro-Bold SDF.asset",
+        "sha256": "44e6d67e4b631ef2c7acf0127628d61bf58247573626155c88e937c858348edf"
+      },
+      {
+        "path": "apps/client-unity/Assets/GameArt/UI/Fonts/BeVietnamPro-Medium SDF.asset",
+        "sha256": "34423ea50a7e04dd37e27e678eef3ab5813b19265444e0fc55377e70921eafc1"
+      },
+      {
+        "path": "apps/client-unity/Assets/GameArt/UI/Fonts/BeVietnamPro-Regular SDF.asset",
+        "sha256": "0591a978068f26600151b53d4699b91827644f742f592654ef31080fda4cebf2"
+      },
+      {
+        "path": "apps/client-unity/Assets/GameArt/UI/Fonts/NotoSans-Regular SDF.asset",
+        "sha256": "4fe746b00ee59a8d0bdac65306c899e67227507a62d27df28604ebdea57d6275"
+      },
+      {
+        "path": "apps/client-unity/Assets/GameArt/UI/Fonts/Philosopher-Bold SDF.asset",
+        "sha256": "61f94ac5daf5d84e7ef8003bc07e40728544e923415ebb8604bce7c4d43147a7"
+      },
+      {
+        "path": "apps/client-unity/Packages/packages-lock.json",
+        "sha256": "d5093dc480c9ef4910254ea7c657ecc0486faa644eeba19cdb9b8637d32c4acf"
+      }
+    ],
+    "noFontRestoration": true,
+    "originalApprovedV1AndHeightV1AndHeightV2Untouched": true,
+    "sharedRuntimeCodeUntouched": true,
+    "map01To04And06To08AssetsUntouched": true,
+    "stagedFiles": []
+  },
+  "newLargeFiles": [
+    {
+      "path": "art-source/map-integration/exports/bach-van-nhai-approved-v2/assembly.json",
+      "bytes": 12534420,
+      "lfs": false,
+      "allowlisted": true
+    },
+    {
+      "path": "art/maps/bach-van-nhai-approved-v2/review/environment-phase-1.png",
+      "bytes": 1241721,
+      "lfs": true,
+      "allowlisted": false
+    },
+    {
+      "path": "art/maps/bach-van-nhai-approved-v2/review/environment-phase-2.png",
+      "bytes": 1242042,
+      "lfs": true,
+      "allowlisted": false
+    },
+    {
+      "path": "art/maps/bach-van-nhai-approved-v2/review/environment-phase-3.png",
+      "bytes": 1242034,
+      "lfs": true,
+      "allowlisted": false
+    },
+    {
+      "path": "art/maps/bach-van-nhai-approved-v2/review/panorama.png",
+      "bytes": 1241939,
+      "lfs": true,
+      "allowlisted": false
+    }
+  ],
+  "pythonTests": {
+    "map05RegressionPassed": 10,
+    "promotionTestsPassed": 3,
+    "toolingPassed": 7
+  },
+  "checks": {
+    "guidMeta": "PASS; final count in validation result",
+    "docLinks": "PASS; final count recorded in closeout checks",
+    "trackedGuardAll": "PASS",
+    "gitLfsFsck": "PASS",
+    "gitDiffCheck": "PASS"
+  },
+  "limitations": [
+    "New Huyen Lo art222 still missing; original NSO222 is used without identity substitution.",
+    "DEV eligibility/gear/level and AI isolation are documented fixtures; weapon casts, native drops, pickups, reward and respawn use original services.",
+    "Map04 hosted CI remains unverified without an existing authenticated API method.",
+    "Local Map05 integration approved by user; production/online gates remain unverified. Map04 hosted CI remains outside this local validation.",
+    "Local Map05 integration approved by user; production/online gates remain unverified. Map04 hosted CI remains outside this local validation."
+  ],
+  "unityTestJobs": {
+    "fullInitial": {
+      "job_id": "4700aed5c6564e21b52ac410c57c732d",
+      "status": "failed",
+      "mode": "PlayMode",
+      "started_unix_ms": 1796900778323,
+      "finished_unix_ms": 1796902783329,
+      "last_update_unix_ms": 1796902783329,
+      "progress": {
+        "completed": 115,
+        "total": 115,
+        "current_test_full_name": null,
+        "current_test_started_unix_ms": 1796902781732,
+        "last_finished_test_full_name": "HuyenLo.MapArtwork.Tests.Map05V2HeightPlayTests.WaterfallUsesFourNativePhasesAt180msAndLoopsInPlay",
+        "last_finished_unix_ms": 1796902783304,
+        "stuck_suspected": false,
+        "editor_is_focused": false,
+        "blocked_reason": null,
+        "failures_so_far": [
+          {
+            "full_name": "HuyenLo.ProbeTests.BambooProbeArenaTests.SplashPropagationWallsStatusAndPixelChainWork",
+            "message": "  Expected: same as <Small290 (UnityEngine.Sprite)>\n  But was:  <Small290 (UnityEngine.Sprite)>\n"
+          },
+          {
+            "full_name": "HuyenLo.ProbeTests.GameplayTemplateSystemsTests.MultiTierOverhaul_Loot_MobWalls_ElevatedExits_AndAll8MapsValid",
+            "message": "  Expected: 6.0d +/- 0.05000000074505806d\n  But was:  9.0d\n"
+          }
+        ],
+        "failures_capped": false
+      },
+      "error": null,
+      "result": null
+    },
+    "targetedAfterCorrections": {
+      "job_id": "6ff3eab4fd6b4b9690ad8f033bcd0f15",
+      "status": "succeeded",
+      "mode": "PlayMode",
+      "started_unix_ms": 1796902849612,
+      "finished_unix_ms": 1796902866638,
+      "last_update_unix_ms": 1796902866638,
+      "progress": {
+        "completed": 3,
+        "total": 3,
+        "current_test_full_name": null,
+        "current_test_started_unix_ms": 1796902865604,
+        "last_finished_test_full_name": "HuyenLo.MapArtwork.Tests.Map05GameplayIntegrationTests.NativeBanditEvasionUsesUnchangedDamageRule",
+        "last_finished_unix_ms": 1796902866621,
+        "stuck_suspected": false,
+        "editor_is_focused": false,
+        "blocked_reason": null,
+        "failures_so_far": [],
+        "failures_capped": false
+      },
+      "error": null,
+      "result": {
+        "mode": "PlayMode",
+        "summary": {
+          "total": 3,
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "durationSeconds": 10.9649885,
+          "resultState": "Passed"
+        },
+        "results": [
+          {
+            "name": "SplashPropagationWallsStatusAndPixelChainWork",
+            "fullName": "HuyenLo.ProbeTests.BambooProbeArenaTests.SplashPropagationWallsStatusAndPixelChainWork",
+            "state": "Passed",
+            "durationSeconds": 2.6873955,
+            "message": null,
+            "stackTrace": null,
+            "output": ""
+          },
+          {
+            "name": "MultiTierOverhaul_Loot_MobWalls_ElevatedExits_AndAll8MapsValid",
+            "fullName": "HuyenLo.ProbeTests.GameplayTemplateSystemsTests.MultiTierOverhaul_Loot_MobWalls_ElevatedExits_AndAll8MapsValid",
+            "state": "Passed",
+            "durationSeconds": 7.2107673,
+            "message": null,
+            "stackTrace": null,
+            "output": ""
+          },
+          {
+            "name": "NativeBanditEvasionUsesUnchangedDamageRule",
+            "fullName": "HuyenLo.MapArtwork.Tests.Map05GameplayIntegrationTests.NativeBanditEvasionUsesUnchangedDamageRule",
+            "state": "Passed",
+            "durationSeconds": 1.016736,
+            "message": null,
+            "stackTrace": null,
+            "output": ""
+          }
+        ]
+      }
+    },
+    "editFinal": {
+      "job_id": "aad7d89f0c4a4fdba5c61b11684125a7",
+      "summary": {
+        "total": 8,
+        "passed": 8,
+        "failed": 0,
+        "skipped": 0,
+        "durationSeconds": 36.2990959,
+        "resultState": "Passed"
+      }
+    },
+    "fullInitialSummary": {
+      "rootAttributes": {
+        "id": "2",
+        "testcasecount": "115",
+        "result": "Failed(Child)",
+        "total": "115",
+        "passed": "113",
+        "failed": "2",
+        "inconclusive": "0",
+        "skipped": "0",
+        "asserts": "0",
+        "engine-version": "3.5.0.0",
+        "clr-version": "4.0.30319.42000",
+        "start-time": "2026-12-10 11:06:23Z",
+        "end-time": "2026-12-10 11:39:43Z",
+        "duration": "1999.4721782"
+      },
+      "caseCount": 115,
+      "failed": [
+        {
+          "name": "HuyenLo.ProbeTests.BambooProbeArenaTests.SplashPropagationWallsStatusAndPixelChainWork",
+          "result": "Failed",
+          "message": "  Expected: same as <Small290 (UnityEngine.Sprite)>\n  But was:  <Small290 (UnityEngine.Sprite)>\n",
+          "stack": "at HuyenLo.ProbeTests.BambooProbeArenaTests.SplashPropagationWallsStatusAndPixelChainWork () [0x00f5d] in /Users/mac/Documents/STUDENT/GameUnity/rpg-online/apps/client-unity/Assets/Gameplay/Tests/PlayMode/BambooProbeArenaTests.cs:706\n"
+        },
+        {
+          "name": "HuyenLo.ProbeTests.GameplayTemplateSystemsTests.MultiTierOverhaul_Loot_MobWalls_ElevatedExits_AndAll8MapsValid",
+          "result": "Failed",
+          "message": "  Expected: 6.0d +/- 0.05000000074505806d\n  But was:  9.0d\n",
+          "stack": "at HuyenLo.ProbeTests.GameplayTemplateSystemsTests+<MultiTierOverhaul_Loot_MobWalls_ElevatedExits_AndAll8MapsValid>d__22.MoveNext () [0x0061c] in /Users/mac/Documents/STUDENT/GameUnity/rpg-online/apps/client-unity/Assets/Gameplay/Tests/PlayMode/GameplayTemplateSystemsTests.cs:1236\nat UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in ./Library/PackageCache/com.unity.test-framework@1405238725ab/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:44\n"
+        }
+      ]
+    },
+    "interpretation": "Final complete Full PlayMode116/116 PASS,0FAIL,0SKIP; all115 original cases covered plus native evasion. Final EditMode8/8 PASS. No baseline exception or test suppression.",
+    "fullFinal": {
+      "job_id": "5ca20c55ff8749e68e07157275dcbd54",
+      "summary": {
+        "total": 116,
+        "passed": 116,
+        "failed": 0,
+        "skipped": 0,
+        "durationSeconds": 1976.0293898,
+        "resultState": "Passed"
+      }
+    }
+  },
+  "handoff": {
+    "scene": "Assets/Gameplay/Scenes/CombatArena.unity",
+    "zone": "mock_bachvannhai",
+    "level": 13,
+    "playerClass": 1,
+    "mobs": 25,
+    "bee": 13,
+    "bandit": 12,
+    "focused": false,
+    "inputEnabled": true,
+    "mapEnabled": false,
+    "modal": false,
+    "playing": true,
+    "paused": false,
+    "sceneDirty": false,
+    "health": 842,
+    "maxHealth": 842,
+    "mp": 371,
+    "feet": "(3.00, 6.01)",
+    "ai": true,
+    "invulnerable": false,
+    "runInBackground": false,
+    "fontTaskGuardActive": false,
+    "questFixture": "DEV eligibility before Q10+acceptQ10,Lv13Sword; runtime only; default progression unchanged",
+    "historicalRuntimeReviewFixture": true
+  },
+  "inputSmoke": {
+    "method": "Synthetic RightArrow400ms after actual OS Unity activation; original action map/focus lifecycle; no review repair",
+    "focused": true,
+    "inputEnabled": true,
+    "mapEnabled": true,
+    "moveReferenceMatches": true,
+    "jumpReferenceMatches": true,
+    "startX": 3.0,
+    "endX": 5.68813372,
+    "deltaX": 2.68813372
+  },
+  "editorStatistics": {
+    "scene": "Assets/Gameplay/Scenes/CombatArena.unity",
+    "dirty": false,
+    "artwork": {
+      "mapId": "mock_bachvannhai",
+      "placements": 6681,
+      "importedSprites": 117,
+      "gameObjects": 216,
+      "tilemaps": 5,
+      "spriteRenderers": 102,
+      "colliders": 51,
+      "importedPngBytes": 2664639,
+      "rawTextureBytes": 758711380,
+      "profilerTextureBytes": 1517466220,
+      "buildMilliseconds": 0.0
+    },
+    "colliders": 51,
+    "terrainColliders": 48,
+    "mobs": 25,
+    "source": "bach-van-nhai-approved-v2"
+  },
+  "validation": {
+    "guidMeta": {
+      "files": 3301,
+      "errors": 0,
+      "warnings": 0
+    },
+    "repositoryDocLinks": {
+      "checked": 763,
+      "errors": 0
+    },
+    "trackedGuardAll": "PASS",
+    "gitLfsFsck": "PASS",
+    "gitDiffCheck": "PASS",
+    "gitCachedDiffCheck": "PASS",
+    "toolingTests": {
+      "passed": 7,
+      "failed": 0
+    },
+    "promotionVerify": "PASS exact geometry/history, four frames and package checksum",
+    "consoleCaptureWarnings": [
+      "Ignoring depth surface load action as it is memoryless",
+      "Ignoring depth surface store action as it is memoryless"
+    ],
+    "noNewCompileOrGameplayErrors": true
+  },
+  "map05LocalLinksChecked": 22,
+  "artifacts": {
+    "newFileCount": 32,
+    "newWorkingBytes": 18938707,
+    "rawEvidenceBytes": 28866275,
+    "rawEvidencePath": "/tmp/huyen-lo-map05-gameplay"
+  },
+  "completion": "COMPLETE_LOCAL_MAP05_INTEGRATION",
+  "gameplayApproval": {
+    "status": "GAMEPLAY_APPROVED",
+    "reviewer": "Người dùng",
+    "date": "2026-12-10",
+    "evidence": "Explicit user confirmation after direct Map05 gameplay review in this conversation.",
+    "scope": "Map05 local CombatArena artwork/physics/gameplay integration; no production or online gate approval."
+  },
+  "closeoutPythonTests": {
+    "passed": 3,
+    "failed": 0,
+    "scope": "promotion selection, source locks/history and existing25 actor mapping"
+  },
+  "closeout": {
+    "date": "2026-12-10",
+    "fullPlayMode": {
+      "jobId": "5ca20c55ff8749e68e07157275dcbd54",
+      "total": 116,
+      "passed": 116,
+      "failed": 0,
+      "skipped": 0,
+      "durationSeconds": 1976.0293898,
+      "resultState": "Passed",
+      "previous115AllIncluded": true,
+      "additionalCases": [
+        "HuyenLo.MapArtwork.Tests.Map05GameplayIntegrationTests.NativeBanditEvasionUsesUnchangedDamageRule"
+      ],
+      "resultFile": "/tmp/huyen-lo-map05-closeout/full-play-result.json",
+      "resultSha256": "474d338618f58d7a84f1283cf419d3aa6acf41666a11d3ddfb729b8762f903dd",
+      "resultXml": "/tmp/huyen-lo-map05-closeout/full-play-results.xml",
+      "resultXmlSha256": "bfafe8fc19ed00533cb223216074062e22bca936c7e939a142d1a87786f74f21"
+    },
+    "nativeGameplayParity": [
+      {
+        "phase": 0,
+        "role": "environment_only_actual_gameplay_root",
+        "changedPixels": 0,
+        "unityRgbaSha256": "e3fd8c56af7bcb6d30dc02f949508991cde5d4a19bdccd3c25644ffb9b7e97b5",
+        "sourceRgbaSha256": "e3fd8c56af7bcb6d30dc02f949508991cde5d4a19bdccd3c25644ffb9b7e97b5",
+        "dimensions": [
+          17280,
+          4032
+        ]
+      },
+      {
+        "phase": 1,
+        "role": "environment_only_actual_gameplay_root",
+        "changedPixels": 0,
+        "unityRgbaSha256": "f94789aaced68125537ac43601ff15408d0295664d6d807dbdb42594ec7f0780",
+        "sourceRgbaSha256": "f94789aaced68125537ac43601ff15408d0295664d6d807dbdb42594ec7f0780",
+        "dimensions": [
+          17280,
+          4032
+        ]
+      },
+      {
+        "phase": 2,
+        "role": "environment_only_actual_gameplay_root",
+        "changedPixels": 0,
+        "unityRgbaSha256": "c1b790bb1276e6e0bcd3c24de3b7ca0dc1ea0f58336774954f1b9e9f38a3e3e0",
+        "sourceRgbaSha256": "c1b790bb1276e6e0bcd3c24de3b7ca0dc1ea0f58336774954f1b9e9f38a3e3e0",
+        "dimensions": [
+          17280,
+          4032
+        ]
+      },
+      {
+        "phase": 3,
+        "role": "environment_only_actual_gameplay_root",
+        "changedPixels": 0,
+        "unityRgbaSha256": "cb420e22350856aecef70de2b5a40d2e90fef3496a40aceb378ed74dfcaceebc",
+        "sourceRgbaSha256": "cb420e22350856aecef70de2b5a40d2e90fef3496a40aceb378ed74dfcaceebc",
+        "dimensions": [
+          17280,
+          4032
+        ]
+      }
+    ],
+    "editor": {
+      "project": "/Users/mac/Documents/STUDENT/GameUnity/rpg-online/apps/client-unity/Assets",
+      "scene": "Assets/Gameplay/Scenes/CombatArena.unity",
+      "dirty": false,
+      "playing": false,
+      "paused": false,
+      "sceneCount": 1,
+      "mobCount": 25,
+      "bee": 13,
+      "bandit": 12,
+      "definitions": [
+        "Assets/GameArt/Probes/CombatArena/Mob_222.asset",
+        "Assets/GameArt/Probes/CombatArena/Mob_134.asset"
+      ],
+      "missingScripts": 0,
+      "missingReferences": [],
+      "colliders": 51,
+      "fontGuard": false
+    },
+    "checks": {
+      "FullPlayMode116": "PASS",
+      "EditMode8": "PASS",
+      "PromotionHistoryAndFourSourceFrames": "PASS",
+      "PythonSourceLocksAndRoster3": "PASS",
+      "GuidMeta3303": "PASS",
+      "DocLinks765": "PASS",
+      "RepositoryGuardAll": "PASS",
+      "GitLfsFsck": "PASS",
+      "GitDiffCheck": "PASS",
+      "GitCachedDiffCheck": "PASS",
+      "FreshNativeParity4": "PASS",
+      "MissingReferencesAudit": "PASS",
+      "NoNativeConsoleErrors": "PASS"
+    },
+    "protection": {
+      "snapshotFiles": 6536,
+      "changedFiles": [
+        "art-source/map-integration/MAP05_GAMEPLAY.md",
+        "art-source/map-integration/README.md",
+        "art-source/map-integration/export_map05_spatial.py",
+        "art-source/map-integration/exports/bach-van-nhai-approved-v2/assembly.json",
+        "art-source/map-integration/exports/bach-van-nhai-approved-v2/physics.json",
+        "art-source/map-integration/exports/bach-van-nhai-approved-v2/spatial.json",
+        "art-source/map-integration/exports/bach-van-nhai-approved-v2/verification.json",
+        "art-source/map-integration/promote_map05_v2.py",
+        "art/maps/bach-van-nhai-approved-v2/README.md",
+        "art/maps/bach-van-nhai-approved-v2/SHA256SUMS",
+        "art/maps/bach-van-nhai-approved-v2/approval.json",
+        "art/maps/bach-van-nhai-approved-v2/manifest.json",
+        "docs/04-production/roadmap.md"
+      ],
+      "newFiles": [],
+      "allOtherFilesMatchIntake": true,
+      "sceneBytesUnchanged": true,
+      "fixtureSaved": false,
+      "sixDirtyFilesMatchIntake": true,
+      "stagedFiles": []
+    },
+    "editMode": {
+      "jobId": "aad7d89f0c4a4fdba5c61b11684125a7",
+      "total": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "durationSeconds": 36.2990959,
+      "resultState": "Passed"
+    },
+    "console": {
+      "nativeErrors": 0,
+      "nativeWarnings": 1,
+      "nativeLogs": 9,
+      "method": "Void GetCountsByType(Int32 ByRef, Int32 ByRef, Int32 ByRef)"
+    },
+    "consoleNotes": [
+      "One Unity AI Toolkit Account API accessibility warning; no project compile/gameplay errors.",
+      "MCP misclassifies TestRunner informational logs; native Unity GetCountsByType reports zero errors. Installed ResultsWriter.cs line34 logs saving results as LogType.Log.",
+      "In-memory reference audit updated to SerializedProperty.objectReferenceEntityIdValue for pinned Editor; no project C# source changed."
+    ]
+  },
+  "checkpoint": {
+    "parent": "3439d4fd7a45445360895627aee558cb20cd8005",
+    "branch": "Son-world-maps",
+    "status": "LOCAL_VALIDATION_COMPLETE_READY_FOR_COMMIT",
+    "fullPlayMode": {
+      "jobId": "04dae0252d524bb3ae99f504ede2c9fb",
+      "total": 116,
+      "passed": 116,
+      "failed": 0,
+      "skipped": 0,
+      "durationSeconds": 1992.2703545,
+      "resultState": "Passed"
+    },
+    "editMode": {
+      "jobId": "606c091972c449299e5bbdefd536a806",
+      "total": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "durationSeconds": 7.6278939,
+      "resultState": "Passed"
+    },
+    "nativeGameplayParity": [
+      {
+        "phase": 0,
+        "role": "environment_only_actual_gameplay_root",
+        "changedPixels": 0,
+        "unityRgbaSha256": "e3fd8c56af7bcb6d30dc02f949508991cde5d4a19bdccd3c25644ffb9b7e97b5",
+        "sourceRgbaSha256": "e3fd8c56af7bcb6d30dc02f949508991cde5d4a19bdccd3c25644ffb9b7e97b5",
+        "dimensions": [
+          17280,
+          4032
+        ]
+      },
+      {
+        "phase": 1,
+        "role": "environment_only_actual_gameplay_root",
+        "changedPixels": 0,
+        "unityRgbaSha256": "f94789aaced68125537ac43601ff15408d0295664d6d807dbdb42594ec7f0780",
+        "sourceRgbaSha256": "f94789aaced68125537ac43601ff15408d0295664d6d807dbdb42594ec7f0780",
+        "dimensions": [
+          17280,
+          4032
+        ]
+      },
+      {
+        "phase": 2,
+        "role": "environment_only_actual_gameplay_root",
+        "changedPixels": 0,
+        "unityRgbaSha256": "c1b790bb1276e6e0bcd3c24de3b7ca0dc1ea0f58336774954f1b9e9f38a3e3e0",
+        "sourceRgbaSha256": "c1b790bb1276e6e0bcd3c24de3b7ca0dc1ea0f58336774954f1b9e9f38a3e3e0",
+        "dimensions": [
+          17280,
+          4032
+        ]
+      },
+      {
+        "phase": 3,
+        "role": "environment_only_actual_gameplay_root",
+        "changedPixels": 0,
+        "unityRgbaSha256": "cb420e22350856aecef70de2b5a40d2e90fef3496a40aceb378ed74dfcaceebc",
+        "sourceRgbaSha256": "cb420e22350856aecef70de2b5a40d2e90fef3496a40aceb378ed74dfcaceebc",
+        "dimensions": [
+          17280,
+          4032
+        ]
+      }
+    ],
+    "rebuild": {
+      "method": "Real BambooProbeArenaAuthoring.Build across all zones; compare bounds,colliders,tile cells,roster and spatial values; restore saved integrated scene bytes afterward to preserve object fileIDs",
+      "zones": [
+        {
+          "zoneId": "zone_sandbox",
+          "sameGeometryAndMobSpatial": true
+        },
+        {
+          "zoneId": "mock_vankhe",
+          "sameGeometryAndMobSpatial": true
+        },
+        {
+          "zoneId": "mock_thanhtrucvien",
+          "sameGeometryAndMobSpatial": true
+        },
+        {
+          "zoneId": "mock_luanvodai",
+          "sameGeometryAndMobSpatial": true
+        },
+        {
+          "zoneId": "mock_suonghoa",
+          "sameGeometryAndMobSpatial": true
+        },
+        {
+          "zoneId": "mock_trucanhlam",
+          "sameGeometryAndMobSpatial": true
+        },
+        {
+          "zoneId": "mock_bachvannhai",
+          "sameGeometryAndMobSpatial": true
+        },
+        {
+          "zoneId": "mock_xichnhamcoc",
+          "sameGeometryAndMobSpatial": true
+        },
+        {
+          "zoneId": "mock_coancamdia",
+          "sameGeometryAndMobSpatial": true
+        }
+      ]
+    },
+    "editor": {
+      "project": "/Users/mac/Documents/STUDENT/GameUnity/rpg-online/apps/client-unity/Assets",
+      "scene": "Assets/Gameplay/Scenes/CombatArena.unity",
+      "dirty": false,
+      "playing": false,
+      "paused": false,
+      "sceneCount": 1,
+      "mobCount": 25,
+      "bee": 13,
+      "bandit": 12,
+      "definitions": [
+        "Assets/GameArt/Probes/CombatArena/Mob_222.asset",
+        "Assets/GameArt/Probes/CombatArena/Mob_134.asset"
+      ],
+      "missingScripts": 0,
+      "missingReferences": [],
+      "colliders": 51,
+      "fontGuard": true
+    },
+    "console": {
+      "nativeErrors": 0,
+      "nativeWarnings": 1,
+      "nativeLogs": 5,
+      "compile": false
+    },
+    "pythonRegression": {
+      "mainPassed": 13,
+      "spatialHashRecheckPassed": 3,
+      "isolatedPassed": 13
+    },
+    "isolatedSnapshot": {
+      "files": 6537,
+      "allSnapshotBytesUnchanged": true,
+      "spatialRebuildExact": true,
+      "noMap06DraftDependency": true
+    },
+    "isolatedChecks": [
+      {
+        "name": "snapshot-doc-links",
+        "exitCode": 0,
+        "command": [
+          "artifacts/macos-dev/python",
+          "tools/check_doc_links.py"
+        ]
+      },
+      {
+        "name": "snapshot-tooling",
+        "exitCode": 0,
+        "command": [
+          "artifacts/macos-dev/python",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tools/tests",
+          "-v"
+        ]
+      },
+      {
+        "name": "snapshot-guid-meta",
+        "exitCode": 0,
+        "command": [
+          "artifacts/macos-dev/python",
+          ".agents/skills/unity-csharp-scripting/scripts/check_unity_project.py",
+          "apps/client-unity"
+        ]
+      },
+      {
+        "name": "snapshot-file-guard",
+        "exitCode": 0,
+        "command": [
+          "artifacts/macos-dev/python",
+          ".githooks/check_staged_files.py",
+          "--all"
+        ]
+      },
+      {
+        "name": "snapshot-map05-source",
+        "exitCode": 0,
+        "command": [
+          "artifacts/macos-dev/python",
+          "art-source/maps/bach-van-nhai/build.py",
+          "--verify"
+        ]
+      },
+      {
+        "name": "snapshot-map05-approved-v2",
+        "exitCode": 0,
+        "command": [
+          "artifacts/macos-dev/python",
+          "art-source/map-integration/promote_map05_v2.py",
+          "--verify"
+        ]
+      },
+      {
+        "name": "snapshot-map05-regression",
+        "exitCode": 0,
+        "command": [
+          "artifacts/macos-dev/python",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "art-source/map-integration",
+          "-p",
+          "test_map05*.py",
+          "-v"
+        ]
+      },
+      {
+        "name": "snapshot-map05-spatial-rebuild",
+        "exitCode": 0,
+        "command": [
+          "artifacts/macos-dev/python",
+          "art-source/map-integration/export_map05_spatial.py"
+        ]
+      }
+    ],
+    "isolatedGuidMeta": {
+      "errors": 0,
+      "warnings": 103,
+      "reason": "PackageCache references unresolved before Editor import; actual imported project0errors/0warnings"
+    },
+    "allCanonicalChecksums": {
+      "entries": 1155,
+      "ledgers": [
+        {
+          "path": "art/maps/bach-van-nhai/SHA256SUMS",
+          "entries": 139
+        },
+        {
+          "path": "art/maps/bach-van-nhai-approved-v2/SHA256SUMS",
+          "entries": 198
+        },
+        {
+          "path": "art/maps/co-an-cam-dia/SHA256SUMS",
+          "entries": 107
+        },
+        {
+          "path": "art/maps/luan-vo-dai/SHA256SUMS",
+          "entries": 77
+        },
+        {
+          "path": "art/maps/suong-hoa-nguyen/SHA256SUMS",
+          "entries": 98
+        },
+        {
+          "path": "art/maps/thanh-truc-vien/SHA256SUMS",
+          "entries": 134
+        },
+        {
+          "path": "art/maps/truc-anh-lam/SHA256SUMS",
+          "entries": 139
+        },
+        {
+          "path": "art/maps/van-khe-thon/SHA256SUMS",
+          "entries": 177
+        },
+        {
+          "path": "art/maps/xich-nham-coc/SHA256SUMS",
+          "entries": 86
+        }
+      ],
+      "pass": true
+    },
+    "map04CI": {
+      "runId": 48118861610,
+      "headSha": "3439d4fd7a45445360895627aee558cb20cd8005",
+      "conclusion": "success",
+      "jobs": {
+        "ubuntu-latest": "success",
+        "windows-latest": "success"
+      },
+      "url": "https://github.com/nrin31266/rpg-online/actions/runs/48118861610"
+    },
+    "remoteCI": "PENDING_POST_PUSH_VERIFICATION",
+    "largeFiles": [
+      {
+        "path": "apps/client-unity/Assets/Gameplay/Scenes/CombatArena.unity",
+        "bytes": 13745701,
+        "lfs": false,
+        "allowlisted": true
+      },
+      {
+        "path": "apps/client-unity/Assets/Gameplay/Scenes/Review/Map05HeightPreview.unity",
+        "bytes": 3501341,
+        "lfs": false,
+        "allowlisted": true
+      },
+      {
+        "path": "apps/client-unity/Assets/Gameplay/Scenes/Review/Map05HeightPreviewV2.unity",
+        "bytes": 2424623,
+        "lfs": false,
+        "allowlisted": true
+      },
+      {
+        "path": "apps/client-unity/Assets/Gameplay/Scenes/Review/Map05PhysicsReview.unity",
+        "bytes": 3525318,
+        "lfs": false,
+        "allowlisted": true
+      },
+      {
+        "path": "art-source/map-integration/exports/bach-van-nhai-approved-v2/assembly.json",
+        "bytes": 12534420,
+        "lfs": false,
+        "allowlisted": true
+      },
+      {
+        "path": "art-source/map-integration/exports/bach-van-nhai/assembly.json",
+        "bytes": 18269994,
+        "lfs": false,
+        "allowlisted": true
+      },
+      {
+        "path": "art-source/map-integration/exports/bach-van-nhai/reference.json",
+        "bytes": 18287988,
+        "lfs": false,
+        "allowlisted": true
+      },
+      {
+        "path": "art-source/map-integration/previews/map05-height-v1/exports/assembly.json",
+        "bytes": 18120188,
+        "lfs": false,
+        "allowlisted": true
+      },
+      {
+        "path": "art-source/map-integration/previews/map05-height-v1/exports/reference.json",
+        "bytes": 18138336,
+        "lfs": false,
+        "allowlisted": true
+      },
+      {
+        "path": "art-source/map-integration/previews/map05-height-v1/layout.json",
+        "bytes": 635245,
+        "lfs": false,
+        "allowlisted": true
+      },
+      {
+        "path": "art-source/map-integration/previews/map05-height-v1/review/before-after.png",
+        "bytes": 3075265,
+        "lfs": true,
+        "allowlisted": false
+      },
+      {
+        "path": "art-source/map-integration/previews/map05-height-v1/review/collider-overlay.png",
+        "bytes": 1478866,
+        "lfs": true,
+        "allowlisted": false
+      },
+      {
+        "path": "art-source/map-integration/previews/map05-height-v1/review/environment.png",
+        "bytes": 1479653,
+        "lfs": true,
+        "allowlisted": false
+      },
+      {
+        "path": "art-source/map-integration/previews/map05-height-v1/review/height-audit.png",
+        "bytes": 1606706,
+        "lfs": true,
+        "allowlisted": false
+      },
+      {
+        "path": "art-source/map-integration/previews/map05-height-v1/review/mob-placement.png",
+        "bytes": 1503470,
+        "lfs": true,
+        "allowlisted": false
+      },
+      {
+        "path": "art-source/map-integration/previews/map05-height-v1/review/panorama.png",
+        "bytes": 1525174,
+        "lfs": true,
+        "allowlisted": false
+      },
+      {
+        "path": "art-source/map-integration/previews/map05-height-v1/review/terrain-only.png",
+        "bytes": 1275603,
+        "lfs": true,
+        "allowlisted": false
+      },
+      {
+        "path": "art-source/map-integration/previews/map05-height-v2/exports/assembly.json",
+        "bytes": 12533592,
+        "lfs": false,
+        "allowlisted": true
+      },
+      {
+        "path": "art-source/map-integration/previews/map05-height-v2/review/approved-v1.png",
+        "bytes": 1490328,
+        "lfs": true,
+        "allowlisted": false
+      },
+      {
+        "path": "art-source/map-integration/previews/map05-height-v2/review/collider-overlay.png",
+        "bytes": 1242449,
+        "lfs": true,
+        "allowlisted": false
+      },
+      {
+        "path": "art-source/map-integration/previews/map05-height-v2/review/comparison.png",
+        "bytes": 891748,
+        "lfs": true,
+        "allowlisted": false
+      },
+      {
+        "path": "art-source/map-integration/previews/map05-height-v2/review/environment.png",
+        "bytes": 1241939,
+        "lfs": true,
+        "allowlisted": false
+      },
+      {
+        "path": "art-source/map-integration/previews/map05-height-v2/review/height-audit.png",
+        "bytes": 1301458,
+        "lfs": true,
+        "allowlisted": false
+      },
+      {
+        "path": "art-source/map-integration/previews/map05-height-v2/review/height-v1.png",
+        "bytes": 1479653,
+        "lfs": true,
+        "allowlisted": false
+      },
+      {
+        "path": "art-source/map-integration/previews/map05-height-v2/review/mob-placement.png",
+        "bytes": 1248772,
+        "lfs": true,
+        "allowlisted": false
+      },
+      {
+        "path": "art-source/map-integration/previews/map05-height-v2/review/terrain-only.png",
+        "bytes": 1024929,
+        "lfs": true,
+        "allowlisted": false
+      },
+      {
+        "path": "art/maps/bach-van-nhai-approved-v2/review/environment-phase-1.png",
+        "bytes": 1241721,
+        "lfs": true,
+        "allowlisted": false
+      },
+      {
+        "path": "art/maps/bach-van-nhai-approved-v2/review/environment-phase-2.png",
+        "bytes": 1242042,
+        "lfs": true,
+        "allowlisted": false
+      },
+      {
+        "path": "art/maps/bach-van-nhai-approved-v2/review/environment-phase-3.png",
+        "bytes": 1242034,
+        "lfs": true,
+        "allowlisted": false
+      },
+      {
+        "path": "art/maps/bach-van-nhai-approved-v2/review/panorama.png",
+        "bytes": 1241939,
+        "lfs": true,
+        "allowlisted": false
+      }
+    ],
+    "rawEvidencePath": "/tmp/huyen-lo-map05-checkpoint"
+  }
+}

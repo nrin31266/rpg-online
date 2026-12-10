@@ -36,6 +36,14 @@
       "physics": "art-source/map-integration/exports/truc-anh-lam/physics.json",
       "spatial": "art-source/map-integration/exports/truc-anh-lam/spatial.json",
       "reference": "art-source/map-integration/exports/truc-anh-lam/reference.json"
+    },
+    {
+      "zoneId": "mock_bachvannhai",
+      "source": "ApprovedModules",
+      "artworkVersion": "bach-van-nhai-approved-v2",
+      "assembly": "art-source/map-integration/exports/bach-van-nhai-approved-v2/assembly.json",
+      "physics": "art-source/map-integration/exports/bach-van-nhai-approved-v2/physics.json",
+      "spatial": "art-source/map-integration/exports/bach-van-nhai-approved-v2/spatial.json"
     }
   ],
   "reviews": [

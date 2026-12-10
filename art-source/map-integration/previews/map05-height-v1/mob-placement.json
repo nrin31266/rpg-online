@@ -1,0 +1,1032 @@
+{
+  "status": "REVIEW_PENDING",
+  "counts": {
+    "arena-134": 13,
+    "arena-222": 12
+  },
+  "mobs": [
+    {
+      "slot": 0,
+      "definition": "arena-222",
+      "level": 13,
+      "legacySpawnGroup": "BVN_DmtWest",
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": false,
+      "surface": "base.s8",
+      "terrainLayer": "base",
+      "feetPx": [
+        2904,
+        2880
+      ],
+      "local": [
+        30.25,
+        12.0
+      ],
+      "walkLocal": [
+        27.5,
+        44
+      ],
+      "patrolLocal": [
+        28.1,
+        30.5
+      ],
+      "respawnSeconds": 25.0,
+      "clearancePx": 78,
+      "proxyHeightPx": 186,
+      "hoverPx": 0,
+      "minimumNeighborSpacingPx": 528.0,
+      "distanceWestPortalU": 29.875,
+      "distanceEastPortalU": 149.375,
+      "distanceSafeAnchorU": 27.25,
+      "aiPolicy": "Same-Y continuous support only; clamp chase/patrol at original WalkRegion; no cross-tier navigation",
+      "status": "REVIEW_ONLY_NOT_APPLIED"
+    },
+    {
+      "slot": 1,
+      "definition": "arena-222",
+      "level": 13,
+      "legacySpawnGroup": "BVN_DmtWest",
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": false,
+      "surface": "base.s8",
+      "terrainLayer": "base",
+      "feetPx": [
+        3432,
+        2880
+      ],
+      "local": [
+        35.75,
+        12.0
+      ],
+      "walkLocal": [
+        27.5,
+        44
+      ],
+      "patrolLocal": [
+        35.5,
+        36.0
+      ],
+      "respawnSeconds": 25.0,
+      "clearancePx": 78,
+      "proxyHeightPx": 186,
+      "hoverPx": 0,
+      "minimumNeighborSpacingPx": 528.0,
+      "distanceWestPortalU": 35.375,
+      "distanceEastPortalU": 143.875,
+      "distanceSafeAnchorU": 32.75,
+      "aiPolicy": "Same-Y continuous support only; clamp chase/patrol at original WalkRegion; no cross-tier navigation",
+      "status": "REVIEW_ONLY_NOT_APPLIED"
+    },
+    {
+      "slot": 2,
+      "definition": "arena-222",
+      "level": 13,
+      "legacySpawnGroup": "BVN_DmtWest",
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": false,
+      "surface": "base.s8",
+      "terrainLayer": "base",
+      "feetPx": [
+        3960,
+        2880
+      ],
+      "local": [
+        41.25,
+        12.0
+      ],
+      "walkLocal": [
+        27.5,
+        44
+      ],
+      "patrolLocal": [
+        41.0,
+        43.4
+      ],
+      "respawnSeconds": 25.0,
+      "clearancePx": 78,
+      "proxyHeightPx": 186,
+      "hoverPx": 0,
+      "minimumNeighborSpacingPx": 528.0,
+      "distanceWestPortalU": 40.875,
+      "distanceEastPortalU": 138.375,
+      "distanceSafeAnchorU": 38.25,
+      "aiPolicy": "Same-Y continuous support only; clamp chase/patrol at original WalkRegion; no cross-tier navigation",
+      "status": "REVIEW_ONLY_NOT_APPLIED"
+    },
+    {
+      "slot": 3,
+      "definition": "arena-134",
+      "level": 10,
+      "legacySpawnGroup": "BVN_OngHangLeft",
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": true,
+      "surface": "OV_A_upper.s7",
+      "terrainLayer": "OV_A_upper",
+      "feetPx": [
+        3732,
+        2160
+      ],
+      "local": [
+        38.875,
+        19.5
+      ],
+      "walkLocal": [
+        36.5,
+        46
+      ],
+      "patrolLocal": [
+        38.425,
+        39.125
+      ],
+      "respawnSeconds": 25.0,
+      "clearancePx": null,
+      "proxyHeightPx": 138,
+      "hoverPx": 86.4,
+      "minimumNeighborSpacingPx": 456.0,
+      "distanceWestPortalU": 38.5,
+      "distanceEastPortalU": 140.75,
+      "distanceSafeAnchorU": 35.875,
+      "aiPolicy": "Preserve bounded flying lane/hover/dive/return; runtime check at integration",
+      "status": "REVIEW_ONLY_NOT_APPLIED"
+    },
+    {
+      "slot": 4,
+      "definition": "arena-134",
+      "level": 10,
+      "legacySpawnGroup": "BVN_OngHangLeft",
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": true,
+      "surface": "OV_A_upper.s7",
+      "terrainLayer": "OV_A_upper",
+      "feetPx": [
+        4188,
+        2160
+      ],
+      "local": [
+        43.625,
+        19.5
+      ],
+      "walkLocal": [
+        36.5,
+        46
+      ],
+      "patrolLocal": [
+        43.375,
+        44.075
+      ],
+      "respawnSeconds": 25.0,
+      "clearancePx": null,
+      "proxyHeightPx": 138,
+      "hoverPx": 86.4,
+      "minimumNeighborSpacingPx": 456.0,
+      "distanceWestPortalU": 43.25,
+      "distanceEastPortalU": 136.0,
+      "distanceSafeAnchorU": 40.625,
+      "aiPolicy": "Preserve bounded flying lane/hover/dive/return; runtime check at integration",
+      "status": "REVIEW_ONLY_NOT_APPLIED"
+    },
+    {
+      "slot": 5,
+      "definition": "arena-134",
+      "level": 10,
+      "legacySpawnGroup": "BVN_OngHangMid",
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": true,
+      "surface": "base.s8",
+      "terrainLayer": "base",
+      "feetPx": [
+        3096,
+        2880
+      ],
+      "local": [
+        32.25,
+        12.0
+      ],
+      "walkLocal": [
+        29,
+        42
+      ],
+      "patrolLocal": [
+        32.150000000000006,
+        32.5
+      ],
+      "respawnSeconds": 25.0,
+      "clearancePx": 39.6,
+      "proxyHeightPx": 138,
+      "hoverPx": 86.4,
+      "minimumNeighborSpacingPx": 624.0,
+      "distanceWestPortalU": 31.875,
+      "distanceEastPortalU": 147.375,
+      "distanceSafeAnchorU": 29.25,
+      "aiPolicy": "Preserve bounded flying lane/hover/dive/return; runtime check at integration",
+      "status": "REVIEW_ONLY_NOT_APPLIED"
+    },
+    {
+      "slot": 6,
+      "definition": "arena-134",
+      "level": 10,
+      "legacySpawnGroup": "BVN_OngHangMid",
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": true,
+      "surface": "base.s8",
+      "terrainLayer": "base",
+      "feetPx": [
+        3720,
+        2880
+      ],
+      "local": [
+        38.75,
+        12.0
+      ],
+      "walkLocal": [
+        29,
+        42
+      ],
+      "patrolLocal": [
+        38.5,
+        38.85
+      ],
+      "respawnSeconds": 25.0,
+      "clearancePx": 39.6,
+      "proxyHeightPx": 138,
+      "hoverPx": 86.4,
+      "minimumNeighborSpacingPx": 624.0,
+      "distanceWestPortalU": 38.375,
+      "distanceEastPortalU": 140.875,
+      "distanceSafeAnchorU": 35.75,
+      "aiPolicy": "Preserve bounded flying lane/hover/dive/return; runtime check at integration",
+      "status": "REVIEW_ONLY_NOT_APPLIED"
+    },
+    {
+      "slot": 7,
+      "definition": "arena-134",
+      "level": 10,
+      "legacySpawnGroup": "BVN_OngHangHigh",
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": true,
+      "surface": "OV_B_upper.s6",
+      "terrainLayer": "OV_B_upper",
+      "feetPx": [
+        7728,
+        1872
+      ],
+      "local": [
+        80.5,
+        22.5
+      ],
+      "walkLocal": [
+        79,
+        82
+      ],
+      "patrolLocal": [
+        79.65,
+        81.35000000000001
+      ],
+      "respawnSeconds": 25.0,
+      "clearancePx": null,
+      "proxyHeightPx": 138,
+      "hoverPx": 86.4,
+      "minimumNeighborSpacingPx": 288.0,
+      "distanceWestPortalU": 80.125,
+      "distanceEastPortalU": 99.125,
+      "distanceSafeAnchorU": 77.5,
+      "aiPolicy": "Preserve bounded flying lane/hover/dive/return; runtime check at integration",
+      "status": "REVIEW_ONLY_NOT_APPLIED"
+    },
+    {
+      "slot": 8,
+      "definition": "arena-222",
+      "level": 13,
+      "legacySpawnGroup": "BVN_DmtEastValley",
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": false,
+      "surface": "base.s21",
+      "terrainLayer": "base",
+      "feetPx": [
+        7301,
+        2520
+      ],
+      "local": [
+        76.05,
+        15.75
+      ],
+      "walkLocal": [
+        74,
+        94.5
+      ],
+      "patrolLocal": [
+        74,
+        76.3
+      ],
+      "respawnSeconds": 25.0,
+      "clearancePx": 150,
+      "proxyHeightPx": 186,
+      "hoverPx": 0,
+      "minimumNeighborSpacingPx": 393.6,
+      "distanceWestPortalU": 75.675,
+      "distanceEastPortalU": 103.575,
+      "distanceSafeAnchorU": 73.05,
+      "aiPolicy": "Same-Y continuous support only; clamp chase/patrol at original WalkRegion; no cross-tier navigation",
+      "status": "REVIEW_ONLY_NOT_APPLIED"
+    },
+    {
+      "slot": 9,
+      "definition": "arena-222",
+      "level": 13,
+      "legacySpawnGroup": "BVN_DmtEastValley",
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": false,
+      "surface": "base.s21",
+      "terrainLayer": "base",
+      "feetPx": [
+        7694,
+        2520
+      ],
+      "local": [
+        80.15,
+        15.75
+      ],
+      "walkLocal": [
+        74,
+        94.5
+      ],
+      "patrolLocal": [
+        79.9000015,
+        80.4
+      ],
+      "respawnSeconds": 25.0,
+      "clearancePx": 150,
+      "proxyHeightPx": 186,
+      "hoverPx": 0,
+      "minimumNeighborSpacingPx": 393.6,
+      "distanceWestPortalU": 79.775,
+      "distanceEastPortalU": 99.475,
+      "distanceSafeAnchorU": 77.15,
+      "aiPolicy": "Same-Y continuous support only; clamp chase/patrol at original WalkRegion; no cross-tier navigation",
+      "status": "REVIEW_ONLY_NOT_APPLIED"
+    },
+    {
+      "slot": 10,
+      "definition": "arena-222",
+      "level": 13,
+      "legacySpawnGroup": "BVN_DmtEastValley",
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": false,
+      "surface": "base.s21",
+      "terrainLayer": "base",
+      "feetPx": [
+        8088,
+        2520
+      ],
+      "local": [
+        84.25,
+        15.75
+      ],
+      "walkLocal": [
+        74,
+        94.5
+      ],
+      "patrolLocal": [
+        84.0,
+        84.5
+      ],
+      "respawnSeconds": 25.0,
+      "clearancePx": 150,
+      "proxyHeightPx": 186,
+      "hoverPx": 0,
+      "minimumNeighborSpacingPx": 393.6,
+      "distanceWestPortalU": 83.875,
+      "distanceEastPortalU": 95.375,
+      "distanceSafeAnchorU": 81.25,
+      "aiPolicy": "Same-Y continuous support only; clamp chase/patrol at original WalkRegion; no cross-tier navigation",
+      "status": "REVIEW_ONLY_NOT_APPLIED"
+    },
+    {
+      "slot": 11,
+      "definition": "arena-222",
+      "level": 13,
+      "legacySpawnGroup": "BVN_DmtEastValley",
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": false,
+      "surface": "base.s21",
+      "terrainLayer": "base",
+      "feetPx": [
+        8482,
+        2520
+      ],
+      "local": [
+        88.35,
+        15.75
+      ],
+      "walkLocal": [
+        74,
+        94.5
+      ],
+      "patrolLocal": [
+        88.1,
+        88.6
+      ],
+      "respawnSeconds": 25.0,
+      "clearancePx": 150,
+      "proxyHeightPx": 186,
+      "hoverPx": 0,
+      "minimumNeighborSpacingPx": 393.6,
+      "distanceWestPortalU": 87.975,
+      "distanceEastPortalU": 91.275,
+      "distanceSafeAnchorU": 85.35,
+      "aiPolicy": "Same-Y continuous support only; clamp chase/patrol at original WalkRegion; no cross-tier navigation",
+      "status": "REVIEW_ONLY_NOT_APPLIED"
+    },
+    {
+      "slot": 12,
+      "definition": "arena-222",
+      "level": 13,
+      "legacySpawnGroup": "BVN_DmtEastValley",
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": false,
+      "surface": "base.s21",
+      "terrainLayer": "base",
+      "feetPx": [
+        8875,
+        2520
+      ],
+      "local": [
+        92.45,
+        15.75
+      ],
+      "walkLocal": [
+        74,
+        94.5
+      ],
+      "patrolLocal": [
+        92.2,
+        94.5
+      ],
+      "respawnSeconds": 25.0,
+      "clearancePx": 150,
+      "proxyHeightPx": 186,
+      "hoverPx": 0,
+      "minimumNeighborSpacingPx": 393.6,
+      "distanceWestPortalU": 92.075,
+      "distanceEastPortalU": 87.175,
+      "distanceSafeAnchorU": 89.45,
+      "aiPolicy": "Same-Y continuous support only; clamp chase/patrol at original WalkRegion; no cross-tier navigation",
+      "status": "REVIEW_ONLY_NOT_APPLIED"
+    },
+    {
+      "slot": 13,
+      "definition": "arena-222",
+      "level": 13,
+      "legacySpawnGroup": "BVN_DmtStepMid",
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": false,
+      "surface": "base.s26",
+      "terrainLayer": "base",
+      "feetPx": [
+        10488,
+        2880
+      ],
+      "local": [
+        109.25,
+        12.0
+      ],
+      "walkLocal": [
+        108,
+        113
+      ],
+      "patrolLocal": [
+        109.20000000000002,
+        109.5
+      ],
+      "respawnSeconds": 25.0,
+      "clearancePx": null,
+      "proxyHeightPx": 186,
+      "hoverPx": 0,
+      "minimumNeighborSpacingPx": 240.0,
+      "distanceWestPortalU": 108.875,
+      "distanceEastPortalU": 70.375,
+      "distanceSafeAnchorU": 106.25,
+      "aiPolicy": "Same-Y continuous support only; clamp chase/patrol at original WalkRegion; no cross-tier navigation",
+      "status": "REVIEW_ONLY_NOT_APPLIED"
+    },
+    {
+      "slot": 14,
+      "definition": "arena-222",
+      "level": 13,
+      "legacySpawnGroup": "BVN_DmtStepMid",
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": false,
+      "surface": "base.s26",
+      "terrainLayer": "base",
+      "feetPx": [
+        10728,
+        2880
+      ],
+      "local": [
+        111.75,
+        12.0
+      ],
+      "walkLocal": [
+        108,
+        113
+      ],
+      "patrolLocal": [
+        111.5,
+        111.8000011
+      ],
+      "respawnSeconds": 25.0,
+      "clearancePx": null,
+      "proxyHeightPx": 186,
+      "hoverPx": 0,
+      "minimumNeighborSpacingPx": 240.0,
+      "distanceWestPortalU": 111.375,
+      "distanceEastPortalU": 67.875,
+      "distanceSafeAnchorU": 108.75,
+      "aiPolicy": "Same-Y continuous support only; clamp chase/patrol at original WalkRegion; no cross-tier navigation",
+      "status": "REVIEW_ONLY_NOT_APPLIED"
+    },
+    {
+      "slot": 15,
+      "definition": "arena-134",
+      "level": 10,
+      "legacySpawnGroup": "BVN_OngMidCliff",
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": true,
+      "surface": "base.s21",
+      "terrainLayer": "base",
+      "feetPx": [
+        7504,
+        2520
+      ],
+      "local": [
+        78.16666666666667,
+        15.75
+      ],
+      "walkLocal": [
+        75,
+        94
+      ],
+      "patrolLocal": [
+        77.16666666666669,
+        78.41666666666669
+      ],
+      "respawnSeconds": 25.0,
+      "clearancePx": 111.6,
+      "proxyHeightPx": 138,
+      "hoverPx": 86.4,
+      "minimumNeighborSpacingPx": 608.0,
+      "distanceWestPortalU": 77.792,
+      "distanceEastPortalU": 101.458,
+      "distanceSafeAnchorU": 75.167,
+      "aiPolicy": "Preserve bounded flying lane/hover/dive/return; runtime check at integration",
+      "status": "REVIEW_ONLY_NOT_APPLIED"
+    },
+    {
+      "slot": 16,
+      "definition": "arena-134",
+      "level": 10,
+      "legacySpawnGroup": "BVN_OngMidCliff",
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": true,
+      "surface": "base.s21",
+      "terrainLayer": "base",
+      "feetPx": [
+        8112,
+        2520
+      ],
+      "local": [
+        84.5,
+        15.75
+      ],
+      "walkLocal": [
+        75,
+        94
+      ],
+      "patrolLocal": [
+        84.25,
+        84.75
+      ],
+      "respawnSeconds": 25.0,
+      "clearancePx": 111.6,
+      "proxyHeightPx": 138,
+      "hoverPx": 86.4,
+      "minimumNeighborSpacingPx": 608.0,
+      "distanceWestPortalU": 84.125,
+      "distanceEastPortalU": 95.125,
+      "distanceSafeAnchorU": 81.5,
+      "aiPolicy": "Preserve bounded flying lane/hover/dive/return; runtime check at integration",
+      "status": "REVIEW_ONLY_NOT_APPLIED"
+    },
+    {
+      "slot": 17,
+      "definition": "arena-134",
+      "level": 10,
+      "legacySpawnGroup": "BVN_OngMidCliff",
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": true,
+      "surface": "base.s21",
+      "terrainLayer": "base",
+      "feetPx": [
+        8720,
+        2520
+      ],
+      "local": [
+        90.83333333333333,
+        15.75
+      ],
+      "walkLocal": [
+        75,
+        94
+      ],
+      "patrolLocal": [
+        90.58333333333333,
+        91.83333333333333
+      ],
+      "respawnSeconds": 25.0,
+      "clearancePx": 111.6,
+      "proxyHeightPx": 138,
+      "hoverPx": 86.4,
+      "minimumNeighborSpacingPx": 608.0,
+      "distanceWestPortalU": 90.458,
+      "distanceEastPortalU": 88.792,
+      "distanceSafeAnchorU": 87.833,
+      "aiPolicy": "Preserve bounded flying lane/hover/dive/return; runtime check at integration",
+      "status": "REVIEW_ONLY_NOT_APPLIED"
+    },
+    {
+      "slot": 18,
+      "definition": "arena-222",
+      "level": 13,
+      "legacySpawnGroup": "BVN_DmtEastStep",
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": false,
+      "surface": "base.s32",
+      "terrainLayer": "base",
+      "feetPx": [
+        12906,
+        2448
+      ],
+      "local": [
+        134.4375,
+        16.5
+      ],
+      "walkLocal": [
+        132.75,
+        139.5
+      ],
+      "patrolLocal": [
+        133.6374989,
+        134.6875
+      ],
+      "respawnSeconds": 25.0,
+      "clearancePx": 150,
+      "proxyHeightPx": 186,
+      "hoverPx": 0,
+      "minimumNeighborSpacingPx": 324.0,
+      "distanceWestPortalU": 134.062,
+      "distanceEastPortalU": 45.188,
+      "distanceSafeAnchorU": 131.438,
+      "aiPolicy": "Same-Y continuous support only; clamp chase/patrol at original WalkRegion; no cross-tier navigation",
+      "status": "REVIEW_ONLY_NOT_APPLIED"
+    },
+    {
+      "slot": 19,
+      "definition": "arena-222",
+      "level": 13,
+      "legacySpawnGroup": "BVN_DmtEastStep",
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": false,
+      "surface": "base.s32",
+      "terrainLayer": "base",
+      "feetPx": [
+        13230,
+        2448
+      ],
+      "local": [
+        137.8125,
+        16.5
+      ],
+      "walkLocal": [
+        132.75,
+        139.5
+      ],
+      "patrolLocal": [
+        137.5625,
+        138.61249999999998
+      ],
+      "respawnSeconds": 25.0,
+      "clearancePx": 150,
+      "proxyHeightPx": 186,
+      "hoverPx": 0,
+      "minimumNeighborSpacingPx": 324.0,
+      "distanceWestPortalU": 137.438,
+      "distanceEastPortalU": 41.812,
+      "distanceSafeAnchorU": 134.812,
+      "aiPolicy": "Same-Y continuous support only; clamp chase/patrol at original WalkRegion; no cross-tier navigation",
+      "status": "REVIEW_ONLY_NOT_APPLIED"
+    },
+    {
+      "slot": 20,
+      "definition": "arena-134",
+      "level": 10,
+      "legacySpawnGroup": "BVN_OngEastPlateau",
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": true,
+      "surface": "OV_C_upper.s12",
+      "terrainLayer": "OV_C_upper",
+      "feetPx": [
+        15168,
+        2016
+      ],
+      "local": [
+        158.0,
+        21.0
+      ],
+      "walkLocal": [
+        156,
+        168
+      ],
+      "patrolLocal": [
+        157.0,
+        158.25
+      ],
+      "respawnSeconds": 25.0,
+      "clearancePx": null,
+      "proxyHeightPx": 138,
+      "hoverPx": 86.4,
+      "minimumNeighborSpacingPx": 384.0,
+      "distanceWestPortalU": 157.625,
+      "distanceEastPortalU": 21.625,
+      "distanceSafeAnchorU": 155.0,
+      "aiPolicy": "Preserve bounded flying lane/hover/dive/return; runtime check at integration",
+      "status": "REVIEW_ONLY_NOT_APPLIED"
+    },
+    {
+      "slot": 21,
+      "definition": "arena-134",
+      "level": 10,
+      "legacySpawnGroup": "BVN_OngEastPlateau",
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": true,
+      "surface": "OV_C_upper.s12",
+      "terrainLayer": "OV_C_upper",
+      "feetPx": [
+        15552,
+        2016
+      ],
+      "local": [
+        162.0,
+        21.0
+      ],
+      "walkLocal": [
+        156,
+        168
+      ],
+      "patrolLocal": [
+        161.75,
+        162.25
+      ],
+      "respawnSeconds": 25.0,
+      "clearancePx": null,
+      "proxyHeightPx": 138,
+      "hoverPx": 86.4,
+      "minimumNeighborSpacingPx": 384.0,
+      "distanceWestPortalU": 161.625,
+      "distanceEastPortalU": 17.625,
+      "distanceSafeAnchorU": 159.0,
+      "aiPolicy": "Preserve bounded flying lane/hover/dive/return; runtime check at integration",
+      "status": "REVIEW_ONLY_NOT_APPLIED"
+    },
+    {
+      "slot": 22,
+      "definition": "arena-134",
+      "level": 10,
+      "legacySpawnGroup": "BVN_OngEastPlateau",
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": true,
+      "surface": "OV_C_upper.s12",
+      "terrainLayer": "OV_C_upper",
+      "feetPx": [
+        15936,
+        2016
+      ],
+      "local": [
+        166.0,
+        21.0
+      ],
+      "walkLocal": [
+        156,
+        168
+      ],
+      "patrolLocal": [
+        165.75,
+        167.0
+      ],
+      "respawnSeconds": 25.0,
+      "clearancePx": null,
+      "proxyHeightPx": 138,
+      "hoverPx": 86.4,
+      "minimumNeighborSpacingPx": 384.0,
+      "distanceWestPortalU": 165.625,
+      "distanceEastPortalU": 13.625,
+      "distanceSafeAnchorU": 163.0,
+      "aiPolicy": "Preserve bounded flying lane/hover/dive/return; runtime check at integration",
+      "status": "REVIEW_ONLY_NOT_APPLIED"
+    },
+    {
+      "slot": 23,
+      "definition": "arena-134",
+      "level": 10,
+      "legacySpawnGroup": "BVN_OngSummit",
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": true,
+      "surface": "overlook_spur.s3",
+      "terrainLayer": "overlook_spur",
+      "feetPx": [
+        13108,
+        1728
+      ],
+      "local": [
+        136.5375,
+        24.0
+      ],
+      "walkLocal": [
+        135.45,
+        139.8
+      ],
+      "patrolLocal": [
+        135.4875023,
+        136.7875
+      ],
+      "respawnSeconds": 25.0,
+      "clearancePx": null,
+      "proxyHeightPx": 138,
+      "hoverPx": 86.4,
+      "minimumNeighborSpacingPx": 208.8,
+      "distanceWestPortalU": 136.162,
+      "distanceEastPortalU": 43.088,
+      "distanceSafeAnchorU": 133.537,
+      "aiPolicy": "Preserve bounded flying lane/hover/dive/return; runtime check at integration",
+      "status": "REVIEW_ONLY_NOT_APPLIED"
+    },
+    {
+      "slot": 24,
+      "definition": "arena-134",
+      "level": 10,
+      "legacySpawnGroup": "BVN_OngSummit",
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": true,
+      "surface": "overlook_spur.s3",
+      "terrainLayer": "overlook_spur",
+      "feetPx": [
+        13316,
+        1728
+      ],
+      "local": [
+        138.7125,
+        24.0
+      ],
+      "walkLocal": [
+        135.45,
+        139.8
+      ],
+      "patrolLocal": [
+        138.4625,
+        139.7625
+      ],
+      "respawnSeconds": 25.0,
+      "clearancePx": null,
+      "proxyHeightPx": 138,
+      "hoverPx": 86.4,
+      "minimumNeighborSpacingPx": 208.8,
+      "distanceWestPortalU": 138.338,
+      "distanceEastPortalU": 40.912,
+      "distanceSafeAnchorU": 135.713,
+      "aiPolicy": "Preserve bounded flying lane/hover/dive/return; runtime check at integration",
+      "status": "REVIEW_ONLY_NOT_APPLIED"
+    }
+  ],
+  "artwork": {
+    "banditNewHuyenLo": "MISSING_ART; no generation or identity replacement",
+    "banditExistingDefinition": "Assets/GameArt/Probes/CombatArena/Mob_222.asset",
+    "banditExistingSprite": "Assets/GameArt/Characters/NSOMobReference/nso-222-poses.png",
+    "policy": "Existing NSO actor exists for later gameplay binding; not imported into environment or used as new HL art"
+  },
+  "spatial": {
+    "status": "REVIEW_PENDING_NOT_APPLIED",
+    "mapId": "mock_bachvannhai",
+    "npcs": [],
+    "spawn": {
+      "local": [
+        3,
+        6
+      ],
+      "feetPx": [
+        288,
+        3456
+      ]
+    },
+    "safeAnchor": {
+      "id": "anchor_bvn",
+      "local": [
+        3,
+        6
+      ],
+      "feetPx": [
+        288,
+        3456
+      ]
+    },
+    "revive": "Existing SafeAnchor/session policy; no second durable save",
+    "props": [
+      {
+        "id": "SealPlacement_2",
+        "kind": "QuestProp",
+        "requiredLevel": 15,
+        "requiredQuestId": "Q11",
+        "surface": "base.s32",
+        "local": [
+          137.75,
+          16.5
+        ],
+        "feetPx": [
+          13224,
+          2448
+        ],
+        "meaning": "Existing Q11 object; SealScar is decor, not a new quest"
+      }
+    ],
+    "exits": [
+      {
+        "id": "exit_bvn_to_tal",
+        "destinationZoneId": "mock_trucanhlam",
+        "requiredLevel": 1,
+        "requiredQuestId": "",
+        "local": [
+          0.375,
+          6
+        ],
+        "returnId": "exit_tal_to_bvn",
+        "returnArrivalLocal": [
+          3,
+          6
+        ],
+        "neighborDestinationUnchanged": [
+          208.5,
+          10.5
+        ]
+      },
+      {
+        "id": "exit_bvn_to_xnc",
+        "destinationZoneId": "mock_xichnhamcoc",
+        "requiredLevel": 8,
+        "requiredQuestId": "Q8",
+        "local": [
+          179.625,
+          12
+        ],
+        "returnId": "exit_xnc_to_bvn",
+        "returnArrivalLocal": [
+          178.5,
+          12
+        ],
+        "neighborDestinationUnchanged": [
+          1.8,
+          7.5
+        ]
+      }
+    ],
+    "policyMismatch": "Artwork proposal east gate Lv12/Q8Completed differs from real Lv8/Q8: preserve real gameplay policy",
+    "productionApplied": false
+  },
+  "limitations": [
+    "Static same-height support/clearance only; production AI, combat, death/respawn and runtime density require later binding approval.",
+    "Status/hover dimensions are conservative proxies; actual rendered pose/hurtbox must be checked at integration.",
+    "No mob or quest actor is instantiated in the movement-only review."
+  ]
+}

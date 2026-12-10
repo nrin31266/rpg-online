@@ -153,7 +153,14 @@ namespace HuyenLo.MapArtwork.Editor
                 var home=origin+V(binding.local);var span=Vector2.one*origin.x+V(binding.walkLocal);
                 if(home.x<span.x||home.x>span.y)throw new InvalidOperationException("Mob home outside authored walk span");
                 var relative=mob.patrolX-Vector2.one*mob.home.x;
-                mob.patrolX=new Vector2(Mathf.Clamp(home.x+relative.x,span.x,span.y),Mathf.Clamp(home.x+relative.y,span.x,span.y));
+                if(binding.patrolLocal!=null&&binding.patrolLocal.Length==2)
+                {
+                    var patrol=V(binding.patrolLocal)+Vector2.one*origin.x;
+                    if(patrol.x<span.x||patrol.y>span.y||patrol.x>home.x||patrol.y<home.x||patrol.y<=patrol.x)
+                        throw new InvalidOperationException("Invalid authored patrol span: "+binding.marker);
+                    mob.patrolX=patrol;
+                }
+                else mob.patrolX=new Vector2(Mathf.Clamp(home.x+relative.x,span.x,span.y),Mathf.Clamp(home.x+relative.y,span.x,span.y));
                 mob.home=home;mob.walkX=span;
                 // Group the same real instances for review; keep runtime spawnGroup
                 // identity, definition, fixedAppearance, stats and AI untouched.

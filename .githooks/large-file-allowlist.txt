@@ -44,3 +44,19 @@ art-source/map-integration/previews/map04-height-v1/exports/reference.json
 apps/client-unity/Assets/Gameplay/Scenes/Review/Map04HeightPreview.unity
 art-source/map-integration/previews/map04-height-v1/layout.json
 art-source/maps/truc-anh-lam/approvals/layout-v1.json
+
+# Map05 review-only module tapes, height source and owned scenes.
+apps/client-unity/Assets/Gameplay/Scenes/Review/Map05HeightPreview.unity
+apps/client-unity/Assets/Gameplay/Scenes/Review/Map05PhysicsReview.unity
+art-source/map-integration/exports/bach-van-nhai/assembly.json
+art-source/map-integration/exports/bach-van-nhai/reference.json
+art-source/map-integration/previews/map05-height-v1/exports/assembly.json
+art-source/map-integration/previews/map05-height-v1/exports/reference.json
+art-source/map-integration/previews/map05-height-v1/layout.json
+
+# Map05 independent Height V2 module tape, geometry source and review scene.
+apps/client-unity/Assets/Gameplay/Scenes/Review/Map05HeightPreviewV2.unity
+art-source/map-integration/previews/map05-height-v2/exports/assembly.json
+
+# Map05 approved-v2 exact accepted module graph, separate from review history.
+art-source/map-integration/exports/bach-van-nhai-approved-v2/assembly.json

@@ -28,6 +28,16 @@ World và các danh sách nhận thưởng, nhặt đồ, threat phải an toàn
 
 Local-first phục vụ kiểm luật và tương tác; TARGET là game online.
 
+**Checkpoint Map05 — 2026-12-10:** người dùng đã trực tiếp chơi và duyệt
+`bach-van-nhai-approved-v2` (Height V2) trong CombatArena: **GAMEPLAY_APPROVED**.
+Đã hoàn tất tích hợp local: Full PlayMode116/116 PASS, EditMode8/8 PASS,
+bốn pha native0 pixel khác,25 mob và kiểm toàn vẹn đạt; bằng chứng nằm trong
+[báo cáo Map05](../../art-source/map-integration/MAP05_GAMEPLAY.md).
+Đây là nghiệm thu tích hợp local của Map05, không thay kết quả G-B/G-L/G-N/G-D.
+Trong nhiệm vụ thay tám NSO mock, bước tiếp theo được giao riêng là artwork/physics/
+Height Review Map06 sau checkpoint Map05 và CI PASS. Phạm vi này không triển khai
+Inventory/G-B/Pha R hoặc thay thứ tự production của toàn dự án.
+
 **Mẫu gameplay chuẩn Unity 2026-12 (`Assets/Gameplay/`):** Bộ nền Bamboo/Majo/Combat Arena cũ đã được nâng cấp thành **mẫu gameplay chuẩn offline đầy đủ** tại `apps/client-unity/Assets/Gameplay/` ([Mẫu gameplay chuẩn Unity](gameplay-template.md), scene duy nhất [CombatArena.unity](../../apps/client-unity/Assets/Gameplay/Scenes/CombatArena.unity), mở rộng `186 u` với `19` checkpoint `0..18`): tách `HuyenLo.Gameplay.Domain.asmdef` thuần C# (`IRandomSource`, `ProgressionCurve`, `BossPhaseRules`, `GroundLootDomain`, `QuestCatalog`/`QuestStateMachine` Q1–Q12, `WorldInteractableRegistry`) cùng lớp `Simulation`/`Presentation`/`UI` (`GroundLootSession`/`Presenter`, `QuestSession`, `WorldInteractableSession`/`InteractablePresenter`, `ArenaAudioPresenter`, camera look-ahead/shake, bubble chat map, split/sort-merge/discard túi đồ, học bí kíp, telegraph Boss `Cuồng Mạch`, 50 vật phẩm 4 phẩm chất, nhảy 2 nhịp, nước nông, revive VFX + bất tử 2s) và bộ test EditMode + PlayMode. Đây vẫn là mẫu local offline; gameplay online (NGO Dedicated Server, >=2 client) và backend/lưu trữ (Spring Boot, PostgreSQL) cùng các gate production `G-B`..`G-T` vẫn chưa triển khai. ([Lịch sử bằng chứng](playtest-and-balance.md#bamboo-task2-evidence)).
 
 **REFERENCE APPROVED 2026-11-07:** [bộ quái NSO](../../art-source/references/nso/mobs/study/README.md#ranged-mapping) đã được người dùng chốt gồm bảy normal và hai phương án hình của cùng Boss Lv20, đạn vàng/dư ảnh và attack VFX tại mục tiêu. PNG nguồn chọn lọc nằm ngoài `research/`; sheet/action/combat GIF và builders đã có.
