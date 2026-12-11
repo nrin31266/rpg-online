@@ -64,3 +64,8 @@ art-source/map-integration/exports/bach-van-nhai-approved-v2/assembly.json
 # Map06 isolated artwork/physics and independent Height V1 review scenes; no production binding.
 apps/client-unity/Assets/Gameplay/Scenes/Review/Map06PhysicsReview.unity
 apps/client-unity/Assets/Gameplay/Scenes/Review/Map06HeightPreviewV1.unity
+
+# Map07 isolated review scenes and native 72px coverage-mask layout; no production binding.
+apps/client-unity/Assets/Gameplay/Scenes/Review/Map07PhysicsReview.unity
+apps/client-unity/Assets/Gameplay/Scenes/Review/Map07HeightPreviewV1.unity
+art-source/map-integration/previews/map07-height-v1/layout.json

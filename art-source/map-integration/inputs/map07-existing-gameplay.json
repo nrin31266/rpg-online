@@ -1,0 +1,1342 @@
+{
+  "mapId": "mock_coancamdia",
+  "scene": "Assets/Gameplay/Scenes/CombatArena.unity",
+  "root": "MapRoot_MockCoAnCamDia",
+  "rootId": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-812285158-0",
+  "origin": [
+    0.0,
+    0.0
+  ],
+  "defaultEntry": [
+    4.0,
+    19.5
+  ],
+  "respawn": 25.0,
+  "npcPlacements": [],
+  "mobs": [
+    {
+      "slot": 0,
+      "id": "arena-218",
+      "actor": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-395573355-0",
+      "definitionPath": "Assets/GameArt/Probes/CombatArena/Mob_218.asset",
+      "level": 20,
+      "group": "CA_DaoVeTop",
+      "home": [
+        13.0,
+        19.5
+      ],
+      "walk": [
+        12.6,
+        16.6
+      ],
+      "patrol": [
+        12.6,
+        13.25
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": false,
+      "boss": false,
+      "colliderCount": 0
+    },
+    {
+      "slot": 1,
+      "id": "arena-218",
+      "actor": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-866913328-0",
+      "definitionPath": "Assets/GameArt/Probes/CombatArena/Mob_218.asset",
+      "level": 20,
+      "group": "CA_DaoVeTop",
+      "home": [
+        14.6,
+        19.5
+      ],
+      "walk": [
+        12.6,
+        16.6
+      ],
+      "patrol": [
+        14.35,
+        14.85
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": false,
+      "boss": false,
+      "colliderCount": 0
+    },
+    {
+      "slot": 2,
+      "id": "arena-218",
+      "actor": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1256648069-0",
+      "definitionPath": "Assets/GameArt/Probes/CombatArena/Mob_218.asset",
+      "level": 20,
+      "group": "CA_DaoVeTop",
+      "home": [
+        16.2,
+        19.5
+      ],
+      "walk": [
+        12.6,
+        16.6
+      ],
+      "patrol": [
+        15.9500008,
+        16.6
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": false,
+      "boss": false,
+      "colliderCount": 0
+    },
+    {
+      "slot": 3,
+      "id": "arena-218",
+      "actor": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-118098772-0",
+      "definitionPath": "Assets/GameArt/Probes/CombatArena/Mob_218.asset",
+      "level": 20,
+      "group": "CA_DaoVeUpperEast",
+      "home": [
+        19.0,
+        16.5
+      ],
+      "walk": [
+        18.2,
+        21.4
+      ],
+      "patrol": [
+        18.2,
+        19.25
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": false,
+      "boss": false,
+      "colliderCount": 0
+    },
+    {
+      "slot": 4,
+      "id": "arena-218",
+      "actor": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-2073408759-0",
+      "definitionPath": "Assets/GameArt/Probes/CombatArena/Mob_218.asset",
+      "level": 20,
+      "group": "CA_DaoVeUpperEast",
+      "home": [
+        20.6,
+        16.5
+      ],
+      "walk": [
+        18.2,
+        21.4
+      ],
+      "patrol": [
+        20.35,
+        21.4
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": false,
+      "boss": false,
+      "colliderCount": 0
+    },
+    {
+      "slot": 5,
+      "id": "arena-218",
+      "actor": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-513917124-0",
+      "definitionPath": "Assets/GameArt/Probes/CombatArena/Mob_218.asset",
+      "level": 20,
+      "group": "CA_DaoVeUpperWest",
+      "home": [
+        6.25,
+        16.5
+      ],
+      "walk": [
+        5.5,
+        10.2
+      ],
+      "patrol": [
+        5.5,
+        6.5
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": false,
+      "boss": false,
+      "colliderCount": 0
+    },
+    {
+      "slot": 6,
+      "id": "arena-218",
+      "actor": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-536378841-0",
+      "definitionPath": "Assets/GameArt/Probes/CombatArena/Mob_218.asset",
+      "level": 20,
+      "group": "CA_DaoVeUpperWest",
+      "home": [
+        7.85,
+        16.5
+      ],
+      "walk": [
+        5.5,
+        10.2
+      ],
+      "patrol": [
+        7.6,
+        8.1
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": false,
+      "boss": false,
+      "colliderCount": 0
+    },
+    {
+      "slot": 7,
+      "id": "arena-218",
+      "actor": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-918777022-0",
+      "definitionPath": "Assets/GameArt/Probes/CombatArena/Mob_218.asset",
+      "level": 20,
+      "group": "CA_DaoVeUpperWest",
+      "home": [
+        9.45,
+        16.5
+      ],
+      "walk": [
+        5.5,
+        10.2
+      ],
+      "patrol": [
+        9.2,
+        10.2
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": false,
+      "boss": false,
+      "colliderCount": 0
+    },
+    {
+      "slot": 8,
+      "id": "arena-218",
+      "actor": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1045636050-0",
+      "definitionPath": "Assets/GameArt/Probes/CombatArena/Mob_218.asset",
+      "level": 20,
+      "group": "CA_DaoVeMidHigh",
+      "home": [
+        13.0,
+        15.0
+      ],
+      "walk": [
+        12.6,
+        16.6
+      ],
+      "patrol": [
+        12.6,
+        13.25
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": false,
+      "boss": false,
+      "colliderCount": 0
+    },
+    {
+      "slot": 9,
+      "id": "arena-218",
+      "actor": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-998435326-0",
+      "definitionPath": "Assets/GameArt/Probes/CombatArena/Mob_218.asset",
+      "level": 20,
+      "group": "CA_DaoVeMidHigh",
+      "home": [
+        14.6,
+        15.0
+      ],
+      "walk": [
+        12.6,
+        16.6
+      ],
+      "patrol": [
+        14.35,
+        14.85
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": false,
+      "boss": false,
+      "colliderCount": 0
+    },
+    {
+      "slot": 10,
+      "id": "arena-218",
+      "actor": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1206469067-0",
+      "definitionPath": "Assets/GameArt/Probes/CombatArena/Mob_218.asset",
+      "level": 20,
+      "group": "CA_DaoVeMidHigh",
+      "home": [
+        16.2,
+        15.0
+      ],
+      "walk": [
+        12.6,
+        16.6
+      ],
+      "patrol": [
+        15.9500008,
+        16.6
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": false,
+      "boss": false,
+      "colliderCount": 0
+    },
+    {
+      "slot": 11,
+      "id": "arena-218",
+      "actor": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1366685135-0",
+      "definitionPath": "Assets/GameArt/Probes/CombatArena/Mob_218.asset",
+      "level": 20,
+      "group": "CA_DaoVeMidWest",
+      "home": [
+        6.25,
+        12.75
+      ],
+      "walk": [
+        5.5,
+        10.2
+      ],
+      "patrol": [
+        5.5,
+        6.5
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": false,
+      "boss": false,
+      "colliderCount": 0
+    },
+    {
+      "slot": 12,
+      "id": "arena-218",
+      "actor": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-2129567919-0",
+      "definitionPath": "Assets/GameArt/Probes/CombatArena/Mob_218.asset",
+      "level": 20,
+      "group": "CA_DaoVeMidWest",
+      "home": [
+        7.85,
+        12.75
+      ],
+      "walk": [
+        5.5,
+        10.2
+      ],
+      "patrol": [
+        7.6,
+        8.1
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": false,
+      "boss": false,
+      "colliderCount": 0
+    },
+    {
+      "slot": 13,
+      "id": "arena-218",
+      "actor": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-2064977242-0",
+      "definitionPath": "Assets/GameArt/Probes/CombatArena/Mob_218.asset",
+      "level": 20,
+      "group": "CA_DaoVeMidWest",
+      "home": [
+        9.45,
+        12.75
+      ],
+      "walk": [
+        5.5,
+        10.2
+      ],
+      "patrol": [
+        9.2,
+        10.2
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": false,
+      "boss": false,
+      "colliderCount": 0
+    },
+    {
+      "slot": 14,
+      "id": "arena-218",
+      "actor": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-834746322-0",
+      "definitionPath": "Assets/GameArt/Probes/CombatArena/Mob_218.asset",
+      "level": 20,
+      "group": "CA_DaoVeMidEast",
+      "home": [
+        13.8,
+        12.0
+      ],
+      "walk": [
+        13.0,
+        16.2
+      ],
+      "patrol": [
+        13.0,
+        14.05
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": false,
+      "boss": false,
+      "colliderCount": 0
+    },
+    {
+      "slot": 15,
+      "id": "arena-218",
+      "actor": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1818897171-0",
+      "definitionPath": "Assets/GameArt/Probes/CombatArena/Mob_218.asset",
+      "level": 20,
+      "group": "CA_DaoVeMidEast",
+      "home": [
+        15.4000006,
+        12.0
+      ],
+      "walk": [
+        13.0,
+        16.2
+      ],
+      "patrol": [
+        15.1500006,
+        16.2
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": false,
+      "boss": false,
+      "colliderCount": 0
+    },
+    {
+      "slot": 16,
+      "id": "arena-218",
+      "actor": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1736212799-0",
+      "definitionPath": "Assets/GameArt/Probes/CombatArena/Mob_218.asset",
+      "level": 20,
+      "group": "CA_DaoVeLowerEast",
+      "home": [
+        17.6,
+        10.5
+      ],
+      "walk": [
+        17.0,
+        21.4
+      ],
+      "patrol": [
+        17.0,
+        17.85
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": false,
+      "boss": false,
+      "colliderCount": 0
+    },
+    {
+      "slot": 17,
+      "id": "arena-218",
+      "actor": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-2134262980-0",
+      "definitionPath": "Assets/GameArt/Probes/CombatArena/Mob_218.asset",
+      "level": 20,
+      "group": "CA_DaoVeLowerEast",
+      "home": [
+        19.2,
+        10.5
+      ],
+      "walk": [
+        17.0,
+        21.4
+      ],
+      "patrol": [
+        18.95,
+        19.45
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": false,
+      "boss": false,
+      "colliderCount": 0
+    },
+    {
+      "slot": 18,
+      "id": "arena-218",
+      "actor": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-978696931-0",
+      "definitionPath": "Assets/GameArt/Probes/CombatArena/Mob_218.asset",
+      "level": 20,
+      "group": "CA_DaoVeLowerEast",
+      "home": [
+        20.8,
+        10.5
+      ],
+      "walk": [
+        17.0,
+        21.4
+      ],
+      "patrol": [
+        20.55,
+        21.4
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": false,
+      "boss": false,
+      "colliderCount": 0
+    },
+    {
+      "slot": 19,
+      "id": "arena-218",
+      "actor": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1197756434-0",
+      "definitionPath": "Assets/GameArt/Probes/CombatArena/Mob_218.asset",
+      "level": 20,
+      "group": "CA_DaoVeLowerMid",
+      "home": [
+        13.0499992,
+        8.25
+      ],
+      "walk": [
+        12.5,
+        16.8
+      ],
+      "patrol": [
+        12.5,
+        13.2999992
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": false,
+      "boss": false,
+      "colliderCount": 0
+    },
+    {
+      "slot": 20,
+      "id": "arena-218",
+      "actor": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-379597830-0",
+      "definitionPath": "Assets/GameArt/Probes/CombatArena/Mob_218.asset",
+      "level": 20,
+      "group": "CA_DaoVeLowerMid",
+      "home": [
+        14.65,
+        8.25
+      ],
+      "walk": [
+        12.5,
+        16.8
+      ],
+      "patrol": [
+        14.4,
+        14.9
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": false,
+      "boss": false,
+      "colliderCount": 0
+    },
+    {
+      "slot": 21,
+      "id": "arena-218",
+      "actor": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1382854659-0",
+      "definitionPath": "Assets/GameArt/Probes/CombatArena/Mob_218.asset",
+      "level": 20,
+      "group": "CA_DaoVeLowerMid",
+      "home": [
+        16.25,
+        8.25
+      ],
+      "walk": [
+        12.5,
+        16.8
+      ],
+      "patrol": [
+        16.0,
+        16.8
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "flying": false,
+      "boss": false,
+      "colliderCount": 0
+    },
+    {
+      "slot": 22,
+      "id": "arena-141",
+      "actor": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-331995908-0",
+      "definitionPath": "Assets/GameArt/Probes/CombatArena/Mob_141.asset",
+      "level": 20,
+      "group": "HT_Boss",
+      "home": [
+        12.5,
+        2.25
+      ],
+      "walk": [
+        7.5,
+        17.5
+      ],
+      "patrol": [
+        7.5,
+        17.5
+      ],
+      "fixedAppearance": true,
+      "linhBien": false,
+      "flying": false,
+      "boss": true,
+      "colliderCount": 0
+    }
+  ],
+  "anchors": [
+    {
+      "id": "exit_xnc_to_coan",
+      "zoneId": "mock_xichnhamcoc",
+      "kind": "EdgeExit",
+      "level": 15,
+      "quest": "Q11",
+      "destination": "mock_coancamdia",
+      "position": [
+        174.0,
+        11.25
+      ],
+      "arrival": [
+        1.8,
+        19.5
+      ],
+      "interactRange": 2.0,
+      "rewardItemId": "",
+      "rewardQty": 0,
+      "rewardGold": 0,
+      "grantsSafeHeal": true,
+      "devForceUnlocked": false
+    },
+    {
+      "id": "exit_coan_to_xnc",
+      "zoneId": "mock_coancamdia",
+      "kind": "EdgeExit",
+      "level": 1,
+      "quest": "",
+      "destination": "mock_xichnhamcoc",
+      "position": [
+        0.8,
+        19.5
+      ],
+      "arrival": [
+        178.5,
+        11.25
+      ],
+      "interactRange": 2.0,
+      "rewardItemId": "",
+      "rewardQty": 0,
+      "rewardGold": 0,
+      "grantsSafeHeal": true,
+      "devForceUnlocked": false
+    },
+    {
+      "id": "anchor_coan",
+      "zoneId": "mock_coancamdia",
+      "kind": "SafeAnchor",
+      "level": 1,
+      "quest": "",
+      "destination": "",
+      "position": [
+        4.0,
+        19.45
+      ],
+      "arrival": [
+        0.0,
+        0.0
+      ],
+      "interactRange": 2.0,
+      "rewardItemId": "",
+      "rewardQty": 0,
+      "rewardGold": 0,
+      "grantsSafeHeal": true,
+      "devForceUnlocked": false
+    }
+  ],
+  "definitions": [
+    {
+      "id": "arena-218",
+      "path": "Assets/GameArt/Probes/CombatArena/Mob_218.asset",
+      "json": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"Mob_218\",\"m_EditorClassIdentifier\":\"HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeMobDefinition\",\"id\":\"arena-218\",\"displayName\":\"Cổ Ấn Đao Vệ\",\"poses\":[{\"fileID\":1701984095,\"guid\":\"737b8b2db94cd3caab2157b3693ff7d8\",\"type\":3},{\"fileID\":776339080,\"guid\":\"737b8b2db94cd3caab2157b3693ff7d8\",\"type\":3},{\"fileID\":-1921758785,\"guid\":\"737b8b2db94cd3caab2157b3693ff7d8\",\"type\":3},{\"fileID\":-1565754171,\"guid\":\"737b8b2db94cd3caab2157b3693ff7d8\",\"type\":3},{\"fileID\":-316192633,\"guid\":\"737b8b2db94cd3caab2157b3693ff7d8\",\"type\":3},{\"fileID\":-1770383087,\"guid\":\"737b8b2db94cd3caab2157b3693ff7d8\",\"type\":3},{\"fileID\":1841784967,\"guid\":\"737b8b2db94cd3caab2157b3693ff7d8\",\"type\":3},{\"fileID\":-1781168671,\"guid\":\"737b8b2db94cd3caab2157b3693ff7d8\",\"type\":3},{\"fileID\":-932369220,\"guid\":\"737b8b2db94cd3caab2157b3693ff7d8\",\"type\":3},{\"fileID\":723216214,\"guid\":\"737b8b2db94cd3caab2157b3693ff7d8\",\"type\":3},{\"fileID\":1915554956,\"guid\":\"737b8b2db94cd3caab2157b3693ff7d8\",\"type\":3},{\"fileID\":1089174162,\"guid\":\"737b8b2db94cd3caab2157b3693ff7d8\",\"type\":3},{\"fileID\":-2125365174,\"guid\":\"737b8b2db94cd3caab2157b3693ff7d8\",\"type\":3},{\"fileID\":-1541337157,\"guid\":\"737b8b2db94cd3caab2157b3693ff7d8\",\"type\":3}],\"idle\":[0,1],\"move\":[2,2,3,3,4,4,3,3],\"attack\":[5,5,5,5,6,6,6,6,7,7,7,7,8,8,8,8],\"reaction\":13,\"level\":20,\"boss\":false,\"dummy\":false,\"projectile\":false,\"flying\":false,\"rangedBodies\":[{\"fileID\":832043543,\"guid\":\"2a9884c48bc3d75bdbba1ccff5caa84b\",\"type\":3},{\"fileID\":-1654603557,\"guid\":\"2a9884c48bc3d75bdbba1ccff5caa84b\",\"type\":3},{\"fileID\":462532809,\"guid\":\"2a9884c48bc3d75bdbba1ccff5caa84b\",\"type\":3},{\"fileID\":1475673980,\"guid\":\"2a9884c48bc3d75bdbba1ccff5caa84b\",\"type\":3},{\"fileID\":2058680559,\"guid\":\"2a9884c48bc3d75bdbba1ccff5caa84b\",\"type\":3},{\"fileID\":-196562460,\"guid\":\"2a9884c48bc3d75bdbba1ccff5caa84b\",\"type\":3},{\"fileID\":-1642929406,\"guid\":\"2a9884c48bc3d75bdbba1ccff5caa84b\",\"type\":3},{\"fileID\":2022192102,\"guid\":\"2a9884c48bc3d75bdbba1ccff5caa84b\",\"type\":3},{\"fileID\":1363135574,\"guid\":\"2a9884c48bc3d75bdbba1ccff5caa84b\",\"type\":3},{\"fileID\":563747924,\"guid\":\"2a9884c48bc3d75bdbba1ccff5caa84b\",\"type\":3},{\"fileID\":280950202,\"guid\":\"2a9884c48bc3d75bdbba1ccff5caa84b\",\"type\":3},{\"fileID\":1299887683,\"guid\":\"2a9884c48bc3d75bdbba1ccff5caa84b\",\"type\":3},{\"fileID\":879096532,\"guid\":\"2a9884c48bc3d75bdbba1ccff5caa84b\",\"type\":3},{\"fileID\":-650960097,\"guid\":\"2a9884c48bc3d75bdbba1ccff5caa84b\",\"type\":3}],\"targetEffects\":[{\"fileID\":-22966500,\"guid\":\"c864e04c8f7b09155ac8eca8fcc95706\",\"type\":3},{\"fileID\":-961758829,\"guid\":\"c864e04c8f7b09155ac8eca8fcc95706\",\"type\":3},{\"fileID\":849657687,\"guid\":\"c864e04c8f7b09155ac8eca8fcc95706\",\"type\":3},{\"fileID\":452234262,\"guid\":\"c864e04c8f7b09155ac8eca8fcc95706\",\"type\":3},{\"fileID\":-438459279,\"guid\":\"c864e04c8f7b09155ac8eca8fcc95706\",\"type\":3},{\"fileID\":709723523,\"guid\":\"c864e04c8f7b09155ac8eca8fcc95706\",\"type\":3},{\"fileID\":-268665821,\"guid\":\"c864e04c8f7b09155ac8eca8fcc95706\",\"type\":3},{\"fileID\":-44105845,\"guid\":\"c864e04c8f7b09155ac8eca8fcc95706\",\"type\":3},{\"fileID\":461125581,\"guid\":\"c864e04c8f7b09155ac8eca8fcc95706\",\"type\":3},{\"fileID\":360238792,\"guid\":\"c864e04c8f7b09155ac8eca8fcc95706\",\"type\":3},{\"fileID\":-1986536517,\"guid\":\"c864e04c8f7b09155ac8eca8fcc95706\",\"type\":3},{\"fileID\":667856434,\"guid\":\"c864e04c8f7b09155ac8eca8fcc95706\",\"type\":3},{\"fileID\":1933647249,\"guid\":\"c864e04c8f7b09155ac8eca8fcc95706\",\"type\":3},{\"fileID\":2125406611,\"guid\":\"c864e04c8f7b09155ac8eca8fcc95706\",\"type\":3}],\"visualScale\":0.800000011920929,\"effectOffsetX\":-1.5,\"sampleSeconds\":0.10000000149011612,\"idleSeconds\":0.5,\"statusSize\":{\"x\":4.0625,\"y\":2.21875}}}",
+      "poses": [
+        {
+          "name": "Pose_00",
+          "path": "Assets/GameArt/Probes/CombatArena/mob-218.png",
+          "rect": [
+            727.0,
+            360.0
+          ],
+          "bounds": [
+            7.57291651,
+            3.75
+          ],
+          "pivot": [
+            363.0,
+            27.0000019
+          ],
+          "ppu": 96.0
+        },
+        {
+          "name": "Pose_01",
+          "path": "Assets/GameArt/Probes/CombatArena/mob-218.png",
+          "rect": [
+            727.0,
+            360.0
+          ],
+          "bounds": [
+            7.57291651,
+            3.75
+          ],
+          "pivot": [
+            363.0,
+            27.0000019
+          ],
+          "ppu": 96.0
+        },
+        {
+          "name": "Pose_02",
+          "path": "Assets/GameArt/Probes/CombatArena/mob-218.png",
+          "rect": [
+            727.0,
+            360.0
+          ],
+          "bounds": [
+            7.57291651,
+            3.75
+          ],
+          "pivot": [
+            363.0,
+            27.0000019
+          ],
+          "ppu": 96.0
+        },
+        {
+          "name": "Pose_03",
+          "path": "Assets/GameArt/Probes/CombatArena/mob-218.png",
+          "rect": [
+            727.0,
+            360.0
+          ],
+          "bounds": [
+            7.57291651,
+            3.75
+          ],
+          "pivot": [
+            363.0,
+            27.0000019
+          ],
+          "ppu": 96.0
+        },
+        {
+          "name": "Pose_04",
+          "path": "Assets/GameArt/Probes/CombatArena/mob-218.png",
+          "rect": [
+            727.0,
+            360.0
+          ],
+          "bounds": [
+            7.57291651,
+            3.75
+          ],
+          "pivot": [
+            363.0,
+            27.0000019
+          ],
+          "ppu": 96.0
+        },
+        {
+          "name": "Pose_05",
+          "path": "Assets/GameArt/Probes/CombatArena/mob-218.png",
+          "rect": [
+            727.0,
+            360.0
+          ],
+          "bounds": [
+            7.57291651,
+            3.75
+          ],
+          "pivot": [
+            363.0,
+            27.0000019
+          ],
+          "ppu": 96.0
+        },
+        {
+          "name": "Pose_06",
+          "path": "Assets/GameArt/Probes/CombatArena/mob-218.png",
+          "rect": [
+            727.0,
+            360.0
+          ],
+          "bounds": [
+            7.57291651,
+            3.75
+          ],
+          "pivot": [
+            363.0,
+            27.0000019
+          ],
+          "ppu": 96.0
+        },
+        {
+          "name": "Pose_07",
+          "path": "Assets/GameArt/Probes/CombatArena/mob-218.png",
+          "rect": [
+            727.0,
+            360.0
+          ],
+          "bounds": [
+            7.57291651,
+            3.75
+          ],
+          "pivot": [
+            363.0,
+            27.0000019
+          ],
+          "ppu": 96.0
+        },
+        {
+          "name": "Pose_08",
+          "path": "Assets/GameArt/Probes/CombatArena/mob-218.png",
+          "rect": [
+            727.0,
+            360.0
+          ],
+          "bounds": [
+            7.57291651,
+            3.75
+          ],
+          "pivot": [
+            363.0,
+            27.0000019
+          ],
+          "ppu": 96.0
+        },
+        {
+          "name": "Pose_09",
+          "path": "Assets/GameArt/Probes/CombatArena/mob-218.png",
+          "rect": [
+            727.0,
+            360.0
+          ],
+          "bounds": [
+            7.57291651,
+            3.75
+          ],
+          "pivot": [
+            363.0,
+            27.0000019
+          ],
+          "ppu": 96.0
+        },
+        {
+          "name": "Pose_10",
+          "path": "Assets/GameArt/Probes/CombatArena/mob-218.png",
+          "rect": [
+            727.0,
+            360.0
+          ],
+          "bounds": [
+            7.57291651,
+            3.75
+          ],
+          "pivot": [
+            363.0,
+            27.0000019
+          ],
+          "ppu": 96.0
+        },
+        {
+          "name": "Pose_11",
+          "path": "Assets/GameArt/Probes/CombatArena/mob-218.png",
+          "rect": [
+            727.0,
+            360.0
+          ],
+          "bounds": [
+            7.57291651,
+            3.75
+          ],
+          "pivot": [
+            363.0,
+            27.0000019
+          ],
+          "ppu": 96.0
+        },
+        {
+          "name": "Pose_12",
+          "path": "Assets/GameArt/Probes/CombatArena/mob-218.png",
+          "rect": [
+            727.0,
+            360.0
+          ],
+          "bounds": [
+            7.57291651,
+            3.75
+          ],
+          "pivot": [
+            363.0,
+            27.0000019
+          ],
+          "ppu": 96.0
+        },
+        {
+          "name": "Pose_13",
+          "path": "Assets/GameArt/Probes/CombatArena/mob-218.png",
+          "rect": [
+            727.0,
+            360.0
+          ],
+          "bounds": [
+            7.57291651,
+            3.75
+          ],
+          "pivot": [
+            363.0,
+            27.0000019
+          ],
+          "ppu": 96.0
+        }
+      ]
+    },
+    {
+      "id": "arena-141",
+      "path": "Assets/GameArt/Probes/CombatArena/Mob_141.asset",
+      "json": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"Mob_141\",\"m_EditorClassIdentifier\":\"HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeMobDefinition\",\"id\":\"arena-141\",\"displayName\":\"Huyền Nham Cự Thú — PA Kỳ Lân\",\"poses\":[{\"fileID\":-2009524501,\"guid\":\"35b4afd608db0e7f190e91e21f77b8ad\",\"type\":3},{\"fileID\":-4647554,\"guid\":\"35b4afd608db0e7f190e91e21f77b8ad\",\"type\":3},{\"fileID\":1254168081,\"guid\":\"35b4afd608db0e7f190e91e21f77b8ad\",\"type\":3},{\"fileID\":233966393,\"guid\":\"35b4afd608db0e7f190e91e21f77b8ad\",\"type\":3},{\"fileID\":552727593,\"guid\":\"35b4afd608db0e7f190e91e21f77b8ad\",\"type\":3},{\"fileID\":104433080,\"guid\":\"35b4afd608db0e7f190e91e21f77b8ad\",\"type\":3},{\"fileID\":-1680996614,\"guid\":\"35b4afd608db0e7f190e91e21f77b8ad\",\"type\":3},{\"fileID\":-2111316615,\"guid\":\"35b4afd608db0e7f190e91e21f77b8ad\",\"type\":3},{\"fileID\":1345312421,\"guid\":\"35b4afd608db0e7f190e91e21f77b8ad\",\"type\":3},{\"fileID\":-276285373,\"guid\":\"35b4afd608db0e7f190e91e21f77b8ad\",\"type\":3},{\"fileID\":-1230835981,\"guid\":\"35b4afd608db0e7f190e91e21f77b8ad\",\"type\":3},{\"fileID\":151621408,\"guid\":\"35b4afd608db0e7f190e91e21f77b8ad\",\"type\":3},{\"fileID\":-1823129299,\"guid\":\"35b4afd608db0e7f190e91e21f77b8ad\",\"type\":3},{\"fileID\":-1789610841,\"guid\":\"35b4afd608db0e7f190e91e21f77b8ad\",\"type\":3}],\"idle\":[0,1,2],\"move\":[3,4,5],\"attack\":[6,6,6,6,7,7,7,7,8,8,8,8,9,9,9,9],\"reaction\":13,\"level\":20,\"boss\":true,\"dummy\":false,\"projectile\":false,\"flying\":false,\"rangedBodies\":[{\"fileID\":2086258725,\"guid\":\"2a9262ce1c189a4468a9bf6d1ce7309c\",\"type\":3},{\"fileID\":381372578,\"guid\":\"2a9262ce1c189a4468a9bf6d1ce7309c\",\"type\":3},{\"fileID\":-261647249,\"guid\":\"2a9262ce1c189a4468a9bf6d1ce7309c\",\"type\":3},{\"fileID\":-169317631,\"guid\":\"2a9262ce1c189a4468a9bf6d1ce7309c\",\"type\":3},{\"fileID\":-2022470116,\"guid\":\"2a9262ce1c189a4468a9bf6d1ce7309c\",\"type\":3},{\"fileID\":-1407353539,\"guid\":\"2a9262ce1c189a4468a9bf6d1ce7309c\",\"type\":3},{\"fileID\":1348080210,\"guid\":\"2a9262ce1c189a4468a9bf6d1ce7309c\",\"type\":3},{\"fileID\":-1474436539,\"guid\":\"2a9262ce1c189a4468a9bf6d1ce7309c\",\"type\":3},{\"fileID\":-2094888092,\"guid\":\"2a9262ce1c189a4468a9bf6d1ce7309c\",\"type\":3},{\"fileID\":1034214907,\"guid\":\"2a9262ce1c189a4468a9bf6d1ce7309c\",\"type\":3},{\"fileID\":-2084353948,\"guid\":\"2a9262ce1c189a4468a9bf6d1ce7309c\",\"type\":3},{\"fileID\":-1417445789,\"guid\":\"2a9262ce1c189a4468a9bf6d1ce7309c\",\"type\":3},{\"fileID\":1030406165,\"guid\":\"2a9262ce1c189a4468a9bf6d1ce7309c\",\"type\":3},{\"fileID\":2051547376,\"guid\":\"2a9262ce1c189a4468a9bf6d1ce7309c\",\"type\":3}],\"targetEffects\":[{\"fileID\":764426673,\"guid\":\"b9da857fe88e8aad59025ef874049148\",\"type\":3},{\"fileID\":1437145438,\"guid\":\"b9da857fe88e8aad59025ef874049148\",\"type\":3},{\"fileID\":2110506836,\"guid\":\"b9da857fe88e8aad59025ef874049148\",\"type\":3},{\"fileID\":-1683114836,\"guid\":\"b9da857fe88e8aad59025ef874049148\",\"type\":3},{\"fileID\":-390878465,\"guid\":\"b9da857fe88e8aad59025ef874049148\",\"type\":3},{\"fileID\":298958688,\"guid\":\"b9da857fe88e8aad59025ef874049148\",\"type\":3},{\"fileID\":-1706054407,\"guid\":\"b9da857fe88e8aad59025ef874049148\",\"type\":3},{\"fileID\":2007700614,\"guid\":\"b9da857fe88e8aad59025ef874049148\",\"type\":3},{\"fileID\":1894774817,\"guid\":\"b9da857fe88e8aad59025ef874049148\",\"type\":3},{\"fileID\":1183757187,\"guid\":\"b9da857fe88e8aad59025ef874049148\",\"type\":3},{\"fileID\":-1089056180,\"guid\":\"b9da857fe88e8aad59025ef874049148\",\"type\":3},{\"fileID\":-1294070973,\"guid\":\"b9da857fe88e8aad59025ef874049148\",\"type\":3},{\"fileID\":-501915141,\"guid\":\"b9da857fe88e8aad59025ef874049148\",\"type\":3},{\"fileID\":-27772497,\"guid\":\"b9da857fe88e8aad59025ef874049148\",\"type\":3}],\"visualScale\":1.149999976158142,\"effectOffsetX\":-0.78125,\"sampleSeconds\":0.10000000149011612,\"idleSeconds\":0.5,\"statusSize\":{\"x\":2.625,\"y\":1.9583333730697632}}}",
+      "poses": [
+        {
+          "name": "Pose_00",
+          "path": "Assets/GameArt/Probes/CombatArena/mob-141.png",
+          "rect": [
+            397.0,
+            252.0
+          ],
+          "bounds": [
+            4.13541651,
+            2.625
+          ],
+          "pivot": [
+            198.0,
+            36.0
+          ],
+          "ppu": 96.0
+        },
+        {
+          "name": "Pose_01",
+          "path": "Assets/GameArt/Probes/CombatArena/mob-141.png",
+          "rect": [
+            397.0,
+            252.0
+          ],
+          "bounds": [
+            4.13541651,
+            2.625
+          ],
+          "pivot": [
+            198.0,
+            36.0
+          ],
+          "ppu": 96.0
+        },
+        {
+          "name": "Pose_02",
+          "path": "Assets/GameArt/Probes/CombatArena/mob-141.png",
+          "rect": [
+            397.0,
+            252.0
+          ],
+          "bounds": [
+            4.13541651,
+            2.625
+          ],
+          "pivot": [
+            198.0,
+            36.0
+          ],
+          "ppu": 96.0
+        },
+        {
+          "name": "Pose_03",
+          "path": "Assets/GameArt/Probes/CombatArena/mob-141.png",
+          "rect": [
+            397.0,
+            252.0
+          ],
+          "bounds": [
+            4.13541651,
+            2.625
+          ],
+          "pivot": [
+            198.0,
+            36.0
+          ],
+          "ppu": 96.0
+        },
+        {
+          "name": "Pose_04",
+          "path": "Assets/GameArt/Probes/CombatArena/mob-141.png",
+          "rect": [
+            397.0,
+            252.0
+          ],
+          "bounds": [
+            4.13541651,
+            2.625
+          ],
+          "pivot": [
+            198.0,
+            36.0
+          ],
+          "ppu": 96.0
+        },
+        {
+          "name": "Pose_05",
+          "path": "Assets/GameArt/Probes/CombatArena/mob-141.png",
+          "rect": [
+            397.0,
+            252.0
+          ],
+          "bounds": [
+            4.13541651,
+            2.625
+          ],
+          "pivot": [
+            198.0,
+            36.0
+          ],
+          "ppu": 96.0
+        },
+        {
+          "name": "Pose_06",
+          "path": "Assets/GameArt/Probes/CombatArena/mob-141.png",
+          "rect": [
+            397.0,
+            252.0
+          ],
+          "bounds": [
+            4.13541651,
+            2.625
+          ],
+          "pivot": [
+            198.0,
+            36.0
+          ],
+          "ppu": 96.0
+        },
+        {
+          "name": "Pose_07",
+          "path": "Assets/GameArt/Probes/CombatArena/mob-141.png",
+          "rect": [
+            397.0,
+            252.0
+          ],
+          "bounds": [
+            4.13541651,
+            2.625
+          ],
+          "pivot": [
+            198.0,
+            36.0
+          ],
+          "ppu": 96.0
+        },
+        {
+          "name": "Pose_08",
+          "path": "Assets/GameArt/Probes/CombatArena/mob-141.png",
+          "rect": [
+            397.0,
+            252.0
+          ],
+          "bounds": [
+            4.13541651,
+            2.625
+          ],
+          "pivot": [
+            198.0,
+            36.0
+          ],
+          "ppu": 96.0
+        },
+        {
+          "name": "Pose_09",
+          "path": "Assets/GameArt/Probes/CombatArena/mob-141.png",
+          "rect": [
+            397.0,
+            252.0
+          ],
+          "bounds": [
+            4.13541651,
+            2.625
+          ],
+          "pivot": [
+            198.0,
+            36.0
+          ],
+          "ppu": 96.0
+        },
+        {
+          "name": "Pose_10",
+          "path": "Assets/GameArt/Probes/CombatArena/mob-141.png",
+          "rect": [
+            397.0,
+            252.0
+          ],
+          "bounds": [
+            4.13541651,
+            2.625
+          ],
+          "pivot": [
+            198.0,
+            36.0
+          ],
+          "ppu": 96.0
+        },
+        {
+          "name": "Pose_11",
+          "path": "Assets/GameArt/Probes/CombatArena/mob-141.png",
+          "rect": [
+            397.0,
+            252.0
+          ],
+          "bounds": [
+            4.13541651,
+            2.625
+          ],
+          "pivot": [
+            198.0,
+            36.0
+          ],
+          "ppu": 96.0
+        },
+        {
+          "name": "Pose_12",
+          "path": "Assets/GameArt/Probes/CombatArena/mob-141.png",
+          "rect": [
+            397.0,
+            252.0
+          ],
+          "bounds": [
+            4.13541651,
+            2.625
+          ],
+          "pivot": [
+            198.0,
+            36.0
+          ],
+          "ppu": 96.0
+        },
+        {
+          "name": "Pose_13",
+          "path": "Assets/GameArt/Probes/CombatArena/mob-141.png",
+          "rect": [
+            397.0,
+            252.0
+          ],
+          "bounds": [
+            4.13541651,
+            2.625
+          ],
+          "pivot": [
+            198.0,
+            36.0
+          ],
+          "ppu": 96.0
+        }
+      ]
+    }
+  ],
+  "otherZoneSignatures": [
+    {
+      "zoneId": "zone_sandbox",
+      "entry": "(9.50000, 2.30000)",
+      "rootId": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-973770950-0",
+      "mobIds": [
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1121807931-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1123462462-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-2122532859-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1716908732-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1316679126-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1195045300-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-167881499-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-2015991722-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1023105930-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1370920819-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1275517360-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1622412104-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1172062188-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-47379160-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-826159666-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-2056183216-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1120279433-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-2002498457-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-154983317-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1131990314-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-592778404-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1452109329-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-750682900-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-420921351-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-256274655-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-213001527-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1885580807-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1707347625-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-736902416-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1552200201-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1301005349-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-147650352-0"
+      ]
+    },
+    {
+      "zoneId": "mock_vankhe",
+      "entry": "(32.25000, 6.75000)",
+      "rootId": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1006514437-0",
+      "mobIds": []
+    },
+    {
+      "zoneId": "mock_thanhtrucvien",
+      "entry": "(68.62500, 8.25000)",
+      "rootId": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-724330246-0",
+      "mobIds": [
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-2091153865-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-833687637-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-964155975-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1605091278-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1164639349-0"
+      ]
+    },
+    {
+      "zoneId": "mock_luanvodai",
+      "entry": "(11.60000, 3.00000)",
+      "rootId": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-378084647-0",
+      "mobIds": []
+    },
+    {
+      "zoneId": "mock_suonghoa",
+      "entry": "(3.00000, 4.50000)",
+      "rootId": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1517729127-0",
+      "mobIds": [
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-328440406-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-166298052-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-680308588-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1004089319-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-738667697-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1016822834-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-275359689-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-987700209-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-781999913-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1089958231-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1331698417-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-339070096-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-2001672832-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-931809536-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-234673137-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-767881549-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-2139045080-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-960811160-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-485717633-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1816452405-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-190565941-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-142941735-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1838573754-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1158372740-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-2097298146-0"
+      ]
+    },
+    {
+      "zoneId": "mock_trucanhlam",
+      "entry": "(3.00000, 3.75000)",
+      "rootId": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-661928556-0",
+      "mobIds": [
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1542379333-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1170864825-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1866335329-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1235184899-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1977169466-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-348867613-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-44291400-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-834967706-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1906636926-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-211349762-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-325565229-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-290128473-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-157110230-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1151949615-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-496479416-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1860423029-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-51445886-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1695441515-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-678123456-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1464021306-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1707011446-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-909028227-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-117585082-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1654693844-0"
+      ]
+    },
+    {
+      "zoneId": "mock_bachvannhai",
+      "entry": "(3.00000, 6.00000)",
+      "rootId": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-633009094-0",
+      "mobIds": [
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-42560505-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-874182450-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-702034750-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1290037756-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-525473586-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-907458127-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1532187492-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1754715276-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1276727384-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-281757131-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1781588622-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-476161618-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-450611078-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1591328165-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1356295852-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1056330381-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-321442843-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1735778365-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-300256931-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1946898095-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1319699679-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-2091521300-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-2078935986-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1104713827-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-952116659-0"
+      ]
+    },
+    {
+      "zoneId": "mock_xichnhamcoc",
+      "entry": "(6.00000, 8.25000)",
+      "rootId": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-247423932-0",
+      "mobIds": [
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1097711439-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1790723425-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-215155952-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1583787985-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-872772075-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1650579889-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-294742407-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1264507832-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-711853119-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1786093215-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1709027330-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-372230159-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1282622650-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-737619514-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1787489190-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-695121354-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1461274209-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-619139668-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1151552768-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-2132687009-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-814821615-0",
+        "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-371196134-0"
+      ]
+    }
+  ]
+}

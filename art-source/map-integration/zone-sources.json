@@ -52,6 +52,14 @@
       "assembly": "art-source/map-integration/exports/xich-nham-coc-approved-v2/assembly.json",
       "physics": "art-source/map-integration/exports/xich-nham-coc-approved-v2/physics.json",
       "spatial": "art-source/map-integration/exports/xich-nham-coc-approved-v2/spatial.json"
+    },
+    {
+      "zoneId": "mock_coancamdia",
+      "source": "ApprovedModules",
+      "artworkVersion": "co-an-cam-dia-approved-v2",
+      "assembly": "art-source/map-integration/exports/co-an-cam-dia-approved-v2/assembly.json",
+      "physics": "art-source/map-integration/exports/co-an-cam-dia-approved-v2/physics.json",
+      "spatial": "art-source/map-integration/exports/co-an-cam-dia-approved-v2/spatial.json"
     }
   ],
   "reviews": [

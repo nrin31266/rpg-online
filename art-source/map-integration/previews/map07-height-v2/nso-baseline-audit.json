@@ -1,0 +1,432 @@
+{
+  "status": "READ_ONLY_ACTUAL_BASELINE",
+  "zoneId": "mock_coancamdia",
+  "sourceReference": "NSO #097 Thiên Vương Động (30x31, visible bottom lava + mobs on all tiers)",
+  "matrixCells": [
+    30,
+    31
+  ],
+  "tileId": 3,
+  "worldSize": [
+    22.5,
+    23.25
+  ],
+  "boxColliders": 159,
+  "cameraTrigger": 1,
+  "topSegments": 21,
+  "tops": [
+    {
+      "name": "NsoTop_2_1_27",
+      "type": "BoxCollider2D",
+      "position": [
+        10.875,
+        2.17
+      ],
+      "size": [
+        20.31,
+        0.16
+      ],
+      "isTrigger": false,
+      "oneWay": true
+    },
+    {
+      "name": "NsoTop_3_27_28",
+      "type": "BoxCollider2D",
+      "position": [
+        21.0,
+        2.92
+      ],
+      "size": [
+        1.56,
+        0.16
+      ],
+      "isTrigger": false,
+      "oneWay": true
+    },
+    {
+      "name": "NsoTop_5_28_28",
+      "type": "BoxCollider2D",
+      "position": [
+        21.375,
+        4.42
+      ],
+      "size": [
+        0.81,
+        0.16
+      ],
+      "isTrigger": false,
+      "oneWay": true
+    },
+    {
+      "name": "NsoTop_6_1_25",
+      "type": "BoxCollider2D",
+      "position": [
+        10.125,
+        5.17
+      ],
+      "size": [
+        18.81,
+        0.16
+      ],
+      "isTrigger": false,
+      "oneWay": true
+    },
+    {
+      "name": "NsoTop_9_8_12",
+      "type": "BoxCollider2D",
+      "position": [
+        7.875,
+        7.42
+      ],
+      "size": [
+        3.81,
+        0.16
+      ],
+      "isTrigger": false,
+      "oneWay": true
+    },
+    {
+      "name": "NsoTop_10_16_22",
+      "type": "BoxCollider2D",
+      "position": [
+        14.625,
+        8.17
+      ],
+      "size": [
+        5.31,
+        0.16
+      ],
+      "isTrigger": false,
+      "oneWay": true
+    },
+    {
+      "name": "NsoTop_11_1_6",
+      "type": "BoxCollider2D",
+      "position": [
+        3.0,
+        8.92
+      ],
+      "size": [
+        4.56,
+        0.16
+      ],
+      "isTrigger": false,
+      "oneWay": true
+    },
+    {
+      "name": "NsoTop_12_9_11",
+      "type": "BoxCollider2D",
+      "position": [
+        7.875,
+        9.67
+      ],
+      "size": [
+        2.31,
+        0.16
+      ],
+      "isTrigger": false,
+      "oneWay": true
+    },
+    {
+      "name": "NsoTop_13_22_28",
+      "type": "BoxCollider2D",
+      "position": [
+        19.125,
+        10.42
+      ],
+      "size": [
+        5.31,
+        0.16
+      ],
+      "isTrigger": false,
+      "oneWay": true
+    },
+    {
+      "name": "NsoTop_14_3_5",
+      "type": "BoxCollider2D",
+      "position": [
+        3.375,
+        11.17
+      ],
+      "size": [
+        2.31,
+        0.16
+      ],
+      "isTrigger": false,
+      "oneWay": true
+    },
+    {
+      "name": "NsoTop_15_17_21",
+      "type": "BoxCollider2D",
+      "position": [
+        14.625,
+        11.92
+      ],
+      "size": [
+        3.81,
+        0.16
+      ],
+      "isTrigger": false,
+      "oneWay": true
+    },
+    {
+      "name": "NsoTop_16_1_2",
+      "type": "BoxCollider2D",
+      "position": [
+        1.5,
+        12.67
+      ],
+      "size": [
+        1.56,
+        0.16
+      ],
+      "isTrigger": false,
+      "oneWay": true
+    },
+    {
+      "name": "NsoTop_16_7_13",
+      "type": "BoxCollider2D",
+      "position": [
+        7.875,
+        12.67
+      ],
+      "size": [
+        5.31,
+        0.16
+      ],
+      "isTrigger": false,
+      "oneWay": true
+    },
+    {
+      "name": "NsoTop_19_3_5",
+      "type": "BoxCollider2D",
+      "position": [
+        3.375,
+        14.92
+      ],
+      "size": [
+        2.31,
+        0.16
+      ],
+      "isTrigger": false,
+      "oneWay": true
+    },
+    {
+      "name": "NsoTop_19_16_22",
+      "type": "BoxCollider2D",
+      "position": [
+        14.625,
+        14.92
+      ],
+      "size": [
+        5.31,
+        0.16
+      ],
+      "isTrigger": false,
+      "oneWay": true
+    },
+    {
+      "name": "NsoTop_21_7_13",
+      "type": "BoxCollider2D",
+      "position": [
+        7.875,
+        16.42
+      ],
+      "size": [
+        5.31,
+        0.16
+      ],
+      "isTrigger": false,
+      "oneWay": true
+    },
+    {
+      "name": "NsoTop_21_24_28",
+      "type": "BoxCollider2D",
+      "position": [
+        19.875,
+        16.42
+      ],
+      "size": [
+        3.81,
+        0.16
+      ],
+      "isTrigger": false,
+      "oneWay": true
+    },
+    {
+      "name": "NsoTop_24_25_27",
+      "type": "BoxCollider2D",
+      "position": [
+        19.875,
+        18.67
+      ],
+      "size": [
+        2.31,
+        0.16
+      ],
+      "isTrigger": false,
+      "oneWay": true
+    },
+    {
+      "name": "NsoTop_25_0_6",
+      "type": "BoxCollider2D",
+      "position": [
+        2.625,
+        19.42
+      ],
+      "size": [
+        5.31,
+        0.16
+      ],
+      "isTrigger": false,
+      "oneWay": true
+    },
+    {
+      "name": "NsoTop_25_8_12",
+      "type": "BoxCollider2D",
+      "position": [
+        7.875,
+        19.42
+      ],
+      "size": [
+        3.81,
+        0.16
+      ],
+      "isTrigger": false,
+      "oneWay": true
+    },
+    {
+      "name": "NsoTop_25_16_22",
+      "type": "BoxCollider2D",
+      "position": [
+        14.625,
+        19.42
+      ],
+      "size": [
+        5.31,
+        0.16
+      ],
+      "isTrigger": false,
+      "oneWay": true
+    }
+  ],
+  "oneWayCount": 21,
+  "explicitBridges": [],
+  "suspendedDecks": [],
+  "mobPocketTiers": [
+    2.25,
+    8.25,
+    10.5,
+    12.0,
+    12.75,
+    15.0,
+    16.5,
+    19.5
+  ],
+  "mobPockets": [
+    {
+      "name": "CA_DaoVeTop",
+      "mobTemplateId": 7,
+      "count": 3,
+      "minX": 12.6,
+      "maxX": 16.6,
+      "y": 19.5,
+      "fixedAppearance": false,
+      "linhBien": false
+    },
+    {
+      "name": "CA_DaoVeUpperEast",
+      "mobTemplateId": 7,
+      "count": 2,
+      "minX": 18.2,
+      "maxX": 21.4,
+      "y": 16.5,
+      "fixedAppearance": false,
+      "linhBien": false
+    },
+    {
+      "name": "CA_DaoVeUpperWest",
+      "mobTemplateId": 7,
+      "count": 3,
+      "minX": 5.5,
+      "maxX": 10.2,
+      "y": 16.5,
+      "fixedAppearance": false,
+      "linhBien": false
+    },
+    {
+      "name": "CA_DaoVeMidHigh",
+      "mobTemplateId": 7,
+      "count": 3,
+      "minX": 12.6,
+      "maxX": 16.6,
+      "y": 15.0,
+      "fixedAppearance": false,
+      "linhBien": false
+    },
+    {
+      "name": "CA_DaoVeMidWest",
+      "mobTemplateId": 7,
+      "count": 3,
+      "minX": 5.5,
+      "maxX": 10.2,
+      "y": 12.75,
+      "fixedAppearance": false,
+      "linhBien": false
+    },
+    {
+      "name": "CA_DaoVeMidEast",
+      "mobTemplateId": 7,
+      "count": 2,
+      "minX": 13.0,
+      "maxX": 16.2,
+      "y": 12.0,
+      "fixedAppearance": false,
+      "linhBien": false
+    },
+    {
+      "name": "CA_DaoVeLowerEast",
+      "mobTemplateId": 7,
+      "count": 3,
+      "minX": 17.0,
+      "maxX": 21.4,
+      "y": 10.5,
+      "fixedAppearance": false,
+      "linhBien": false
+    },
+    {
+      "name": "CA_DaoVeLowerMid",
+      "mobTemplateId": 7,
+      "count": 3,
+      "minX": 12.5,
+      "maxX": 16.8,
+      "y": 8.25,
+      "fixedAppearance": false,
+      "linhBien": false
+    },
+    {
+      "name": "HT_Boss",
+      "mobTemplateId": 8,
+      "count": 1,
+      "minX": 7.5,
+      "maxX": 17.5,
+      "y": 2.25,
+      "fixedAppearance": true,
+      "linhBien": false
+    }
+  ],
+  "hazardNote": "Original reference image shows lava; canonical waterZones empty and no new hazard inferred.",
+  "lessons": [
+    "Alternate staggered platforms across vertical depth",
+    "Different patrol pockets per height",
+    "Connected return route and readable floor edges"
+  ],
+  "notCopied": [
+    "NSO bitmap",
+    "tile matrix",
+    "platform coordinates",
+    "architecture",
+    "lava mechanics"
+  ],
+  "sourceSha256": "6a923b2739e4dd5633390add76400c45de55003f38b0e33b7f8b2b129130aa9b"
+}

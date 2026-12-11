@@ -1,0 +1,1 @@
+Native Boss141 AI/telegraph/damage; DEV Lv20 and HP refill to observe patterns: Basic,DiaChan,NhamThachRoi,NhamTrao; leave arena ->10s reset. No proxy/new AI.

@@ -1,0 +1,160 @@
+{
+  "status": "GAMEPLAY_APPROVED",
+  "verificationStatus": "PASS",
+  "nativeParity": {
+    "dimensions": [
+      18144,
+      4032
+    ],
+    "strips": 5,
+    "changedPixels": 0,
+    "expectedRgbaSha256": "35523b8fc56200ad3b148d1bb1f9e508607839c7021e3dddb64aeb24bea9e97c",
+    "productionRgbaSha256": "35523b8fc56200ad3b148d1bb1f9e508607839c7021e3dddb64aeb24bea9e97c"
+  },
+  "editMode": {
+    "passed": 9,
+    "total": 9,
+    "seconds": 9.1652179,
+    "job": "8cedd8a18605443bba7f78a3d09f9910"
+  },
+  "fullPlayMode": {
+    "job": "9d5ad04e85164ed99a4a7bfd2ce1d8f6",
+    "total": 161,
+    "passed": 161,
+    "failed": 0,
+    "skipped": 0,
+    "durationSeconds": 3578.7390621,
+    "resultState": "Passed",
+    "baselineCoverage": "baseline-coverage.json",
+    "cases": "playmode-cases.json",
+    "baselineCasesPreserved": 134,
+    "exceptions": []
+  },
+  "revision": "9084fe432f0636c949896afba5bbc97d9db46daa",
+  "branch": "Son-world-maps",
+  "date": "2026-12-11",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "environment": {
+    "unity": "6000.5.9f1 ARM64",
+    "mcp": "10.0.0",
+    "python": "3.12.3 ARM64",
+    "pillow": "10.2.0 + Raqm",
+    "dependencyInstall": false
+  },
+  "canonicalRebuild": {
+    "workingTreeVerify": "PASS",
+    "isolatedDependencyOnlyVerify": "PASS; no previews or Unity cache"
+  },
+  "python": {
+    "source": {
+      "passed": 21,
+      "total": 21,
+      "seconds": 58.015
+    },
+    "allMapRegression": {
+      "passed": 89,
+      "total": 89,
+      "seconds": 225.084
+    },
+    "tooling": {
+      "passed": 7,
+      "total": 7
+    }
+  },
+  "targetedPlayMode": {
+    "passed": 12,
+    "total": 12,
+    "seconds": 488.8449443,
+    "job": "686d06b91d854fcfb5761e696b71e7bb",
+    "followup": "Native drop strengthened and two geometry-consumer cases checked afterward; all three observed PASS after wall input fixture correction"
+  },
+  "preservation": "gameplay-preservation.json",
+  "sceneIntegrity": "scene-integrity.json",
+  "rebuild": "rebuild.json",
+  "protectedFiles": "protected-files.json",
+  "artworkLedgers": "artwork-ledgers.json",
+  "performance": "performance.json",
+  "guidMeta": {
+    "files": 3635,
+    "errors": 0,
+    "warnings": 0,
+    "note": "Final after test-framework cleanup; pre-Full check3637 also0/0."
+  },
+  "docLinks": {
+    "repositoryLinks": 766,
+    "mapLinks": 63,
+    "errors": 0
+  },
+  "lfsFsck": "PASS",
+  "repositoryGuard": "PASS --all for index; working-tree/untracked scope separately checked; nothing staged",
+  "crossFloor": "cross-floor.json",
+  "sourcePreservation": "source-preservation.json",
+  "repositoryValidation": "repository-validation.json",
+  "changedFiles": "changed-files.txt",
+  "console": {
+    "nativeErrorsAfterFull": 0,
+    "nativeWarningsAfterFull": 1,
+    "warning": "Unity Account API did not become accessible within30seconds; known Editor service/focus issue, not suppressed; no runtime exception",
+    "nativeErrorsAtHandoff": 0,
+    "nativeWarningsAtHandoff": 0
+  },
+  "fixturePersistence": "Runtime probes stopped without saving; saved CombatArena remains clean; final user-review fixture is memory only.",
+  "handoff": "handoff.json",
+  "savedSceneFixtureFree": true,
+  "physicalInput": "USER_REVIEW_REQUIRED: component enabled, original action map disabled while application unfocused; native click tool noWindowsAvailable; user must click Game View",
+  "artifactHashes": {
+    "apps/client-unity/Assets/Gameplay/Scenes/CombatArena.unity": "d379c5c13c5455d411a75a71de84b4b087f50b2af311abd99738d0662e6dd5dc",
+    "art-source/map-integration/zone-sources.json": "87adf01531e420726929c33536a61d78ea59e0c2c627a1160586b56933090853",
+    "art-source/map-integration/exports/co-an-cam-dia-approved-v2/assembly.json": "4bbace725e325ad1fe8404b4a3418b673792f82d7ea6e5f7d51749f1eefaa0e9",
+    "art-source/map-integration/exports/co-an-cam-dia-approved-v2/physics.json": "5828e3a6ee2713f2b774679e6e3654a245255c8484a2f2f8f2d7410a6fecb9d3",
+    "art-source/map-integration/exports/co-an-cam-dia-approved-v2/spatial.json": "89d28f4933c0342a80adb7885a84db235da198a0103dc7d0972617d5eb9ff26c",
+    "art-source/map-integration/export_map07_spatial.py": "6609565ae1fed358c0744fd1bbb3210b512bff94b4f089da6aaf3af53e81d2dd",
+    "apps/client-unity/Assets/Gameplay/Editor/MapArtwork/Map07IntegrationBuilder.cs": "8a475591b9d6ae9c5f3a68e5a6b477996b17c6d55a8481fffb66a5ebc1385a6c",
+    "apps/client-unity/Assets/Gameplay/Tests/MapArtworkPlayMode/Map07GameplayIntegrationTests.cs": "e5b0c756796ec86392a959e488705de17b527677528a191d53590550f1f1a297"
+  },
+  "gameplayApproval": {
+    "reviewer": "Người dùng",
+    "date": "2026-12-11",
+    "directPlaytestApproved": true,
+    "checkpointAuthorized": true
+  },
+  "checkpoint": {
+    "baselineFullResultReused": true,
+    "reason": "C#/scene/assets unchanged since Full161; approval/status/source-lock metadata only",
+    "q12RequiredLevel": 17,
+    "q12Lv19Eligible": true,
+    "reviewFixture": "Level/kit/prerequisites runtime only; not natural journey",
+    "checkpointReport": "../../MAP07_CHECKPOINT.md",
+    "checks": {
+      "pythonWorking": {
+        "passed": 23,
+        "total": 23
+      },
+      "pythonStagedSnapshot": {
+        "passed": 23,
+        "total": 23
+      },
+      "stagedFiles": 457,
+      "canonicalStagedVerify": "PASS",
+      "guidMetaImported": {
+        "files": 3635,
+        "errors": 0,
+        "warnings": 0
+      },
+      "guardAll": "PASS",
+      "lfsFsck": "PASS",
+      "stagedWhitespace": "PASS",
+      "q12Definition": "requiredLevel17 + Q11Completed; Lv19 valid; kit/prerequisites DEV runtime only"
+    },
+    "artifactHashes": {
+      "apps/client-unity/Assets/Gameplay/Scenes/CombatArena.unity": "d379c5c13c5455d411a75a71de84b4b087f50b2af311abd99738d0662e6dd5dc",
+      "art-source/map-integration/zone-sources.json": "87adf01531e420726929c33536a61d78ea59e0c2c627a1160586b56933090853",
+      "art-source/map-integration/exports/co-an-cam-dia-approved-v2/assembly.json": "c904968baa09a8d6ff3d7722a694df222bafb74febd8ac566093058598e1ae88",
+      "art-source/map-integration/exports/co-an-cam-dia-approved-v2/physics.json": "00514b710d251a3e0fb99c0ce4b8c462691118727a68cc5d97fac30faaff1a9a",
+      "art-source/map-integration/exports/co-an-cam-dia-approved-v2/spatial.json": "21a43c21382509bbae635687c939fd91a49122242652f8314a30381fcc9f3fc3",
+      "art-source/map-integration/export_map07_spatial.py": "d8672644c0d40da4749b4179f6f0b8217e1fed7f93d53c5c8bdacfb35113dd6f",
+      "apps/client-unity/Assets/Gameplay/Editor/MapArtwork/Map07IntegrationBuilder.cs": "8a475591b9d6ae9c5f3a68e5a6b477996b17c6d55a8481fffb66a5ebc1385a6c",
+      "apps/client-unity/Assets/Gameplay/Tests/MapArtworkPlayMode/Map07GameplayIntegrationTests.cs": "e5b0c756796ec86392a959e488705de17b527677528a191d53590550f1f1a297"
+    }
+  }
+}

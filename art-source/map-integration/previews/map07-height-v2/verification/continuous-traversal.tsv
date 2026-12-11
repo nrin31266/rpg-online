@@ -1,0 +1,3 @@
+high	continuous forward/reverse	forwardJumps=7	returnJumps=9	airJumps=0
+low	continuous forward/reverse	forwardJumps=7	returnJumps=8	airJumps=0
+middle	continuous forward/reverse	forwardJumps=5	returnJumps=7	airJumps=0

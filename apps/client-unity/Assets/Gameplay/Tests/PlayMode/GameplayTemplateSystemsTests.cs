@@ -938,12 +938,20 @@ namespace HuyenLo.ProbeTests
             Assert.IsNull(GameObject.Find("MapRoot_MockCoAnCamDia/SpecialGate_CoAnBoss"));
             Assert.AreEqual(1, combat.Mobs.Count(m => m.view != null && m.view.Definition != null && m.view.Definition.boss));
 
-            motor.PlaceOnGround(new Vector2(20.0f, 2.30f), resetCombat: false);
-            yield return new WaitForFixedUpdate();
-            motor.SetMove(1f);
-            for (int f = 0; f < 30; f++) yield return new WaitForFixedUpdate();
-            motor.ClearInput();
-            Assert.LessOrEqual(motor.Position.x, 21.90f);
+            Assert.AreEqual(23,combat.Mobs.Length);
+            Assert.AreEqual(22,combat.Mobs.Count(m=>m.view.Definition.id=="arena-218"));
+            var coanRoot=zoneMgr.FindZone(ArenaMockZoneManager.CoAnCamDiaZoneId).mapRoot;
+            Assert.AreEqual(38,coanRoot.GetComponentsInChildren<Collider2D>(true).Length);
+            var wallInput=arena.GetComponent<BambooProbeInput>();bool wallInputEnabled=wallInput.enabled;wallInput.enabled=false;
+            try
+            {
+                Assert.IsTrue(motor.PlaceOnGround(new Vector2(188.0f, 15.75f), resetCombat: false));
+                for(int f=0;f<30;f++){motor.SubmitIntent(1f,false,false,false);yield return new WaitForFixedUpdate();}
+                Assert.Greater(motor.Position.x,188.2f,"Player reaches the approved east wall");
+                Assert.LessOrEqual(motor.Position.x,189f,"Approved Map07 east boundary must block passage");
+                Assert.IsTrue(motor.Grounded);
+            }
+            finally{motor.ClearInput();wallInput.enabled=wallInputEnabled;}
 
             // Dying on any non-Sandbox map must return player to Van Khe Thon even when entered directly via zoneMgr
             combat.SetPlayerHpMpForProbe(0, 0);
@@ -1309,12 +1317,18 @@ namespace HuyenLo.ProbeTests
                 {
                     Assert.AreEqual(0f,cb.min.x,.02f);Assert.AreEqual(192f,cb.max.x,.02f);Assert.AreEqual(39f,cb.size.y,.02f);
                 }
+                else if(z.zoneId==ArenaMockZoneManager.CoAnCamDiaZoneId)
+                {
+                    Assert.AreEqual(0f,cb.min.x,.02f);Assert.AreEqual(189f,cb.max.x,.02f);Assert.AreEqual(42f,cb.size.y,.02f);
+                }
                 else
                     Assert.AreEqual(ZoneMatrixTopology.TileSize, cb.min.x, 0.02f, $"{z.zoneId} CameraBounds must crop col 0 sentinel frame");
                 Assert.GreaterOrEqual(cb.size.y, ArenaMockZoneManager.StandardCameraBoundsHeight - 0.01f, $"{z.zoneId} CameraBounds must preserve Sandbox vertical travel");
                 for (float sx = cb.min.x + 0.50f; sx <= cb.max.x - 0.50f; sx += 0.25f)
                 {
-                    int c = motor.gameObject.scene.GetPhysicsScene2D().Raycast(new Vector2(sx, 14f), Vector2.down, 16f, filter, hits);
+                    float sweepTop=z.zoneId==ArenaMockZoneManager.CoAnCamDiaZoneId?cb.max.y+.5f:14f;
+                    float sweepDepth=z.zoneId==ArenaMockZoneManager.CoAnCamDiaZoneId?cb.size.y+1f:16f;
+                    int c = motor.gameObject.scene.GetPhysicsScene2D().Raycast(new Vector2(sx, sweepTop), Vector2.down, sweepDepth, filter, hits);
                     bool hitGround = false;
                     for (int k = 0; k < c; k++)
                     {

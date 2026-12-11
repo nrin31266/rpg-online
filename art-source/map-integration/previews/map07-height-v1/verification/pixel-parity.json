@@ -1,0 +1,20 @@
+{
+  "approved": {
+    "changedPixels": 0,
+    "rgbaSha256": "4c7167399af036fe7826f2a886f80722618233abb154a5c25259655a939b2074",
+    "nativeSize": [
+      18144,
+      4032
+    ],
+    "strips": 5
+  },
+  "height": {
+    "changedPixels": 0,
+    "rgbaSha256": "df7c3c60bb4751a8e3a993a47f70dd0786ecd5e4a51700a19c5ff336a0779626",
+    "nativeSize": [
+      18144,
+      4032
+    ],
+    "strips": 5
+  }
+}

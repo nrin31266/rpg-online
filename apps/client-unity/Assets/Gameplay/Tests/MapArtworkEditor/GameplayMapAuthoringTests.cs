@@ -17,17 +17,18 @@ namespace HuyenLo.MapArtwork.Tests
     {
         static T Single<T>(Scene scene) where T:Component=>scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<T>(true)).Single();
         static string Signature(GameObject root)=>string.Join("\n",root.GetComponentsInChildren<Component>(true).Select(c=>EditorJsonUtility.ToJson(c)));
-        [Test] public void OnlyFirstSixMapsUseApprovedModules()
+        [Test] public void OnlyFirstSevenMapsUseApprovedModules()
         {
             var source=GameplayMapAuthoring.FindSource("mock_vankhe");Assert.NotNull(source);
             Assert.AreEqual("van-khe-thon-approved-v2",source.artworkVersion);
-            foreach(var id in new[]{"zone_sandbox","mock_luanvodai","mock_coancamdia"})Assert.IsNull(GameplayMapAuthoring.FindSource(id),id);
+            foreach(var id in new[]{"zone_sandbox","mock_luanvodai"})Assert.IsNull(GameplayMapAuthoring.FindSource(id),id);
             Assert.AreEqual("thanh-truc-vien-approved-v2",GameplayMapAuthoring.FindSource("mock_thanhtrucvien").artworkVersion);
             Assert.AreEqual("suong-hoa-nguyen-approved-v2",GameplayMapAuthoring.FindSource("mock_suonghoa").artworkVersion);
             Assert.AreEqual("truc-anh-lam-approved-v2",GameplayMapAuthoring.FindSource("mock_trucanhlam").artworkVersion);
             Assert.AreEqual("bach-van-nhai-approved-v2",GameplayMapAuthoring.FindSource("mock_bachvannhai").artworkVersion);
             Assert.AreEqual("xich-nham-coc-approved-v2",GameplayMapAuthoring.FindSource("mock_xichnhamcoc").artworkVersion);
-            Assert.AreEqual(6,GameplayMapAuthoring.LoadSources().zones.Length);
+            Assert.AreEqual("co-an-cam-dia-approved-v2",GameplayMapAuthoring.FindSource("mock_coancamdia").artworkVersion);
+            Assert.AreEqual(7,GameplayMapAuthoring.LoadSources().zones.Length);
         }
         [Test] public void AcademyReplacementPreservesRealActorsPoliciesAndOtherMaps()
         {

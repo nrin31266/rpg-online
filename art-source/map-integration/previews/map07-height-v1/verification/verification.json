@@ -1,0 +1,96 @@
+{
+  "status": "REVIEW_PENDING",
+  "dateLocal": "2026-12-11",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "head": "9084fe432f0636c949896afba5bbc97d9db46daa",
+  "map06Ci": "map06-ci.json",
+  "unity": "6000.5.9f1",
+  "mcp": "10.0.0",
+  "python": "3.12.3 ARM64",
+  "pillow": "10.2.0 + Raqm",
+  "artworkSource": "co-an-cam-dia-approved-v1 / Final Polish03",
+  "height": "map07-height-v1",
+  "reviewSceneSha256": "b48eef152d7085e8f7be71f328437f0046f0eb77707b7e46bc57f9b61b9ef38c",
+  "reviewBuilderSha256": "2aad40f551095507adba8f0558d866458501abd49c5c82365a54bfe2026512fb",
+  "sourceVerify": "PASS in isolated existing checkout",
+  "sourceTests": {
+    "passed": 21,
+    "total": 21,
+    "seconds": 52.426
+  },
+  "pythonReview": {
+    "passed": 7,
+    "total": 7
+  },
+  "editMode": "edit-tests.json",
+  "playMode": "play-tests.json",
+  "postVisualPlayMode": "post-visual-play-tests.json",
+  "full134": "Reused Map06 result; production code/scene/assets unchanged. No claim of full141 run.",
+  "pixelParity": {
+    "approved": {
+      "changedPixels": 0,
+      "rgbaSha256": "4c7167399af036fe7826f2a886f80722618233abb154a5c25259655a939b2074",
+      "nativeSize": [
+        18144,
+        4032
+      ],
+      "strips": 5
+    },
+    "height": {
+      "changedPixels": 0,
+      "rgbaSha256": "df7c3c60bb4751a8e3a993a47f70dd0786ecd5e4a51700a19c5ff336a0779626",
+      "nativeSize": [
+        18144,
+        4032
+      ],
+      "strips": 5
+    }
+  },
+  "sourceLayoutSha256": "4fa901f891b6d328a301de035b29d477f77aa31794e4d851a48f12cb84b9fe6e",
+  "assemblySha256": "a5cc2aaa6b6a85f64508fd1eebe1e8e524e1645bd6d979f1ba3ef8b6445fef83",
+  "physicsSha256": "b22e66755fec7f9eb12e3c3ff70dc3d8c484f9ed6686d6ad070b02a679a6297c",
+  "preservation": "preservation.json",
+  "canonical": "canonical-checksums.json",
+  "guidMeta": "guid-meta.json",
+  "gitLfsFsck": "PASS",
+  "diffCheck": "PASS",
+  "repositoryValidation": "Index --all PASS; no Map07 staging. New files separately checked against same suffix/size/LFS policies.",
+  "toolingTests": {
+    "passed": 7,
+    "total": 7
+  },
+  "console": {
+    "nativeErrors": 0,
+    "nativeWarnings": 2,
+    "warnings": [
+      "Existing Metal memoryless depth load/store warnings during Play",
+      "Unity AI Account API timeout appeared in earlier test run"
+    ]
+  },
+  "firstPlayAttempt": {
+    "failure": "12s per-waypoint timeout on 60u terrace while motor still moved at4.5u/s",
+    "fix": "Distance-based timeout8+distance/3; all arrival/grounded/airJump assertions retained",
+    "rerun": "7/7 PASS"
+  },
+  "limitations": [
+    "Review only; no production map selection/bindings changed.",
+    "Static Boss visual does not verify Boss AI/combat/telegraph/rewards.",
+    "High review texture memory; no valid batch/frame-time result.",
+    "Physical keyboard handling requires Unity/Game View focus and user acceptance."
+  ],
+  "finalPlayState": "final-play-state.json",
+  "inputLifecycleEvidence": {
+    "observedWhileFocused": {
+      "focus": true,
+      "inputEnabled": true,
+      "map": "BambooProbe",
+      "mapEnabled": true,
+      "keyboardPresent": true,
+      "moveBindings": [
+        "<Keyboard>/leftArrow",
+        "<Keyboard>/rightArrow"
+      ]
+    },
+    "handoff": "Unfocused; action map disabled by original focus policy. Click Game View. No forced Enable, fake focus event or background setting change."
+  }
+}

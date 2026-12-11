@@ -8,13 +8,13 @@ class Map06IntegrationTests(unittest.TestCase):
         for key in ['commands','assets','operations','phaseRgbaSha256','frameCount','frameSeconds']:self.assertEqual(old[key],new[key],key)
         old=p.read(p.PREVIEW/'exports/physics.json');new=p.read(p.OUTPUT/'physics.json')
         for key in ['solids','oneWays','mergeCoplanarOneWays','water','cameraRect','samples','routes']:self.assertEqual(old[key],new[key],key)
-    def test_history_dependency_locks_and_six_map_selection(self):
+    def test_history_dependency_locks_and_current_map_selection(self):
         a=p.read(p.PACKAGE/'approval.json');self.assertEqual('APPROVED_ARTWORK',a['status']);self.assertEqual('GAMEPLAY_APPROVED',a['runtime']);self.assertEqual('Người dùng',a['gameplay_approval']['reviewer'])
         for name,h in dict(a['input_sha256'],**a['history_sha256']).items():self.assertEqual(h,p.sha((p.ROOT/name).read_bytes()),name)
         for doc in ['assembly','spatial']:
             d=p.read(p.OUTPUT/(doc+'.json'));locks=d['sourceLocks']
             for name,h in locks.items():self.assertEqual(h,p.sha((p.ROOT/name).read_bytes()),name)
-        z=p.read(p.ROOT/'art-source/map-integration/zone-sources.json');self.assertEqual(6,len(z['zones']));self.assertEqual(p.VERSION,next(s['artworkVersion'] for s in z['zones'] if s['zoneId']=='mock_xichnhamcoc'));self.assertNotIn('mock_coancamdia',[s['zoneId'] for s in z['zones']])
+        z=p.read(p.ROOT/'art-source/map-integration/zone-sources.json');self.assertEqual(7,len(z['zones']));self.assertEqual(p.VERSION,next(s['artworkVersion'] for s in z['zones'] if s['zoneId']=='mock_xichnhamcoc'));self.assertEqual('co-an-cam-dia-approved-v2',next(s['artworkVersion'] for s in z['zones'] if s['zoneId']=='mock_coancamdia'))
     def test_original_actor_identity_and_world_policies_are_retained(self):
         old=p.read(p.ROOT/'art-source/map-integration/inputs/map06-existing-gameplay.json');s=p.read(p.OUTPUT/'spatial.json');self.assertEqual(22,len(s['mobs']));self.assertEqual([],s['npcs']);self.assertEqual([6,8.25],s['spawn']['local'])
         for m in s['mobs']:

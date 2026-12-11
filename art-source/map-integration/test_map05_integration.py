@@ -11,7 +11,7 @@ class Map05IntegrationTests(unittest.TestCase):
  def test_immutable_history_and_selected_sources(self):
   a=p.read(p.PACKAGE/'approval.json')
   for name,h in a['history_sha256'].items():self.assertEqual(h,p.sha((p.ROOT/name).read_bytes()),name)
-  z=p.read(p.ROOT/'art-source/map-integration/zone-sources.json');self.assertEqual(6,len(z['zones']));self.assertEqual('NsoMatrix',z['defaultSource']);self.assertEqual(p.VERSION,next(s['artworkVersion'] for s in z['zones'] if s['zoneId']=='mock_bachvannhai'))
+  z=p.read(p.ROOT/'art-source/map-integration/zone-sources.json');self.assertEqual(7,len(z['zones']));self.assertEqual('NsoMatrix',z['defaultSource']);self.assertEqual(p.VERSION,next(s['artworkVersion'] for s in z['zones'] if s['zoneId']=='mock_bachvannhai'))
   self.assertEqual('xich-nham-coc-approved-v2',next(s['artworkVersion'] for s in z['zones'] if s['zoneId']=='mock_xichnhamcoc'))
  def test_actual_actor_mapping_and_policy(self):
   s=p.read(p.OUTPUT/'spatial.json');old=p.read(p.ROOT/'art-source/map-integration/inputs/map05-existing-roster.json');self.assertEqual(25,len(s['mobs']));self.assertEqual([],s['npcs'])

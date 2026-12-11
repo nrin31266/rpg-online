@@ -1,0 +1,45 @@
+{
+  "rootIdentity": true,
+  "actorIdentityAndGameplay": true,
+  "other8Zones": true,
+  "cameras": true,
+  "anchorPolicy": true,
+  "anchorSpatialChanges": [
+    {
+      "id": "exit_xnc_to_coan",
+      "field": "arrival",
+      "before": [
+        1.8,
+        19.5
+      ],
+      "after": [
+        1.8,
+        18.0
+      ]
+    },
+    {
+      "id": "exit_coan_to_xnc",
+      "field": "position",
+      "before": [
+        0.8,
+        19.5
+      ],
+      "after": [
+        0.8,
+        18.0
+      ]
+    },
+    {
+      "id": "anchor_coan",
+      "field": "position",
+      "before": [
+        4.0,
+        19.45
+      ],
+      "after": [
+        4.0,
+        18.0
+      ]
+    }
+  ]
+}

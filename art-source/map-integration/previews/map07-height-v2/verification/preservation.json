@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "baselineFiles": 6957,
+  "unchangedFiles": 6956,
+  "changes": [
+    "art-source/map-integration/MAP07_REVIEW.md"
+  ],
+  "baselineSnapshotSha256": "2d76963bf2a72eda0f5b0746ee2656c50edcadbb49a26f7ddda1fbfaf56a96b6",
+  "heightV1Unchanged": true,
+  "protected": {
+    "apps/client-unity/Assets/GameArt/UI/Fonts/BeVietnamPro-Bold SDF.asset": {
+      "before": "44e6d67e4b631ef2c7acf0127628d61bf58247573626155c88e937c858348edf",
+      "after": "44e6d67e4b631ef2c7acf0127628d61bf58247573626155c88e937c858348edf"
+    },
+    "apps/client-unity/Assets/GameArt/UI/Fonts/BeVietnamPro-Medium SDF.asset": {
+      "before": "34423ea50a7e04dd37e27e678eef3ab5813b19265444e0fc55377e70921eafc1",
+      "after": "34423ea50a7e04dd37e27e678eef3ab5813b19265444e0fc55377e70921eafc1"
+    },
+    "apps/client-unity/Assets/GameArt/UI/Fonts/BeVietnamPro-Regular SDF.asset": {
+      "before": "0591a978068f26600151b53d4699b91827644f742f592654ef31080fda4cebf2",
+      "after": "0591a978068f26600151b53d4699b91827644f742f592654ef31080fda4cebf2"
+    },
+    "apps/client-unity/Assets/GameArt/UI/Fonts/NotoSans-Regular SDF.asset": {
+      "before": "4fe746b00ee59a8d0bdac65306c899e67227507a62d27df28604ebdea57d6275",
+      "after": "4fe746b00ee59a8d0bdac65306c899e67227507a62d27df28604ebdea57d6275"
+    },
+    "apps/client-unity/Assets/GameArt/UI/Fonts/Philosopher-Bold SDF.asset": {
+      "before": "61f94ac5daf5d84e7ef8003bc07e40728544e923415ebb8604bce7c4d43147a7",
+      "after": "61f94ac5daf5d84e7ef8003bc07e40728544e923415ebb8604bce7c4d43147a7"
+    },
+    "apps/client-unity/Assets/Gameplay/Runtime/Combat/BambooProbeInput.cs": {
+      "before": "dce9656026673141d68ac13948156531b4ea17b8dff47241b6a4187c834f3344",
+      "after": "dce9656026673141d68ac13948156531b4ea17b8dff47241b6a4187c834f3344"
+    },
+    "apps/client-unity/Assets/Gameplay/Runtime/Movement/BambooProbeCamera.cs": {
+      "before": "663154684738b9556674f869866365f4af5643d7a025f76e1d80a941fe0c6877",
+      "after": "663154684738b9556674f869866365f4af5643d7a025f76e1d80a941fe0c6877"
+    },
+    "apps/client-unity/Assets/Gameplay/Runtime/Movement/BambooProbeMotor.cs": {
+      "before": "207d3ebd9f60d2ab1d13bd56f891cf97a4f1b02e3adfd34d4019bed955b2e667",
+      "after": "207d3ebd9f60d2ab1d13bd56f891cf97a4f1b02e3adfd34d4019bed955b2e667"
+    },
+    "apps/client-unity/Assets/Gameplay/Scenes/CombatArena.unity": {
+      "before": "ce13eaf97b37fadfd44a6c3ef365df79fe145602f5930e2b69ff8921e3ac9803",
+      "after": "ce13eaf97b37fadfd44a6c3ef365df79fe145602f5930e2b69ff8921e3ac9803"
+    },
+    "apps/client-unity/Packages/packages-lock.json": {
+      "before": "d5093dc480c9ef4910254ea7c657ecc0486faa644eeba19cdb9b8637d32c4acf",
+      "after": "d5093dc480c9ef4910254ea7c657ecc0486faa644eeba19cdb9b8637d32c4acf"
+    },
+    "art-source/map-integration/zone-sources.json": {
+      "before": "0c8ba7d6598c1cbbe3f1ee170aa9dad850c5ccb04fcc84d7795a9f8f2323d0bc",
+      "after": "0c8ba7d6598c1cbbe3f1ee170aa9dad850c5ccb04fcc84d7795a9f8f2323d0bc"
+    }
+  },
+  "noMap06OrOtherApprovedMapChanges": true
+}

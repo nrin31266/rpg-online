@@ -1,0 +1,84 @@
+{
+  "changedSinceSnapshot": 11,
+  "newSinceSnapshot": 98,
+  "untrackedInWholeMap07Work": 447,
+  "largeFiles": [
+    {
+      "path": "apps/client-unity/Assets/Gameplay/Scenes/CombatArena.unity",
+      "bytes": 13043987,
+      "lfs": false,
+      "allowed": true
+    },
+    {
+      "path": "apps/client-unity/Assets/Gameplay/Scenes/Review/Map07HeightPreviewV1.unity",
+      "bytes": 546800,
+      "lfs": false,
+      "allowed": true
+    },
+    {
+      "path": "apps/client-unity/Assets/Gameplay/Scenes/Review/Map07PhysicsReview.unity",
+      "bytes": 701147,
+      "lfs": false,
+      "allowed": true
+    },
+    {
+      "path": "art-source/map-integration/previews/map07-height-v1/layout.json",
+      "bytes": 564356,
+      "lfs": false,
+      "allowed": true
+    },
+    {
+      "path": "art-source/map-integration/previews/map07-height-v1/review/collider-overlay.png",
+      "bytes": 925748,
+      "lfs": true,
+      "allowed": true
+    },
+    {
+      "path": "art-source/map-integration/previews/map07-height-v1/review/environment.png",
+      "bytes": 912633,
+      "lfs": true,
+      "allowed": true
+    },
+    {
+      "path": "art-source/map-integration/previews/map07-height-v1/review/height-audit.png",
+      "bytes": 940132,
+      "lfs": true,
+      "allowed": true
+    },
+    {
+      "path": "art-source/map-integration/previews/map07-height-v1/review/source-environment.png",
+      "bytes": 912633,
+      "lfs": true,
+      "allowed": true
+    },
+    {
+      "path": "art-source/map-integration/previews/map07-height-v2/review/collider-overlay.png",
+      "bytes": 701127,
+      "lfs": true,
+      "allowed": true
+    },
+    {
+      "path": "art-source/map-integration/previews/map07-height-v2/review/environment.png",
+      "bytes": 697468,
+      "lfs": true,
+      "allowed": true
+    },
+    {
+      "path": "art-source/map-integration/previews/map07-height-v2/review/height-audit.png",
+      "bytes": 747321,
+      "lfs": true,
+      "allowed": true
+    },
+    {
+      "path": "art/maps/co-an-cam-dia-approved-v2/review/panorama.png",
+      "bytes": 697468,
+      "lfs": true,
+      "allowed": true
+    }
+  ],
+  "errors": [],
+  "staged": false,
+  "revision": "9084fe432f0636c949896afba5bbc97d9db46daa",
+  "scopeReviewed": true,
+  "noNewAllowlistEntriesThisTurn": true
+}

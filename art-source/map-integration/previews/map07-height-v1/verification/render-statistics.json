@@ -1,0 +1,30 @@
+{
+  "environment": {
+    "mapId": "mock_coancamdia",
+    "placements": 119,
+    "importedSprites": 62,
+    "gameObjects": 120,
+    "tilemaps": 0,
+    "spriteRenderers": 119,
+    "colliders": 0,
+    "importedPngBytes": 2311505,
+    "rawTextureBytes": 1529203972,
+    "profilerTextureBytes": 2983202789,
+    "buildMilliseconds": 1160.9069
+  },
+  "scene": {
+    "renderers": 155,
+    "activeRenderers": 125,
+    "colliders2D": 32,
+    "boxColliders2D": 31,
+    "oneWayEffectors": 15,
+    "missingScripts": 0,
+    "combatSessions": 0,
+    "staticBossProxy": true
+  },
+  "batches": null,
+  "drawCalls": null,
+  "frameTimeMs": null,
+  "counterLimitation": "MCP stats_get returned zero despite renderers/native capture; unsupported counter, not performance result. No valid frame-time sample.",
+  "scope": "Isolated Editor review; no production FPS or budget acceptance"
+}

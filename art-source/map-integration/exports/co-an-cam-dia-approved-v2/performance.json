@@ -1,0 +1,30 @@
+{
+  "environmentReviewV2": {
+    "spriteRenderers": 70,
+    "collidersExcludingPlayer": 38,
+    "authoredSurfaceIds": 37,
+    "profilerTextureBytes": 989986472,
+    "actors": "one static Boss proxy; review only"
+  },
+  "productionEnvironment": {
+    "mapId": "mock_coancamdia",
+    "placements": 70,
+    "importedSprites": 40,
+    "gameObjects": 151,
+    "tilemaps": 0,
+    "spriteRenderers": 70,
+    "colliders": 38,
+    "importedPngBytes": 1061492,
+    "rawTextureBytes": 534650112,
+    "profilerTextureBytes": 989986472
+  },
+  "productionRoster": {
+    "normalGuard": 22,
+    "boss": 1
+  },
+  "batches": null,
+  "setPassCalls": null,
+  "cpuFrameMs": null,
+  "gpuFrameMs": null,
+  "limitations": "No valid comparable frame counters or release-player CPU/GPU sample. Editor asset allocation is not FPS evidence. No renderer/texture/pipeline optimization made."
+}

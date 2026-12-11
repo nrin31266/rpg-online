@@ -1,0 +1,101 @@
+[
+  {
+    "group": "CA_DaoVeTop",
+    "tier": "high",
+    "surface": "v2.high.04",
+    "widthU": 21.0,
+    "walk": [
+      65.1,
+      81.9
+    ],
+    "headroomU": null
+  },
+  {
+    "group": "CA_DaoVeUpperEast",
+    "tier": "middle",
+    "surface": "v2.middle.08",
+    "widthU": 27.0,
+    "walk": [
+      116.1,
+      135.5
+    ],
+    "headroomU": null
+  },
+  {
+    "group": "CA_DaoVeUpperWest",
+    "tier": "middle",
+    "surface": "v2.middle.03",
+    "widthU": 27.0,
+    "walk": [
+      29.1,
+      51.9
+    ],
+    "headroomU": null
+  },
+  {
+    "group": "CA_DaoVeMidHigh",
+    "tier": "high",
+    "surface": "v2.high.06",
+    "widthU": 21.0,
+    "walk": [
+      89.1,
+      105.9
+    ],
+    "headroomU": null
+  },
+  {
+    "group": "CA_DaoVeMidWest",
+    "tier": "middle",
+    "surface": "v2.middle.04",
+    "widthU": 30.0,
+    "walk": [
+      59.1,
+      81.9
+    ],
+    "headroomU": 4.4375
+  },
+  {
+    "group": "CA_DaoVeMidEast",
+    "tier": "middle",
+    "surface": "v2.middle.06",
+    "widthU": 21.0,
+    "walk": [
+      89.1,
+      105.9
+    ],
+    "headroomU": 7.4375
+  },
+  {
+    "group": "CA_DaoVeLowerEast",
+    "tier": "low",
+    "surface": "v2.low.08",
+    "widthU": 24.0,
+    "walk": [
+      89.1,
+      108.9
+    ],
+    "headroomU": 7.4375
+  },
+  {
+    "group": "CA_DaoVeLowerMid",
+    "tier": "low",
+    "surface": "v2.low.06",
+    "widthU": 30.0,
+    "walk": [
+      56.1,
+      81.9
+    ],
+    "headroomU": 7.4375
+  },
+  {
+    "group": "HT_Boss",
+    "tier": "low",
+    "surface": "v2.low.15",
+    "widthU": 60.0,
+    "walk": [
+      162.25,
+      172.25
+    ],
+    "headroomU": null
+  }
+]

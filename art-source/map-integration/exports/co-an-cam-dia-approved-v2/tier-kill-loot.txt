@@ -1,0 +1,1 @@
+DEV Lv19 kit, invulnerable,AI off,unlimitedMP; real sword/bow execution kills on high/middle/low; eligibleEXP/gold,physical pickup,same-tier25s respawn. Deterministic0.1 loot RNG through original table guarantees a native eligible drop per tier; no forced damage or SpawnDebugDrop.
