@@ -1,0 +1,163 @@
+{
+  "status": "PASS",
+  "date": "2026-12-11",
+  "fullPlayMode": {
+    "job": "8c773b07da0d40e98e78e18a463e1a4e",
+    "passed": 168,
+    "failed": 0,
+    "skipped": 0,
+    "reused": true,
+    "historicalArtifactHashes": {
+      "apps/client-unity/Assets/Gameplay/Scenes/CombatArena.unity": "e1cb084f888079a71dcb5b7cf42f1d6dd997de550e18821cc47ab9971ffca41f",
+      "apps/client-unity/Assets/Gameplay/Tests/PlayMode/GameplayTemplateSystemsTests.cs": "b18663df90b12dc24625b727d2e0023902d6e19e754c75b00ca65d87fab2d9b1",
+      "apps/client-unity/Assets/Gameplay/Tests/MapArtworkPlayMode/Map08GameplayIntegrationTests.cs": "4442604c15a269d8793339f4dbd9be51b1fa4c78dd5a7f56a8b600531584bba6",
+      "apps/client-unity/Assets/Gameplay/Editor/MapArtwork/Map08IntegrationBuilder.cs": "ec27608ae114a53f896ed6380fdd0ac3044c5a3ca81745f2d6867bfe426e0bc3",
+      "art-source/map-integration/zone-sources.json": "470d8f444597cf719c85b95b67a7eb3aa1718694339ae8077553cec2acbbe0a2",
+      "art-source/map-integration/export_map08.py": "614e75c4ffac8d08b03fcfccb8e3aa54b16b147ae2c5e2aadd6ee5b3145088b6",
+      "art-source/map-integration/exports/luan-vo-dai/assembly.json": "44577c9b380e8b0f47def7f82d9174ead08b52df7730dd3fb02f0a0aaa454da1",
+      "art-source/map-integration/exports/luan-vo-dai/physics.json": "e407f2a153f4e2a869f86d2d4888277de2658da6828ee41a189f81b7cd0b4d81",
+      "art-source/map-integration/exports/luan-vo-dai/spatial.json": "c34cf4eaa595a88b75c931c599c8969c35a9fdc54048c94ac0b28242bb4d050a"
+    }
+  },
+  "unityFilesUnchanged": 3756,
+  "unityChanged": [],
+  "sceneByteExactToFullSnapshot": true,
+  "historicalExporterExactSha256": "614e75c4ffac8d08b03fcfccb8e3aa54b16b147ae2c5e2aadd6ee5b3145088b6",
+  "graphComparisons": [
+    {
+      "path": "art-source/map-integration/exports/luan-vo-dai/assembly.json",
+      "fullTestedSha256": "44577c9b380e8b0f47def7f82d9174ead08b52df7730dd3fb02f0a0aaa454da1",
+      "checkpointSha256": "197621ff20968cc3f0f8a9d5c5ac8a16f59b36bde8c52defe89478fff77408ce",
+      "behaviorExact": true,
+      "changedFieldsOnly": [
+        "status/runtimeStatus",
+        "sourceLocks/locks",
+        "exporter"
+      ]
+    },
+    {
+      "path": "art-source/map-integration/exports/luan-vo-dai/physics.json",
+      "fullTestedSha256": "e407f2a153f4e2a869f86d2d4888277de2658da6828ee41a189f81b7cd0b4d81",
+      "checkpointSha256": "cb0a1f1f9495db8b583ce732b008f1d03a57631adb5b1b65f36d2151ac202782",
+      "behaviorExact": true,
+      "changedFieldsOnly": [
+        "status/runtimeStatus",
+        "sourceLocks/locks",
+        "exporter"
+      ]
+    },
+    {
+      "path": "art-source/map-integration/exports/luan-vo-dai/spatial.json",
+      "fullTestedSha256": "c34cf4eaa595a88b75c931c599c8969c35a9fdc54048c94ac0b28242bb4d050a",
+      "checkpointSha256": "1db1035ab6304cec85b961cc06beb493f91c1c4855561da5c1d79fc978a479a3",
+      "behaviorExact": true,
+      "changedFieldsOnly": [
+        "status/runtimeStatus",
+        "sourceLocks/locks",
+        "exporter"
+      ]
+    }
+  ],
+  "approvedArtworkLedgers": [
+    {
+      "ledger": "art/maps/bach-van-nhai/SHA256SUMS",
+      "entries": 139,
+      "unchanged": true
+    },
+    {
+      "ledger": "art/maps/bach-van-nhai-approved-v2/SHA256SUMS",
+      "entries": 198,
+      "unchanged": true
+    },
+    {
+      "ledger": "art/maps/co-an-cam-dia/SHA256SUMS",
+      "entries": 107,
+      "unchanged": true
+    },
+    {
+      "ledger": "art/maps/co-an-cam-dia-approved-v2/SHA256SUMS",
+      "entries": 168,
+      "unchanged": true
+    },
+    {
+      "ledger": "art/maps/luan-vo-dai/SHA256SUMS",
+      "entries": 77,
+      "unchanged": true
+    },
+    {
+      "ledger": "art/maps/suong-hoa-nguyen/SHA256SUMS",
+      "entries": 98,
+      "unchanged": true
+    },
+    {
+      "ledger": "art/maps/thanh-truc-vien/SHA256SUMS",
+      "entries": 134,
+      "unchanged": true
+    },
+    {
+      "ledger": "art/maps/truc-anh-lam/SHA256SUMS",
+      "entries": 139,
+      "unchanged": true
+    },
+    {
+      "ledger": "art/maps/van-khe-thon/SHA256SUMS",
+      "entries": 177,
+      "unchanged": true
+    },
+    {
+      "ledger": "art/maps/xich-nham-coc/SHA256SUMS",
+      "entries": 86,
+      "unchanged": true
+    },
+    {
+      "ledger": "art/maps/xich-nham-coc-approved-v2/SHA256SUMS",
+      "entries": 113,
+      "unchanged": true
+    }
+  ],
+  "protectedFiles": [
+    {
+      "path": "apps/client-unity/Assets/GameArt/UI/Fonts/BeVietnamPro-Bold SDF.asset",
+      "before": "44e6d67e4b631ef2c7acf0127628d61bf58247573626155c88e937c858348edf",
+      "after": "44e6d67e4b631ef2c7acf0127628d61bf58247573626155c88e937c858348edf",
+      "same": true
+    },
+    {
+      "path": "apps/client-unity/Assets/GameArt/UI/Fonts/BeVietnamPro-Medium SDF.asset",
+      "before": "34423ea50a7e04dd37e27e678eef3ab5813b19265444e0fc55377e70921eafc1",
+      "after": "34423ea50a7e04dd37e27e678eef3ab5813b19265444e0fc55377e70921eafc1",
+      "same": true
+    },
+    {
+      "path": "apps/client-unity/Assets/GameArt/UI/Fonts/BeVietnamPro-Regular SDF.asset",
+      "before": "0591a978068f26600151b53d4699b91827644f742f592654ef31080fda4cebf2",
+      "after": "0591a978068f26600151b53d4699b91827644f742f592654ef31080fda4cebf2",
+      "same": true
+    },
+    {
+      "path": "apps/client-unity/Assets/GameArt/UI/Fonts/NotoSans-Regular SDF.asset",
+      "before": "4fe746b00ee59a8d0bdac65306c899e67227507a62d27df28604ebdea57d6275",
+      "after": "4fe746b00ee59a8d0bdac65306c899e67227507a62d27df28604ebdea57d6275",
+      "same": true
+    },
+    {
+      "path": "apps/client-unity/Assets/GameArt/UI/Fonts/Philosopher-Bold SDF.asset",
+      "before": "61f94ac5daf5d84e7ef8003bc07e40728544e923415ebb8604bce7c4d43147a7",
+      "after": "61f94ac5daf5d84e7ef8003bc07e40728544e923415ebb8604bce7c4d43147a7",
+      "same": true
+    },
+    {
+      "path": "apps/client-unity/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset",
+      "before": "2ac078c6868dea96fd78079aeb452f1bff695c22c95bff115d7aad97ed211a38",
+      "after": "2ac078c6868dea96fd78079aeb452f1bff695c22c95bff115d7aad97ed211a38",
+      "same": true
+    },
+    {
+      "path": "apps/client-unity/Packages/packages-lock.json",
+      "before": "d5093dc480c9ef4910254ea7c657ecc0486faa644eeba19cdb9b8637d32c4acf",
+      "after": "d5093dc480c9ef4910254ea7c657ecc0486faa644eeba19cdb9b8637d32c4acf",
+      "same": true
+    }
+  ],
+  "noRuntimeFixtureSaved": true
+}

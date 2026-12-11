@@ -1,0 +1,399 @@
+{
+  "zone": "mock_luanvodai",
+  "rootId": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-378084647-0",
+  "entry": [
+    11.6,
+    3.0
+  ],
+  "mobCount": 0,
+  "npcCount": 0,
+  "rootBounds": "Center: (0.00, 0.00, 0.00), Extents: (0.00, 0.00, 0.00)",
+  "colliders": 9,
+  "anchors": [
+    {
+      "id": "exit_vk_to_ttv",
+      "kind": "EdgeExit",
+      "zoneId": "mock_vankhe",
+      "requiredLevel": 1,
+      "requiredQuestId": "",
+      "destinationZoneId": "mock_thanhtrucvien",
+      "position": [
+        0.375,
+        5.25
+      ],
+      "arrival": [
+        68.625,
+        8.25
+      ]
+    },
+    {
+      "id": "anchor_vankhe",
+      "kind": "SafeAnchor",
+      "zoneId": "mock_vankhe",
+      "requiredLevel": 1,
+      "requiredQuestId": "",
+      "destinationZoneId": "",
+      "position": [
+        32.25,
+        6.75
+      ],
+      "arrival": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "exit_vk_to_shn",
+      "kind": "EdgeExit",
+      "zoneId": "mock_vankhe",
+      "requiredLevel": 1,
+      "requiredQuestId": "",
+      "destinationZoneId": "mock_suonghoa",
+      "position": [
+        62.625,
+        6.0
+      ],
+      "arrival": [
+        3.0,
+        4.5
+      ]
+    },
+    {
+      "id": "anchor_ttv",
+      "kind": "SafeAnchor",
+      "zoneId": "mock_thanhtrucvien",
+      "requiredLevel": 1,
+      "requiredQuestId": "",
+      "destinationZoneId": "",
+      "position": [
+        69.375,
+        8.25
+      ],
+      "arrival": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "HV_Q2_SupplyRack",
+      "kind": "QuestProp",
+      "zoneId": "mock_thanhtrucvien",
+      "requiredLevel": 1,
+      "requiredQuestId": "Q2",
+      "destinationZoneId": "",
+      "position": [
+        12.375,
+        8.25
+      ],
+      "arrival": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "exit_ttv_to_vk",
+      "kind": "EdgeExit",
+      "zoneId": "mock_thanhtrucvien",
+      "requiredLevel": 1,
+      "requiredQuestId": "",
+      "destinationZoneId": "mock_vankhe",
+      "position": [
+        71.625,
+        8.25
+      ],
+      "arrival": [
+        3.375,
+        5.25
+      ]
+    },
+    {
+      "id": "anchor_lvd",
+      "kind": "SafeAnchor",
+      "zoneId": "mock_luanvodai",
+      "requiredLevel": 1,
+      "requiredQuestId": "",
+      "destinationZoneId": "",
+      "position": [
+        3.5,
+        3.0
+      ],
+      "arrival": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "exit_shn_to_vk",
+      "kind": "EdgeExit",
+      "zoneId": "mock_suonghoa",
+      "requiredLevel": 1,
+      "requiredQuestId": "",
+      "destinationZoneId": "mock_vankhe",
+      "position": [
+        0.375,
+        4.5
+      ],
+      "arrival": [
+        61.75,
+        6.0
+      ]
+    },
+    {
+      "id": "anchor_shn",
+      "kind": "SafeAnchor",
+      "zoneId": "mock_suonghoa",
+      "requiredLevel": 1,
+      "requiredQuestId": "",
+      "destinationZoneId": "",
+      "position": [
+        3.0,
+        4.5
+      ],
+      "arrival": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "exit_shn_to_tal",
+      "kind": "EdgeExit",
+      "zoneId": "mock_suonghoa",
+      "requiredLevel": 5,
+      "requiredQuestId": "Q6",
+      "destinationZoneId": "mock_trucanhlam",
+      "position": [
+        137.625,
+        7.5
+      ],
+      "arrival": [
+        3.0,
+        3.75
+      ]
+    },
+    {
+      "id": "exit_tal_to_shn",
+      "kind": "EdgeExit",
+      "zoneId": "mock_trucanhlam",
+      "requiredLevel": 1,
+      "requiredQuestId": "",
+      "destinationZoneId": "mock_suonghoa",
+      "position": [
+        0.375,
+        3.75
+      ],
+      "arrival": [
+        136.5,
+        7.5
+      ]
+    },
+    {
+      "id": "anchor_tal",
+      "kind": "SafeAnchor",
+      "zoneId": "mock_trucanhlam",
+      "requiredLevel": 1,
+      "requiredQuestId": "",
+      "destinationZoneId": "",
+      "position": [
+        3.0,
+        3.75
+      ],
+      "arrival": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "SealPlacement_1",
+      "kind": "QuestProp",
+      "zoneId": "mock_trucanhlam",
+      "requiredLevel": 15,
+      "requiredQuestId": "Q11",
+      "destinationZoneId": "",
+      "position": [
+        105.0,
+        9.75
+      ],
+      "arrival": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "exit_tal_to_bvn",
+      "kind": "EdgeExit",
+      "zoneId": "mock_trucanhlam",
+      "requiredLevel": 8,
+      "requiredQuestId": "Q8",
+      "destinationZoneId": "mock_bachvannhai",
+      "position": [
+        209.625,
+        10.5
+      ],
+      "arrival": [
+        3.0,
+        6.0
+      ]
+    },
+    {
+      "id": "exit_bvn_to_tal",
+      "kind": "EdgeExit",
+      "zoneId": "mock_bachvannhai",
+      "requiredLevel": 1,
+      "requiredQuestId": "",
+      "destinationZoneId": "mock_trucanhlam",
+      "position": [
+        0.375,
+        6.0
+      ],
+      "arrival": [
+        208.5,
+        10.5
+      ]
+    },
+    {
+      "id": "anchor_bvn",
+      "kind": "SafeAnchor",
+      "zoneId": "mock_bachvannhai",
+      "requiredLevel": 1,
+      "requiredQuestId": "",
+      "destinationZoneId": "",
+      "position": [
+        3.0,
+        6.0
+      ],
+      "arrival": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "SealPlacement_2",
+      "kind": "QuestProp",
+      "zoneId": "mock_bachvannhai",
+      "requiredLevel": 15,
+      "requiredQuestId": "Q11",
+      "destinationZoneId": "",
+      "position": [
+        132.75,
+        7.5
+      ],
+      "arrival": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "exit_bvn_to_xnc",
+      "kind": "EdgeExit",
+      "zoneId": "mock_bachvannhai",
+      "requiredLevel": 8,
+      "requiredQuestId": "Q8",
+      "destinationZoneId": "mock_xichnhamcoc",
+      "position": [
+        179.625,
+        9.0
+      ],
+      "arrival": [
+        1.8,
+        8.25
+      ]
+    },
+    {
+      "id": "exit_xnc_to_bvn",
+      "kind": "EdgeExit",
+      "zoneId": "mock_xichnhamcoc",
+      "requiredLevel": 1,
+      "requiredQuestId": "",
+      "destinationZoneId": "mock_bachvannhai",
+      "position": [
+        0.8,
+        8.25
+      ],
+      "arrival": [
+        178.5,
+        9.0
+      ]
+    },
+    {
+      "id": "anchor_xnc",
+      "kind": "SafeAnchor",
+      "zoneId": "mock_xichnhamcoc",
+      "requiredLevel": 1,
+      "requiredQuestId": "",
+      "destinationZoneId": "",
+      "position": [
+        6.0,
+        8.25
+      ],
+      "arrival": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "SealPlacement_3",
+      "kind": "QuestProp",
+      "zoneId": "mock_xichnhamcoc",
+      "requiredLevel": 15,
+      "requiredQuestId": "Q11",
+      "destinationZoneId": "",
+      "position": [
+        113.25,
+        6.0
+      ],
+      "arrival": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "exit_xnc_to_coan",
+      "kind": "EdgeExit",
+      "zoneId": "mock_xichnhamcoc",
+      "requiredLevel": 15,
+      "requiredQuestId": "Q11",
+      "destinationZoneId": "mock_coancamdia",
+      "position": [
+        174.0,
+        11.25
+      ],
+      "arrival": [
+        1.8,
+        18.0
+      ]
+    },
+    {
+      "id": "exit_coan_to_xnc",
+      "kind": "EdgeExit",
+      "zoneId": "mock_coancamdia",
+      "requiredLevel": 1,
+      "requiredQuestId": "",
+      "destinationZoneId": "mock_xichnhamcoc",
+      "position": [
+        0.8,
+        18.0
+      ],
+      "arrival": [
+        178.5,
+        11.25
+      ]
+    },
+    {
+      "id": "anchor_coan",
+      "kind": "SafeAnchor",
+      "zoneId": "mock_coancamdia",
+      "requiredLevel": 1,
+      "requiredQuestId": "",
+      "destinationZoneId": "",
+      "position": [
+        4.0,
+        18.0
+      ],
+      "arrival": [
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "sourceCatalog": "art-source/maps/luan_vo_dai.json"
+}

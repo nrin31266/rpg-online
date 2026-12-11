@@ -19,5 +19,5 @@ class Map07IntegrationTests(unittest.TestCase):
  def test_only_existing_gate_safe_and_no_props(self):
   d=p.read(p.OUTPUT/'spatial.json');self.assertEqual([],d['npcs']);self.assertEqual([],d['props']);self.assertEqual(1,len(d['exits']));e=d['exits'][0];self.assertEqual('EdgeExit',e['kind']);self.assertEqual(1,e['requiredLevel']);self.assertEqual('',e['requiredQuestId']);self.assertEqual([1.8,18],e['returnArrivalLocal']);self.assertEqual([4,18],d['spawn']['local']);self.assertEqual('anchor_coan',d['safeAnchor']['id'])
  def test_source_selection_preserves_other_six(self):
-  s=p.read(p.ROOT/'art-source/map-integration/zone-sources.json')['zones'];self.assertEqual(7,len(s));self.assertEqual('co-an-cam-dia-approved-v2',next(q for q in s if q['zoneId']=='mock_coancamdia')['artworkVersion']);self.assertEqual('xich-nham-coc-approved-v2',next(q for q in s if q['zoneId']=='mock_xichnhamcoc')['artworkVersion'])
+  s=p.read(p.ROOT/'art-source/map-integration/zone-sources.json')['zones'];self.assertEqual(8,len(s));self.assertEqual('co-an-cam-dia-approved-v2',next(q for q in s if q['zoneId']=='mock_coancamdia')['artworkVersion']);self.assertEqual('xich-nham-coc-approved-v2',next(q for q in s if q['zoneId']=='mock_xichnhamcoc')['artworkVersion'])
 if __name__=='__main__':unittest.main()

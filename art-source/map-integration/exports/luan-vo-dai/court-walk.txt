@@ -1,0 +1,1 @@
+Real motor2->28->2u continuously,flat4.5u,no jumps; native support sweep each0.25u; no review rig/oneway/ceiling added.

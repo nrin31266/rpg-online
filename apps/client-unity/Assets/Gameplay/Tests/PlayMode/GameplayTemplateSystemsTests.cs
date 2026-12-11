@@ -890,24 +890,25 @@ namespace HuyenLo.ProbeTests
             foreach (var renderer in talRoot.GetComponentsInChildren<SpriteRenderer>(true))
                 Assert.IsTrue(UnityEditor.AssetDatabase.GetAssetPath(renderer.sprite).StartsWith("Assets/GameArt/Environment/HuyenLo/Textures/"));
 
-            // Luan Vo Dai (NSO 110 widened wood/stone hall raised +1 -> 31x15) -> empty sealed 2-wall arena (no NPCs/dummies)
+            // Approved Map08 flat27u court, authored side piers, no NPCs/dummies.
             Assert.IsTrue(zoneMgr.SwitchZone(ArenaMockZoneManager.LuanVoDaiZoneId));
             yield return null;
-            Assert.IsNotNull(GameObject.Find("MapRoot_MockLuanVoDai/DistantBackdrop/Bg_0"));
+            var lvdRoot=zoneMgr.FindZone(ArenaMockZoneManager.LuanVoDaiZoneId).mapRoot;
+            Assert.IsNull(lvdRoot.transform.Find("DistantBackdrop"));Assert.AreEqual(0,lvdRoot.GetComponentsInChildren<Tilemap>(true).Length);
+            Assert.Greater(lvdRoot.GetComponentsInChildren<SpriteRenderer>(true).Length,0);Assert.AreEqual(6,lvdRoot.GetComponentsInChildren<Collider2D>(true).Length);
             Assert.IsFalse(arena.Npcs[(int)NpcId.HaoVu].view.gameObject.activeInHierarchy);
-            Assert.AreEqual(0, combat.Mobs.Length, "Luan Vo Dai must remain an empty PvP duel arena without NPCs or dummies");
-            motor.PlaceOnGround(new Vector2(2.0f, 3.10f), resetCombat: false);
-            yield return new WaitForFixedUpdate();
-            motor.SetMove(-1f);
-            for (int f = 0; f < 30; f++) yield return new WaitForFixedUpdate();
-            motor.ClearInput();
-            Assert.GreaterOrEqual(motor.Position.x, 0.70f, "Luan Vo Dai West arena wall must block exiting");
-            motor.PlaceOnGround(new Vector2(20.5f, 3.10f), resetCombat: false);
-            yield return new WaitForFixedUpdate();
-            motor.SetMove(1f);
-            for (int f = 0; f < 30; f++) yield return new WaitForFixedUpdate();
-            motor.ClearInput();
-            Assert.LessOrEqual(motor.Position.x, 22.65f, "Luan Vo Dai East arena wall must block exiting");
+            Assert.AreEqual(0,combat.Mobs.Length,"Arena remains empty; no NPC/dummy/opponent invented");
+            var lvdInput=arena.GetComponent<BambooProbeInput>();bool lvdEnabled=lvdInput.enabled;lvdInput.enabled=false;
+            try
+            {
+                Assert.IsTrue(motor.PlaceOnGround(new Vector2(2f,4.5f),resetCombat:false));
+                for(int f=0;f<40;f++){motor.SubmitIntent(-1,false,false,false);yield return new WaitForFixedUpdate();}
+                Assert.Less(motor.Position.x,2f);Assert.GreaterOrEqual(motor.Position.x,1.5f,"Approved west pier blocks exiting");
+                Assert.IsTrue(motor.PlaceOnGround(new Vector2(28f,4.5f),resetCombat:false));
+                for(int f=0;f<40;f++){motor.SubmitIntent(1,false,false,false);yield return new WaitForFixedUpdate();}
+                Assert.Greater(motor.Position.x,28f);Assert.LessOrEqual(motor.Position.x,28.5f,"Approved east pier blocks exiting");Assert.IsTrue(motor.Grounded);
+            }
+            finally{motor.ClearInput();lvdInput.enabled=lvdEnabled;}
 
             // Approved Map05 Height V2 and Map06 Height V1 retain real quest props and roster.
             Assert.IsTrue(zoneMgr.SwitchZone(ArenaMockZoneManager.BachVanNhaiZoneId));
@@ -1317,13 +1318,19 @@ namespace HuyenLo.ProbeTests
                 {
                     Assert.AreEqual(0f,cb.min.x,.02f);Assert.AreEqual(192f,cb.max.x,.02f);Assert.AreEqual(39f,cb.size.y,.02f);
                 }
+                else if(z.zoneId==ArenaMockZoneManager.LuanVoDaiZoneId)
+                {
+                    Assert.AreEqual(0f,cb.min.x,.02f);Assert.AreEqual(30f,cb.max.x,.02f);Assert.AreEqual(15f,cb.size.y,.02f);
+                }
                 else if(z.zoneId==ArenaMockZoneManager.CoAnCamDiaZoneId)
                 {
                     Assert.AreEqual(0f,cb.min.x,.02f);Assert.AreEqual(189f,cb.max.x,.02f);Assert.AreEqual(42f,cb.size.y,.02f);
                 }
                 else
                     Assert.AreEqual(ZoneMatrixTopology.TileSize, cb.min.x, 0.02f, $"{z.zoneId} CameraBounds must crop col 0 sentinel frame");
-                Assert.GreaterOrEqual(cb.size.y, ArenaMockZoneManager.StandardCameraBoundsHeight - 0.01f, $"{z.zoneId} CameraBounds must preserve Sandbox vertical travel");
+                if(z.zoneId==ArenaMockZoneManager.LuanVoDaiZoneId)
+                    Assert.GreaterOrEqual(cb.size.y,2*ArenaMockZoneManager.StandardCameraOrthoSize-.01f,"Approved15u arena must contain original11.25u camera viewport");
+                else Assert.GreaterOrEqual(cb.size.y, ArenaMockZoneManager.StandardCameraBoundsHeight - 0.01f, $"{z.zoneId} CameraBounds must preserve Sandbox vertical travel");
                 for (float sx = cb.min.x + 0.50f; sx <= cb.max.x - 0.50f; sx += 0.25f)
                 {
                     float sweepTop=z.zoneId==ArenaMockZoneManager.CoAnCamDiaZoneId?cb.max.y+.5f:14f;

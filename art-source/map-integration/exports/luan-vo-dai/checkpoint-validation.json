@@ -1,0 +1,148 @@
+{
+  "status": "LOCAL_CHECKPOINT_VALIDATION_PASS",
+  "date": "2026-12-11",
+  "environment": {
+    "editor": "6000.5.9f1",
+    "mcp": "10.0.0",
+    "python": "3.12.3 ARM64",
+    "pillow": "10.2.0+Raqm",
+    "gitTransport": "SSH",
+    "noDependenciesInstalled": true
+  },
+  "unityState": {
+    "scene": "Assets/Gameplay/Scenes/CombatArena.unity",
+    "play": false,
+    "pause": false,
+    "compiling": false,
+    "dirty": false,
+    "console": "Only two existing Metal memoryless load/store diagnostics returned; no game exception/compile error observed"
+  },
+  "fullPlayMode": {
+    "reused": true,
+    "passed": 168,
+    "failed": 0,
+    "skipped": 0,
+    "baseline161Preserved": true,
+    "noNewFullRun": true,
+    "noHistoricalTraversalOrBossRerun": true
+  },
+  "source": {
+    "canonicalBuildVerify": "PASS",
+    "artworkLedgers": 11,
+    "checksumEntries": 1436,
+    "exportVerify": "PASS",
+    "selectionApprovedMaps": 8,
+    "sandbox": "NsoMatrix",
+    "selectedDependencyEntries": 2049,
+    "metadataOnlyGraphComparison": "PASS; all three historical Full-tested graph hashes reproduced, behavior exact"
+  },
+  "python": {
+    "workingMap08": "5/5 PASS 0.333s",
+    "snapshotMap08": "5/5 PASS 0.423s",
+    "snapshotTooling": "7/7 PASS 1.044s",
+    "previousIntegrationRegression": "94/94 PASS",
+    "previousSource": "21/21 PASS"
+  },
+  "guidMeta": {
+    "imported": {
+      "files": 3723,
+      "errors": 0,
+      "warnings": 0
+    },
+    "snapshot": {
+      "files": 3721,
+      "errors": 0,
+      "warnings": 128,
+      "allWarnings": "Package-owned script GUIDs unconfirmed because Library/PackageCache absent; verified all128 warning records",
+      "truncated": false
+    }
+  },
+  "documentation": {
+    "repositoryLinks": 766,
+    "affectedMapLocalLinks": 85,
+    "errors": 0
+  },
+  "index": {
+    "files": 139,
+    "newFiles": 130,
+    "modifiedTracked": 9,
+    "exactCandidateList": "checkpoint-files.txt",
+    "guardAll": "PASS",
+    "largeFiles": [
+      {
+        "path": "apps/client-unity/Assets/Gameplay/Scenes/CombatArena.unity",
+        "workingBytes": 13121381,
+        "indexBytes": 13121381,
+        "lfs": false,
+        "existingExactAllowlist": true
+      }
+    ],
+    "noNewAllowlistEntries": true,
+    "validatorThresholdWorkflowLfsPolicyUnchanged": true,
+    "newUntrackedReviewed": true
+  },
+  "generatedReferences": {
+    "newTextures": 41,
+    "metaPairs": 41,
+    "allReferencedByCombatArena": true,
+    "noNewOrphans": true
+  },
+  "snapshot": {
+    "method": "git checkout-index --all, LFS hydrated, independent temporary directory; no Library/cache/venv copied",
+    "canonicalBuild": "PASS",
+    "exportVerify": "PASS",
+    "selectionLocks": "PASS 2049",
+    "moduleIntegrity": "5/5 PASS",
+    "tooling": "7/7 PASS",
+    "guidMeta": "0errors;128 package-cache warnings",
+    "links": "766 repository +85 affected-map local links PASS",
+    "rebuild": "Reuse actual9/9 evidence from Full-tested integration; not repeated"
+  },
+  "lfsFsck": "PASS",
+  "whitespace": "PASS",
+  "protectedFiles": [
+    {
+      "path": "apps/client-unity/Assets/GameArt/UI/Fonts/BeVietnamPro-Bold SDF.asset",
+      "before": "44e6d67e4b631ef2c7acf0127628d61bf58247573626155c88e937c858348edf",
+      "after": "44e6d67e4b631ef2c7acf0127628d61bf58247573626155c88e937c858348edf",
+      "same": true
+    },
+    {
+      "path": "apps/client-unity/Assets/GameArt/UI/Fonts/BeVietnamPro-Medium SDF.asset",
+      "before": "34423ea50a7e04dd37e27e678eef3ab5813b19265444e0fc55377e70921eafc1",
+      "after": "34423ea50a7e04dd37e27e678eef3ab5813b19265444e0fc55377e70921eafc1",
+      "same": true
+    },
+    {
+      "path": "apps/client-unity/Assets/GameArt/UI/Fonts/BeVietnamPro-Regular SDF.asset",
+      "before": "0591a978068f26600151b53d4699b91827644f742f592654ef31080fda4cebf2",
+      "after": "0591a978068f26600151b53d4699b91827644f742f592654ef31080fda4cebf2",
+      "same": true
+    },
+    {
+      "path": "apps/client-unity/Assets/GameArt/UI/Fonts/NotoSans-Regular SDF.asset",
+      "before": "4fe746b00ee59a8d0bdac65306c899e67227507a62d27df28604ebdea57d6275",
+      "after": "4fe746b00ee59a8d0bdac65306c899e67227507a62d27df28604ebdea57d6275",
+      "same": true
+    },
+    {
+      "path": "apps/client-unity/Assets/GameArt/UI/Fonts/Philosopher-Bold SDF.asset",
+      "before": "61f94ac5daf5d84e7ef8003bc07e40728544e923415ebb8604bce7c4d43147a7",
+      "after": "61f94ac5daf5d84e7ef8003bc07e40728544e923415ebb8604bce7c4d43147a7",
+      "same": true
+    },
+    {
+      "path": "apps/client-unity/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset",
+      "before": "2ac078c6868dea96fd78079aeb452f1bff695c22c95bff115d7aad97ed211a38",
+      "after": "2ac078c6868dea96fd78079aeb452f1bff695c22c95bff115d7aad97ed211a38",
+      "same": true
+    },
+    {
+      "path": "apps/client-unity/Packages/packages-lock.json",
+      "before": "d5093dc480c9ef4910254ea7c657ecc0486faa644eeba19cdb9b8637d32c4acf",
+      "after": "d5093dc480c9ef4910254ea7c657ecc0486faa644eeba19cdb9b8637d32c4acf",
+      "same": true
+    }
+  ],
+  "postCommitGate": "Must observe exact commit Ubuntu and Windows SUCCESS, remote/local equality0/0, main and Son-world-mobs unchanged. Final SHA/CI URLs supplied after push; not self-referenced here."
+}

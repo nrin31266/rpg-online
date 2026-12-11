@@ -1,0 +1,17 @@
+{
+  "mapId": "mock_luanvodai",
+  "placements": 98,
+  "importedSprites": 43,
+  "gameObjects": 114,
+  "tilemaps": 0,
+  "spriteRenderers": 98,
+  "colliders": 6,
+  "importedPngBytes": 157820,
+  "rawTextureBytes": 76465156,
+  "profilerTextureBytes": 147263682,
+  "batches": null,
+  "setPassCalls": null,
+  "cpuFrameMs": null,
+  "gpuFrameMs": null,
+  "limits": "Editor allocation counters only, no release-frame/FPS claim; no rendering pipeline/texture quality changes."
+}

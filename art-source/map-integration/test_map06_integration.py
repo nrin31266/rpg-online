@@ -14,7 +14,7 @@ class Map06IntegrationTests(unittest.TestCase):
         for doc in ['assembly','spatial']:
             d=p.read(p.OUTPUT/(doc+'.json'));locks=d['sourceLocks']
             for name,h in locks.items():self.assertEqual(h,p.sha((p.ROOT/name).read_bytes()),name)
-        z=p.read(p.ROOT/'art-source/map-integration/zone-sources.json');self.assertEqual(7,len(z['zones']));self.assertEqual(p.VERSION,next(s['artworkVersion'] for s in z['zones'] if s['zoneId']=='mock_xichnhamcoc'));self.assertEqual('co-an-cam-dia-approved-v2',next(s['artworkVersion'] for s in z['zones'] if s['zoneId']=='mock_coancamdia'))
+        z=p.read(p.ROOT/'art-source/map-integration/zone-sources.json');self.assertEqual(8,len(z['zones']));self.assertEqual(p.VERSION,next(s['artworkVersion'] for s in z['zones'] if s['zoneId']=='mock_xichnhamcoc'));self.assertEqual('co-an-cam-dia-approved-v2',next(s['artworkVersion'] for s in z['zones'] if s['zoneId']=='mock_coancamdia'))
     def test_original_actor_identity_and_world_policies_are_retained(self):
         old=p.read(p.ROOT/'art-source/map-integration/inputs/map06-existing-gameplay.json');s=p.read(p.OUTPUT/'spatial.json');self.assertEqual(22,len(s['mobs']));self.assertEqual([],s['npcs']);self.assertEqual([6,8.25],s['spawn']['local'])
         for m in s['mobs']:

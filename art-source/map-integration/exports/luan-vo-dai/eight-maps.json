@@ -1,0 +1,656 @@
+{
+  "baselineRevision": "31792f9",
+  "maps": [
+    {
+      "map": 1,
+      "name": "Vân Khê Thôn",
+      "zoneId": "mock_vankhe",
+      "approvedSource": "van-khe-thon-approved-v2",
+      "canvasPx": [
+        6048,
+        1728
+      ],
+      "worldU": [
+        63.0,
+        18.0
+      ],
+      "moduleCount": 59,
+      "moduleMeaning": "native local module inventory; Map01 catalog59 includes reusable native pieces; excludes derived tape fragments",
+      "resolvedTextureEntries": 125,
+      "renderCommands": 1094,
+      "surfaceIds": 20,
+      "collidersIncludingBounds": 25,
+      "overlaps": 2,
+      "npcs": [
+        "LamBa",
+        "YenThao",
+        "BachLuyen",
+        "MocAn",
+        "HaoVu"
+      ],
+      "mobs": 0,
+      "bosses": 0,
+      "exits": [
+        {
+          "id": "exit_vk_to_ttv",
+          "kind": "EdgeExit",
+          "destination": "mock_thanhtrucvien",
+          "requiredLevel": 1,
+          "requiredQuest": ""
+        },
+        {
+          "id": "exit_vk_to_shn",
+          "kind": "EdgeExit",
+          "destination": "mock_suonghoa",
+          "requiredLevel": 1,
+          "requiredQuest": ""
+        }
+      ],
+      "questProps": [],
+      "safeAnchor": "anchor_vankhe",
+      "safeAnchorLocal": [
+        32.25,
+        6.75
+      ],
+      "checkpoint": "3b9d03c3b1a31227cac8ea22b3adad4cc3c6bc55",
+      "ciUrl": "https://github.com/nrin31266/rpg-online/actions/runs/47802214475",
+      "ciJobs": [
+        {
+          "name": "validate (windows-latest)",
+          "conclusion": "success"
+        },
+        {
+          "name": "validate (ubuntu-latest)",
+          "conclusion": "success"
+        }
+      ],
+      "gameplayStatus": "GAMEPLAY_APPROVED",
+      "nsoMockId": "017",
+      "nsoSourceReference": "NSO #017 Làng Sanzu (70x15, wood house recolor)",
+      "artworkPackage": "art/maps/van-khe-thon",
+      "ppu": 96,
+      "playerSpawn": {
+        "id": "player_spawn",
+        "feetPx": [
+          3096,
+          1080
+        ],
+        "local": [
+          32.25,
+          6.75
+        ]
+      },
+      "bridgeCount": 1,
+      "bridgeMeaning": "Authored bridge/deck groups: Map01 stream_bridge; Map04 bridge_routes; Map07 bridges. Optional ledges/one-way spans are not counted as bridges.",
+      "normalMobs": 0,
+      "spatialFile": "art-source/map-integration/exports/van-khe-thon/spatial.json",
+      "geometryFile": "art-source/map-integration/exports/van-khe-thon/physics.json",
+      "artworkGraph": "art-source/map-integration/exports/van-khe-thon/assembly.json",
+      "integrationLimit": "Local prototype only; online recovery/authority not proven",
+      "actorDefinitions": [],
+      "spatialApproval": null
+    },
+    {
+      "map": 2,
+      "name": "Thanh Trúc Viện",
+      "zoneId": "mock_thanhtrucvien",
+      "approvedSource": "thanh-truc-vien-approved-v2",
+      "canvasPx": [
+        6912,
+        2016
+      ],
+      "worldU": [
+        72.0,
+        21.0
+      ],
+      "moduleCount": 58,
+      "moduleMeaning": "native local module inventory; Map01 catalog59 includes reusable native pieces; excludes derived tape fragments",
+      "resolvedTextureEntries": 117,
+      "renderCommands": 1748,
+      "surfaceIds": 19,
+      "collidersIncludingBounds": 20,
+      "overlaps": 2,
+      "npcs": [
+        "PhongDu",
+        "DiepLam"
+      ],
+      "mobs": 5,
+      "bosses": 0,
+      "exits": [
+        {
+          "id": "exit_ttv_to_vk",
+          "kind": "EdgeExit",
+          "destination": "mock_vankhe",
+          "requiredLevel": 1,
+          "requiredQuest": ""
+        }
+      ],
+      "questProps": [
+        "HV_Q2_SupplyRack"
+      ],
+      "safeAnchor": "anchor_ttv",
+      "safeAnchorLocal": [
+        69.375,
+        8.25
+      ],
+      "checkpoint": "4d18578f193e6663e5a3fbce67f7d120a59b7009",
+      "ciUrl": "https://github.com/nrin31266/rpg-online/actions/runs/47868059294",
+      "ciJobs": [
+        {
+          "name": "validate (ubuntu-latest)",
+          "conclusion": "success"
+        },
+        {
+          "name": "validate (windows-latest)",
+          "conclusion": "success"
+        }
+      ],
+      "gameplayStatus": "GAMEPLAY_APPROVED",
+      "nsoMockId": "028",
+      "nsoSourceReference": "NSO #028 Ký túc xá Haruna (pure flip 4<->5 + 10-col East yard + 1 earth pad 60x15, zero deletions)",
+      "artworkPackage": "art/maps/thanh-truc-vien",
+      "ppu": 96,
+      "playerSpawn": {
+        "id": "HV_EntrySpawn",
+        "local": [
+          68.625,
+          8.25
+        ]
+      },
+      "bridgeCount": 0,
+      "bridgeMeaning": "Authored bridge/deck groups: Map01 stream_bridge; Map04 bridge_routes; Map07 bridges. Optional ledges/one-way spans are not counted as bridges.",
+      "normalMobs": 5,
+      "spatialFile": "art-source/map-integration/exports/thanh-truc-vien/spatial.json",
+      "geometryFile": "art-source/map-integration/exports/thanh-truc-vien/physics.json",
+      "artworkGraph": "art-source/map-integration/exports/thanh-truc-vien/assembly.json",
+      "integrationLimit": "Local prototype only; online recovery/authority not proven",
+      "actorDefinitions": [
+        "arena-0"
+      ],
+      "spatialApproval": null
+    },
+    {
+      "map": 3,
+      "name": "Sương Hoa Nguyên",
+      "zoneId": "mock_suonghoa",
+      "approvedSource": "suong-hoa-nguyen-approved-v2",
+      "canvasPx": [
+        13248,
+        2016
+      ],
+      "worldU": [
+        138.0,
+        21.0
+      ],
+      "moduleCount": 28,
+      "moduleMeaning": "native local module inventory; Map01 catalog59 includes reusable native pieces; excludes derived tape fragments",
+      "resolvedTextureEntries": 67,
+      "renderCommands": 2178,
+      "surfaceIds": 27,
+      "collidersIncludingBounds": 28,
+      "overlaps": 2,
+      "npcs": [],
+      "mobs": 25,
+      "bosses": 0,
+      "exits": [
+        {
+          "id": "exit_shn_to_vk",
+          "kind": "EdgeExit",
+          "destination": "mock_vankhe",
+          "requiredLevel": 1,
+          "requiredQuest": ""
+        },
+        {
+          "id": "exit_shn_to_tal",
+          "kind": "EdgeExit",
+          "destination": "mock_trucanhlam",
+          "requiredLevel": 5,
+          "requiredQuest": "Q6"
+        }
+      ],
+      "questProps": [],
+      "safeAnchor": "anchor_shn",
+      "safeAnchorLocal": [
+        3.0,
+        4.5
+      ],
+      "checkpoint": "e5171707fe89013561d0df2a86b685338e8a4831",
+      "ciUrl": "https://github.com/nrin31266/rpg-online/actions/runs/48010008897",
+      "ciJobs": [
+        {
+          "name": "validate (windows-latest)",
+          "conclusion": "success"
+        },
+        {
+          "name": "validate (ubuntu-latest)",
+          "conclusion": "success"
+        }
+      ],
+      "gameplayStatus": "GAMEPLAY_APPROVED",
+      "nsoMockId": "004",
+      "nsoSourceReference": "NSO #004 Rừng đào Sakura (120x15 raised +3 rows, evenly distributed tiers)",
+      "artworkPackage": "art/maps/suong-hoa-nguyen",
+      "ppu": 96,
+      "playerSpawn": {
+        "id": "SHN_EntrySpawn",
+        "local": [
+          3.0,
+          4.5
+        ]
+      },
+      "bridgeCount": 0,
+      "bridgeMeaning": "Authored bridge/deck groups: Map01 stream_bridge; Map04 bridge_routes; Map07 bridges. Optional ledges/one-way spans are not counted as bridges.",
+      "normalMobs": 25,
+      "spatialFile": "art-source/map-integration/exports/suong-hoa-nguyen/spatial.json",
+      "geometryFile": "art-source/map-integration/exports/suong-hoa-nguyen/physics.json",
+      "artworkGraph": "art-source/map-integration/exports/suong-hoa-nguyen/assembly.json",
+      "integrationLimit": "Local prototype only; online recovery/authority not proven",
+      "actorDefinitions": [
+        "arena-178",
+        "arena-53"
+      ],
+      "spatialApproval": null
+    },
+    {
+      "map": 4,
+      "name": "Trúc Ảnh Lâm",
+      "zoneId": "mock_trucanhlam",
+      "approvedSource": "truc-anh-lam-approved-v2",
+      "canvasPx": [
+        20160,
+        2592
+      ],
+      "worldU": [
+        210.0,
+        27.0
+      ],
+      "moduleCount": 37,
+      "moduleMeaning": "native local module inventory; Map01 catalog59 includes reusable native pieces; excludes derived tape fragments",
+      "resolvedTextureEntries": 92,
+      "renderCommands": 6717,
+      "surfaceIds": 86,
+      "collidersIncludingBounds": 88,
+      "overlaps": 3,
+      "npcs": [],
+      "mobs": 24,
+      "bosses": 0,
+      "exits": [
+        {
+          "id": "exit_tal_to_shn",
+          "kind": "EdgeExit",
+          "destination": "mock_suonghoa",
+          "requiredLevel": 1,
+          "requiredQuest": ""
+        },
+        {
+          "id": "exit_tal_to_bvn",
+          "kind": "EdgeExit",
+          "destination": "mock_bachvannhai",
+          "requiredLevel": 8,
+          "requiredQuest": "Q8"
+        }
+      ],
+      "questProps": [
+        "SealPlacement_1"
+      ],
+      "safeAnchor": "anchor_tal",
+      "safeAnchorLocal": [
+        3,
+        3.75
+      ],
+      "checkpoint": "3439d4fd7a45445360895627aee558cb20cd8005",
+      "ciUrl": "https://github.com/nrin31266/rpg-online/actions/runs/48118861610",
+      "ciJobs": [
+        {
+          "name": "validate (ubuntu-latest)",
+          "conclusion": "success"
+        },
+        {
+          "name": "validate (windows-latest)",
+          "conclusion": "success"
+        }
+      ],
+      "gameplayStatus": "GAMEPLAY_APPROVED",
+      "nsoMockId": "135",
+      "nsoSourceReference": "NSO #135 Rừng Majo (110x15, natural trees + bamboo groves)",
+      "artworkPackage": "art/maps/truc-anh-lam",
+      "ppu": 96,
+      "playerSpawn": {
+        "id": "TAL_EntrySpawn",
+        "local": [
+          3,
+          3.75
+        ]
+      },
+      "bridgeCount": 3,
+      "bridgeMeaning": "Authored bridge/deck groups: Map01 stream_bridge; Map04 bridge_routes; Map07 bridges. Optional ledges/one-way spans are not counted as bridges.",
+      "normalMobs": 24,
+      "spatialFile": "art-source/map-integration/exports/truc-anh-lam/spatial.json",
+      "geometryFile": "art-source/map-integration/exports/truc-anh-lam/physics.json",
+      "artworkGraph": "art-source/map-integration/exports/truc-anh-lam/assembly.json",
+      "integrationLimit": "Local prototype only; online recovery/authority not proven",
+      "actorDefinitions": [
+        "arena-131",
+        "arena-134",
+        "arena-178"
+      ],
+      "spatialApproval": null
+    },
+    {
+      "map": 5,
+      "name": "Bạch Vân Nhai",
+      "zoneId": "mock_bachvannhai",
+      "approvedSource": "bach-van-nhai-approved-v2",
+      "canvasPx": [
+        17280,
+        4032
+      ],
+      "worldU": [
+        180.0,
+        42.0
+      ],
+      "moduleCount": 77,
+      "moduleMeaning": "native local module inventory; Map01 catalog59 includes reusable native pieces; excludes derived tape fragments",
+      "resolvedTextureEntries": 117,
+      "renderCommands": 6681,
+      "surfaceIds": 49,
+      "collidersIncludingBounds": 51,
+      "overlaps": 3,
+      "npcs": [],
+      "mobs": 25,
+      "bosses": 0,
+      "exits": [
+        {
+          "id": "exit_bvn_to_tal",
+          "kind": "EdgeExit",
+          "destination": "mock_trucanhlam",
+          "requiredLevel": 1,
+          "requiredQuest": ""
+        },
+        {
+          "id": "exit_bvn_to_xnc",
+          "kind": "EdgeExit",
+          "destination": "mock_xichnhamcoc",
+          "requiredLevel": 8,
+          "requiredQuest": "Q8"
+        }
+      ],
+      "questProps": [
+        "SealPlacement_2"
+      ],
+      "safeAnchor": "anchor_bvn",
+      "safeAnchorLocal": [
+        3,
+        6
+      ],
+      "checkpoint": "f5050d06c2fb0d0bfa5f1dd1ddad333c6de981d9",
+      "ciUrl": "https://github.com/nrin31266/rpg-online/actions/runs/48599177127",
+      "ciJobs": [
+        {
+          "name": "validate (ubuntu-latest)",
+          "conclusion": "success"
+        },
+        {
+          "name": "validate (windows-latest)",
+          "conclusion": "success"
+        }
+      ],
+      "gameplayStatus": "GAMEPLAY_APPROVED",
+      "nsoMockId": "059",
+      "nsoSourceReference": "NSO #059 Mũi Hone (60x15 raised +1 row, top-right exit & hanging deck mobs)",
+      "artworkPackage": "art/maps/bach-van-nhai-approved-v2",
+      "ppu": 96,
+      "playerSpawn": {
+        "id": "BVN_EntrySpawn",
+        "local": [
+          3,
+          6
+        ]
+      },
+      "bridgeCount": 0,
+      "bridgeMeaning": "Authored bridge/deck groups: Map01 stream_bridge; Map04 bridge_routes; Map07 bridges. Optional ledges/one-way spans are not counted as bridges.",
+      "normalMobs": 25,
+      "spatialFile": "art-source/map-integration/exports/bach-van-nhai-approved-v2/spatial.json",
+      "geometryFile": "art-source/map-integration/exports/bach-van-nhai-approved-v2/physics.json",
+      "artworkGraph": "art-source/map-integration/exports/bach-van-nhai-approved-v2/assembly.json",
+      "integrationLimit": "Local prototype only; online recovery/authority not proven",
+      "actorDefinitions": [
+        "arena-134",
+        "arena-222"
+      ],
+      "spatialApproval": null
+    },
+    {
+      "map": 6,
+      "name": "Xích Nham Cốc",
+      "zoneId": "mock_xichnhamcoc",
+      "approvedSource": "xich-nham-coc-approved-v2",
+      "canvasPx": [
+        18432,
+        3744
+      ],
+      "worldU": [
+        192.0,
+        39.0
+      ],
+      "moduleCount": 42,
+      "moduleMeaning": "native local module inventory; Map01 catalog59 includes reusable native pieces; excludes derived tape fragments",
+      "resolvedTextureEntries": 42,
+      "renderCommands": 69,
+      "surfaceIds": 75,
+      "collidersIncludingBounds": 40,
+      "overlaps": 3,
+      "npcs": [],
+      "mobs": 22,
+      "bosses": 0,
+      "exits": [
+        {
+          "id": "exit_xnc_to_bvn",
+          "kind": "EdgeExit",
+          "destination": "mock_bachvannhai",
+          "requiredLevel": 1,
+          "requiredQuest": ""
+        },
+        {
+          "id": "exit_xnc_to_coan",
+          "kind": "EdgeExit",
+          "destination": "mock_coancamdia",
+          "requiredLevel": 15,
+          "requiredQuest": "Q11"
+        }
+      ],
+      "questProps": [
+        "SealPlacement_3"
+      ],
+      "safeAnchor": "anchor_xnc",
+      "safeAnchorLocal": [
+        6,
+        8.25
+      ],
+      "checkpoint": "9084fe432f0636c949896afba5bbc97d9db46daa",
+      "ciUrl": "https://github.com/nrin31266/rpg-online/actions/runs/48696696616",
+      "ciJobs": [
+        {
+          "name": "validate (windows-latest)",
+          "conclusion": "success"
+        },
+        {
+          "name": "validate (ubuntu-latest)",
+          "conclusion": "success"
+        }
+      ],
+      "gameplayStatus": "GAMEPLAY_APPROVED",
+      "nsoMockId": "096",
+      "nsoSourceReference": "NSO #096 Hang kỳ đà (51x15, evenly distributed lava-safe pockets)",
+      "artworkPackage": "art/maps/xich-nham-coc-approved-v2",
+      "ppu": 96,
+      "playerSpawn": {
+        "id": "XNC_EntrySpawn",
+        "local": [
+          6,
+          8.25
+        ]
+      },
+      "bridgeCount": 0,
+      "bridgeMeaning": "Authored bridge/deck groups: Map01 stream_bridge; Map04 bridge_routes; Map07 bridges. Optional ledges/one-way spans are not counted as bridges.",
+      "normalMobs": 22,
+      "spatialFile": "art-source/map-integration/exports/xich-nham-coc-approved-v2/spatial.json",
+      "geometryFile": "art-source/map-integration/exports/xich-nham-coc-approved-v2/physics.json",
+      "artworkGraph": "art-source/map-integration/exports/xich-nham-coc-approved-v2/assembly.json",
+      "integrationLimit": "Local prototype only; online recovery/authority not proven",
+      "actorDefinitions": [
+        "arena-203",
+        "arena-222"
+      ],
+      "spatialApproval": null
+    },
+    {
+      "map": 7,
+      "name": "Cổ Ấn Cấm Địa",
+      "zoneId": "mock_coancamdia",
+      "approvedSource": "co-an-cam-dia-approved-v2",
+      "canvasPx": [
+        18144,
+        4032
+      ],
+      "worldU": [
+        189.0,
+        42.0
+      ],
+      "moduleCount": 40,
+      "moduleMeaning": "native local module inventory; Map01 catalog59 includes reusable native pieces; excludes derived tape fragments",
+      "resolvedTextureEntries": 40,
+      "renderCommands": 70,
+      "surfaceIds": 37,
+      "collidersIncludingBounds": 38,
+      "overlaps": 4,
+      "npcs": [],
+      "mobs": 23,
+      "bosses": 1,
+      "exits": [
+        {
+          "id": "exit_coan_to_xnc",
+          "kind": "EdgeExit",
+          "destination": "mock_xichnhamcoc",
+          "requiredLevel": 1,
+          "requiredQuest": ""
+        }
+      ],
+      "questProps": [],
+      "safeAnchor": "anchor_coan",
+      "safeAnchorLocal": [
+        4,
+        18
+      ],
+      "checkpoint": "31792f9c64c583f82c8bf872fad0cb34b75717ec",
+      "ciUrl": "https://github.com/nrin31266/rpg-online/actions/runs/48737207261",
+      "ciJobs": [
+        {
+          "name": "validate (ubuntu-latest)",
+          "conclusion": "success"
+        },
+        {
+          "name": "validate (windows-latest)",
+          "conclusion": "success"
+        }
+      ],
+      "gameplayStatus": "GAMEPLAY_APPROVED",
+      "nsoMockId": "097",
+      "nsoSourceReference": "NSO #097 Thiên Vương Động (30x31, visible bottom lava + mobs on all tiers)",
+      "artworkPackage": "art/maps/co-an-cam-dia-approved-v2",
+      "ppu": 96,
+      "playerSpawn": {
+        "id": "COAN_EntrySpawn",
+        "local": [
+          4,
+          18
+        ]
+      },
+      "bridgeCount": 2,
+      "bridgeMeaning": "Authored bridge/deck groups: Map01 stream_bridge; Map04 bridge_routes; Map07 bridges. Optional ledges/one-way spans are not counted as bridges.",
+      "normalMobs": 22,
+      "spatialFile": "art-source/map-integration/exports/co-an-cam-dia-approved-v2/spatial.json",
+      "geometryFile": "art-source/map-integration/exports/co-an-cam-dia-approved-v2/physics.json",
+      "artworkGraph": "art-source/map-integration/exports/co-an-cam-dia-approved-v2/assembly.json",
+      "integrationLimit": "Local prototype only; online recovery/authority not proven",
+      "actorDefinitions": [
+        "arena-141",
+        "arena-218"
+      ],
+      "spatialApproval": null
+    },
+    {
+      "map": 8,
+      "name": "Luận Võ Đài",
+      "zoneId": "mock_luanvodai",
+      "approvedSource": "luan-vo-dai-approved-v1",
+      "canvasPx": [
+        2880,
+        1440
+      ],
+      "worldU": [
+        30.0,
+        15.0
+      ],
+      "moduleCount": 40,
+      "moduleMeaning": "native local module inventory; Map01 catalog59 includes reusable native pieces; excludes derived tape fragments",
+      "resolvedTextureEntries": 43,
+      "renderCommands": 98,
+      "surfaceIds": 1,
+      "collidersIncludingBounds": 6,
+      "overlaps": 0,
+      "npcs": [],
+      "mobs": 0,
+      "bosses": 0,
+      "exits": [],
+      "questProps": [],
+      "safeAnchor": "anchor_lvd",
+      "safeAnchorLocal": [
+        3.5,
+        4.5
+      ],
+      "checkpoint": null,
+      "ciUrl": null,
+      "ciJobs": [],
+      "gameplayStatus": "GAMEPLAY_APPROVED",
+      "nsoMockId": "110",
+      "nsoSourceReference": "NSO #110 Khu báo danh (31x15 wood/stone recolor, empty PvP arena)",
+      "artworkPackage": "art/maps/luan-vo-dai",
+      "ppu": 96,
+      "playerSpawn": {
+        "id": "A",
+        "local": [
+          10.5,
+          4.5
+        ]
+      },
+      "bridgeCount": 0,
+      "bridgeMeaning": "Authored bridge/deck groups: Map01 stream_bridge; Map04 bridge_routes; Map07 bridges. Optional ledges/one-way spans are not counted as bridges.",
+      "normalMobs": 0,
+      "spatialFile": "art-source/map-integration/exports/luan-vo-dai/spatial.json",
+      "geometryFile": "art-source/map-integration/exports/luan-vo-dai/physics.json",
+      "artworkGraph": "art-source/map-integration/exports/luan-vo-dai/assembly.json",
+      "integrationLimit": "No opponent/match lifecycle/networking; DEV zone view and Q9 quest action only",
+      "actorDefinitions": [],
+      "spatialApproval": {
+        "A": [
+          10.5,
+          4.5
+        ],
+        "B": [
+          19.5,
+          4.5
+        ],
+        "gapU": 9,
+        "matchRuntimeConsumer": false
+      },
+      "checkpointMeaning": "Final Map08 commit containing this report; exact hash/CI supplied after commit, avoiding self-reference.",
+      "ciStatus": "Verify final commit on Ubuntu/Windows before declaring checkpoint complete"
+    }
+  ],
+  "sandbox": "NsoMatrix unchanged; intentionally outside eight environment replacements",
+  "status": "ALL_EIGHT_MAPS_USER_APPROVED",
+  "scope": "Environment/physics/spatial integration; not whole-game or online completion",
+  "finalCheckpoint": "Containing commit; actual SHA/CI reported after push",
+  "approval": "art-source/map-integration/approvals/map08-gameplay.json"
+}

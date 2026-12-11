@@ -1,0 +1,57 @@
+[
+  {
+    "ledger": "art/maps/bach-van-nhai/SHA256SUMS",
+    "entries": 139,
+    "pass": true
+  },
+  {
+    "ledger": "art/maps/bach-van-nhai-approved-v2/SHA256SUMS",
+    "entries": 198,
+    "pass": true
+  },
+  {
+    "ledger": "art/maps/co-an-cam-dia/SHA256SUMS",
+    "entries": 107,
+    "pass": true
+  },
+  {
+    "ledger": "art/maps/co-an-cam-dia-approved-v2/SHA256SUMS",
+    "entries": 168,
+    "pass": true
+  },
+  {
+    "ledger": "art/maps/luan-vo-dai/SHA256SUMS",
+    "entries": 77,
+    "pass": true
+  },
+  {
+    "ledger": "art/maps/suong-hoa-nguyen/SHA256SUMS",
+    "entries": 98,
+    "pass": true
+  },
+  {
+    "ledger": "art/maps/thanh-truc-vien/SHA256SUMS",
+    "entries": 134,
+    "pass": true
+  },
+  {
+    "ledger": "art/maps/truc-anh-lam/SHA256SUMS",
+    "entries": 139,
+    "pass": true
+  },
+  {
+    "ledger": "art/maps/van-khe-thon/SHA256SUMS",
+    "entries": 177,
+    "pass": true
+  },
+  {
+    "ledger": "art/maps/xich-nham-coc/SHA256SUMS",
+    "entries": 86,
+    "pass": true
+  },
+  {
+    "ledger": "art/maps/xich-nham-coc-approved-v2/SHA256SUMS",
+    "entries": 113,
+    "pass": true
+  }
+]

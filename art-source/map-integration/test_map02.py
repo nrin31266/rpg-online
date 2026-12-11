@@ -33,8 +33,8 @@ class AcademyExportTests(unittest.TestCase):
             self.assertEqual(doc['frameCount'],1)
         self.assertTrue(adapter.guard().items() <= self.env['sourceLocks'].items())
         self.assertTrue(any(k.endswith('/height-audit.json') for k in self.env['sourceLocks']))
-    def test_registration_preserves_approved_academy_and_seven_map_selection(self):
-        d=json.loads((Path(__file__).parent/'zone-sources.json').read_text());self.assertEqual([x['zoneId'] for x in d['zones']],['mock_vankhe','mock_thanhtrucvien','mock_suonghoa','mock_trucanhlam','mock_bachvannhai','mock_xichnhamcoc','mock_coancamdia']);self.assertEqual(d['reviews'][0]['zoneId'],'mock_thanhtrucvien')
+    def test_registration_preserves_approved_academy_and_eight_map_selection(self):
+        d=json.loads((Path(__file__).parent/'zone-sources.json').read_text());self.assertEqual([x['zoneId'] for x in d['zones']],['mock_vankhe','mock_thanhtrucvien','mock_suonghoa','mock_trucanhlam','mock_bachvannhai','mock_xichnhamcoc','mock_coancamdia','mock_luanvodai']);self.assertEqual(d['reviews'][0]['zoneId'],'mock_thanhtrucvien')
     def test_spatial_counts_groups_and_native_coordinates(self):
         s=json.loads((adapter.OUTPUT/'spatial.json').read_text());self.assertEqual([n['id'] for n in s['npcs']],['PhongDu','DiepLam']);self.assertEqual(len(s['mobs']),5)
         from collections import Counter

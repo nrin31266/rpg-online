@@ -13,7 +13,7 @@ with all25 existing actors and real spatial policies; gameplay was explicitly
 user-approved on 2026-12-10: **GAMEPLAY_APPROVED**. Final full-suite validation passed116/116 (all115 previous cases plus the
 evasion case); local Map05 integration is complete. See [Map05 gameplay integration](MAP05_GAMEPLAY.md).
 [Height V1](MAP05_REVIEW.md) and [Height V2 review evidence](previews/map05-height-v2/README.md)
-remain unchanged historical records. Map06 Height V1 artwork/height/physics was user-approved on2026-12-11 and promoted exactly to `xich-nham-coc-approved-v2`; CombatArena gameplay was directly user-approved on2026-12-11: **GAMEPLAY_APPROVED**. See [Map06 gameplay](MAP06_GAMEPLAY.md) and [checkpoint](MAP06_CHECKPOINT.md). Map07 Height V2 was explicitly user-approved on2026-12-11 and promoted exactly to `co-an-cam-dia-approved-v2`; real gameplay integration was directly user-approved on2026-12-11: **GAMEPLAY_APPROVED**. See [Map07 gameplay](MAP07_GAMEPLAY.md) and [checkpoint](MAP07_CHECKPOINT.md). Map08 remains its original NSO mock.
+remain unchanged historical records. Map06 Height V1 artwork/height/physics was user-approved on2026-12-11 and promoted exactly to `xich-nham-coc-approved-v2`; CombatArena gameplay was directly user-approved on2026-12-11: **GAMEPLAY_APPROVED**. See [Map06 gameplay](MAP06_GAMEPLAY.md) and [checkpoint](MAP06_CHECKPOINT.md). Map07 Height V2 was explicitly user-approved on2026-12-11 and promoted exactly to `co-an-cam-dia-approved-v2`; real gameplay integration was directly user-approved on2026-12-11: **GAMEPLAY_APPROVED**. See [Map07 gameplay](MAP07_GAMEPLAY.md) and [checkpoint](MAP07_CHECKPOINT.md). Map08 now selects unchanged `luan-vo-dai-approved-v1`; local environment/motor/spatial integration was directly user-approved: **GAMEPLAY_APPROVED**. Existing PvP has no opponent or match lifecycle; see [Map08 gameplay](MAP08_GAMEPLAY.md), [checkpoint](MAP08_CHECKPOINT.md), [eight-map inventory](MAPS_INTEGRATION_STATUS.md) and [handover](HANDOVER.md).
 
 The phase sections below preserve workflow history. Their review-only scenes
 and export provenance are not additional production maps. Current production
@@ -32,7 +32,7 @@ the baseline and 58/58 on Map01. The unchanged inventory preview testcase also
 reproduced a phase-sensitive standalone failure on both; the user-approved
 exception does not modify or suppress tests.
 
-This tooling is separate from the locked approved packages. Map01–07 are selected in the production `zones` list. The Map01 adapter executes the
+This tooling is separate from the locked approved packages. Map01–08 are selected in the production `zones` list; Sandbox retains the original default. The Map01 adapter executes the
 existing `van-khe-thon/build.render()` in
 memory and traces the actual Pillow operation graph. It does not maintain a
 second layout or read a panorama as an image source.

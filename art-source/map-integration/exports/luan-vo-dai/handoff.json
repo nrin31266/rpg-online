@@ -1,0 +1,32 @@
+{
+  "scene": "Assets/Gameplay/Scenes/CombatArena.unity",
+  "playing": true,
+  "paused": false,
+  "timeScale": 1.0,
+  "zone": "mock_luanvodai",
+  "level": 12,
+  "player": [
+    10.5,
+    4.514999
+  ],
+  "facing": 1,
+  "grounded": true,
+  "hp": 814,
+  "mp": 362,
+  "actors": 0,
+  "npcs": 0,
+  "modal": "None",
+  "entryPrompt": false,
+  "devOpen": false,
+  "colliderOverlay": false,
+  "inputEnabled": true,
+  "actionMapEnabled": false,
+  "applicationFocused": false,
+  "runInBackground": false,
+  "Invulnerable": false,
+  "UnlimitedMP": false,
+  "gateBypass": false,
+  "nativeErrors": 0,
+  "nativeWarnings": 2,
+  "fontGuard": false
+}

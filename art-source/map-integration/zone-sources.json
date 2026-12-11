@@ -60,6 +60,14 @@
       "assembly": "art-source/map-integration/exports/co-an-cam-dia-approved-v2/assembly.json",
       "physics": "art-source/map-integration/exports/co-an-cam-dia-approved-v2/physics.json",
       "spatial": "art-source/map-integration/exports/co-an-cam-dia-approved-v2/spatial.json"
+    },
+    {
+      "zoneId": "mock_luanvodai",
+      "source": "ApprovedModules",
+      "artworkVersion": "luan-vo-dai-approved-v1",
+      "assembly": "art-source/map-integration/exports/luan-vo-dai/assembly.json",
+      "physics": "art-source/map-integration/exports/luan-vo-dai/physics.json",
+      "spatial": "art-source/map-integration/exports/luan-vo-dai/spatial.json"
     }
   ],
   "reviews": [

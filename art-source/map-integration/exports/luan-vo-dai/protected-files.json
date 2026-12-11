@@ -1,0 +1,44 @@
+[
+  {
+    "path": "apps/client-unity/Assets/GameArt/UI/Fonts/BeVietnamPro-Bold SDF.asset",
+    "before": "44e6d67e4b631ef2c7acf0127628d61bf58247573626155c88e937c858348edf",
+    "after": "44e6d67e4b631ef2c7acf0127628d61bf58247573626155c88e937c858348edf",
+    "same": true
+  },
+  {
+    "path": "apps/client-unity/Assets/GameArt/UI/Fonts/BeVietnamPro-Medium SDF.asset",
+    "before": "34423ea50a7e04dd37e27e678eef3ab5813b19265444e0fc55377e70921eafc1",
+    "after": "34423ea50a7e04dd37e27e678eef3ab5813b19265444e0fc55377e70921eafc1",
+    "same": true
+  },
+  {
+    "path": "apps/client-unity/Assets/GameArt/UI/Fonts/BeVietnamPro-Regular SDF.asset",
+    "before": "0591a978068f26600151b53d4699b91827644f742f592654ef31080fda4cebf2",
+    "after": "0591a978068f26600151b53d4699b91827644f742f592654ef31080fda4cebf2",
+    "same": true
+  },
+  {
+    "path": "apps/client-unity/Assets/GameArt/UI/Fonts/NotoSans-Regular SDF.asset",
+    "before": "4fe746b00ee59a8d0bdac65306c899e67227507a62d27df28604ebdea57d6275",
+    "after": "4fe746b00ee59a8d0bdac65306c899e67227507a62d27df28604ebdea57d6275",
+    "same": true
+  },
+  {
+    "path": "apps/client-unity/Assets/GameArt/UI/Fonts/Philosopher-Bold SDF.asset",
+    "before": "61f94ac5daf5d84e7ef8003bc07e40728544e923415ebb8604bce7c4d43147a7",
+    "after": "61f94ac5daf5d84e7ef8003bc07e40728544e923415ebb8604bce7c4d43147a7",
+    "same": true
+  },
+  {
+    "path": "apps/client-unity/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset",
+    "before": "2ac078c6868dea96fd78079aeb452f1bff695c22c95bff115d7aad97ed211a38",
+    "after": "2ac078c6868dea96fd78079aeb452f1bff695c22c95bff115d7aad97ed211a38",
+    "same": true
+  },
+  {
+    "path": "apps/client-unity/Packages/packages-lock.json",
+    "before": "d5093dc480c9ef4910254ea7c657ecc0486faa644eeba19cdb9b8637d32c4acf",
+    "after": "d5093dc480c9ef4910254ea7c657ecc0486faa644eeba19cdb9b8637d32c4acf",
+    "same": true
+  }
+]

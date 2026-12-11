@@ -1,0 +1,114 @@
+{
+  "status": "GAMEPLAY_REVIEW_PENDING",
+  "verificationStatus": "PASS",
+  "baselineRevision": "31792f9c64c583f82c8bf872fad0cb34b75717ec",
+  "fullPlayMode": {
+    "job": "8c773b07da0d40e98e78e18a463e1a4e",
+    "status": "succeeded",
+    "total": 168,
+    "passed": 168,
+    "failed": 0,
+    "skipped": 0,
+    "durationSeconds": 3600.5952739,
+    "baselineCasesPreserved": 161,
+    "coverage": "baseline-coverage.json",
+    "cases": "playmode-cases.json",
+    "exceptions": []
+  },
+  "nativeParity": "native-parity.json",
+  "preservation": "preservation.json",
+  "rebuild": "rebuild.json",
+  "pvpLimit": "No opponent or match lifecycle implementation. Native Dev access,Q9 quest action only; no PvP damage/win/online completion claim.",
+  "source": {
+    "version": "luan-vo-dai-approved-v1",
+    "canonicalDependencyOnlyFiles": 78,
+    "rebuildVerify": "PASS",
+    "sourceTests": {
+      "passed": 21,
+      "total": 21
+    }
+  },
+  "pythonRegression": {
+    "passed": 94,
+    "total": 94,
+    "seconds": 176.708
+  },
+  "editMode": {
+    "passed": 6,
+    "total": 6,
+    "seconds": 41.1991927,
+    "job": "c4cb2f512fb443fca238c946b7c130a1"
+  },
+  "targetedPlayMode": {
+    "map08Passed": 7,
+    "systemConsumerPassed": 1,
+    "geometryConsumerRetest": {
+      "passed": 1,
+      "total": 1,
+      "seconds": 10.8195312,
+      "job": "0994decdc829418a922f5255d4a347d2"
+    }
+  },
+  "performance": "performance.json",
+  "sourcePreservation": "source-preservation.json",
+  "protectedFiles": "protected-files.json",
+  "artworkLedgers": "artwork-ledgers.json",
+  "repositoryValidation": "repository-validation.json",
+  "changedFiles": "changed-files.txt",
+  "eightMaps": "eight-maps.json",
+  "guidMeta": {
+    "files": 3723,
+    "errors": 0,
+    "warnings": 0,
+    "preCleanupFiles": 3725
+  },
+  "documentation": {
+    "repositoryLinks": 766,
+    "mapLinks": 42,
+    "errors": 0
+  },
+  "lfsFsck": "PASS",
+  "guardAll": "PASS index; working-tree/untracked checked separately; no Map08 staging",
+  "diffCheck": "PASS",
+  "runtimeFixture": "Level/kit/quest prerequisites and independent spatial probes only; no live PvP opponent,damage or match result. No default save/scene fixture.",
+  "map07Checkpoint": {
+    "sha": "31792f9c64c583f82c8bf872fad0cb34b75717ec",
+    "ciRun": 48737207261,
+    "ubuntu": "success",
+    "windows": "success",
+    "lfs": "59/59 uploaded",
+    "aheadBehind": [
+      0,
+      0
+    ],
+    "otherBranchesUnchanged": true
+  },
+  "fixtureFreeSavedScene": true,
+  "consoleAfterFull": {
+    "errors": 0,
+    "warnings": 1,
+    "warning": "Unity Account API timeout30s; known Editor service/focus issue; not cleared"
+  },
+  "artifactHashes": {
+    "apps/client-unity/Assets/Gameplay/Scenes/CombatArena.unity": "e1cb084f888079a71dcb5b7cf42f1d6dd997de550e18821cc47ab9971ffca41f",
+    "apps/client-unity/Assets/Gameplay/Tests/PlayMode/GameplayTemplateSystemsTests.cs": "b18663df90b12dc24625b727d2e0023902d6e19e754c75b00ca65d87fab2d9b1",
+    "apps/client-unity/Assets/Gameplay/Tests/MapArtworkPlayMode/Map08GameplayIntegrationTests.cs": "4442604c15a269d8793339f4dbd9be51b1fa4c78dd5a7f56a8b600531584bba6",
+    "apps/client-unity/Assets/Gameplay/Editor/MapArtwork/Map08IntegrationBuilder.cs": "ec27608ae114a53f896ed6380fdd0ac3044c5a3ca81745f2d6867bfe426e0bc3",
+    "art-source/map-integration/zone-sources.json": "470d8f444597cf719c85b95b67a7eb3aa1718694339ae8077553cec2acbbe0a2",
+    "art-source/map-integration/export_map08.py": "614e75c4ffac8d08b03fcfccb8e3aa54b16b147ae2c5e2aadd6ee5b3145088b6",
+    "art-source/map-integration/exports/luan-vo-dai/assembly.json": "44577c9b380e8b0f47def7f82d9174ead08b52df7730dd3fb02f0a0aaa454da1",
+    "art-source/map-integration/exports/luan-vo-dai/physics.json": "e407f2a153f4e2a869f86d2d4888277de2658da6828ee41a189f81b7cd0b4d81",
+    "art-source/map-integration/exports/luan-vo-dai/spatial.json": "c34cf4eaa595a88b75c931c599c8969c35a9fdc54048c94ac0b28242bb4d050a"
+  },
+  "handoff": "handoff.json",
+  "physicalInput": "USER_REVIEW_REQUIRED: original component enabled, action map disabled while OS focus=false; native click noWindowsAvailable. User selects Unity/GameView; no forced input or background policy.",
+  "consoleAtHandoff": {
+    "errors": 0,
+    "warnings": 2,
+    "warning": "Metal depth memoryless load/store during screenshot capture; not suppressed"
+  },
+  "gameplayReview": "gameplay-review.png",
+  "colliderOverlay": "collider-overlay.png",
+  "panorama": "art/maps/luan-vo-dai/review/panorama.png",
+  "finalState": "GAMEPLAY_REVIEW_PENDING"
+}
