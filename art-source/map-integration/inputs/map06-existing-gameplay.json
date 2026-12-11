@@ -1,0 +1,793 @@
+{
+  "mapId": "mock_xichnhamcoc",
+  "scene": "Assets/Gameplay/Scenes/CombatArena.unity",
+  "root": "MapRoot_MockXichNhamCoc",
+  "rootId": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-247423932-0",
+  "spawnRoot": "SpawnGroups_MockXichNhamCoc",
+  "defaultEntry": [
+    3.6,
+    7.5
+  ],
+  "npcPlacements": [],
+  "respawn": 25.0,
+  "mobs": [
+    {
+      "slot": 0,
+      "id": "arena-222",
+      "actor": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1097711439-0",
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_222.asset",
+      "definitionPath": "Assets/GameArt/Probes/CombatArena/Mob_222.asset",
+      "level": 13,
+      "group": "XNC_DmtWestEntry",
+      "home": [
+        3.79999971,
+        7.5
+      ],
+      "walk": [
+        2.4,
+        8.4
+      ],
+      "patrol": [
+        2.4,
+        4.04999971
+      ],
+      "flying": false,
+      "fixedAppearance": false,
+      "linhBien": false
+    },
+    {
+      "slot": 1,
+      "id": "arena-222",
+      "actor": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1790723425-0",
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_222.asset",
+      "definitionPath": "Assets/GameArt/Probes/CombatArena/Mob_222.asset",
+      "level": 13,
+      "group": "XNC_DmtWestEntry",
+      "home": [
+        5.39999962,
+        7.5
+      ],
+      "walk": [
+        2.4,
+        8.4
+      ],
+      "patrol": [
+        5.14999962,
+        5.64999962
+      ],
+      "flying": false,
+      "fixedAppearance": false,
+      "linhBien": false
+    },
+    {
+      "slot": 2,
+      "id": "arena-222",
+      "actor": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-215155952-0",
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_222.asset",
+      "definitionPath": "Assets/GameArt/Probes/CombatArena/Mob_222.asset",
+      "level": 13,
+      "group": "XNC_DmtWestEntry",
+      "home": [
+        7.0,
+        7.5
+      ],
+      "walk": [
+        2.4,
+        8.4
+      ],
+      "patrol": [
+        6.75,
+        8.4
+      ],
+      "flying": false,
+      "fixedAppearance": false,
+      "linhBien": false
+    },
+    {
+      "slot": 3,
+      "id": "arena-222",
+      "actor": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1583787985-0",
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_222.asset",
+      "definitionPath": "Assets/GameArt/Probes/CombatArena/Mob_222.asset",
+      "level": 13,
+      "group": "XNC_DmtFloorMid1",
+      "home": [
+        19.8,
+        3.0
+      ],
+      "walk": [
+        19.8,
+        23.0
+      ],
+      "patrol": [
+        19.8,
+        20.05
+      ],
+      "flying": false,
+      "fixedAppearance": false,
+      "linhBien": false
+    },
+    {
+      "slot": 4,
+      "id": "arena-222",
+      "actor": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-872772075-0",
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_222.asset",
+      "definitionPath": "Assets/GameArt/Probes/CombatArena/Mob_222.asset",
+      "level": 13,
+      "group": "XNC_DmtFloorMid1",
+      "home": [
+        21.4,
+        3.0
+      ],
+      "walk": [
+        19.8,
+        23.0
+      ],
+      "patrol": [
+        21.15,
+        21.65
+      ],
+      "flying": false,
+      "fixedAppearance": false,
+      "linhBien": false
+    },
+    {
+      "slot": 5,
+      "id": "arena-222",
+      "actor": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1650579889-0",
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_222.asset",
+      "definitionPath": "Assets/GameArt/Probes/CombatArena/Mob_222.asset",
+      "level": 13,
+      "group": "XNC_DmtFloorMid1",
+      "home": [
+        23.0,
+        3.0
+      ],
+      "walk": [
+        19.8,
+        23.0
+      ],
+      "patrol": [
+        22.75,
+        23.0
+      ],
+      "flying": false,
+      "fixedAppearance": false,
+      "linhBien": false
+    },
+    {
+      "slot": 6,
+      "id": "arena-203",
+      "actor": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-294742407-0",
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_203.asset",
+      "definitionPath": "Assets/GameArt/Probes/CombatArena/Mob_203.asset",
+      "level": 16,
+      "group": "XNC_LucSiFloorMid2",
+      "home": [
+        25.8,
+        3.0
+      ],
+      "walk": [
+        25.8,
+        29.0
+      ],
+      "patrol": [
+        25.8,
+        26.05
+      ],
+      "flying": false,
+      "fixedAppearance": false,
+      "linhBien": false
+    },
+    {
+      "slot": 7,
+      "id": "arena-203",
+      "actor": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1264507832-0",
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_203.asset",
+      "definitionPath": "Assets/GameArt/Probes/CombatArena/Mob_203.asset",
+      "level": 16,
+      "group": "XNC_LucSiFloorMid2",
+      "home": [
+        27.4,
+        3.0
+      ],
+      "walk": [
+        25.8,
+        29.0
+      ],
+      "patrol": [
+        27.15,
+        27.65
+      ],
+      "flying": false,
+      "fixedAppearance": false,
+      "linhBien": false
+    },
+    {
+      "slot": 8,
+      "id": "arena-203",
+      "actor": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-711853119-0",
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_203.asset",
+      "definitionPath": "Assets/GameArt/Probes/CombatArena/Mob_203.asset",
+      "level": 16,
+      "group": "XNC_LucSiFloorMid2",
+      "home": [
+        29.0,
+        3.0
+      ],
+      "walk": [
+        25.8,
+        29.0
+      ],
+      "patrol": [
+        28.75,
+        29.0
+      ],
+      "flying": false,
+      "fixedAppearance": false,
+      "linhBien": false
+    },
+    {
+      "slot": 9,
+      "id": "arena-203",
+      "actor": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1786093215-0",
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_203.asset",
+      "definitionPath": "Assets/GameArt/Probes/CombatArena/Mob_203.asset",
+      "level": 16,
+      "group": "XNC_LucSiFloorEast",
+      "home": [
+        31.8,
+        3.0
+      ],
+      "walk": [
+        31.8,
+        35.4
+      ],
+      "patrol": [
+        31.8,
+        32.05
+      ],
+      "flying": false,
+      "fixedAppearance": false,
+      "linhBien": false
+    },
+    {
+      "slot": 10,
+      "id": "arena-203",
+      "actor": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1709027330-0",
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_203.asset",
+      "definitionPath": "Assets/GameArt/Probes/CombatArena/Mob_203.asset",
+      "level": 16,
+      "group": "XNC_LucSiFloorEast",
+      "home": [
+        32.8,
+        3.0
+      ],
+      "walk": [
+        31.8,
+        35.4
+      ],
+      "patrol": [
+        32.55,
+        33.05
+      ],
+      "flying": false,
+      "fixedAppearance": false,
+      "linhBien": false
+    },
+    {
+      "slot": 11,
+      "id": "arena-203",
+      "actor": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-372230159-0",
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_203.asset",
+      "definitionPath": "Assets/GameArt/Probes/CombatArena/Mob_203.asset",
+      "level": 16,
+      "group": "XNC_LucSiFloorEast",
+      "home": [
+        34.4,
+        3.0
+      ],
+      "walk": [
+        31.8,
+        35.4
+      ],
+      "patrol": [
+        34.15,
+        34.65
+      ],
+      "flying": false,
+      "fixedAppearance": false,
+      "linhBien": false
+    },
+    {
+      "slot": 12,
+      "id": "arena-203",
+      "actor": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1282622650-0",
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_203.asset",
+      "definitionPath": "Assets/GameArt/Probes/CombatArena/Mob_203.asset",
+      "level": 16,
+      "group": "XNC_LucSiFloorEast",
+      "home": [
+        35.4,
+        3.0
+      ],
+      "walk": [
+        31.8,
+        35.4
+      ],
+      "patrol": [
+        35.15,
+        35.4
+      ],
+      "flying": false,
+      "fixedAppearance": false,
+      "linhBien": false
+    },
+    {
+      "slot": 13,
+      "id": "arena-203",
+      "actor": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-737619514-0",
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_203.asset",
+      "definitionPath": "Assets/GameArt/Probes/CombatArena/Mob_203.asset",
+      "level": 16,
+      "group": "XNC_LucSiUpperMid1",
+      "home": [
+        19.7,
+        7.5
+      ],
+      "walk": [
+        19.7,
+        22.3
+      ],
+      "patrol": [
+        19.7,
+        19.95
+      ],
+      "flying": false,
+      "fixedAppearance": false,
+      "linhBien": false
+    },
+    {
+      "slot": 14,
+      "id": "arena-203",
+      "actor": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1787489190-0",
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_203.asset",
+      "definitionPath": "Assets/GameArt/Probes/CombatArena/Mob_203.asset",
+      "level": 16,
+      "group": "XNC_LucSiUpperMid1",
+      "home": [
+        21.0,
+        7.5
+      ],
+      "walk": [
+        19.7,
+        22.3
+      ],
+      "patrol": [
+        20.75,
+        21.25
+      ],
+      "flying": false,
+      "fixedAppearance": false,
+      "linhBien": false
+    },
+    {
+      "slot": 15,
+      "id": "arena-203",
+      "actor": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-695121354-0",
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_203.asset",
+      "definitionPath": "Assets/GameArt/Probes/CombatArena/Mob_203.asset",
+      "level": 16,
+      "group": "XNC_LucSiUpperMid1",
+      "home": [
+        22.3,
+        7.5
+      ],
+      "walk": [
+        19.7,
+        22.3
+      ],
+      "patrol": [
+        22.05,
+        22.3
+      ],
+      "flying": false,
+      "fixedAppearance": false,
+      "linhBien": false
+    },
+    {
+      "slot": 16,
+      "id": "arena-203",
+      "actor": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1461274209-0",
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_203.asset",
+      "definitionPath": "Assets/GameArt/Probes/CombatArena/Mob_203.asset",
+      "level": 16,
+      "group": "XNC_LucSiUpperMid2",
+      "home": [
+        26.4,
+        7.5
+      ],
+      "walk": [
+        26.4,
+        29.0
+      ],
+      "patrol": [
+        26.4,
+        26.65
+      ],
+      "flying": false,
+      "fixedAppearance": false,
+      "linhBien": false
+    },
+    {
+      "slot": 17,
+      "id": "arena-203",
+      "actor": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-619139668-0",
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_203.asset",
+      "definitionPath": "Assets/GameArt/Probes/CombatArena/Mob_203.asset",
+      "level": 16,
+      "group": "XNC_LucSiUpperMid2",
+      "home": [
+        27.7,
+        7.5
+      ],
+      "walk": [
+        26.4,
+        29.0
+      ],
+      "patrol": [
+        27.45,
+        27.95
+      ],
+      "flying": false,
+      "fixedAppearance": false,
+      "linhBien": false
+    },
+    {
+      "slot": 18,
+      "id": "arena-203",
+      "actor": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1151552768-0",
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_203.asset",
+      "definitionPath": "Assets/GameArt/Probes/CombatArena/Mob_203.asset",
+      "level": 16,
+      "group": "XNC_LucSiUpperMid2",
+      "home": [
+        29.0,
+        7.5
+      ],
+      "walk": [
+        26.4,
+        29.0
+      ],
+      "patrol": [
+        28.75,
+        29.0
+      ],
+      "flying": false,
+      "fixedAppearance": false,
+      "linhBien": false
+    },
+    {
+      "slot": 19,
+      "id": "arena-222",
+      "actor": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-2132687009-0",
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_222.asset",
+      "definitionPath": "Assets/GameArt/Probes/CombatArena/Mob_222.asset",
+      "level": 13,
+      "group": "XNC_DmtUpperEast",
+      "home": [
+        32.0,
+        7.5
+      ],
+      "walk": [
+        31.8,
+        35.4
+      ],
+      "patrol": [
+        31.8,
+        32.25
+      ],
+      "flying": false,
+      "fixedAppearance": false,
+      "linhBien": false
+    },
+    {
+      "slot": 20,
+      "id": "arena-222",
+      "actor": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-814821615-0",
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_222.asset",
+      "definitionPath": "Assets/GameArt/Probes/CombatArena/Mob_222.asset",
+      "level": 13,
+      "group": "XNC_DmtUpperEast",
+      "home": [
+        33.6,
+        7.5
+      ],
+      "walk": [
+        31.8,
+        35.4
+      ],
+      "patrol": [
+        33.35,
+        33.85
+      ],
+      "flying": false,
+      "fixedAppearance": false,
+      "linhBien": false
+    },
+    {
+      "slot": 21,
+      "id": "arena-222",
+      "actor": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-371196134-0",
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_222.asset",
+      "definitionPath": "Assets/GameArt/Probes/CombatArena/Mob_222.asset",
+      "level": 13,
+      "group": "XNC_DmtUpperEast",
+      "home": [
+        35.2,
+        7.5
+      ],
+      "walk": [
+        31.8,
+        35.4
+      ],
+      "patrol": [
+        34.95,
+        35.4
+      ],
+      "flying": false,
+      "fixedAppearance": false,
+      "linhBien": false
+    }
+  ],
+  "anchors": [
+    {
+      "id": "exit_bvn_to_xnc",
+      "zoneId": "mock_bachvannhai",
+      "kind": "EdgeExit",
+      "level": 8,
+      "quest": "Q8",
+      "destination": "mock_xichnhamcoc",
+      "position": [
+        179.625,
+        9.0
+      ],
+      "arrival": [
+        1.8,
+        7.5
+      ],
+      "interactRange": 2.0,
+      "rewardItem": "",
+      "rewardQty": 0,
+      "rewardGold": 0,
+      "grantsSafeHeal": true,
+      "devForceUnlocked": false
+    },
+    {
+      "id": "exit_xnc_to_bvn",
+      "zoneId": "mock_xichnhamcoc",
+      "kind": "EdgeExit",
+      "level": 1,
+      "quest": "",
+      "destination": "mock_bachvannhai",
+      "position": [
+        0.8,
+        7.5
+      ],
+      "arrival": [
+        178.5,
+        9.0
+      ],
+      "interactRange": 2.0,
+      "rewardItem": "",
+      "rewardQty": 0,
+      "rewardGold": 0,
+      "grantsSafeHeal": true,
+      "devForceUnlocked": false
+    },
+    {
+      "id": "anchor_xnc",
+      "zoneId": "mock_xichnhamcoc",
+      "kind": "SafeAnchor",
+      "level": 1,
+      "quest": "",
+      "destination": "",
+      "position": [
+        3.6,
+        7.45
+      ],
+      "arrival": [
+        0.0,
+        0.0
+      ],
+      "interactRange": 2.0,
+      "rewardItem": "",
+      "rewardQty": 0,
+      "rewardGold": 0,
+      "grantsSafeHeal": true,
+      "devForceUnlocked": false
+    },
+    {
+      "id": "SealPlacement_3",
+      "zoneId": "mock_xichnhamcoc",
+      "kind": "QuestProp",
+      "level": 15,
+      "quest": "Q11",
+      "destination": "",
+      "position": [
+        34.5,
+        7.5
+      ],
+      "arrival": [
+        0.0,
+        0.0
+      ],
+      "interactRange": 2.0,
+      "rewardItem": "",
+      "rewardQty": 0,
+      "rewardGold": 0,
+      "grantsSafeHeal": true,
+      "devForceUnlocked": false
+    },
+    {
+      "id": "exit_xnc_to_coan",
+      "zoneId": "mock_xichnhamcoc",
+      "kind": "EdgeExit",
+      "level": 15,
+      "quest": "Q11",
+      "destination": "mock_coancamdia",
+      "position": [
+        37.45,
+        3.0
+      ],
+      "arrival": [
+        1.8,
+        19.5
+      ],
+      "interactRange": 2.0,
+      "rewardItem": "",
+      "rewardQty": 0,
+      "rewardGold": 0,
+      "grantsSafeHeal": true,
+      "devForceUnlocked": false
+    },
+    {
+      "id": "exit_coan_to_xnc",
+      "zoneId": "mock_coancamdia",
+      "kind": "EdgeExit",
+      "level": 1,
+      "quest": "",
+      "destination": "mock_xichnhamcoc",
+      "position": [
+        0.8,
+        19.5
+      ],
+      "arrival": [
+        36.45,
+        3.0
+      ],
+      "interactRange": 2.0,
+      "rewardItem": "",
+      "rewardQty": 0,
+      "rewardGold": 0,
+      "grantsSafeHeal": true,
+      "devForceUnlocked": false
+    }
+  ],
+  "componentTypes": [
+    {
+      "type": "UnityEngine.Transform",
+      "count": 88
+    },
+    {
+      "type": "UnityEngine.Grid",
+      "count": 1
+    },
+    {
+      "type": "UnityEngine.Tilemaps.Tilemap",
+      "count": 7
+    },
+    {
+      "type": "UnityEngine.Tilemaps.TilemapRenderer",
+      "count": 7
+    },
+    {
+      "type": "UnityEngine.LineRenderer",
+      "count": 32
+    },
+    {
+      "type": "UnityEngine.SpriteRenderer",
+      "count": 5
+    },
+    {
+      "type": "UnityEngine.BoxCollider2D",
+      "count": 34
+    },
+    {
+      "type": "HuyenLo.Probes.BambooProbeSurface",
+      "count": 32
+    },
+    {
+      "type": "UnityEngine.PlatformEffector2D",
+      "count": 10
+    },
+    {
+      "type": "UnityEngine.PolygonCollider2D",
+      "count": 1
+    }
+  ],
+  "otherZoneSignatures": [
+    {
+      "id": "zone_sandbox",
+      "root": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-973770950-0",
+      "entry": [
+        9.5,
+        2.3
+      ],
+      "mobs": 32
+    },
+    {
+      "id": "mock_vankhe",
+      "root": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1006514437-0",
+      "entry": [
+        32.25,
+        6.75
+      ],
+      "mobs": 0
+    },
+    {
+      "id": "mock_thanhtrucvien",
+      "root": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-724330246-0",
+      "entry": [
+        68.625,
+        8.25
+      ],
+      "mobs": 5
+    },
+    {
+      "id": "mock_luanvodai",
+      "root": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-378084647-0",
+      "entry": [
+        11.6,
+        3.0
+      ],
+      "mobs": 0
+    },
+    {
+      "id": "mock_suonghoa",
+      "root": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-1517729127-0",
+      "entry": [
+        3.0,
+        4.5
+      ],
+      "mobs": 25
+    },
+    {
+      "id": "mock_trucanhlam",
+      "root": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-661928556-0",
+      "entry": [
+        3.0,
+        3.75
+      ],
+      "mobs": 24
+    },
+    {
+      "id": "mock_bachvannhai",
+      "root": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-633009094-0",
+      "entry": [
+        3.0,
+        6.0
+      ],
+      "mobs": 25
+    },
+    {
+      "id": "mock_coancamdia",
+      "root": "GlobalObjectId_V1-2-761236e11154beb5f9ef4243d155e804-812285158-0",
+      "entry": [
+        4.0,
+        19.5
+      ],
+      "mobs": 23
+    }
+  ]
+}

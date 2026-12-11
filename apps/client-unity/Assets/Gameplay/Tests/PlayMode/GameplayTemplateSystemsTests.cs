@@ -909,7 +909,7 @@ namespace HuyenLo.ProbeTests
             motor.ClearInput();
             Assert.LessOrEqual(motor.Position.x, 22.65f, "Luan Vo Dai East arena wall must block exiting");
 
-            // Bach Van Nhai approved Height V2; Xich Nham Coc retains NSO096 and existing quest props.
+            // Approved Map05 Height V2 and Map06 Height V1 retain real quest props and roster.
             Assert.IsTrue(zoneMgr.SwitchZone(ArenaMockZoneManager.BachVanNhaiZoneId));
             yield return null;
             Assert.IsTrue(worldInter.IsAnchorActiveInCurrentZone("SealPlacement_2"));
@@ -924,10 +924,11 @@ namespace HuyenLo.ProbeTests
             Assert.IsTrue(zoneMgr.SwitchZone(ArenaMockZoneManager.XichNhamCocZoneId));
             yield return null;
             Assert.IsTrue(worldInter.IsAnchorActiveInCurrentZone("SealPlacement_3"));
-            Assert.IsTrue(combat.Mobs.Any(m => m.home.x < 9.0f && Mathf.Abs(m.home.y - 7.50f) < 0.1f), "Xich Nham Coc 096 must host a West entry mob pocket");
-            var xncBg0 = GameObject.Find("MapRoot_MockXichNhamCoc/DistantBackdrop/Bg_0");
-            Assert.IsNotNull(xncBg0);
-            Assert.LessOrEqual(xncBg0.transform.position.y, 0.60f);
+            Assert.IsTrue(combat.Mobs.Any(m => m.home.x >= 10f && m.home.x <= 18f && Mathf.Abs(m.home.y - 8.25f) < 0.1f), "Approved Map06 west pocket preserves the entry safe lane");
+            var xncRoot = zoneMgr.FindZone(ArenaMockZoneManager.XichNhamCocZoneId).mapRoot;
+            Assert.IsNull(xncRoot.transform.Find("DistantBackdrop"));
+            Assert.Greater(xncRoot.GetComponentsInChildren<SpriteRenderer>(true).Length,0);
+            Assert.AreEqual(22,combat.Mobs.Length);Assert.AreEqual(9,combat.Mobs.Count(m=>m.view.Definition.id=="arena-222"));Assert.AreEqual(13,combat.Mobs.Count(m=>m.view.Definition.id=="arena-203"));
 
             // Co An Cam Dia (097 Thien Vuong Dong) -> Open Boss sanctum (NO gate_coan_boss blocker) + East closed wall
             zoneMgr.DevUnlockAllExits = false;
@@ -1242,19 +1243,18 @@ namespace HuyenLo.ProbeTests
             Assert.IsNotNull(rightArrowRt);
             Assert.IsTrue(rightArrowRt.gameObject.activeSelf);
 
-            // 6. Xich Nham Coc uses Atlas 3 Volcano/Lava tiles (zero snow!) and elevated transitions (7.50u West, 3.00u East)
+            // 6. Approved Map06 sandstone modules and exact accepted transition elevations.
             Assert.IsTrue(zoneMgr.SwitchZone(ArenaMockZoneManager.XichNhamCocZoneId));
             yield return null;
-            var xncTerrain = GameObject.Find("MapRoot_MockXichNhamCoc/GroundWithCliffEdges").GetComponent<Tilemap>();
-            var sampleAtlas3Tile = xncTerrain.GetTile(new Vector3Int(15, 2, 0)) as Tile;
-            Assert.IsNotNull(sampleAtlas3Tile);
-            Assert.IsTrue(sampleAtlas3Tile.name.StartsWith("Terrain3_") || (sampleAtlas3Tile.sprite != null && sampleAtlas3Tile.sprite.name.StartsWith("NSO_Atlas3_")),
-                "Xich Nham Coc must use Atlas 3 Volcanic/Lava tileset");
+            var xncApproved = zoneMgr.FindZone(ArenaMockZoneManager.XichNhamCocZoneId).mapRoot;
+            Assert.IsNull(xncApproved.transform.Find("GroundWithCliffEdges"));
+            Assert.Greater(xncApproved.GetComponentsInChildren<SpriteRenderer>(true).Length,0);
+            Assert.AreEqual(40,xncApproved.GetComponentsInChildren<Collider2D>(true).Length);
 
             Assert.IsTrue(worldInter.TryGetAnchorPosition("exit_xnc_to_bvn", out Vector3 xncWestPos));
-            Assert.AreEqual(7.50f, xncWestPos.y, 0.05f);
+            Assert.AreEqual(8.25f, xncWestPos.y, 0.05f);
             Assert.IsTrue(worldInter.TryGetAnchorPosition("exit_xnc_to_coan", out Vector3 xncExitPos));
-            Assert.AreEqual(3.00f, xncExitPos.y, 0.05f);
+            Assert.AreEqual(11.25f, xncExitPos.y, 0.05f);
 
             // 7. All 8 canonical maps share StandardCameraOrthoSize=5.625f with Sandbox, ColliderOverlay, Camera Confiner bounds (>=11.20u tall, cropped sentinel edges, OversizeWindow),
             //    synchronized waterfall FPS, zero floor gaps across full width, varied matched exit elevations, and grounded mob packs
@@ -1304,6 +1304,10 @@ namespace HuyenLo.ProbeTests
                 else if(z.zoneId==ArenaMockZoneManager.BachVanNhaiZoneId)
                 {
                     Assert.AreEqual(0f,cb.min.x,.02f);Assert.AreEqual(180f,cb.max.x,.02f);Assert.AreEqual(42f,cb.size.y,.02f);
+                }
+                else if(z.zoneId==ArenaMockZoneManager.XichNhamCocZoneId)
+                {
+                    Assert.AreEqual(0f,cb.min.x,.02f);Assert.AreEqual(192f,cb.max.x,.02f);Assert.AreEqual(39f,cb.size.y,.02f);
                 }
                 else
                     Assert.AreEqual(ZoneMatrixTopology.TileSize, cb.min.x, 0.02f, $"{z.zoneId} CameraBounds must crop col 0 sentinel frame");

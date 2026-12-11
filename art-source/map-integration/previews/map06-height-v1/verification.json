@@ -1,0 +1,235 @@
+{
+  "schema": "huyen-lo-map06-review-evidence-v1",
+  "status": "REVIEW_PENDING",
+  "userApproval": "REVIEW_PENDING_ARTWORK_HEIGHT_PHYSICS",
+  "promoted": false,
+  "productionApplied": false,
+  "map05Commit": "f5050d06c2fb0d0bfa5f1dd1ddad333c6de981d9",
+  "ci": {
+    "run": 48599177127,
+    "ubuntu": "success",
+    "windows": "success"
+  },
+  "sourcePythonTests": {
+    "passed": 20,
+    "failed": 0
+  },
+  "reviewPythonTests": {
+    "passed": 7,
+    "failed": 0
+  },
+  "pixelParity": [
+    {
+      "version": "original",
+      "rgbaDifferentPixels": 0,
+      "source": "art/maps/xich-nham-coc/review/panorama.png",
+      "sourceRgbaSha256": "5fadda9b3cfc10e8112d305a58a10363b45f32aab93f3ca9a60045b04dc36cf5",
+      "strips": [
+        {
+          "index": 0,
+          "width": 4032,
+          "height": 3744,
+          "differentPixels": 0,
+          "sha256": "4649ce45cc23bc7dcdd99b84bb778851a64f8e5aad304b93facbe2786670b22d"
+        },
+        {
+          "index": 1,
+          "width": 4032,
+          "height": 3744,
+          "differentPixels": 0,
+          "sha256": "3101ed828d28a4cdadef6b514a4948e9432ff85b3cc2111f14a19215b4684595"
+        },
+        {
+          "index": 2,
+          "width": 4032,
+          "height": 3744,
+          "differentPixels": 0,
+          "sha256": "c7bebdfcbd19dd2e4d185b35ddaf628e02d6f29241b8a0c5ad544424b45b9c70"
+        },
+        {
+          "index": 3,
+          "width": 4032,
+          "height": 3744,
+          "differentPixels": 0,
+          "sha256": "9f7aaf4445a09e898b26a5cd0055f631b933421cda130a1a4c93260da2b9f4ff"
+        },
+        {
+          "index": 4,
+          "width": 2304,
+          "height": 3744,
+          "differentPixels": 0,
+          "sha256": "2da88a83d3a6b291698560201162c3a5c66ad51022fc4dfd776b4e3d9a61b46e"
+        }
+      ]
+    },
+    {
+      "version": "height",
+      "rgbaDifferentPixels": 0,
+      "source": "art-source/map-integration/previews/map06-height-v1/review/environment.png",
+      "sourceRgbaSha256": "f8c954c05e3bd9965bf53c0e1f7e0ad7dbebfcc11bb10672941fecb7af0ae9c8",
+      "strips": [
+        {
+          "index": 0,
+          "width": 4032,
+          "height": 3744,
+          "differentPixels": 0,
+          "sha256": "a6af4e4ffca520557cf799b0f945b5c38b34673a0b0b3342b2ea295bd0a97bcb"
+        },
+        {
+          "index": 1,
+          "width": 4032,
+          "height": 3744,
+          "differentPixels": 0,
+          "sha256": "05082cf3e8e30abb0184edf0ac500db864aadae7fbbb80490591b790d34d6fd4"
+        },
+        {
+          "index": 2,
+          "width": 4032,
+          "height": 3744,
+          "differentPixels": 0,
+          "sha256": "e40cb154155ca4eb76ce6c8e3ccd4980f6eb639b0e7fe4482f026a7c8c347a3f"
+        },
+        {
+          "index": 3,
+          "width": 4032,
+          "height": 3744,
+          "differentPixels": 0,
+          "sha256": "faa254b57f135309628ee0a0160306e40e783eb3442bb5717c6f4087cff1c407"
+        },
+        {
+          "index": 4,
+          "width": 2304,
+          "height": 3744,
+          "differentPixels": 0,
+          "sha256": "c2ea9276769931ba986fd457b8d6c751fa78f17b4e6d2cfbfee518fb7ca94f7e"
+        }
+      ]
+    }
+  ],
+  "editMode": {
+    "jobId": "fb3c183b20f84b7ebf0af0cfc8425bf7",
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "durationSeconds": 4.644197,
+    "resultState": "Passed"
+  },
+  "preservation": {
+    "status": "PASS",
+    "baselineFileCount": 6556,
+    "unchangedCount": 6550,
+    "allowedChanges": [
+      "art-source/map-integration/exports/xich-nham-coc/assembly.json",
+      "art-source/map-integration/exports/xich-nham-coc/physics.json",
+      "art-source/map-integration/export_map06.py",
+      ".githooks/large-file-allowlist.txt",
+      "apps/client-unity/Assets/Gameplay/Editor/MapArtwork/Map06ReviewSaveGuard.cs",
+      "art-source/map-integration/exports/xich-nham-coc/height-audit.json"
+    ],
+    "unexpectedChanges": [],
+    "newFileCount": 168,
+    "head": "f5050d06c2fb0d0bfa5f1dd1ddad333c6de981d9",
+    "indexEmpty": true,
+    "fontsLockAndMap01To05ByteExact": true,
+    "finalRecheck": "PASS",
+    "allBaselineExceptSixScopedDraftsByteExact": true
+  },
+  "rawEvidenceDirectory": "/tmp/huyen-lo-map06-review",
+  "guidMeta": {
+    "tool": "check_unity_project",
+    "schema": 1,
+    "root": "/Users/mac/Documents/STUDENT/GameUnity/rpg-online/apps/client-unity",
+    "files_checked": 3421,
+    "error_count": 0,
+    "warning_count": 0,
+    "errors": [],
+    "warnings": [],
+    "truncated": false
+  },
+  "documentationLinks": {
+    "checked": 764,
+    "brokenAnchors": 0,
+    "missingFiles": 0
+  },
+  "physics": {
+    "sourceSolids": 27,
+    "mergedSolids": 11,
+    "oneWaySourceSpans": 48,
+    "rawSurfaces": 75,
+    "uniqueAuditSurfaces": 72,
+    "sameHeightSeamFix": true,
+    "coverageUnchanged": true
+  },
+  "technicalValidation": "PASS",
+  "playMode": {
+    "jobId": "095400b0f6124980a0b66153258ffa36",
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "durationSeconds": 244.8323128,
+    "resultState": "Passed"
+  },
+  "handoff": {
+    "scene": "Assets/Gameplay/Scenes/Review/Map06HeightPreviewV1.unity",
+    "playing": true,
+    "paused": false,
+    "scale": 1.0,
+    "overlay": false,
+    "enabled": true,
+    "focused": false,
+    "actionMapEnabled": false,
+    "moveCacheCorrect": true,
+    "position": "(307.33, 8.26)",
+    "grounded": true,
+    "errors": 0,
+    "warnings": 0,
+    "logs": 0,
+    "fontGuard": false,
+    "background": false,
+    "physicalKeyboardReview": "USER_CONFIRMED_MOVEMENT_AND_JUMP_AFTER_CLICK_GAME_VIEW",
+    "userConfirmation": "Đã click, di chuyển/nhảy được"
+  },
+  "runtimeTraversal": [
+    {
+      "route": "lower_canyon",
+      "continuousForwardReturn": true,
+      "forwardJumps": 5,
+      "returnJumps": 4,
+      "airJumps": 0
+    },
+    {
+      "route": "OV_A_upper",
+      "continuousForwardReturn": true,
+      "forwardJumps": 3,
+      "returnJumps": 4,
+      "airJumps": 0
+    },
+    {
+      "route": "OV_B_upper",
+      "continuousForwardReturn": true,
+      "forwardJumps": 6,
+      "returnJumps": 6,
+      "airJumps": 0
+    },
+    {
+      "route": "OV_C_upper",
+      "continuousForwardReturn": true,
+      "forwardJumps": 4,
+      "returnJumps": 0,
+      "airJumps": 0
+    }
+  ],
+  "jumpEnvelopePx": {
+    "short40ms": 179.3548,
+    "twoBeatHold": 276.1843
+  },
+  "lowCorridorNoJumps": true,
+  "rawResultSha256": {
+    "play-final-result.json": "0471601603c0e41eea52555bb8479e68a77758dc750c80cabd99905849474075",
+    "edit-final-result.json": "f4ceb9df15129cce239171bdf7cd75f85ce194115a8567d442434d186c2c47f7",
+    "pixel-parity.json": "e0f07aa10d77a423253501c43cbf13212858a25249947e00d9d9efaeb3fb1ca4",
+    "preservation.json": "9d183bdeaed24e81a03fab726e69c06a913ba990afabd946607bd67adf7c64b5"
+  }
+}

@@ -7,14 +7,13 @@ on 2026-12-07. This is local Unity integration approval, not online/production
 completion. Map02 Height V1 is now `thanh-truc-vien-approved-v2` and is integrated
 into CombatArena and was explicitly user-approved on2026-12-07. Map03 Height V1 is now `suong-hoa-nguyen-approved-v2` and its 25 original
 gameplay actors are approved in CombatArena. Map04 `truc-anh-lam-approved-v2`,
-its24 original actors and Q11 prop were user-approved on2026-12-09. Maps05–08
-retain their existing sources except Map05: the user approved exact Height V2 on
+its24 original actors and Q11 prop were user-approved on2026-12-09. For Map05, the user approved exact Height V2 on
 2026-12-10. `bach-van-nhai-approved-v2` is selected for Map05 in CombatArena,
 with all25 existing actors and real spatial policies; gameplay was explicitly
 user-approved on 2026-12-10: **GAMEPLAY_APPROVED**. Final full-suite validation passed116/116 (all115 previous cases plus the
 evasion case); local Map05 integration is complete. See [Map05 gameplay integration](MAP05_GAMEPLAY.md).
 [Height V1](MAP05_REVIEW.md) and [Height V2 review evidence](previews/map05-height-v2/README.md)
-remain unchanged historical records. Map06–08 retain their existing NSO sources.
+remain unchanged historical records. Map06 Height V1 artwork/height/physics was user-approved on2026-12-11 and promoted exactly to `xich-nham-coc-approved-v2`; CombatArena gameplay was directly user-approved on2026-12-11: **GAMEPLAY_APPROVED**. See [Map06 gameplay](MAP06_GAMEPLAY.md) and [checkpoint](MAP06_CHECKPOINT.md). Map07 retains its existing NSO source; no Map07/08 artwork work is authorized in this scope.
 
 The phase sections below preserve workflow history. Their review-only scenes
 and export provenance are not additional production maps. Current production
@@ -33,7 +32,7 @@ the baseline and 58/58 on Map01. The unchanged inventory preview testcase also
 reproduced a phase-sensitive standalone failure on both; the user-approved
 exception does not modify or suppress tests.
 
-This tooling is separate from the locked approved packages. Map01–04 are selected in the production `zones` list. The Map01 adapter executes the
+This tooling is separate from the locked approved packages. Map01–06 are selected in the production `zones` list. The Map01 adapter executes the
 existing `van-khe-thon/build.render()` in
 memory and traces the actual Pillow operation graph. It does not maintain a
 second layout or read a panorama as an image source.
