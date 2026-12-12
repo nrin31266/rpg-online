@@ -151,6 +151,11 @@ namespace HuyenLo.Probes.UI
         private bool trackerExpanded = true;
         private Button utilDevBtn;
         private TMP_Text mapInfoTitleText;
+        private Image questTrackerCardBg;
+        private Image questTrackerIcon;
+        private Image questTrackerAccent;
+        private float questTrackerAttentionUntil;
+        private QuestState lastTrackerState = QuestState.Locked;
 
         public bool IsTrackerExpanded => trackerExpanded;
         public bool IsMapInfoVisible => mapInfoVisible;
@@ -195,7 +200,38 @@ namespace HuyenLo.Probes.UI
                 }
             }
             if (questTrackerTitleText != null)
-                questTrackerTitleText.text = "<color=#F6D57A>Nhiệm vụ [Q]</color>";
+                questTrackerTitleText.text = "<color=#FFE27A>Nhiệm vụ [Q]</color>";
+            if (questTrackerRoot != null)
+            {
+                if (questTrackerCardBg == null) questTrackerCardBg = questTrackerRoot.GetComponent<Image>();
+                if (questTrackerIcon == null)
+                {
+                    var qIconTf = questTrackerRoot.transform.Find("Hdr/QIcon");
+                    if (qIconTf != null) questTrackerIcon = qIconTf.GetComponent<Image>();
+                }
+                if (questTrackerAccent == null)
+                {
+                    var existing = questTrackerRoot.transform.Find("QuestAccentBar");
+                    if (existing != null)
+                    {
+                        questTrackerAccent = existing.GetComponent<Image>();
+                    }
+                    else
+                    {
+                        var barRt = ArenaUiStyle.CreateRect("QuestAccentBar", questTrackerRoot.transform);
+                        var barLe = barRt.gameObject.AddComponent<LayoutElement>();
+                        barLe.ignoreLayout = true;
+                        barRt.anchorMin = new Vector2(0f, 0f);
+                        barRt.anchorMax = new Vector2(0f, 1f);
+                        barRt.pivot = new Vector2(0f, 0.5f);
+                        barRt.anchoredPosition = new Vector2(2f, 0f);
+                        barRt.sizeDelta = new Vector2(3f, -8f);
+                        questTrackerAccent = barRt.gameObject.AddComponent<Image>();
+                        questTrackerAccent.raycastTarget = false;
+                        questTrackerAccent.color = new Color(1.0f, 0.88f, 0.48f, 0.72f);
+                    }
+                }
+            }
             if (questTrackerBodyText != null)
             {
                 questTrackerBodyText.richText = true;
@@ -321,7 +357,7 @@ namespace HuyenLo.Probes.UI
             icon.rectTransform.anchoredPosition = new Vector2(0f, -5f);
             icon.rectTransform.sizeDelta = new Vector2(19f, 19f);
 
-            huntLabel = ArenaUiStyle.CreateText("Label", huntRect, theme, "Auto", 10.5f,
+            huntLabel = ArenaUiStyle.CreateText("Label", huntRect, theme, "Auto [G]", 9.8f,
                 ArenaUiStyle.TextGold, TextAlignmentOptions.Center, bold: true, outlined: true);
             huntLabel.rectTransform.anchorMin = new Vector2(0f, 0f);
             huntLabel.rectTransform.anchorMax = new Vector2(1f, 0f);
@@ -502,7 +538,7 @@ namespace HuyenLo.Probes.UI
                 bool huntingNow = playerInput.Hunting;
                 if (lastHunting != huntingNow)
                 {
-                    huntLabel.text = huntingNow ? "Dừng" : "Auto";
+                    huntLabel.text = huntingNow ? "Dừng [G]" : "Auto [G]";
                     huntLabel.color = huntingNow ? ArenaUiStyle.TextGreen : ArenaUiStyle.TextGold;
                     if (huntButtonBg != null)
                         huntButtonBg.color = huntingNow ? new Color(0.56f, 0.96f, 0.68f, 1f) : Color.white;
@@ -549,6 +585,7 @@ namespace HuyenLo.Probes.UI
             }
             RefreshPractice(combat);
             RefreshPlayerCluster(combat, econ);
+            AnimateQuestTrackerAttention();
             RefreshTargetFrame(combat, theme);
             RefreshQuestTrackerLive(combat);
             RefreshSkillBar(combat, theme);
@@ -654,12 +691,68 @@ namespace HuyenLo.Probes.UI
 
             var qs = router.QuestSession;
             if (qs == null) return;
+            var qState = qs.GetPriorityQuestState();
+            if (questTrackerIcon != null && router.Theme != null)
+            {
+                Sprite desired = qState == QuestState.ReadyToTurnIn && router.Theme.questReady != null
+                    ? router.Theme.questReady
+                    : router.Theme.questAvailable;
+                if (desired != null && questTrackerIcon.sprite != desired)
+                    questTrackerIcon.sprite = desired;
+            }
             string body = qs.GetHudTrackerBody();
-            if (lastTrackerBody != body)
+            if (lastTrackerBody != body || lastTrackerState != qState)
             {
                 lastTrackerBody = body;
+                lastTrackerState = qState;
                 questTrackerBodyText.text = body;
+                questTrackerAttentionUntil = Time.unscaledTime + 1.4f;
                 ResizeQuestTrackerCard();
+            }
+        }
+
+        private void AnimateQuestTrackerAttention()
+        {
+            if (questTrackerRoot == null || !questTrackerRoot.activeInHierarchy) return;
+            float t = Time.unscaledTime;
+            bool flash = t < questTrackerAttentionUntil;
+            float wave = 0.5f + 0.5f * Mathf.Sin(t * (flash ? 8.0f : 3.2f));
+            bool readyOrAvail = lastTrackerState == QuestState.ReadyToTurnIn || lastTrackerState == QuestState.Available;
+
+            if (questTrackerIcon != null)
+            {
+                float amp = flash ? 0.14f : (readyOrAvail ? 0.09f : 0.04f);
+                float s = 1f + amp * wave;
+                questTrackerIcon.rectTransform.localScale = new Vector3(s, s, 1f);
+                questTrackerIcon.color = readyOrAvail
+                    ? Color.Lerp(new Color(0.88f, 0.90f, 0.84f, 1f), Color.white, wave)
+                    : Color.white;
+            }
+
+            if (questTrackerAccent != null)
+            {
+                Color c = lastTrackerState switch
+                {
+                    QuestState.ReadyToTurnIn => Color.Lerp(new Color(0.32f, 0.78f, 0.48f, 0.52f), new Color(0.55f, 0.96f, 0.68f, 0.96f), wave),
+                    QuestState.Available => Color.Lerp(new Color(0.35f, 0.70f, 0.88f, 0.48f), new Color(0.58f, 0.90f, 1.00f, 0.94f), wave),
+                    QuestState.InProgress => Color.Lerp(new Color(0.76f, 0.62f, 0.30f, 0.36f), new Color(1.00f, 0.89f, 0.48f, 0.82f), wave),
+                    _ => new Color(0.55f, 0.55f, 0.55f, 0.25f)
+                };
+                if (flash) c.a = Mathf.Max(c.a, 0.92f);
+                questTrackerAccent.color = c;
+            }
+
+            if (questTrackerCardBg != null)
+            {
+                if (flash)
+                {
+                    float remain = Mathf.Clamp01((questTrackerAttentionUntil - t) / 1.4f);
+                    questTrackerCardBg.color = Color.Lerp(Color.white, new Color(1.00f, 0.94f, 0.78f, 1f), remain * 0.45f);
+                }
+                else if (questTrackerCardBg.color != Color.white)
+                {
+                    questTrackerCardBg.color = Color.white;
+                }
             }
         }
 

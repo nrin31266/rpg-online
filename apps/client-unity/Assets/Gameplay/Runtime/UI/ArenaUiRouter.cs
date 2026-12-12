@@ -352,7 +352,7 @@ namespace HuyenLo.Probes.UI
         {
             if (IsStartMenuOpen)
             {
-                if (EventSystem.current != null) EventSystem.current.sendNavigationEvents = true;
+                if (EventSystem.current != null) EventSystem.current.sendNavigationEvents = false;
                 return;
             }
             UpdateToast();
@@ -1542,27 +1542,17 @@ namespace HuyenLo.Probes.UI
                 return $"<b><color=#FFB4AA>{raw}</color></b>";
 
             if (category == ToastCategory.Zone && raw.StartsWith("Đã tới: ", StringComparison.Ordinal))
-                return $"Đã tới: <b><color=#E6F7FF>{raw.Substring("Đã tới: ".Length)}</color></b>";
+                return $"Đã tới: <b><color=#8CE2FF>{raw.Substring("Đã tới: ".Length)}</color></b>";
 
             if (raw.StartsWith("[DEV]", StringComparison.Ordinal))
-                return $"<b><color=#A8D8FF>[DEV]</color></b>{raw.Substring(5)}";
+                return $"<b><color=#8CE2FF>[DEV]</color></b>" + ArenaUiStyle.HighlightForDarkPanel(raw.Substring(5));
 
-            // Highlight quest ID tags like [Q1]..[Q12]
-            int qStart = raw.IndexOf("[Q", StringComparison.Ordinal);
-            if (qStart >= 0)
-            {
-                int qEnd = raw.IndexOf(']', qStart + 2);
-                if (qEnd > qStart && qEnd - qStart <= 4)
-                {
-                    string qTag = raw.Substring(qStart, qEnd - qStart + 1);
-                    return raw.Substring(0, qStart) + $"<b><color=#FFF0A6>{qTag}</color></b>" + raw.Substring(qEnd + 1);
-                }
-            }
-
-            if (category == ToastCategory.Loot || category == ToastCategory.Progression)
+            string highlighted = ArenaUiStyle.HighlightForDarkPanel(raw);
+            if ((category == ToastCategory.Loot || category == ToastCategory.Progression) &&
+                string.Equals(highlighted, raw, StringComparison.Ordinal))
                 return $"<b>{raw}</b>";
 
-            return raw;
+            return highlighted;
         }
 
         private static bool ContainsMergedFragment(string joined, string fragment)
