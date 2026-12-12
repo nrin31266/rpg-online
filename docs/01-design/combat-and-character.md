@@ -1,5 +1,7 @@
 # Huyền Lộ — Combat & Character
 
+**Demo offline.** Nút **Auto** đặt ở góc phải dưới ngay phía trên nút **Đánh [E]** để đồng bộ cụm thao tác chiến đấu; khi chưa bật sẽ mở Thiên Biến Lệnh, khi đang chạy sẽ chuyển sang nút **Dừng**. Chọn loài hoặc đánh tất cả mục tiêu thường trong bản đồ bằng chiêu đang chọn — **Auto không bao giờ nhắm vào Thủ lĩnh (Boss)** ngay cả khi chọn đánh tất cả hoặc đang đứng ở Cổ Ấn Cấm Địa. Nhân vật chuyển tới mặt đỡ cạnh mục tiêu, đánh, chờ đồ chạm đất và nhặt đồ của mình trong vòng 3,5 m trước khi đi tiếp (nhấn di chuyển/nhảy bằng tay sẽ nhường tạm thời rồi Auto chạy tiếp khi thả). Bật vòng kiểm tra trong Thiên Biến Lệnh. Mọi thao tác UI khác (mở túi, bảng đồ, đổi chiêu, bấm Đánh/Esc/số, v.v.) vẫn dùng bình thường và **không** cắt Auto; Auto chỉ dừng khi bấm nút Dừng, đổi bản đồ, kiệt sức hoặc vào Luận Võ Đài Q9 ([luật riêng](quests-and-narrative.md#q9-chi-tiet)). [T] vẫn là tự đánh áp sát thông thường.
+
 Các số gắn BASELINE/TUNABLE là mốc thử, cần kiểm và hiệu chỉnh khi chơi thật.
 
 **Cách chơi:** chọn kỹ năng rồi bấm thực hiện để ra một đòn. Sau nhập phái, chiến đấu bằng kỹ năng có tiêu hao Linh lực. [Trang bị và kinh tế](items-and-economy.md) giải thích thức ăn/bình hồi phục; [Thế giới](world-and-content.md) giải thích quái, Boss và địa hình.

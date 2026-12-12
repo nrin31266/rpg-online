@@ -37,13 +37,13 @@ namespace HuyenLo.MapArtwork.Editor
                 for(int pass=0;pass<2;pass++)
                 {
                     GameplayMapAuthoring.ReplaceConfiguredZone(s,ArenaMockZoneManager.TrucAnhLamZoneId);
-                    if(z.mapRoot!=root||z.mobs.Length!=24||!views.SequenceEqual(z.mobs.Select(m=>m.view))||!definitions.SequenceEqual(z.mobs.Select(m=>m.view.Definition))||!levels.SequenceEqual(z.mobs.Select(m=>m.level))||!groups.SequenceEqual(z.mobs.Select(m=>m.spawnGroup)))throw new InvalidOperationException("Actor/root identity changed");
+                    if(z.mapRoot!=root||z.mobs.Length!=78||!views.SequenceEqual(z.mobs.Select(m=>m.view))||!definitions.SequenceEqual(z.mobs.Select(m=>m.view.Definition))||!levels.SequenceEqual(z.mobs.Select(m=>m.level))||!groups.SequenceEqual(z.mobs.Select(m=>m.spawnGroup)))throw new InvalidOperationException("Actor/root identity changed");
                     for(int i=0;i<others.Length;i++)if(signatures[i]!=Signature(others[i].mapRoot)+Signature(others[i].spawnRoot))throw new InvalidOperationException("Other map changed: "+others[i].zoneId);
                     for(int i=0;i<cameras.Length;i++)if(cameraSignatures[i]!=Signature(cameras[i]))throw new InvalidOperationException("Shared camera changed");
                     if(!policy.SequenceEqual(world.Anchors.Select(a=>a.id+"/"+a.kind+"/"+a.requiredLevel+"/"+a.requiredQuestId+"/"+a.destinationZoneId)))throw new InvalidOperationException("Portal policy changed");
                     if(root.GetComponentsInChildren<Collider2D>(true).Length<80||root.GetComponentsInChildren<MapPhysicsReviewRig>(true).Length!=0)throw new InvalidOperationException("Unexpected physics/review fixture");
                 }
-                return "PASS: two isolated replacements; 24 real actor identities, all other zones and cameras preserved";
+                return "PASS: two isolated replacements; 78 real actor identities, all other zones and cameras preserved";
             }
             finally{EditorSceneManager.ClosePreviewScene(s);}
         }

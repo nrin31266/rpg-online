@@ -36,7 +36,22 @@ namespace HuyenLo.Probes
         private float facingHoldTime;
         private float currentOffsetX;
         private float offsetVelocity;
+        private float authoredOffsetY, authoredScreenY, authoredDeadZone;
         private float baseOffsetY;
+        private float dropLookAhead;
+
+        public void FrameZone(bool gameplay, bool verticalDescent)
+        {
+            // Cinemachine screen Y is positive DOWN. A negative value cancelled
+            // most of the upward world offset and left the feet near mid-screen.
+            if (composer == null) InitializeComposer();
+            var composition = composer.Composition;
+            composition.ScreenPosition.y = gameplay ? .12f : authoredScreenY;
+            composer.Composition = composition;
+            verticalDeadZoneSize = gameplay ? .055f : authoredDeadZone;
+            baseOffsetY = gameplay ? (verticalDescent ? 1.25f : 1.9f) : authoredOffsetY;
+            dropLookAhead = gameplay ? (verticalDescent ? 1.75f : 1.45f) : verticalDownLookAhead;
+        }
         private float currentOffsetY;
         private float offsetVelocityY;
         private float shakeAmplitude;
@@ -95,12 +110,19 @@ namespace HuyenLo.Probes
 
         private void Awake()
         {
+            if (composer == null) InitializeComposer();
+        }
+
+        private void InitializeComposer()
+        {
             composer = GetComponent<CinemachinePositionComposer>();
             virtualCamera = GetComponent<CinemachineCamera>();
             if (composer != null)
             {
-                baseOffsetY = composer.TargetOffset.y;
-                verticalDeadZoneSize = composer.Composition.EffectiveDeadZoneSize.y;
+                authoredOffsetY = baseOffsetY = composer.TargetOffset.y;
+                dropLookAhead = verticalDownLookAhead;
+                authoredScreenY = composer.Composition.ScreenPosition.y;
+                authoredDeadZone = verticalDeadZoneSize = composer.Composition.EffectiveDeadZoneSize.y;
             }
         }
 
@@ -183,7 +205,7 @@ namespace HuyenLo.Probes
             if (vy > verticalVelocityThreshold)
                 return Mathf.Clamp01((vy - verticalVelocityThreshold) / denom) * verticalUpLookAhead;
             if (vy < -verticalVelocityThreshold)
-                return -Mathf.Clamp01((-vy - verticalVelocityThreshold) / denom) * verticalDownLookAhead;
+                return -Mathf.Clamp01((-vy - verticalVelocityThreshold) / denom) * dropLookAhead;
             return 0f;
         }
 

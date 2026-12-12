@@ -20,7 +20,7 @@ Mở [CombatArena.unity](../../apps/client-unity/Assets/Gameplay/Scenes/CombatAr
 | `↑` / `W` / `Space` | Nhảy 2 nhịp | Nhấn ngắn bật nhịp 1; giữ tiếp qua ngưỡng hoặc bấm lại trên không để nối nhịp 2 theo kiểu NSO |
 | `↓` / `S` | Lặn nhanh xuống đáy nước | Khi đang chạy trên mặt nước bấm xuống sẽ chìm nhanh xuống đáy; đứng yên `0.18 s` cũng tự chìm |
 | `E` / `Enter` | Tương tác / Tấn công | Trong world ưu tiên tương tác NPC đang focus (chỉ mở/đóng menu tại NPC, không lỡ tay submit lựa chọn); nếu focus quái thì đánh skill đang chọn |
-| `1` | Xác nhận / Menu nhanh | Khi có modal: xác nhận action chính; khi ngoài world: bật Quick Menu gọn (`Nhiệm vụ [Q]`, `Hành trình [J]`, `Khu vực [M]`, Cài đặt) |
+| `1` | Xác nhận / Menu nhanh | Khi có modal: xác nhận action chính; khi ngoài world: bật Quick Menu gọn (`Nhiệm vụ [Q]`, `Hành trình [J]`, `Bản đồ [M]`, Cài đặt) |
 | `2` / `Esc` | Lùi / Đóng tất cả | `2` đóng một tầng modal / popup; `Esc` đóng hết mọi modal đang mở |
 | `3` / `4` / `5` | Chọn & tung chiêu | Skill 1 / Skill 2 / Skill 3 của phái hiện tại |
 | `6` / `7` / `R` | Tiêu hao nhanh | Hồi Nguyên Dịch (HP), Tụ Linh Dịch (MP), Thức ăn (`food_*`) |

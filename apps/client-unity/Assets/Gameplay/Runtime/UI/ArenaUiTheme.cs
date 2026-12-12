@@ -102,6 +102,8 @@ namespace HuyenLo.Probes.UI
         public Sprite pending;
         [Header("Utilities & Status")]
         public Sprite mapInfoIcon;
+        public Sprite worldMapSprite;
+        public Sprite startMenuBackdrop;
         public Sprite chatIcon;
         public Sprite trackerPinOn;
         public Sprite trackerPinOff;

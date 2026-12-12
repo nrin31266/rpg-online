@@ -307,7 +307,7 @@ namespace HuyenLo.Gameplay.Domain
         {
             if (isDead)
             {
-                reason = "Nhân vật đã gục, không thể học bí kíp.";
+                reason = "Nhân vật đang kiệt sức, không thể học bí kíp.";
                 return false;
             }
             if (playerClass == 0)

@@ -87,6 +87,8 @@ MonoBehaviour:
   questBound: {fileID: 21300000, guid: a51f5cf29a2f614f7b47c5cf249d78c9, type: 3}
   pending: {fileID: 21300000, guid: a1bde2b338956f50d8a795be02a99206, type: 3}
   mapInfoIcon: {fileID: 21300000, guid: 97fc287a3a4d8b446aa4cfd1a2ccecfc, type: 3}
+  worldMapSprite: {fileID: 21300000, guid: 733153112cd4bde65ba6ea55068805ab, type: 3}
+  startMenuBackdrop: {fileID: 21300000, guid: b414924cddcf70e4f9015e81a8bead3f, type: 3}
   chatIcon: {fileID: 21300000, guid: 754a334794e2715f688644656db7e240, type: 3}
   trackerPinOn: {fileID: 21300000, guid: 8b60d342515bb84bea09417281e80f10, type: 3}
   trackerPinOff: {fileID: 21300000, guid: f4f47b2787c896fe3acc84e8070a7ce5, type: 3}

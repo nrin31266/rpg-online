@@ -121,6 +121,10 @@ namespace HuyenLo.Probes.UI
         private string lastInteractableId;
         private bool lastInteractableInRange;
         private bool lastInteractablePinned;
+        private string lastRemotePlayerId;
+        private int lastRemotePlayerHp = -1;
+        private bool lastRemotePlayerInRange;
+        private bool lastRemotePlayerPinned;
         private int lastTrackerLevel = -1, lastTrackerClass = -1;
         private bool trackerDirty = true;
         private string lastTrackerBody;
@@ -157,6 +161,8 @@ namespace HuyenLo.Probes.UI
             if (quickHp?.button != null) quickHp.button.transform.parent.gameObject.SetActive(visible);
             if (selectedSkillPillText != null) selectedSkillPillText.transform.parent.gameObject.SetActive(visible);
             if (feedbackText != null) feedbackText.gameObject.SetActive(visible);
+            if (huntButton != null) huntButton.gameObject.SetActive(visible);
+            if (autoStatusPill != null && !visible) autoStatusPill.SetActive(false);
         }
 
 
@@ -248,6 +254,134 @@ namespace HuyenLo.Probes.UI
             }
         }
 
+        private ArenaTravelChart miniMap, lootCircle;
+        private GameObject localMapFrame;
+        private TMP_Text miniMapTitle;
+        private Button huntButton;
+        private Image huntButtonBg;
+        private TMP_Text huntLabel;
+        private GameObject autoStatusPill;
+        private TMP_Text autoStatusText;
+        private string lastHuntSpecies, lastMiniMapZone;
+        private bool lastHunting, lastHuntPillActive, lastHuntLinhActive;
+        public bool MiniMapVisible => localMapFrame != null && localMapFrame.activeSelf;
+        public void ToggleMiniMap()
+        {
+            if (localMapFrame != null) localMapFrame.SetActive(!MiniMapVisible);
+        }
+
+        private void BuildTravelControls()
+        {
+            if (miniMap != null || playerInput == null) return;
+            var theme = router.Theme;
+            var dock = utilSettingsBtn.transform.parent as RectTransform;
+            var map = Instantiate(utilChatBtn, dock);
+            map.name = "UtilMap";
+            map.transform.SetSiblingIndex(utilChatBtn.transform.GetSiblingIndex());
+            map.transform.Find("Icon").GetComponent<Image>().sprite = theme.mapInfoIcon;
+            map.GetComponentInChildren<TMP_Text>(true).text = "M";
+            map.onClick = new Button.ButtonClickedEvent();
+            map.onClick.AddListener(() => router.OpenUtility(UtilityPopoverKind.Atlas));
+            float width = dock.childCount * 34 + (dock.childCount - 1) * dock.GetComponent<HorizontalLayoutGroup>().spacing;
+            dock.sizeDelta = new Vector2(width, 34);
+            if (dock.TryGetComponent<LayoutElement>(out var layout))
+                layout.minWidth = layout.preferredWidth = width;
+
+            // Keep SelectedSkillPill aligned above the 3 skill slots, leaving room on the right for AutoHunt above ExecuteBtn.
+            if (selectedSkillPillText != null && selectedSkillPillText.transform.parent is RectTransform skillPillRt)
+            {
+                skillPillRt.anchorMin = skillPillRt.anchorMax = new Vector2(1f, 0f);
+                skillPillRt.pivot = new Vector2(1f, 0f);
+                skillPillRt.anchoredPosition = new Vector2(-78f, 78f);
+                skillPillRt.sizeDelta = new Vector2(240f, 22f);
+            }
+
+            var huntBg = ArenaUiStyle.CreateSlicedImage("AutoHunt", transform,
+                theme.hudActionSquare != null ? theme.hudActionSquare : theme.hudUtilBtn, 1.0f);
+            var huntRect = huntBg.rectTransform;
+            huntRect.anchorMin = huntRect.anchorMax = new Vector2(1f, 0f);
+            huntRect.pivot = new Vector2(1f, 0f);
+            huntRect.anchoredPosition = new Vector2(-14f, 78f);
+            huntRect.sizeDelta = new Vector2(58f, 44f);
+            huntButton = huntBg.gameObject.AddComponent<Button>();
+            huntButton.targetGraphic = huntBg;
+            huntButtonBg = huntBg;
+            huntButton.onClick.AddListener(() =>
+            {
+                if (playerInput.Hunting) playerInput.StopHunt();
+                else router.OpenUtility(UtilityPopoverKind.Hunt);
+            });
+
+            var icon = ArenaUiStyle.CreateRect("Swords", huntRect).gameObject.AddComponent<Image>();
+            icon.sprite = theme.utilAuto;
+            icon.preserveAspect = true;
+            icon.raycastTarget = false;
+            icon.rectTransform.anchorMin = icon.rectTransform.anchorMax = new Vector2(0.5f, 1f);
+            icon.rectTransform.pivot = new Vector2(0.5f, 1f);
+            icon.rectTransform.anchoredPosition = new Vector2(0f, -5f);
+            icon.rectTransform.sizeDelta = new Vector2(19f, 19f);
+
+            huntLabel = ArenaUiStyle.CreateText("Label", huntRect, theme, "Auto", 10.5f,
+                ArenaUiStyle.TextGold, TextAlignmentOptions.Center, bold: true, outlined: true);
+            huntLabel.rectTransform.anchorMin = new Vector2(0f, 0f);
+            huntLabel.rectTransform.anchorMax = new Vector2(1f, 0f);
+            huntLabel.rectTransform.pivot = new Vector2(0.5f, 0f);
+            huntLabel.rectTransform.anchoredPosition = new Vector2(0f, 3f);
+            huntLabel.rectTransform.sizeDelta = new Vector2(-4f, 15f);
+
+            var statusPill = ArenaUiStyle.CreateSlicedImage("AutoStatusPill", transform, theme.hudPillBg, 1.0f);
+            statusPill.raycastTarget = false;
+            statusPill.rectTransform.anchorMin = statusPill.rectTransform.anchorMax = new Vector2(1f, 0f);
+            statusPill.rectTransform.pivot = new Vector2(1f, 0f);
+            statusPill.rectTransform.anchoredPosition = new Vector2(-14f, 126f);
+            statusPill.rectTransform.sizeDelta = new Vector2(176f, 20f);
+            autoStatusText = ArenaUiStyle.CreateText("Label", statusPill.transform, theme, "Đang Auto", 10.5f,
+                ArenaUiStyle.TextGreen, TextAlignmentOptions.Center, bold: true, outlined: true);
+            ArenaUiStyle.Stretch(autoStatusText.rectTransform, 6f, 2f, 6f, 2f);
+            autoStatusPill = statusPill.gameObject;
+            autoStatusPill.SetActive(false);
+
+            var mapFrameBg = ArenaUiStyle.CreateSlicedImage("LocalMapFrame", transform,
+                theme.hudPillBg != null ? theme.hudPillBg : theme.hudUtilBtn, 1.0f);
+            mapFrameBg.color = new Color(0.08f, 0.11f, 0.14f, 0.92f);
+            mapFrameBg.raycastTarget = false;
+            var frameRt = mapFrameBg.rectTransform;
+            frameRt.anchorMin = frameRt.anchorMax = Vector2.up;
+            frameRt.anchoredPosition = new Vector2(142f, -155f);
+            frameRt.sizeDelta = new Vector2(256f, 96f);
+            localMapFrame = mapFrameBg.gameObject;
+
+            miniMapTitle = ArenaUiStyle.CreateText("MiniMapTitle", frameRt, theme, "Bản đồ", 9.8f,
+                ArenaUiStyle.TextGold, TextAlignmentOptions.Left, bold: true, outlined: true);
+            miniMapTitle.raycastTarget = false;
+            miniMapTitle.rectTransform.anchorMin = new Vector2(0f, 1f);
+            miniMapTitle.rectTransform.anchorMax = new Vector2(1f, 1f);
+            miniMapTitle.rectTransform.pivot = new Vector2(0.5f, 1f);
+            miniMapTitle.rectTransform.anchoredPosition = new Vector2(0f, -2f);
+            miniMapTitle.rectTransform.sizeDelta = new Vector2(-12f, 16f);
+
+            var miniHint = ArenaUiStyle.CreateText("MiniMapHint", frameRt, theme, "[M]", 9f,
+                ArenaUiStyle.TextMuted, TextAlignmentOptions.Right, bold: true, outlined: true);
+            miniHint.raycastTarget = false;
+            miniHint.rectTransform.anchorMin = new Vector2(1f, 1f);
+            miniHint.rectTransform.anchorMax = new Vector2(1f, 1f);
+            miniHint.rectTransform.pivot = new Vector2(1f, 1f);
+            miniHint.rectTransform.anchoredPosition = new Vector2(-6f, -2f);
+            miniHint.rectTransform.sizeDelta = new Vector2(36f, 16f);
+
+            var small = ArenaUiStyle.CreateRect("LocalMap", frameRt);
+            ArenaUiStyle.Stretch(small, 4f, 4f, 4f, 19f);
+            miniMap = small.gameObject.AddComponent<ArenaTravelChart>();
+            miniMap.Bind(router, ArenaTravelChart.Mode.Local);
+            localMapFrame.SetActive(false);
+            var overlay = ArenaUiStyle.CreateRect("AutoLootRange", transform);
+            overlay.SetAsFirstSibling();
+            ArenaUiStyle.Stretch(overlay);
+            lootCircle = overlay.gameObject.AddComponent<ArenaTravelChart>();
+            lootCircle.Bind(router, ArenaTravelChart.Mode.Radius);
+            overlay.gameObject.SetActive(false);
+        }
+
         private void SubscribeQuestSession()
         {
             var qs = router != null ? router.QuestSession : FindAnyObjectByType<QuestSession>();
@@ -275,6 +409,7 @@ namespace HuyenLo.Probes.UI
             EnsureDevDockButton();
             SubscribeQuestSession();
             playerInput = FindAnyObjectByType<BambooProbeInput>();
+            BuildTravelControls();
             if (mapInfoRoot != null)
             {
                 var titles = mapInfoRoot.GetComponentsInChildren<TMP_Text>(true);
@@ -347,6 +482,10 @@ namespace HuyenLo.Probes.UI
             lastPlayerClass = lastSelectedSkill = -1;
             lastHpCdTenths = lastMpCdTenths = lastFoodSecQuick = -1;
             lastOrdinaryCount = -1;
+            lastHuntSpecies = null;
+            lastHuntPillActive = false;
+            lastHuntLinhActive = false;
+            lastMiniMapZone = null;
             trackerDirty = true;
             RefreshDynamic();
         }
@@ -358,12 +497,147 @@ namespace HuyenLo.Probes.UI
             var econ = router.Economy;
             var theme = router.Theme;
 
+            if (huntLabel != null && playerInput != null)
+            {
+                bool huntingNow = playerInput.Hunting;
+                if (lastHunting != huntingNow)
+                {
+                    huntLabel.text = huntingNow ? "Dừng" : "Auto";
+                    huntLabel.color = huntingNow ? ArenaUiStyle.TextGreen : ArenaUiStyle.TextGold;
+                    if (huntButtonBg != null)
+                        huntButtonBg.color = huntingNow ? new Color(0.56f, 0.96f, 0.68f, 1f) : Color.white;
+                }
+                if (autoStatusPill != null)
+                {
+                    bool bottomShown = executeButton == null || executeButton.transform.parent.gameObject.activeSelf;
+                    bool showPill = huntingNow && bottomShown;
+                    if (autoStatusPill.activeSelf != showPill) autoStatusPill.SetActive(showPill);
+                    string curSpecies = playerInput.HuntSpecies ?? string.Empty;
+                    bool targetingLinh = showPill && playerInput.HuntLinhBienPriority &&
+                        combat.Focus >= 0 && combat.Mobs != null && combat.Focus < combat.Mobs.Length && combat.Mobs[combat.Focus].IsLinhBien;
+                    if (showPill && (!lastHuntPillActive || lastHuntSpecies != curSpecies || lastHuntLinhActive != targetingLinh))
+                    {
+                        lastHuntSpecies = curSpecies;
+                        lastHuntLinhActive = targetingLinh;
+                        string label = "Tất cả quái";
+                        if (!string.IsNullOrEmpty(lastHuntSpecies) && combat.Mobs != null)
+                        {
+                            for (int i = 0; i < combat.Mobs.Length; i++)
+                            {
+                                var def = combat.Mobs[i].view?.Definition;
+                                if (def != null && def.id == lastHuntSpecies) { label = def.displayName; break; }
+                            }
+                        }
+                        if (autoStatusText != null)
+                            autoStatusText.text = targetingLinh ? "Auto · Linh Biến" : $"Đang Auto · {label}";
+                    }
+                    lastHuntPillActive = showPill;
+                }
+                bool visible = huntingNow && playerInput.ShowPickupRadius;
+                if (lootCircle != null && lootCircle.gameObject.activeSelf != visible) lootCircle.gameObject.SetActive(visible);
+            }
+            if (miniMapTitle != null && MiniMapVisible)
+            {
+                if (cachedZoneManager == null) cachedZoneManager = router.Combat.GetComponent<ArenaMockZoneManager>();
+                string curZoneId = cachedZoneManager != null ? cachedZoneManager.CurrentZoneId : null;
+                if (!string.IsNullOrEmpty(curZoneId) && lastMiniMapZone != curZoneId)
+                {
+                    lastMiniMapZone = curZoneId;
+                    var z = cachedZoneManager.FindZone(curZoneId);
+                    miniMapTitle.text = z != null ? z.displayName : "Bản đồ nhỏ";
+                }
+            }
+            RefreshPractice(combat);
             RefreshPlayerCluster(combat, econ);
             RefreshTargetFrame(combat, theme);
             RefreshQuestTrackerLive(combat);
             RefreshSkillBar(combat, theme);
             RefreshQuickBar(econ);
+            SurvivalHints(combat, econ);
             if (mapInfoVisible) RefreshMapInfo(force: false);
+        }
+
+        private bool hpHintShown, mpHintShown, foodHintShown;
+        private float nextHint;
+
+        private void SurvivalHints(BambooProbeCombatSession combat, ArenaEconomySession economy)
+        {
+            if (economy == null || combat.InPractice || combat.PlayerHP <= 0 || router.QuestSession == null) return;
+            if (economy.FoodRemainingSeconds > 60) foodHintShown = false;
+            if (Time.unscaledTime < nextHint) return;
+            var quests = router.QuestSession.Machine;
+            bool potions = quests.IsQuestActive("Q5") || quests.IsQuestCompleted("Q5");
+            if (potions && !hpHintShown && cachedHpCount > 0 && combat.PlayerHP < .6f * combat.MaxHP)
+            {
+                hpHintShown = true;
+                router.ShowToast(true, "Khí huyết xuống thấp. Nhấn [6] để dùng bình HP.");
+            }
+            else if (potions && !mpHintShown && cachedMpCount > 0 && combat.PlayerMP < .5f * combat.MaxMP)
+            {
+                mpHintShown = true;
+                router.ShowToast(true, "Linh lực còn dưới một nửa. Nhấn [7] để dùng bình MP.");
+            }
+            else if (!foodHintShown && economy.FoodRemainingSeconds > 0 && economy.FoodRemainingSeconds <= 60)
+            {
+                foodHintShown = true;
+                router.ShowToast(true, "Thức ăn sắp hết hiệu lực. Khi hết, nhấn [R] để ăn tiếp.");
+            }
+            else return;
+            nextHint = Time.unscaledTime + 5;
+        }
+
+        private RectTransform practicePanel;
+        private TMP_Text practiceLabel;
+        private Button leave;
+        private BambooProbeCombatSession.PracticePhase lastPhase;
+        private int lastPracticeTime = -1;
+        private int lastPracticeAutoExit = -1;
+
+        private void RefreshPractice(BambooProbeCombatSession combat)
+        {
+            if (!combat.InPractice)
+            {
+                if (practicePanel != null) practicePanel.gameObject.SetActive(false);
+                lastPhase = BambooProbeCombatSession.PracticePhase.None;
+                lastPracticeAutoExit = -1;
+                return;
+            }
+            if (practicePanel == null)
+            {
+                var theme = router.Theme;
+                practicePanel = ArenaUiStyle.CreateSlicedImage("Practice", transform, theme.panel, 1f).rectTransform;
+                practicePanel.anchorMin = practicePanel.anchorMax = new Vector2(.5f, .81f);
+                practiceLabel = ArenaUiStyle.CreateText("Result", practicePanel, theme, "", 14.5f,
+                    ArenaUiStyle.TextGold, TextAlignmentOptions.Center, bold: true);
+                leave = ArenaUiStyle.CreateButton("Leave", practicePanel, theme, "Về thôn", 136, 38, 14,
+                    () => router.QuestSession.ExitPractice());
+                ((RectTransform)leave.transform).anchoredPosition = new Vector2(0, -25);
+            }
+            if (combat.Practice == BambooProbeCombatSession.PracticePhase.Lost && router.TopModal == ArenaModalKind.Death)
+            {
+                if (practicePanel.gameObject.activeSelf) practicePanel.gameObject.SetActive(false);
+                lastPhase = combat.Practice;
+                return;
+            }
+            int autoSec = combat.PracticeAutoExitSeconds;
+            if (lastPhase == combat.Practice && lastPracticeTime == combat.PracticeSeconds && lastPracticeAutoExit == autoSec && practicePanel.gameObject.activeSelf)
+                return;
+            lastPhase = combat.Practice;
+            lastPracticeTime = combat.PracticeSeconds;
+            lastPracticeAutoExit = autoSec;
+            practicePanel.gameObject.SetActive(true);
+            bool result = lastPhase >= BambooProbeCombatSession.PracticePhase.Won;
+            practicePanel.sizeDelta = result ? new Vector2(410, 114) : new Vector2(330, 44);
+            ArenaUiStyle.Stretch(practiceLabel.rectTransform, 8, result ? 52 : 6, 8, 6);
+            leave.gameObject.SetActive(result && lastPhase != BambooProbeCombatSession.PracticePhase.Lost);
+            practiceLabel.text = lastPhase switch
+            {
+                BambooProbeCombatSession.PracticePhase.Countdown => $"Chuẩn bị tỷ thí · {lastPracticeTime}s (di chuyển tự do)",
+                BambooProbeCombatSession.PracticePhase.Fighting => $"Luận Võ Đài · {lastPracticeTime}s · Esc rời trận",
+                BambooProbeCombatSession.PracticePhase.Won => $"Thắng trận! · Tự động về thôn sau {autoSec}s",
+                BambooProbeCombatSession.PracticePhase.Lost => $"Bạn đã kiệt sức · Tự động về thôn sau {autoSec}s",
+                _ => $"Hòa trận! · Tự động về thôn sau {autoSec}s"
+            };
         }
 
         private void RefreshQuestTrackerLive(BambooProbeCombatSession combat)
@@ -585,15 +859,21 @@ namespace HuyenLo.Probes.UI
             int npcIdx = !hasMob && router != null ? router.FocusedNpcIndex : -1;
             bool hasNpc = npcIdx >= 0 && router.Arena != null && router.Arena.Npcs != null && npcIdx < router.Arena.Npcs.Length;
 
-            long dropId = !hasMob && !hasNpc && router != null ? router.FocusedDropId : -1;
+            string remoteId = !hasMob && !hasNpc && router != null ? router.FocusedRemotePlayerId : null;
+            RemotePlayerActor remoteActor = !string.IsNullOrEmpty(remoteId) && router.AmbientPlayers != null
+                ? router.AmbientPlayers.GetById(remoteId)
+                : null;
+            bool hasRemote = remoteActor != null;
+
+            long dropId = !hasMob && !hasNpc && !hasRemote && router != null ? router.FocusedDropId : -1;
             GroundDropEntry drop = dropId >= 0 && router.LootSession != null ? router.LootSession.Container.GetByDropId(dropId) : null;
             bool hasDrop = drop != null;
 
-            string interId = !hasMob && !hasNpc && !hasDrop && router != null ? router.FocusedInteractableId : null;
+            string interId = !hasMob && !hasNpc && !hasRemote && !hasDrop && router != null ? router.FocusedInteractableId : null;
             WorldInteractableDef interDef = null;
             bool hasInteractable = !string.IsNullOrEmpty(interId) && router.InteractableSession != null && router.InteractableSession.TryGetDef(interId, out interDef);
 
-            bool hasTarget = hasMob || hasNpc || hasDrop || hasInteractable;
+            bool hasTarget = hasMob || hasNpc || hasRemote || hasDrop || hasInteractable;
 
             if (targetRoot.activeSelf != hasTarget)
             {
@@ -606,7 +886,14 @@ namespace HuyenLo.Probes.UI
                     lastTargetElem = -1;
                     lastDropId = -1;
                     lastInteractableId = null;
+                    lastRemotePlayerId = null;
+                    lastRemotePlayerHp = -1;
                 }
+            }
+            if (!hasMob && !hasRemote)
+            {
+                lastTargetStatusKind = -1;
+                lastTargetHp = -1;
             }
             if (!hasTarget) return;
 
@@ -615,6 +902,8 @@ namespace HuyenLo.Probes.UI
                 lastTargetIdx = -99;
                 lastDropId = -1;
                 lastInteractableId = null;
+                lastRemotePlayerId = null;
+                lastRemotePlayerHp = -1;
                 if (targetHpBarRoot != null && targetHpBarRoot.activeSelf) targetHpBarRoot.SetActive(false);
                 bool inRange = router.Economy != null && router.Economy.IsWithinNpcRange((NpcId)npcIdx);
                 bool pinned = router.IsNpcFocusPinned;
@@ -640,12 +929,73 @@ namespace HuyenLo.Probes.UI
                 return;
             }
 
+            if (hasRemote)
+            {
+                lastTargetIdx = -99;
+                lastNpcIdx = -99;
+                lastNpcPinned = false;
+                lastDropId = -1;
+                lastInteractableId = null;
+                if (targetHpBarRoot != null && !targetHpBarRoot.activeSelf) targetHpBarRoot.SetActive(true);
+
+                bool inRange = Vector2.Distance(combat.transform.position, remoteActor.position) <= 2.65f;
+                bool pinned = router.IsRemotePlayerFocusPinned;
+                int maxHp = Mathf.Max(1, remoteActor.stats.MaxHp);
+                if (!string.Equals(lastRemotePlayerId, remoteId, System.StringComparison.Ordinal) ||
+                    lastRemotePlayerHp != remoteActor.hp ||
+                    lastRemotePlayerInRange != inRange ||
+                    lastRemotePlayerPinned != pinned)
+                {
+                    lastRemotePlayerId = remoteId;
+                    lastRemotePlayerHp = remoteActor.hp;
+                    lastRemotePlayerInRange = inRange;
+                    lastRemotePlayerPinned = pinned;
+
+                    string clsLabel = remoteActor.playerClass == 1 ? "Kiếm" : remoteActor.playerClass == 2 ? "Cung" : "Tân Lữ";
+                    if (targetNameText != null)
+                    {
+                        targetNameText.text = $"{remoteActor.displayName} · Lv.{remoteActor.level} · {clsLabel}";
+                        targetNameText.color = Color.white;
+                    }
+                    if (targetFocusIcon != null && theme != null)
+                        targetFocusIcon.sprite = pinned && theme.focusPinned != null ? theme.focusPinned : theme.focusAuto;
+                    if (targetModeText != null) targetModeText.text = pinned ? "Khóa" : "Người chơi";
+                    if (targetHpFill != null && theme != null)
+                    {
+                        if (remoteActor.playerClass == 2)
+                        {
+                            targetHpFill.sprite = theme.meterMobIce != null ? theme.meterMobIce : theme.meterMp;
+                            targetHpFill.color = new Color(0.28f, 0.85f, 1.0f, 1f);
+                        }
+                        else if (remoteActor.playerClass == 1)
+                        {
+                            targetHpFill.sprite = theme.meterMobFire != null ? theme.meterMobFire : theme.meterHp;
+                            targetHpFill.color = new Color(0.96f, 0.28f, 0.24f, 1f);
+                        }
+                        else
+                        {
+                            targetHpFill.sprite = theme.meterExpBright != null ? theme.meterExpBright : theme.meterHp;
+                            targetHpFill.color = new Color(0.38f, 0.88f, 0.52f, 1f);
+                        }
+                        targetHpFill.fillAmount = Mathf.Clamp01((float)remoteActor.hp / maxHp);
+                    }
+                    if (targetHpText != null) targetHpText.text = $"{remoteActor.hp} / {maxHp}";
+                    if (targetStatusIcon != null) targetStatusIcon.enabled = false;
+                    if (targetStatusText != null)
+                        targetStatusText.text = inRange ? "[E] Tương tác · Xem thông tin" : "Lại gần để tương tác [E]";
+                    ResizeTargetFrame(true);
+                }
+                return;
+            }
+
             if (hasDrop)
             {
                 lastTargetIdx = -99;
                 lastNpcIdx = -99;
                 lastNpcPinned = false;
                 lastInteractableId = null;
+                lastRemotePlayerId = null;
+                lastRemotePlayerHp = -1;
                 if (targetHpBarRoot != null && targetHpBarRoot.activeSelf) targetHpBarRoot.SetActive(false);
 
                 float pickupRange = router.LootSession.Container.PickupRange;
@@ -690,6 +1040,8 @@ namespace HuyenLo.Probes.UI
                 lastNpcIdx = -99;
                 lastNpcPinned = false;
                 lastDropId = -1;
+                lastRemotePlayerId = null;
+                lastRemotePlayerHp = -1;
                 if (targetHpBarRoot != null && targetHpBarRoot.activeSelf) targetHpBarRoot.SetActive(false);
 
                 float interRange = interDef.interactRange > 0f ? interDef.interactRange : WorldInteractableRegistry.DefaultInteractRange;
@@ -720,6 +1072,8 @@ namespace HuyenLo.Probes.UI
             lastNpcPinned = false;
             lastDropId = -1;
             lastInteractableId = null;
+            lastRemotePlayerId = null;
+            lastRemotePlayerHp = -1;
             if (targetHpBarRoot != null && !targetHpBarRoot.activeSelf) targetHpBarRoot.SetActive(true);
 
             var target = mobs[combat.Focus];
@@ -757,10 +1111,13 @@ namespace HuyenLo.Probes.UI
                     targetFocusIcon.sprite = explicitMode && theme.focusPinned != null ? theme.focusPinned : theme.focusAuto;
                 if (targetModeText != null) targetModeText.text = explicitMode ? "Khóa" : "Tự chọn";
                 if (targetHpFill != null && theme != null)
+                {
                     targetHpFill.sprite = target.element == BambooProbeCombatSession.MobElement.Ice
                         ? (theme.meterMobIce != null ? theme.meterMobIce : theme.meterMp)
                         : (theme.meterMobFire != null ? theme.meterMobFire : theme.meterHp);
-                ResizeTargetFrame(true);
+                    targetHpFill.color = Color.white;
+                }
+                lastTargetStatusKind = -1;
             }
 
             if (lastTargetHp != target.hp || lastTargetMaxHp != target.stats.hp)
@@ -781,6 +1138,7 @@ namespace HuyenLo.Probes.UI
                     case 3: targetStatusIcon.enabled = true; targetStatusIcon.sprite = theme.statusBurn; targetStatusText.text = "Bỏng"; break;
                     default: targetStatusIcon.enabled = false; targetStatusText.text = ""; break;
                 }
+                ResizeTargetFrame(true);
             }
         }
 
@@ -883,9 +1241,11 @@ namespace HuyenLo.Probes.UI
 
             if (playerInput == null) playerInput = FindAnyObjectByType<BambooProbeInput>();
             var mode = playerInput != null ? playerInput.AutoMode : BambooProbeInput.AttackMode.Manual;
-            if (lastAutoMode != mode)
+            bool hunting = playerInput != null && playerInput.Hunting;
+            if (lastAutoMode != mode || lastHunting != hunting)
             {
                 lastAutoMode = mode;
+                lastHunting = hunting;
                 if (executeButtonText != null)
                     executeButtonText.text = mode == BambooProbeInput.AttackMode.Manual ? "Đánh [E]" : "Dừng [E]";
                 if (autoModeText != null)

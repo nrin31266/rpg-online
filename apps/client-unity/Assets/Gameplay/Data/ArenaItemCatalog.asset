@@ -779,7 +779,7 @@ MonoBehaviour:
   - id: food_1_mach_huong_binh
     artCode: ITM-SUP-001
     displayName: "M\u1EA1ch H\u01B0\u01A1ng B\xEDnh"
-    description: "H\u1ED3i 6 M\xE1u v\xE0 4 Linh l\u1EF1c m\u1ED7i gi\xE2y trong
+    description: "H\u1ED3i 10 M\xE1u v\xE0 6 Linh l\u1EF1c m\u1ED7i gi\xE2y trong
       30 ph\xFAt."
     category: 1
     equipSlot: 0
@@ -806,15 +806,15 @@ MonoBehaviour:
     baseEva: 0
     baseCritPct: 0
     baseMoveSpeedPct: 0
-    foodHpPerTick: 6
-    foodMpPerTick: 4
+    foodHpPerTick: 10
+    foodMpPerTick: 6
     foodDurationSeconds: 1800
     potionRestorePct: 0
     icon: {fileID: 21300000, guid: 9b5651d237da9253aabe58e025e36983, type: 3}
   - id: food_2_ngu_huong_nhuc
     artCode: ITM-SUP-002
     displayName: "Ng\u0169 H\u01B0\u01A1ng Nh\u1EE5c"
-    description: "H\u1ED3i 12 M\xE1u v\xE0 8 Linh l\u1EF1c m\u1ED7i gi\xE2y trong
+    description: "H\u1ED3i 20 M\xE1u v\xE0 12 Linh l\u1EF1c m\u1ED7i gi\xE2y trong
       30 ph\xFAt."
     category: 1
     equipSlot: 0
@@ -841,15 +841,15 @@ MonoBehaviour:
     baseEva: 0
     baseCritPct: 0
     baseMoveSpeedPct: 0
-    foodHpPerTick: 12
-    foodMpPerTick: 8
+    foodHpPerTick: 20
+    foodMpPerTick: 12
     foodDurationSeconds: 1800
     potionRestorePct: 0
     icon: {fileID: 21300000, guid: 36cb32fa3ffa57347bbc5de05dfea617, type: 3}
   - id: food_3_linh_thao_phan
     artCode: ITM-SUP-003
     displayName: "Linh Th\u1EA3o Ph\u1EA1n"
-    description: "H\u1ED3i 18 M\xE1u v\xE0 12 Linh l\u1EF1c m\u1ED7i gi\xE2y trong
+    description: "H\u1ED3i 32 M\xE1u v\xE0 18 Linh l\u1EF1c m\u1ED7i gi\xE2y trong
       30 ph\xFAt."
     category: 1
     equipSlot: 0
@@ -876,15 +876,16 @@ MonoBehaviour:
     baseEva: 0
     baseCritPct: 0
     baseMoveSpeedPct: 0
-    foodHpPerTick: 18
-    foodMpPerTick: 12
+    foodHpPerTick: 32
+    foodMpPerTick: 18
     foodDurationSeconds: 1800
     potionRestorePct: 0
     icon: {fileID: 21300000, guid: eb98083b6bde2acde8dacefc4d3ebc6d, type: 3}
   - id: pot_hp_1
     artCode: ITM-SUP-004
     displayName: "H\u1ED3i Nguy\xEAn D\u1ECBch I"
-    description: "H\u1ED3i d\u1EA7n 30% M\xE1u trong 4s (kh\xF3a 1s sau khi h\u1EBFt)."
+    description: "H\u1ED3i 55% M\xE1u (h\u1ED3i ngay 35% + h\u1ED3i d\u1EA7n trong
+      3s, kh\xF3a 0,5s)."
     category: 2
     equipSlot: 0
     tier: 1
@@ -913,12 +914,13 @@ MonoBehaviour:
     foodHpPerTick: 0
     foodMpPerTick: 0
     foodDurationSeconds: 0
-    potionRestorePct: 0.3
+    potionRestorePct: 0.55
     icon: {fileID: 21300000, guid: be128c836d0c581f0af6435916d38820, type: 3}
   - id: pot_hp_2
     artCode: ITM-SUP-005
     displayName: "H\u1ED3i Nguy\xEAn D\u1ECBch II"
-    description: "H\u1ED3i d\u1EA7n 45% M\xE1u trong 4s (kh\xF3a 1s sau khi h\u1EBFt)."
+    description: "H\u1ED3i 75% M\xE1u (h\u1ED3i ngay 35% + h\u1ED3i d\u1EA7n trong
+      3s, kh\xF3a 0,5s)."
     category: 2
     equipSlot: 0
     tier: 2
@@ -947,12 +949,13 @@ MonoBehaviour:
     foodHpPerTick: 0
     foodMpPerTick: 0
     foodDurationSeconds: 0
-    potionRestorePct: 0.45
+    potionRestorePct: 0.75
     icon: {fileID: 21300000, guid: bb060768399d8a5b09e47b6184b6c234, type: 3}
   - id: pot_hp_3
     artCode: ITM-SUP-006
     displayName: "H\u1ED3i Nguy\xEAn D\u1ECBch III"
-    description: "H\u1ED3i d\u1EA7n 60% M\xE1u trong 4s (kh\xF3a 1s sau khi h\u1EBFt)."
+    description: "H\u1ED3i 100% M\xE1u (h\u1ED3i ngay 35% + h\u1ED3i d\u1EA7n trong
+      3s, kh\xF3a 0,5s)."
     category: 2
     equipSlot: 0
     tier: 3
@@ -981,7 +984,7 @@ MonoBehaviour:
     foodHpPerTick: 0
     foodMpPerTick: 0
     foodDurationSeconds: 0
-    potionRestorePct: 0.6
+    potionRestorePct: 1
     icon: {fileID: 21300000, guid: 221581b2e0a8528dfb6cf2812cd2b6b9, type: 3}
   - id: pot_mp_1
     artCode: ITM-SUP-007

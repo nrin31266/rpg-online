@@ -68,7 +68,9 @@ namespace HuyenLo.Probes.UI
 
         private readonly List<MobEntry> mobEntries = new List<MobEntry>();
         private readonly List<NpcEntry> npcEntries = new List<NpcEntry>();
+        private readonly List<MobEntry> remotePlayerEntries = new List<MobEntry>();
         private readonly List<FloatingTextEntry> floatingTexts = new List<FloatingTextEntry>(24);
+        private Transform remotePlayerContainer;
         private ArrowIndicator leftExitArrow;
         private ArrowIndicator rightExitArrow;
         private ArrowIndicator questGuideArrow;
@@ -81,6 +83,10 @@ namespace HuyenLo.Probes.UI
         private int speakingNpc = -1;
         private float speechEndsAt;
         private string speechLine;
+        private string formattedSpeechLine;
+        private string lastMeasuredSpeechLine;
+        public float SpeechEndsAt => speechEndsAt;
+        public string ActiveSpeechRichText => formattedSpeechLine;
         private int lastQuestDistMeters = int.MinValue;
         private float lastFeedbackSpawnAt = -10f;
         private float lastFeedbackOriginX;
@@ -97,11 +103,104 @@ namespace HuyenLo.Probes.UI
         private int focusedMobShownIndex = -1;
         private int focusedNpcShownIndex = -1;
 
+        // Local-client-only NPC dialogue bubble with extended reading duration and keyword highlights.
         public void ShowNpcSpeech(int npcIndex, string line)
         {
             speakingNpc = npcIndex;
-            speechLine = line;
-            speechEndsAt = Time.unscaledTime + 5f;
+            speechLine = line ?? string.Empty;
+            formattedSpeechLine = FormatNpcSpeechRichText(speechLine);
+            lastMeasuredSpeechLine = null;
+            float duration = Mathf.Clamp(8.5f + speechLine.Length * 0.035f, 8.5f, 14.0f);
+            speechEndsAt = Time.unscaledTime + duration;
+        }
+
+        private static readonly (string phrase, string color)[] NpcSpeechHighlights =
+        {
+            ("Vân Khê Thôn", "#8BE4FF"),
+            ("Thanh Trúc Viện", "#8BE4FF"),
+            ("Sương Hoa Nguyên", "#8BE4FF"),
+            ("Trúc Ảnh Lâm", "#8BE4FF"),
+            ("Bạch Vân Nhai", "#8BE4FF"),
+            ("Xích Nham Cốc", "#8BE4FF"),
+            ("Cổ Ấn Cấm Địa", "#8BE4FF"),
+            ("Luận Võ Đài", "#8BE4FF"),
+            ("Huyền Nham Cự Thú", "#A4F5B8"),
+            ("Huyền Tinh Thạch", "#A4F5B8"),
+            ("Mảnh Trấn Ấn", "#A4F5B8"),
+            ("Vải Bọc Chuôi", "#A4F5B8"),
+            ("bản đồ mạch đá", "#A4F5B8"),
+            ("Nấm Sương", "#A4F5B8"),
+            ("Linh Biến", "#A4F5B8"),
+            ("Thủ lĩnh", "#A4F5B8"),
+            ("Học Viện", "#8BE4FF"),
+            ("Vân Khê", "#8BE4FF"),
+            ("Lâm Bá", "#FFE07D"),
+            ("Mộc An", "#FFE07D"),
+            ("Yên Thảo", "#FFE07D"),
+            ("Bách Luyện", "#FFE07D"),
+            ("Hạo Vũ", "#FFE07D"),
+            ("Phong Dư", "#FFE07D"),
+            ("Diệp Lam", "#FFE07D"),
+            ("cường hóa", "#A4F5B8"),
+            ("phong ấn", "#A4F5B8"),
+            ("vật chứng", "#A4F5B8"),
+            ("tỷ thí", "#A4F5B8"),
+            ("Cự Thú", "#A4F5B8"),
+            ("Bí kíp", "#A4F5B8"),
+            ("bí kíp", "#A4F5B8"),
+            ("Kinh nghiệm", "#A4F5B8"),
+            ("Vàng", "#FFE07D")
+        };
+
+        private static string FormatNpcSpeechRichText(string raw)
+        {
+            if (string.IsNullOrEmpty(raw) || raw.IndexOf('<') >= 0) return raw ?? string.Empty;
+            string current = raw;
+            for (int i = 0; i < NpcSpeechHighlights.Length; i++)
+                current = WrapOutsideRichTags(current, NpcSpeechHighlights[i].phrase, NpcSpeechHighlights[i].color);
+            for (int q = 12; q >= 1; q--)
+            {
+                current = WrapOutsideRichTags(current, $"[Q{q}]", "#FFE07D");
+                current = WrapOutsideRichTags(current, $"Q{q}", "#FFE07D");
+            }
+            return current;
+        }
+
+        private static string WrapOutsideRichTags(string input, string term, string hexColor)
+        {
+            if (string.IsNullOrEmpty(input) || string.IsNullOrEmpty(term) || input.IndexOf(term, System.StringComparison.Ordinal) < 0)
+                return input;
+            var sb = new System.Text.StringBuilder(input.Length + 32);
+            bool inTag = false;
+            int i = 0;
+            while (i < input.Length)
+            {
+                if (input[i] == '<')
+                {
+                    inTag = true;
+                    sb.Append(input[i++]);
+                    continue;
+                }
+                if (input[i] == '>' && inTag)
+                {
+                    inTag = false;
+                    sb.Append(input[i++]);
+                    continue;
+                }
+                if (!inTag && i + term.Length <= input.Length && string.CompareOrdinal(input, i, term, 0, term.Length) == 0)
+                {
+                    bool prevOk = i == 0 || !char.IsLetterOrDigit(input[i - 1]);
+                    bool nextOk = i + term.Length == input.Length || !char.IsLetterOrDigit(input[i + term.Length]);
+                    if (prevOk && nextOk)
+                    {
+                        sb.Append("<b><color=").Append(hexColor).Append('>').Append(term).Append("</color></b>");
+                        i += term.Length;
+                        continue;
+                    }
+                }
+                sb.Append(input[i++]);
+            }
+            return sb.ToString();
         }
 
         public void ShowPlayerSpeech(string message, float duration = 5f)
@@ -145,6 +244,7 @@ namespace HuyenLo.Probes.UI
 
             bool focusShown = UpdateMobs(cachedCam);
             focusShown = UpdateNpcs(cachedCam, focusShown);
+            focusShown = UpdateRemotePlayers(cachedCam, focusShown);
             focusShown = UpdateWorldFocus(cachedCam, focusShown);
             if (!focusShown && focusMarker != null && lastMarkerActive)
             {
@@ -216,7 +316,9 @@ namespace HuyenLo.Probes.UI
                     continue;
                 }
 
-                float height = Mathf.Max(1.85f, m.view.Definition.statusSize.y * m.view.Definition.visualScale * (m.IsLinhBien ? 1.25f : 1f) + 0.2f);
+                float height = m.view.ActorRig != null
+                    ? 1.72f
+                    : Mathf.Max(.95f, m.view.Definition.statusSize.y * m.view.Definition.visualScale * (m.IsLinhBien ? 1.25f : 1f) + 0.2f);
                 // Project the interpolated visual transform so world bars and focus markers glide smoothly with camera motion.
                 Vector3 worldAnchor = m.view.transform.position + Vector3.up * height;
                 Vector3 vp = cam.WorldToViewportPoint(worldAnchor);
@@ -250,14 +352,25 @@ namespace HuyenLo.Probes.UI
                     entry.root.sizeDelta = new Vector2(barW, barH);
                 }
 
-                int elemIdx = (int)m.element;
+                bool isRival = m.view.Definition != null &&
+                    (m.view.Definition.id == "practice-sword" || m.view.Definition.id == "practice-bow");
+                int elemIdx = isRival ? (100 + (m.view.Definition.projectile ? 2 : 1)) : (int)m.element;
                 if (entry.lastElement != elemIdx && theme != null)
                 {
                     entry.lastElement = elemIdx;
-                    Sprite barSp = m.element == BambooProbeCombatSession.MobElement.Ice
-                        ? (theme.meterMobIce != null ? theme.meterMobIce : theme.meterMp)
-                        : (theme.meterMobFire != null ? theme.meterMobFire : theme.meterHp);
-                    entry.hpFill.sprite = barSp;
+                    if (isRival)
+                    {
+                        ApplyPlayerClassOverheadStyle(m.view.Definition.projectile ? 2 : 1, entry.hpFill, entry.label, theme);
+                    }
+                    else
+                    {
+                        Sprite barSp = m.element == BambooProbeCombatSession.MobElement.Ice
+                            ? (theme.meterMobIce != null ? theme.meterMobIce : theme.meterMp)
+                            : (theme.meterMobFire != null ? theme.meterMobFire : theme.meterHp);
+                        entry.hpFill.sprite = barSp;
+                        entry.hpFill.color = Color.white;
+                        entry.label.color = ArenaUiStyle.TextGold;
+                    }
                 }
 
                 float fill = m.stats.hp > 0 ? Mathf.Clamp01((float)m.hp / m.stats.hp) : 0f;
@@ -270,7 +383,7 @@ namespace HuyenLo.Probes.UI
                 string bossName = router.QuestSession != null && router.QuestSession.Machine.IsQuestCompleted("Q12")
                     ? "Dư Ảnh Huyền Nham"
                     : "Huyền Nham Cự Thú";
-                string lbl = m.IsLinhBien ? "Linh Biến" : m.view.Definition.boss ? bossName : "";
+                string lbl = isRival ? m.view.Definition.displayName : m.IsLinhBien ? "Linh Biến" : m.view.Definition.boss ? bossName : "";
                 if (entry.lastLabel != lbl)
                 {
                     entry.lastLabel = lbl;
@@ -292,7 +405,7 @@ namespace HuyenLo.Probes.UI
                 {
                     focusShown = true;
                     focusedMobShownIndex = i;
-                    float markerOffsetY = string.IsNullOrEmpty(lbl) ? 14f : 28f;
+                    float markerOffsetY = string.IsNullOrEmpty(lbl) ? 14f : 36f;
                     bool pinned = combat.Selection == BambooProbeCombatSession.FocusMode.Explicit;
                     Sprite sp = pinned && theme.focusPinned != null ? theme.focusPinned : theme.focusAuto;
                     Vector2 sz = pinned && theme.focusPinned != null ? new Vector2(22f, 19f) : new Vector2(15f, 13f);
@@ -365,7 +478,20 @@ namespace HuyenLo.Probes.UI
                 if (bubble.activeSelf != talking) bubble.SetActive(talking);
                 if (talking)
                 {
-                    if (entry.speech.text != speechLine) entry.speech.text = speechLine;
+                    string displayLine = string.IsNullOrEmpty(formattedSpeechLine) ? speechLine : formattedSpeechLine;
+                    if (lastMeasuredSpeechLine != displayLine)
+                    {
+                        entry.speech.text = displayLine;
+                        int plainLen = string.IsNullOrEmpty(speechLine) ? 0 : speechLine.Length;
+                        float targetW = plainLen <= 38 ? 256f : plainLen <= 85 ? 316f : 368f;
+                        float maxW = selfRect != null && selfRect.rect.width > 120f ? selfRect.rect.width - 80f : 368f;
+                        float bubbleW = Mathf.Min(targetW, maxW);
+                        Vector2 pref = entry.speech.GetPreferredValues(displayLine, Mathf.Max(120f, bubbleW - 24f), 0f);
+                        float bubbleH = Mathf.Clamp(Mathf.Ceil(pref.y) + 20f, 54f, 176f);
+                        speechRect.sizeDelta = new Vector2(bubbleW, bubbleH);
+                        entry.speech.ForceMeshUpdate();
+                        lastMeasuredSpeechLine = displayLine;
+                    }
                     float bubbleY = marker != NpcQuestMarker.None ? 38f : 22f;
                     speechRect.anchoredPosition = new Vector2(0f, bubbleY);
                 }
@@ -377,14 +503,132 @@ namespace HuyenLo.Probes.UI
                     bool pinned = router.IsNpcFocusPinned;
                     Sprite sp = pinned && theme.focusPinned != null ? theme.focusPinned : theme.focusAuto;
                     Vector2 sz = pinned && theme.focusPinned != null ? new Vector2(22f, 19f) : new Vector2(15f, 13f);
+                    float bubbleBaseY = marker != NpcQuestMarker.None ? 38f : 22f;
                     float markerOffsetY = talking
-                        ? (marker != NpcQuestMarker.None ? 114f : 96f)
+                        ? bubbleBaseY + speechRect.sizeDelta.y + 12f
                         : (marker != NpcQuestMarker.None ? 47f : 27f);
                     ShowFocus(sp, sz, pos, markerOffsetY);
                 }
             }
 
             return mobFocusShown || npcFocusShown;
+        }
+
+        private static void ApplyPlayerClassOverheadStyle(int playerClass, Image hpFill, TMP_Text label, ArenaUiTheme theme)
+        {
+            if (hpFill != null && theme != null)
+            {
+                if (playerClass == 2)
+                {
+                    hpFill.sprite = theme.meterMobIce != null ? theme.meterMobIce : theme.meterMp;
+                    hpFill.color = new Color(0.28f, 0.85f, 1.0f, 1f);
+                }
+                else if (playerClass == 1)
+                {
+                    hpFill.sprite = theme.meterMobFire != null ? theme.meterMobFire : theme.meterHp;
+                    hpFill.color = new Color(0.96f, 0.28f, 0.24f, 1f);
+                }
+                else
+                {
+                    hpFill.sprite = theme.meterExpBright != null ? theme.meterExpBright : theme.meterHp;
+                    hpFill.color = new Color(0.38f, 0.88f, 0.52f, 1f);
+                }
+            }
+            if (label != null)
+            {
+                label.color = Color.white;
+            }
+        }
+
+        private bool UpdateRemotePlayers(Camera cam, bool focusAlreadyShown)
+        {
+            var ambient = router.AmbientPlayers;
+            var actors = ambient != null ? ambient.ActiveActors : null;
+            int count = actors != null ? actors.Count : 0;
+            if (count < remotePlayerEntries.Count)
+            {
+                for (int i = count; i < remotePlayerEntries.Count; i++)
+                {
+                    var stale = remotePlayerEntries[i];
+                    if (stale.lastActive) { stale.root.gameObject.SetActive(false); stale.lastActive = false; }
+                }
+            }
+            if (count == 0) return focusAlreadyShown;
+
+            if (remotePlayerContainer == null)
+            {
+                Transform host = npcContainer != null ? npcContainer.parent : transform;
+                var go = new GameObject("RemotePlayersHud", typeof(RectTransform));
+                go.transform.SetParent(host, false);
+                ArenaUiStyle.Stretch((RectTransform)go.transform);
+                remotePlayerContainer = go.transform;
+            }
+
+            var theme = router.Theme;
+            while (remotePlayerEntries.Count < count)
+                remotePlayerEntries.Add(CreateMobEntry(remotePlayerContainer, theme));
+
+            bool focusShown = focusAlreadyShown;
+            Vector2 canvasSize = selfRect.rect.size;
+            for (int i = 0; i < count; i++)
+            {
+                var actor = actors[i];
+                var entry = remotePlayerEntries[i];
+                if (actor == null || actor.rig == null || !actor.rig.gameObject.activeInHierarchy)
+                {
+                    if (entry.lastActive) { entry.root.gameObject.SetActive(false); entry.lastActive = false; }
+                    continue;
+                }
+                Vector3 vp = cam.WorldToViewportPoint(actor.rig.transform.position + Vector3.up * 1.72f);
+                if (vp.z <= 0f || vp.x < -0.08f || vp.x > 1.08f || vp.y < -0.08f || vp.y > 1.08f)
+                {
+                    if (entry.lastActive) { entry.root.gameObject.SetActive(false); entry.lastActive = false; }
+                    continue;
+                }
+                if (!entry.lastActive) { entry.root.gameObject.SetActive(true); entry.lastActive = true; }
+                Vector2 pos = new Vector2((vp.x - 0.5f) * canvasSize.x, (vp.y - 0.5f) * canvasSize.y);
+                if ((entry.root.anchoredPosition - pos).sqrMagnitude > 0.04f)
+                    entry.root.anchoredPosition = pos;
+                if (Mathf.Abs(entry.lastWidth - 48f) > 0.1f || Mathf.Abs(entry.lastHeight - 9f) > 0.1f)
+                {
+                    entry.lastWidth = 48f;
+                    entry.lastHeight = 9f;
+                    entry.root.sizeDelta = new Vector2(48f, 9f);
+                }
+                if (entry.lastElement != actor.playerClass && theme != null)
+                {
+                    entry.lastElement = actor.playerClass;
+                    ApplyPlayerClassOverheadStyle(actor.playerClass, entry.hpFill, entry.label, theme);
+                }
+                float fill = actor.stats.MaxHp > 0 ? Mathf.Clamp01((float)actor.hp / actor.stats.MaxHp) : 1f;
+                if (Mathf.Abs(entry.lastFill - fill) > 0.002f)
+                {
+                    entry.lastFill = fill;
+                    entry.hpFill.fillAmount = fill;
+                }
+                if (entry.lastLabel != actor.displayName)
+                {
+                    entry.lastLabel = actor.displayName;
+                    entry.label.text = actor.displayName;
+                }
+                if (entry.lastStatus != string.Empty)
+                {
+                    entry.lastStatus = string.Empty;
+                    entry.status.text = string.Empty;
+                }
+
+                if (!focusShown && focusMarker != null && theme != null &&
+                    !string.IsNullOrEmpty(router.FocusedRemotePlayerId) &&
+                    string.Equals(router.FocusedRemotePlayerId, actor.actorId, System.StringComparison.Ordinal))
+                {
+                    focusShown = true;
+                    bool pinned = router.IsRemotePlayerFocusPinned;
+                    Sprite sp = pinned && theme.focusPinned != null ? theme.focusPinned : theme.focusAuto;
+                    Vector2 sz = pinned && theme.focusPinned != null ? new Vector2(22f, 19f) : new Vector2(15f, 13f);
+                    ShowFocus(sp, sz, pos, 36f);
+                }
+            }
+            return focusShown;
         }
 
         private bool UpdateWorldFocus(Camera cam, bool focusAlreadyShown)
@@ -852,11 +1096,13 @@ namespace HuyenLo.Probes.UI
             ArenaUiStyle.Stretch(speechPanel.rectTransform);
             speechPanel.raycastTarget = false;
 
-            var speech = ArenaUiStyle.CreateText("Line", speechRoot, theme, "", 12f, ArenaUiStyle.TextPaper, TextAlignmentOptions.Center);
+            var speech = ArenaUiStyle.CreateText("Line", speechRoot, theme, "", 14f, ArenaUiStyle.TextPaper, TextAlignmentOptions.Center);
+            speech.richText = true;
+            speech.textWrappingMode = TextWrappingModes.Normal;
             speech.enableAutoSizing = true;
             speech.fontSizeMin = 10.5f;
-            speech.fontSizeMax = 12f;
-            ArenaUiStyle.Stretch(speech.rectTransform, 10, 6, 10, 6);
+            speech.fontSizeMax = 14.5f;
+            ArenaUiStyle.Stretch(speech.rectTransform, 12, 8, 12, 8);
             speechRoot.gameObject.SetActive(false);
             root.gameObject.SetActive(false);
             return new NpcEntry { root = root, label = lbl, questMarker = questMarker, speech = speech };

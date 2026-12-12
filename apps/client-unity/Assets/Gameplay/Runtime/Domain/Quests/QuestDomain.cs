@@ -62,6 +62,10 @@ namespace HuyenLo.Gameplay.Domain
         public string targetId;
         public string secondaryTargetId;
         public bool requiresLinhBien;
+        public bool requiresIntroSkill;
+        public string dropMobId;
+        public float dropChance;
+        public const int MaxDryKills = 4;
         public int requiredCount = 1;
         public string targetMapId;
         public string grantsItemId;

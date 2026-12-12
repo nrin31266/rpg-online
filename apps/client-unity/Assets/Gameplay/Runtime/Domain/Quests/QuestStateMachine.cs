@@ -17,6 +17,8 @@ namespace HuyenLo.Gameplay.Domain
         }
 
         private readonly Dictionary<string, RuntimeProgress> states = new Dictionary<string, RuntimeProgress>(16);
+        private readonly HashSet<string> villageVisits = new HashSet<string>();
+        private int hpBought, mpBought;
         private bool q6TalkedPhongDu;
         private bool q6TalkedDiepLam;
 
@@ -113,6 +115,8 @@ namespace HuyenLo.Gameplay.Domain
             prog.stepIndex = 0;
             prog.stepProgress = 0;
 
+            if (questId == "Q1") villageVisits.Clear();
+            if (questId == "Q5") hpBought = mpBought = 0;
             if (questId == "Q9")
                 Q9OptionalStarted = true;
             if (questId == "Q6")
@@ -162,6 +166,15 @@ namespace HuyenLo.Gameplay.Domain
             if (string.IsNullOrEmpty(npcId))
                 return;
 
+            var village = states["Q1"];
+            if (village.state == QuestState.InProgress && IsVillageContact(npcId))
+            {
+                villageVisits.Add(npcId);
+                var quest = QuestCatalog.Get("Q1");
+                while (village.state == QuestState.InProgress && villageVisits.Contains(quest.steps[village.stepIndex].targetId))
+                    AdvanceStep(quest, village, 1);
+            }
+
             // Q6 allows talking to PhongDu and DiepLam in either order.
             if (states.TryGetValue("Q6", out var q6) && q6.state == QuestState.InProgress && q6.stepIndex <= 1)
             {
@@ -183,7 +196,7 @@ namespace HuyenLo.Gameplay.Domain
             for (int i = 0; i < QuestCatalog.All.Length; i++)
             {
                 var def = QuestCatalog.All[i];
-                if (def.id == "Q6")
+                if (def.id == "Q6" || def.id == "Q1")
                     continue;
 
                 var prog = states[def.id];
@@ -196,7 +209,48 @@ namespace HuyenLo.Gameplay.Domain
             }
         }
 
-        public void OnMobKilled(string mobId, bool isLinhBien, bool isBoss)
+        private bool IsVillageContact(string npc) =>
+            (npc == "YenThao" || npc == "BachLuyen" || npc == "MocAn") && !villageVisits.Contains(npc);
+
+        public QuestStepDefinition CurrentStep(string id)
+        {
+            if (!states.TryGetValue(id, out var prog) || prog.state != QuestState.InProgress) return null;
+            return QuestCatalog.Get(id).steps[prog.stepIndex];
+        }
+
+        public int OutstandingPurchase(string item)
+        {
+            if (item == "food_1_mach_huong_binh" && CurrentStep("Q4")?.targetId == "BuyFood") return 1;
+            if (CurrentStep("Q5") == null) return 0;
+            var steps = QuestCatalog.Get("Q5").steps;
+            return item == "pot_hp_1" ? Math.Max(0, steps[1].requiredCount - hpBought) :
+                item == "pot_mp_1" ? Math.Max(0, steps[2].requiredCount - mpBought) : 0;
+        }
+
+        // Orders can be bought in either order, including before equipping the armour.
+        public void OnPotionPurchase(string id, int count)
+        {
+            var prog = states["Q5"];
+            if (prog.state != QuestState.InProgress || count <= 0) return;
+            if (id == "pot_hp_1") hpBought += count;
+            else if (id == "pot_mp_1") mpBought += count;
+            else return;
+            CreditPotions(prog);
+        }
+
+        private void CreditPotions(RuntimeProgress prog)
+        {
+            var def = QuestCatalog.Get("Q5");
+            while (prog.state == QuestState.InProgress)
+            {
+                var step = def.steps[prog.stepIndex];
+                int count = step.targetId == "BuyHp" ? hpBought : step.targetId == "BuyMp" ? mpBought : 0;
+                if (count <= prog.stepProgress) break;
+                AdvanceStep(def, prog, count - prog.stepProgress);
+            }
+        }
+
+        public void OnMobKilled(string mobId, bool isLinhBien, bool isBoss, string mapId, int skillIndex = -1)
         {
             if (string.IsNullOrEmpty(mobId))
                 return;
@@ -211,6 +265,8 @@ namespace HuyenLo.Gameplay.Domain
                 var step = def.steps[prog.stepIndex];
                 if (step.objectiveKind != QuestObjectiveKind.Kill)
                     continue;
+                if (step.targetMapId != mapId) continue;
+                if (step.requiresIntroSkill && (SelectedClassId == 0 || skillIndex != (SelectedClassId == 1 ? 1 : 4))) continue;
                 if (step.targetId != mobId)
                     continue;
                 if (step.requiresLinhBien && !isLinhBien)
@@ -222,7 +278,7 @@ namespace HuyenLo.Gameplay.Domain
             }
         }
 
-        public void OnItemCollected(string itemId, int quantity)
+        public void OnItemCollected(string itemId, int quantity, string mapId)
         {
             if (string.IsNullOrEmpty(itemId) || quantity <= 0)
                 return;
@@ -235,7 +291,7 @@ namespace HuyenLo.Gameplay.Domain
                     continue;
 
                 var step = def.steps[prog.stepIndex];
-                if (step.objectiveKind == QuestObjectiveKind.Collect && step.targetId == itemId)
+                if (step.objectiveKind == QuestObjectiveKind.Collect && step.targetId == itemId && step.targetMapId == mapId)
                     AdvanceStep(def, prog, quantity);
             }
         }
@@ -261,7 +317,10 @@ namespace HuyenLo.Gameplay.Domain
                      ((SelectedClassId == 1 && itemId == "wpn_kiem_1_bach_hac") ||
                       (SelectedClassId == 2 && itemId == "wpn_cung_1_linh_vu")));
                 if (matches)
+                {
                     AdvanceStep(def, prog, 1);
+                    if (def.id == "Q5") CreditPotions(prog);
+                }
             }
         }
 
@@ -331,6 +390,7 @@ namespace HuyenLo.Gameplay.Domain
                     MpPotionTutorialCompleted = true;
             }
 
+            if (actionId == "BuyHp" || actionId == "BuyMp") return;
             string normalizedAction = actionId;
             if (actionId == "ChooseClassSword")
             {
@@ -446,6 +506,7 @@ namespace HuyenLo.Gameplay.Domain
                 if (IsNpcTargetOfActiveStep(def, prog, npcId, effectiveClass))
                 {
                     var step = def.steps[prog.stepIndex];
+                    if (def.id == "Q1") step = Array.Find(def.steps, s => s.targetId == npcId);
                     string actionLabel = step.stepId switch
                     {
                         "Q1_S1" => "Chào Yên Thảo",
@@ -536,6 +597,7 @@ namespace HuyenLo.Gameplay.Domain
             if (prog.stepIndex < 0 || prog.stepIndex >= def.steps.Length)
                 return false;
 
+            if (def.id == "Q1") return IsVillageContact(npcId);
             if (def.id == "Q6" && prog.stepIndex <= 1)
             {
                 return (npcId == "PhongDu" && !q6TalkedPhongDu) ||
@@ -550,7 +612,7 @@ namespace HuyenLo.Gameplay.Domain
             {
                 if (step.targetId == "SellQ4Sample")
                     return npcId == "BachLuyen";
-                if (step.targetId == "BuyFood")
+                if (step.targetId == "BuyFood" || step.targetId == "BuyHp" || step.targetId == "BuyMp")
                     return npcId == "YenThao";
                 if (step.targetId == "CompletePvpMatch")
                     return npcId == "HaoVu";
@@ -572,6 +634,8 @@ namespace HuyenLo.Gameplay.Domain
             }
             q6TalkedPhongDu = false;
             q6TalkedDiepLam = false;
+            villageVisits.Clear();
+            hpBought = mpBought = 0;
             Q9OptionalStarted = false;
             MpPotionTutorialArmed = false;
             MpPotionTutorialCompleted = false;

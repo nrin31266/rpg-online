@@ -17,12 +17,50 @@ namespace HuyenLo.Probes.UI
         private TMP_Text npcNameText;
         private RectTransform buttonsRoot;
         private NpcId currentNpc;
+        private Simulation.RemotePlayerActor currentRemotePlayer;
+        private bool confirmingPractice;
 
         public void Open(NpcId npcId)
         {
             EnsureBuilt();
+            confirmingPractice = false;
+            currentRemotePlayer = null;
             currentNpc = npcId;
             Refresh();
+        }
+
+        public void OpenForRemotePlayer(Simulation.RemotePlayerActor actor)
+        {
+            EnsureBuilt();
+            confirmingPractice = false;
+            currentRemotePlayer = actor;
+            RefreshRemotePlayer();
+        }
+
+        private void RefreshRemotePlayer()
+        {
+            if (currentRemotePlayer == null) return;
+            var oldRules = panelRect.Find("Rules");
+            if (oldRules != null) Destroy(oldRules.gameObject);
+            npcNameText.text = currentRemotePlayer.displayName;
+            panelRect.sizeDelta = new Vector2(420f, 112f);
+
+            for (int i = buttonsRoot.childCount - 1; i >= 0; i--)
+            {
+                var old = buttonsRoot.GetChild(i).gameObject;
+                old.SetActive(false);
+                Destroy(old);
+            }
+
+            var theme = router.Theme;
+            var target = currentRemotePlayer;
+            var inspectBtn = ArenaUiStyle.CreateButton("NpcAction_0", buttonsRoot, theme, "Xem thông tin", 142f, 54f, 14f,
+                () => router.OpenPlayerInspect(target));
+            var closeBtn = ArenaUiStyle.CreateButton("NpcAction_1", buttonsRoot, theme, "Đóng", 116f, 54f, 14f,
+                () => router.CloseTopModal());
+
+            inspectBtn.navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnLeft = closeBtn, selectOnRight = closeBtn };
+            closeBtn.navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnLeft = inspectBtn, selectOnRight = inspectBtn };
         }
 
         private void EnsureBuilt()
@@ -64,6 +102,8 @@ namespace HuyenLo.Probes.UI
 
         private void Refresh()
         {
+            var oldRules = panelRect.Find("Rules");
+            if (oldRules != null) Destroy(oldRules.gameObject);
             npcNameText.text = NpcDisplayName(currentNpc);
             panelRect.sizeDelta = new Vector2(520f, 112f);
 
@@ -89,7 +129,7 @@ namespace HuyenLo.Probes.UI
                 }
                 else if (k == QuestNpcMenuOptionKind.QuestAction &&
                          opt.ActionId != "ChooseClass" &&
-                         opt.ActionId != "BuyFood" &&
+                         opt.ActionId != "BuyFood" && opt.ActionId != "BuyHp" && opt.ActionId != "BuyMp" &&
                          opt.ActionId != "EnhanceRingPlus1" &&
                          opt.ActionId != "CompletePvpMatch")
                 {
@@ -185,25 +225,31 @@ namespace HuyenLo.Probes.UI
                             zmHao.SwitchZone(Simulation.ArenaMockZoneManager.VanKheZoneId);
                         }));
                     }
-                    else
-                    {
-                        actions.Add(("Thách đấu Lôi Đài", () =>
-                        {
-                            router.ShowToast(true, "Lôi Đài 1v1 dùng cơ chế thách đấu đặt cược (sắp mở ở bản Online).", ToastCategory.System);
-                            ShowTalk("Lôi Đài chỉ mở khi hai bên thách đấu đặt cược: nhập tiền cược -> đối thủ chấp nhận -> đếm ngược truyền tống vào đài. Bản offline dùng menu Dev để vào xem đấu trường.");
-                        }));
-                    }
-                    if (router.QuestSession != null && router.QuestSession.Machine.IsQuestActive("Q9") &&
+                    else if (router.QuestSession != null && router.QuestSession.Machine.IsQuestActive("Q9") &&
                         router.QuestSession.Machine.GetActiveStepIndex("Q9") == 0)
                     {
-                        actions.Add(("Tỷ thí luyện tập", () =>
+                        if (confirmingPractice) questOptions.Clear();
+                        actions.Add((confirmingPractice ? "Lên đài" : "Tỷ thí luyện tập", () =>
                         {
-                            router.QuestSession.CompleteQ9PracticeDuel();
-                            router.ShowToast(true, "Đã hoàn tất 1 trận <b>Luận Võ 1v1</b> cùng Hạo Vũ!", ToastCategory.Quest);
-                            router.Speak(NpcId.HaoVu, "Chiêu thức sắc bén lắm! Mở lại đối thoại để trả nhiệm vụ Luận Võ Đồng Môn nhé.");
+                            if (!confirmingPractice)
+                            {
+                                confirmingPractice = true;
+                                Refresh();
+                                panelRect.sizeDelta = new Vector2(560, 170);
+                                var rules = ArenaUiStyle.CreateText("Rules", panelRect, router.Theme,
+                                    "Tỷ thí 90 giây. Thắng, thua hay hòa đều tính.\nRời đài sớm thì phải đấu lại. Con sẵn sàng chưa?",
+                                    16f, ArenaUiStyle.TextGold, TextAlignmentOptions.Center);
+                                ArenaUiStyle.Stretch(rules.rectTransform, 12, 80, 12, 20);
+                                if (EventSystem.current != null)
+                                    EventSystem.current.SetSelectedGameObject(buttonsRoot.GetChild(buttonsRoot.childCount - 1).gameObject);
+                                return;
+                            }
+                            router.CloseAllModals();
+                            if (!router.QuestSession.StartPractice())
+                                router.ShowToast(false, "Hãy trang bị binh khí và đứng gần Hạo Vũ để tỷ thí.");
                         }));
                     }
-                    actions.Add(("Trò chuyện", () => ShowTalk(NpcAmbientReply(currentNpc))));
+                    if (!confirmingPractice) actions.Add(("Trò chuyện", () => ShowTalk(NpcAmbientReply(currentNpc))));
                     break;
                 default:
                     actions.Add(("Trò chuyện", () => ShowTalk(NpcAmbientReply(currentNpc))));

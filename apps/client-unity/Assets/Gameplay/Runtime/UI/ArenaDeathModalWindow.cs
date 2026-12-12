@@ -49,7 +49,7 @@ namespace HuyenLo.Probes.UI
             banner.rectTransform.pivot = new Vector2(0.5f, 0.5f);
             banner.rectTransform.anchoredPosition = new Vector2(0f, -4f);
             banner.rectTransform.sizeDelta = new Vector2(230f, 34f);
-            var title = ArenaUiStyle.CreateText("DeathTitle", banner.transform, theme, "Đã gục", 17f, ArenaUiStyle.TextGold, TextAlignmentOptions.Center, bold: true, title: true, outlined: true);
+            var title = ArenaUiStyle.CreateText("DeathTitle", banner.transform, theme, "Bạn đã kiệt sức", 17f, ArenaUiStyle.TextGold, TextAlignmentOptions.Center, bold: true, title: true, outlined: true);
             ArenaUiStyle.Stretch(title.rectTransform, 18, 4, 18, 4);
 
             var buttonsRoot = ArenaUiStyle.CreateRect("DeathButtons", bg.transform);
@@ -66,13 +66,13 @@ namespace HuyenLo.Probes.UI
             hlg.childForceExpandWidth = false;
             hlg.childForceExpandHeight = false;
 
-            reviveHereBtn = ArenaUiStyle.CreateButton("DeathAction_0", buttonsRoot, theme, "Hồi sinh tại chỗ", 164f, 56f, 13.5f, () =>
+            reviveHereBtn = ArenaUiStyle.CreateButton("DeathAction_0", buttonsRoot, theme, "Hồi phục tại chỗ", 164f, 56f, 13.5f, () =>
             {
                 if (router != null) router.ReviveAtPlaceFromDeath();
             });
             reviveLabel = reviveHereBtn.GetComponentInChildren<TMP_Text>();
 
-            returnBtn = ArenaUiStyle.CreateButton("DeathAction_1", buttonsRoot, theme, "Quay về", 132f, 56f, 14f, () =>
+            returnBtn = ArenaUiStyle.CreateButton("DeathAction_1", buttonsRoot, theme, "Về nơi an toàn", 154f, 56f, 14f, () =>
             {
                 if (router != null) router.ReturnToSafeSpawnFromDeath();
             });
@@ -93,7 +93,7 @@ namespace HuyenLo.Probes.UI
                 };
             }
 
-            var observeChipBtn = ArenaUiStyle.CreateButton("ObserveReopenBtn", transform, theme, "Hồi sinh [1]", 164f, 38f, 13.5f, () =>
+            var observeChipBtn = ArenaUiStyle.CreateButton("ObserveReopenBtn", transform, theme, "Hồi phục [1]", 164f, 38f, 13.5f, () =>
             {
                 if (router != null) router.ReopenDeathModalFromObserve();
             });
@@ -114,9 +114,14 @@ namespace HuyenLo.Probes.UI
 
         private void RefreshReviveLabel()
         {
+            if (reviveHereBtn != null)
+            {
+                bool inPractice = router != null && router.Combat != null && router.Combat.InPractice;
+                reviveHereBtn.gameObject.SetActive(!inPractice);
+            }
             if (reviveLabel == null) return;
             int scrolls = router != null && router.Economy != null ? router.Economy.CountItem("util_hoi_sinh_phu") : 0;
-            reviveLabel.text = $"Hồi sinh tại chỗ\n<size=11>(Phù ×{scrolls})</size>";
+            reviveLabel.text = $"Hồi phục tại chỗ\n<size=11>(Phù ×{scrolls})</size>";
             reviveLabel.color = scrolls > 0 ? ArenaUiStyle.TextLight : ArenaUiStyle.TextMuted;
         }
     }

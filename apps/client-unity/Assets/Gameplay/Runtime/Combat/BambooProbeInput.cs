@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 namespace HuyenLo.Probes
 {
     [RequireComponent(typeof(BambooProbeMotor), typeof(BambooProbeVisual))]
-    public sealed class BambooProbeInput : MonoBehaviour
+    public sealed partial class BambooProbeInput : MonoBehaviour
     {
         public enum AttackMode { Manual, Stationary, Approach }
         private AttackMode autoMode;
@@ -16,7 +16,7 @@ namespace HuyenLo.Probes
             get=>autoMode;
             set {if(value<AttackMode.Manual || value>AttackMode.Approach)throw new System.ArgumentOutOfRangeException(nameof(value));if(value==autoMode)return;autoMode=value;autoPending=false;if(combat!=null)combat.CancelPending();uiRouter?.CancelWorldApproach();if(motor!=null)motor.SetMove(0);}
         }
-        public void StopAutoAttack()=>AutoMode=AttackMode.Manual;
+        public void StopAutoAttack() { AutoMode = AttackMode.Manual; }
         public void TickAutoAttack()
         {
             if(autoMode==AttackMode.Manual || (uiRouter != null && uiRouter.FocusedDropId >= 0))return;
@@ -76,6 +76,7 @@ namespace HuyenLo.Probes
         private void OnEnable() => map.Enable();
         private void OnDisable()
         {
+            StopHunt();
             StopAutoAttack();
             uiRouter?.CancelWorldApproach();
             map.Disable();
@@ -87,9 +88,9 @@ namespace HuyenLo.Probes
         {
             if (!isActiveAndEnabled) return;
             focused = value;
-            if(!value)StopAutoAttack();
+            if (!value) StopAutoAttack();
             motor.ClearInput();
-            if (!value && combat != null) combat.CancelPending();
+            if (!value && combat != null && !Hunting) combat.CancelPending();
             if (!value) uiRouter?.CancelWorldApproach();
             if (!value && skillPreview != null) skillPreview.Stop();
             if (value) map.Enable();
@@ -99,8 +100,23 @@ namespace HuyenLo.Probes
         private void Update()
         {
             if (uiRouter == null) uiRouter = FindAnyObjectByType<UI.ArenaUiRouter>();
+            if (uiRouter != null && uiRouter.IsStartMenuOpen)
+            {
+                motor.ClearInput();
+                StopAutoAttack();
+                StopHunt();
+                if (combat != null) combat.CancelPending();
+                uiRouter.CancelWorldApproach();
+                return;
+            }
             var kb = Keyboard.current;
+            if (focused) TickSupplies();
             bool textFocused = (arena != null && arena.EditingDamage) || (uiRouter != null && uiRouter.IsTextInputFocused);
+            bool hadBlockingModal = uiRouter != null && uiRouter.HasBlockingModal;
+            bool manualMoveHeld = focused && !textFocused && !hadBlockingModal &&
+                ((move != null && Mathf.Abs(move.ReadValue<float>()) > 0.01f) ||
+                 (jump != null && (jump.IsPressed() || jump.WasPressedThisFrame())));
+            if (Hunting) TickHunt(yieldToManualInput: manualMoveHeld);
 
             if (!textFocused && kb != null)
             {
@@ -117,33 +133,33 @@ namespace HuyenLo.Probes
 
             if (back.WasPressedThisFrame())
             {
-                if (uiRouter != null && uiRouter.HandleEscapeAll()) { motor.ClearInput(); StopAutoAttack(); combat?.CancelPending(); return; }
+                if (uiRouter != null && uiRouter.HandleEscapeAll()) { motor.ClearInput(); StopAutoAttack(); if (!Hunting) combat?.CancelPending(); return; }
                 if (tools != null && tools.IsOpen) tools.IsOpen = false;
                 else if (autoMode != AttackMode.Manual) StopAutoAttack();
                 else if (uiRouter != null && uiRouter.HasPendingWorldApproach) uiRouter.CancelWorldApproach();
-                else if (combat != null && (combat.Pending || combat.Focus >= 0)) { if (combat.Pending) combat.CancelPending(); else combat.ClearFocus(); }
+                else if (!Hunting && combat != null && (combat.Pending || combat.Focus >= 0)) { if (combat.Pending) combat.CancelPending(); else combat.ClearFocus(); }
                 else uiRouter?.ClearNpcFocus();
                 return;
             }
 
             if (!textFocused && kb != null && kb.digit2Key.wasPressedThisFrame)
             {
-                if (uiRouter != null && uiRouter.HandleEscape()) { motor.ClearInput(); StopAutoAttack(); combat?.CancelPending(); return; }
+                if (uiRouter != null && uiRouter.HandleEscape()) { motor.ClearInput(); StopAutoAttack(); if (!Hunting) combat?.CancelPending(); return; }
                 if (tools != null && tools.IsOpen) tools.IsOpen = false;
                 else if (autoMode != AttackMode.Manual) StopAutoAttack();
                 else if (uiRouter != null && uiRouter.HasPendingWorldApproach) uiRouter.CancelWorldApproach();
-                else if (combat != null && (combat.Pending || combat.Focus >= 0)) { if (combat.Pending) combat.CancelPending(); else combat.ClearFocus(); }
+                else if (!Hunting && combat != null && (combat.Pending || combat.Focus >= 0)) { if (combat.Pending) combat.CancelPending(); else combat.ClearFocus(); }
                 else uiRouter?.ClearNpcFocus();
                 return;
             }
 
-            bool hadBlockingModal = uiRouter != null && uiRouter.HasBlockingModal;
             if (focused && hadBlockingModal)
                 uiRouter.HandleMenuKeyboard(kb);
 
             if (combat != null && combat.CombatEnabled && combat.PlayerHP <= 0)
             {
                 motor.ClearInput();
+                StopHunt();
                 StopAutoAttack();
                 combat.CancelPending();
                 uiRouter?.CancelWorldApproach();
@@ -158,7 +174,7 @@ namespace HuyenLo.Probes
             {
                 motor.ClearInput();
                 StopAutoAttack();
-                combat?.CancelPending();
+                if (!Hunting) combat?.CancelPending();
                 uiRouter?.CancelWorldApproach();
                 return;
             }
@@ -168,48 +184,50 @@ namespace HuyenLo.Probes
                 if (kb.fKey.wasPressedThisFrame || kb.bKey.wasPressedThisFrame)
                 {
                     uiRouter.ToggleInventory(UI.CharacterTab.Gear);
-                    motor.ClearInput(); StopAutoAttack(); combat?.CancelPending();
+                    motor.ClearInput(); StopAutoAttack(); if (!Hunting) combat?.CancelPending();
                     return;
                 }
                 if (kb.cKey.wasPressedThisFrame)
                 {
                     uiRouter.ToggleInventory(UI.CharacterTab.Attributes);
-                    motor.ClearInput(); StopAutoAttack(); combat?.CancelPending();
+                    motor.ClearInput(); StopAutoAttack(); if (!Hunting) combat?.CancelPending();
                     return;
                 }
                 if (kb.kKey.wasPressedThisFrame)
                 {
                     uiRouter.ToggleInventory(UI.CharacterTab.Skills);
-                    motor.ClearInput(); StopAutoAttack(); combat?.CancelPending();
+                    motor.ClearInput(); StopAutoAttack(); if (!Hunting) combat?.CancelPending();
                     return;
                 }
                 if (kb.qKey.wasPressedThisFrame)
                 {
                     uiRouter.OpenUtility(UI.UtilityPopoverKind.Quest, returnToInventory: true);
-                    motor.ClearInput(); StopAutoAttack(); combat?.CancelPending();
+                    motor.ClearInput(); StopAutoAttack(); if (!Hunting) combat?.CancelPending();
                     return;
                 }
                 if (kb.jKey.wasPressedThisFrame)
                 {
                     uiRouter.OpenUtility(UI.UtilityPopoverKind.Journey, returnToInventory: true);
-                    motor.ClearInput(); StopAutoAttack(); combat?.CancelPending();
+                    motor.ClearInput(); StopAutoAttack(); if (!Hunting) combat?.CancelPending();
                     return;
                 }
                 if (kb.mKey.wasPressedThisFrame)
                 {
-                    uiRouter.HudView?.ToggleMapInfoVisible();
+                    uiRouter.OpenUtility(UI.UtilityPopoverKind.Atlas);
+                    motor.ClearInput();
+                    if (!Hunting) combat?.CancelPending();
                     return;
                 }
                 if (kb.hKey.wasPressedThisFrame)
                 {
                     uiRouter.OpenUtility(UI.UtilityPopoverKind.Chat);
-                    motor.ClearInput(); StopAutoAttack(); combat?.CancelPending();
+                    motor.ClearInput(); StopAutoAttack(); if (!Hunting) combat?.CancelPending();
                     return;
                 }
                 if (kb.oKey.wasPressedThisFrame)
                 {
                     uiRouter.OpenUtility(UI.UtilityPopoverKind.Settings);
-                    motor.ClearInput(); StopAutoAttack(); combat?.CancelPending();
+                    motor.ClearInput(); StopAutoAttack(); if (!Hunting) combat?.CancelPending();
                     return;
                 }
             }
@@ -217,8 +235,8 @@ namespace HuyenLo.Probes
             if (!focused || hadBlockingModal || (uiRouter != null && (uiRouter.HasBlockingModal || uiRouter.ConsumedGameplayInputThisFrame)))
             {
                 motor.ClearInput();
-                StopAutoAttack();
-                combat?.CancelPending();
+                AutoMode = AttackMode.Manual;
+                if (!Hunting) combat?.CancelPending();
                 uiRouter?.CancelWorldApproach();
                 return;
             }
@@ -228,7 +246,7 @@ namespace HuyenLo.Probes
                 uiRouter.OpenUtility(UI.UtilityPopoverKind.Menu);
                 motor.ClearInput();
                 StopAutoAttack();
-                combat?.CancelPending();
+                if (!Hunting) combat?.CancelPending();
                 return;
             }
 
@@ -270,7 +288,7 @@ namespace HuyenLo.Probes
             {
                 bool horizontalPress = kb != null && (kb.leftArrowKey.wasPressedThisFrame || kb.rightArrowKey.wasPressedThisFrame);
                 bool devBlockingAuto = (tools != null && tools.IsOpen) || (uiRouter != null && uiRouter.IsDevOpen);
-                if (autoAttack.WasPressedThisFrame() && combat.SkillsEnabled && !devBlockingAuto)
+                if (autoAttack.WasPressedThisFrame() && combat.SkillsEnabled && !devBlockingAuto && !Hunting)
                 {
                     if (!combat.CanAttackWithWeapon)
                     {
@@ -284,8 +302,8 @@ namespace HuyenLo.Probes
                     }
                 }
                 if (horizontalPress || axis != 0 || jump.WasPressedThisFrame() || devBlockingAuto) StopAutoAttack();
-                if (horizontalPress || (axis != 0 && axis != previousAxis) || jump.WasPressedThisFrame()) { combat.CancelPending(); uiRouter?.CancelWorldApproach(); }
-                if (cycle.WasPressedThisFrame())
+                if (horizontalPress || (axis != 0 && axis != previousAxis) || jump.WasPressedThisFrame()) { if (!Hunting) combat.CancelPending(); uiRouter?.CancelWorldApproach(); }
+                if (cycle.WasPressedThisFrame() && !Hunting)
                 {
                     int dir = kb != null && kb.shiftKey.isPressed ? -1 : 1;
                     if (uiRouter != null) uiRouter.CycleUnifiedTarget(dir);
@@ -298,7 +316,7 @@ namespace HuyenLo.Probes
                     (EventSystem.current == null || !EventSystem.current.IsPointerOverGameObject()))
                 {
                     Vector2 worldClick = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-                    if (!TryInteractNpcAtClick(worldClick))
+                    if (!TryInteractNpcAtClick(worldClick) && !Hunting)
                     {
                         uiRouter?.ClearNpcFocus();
                         combat.SelectAt(worldClick);
@@ -314,15 +332,15 @@ namespace HuyenLo.Probes
                         uiRouter.TryHandleWorldInteractKey();
                     }
                     else if (autoMode != AttackMode.Manual) StopAutoAttack();
-                    else if (!(uiRouter != null && uiRouter.TryHandleWorldInteractKey()))
+                    else if (!(uiRouter != null && uiRouter.TryHandleWorldInteractKey()) && !Hunting)
                     {
                         uiRouter?.CancelWorldApproach();
                         combat.Execute();
                     }
                 }
-                TickAutoAttack();
+                if (!Hunting) TickAutoAttack();
                 previousAxis = axis;
-                if (combat.PlayerHP <= 0) { motor.ClearInput(); return; }
+                if (combat.PlayerHP <= 0 || combat.PracticeMovementLocked) { motor.ClearInput(); return; }
                 if (uiRouter != null && uiRouter.HasPendingWorldApproach) return;
                 if (combat.Pending)
                 {
@@ -405,6 +423,7 @@ namespace HuyenLo.Probes
                 return false;
 
             uiRouter?.CloseAllModals();
+            StopHunt();
             StopAutoAttack();
             combat?.CancelPending();
             uiRouter?.CancelWorldApproach();

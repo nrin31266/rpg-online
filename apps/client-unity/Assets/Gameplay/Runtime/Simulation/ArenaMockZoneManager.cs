@@ -160,6 +160,7 @@ namespace HuyenLo.Probes.Simulation
                 lens.OrthographicSize = StandardCameraOrthoSize;
                 vcam.Lens = lens;
             }
+            probeCamera?.FrameZone(zone.zoneId != SandboxZoneId, zone.zoneId == CoAnCamDiaZoneId);
             Collider2D bounds = zone.cameraBounds;
             if (bounds == null && zone.mapRoot != null)
             {
@@ -193,6 +194,8 @@ namespace HuyenLo.Probes.Simulation
             hasBootedInitialMode = true;
             var target = FindZone(targetZoneId);
             if (target == null) return false;
+            GetComponent<BambooProbeInput>()?.StopHunt();
+            combat?.LeavePractice();
 
             for (int i = 0; i < zones.Length; i++)
             {
@@ -210,6 +213,7 @@ namespace HuyenLo.Probes.Simulation
                 uiRouter.CancelWorldApproach(clearMotorMove: true);
                 uiRouter.CloseAllModals();
                 uiRouter.ClearNpcFocus();
+                uiRouter.ClearRemotePlayerFocus();
                 uiRouter.ClearDropFocus();
                 uiRouter.ClearInteractableFocus();
             }
@@ -244,6 +248,7 @@ namespace HuyenLo.Probes.Simulation
             }
             Vector2 actualPos = motor != null ? motor.Position : dest;
 
+            interactables?.GuardArrival(actualPos);
             combat?.SetActiveZoneMobs(target.mobs, resetMobs);
             TransitionGraceUntil = Time.unscaledTime + 0.85f;
             probeCamera?.SnapAfterTeleport(actualPos);
@@ -293,7 +298,7 @@ namespace HuyenLo.Probes.Simulation
                 ? vk.defaultEntryPos
                 : new Vector2(16.5f, 2.30f);
             SwitchZone(VanKheZoneId, vkSpawn);
-            uiRouter?.ShowToast(true, "Mock Gameplay (Lv 1): Gặp Lâm Bá nhận nhiệm vụ Q1!");
+            uiRouter?.ShowToast(true, "Gặp Lâm Bá tại Vân Khê Thôn để bắt đầu hành trình.");
         }
 
         public void EnterSandboxMode()

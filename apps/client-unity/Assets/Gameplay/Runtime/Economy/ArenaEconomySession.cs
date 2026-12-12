@@ -11,9 +11,9 @@ namespace HuyenLo.Probes.Economy
     {
         public const int BagCapacity = 60;
         public const int StorageCapacity = 40;
-        public const float PotionEffectDurationSeconds = 4.0f;
+        public const float PotionEffectDurationSeconds = 3.0f;
         public const float PotionTickIntervalSeconds = 0.5f;
-        public const float PotionPostCooldownSeconds = 1.0f;
+        public const float PotionPostCooldownSeconds = 0.5f;
         public const float PotionCooldownSeconds = PotionEffectDurationSeconds + PotionPostCooldownSeconds;
         // Note: docs/01-design/items-and-economy.md specifies 0.5s Food ticks; deferred to catalog/test sync wave.
         public const float FoodTickIntervalSeconds = 1.0f;
@@ -74,7 +74,7 @@ namespace HuyenLo.Probes.Economy
         public event Action<string> OnItemEquipped;
         public event Action<int> OnSkillLearned;
         public event Action OnMpPotionUsed;
-        public event Action<string, NpcId> OnItemPurchased;
+        public event Action<string, NpcId, int> OnItemPurchased;
         public event Action<string, NpcId> OnItemSold;
         public event Action OnFoodUsed;
         public event Action OnAttributeAllocated;
@@ -130,6 +130,16 @@ namespace HuyenLo.Probes.Economy
         private void FixedUpdate()
         {
             if (combat == null || !combat.CombatEnabled) return;
+            if (combat.InPractice)
+            {
+                float pause = Time.fixedDeltaTime;
+                foodNextTickAt += pause;
+                hpPotionNextTickAt += pause;
+                mpPotionNextTickAt += pause;
+                hpPotionReadyAt += pause;
+                mpPotionReadyAt += pause;
+                return;
+            }
             if (combat.PlayerHP <= 0)
             {
                 // Food persists across death (merely paused while dead); active potion HoTs end cleanly on death.
@@ -324,6 +334,7 @@ namespace HuyenLo.Probes.Economy
 
         public ActionResult TryEquip(long instanceId)
         {
+            if (combat != null && combat.InPractice) return Fail("Không thể đổi trang bị hoặc dùng vật phẩm khi tỷ thí");
             EnsureInitialized();
             int bagSlot = Bag.FindSlotByInstanceId(instanceId);
             if (bagSlot < 0) return Fail("Không tìm thấy món trong hành trang");
@@ -349,6 +360,7 @@ namespace HuyenLo.Probes.Economy
 
         public ActionResult TryUnequip(EquipmentSlot slot)
         {
+            if (combat != null && combat.InPractice) return Fail("Không thể đổi trang bị hoặc dùng vật phẩm khi tỷ thí");
             EnsureInitialized();
             if (!equipped.TryGetValue(slot, out var current) || current == null)
                 return Fail("Ô trang bị đang trống");
@@ -413,7 +425,7 @@ namespace HuyenLo.Probes.Economy
         {
             EnsureInitialized();
             if (checkRange && !IsWithinNpcRange(npc)) return Fail("Hãy đứng gần NPC (≤ 2u) để giao dịch");
-            if (combat != null && combat.PlayerHP <= 0) return Fail("Đang gục, không thể mua hàng");
+            if (combat != null && combat.PlayerHP <= 0) return Fail("Đang kiệt sức, không thể mua hàng");
             var def = catalog != null ? catalog.Get(templateId) : null;
             if (!ShopRules.CanBuy(npc, def, combat != null ? combat.PlayerClass : 0, out string reason))
                 return Fail(reason);
@@ -428,7 +440,13 @@ namespace HuyenLo.Probes.Economy
             {
                 return Fail("Tổng giá trị vượt giới hạn cho phép");
             }
-            if (Gold < totalPrice)
+            // A new player can spend the advance elsewhere. Cover only the
+            // outstanding tutorial units at checkout, never credit extra gold.
+            bool assisted = Gold < totalPrice && npc == NpcId.YenThao &&
+                TryGetComponent<HuyenLo.Probes.Simulation.QuestSession>(out var tutorial) &&
+                tutorial.Machine.OutstandingPurchase(templateId) >= quantity;
+            if (assisted) totalPrice = Gold;
+            else if (Gold < totalPrice)
                 return Fail($"Không đủ Vàng (cần {totalPrice:N0}, hiện có {Gold:N0})");
 
             ItemRarity buyRarity = def.IsEquipment ? ItemRarity.Common : def.defaultRarity;
@@ -439,7 +457,8 @@ namespace HuyenLo.Probes.Economy
             Bag.TryAdd(def, quantity, out _, buyRarity);
             NotifyChanged();
             OnItemGained?.Invoke(def.id, quantity);
-            OnItemPurchased?.Invoke(def.id, npc);
+            OnItemPurchased?.Invoke(def.id, npc, quantity);
+            if (assisted) return Ok($"Yên Thảo bù phần còn thiếu. Đã mua {quantity}× {def.displayName} (−{totalPrice:N0} Vàng)");
             return Ok($"Đã mua <b>{quantity}× {def.displayName}</b> (−{totalPrice:N0} Vàng)");
         }
 
@@ -447,7 +466,7 @@ namespace HuyenLo.Probes.Economy
         {
             EnsureInitialized();
             if (checkRange && !IsWithinNpcRange(npc)) return Fail("Hãy đứng gần NPC (≤ 2u) để bán");
-            if (combat != null && combat.PlayerHP <= 0) return Fail("Đang gục, không thể bán hàng");
+            if (combat != null && combat.PlayerHP <= 0) return Fail("Đang kiệt sức, không thể bán hàng");
 
             if (!TryGetItemAndDef(instanceId, out var inst, out var def, out bool isEq, out _))
                 return Fail("Không tìm thấy vật phẩm");
@@ -484,7 +503,7 @@ namespace HuyenLo.Probes.Economy
             if (checkRange && !IsWithinNpcRange(NpcId.BachLuyen))
                 return Fail("Hãy đứng gần Bách Luyện (≤ 2u) để cường hóa");
             if (combat != null && combat.PlayerHP <= 0)
-                return Fail("Đang gục, không thể cường hóa");
+                return Fail("Đang kiệt sức, không thể cường hóa");
 
             var inst = Bag.FindByInstanceId(instanceId);
             if (inst == null)
@@ -526,7 +545,7 @@ namespace HuyenLo.Probes.Economy
             if (checkRange && !IsWithinNpcRange(NpcId.BachLuyen))
                 return Fail("Hãy đứng gần Bách Luyện (≤ 2u) để chuyển giao");
             if (combat != null && combat.PlayerHP <= 0)
-                return Fail("Đang gục, không thể chuyển giao");
+                return Fail("Đang kiệt sức, không thể chuyển giao");
 
             var src = Bag.FindByInstanceId(sourceInstanceId);
             var dst = Bag.FindByInstanceId(targetInstanceId);
@@ -623,7 +642,7 @@ namespace HuyenLo.Probes.Economy
             if (checkRange && !IsWithinNpcRange(NpcId.MocAn))
                 return Fail("Hãy đứng gần Mộc An (≤ 2u) để nghỉ ngơi");
             if (combat == null) return Fail("Thiếu CombatSession");
-            if (combat.PlayerHP <= 0) return Fail("Đang gục — dùng Hồi Sinh Phù hoặc F5");
+            if (combat.PlayerHP <= 0) return Fail("Đang kiệt sức — dùng Hồi Sinh Phù hoặc F5");
             combat.HealPlayer(combat.MaxHP, combat.MaxMP);
             NotifyChanged();
             return Ok("Nghỉ ngơi tại Mộc An: đã hồi đầy HP và MP");
@@ -652,6 +671,7 @@ namespace HuyenLo.Probes.Economy
 
         public ActionResult TryUseItem(long bagInstanceId)
         {
+            if (combat != null && combat.InPractice) return Fail("Không thể đổi trang bị hoặc dùng vật phẩm khi tỷ thí");
             EnsureInitialized();
             var inst = Bag.FindByInstanceId(bagInstanceId);
             if (inst == null) return Fail("Không tìm thấy vật phẩm trong túi");
@@ -663,7 +683,7 @@ namespace HuyenLo.Probes.Economy
             if (def.id == "util_hoi_sinh_phu")
             {
                 if (combat == null || combat.PlayerHP > 0)
-                    return Fail("Hồi Sinh Phù chỉ dùng khi nhân vật đã gục");
+                    return Fail("Hồi Sinh Phù chỉ dùng khi nhân vật đang kiệt sức");
                 Bag.TryRemoveByInstanceId(bagInstanceId, 1, out _);
                 combat.RevivePlayer(0.5f, 2f);
                 NotifyChanged();
@@ -671,7 +691,7 @@ namespace HuyenLo.Probes.Economy
             }
 
             if (combat != null && combat.PlayerHP <= 0)
-                return Fail("Đang gục, không thể dùng vật phẩm này");
+                return Fail("Đang kiệt sức, không thể dùng vật phẩm này");
             if (combat != null && combat.PlayerLevel < def.requiredLevel)
                 return Fail($"Cần cấp {def.requiredLevel} để sử dụng {def.displayName}");
 
@@ -708,7 +728,9 @@ namespace HuyenLo.Probes.Economy
                     Bag.TryRemoveByInstanceId(bagInstanceId, 1, out _);
                     int hpGain = Mathf.Max(1, EvaluatedCharacterStats.RoundHalfUp(combat.MaxHP * def.potionRestorePct));
                     int hpTicks = Mathf.Max(1, Mathf.RoundToInt(PotionEffectDurationSeconds / PotionTickIntervalSeconds));
-                    int hpFirst = Mathf.Max(1, Mathf.Min(hpGain, hpGain / hpTicks));
+                    int hpFirst = hpGain > 1
+                        ? Mathf.Clamp(EvaluatedCharacterStats.RoundHalfUp(hpGain * 0.35f), 1, hpGain - 1)
+                        : 1;
                     combat.HealPlayer(hpFirst, 0);
                     ActiveHpPotionTemplateId = def.id;
                     HpPotionEffectRemaining = PotionEffectDurationSeconds;
@@ -718,7 +740,7 @@ namespace HuyenLo.Probes.Economy
                     hpPotionReadyAt = combat.Clock + PotionCooldownSeconds;
                     ResolveFeedbackFx()?.PlayHeal(combat.transform.position, combat.transform);
                     NotifyChanged();
-                    return Ok($"Đã uống {def.displayName} (hồi dần {hpGain} HP trong {PotionEffectDurationSeconds:0}s)");
+                    return Ok($"Đã uống {def.displayName} (hồi ngay {hpFirst} HP, tổng {hpGain} HP trong {PotionEffectDurationSeconds:0}s)");
 
                 case ItemCategory.MpPotion:
                     if (combat == null) return Fail("Thiếu CombatSession");
@@ -772,7 +794,7 @@ namespace HuyenLo.Probes.Economy
         public ActionResult TryQuickHpPotion()
         {
             if (combat == null) return Fail("Thiếu CombatSession");
-            if (combat.PlayerHP <= 0) return Fail("Đang gục, không thể dùng bình HP");
+            if (combat.PlayerHP <= 0) return Fail("Đang kiệt sức, không thể dùng bình HP");
             if (combat.PlayerHP >= combat.MaxHP) return Fail("HP đã đầy");
             if (HpPotionEffectRemaining > 0.001f) return Fail($"Bình HP đang hồi phục ({HpPotionEffectRemaining:0.0}s)");
             if (HpPotionCooldownRemaining > 0.001f) return Fail($"Bình HP chờ hồi chiêu ({HpPotionCooldownRemaining:0.0}s)");
@@ -786,7 +808,7 @@ namespace HuyenLo.Probes.Economy
         public ActionResult TryQuickMpPotion()
         {
             if (combat == null) return Fail("Thiếu CombatSession");
-            if (combat.PlayerHP <= 0) return Fail("Đang gục, không thể dùng bình MP");
+            if (combat.PlayerHP <= 0) return Fail("Đang kiệt sức, không thể dùng bình MP");
             if (combat.PlayerMP >= combat.MaxMP) return Fail("MP đã đầy");
             if (MpPotionEffectRemaining > 0.001f) return Fail($"Bình MP đang hồi phục ({MpPotionEffectRemaining:0.0}s)");
             if (MpPotionCooldownRemaining > 0.001f) return Fail($"Bình MP chờ hồi chiêu ({MpPotionCooldownRemaining:0.0}s)");
@@ -800,7 +822,7 @@ namespace HuyenLo.Probes.Economy
         public ActionResult TryQuickFood()
         {
             if (combat == null) return Fail("Thiếu CombatSession");
-            if (combat.PlayerHP <= 0) return Fail("Đang gục, không thể ăn thức ăn");
+            if (combat.PlayerHP <= 0) return Fail("Đang kiệt sức, không thể ăn thức ăn");
 
             ItemDefinition activeDef = !string.IsNullOrEmpty(ActiveFoodTemplateId) && FoodRemainingSeconds > 0.001f && catalog != null
                 ? catalog.Get(ActiveFoodTemplateId)
@@ -919,7 +941,7 @@ namespace HuyenLo.Probes.Economy
         public ActionResult TrySplitBagSlot(int slotIndex, int splitQty)
         {
             EnsureInitialized();
-            if (combat != null && combat.PlayerHP <= 0) return Fail("Đang gục, không thể thao tác hành trang");
+            if (combat != null && combat.PlayerHP <= 0) return Fail("Đang kiệt sức, không thể thao tác hành trang");
             if (!Bag.TrySplitStack(slotIndex, splitQty, id => catalog != null && catalog.Get(id)?.stackable == true, out int destSlot, out string reason))
                 return Fail(reason);
 

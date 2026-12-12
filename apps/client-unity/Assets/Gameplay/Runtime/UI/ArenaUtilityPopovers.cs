@@ -17,7 +17,10 @@ namespace HuyenLo.Probes.UI
         Journey = 2,
         Settings = 3,
         Chat = 4,
-        Menu = 5
+        Menu = 5,
+        Hunt,
+        Atlas,
+        MapMenu
     }
 
     public sealed class ArenaUtilityPopovers : MonoBehaviour
@@ -45,6 +48,7 @@ namespace HuyenLo.Probes.UI
 
         public void Open(UtilityPopoverKind kind)
         {
+            if (kind == UtilityPopoverKind.MapMenu) kind = UtilityPopoverKind.Atlas;
             EnsureBuilt();
             activeKind = kind;
             RebuildContent();
@@ -143,7 +147,7 @@ namespace HuyenLo.Probes.UI
             frameRect.anchorMin = frameRect.anchorMax = new Vector2(0.5f, chat ? 0f : 0.5f);
             frameRect.pivot = new Vector2(0.5f, chat ? 0f : 0.5f);
             frameRect.anchoredPosition = new Vector2(0f, chat ? 64f : 0f);
-            frameRect.sizeDelta = isMenu ? new Vector2(310f, 412f) : chat ? new Vector2(560f, 248f) : new Vector2(560f, 440f);
+            frameRect.sizeDelta = activeKind == UtilityPopoverKind.Atlas ? new Vector2(840, 520) : isMenu ? new Vector2(310f, 454f) : chat ? new Vector2(560f, 248f) : new Vector2(560f, 440f);
             ArenaUiStyle.Stretch((RectTransform)historyScroll.transform, isMenu ? 18 : 22, chat ? 54 : 20, isMenu ? 18 : 22, 60);
             if (contentHost.TryGetComponent<VerticalLayoutGroup>(out var contentVlg))
                 contentVlg.spacing = isMenu ? 6f : 8f;
@@ -152,8 +156,79 @@ namespace HuyenLo.Probes.UI
             historyScroll.verticalNormalizedPosition = 1f;
 
             var theme = router.Theme;
+            var control = router.Combat != null ? router.Combat.GetComponent<BambooProbeInput>() : null;
             switch (activeKind)
             {
+                case UtilityPopoverKind.MapMenu:
+                case UtilityPopoverKind.Atlas:
+                    titleText.text = "Sơn hà Huyền Lộ";
+                    var zones = router.Combat.GetComponent<ArenaMockZoneManager>();
+                    var zone = zones.FindZone(zones.CurrentZoneId);
+                    badgeText.text = "Đang ở " + zone.displayName + "   ·   Hình thoi vàng đánh dấu vị trí hiện tại";
+                    var atlasHost = ArenaUiStyle.CreateRect("WorldChartHost", contentHost);
+                    atlasHost.gameObject.AddComponent<LayoutElement>().preferredHeight = 268;
+                    if (theme.worldMapSprite != null)
+                    {
+                        var backdrop = ArenaUiStyle.CreateRect("WorldBackdrop", atlasHost).gameObject.AddComponent<Image>();
+                        ArenaUiStyle.Stretch(backdrop.rectTransform, 2f, 2f, 2f, 2f);
+                        backdrop.sprite = theme.worldMapSprite;
+                        backdrop.preserveAspect = false;
+                        backdrop.raycastTarget = false;
+                    }
+                    var atlas = ArenaUiStyle.CreateRect("WorldChart", atlasHost);
+                    ArenaUiStyle.Stretch(atlas);
+                    atlas.gameObject.AddComponent<ArenaTravelChart>().Bind(router, ArenaTravelChart.Mode.World);
+                    var local = ArenaUiStyle.CreateRect("ZoneChart", contentHost);
+                    local.gameObject.AddComponent<LayoutElement>().preferredHeight = 76;
+                    local.gameObject.AddComponent<ArenaTravelChart>().Bind(router, ArenaTravelChart.Mode.Local);
+                    AddSectionText(theme, "<color=#ffda61>Vàng · Bạn</color>     <color=#74f19c>Lục · NPC</color>     <color=#ff5636>Đỏ · Hỏa</color>     <color=#47b3ff>Lam · Băng</color>     Viền sáng · Thủ lĩnh");
+                    AddNamedActionRow(theme,
+                        ("ToggleMiniMapBtn", router.HudView != null && router.HudView.MiniMapVisible ? "Ẩn bản đồ nhỏ" : "Hiện bản đồ nhỏ",
+                            () => { router.HudView?.ToggleMiniMap(); RebuildContent(); }),
+                        ("CloseAtlasBtn", "Đóng", () => router.CloseTopModal()));
+                    break;
+                case UtilityPopoverKind.Hunt:
+                    titleText.text = "Thiên Biến Lệnh";
+                    badgeText.text = "Tự di chuyển và đánh bằng chiêu đang chọn";
+                    AddSectionText(theme, "Auto không đánh Thủ lĩnh (Boss), nhặt đồ của bạn trong vòng 3,5 m trước khi đi tiếp. Có thể bật ưu tiên bỏ quái thường để dịch chuyển săn Linh Biến.");
+                    var seen = new HashSet<string>();
+                    void Target(string id, string label)
+                    {
+                        AddMenuOption(theme, seen.Count, label, () =>
+                        {
+                            router.CloseTopModal();
+                            control.StartHunt(id);
+                        });
+                    }
+                    if (!router.Combat.InPractice)
+                    {
+                        bool bossPresent = false;
+                        int nonBossCount = 0;
+                        foreach (var m in router.Combat.Mobs)
+                        {
+                            var def = m.view?.Definition;
+                            if (def == null) continue;
+                            if (def.boss) { bossPresent = true; continue; }
+                            if (!def.dummy) nonBossCount++;
+                        }
+                        if (nonBossCount > 0)
+                            Target(null, bossPresent ? "Tất cả quái thường (trừ Thủ lĩnh)" : "Tất cả");
+                        foreach (var m in router.Combat.Mobs)
+                        {
+                            var def = m.view?.Definition;
+                            if (def == null || def.boss || def.dummy) continue;
+                            if (seen.Add(def.id)) Target(def.id, def.displayName);
+                        }
+                    }
+                    frameRect.sizeDelta = new Vector2(560, Mathf.Min(480, 344 + seen.Count * 40));
+                    if (seen.Count == 0) AddSectionText(theme, "Khu vực này không có quái thường để tự đánh.");
+                    AddToggleRow(theme, "HuntLinhBien", "Ưu tiên săn Linh Biến (tự tele)", control.HuntLinhBienPriority,
+                        () => { control.HuntLinhBienPriority = !control.HuntLinhBienPriority; RebuildContent(); });
+                    AddToggleRow(theme, "LootCircle", "Hiện vòng nhặt đồ", control.ShowPickupRadius,
+                        () => { control.ShowPickupRadius = !control.ShowPickupRadius; RebuildContent(); });
+                    AddActionRow(theme, ("Cài đặt hồi phục", () => router.OpenUtility(UtilityPopoverKind.Settings)),
+                        ("Đóng", () => router.CloseTopModal()));
+                    break;
                 case UtilityPopoverKind.Menu:
                     titleText.text = "Menu";
                     badgeText.text = "Mũi tên chọn · 1 / Enter mở · 2 / Esc đóng";
@@ -162,13 +237,10 @@ namespace HuyenLo.Probes.UI
                     AddMenuOption(theme, 2, "Kỹ năng [K]", () => router.ToggleInventory(CharacterTab.Skills));
                     AddMenuOption(theme, 3, "Nhiệm vụ [Q]", () => router.OpenUtility(UtilityPopoverKind.Quest));
                     AddMenuOption(theme, 4, "Hành trình [J]", () => router.OpenUtility(UtilityPopoverKind.Journey));
-                    AddMenuOption(theme, 5, $"Khu vực [M] · {(router.HudView != null && router.HudView.IsMapInfoVisible ? "BẬT" : "TẮT")}", () =>
-                    {
-                        router.HudView?.ToggleMapInfoVisible();
-                        router.CloseTopModal();
-                    });
+                    AddMenuOption(theme, 5, "Bản đồ [M]", () => router.OpenUtility(UtilityPopoverKind.Atlas));
                     AddMenuOption(theme, 6, "Trò chuyện [H]", () => router.OpenUtility(UtilityPopoverKind.Chat));
                     AddMenuOption(theme, 7, "Cài đặt [O]", () => router.OpenUtility(UtilityPopoverKind.Settings));
+                    AddMenuOption(theme, 8, "Tự sát (Thoát kẹt)", () => router.TriggerSelfDefeat());
                     break;
 
                 case UtilityPopoverKind.Quest:
@@ -221,6 +293,22 @@ namespace HuyenLo.Probes.UI
                     badgeText.text = $"Tỷ lệ giao diện: {Mathf.RoundToInt(currentScale * 100f)}% · Nhấn để bật/tắt";
                     bool keepInPack = router.Combat != null && router.Combat.KeepTargetInPack;
 
+                    if (control != null)
+                    {
+                        AddSectionHeader(theme, "Tự hồi phục · Tạm ngưng khi tỷ thí");
+                        void Threshold(string label, int value, System.Action<int> set)
+                        {
+                            (string, bool, System.Action) Choice(int n) =>
+                                (n == 0 ? "Tắt" : n + "%", value == n, () => { set(n); RebuildContent(); });
+                            AddOptionPillsRow(theme, label, Choice(0), Choice(20), Choice(30), Choice(40), Choice(50), Choice(60), Choice(80));
+                        }
+                        Threshold("HP dưới", control.AutoHpPercent, n => control.AutoHpPercent = n);
+                        Threshold("MP dưới", control.AutoMpPercent, n => control.AutoMpPercent = n);
+                        AddToggleRow(theme, "Eat", "Ăn khi hết hiệu lực", control.AutoFood,
+                            () => { control.AutoFood = !control.AutoFood; RebuildContent(); });
+                        AddToggleRow(theme, "ShowRadius", "Hiện vòng nhặt đồ khi Auto", control.ShowPickupRadius,
+                            () => { control.ShowPickupRadius = !control.ShowPickupRadius; RebuildContent(); });
+                    }
                     AddSectionHeader(theme, "Giao diện & Âm thanh");
                     AddOptionPillsRow(theme, "Tỷ lệ UI",
                         ("90%", Mathf.Approximately(currentScale, 0.90f), () => SetScale(0.90f)),
@@ -249,7 +337,7 @@ namespace HuyenLo.Probes.UI
                         router.ShowQuestArrow = !router.ShowQuestArrow;
                         RebuildContent();
                     });
-                    AddToggleRow(theme, "ToggleMapCard", "Thẻ thông tin khu vực [M]",
+                    AddToggleRow(theme, "ToggleMapCard", "Thẻ thông tin khu vực",
                         router.HudView != null && router.HudView.IsMapInfoVisible, () =>
                     {
                         router.HudView?.ToggleMapInfoVisible();
@@ -263,8 +351,8 @@ namespace HuyenLo.Probes.UI
                         "• Trong bảng: Mũi tên chọn · 1 / Enter xác nhận · 2 quay lại · Esc đóng hết\n" +
                         "• Mở Menu nhanh: 1 (khi không mở bảng) · Khóa/đổi mục tiêu: Tab / Shift+Tab\n" +
                         "• Chọn chiêu: 3 / 4 / 5 · Dùng nhanh Máu / Linh lực / Ăn: 6 / 7 / R\n" +
-                        "• Phím nhanh: F/B Túi · C Thuộc tính · K Kỹ năng · Q NV · J Hành trình · M Khu vực · H Chat · O Cài đặt · F12/` DEV\n" +
-                        "• Chuyển map nhanh (Fn+số): F1–F8 (hoặc Alt+1–8) tới 8 map NSO · F9 / F10 / Alt+0 về Sân Test");
+                        "• Phím nhanh: F/B Túi · C Thuộc tính · K Kỹ năng · Q NV · J Hành trình · M Bản đồ · H Chat · O Cài đặt · F12/` DEV\n" +
+                        "• Auto chọn loài và nhặt đồ · Bản đồ xem toàn tuyến · Bản đồ nhỏ theo dõi vị trí");
                     break;
 
                 case UtilityPopoverKind.Chat:
@@ -325,6 +413,17 @@ namespace HuyenLo.Probes.UI
                 ArenaUiStyle.CreateButton("Btn", row, theme, it.label, 140, 32, 13f, it.action);
         }
 
+        private void AddNamedActionRow(ArenaUiTheme theme, params (string name, string label, System.Action action)[] items)
+        {
+            var row = ArenaUiStyle.CreateRect("Actions", contentHost);
+            row.sizeDelta = new Vector2(0, 34);
+            var rowLe = row.gameObject.AddComponent<LayoutElement>(); rowLe.minHeight = 34; rowLe.preferredHeight = 34;
+            var h = row.gameObject.AddComponent<HorizontalLayoutGroup>();
+            h.spacing = 8; h.childControlWidth = true; h.childControlHeight = true; h.childForceExpandWidth = true;
+            foreach (var it in items)
+                ArenaUiStyle.CreateButton(it.name, row, theme, it.label, 140, 32, 13f, it.action);
+        }
+
         private void AddSectionHeader(ArenaUiTheme theme, string title)
         {
             var hdr = ArenaUiStyle.CreateRect("SectionHeader", contentHost);
@@ -368,8 +467,8 @@ namespace HuyenLo.Probes.UI
             {
                 var btn = ArenaUiStyle.CreateButton("Pill", card.transform, theme, p.text, 54f, 26f, 11.5f, p.onClick);
                 var pLe = btn.gameObject.AddComponent<LayoutElement>();
-                pLe.minWidth = 50f;
-                pLe.preferredWidth = 54f;
+                pLe.minWidth = pills.Length >= 7 ? 46f : 50f;
+                pLe.preferredWidth = pills.Length >= 7 ? 48f : 54f;
                 pLe.flexibleWidth = 0f;
                 if (btn.image != null)
                     btn.image.color = p.active ? new Color(0.32f, 0.88f, 0.56f, 1f) : new Color(0.70f, 0.68f, 0.75f, 0.85f);
@@ -446,30 +545,11 @@ namespace HuyenLo.Probes.UI
             string targetLabel,
             string directionHint)
         {
-            QuestDefinition focus = null;
-            QuestState focusState = QuestState.Locked;
-
-            for (int pass = 0; pass < 3 && focus == null; pass++)
-            {
-                for (int i = 0; i < QuestCatalog.All.Length; i++)
-                {
-                    var def = QuestCatalog.All[i];
-                    var st = machine.GetQuestState(def.id, playerLevel);
-                    if ((pass == 0 && st == QuestState.ReadyToTurnIn) ||
-                        (pass == 1 && st == QuestState.InProgress) ||
-                        (pass == 2 && st == QuestState.Available))
-                    {
-                        focus = def;
-                        focusState = st;
-                        break;
-                    }
-                }
-            }
-
+            var focus = router.QuestSession.FindPriorityQuest(playerLevel, out var focusState);
             if (focus == null)
             {
                 AddSectionHeader(theme, "Mục tiêu hiện tại");
-                AddSectionText(theme, "<color=#7ee39b>Đã hoàn thành toàn bộ tuyến nhiệm vụ Q1–Q12!</color>");
+                AddSectionText(theme, router.QuestSession.GetHudTrackerBody());
                 return;
             }
 
@@ -480,14 +560,14 @@ namespace HuyenLo.Probes.UI
                     ? "<color=#ffe07a>[Đang thực hiện]</color>"
                     : "<color=#ffe07a>[Có thể nhận]</color>";
 
-            AddSectionHeader(theme, $"Mục tiêu chính · {focus.id} {focus.title}{optTag}");
+            AddSectionHeader(theme, $"Đang theo dõi · {focus.title}{optTag}");
 
             var sb = new StringBuilder();
             sb.Append($"• Trạng thái: {stateLabel}");
             if (focusState == QuestState.InProgress && focus.steps != null && focus.steps.Length > 0)
             {
                 int stepIdx = Mathf.Clamp(machine.GetActiveStepIndex(focus.id), 0, focus.steps.Length - 1);
-                var step = focus.steps[stepIdx];
+                var step = focus.id == "Q11" && stepIdx >= 3 ? router.QuestSession.NextSeal() : focus.steps[stepIdx];
                 int prog = machine.GetStepProgress(focus.id);
                 string countStr = step.requiredCount > 1 ? $" ({prog}/{step.requiredCount})" : "";
                 sb.Append($"\n• Bước kế tiếp: <b>{step.summary}{countStr}</b>");
@@ -563,18 +643,18 @@ namespace HuyenLo.Probes.UI
                 {
                     if (activeSb.Length > 0) activeSb.Append('\n');
                     string statusTag = state == QuestState.ReadyToTurnIn ? "<color=#7ee39b>[Sẵn sàng trả]</color>" : "<color=#ffe07a>[Đang làm]</color>";
-                    activeSb.Append($"• {statusTag} {def.id} {def.title}{optTag}");
+                    activeSb.Append($"• {statusTag} {def.title}{optTag}");
                 }
                 else if (state == QuestState.Available)
                 {
                     if (availableSb.Length > 0) availableSb.Append('\n');
-                    availableSb.Append($"• <color=#ffe07a>[!]</color> {def.id} {def.title}{optTag} (Lv.{def.requiredLevel})");
+                    availableSb.Append($"• <color=#ffe07a>[!]</color> {def.title}{optTag} (Lv.{def.requiredLevel})");
                 }
                 else if (state == QuestState.Completed)
                 {
                     completedCount++;
                     if (completedSb.Length > 0) completedSb.Append(", ");
-                    completedSb.Append(def.id);
+                    completedSb.Append(def.title);
                 }
             }
 

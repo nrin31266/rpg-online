@@ -345,6 +345,7 @@ namespace HuyenLo.Probes
         {
             RestoreWater();
             ClearInput();
+            transform.position = new Vector3(position.x, position.y, transform.position.z);
             body.position = position;
             body.linearVelocity = Vector2.zero;
             Grounded = OnWaterSurface = Submerged = jumpActive = false;

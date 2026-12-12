@@ -1,5 +1,7 @@
 # Huyền Lộ — Trang bị và kinh tế
 
+**Demo offline.** Dùng [vật phẩm và thưởng theo nhiệm vụ](quests-and-narrative.md#quest-rules). Nấm Sương của Q4 là `q_nam_suong` giao Yên Thảo. Mẫu bán cho Bách Luyện và quyền nhận bền vững mô tả bên dưới thuộc thiết kế online. Trong Cài đặt [O], chọn riêng ngưỡng HP, MP và tự ăn. Mặc định tắt. Chỉ dùng khi thấp hơn ngưỡng và còn bình hợp cấp, giữ thời gian hồi như dùng tay. Ăn khi hết hiệu lực và có đồ hợp lệ trong túi. Các lựa chọn áp dụng trong phiên và tạm ngưng khi tỷ thí.
+
 Các số gắn BASELINE/TUNABLE là mốc thử, cần kiểm và hiệu chỉnh khi chơi thật.
 
 **Nguyên tắc hồi Linh lực:** thức ăn là nguồn hồi phục chính khi săn quái lâu; người chơi cần mua và dự trữ. Nếu hồi phục chưa đủ, kiểm và hiệu chỉnh thức ăn trước. Không tự thêm hồi MP miễn phí, đòn đánh phái không tốn MP, giảm chi phí S1/S2 hoặc tự dùng thức ăn.
@@ -67,12 +69,12 @@ Khi rơi trang bị, chọn đều giữa các ô hợp lệ. Nấm Lv 2 / Sói 
 
 | Ô trang bị | Chỉ số chịu phẩm chất | Tinh Hoa I tại +4 | Tinh Hoa II tại +8 (chỉ bậc III) |
 | --- | --- | --- | --- |
-| Vũ khí | HP / MP / ATK; thêm ACC nếu là Cung | +12 Sát thương | +10 điểm % Chí mạng |
-| Giáp | HP / MP / DEF | +10 Phòng thủ | +22 Phòng thủ |
-| Nhẫn | HP / MP / ACC | +7 điểm % Chí mạng | +20 điểm % Chí mạng |
-| Dây chuyền | HP / MP / EVA | +42 Linh lực | +40 Né tránh |
-| Ngọc bội | HP / MP / DEF | +65 Máu | +160 Máu |
-| Pháp ấn | HP / MP / ACC | +22 Chính xác | +50 Chính xác |
+| Vũ khí | HP / MP / ATK; thêm ACC nếu là Cung | +28 Sát thương, +8% Công | +65 Sát thương, +18% Công, +12 điểm % Chí mạng |
+| Giáp | HP / MP / DEF | +32 Phòng thủ, +140 Máu | +80 Phòng thủ, +360 Máu, +28 Né tránh |
+| Nhẫn | HP / MP / ACC | +10 điểm % Chí mạng, +35 Chính xác | +20 điểm % Chí mạng, +85 Chính xác, +45 Sát thương |
+| Dây chuyền | HP / MP / EVA | +90 Linh lực, +36 Né tránh | +220 Linh lực, +95 Né tránh, +8 điểm % Chí mạng |
+| Ngọc bội | HP / MP / DEF | +160 Máu, +22 Phòng thủ | +420 Máu, +60 Phòng thủ, +10% Công |
+| Pháp ấn | HP / MP / ACC | +45 Chính xác, +55 Linh lực | +110 Chính xác, +140 Linh lực, +14% Công |
 
 Rarity Common 1 / Uncommon 1,08 / Rare 1,16 / Epic 1,25 nhân theo cột chỉ số chịu phẩm chất (với trang bị); cả 57 vật phẩm trong catalog (`ArenaItemCatalog`, gồm đủ 8 vật phẩm nhiệm vụ `q_vai_boc_chuoi`, `q_nam_suong`, `q_dau_troc_khi`, `q_vat_chung_doat_mach`, `q_nguyen_lieu_co_an` và `q_manh_tran_an_1..3` đều đánh dấu `QuestBound` không bán/gửi kho) đều mang một trong 4 bậc này để render đồng bộ `rarityFrame` trong ô túi đồ và bảng chi tiết. Chí mạng gốc của Kiếm/Nhẫn và tốc chạy Giáp giữ nguyên. Weapon và Armor đổi hình nhân vật; bốn ô còn lại chỉ đổi chỉ số và icon.
 
@@ -85,24 +87,24 @@ Cùng cấp + dùng cùng hệ số ở mọi bậc; bậc chỉ đổi chỉ s�
 | Cấp đạt | Tỉ lệ thành công | Vàng / lần | Huyền Tinh Thạch / lần | Hệ số ATK / HP / MP / DEF | Mốc mở |
 | --- | ---: | ---: | ---: | ---: | --- |
 | +0 | — | — | — | 1,00 | — |
-| +1 | 100% | 100 | 1 | 1,09 | — |
-| +2 | 90% | 200 | 1 | 1,19 | — |
-| +3 | 80% | 350 | 2 | 1,30 | — |
-| +4 | 65% | 550 | 3 | 1,43 | Tinh Hoa I, mọi bậc |
-| +5 | 45% | 850 | 5 | 1,57 | Bậc II/III |
-| +6 | 35% | 1.300 | 7 | 1,72 | Bậc II/III |
-| +7 | 25% | 2.000 | 10 | 1,88 | Chỉ bậc III |
-| +8 | 15% | 3.200 | 14 | 2,06 | Tinh Hoa II, chỉ bậc III |
+| +1 | 100% | 100 | 1 | 1,15 | — |
+| +2 | 90% | 200 | 1 | 1,32 | — |
+| +3 | 80% | 350 | 2 | 1,52 | — |
+| +4 | 65% | 550 | 3 | 1,78 | Tinh Hoa I, mọi bậc |
+| +5 | 45% | 850 | 5 | 2,06 | Bậc II/III |
+| +6 | 35% | 1.300 | 7 | 2,38 | Bậc II/III |
+| +7 | 25% | 2.000 | 10 | 2,74 | Chỉ bậc III |
+| +8 | 15% | 3.200 | 14 | 3,16 | Tinh Hoa II, chỉ bậc III |
 
-Thứ tự tính từng món: ATK/HP/MP/DEF gốc × hệ số phẩm chất × hệ số cường hóa; ACC/EVA gốc (gồm ACC Cung) thuộc cột chỉ số chịu phẩm chất chỉ × hệ số phẩm chất, **không** × hệ số cường hóa; Chí mạng gốc của Kiếm/Nhẫn và tốc chạy Giáp giữ nguyên. Sau đó cộng riêng theo cấp: Vũ khí +0,75 điểm % Chí mạng; Nhẫn +2 ACC và +1,25 điểm % Chí mạng; Dây chuyền +4 EVA; Pháp ấn +3 ACC. Vũ khí có ATK% vẫn cộng 1,5 điểm % ATK mỗi cấp như trước.
+Thứ tự tính từng món: ATK/HP/MP/DEF gốc × hệ số phẩm chất × hệ số cường hóa; ACC/EVA gốc (gồm ACC Cung) thuộc cột chỉ số chịu phẩm chất chỉ × hệ số phẩm chất, **không** × hệ số cường hóa; Chí mạng gốc của Kiếm/Nhẫn và tốc chạy Giáp giữ nguyên. Sau đó cộng riêng theo cấp: Vũ khí +1 điểm % Chí mạng; Nhẫn +4 ACC và +1,5 điểm % Chí mạng; Dây chuyền +6 EVA; Pháp ấn +5 ACC. Vũ khí có ATK% cộng thêm +2,5 điểm % ATK mỗi cấp.
 
-Cộng Tinh Hoa I/II vào chỉ số tương ứng sau phép nhân. Hai mốc cộng dồn cùng các bonus theo cấp. Ở Lv 20 với đủ sáu món III +8, Cung đạt **60%** và Kiếm đạt **61,5% chí mạng** trước buff. Đây là mốc cân bằng của bản mẫu, cần đo TTK và nhịp kiếm đồ khi chơi.
+Cộng Tinh Hoa I/II (cụm thuộc tính ẩn +4 / +8) vào chỉ số tương ứng sau phép nhân. Hai mốc cộng dồn cùng các bonus theo cấp. Ở Lv 20 với đủ sáu món III +8, Cung đạt **77%** và Kiếm đạt **78,5% chí mạng** trước buff. Đây là mốc cân bằng của bản mẫu, cần đo TTK và nhịp kiếm đồ khi chơi.
 
 Cộng các món với nền nhân vật và điểm thuộc tính; cuối cùng mới áp nội tại nền tảng Kiếm/Cung một lần. Tốc chạy cộng tuyến tính: `MoveSpeedMultiplier = 1 + 0,0005 × AGI + Giáp%/100`; không nhân lại theo phẩm chất/cường hóa. Giữ số lẻ nội bộ, chỉ làm tròn khi UI/sát thương cần. Tinh Hoa tính từ cấp item, không cộng dồn lại khi mặc hoặc tải save.
 
 Ca kiểm từ +0 tới trần từng bậc nằm tại [Kiểm thử và cân bằng](../04-production/playtest-and-balance.md#gear-upgrade-values).
 
-**Ví dụ kiểm chứng:** Kim Long Rare III +8 có HP = 260 × 1,16 × 2,06 = **621,296**. MP = 96 × 1,16 × 2,06 = **229,4016**. DEF = 24 × 1,16 × 2,06 + 10 + 22 = **89,3504**. Tốc chạy từ Giáp vẫn **+6%**. Cộng vào nền nhân vật trước khi áp Kiếm Cốt. Preview, stat panel và save load dùng cùng evaluator.
+**Ví dụ kiểm chứng:** Kim Long Rare III +8 có HP = 260 × 1,16 × 3,16 + 140 + 360 = **1.453,056**. MP = 96 × 1,16 × 3,16 = **351,8976**. DEF = 24 × 1,16 × 3,16 + 32 + 80 = **199,9744**, kèm Né tránh +28 từ Tinh Hoa II. Tốc chạy từ Giáp vẫn **+6%**. Cộng vào nền nhân vật trước khi áp Kiếm Cốt. Preview, stat panel và save load dùng cùng evaluator.
 
 ## Chuyển giao cường hóa — P0 tại Bách Luyện
 
@@ -218,10 +220,10 @@ Nhân vật không tự hồi khi thiếu thức ăn. Thức ăn là nguồn h�
 
 | Item | Lv | Hiệu quả | Giá Vàng |
 | --- | ---: | --- | ---: |
-| Mạch Hương Bính | 1 | Mỗi 0,5 s +3 HP, +3 MP | 150 |
-| Ngũ Hương Nhục | 10 | Mỗi 0,5 s +20 HP, +20 MP | 400 |
-| Linh Thảo Phạn | 15 | Mỗi 0,5 s +30 HP, +30 MP | 700 |
-| Hồi Nguyên Dịch I / II / III | 1 / 10 / 15 | Hồi dần 30 / 45 / 60% MaxHP trong 4 s (mỗi 0,5 s/nhịp) | 80 / 220 / 480 |
+| Mạch Hương Bính | 1 | Mỗi 1 s +10 HP, +6 MP | 150 |
+| Ngũ Hương Nhục | 10 | Mỗi 1 s +20 HP, +12 MP | 400 |
+| Linh Thảo Phạn | 15 | Mỗi 1 s +32 HP, +18 MP | 700 |
+| Hồi Nguyên Dịch I / II / III | 1 / 10 / 15 | Hồi 55 / 75 / 100% MaxHP (hồi ngay 35% + hồi dần trong 3 s) | 80 / 220 / 480 |
 | Tụ Linh Dịch I / II / III | 1 / 10 / 15 | Hồi dần 30 / 45 / 60% MaxMP trong 4 s (mỗi 0,5 s/nhịp) | 80 / 220 / 480 |
 | Hồi Sinh Phù | 1 | Tại chỗ 50% HP / MP + 2 s invulnerable | 1.000 |
 | Hồi Thành Phù | P1 | Cast 3 s về làng; damage hủy cast | 150 |
@@ -285,7 +287,7 @@ Mỗi natural Linh life dùng một death budget theo profile; quest không forc
 
 **A03** — GEAR-01 / BAL-01 / LOOT-01: kiểm sáu ô, HP/MP trên mọi món và bonus tốc chạy cố định từ Giáp. Nhẫn, Dây chuyền, Ngọc bội và Pháp ấn là các ô chỉ số/icon.
 
-Mọi loại Hồi Nguyên Dịch dùng chung hiệu lực hồi dần HP (**4 s**, mỗi 0,5 s hồi một nhịp, hiện icon kèm đồng hồ cạnh Thức ăn); mọi loại Tụ Linh Dịch dùng chung hiệu lực hồi dần MP (**4 s**, mỗi 0,5 s/nhịp, hiện icon cạnh Thức ăn). Sau khi hết hiệu lực 4 s chỉ khóa ngắn **1 s** trước lần uống kế tiếp (tổng chu kỳ 5 s). Hai nhóm **tách nhau**: dùng HP không khóa MP và ngược lại. Không có hồi chiêu riêng từng bậc bình.
+Mọi loại Hồi Nguyên Dịch dùng chung hiệu lực hồi nhanh HP (**3 s**, hồi ngay 35% tổng lượng ở nhịp đầu rồi chia đều các nhịp 0,5 s, hiện icon kèm đồng hồ cạnh Thức ăn); mọi loại Tụ Linh Dịch dùng chung hiệu lực hồi dần MP (**3 s**, mỗi 0,5 s/nhịp, hiện icon cạnh Thức ăn). Sau khi hết hiệu lực 3 s chỉ khóa ngắn **0,5 s** trước lần uống kế tiếp (tổng chu kỳ 3,5 s). Hai nhóm **tách nhau**: dùng HP không khóa MP và ngược lại. Không có hồi chiêu riêng từng bậc bình.
 
 Tẩy Mạch Phù: 1.200 Vàng tại Mộc An, stock vô hạn. Gameplay reset giữ class/level/gear/quest/learned skills theo Combat owner.
 

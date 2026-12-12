@@ -321,5 +321,42 @@ namespace HuyenLo.Gameplay.Domain.Tests
             Assert.AreEqual(BossPattern.NhamThachRoi, ev2.StartedPattern);
             Assert.AreEqual(3, boss.ActiveAction.RockZoneCount);
         }
+
+        [Test]
+        public void BossFinishesActiveCastAndClearsTelegraphWhenPlayerLeavesAreaMidCast()
+        {
+            var boss = new BossEncounterState(new Vector2(167f, 3f), maxHp: 32000, baseAttack: 160);
+            var inside = new[]
+            {
+                new BossParticipantSnapshot { PlayerId = "p1", Position = new Vector2(162f, 3f), IsAlive = true, IsConnected = true }
+            };
+
+            boss.Step(0.1f, inside, out var startEv, allowMeleeStart: false, allowDiaChanStart: true);
+            Assert.IsTrue(startEv.StartedAction);
+            Assert.IsTrue(boss.ActiveAction.Active);
+
+            // Player leaves both skill zone and BossCombatArea mid-cast.
+            var outside = System.Array.Empty<BossParticipantSnapshot>();
+            bool resolved = false;
+            for (int i = 0; i < 12; i++)
+            {
+                boss.Step(0.15f, outside, out var stepEv);
+                resolved |= stepEv.ResolvedAction;
+            }
+            Assert.IsTrue(resolved, "Active cast must resolve even after all players leave the combat area mid-cast");
+            Assert.IsFalse(boss.ActiveAction.Active, "Telegraph / ActiveAction must clear cleanly once resolved");
+
+            // After 10s empty reset, Boss resets cleanly and immediately accepts a new target returning to area.
+            bool reset = false;
+            for (int i = 0; i < 75; i++)
+            {
+                boss.Step(0.15f, outside, out var stepEv);
+                reset |= stepEv.DidReset;
+            }
+            Assert.IsTrue(reset, "Boss should reset cleanly after EmptyResetSeconds");
+
+            boss.Step(0.1f, inside, out var restartEv, allowMeleeStart: false, allowDiaChanStart: true);
+            Assert.IsTrue(restartEv.StartedAction, "Boss must resume casting cleanly when player re-enters");
+        }
     }
 }

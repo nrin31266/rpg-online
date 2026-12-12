@@ -244,6 +244,23 @@ namespace HuyenLo.Gameplay.Domain
             float waitRate = Clock < SlowUntil ? BossSlowWaitRate : 1.0f;
             Clock += deltaTime;
 
+            // Cooldown / next-action wait clocks run at 75% rate while slowed.
+            float waitStep = deltaTime * waitRate;
+            ActionWaitRemaining = Math.Max(0f, ActionWaitRemaining - waitStep);
+            for (int i = 0; i < patternCooldownRemaining.Length; i++)
+                patternCooldownRemaining[i] = Math.Max(0f, patternCooldownRemaining[i] - waitStep);
+
+            // Active telegraph/action resolves on exact un-slowed authority clock even if players leave the skill zone or area mid-cast.
+            bool resolvedThisStep = false;
+            if (activeAction.Active && Clock + 0.00001f >= activeAction.ResolveAt)
+            {
+                events.ResolvedAction = true;
+                events.ResolvedPattern = activeAction.Pattern;
+                events.ResolvedPowerMultiplier = activeAction.PowerMultiplier;
+                activeAction.Active = false;
+                resolvedThisStep = true;
+            }
+
             CollectValidLivingInsideArea(participants);
 
             // Empty-area wipe check: corpses (!IsAlive) do not prevent the 10s reset.
@@ -255,6 +272,7 @@ namespace HuyenLo.Gameplay.Domain
                 {
                     ResetEncounter();
                     ResetPending = true;
+                    events = default;
                     events.DidReset = true;
                 }
                 return;
@@ -269,24 +287,7 @@ namespace HuyenLo.Gameplay.Domain
                 NextRetargetAt = Clock + RetargetIntervalSeconds;
             }
 
-            // Cooldown / next-action wait clocks run at 75% rate while slowed.
-            float waitStep = deltaTime * waitRate;
-            ActionWaitRemaining = Math.Max(0f, ActionWaitRemaining - waitStep);
-            for (int i = 0; i < patternCooldownRemaining.Length; i++)
-                patternCooldownRemaining[i] = Math.Max(0f, patternCooldownRemaining[i] - waitStep);
-
-            // Active telegraph/action resolves on exact un-slowed authority clock.
-            if (activeAction.Active)
-            {
-                if (Clock + 0.00001f >= activeAction.ResolveAt)
-                {
-                    events.ResolvedAction = true;
-                    events.ResolvedPattern = activeAction.Pattern;
-                    events.ResolvedPowerMultiplier = activeAction.PowerMultiplier;
-                    activeAction.Active = false;
-                }
-                return;
-            }
+            if (activeAction.Active || resolvedThisStep) return;
 
             if (ActionWaitRemaining > 0f || string.IsNullOrEmpty(CurrentTargetId)) return;
 
