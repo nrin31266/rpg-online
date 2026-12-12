@@ -1305,6 +1305,122 @@ namespace HuyenLo.MapArtwork.Tests
             Assert.AreEqual(ArenaMockZoneManager.VanKheZoneId, zones.CurrentZoneId);
             Assert.IsFalse(combat.InPractice);
         }
+
+        [UnityTest]
+        public IEnumerator DeathModalSurvivesSettingsAndHudChartsAreCanvasIsolated()
+        {
+            economy.DevApplyPresetProfile(DevProfileId.SwordLv20);
+            Assert.IsTrue(zones.SwitchZone(ArenaMockZoneManager.SuongHoaZoneId));
+            yield return new WaitForFixedUpdate();
+
+            var lootRangeGo = ui.HudView.transform.Find("AutoLootRange")?.gameObject;
+            var localMapGo = ui.HudView.transform.Find("LocalMapFrame/LocalMap")?.gameObject;
+            Assert.IsNotNull(lootRangeGo);
+            Assert.IsNotNull(localMapGo);
+            Assert.IsNotNull(lootRangeGo.GetComponent<Canvas>(), "AutoLootRange must have isolated nested Canvas");
+            Assert.IsNull(lootRangeGo.GetComponent<UnityEngine.UI.GraphicRaycaster>(), "AutoLootRange must not attach GraphicRaycaster");
+            Assert.IsNotNull(localMapGo.GetComponent<Canvas>(), "LocalMap must have isolated nested Canvas");
+
+            combat.AIEnabled = false;
+            combat.SetPlayerHpMpForProbe(0, 0);
+            yield return new WaitForSeconds(0.55f);
+            Assert.AreEqual(ArenaModalKind.Death, ui.TopModal);
+
+            ui.OpenUtility(UtilityPopoverKind.Settings);
+            yield return null;
+            Assert.AreEqual(ArenaModalKind.UtilityPopover, ui.TopModal);
+
+            ui.CloseTopModal();
+            yield return null;
+            Assert.AreEqual(ArenaModalKind.Death, ui.TopModal, "Closing Settings while dead must return to Death modal");
+            Assert.IsTrue(ui.DeathWindow != null && ui.DeathWindow.gameObject.activeSelf);
+            var safeBtn = ui.DeathWindow.GetComponentsInChildren<UnityEngine.UI.Button>(true).First(b => b.name == "DeathAction_1");
+            Assert.IsTrue(safeBtn.interactable && safeBtn.gameObject.activeInHierarchy);
+
+            ui.OpenUtility(UtilityPopoverKind.Settings);
+            yield return null;
+            Assert.IsTrue(ui.HandleEscapeAll());
+            yield return null;
+            Assert.AreEqual(ArenaModalKind.Death, ui.TopModal, "Esc while in Settings dead must restore Death modal, never strand at None");
+
+            safeBtn.onClick.Invoke();
+            yield return null;
+            Assert.Greater(combat.PlayerHP, 0);
+            Assert.AreEqual(ArenaModalKind.None, ui.TopModal);
+        }
+
+        [UnityTest]
+        public IEnumerator AutoHuntSkipsLinhBienWhenToggleOffEvenOnOneSpeciesMap()
+        {
+            economy.DevApplyPresetProfile(DevProfileId.SwordLv20);
+            Assert.IsTrue(zones.SwitchZone(ArenaMockZoneManager.CoAnCamDiaZoneId));
+            yield return new WaitForFixedUpdate();
+            var input = motor.GetComponent<BambooProbeInput>();
+            input.enabled = true;
+
+            try
+            {
+                combat.AIEnabled = false;
+                combat.SelectSlot(0);
+                input.HuntLinhBienPriority = false;
+
+                var linhMobs = combat.Mobs.Where(m => m.hp > 0 && m.IsLinhBien).ToArray();
+                Assert.IsTrue(linhMobs.Length >= 1, "1-species CoAnCamDia must have active Linh Bien");
+
+                // 1-species Hunt popover still exposes HuntLinhBien toggle distinctly without duplicate "Tất cả".
+                ui.OpenUtility(UtilityPopoverKind.Hunt);
+                yield return null;
+                var menuRows = ui.GetComponentsInChildren<TMPro.TMP_Text>(true).Select(t => t.text).ToArray();
+                Assert.IsFalse(menuRows.Any(t => t.StartsWith("Tất cả")), "1-species map should not duplicate Tất cả option");
+                Assert.IsNotNull(GameObject.Find("HuntLinhBien"));
+                ui.CloseAllModals();
+
+                // Even standing right next to a Linh Bien with HuntLinhBienPriority=false, Auto must skip it.
+                Assert.IsTrue(motor.PlaceOnGround(new Vector2(linhMobs[0].home.x - 0.5f, linhMobs[0].home.y), resetCombat: false));
+                int[] linhInitialHp = linhMobs.Select(m => m.hp).ToArray();
+                input.StartHunt(null);
+                for (int tick = 0; tick < 18; tick++)
+                {
+                    input.TickHunt();
+                    yield return new WaitForFixedUpdate();
+                    if (combat.Focus >= 0)
+                        Assert.IsFalse(combat.Mobs[combat.Focus].IsLinhBien, "Auto with Linh Bien toggle OFF must never focus Linh Bien");
+                }
+                for (int i = 0; i < linhMobs.Length; i++)
+                    Assert.AreEqual(linhInitialHp[i], linhMobs[i].hp, "Linh Bien must take 0 damage while toggle is OFF");
+
+                // Kill all normal mobs so only Linh Bien remain alive: Auto OFF must wait, never attack Linh Bien.
+                for (int i = 0; i < combat.Mobs.Length; i++)
+                {
+                    var m = combat.Mobs[i];
+                    if (m.hp > 0 && !m.IsLinhBien && m.view?.Definition != null && !m.view.Definition.boss && !m.view.Definition.dummy)
+                        combat.HurtMob(i, m.hp);
+                }
+                combat.ClearFocus();
+                for (int tick = 0; tick < 8; tick++)
+                {
+                    input.TickHunt();
+                    yield return new WaitForFixedUpdate();
+                    Assert.IsTrue(combat.Focus < 0 || !combat.Mobs[combat.Focus].IsLinhBien);
+                }
+
+                // Toggling ON switches immediately onto Linh Bien.
+                input.HuntLinhBienPriority = true;
+                float deadline = Time.time + 3f;
+                while (Time.time < deadline && (combat.Focus < 0 || !combat.Mobs[combat.Focus].IsLinhBien))
+                {
+                    input.TickHunt();
+                    yield return new WaitForFixedUpdate();
+                }
+                Assert.IsTrue(combat.Focus >= 0 && combat.Mobs[combat.Focus].IsLinhBien,
+                    "Turning HuntLinhBienPriority ON must prioritize and jump to Linh Bien");
+            }
+            finally
+            {
+                input.HuntLinhBienPriority = false;
+                input.StopHunt();
+            }
+        }
     }
 }
 #endif

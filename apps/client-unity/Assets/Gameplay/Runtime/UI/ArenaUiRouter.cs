@@ -141,6 +141,7 @@ namespace HuyenLo.Probes.UI
         private ArenaAmbientPlayersSession ambientPlayers;
         private ArenaMockZoneManager zoneManager;
         private Camera cachedMainCamera;
+        private BambooProbeInput cachedInput;
         private string lastSyncedUsername;
         private int lastSyncedClass = -1;
         private int lastSyncedLevel = -1;
@@ -148,6 +149,7 @@ namespace HuyenLo.Probes.UI
         private bool remotePlayerFocusExplicit;
         private string pendingApproachRemotePlayerId;
 
+        private bool IsPlayerDead => combat != null && combat.CombatEnabled && combat.PlayerHP <= 0;
         public bool HasEntryPrompt => entryRoot != null && entryRoot.gameObject.activeSelf;
         public bool IsDeathObserving => deathObserving;
         public ArenaDeathModalWindow DeathWindow => deathWindow;
@@ -218,6 +220,7 @@ namespace HuyenLo.Probes.UI
             {
                 probeDebugTools = combat.GetComponent<BambooProbeDebugTools>();
                 probeSkillPreview = combat.GetComponent<BambooProbeSkillPreview>();
+                cachedInput = combat.GetComponent<BambooProbeInput>();
             }
             if (theme != null && theme.bodyBold != null && theme.bodyBold.sourceFontFile != null)
                 BambooProbeCombatText.LabelFont = theme.bodyBold.sourceFontFile;
@@ -271,6 +274,8 @@ namespace HuyenLo.Probes.UI
                 startMenuWindow = go.GetComponent<ArenaStartMenuWindow>();
                 startMenuWindow.Initialize(this);
             }
+            deathObserving = false;
+            deathModalTriggered = false;
             CloseAllModals();
             CancelWorldApproach(clearMotorMove: true);
             combat?.GetComponent<BambooProbeInput>()?.StopAutoAttack();
@@ -1754,8 +1759,7 @@ namespace HuyenLo.Probes.UI
                 CloseTopModal();
                 return;
             }
-            modalStack.Clear();
-            modalSelections.Clear();
+            ClearModalsPreservingDeath();
             modalStack.Add(ArenaModalKind.Inventory);
             RefreshModalVisibility();
             if (inventoryWindow != null) inventoryWindow.Open(initialTab);
@@ -1780,13 +1784,10 @@ namespace HuyenLo.Probes.UI
                 }
                 return;
             }
-            if (returnToInventory && TopModal == ArenaModalKind.Inventory)
+            if ((returnToInventory && TopModal == ArenaModalKind.Inventory) || TopModal == ArenaModalKind.Death)
                 RememberSelection();
             else
-            {
-                modalStack.Clear();
-                modalSelections.Clear();
-            }
+                ClearModalsPreservingDeath();
             modalStack.Add(ArenaModalKind.UtilityPopover);
             RefreshModalVisibility();
             if (utilityPopovers != null) utilityPopovers.Open(kind);
@@ -1794,9 +1795,18 @@ namespace HuyenLo.Probes.UI
             MarkGameplayInputConsumed();
         }
 
+        private void ClearModalsPreservingDeath()
+        {
+            bool preserveDeath = IsPlayerDead && !IsStartMenuOpen && !deathObserving && deathModalTriggered;
+            modalStack.Clear();
+            modalSelections.Clear();
+            if (preserveDeath) modalStack.Add(ArenaModalKind.Death);
+        }
+
         private void UpdateUnifiedAutoFocus()
         {
-            if (combat != null && combat.TryGetComponent<BambooProbeInput>(out var control) && control.Hunting) return;
+            if (cachedInput == null && combat != null) cachedInput = combat.GetComponent<BambooProbeInput>();
+            if (cachedInput != null && cachedInput.Hunting) return;
             const float NpcAutoFocusRange = 2.4f;
             if (FocusedNpcIndex >= 0 && npcFocusExplicit)
             {
@@ -2567,6 +2577,8 @@ namespace HuyenLo.Probes.UI
             modalStack.RemoveAt(modalStack.Count - 1);
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
             RefreshModalVisibility();
+            if (TopModal == ArenaModalKind.Death && deathWindow != null)
+                deathWindow.Refresh(observing: false);
             if (EventSystem.current != null && modalSelections.TryGetValue(TopModal, out var selected) &&
                 selected != null && selected.activeInHierarchy)
             {
@@ -2587,10 +2599,21 @@ namespace HuyenLo.Probes.UI
         public void CloseAllModals()
         {
             CloseEntry();
-            if (modalStack.Count == 0) return;
+            bool restoreDeath = IsPlayerDead && !IsStartMenuOpen && !deathObserving && deathModalTriggered;
+            if (modalStack.Count == 0 && !restoreDeath) return;
             modalStack.Clear();
             modalSelections.Clear();
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
+            if (restoreDeath)
+            {
+                var win = EnsureDeathWindow();
+                modalStack.Add(ArenaModalKind.Death);
+                RefreshModalVisibility();
+                win.Refresh(observing: false);
+                SelectInitialModalControl();
+                MarkGameplayInputConsumed();
+                return;
+            }
             RefreshModalVisibility();
             UpdateNavigationFrame();
             MarkGameplayInputConsumed();
@@ -2725,6 +2748,8 @@ namespace HuyenLo.Probes.UI
                 return;
             }
 
+            if (IsStartMenuOpen) return;
+
             if (!deathModalTriggered)
             {
                 float deathAge = combat.Clock - combat.PlayerDeathAt;
@@ -2733,6 +2758,10 @@ namespace HuyenLo.Probes.UI
                     deathModalTriggered = true;
                     OpenDeathModal();
                 }
+            }
+            else if (!deathObserving && TopModal == ArenaModalKind.None)
+            {
+                OpenDeathModal(consumeInput: false);
             }
         }
 
