@@ -5,6 +5,10 @@ research/*
 *.csproj
 *.sln
 *.slnx
+!apps/backend/**/*.csproj
+!apps/backend/**/*.sln
+apps/backend/**/bin/
+apps/backend/**/obj/
 
 # Original thesis draft remains local; do not ignore all DOCX assets.
 /Chuong_1_Xay_dung_kich_ban_game_Huyen_Lo.docx

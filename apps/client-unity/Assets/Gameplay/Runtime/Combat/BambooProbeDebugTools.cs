@@ -299,7 +299,7 @@ namespace HuyenLo.Probes
                 Line(previous,next,splashColor);previous=next;
             }
             for(int i=0;i<combat.Mobs.Length;i++)
-                if(i!=focus && combat.Mobs[i].hp>0 && BambooProbeCombatSession.CanPropagate(origin,primary,combat.MobCenter(i),skill))
+                if(i!=focus && combat.Mobs[i].hp>0 && combat.CanPropagate(origin,primary,combat.MobCenter(i),skill))
                     Line(primary,combat.MobCenter(i),splashColor);
         }
         public static Vector2 SplashOutlinePoint(Vector2 origin, Vector2 primary, int skill, float angle)

@@ -407,7 +407,7 @@ namespace HuyenLo.Probes.Simulation
         private bool TryFindGroundY(float x, float referenceY, out float groundY)
         {
             var origin = new Vector2(x, referenceY + SurfaceProbeUpOffset);
-            int hits = Physics2D.Raycast(origin, Vector2.down, ContactFilter2D.noFilter, rayHits, SurfaceProbeMaxDistance);
+            int hits = gameObject.scene.GetPhysicsScene2D().Raycast(origin, Vector2.down, SurfaceProbeMaxDistance, ContactFilter2D.noFilter, rayHits);
             float bestBelow = float.NegativeInfinity;
             bool foundBelow = false;
             float bestAbove = float.PositiveInfinity;

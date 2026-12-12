@@ -255,7 +255,7 @@ namespace HuyenLo.Probes.Simulation
         private bool TrySampleSurfaceY(float x, float refY, out float surfaceY, float maxSnapDiff = 0.16f)
         {
             surfaceY = refY;
-            int hits = Physics2D.Raycast(new Vector2(x, refY + 0.35f), Vector2.down, ContactFilter2D.noFilter, GroundHits, maxSnapDiff + 0.7f);
+            int hits = gameObject.scene.GetPhysicsScene2D().Raycast(new Vector2(x, refY + 0.35f), Vector2.down, maxSnapDiff + 0.7f, ContactFilter2D.noFilter, GroundHits);
             float bestDiff = float.MaxValue;
             bool found = false;
             for (int h = 0; h < hits; h++)
@@ -276,7 +276,7 @@ namespace HuyenLo.Probes.Simulation
 
         private bool IsWallAhead(float x, float footY, int dir)
         {
-            int hits = Physics2D.Raycast(new Vector2(x, footY + 0.45f), new Vector2(dir, 0f), ContactFilter2D.noFilter, GroundHits, 0.42f);
+            int hits = gameObject.scene.GetPhysicsScene2D().Raycast(new Vector2(x, footY + 0.45f), new Vector2(dir, 0f), 0.42f, ContactFilter2D.noFilter, GroundHits);
             for (int h = 0; h < hits; h++)
             {
                 var col = GroundHits[h].collider;

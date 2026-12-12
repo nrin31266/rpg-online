@@ -1,0 +1,41 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: huyenlo-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${HUYENLO_PG_DB:-huyenlo}
+      POSTGRES_USER: ${HUYENLO_PG_USER:-huyenlo}
+      POSTGRES_PASSWORD: ${HUYENLO_PG_PASSWORD:-huyenlo_dev}
+    ports:
+      - "${HUYENLO_PG_PORT:-5432}:5432"
+    volumes:
+      - huyenlo_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${HUYENLO_PG_USER:-huyenlo} -d ${HUYENLO_PG_DB:-huyenlo}"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  # Full stack profiles (enabled in ONL-10 once Dockerfile images are built)
+  backend:
+    profiles: ["full"]
+    build:
+      context: ../../apps/backend
+      dockerfile: Dockerfile
+    container_name: huyenlo-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_URLS: http://0.0.0.0:5080
+      ConnectionStrings__Postgres: "Host=postgres;Port=5432;Database=${HUYENLO_PG_DB:-huyenlo};Username=${HUYENLO_PG_USER:-huyenlo};Password=${HUYENLO_PG_PASSWORD:-huyenlo_dev}"
+      HuyenLo__JwtSecret: ${HUYENLO_JWT_SECRET:-dev-only-jwt-secret-change-me-minimum-32-chars}
+      HuyenLo__InternalSecret: ${HUYENLO_INTERNAL_SECRET:-dev-only-internal-server-secret}
+      HuyenLo__PublicGameServerHost: ${HUYENLO_PUBLIC_GAME_HOST:-127.0.0.1}
+      HuyenLo__PublicGameServerPort: ${HUYENLO_PUBLIC_GAME_PORT:-7770}
+    ports:
+      - "${HUYENLO_API_PORT:-5080}:5080"
+
+volumes:
+  huyenlo_pgdata:

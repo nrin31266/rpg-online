@@ -196,7 +196,7 @@ namespace HuyenLo.Probes
             if(index<0 || index>=mobs.Length || mobs[index].hp<=0)return "Mục tiêu không còn sống";
             return PrimaryBlock(PlayerCenter, MobCenter(index), skill);
         }
-        private static string PrimaryBlock(Vector2 origin, Vector2 target, int skill)
+        private string PrimaryBlock(Vector2 origin, Vector2 target, int skill)
         {
             if(Vector2.Distance(origin,target)>Skills[skill].range)return "Ngoài tầm";
             if(Mathf.Abs(origin.y-target.y)>SkillVerticalLimit(skill))return "Lệch tầng cận chiến";
@@ -241,12 +241,14 @@ namespace HuyenLo.Probes
 
         private bool HasContinuousGroundSupport(float startX, float destinationX, float footY)
         {
+            var physics2D = gameObject.scene.GetPhysicsScene2D();
+            var filter = ContactFilter2D.noFilter;
             int steps = Mathf.Max(1, Mathf.CeilToInt(Mathf.Abs(destinationX - startX) / 0.25f));
             for (int step = 0; step <= steps; step++)
             {
                 float x = Mathf.Lerp(startX, destinationX, (float)step / steps);
                 bool supported = false;
-                int hitCount = Physics2D.Raycast(new Vector2(x, footY + 0.14f), Vector2.down, ContactFilter2D.noFilter, LineHits, 0.34f);
+                int hitCount = physics2D.Raycast(new Vector2(x, footY + 0.14f), Vector2.down, 0.34f, filter, LineHits);
                 for (int i = 0; i < hitCount; i++)
                 {
                     var hit = LineHits[i];
@@ -260,7 +262,7 @@ namespace HuyenLo.Probes
                 }
                 if (!supported && motor.OnWaterSurface)
                 {
-                    int ptCount = Physics2D.OverlapPoint(new Vector2(x, footY), ContactFilter2D.noFilter, PointHits);
+                    int ptCount = physics2D.OverlapPoint(new Vector2(x, footY), filter, PointHits);
                     for (int i = 0; i < ptCount; i++)
                     {
                         var col = PointHits[i];
@@ -429,7 +431,7 @@ namespace HuyenLo.Probes
         public static float SplashReach(int skill) => Skills[skill].range + SplashRadii.x;
         private Vector2 bowAimAtCast;
 
-        internal static bool CanPropagate(Vector2 origin, Vector2 primary, Vector2 secondary, int skill)
+        internal bool CanPropagate(Vector2 origin, Vector2 primary, Vector2 secondary, int skill)
         {
             Vector2 normalized = (secondary-primary)/SplashRadii;
             float reach=SplashReach(skill);
