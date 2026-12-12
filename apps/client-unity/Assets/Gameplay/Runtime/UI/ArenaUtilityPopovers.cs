@@ -190,39 +190,37 @@ namespace HuyenLo.Probes.UI
                 case UtilityPopoverKind.Hunt:
                     titleText.text = "Thiên Biến Lệnh";
                     badgeText.text = "Tự di chuyển và đánh bằng chiêu đang chọn";
-                    AddSectionText(theme, "Auto không đánh Thủ lĩnh (Boss), nhặt đồ của bạn trong vòng 3,5 m trước khi đi tiếp. Có thể bật ưu tiên bỏ quái thường để dịch chuyển săn Linh Biến.");
+                    AddSectionText(theme, "Auto không đánh Thủ lĩnh (Boss), nhặt đồ của bạn trong vòng 3,5 m trước khi đi tiếp. Bật Săn Linh Biến để ưu tiên nhảy tới Linh Biến; tắt sẽ bỏ qua hoàn toàn Linh Biến.");
                     var seen = new HashSet<string>();
+                    var speciesList = new List<(string id, string label)>();
+                    bool bossPresent = false;
+                    int targetRowIndex = 0;
                     void Target(string id, string label)
                     {
-                        AddMenuOption(theme, seen.Count, label, () =>
+                        AddMenuOption(theme, targetRowIndex++, label, () =>
                         {
                             router.CloseTopModal();
                             control.StartHunt(id);
                         });
                     }
-                    if (!router.Combat.InPractice)
+                    if (!router.Combat.InPractice && router.Combat.Mobs != null)
                     {
-                        bool bossPresent = false;
-                        int nonBossCount = 0;
                         foreach (var m in router.Combat.Mobs)
                         {
                             var def = m.view?.Definition;
                             if (def == null) continue;
                             if (def.boss) { bossPresent = true; continue; }
-                            if (!def.dummy) nonBossCount++;
+                            if (!def.dummy && seen.Add(def.id))
+                                speciesList.Add((def.id, def.displayName));
                         }
-                        if (nonBossCount > 0)
+                        if (speciesList.Count > 1)
                             Target(null, bossPresent ? "Tất cả quái thường (trừ Thủ lĩnh)" : "Tất cả");
-                        foreach (var m in router.Combat.Mobs)
-                        {
-                            var def = m.view?.Definition;
-                            if (def == null || def.boss || def.dummy) continue;
-                            if (seen.Add(def.id)) Target(def.id, def.displayName);
-                        }
+                        for (int i = 0; i < speciesList.Count; i++)
+                            Target(speciesList[i].id, speciesList[i].label);
                     }
-                    frameRect.sizeDelta = new Vector2(560, Mathf.Min(480, 344 + seen.Count * 40));
-                    if (seen.Count == 0) AddSectionText(theme, "Khu vực này không có quái thường để tự đánh.");
-                    AddToggleRow(theme, "HuntLinhBien", "Ưu tiên săn Linh Biến (tự tele)", control.HuntLinhBienPriority,
+                    frameRect.sizeDelta = new Vector2(560, Mathf.Min(480, 344 + targetRowIndex * 40));
+                    if (speciesList.Count == 0) AddSectionText(theme, "Khu vực này không có quái thường để tự đánh.");
+                    AddToggleRow(theme, "HuntLinhBien", "Săn Linh Biến (Bật: ưu tiên tele · Tắt: bỏ qua)", control.HuntLinhBienPriority,
                         () => { control.HuntLinhBienPriority = !control.HuntLinhBienPriority; RebuildContent(); });
                     AddToggleRow(theme, "LootCircle", "Hiện vòng nhặt đồ", control.ShowPickupRadius,
                         () => { control.ShowPickupRadius = !control.ShowPickupRadius; RebuildContent(); });

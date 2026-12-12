@@ -24,11 +24,20 @@ namespace HuyenLo.Probes.UI
         private Bounds bounds;
         private readonly List<Bounds> platforms = new();
         private readonly List<Vector2> exitPositions = new();
+        private readonly List<Vector2> npcPositions = new();
         private readonly List<TMP_Text> labels = new();
+
+        private Vector2 lastRadiusCenter, lastRectSize;
+        private Vector3 lastCamPos;
+        private float lastCamOrtho;
+        private bool lastRadiusDrawn;
 
         private static readonly Color32 Gold = new(255, 218, 97, 255);
         private static readonly Color32 Ink = new(30, 22, 37, 255);
         private static readonly Color32 Light = new(255, 244, 201, 255);
+        private static readonly Color32 RadiusDashColor = new(236, 224, 178, 72);
+        private static readonly Color32 RadiusTickColor = new(236, 224, 178, 96);
+        private static readonly Color32 RadiusCenterColor = new(236, 224, 178, 56);
         private bool hasBackdrop;
         private static readonly (string id, float x, float y)[] Places =
         {
@@ -114,6 +123,12 @@ namespace HuyenLo.Probes.UI
                             exitPositions.Add(a.anchor.position);
                     }
                 }
+                npcPositions.Clear();
+                if (zone.npcPlacements != null)
+                {
+                    for (int i = 0; i < zone.npcPlacements.Length; i++)
+                        npcPositions.Add(zone.npcPlacements[i].position);
+                }
             }
             SetVerticesDirty();
         }
@@ -121,10 +136,48 @@ namespace HuyenLo.Probes.UI
         private void LateUpdate()
         {
             if (zones == null) return;
+            if (mode == Mode.Radius)
+            {
+                if (worldCamera == null) worldCamera = Camera.main;
+                bool shouldDraw = worldCamera != null && control != null && control.Hunting;
+                Vector2 center = shouldDraw ? control.HuntCenter : Vector2.zero;
+                Vector3 camPos = shouldDraw ? worldCamera.transform.position : Vector3.zero;
+                float camOrtho = shouldDraw ? worldCamera.orthographicSize : 0f;
+                Vector2 rectSize = rectTransform.rect.size;
+                if (shouldDraw != lastRadiusDrawn ||
+                    (shouldDraw && ((center - lastRadiusCenter).sqrMagnitude > 0.0001f ||
+                                    (camPos - lastCamPos).sqrMagnitude > 0.0001f ||
+                                    Mathf.Abs(camOrtho - lastCamOrtho) > 0.0005f ||
+                                    (rectSize - lastRectSize).sqrMagnitude > 0.25f)))
+                {
+                    lastRadiusDrawn = shouldDraw;
+                    lastRadiusCenter = center;
+                    lastCamPos = camPos;
+                    lastCamOrtho = camOrtho;
+                    lastRectSize = rectSize;
+                    SetVerticesDirty();
+                }
+                return;
+            }
             if (current != zones.CurrentZoneId) RefreshZone();
             if (mode == Mode.World || Time.unscaledTime < refreshAt) return;
-            refreshAt = Time.unscaledTime + (mode == Mode.Local ? .12f : 0f);
+            refreshAt = Time.unscaledTime + .12f;
             SetVerticesDirty();
+        }
+
+        private static void Segment(VertexHelper vh, Vector2 a, Vector2 b, float thickness, Color32 color)
+        {
+            Vector2 d = b - a;
+            float len = d.magnitude;
+            if (len < 0.01f) return;
+            Vector2 n = new Vector2(-d.y, d.x) * (thickness * 0.5f / len);
+            int i = vh.currentVertCount;
+            vh.AddVert(a - n, color, Vector2.zero);
+            vh.AddVert(a + n, color, Vector2.zero);
+            vh.AddVert(b + n, color, Vector2.zero);
+            vh.AddVert(b - n, color, Vector2.zero);
+            vh.AddTriangle(i, i + 1, i + 2);
+            vh.AddTriangle(i, i + 2, i + 3);
         }
 
         private static void Box(VertexHelper vh, Vector2 center, float w, float h, Color32 color)
@@ -152,15 +205,36 @@ namespace HuyenLo.Probes.UI
             var r = rectTransform.rect;
             if (mode == Mode.Radius)
             {
-                if (worldCamera == null || !control.Hunting) return;
+                if (worldCamera == null || control == null || !control.Hunting) return;
                 var pos = worldCamera.WorldToViewportPoint(control.HuntCenter);
                 var center = r.min + Vector2.Scale(r.size, pos);
-                float radius = r.height * BambooProbeInput.HuntRadius / (2 * worldCamera.orthographicSize);
-                for (int i = 0; i < 112; i++)
+                float radius = r.height * BambooProbeInput.HuntRadius / (2f * worldCamera.orthographicSize);
+                if (radius < 4f) return;
+
+                const int dashCount = 48;
+                const float dashFraction = 0.38f;
+                const float thickness = 1.25f;
+                float stepAngle = Mathf.PI * 2f / dashCount;
+                float arcSpan = stepAngle * dashFraction;
+                for (int i = 0; i < dashCount; i++)
                 {
-                    float a = i * Mathf.PI / 56;
-                    Box(vh, center + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * radius, 2, 2, Gold);
+                    float a0 = i * stepAngle;
+                    float a1 = a0 + arcSpan;
+                    Vector2 p0 = center + new Vector2(Mathf.Cos(a0), Mathf.Sin(a0)) * radius;
+                    Vector2 p1 = center + new Vector2(Mathf.Cos(a1), Mathf.Sin(a1)) * radius;
+                    Segment(vh, p0, p1, thickness, RadiusDashColor);
                 }
+
+                float innerR = Mathf.Max(2f, radius - 3.5f);
+                for (int k = 0; k < 4; k++)
+                {
+                    float a = k * (Mathf.PI * 0.5f);
+                    Vector2 dir = new Vector2(Mathf.Cos(a), Mathf.Sin(a));
+                    Segment(vh, center + dir * innerR, center + dir * radius, thickness, RadiusTickColor);
+                }
+
+                Segment(vh, center + Vector2.left * 3f, center + Vector2.right * 3f, 1f, RadiusCenterColor);
+                Segment(vh, center + Vector2.down * 3f, center + Vector2.up * 3f, 1f, RadiusCenterColor);
                 return;
             }
             if (hasBackdrop)
@@ -252,15 +326,11 @@ namespace HuyenLo.Probes.UI
                 Diamond(vh, ep, 4, Ink);
                 Diamond(vh, ep, 3, new Color32(96, 232, 246, 255));
             }
-            var npc = zones.FindZone(current)?.npcPlacements;
-            if (npc != null)
+            for (int i = 0; i < npcPositions.Count; i++)
             {
-                for (int i = 0; i < npc.Length; i++)
-                {
-                    var np = Project(npc[i].position) + Vector2.up * 4f;
-                    Box(vh, np, 6f, 7f, Ink);
-                    Box(vh, np, 4f, 5f, new Color32(106, 242, 152, 255));
-                }
+                var np = Project(npcPositions[i]) + Vector2.up * 4f;
+                Box(vh, np, 6f, 7f, Ink);
+                Box(vh, np, 4f, 5f, new Color32(106, 242, 152, 255));
             }
             if (combat.Mobs != null)
             {

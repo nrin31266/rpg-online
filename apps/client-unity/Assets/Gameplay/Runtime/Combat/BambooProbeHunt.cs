@@ -21,7 +21,7 @@ namespace HuyenLo.Probes
         private ArenaFeedbackFxPresenter huntFx;
         private BambooProbeCamera huntCamera;
         private int huntIndex = -1, avoidIndex = -1;
-        private float nextSupply, nextHunt, blockedSince, avoidUntil, nextHuntToastAt;
+        private float nextSupply, nextHunt, blockedSince, avoidUntil, nextHuntToastAt, nextLinhBienScanAt, nextRepositionAt;
         private bool looting;
 
         private void ShowThrottledHuntToast(string message)
@@ -81,7 +81,9 @@ namespace HuyenLo.Probes
             huntIndex = avoidIndex = -1;
             nextHunt = Time.time;
             nextHuntToastAt = 0f;
-            looting = true;
+            nextLinhBienScanAt = 0f;
+            nextRepositionAt = 0f;
+            looting = HasOwnDropInHuntRadius();
             Hunting = true;
         }
 
@@ -118,17 +120,34 @@ namespace HuyenLo.Probes
             return true;
         }
 
+        private bool HasOwnDropInHuntRadius()
+        {
+            if (huntLoot == null) return false;
+            var entries = huntLoot.Container.Entries;
+            float maxDistSqr = HuntRadius * HuntRadius;
+            for (int i = 0; i < entries.Count; i++)
+            {
+                var drop = entries[i];
+                if (drop.OwnerId == GroundLootSession.LocalPlayerActorId &&
+                    (drop.Position - HuntCenter).sqrMagnitude <= maxDistSqr)
+                    return true;
+            }
+            return false;
+        }
+
         private bool CollectHuntLoot()
         {
             if (huntLoot == null) return false;
             var entries = huntLoot.Container.Entries;
+            float huntDistSqr = HuntRadius * HuntRadius;
+            float pickupDistSqr = huntLoot.Container.PickupRange * huntLoot.Container.PickupRange;
             for (int i = 0; i < entries.Count; i++)
             {
                 var drop = entries[i];
                 if (drop.OwnerId != GroundLootSession.LocalPlayerActorId ||
-                    (drop.Position - HuntCenter).sqrMagnitude > HuntRadius * HuntRadius) continue;
+                    (drop.Position - HuntCenter).sqrMagnitude > huntDistSqr) continue;
                 if (!huntLoot.IsDropLanded(drop)) return true;
-                if (Vector2.Distance(drop.Position, motor.Position) > huntLoot.Container.PickupRange &&
+                if ((drop.Position - motor.Position).sqrMagnitude > pickupDistSqr &&
                     !JumpTo(drop.Position, motor.Facing)) continue;
                 if (huntLoot.TryPickup(drop.DropId, out var message)) return true;
                 if (economy.Bag.EmptySlots == 0)
@@ -138,6 +157,14 @@ namespace HuyenLo.Probes
                 }
             }
             return false;
+        }
+
+        private bool IsMobInSkillRange(int index)
+        {
+            if (combat == null || combat.Mobs == null || index < 0 || index >= combat.Mobs.Length) return false;
+            var m = combat.Mobs[index];
+            if (m.hp <= 0 || m.view == null || m.state == BambooProbeCombatSession.MobState.Return) return false;
+            return combat.SkillTargetBlock(index, combat.SelectedSkill).Length == 0;
         }
 
         private int FindLinhBienMob()
@@ -203,6 +230,7 @@ namespace HuyenLo.Probes
                 var m = combat.Mobs[i];
                 if (m.hp <= 0 || m.view == null || m.state == BambooProbeCombatSession.MobState.Return ||
                     (i == avoidIndex && Time.time < avoidUntil)) continue;
+                if (m.IsLinhBien && !HuntLinhBienPriority) continue;
                 var def = m.view.Definition;
                 if (def == null || def.boss || def.dummy) continue;
                 if (HuntSpecies != null && def.id != HuntSpecies) continue;
@@ -227,24 +255,45 @@ namespace HuyenLo.Probes
             }
             if (Time.time < nextHunt || combat.PlayerActing || combat.Pending) return;
             nextHunt = Time.time + .12f;
-            if (huntIndex >= 0 && (huntIndex >= combat.Mobs.Length || combat.Mobs[huntIndex].hp <= 0 ||
-                combat.Mobs[huntIndex].view?.Definition == null || combat.Mobs[huntIndex].view.Definition.boss))
+
+            if (huntIndex >= 0)
             {
-                if (huntIndex < combat.Mobs.Length) HuntCenter = combat.Mobs[huntIndex].position;
-                huntIndex = -1;
-                looting = true;
-                nextHunt = Time.time + GroundLootSession.DropLandDelaySeconds;
-                return;
+                bool invalidTarget = huntIndex >= combat.Mobs.Length ||
+                    combat.Mobs[huntIndex].hp <= 0 ||
+                    combat.Mobs[huntIndex].view?.Definition == null ||
+                    combat.Mobs[huntIndex].view.Definition.boss ||
+                    (combat.Mobs[huntIndex].IsLinhBien && !HuntLinhBienPriority);
+                if (invalidTarget)
+                {
+                    if (huntIndex < combat.Mobs.Length && combat.Mobs[huntIndex].hp <= 0)
+                        HuntCenter = combat.Mobs[huntIndex].position;
+                    huntIndex = -1;
+                    combat.ClearFocus();
+                    if (HasOwnDropInHuntRadius())
+                    {
+                        looting = true;
+                        nextHunt = Time.time + GroundLootSession.DropLandDelaySeconds;
+                        return;
+                    }
+                    looting = false;
+                }
             }
+
             if (looting && CollectHuntLoot()) return;
             looting = false;
-            if (HuntLinhBienPriority && (huntIndex < 0 || huntIndex >= combat.Mobs.Length || !combat.Mobs[huntIndex].IsLinhBien))
+
+            if (HuntLinhBienPriority &&
+                (huntIndex < 0 || huntIndex >= combat.Mobs.Length || !combat.Mobs[huntIndex].IsLinhBien) &&
+                (huntIndex < 0 || Time.time >= nextLinhBienScanAt))
             {
+                nextLinhBienScanAt = Time.time + 0.25f;
                 int linhIdx = FindLinhBienMob();
                 if (linhIdx >= 0)
                 {
-                    if (TeleportToHuntTarget(linhIdx))
+                    if (IsMobInSkillRange(linhIdx) || TeleportToHuntTarget(linhIdx))
                     {
+                        huntIndex = linhIdx;
+                        blockedSince = Time.time;
                         combat.Select(huntIndex);
                         ShowThrottledHuntToast("Phát hiện Linh Biến · Tự dịch chuyển săn ngay!");
                     }
@@ -255,26 +304,53 @@ namespace HuyenLo.Probes
                     return;
                 }
             }
+
             if (huntIndex < 0)
             {
                 int nextIdx = NextMob();
-                if (nextIdx < 0) { nextHunt = Time.time + .5f; return; }
-                if (!TeleportToHuntTarget(nextIdx)) { huntIndex = -1; return; }
+                if (nextIdx < 0) { nextHunt = Time.time + .4f; return; }
+                if (IsMobInSkillRange(nextIdx))
+                {
+                    huntIndex = nextIdx;
+                    blockedSince = Time.time;
+                }
+                else if (!TeleportToHuntTarget(nextIdx))
+                {
+                    huntIndex = -1;
+                    return;
+                }
+            }
+
+            float cd = combat.Cooldown;
+            if (cd > 0)
+            {
+                nextHunt = Time.time + Mathf.Min(cd, 0.20f);
                 return;
             }
-            if (combat.Cooldown > 0) return;
             if (combat.PlayerMP < BambooProbeCombatSession.Skills[combat.SelectedSkill].mp && !combat.UnlimitedMP)
             {
                 if (Time.time - blockedSince > 2f)
                     ShowThrottledHuntToast("Auto tạm chờ hồi linh lực · Dùng [7] hoặc đổi chiêu.");
                 return;
             }
-            combat.Select(huntIndex);
-            if (combat.TryAutoExecute(false)) blockedSince = Time.time;
-            else if (Time.time - blockedSince > 1.4f)
+            if (combat.Focus != huntIndex || combat.Selection != BambooProbeCombatSession.FocusMode.Explicit)
+                combat.Select(huntIndex);
+            if (combat.TryAutoExecute(false))
+            {
+                blockedSince = Time.time;
+                return;
+            }
+
+            string blockReason = combat.SkillTargetBlock(huntIndex, combat.SelectedSkill);
+            if ((blockReason == "Ngoài tầm" || blockReason == "Lệch tầng cận chiến") && Time.time >= nextRepositionAt)
+            {
+                nextRepositionAt = Time.time + 0.55f;
+                if (TeleportToHuntTarget(huntIndex)) return;
+            }
+            if (Time.time - blockedSince > 1.4f)
             {
                 avoidIndex = huntIndex;
-                avoidUntil = Time.time + 2;
+                avoidUntil = Time.time + 2f;
                 huntIndex = -1;
             }
         }

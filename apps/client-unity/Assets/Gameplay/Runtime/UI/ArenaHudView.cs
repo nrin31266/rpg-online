@@ -231,6 +231,13 @@ namespace HuyenLo.Probes.UI
                         questTrackerAccent.color = new Color(1.0f, 0.88f, 0.48f, 0.72f);
                     }
                 }
+                if (!questTrackerRoot.TryGetComponent<Canvas>(out _))
+                {
+                    var trackerCanvas = questTrackerRoot.AddComponent<Canvas>();
+                    trackerCanvas.overrideSorting = false;
+                    trackerCanvas.additionalShaderChannels = AdditionalCanvasShaderChannels.TexCoord1 | AdditionalCanvasShaderChannels.TexCoord2;
+                    questTrackerRoot.AddComponent<GraphicRaycaster>();
+                }
             }
             if (questTrackerBodyText != null)
             {
@@ -299,7 +306,8 @@ namespace HuyenLo.Probes.UI
         private GameObject autoStatusPill;
         private TMP_Text autoStatusText;
         private string lastHuntSpecies, lastMiniMapZone;
-        private bool lastHunting, lastHuntPillActive, lastHuntLinhActive;
+        private bool lastHunting, lastHuntBtnHunting, huntBtnInitialized, lastHuntPillActive, lastHuntLinhActive;
+        private float nextQuestPulseAt;
         public bool MiniMapVisible => localMapFrame != null && localMapFrame.activeSelf;
         public void ToggleMiniMap()
         {
@@ -407,12 +415,18 @@ namespace HuyenLo.Probes.UI
 
             var small = ArenaUiStyle.CreateRect("LocalMap", frameRt);
             ArenaUiStyle.Stretch(small, 4f, 4f, 4f, 19f);
+            var smallCanvas = small.gameObject.AddComponent<Canvas>();
+            smallCanvas.overrideSorting = false;
+            smallCanvas.additionalShaderChannels = AdditionalCanvasShaderChannels.None;
             miniMap = small.gameObject.AddComponent<ArenaTravelChart>();
             miniMap.Bind(router, ArenaTravelChart.Mode.Local);
             localMapFrame.SetActive(true);
             var overlay = ArenaUiStyle.CreateRect("AutoLootRange", transform);
             overlay.SetAsFirstSibling();
             ArenaUiStyle.Stretch(overlay);
+            var overlayCanvas = overlay.gameObject.AddComponent<Canvas>();
+            overlayCanvas.overrideSorting = false;
+            overlayCanvas.additionalShaderChannels = AdditionalCanvasShaderChannels.None;
             lootCircle = overlay.gameObject.AddComponent<ArenaTravelChart>();
             lootCircle.Bind(router, ArenaTravelChart.Mode.Radius);
             overlay.gameObject.SetActive(false);
@@ -521,6 +535,7 @@ namespace HuyenLo.Probes.UI
             lastHuntSpecies = null;
             lastHuntPillActive = false;
             lastHuntLinhActive = false;
+            huntBtnInitialized = false;
             lastMiniMapZone = null;
             trackerDirty = true;
             RefreshDynamic();
@@ -536,8 +551,10 @@ namespace HuyenLo.Probes.UI
             if (huntLabel != null && playerInput != null)
             {
                 bool huntingNow = playerInput.Hunting;
-                if (lastHunting != huntingNow)
+                if (!huntBtnInitialized || lastHuntBtnHunting != huntingNow)
                 {
+                    huntBtnInitialized = true;
+                    lastHuntBtnHunting = huntingNow;
                     huntLabel.text = huntingNow ? "Dừng [G]" : "Auto [G]";
                     huntLabel.color = huntingNow ? ArenaUiStyle.TextGreen : ArenaUiStyle.TextGold;
                     if (huntButtonBg != null)
@@ -565,7 +582,7 @@ namespace HuyenLo.Probes.UI
                             }
                         }
                         if (autoStatusText != null)
-                            autoStatusText.text = targetingLinh ? "Auto · Linh Biến" : $"Đang Auto · {label}";
+                            autoStatusText.text = targetingLinh ? "Auto · Linh Biến" : $"Auto · {label}";
                     }
                     lastHuntPillActive = showPill;
                 }
@@ -716,6 +733,8 @@ namespace HuyenLo.Probes.UI
             if (questTrackerRoot == null || !questTrackerRoot.activeInHierarchy) return;
             float t = Time.unscaledTime;
             bool flash = t < questTrackerAttentionUntil;
+            if (!flash && t < nextQuestPulseAt) return;
+            nextQuestPulseAt = t + 0.066f;
             float wave = 0.5f + 0.5f * Mathf.Sin(t * (flash ? 8.0f : 3.2f));
             bool readyOrAvail = lastTrackerState == QuestState.ReadyToTurnIn || lastTrackerState == QuestState.Available;
 
