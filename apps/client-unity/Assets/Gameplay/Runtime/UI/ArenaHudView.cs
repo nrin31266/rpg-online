@@ -373,7 +373,7 @@ namespace HuyenLo.Probes.UI
             ArenaUiStyle.Stretch(small, 4f, 4f, 4f, 19f);
             miniMap = small.gameObject.AddComponent<ArenaTravelChart>();
             miniMap.Bind(router, ArenaTravelChart.Mode.Local);
-            localMapFrame.SetActive(false);
+            localMapFrame.SetActive(true);
             var overlay = ArenaUiStyle.CreateRect("AutoLootRange", transform);
             overlay.SetAsFirstSibling();
             ArenaUiStyle.Stretch(overlay);
