@@ -46,7 +46,7 @@ namespace HuyenLo.MapArtwork.Editor
             new OneWayRoofSpec("Roof_TTV_Supply_Top", 1068, 1382, 906),
             new OneWayRoofSpec("Roof_TTV_BasicHall_Eave", 2664, 3672, 1152),
             new OneWayRoofSpec("Roof_TTV_BasicHall_Top", 2712, 3624, 1086),
-            new OneWayRoofSpec("Roof_TTV_ClassHall_Porch", 4738, 5480, 1110),
+            new OneWayRoofSpec("Roof_TTV_ClassHall_Porch", 4738, 5480, 1118),
             new OneWayRoofSpec("Roof_TTV_ClassHall_1FEave", 4608, 5616, 855),
             new OneWayRoofSpec("Roof_TTV_ClassHall_1FTop", 4668, 5558, 786),
             new OneWayRoofSpec("Roof_TTV_ClassHall_2FEaveL", 4758, 5028, 648),
@@ -133,8 +133,8 @@ namespace HuyenLo.MapArtwork.Editor
                 var p = zone.npcPlacements[i];
                 Vector2? overrideLocal = p.npcId switch
                 {
-                    NpcId.PhongDu => new Vector2(50.40f, 9.44f),
-                    NpcId.DiepLam => new Vector2(55.75f, 9.44f),
+                    NpcId.PhongDu => new Vector2(50.40f, 9.354f),
+                    NpcId.DiepLam => new Vector2(55.75f, 9.354f),
                     _ => null
                 };
                 if (!overrideLocal.HasValue) continue;

@@ -60,8 +60,12 @@ namespace HuyenLo.Probes
                 return 0;
             if (string.IsNullOrEmpty(outfitId))
                 return 0;
-            int idx = Array.FindIndex(appearances.outfits, o => string.Equals(o.id, outfitId, StringComparison.Ordinal));
-            return idx >= 0 ? idx : 0;
+            for (int i = 0; i < appearances.outfits.Length; i++)
+            {
+                if (appearances.outfits[i] != null && string.Equals(appearances.outfits[i].id, outfitId, StringComparison.Ordinal))
+                    return i;
+            }
+            return 0;
         }
 
         public static void ResolveAppearanceFromGear(
@@ -121,7 +125,20 @@ namespace HuyenLo.Probes
             int clampedOutfit = Mathf.Clamp(outfitIndex, 0, appearances.outfits.Length - 1);
             int clampedHead = Mathf.Clamp(headIndex, 0, appearances.heads.Length - 1);
             var outfit = appearances.outfits[clampedOutfit];
-            var pose = Array.Find(outfit.poses, p => p.id == poseId) ?? outfit.poses[0];
+            BambooProbeAppearances.Pose pose = null;
+            if (outfit.poses != null && outfit.poses.Length > 0)
+            {
+                for (int i = 0; i < outfit.poses.Length; i++)
+                {
+                    if (outfit.poses[i] != null && outfit.poses[i].id == poseId)
+                    {
+                        pose = outfit.poses[i];
+                        break;
+                    }
+                }
+                if (pose == null) pose = outfit.poses[0];
+            }
+            if (pose == null) return;
             int dir = facing < 0 ? -1 : 1;
 
             if (layers.figure != null)

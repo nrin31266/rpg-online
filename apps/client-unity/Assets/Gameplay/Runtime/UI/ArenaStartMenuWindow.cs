@@ -612,7 +612,7 @@ namespace HuyenLo.Probes.UI
             }
             int lv = router != null && router.Combat != null ? router.Combat.PlayerLevel : 1;
             int cls = router != null && router.Combat != null ? router.Combat.PlayerClass : 0;
-            string zoneName = FindAnyObjectByType<Simulation.ArenaMockZoneManager>()?.CurrentZoneName ?? "Vân Khê Thôn";
+            string zoneName = router?.ZoneManager?.CurrentZoneName ?? "Vân Khê Thôn";
             if (activeAccount != null)
             {
                 activeAccount = OfflineProfileStore.SaveCharacter(
@@ -641,6 +641,22 @@ namespace HuyenLo.Probes.UI
             if (!built || !gameObject.activeInHierarchy) return;
             if (mode == ScreenMode.CreateCharacter || mode == ScreenMode.SelectCharacter)
                 portraitPreview?.Tick(Time.unscaledTime - openedAt);
+
+            if (Time.unscaledTime - openedAt < 0.18f) return;
+            var kb = UnityEngine.InputSystem.Keyboard.current;
+            if (kb == null) return;
+
+            if (kb.escapeKey.wasPressedThisFrame && mode != ScreenMode.Landing)
+            {
+                ShowMode(ScreenMode.Landing, clearError: true);
+                return;
+            }
+            if (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame)
+            {
+                if (mode == ScreenMode.Login || mode == ScreenMode.Register) OnAuthSubmitted();
+                else if (mode == ScreenMode.CreateCharacter) OnCreateStartClicked();
+                else if (mode == ScreenMode.SelectCharacter) OnSelectEnterWorldClicked();
+            }
         }
     }
 }

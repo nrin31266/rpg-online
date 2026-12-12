@@ -109,20 +109,44 @@ namespace HuyenLo.Probes.Economy
 
         private enum TinhHoaStat { None, Attack, AttackPct, Defense, Crit, Evasion, Health, Mana, Accuracy }
 
+        private static readonly (TinhHoaStat stat, float amount)[] WeaponTh1 = { (TinhHoaStat.Attack, 28f), (TinhHoaStat.AttackPct, 8f) };
+        private static readonly (TinhHoaStat stat, float amount)[] WeaponTh2 = { (TinhHoaStat.Attack, 65f), (TinhHoaStat.AttackPct, 18f), (TinhHoaStat.Crit, 12f) };
+        private static readonly (TinhHoaStat stat, float amount)[] ArmorTh1 = { (TinhHoaStat.Defense, 32f), (TinhHoaStat.Health, 140f) };
+        private static readonly (TinhHoaStat stat, float amount)[] ArmorTh2 = { (TinhHoaStat.Defense, 80f), (TinhHoaStat.Health, 360f), (TinhHoaStat.Evasion, 28f) };
+        private static readonly (TinhHoaStat stat, float amount)[] RingTh1 = { (TinhHoaStat.Crit, 10f), (TinhHoaStat.Accuracy, 35f) };
+        private static readonly (TinhHoaStat stat, float amount)[] RingTh2 = { (TinhHoaStat.Crit, 20f), (TinhHoaStat.Accuracy, 85f), (TinhHoaStat.Attack, 45f) };
+        private static readonly (TinhHoaStat stat, float amount)[] NecklaceTh1 = { (TinhHoaStat.Mana, 90f), (TinhHoaStat.Evasion, 36f) };
+        private static readonly (TinhHoaStat stat, float amount)[] NecklaceTh2 = { (TinhHoaStat.Mana, 220f), (TinhHoaStat.Evasion, 95f), (TinhHoaStat.Crit, 8f) };
+        private static readonly (TinhHoaStat stat, float amount)[] JadeTh1 = { (TinhHoaStat.Health, 160f), (TinhHoaStat.Defense, 22f) };
+        private static readonly (TinhHoaStat stat, float amount)[] JadeTh2 = { (TinhHoaStat.Health, 420f), (TinhHoaStat.Defense, 60f), (TinhHoaStat.AttackPct, 10f) };
+        private static readonly (TinhHoaStat stat, float amount)[] SealTh1 = { (TinhHoaStat.Accuracy, 45f), (TinhHoaStat.Mana, 55f) };
+        private static readonly (TinhHoaStat stat, float amount)[] SealTh2 = { (TinhHoaStat.Accuracy, 110f), (TinhHoaStat.Mana, 140f), (TinhHoaStat.AttackPct, 14f) };
+
+        private static readonly string[] TinhHoa1Descriptions = BuildTinhHoaDescriptions(false);
+        private static readonly string[] TinhHoa2Descriptions = BuildTinhHoaDescriptions(true);
+
+        private static string[] BuildTinhHoaDescriptions(bool second)
+        {
+            var arr = new string[6];
+            for (int i = 0; i < arr.Length; i++)
+                arr[i] = FormatTinhHoa(TinhHoa((EquipmentSlot)i, second));
+            return arr;
+        }
+
         private static (TinhHoaStat stat, float amount)[] TinhHoa(EquipmentSlot slot, bool second) => (slot, second) switch
         {
-            (EquipmentSlot.Weapon, false) => new[] { (TinhHoaStat.Attack, 28f), (TinhHoaStat.AttackPct, 8f) },
-            (EquipmentSlot.Weapon, true) => new[] { (TinhHoaStat.Attack, 65f), (TinhHoaStat.AttackPct, 18f), (TinhHoaStat.Crit, 12f) },
-            (EquipmentSlot.Armor, false) => new[] { (TinhHoaStat.Defense, 32f), (TinhHoaStat.Health, 140f) },
-            (EquipmentSlot.Armor, true) => new[] { (TinhHoaStat.Defense, 80f), (TinhHoaStat.Health, 360f), (TinhHoaStat.Evasion, 28f) },
-            (EquipmentSlot.Ring, false) => new[] { (TinhHoaStat.Crit, 10f), (TinhHoaStat.Accuracy, 35f) },
-            (EquipmentSlot.Ring, true) => new[] { (TinhHoaStat.Crit, 20f), (TinhHoaStat.Accuracy, 85f), (TinhHoaStat.Attack, 45f) },
-            (EquipmentSlot.Necklace, false) => new[] { (TinhHoaStat.Mana, 90f), (TinhHoaStat.Evasion, 36f) },
-            (EquipmentSlot.Necklace, true) => new[] { (TinhHoaStat.Mana, 220f), (TinhHoaStat.Evasion, 95f), (TinhHoaStat.Crit, 8f) },
-            (EquipmentSlot.JadeCharm, false) => new[] { (TinhHoaStat.Health, 160f), (TinhHoaStat.Defense, 22f) },
-            (EquipmentSlot.JadeCharm, true) => new[] { (TinhHoaStat.Health, 420f), (TinhHoaStat.Defense, 60f), (TinhHoaStat.AttackPct, 10f) },
-            (EquipmentSlot.SpiritSeal, false) => new[] { (TinhHoaStat.Accuracy, 45f), (TinhHoaStat.Mana, 55f) },
-            (EquipmentSlot.SpiritSeal, true) => new[] { (TinhHoaStat.Accuracy, 110f), (TinhHoaStat.Mana, 140f), (TinhHoaStat.AttackPct, 14f) },
+            (EquipmentSlot.Weapon, false) => WeaponTh1,
+            (EquipmentSlot.Weapon, true) => WeaponTh2,
+            (EquipmentSlot.Armor, false) => ArmorTh1,
+            (EquipmentSlot.Armor, true) => ArmorTh2,
+            (EquipmentSlot.Ring, false) => RingTh1,
+            (EquipmentSlot.Ring, true) => RingTh2,
+            (EquipmentSlot.Necklace, false) => NecklaceTh1,
+            (EquipmentSlot.Necklace, true) => NecklaceTh2,
+            (EquipmentSlot.JadeCharm, false) => JadeTh1,
+            (EquipmentSlot.JadeCharm, true) => JadeTh2,
+            (EquipmentSlot.SpiritSeal, false) => SealTh1,
+            (EquipmentSlot.SpiritSeal, true) => SealTh2,
             _ => Array.Empty<(TinhHoaStat, float)>()
         };
 
@@ -149,8 +173,15 @@ namespace HuyenLo.Probes.Economy
 
         public static void DescribeTinhHoa(EquipmentSlot slot, out string th1, out string th2)
         {
-            th1 = FormatTinhHoa(TinhHoa(slot, second: false));
-            th2 = FormatTinhHoa(TinhHoa(slot, second: true));
+            int idx = (int)slot;
+            if (idx >= 0 && idx < TinhHoa1Descriptions.Length)
+            {
+                th1 = TinhHoa1Descriptions[idx];
+                th2 = TinhHoa2Descriptions[idx];
+                return;
+            }
+            th1 = string.Empty;
+            th2 = string.Empty;
         }
 
         public static EvaluatedItemStats EvaluateItem(ItemDefinition def, ItemRarity rarity, int enhanceLevel)

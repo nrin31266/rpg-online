@@ -241,6 +241,7 @@ namespace HuyenLo.Probes.UI
                     AddMenuOption(theme, 6, "Trò chuyện [H]", () => router.OpenUtility(UtilityPopoverKind.Chat));
                     AddMenuOption(theme, 7, "Cài đặt [O]", () => router.OpenUtility(UtilityPopoverKind.Settings));
                     AddMenuOption(theme, 8, "Tự sát (Thoát kẹt)", () => router.TriggerSelfDefeat());
+                    AddMenuOption(theme, 9, "Về màn hình chính", () => router.OpenStartMenu(forceLanding: true));
                     break;
 
                 case UtilityPopoverKind.Quest:
@@ -371,7 +372,8 @@ namespace HuyenLo.Probes.UI
             {
                 if (string.IsNullOrEmpty(message)) return false;
                 if (chatHistory.Count >= 24) chatHistory.RemoveAt(0);
-                chatHistory.Add($"[Lữ khách] {message}");
+                string speaker = string.IsNullOrEmpty(router.ActiveCharacterName) ? "Lữ khách" : router.ActiveCharacterName;
+                chatHistory.Add($"[{speaker}] {message}");
                 RefreshChatHistory();
                 var worldHud = router?.WorldHud ?? FindAnyObjectByType<ArenaWorldHudOverlay>();
                 worldHud?.ShowPlayerSpeech(message, 5f);

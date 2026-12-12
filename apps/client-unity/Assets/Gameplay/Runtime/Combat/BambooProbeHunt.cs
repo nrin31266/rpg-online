@@ -73,9 +73,9 @@ namespace HuyenLo.Probes
             uiRouter?.ClearInteractableFocus();
             combat.ClearFocus();
             combat.SetWorldFocusActive(false);
-            huntLoot = GetComponent<GroundLootSession>();
-            huntFx = FindAnyObjectByType<ArenaFeedbackFxPresenter>();
-            huntCamera = FindAnyObjectByType<BambooProbeCamera>();
+            if (huntLoot == null) huntLoot = GetComponent<GroundLootSession>();
+            if (huntFx == null) huntFx = FindAnyObjectByType<ArenaFeedbackFxPresenter>();
+            if (huntCamera == null) huntCamera = FindAnyObjectByType<BambooProbeCamera>();
             HuntCenter = motor.Position;
             HuntSpecies = string.IsNullOrEmpty(species) ? null : species;
             huntIndex = avoidIndex = -1;

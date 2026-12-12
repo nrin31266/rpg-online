@@ -1002,13 +1002,13 @@ namespace HuyenLo.MapArtwork.Tests
             var ttvZone = zones.FindZone(ArenaMockZoneManager.ThanhTrucVienZoneId);
             var phongPos = ttvZone.npcPlacements.First(n => n.npcId == NpcId.PhongDu).position - ttvOrigin;
             var diepPos = ttvZone.npcPlacements.First(n => n.npcId == NpcId.DiepLam).position - ttvOrigin;
-            Assert.AreEqual(9.44f, phongPos.y, 0.05f, "PhongDu must stand on ClassHall porch");
-            Assert.AreEqual(9.44f, diepPos.y, 0.05f, "DiepLam must stand on ClassHall porch");
+            Assert.AreEqual(9.354f, phongPos.y, 0.04f, "PhongDu must stand on ClassHall porch");
+            Assert.AreEqual(9.354f, diepPos.y, 0.04f, "DiepLam must stand on ClassHall porch");
 
-            // Jump from ClassHall porch (y=9.44) with single hold jump onto 1F eave (~12.09).
-            Assert.IsTrue(motor.PlaceOnGround(ttvOrigin + new Vector2(52.0f, 9.50f), resetCombat: true));
+            // Jump from ClassHall porch (y=9.354) with single hold jump onto 1F eave (~12.09).
+            Assert.IsTrue(motor.PlaceOnGround(ttvOrigin + new Vector2(52.0f, 9.42f), resetCombat: true));
             yield return new WaitForFixedUpdate();
-            Assert.IsTrue(motor.Grounded && Mathf.Abs((motor.Position.y - ttvOrigin.y) - 9.44f) < 0.15f);
+            Assert.IsTrue(motor.Grounded && Mathf.Abs((motor.Position.y - ttvOrigin.y) - 9.354f) < 0.15f);
             for (int f = 0; f < 58; f++)
             {
                 motor.SubmitIntent(0f, f == 0, f < 42, f == 42);
@@ -1074,9 +1074,13 @@ namespace HuyenLo.MapArtwork.Tests
                 Assert.IsFalse(OfflineProfileStore.ValidateCredential("ab_12", "Tên tài khoản", out _));
                 Assert.IsTrue(OfflineProfileStore.ValidateCredential("huyenlo1", "Tên tài khoản", out _));
 
+                Assert.IsTrue(ui.OpenStartMenuOnBoot, "Game must default to Start Menu on boot");
                 ui.OpenStartMenu(forceLanding: true);
                 yield return null;
                 Assert.IsTrue(ui.IsStartMenuOpen);
+                ui.ShowToast(true, "Đã tới: Vân Khê Thôn");
+                yield return null;
+                Assert.IsNull(GameObject.Find("ToastBanner"), "ToastBanner must not pop over Start Menu");
                 var bgImg = GameObject.Find("StartMenuBackdrop")?.GetComponent<UnityEngine.UI.Image>();
                 Assert.IsNotNull(bgImg, "StartMenu must render full-screen StartMenuBackdrop");
                 if (ui.Theme != null && ui.Theme.startMenuBackdrop != null)
@@ -1122,6 +1126,16 @@ namespace HuyenLo.MapArtwork.Tests
                 GameObject.Find("EnterWorldBtn").GetComponent<UnityEngine.UI.Button>().onClick.Invoke();
                 yield return null;
                 Assert.IsFalse(ui.IsStartMenuOpen);
+
+                // In-game menu has "Về màn hình chính" that reopens Start Menu cleanly.
+                ui.OpenUtility(UtilityPopoverKind.Menu);
+                yield return null;
+                var returnMenuBtn = GameObject.Find("MenuOption_9")?.GetComponent<UnityEngine.UI.Button>();
+                Assert.IsNotNull(returnMenuBtn, "Menu must expose MenuOption_9 ('Về màn hình chính')");
+                returnMenuBtn.onClick.Invoke();
+                yield return null;
+                Assert.IsTrue(ui.IsStartMenuOpen);
+                ui.CompleteStartMenu("testhuyen", "Lục Vân", 2);
             }
             finally
             {

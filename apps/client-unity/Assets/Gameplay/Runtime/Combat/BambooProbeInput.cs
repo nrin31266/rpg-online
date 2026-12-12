@@ -45,6 +45,7 @@ namespace HuyenLo.Probes
         private Economy.ArenaEconomySession economy;
         private Simulation.ArenaMockZoneManager zoneManager;
         private UI.ArenaUiRouter uiRouter;
+        private Camera cachedCamera;
         private bool focused = true;
 
         private void Awake()
@@ -58,6 +59,7 @@ namespace HuyenLo.Probes
             economy = GetComponent<Economy.ArenaEconomySession>();
             zoneManager = GetComponent<Simulation.ArenaMockZoneManager>() ?? FindAnyObjectByType<Simulation.ArenaMockZoneManager>();
             uiRouter = FindAnyObjectByType<UI.ArenaUiRouter>();
+            cachedCamera = Camera.main;
             map = actions.FindActionMap("BambooProbe", true).Clone();
             move = map.FindAction("Move", true);
             jump = map.FindAction("Jump", true);
@@ -309,17 +311,21 @@ namespace HuyenLo.Probes
                     if (uiRouter != null) uiRouter.CycleUnifiedTarget(dir);
                     else combat.Cycle(dir);
                 }
-                if (select.WasPressedThisFrame() && Mouse.current != null && Camera.main != null &&
-                    (tools == null || !tools.ContainsPointer(Mouse.current.position.ReadValue())) &&
-                    (skillPreview == null || !skillPreview.ContainsPointer(Mouse.current.position.ReadValue())) &&
-                    (arena == null || !arena.ContainsPointer(Mouse.current.position.ReadValue())) &&
-                    (EventSystem.current == null || !EventSystem.current.IsPointerOverGameObject()))
+                if (select.WasPressedThisFrame() && Mouse.current != null)
                 {
-                    Vector2 worldClick = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-                    if (!TryInteractNpcAtClick(worldClick) && !Hunting)
+                    if (cachedCamera == null || !cachedCamera.isActiveAndEnabled) cachedCamera = Camera.main;
+                    if (cachedCamera != null &&
+                        (tools == null || !tools.ContainsPointer(Mouse.current.position.ReadValue())) &&
+                        (skillPreview == null || !skillPreview.ContainsPointer(Mouse.current.position.ReadValue())) &&
+                        (arena == null || !arena.ContainsPointer(Mouse.current.position.ReadValue())) &&
+                        (EventSystem.current == null || !EventSystem.current.IsPointerOverGameObject()))
                     {
-                        uiRouter?.ClearNpcFocus();
-                        combat.SelectAt(worldClick);
+                        Vector2 worldClick = cachedCamera.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+                        if (!TryInteractNpcAtClick(worldClick) && !Hunting)
+                        {
+                            uiRouter?.ClearNpcFocus();
+                            combat.SelectAt(worldClick);
+                        }
                     }
                 }
                 bool executePressed = attack.WasPressedThisFrame() ||

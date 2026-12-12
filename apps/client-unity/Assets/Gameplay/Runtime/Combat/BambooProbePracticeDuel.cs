@@ -29,6 +29,7 @@ namespace HuyenLo.Probes
         private float practiceDeadline, practiceAutoExitAt, thinkAt, rivalReady, retreatUntil;
         private readonly float[] savedCooldowns = new float[Skills.Length];
         private readonly HomingFlight practiceShot = new HomingFlight();
+        private UI.ArenaUiRouter practiceUiRouter;
 
         // The opponent is a transient combat target. It never enters the zone's spawn table.
         internal void BeginPractice(Vector2 home, ArenaItemCatalog catalog)
@@ -107,7 +108,8 @@ namespace HuyenLo.Probes
                 if (clock >= practiceAutoExitAt)
                 {
                     GetComponent<Simulation.QuestSession>()?.ExitPractice();
-                    FindAnyObjectByType<UI.ArenaUiRouter>()?.ShowToast(
+                    if (practiceUiRouter == null) practiceUiRouter = FindAnyObjectByType<UI.ArenaUiRouter>();
+                    practiceUiRouter?.ShowToast(
                         true, "Hết 60 giây trên Luận Võ Đài · Tự động trở về Vân Khê Thôn.");
                 }
                 return;

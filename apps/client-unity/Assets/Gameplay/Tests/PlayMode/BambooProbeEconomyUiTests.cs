@@ -534,7 +534,7 @@ namespace HuyenLo.ProbeTests
                 send.onClick.Invoke();
                 Assert.IsFalse(uiRouter.HasEntryPrompt);
                 Assert.IsTrue(actionRow.gameObject.activeSelf);
-                Assert.IsTrue(popover.GetComponentsInChildren<TMP_Text>().Any(label => label.text.Contains("[Lữ khách] Xin chào")));
+                Assert.IsTrue(popover.GetComponentsInChildren<TMP_Text>().Any(label => label.text.Contains($"[{uiRouter.ActiveCharacterName}] Xin chào")));
                 uiRouter.CloseAllModals();
                 yield return null;
 

@@ -115,7 +115,12 @@ namespace HuyenLo.Probes
         {
             if (appearances == null || appearances.outfits == null || appearances.outfits.Length == 0) return false;
             outfitIndex = PlayerVisualCore.ResolveOutfitIndex(appearances, outfitId);
-            return Array.Exists(appearances.outfits, o => string.Equals(o.id, outfitId, StringComparison.Ordinal));
+            for (int i = 0; i < appearances.outfits.Length; i++)
+            {
+                if (appearances.outfits[i] != null && string.Equals(appearances.outfits[i].id, outfitId, StringComparison.Ordinal))
+                    return true;
+            }
+            return false;
         }
 
         private void EnsureHierarchy()

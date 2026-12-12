@@ -156,7 +156,7 @@ namespace HuyenLo.Probes.Simulation
                 neck: "neck_1_thanh_phong", jade: "jade_1_thanh_phong", seal: null);
 
             SpawnPreset("ai_ttv_3", ArenaMockZoneManager.ThanhTrucVienZoneId, "Hàn Vũ", 1, 16, 1,
-                localX: 53.0f, walkLocalMin: 50.8f, walkLocalMax: 55.2f, localY: 9.44f, speed: 2.55f,
+                localX: 53.0f, walkLocalMin: 50.8f, walkLocalMax: 55.2f, localY: 9.354f, speed: 2.55f,
                 wpn: "wpn_kiem_3_huyen_diem", arm: "arm_3_kim_long", ring: "ring_2_lang_van",
                 neck: "neck_2_lang_van", jade: "jade_2_lang_van", seal: "seal_2_lang_van");
         }

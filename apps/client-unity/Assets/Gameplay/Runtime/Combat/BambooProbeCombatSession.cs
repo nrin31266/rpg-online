@@ -1521,7 +1521,12 @@ namespace HuyenLo.Probes
             {
                 Vector2 lane = PatrolLane(m);
                 float span = m.view != null && m.view.Definition != null && m.view.Definition.boss ? 3.5f : 1.5f;
-                m.patrolTarget = UnityEngine.Random.Range(Mathf.Max(lane.x, m.home.x - span), Mathf.Min(lane.y, m.home.x + span));
+                float minX = Mathf.Max(lane.x, m.home.x - span);
+                float maxX = Mathf.Min(lane.y, m.home.x + span);
+                float targetX = UnityEngine.Random.Range(minX, maxX);
+                if (maxX - minX >= 0.75f && Mathf.Abs(targetX - m.position.x) < 0.35f)
+                    targetX = (m.position.x - minX >= maxX - m.position.x) ? minX : maxX;
+                m.patrolTarget = targetX;
                 m.facing = m.patrolTarget > m.position.x ? 1 : -1;
                 m.state = MobState.Patrol;
             }

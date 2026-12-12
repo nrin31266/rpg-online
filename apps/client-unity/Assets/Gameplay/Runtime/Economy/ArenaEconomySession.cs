@@ -1550,7 +1550,7 @@ namespace HuyenLo.Probes.Economy
                 Attributes = new CharacterAttributes { str = strPts, vit = vitPts, intel = intPts, agi = agiPts };
             }
 
-            long[] stageGold = { 0, 0, 60, 150, 200, 250, 500, 2000, 3500, 6000, 6000, 12000, 25000 };
+            long[] stageGold = { 0, 0, 60, 150, 200, 400, 500, 2000, 3500, 6000, 6000, 12000, 25000 };
             int idx = Mathf.Clamp(questOrder, 1, 12);
             Gold = stageGold[idx];
 

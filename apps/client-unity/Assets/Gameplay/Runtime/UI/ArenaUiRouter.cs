@@ -60,6 +60,7 @@ namespace HuyenLo.Probes.UI
         [SerializeField] private ArenaUtilityPopovers utilityPopovers;
         [SerializeField] private ArenaDeathModalWindow deathWindow;
         [SerializeField] private ArenaDevPanelView devPanel;
+        [SerializeField] private bool openStartMenuOnBoot = true;
 
         [Header("Toast Banner")]
         [SerializeField] private GameObject toastRoot;
@@ -138,6 +139,12 @@ namespace HuyenLo.Probes.UI
         private ArenaStartMenuWindow startMenuWindow;
         private ArenaPlayerInspectWindow playerInspectWindow;
         private ArenaAmbientPlayersSession ambientPlayers;
+        private ArenaMockZoneManager zoneManager;
+        private Camera cachedMainCamera;
+        private string lastSyncedUsername;
+        private int lastSyncedClass = -1;
+        private int lastSyncedLevel = -1;
+        private string lastSyncedZone;
         private bool remotePlayerFocusExplicit;
         private string pendingApproachRemotePlayerId;
 
@@ -147,6 +154,8 @@ namespace HuyenLo.Probes.UI
         public ArenaStartMenuWindow StartMenuWindow => startMenuWindow;
         public ArenaPlayerInspectWindow PlayerInspectWindow => playerInspectWindow;
         public ArenaAmbientPlayersSession AmbientPlayers => ambientPlayers != null ? ambientPlayers : (ambientPlayers = FindAnyObjectByType<ArenaAmbientPlayersSession>());
+        public ArenaMockZoneManager ZoneManager => zoneManager != null ? zoneManager : (zoneManager = FindAnyObjectByType<ArenaMockZoneManager>());
+        public bool OpenStartMenuOnBoot => openStartMenuOnBoot;
         public bool IsStartMenuOpen => startMenuWindow != null && startMenuWindow.IsOpen;
         public string ActiveAccountUsername { get; private set; } = string.Empty;
         public string ActiveCharacterName { get; private set; } = "Huyền Khách";
@@ -203,6 +212,8 @@ namespace HuyenLo.Probes.UI
             questSession = FindAnyObjectByType<QuestSession>();
             interactableSession = FindAnyObjectByType<WorldInteractableSession>();
             audioPresenter = FindAnyObjectByType<ArenaAudioPresenter>();
+            zoneManager = FindAnyObjectByType<ArenaMockZoneManager>();
+            cachedMainCamera = Camera.main;
             if (combat != null)
             {
                 probeDebugTools = combat.GetComponent<BambooProbeDebugTools>();
@@ -221,16 +232,35 @@ namespace HuyenLo.Probes.UI
             }
             if (toastRoot != null) toastRoot.SetActive(false);
             RefreshModalVisibility();
+            if (openStartMenuOnBoot && !IsAutomatedTestRun())
+            {
+                if (hudView != null) hudView.gameObject.SetActive(false);
+                if (worldOverlay != null) worldOverlay.gameObject.SetActive(false);
+            }
         }
 
         private void Start()
         {
-            if (!IsAutomatedTestRun())
+            if (openStartMenuOnBoot && !IsAutomatedTestRun())
                 OpenStartMenu(forceLanding: false);
         }
 
-        private static bool IsAutomatedTestRun() =>
-            Application.isBatchMode || GameObject.Find("Code-based tests runner") != null;
+        private static bool IsAutomatedTestRun()
+        {
+            if (Application.isBatchMode) return true;
+            var runner = GameObject.Find("Code-based tests runner");
+            if (runner == null) return false;
+            var ctrl = runner.GetComponent("PlaymodeTestsController");
+            if (ctrl == null) return false;
+            var type = ctrl.GetType();
+            var activeProp = type.GetProperty("ActiveController",
+                System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+            if (activeProp != null && activeProp.GetValue(null) != null)
+                return true;
+            var runnerField = type.GetField("m_Runner",
+                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+            return runnerField != null && runnerField.GetValue(ctrl) != null;
+        }
 
         public void OpenStartMenu(bool forceLanding = false)
         {
@@ -245,6 +275,11 @@ namespace HuyenLo.Probes.UI
             CancelWorldApproach(clearMotorMove: true);
             combat?.GetComponent<BambooProbeInput>()?.StopAutoAttack();
             combat?.GetComponent<BambooProbeInput>()?.StopHunt();
+            toastQueue.Clear();
+            activeToastPlain = string.Empty;
+            lastEnqueuedToastPlain = string.Empty;
+            lastEnqueuedToastText = string.Empty;
+            if (toastRoot != null) toastRoot.SetActive(false);
             startMenuWindow.Open(forceLanding);
             SyncBottomHudVisibility();
         }
@@ -266,12 +301,22 @@ namespace HuyenLo.Probes.UI
         private void SyncActiveAccountProgress()
         {
             if (string.IsNullOrEmpty(ActiveAccountUsername) || combat == null) return;
-            var zm = FindAnyObjectByType<ArenaMockZoneManager>();
+            var zm = ZoneManager;
+            string zoneName = zm != null ? zm.CurrentZoneName : "Vân Khê Thôn";
+            if (string.Equals(lastSyncedUsername, ActiveAccountUsername, StringComparison.Ordinal) &&
+                lastSyncedClass == combat.PlayerClass &&
+                lastSyncedLevel == combat.PlayerLevel &&
+                string.Equals(lastSyncedZone, zoneName, StringComparison.Ordinal))
+                return;
+            lastSyncedUsername = ActiveAccountUsername;
+            lastSyncedClass = combat.PlayerClass;
+            lastSyncedLevel = combat.PlayerLevel;
+            lastSyncedZone = zoneName;
             OfflineProfileStore.SyncActiveProgress(
                 ActiveAccountUsername,
                 combat.PlayerClass,
                 combat.PlayerLevel,
-                zm != null ? zm.CurrentZoneName : "Vân Khê Thôn");
+                zoneName);
         }
 
         private void FixedUpdate()
@@ -305,12 +350,12 @@ namespace HuyenLo.Probes.UI
 
         private void Update()
         {
-            UpdateToast();
             if (IsStartMenuOpen)
             {
                 if (EventSystem.current != null) EventSystem.current.sendNavigationEvents = true;
                 return;
             }
+            UpdateToast();
             UpdateUnifiedAutoFocus();
             UpdateDeathFlow();
             HandleWorldInteractFallback();
@@ -1242,7 +1287,7 @@ namespace HuyenLo.Probes.UI
             string plain = StripRichText(clean);
 
             utilityPopovers?.AppendSystemLog(message);
-            if (toastRoot == null || toastText == null) return;
+            if (IsStartMenuOpen || toastRoot == null || toastText == null) return;
 
             ToastCategory resolvedCategory = category == ToastCategory.Auto
                 ? ClassifyToast(success, plain)
@@ -2263,7 +2308,9 @@ namespace HuyenLo.Probes.UI
                 return;
 
             var mouse = Mouse.current;
-            if (mouse == null || !mouse.leftButton.wasPressedThisFrame || Camera.main == null)
+            if (cachedMainCamera == null || !cachedMainCamera.isActiveAndEnabled)
+                cachedMainCamera = Camera.main;
+            if (mouse == null || !mouse.leftButton.wasPressedThisFrame || cachedMainCamera == null)
                 return;
 
             Vector2 screenPos = mouse.position.ReadValue();
@@ -2276,7 +2323,7 @@ namespace HuyenLo.Probes.UI
             if (arena != null && arena.ContainsPointer(screenPos))
                 return;
 
-            Vector2 worldClick = Camera.main.ScreenToWorldPoint(screenPos);
+            Vector2 worldClick = cachedMainCamera.ScreenToWorldPoint(screenPos);
 
             // NSO click priority: NPC -> RemotePlayer -> GroundItem -> Interactable -> Mob.
             if (IsWorldPointOnNpc(worldClick))
@@ -2773,7 +2820,7 @@ namespace HuyenLo.Probes.UI
                 ShowToast(true, "Đã rời Luận Võ Đài về Vân Khê Thôn.");
                 return;
             }
-            var zoneMgr = FindAnyObjectByType<Simulation.ArenaMockZoneManager>();
+            var zoneMgr = ZoneManager;
             if (zoneMgr != null && zoneMgr.CurrentZoneId != Simulation.ArenaMockZoneManager.SandboxZoneId)
             {
                 var vkZone = zoneMgr.FindZone(Simulation.ArenaMockZoneManager.VanKheZoneId);
