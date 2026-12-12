@@ -20,6 +20,7 @@ Bắt đầu từ [tổng quan game](01-design/game-design.md) để hiểu trò
 | Phong cách, nhân vật, animation, cảnh quan và giao diện | [Mỹ thuật và sản xuất hình ảnh](03-art/art-and-visual-production.md) |
 | Bộ NPC/item/UI đã chốt, icon có tên/mã và skill đã chọn | [Art ngoài map](../art/non-map/README.md) |
 | Việc đang làm, thứ tự triển khai, điều kiện chuyển bước | [Kế hoạch triển khai](04-production/roadmap.md) |
+| Bàn giao kỹ thuật & lộ trình 10 PR triển khai Online MVP | [Bàn giao & Lộ trình 10 PR Online](04-production/online-handoff-and-backlog.md) |
 | Ca kiểm, số liệu cân bằng và bằng chứng nghiệm thu | [Kiểm thử và cân bằng](04-production/playtest-and-balance.md) |
 | Cài phần mềm, clone repo và kết nối công cụ | [Setup](00-development/setup.md) |
 | Nhận việc, sửa, kiểm và bàn giao | [Quy trình phát triển](00-development/workflow.md) |
