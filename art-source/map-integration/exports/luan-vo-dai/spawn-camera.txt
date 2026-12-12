@@ -1,0 +1,1 @@
+One real player tested independently at A10.5/B19.5,Y4.5,opposite facing,9u gap,9u own-wall margin; original camera5.625 shows both spawn points. No team selection/match/opponent implementation claim.

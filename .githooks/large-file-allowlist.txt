@@ -10,3 +10,62 @@ apps/client-unity/Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans
 art-source/references/nso/ui/manifest.json
 # Authored tilemap scene for the Gameplay template.
 apps/client-unity/Assets/Gameplay/Scenes/CombatArena.unity
+# Approved map layout data required to rebuild the eight-map artwork milestone.
+art/maps/truc-anh-lam/layout.json
+art/maps/bach-van-nhai/layout.json
+art/maps/xich-nham-coc/layout.json
+art/maps/co-an-cam-dia/layout.json
+# Map01 resolved module tape and saved review fixtures (not flattened panoramas).
+art-source/map-integration/exports/van-khe-thon/assembly.json
+art-source/map-integration/previews/map01-height-v1/exports/assembly.json
+apps/client-unity/Assets/Gameplay/Scenes/Review/Map01HeightPreview.unity
+apps/client-unity/Assets/Gameplay/Scenes/Review/Map01NpcReview.unity
+apps/client-unity/Assets/Gameplay/Scenes/Review/Map01PhysicsReview.unity
+# Map02 resolved environment/reference tapes and saved review fixtures.
+# Exact source-data paths only; the 500000-byte limit still applies elsewhere.
+art-source/map-integration/exports/thanh-truc-vien/assembly.json
+art-source/map-integration/exports/thanh-truc-vien/reference.json
+art-source/map-integration/previews/map02-height-v1/exports/assembly.json
+art-source/map-integration/previews/map02-height-v1/exports/reference.json
+apps/client-unity/Assets/Gameplay/Scenes/Review/Map02HeightPreview.unity
+apps/client-unity/Assets/Gameplay/Scenes/Review/Map02PhysicsReview.unity
+# Map03 approved module tapes and accepted Height V1 review provenance.
+art-source/map-integration/exports/suong-hoa-nguyen/assembly.json
+art-source/map-integration/exports/suong-hoa-nguyen/reference.json
+art-source/map-integration/previews/map03-height-v1/exports/assembly.json
+art-source/map-integration/previews/map03-height-v1/exports/reference.json
+apps/client-unity/Assets/Gameplay/Scenes/Review/Map03HeightPreview.unity
+
+# Map04 approved module tapes and accepted Height V1 provenance.
+art-source/map-integration/exports/truc-anh-lam/assembly.json
+art-source/map-integration/exports/truc-anh-lam/reference.json
+art-source/map-integration/previews/map04-height-v1/exports/assembly.json
+art-source/map-integration/previews/map04-height-v1/exports/reference.json
+apps/client-unity/Assets/Gameplay/Scenes/Review/Map04HeightPreview.unity
+art-source/map-integration/previews/map04-height-v1/layout.json
+art-source/maps/truc-anh-lam/approvals/layout-v1.json
+
+# Map05 review-only module tapes, height source and owned scenes.
+apps/client-unity/Assets/Gameplay/Scenes/Review/Map05HeightPreview.unity
+apps/client-unity/Assets/Gameplay/Scenes/Review/Map05PhysicsReview.unity
+art-source/map-integration/exports/bach-van-nhai/assembly.json
+art-source/map-integration/exports/bach-van-nhai/reference.json
+art-source/map-integration/previews/map05-height-v1/exports/assembly.json
+art-source/map-integration/previews/map05-height-v1/exports/reference.json
+art-source/map-integration/previews/map05-height-v1/layout.json
+
+# Map05 independent Height V2 module tape, geometry source and review scene.
+apps/client-unity/Assets/Gameplay/Scenes/Review/Map05HeightPreviewV2.unity
+art-source/map-integration/previews/map05-height-v2/exports/assembly.json
+
+# Map05 approved-v2 exact accepted module graph, separate from review history.
+art-source/map-integration/exports/bach-van-nhai-approved-v2/assembly.json
+
+# Map06 isolated artwork/physics and independent Height V1 review scenes; no production binding.
+apps/client-unity/Assets/Gameplay/Scenes/Review/Map06PhysicsReview.unity
+apps/client-unity/Assets/Gameplay/Scenes/Review/Map06HeightPreviewV1.unity
+
+# Map07 isolated review scenes and native 72px coverage-mask layout; no production binding.
+apps/client-unity/Assets/Gameplay/Scenes/Review/Map07PhysicsReview.unity
+apps/client-unity/Assets/Gameplay/Scenes/Review/Map07HeightPreviewV1.unity
+art-source/map-integration/previews/map07-height-v1/layout.json

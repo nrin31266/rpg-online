@@ -1,0 +1,8132 @@
+{
+  "id": "xich-nham-coc",
+  "version": "xich-nham-coc-review01",
+  "status": "REVIEW_PENDING",
+  "local_modules": [
+    "sand_body_0",
+    "sand_body_1",
+    "sand_body_2",
+    "sand_top_0",
+    "sand_top_1",
+    "sand_top_2",
+    "sand_top_left",
+    "sand_top_right",
+    "sand_left",
+    "sand_right",
+    "sand_bottom",
+    "sandstone_field_0",
+    "sandstone_field_1",
+    "sandstone_field_2",
+    "sandstone_field_3",
+    "sandstone_field_4",
+    "sandstone_field_5",
+    "far_canyon_0",
+    "far_canyon_1",
+    "far_canyon_2",
+    "far_canyon_3",
+    "far_canyon_4",
+    "far_canyon_5",
+    "mid_canyon_0",
+    "mid_canyon_1",
+    "mid_canyon_2",
+    "mid_canyon_3",
+    "mid_canyon_4",
+    "mid_canyon_5",
+    "dry_grass_0",
+    "dry_grass_1",
+    "dry_grass_2",
+    "canyon_tree_0",
+    "canyon_tree_1",
+    "sand_boulder_0",
+    "sand_boulder_1",
+    "sand_boulder_2",
+    "old_seal_0",
+    "old_seal_1",
+    "old_seal_2",
+    "huyen_mon",
+    "sand_gate_backwall"
+  ],
+  "asset_catalog": {
+    "sand_body_0": {
+      "path": "art/maps/xich-nham-coc/sprites/sand_body_0.png",
+      "sha256": "497d9cd457d7403c3d3b7aed834f3386e26c79ae76490761699ef19639c85672",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        72
+      ],
+      "collision": "none; explicit layout proposal only"
+    },
+    "sand_body_1": {
+      "path": "art/maps/xich-nham-coc/sprites/sand_body_1.png",
+      "sha256": "c85e151db5b9942f3f9a31b0dc5f00bf7ca8970648452556b578be9e64d8782e",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        72
+      ],
+      "collision": "none; explicit layout proposal only"
+    },
+    "sand_body_2": {
+      "path": "art/maps/xich-nham-coc/sprites/sand_body_2.png",
+      "sha256": "3538b425bf9488da7b65191f96b4387573def8903e638e10cfac28cb6b474221",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        72
+      ],
+      "collision": "none; explicit layout proposal only"
+    },
+    "sand_top_0": {
+      "path": "art/maps/xich-nham-coc/sprites/sand_top_0.png",
+      "sha256": "e0f1a39d43d1a6c80faf62796e69d0c1945f1f12d04246f263709fda3913d7f6",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        72
+      ],
+      "collision": "none; explicit layout proposal only"
+    },
+    "sand_top_1": {
+      "path": "art/maps/xich-nham-coc/sprites/sand_top_1.png",
+      "sha256": "885877f6aad31b2c72c019446b2febfa3db81f8ab36b54b7ea0dbc7288e21621",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        72
+      ],
+      "collision": "none; explicit layout proposal only"
+    },
+    "sand_top_2": {
+      "path": "art/maps/xich-nham-coc/sprites/sand_top_2.png",
+      "sha256": "768aeb6edfa3ed338ae4b5b6d43521579e751b1d09209bef4c7a8626f8b560cb",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        72
+      ],
+      "collision": "none; explicit layout proposal only"
+    },
+    "sand_top_left": {
+      "path": "art/maps/xich-nham-coc/sprites/sand_top_left.png",
+      "sha256": "97655c9cb2041e99bab4866fe4e6bdcf7a91454fd64d80dd13a765e3a44e7f89",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        72
+      ],
+      "collision": "none; explicit layout proposal only"
+    },
+    "sand_top_right": {
+      "path": "art/maps/xich-nham-coc/sprites/sand_top_right.png",
+      "sha256": "dfb19853e01a4cedf5dc473f60fa5d78d971f115c58ca404298913c78cd18f76",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        72
+      ],
+      "collision": "none; explicit layout proposal only"
+    },
+    "sand_left": {
+      "path": "art/maps/xich-nham-coc/sprites/sand_left.png",
+      "sha256": "906748558885e5110dcf2caf70853f1bae30cde59ef92e95688353be3405a939",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        72
+      ],
+      "collision": "none; explicit layout proposal only"
+    },
+    "sand_right": {
+      "path": "art/maps/xich-nham-coc/sprites/sand_right.png",
+      "sha256": "e87ae6841495a653624500985c56f53b1c8c240132c5b479507da570cc09cfa4",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        72
+      ],
+      "collision": "none; explicit layout proposal only"
+    },
+    "sand_bottom": {
+      "path": "art/maps/xich-nham-coc/sprites/sand_bottom.png",
+      "sha256": "1415523fcc4c3b704c9252b2d8eae9acfb5731cf24a1de3d7acc33210d581543",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        72
+      ],
+      "collision": "none; explicit layout proposal only"
+    },
+    "sandstone_field_0": {
+      "path": "art/maps/xich-nham-coc/sprites/sandstone_field_0.png",
+      "sha256": "1b57f9d56332a9dd2a45203f2645f6e81424c8375a153f357b7ae33a4b6cf3f7",
+      "size_px": [
+        3072,
+        3024
+      ],
+      "anchor_px": [
+        1536,
+        3024
+      ],
+      "bbox_px": [
+        0,
+        0,
+        3072,
+        3024
+      ],
+      "collision": "none; explicit layout proposal only"
+    },
+    "sandstone_field_1": {
+      "path": "art/maps/xich-nham-coc/sprites/sandstone_field_1.png",
+      "sha256": "d3f6a84c900af14cf784a50f4d5d6825b4338b75228db080e7446d1a57073f61",
+      "size_px": [
+        3072,
+        3024
+      ],
+      "anchor_px": [
+        1536,
+        3024
+      ],
+      "bbox_px": [
+        0,
+        0,
+        3072,
+        3024
+      ],
+      "collision": "none; explicit layout proposal only"
+    },
+    "sandstone_field_2": {
+      "path": "art/maps/xich-nham-coc/sprites/sandstone_field_2.png",
+      "sha256": "f662f144f4bd6e9e9a27975b338f1d6e9682ff2814fdcb6e5f827e7dddd88642",
+      "size_px": [
+        3072,
+        3024
+      ],
+      "anchor_px": [
+        1536,
+        3024
+      ],
+      "bbox_px": [
+        0,
+        0,
+        3072,
+        3024
+      ],
+      "collision": "none; explicit layout proposal only"
+    },
+    "sandstone_field_3": {
+      "path": "art/maps/xich-nham-coc/sprites/sandstone_field_3.png",
+      "sha256": "7c0c1421f7e23f8b63b018eb7168b56e2435870e4bc205a76cb5d0a489a9cc18",
+      "size_px": [
+        3072,
+        3024
+      ],
+      "anchor_px": [
+        1536,
+        3024
+      ],
+      "bbox_px": [
+        0,
+        0,
+        3072,
+        3024
+      ],
+      "collision": "none; explicit layout proposal only"
+    },
+    "sandstone_field_4": {
+      "path": "art/maps/xich-nham-coc/sprites/sandstone_field_4.png",
+      "sha256": "bc3adb3a57b22c4b7815b91366253a2388632dadc4008d0f999838fdece60c03",
+      "size_px": [
+        3072,
+        3024
+      ],
+      "anchor_px": [
+        1536,
+        3024
+      ],
+      "bbox_px": [
+        0,
+        0,
+        3072,
+        3024
+      ],
+      "collision": "none; explicit layout proposal only"
+    },
+    "sandstone_field_5": {
+      "path": "art/maps/xich-nham-coc/sprites/sandstone_field_5.png",
+      "sha256": "8d7a8d7036416f7267a57b8bf1419f2711fcbe2cf9336bf40a412a3d755eca6e",
+      "size_px": [
+        3072,
+        3024
+      ],
+      "anchor_px": [
+        1536,
+        3024
+      ],
+      "bbox_px": [
+        0,
+        0,
+        3072,
+        3024
+      ],
+      "collision": "none; explicit layout proposal only"
+    },
+    "far_canyon_0": {
+      "path": "art/maps/xich-nham-coc/sprites/far_canyon_0.png",
+      "sha256": "cdc75e2cbd5e66b4f1ea1ad7a67b40b12345c92aaf43fa1e2402f75710ff15c3",
+      "size_px": [
+        3072,
+        2592
+      ],
+      "anchor_px": [
+        1536,
+        2592
+      ],
+      "bbox_px": [
+        0,
+        303,
+        3072,
+        2592
+      ],
+      "collision": "none; explicit layout proposal only"
+    },
+    "far_canyon_1": {
+      "path": "art/maps/xich-nham-coc/sprites/far_canyon_1.png",
+      "sha256": "d2a7868b8301456c6b9ddd4e60edca49e6d6d4aa12037668ae9bb4b701c8e830",
+      "size_px": [
+        3072,
+        2592
+      ],
+      "anchor_px": [
+        1536,
+        2592
+      ],
+      "bbox_px": [
+        0,
+        225,
+        3072,
+        2592
+      ],
+      "collision": "none; explicit layout proposal only"
+    },
+    "far_canyon_2": {
+      "path": "art/maps/xich-nham-coc/sprites/far_canyon_2.png",
+      "sha256": "1fc87ef29976036835d0b997c26041a80cc777275bee1da8d385813488bf7f5a",
+      "size_px": [
+        3072,
+        2592
+      ],
+      "anchor_px": [
+        1536,
+        2592
+      ],
+      "bbox_px": [
+        0,
+        246,
+        3072,
+        2592
+      ],
+      "collision": "none; explicit layout proposal only"
+    },
+    "far_canyon_3": {
+      "path": "art/maps/xich-nham-coc/sprites/far_canyon_3.png",
+      "sha256": "8c0d42050538d834e9ea7aa234092bc9beb170bfd0cdcb3ae7593e73e90d8fd9",
+      "size_px": [
+        3072,
+        2592
+      ],
+      "anchor_px": [
+        1536,
+        2592
+      ],
+      "bbox_px": [
+        0,
+        303,
+        3072,
+        2592
+      ],
+      "collision": "none; explicit layout proposal only"
+    },
+    "far_canyon_4": {
+      "path": "art/maps/xich-nham-coc/sprites/far_canyon_4.png",
+      "sha256": "ed50d6544c46971916fa594f25bae85be07aaf6b439903d5a2da49e23a4f0f15",
+      "size_px": [
+        3072,
+        2592
+      ],
+      "anchor_px": [
+        1536,
+        2592
+      ],
+      "bbox_px": [
+        0,
+        225,
+        3072,
+        2592
+      ],
+      "collision": "none; explicit layout proposal only"
+    },
+    "far_canyon_5": {
+      "path": "art/maps/xich-nham-coc/sprites/far_canyon_5.png",
+      "sha256": "69227bb18ce2a749f56aefc55a37fb883febb24c89785ba7b6e8d09c966e55bb",
+      "size_px": [
+        3072,
+        2592
+      ],
+      "anchor_px": [
+        1536,
+        2592
+      ],
+      "bbox_px": [
+        0,
+        246,
+        3072,
+        2592
+      ],
+      "collision": "none; explicit layout proposal only"
+    },
+    "mid_canyon_0": {
+      "path": "art/maps/xich-nham-coc/sprites/mid_canyon_0.png",
+      "sha256": "08382e1742a8d32a88e60192fed03ee799f84f8b173feb77ab41a561a3f6ec96",
+      "size_px": [
+        3072,
+        2592
+      ],
+      "anchor_px": [
+        1536,
+        2592
+      ],
+      "bbox_px": [
+        0,
+        474,
+        3072,
+        2592
+      ],
+      "collision": "none; explicit layout proposal only"
+    },
+    "mid_canyon_1": {
+      "path": "art/maps/xich-nham-coc/sprites/mid_canyon_1.png",
+      "sha256": "7156e21a30e9ca0b6409d19b45ec71c7ccdc18d4fe4a06e86b84bac0c1c34ae8",
+      "size_px": [
+        3072,
+        2592
+      ],
+      "anchor_px": [
+        1536,
+        2592
+      ],
+      "bbox_px": [
+        0,
+        408,
+        3072,
+        2592
+      ],
+      "collision": "none; explicit layout proposal only"
+    },
+    "mid_canyon_2": {
+      "path": "art/maps/xich-nham-coc/sprites/mid_canyon_2.png",
+      "sha256": "e2b3b9fbe71d61a5757cc2546ccfe18f68a82fda5c8b5719628013d7f43ef2d5",
+      "size_px": [
+        3072,
+        2592
+      ],
+      "anchor_px": [
+        1536,
+        2592
+      ],
+      "bbox_px": [
+        0,
+        426,
+        3072,
+        2592
+      ],
+      "collision": "none; explicit layout proposal only"
+    },
+    "mid_canyon_3": {
+      "path": "art/maps/xich-nham-coc/sprites/mid_canyon_3.png",
+      "sha256": "4379135069ff4bd9802e72d97b459c3630c9f4176d1f0e192ca1f059e5a84c17",
+      "size_px": [
+        3072,
+        2592
+      ],
+      "anchor_px": [
+        1536,
+        2592
+      ],
+      "bbox_px": [
+        0,
+        474,
+        3072,
+        2592
+      ],
+      "collision": "none; explicit layout proposal only"
+    },
+    "mid_canyon_4": {
+      "path": "art/maps/xich-nham-coc/sprites/mid_canyon_4.png",
+      "sha256": "43d7ff44523a29d67b4faa1f4e3f7282eee4029645efe6323abaa2f1bd0db065",
+      "size_px": [
+        3072,
+        2592
+      ],
+      "anchor_px": [
+        1536,
+        2592
+      ],
+      "bbox_px": [
+        0,
+        408,
+        3072,
+        2592
+      ],
+      "collision": "none; explicit layout proposal only"
+    },
+    "mid_canyon_5": {
+      "path": "art/maps/xich-nham-coc/sprites/mid_canyon_5.png",
+      "sha256": "8ac2ce74c1f74a8e4b1331f1db0fce4cafdee8856b367c763d64f12a7325901c",
+      "size_px": [
+        3072,
+        2592
+      ],
+      "anchor_px": [
+        1536,
+        2592
+      ],
+      "bbox_px": [
+        0,
+        426,
+        3072,
+        2592
+      ],
+      "collision": "none; explicit layout proposal only"
+    },
+    "dry_grass_0": {
+      "path": "art/maps/xich-nham-coc/sprites/dry_grass_0.png",
+      "sha256": "13051e249aecc2dc4c9d00870fbb052e893348ddbdeea47d61731390e5476b86",
+      "size_px": [
+        216,
+        108
+      ],
+      "anchor_px": [
+        108,
+        108
+      ],
+      "bbox_px": [
+        9,
+        15,
+        216,
+        108
+      ],
+      "collision": "none; explicit layout proposal only"
+    },
+    "dry_grass_1": {
+      "path": "art/maps/xich-nham-coc/sprites/dry_grass_1.png",
+      "sha256": "3eefb0e3c0f62d2f3a99d8f8301120c9d1b860ea09c570709478b83b7389bc41",
+      "size_px": [
+        216,
+        108
+      ],
+      "anchor_px": [
+        108,
+        108
+      ],
+      "bbox_px": [
+        9,
+        18,
+        216,
+        108
+      ],
+      "collision": "none; explicit layout proposal only"
+    },
+    "dry_grass_2": {
+      "path": "art/maps/xich-nham-coc/sprites/dry_grass_2.png",
+      "sha256": "6bc4bc581e85ec531e23bc08b32e5e2b6fef9a0d122abeb246ab6d62b079644e",
+      "size_px": [
+        216,
+        108
+      ],
+      "anchor_px": [
+        108,
+        108
+      ],
+      "bbox_px": [
+        9,
+        18,
+        216,
+        108
+      ],
+      "collision": "none; explicit layout proposal only"
+    },
+    "canyon_tree_0": {
+      "path": "art/maps/xich-nham-coc/sprites/canyon_tree_0.png",
+      "sha256": "656caf591e268e4ba589020ef5dd6c6f38a82599172a771e97b38c104daa07b9",
+      "size_px": [
+        648,
+        720
+      ],
+      "anchor_px": [
+        324,
+        720
+      ],
+      "bbox_px": [
+        24,
+        21,
+        576,
+        720
+      ],
+      "collision": "none; explicit layout proposal only"
+    },
+    "canyon_tree_1": {
+      "path": "art/maps/xich-nham-coc/sprites/canyon_tree_1.png",
+      "sha256": "74200cb1e2ddb637e9ae956e9d2d40e99cc5f57f573e0400ddb6f10a5bb49b01",
+      "size_px": [
+        648,
+        720
+      ],
+      "anchor_px": [
+        324,
+        720
+      ],
+      "bbox_px": [
+        15,
+        24,
+        576,
+        720
+      ],
+      "collision": "none; explicit layout proposal only"
+    },
+    "sand_boulder_0": {
+      "path": "art/maps/xich-nham-coc/sprites/sand_boulder_0.png",
+      "sha256": "089d536302f06d4325f1d094f4d2aee6147da8ead9f788ac721baf54e731bee5",
+      "size_px": [
+        576,
+        360
+      ],
+      "anchor_px": [
+        288,
+        360
+      ],
+      "bbox_px": [
+        9,
+        12,
+        558,
+        360
+      ],
+      "collision": "none; explicit layout proposal only"
+    },
+    "sand_boulder_1": {
+      "path": "art/maps/xich-nham-coc/sprites/sand_boulder_1.png",
+      "sha256": "df1aff1b12df3dd3629ef51aca4b527ac4e41aa4f67b8c6e163892126adf8596",
+      "size_px": [
+        576,
+        360
+      ],
+      "anchor_px": [
+        288,
+        360
+      ],
+      "bbox_px": [
+        9,
+        12,
+        558,
+        360
+      ],
+      "collision": "none; explicit layout proposal only"
+    },
+    "sand_boulder_2": {
+      "path": "art/maps/xich-nham-coc/sprites/sand_boulder_2.png",
+      "sha256": "faf607a1bbc75f513d179097a4be6d024a2ab1126d0b83a2bed4e3728109d75d",
+      "size_px": [
+        576,
+        360
+      ],
+      "anchor_px": [
+        288,
+        360
+      ],
+      "bbox_px": [
+        9,
+        12,
+        558,
+        360
+      ],
+      "collision": "none; explicit layout proposal only"
+    },
+    "old_seal_0": {
+      "path": "art/maps/xich-nham-coc/sprites/old_seal_0.png",
+      "sha256": "164a73c051de63d219e3ed8a76abee57182edc1a8fa977acc076b8c6b01a4603",
+      "size_px": [
+        288,
+        432
+      ],
+      "anchor_px": [
+        144,
+        432
+      ],
+      "bbox_px": [
+        24,
+        12,
+        267,
+        432
+      ],
+      "collision": "none; explicit layout proposal only"
+    },
+    "old_seal_1": {
+      "path": "art/maps/xich-nham-coc/sprites/old_seal_1.png",
+      "sha256": "a5646b29073aa239922a81dbffb6a9364fc5dcfd8d3b1324fb7cdcf4e914a68f",
+      "size_px": [
+        288,
+        432
+      ],
+      "anchor_px": [
+        144,
+        432
+      ],
+      "bbox_px": [
+        24,
+        12,
+        267,
+        432
+      ],
+      "collision": "none; explicit layout proposal only"
+    },
+    "old_seal_2": {
+      "path": "art/maps/xich-nham-coc/sprites/old_seal_2.png",
+      "sha256": "5e4ce97034d00c630f3788f00286a6bb666b8c0dbcac6c75bb92bb6934478ef9",
+      "size_px": [
+        288,
+        432
+      ],
+      "anchor_px": [
+        144,
+        432
+      ],
+      "bbox_px": [
+        24,
+        12,
+        267,
+        432
+      ],
+      "collision": "none; explicit layout proposal only"
+    },
+    "huyen_mon": {
+      "path": "art/maps/xich-nham-coc/sprites/huyen_mon.png",
+      "sha256": "54f2d020dba4445ffe76862a73adf91eef981d75900ec6a3b548564bffdc9be6",
+      "size_px": [
+        1152,
+        1296
+      ],
+      "anchor_px": [
+        576,
+        1296
+      ],
+      "bbox_px": [
+        9,
+        39,
+        1143,
+        1296
+      ],
+      "collision": "none; explicit layout proposal only"
+    },
+    "sand_gate_backwall": {
+      "path": "art/maps/xich-nham-coc/sprites/sand_gate_backwall.png",
+      "sha256": "5cc932be9476fa3bb5b4ad258d9f902e2961bd7b44d4613fd4b5be5f9111ce53",
+      "size_px": [
+        1728,
+        1728
+      ],
+      "anchor_px": [
+        864,
+        1728
+      ],
+      "bbox_px": [
+        0,
+        0,
+        1728,
+        1728
+      ],
+      "collision": "none; explicit layout proposal only"
+    },
+    "mountain_scree": {
+      "path": "art/maps/bach-van-nhai/sprites/mountain_scree.png",
+      "sha256": "6ab834fc238d585338c95aa1bb5b067b4882c80d469c3c69f57048ba4dc599d6",
+      "size_px": [
+        216,
+        72
+      ],
+      "anchor_px": [
+        108,
+        72
+      ],
+      "bbox_px": [
+        3,
+        30,
+        198,
+        72
+      ],
+      "collision": "none; layout proposal owns collision"
+    }
+  },
+  "actor": {
+    "id": "H01_P00",
+    "pose_index": 0,
+    "root_px": [
+      96,
+      164
+    ],
+    "canvas_px": [
+      192,
+      192
+    ],
+    "sort_order": 100,
+    "surface_y_sort": false,
+    "inputs": {
+      "art-source/maps/approved-inputs/player/vo-phuc/atlas.json": "3c89794d16488aad87645ace835af4512f652027ca4d03ad3c30d779801e50ec",
+      "art-source/maps/approved-inputs/player/vo-phuc/body-atlas.png": "80d31f2a8b4e897ac5023b8bbb4f83f770f553b11754dc7fdae798209379dc13",
+      "art-source/maps/approved-inputs/player/heads/h01-idle.png": "7e3fe24f4077785b5fcd666eb22efd3a09d123ae12bc8450496a8f7f2a375ab4"
+    },
+    "assembly_helper": "art-source/maps/van-khe-thon/renderer.py:read_actor"
+  },
+  "mobs": {},
+  "missing_mob_art": {
+    "222": {
+      "name": "Đoạt Mạch Tặc",
+      "level": 13,
+      "nso_reference_id": 222,
+      "status": "MISSING_ART",
+      "slots": 12
+    },
+    "203": {
+      "name": "Xích Nham Lực Sĩ",
+      "level": 16,
+      "nso_reference_id": 203,
+      "status": "MISSING_ART",
+      "slots": 15
+    }
+  },
+  "placements": [
+    {
+      "asset": "far_canyon_0",
+      "xy_px": [
+        0,
+        0
+      ],
+      "group": "far_background"
+    },
+    {
+      "asset": "mid_canyon_0",
+      "xy_px": [
+        0,
+        648
+      ],
+      "group": "mid_background"
+    },
+    {
+      "asset": "far_canyon_1",
+      "xy_px": [
+        3072,
+        0
+      ],
+      "group": "far_background"
+    },
+    {
+      "asset": "mid_canyon_1",
+      "xy_px": [
+        3072,
+        720
+      ],
+      "group": "mid_background"
+    },
+    {
+      "asset": "far_canyon_2",
+      "xy_px": [
+        6144,
+        0
+      ],
+      "group": "far_background"
+    },
+    {
+      "asset": "mid_canyon_2",
+      "xy_px": [
+        6144,
+        792
+      ],
+      "group": "mid_background"
+    },
+    {
+      "asset": "far_canyon_3",
+      "xy_px": [
+        9216,
+        0
+      ],
+      "group": "far_background"
+    },
+    {
+      "asset": "mid_canyon_3",
+      "xy_px": [
+        9216,
+        648
+      ],
+      "group": "mid_background"
+    },
+    {
+      "asset": "far_canyon_4",
+      "xy_px": [
+        12288,
+        0
+      ],
+      "group": "far_background"
+    },
+    {
+      "asset": "mid_canyon_4",
+      "xy_px": [
+        12288,
+        720
+      ],
+      "group": "mid_background"
+    },
+    {
+      "asset": "far_canyon_5",
+      "xy_px": [
+        15360,
+        0
+      ],
+      "group": "far_background"
+    },
+    {
+      "asset": "mid_canyon_5",
+      "xy_px": [
+        15360,
+        792
+      ],
+      "group": "mid_background"
+    },
+    {
+      "asset": "mountain_scree",
+      "xy_px": [
+        108,
+        2160
+      ],
+      "group": "surface_props"
+    },
+    {
+      "asset": "mountain_scree",
+      "xy_px": [
+        900,
+        2160
+      ],
+      "group": "surface_props"
+    },
+    {
+      "asset": "canyon_tree_0",
+      "xy_px": [
+        2340,
+        1800
+      ],
+      "group": "surface_props"
+    },
+    {
+      "asset": "canyon_tree_1",
+      "xy_px": [
+        4716,
+        1152
+      ],
+      "group": "surface_props"
+    },
+    {
+      "asset": "canyon_tree_0",
+      "xy_px": [
+        6516,
+        1728
+      ],
+      "group": "surface_props"
+    },
+    {
+      "asset": "canyon_tree_1",
+      "xy_px": [
+        9468,
+        1224
+      ],
+      "group": "surface_props"
+    },
+    {
+      "asset": "canyon_tree_0",
+      "xy_px": [
+        11484,
+        2232
+      ],
+      "group": "surface_props"
+    },
+    {
+      "asset": "canyon_tree_1",
+      "xy_px": [
+        14220,
+        1944
+      ],
+      "group": "surface_props"
+    },
+    {
+      "asset": "canyon_tree_0",
+      "xy_px": [
+        16884,
+        1368
+      ],
+      "group": "surface_props"
+    },
+    {
+      "asset": "sand_boulder_0",
+      "xy_px": [
+        2016,
+        2160
+      ],
+      "group": "surface_props"
+    },
+    {
+      "asset": "sand_boulder_1",
+      "xy_px": [
+        4968,
+        2376
+      ],
+      "group": "surface_props"
+    },
+    {
+      "asset": "sand_boulder_2",
+      "xy_px": [
+        7056,
+        2088
+      ],
+      "group": "surface_props"
+    },
+    {
+      "asset": "sand_boulder_0",
+      "xy_px": [
+        9864,
+        2376
+      ],
+      "group": "surface_props"
+    },
+    {
+      "asset": "sand_boulder_1",
+      "xy_px": [
+        10944,
+        2592
+      ],
+      "group": "surface_props"
+    },
+    {
+      "asset": "sand_boulder_2",
+      "xy_px": [
+        13464,
+        2304
+      ],
+      "group": "surface_props"
+    },
+    {
+      "asset": "sand_boulder_0",
+      "xy_px": [
+        15984,
+        2016
+      ],
+      "group": "surface_props"
+    },
+    {
+      "asset": "sand_boulder_1",
+      "xy_px": [
+        17136,
+        2016
+      ],
+      "group": "surface_props"
+    },
+    {
+      "asset": "dry_grass_0",
+      "xy_px": [
+        1188,
+        2196
+      ],
+      "group": "surface_props"
+    },
+    {
+      "asset": "dry_grass_1",
+      "xy_px": [
+        2340,
+        2412
+      ],
+      "group": "surface_props"
+    },
+    {
+      "asset": "dry_grass_2",
+      "xy_px": [
+        3132,
+        2412
+      ],
+      "group": "surface_props"
+    },
+    {
+      "asset": "dry_grass_0",
+      "xy_px": [
+        4140,
+        1764
+      ],
+      "group": "surface_props"
+    },
+    {
+      "asset": "dry_grass_1",
+      "xy_px": [
+        5436,
+        2556
+      ],
+      "group": "surface_props"
+    },
+    {
+      "asset": "dry_grass_2",
+      "xy_px": [
+        6300,
+        2340
+      ],
+      "group": "surface_props"
+    },
+    {
+      "asset": "dry_grass_0",
+      "xy_px": [
+        7452,
+        2340
+      ],
+      "group": "surface_props"
+    },
+    {
+      "asset": "dry_grass_1",
+      "xy_px": [
+        8964,
+        2628
+      ],
+      "group": "surface_props"
+    },
+    {
+      "asset": "dry_grass_2",
+      "xy_px": [
+        10764,
+        2844
+      ],
+      "group": "surface_props"
+    },
+    {
+      "asset": "dry_grass_0",
+      "xy_px": [
+        12348,
+        2844
+      ],
+      "group": "surface_props"
+    },
+    {
+      "asset": "dry_grass_1",
+      "xy_px": [
+        13932,
+        2556
+      ],
+      "group": "surface_props"
+    },
+    {
+      "asset": "dry_grass_2",
+      "xy_px": [
+        15012,
+        2556
+      ],
+      "group": "surface_props"
+    },
+    {
+      "asset": "dry_grass_0",
+      "xy_px": [
+        15876,
+        1980
+      ],
+      "group": "surface_props"
+    },
+    {
+      "asset": "dry_grass_1",
+      "xy_px": [
+        16380,
+        2268
+      ],
+      "group": "surface_props"
+    },
+    {
+      "asset": "dry_grass_2",
+      "xy_px": [
+        17964,
+        2196
+      ],
+      "group": "surface_props"
+    },
+    {
+      "asset": "old_seal_0",
+      "xy_px": [
+        9216,
+        1584
+      ],
+      "group": "surface_props"
+    },
+    {
+      "asset": "old_seal_1",
+      "xy_px": [
+        10728,
+        2520
+      ],
+      "group": "surface_props"
+    },
+    {
+      "asset": "old_seal_2",
+      "xy_px": [
+        15768,
+        1656
+      ],
+      "group": "surface_props"
+    },
+    {
+      "asset": "sand_gate_backwall",
+      "xy_px": [
+        16056,
+        360
+      ],
+      "group": "near_background"
+    },
+    {
+      "asset": "huyen_mon",
+      "xy_px": [
+        16344,
+        792
+      ],
+      "group": "surface_props"
+    }
+  ],
+  "ground_details": [
+    {
+      "asset": "sand_top_left",
+      "xy_px": [
+        0,
+        2232
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        72,
+        2232
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        144,
+        2232
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        216,
+        2232
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        288,
+        2232
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        360,
+        2232
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        432,
+        2232
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        504,
+        2232
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        576,
+        2232
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        648,
+        2232
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        720,
+        2232
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        792,
+        2232
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        864,
+        2232
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        936,
+        2232
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        1008,
+        2232
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        1080,
+        2232
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        1152,
+        2304
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        1224,
+        2304
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        1296,
+        2304
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        1368,
+        2304
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        1440,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        1512,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        1584,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        1656,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        1728,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        1800,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        1872,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        1944,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        2016,
+        2520
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        2088,
+        2520
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        2160,
+        2520
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        2232,
+        2520
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        2304,
+        2520
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        2376,
+        2520
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        2448,
+        2520
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        2520,
+        2520
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        2592,
+        2520
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        2664,
+        2520
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        2736,
+        2520
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        2808,
+        2520
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        2880,
+        2520
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        2952,
+        2520
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        3024,
+        2520
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        3096,
+        2520
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        3168,
+        2520
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        3240,
+        2520
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        3312,
+        2592
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        3384,
+        2592
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        3456,
+        2592
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        3528,
+        2592
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        3600,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        3672,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        3744,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        3816,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        3888,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        3960,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        4032,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        4104,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        4176,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        4248,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        4320,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        4392,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        4464,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        4536,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        4608,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        4680,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        4752,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        4824,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        4896,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        4968,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        5040,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        5112,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        5184,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        5256,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        5328,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        5400,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        5472,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        5544,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        5616,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        5688,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        5760,
+        2592
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        5832,
+        2592
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        5904,
+        2592
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        5976,
+        2592
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        6048,
+        2520
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        6120,
+        2520
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        6192,
+        2520
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        6264,
+        2520
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        6336,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        6408,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        6480,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        6552,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        6624,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        6696,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        6768,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        6840,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        6912,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        6984,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        7056,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        7128,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        7200,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        7272,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        7344,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        7416,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        7488,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        7560,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        7632,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        7704,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        7776,
+        2520
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        7848,
+        2520
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        7920,
+        2520
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        7992,
+        2520
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        8064,
+        2592
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        8136,
+        2592
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        8208,
+        2592
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        8280,
+        2592
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        8352,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        8424,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        8496,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        8568,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        8640,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        8712,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        8784,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        8856,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        8928,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        9000,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        9072,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        9144,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        9216,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        9288,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        9360,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        9432,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        9504,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        9576,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        9648,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        9720,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        9792,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        9864,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        9936,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        10008,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        10080,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        10152,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        10224,
+        2808
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        10296,
+        2808
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        10368,
+        2808
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        10440,
+        2808
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        10512,
+        2880
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        10584,
+        2880
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        10656,
+        2880
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        10728,
+        2880
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        10800,
+        2952
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        10872,
+        2952
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        10944,
+        2952
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        11016,
+        2952
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        11088,
+        2952
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        11160,
+        2952
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        11232,
+        2952
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        11304,
+        2952
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        11376,
+        2952
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        11448,
+        2952
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        11520,
+        2952
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        11592,
+        2952
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        11664,
+        2952
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        11736,
+        2952
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        11808,
+        2952
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        11880,
+        2952
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        11952,
+        2952
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        12024,
+        2952
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        12096,
+        2952
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        12168,
+        2952
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        12240,
+        2952
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        12312,
+        2952
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        12384,
+        2952
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        12456,
+        2952
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        12528,
+        2880
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        12600,
+        2880
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        12672,
+        2880
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        12744,
+        2880
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        12816,
+        2808
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        12888,
+        2808
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        12960,
+        2808
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        13032,
+        2808
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        13104,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        13176,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        13248,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        13320,
+        2736
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        13392,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        13464,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        13536,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        13608,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        13680,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        13752,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        13824,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        13896,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        13968,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        14040,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        14112,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        14184,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        14256,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        14328,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        14400,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        14472,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        14544,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        14616,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        14688,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        14760,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        14832,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        14904,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        14976,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        15048,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        15120,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        15192,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        15264,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        15336,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        15408,
+        2592
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        15480,
+        2592
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        15552,
+        2592
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        15624,
+        2592
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        15696,
+        2520
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        15768,
+        2520
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        15840,
+        2520
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        15912,
+        2520
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        15984,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        16056,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        16128,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        16200,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        16272,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        16344,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        16416,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        16488,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        16560,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        16632,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        16704,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        16776,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        16848,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        16920,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        16992,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        17064,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        17136,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        17208,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        17280,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        17352,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        17424,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        17496,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        17568,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        17640,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        17712,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        17784,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        17856,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        17928,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        18000,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        18072,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        18144,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        18216,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        18288,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_right",
+      "xy_px": [
+        18360,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_left",
+      "xy_px": [
+        1728,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        1800,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        1872,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        1944,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        2016,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        2088,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        2160,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        2232,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        2304,
+        2304
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        2376,
+        2304
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        2448,
+        2304
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        2520,
+        2304
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        2592,
+        2232
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        2664,
+        2232
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        2736,
+        2232
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        2808,
+        2232
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        2880,
+        2160
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        2952,
+        2160
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        3024,
+        2160
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        3096,
+        2160
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        3168,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        3240,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        3312,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        3384,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        3456,
+        2016
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        3528,
+        2016
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        3600,
+        2016
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        3672,
+        2016
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        3744,
+        1944
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        3816,
+        1944
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        3888,
+        1944
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        3960,
+        1944
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        4032,
+        1872
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        4104,
+        1872
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        4176,
+        1872
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        4248,
+        1872
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        4320,
+        1872
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        4392,
+        1872
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        4464,
+        1872
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        4536,
+        1872
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        4608,
+        1872
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        4680,
+        1872
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        4752,
+        1872
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        4824,
+        1872
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        4896,
+        1872
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        4968,
+        1872
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        5040,
+        1872
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        5112,
+        1872
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        5184,
+        1872
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        5256,
+        1872
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        5328,
+        1872
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        5400,
+        1872
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        5472,
+        1944
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        5544,
+        1944
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        5616,
+        1944
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        5688,
+        1944
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        5760,
+        2016
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        5832,
+        2016
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        5904,
+        2016
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        5976,
+        2016
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        6048,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        6120,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        6192,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        6264,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        6336,
+        2160
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        6408,
+        2160
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        6480,
+        2160
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        6552,
+        2160
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        6624,
+        2232
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        6696,
+        2232
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        6768,
+        2232
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        6840,
+        2232
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        6912,
+        2304
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        6984,
+        2304
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        7056,
+        2304
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        7128,
+        2304
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        7200,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        7272,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        7344,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        7416,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        7488,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        7560,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        7632,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_right",
+      "xy_px": [
+        7704,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_left",
+      "xy_px": [
+        7488,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        7560,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        7632,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        7704,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        7776,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        7848,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        7920,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        7992,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        8064,
+        2304
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        8136,
+        2304
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        8208,
+        2304
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        8280,
+        2304
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        8352,
+        2232
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        8424,
+        2232
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        8496,
+        2232
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        8568,
+        2232
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        8640,
+        2160
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        8712,
+        2160
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        8784,
+        2160
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        8856,
+        2160
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        8928,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        9000,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        9072,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        9144,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        9216,
+        2016
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        9288,
+        2016
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        9360,
+        2016
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        9432,
+        2016
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        9504,
+        1944
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        9576,
+        1944
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        9648,
+        1944
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        9720,
+        1944
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        9792,
+        1944
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        9864,
+        1944
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        9936,
+        1944
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        10008,
+        1944
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        10080,
+        1944
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        10152,
+        1944
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        10224,
+        1944
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        10296,
+        1944
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        10368,
+        1944
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        10440,
+        1944
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        10512,
+        1944
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        10584,
+        1944
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        10656,
+        1944
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        10728,
+        1944
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        10800,
+        1944
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        10872,
+        1944
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        10944,
+        1944
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        11016,
+        1944
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        11088,
+        2016
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        11160,
+        2016
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        11232,
+        2016
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        11304,
+        2016
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        11376,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        11448,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        11520,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        11592,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        11664,
+        2160
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        11736,
+        2160
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        11808,
+        2160
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        11880,
+        2160
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        11952,
+        2232
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        12024,
+        2232
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        12096,
+        2232
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        12168,
+        2232
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        12240,
+        2304
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        12312,
+        2304
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        12384,
+        2304
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        12456,
+        2304
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        12528,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        12600,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        12672,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        12744,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        12816,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        12888,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        12960,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        13032,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        13104,
+        2520
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        13176,
+        2520
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        13248,
+        2520
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        13320,
+        2520
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        13392,
+        2592
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        13464,
+        2592
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        13536,
+        2592
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        13608,
+        2592
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        13680,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        13752,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        13824,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_right",
+      "xy_px": [
+        13896,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_left",
+      "xy_px": [
+        13536,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        13608,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        13680,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        13752,
+        2664
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        13824,
+        2592
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        13896,
+        2592
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        13968,
+        2592
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        14040,
+        2520
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        14112,
+        2520
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        14184,
+        2520
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        14256,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        14328,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        14400,
+        2448
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        14472,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        14544,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        14616,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        14688,
+        2304
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        14760,
+        2304
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        14832,
+        2304
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        14904,
+        2232
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        14976,
+        2232
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        15048,
+        2232
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        15120,
+        2160
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        15192,
+        2160
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        15264,
+        2160
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        15336,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        15408,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        15480,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        15552,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        15624,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        15696,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        15768,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        15840,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        15912,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        15984,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        16056,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        16128,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        16200,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        16272,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        16344,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        16416,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        16488,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        16560,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        16632,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        16704,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        16776,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        16848,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        16920,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        16992,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        17064,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        17136,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        17208,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        17280,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        17352,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        17424,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        17496,
+        2088
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        17568,
+        2160
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        17640,
+        2160
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        17712,
+        2160
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        17784,
+        2232
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        17856,
+        2232
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        17928,
+        2232
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        18000,
+        2304
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        18072,
+        2304
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_0",
+      "xy_px": [
+        18144,
+        2304
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_1",
+      "xy_px": [
+        18216,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_2",
+      "xy_px": [
+        18288,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    },
+    {
+      "asset": "sand_top_right",
+      "xy_px": [
+        18360,
+        2376
+      ],
+      "crop_px": [
+        0,
+        0,
+        72,
+        27
+      ]
+    }
+  ],
+  "geology_fields": [
+    {
+      "asset": "sandstone_field_0",
+      "xy_px": [
+        0,
+        720
+      ]
+    },
+    {
+      "asset": "sandstone_field_1",
+      "xy_px": [
+        3072,
+        720
+      ]
+    },
+    {
+      "asset": "sandstone_field_2",
+      "xy_px": [
+        6144,
+        720
+      ]
+    },
+    {
+      "asset": "sandstone_field_3",
+      "xy_px": [
+        9216,
+        720
+      ]
+    },
+    {
+      "asset": "sandstone_field_4",
+      "xy_px": [
+        12288,
+        720
+      ]
+    },
+    {
+      "asset": "sandstone_field_5",
+      "xy_px": [
+        15360,
+        720
+      ]
+    }
+  ],
+  "material_placements": [],
+  "cameras": {
+    "west": {
+      "rect_px": [
+        3792,
+        1680,
+        1920,
+        1080
+      ],
+      "actor_feet_px": [
+        4752,
+        2736
+      ]
+    },
+    "center": {
+      "rect_px": [
+        9264,
+        1752,
+        1920,
+        1080
+      ],
+      "actor_feet_px": [
+        10224,
+        2808
+      ]
+    },
+    "east": {
+      "rect_px": [
+        15744,
+        1188,
+        1920,
+        1080
+      ],
+      "actor_feet_px": [
+        16704,
+        2088
+      ]
+    }
+  },
+  "zone_reviews": {
+    "entry": {
+      "rect_px": [
+        0,
+        1332,
+        1920,
+        1080
+      ],
+      "actor_feet_px": [
+        576,
+        2232
+      ]
+    },
+    "outer": {
+      "rect_px": [
+        3648,
+        972,
+        1920,
+        1080
+      ],
+      "actor_feet_px": [
+        4608,
+        1872
+      ]
+    },
+    "junction": {
+      "rect_px": [
+        6096,
+        1548,
+        1920,
+        1080
+      ],
+      "actor_feet_px": [
+        7056,
+        2448
+      ]
+    },
+    "seals": {
+      "rect_px": [
+        9408,
+        1044,
+        1920,
+        1080
+      ],
+      "actor_feet_px": [
+        10368,
+        1944
+      ]
+    },
+    "rift": {
+      "rect_px": [
+        13656,
+        1764,
+        1920,
+        1080
+      ],
+      "actor_feet_px": [
+        14616,
+        2664
+      ]
+    },
+    "gate": {
+      "rect_px": [
+        15168,
+        1188,
+        1920,
+        1080
+      ],
+      "actor_feet_px": [
+        16128,
+        2088
+      ]
+    }
+  },
+  "material_samples": {
+    "wall": {
+      "rect_px": [
+        9408,
+        1908,
+        1920,
+        1080
+      ],
+      "actor_feet_px": [
+        10368,
+        2808
+      ]
+    },
+    "overlap": {
+      "rect_px": [
+        3792,
+        1704,
+        1920,
+        1080
+      ],
+      "actor_feet_px": [
+        4752,
+        2736
+      ]
+    },
+    "transition": {
+      "rect_px": [
+        1704,
+        1620,
+        1920,
+        1080
+      ],
+      "actor_feet_px": [
+        2664,
+        2520
+      ]
+    }
+  },
+  "closeups": {
+    "entry": {
+      "rect_px": [
+        48,
+        1332,
+        1920,
+        1080
+      ],
+      "actor_feet_px": [
+        1008,
+        2232
+      ]
+    },
+    "bandit_outer": {
+      "rect_px": [
+        3792,
+        972,
+        1920,
+        1080
+      ],
+      "actor_feet_px": [
+        4752,
+        1872
+      ]
+    },
+    "bandit_lower": {
+      "rect_px": [
+        3504,
+        1836,
+        1920,
+        1080
+      ],
+      "actor_feet_px": [
+        4464,
+        2736
+      ]
+    },
+    "sandstone_wall": {
+      "rect_px": [
+        9408,
+        1512,
+        1920,
+        1512
+      ],
+      "actor_feet_px": [
+        10368,
+        2808
+      ]
+    },
+    "seal_a": {
+      "rect_px": [
+        8400,
+        1116,
+        1920,
+        1080
+      ],
+      "actor_feet_px": [
+        9360,
+        2016
+      ]
+    },
+    "seal_b": {
+      "rect_px": [
+        9912,
+        2052,
+        1920,
+        1080
+      ],
+      "actor_feet_px": [
+        10872,
+        2952
+      ]
+    },
+    "seal_c": {
+      "rect_px": [
+        14952,
+        1188,
+        1920,
+        1080
+      ],
+      "actor_feet_px": [
+        15912,
+        2088
+      ]
+    },
+    "canyon": {
+      "rect_px": [
+        10776,
+        2052,
+        1920,
+        1080
+      ],
+      "actor_feet_px": [
+        11736,
+        2952
+      ]
+    },
+    "huyen_mon": {
+      "rect_px": [
+        15960,
+        504,
+        1920,
+        1728
+      ],
+      "actor_feet_px": [
+        16704,
+        2088
+      ]
+    },
+    "exit": {
+      "rect_px": [
+        16512,
+        1476,
+        1920,
+        1080
+      ],
+      "actor_feet_px": [
+        18288,
+        2376
+      ]
+    }
+  },
+  "environment": {
+    "family": "Mountain",
+    "palette": {
+      "ink": "#493e40",
+      "deep": "#635052",
+      "shadow": "#805c55",
+      "red": "#a36c56",
+      "body": "#b17b5c",
+      "light": "#cb996d",
+      "tip": "#ddba89",
+      "ochre": "#b69b70",
+      "cool": "#767a70",
+      "leaf": "#697559",
+      "leaflit": "#99a077",
+      "soil": "#92705c"
+    },
+    "light": "upper-left broad daylight; cool muted clefts",
+    "water": false,
+    "lava": false,
+    "hazards": false,
+    "parallax_runtime": "PENDING",
+    "scenery_seals_not_restoration_targets": true
+  },
+  "references": {
+    "nso_ids": [
+      139,
+      140,
+      41,
+      16,
+      68
+    ],
+    "scope": "structure and material research only; no copied bitmap or layout",
+    "approved_maps": [
+      "van-khe-thon",
+      "thanh-truc-vien",
+      "suong-hoa-nguyen",
+      "truc-anh-lam",
+      "bach-van-nhai"
+    ]
+  }
+}

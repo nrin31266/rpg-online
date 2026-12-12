@@ -703,7 +703,9 @@ namespace HuyenLo.ProbeTests
             var sprites = view.GetComponentsInChildren<SpriteRenderer>();
             var ice = sprites.Single(s => s.name == "NsoFreeze290");
             var fire = sprites.Single(s => s.name == "NsoBurn1013");
-            Assert.AreSame(combat.Definition.freeze, ice.sprite); Assert.IsNotNull(fire.sprite);
+            // Unity can return distinct managed wrappers for the same native Sprite.
+            // Compare Unity object identity, retaining the exact asset requirement.
+            Assert.IsTrue(combat.Definition.freeze == ice.sprite, "Freeze effect must use the same native Sprite asset"); Assert.IsNotNull(fire.sprite);
             Assert.That(ice.transform.localScale.x, Is.InRange(.6f, 1.6f));
             Assert.Less(ice.bounds.size.y, view.Definition.statusSize.y * .6f);
             Assert.That(fire.transform.localScale.x, Is.InRange(.55f, 1.05f));

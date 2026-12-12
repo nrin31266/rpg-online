@@ -1,0 +1,84 @@
+{
+  "schema": "huyen-lo-zone-artwork-sources-v1",
+  "defaultSource": "NsoMatrix",
+  "zones": [
+    {
+      "zoneId": "mock_vankhe",
+      "source": "ApprovedModules",
+      "artworkVersion": "van-khe-thon-approved-v2",
+      "assembly": "art-source/map-integration/exports/van-khe-thon/assembly.json",
+      "physics": "art-source/map-integration/exports/van-khe-thon/physics.json",
+      "spatial": "art-source/map-integration/exports/van-khe-thon/spatial.json"
+    },
+    {
+      "zoneId": "mock_thanhtrucvien",
+      "source": "ApprovedModules",
+      "artworkVersion": "thanh-truc-vien-approved-v2",
+      "assembly": "art-source/map-integration/exports/thanh-truc-vien/assembly.json",
+      "physics": "art-source/map-integration/exports/thanh-truc-vien/physics.json",
+      "spatial": "art-source/map-integration/exports/thanh-truc-vien/spatial.json",
+      "reference": "art-source/map-integration/exports/thanh-truc-vien/reference.json"
+    },
+    {
+      "zoneId": "mock_suonghoa",
+      "source": "ApprovedModules",
+      "artworkVersion": "suong-hoa-nguyen-approved-v2",
+      "assembly": "art-source/map-integration/exports/suong-hoa-nguyen/assembly.json",
+      "physics": "art-source/map-integration/exports/suong-hoa-nguyen/physics.json",
+      "spatial": "art-source/map-integration/exports/suong-hoa-nguyen/spatial.json",
+      "reference": "art-source/map-integration/exports/suong-hoa-nguyen/reference.json"
+    },
+    {
+      "zoneId": "mock_trucanhlam",
+      "source": "ApprovedModules",
+      "artworkVersion": "truc-anh-lam-approved-v2",
+      "assembly": "art-source/map-integration/exports/truc-anh-lam/assembly.json",
+      "physics": "art-source/map-integration/exports/truc-anh-lam/physics.json",
+      "spatial": "art-source/map-integration/exports/truc-anh-lam/spatial.json",
+      "reference": "art-source/map-integration/exports/truc-anh-lam/reference.json"
+    },
+    {
+      "zoneId": "mock_bachvannhai",
+      "source": "ApprovedModules",
+      "artworkVersion": "bach-van-nhai-approved-v2",
+      "assembly": "art-source/map-integration/exports/bach-van-nhai-approved-v2/assembly.json",
+      "physics": "art-source/map-integration/exports/bach-van-nhai-approved-v2/physics.json",
+      "spatial": "art-source/map-integration/exports/bach-van-nhai-approved-v2/spatial.json"
+    },
+    {
+      "zoneId": "mock_xichnhamcoc",
+      "source": "ApprovedModules",
+      "artworkVersion": "xich-nham-coc-approved-v2",
+      "assembly": "art-source/map-integration/exports/xich-nham-coc-approved-v2/assembly.json",
+      "physics": "art-source/map-integration/exports/xich-nham-coc-approved-v2/physics.json",
+      "spatial": "art-source/map-integration/exports/xich-nham-coc-approved-v2/spatial.json"
+    },
+    {
+      "zoneId": "mock_coancamdia",
+      "source": "ApprovedModules",
+      "artworkVersion": "co-an-cam-dia-approved-v2",
+      "assembly": "art-source/map-integration/exports/co-an-cam-dia-approved-v2/assembly.json",
+      "physics": "art-source/map-integration/exports/co-an-cam-dia-approved-v2/physics.json",
+      "spatial": "art-source/map-integration/exports/co-an-cam-dia-approved-v2/spatial.json"
+    },
+    {
+      "zoneId": "mock_luanvodai",
+      "source": "ApprovedModules",
+      "artworkVersion": "luan-vo-dai-approved-v1",
+      "assembly": "art-source/map-integration/exports/luan-vo-dai/assembly.json",
+      "physics": "art-source/map-integration/exports/luan-vo-dai/physics.json",
+      "spatial": "art-source/map-integration/exports/luan-vo-dai/spatial.json"
+    }
+  ],
+  "reviews": [
+    {
+      "zoneId": "mock_thanhtrucvien",
+      "source": "ApprovedModulesReview",
+      "artworkVersion": "thanh-truc-vien-approved-v2",
+      "assembly": "art-source/map-integration/exports/thanh-truc-vien/assembly.json",
+      "physics": "art-source/map-integration/exports/thanh-truc-vien/physics.json",
+      "spatial": "art-source/map-integration/exports/thanh-truc-vien/spatial.json",
+      "reference": "art-source/map-integration/exports/thanh-truc-vien/reference.json"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "version": "map02-gameplay-approved-v1",
+  "status": "USER_APPROVED_LOCAL_GAMEPLAY",
+  "artworkVersion": "thanh-truc-vien-approved-v2",
+  "mapId": "mock_thanhtrucvien",
+  "scene": "apps/client-unity/Assets/Gameplay/Scenes/CombatArena.unity",
+  "reviewer": "người dùng",
+  "date": "2026-12-07",
+  "scope": "Approved artwork, accepted Height V1, original NPCs/dummies, spatial/portal binding, shared unchanged movement/camera/UI; no online production claim.",
+  "verificationOwner": "art-source/map-integration/MAP02_INTEGRATION.md",
+  "checkpointMessage": "feat(world): integrate Thanh Truc Vien and reusable mob placement pipeline",
+  "manualInput": "User confirmed movement, jump, camera/focus; F5 retains original quick switch to Truc Anh Lam.",
+  "fullPlayMode": {
+    "total": 68,
+    "passed": 68,
+    "failed": 0,
+    "skipped": 0,
+    "durationSeconds": 584.2922816,
+    "resultState": "Passed"
+  },
+  "unityVersion": "6000.5.9f1"
+}

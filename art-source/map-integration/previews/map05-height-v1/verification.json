@@ -1,0 +1,422 @@
+{
+  "status": "REVIEW_PENDING",
+  "date": "2026-12-10",
+  "branch": "Son-world-maps",
+  "head": "3439d4fd7a45445360895627aee558cb20cd8005",
+  "sourceApprovedReused": {
+    "outputs": 104,
+    "regressions": 21,
+    "byteAndPixelExact": true,
+    "reason": "Source, locks and pinned helper unchanged from verified macOS environment"
+  },
+  "pythonExporter": {
+    "command": "artifacts/macos-dev/python -m unittest discover -s art-source/map-integration -p test_map05.py -v",
+    "passed": 6,
+    "failed": 0,
+    "seconds": 70.099
+  },
+  "unityTestJobs": [
+    {
+      "job_id": "ab9c9b645c5049a794d274bbdff10d0e",
+      "status": "succeeded",
+      "mode": "EditMode",
+      "started_unix_ms": 1796896030442,
+      "finished_unix_ms": 1796896037480,
+      "last_update_unix_ms": 1796896037480,
+      "progress": {
+        "completed": 2,
+        "total": 2,
+        "current_test_full_name": null,
+        "current_test_started_unix_ms": 1796896037115,
+        "last_finished_test_full_name": "HuyenLo.MapArtwork.Tests.Map05ReviewTests.ReviewSourceKeepsProductionSelectionAndExplicitGeometry",
+        "last_finished_unix_ms": 1796896037307,
+        "stuck_suspected": false,
+        "editor_is_focused": false,
+        "blocked_reason": null,
+        "failures_so_far": [],
+        "failures_capped": false
+      },
+      "error": null,
+      "result": null
+    },
+    {
+      "job_id": "d3f4b85270a54692b50625d8f53ab250",
+      "status": "failed",
+      "mode": "PlayMode",
+      "started_unix_ms": 1796894844424,
+      "finished_unix_ms": 1796895040145,
+      "last_update_unix_ms": 1796895040145,
+      "progress": {
+        "completed": 8,
+        "total": 8,
+        "current_test_full_name": null,
+        "current_test_started_unix_ms": 1796895038576,
+        "last_finished_test_full_name": "HuyenLo.MapArtwork.Tests.Map05HeightPlayTests.WaterfallUsesFourNativePhasesAt180msAndLoopsInPlay",
+        "last_finished_unix_ms": 1796895040126,
+        "stuck_suspected": false,
+        "editor_is_focused": false,
+        "blocked_reason": null,
+        "failures_so_far": [
+          {
+            "full_name": "HuyenLo.MapArtwork.Tests.Map05HeightPlayTests.MainRouteBothWays",
+            "message": "Map05 route blocked at (361.00, 12.02) target (361.00, 11.25)"
+          }
+        ],
+        "failures_capped": false
+      },
+      "error": null,
+      "result": null
+    },
+    {
+      "job_id": "f6a068fec88c4cabad29587c23be5df2",
+      "status": "succeeded",
+      "mode": "PlayMode",
+      "started_unix_ms": 1796895425904,
+      "finished_unix_ms": 1796895566003,
+      "last_update_unix_ms": 1796895566003,
+      "progress": {
+        "completed": 1,
+        "total": 1,
+        "current_test_full_name": null,
+        "current_test_started_unix_ms": 1796895434972,
+        "last_finished_test_full_name": "HuyenLo.MapArtwork.Tests.Map05HeightPlayTests.MainRouteBothWays",
+        "last_finished_unix_ms": 1796895565986,
+        "stuck_suspected": false,
+        "editor_is_focused": false,
+        "blocked_reason": null,
+        "failures_so_far": [],
+        "failures_capped": false
+      },
+      "error": null,
+      "result": null
+    }
+  ],
+  "playResultInterpretation": "Seven non-main cases passed in the 8-case run; final main route passed separately after main recipe correction. No claim of one clean 8/8 run.",
+  "nativeParity": [
+    {
+      "variant": "approved",
+      "phase": 0,
+      "changedPixels": 0,
+      "bbox": null,
+      "unityRgbaSha256": "b5b7534911ebda7e88950b74d42c11c3f7811117cb5a35801a7fbfdb6c36d9ee",
+      "sourceRgbaSha256": "b5b7534911ebda7e88950b74d42c11c3f7811117cb5a35801a7fbfdb6c36d9ee"
+    },
+    {
+      "variant": "approved",
+      "phase": 1,
+      "changedPixels": 0,
+      "bbox": null,
+      "unityRgbaSha256": "49ee6b1f7eb3784b2ef29cdb778e6d1e559de19548017d50fa11afc541f115c6",
+      "sourceRgbaSha256": "49ee6b1f7eb3784b2ef29cdb778e6d1e559de19548017d50fa11afc541f115c6"
+    },
+    {
+      "variant": "approved",
+      "phase": 2,
+      "changedPixels": 0,
+      "bbox": null,
+      "unityRgbaSha256": "dfbbff2c02e150f34041a7263f4403e9f956dd129442faaa1c6ab4ac3678a328",
+      "sourceRgbaSha256": "dfbbff2c02e150f34041a7263f4403e9f956dd129442faaa1c6ab4ac3678a328"
+    },
+    {
+      "variant": "approved",
+      "phase": 3,
+      "changedPixels": 0,
+      "bbox": null,
+      "unityRgbaSha256": "f782515ffc706510da4f403d49ecaf6396bc3c91b78b208c962b996f5aa11528",
+      "sourceRgbaSha256": "f782515ffc706510da4f403d49ecaf6396bc3c91b78b208c962b996f5aa11528"
+    },
+    {
+      "variant": "height",
+      "phase": 0,
+      "changedPixels": 0,
+      "bbox": null,
+      "unityRgbaSha256": "6b23ab185007d9e6c03777c379a3461e88018dc18924c890da50c1a26d061545",
+      "sourceRgbaSha256": "6b23ab185007d9e6c03777c379a3461e88018dc18924c890da50c1a26d061545"
+    },
+    {
+      "variant": "height",
+      "phase": 1,
+      "changedPixels": 0,
+      "bbox": null,
+      "unityRgbaSha256": "5e483459e8ac2e9a1730b0ab4537d99429dac4df426c4c3daf975569bf181a1b",
+      "sourceRgbaSha256": "5e483459e8ac2e9a1730b0ab4537d99429dac4df426c4c3daf975569bf181a1b"
+    },
+    {
+      "variant": "height",
+      "phase": 2,
+      "changedPixels": 0,
+      "bbox": null,
+      "unityRgbaSha256": "74ea449daf078a3b4d4c44ed14eae4b78c56d47fb49c521d520a3ed711b84f0f",
+      "sourceRgbaSha256": "74ea449daf078a3b4d4c44ed14eae4b78c56d47fb49c521d520a3ed711b84f0f"
+    },
+    {
+      "variant": "height",
+      "phase": 3,
+      "changedPixels": 0,
+      "bbox": null,
+      "unityRgbaSha256": "1f158d1b3e539f5a26f2d2890846967641bda554aa7e6b4cecc17c7a8a94d8ad",
+      "sourceRgbaSha256": "1f158d1b3e539f5a26f2d2890846967641bda554aa7e6b4cecc17c7a8a94d8ad"
+    }
+  ],
+  "editorStatistics": {
+    "editor": "6000.5.9f1",
+    "device": "Apple M1 Pro",
+    "graphics": "Metal",
+    "scene": "Assets/Gameplay/Scenes/Review/Map05HeightPreview.unity",
+    "stats": {
+      "mapId": "mock_bachvannhai",
+      "placements": 9684,
+      "importedSprites": 119,
+      "gameObjects": 121,
+      "tilemaps": 4,
+      "spriteRenderers": 116,
+      "colliders": 0,
+      "importedPngBytes": 2698624,
+      "rawTextureBytes": 776648020,
+      "profilerTextureBytes": 1553320910,
+      "buildMilliseconds": 0.0
+    },
+    "sceneColliders": 88,
+    "waterfallSequences": 12,
+    "frameSeconds": 0.18,
+    "paused": false
+  },
+  "waterfallCost": {
+    "sequences": 12,
+    "iterations": 2000,
+    "totalMilliseconds": 5.8261,
+    "microsecondsPerAllSequences": 2.91305,
+    "method": "Warmed direct ShowAtTime calls at 60Hz timestamps in Editor; includes sprite switches, excludes rendering/GPU; not a frame-time/FPS benchmark",
+    "maxArtworkSortingOrder": -6317,
+    "actorSortingOrders": [
+      0,
+      10,
+      20
+    ]
+  },
+  "inputAfterReload": {
+    "playing": true,
+    "paused": false,
+    "compiling": false,
+    "enabled": true,
+    "mapEnabled": true,
+    "detached": 0,
+    "actionCount": 14,
+    "overlayActive": false,
+    "scene": "Assets/Gameplay/Scenes/Review/Map05HeightPreview.unity",
+    "background": true,
+    "originalBackground": true
+  },
+  "keyboardSmoke": {
+    "method": "Synthetic Keyboard RightArrow through unchanged Input System for 350ms; not a physical key test",
+    "startX": 303.0,
+    "endX": 304.579926,
+    "deltaX": 1.57992554,
+    "paused": false
+  },
+  "handoff": {
+    "scene": "Assets/Gameplay/Scenes/Review/Map05HeightPreview.unity",
+    "dirty": false,
+    "playing": true,
+    "paused": false,
+    "compiling": false,
+    "originalInputEnabled": true,
+    "mapEnabled": true,
+    "overlayActive": false,
+    "feet": "(303.00, 6.01)",
+    "focusedWindow": "",
+    "background": true,
+    "foregroundActivation": "Unavailable through AppleScript/CUA in sandbox; select Unity and click Game View manually"
+  },
+  "frameTimingSingleSample": {
+    "cpuMs": 1.376583,
+    "mainThreadMs": 0.640334,
+    "renderThreadMs": 0.955126,
+    "gpuMs": 1.4126249989203643,
+    "limitation": "One Editor sample; not production frame time/FPS"
+  },
+  "renderCounters": {
+    "setPass": {
+      "value": 35,
+      "valid": true,
+      "scope": "whole Editor"
+    },
+    "drawCalls": {
+      "valid": false
+    },
+    "batches": {
+      "valid": false
+    }
+  },
+  "repositoryChecks": {
+    "trackedGuardAll": "PASS",
+    "guidMeta": {
+      "files": 3227,
+      "errors": 0,
+      "warnings": 0
+    },
+    "gitLfsFsck": "PASS",
+    "diffCheck": "PASS",
+    "toolingTests": {
+      "passed": 7,
+      "failed": 0
+    },
+    "docLinks": {
+      "checked": 763,
+      "broken": 0
+    },
+    "newLargeFiles": [
+      {
+        "path": "apps/client-unity/Assets/Gameplay/Scenes/Review/Map05HeightPreview.unity",
+        "workingBytes": 3501341,
+        "lfs": false,
+        "exactAllowlist": true
+      },
+      {
+        "path": "apps/client-unity/Assets/Gameplay/Scenes/Review/Map05PhysicsReview.unity",
+        "workingBytes": 3525318,
+        "lfs": false,
+        "exactAllowlist": true
+      },
+      {
+        "path": "art-source/map-integration/exports/bach-van-nhai/assembly.json",
+        "workingBytes": 18269994,
+        "lfs": false,
+        "exactAllowlist": true
+      },
+      {
+        "path": "art-source/map-integration/exports/bach-van-nhai/reference.json",
+        "workingBytes": 18287988,
+        "lfs": false,
+        "exactAllowlist": true
+      },
+      {
+        "path": "art-source/map-integration/previews/map05-height-v1/exports/assembly.json",
+        "workingBytes": 18120188,
+        "lfs": false,
+        "exactAllowlist": true
+      },
+      {
+        "path": "art-source/map-integration/previews/map05-height-v1/exports/reference.json",
+        "workingBytes": 18138336,
+        "lfs": false,
+        "exactAllowlist": true
+      },
+      {
+        "path": "art-source/map-integration/previews/map05-height-v1/layout.json",
+        "workingBytes": 635245,
+        "lfs": false,
+        "exactAllowlist": true
+      },
+      {
+        "path": "art-source/map-integration/previews/map05-height-v1/review/before-after.png",
+        "workingBytes": 3075265,
+        "lfs": true,
+        "exactAllowlist": false
+      },
+      {
+        "path": "art-source/map-integration/previews/map05-height-v1/review/collider-overlay.png",
+        "workingBytes": 1478866,
+        "lfs": true,
+        "exactAllowlist": false
+      },
+      {
+        "path": "art-source/map-integration/previews/map05-height-v1/review/environment.png",
+        "workingBytes": 1479653,
+        "lfs": true,
+        "exactAllowlist": false
+      },
+      {
+        "path": "art-source/map-integration/previews/map05-height-v1/review/height-audit.png",
+        "workingBytes": 1606706,
+        "lfs": true,
+        "exactAllowlist": false
+      },
+      {
+        "path": "art-source/map-integration/previews/map05-height-v1/review/mob-placement.png",
+        "workingBytes": 1503470,
+        "lfs": true,
+        "exactAllowlist": false
+      },
+      {
+        "path": "art-source/map-integration/previews/map05-height-v1/review/panorama.png",
+        "workingBytes": 1525174,
+        "lfs": true,
+        "exactAllowlist": false
+      },
+      {
+        "path": "art-source/map-integration/previews/map05-height-v1/review/terrain-only.png",
+        "workingBytes": 1275603,
+        "lfs": true,
+        "exactAllowlist": false
+      }
+    ],
+    "stagedFiles": [],
+    "map05LocalLinks": {
+      "checked": 35,
+      "missing": 0
+    },
+    "gitLfsStatus": {
+      "status": "UNAVAILABLE",
+      "reason": "Sandbox index refresh denied, also with GIT_OPTIONAL_LOCKS=0; fsck passed"
+    }
+  },
+  "protection": {
+    "initialTrackedFiles": 5995,
+    "intentionallyChangedTracked": [
+      ".githooks/large-file-allowlist.txt",
+      "art-source/map-integration/README.md"
+    ],
+    "allOtherTrackedMatchInitialSha256": true,
+    "preservedDirtyFiles": [
+      {
+        "path": "apps/client-unity/Assets/GameArt/UI/Fonts/BeVietnamPro-Bold SDF.asset",
+        "sha256": "44e6d67e4b631ef2c7acf0127628d61bf58247573626155c88e937c858348edf",
+        "matchesInitial": true
+      },
+      {
+        "path": "apps/client-unity/Assets/GameArt/UI/Fonts/BeVietnamPro-Medium SDF.asset",
+        "sha256": "34423ea50a7e04dd37e27e678eef3ab5813b19265444e0fc55377e70921eafc1",
+        "matchesInitial": true
+      },
+      {
+        "path": "apps/client-unity/Assets/GameArt/UI/Fonts/BeVietnamPro-Regular SDF.asset",
+        "sha256": "0591a978068f26600151b53d4699b91827644f742f592654ef31080fda4cebf2",
+        "matchesInitial": true
+      },
+      {
+        "path": "apps/client-unity/Assets/GameArt/UI/Fonts/NotoSans-Regular SDF.asset",
+        "sha256": "4fe746b00ee59a8d0bdac65306c899e67227507a62d27df28604ebdea57d6275",
+        "matchesInitial": true
+      },
+      {
+        "path": "apps/client-unity/Assets/GameArt/UI/Fonts/Philosopher-Bold SDF.asset",
+        "sha256": "61f94ac5daf5d84e7ef8003bc07e40728544e923415ebb8604bce7c4d43147a7",
+        "matchesInitial": true
+      },
+      {
+        "path": "apps/client-unity/Packages/packages-lock.json",
+        "sha256": "d5093dc480c9ef4910254ea7c657ecc0486faa644eeba19cdb9b8637d32c4acf",
+        "matchesInitial": true
+      }
+    ],
+    "fontIncident": "Generated font cache copies backed up; restored exactly five initial snapshots after explicit user approval; lock untouched",
+    "baselineSnapshotSha256": "43eeca35d5bf8147b0c8cad857db9081f00c6e39f8b67dc1e15ed582b2285592"
+  },
+  "limits": [
+    "25 actor positions and spatial records are proposals, not production bindings or runtime AI/combat validation.",
+    "New Huyen Lo artwork for arena-222 is missing; existing NSO actor remains available.",
+    "Three straight-down source return_drop proposals require unsupported drop-through; review uses edge/return routes.",
+    "Physical MacBook keyboard and human art/feel approval remain pending; synthetic Input System smoke passed.",
+    "Console has an Account API network/focus warning; no new compile/gameplay error observed.",
+    "Map04 hosted CI not verified: no existing usable authenticated API method; HTTP404 is not CI failure."
+  ],
+  "artifacts": {
+    "newFileCount": 372,
+    "newWorkingBytes": 101864229,
+    "scratchReviewBytes": 173824235,
+    "fontBackupBytes": 77265071,
+    "rawEvidenceLocation": "/tmp/huyen-lo-map05-review",
+    "note": "Working-tree PNG sizes are not Git LFS pointer sizes. Evidence totals are approximate and exclude Unity Library/cache; no data removed."
+  }
+}

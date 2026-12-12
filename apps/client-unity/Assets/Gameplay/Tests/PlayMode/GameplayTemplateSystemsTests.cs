@@ -746,26 +746,28 @@ namespace HuyenLo.ProbeTests
                     if (mobContainer.GetChild(i).gameObject.activeSelf) activeMobBarsInVillage++;
             Assert.AreEqual(0, activeMobBarsInVillage);
 
-            var vkTerrainMap = GameObject.Find("MapRoot_MockVanKhe/GroundWithCliffEdges").GetComponent<Tilemap>();
-            Assert.IsNotNull(vkTerrainMap.GetTile(new Vector3Int(35, 4, 0)), "Van Khe veranda plank from NSO 017 must be populated");
-            var vkBackMap = GameObject.Find("MapRoot_MockVanKhe/BackgroundBamboo").GetComponent<Tilemap>();
-            var vkWallTile = vkBackMap.GetTile(new Vector3Int(34, 6, 0)) ?? vkTerrainMap.GetTile(new Vector3Int(34, 6, 0));
-            Assert.IsNotNull(vkWallTile);
-            Assert.IsFalse(vkWallTile.name.Contains("_88") || vkWallTile.name.Contains("_87") || vkWallTile.name.Contains("_78"),
-                "NSO 017 red-lacquer walls must be recolored to warm wood");
+            // Map01 now uses approved native modules, independent of NSO017 cells.
+            var vkRoot = zoneMgr.FindZone(ArenaMockZoneManager.VanKheZoneId).mapRoot;
+            Assert.IsNull(vkRoot.transform.Find("GroundWithCliffEdges"), "NSO017 geometry must be replaced, not left underneath");
+            Assert.Greater(vkRoot.GetComponentsInChildren<Tilemap>(true).Length, 0);
+            var moduleViews = vkRoot.GetComponentsInChildren<SpriteRenderer>(true);
+            Assert.Greater(moduleViews.Length, 0);
+            foreach (var view in moduleViews)
+            {
+                Assert.IsTrue(UnityEditor.AssetDatabase.GetAssetPath(view.sprite).StartsWith("Assets/GameArt/Environment/HuyenLo/Textures/"));
+                Assert.AreEqual(96f, view.sprite.pixelsPerUnit);
+                Assert.Less(view.sprite.rect.width * view.sprite.rect.height, 6048f * 1728f, "Panorama cannot replace modules");
+            }
+            var sequence = vkRoot.GetComponentsInChildren<MapArtworkWaterSequence>(true).Single();
+            Assert.AreEqual(4, sequence.frames.Length);
             Assert.IsNull(GameObject.Find("MapRoot_MockVanKhe/WorldInteractables/SpecialGate_VkToLvd"), "Hidden gravestone portal to Luan Vo Dai must be removed");
             Assert.IsFalse(worldInter.Anchors.Any(a => a.id == "gate_vk_to_lvd"), "gate_vk_to_lvd must not exist in offline village");
-            var vkBg0 = GameObject.Find("MapRoot_MockVanKhe/DistantBackdrop/Bg_0");
-            Assert.IsNotNull(vkBg0);
-            Assert.LessOrEqual(vkBg0.transform.position.y, 0.60f);
-            // Multi-tier walkable village house roofs (NSO 017 MidEave & MidPeak)
-            Assert.IsTrue(motor.PlaceOnGround(new Vector2(30.0f, 6.85f), resetCombat: false));
+            // The two approved overlapping surfaces replace NSO house-roof checks.
+            Assert.IsTrue(motor.PlaceOnGround(new Vector2(22.5f, 7.52f), resetCombat: false));
             yield return new WaitForFixedUpdate();
             Assert.IsTrue(motor.Grounded);
-            var crestCollider = GameObject.Find("MapRoot_MockVanKhe/HouseRoof_MidPeak")?.GetComponent<BoxCollider2D>();
-            Assert.IsNotNull(crestCollider);
-            Assert.Greater(crestCollider.size.x, 4.0f);
-            Assert.IsTrue(motor.PlaceOnGround(new Vector2(30.0f, 7.60f), resetCombat: false));
+            Assert.IsNotNull(vkRoot.GetComponentsInChildren<PlatformEffector2D>(true).FirstOrDefault());
+            Assert.IsTrue(motor.PlaceOnGround(new Vector2(22.5f, 4.52f), resetCombat: false));
             yield return new WaitForFixedUpdate();
             Assert.IsTrue(motor.Grounded);
 
@@ -799,7 +801,7 @@ namespace HuyenLo.ProbeTests
             Assert.AreEqual("anchor_vankhe", worldInter.BoundSafeAnchorId);
             Assert.AreEqual(combat.MaxHP, combat.PlayerHP);
 
-            // Thanh Truc Vien (NSO 028 pure flip + 10-col East yard + 1 earth pad -> 60x15)
+            // Thanh Truc Vien approved-v2: native modules, no NSO028 moat/sentinel.
             Assert.IsTrue(zoneMgr.SwitchZone(ArenaMockZoneManager.ThanhTrucVienZoneId));
             yield return null;
             Assert.IsTrue(arena.Npcs[(int)NpcId.PhongDu].view.gameObject.activeInHierarchy);
@@ -809,45 +811,37 @@ namespace HuyenLo.ProbeTests
             Assert.IsFalse(questArrowRt.gameObject.activeSelf, "QuestGuideArrow must only point to NPCs inside the current map");
             Assert.AreEqual(5, combat.Mobs.Count(m => m.view != null && m.view.Definition != null && m.view.Definition.dummy));
             var ttvMobSr = combat.Mobs[0].view.GetComponentInChildren<SpriteRenderer>();
-            var ttvBackRenderer = GameObject.Find("MapRoot_MockThanhTrucVien/BackgroundBamboo").GetComponent<TilemapRenderer>();
-            Assert.Greater(ttvMobSr.sortingOrder, ttvBackRenderer.sortingOrder, "Mobs must always render above background scenery");
+            var ttvRoot=zoneMgr.FindZone(ArenaMockZoneManager.ThanhTrucVienZoneId).mapRoot;
+            Assert.IsNull(ttvRoot.transform.Find("GroundWithCliffEdges"));
+            var ttvScenery=ttvRoot.GetComponentsInChildren<Renderer>(true).Where(r=>r is TilemapRenderer || r is SpriteRenderer).ToArray();
+            Assert.IsNotEmpty(ttvScenery);Assert.IsTrue(ttvScenery.All(r=>r.sortingOrder<ttvMobSr.sortingOrder), "Real dummies must render ahead of native environment layers");
             Assert.IsTrue(worldInter.TryGetAnchorPosition("HV_Q2_SupplyRack", out Vector3 ttvRackPos));
-            Assert.Less(ttvRackPos.x, 4.0f, "Flipped 028 must place supply rack at West hilltop");
-            Assert.AreEqual(9.00f, ttvRackPos.y, 0.1f);
-            Assert.IsTrue(motor.PlaceOnGround(new Vector2(21.0f, 7.60f), resetCombat: false));
-            yield return new WaitForFixedUpdate();
-            Assert.IsTrue(motor.Grounded);
-            // Submerging in #028 padded water moat (x=9.0, riverbed at y=1.50u) must stand cleanly on riverbed, never sink to bedrock (0.75u)
-            var ttvInput = Object.FindAnyObjectByType<BambooProbeInput>();
-            bool prevTtvInput = ttvInput != null && ttvInput.enabled;
-            if (ttvInput != null) ttvInput.enabled = false;
-            motor.transform.position = new Vector3(9.0f, 2.05f, 0f);
-            motor.ClearInput();
-            for (int f = 0; f < 28; f++) { motor.SubmitIntent(0f, false, false, false, sinkPressed: true); yield return new WaitForFixedUpdate(); }
-            if (ttvInput != null) ttvInput.enabled = prevTtvInput;
-            Assert.IsTrue(motor.Submerged, "Submerging inside #028 water moat must trigger Submerged state");
-            Assert.GreaterOrEqual(motor.Position.y, 1.45f, "Player submerging in #028 water moat must stop on WaterBed (1.50u), not sink through earth to 0.75u");
+            Assert.AreEqual(12.375f,ttvRackPos.x,.001f);Assert.AreEqual(8.25f,ttvRackPos.y,.001f);
+            foreach(var feet in new[]{new Vector2(12.75f,8.25f),new Vector2(12.75f,5.25f),new Vector2(56.25f,9f),new Vector2(56.25f,6f)})
+            {
+                Assert.IsTrue(motor.PlaceOnGround(feet,resetCombat:false));yield return new WaitForFixedUpdate();
+                Assert.IsTrue(motor.Grounded);Assert.AreEqual(feet.y,motor.Position.y,.04f,"Both approved overlap floors must support the actor");
+            }
+            Assert.IsFalse(ttvRoot.GetComponentsInChildren<BambooProbeSurface>(true).Any(s=>s.Water),"Approved Map02 has no NSO028 moat");
+            motor.PlaceOnGround(new Vector2(2.6f,6.1f),resetCombat:false);yield return new WaitForFixedUpdate();motor.SetMove(-1f);
+            for(int f=0;f<30;f++)yield return new WaitForFixedUpdate();motor.ClearInput();
+            Assert.GreaterOrEqual(motor.Position.x,.30f,"Native canvas boundary must contain the unchanged player body");
 
-            motor.PlaceOnGround(new Vector2(2.6f, 9.10f), resetCombat: false);
-            yield return new WaitForFixedUpdate();
-            motor.SetMove(-1f);
-            for (int f = 0; f < 30; f++) yield return new WaitForFixedUpdate();
-            motor.ClearInput();
-            Assert.GreaterOrEqual(motor.Position.x, 0.70f);
-
-            // Suong Hoa Nguyen (NSO 004 Sakura raised +3 -> 120x15) -> max <= 3 mobs/pocket + open waterfall pond + tight EdgeExit trigger
+            // Map03 approved-v2 replaces NSO004: native modules, 25 original actors.
             Assert.IsTrue(zoneMgr.SwitchZone(ArenaMockZoneManager.SuongHoaZoneId));
             yield return null;
-            var shnBg0 = GameObject.Find("MapRoot_MockSuongHoa/DistantBackdrop/Bg_0");
-            Assert.IsNotNull(shnBg0);
-            Assert.LessOrEqual(shnBg0.transform.position.y, 0.60f, "Suong Hoa DistantBackdrop must extend below water");
+            var shnRoot = zoneMgr.FindZone(ArenaMockZoneManager.SuongHoaZoneId).mapRoot;
+            Assert.IsNull(shnRoot.transform.Find("DistantBackdrop"));
+            Assert.IsNull(shnRoot.transform.Find("GroundWithCliffEdges"));
+            Assert.Greater(shnRoot.GetComponentsInChildren<Tilemap>(true).Length, 0);
             Assert.IsFalse(worldInter.Anchors.Any(a => a.kind == WorldInteractableKind.Chest), "Free farm chests must be removed from offline maps");
-            Assert.GreaterOrEqual(combat.Mobs.Length, 16, "Suong Hoa multi-tier map must host >= 16 mobs");
-            var maxShnGroupCount = combat.Mobs.GroupBy(m => m.spawnGroup).Max(g => g.Count());
-            Assert.LessOrEqual(maxShnGroupCount, 3, "Suong Hoa 004 mob pockets must stay light (1-3 max per pocket)");
-            var shnMobSr = combat.Mobs[0].view.GetComponentInChildren<SpriteRenderer>();
-            var shnBackRenderer = GameObject.Find("MapRoot_MockSuongHoa/BackgroundBamboo").GetComponent<TilemapRenderer>();
-            Assert.Greater(shnMobSr.sortingOrder, shnBackRenderer.sortingOrder, "Mobs must always render in front of background trees/scenery");
+            Assert.AreEqual(25, combat.Mobs.Length);
+            Assert.AreEqual(14, combat.Mobs.Count(m => m.view.Definition.id == "arena-53"));
+            Assert.AreEqual(11, combat.Mobs.Count(m => m.view.Definition.id == "arena-178"));
+            Assert.LessOrEqual(combat.Mobs.GroupBy(m => m.spawnGroup).Max(g => g.Count()), 3);
+            Assert.IsFalse(shnRoot.GetComponentsInChildren<BambooProbeSurface>(true).Any(s => s.Water), "Approved creek is visual-only; no NSO004 pond collision remains");
+            foreach (var renderer in shnRoot.GetComponentsInChildren<SpriteRenderer>(true))
+                Assert.IsTrue(UnityEditor.AssetDatabase.GetAssetPath(renderer.sprite).StartsWith("Assets/GameArt/Environment/HuyenLo/Textures/"));
 
             worldInter.TryGetAnchorPosition("exit_shn_to_tal", out Vector3 talExitPos);
             uiRouter.FocusInteractable("exit_shn_to_tal", explicitFocus: true);
@@ -859,33 +853,15 @@ namespace HuyenLo.ProbeTests
             for (int f = 0; f < 10; f++) yield return new WaitForFixedUpdate();
             Assert.AreEqual(ArenaMockZoneManager.SuongHoaZoneId, zoneMgr.CurrentZoneId, "Player standing ~0.95u inside edge must NOT prematurely trigger exit");
 
-            // Walk West off step [106..110] (80.2f, 5.30f) onto open pond [100..105] (surface ~3.44u) -> water-walking, then sink with S
-            var probeInput = Object.FindAnyObjectByType<BambooProbeInput>();
-            bool prevInputEnabled = probeInput != null && probeInput.enabled;
-            if (probeInput != null) probeInput.enabled = false;
-            motor.PlaceOnGround(new Vector2(80.2f, 5.30f), resetCombat: false);
-            for (int f = 0; f < 3; f++) { motor.ClearInput(); yield return new WaitForFixedUpdate(); }
-            motor.SetMove(-1f);
-            bool reachedSurface = false;
-            for (int f = 0; f < 45; f++)
+            // Independent native overlap floors replace the old NSO004 water probe.
+            foreach (var feet in new[] { new Vector2(61.125f, 8.25f), new Vector2(61.125f, 5.25f), new Vector2(103f, 7.5f), new Vector2(103f, 4.5f) })
             {
+                Assert.IsTrue(motor.PlaceOnGround(feet, resetCombat: false));
                 yield return new WaitForFixedUpdate();
-                if (motor.OnWaterSurface)
-                {
-                    reachedSurface = true;
-                    for (int k = 0; k < 3; k++) yield return new WaitForFixedUpdate();
-                    break;
-                }
+                Assert.IsTrue(motor.Grounded);
+                Assert.AreEqual(feet.y, motor.Position.y, .04f);
+                Assert.IsFalse(motor.OnWaterSurface);
             }
-            if (probeInput != null) probeInput.enabled = prevInputEnabled;
-            Assert.IsTrue(reachedSurface && motor.OnWaterSurface,
-                $"Pond in Suong Hoa 004 must support Sandbox water-walking (pos={motor.Position}, grounded={motor.Grounded}, submerged={motor.Submerged})");
-            if (probeInput != null) probeInput.enabled = false;
-            motor.ClearInput();
-            for (int f = 0; f < 22; f++) { motor.SubmitIntent(0f, false, false, false, sinkPressed: true); yield return new WaitForFixedUpdate(); }
-            if (probeInput != null) probeInput.enabled = prevInputEnabled;
-            Assert.IsTrue(motor.Submerged);
-            Assert.Less(motor.Position.y, 3.40f);
 
             motor.PlaceOnGround(new Vector2(talExitPos.x, talExitPos.y + 0.1f));
             yield return new WaitForFixedUpdate();
@@ -894,63 +870,66 @@ namespace HuyenLo.ProbeTests
             Assert.IsTrue(worldInter.TryInteract("exit_shn_to_tal", out _));
             yield return null;
 
-            // Truc Anh Lam (NSO 135) -> keeps West & Center intact natural trees + bamboo groves + ShallowWater + flush bridge at 3.00u + Linh Bien promote
+            // Truc Anh Lam approved-v2 -> original Linh Bien promotion, native module topology.
             Assert.AreEqual(ArenaMockZoneManager.TrucAnhLamZoneId, zoneMgr.CurrentZoneId);
             Assert.IsFalse(combat.Mobs.Any(m => m.linhBien && m.fixedAppearance), "Farm zones must not hardcode fixed Linh Bien slots");
             bool promoted = combat.DevPromoteRandomMobToLinhBien();
             Assert.IsTrue(promoted || combat.Mobs.Any(m => m.IsLinhBien));
             Assert.IsTrue(combat.Mobs.Any(m => m.IsLinhBien));
-            var talBg0 = GameObject.Find("MapRoot_MockTrucAnhLam/DistantBackdrop/Bg_0");
-            Assert.IsNotNull(talBg0);
-            Assert.LessOrEqual(talBg0.transform.position.y, 0.60f);
-            var talTerrain = GameObject.Find("MapRoot_MockTrucAnhLam/GroundWithCliffEdges").GetComponent<Tilemap>();
-            var talWater = GameObject.Find("MapRoot_MockTrucAnhLam/ShallowWater").GetComponent<Tilemap>();
-            var talBack = GameObject.Find("MapRoot_MockTrucAnhLam/BackgroundBamboo").GetComponent<Tilemap>();
-            Assert.IsNotNull(talTerrain.GetTile(new Vector3Int(60, 1, 0)), "Truc Anh Lam pond dirt bed must populate GroundWithCliffEdges");
-            Assert.IsNotNull(talWater.GetTile(new Vector3Int(60, 2, 0)), "Truc Anh Lam ShallowWater must cover surface row 2");
-            Assert.IsNotNull(GameObject.Find("MapRoot_MockTrucAnhLam/WaterVolume_2_56_64")?.GetComponent<BambooProbeSurface>(), "Truc Anh Lam pond trigger must exist beneath bridge");
-            Assert.IsNotNull(talBack.GetTile(new Vector3Int(8, 8, 0)), "Truc Anh Lam must preserve natural West tree");
-            var talBambooSample = talBack.GetTile(new Vector3Int(35, 8, 0));
-            Assert.IsNotNull(talBambooSample, "Truc Anh Lam must plant lush bamboo in middle/east groves");
-            Assert.IsFalse(talBambooSample.name.EndsWith("_41") || talBambooSample.name.EndsWith("_42"), "Replaced middle/east trunk must be bamboo");
-            var talBridgeCol = GameObject.Find("MapRoot_MockTrucAnhLam/BridgeOverWater")?.GetComponent<BoxCollider2D>();
-            Assert.IsNotNull(talBridgeCol);
-            Assert.AreEqual(3.00f, talBridgeCol.bounds.max.y, 0.02f, "Truc Anh Lam bridge top must sit flush at 3.00u");
+            // Map04 approved-v2 replaces NSO135 topology; gameplay promotion rules above remain unchanged.
+            var talRoot = zoneMgr.FindZone(ArenaMockZoneManager.TrucAnhLamZoneId).mapRoot;
+            Assert.IsNull(talRoot.transform.Find("DistantBackdrop"));
+            Assert.IsNull(talRoot.transform.Find("GroundWithCliffEdges"));
+            Assert.Greater(talRoot.GetComponentsInChildren<Tilemap>(true).Length, 0);
+            Assert.AreEqual(24, combat.Mobs.Length);
+            Assert.AreEqual(4, combat.Mobs.Count(m => m.view.Definition.id == "arena-178"));
+            Assert.AreEqual(10, combat.Mobs.Count(m => m.view.Definition.id == "arena-131"));
+            Assert.AreEqual(10, combat.Mobs.Count(m => m.view.Definition.id == "arena-134"));
+            Assert.AreEqual(new Vector2(210,27), (Vector2)zoneMgr.FindZone(ArenaMockZoneManager.TrucAnhLamZoneId).cameraBounds.bounds.size);
+            Assert.IsFalse(talRoot.GetComponentsInChildren<BambooProbeSurface>(true).Any(surface => surface.Water), "Approved Map04 creek remains visual-only");
+            foreach (var renderer in talRoot.GetComponentsInChildren<SpriteRenderer>(true))
+                Assert.IsTrue(UnityEditor.AssetDatabase.GetAssetPath(renderer.sprite).StartsWith("Assets/GameArt/Environment/HuyenLo/Textures/"));
 
-            // Luan Vo Dai (NSO 110 widened wood/stone hall raised +1 -> 31x15) -> empty sealed 2-wall arena (no NPCs/dummies)
+            // Approved Map08 flat27u court, authored side piers, no NPCs/dummies.
             Assert.IsTrue(zoneMgr.SwitchZone(ArenaMockZoneManager.LuanVoDaiZoneId));
             yield return null;
-            Assert.IsNotNull(GameObject.Find("MapRoot_MockLuanVoDai/DistantBackdrop/Bg_0"));
+            var lvdRoot=zoneMgr.FindZone(ArenaMockZoneManager.LuanVoDaiZoneId).mapRoot;
+            Assert.IsNull(lvdRoot.transform.Find("DistantBackdrop"));Assert.AreEqual(0,lvdRoot.GetComponentsInChildren<Tilemap>(true).Length);
+            Assert.Greater(lvdRoot.GetComponentsInChildren<SpriteRenderer>(true).Length,0);Assert.AreEqual(6,lvdRoot.GetComponentsInChildren<Collider2D>(true).Length);
             Assert.IsFalse(arena.Npcs[(int)NpcId.HaoVu].view.gameObject.activeInHierarchy);
-            Assert.AreEqual(0, combat.Mobs.Length, "Luan Vo Dai must remain an empty PvP duel arena without NPCs or dummies");
-            motor.PlaceOnGround(new Vector2(2.0f, 3.10f), resetCombat: false);
-            yield return new WaitForFixedUpdate();
-            motor.SetMove(-1f);
-            for (int f = 0; f < 30; f++) yield return new WaitForFixedUpdate();
-            motor.ClearInput();
-            Assert.GreaterOrEqual(motor.Position.x, 0.70f, "Luan Vo Dai West arena wall must block exiting");
-            motor.PlaceOnGround(new Vector2(20.5f, 3.10f), resetCombat: false);
-            yield return new WaitForFixedUpdate();
-            motor.SetMove(1f);
-            for (int f = 0; f < 30; f++) yield return new WaitForFixedUpdate();
-            motor.ClearInput();
-            Assert.LessOrEqual(motor.Position.x, 22.65f, "Luan Vo Dai East arena wall must block exiting");
+            Assert.AreEqual(0,combat.Mobs.Length,"Arena remains empty; no NPC/dummy/opponent invented");
+            var lvdInput=arena.GetComponent<BambooProbeInput>();bool lvdEnabled=lvdInput.enabled;lvdInput.enabled=false;
+            try
+            {
+                Assert.IsTrue(motor.PlaceOnGround(new Vector2(2f,4.5f),resetCombat:false));
+                for(int f=0;f<40;f++){motor.SubmitIntent(-1,false,false,false);yield return new WaitForFixedUpdate();}
+                Assert.Less(motor.Position.x,2f);Assert.GreaterOrEqual(motor.Position.x,1.5f,"Approved west pier blocks exiting");
+                Assert.IsTrue(motor.PlaceOnGround(new Vector2(28f,4.5f),resetCombat:false));
+                for(int f=0;f<40;f++){motor.SubmitIntent(1,false,false,false);yield return new WaitForFixedUpdate();}
+                Assert.Greater(motor.Position.x,28f);Assert.LessOrEqual(motor.Position.x,28.5f,"Approved east pier blocks exiting");Assert.IsTrue(motor.Grounded);
+            }
+            finally{motor.ClearInput();lvdInput.enabled=lvdEnabled;}
 
-            // Bach Van Nhai (059 raised +1 -> 60x15) & Xich Nham Coc (096) + SealPlacement_1..3
+            // Approved Map05 Height V2 and Map06 Height V1 retain real quest props and roster.
             Assert.IsTrue(zoneMgr.SwitchZone(ArenaMockZoneManager.BachVanNhaiZoneId));
             yield return null;
             Assert.IsTrue(worldInter.IsAnchorActiveInCurrentZone("SealPlacement_2"));
-            var bvnBg0 = GameObject.Find("MapRoot_MockBachVanNhai/DistantBackdrop/Bg_0");
-            Assert.IsNotNull(bvnBg0);
-            Assert.LessOrEqual(bvnBg0.transform.position.y, 0.60f);
+            var bvnRoot = zoneMgr.FindZone(ArenaMockZoneManager.BachVanNhaiZoneId).mapRoot;
+            Assert.IsNull(bvnRoot.transform.Find("DistantBackdrop"));
+            Assert.Greater(bvnRoot.GetComponentsInChildren<Tilemap>(true).Length, 0);
+            Assert.AreEqual(25, combat.Mobs.Length);
+            Assert.AreEqual(new Vector2(180,42), (Vector2)zoneMgr.FindZone(ArenaMockZoneManager.BachVanNhaiZoneId).cameraBounds.bounds.size);
+            Assert.AreEqual(13, combat.Mobs.Count(m => m.view.Definition.id == "arena-134"));
+            Assert.AreEqual(12, combat.Mobs.Count(m => m.view.Definition.id == "arena-222"));
 
             Assert.IsTrue(zoneMgr.SwitchZone(ArenaMockZoneManager.XichNhamCocZoneId));
             yield return null;
             Assert.IsTrue(worldInter.IsAnchorActiveInCurrentZone("SealPlacement_3"));
-            Assert.IsTrue(combat.Mobs.Any(m => m.home.x < 9.0f && Mathf.Abs(m.home.y - 7.50f) < 0.1f), "Xich Nham Coc 096 must host a West entry mob pocket");
-            var xncBg0 = GameObject.Find("MapRoot_MockXichNhamCoc/DistantBackdrop/Bg_0");
-            Assert.IsNotNull(xncBg0);
-            Assert.LessOrEqual(xncBg0.transform.position.y, 0.60f);
+            Assert.IsTrue(combat.Mobs.Any(m => m.home.x >= 10f && m.home.x <= 18f && Mathf.Abs(m.home.y - 8.25f) < 0.1f), "Approved Map06 west pocket preserves the entry safe lane");
+            var xncRoot = zoneMgr.FindZone(ArenaMockZoneManager.XichNhamCocZoneId).mapRoot;
+            Assert.IsNull(xncRoot.transform.Find("DistantBackdrop"));
+            Assert.Greater(xncRoot.GetComponentsInChildren<SpriteRenderer>(true).Length,0);
+            Assert.AreEqual(22,combat.Mobs.Length);Assert.AreEqual(9,combat.Mobs.Count(m=>m.view.Definition.id=="arena-222"));Assert.AreEqual(13,combat.Mobs.Count(m=>m.view.Definition.id=="arena-203"));
 
             // Co An Cam Dia (097 Thien Vuong Dong) -> Open Boss sanctum (NO gate_coan_boss blocker) + East closed wall
             zoneMgr.DevUnlockAllExits = false;
@@ -960,12 +939,20 @@ namespace HuyenLo.ProbeTests
             Assert.IsNull(GameObject.Find("MapRoot_MockCoAnCamDia/SpecialGate_CoAnBoss"));
             Assert.AreEqual(1, combat.Mobs.Count(m => m.view != null && m.view.Definition != null && m.view.Definition.boss));
 
-            motor.PlaceOnGround(new Vector2(20.0f, 2.30f), resetCombat: false);
-            yield return new WaitForFixedUpdate();
-            motor.SetMove(1f);
-            for (int f = 0; f < 30; f++) yield return new WaitForFixedUpdate();
-            motor.ClearInput();
-            Assert.LessOrEqual(motor.Position.x, 21.90f);
+            Assert.AreEqual(23,combat.Mobs.Length);
+            Assert.AreEqual(22,combat.Mobs.Count(m=>m.view.Definition.id=="arena-218"));
+            var coanRoot=zoneMgr.FindZone(ArenaMockZoneManager.CoAnCamDiaZoneId).mapRoot;
+            Assert.AreEqual(38,coanRoot.GetComponentsInChildren<Collider2D>(true).Length);
+            var wallInput=arena.GetComponent<BambooProbeInput>();bool wallInputEnabled=wallInput.enabled;wallInput.enabled=false;
+            try
+            {
+                Assert.IsTrue(motor.PlaceOnGround(new Vector2(188.0f, 15.75f), resetCombat: false));
+                for(int f=0;f<30;f++){motor.SubmitIntent(1f,false,false,false);yield return new WaitForFixedUpdate();}
+                Assert.Greater(motor.Position.x,188.2f,"Player reaches the approved east wall");
+                Assert.LessOrEqual(motor.Position.x,189f,"Approved Map07 east boundary must block passage");
+                Assert.IsTrue(motor.Grounded);
+            }
+            finally{motor.ClearInput();wallInput.enabled=wallInputEnabled;}
 
             // Dying on any non-Sandbox map must return player to Van Khe Thon even when entered directly via zoneMgr
             combat.SetPlayerHpMpForProbe(0, 0);
@@ -1209,13 +1196,13 @@ namespace HuyenLo.ProbeTests
             Assert.IsTrue(zoneMgr.SwitchZone(ArenaMockZoneManager.SuongHoaZoneId));
             yield return null;
             yield return new WaitForFixedUpdate();
-            var lowDrop = loot.SpawnDebugDrop(new Vector2(20.5f, 3.80f), "pot_hp_1", 1, goldAmount: 0, rarityIndex: 0);
+            var lowDrop = loot.SpawnDebugDrop(new Vector2(61.125f, 5.30f), "pot_hp_1", 1, goldAmount: 0, rarityIndex: 0);
             Assert.IsNotNull(lowDrop);
             yield return new WaitForSeconds(0.55f);
-            Assert.Less(lowDrop.Position.y, 4.75f, "Loot dropped on lower terrace (3.75u) must NOT jump onto upper terrace (5.25u)");
+            Assert.AreEqual(5.25f, lowDrop.Position.y, .10f, "Loot must stay on native lower overlap floor, below upper floor at8.25u");
 
             // 3. Mobs walking under overhanging one-way T_TOP terraces move freely horizontally and multi-mob pockets use Sandbox PocketTo patrol lanes
-            int underMobIdx = System.Array.FindIndex(combat.Mobs, m => m.hp > 0 && Mathf.Abs(m.home.y - 3.75f) < 0.1f && !m.view.Definition.dummy);
+            int underMobIdx = System.Array.FindIndex(combat.Mobs, m => m.hp > 0 && Mathf.Abs(m.home.y - 5.25f) < 0.1f && m.home.x > 55f && m.home.x < 66f && !m.view.Definition.dummy);
             Assert.GreaterOrEqual(underMobIdx, 0);
             Assert.GreaterOrEqual(combat.Mobs[underMobIdx].walkX.y - combat.Mobs[underMobIdx].walkX.x, 2.0f, "Inner mobs must receive generous walkX lane matching Sandbox");
             float xStart = combat.Mobs[underMobIdx].position.x;
@@ -1229,7 +1216,7 @@ namespace HuyenLo.ProbeTests
                 maxDisplacement = Mathf.Max(maxDisplacement, Mathf.Abs(combat.Mobs[underMobIdx].position.x - xStart));
             }
             combat.Invulnerable = prevInvul;
-            Assert.AreEqual(3.75f, combat.Mobs[underMobIdx].position.y, 0.05f);
+            Assert.AreEqual(5.25f, combat.Mobs[underMobIdx].position.y, 0.05f);
             Assert.Greater(maxDisplacement, 0.15f, "Mob beneath one-way terrace must patrol horizontally without hitting T_TOP wall");
 
             // 4. Horizontal cliff-wall collision check on Van Khe (walking left at y=2.25u hits NsoRightWall at x=9.00u, not passing through cliff)
@@ -1242,22 +1229,22 @@ namespace HuyenLo.ProbeTests
             motor.ClearInput();
             Assert.GreaterOrEqual(motor.Position.x, 8.95f, "Exposed horizontal NSO cliff wall at col 11 must block walking straight into raised dirt terrace");
 
-            // 5. Top-right East Exit on Bach Van Nhai (059 raised +1 -> 60x15) at 6.00u + ColliderOverlay toggle check
+            // 5. Approved Height V2 east pass at9u, native180u canvas and existing ColliderOverlay behavior
             Assert.IsTrue(zoneMgr.SwitchZone(ArenaMockZoneManager.BachVanNhaiZoneId));
             yield return null;
             dev.ShowColliders = true;
             Assert.IsTrue(GameObject.Find("MapRoot_MockBachVanNhai/ColliderOverlay").activeSelf, "F3 ColliderOverlay must activate for the active mock zone");
             dev.ShowColliders = false;
-            motor.PlaceOnGround(new Vector2(42.5f, 6.10f), resetCombat: false);
+            motor.PlaceOnGround(new Vector2(177f, 9.10f), resetCombat: false);
             yield return new WaitForFixedUpdate();
             motor.SetMove(1f);
             for (int f = 0; f < 40; f++) yield return new WaitForFixedUpdate();
             motor.ClearInput();
-            Assert.Less(motor.Position.x, 45.0f, "Bach Van Nhai East boundary wall must keep player near exit edge");
+            Assert.Less(motor.Position.x, 180f, "Approved Map05 East boundary keeps player inside180u canvas");
 
             Assert.IsTrue(worldInter.TryGetAnchorPosition("exit_bvn_to_xnc", out Vector3 bvnExitPos));
-            Assert.AreEqual(6.00f, bvnExitPos.y, 0.05f);
-            motor.PlaceOnGround(new Vector2(43.2f, 6.10f), resetCombat: false);
+            Assert.AreEqual(9.00f, bvnExitPos.y, 0.05f);
+            motor.PlaceOnGround(new Vector2(178.5f, 9.10f), resetCombat: false);
             yield return new WaitForFixedUpdate();
             yield return null;
             Assert.IsTrue(motor.Grounded);
@@ -1265,19 +1252,18 @@ namespace HuyenLo.ProbeTests
             Assert.IsNotNull(rightArrowRt);
             Assert.IsTrue(rightArrowRt.gameObject.activeSelf);
 
-            // 6. Xich Nham Coc uses Atlas 3 Volcano/Lava tiles (zero snow!) and elevated transitions (7.50u West, 3.00u East)
+            // 6. Approved Map06 sandstone modules and exact accepted transition elevations.
             Assert.IsTrue(zoneMgr.SwitchZone(ArenaMockZoneManager.XichNhamCocZoneId));
             yield return null;
-            var xncTerrain = GameObject.Find("MapRoot_MockXichNhamCoc/GroundWithCliffEdges").GetComponent<Tilemap>();
-            var sampleAtlas3Tile = xncTerrain.GetTile(new Vector3Int(15, 2, 0)) as Tile;
-            Assert.IsNotNull(sampleAtlas3Tile);
-            Assert.IsTrue(sampleAtlas3Tile.name.StartsWith("Terrain3_") || (sampleAtlas3Tile.sprite != null && sampleAtlas3Tile.sprite.name.StartsWith("NSO_Atlas3_")),
-                "Xich Nham Coc must use Atlas 3 Volcanic/Lava tileset");
+            var xncApproved = zoneMgr.FindZone(ArenaMockZoneManager.XichNhamCocZoneId).mapRoot;
+            Assert.IsNull(xncApproved.transform.Find("GroundWithCliffEdges"));
+            Assert.Greater(xncApproved.GetComponentsInChildren<SpriteRenderer>(true).Length,0);
+            Assert.AreEqual(40,xncApproved.GetComponentsInChildren<Collider2D>(true).Length);
 
             Assert.IsTrue(worldInter.TryGetAnchorPosition("exit_xnc_to_bvn", out Vector3 xncWestPos));
-            Assert.AreEqual(7.50f, xncWestPos.y, 0.05f);
+            Assert.AreEqual(8.25f, xncWestPos.y, 0.05f);
             Assert.IsTrue(worldInter.TryGetAnchorPosition("exit_xnc_to_coan", out Vector3 xncExitPos));
-            Assert.AreEqual(3.00f, xncExitPos.y, 0.05f);
+            Assert.AreEqual(11.25f, xncExitPos.y, 0.05f);
 
             // 7. All 8 canonical maps share StandardCameraOrthoSize=5.625f with Sandbox, ColliderOverlay, Camera Confiner bounds (>=11.20u tall, cropped sentinel edges, OversizeWindow),
             //    synchronized waterfall FPS, zero floor gaps across full width, varied matched exit elevations, and grounded mob packs
@@ -1306,11 +1292,50 @@ namespace HuyenLo.ProbeTests
 
                 // Cropped CameraBounds check + Full-width downward raycast seam sweep every 0.25u -> zero fall-through seams
                 Bounds cb = z.cameraBounds.bounds;
-                Assert.AreEqual(ZoneMatrixTopology.TileSize, cb.min.x, 0.02f, $"{z.zoneId} CameraBounds must crop col 0 sentinel frame");
-                Assert.GreaterOrEqual(cb.size.y, ArenaMockZoneManager.StandardCameraBoundsHeight - 0.01f, $"{z.zoneId} CameraBounds must preserve Sandbox vertical travel");
+                if (z.zoneId == ArenaMockZoneManager.VanKheZoneId)
+                {
+                    Assert.AreEqual(0f, cb.min.x, 0.02f, "Approved module canvas has no NSO sentinel column");
+                    Assert.AreEqual(63f, cb.max.x, 0.02f);
+                    Assert.AreEqual(18f, cb.size.y, 0.02f);
+                }
+                else if(z.zoneId==ArenaMockZoneManager.ThanhTrucVienZoneId)
+                {
+                    Assert.AreEqual(0f,cb.min.x,.02f);Assert.AreEqual(72f,cb.max.x,.02f);Assert.AreEqual(21f,cb.size.y,.02f);
+                }
+                else if(z.zoneId==ArenaMockZoneManager.SuongHoaZoneId)
+                {
+                    Assert.AreEqual(0f,cb.min.x,.02f);Assert.AreEqual(138f,cb.max.x,.02f);Assert.AreEqual(21f,cb.size.y,.02f);
+                }
+                else if(z.zoneId==ArenaMockZoneManager.TrucAnhLamZoneId)
+                {
+                    Assert.AreEqual(0f,cb.min.x,.02f);Assert.AreEqual(210f,cb.max.x,.02f);Assert.AreEqual(27f,cb.size.y,.02f);
+                }
+                else if(z.zoneId==ArenaMockZoneManager.BachVanNhaiZoneId)
+                {
+                    Assert.AreEqual(0f,cb.min.x,.02f);Assert.AreEqual(180f,cb.max.x,.02f);Assert.AreEqual(42f,cb.size.y,.02f);
+                }
+                else if(z.zoneId==ArenaMockZoneManager.XichNhamCocZoneId)
+                {
+                    Assert.AreEqual(0f,cb.min.x,.02f);Assert.AreEqual(192f,cb.max.x,.02f);Assert.AreEqual(39f,cb.size.y,.02f);
+                }
+                else if(z.zoneId==ArenaMockZoneManager.LuanVoDaiZoneId)
+                {
+                    Assert.AreEqual(0f,cb.min.x,.02f);Assert.AreEqual(30f,cb.max.x,.02f);Assert.AreEqual(15f,cb.size.y,.02f);
+                }
+                else if(z.zoneId==ArenaMockZoneManager.CoAnCamDiaZoneId)
+                {
+                    Assert.AreEqual(0f,cb.min.x,.02f);Assert.AreEqual(189f,cb.max.x,.02f);Assert.AreEqual(42f,cb.size.y,.02f);
+                }
+                else
+                    Assert.AreEqual(ZoneMatrixTopology.TileSize, cb.min.x, 0.02f, $"{z.zoneId} CameraBounds must crop col 0 sentinel frame");
+                if(z.zoneId==ArenaMockZoneManager.LuanVoDaiZoneId)
+                    Assert.GreaterOrEqual(cb.size.y,2*ArenaMockZoneManager.StandardCameraOrthoSize-.01f,"Approved15u arena must contain original11.25u camera viewport");
+                else Assert.GreaterOrEqual(cb.size.y, ArenaMockZoneManager.StandardCameraBoundsHeight - 0.01f, $"{z.zoneId} CameraBounds must preserve Sandbox vertical travel");
                 for (float sx = cb.min.x + 0.50f; sx <= cb.max.x - 0.50f; sx += 0.25f)
                 {
-                    int c = motor.gameObject.scene.GetPhysicsScene2D().Raycast(new Vector2(sx, 14f), Vector2.down, 16f, filter, hits);
+                    float sweepTop=z.zoneId==ArenaMockZoneManager.CoAnCamDiaZoneId?cb.max.y+.5f:14f;
+                    float sweepDepth=z.zoneId==ArenaMockZoneManager.CoAnCamDiaZoneId?cb.size.y+1f:16f;
+                    int c = motor.gameObject.scene.GetPhysicsScene2D().Raycast(new Vector2(sx, sweepTop), Vector2.down, sweepDepth, filter, hits);
                     bool hitGround = false;
                     for (int k = 0; k < c; k++)
                     {

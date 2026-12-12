@@ -1,0 +1,1 @@
+Native sword and bow execution damage Boss141 from left/right; DEV Lv20 kit,AIoff,invulnerability,unlimitedMP. Original combat and projectile service.

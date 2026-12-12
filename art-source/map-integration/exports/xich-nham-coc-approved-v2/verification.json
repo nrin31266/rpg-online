@@ -1,0 +1,520 @@
+{
+  "schema": "huyen-lo-map06-gameplay-evidence-v1",
+  "status": "GAMEPLAY_APPROVED",
+  "artworkApproval": "USER_APPROVED_EXACT_HEIGHT_V1_2026-12-11",
+  "version": "xich-nham-coc-approved-v2",
+  "environment": {
+    "editor": "6000.5.9f1",
+    "mcp": "10.0.0",
+    "platform": "macOS ARM64",
+    "python": "3.12.3",
+    "pillow": "10.2.0",
+    "interpreter": "artifacts/macos-dev/python"
+  },
+  "revision": "f5050d06c2fb0d0bfa5f1dd1ddad333c6de981d9",
+  "fullPlayMode": {
+    "jobId": "c590107166a4406ba50243e7d347d926",
+    "total": 134,
+    "passed": 134,
+    "failed": 0,
+    "skipped": 0,
+    "durationSeconds": 2472.7012939,
+    "resultState": "Passed"
+  },
+  "baselineCoverage": {
+    "previousCases": 116,
+    "currentCases": 134,
+    "allPreviousCasesIncluded": true,
+    "allPassed": true,
+    "missing": []
+  },
+  "editMode": {
+    "jobId": "34db22ac34524641b55b403b5f1d97f4",
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "durationSeconds": 9.5086766,
+    "resultState": "Passed"
+  },
+  "pythonRegression": {
+    "passed": 23,
+    "failed": 0,
+    "durationSeconds": 102.009
+  },
+  "originalSourceTests": {
+    "passed": 20,
+    "failed": 0,
+    "durationSeconds": 26.611,
+    "buildVerify": true
+  },
+  "pixelParity": {
+    "role": "actual CombatArena Map06 environment; actors/UI/interactables excluded only for capture",
+    "dimensions": [
+      18432,
+      3744
+    ],
+    "rgbaSha256": "f8c954c05e3bd9965bf53c0e1f7e0ad7dbebfcc11bb10672941fecb7af0ae9c8",
+    "differentPixels": 0,
+    "approvedV2AndHeightV1Match": true
+  },
+  "runtimeTraversal": [
+    {
+      "route": "lower_canyon",
+      "continuousBothWays": true,
+      "forward": 5,
+      "return": 4,
+      "air": 0
+    },
+    {
+      "route": "OV_A_upper",
+      "continuousBothWays": true,
+      "forward": 3,
+      "return": 4,
+      "air": 0
+    },
+    {
+      "route": "OV_B_upper",
+      "continuousBothWays": true,
+      "forward": 6,
+      "return": 6,
+      "air": 0
+    },
+    {
+      "route": "OV_C_upper",
+      "continuousBothWays": true,
+      "forward": 4,
+      "return": 0,
+      "air": 0
+    }
+  ],
+  "rebuild": {
+    "method": "Real BambooProbeArenaAuthoring.Build across all zones; compare bounds,colliders,tile cells,roster and spatial values; restore saved integrated scene bytes afterward to preserve object fileIDs",
+    "zones": [
+      {
+        "zoneId": "zone_sandbox",
+        "sameGeometryAndMobSpatial": true
+      },
+      {
+        "zoneId": "mock_vankhe",
+        "sameGeometryAndMobSpatial": true
+      },
+      {
+        "zoneId": "mock_thanhtrucvien",
+        "sameGeometryAndMobSpatial": true
+      },
+      {
+        "zoneId": "mock_luanvodai",
+        "sameGeometryAndMobSpatial": true
+      },
+      {
+        "zoneId": "mock_suonghoa",
+        "sameGeometryAndMobSpatial": true
+      },
+      {
+        "zoneId": "mock_trucanhlam",
+        "sameGeometryAndMobSpatial": true
+      },
+      {
+        "zoneId": "mock_bachvannhai",
+        "sameGeometryAndMobSpatial": true
+      },
+      {
+        "zoneId": "mock_xichnhamcoc",
+        "sameGeometryAndMobSpatial": true
+      },
+      {
+        "zoneId": "mock_coancamdia",
+        "sameGeometryAndMobSpatial": true
+      }
+    ]
+  },
+  "gameplayPreservation": {
+    "actorIdentitiesPreserved": true,
+    "rootIdentityPreserved": true,
+    "otherZones": [
+      {
+        "zoneId": "zone_sandbox",
+        "same": true
+      },
+      {
+        "zoneId": "mock_vankhe",
+        "same": true
+      },
+      {
+        "zoneId": "mock_thanhtrucvien",
+        "same": true
+      },
+      {
+        "zoneId": "mock_luanvodai",
+        "same": true
+      },
+      {
+        "zoneId": "mock_suonghoa",
+        "same": true
+      },
+      {
+        "zoneId": "mock_trucanhlam",
+        "same": true
+      },
+      {
+        "zoneId": "mock_bachvannhai",
+        "same": true
+      },
+      {
+        "zoneId": "mock_coancamdia",
+        "same": true
+      }
+    ],
+    "anchorChanges": [
+      "exit_bvn_to_xnc:destination",
+      "exit_xnc_to_bvn:position",
+      "anchor_xnc:position",
+      "SealPlacement_3:position",
+      "exit_xnc_to_coan:position",
+      "exit_coan_to_xnc:destination"
+    ],
+    "violations": [],
+    "mobCount": 22,
+    "npcCount": 0,
+    "colliders": 40,
+    "missingScripts": 0,
+    "missingReferences": [],
+    "reviewRigs": 0,
+    "dirty": false
+  },
+  "preservation": {
+    "status": "PASS",
+    "baselineFiles": 6709,
+    "unchangedFiles": 6701,
+    "allowedExistingChanges": [
+      "apps/client-unity/Assets/Gameplay/Tests/MapArtworkEditor/Map06ReviewTests.cs",
+      "apps/client-unity/Assets/Gameplay/Scenes/CombatArena.unity",
+      "apps/client-unity/Assets/Gameplay/Tests/MapArtworkEditor/GameplayMapAuthoringTests.cs",
+      "apps/client-unity/Assets/Gameplay/Tests/PlayMode/GameplayTemplateSystemsTests.cs",
+      "art-source/map-integration/README.md",
+      "art-source/map-integration/test_map05_integration.py",
+      "art-source/map-integration/zone-sources.json",
+      "docs/04-production/roadmap.md"
+    ],
+    "unexpectedChanges": [],
+    "allOtherBaselineBytesExact": true,
+    "fontsAndLockByteExact": true,
+    "approvedV1AndHeightV1ByteExact": true,
+    "indexEmpty": true,
+    "protectedFileHashes": {
+      "apps/client-unity/Assets/GameArt/UI/Fonts/BeVietnamPro-Bold SDF.asset": "44e6d67e4b631ef2c7acf0127628d61bf58247573626155c88e937c858348edf",
+      "apps/client-unity/Assets/GameArt/UI/Fonts/BeVietnamPro-Bold SDF.asset.meta": "4375a71aed770ffcf7cc976994ab0ad25f55f92c32427d4411f3e973bffa5621",
+      "apps/client-unity/Assets/GameArt/UI/Fonts/BeVietnamPro-Bold.ttf": "7f738fe5c43c8872807b20e2d30d42163618de8a4daf7f48a939adac32c16847",
+      "apps/client-unity/Assets/GameArt/UI/Fonts/BeVietnamPro-Bold.ttf.meta": "943a1b95fe77e2c675851ba57bf01067f3f829c66e1b6c08097ccc50faecf5ca",
+      "apps/client-unity/Assets/GameArt/UI/Fonts/BeVietnamPro-Medium SDF.asset": "34423ea50a7e04dd37e27e678eef3ab5813b19265444e0fc55377e70921eafc1",
+      "apps/client-unity/Assets/GameArt/UI/Fonts/BeVietnamPro-Medium SDF.asset.meta": "f7669232528e8f96348a68a02d0bdb2ce336af2a8bb396aa70d92d1ef679be71",
+      "apps/client-unity/Assets/GameArt/UI/Fonts/BeVietnamPro-Medium.ttf": "b60832bfa0fcd015158112c64d7e3fdad3b0c6287d1823f85a3103636e845268",
+      "apps/client-unity/Assets/GameArt/UI/Fonts/BeVietnamPro-Medium.ttf.meta": "673969b42263f9d57207a0aad4d25935f91f8c6b8c8b2515a43f6cad75eaffc1",
+      "apps/client-unity/Assets/GameArt/UI/Fonts/BeVietnamPro-OFL.txt": "6b7f8f73609a25ea78c891e34cf37b06f8a676b7ea986e941e43b009110f2a85",
+      "apps/client-unity/Assets/GameArt/UI/Fonts/BeVietnamPro-OFL.txt.meta": "1a559df0b79a00f5615cf4d6a48140ad57aefbf247d1d1cdcb5a95900d0d13cb",
+      "apps/client-unity/Assets/GameArt/UI/Fonts/BeVietnamPro-Regular SDF.asset": "0591a978068f26600151b53d4699b91827644f742f592654ef31080fda4cebf2",
+      "apps/client-unity/Assets/GameArt/UI/Fonts/BeVietnamPro-Regular SDF.asset.meta": "664ee8992e6bf8b4f05b2d37c0af6070f8146194dd9d4f37930f3406c49f81cc",
+      "apps/client-unity/Assets/GameArt/UI/Fonts/BeVietnamPro-Regular.ttf": "cd1ef6e9d7db28ad5cdb88a65ccbe693870e60d340b791f349d248342b4fe4c3",
+      "apps/client-unity/Assets/GameArt/UI/Fonts/BeVietnamPro-Regular.ttf.meta": "818a56db1a081e2563ca2c77e7034f7815ed55789e874d9f8dde98acf8a46489",
+      "apps/client-unity/Assets/GameArt/UI/Fonts/HUD_Bold_Outlined.mat": "fafcdb185b7c1a182114dac0af9b8466e98792225435befa0d6de0f8b01727b6",
+      "apps/client-unity/Assets/GameArt/UI/Fonts/HUD_Bold_Outlined.mat.meta": "445627753ca750bdf81d33868329215a7f1e84276bd1f20528bb485b2abf99a2",
+      "apps/client-unity/Assets/GameArt/UI/Fonts/HUD_Medium_Outlined.mat": "bb37cd2f2c724bdf7bf744b0b8d281bb4809f37aeda95d3101e8de3eead343f1",
+      "apps/client-unity/Assets/GameArt/UI/Fonts/HUD_Medium_Outlined.mat.meta": "a0c529ece3db979d996c158e00632164b0957f33f6a538c21f115e04ed59efb8",
+      "apps/client-unity/Assets/GameArt/UI/Fonts/HUD_Text_Outlined.mat": "4618242196ccbc5171929eb075d711b9aeeb6f398bf6d253b0df1c6a373abbf5",
+      "apps/client-unity/Assets/GameArt/UI/Fonts/HUD_Text_Outlined.mat.meta": "8057c3f451dfaa37bd96580628c3c765eb0b98c7c38ab932e239cc781534daa7",
+      "apps/client-unity/Assets/GameArt/UI/Fonts/HUD_Title_Outlined.mat": "ea5da9130b5e4ae4006722d777c5f7c11d09ed27f8e1c2a3074b50b14e59fa36",
+      "apps/client-unity/Assets/GameArt/UI/Fonts/HUD_Title_Outlined.mat.meta": "df933735d311429ee393d349bbfc5d1346abe371c42acc8fd4eaf698edd26c73",
+      "apps/client-unity/Assets/GameArt/UI/Fonts/NotoSans-Regular SDF.asset": "4fe746b00ee59a8d0bdac65306c899e67227507a62d27df28604ebdea57d6275",
+      "apps/client-unity/Assets/GameArt/UI/Fonts/NotoSans-Regular SDF.asset.meta": "1f77330c1ee965054fda421b8243e23edb507451e25bc45ce23a32d4ae56f35a",
+      "apps/client-unity/Assets/GameArt/UI/Fonts/NotoSans-Regular.ttf": "478c558ea716033cd60c03438f628dfa75694dcf6b5f6d505a2f05fd2b4f3823",
+      "apps/client-unity/Assets/GameArt/UI/Fonts/NotoSans-Regular.ttf.meta": "d66b8a3d8240e58f4434e91b4fa4c8f8d36990187b50cd2baa198390ed8c2cde",
+      "apps/client-unity/Assets/GameArt/UI/Fonts/Panel_Text_Clean.mat": "227439572baae5d191629bac49198111caa863747eeba9bf93e03f0a41594233",
+      "apps/client-unity/Assets/GameArt/UI/Fonts/Panel_Text_Clean.mat.meta": "a5766054e6c344c17d3cd6b53fbc02cd91ad18905db30b0983b5147e38702781",
+      "apps/client-unity/Assets/GameArt/UI/Fonts/Philosopher-Bold SDF.asset": "61f94ac5daf5d84e7ef8003bc07e40728544e923415ebb8604bce7c4d43147a7",
+      "apps/client-unity/Assets/GameArt/UI/Fonts/Philosopher-Bold SDF.asset.meta": "11faf2ef99e314e3d92f17aaa754942e01a838e3b3643d53e9b25b9949f21fa4",
+      "apps/client-unity/Assets/GameArt/UI/Fonts/Philosopher-Bold.ttf": "2277c78b95657274b949f40b64b58d18fe7bbe0ec968c104d38906ec700024ea",
+      "apps/client-unity/Assets/GameArt/UI/Fonts/Philosopher-Bold.ttf.meta": "5a9edb39f031e01de7439cd151d9ebbe4f246da99ec0c6a937e4dcc2653114ee",
+      "apps/client-unity/Assets/GameArt/UI/Fonts/Philosopher-OFL.txt": "bc884dc1c5a18df27e250d7d4c1e5574234215017161290a1010bfcdba880b9a",
+      "apps/client-unity/Assets/GameArt/UI/Fonts/Philosopher-OFL.txt.meta": "7bfee8fe61483a6fb5a8bbefe1c9434718e326c5483dd275718d7c1399fd72e7",
+      "apps/client-unity/Assets/GameArt/UI/Fonts/source.md": "c18b7ecd9e39b053ea2da8563525a068474e9db624fbbebacf67f1179f8dd1dd",
+      "apps/client-unity/Assets/GameArt/UI/Fonts/source.md.meta": "c17d8bd8f8261f80d3aabc2c01d43c0670e64d8202e8a4d8297683f76f7553f0",
+      "apps/client-unity/Packages/packages-lock.json": "d5093dc480c9ef4910254ea7c657ecc0486faa644eeba19cdb9b8637d32c4acf"
+    },
+    "largeFiles": [
+      {
+        "path": "apps/client-unity/Assets/Gameplay/Scenes/Review/Map06PhysicsReview.unity",
+        "bytes": 740698,
+        "lfs": false,
+        "allowlisted": true
+      },
+      {
+        "path": "art-source/map-integration/previews/map06-height-v1/review/collider-overlay.png",
+        "bytes": 700736,
+        "lfs": true,
+        "allowlisted": false
+      },
+      {
+        "path": "art-source/map-integration/previews/map06-height-v1/review/environment.png",
+        "bytes": 700704,
+        "lfs": true,
+        "allowlisted": false
+      },
+      {
+        "path": "art-source/map-integration/previews/map06-height-v1/review/height-audit.png",
+        "bytes": 732511,
+        "lfs": true,
+        "allowlisted": false
+      },
+      {
+        "path": "art-source/map-integration/previews/map06-height-v1/review/mob-placement.png",
+        "bytes": 707499,
+        "lfs": true,
+        "allowlisted": false
+      },
+      {
+        "path": "art-source/map-integration/previews/map06-height-v1/review/source-environment.png",
+        "bytes": 700704,
+        "lfs": true,
+        "allowlisted": false
+      },
+      {
+        "path": "art/maps/xich-nham-coc-approved-v2/review/panorama.png",
+        "bytes": 700704,
+        "lfs": true,
+        "allowlisted": false
+      }
+    ],
+    "finalHashRecheck": "PASS after runtime handoff",
+    "newFileCount": 197
+  },
+  "checksums": [
+    {
+      "ledger": "art/maps/bach-van-nhai/SHA256SUMS",
+      "entries": 139,
+      "status": "PASS"
+    },
+    {
+      "ledger": "art/maps/bach-van-nhai-approved-v2/SHA256SUMS",
+      "entries": 198,
+      "status": "PASS"
+    },
+    {
+      "ledger": "art/maps/co-an-cam-dia/SHA256SUMS",
+      "entries": 107,
+      "status": "PASS"
+    },
+    {
+      "ledger": "art/maps/luan-vo-dai/SHA256SUMS",
+      "entries": 77,
+      "status": "PASS"
+    },
+    {
+      "ledger": "art/maps/suong-hoa-nguyen/SHA256SUMS",
+      "entries": 98,
+      "status": "PASS"
+    },
+    {
+      "ledger": "art/maps/thanh-truc-vien/SHA256SUMS",
+      "entries": 134,
+      "status": "PASS"
+    },
+    {
+      "ledger": "art/maps/truc-anh-lam/SHA256SUMS",
+      "entries": 139,
+      "status": "PASS"
+    },
+    {
+      "ledger": "art/maps/van-khe-thon/SHA256SUMS",
+      "entries": 177,
+      "status": "PASS"
+    },
+    {
+      "ledger": "art/maps/xich-nham-coc/SHA256SUMS",
+      "entries": 86,
+      "status": "PASS"
+    },
+    {
+      "ledger": "art/maps/xich-nham-coc-approved-v2/SHA256SUMS",
+      "entries": 113,
+      "status": "PASS"
+    }
+  ],
+  "guidMeta": {
+    "tool": "check_unity_project",
+    "schema": 1,
+    "root": "/Users/mac/Documents/STUDENT/GameUnity/rpg-online/apps/client-unity",
+    "files_checked": 3425,
+    "error_count": 0,
+    "warning_count": 0,
+    "errors": [],
+    "warnings": [],
+    "truncated": false
+  },
+  "lfsFsck": "PASS existing repository objects; new PNGs use existing LFS attributes, no stage",
+  "repositoryGuard": "PASS --all indexed files plus separate untracked extension/size/LFS audit",
+  "fixtures": {
+    "runtimeOnly": true,
+    "sceneContainsFixture": false,
+    "eligibilityKitAndMaterialFixtureForGate": true,
+    "nativeQuestDropChanceUnchanged": true,
+    "noOnlineProgressionClaim": true
+  },
+  "rawEvidenceDirectory": "/tmp/huyen-lo-map06-integration",
+  "stageCommitPush": false,
+  "rawResultSha256": {
+    "full-play-result.json": "fe1fc64d5b38fb2bb7d2b556512576c7becc37017f10662b340bfbf22a1cca92",
+    "edit-result.json": "98fd76767052916bab6088c9a8e038bc3709750d3088608723c7049bf02d74e0",
+    "gameplay-parity.json": "ab6410f67b7fa8ae3602801307edc72898e18421e12f6c7d805f6f261d83a398",
+    "gameplay-preservation.json": "a7f4ccc1963f5eb855eff135fea496bcfa8bbf56e97009dfd6cb827a9d44500a",
+    "rebuild.json": "431db6c1d2b13823156b2f453b8e0957e279d11141aa19a19a482f61b8ef84fd",
+    "preservation.json": "319bb6f6a02f4660b21659ec3c88ce953acdd1acd794290751816ab413db145e"
+  },
+  "handoff": {
+    "playing": true,
+    "paused": false,
+    "timeScale": 1.0,
+    "scene": "Assets/Gameplay/Scenes/CombatArena.unity",
+    "zone": "mock_xichnhamcoc",
+    "level": 16,
+    "grounded": true,
+    "inputEnabled": true,
+    "focused": true,
+    "mapEnabled": true,
+    "moveCacheCorrect": true,
+    "gateBypass": false,
+    "invulnerable": false,
+    "errors": 0,
+    "warnings": 0,
+    "logs": 0,
+    "fontGuard": false,
+    "runtimeOnlyFixture": true,
+    "q11Active": true,
+    "materialGrant": false,
+    "blockingModal": false,
+    "colliderOverlay": false,
+    "screenshot": "gameplay-hud-review.png"
+  },
+  "documentationLinks": {
+    "checked": 765,
+    "brokenAnchors": 0,
+    "missingFiles": 0
+  },
+  "userGameplayApproval": {
+    "reviewer": "Người dùng",
+    "date": "2026-12-11",
+    "scope": "Exact Map06 gameplay reviewed and approved; checkpoint commit/push authorized"
+  },
+  "checkpoint": {
+    "state": "LOCAL_VALIDATION_PASS_READY_FOR_COMMIT",
+    "baseRevision": "f5050d06c2fb0d0bfa5f1dd1ddad333c6de981d9",
+    "branch": "Son-world-maps",
+    "fullRunReused": true,
+    "noBehaviorChangeAfterFull": true,
+    "ci": "VERIFY_AFTER_PUSH",
+    "preserveFontsAndLock": true,
+    "freshEditMode": {
+      "jobId": "8df3900c2fa746c79677075de5e4788f",
+      "total": 11,
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "durationSeconds": 13.7150915,
+      "resultState": "Passed"
+    },
+    "freshPythonRegression": {
+      "passed": 23,
+      "failed": 0,
+      "durationSeconds": 93.819
+    },
+    "nativePixelParity": {
+      "status": "PASS",
+      "role": "actual saved CombatArena Map06 environment after checkpoint metadata/rebuild; actor/UI excluded",
+      "differentRgbaPixels": 0,
+      "width": 18432,
+      "height": 3744,
+      "rgbaSha256": "f8c954c05e3bd9965bf53c0e1f7e0ad7dbebfcc11bb10672941fecb7af0ae9c8"
+    },
+    "rebuild": {
+      "method": "Real BambooProbeArenaAuthoring.Build across all zones; compare bounds,colliders,tile cells,roster and spatial values; restore saved integrated scene bytes afterward to preserve object fileIDs",
+      "zones": [
+        {
+          "zoneId": "zone_sandbox",
+          "sameGeometryAndMobSpatial": true
+        },
+        {
+          "zoneId": "mock_vankhe",
+          "sameGeometryAndMobSpatial": true
+        },
+        {
+          "zoneId": "mock_thanhtrucvien",
+          "sameGeometryAndMobSpatial": true
+        },
+        {
+          "zoneId": "mock_luanvodai",
+          "sameGeometryAndMobSpatial": true
+        },
+        {
+          "zoneId": "mock_suonghoa",
+          "sameGeometryAndMobSpatial": true
+        },
+        {
+          "zoneId": "mock_trucanhlam",
+          "sameGeometryAndMobSpatial": true
+        },
+        {
+          "zoneId": "mock_bachvannhai",
+          "sameGeometryAndMobSpatial": true
+        },
+        {
+          "zoneId": "mock_xichnhamcoc",
+          "sameGeometryAndMobSpatial": true
+        },
+        {
+          "zoneId": "mock_coancamdia",
+          "sameGeometryAndMobSpatial": true
+        }
+      ]
+    },
+    "canonicalChecksums": {
+      "ledgers": 10,
+      "entries": 1268,
+      "status": "PASS"
+    },
+    "guidMeta": {
+      "tool": "check_unity_project",
+      "schema": 1,
+      "root": "/Users/mac/Documents/STUDENT/GameUnity/rpg-online/apps/client-unity",
+      "files_checked": 3425,
+      "error_count": 0,
+      "warning_count": 0,
+      "errors": [],
+      "warnings": [],
+      "truncated": false
+    },
+    "editor": {
+      "project": "/Users/mac/Documents/STUDENT/GameUnity/rpg-online/apps/client-unity/Assets",
+      "scene": "Assets/Gameplay/Scenes/CombatArena.unity",
+      "dirty": false,
+      "playing": false,
+      "compiling": false,
+      "errors": 0,
+      "warnings": 1,
+      "logs": 5
+    },
+    "exactStagedFileCount": 206,
+    "protectedFontAndLockExcluded": true,
+    "testedUnityScopeSha256": "b49685f79735aafc8522823aed7d1e3ef89eafbdc095be1aba07c30f448dda35",
+    "cleanSnapshot": {
+      "files": 6735,
+      "lfsHydrated": 3340,
+      "bytes": 1187145074,
+      "pythonRegressionPassed": 23,
+      "toolingPassed": 7,
+      "guidErrors": 0,
+      "guidWarnings": 113,
+      "limitation": "No Library/PackageCache in materialized index; imported project has0/0 GUID issues; snapshot static checks do not prove runtime."
+    },
+    "warning": "Unity AI Account API timeout; no gameplay/compile errors"
+  }
+}

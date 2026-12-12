@@ -1,0 +1,696 @@
+{
+  "status": "REVIEW_PENDING",
+  "source": "inputs/map04-existing-roster.json",
+  "counts": {
+    "arena-178": 4,
+    "arena-131": 10,
+    "arena-134": 10
+  },
+  "mobs": [
+    {
+      "slot": 0,
+      "definition": "arena-131",
+      "level": 8,
+      "legacySpawnGroup": "TAL_GiapThuWestEntry",
+      "flying": false,
+      "surface": "OV_A_top_6",
+      "feetPx": [
+        5052,
+        1656
+      ],
+      "local": [
+        52.625,
+        9.75
+      ],
+      "walkLocal": [
+        49.5,
+        62.0
+      ],
+      "patrolLocal": [
+        51.425,
+        52.875
+      ],
+      "proposal": "REVIEW_ONLY; no production binding",
+      "aiPolicy": "Original ground AI: continuous same-Y support; no navigation across step"
+    },
+    {
+      "slot": 1,
+      "definition": "arena-131",
+      "level": 8,
+      "legacySpawnGroup": "TAL_GiapThuWestEntry",
+      "flying": false,
+      "surface": "OV_A_top_6",
+      "feetPx": [
+        5652,
+        1656
+      ],
+      "local": [
+        58.875,
+        9.75
+      ],
+      "walkLocal": [
+        49.5,
+        62.0
+      ],
+      "patrolLocal": [
+        58.62499999999999,
+        60.074999999999996
+      ],
+      "proposal": "REVIEW_ONLY; no production binding",
+      "aiPolicy": "Original ground AI: continuous same-Y support; no navigation across step"
+    },
+    {
+      "slot": 2,
+      "definition": "arena-134",
+      "level": 10,
+      "legacySpawnGroup": "TAL_OngCanopyLow",
+      "flying": true,
+      "surface": "BR_A_0",
+      "feetPx": [
+        5376,
+        1512
+      ],
+      "local": [
+        56.0,
+        11.25
+      ],
+      "walkLocal": [
+        52,
+        60
+      ],
+      "patrolLocal": [
+        55.45,
+        56.55
+      ],
+      "proposal": "REVIEW_ONLY; no production binding",
+      "aiPolicy": "Original flying AI: bounded home/hover/dive/return"
+    },
+    {
+      "slot": 3,
+      "definition": "arena-134",
+      "level": 10,
+      "legacySpawnGroup": "TAL_OngCanopyMid",
+      "flying": true,
+      "surface": "OV_B_top_4",
+      "feetPx": [
+        9504,
+        1656
+      ],
+      "local": [
+        99.0,
+        9.75
+      ],
+      "walkLocal": [
+        96.5,
+        106.5
+      ],
+      "patrolLocal": [
+        98.85000000000001,
+        99.25
+      ],
+      "proposal": "REVIEW_ONLY; no production binding",
+      "aiPolicy": "Original flying AI: bounded home/hover/dive/return"
+    },
+    {
+      "slot": 4,
+      "definition": "arena-134",
+      "level": 10,
+      "legacySpawnGroup": "TAL_OngCanopyMid",
+      "flying": true,
+      "surface": "OV_B_top_4",
+      "feetPx": [
+        9984,
+        1656
+      ],
+      "local": [
+        104.0,
+        9.75
+      ],
+      "walkLocal": [
+        96.5,
+        106.5
+      ],
+      "patrolLocal": [
+        103.75,
+        104.14999999999999
+      ],
+      "proposal": "REVIEW_ONLY; no production binding",
+      "aiPolicy": "Original flying AI: bounded home/hover/dive/return"
+    },
+    {
+      "slot": 5,
+      "definition": "arena-134",
+      "level": 10,
+      "legacySpawnGroup": "TAL_OngCanopyHigh",
+      "flying": true,
+      "surface": "BR_B_1",
+      "feetPx": [
+        10872,
+        1368
+      ],
+      "local": [
+        113.25,
+        12.75
+      ],
+      "walkLocal": [
+        111,
+        120
+      ],
+      "patrolLocal": [
+        112.8,
+        113.5
+      ],
+      "proposal": "REVIEW_ONLY; no production binding",
+      "aiPolicy": "Original flying AI: bounded home/hover/dive/return"
+    },
+    {
+      "slot": 6,
+      "definition": "arena-134",
+      "level": 10,
+      "legacySpawnGroup": "TAL_OngCanopyHigh",
+      "flying": true,
+      "surface": "BR_B_1",
+      "feetPx": [
+        11304,
+        1368
+      ],
+      "local": [
+        117.75,
+        12.75
+      ],
+      "walkLocal": [
+        111,
+        120
+      ],
+      "patrolLocal": [
+        117.50000000000001,
+        118.2
+      ],
+      "proposal": "REVIEW_ONLY; no production binding",
+      "aiPolicy": "Original flying AI: bounded home/hover/dive/return"
+    },
+    {
+      "slot": 7,
+      "definition": "arena-134",
+      "level": 10,
+      "legacySpawnGroup": "TAL_OngUpperCanopy",
+      "flying": true,
+      "surface": "OV_C_top_4",
+      "feetPx": [
+        15696,
+        1584
+      ],
+      "local": [
+        163.5,
+        10.5
+      ],
+      "walkLocal": [
+        161,
+        171
+      ],
+      "patrolLocal": [
+        162.70000000000002,
+        163.75
+      ],
+      "proposal": "REVIEW_ONLY; no production binding",
+      "aiPolicy": "Original flying AI: bounded home/hover/dive/return"
+    },
+    {
+      "slot": 8,
+      "definition": "arena-134",
+      "level": 10,
+      "legacySpawnGroup": "TAL_OngUpperCanopy",
+      "flying": true,
+      "surface": "OV_C_top_4",
+      "feetPx": [
+        16176,
+        1584
+      ],
+      "local": [
+        168.5,
+        10.5
+      ],
+      "walkLocal": [
+        161,
+        171
+      ],
+      "patrolLocal": [
+        168.25,
+        169.3000011
+      ],
+      "proposal": "REVIEW_ONLY; no production binding",
+      "aiPolicy": "Original flying AI: bounded home/hover/dive/return"
+    },
+    {
+      "slot": 9,
+      "definition": "arena-131",
+      "level": 8,
+      "legacySpawnGroup": "TAL_GiapThuMidBranch",
+      "flying": false,
+      "surface": "GROUND_07",
+      "feetPx": [
+        6528,
+        2016
+      ],
+      "local": [
+        68.0,
+        6.0
+      ],
+      "walkLocal": [
+        65,
+        77
+      ],
+      "patrolLocal": [
+        67.25,
+        68.25
+      ],
+      "proposal": "REVIEW_ONLY; no production binding",
+      "aiPolicy": "Original ground AI: continuous same-Y support; no navigation across step"
+    },
+    {
+      "slot": 10,
+      "definition": "arena-131",
+      "level": 8,
+      "legacySpawnGroup": "TAL_GiapThuMidBranch",
+      "flying": false,
+      "surface": "GROUND_07",
+      "feetPx": [
+        7104,
+        2016
+      ],
+      "local": [
+        74.0,
+        6.0
+      ],
+      "walkLocal": [
+        65,
+        77
+      ],
+      "patrolLocal": [
+        73.75,
+        74.75
+      ],
+      "proposal": "REVIEW_ONLY; no production binding",
+      "aiPolicy": "Original ground AI: continuous same-Y support; no navigation across step"
+    },
+    {
+      "slot": 11,
+      "definition": "arena-178",
+      "level": 4,
+      "legacySpawnGroup": "TAL_SoiMidWest",
+      "flying": false,
+      "surface": "GROUND_02",
+      "feetPx": [
+        1956,
+        2376
+      ],
+      "local": [
+        20.375,
+        2.25
+      ],
+      "walkLocal": [
+        18,
+        37
+      ],
+      "patrolLocal": [
+        18,
+        20.625000000000004
+      ],
+      "proposal": "REVIEW_ONLY; no production binding",
+      "aiPolicy": "Original ground AI: continuous same-Y support; no navigation across step"
+    },
+    {
+      "slot": 12,
+      "definition": "arena-178",
+      "level": 4,
+      "legacySpawnGroup": "TAL_SoiMidWest",
+      "flying": false,
+      "surface": "GROUND_02",
+      "feetPx": [
+        2412,
+        2376
+      ],
+      "local": [
+        25.125,
+        2.25
+      ],
+      "walkLocal": [
+        18,
+        37
+      ],
+      "patrolLocal": [
+        24.875,
+        25.375
+      ],
+      "proposal": "REVIEW_ONLY; no production binding",
+      "aiPolicy": "Original ground AI: continuous same-Y support; no navigation across step"
+    },
+    {
+      "slot": 13,
+      "definition": "arena-178",
+      "level": 4,
+      "legacySpawnGroup": "TAL_SoiMidWest",
+      "flying": false,
+      "surface": "GROUND_02",
+      "feetPx": [
+        2868,
+        2376
+      ],
+      "local": [
+        29.875,
+        2.25
+      ],
+      "walkLocal": [
+        18,
+        37
+      ],
+      "patrolLocal": [
+        29.625,
+        30.125000000000007
+      ],
+      "proposal": "REVIEW_ONLY; no production binding",
+      "aiPolicy": "Original ground AI: continuous same-Y support; no navigation across step"
+    },
+    {
+      "slot": 14,
+      "definition": "arena-178",
+      "level": 4,
+      "legacySpawnGroup": "TAL_SoiMidWest",
+      "flying": false,
+      "surface": "GROUND_02",
+      "feetPx": [
+        3324,
+        2376
+      ],
+      "local": [
+        34.625,
+        2.25
+      ],
+      "walkLocal": [
+        18,
+        37
+      ],
+      "patrolLocal": [
+        34.375,
+        37
+      ],
+      "proposal": "REVIEW_ONLY; no production binding",
+      "aiPolicy": "Original ground AI: continuous same-Y support; no navigation across step"
+    },
+    {
+      "slot": 15,
+      "definition": "arena-131",
+      "level": 8,
+      "legacySpawnGroup": "TAL_GiapThuMidBridge",
+      "flying": false,
+      "surface": "GROUND_17",
+      "feetPx": [
+        11532,
+        1872
+      ],
+      "local": [
+        120.125,
+        7.5
+      ],
+      "walkLocal": [
+        118.5,
+        128.25
+      ],
+      "patrolLocal": [
+        118.5,
+        120.375
+      ],
+      "proposal": "REVIEW_ONLY; no production binding",
+      "aiPolicy": "Original ground AI: continuous same-Y support; no navigation across step"
+    },
+    {
+      "slot": 16,
+      "definition": "arena-131",
+      "level": 8,
+      "legacySpawnGroup": "TAL_GiapThuMidBridge",
+      "flying": false,
+      "surface": "GROUND_17",
+      "feetPx": [
+        11844,
+        1872
+      ],
+      "local": [
+        123.375,
+        7.5
+      ],
+      "walkLocal": [
+        118.5,
+        128.25
+      ],
+      "patrolLocal": [
+        123.125,
+        123.625
+      ],
+      "proposal": "REVIEW_ONLY; no production binding",
+      "aiPolicy": "Original ground AI: continuous same-Y support; no navigation across step"
+    },
+    {
+      "slot": 17,
+      "definition": "arena-131",
+      "level": 8,
+      "legacySpawnGroup": "TAL_GiapThuMidBridge",
+      "flying": false,
+      "surface": "GROUND_17",
+      "feetPx": [
+        12156,
+        1872
+      ],
+      "local": [
+        126.625,
+        7.5
+      ],
+      "walkLocal": [
+        118.5,
+        128.25
+      ],
+      "patrolLocal": [
+        126.37499999999999,
+        128.25
+      ],
+      "proposal": "REVIEW_ONLY; no production binding",
+      "aiPolicy": "Original ground AI: continuous same-Y support; no navigation across step"
+    },
+    {
+      "slot": 18,
+      "definition": "arena-131",
+      "level": 8,
+      "legacySpawnGroup": "TAL_GiapThuBoardwalk",
+      "flying": false,
+      "surface": "GROUND_22",
+      "feetPx": [
+        14784,
+        2088
+      ],
+      "local": [
+        154.0,
+        5.25
+      ],
+      "walkLocal": [
+        151,
+        169
+      ],
+      "patrolLocal": [
+        151,
+        154.25
+      ],
+      "proposal": "REVIEW_ONLY; no production binding",
+      "aiPolicy": "Original ground AI: continuous same-Y support; no navigation across step"
+    },
+    {
+      "slot": 19,
+      "definition": "arena-131",
+      "level": 8,
+      "legacySpawnGroup": "TAL_GiapThuBoardwalk",
+      "flying": false,
+      "surface": "GROUND_22",
+      "feetPx": [
+        15360,
+        2088
+      ],
+      "local": [
+        160.0,
+        5.25
+      ],
+      "walkLocal": [
+        151,
+        169
+      ],
+      "patrolLocal": [
+        159.75,
+        160.25
+      ],
+      "proposal": "REVIEW_ONLY; no production binding",
+      "aiPolicy": "Original ground AI: continuous same-Y support; no navigation across step"
+    },
+    {
+      "slot": 20,
+      "definition": "arena-131",
+      "level": 8,
+      "legacySpawnGroup": "TAL_GiapThuBoardwalk",
+      "flying": false,
+      "surface": "GROUND_22",
+      "feetPx": [
+        15936,
+        2088
+      ],
+      "local": [
+        166.0,
+        5.25
+      ],
+      "walkLocal": [
+        151,
+        169
+      ],
+      "patrolLocal": [
+        165.75,
+        169
+      ],
+      "proposal": "REVIEW_ONLY; no production binding",
+      "aiPolicy": "Original ground AI: continuous same-Y support; no navigation across step"
+    },
+    {
+      "slot": 21,
+      "definition": "arena-134",
+      "level": 10,
+      "legacySpawnGroup": "TAL_OngEastClearing",
+      "flying": true,
+      "surface": "BR_C_2",
+      "feetPx": [
+        17680,
+        1152
+      ],
+      "local": [
+        184.16666666666666,
+        15.0
+      ],
+      "walkLocal": [
+        183,
+        190
+      ],
+      "patrolLocal": [
+        183,
+        184.41666666666666
+      ],
+      "proposal": "REVIEW_ONLY; no production binding",
+      "aiPolicy": "Original flying AI: bounded home/hover/dive/return"
+    },
+    {
+      "slot": 22,
+      "definition": "arena-134",
+      "level": 10,
+      "legacySpawnGroup": "TAL_OngEastClearing",
+      "flying": true,
+      "surface": "BR_C_2",
+      "feetPx": [
+        17904,
+        1152
+      ],
+      "local": [
+        186.5,
+        15.0
+      ],
+      "walkLocal": [
+        183,
+        190
+      ],
+      "patrolLocal": [
+        186.25,
+        186.75
+      ],
+      "proposal": "REVIEW_ONLY; no production binding",
+      "aiPolicy": "Original flying AI: bounded home/hover/dive/return"
+    },
+    {
+      "slot": 23,
+      "definition": "arena-134",
+      "level": 10,
+      "legacySpawnGroup": "TAL_OngEastClearing",
+      "flying": true,
+      "surface": "BR_C_2",
+      "feetPx": [
+        18128,
+        1152
+      ],
+      "local": [
+        188.83333333333334,
+        15.0
+      ],
+      "walkLocal": [
+        183,
+        190
+      ],
+      "patrolLocal": [
+        188.58333333333334,
+        190
+      ],
+      "proposal": "REVIEW_ONLY; no production binding",
+      "aiPolicy": "Original flying AI: bounded home/hover/dive/return"
+    }
+  ],
+  "props": [
+    {
+      "id": "SealPlacement_1",
+      "kind": "QuestProp",
+      "requiredLevel": 15,
+      "requiredQuestId": "Q11",
+      "surface": "OV_B_top_4",
+      "feetPx": [
+        10080,
+        1656
+      ],
+      "local": [
+        105,
+        9.75
+      ],
+      "meaning": "Real Q11 restoration point; artwork TA4_BrokenSeal/Q8 remains decor",
+      "productionApplied": false
+    }
+  ],
+  "safeAnchor": {
+    "id": "anchor_tal",
+    "feetPx": [
+      288,
+      2232
+    ]
+  },
+  "exits": [
+    {
+      "id": "to_meadow",
+      "kind": "EdgeExit",
+      "target": "suong-hoa-nguyen",
+      "target_display": "Sương Hoa Nguyên",
+      "trigger_rect_px": [
+        0,
+        2088,
+        72,
+        144
+      ],
+      "gate": null
+    },
+    {
+      "id": "to_cliffs",
+      "kind": "EdgeExit",
+      "target": "bach-van-nhai",
+      "target_display": "Bạch Vân Nhai",
+      "trigger_rect_px": [
+        20088,
+        1440,
+        72,
+        144
+      ],
+      "gate": {
+        "quest": "Q8Completed"
+      }
+    }
+  ],
+  "limitations": [
+    "Airborne slots must be validated with real AI during later binding; no claim from empty review.",
+    "Ground patrol intervals have native support but not a production chase test.",
+    "Quest marker is proposed placement only; Q11 policy remains unchanged."
+  ]
+}

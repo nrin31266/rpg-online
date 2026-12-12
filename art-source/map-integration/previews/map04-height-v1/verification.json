@@ -1,0 +1,181 @@
+{
+  "status": "REVIEW_PENDING",
+  "date": "2026-12-08",
+  "editor": "6000.5.9f1",
+  "map03Checkpoint": "e5171707fe89013561d0df2a86b685338e8a4831",
+  "map03Ci": {
+    "ubuntu": "PASS",
+    "windows": "PASS",
+    "url": "https://github.com/nrin31266/rpg-online/actions/runs/48010008897"
+  },
+  "sourceApprovedVersion": "truc-anh-lam-approved-v1",
+  "sourceApprovalUnchanged": true,
+  "preview": "map04-height-v1",
+  "python": {
+    "passed": 5,
+    "failed": 0,
+    "seconds": 117.343
+  },
+  "editMode": {
+    "passed": 2,
+    "failed": 0,
+    "seconds": 7.3009683
+  },
+  "playMode": {
+    "uniquePassed": 9,
+    "firstNinePassed": 6,
+    "firstNineFailed": 3,
+    "targetedRetryPassed": 3,
+    "targetedRetryFailed": 0,
+    "note": "Route waypoint consumers corrected; no movement/collider/art changes; not a single9/9 job."
+  },
+  "nativeParity": {
+    "status": "PASS",
+    "frames": 16,
+    "differentPixels": 0,
+    "records": [
+      {
+        "variant": "approved",
+        "role": "reference",
+        "phase": 0,
+        "differentPixels": 0,
+        "rgbaSha256": "e736b763882ab7e3b9db57df262096bcfb5dbdacf49a883caf4660bfb98bf428"
+      },
+      {
+        "variant": "approved",
+        "role": "reference",
+        "phase": 1,
+        "differentPixels": 0,
+        "rgbaSha256": "c9868918eeb9f0ce1e5df23b56bec0639ff097d5a52b4d12e3c5643dfe4c30ee"
+      },
+      {
+        "variant": "approved",
+        "role": "reference",
+        "phase": 2,
+        "differentPixels": 0,
+        "rgbaSha256": "4a1dee5a6cce60058f2223577617f781d2a9d02e0dc4e952e66cdae40c5427de"
+      },
+      {
+        "variant": "approved",
+        "role": "reference",
+        "phase": 3,
+        "differentPixels": 0,
+        "rgbaSha256": "e7d238ed8e5fe0dc16ea05d3390786762c245e108551719856a63f08bf891e81"
+      },
+      {
+        "variant": "approved",
+        "role": "environment",
+        "phase": 0,
+        "differentPixels": 0,
+        "rgbaSha256": "f037466ccc9ff0f4d9a321982160b974d79554460e443d313438f9b8fecf8d3e"
+      },
+      {
+        "variant": "approved",
+        "role": "environment",
+        "phase": 1,
+        "differentPixels": 0,
+        "rgbaSha256": "2aff1055b3483ebc866fdd200e0727f73d12ba570174e35a712c9e2cd2731567"
+      },
+      {
+        "variant": "approved",
+        "role": "environment",
+        "phase": 2,
+        "differentPixels": 0,
+        "rgbaSha256": "864c2dbeca203a2cfb0848b902bfbbdd4589acbf164a6bf42bf07889ad5755e2"
+      },
+      {
+        "variant": "approved",
+        "role": "environment",
+        "phase": 3,
+        "differentPixels": 0,
+        "rgbaSha256": "1802ee73fac86062d2fb8bff4c6e4f82f9edc049284a80c177d1c3b953092c54"
+      },
+      {
+        "variant": "height",
+        "role": "reference",
+        "phase": 0,
+        "differentPixels": 0,
+        "rgbaSha256": "dd7075a44ef5038b0c5fd826a4bbe3fe0c6be7dfb5d1ea0d92ce693c385e7aca"
+      },
+      {
+        "variant": "height",
+        "role": "reference",
+        "phase": 1,
+        "differentPixels": 0,
+        "rgbaSha256": "76e567c5a9efba604cb5fa80f1b90dc4aeee1ce88af6d14f9469e7eac834fd8b"
+      },
+      {
+        "variant": "height",
+        "role": "reference",
+        "phase": 2,
+        "differentPixels": 0,
+        "rgbaSha256": "adcfdbfe98511398125c64e8790da0b894eaf8be2c5126f493db1c2a94e35c6e"
+      },
+      {
+        "variant": "height",
+        "role": "reference",
+        "phase": 3,
+        "differentPixels": 0,
+        "rgbaSha256": "af9d2c841045e476826b307fac6601e4019a69d988891530ee0f3312c1f5555f"
+      },
+      {
+        "variant": "height",
+        "role": "environment",
+        "phase": 0,
+        "differentPixels": 0,
+        "rgbaSha256": "0a3cda046cf6188408abc47a5f028cd33baa0f9d21dec770d7ed8e8458c99149"
+      },
+      {
+        "variant": "height",
+        "role": "environment",
+        "phase": 1,
+        "differentPixels": 0,
+        "rgbaSha256": "368550bb31847e7d08613d6b10a80115a0261a2d548ed0eacf23f9290172576a"
+      },
+      {
+        "variant": "height",
+        "role": "environment",
+        "phase": 2,
+        "differentPixels": 0,
+        "rgbaSha256": "b9cce50e9e1ba048c5433399db43614cc3640b6628ad1cbb86ec244ff55eb4a7"
+      },
+      {
+        "variant": "height",
+        "role": "environment",
+        "phase": 3,
+        "differentPixels": 0,
+        "rgbaSha256": "a9dca8ef286be91c26ce67b7dd2ced88725f88903a65d1eed4373a68fee54739"
+      }
+    ]
+  },
+  "counters": {
+    "mapId": "mock_trucanhlam",
+    "placements": 6717,
+    "importedSprites": 92,
+    "gameObjects": 492,
+    "tilemaps": 111,
+    "spriteRenderers": 380,
+    "colliders": 0,
+    "importedPngBytes": 1095994,
+    "rawTextureBytes": 214676356,
+    "profilerTextureBytes": 428660530,
+    "buildMilliseconds": 0.0
+  },
+  "manualInput": {
+    "answer": "Hoạt động tốt",
+    "scope": "Arrow movement, jump short/hold, F5, focus return after rebuild/reload/restart",
+    "approvedArtwork": false
+  },
+  "preservation": {
+    "files": 1983,
+    "changed": 0,
+    "canonicalChecksums": 953
+  },
+  "limitations": [
+    "Review only; NSO135 unchanged in CombatArena.",
+    "24 actor and Q11 placement remain proposals, no production AI/combat testing.",
+    "Source wood DropThrough is recorded but unsupported by current review physics.",
+    "Two generic actor-clearance warnings retained; species sprite height was checked separately.",
+    "Editor counter samples do not prove production FPS."
+  ]
+}

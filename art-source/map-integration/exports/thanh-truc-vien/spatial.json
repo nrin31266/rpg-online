@@ -1,0 +1,199 @@
+{
+  "schema": "huyen-lo-map-spatial-v1",
+  "mapId": "mock_thanhtrucvien",
+  "artworkVersion": "thanh-truc-vien-approved-v2",
+  "status": "LOCAL_COMBATARENA_REVIEW_PENDING",
+  "npcs": [
+    {
+      "id": "PhongDu",
+      "name": "Phong Du",
+      "local": [
+        49.875,
+        9.0
+      ],
+      "feetPx": [
+        4788,
+        1152
+      ],
+      "surface": "HV_HALL_OVERLAP_TOP_2"
+    },
+    {
+      "id": "DiepLam",
+      "name": "Diệp Lam",
+      "local": [
+        57.375,
+        9.0
+      ],
+      "feetPx": [
+        5508,
+        1152
+      ],
+      "surface": "HV_HALL_OVERLAP_TOP_2"
+    }
+  ],
+  "mobs": [
+    {
+      "slot": 0,
+      "marker": "HV_Dummy_01",
+      "placementGroup": "HV_DummyYard",
+      "surface": "HV_GROUND_04",
+      "local": [
+        28.875,
+        6.0
+      ],
+      "walkLocal": [
+        25.825,
+        43.175
+      ],
+      "expectedDefinitionId": "arena-0",
+      "expectedLevel": 1,
+      "legacySpawnGroup": "HV_TrainingEastYard",
+      "feetPx": [
+        2772,
+        1440
+      ]
+    },
+    {
+      "slot": 1,
+      "marker": "HV_Dummy_02",
+      "placementGroup": "HV_DummyYard",
+      "surface": "HV_GROUND_04",
+      "local": [
+        34.5,
+        6.0
+      ],
+      "walkLocal": [
+        25.825,
+        43.175
+      ],
+      "expectedDefinitionId": "arena-0",
+      "expectedLevel": 1,
+      "legacySpawnGroup": "HV_TrainingEastYard",
+      "feetPx": [
+        3312,
+        1440
+      ]
+    },
+    {
+      "slot": 2,
+      "marker": "HV_Dummy_03",
+      "placementGroup": "HV_DummyYard",
+      "surface": "HV_GROUND_04",
+      "local": [
+        40.125,
+        6.0
+      ],
+      "walkLocal": [
+        25.825,
+        43.175
+      ],
+      "expectedDefinitionId": "arena-0",
+      "expectedLevel": 1,
+      "legacySpawnGroup": "HV_TrainingEastYard",
+      "feetPx": [
+        3852,
+        1440
+      ]
+    },
+    {
+      "slot": 3,
+      "marker": "HV_Dummy_04",
+      "placementGroup": "HV_DummyAux",
+      "surface": "HV_COURSE_OVERLAP_TOP_5",
+      "local": [
+        22.125,
+        6.75
+      ],
+      "walkLocal": [
+        21.325,
+        25.175
+      ],
+      "expectedDefinitionId": "arena-0",
+      "expectedLevel": 1,
+      "legacySpawnGroup": "HV_TrainingEastYard",
+      "feetPx": [
+        2124,
+        1368
+      ]
+    },
+    {
+      "slot": 4,
+      "marker": "HV_Dummy_05",
+      "placementGroup": "HV_DummyAux",
+      "surface": "HV_GROUND_04",
+      "local": [
+        47.25,
+        6.0
+      ],
+      "walkLocal": [
+        45.325,
+        61.175
+      ],
+      "expectedDefinitionId": "arena-0",
+      "expectedLevel": 1,
+      "legacySpawnGroup": "HV_TrainingEastYard",
+      "feetPx": [
+        4536,
+        1440
+      ]
+    }
+  ],
+  "props": [
+    {
+      "id": "HV_Q2_SupplyRack",
+      "kind": "QuestProp",
+      "local": [
+        12.375,
+        8.25
+      ],
+      "requiredLevel": 1,
+      "requiredQuestId": "Q2"
+    }
+  ],
+  "spawn": {
+    "id": "HV_EntrySpawn",
+    "local": [
+      68.625,
+      8.25
+    ]
+  },
+  "safeAnchor": {
+    "id": "anchor_ttv",
+    "local": [
+      69.375,
+      8.25
+    ],
+    "grantsSafeHeal": true
+  },
+  "exits": [
+    {
+      "id": "exit_ttv_to_vk",
+      "kind": "EdgeExit",
+      "zoneId": "mock_thanhtrucvien",
+      "local": [
+        71.625,
+        8.25
+      ],
+      "destinationZoneId": "mock_vankhe",
+      "destinationLocal": [
+        3.375,
+        5.25
+      ],
+      "returnId": "exit_vk_to_ttv",
+      "returnArrivalLocal": [
+        68.625,
+        8.25
+      ],
+      "requiredLevel": 1,
+      "requiredQuestId": "",
+      "interactRange": 2.0
+    }
+  ],
+  "sourceLocks": {
+    "art/maps/thanh-truc-vien/layout.json": "7a7e6dc842e2fcf18141de147aaefb75f4ec0dd84eb5264f45f5cf5473ee568f",
+    "art/maps/thanh-truc-vien/approval.json": "6ef2b48efec560c77e5aa0e6987209a6f105887ed335bee7c72acdfb739b59c2",
+    "art-source/maps/thanh_truc_vien.json": "1484420db4e7cb9c6eb1cf51cb5b42440d07c63c08152cb456360b226240d99b",
+    "art-source/map-integration/exports/van-khe-thon/spatial.json": "f7bd3df61413df588344851eb894f56265c0bffdf9f543415e25e4bd2ca26ce0",
+    "apps/client-unity/Assets/GameArt/Probes/CombatArena/Mob_0.asset": "14db6919b9359498c6f5b9ac98c6e7c2aa27df5e24bcdae0c243ceade9c6e2a0"
+  }
+}

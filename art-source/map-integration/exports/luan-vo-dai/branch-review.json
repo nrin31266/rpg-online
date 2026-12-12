@@ -1,0 +1,38 @@
+{
+  "main": "caf10fed54490d912fbe035853a4f5329a7c48b3",
+  "mergeBase": "caf10fed54490d912fbe035853a4f5329a7c48b3",
+  "preCheckpointHead": "31792f9c64c583f82c8bf872fad0cb34b75717ec",
+  "commitsBeforeCheckpoint": 12,
+  "commitsIncludingFinalCheckpoint": 13,
+  "mainOnlyCommits": 0,
+  "comparison": "Final staged tree compared to current main/merge-base; no self-referential commit SHA",
+  "files": 3392,
+  "categories": {
+    "artworkSourcesAndPackages": 865,
+    "generatedUnityEnvironment": 1458,
+    "unityScenes": 16,
+    "scripts": 77,
+    "tests": 110,
+    "documentation": 64
+  },
+  "categoriesMayOverlap": true,
+  "sharedRuntimeFiles": [
+    "apps/client-unity/Assets/Gameplay/Runtime/Movement/BambooProbeCamera.cs",
+    "apps/client-unity/Assets/Gameplay/Runtime/Presentation/MapArtworkWaterSequence.cs",
+    "apps/client-unity/Assets/Gameplay/Runtime/Presentation/MapNpcSpatialReview.cs",
+    "apps/client-unity/Assets/Gameplay/Runtime/Presentation/MapPhysicsReviewRig.cs"
+  ],
+  "mainIsAncestor": true,
+  "conflictAssessment": "Current origin/main is an ancestor; no independent main commits to conflict at inspection. This is not a dry-run merge or future-conflict guarantee.",
+  "branchChangedLfs": {
+    "uniqueObjects": 985,
+    "payloadBytes": 135225773,
+    "scope": "Unique current-tree LFS payloads among changed paths; not all historical objects"
+  },
+  "finalCheckpointFiles": 139,
+  "remoteRefsBefore": [
+    "31792f9c64c583f82c8bf872fad0cb34b75717ec\trefs/heads/Son-world-maps",
+    "5aa90a21cb04e372df55ab9c69588d9e182d71ad\trefs/heads/Son-world-mobs",
+    "caf10fed54490d912fbe035853a4f5329a7c48b3\trefs/heads/main"
+  ]
+}

@@ -1,0 +1,597 @@
+{
+  "version": "truc-anh-lam-approved-v2",
+  "status": "APPROVED_ARTWORK",
+  "reviewer": "Người dùng",
+  "approved_date": "2026-12-08",
+  "approved_from": "map04-height-v1",
+  "dimensions_px": [
+    20160,
+    2592
+  ],
+  "ppu": 96,
+  "layout_sha256": "13a0cb5f75b69a84f87db62acd739c9ab515ea01079c3b4d61ef944b4d812b6c",
+  "scene_sha256": "2e883b263819960f8b7ea51fbb00806d408b17387a90abd257c277d74b10ddc6",
+  "panorama_sha256": "01bfbb160a75c3c6ab2035bb3877dc37effe6ae0d50fd3596f615649e363cb36",
+  "panorama_rgba_sha256": "dd7075a44ef5038b0c5fd826a4bbe3fe0c6be7dfb5d1ea0d92ce693c385e7aca",
+  "artwork_records": {
+    "cliff_wall": {
+      "path": "art/maps/truc-anh-lam/sprites/cliff_wall.png",
+      "sha256": "ace049199fcadd9bdb92773d41b9259426c1029d1be911aa2cd5019d5dff232b",
+      "size_px": [
+        864,
+        720
+      ],
+      "anchor_px": [
+        432,
+        720
+      ],
+      "bbox_px": [
+        0,
+        27,
+        864,
+        720
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "cliff_bands": {
+      "path": "art/maps/truc-anh-lam/sprites/cliff_bands.png",
+      "sha256": "8b2a47b3748b447f631a9305aaace62f9ba86dd6e58c45b95896a04fd84ee63f",
+      "size_px": [
+        1008,
+        432
+      ],
+      "anchor_px": [
+        504,
+        432
+      ],
+      "bbox_px": [
+        6,
+        27,
+        999,
+        423
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "rock_face": {
+      "path": "art/maps/truc-anh-lam/sprites/rock_face.png",
+      "sha256": "5427e01bb5baef66dc5c2e5b658e8075a9a9c4fc2da9799353b0d068fe2dee1f",
+      "size_px": [
+        864,
+        432
+      ],
+      "anchor_px": [
+        432,
+        432
+      ],
+      "bbox_px": [
+        9,
+        33,
+        846,
+        396
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "moss_rocks": {
+      "path": "art/maps/truc-anh-lam/sprites/moss_rocks.png",
+      "sha256": "2c616cae14412983306ace902930683207305cd218782e57e186f268777742da",
+      "size_px": [
+        648,
+        360
+      ],
+      "anchor_px": [
+        324,
+        360
+      ],
+      "bbox_px": [
+        24,
+        78,
+        624,
+        360
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "moss_outcrop": {
+      "path": "art/maps/truc-anh-lam/sprites/moss_outcrop.png",
+      "sha256": "19ece78fc54124a46cc192b663da46d9a6c3b6320a891a3ee28bb1981d4357d8",
+      "size_px": [
+        720,
+        252
+      ],
+      "anchor_px": [
+        360,
+        252
+      ],
+      "bbox_px": [
+        18,
+        81,
+        699,
+        252
+      ],
+      "collision": "none; JSON proposal owns collision"
+    }
+  },
+  "rock_correction": {
+    "module_names": [
+      "cliff_wall",
+      "cliff_bands",
+      "rock_face",
+      "moss_rocks",
+      "moss_outcrop"
+    ],
+    "placements": [
+      {
+        "asset": "rock_face",
+        "xy_px": [
+          7632,
+          2184
+        ],
+        "placement_group": "material_placements",
+        "id": "RC01"
+      },
+      {
+        "asset": "cliff_wall",
+        "xy_px": [
+          4536,
+          1656
+        ],
+        "placement_group": "material_placements",
+        "id": "RC02"
+      },
+      {
+        "asset": "cliff_bands",
+        "xy_px": [
+          10368,
+          1728
+        ],
+        "placement_group": "material_placements",
+        "id": "RC03"
+      },
+      {
+        "asset": "cliff_wall",
+        "xy_px": [
+          11304,
+          1728
+        ],
+        "placement_group": "material_placements",
+        "id": "RC04"
+      },
+      {
+        "asset": "cliff_bands",
+        "xy_px": [
+          13968,
+          2088
+        ],
+        "placement_group": "material_placements",
+        "id": "RC05"
+      },
+      {
+        "asset": "cliff_wall",
+        "xy_px": [
+          14760,
+          1656
+        ],
+        "placement_group": "material_placements",
+        "id": "RC06"
+      },
+      {
+        "asset": "cliff_wall",
+        "xy_px": [
+          16488,
+          1656
+        ],
+        "placement_group": "material_placements",
+        "id": "RC07"
+      },
+      {
+        "asset": "cliff_bands",
+        "xy_px": [
+          17856,
+          1800
+        ],
+        "placement_group": "material_placements",
+        "id": "RC08"
+      },
+      {
+        "asset": "cliff_wall",
+        "xy_px": [
+          18864,
+          1752
+        ],
+        "placement_group": "material_placements",
+        "id": "RC09"
+      },
+      {
+        "asset": "moss_outcrop",
+        "xy_px": [
+          3096,
+          2124
+        ],
+        "group": "surface_props",
+        "feet_px": [
+          3456,
+          2376
+        ],
+        "placement_group": "placements",
+        "id": "RC10"
+      },
+      {
+        "asset": "moss_rocks",
+        "xy_px": [
+          5292,
+          1296
+        ],
+        "group": "surface_props",
+        "feet_px": [
+          5616,
+          1656
+        ],
+        "placement_group": "placements",
+        "id": "RC11"
+      },
+      {
+        "asset": "moss_outcrop",
+        "xy_px": [
+          5184,
+          1764
+        ],
+        "group": "surface_props",
+        "feet_px": [
+          5544,
+          2016
+        ],
+        "placement_group": "placements",
+        "id": "RC12"
+      },
+      {
+        "asset": "moss_outcrop",
+        "xy_px": [
+          9198,
+          1404
+        ],
+        "group": "surface_props",
+        "feet_px": [
+          9558,
+          1656
+        ],
+        "placement_group": "placements",
+        "id": "RC13"
+      },
+      {
+        "asset": "moss_outcrop",
+        "xy_px": [
+          11592,
+          1620
+        ],
+        "group": "surface_props",
+        "feet_px": [
+          11952,
+          1872
+        ],
+        "placement_group": "placements",
+        "id": "RC14"
+      },
+      {
+        "asset": "moss_rocks",
+        "xy_px": [
+          15372,
+          1728
+        ],
+        "group": "surface_props",
+        "feet_px": [
+          15696,
+          2088
+        ],
+        "placement_group": "placements",
+        "id": "RC15"
+      },
+      {
+        "asset": "moss_outcrop",
+        "xy_px": [
+          15864,
+          1332
+        ],
+        "group": "surface_props",
+        "feet_px": [
+          16224,
+          1584
+        ],
+        "placement_group": "placements",
+        "id": "RC16"
+      }
+    ],
+    "previous_application_audit": {
+      "changed_pixels": 3582500,
+      "outside_rock_pixels": 0,
+      "contact_adjustments": 0
+    },
+    "mass_sources": {
+      "cliff_wall": {
+        "path": "art-source/maps/truc-anh-lam/rock-mass/cliff_wall.png",
+        "sha256": "5d50501f4c371cc299bf4bcbc5877485e25ee2bb85c99af12811ba9192276c5b",
+        "provenance": "Exact angular Polish02 source master; required by accepted face-detail generator, not obsolete review fixture"
+      },
+      "cliff_bands": {
+        "path": "art-source/maps/truc-anh-lam/rock-mass/cliff_bands.png",
+        "sha256": "ec63e188d1768b5f9b6318a34de721bdb2805b425b9ceedd1edac22e494dde29",
+        "provenance": "Exact angular Polish02 source master; required by accepted face-detail generator, not obsolete review fixture"
+      },
+      "rock_face": {
+        "path": "art-source/maps/truc-anh-lam/rock-mass/rock_face.png",
+        "sha256": "b5c6ec9ba61c252670216575a15bee3780be407c61cc6cd0f3230d67d2a707a0",
+        "provenance": "Exact angular Polish02 source master; required by accepted face-detail generator, not obsolete review fixture"
+      },
+      "moss_rocks": {
+        "path": "art-source/maps/truc-anh-lam/rock-mass/moss_rocks.png",
+        "sha256": "7318f1addb9cb2f5809b76675ce69aff758887c49ff72b61e7861b4c37fcced0",
+        "provenance": "Exact angular Polish02 source master; required by accepted face-detail generator, not obsolete review fixture"
+      },
+      "moss_outcrop": {
+        "path": "art-source/maps/truc-anh-lam/rock-mass/moss_outcrop.png",
+        "sha256": "b803ad7470fc85eea2e8e9d2c2291a8fe94bfbd68371435cbd71c0857f8cddd9",
+        "provenance": "Exact angular Polish02 source master; required by accepted face-detail generator, not obsolete review fixture"
+      }
+    }
+  },
+  "raw_recipe_administration": "layout/scene status and polish_version remain frozen historical values to preserve exact source bytes. This approval and manifest own current artwork status. Collision/routes/runtime remain PROPOSAL/PENDING.",
+  "runtime": "LOCAL_COMBATARENA_REVIEW_PENDING",
+  "input_sha256": {
+    "art-source/maps/approved-inputs/player/heads/h01-idle.png": "7e3fe24f4077785b5fcd666eb22efd3a09d123ae12bc8450496a8f7f2a375ab4",
+    "art-source/maps/approved-inputs/player/vo-phuc/atlas.json": "3c89794d16488aad87645ace835af4512f652027ca4d03ad3c30d779801e50ec",
+    "art-source/maps/approved-inputs/player/vo-phuc/body-atlas.png": "80d31f2a8b4e897ac5023b8bbb4f83f770f553b11754dc7fdae798209379dc13",
+    "art-source/maps/thanh-truc-vien/renderer.py": "382585ab94347ebbf0ff39a7c410364359ee85f80491598a9c58dd6e90dba000",
+    "art-source/maps/truc-anh-lam/rock-mass/cliff_bands.png": "ec63e188d1768b5f9b6318a34de721bdb2805b425b9ceedd1edac22e494dde29",
+    "art-source/maps/truc-anh-lam/rock-mass/cliff_wall.png": "5d50501f4c371cc299bf4bcbc5877485e25ee2bb85c99af12811ba9192276c5b",
+    "art-source/maps/truc-anh-lam/rock-mass/moss_outcrop.png": "b803ad7470fc85eea2e8e9d2c2291a8fe94bfbd68371435cbd71c0857f8cddd9",
+    "art-source/maps/truc-anh-lam/rock-mass/moss_rocks.png": "7318f1addb9cb2f5809b76675ce69aff758887c49ff72b61e7861b4c37fcced0",
+    "art-source/maps/truc-anh-lam/rock-mass/rock_face.png": "b5c6ec9ba61c252670216575a15bee3780be407c61cc6cd0f3230d67d2a707a0",
+    "art-source/maps/van-khe-thon/draw.py": "1cedf157f40beebda6a88428e386945cbe80f5eb03eefa065fb7c500cde99029",
+    "art-source/maps/van-khe-thon/renderer.py": "b9b35771bc62f7451e756d81e99f97b615ed930f9689782477d8a31f6b7df8fc",
+    "art/maps/forest-bridge-stream-01/modules/deck/deck_left.png": "93580f22cd0b43955d80ebb88ff25c7e5501eacd5dd3294cd785248fe7a146d8",
+    "art/maps/forest-bridge-stream-01/modules/deck/deck_repeat.png": "b9f69cf978dc0199d14ba1fc98d22f765e34a98e8fd8c763df8551d4fe996a73",
+    "art/maps/forest-bridge-stream-01/modules/deck/deck_right.png": "7d03360b8ee6753f6f9e739a9ee33d225b3240d9b9334a1e8e48952be2f902be",
+    "art/maps/forest-bridge-stream-01/modules/railing_back/rail_repeat.png": "645339942b6f1521222987a25def2c40935ff056cb4f058f68a45a005554881f",
+    "art/maps/forest-bridge-stream-01/modules/supports/beam_repeat.png": "e59d13b45c326ff49c64528676b9ad6ce0c5b66d7dd56891f66c342812bc0ef2",
+    "art/maps/forest-bridge-stream-01/modules/supports/pier_foot.png": "4d08202925e0d9ae8413c368f52b60355e1d87e685515a56aa004963807cfb3c",
+    "art/maps/forest-bridge-stream-01/modules/supports/post_neck.png": "7b775fe6e36e516e3c659f4011e092cb642080af8f932f5a117d1999f5c8172a",
+    "art/maps/forest-bridge-stream-01/modules/supports/support_post.png": "3070e7db79ed95105cf32bb78082b802e56ecc258281b516ac81c60a3ce8238b",
+    "art/maps/forest-bridge-stream-01/modules/water/water_base.png": "8ced97e789b353600b397e4b36d626569af42724525c65999b352b5ec87088d8",
+    "art/maps/forest-bridge-stream-01/modules/water/water_flow_0.png": "c4f424f4ba87ecfa07e30c23acfad8bc9d05e032d891f7842a880e5e37ce5eaa",
+    "art/maps/forest-bridge-stream-01/modules/water/water_flow_1.png": "727d04a1e73b5dd31dfaa86ac354ef863c12e5151f6e301988470f2629101511",
+    "art/maps/forest-bridge-stream-01/modules/water/water_flow_2.png": "1651f6f8b81a85533e616da23d34f38f5f55fa5cf4747c42d2c591d561b2e861",
+    "art/maps/forest-bridge-stream-01/modules/water/water_flow_3.png": "2e1c6118abf2c4e6c48c7003952f7bde9ff8711867bd2ea2b995a98cf2e1efc6",
+    "art/maps/forest-kit-01/tiles/earth_bottom_left.png": "a44f75330fb587c3b214a67b1a7eda7fd8772a2d5cbf9be196d8dfb6de8b3801",
+    "art/maps/forest-kit-01/tiles/earth_bottom_middle.png": "1206cbdb71ee1cd042d0c3092aac15b27b2695ecb5868587db5064bf4c318404",
+    "art/maps/forest-kit-01/tiles/earth_bottom_right.png": "b4a4949856bd2948aeeb1c4fdada11f0cbe53177bbef15d63505526cb1085a44",
+    "art/maps/forest-kit-01/tiles/earth_middle_left.png": "29202b88bc1b336108ccdb1a23456ba9b6e7e22f7065cc5c60ee69d1095460a0",
+    "art/maps/forest-kit-01/tiles/earth_middle_middle.png": "b26768b299726509acee32ae4d27a34ef09b3b953b5f205f932d7c8eef768bcd",
+    "art/maps/forest-kit-01/tiles/earth_middle_middle_v2.png": "6e9b41603361430440f2749d31faa82a4c8ab57ba1c1ce2e23569838fbfc8cd0",
+    "art/maps/forest-kit-01/tiles/earth_middle_middle_v3.png": "7de729706fdcc808467de4eca7d253c7eef21cb555ab31edfe3196c9012cc8ae",
+    "art/maps/forest-kit-01/tiles/earth_middle_right.png": "45aa003e208b91a3ad87cb0f31edb6088a0a52ce6f76663ce99c181d4787aee9",
+    "art/maps/forest-kit-01/tiles/earth_top_left.png": "2c371243d76216a3e482d68993c61b50fe163e6ff42d68ce2779c9a5a5fa11c2",
+    "art/maps/forest-kit-01/tiles/earth_top_middle.png": "19a99defaaef056b63102be8a45e994fd09615aacef2a8d079dc5a44171ad160",
+    "art/maps/forest-kit-01/tiles/earth_top_middle_v2.png": "64a2a8acbe76c2b93b7cbd394530c056d038633b3d65ad73cd68767cc15792f7",
+    "art/maps/forest-kit-01/tiles/earth_top_middle_v3.png": "a34be7b47c63cc52069ae32948f5e5a22d4037577a0485c0b4c2736c9fcd2e34",
+    "art/maps/forest-kit-01/tiles/earth_top_right.png": "044360c0568f8da54402e8bff36146834243f612f911a82f0c0ee950d7503db9",
+    "art/maps/forest-kit-01/tiles/wood_floor_left.png": "71c38da97a629bdd5ca3c43fb667695777c9ad5da8d7f40bad6da8e90e0de438",
+    "art/maps/forest-kit-01/tiles/wood_floor_middle.png": "14afad1965ab80f63371cab94a9969e7095f0c5076a8465d451e0e1c188362ab",
+    "art/maps/forest-kit-01/tiles/wood_floor_right.png": "ab3b26ce20b95296ef2707fbeda9ced3d8b335d9c4858c902a5ecdb7ee870c1e",
+    "art/maps/forest-kit-01/tiles/wood_post_repeat.png": "172b63ae305c76cbfff985ede1f287da3c56808a11cdb39ca9075449f93aaf24",
+    "art/maps/suong-hoa-nguyen/sprites/creek_bank.png": "21d6227c87f600035ce0fd6766c87e54848400333bcea6ed667331e4db0ace08",
+    "art/maps/suong-hoa-nguyen/sprites/flower_carpet_white.png": "b6e414763a43f7231f6877e6606a28d2a7e647fb66be38dd099761f532ed7ad8",
+    "art/maps/suong-hoa-nguyen/sprites/flower_tree_leaning.png": "0f8b1cfbfaf28ba4a5c0d43913badfb88407f0b711a2d18560cddb84676c2468",
+    "art/maps/suong-hoa-nguyen/sprites/meadow_cliff_0.png": "46ddfe75755869782525bb7e457b55283cca550292c42878ea114b2fd7289c72",
+    "art/maps/suong-hoa-nguyen/sprites/meadow_lower_cap_0.png": "853ff9e6eae114cc4c49d9ae3c979a901c29281a76b0f94c75fdc5435f5b91c0",
+    "art/maps/suong-hoa-nguyen/sprites/meadow_lower_cap_1.png": "7b9cc2866d0331b2589ba67f57326c4596dc8f1b05466c93b20e0a47631abcc1",
+    "art/maps/suong-hoa-nguyen/sprites/meadow_lower_cap_2.png": "a6a3d0b514ab4a4330037362afeaca0b57620a8006aaa08b52ce6ac1c8c16872",
+    "art/maps/truc-anh-lam/sprites/bamboo_ancient.png": "3bfd9e218e1393fe166afc58d90e7425a47e5bcef9a354815dde22c44b0b6c30",
+    "art/maps/truc-anh-lam/sprites/bamboo_lean.png": "680af7f9b6e99d9d3c4ac5ace1587af1595d9502c7161a67759ba7791f38db31",
+    "art/maps/truc-anh-lam/sprites/bamboo_low.png": "4034f89c2d867286b944393f382a7ef74d104d2c09f6de353d86a208ffe6e073",
+    "art/maps/truc-anh-lam/sprites/bamboo_tall.png": "d254c671460bd73fa6aa006a0cd1e512798fef9472c041b136e46cc60f5d3a69",
+    "art/maps/truc-anh-lam/sprites/bamboo_tangled.png": "425075aa82095376a644d9bef58075f0d976236f57bbd03afdc155ee5a7df70f",
+    "art/maps/truc-anh-lam/sprites/bamboo_thin.png": "c650072cf52d6a405bcf3febddd78f9d034149658db90db2a18d1ce5422e9d31",
+    "art/maps/truc-anh-lam/sprites/bamboo_wind.png": "ea5a99aa1ff94d68d04234322bffde751f928d0ed8dcae0cd33bc91ac4768691",
+    "art/maps/truc-anh-lam/sprites/bamboo_young.png": "7f027de9a3e4bc4a78fb07a3cfb6a4b1a303f9aa3b8dba2daa5ee563d02ab6a0",
+    "art/maps/truc-anh-lam/sprites/broken_seal.png": "210a24bda6977761c1860a22fa345d422f2452c1148ae99c21860f439c575de0",
+    "art/maps/truc-anh-lam/sprites/cliff_bands.png": "8b2a47b3748b447f631a9305aaace62f9ba86dd6e58c45b95896a04fd84ee63f",
+    "art/maps/truc-anh-lam/sprites/cliff_wall.png": "ace049199fcadd9bdb92773d41b9259426c1029d1be911aa2cd5019d5dff232b",
+    "art/maps/truc-anh-lam/sprites/fallen_bamboo.png": "99e253bddbd2e17d2e4334e6d96fe53645955961ab0b6482cd214e7bd18ec49e",
+    "art/maps/truc-anh-lam/sprites/fern.png": "1e6ed3c3526dad2126c69a80d5933254c687feb9c680d3fe82668fe00ca4d3fa",
+    "art/maps/truc-anh-lam/sprites/forest_canopy.png": "9867191383ec39ac51353ed6efa3719bb948a71d03c4bbb12aab2cb1ec742df6",
+    "art/maps/truc-anh-lam/sprites/forest_cliffs.png": "a4e1b7bf0d1d6730e640c1dcf2dc879bf57b7340119b38124ce05fe391169702",
+    "art/maps/truc-anh-lam/sprites/forest_far.png": "7edc804ecd5e208816c51466db24006cca11dab140236b84ee823a0247adfd93",
+    "art/maps/truc-anh-lam/sprites/forest_mid.png": "757c46e5e365984825700fc45e35ddce01ec977eb4df9761fd1a49077e28161f",
+    "art/maps/truc-anh-lam/sprites/forest_ridge.png": "f04235670e4229445d6a7b088b17ba3341abbf51ac562f9bf191c414e04d2d82",
+    "art/maps/truc-anh-lam/sprites/leaf_litter.png": "ee5aa0dac640ee1293517cbdf5d4047fffb3d6199aad24d32d0cc5fe43a3891e",
+    "art/maps/truc-anh-lam/sprites/moss_outcrop.png": "19ece78fc54124a46cc192b663da46d9a6c3b6320a891a3ee28bb1981d4357d8",
+    "art/maps/truc-anh-lam/sprites/moss_rocks.png": "2c616cae14412983306ace902930683207305cd218782e57e186f268777742da",
+    "art/maps/truc-anh-lam/sprites/overlap_lip_0.png": "f2c352425ef79ab06d5016d31cc43938599c7e314f1fe198cc4acb8aa09f3f9f",
+    "art/maps/truc-anh-lam/sprites/overlap_lip_1.png": "f2da60842e5f15f36d200fcb12ae5b5ff5d8efb38b7bad137cd5f7cc789c4602",
+    "art/maps/truc-anh-lam/sprites/overlap_lip_2.png": "d0ebc1cf7b7ed5d0d8b9dfa40242526e1b6ba0408b1c89ec80c7314b54a33f3f",
+    "art/maps/truc-anh-lam/sprites/overlap_shade_0.png": "3d468bb49e444ca5dcfb3e9c639cdec95042db33d1591d88877d06827aafde74",
+    "art/maps/truc-anh-lam/sprites/overlap_shade_1.png": "45684b3e901336eeecce97e420f129b02c28f881ad319feb2766282d25c95146",
+    "art/maps/truc-anh-lam/sprites/rock_face.png": "5427e01bb5baef66dc5c2e5b658e8075a9a9c4fc2da9799353b0d068fe2dee1f",
+    "art/maps/truc-anh-lam/sprites/root_fan.png": "ef0ce07b3ed820665be01ce728f330940b88eba1f8ef24a7e22b51b40bc9703c",
+    "art/maps/truc-anh-lam/sprites/root_fan_b.png": "ca41693d105b42563ec77715630fdfa322dcc20b0a9a2a92f302aef77a67e243",
+    "art/maps/truc-anh-lam/sprites/root_mantle.png": "817627a989a3c0bdaead07d741122ceac1603766ae24439fdc139c4598961085",
+    "art/maps/truc-anh-lam/sprites/root_mantle_b.png": "caa48544dfc3de47b2cbecddf3ce6f505106f9c2790a9667e515e4aea70da321",
+    "art/maps/truc-anh-lam/sprites/root_mantle_c.png": "dd4db3153b5bddf779bae0732e8b818647bf44ffca352713c63c2d73ccd63518",
+    "art/maps/truc-anh-lam/sprites/seal_rubble.png": "cc02ae655dde94c8f408757d657f5d7bb96d9c7ca1cf1a9db2eefe90205ad93d",
+    "art/maps/truc-anh-lam/sprites/sign_cliff.png": "e734d6c916645d3b9e808606b4d057ef731ee110e98bb5dc6d759d25c67f3d46",
+    "art/maps/truc-anh-lam/sprites/sign_meadow.png": "07ad49dd1f5a42eecb8a0a6f5e164eace52c37057fa5d12e750e398f015cc96d",
+    "art/maps/truc-anh-lam/sprites/slate_scree.png": "214817226be382db89582393998d76675842318e227fbab8f222172d9442d99c",
+    "art/maps/truc-anh-lam/sprites/timber_brace.png": "5c5bc886dd99d49294b523562442a969ddbac7f3e258352df943f93e739b1a88",
+    "art/maps/van-khe-thon/sprites/terrain/lower_body_0.png": "b2c9204ca674d07ab04414ac1af35bc74579b7e2e7d44c0c270751654f7a0e34",
+    "art/maps/van-khe-thon/sprites/terrain/lower_body_1.png": "95b37c351033e3deb20d46989ce03addfa0c1b5d8f2b42a63bf11af2fb2643cd",
+    "art/maps/van-khe-thon/sprites/terrain/lower_body_2.png": "25618eb63419563b47ae4fbd6daa628536ca88fa1efea0da9bed5b355e4cb787",
+    "art/maps/van-khe-thon/sprites/terrain/lower_cap_left.png": "de5bcde0f295d62c02f3449b618ff8071e8c1e51558955789c8cd497deca5951",
+    "art/maps/van-khe-thon/sprites/terrain/lower_cap_right.png": "46ab6d62bae7230b262523319c712173f5661993071391b464d7644a8f30f0ee",
+    "art/mods/131/sprites/131_hl_0.png": "662fcae4e4e4f0373a2c530dbe90bc920477145358453e776154c8d8ab6c73e6",
+    "art/mods/134/sprites/134_hl_0.png": "ff02636fcdf75ed4ea6684be258f4a9508db822a66a943d35433f3787d5d601e",
+    "art/mods/178/sprites/178_hl_0.png": "84718a4aabcbbaafcce41a8f7575b9ebf7bb094d9d4b8c1357bac86568a1e52a"
+  },
+  "locked_outputs": {
+    "art/maps/truc-anh-lam/sprites/bamboo_tall.png": "d254c671460bd73fa6aa006a0cd1e512798fef9472c041b136e46cc60f5d3a69",
+    "art/maps/truc-anh-lam/sprites/bamboo_lean.png": "680af7f9b6e99d9d3c4ac5ace1587af1595d9502c7161a67759ba7791f38db31",
+    "art/maps/truc-anh-lam/sprites/bamboo_thin.png": "c650072cf52d6a405bcf3febddd78f9d034149658db90db2a18d1ce5422e9d31",
+    "art/maps/truc-anh-lam/sprites/bamboo_young.png": "7f027de9a3e4bc4a78fb07a3cfb6a4b1a303f9aa3b8dba2daa5ee563d02ab6a0",
+    "art/maps/truc-anh-lam/sprites/bamboo_low.png": "4034f89c2d867286b944393f382a7ef74d104d2c09f6de353d86a208ffe6e073",
+    "art/maps/truc-anh-lam/sprites/bamboo_ancient.png": "3bfd9e218e1393fe166afc58d90e7425a47e5bcef9a354815dde22c44b0b6c30",
+    "art/maps/truc-anh-lam/sprites/forest_far.png": "7edc804ecd5e208816c51466db24006cca11dab140236b84ee823a0247adfd93",
+    "art/maps/truc-anh-lam/sprites/forest_mid.png": "757c46e5e365984825700fc45e35ddce01ec977eb4df9761fd1a49077e28161f",
+    "art/maps/truc-anh-lam/sprites/forest_ridge.png": "f04235670e4229445d6a7b088b17ba3341abbf51ac562f9bf191c414e04d2d82",
+    "art/maps/truc-anh-lam/sprites/leaf_litter.png": "ee5aa0dac640ee1293517cbdf5d4047fffb3d6199aad24d32d0cc5fe43a3891e",
+    "art/maps/truc-anh-lam/sprites/fern.png": "1e6ed3c3526dad2126c69a80d5933254c687feb9c680d3fe82668fe00ca4d3fa",
+    "art/maps/truc-anh-lam/sprites/moss_rocks.png": "2c616cae14412983306ace902930683207305cd218782e57e186f268777742da",
+    "art/maps/truc-anh-lam/sprites/rock_face.png": "5427e01bb5baef66dc5c2e5b658e8075a9a9c4fc2da9799353b0d068fe2dee1f",
+    "art/maps/truc-anh-lam/sprites/root_fan.png": "ef0ce07b3ed820665be01ce728f330940b88eba1f8ef24a7e22b51b40bc9703c",
+    "art/maps/truc-anh-lam/sprites/fallen_bamboo.png": "99e253bddbd2e17d2e4334e6d96fe53645955961ab0b6482cd214e7bd18ec49e",
+    "art/maps/truc-anh-lam/sprites/broken_seal.png": "210a24bda6977761c1860a22fa345d422f2452c1148ae99c21860f439c575de0",
+    "art/maps/truc-anh-lam/sprites/timber_brace.png": "5c5bc886dd99d49294b523562442a969ddbac7f3e258352df943f93e739b1a88",
+    "art/maps/truc-anh-lam/sprites/sign_meadow.png": "07ad49dd1f5a42eecb8a0a6f5e164eace52c37057fa5d12e750e398f015cc96d",
+    "art/maps/truc-anh-lam/sprites/sign_cliff.png": "e734d6c916645d3b9e808606b4d057ef731ee110e98bb5dc6d759d25c67f3d46",
+    "art/maps/truc-anh-lam/sprites/bamboo_tangled.png": "425075aa82095376a644d9bef58075f0d976236f57bbd03afdc155ee5a7df70f",
+    "art/maps/truc-anh-lam/sprites/bamboo_wind.png": "ea5a99aa1ff94d68d04234322bffde751f928d0ed8dcae0cd33bc91ac4768691",
+    "art/maps/truc-anh-lam/sprites/forest_canopy.png": "9867191383ec39ac51353ed6efa3719bb948a71d03c4bbb12aab2cb1ec742df6",
+    "art/maps/truc-anh-lam/sprites/forest_cliffs.png": "a4e1b7bf0d1d6730e640c1dcf2dc879bf57b7340119b38124ce05fe391169702",
+    "art/maps/truc-anh-lam/sprites/cliff_wall.png": "ace049199fcadd9bdb92773d41b9259426c1029d1be911aa2cd5019d5dff232b",
+    "art/maps/truc-anh-lam/sprites/moss_outcrop.png": "19ece78fc54124a46cc192b663da46d9a6c3b6320a891a3ee28bb1981d4357d8",
+    "art/maps/truc-anh-lam/sprites/slate_scree.png": "214817226be382db89582393998d76675842318e227fbab8f222172d9442d99c",
+    "art/maps/truc-anh-lam/sprites/root_mantle.png": "817627a989a3c0bdaead07d741122ceac1603766ae24439fdc139c4598961085",
+    "art/maps/truc-anh-lam/sprites/seal_rubble.png": "cc02ae655dde94c8f408757d657f5d7bb96d9c7ca1cf1a9db2eefe90205ad93d",
+    "art/maps/truc-anh-lam/sprites/overlap_shade_0.png": "3d468bb49e444ca5dcfb3e9c639cdec95042db33d1591d88877d06827aafde74",
+    "art/maps/truc-anh-lam/sprites/overlap_shade_1.png": "45684b3e901336eeecce97e420f129b02c28f881ad319feb2766282d25c95146",
+    "art/maps/truc-anh-lam/sprites/cliff_bands.png": "8b2a47b3748b447f631a9305aaace62f9ba86dd6e58c45b95896a04fd84ee63f",
+    "art/maps/truc-anh-lam/sprites/root_mantle_c.png": "dd4db3153b5bddf779bae0732e8b818647bf44ffca352713c63c2d73ccd63518",
+    "art/maps/truc-anh-lam/sprites/root_mantle_b.png": "caa48544dfc3de47b2cbecddf3ce6f505106f9c2790a9667e515e4aea70da321",
+    "art/maps/truc-anh-lam/sprites/root_fan_b.png": "ca41693d105b42563ec77715630fdfa322dcc20b0a9a2a92f302aef77a67e243",
+    "art/maps/truc-anh-lam/sprites/overlap_lip_0.png": "f2c352425ef79ab06d5016d31cc43938599c7e314f1fe198cc4acb8aa09f3f9f",
+    "art/maps/truc-anh-lam/sprites/overlap_lip_1.png": "f2da60842e5f15f36d200fcb12ae5b5ff5d8efb38b7bad137cd5f7cc789c4602",
+    "art/maps/truc-anh-lam/sprites/overlap_lip_2.png": "d0ebc1cf7b7ed5d0d8b9dfa40242526e1b6ba0408b1c89ec80c7314b54a33f3f",
+    "art/maps/truc-anh-lam/review/panorama.png": "01bfbb160a75c3c6ab2035bb3877dc37effe6ae0d50fd3596f615649e363cb36",
+    "art/maps/truc-anh-lam/review/terrain-only.png": "299582090265fa14714fc11e63f77c1313032c28e0e576ba7a5dc04f865aa114",
+    "art/maps/truc-anh-lam/review/overview.png": "bf9c98f9aac9b269ddce95bf393d5c91c285df2dd1ad508a4e08b0d577954b7c",
+    "art/maps/truc-anh-lam/review/bridge-routes.png": "3fa6c3d701866cc6627aa697bb46b91cbd022c8f78d00cb455c6f66a09f72bcb",
+    "art/maps/truc-anh-lam/review/gameplay-west.png": "15b427a59dadf838673b6d650eaf973a1056c22a567430309b5e22cfb5ffcaca",
+    "art/maps/truc-anh-lam/review/gameplay-center.png": "454377015e93b3cb574caa0231fc2629c617f9c32787756471cc7da3e22f893e",
+    "art/maps/truc-anh-lam/review/gameplay-east.png": "78988cec42ef41256e8f0a62b46be886c78ea8e9fbff0df6f761e89b0f579f1b",
+    "art/maps/truc-anh-lam/review/gameplay-zone-entry.png": "7f50f967656a0382b9d4d134ee8ebcc146b82d3edf83b10c395f8abf205bcab0",
+    "art/maps/truc-anh-lam/review/gameplay-zone-stream.png": "51c58d7e5b4dba8adde22e2139a7c24dbb982072b92b6d0518c9289d01b07a82",
+    "art/maps/truc-anh-lam/review/gameplay-zone-west.png": "9922f405f3a8c12bc71a97fe4969d480aba4d054a6d9af47a2fef149d67478fd",
+    "art/maps/truc-anh-lam/review/gameplay-zone-seal.png": "ede4c3dea740136b7081db6ae30fadbd43b91f7326ac5c0c437579676b24b641",
+    "art/maps/truc-anh-lam/review/gameplay-zone-east.png": "05b7670fb4c26de6f43a101efb3f95dd074e4c33e9d3ed1bde92d4d7ebfb7b73",
+    "art/maps/truc-anh-lam/review/gameplay-zone-exit.png": "31e96f0684fee6b9c464cf68168e6dd04087ab73d9b4eb40853405e75943f931",
+    "art/maps/truc-anh-lam/review/closeup-entry.png": "855f1a02969c1ae22fd4d8f1688e678cd516a206ee7edad6006a32cbd1d9b748",
+    "art/maps/truc-anh-lam/review/closeup-wolf-trail.png": "780b8110aa1e7507bca60e1ac8c36a9955f5016f66839b5fb00c90a0f80de3fa",
+    "art/maps/truc-anh-lam/review/closeup-stream.png": "cbc86c73a76466bd025637dbe4580fff8b7e7d072456c667f0a457f34da08d06",
+    "art/maps/truc-anh-lam/review/closeup-armored-west.png": "f1bf3182a89adfad268b089a09bed1f0cde7c1c3fdfa29fc592f61d047440b58",
+    "art/maps/truc-anh-lam/review/closeup-seal.png": "a5fb5b3c67aa41ae56a94efc1029dc5446f5081e61cd5c41a05528b98a24c0b7",
+    "art/maps/truc-anh-lam/review/closeup-deep-forest.png": "da227e0c9cf4b83a0146f0a4216e7417224a85ca29936bf85badfb4322e1f3d4",
+    "art/maps/truc-anh-lam/review/closeup-bridge-west.png": "3f347eef61890059c284ff04e41c80bd5c63191ceb4aa2fa4144cb51505181ae",
+    "art/maps/truc-anh-lam/review/closeup-bridge-seal.png": "e3f8efe9f58adce798a45aa20e6146545c6f657787c53d2308b68560cf7d016c",
+    "art/maps/truc-anh-lam/review/closeup-east-overlap.png": "62ba5db341e032931d644c2299f97f92dbaa611a2d744fb78dd352b3d75a76f3",
+    "art/maps/truc-anh-lam/review/closeup-landmark.png": "7e5d8b0c4ff023288e01e60ad00843ced0982eb6f42f7f727534cd242285538e",
+    "art/maps/truc-anh-lam/review/closeup-cliff-exit.png": "026b26f3a6f8291beac34e9a43250a1c02c3a87f3194edf240981ff73ef8e0eb",
+    "art/maps/truc-anh-lam/review/closeup-bridge-east.png": "849a7f8fdd3b47e9cdf91632e44ceb6ed5a5a7b1b81463741e47f81584f58808",
+    "art/maps/truc-anh-lam/review/overlap-h01.png": "c65931246d1576e6040c1811ff005a78270f0d0f42407940c390ecb9dc03b33d",
+    "art/maps/truc-anh-lam/review/qa-surfaces-collision-routes.png": "8e72c96910ca3c8ecd95e49f0428275c5ae35aa655d153704622b6f7b0312e59",
+    "art/maps/truc-anh-lam/review/qa-mob-spawns.png": "8be09c6367e9bbf36349e209994869e9907d3e8d2a5cbc751869f244a637749b",
+    "art/maps/truc-anh-lam/review/modules-sheet.png": "b5559ace5994bf9f6fe8316c18448e8edb5669789e25a31fe909ad40a4bc7932",
+    "art/maps/truc-anh-lam/review/stream-flow.gif": "52a5448e74669e893776fdcd02e726fdd91338cb5cdae32499200998a1b50dfb",
+    "art/maps/truc-anh-lam/review/qa-rock-correction.png": "5b6864fd61b7d904c27655f1ac9a181d0be2ea40c8c4222752378359663595cc"
+  },
+  "overlap_layer_sha256": {
+    "ground": "d4d2651e94a6c6af72ffe10c8600d591cea43df9d189f9df48438b6b4f2a3156",
+    "OV_A_upper": "e893f1830a52c0f430989bb8e89fe677f0670fb063c0ce9cc660c59df0ce7633",
+    "OV_A_lower": "7caf2f8dd2d459e6e2fa1d88576c14ccd8f6d798e976fdfd477666d0a28236dd",
+    "OV_B_upper": "e9f2be2355699d63828b76e8998e9bfb7cf4523477fae62c57eea05da8a9c504",
+    "OV_B_lower": "e5f164840f46bf56f3622999495d0bdf60f84f07eb92d35932d353944625f409",
+    "OV_C_upper": "44329b7ff75ebf40f7b630e900d7a15e5879705d72bd3980a994b959fa067973",
+    "OV_C_lower": "aa14134e13dc69ea42b349c25fd9cf842eb185bc1b1d0b5a8ffb033534d99d8a"
+  },
+  "layer_origins": {
+    "ground": [
+      0,
+      1584
+    ],
+    "OV_A_upper": [
+      3456,
+      1512
+    ],
+    "OV_A_lower": [
+      3456,
+      2016
+    ],
+    "OV_B_upper": [
+      8280,
+      1512
+    ],
+    "OV_B_lower": [
+      8280,
+      1872
+    ],
+    "OV_C_upper": [
+      14544,
+      1368
+    ],
+    "OV_C_lower": [
+      14544,
+      1584
+    ]
+  },
+  "accepted_crop_rgba_sha256": [
+    {
+      "id": "west-cliff",
+      "rect_px": [
+        4320,
+        1584,
+        1296,
+        864
+      ],
+      "sha256": "8d68db2fe69f389b90e78ef6b0cfef7273a55ee1e564b659f6c90af2a2153975"
+    },
+    {
+      "id": "central-bridge",
+      "rect_px": [
+        10944,
+        1584,
+        1296,
+        864
+      ],
+      "sha256": "b887128b162cc44b485414a253cb9d4fdfccbfc218db039c3ab26f67d0983884"
+    },
+    {
+      "id": "east-moss",
+      "rect_px": [
+        14760,
+        1584,
+        1296,
+        864
+      ],
+      "sha256": "3faea1e005b74b96f587b651da7d6e72332702c867b14bf59f24a38d0d23db3d"
+    }
+  ],
+  "scope": "Exactly accepted Height V1; unchanged module pixels; 24 gameplay actors are separate spatial bindings, not 22 artwork QA actors.",
+  "history_sha256": {
+    "art-source/maps/truc-anh-lam/approvals/truc-anh-lam-approved-v1.json": "212f7214af74609008abb85540b3426be97e54982fdeb5b4003d2d93ac759db8",
+    "art-source/maps/truc-anh-lam/approvals/layout-v1.json": "700c4f6f1df3fa69f76fff018a69da0e951b14c49a94c86c681fe0aebb3fd16c",
+    "art-source/maps/truc-anh-lam/approvals/scene-v1.json": "50b4d55799e6ce8d75f0fa76b0e14d454c184d7cd86e379ea8922bae33948afd"
+  },
+  "accepted_height_preview": {
+    "id": "map04-height-v1",
+    "panorama_sha256": "01bfbb160a75c3c6ab2035bb3877dc37effe6ae0d50fd3596f615649e363cb36",
+    "phase_rgba_sha256": {
+      "assembly": [
+        "0a3cda046cf6188408abc47a5f028cd33baa0f9d21dec770d7ed8e8458c99149",
+        "368550bb31847e7d08613d6b10a80115a0261a2d548ed0eacf23f9290172576a",
+        "b9cce50e9e1ba048c5433399db43614cc3640b6628ad1cbb86ec244ff55eb4a7",
+        "a9dca8ef286be91c26ce67b7dd2ced88725f88903a65d1eed4373a68fee54739"
+      ],
+      "reference": [
+        "dd7075a44ef5038b0c5fd826a4bbe3fe0c6be7dfb5d1ea0d92ce693c385e7aca",
+        "76e567c5a9efba604cb5fa80f1b90dc4aeee1ce88af6d14f9469e7eac834fd8b",
+        "adcfdbfe98511398125c64e8790da0b894eaf8be2c5126f493db1c2a94e35c6e",
+        "af9d2c841045e476826b307fac6601e4019a69d988891530ee0f3312c1f5555f"
+      ]
+    }
+  }
+}

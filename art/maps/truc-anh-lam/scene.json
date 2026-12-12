@@ -1,0 +1,5167 @@
+{
+  "id": "truc-anh-lam",
+  "status": "APPROVED_ARTWORK",
+  "asset_catalog": {
+    "bamboo_tall": {
+      "path": "art/maps/truc-anh-lam/sprites/bamboo_tall.png",
+      "sha256": "d254c671460bd73fa6aa006a0cd1e512798fef9472c041b136e46cc60f5d3a69",
+      "size_px": [
+        864,
+        1296
+      ],
+      "anchor_px": [
+        432,
+        1296
+      ],
+      "bbox_px": [
+        48,
+        9,
+        669,
+        1296
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "bamboo_lean": {
+      "path": "art/maps/truc-anh-lam/sprites/bamboo_lean.png",
+      "sha256": "680af7f9b6e99d9d3c4ac5ace1587af1595d9502c7161a67759ba7791f38db31",
+      "size_px": [
+        1008,
+        1152
+      ],
+      "anchor_px": [
+        504,
+        1152
+      ],
+      "bbox_px": [
+        12,
+        9,
+        783,
+        1152
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "bamboo_thin": {
+      "path": "art/maps/truc-anh-lam/sprites/bamboo_thin.png",
+      "sha256": "c650072cf52d6a405bcf3febddd78f9d034149658db90db2a18d1ce5422e9d31",
+      "size_px": [
+        648,
+        1200
+      ],
+      "anchor_px": [
+        324,
+        1200
+      ],
+      "bbox_px": [
+        0,
+        9,
+        561,
+        1200
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "bamboo_young": {
+      "path": "art/maps/truc-anh-lam/sprites/bamboo_young.png",
+      "sha256": "7f027de9a3e4bc4a78fb07a3cfb6a4b1a303f9aa3b8dba2daa5ee563d02ab6a0",
+      "size_px": [
+        288,
+        432
+      ],
+      "anchor_px": [
+        144,
+        432
+      ],
+      "bbox_px": [
+        0,
+        21,
+        288,
+        432
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "bamboo_low": {
+      "path": "art/maps/truc-anh-lam/sprites/bamboo_low.png",
+      "sha256": "4034f89c2d867286b944393f382a7ef74d104d2c09f6de353d86a208ffe6e073",
+      "size_px": [
+        576,
+        504
+      ],
+      "anchor_px": [
+        288,
+        504
+      ],
+      "bbox_px": [
+        0,
+        24,
+        525,
+        504
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "bamboo_ancient": {
+      "path": "art/maps/truc-anh-lam/sprites/bamboo_ancient.png",
+      "sha256": "3bfd9e218e1393fe166afc58d90e7425a47e5bcef9a354815dde22c44b0b6c30",
+      "size_px": [
+        1152,
+        1584
+      ],
+      "anchor_px": [
+        576,
+        1584
+      ],
+      "bbox_px": [
+        114,
+        9,
+        825,
+        1584
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "forest_far": {
+      "path": "art/maps/truc-anh-lam/sprites/forest_far.png",
+      "sha256": "7edc804ecd5e208816c51466db24006cca11dab140236b84ee823a0247adfd93",
+      "size_px": [
+        2592,
+        2160
+      ],
+      "anchor_px": [
+        1296,
+        2160
+      ],
+      "bbox_px": [
+        0,
+        135,
+        2541,
+        2160
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "forest_mid": {
+      "path": "art/maps/truc-anh-lam/sprites/forest_mid.png",
+      "sha256": "757c46e5e365984825700fc45e35ddce01ec977eb4df9761fd1a49077e28161f",
+      "size_px": [
+        2592,
+        1944
+      ],
+      "anchor_px": [
+        1296,
+        1944
+      ],
+      "bbox_px": [
+        0,
+        48,
+        2529,
+        1944
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "forest_ridge": {
+      "path": "art/maps/truc-anh-lam/sprites/forest_ridge.png",
+      "sha256": "f04235670e4229445d6a7b088b17ba3341abbf51ac562f9bf191c414e04d2d82",
+      "size_px": [
+        2592,
+        2160
+      ],
+      "anchor_px": [
+        1296,
+        2160
+      ],
+      "bbox_px": [
+        0,
+        240,
+        2592,
+        2160
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "leaf_litter": {
+      "path": "art/maps/truc-anh-lam/sprites/leaf_litter.png",
+      "sha256": "ee5aa0dac640ee1293517cbdf5d4047fffb3d6199aad24d32d0cc5fe43a3891e",
+      "size_px": [
+        432,
+        42
+      ],
+      "anchor_px": [
+        216,
+        42
+      ],
+      "bbox_px": [
+        3,
+        15,
+        411,
+        42
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "fern": {
+      "path": "art/maps/truc-anh-lam/sprites/fern.png",
+      "sha256": "1e6ed3c3526dad2126c69a80d5933254c687feb9c680d3fe82668fe00ca4d3fa",
+      "size_px": [
+        288,
+        144
+      ],
+      "anchor_px": [
+        144,
+        144
+      ],
+      "bbox_px": [
+        27,
+        12,
+        264,
+        144
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "moss_rocks": {
+      "path": "art/maps/truc-anh-lam/sprites/moss_rocks.png",
+      "sha256": "b3bfb3070844c405e250ffa7f43c3cf99966d5c1b3716b31d18b011e57d5420c",
+      "size_px": [
+        648,
+        360
+      ],
+      "anchor_px": [
+        324,
+        360
+      ],
+      "bbox_px": [
+        21,
+        135,
+        624,
+        360
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "rock_face": {
+      "path": "art/maps/truc-anh-lam/sprites/rock_face.png",
+      "sha256": "4fc6de6d617af589f6ef9d28619a63bfb2867fdf0a908bfc82546859129d194b",
+      "size_px": [
+        864,
+        432
+      ],
+      "anchor_px": [
+        432,
+        432
+      ],
+      "bbox_px": [
+        24,
+        42,
+        831,
+        351
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "root_fan": {
+      "path": "art/maps/truc-anh-lam/sprites/root_fan.png",
+      "sha256": "ef0ce07b3ed820665be01ce728f330940b88eba1f8ef24a7e22b51b40bc9703c",
+      "size_px": [
+        864,
+        432
+      ],
+      "anchor_px": [
+        432,
+        432
+      ],
+      "bbox_px": [
+        63,
+        0,
+        693,
+        318
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "fallen_bamboo": {
+      "path": "art/maps/truc-anh-lam/sprites/fallen_bamboo.png",
+      "sha256": "99e253bddbd2e17d2e4334e6d96fe53645955961ab0b6482cd214e7bd18ec49e",
+      "size_px": [
+        648,
+        144
+      ],
+      "anchor_px": [
+        324,
+        144
+      ],
+      "bbox_px": [
+        33,
+        48,
+        627,
+        144
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "broken_seal": {
+      "path": "art/maps/truc-anh-lam/sprites/broken_seal.png",
+      "sha256": "210a24bda6977761c1860a22fa345d422f2452c1148ae99c21860f439c575de0",
+      "size_px": [
+        324,
+        504
+      ],
+      "anchor_px": [
+        162,
+        504
+      ],
+      "bbox_px": [
+        48,
+        57,
+        273,
+        504
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "timber_brace": {
+      "path": "art/maps/truc-anh-lam/sprites/timber_brace.png",
+      "sha256": "5c5bc886dd99d49294b523562442a969ddbac7f3e258352df943f93e739b1a88",
+      "size_px": [
+        216,
+        216
+      ],
+      "anchor_px": [
+        108,
+        216
+      ],
+      "bbox_px": [
+        0,
+        0,
+        216,
+        216
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "sign_meadow": {
+      "path": "art/maps/truc-anh-lam/sprites/sign_meadow.png",
+      "sha256": "07ad49dd1f5a42eecb8a0a6f5e164eace52c37057fa5d12e750e398f015cc96d",
+      "size_px": [
+        288,
+        72
+      ],
+      "anchor_px": [
+        144,
+        72
+      ],
+      "bbox_px": [
+        0,
+        3,
+        288,
+        72
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "sign_cliff": {
+      "path": "art/maps/truc-anh-lam/sprites/sign_cliff.png",
+      "sha256": "e734d6c916645d3b9e808606b4d057ef731ee110e98bb5dc6d759d25c67f3d46",
+      "size_px": [
+        288,
+        72
+      ],
+      "anchor_px": [
+        144,
+        72
+      ],
+      "bbox_px": [
+        0,
+        3,
+        288,
+        72
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "bamboo_tangled": {
+      "path": "art/maps/truc-anh-lam/sprites/bamboo_tangled.png",
+      "sha256": "425075aa82095376a644d9bef58075f0d976236f57bbd03afdc155ee5a7df70f",
+      "size_px": [
+        1152,
+        1296
+      ],
+      "anchor_px": [
+        330,
+        1296
+      ],
+      "bbox_px": [
+        0,
+        0,
+        864,
+        1296
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "bamboo_wind": {
+      "path": "art/maps/truc-anh-lam/sprites/bamboo_wind.png",
+      "sha256": "ea5a99aa1ff94d68d04234322bffde751f928d0ed8dcae0cd33bc91ac4768691",
+      "size_px": [
+        1152,
+        1008
+      ],
+      "anchor_px": [
+        330,
+        1008
+      ],
+      "bbox_px": [
+        0,
+        0,
+        786,
+        1008
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "forest_canopy": {
+      "path": "art/maps/truc-anh-lam/sprites/forest_canopy.png",
+      "sha256": "9867191383ec39ac51353ed6efa3719bb948a71d03c4bbb12aab2cb1ec742df6",
+      "size_px": [
+        2592,
+        1728
+      ],
+      "anchor_px": [
+        1296,
+        1728
+      ],
+      "bbox_px": [
+        0,
+        339,
+        2592,
+        1728
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "forest_cliffs": {
+      "path": "art/maps/truc-anh-lam/sprites/forest_cliffs.png",
+      "sha256": "a4e1b7bf0d1d6730e640c1dcf2dc879bf57b7340119b38124ce05fe391169702",
+      "size_px": [
+        2592,
+        1944
+      ],
+      "anchor_px": [
+        1296,
+        1944
+      ],
+      "bbox_px": [
+        0,
+        126,
+        2592,
+        1944
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "cliff_wall": {
+      "path": "art/maps/truc-anh-lam/sprites/cliff_wall.png",
+      "sha256": "5b5155f430ec4162d2f376581e8308f3845e8348475a8ad5ee1bf191d955bf78",
+      "size_px": [
+        864,
+        720
+      ],
+      "anchor_px": [
+        432,
+        720
+      ],
+      "bbox_px": [
+        0,
+        27,
+        858,
+        687
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "moss_outcrop": {
+      "path": "art/maps/truc-anh-lam/sprites/moss_outcrop.png",
+      "sha256": "5845b94f963584bd9d4141c8ee5a7d3a2228276bff6bb15ee21dad39d5a9e578",
+      "size_px": [
+        720,
+        252
+      ],
+      "anchor_px": [
+        360,
+        252
+      ],
+      "bbox_px": [
+        18,
+        90,
+        696,
+        252
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "slate_scree": {
+      "path": "art/maps/truc-anh-lam/sprites/slate_scree.png",
+      "sha256": "214817226be382db89582393998d76675842318e227fbab8f222172d9442d99c",
+      "size_px": [
+        432,
+        126
+      ],
+      "anchor_px": [
+        216,
+        126
+      ],
+      "bbox_px": [
+        12,
+        60,
+        420,
+        126
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "root_mantle": {
+      "path": "art/maps/truc-anh-lam/sprites/root_mantle.png",
+      "sha256": "817627a989a3c0bdaead07d741122ceac1603766ae24439fdc139c4598961085",
+      "size_px": [
+        576,
+        648
+      ],
+      "anchor_px": [
+        288,
+        648
+      ],
+      "bbox_px": [
+        48,
+        0,
+        483,
+        534
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "seal_rubble": {
+      "path": "art/maps/truc-anh-lam/sprites/seal_rubble.png",
+      "sha256": "cc02ae655dde94c8f408757d657f5d7bb96d9c7ca1cf1a9db2eefe90205ad93d",
+      "size_px": [
+        648,
+        108
+      ],
+      "anchor_px": [
+        324,
+        108
+      ],
+      "bbox_px": [
+        18,
+        30,
+        624,
+        108
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "overlap_shade_0": {
+      "path": "art/maps/truc-anh-lam/sprites/overlap_shade_0.png",
+      "sha256": "3d468bb49e444ca5dcfb3e9c639cdec95042db33d1591d88877d06827aafde74",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "bbox_px": [
+        0,
+        27,
+        72,
+        57
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "overlap_shade_1": {
+      "path": "art/maps/truc-anh-lam/sprites/overlap_shade_1.png",
+      "sha256": "45684b3e901336eeecce97e420f129b02c28f881ad319feb2766282d25c95146",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "bbox_px": [
+        0,
+        27,
+        72,
+        66
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "cliff_bands": {
+      "path": "art/maps/truc-anh-lam/sprites/cliff_bands.png",
+      "sha256": "5347317b507b61246b64560a18a85a62e68bc1da0f3b9a5b3165d67dccbb5761",
+      "size_px": [
+        1008,
+        432
+      ],
+      "anchor_px": [
+        504,
+        432
+      ],
+      "bbox_px": [
+        18,
+        54,
+        984,
+        408
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "lower_body_0": {
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "earth_visual_before_actor",
+      "collision": "none; reuse approved surface/collision data",
+      "path": "art/maps/van-khe-thon/sprites/terrain/lower_body_0.png",
+      "sha256": "b2c9204ca674d07ab04414ac1af35bc74579b7e2e7d44c0c270751654f7a0e34"
+    },
+    "lower_body_1": {
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "earth_visual_before_actor",
+      "collision": "none; reuse approved surface/collision data",
+      "path": "art/maps/van-khe-thon/sprites/terrain/lower_body_1.png",
+      "sha256": "95b37c351033e3deb20d46989ce03addfa0c1b5d8f2b42a63bf11af2fb2643cd"
+    },
+    "lower_body_2": {
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "earth_visual_before_actor",
+      "collision": "none; reuse approved surface/collision data",
+      "path": "art/maps/van-khe-thon/sprites/terrain/lower_body_2.png",
+      "sha256": "25618eb63419563b47ae4fbd6daa628536ca88fa1efea0da9bed5b355e4cb787"
+    },
+    "lower_cap_left": {
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "lower_terrain_visual_before_actor",
+      "collision": "none; reuse approved surface/collision data",
+      "path": "art/maps/van-khe-thon/sprites/terrain/lower_cap_left.png",
+      "sha256": "de5bcde0f295d62c02f3449b618ff8071e8c1e51558955789c8cd497deca5951"
+    },
+    "lower_cap_right": {
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "lower_terrain_visual_before_actor",
+      "collision": "none; reuse approved surface/collision data",
+      "path": "art/maps/van-khe-thon/sprites/terrain/lower_cap_right.png",
+      "sha256": "46ab6d62bae7230b262523319c712173f5661993071391b464d7644a8f30f0ee"
+    },
+    "meadow_lower_cap_0": {
+      "path": "art/maps/suong-hoa-nguyen/sprites/meadow_lower_cap_0.png",
+      "sha256": "853ff9e6eae114cc4c49d9ae3c979a901c29281a76b0f94c75fdc5435f5b91c0",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        72
+      ],
+      "collision": "none; explicit JSON proposal only"
+    },
+    "meadow_lower_cap_1": {
+      "path": "art/maps/suong-hoa-nguyen/sprites/meadow_lower_cap_1.png",
+      "sha256": "7b9cc2866d0331b2589ba67f57326c4596dc8f1b05466c93b20e0a47631abcc1",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        72
+      ],
+      "collision": "none; explicit JSON proposal only"
+    },
+    "meadow_lower_cap_2": {
+      "path": "art/maps/suong-hoa-nguyen/sprites/meadow_lower_cap_2.png",
+      "sha256": "a6a3d0b514ab4a4330037362afeaca0b57620a8006aaa08b52ce6ac1c8c16872",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        72
+      ],
+      "collision": "none; explicit JSON proposal only"
+    },
+    "meadow_cliff_0": {
+      "path": "art/maps/suong-hoa-nguyen/sprites/meadow_cliff_0.png",
+      "sha256": "46ddfe75755869782525bb7e457b55283cca550292c42878ea114b2fd7289c72",
+      "size_px": [
+        648,
+        288
+      ],
+      "anchor_px": [
+        324,
+        288
+      ],
+      "bbox_px": [
+        39,
+        30,
+        609,
+        249
+      ],
+      "collision": "none; explicit JSON proposal only"
+    },
+    "flower_tree_leaning": {
+      "path": "art/maps/suong-hoa-nguyen/sprites/flower_tree_leaning.png",
+      "sha256": "0f8b1cfbfaf28ba4a5c0d43913badfb88407f0b711a2d18560cddb84676c2468",
+      "size_px": [
+        648,
+        672
+      ],
+      "anchor_px": [
+        324,
+        672
+      ],
+      "bbox_px": [
+        24,
+        24,
+        627,
+        672
+      ],
+      "collision": "none; explicit JSON proposal only"
+    },
+    "flower_carpet_white": {
+      "path": "art/maps/suong-hoa-nguyen/sprites/flower_carpet_white.png",
+      "sha256": "b6e414763a43f7231f6877e6606a28d2a7e647fb66be38dd099761f532ed7ad8",
+      "size_px": [
+        360,
+        54
+      ],
+      "anchor_px": [
+        180,
+        54
+      ],
+      "bbox_px": [
+        3,
+        9,
+        360,
+        54
+      ],
+      "collision": "none; explicit JSON proposal only"
+    },
+    "creek_bank": {
+      "path": "art/maps/suong-hoa-nguyen/sprites/creek_bank.png",
+      "sha256": "21d6227c87f600035ce0fd6766c87e54848400333bcea6ed667331e4db0ace08",
+      "size_px": [
+        1152,
+        216
+      ],
+      "anchor_px": [
+        576,
+        216
+      ],
+      "bbox_px": [
+        0,
+        18,
+        1152,
+        216
+      ],
+      "collision": "none; explicit JSON proposal only"
+    },
+    "water_base": {
+      "path": "art/maps/forest-bridge-stream-01/modules/water/water_base.png",
+      "sha256": "8ced97e789b353600b397e4b36d626569af42724525c65999b352b5ec87088d8",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        72
+      ],
+      "collision": "none; explicit JSON proposal only"
+    },
+    "water_flow_0": {
+      "path": "art/maps/forest-bridge-stream-01/modules/water/water_flow_0.png",
+      "sha256": "c4f424f4ba87ecfa07e30c23acfad8bc9d05e032d891f7842a880e5e37ce5eaa",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "bbox_px": [
+        0,
+        3,
+        72,
+        54
+      ],
+      "collision": "none; explicit JSON proposal only"
+    },
+    "water_flow_1": {
+      "path": "art/maps/forest-bridge-stream-01/modules/water/water_flow_1.png",
+      "sha256": "727d04a1e73b5dd31dfaa86ac354ef863c12e5151f6e301988470f2629101511",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "bbox_px": [
+        0,
+        3,
+        72,
+        54
+      ],
+      "collision": "none; explicit JSON proposal only"
+    },
+    "water_flow_2": {
+      "path": "art/maps/forest-bridge-stream-01/modules/water/water_flow_2.png",
+      "sha256": "1651f6f8b81a85533e616da23d34f38f5f55fa5cf4747c42d2c591d561b2e861",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "bbox_px": [
+        0,
+        3,
+        72,
+        54
+      ],
+      "collision": "none; explicit JSON proposal only"
+    },
+    "water_flow_3": {
+      "path": "art/maps/forest-bridge-stream-01/modules/water/water_flow_3.png",
+      "sha256": "2e1c6118abf2c4e6c48c7003952f7bde9ff8711867bd2ea2b995a98cf2e1efc6",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "bbox_px": [
+        0,
+        3,
+        72,
+        54
+      ],
+      "collision": "none; explicit JSON proposal only"
+    },
+    "bridge_deck_left": {
+      "path": "art/maps/forest-bridge-stream-01/modules/deck/deck_left.png",
+      "sha256": "93580f22cd0b43955d80ebb88ff25c7e5501eacd5dd3294cd785248fe7a146d8",
+      "size_px": [
+        72,
+        60
+      ],
+      "anchor_px": [
+        36,
+        60
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        45
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "bridge_deck_repeat": {
+      "path": "art/maps/forest-bridge-stream-01/modules/deck/deck_repeat.png",
+      "sha256": "b9f69cf978dc0199d14ba1fc98d22f765e34a98e8fd8c763df8551d4fe996a73",
+      "size_px": [
+        72,
+        60
+      ],
+      "anchor_px": [
+        36,
+        60
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        42
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "bridge_deck_right": {
+      "path": "art/maps/forest-bridge-stream-01/modules/deck/deck_right.png",
+      "sha256": "7d03360b8ee6753f6f9e739a9ee33d225b3240d9b9334a1e8e48952be2f902be",
+      "size_px": [
+        72,
+        60
+      ],
+      "anchor_px": [
+        36,
+        60
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        45
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "bridge_post": {
+      "path": "art/maps/forest-bridge-stream-01/modules/supports/support_post.png",
+      "sha256": "3070e7db79ed95105cf32bb78082b802e56ecc258281b516ac81c60a3ce8238b",
+      "size_px": [
+        36,
+        72
+      ],
+      "anchor_px": [
+        18,
+        72
+      ],
+      "bbox_px": [
+        3,
+        0,
+        33,
+        72
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "bridge_rail": {
+      "path": "art/maps/forest-bridge-stream-01/modules/railing_back/rail_repeat.png",
+      "sha256": "645339942b6f1521222987a25def2c40935ff056cb4f058f68a45a005554881f",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "bbox_px": [
+        0,
+        6,
+        72,
+        72
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "bridge_beam": {
+      "path": "art/maps/forest-bridge-stream-01/modules/supports/beam_repeat.png",
+      "sha256": "e59d13b45c326ff49c64528676b9ad6ce0c5b66d7dd56891f66c342812bc0ef2",
+      "size_px": [
+        144,
+        24
+      ],
+      "anchor_px": [
+        72,
+        24
+      ],
+      "bbox_px": [
+        0,
+        0,
+        144,
+        18
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "bridge_post_neck": {
+      "path": "art/maps/forest-bridge-stream-01/modules/supports/post_neck.png",
+      "sha256": "7b775fe6e36e516e3c659f4011e092cb642080af8f932f5a117d1999f5c8172a",
+      "size_px": [
+        36,
+        24
+      ],
+      "anchor_px": [
+        18,
+        24
+      ],
+      "bbox_px": [
+        3,
+        0,
+        33,
+        24
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "bridge_pier_foot": {
+      "path": "art/maps/forest-bridge-stream-01/modules/supports/pier_foot.png",
+      "sha256": "4d08202925e0d9ae8413c368f52b60355e1d87e685515a56aa004963807cfb3c",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "bbox_px": [
+        3,
+        0,
+        72,
+        72
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "root_mantle_c": {
+      "path": "art/maps/truc-anh-lam/sprites/root_mantle_c.png",
+      "sha256": "dd4db3153b5bddf779bae0732e8b818647bf44ffca352713c63c2d73ccd63518",
+      "size_px": [
+        576,
+        648
+      ],
+      "anchor_px": [
+        288,
+        648
+      ],
+      "bbox_px": [
+        36,
+        0,
+        567,
+        480
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "root_mantle_b": {
+      "path": "art/maps/truc-anh-lam/sprites/root_mantle_b.png",
+      "sha256": "caa48544dfc3de47b2cbecddf3ce6f505106f9c2790a9667e515e4aea70da321",
+      "size_px": [
+        576,
+        648
+      ],
+      "anchor_px": [
+        288,
+        648
+      ],
+      "bbox_px": [
+        93,
+        0,
+        540,
+        471
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "root_fan_b": {
+      "path": "art/maps/truc-anh-lam/sprites/root_fan_b.png",
+      "sha256": "ca41693d105b42563ec77715630fdfa322dcc20b0a9a2a92f302aef77a67e243",
+      "size_px": [
+        864,
+        432
+      ],
+      "anchor_px": [
+        432,
+        432
+      ],
+      "bbox_px": [
+        132,
+        0,
+        738,
+        309
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "overlap_lip_0": {
+      "path": "art/maps/truc-anh-lam/sprites/overlap_lip_0.png",
+      "sha256": "f2c352425ef79ab06d5016d31cc43938599c7e314f1fe198cc4acb8aa09f3f9f",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        72
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "overlap_lip_1": {
+      "path": "art/maps/truc-anh-lam/sprites/overlap_lip_1.png",
+      "sha256": "f2da60842e5f15f36d200fcb12ae5b5ff5d8efb38b7bad137cd5f7cc789c4602",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        72
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "overlap_lip_2": {
+      "path": "art/maps/truc-anh-lam/sprites/overlap_lip_2.png",
+      "sha256": "d0ebc1cf7b7ed5d0d8b9dfa40242526e1b6ba0408b1c89ec80c7314b54a33f3f",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        72
+      ],
+      "collision": "none; JSON proposal owns collision"
+    }
+  },
+  "local_modules": [
+    "bamboo_tall",
+    "bamboo_lean",
+    "bamboo_thin",
+    "bamboo_young",
+    "bamboo_low",
+    "bamboo_ancient",
+    "forest_far",
+    "forest_mid",
+    "forest_ridge",
+    "leaf_litter",
+    "fern",
+    "moss_rocks",
+    "rock_face",
+    "root_fan",
+    "fallen_bamboo",
+    "broken_seal",
+    "timber_brace",
+    "sign_meadow",
+    "sign_cliff",
+    "bamboo_tangled",
+    "bamboo_wind",
+    "forest_canopy",
+    "forest_cliffs",
+    "cliff_wall",
+    "moss_outcrop",
+    "slate_scree",
+    "root_mantle",
+    "seal_rubble",
+    "overlap_shade_0",
+    "overlap_shade_1",
+    "cliff_bands",
+    "root_mantle_c",
+    "root_mantle_b",
+    "root_fan_b",
+    "overlap_lip_0",
+    "overlap_lip_1",
+    "overlap_lip_2"
+  ],
+  "native_lettering_modules": [
+    "sign_meadow",
+    "sign_cliff"
+  ],
+  "actor": {
+    "id": "H01_P00",
+    "pose_index": 0,
+    "root_px": [
+      96,
+      164
+    ],
+    "canvas_px": [
+      192,
+      192
+    ],
+    "sort_order": 100,
+    "surface_y_sort": false,
+    "inputs": {
+      "art-source/maps/approved-inputs/player/vo-phuc/atlas.json": "3c89794d16488aad87645ace835af4512f652027ca4d03ad3c30d779801e50ec",
+      "art-source/maps/approved-inputs/player/vo-phuc/body-atlas.png": "80d31f2a8b4e897ac5023b8bbb4f83f770f553b11754dc7fdae798209379dc13",
+      "art-source/maps/approved-inputs/player/heads/h01-idle.png": "7e3fe24f4077785b5fcd666eb22efd3a09d123ae12bc8450496a8f7f2a375ab4"
+    },
+    "assembly_helper": "art-source/maps/van-khe-thon/renderer.py:read_actor"
+  },
+  "mobs": {
+    "178": {
+      "path": "art/mods/178/sprites/178_hl_0.png",
+      "sha256": "84718a4aabcbbaafcce41a8f7575b9ebf7bb094d9d4b8c1357bac86568a1e52a",
+      "size_px": [
+        200,
+        96
+      ],
+      "anchor_px": [
+        100,
+        93
+      ],
+      "bbox_px": [
+        30,
+        15,
+        169,
+        93
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "131": {
+      "path": "art/mods/131/sprites/131_hl_0.png",
+      "sha256": "662fcae4e4e4f0373a2c530dbe90bc920477145358453e776154c8d8ab6c73e6",
+      "size_px": [
+        132,
+        96
+      ],
+      "anchor_px": [
+        66,
+        93
+      ],
+      "bbox_px": [
+        13,
+        9,
+        123,
+        93
+      ],
+      "collision": "none; JSON proposal owns collision"
+    },
+    "134": {
+      "path": "art/mods/134/sprites/134_hl_0.png",
+      "sha256": "ff02636fcdf75ed4ea6684be258f4a9508db822a66a943d35433f3787d5d601e",
+      "size_px": [
+        144,
+        130
+      ],
+      "anchor_px": [
+        72,
+        124
+      ],
+      "bbox_px": [
+        37,
+        26,
+        106,
+        124
+      ],
+      "collision": "none; JSON proposal owns collision"
+    }
+  },
+  "placements": [
+    {
+      "asset": "forest_ridge",
+      "xy_px": [
+        0,
+        144
+      ],
+      "group": "far_background"
+    },
+    {
+      "asset": "forest_ridge",
+      "xy_px": [
+        2592,
+        144
+      ],
+      "group": "far_background"
+    },
+    {
+      "asset": "forest_ridge",
+      "xy_px": [
+        5184,
+        144
+      ],
+      "group": "far_background"
+    },
+    {
+      "asset": "forest_ridge",
+      "xy_px": [
+        7776,
+        144
+      ],
+      "group": "far_background"
+    },
+    {
+      "asset": "forest_ridge",
+      "xy_px": [
+        10368,
+        144
+      ],
+      "group": "far_background"
+    },
+    {
+      "asset": "forest_ridge",
+      "xy_px": [
+        12960,
+        144
+      ],
+      "group": "far_background"
+    },
+    {
+      "asset": "forest_ridge",
+      "xy_px": [
+        15552,
+        144
+      ],
+      "group": "far_background"
+    },
+    {
+      "asset": "forest_ridge",
+      "xy_px": [
+        18144,
+        144
+      ],
+      "group": "far_background",
+      "crop_px": [
+        0,
+        0,
+        2016,
+        2160
+      ]
+    },
+    {
+      "asset": "forest_far",
+      "xy_px": [
+        648,
+        288
+      ],
+      "group": "far_background"
+    },
+    {
+      "asset": "forest_far",
+      "xy_px": [
+        2736,
+        288
+      ],
+      "group": "far_background"
+    },
+    {
+      "asset": "forest_far",
+      "xy_px": [
+        4536,
+        72
+      ],
+      "group": "far_background"
+    },
+    {
+      "asset": "forest_far",
+      "xy_px": [
+        7344,
+        144
+      ],
+      "group": "far_background"
+    },
+    {
+      "asset": "forest_far",
+      "xy_px": [
+        9936,
+        216
+      ],
+      "group": "far_background"
+    },
+    {
+      "asset": "forest_far",
+      "xy_px": [
+        12528,
+        72
+      ],
+      "group": "far_background"
+    },
+    {
+      "asset": "forest_far",
+      "xy_px": [
+        15120,
+        216
+      ],
+      "group": "far_background"
+    },
+    {
+      "asset": "forest_cliffs",
+      "xy_px": [
+        13680,
+        360
+      ],
+      "group": "far_background"
+    },
+    {
+      "asset": "forest_cliffs",
+      "xy_px": [
+        16272,
+        144
+      ],
+      "group": "far_background"
+    },
+    {
+      "asset": "forest_cliffs",
+      "xy_px": [
+        18864,
+        0
+      ],
+      "group": "far_background",
+      "crop_px": [
+        0,
+        0,
+        1296,
+        1944
+      ]
+    },
+    {
+      "asset": "forest_mid",
+      "xy_px": [
+        3312,
+        360
+      ],
+      "group": "mid_background"
+    },
+    {
+      "asset": "forest_mid",
+      "xy_px": [
+        5472,
+        216
+      ],
+      "group": "mid_background"
+    },
+    {
+      "asset": "forest_mid",
+      "xy_px": [
+        8208,
+        144
+      ],
+      "group": "mid_background"
+    },
+    {
+      "asset": "forest_mid",
+      "xy_px": [
+        10728,
+        72
+      ],
+      "group": "mid_background"
+    },
+    {
+      "asset": "forest_mid",
+      "xy_px": [
+        13968,
+        144
+      ],
+      "group": "mid_background"
+    },
+    {
+      "asset": "forest_canopy",
+      "xy_px": [
+        7344,
+        648
+      ],
+      "group": "mid_background"
+    },
+    {
+      "asset": "forest_canopy",
+      "xy_px": [
+        9936,
+        792
+      ],
+      "group": "mid_background"
+    },
+    {
+      "asset": "forest_canopy",
+      "xy_px": [
+        12096,
+        432
+      ],
+      "group": "mid_background"
+    },
+    {
+      "asset": "forest_far",
+      "xy_px": [
+        16920,
+        432
+      ],
+      "group": "mid_background",
+      "crop_px": [
+        0,
+        0,
+        864,
+        1944
+      ]
+    },
+    {
+      "asset": "forest_far",
+      "xy_px": [
+        19008,
+        432
+      ],
+      "group": "mid_background",
+      "crop_px": [
+        0,
+        0,
+        432,
+        1944
+      ]
+    },
+    {
+      "asset": "flower_tree_leaning",
+      "xy_px": [
+        468,
+        1560
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        792,
+        2232
+      ]
+    },
+    {
+      "asset": "bamboo_young",
+      "xy_px": [
+        1596,
+        1944
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        1740,
+        2376
+      ]
+    },
+    {
+      "asset": "bamboo_wind",
+      "xy_px": [
+        2262,
+        1368
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        2592,
+        2376
+      ]
+    },
+    {
+      "asset": "bamboo_low",
+      "xy_px": [
+        3363,
+        1872
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        3651,
+        2376
+      ]
+    },
+    {
+      "asset": "bamboo_tangled",
+      "xy_px": [
+        4536,
+        360
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        4866,
+        1656
+      ]
+    },
+    {
+      "asset": "bamboo_thin",
+      "xy_px": [
+        5487,
+        456
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        5811,
+        1656
+      ]
+    },
+    {
+      "asset": "bamboo_lean",
+      "xy_px": [
+        6480,
+        864
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        6984,
+        2016
+      ]
+    },
+    {
+      "asset": "bamboo_young",
+      "xy_px": [
+        7290,
+        1584
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        7434,
+        2016
+      ]
+    },
+    {
+      "asset": "bamboo_tangled",
+      "xy_px": [
+        8022,
+        936
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        8352,
+        2232
+      ]
+    },
+    {
+      "asset": "bamboo_thin",
+      "xy_px": [
+        8676,
+        1032
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        9000,
+        2232
+      ]
+    },
+    {
+      "asset": "bamboo_ancient",
+      "xy_px": [
+        10416,
+        0
+      ],
+      "group": "surface_props",
+      "crop_px": [
+        0,
+        72,
+        1152,
+        1584
+      ],
+      "feet_px": [
+        10992,
+        1512
+      ]
+    },
+    {
+      "asset": "bamboo_tangled",
+      "xy_px": [
+        12672,
+        576
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        13002,
+        1872
+      ]
+    },
+    {
+      "asset": "bamboo_low",
+      "xy_px": [
+        13371,
+        1368
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        13659,
+        1872
+      ]
+    },
+    {
+      "asset": "bamboo_ancient",
+      "xy_px": [
+        14001,
+        504
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        14577,
+        2088
+      ]
+    },
+    {
+      "asset": "bamboo_wind",
+      "xy_px": [
+        15438,
+        576
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        15768,
+        1584
+      ]
+    },
+    {
+      "asset": "bamboo_thin",
+      "xy_px": [
+        15999,
+        384
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        16323,
+        1584
+      ]
+    },
+    {
+      "asset": "bamboo_tall",
+      "xy_px": [
+        18465,
+        288
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        18897,
+        1584
+      ]
+    },
+    {
+      "asset": "bamboo_young",
+      "xy_px": [
+        19296,
+        1152
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        19440,
+        1584
+      ]
+    },
+    {
+      "asset": "flower_carpet_white",
+      "xy_px": [
+        324,
+        2178
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        504,
+        2232
+      ]
+    },
+    {
+      "asset": "broken_seal",
+      "xy_px": [
+        10062,
+        1152
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        10224,
+        1656
+      ]
+    },
+    {
+      "asset": "seal_rubble",
+      "xy_px": [
+        9744,
+        1548
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        10068,
+        1656
+      ]
+    },
+    {
+      "asset": "sign_meadow",
+      "xy_px": [
+        144,
+        2160
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        288,
+        2232
+      ]
+    },
+    {
+      "asset": "sign_cliff",
+      "xy_px": [
+        19656,
+        1512
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        19800,
+        1584
+      ]
+    },
+    {
+      "asset": "slate_scree",
+      "xy_px": [
+        741,
+        2106
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        957,
+        2232
+      ]
+    },
+    {
+      "asset": "moss_outcrop",
+      "xy_px": [
+        3096,
+        2124
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        3456,
+        2376
+      ]
+    },
+    {
+      "asset": "moss_rocks",
+      "xy_px": [
+        5292,
+        1296
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        5616,
+        1656
+      ]
+    },
+    {
+      "asset": "moss_outcrop",
+      "xy_px": [
+        5184,
+        1764
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        5544,
+        2016
+      ]
+    },
+    {
+      "asset": "slate_scree",
+      "xy_px": [
+        7149,
+        1890
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        7365,
+        2016
+      ]
+    },
+    {
+      "asset": "moss_outcrop",
+      "xy_px": [
+        9198,
+        1404
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        9558,
+        1656
+      ]
+    },
+    {
+      "asset": "slate_scree",
+      "xy_px": [
+        9384,
+        2106
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        9600,
+        2232
+      ]
+    },
+    {
+      "asset": "moss_outcrop",
+      "xy_px": [
+        11592,
+        1620
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        11952,
+        1872
+      ]
+    },
+    {
+      "asset": "slate_scree",
+      "xy_px": [
+        14316,
+        1962
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        14532,
+        2088
+      ]
+    },
+    {
+      "asset": "moss_rocks",
+      "xy_px": [
+        15372,
+        1728
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        15696,
+        2088
+      ]
+    },
+    {
+      "asset": "moss_outcrop",
+      "xy_px": [
+        15864,
+        1332
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        16224,
+        1584
+      ]
+    },
+    {
+      "asset": "slate_scree",
+      "xy_px": [
+        18792,
+        1458
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        19008,
+        1584
+      ]
+    },
+    {
+      "asset": "fern",
+      "xy_px": [
+        792,
+        2088
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        936,
+        2232
+      ]
+    },
+    {
+      "asset": "leaf_litter",
+      "xy_px": [
+        2088,
+        2334
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        2304,
+        2376
+      ]
+    },
+    {
+      "asset": "leaf_litter",
+      "xy_px": [
+        3096,
+        2334
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        3312,
+        2376
+      ]
+    },
+    {
+      "asset": "fern",
+      "xy_px": [
+        3930,
+        2160
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        4074,
+        2304
+      ]
+    },
+    {
+      "asset": "leaf_litter",
+      "xy_px": [
+        4680,
+        1614
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        4896,
+        1656
+      ]
+    },
+    {
+      "asset": "leaf_litter",
+      "xy_px": [
+        5256,
+        1974
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        5472,
+        2016
+      ]
+    },
+    {
+      "asset": "fern",
+      "xy_px": [
+        6480,
+        1872
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        6624,
+        2016
+      ]
+    },
+    {
+      "asset": "leaf_litter",
+      "xy_px": [
+        7980,
+        2190
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        8196,
+        2232
+      ]
+    },
+    {
+      "asset": "leaf_litter",
+      "xy_px": [
+        9288,
+        1614
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        9504,
+        1656
+      ]
+    },
+    {
+      "asset": "fern",
+      "xy_px": [
+        9720,
+        2088
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        9864,
+        2232
+      ]
+    },
+    {
+      "asset": "leaf_litter",
+      "xy_px": [
+        9957,
+        1614
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        10173,
+        1656
+      ]
+    },
+    {
+      "asset": "leaf_litter",
+      "xy_px": [
+        10821,
+        1470
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        11037,
+        1512
+      ]
+    },
+    {
+      "asset": "fern",
+      "xy_px": [
+        12210,
+        1728
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        12354,
+        1872
+      ]
+    },
+    {
+      "asset": "leaf_litter",
+      "xy_px": [
+        14316,
+        2046
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        14532,
+        2088
+      ]
+    },
+    {
+      "asset": "leaf_litter",
+      "xy_px": [
+        15264,
+        2046
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        15480,
+        2088
+      ]
+    },
+    {
+      "asset": "fern",
+      "xy_px": [
+        16128,
+        1440
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        16272,
+        1584
+      ]
+    },
+    {
+      "asset": "leaf_litter",
+      "xy_px": [
+        17280,
+        1686
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        17496,
+        1728
+      ]
+    },
+    {
+      "asset": "leaf_litter",
+      "xy_px": [
+        19008,
+        1542
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        19224,
+        1584
+      ]
+    },
+    {
+      "asset": "fallen_bamboo",
+      "xy_px": [
+        3297,
+        2232
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        3621,
+        2376
+      ]
+    },
+    {
+      "asset": "fallen_bamboo",
+      "xy_px": [
+        6804,
+        1872
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        7128,
+        2016
+      ]
+    },
+    {
+      "asset": "fallen_bamboo",
+      "xy_px": [
+        11793,
+        1728
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        12117,
+        1872
+      ]
+    },
+    {
+      "asset": "fallen_bamboo",
+      "xy_px": [
+        15012,
+        1944
+      ],
+      "group": "surface_props",
+      "feet_px": [
+        15336,
+        2088
+      ]
+    },
+    {
+      "asset": "creek_bank",
+      "xy_px": [
+        2448,
+        2160
+      ],
+      "group": "creek_bank"
+    }
+  ],
+  "material_placements": [
+    {
+      "asset": "rock_face",
+      "xy_px": [
+        7632,
+        2184
+      ]
+    },
+    {
+      "asset": "root_fan",
+      "xy_px": [
+        4608,
+        1752
+      ]
+    },
+    {
+      "asset": "cliff_wall",
+      "xy_px": [
+        4536,
+        1656
+      ]
+    },
+    {
+      "asset": "meadow_cliff_0",
+      "xy_px": [
+        5400,
+        1800
+      ]
+    },
+    {
+      "asset": "root_mantle",
+      "xy_px": [
+        7632,
+        2280
+      ]
+    },
+    {
+      "asset": "root_fan_b",
+      "xy_px": [
+        9000,
+        1776
+      ]
+    },
+    {
+      "asset": "cliff_bands",
+      "xy_px": [
+        10368,
+        1728
+      ]
+    },
+    {
+      "asset": "cliff_wall",
+      "xy_px": [
+        11304,
+        1728
+      ]
+    },
+    {
+      "asset": "root_mantle_b",
+      "xy_px": [
+        12312,
+        1848
+      ]
+    },
+    {
+      "asset": "cliff_bands",
+      "xy_px": [
+        13968,
+        2088
+      ]
+    },
+    {
+      "asset": "cliff_wall",
+      "xy_px": [
+        14760,
+        1656
+      ]
+    },
+    {
+      "asset": "root_mantle_c",
+      "xy_px": [
+        15840,
+        1656
+      ]
+    },
+    {
+      "asset": "cliff_wall",
+      "xy_px": [
+        16488,
+        1656
+      ]
+    },
+    {
+      "asset": "cliff_bands",
+      "xy_px": [
+        17856,
+        1800
+      ]
+    },
+    {
+      "asset": "cliff_wall",
+      "xy_px": [
+        18864,
+        1752
+      ]
+    }
+  ],
+  "ground_details": [
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        3456,
+        2304
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        3528,
+        2304
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        3600,
+        2304
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        3672,
+        2160
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        3744,
+        2160
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        3816,
+        2160
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        3888,
+        2016
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        3960,
+        2016
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        4032,
+        2016
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        4104,
+        1872
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        4176,
+        1872
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        4248,
+        1872
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        4320,
+        1728
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        4392,
+        1728
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        4464,
+        1584
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        4536,
+        1584
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        4608,
+        1584
+      ]
+    },
+    {
+      "asset": "overlap_shade_1",
+      "xy_px": [
+        4680,
+        1656
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        4752,
+        1656
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        4824,
+        1656
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        4896,
+        1656
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        4968,
+        1656
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        5040,
+        1656
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        5112,
+        1656
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        5184,
+        1656
+      ]
+    },
+    {
+      "asset": "overlap_shade_1",
+      "xy_px": [
+        5256,
+        1656
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        5328,
+        1656
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        5400,
+        1656
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        5472,
+        1656
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        5544,
+        1656
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        5616,
+        1656
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        5688,
+        1656
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        5760,
+        1656
+      ]
+    },
+    {
+      "asset": "overlap_shade_1",
+      "xy_px": [
+        5832,
+        1656
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        5904,
+        1656
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        5976,
+        1656
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        6048,
+        1512
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        6120,
+        1512
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        6192,
+        1512
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        6264,
+        1584
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        6336,
+        1584
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        6408,
+        1584
+      ]
+    },
+    {
+      "asset": "overlap_shade_1",
+      "xy_px": [
+        6480,
+        1728
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        6552,
+        1728
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        6624,
+        1728
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        6696,
+        1872
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        6768,
+        1872
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        6840,
+        1872
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        6912,
+        1872
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        6984,
+        1944
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        7056,
+        1944
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        7128,
+        1944
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        7200,
+        1944
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        7272,
+        2016
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        7344,
+        2016
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        7416,
+        2016
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        7488,
+        2016
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        8280,
+        2160
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        8352,
+        2160
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        8424,
+        2160
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        8496,
+        2016
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        8568,
+        2016
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        8640,
+        2016
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        8712,
+        1872
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        8784,
+        1872
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        8856,
+        1872
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        8928,
+        1728
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        9000,
+        1728
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        9072,
+        1728
+      ]
+    },
+    {
+      "asset": "overlap_shade_1",
+      "xy_px": [
+        9144,
+        1728
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        9216,
+        1656
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        9288,
+        1656
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        9360,
+        1656
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        9432,
+        1656
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        9504,
+        1656
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        9576,
+        1656
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        9648,
+        1656
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        9720,
+        1656
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        9792,
+        1656
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        9864,
+        1656
+      ]
+    },
+    {
+      "asset": "overlap_shade_1",
+      "xy_px": [
+        9936,
+        1656
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        10008,
+        1656
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        10080,
+        1656
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        10152,
+        1656
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        10224,
+        1656
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        10296,
+        1656
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        10368,
+        1584
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        10440,
+        1584
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        10512,
+        1584
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        10584,
+        1512
+      ]
+    },
+    {
+      "asset": "overlap_shade_1",
+      "xy_px": [
+        10656,
+        1512
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        10728,
+        1512
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        10800,
+        1512
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        10872,
+        1512
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        10944,
+        1512
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        11016,
+        1512
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        11088,
+        1512
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        11160,
+        1512
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        11232,
+        1584
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        11304,
+        1584
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        11376,
+        1584
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        11448,
+        1656
+      ]
+    },
+    {
+      "asset": "overlap_shade_1",
+      "xy_px": [
+        11520,
+        1656
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        11592,
+        1656
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        11664,
+        1728
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        11736,
+        1728
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        11808,
+        1728
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        11880,
+        1728
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        11952,
+        1800
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        12024,
+        1800
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        12096,
+        1800
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        12168,
+        1800
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        12240,
+        1800
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        12312,
+        1800
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        12384,
+        1872
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        12456,
+        1872
+      ]
+    },
+    {
+      "asset": "overlap_shade_1",
+      "xy_px": [
+        12528,
+        1872
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        12600,
+        1944
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        12672,
+        1944
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        12744,
+        1944
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        12816,
+        1872
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        12888,
+        1872
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        12960,
+        1872
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        13032,
+        1872
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        13104,
+        1872
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        13176,
+        1872
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        14544,
+        2016
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        14616,
+        2016
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        14688,
+        2016
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        14760,
+        1872
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        14832,
+        1872
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        14904,
+        1872
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        14976,
+        1728
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        15048,
+        1728
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        15120,
+        1728
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        15192,
+        1656
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        15264,
+        1656
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        15336,
+        1656
+      ]
+    },
+    {
+      "asset": "overlap_shade_1",
+      "xy_px": [
+        15408,
+        1584
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        15480,
+        1584
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        15552,
+        1584
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        15624,
+        1584
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        15696,
+        1584
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        15768,
+        1584
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        15840,
+        1584
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        15912,
+        1584
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        15984,
+        1584
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        16056,
+        1584
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        16128,
+        1584
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        16200,
+        1584
+      ]
+    },
+    {
+      "asset": "overlap_shade_1",
+      "xy_px": [
+        16272,
+        1584
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        16344,
+        1584
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        16416,
+        1584
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        16488,
+        1584
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        16560,
+        1512
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        16632,
+        1512
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        16704,
+        1512
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        16776,
+        1440
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        16848,
+        1440
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        16920,
+        1440
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        16992,
+        1440
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        17064,
+        1512
+      ]
+    },
+    {
+      "asset": "overlap_shade_1",
+      "xy_px": [
+        17136,
+        1512
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        17208,
+        1512
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        17280,
+        1512
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        17352,
+        1584
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        17424,
+        1584
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        17496,
+        1584
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        17568,
+        1584
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        17640,
+        1512
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        17712,
+        1512
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        17784,
+        1512
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        17856,
+        1512
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        17928,
+        1440
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        18000,
+        1440
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        18072,
+        1440
+      ]
+    },
+    {
+      "asset": "overlap_shade_1",
+      "xy_px": [
+        18144,
+        1440
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        18216,
+        1368
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        18288,
+        1368
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        18360,
+        1368
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        18432,
+        1512
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        18504,
+        1512
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        18576,
+        1512
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        18648,
+        1584
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        18720,
+        1584
+      ]
+    },
+    {
+      "asset": "overlap_shade_0",
+      "xy_px": [
+        18792,
+        1584
+      ]
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        3528,
+        2376
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        3600,
+        2376
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        3672,
+        2376
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        3744,
+        2376
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        3816,
+        2376
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        3960,
+        2304
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        4032,
+        2304
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        4176,
+        2232
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        4248,
+        2232
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        4392,
+        2160
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        4464,
+        2160
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        4608,
+        2088
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        4680,
+        2088
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        4752,
+        2088
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        4896,
+        2016
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        4968,
+        2016
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        5040,
+        2016
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        5112,
+        2016
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        5184,
+        2016
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        5256,
+        2016
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        5328,
+        2016
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        5400,
+        2016
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        5472,
+        2016
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        5544,
+        2016
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        5616,
+        2016
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        5688,
+        2016
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        5760,
+        2016
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        5832,
+        2016
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        5904,
+        2016
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        5976,
+        2016
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        6048,
+        2016
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        6120,
+        2016
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        6192,
+        2016
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        6264,
+        2016
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        6336,
+        2016
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        6408,
+        2016
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        6480,
+        2016
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        6552,
+        2016
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        6624,
+        2016
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        6696,
+        2016
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        6768,
+        2016
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        6840,
+        2016
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        6912,
+        2016
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        6984,
+        2016
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        7056,
+        2016
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        7128,
+        2016
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        7200,
+        2016
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        7272,
+        2016
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        7344,
+        2016
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        7416,
+        2016
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        8352,
+        2232
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        8424,
+        2232
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        8496,
+        2232
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        8568,
+        2232
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        8640,
+        2232
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        8712,
+        2232
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        8784,
+        2232
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        8856,
+        2232
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        8928,
+        2232
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        9000,
+        2232
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        9072,
+        2232
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        9144,
+        2232
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        9216,
+        2232
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        9288,
+        2232
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        9360,
+        2232
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        9432,
+        2232
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        9504,
+        2232
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        9576,
+        2232
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        9648,
+        2232
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        9720,
+        2232
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        9792,
+        2232
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        9864,
+        2232
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        9936,
+        2232
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        10008,
+        2232
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        10080,
+        2232
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        10152,
+        2232
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        10296,
+        2160
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        10368,
+        2160
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        10512,
+        2088
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        10584,
+        2088
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        10728,
+        2016
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        10800,
+        2016
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        10944,
+        1944
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        11016,
+        1944
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        11160,
+        1872
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        11232,
+        1872
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        11304,
+        1872
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        11376,
+        1872
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        11448,
+        1872
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        11520,
+        1872
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        11592,
+        1872
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        11664,
+        1872
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        11736,
+        1872
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        11808,
+        1872
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        11880,
+        1872
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        11952,
+        1872
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        12024,
+        1872
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        12096,
+        1872
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        12168,
+        1872
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        12240,
+        1872
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        12384,
+        2016
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        12456,
+        2016
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        12528,
+        2016
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        12600,
+        2016
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        12672,
+        2016
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        12744,
+        2016
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        12888,
+        1872
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        12960,
+        1872
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        13032,
+        1872
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        13104,
+        1872
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        14616,
+        2088
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        14688,
+        2088
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        14760,
+        2088
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        14832,
+        2088
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        14904,
+        2088
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        14976,
+        2088
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        15048,
+        2088
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        15120,
+        2088
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        15192,
+        2088
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        15264,
+        2088
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        15336,
+        2088
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        15408,
+        2088
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        15480,
+        2088
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        15552,
+        2088
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        15624,
+        2088
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        15696,
+        2088
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        15768,
+        2088
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        15840,
+        2088
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        15912,
+        2088
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        15984,
+        2088
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        16056,
+        2088
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        16128,
+        2088
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        16200,
+        2088
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        16272,
+        2088
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        16344,
+        2088
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        16488,
+        2016
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        16560,
+        2016
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        16704,
+        1944
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        16776,
+        1944
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        16920,
+        1872
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        16992,
+        1872
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        17136,
+        1800
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        17208,
+        1800
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        17352,
+        1728
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        17424,
+        1728
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        17496,
+        1728
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        17568,
+        1728
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        17640,
+        1728
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        17712,
+        1728
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        17784,
+        1728
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        17856,
+        1728
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        17928,
+        1728
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        18000,
+        1728
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        18072,
+        1728
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        18144,
+        1728
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_1",
+      "xy_px": [
+        18216,
+        1728
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        18288,
+        1728
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        18360,
+        1728
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        18504,
+        1656
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_0",
+      "xy_px": [
+        18576,
+        1656
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    },
+    {
+      "asset": "overlap_lip_2",
+      "xy_px": [
+        18720,
+        1584
+      ],
+      "role": "visual-only lower ledge material; same cap alpha/edges; no surface or collider"
+    }
+  ],
+  "scenery": [],
+  "cameras": {
+    "west": [
+      2376,
+      1512,
+      1920,
+      1080
+    ],
+    "center": [
+      9288,
+      1296,
+      1920,
+      1080
+    ],
+    "east": [
+      16632,
+      792,
+      1920,
+      1080
+    ]
+  },
+  "camera_actor_feet": {
+    "west": [
+      3792,
+      2376
+    ],
+    "center": [
+      9936,
+      2232
+    ],
+    "east": [
+      17064,
+      1440
+    ]
+  },
+  "closeups": {
+    "entry": [
+      0,
+      1440,
+      1920,
+      1080
+    ],
+    "wolf-trail": [
+      3888,
+      1440,
+      1920,
+      1080
+    ],
+    "stream": [
+      2016,
+      1512,
+      1920,
+      1080
+    ],
+    "armored-west": [
+      4248,
+      1080,
+      1920,
+      1080
+    ],
+    "seal": [
+      9216,
+      720,
+      1920,
+      1080
+    ],
+    "deep-forest": [
+      8568,
+      1512,
+      1920,
+      1080
+    ],
+    "bridge-west": [
+      4464,
+      1008,
+      1920,
+      1080
+    ],
+    "bridge-seal": [
+      10368,
+      864,
+      1920,
+      1080
+    ],
+    "east-overlap": [
+      14832,
+      1296,
+      1920,
+      1080
+    ],
+    "landmark": [
+      13824,
+      216,
+      1920,
+      2160
+    ],
+    "cliff-exit": [
+      18240,
+      864,
+      1920,
+      1080
+    ],
+    "bridge-east": [
+      17496,
+      864,
+      1920,
+      1080
+    ]
+  },
+  "render_order": [
+    "far mountain",
+    "far bamboo",
+    "mid forest",
+    "background creek",
+    "ground/opaque upper/lower cap",
+    "material",
+    "wood supports + decks",
+    "surface props",
+    "mobs",
+    "H01"
+  ],
+  "landmark": {
+    "id": "ancient_bamboo_grove",
+    "asset": "bamboo_ancient",
+    "feet_px": [
+      14577,
+      2088
+    ],
+    "role": "natural art only"
+  },
+  "research_ids": [
+    5,
+    135,
+    72,
+    25,
+    23,
+    69,
+    162,
+    13,
+    71,
+    50,
+    70,
+    18,
+    74
+  ],
+  "polish_version": "Polish03",
+  "zone_notes": {
+    "entry": "bright sparse grove / flowers fade out",
+    "stream": "open wolf lane / reeds and quiet creek",
+    "west": "short level bridge / earth shoulders / dense trúc",
+    "seal": "darkest middle-depth crowns / open seal court / gallery",
+    "east": "jagged moss walls / ancient bamboo / asymmetric ridge",
+    "exit": "open gray cliffs / sparse young bamboo"
+  },
+  "zone_reviews": {
+    "entry": {
+      "rect_px": [
+        0,
+        1440,
+        1920,
+        1080
+      ],
+      "actor_feet_px": [
+        960,
+        2232
+      ]
+    },
+    "stream": {
+      "rect_px": [
+        2016,
+        1512,
+        1920,
+        1080
+      ],
+      "actor_feet_px": [
+        3792,
+        2376
+      ]
+    },
+    "west": {
+      "rect_px": [
+        4464,
+        1080,
+        1920,
+        1080
+      ],
+      "actor_feet_px": [
+        5808,
+        1656
+      ]
+    },
+    "seal": {
+      "rect_px": [
+        9000,
+        720,
+        1920,
+        1080
+      ],
+      "actor_feet_px": [
+        9936,
+        1656
+      ]
+    },
+    "east": {
+      "rect_px": [
+        14400,
+        1296,
+        1920,
+        1080
+      ],
+      "actor_feet_px": [
+        15984,
+        2088
+      ]
+    },
+    "exit": {
+      "rect_px": [
+        18240,
+        864,
+        1920,
+        1080
+      ],
+      "actor_feet_px": [
+        20016,
+        1584
+      ]
+    }
+  },
+  "polish03_changes": {
+    "scope": "artwork only; complete Polish02 layout bytes locked",
+    "stone": "smaller rounded stepped clusters, broken value patches, moss, alpha pockets exposing real soil",
+    "roots": "five distinct tapered branching systems; low contrast earth colours",
+    "bridges": "same 3 geometries; inset beam, original kit post neck/pier feet, timber grain and pins; no depth or collision change",
+    "overlap": "opaque body and original caps retained; local interior cap finish preserves alpha and 9px seam margin",
+    "bamboo": "culm node underside and short weathered highlights; silhouette/camera anchors retained",
+    "seal": "interior stone weathering and basal moss; no new glyph/effect/objective",
+    "runtime": "PENDING; static artwork checks do not prove movement, combat, camera or AI"
+  },
+  "version": "truc-anh-lam-approved-v2"
+}

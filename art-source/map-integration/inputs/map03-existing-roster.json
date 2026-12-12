@@ -1,0 +1,666 @@
+{
+  "root": "MapRoot_MockSuongHoa",
+  "spawn": [
+    4.8,
+    4.5
+  ],
+  "mobs": [
+    {
+      "slot": 0,
+      "id": "arena-53",
+      "level": 2,
+      "group": "SHN_WestUpper",
+      "home": [
+        4.45,
+        4.5
+      ],
+      "walk": [
+        3.0,
+        7.5
+      ],
+      "patrol": [
+        3.0,
+        4.7
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_53.asset",
+      "definitionJson": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"Mob_53\",\"m_EditorClassIdentifier\":\"HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeMobDefinition\",\"id\":\"arena-53\",\"displayName\":\"Nấm Yêu\",\"poses\":[{\"fileID\":-1318766607,\"guid\":\"6de26d6931feb2364a54fff3fd71e0e9\",\"type\":3},{\"fileID\":-1115724277,\"guid\":\"6de26d6931feb2364a54fff3fd71e0e9\",\"type\":3},{\"fileID\":-1901093097,\"guid\":\"6de26d6931feb2364a54fff3fd71e0e9\",\"type\":3}],\"idle\":[0],\"move\":[1,1,0,0],\"attack\":[0],\"reaction\":2,\"level\":2,\"boss\":false,\"dummy\":false,\"projectile\":true,\"flying\":false,\"rangedBodies\":[],\"targetEffects\":[],\"visualScale\":1.0,\"effectOffsetX\":-1.5,\"sampleSeconds\":0.10000000149011612,\"idleSeconds\":0.5,\"statusSize\":{\"x\":0.78125,\"y\":0.71875}}}",
+      "stats": ""
+    },
+    {
+      "slot": 1,
+      "id": "arena-53",
+      "level": 2,
+      "group": "SHN_WestUpper",
+      "home": [
+        6.05,
+        4.5
+      ],
+      "walk": [
+        3.0,
+        7.5
+      ],
+      "patrol": [
+        5.8,
+        7.5
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_53.asset",
+      "definitionJson": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"Mob_53\",\"m_EditorClassIdentifier\":\"HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeMobDefinition\",\"id\":\"arena-53\",\"displayName\":\"Nấm Yêu\",\"poses\":[{\"fileID\":-1318766607,\"guid\":\"6de26d6931feb2364a54fff3fd71e0e9\",\"type\":3},{\"fileID\":-1115724277,\"guid\":\"6de26d6931feb2364a54fff3fd71e0e9\",\"type\":3},{\"fileID\":-1901093097,\"guid\":\"6de26d6931feb2364a54fff3fd71e0e9\",\"type\":3}],\"idle\":[0],\"move\":[1,1,0,0],\"attack\":[0],\"reaction\":2,\"level\":2,\"boss\":false,\"dummy\":false,\"projectile\":true,\"flying\":false,\"rangedBodies\":[],\"targetEffects\":[],\"visualScale\":1.0,\"effectOffsetX\":-1.5,\"sampleSeconds\":0.10000000149011612,\"idleSeconds\":0.5,\"statusSize\":{\"x\":0.78125,\"y\":0.71875}}}",
+      "stats": ""
+    },
+    {
+      "slot": 2,
+      "id": "arena-53",
+      "level": 2,
+      "group": "SHN_NamWestLow",
+      "home": [
+        12.7,
+        3.75
+      ],
+      "walk": [
+        10.5,
+        16.5
+      ],
+      "patrol": [
+        10.5,
+        12.95
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_53.asset",
+      "definitionJson": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"Mob_53\",\"m_EditorClassIdentifier\":\"HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeMobDefinition\",\"id\":\"arena-53\",\"displayName\":\"Nấm Yêu\",\"poses\":[{\"fileID\":-1318766607,\"guid\":\"6de26d6931feb2364a54fff3fd71e0e9\",\"type\":3},{\"fileID\":-1115724277,\"guid\":\"6de26d6931feb2364a54fff3fd71e0e9\",\"type\":3},{\"fileID\":-1901093097,\"guid\":\"6de26d6931feb2364a54fff3fd71e0e9\",\"type\":3}],\"idle\":[0],\"move\":[1,1,0,0],\"attack\":[0],\"reaction\":2,\"level\":2,\"boss\":false,\"dummy\":false,\"projectile\":true,\"flying\":false,\"rangedBodies\":[],\"targetEffects\":[],\"visualScale\":1.0,\"effectOffsetX\":-1.5,\"sampleSeconds\":0.10000000149011612,\"idleSeconds\":0.5,\"statusSize\":{\"x\":0.78125,\"y\":0.71875}}}",
+      "stats": ""
+    },
+    {
+      "slot": 3,
+      "id": "arena-53",
+      "level": 2,
+      "group": "SHN_NamWestLow",
+      "home": [
+        14.3,
+        3.75
+      ],
+      "walk": [
+        10.5,
+        16.5
+      ],
+      "patrol": [
+        14.05,
+        16.5
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_53.asset",
+      "definitionJson": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"Mob_53\",\"m_EditorClassIdentifier\":\"HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeMobDefinition\",\"id\":\"arena-53\",\"displayName\":\"Nấm Yêu\",\"poses\":[{\"fileID\":-1318766607,\"guid\":\"6de26d6931feb2364a54fff3fd71e0e9\",\"type\":3},{\"fileID\":-1115724277,\"guid\":\"6de26d6931feb2364a54fff3fd71e0e9\",\"type\":3},{\"fileID\":-1901093097,\"guid\":\"6de26d6931feb2364a54fff3fd71e0e9\",\"type\":3}],\"idle\":[0],\"move\":[1,1,0,0],\"attack\":[0],\"reaction\":2,\"level\":2,\"boss\":false,\"dummy\":false,\"projectile\":true,\"flying\":false,\"rangedBodies\":[],\"targetEffects\":[],\"visualScale\":1.0,\"effectOffsetX\":-1.5,\"sampleSeconds\":0.10000000149011612,\"idleSeconds\":0.5,\"statusSize\":{\"x\":0.78125,\"y\":0.71875}}}",
+      "stats": ""
+    },
+    {
+      "slot": 4,
+      "id": "arena-53",
+      "level": 2,
+      "group": "SHN_NamWestDeck",
+      "home": [
+        19.8,
+        5.25
+      ],
+      "walk": [
+        18.4,
+        22.8
+      ],
+      "patrol": [
+        18.4,
+        20.05
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_53.asset",
+      "definitionJson": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"Mob_53\",\"m_EditorClassIdentifier\":\"HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeMobDefinition\",\"id\":\"arena-53\",\"displayName\":\"Nấm Yêu\",\"poses\":[{\"fileID\":-1318766607,\"guid\":\"6de26d6931feb2364a54fff3fd71e0e9\",\"type\":3},{\"fileID\":-1115724277,\"guid\":\"6de26d6931feb2364a54fff3fd71e0e9\",\"type\":3},{\"fileID\":-1901093097,\"guid\":\"6de26d6931feb2364a54fff3fd71e0e9\",\"type\":3}],\"idle\":[0],\"move\":[1,1,0,0],\"attack\":[0],\"reaction\":2,\"level\":2,\"boss\":false,\"dummy\":false,\"projectile\":true,\"flying\":false,\"rangedBodies\":[],\"targetEffects\":[],\"visualScale\":1.0,\"effectOffsetX\":-1.5,\"sampleSeconds\":0.10000000149011612,\"idleSeconds\":0.5,\"statusSize\":{\"x\":0.78125,\"y\":0.71875}}}",
+      "stats": ""
+    },
+    {
+      "slot": 5,
+      "id": "arena-53",
+      "level": 2,
+      "group": "SHN_NamWestDeck",
+      "home": [
+        21.4,
+        5.25
+      ],
+      "walk": [
+        18.4,
+        22.8
+      ],
+      "patrol": [
+        21.15,
+        22.8
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_53.asset",
+      "definitionJson": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"Mob_53\",\"m_EditorClassIdentifier\":\"HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeMobDefinition\",\"id\":\"arena-53\",\"displayName\":\"Nấm Yêu\",\"poses\":[{\"fileID\":-1318766607,\"guid\":\"6de26d6931feb2364a54fff3fd71e0e9\",\"type\":3},{\"fileID\":-1115724277,\"guid\":\"6de26d6931feb2364a54fff3fd71e0e9\",\"type\":3},{\"fileID\":-1901093097,\"guid\":\"6de26d6931feb2364a54fff3fd71e0e9\",\"type\":3}],\"idle\":[0],\"move\":[1,1,0,0],\"attack\":[0],\"reaction\":2,\"level\":2,\"boss\":false,\"dummy\":false,\"projectile\":true,\"flying\":false,\"rangedBodies\":[],\"targetEffects\":[],\"visualScale\":1.0,\"effectOffsetX\":-1.5,\"sampleSeconds\":0.10000000149011612,\"idleSeconds\":0.5,\"statusSize\":{\"x\":0.78125,\"y\":0.71875}}}",
+      "stats": ""
+    },
+    {
+      "slot": 6,
+      "id": "arena-178",
+      "level": 4,
+      "group": "SHN_SoiMidDeck",
+      "home": [
+        25.5,
+        5.25
+      ],
+      "walk": [
+        24.4,
+        28.2
+      ],
+      "patrol": [
+        24.4,
+        25.75
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_178.asset",
+      "definitionJson": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"Mob_178\",\"m_EditorClassIdentifier\":\"HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeMobDefinition\",\"id\":\"arena-178\",\"displayName\":\"Sương Lang\",\"poses\":[{\"fileID\":812697877,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3},{\"fileID\":-1714102349,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3},{\"fileID\":-1804402042,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3},{\"fileID\":795847898,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3},{\"fileID\":1149314197,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3}],\"idle\":[0],\"move\":[1,2,3],\"attack\":[1,1,0,0],\"reaction\":4,\"level\":4,\"boss\":false,\"dummy\":false,\"projectile\":true,\"flying\":false,\"rangedBodies\":[],\"targetEffects\":[],\"visualScale\":1.0,\"effectOffsetX\":-1.5,\"sampleSeconds\":0.10000000149011612,\"idleSeconds\":0.5,\"statusSize\":{\"x\":1.4479166269302369,\"y\":0.8125}}}",
+      "stats": ""
+    },
+    {
+      "slot": 7,
+      "id": "arena-178",
+      "level": 4,
+      "group": "SHN_SoiMidDeck",
+      "home": [
+        27.1,
+        5.25
+      ],
+      "walk": [
+        24.4,
+        28.2
+      ],
+      "patrol": [
+        26.85,
+        28.2
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_178.asset",
+      "definitionJson": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"Mob_178\",\"m_EditorClassIdentifier\":\"HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeMobDefinition\",\"id\":\"arena-178\",\"displayName\":\"Sương Lang\",\"poses\":[{\"fileID\":812697877,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3},{\"fileID\":-1714102349,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3},{\"fileID\":-1804402042,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3},{\"fileID\":795847898,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3},{\"fileID\":1149314197,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3}],\"idle\":[0],\"move\":[1,2,3],\"attack\":[1,1,0,0],\"reaction\":4,\"level\":4,\"boss\":false,\"dummy\":false,\"projectile\":true,\"flying\":false,\"rangedBodies\":[],\"targetEffects\":[],\"visualScale\":1.0,\"effectOffsetX\":-1.5,\"sampleSeconds\":0.10000000149011612,\"idleSeconds\":0.5,\"statusSize\":{\"x\":1.4479166269302369,\"y\":0.8125}}}",
+      "stats": ""
+    },
+    {
+      "slot": 8,
+      "id": "arena-53",
+      "level": 2,
+      "group": "SHN_NamMidFloor",
+      "home": [
+        27.35,
+        3.75
+      ],
+      "walk": [
+        24.5,
+        33.4
+      ],
+      "patrol": [
+        24.5,
+        27.6
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_53.asset",
+      "definitionJson": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"Mob_53\",\"m_EditorClassIdentifier\":\"HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeMobDefinition\",\"id\":\"arena-53\",\"displayName\":\"Nấm Yêu\",\"poses\":[{\"fileID\":-1318766607,\"guid\":\"6de26d6931feb2364a54fff3fd71e0e9\",\"type\":3},{\"fileID\":-1115724277,\"guid\":\"6de26d6931feb2364a54fff3fd71e0e9\",\"type\":3},{\"fileID\":-1901093097,\"guid\":\"6de26d6931feb2364a54fff3fd71e0e9\",\"type\":3}],\"idle\":[0],\"move\":[1,1,0,0],\"attack\":[0],\"reaction\":2,\"level\":2,\"boss\":false,\"dummy\":false,\"projectile\":true,\"flying\":false,\"rangedBodies\":[],\"targetEffects\":[],\"visualScale\":1.0,\"effectOffsetX\":-1.5,\"sampleSeconds\":0.10000000149011612,\"idleSeconds\":0.5,\"statusSize\":{\"x\":0.78125,\"y\":0.71875}}}",
+      "stats": ""
+    },
+    {
+      "slot": 9,
+      "id": "arena-53",
+      "level": 2,
+      "group": "SHN_NamMidFloor",
+      "home": [
+        28.95,
+        3.75
+      ],
+      "walk": [
+        24.5,
+        33.4
+      ],
+      "patrol": [
+        28.7,
+        29.2
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_53.asset",
+      "definitionJson": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"Mob_53\",\"m_EditorClassIdentifier\":\"HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeMobDefinition\",\"id\":\"arena-53\",\"displayName\":\"Nấm Yêu\",\"poses\":[{\"fileID\":-1318766607,\"guid\":\"6de26d6931feb2364a54fff3fd71e0e9\",\"type\":3},{\"fileID\":-1115724277,\"guid\":\"6de26d6931feb2364a54fff3fd71e0e9\",\"type\":3},{\"fileID\":-1901093097,\"guid\":\"6de26d6931feb2364a54fff3fd71e0e9\",\"type\":3}],\"idle\":[0],\"move\":[1,1,0,0],\"attack\":[0],\"reaction\":2,\"level\":2,\"boss\":false,\"dummy\":false,\"projectile\":true,\"flying\":false,\"rangedBodies\":[],\"targetEffects\":[],\"visualScale\":1.0,\"effectOffsetX\":-1.5,\"sampleSeconds\":0.10000000149011612,\"idleSeconds\":0.5,\"statusSize\":{\"x\":0.78125,\"y\":0.71875}}}",
+      "stats": ""
+    },
+    {
+      "slot": 10,
+      "id": "arena-53",
+      "level": 2,
+      "group": "SHN_NamMidFloor",
+      "home": [
+        30.5500011,
+        3.75
+      ],
+      "walk": [
+        24.5,
+        33.4
+      ],
+      "patrol": [
+        30.3000011,
+        33.4
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_53.asset",
+      "definitionJson": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"Mob_53\",\"m_EditorClassIdentifier\":\"HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeMobDefinition\",\"id\":\"arena-53\",\"displayName\":\"Nấm Yêu\",\"poses\":[{\"fileID\":-1318766607,\"guid\":\"6de26d6931feb2364a54fff3fd71e0e9\",\"type\":3},{\"fileID\":-1115724277,\"guid\":\"6de26d6931feb2364a54fff3fd71e0e9\",\"type\":3},{\"fileID\":-1901093097,\"guid\":\"6de26d6931feb2364a54fff3fd71e0e9\",\"type\":3}],\"idle\":[0],\"move\":[1,1,0,0],\"attack\":[0],\"reaction\":2,\"level\":2,\"boss\":false,\"dummy\":false,\"projectile\":true,\"flying\":false,\"rangedBodies\":[],\"targetEffects\":[],\"visualScale\":1.0,\"effectOffsetX\":-1.5,\"sampleSeconds\":0.10000000149011612,\"idleSeconds\":0.5,\"statusSize\":{\"x\":0.78125,\"y\":0.71875}}}",
+      "stats": ""
+    },
+    {
+      "slot": 11,
+      "id": "arena-53",
+      "level": 2,
+      "group": "SHN_NamMidBridge",
+      "home": [
+        39.15,
+        4.5
+      ],
+      "walk": [
+        35.0,
+        46.5
+      ],
+      "patrol": [
+        35.0,
+        39.4
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_53.asset",
+      "definitionJson": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"Mob_53\",\"m_EditorClassIdentifier\":\"HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeMobDefinition\",\"id\":\"arena-53\",\"displayName\":\"Nấm Yêu\",\"poses\":[{\"fileID\":-1318766607,\"guid\":\"6de26d6931feb2364a54fff3fd71e0e9\",\"type\":3},{\"fileID\":-1115724277,\"guid\":\"6de26d6931feb2364a54fff3fd71e0e9\",\"type\":3},{\"fileID\":-1901093097,\"guid\":\"6de26d6931feb2364a54fff3fd71e0e9\",\"type\":3}],\"idle\":[0],\"move\":[1,1,0,0],\"attack\":[0],\"reaction\":2,\"level\":2,\"boss\":false,\"dummy\":false,\"projectile\":true,\"flying\":false,\"rangedBodies\":[],\"targetEffects\":[],\"visualScale\":1.0,\"effectOffsetX\":-1.5,\"sampleSeconds\":0.10000000149011612,\"idleSeconds\":0.5,\"statusSize\":{\"x\":0.78125,\"y\":0.71875}}}",
+      "stats": ""
+    },
+    {
+      "slot": 12,
+      "id": "arena-53",
+      "level": 2,
+      "group": "SHN_NamMidBridge",
+      "home": [
+        40.75,
+        4.5
+      ],
+      "walk": [
+        35.0,
+        46.5
+      ],
+      "patrol": [
+        40.5,
+        41.0
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_53.asset",
+      "definitionJson": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"Mob_53\",\"m_EditorClassIdentifier\":\"HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeMobDefinition\",\"id\":\"arena-53\",\"displayName\":\"Nấm Yêu\",\"poses\":[{\"fileID\":-1318766607,\"guid\":\"6de26d6931feb2364a54fff3fd71e0e9\",\"type\":3},{\"fileID\":-1115724277,\"guid\":\"6de26d6931feb2364a54fff3fd71e0e9\",\"type\":3},{\"fileID\":-1901093097,\"guid\":\"6de26d6931feb2364a54fff3fd71e0e9\",\"type\":3}],\"idle\":[0],\"move\":[1,1,0,0],\"attack\":[0],\"reaction\":2,\"level\":2,\"boss\":false,\"dummy\":false,\"projectile\":true,\"flying\":false,\"rangedBodies\":[],\"targetEffects\":[],\"visualScale\":1.0,\"effectOffsetX\":-1.5,\"sampleSeconds\":0.10000000149011612,\"idleSeconds\":0.5,\"statusSize\":{\"x\":0.78125,\"y\":0.71875}}}",
+      "stats": ""
+    },
+    {
+      "slot": 13,
+      "id": "arena-53",
+      "level": 2,
+      "group": "SHN_NamMidBridge",
+      "home": [
+        42.35,
+        4.5
+      ],
+      "walk": [
+        35.0,
+        46.5
+      ],
+      "patrol": [
+        42.1,
+        46.5
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_53.asset",
+      "definitionJson": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"Mob_53\",\"m_EditorClassIdentifier\":\"HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeMobDefinition\",\"id\":\"arena-53\",\"displayName\":\"Nấm Yêu\",\"poses\":[{\"fileID\":-1318766607,\"guid\":\"6de26d6931feb2364a54fff3fd71e0e9\",\"type\":3},{\"fileID\":-1115724277,\"guid\":\"6de26d6931feb2364a54fff3fd71e0e9\",\"type\":3},{\"fileID\":-1901093097,\"guid\":\"6de26d6931feb2364a54fff3fd71e0e9\",\"type\":3}],\"idle\":[0],\"move\":[1,1,0,0],\"attack\":[0],\"reaction\":2,\"level\":2,\"boss\":false,\"dummy\":false,\"projectile\":true,\"flying\":false,\"rangedBodies\":[],\"targetEffects\":[],\"visualScale\":1.0,\"effectOffsetX\":-1.5,\"sampleSeconds\":0.10000000149011612,\"idleSeconds\":0.5,\"statusSize\":{\"x\":0.78125,\"y\":0.71875}}}",
+      "stats": ""
+    },
+    {
+      "slot": 14,
+      "id": "arena-178",
+      "level": 4,
+      "group": "SHN_SoiMidIsle",
+      "home": [
+        51.8,
+        4.5
+      ],
+      "walk": [
+        50.2,
+        55.0
+      ],
+      "patrol": [
+        50.2,
+        52.05
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_178.asset",
+      "definitionJson": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"Mob_178\",\"m_EditorClassIdentifier\":\"HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeMobDefinition\",\"id\":\"arena-178\",\"displayName\":\"Sương Lang\",\"poses\":[{\"fileID\":812697877,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3},{\"fileID\":-1714102349,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3},{\"fileID\":-1804402042,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3},{\"fileID\":795847898,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3},{\"fileID\":1149314197,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3}],\"idle\":[0],\"move\":[1,2,3],\"attack\":[1,1,0,0],\"reaction\":4,\"level\":4,\"boss\":false,\"dummy\":false,\"projectile\":true,\"flying\":false,\"rangedBodies\":[],\"targetEffects\":[],\"visualScale\":1.0,\"effectOffsetX\":-1.5,\"sampleSeconds\":0.10000000149011612,\"idleSeconds\":0.5,\"statusSize\":{\"x\":1.4479166269302369,\"y\":0.8125}}}",
+      "stats": ""
+    },
+    {
+      "slot": 15,
+      "id": "arena-178",
+      "level": 4,
+      "group": "SHN_SoiMidIsle",
+      "home": [
+        53.4,
+        4.5
+      ],
+      "walk": [
+        50.2,
+        55.0
+      ],
+      "patrol": [
+        53.15,
+        55.0
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_178.asset",
+      "definitionJson": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"Mob_178\",\"m_EditorClassIdentifier\":\"HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeMobDefinition\",\"id\":\"arena-178\",\"displayName\":\"Sương Lang\",\"poses\":[{\"fileID\":812697877,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3},{\"fileID\":-1714102349,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3},{\"fileID\":-1804402042,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3},{\"fileID\":795847898,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3},{\"fileID\":1149314197,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3}],\"idle\":[0],\"move\":[1,2,3],\"attack\":[1,1,0,0],\"reaction\":4,\"level\":4,\"boss\":false,\"dummy\":false,\"projectile\":true,\"flying\":false,\"rangedBodies\":[],\"targetEffects\":[],\"visualScale\":1.0,\"effectOffsetX\":-1.5,\"sampleSeconds\":0.10000000149011612,\"idleSeconds\":0.5,\"statusSize\":{\"x\":1.4479166269302369,\"y\":0.8125}}}",
+      "stats": ""
+    },
+    {
+      "slot": 16,
+      "id": "arena-178",
+      "level": 4,
+      "group": "SHN_SoiCenterFloor",
+      "home": [
+        59.0500031,
+        3.75
+      ],
+      "walk": [
+        56.5,
+        64.8
+      ],
+      "patrol": [
+        56.5,
+        59.3000031
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_178.asset",
+      "definitionJson": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"Mob_178\",\"m_EditorClassIdentifier\":\"HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeMobDefinition\",\"id\":\"arena-178\",\"displayName\":\"Sương Lang\",\"poses\":[{\"fileID\":812697877,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3},{\"fileID\":-1714102349,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3},{\"fileID\":-1804402042,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3},{\"fileID\":795847898,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3},{\"fileID\":1149314197,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3}],\"idle\":[0],\"move\":[1,2,3],\"attack\":[1,1,0,0],\"reaction\":4,\"level\":4,\"boss\":false,\"dummy\":false,\"projectile\":true,\"flying\":false,\"rangedBodies\":[],\"targetEffects\":[],\"visualScale\":1.0,\"effectOffsetX\":-1.5,\"sampleSeconds\":0.10000000149011612,\"idleSeconds\":0.5,\"statusSize\":{\"x\":1.4479166269302369,\"y\":0.8125}}}",
+      "stats": ""
+    },
+    {
+      "slot": 17,
+      "id": "arena-178",
+      "level": 4,
+      "group": "SHN_SoiCenterFloor",
+      "home": [
+        60.65,
+        3.75
+      ],
+      "walk": [
+        56.5,
+        64.8
+      ],
+      "patrol": [
+        60.4,
+        60.9
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_178.asset",
+      "definitionJson": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"Mob_178\",\"m_EditorClassIdentifier\":\"HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeMobDefinition\",\"id\":\"arena-178\",\"displayName\":\"Sương Lang\",\"poses\":[{\"fileID\":812697877,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3},{\"fileID\":-1714102349,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3},{\"fileID\":-1804402042,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3},{\"fileID\":795847898,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3},{\"fileID\":1149314197,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3}],\"idle\":[0],\"move\":[1,2,3],\"attack\":[1,1,0,0],\"reaction\":4,\"level\":4,\"boss\":false,\"dummy\":false,\"projectile\":true,\"flying\":false,\"rangedBodies\":[],\"targetEffects\":[],\"visualScale\":1.0,\"effectOffsetX\":-1.5,\"sampleSeconds\":0.10000000149011612,\"idleSeconds\":0.5,\"statusSize\":{\"x\":1.4479166269302369,\"y\":0.8125}}}",
+      "stats": ""
+    },
+    {
+      "slot": 18,
+      "id": "arena-178",
+      "level": 4,
+      "group": "SHN_SoiCenterFloor",
+      "home": [
+        62.25,
+        3.75
+      ],
+      "walk": [
+        56.5,
+        64.8
+      ],
+      "patrol": [
+        62.0,
+        64.8
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_178.asset",
+      "definitionJson": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"Mob_178\",\"m_EditorClassIdentifier\":\"HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeMobDefinition\",\"id\":\"arena-178\",\"displayName\":\"Sương Lang\",\"poses\":[{\"fileID\":812697877,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3},{\"fileID\":-1714102349,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3},{\"fileID\":-1804402042,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3},{\"fileID\":795847898,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3},{\"fileID\":1149314197,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3}],\"idle\":[0],\"move\":[1,2,3],\"attack\":[1,1,0,0],\"reaction\":4,\"level\":4,\"boss\":false,\"dummy\":false,\"projectile\":true,\"flying\":false,\"rangedBodies\":[],\"targetEffects\":[],\"visualScale\":1.0,\"effectOffsetX\":-1.5,\"sampleSeconds\":0.10000000149011612,\"idleSeconds\":0.5,\"statusSize\":{\"x\":1.4479166269302369,\"y\":0.8125}}}",
+      "stats": ""
+    },
+    {
+      "slot": 19,
+      "id": "arena-53",
+      "level": 2,
+      "group": "SHN_NamWaterfallDeck",
+      "home": [
+        72.2999954,
+        5.25
+      ],
+      "walk": [
+        72.1,
+        74.1
+      ],
+      "patrol": [
+        72.1,
+        72.5499954
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_53.asset",
+      "definitionJson": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"Mob_53\",\"m_EditorClassIdentifier\":\"HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeMobDefinition\",\"id\":\"arena-53\",\"displayName\":\"Nấm Yêu\",\"poses\":[{\"fileID\":-1318766607,\"guid\":\"6de26d6931feb2364a54fff3fd71e0e9\",\"type\":3},{\"fileID\":-1115724277,\"guid\":\"6de26d6931feb2364a54fff3fd71e0e9\",\"type\":3},{\"fileID\":-1901093097,\"guid\":\"6de26d6931feb2364a54fff3fd71e0e9\",\"type\":3}],\"idle\":[0],\"move\":[1,1,0,0],\"attack\":[0],\"reaction\":2,\"level\":2,\"boss\":false,\"dummy\":false,\"projectile\":true,\"flying\":false,\"rangedBodies\":[],\"targetEffects\":[],\"visualScale\":1.0,\"effectOffsetX\":-1.5,\"sampleSeconds\":0.10000000149011612,\"idleSeconds\":0.5,\"statusSize\":{\"x\":0.78125,\"y\":0.71875}}}",
+      "stats": ""
+    },
+    {
+      "slot": 20,
+      "id": "arena-53",
+      "level": 2,
+      "group": "SHN_NamWaterfallDeck",
+      "home": [
+        73.9,
+        5.25
+      ],
+      "walk": [
+        72.1,
+        74.1
+      ],
+      "patrol": [
+        73.65,
+        74.1
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_53.asset",
+      "definitionJson": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"Mob_53\",\"m_EditorClassIdentifier\":\"HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeMobDefinition\",\"id\":\"arena-53\",\"displayName\":\"Nấm Yêu\",\"poses\":[{\"fileID\":-1318766607,\"guid\":\"6de26d6931feb2364a54fff3fd71e0e9\",\"type\":3},{\"fileID\":-1115724277,\"guid\":\"6de26d6931feb2364a54fff3fd71e0e9\",\"type\":3},{\"fileID\":-1901093097,\"guid\":\"6de26d6931feb2364a54fff3fd71e0e9\",\"type\":3}],\"idle\":[0],\"move\":[1,1,0,0],\"attack\":[0],\"reaction\":2,\"level\":2,\"boss\":false,\"dummy\":false,\"projectile\":true,\"flying\":false,\"rangedBodies\":[],\"targetEffects\":[],\"visualScale\":1.0,\"effectOffsetX\":-1.5,\"sampleSeconds\":0.10000000149011612,\"idleSeconds\":0.5,\"statusSize\":{\"x\":0.78125,\"y\":0.71875}}}",
+      "stats": ""
+    },
+    {
+      "slot": 21,
+      "id": "arena-178",
+      "level": 4,
+      "group": "SHN_SoiEastStep",
+      "home": [
+        80.55,
+        5.25
+      ],
+      "walk": [
+        79.8,
+        82.9
+      ],
+      "patrol": [
+        79.8,
+        80.8
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_178.asset",
+      "definitionJson": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"Mob_178\",\"m_EditorClassIdentifier\":\"HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeMobDefinition\",\"id\":\"arena-178\",\"displayName\":\"Sương Lang\",\"poses\":[{\"fileID\":812697877,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3},{\"fileID\":-1714102349,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3},{\"fileID\":-1804402042,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3},{\"fileID\":795847898,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3},{\"fileID\":1149314197,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3}],\"idle\":[0],\"move\":[1,2,3],\"attack\":[1,1,0,0],\"reaction\":4,\"level\":4,\"boss\":false,\"dummy\":false,\"projectile\":true,\"flying\":false,\"rangedBodies\":[],\"targetEffects\":[],\"visualScale\":1.0,\"effectOffsetX\":-1.5,\"sampleSeconds\":0.10000000149011612,\"idleSeconds\":0.5,\"statusSize\":{\"x\":1.4479166269302369,\"y\":0.8125}}}",
+      "stats": ""
+    },
+    {
+      "slot": 22,
+      "id": "arena-178",
+      "level": 4,
+      "group": "SHN_SoiEastStep",
+      "home": [
+        82.15,
+        5.25
+      ],
+      "walk": [
+        79.8,
+        82.9
+      ],
+      "patrol": [
+        81.9,
+        82.9
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_178.asset",
+      "definitionJson": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"Mob_178\",\"m_EditorClassIdentifier\":\"HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeMobDefinition\",\"id\":\"arena-178\",\"displayName\":\"Sương Lang\",\"poses\":[{\"fileID\":812697877,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3},{\"fileID\":-1714102349,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3},{\"fileID\":-1804402042,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3},{\"fileID\":795847898,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3},{\"fileID\":1149314197,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3}],\"idle\":[0],\"move\":[1,2,3],\"attack\":[1,1,0,0],\"reaction\":4,\"level\":4,\"boss\":false,\"dummy\":false,\"projectile\":true,\"flying\":false,\"rangedBodies\":[],\"targetEffects\":[],\"visualScale\":1.0,\"effectOffsetX\":-1.5,\"sampleSeconds\":0.10000000149011612,\"idleSeconds\":0.5,\"statusSize\":{\"x\":1.4479166269302369,\"y\":0.8125}}}",
+      "stats": ""
+    },
+    {
+      "slot": 23,
+      "id": "arena-178",
+      "level": 4,
+      "group": "SHN_SoiEastBank",
+      "home": [
+        85.1,
+        4.5
+      ],
+      "walk": [
+        84.0,
+        87.8
+      ],
+      "patrol": [
+        84.0,
+        85.35
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_178.asset",
+      "definitionJson": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"Mob_178\",\"m_EditorClassIdentifier\":\"HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeMobDefinition\",\"id\":\"arena-178\",\"displayName\":\"Sương Lang\",\"poses\":[{\"fileID\":812697877,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3},{\"fileID\":-1714102349,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3},{\"fileID\":-1804402042,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3},{\"fileID\":795847898,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3},{\"fileID\":1149314197,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3}],\"idle\":[0],\"move\":[1,2,3],\"attack\":[1,1,0,0],\"reaction\":4,\"level\":4,\"boss\":false,\"dummy\":false,\"projectile\":true,\"flying\":false,\"rangedBodies\":[],\"targetEffects\":[],\"visualScale\":1.0,\"effectOffsetX\":-1.5,\"sampleSeconds\":0.10000000149011612,\"idleSeconds\":0.5,\"statusSize\":{\"x\":1.4479166269302369,\"y\":0.8125}}}",
+      "stats": ""
+    },
+    {
+      "slot": 24,
+      "id": "arena-178",
+      "level": 4,
+      "group": "SHN_SoiEastBank",
+      "home": [
+        86.7000046,
+        4.5
+      ],
+      "walk": [
+        84.0,
+        87.8
+      ],
+      "patrol": [
+        86.4500046,
+        87.8
+      ],
+      "fixedAppearance": false,
+      "linhBien": false,
+      "definition": "Assets/GameArt/Probes/CombatArena/Mob_178.asset",
+      "definitionJson": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"Mob_178\",\"m_EditorClassIdentifier\":\"HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeMobDefinition\",\"id\":\"arena-178\",\"displayName\":\"Sương Lang\",\"poses\":[{\"fileID\":812697877,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3},{\"fileID\":-1714102349,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3},{\"fileID\":-1804402042,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3},{\"fileID\":795847898,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3},{\"fileID\":1149314197,\"guid\":\"6f5355318bd7fd52695ee7a44583ede0\",\"type\":3}],\"idle\":[0],\"move\":[1,2,3],\"attack\":[1,1,0,0],\"reaction\":4,\"level\":4,\"boss\":false,\"dummy\":false,\"projectile\":true,\"flying\":false,\"rangedBodies\":[],\"targetEffects\":[],\"visualScale\":1.0,\"effectOffsetX\":-1.5,\"sampleSeconds\":0.10000000149011612,\"idleSeconds\":0.5,\"statusSize\":{\"x\":1.4479166269302369,\"y\":0.8125}}}",
+      "stats": ""
+    }
+  ],
+  "anchors": [
+    {
+      "id": "exit_vk_to_shn",
+      "kind": "EdgeExit",
+      "zone": "mock_vankhe",
+      "position": [
+        62.625,
+        6.0
+      ],
+      "destinationZoneId": "mock_suonghoa",
+      "destination": [
+        1.8,
+        4.5
+      ],
+      "requiredLevel": 1,
+      "requiredQuestId": ""
+    },
+    {
+      "id": "exit_shn_to_vk",
+      "kind": "EdgeExit",
+      "zone": "mock_suonghoa",
+      "position": [
+        0.8,
+        4.5
+      ],
+      "destinationZoneId": "mock_vankhe",
+      "destination": [
+        61.75,
+        6.0
+      ],
+      "requiredLevel": 1,
+      "requiredQuestId": ""
+    },
+    {
+      "id": "anchor_shn",
+      "kind": "SafeAnchor",
+      "zone": "mock_suonghoa",
+      "position": [
+        4.8,
+        4.45
+      ],
+      "destinationZoneId": "",
+      "destination": [
+        0.0,
+        0.0
+      ],
+      "requiredLevel": 1,
+      "requiredQuestId": ""
+    },
+    {
+      "id": "exit_shn_to_tal",
+      "kind": "EdgeExit",
+      "zone": "mock_suonghoa",
+      "position": [
+        89.2,
+        4.5
+      ],
+      "destinationZoneId": "mock_trucanhlam",
+      "destination": [
+        1.8,
+        3.0
+      ],
+      "requiredLevel": 5,
+      "requiredQuestId": "Q6"
+    },
+    {
+      "id": "exit_tal_to_shn",
+      "kind": "EdgeExit",
+      "zone": "mock_trucanhlam",
+      "position": [
+        0.8,
+        3.0
+      ],
+      "destinationZoneId": "mock_suonghoa",
+      "destination": [
+        88.2,
+        4.5
+      ],
+      "requiredLevel": 1,
+      "requiredQuestId": ""
+    }
+  ]
+}

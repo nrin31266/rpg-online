@@ -1,0 +1,65 @@
+{
+  "fixture": "Runtime only; Lv19 kit, AI off, invulnerability, unlimitedMP, real Execute; distinct floor placements are independent probes, not traversal evidence.",
+  "rows": [
+    {
+      "skill": 1,
+      "cl": 1,
+      "y": 13.5,
+      "target": 12,
+      "beforeHp": 1651,
+      "castsBefore": 0,
+      "playerY": 13.505,
+      "targetY": 21,
+      "bodySorting": 80,
+      "hp": 1651,
+      "castsAfter": 0,
+      "feedback": "Ngoài tầm / khác nền / bị vách chắn; giữ mục tiêu",
+      "remoteHpUnchanged": true
+    },
+    {
+      "skill": 4,
+      "cl": 2,
+      "y": 13.5,
+      "target": 12,
+      "beforeHp": 1651,
+      "castsBefore": 0,
+      "playerY": 13.505,
+      "targetY": 21,
+      "bodySorting": 80,
+      "hp": 1651,
+      "castsAfter": 0,
+      "feedback": "Ngoài tầm / khác nền / bị vách chắn; giữ mục tiêu",
+      "remoteHpUnchanged": true
+    },
+    {
+      "skill": 1,
+      "cl": 1,
+      "y": 21,
+      "target": 20,
+      "beforeHp": 1651,
+      "castsBefore": 0,
+      "playerY": 21.005,
+      "targetY": 13.5,
+      "bodySorting": 80,
+      "hp": 1651,
+      "castsAfter": 0,
+      "feedback": "Ngoài tầm / khác nền / bị vách chắn; giữ mục tiêu",
+      "remoteHpUnchanged": true
+    },
+    {
+      "skill": 4,
+      "cl": 2,
+      "y": 21,
+      "target": 1,
+      "beforeHp": 1651,
+      "castsBefore": 0,
+      "playerY": 21.005,
+      "targetY": 28.5,
+      "bodySorting": 80,
+      "hp": 1651,
+      "castsAfter": 0,
+      "feedback": "Ngoài tầm / khác nền / bị vách chắn; giữ mục tiêu",
+      "remoteHpUnchanged": true
+    }
+  ]
+}

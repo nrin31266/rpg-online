@@ -1,0 +1,180 @@
+{
+  "status": "REVIEW_PENDING",
+  "checkpointMap02": "b9258f934b404e6a383d1df2ed8dfc6b40bb878c",
+  "editor": "6000.5.9f1",
+  "mcp": "10.0.0",
+  "sourceApprovedVersion": "suong-hoa-nguyen-approved-v1",
+  "unityNativeParity": [
+    {
+      "variant": "height",
+      "role": "reference",
+      "phase": 0,
+      "differentPixels": 0,
+      "rgbaSha256": "e16ceacc43d2f025b2a13966edbc8bb5bbc7ea803e8a6b3566ebeabe12bb1ec8"
+    },
+    {
+      "variant": "height",
+      "role": "reference",
+      "phase": 1,
+      "differentPixels": 0,
+      "rgbaSha256": "fb6727eb83d19052f5ba1831c8fcd1a5fbcf4eacbd55654735fd43471edf557e"
+    },
+    {
+      "variant": "height",
+      "role": "reference",
+      "phase": 2,
+      "differentPixels": 0,
+      "rgbaSha256": "4734999c64121f6eb192207e1fc8f1d6374f03bcbb19943f7c226f5538da7839"
+    },
+    {
+      "variant": "height",
+      "role": "reference",
+      "phase": 3,
+      "differentPixels": 0,
+      "rgbaSha256": "fe712291a80a4cb6c18fc931d650490f761fd8e5213638ade84e55a36b7fc6da"
+    },
+    {
+      "variant": "height",
+      "role": "environment",
+      "phase": 0,
+      "differentPixels": 0,
+      "rgbaSha256": "435d2293465ab89b84301f9c67638e63839474bf45ed23aa0d9cb1483f8ed2c6"
+    },
+    {
+      "variant": "height",
+      "role": "environment",
+      "phase": 1,
+      "differentPixels": 0,
+      "rgbaSha256": "be4ef1870919d4e2cabdcdf0d2638ce803e003591bdd6e50c63d964b346e7e57"
+    },
+    {
+      "variant": "height",
+      "role": "environment",
+      "phase": 2,
+      "differentPixels": 0,
+      "rgbaSha256": "340c9dfa4b5293fff57f3bc97d112b013f9d692991394d024dc78c6793bcda48"
+    },
+    {
+      "variant": "height",
+      "role": "environment",
+      "phase": 3,
+      "differentPixels": 0,
+      "rgbaSha256": "93813de66cfc8cf95120dc69c3d8c9f68944c630fa97415f7734aa016d1695b8"
+    },
+    {
+      "variant": "approved",
+      "role": "reference",
+      "phase": 0,
+      "differentPixels": 0,
+      "rgbaSha256": "4036914958be35c7344958e6d8b5c774f946d5189d54f2f198a37dae829ee56f"
+    },
+    {
+      "variant": "approved",
+      "role": "reference",
+      "phase": 1,
+      "differentPixels": 0,
+      "rgbaSha256": "f2716fa2cd6137f348fa405601fa06487a7980152c5ffaf7b7ce49a79effa26f"
+    },
+    {
+      "variant": "approved",
+      "role": "reference",
+      "phase": 2,
+      "differentPixels": 0,
+      "rgbaSha256": "edc45e71b68fd6114b76f032bc2d42187d9980706ee2bfb6a69a928a23dd7856"
+    },
+    {
+      "variant": "approved",
+      "role": "reference",
+      "phase": 3,
+      "differentPixels": 0,
+      "rgbaSha256": "f87767a5de196ea2de334d25e6b6735aaa769ad84a6b377ee5b51e125de82aad"
+    },
+    {
+      "variant": "approved",
+      "role": "environment",
+      "phase": 0,
+      "differentPixels": 0,
+      "rgbaSha256": "32f86c0e5589af4b7c782aa9d8f10e90c9a824db2e72c4503e992568d70993bf"
+    },
+    {
+      "variant": "approved",
+      "role": "environment",
+      "phase": 1,
+      "differentPixels": 0,
+      "rgbaSha256": "f68a93e4c19ba3ceaf5438b3ad0b03f6a1cf245b65af79585937ac98f3e35624"
+    },
+    {
+      "variant": "approved",
+      "role": "environment",
+      "phase": 2,
+      "differentPixels": 0,
+      "rgbaSha256": "fd3de126780ba04fa25325d6f281f41ff689ebd6ced4d8091de920964c148f17"
+    },
+    {
+      "variant": "approved",
+      "role": "environment",
+      "phase": 3,
+      "differentPixels": 0,
+      "rgbaSha256": "058f491566a0147deb272f4871bfb6fa0cc029e760ba46b0cbc8f8dc95babfa5"
+    }
+  ],
+  "tests": {
+    "python": {
+      "total": 7,
+      "passed": 7
+    },
+    "editMode": {
+      "total": 3,
+      "passed": 3,
+      "seconds": 2.1108444
+    },
+    "playMode": {
+      "total": 3,
+      "passed": 3,
+      "seconds": 154.8478808
+    }
+  },
+  "continuousRoutes": {
+    "completed": true,
+    "teleportsAfterStart": 0,
+    "singleBeatsOnly": true,
+    "routes": 4
+  },
+  "guidMeta": {
+    "tool": "check_unity_project",
+    "schema": 1,
+    "root": "/home/hovanson-vku/HocTap/DiDong/CuoiKi/rpg-online/apps/client-unity",
+    "files_checked": 2813,
+    "error_count": 0,
+    "warning_count": 0,
+    "errors": [],
+    "warnings": [],
+    "truncated": false
+  },
+  "preservation": {
+    "checked": 2323,
+    "changed": []
+  },
+  "artworkStatistics": {
+    "mapId": "mock_suonghoa",
+    "placements": 2178,
+    "importedSprites": 67,
+    "gameObjects": 140,
+    "tilemaps": 3,
+    "spriteRenderers": 136,
+    "colliders": 0,
+    "importedPngBytes": 412375,
+    "rawTextureBytes": 105684772,
+    "profilerTextureBytes": 210850433,
+    "buildMilliseconds": 1231.963
+  },
+  "physicsCollidersExcludingPlayer": 28,
+  "approvedChecksums": 94,
+  "inputUserResult": "Hoạt động tốt",
+  "limitations": [
+    "Mob options only; no new gameplay actors or binding.",
+    "No production NSO004 replacement.",
+    "No production FPS claim."
+  ],
+  "evidenceDirectory": "/tmp/huyen-lo-map03-integration"
+}

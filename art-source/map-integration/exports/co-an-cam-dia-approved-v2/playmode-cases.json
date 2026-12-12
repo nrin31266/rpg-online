@@ -1,0 +1,818 @@
+{
+  "job": "9d5ad04e85164ed99a4a7bfd2ce1d8f6",
+  "summary": {
+    "total": 161,
+    "passed": 161,
+    "failed": 0,
+    "skipped": 0,
+    "durationSeconds": 3578.7390621,
+    "resultState": "Passed"
+  },
+  "cases": [
+    {
+      "name": "HuyenLo.ProbeTests.BambooProbeArenaTests.ArenaGeometryDecksRoofsAndCheckpointsWork",
+      "state": "Passed",
+      "seconds": 12.1249444
+    },
+    {
+      "name": "HuyenLo.ProbeTests.BambooProbeArenaTests.AutoAttackApproachAndCancelWork",
+      "state": "Passed",
+      "seconds": 2.4135601
+    },
+    {
+      "name": "HuyenLo.ProbeTests.BambooProbeArenaTests.BothShallowChannelsHaveRealBedsAndOnlySlowAtWaterLevel",
+      "state": "Passed",
+      "seconds": 2.7243604
+    },
+    {
+      "name": "HuyenLo.ProbeTests.BambooProbeArenaTests.FlyingMobPatrolDiveAndDummyDeathWork",
+      "state": "Passed",
+      "seconds": 0.6592693
+    },
+    {
+      "name": "HuyenLo.ProbeTests.BambooProbeArenaTests.FocusTargetingStickyReacquireTabCycleAndClickPinWork",
+      "state": "Passed",
+      "seconds": 0.6064649
+    },
+    {
+      "name": "HuyenLo.ProbeTests.BambooProbeArenaTests.GroundAndRangedMobCombatBehaviorsWork",
+      "state": "Passed",
+      "seconds": 0.8378302
+    },
+    {
+      "name": "HuyenLo.ProbeTests.BambooProbeArenaTests.GroundSkillActionLocksAndAirCombatWork",
+      "state": "Passed",
+      "seconds": 4.655875
+    },
+    {
+      "name": "HuyenLo.ProbeTests.BambooProbeArenaTests.RosterNpcGalleryBossIdentityAndSwitchingWork",
+      "state": "Passed",
+      "seconds": 0.6243969
+    },
+    {
+      "name": "HuyenLo.ProbeTests.BambooProbeArenaTests.SkillLocksCooldownsRangesMpAndBufferedIntentWork",
+      "state": "Passed",
+      "seconds": 0.6668457
+    },
+    {
+      "name": "HuyenLo.ProbeTests.BambooProbeArenaTests.SplashPropagationWallsStatusAndPixelChainWork",
+      "state": "Passed",
+      "seconds": 0.6249228
+    },
+    {
+      "name": "HuyenLo.ProbeTests.BambooProbeEconomyUiTests.DeathBlinkAndDeathModalSupportReviveObserveAndSafeReturn",
+      "state": "Passed",
+      "seconds": 0.662249
+    },
+    {
+      "name": "HuyenLo.ProbeTests.BambooProbeEconomyUiTests.EconomyCatalogGrantShopEnhanceAndTransferRulesWork",
+      "state": "Passed",
+      "seconds": 0.60605
+    },
+    {
+      "name": "HuyenLo.ProbeTests.BambooProbeEconomyUiTests.EquipmentOutfitStorageRestConsumablesAndFoodWork",
+      "state": "Passed",
+      "seconds": 7.9705557
+    },
+    {
+      "name": "HuyenLo.ProbeTests.BambooProbeEconomyUiTests.ShopNavigationBulkInputAndModalLayoutWork",
+      "state": "Passed",
+      "seconds": 1.4210393
+    },
+    {
+      "name": "HuyenLo.ProbeTests.BambooProbeEconomyUiTests.UiWindowsFocusMarkerDevAndEnhanceEffectsWork",
+      "state": "Passed",
+      "seconds": 1.8057616
+    },
+    {
+      "name": "HuyenLo.ProbeTests.BambooProbeEconomyUiTests.UnifiedNearestFocusEnterAttackAndPackStickySettingWork",
+      "state": "Passed",
+      "seconds": 1.2130326
+    },
+    {
+      "name": "HuyenLo.ProbeTests.BambooProbeMotorTests.AirSteeringReversesCleanlyAndGlidesGentlyOnRelease",
+      "state": "Passed",
+      "seconds": 0.0055424
+    },
+    {
+      "name": "HuyenLo.ProbeTests.BambooProbeMotorTests.ApexHangSoftensGravityAndFallIsSnappierThanAscent",
+      "state": "Passed",
+      "seconds": 0.0034929
+    },
+    {
+      "name": "HuyenLo.ProbeTests.BambooProbeMotorTests.CoyoteAndLandingBufferTriggerJumpCleanly",
+      "state": "Passed",
+      "seconds": 0.0045699
+    },
+    {
+      "name": "HuyenLo.ProbeTests.BambooProbeMotorTests.GroundPlacementUsesOwnSceneAndTwoBeatJumpTriggersCleanly",
+      "state": "Passed",
+      "seconds": 0.0037149
+    },
+    {
+      "name": "HuyenLo.ProbeTests.BambooProbeMotorTests.JumpBelowOneWayTopCannotBecomeGroundedOrRearmInAir",
+      "state": "Passed",
+      "seconds": 0.0043484
+    },
+    {
+      "name": "HuyenLo.ProbeTests.BambooProbeMotorTests.LedgeSupportHoldsWhenStoppedOrReleasedWithoutCreeping",
+      "state": "Passed",
+      "seconds": 0.0024613
+    },
+    {
+      "name": "HuyenLo.ProbeTests.BambooProbeMotorTests.OneWayAllowsJumpFromBelowAndHoldsUntilWalkingOffTheEdge",
+      "state": "Passed",
+      "seconds": 0.00459
+    },
+    {
+      "name": "HuyenLo.ProbeTests.BambooProbeMotorTests.RapidPressBurstCannotStackExtraJumpHeight",
+      "state": "Passed",
+      "seconds": 0.0036898
+    },
+    {
+      "name": "HuyenLo.ProbeTests.BambooProbeMotorTests.ReferenceWallBlocksOutsideApproachButAllowsLeavingInterior",
+      "state": "Passed",
+      "seconds": 0.0040691
+    },
+    {
+      "name": "HuyenLo.ProbeTests.BambooProbeMotorTests.RunStopsAtWallAndPreservesFacingAfterRelease",
+      "state": "Passed",
+      "seconds": 0.0043846
+    },
+    {
+      "name": "HuyenLo.ProbeTests.BambooProbeMotorTests.TapHoldAndMidAirSecondBeatScaleSmoothlyWithNoAutoRejump",
+      "state": "Passed",
+      "seconds": 0.0026031
+    },
+    {
+      "name": "HuyenLo.ProbeTests.BambooProbeMotorTests.WaterSurfaceWalksOnTriggerSinksAfterGraceMovesUnderwaterAndRearmsOnlyOnJumpOut",
+      "state": "Passed",
+      "seconds": 0.0049283
+    },
+    {
+      "name": "HuyenLo.ProbeTests.CameraRefinementTests.JumpsDropAndBothMapEdgesPreserveCameraBoundsAndZoom",
+      "state": "Passed",
+      "seconds": 8.4193229
+    },
+    {
+      "name": "HuyenLo.ProbeTests.CameraRefinementTests.RapidDirectionChangesDoNotSwingCameraAcrossPlayer",
+      "state": "Passed",
+      "seconds": 7.5115736
+    },
+    {
+      "name": "HuyenLo.ProbeTests.CameraRefinementTests.RunStopAndReversalKeepPlayerVisibleAndSettle",
+      "state": "Passed",
+      "seconds": 7.0243543
+    },
+    {
+      "name": "HuyenLo.ProbeTests.CameraRefinementTests.TeleportRespawnAndZoneChangesResetCameraWithoutLongSweep",
+      "state": "Passed",
+      "seconds": 2.6858256
+    },
+    {
+      "name": "HuyenLo.ProbeTests.GameplayTemplateSystemsTests.Boss141FullPatternsCuongMachAndJumpDodgeWork",
+      "state": "Passed",
+      "seconds": 1.3369535
+    },
+    {
+      "name": "HuyenLo.ProbeTests.GameplayTemplateSystemsTests.CameraFollowsAHighJumpInCompactMap",
+      "state": "Passed",
+      "seconds": 1.5252293
+    },
+    {
+      "name": "HuyenLo.ProbeTests.GameplayTemplateSystemsTests.CoAnBossUsesSandboxPatternsAndJumpDodge",
+      "state": "Passed",
+      "seconds": 1.4764838
+    },
+    {
+      "name": "HuyenLo.ProbeTests.GameplayTemplateSystemsTests.GroundLootPickupBagFullExpManualAndToastCoalescingWork",
+      "state": "Passed",
+      "seconds": 1.7491519
+    },
+    {
+      "name": "HuyenLo.ProbeTests.GameplayTemplateSystemsTests.InventorySplitSortMergeDiscardAndQuestFlowWork",
+      "state": "Passed",
+      "seconds": 1.4294877
+    },
+    {
+      "name": "HuyenLo.ProbeTests.GameplayTemplateSystemsTests.MockGameplayLv1MultiZoneNpcsAndSandboxSwitchWork",
+      "state": "Passed",
+      "seconds": 3.6139351
+    },
+    {
+      "name": "HuyenLo.ProbeTests.GameplayTemplateSystemsTests.MultiTierOverhaul_Loot_MobWalls_ElevatedExits_AndAll8MapsValid",
+      "state": "Passed",
+      "seconds": 7.3735994
+    },
+    {
+      "name": "HuyenLo.ProbeTests.GameplayTemplateSystemsTests.OwnedDropBeatsFartherAutoMobButNotExplicitMob",
+      "state": "Passed",
+      "seconds": 1.7097282
+    },
+    {
+      "name": "HuyenLo.ProbeTests.GameplayTemplateSystemsTests.OwnedDropsSurviveMapChangesAndKeepTheirExpiry",
+      "state": "Passed",
+      "seconds": 1.1166196
+    },
+    {
+      "name": "HuyenLo.ProbeTests.GameplayTemplateSystemsTests.OwnerCanFocusAndPickUpAfterLevelingFromTheKill",
+      "state": "Passed",
+      "seconds": 1.1381544
+    },
+    {
+      "name": "HuyenLo.ProbeTests.GameplayTemplateSystemsTests.WorldAnchorsAndFocusedAutoApproachWork",
+      "state": "Passed",
+      "seconds": 3.1501166
+    },
+    {
+      "name": "HuyenLo.ProbeTests.GameplayTemplateSystemsTests.ZoneRoundTripKeepsMobLifeAndBossRespawnDeadline",
+      "state": "Passed",
+      "seconds": 0.6096778
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map01GameplayIntegrationTests.BootUsesApprovedMapAndOriginalServicesWithoutReviewRig",
+      "state": "Passed",
+      "seconds": 0.5632124
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map01GameplayIntegrationTests.ExistingNpcMenusAndQ1RemainAvailable",
+      "state": "Passed",
+      "seconds": 0.7010789
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map01GameplayIntegrationTests.RealEdgeExitValidationPreservesStateAndReturnArrivalsDoNotBounce",
+      "state": "Passed",
+      "seconds": 2.8045202
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map01HeightPreviewTests.ContinuousPreviewRouteUsesSingleBeatsAndPreservesCameraAndTuning",
+      "state": "Passed",
+      "seconds": 29.4946952
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map01HeightPreviewTests.PromotedOfficialLinksRetainApprovedSingleBeatBehavior",
+      "state": "Passed",
+      "seconds": 5.186537
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map01HeightPreviewTests.ProposedDirectLinksLandWithOneBeat",
+      "state": "Passed",
+      "seconds": 4.6831733
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map01NpcSpatialTests.ContinuousRouteReachesAllFiveNpcWithinExistingRange",
+      "state": "Passed",
+      "seconds": 23.5260118
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map01NpcSpatialTests.FiveExistingNpcIdentitiesStandOnHeightV1AndAnimate",
+      "state": "Passed",
+      "seconds": 5.3479649
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map01NpcSpatialTests.SpawnSafeAnchorAndPreparedArrivalsHaveSupportAndNoBounce",
+      "state": "Passed",
+      "seconds": 0.3425533
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map01PhysicsPlayTests.ContinuousRouteVisitsBuildingsBothOverlapFloorsAndBridgeBothWays",
+      "state": "Passed",
+      "seconds": 36.0302397
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map01PhysicsPlayTests.MapEdgesAndExistingCameraStayWithinCanvas",
+      "state": "Passed",
+      "seconds": 5.0438343
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map01PhysicsPlayTests.ReviewKeepsPrefabMovementAndOmitsArenaOnlyDebugHud",
+      "state": "Passed",
+      "seconds": 0.3453425
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map01PhysicsPlayTests.TwoBeatJumpAndLandingUseExistingMotor",
+      "state": "Passed",
+      "seconds": 2.918053
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map01PhysicsPlayTests.WaterProbeUsesRealTriggerAndBedButCannotExitClosedSourceCavity",
+      "state": "Passed",
+      "seconds": 4.1249129
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map02GameplayIntegrationTests.BowFixtureRespectsOriginalSkillRulesAndPlayerRevive",
+      "state": "Passed",
+      "seconds": 6.2087858
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map02GameplayIntegrationTests.ProductionActorsMentorsAndRepeatedTransitionsKeepState",
+      "state": "Passed",
+      "seconds": 8.2347567
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map02GameplayIntegrationTests.Q1Q2MenuOrderRealRackPickupAndReturnWithoutQuestBypass",
+      "state": "Passed",
+      "seconds": 38.8889325
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map02GameplayIntegrationTests.RealSwordDamageDeathAndRespawnPreserveAllFiveHomes",
+      "state": "Passed",
+      "seconds": 129.1182607
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map02HeightPlayTests.BothOverlapFloorsHaveIndependentSupportAndPlayerStaysVisible",
+      "state": "Passed",
+      "seconds": 1.7663415
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map02HeightPlayTests.OriginalJumpEnvelopeAndResetAreMeasuredWithoutRetuning",
+      "state": "Passed",
+      "seconds": 11.1187612
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map02HeightPlayTests.SourceQ2RoutesAndLowerHallBranchAreContinuouslyReachable",
+      "state": "Passed",
+      "seconds": 78.3839834
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map02PhysicsPlayTests.BothOverlapFloorsHaveIndependentSupportAndPlayerStaysVisible",
+      "state": "Passed",
+      "seconds": 1.6125685
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map02PhysicsPlayTests.OriginalJumpEnvelopeAndResetAreMeasuredWithoutRetuning",
+      "state": "Passed",
+      "seconds": 5.7009085
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map02PhysicsPlayTests.SourceQ2RoutesAndLowerHallBranchAreContinuouslyReachable",
+      "state": "Passed",
+      "seconds": 55.3071841
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map03GameplayIntegrationTests.AllActorsPatrolWithSupportThenDetectAttackAndReturn",
+      "state": "Passed",
+      "seconds": 12.4548821
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map03GameplayIntegrationTests.ProductionTerrainRoutesAndBothOverlapFloorsRemainReachable",
+      "state": "Passed",
+      "seconds": 99.6844142
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map03GameplayIntegrationTests.QuestDropsWolfCreditTransitionsAndPlayerReviveKeepState",
+      "state": "Passed",
+      "seconds": 41.6834113
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map03GameplayIntegrationTests.RealNoviceSwordKillGrantsExpGoldAndNaturalRespawn",
+      "state": "Passed",
+      "seconds": 27.0822226
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map03GameplayIntegrationTests.SwordAndBowSkillsUseRealTargetsAndRespectOverlapHeight",
+      "state": "Passed",
+      "seconds": 3.3738145
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map03HeightPlayTests.BothOverlapFloorsHaveIndependentSupportAndPlayerStaysVisible",
+      "state": "Passed",
+      "seconds": 1.6524542
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map03HeightPlayTests.MainQuestAndBothHuntingLoopsAreContinuouslyReachable",
+      "state": "Passed",
+      "seconds": 128.4418909
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map03HeightPlayTests.OriginalJumpEnvelopeAndResetAreMeasuredWithoutRetuning",
+      "state": "Passed",
+      "seconds": 6.6241657
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map04GameplayIntegrationTests.All24ActorsPatrolAndConservativeClearanceUsesActualGeometry",
+      "state": "Passed",
+      "seconds": 12.2361258
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map04GameplayIntegrationTests.AllThreeSpeciesDetectAttackAndReturnWithinTheirOriginalBounds",
+      "state": "Passed",
+      "seconds": 8.4193225
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map04GameplayIntegrationTests.RealWeaponKillsAtEligibleLevelsGrantExpGoldAndRespawnWithoutDuplicates",
+      "state": "Passed",
+      "seconds": 42.770212
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map04GameplayIntegrationTests.SealPlacementUsesRealQ11EligibilityShardAndDeduplication",
+      "state": "Passed",
+      "seconds": 0.9861863
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map04GameplayIntegrationTests.TwoWayPortalsSafeAnchorAndRevivePreserveState",
+      "state": "Passed",
+      "seconds": 7.9288591
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map04HeightPlayTests.BothOverlapFloorsHaveIndependentSupportAndPlayerStaysVisible",
+      "state": "Passed",
+      "seconds": 2.1923572
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map04HeightPlayTests.BridgeAApproachAndReturn",
+      "state": "Passed",
+      "seconds": 10.4346658
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map04HeightPlayTests.BridgeBApproachAndReturn",
+      "state": "Passed",
+      "seconds": 22.1835886
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map04HeightPlayTests.BridgeCApproachAndReturn",
+      "state": "Passed",
+      "seconds": 22.835639
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map04HeightPlayTests.MainRouteBothWays",
+      "state": "Passed",
+      "seconds": 110.4541822
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map04HeightPlayTests.OriginalJumpEnvelopeAndResetAreMeasuredWithoutRetuning",
+      "state": "Passed",
+      "seconds": 6.708896
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map04HeightPlayTests.OverlapAApproachAndReturn",
+      "state": "Passed",
+      "seconds": 29.1570626
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map04HeightPlayTests.OverlapBQuestApproachAndReturn",
+      "state": "Passed",
+      "seconds": 42.2908974
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map04HeightPlayTests.OverlapCApproachAndReturn",
+      "state": "Passed",
+      "seconds": 29.5092277
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map05GameplayIntegrationTests.All25ActorsPatrolOnV2AndRenderOriginalDefinitions",
+      "state": "Passed",
+      "seconds": 11.5456251
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map05GameplayIntegrationTests.BothSpeciesDetectAttackAndReturnWithinTheirOriginalBounds",
+      "state": "Passed",
+      "seconds": 3.3496659
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map05GameplayIntegrationTests.NativeBanditEvasionUsesUnchangedDamageRule",
+      "state": "Passed",
+      "seconds": 1.013088
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map05GameplayIntegrationTests.NativeQ10BanditDropPickupCreditsQuestAtEligibleLevel",
+      "state": "Passed",
+      "seconds": 14.4322835
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map05GameplayIntegrationTests.ProductionMainRouteAndAllBranchesReturnWithoutSecondBeat",
+      "state": "Passed",
+      "seconds": 170.6275312
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map05GameplayIntegrationTests.ProductionWaterfallAndOverlapSupportStayNative",
+      "state": "Passed",
+      "seconds": 3.0182409
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map05GameplayIntegrationTests.RealWeaponKillsAtEligibleLevelsGrantExpGoldAndRespawnWithoutDuplicates",
+      "state": "Passed",
+      "seconds": 45.8127746
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map05GameplayIntegrationTests.SealPlacementUsesRealQ11EligibilityShardAndDeduplication",
+      "state": "Passed",
+      "seconds": 1.0149635
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map05GameplayIntegrationTests.TwoWayPortalsSafeAnchorAndRevivePreserveState",
+      "state": "Passed",
+      "seconds": 7.8934049
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map05GameplayIntegrationTests.VietnameseHudAndMobLabelsHaveGlyphs",
+      "state": "Passed",
+      "seconds": 1.0428778
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map05HeightPlayTests.BothOverlapFloorsHaveIndependentSupportAndPlayerStaysVisible",
+      "state": "Passed",
+      "seconds": 2.4732035
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map05HeightPlayTests.MainRouteBothWays",
+      "state": "Passed",
+      "seconds": 129.5537253
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map05HeightPlayTests.OriginalJumpEnvelopeAndResetAreMeasuredWithoutRetuning",
+      "state": "Passed",
+      "seconds": 6.747746
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map05HeightPlayTests.OverlapAApproachAndReturn",
+      "state": "Passed",
+      "seconds": 38.1956714
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map05HeightPlayTests.OverlapBQuestApproachAndReturn",
+      "state": "Passed",
+      "seconds": 38.115056
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map05HeightPlayTests.OverlapCApproachAndReturn",
+      "state": "Passed",
+      "seconds": 52.4107926
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map05HeightPlayTests.OverlookSpurAndReturn",
+      "state": "Passed",
+      "seconds": 11.4892965
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map05HeightPlayTests.WaterfallUsesFourNativePhasesAt180msAndLoopsInPlay",
+      "state": "Passed",
+      "seconds": 1.5534045
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map05V2HeightPlayTests.BothOverlapFloorsHaveIndependentSupportAndPlayerStaysVisible",
+      "state": "Passed",
+      "seconds": 2.3158966
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map05V2HeightPlayTests.MainRouteBothWays",
+      "state": "Passed",
+      "seconds": 100.1629944
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map05V2HeightPlayTests.OriginalJumpEnvelopeAndResetAreMeasuredWithoutRetuning",
+      "state": "Passed",
+      "seconds": 7.3869326
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map05V2HeightPlayTests.OverlapAApproachAndReturn",
+      "state": "Passed",
+      "seconds": 21.1818156
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map05V2HeightPlayTests.OverlapBQuestApproachAndReturn",
+      "state": "Passed",
+      "seconds": 55.5043925
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map05V2HeightPlayTests.OverlapCApproachAndReturn",
+      "state": "Passed",
+      "seconds": 26.6615111
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map05V2HeightPlayTests.OverlookSpurAndReturn",
+      "state": "Passed",
+      "seconds": 9.534211
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map05V2HeightPlayTests.WaterfallUsesFourNativePhasesAt180msAndLoopsInPlay",
+      "state": "Passed",
+      "seconds": 1.5397815
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map06GameplayIntegrationTests.All22ActorsPatrolOnV2AndRenderOriginalDefinitions",
+      "state": "Passed",
+      "seconds": 10.9476353
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map06GameplayIntegrationTests.BothSpeciesDetectAttackAndReturnWithinTheirOriginalBounds",
+      "state": "Passed",
+      "seconds": 7.0359531
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map06GameplayIntegrationTests.NativeBanditEvasionUsesUnchangedDamageRule",
+      "state": "Passed",
+      "seconds": 0.9849515
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map06GameplayIntegrationTests.NativeQ10BanditDropPickupCreditsQuestAtEligibleLevel",
+      "state": "Passed",
+      "seconds": 13.0818799
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map06GameplayIntegrationTests.NativeQ11StrongmanDropPickupCreditsQuestAtEligibleLevel",
+      "state": "Passed",
+      "seconds": 17.7779577
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map06GameplayIntegrationTests.ProductionMainRouteAndAllBranchesReturnWithoutSecondBeat",
+      "state": "Passed",
+      "seconds": 151.332532
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map06GameplayIntegrationTests.ProductionStaticEnvironmentAndOverlapSupportStayNative",
+      "state": "Passed",
+      "seconds": 1.9901556
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map06GameplayIntegrationTests.Q11RealSealsUnlockGateAndTwoWayPortalsPreserveState",
+      "state": "Passed",
+      "seconds": 8.4497825
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map06GameplayIntegrationTests.RealWeaponKillsAtEligibleLevelsGrantExpGoldAndRespawnWithoutDuplicates",
+      "state": "Passed",
+      "seconds": 44.6931212
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map06GameplayIntegrationTests.SealPlacementUsesRealQ11EligibilityShardAndDeduplication",
+      "state": "Passed",
+      "seconds": 0.9969049
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map06GameplayIntegrationTests.VietnameseHudAndMobLabelsHaveGlyphs",
+      "state": "Passed",
+      "seconds": 1.0213968
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map06HeightPlayTests.BothOverlapFloorsHaveIndependentSupportAndPlayerStaysVisible",
+      "state": "Passed",
+      "seconds": 2.1441299
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map06HeightPlayTests.LowerCombatCorridorsRemainWalkableUnderOpaqueUpperBodies",
+      "state": "Passed",
+      "seconds": 18.5305921
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map06HeightPlayTests.MainRouteBothWays",
+      "state": "Passed",
+      "seconds": 98.9833015
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map06HeightPlayTests.OriginalJumpEnvelopeAndResetAreMeasuredWithoutRetuning",
+      "state": "Passed",
+      "seconds": 6.6046082
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map06HeightPlayTests.OverlapAApproachAndReturn",
+      "state": "Passed",
+      "seconds": 39.4163425
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map06HeightPlayTests.OverlapBQuestApproachAndReturn",
+      "state": "Passed",
+      "seconds": 49.0779109
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map06HeightPlayTests.OverlapCApproachAndReturn",
+      "state": "Passed",
+      "seconds": 30.711685
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map07GameplayIntegrationTests.All23RealActorsPatrolAndRemainOnTheirApprovedTier",
+      "state": "Passed",
+      "seconds": 11.0914004
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map07GameplayIntegrationTests.BossRealRuntimeTelegraphsDamageAndEmptyAreaReset",
+      "state": "Passed",
+      "seconds": 26.3748307
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map07GameplayIntegrationTests.BossTakesNativeMeleeAndProjectileDamageFromBothSides",
+      "state": "Passed",
+      "seconds": 4.6614439
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map07GameplayIntegrationTests.FourProductionOverlapsTenFloorsKeepSupportAndNativeSorting",
+      "state": "Passed",
+      "seconds": 2.7787429
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map07GameplayIntegrationTests.GuardsOnLowMiddleHighUseNativeDetectionDamageAndReturn",
+      "state": "Passed",
+      "seconds": 14.9754575
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map07GameplayIntegrationTests.HighProductionRouteBothWays",
+      "state": "Passed",
+      "seconds": 80.7863197
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map07GameplayIntegrationTests.LowProductionRouteBothWays",
+      "state": "Passed",
+      "seconds": 78.3729071
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map07GameplayIntegrationTests.Map07SafeAnchorReviveAndUngatedReturnPreserveOriginalPolicy",
+      "state": "Passed",
+      "seconds": 2.3456332
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map07GameplayIntegrationTests.MiddleProductionRouteBothWays",
+      "state": "Passed",
+      "seconds": 74.9029718
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map07GameplayIntegrationTests.NativeMeleeRangedLootExpAndRespawnWorkOnThreeTiers",
+      "state": "Passed",
+      "seconds": 43.1189767
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map07GameplayIntegrationTests.Q11RealSealsUnlockGateAndTwoWayPortalsPreserveState",
+      "state": "Passed",
+      "seconds": 8.5856536
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map07GameplayIntegrationTests.Q12NativeGuardAndBossKillsGiveCreditRewardLootAndBossRespawn",
+      "state": "Passed",
+      "seconds": 141.8071879
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map07HeightPlayTests.BossCourtContinuousBothWaysKeepsFullBossInCameraAtMeleeDistance",
+      "state": "Passed",
+      "seconds": 27.6415118
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map07HeightPlayTests.BothOverlapFloorsHaveIndependentSupportAndPlayerStaysVisible",
+      "state": "Passed",
+      "seconds": 1.6213262
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map07HeightPlayTests.LowerCombatCorridorsRemainWalkableUnderOpaqueUpperBodies",
+      "state": "Passed",
+      "seconds": 15.302365
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map07HeightPlayTests.MainRouteBothWays",
+      "state": "Passed",
+      "seconds": 101.0012629
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map07HeightPlayTests.OriginalJumpEnvelopeAndResetAreMeasuredWithoutRetuning",
+      "state": "Passed",
+      "seconds": 6.5974585
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map07HeightPlayTests.OverlapAApproachAndReturn",
+      "state": "Passed",
+      "seconds": 39.0879687
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map07HeightPlayTests.OverlapBQuestApproachAndReturn",
+      "state": "Passed",
+      "seconds": 26.5934698
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map07HeightV2PlayTests.BossCourtContinuousBothWaysKeepsFullBossInCameraAtMeleeDistance",
+      "state": "Passed",
+      "seconds": 27.3129152
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map07HeightV2PlayTests.BothOverlapFloorsHaveIndependentSupportAndPlayerStaysVisible",
+      "state": "Passed",
+      "seconds": 3.1357736
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map07HeightV2PlayTests.HighAlternativeEndToEndAndReturn",
+      "state": "Passed",
+      "seconds": 107.4673486
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map07HeightV2PlayTests.LowerCombatCorridorsRemainWalkableUnderOpaqueUpperBodies",
+      "state": "Passed",
+      "seconds": 27.3992599
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map07HeightV2PlayTests.MainRouteBothWays",
+      "state": "Passed",
+      "seconds": 104.8540329
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map07HeightV2PlayTests.MiddleAlternativeEndToEndAndReturn",
+      "state": "Passed",
+      "seconds": 100.8384715
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map07HeightV2PlayTests.OriginalJumpEnvelopeAndResetAreMeasuredWithoutRetuning",
+      "state": "Passed",
+      "seconds": 6.6086653
+    },
+    {
+      "name": "HuyenLo.MapArtwork.Tests.Map07HeightV2PlayTests.OriginalMobProjectileAndSkillPresentationStaysInFrontOnAllOverlapTiers",
+      "state": "Passed",
+      "seconds": 6.8670633
+    }
+  ]
+}

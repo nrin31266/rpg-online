@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "newFiles": 127,
+  "lfsFiles": 57,
+  "largeNonLfs": [],
+  "errors": [],
+  "policy": "Same suffix/500000byte/allowlist/LFS rules as repository guard; no Git staging performed. Tracked index --all also passed.",
+  "newAllowlistEntries": 0
+}

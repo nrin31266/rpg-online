@@ -1,0 +1,66 @@
+{
+  "id": "map03-height-v1",
+  "reviewer": "người dùng",
+  "approved_date": "2026-12-08",
+  "source_version": "suong-hoa-nguyen-approved-v1",
+  "target_version": "suong-hoa-nguyen-approved-v2",
+  "surface_delta_y_px": {
+    "OV_A_top_1": 72,
+    "OV_A_top_2": 72,
+    "OV_A_top_3": 72,
+    "OV_A_top_4": 144,
+    "OV_A_top_5": 72,
+    "OV_B_top_1": 72,
+    "OV_B_top_3": 72
+  },
+  "proposal": {
+    "id": "map03-height-v1",
+    "status": "REVIEW_PENDING",
+    "base": "suong-hoa-nguyen-approved-v1",
+    "surface_delta_y_px": {
+      "OV_A_top_1": 72,
+      "OV_A_top_2": 72,
+      "OV_A_top_3": 72,
+      "OV_A_top_4": 144,
+      "OV_A_top_5": 72,
+      "OV_B_top_1": 72,
+      "OV_B_top_3": 72
+    },
+    "route_roles": {
+      "main_outbound": "quest_main",
+      "main_return": "quest_main",
+      "wolf_loop_A": "combat_access",
+      "wolf_loop_B": "combat_access"
+    },
+    "actor_profiles": {
+      "player": {
+        "heightPx": 129.6,
+        "widthPx": 62.4,
+        "headroomPx": 0
+      },
+      "mob": {
+        "heightPx": 93,
+        "widthPx": 150,
+        "headroomPx": 36
+      }
+    },
+    "policy": "No change to approved package or production NSO004. Whole modules translate; no scaling or recolor."
+  },
+  "preview_layout_sha256": "eea1d1994b44de0d75e54655367a93b30f054b5c7346102be55131cd16b6c780",
+  "preview_scene_sha256": "3d96fb72109886bb19e0d154a28043c67c59df9d0e04b864dbd81d77b787004c",
+  "preview_panorama_sha256": "1c010e529bc3111e9b8de87f56fe09822231f27e0f8d87a3d6ea53b76fb6da94",
+  "phase_rgba_sha256": {
+    "reference": [
+      "e16ceacc43d2f025b2a13966edbc8bb5bbc7ea803e8a6b3566ebeabe12bb1ec8",
+      "fb6727eb83d19052f5ba1831c8fcd1a5fbcf4eacbd55654735fd43471edf557e",
+      "4734999c64121f6eb192207e1fc8f1d6374f03bcbb19943f7c226f5538da7839",
+      "fe712291a80a4cb6c18fc931d650490f761fd8e5213638ade84e55a36b7fc6da"
+    ],
+    "environment": [
+      "435d2293465ab89b84301f9c67638e63839474bf45ed23aa0d9cb1483f8ed2c6",
+      "be4ef1870919d4e2cabdcdf0d2638ce803e003591bdd6e50c63d964b346e7e57",
+      "340c9dfa4b5293fff57f3bc97d112b013f9d692991394d024dc78c6793bcda48",
+      "93813de66cfc8cf95120dc69c3d8c9f68944c630fa97415f7734aa016d1695b8"
+    ]
+  }
+}

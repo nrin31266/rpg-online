@@ -1,0 +1,1 @@
+Native sword/bow Execute rejects empty target set; no opponent/HPdamage/PvPwin-loss implemented. Existing projectile/VFX rehearsal plays as visual QA only; no dummy/mob/new PvP actor created.

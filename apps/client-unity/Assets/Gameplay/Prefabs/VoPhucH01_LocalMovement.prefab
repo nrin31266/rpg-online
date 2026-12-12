@@ -542,7 +542,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1b4d8cf71131d730da4991a6d3b51d69, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: HuyenLo.BambooProbe::HuyenLo.Probes.BambooProbeSkillPreview
   catalogSource: {fileID: 4900000, guid: 89be9d6d64b186c8b97781a9510665c1, type: 3}
   fragmentAtlas: {fileID: 2800000, guid: c2dcac508f454b9cab649409e2ac0bf3, type: 3}

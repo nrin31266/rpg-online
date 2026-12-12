@@ -1,0 +1,122 @@
+{
+  "status": "REVIEW_PENDING",
+  "date": "2026-12-11",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "revision": "9084fe432f0636c949896afba5bbc97d9db46daa",
+  "scope": "Map07 Height V2 independent artwork/physics review only",
+  "environment": {
+    "unity": "6000.5.9f1 ARM64",
+    "mcp": "10.0.0",
+    "python": "3.12.3 ARM64",
+    "pillow": "10.2.0 + Raqm",
+    "dependencyInstall": false
+  },
+  "source": {
+    "approvedTests": {
+      "passed": 21,
+      "total": 21,
+      "seconds": 56.632,
+      "checkout": "Existing isolated Map06 checkpoint snapshot; approved source unchanged"
+    },
+    "v2Tests": {
+      "passed": 10,
+      "total": 10
+    },
+    "rebuildVerify": "PASS: export_map07_v2.py --verify compares all canonical authored inputs/outputs byte-exact",
+    "checksumLedger": "SHA256SUMS",
+    "dependenciesLocked": true
+  },
+  "editMode": "edit-tests.json",
+  "playMode": "play-tests.json",
+  "postProxyRebuildPlay": "post-proxy-fix-play-tests.json",
+  "nativeParity": {
+    "changedPixels": 0,
+    "rgbaSha256": "35523b8fc56200ad3b148d1bb1f9e508607839c7021e3dddb64aeb24bea9e97c",
+    "nativeSize": [
+      18144,
+      4032
+    ],
+    "strips": 5
+  },
+  "traversal": "continuous-traversal.tsv",
+  "jumpEnvelope": "jump-envelope.tsv",
+  "overlapPresentation": "overlap-presentation.tsv",
+  "physics": {
+    "authoredSurfaceIds": 37,
+    "physicsEntries": 36,
+    "mergedStandingColliders": 35,
+    "oneWayEffectors": 19,
+    "sceneCollidersIncludingBoundsAndPlayer": 39,
+    "noDropThrough": true,
+    "opaqueBody": true
+  },
+  "boss": {
+    "staticProxies": 1,
+    "originalScale": 1.15,
+    "aiOrCombatClaim": false,
+    "productionIntegrated": false
+  },
+  "console": {
+    "nativeErrors": 0,
+    "nativeWarnings": 0,
+    "knownCaptureWarnings": "Metal memoryless load/store; original Unity AI AccountAPI timeout can occur, no suppression"
+  },
+  "canonicalChecksums": "canonical-checksums.json",
+  "guidMeta": "guid-meta.json",
+  "preservation": "preservation.json",
+  "changedFiles": "changed-files.json",
+  "repository": {
+    "trackedGuardAll": "PASS",
+    "newFileValidation": "new-file-validation.json",
+    "gitLfsFsck": "PASS",
+    "gitDiffCheck": "PASS",
+    "staged": 0,
+    "commit": false,
+    "push": false,
+    "branchCreated": false,
+    "allowlistChanges": 0
+  },
+  "toolingTests": {
+    "passed": 7,
+    "total": 7
+  },
+  "evidenceHashes": {
+    "art-source/map-integration/export_map07_v2.py": "d6c28a69ce54724bd68ba12aaf05d33abce077b4adeaef3c373982491b79c09d",
+    "art-source/map-integration/map07_v2_art.py": "6183af24b6c23409ff47ede34b2db185e60d05e47bf0e67372cb9c2e37848648",
+    "art-source/map-integration/map07_v2_layout.py": "21cf291795ee46d8d635932df247af3e87a37644f186636337f2d131e18c8c6a",
+    "art-source/map-integration/plan_map07_v2.py": "e210c9c6a94b40c5e66bedca0f19fa99a2e48355ccd576b5535299807f9476f4",
+    "apps/client-unity/Assets/Gameplay/Editor/MapArtwork/Map07HeightV2ReviewBuilder.cs": "b0602dca4912dc16be795dce771b09a31cb5762ce4835e2a8093f38fd496fcd8",
+    "apps/client-unity/Assets/Gameplay/Tests/MapArtworkPlayMode/Map07HeightV2PlayTests.cs": "7da556439639af91ecf1670d7b8d85357aebd5c0711bc097fe63118e08553631",
+    "apps/client-unity/Assets/Gameplay/Scenes/Review/Map07HeightPreviewV2.unity": "f011f745842bc481b4f82dbf649321f71c000aeb9b0dc4bc555b4fb99d9c1029",
+    "art-source/map-integration/previews/map07-height-v2/layout.json": "40ca324442bcf41977cd780d5118975f0cff2de3702edf0f5cb6fad42dc51e44",
+    "art-source/map-integration/previews/map07-height-v2/exports/assembly.json": "e6cf7fde6330cb5fd757d2efbe90750e6389d781ade0c7363c482f3d9ff4a3ac",
+    "art-source/map-integration/previews/map07-height-v2/exports/physics.json": "5e0038b377bb9a7ec820d655aff351426944b820b971387fb73de907354f3f00"
+  },
+  "corrections": [
+    {
+      "issue": "First branch lip retained player over lower route at same Y",
+      "fix": "Raise upper entrance geometry; no DropThrough or assertion weakening",
+      "evidence": "all3routes return continuously with airJumps0"
+    },
+    {
+      "issue": "Diagnostic Boss test target used wrongY18",
+      "fix": "Use actual courtY15.75; production code unchanged"
+    },
+    {
+      "issue": "Movement prefab has null actionWeapon/weaponHand for skill pose",
+      "fix": "Bind owned V2 instance renderer refs using existing CombatArena names/orders/materials; shared prefab untouched"
+    },
+    {
+      "issue": "Rebuilding own scene accumulated static Boss proxies",
+      "fix": "Replace owned proxy; two consecutive rebuilds produce exactly1; EditMode checks count and affected Boss test rerun1/1"
+    }
+  ],
+  "limitations": [
+    "No production binding or online gameplay acceptance.",
+    "Native Boss proxy and presentation rehearsal do not prove Boss AI, damage, loot, credit or multiplayer combat.",
+    "No valid CPU/GPU frame time, batches or SetPass values.",
+    "Physical keyboard acceptance requires Unity Game View focus; original input policy retained.",
+    "User artwork/level-design acceptance pending."
+  ],
+  "finalPlayState": "final-play-state.json"
+}

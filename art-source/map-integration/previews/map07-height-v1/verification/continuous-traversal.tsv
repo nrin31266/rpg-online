@@ -1,0 +1,3 @@
+lower_ruins	continuous forward/reverse	forwardJumps=6	returnJumps=6	airJumps=0
+OV_A_upper	continuous forward/reverse	forwardJumps=4	returnJumps=4	airJumps=0
+OV_B_upper	continuous forward/reverse	forwardJumps=3	returnJumps=2	airJumps=0

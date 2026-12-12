@@ -1,0 +1,207 @@
+{
+  "schema": "huyen-lo-map01-spatial-v1",
+  "mapId": "mock_vankhe",
+  "artworkVersion": "van-khe-thon-approved-v2",
+  "status": "PHASE02C_REVIEW_PENDING",
+  "width": 6048,
+  "height": 1728,
+  "ppu": 96,
+  "reviewOrigin": [
+    300,
+    0
+  ],
+  "npcs": [
+    {
+      "id": "LamBa",
+      "marker": "lam_ba",
+      "name": "Lâm Bá",
+      "feetPx": [
+        2988,
+        1080
+      ],
+      "local": [
+        31.125,
+        6.75
+      ],
+      "surface": "center",
+      "interactRange": 2.0
+    },
+    {
+      "id": "YenThao",
+      "marker": "yen_thao",
+      "name": "Yên Thảo",
+      "feetPx": [
+        5526,
+        1080
+      ],
+      "local": [
+        57.5625,
+        6.75
+      ],
+      "surface": "pharmacy",
+      "interactRange": 2.0
+    },
+    {
+      "id": "BachLuyen",
+      "marker": "bach_luyen",
+      "name": "Bách Luyện",
+      "feetPx": [
+        1092,
+        1080
+      ],
+      "local": [
+        11.375,
+        6.75
+      ],
+      "surface": "forge",
+      "interactRange": 2.0
+    },
+    {
+      "id": "MocAn",
+      "marker": "moc_an",
+      "name": "Mộc An",
+      "feetPx": [
+        2214,
+        1008
+      ],
+      "local": [
+        23.0625,
+        7.5
+      ],
+      "surface": "warehouse",
+      "interactRange": 2.0
+    },
+    {
+      "id": "HaoVu",
+      "marker": "hao_vu",
+      "name": "Hạo Vũ",
+      "feetPx": [
+        4254,
+        1224
+      ],
+      "local": [
+        44.3125,
+        5.25
+      ],
+      "surface": "arena",
+      "interactRange": 2.0
+    }
+  ],
+  "spawn": {
+    "id": "player_spawn",
+    "feetPx": [
+      3096,
+      1080
+    ],
+    "local": [
+      32.25,
+      6.75
+    ]
+  },
+  "safeAnchor": {
+    "id": "anchor_vankhe",
+    "kind": "SafeAnchor",
+    "feetPx": [
+      3096,
+      1080
+    ],
+    "local": [
+      32.25,
+      6.75
+    ],
+    "grantsSafeHeal": true,
+    "interactRange": 2.0
+  },
+  "exits": [
+    {
+      "id": "exit_vk_to_ttv",
+      "kind": "EdgeExit",
+      "zoneId": "mock_vankhe",
+      "triggerRectPx": [
+        0,
+        1080,
+        72,
+        144
+      ],
+      "local": [
+        0.375,
+        5.25
+      ],
+      "destinationZoneId": "mock_thanhtrucvien",
+      "destinationLocal": [
+        43.2,
+        2.25
+      ],
+      "returnId": "exit_ttv_to_vk",
+      "returnTriggerLocal": [
+        44.2,
+        2.25
+      ],
+      "returnArrivalLocal": [
+        3.375,
+        5.25
+      ],
+      "returnArrivalFeetPx": [
+        324,
+        1224
+      ],
+      "requiredLevel": 1,
+      "requiredQuestId": "",
+      "interactRange": 2.0,
+      "sourcePolicy": "Copy current CombatArena anchor eligibility; no level/quest changes; source neighbor geometry untouched",
+      "activationPolicy": "PREPARED_DATA_ONLY; original WorldInteractableSession EdgeExit uses x tolerance0.42u and y[-1.2,+2.8]; no review teleport service"
+    },
+    {
+      "id": "exit_vk_to_shn",
+      "kind": "EdgeExit",
+      "zoneId": "mock_vankhe",
+      "triggerRectPx": [
+        5976,
+        1008,
+        72,
+        144
+      ],
+      "local": [
+        62.625,
+        6.0
+      ],
+      "destinationZoneId": "mock_suonghoa",
+      "destinationLocal": [
+        1.8,
+        4.5
+      ],
+      "returnId": "exit_shn_to_vk",
+      "returnTriggerLocal": [
+        0.8,
+        4.5
+      ],
+      "returnArrivalLocal": [
+        61.75,
+        6.0
+      ],
+      "returnArrivalFeetPx": [
+        5928,
+        1152
+      ],
+      "requiredLevel": 1,
+      "requiredQuestId": "",
+      "interactRange": 2.0,
+      "sourcePolicy": "Copy current CombatArena anchor eligibility; no level/quest changes; source neighbor geometry untouched",
+      "activationPolicy": "PREPARED_DATA_ONLY; original WorldInteractableSession EdgeExit uses x tolerance0.42u and y[-1.2,+2.8]; no review teleport service"
+    }
+  ],
+  "specialGate": {
+    "id": "arena_exit",
+    "policy": "Hạo Vũ existing PvP interaction; no automatic EdgeExit to Luận Võ Đài"
+  },
+  "sourceLocks": {
+    "art/maps/van-khe-thon/layout.json": "d7f69631d824a60cab5d7592719466f0c39ddb83d9a45004d128709e1715aba7",
+    "art/maps/van-khe-thon/approval.json": "336acc918dca9a07ecb0381b68455880f779a6afb61285a03b3cd6f121a337f3",
+    "art-source/maps/van_khe_thon.json": "c16a5b2a1c5432210a2761be63227edd7fe372eec8618bfaae22552887e007f1",
+    "art-source/maps/thanh_truc_vien.json": "1484420db4e7cb9c6eb1cf51cb5b42440d07c63c08152cb456360b226240d99b",
+    "art-source/maps/suong_hoa_nguyen.json": "381fd62252b94a849b67d323922de5573c6f56141e20732947d30c929df66a5f",
+    "apps/client-unity/Assets/Gameplay/Runtime/Economy/ArenaEconomySession.cs": "b46b8630c2d27fff3a8b094323b355e7b4039a479d63e62145d7b2983272e0d7",
+    "apps/client-unity/Assets/Gameplay/Runtime/Simulation/ArenaMockZoneManager.cs": "413adc2f68fbc7ca5f08ad591c9fb39aeb6f19d872a919e87cca27acef8a5e9f",
+    "apps/client-unity/Assets/Gameplay/Runtime/Simulation/WorldInteractableSession.cs": "6fecd45f0f02584753011e616e166598f61b1e3ea99d9f2347178ed4e7bfe7ef"
+  }
+}

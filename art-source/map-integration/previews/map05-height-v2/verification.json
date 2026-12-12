@@ -1,0 +1,782 @@
+{
+  "status": "REVIEW_PENDING",
+  "date": "2026-12-10",
+  "branch": "Son-world-maps",
+  "head": "3439d4fd7a45445360895627aee558cb20cd8005",
+  "environment": {
+    "unity": "6000.5.9f1 ARM64",
+    "mcp": "10.0.0",
+    "python": "3.12.3 ARM64",
+    "pillow": "10.2.0 Raqm",
+    "device": "Apple M1 Pro",
+    "graphics": "Metal"
+  },
+  "pythonTests": {
+    "passed": 4,
+    "failed": 0,
+    "durationSeconds": 16.062,
+    "finalRosterRetestPassed": true
+  },
+  "unityTestJobs": [
+    {
+      "job_id": "aa9e1738352245178a7f7928b57540a7",
+      "status": "succeeded",
+      "mode": "PlayMode",
+      "started_unix_ms": 1796898414804,
+      "finished_unix_ms": 1796898645706,
+      "last_update_unix_ms": 1796898645706,
+      "progress": {
+        "completed": 8,
+        "total": 8,
+        "current_test_full_name": null,
+        "current_test_started_unix_ms": 1796898644136,
+        "last_finished_test_full_name": "HuyenLo.MapArtwork.Tests.Map05V2HeightPlayTests.WaterfallUsesFourNativePhasesAt180msAndLoopsInPlay",
+        "last_finished_unix_ms": 1796898645702,
+        "stuck_suspected": false,
+        "editor_is_focused": false,
+        "blocked_reason": null,
+        "failures_so_far": [],
+        "failures_capped": false
+      },
+      "error": null,
+      "result": {
+        "mode": "PlayMode",
+        "summary": {
+          "total": 8,
+          "passed": 8,
+          "failed": 0,
+          "skipped": 0,
+          "durationSeconds": 224.9880579,
+          "resultState": "Passed"
+        },
+        "results": [
+          {
+            "name": "BothOverlapFloorsHaveIndependentSupportAndPlayerStaysVisible",
+            "fullName": "HuyenLo.MapArtwork.Tests.Map05V2HeightPlayTests.BothOverlapFloorsHaveIndependentSupportAndPlayerStaysVisible",
+            "state": "Passed",
+            "durationSeconds": 3.1819978,
+            "message": null,
+            "stackTrace": null,
+            "output": ""
+          },
+          {
+            "name": "MainRouteBothWays",
+            "fullName": "HuyenLo.MapArtwork.Tests.Map05V2HeightPlayTests.MainRouteBothWays",
+            "state": "Passed",
+            "durationSeconds": 100.3863177,
+            "message": null,
+            "stackTrace": null,
+            "output": ""
+          },
+          {
+            "name": "OriginalJumpEnvelopeAndResetAreMeasuredWithoutRetuning",
+            "fullName": "HuyenLo.MapArtwork.Tests.Map05V2HeightPlayTests.OriginalJumpEnvelopeAndResetAreMeasuredWithoutRetuning",
+            "state": "Passed",
+            "durationSeconds": 6.6987959,
+            "message": null,
+            "stackTrace": null,
+            "output": ""
+          },
+          {
+            "name": "OverlapAApproachAndReturn",
+            "fullName": "HuyenLo.MapArtwork.Tests.Map05V2HeightPlayTests.OverlapAApproachAndReturn",
+            "state": "Passed",
+            "durationSeconds": 21.3180365,
+            "message": null,
+            "stackTrace": null,
+            "output": ""
+          },
+          {
+            "name": "OverlapBQuestApproachAndReturn",
+            "fullName": "HuyenLo.MapArtwork.Tests.Map05V2HeightPlayTests.OverlapBQuestApproachAndReturn",
+            "state": "Passed",
+            "durationSeconds": 55.570006,
+            "message": null,
+            "stackTrace": null,
+            "output": ""
+          },
+          {
+            "name": "OverlapCApproachAndReturn",
+            "fullName": "HuyenLo.MapArtwork.Tests.Map05V2HeightPlayTests.OverlapCApproachAndReturn",
+            "state": "Passed",
+            "durationSeconds": 26.6834489,
+            "message": null,
+            "stackTrace": null,
+            "output": ""
+          },
+          {
+            "name": "OverlookSpurAndReturn",
+            "fullName": "HuyenLo.MapArtwork.Tests.Map05V2HeightPlayTests.OverlookSpurAndReturn",
+            "state": "Passed",
+            "durationSeconds": 9.567262,
+            "message": null,
+            "stackTrace": null,
+            "output": ""
+          },
+          {
+            "name": "WaterfallUsesFourNativePhasesAt180msAndLoopsInPlay",
+            "fullName": "HuyenLo.MapArtwork.Tests.Map05V2HeightPlayTests.WaterfallUsesFourNativePhasesAt180msAndLoopsInPlay",
+            "state": "Passed",
+            "durationSeconds": 1.5663482,
+            "message": null,
+            "stackTrace": null,
+            "output": ""
+          }
+        ]
+      }
+    },
+    {
+      "job_id": "207fc51b8dd746af9ac0b29edc892e3e",
+      "status": "succeeded",
+      "mode": "EditMode",
+      "started_unix_ms": 1796898381064,
+      "finished_unix_ms": 1796898396520,
+      "last_update_unix_ms": 1796898396520,
+      "progress": {
+        "completed": 2,
+        "total": 2,
+        "current_test_full_name": null,
+        "current_test_started_unix_ms": 1796898394936,
+        "last_finished_test_full_name": "HuyenLo.MapArtwork.Tests.Map05V2ReviewTests.ReviewSourceKeepsProductionSelectionAndExplicitGeometry",
+        "last_finished_unix_ms": 1796898395854,
+        "stuck_suspected": false,
+        "editor_is_focused": false,
+        "blocked_reason": null,
+        "failures_so_far": [],
+        "failures_capped": false
+      },
+      "error": null,
+      "result": {
+        "mode": "EditMode",
+        "summary": {
+          "total": 2,
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "durationSeconds": 4.5247017,
+          "resultState": "Passed"
+        },
+        "results": [
+          {
+            "name": "OwnedReviewReusesOriginalInputMotorAndCameraWithoutCombatFixtures",
+            "fullName": "HuyenLo.MapArtwork.Tests.Map05V2ReviewTests.OwnedReviewReusesOriginalInputMotorAndCameraWithoutCombatFixtures",
+            "state": "Passed",
+            "durationSeconds": 2.7397392,
+            "message": null,
+            "stackTrace": null,
+            "output": ""
+          },
+          {
+            "name": "ReviewSourceKeepsProductionSelectionAndExplicitGeometry",
+            "fullName": "HuyenLo.MapArtwork.Tests.Map05V2ReviewTests.ReviewSourceKeepsProductionSelectionAndExplicitGeometry",
+            "state": "Passed",
+            "durationSeconds": 0.9182664,
+            "message": null,
+            "stackTrace": null,
+            "output": ""
+          }
+        ]
+      }
+    }
+  ],
+  "interruptedRun": {
+    "jobId": "8a8f8f8ce6de4852819f7a7d2032f1b1",
+    "result": "INTERRUPTED_NOT_PASS",
+    "reason": "Test assembly import triggered reload while run active; checked real TestRunner inactive, then cleared orphaned MCP job with package ClearStuckJob before clean runs"
+  },
+  "nativeParity": [
+    {
+      "phase": 0,
+      "changedPixels": 0,
+      "bbox": null,
+      "unityRgbaSha256": "e3fd8c56af7bcb6d30dc02f949508991cde5d4a19bdccd3c25644ffb9b7e97b5",
+      "sourceRgbaSha256": "e3fd8c56af7bcb6d30dc02f949508991cde5d4a19bdccd3c25644ffb9b7e97b5"
+    },
+    {
+      "phase": 1,
+      "changedPixels": 0,
+      "bbox": null,
+      "unityRgbaSha256": "f94789aaced68125537ac43601ff15408d0295664d6d807dbdb42594ec7f0780",
+      "sourceRgbaSha256": "f94789aaced68125537ac43601ff15408d0295664d6d807dbdb42594ec7f0780"
+    },
+    {
+      "phase": 2,
+      "changedPixels": 0,
+      "bbox": null,
+      "unityRgbaSha256": "c1b790bb1276e6e0bcd3c24de3b7ca0dc1ea0f58336774954f1b9e9f38a3e3e0",
+      "sourceRgbaSha256": "c1b790bb1276e6e0bcd3c24de3b7ca0dc1ea0f58336774954f1b9e9f38a3e3e0"
+    },
+    {
+      "phase": 3,
+      "changedPixels": 0,
+      "bbox": null,
+      "unityRgbaSha256": "cb420e22350856aecef70de2b5a40d2e90fef3496a40aceb378ed74dfcaceebc",
+      "sourceRgbaSha256": "cb420e22350856aecef70de2b5a40d2e90fef3496a40aceb378ed74dfcaceebc"
+    }
+  ],
+  "traversal": [
+    {
+      "route": "lower_pass",
+      "method": "continuous forward/reverse",
+      "forwardJumps": 11,
+      "returnJumps": 4,
+      "airJumps": 0
+    },
+    {
+      "route": "upper_loop_A",
+      "method": "continuous forward/reverse",
+      "forwardJumps": 3,
+      "returnJumps": 2,
+      "airJumps": 0
+    },
+    {
+      "route": "upper_loop_B",
+      "method": "continuous forward/reverse",
+      "forwardJumps": 9,
+      "returnJumps": 10,
+      "airJumps": 0
+    },
+    {
+      "route": "upper_loop_C",
+      "method": "continuous forward/reverse",
+      "forwardJumps": 3,
+      "returnJumps": 4,
+      "airJumps": 0
+    },
+    {
+      "route": "overlook_spur",
+      "method": "continuous forward/reverse",
+      "forwardJumps": 2,
+      "returnJumps": 0,
+      "airJumps": 0
+    }
+  ],
+  "layoutComparison": {
+    "approved-v1": {
+      "surfaceCount": 88,
+      "directedLinks": 98,
+      "mainTotalVariationPx": 2736,
+      "mainForwardClimbs": 23,
+      "mainReverseClimbs": 15,
+      "mainAboveShortJump": 0,
+      "flatRunsPx": [
+        1008,
+        216,
+        216,
+        216,
+        216,
+        216,
+        216,
+        216,
+        1872,
+        216,
+        216,
+        216,
+        216,
+        216,
+        216,
+        216,
+        216,
+        216,
+        216,
+        216,
+        216,
+        2232,
+        216,
+        216,
+        216,
+        216,
+        1440,
+        216,
+        216,
+        216,
+        216,
+        216,
+        1440,
+        216,
+        216,
+        216,
+        216,
+        216,
+        2160
+      ],
+      "flatRunsAtLeast12u": 5,
+      "baseCombatShelvesAtLeast9u": 6,
+      "highestTerrainByClusterPx": {
+        "west": 1872,
+        "waterfall": 2160,
+        "pine_and_pass": 2304
+      },
+      "note": "Geometry counts are level transitions, not measured key presses; runtime traversal records jump requests separately."
+    },
+    "height-v1": {
+      "surfaceCount": 88,
+      "directedLinks": 193,
+      "mainTotalVariationPx": 2736,
+      "mainForwardClimbs": 20,
+      "mainReverseClimbs": 15,
+      "mainAboveShortJump": 0,
+      "flatRunsPx": [
+        1008,
+        216,
+        216,
+        216,
+        216,
+        216,
+        216,
+        216,
+        1872,
+        216,
+        216,
+        216,
+        216,
+        216,
+        216,
+        216,
+        216,
+        216,
+        216,
+        216,
+        216,
+        2232,
+        216,
+        216,
+        216,
+        216,
+        1440,
+        216,
+        216,
+        216,
+        216,
+        216,
+        1440,
+        216,
+        216,
+        216,
+        216,
+        216,
+        2160
+      ],
+      "flatRunsAtLeast12u": 5,
+      "baseCombatShelvesAtLeast9u": 6,
+      "highestTerrainByClusterPx": {
+        "west": 1872,
+        "waterfall": 2160,
+        "pine_and_pass": 2304
+      },
+      "note": "Geometry counts are level transitions, not measured key presses; runtime traversal records jump requests separately."
+    },
+    "height-v2": {
+      "surfaceCount": 49,
+      "directedLinks": 200,
+      "mainTotalVariationPx": 1296,
+      "mainForwardClimbs": 11,
+      "mainReverseClimbs": 4,
+      "mainAboveShortJump": 0,
+      "flatRunsPx": [
+        1728,
+        432,
+        1728,
+        576,
+        864,
+        576,
+        720,
+        576,
+        2016,
+        576,
+        576,
+        2592,
+        576,
+        576,
+        1728,
+        1440
+      ],
+      "flatRunsAtLeast12u": 6,
+      "baseCombatShelvesAtLeast9u": 7,
+      "highestTerrainByClusterPx": {
+        "west": 1296,
+        "waterfall": 2160,
+        "pine_and_pass": 1584
+      },
+      "note": "Geometry counts are level transitions, not measured key presses; runtime traversal records jump requests separately."
+    }
+  },
+  "designAudit": {
+    "approved-v1": {
+      "terrainPeakHeightPx": {
+        "OV_A_upper": 1872,
+        "OV_B_upper": 2160,
+        "OV_C_upper": 2232,
+        "overlook_spur": 2304
+      },
+      "baseSurfaceChanges": 38,
+      "medianBaseFlatRunPx": 216,
+      "baseLongRunTotalPx": 9144,
+      "combatCandidateShelves": [
+        {
+          "id": "base.s0",
+          "widthU": 10.5,
+          "heightU": 6.0
+        },
+        {
+          "id": "base.s8",
+          "widthU": 19.5,
+          "heightU": 12.0
+        },
+        {
+          "id": "base.s21",
+          "widthU": 23.25,
+          "heightU": 15.75
+        },
+        {
+          "id": "base.s26",
+          "widthU": 15.0,
+          "heightU": 12.0
+        },
+        {
+          "id": "base.s32",
+          "widthU": 15.0,
+          "heightU": 16.5
+        },
+        {
+          "id": "base.s38",
+          "widthU": 22.5,
+          "heightU": 12.0
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "wind_pine_overlook",
+          "feet_px": [
+            13248,
+            1728
+          ],
+          "role": "natural cliff pine overlooking cloud sea, no interaction"
+        },
+        {
+          "id": "main_waterfall",
+          "role": "three-part four-phase background/presentation flow"
+        }
+      ],
+      "foregroundPropCount": 39
+    },
+    "height-v1": {
+      "terrainPeakHeightPx": {
+        "OV_A_upper": 1872,
+        "OV_B_upper": 2160,
+        "OV_C_upper": 2016,
+        "overlook_spur": 2304
+      },
+      "baseSurfaceChanges": 38,
+      "medianBaseFlatRunPx": 216,
+      "baseLongRunTotalPx": 9144,
+      "combatCandidateShelves": [
+        {
+          "id": "base.s0",
+          "widthU": 10.5,
+          "heightU": 6.0
+        },
+        {
+          "id": "base.s8",
+          "widthU": 19.5,
+          "heightU": 12.0
+        },
+        {
+          "id": "base.s21",
+          "widthU": 23.25,
+          "heightU": 15.75
+        },
+        {
+          "id": "base.s26",
+          "widthU": 15.0,
+          "heightU": 12.0
+        },
+        {
+          "id": "base.s32",
+          "widthU": 15.0,
+          "heightU": 16.5
+        },
+        {
+          "id": "base.s38",
+          "widthU": 22.5,
+          "heightU": 12.0
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "wind_pine_overlook",
+          "feet_px": [
+            13248,
+            1728
+          ],
+          "role": "natural cliff pine overlooking cloud sea, no interaction"
+        },
+        {
+          "id": "main_waterfall",
+          "role": "three-part four-phase background/presentation flow"
+        }
+      ],
+      "foregroundPropCount": 39
+    },
+    "height-v2": {
+      "terrainPeakHeightPx": {
+        "OV_A_upper": 1152,
+        "OV_B_upper": 2160,
+        "OV_C_upper": 1296,
+        "overlook_spur": 1584
+      },
+      "baseSurfaceChanges": 15,
+      "medianBaseFlatRunPx": 648.0,
+      "baseLongRunTotalPx": 11232,
+      "combatCandidateShelves": [
+        {
+          "id": "base.v2s0",
+          "widthU": 18.0,
+          "heightU": 6.0
+        },
+        {
+          "id": "base.v2s2",
+          "widthU": 18.0,
+          "heightU": 7.5
+        },
+        {
+          "id": "base.v2s4",
+          "widthU": 9.0,
+          "heightU": 9.0
+        },
+        {
+          "id": "base.v2s8",
+          "widthU": 21.0,
+          "heightU": 12.0
+        },
+        {
+          "id": "base.v2s11",
+          "widthU": 27.0,
+          "heightU": 7.5
+        },
+        {
+          "id": "base.v2s14",
+          "widthU": 18.0,
+          "heightU": 9.75
+        },
+        {
+          "id": "base.v2s15",
+          "widthU": 15.0,
+          "heightU": 9.0
+        }
+      ],
+      "landmarks": [
+        {
+          "id": "wind_pine_overlook",
+          "feet_px": [
+            15408,
+            2448
+          ],
+          "role": "natural pine, no interaction"
+        },
+        {
+          "id": "main_waterfall",
+          "role": "unchanged four-phase flow at x8208,1152..3672"
+        }
+      ],
+      "foregroundPropCount": 25
+    }
+  },
+  "inputAfterReload": {
+    "enabled": true,
+    "mapEnabled": true,
+    "detached": 0,
+    "playing": true,
+    "paused": false,
+    "scene": "Assets/Gameplay/Scenes/Review/Map05HeightPreviewV2.unity"
+  },
+  "keyboardSmoke": {
+    "method": "Synthetic Keyboard RightArrow through original Input System for500ms, not physical keyboard",
+    "startX": 303.0,
+    "endX": 305.0299,
+    "deltaX": 2.02990723
+  },
+  "editorStatistics": {
+    "editor": "6000.5.9f1",
+    "device": "Apple M1 Pro",
+    "graphics": "Metal",
+    "scene": "Assets/Gameplay/Scenes/Review/Map05HeightPreviewV2.unity",
+    "stats": {
+      "mapId": "mock_bachvannhai",
+      "placements": 6681,
+      "importedSprites": 117,
+      "gameObjects": 108,
+      "tilemaps": 5,
+      "spriteRenderers": 102,
+      "colliders": 0,
+      "importedPngBytes": 2664639,
+      "rawTextureBytes": 758711380,
+      "profilerTextureBytes": 1517466220,
+      "buildMilliseconds": 0.0
+    },
+    "sceneColliders": 52,
+    "waterfallSequences": 12
+  },
+  "handoff": {
+    "scene": "Assets/Gameplay/Scenes/Review/Map05HeightPreviewV2.unity",
+    "sceneDirty": false,
+    "playing": true,
+    "paused": false,
+    "compiling": false,
+    "inputEnabled": true,
+    "mapEnabled": true,
+    "overlayActive": false,
+    "position": "(303.00, 6.01)",
+    "camera": "(313.47, 5.69, -10.00)",
+    "ortho": 5.625,
+    "runInBackground": false
+  },
+  "checks": {
+    "guidMeta": {
+      "files": 3293,
+      "errors": 0,
+      "warnings": 0
+    },
+    "trackedGuardAll": "PASS",
+    "gitLfsFsck": "PASS",
+    "gitDiffCheck": "PASS",
+    "gitCachedDiffCheck": "PASS",
+    "repositoryDocLinks": {
+      "checked": 763,
+      "missing": 0,
+      "brokenAnchors": 0
+    },
+    "integrationLocalLinks": {
+      "checked": 31,
+      "missing": 0
+    },
+    "newLargeFiles": [
+      {
+        "path": "apps/client-unity/Assets/Gameplay/Scenes/Review/Map05HeightPreviewV2.unity",
+        "workingBytes": 2424623,
+        "lfs": false,
+        "exactAllowlist": true
+      },
+      {
+        "path": "art-source/map-integration/previews/map05-height-v2/exports/assembly.json",
+        "workingBytes": 12533592,
+        "lfs": false,
+        "exactAllowlist": true
+      },
+      {
+        "path": "art-source/map-integration/previews/map05-height-v2/review/approved-v1.png",
+        "workingBytes": 1490328,
+        "lfs": true,
+        "exactAllowlist": false
+      },
+      {
+        "path": "art-source/map-integration/previews/map05-height-v2/review/collider-overlay.png",
+        "workingBytes": 1242449,
+        "lfs": true,
+        "exactAllowlist": false
+      },
+      {
+        "path": "art-source/map-integration/previews/map05-height-v2/review/comparison.png",
+        "workingBytes": 891748,
+        "lfs": true,
+        "exactAllowlist": false
+      },
+      {
+        "path": "art-source/map-integration/previews/map05-height-v2/review/environment.png",
+        "workingBytes": 1241939,
+        "lfs": true,
+        "exactAllowlist": false
+      },
+      {
+        "path": "art-source/map-integration/previews/map05-height-v2/review/height-audit.png",
+        "workingBytes": 1301458,
+        "lfs": true,
+        "exactAllowlist": false
+      },
+      {
+        "path": "art-source/map-integration/previews/map05-height-v2/review/height-v1.png",
+        "workingBytes": 1479653,
+        "lfs": true,
+        "exactAllowlist": false
+      },
+      {
+        "path": "art-source/map-integration/previews/map05-height-v2/review/mob-placement.png",
+        "workingBytes": 1248772,
+        "lfs": true,
+        "exactAllowlist": false
+      },
+      {
+        "path": "art-source/map-integration/previews/map05-height-v2/review/terrain-only.png",
+        "workingBytes": 1024929,
+        "lfs": true,
+        "exactAllowlist": false
+      }
+    ],
+    "stagedFiles": []
+  },
+  "protection": {
+    "snapshotFileCount": 6367,
+    "snapshotSha256": "2739d2a84ca7f4804ebf036a2edfdd3d255c6e0343f534538addc8507cb68702",
+    "allExceptAuthorizedFilesMatchInitialSha256": true,
+    "changedExistingFiles": [
+      ".githooks/large-file-allowlist.txt",
+      "art-source/map-integration/README.md"
+    ],
+    "preservedDirty": [
+      {
+        "path": "apps/client-unity/Assets/GameArt/UI/Fonts/BeVietnamPro-Bold SDF.asset",
+        "sha256": "44e6d67e4b631ef2c7acf0127628d61bf58247573626155c88e937c858348edf",
+        "matchesInitial": true
+      },
+      {
+        "path": "apps/client-unity/Assets/GameArt/UI/Fonts/BeVietnamPro-Medium SDF.asset",
+        "sha256": "34423ea50a7e04dd37e27e678eef3ab5813b19265444e0fc55377e70921eafc1",
+        "matchesInitial": true
+      },
+      {
+        "path": "apps/client-unity/Assets/GameArt/UI/Fonts/BeVietnamPro-Regular SDF.asset",
+        "sha256": "0591a978068f26600151b53d4699b91827644f742f592654ef31080fda4cebf2",
+        "matchesInitial": true
+      },
+      {
+        "path": "apps/client-unity/Assets/GameArt/UI/Fonts/NotoSans-Regular SDF.asset",
+        "sha256": "4fe746b00ee59a8d0bdac65306c899e67227507a62d27df28604ebdea57d6275",
+        "matchesInitial": true
+      },
+      {
+        "path": "apps/client-unity/Assets/GameArt/UI/Fonts/Philosopher-Bold SDF.asset",
+        "sha256": "61f94ac5daf5d84e7ef8003bc07e40728544e923415ebb8604bce7c4d43147a7",
+        "matchesInitial": true
+      },
+      {
+        "path": "apps/client-unity/Packages/packages-lock.json",
+        "sha256": "d5093dc480c9ef4910254ea7c657ecc0486faa644eeba19cdb9b8637d32c4acf",
+        "matchesInitial": true
+      }
+    ],
+    "projectSettingsSha256": "d97e4993f7a0ab017304dfb595f03d6cfe711ea68adb3f519b4a7783df397f6c",
+    "approvedAndHeightV1Preserved": true,
+    "map01To04And06To08Preserved": true,
+    "combatArenaAndSharedGameplayPreserved": true,
+    "fontRestoration": "Generated Unity cache backed up outside repo; exact authorized initial5 snapshots restored and reimported",
+    "temporarySettings": "runInBackground returned to false and initial ProjectSettings bytes/hash"
+  },
+  "limits": [
+    "User has not approved V2 feel or art; status remains REVIEW_PENDING.",
+    "Mob/spatial files are proposals, no actor binding in CombatArena, no runtime AI/combat/loot/respawn/density validation.",
+    "New Huyen Lo artwork for arena-222 remains MISSING_ART; existing NSO actor preserved.",
+    "Physical MacBook keyboard requires user test; synthetic original Input System test passed.",
+    "Native Game View resolution1137x475 differs from PPU96 native parity capture; checkpoint uses deliberate placement, not traversal evidence.",
+    "Only remaining observed Console warning is Account API network/focus; no compile/gameplay error observed at handoff.",
+    "No V1 measured JumpCount log exists; do not confuse geometric transition comparison with measured old key counts.",
+    "MCP cannot force OS foreground through available UI tools; choose Unity and click Game View.",
+    "No production FPS, GPU budget or online correctness conclusion from Editor statistics."
+  ],
+  "artifacts": {
+    "newFiles": 137,
+    "workingBytes": 30131289,
+    "scratchBytes": 36185818,
+    "fontBackupBytes": 16790354,
+    "rawEvidenceLocation": "/tmp/huyen-lo-map05-v2"
+  }
+}

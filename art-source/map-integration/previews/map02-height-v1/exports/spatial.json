@@ -1,0 +1,254 @@
+{
+  "schema": "huyen-lo-map-review-spatial-v1",
+  "mapId": "mock_thanhtrucvien",
+  "status": "PROPOSED_NOT_BOUND",
+  "npcs": [
+    {
+      "id": "PhongDu",
+      "name": "Phong Du",
+      "feetPx": [
+        4788,
+        1152
+      ],
+      "local": [
+        49.875,
+        9.0
+      ],
+      "legacyLocal": [
+        17.65,
+        3.75
+      ]
+    },
+    {
+      "id": "DiepLam",
+      "name": "Diệp Lam",
+      "feetPx": [
+        5508,
+        1152
+      ],
+      "local": [
+        57.375,
+        9.0
+      ],
+      "legacyLocal": [
+        27.35,
+        3.75
+      ]
+    }
+  ],
+  "dummies": [
+    {
+      "id": "HV_Dummy_01",
+      "mob_id": 0,
+      "identity": "Bù Nhìn",
+      "group": "HV_DummyYard",
+      "feet_px": [
+        2772,
+        1440
+      ],
+      "training_only": true,
+      "attacks": false,
+      "rewards": false,
+      "local": [
+        28.875,
+        6.0
+      ],
+      "legacySlot": 0,
+      "legacyGroup": "HV_TrainingEastYard"
+    },
+    {
+      "id": "HV_Dummy_02",
+      "mob_id": 0,
+      "identity": "Bù Nhìn",
+      "group": "HV_DummyYard",
+      "feet_px": [
+        3312,
+        1440
+      ],
+      "training_only": true,
+      "attacks": false,
+      "rewards": false,
+      "local": [
+        34.5,
+        6.0
+      ],
+      "legacySlot": 1,
+      "legacyGroup": "HV_TrainingEastYard"
+    },
+    {
+      "id": "HV_Dummy_03",
+      "mob_id": 0,
+      "identity": "Bù Nhìn",
+      "group": "HV_DummyYard",
+      "feet_px": [
+        3852,
+        1440
+      ],
+      "training_only": true,
+      "attacks": false,
+      "rewards": false,
+      "local": [
+        40.125,
+        6.0
+      ],
+      "legacySlot": 2,
+      "legacyGroup": "HV_TrainingEastYard"
+    },
+    {
+      "id": "HV_Dummy_04",
+      "mob_id": 0,
+      "identity": "Bù Nhìn",
+      "group": "HV_DummyAux",
+      "feet_px": [
+        2124,
+        1368
+      ],
+      "training_only": true,
+      "attacks": false,
+      "rewards": false,
+      "local": [
+        22.125,
+        6.75
+      ],
+      "legacySlot": 3,
+      "legacyGroup": "HV_TrainingEastYard"
+    },
+    {
+      "id": "HV_Dummy_05",
+      "mob_id": 0,
+      "identity": "Bù Nhìn",
+      "group": "HV_DummyAux",
+      "feet_px": [
+        4536,
+        1440
+      ],
+      "training_only": true,
+      "attacks": false,
+      "rewards": false,
+      "local": [
+        47.25,
+        6.0
+      ],
+      "legacySlot": 4,
+      "legacyGroup": "HV_TrainingEastYard"
+    }
+  ],
+  "safeAnchor": {
+    "id": "anchor_ttv",
+    "local": [
+      69.375,
+      8.25
+    ]
+  },
+  "arrival": [
+    68.625,
+    8.25
+  ],
+  "exits": [
+    {
+      "id": "exit_ttv_to_vk",
+      "kind": "EdgeExit",
+      "local": [
+        71.625,
+        8.25
+      ],
+      "destinationZoneId": "mock_vankhe",
+      "legacy": {
+        "id": "exit_ttv_to_vk",
+        "label": "Về Vân Khê Thôn",
+        "x": 44.2,
+        "y": 2.25,
+        "destinationZoneId": "mock_vankhe",
+        "destinationX": 1.8,
+        "destinationY": 3.0,
+        "side": "right"
+      }
+    }
+  ],
+  "questMarkers": [
+    {
+      "id": "HV_Entrance",
+      "feet_px": [
+        6588,
+        1224
+      ]
+    },
+    {
+      "id": "HV_JumpLedge",
+      "feet_px": [
+        1512,
+        1296
+      ]
+    },
+    {
+      "id": "HV_DropLanding",
+      "feet_px": [
+        684,
+        1512
+      ]
+    },
+    {
+      "id": "HV_Q2_SupplyRack",
+      "feet_px": [
+        1188,
+        1224
+      ],
+      "item_id": "item_q2_grip_wrap",
+      "item_name": "Vải Bọc Chuôi",
+      "quantity": 1,
+      "ground_pickup_px": [
+        1350,
+        1080
+      ],
+      "flow": "Interact → personal quest-bound ground entitlement → manual Pickup; no direct inventory grant"
+    },
+    {
+      "id": "HV_DummyYard",
+      "feet_px": [
+        3096,
+        1440
+      ]
+    },
+    {
+      "id": "HV_ClassHall",
+      "feet_px": [
+        5148,
+        1152
+      ]
+    }
+  ],
+  "questContract": {
+    "Q2": {
+      "item": "item_q2_grip_wrap",
+      "source": "HV_Q2_SupplyRack",
+      "return_npc": "Lâm Bá",
+      "manual_pickup": true,
+      "required_dropthrough": false
+    },
+    "Q3": {
+      "giver": "Bách Luyện",
+      "turn_in": "Bách Luyện",
+      "valid_life_kills": 4,
+      "distinct_slots_required": false,
+      "placements": 5,
+      "main": 3,
+      "auxiliary": 2,
+      "hp_baseline": 60,
+      "respawn_seconds_test": 25
+    },
+    "Q6": {
+      "talk_to_both": [
+        "PhongDu",
+        "DiepLam"
+      ],
+      "order": "either",
+      "turn_in": "selected mentor",
+      "class_gate_for_Q2": false,
+      "main_skill_yard": "HV_DummyYard"
+    }
+  },
+  "notes": [
+    "No NPC, dummy combat, quest or portal bindings applied in this phase.",
+    "Existing runtime has one five-slot pocket; art proposes three main and two auxiliary slots. Identity/count/AI unchanged."
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "method": "Real BambooProbeArenaAuthoring.Build across all zones; compare bounds,colliders,tile cells,roster and spatial values; restore saved integrated scene bytes afterward to preserve object fileIDs",
+  "zones": [
+    {
+      "zoneId": "zone_sandbox",
+      "sameGeometryAndMobSpatial": true
+    },
+    {
+      "zoneId": "mock_vankhe",
+      "sameGeometryAndMobSpatial": true
+    },
+    {
+      "zoneId": "mock_thanhtrucvien",
+      "sameGeometryAndMobSpatial": true
+    },
+    {
+      "zoneId": "mock_luanvodai",
+      "sameGeometryAndMobSpatial": true
+    },
+    {
+      "zoneId": "mock_suonghoa",
+      "sameGeometryAndMobSpatial": true
+    },
+    {
+      "zoneId": "mock_trucanhlam",
+      "sameGeometryAndMobSpatial": true
+    },
+    {
+      "zoneId": "mock_bachvannhai",
+      "sameGeometryAndMobSpatial": true
+    },
+    {
+      "zoneId": "mock_xichnhamcoc",
+      "sameGeometryAndMobSpatial": true
+    },
+    {
+      "zoneId": "mock_coancamdia",
+      "sameGeometryAndMobSpatial": true
+    }
+  ]
+}

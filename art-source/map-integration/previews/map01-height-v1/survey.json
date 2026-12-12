@@ -1,0 +1,240 @@
+[
+  {
+    "link": "west__west_step",
+    "old_signed_rise_px": 72,
+    "new_signed_rise_px": 72,
+    "old_signed_rise_u": 0.75,
+    "new_signed_rise_u": 0.75
+  },
+  {
+    "link": "west_step__west",
+    "old_signed_rise_px": -72,
+    "new_signed_rise_px": -72,
+    "old_signed_rise_u": -0.75,
+    "new_signed_rise_u": -0.75
+  },
+  {
+    "link": "west_step__forge",
+    "old_signed_rise_px": 72,
+    "new_signed_rise_px": 72,
+    "old_signed_rise_u": 0.75,
+    "new_signed_rise_u": 0.75
+  },
+  {
+    "link": "forge__west_step",
+    "old_signed_rise_px": -72,
+    "new_signed_rise_px": -72,
+    "old_signed_rise_u": -0.75,
+    "new_signed_rise_u": -0.75
+  },
+  {
+    "link": "forge__warehouse_step",
+    "old_signed_rise_px": 72,
+    "new_signed_rise_px": 72,
+    "old_signed_rise_u": 0.75,
+    "new_signed_rise_u": 0.75
+  },
+  {
+    "link": "warehouse_step__forge",
+    "old_signed_rise_px": -72,
+    "new_signed_rise_px": -72,
+    "old_signed_rise_u": -0.75,
+    "new_signed_rise_u": -0.75
+  },
+  {
+    "link": "warehouse_step__warehouse",
+    "old_signed_rise_px": 72,
+    "new_signed_rise_px": 0,
+    "old_signed_rise_u": 0.75,
+    "new_signed_rise_u": 0.0
+  },
+  {
+    "link": "warehouse__warehouse_step",
+    "old_signed_rise_px": -72,
+    "new_signed_rise_px": 0,
+    "old_signed_rise_u": -0.75,
+    "new_signed_rise_u": 0.0
+  },
+  {
+    "link": "warehouse__shelf_step",
+    "old_signed_rise_px": -144,
+    "new_signed_rise_px": -144,
+    "old_signed_rise_u": -1.5,
+    "new_signed_rise_u": -1.5
+  },
+  {
+    "link": "shelf_step__warehouse",
+    "old_signed_rise_px": 144,
+    "new_signed_rise_px": 144,
+    "old_signed_rise_u": 1.5,
+    "new_signed_rise_u": 1.5
+  },
+  {
+    "link": "shelf_step__center_low_step",
+    "old_signed_rise_px": -144,
+    "new_signed_rise_px": -72,
+    "old_signed_rise_u": -1.5,
+    "new_signed_rise_u": -0.75
+  },
+  {
+    "link": "center_low_step__shelf_step",
+    "old_signed_rise_px": 144,
+    "new_signed_rise_px": 72,
+    "old_signed_rise_u": 1.5,
+    "new_signed_rise_u": 0.75
+  },
+  {
+    "link": "center_low_step__center_approach",
+    "old_signed_rise_px": 72,
+    "new_signed_rise_px": 72,
+    "old_signed_rise_u": 0.75,
+    "new_signed_rise_u": 0.75
+  },
+  {
+    "link": "center_approach__center_low_step",
+    "old_signed_rise_px": -72,
+    "new_signed_rise_px": -72,
+    "old_signed_rise_u": -0.75,
+    "new_signed_rise_u": -0.75
+  },
+  {
+    "link": "center_approach__center",
+    "old_signed_rise_px": 72,
+    "new_signed_rise_px": 72,
+    "old_signed_rise_u": 0.75,
+    "new_signed_rise_u": 0.75
+  },
+  {
+    "link": "center__center_approach",
+    "old_signed_rise_px": -72,
+    "new_signed_rise_px": -72,
+    "old_signed_rise_u": -0.75,
+    "new_signed_rise_u": -0.75
+  },
+  {
+    "link": "center__river_bank",
+    "old_signed_rise_px": -72,
+    "new_signed_rise_px": -72,
+    "old_signed_rise_u": -0.75,
+    "new_signed_rise_u": -0.75
+  },
+  {
+    "link": "river_bank__center",
+    "old_signed_rise_px": 72,
+    "new_signed_rise_px": 72,
+    "old_signed_rise_u": 0.75,
+    "new_signed_rise_u": 0.75
+  },
+  {
+    "link": "river_bank__stream_bridge",
+    "old_signed_rise_px": 0,
+    "new_signed_rise_px": 0,
+    "old_signed_rise_u": 0.0,
+    "new_signed_rise_u": 0.0
+  },
+  {
+    "link": "stream_bridge__river_bank",
+    "old_signed_rise_px": 0,
+    "new_signed_rise_px": 0,
+    "old_signed_rise_u": 0.0,
+    "new_signed_rise_u": 0.0
+  },
+  {
+    "link": "stream_bridge__arena_step",
+    "old_signed_rise_px": -72,
+    "new_signed_rise_px": -72,
+    "old_signed_rise_u": -0.75,
+    "new_signed_rise_u": -0.75
+  },
+  {
+    "link": "arena_step__stream_bridge",
+    "old_signed_rise_px": 72,
+    "new_signed_rise_px": 72,
+    "old_signed_rise_u": 0.75,
+    "new_signed_rise_u": 0.75
+  },
+  {
+    "link": "arena_step__arena",
+    "old_signed_rise_px": -72,
+    "new_signed_rise_px": 0,
+    "old_signed_rise_u": -0.75,
+    "new_signed_rise_u": 0.0
+  },
+  {
+    "link": "arena__arena_step",
+    "old_signed_rise_px": 72,
+    "new_signed_rise_px": 0,
+    "old_signed_rise_u": 0.75,
+    "new_signed_rise_u": 0.0
+  },
+  {
+    "link": "arena__east_step",
+    "old_signed_rise_px": 144,
+    "new_signed_rise_px": 72,
+    "old_signed_rise_u": 1.5,
+    "new_signed_rise_u": 0.75
+  },
+  {
+    "link": "east_step__arena",
+    "old_signed_rise_px": -144,
+    "new_signed_rise_px": -72,
+    "old_signed_rise_u": -1.5,
+    "new_signed_rise_u": -0.75
+  },
+  {
+    "link": "east_step__pharmacy",
+    "old_signed_rise_px": 144,
+    "new_signed_rise_px": 72,
+    "old_signed_rise_u": 1.5,
+    "new_signed_rise_u": 0.75
+  },
+  {
+    "link": "pharmacy__east_step",
+    "old_signed_rise_px": -144,
+    "new_signed_rise_px": -72,
+    "old_signed_rise_u": -1.5,
+    "new_signed_rise_u": -0.75
+  },
+  {
+    "link": "pharmacy__east_down",
+    "old_signed_rise_px": -72,
+    "new_signed_rise_px": 0,
+    "old_signed_rise_u": -0.75,
+    "new_signed_rise_u": 0.0
+  },
+  {
+    "link": "east_down__pharmacy",
+    "old_signed_rise_px": 72,
+    "new_signed_rise_px": 0,
+    "old_signed_rise_u": 0.75,
+    "new_signed_rise_u": 0.0
+  },
+  {
+    "link": "east_down__east",
+    "old_signed_rise_px": -72,
+    "new_signed_rise_px": -72,
+    "old_signed_rise_u": -0.75,
+    "new_signed_rise_u": -0.75
+  },
+  {
+    "link": "east__east_down",
+    "old_signed_rise_px": 72,
+    "new_signed_rise_px": 72,
+    "old_signed_rise_u": 0.75,
+    "new_signed_rise_u": 0.75
+  },
+  {
+    "link": "west_cove__center_low_step",
+    "old_signed_rise_px": 144,
+    "new_signed_rise_px": 72,
+    "old_signed_rise_u": 1.5,
+    "new_signed_rise_u": 0.75
+  },
+  {
+    "link": "center_low_step__west_cove",
+    "old_signed_rise_px": -144,
+    "new_signed_rise_px": -72,
+    "old_signed_rise_u": -1.5,
+    "new_signed_rise_u": -0.75
+  }
+]

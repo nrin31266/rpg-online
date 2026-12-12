@@ -1,0 +1,157 @@
+{
+  "status": "PASS",
+  "baselineFiles": 6735,
+  "byteIdenticalFiles": 6734,
+  "baselineSnapshotSha256": "63a3b8cb03cae04bea62142dd6e4e815be901210dbd5bc98934ca31d80e48431",
+  "changes": [
+    ".githooks/large-file-allowlist.txt"
+  ],
+  "exception": "Only three exact Map07 scene/layout entries appended; old allowlist bytes retained as prefix.",
+  "protected": {
+    "apps/client-unity/Assets/GameArt/Probes/CombatArena/Mob_141.asset": {
+      "before": "555a320fd714efef6962ca9e5e1b7ff1cc2f83fcc83ca3ed3c1dd82162d5ed1a",
+      "after": "555a320fd714efef6962ca9e5e1b7ff1cc2f83fcc83ca3ed3c1dd82162d5ed1a"
+    },
+    "apps/client-unity/Assets/GameArt/Probes/CombatArena/Mob_218.asset": {
+      "before": "7d1b31b974229ba3b3e54f6a70aa71e6ac22e662c4d5266ac202213f014a7fa9",
+      "after": "7d1b31b974229ba3b3e54f6a70aa71e6ac22e662c4d5266ac202213f014a7fa9"
+    },
+    "apps/client-unity/Assets/GameArt/UI/Fonts/BeVietnamPro-Bold SDF.asset": {
+      "before": "44e6d67e4b631ef2c7acf0127628d61bf58247573626155c88e937c858348edf",
+      "after": "44e6d67e4b631ef2c7acf0127628d61bf58247573626155c88e937c858348edf"
+    },
+    "apps/client-unity/Assets/GameArt/UI/Fonts/BeVietnamPro-Medium SDF.asset": {
+      "before": "34423ea50a7e04dd37e27e678eef3ab5813b19265444e0fc55377e70921eafc1",
+      "after": "34423ea50a7e04dd37e27e678eef3ab5813b19265444e0fc55377e70921eafc1"
+    },
+    "apps/client-unity/Assets/GameArt/UI/Fonts/BeVietnamPro-Regular SDF.asset": {
+      "before": "0591a978068f26600151b53d4699b91827644f742f592654ef31080fda4cebf2",
+      "after": "0591a978068f26600151b53d4699b91827644f742f592654ef31080fda4cebf2"
+    },
+    "apps/client-unity/Assets/GameArt/UI/Fonts/NotoSans-Regular SDF.asset": {
+      "before": "4fe746b00ee59a8d0bdac65306c899e67227507a62d27df28604ebdea57d6275",
+      "after": "4fe746b00ee59a8d0bdac65306c899e67227507a62d27df28604ebdea57d6275"
+    },
+    "apps/client-unity/Assets/GameArt/UI/Fonts/Philosopher-Bold SDF.asset": {
+      "before": "61f94ac5daf5d84e7ef8003bc07e40728544e923415ebb8604bce7c4d43147a7",
+      "after": "61f94ac5daf5d84e7ef8003bc07e40728544e923415ebb8604bce7c4d43147a7"
+    },
+    "apps/client-unity/Assets/Gameplay/Runtime/Combat/BambooProbeInput.cs": {
+      "before": "dce9656026673141d68ac13948156531b4ea17b8dff47241b6a4187c834f3344",
+      "after": "dce9656026673141d68ac13948156531b4ea17b8dff47241b6a4187c834f3344"
+    },
+    "apps/client-unity/Assets/Gameplay/Runtime/Domain/Combat/BossPhaseRules.cs": {
+      "before": "08a9253010b0c71b42c72da1337ad2e7ff96adaad17f338cdba780c57f512fb6",
+      "after": "08a9253010b0c71b42c72da1337ad2e7ff96adaad17f338cdba780c57f512fb6"
+    },
+    "apps/client-unity/Assets/Gameplay/Runtime/Domain/Quests/QuestCatalog.cs": {
+      "before": "a04154e69cbd459e74d6881ea4372494e96efb36b4631e60779bf875a6a97c61",
+      "after": "a04154e69cbd459e74d6881ea4372494e96efb36b4631e60779bf875a6a97c61"
+    },
+    "apps/client-unity/Assets/Gameplay/Runtime/Movement/BambooProbeCamera.cs": {
+      "before": "663154684738b9556674f869866365f4af5643d7a025f76e1d80a941fe0c6877",
+      "after": "663154684738b9556674f869866365f4af5643d7a025f76e1d80a941fe0c6877"
+    },
+    "apps/client-unity/Assets/Gameplay/Runtime/Movement/BambooProbeMotor.cs": {
+      "before": "207d3ebd9f60d2ab1d13bd56f891cf97a4f1b02e3adfd34d4019bed955b2e667",
+      "after": "207d3ebd9f60d2ab1d13bd56f891cf97a4f1b02e3adfd34d4019bed955b2e667"
+    },
+    "apps/client-unity/Assets/Gameplay/Runtime/Simulation/QuestSession.cs": {
+      "before": "346dcaf2629a99df86a430ba8d1844b19de0570acc28e534bc0df29dae063b9a",
+      "after": "346dcaf2629a99df86a430ba8d1844b19de0570acc28e534bc0df29dae063b9a"
+    },
+    "apps/client-unity/Assets/Gameplay/Runtime/Simulation/WorldInteractableSession.cs": {
+      "before": "6fecd45f0f02584753011e616e166598f61b1e3ea99d9f2347178ed4e7bfe7ef",
+      "after": "6fecd45f0f02584753011e616e166598f61b1e3ea99d9f2347178ed4e7bfe7ef"
+    },
+    "apps/client-unity/Assets/Gameplay/Scenes/CombatArena.unity": {
+      "before": "ce13eaf97b37fadfd44a6c3ef365df79fe145602f5930e2b69ff8921e3ac9803",
+      "after": "ce13eaf97b37fadfd44a6c3ef365df79fe145602f5930e2b69ff8921e3ac9803"
+    },
+    "apps/client-unity/Packages/packages-lock.json": {
+      "before": "d5093dc480c9ef4910254ea7c657ecc0486faa644eeba19cdb9b8637d32c4acf",
+      "after": "d5093dc480c9ef4910254ea7c657ecc0486faa644eeba19cdb9b8637d32c4acf"
+    },
+    "art/maps/bach-van-nhai-approved-v2/SHA256SUMS": {
+      "before": "ad51d701a357de0fa36bda15544e618c50710e8e08d90ad47aae503cfe1f0776",
+      "after": "ad51d701a357de0fa36bda15544e618c50710e8e08d90ad47aae503cfe1f0776"
+    },
+    "art/maps/bach-van-nhai-approved-v2/approval.json": {
+      "before": "6f2f91c919c497dbee905e92b6ad3dbe072131440fea67089c78dbe52653d011",
+      "after": "6f2f91c919c497dbee905e92b6ad3dbe072131440fea67089c78dbe52653d011"
+    },
+    "art/maps/bach-van-nhai/SHA256SUMS": {
+      "before": "bc8974814d53dfdfe24f2d809fcdd17eaab7f3bead022177e59dea67ffac038a",
+      "after": "bc8974814d53dfdfe24f2d809fcdd17eaab7f3bead022177e59dea67ffac038a"
+    },
+    "art/maps/bach-van-nhai/approval.json": {
+      "before": "7ac44deb2ea6256906aa8abaa78f4a0940da0d65c625887f31f2207fd3c82d84",
+      "after": "7ac44deb2ea6256906aa8abaa78f4a0940da0d65c625887f31f2207fd3c82d84"
+    },
+    "art/maps/co-an-cam-dia/SHA256SUMS": {
+      "before": "77af3a6e1e19ab939e4f8934a28dcceab9234ea59d523eadfb4b94819c428710",
+      "after": "77af3a6e1e19ab939e4f8934a28dcceab9234ea59d523eadfb4b94819c428710"
+    },
+    "art/maps/co-an-cam-dia/approval.json": {
+      "before": "56ca014f061510a84d9adfaa8d102ea1f6ea757e5d5d015bfe257e377fa912b7",
+      "after": "56ca014f061510a84d9adfaa8d102ea1f6ea757e5d5d015bfe257e377fa912b7"
+    },
+    "art/maps/luan-vo-dai/SHA256SUMS": {
+      "before": "40c5c8492b8ec798080bf669a4d52203cce36ef98a4eeba8e1a433a55fe74a74",
+      "after": "40c5c8492b8ec798080bf669a4d52203cce36ef98a4eeba8e1a433a55fe74a74"
+    },
+    "art/maps/luan-vo-dai/approval.json": {
+      "before": "73b98cf3a3c1c4629075615fc1f2d31944e9a19a45c8bc449f71697e344b99ac",
+      "after": "73b98cf3a3c1c4629075615fc1f2d31944e9a19a45c8bc449f71697e344b99ac"
+    },
+    "art/maps/suong-hoa-nguyen/SHA256SUMS": {
+      "before": "13f26e033ab853e2d7ffda2e55e0b6f7fe9a460aa18b9125f2db1d6f367182bb",
+      "after": "13f26e033ab853e2d7ffda2e55e0b6f7fe9a460aa18b9125f2db1d6f367182bb"
+    },
+    "art/maps/suong-hoa-nguyen/approval.json": {
+      "before": "b13e987c0a6c7cf0f79d8b9f4eeecf7ad11fcc623fa51144336040ff7d99be6f",
+      "after": "b13e987c0a6c7cf0f79d8b9f4eeecf7ad11fcc623fa51144336040ff7d99be6f"
+    },
+    "art/maps/thanh-truc-vien/SHA256SUMS": {
+      "before": "6d9987576e60d3c6bc628c9d8c2d6c0cf3d8cbb84e4507f61b0b77d5f600865b",
+      "after": "6d9987576e60d3c6bc628c9d8c2d6c0cf3d8cbb84e4507f61b0b77d5f600865b"
+    },
+    "art/maps/thanh-truc-vien/approval.json": {
+      "before": "6ef2b48efec560c77e5aa0e6987209a6f105887ed335bee7c72acdfb739b59c2",
+      "after": "6ef2b48efec560c77e5aa0e6987209a6f105887ed335bee7c72acdfb739b59c2"
+    },
+    "art/maps/truc-anh-lam/SHA256SUMS": {
+      "before": "de83856ee0edb6e412b4e1fe84061ca9e4eb071cd5b4d6b8e5d3fe7c07b5816e",
+      "after": "de83856ee0edb6e412b4e1fe84061ca9e4eb071cd5b4d6b8e5d3fe7c07b5816e"
+    },
+    "art/maps/truc-anh-lam/approval.json": {
+      "before": "f3b1fdf4d93addc1ce6a1c5d928b4c13c1faa85083a4a3f4e06d150de3e1f5a6",
+      "after": "f3b1fdf4d93addc1ce6a1c5d928b4c13c1faa85083a4a3f4e06d150de3e1f5a6"
+    },
+    "art/maps/van-khe-thon/SHA256SUMS": {
+      "before": "8a1ddb2da2c2165439e2de1be83c5535c943513cedf39857fb349fe51f708225",
+      "after": "8a1ddb2da2c2165439e2de1be83c5535c943513cedf39857fb349fe51f708225"
+    },
+    "art/maps/van-khe-thon/approval.json": {
+      "before": "336acc918dca9a07ecb0381b68455880f779a6afb61285a03b3cd6f121a337f3",
+      "after": "336acc918dca9a07ecb0381b68455880f779a6afb61285a03b3cd6f121a337f3"
+    },
+    "art/maps/xich-nham-coc-approved-v2/SHA256SUMS": {
+      "before": "5c6932ad588dcdd4f3c733940e078bc40d727a83a1fc3df9cdf7a92247775d96",
+      "after": "5c6932ad588dcdd4f3c733940e078bc40d727a83a1fc3df9cdf7a92247775d96"
+    },
+    "art/maps/xich-nham-coc-approved-v2/approval.json": {
+      "before": "25f70a10aacf308b46f836ce4ec50bcba21cd9124ba2d944e702277f6b1f409d",
+      "after": "25f70a10aacf308b46f836ce4ec50bcba21cd9124ba2d944e702277f6b1f409d"
+    },
+    "art/maps/xich-nham-coc/SHA256SUMS": {
+      "before": "d2155d9067ee6e994f39e3a4e9494a74d568bc7607e888fba3faf4c301e756b6",
+      "after": "d2155d9067ee6e994f39e3a4e9494a74d568bc7607e888fba3faf4c301e756b6"
+    },
+    "art/maps/xich-nham-coc/approval.json": {
+      "before": "b136cf6dbca0bfd64bdee512017bedb7896af400c2164fd728714a849c7f239b",
+      "after": "b136cf6dbca0bfd64bdee512017bedb7896af400c2164fd728714a849c7f239b"
+    }
+  },
+  "indexEmpty": true
+}

@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "newFileCount": 222,
+  "lfsFiles": 98,
+  "largeTextFiles": [
+    {
+      "path": "apps/client-unity/Assets/Gameplay/Scenes/Review/Map07HeightPreviewV1.unity",
+      "bytes": 546800,
+      "allowlisted": true
+    },
+    {
+      "path": "apps/client-unity/Assets/Gameplay/Scenes/Review/Map07PhysicsReview.unity",
+      "bytes": 701147,
+      "allowlisted": true
+    },
+    {
+      "path": "art-source/map-integration/previews/map07-height-v1/layout.json",
+      "bytes": 564356,
+      "allowlisted": true
+    }
+  ],
+  "errors": [],
+  "preservedBaselineFiles": 6734,
+  "baselineChanges": [
+    ".githooks/large-file-allowlist.txt"
+  ],
+  "indexEmpty": true,
+  "head": "9084fe432f0636c949896afba5bbc97d9db46daa"
+}

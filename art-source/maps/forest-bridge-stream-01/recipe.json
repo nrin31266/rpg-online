@@ -1,0 +1,741 @@
+{
+  "id": "forest-bridge-stream-01",
+  "status": "APPROVED_ARTWORK",
+  "dimensions_px": [
+    6048,
+    1728
+  ],
+  "allowed_change_rect_px": [
+    3456,
+    1008,
+    720,
+    720
+  ],
+  "modules": {
+    "deck_left": {
+      "file": "deck/deck_left.png",
+      "size_px": [
+        72,
+        60
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "deck",
+      "collision": "none from PNG; explicit proposed rectangles own physics"
+    },
+    "deck_repeat": {
+      "file": "deck/deck_repeat.png",
+      "size_px": [
+        72,
+        60
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "deck",
+      "collision": "none from PNG; explicit proposed rectangles own physics"
+    },
+    "deck_right": {
+      "file": "deck/deck_right.png",
+      "size_px": [
+        72,
+        60
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "deck",
+      "collision": "none from PNG; explicit proposed rectangles own physics"
+    },
+    "beam_repeat": {
+      "file": "supports/beam_repeat.png",
+      "size_px": [
+        144,
+        24
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "supports",
+      "collision": "none from PNG; explicit proposed rectangles own physics"
+    },
+    "support_post": {
+      "file": "supports/support_post.png",
+      "size_px": [
+        36,
+        72
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "supports",
+      "collision": "none from PNG; explicit proposed rectangles own physics"
+    },
+    "post_neck": {
+      "file": "supports/post_neck.png",
+      "size_px": [
+        36,
+        24
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "supports",
+      "collision": "none from PNG; explicit proposed rectangles own physics"
+    },
+    "pier_foot": {
+      "file": "supports/pier_foot.png",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "layer": "supports",
+      "collision": "none from PNG; explicit proposed rectangles own physics"
+    },
+    "rail_repeat": {
+      "file": "railing_back/rail_repeat.png",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        0,
+        72
+      ],
+      "layer": "railing_back",
+      "collision": "none from PNG; explicit proposed rectangles own physics"
+    },
+    "bank_left": {
+      "file": "banks/bank_left.png",
+      "size_px": [
+        144,
+        216
+      ],
+      "anchor_px": [
+        96,
+        0
+      ],
+      "layer": "banks",
+      "collision": "none from PNG; explicit proposed rectangles own physics"
+    },
+    "bank_right": {
+      "file": "banks/bank_right.png",
+      "size_px": [
+        144,
+        216
+      ],
+      "anchor_px": [
+        48,
+        0
+      ],
+      "layer": "banks",
+      "collision": "none from PNG; explicit proposed rectangles own physics"
+    },
+    "stream_bed": {
+      "file": "terrain/stream_bed.png",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain",
+      "collision": "none from PNG; explicit proposed rectangles own physics"
+    },
+    "water_base": {
+      "file": "water/water_base.png",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "water",
+      "collision": "none from PNG; explicit proposed rectangles own physics"
+    },
+    "bank_reeds": {
+      "file": "banks/bank_reeds.png",
+      "size_px": [
+        144,
+        96
+      ],
+      "anchor_px": [
+        72,
+        96
+      ],
+      "layer": "banks",
+      "collision": "none from PNG; explicit proposed rectangles own physics"
+    },
+    "shore_rocks": {
+      "file": "banks/shore_rocks.png",
+      "size_px": [
+        144,
+        72
+      ],
+      "anchor_px": [
+        72,
+        72
+      ],
+      "layer": "banks",
+      "collision": "none from PNG; explicit proposed rectangles own physics"
+    },
+    "water_flow_0": {
+      "file": "water/water_flow_0.png",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "water",
+      "collision": "none from PNG; explicit proposed rectangles own physics"
+    },
+    "water_flow_1": {
+      "file": "water/water_flow_1.png",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "water",
+      "collision": "none from PNG; explicit proposed rectangles own physics"
+    },
+    "water_flow_2": {
+      "file": "water/water_flow_2.png",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "water",
+      "collision": "none from PNG; explicit proposed rectangles own physics"
+    },
+    "water_flow_3": {
+      "file": "water/water_flow_3.png",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "water",
+      "collision": "none from PNG; explicit proposed rectangles own physics"
+    },
+    "knee_left": {
+      "file": "supports/knee_left.png",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        72,
+        0
+      ],
+      "layer": "supports",
+      "collision": "none from PNG; explicit proposed rectangles own physics"
+    },
+    "knee_right": {
+      "file": "supports/knee_right.png",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "supports",
+      "collision": "none from PNG; explicit proposed rectangles own physics"
+    },
+    "stream_bed_b": {
+      "file": "terrain/stream_bed_b.png",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain",
+      "collision": "none from PNG; explicit proposed rectangles own physics"
+    }
+  },
+  "placements": [
+    {
+      "module": "deck_left",
+      "root_px": [
+        3600,
+        1152
+      ],
+      "layer": "deck"
+    },
+    {
+      "module": "rail_repeat",
+      "root_px": [
+        3600,
+        1152
+      ],
+      "layer": "railing_back"
+    },
+    {
+      "module": "deck_repeat",
+      "root_px": [
+        3672,
+        1152
+      ],
+      "layer": "deck"
+    },
+    {
+      "module": "rail_repeat",
+      "root_px": [
+        3672,
+        1152
+      ],
+      "layer": "railing_back"
+    },
+    {
+      "module": "deck_repeat",
+      "root_px": [
+        3744,
+        1152
+      ],
+      "layer": "deck"
+    },
+    {
+      "module": "rail_repeat",
+      "root_px": [
+        3744,
+        1152
+      ],
+      "layer": "railing_back"
+    },
+    {
+      "module": "deck_repeat",
+      "root_px": [
+        3816,
+        1152
+      ],
+      "layer": "deck"
+    },
+    {
+      "module": "rail_repeat",
+      "root_px": [
+        3816,
+        1152
+      ],
+      "layer": "railing_back"
+    },
+    {
+      "module": "deck_repeat",
+      "root_px": [
+        3888,
+        1152
+      ],
+      "layer": "deck"
+    },
+    {
+      "module": "rail_repeat",
+      "root_px": [
+        3888,
+        1152
+      ],
+      "layer": "railing_back"
+    },
+    {
+      "module": "deck_right",
+      "root_px": [
+        3960,
+        1152
+      ],
+      "layer": "deck"
+    },
+    {
+      "module": "rail_repeat",
+      "root_px": [
+        3960,
+        1152
+      ],
+      "layer": "railing_back"
+    },
+    {
+      "module": "beam_repeat",
+      "root_px": [
+        3600,
+        1188
+      ],
+      "layer": "supports"
+    },
+    {
+      "module": "beam_repeat",
+      "root_px": [
+        3744,
+        1188
+      ],
+      "layer": "supports"
+    },
+    {
+      "module": "beam_repeat",
+      "root_px": [
+        3888,
+        1188
+      ],
+      "layer": "supports"
+    },
+    {
+      "module": "support_post",
+      "root_px": [
+        3708,
+        1200
+      ],
+      "layer": "supports"
+    },
+    {
+      "module": "post_neck",
+      "root_px": [
+        3708,
+        1272
+      ],
+      "layer": "supports"
+    },
+    {
+      "module": "pier_foot",
+      "root_px": [
+        3726,
+        1368
+      ],
+      "layer": "supports"
+    },
+    {
+      "module": "support_post",
+      "root_px": [
+        3924,
+        1200
+      ],
+      "layer": "supports"
+    },
+    {
+      "module": "post_neck",
+      "root_px": [
+        3924,
+        1272
+      ],
+      "layer": "supports"
+    },
+    {
+      "module": "pier_foot",
+      "root_px": [
+        3942,
+        1368
+      ],
+      "layer": "supports"
+    },
+    {
+      "module": "bank_left",
+      "root_px": [
+        3600,
+        1152
+      ],
+      "layer": "banks"
+    },
+    {
+      "module": "bank_right",
+      "root_px": [
+        4032,
+        1152
+      ],
+      "layer": "banks"
+    },
+    {
+      "module": "bank_reeds",
+      "root_px": [
+        3594,
+        1296
+      ],
+      "layer": "banks"
+    },
+    {
+      "module": "bank_reeds",
+      "root_px": [
+        4062,
+        1296
+      ],
+      "layer": "banks"
+    },
+    {
+      "module": "shore_rocks",
+      "root_px": [
+        3576,
+        1332
+      ],
+      "layer": "banks"
+    },
+    {
+      "module": "shore_rocks",
+      "root_px": [
+        4056,
+        1368
+      ],
+      "layer": "banks"
+    },
+    {
+      "module": "knee_left",
+      "root_px": [
+        3726,
+        1194
+      ],
+      "layer": "supports"
+    },
+    {
+      "module": "knee_right",
+      "root_px": [
+        3726,
+        1194
+      ],
+      "layer": "supports"
+    },
+    {
+      "module": "knee_left",
+      "root_px": [
+        3942,
+        1194
+      ],
+      "layer": "supports"
+    },
+    {
+      "module": "knee_right",
+      "root_px": [
+        3942,
+        1194
+      ],
+      "layer": "supports"
+    }
+  ],
+  "deck": {
+    "x_span_px": [
+      3600,
+      4032
+    ],
+    "y_px": 1152,
+    "solid_thickness_px": 42
+  },
+  "water": {
+    "x_span_px": [
+      3600,
+      4032
+    ],
+    "visual_surface_y_px": 1296,
+    "bottom_y_px": 1368,
+    "depth_px": 72,
+    "trigger_rect_px": [
+      3600,
+      1296,
+      432,
+      72
+    ],
+    "runtime": "PENDING; shallow WaterRegion + existing contact semantics, no new swimming or surface-support mechanism"
+  },
+  "remove_solid_ids": [
+    "river_bank",
+    "stream_bridge",
+    "stream_bed",
+    "arena_step"
+  ],
+  "add_solid_regions": [
+    {
+      "id": "bridge_deck",
+      "rect_px": [
+        3600,
+        1152,
+        432,
+        42
+      ],
+      "collision": "solid",
+      "material": "wood"
+    },
+    {
+      "id": "stream_bed",
+      "rect_px": [
+        3600,
+        1368,
+        432,
+        360
+      ],
+      "collision": "solid",
+      "material": "earth"
+    },
+    {
+      "id": "bridge_east_landing",
+      "rect_px": [
+        4032,
+        1152,
+        72,
+        576
+      ],
+      "collision": "solid",
+      "material": "earth"
+    },
+    {
+      "id": "arena_step",
+      "rect_px": [
+        4104,
+        1224,
+        72,
+        504
+      ],
+      "collision": "solid",
+      "material": "earth"
+    }
+  ],
+  "traversal": {
+    "deck": "walk both directions on flat Y1152",
+    "west_approach": "existing 72px step from center1080 to deck1152",
+    "east_approach": "landing1152 -> step1224 -> arena1296; each 72px, Jump/Fall pending",
+    "no_slope": true,
+    "dropthrough": false
+  },
+  "crop_px": [
+    3096,
+    720,
+    1296,
+    864
+  ],
+  "actor_feet_px": [
+    3816,
+    1152
+  ],
+  "gif": {
+    "frames": 4,
+    "frame_ms": 240,
+    "loop": 0,
+    "disposal": 2
+  },
+  "references": [
+    {
+      "id": 32,
+      "atlas": 2,
+      "original": "art-source/references/nso/maps/originals/032-lang-chai.png",
+      "layout": "art-source/references/nso/maps/layouts/032.bin",
+      "crop_cells": [
+        5,
+        15,
+        14,
+        6
+      ]
+    },
+    {
+      "id": 135,
+      "atlas": 2,
+      "original": "art-source/references/nso/maps/originals/135-rung-majo.png",
+      "layout": "art-source/references/nso/maps/layouts/135.bin",
+      "crop_cells": [
+        79,
+        9,
+        21,
+        6
+      ]
+    },
+    {
+      "id": 25,
+      "atlas": 2,
+      "original": "art-source/references/nso/maps/originals/025-doi-kokoro.png",
+      "layout": "art-source/references/nso/maps/layouts/025.bin",
+      "crop_cells": [
+        70,
+        8,
+        12,
+        6
+      ]
+    }
+  ],
+  "render_order": [
+    "inherited background/architecture",
+    "local terrain and stream bed",
+    "banks",
+    "support columns/footings",
+    "water base and flow",
+    "back rail",
+    "deck",
+    "H01 only in gameplay/QA",
+    "optional foreground none"
+  ],
+  "local_traversal_links": [
+    {
+      "a": "river_bank",
+      "b": "stream_bridge",
+      "mode": "walk",
+      "bidirectional": true
+    },
+    {
+      "a": "stream_bridge",
+      "b": "bridge_east_landing",
+      "mode": "walk",
+      "bidirectional": true
+    },
+    {
+      "a": "bridge_east_landing",
+      "b": "arena_step",
+      "mode": "Jump/Fall72px",
+      "bidirectional": true,
+      "runtime": "PENDING"
+    },
+    {
+      "a": "arena_step",
+      "b": "arena",
+      "mode": "Jump/Fall72px",
+      "bidirectional": true,
+      "runtime": "PENDING"
+    }
+  ],
+  "approved_version": "forest-bridge-stream-01-approved-v1",
+  "approval_record": "approval.json",
+  "map_entry": "art/maps/van-khe-thon/README.md",
+  "module_order": [
+    "deck_left",
+    "deck_repeat",
+    "deck_right",
+    "beam_repeat",
+    "knee_left",
+    "knee_right",
+    "support_post",
+    "post_neck",
+    "pier_foot",
+    "rail_repeat",
+    "bank_left",
+    "bank_right",
+    "stream_bed",
+    "stream_bed_b",
+    "water_base",
+    "bank_reeds",
+    "shore_rocks",
+    "water_flow_0",
+    "water_flow_1",
+    "water_flow_2",
+    "water_flow_3"
+  ]
+}

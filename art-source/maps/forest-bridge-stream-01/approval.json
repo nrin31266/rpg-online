@@ -1,0 +1,33 @@
+{
+  "version": "forest-bridge-stream-01-approved-v1",
+  "status": "APPROVED_ARTWORK",
+  "reviewer": "người dùng",
+  "approval_basis": "Người dùng xác nhận DUYỆT phiên bản cầu–suối hiện tại trong cuộc trò chuyện.",
+  "scope": "Chỉ cụm cầu gỗ–suối, cột/chống, bờ đá/cỏ và các review hiện có.",
+  "baseline": "art/maps/van-khe-thon/layout.json",
+  "preserved": "Final Vân Khê Thôn owns scene/layout, two approved overlap regions and the unchanged panorama.",
+  "unity_runtime_status": "PENDING_NOT_IMPORTED",
+  "output_sha256": {
+    "art/maps/forest-bridge-stream-01/modules/deck/deck_left.png": "93580f22cd0b43955d80ebb88ff25c7e5501eacd5dd3294cd785248fe7a146d8",
+    "art/maps/forest-bridge-stream-01/modules/deck/deck_repeat.png": "b9f69cf978dc0199d14ba1fc98d22f765e34a98e8fd8c763df8551d4fe996a73",
+    "art/maps/forest-bridge-stream-01/modules/deck/deck_right.png": "7d03360b8ee6753f6f9e739a9ee33d225b3240d9b9334a1e8e48952be2f902be",
+    "art/maps/forest-bridge-stream-01/modules/supports/beam_repeat.png": "e59d13b45c326ff49c64528676b9ad6ce0c5b66d7dd56891f66c342812bc0ef2",
+    "art/maps/forest-bridge-stream-01/modules/supports/knee_left.png": "fe6cab34d9b3e216384e63cd790d34b532c69236691787f96ad8920b8f4e66df",
+    "art/maps/forest-bridge-stream-01/modules/supports/knee_right.png": "04cbadc9260dfacb6b3ba3cf3b885eefa17e5ace0022674371e6ba1af7f547cc",
+    "art/maps/forest-bridge-stream-01/modules/supports/support_post.png": "3070e7db79ed95105cf32bb78082b802e56ecc258281b516ac81c60a3ce8238b",
+    "art/maps/forest-bridge-stream-01/modules/supports/post_neck.png": "7b775fe6e36e516e3c659f4011e092cb642080af8f932f5a117d1999f5c8172a",
+    "art/maps/forest-bridge-stream-01/modules/supports/pier_foot.png": "4d08202925e0d9ae8413c368f52b60355e1d87e685515a56aa004963807cfb3c",
+    "art/maps/forest-bridge-stream-01/modules/railing_back/rail_repeat.png": "645339942b6f1521222987a25def2c40935ff056cb4f058f68a45a005554881f",
+    "art/maps/forest-bridge-stream-01/modules/banks/bank_left.png": "592f564e9f5594becd5eb806cbcd5b243bc0faa39d8c5c987bef84ba6454817c",
+    "art/maps/forest-bridge-stream-01/modules/banks/bank_right.png": "3faca77bb9a7001cf48534b7f0ec3efba1e6c1e90806c15712a3dc95a7b2c717",
+    "art/maps/forest-bridge-stream-01/modules/terrain/stream_bed.png": "89f02c21c53b23af156dc6cc208ceac9c8cf5b90b2402d4dea40d6ae63527447",
+    "art/maps/forest-bridge-stream-01/modules/terrain/stream_bed_b.png": "6ea5310469cc2a112cdd414c0ef4b79dd8901f49a642e1167038810741fcdb2a",
+    "art/maps/forest-bridge-stream-01/modules/water/water_base.png": "8ced97e789b353600b397e4b36d626569af42724525c65999b352b5ec87088d8",
+    "art/maps/forest-bridge-stream-01/modules/banks/bank_reeds.png": "4b5f5bea770e87d6cca45a37747445557821b8da10f237d13bcb076887ea36ab",
+    "art/maps/forest-bridge-stream-01/modules/banks/shore_rocks.png": "a522d811df1996905b428f26a4a82842dd66afa0aaf9160f73fcbe85024d263d",
+    "art/maps/forest-bridge-stream-01/modules/water/water_flow_0.png": "c4f424f4ba87ecfa07e30c23acfad8bc9d05e032d891f7842a880e5e37ce5eaa",
+    "art/maps/forest-bridge-stream-01/modules/water/water_flow_1.png": "727d04a1e73b5dd31dfaa86ac354ef863c12e5151f6e301988470f2629101511",
+    "art/maps/forest-bridge-stream-01/modules/water/water_flow_2.png": "1651f6f8b81a85533e616da23d34f38f5f55fa5cf4747c42d2c591d561b2e861",
+    "art/maps/forest-bridge-stream-01/modules/water/water_flow_3.png": "2e1c6118abf2c4e6c48c7003952f7bde9ff8711867bd2ea2b995a98cf2e1efc6"
+  }
+}

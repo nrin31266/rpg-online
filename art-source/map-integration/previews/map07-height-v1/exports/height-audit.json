@@ -1,0 +1,3340 @@
+{
+  "schema": "huyen-lo-terrain-height-audit-v1",
+  "status": "STATIC_AUDIT_REQUIRES_UNITY_AND_USER_REVIEW",
+  "ppu": 96,
+  "surfaceCount": 28,
+  "surfaces": [
+    {
+      "id": "lower_ruins.s0",
+      "x0": 0,
+      "x1": 2016,
+      "y": 2520,
+      "kind": "solid_top",
+      "thicknessPx": 6
+    },
+    {
+      "id": "lower_ruins.s1",
+      "x0": 2016,
+      "x1": 2304,
+      "y": 2592,
+      "kind": "solid_top",
+      "thicknessPx": 6
+    },
+    {
+      "id": "lower_ruins.s2",
+      "x0": 2304,
+      "x1": 2592,
+      "y": 2664,
+      "kind": "solid_top",
+      "thicknessPx": 6
+    },
+    {
+      "id": "lower_ruins.s3",
+      "x0": 2592,
+      "x1": 4464,
+      "y": 2736,
+      "kind": "solid_top",
+      "thicknessPx": 6
+    },
+    {
+      "id": "OV_A_upper.h1s0",
+      "x0": 4032,
+      "x1": 4320,
+      "y": 2736,
+      "kind": "overlap_upper",
+      "thicknessPx": 6
+    },
+    {
+      "id": "OV_A_upper.h1s1",
+      "x0": 4320,
+      "x1": 4608,
+      "y": 2592,
+      "kind": "overlap_upper",
+      "thicknessPx": 6
+    },
+    {
+      "id": "lower_ruins.s4",
+      "x0": 4464,
+      "x1": 4752,
+      "y": 2664,
+      "kind": "solid_top",
+      "thicknessPx": 6
+    },
+    {
+      "id": "OV_A_upper.h1s2",
+      "x0": 4608,
+      "x1": 4896,
+      "y": 2448,
+      "kind": "overlap_upper",
+      "thicknessPx": 6
+    },
+    {
+      "id": "lower_ruins.s5",
+      "x0": 4752,
+      "x1": 5040,
+      "y": 2592,
+      "kind": "solid_top",
+      "thicknessPx": 6
+    },
+    {
+      "id": "OV_A_upper.h1s3",
+      "x0": 4896,
+      "x1": 5184,
+      "y": 2304,
+      "kind": "overlap_upper",
+      "thicknessPx": 6
+    },
+    {
+      "id": "lower_ruins.s6",
+      "x0": 5040,
+      "x1": 8064,
+      "y": 2520,
+      "kind": "solid_top",
+      "thicknessPx": 6
+    },
+    {
+      "id": "OV_A_upper.h1s4",
+      "x0": 5184,
+      "x1": 8064,
+      "y": 2160,
+      "kind": "overlap_upper",
+      "thicknessPx": 6
+    },
+    {
+      "id": "OV_A_upper.h1s5",
+      "x0": 8064,
+      "x1": 8352,
+      "y": 2304,
+      "kind": "overlap_upper",
+      "thicknessPx": 6
+    },
+    {
+      "id": "lower_ruins.s7",
+      "x0": 8064,
+      "x1": 8352,
+      "y": 2592,
+      "kind": "solid_top",
+      "thicknessPx": 6
+    },
+    {
+      "id": "OV_A_upper.h1s6",
+      "x0": 8352,
+      "x1": 8640,
+      "y": 2448,
+      "kind": "overlap_upper",
+      "thicknessPx": 6
+    },
+    {
+      "id": "lower_ruins.s8",
+      "x0": 8352,
+      "x1": 8640,
+      "y": 2664,
+      "kind": "solid_top",
+      "thicknessPx": 6
+    },
+    {
+      "id": "OV_A_upper.h1s7",
+      "x0": 8640,
+      "x1": 8928,
+      "y": 2592,
+      "kind": "overlap_upper",
+      "thicknessPx": 6
+    },
+    {
+      "id": "lower_ruins.s9",
+      "x0": 8640,
+      "x1": 11808,
+      "y": 2736,
+      "kind": "solid_top",
+      "thicknessPx": 6
+    },
+    {
+      "id": "OV_A_upper.h1s8",
+      "x0": 8928,
+      "x1": 9072,
+      "y": 2736,
+      "kind": "overlap_upper",
+      "thicknessPx": 6
+    },
+    {
+      "id": "OV_B_upper.h1s0",
+      "x0": 9648,
+      "x1": 9936,
+      "y": 2736,
+      "kind": "overlap_upper",
+      "thicknessPx": 6
+    },
+    {
+      "id": "OV_B_upper.h1s1",
+      "x0": 9936,
+      "x1": 10224,
+      "y": 2592,
+      "kind": "overlap_upper",
+      "thicknessPx": 6
+    },
+    {
+      "id": "OV_B_upper.h1s2",
+      "x0": 10224,
+      "x1": 10512,
+      "y": 2448,
+      "kind": "overlap_upper",
+      "thicknessPx": 6
+    },
+    {
+      "id": "OV_B_upper.h1s3",
+      "x0": 10512,
+      "x1": 12240,
+      "y": 2304,
+      "kind": "overlap_upper",
+      "thicknessPx": 6
+    },
+    {
+      "id": "lower_ruins.s10",
+      "x0": 11808,
+      "x1": 12096,
+      "y": 2664,
+      "kind": "solid_top",
+      "thicknessPx": 6
+    },
+    {
+      "id": "lower_ruins.s11",
+      "x0": 12096,
+      "x1": 12384,
+      "y": 2592,
+      "kind": "solid_top",
+      "thicknessPx": 6
+    },
+    {
+      "id": "OV_B_upper.h1s4",
+      "x0": 12240,
+      "x1": 12528,
+      "y": 2376,
+      "kind": "overlap_upper",
+      "thicknessPx": 6
+    },
+    {
+      "id": "lower_ruins.s12",
+      "x0": 12384,
+      "x1": 18144,
+      "y": 2520,
+      "kind": "solid_top",
+      "thicknessPx": 6
+    },
+    {
+      "id": "OV_B_upper.h1s5",
+      "x0": 12528,
+      "x1": 12960,
+      "y": 2520,
+      "kind": "overlap_upper",
+      "thicknessPx": 6
+    }
+  ],
+  "profiles": {
+    "player": {
+      "heightPx": 129.6,
+      "widthPx": 62.4,
+      "headroomPx": 0
+    },
+    "guardMaxPose": {
+      "heightPx": 288,
+      "widthPx": 581.6,
+      "headroomPx": 18
+    },
+    "bossMaxPose": {
+      "heightPx": 289.8,
+      "widthPx": 456.55,
+      "headroomPx": 18
+    }
+  },
+  "measuredJumpPx": {
+    "shortSingle": 179.3548,
+    "twoBeat": 276.1843
+  },
+  "links": [
+    {
+      "id": "lower_ruins.0",
+      "route": "lower_ruins",
+      "role": "required_main_route",
+      "action": "Walk",
+      "aPx": [
+        48,
+        2520
+      ],
+      "bPx": [
+        1968,
+        2520
+      ],
+      "horizontalPx": 1920,
+      "horizontalU": 20.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins.1",
+      "route": "lower_ruins",
+      "role": "required_main_route",
+      "action": "Fall",
+      "aPx": [
+        1968,
+        2520
+      ],
+      "bPx": [
+        2064,
+        2592
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": -72,
+      "signedRiseU": -0.75,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins.2",
+      "route": "lower_ruins",
+      "role": "required_main_route",
+      "action": "Walk",
+      "aPx": [
+        2064,
+        2592
+      ],
+      "bPx": [
+        2256,
+        2592
+      ],
+      "horizontalPx": 192,
+      "horizontalU": 2.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins.3",
+      "route": "lower_ruins",
+      "role": "required_main_route",
+      "action": "Fall",
+      "aPx": [
+        2256,
+        2592
+      ],
+      "bPx": [
+        2352,
+        2664
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": -72,
+      "signedRiseU": -0.75,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins.4",
+      "route": "lower_ruins",
+      "role": "required_main_route",
+      "action": "Walk",
+      "aPx": [
+        2352,
+        2664
+      ],
+      "bPx": [
+        2544,
+        2664
+      ],
+      "horizontalPx": 192,
+      "horizontalU": 2.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins.5",
+      "route": "lower_ruins",
+      "role": "required_main_route",
+      "action": "Fall",
+      "aPx": [
+        2544,
+        2664
+      ],
+      "bPx": [
+        2640,
+        2736
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": -72,
+      "signedRiseU": -0.75,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins.6",
+      "route": "lower_ruins",
+      "role": "required_main_route",
+      "action": "Walk",
+      "aPx": [
+        2640,
+        2736
+      ],
+      "bPx": [
+        4416,
+        2736
+      ],
+      "horizontalPx": 1776,
+      "horizontalU": 18.5,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins.7",
+      "route": "lower_ruins",
+      "role": "required_main_route",
+      "action": "Jump",
+      "aPx": [
+        4416,
+        2736
+      ],
+      "bPx": [
+        4512,
+        2592
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": 144,
+      "signedRiseU": 1.5,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins.8",
+      "route": "lower_ruins",
+      "role": "required_main_route",
+      "action": "Fall",
+      "aPx": [
+        4512,
+        2592
+      ],
+      "bPx": [
+        4704,
+        2664
+      ],
+      "horizontalPx": 192,
+      "horizontalU": 2.0,
+      "signedRisePx": -72,
+      "signedRiseU": -0.75,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins.9",
+      "route": "lower_ruins",
+      "role": "required_main_route",
+      "action": "Jump",
+      "aPx": [
+        4704,
+        2664
+      ],
+      "bPx": [
+        4800,
+        2592
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": 72,
+      "signedRiseU": 0.75,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins.10",
+      "route": "lower_ruins",
+      "role": "required_main_route",
+      "action": "Walk",
+      "aPx": [
+        4800,
+        2592
+      ],
+      "bPx": [
+        4992,
+        2592
+      ],
+      "horizontalPx": 192,
+      "horizontalU": 2.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins.11",
+      "route": "lower_ruins",
+      "role": "required_main_route",
+      "action": "Jump",
+      "aPx": [
+        4992,
+        2592
+      ],
+      "bPx": [
+        5088,
+        2520
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": 72,
+      "signedRiseU": 0.75,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins.12",
+      "route": "lower_ruins",
+      "role": "required_main_route",
+      "action": "Walk",
+      "aPx": [
+        5088,
+        2520
+      ],
+      "bPx": [
+        8016,
+        2520
+      ],
+      "horizontalPx": 2928,
+      "horizontalU": 30.5,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins.13",
+      "route": "lower_ruins",
+      "role": "required_main_route",
+      "action": "Fall",
+      "aPx": [
+        8016,
+        2520
+      ],
+      "bPx": [
+        8112,
+        2592
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": -72,
+      "signedRiseU": -0.75,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins.14",
+      "route": "lower_ruins",
+      "role": "required_main_route",
+      "action": "Walk",
+      "aPx": [
+        8112,
+        2592
+      ],
+      "bPx": [
+        8304,
+        2592
+      ],
+      "horizontalPx": 192,
+      "horizontalU": 2.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins.15",
+      "route": "lower_ruins",
+      "role": "required_main_route",
+      "action": "Fall",
+      "aPx": [
+        8304,
+        2592
+      ],
+      "bPx": [
+        8400,
+        2664
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": -72,
+      "signedRiseU": -0.75,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins.16",
+      "route": "lower_ruins",
+      "role": "required_main_route",
+      "action": "Walk",
+      "aPx": [
+        8400,
+        2664
+      ],
+      "bPx": [
+        8592,
+        2664
+      ],
+      "horizontalPx": 192,
+      "horizontalU": 2.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins.17",
+      "route": "lower_ruins",
+      "role": "required_main_route",
+      "action": "Fall",
+      "aPx": [
+        8592,
+        2664
+      ],
+      "bPx": [
+        8688,
+        2736
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": -72,
+      "signedRiseU": -0.75,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins.18",
+      "route": "lower_ruins",
+      "role": "required_main_route",
+      "action": "Walk",
+      "aPx": [
+        8688,
+        2736
+      ],
+      "bPx": [
+        11760,
+        2736
+      ],
+      "horizontalPx": 3072,
+      "horizontalU": 32.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins.19",
+      "route": "lower_ruins",
+      "role": "required_main_route",
+      "action": "Jump",
+      "aPx": [
+        11760,
+        2736
+      ],
+      "bPx": [
+        11856,
+        2664
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": 72,
+      "signedRiseU": 0.75,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins.20",
+      "route": "lower_ruins",
+      "role": "required_main_route",
+      "action": "Walk",
+      "aPx": [
+        11856,
+        2664
+      ],
+      "bPx": [
+        12048,
+        2664
+      ],
+      "horizontalPx": 192,
+      "horizontalU": 2.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins.21",
+      "route": "lower_ruins",
+      "role": "required_main_route",
+      "action": "Jump",
+      "aPx": [
+        12048,
+        2664
+      ],
+      "bPx": [
+        12144,
+        2592
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": 72,
+      "signedRiseU": 0.75,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins.22",
+      "route": "lower_ruins",
+      "role": "required_main_route",
+      "action": "Walk",
+      "aPx": [
+        12144,
+        2592
+      ],
+      "bPx": [
+        12336,
+        2592
+      ],
+      "horizontalPx": 192,
+      "horizontalU": 2.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins.23",
+      "route": "lower_ruins",
+      "role": "required_main_route",
+      "action": "Jump",
+      "aPx": [
+        12336,
+        2592
+      ],
+      "bPx": [
+        12432,
+        2520
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": 72,
+      "signedRiseU": 0.75,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins.24",
+      "route": "lower_ruins",
+      "role": "required_main_route",
+      "action": "Walk",
+      "aPx": [
+        12432,
+        2520
+      ],
+      "bPx": [
+        18096,
+        2520
+      ],
+      "horizontalPx": 5664,
+      "horizontalU": 59.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins_return.0",
+      "route": "lower_ruins_return",
+      "role": "required_main_route",
+      "action": "Walk",
+      "aPx": [
+        18096,
+        2520
+      ],
+      "bPx": [
+        12432,
+        2520
+      ],
+      "horizontalPx": 5664,
+      "horizontalU": 59.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins_return.1",
+      "route": "lower_ruins_return",
+      "role": "required_main_route",
+      "action": "Fall",
+      "aPx": [
+        12432,
+        2520
+      ],
+      "bPx": [
+        12336,
+        2592
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": -72,
+      "signedRiseU": -0.75,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins_return.2",
+      "route": "lower_ruins_return",
+      "role": "required_main_route",
+      "action": "Walk",
+      "aPx": [
+        12336,
+        2592
+      ],
+      "bPx": [
+        12144,
+        2592
+      ],
+      "horizontalPx": 192,
+      "horizontalU": 2.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins_return.3",
+      "route": "lower_ruins_return",
+      "role": "required_main_route",
+      "action": "Fall",
+      "aPx": [
+        12144,
+        2592
+      ],
+      "bPx": [
+        12048,
+        2664
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": -72,
+      "signedRiseU": -0.75,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins_return.4",
+      "route": "lower_ruins_return",
+      "role": "required_main_route",
+      "action": "Walk",
+      "aPx": [
+        12048,
+        2664
+      ],
+      "bPx": [
+        11856,
+        2664
+      ],
+      "horizontalPx": 192,
+      "horizontalU": 2.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins_return.5",
+      "route": "lower_ruins_return",
+      "role": "required_main_route",
+      "action": "Fall",
+      "aPx": [
+        11856,
+        2664
+      ],
+      "bPx": [
+        11760,
+        2736
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": -72,
+      "signedRiseU": -0.75,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins_return.6",
+      "route": "lower_ruins_return",
+      "role": "required_main_route",
+      "action": "Walk",
+      "aPx": [
+        11760,
+        2736
+      ],
+      "bPx": [
+        8688,
+        2736
+      ],
+      "horizontalPx": 3072,
+      "horizontalU": 32.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins_return.7",
+      "route": "lower_ruins_return",
+      "role": "required_main_route",
+      "action": "Jump",
+      "aPx": [
+        8688,
+        2736
+      ],
+      "bPx": [
+        8592,
+        2664
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": 72,
+      "signedRiseU": 0.75,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins_return.8",
+      "route": "lower_ruins_return",
+      "role": "required_main_route",
+      "action": "Walk",
+      "aPx": [
+        8592,
+        2664
+      ],
+      "bPx": [
+        8400,
+        2664
+      ],
+      "horizontalPx": 192,
+      "horizontalU": 2.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins_return.9",
+      "route": "lower_ruins_return",
+      "role": "required_main_route",
+      "action": "Jump",
+      "aPx": [
+        8400,
+        2664
+      ],
+      "bPx": [
+        8304,
+        2592
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": 72,
+      "signedRiseU": 0.75,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins_return.10",
+      "route": "lower_ruins_return",
+      "role": "required_main_route",
+      "action": "Walk",
+      "aPx": [
+        8304,
+        2592
+      ],
+      "bPx": [
+        8112,
+        2592
+      ],
+      "horizontalPx": 192,
+      "horizontalU": 2.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins_return.11",
+      "route": "lower_ruins_return",
+      "role": "required_main_route",
+      "action": "Jump",
+      "aPx": [
+        8112,
+        2592
+      ],
+      "bPx": [
+        8016,
+        2520
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": 72,
+      "signedRiseU": 0.75,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins_return.12",
+      "route": "lower_ruins_return",
+      "role": "required_main_route",
+      "action": "Walk",
+      "aPx": [
+        8016,
+        2520
+      ],
+      "bPx": [
+        5088,
+        2520
+      ],
+      "horizontalPx": 2928,
+      "horizontalU": 30.5,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins_return.13",
+      "route": "lower_ruins_return",
+      "role": "required_main_route",
+      "action": "Fall",
+      "aPx": [
+        5088,
+        2520
+      ],
+      "bPx": [
+        4992,
+        2592
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": -72,
+      "signedRiseU": -0.75,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins_return.14",
+      "route": "lower_ruins_return",
+      "role": "required_main_route",
+      "action": "Walk",
+      "aPx": [
+        4992,
+        2592
+      ],
+      "bPx": [
+        4800,
+        2592
+      ],
+      "horizontalPx": 192,
+      "horizontalU": 2.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins_return.15",
+      "route": "lower_ruins_return",
+      "role": "required_main_route",
+      "action": "Fall",
+      "aPx": [
+        4800,
+        2592
+      ],
+      "bPx": [
+        4704,
+        2664
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": -72,
+      "signedRiseU": -0.75,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins_return.16",
+      "route": "lower_ruins_return",
+      "role": "required_main_route",
+      "action": "Walk",
+      "aPx": [
+        4704,
+        2664
+      ],
+      "bPx": [
+        4512,
+        2664
+      ],
+      "horizontalPx": 192,
+      "horizontalU": 2.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins_return.17",
+      "route": "lower_ruins_return",
+      "role": "required_main_route",
+      "action": "Fall",
+      "aPx": [
+        4512,
+        2664
+      ],
+      "bPx": [
+        4416,
+        2736
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": -72,
+      "signedRiseU": -0.75,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins_return.18",
+      "route": "lower_ruins_return",
+      "role": "required_main_route",
+      "action": "Walk",
+      "aPx": [
+        4416,
+        2736
+      ],
+      "bPx": [
+        2640,
+        2736
+      ],
+      "horizontalPx": 1776,
+      "horizontalU": 18.5,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins_return.19",
+      "route": "lower_ruins_return",
+      "role": "required_main_route",
+      "action": "Jump",
+      "aPx": [
+        2640,
+        2736
+      ],
+      "bPx": [
+        2544,
+        2664
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": 72,
+      "signedRiseU": 0.75,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins_return.20",
+      "route": "lower_ruins_return",
+      "role": "required_main_route",
+      "action": "Walk",
+      "aPx": [
+        2544,
+        2664
+      ],
+      "bPx": [
+        2352,
+        2664
+      ],
+      "horizontalPx": 192,
+      "horizontalU": 2.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins_return.21",
+      "route": "lower_ruins_return",
+      "role": "required_main_route",
+      "action": "Jump",
+      "aPx": [
+        2352,
+        2664
+      ],
+      "bPx": [
+        2256,
+        2592
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": 72,
+      "signedRiseU": 0.75,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins_return.22",
+      "route": "lower_ruins_return",
+      "role": "required_main_route",
+      "action": "Walk",
+      "aPx": [
+        2256,
+        2592
+      ],
+      "bPx": [
+        2064,
+        2592
+      ],
+      "horizontalPx": 192,
+      "horizontalU": 2.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins_return.23",
+      "route": "lower_ruins_return",
+      "role": "required_main_route",
+      "action": "Jump",
+      "aPx": [
+        2064,
+        2592
+      ],
+      "bPx": [
+        1968,
+        2520
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": 72,
+      "signedRiseU": 0.75,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "lower_ruins_return.24",
+      "route": "lower_ruins_return",
+      "role": "required_main_route",
+      "action": "Walk",
+      "aPx": [
+        1968,
+        2520
+      ],
+      "bPx": [
+        48,
+        2520
+      ],
+      "horizontalPx": 1920,
+      "horizontalU": 20.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_A_upper.0",
+      "route": "OV_A_upper",
+      "role": "optional_west_combat_branch",
+      "action": "Walk",
+      "aPx": [
+        3744,
+        2736
+      ],
+      "bPx": [
+        4080,
+        2736
+      ],
+      "horizontalPx": 336,
+      "horizontalU": 3.5,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_A_upper.1",
+      "route": "OV_A_upper",
+      "role": "optional_west_combat_branch",
+      "action": "Walk",
+      "aPx": [
+        4080,
+        2736
+      ],
+      "bPx": [
+        4272,
+        2736
+      ],
+      "horizontalPx": 192,
+      "horizontalU": 2.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_A_upper.2",
+      "route": "OV_A_upper",
+      "role": "optional_west_combat_branch",
+      "action": "Jump",
+      "aPx": [
+        4272,
+        2736
+      ],
+      "bPx": [
+        4368,
+        2592
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": 144,
+      "signedRiseU": 1.5,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_A_upper.3",
+      "route": "OV_A_upper",
+      "role": "optional_west_combat_branch",
+      "action": "Walk",
+      "aPx": [
+        4368,
+        2592
+      ],
+      "bPx": [
+        4560,
+        2592
+      ],
+      "horizontalPx": 192,
+      "horizontalU": 2.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_A_upper.4",
+      "route": "OV_A_upper",
+      "role": "optional_west_combat_branch",
+      "action": "Jump",
+      "aPx": [
+        4560,
+        2592
+      ],
+      "bPx": [
+        4656,
+        2448
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": 144,
+      "signedRiseU": 1.5,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_A_upper.5",
+      "route": "OV_A_upper",
+      "role": "optional_west_combat_branch",
+      "action": "Walk",
+      "aPx": [
+        4656,
+        2448
+      ],
+      "bPx": [
+        4848,
+        2448
+      ],
+      "horizontalPx": 192,
+      "horizontalU": 2.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_A_upper.6",
+      "route": "OV_A_upper",
+      "role": "optional_west_combat_branch",
+      "action": "Jump",
+      "aPx": [
+        4848,
+        2448
+      ],
+      "bPx": [
+        4944,
+        2304
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": 144,
+      "signedRiseU": 1.5,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_A_upper.7",
+      "route": "OV_A_upper",
+      "role": "optional_west_combat_branch",
+      "action": "Walk",
+      "aPx": [
+        4944,
+        2304
+      ],
+      "bPx": [
+        5136,
+        2304
+      ],
+      "horizontalPx": 192,
+      "horizontalU": 2.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_A_upper.8",
+      "route": "OV_A_upper",
+      "role": "optional_west_combat_branch",
+      "action": "Jump",
+      "aPx": [
+        5136,
+        2304
+      ],
+      "bPx": [
+        5232,
+        2160
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": 144,
+      "signedRiseU": 1.5,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_A_upper.9",
+      "route": "OV_A_upper",
+      "role": "optional_west_combat_branch",
+      "action": "Walk",
+      "aPx": [
+        5232,
+        2160
+      ],
+      "bPx": [
+        8016,
+        2160
+      ],
+      "horizontalPx": 2784,
+      "horizontalU": 29.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_A_upper.10",
+      "route": "OV_A_upper",
+      "role": "optional_west_combat_branch",
+      "action": "Fall",
+      "aPx": [
+        8016,
+        2160
+      ],
+      "bPx": [
+        8112,
+        2304
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": -144,
+      "signedRiseU": -1.5,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_A_upper.11",
+      "route": "OV_A_upper",
+      "role": "optional_west_combat_branch",
+      "action": "Walk",
+      "aPx": [
+        8112,
+        2304
+      ],
+      "bPx": [
+        8304,
+        2304
+      ],
+      "horizontalPx": 192,
+      "horizontalU": 2.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_A_upper.12",
+      "route": "OV_A_upper",
+      "role": "optional_west_combat_branch",
+      "action": "Fall",
+      "aPx": [
+        8304,
+        2304
+      ],
+      "bPx": [
+        8400,
+        2448
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": -144,
+      "signedRiseU": -1.5,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_A_upper.13",
+      "route": "OV_A_upper",
+      "role": "optional_west_combat_branch",
+      "action": "Walk",
+      "aPx": [
+        8400,
+        2448
+      ],
+      "bPx": [
+        8592,
+        2448
+      ],
+      "horizontalPx": 192,
+      "horizontalU": 2.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_A_upper.14",
+      "route": "OV_A_upper",
+      "role": "optional_west_combat_branch",
+      "action": "Fall",
+      "aPx": [
+        8592,
+        2448
+      ],
+      "bPx": [
+        8688,
+        2592
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": -144,
+      "signedRiseU": -1.5,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_A_upper.15",
+      "route": "OV_A_upper",
+      "role": "optional_west_combat_branch",
+      "action": "Walk",
+      "aPx": [
+        8688,
+        2592
+      ],
+      "bPx": [
+        8880,
+        2592
+      ],
+      "horizontalPx": 192,
+      "horizontalU": 2.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_A_upper.16",
+      "route": "OV_A_upper",
+      "role": "optional_west_combat_branch",
+      "action": "Fall",
+      "aPx": [
+        8880,
+        2592
+      ],
+      "bPx": [
+        8976,
+        2736
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": -144,
+      "signedRiseU": -1.5,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_A_upper.17",
+      "route": "OV_A_upper",
+      "role": "optional_west_combat_branch",
+      "action": "Walk",
+      "aPx": [
+        8976,
+        2736
+      ],
+      "bPx": [
+        9024,
+        2736
+      ],
+      "horizontalPx": 48,
+      "horizontalU": 0.5,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_A_upper.18",
+      "route": "OV_A_upper",
+      "role": "optional_west_combat_branch",
+      "action": "Walk",
+      "aPx": [
+        9024,
+        2736
+      ],
+      "bPx": [
+        9360,
+        2736
+      ],
+      "horizontalPx": 336,
+      "horizontalU": 3.5,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_A_upper_return.0",
+      "route": "OV_A_upper_return",
+      "role": "optional_west_combat_branch",
+      "action": "Walk",
+      "aPx": [
+        9360,
+        2736
+      ],
+      "bPx": [
+        9024,
+        2736
+      ],
+      "horizontalPx": 336,
+      "horizontalU": 3.5,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_A_upper_return.1",
+      "route": "OV_A_upper_return",
+      "role": "optional_west_combat_branch",
+      "action": "Walk",
+      "aPx": [
+        9024,
+        2736
+      ],
+      "bPx": [
+        8976,
+        2736
+      ],
+      "horizontalPx": 48,
+      "horizontalU": 0.5,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_A_upper_return.2",
+      "route": "OV_A_upper_return",
+      "role": "optional_west_combat_branch",
+      "action": "Jump",
+      "aPx": [
+        8976,
+        2736
+      ],
+      "bPx": [
+        8880,
+        2592
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": 144,
+      "signedRiseU": 1.5,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_A_upper_return.3",
+      "route": "OV_A_upper_return",
+      "role": "optional_west_combat_branch",
+      "action": "Walk",
+      "aPx": [
+        8880,
+        2592
+      ],
+      "bPx": [
+        8688,
+        2592
+      ],
+      "horizontalPx": 192,
+      "horizontalU": 2.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_A_upper_return.4",
+      "route": "OV_A_upper_return",
+      "role": "optional_west_combat_branch",
+      "action": "Jump",
+      "aPx": [
+        8688,
+        2592
+      ],
+      "bPx": [
+        8592,
+        2448
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": 144,
+      "signedRiseU": 1.5,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_A_upper_return.5",
+      "route": "OV_A_upper_return",
+      "role": "optional_west_combat_branch",
+      "action": "Walk",
+      "aPx": [
+        8592,
+        2448
+      ],
+      "bPx": [
+        8400,
+        2448
+      ],
+      "horizontalPx": 192,
+      "horizontalU": 2.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_A_upper_return.6",
+      "route": "OV_A_upper_return",
+      "role": "optional_west_combat_branch",
+      "action": "Jump",
+      "aPx": [
+        8400,
+        2448
+      ],
+      "bPx": [
+        8304,
+        2304
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": 144,
+      "signedRiseU": 1.5,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_A_upper_return.7",
+      "route": "OV_A_upper_return",
+      "role": "optional_west_combat_branch",
+      "action": "Walk",
+      "aPx": [
+        8304,
+        2304
+      ],
+      "bPx": [
+        8112,
+        2304
+      ],
+      "horizontalPx": 192,
+      "horizontalU": 2.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_A_upper_return.8",
+      "route": "OV_A_upper_return",
+      "role": "optional_west_combat_branch",
+      "action": "Jump",
+      "aPx": [
+        8112,
+        2304
+      ],
+      "bPx": [
+        8016,
+        2160
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": 144,
+      "signedRiseU": 1.5,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_A_upper_return.9",
+      "route": "OV_A_upper_return",
+      "role": "optional_west_combat_branch",
+      "action": "Walk",
+      "aPx": [
+        8016,
+        2160
+      ],
+      "bPx": [
+        5232,
+        2160
+      ],
+      "horizontalPx": 2784,
+      "horizontalU": 29.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_A_upper_return.10",
+      "route": "OV_A_upper_return",
+      "role": "optional_west_combat_branch",
+      "action": "Fall",
+      "aPx": [
+        5232,
+        2160
+      ],
+      "bPx": [
+        5136,
+        2304
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": -144,
+      "signedRiseU": -1.5,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_A_upper_return.11",
+      "route": "OV_A_upper_return",
+      "role": "optional_west_combat_branch",
+      "action": "Walk",
+      "aPx": [
+        5136,
+        2304
+      ],
+      "bPx": [
+        4944,
+        2304
+      ],
+      "horizontalPx": 192,
+      "horizontalU": 2.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_A_upper_return.12",
+      "route": "OV_A_upper_return",
+      "role": "optional_west_combat_branch",
+      "action": "Fall",
+      "aPx": [
+        4944,
+        2304
+      ],
+      "bPx": [
+        4848,
+        2448
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": -144,
+      "signedRiseU": -1.5,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_A_upper_return.13",
+      "route": "OV_A_upper_return",
+      "role": "optional_west_combat_branch",
+      "action": "Walk",
+      "aPx": [
+        4848,
+        2448
+      ],
+      "bPx": [
+        4656,
+        2448
+      ],
+      "horizontalPx": 192,
+      "horizontalU": 2.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_A_upper_return.14",
+      "route": "OV_A_upper_return",
+      "role": "optional_west_combat_branch",
+      "action": "Fall",
+      "aPx": [
+        4656,
+        2448
+      ],
+      "bPx": [
+        4560,
+        2592
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": -144,
+      "signedRiseU": -1.5,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_A_upper_return.15",
+      "route": "OV_A_upper_return",
+      "role": "optional_west_combat_branch",
+      "action": "Walk",
+      "aPx": [
+        4560,
+        2592
+      ],
+      "bPx": [
+        4368,
+        2592
+      ],
+      "horizontalPx": 192,
+      "horizontalU": 2.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_A_upper_return.16",
+      "route": "OV_A_upper_return",
+      "role": "optional_west_combat_branch",
+      "action": "Fall",
+      "aPx": [
+        4368,
+        2592
+      ],
+      "bPx": [
+        4272,
+        2736
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": -144,
+      "signedRiseU": -1.5,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_A_upper_return.17",
+      "route": "OV_A_upper_return",
+      "role": "optional_west_combat_branch",
+      "action": "Walk",
+      "aPx": [
+        4272,
+        2736
+      ],
+      "bPx": [
+        4080,
+        2736
+      ],
+      "horizontalPx": 192,
+      "horizontalU": 2.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_A_upper_return.18",
+      "route": "OV_A_upper_return",
+      "role": "optional_west_combat_branch",
+      "action": "Walk",
+      "aPx": [
+        4080,
+        2736
+      ],
+      "bPx": [
+        3744,
+        2736
+      ],
+      "horizontalPx": 336,
+      "horizontalU": 3.5,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_B_upper.0",
+      "route": "OV_B_upper",
+      "role": "optional_right_gallery",
+      "action": "Walk",
+      "aPx": [
+        9360,
+        2736
+      ],
+      "bPx": [
+        9696,
+        2736
+      ],
+      "horizontalPx": 336,
+      "horizontalU": 3.5,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_B_upper.1",
+      "route": "OV_B_upper",
+      "role": "optional_right_gallery",
+      "action": "Walk",
+      "aPx": [
+        9696,
+        2736
+      ],
+      "bPx": [
+        9888,
+        2736
+      ],
+      "horizontalPx": 192,
+      "horizontalU": 2.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_B_upper.2",
+      "route": "OV_B_upper",
+      "role": "optional_right_gallery",
+      "action": "Jump",
+      "aPx": [
+        9888,
+        2736
+      ],
+      "bPx": [
+        9984,
+        2592
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": 144,
+      "signedRiseU": 1.5,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_B_upper.3",
+      "route": "OV_B_upper",
+      "role": "optional_right_gallery",
+      "action": "Walk",
+      "aPx": [
+        9984,
+        2592
+      ],
+      "bPx": [
+        10176,
+        2592
+      ],
+      "horizontalPx": 192,
+      "horizontalU": 2.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_B_upper.4",
+      "route": "OV_B_upper",
+      "role": "optional_right_gallery",
+      "action": "Jump",
+      "aPx": [
+        10176,
+        2592
+      ],
+      "bPx": [
+        10272,
+        2448
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": 144,
+      "signedRiseU": 1.5,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_B_upper.5",
+      "route": "OV_B_upper",
+      "role": "optional_right_gallery",
+      "action": "Walk",
+      "aPx": [
+        10272,
+        2448
+      ],
+      "bPx": [
+        10464,
+        2448
+      ],
+      "horizontalPx": 192,
+      "horizontalU": 2.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_B_upper.6",
+      "route": "OV_B_upper",
+      "role": "optional_right_gallery",
+      "action": "Jump",
+      "aPx": [
+        10464,
+        2448
+      ],
+      "bPx": [
+        10560,
+        2304
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": 144,
+      "signedRiseU": 1.5,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_B_upper.7",
+      "route": "OV_B_upper",
+      "role": "optional_right_gallery",
+      "action": "Walk",
+      "aPx": [
+        10560,
+        2304
+      ],
+      "bPx": [
+        12192,
+        2304
+      ],
+      "horizontalPx": 1632,
+      "horizontalU": 17.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_B_upper.8",
+      "route": "OV_B_upper",
+      "role": "optional_right_gallery",
+      "action": "Fall",
+      "aPx": [
+        12192,
+        2304
+      ],
+      "bPx": [
+        12288,
+        2376
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": -72,
+      "signedRiseU": -0.75,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_B_upper.9",
+      "route": "OV_B_upper",
+      "role": "optional_right_gallery",
+      "action": "Walk",
+      "aPx": [
+        12288,
+        2376
+      ],
+      "bPx": [
+        12480,
+        2376
+      ],
+      "horizontalPx": 192,
+      "horizontalU": 2.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_B_upper.10",
+      "route": "OV_B_upper",
+      "role": "optional_right_gallery",
+      "action": "Fall",
+      "aPx": [
+        12480,
+        2376
+      ],
+      "bPx": [
+        12576,
+        2520
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": -144,
+      "signedRiseU": -1.5,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_B_upper.11",
+      "route": "OV_B_upper",
+      "role": "optional_right_gallery",
+      "action": "Walk",
+      "aPx": [
+        12576,
+        2520
+      ],
+      "bPx": [
+        12912,
+        2520
+      ],
+      "horizontalPx": 336,
+      "horizontalU": 3.5,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_B_upper.12",
+      "route": "OV_B_upper",
+      "role": "optional_right_gallery",
+      "action": "Walk",
+      "aPx": [
+        12912,
+        2520
+      ],
+      "bPx": [
+        13248,
+        2520
+      ],
+      "horizontalPx": 336,
+      "horizontalU": 3.5,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_B_upper_return.0",
+      "route": "OV_B_upper_return",
+      "role": "optional_right_gallery",
+      "action": "Walk",
+      "aPx": [
+        13248,
+        2520
+      ],
+      "bPx": [
+        12912,
+        2520
+      ],
+      "horizontalPx": 336,
+      "horizontalU": 3.5,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_B_upper_return.1",
+      "route": "OV_B_upper_return",
+      "role": "optional_right_gallery",
+      "action": "Walk",
+      "aPx": [
+        12912,
+        2520
+      ],
+      "bPx": [
+        12576,
+        2520
+      ],
+      "horizontalPx": 336,
+      "horizontalU": 3.5,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_B_upper_return.2",
+      "route": "OV_B_upper_return",
+      "role": "optional_right_gallery",
+      "action": "Jump",
+      "aPx": [
+        12576,
+        2520
+      ],
+      "bPx": [
+        12480,
+        2376
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": 144,
+      "signedRiseU": 1.5,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_B_upper_return.3",
+      "route": "OV_B_upper_return",
+      "role": "optional_right_gallery",
+      "action": "Walk",
+      "aPx": [
+        12480,
+        2376
+      ],
+      "bPx": [
+        12288,
+        2376
+      ],
+      "horizontalPx": 192,
+      "horizontalU": 2.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_B_upper_return.4",
+      "route": "OV_B_upper_return",
+      "role": "optional_right_gallery",
+      "action": "Jump",
+      "aPx": [
+        12288,
+        2376
+      ],
+      "bPx": [
+        12192,
+        2304
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": 72,
+      "signedRiseU": 0.75,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_B_upper_return.5",
+      "route": "OV_B_upper_return",
+      "role": "optional_right_gallery",
+      "action": "Walk",
+      "aPx": [
+        12192,
+        2304
+      ],
+      "bPx": [
+        10560,
+        2304
+      ],
+      "horizontalPx": 1632,
+      "horizontalU": 17.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_B_upper_return.6",
+      "route": "OV_B_upper_return",
+      "role": "optional_right_gallery",
+      "action": "Fall",
+      "aPx": [
+        10560,
+        2304
+      ],
+      "bPx": [
+        10464,
+        2448
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": -144,
+      "signedRiseU": -1.5,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_B_upper_return.7",
+      "route": "OV_B_upper_return",
+      "role": "optional_right_gallery",
+      "action": "Walk",
+      "aPx": [
+        10464,
+        2448
+      ],
+      "bPx": [
+        10272,
+        2448
+      ],
+      "horizontalPx": 192,
+      "horizontalU": 2.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_B_upper_return.8",
+      "route": "OV_B_upper_return",
+      "role": "optional_right_gallery",
+      "action": "Fall",
+      "aPx": [
+        10272,
+        2448
+      ],
+      "bPx": [
+        10176,
+        2592
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": -144,
+      "signedRiseU": -1.5,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_B_upper_return.9",
+      "route": "OV_B_upper_return",
+      "role": "optional_right_gallery",
+      "action": "Walk",
+      "aPx": [
+        10176,
+        2592
+      ],
+      "bPx": [
+        9984,
+        2592
+      ],
+      "horizontalPx": 192,
+      "horizontalU": 2.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_B_upper_return.10",
+      "route": "OV_B_upper_return",
+      "role": "optional_right_gallery",
+      "action": "Fall",
+      "aPx": [
+        9984,
+        2592
+      ],
+      "bPx": [
+        9888,
+        2736
+      ],
+      "horizontalPx": 96,
+      "horizontalU": 1.0,
+      "signedRisePx": -144,
+      "signedRiseU": -1.5,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_B_upper_return.11",
+      "route": "OV_B_upper_return",
+      "role": "optional_right_gallery",
+      "action": "Walk",
+      "aPx": [
+        9888,
+        2736
+      ],
+      "bPx": [
+        9696,
+        2736
+      ],
+      "horizontalPx": 192,
+      "horizontalU": 2.0,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    },
+    {
+      "id": "OV_B_upper_return.12",
+      "route": "OV_B_upper_return",
+      "role": "optional_right_gallery",
+      "action": "Walk",
+      "aPx": [
+        9696,
+        2736
+      ],
+      "bPx": [
+        9360,
+        2736
+      ],
+      "horizontalPx": 336,
+      "horizontalU": 3.5,
+      "signedRisePx": 0,
+      "signedRiseU": 0.0,
+      "flags": [],
+      "runtime": "NOT_TESTED_BY_AUDIT"
+    }
+  ],
+  "candidates": [
+    {
+      "a": "lower_ruins.s0",
+      "b": "lower_ruins.s1",
+      "kind": "touching_ends",
+      "gapPx": 0,
+      "heightPx": 72,
+      "heightU": 0.75,
+      "overlapSpanPx": null,
+      "clearanceAfter6pxEdge": {},
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "lower_ruins.s1",
+      "b": "lower_ruins.s2",
+      "kind": "touching_ends",
+      "gapPx": 0,
+      "heightPx": 72,
+      "heightU": 0.75,
+      "overlapSpanPx": null,
+      "clearanceAfter6pxEdge": {},
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "lower_ruins.s2",
+      "b": "lower_ruins.s3",
+      "kind": "touching_ends",
+      "gapPx": 0,
+      "heightPx": 72,
+      "heightU": 0.75,
+      "overlapSpanPx": null,
+      "clearanceAfter6pxEdge": {},
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "lower_ruins.s3",
+      "b": "OV_A_upper.h1s1",
+      "kind": "overlapping_x",
+      "gapPx": 0,
+      "heightPx": 144,
+      "heightU": 1.5,
+      "overlapSpanPx": [
+        4320,
+        4464
+      ],
+      "clearanceAfter6pxEdge": {
+        "player": 8.4,
+        "guardMaxPose": -168,
+        "bossMaxPose": -169.8
+      },
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "lower_ruins.s3",
+      "b": "lower_ruins.s4",
+      "kind": "touching_ends",
+      "gapPx": 0,
+      "heightPx": 72,
+      "heightU": 0.75,
+      "overlapSpanPx": null,
+      "clearanceAfter6pxEdge": {},
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "lower_ruins.s3",
+      "b": "OV_A_upper.h1s2",
+      "kind": "nearby_gap",
+      "gapPx": 144,
+      "heightPx": 288,
+      "heightU": 3.0,
+      "overlapSpanPx": null,
+      "clearanceAfter6pxEdge": {},
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "OV_A_upper.h1s0",
+      "b": "OV_A_upper.h1s1",
+      "kind": "touching_ends",
+      "gapPx": 0,
+      "heightPx": 144,
+      "heightU": 1.5,
+      "overlapSpanPx": null,
+      "clearanceAfter6pxEdge": {},
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "OV_A_upper.h1s0",
+      "b": "lower_ruins.s4",
+      "kind": "nearby_gap",
+      "gapPx": 144,
+      "heightPx": 72,
+      "heightU": 0.75,
+      "overlapSpanPx": null,
+      "clearanceAfter6pxEdge": {},
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "OV_A_upper.h1s1",
+      "b": "lower_ruins.s4",
+      "kind": "overlapping_x",
+      "gapPx": 0,
+      "heightPx": 72,
+      "heightU": 0.75,
+      "overlapSpanPx": [
+        4464,
+        4608
+      ],
+      "clearanceAfter6pxEdge": {
+        "player": -63.6,
+        "guardMaxPose": -240,
+        "bossMaxPose": -241.8
+      },
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "OV_A_upper.h1s1",
+      "b": "OV_A_upper.h1s2",
+      "kind": "touching_ends",
+      "gapPx": 0,
+      "heightPx": 144,
+      "heightU": 1.5,
+      "overlapSpanPx": null,
+      "clearanceAfter6pxEdge": {},
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "lower_ruins.s4",
+      "b": "OV_A_upper.h1s2",
+      "kind": "overlapping_x",
+      "gapPx": 0,
+      "heightPx": 216,
+      "heightU": 2.25,
+      "overlapSpanPx": [
+        4608,
+        4752
+      ],
+      "clearanceAfter6pxEdge": {
+        "player": 80.4,
+        "guardMaxPose": -96,
+        "bossMaxPose": -97.8
+      },
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "lower_ruins.s4",
+      "b": "lower_ruins.s5",
+      "kind": "touching_ends",
+      "gapPx": 0,
+      "heightPx": 72,
+      "heightU": 0.75,
+      "overlapSpanPx": null,
+      "clearanceAfter6pxEdge": {},
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "lower_ruins.s4",
+      "b": "OV_A_upper.h1s3",
+      "kind": "nearby_gap",
+      "gapPx": 144,
+      "heightPx": 360,
+      "heightU": 3.75,
+      "overlapSpanPx": null,
+      "clearanceAfter6pxEdge": {},
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "OV_A_upper.h1s2",
+      "b": "lower_ruins.s5",
+      "kind": "overlapping_x",
+      "gapPx": 0,
+      "heightPx": 144,
+      "heightU": 1.5,
+      "overlapSpanPx": [
+        4752,
+        4896
+      ],
+      "clearanceAfter6pxEdge": {
+        "player": 8.4,
+        "guardMaxPose": -168,
+        "bossMaxPose": -169.8
+      },
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "OV_A_upper.h1s2",
+      "b": "OV_A_upper.h1s3",
+      "kind": "touching_ends",
+      "gapPx": 0,
+      "heightPx": 144,
+      "heightU": 1.5,
+      "overlapSpanPx": null,
+      "clearanceAfter6pxEdge": {},
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "OV_A_upper.h1s2",
+      "b": "lower_ruins.s6",
+      "kind": "nearby_gap",
+      "gapPx": 144,
+      "heightPx": 72,
+      "heightU": 0.75,
+      "overlapSpanPx": null,
+      "clearanceAfter6pxEdge": {},
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "lower_ruins.s5",
+      "b": "OV_A_upper.h1s3",
+      "kind": "overlapping_x",
+      "gapPx": 0,
+      "heightPx": 288,
+      "heightU": 3.0,
+      "overlapSpanPx": [
+        4896,
+        5040
+      ],
+      "clearanceAfter6pxEdge": {
+        "player": 152.4,
+        "guardMaxPose": -24,
+        "bossMaxPose": -25.8
+      },
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "lower_ruins.s5",
+      "b": "lower_ruins.s6",
+      "kind": "touching_ends",
+      "gapPx": 0,
+      "heightPx": 72,
+      "heightU": 0.75,
+      "overlapSpanPx": null,
+      "clearanceAfter6pxEdge": {},
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "lower_ruins.s5",
+      "b": "OV_A_upper.h1s4",
+      "kind": "nearby_gap",
+      "gapPx": 144,
+      "heightPx": 432,
+      "heightU": 4.5,
+      "overlapSpanPx": null,
+      "clearanceAfter6pxEdge": {},
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "OV_A_upper.h1s3",
+      "b": "lower_ruins.s6",
+      "kind": "overlapping_x",
+      "gapPx": 0,
+      "heightPx": 216,
+      "heightU": 2.25,
+      "overlapSpanPx": [
+        5040,
+        5184
+      ],
+      "clearanceAfter6pxEdge": {
+        "player": 80.4,
+        "guardMaxPose": -96,
+        "bossMaxPose": -97.8
+      },
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "OV_A_upper.h1s3",
+      "b": "OV_A_upper.h1s4",
+      "kind": "touching_ends",
+      "gapPx": 0,
+      "heightPx": 144,
+      "heightU": 1.5,
+      "overlapSpanPx": null,
+      "clearanceAfter6pxEdge": {},
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "lower_ruins.s6",
+      "b": "OV_A_upper.h1s4",
+      "kind": "overlapping_x",
+      "gapPx": 0,
+      "heightPx": 360,
+      "heightU": 3.75,
+      "overlapSpanPx": [
+        5184,
+        8064
+      ],
+      "clearanceAfter6pxEdge": {
+        "player": 224.4,
+        "guardMaxPose": 48,
+        "bossMaxPose": 46.2
+      },
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "lower_ruins.s6",
+      "b": "OV_A_upper.h1s5",
+      "kind": "touching_ends",
+      "gapPx": 0,
+      "heightPx": 216,
+      "heightU": 2.25,
+      "overlapSpanPx": null,
+      "clearanceAfter6pxEdge": {},
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "lower_ruins.s6",
+      "b": "lower_ruins.s7",
+      "kind": "touching_ends",
+      "gapPx": 0,
+      "heightPx": 72,
+      "heightU": 0.75,
+      "overlapSpanPx": null,
+      "clearanceAfter6pxEdge": {},
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "OV_A_upper.h1s4",
+      "b": "OV_A_upper.h1s5",
+      "kind": "touching_ends",
+      "gapPx": 0,
+      "heightPx": 144,
+      "heightU": 1.5,
+      "overlapSpanPx": null,
+      "clearanceAfter6pxEdge": {},
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "OV_A_upper.h1s4",
+      "b": "lower_ruins.s7",
+      "kind": "touching_ends",
+      "gapPx": 0,
+      "heightPx": 432,
+      "heightU": 4.5,
+      "overlapSpanPx": null,
+      "clearanceAfter6pxEdge": {},
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "OV_A_upper.h1s5",
+      "b": "lower_ruins.s7",
+      "kind": "overlapping_x",
+      "gapPx": 0,
+      "heightPx": 288,
+      "heightU": 3.0,
+      "overlapSpanPx": [
+        8064,
+        8352
+      ],
+      "clearanceAfter6pxEdge": {
+        "player": 152.4,
+        "guardMaxPose": -24,
+        "bossMaxPose": -25.8
+      },
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "OV_A_upper.h1s5",
+      "b": "OV_A_upper.h1s6",
+      "kind": "touching_ends",
+      "gapPx": 0,
+      "heightPx": 144,
+      "heightU": 1.5,
+      "overlapSpanPx": null,
+      "clearanceAfter6pxEdge": {},
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "OV_A_upper.h1s5",
+      "b": "lower_ruins.s8",
+      "kind": "touching_ends",
+      "gapPx": 0,
+      "heightPx": 360,
+      "heightU": 3.75,
+      "overlapSpanPx": null,
+      "clearanceAfter6pxEdge": {},
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "lower_ruins.s7",
+      "b": "OV_A_upper.h1s6",
+      "kind": "touching_ends",
+      "gapPx": 0,
+      "heightPx": 144,
+      "heightU": 1.5,
+      "overlapSpanPx": null,
+      "clearanceAfter6pxEdge": {},
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "lower_ruins.s7",
+      "b": "lower_ruins.s8",
+      "kind": "touching_ends",
+      "gapPx": 0,
+      "heightPx": 72,
+      "heightU": 0.75,
+      "overlapSpanPx": null,
+      "clearanceAfter6pxEdge": {},
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "OV_A_upper.h1s6",
+      "b": "lower_ruins.s8",
+      "kind": "overlapping_x",
+      "gapPx": 0,
+      "heightPx": 216,
+      "heightU": 2.25,
+      "overlapSpanPx": [
+        8352,
+        8640
+      ],
+      "clearanceAfter6pxEdge": {
+        "player": 80.4,
+        "guardMaxPose": -96,
+        "bossMaxPose": -97.8
+      },
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "OV_A_upper.h1s6",
+      "b": "OV_A_upper.h1s7",
+      "kind": "touching_ends",
+      "gapPx": 0,
+      "heightPx": 144,
+      "heightU": 1.5,
+      "overlapSpanPx": null,
+      "clearanceAfter6pxEdge": {},
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "OV_A_upper.h1s6",
+      "b": "lower_ruins.s9",
+      "kind": "touching_ends",
+      "gapPx": 0,
+      "heightPx": 288,
+      "heightU": 3.0,
+      "overlapSpanPx": null,
+      "clearanceAfter6pxEdge": {},
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "lower_ruins.s8",
+      "b": "OV_A_upper.h1s7",
+      "kind": "touching_ends",
+      "gapPx": 0,
+      "heightPx": 72,
+      "heightU": 0.75,
+      "overlapSpanPx": null,
+      "clearanceAfter6pxEdge": {},
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "lower_ruins.s8",
+      "b": "lower_ruins.s9",
+      "kind": "touching_ends",
+      "gapPx": 0,
+      "heightPx": 72,
+      "heightU": 0.75,
+      "overlapSpanPx": null,
+      "clearanceAfter6pxEdge": {},
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "OV_A_upper.h1s7",
+      "b": "lower_ruins.s9",
+      "kind": "overlapping_x",
+      "gapPx": 0,
+      "heightPx": 144,
+      "heightU": 1.5,
+      "overlapSpanPx": [
+        8640,
+        8928
+      ],
+      "clearanceAfter6pxEdge": {
+        "player": 8.4,
+        "guardMaxPose": -168,
+        "bossMaxPose": -169.8
+      },
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "OV_A_upper.h1s7",
+      "b": "OV_A_upper.h1s8",
+      "kind": "touching_ends",
+      "gapPx": 0,
+      "heightPx": 144,
+      "heightU": 1.5,
+      "overlapSpanPx": null,
+      "clearanceAfter6pxEdge": {},
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "lower_ruins.s9",
+      "b": "OV_B_upper.h1s1",
+      "kind": "overlapping_x",
+      "gapPx": 0,
+      "heightPx": 144,
+      "heightU": 1.5,
+      "overlapSpanPx": [
+        9936,
+        10224
+      ],
+      "clearanceAfter6pxEdge": {
+        "player": 8.4,
+        "guardMaxPose": -168,
+        "bossMaxPose": -169.8
+      },
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "lower_ruins.s9",
+      "b": "OV_B_upper.h1s2",
+      "kind": "overlapping_x",
+      "gapPx": 0,
+      "heightPx": 288,
+      "heightU": 3.0,
+      "overlapSpanPx": [
+        10224,
+        10512
+      ],
+      "clearanceAfter6pxEdge": {
+        "player": 152.4,
+        "guardMaxPose": -24,
+        "bossMaxPose": -25.8
+      },
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "lower_ruins.s9",
+      "b": "OV_B_upper.h1s3",
+      "kind": "overlapping_x",
+      "gapPx": 0,
+      "heightPx": 432,
+      "heightU": 4.5,
+      "overlapSpanPx": [
+        10512,
+        11808
+      ],
+      "clearanceAfter6pxEdge": {
+        "player": 296.4,
+        "guardMaxPose": 120,
+        "bossMaxPose": 118.2
+      },
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "lower_ruins.s9",
+      "b": "lower_ruins.s10",
+      "kind": "touching_ends",
+      "gapPx": 0,
+      "heightPx": 72,
+      "heightU": 0.75,
+      "overlapSpanPx": null,
+      "clearanceAfter6pxEdge": {},
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "OV_B_upper.h1s0",
+      "b": "OV_B_upper.h1s1",
+      "kind": "touching_ends",
+      "gapPx": 0,
+      "heightPx": 144,
+      "heightU": 1.5,
+      "overlapSpanPx": null,
+      "clearanceAfter6pxEdge": {},
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "OV_B_upper.h1s1",
+      "b": "OV_B_upper.h1s2",
+      "kind": "touching_ends",
+      "gapPx": 0,
+      "heightPx": 144,
+      "heightU": 1.5,
+      "overlapSpanPx": null,
+      "clearanceAfter6pxEdge": {},
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "OV_B_upper.h1s2",
+      "b": "OV_B_upper.h1s3",
+      "kind": "touching_ends",
+      "gapPx": 0,
+      "heightPx": 144,
+      "heightU": 1.5,
+      "overlapSpanPx": null,
+      "clearanceAfter6pxEdge": {},
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "OV_B_upper.h1s3",
+      "b": "lower_ruins.s10",
+      "kind": "overlapping_x",
+      "gapPx": 0,
+      "heightPx": 360,
+      "heightU": 3.75,
+      "overlapSpanPx": [
+        11808,
+        12096
+      ],
+      "clearanceAfter6pxEdge": {
+        "player": 224.4,
+        "guardMaxPose": 48,
+        "bossMaxPose": 46.2
+      },
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "OV_B_upper.h1s3",
+      "b": "lower_ruins.s11",
+      "kind": "overlapping_x",
+      "gapPx": 0,
+      "heightPx": 288,
+      "heightU": 3.0,
+      "overlapSpanPx": [
+        12096,
+        12240
+      ],
+      "clearanceAfter6pxEdge": {
+        "player": 152.4,
+        "guardMaxPose": -24,
+        "bossMaxPose": -25.8
+      },
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "OV_B_upper.h1s3",
+      "b": "OV_B_upper.h1s4",
+      "kind": "touching_ends",
+      "gapPx": 0,
+      "heightPx": 72,
+      "heightU": 0.75,
+      "overlapSpanPx": null,
+      "clearanceAfter6pxEdge": {},
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "OV_B_upper.h1s3",
+      "b": "lower_ruins.s12",
+      "kind": "nearby_gap",
+      "gapPx": 144,
+      "heightPx": 216,
+      "heightU": 2.25,
+      "overlapSpanPx": null,
+      "clearanceAfter6pxEdge": {},
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "lower_ruins.s10",
+      "b": "lower_ruins.s11",
+      "kind": "touching_ends",
+      "gapPx": 0,
+      "heightPx": 72,
+      "heightU": 0.75,
+      "overlapSpanPx": null,
+      "clearanceAfter6pxEdge": {},
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "lower_ruins.s10",
+      "b": "OV_B_upper.h1s4",
+      "kind": "nearby_gap",
+      "gapPx": 144,
+      "heightPx": 288,
+      "heightU": 3.0,
+      "overlapSpanPx": null,
+      "clearanceAfter6pxEdge": {},
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "lower_ruins.s11",
+      "b": "OV_B_upper.h1s4",
+      "kind": "overlapping_x",
+      "gapPx": 0,
+      "heightPx": 216,
+      "heightU": 2.25,
+      "overlapSpanPx": [
+        12240,
+        12384
+      ],
+      "clearanceAfter6pxEdge": {
+        "player": 80.4,
+        "guardMaxPose": -96,
+        "bossMaxPose": -97.8
+      },
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "lower_ruins.s11",
+      "b": "lower_ruins.s12",
+      "kind": "touching_ends",
+      "gapPx": 0,
+      "heightPx": 72,
+      "heightU": 0.75,
+      "overlapSpanPx": null,
+      "clearanceAfter6pxEdge": {},
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "lower_ruins.s11",
+      "b": "OV_B_upper.h1s5",
+      "kind": "nearby_gap",
+      "gapPx": 144,
+      "heightPx": 72,
+      "heightU": 0.75,
+      "overlapSpanPx": null,
+      "clearanceAfter6pxEdge": {},
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "OV_B_upper.h1s4",
+      "b": "lower_ruins.s12",
+      "kind": "overlapping_x",
+      "gapPx": 0,
+      "heightPx": 144,
+      "heightU": 1.5,
+      "overlapSpanPx": [
+        12384,
+        12528
+      ],
+      "clearanceAfter6pxEdge": {
+        "player": 8.4,
+        "guardMaxPose": -168,
+        "bossMaxPose": -169.8
+      },
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    },
+    {
+      "a": "OV_B_upper.h1s4",
+      "b": "OV_B_upper.h1s5",
+      "kind": "touching_ends",
+      "gapPx": 0,
+      "heightPx": 144,
+      "heightU": 1.5,
+      "overlapSpanPx": null,
+      "clearanceAfter6pxEdge": {},
+      "warning": "REVIEW_GEOMETRY_NOT_A_DECLARED_ROUTE"
+    }
+  ],
+  "markers": [
+    {
+      "id": "SafeAnchor",
+      "profile": "player",
+      "feetPx": [
+        576,
+        2520
+      ],
+      "support": [
+        "lower_ruins.s0"
+      ],
+      "availableHeightPx": null,
+      "requiredHeightPx": 129.6,
+      "clearancePass": true
+    }
+  ],
+  "routeSummary": {
+    "OV_A_upper": {
+      "role": "optional_west_combat_branch",
+      "upwardLinks": 4,
+      "maxRisePx": 144,
+      "maxHorizontalPx": 2784,
+      "warnings": 0
+    },
+    "OV_A_upper_return": {
+      "role": "optional_west_combat_branch",
+      "upwardLinks": 4,
+      "maxRisePx": 144,
+      "maxHorizontalPx": 2784,
+      "warnings": 0
+    },
+    "OV_B_upper": {
+      "role": "optional_right_gallery",
+      "upwardLinks": 3,
+      "maxRisePx": 144,
+      "maxHorizontalPx": 1632,
+      "warnings": 0
+    },
+    "OV_B_upper_return": {
+      "role": "optional_right_gallery",
+      "upwardLinks": 2,
+      "maxRisePx": 144,
+      "maxHorizontalPx": 1632,
+      "warnings": 0
+    },
+    "lower_ruins": {
+      "role": "required_main_route",
+      "upwardLinks": 6,
+      "maxRisePx": 144,
+      "maxHorizontalPx": 5664,
+      "warnings": 0
+    },
+    "lower_ruins_return": {
+      "role": "required_main_route",
+      "upwardLinks": 6,
+      "maxRisePx": 72,
+      "maxHorizontalPx": 5664,
+      "warnings": 0
+    }
+  },
+  "limitations": [
+    "Vertical envelope is not horizontal reach or clearance proof.",
+    "Overlapping-X pairs are not automatic routes or solid ceilings.",
+    "Ground mob patrol needs continuous same-height support; player Jump/Fall does not prove mob navigation.",
+    "Boss hitbox/telegraph and PvP court require their own authored reviews."
+  ],
+  "layoutPath": "art-source/map-integration/previews/map07-height-v1/layout.json",
+  "layoutSha256": "4fa901f891b6d328a301de035b29d477f77aa31794e4d851a48f12cb84b9fe6e"
+}

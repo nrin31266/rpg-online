@@ -1,0 +1,32 @@
+{
+  "environment": {
+    "mapId": "mock_coancamdia",
+    "placements": 70,
+    "importedSprites": 40,
+    "gameObjects": 71,
+    "tilemaps": 0,
+    "spriteRenderers": 70,
+    "colliders": 0,
+    "importedPngBytes": 1061492,
+    "rawTextureBytes": 534650112,
+    "profilerTextureBytes": 989986472,
+    "buildMilliseconds": 2381.7855
+  },
+  "scene": {
+    "scene": "Map07HeightPreviewV2",
+    "consecutiveBuilds": 2,
+    "bossProxies": 1,
+    "colliders": 39,
+    "boxes": 38,
+    "oneWays": 19,
+    "renderers": 114,
+    "activeRenderers": 77,
+    "missingScripts": 0,
+    "combatSessions": 0
+  },
+  "batches": null,
+  "setPassCalls": null,
+  "cpuFrameTimeMs": null,
+  "gpuFrameTimeMs": null,
+  "limitation": "MCP returned zero rendering counters despite native capture; invalid counter, not zero work. Memory is measured Editor allocation, not production budget/FPS."
+}

@@ -1,0 +1,107 @@
+{
+  "job_id": "a2ef11c639494bc9b4a4debc7066ecc3",
+  "status": "succeeded",
+  "mode": "PlayMode",
+  "started_unix_ms": 1796965224100,
+  "finished_unix_ms": 1796965612696,
+  "last_update_unix_ms": 1796965612696,
+  "progress": {
+    "completed": 8,
+    "total": 8,
+    "current_test_full_name": null,
+    "current_test_started_unix_ms": 1796965604903,
+    "last_finished_test_full_name": "HuyenLo.MapArtwork.Tests.Map07HeightV2PlayTests.OriginalMobProjectileAndSkillPresentationStaysInFrontOnAllOverlapTiers",
+    "last_finished_unix_ms": 1796965612679,
+    "stuck_suspected": false,
+    "editor_is_focused": false,
+    "blocked_reason": null,
+    "failures_so_far": [],
+    "failures_capped": false
+  },
+  "error": null,
+  "result": {
+    "mode": "PlayMode",
+    "summary": {
+      "total": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "durationSeconds": 382.4441543,
+      "resultState": "Passed"
+    },
+    "results": [
+      {
+        "name": "BossCourtContinuousBothWaysKeepsFullBossInCameraAtMeleeDistance",
+        "fullName": "HuyenLo.MapArtwork.Tests.Map07HeightV2PlayTests.BossCourtContinuousBothWaysKeepsFullBossInCameraAtMeleeDistance",
+        "state": "Passed",
+        "durationSeconds": 26.7723111,
+        "message": null,
+        "stackTrace": null,
+        "output": "Account API did not become accessible within 30 seconds. This may be due to network issues or editor focus.\n"
+      },
+      {
+        "name": "BothOverlapFloorsHaveIndependentSupportAndPlayerStaysVisible",
+        "fullName": "HuyenLo.MapArtwork.Tests.Map07HeightV2PlayTests.BothOverlapFloorsHaveIndependentSupportAndPlayerStaysVisible",
+        "state": "Passed",
+        "durationSeconds": 3.1142305,
+        "message": null,
+        "stackTrace": null,
+        "output": ""
+      },
+      {
+        "name": "HighAlternativeEndToEndAndReturn",
+        "fullName": "HuyenLo.MapArtwork.Tests.Map07HeightV2PlayTests.HighAlternativeEndToEndAndReturn",
+        "state": "Passed",
+        "durationSeconds": 106.1369176,
+        "message": null,
+        "stackTrace": null,
+        "output": ""
+      },
+      {
+        "name": "LowerCombatCorridorsRemainWalkableUnderOpaqueUpperBodies",
+        "fullName": "HuyenLo.MapArtwork.Tests.Map07HeightV2PlayTests.LowerCombatCorridorsRemainWalkableUnderOpaqueUpperBodies",
+        "state": "Passed",
+        "durationSeconds": 27.4170303,
+        "message": null,
+        "stackTrace": null,
+        "output": ""
+      },
+      {
+        "name": "MainRouteBothWays",
+        "fullName": "HuyenLo.MapArtwork.Tests.Map07HeightV2PlayTests.MainRouteBothWays",
+        "state": "Passed",
+        "durationSeconds": 104.332296,
+        "message": null,
+        "stackTrace": null,
+        "output": ""
+      },
+      {
+        "name": "MiddleAlternativeEndToEndAndReturn",
+        "fullName": "HuyenLo.MapArtwork.Tests.Map07HeightV2PlayTests.MiddleAlternativeEndToEndAndReturn",
+        "state": "Passed",
+        "durationSeconds": 100.2749105,
+        "message": null,
+        "stackTrace": null,
+        "output": ""
+      },
+      {
+        "name": "OriginalJumpEnvelopeAndResetAreMeasuredWithoutRetuning",
+        "fullName": "HuyenLo.MapArtwork.Tests.Map07HeightV2PlayTests.OriginalJumpEnvelopeAndResetAreMeasuredWithoutRetuning",
+        "state": "Passed",
+        "durationSeconds": 6.5909268,
+        "message": null,
+        "stackTrace": null,
+        "output": ""
+      },
+      {
+        "name": "OriginalMobProjectileAndSkillPresentationStaysInFrontOnAllOverlapTiers",
+        "fullName": "HuyenLo.MapArtwork.Tests.Map07HeightV2PlayTests.OriginalMobProjectileAndSkillPresentationStaysInFrontOnAllOverlapTiers",
+        "state": "Passed",
+        "durationSeconds": 7.7751736,
+        "message": null,
+        "stackTrace": null,
+        "output": ""
+      }
+    ]
+  }
+}

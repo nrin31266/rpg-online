@@ -1,0 +1,102 @@
+{
+  "status": "STATIC_SPACE_REVIEW_PENDING",
+  "definition": "arena-141",
+  "scale": 1.15,
+  "bodyCollider2DCount": 0,
+  "feetPivotPx": [
+    198.0,
+    36.0
+  ],
+  "ppu": 96.0,
+  "visualCanvasU": [
+    4.755729166666666,
+    3.0187499999999994
+  ],
+  "visualAboveFeetU": 2.5875,
+  "visualBelowFeetU": 0.43124999999999997,
+  "statusSizeU": [
+    3.01875,
+    2.2520833755
+  ],
+  "hitGeometrySource": "BambooProbeCombatSession.cs:811-852",
+  "skills": [
+    {
+      "id": "Basic",
+      "telegraph": 0.3,
+      "cooldown": 1.8,
+      "power": 1,
+      "dx": 2.1,
+      "facingBackAllowance": 0.45,
+      "dy": 1.35
+    },
+    {
+      "id": "NhamTrao",
+      "telegraph": 0.5,
+      "cooldown": 2.5,
+      "power": 1.2,
+      "forward": [
+        -0.35,
+        2.95
+      ],
+      "dy": 1.45
+    },
+    {
+      "id": "DiaChan",
+      "telegraph": 1,
+      "cooldown": 6,
+      "power": 1.5,
+      "dx": 5.5,
+      "jumpSafeAbove": 0.55
+    },
+    {
+      "id": "NhamThachRoi",
+      "telegraph": 1.2,
+      "cooldown": 8,
+      "power": 1.8,
+      "targets": 3,
+      "dx": 1.6,
+      "dy": 1.6,
+      "minCenterSeparation": 2
+    }
+  ],
+  "court": {
+    "x": [
+      145.5,
+      189
+    ],
+    "y": 15.75,
+    "width": 43.5,
+    "home": [
+      167.25,
+      15.75
+    ],
+    "walk": [
+      162.25,
+      172.25
+    ],
+    "combatRadius": 15,
+    "edgeMarginBeyondDisk": 6.75
+  },
+  "implementation": "Existing pure BossEncounterState and local BambooProbeCombatSession; no online authoritative World Boss proof",
+  "questCredit": "Current Q12 Boss step and arena-141 ID + IsBoss; QuestSession receives OnMobDied. Contribution ledger exists in domain but current local quest callback does not apply an online threat/contribution threshold.",
+  "respawn": {
+    "localSeconds": 60,
+    "artworkProposalSeconds": 900,
+    "action": "Preserve current code"
+  },
+  "limitations": [
+    "Static proxy uses only native first idle sprite and definition scale; no AI, collider, damage, HP, telegraph, or reward fixture added.",
+    "Camera world width depends on aspect; full15u disk not simultaneously visible with unchanged5.625u ortho. Close combat canvas validated separately.",
+    "Multiplayer rock-zone placement and realtime combat/crowding remain gameplay-review work."
+  ],
+  "version": "map07-height-v2",
+  "sourceAudit": "Map07 V1 actual Boss audit; original definition/runtime bytes preserved",
+  "noBossStandingPlatformsAfterX": 145.5,
+  "nearSealCircle": {
+    "centerAboveFeetU": 3.4375,
+    "outerRadiusU": 1.75,
+    "cameraOrthoUnchanged": 5.625
+  },
+  "bossRuntimeModified": false,
+  "productionBound": false
+}

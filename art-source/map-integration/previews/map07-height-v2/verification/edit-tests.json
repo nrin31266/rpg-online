@@ -1,0 +1,53 @@
+{
+  "job_id": "31bb1e2fc54048a584a04ddaaae28557",
+  "status": "succeeded",
+  "mode": "EditMode",
+  "started_unix_ms": 1796965771087,
+  "finished_unix_ms": 1796965777821,
+  "last_update_unix_ms": 1796965777821,
+  "progress": {
+    "completed": 2,
+    "total": 2,
+    "current_test_full_name": null,
+    "current_test_started_unix_ms": 1796965777363,
+    "last_finished_test_full_name": "HuyenLo.MapArtwork.Tests.Map07HeightV2ReviewTests.ReloadedOwnedSceneKeepsOriginalInputCameraAndNoGameplayFixture",
+    "last_finished_unix_ms": 1796965777632,
+    "stuck_suspected": false,
+    "editor_is_focused": false,
+    "blocked_reason": null,
+    "failures_so_far": [],
+    "failures_capped": false
+  },
+  "error": null,
+  "result": {
+    "mode": "EditMode",
+    "summary": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "durationSeconds": 1.0271304,
+      "resultState": "Passed"
+    },
+    "results": [
+      {
+        "name": "ProductionSelectsExactApprovedMap06AndKeepsReviewHistory",
+        "fullName": "HuyenLo.MapArtwork.Tests.Map07HeightV2ReviewTests.ProductionSelectsExactApprovedMap06AndKeepsReviewHistory",
+        "state": "Passed",
+        "durationSeconds": 0.1683838,
+        "message": null,
+        "stackTrace": null,
+        "output": ""
+      },
+      {
+        "name": "ReloadedOwnedSceneKeepsOriginalInputCameraAndNoGameplayFixture",
+        "fullName": "HuyenLo.MapArtwork.Tests.Map07HeightV2ReviewTests.ReloadedOwnedSceneKeepsOriginalInputCameraAndNoGameplayFixture",
+        "state": "Passed",
+        "durationSeconds": 0.268696,
+        "message": null,
+        "stackTrace": null,
+        "output": ""
+      }
+    ]
+  }
+}

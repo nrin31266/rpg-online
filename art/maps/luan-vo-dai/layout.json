@@ -1,0 +1,221 @@
+{
+  "id": "luan-vo-dai",
+  "version": "luan-vo-dai-review01",
+  "status": "REVIEW_PENDING",
+  "design_state": "PROPOSAL_NOT_RUNTIME",
+  "family": "Forest",
+  "dimensions": {
+    "native_px": [
+      2880,
+      1440
+    ],
+    "ppu": 96,
+    "world_u": [
+      30,
+      15
+    ],
+    "reference_grid_px": 72,
+    "reference_cells": [
+      40,
+      20
+    ],
+    "coordinates": "top-left; +X right; +Y down; feet in native pixels"
+  },
+  "zones": [
+    {
+      "id": "west",
+      "name": "Tây · phía xuất phát A",
+      "bounds_px": [
+        144,
+        720,
+        864,
+        720
+      ]
+    },
+    {
+      "id": "court",
+      "name": "Sân Luận Võ · cổng nhận diện",
+      "bounds_px": [
+        1008,
+        720,
+        864,
+        720
+      ]
+    },
+    {
+      "id": "east",
+      "name": "Đông · phía xuất phát B",
+      "bounds_px": [
+        1872,
+        720,
+        864,
+        720
+      ]
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "court",
+      "x_span_px": [
+        144,
+        2736
+      ],
+      "y_px": 1008,
+      "kind": "SOLID_TOP",
+      "one_way": false
+    }
+  ],
+  "solid_regions": [
+    {
+      "id": "court-foundation",
+      "rect_px": [
+        144,
+        1008,
+        2592,
+        432
+      ]
+    },
+    {
+      "id": "west-bound",
+      "rect_px": [
+        0,
+        0,
+        144,
+        1440
+      ]
+    },
+    {
+      "id": "east-bound",
+      "rect_px": [
+        2736,
+        0,
+        144,
+        1440
+      ]
+    }
+  ],
+  "collision_proposal": {
+    "status": "STATIC_PROPOSAL_UNITY_PENDING",
+    "auto_from_sprite": false,
+    "body_proxy_px": {
+      "half_width": 30,
+      "height": 139
+    },
+    "decorative_collision": "NONE",
+    "proposed_layer": "ArenaSolid",
+    "movement_changes": false
+  },
+  "match_spawns": [
+    {
+      "id": "A",
+      "feet_px": [
+        1008,
+        1008
+      ],
+      "facing": "right",
+      "kind": "MATCH_MEMBERSHIP"
+    },
+    {
+      "id": "B",
+      "feet_px": [
+        1872,
+        1008
+      ],
+      "facing": "left",
+      "kind": "MATCH_MEMBERSHIP"
+    }
+  ],
+  "route": {
+    "id": "court-walk",
+    "points_px": [
+      [
+        180,
+        1008
+      ],
+      [
+        2700,
+        1008
+      ]
+    ],
+    "mode": "WALK",
+    "jump_required": false
+  },
+  "overlap_regions": [],
+  "one_way_regions": [],
+  "safe_anchors": [],
+  "safe_zones": [],
+  "npc_markers": [],
+  "mob_placements": [],
+  "quest_markers": [],
+  "edge_exits": [],
+  "world_graph": {
+    "origin": "Village / Vân Khê Thôn",
+    "admission": "SpecialGate accepted wager only",
+    "physical_gate": "visual closed landmark; no Interact trigger",
+    "arena_context": "MatchId exactly two members; physical hosting OPEN",
+    "return_to": "Village by result/abort lifecycle; no manual EdgeExit",
+    "map07_connection": false
+  },
+  "pvp_contract": {
+    "format": "1v1",
+    "stake_gold": {
+      "min": 1000,
+      "max": 10000,
+      "step": 1000
+    },
+    "level_gap_max": 5,
+    "general_min_level": "UNSPECIFIED_OPEN",
+    "q9": "OPTIONAL_LV12_NOT_ARENA_ACCESS_GATE",
+    "invitation_seconds": 20,
+    "countdown_seconds": "OPEN",
+    "entry": "Full HP/MP; HELD ACK before MatchId/countdown; ACTIVE ACK before combat clock",
+    "duration_seconds": 120,
+    "timeout": "DRAW if both alive; no HP comparison",
+    "defeat": "HP0 or post-ACTIVE disconnect forfeit; ambiguous simultaneous/system error abort",
+    "recovery": "pre-Arena Village checkpoint; no Arena coordinates or recovery anchor",
+    "waiting_area": "NONE_DEFINED",
+    "new_gameplay": false
+  },
+  "spatial_analysis": {
+    "play_width_u": 27,
+    "spawn_gap_u": 9,
+    "own_boundary_margin_u": 9,
+    "sword_primary_u": 1.7,
+    "sword_ultimate_u": 5.5,
+    "bow_primary_u": 6.5,
+    "gap_to_primary_u": {
+      "sword": 7.3,
+      "bow": 2.5
+    },
+    "probe_speed_u_s": 4.5,
+    "probe_speed_note": "BambooProbeMotor at debug multiplier 1; not production movement constant; ignores acceleration/jump",
+    "camera": {
+      "view_px": [
+        1920,
+        1080
+      ],
+      "world_u": [
+        20,
+        11.25
+      ],
+      "center_crop_px": [
+        480,
+        216,
+        1920,
+        1080
+      ],
+      "owner_follow": "horizontal clamping illustration only; actual camera OPEN",
+      "extreme_pair_fits": false,
+      "auto_zoom": false
+    },
+    "runtime_balance": "PENDING"
+  },
+  "open_decisions": [
+    "Exact approved spawn coordinates and court dimensions",
+    "Final camera constants / tracking at edges",
+    "Jump apex vs visual enclosure; collision/projection in Unity",
+    "Countdown duration and hosting representation",
+    "Live Sword/Bow pursuit, projectile LoS, corner fairness and balance",
+    "General Arena minimum level not specified; do not infer from Q9"
+  ]
+}

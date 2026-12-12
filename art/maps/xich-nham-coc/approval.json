@@ -1,0 +1,873 @@
+{
+  "version": "xich-nham-coc-approved-v1",
+  "status": "APPROVED_ARTWORK",
+  "reviewer": "Người dùng dự án Huyền Lộ",
+  "approved_from": "Final Polish03 / Polish02 Refined",
+  "approval_scope": "Artwork only; gameplay and quest placements remain proposal; Unity/runtime PENDING",
+  "dimensions_px": [
+    18432,
+    3744
+  ],
+  "ppu": 96,
+  "panorama_sha256": "49d2a16652995bd2599b29d4763358448fd86ea69d032b001f7c0125ef92fe68",
+  "panorama_rgba_sha256": "5fadda9b3cfc10e8112d305a58a10363b45f32aab93f3ca9a60045b04dc36cf5",
+  "layout_sha256": "c6fda73a2c8191172a488ff0631eee8b23b2c94a33b172286143a054ec89d774",
+  "scene_sha256": "a07e3d90c29276699a6c8bcb4271e00ed0a14c55d5f67871f24f61d61beea7f6",
+  "gameplay_proposal_sha256": "d8ae8812bcdeb2cad89c462bc7db8d3c4209a952ee17a2a05fc0a3e92236029b",
+  "material": {
+    "version": "xich-nham-coc-approved-v1",
+    "status": "APPROVED_ARTWORK",
+    "catalog": {
+      "p03_field_0": {
+        "path": "art/maps/xich-nham-coc/sprites/p03_field_0.png",
+        "sha256": "55795997035eb25a3607a8874965323898607dfcfe0cef94db5bbcc58cb49143",
+        "size_px": [
+          3072,
+          3744
+        ],
+        "anchor_px": [
+          1536,
+          3744
+        ],
+        "collision": "none; original layout owns surfaces"
+      },
+      "p03_field_1": {
+        "path": "art/maps/xich-nham-coc/sprites/p03_field_1.png",
+        "sha256": "2decd3144381316a0b82627464ef3f5e4dd669a0388c7caf3bda271cdd460b1d",
+        "size_px": [
+          3072,
+          3744
+        ],
+        "anchor_px": [
+          1536,
+          3744
+        ],
+        "collision": "none; original layout owns surfaces"
+      },
+      "p03_field_2": {
+        "path": "art/maps/xich-nham-coc/sprites/p03_field_2.png",
+        "sha256": "d79a974594f2a89534ebb65ee6b04d9c5cf34b954a7a6ca00c847412079e6906",
+        "size_px": [
+          3072,
+          3744
+        ],
+        "anchor_px": [
+          1536,
+          3744
+        ],
+        "collision": "none; original layout owns surfaces"
+      },
+      "p03_field_3": {
+        "path": "art/maps/xich-nham-coc/sprites/p03_field_3.png",
+        "sha256": "f44a89b6bc3f0d5759dca9711fcd72732d08273ba391984e554335c19218be17",
+        "size_px": [
+          3072,
+          3744
+        ],
+        "anchor_px": [
+          1536,
+          3744
+        ],
+        "collision": "none; original layout owns surfaces"
+      },
+      "p03_field_4": {
+        "path": "art/maps/xich-nham-coc/sprites/p03_field_4.png",
+        "sha256": "4cf858f23fcc441b7eb7d689c046a502b74f5076810a6806c2926c04344c4b0a",
+        "size_px": [
+          3072,
+          3744
+        ],
+        "anchor_px": [
+          1536,
+          3744
+        ],
+        "collision": "none; original layout owns surfaces"
+      },
+      "p03_field_5": {
+        "path": "art/maps/xich-nham-coc/sprites/p03_field_5.png",
+        "sha256": "211b2b3e1517b4bd2b9acc9ed0ca1ce6961d08f34cd0d975da17de6b5602d1ee",
+        "size_px": [
+          3072,
+          3744
+        ],
+        "anchor_px": [
+          1536,
+          3744
+        ],
+        "collision": "none; original layout owns surfaces"
+      },
+      "p03_far_0": {
+        "path": "art/maps/xich-nham-coc/sprites/p03_far_0.png",
+        "sha256": "47788f989df064bb5c0e56d51d158f053d5db54fa9661c6bb662d76a40cdf6fe",
+        "size_px": [
+          3072,
+          2592
+        ],
+        "anchor_px": [
+          1536,
+          2592
+        ],
+        "collision": "none; original layout owns surfaces"
+      },
+      "p03_mid_0": {
+        "path": "art/maps/xich-nham-coc/sprites/p03_mid_0.png",
+        "sha256": "067d6c8e6ec98dccba0fff51c50c43df29f42779848117818325ec7df8285da9",
+        "size_px": [
+          3072,
+          2592
+        ],
+        "anchor_px": [
+          1536,
+          2592
+        ],
+        "collision": "none; original layout owns surfaces"
+      },
+      "p03_far_1": {
+        "path": "art/maps/xich-nham-coc/sprites/p03_far_1.png",
+        "sha256": "1bd8a68d382a4a3487c9bbf6e1e6265d906ce1df74a08bbd0dce11512d1e546d",
+        "size_px": [
+          3072,
+          2592
+        ],
+        "anchor_px": [
+          1536,
+          2592
+        ],
+        "collision": "none; original layout owns surfaces"
+      },
+      "p03_mid_1": {
+        "path": "art/maps/xich-nham-coc/sprites/p03_mid_1.png",
+        "sha256": "53a02905aa774de007db196b6550295121011447224d39e545ca68a141ae8fc6",
+        "size_px": [
+          3072,
+          2592
+        ],
+        "anchor_px": [
+          1536,
+          2592
+        ],
+        "collision": "none; original layout owns surfaces"
+      },
+      "p03_far_2": {
+        "path": "art/maps/xich-nham-coc/sprites/p03_far_2.png",
+        "sha256": "5951e3c71dacbb7ed8ea0033880bd6959cdef2e51ebbf3708d880ab094c8d06b",
+        "size_px": [
+          3072,
+          2592
+        ],
+        "anchor_px": [
+          1536,
+          2592
+        ],
+        "collision": "none; original layout owns surfaces"
+      },
+      "p03_mid_2": {
+        "path": "art/maps/xich-nham-coc/sprites/p03_mid_2.png",
+        "sha256": "d9b4d0ebf785c3973f71461cb10930b529242e10c3fec7b2297cbce01ead4ce9",
+        "size_px": [
+          3072,
+          2592
+        ],
+        "anchor_px": [
+          1536,
+          2592
+        ],
+        "collision": "none; original layout owns surfaces"
+      },
+      "p03_far_3": {
+        "path": "art/maps/xich-nham-coc/sprites/p03_far_3.png",
+        "sha256": "e3b7df496ee163007be05ab7e1ddd22670d25676f1b8cb41c2d15405f1077337",
+        "size_px": [
+          3072,
+          2592
+        ],
+        "anchor_px": [
+          1536,
+          2592
+        ],
+        "collision": "none; original layout owns surfaces"
+      },
+      "p03_mid_3": {
+        "path": "art/maps/xich-nham-coc/sprites/p03_mid_3.png",
+        "sha256": "621bc1ba1a7d088be2c33461bc123de096b86e1cf0db7e70c67cad97d1694503",
+        "size_px": [
+          3072,
+          2592
+        ],
+        "anchor_px": [
+          1536,
+          2592
+        ],
+        "collision": "none; original layout owns surfaces"
+      },
+      "p03_far_4": {
+        "path": "art/maps/xich-nham-coc/sprites/p03_far_4.png",
+        "sha256": "29f8b07602fc6083ffc2bf398e5f320e2b990cc86b8bd155e214af9ddc0edbda",
+        "size_px": [
+          3072,
+          2592
+        ],
+        "anchor_px": [
+          1536,
+          2592
+        ],
+        "collision": "none; original layout owns surfaces"
+      },
+      "p03_mid_4": {
+        "path": "art/maps/xich-nham-coc/sprites/p03_mid_4.png",
+        "sha256": "e4c2735f3f4faead1b3a4cbabb45b8d73afd0777e5579e959f172cf7a89601d7",
+        "size_px": [
+          3072,
+          2592
+        ],
+        "anchor_px": [
+          1536,
+          2592
+        ],
+        "collision": "none; original layout owns surfaces"
+      },
+      "p03_far_5": {
+        "path": "art/maps/xich-nham-coc/sprites/p03_far_5.png",
+        "sha256": "07cbf503811d906908d92b7d4b8d1d21b2758a6a5c08c5395d48b678897f015f",
+        "size_px": [
+          3072,
+          2592
+        ],
+        "anchor_px": [
+          1536,
+          2592
+        ],
+        "collision": "none; original layout owns surfaces"
+      },
+      "p03_mid_5": {
+        "path": "art/maps/xich-nham-coc/sprites/p03_mid_5.png",
+        "sha256": "79aa400b866acde73c2702faef3c53f1da02a598c3ffc0911de8b0c811a82345",
+        "size_px": [
+          3072,
+          2592
+        ],
+        "anchor_px": [
+          1536,
+          2592
+        ],
+        "collision": "none; original layout owns surfaces"
+      },
+      "p03_tree_0": {
+        "path": "art/maps/xich-nham-coc/sprites/p03_tree_0.png",
+        "sha256": "d2adb8b5679299e2de7df3427c2d23aa0051f26b5b0e808e01c8225e73ad88c9",
+        "size_px": [
+          648,
+          720
+        ],
+        "anchor_px": [
+          324,
+          720
+        ],
+        "collision": "none; original layout owns surfaces"
+      },
+      "p03_seal_0": {
+        "path": "art/maps/xich-nham-coc/sprites/p03_seal_0.png",
+        "sha256": "97f21d703eceb1996235874770a54d823d6dfbd36b67b37bf75fb4745cba1cbf",
+        "size_px": [
+          288,
+          432
+        ],
+        "anchor_px": [
+          144,
+          432
+        ],
+        "collision": "none; original layout owns surfaces"
+      },
+      "p03_grass_0": {
+        "path": "art/maps/xich-nham-coc/sprites/p03_grass_0.png",
+        "sha256": "58f1510fae68d506ed14db86d518b1295f1c189891b2d79275428a9ed462e1ee",
+        "size_px": [
+          216,
+          108
+        ],
+        "anchor_px": [
+          108,
+          108
+        ],
+        "collision": "none; original layout owns surfaces"
+      },
+      "p03_shrub_0": {
+        "path": "art/maps/xich-nham-coc/sprites/p03_shrub_0.png",
+        "sha256": "dff2e97f4577d61fc80d19610ff275359ba7d8e1aaad8b7208f6d14daec07017",
+        "size_px": [
+          216,
+          108
+        ],
+        "anchor_px": [
+          108,
+          108
+        ],
+        "collision": "none; original layout owns surfaces"
+      },
+      "p02r_sand_boulder_0": {
+        "path": "art/maps/xich-nham-coc/sprites/p02r_sand_boulder_0.png",
+        "sha256": "6f443019a921785053e5c12ad438d76fe7550a271f5b8367ab958cf4424ca229",
+        "size_px": [
+          576,
+          360
+        ],
+        "anchor_px": [
+          288,
+          360
+        ],
+        "collision": "none; original layout owns surfaces"
+      },
+      "p03_tree_1": {
+        "path": "art/maps/xich-nham-coc/sprites/p03_tree_1.png",
+        "sha256": "3033fc20befe92a74f372cf6c0d15c5441770917a68d5204d4671017eaa7b258",
+        "size_px": [
+          648,
+          720
+        ],
+        "anchor_px": [
+          324,
+          720
+        ],
+        "collision": "none; original layout owns surfaces"
+      },
+      "p03_seal_1": {
+        "path": "art/maps/xich-nham-coc/sprites/p03_seal_1.png",
+        "sha256": "ccafba0686d0eaf8e702411ba1b181c30bc41f48865236d38c3a07720d691a42",
+        "size_px": [
+          288,
+          432
+        ],
+        "anchor_px": [
+          144,
+          432
+        ],
+        "collision": "none; original layout owns surfaces"
+      },
+      "p03_grass_1": {
+        "path": "art/maps/xich-nham-coc/sprites/p03_grass_1.png",
+        "sha256": "a65549ecaa71d822ff6de65e471eee68cdb49644cf8d55eaa53a1f66cef0d631",
+        "size_px": [
+          216,
+          108
+        ],
+        "anchor_px": [
+          108,
+          108
+        ],
+        "collision": "none; original layout owns surfaces"
+      },
+      "p03_shrub_1": {
+        "path": "art/maps/xich-nham-coc/sprites/p03_shrub_1.png",
+        "sha256": "d6468c6da1dad6459884979cfb9952a0c709445c1eb56c6dedcf53bd2201c38f",
+        "size_px": [
+          216,
+          108
+        ],
+        "anchor_px": [
+          108,
+          108
+        ],
+        "collision": "none; original layout owns surfaces"
+      },
+      "p02r_sand_boulder_1": {
+        "path": "art/maps/xich-nham-coc/sprites/p02r_sand_boulder_1.png",
+        "sha256": "5bc0ba8a590223cf9d6cb53c762db4ec4857cf26186507f1995d5da94fe389b6",
+        "size_px": [
+          576,
+          360
+        ],
+        "anchor_px": [
+          288,
+          360
+        ],
+        "collision": "none; original layout owns surfaces"
+      },
+      "p03_tree_2": {
+        "path": "art/maps/xich-nham-coc/sprites/p03_tree_2.png",
+        "sha256": "8e577c77f08e6fc68266aa37b578c19c8697ba0ad429207e929496edfd57b1ac",
+        "size_px": [
+          648,
+          720
+        ],
+        "anchor_px": [
+          324,
+          720
+        ],
+        "collision": "none; original layout owns surfaces"
+      },
+      "p03_seal_2": {
+        "path": "art/maps/xich-nham-coc/sprites/p03_seal_2.png",
+        "sha256": "73851cae5f1b7b6678f8246b57854ba4c88901e527459f574e043aba57a1b866",
+        "size_px": [
+          288,
+          432
+        ],
+        "anchor_px": [
+          144,
+          432
+        ],
+        "collision": "none; original layout owns surfaces"
+      },
+      "p03_grass_2": {
+        "path": "art/maps/xich-nham-coc/sprites/p03_grass_2.png",
+        "sha256": "e944a343754bcbe0aa0b3ab0d8bdaf69c65576634512ebdf484c8da172951833",
+        "size_px": [
+          216,
+          108
+        ],
+        "anchor_px": [
+          108,
+          108
+        ],
+        "collision": "none; original layout owns surfaces"
+      },
+      "p03_shrub_2": {
+        "path": "art/maps/xich-nham-coc/sprites/p03_shrub_2.png",
+        "sha256": "24078359d370ccc51e14c833481f49469db3e6bc94b407c66d2ddad1a5922980",
+        "size_px": [
+          216,
+          108
+        ],
+        "anchor_px": [
+          108,
+          108
+        ],
+        "collision": "none; original layout owns surfaces"
+      },
+      "p02r_sand_boulder_2": {
+        "path": "art/maps/xich-nham-coc/sprites/p02r_sand_boulder_2.png",
+        "sha256": "d5c25d3c96b2c80868646611c13c57d4778482e767c06a8fd98436e7e11f8266",
+        "size_px": [
+          576,
+          360
+        ],
+        "anchor_px": [
+          288,
+          360
+        ],
+        "collision": "none; original layout owns surfaces"
+      },
+      "p03_huyen_mon": {
+        "path": "art/maps/xich-nham-coc/sprites/p03_huyen_mon.png",
+        "sha256": "0b5ec9d7e7a3cc7c59e546eb5daed5c2386f93b7998f7746b40b0ad670367964",
+        "size_px": [
+          1152,
+          1296
+        ],
+        "anchor_px": [
+          576,
+          1296
+        ],
+        "collision": "none; original layout owns surfaces"
+      },
+      "p03_gate_backwall": {
+        "path": "art/maps/xich-nham-coc/sprites/p03_gate_backwall.png",
+        "sha256": "1cb938b1acfb1981b1897c52c7a4545c71ed98c5bf017455fc0eb443d7f6c2fa",
+        "size_px": [
+          1728,
+          1728
+        ],
+        "anchor_px": [
+          864,
+          1728
+        ],
+        "collision": "none; original layout owns surfaces"
+      }
+    },
+    "fields": [
+      {
+        "asset": "p03_field_0",
+        "xy_px": [
+          0,
+          0
+        ]
+      },
+      {
+        "asset": "p03_field_1",
+        "xy_px": [
+          3072,
+          0
+        ]
+      },
+      {
+        "asset": "p03_field_2",
+        "xy_px": [
+          6144,
+          0
+        ]
+      },
+      {
+        "asset": "p03_field_3",
+        "xy_px": [
+          9216,
+          0
+        ]
+      },
+      {
+        "asset": "p03_field_4",
+        "xy_px": [
+          12288,
+          0
+        ]
+      },
+      {
+        "asset": "p03_field_5",
+        "xy_px": [
+          15360,
+          0
+        ]
+      }
+    ],
+    "prop_overrides": {
+      "sand_boulder_0": "p02r_sand_boulder_0",
+      "sand_boulder_1": "p02r_sand_boulder_1",
+      "sand_boulder_2": "p02r_sand_boulder_2"
+    },
+    "asset_overrides": {
+      "far_canyon_0": "p03_far_0",
+      "mid_canyon_0": "p03_mid_0",
+      "far_canyon_1": "p03_far_1",
+      "mid_canyon_1": "p03_mid_1",
+      "far_canyon_2": "p03_far_2",
+      "mid_canyon_2": "p03_mid_2",
+      "far_canyon_3": "p03_far_3",
+      "mid_canyon_3": "p03_mid_3",
+      "far_canyon_4": "p03_far_4",
+      "mid_canyon_4": "p03_mid_4",
+      "far_canyon_5": "p03_far_5",
+      "mid_canyon_5": "p03_mid_5",
+      "old_seal_0": "p03_seal_0",
+      "dry_grass_0": "p03_grass_0",
+      "old_seal_1": "p03_seal_1",
+      "dry_grass_1": "p03_grass_1",
+      "old_seal_2": "p03_seal_2",
+      "dry_grass_2": "p03_grass_2",
+      "huyen_mon": "p03_huyen_mon",
+      "sand_gate_backwall": "p03_gate_backwall"
+    },
+    "placement_overrides": {
+      "14": "p03_tree_0",
+      "15": "p03_tree_1",
+      "16": "p03_tree_2",
+      "17": "p03_tree_0",
+      "18": "p03_tree_2",
+      "19": "p03_tree_1",
+      "20": "p03_tree_2"
+    },
+    "extra_decor": [
+      {
+        "asset": "p03_shrub_0",
+        "xy_px": [
+          1116,
+          2196
+        ],
+        "feet_px": [
+          1224,
+          2304
+        ],
+        "role": "scenery only; no collider/quest/spawn",
+        "zone_id": "entry"
+      },
+      {
+        "asset": "p03_shrub_1",
+        "xy_px": [
+          3348,
+          2484
+        ],
+        "feet_px": [
+          3456,
+          2592
+        ],
+        "role": "scenery only; no collider/quest/spawn",
+        "zone_id": "outer"
+      },
+      {
+        "asset": "p03_shrub_2",
+        "xy_px": [
+          7164,
+          2340
+        ],
+        "feet_px": [
+          7272,
+          2448
+        ],
+        "role": "scenery only; no collider/quest/spawn",
+        "zone_id": "junction"
+      },
+      {
+        "asset": "p03_shrub_0",
+        "xy_px": [
+          11772,
+          2844
+        ],
+        "feet_px": [
+          11880,
+          2952
+        ],
+        "role": "scenery only; no collider/quest/spawn",
+        "zone_id": "seals"
+      },
+      {
+        "asset": "p03_shrub_1",
+        "xy_px": [
+          14220,
+          2556
+        ],
+        "feet_px": [
+          14328,
+          2664
+        ],
+        "role": "scenery only; no collider/quest/spawn",
+        "zone_id": "rift"
+      },
+      {
+        "asset": "p03_shrub_2",
+        "xy_px": [
+          15516,
+          2484
+        ],
+        "feet_px": [
+          15624,
+          2592
+        ],
+        "role": "scenery only; no collider/quest/spawn",
+        "zone_id": "rift"
+      }
+    ],
+    "background_layers": [
+      {
+        "role": "far mesas / atmospheric ochre",
+        "contrast": "low",
+        "runtime_parallax": "PENDING"
+      },
+      {
+        "role": "near canyon walls / broken openings",
+        "contrast": "below terrain",
+        "runtime_parallax": "PENDING"
+      }
+    ],
+    "protect_upper_caps": true,
+    "checks": {
+      "module_count": 35,
+      "field_placements": 6,
+      "boulder_placements": 8,
+      "surfaces": 75,
+      "geological_faces": 29,
+      "overlaps": 3,
+      "slots": 27,
+      "backgrounds": 12,
+      "tree_variants": 3,
+      "tree_placements": 7,
+      "seals": 3,
+      "gate": 1,
+      "extra_decor": 6
+    },
+    "baseline_sha256": {
+      "art/maps/xich-nham-coc/layout.json": "c6fda73a2c8191172a488ff0631eee8b23b2c94a33b172286143a054ec89d774",
+      "art/maps/xich-nham-coc/scene.json": "a07e3d90c29276699a6c8bcb4271e00ed0a14c55d5f67871f24f61d61beea7f6"
+    },
+    "runtime": "PENDING_NOT_IMPORTED",
+    "scope": "artwork only; no functional geometry or quest edits"
+  },
+  "shared_asset_catalog": {
+    "mountain_scree": {
+      "path": "art/maps/bach-van-nhai/sprites/mountain_scree.png",
+      "sha256": "6ab834fc238d585338c95aa1bb5b067b4882c80d469c3c69f57048ba4dc599d6",
+      "size_px": [
+        216,
+        72
+      ],
+      "anchor_px": [
+        108,
+        72
+      ],
+      "bbox_px": [
+        3,
+        30,
+        198,
+        72
+      ],
+      "collision": "none; layout proposal owns collision"
+    }
+  },
+  "missing_art": {
+    "status": "PENDING_MISSING_ART",
+    "candidate_slots": 27,
+    "mob_ids": {
+      "222": {
+        "display_name": "Đoạt Mạch Tặc",
+        "level": 13,
+        "slots": 12
+      },
+      "203": {
+        "display_name": "Xích Nham Lực Sĩ",
+        "level": 16,
+        "slots": 15
+      }
+    },
+    "panorama": "clean; no debug marker",
+    "overview_qa": "MISSING ART"
+  },
+  "geometry_masks": {
+    "lower_canyon": {
+      "size": [
+        18432,
+        1512
+      ],
+      "origin": [
+        0,
+        2232
+      ],
+      "alpha_sha256": "b64716d611683d0f9fe404a492e089959c46871f8865cc3878419f3b39921f42"
+    },
+    "OV_A_upper": {
+      "size": [
+        6048,
+        1872
+      ],
+      "origin": [
+        1728,
+        1872
+      ],
+      "alpha_sha256": "b99a5cfb7dbb61a384525b126a1a8bf29e13833f7bbb297a89b851e85d8e2043"
+    },
+    "OV_B_upper": {
+      "size": [
+        6480,
+        1800
+      ],
+      "origin": [
+        7488,
+        1944
+      ],
+      "alpha_sha256": "784f3b38583d039af6529f7386ef85c7d1b878f8f55fb5125f234c7260926c24"
+    },
+    "OV_C_upper": {
+      "size": [
+        4896,
+        1656
+      ],
+      "origin": [
+        13536,
+        2088
+      ],
+      "alpha_sha256": "5fc1af588a0ed812625647e91880ba4ae67c876a35293f026ba87e00ac61f49c"
+    }
+  },
+  "runtime": "PENDING_NOT_IMPORTED",
+  "ignored_frozen_scene_history": "scene/layout are byte-locked provenance; legacy asset_catalog/local_modules, material_samples, ground_details, material_placements and geology_fields are superseded by material.catalog/fields/overrides. Layout cell IDs describe opaque coverage only, not old colour assets.",
+  "locked_outputs": {
+    "art/maps/xich-nham-coc/review/closeup-bandit_lower.png": "5a3999a4a9712f0b037319363b6ed4db8417b68f77a9a1c500652f520fddcfa5",
+    "art/maps/xich-nham-coc/review/closeup-bandit_outer.png": "02dfd85409b4aec20e47a112124a5fc0fa3e9fa1ae31be49f9671fbf8457bb68",
+    "art/maps/xich-nham-coc/review/closeup-canyon.png": "eb3ba909afdbf7da7c2be8bb4b23dd5ac4f5a7b416b2dceb50dc37eaa44c9cb6",
+    "art/maps/xich-nham-coc/review/closeup-entry.png": "2c9fa9568629db018ab8ea7a1db03849a2f45d77f3760c2ea56e7e51b90157f3",
+    "art/maps/xich-nham-coc/review/closeup-exit.png": "ff57927bfecc2c0865e41ce9f0dd75362b8034ef9e9f052a0f6a38c04726063c",
+    "art/maps/xich-nham-coc/review/closeup-huyen_mon.png": "90d76293f0bb00b747784dcb03f22f2fb37d0c1746b8fffccf9a672425a5c8cd",
+    "art/maps/xich-nham-coc/review/closeup-sandstone_wall.png": "102066c7329495e12d09015520a780584444ad5c9ae43c4c16f499fda5106622",
+    "art/maps/xich-nham-coc/review/closeup-seal_a.png": "053f54a5fd313bbd2760dc5b153f7c866dba65b56a11beeb347c742cfe997874",
+    "art/maps/xich-nham-coc/review/closeup-seal_b.png": "e208e5849fa8a431b3670f49865280f89320b57af4310452a9c024b29576afe3",
+    "art/maps/xich-nham-coc/review/closeup-seal_c.png": "1303aea9aa28cc1ef6faee0c0637b321d3e07e32ab534b88aa304da9255746b6",
+    "art/maps/xich-nham-coc/review/gameplay-center.png": "6591cdf9f5295f959e40ca2ce81a0130ead4120e25e5ed790452f56d3ed8cad5",
+    "art/maps/xich-nham-coc/review/gameplay-east.png": "57af99f44ea391264549360b396f271fa17fe9526e22e4828bf307204e0c13d0",
+    "art/maps/xich-nham-coc/review/gameplay-west.png": "688779b7fea37d0dafb56c82b8d5fdfe592f116337570572809ae41dfbf7ecdc",
+    "art/maps/xich-nham-coc/review/gameplay-zone-entry.png": "fa4840b01328531f43a850ffea4894f0bc0cb5558991a88e0d1796489af5afbf",
+    "art/maps/xich-nham-coc/review/gameplay-zone-gate.png": "0a938cf3e874b960524ade38c361adb4805d5a21bd36bf9921d8efda1f689137",
+    "art/maps/xich-nham-coc/review/gameplay-zone-junction.png": "d3cad3b6cad8f3409c2079f0abaee3260081a7f72c25f2138650b9f05add065a",
+    "art/maps/xich-nham-coc/review/gameplay-zone-outer.png": "ad6e0f64477df836a2adfb79f13632524318bd1ec3382060569d8bcd7ed471a5",
+    "art/maps/xich-nham-coc/review/gameplay-zone-rift.png": "b7fdcdcbca5fdb665f5785a0b487dd9c0fd829f051b5bce83d5370912942e924",
+    "art/maps/xich-nham-coc/review/gameplay-zone-seals.png": "c4c5fa6483e3f5ed81aef7bd4f301a01e90098e8422d120b25928e363a6a3013",
+    "art/maps/xich-nham-coc/review/modules-scenery.png": "ec98982fbcf1ab08f6da77cfe21bd54a1d4dfa53a40f888209e098f5ed37f915",
+    "art/maps/xich-nham-coc/review/modules.png": "e19e6583a70168780b4bafe6bdab08e3df189edc6f12642787f3f7524dbc40e6",
+    "art/maps/xich-nham-coc/review/overlap-h01.png": "a73c6df19ddb3794531c5990596e0d931b8ac5926fd3bb443b0862ed8cb58cb8",
+    "art/maps/xich-nham-coc/review/overview.png": "f63f80b0e71adbbbb251c078ae6869725a35e1eccee4646ea09c392d480e0d5b",
+    "art/maps/xich-nham-coc/review/panorama.png": "49d2a16652995bd2599b29d4763358448fd86ea69d032b001f7c0125ef92fe68",
+    "art/maps/xich-nham-coc/review/qa-safeanchor-gate.png": "a54efb667a5e1da3d7406292dfad820f5018ac455e407bdd8c58cc8859de7c27",
+    "art/maps/xich-nham-coc/review/qa-seams-anchor.png": "904bd458114741ab994653be179cfb35b0a0b2cc05dcbe6e00922e80a4a23d3a",
+    "art/maps/xich-nham-coc/review/qa-seams.png": "8596976970e0dfbbf084718a14a694e67a2431caccab1e82e188aa7312444fe3",
+    "art/maps/xich-nham-coc/review/qa-spawn-safeanchor.png": "70a0bcbe621bb8db723e8b84a3e7d7596188e45212d9f036c26af996a1c8c77d",
+    "art/maps/xich-nham-coc/review/qa-surfaces-collision-routes.png": "986503e7ba2ee0f6c5f756a38bab2fe2e99baea194869c56f923688fc5d9af5a",
+    "art/maps/xich-nham-coc/review/terrain-only.png": "dc2e366aa6f640159be1babc2ba653dd984c16d05f8b94849c9c7ab6f1d2f9d6",
+    "art/maps/xich-nham-coc/review/three-seals.png": "b95cc5ea0e3b299b3ec402ac014dccf5c57e9bb93e16423d23b7b9cfaacac511",
+    "art/maps/xich-nham-coc/sprites/p02r_sand_boulder_0.png": "6f443019a921785053e5c12ad438d76fe7550a271f5b8367ab958cf4424ca229",
+    "art/maps/xich-nham-coc/sprites/p02r_sand_boulder_1.png": "5bc0ba8a590223cf9d6cb53c762db4ec4857cf26186507f1995d5da94fe389b6",
+    "art/maps/xich-nham-coc/sprites/p02r_sand_boulder_2.png": "d5c25d3c96b2c80868646611c13c57d4778482e767c06a8fd98436e7e11f8266",
+    "art/maps/xich-nham-coc/sprites/p03_far_0.png": "47788f989df064bb5c0e56d51d158f053d5db54fa9661c6bb662d76a40cdf6fe",
+    "art/maps/xich-nham-coc/sprites/p03_far_1.png": "1bd8a68d382a4a3487c9bbf6e1e6265d906ce1df74a08bbd0dce11512d1e546d",
+    "art/maps/xich-nham-coc/sprites/p03_far_2.png": "5951e3c71dacbb7ed8ea0033880bd6959cdef2e51ebbf3708d880ab094c8d06b",
+    "art/maps/xich-nham-coc/sprites/p03_far_3.png": "e3b7df496ee163007be05ab7e1ddd22670d25676f1b8cb41c2d15405f1077337",
+    "art/maps/xich-nham-coc/sprites/p03_far_4.png": "29f8b07602fc6083ffc2bf398e5f320e2b990cc86b8bd155e214af9ddc0edbda",
+    "art/maps/xich-nham-coc/sprites/p03_far_5.png": "07cbf503811d906908d92b7d4b8d1d21b2758a6a5c08c5395d48b678897f015f",
+    "art/maps/xich-nham-coc/sprites/p03_field_0.png": "55795997035eb25a3607a8874965323898607dfcfe0cef94db5bbcc58cb49143",
+    "art/maps/xich-nham-coc/sprites/p03_field_1.png": "2decd3144381316a0b82627464ef3f5e4dd669a0388c7caf3bda271cdd460b1d",
+    "art/maps/xich-nham-coc/sprites/p03_field_2.png": "d79a974594f2a89534ebb65ee6b04d9c5cf34b954a7a6ca00c847412079e6906",
+    "art/maps/xich-nham-coc/sprites/p03_field_3.png": "f44a89b6bc3f0d5759dca9711fcd72732d08273ba391984e554335c19218be17",
+    "art/maps/xich-nham-coc/sprites/p03_field_4.png": "4cf858f23fcc441b7eb7d689c046a502b74f5076810a6806c2926c04344c4b0a",
+    "art/maps/xich-nham-coc/sprites/p03_field_5.png": "211b2b3e1517b4bd2b9acc9ed0ca1ce6961d08f34cd0d975da17de6b5602d1ee",
+    "art/maps/xich-nham-coc/sprites/p03_gate_backwall.png": "1cb938b1acfb1981b1897c52c7a4545c71ed98c5bf017455fc0eb443d7f6c2fa",
+    "art/maps/xich-nham-coc/sprites/p03_grass_0.png": "58f1510fae68d506ed14db86d518b1295f1c189891b2d79275428a9ed462e1ee",
+    "art/maps/xich-nham-coc/sprites/p03_grass_1.png": "a65549ecaa71d822ff6de65e471eee68cdb49644cf8d55eaa53a1f66cef0d631",
+    "art/maps/xich-nham-coc/sprites/p03_grass_2.png": "e944a343754bcbe0aa0b3ab0d8bdaf69c65576634512ebdf484c8da172951833",
+    "art/maps/xich-nham-coc/sprites/p03_huyen_mon.png": "0b5ec9d7e7a3cc7c59e546eb5daed5c2386f93b7998f7746b40b0ad670367964",
+    "art/maps/xich-nham-coc/sprites/p03_mid_0.png": "067d6c8e6ec98dccba0fff51c50c43df29f42779848117818325ec7df8285da9",
+    "art/maps/xich-nham-coc/sprites/p03_mid_1.png": "53a02905aa774de007db196b6550295121011447224d39e545ca68a141ae8fc6",
+    "art/maps/xich-nham-coc/sprites/p03_mid_2.png": "d9b4d0ebf785c3973f71461cb10930b529242e10c3fec7b2297cbce01ead4ce9",
+    "art/maps/xich-nham-coc/sprites/p03_mid_3.png": "621bc1ba1a7d088be2c33461bc123de096b86e1cf0db7e70c67cad97d1694503",
+    "art/maps/xich-nham-coc/sprites/p03_mid_4.png": "e4c2735f3f4faead1b3a4cbabb45b8d73afd0777e5579e959f172cf7a89601d7",
+    "art/maps/xich-nham-coc/sprites/p03_mid_5.png": "79aa400b866acde73c2702faef3c53f1da02a598c3ffc0911de8b0c811a82345",
+    "art/maps/xich-nham-coc/sprites/p03_seal_0.png": "97f21d703eceb1996235874770a54d823d6dfbd36b67b37bf75fb4745cba1cbf",
+    "art/maps/xich-nham-coc/sprites/p03_seal_1.png": "ccafba0686d0eaf8e702411ba1b181c30bc41f48865236d38c3a07720d691a42",
+    "art/maps/xich-nham-coc/sprites/p03_seal_2.png": "73851cae5f1b7b6678f8246b57854ba4c88901e527459f574e043aba57a1b866",
+    "art/maps/xich-nham-coc/sprites/p03_shrub_0.png": "dff2e97f4577d61fc80d19610ff275359ba7d8e1aaad8b7208f6d14daec07017",
+    "art/maps/xich-nham-coc/sprites/p03_shrub_1.png": "d6468c6da1dad6459884979cfb9952a0c709445c1eb56c6dedcf53bd2201c38f",
+    "art/maps/xich-nham-coc/sprites/p03_shrub_2.png": "24078359d370ccc51e14c833481f49469db3e6bc94b407c66d2ddad1a5922980",
+    "art/maps/xich-nham-coc/sprites/p03_tree_0.png": "d2adb8b5679299e2de7df3427c2d23aa0051f26b5b0e808e01c8225e73ad88c9",
+    "art/maps/xich-nham-coc/sprites/p03_tree_1.png": "3033fc20befe92a74f372cf6c0d15c5441770917a68d5204d4671017eaa7b258",
+    "art/maps/xich-nham-coc/sprites/p03_tree_2.png": "8e577c77f08e6fc68266aa37b578c19c8697ba0ad429207e929496edfd57b1ac"
+  },
+  "input_sha256": {
+    "art-source/maps/bach-van-nhai/renderer.py": "04e95215a4c5c401f521c6b382964114bee3586c620ebb100143643521235edf",
+    "art-source/maps/thanh-truc-vien/renderer.py": "382585ab94347ebbf0ff39a7c410364359ee85f80491598a9c58dd6e90dba000",
+    "art-source/maps/truc-anh-lam/renderer.py": "9cf8e931e501d63b5f6d606c3e6a8e7387d3bf218c205249e73628bb4b3d6035",
+    "art-source/maps/van-khe-thon/draw.py": "1cedf157f40beebda6a88428e386945cbe80f5eb03eefa065fb7c500cde99029",
+    "art-source/maps/van-khe-thon/renderer.py": "b9b35771bc62f7451e756d81e99f97b615ed930f9689782477d8a31f6b7df8fc",
+    "art-source/maps/approved-inputs/player/heads/h01-idle.png": "7e3fe24f4077785b5fcd666eb22efd3a09d123ae12bc8450496a8f7f2a375ab4",
+    "art-source/maps/approved-inputs/player/vo-phuc/atlas.json": "3c89794d16488aad87645ace835af4512f652027ca4d03ad3c30d779801e50ec",
+    "art-source/maps/approved-inputs/player/vo-phuc/body-atlas.png": "80d31f2a8b4e897ac5023b8bbb4f83f770f553b11754dc7fdae798209379dc13",
+    "art/maps/bach-van-nhai/sprites/mountain_scree.png": "6ab834fc238d585338c95aa1bb5b067b4882c80d469c3c69f57048ba4dc599d6",
+    "art/maps/xich-nham-coc/sprites/p02r_sand_boulder_0.png": "6f443019a921785053e5c12ad438d76fe7550a271f5b8367ab958cf4424ca229",
+    "art/maps/xich-nham-coc/sprites/p02r_sand_boulder_1.png": "5bc0ba8a590223cf9d6cb53c762db4ec4857cf26186507f1995d5da94fe389b6",
+    "art/maps/xich-nham-coc/sprites/p02r_sand_boulder_2.png": "d5c25d3c96b2c80868646611c13c57d4778482e767c06a8fd98436e7e11f8266",
+    "art/maps/xich-nham-coc/sprites/p03_far_0.png": "47788f989df064bb5c0e56d51d158f053d5db54fa9661c6bb662d76a40cdf6fe",
+    "art/maps/xich-nham-coc/sprites/p03_far_1.png": "1bd8a68d382a4a3487c9bbf6e1e6265d906ce1df74a08bbd0dce11512d1e546d",
+    "art/maps/xich-nham-coc/sprites/p03_far_2.png": "5951e3c71dacbb7ed8ea0033880bd6959cdef2e51ebbf3708d880ab094c8d06b",
+    "art/maps/xich-nham-coc/sprites/p03_far_3.png": "e3b7df496ee163007be05ab7e1ddd22670d25676f1b8cb41c2d15405f1077337",
+    "art/maps/xich-nham-coc/sprites/p03_far_4.png": "29f8b07602fc6083ffc2bf398e5f320e2b990cc86b8bd155e214af9ddc0edbda",
+    "art/maps/xich-nham-coc/sprites/p03_far_5.png": "07cbf503811d906908d92b7d4b8d1d21b2758a6a5c08c5395d48b678897f015f",
+    "art/maps/xich-nham-coc/sprites/p03_field_0.png": "55795997035eb25a3607a8874965323898607dfcfe0cef94db5bbcc58cb49143",
+    "art/maps/xich-nham-coc/sprites/p03_field_1.png": "2decd3144381316a0b82627464ef3f5e4dd669a0388c7caf3bda271cdd460b1d",
+    "art/maps/xich-nham-coc/sprites/p03_field_2.png": "d79a974594f2a89534ebb65ee6b04d9c5cf34b954a7a6ca00c847412079e6906",
+    "art/maps/xich-nham-coc/sprites/p03_field_3.png": "f44a89b6bc3f0d5759dca9711fcd72732d08273ba391984e554335c19218be17",
+    "art/maps/xich-nham-coc/sprites/p03_field_4.png": "4cf858f23fcc441b7eb7d689c046a502b74f5076810a6806c2926c04344c4b0a",
+    "art/maps/xich-nham-coc/sprites/p03_field_5.png": "211b2b3e1517b4bd2b9acc9ed0ca1ce6961d08f34cd0d975da17de6b5602d1ee",
+    "art/maps/xich-nham-coc/sprites/p03_gate_backwall.png": "1cb938b1acfb1981b1897c52c7a4545c71ed98c5bf017455fc0eb443d7f6c2fa",
+    "art/maps/xich-nham-coc/sprites/p03_grass_0.png": "58f1510fae68d506ed14db86d518b1295f1c189891b2d79275428a9ed462e1ee",
+    "art/maps/xich-nham-coc/sprites/p03_grass_1.png": "a65549ecaa71d822ff6de65e471eee68cdb49644cf8d55eaa53a1f66cef0d631",
+    "art/maps/xich-nham-coc/sprites/p03_grass_2.png": "e944a343754bcbe0aa0b3ab0d8bdaf69c65576634512ebdf484c8da172951833",
+    "art/maps/xich-nham-coc/sprites/p03_huyen_mon.png": "0b5ec9d7e7a3cc7c59e546eb5daed5c2386f93b7998f7746b40b0ad670367964",
+    "art/maps/xich-nham-coc/sprites/p03_mid_0.png": "067d6c8e6ec98dccba0fff51c50c43df29f42779848117818325ec7df8285da9",
+    "art/maps/xich-nham-coc/sprites/p03_mid_1.png": "53a02905aa774de007db196b6550295121011447224d39e545ca68a141ae8fc6",
+    "art/maps/xich-nham-coc/sprites/p03_mid_2.png": "d9b4d0ebf785c3973f71461cb10930b529242e10c3fec7b2297cbce01ead4ce9",
+    "art/maps/xich-nham-coc/sprites/p03_mid_3.png": "621bc1ba1a7d088be2c33461bc123de096b86e1cf0db7e70c67cad97d1694503",
+    "art/maps/xich-nham-coc/sprites/p03_mid_4.png": "e4c2735f3f4faead1b3a4cbabb45b8d73afd0777e5579e959f172cf7a89601d7",
+    "art/maps/xich-nham-coc/sprites/p03_mid_5.png": "79aa400b866acde73c2702faef3c53f1da02a598c3ffc0911de8b0c811a82345",
+    "art/maps/xich-nham-coc/sprites/p03_seal_0.png": "97f21d703eceb1996235874770a54d823d6dfbd36b67b37bf75fb4745cba1cbf",
+    "art/maps/xich-nham-coc/sprites/p03_seal_1.png": "ccafba0686d0eaf8e702411ba1b181c30bc41f48865236d38c3a07720d691a42",
+    "art/maps/xich-nham-coc/sprites/p03_seal_2.png": "73851cae5f1b7b6678f8246b57854ba4c88901e527459f574e043aba57a1b866",
+    "art/maps/xich-nham-coc/sprites/p03_shrub_0.png": "dff2e97f4577d61fc80d19610ff275359ba7d8e1aaad8b7208f6d14daec07017",
+    "art/maps/xich-nham-coc/sprites/p03_shrub_1.png": "d6468c6da1dad6459884979cfb9952a0c709445c1eb56c6dedcf53bd2201c38f",
+    "art/maps/xich-nham-coc/sprites/p03_shrub_2.png": "24078359d370ccc51e14c833481f49469db3e6bc94b407c66d2ddad1a5922980",
+    "art/maps/xich-nham-coc/sprites/p03_tree_0.png": "d2adb8b5679299e2de7df3427c2d23aa0051f26b5b0e808e01c8225e73ad88c9",
+    "art/maps/xich-nham-coc/sprites/p03_tree_1.png": "3033fc20befe92a74f372cf6c0d15c5441770917a68d5204d4671017eaa7b258",
+    "art/maps/xich-nham-coc/sprites/p03_tree_2.png": "8e577c77f08e6fc68266aa37b578c19c8697ba0ad429207e929496edfd57b1ac"
+  }
+}

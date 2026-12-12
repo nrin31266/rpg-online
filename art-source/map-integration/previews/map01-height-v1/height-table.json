@@ -1,0 +1,50 @@
+[
+  {
+    "id": "warehouse",
+    "old_y_px": 936,
+    "new_y_px": 1008,
+    "old_height_u": 8.25,
+    "new_height_u": 7.5,
+    "delta_height_u": -0.75
+  },
+  {
+    "id": "shelf_step",
+    "old_y_px": 1080,
+    "new_y_px": 1152,
+    "old_height_u": 6.75,
+    "new_height_u": 6.0,
+    "delta_height_u": -0.75
+  },
+  {
+    "id": "west_cove",
+    "old_y_px": 1368,
+    "new_y_px": 1296,
+    "old_height_u": 3.75,
+    "new_height_u": 4.5,
+    "delta_height_u": 0.75
+  },
+  {
+    "id": "arena",
+    "old_y_px": 1296,
+    "new_y_px": 1224,
+    "old_height_u": 4.5,
+    "new_height_u": 5.25,
+    "delta_height_u": 0.75
+  },
+  {
+    "id": "pharmacy",
+    "old_y_px": 1008,
+    "new_y_px": 1080,
+    "old_height_u": 7.5,
+    "new_height_u": 6.75,
+    "delta_height_u": -0.75
+  },
+  {
+    "id": "pharmacy_low",
+    "old_y_px": 1296,
+    "new_y_px": 1224,
+    "old_height_u": 4.5,
+    "new_height_u": 5.25,
+    "delta_height_u": 0.75
+  }
+]

@@ -1,0 +1,5843 @@
+{
+  "id": "thanh-truc-vien",
+  "status": "APPROVED_ARTWORK",
+  "layout_path": "art/maps/thanh-truc-vien/layout.json",
+  "asset_catalog": {
+    "woven_wall": {
+      "path": "art/maps/thanh-truc-vien/sprites/woven_wall.png",
+      "sha256": "a4d9dcfcfbbdbbb26fea4a05f177140bd14439dac7537fa3a707ffecee2e4796",
+      "size_px": [
+        72,
+        144
+      ],
+      "anchor_px": [
+        36,
+        144
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "hall_window": {
+      "path": "art/maps/thanh-truc-vien/sprites/hall_window.png",
+      "sha256": "800fb2094ba6c8a7e9347088127daa9356f24d922aa62525a3735abd3a2a265e",
+      "size_px": [
+        144,
+        108
+      ],
+      "anchor_px": [
+        72,
+        108
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "academy_door": {
+      "path": "art/maps/thanh-truc-vien/sprites/academy_door.png",
+      "sha256": "0b7a40fa92cfe56c412a3f80340203510d43439b653aebb5d7065e7bc72cb86c",
+      "size_px": [
+        144,
+        192
+      ],
+      "anchor_px": [
+        72,
+        192
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "stone_plinth": {
+      "path": "art/maps/thanh-truc-vien/sprites/stone_plinth.png",
+      "sha256": "93bd9acfc088ef154334ff3353a10ae4ac0c3fa35d7b1ce176bfb5387d2da217",
+      "size_px": [
+        72,
+        36
+      ],
+      "anchor_px": [
+        36,
+        36
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "gate_pier": {
+      "path": "art/maps/thanh-truc-vien/sprites/gate_pier.png",
+      "sha256": "942bb333c9ee7a6dfa46d66a13279dcc11bc7aa45075e4c4d07a3ee34ef67755",
+      "size_px": [
+        96,
+        252
+      ],
+      "anchor_px": [
+        48,
+        252
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "gate_crossbeam": {
+      "path": "art/maps/thanh-truc-vien/sprites/gate_crossbeam.png",
+      "sha256": "37863700d05bd92077dfbb685fd8b0f86d9ed9916609b5e80b41c00297106893",
+      "size_px": [
+        288,
+        60
+      ],
+      "anchor_px": [
+        144,
+        60
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "gate_plaque": {
+      "path": "art/maps/thanh-truc-vien/sprites/gate_plaque.png",
+      "sha256": "40e096519495301212d087f311dc345489db376e7503f7f1c2c7aad22678d863",
+      "size_px": [
+        288,
+        54
+      ],
+      "anchor_px": [
+        144,
+        54
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "class_plaque": {
+      "path": "art/maps/thanh-truc-vien/sprites/class_plaque.png",
+      "sha256": "c121f884c623762233e6d6578cd537c96f3c900fa207027dbb27bf26bdc442f3",
+      "size_px": [
+        360,
+        54
+      ],
+      "anchor_px": [
+        180,
+        54
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "training_plaque": {
+      "path": "art/maps/thanh-truc-vien/sprites/training_plaque.png",
+      "sha256": "314caf0ed11a6acdcf2c8fe296966cf63373c926d6f3618be490aff384d42449",
+      "size_px": [
+        288,
+        42
+      ],
+      "anchor_px": [
+        144,
+        42
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "supply_plaque": {
+      "path": "art/maps/thanh-truc-vien/sprites/supply_plaque.png",
+      "sha256": "84e343b3281b6581846d3f7a7ce16db5e0c021b1309ba552332d960eade2eb16",
+      "size_px": [
+        180,
+        42
+      ],
+      "anchor_px": [
+        90,
+        42
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "sword_plaque": {
+      "path": "art/maps/thanh-truc-vien/sprites/sword_plaque.png",
+      "sha256": "7bfe37b74d2ad1e2d6429d926594b61da0aa19a623154170af061d3693b2cc90",
+      "size_px": [
+        144,
+        36
+      ],
+      "anchor_px": [
+        72,
+        36
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "bow_plaque": {
+      "path": "art/maps/thanh-truc-vien/sprites/bow_plaque.png",
+      "sha256": "1c52c7724ae284bd7cb1b3fa23d1801309429bad8a9beca78c1a70f297f1f599",
+      "size_px": [
+        144,
+        36
+      ],
+      "anchor_px": [
+        72,
+        36
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "return_sign": {
+      "path": "art/maps/thanh-truc-vien/sprites/return_sign.png",
+      "sha256": "acc2351221fc02fd1609c031431c61c05de735bc9862c4f4c708938df78f2f1a",
+      "size_px": [
+        180,
+        72
+      ],
+      "anchor_px": [
+        90,
+        72
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "jade_banner": {
+      "path": "art/maps/thanh-truc-vien/sprites/jade_banner.png",
+      "sha256": "1bf525ca246da29edaf06c13b3fa1917e86d6a7f7f42ab573eb0646a0610132d",
+      "size_px": [
+        72,
+        216
+      ],
+      "anchor_px": [
+        36,
+        216
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "sword_rack": {
+      "path": "art/maps/thanh-truc-vien/sprites/sword_rack.png",
+      "sha256": "c478151b8c4073fe2e1bd35d70b4a4eacde2f8a100b6d47969cb6375538959c1",
+      "size_px": [
+        144,
+        144
+      ],
+      "anchor_px": [
+        72,
+        144
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "bow_rack": {
+      "path": "art/maps/thanh-truc-vien/sprites/bow_rack.png",
+      "sha256": "a2e3f0e8264747f975eaa08f85b9e32c71297675e1dfcb20e2b0405f3cbc93d2",
+      "size_px": [
+        144,
+        144
+      ],
+      "anchor_px": [
+        72,
+        144
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "supply_rack": {
+      "path": "art/maps/thanh-truc-vien/sprites/supply_rack.png",
+      "sha256": "319799a8b9a684c11897e87f63da1a9ae6a2696dfbe163fe958e5fb3492006d3",
+      "size_px": [
+        180,
+        144
+      ],
+      "anchor_px": [
+        90,
+        144
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "practice_drum": {
+      "path": "art/maps/thanh-truc-vien/sprites/practice_drum.png",
+      "sha256": "87ebcabbddb7a4aecf909254b473045d313d200e40c6433887f9a549ba49ae40",
+      "size_px": [
+        108,
+        108
+      ],
+      "anchor_px": [
+        54,
+        108
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "bamboo_thicket": {
+      "path": "art/maps/thanh-truc-vien/sprites/bamboo_thicket.png",
+      "sha256": "7e5c8c700711958b842acc15274853c9b79f279974528905588279e92c0b9c50",
+      "size_px": [
+        540,
+        864
+      ],
+      "anchor_px": [
+        270,
+        864
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "bamboo_back_thicket": {
+      "path": "art/maps/thanh-truc-vien/sprites/bamboo_back_thicket.png",
+      "sha256": "b268af492a4d6c92a96010f1964ba25bead7d54e94fad2727d28574f56ef2a00",
+      "size_px": [
+        540,
+        576
+      ],
+      "anchor_px": [
+        270,
+        576
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "hall_crest": {
+      "path": "art/maps/thanh-truc-vien/sprites/hall_crest.png",
+      "sha256": "1f42a6670bfd659b5930317465fbdc572f0c7aaf2541f76a70fa070cfe21c81c",
+      "size_px": [
+        216,
+        108
+      ],
+      "anchor_px": [
+        108,
+        108
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "academy_fence": {
+      "path": "art/maps/thanh-truc-vien/sprites/academy_fence.png",
+      "sha256": "36a3805358de8f0060cfbe7c9b49337f425e326c13863002c6145e2ceccd71d6",
+      "size_px": [
+        216,
+        108
+      ],
+      "anchor_px": [
+        108,
+        108
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "bamboo_low": {
+      "path": "art/maps/thanh-truc-vien/sprites/bamboo_low.png",
+      "sha256": "eaf2c70450f636fb75b45d2ecff1aa9669ff9066f576d866f84ab09afd773279",
+      "size_px": [
+        432,
+        432
+      ],
+      "anchor_px": [
+        216,
+        432
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "bamboo_dense": {
+      "path": "art/maps/thanh-truc-vien/sprites/bamboo_dense.png",
+      "sha256": "6bebdf05e5f6fb20f3ff161f5cef3e17f529fd1b6d0364d3489cdf8b2155d7a0",
+      "size_px": [
+        540,
+        576
+      ],
+      "anchor_px": [
+        270,
+        576
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "bamboo_mid": {
+      "path": "art/maps/thanh-truc-vien/sprites/bamboo_mid.png",
+      "sha256": "d89e0d75342d6f835f1cfbb33f3bcc89c9d4ed6a6e035bcf383254eb16d1e9cb",
+      "size_px": [
+        540,
+        864
+      ],
+      "anchor_px": [
+        270,
+        864
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "bamboo_far": {
+      "path": "art/maps/thanh-truc-vien/sprites/bamboo_far.png",
+      "sha256": "7a03f234ef0c8d67a87c880d697f8cae7ecbcce10700942aee9f54dbb9cd5f8d",
+      "size_px": [
+        540,
+        864
+      ],
+      "anchor_px": [
+        270,
+        864
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "academy_ridge_far": {
+      "path": "art/maps/thanh-truc-vien/sprites/academy_ridge_far.png",
+      "sha256": "333ada6e8831118180fa74773eb055f3cb10bd6f1c4b175de7333425dd91bc70",
+      "size_px": [
+        2016,
+        648
+      ],
+      "anchor_px": [
+        1008,
+        648
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "academy_ridge_mid": {
+      "path": "art/maps/thanh-truc-vien/sprites/academy_ridge_mid.png",
+      "sha256": "ea86082270ae6e517fabb0f2d5f76016ed02a35e72480e45b658fd32716d6d30",
+      "size_px": [
+        2016,
+        648
+      ],
+      "anchor_px": [
+        1008,
+        648
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "yard_notice": {
+      "path": "art/maps/thanh-truc-vien/sprites/yard_notice.png",
+      "sha256": "84f8e02632cc62213d932ebb20becb1236090235e025e93f1e0adecb68f28f23",
+      "size_px": [
+        216,
+        216
+      ],
+      "anchor_px": [
+        108,
+        216
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "training_weights": {
+      "path": "art/maps/thanh-truc-vien/sprites/training_weights.png",
+      "sha256": "6f23dc8a1f9863398e1f6cabf7c1bd5e26f9e153daf3816e65449c317d14204b",
+      "size_px": [
+        144,
+        84
+      ],
+      "anchor_px": [
+        72,
+        84
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "arrow_bundle": {
+      "path": "art/maps/thanh-truc-vien/sprites/arrow_bundle.png",
+      "sha256": "adb11a7bfe27b7210b268da5c5e951a583e075ec3c1c0c9f5f6b616a03808f21",
+      "size_px": [
+        108,
+        144
+      ],
+      "anchor_px": [
+        54,
+        144
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "bamboo_litter": {
+      "path": "art/maps/thanh-truc-vien/sprites/bamboo_litter.png",
+      "sha256": "5bcc8f5e0d8f37ee1003f2f635ca27f41655bef15f064ccc0e71c8a5334c465f",
+      "size_px": [
+        216,
+        54
+      ],
+      "anchor_px": [
+        108,
+        54
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "ledge_junction": {
+      "path": "art/maps/thanh-truc-vien/sprites/ledge_junction.png",
+      "sha256": "10f6e566a84b16b5c0cc8c9466c3e2d25c147742c9fc975b472fda0e631971f0",
+      "size_px": [
+        216,
+        180
+      ],
+      "anchor_px": [
+        108,
+        180
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "course_cap_left": {
+      "path": "art/maps/thanh-truc-vien/sprites/course_cap_left.png",
+      "sha256": "6ca5e3d41a32d6aee88a3582faa13a6c943ec8b63c2f7a7eba26d2b3571c81e8",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "course_cap_0": {
+      "path": "art/maps/thanh-truc-vien/sprites/course_cap_0.png",
+      "sha256": "2d9f37d36aef04fd6f32955bf0f2dc1370e5971c36a4b2cb35cb4366f252d0f2",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "course_cap_1": {
+      "path": "art/maps/thanh-truc-vien/sprites/course_cap_1.png",
+      "sha256": "f296b524de58d23c85ee70f496e14808be68e9c2ed64bf94698084abc0652037",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "course_cap_2": {
+      "path": "art/maps/thanh-truc-vien/sprites/course_cap_2.png",
+      "sha256": "ecdd6ceac1554138cab2725841a8ed00301ff275e13c9373cdc0472219af05f5",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "course_cap_right": {
+      "path": "art/maps/thanh-truc-vien/sprites/course_cap_right.png",
+      "sha256": "2db0a450e451c3803e05b35cff780f5b549b8d4a4705be2262c5f606e8ea0db3",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "hall_cap_left": {
+      "path": "art/maps/thanh-truc-vien/sprites/hall_cap_left.png",
+      "sha256": "8703f10b03fe4c26cf8078e7957dd65c0d3984df4df3833bd0b152076d98b58f",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "hall_cap_0": {
+      "path": "art/maps/thanh-truc-vien/sprites/hall_cap_0.png",
+      "sha256": "ee17b2de7ce8fc894af2cdc7a597fd3217960a0bc451fd9eacfdb80d7836ac63",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "hall_cap_1": {
+      "path": "art/maps/thanh-truc-vien/sprites/hall_cap_1.png",
+      "sha256": "f75b1e8af9adc5dd65a3d91473b321184dac4aa90b88cdee7f43aa41d98f9861",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "hall_cap_2": {
+      "path": "art/maps/thanh-truc-vien/sprites/hall_cap_2.png",
+      "sha256": "310b8009a624abf83c9fd3b5533a6e56948f7b249116ae1660aad27631e95aba",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "hall_cap_right": {
+      "path": "art/maps/thanh-truc-vien/sprites/hall_cap_right.png",
+      "sha256": "dc0aac2055c65f5a813c3c1bdd2e591c81ededcd9312d077817ccb53e987f5dd",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        36,
+        72
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "academy_column": {
+      "path": "art/maps/thanh-truc-vien/sprites/academy_column.png",
+      "sha256": "e3b63bf5fdf570b6824d0bcd14aae0f024b543d81fba0104c3a920e4edfd74d2",
+      "size_px": [
+        36,
+        168
+      ],
+      "anchor_px": [
+        18,
+        168
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "practice_bay": {
+      "path": "art/maps/thanh-truc-vien/sprites/practice_bay.png",
+      "sha256": "7f4c887ed074ede6f155269dcdfdb7cc3df7bfe088a90553fd039b2c9c99d996",
+      "size_px": [
+        216,
+        180
+      ],
+      "anchor_px": [
+        108,
+        180
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "equipment_shelf": {
+      "path": "art/maps/thanh-truc-vien/sprites/equipment_shelf.png",
+      "sha256": "a695e174b0e1e9649c5665ac0e1b9ce4d6bce5cc5ffd7574e56f649321a88412",
+      "size_px": [
+        216,
+        144
+      ],
+      "anchor_px": [
+        108,
+        144
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "academy_pennant": {
+      "path": "art/maps/thanh-truc-vien/sprites/academy_pennant.png",
+      "sha256": "c762a0ac14bf23219576d831069b46b7ae261f90226497a01818c771ae32fc36",
+      "size_px": [
+        108,
+        180
+      ],
+      "anchor_px": [
+        54,
+        180
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "practice_court": {
+      "path": "art/maps/thanh-truc-vien/sprites/practice_court.png",
+      "sha256": "62b941ebc67e27c157447159c00571688db8a40103efd81920a337f010187c66",
+      "size_px": [
+        432,
+        144
+      ],
+      "anchor_px": [
+        216,
+        144
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "court_flagstone": {
+      "path": "art/maps/thanh-truc-vien/sprites/court_flagstone.png",
+      "sha256": "6f06e705cb675fc3dddc63bee66279b6b7519198f067f3bc6e0c61140e4a86e9",
+      "size_px": [
+        144,
+        108
+      ],
+      "anchor_px": [
+        72,
+        108
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "step_cheek_left": {
+      "path": "art/maps/thanh-truc-vien/sprites/step_cheek_left.png",
+      "sha256": "ca3ae958d30bc88f131d2f1f84c8dde650595e701cf1d9b746428bcf86be34f5",
+      "size_px": [
+        144,
+        216
+      ],
+      "anchor_px": [
+        72,
+        216
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "step_cheek_right": {
+      "path": "art/maps/thanh-truc-vien/sprites/step_cheek_right.png",
+      "sha256": "d4a7fae7faeb887e45c97eb450728aec0775f09e6b21d1ba3ba7f2a2bc34a02b",
+      "size_px": [
+        144,
+        216
+      ],
+      "anchor_px": [
+        72,
+        216
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "earth_shelf_0": {
+      "path": "art/maps/thanh-truc-vien/sprites/earth_shelf_0.png",
+      "sha256": "76aa14aa40df7239b0021ddc2857438ecabe77b8b1add111cea258f99c7b0e6d",
+      "size_px": [
+        648,
+        180
+      ],
+      "anchor_px": [
+        324,
+        180
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "earth_shelf_1": {
+      "path": "art/maps/thanh-truc-vien/sprites/earth_shelf_1.png",
+      "sha256": "260b2ba2b9136baa890f2b559fffbfee83cb0062cd77961a898ae3400b38a889",
+      "size_px": [
+        648,
+        180
+      ],
+      "anchor_px": [
+        324,
+        180
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "bamboo_open": {
+      "path": "art/maps/thanh-truc-vien/sprites/bamboo_open.png",
+      "sha256": "a29d4669e92eb77781934bd623a21dd15b312af63966443195bcd4ad31709d50",
+      "size_px": [
+        540,
+        756
+      ],
+      "anchor_px": [
+        270,
+        756
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "movement_sign": {
+      "path": "art/maps/thanh-truc-vien/sprites/movement_sign.png",
+      "sha256": "5031ef8a7768e2973f1266c742870dd1cc2482e959618b49cefafd482d020818",
+      "size_px": [
+        180,
+        144
+      ],
+      "anchor_px": [
+        90,
+        144
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "lower_return_sign": {
+      "path": "art/maps/thanh-truc-vien/sprites/lower_return_sign.png",
+      "sha256": "829d374b31dc322bb1f1911c46375480402664f63fd099754ed80506ac36c2c2",
+      "size_px": [
+        180,
+        144
+      ],
+      "anchor_px": [
+        90,
+        144
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "hall_return_sign": {
+      "path": "art/maps/thanh-truc-vien/sprites/hall_return_sign.png",
+      "sha256": "9393ebf9f6c6e0dfcc7c6cc5fc85bbfc9bfe61edb04ab94ade23435824516f3e",
+      "size_px": [
+        180,
+        144
+      ],
+      "anchor_px": [
+        90,
+        144
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "yard_identity_plaque": {
+      "path": "art/maps/thanh-truc-vien/sprites/yard_identity_plaque.png",
+      "sha256": "d19d5b31461bcbda1b63e1f89673b47dbcb80506787a4d1799ba0df6d612c4f2",
+      "size_px": [
+        288,
+        54
+      ],
+      "anchor_px": [
+        144,
+        54
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    },
+    "roof_left": {
+      "size_px": [
+        72,
+        96
+      ],
+      "anchor_px": [
+        36,
+        96
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "pharmacy",
+        "warehouse",
+        "forge"
+      ],
+      "bbox_px": [
+        0,
+        6,
+        72,
+        96
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/roof_left.png",
+      "sha256": "f191c6856b2c2cf4b2374e5e3bd410af7b24a4272205863ff96a891b6096edc4"
+    },
+    "roof_middle": {
+      "size_px": [
+        72,
+        96
+      ],
+      "anchor_px": [
+        36,
+        96
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "pharmacy",
+        "warehouse",
+        "forge"
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        93
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/roof_middle.png",
+      "sha256": "1dc1866a5dd88f07f6274e911b0ffd4b0d80cd2b05e7c00193a44b318a2266d2"
+    },
+    "roof_right": {
+      "size_px": [
+        72,
+        96
+      ],
+      "anchor_px": [
+        36,
+        96
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "pharmacy",
+        "warehouse",
+        "forge"
+      ],
+      "bbox_px": [
+        0,
+        6,
+        72,
+        96
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/roof_right.png",
+      "sha256": "459f198670e0b9452dfb2b06a9fd413b4ad2f6f00760db9e6cc455586859c7a6"
+    },
+    "timber_pillar": {
+      "size_px": [
+        18,
+        168
+      ],
+      "anchor_px": [
+        9,
+        168
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "pharmacy",
+        "warehouse"
+      ],
+      "bbox_px": [
+        0,
+        0,
+        18,
+        168
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/timber_pillar.png",
+      "sha256": "b471fc80c6f455ac3d0b8f576974659f287257224e5c7a84ebbe1c8046d47ecd"
+    },
+    "timber_beam": {
+      "size_px": [
+        72,
+        18
+      ],
+      "anchor_px": [
+        36,
+        18
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "pharmacy",
+        "warehouse"
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        18
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/timber_beam.png",
+      "sha256": "66431f32880329203fe0f375fb131df4020c564ead52c12d940ce964bdb29622"
+    },
+    "porch_bracket": {
+      "size_px": [
+        72,
+        60
+      ],
+      "anchor_px": [
+        36,
+        60
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "pharmacy",
+        "warehouse",
+        "forge"
+      ],
+      "bbox_px": [
+        3,
+        0,
+        69,
+        60
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/porch_bracket.png",
+      "sha256": "a0f99ffbeaf848872615c64d79e41865fe5a41c3bf52d65722d1084918b43243"
+    },
+    "eave_shadow": {
+      "size_px": [
+        72,
+        30
+      ],
+      "anchor_px": [
+        36,
+        30
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "back_architecture_or_prop",
+      "assemblies": [
+        "pharmacy",
+        "warehouse",
+        "forge"
+      ],
+      "bbox_px": [
+        0,
+        0,
+        72,
+        30
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/eave_shadow.png",
+      "sha256": "34c3a5848ee1f4f5cbbdb68e965d99605ae0d43b4934a3f4ffb2ecf42b38998d"
+    },
+    "earth_roots": {
+      "size_px": [
+        360,
+        216
+      ],
+      "anchor_px": [
+        180,
+        216
+      ],
+      "anchor_note": "bottom-center module default; actual assembly/local placements override explicitly",
+      "layer": "terrain_decals_clipped",
+      "assemblies": [],
+      "bbox_px": [
+        48,
+        0,
+        300,
+        201
+      ],
+      "collision": "none authored; visual only",
+      "path": "art/maps/van-khe-thon/sprites/earth_roots.png",
+      "sha256": "6ad2a510331192963995b696ace65603a4aeca5e0819048ec76be8f705729d57"
+    },
+    "lower_body_0": {
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "earth_visual_before_actor",
+      "collision": "none; reuse approved surface/collision data",
+      "path": "art/maps/van-khe-thon/sprites/terrain/lower_body_0.png",
+      "sha256": "b2c9204ca674d07ab04414ac1af35bc74579b7e2e7d44c0c270751654f7a0e34"
+    },
+    "lower_body_1": {
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "earth_visual_before_actor",
+      "collision": "none; reuse approved surface/collision data",
+      "path": "art/maps/van-khe-thon/sprites/terrain/lower_body_1.png",
+      "sha256": "95b37c351033e3deb20d46989ce03addfa0c1b5d8f2b42a63bf11af2fb2643cd"
+    },
+    "lower_body_2": {
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "earth_visual_before_actor",
+      "collision": "none; reuse approved surface/collision data",
+      "path": "art/maps/van-khe-thon/sprites/terrain/lower_body_2.png",
+      "sha256": "25618eb63419563b47ae4fbd6daa628536ca88fa1efea0da9bed5b355e4cb787"
+    },
+    "strata_wide_0": {
+      "size_px": [
+        648,
+        180
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decal_clipped_before_actor",
+      "collision": "none; reuse approved surface/collision data",
+      "path": "art/maps/van-khe-thon/sprites/terrain/strata_wide_0.png",
+      "sha256": "04312c7003f60f68897d94c3c9d2497f00f90b3fe3e82d7e0f7a8dc14487431a"
+    },
+    "strata_wide_1": {
+      "size_px": [
+        648,
+        180
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decal_clipped_before_actor",
+      "collision": "none; reuse approved surface/collision data",
+      "path": "art/maps/van-khe-thon/sprites/terrain/strata_wide_1.png",
+      "sha256": "dbb51a17ac185db636a487a79fab77da4b14b57779c5d3e02fd0c08531c53ef5"
+    },
+    "rock_footing": {
+      "size_px": [
+        216,
+        144
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decal_clipped_before_actor",
+      "collision": "none; reuse approved surface/collision data",
+      "path": "art/maps/van-khe-thon/sprites/terrain/rock_footing.png",
+      "sha256": "9304e940dbe3ccc2e940fa338f7b7f2473de5f372c600893c9cdfa755389ff28"
+    },
+    "soil_scree": {
+      "size_px": [
+        288,
+        108
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "terrain_decal_clipped_before_actor",
+      "collision": "none; reuse approved surface/collision data",
+      "path": "art/maps/van-khe-thon/sprites/terrain/soil_scree.png",
+      "sha256": "e174dc93c1be13e38afc9831bfa087187758f44956fc66cbd84b2e650b47b227"
+    },
+    "wood_post_repeat": {
+      "path": "art/maps/forest-kit-01/tiles/wood_post_repeat.png",
+      "sha256": "172b63ae305c76cbfff985ede1f287da3c56808a11cdb39ca9075449f93aaf24",
+      "size_px": [
+        72,
+        72
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "architecture_back",
+      "collision": "none; proposal primitives are authored separately"
+    }
+  },
+  "assemblies": {
+    "class_hall": {
+      "size_px": [
+        1008,
+        576
+      ],
+      "anchor_px": [
+        504,
+        576
+      ],
+      "parts": [
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            144,
+            96
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            216,
+            96
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            288,
+            96
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            360,
+            96
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            432,
+            96
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            504,
+            96
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            576,
+            96
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            648,
+            96
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            720,
+            96
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            792,
+            96
+          ]
+        },
+        {
+          "asset": "hall_window",
+          "xy_px": [
+            216,
+            108
+          ]
+        },
+        {
+          "asset": "hall_window",
+          "xy_px": [
+            432,
+            108
+          ]
+        },
+        {
+          "asset": "hall_window",
+          "xy_px": [
+            648,
+            108
+          ]
+        },
+        {
+          "asset": "roof_left",
+          "xy_px": [
+            144,
+            0
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            216,
+            0
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            288,
+            0
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            360,
+            0
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            432,
+            0
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            504,
+            0
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            576,
+            0
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            648,
+            0
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            720,
+            0
+          ]
+        },
+        {
+          "asset": "roof_right",
+          "xy_px": [
+            792,
+            0
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            144,
+            75
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            216,
+            75
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            288,
+            75
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            360,
+            75
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            432,
+            75
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            504,
+            75
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            576,
+            75
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            648,
+            75
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            720,
+            75
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            792,
+            75
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            36,
+            294
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            144
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            36,
+            438
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            102
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            108,
+            294
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            144
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            108,
+            438
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            102
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            180,
+            294
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            144
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            180,
+            438
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            102
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            252,
+            294
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            144
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            252,
+            438
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            102
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            324,
+            294
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            144
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            324,
+            438
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            102
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            396,
+            294
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            144
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            396,
+            438
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            102
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            468,
+            294
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            144
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            468,
+            438
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            102
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            540,
+            294
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            144
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            540,
+            438
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            102
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            612,
+            294
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            144
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            612,
+            438
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            102
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            684,
+            294
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            144
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            684,
+            438
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            102
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            756,
+            294
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            144
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            756,
+            438
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            102
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            828,
+            294
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            144
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            828,
+            438
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            102
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            900,
+            294
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            144
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            900,
+            438
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            102
+          ]
+        },
+        {
+          "asset": "hall_window",
+          "xy_px": [
+            72,
+            330
+          ]
+        },
+        {
+          "asset": "hall_window",
+          "xy_px": [
+            288,
+            330
+          ]
+        },
+        {
+          "asset": "hall_window",
+          "xy_px": [
+            504,
+            330
+          ]
+        },
+        {
+          "asset": "hall_window",
+          "xy_px": [
+            720,
+            330
+          ]
+        },
+        {
+          "asset": "academy_column",
+          "xy_px": [
+            36,
+            294
+          ],
+          "crop_px": [
+            0,
+            0,
+            36,
+            168
+          ]
+        },
+        {
+          "asset": "academy_column",
+          "xy_px": [
+            36,
+            462
+          ],
+          "crop_px": [
+            0,
+            0,
+            36,
+            78
+          ]
+        },
+        {
+          "asset": "academy_column",
+          "xy_px": [
+            954,
+            294
+          ],
+          "crop_px": [
+            0,
+            0,
+            36,
+            168
+          ]
+        },
+        {
+          "asset": "academy_column",
+          "xy_px": [
+            954,
+            462
+          ],
+          "crop_px": [
+            0,
+            0,
+            36,
+            78
+          ]
+        },
+        {
+          "asset": "stone_plinth",
+          "xy_px": [
+            0,
+            540
+          ]
+        },
+        {
+          "asset": "stone_plinth",
+          "xy_px": [
+            72,
+            540
+          ]
+        },
+        {
+          "asset": "stone_plinth",
+          "xy_px": [
+            144,
+            540
+          ]
+        },
+        {
+          "asset": "stone_plinth",
+          "xy_px": [
+            216,
+            540
+          ]
+        },
+        {
+          "asset": "stone_plinth",
+          "xy_px": [
+            288,
+            540
+          ]
+        },
+        {
+          "asset": "stone_plinth",
+          "xy_px": [
+            360,
+            540
+          ]
+        },
+        {
+          "asset": "stone_plinth",
+          "xy_px": [
+            432,
+            540
+          ]
+        },
+        {
+          "asset": "stone_plinth",
+          "xy_px": [
+            504,
+            540
+          ]
+        },
+        {
+          "asset": "stone_plinth",
+          "xy_px": [
+            576,
+            540
+          ]
+        },
+        {
+          "asset": "stone_plinth",
+          "xy_px": [
+            648,
+            540
+          ]
+        },
+        {
+          "asset": "stone_plinth",
+          "xy_px": [
+            720,
+            540
+          ]
+        },
+        {
+          "asset": "stone_plinth",
+          "xy_px": [
+            792,
+            540
+          ]
+        },
+        {
+          "asset": "stone_plinth",
+          "xy_px": [
+            864,
+            540
+          ]
+        },
+        {
+          "asset": "stone_plinth",
+          "xy_px": [
+            936,
+            540
+          ]
+        },
+        {
+          "asset": "roof_left",
+          "xy_px": [
+            0,
+            210
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            72,
+            210
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            144,
+            210
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            216,
+            210
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            288,
+            210
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            360,
+            210
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            432,
+            210
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            504,
+            210
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            576,
+            210
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            648,
+            210
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            720,
+            210
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            792,
+            210
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            864,
+            210
+          ]
+        },
+        {
+          "asset": "roof_right",
+          "xy_px": [
+            936,
+            210
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            0,
+            285
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            72,
+            285
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            144,
+            285
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            216,
+            285
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            288,
+            285
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            360,
+            285
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            432,
+            285
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            504,
+            285
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            576,
+            285
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            648,
+            285
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            720,
+            285
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            792,
+            285
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            864,
+            285
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            936,
+            285
+          ]
+        },
+        {
+          "asset": "academy_door",
+          "xy_px": [
+            432,
+            348
+          ]
+        },
+        {
+          "asset": "hall_crest",
+          "xy_px": [
+            396,
+            0
+          ]
+        },
+        {
+          "asset": "jade_banner",
+          "xy_px": [
+            18,
+            324
+          ]
+        },
+        {
+          "asset": "jade_banner",
+          "xy_px": [
+            918,
+            324
+          ]
+        },
+        {
+          "asset": "academy_column",
+          "xy_px": [
+            108,
+            306
+          ],
+          "crop_px": [
+            0,
+            0,
+            36,
+            168
+          ]
+        },
+        {
+          "asset": "academy_column",
+          "xy_px": [
+            108,
+            474
+          ],
+          "crop_px": [
+            0,
+            0,
+            36,
+            66
+          ]
+        },
+        {
+          "asset": "porch_bracket",
+          "xy_px": [
+            90,
+            312
+          ]
+        },
+        {
+          "asset": "academy_column",
+          "xy_px": [
+            324,
+            306
+          ],
+          "crop_px": [
+            0,
+            0,
+            36,
+            168
+          ]
+        },
+        {
+          "asset": "academy_column",
+          "xy_px": [
+            324,
+            474
+          ],
+          "crop_px": [
+            0,
+            0,
+            36,
+            66
+          ]
+        },
+        {
+          "asset": "porch_bracket",
+          "xy_px": [
+            306,
+            312
+          ]
+        },
+        {
+          "asset": "academy_column",
+          "xy_px": [
+            666,
+            306
+          ],
+          "crop_px": [
+            0,
+            0,
+            36,
+            168
+          ]
+        },
+        {
+          "asset": "academy_column",
+          "xy_px": [
+            666,
+            474
+          ],
+          "crop_px": [
+            0,
+            0,
+            36,
+            66
+          ]
+        },
+        {
+          "asset": "porch_bracket",
+          "xy_px": [
+            648,
+            312
+          ]
+        },
+        {
+          "asset": "academy_column",
+          "xy_px": [
+            882,
+            306
+          ],
+          "crop_px": [
+            0,
+            0,
+            36,
+            168
+          ]
+        },
+        {
+          "asset": "academy_column",
+          "xy_px": [
+            882,
+            474
+          ],
+          "crop_px": [
+            0,
+            0,
+            36,
+            66
+          ]
+        },
+        {
+          "asset": "porch_bracket",
+          "xy_px": [
+            864,
+            312
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            36,
+            306
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            18
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            108,
+            306
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            18
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            180,
+            306
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            18
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            252,
+            306
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            18
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            324,
+            306
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            18
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            396,
+            306
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            18
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            468,
+            306
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            18
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            540,
+            306
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            18
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            612,
+            306
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            18
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            684,
+            306
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            18
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            756,
+            306
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            18
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            828,
+            306
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            18
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            900,
+            306
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            18
+          ]
+        },
+        {
+          "asset": "class_plaque",
+          "xy_px": [
+            324,
+            276
+          ]
+        }
+      ],
+      "collision": "none; ground below owns support"
+    },
+    "training_pavilion": {
+      "size_px": [
+        1008,
+        360
+      ],
+      "anchor_px": [
+        504,
+        360
+      ],
+      "parts": [
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            36,
+            84
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            144
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            36,
+            228
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            96
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            108,
+            84
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            144
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            108,
+            228
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            96
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            180,
+            84
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            144
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            180,
+            228
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            96
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            252,
+            84
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            144
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            252,
+            228
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            96
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            324,
+            84
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            144
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            324,
+            228
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            96
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            396,
+            84
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            144
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            396,
+            228
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            96
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            468,
+            84
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            144
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            468,
+            228
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            96
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            540,
+            84
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            144
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            540,
+            228
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            96
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            612,
+            84
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            144
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            612,
+            228
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            96
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            684,
+            84
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            144
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            684,
+            228
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            96
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            756,
+            84
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            144
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            756,
+            228
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            96
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            828,
+            84
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            144
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            828,
+            228
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            96
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            900,
+            84
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            144
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            900,
+            228
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            96
+          ]
+        },
+        {
+          "asset": "hall_window",
+          "xy_px": [
+            72,
+            120
+          ]
+        },
+        {
+          "asset": "hall_window",
+          "xy_px": [
+            288,
+            120
+          ]
+        },
+        {
+          "asset": "hall_window",
+          "xy_px": [
+            504,
+            120
+          ]
+        },
+        {
+          "asset": "hall_window",
+          "xy_px": [
+            720,
+            120
+          ]
+        },
+        {
+          "asset": "practice_bay",
+          "xy_px": [
+            72,
+            144
+          ]
+        },
+        {
+          "asset": "practice_bay",
+          "xy_px": [
+            396,
+            144
+          ]
+        },
+        {
+          "asset": "practice_bay",
+          "xy_px": [
+            720,
+            144
+          ]
+        },
+        {
+          "asset": "timber_pillar",
+          "xy_px": [
+            36,
+            84
+          ],
+          "crop_px": [
+            0,
+            0,
+            18,
+            168
+          ]
+        },
+        {
+          "asset": "timber_pillar",
+          "xy_px": [
+            36,
+            252
+          ],
+          "crop_px": [
+            0,
+            0,
+            18,
+            72
+          ]
+        },
+        {
+          "asset": "timber_pillar",
+          "xy_px": [
+            954,
+            84
+          ],
+          "crop_px": [
+            0,
+            0,
+            18,
+            168
+          ]
+        },
+        {
+          "asset": "timber_pillar",
+          "xy_px": [
+            954,
+            252
+          ],
+          "crop_px": [
+            0,
+            0,
+            18,
+            72
+          ]
+        },
+        {
+          "asset": "stone_plinth",
+          "xy_px": [
+            0,
+            324
+          ]
+        },
+        {
+          "asset": "stone_plinth",
+          "xy_px": [
+            72,
+            324
+          ]
+        },
+        {
+          "asset": "stone_plinth",
+          "xy_px": [
+            144,
+            324
+          ]
+        },
+        {
+          "asset": "stone_plinth",
+          "xy_px": [
+            216,
+            324
+          ]
+        },
+        {
+          "asset": "stone_plinth",
+          "xy_px": [
+            288,
+            324
+          ]
+        },
+        {
+          "asset": "stone_plinth",
+          "xy_px": [
+            360,
+            324
+          ]
+        },
+        {
+          "asset": "stone_plinth",
+          "xy_px": [
+            432,
+            324
+          ]
+        },
+        {
+          "asset": "stone_plinth",
+          "xy_px": [
+            504,
+            324
+          ]
+        },
+        {
+          "asset": "stone_plinth",
+          "xy_px": [
+            576,
+            324
+          ]
+        },
+        {
+          "asset": "stone_plinth",
+          "xy_px": [
+            648,
+            324
+          ]
+        },
+        {
+          "asset": "stone_plinth",
+          "xy_px": [
+            720,
+            324
+          ]
+        },
+        {
+          "asset": "stone_plinth",
+          "xy_px": [
+            792,
+            324
+          ]
+        },
+        {
+          "asset": "stone_plinth",
+          "xy_px": [
+            864,
+            324
+          ]
+        },
+        {
+          "asset": "stone_plinth",
+          "xy_px": [
+            936,
+            324
+          ]
+        },
+        {
+          "asset": "roof_left",
+          "xy_px": [
+            0,
+            0
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            72,
+            0
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            144,
+            0
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            216,
+            0
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            288,
+            0
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            360,
+            0
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            432,
+            0
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            504,
+            0
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            576,
+            0
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            648,
+            0
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            720,
+            0
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            792,
+            0
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            864,
+            0
+          ]
+        },
+        {
+          "asset": "roof_right",
+          "xy_px": [
+            936,
+            0
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            0,
+            75
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            72,
+            75
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            144,
+            75
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            216,
+            75
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            288,
+            75
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            360,
+            75
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            432,
+            75
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            504,
+            75
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            576,
+            75
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            648,
+            75
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            720,
+            75
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            792,
+            75
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            864,
+            75
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            936,
+            75
+          ]
+        },
+        {
+          "asset": "timber_pillar",
+          "xy_px": [
+            72,
+            96
+          ],
+          "crop_px": [
+            0,
+            0,
+            18,
+            168
+          ]
+        },
+        {
+          "asset": "timber_pillar",
+          "xy_px": [
+            72,
+            264
+          ],
+          "crop_px": [
+            0,
+            0,
+            18,
+            60
+          ]
+        },
+        {
+          "asset": "porch_bracket",
+          "xy_px": [
+            54,
+            102
+          ]
+        },
+        {
+          "asset": "timber_pillar",
+          "xy_px": [
+            918,
+            96
+          ],
+          "crop_px": [
+            0,
+            0,
+            18,
+            168
+          ]
+        },
+        {
+          "asset": "timber_pillar",
+          "xy_px": [
+            918,
+            264
+          ],
+          "crop_px": [
+            0,
+            0,
+            18,
+            60
+          ]
+        },
+        {
+          "asset": "porch_bracket",
+          "xy_px": [
+            900,
+            102
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            36,
+            96
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            18
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            108,
+            96
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            18
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            180,
+            96
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            18
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            252,
+            96
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            18
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            324,
+            96
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            18
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            396,
+            96
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            18
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            468,
+            96
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            18
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            540,
+            96
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            18
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            612,
+            96
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            18
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            684,
+            96
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            18
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            756,
+            96
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            18
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            828,
+            96
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            18
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            900,
+            96
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            18
+          ]
+        },
+        {
+          "asset": "training_plaque",
+          "xy_px": [
+            360,
+            90
+          ]
+        },
+        {
+          "asset": "yard_identity_plaque",
+          "xy_px": [
+            360,
+            90
+          ]
+        }
+      ],
+      "collision": "none; ground below owns support"
+    },
+    "supply_shelter": {
+      "size_px": [
+        432,
+        324
+      ],
+      "anchor_px": [
+        216,
+        324
+      ],
+      "parts": [
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            36,
+            84
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            144
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            36,
+            228
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            60
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            108,
+            84
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            144
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            108,
+            228
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            60
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            180,
+            84
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            144
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            180,
+            228
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            60
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            252,
+            84
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            144
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            252,
+            228
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            60
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            324,
+            84
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            144
+          ]
+        },
+        {
+          "asset": "woven_wall",
+          "xy_px": [
+            324,
+            228
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            60
+          ]
+        },
+        {
+          "asset": "hall_window",
+          "xy_px": [
+            72,
+            120
+          ]
+        },
+        {
+          "asset": "timber_pillar",
+          "xy_px": [
+            36,
+            84
+          ],
+          "crop_px": [
+            0,
+            0,
+            18,
+            168
+          ]
+        },
+        {
+          "asset": "timber_pillar",
+          "xy_px": [
+            36,
+            252
+          ],
+          "crop_px": [
+            0,
+            0,
+            18,
+            36
+          ]
+        },
+        {
+          "asset": "timber_pillar",
+          "xy_px": [
+            378,
+            84
+          ],
+          "crop_px": [
+            0,
+            0,
+            18,
+            168
+          ]
+        },
+        {
+          "asset": "timber_pillar",
+          "xy_px": [
+            378,
+            252
+          ],
+          "crop_px": [
+            0,
+            0,
+            18,
+            36
+          ]
+        },
+        {
+          "asset": "stone_plinth",
+          "xy_px": [
+            0,
+            288
+          ]
+        },
+        {
+          "asset": "stone_plinth",
+          "xy_px": [
+            72,
+            288
+          ]
+        },
+        {
+          "asset": "stone_plinth",
+          "xy_px": [
+            144,
+            288
+          ]
+        },
+        {
+          "asset": "stone_plinth",
+          "xy_px": [
+            216,
+            288
+          ]
+        },
+        {
+          "asset": "stone_plinth",
+          "xy_px": [
+            288,
+            288
+          ]
+        },
+        {
+          "asset": "stone_plinth",
+          "xy_px": [
+            360,
+            288
+          ]
+        },
+        {
+          "asset": "roof_left",
+          "xy_px": [
+            0,
+            0
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            72,
+            0
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            144,
+            0
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            216,
+            0
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            288,
+            0
+          ]
+        },
+        {
+          "asset": "roof_right",
+          "xy_px": [
+            360,
+            0
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            0,
+            75
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            72,
+            75
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            144,
+            75
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            216,
+            75
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            288,
+            75
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            360,
+            75
+          ]
+        },
+        {
+          "asset": "timber_pillar",
+          "xy_px": [
+            72,
+            96
+          ],
+          "crop_px": [
+            0,
+            0,
+            18,
+            168
+          ]
+        },
+        {
+          "asset": "timber_pillar",
+          "xy_px": [
+            72,
+            264
+          ],
+          "crop_px": [
+            0,
+            0,
+            18,
+            24
+          ]
+        },
+        {
+          "asset": "porch_bracket",
+          "xy_px": [
+            54,
+            102
+          ]
+        },
+        {
+          "asset": "timber_pillar",
+          "xy_px": [
+            342,
+            96
+          ],
+          "crop_px": [
+            0,
+            0,
+            18,
+            168
+          ]
+        },
+        {
+          "asset": "timber_pillar",
+          "xy_px": [
+            342,
+            264
+          ],
+          "crop_px": [
+            0,
+            0,
+            18,
+            24
+          ]
+        },
+        {
+          "asset": "porch_bracket",
+          "xy_px": [
+            324,
+            102
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            36,
+            96
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            18
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            108,
+            96
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            18
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            180,
+            96
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            18
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            252,
+            96
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            18
+          ]
+        },
+        {
+          "asset": "timber_beam",
+          "xy_px": [
+            324,
+            96
+          ],
+          "crop_px": [
+            0,
+            0,
+            72,
+            18
+          ]
+        },
+        {
+          "asset": "supply_plaque",
+          "xy_px": [
+            126,
+            96
+          ]
+        }
+      ],
+      "collision": "none; ground below owns support"
+    },
+    "entrance_gate": {
+      "size_px": [
+        576,
+        432
+      ],
+      "anchor_px": [
+        288,
+        432
+      ],
+      "parts": [
+        {
+          "asset": "roof_left",
+          "xy_px": [
+            0,
+            72
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            72,
+            72
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            144,
+            72
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            216,
+            72
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            288,
+            72
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            360,
+            72
+          ]
+        },
+        {
+          "asset": "roof_middle",
+          "xy_px": [
+            432,
+            72
+          ]
+        },
+        {
+          "asset": "roof_right",
+          "xy_px": [
+            504,
+            72
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            0,
+            147
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            72,
+            147
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            144,
+            147
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            216,
+            147
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            288,
+            147
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            360,
+            147
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            432,
+            147
+          ]
+        },
+        {
+          "asset": "eave_shadow",
+          "xy_px": [
+            504,
+            147
+          ]
+        },
+        {
+          "asset": "gate_crossbeam",
+          "xy_px": [
+            0,
+            150
+          ]
+        },
+        {
+          "asset": "gate_crossbeam",
+          "xy_px": [
+            288,
+            150
+          ]
+        },
+        {
+          "asset": "gate_pier",
+          "xy_px": [
+            12,
+            180
+          ]
+        },
+        {
+          "asset": "gate_pier",
+          "xy_px": [
+            468,
+            180
+          ]
+        },
+        {
+          "asset": "gate_plaque",
+          "xy_px": [
+            144,
+            180
+          ]
+        },
+        {
+          "asset": "hall_crest",
+          "xy_px": [
+            180,
+            0
+          ]
+        }
+      ],
+      "collision": "none; ground owns support"
+    }
+  },
+  "placements": [
+    {
+      "id": "class_hall",
+      "root_px": [
+        5112,
+        1152
+      ],
+      "layer": "architecture_back",
+      "assembly": "class_hall"
+    },
+    {
+      "id": "training_pavilion",
+      "root_px": [
+        3168,
+        1440
+      ],
+      "layer": "architecture_back",
+      "assembly": "training_pavilion"
+    },
+    {
+      "id": "supply_shelter",
+      "root_px": [
+        1224,
+        1224
+      ],
+      "layer": "architecture_back",
+      "assembly": "supply_shelter"
+    },
+    {
+      "id": "entrance_gate",
+      "root_px": [
+        6480,
+        1224
+      ],
+      "layer": "architecture_back",
+      "assembly": "entrance_gate"
+    },
+    {
+      "id": "sword_rack",
+      "root_px": [
+        4680,
+        1152
+      ],
+      "layer": "props_back",
+      "asset": "sword_rack",
+      "anchor_px": [
+        72,
+        144
+      ]
+    },
+    {
+      "id": "sword_sign",
+      "root_px": [
+        4680,
+        996
+      ],
+      "layer": "props_back",
+      "asset": "sword_plaque",
+      "anchor_px": [
+        72,
+        36
+      ]
+    },
+    {
+      "id": "bow_rack",
+      "root_px": [
+        5544,
+        1152
+      ],
+      "layer": "props_back",
+      "asset": "bow_rack",
+      "anchor_px": [
+        72,
+        144
+      ]
+    },
+    {
+      "id": "bow_sign",
+      "root_px": [
+        5544,
+        996
+      ],
+      "layer": "props_back",
+      "asset": "bow_plaque",
+      "anchor_px": [
+        72,
+        36
+      ]
+    },
+    {
+      "id": "q2_supply",
+      "root_px": [
+        1188,
+        1224
+      ],
+      "layer": "props_back",
+      "asset": "supply_rack",
+      "anchor_px": [
+        90,
+        144
+      ]
+    },
+    {
+      "id": "yard_drum",
+      "root_px": [
+        2628,
+        1440
+      ],
+      "layer": "props_back",
+      "asset": "practice_drum",
+      "anchor_px": [
+        54,
+        108
+      ]
+    },
+    {
+      "id": "flag_0",
+      "root_px": [
+        2448,
+        1440
+      ],
+      "layer": "props_back",
+      "asset": "jade_banner",
+      "anchor_px": [
+        36,
+        216
+      ]
+    },
+    {
+      "id": "flag_1",
+      "root_px": [
+        4230,
+        1440
+      ],
+      "layer": "props_back",
+      "asset": "jade_banner",
+      "anchor_px": [
+        36,
+        216
+      ]
+    },
+    {
+      "id": "flag_2",
+      "root_px": [
+        4392,
+        1296
+      ],
+      "layer": "props_back",
+      "asset": "jade_banner",
+      "anchor_px": [
+        36,
+        216
+      ]
+    },
+    {
+      "id": "flag_3",
+      "root_px": [
+        5976,
+        1224
+      ],
+      "layer": "props_back",
+      "asset": "jade_banner",
+      "anchor_px": [
+        36,
+        216
+      ]
+    },
+    {
+      "id": "flag_4",
+      "root_px": [
+        6228,
+        1224
+      ],
+      "layer": "props_back",
+      "asset": "jade_banner",
+      "anchor_px": [
+        36,
+        216
+      ]
+    },
+    {
+      "id": "fence_0",
+      "root_px": [
+        2520,
+        1440
+      ],
+      "layer": "props_back",
+      "asset": "academy_fence",
+      "anchor_px": [
+        108,
+        108
+      ]
+    },
+    {
+      "id": "fence_1",
+      "root_px": [
+        4074,
+        1440
+      ],
+      "layer": "props_back",
+      "asset": "academy_fence",
+      "anchor_px": [
+        108,
+        108
+      ]
+    },
+    {
+      "id": "fence_2",
+      "root_px": [
+        6048,
+        1224
+      ],
+      "layer": "props_back",
+      "asset": "academy_fence",
+      "anchor_px": [
+        108,
+        108
+      ]
+    },
+    {
+      "id": "fence_3",
+      "root_px": [
+        0,
+        1440
+      ],
+      "layer": "props_back",
+      "asset": "academy_fence",
+      "anchor_px": [
+        108,
+        108
+      ]
+    },
+    {
+      "id": "fence_4",
+      "root_px": [
+        504,
+        1512
+      ],
+      "layer": "props_back",
+      "asset": "academy_fence",
+      "anchor_px": [
+        108,
+        108
+      ]
+    },
+    {
+      "id": "wood_post_1656_954",
+      "asset": "wood_post_repeat",
+      "root_px": [
+        1656,
+        1098
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "structure_back"
+    },
+    {
+      "id": "wood_post_1656_1026",
+      "asset": "wood_post_repeat",
+      "root_px": [
+        1656,
+        1170
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "structure_back"
+    },
+    {
+      "id": "wood_post_1656_1098",
+      "asset": "wood_post_repeat",
+      "root_px": [
+        1656,
+        1242
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "structure_back"
+    },
+    {
+      "id": "wood_post_1800_954",
+      "asset": "wood_post_repeat",
+      "root_px": [
+        1800,
+        1098
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "structure_back"
+    },
+    {
+      "id": "wood_post_1800_1026",
+      "asset": "wood_post_repeat",
+      "root_px": [
+        1800,
+        1170
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "structure_back"
+    },
+    {
+      "id": "wood_post_1800_1098",
+      "asset": "wood_post_repeat",
+      "root_px": [
+        1800,
+        1242
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "structure_back"
+    },
+    {
+      "id": "wood_post_1800_1170",
+      "asset": "wood_post_repeat",
+      "root_px": [
+        1800,
+        1314
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "structure_back"
+    },
+    {
+      "id": "academy_ridge_0",
+      "asset": "academy_ridge_far",
+      "root_px": [
+        0,
+        144
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background"
+    },
+    {
+      "id": "academy_ridge_1",
+      "asset": "academy_ridge_far",
+      "root_px": [
+        1836,
+        72
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background"
+    },
+    {
+      "id": "academy_ridge_2",
+      "asset": "academy_ridge_far",
+      "root_px": [
+        3744,
+        180
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background"
+    },
+    {
+      "id": "academy_ridge_3",
+      "asset": "academy_ridge_far",
+      "root_px": [
+        5688,
+        108
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background"
+    },
+    {
+      "id": "academy_ridge_4",
+      "asset": "academy_ridge_mid",
+      "root_px": [
+        -216,
+        468
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background"
+    },
+    {
+      "id": "academy_ridge_5",
+      "asset": "academy_ridge_mid",
+      "root_px": [
+        1728,
+        414
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background"
+    },
+    {
+      "id": "academy_ridge_6",
+      "asset": "academy_ridge_mid",
+      "root_px": [
+        3672,
+        504
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background"
+    },
+    {
+      "id": "academy_ridge_7",
+      "asset": "academy_ridge_mid",
+      "root_px": [
+        5616,
+        378
+      ],
+      "anchor_px": [
+        0,
+        0
+      ],
+      "layer": "far_background"
+    },
+    {
+      "id": "far_stand_0",
+      "asset": "bamboo_far",
+      "root_px": [
+        144,
+        1368
+      ],
+      "anchor_px": [
+        270,
+        864
+      ],
+      "layer": "mid_background"
+    },
+    {
+      "id": "far_stand_1",
+      "asset": "bamboo_back_thicket",
+      "root_px": [
+        504,
+        1368
+      ],
+      "anchor_px": [
+        270,
+        576
+      ],
+      "layer": "mid_background"
+    },
+    {
+      "id": "far_stand_2",
+      "asset": "bamboo_far",
+      "root_px": [
+        864,
+        1452
+      ],
+      "anchor_px": [
+        270,
+        864
+      ],
+      "layer": "mid_background"
+    },
+    {
+      "id": "far_stand_3",
+      "asset": "bamboo_back_thicket",
+      "root_px": [
+        1656,
+        1296
+      ],
+      "anchor_px": [
+        270,
+        576
+      ],
+      "layer": "mid_background"
+    },
+    {
+      "id": "far_stand_4",
+      "asset": "bamboo_far",
+      "root_px": [
+        2016,
+        1296
+      ],
+      "anchor_px": [
+        270,
+        864
+      ],
+      "layer": "mid_background"
+    },
+    {
+      "id": "far_stand_5",
+      "asset": "bamboo_back_thicket",
+      "root_px": [
+        2304,
+        1368
+      ],
+      "anchor_px": [
+        270,
+        576
+      ],
+      "layer": "mid_background"
+    },
+    {
+      "id": "far_stand_6",
+      "asset": "bamboo_back_thicket",
+      "root_px": [
+        2808,
+        1368
+      ],
+      "anchor_px": [
+        270,
+        576
+      ],
+      "layer": "mid_background"
+    },
+    {
+      "id": "far_stand_7",
+      "asset": "bamboo_far",
+      "root_px": [
+        3690,
+        1296
+      ],
+      "anchor_px": [
+        270,
+        864
+      ],
+      "layer": "mid_background"
+    },
+    {
+      "id": "far_stand_8",
+      "asset": "bamboo_back_thicket",
+      "root_px": [
+        3924,
+        1332
+      ],
+      "anchor_px": [
+        270,
+        576
+      ],
+      "layer": "mid_background"
+    },
+    {
+      "id": "far_stand_9",
+      "asset": "bamboo_far",
+      "root_px": [
+        4212,
+        1296
+      ],
+      "anchor_px": [
+        270,
+        864
+      ],
+      "layer": "mid_background"
+    },
+    {
+      "id": "far_stand_10",
+      "asset": "bamboo_back_thicket",
+      "root_px": [
+        4536,
+        1008
+      ],
+      "anchor_px": [
+        270,
+        576
+      ],
+      "layer": "mid_background"
+    },
+    {
+      "id": "far_stand_11",
+      "asset": "bamboo_far",
+      "root_px": [
+        5652,
+        1080
+      ],
+      "anchor_px": [
+        270,
+        864
+      ],
+      "layer": "mid_background"
+    },
+    {
+      "id": "far_stand_12",
+      "asset": "bamboo_far",
+      "root_px": [
+        5688,
+        1080
+      ],
+      "anchor_px": [
+        270,
+        864
+      ],
+      "layer": "mid_background"
+    },
+    {
+      "id": "far_stand_13",
+      "asset": "bamboo_back_thicket",
+      "root_px": [
+        5976,
+        1152
+      ],
+      "anchor_px": [
+        270,
+        576
+      ],
+      "layer": "mid_background"
+    },
+    {
+      "id": "far_stand_14",
+      "asset": "bamboo_far",
+      "root_px": [
+        6804,
+        1080
+      ],
+      "anchor_px": [
+        270,
+        864
+      ],
+      "layer": "mid_background"
+    },
+    {
+      "id": "near_stand_0",
+      "asset": "bamboo_dense",
+      "root_px": [
+        36,
+        1440
+      ],
+      "anchor_px": [
+        270,
+        576
+      ],
+      "layer": "mid_background"
+    },
+    {
+      "id": "near_stand_1",
+      "asset": "bamboo_thicket",
+      "root_px": [
+        360,
+        1440
+      ],
+      "anchor_px": [
+        270,
+        864
+      ],
+      "layer": "mid_background"
+    },
+    {
+      "id": "near_stand_2",
+      "asset": "bamboo_open",
+      "root_px": [
+        648,
+        1296
+      ],
+      "anchor_px": [
+        270,
+        756
+      ],
+      "layer": "mid_background"
+    },
+    {
+      "id": "near_stand_3",
+      "asset": "bamboo_open",
+      "root_px": [
+        1782,
+        1296
+      ],
+      "anchor_px": [
+        270,
+        756
+      ],
+      "layer": "mid_background"
+    },
+    {
+      "id": "near_stand_4",
+      "asset": "bamboo_dense",
+      "root_px": [
+        2184,
+        1368
+      ],
+      "anchor_px": [
+        270,
+        576
+      ],
+      "layer": "mid_background"
+    },
+    {
+      "id": "near_stand_5",
+      "asset": "bamboo_low",
+      "root_px": [
+        2376,
+        1440
+      ],
+      "anchor_px": [
+        216,
+        432
+      ],
+      "layer": "mid_background"
+    },
+    {
+      "id": "near_stand_6",
+      "asset": "bamboo_low",
+      "root_px": [
+        4212,
+        1440
+      ],
+      "anchor_px": [
+        216,
+        432
+      ],
+      "layer": "mid_background"
+    },
+    {
+      "id": "near_stand_7",
+      "asset": "bamboo_open",
+      "root_px": [
+        4356,
+        1296
+      ],
+      "anchor_px": [
+        270,
+        756
+      ],
+      "layer": "mid_background"
+    },
+    {
+      "id": "near_stand_8",
+      "asset": "bamboo_mid",
+      "root_px": [
+        4464,
+        1224
+      ],
+      "anchor_px": [
+        270,
+        864
+      ],
+      "layer": "mid_background"
+    },
+    {
+      "id": "near_stand_9",
+      "asset": "bamboo_open",
+      "root_px": [
+        5868,
+        1296
+      ],
+      "anchor_px": [
+        270,
+        756
+      ],
+      "layer": "mid_background"
+    },
+    {
+      "id": "near_stand_10",
+      "asset": "bamboo_low",
+      "root_px": [
+        6066,
+        1224
+      ],
+      "anchor_px": [
+        216,
+        432
+      ],
+      "layer": "mid_background"
+    },
+    {
+      "id": "near_stand_11",
+      "asset": "bamboo_thicket",
+      "root_px": [
+        6876,
+        1224
+      ],
+      "anchor_px": [
+        270,
+        864
+      ],
+      "layer": "mid_background"
+    },
+    {
+      "id": "yard_swords",
+      "asset": "sword_rack",
+      "root_px": [
+        2484,
+        1440
+      ],
+      "anchor_px": [
+        72,
+        144
+      ],
+      "layer": "props_back"
+    },
+    {
+      "id": "yard_bows",
+      "asset": "bow_rack",
+      "root_px": [
+        4008,
+        1440
+      ],
+      "anchor_px": [
+        72,
+        144
+      ],
+      "layer": "props_back"
+    },
+    {
+      "id": "yard_notice",
+      "asset": "yard_notice",
+      "root_px": [
+        4140,
+        1440
+      ],
+      "anchor_px": [
+        108,
+        216
+      ],
+      "layer": "props_back"
+    },
+    {
+      "id": "yard_weights",
+      "asset": "training_weights",
+      "root_px": [
+        2592,
+        1440
+      ],
+      "anchor_px": [
+        72,
+        84
+      ],
+      "layer": "props_back"
+    },
+    {
+      "id": "yard_arrows",
+      "asset": "arrow_bundle",
+      "root_px": [
+        4032,
+        1440
+      ],
+      "anchor_px": [
+        54,
+        144
+      ],
+      "layer": "props_back"
+    },
+    {
+      "id": "supply_notice",
+      "asset": "yard_notice",
+      "root_px": [
+        828,
+        1368
+      ],
+      "anchor_px": [
+        108,
+        216
+      ],
+      "layer": "props_back"
+    },
+    {
+      "id": "yard_equipment",
+      "asset": "equipment_shelf",
+      "root_px": [
+        2568,
+        1440
+      ],
+      "anchor_px": [
+        108,
+        144
+      ],
+      "layer": "props_back"
+    },
+    {
+      "id": "yard_pennant_w",
+      "asset": "academy_pennant",
+      "root_px": [
+        2640,
+        1440
+      ],
+      "anchor_px": [
+        54,
+        180
+      ],
+      "layer": "props_back"
+    },
+    {
+      "id": "yard_pennant_e",
+      "asset": "academy_pennant",
+      "root_px": [
+        3960,
+        1440
+      ],
+      "anchor_px": [
+        54,
+        180
+      ],
+      "layer": "props_back"
+    },
+    {
+      "id": "course_identity",
+      "asset": "movement_sign",
+      "root_px": [
+        1638,
+        1296
+      ],
+      "anchor_px": [
+        90,
+        144
+      ],
+      "layer": "props_back"
+    },
+    {
+      "id": "gate_wing_w",
+      "asset": "academy_fence",
+      "root_px": [
+        6120,
+        1224
+      ],
+      "anchor_px": [
+        108,
+        108
+      ],
+      "layer": "props_back"
+    },
+    {
+      "id": "gate_wing_e",
+      "asset": "academy_fence",
+      "root_px": [
+        6804,
+        1224
+      ],
+      "anchor_px": [
+        108,
+        108
+      ],
+      "layer": "props_back"
+    },
+    {
+      "id": "entrance_return",
+      "root_px": [
+        6732,
+        1224
+      ],
+      "layer": "props_back",
+      "asset": "return_sign",
+      "anchor_px": [
+        90,
+        72
+      ]
+    },
+    {
+      "id": "course_low_entry",
+      "asset": "lower_return_sign",
+      "root_px": [
+        756,
+        1512
+      ],
+      "anchor_px": [
+        90,
+        144
+      ],
+      "layer": "path_props",
+      "route_reference": "q2_return",
+      "collision": "none",
+      "interaction": "none"
+    },
+    {
+      "id": "course_low_return",
+      "asset": "lower_return_sign",
+      "root_px": [
+        2340,
+        1512
+      ],
+      "anchor_px": [
+        90,
+        144
+      ],
+      "layer": "path_props",
+      "route_reference": "q2_return",
+      "collision": "none",
+      "interaction": "none"
+    },
+    {
+      "id": "hall_low_turnback",
+      "asset": "hall_return_sign",
+      "root_px": [
+        5724,
+        1440
+      ],
+      "anchor_px": [
+        90,
+        144
+      ],
+      "layer": "path_props",
+      "route_reference": "hall_lower_return",
+      "collision": "none",
+      "interaction": "none"
+    }
+  ],
+  "scenery": [
+    {
+      "asset": "small_rock",
+      "feet_px": [
+        504,
+        1512
+      ],
+      "anchor_px": [
+        36,
+        66
+      ]
+    },
+    {
+      "asset": "grass_clump",
+      "feet_px": [
+        720,
+        1512
+      ],
+      "anchor_px": [
+        36,
+        46
+      ]
+    },
+    {
+      "asset": "small_rock",
+      "feet_px": [
+        1944,
+        1512
+      ],
+      "anchor_px": [
+        36,
+        66
+      ]
+    },
+    {
+      "asset": "grass_clump",
+      "feet_px": [
+        2304,
+        1512
+      ],
+      "anchor_px": [
+        36,
+        46
+      ]
+    },
+    {
+      "asset": "small_rock",
+      "feet_px": [
+        2520,
+        1440
+      ],
+      "anchor_px": [
+        36,
+        66
+      ]
+    },
+    {
+      "asset": "grass_clump",
+      "feet_px": [
+        4032,
+        1440
+      ],
+      "anchor_px": [
+        36,
+        46
+      ]
+    },
+    {
+      "asset": "small_rock",
+      "feet_px": [
+        4248,
+        1440
+      ],
+      "anchor_px": [
+        36,
+        66
+      ]
+    },
+    {
+      "asset": "grass_clump",
+      "feet_px": [
+        5904,
+        1296
+      ],
+      "anchor_px": [
+        36,
+        46
+      ]
+    },
+    {
+      "asset": "small_rock",
+      "feet_px": [
+        6120,
+        1224
+      ],
+      "anchor_px": [
+        36,
+        66
+      ]
+    },
+    {
+      "asset": "grass_clump",
+      "feet_px": [
+        6804,
+        1224
+      ],
+      "anchor_px": [
+        36,
+        46
+      ]
+    }
+  ],
+  "render_order": [
+    "far_background",
+    "mid_background",
+    "architecture_back",
+    "props_back",
+    "structure_back",
+    "terrain_visual",
+    "material_detail",
+    "ground_details",
+    "ground_props",
+    "path_props",
+    "training_targets",
+    "actors"
+  ],
+  "actor": {
+    "id": "H01_P00",
+    "root_px": [
+      96,
+      164
+    ],
+    "canvas_px": [
+      192,
+      192
+    ],
+    "inputs": {
+      "art-source/maps/approved-inputs/player/vo-phuc/atlas.json": "3c89794d16488aad87645ace835af4512f652027ca4d03ad3c30d779801e50ec",
+      "art-source/maps/approved-inputs/player/vo-phuc/body-atlas.png": "80d31f2a8b4e897ac5023b8bbb4f83f770f553b11754dc7fdae798209379dc13",
+      "art-source/maps/approved-inputs/player/heads/h01-idle.png": "7e3fe24f4077785b5fcd666eb22efd3a09d123ae12bc8450496a8f7f2a375ab4"
+    }
+  },
+  "dummy": {
+    "path": "art-source/maps/approved-inputs/mobs/0_hl_0.png",
+    "sha256": "b3bf5b998cec36f9ab2b6edf88061be81be28506910adc88451b6c95388c113b",
+    "size_px": [
+      200,
+      132
+    ],
+    "anchor_px": [
+      100,
+      128
+    ],
+    "layer": "training_targets",
+    "collision": "none; proposal primitives are authored separately"
+  },
+  "cameras": {
+    "west": [
+      432,
+      612,
+      1920,
+      1080
+    ],
+    "center": [
+      2448,
+      720,
+      1920,
+      1080
+    ],
+    "east": [
+      4320,
+      288,
+      1920,
+      1080
+    ]
+  },
+  "closeups": {
+    "gate": [
+      6048,
+      576,
+      864,
+      864
+    ],
+    "movement": [
+      432,
+      720,
+      2016,
+      1080
+    ],
+    "q2": [
+      936,
+      720,
+      720,
+      720
+    ],
+    "dummy_yard": [
+      2448,
+      1008,
+      1728,
+      720
+    ],
+    "class_hall": [
+      4320,
+      288,
+      1728,
+      1296
+    ]
+  },
+  "material_placements": [
+    {
+      "asset": "strata_wide_0",
+      "xy_px": [
+        72,
+        1620
+      ]
+    },
+    {
+      "asset": "strata_wide_1",
+      "xy_px": [
+        720,
+        1710
+      ]
+    },
+    {
+      "asset": "strata_wide_0",
+      "xy_px": [
+        1440,
+        1800
+      ]
+    },
+    {
+      "asset": "strata_wide_1",
+      "xy_px": [
+        2304,
+        1656
+      ]
+    },
+    {
+      "asset": "strata_wide_0",
+      "xy_px": [
+        3024,
+        1656
+      ]
+    },
+    {
+      "asset": "strata_wide_1",
+      "xy_px": [
+        3672,
+        1800
+      ]
+    },
+    {
+      "asset": "strata_wide_0",
+      "xy_px": [
+        4320,
+        1638
+      ]
+    },
+    {
+      "asset": "strata_wide_1",
+      "xy_px": [
+        5040,
+        1728
+      ]
+    },
+    {
+      "asset": "strata_wide_0",
+      "xy_px": [
+        5832,
+        1512
+      ]
+    },
+    {
+      "asset": "strata_wide_1",
+      "xy_px": [
+        6264,
+        1728
+      ]
+    },
+    {
+      "asset": "rock_footing",
+      "xy_px": [
+        720,
+        1800
+      ]
+    },
+    {
+      "asset": "soil_scree",
+      "xy_px": [
+        3744,
+        1848
+      ]
+    },
+    {
+      "asset": "earth_roots",
+      "xy_px": [
+        792,
+        1308
+      ]
+    },
+    {
+      "asset": "earth_roots",
+      "xy_px": [
+        1944,
+        1392
+      ]
+    },
+    {
+      "asset": "earth_roots",
+      "xy_px": [
+        4464,
+        1200
+      ]
+    },
+    {
+      "asset": "earth_roots",
+      "xy_px": [
+        5580,
+        1188
+      ]
+    },
+    {
+      "asset": "earth_shelf_0",
+      "xy_px": [
+        1008,
+        1320
+      ]
+    },
+    {
+      "asset": "earth_shelf_1",
+      "xy_px": [
+        1656,
+        1434
+      ]
+    },
+    {
+      "asset": "earth_shelf_1",
+      "xy_px": [
+        2808,
+        1740
+      ]
+    },
+    {
+      "asset": "earth_shelf_0",
+      "xy_px": [
+        4248,
+        1656
+      ]
+    },
+    {
+      "asset": "earth_shelf_1",
+      "xy_px": [
+        4896,
+        1236
+      ]
+    },
+    {
+      "asset": "earth_shelf_0",
+      "xy_px": [
+        6336,
+        1512
+      ]
+    }
+  ],
+  "coordinate_policy": "Approved native positions / PPU96; source-driven Unity binding, no movement or combat tuning.",
+  "environment_family": "Forest",
+  "source_notes": "Original academy artwork; references studied, no NSO pixels or full-scene background imports.",
+  "art_revision": "thanh-truc-vien-approved-v2",
+  "polish_scope": "User-approved Height V1; unchanged module pixels, selective native-grid height changes and attached placement translation.",
+  "ground_details": [
+    {
+      "asset": "bamboo_litter",
+      "xy_px": [
+        36,
+        1440
+      ],
+      "collision": "none; material decal clipped to terrain alpha"
+    },
+    {
+      "asset": "bamboo_litter",
+      "xy_px": [
+        432,
+        1440
+      ],
+      "collision": "none; material decal clipped to terrain alpha"
+    },
+    {
+      "asset": "bamboo_litter",
+      "xy_px": [
+        648,
+        1512
+      ],
+      "collision": "none; material decal clipped to terrain alpha"
+    },
+    {
+      "asset": "bamboo_litter",
+      "xy_px": [
+        1800,
+        1296
+      ],
+      "collision": "none; material decal clipped to terrain alpha"
+    },
+    {
+      "asset": "bamboo_litter",
+      "xy_px": [
+        2220,
+        1368
+      ],
+      "collision": "none; material decal clipped to terrain alpha"
+    },
+    {
+      "asset": "bamboo_litter",
+      "xy_px": [
+        4200,
+        1440
+      ],
+      "collision": "none; material decal clipped to terrain alpha"
+    },
+    {
+      "asset": "bamboo_litter",
+      "xy_px": [
+        5796,
+        1368
+      ],
+      "collision": "none; material decal clipped to terrain alpha"
+    },
+    {
+      "asset": "bamboo_litter",
+      "xy_px": [
+        6048,
+        1224
+      ],
+      "collision": "none; material decal clipped to terrain alpha"
+    },
+    {
+      "asset": "bamboo_litter",
+      "xy_px": [
+        6696,
+        1224
+      ],
+      "collision": "none; material decal clipped to terrain alpha"
+    },
+    {
+      "asset": "practice_court",
+      "xy_px": [
+        2448,
+        1440
+      ],
+      "collision": "none; material decal clipped to terrain alpha"
+    },
+    {
+      "asset": "practice_court",
+      "xy_px": [
+        2880,
+        1440
+      ],
+      "collision": "none; material decal clipped to terrain alpha"
+    },
+    {
+      "asset": "practice_court",
+      "xy_px": [
+        3312,
+        1440
+      ],
+      "collision": "none; material decal clipped to terrain alpha"
+    },
+    {
+      "asset": "practice_court",
+      "xy_px": [
+        3744,
+        1440
+      ],
+      "collision": "none; material decal clipped to terrain alpha"
+    },
+    {
+      "asset": "court_flagstone",
+      "xy_px": [
+        4608,
+        1152
+      ],
+      "collision": "none; material decal clipped to terrain alpha"
+    },
+    {
+      "asset": "court_flagstone",
+      "xy_px": [
+        4752,
+        1152
+      ],
+      "collision": "none; material decal clipped to terrain alpha"
+    },
+    {
+      "asset": "court_flagstone",
+      "xy_px": [
+        4896,
+        1152
+      ],
+      "collision": "none; material decal clipped to terrain alpha"
+    },
+    {
+      "asset": "court_flagstone",
+      "xy_px": [
+        5040,
+        1152
+      ],
+      "collision": "none; material decal clipped to terrain alpha"
+    },
+    {
+      "asset": "court_flagstone",
+      "xy_px": [
+        5184,
+        1152
+      ],
+      "collision": "none; material decal clipped to terrain alpha"
+    },
+    {
+      "asset": "court_flagstone",
+      "xy_px": [
+        5328,
+        1152
+      ],
+      "collision": "none; material decal clipped to terrain alpha"
+    },
+    {
+      "asset": "court_flagstone",
+      "xy_px": [
+        5472,
+        1152
+      ],
+      "collision": "none; material decal clipped to terrain alpha"
+    },
+    {
+      "asset": "step_cheek_left",
+      "xy_px": [
+        576,
+        1314
+      ],
+      "collision": "none; material decal clipped to terrain alpha"
+    },
+    {
+      "asset": "step_cheek_left",
+      "xy_px": [
+        720,
+        1308
+      ],
+      "collision": "none; material decal clipped to terrain alpha"
+    },
+    {
+      "asset": "step_cheek_right",
+      "xy_px": [
+        1440,
+        1308
+      ],
+      "collision": "none; material decal clipped to terrain alpha"
+    },
+    {
+      "asset": "step_cheek_right",
+      "xy_px": [
+        2016,
+        1380
+      ],
+      "collision": "none; material decal clipped to terrain alpha"
+    },
+    {
+      "asset": "step_cheek_right",
+      "xy_px": [
+        2304,
+        1392
+      ],
+      "collision": "none; material decal clipped to terrain alpha"
+    },
+    {
+      "asset": "step_cheek_left",
+      "xy_px": [
+        4320,
+        1314
+      ],
+      "collision": "none; material decal clipped to terrain alpha"
+    },
+    {
+      "asset": "step_cheek_left",
+      "xy_px": [
+        4464,
+        1236
+      ],
+      "collision": "none; material decal clipped to terrain alpha"
+    },
+    {
+      "asset": "step_cheek_right",
+      "xy_px": [
+        5616,
+        1236
+      ],
+      "collision": "none; material decal clipped to terrain alpha"
+    },
+    {
+      "asset": "step_cheek_right",
+      "xy_px": [
+        5760,
+        1380
+      ],
+      "collision": "none; material decal clipped to terrain alpha"
+    },
+    {
+      "asset": "step_cheek_left",
+      "xy_px": [
+        5976,
+        1236
+      ],
+      "collision": "none; material decal clipped to terrain alpha"
+    },
+    {
+      "asset": "earth_shelf_0",
+      "xy_px": [
+        576,
+        1530
+      ],
+      "collision": "none; material decal clipped to terrain alpha"
+    },
+    {
+      "asset": "earth_shelf_1",
+      "xy_px": [
+        1224,
+        1530
+      ],
+      "collision": "none; material decal clipped to terrain alpha"
+    },
+    {
+      "asset": "earth_shelf_0",
+      "xy_px": [
+        1872,
+        1530
+      ],
+      "collision": "none; material decal clipped to terrain alpha"
+    },
+    {
+      "asset": "earth_shelf_1",
+      "xy_px": [
+        4320,
+        1458
+      ],
+      "collision": "none; material decal clipped to terrain alpha"
+    },
+    {
+      "asset": "earth_shelf_0",
+      "xy_px": [
+        4968,
+        1458
+      ],
+      "collision": "none; material decal clipped to terrain alpha"
+    },
+    {
+      "asset": "ledge_junction",
+      "xy_px": [
+        720,
+        1518
+      ],
+      "collision": "none; material decal clipped to terrain alpha"
+    },
+    {
+      "asset": "ledge_junction",
+      "xy_px": [
+        2088,
+        1518
+      ],
+      "collision": "none; material decal clipped to terrain alpha"
+    },
+    {
+      "asset": "ledge_junction",
+      "xy_px": [
+        4464,
+        1446
+      ],
+      "collision": "none; material decal clipped to terrain alpha"
+    },
+    {
+      "asset": "ledge_junction",
+      "xy_px": [
+        5544,
+        1446
+      ],
+      "collision": "none; material decal clipped to terrain alpha"
+    }
+  ],
+  "native_lettering_modules": [
+    "gate_plaque",
+    "class_plaque",
+    "training_plaque",
+    "supply_plaque",
+    "sword_plaque",
+    "bow_plaque",
+    "return_sign",
+    "movement_sign",
+    "lower_return_sign",
+    "hall_return_sign",
+    "yard_identity_plaque"
+  ],
+  "visual_readability": {
+    "training_clear_span_px": [
+      2672,
+      3952
+    ],
+    "main_target_feet": [
+      [
+        2772,
+        1440
+      ],
+      [
+        3312,
+        1440
+      ],
+      [
+        3852,
+        1440
+      ]
+    ],
+    "overlap_wayfinding": "Q2 lower: eastward return; hall lower: turn back west, no east exit through wall",
+    "decorative_stone": "face cladding below existing support heights, not extra steps/colliders",
+    "review": "APPROVED_ARTWORK; static art only, Unity runtime pending"
+  },
+  "local_modules": [
+    "woven_wall",
+    "hall_window",
+    "academy_door",
+    "stone_plinth",
+    "gate_pier",
+    "gate_crossbeam",
+    "gate_plaque",
+    "class_plaque",
+    "training_plaque",
+    "supply_plaque",
+    "sword_plaque",
+    "bow_plaque",
+    "return_sign",
+    "jade_banner",
+    "sword_rack",
+    "bow_rack",
+    "supply_rack",
+    "practice_drum",
+    "bamboo_thicket",
+    "bamboo_back_thicket",
+    "hall_crest",
+    "academy_fence",
+    "bamboo_low",
+    "bamboo_dense",
+    "bamboo_mid",
+    "bamboo_far",
+    "academy_ridge_far",
+    "academy_ridge_mid",
+    "yard_notice",
+    "training_weights",
+    "arrow_bundle",
+    "bamboo_litter",
+    "ledge_junction",
+    "course_cap_left",
+    "course_cap_0",
+    "course_cap_1",
+    "course_cap_2",
+    "course_cap_right",
+    "hall_cap_left",
+    "hall_cap_0",
+    "hall_cap_1",
+    "hall_cap_2",
+    "hall_cap_right",
+    "academy_column",
+    "practice_bay",
+    "equipment_shelf",
+    "academy_pennant",
+    "practice_court",
+    "court_flagstone",
+    "step_cheek_left",
+    "step_cheek_right",
+    "earth_shelf_0",
+    "earth_shelf_1",
+    "bamboo_open",
+    "movement_sign",
+    "lower_return_sign",
+    "hall_return_sign",
+    "yard_identity_plaque"
+  ]
+}

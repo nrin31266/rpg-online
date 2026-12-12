@@ -1,0 +1,54 @@
+[
+  {
+    "collection": "placements",
+    "asset": "camp_awning",
+    "before": [
+      15336,
+      1512
+    ],
+    "after": [
+      15336,
+      1728
+    ],
+    "deltaY": 216
+  },
+  {
+    "collection": "placements",
+    "asset": "crate",
+    "before": [
+      15228,
+      1740
+    ],
+    "after": [
+      15228,
+      1956
+    ],
+    "deltaY": 216
+  },
+  {
+    "collection": "placements",
+    "asset": "mountain_grass_1",
+    "before": [
+      14940,
+      1728
+    ],
+    "after": [
+      14940,
+      1944
+    ],
+    "deltaY": 216
+  },
+  {
+    "collection": "placements",
+    "asset": "low_juniper",
+    "before": [
+      15660,
+      1656
+    ],
+    "after": [
+      15660,
+      1872
+    ],
+    "deltaY": 216
+  }
+]

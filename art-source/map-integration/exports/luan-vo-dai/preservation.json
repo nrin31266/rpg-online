@@ -1,0 +1,19 @@
+{
+  "rootIdentity": true,
+  "otherEightZonesExact": true,
+  "camerasExact": true,
+  "anchorChanges": [
+    {
+      "id": "anchor_lvd",
+      "field": "position",
+      "before": [
+        3.5,
+        3.0
+      ],
+      "after": [
+        3.5,
+        4.5
+      ]
+    }
+  ]
+}

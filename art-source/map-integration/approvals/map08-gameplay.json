@@ -1,0 +1,20 @@
+{
+  "schema": "huyen-lo-map-integration-approval-v1",
+  "mapId": "mock_luanvodai",
+  "artworkVersion": "luan-vo-dai-approved-v1",
+  "status": "GAMEPLAY_APPROVED",
+  "reviewer": "Người dùng",
+  "date": "2026-12-11",
+  "scope": [
+    "approved environment artwork",
+    "flat court geometry and collider",
+    "spawn A/B spatial points",
+    "original camera and existing spatial binding"
+  ],
+  "allEightMapsAccepted": true,
+  "limitations": [
+    "Current repository has no PvP opponent or true match lifecycle; approval does not claim complete PvP or online functionality.",
+    "Original artwork package,layout/scene and their history remain unchanged."
+  ],
+  "checkpointAuthorized": true
+}

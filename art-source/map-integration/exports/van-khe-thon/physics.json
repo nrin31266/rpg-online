@@ -1,0 +1,488 @@
+{
+  "schema": "huyen-lo-map01-physics-proposal-v1",
+  "width": 6048,
+  "height": 1728,
+  "ppu": 96,
+  "layoutHash": "d7f69631d824a60cab5d7592719466f0c39ddb83d9a45004d128709e1715aba7",
+  "bridgeHash": "ffc2037293f72602ffd6756497a6382a71c54421508d173ab63e77b677e6c406",
+  "solids": [
+    {
+      "id": "west",
+      "rect": [
+        0,
+        1224,
+        432,
+        504
+      ],
+      "material": "earth"
+    },
+    {
+      "id": "west_step",
+      "rect": [
+        432,
+        1152,
+        216,
+        576
+      ],
+      "material": "earth"
+    },
+    {
+      "id": "forge",
+      "rect": [
+        648,
+        1080,
+        504,
+        648
+      ],
+      "material": "earth"
+    },
+    {
+      "id": "warehouse_step",
+      "rect": [
+        1152,
+        1008,
+        216,
+        720
+      ],
+      "material": "earth"
+    },
+    {
+      "id": "warehouse_root",
+      "rect": [
+        1368,
+        1008,
+        360,
+        720
+      ],
+      "material": "earth"
+    },
+    {
+      "id": "west_cove",
+      "rect": [
+        1728,
+        1296,
+        864,
+        432
+      ],
+      "material": "earth"
+    },
+    {
+      "id": "center_low_step",
+      "rect": [
+        2592,
+        1224,
+        144,
+        504
+      ],
+      "material": "earth"
+    },
+    {
+      "id": "center_approach",
+      "rect": [
+        2736,
+        1152,
+        144,
+        576
+      ],
+      "material": "earth"
+    },
+    {
+      "id": "center",
+      "rect": [
+        2880,
+        1080,
+        720,
+        648
+      ],
+      "material": "earth"
+    },
+    {
+      "id": "arena",
+      "rect": [
+        4176,
+        1224,
+        576,
+        504
+      ],
+      "material": "earth"
+    },
+    {
+      "id": "east",
+      "rect": [
+        5760,
+        1152,
+        288,
+        576
+      ],
+      "material": "earth"
+    },
+    {
+      "id": "pharmacy_low",
+      "rect": [
+        4752,
+        1224,
+        1008,
+        504
+      ],
+      "material": "earth"
+    },
+    {
+      "id": "bridge_deck",
+      "rect": [
+        3600,
+        1152,
+        432,
+        42
+      ],
+      "material": "wood"
+    },
+    {
+      "id": "stream_bed",
+      "rect": [
+        3600,
+        1368,
+        432,
+        360
+      ],
+      "material": "earth"
+    },
+    {
+      "id": "bridge_east_landing",
+      "rect": [
+        4032,
+        1152,
+        72,
+        576
+      ],
+      "material": "earth"
+    },
+    {
+      "id": "arena_step",
+      "rect": [
+        4104,
+        1224,
+        72,
+        504
+      ],
+      "material": "earth"
+    }
+  ],
+  "oneWays": [
+    {
+      "id": "OV_WAREHOUSE_edge_0",
+      "x0": 1728,
+      "x1": 2304,
+      "y": 1008,
+      "allowDropThrough": false
+    },
+    {
+      "id": "OV_WAREHOUSE_edge_1",
+      "x0": 2304,
+      "x1": 2448,
+      "y": 1152,
+      "allowDropThrough": false
+    },
+    {
+      "id": "OV_PHARMACY_edge_0",
+      "x0": 4752,
+      "x1": 4896,
+      "y": 1152,
+      "allowDropThrough": false
+    },
+    {
+      "id": "OV_PHARMACY_edge_1",
+      "x0": 4896,
+      "x1": 5616,
+      "y": 1080,
+      "allowDropThrough": false
+    },
+    {
+      "id": "OV_PHARMACY_edge_2",
+      "x0": 5616,
+      "x1": 5760,
+      "y": 1080,
+      "allowDropThrough": false
+    }
+  ],
+  "water": {
+    "id": "stream_water",
+    "rect": [
+      3600,
+      1296,
+      432,
+      72
+    ]
+  },
+  "cameraRect": [
+    0,
+    0,
+    6048,
+    1728
+  ],
+  "samples": [
+    {
+      "id": "review_start",
+      "feet": [
+        3096,
+        1080
+      ]
+    },
+    {
+      "id": "from_academy",
+      "feet": [
+        324,
+        1224
+      ]
+    },
+    {
+      "id": "from_fields",
+      "feet": [
+        5928,
+        1152
+      ]
+    },
+    {
+      "id": "lam_ba",
+      "feet": [
+        2988,
+        1080
+      ]
+    },
+    {
+      "id": "yen_thao",
+      "feet": [
+        5526,
+        1080
+      ]
+    },
+    {
+      "id": "bach_luyen",
+      "feet": [
+        1092,
+        1080
+      ]
+    },
+    {
+      "id": "moc_an",
+      "feet": [
+        2214,
+        1008
+      ]
+    },
+    {
+      "id": "hao_vu",
+      "feet": [
+        4254,
+        1224
+      ]
+    },
+    {
+      "id": "OV_WAREHOUSE_lower",
+      "feet": [
+        2160,
+        1296
+      ]
+    },
+    {
+      "id": "OV_PHARMACY_lower",
+      "feet": [
+        5400,
+        1224
+      ]
+    },
+    {
+      "id": "OV_WAREHOUSE_upper",
+      "feet": [
+        2160,
+        1008
+      ]
+    },
+    {
+      "id": "OV_PHARMACY_upper",
+      "feet": [
+        5400,
+        1080
+      ]
+    },
+    {
+      "id": "OV_WAREHOUSE_entry_low",
+      "feet": [
+        2520,
+        1296
+      ]
+    },
+    {
+      "id": "OV_PHARMACY_entry_low",
+      "feet": [
+        4824,
+        1224
+      ]
+    },
+    {
+      "id": "bridge",
+      "feet": [
+        3816,
+        1152
+      ]
+    },
+    {
+      "id": "water_floor",
+      "feet": [
+        3816,
+        1368
+      ]
+    },
+    {
+      "id": "surface_west",
+      "feet": [
+        216,
+        1224
+      ]
+    },
+    {
+      "id": "surface_west_step",
+      "feet": [
+        540,
+        1152
+      ]
+    },
+    {
+      "id": "surface_forge",
+      "feet": [
+        900,
+        1080
+      ]
+    },
+    {
+      "id": "surface_warehouse_step",
+      "feet": [
+        1260,
+        1008
+      ]
+    },
+    {
+      "id": "surface_warehouse",
+      "feet": [
+        1836,
+        1008
+      ]
+    },
+    {
+      "id": "surface_shelf_step",
+      "feet": [
+        2376,
+        1152
+      ]
+    },
+    {
+      "id": "surface_west_cove",
+      "feet": [
+        2160,
+        1296
+      ]
+    },
+    {
+      "id": "surface_center_low_step",
+      "feet": [
+        2664,
+        1224
+      ]
+    },
+    {
+      "id": "surface_center_approach",
+      "feet": [
+        2808,
+        1152
+      ]
+    },
+    {
+      "id": "surface_center",
+      "feet": [
+        3240,
+        1080
+      ]
+    },
+    {
+      "id": "surface_river_bank",
+      "feet": [
+        3708,
+        1152
+      ]
+    },
+    {
+      "id": "surface_stream_bridge",
+      "feet": [
+        3924,
+        1152
+      ]
+    },
+    {
+      "id": "surface_stream_bed",
+      "feet": [
+        3924,
+        1368
+      ]
+    },
+    {
+      "id": "surface_arena_step",
+      "feet": [
+        4140,
+        1224
+      ]
+    },
+    {
+      "id": "surface_arena",
+      "feet": [
+        4464,
+        1224
+      ]
+    },
+    {
+      "id": "surface_east_step",
+      "feet": [
+        4824,
+        1152
+      ]
+    },
+    {
+      "id": "surface_pharmacy",
+      "feet": [
+        5256,
+        1080
+      ]
+    },
+    {
+      "id": "surface_east_down",
+      "feet": [
+        5688,
+        1080
+      ]
+    },
+    {
+      "id": "surface_east",
+      "feet": [
+        5904,
+        1152
+      ]
+    },
+    {
+      "id": "surface_bridge_east_landing",
+      "feet": [
+        4068,
+        1152
+      ]
+    },
+    {
+      "id": "warehouse_below_step",
+      "feet": [
+        2376,
+        1296
+      ]
+    }
+  ],
+  "boundaries": {
+    "thicknessUnits": 0.5,
+    "policy": "review boundaries outside the declared canvas; no NSO sentinel crop"
+  },
+  "runtimeStatus": "REVIEW_PENDING; geometry is not proof of reachability"
+}

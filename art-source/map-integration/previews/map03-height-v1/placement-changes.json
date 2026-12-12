@@ -1,0 +1,178 @@
+[
+  {
+    "asset": "flower_tree_wide",
+    "rootBefore": [
+      4320,
+      1224
+    ],
+    "before": [
+      3780,
+      432
+    ],
+    "after": [
+      3780,
+      504
+    ],
+    "deltaY": 72
+  },
+  {
+    "asset": "flower_tree_branches",
+    "rootBefore": [
+      6480,
+      1080
+    ],
+    "before": [
+      6048,
+      144
+    ],
+    "after": [
+      6048,
+      288
+    ],
+    "deltaY": 144
+  },
+  {
+    "asset": "rock_flower_outcrop",
+    "rootBefore": [
+      5040,
+      1224
+    ],
+    "before": [
+      4824,
+      1008
+    ],
+    "after": [
+      4824,
+      1080
+    ],
+    "deltaY": 72
+  },
+  {
+    "asset": "rock_flower_outcrop",
+    "rootBefore": [
+      6192,
+      1080
+    ],
+    "before": [
+      5976,
+      864
+    ],
+    "after": [
+      5976,
+      1008
+    ],
+    "deltaY": 144
+  },
+  {
+    "asset": "flower_carpet_white",
+    "rootBefore": [
+      4488,
+      1224
+    ],
+    "before": [
+      4308,
+      1170
+    ],
+    "after": [
+      4308,
+      1242
+    ],
+    "deltaY": 72
+  },
+  {
+    "asset": "flower_carpet_pink",
+    "rootBefore": [
+      5112,
+      1224
+    ],
+    "before": [
+      4932,
+      1170
+    ],
+    "after": [
+      4932,
+      1242
+    ],
+    "deltaY": 72
+  },
+  {
+    "asset": "flower_carpet_pink",
+    "rootBefore": [
+      5832,
+      1080
+    ],
+    "before": [
+      5652,
+      1026
+    ],
+    "after": [
+      5652,
+      1170
+    ],
+    "deltaY": 144
+  },
+  {
+    "asset": "flower_carpet_white",
+    "rootBefore": [
+      6408,
+      1080
+    ],
+    "before": [
+      6228,
+      1026
+    ],
+    "after": [
+      6228,
+      1170
+    ],
+    "deltaY": 144
+  },
+  {
+    "asset": "flowers_white",
+    "rootBefore": [
+      10764,
+      1224
+    ],
+    "before": [
+      10656,
+      1152
+    ],
+    "after": [
+      10656,
+      1224
+    ],
+    "deltaY": 72
+  },
+  {
+    "asset": "short_meadow_grass",
+    "rootBefore": [
+      4752,
+      1224
+    ],
+    "before": [
+      4644,
+      1182
+    ],
+    "after": [
+      4644,
+      1254
+    ],
+    "deltaY": 72
+  },
+  {
+    "asset": "short_meadow_grass",
+    "rootBefore": [
+      6048,
+      1080
+    ],
+    "before": [
+      5940,
+      1038
+    ],
+    "after": [
+      5940,
+      1182
+    ],
+    "deltaY": 144
+  }
+]

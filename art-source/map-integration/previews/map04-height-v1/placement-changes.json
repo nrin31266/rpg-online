@@ -1,0 +1,314 @@
+[
+  {
+    "group": "material_placements",
+    "asset": "root_mantle_b",
+    "before": [
+      12312,
+      1920
+    ],
+    "after": [
+      12312,
+      1848
+    ],
+    "deltaY": -72
+  },
+  {
+    "group": "ground_details",
+    "asset": "overlap_shade_0",
+    "before": [
+      4104,
+      1800
+    ],
+    "after": [
+      4104,
+      1872
+    ],
+    "deltaY": 72
+  },
+  {
+    "group": "ground_details",
+    "asset": "overlap_shade_0",
+    "before": [
+      4176,
+      1800
+    ],
+    "after": [
+      4176,
+      1872
+    ],
+    "deltaY": 72
+  },
+  {
+    "group": "ground_details",
+    "asset": "overlap_shade_0",
+    "before": [
+      4248,
+      1800
+    ],
+    "after": [
+      4248,
+      1872
+    ],
+    "deltaY": 72
+  },
+  {
+    "group": "ground_details",
+    "asset": "overlap_shade_0",
+    "before": [
+      4320,
+      1584
+    ],
+    "after": [
+      4320,
+      1728
+    ],
+    "deltaY": 144
+  },
+  {
+    "group": "ground_details",
+    "asset": "overlap_shade_0",
+    "before": [
+      4392,
+      1584
+    ],
+    "after": [
+      4392,
+      1728
+    ],
+    "deltaY": 144
+  },
+  {
+    "group": "ground_details",
+    "asset": "overlap_shade_0",
+    "before": [
+      4464,
+      1440
+    ],
+    "after": [
+      4464,
+      1584
+    ],
+    "deltaY": 144
+  },
+  {
+    "group": "ground_details",
+    "asset": "overlap_shade_0",
+    "before": [
+      4536,
+      1440
+    ],
+    "after": [
+      4536,
+      1584
+    ],
+    "deltaY": 144
+  },
+  {
+    "group": "ground_details",
+    "asset": "overlap_shade_0",
+    "before": [
+      4608,
+      1440
+    ],
+    "after": [
+      4608,
+      1584
+    ],
+    "deltaY": 144
+  },
+  {
+    "group": "ground_details",
+    "asset": "overlap_shade_0",
+    "before": [
+      6048,
+      1440
+    ],
+    "after": [
+      6048,
+      1512
+    ],
+    "deltaY": 72
+  },
+  {
+    "group": "ground_details",
+    "asset": "overlap_shade_0",
+    "before": [
+      6120,
+      1440
+    ],
+    "after": [
+      6120,
+      1512
+    ],
+    "deltaY": 72
+  },
+  {
+    "group": "ground_details",
+    "asset": "overlap_shade_0",
+    "before": [
+      6192,
+      1440
+    ],
+    "after": [
+      6192,
+      1512
+    ],
+    "deltaY": 72
+  },
+  {
+    "group": "ground_details",
+    "asset": "overlap_shade_0",
+    "before": [
+      12384,
+      1944
+    ],
+    "after": [
+      12384,
+      1872
+    ],
+    "deltaY": -72
+  },
+  {
+    "group": "ground_details",
+    "asset": "overlap_shade_0",
+    "before": [
+      12456,
+      1944
+    ],
+    "after": [
+      12456,
+      1872
+    ],
+    "deltaY": -72
+  },
+  {
+    "group": "ground_details",
+    "asset": "overlap_shade_1",
+    "before": [
+      12528,
+      1944
+    ],
+    "after": [
+      12528,
+      1872
+    ],
+    "deltaY": -72
+  },
+  {
+    "group": "ground_details",
+    "asset": "overlap_shade_0",
+    "before": [
+      12600,
+      2016
+    ],
+    "after": [
+      12600,
+      1944
+    ],
+    "deltaY": -72
+  },
+  {
+    "group": "ground_details",
+    "asset": "overlap_shade_0",
+    "before": [
+      12672,
+      2016
+    ],
+    "after": [
+      12672,
+      1944
+    ],
+    "deltaY": -72
+  },
+  {
+    "group": "ground_details",
+    "asset": "overlap_shade_0",
+    "before": [
+      12744,
+      2016
+    ],
+    "after": [
+      12744,
+      1944
+    ],
+    "deltaY": -72
+  },
+  {
+    "group": "ground_details",
+    "asset": "overlap_lip_1",
+    "before": [
+      12384,
+      2088
+    ],
+    "after": [
+      12384,
+      2016
+    ],
+    "deltaY": -72
+  },
+  {
+    "group": "ground_details",
+    "asset": "overlap_lip_2",
+    "before": [
+      12456,
+      2088
+    ],
+    "after": [
+      12456,
+      2016
+    ],
+    "deltaY": -72
+  },
+  {
+    "group": "ground_details",
+    "asset": "overlap_lip_0",
+    "before": [
+      12528,
+      2088
+    ],
+    "after": [
+      12528,
+      2016
+    ],
+    "deltaY": -72
+  },
+  {
+    "group": "ground_details",
+    "asset": "overlap_lip_1",
+    "before": [
+      12600,
+      2088
+    ],
+    "after": [
+      12600,
+      2016
+    ],
+    "deltaY": -72
+  },
+  {
+    "group": "ground_details",
+    "asset": "overlap_lip_2",
+    "before": [
+      12672,
+      2088
+    ],
+    "after": [
+      12672,
+      2016
+    ],
+    "deltaY": -72
+  },
+  {
+    "group": "ground_details",
+    "asset": "overlap_lip_0",
+    "before": [
+      12744,
+      2088
+    ],
+    "after": [
+      12744,
+      2016
+    ],
+    "deltaY": -72
+  }
+]

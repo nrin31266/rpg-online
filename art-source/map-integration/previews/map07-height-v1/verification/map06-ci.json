@@ -1,0 +1,17 @@
+{
+  "commit": "9084fe432f0636c949896afba5bbc97d9db46daa",
+  "url": "https://github.com/nrin31266/rpg-online/actions/runs/48696696616",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "name": "validate (windows-latest)",
+      "conclusion": "success",
+      "url": "https://github.com/nrin31266/rpg-online/actions/runs/48696696616/job/149685600439"
+    },
+    {
+      "name": "validate (ubuntu-latest)",
+      "conclusion": "success",
+      "url": "https://github.com/nrin31266/rpg-online/actions/runs/48696696616/job/149685600894"
+    }
+  ]
+}
