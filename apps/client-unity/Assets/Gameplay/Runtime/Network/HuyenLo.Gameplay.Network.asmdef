@@ -1,0 +1,21 @@
+{
+  "name": "HuyenLo.Gameplay.Network",
+  "rootNamespace": "HuyenLo.Probes.Network",
+  "references": [
+    "HuyenLo.Gameplay",
+    "HuyenLo.Gameplay.Domain",
+    "FishNet.Runtime",
+    "Unity.InputSystem",
+    "Unity.TextMeshPro",
+    "UnityEngine.UI"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

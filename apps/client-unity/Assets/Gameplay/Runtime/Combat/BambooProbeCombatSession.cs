@@ -1542,7 +1542,7 @@ namespace HuyenLo.Probes
                 m.patrolX.y==m.walkX.y?m.patrolX.y:m.patrolX.y-inset);
         }
         private static Vector2 HomePosition(Mob m)=>m.home+(m.IsFlying?Vector2.up*.9f:Vector2.zero);
-        private static void FlyTo(Mob m, Vector2 target, float distance)
+        private void FlyTo(Mob m, Vector2 target, float distance)
         {
             var next = Vector2.MoveTowards(m.position, target, distance);
             if (HasSight(Center(m), next + Vector2.up * .8f))
@@ -1575,10 +1575,12 @@ namespace HuyenLo.Probes
                 m.position.x = x;
                 return true;
             }
+            var physics2D = gameObject.scene.GetPhysicsScene2D();
+            var filter = ContactFilter2D.noFilter;
             for (int level = 0; level < 2; level++)
             {
                 float height = level == 0 ? .05f : .8f;
-                int count = Physics2D.Linecast(m.position + Vector2.up * height, new Vector2(x, m.position.y + height), ContactFilter2D.noFilter, LineHits);
+                int count = physics2D.Linecast(m.position + Vector2.up * height, new Vector2(x, m.position.y + height), filter, LineHits);
                 for (int i = 0; i < count; i++)
                 {
                     var hit = LineHits[i];
@@ -1587,7 +1589,7 @@ namespace HuyenLo.Probes
                 }
             }
             if (Mathf.Abs(x - m.position.x) < .00001f) return false;
-            int groundCount = Physics2D.Raycast(new Vector2(x, m.home.y + .1f), Vector2.down, ContactFilter2D.noFilter, LineHits, .2f);
+            int groundCount = physics2D.Raycast(new Vector2(x, m.home.y + .1f), Vector2.down, .2f, filter, LineHits);
             for (int i = 0; i < groundCount; i++)
             {
                 var hit = LineHits[i];
@@ -1596,9 +1598,9 @@ namespace HuyenLo.Probes
             }
             return false;
         }
-        private static bool HasSight(Vector2 from, Vector2 to)
+        private bool HasSight(Vector2 from, Vector2 to)
         {
-            int count = Physics2D.Linecast(from, to, ContactFilter2D.noFilter, LineHits);
+            int count = gameObject.scene.GetPhysicsScene2D().Linecast(from, to, ContactFilter2D.noFilter, LineHits);
             for (int i = 0; i < count; i++)
             {
                 var col = LineHits[i].collider;

@@ -1049,16 +1049,18 @@ namespace HuyenLo.Probes.Simulation
                     float bestX = giverNpcPos.x;
                     int facing = 1;
                     float[] offsets = { -1.5f, 1.5f, -0.9f, 0.9f, 0f };
+                    var probeHits = new RaycastHit2D[16];
+                    var physics2D = gameObject.scene.GetPhysicsScene2D();
                     for (int k = 0; k < offsets.Length; k++)
                     {
                         float candidateX = giverNpcPos.x + offsets[k];
-                        var hits = Physics2D.RaycastAll(new Vector2(candidateX, giverNpcPos.y + 0.35f), Vector2.down, 0.55f);
+                        int hitCount = physics2D.Raycast(new Vector2(candidateX, giverNpcPos.y + 0.35f), Vector2.down, 0.55f, ContactFilter2D.noFilter, probeHits);
                         bool supported = false;
-                        for (int h = 0; h < hits.Length; h++)
+                        for (int h = 0; h < hitCount; h++)
                         {
-                            var col = hits[h].collider;
-                            if (col != null && !col.isTrigger && hits[h].normal.y > 0.5f &&
-                                Mathf.Abs(hits[h].point.y - giverNpcPos.y) <= 0.15f)
+                            var col = probeHits[h].collider;
+                            if (col != null && !col.isTrigger && probeHits[h].normal.y > 0.5f &&
+                                Mathf.Abs(probeHits[h].point.y - giverNpcPos.y) <= 0.15f)
                             {
                                 supported = true;
                                 break;

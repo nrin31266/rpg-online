@@ -248,7 +248,7 @@ namespace HuyenLo.Probes.UI
                 OpenStartMenu(forceLanding: false);
         }
 
-        private static bool IsAutomatedTestRun()
+        internal static bool IsAutomatedTestRun()
         {
             if (Application.isBatchMode) return true;
             var runner = GameObject.Find("Code-based tests runner");
