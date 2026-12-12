@@ -6,7 +6,7 @@ BASELINE/TUNABLE values require validation. **Realtime Potion use never waits fo
 
 ## Ownership
 
-This document owns auth/tickets/leases, reconnect, checkpoints, transaction receipts, Potion durability, escrow and crash/outage handling. [Design owners](../README.md) govern gameplay; [Playtest](../04-production/playtest-and-balance.md) owns evidence and [Roadmap](../04-production/roadmap.md) delivery order. Production backend/schema is not implemented.
+This document owns auth/tickets/leases, reconnect, checkpoints, transaction receipts, Potion durability, escrow and crash/outage handling. [Design owners](../README.md) govern gameplay; [Playtest](../04-production/playtest-and-balance.md) owns evidence and [Roadmap](../04-production/roadmap.md) / [Online Backlog](../04-production/online-handoff-and-backlog.md) own delivery order. Stack locked for Online MVP: Unity `6000.5.9f1` Dedicated Server + FishNet `4.7.5` + ASP.NET Core 8 Minimal API + PostgreSQL 16 (production online code is staged in `ONL-01..10` and not yet merged on `main`).
 
 <a id="network-authority"></a>
 
@@ -23,7 +23,7 @@ PlayerRegistry is keyed by characterId with connection binding/MapId. Threat/con
 
 Clients may anticipate visuals, not damage. Dead actors still receive valid world/target snapshots; alive-only observer filters cannot hide their HUD.
 
-**PvP admission:** Server owns the two-participant invite/MatchId, Countdown/Active, HP/MP/Food/CD/Potion quota and realtime outcome. Stake belongs to the design set; acceptance must match it exactly. Spring locks both character rows in stable ID order, validates funds/leases, holds each stake and writes both pre-Arena checkpoints in **one inviteId transaction**. Failure rolls back both and creates no MatchId.
+**PvP admission:** Server owns the two-participant invite/MatchId, Countdown/Active, HP/MP/Food/CD/Potion quota and realtime outcome. Stake belongs to the design set; acceptance must match it exactly. Authoritative Backend locks both character rows in stable ID order, validates funds/leases, holds each stake and writes both pre-Arena checkpoints in **one inviteId transaction**. Failure rolls back both and creates no MatchId.
 
 Only HELD ACK permits creating/binding MatchId/countdown; ACTIVE must ACK before combat/**120 s** clock. Settlement never debits stakes again.
 
@@ -31,7 +31,7 @@ Only HELD ACK permits creating/binding MatchId/countdown; ACTIVE must ACK before
 
 At **120 s**, surviving participants DRAW without comparing HP.
 
-Spring computes pot/fee/refund and commits Gold/Journey/settlement receipt atomically, without replaying combat. WIN/FORFEIT pays winner **90% pot**; DRAW pays each **90% stake**; pre-active cancel/SYSTEM_ABORT refunds **100%**. Same MatchId retry returns its receipt. Backend failure leaves refund pending until recovery.
+Authoritative Backend computes pot/fee/refund and commits Gold/Journey/settlement receipt atomically, without replaying combat. WIN/FORFEIT pays winner **90% pot**; DRAW pays each **90% stake**; pre-active cancel/SYSTEM_ABORT refunds **100%**. Same MatchId retry returns its receipt. Backend failure leaves refund pending until recovery.
 
 Orphan reconciliation refunds100% only if unsettled; lost ACK after settlement cannot refund again. PvE receipts are not PvP receipts.
 
@@ -45,11 +45,11 @@ P0 is local/LAN. Bind backend/server to configured reachable addresses; localhos
 
 ## Accounts, characters and sessions
 
-**Admin-created accounts:** no player Register. A protected admin CLI/seed/endpoint creates unique usernames, Spring Security BCrypt/Argon2 hashes through pinned packages, enabled state and test characters. No plaintext passwords in Git/logs. Character Select supports multiple characters/account; P0 does not need Character Create UI.
+**Demo & self-service accounts:** Start Menu supports Register (`POST /api/v1/auth/register`), Login, Character Create (`characterName`, fixed `headIndex` chosen at creation) and Character Select (`a-z0-9`, min 4 chars for credentials), plus seeded test accounts (`demo1..demo4`) and an offline `-offline` flag for local automated tests. Passwords use BCrypt/Argon2 hashes through pinned packages; no plaintext passwords in Git/logs. Character Select supports multiple characters/account.
 
 `demo_new`, `demo_class`, `demo_mid`, `demo_end_sword`, `demo_end_bow` are fixture labels, not save authority.
 
-Flow: Boot/Main Menu → Login → Character Select → connecting overlay → World at checkpoint; new characters start Vân Khê Thôn. No email/OAuth/password recovery/server browser/separate Loading Scene. Spring returns a short-lived API session token. Character Select reads account-owned `characterId, name, level, class`; Client inventory/Gold is untrusted.
+Flow: Boot/Main Menu → Login → Character Select → connecting overlay → World at checkpoint; new characters start Vân Khê Thôn. No email/OAuth/password recovery/server browser/separate Loading Scene. Backend API returns a short-lived API session token. Character Select reads account-owned `characterId, name, level, class, headIndex`; Client inventory/Gold is untrusted.
 
 Character selection requests a **one-time game ticket, TTL60 s**, bound to accountId/characterId/sessionId/expiry/nonce. Client submits it during connection approval; Game Server exchanges it with service credentials. Backend checks login/ownership/expiry/nonce, unconsumed ticket and no active lease. **Consume ticket + allocate lease atomically.** Reject expiry/replay; Client characterId alone proves no ownership.
 
@@ -65,7 +65,7 @@ ACTIVE PvP instead forfeits immediately; pre-ACTIVE cancels/refunds. On grace ex
 
 HP=0 remains dead at SafeAnchor with village/scroll choices; reconnect is not free revival. A new character without a checkpoint starts Vân Khê Thôn full HP/MP. Invalidated content MapId falls back to Vân Khê Thôn while preserving clamped HP/MP.
 
-Session loss clears Food/status/CD/action/threat/focus; short resume retains live runtime. In-session death is different: valid observer focus remains under [input contract](gameplay-runtime.md#input-contract). Runtime PlayerId maps to characterId, not NGO clientId.
+Session loss clears Food/status/CD/action/threat/focus; short resume retains live runtime. In-session death is different: valid observer focus remains under [input contract](gameplay-runtime.md#input-contract). Runtime PlayerId maps to characterId, not FishNet connection clientId.
 
 Maintain `spent + unspent = 5 × (L−1)`. The novice reset occurs once; late class admission does not reset total points to20. Commit actual `ClassChosenLevel` with class and preserve through leveling/reset/reload. [Combat evaluator](../01-design/combat-and-character.md#class-combat) prevents HP loss on late Bow admission. Class fixtures must supply this datum.
 
@@ -73,7 +73,7 @@ Existing class data missing it needs a source-verified migration/import, never c
 
 <a id="persistence"></a>
 
-## Spring Boot and PostgreSQL persistence
+## Authoritative Backend and PostgreSQL persistence
 
 Durable character state: level/EXP/class/`ClassChosenLevel`/attributes/points/reset flag; Gold/Journey; inventory/storage/equipment instances; learned SkillIds; per-QuestId progress/entitlements; `MpPotionTutorialArmed`/`MpPotionTutorialCompleted`; story/unlock/summary flags; receipts; checkpoint `(MapId,HP,MP,safePosition for safe areas,checkpointSeq,sessionGeneration,updatedAt)`.
 
@@ -110,7 +110,7 @@ Arena persists recovery-needed consume/receipt/quota, not live Arena HP/MP over 
 
 `sessionGeneration + checkpointSeq` is monotonic; reject late pre-transition/death/escrow packets. Only Game Server supplies state. Retry failed periodic writes with the same ID. A crash may lose roughly one checkpoint cycle except critical boundaries, not already committed inventory/progression. Logout waits for critical ACK; prolonged outage closes with notice and next join uses last durable state.
 
-**Transaction boundary:** Server computes once from definitions/snapshots: deathID, contribution/quest eligibility, rolls/enhance RNG and inventory preview. Spring never reruns combat/drop formulas. Internal service validates credential/lease/generation/commandId/expected revisions/IDs/capacity/ownership, then commits deltas/canonical result.
+**Transaction boundary:** Server computes once from definitions/snapshots: deathID, contribution/quest eligibility, rolls/enhance RNG and inventory preview. Backend API never reruns combat/drop formulas. Internal service validates credential/lease/generation/commandId/expected revisions/IDs/capacity/ownership, then commits deltas/canonical result.
 
 Receipt lookup precedes revision checking; new commands require current lease/revision.
 
@@ -126,7 +126,7 @@ Backend/DB failure pauses mutations/reward-generating actions/PvP and reports in
 
 **Escrow recovery:** inviteId precedes MatchId. HELD locks both rows, validates stake/funds, debits each W and writes pre-Arena checkpoints; same-invite retry cannot debit again. HELD ACK permits MatchId bind/countdown; ACTIVE ACK precedes combat. Unaccepted invite expiry never debits. HELD/BIND failure, pre-ACTIVE disconnect or Server crash refunds100% idempotently.
 
-Server WIN/FORFEIT identifies the actual two participants. Spring pays winner `2W ×0.90`; DRAW each `W ×0.90`; SYSTEM_ABORT each W. Fee and winner **Journey +200** share the two-row settlement transaction/receipt. Receipt precedes revision; committed terminal outcome blocks conflicting settlement.
+Server WIN/FORFEIT identifies the actual two participants. Backend API pays winner `2W ×0.90`; DRAW each `W ×0.90`; SYSTEM_ABORT each W. Fee and winner **Journey +200** share the two-row settlement transaction/receipt. Receipt precedes revision; committed terminal outcome blocks conflicting settlement.
 
 Reconcile unbound HELD after **60 s**, or orphaned matches after **90 s** without server heartbeat, **only without settlement receipt**. Locks/unique state serialize result/refund races. During outage refund remains pending, never displayed as returned before ACK. Valid Potion consumption is not refunded. No separate payout service is needed.
 
@@ -141,7 +141,7 @@ Boss may appear earlier after restart: avoid deliberate restarts during demonstr
 | Timer/state | Authority | Empty map/restart |
 | --- | --- | --- |
 | Normal/Linh slot deadline and cap occupancy | Global SpawnManager/Server RAM | AI may pause; resolve each due slot once on re-entry; restart creates/rolls a new life |
-| Ground-loot deadline/claim | Server windows; Spring/PostgreSQL pile/claim | UTC continues; restore only unexpired piles |
+| Ground-loot deadline/claim | Server windows; Backend API/PostgreSQL pile/claim | UTC continues; restore only unexpired piles |
 | Boss spawn/death/HP/phase | Server RAM | Countdown continues without players; restart one full-HP Alive Boss, discard old encounter/threat/contribution |
 | Skill/Food/Potion/status/exact HP/MP/position | Server session clock/RAM | Short resume retains; session loss restores checkpoint and clears Food/CD/status under [recovery policy](#profile-authority) |
 
@@ -161,7 +161,7 @@ Live resume uses the same RAM/pending IDs, not reloaded old inventory. A new ses
 
 **OPEN POT-01:** select minimal durable handoff/crash policy for accepted-but-uncommitted commands. A RAM queue loses debit on crash and fails the invariant. Spike serial write-behind with a small recovery record/reservation if needed, not a default multilayer journal/event sourcing/Kafka. Before G-D/G-T prove no duplicate consumption and no infinite Potion-refund loop on crash/rejoin.
 
-**Preferred spike candidate, not LOCKED:** flush a minimal local durable immutable Potion record **before healing**, then async Spring/PostgreSQL commit. On restart reconcile unresolved records against receipts before a new writer. Measure flush latency; pin generation/sequence and qualifying onboarding delta. Compare backend reservation, which may put network ACK on the healing path.
+**Preferred spike candidate, not LOCKED:** flush a minimal local durable immutable Potion record **before healing**, then async Backend API/PostgreSQL commit. On restart reconcile unresolved records against receipts before a new writer. Measure flush latency; pin generation/sequence and qualifying onboarding delta. Compare backend reservation, which may put network ACK on the healing path.
 
 A local record alone proves neither disk/machine loss nor multi-server failover: define supported failure scope/replay/fencing at G-D. Candidate selection is not gate completion.
 
@@ -203,7 +203,7 @@ Proposed logical record: `(characterId,QuestId,questEpoch,objective/source,sourc
 
 **Ordering:** source/death transaction persists eligible active group, RNG success **and failure**, entitlement before ground exposure; rollback creates no grant. Payload is immutable. Pickup atomically adds Inventory/marks Claimed/writes receipt+revisions; uncertain ACK queries receipt, never regrants. Merge records survivor mapping/delta; split cannot duplicate the incoming ID.
 
-Turn-in atomically consumes/rewards/completes/marks Consumed/cleans rights. Spring validates credential/lease/ownership/revisions/constraints and commits Server results, not a second realtime combat/quest engine.
+Turn-in atomically consumes/rewards/completes/marks Consumed/cleans rights. Backend API validates credential/lease/ownership/revisions/constraints and commits Server results, not a second realtime combat/quest engine.
 
 **Bounds:** objective-needed quantities only, with bag+outstanding rights serialized by revision; cap-reaching kills add no rights. Finite TTL is TUNABLE; **60 s** is a possible probe matching the regular pipeline, not a lock. One active representation per right/current writer/session; epoch/generation rejects old pickup.
 
@@ -233,7 +233,7 @@ G-D acceptance: crash before/after source/death/claim/turn-in commit, lost ACK, 
 
 Death result pins `deathId/mobIdentityRef/variant/life/MapId` and each recipient's active QuestId/objectiveGroup **before reward/step transitions**. [Quest](../01-design/quests-and-narrative.md#mob-identity-credit) defines standard eligibility, without SpawnGroup whitelists/quest-map gates; markers/variants/Boss use typed predicates.
 
-Spring validates trusted result/lease/definition revision/constraints, never queries mobs or computes damage.
+Backend API validates trusted result/lease/definition revision/constraints, never queries mobs or computes damage.
 
 Group/slot/sourceMap/death position is provenance/recovery, not credit whitelist. Q8/Q10/Q11 material retains actual deathMap/anchor, including Q10 Bạch Vân Nhai, with same-map fallback. RNG outcome pins `(deathId,characterId,questEpoch,objectiveGroup,objectiveId,definitionRevision)` + eligible snapshot + success/failure + immutable payload/right refs.
 

@@ -1,8 +1,7 @@
 # Huyền Lộ — working contract
 
 The shared Unity project is `apps/client-unity`. ProjectVersion, manifest and lockfile own versions.
-Only the Unity foundation exists; production gameplay and Spring/PostgreSQL are not implemented.
-[Roadmap](docs/04-production/roadmap.md) owns delivery state; designs and fixtures do not prove completion.
+Only the Unity foundation (offline playable vertical slice) exists on `main`; the locked Online MVP stack (Unity `6000.5.9f1` Dedicated Server + FishNet `4.7.5` + ASP.NET Core 8 Minimal API + PostgreSQL 16) is specified in [Online Backlog](docs/04-production/online-handoff-and-backlog.md) and [Roadmap](docs/04-production/roadmap.md). Designs and fixtures do not prove completion.
 
 ## Read for the task
 
@@ -24,8 +23,8 @@ intentional contract changes update that owner and its consumers; other document
 
 - Client and Dedicated builds use one Unity gameplay/definition source and revision. Input/UI creates intents;
   session authority validates and decides outcomes. Presentation and AnimationEvents do not cause damage.
-- Dedicated owns simulation/combat. Spring owns durable transactions; PostgreSQL stores progression. Do not put
-  a second combat engine in Java, SQL in the Client or authoritative saves in local JSON.
+- Dedicated owns simulation/combat. Backend API (`apps/backend`, ASP.NET Core 8 Minimal API) owns durable transactions; PostgreSQL stores progression. Do not put
+  a second combat engine in the Backend, SQL in the Client or authoritative saves in local JSON.
 - ScriptableObjects are definitions with stable IDs; mutable runtime state is separate. Reuse project patterns;
   add no speculative DI, event bus, ECS, engine, transport or framework.
 - Generic skills do not change the game contract. Rigidbody 3D, humanoid rigs, local saves, gamepads and other
