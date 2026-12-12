@@ -282,6 +282,7 @@ namespace HuyenLo.MapArtwork.Tests
             Assert.IsNotNull(GameObject.Find("ZoneChart"));
             Assert.IsNotNull(GameObject.Find("ToggleMiniMapBtn"));
             bool wasMini = ui.HudView.MiniMapVisible;
+            Assert.IsTrue(wasMini, "MiniMap must be visible by default");
             Click("ToggleMiniMapBtn");
             yield return null;
             Assert.AreEqual(!wasMini, ui.HudView.MiniMapVisible);
@@ -827,6 +828,12 @@ namespace HuyenLo.MapArtwork.Tests
             Assert.GreaterOrEqual(overlay.SpeechEndsAt - Time.unscaledTime, 8.0f, "NPC speech bubble must stay readable >= 8.5s");
             Assert.That(overlay.ActiveSpeechRichText, Does.Contain("<color="), "Important NPC/location/quest terms must be highlighted");
             Assert.That(overlay.ActiveSpeechRichText, Does.Contain("Bách Luyện"));
+            Assert.That(overlay.ActiveSpeechRichText, Does.Contain("#9E3800"));
+            Assert.That(overlay.ActiveSpeechRichText, Does.Contain("#0E4D7A"));
+            Assert.That(overlay.ActiveSpeechRichText, Does.Contain("#145C27"));
+            Assert.That(overlay.ActiveSpeechRichText, Does.Contain("#8F1D18"));
+            Assert.That(overlay.ActiveSpeechRichText, Does.Not.Contain("#FFE07D").And.Not.Contain("#8BE4FF").And.Not.Contain("#A4F5B8"),
+                "Light-parchment NPC speech bubbles must not use washed-out pastel highlights");
 
             var speechRt = overlay.GetComponentsInChildren<Transform>(false).First(t => t.name == "Speech").GetComponent<RectTransform>();
             var tmp = speechRt.GetComponentInChildren<TMPro.TMP_Text>(true);

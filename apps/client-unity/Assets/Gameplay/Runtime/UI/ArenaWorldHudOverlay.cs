@@ -116,40 +116,41 @@ namespace HuyenLo.Probes.UI
 
         private static readonly (string phrase, string color)[] NpcSpeechHighlights =
         {
-            ("Vân Khê Thôn", "#8BE4FF"),
-            ("Thanh Trúc Viện", "#8BE4FF"),
-            ("Sương Hoa Nguyên", "#8BE4FF"),
-            ("Trúc Ảnh Lâm", "#8BE4FF"),
-            ("Bạch Vân Nhai", "#8BE4FF"),
-            ("Xích Nham Cốc", "#8BE4FF"),
-            ("Cổ Ấn Cấm Địa", "#8BE4FF"),
-            ("Luận Võ Đài", "#8BE4FF"),
-            ("Huyền Nham Cự Thú", "#A4F5B8"),
-            ("Huyền Tinh Thạch", "#A4F5B8"),
-            ("Mảnh Trấn Ấn", "#A4F5B8"),
-            ("Vải Bọc Chuôi", "#A4F5B8"),
-            ("bản đồ mạch đá", "#A4F5B8"),
-            ("Nấm Sương", "#A4F5B8"),
-            ("Linh Biến", "#A4F5B8"),
-            ("Thủ lĩnh", "#A4F5B8"),
-            ("Học Viện", "#8BE4FF"),
-            ("Vân Khê", "#8BE4FF"),
-            ("Lâm Bá", "#FFE07D"),
-            ("Mộc An", "#FFE07D"),
-            ("Yên Thảo", "#FFE07D"),
-            ("Bách Luyện", "#FFE07D"),
-            ("Hạo Vũ", "#FFE07D"),
-            ("Phong Dư", "#FFE07D"),
-            ("Diệp Lam", "#FFE07D"),
-            ("cường hóa", "#A4F5B8"),
-            ("phong ấn", "#A4F5B8"),
-            ("vật chứng", "#A4F5B8"),
-            ("tỷ thí", "#A4F5B8"),
-            ("Cự Thú", "#A4F5B8"),
-            ("Bí kíp", "#A4F5B8"),
-            ("bí kíp", "#A4F5B8"),
-            ("Kinh nghiệm", "#A4F5B8"),
-            ("Vàng", "#FFE07D")
+            ("Vân Khê Thôn", "#0E4D7A"),
+            ("Thanh Trúc Viện", "#0E4D7A"),
+            ("Sương Hoa Nguyên", "#0E4D7A"),
+            ("Trúc Ảnh Lâm", "#0E4D7A"),
+            ("Bạch Vân Nhai", "#0E4D7A"),
+            ("Xích Nham Cốc", "#0E4D7A"),
+            ("Cổ Ấn Cấm Địa", "#0E4D7A"),
+            ("Luận Võ Đài", "#0E4D7A"),
+            ("Huyền Nham Cự Thú", "#8F1D18"),
+            ("Huyền Tinh Thạch", "#145C27"),
+            ("Mảnh Trấn Ấn", "#145C27"),
+            ("Vải Bọc Chuôi", "#145C27"),
+            ("bản đồ mạch đá", "#145C27"),
+            ("Nấm Sương", "#145C27"),
+            ("Linh Biến", "#8F1D18"),
+            ("Thủ lĩnh", "#8F1D18"),
+            ("Học Viện", "#0E4D7A"),
+            ("Vân Khê", "#0E4D7A"),
+            ("Lâm Bá", "#9E3800"),
+            ("Mộc An", "#9E3800"),
+            ("Yên Thảo", "#9E3800"),
+            ("Bách Luyện", "#9E3800"),
+            ("Hạo Vũ", "#9E3800"),
+            ("Phong Du", "#9E3800"),
+            ("Phong Dư", "#9E3800"),
+            ("Diệp Lam", "#9E3800"),
+            ("cường hóa", "#145C27"),
+            ("phong ấn", "#145C27"),
+            ("vật chứng", "#145C27"),
+            ("tỷ thí", "#145C27"),
+            ("Cự Thú", "#8F1D18"),
+            ("Bí kíp", "#145C27"),
+            ("bí kíp", "#145C27"),
+            ("Kinh nghiệm", "#145C27"),
+            ("Vàng", "#9E3800")
         };
 
         private static string FormatNpcSpeechRichText(string raw)
@@ -160,8 +161,8 @@ namespace HuyenLo.Probes.UI
                 current = WrapOutsideRichTags(current, NpcSpeechHighlights[i].phrase, NpcSpeechHighlights[i].color);
             for (int q = 12; q >= 1; q--)
             {
-                current = WrapOutsideRichTags(current, $"[Q{q}]", "#FFE07D");
-                current = WrapOutsideRichTags(current, $"Q{q}", "#FFE07D");
+                current = WrapOutsideRichTags(current, $"[Q{q}]", "#8F1D18");
+                current = WrapOutsideRichTags(current, $"Q{q}", "#8F1D18");
             }
             return current;
         }
@@ -172,11 +173,16 @@ namespace HuyenLo.Probes.UI
                 return input;
             var sb = new System.Text.StringBuilder(input.Length + 32);
             bool inTag = false;
+            int colorDepth = 0;
             int i = 0;
             while (i < input.Length)
             {
                 if (input[i] == '<')
                 {
+                    if (i + 7 <= input.Length && string.CompareOrdinal(input, i, "<color=", 0, 7) == 0)
+                        colorDepth++;
+                    else if (i + 8 <= input.Length && string.CompareOrdinal(input, i, "</color>", 0, 8) == 0)
+                        colorDepth = Mathf.Max(0, colorDepth - 1);
                     inTag = true;
                     sb.Append(input[i++]);
                     continue;
@@ -187,7 +193,7 @@ namespace HuyenLo.Probes.UI
                     sb.Append(input[i++]);
                     continue;
                 }
-                if (!inTag && i + term.Length <= input.Length && string.CompareOrdinal(input, i, term, 0, term.Length) == 0)
+                if (!inTag && colorDepth == 0 && i + term.Length <= input.Length && string.CompareOrdinal(input, i, term, 0, term.Length) == 0)
                 {
                     bool prevOk = i == 0 || !char.IsLetterOrDigit(input[i - 1]);
                     bool nextOk = i + term.Length == input.Length || !char.IsLetterOrDigit(input[i + term.Length]);
