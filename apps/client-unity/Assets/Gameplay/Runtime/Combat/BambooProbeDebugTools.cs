@@ -100,7 +100,7 @@ namespace HuyenLo.Probes
         private void Awake()
         {
             useGUILayout = !useExternalHud;
-            ShowColliders = true;
+            SetAllDebugOverlays(!useExternalHud);
             checkpointNames = System.Array.ConvertAll(checkpoints, p => p.label);
             combat = GetComponent<BambooProbeCombatSession>();
             motor = GetComponent<BambooProbeMotor>();
@@ -369,7 +369,7 @@ namespace HuyenLo.Probes
                 }
                 if (Tab == DevTab.General)
                 {
-                    if (GUILayout.Button("Hồi sinh tại chỗ", GUILayout.Height(30))) RespawnHere();
+                    if (GUILayout.Button("Hồi phục tại chỗ", GUILayout.Height(30))) RespawnHere();
                     GUILayout.BeginHorizontal();
                     if (GUILayout.Button("Về điểm đầu [F5]", GUILayout.Height(30))) ResetPlayer();
                     if (GUILayout.Button("Reset tất cả", GUILayout.Height(30))) ResetAll();

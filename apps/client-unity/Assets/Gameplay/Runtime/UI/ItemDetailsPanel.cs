@@ -176,13 +176,13 @@ namespace HuyenLo.Probes.UI
         {
             if (def == null || !def.canEnhance) return;
             lines.Add(stats.tinhHoa1Unlocked
-                ? $"<color=#146326><b>(+4) {stats.tinhHoa1Text}</b></color>"
-                : $"<color=#7a7066>(+4) {stats.tinhHoa1Text}</color>");
+                ? $"<color=#146326><b>Thuộc tính ẩn (+4): {stats.tinhHoa1Text}</b></color>"
+                : $"<color=#7a7066>Thuộc tính ẩn (+4): {stats.tinhHoa1Text}</color>");
             if (def.tier >= 3)
             {
                 lines.Add(stats.tinhHoa2Unlocked
-                    ? $"<color=#8a4b00><b>(+8) {stats.tinhHoa2Text}</b></color>"
-                    : $"<color=#7a7066>(+8) {stats.tinhHoa2Text}</color>");
+                    ? $"<color=#8a4b00><b>Thuộc tính ẩn (+8): {stats.tinhHoa2Text}</b></color>"
+                    : $"<color=#7a7066>Thuộc tính ẩn (+8): {stats.tinhHoa2Text}</color>");
             }
         }
 

@@ -37,13 +37,13 @@ namespace HuyenLo.MapArtwork.Editor
                 for(int pass=0;pass<2;pass++)
                 {
                     GameplayMapAuthoring.ReplaceConfiguredZone(s,ArenaMockZoneManager.BachVanNhaiZoneId);
-                    if(z.mapRoot!=root||z.mobs.Length!=25||!actors.SequenceEqual(z.mobs.Select(m=>m.view))||!definitions.SequenceEqual(z.mobs.Select(m=>m.view.Definition))||!policies.SequenceEqual(z.mobs.Select(m=>m.level+"/"+m.spawnGroup+"/"+m.fixedAppearance+"/"+m.linhBien)))throw new InvalidOperationException("Map05 actor/root identity or policy changed");
+                    if(z.mapRoot!=root||z.mobs.Length!=99||!actors.SequenceEqual(z.mobs.Select(m=>m.view))||!definitions.SequenceEqual(z.mobs.Select(m=>m.view.Definition))||!policies.SequenceEqual(z.mobs.Select(m=>m.level+"/"+m.spawnGroup+"/"+m.fixedAppearance+"/"+m.linhBien)))throw new InvalidOperationException("Map05 actor/root identity or policy changed");
                     for(int i=0;i<others.Length;i++)if(signatures[i]!=Signature(others[i].mapRoot)+Signature(others[i].spawnRoot))throw new InvalidOperationException("Other map changed: "+others[i].zoneId);
                     for(int i=0;i<cameras.Length;i++)if(cameraSignatures[i]!=Signature(cameras[i]))throw new InvalidOperationException("Shared camera changed");
                     if(!eligibility.SequenceEqual(world.Anchors.Select(a=>a.id+"/"+a.kind+"/"+a.requiredLevel+"/"+a.requiredQuestId+"/"+a.destinationZoneId)))throw new InvalidOperationException("World eligibility changed");
                     if(root.GetComponentsInChildren<Collider2D>(true).Length<48||root.GetComponentsInChildren<MapPhysicsReviewRig>(true).Length!=0||root.GetComponentsInChildren<BambooProbeMotor>(true).Length!=0||root.GetComponentsInChildren<Camera>(true).Length!=0)throw new InvalidOperationException("Unexpected review actor/physics in production root");
                 }
-                return "PASS two replacements;25 real actors/root and all other zone artwork,spawns,cameras and eligibility unchanged";
+                return "PASS two replacements;99 real actors/root and all other zone artwork,spawns,cameras and eligibility unchanged";
             }
             finally{EditorSceneManager.ClosePreviewScene(s);}
         }

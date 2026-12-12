@@ -40,15 +40,15 @@ Tên Boss đổi theo tiến độ Q12 của **từng nhân vật**: chưa hoàn
 
 ## Q1–Q12 và nhiệm vụ
 
-Mỗi mục nêu việc người chơi làm, phần thưởng và bước tiếp theo. Điều kiện ghi nhận và xử lý dữ liệu nằm ở [quy tắc nhiệm vụ](#quest-rules).
+Bản demo offline dùng chuỗi dưới đây. Lời nhận và trả nhiệm vụ nằm trong `QuestSession`, mục tiêu và thưởng trong `QuestCatalog`. Các quy tắc thế giới chung, giao dịch và khôi phục qua kết nối ở phần sau dành cho online.
 
 <a id="q1--người-mới-đến-vân-khê-thôn--1"></a>
 
 ### Q1 — Sơ Nhập Vân Khê / 1
 
-Lâm Bá: “Đấu khí mới khai, nhớ rõ tiệm dược, lò rèn và thương khố trong thôn. Đủ lễ rồi hãy quay về.” Lâm Bá → Lâm Bá.
+Lâm Bá nói “Sáng nay ta chẳng nghe tiếng chim bên bến. Con ghé thăm Yên Thảo, Bách Luyện và Mộc An, xem họ có thấy gì lạ không.”
 
-**Thứ tự thực hiện:** Đi tới khu dược chào Yên Thảo → lò rèn chào Bách Luyện → thương khố chào Mộc An rồi báo Lâm Bá (bỏ bước quan sát cổng làng dư thừa vì Q2 đã trực tiếp dẫn qua cầu sang Thanh Trúc Viện). Các NPC đứng đúng khu chức năng riêng.
+Gặp Yên Thảo, Bách Luyện và Mộc An theo thứ tự bất kỳ. Mỗi người tính một lần. Trở lại gặp Lâm Bá.
 
 **Thưởng:** Bù EXP tới Lv 2 + 60 Vàng. **Mở tiếp:** Q2 sau Q1 + Lv 2.
 
@@ -56,9 +56,9 @@ Lâm Bá: “Đấu khí mới khai, nhớ rõ tiệm dược, lò rèn và thư
 
 ### Q2 — Sơ Luyện Thân Pháp / 2
 
-Mộc An: “Qua cầu phía tây sang Thanh Trúc Viện lấy Vải Bọc Chuôi mang về. Bách Luyện đang chuẩn bị kiếm tập cho con.” Mộc An → Mộc An.
+Mộc An nói “Bách Luyện cần vải bọc chuôi kiếm. Qua lối tây, nhảy lên bậc đá ở Thanh Trúc Viện. Cuộn vải còn trong hòm binh khí đấy.”
 
-**Thứ tự thực hiện:** Qua cầu phía tây Vân Khê Thôn sang Thanh Trúc Viện, tương tác giá binh khí lấy Vải Bọc Chuôi (`q_vai_boc_chuoi`), nhặt vào túi rồi mang về cho Mộc An.
+Qua lối tây sang Thanh Trúc Viện. Nhảy lên bậc, mở Hòm Binh Khí, nhặt Vải Bọc Chuôi (`q_vai_boc_chuoi`) rồi trở về gặp Mộc An.
 
 **Thưởng:** Bù EXP tới Lv 3 + 90 Vàng. **Mở tiếp:** Q3 sau Q2 + Lv 3.
 
@@ -66,7 +66,7 @@ Mộc An: “Qua cầu phía tây sang Thanh Trúc Viện lấy Vải Bọc Chu�
 
 ### Q3 — Sơ Thức Kiếm Phong / 3
 
-Bách Luyện: “Thanh kiếm sắt này đã cùn, lại mẻ lưỡi, nhưng còn đủ dùng. Ra sân tập cho quen tay rồi trở lại đây.” Bách Luyện → Bách Luyện.
+Bách Luyện nói “Ta vừa bọc lại chuôi cho vừa tay con. Trang bị kiếm, sang Thanh Trúc Viện phá bốn bù nhìn. Nhớ bước vào tầm rồi mới vung kiếm.”
 
 **Thứ tự thực hiện:** Nhận và mặc Khuyết Nhận Kiếm, hạ 4 Bù Nhìn ở sân tập rồi báo Bách Luyện. Có thể đánh lại cùng một bù nhìn sau khi nó hồi sinh. [Điều kiện ghi nhận](#q3-chi-tiet).
 
@@ -76,9 +76,9 @@ Bách Luyện: “Thanh kiếm sắt này đã cùn, lại mẻ lưỡi, nhưng 
 
 ### Q4 — Trừ Yêu Luyện Kiếm / 3
 
-Yên Thảo: “Lấy Nấm Sương cho ta xem. Mang đủ thì ta gửi con bộ Hắc Giáp để lần sau ra đồng an toàn hơn.” Yên Thảo → Yên Thảo.
+Yên Thảo nói “Bụng rỗng mà vào rừng sao? Ăn Mạch Hương Bính để hồi sức dần. Ta cần năm Nấm Sương từ đám Nấm Yêu ngoài cửa đông.”
 
-**Thứ tự thực hiện:** Sang Sương Hoa Nguyên hạ Nấm Yêu thu thập đủ 5 `Nấm Sương` (`q_nam_suong`, tỉ lệ rơi ~35%, ràng buộc nhiệm vụ), sau đó mang về trả Yên Thảo để nhận thưởng bộ `Hắc Giáp`. [Điều kiện ghi nhận](#q4-chi-tiet).
+Mua Mạch Hương Bính ở tiệm Yên Thảo và ăn trước chuyến săn đầu tiên. Sang Sương Hoa Nguyên, thu 5 Nấm Sương từ Nấm Yêu rồi trả Yên Thảo. [Điều kiện ghi nhận](#q4-chi-tiet).
 
 **Thưởng:** `Hắc Giáp` (`arm_1_hac_giap`) + trả nhiệm vụ bù EXP tới Lv 4 + 50 Vàng. **Mở tiếp:** Q5 sau Q4 + Lv 4.
 
@@ -86,9 +86,9 @@ Yên Thảo: “Lấy Nấm Sương cho ta xem. Mang đủ thì ta gửi con b�
 
 ### Q5 — Hành Trang Xuất Sơn / 4
 
-Yên Thảo: “Khoác Hắc Giáp vào rồi cầm lộ phí mua phần thức ăn lót dạ, vững bước hẵng ra Sương Hoa Nguyên săn Sương Lang.” Yên Thảo → Yên Thảo.
+Yên Thảo nói “Sương Lang đã kéo xuống ven thôn. Mặc Hắc Giáp, lấy 320 Vàng này mua hai bình hồi máu và hai bình hồi linh lực. Hãy đẩy lùi tám con.”
 
-**Thứ tự thực hiện:** Mặc `Hắc Giáp` vừa nhận ở Q4 (`Equip arm_1_hac_giap`) → nhận **120 Vàng** lộ phí từ Yên Thảo → mở tiệm Yên Thảo mua 1 phần thức ăn (`BuyFood`) → dùng thức ăn (`UseFood`) → ra Sương Hoa Nguyên hạ 8 Sương Lang rồi về báo Yên Thảo. [Điều kiện ghi nhận](#q5-chi-tiet).
+Mặc Hắc Giáp. Yên Thảo ứng 320 Vàng khi nhận nhiệm vụ để mua 2 Hồi Nguyên Dịch I và 2 Tụ Linh Dịch I. Hạ 8 Sương Lang ở Sương Hoa Nguyên rồi báo Yên Thảo. [Điều kiện ghi nhận](#q5-chi-tiet).
 
 **Thưởng:** Trả nhiệm vụ bù EXP tới Lv 5 + 80 Vàng. **Mở tiếp:** Q6 sau Q5 + Lv 5.
 
@@ -96,9 +96,9 @@ Yên Thảo: “Khoác Hắc Giáp vào rồi cầm lộ phí mua phần thức 
 
 ### Q6 — Bái Sư Nhập Môn / 5
 
-Lâm Bá: “Qua Thanh Trúc Viện gặp hai người hướng dẫn. Kiếm hay cung, con tự chọn.” Lâm Bá → người hướng dẫn đã chọn (Phong Du hoặc Diệp Lam).
+Phong Du nói “Người cầm kiếm bước tới nơi cung thủ thường lùi. Hãy nghe cả ta và Diệp Lam trước khi chọn đường của mình.”
 
-**Thứ tự thực hiện:** Nhận nhiệm vụ từ Phong Du rồi gặp cả Phong Du và Diệp Lam tại Thanh Trúc Viện (`Chào/Thỉnh giáo`) → tự tháo Khuyết Nhận Kiếm vào túi → nhập phái với người hướng dẫn đã chọn → mặc vũ khí bậc I, học bí kíp nhập môn (`LearnIntroManual`), phân bổ ít nhất một điểm thuộc tính → dùng chiêu nhập môn ở sân tập → báo người hướng dẫn để nhận Tụ Linh Dịch I.
+Nhận từ Phong Du rồi thỉnh giáo cả Phong Du và Diệp Lam ở Thanh Trúc Viện. Tháo Khuyết Nhận Kiếm, chọn phái, mặc vũ khí I, học bí kíp nhập môn và cộng ít nhất một điểm thuộc tính. Dùng chiêu nhập môn kết liễu 3 Bù Nhìn tại sân tập rồi 6 Sương Lang ở Sương Hoa Nguyên. Đòn hụt và sát thương không kết liễu đều không tăng bộ đếm. Báo người hướng dẫn phái đã chọn.
 
 Không cần uống bình để hoàn thành nhiệm vụ hoặc mở Trúc Ảnh Lâm; [hướng dẫn dùng bình xuất hiện khi cần](#mp-potion-onboarding).
 
@@ -108,29 +108,29 @@ Không cần uống bình để hoàn thành nhiệm vụ hoặc mở Trúc Ản
 
 ### Q7 — Tinh Luyện Sơ Thành / 7
 
-Bách Luyện: “Một nhát búa không thành đồ tốt. Cứ làm cho đều tay.” Bách Luyện → Bách Luyện.
+Bách Luyện nói “Thấy vết rạn trên mặt nhẫn chứ? Con thử dùng Huyền Tinh Thạch cường hóa Thanh Phong Giới lên +1 rồi đeo vào xem.”
 
 **Thứ tự thực hiện:** Chọn nhẫn bậc I, xem trước và nâng lên +1, mặc nhẫn rồi báo Bách Luyện. Nếu thiếu vàng rèn, Bách Luyện cấp bù tối thiểu đủ 100 Vàng khi nhận nhiệm vụ; nếu đã có nhẫn phù hợp từ +1 trở lên thì xác nhận món đang có. [Điều kiện ghi nhận](#q7-chi-tiet).
 
-**Thưởng:** Nhẫn I nếu thiếu; 1 Huyền Tinh Thạch + bù tối thiểu 100 Vàng; trả nhiệm vụ 83 EXP hoặc bù tới Lv 8 nếu còn thiếu. **Mở tiếp:** Q8 sau Q7 + Lv 8; hết Chương I.
+**Thưởng:** Nhẫn I nếu thiếu; 1 Huyền Tinh Thạch + bù tối thiểu 100 Vàng; trả nhiệm vụ 83 EXP hoặc bù tới Lv 8 nếu còn thiếu, thêm 6 bình HP I và 3 bình MP I. **Mở tiếp:** Q8 sau Q7 + Lv 8; hết Chương I.
 
 <a id="q8--dấu-lạ-trong-trúc-ảnh-lâm--8"></a>
 
 ### Q8 — Trúc Lâm Dị Biến / 8
 
-Diệp Lam giải thích trọc khí và Trúc Giáp Thú đôi khi hóa Linh Biến (tỉ lệ xuất hiện ngẫu nhiên ~5%), có aura khác thường; người chơi tự đi tìm. Dấu đục của người trên trấn ấn nối sang điều tra Q10, chưa lộ nguồn nhiễu cuối. Diệp Lam → Diệp Lam.
+Diệp Lam nói “Trúc Giáp Thú vừa húc đổ cả bụi trúc già. Tìm năm Dấu Trọc Khí trên giáp chúng rồi lần theo dấu con Linh Biến.”
 
-**Thứ tự thực hiện:** Nhận từ Diệp Lam. Săn Trúc Giáp Thú để nhặt đủ 5 `Dấu Trọc Khí` (rơi ~30%), sau đó tìm và hạ 1 Trúc Giáp Thú Linh Biến rồi báo Diệp Lam; không có chỉ dẫn vị trí Linh Biến. [Điều kiện ghi nhận](#q8-chi-tiet).
+Thu 5 Dấu Trọc Khí từ Trúc Giáp Thú ở Trúc Ảnh Lâm. Sau đó hạ một Trúc Giáp Thú Linh Biến và trở lại gặp người hướng dẫn phái đã chọn (Phong Du hoặc Diệp Lam).
 
-**Thưởng:** Ít nhất 108 EXP hoặc bù tới Lv 13 nếu còn thiếu, kèm bí kíp tiến cảnh đúng phái (dùng từ Lv 10) + 2 đá. **Mở tiếp:** Mở Bạch Vân Nhai và Xích Nham Cốc; Q9 tùy chọn Lv 12 / Q10 Lv 13 cần Q8.
+**Thưởng:** Ít nhất 108 EXP hoặc bù tới Lv 13 nếu còn thiếu, kèm bí kíp tiến cảnh, vũ khí II đúng phái, Xích Diệm Giáp, 2 đá, 6 bình HP II và 4 bình MP II. **Mở tiếp:** Mở Bạch Vân Nhai và Xích Nham Cốc; Q9 tùy chọn Lv 12 / Q10 Lv 13 cần Q8.
 
 <a id="q9--khảo-chiến-đồng-môn--12"></a>
 
 ### Q9 — Luận Võ Đồng Môn / 12
 
-Hạo Vũ: “Có đồng môn thì thử vài đường. Trong bản mẫu offline cũng có thể tỷ thí trực tiếp cùng ta!” Hạo Vũ → Hạo Vũ.
+Hạo Vũ nói “Đánh yêu vật đã quen rồi, giờ thử sức với đồng môn nhé? Trên đài, chỉ cần sơ hở một nhịp là đổi thế ngay.”
 
-**Thứ tự thực hiện:** Gặp Hạo Vũ hoặc vào `Luận Võ Đài`, bấm **Tỷ thí luyện tập** (hoặc mời/nhận cược 1v1 ngoài mạng) rồi báo Hạo Vũ. Đây là nhiệm vụ tùy chọn; không chặn chính tuyến. [Điều kiện ghi nhận](#q9-chi-tiet).
+Chọn **Tỷ thí luyện tập**, xác nhận **Lên đài**. Một đồng môn AI khác phái sẽ giao đấu ở Luận Võ Đài. Sau kết quả, chọn đấu lại hoặc về thôn báo Hạo Vũ. Có thể đi thẳng Q10 khi đủ điều kiện.
 
 **Thưởng:** 270 EXP + 200 Vàng. **Mở tiếp:** Tùy chọn; không chặn Q10, bỏ qua không thưởng.
 
@@ -138,27 +138,27 @@ Hạo Vũ: “Có đồng môn thì thử vài đường. Trong bản mẫu offl
 
 ### Q10 — Xích Nham Tặc Ảnh / 13
 
-Hạo Vũ: “Đoạt Mạch Tặc đã mò lên Bạch Vân Nhai và Xích Nham Cốc. Đoạt về 6 Vật Chứng cho ta xem xét.” Hạo Vũ → Hạo Vũ.
+Hạo Vũ nói “Ba đoàn hàng bị chặn mà Vàng vẫn còn nguyên. Chỉ mất bản đồ mạch đá. Tìm ba vật chứng ở Bạch Vân Nhai rồi lần sang Xích Nham Cốc.”
 
-**Thứ tự thực hiện:** Nhận từ Hạo Vũ. Săn Đoạt Mạch Tặc (Lv 13) tại Bạch Vân Nhai hoặc Xích Nham Cốc, nhặt đủ 6 `Vật Chứng` (`q_vat_chung_doat_mach`, rơi ~30%) rồi mang về Hạo Vũ. [Điều kiện ghi nhận](#q10-chi-tiet).
+Săn Đoạt Mạch Tặc, nhặt 3 Vật Chứng tại Bạch Vân Nhai rồi 3 tại Xích Nham Cốc. Trở về gặp Hạo Vũ. [Điều kiện ghi nhận](#q10-chi-tiet).
 
-**Thưởng:** Ít nhất 480 EXP hoặc bù tới Lv 15 nếu còn thiếu, kèm 3 đá. **Mở tiếp:** Q11 (Lv 15) sau Q10.
+**Thưởng:** Ít nhất 480 EXP hoặc bù tới Lv 15 nếu còn thiếu, kèm 3 đá, 4 bình HP II và 2 bình MP II. **Mở tiếp:** Q11 (Lv 15) sau Q10.
 
 <a id="q11--mở-lối-huyền-môn--gate-open"></a>
 
 ### Q11 — Tái Lập Trấn Ấn / 15
 
-Bách Luyện → trình nguyên liệu với Lâm Bá → Bách Luyện rèn ấn → đặt ấn tại 3 map → Bách Luyện.
+Bách Luyện nói “Bọn Lực Sĩ đang vác đá khắc ấn ra khỏi cốc. Lấy lại sáu phần Nguyên Liệu Cổ Ấn, mang cho Lâm Bá xem trước khi ta nhóm lò.”
 
-**Thứ tự thực hiện:** Nhận từ Bách Luyện. Đoạt 3 `Nguyên Liệu Cổ Ấn` (`q_nguyen_lieu_co_an`, rơi ~28%) từ Xích Nham Lực Sĩ tại Xích Nham Cốc → báo Lâm Bá (`Trình nguyên liệu`) → gặp Bách Luyện bấm nút thao tác **Rèn 3 Trấn Ấn** (tiêu 3 nguyên liệu và nhận 3 Mảnh Trấn Ấn `q_manh_tran_an_1..3`) → lần lượt đặt 3 Trấn Ấn (`SealPlacement_1..3`, tiêu đúng mảnh tương ứng) tại Trúc Ảnh Lâm, Bạch Vân Nhai và Xích Nham Cốc → báo Bách Luyện mở Cổ Ấn Cấm Địa. [Điều kiện ghi nhận](#q11-chi-tiet).
+Thu 6 Nguyên Liệu Cổ Ấn từ Xích Nham Lực Sĩ tại Xích Nham Cốc. Trình Lâm Bá, nhờ Bách Luyện rèn 3 mảnh, đặt tại Trúc Ảnh Lâm, Bạch Vân Nhai và Xích Nham Cốc theo thứ tự bất kỳ. Trở về báo Bách Luyện.
 
-**Thưởng:** Ít nhất 670 EXP hoặc bù tới Lv 17 nếu còn thiếu, kèm vũ khí Rare bậc III + bí kíp đại chiêu đúng phái. **Mở tiếp:** Mở Cổ Ấn Cấm Địa & Q12 (Lv 17).
+**Thưởng:** Ít nhất 670 EXP hoặc bù tới Lv 17 nếu còn thiếu, kèm vũ khí bậc III, bí kíp đại chiêu đúng phái, 6 bình HP III và 4 bình MP III. **Mở tiếp:** Mở Cổ Ấn Cấm Địa & Q12 (Lv 17).
 
 <a id="q12--tiếng-gọi-từ-cổ-ấn-di-tích--20"></a>
 
 ### Q12 — Cổ Ấn Trấn Hồn / 17
 
-Lâm Bá: “Giúp Thủ Vệ buông gánh cũ. Trở về rồi kể ta nghe.” Lâm Bá → Lâm Bá.
+Lâm Bá nói “Đất vẫn rung. Hãy mang vũ khí mới, học đại chiêu và chuẩn bị thuốc. Qua mười Đao Vệ là đến chỗ Cự Thú. Ta đợi con ở bến.”
 
 **Thứ tự thực hiện:** Nhận từ Lâm Bá. Đi tới vùng phế tích, hạ 10 Cổ Ấn Đao Vệ, tìm Huyền Nham Cự Thú và tham gia đánh bại nó rồi trở về báo Lâm Bá. [Điều kiện ghi nhận](#q12-chi-tiet).
 
@@ -172,7 +172,7 @@ Khi nhiệm vụ cần cấp nhiều món hoặc đổi nguyên liệu, kiểm �
 
 Q1 catch-up Lv 2, Q2 Lv 3, Q3 không EXP (giữ Lv 3), Q4 Nấm/loot catch-up Lv 4, Q5 Sói catch-up Lv 5, `CatchUp = max(0, TargetCumulativeEXP - CharacterTotalEXP)`; BaseEXP = 0 khi đã qua mốc. Q7–Q11 EXP hiện dùng 10% thanh cấp (half-up), Q3/Q6 = 0, Q12 = 0 ở cap; các số là BASELINE / TUNABLE cho QUEST-03. **Giữ 12 QuestId**: các bước ngắn đầu game phục vụ onboarding/recovery, Q9 là nhánh tùy chọn và không chặn Q10.
 
-Không thêm ID chỉ để lấp khoảng farm.
+Trong demo, tỉ lệ rơi lần lượt là 40%, 35%, 40%, 35% cho Q4, Q8, Q10, Q11. Sau bốn lần đủ điều kiện liên tiếp hụt, lần kế tiếp chắc chắn rơi. Chỉ nhặt thành công mới tăng tiến độ.
 
 **State chung (Q11 endpoint mới là ngoại lệ OPEN, không tự ép NPC cuối):** LOCKED → AVAILABLE khi đủ prerequisite + level của graph đã duyệt (Q11 graph mới còn OPEN) → nhận → IN_PROGRESS → đủ active objectives → READY_TO_TURN_IN → đúng NPC/range → COMPLETED + reward/unlock. Ready không auto-turn-in/chuyển map; thiếu cấp thì NPC/HUD chỉ rõ mốc và bãi phù hợp. Lối cũ vẫn quay lại được.
 
@@ -195,13 +195,13 @@ Nhận/mặc Khuyết Nhận Kiếm → `HV_DummyYard` → hạ **4 Bù Nhìn**,
 
 ### Q4 — Điều kiện ghi nhận
 
-Theo gợi ý tuyến `DS2_MushroomPatch`, hạ **5 Nấm Yêu Lv 2** đúng MobIdentity ở mọi bãi hợp lệ khi step active, đóng góp ≥20%/life → quyền nhận Hắc Giáp + Nấm Sương tutorial một lần tại qualifying kill **#5 (authoring BASELINE)** → tự nhặt → mặc Hắc Giáp → bán sample cho Bách Luyện → báo Bách Luyện.
+Đã có Mạch Hương Bính thì chuyển sang bước ăn. Đã có hiệu lực thì đi săn ngay. Nấm Sương (`q_nam_suong`) là đồ nhiệm vụ. Hắc Giáp được trao khi trả nhiệm vụ.
 
 <a id="q5-chi-tiet"></a>
 
 ### Q5 — Điều kiện ghi nhận
 
-Ứng **120 Vàng** lộ phí một lần tại Yên Thảo (kèm toast thông báo) → mua thức ăn I ở tiệm Yên Thảo (`BuyFood`) → dùng thức ăn (`UseFood`) → `DS4_ExitTrail`, hạ **8 Sương Lang Lv 4** đúng MobIdentity ở mọi bãi hợp lệ (DS3–DS6 là tuyến gợi ý) → báo Yên Thảo. Bình Máu được giới thiệu, chỉ dùng khi thiếu HP, không objective tiêu lúc đầy; Q6 mở tutorial Bình MP theo tình huống thiếu MP thật.
+Mua HP và MP theo thứ tự bất kỳ, tính theo số lượng mua sau khi nhận nhiệm vụ. Nếu đã tiêu lộ phí, Yên Thảo bù tại quầy cho đúng số lượng còn thiếu của bước mua Q4 hoặc Q5. Không yêu cầu uống khi đầy. HUD nhắc [6] khi HP dưới 60%, [7] khi MP dưới 50% và [R] khi thức ăn còn tối đa một phút.
 
 <a id="q7-chi-tiet"></a>
 
@@ -213,31 +213,35 @@ Chọn nhẫn I đang sở hữu (thiếu mới cấp) → xem trước → nân
 
 ### Q8 — Điều kiện ghi nhận
 
-**Collect Dấu Trọc Khí RNG** từ Trúc Giáp Thú đúng MobIdentity khi group active → nhặt đủ **2 (BASELINE/TUNABLE)** vào túi → stage riêng **hạ 1 Trúc Giáp Thú + variant Linh Biến**, ≥20% → báo Lâm Bá. Không quota kill normal, không ping tọa độ. BrokenSeal giữ cốt truyện môi trường, không hai checkbox tương tác.
+Trong demo, sau khi đủ dấu, nếu đã hạ thêm 8 Trúc Giáp Thú mà vẫn chưa gặp Linh Biến, dành lượt hồi sinh hợp lệ cho Linh Biến. Giữ nguyên quái đang giao chiến.
 
 <a id="q9-chi-tiet"></a>
 
 ### Q9 — Điều kiện ghi nhận
 
-Nói chuyện Hạo Vũ → mời/chấp nhận cược 1v1 → hoàn thành một trận đấu thật có kết quả thắng/thua/hòa → báo Hạo Vũ. FORFEIT do ngắt kết nối và SYSTEM_ABORT không tính mục tiêu.
+Đếm ngược 3 giây, giao đấu tối đa 90 giây. Thắng, thua hoặc hòa tính một trận. Rời sớm không tính. Không cược, rơi đồ hay nhận EXP từ đối thủ. Quy tắc mời đấu online thuộc PVP-01.
 
 <a id="q10-chi-tiet"></a>
 
 ### Q10 — Điều kiện ghi nhận
 
-**Collect Vật Chứng RNG** từ Đoạt Mạch Tặc đúng MobIdentity ở mọi bãi hợp lệ, gồm Bạch Vân Nhai/Xích Nham Cốc → nhặt đủ **3 (BASELINE/TUNABLE)** → báo Lâm Bá. Không quota kill normal. ChiselMarks/SealScar giữ environmental clues; không buộc click cả hai.
+Mỗi chặng chỉ tính đúng bản đồ, giữ cả 6 vật chứng trong túi tới lúc giao. Chặng đầu không thể hoàn thành thay cho chặng sau.
 
 <a id="q11-chi-tiet"></a>
 
 ### Q11 — Điều kiện ghi nhận
 
-Lâm Bá: “Đủ điều kiện sẽ mở Bách Luyện rèn phục hồi. Mang về Xích Nham Cốc hay Bạch Vân Nhai tùy bước.” **Thứ tự thực hiện:** Collect RNG một nhiệm vụ nguyên liệu (`q_nguyen_lieu_co_an`) từ Xích Nham Lực Sĩ → Lâm Bá → Bách Luyện (tiêu nguyên liệu và phục hồi **3 Mảnh Trấn Ấn**) → đặt tại `SealPlacement_1..3` (Trúc Ảnh Lâm, Bạch Vân Nhai, Xích Nham Cốc) → báo Lâm Bá mở Cổ Ấn Cấm Địa. Không quota kill, không mảnh rơi từ quái. [Flow/OPEN chi tiết](#q11-restoration).
+Rèn tiêu 6 nguyên liệu một lần. Mỗi vị trí tiêu đúng mảnh tương ứng một lần. [Phần còn mở cho online](#q11-restoration).
 
 <a id="q12-chi-tiet"></a>
 
 ### Q12 — Điều kiện ghi nhận
 
 Theo gợi ý `HT4_GuardRoute`, hạ **10 Cổ Ấn Đao Vệ Lv 20** đúng MobIdentity ở mọi bãi hợp lệ → tới `HT_BossLandmark` → đóng góp ≥10% HP trong **một life Boss** ở death khi đúng step → báo Lâm Bá.
+
+### Ràng buộc cho thế giới chung và khôi phục online
+
+Các quy định bên dưới về sample, quyền nhận lại, Linh Biến tự nhiên, đấu người thật và thời gian hồi Boss chỉ áp dụng cho thiết kế online. Demo dùng điều kiện Q1–Q12 ở trên.
 
 **Đồ tutorial chỉ cấp ở bước đang làm:** kill/grant chỉ tạo đồ hướng dẫn/ràng buộc nhiệm vụ và quyền nhận khi đúng QuestId, InProgress, bước đang active và eligibility theo loại objective dưới đây. Ngoài bước đó, quái chỉ roll đồ thường; không sinh áo/sample tutorial hoặc quyền nhận cho nhiệm vụ tương lai.
 
@@ -319,7 +323,7 @@ Commit remaining required consume+reward+Completed theo approved endpoint+receip
 
 **Thoại hướng dẫn:** Q1–Q6 dùng 1–3 câu khi nhận nhiệm vụ, phản hồi của NPC trung gian và một câu khi trả; tracker nêu việc → khu vực/đường đi → NPC tiếp theo. Không thêm QuestId, số kill, EXP hay reward từ việc mở rộng hội thoại. Q4 tutorial supply vẫn chỉ đúng active step; Q6 giữ gate tự tháo Khuyết Nhận Kiếm trước nhập phái.
 
-Q3 chuyển Bách Luyện để vũ khí tutorial không khiến người chơi hiểu Phong Du là lựa chọn class mặc định. Phong Du mở Q6 tại Thanh Trúc Viện. Người hướng dẫn được chọn phụ trách nhập phái, cấp vật phẩm và nhận trả Q6. Trong bản mẫu, Lâm Bá giữ Q1 và Q12, Mộc An nhận Q2, Yên Thảo phụ trách Q4–Q5, Diệp Lam nhận Q8, Hạo Vũ nhận Q9–Q10 và Bách Luyện giữ Q3, Q7, Q11. Bảy NPC ở khu chức năng giúp Q1 vẫn là tìm đường thật. Dev Mode cho test nhanh nhưng không cắt Q1–Q12 hay thay fresh-run evidence.
+Q3 chuyển Bách Luyện để vũ khí tutorial không khiến người chơi hiểu Phong Du là lựa chọn class mặc định. Phong Du mở Q6 tại Thanh Trúc Viện. Người hướng dẫn được chọn phụ trách nhập phái, cấp vật phẩm và nhận trả Q6, Q8. Trong bản mẫu, Lâm Bá giữ Q1 và Q12, Mộc An nhận Q2, Yên Thảo phụ trách Q4–Q5, Phong Du/Diệp Lam nhận Q6 & Q8 theo phái, Hạo Vũ nhận Q9–Q10 và Bách Luyện giữ Q3, Q7, Q11. Bảy NPC ở khu chức năng giúp Q1 vẫn là tìm đường thật. Dev Mode cho test nhanh nhưng không cắt Q1–Q12 hay thay fresh-run evidence.
 
 ### Tên hiển thị và giọng kể
 

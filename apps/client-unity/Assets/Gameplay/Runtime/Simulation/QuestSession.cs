@@ -85,7 +85,6 @@ namespace HuyenLo.Probes.Simulation
             if (combat != null && !subscribedCombat)
             {
                 combat.OnMobDied += HandleMobDied;
-                combat.OnPlayerSkillCast += HandlePlayerSkillCast;
                 subscribedCombat = true;
             }
             if (economy != null && !subscribedEconomy)
@@ -113,7 +112,6 @@ namespace HuyenLo.Probes.Simulation
             if (combat != null && subscribedCombat)
             {
                 combat.OnMobDied -= HandleMobDied;
-                combat.OnPlayerSkillCast -= HandlePlayerSkillCast;
                 subscribedCombat = false;
             }
             if (economy != null && subscribedEconomy)
@@ -174,6 +172,14 @@ namespace HuyenLo.Probes.Simulation
                     continue;
                 }
 
+                if (def.id == "Q1")
+                {
+                    var options = machine.GetNpcQuestMenuOptions(npcKey, level, playerClass);
+                    if (!options.Exists(o => o.QuestId == def.id && o.Kind == QuestNpcMenuOptionKind.QuestAction)) continue;
+                    matchedDef = def;
+                    matchedStep = Array.Find(def.steps, x => x.targetId == npcKey);
+                    break;
+                }
                 var step = def.steps[stepIdx];
                 if (step.objectiveKind == QuestObjectiveKind.Talk &&
                     QuestDefinition.ResolveNpcId(step.targetId, effectiveClass) == npcKey)
@@ -213,7 +219,7 @@ namespace HuyenLo.Probes.Simulation
                     reason = "Không tìm thấy hành trang để rèn Trấn Ấn";
                     return false;
                 }
-                var materials = new[] { (id: "q_nguyen_lieu_co_an", quantity: 3) };
+                var materials = new[] { (id: "q_nguyen_lieu_co_an", quantity: QuestCatalog.Get("Q11").steps[0].requiredCount) };
                 var seals = new List<(string id, int quantity)>(3);
                 for (int i = 0; i < 3; i++)
                 {
@@ -239,69 +245,47 @@ namespace HuyenLo.Probes.Simulation
             ResolveDependencies();
             if (string.IsNullOrEmpty(option.QuestId)) return "Hãy kiểm tra bảng Nhiệm vụ [Q] để tiếp tục tu hành.";
 
-            int level = combat != null ? combat.PlayerLevel : 1;
-            int playerClass = combat != null ? combat.PlayerClass : machine.SelectedClassId;
-            int effectiveClass = machine.SelectedClassId != 0 ? machine.SelectedClassId : playerClass;
-            string npcKey = ToQuestNpcKey(contextNpc);
-
+            if (option.Kind == QuestNpcMenuOptionKind.QuestAction)
+            {
+                var response = lastQuestActionSpeechLine;
+                lastQuestActionSpeechLine = null;
+                return response ?? option.Label;
+            }
             if (option.Kind == QuestNpcMenuOptionKind.AcceptQuest)
+                return option.QuestId switch
+                {
+                    "Q1" => "Sáng nay ta chẳng nghe tiếng chim bên bến. Con ghé thăm Yên Thảo, Bách Luyện và Mộc An, xem họ có thấy gì lạ không.",
+                    "Q2" => "Bách Luyện cần vải bọc chuôi kiếm. Qua lối tây, nhảy lên bậc đá ở Thanh Trúc Viện. Cuộn vải còn trong hòm binh khí đấy.",
+                    "Q3" => "Ta vừa bọc lại chuôi cho vừa tay con. Trang bị kiếm, sang Thanh Trúc Viện phá bốn bù nhìn. Nhớ bước vào tầm rồi mới vung kiếm.",
+                    "Q4" => "Bụng rỗng mà vào rừng sao? Ăn Mạch Hương Bính để hồi sức dần. Ta cần năm Nấm Sương từ đám Nấm Yêu ngoài cửa đông.",
+                    "Q5" => "Sương Lang đã kéo xuống ven thôn. Mặc Hắc Giáp, lấy 320 Vàng này mua hai bình hồi máu và hai bình hồi linh lực. Hãy đẩy lùi tám con.",
+                    "Q6" => "Người cầm kiếm bước tới nơi cung thủ thường lùi. Hãy nghe cả ta và Diệp Lam trước khi chọn đường của mình.",
+                    "Q7" => "Thấy vết rạn trên mặt nhẫn chứ? Con thử dùng Huyền Tinh Thạch cường hóa Thanh Phong Giới lên +1 rồi đeo vào xem.",
+                    "Q8" => "Trúc Giáp Thú vừa húc đổ cả bụi trúc già. Tìm năm Dấu Trọc Khí trên giáp chúng rồi lần theo dấu con Linh Biến.",
+                    "Q9" => "Đánh yêu vật đã quen rồi, giờ thử sức với đồng môn nhé? Trên đài, chỉ cần sơ hở một nhịp là đổi thế ngay.",
+                    "Q10" => "Ba đoàn hàng bị chặn mà Vàng vẫn còn nguyên. Chỉ mất bản đồ mạch đá. Tìm ba vật chứng ở Bạch Vân Nhai rồi lần sang Xích Nham Cốc.",
+                    "Q11" => "Bọn Lực Sĩ đang vác đá khắc ấn ra khỏi cốc. Lấy lại sáu phần Nguyên Liệu Cổ Ấn, mang cho Lâm Bá xem trước khi ta nhóm lò.",
+                    "Q12" => "Đất vẫn rung. Hãy mang vũ khí mới, học đại chiêu và chuẩn bị thuốc. Qua mười Đao Vệ là đến chỗ Cự Thú. Khi nó dồn sức tung Địa Chấn, hãy nhảy lên ngay trước lúc mặt đất rung. Ta đợi con ở bến.",
+                    _ => option.Label
+                };
+            return option.QuestId switch
             {
-                var def = QuestCatalog.Get(option.QuestId);
-                if (def != null && def.steps != null && def.steps.Length > 0)
-                {
-                    var s0 = def.steps[0];
-                    if (def.id == "Q1")
-                        return "Khí mạch vừa thức tỉnh, con hãy ghé chào Yên Thảo, Bách Luyện và Mộc An trong Vân Khê Thôn rồi quay lại gặp ta.";
-                    if (def.id == "Q2")
-                        return "Hãy sang Thanh Trúc Viện phía tây Vân Khê Thôn, mở Hòm Binh Khí lấy Vải Bọc Chuôi mang về.";
-                    if (def.id == "Q4")
-                        return "Sang Sương Hoa Nguyên diệt Nấm Yêu thu đủ 5 Nấm Sương về đây, ta sẽ tặng con bộ Hắc Giáp hộ thân!";
-                    if (def.id == "Q5")
-                        return "Hãy mặc Hắc Giáp, dùng 120 Vàng lộ phí mua và ăn 1 phần thức ăn trước khi ra Sương Hoa Nguyên diệt 8 Sương Lang!";
-                    if (def.id == "Q6")
-                        return "Con đã tới Thanh Trúc Viện. Hãy thỉnh giáo cả Kiếm và Cung rồi hãy chọn phái mình muốn theo.";
-                    if (def.id == "Q7")
-                        return "Ta đã chuẩn bị nhẫn, Huyền Tinh Thạch và lộ phí cho con. Hãy cường hóa Thanh Phong Giới lên +1 rồi đeo vào tay!";
-                    return $"[{def.id}] {def.title}: {s0.summary}.";
-                }
-            }
-            else if (option.Kind == QuestNpcMenuOptionKind.QuestAction)
-            {
-                if (!string.IsNullOrEmpty(lastQuestActionSpeechLine))
-                {
-                    string s = lastQuestActionSpeechLine;
-                    lastQuestActionSpeechLine = null;
-                    return s;
-                }
-                return $"Đã hoàn tất bước cho nhiệm vụ [{option.QuestId}].";
-            }
-            else if (option.Kind == QuestNpcMenuOptionKind.TurnInQuest)
-            {
-                // If another quest just unlocked on this NPC, prompt the player cleanly.
-                for (int i = 0; i < QuestCatalog.All.Length; i++)
-                {
-                    var cand = QuestCatalog.All[i];
-                    if (!cand.isOptional &&
-                        machine.GetQuestState(cand.id, level) == QuestState.Available &&
-                        QuestDefinition.ResolveNpcId(cand.giverNpcId, effectiveClass) == npcKey)
-                    {
-                        return $"Làm tốt lắm! Hãy mở lại bảng đối thoại với ta để nhận tiếp [{cand.id}] {cand.title}.";
-                    }
-                }
-
-                for (int i = 0; i < QuestCatalog.All.Length; i++)
-                {
-                    var cand = QuestCatalog.All[i];
-                    if (!cand.isOptional && machine.GetQuestState(cand.id, level) == QuestState.Available)
-                    {
-                        string giver = QuestDefinition.ResolveNpcId(cand.giverNpcId, effectiveClass);
-                        return $"Xuất sắc! Hãy tìm gặp {NpcDisplayName(giver)} để nhận tiếp [{cand.id}] {cand.title}.";
-                    }
-                }
-                return "Làm tốt lắm! Hãy mở [Q] để xem chặng rèn luyện tiếp theo.";
-            }
-
-            return option.Label;
+                "Q1" => "Đến cả Yên Thảo cũng thấy lạ ư? Để ta xem lại dòng nước. Con đến chỗ Mộc An, có việc nhờ con đấy.",
+                "Q2" => "Tốt, cả cuộn vải còn khô nguyên. Bách Luyện đang đợi con bên lò rèn, thanh kiếm đầu tiên của con sắp xong rồi.",
+                "Q3" => "Chuôi kiếm đã in dấu tay con rồi đấy. Trước khi ra cửa đông, ghé dược điếm. Yên Thảo đang cần người biết dùng kiếm.",
+                "Q4" => "Rễ nấm đen cả rồi. Nước từ thượng nguồn có vấn đề. Nhận lấy Hắc Giáp này, ta còn một việc khó hơn muốn nhờ con.",
+                "Q5" => "Sương Lang chưa bao giờ bỏ rừng đi xa thế. Con cần một người thầy. Tìm Phong Du ở Thanh Trúc Viện đi.",
+                "Q6" => contextNpc == NpcId.DiepLam
+                    ? "Con đã biết để dành đường lùi cho mũi tên tiếp theo. Giờ hãy về nhờ Bách Luyện chỉ cách dẫn linh lực qua trang bị."
+                    : "Con đã biết chờ đến lúc đối phương chùng chân mới áp sát. Về lò rèn đi, Bách Luyện còn một bài học cho con.",
+                "Q7" => "Nhẫn giữ khí, thuốc giữ người. Mang cả hai đến gặp Diệp Lam. Cô ấy vừa gửi tin về những thân trúc gãy trong rừng.",
+                "Q8" => "Bụi đá đỏ trong vết nứt này từ đâu tới? Đổi giáp và binh khí, học chiêu đánh nhiều mục tiêu rồi hỏi Hạo Vũ về con đường qua nhai.",
+                "Q9" => "Nhớ lại lúc con để lộ sơ hở trên đài. Ra khỏi thôn, chỉ một bước chân ấy cũng có thể quyết định cả trận.",
+                "Q10" => "Ghép hai nửa bản đồ lại xem. Đường hầm dẫn thẳng đến nơi phong ấn Cự Thú! Mau báo cho Bách Luyện.",
+                "Q11" => "Ba ấn đã sáng, vậy mà mặt đất vẫn rung. Mang binh khí và bí kíp này đến gặp Lâm Bá. Chúng ta đến muộn một bước rồi.",
+                "Q12" => "Sáng nay ta lại nghe tiếng chim ngoài bến. Lâu lắm rồi Vân Khê mới có một buổi sáng yên tĩnh như thế. Về nhà thôi, con.",
+                _ => option.Label
+            };
         }
 
         public string GetHudTrackerBody()
@@ -325,21 +309,21 @@ namespace HuyenLo.Probes.Simulation
                     }
                 }
                 if (lockedNext != null)
-                    return $"Tiếp theo: [{lockedNext.id}] {lockedNext.title}\n> Cần Lv.{lockedNext.requiredLevel} (hiện Lv.{level})";
-                return "Đã hoàn tất Q1–Q12\n> Tự do luyện cấp & săn Boss";
+                    return $"Tiếp theo · {lockedNext.title}\n> Cần Lv.{lockedNext.requiredLevel} (hiện Lv.{level})";
+                return "Vân Khê đã bình yên\n> Tự do luyện cấp & săn Boss";
             }
 
             string optTag = focus.isOptional ? "<color=#A9C7D8>[Phụ]</color> " : string.Empty;
             if (focusState == QuestState.ReadyToTurnIn)
             {
                 string turnInNpc = NpcDisplayName(QuestDefinition.ResolveNpcId(focus.turnInNpcId, effectiveClass));
-                return $"{optTag}<color=#F6D57A>[{focus.id}] {focus.title}</color> <color=#76F2A2>(Xong)</color>\n<color=#76F2A2>> Trả NV:</color> <color=#FFE89E>{turnInNpc}</color>";
+                return $"{optTag}<color=#F6D57A>{focus.title}</color> <color=#76F2A2>(Xong)</color>\n<color=#76F2A2>> Trả NV:</color> <color=#FFE89E>{turnInNpc}</color>";
             }
 
             if (focusState == QuestState.Available)
             {
                 string giverNpc = NpcDisplayName(QuestDefinition.ResolveNpcId(focus.giverNpcId, effectiveClass));
-                return $"<color=#8AD8FF>Nhận NV:</color> {optTag}<color=#F6D57A>[{focus.id}] {focus.title}</color>\n<color=#8AD8FF>> Gặp</color> <color=#FFE89E>{giverNpc}</color>";
+                return $"<color=#8AD8FF>Nhận NV:</color> {optTag}<color=#F6D57A>{focus.title}</color>\n<color=#8AD8FF>> Gặp</color> <color=#FFE89E>{giverNpc}</color>";
             }
 
             int stepIdx = machine.GetActiveStepIndex(focus.id);
@@ -348,11 +332,75 @@ namespace HuyenLo.Probes.Simulation
                 var step = focus.steps[stepIdx];
                 int req = Math.Max(1, step.requiredCount);
                 int prog = Math.Min(req, machine.GetStepProgress(focus.id));
+                if (step.requiresIntroSkill)
+                {
+                    string skill = effectiveClass == 1 ? "Thanh Phong Trảm" : "Linh Vũ Tiễn";
+                    string target = step.targetId == "arena-0" ? "Bù Nhìn · Thanh Trúc Viện" : "Sương Lang · Sương Hoa Nguyên";
+                    return $"<color=#F6D57A>{skill} · {prog}/{req}</color>\nKết liễu {target}";
+                }
+                if (focus.id == "Q11" && step.objectiveKind == QuestObjectiveKind.Interact)
+                {
+                    var seal = NextSeal();
+                    return $"<color=#F6D57A>Đặt Trấn Ấn · {stepIdx - 3}/3</color>\n{seal.summary}";
+                }
                 string countColor = prog >= req ? "#76F2A2" : "#FFD66E";
-                return $"{optTag}<color=#F6D57A>[{focus.id}] {focus.title}</color>\n• {step.summary} <color={countColor}>({prog}/{req})</color>";
+                return $"{optTag}<color=#F6D57A>{focus.title}</color>\n• {step.summary} <color={countColor}>({prog}/{req})</color>";
             }
 
-            return $"{optTag}<color=#F6D57A>[{focus.id}] {focus.title}</color>\n<color=#A9C7D8>> Xem chi tiết [Q]</color>";
+            return $"{optTag}<color=#F6D57A>{focus.title}</color>\n<color=#A9C7D8>> Xem chi tiết [Q]</color>";
+        }
+
+        private static readonly string[] Journey =
+        {
+            ArenaMockZoneManager.ThanhTrucVienZoneId, ArenaMockZoneManager.VanKheZoneId,
+            ArenaMockZoneManager.SuongHoaZoneId, ArenaMockZoneManager.TrucAnhLamZoneId,
+            ArenaMockZoneManager.BachVanNhaiZoneId, ArenaMockZoneManager.XichNhamCocZoneId,
+            ArenaMockZoneManager.CoAnCamDiaZoneId
+        };
+
+        internal QuestStepDefinition NextSeal()
+        {
+            var steps = QuestCatalog.Get("Q11").steps;
+            for (int i = 0; i < 3; i++)
+                if ((machine.Q11PlacedSealsMask & (1 << i)) == 0) return steps[3 + i];
+            return steps[5];
+        }
+
+        private string QuestDestination(QuestDefinition quest, QuestState state, int playerClass)
+        {
+            if (state == QuestState.Available || state == QuestState.ReadyToTurnIn)
+                return ExpectedZoneForNpc(QuestDefinition.ResolveNpcId(
+                    state == QuestState.Available ? quest.giverNpcId : quest.turnInNpcId, playerClass));
+            var step = machine.CurrentStep(quest.id);
+            if (step == null || step.objectiveKind == QuestObjectiveKind.Equip) return null;
+            if (step.targetId == "CompletePvpMatch") return ArenaMockZoneManager.VanKheZoneId;
+            if (quest.id == "Q11" && step.objectiveKind == QuestObjectiveKind.Interact) step = NextSeal();
+            foreach (var zone in Journey)
+                if (MapForZone(zone) == step.targetMapId) return zone;
+            return null;
+        }
+
+        private bool TryGuideToExit(string destination, out Vector2 position, out string label, out string hint)
+        {
+            position = default;
+            label = hint = null;
+            int current = Array.IndexOf(Journey, ResolveCurrentZoneId());
+            int target = Array.IndexOf(Journey, destination);
+            if (current < 0 || target < 0 || current == target || interactables == null) return false;
+            int direction = Math.Sign(target - current);
+            string next = Journey[current + direction];
+            var anchors = interactables.Anchors;
+            for (int i = 0; i < anchors.Count; i++)
+            {
+                var exit = anchors[i];
+                if (exit == null || exit.kind != WorldInteractableKind.EdgeExit ||
+                    exit.zoneId != Journey[current] || exit.destinationZoneId != next || exit.anchor == null) continue;
+                position = (Vector2)exit.anchor.position + Vector2.up * 1.8f;
+                label = zoneManager.FindZone(next).displayName;
+                hint = direction > 0 ? "Sang phải" : "Sang trái";
+                return true;
+            }
+            return false;
         }
 
         public bool TryResolveQuestTarget(out Vector2 worldPos, out string targetLabel, out string directionHint)
@@ -370,6 +418,11 @@ namespace HuyenLo.Probes.Simulation
             var focus = FindPriorityQuest(level, out var focusState);
             if (focus == null)
                 return false;
+
+            string currentZone = ResolveCurrentZoneId();
+            string destination = QuestDestination(focus, focusState, effectiveClass);
+            if (destination != null && destination != currentZone && currentZone != ArenaMockZoneManager.SandboxZoneId)
+                return TryGuideToExit(destination, out worldPos, out targetLabel, out directionHint);
 
             bool resolved = false;
             if (focusState == QuestState.ReadyToTurnIn)
@@ -405,9 +458,7 @@ namespace HuyenLo.Probes.Simulation
                         string propId = step.targetId;
                         if (focus.id == "Q11" && stepIdx >= 3)
                         {
-                            propId = (machine.Q11PlacedSealsMask & 1) == 0 ? "SealPlacement_1"
-                                : (machine.Q11PlacedSealsMask & 2) == 0 ? "SealPlacement_2"
-                                : "SealPlacement_3";
+                            propId = NextSeal().targetId;
                         }
                         resolved = TryResolveAnchorPos(propId, out worldPos, out string propName);
                         targetLabel = !string.IsNullOrEmpty(propName) ? $"Tương tác · {propName}" : $"Tương tác · {step.summary}";
@@ -442,15 +493,15 @@ namespace HuyenLo.Probes.Simulation
                     {
                         worldPos = playerPos + Vector2.up * 2.00f;
                         resolved = true;
-                        targetLabel = "Mở Túi [B] trang bị";
+                        targetLabel = "Mở Túi [F] trang bị";
                         break;
                     }
                     case QuestObjectiveKind.TriggerAction:
                     {
-                        if (step.targetId == "BuyFood")
+                        if (step.targetId == "BuyFood" || step.targetId == "BuyHp" || step.targetId == "BuyMp")
                         {
                             resolved = TryGetNpcPosition("YenThao", out worldPos);
-                            targetLabel = "Mua thức ăn · Yên Thảo";
+                            targetLabel = "Tiệm Yên Thảo";
                         }
                         else if (step.targetId == "UseFood")
                         {
@@ -500,7 +551,7 @@ namespace HuyenLo.Probes.Simulation
             return true;
         }
 
-        private QuestDefinition FindPriorityQuest(int level, out QuestState state)
+        internal QuestDefinition FindPriorityQuest(int level, out QuestState state)
         {
             for (int pass = 0; pass < 3; pass++)
             {
@@ -551,23 +602,19 @@ namespace HuyenLo.Probes.Simulation
             switch (step.stepId)
             {
                 case "Q1_S1":
-                    return "Đan dược hộ thân, luyện đan dưỡng mạch. Ghé lò rèn chào Bách Luyện trước khi rời khu dược nhé.";
+                    return "Mấy hôm nay ai vào rừng cũng mang thương tích trở về. Đến nấm ven suối cũng mọc gai. Nhớ ghé tiệm dược trước khi ra ngoài nhé.";
                 case "Q1_S2":
-                    return "Binh khí muốn sắc phải biết tôi rèn. Con sang thương khố chào Mộc An rồi về phục mệnh Lâm Bá đi.";
+                    return "Bùn đỏ bám cả vào cuốc của người hái thuốc. Ta chỉ từng thấy thứ đất ấy bên kia núi. Để ta sửa cho con một thanh kiếm phòng thân.";
                 case "Q1_S3":
-                    return "Hành lý nặng cứ cất ở thương khố ta. Giờ con đủ lễ ra mắt rồi, quay về báo lại với Lâm Bá!";
+                    return "Đường xa chỉ mang đồ cần dùng, còn lại gửi kho ta. Mấy chuyến hàng từ phía đông đã trễ hẹn, con cũng phải cẩn thận.";
                 case "Q6_S1":
-                    return machine.GetActiveStepIndex("Q6") <= 1
-                        ? "Kiếm đạo lấy thân pháp áp sát làm gốc. Con hãy qua thỉnh giáo thêm Diệp Lam về Cung thuật!"
-                        : "Kiếm – Cung đều đã tỏ tường. Đã đến lúc quyết định môn phái con muốn theo đuổi rồi!";
+                    return "Kiếm chỉ dài hơn cánh tay một đoạn. Muốn chạm đối phương, con phải bước vào nơi nguy hiểm nhất. Học kiếm trước hết là học lúc nào nên tiến.";
                 case "Q6_S2":
-                    return machine.GetActiveStepIndex("Q6") <= 1
-                        ? "Cung đạo giữ cự ly, bách bộ xuyên dương. Con hãy qua gặp thêm Phong Du để hiểu Kiếm thuật!"
-                        : "Hai đường Kiếm – Cung con đều đã thấu. Hãy lựa chọn truyền thừa phù hợp với căn cốt của mình!";
+                    return "Cung cho con khoảng cách. Nhưng lùi sai một bước, khoảng cách ấy cũng chẳng còn. Hãy tập nhìn cả con đường sau lưng mình.";
                 case "Q11_S2":
-                    return "Nguyên liệu cổ ấn đây rồi! Mau giao cho Bách Luyện tôi luyện phục hồi thành 3 Mảnh Trấn Ấn.";
+                    return "Đúng là những nét khắc năm xưa. Mang về cho Bách Luyện đi. Mỗi hai phần đá ghép được một mảnh ấn.";
                 case "Q11_S3":
-                    return "3 Mảnh Trấn Ấn đã thành hình! Hãy mang đi kích hoạt tại Trúc Ảnh Lâm, Bạch Vân Nhai và Xích Nham Cốc.";
+                    return "Ta rèn xong rồi. Đưa ba mảnh về rừng trúc, vách mây và cốc đá đỏ. Khi ấn nhận đúng chỗ, con sẽ thấy nó sáng lên.";
                 default:
                     return $"Đã trao đổi cùng {NpcDisplayName(npcKey)} cho nhiệm vụ [{def.id}] {def.title}.";
             }
@@ -761,6 +808,18 @@ namespace HuyenLo.Probes.Simulation
                         if (equipped != null && equipped.templateId == "wpn_khuyet_nhan_kiem")
                             machine.OnItemEquipped("wpn_khuyet_nhan_kiem");
                     }
+                    else if (option.QuestId == "Q4" && economy != null)
+                    {
+                        const string food = "food_1_mach_huong_binh";
+                        if (economy.FoodRemainingSeconds > 0 || economy.CountItem(food) > 0)
+                            machine.OnActionTriggered("BuyFood");
+                        else
+                        {
+                            long missing = economy.Catalog.Get(food).buyPrice - economy.Gold;
+                            if (missing > 0) economy.GrantQuestReward(0, missing, null, 0, playerPos, "Yên Thảo");
+                        }
+                        if (economy.FoodRemainingSeconds > 0) machine.OnActionTriggered("UseFood");
+                    }
                     else if (option.QuestId == "Q5" && economy != null)
                     {
                         var equippedArmor = economy.GetEquipped(EquipmentSlot.Armor);
@@ -769,7 +828,7 @@ namespace HuyenLo.Probes.Simulation
                         if (!q5AdvanceGoldGranted)
                         {
                             q5AdvanceGoldGranted = true;
-                            economy.GrantQuestReward(0, 120, null, 0, playerPos, "Yên Thảo");
+                            economy.GrantQuestReward(0, 320, null, 0, playerPos, "Yên Thảo");
                         }
                     }
                     else if (option.QuestId == "Q7" && economy != null)
@@ -853,7 +912,6 @@ namespace HuyenLo.Probes.Simulation
                             economy.GrantQuestReward(0, 0, item.id, item.quantity, playerPos, npc);
                         economy.GrantQuestReward(shownExp, shownGold, null, 0, playerPos, npc);
                         economy.RecordQuestJourney(option.QuestId);
-                        if (option.QuestId == "Q9") economy.RecordPvpJourneyWin();
                     }
                     audioPresenter?.PlayQuestComplete();
                     bool leveledUpOnTurnIn = combat != null && combat.PlayerLevel > levelBefore;
@@ -882,6 +940,9 @@ namespace HuyenLo.Probes.Simulation
                         string npcKey = useFallbackActionContext && !string.IsNullOrEmpty(actionId)
                             ? actionId
                             : ToQuestNpcKey(contextNpc);
+                        if (def.id == "Q1")
+                            matchedStep = Array.Find(def.steps, x => x.targetId == npcKey);
+                        if (matchedStep == null) return ActionResult.Fail("Hãy gặp đúng người trong thôn");
                         if (!TryCommitNpcTalk(matchedStep, npcKey, out string reason))
                             return ActionResult.Fail(reason);
                         audioPresenter?.PlayUiClick();
@@ -893,6 +954,8 @@ namespace HuyenLo.Probes.Simulation
                     }
                     else
                     {
+                        if (actionId == "CompletePvpMatch" || actionId == "BuyFood" || actionId == "UseFood")
+                            return ActionResult.Fail("Hãy thực hiện mục tiêu đang theo dõi.");
                         machine.OnActionTriggered(actionId);
                     }
 
@@ -908,6 +971,9 @@ namespace HuyenLo.Probes.Simulation
         public void DevResetToQ1()
         {
             machine = new QuestStateMachine();
+            dropStep = null;
+            dryKills = forestKills = 0;
+            if (combat != null) combat.ReserveForestElite = false;
             q5AdvanceGoldGranted = false;
             q7AdvanceGoldGranted = false;
             lastQuestActionSpeechLine = null;
@@ -923,6 +989,9 @@ namespace HuyenLo.Probes.Simulation
             int curClass = combat != null ? combat.PlayerClass : machine.SelectedClassId;
             int targetClass = def.order <= 6 ? 0 : (curClass == 2 ? 2 : 1);
 
+            dropStep = null;
+            dryKills = forestKills = 0;
+            if (combat != null) combat.ReserveForestElite = false;
             q5AdvanceGoldGranted = def.order > 5;
             q7AdvanceGoldGranted = def.order > 7;
             lastQuestActionSpeechLine = null;
@@ -935,36 +1004,101 @@ namespace HuyenLo.Probes.Simulation
             uiRouter?.ClearDropFocus();
             uiRouter?.ClearInteractableFocus();
 
-            string giverZone = ExpectedZoneForNpc(def.giverNpcId);
+            string giverKey = QuestDefinition.ResolveNpcId(def.giverNpcId, targetClass);
+            string giverZone = ExpectedZoneForNpc(giverKey);
             if (zoneManager != null)
             {
                 var giverZoneEntry = zoneManager.FindZone(giverZone);
                 Vector2 spawnPos = giverZoneEntry != null && giverZoneEntry.defaultEntryPos != Vector2.zero
                     ? giverZoneEntry.defaultEntryPos
                     : new Vector2(16.5f, 2.30f);
+                bool hasNpcPos = false;
+                Vector2 giverNpcPos = Vector2.zero;
                 var zoneEntry = giverZoneEntry;
-                if (zoneEntry != null && zoneEntry.npcPlacements != null && TryParseNpcId(def.giverNpcId, out var giverNpcId))
+                if (zoneEntry != null && zoneEntry.npcPlacements != null && TryParseNpcId(giverKey, out var giverNpcId))
                 {
                     for (int i = 0; i < zoneEntry.npcPlacements.Length; i++)
                     {
                         if (zoneEntry.npcPlacements[i].npcId == giverNpcId)
                         {
-                            var npcPos = zoneEntry.npcPlacements[i].position;
-                            spawnPos = new Vector2(Mathf.Max(2.5f, npcPos.x - 2.2f), npcPos.y + 0.05f);
+                            giverNpcPos = zoneEntry.npcPlacements[i].position;
+                            hasNpcPos = true;
+                            spawnPos = new Vector2(giverNpcPos.x, giverNpcPos.y + 0.05f);
                             break;
                         }
                     }
                 }
                 zoneManager.SwitchZone(giverZone, spawnPos);
+                if (hasNpcPos && motor != null)
+                {
+                    Physics2D.SyncTransforms();
+                    float bestX = giverNpcPos.x;
+                    int facing = 1;
+                    float[] offsets = { -1.5f, 1.5f, -0.9f, 0.9f, 0f };
+                    for (int k = 0; k < offsets.Length; k++)
+                    {
+                        float candidateX = giverNpcPos.x + offsets[k];
+                        var hits = Physics2D.RaycastAll(new Vector2(candidateX, giverNpcPos.y + 0.35f), Vector2.down, 0.55f);
+                        bool supported = false;
+                        for (int h = 0; h < hits.Length; h++)
+                        {
+                            var col = hits[h].collider;
+                            if (col != null && !col.isTrigger && hits[h].normal.y > 0.5f &&
+                                Mathf.Abs(hits[h].point.y - giverNpcPos.y) <= 0.15f)
+                            {
+                                supported = true;
+                                break;
+                            }
+                        }
+                        if (supported)
+                        {
+                            bestX = candidateX;
+                            facing = offsets[k] > 0f ? -1 : 1;
+                            break;
+                        }
+                    }
+                    Vector2 safeSpot = new Vector2(bestX, giverNpcPos.y + 0.05f);
+                    motor.SetSpawnPosition(safeSpot);
+                    motor.PlaceOnGround(safeSpot, facing, resetCombat: true);
+                    FindAnyObjectByType<BambooProbeCamera>()?.SnapAfterTeleport(motor.Position);
+                }
             }
 
             OnQuestStateChanged?.Invoke();
-            uiRouter?.ShowToast(true, $"Đã chuẩn bị hành trang Lv.{def.requiredLevel} trước <b>[{def.id}] {def.title}</b> — gặp <b>{NpcDisplayName(def.giverNpcId)}</b> để nhận!", UI.ToastCategory.Quest);
+            uiRouter?.ShowToast(true, $"Đã chuẩn bị hành trang Lv.{def.requiredLevel} trước <b>[{def.id}] {def.title}</b> — gặp <b>{NpcDisplayName(giverKey)}</b> để nhận!", UI.ToastCategory.Quest);
         }
 
-        public void CompleteQ9PracticeDuel()
+        private Vector2 practiceReturn;
+
+        public bool StartPractice()
         {
-            ApplyQuestProgress(() => machine.OnActionTriggered("CompletePvpMatch"));
+            ResolveDependencies();
+            if (combat == null || combat.PlayerHP <= 0 || combat.PlayerClass == 0 ||
+                zoneManager == null || economy == null || !combat.CanAttackWithWeapon) return false;
+            if (!combat.InPractice)
+            {
+                if (zoneManager.CurrentZoneId != ArenaMockZoneManager.VanKheZoneId ||
+                    !machine.IsQuestActive("Q9") || !economy.IsWithinNpcRange(NpcId.HaoVu)) return false;
+                practiceReturn = motor.Position;
+            }
+            else if (combat.Practice < BambooProbeCombatSession.PracticePhase.Won) return false;
+            if (!zoneManager.SwitchZone(ArenaMockZoneManager.LuanVoDaiZoneId)) return false;
+            var court = zoneManager.FindZone(ArenaMockZoneManager.LuanVoDaiZoneId);
+            combat.BeginPractice(court.defaultEntryPos + Vector2.right * 9, economy.Catalog);
+            return true;
+        }
+
+        public void ExitPractice()
+        {
+            if (combat != null && combat.InPractice)
+                zoneManager.SwitchZone(ArenaMockZoneManager.VanKheZoneId, practiceReturn);
+        }
+
+        internal void RecordPracticeResult()
+        {
+            if (combat.Practice >= BambooProbeCombatSession.PracticePhase.Won &&
+                ResolveCurrentZoneId() == ArenaMockZoneManager.LuanVoDaiZoneId)
+                ApplyQuestProgress(() => machine.OnActionTriggered("CompletePvpMatch"));
         }
 
         public static string ToQuestNpcKey(NpcId id) => id switch
@@ -984,6 +1118,7 @@ namespace HuyenLo.Probes.Simulation
             if (string.IsNullOrEmpty(zoneId)) return;
             ApplyQuestProgress(() =>
             {
+                UpdateForestReservation();
                 machine.OnAreaEntered(zoneId);
                 if (zoneId == ArenaMockZoneManager.CoAnCamDiaZoneId)
                     machine.OnAreaEntered("CoAnCamDia");
@@ -1006,7 +1141,7 @@ namespace HuyenLo.Probes.Simulation
                 string turnInName = NpcDisplayName(QuestDefinition.ResolveNpcId(afterFocus.turnInNpcId, effClass));
                 audioPresenter?.PlayQuestComplete();
                 feedbackFx?.PlayQuestSparkle(pos, combat != null ? combat.transform : null);
-                uiRouter?.ShowToast(true, $"Đã xong mục tiêu [{afterFocus.id}] — quay về gặp {turnInName} để trả nhiệm vụ!");
+                uiRouter?.ShowToast(true, $"{afterFocus.title} · Về gặp {turnInName} để trả nhiệm vụ.");
             }
 
             OnQuestStateChanged?.Invoke();
@@ -1018,56 +1153,60 @@ namespace HuyenLo.Probes.Simulation
             int playerLv = combat != null ? combat.PlayerLevel : 1;
             economy?.RecordMobJourneyKill(info.IsDummy, info.IsLinhBien, info.IsBoss, info.MobLevel, playerLv);
 
-            bool wasQ4Step0 = machine.IsQuestActive("Q4") && machine.GetActiveStepIndex("Q4") == 0;
-            bool wasQ8Step0 = machine.IsQuestActive("Q8") && machine.GetActiveStepIndex("Q8") == 0;
-            bool wasQ10Step0 = machine.IsQuestActive("Q10") && machine.GetActiveStepIndex("Q10") == 0;
-            bool wasQ11Step0 = machine.IsQuestActive("Q11") && machine.GetActiveStepIndex("Q11") == 0;
-
-            ApplyQuestProgress(() => machine.OnMobKilled(info.MobId, info.IsLinhBien, info.IsBoss));
-
-            if (wasQ4Step0 && info.MobId == "arena-53" && lootSession != null)
+            string map = MapForZone(info.ZoneId);
+            if (map == null) return;
+            var hunt = machine.CurrentStep("Q8");
+            if (hunt != null && hunt.requiresLinhBien && hunt.targetMapId == map && hunt.targetId == info.MobId)
+                forestKills++;
+            ApplyQuestProgress(() => machine.OnMobKilled(info.MobId, info.IsLinhBien, info.IsBoss, map, info.SkillIndex));
+            UpdateForestReservation();
+            if (lootSession == null) return;
+            foreach (var quest in QuestCatalog.All)
             {
-                int owned = economy != null ? economy.CountItem("q_nam_suong") : 0;
-                if (owned < 5 && UnityEngine.Random.value < 0.35f)
+                var step = machine.CurrentStep(quest.id);
+                if (step == null || step.dropMobId == null || step.dropMobId != info.MobId || step.targetMapId != map) continue;
+                int accounted = machine.GetStepProgress(quest.id);
+                foreach (var drop in lootSession.Container.Entries)
+                    if (drop.TemplateId == step.targetId && drop.QuestId == quest.id) accounted += drop.Quantity;
+                if (accounted >= step.requiredCount) continue;
+                if (dropStep != step) { dropStep = step; dryKills = 0; }
+                if (dryKills < QuestStepDefinition.MaxDryKills && UnityEngine.Random.value >= step.dropChance)
                 {
-                    lootSession.SpawnQuestDrop(info.Position, "q_nam_suong", 1, "Q4");
-                    uiRouter?.ShowToast(true, "Rơi <b>Nấm Sương</b> — bấm [E] nhặt!", UI.ToastCategory.Loot);
+                    dryKills++;
+                    continue;
                 }
-            }
-
-            if (wasQ8Step0 && info.MobId == "arena-131" && lootSession != null)
-            {
-                int owned = economy != null ? economy.CountItem("q_dau_troc_khi") : 0;
-                if (owned < 5 && UnityEngine.Random.value < 0.30f)
-                {
-                    lootSession.SpawnQuestDrop(info.Position, "q_dau_troc_khi", 1, "Q8");
-                    uiRouter?.ShowToast(true, "Rơi <b>Dấu Trọc Khí</b> — bấm [E] nhặt!", UI.ToastCategory.Loot);
-                }
-            }
-
-            if (wasQ10Step0 && info.MobId == "arena-222" && lootSession != null)
-            {
-                int owned = economy != null ? economy.CountItem("q_vat_chung_doat_mach") : 0;
-                if (owned < 6 && UnityEngine.Random.value < 0.30f)
-                {
-                    lootSession.SpawnQuestDrop(info.Position, "q_vat_chung_doat_mach", 1, "Q10");
-                    uiRouter?.ShowToast(true, "Rơi <b>Vật Chứng Đoạt Mạch</b> — bấm [E] nhặt!", UI.ToastCategory.Loot);
-                }
-            }
-
-            if (wasQ11Step0 && info.MobId == "arena-203" && lootSession != null)
-            {
-                int owned = economy != null ? economy.CountItem("q_nguyen_lieu_co_an") : 0;
-                if (owned < 3 && UnityEngine.Random.value < 0.28f)
-                {
-                    lootSession.SpawnQuestDrop(info.Position, "q_nguyen_lieu_co_an", 1, "Q11");
-                    uiRouter?.ShowToast(true, "Rơi <b>Nguyên Liệu Cổ Ấn</b> — bấm [E] nhặt!", UI.ToastCategory.Loot);
-                }
+                if (lootSession.SpawnQuestDrop(info.Position, step.targetId, 1, quest.id) == null) continue;
+                dryKills = 0;
+                string name = economy?.Catalog?.Get(step.targetId)?.displayName;
+                uiRouter?.ShowToast(true, $"Đã rơi <b>{name}</b> · Nhặt để tiến hành nhiệm vụ", UI.ToastCategory.Loot);
             }
         }
 
+        private QuestStepDefinition dropStep;
+        private int dryKills, forestKills;
+
+        private void UpdateForestReservation()
+        {
+            if (combat != null)
+                combat.ReserveForestElite = forestKills >= 8 && machine.CurrentStep("Q8")?.requiresLinhBien == true &&
+                    ResolveCurrentZoneId() == ArenaMockZoneManager.TrucAnhLamZoneId;
+        }
+
+        private static string MapForZone(string zone) => zone switch
+        {
+            ArenaMockZoneManager.VanKheZoneId => "VanKheThon",
+            ArenaMockZoneManager.ThanhTrucVienZoneId => "ThanhTrucVien",
+            ArenaMockZoneManager.SuongHoaZoneId => "SuongHoaNguyen",
+            ArenaMockZoneManager.TrucAnhLamZoneId => "TrucAnhLam",
+            ArenaMockZoneManager.BachVanNhaiZoneId => "BachVanNhai",
+            ArenaMockZoneManager.XichNhamCocZoneId => "XichNhamCoc",
+            ArenaMockZoneManager.CoAnCamDiaZoneId => "CoAnCamDia",
+            ArenaMockZoneManager.LuanVoDaiZoneId => "LuanVoDai",
+            _ => null
+        };
+
         private void HandleItemGained(string templateId, int quantity)
-            => ApplyQuestProgress(() => machine.OnItemCollected(templateId, quantity));
+            => ApplyQuestProgress(() => machine.OnItemCollected(templateId, quantity, MapForZone(ResolveCurrentZoneId())));
 
         private void HandleItemEquipped(string templateId)
         {
@@ -1090,10 +1229,13 @@ namespace HuyenLo.Probes.Simulation
         private void HandleMpPotionUsed()
             => ApplyQuestProgress(() => machine.OnActionTriggered("UseMpPotion"));
 
-        private void HandleItemPurchased(string templateId, NpcId npcId)
+        private void HandleItemPurchased(string templateId, NpcId npcId, int quantity)
         {
             var def = economy != null && economy.Catalog != null ? economy.Catalog.Get(templateId) : null;
-            if (npcId == NpcId.YenThao && def != null && def.category == ItemCategory.Food)
+            if (npcId != NpcId.YenThao) return;
+            if (templateId == "pot_hp_1" || templateId == "pot_mp_1")
+                ApplyQuestProgress(() => machine.OnPotionPurchase(templateId, quantity));
+            if (def != null && def.id == "food_1_mach_huong_binh")
                 ApplyQuestProgress(() => machine.OnActionTriggered("BuyFood"));
         }
 
@@ -1193,12 +1335,6 @@ namespace HuyenLo.Probes.Simulation
                 machine.OnActionTriggered("LearnIntroManual");
             if (economy != null && economy.Attributes.Spent > 0)
                 machine.OnActionTriggered("AllocateAttribute");
-        }
-
-        private void HandlePlayerSkillCast(int skillIndex)
-        {
-            if (machine.IsQuestActive("Q6") && machine.GetActiveStepIndex("Q6") == 6)
-                ApplyQuestProgress(() => machine.OnActionTriggered("CastIntroSkill"));
         }
 
         private void HandleWorldInteracted(string id, WorldInteractableKind kind)

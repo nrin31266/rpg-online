@@ -35,17 +35,22 @@ namespace HuyenLo.Probes
         public int CurrentPose { get; private set; }
         public int FacingScale => visualRoot.localScale.x<0?-1:1;
 
+        private PlayerVisualLayers Layers => new PlayerVisualLayers
+        {
+            figure = visualRoot,
+            body = body,
+            head = head,
+            front = front,
+            weapon = weapon,
+            actionWeapon = actionWeapon,
+            weaponHand = weaponHand
+        };
+
         public bool SetOutfitById(string outfitId)
         {
             if (appearances == null || appearances.outfits == null || appearances.outfits.Length == 0) return false;
-            int idx = System.Array.FindIndex(appearances.outfits, o => string.Equals(o.id, outfitId, System.StringComparison.Ordinal));
-            if (idx < 0)
-            {
-                OutfitIndex = 0;
-                return false;
-            }
-            OutfitIndex = idx;
-            return true;
+            OutfitIndex = PlayerVisualCore.ResolveOutfitIndex(appearances, outfitId);
+            return System.Array.Exists(appearances.outfits, o => string.Equals(o.id, outfitId, System.StringComparison.Ordinal));
         }
 
         public Sprite GetPreviewIdleBody()
@@ -139,31 +144,9 @@ namespace HuyenLo.Probes
             if (skillPreview != null && skillPreview.OverridesPose && !dead) return;
             if (dead)
             {
-                float lift = DeathLift(deathAge);
-                bool landed = deathAge >= 7f / 30f && lift == 0f;
+                bool landed = PlayerVisualCore.ApplyDeathPose(Layers, appearances, deathAge, outfitIndex, headIndex, motor.Facing, deathBlinkScale);
                 Phase = landed ? "DeadHold" : "Dead";
-                if (landed && appearances != null && appearances.deathBlinkOpen != null)
-                {
-                    visualRoot.localPosition = Vector3.zero;
-                    float holdAge = Mathf.Max(0f, deathAge - 0.5f);
-                    float cycle = Mathf.Repeat(holdAge, 2.6f);
-                    bool eyesClosed = cycle >= 2.42f && appearances.deathBlinkClosed != null;
-                    body.sprite = eyesClosed ? appearances.deathBlinkClosed : appearances.deathBlinkOpen;
-                    body.transform.localScale = new Vector3(deathBlinkScale, deathBlinkScale, 1f);
-                    body.transform.localPosition = Position(Vector2.zero, body.sprite) * deathBlinkScale;
-                    head.sprite = null;
-                    front.sprite = null;
-                    weapon.sprite = null;
-                    if (actionWeapon != null) actionWeapon.sprite = null;
-                    if (weaponHand != null) weaponHand.sprite = null;
-                    CurrentPose = -1;
-                }
-                else
-                {
-                    SamplePose(21);
-                    visualRoot.localPosition = Vector3.up * lift;
-                }
-                visualRoot.localScale = new Vector3(motor.Facing, 1, 1);
+                CurrentPose = landed ? -1 : 21;
                 return;
             }
             if (combat != null && combat.PlayerActing && !combat.SkillsEnabled)
@@ -188,32 +171,16 @@ namespace HuyenLo.Probes
 
         public void SamplePose(int id)
         {
+            if (appearances == null || appearances.outfits == null || appearances.outfits.Length == 0) return;
             var pose = System.Array.Find(appearances.outfits[outfitIndex].poses, p => p.id == id);
             if (pose == null) throw new System.ArgumentOutOfRangeException(nameof(id));
-            if (actionWeapon != null) actionWeapon.sprite = null;
-            if (weaponHand != null) weaponHand.sprite = null;
             CurrentPose = id;
-            body.transform.localScale = Vector3.one;
-            body.sprite = pose.body;
-            body.transform.localPosition = Position(Vector2.zero, body.sprite);
-            front.sprite = pose.front;
-            if (front.sprite != null) front.transform.localPosition = Position(Vector2.zero, front.sprite);
-            var selectedHead = appearances.heads[headIndex];
-            bool hit = id == 21 && selectedHead.hit != null;
-            head.sprite = hit ? selectedHead.hit : pose.actionHead ? selectedHead.action : selectedHead.idle;
-            FitHead(selectedHead.id, pose.headTopLeft[headIndex], pose.actionHead, hit);
-            weapon.sprite = (!hasWeapon || id == 21) ? null : useBow ? appearances.bow : appearances.sword;
-            if (weapon.sprite != null) weapon.transform.localPosition = Position(useBow ? pose.bowTopLeft : pose.swordTopLeft, weapon.sprite);
+            int facing = visualRoot != null && visualRoot.localScale.x < 0 ? -1 : 1;
+            PlayerVisualCore.ApplyCharacterPose(Layers, appearances, outfitIndex, headIndex, id,
+                useBow, hasWeapon, stowed: id != 21, hand: false, hit: id == 21, facing: facing);
         }
 
-        private void FitHead(string id, Vector2 topLeft, bool action, bool hit)
-        {
-            ComputeHeadPose(id, head.sprite, topLeft, action, hit, out var pos, out var scale, out float rotZ);
-            head.transform.SetLocalPositionAndRotation(pos, Quaternion.Euler(0, 0, rotZ));
-            head.transform.localScale = scale;
-        }
-
-        private static void ComputeHeadPose(
+        internal static void ComputeHeadPose(
             string id, Sprite sprite, Vector2 topLeft, bool action, bool hit,
             out Vector3 localPos, out Vector3 localScale, out float rotationZ)
         {
@@ -267,11 +234,28 @@ namespace HuyenLo.Probes
             out PreviewLayer frontLayer,
             int idlePose = 0)
         {
-            var outfit = appearances.outfits[Mathf.Clamp(outfitIndex, 0, appearances.outfits.Length - 1)];
+            GetIdlePreviewLayout(outfitIndex, headIndex, bowWeapon, hasWeapon,
+                out bodyLayer, out headLayer, out weaponLayer, out frontLayer, idlePose);
+        }
+
+        public void GetIdlePreviewLayout(
+            int previewOutfitIndex,
+            int previewHeadIndex,
+            bool bowWeapon,
+            bool armed,
+            out PreviewLayer bodyLayer,
+            out PreviewLayer headLayer,
+            out PreviewLayer weaponLayer,
+            out PreviewLayer frontLayer,
+            int idlePose = 0)
+        {
+            int oIdx = Mathf.Clamp(previewOutfitIndex, 0, appearances.outfits.Length - 1);
+            int hIdx = Mathf.Clamp(previewHeadIndex, 0, appearances.heads.Length - 1);
+            var outfit = appearances.outfits[oIdx];
             var pose = System.Array.Find(outfit.poses, p => p.id == idlePose) ?? outfit.poses[0];
-            var selectedHead = appearances.heads[Mathf.Clamp(headIndex, 0, appearances.heads.Length - 1)];
+            var selectedHead = appearances.heads[hIdx];
             Sprite hSprite = pose.actionHead ? selectedHead.action : selectedHead.idle;
-            Sprite wSprite = bowWeapon ? appearances.bow : appearances.sword;
+            Sprite wSprite = armed ? (bowWeapon ? appearances.bow : appearances.sword) : null;
 
             bodyLayer = new PreviewLayer
             {
@@ -289,7 +273,7 @@ namespace HuyenLo.Probes
             };
             if (hSprite != null)
             {
-                ComputeHeadPose(selectedHead.id, hSprite, pose.headTopLeft[Mathf.Clamp(headIndex, 0, pose.headTopLeft.Length - 1)], pose.actionHead, false,
+                ComputeHeadPose(selectedHead.id, hSprite, pose.headTopLeft[Mathf.Clamp(hIdx, 0, pose.headTopLeft.Length - 1)], pose.actionHead, false,
                     out var hPos, out var hScale, out float hRot);
                 headLayer = new PreviewLayer { sprite = hSprite, localUnits = hPos, localScale = hScale, rotationZ = hRot };
             }
@@ -312,14 +296,10 @@ namespace HuyenLo.Probes
             var samples = air ? outfit.airAttack : outfit.groundAttack;
             if (frame < 0 || frame >= samples.Length) throw new System.ArgumentOutOfRangeException(nameof(frame));
             var sample = samples[frame];
-            SamplePose(sample.pose);
-            var pose = System.Array.Find(outfit.poses, p => p.id == sample.pose);
-            weapon.sprite = null;
-            actionWeapon.sprite = sample.weapon;
-            if (sample.weapon != null) actionWeapon.transform.localPosition = Position(sample.topLeft, sample.weapon);
-            weaponHand.sprite = sample.hand ? pose.hand : null;
-            if (weaponHand.sprite != null) weaponHand.transform.localPosition = Position(Vector2.zero, weaponHand.sprite);
-            visualRoot.localScale = new Vector3(facing, 1, 1);
+            CurrentPose = sample.pose;
+            PlayerVisualCore.ApplyCharacterPose(Layers, appearances, outfitIndex, headIndex, sample.pose,
+                useBow, hasWeapon, stowed: false, hand: sample.hand, hit: false, facing: facing,
+                actionWeaponSprite: sample.weapon, actionWeaponTopLeft: sample.topLeft);
         }
 
         public SpriteRenderer CreatePreviewLayer(string label)
@@ -332,13 +312,9 @@ namespace HuyenLo.Probes
 
         public void SampleSkillPose(int poseId, bool hand, int facing, bool stowed = false)
         {
-            SamplePose(poseId);
-            var pose = System.Array.Find(appearances.outfits[outfitIndex].poses, p => p.id == poseId);
-            weapon.sprite = (hasWeapon && stowed) ? appearances.bow : null;
-            if (stowed && weapon.sprite != null) weapon.transform.localPosition = Position(pose.bowTopLeft, weapon.sprite);
-            weaponHand.sprite = hand ? pose.hand : null;
-            if (weaponHand.sprite != null) weaponHand.transform.localPosition = Position(Vector2.zero, weaponHand.sprite);
-            visualRoot.localScale = new Vector3(facing, 1, 1);
+            CurrentPose = poseId;
+            PlayerVisualCore.ApplyCharacterPose(Layers, appearances, outfitIndex, headIndex, poseId,
+                useBow: true, hasWeapon: hasWeapon, stowed: stowed, hand: hand, hit: false, facing: facing);
         }
 
         public static Vector3 Position(Vector2 xy, Sprite sprite)

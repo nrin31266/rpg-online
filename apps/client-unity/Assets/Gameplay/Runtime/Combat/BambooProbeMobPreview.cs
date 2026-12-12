@@ -20,7 +20,16 @@ namespace HuyenLo.Probes
         private Transform effectRoot;
         private readonly SpriteRenderer[] shots = new SpriteRenderer[7];
         private static int damageStaggerIndex;
-        public bool CombatDriven { get; set; }
+        private bool combatDriven;
+        public bool CombatDriven
+        {
+            get => combatDriven;
+            set
+            {
+                combatDriven = value;
+                if (!value && gameObject != null) enabled = true;
+            }
+        }
         public SpriteRenderer Visual => visual;
         private float clock;
         private PreviewMode mode = PreviewMode.Move;
@@ -29,6 +38,44 @@ namespace HuyenLo.Probes
         public int RangedBodyCount => rangedBodies != null ? rangedBodies.Length : 0;
         public int TargetEffectCount => targetEffects != null ? targetEffects.Length : 0;
         public int CurrentPose { get; private set; }
+        private PlayerActorRig actorRig;
+        public PlayerActorRig ActorRig => actorRig;
+        internal Vector2 ActorTargetCenter { get; set; }
+
+        internal static BambooProbeMobPreview CreateRival(BambooProbeVisual player, BambooProbeCombatDefinition combat, bool bow)
+        {
+            var root = new GameObject("Đồng môn");
+            root.SetActive(false);
+            var view = root.AddComponent<BambooProbeMobPreview>();
+            view.combatDefinition = combat;
+            var appearance = player.Appearances;
+            int rivalOutfitIdx = (player.OutfitIndex + 1) % appearance.outfits.Length;
+            int rivalHeadIdx = (player.HeadIndex + 1) % appearance.heads.Length;
+            var rivalOutfit = appearance.outfits[rivalOutfitIdx];
+            var bodyRenderer = new GameObject("BodyAnchor").AddComponent<SpriteRenderer>();
+            bodyRenderer.transform.SetParent(root.transform, false);
+            bodyRenderer.enabled = false;
+            view.visual = bodyRenderer;
+
+            var rig = root.AddComponent<PlayerActorRig>();
+            var skillPreview = player.GetComponent<BambooProbeSkillPreview>();
+            var spriteMat = player.GetComponentInChildren<SpriteRenderer>()?.sharedMaterial;
+            rig.Configure(appearance, skillPreview, spriteMat, rivalOutfitIdx, rivalHeadIdx, bow, armed: true);
+            view.actorRig = rig;
+
+            var def = ScriptableObject.CreateInstance<BambooProbeMobDefinition>();
+            def.id = bow ? "practice-bow" : "practice-sword";
+            def.displayName = bow ? "Hạ Lan" : "Tô Mặc";
+            def.statusSize = new Vector2(.9f, 1.4f);
+            def.projectile = bow;
+            def.poses = new[] { rivalOutfit.poses[0].body, bow ? appearance.bow : appearance.sword };
+            def.idle = def.attack = def.move = new[] { 0 };
+            view.Bind(def);
+            view.CombatDriven = true;
+            root.SetActive(true);
+            return view;
+        }
+
         public void SyncFromDefinition()
         {
             if (definition == null) return;
@@ -88,7 +135,7 @@ namespace HuyenLo.Probes
 
         private void Update()
         {
-            if (CombatDriven) return;
+            if (combatDriven) { enabled = false; return; }
             clock += Time.deltaTime;
             Sample(clock);
         }
@@ -171,23 +218,25 @@ namespace HuyenLo.Probes
                 float gather=Mathf.Sin(Mathf.PI*Mathf.InverseLerp(0,releaseAt,age));
                 offset.x=-face*.06f*gather;
             }
-            visual.enabled = !dead || now - mob.deathAt < 1.1f;
+            visual.enabled = actorRig == null && (!dead || now - mob.deathAt < 1.1f);
             visual.transform.localPosition = offset;
             visual.transform.localScale = new Vector3(face*scale,scale,1);
             visual.color = definition.boss && cuongMach && !dead
                 ? Color.Lerp(Color.white, new Color(1f, 0.45f, 0.35f, 1f), 0.55f + 0.35f * Mathf.Sin(now * 9f))
                 : Color.white;
+            if (actorRig != null) actorRig.PresentMob(mob, now, ActorTargetCenter);
             freeze.sprite=!dead && now<mob.frozenUntil && combatDefinition!=null ? combatDefinition.freeze : null;
             freeze.transform.position=mob.position;freeze.transform.localScale=Vector3.one*FreezeScale(size,combatDefinition!=null?combatDefinition.freeze:null);
             int statusTick=Mathf.FloorToInt(now/.04f)%16;
             burn.sprite=!dead && now<mob.burnUntil && combatDefinition!=null && combatDefinition.burn!=null && combatDefinition.burn.Length==4 ? combatDefinition.burn[statusTick%4] : null;
             burn.transform.position=mob.position+BurnOffset(statusTick,size);burn.transform.localScale=Vector3.one*BurnScale(size);
-            effect.sprite = attacking && splitImpact && mob.effectReleased
+            effect.sprite = actorRig == null && attacking && splitImpact && mob.effectReleased
                 ? targetEffects[AttackPoseAt(age,hitAt,duration)] : null;
             float effectScale=visualScale*(definition.boss?1:.6f);
             effect.transform.position = mob.aim - Vector2.up * .8f + new Vector2(definition.effectOffsetX * face * effectScale, 0);
             effect.transform.localScale = new Vector3(face * effectScale, effectScale, 1);
             foreach (var shot in shots) shot.sprite = null;
+            if (actorRig != null) return;
             float flightDuration = Mathf.Max(0.15f, hitAt - releaseAt);
             if (attacking && mob.ranged && mob.flight != null &&
                 targetEffects.Length == 0 && combatDefinition != null && age >= releaseAt)

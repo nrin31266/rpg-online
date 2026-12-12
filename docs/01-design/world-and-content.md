@@ -2,7 +2,25 @@
 
 Các số gắn BASELINE/TUNABLE là mốc thử, cần kiểm và hiệu chỉnh khi chơi thật.
 
-**Hiện trạng bản mẫu offline (2026-12):** Đã dựng đủ **8/8 map gọn từ `.bin` NSO** (`Vân Khê Thôn` #017 `70×15` đổi sảnh gỗ + NPC rải trái sông/dãy nhà/bậc thang, `Thanh Trúc Viện` #028 lật ngang nguyên vẹn `4↔5` + chèn 10 cột sân tập Đông + đệm 1 hàng đáy = `60×15` giữ trọn 2 hào nước/đèn đá, Phong Du & Diệp Lam cân đối hai bên trong sảnh nhà gỗ + 5 Bù Nhìn sân Đông, `Luận Võ Đài` #110 mở rộng `31×15` gỗ ấm/2 hàng đá xám — đấu trường trống, `Sương Hoa Nguyên` #004 nâng đáy `120×15` — 25 quái rải đều đủ tầng + ao thác lướt/lặn, `Trúc Ảnh Lâm` #135 `110×15` giữ cây tự nhiên + trúc dày — 24 quái tuyến dưới & tán cây, `Bạch Vân Nhai` #059 `60×15` cổng Đông tầng trên `6,00 u` — 25 quái gồm đủ 3 sàn treo & vách đá, `Xích Nham Cốc` #096 `51×15` — 22 quái sạch nham thạch, `Cổ Ấn Cấm Địa` #097 `30×31` đệm 1 hàng bedrock đáy để lộ trọn hồ dung nham `0,75..1,50 u` — 23 Đao Vệ ngoài phòng Boss + 1 Boss ở cầu đá `2,25 u`) cùng Sân Test Chính = **9 vùng**; đồng bộ atlas `tiles_padded.png` chống hở nét khi di chuyển, đáy nước `WaterBed`, collider bám chuẩn `TileMap.java` NSO (`OneWayTop`, `WallLeft`/`WallRight`, `Ceiling` từ `T_BOTTOM`), 4 Unity Tile Palette (`NsoAtlas1..4`), và mũi tên hướng dẫn chỉ trỏ NPC trong cùng map.
+## Bản đồ demo offline
+
+Bản demo dùng tám bản đồ Huyền Lộ. Thanh Trúc Viện ở phía tây Vân Khê Thôn. Phía đông đi qua Sương Hoa Nguyên, Trúc Ảnh Lâm, Bạch Vân Nhai, Xích Nham Cốc rồi Cổ Ấn Cấm Địa. Luận Võ Đài là nhánh qua Hạo Vũ. Sân thử nằm ngoài hành trình. Xem [nhiệm vụ](quests-and-narrative.md) để biết các điều kiện mở đường.
+
+| Bản đồ | Phân bố trong demo |
+| --- | --- |
+| Vân Khê Thôn | Không có quái |
+| Thanh Trúc Viện | 5 Bù Nhìn |
+| Sương Hoa Nguyên | 22 Nấm Yêu, 18 Sương Lang |
+| Trúc Ảnh Lâm | 8 Sương Lang, 44 Trúc Giáp Thú, 26 ong |
+| Bạch Vân Nhai | 77 Đoạt Mạch Tặc, 22 ong |
+| Xích Nham Cốc | 36 Đoạt Mạch Tặc, 76 Xích Nham Lực Sĩ |
+| Cổ Ấn Cấm Địa | 111 Cổ Ấn Đao Vệ, một Huyền Nham Cự Thú |
+| Luận Võ Đài | Chỉ tạo một đối thủ trong trận tập |
+
+Các map đầu trước khi có chiêu đánh lan (Sương Hoa Nguyên và các bãi `178`/`131` ở Trúc Ảnh Lâm) bố trí đàn thưa **1–2 con/đàn**; các map sau (Bạch Vân Nhai, Xích Nham Cốc, Cổ Ấn Cấm Địa) mật độ dày hơn (**3–5 con** tụ gần để dễ trúng đánh lan trên các sàn rộng và **1–2 con** ở các bệ nhỏ). Nền dài cho phép nhiều đàn, **không pha trộn hai loài trên cùng một sàn hoặc xen kẽ cạnh nhau**. Biên đi của đàn nằm trên một mặt đỡ. Khu vực Boss tách khỏi quái thường. Vị trí và giới hạn tuần tra lấy từ `GameplayEncounters` khi dựng scene, không sửa bản xuất artwork. Quy tắc thế giới chung bên dưới dành cho thiết kế sản xuất.
+
+Nút **Bản đồ [M]** ở góc trên phải mở thẳng **Toàn bản đồ** trên nền tranh vẽ pixel-art Huyền Lộ (`HuyenLoWorldMap`), kèm một nút **Hiện/Ẩn bản đồ nhỏ** ngay trong bảng này (không qua menu trung gian); bản đồ nhỏ đóng khung nổi rõ ranh giới sàn, lối chuyển khu và màu hệ quái để đọc nhanh. Hình thoi vàng đánh dấu bạn. Chấm xanh lục chỉ NPC. Ô vuông đỏ chỉ hệ Hỏa, xanh lam chỉ hệ Băng. Màu giữ nguyên khi quái mất HP. Ô lớn viền sáng chỉ thủ lĩnh. Vị trí trên sơ đồ thế giới cố định, sơ đồ khu vực dùng biên và tọa độ đang chơi. Thẻ thông tin khu vực bật riêng tại Cài đặt [O].
+
 
 **Hiện trạng thiết kế:** đã có hướng bố trí vùng chơi và mật độ quái; vị trí cụ thể cần thử trong game. [Linh Biến](#linh-bien) xuất hiện tự nhiên trong thế giới chung. [Q8](#q8-bounded-path) không bảo đảm thời gian chờ; [thông tin map](#map-population-info) giúp người chơi biết tình hình bãi quái.
 
@@ -347,7 +365,7 @@ Quái thường không tự hồi HP trong hoặc sau Return. Chỉ respawn đ�
 
 <a id="linh-bien"></a>
 
-**Linh Biến P0 — natural shared-world modifier trên normal slot:** dynamic roll `LinhBienChance = 0.05` (**5% TEST / TUNABLE**) chỉ tại spawn / respawn của mob **Lv 8+**, cap `MaxRandomActiveLinhBienPerMapId = 1` theo dõi theo mẫu NSO (giảm số đang sống ngay khi chết và chỉ xét roll lại ở chu kỳ respawn kế tiếp; không đếm slot cố định của sân thử). Lv 1–7 không roll, không tiêu RNG rồi upgrade level; initial population dùng cùng arbitration. Return / root hide / reconnect không reroll.
+**Linh Biến P0 — natural shared-world modifier trên normal slot:** dynamic roll `LinhBienChance = 0.05` (**5% TEST / TUNABLE**) chỉ tại spawn / respawn của mob **Lv 8+**, giới hạn **tối đa 3 con (1–3 con) cho mỗi loài đủ điều kiện (Lv 8+) trên một bản đồ** (`MaxLinhBienPerSpeciesPerMap = 3`; ví dụ map có 2 loài Lv 8+ thì tổng tối đa 6 con, mỗi loài không quá 3; giảm số đang sống ngay khi chết và chỉ xét roll lại ở chu kỳ respawn kế tiếp; không đếm slot cố định của sân thử). Khi khởi tạo bãi farm mà một loài đủ điều kiện chưa có Linh Biến nào, chọn ngẫu nhiên 1 slot hợp lệ để khởi phát mức sàn 1 con. Lv 1–7 không roll, không tiêu RNG rồi upgrade level. Return / root hide / reconnect không reroll.
 
 Khi chết, slot dùng deadline 25 s như normal; lần spawn sau mới xét variant.
 

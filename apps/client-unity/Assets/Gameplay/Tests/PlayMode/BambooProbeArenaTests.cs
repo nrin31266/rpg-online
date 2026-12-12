@@ -155,8 +155,8 @@ namespace HuyenLo.ProbeTests
             float remaining = boss.nextAttack - combat.Clock;
             Advance(.1f);
             Assert.AreEqual(remaining - .075f, boss.nextAttack - combat.Clock, .0001f);
-            Assert.AreEqual(14859, boss.stats.hp);
-            Assert.AreEqual(185, boss.stats.attack);
+            Assert.AreEqual(27130, boss.stats.hp);
+            Assert.AreEqual(217, boss.stats.attack);
             Assert.LessOrEqual(boss.stats.interval, 1.8f);
             arena.ChangeMob(6);
             var normal = combat.Mobs[0];
@@ -177,8 +177,8 @@ namespace HuyenLo.ProbeTests
                 if (i == 1) { hp = combat.Mobs[0].stats.hp; attack = combat.Mobs[0].stats.attack; }
                 Assert.IsTrue(combat.Mobs.Where(m => !m.fixedAppearance).All(m => m.stats.hp == hp && m.stats.attack == attack && m.stats.level == 13));
             }
-            Assert.AreEqual(819, hp);
-            Assert.AreEqual(59, attack);
+            Assert.AreEqual(1113, hp);
+            Assert.AreEqual(66, attack);
             Assert.AreEqual(114, BambooProbeCombatSession.StatsAtLevel("fixture", 4, combat.Definition.wolf).hp);
             foreach (int index in new[] { 7, 1, 2, 6 })
             {
@@ -227,8 +227,8 @@ namespace HuyenLo.ProbeTests
             combat.SelectDemoSkill(4);
             foreach (var m in combat.Mobs) m.hp = 0;
             combat.Mobs[0].hp = combat.Mobs[1].hp = 100;
-            combat.Mobs[0].position = motor.Position + new Vector2(1.2f, 0);
-            combat.Mobs[1].position = motor.Position + new Vector2(1, 1);
+            combat.Mobs[0].position = motor.Position + new Vector2(0.45f, 0);
+            combat.Mobs[1].position = motor.Position + new Vector2(0.4f, 0.4f);
             combat.ClearFocus();
             Advance(.02f);
             Assert.AreEqual(1, combat.Focus);

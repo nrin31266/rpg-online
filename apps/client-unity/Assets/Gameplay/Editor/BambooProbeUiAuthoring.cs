@@ -502,6 +502,7 @@ namespace HuyenLo.Probes.Editor
             theme.npcTalk = K("npc-talk");
             theme.arenaKey = K("arena-key");
             theme.arenaQuantity = K("arena-quantity");
+            theme.startMenuBackdrop = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/GameArt/UI/StartMenu/StartMenuBackdrop.png");
         }
 
         private static void CopyIfChanged(string src, string assetRelativeDst)
@@ -564,7 +565,7 @@ namespace HuyenLo.Probes.Editor
             Debug.Log($"[HuyenLo UI] Built {catalog.items.Length} ItemDefinitions, updated {UiRootPrefabPath} and wired {ArenaScenePath}.");
         }
 
-        private static ArenaItemCatalog BuildCatalogAsset()
+        internal static ArenaItemCatalog BuildCatalogAsset()
         {
             var icons = new Dictionary<string, Sprite>(StringComparer.Ordinal);
             foreach (string guid in AssetDatabase.FindAssets("t:Sprite", new[] { ItemIconFolder }))
@@ -681,13 +682,13 @@ namespace HuyenLo.Probes.Editor
                 Eq("seal_3_huyen_nguyen", "ITM-JS-006_huyen-nguyen-phap-an", "Huyền Nguyên Pháp Ấn", "Pháp ấn bậc III tụ linh tăng Linh lực và Chính xác.", EquipmentSlot.SpiritSeal, 3, 17, WeaponClassGate.Any, 0, 225, PriceStatus.ProbeOpenEstimate, 28, 38, 0, 0, 12, 0, defaultRarity: ItemRarity.Rare),
 
                 // 11 Consumables & Utilities
-                Sup("food_1_mach_huong_binh", "ITM-SUP-001_mach-huong-binh", "Mạch Hương Bính", "Hồi 6 Máu và 4 Linh lực mỗi giây trong 30 phút.", ItemCategory.Food, 1, 1, 150, 37, PriceStatus.Canonical, fHp: 6, fMp: 4, fDur: 1800f, defaultRarity: ItemRarity.Common),
-                Sup("food_2_ngu_huong_nhuc", "ITM-SUP-002_ngu-huong-nhuc", "Ngũ Hương Nhục", "Hồi 12 Máu và 8 Linh lực mỗi giây trong 30 phút.", ItemCategory.Food, 2, 10, 400, 100, PriceStatus.Canonical, fHp: 12, fMp: 8, fDur: 1800f, defaultRarity: ItemRarity.Uncommon),
-                Sup("food_3_linh_thao_phan", "ITM-SUP-003_linh-thao-phan", "Linh Thảo Phạn", "Hồi 18 Máu và 12 Linh lực mỗi giây trong 30 phút.", ItemCategory.Food, 3, 15, 700, 175, PriceStatus.Canonical, fHp: 18, fMp: 12, fDur: 1800f, defaultRarity: ItemRarity.Rare),
+                Sup("food_1_mach_huong_binh", "ITM-SUP-001_mach-huong-binh", "Mạch Hương Bính", "Hồi 10 Máu và 6 Linh lực mỗi giây trong 30 phút.", ItemCategory.Food, 1, 1, 150, 37, PriceStatus.Canonical, fHp: 10, fMp: 6, fDur: 1800f, defaultRarity: ItemRarity.Common),
+                Sup("food_2_ngu_huong_nhuc", "ITM-SUP-002_ngu-huong-nhuc", "Ngũ Hương Nhục", "Hồi 20 Máu và 12 Linh lực mỗi giây trong 30 phút.", ItemCategory.Food, 2, 10, 400, 100, PriceStatus.Canonical, fHp: 20, fMp: 12, fDur: 1800f, defaultRarity: ItemRarity.Uncommon),
+                Sup("food_3_linh_thao_phan", "ITM-SUP-003_linh-thao-phan", "Linh Thảo Phạn", "Hồi 32 Máu và 18 Linh lực mỗi giây trong 30 phút.", ItemCategory.Food, 3, 15, 700, 175, PriceStatus.Canonical, fHp: 32, fMp: 18, fDur: 1800f, defaultRarity: ItemRarity.Rare),
 
-                Sup("pot_hp_1", "ITM-SUP-004_hoi-nguyen-dich-i", "Hồi Nguyên Dịch I", "Hồi dần 30% Máu trong 4s (khóa 1s sau khi hết).", ItemCategory.HpPotion, 1, 1, 80, 20, PriceStatus.Canonical, potPct: 0.30f, defaultRarity: ItemRarity.Common),
-                Sup("pot_hp_2", "ITM-SUP-005_hoi-nguyen-dich-ii", "Hồi Nguyên Dịch II", "Hồi dần 45% Máu trong 4s (khóa 1s sau khi hết).", ItemCategory.HpPotion, 2, 10, 220, 55, PriceStatus.Canonical, potPct: 0.45f, defaultRarity: ItemRarity.Uncommon),
-                Sup("pot_hp_3", "ITM-SUP-006_hoi-nguyen-dich-iii", "Hồi Nguyên Dịch III", "Hồi dần 60% Máu trong 4s (khóa 1s sau khi hết).", ItemCategory.HpPotion, 3, 15, 480, 120, PriceStatus.Canonical, potPct: 0.60f, defaultRarity: ItemRarity.Rare),
+                Sup("pot_hp_1", "ITM-SUP-004_hoi-nguyen-dich-i", "Hồi Nguyên Dịch I", "Hồi 55% Máu (hồi ngay 35% + hồi dần trong 3s, khóa 0,5s).", ItemCategory.HpPotion, 1, 1, 80, 20, PriceStatus.Canonical, potPct: 0.55f, defaultRarity: ItemRarity.Common),
+                Sup("pot_hp_2", "ITM-SUP-005_hoi-nguyen-dich-ii", "Hồi Nguyên Dịch II", "Hồi 75% Máu (hồi ngay 35% + hồi dần trong 3s, khóa 0,5s).", ItemCategory.HpPotion, 2, 10, 220, 55, PriceStatus.Canonical, potPct: 0.75f, defaultRarity: ItemRarity.Uncommon),
+                Sup("pot_hp_3", "ITM-SUP-006_hoi-nguyen-dich-iii", "Hồi Nguyên Dịch III", "Hồi 100% Máu (hồi ngay 35% + hồi dần trong 3s, khóa 0,5s).", ItemCategory.HpPotion, 3, 15, 480, 120, PriceStatus.Canonical, potPct: 1.00f, defaultRarity: ItemRarity.Rare),
 
                 Sup("pot_mp_1", "ITM-SUP-007_tu-linh-dich-i", "Tụ Linh Dịch I", "Hồi dần 30% Linh lực trong 4s (khóa 1s sau khi hết).", ItemCategory.MpPotion, 1, 1, 80, 20, PriceStatus.Canonical, potPct: 0.30f, defaultRarity: ItemRarity.Common),
                 Sup("pot_mp_2", "ITM-SUP-008_tu-linh-dich-ii", "Tụ Linh Dịch II", "Hồi dần 45% Linh lực trong 4s (khóa 1s sau khi hết).", ItemCategory.MpPotion, 2, 10, 220, 55, PriceStatus.Canonical, potPct: 0.45f, defaultRarity: ItemRarity.Uncommon),

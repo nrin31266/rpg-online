@@ -1,5 +1,12 @@
 # Huyền Lộ — Playtest & Balance
 
+## Kiểm thử demo offline
+
+- Từ Lv1, thử Kiếm có Q9 và Cung bỏ Q9. Theo [luồng hiện hành](../01-design/quests-and-narrative.md), thử mua MP trước HP, kiểm đòn kết liễu Q6, Q8 chưa có Linh Biến, 3 + 3 vật chứng, sáu thứ tự đặt ấn, kiệt sức giữa Q12 và nhận thưởng đúng một lần.
+- `MapJourneyTests` đặt nhân vật vào vị trí thử, dùng các dịch vụ game cho giao chiến, nhận đồ, điều kiện cổng và thưởng. Thời gian mô phỏng không đại diện cho thời gian đi bộ hoặc cảm giác điều khiển.
+- Qua đủ 12 hướng, thử giữ di chuyển và tương tác sau chuyển. Kiểm camera ở bậc cao, đáy thung lũng, khi rơi, khi chuyển vị trí và tại hai đầu bản đồ với 16:9, 16:10 và 21:9.
+- Kiểm Auto theo loài, tất cả, đồ chưa chạm đất, đồ người khác, đầy túi, thiếu MP, đổi bản đồ, kiệt sức và hủy bằng tay. Kiểm riêng các ngưỡng bình, hết thức ăn, vào đài, các dấu trên bản đồ thế giới và bản đồ nhỏ. Ghi hiệu năng với góc nhìn có nhiều quái nhất.
+
 Các số gắn BASELINE/TUNABLE là mốc thử, cần kiểm và hiệu chỉnh khi chơi thật.
 
 **Trạng thái:** các mốc gameplay, art và online chưa nghiệm thu. Mỗi kết quả cần ghi phiên bản, môi trường và cách chạy lại; phép tính trên giấy chưa chứng minh trải nghiệm chơi thật. [Kế hoạch triển khai](roadmap.md) quản lý tiến độ triển khai.

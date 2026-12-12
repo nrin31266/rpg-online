@@ -46,6 +46,7 @@ namespace HuyenLo.Probes.Presentation
         [SerializeField] private BambooProbeMotor motor;
 
         private readonly Dictionary<long, ActiveVisual> active = new Dictionary<long, ActiveVisual>();
+        private readonly Stack<ActiveVisual> visualPool = new Stack<ActiveVisual>(32);
         private readonly List<long> finishedFlyIds = new List<long>(8);
         private GroundLootSession subscribedLoot;
         private Transform lootVisualRoot;
@@ -88,8 +89,26 @@ namespace HuyenLo.Probes.Presentation
         private void OnDestroy()
         {
             ClearAllVisuals();
+            while (visualPool.Count > 0)
+            {
+                var pooled = visualPool.Pop();
+                if (pooled != null && pooled.Root != null)
+                    Destroy(pooled.Root);
+            }
             if (lootVisualRoot != null)
                 Destroy(lootVisualRoot.gameObject);
+            DestroyFallbackSprite(ref fallbackCoinSprite);
+            DestroyFallbackSprite(ref fallbackPouchSprite);
+            DestroyFallbackSprite(ref fallbackGlowSprite);
+        }
+
+        private static void DestroyFallbackSprite(ref Sprite sprite)
+        {
+            if (sprite == null) return;
+            var tex = sprite.texture;
+            Destroy(sprite);
+            if (tex != null) Destroy(tex);
+            sprite = null;
         }
 
         private Transform EnsureLootVisualRoot()
@@ -181,35 +200,28 @@ namespace HuyenLo.Probes.Presentation
                 DestroyVisual(finishedFlyIds[i]);
         }
 
-        private void HandleDropSpawned(GroundDropEntry entry)
+        private ActiveVisual AcquireVisual(GroundDropEntry entry)
         {
-            if (entry == null) return;
-            if (active.ContainsKey(entry.DropId)) DestroyVisual(entry.DropId);
-
+            while (visualPool.Count > 0)
+            {
+                var recycled = visualPool.Pop();
+                if (recycled != null && recycled.Root != null)
+                {
+                    recycled.Root.name = $"GroundDrop_{entry.DropId}";
+                    recycled.Root.SetActive(true);
+                    recycled.Root.transform.localScale = Vector3.one;
+                    recycled.HasPickupFeedback = false;
+                    recycled.PickupText = null;
+                    recycled.PickupColor = Color.white;
+                    return recycled;
+                }
+            }
             var root = new GameObject($"GroundDrop_{entry.DropId}");
             root.transform.SetParent(EnsureLootVisualRoot(), worldPositionStays: false);
-            Vector2 origin = entry.SpawnOrigin;
-            float age = lootSession != null ? lootSession.GetDropAge(entry) : 0f;
-            bool landed = age >= PopInDuration;
-            Vector2 start = landed ? entry.Position + Vector2.up * 0.22f : origin;
-            root.transform.position = start;
-
-            Sprite iconSprite = ResolveSprite(entry);
             var iconGo = new GameObject("Icon");
             iconGo.transform.SetParent(root.transform, false);
             var iconRenderer = iconGo.AddComponent<SpriteRenderer>();
-            iconRenderer.sprite = iconSprite;
             iconRenderer.sortingOrder = 215;
-            bool isFallbackProcedural = iconSprite == fallbackPouchSprite || iconSprite == fallbackCoinSprite;
-            iconRenderer.color = isFallbackProcedural ? ResolveTint(entry) : Color.white;
-
-            float spriteSize = iconSprite != null ? iconSprite.bounds.size.y : 0.5f;
-            if (spriteSize > 0.01f)
-            {
-                float targetWorldHeight = entry.IsCurrency ? 0.42f : 0.48f;
-                float s = targetWorldHeight / spriteSize;
-                iconGo.transform.localScale = new Vector3(s, s, 1f);
-            }
 
             var glowGo = new GameObject("Aura");
             glowGo.transform.SetParent(root.transform, false);
@@ -217,22 +229,51 @@ namespace HuyenLo.Probes.Presentation
             var glowRenderer = glowGo.AddComponent<SpriteRenderer>();
             glowRenderer.sprite = EnsureGlowSprite();
             glowRenderer.sortingOrder = 214;
+
+            return new ActiveVisual
+            {
+                Root = root,
+                IconRenderer = iconRenderer,
+                GlowRenderer = glowRenderer
+            };
+        }
+
+        private void HandleDropSpawned(GroundDropEntry entry)
+        {
+            if (entry == null) return;
+            if (active.ContainsKey(entry.DropId)) DestroyVisual(entry.DropId);
+
+            var visual = AcquireVisual(entry);
+            var root = visual.Root;
+            Vector2 origin = entry.SpawnOrigin;
+            float age = lootSession != null ? lootSession.GetDropAge(entry) : 0f;
+            bool landed = age >= PopInDuration;
+            Vector2 start = landed ? entry.Position + Vector2.up * 0.22f : origin;
+            root.transform.position = start;
+
+            Sprite iconSprite = ResolveSprite(entry);
+            var iconRenderer = visual.IconRenderer;
+            iconRenderer.sprite = iconSprite;
+            bool isFallbackProcedural = iconSprite == fallbackPouchSprite || iconSprite == fallbackCoinSprite;
+            iconRenderer.color = isFallbackProcedural ? ResolveTint(entry) : Color.white;
+
+            float spriteSize = iconSprite != null ? iconSprite.bounds.size.y : 0.5f;
+            float s = spriteSize > 0.01f ? (entry.IsCurrency ? 0.42f : 0.48f) / spriteSize : 1f;
+            iconRenderer.transform.localScale = new Vector3(s, s, 1f);
+
+            var glowRenderer = visual.GlowRenderer;
+            if (glowRenderer.sprite == null) glowRenderer.sprite = EnsureGlowSprite();
             Color tint = ResolveTint(entry);
             tint.a = 0.65f;
             glowRenderer.color = tint;
 
-            active[entry.DropId] = new ActiveVisual
-            {
-                DropId = entry.DropId,
-                Root = root,
-                IconRenderer = iconRenderer,
-                GlowRenderer = glowRenderer,
-                SpawnOrigin = origin,
-                AnchorPosition = entry.Position,
-                Phase = landed ? DropVisualPhase.Resting : DropVisualPhase.PopIn,
-                PhaseTime = landed ? 0f : age,
-                IsQuest = entry.IsQuestItem
-            };
+            visual.DropId = entry.DropId;
+            visual.SpawnOrigin = origin;
+            visual.AnchorPosition = entry.Position;
+            visual.Phase = landed ? DropVisualPhase.Resting : DropVisualPhase.PopIn;
+            visual.PhaseTime = landed ? 0f : age;
+            visual.IsQuest = entry.IsQuestItem;
+            active[entry.DropId] = visual;
         }
 
         private void HandleDropPickedUp(long dropId, Vector2 pickerPos)
@@ -265,18 +306,22 @@ namespace HuyenLo.Probes.Presentation
         {
             if (!active.TryGetValue(dropId, out var visual)) return;
             active.Remove(dropId);
-            if (visual.Root != null)
-                Destroy(visual.Root);
+            ReleaseVisual(visual);
+        }
+
+        private void ReleaseVisual(ActiveVisual visual)
+        {
+            if (visual == null || visual.Root == null) return;
+            visual.Root.SetActive(false);
+            visual.HasPickupFeedback = false;
+            visual.PickupText = null;
+            visualPool.Push(visual);
         }
 
         private void ClearAllVisuals()
         {
             foreach (var kv in active)
-            {
-                if (kv.Value.Root == null) continue;
-                kv.Value.Root.SetActive(false);
-                Destroy(kv.Value.Root);
-            }
+                ReleaseVisual(kv.Value);
             active.Clear();
         }
 

@@ -48,6 +48,35 @@ namespace HuyenLo.Probes.Simulation
             new Dictionary<string, WorldInteractableAnchor>(StringComparer.Ordinal);
         private HuyenLo.Probes.UI.ArenaUiRouter uiRouter;
         private float nextEdgeBounceAt;
+        private string arrivalExit;
+
+        // Use map-local feet positions. The east step in Vân Khê is only 3u
+        // wide, so arrivals stand on the pharmacy floor just inside it.
+        public static Vector2 ExitFeet(string id, Vector2 feet) =>
+            id == "exit_xnc_to_coan" ? new Vector2(191.25f, 11.25f) : feet;
+
+        public static Vector2 ArrivalFeet(string id, Vector2 feet, bool west)
+        {
+            if (id == "exit_vk_to_shn") return new Vector2(59.25f, 5.25f);
+            float inset = id == "exit_xnc_to_coan" ? 3.75f : 3f;
+            return feet + (west ? Vector2.right : Vector2.left) * inset;
+        }
+
+        public static bool InsideExit(Vector2 pos, Vector2 feet) =>
+            Mathf.Abs(pos.x - feet.x) <= 0.42f && pos.y >= feet.y - 1.2f && pos.y <= feet.y + 2.8f;
+
+        public void GuardArrival(Vector2 feet)
+        {
+            arrivalExit = null;
+            if (anchors == null) return;
+            foreach (var entry in anchors)
+                if (entry != null && entry.kind == WorldInteractableKind.EdgeExit &&
+                    entry.zoneId == ActiveZoneId && entry.anchor != null && InsideExit(feet, entry.anchor.position))
+                {
+                    arrivalExit = entry.id;
+                    break;
+                }
+        }
 
         public WorldInteractableRegistry Registry { get; } = new WorldInteractableRegistry();
         public IReadOnlyList<WorldInteractableAnchor> Anchors => anchors;
@@ -80,6 +109,8 @@ namespace HuyenLo.Probes.Simulation
         {
             ResolveDependencies();
             if (motor == null || combat == null || combat.PlayerHP <= 0 || zoneManager == null) return;
+            if (arrivalExit != null && TryGetDef(arrivalExit, out var exit) &&
+                !InsideExit(motor.Position, exit.position)) arrivalExit = null;
             if (Time.unscaledTime < zoneManager.TransitionGraceUntil || Time.unscaledTime < nextEdgeBounceAt) return;
             if ((combat != null && combat.Pending) || (uiRouter != null && uiRouter.HasPendingWorldApproach)) return;
             if (anchors == null || anchors.Count == 0) return;
@@ -92,11 +123,12 @@ namespace HuyenLo.Probes.Simulation
                 if (!IsAnchorActiveInCurrentZone(entry.id)) continue;
                 if (!TryGetDef(entry.id, out var def)) continue;
 
-                if (Mathf.Abs(pos.x - def.position.x) <= 0.42f && pos.y >= def.position.y - 1.2f && pos.y <= def.position.y + 2.8f)
+                if (entry.id != arrivalExit && InsideExit(pos, def.position))
                 {
                     if (!TryInteract(entry.id, out string msg))
                     {
-                        float dir = def.position.x < 10f ? 1f : -1f;
+                        var bounds = zoneManager.CurrentCameraBounds;
+                        float dir = bounds != null && def.position.x < bounds.bounds.center.x ? 1f : -1f;
                         motor.PlaceOnGround(new Vector2(def.position.x + dir * 1.15f, def.position.y + 0.1f), resetCombat: false);
                         nextEdgeBounceAt = Time.unscaledTime + 1.0f;
                         uiRouter?.ShowToast(false, msg);
@@ -331,8 +363,11 @@ namespace HuyenLo.Probes.Simulation
                 def.position = entry.anchor.position;
 
             Vector2 actorPos = motor != null ? motor.Position : (Vector2)transform.position;
-            if (entry.kind == WorldInteractableKind.EdgeExit)
-                actorPos = new Vector2(actorPos.x, def.position.y);
+            if (entry.kind == WorldInteractableKind.EdgeExit && entry.id == arrivalExit)
+            {
+                message = "Hãy bước ra khỏi lối đi trước khi quay lại.";
+                return false;
+            }
             int playerLevel = combat != null ? combat.PlayerLevel : 1;
             bool devBypass = entry.devForceUnlocked || (zoneManager != null && zoneManager.DevUnlockAllExits);
             int effectiveLevel = devBypass ? Math.Max(playerLevel, def.requiredMinLevel) : playerLevel;

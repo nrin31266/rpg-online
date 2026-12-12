@@ -74,9 +74,9 @@ namespace HuyenLo.ProbeTests
             var kimLong = economy.Catalog.Get("arm_3_kim_long");
             Assert.IsNotNull(kimLong);
             var itemStats = EquipmentStatEvaluator.EvaluateItem(kimLong, ItemRarity.Rare, 8);
-            Assert.AreEqual(621.296f, itemStats.hp, 0.001f);
-            Assert.AreEqual(229.4016f, itemStats.mp, 0.001f);
-            Assert.AreEqual(89.3504f, itemStats.def, 0.001f);
+            Assert.AreEqual(1453.056f, itemStats.hp, 0.01f);
+            Assert.AreEqual(351.8976f, itemStats.mp, 0.01f);
+            Assert.AreEqual(199.9744f, itemStats.def, 0.01f);
             Assert.AreEqual(6f, itemStats.moveSpeedPct, 0.001f);
             Assert.IsTrue(itemStats.tinhHoa1Unlocked);
             Assert.IsTrue(itemStats.tinhHoa2Unlocked);
@@ -91,7 +91,7 @@ namespace HuyenLo.ProbeTests
                     });
                 Assert.AreEqual(6, bestSet.Count);
                 var fullStats = EquipmentStatEvaluator.EvaluateCharacter(20, playerClass, 5, default, bestSet, economy.Catalog);
-                Assert.AreEqual(playerClass == 1 ? 0.615f : 0.60f, fullStats.CritChance, 0.0001f);
+                Assert.AreEqual(playerClass == 1 ? 0.785f : 0.77f, fullStats.CritChance, 0.0001f);
                 foreach (var gear in bestSet.Values)
                 {
                     var def = economy.Catalog.Get(gear.templateId);
@@ -351,8 +351,8 @@ namespace HuyenLo.ProbeTests
             float tick = combat.Clock + ArenaEconomySession.FoodTickIntervalSeconds;
             for (int i = 0; i < 75 && combat.Clock < tick + Time.fixedDeltaTime; i++)
                 yield return new WaitForFixedUpdate();
-            Assert.AreEqual(73, combat.PlayerHP);
-            Assert.AreEqual(20, combat.PlayerMP);
+            Assert.AreEqual(87, combat.PlayerHP);
+            Assert.AreEqual(26, combat.PlayerMP);
 
             combat.SetPlayerHpMpForProbe(0, 0);
             yield return new WaitForFixedUpdate();
@@ -534,7 +534,7 @@ namespace HuyenLo.ProbeTests
                 send.onClick.Invoke();
                 Assert.IsFalse(uiRouter.HasEntryPrompt);
                 Assert.IsTrue(actionRow.gameObject.activeSelf);
-                Assert.IsTrue(popover.GetComponentsInChildren<TMP_Text>().Any(label => label.text.Contains("[Lữ khách] Xin chào")));
+                Assert.IsTrue(popover.GetComponentsInChildren<TMP_Text>().Any(label => label.text.Contains($"[{uiRouter.ActiveCharacterName}] Xin chào")));
                 uiRouter.CloseAllModals();
                 yield return null;
 

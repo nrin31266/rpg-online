@@ -1016,7 +1016,7 @@ namespace HuyenLo.Probes.Presentation
         private void HandleBossCuongMachTriggered(Vector2 bossPos)
         {
             StartBurst(BossBurstKind.CuongMachRoar, bossPos, 1, 0.55f, 4.8f,
-                new Color(1.00f, 0.14f, 0.14f, 1f), new Color(1.00f, 0.62f, 0.20f, 1f), 0.62f);
+                new Color(1.00f, 0.14f, 0.14f, 1f), new Color(1.00f, 0.62f, 0.20f, 1f), 0.48f);
         }
 
         private void StartBurst(

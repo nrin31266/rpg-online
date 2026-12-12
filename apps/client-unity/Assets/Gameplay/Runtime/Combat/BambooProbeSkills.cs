@@ -171,11 +171,20 @@ namespace HuyenLo.Probes
         public static BambooProbeCombatDefinition.Fighter StatsAtLevel(string label, int level, BambooProbeCombatDefinition.Fighter movement)
         {
             if (level < 1 || level > 20) throw new ArgumentOutOfRangeException(nameof(level));
-            float x=level-5;
+            float x = level - 5;
             return new BambooProbeCombatDefinition.Fighter {
-                id=label,level=level,hp=Round(level<=5 ? 40+1.15f*level*level*level : 185+58*x+2.65f*x*x),
-                attack=Round(10+2.5f*level+.10f*level*level),defense=Round(2+.8f*level),accuracy=60+4*level,evasion=20+2*level,
-                speed=movement.speed,melee=movement.melee,ranged=movement.ranged,interval=Mathf.Min(movement.interval,2.1f),rangedHit=movement.rangedHit
+                id = label,
+                level = level,
+                hp = Round(level <= 5 ? 40 + 1.15f * level * level * level : 185 + 56f * x + 7.5f * x * x),
+                attack = Round(level <= 5 ? 10 + 2.5f * level + .12f * level * level : 25.5f + 2.2f * x + .36f * x * x),
+                defense = Round(level <= 5 ? 2 + .8f * level : 6f + .6f * x + .18f * x * x),
+                accuracy = 60 + 4 * level,
+                evasion = 20 + 2 * level,
+                speed = movement.speed,
+                melee = movement.melee,
+                ranged = movement.ranged,
+                interval = Mathf.Min(movement.interval, 2.1f),
+                rangedHit = movement.rangedHit
             };
         }
         private static int Round(float value) => Mathf.FloorToInt(value+.5f);
@@ -272,17 +281,38 @@ namespace HuyenLo.Probes
             => mobs[index].hp>0 && (SkillEligible(index,mobs[index].life,PlayerCenter,skill) ||
                 approach && SkillApproach(mobs[index],skill));
 
+        private int BowElevationTier(Mob m)
+        {
+            if (motor == null) return 0;
+            float dy = m.position.y - motor.Position.y;
+            if (dy <= 0.45f) return 0;
+            if (dy <= 1.60f) return 1;
+            return 2;
+        }
+
         private bool TryGetNearestSkillMob(int skill, bool approach, out int mobIndex, out float distance)
         {
             mobIndex = -1;
             distance = float.MaxValue;
+            bool bowSkill = skill >= 4 && skill <= 6;
+            int bestTier = int.MaxValue;
+            float bestY = float.MaxValue;
             for (int pass = 0; pass < (approach ? 2 : 1) && mobIndex < 0; pass++)
                 for (int i = 0; i < mobs.Length; i++)
                     if (mobs[i].hp > 0 && (pass == 0 ? SkillEligible(i, mobs[i].life, PlayerCenter, skill) : SkillApproach(mobs[i], skill)))
                     {
                         Vector2 delta = Center(mobs[i]) - PlayerCenter;
                         float d = Mathf.Max(Mathf.Abs(delta.x), Mathf.Abs(delta.y));
-                        if (d < distance) { mobIndex = i; distance = d; }
+                        int tier = bowSkill ? BowElevationTier(mobs[i]) : 0;
+                        float my = mobs[i].position.y;
+                        if (tier < bestTier ||
+                            (tier == bestTier && (d < distance - 0.001f || (Mathf.Abs(d - distance) <= 0.001f && my < bestY))))
+                        {
+                            mobIndex = i;
+                            distance = d;
+                            bestTier = tier;
+                            bestY = my;
+                        }
                     }
             return mobIndex >= 0;
         }
@@ -330,7 +360,10 @@ namespace HuyenLo.Probes
                 {
                     Vector2 delta = Center(mobs[focus]) - PlayerCenter;
                     float curDist = Mathf.Max(Mathf.Abs(delta.x), Mathf.Abs(delta.y));
-                    if (nearestDist + 0.45f < curDist)
+                    bool bowSkill = selectedSkill >= 4 && selectedSkill <= 6;
+                    bool betterTier = bowSkill && BowElevationTier(mobs[nearestMob]) < BowElevationTier(mobs[focus]);
+                    bool worseTier = bowSkill && BowElevationTier(mobs[nearestMob]) > BowElevationTier(mobs[focus]);
+                    if (betterTier || (!worseTier && nearestDist + 0.45f < curDist))
                     {
                         Select(nearestMob, FocusMode.Auto);
                         lastAutoSwitchAt = clock;
@@ -342,7 +375,7 @@ namespace HuyenLo.Probes
         private void ExecuteSkill()
         {
             CancelPending();
-            if (!live || PlayerHP<=0 || !SkillUnlocked(selectedSkill)) return;
+            if (PracticeLocked || !live || PlayerHP<=0 || !SkillUnlocked(selectedSkill)) return;
             if (!CanAttackWithWeapon) { Feedback="Cần trang bị vũ khí để tấn công"; return; }
             int skill=selectedSkill;
             if (!UnlimitedMP && PlayerMP<Skills[skill].mp) { Feedback="Không đủ MP"; return; }
@@ -466,7 +499,7 @@ namespace HuyenLo.Probes
                 if(actionSkill>=1) power*=skillDamageBonusSnapshot;
                 var m=mobs[index];
                 int damage=RollDamage(attackSnapshot*power,m.stats.defense,accuracySnapshot,m.stats.evasion,true,out bool critical,critSnapshot);
-                HurtMob(index,damage,actionFacing,critical); ResolvedHits++;
+                HurtMob(index,damage,actionFacing,critical,skillIndex:actionSkill); ResolvedHits++;
                 if(damage>0 && skillArt!=null)skillArt.PresentLandedHit(index,m);
                 if(damage<=0 || m.hp<=0) continue;
                 bool duplicate=false; for(int j=0;j<i;j++) if(statusChecked[j] && skillTargets[j]==index) duplicate=true;

@@ -1,5 +1,11 @@
 # Huyền Lộ — Gameplay Runtime
 
+## Offline demo overrides
+
+`GameplayMapAuthoring.ApplyGameplayRoutes` builds encounter groups and paired arrivals from the approved terrain. Use the clean CombatArena authoring menu after editing placement data. `ArenaMockZoneManager` owns transitions and camera framing. The camera uses positive screen Y to place feet lower and keeps authored sandbox framing. `ArenaTravelChart` stores the route layout and projects live bounds, floor colliders and combat state into the local view.
+
+`BambooProbeInput` schedules local hunt and supply intents. The motor places the player on an authored support without resetting combat. A hunt filters by species and verifies ownership before asking `GroundLootSession` to pick up a landed drop at normal range. Zone changes and exhaustion cancel the hunt. Never accept teleport coordinates from an online client. `BambooProbeCombatSession` owns practice movement, hit checks and the result. `QuestSession` accepts a finished match only. The offline catalog and quest steps own the drop map, item, probability and counters. Production server and persistence requirements below remain separate.
+
 **Reading guide:** [architecture](#runtime) → [maps](#map-authoring-pipeline) → [input and focus](#active-focus) → [combat timelines](#death-loot-spawning-and-action-timelines) → [art integration](#art-contract). Read the design owner for player-facing rules; use this document for data flow, validation and execution order.
 
 BASELINE/TUNABLE values require runtime validation. These are implementation contracts; production gameplay is not implemented yet.

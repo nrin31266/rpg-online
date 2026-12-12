@@ -268,7 +268,7 @@ namespace HuyenLo.ProbeTests
             yield return null;
             Assert.AreEqual(QuestState.InProgress, questSession.Machine.GetQuestState("Q1", combat.PlayerLevel));
             Assert.AreEqual(ArenaModalKind.None, uiRouter.TopModal);
-            Assert.IsTrue(trackerBody.text.Contains("[Q1]") && trackerBody.text.Contains("Yên Thảo"));
+            Assert.IsTrue(trackerBody.text.Contains("Sơ Nhập Vân Khê") && trackerBody.text.Contains("Yên Thảo"));
 
             uiRouter.OpenNpcDialogue(NpcId.LamBa);
             yield return null;
@@ -337,7 +337,7 @@ namespace HuyenLo.ProbeTests
             Assert.IsTrue(questSession.Machine.IsQuestCompleted("Q2"));
             Assert.AreEqual(0, economy.CountItem("q_vai_boc_chuoi"), "Turning in Q2 must consume quest item q_vai_boc_chuoi");
 
-            // DevJumpBeforeQuest("Q5"): prepares Lv4 + equips arm_1_hac_giap + buys & eats food via YenThao to advance Q5_S1..S4
+            // DevJumpBeforeQuest("Q5"): prepares Lv4 + equips arm_1_hac_giap + buys both potions via YenThao to advance Q5_S1..S4
             questSession.DevJumpBeforeQuest("Q5");
             yield return null;
             yield return new WaitForFixedUpdate();
@@ -354,13 +354,9 @@ namespace HuyenLo.ProbeTests
             Assert.IsNotNull(armorSlot, "DevJumpBeforeQuest(Q5) should leave arm_1_hac_giap unequipped in bag for Q5_S1");
             Assert.IsTrue(economy.TryEquip(armorSlot.instanceId).ok);
             Assert.AreEqual(1, questSession.Machine.GetActiveStepIndex("Q5"));
-            Assert.IsTrue(economy.TryBuy(NpcId.YenThao, "food_1_mach_huong_binh", 1, checkRange: false).ok);
+            Assert.IsTrue(economy.TryBuy(NpcId.YenThao, "pot_hp_1", 2, checkRange: false).ok);
             Assert.AreEqual(2, questSession.Machine.GetActiveStepIndex("Q5"));
-            var foodSlot = Enumerable.Range(0, economy.Bag.Capacity)
-                .Select(idx => economy.Bag.GetSlot(idx))
-                .FirstOrDefault(s => s != null && s.templateId == "food_1_mach_huong_binh");
-            Assert.IsNotNull(foodSlot);
-            Assert.IsTrue(economy.TryUseItem(foodSlot.instanceId).ok);
+            Assert.IsTrue(economy.TryBuy(NpcId.YenThao, "pot_mp_1", 2, checkRange: false).ok);
             Assert.AreEqual(3, questSession.Machine.GetActiveStepIndex("Q5"));
 
             // DevJumpBeforeQuest("Q6"): Lv5ResetApplied remains false until >= Q7
@@ -392,7 +388,9 @@ namespace HuyenLo.ProbeTests
             motor.PlaceOnGround(new Vector2(lbPos11.x - 0.8f, lbPos11.y + 0.1f), resetCombat: false);
             yield return new WaitForFixedUpdate();
             Assert.IsTrue(questSession.ExecuteNpcQuestOption(new QuestNpcMenuOption(QuestNpcMenuOptionKind.AcceptQuest, "Q11", "Nhận nhiệm vụ"), NpcId.BachLuyen).ok);
-            economy.GrantQuestReward(0, 0, "q_nguyen_lieu_co_an", 3, motor.Position);
+            Assert.IsTrue(zoneMgr.SwitchZone(ArenaMockZoneManager.XichNhamCocZoneId));
+            economy.GrantQuestReward(0, 0, "q_nguyen_lieu_co_an", 6, motor.Position);
+            Assert.IsTrue(zoneMgr.SwitchZone(ArenaMockZoneManager.VanKheZoneId, lbPos11));
             Assert.AreEqual(1, questSession.Machine.GetActiveStepIndex("Q11"));
             var lbOpt = questSession.GetNpcMenuOptions(NpcId.LamBa).FirstOrDefault(o => o.QuestId == "Q11" && o.Kind == QuestNpcMenuOptionKind.QuestAction);
             Assert.IsNotNull(lbOpt);
@@ -405,7 +403,7 @@ namespace HuyenLo.ProbeTests
                 .Single(o => o.QuestId == "Q11" && o.Kind == QuestNpcMenuOptionKind.QuestAction);
             Assert.IsFalse(questSession.ExecuteNpcQuestOption(smithOption, NpcId.BachLuyen).ok);
             Assert.AreEqual(2, questSession.Machine.GetActiveStepIndex("Q11"));
-            Assert.AreEqual(3, economy.CountItem("q_nguyen_lieu_co_an"));
+            Assert.AreEqual(6, economy.CountItem("q_nguyen_lieu_co_an"));
             Assert.AreEqual(0, economy.CountItem("q_manh_tran_an_1"));
             Assert.IsTrue(economy.Bag.TryRemoveFromSlot(economy.Bag.Capacity - 1, 1, out _));
             Assert.IsTrue(economy.Bag.TryRemoveFromSlot(economy.Bag.Capacity - 2, 1, out _));
@@ -651,7 +649,7 @@ namespace HuyenLo.ProbeTests
             Assert.IsTrue(motor.PlaceOnGround(bossGround, resetCombat: false));
             yield return new WaitForFixedUpdate();
             int hpBeforeHit = combat.PlayerHP;
-            for (int step = 0; step < 40 && combat.PlayerHP == hpBeforeHit; step++)
+            for (int step = 0; step < 80 && combat.PlayerHP == hpBeforeHit; step++)
                 combat.Step(0.1f);
             Assert.Less(combat.PlayerHP, hpBeforeHit);
 
@@ -774,7 +772,7 @@ namespace HuyenLo.ProbeTests
             var lamWorldPos = arena.Npcs[(int)NpcId.LamBa].view.transform.position;
             motor.PlaceOnGround(new Vector2(lamWorldPos.x - 1.0f, lamWorldPos.y + 0.1f), resetCombat: false);
             yield return new WaitForFixedUpdate();
-            yield return null;
+            yield return new WaitForSecondsRealtime(.55f); // Allow the camera and world overlay to evaluate the teleport.
             var questArrowRt = uiRouter.WorldHud.transform.Find("ArrowsLayer/QuestGuideArrow") as RectTransform;
             var npcLabels = uiRouter.WorldHud.transform.Find("Npcs");
             Assert.IsNotNull(questArrowRt);
@@ -807,8 +805,12 @@ namespace HuyenLo.ProbeTests
             Assert.IsTrue(arena.Npcs[(int)NpcId.PhongDu].view.gameObject.activeInHierarchy);
             Assert.IsTrue(arena.Npcs[(int)NpcId.DiepLam].view.gameObject.activeInHierarchy);
             Assert.IsFalse(arena.Npcs[(int)NpcId.LamBa].view.gameObject.activeInHierarchy);
-            // Cross-map NPC quest arrow must stay hidden when target NPC is NOT in the active map
-            Assert.IsFalse(questArrowRt.gameObject.activeSelf, "QuestGuideArrow must only point to NPCs inside the current map");
+            Assert.IsTrue(questArrowRt.gameObject.activeSelf);
+            Assert.IsTrue(uiRouter.QuestSession.TryResolveQuestTarget(out var guide, out var nextMap, out var direction));
+            Assert.IsTrue(worldInter.TryGetAnchorPosition("exit_ttv_to_vk", out var villageExit));
+            Assert.AreEqual(villageExit.x, guide.x, .01f);
+            Assert.AreEqual(zoneMgr.FindZone(ArenaMockZoneManager.VanKheZoneId).displayName, nextMap);
+            Assert.AreEqual("Sang phải", direction);
             Assert.AreEqual(5, combat.Mobs.Count(m => m.view != null && m.view.Definition != null && m.view.Definition.dummy));
             var ttvMobSr = combat.Mobs[0].view.GetComponentInChildren<SpriteRenderer>();
             var ttvRoot=zoneMgr.FindZone(ArenaMockZoneManager.ThanhTrucVienZoneId).mapRoot;
@@ -817,7 +819,7 @@ namespace HuyenLo.ProbeTests
             Assert.IsNotEmpty(ttvScenery);Assert.IsTrue(ttvScenery.All(r=>r.sortingOrder<ttvMobSr.sortingOrder), "Real dummies must render ahead of native environment layers");
             Assert.IsTrue(worldInter.TryGetAnchorPosition("HV_Q2_SupplyRack", out Vector3 ttvRackPos));
             Assert.AreEqual(12.375f,ttvRackPos.x,.001f);Assert.AreEqual(8.25f,ttvRackPos.y,.001f);
-            foreach(var feet in new[]{new Vector2(12.75f,8.25f),new Vector2(12.75f,5.25f),new Vector2(56.25f,9f),new Vector2(56.25f,6f)})
+            foreach(var feet in new[]{new Vector2(12.75f,8.25f),new Vector2(12.75f,5.25f),new Vector2(57.6f,9f),new Vector2(56.25f,6f)})
             {
                 Assert.IsTrue(motor.PlaceOnGround(feet,resetCombat:false));yield return new WaitForFixedUpdate();
                 Assert.IsTrue(motor.Grounded);Assert.AreEqual(feet.y,motor.Position.y,.04f,"Both approved overlap floors must support the actor");
@@ -827,7 +829,7 @@ namespace HuyenLo.ProbeTests
             for(int f=0;f<30;f++)yield return new WaitForFixedUpdate();motor.ClearInput();
             Assert.GreaterOrEqual(motor.Position.x,.30f,"Native canvas boundary must contain the unchanged player body");
 
-            // Map03 approved-v2 replaces NSO004: native modules, 25 original actors.
+            // Map03 approved-v2 replaces NSO004: native modules, grouped patrols.
             Assert.IsTrue(zoneMgr.SwitchZone(ArenaMockZoneManager.SuongHoaZoneId));
             yield return null;
             var shnRoot = zoneMgr.FindZone(ArenaMockZoneManager.SuongHoaZoneId).mapRoot;
@@ -835,10 +837,10 @@ namespace HuyenLo.ProbeTests
             Assert.IsNull(shnRoot.transform.Find("GroundWithCliffEdges"));
             Assert.Greater(shnRoot.GetComponentsInChildren<Tilemap>(true).Length, 0);
             Assert.IsFalse(worldInter.Anchors.Any(a => a.kind == WorldInteractableKind.Chest), "Free farm chests must be removed from offline maps");
-            Assert.AreEqual(25, combat.Mobs.Length);
-            Assert.AreEqual(14, combat.Mobs.Count(m => m.view.Definition.id == "arena-53"));
-            Assert.AreEqual(11, combat.Mobs.Count(m => m.view.Definition.id == "arena-178"));
-            Assert.LessOrEqual(combat.Mobs.GroupBy(m => m.spawnGroup).Max(g => g.Count()), 3);
+            Assert.AreEqual(40, combat.Mobs.Length);
+            Assert.AreEqual(22, combat.Mobs.Count(m => m.view.Definition.id == "arena-53"));
+            Assert.AreEqual(18, combat.Mobs.Count(m => m.view.Definition.id == "arena-178"));
+            Assert.LessOrEqual(combat.Mobs.GroupBy(m => m.spawnGroup).Max(g => g.Count()), 2);
             Assert.IsFalse(shnRoot.GetComponentsInChildren<BambooProbeSurface>(true).Any(s => s.Water), "Approved creek is visual-only; no NSO004 pond collision remains");
             foreach (var renderer in shnRoot.GetComponentsInChildren<SpriteRenderer>(true))
                 Assert.IsTrue(UnityEditor.AssetDatabase.GetAssetPath(renderer.sprite).StartsWith("Assets/GameArt/Environment/HuyenLo/Textures/"));
@@ -881,10 +883,10 @@ namespace HuyenLo.ProbeTests
             Assert.IsNull(talRoot.transform.Find("DistantBackdrop"));
             Assert.IsNull(talRoot.transform.Find("GroundWithCliffEdges"));
             Assert.Greater(talRoot.GetComponentsInChildren<Tilemap>(true).Length, 0);
-            Assert.AreEqual(24, combat.Mobs.Length);
-            Assert.AreEqual(4, combat.Mobs.Count(m => m.view.Definition.id == "arena-178"));
-            Assert.AreEqual(10, combat.Mobs.Count(m => m.view.Definition.id == "arena-131"));
-            Assert.AreEqual(10, combat.Mobs.Count(m => m.view.Definition.id == "arena-134"));
+            Assert.AreEqual(78, combat.Mobs.Length);
+            Assert.AreEqual(8, combat.Mobs.Count(m => m.view.Definition.id == "arena-178"));
+            Assert.AreEqual(44, combat.Mobs.Count(m => m.view.Definition.id == "arena-131"));
+            Assert.AreEqual(26, combat.Mobs.Count(m => m.view.Definition.id == "arena-134"));
             Assert.AreEqual(new Vector2(210,27), (Vector2)zoneMgr.FindZone(ArenaMockZoneManager.TrucAnhLamZoneId).cameraBounds.bounds.size);
             Assert.IsFalse(talRoot.GetComponentsInChildren<BambooProbeSurface>(true).Any(surface => surface.Water), "Approved Map04 creek remains visual-only");
             foreach (var renderer in talRoot.GetComponentsInChildren<SpriteRenderer>(true))
@@ -917,10 +919,10 @@ namespace HuyenLo.ProbeTests
             var bvnRoot = zoneMgr.FindZone(ArenaMockZoneManager.BachVanNhaiZoneId).mapRoot;
             Assert.IsNull(bvnRoot.transform.Find("DistantBackdrop"));
             Assert.Greater(bvnRoot.GetComponentsInChildren<Tilemap>(true).Length, 0);
-            Assert.AreEqual(25, combat.Mobs.Length);
+            Assert.AreEqual(86, combat.Mobs.Length);
             Assert.AreEqual(new Vector2(180,42), (Vector2)zoneMgr.FindZone(ArenaMockZoneManager.BachVanNhaiZoneId).cameraBounds.bounds.size);
-            Assert.AreEqual(13, combat.Mobs.Count(m => m.view.Definition.id == "arena-134"));
-            Assert.AreEqual(12, combat.Mobs.Count(m => m.view.Definition.id == "arena-222"));
+            Assert.AreEqual(34, combat.Mobs.Count(m => m.view.Definition.id == "arena-134"));
+            Assert.AreEqual(52, combat.Mobs.Count(m => m.view.Definition.id == "arena-222"));
 
             Assert.IsTrue(zoneMgr.SwitchZone(ArenaMockZoneManager.XichNhamCocZoneId));
             yield return null;
@@ -929,7 +931,7 @@ namespace HuyenLo.ProbeTests
             var xncRoot = zoneMgr.FindZone(ArenaMockZoneManager.XichNhamCocZoneId).mapRoot;
             Assert.IsNull(xncRoot.transform.Find("DistantBackdrop"));
             Assert.Greater(xncRoot.GetComponentsInChildren<SpriteRenderer>(true).Length,0);
-            Assert.AreEqual(22,combat.Mobs.Length);Assert.AreEqual(9,combat.Mobs.Count(m=>m.view.Definition.id=="arena-222"));Assert.AreEqual(13,combat.Mobs.Count(m=>m.view.Definition.id=="arena-203"));
+            Assert.AreEqual(101,combat.Mobs.Length);Assert.AreEqual(32,combat.Mobs.Count(m=>m.view.Definition.id=="arena-222"));Assert.AreEqual(69,combat.Mobs.Count(m=>m.view.Definition.id=="arena-203"));
 
             // Co An Cam Dia (097 Thien Vuong Dong) -> Open Boss sanctum (NO gate_coan_boss blocker) + East closed wall
             zoneMgr.DevUnlockAllExits = false;
@@ -939,8 +941,8 @@ namespace HuyenLo.ProbeTests
             Assert.IsNull(GameObject.Find("MapRoot_MockCoAnCamDia/SpecialGate_CoAnBoss"));
             Assert.AreEqual(1, combat.Mobs.Count(m => m.view != null && m.view.Definition != null && m.view.Definition.boss));
 
-            Assert.AreEqual(23,combat.Mobs.Length);
-            Assert.AreEqual(22,combat.Mobs.Count(m=>m.view.Definition.id=="arena-218"));
+            Assert.AreEqual(112,combat.Mobs.Length);
+            Assert.AreEqual(111,combat.Mobs.Count(m=>m.view.Definition.id=="arena-218"));
             var coanRoot=zoneMgr.FindZone(ArenaMockZoneManager.CoAnCamDiaZoneId).mapRoot;
             Assert.AreEqual(38,coanRoot.GetComponentsInChildren<Collider2D>(true).Length);
             var wallInput=arena.GetComponent<BambooProbeInput>();bool wallInputEnabled=wallInput.enabled;wallInput.enabled=false;

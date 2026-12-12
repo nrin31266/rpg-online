@@ -61,25 +61,57 @@ namespace HuyenLo.Probes
         public Catalog Data => catalog;
         public float RemainingCooldown(int index) => Mathf.Max(0,readyAt[index]-Time.time);
 
+        private static readonly Dictionary<(TextAsset source, Texture2D atlas), (Catalog catalog, Sprite[] fragments)> SharedAssets = new();
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetSharedCache() => SharedAssets.Clear();
+
+        internal static bool TryGetSharedAssets(TextAsset source, Texture2D atlas, out Catalog sharedCatalog, out Sprite[] sharedFragments)
+        {
+            sharedCatalog = null;
+            sharedFragments = null;
+            if (source == null || atlas == null) return false;
+            var key = (source, atlas);
+            if (SharedAssets.TryGetValue(key, out var cached) &&
+                cached.catalog != null && cached.fragments != null &&
+                (cached.fragments.Length == 0 || cached.fragments[0] != null))
+            {
+                sharedCatalog = cached.catalog;
+                sharedFragments = cached.fragments;
+                return true;
+            }
+            var parsed = JsonUtility.FromJson<Catalog>(source.text);
+            if (parsed?.profiles == null || parsed.profiles.Length != 7 || parsed.sampleSeconds <= 0)
+                return false;
+            var frags = new Sprite[parsed.sprites.Length];
+            for (int i = 0; i < frags.Length; i++)
+            {
+                var r = parsed.sprites[i].rect;
+                frags[i] = Sprite.Create(atlas, new Rect(r[0], atlas.height - r[1] - r[3], r[2], r[3]), new Vector2(.5f, .5f), 96, 0, SpriteMeshType.FullRect);
+                frags[i].name = parsed.sprites[i].name;
+            }
+            SharedAssets[key] = (parsed, frags);
+            sharedCatalog = parsed;
+            sharedFragments = frags;
+            return true;
+        }
+
+        internal bool TryGetSkillSources(out TextAsset source, out Texture2D atlas, out Material spriteMaterial)
+        {
+            source = catalogSource;
+            atlas = fragmentAtlas;
+            spriteMaterial = layers != null && layers.Length > 0 && layers[0] != null ? layers[0].sharedMaterial : null;
+            return source != null && atlas != null;
+        }
+
         private void OnEnable()
         {
             useGUILayout = !hideLegacyBar;
             if(impactClips!=null && arrows[0]!=null)return;
             visual = GetComponent<BambooProbeVisual>(); motor = GetComponent<BambooProbeMotor>();
             combat = GetComponent<BambooProbeCombatSession>();
-            if (catalogSource == null || fragmentAtlas == null || icons == null)
-            { Debug.LogError("Missing skill preview assets", this); enabled = false; return; }
-            catalog = JsonUtility.FromJson<Catalog>(catalogSource.text);
-            if (catalog?.profiles == null || catalog.profiles.Length != 7 || icons.Length != 7 || catalog.sampleSeconds <= 0)
-            { Debug.LogError("Invalid skill preview catalog", this); enabled = false; return; }
-            if(fragments==null)fragments=new Sprite[catalog.sprites.Length];
-            for (int i=0;i<fragments.Length;i++)
-            {
-                if(fragments[i]!=null)continue;
-                var r = catalog.sprites[i].rect;
-                fragments[i] = Sprite.Create(fragmentAtlas, new Rect(r[0],fragmentAtlas.height-r[1]-r[3],r[2],r[3]),new Vector2(.5f,.5f),96,0,SpriteMeshType.FullRect);
-                fragments[i].name = catalog.sprites[i].name;
-            }
+            if (!TryGetSharedAssets(catalogSource, fragmentAtlas, out catalog, out fragments) || icons == null || icons.Length != 7)
+            { Debug.LogError("Missing or invalid skill preview catalog", this); enabled = false; return; }
             int count = 0;
             foreach (var p in catalog.profiles)
                 foreach (var sequence in new[]{p.stand,p.fly}) foreach (var f in sequence) foreach (var o in f.outfits) count = Mathf.Max(count, f.draws.Length + o.draws.Length);
@@ -323,7 +355,7 @@ namespace HuyenLo.Probes
         private void OnDisable() => Stop();
         private void OnDestroy()
         {
-            if (fragments != null) foreach(var sprite in fragments) if(sprite != null) Destroy(sprite);
+            // Shared cached sprites live in SharedAssets for PlayerActorRig & peers; domain reload resets cleanly.
         }
 
         public bool ContainsPointer(Vector2 screen)

@@ -19,6 +19,7 @@ namespace HuyenLo.Probes.Presentation
             public SpriteRenderer spriteFx;
             public Sprite[] frames;
             public bool usesSpriteFrames;
+            public bool mist;
             public LineRenderer outerRing;
             public LineRenderer innerRing;
             public SpriteRenderer coreGlow;
@@ -144,10 +145,11 @@ namespace HuyenLo.Probes.Presentation
                     Vector2 d = fx.sparkleDirs[s];
                     float spread = Mathf.Lerp(0.15f, fx.endRadius * 0.95f, easeOut);
                     sr.transform.localPosition = new Vector3(d.x * spread, d.y * spread * 0.55f + fx.riseHeight * 0.45f * u, 0f);
-                    float ss = Mathf.Lerp(0.85f, 0.25f, u);
+                    // Overlapping soft puffs expand and drift up, then dissipate.
+                    float ss = fx.mist ? Mathf.Lerp(.24f, .82f, easeOut) : Mathf.Lerp(0.85f, 0.25f, u);
                     sr.transform.localScale = new Vector3(ss, ss, 1f);
                     Color sc = Color.Lerp(fx.primaryColor, Color.white, 0.45f);
-                    sc.a = alpha;
+                    sc.a = fx.mist ? alpha * .74f : alpha;
                     sr.color = sc;
                 }
 
@@ -155,6 +157,10 @@ namespace HuyenLo.Probes.Presentation
             }
             ActiveCount = live;
         }
+
+        public void PlayMist(Vector3 feet) =>
+            PlayBurst("fx_mist_step", feet, null, new Color(.53f, .74f, .74f, .7f),
+                new Color(.94f, .99f, 1f), .12f, .76f, .65f, .36f);
 
         public void PlayLevelUp(Vector3 worldPos, Transform followTarget = null) =>
             PlayBurst("fx_level_up", worldPos, levelUpFrames, new Color(1.00f, 0.84f, 0.22f, 1f), new Color(1.00f, 0.96f, 0.65f, 1f), 0.35f, 1.85f, 1.15f, 0.72f, 0.76f, followTarget, -0.10f);
@@ -197,6 +203,7 @@ namespace HuyenLo.Probes.Presentation
 
             bool hasFrames = frames != null && frames.Length > 0;
             chosen.usesSpriteFrames = hasFrames;
+            chosen.mist = fxName == "fx_mist_step";
             chosen.frames = frames;
             chosen.followTarget = followTarget;
             float resolvedOffsetY = hasFrames ? footOffsetY : Mathf.Max(0.05f, footOffsetY + 0.16f);
@@ -226,13 +233,18 @@ namespace HuyenLo.Probes.Presentation
                     chosen.spriteFx.transform.localScale = new Vector3(spriteScale, spriteScale, 1f);
                 }
             }
-            if (chosen.outerRing != null) chosen.outerRing.gameObject.SetActive(!hasFrames);
-            if (chosen.innerRing != null) chosen.innerRing.gameObject.SetActive(!hasFrames);
+            if (chosen.outerRing != null) chosen.outerRing.gameObject.SetActive(!hasFrames && !chosen.mist);
+            if (chosen.innerRing != null) chosen.innerRing.gameObject.SetActive(!hasFrames && !chosen.mist);
             if (chosen.coreGlow != null) chosen.coreGlow.gameObject.SetActive(!hasFrames);
             if (chosen.sparkles != null)
             {
                 for (int s = 0; s < chosen.sparkles.Length; s++)
-                    if (chosen.sparkles[s] != null) chosen.sparkles[s].gameObject.SetActive(!hasFrames);
+                {
+                    var sparkle = chosen.sparkles[s];
+                    if (sparkle == null) continue;
+                    sparkle.sprite = chosen.mist ? glowSprite : starSprite;
+                    sparkle.gameObject.SetActive(!hasFrames);
+                }
             }
 
             if (!hasFrames)

@@ -317,7 +317,7 @@ namespace HuyenLo.Gameplay.Domain
         {
             if (actorDead)
             {
-                failReason = "Không thể nhặt vật phẩm khi đã gục";
+                failReason = "Không thể nhặt vật phẩm khi đang kiệt sức";
                 return false;
             }
 

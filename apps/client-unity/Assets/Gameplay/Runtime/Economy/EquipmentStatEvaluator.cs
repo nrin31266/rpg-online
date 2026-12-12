@@ -86,7 +86,7 @@ namespace HuyenLo.Probes.Economy
     {
         public static readonly float[] RarityMultipliers = { 1f, 1.08f, 1.16f, 1.25f };
         public static readonly float[] RaritySellMultipliers = { 1f, 1.5f, 2f, 3f };
-        public static readonly float[] EnhanceMultipliers = { 1.00f, 1.09f, 1.19f, 1.30f, 1.43f, 1.57f, 1.72f, 1.88f, 2.06f };
+        public static readonly float[] EnhanceMultipliers = { 1.00f, 1.15f, 1.32f, 1.52f, 1.78f, 2.06f, 2.38f, 2.74f, 3.16f };
 
         public static string RarityName(ItemRarity rarity) => rarity switch
         {
@@ -107,35 +107,81 @@ namespace HuyenLo.Probes.Economy
             _ => slot.ToString()
         };
 
-        private enum TinhHoaStat { None, Attack, Defense, Crit, Evasion, Health, Mana, Accuracy }
+        private enum TinhHoaStat { None, Attack, AttackPct, Defense, Crit, Evasion, Health, Mana, Accuracy }
 
-        private static (TinhHoaStat stat, float amount) TinhHoa(EquipmentSlot slot, bool second) => slot switch
+        private static readonly (TinhHoaStat stat, float amount)[] WeaponTh1 = { (TinhHoaStat.Attack, 28f), (TinhHoaStat.AttackPct, 8f) };
+        private static readonly (TinhHoaStat stat, float amount)[] WeaponTh2 = { (TinhHoaStat.Attack, 65f), (TinhHoaStat.AttackPct, 18f), (TinhHoaStat.Crit, 12f) };
+        private static readonly (TinhHoaStat stat, float amount)[] ArmorTh1 = { (TinhHoaStat.Defense, 32f), (TinhHoaStat.Health, 140f) };
+        private static readonly (TinhHoaStat stat, float amount)[] ArmorTh2 = { (TinhHoaStat.Defense, 80f), (TinhHoaStat.Health, 360f), (TinhHoaStat.Evasion, 28f) };
+        private static readonly (TinhHoaStat stat, float amount)[] RingTh1 = { (TinhHoaStat.Crit, 10f), (TinhHoaStat.Accuracy, 35f) };
+        private static readonly (TinhHoaStat stat, float amount)[] RingTh2 = { (TinhHoaStat.Crit, 20f), (TinhHoaStat.Accuracy, 85f), (TinhHoaStat.Attack, 45f) };
+        private static readonly (TinhHoaStat stat, float amount)[] NecklaceTh1 = { (TinhHoaStat.Mana, 90f), (TinhHoaStat.Evasion, 36f) };
+        private static readonly (TinhHoaStat stat, float amount)[] NecklaceTh2 = { (TinhHoaStat.Mana, 220f), (TinhHoaStat.Evasion, 95f), (TinhHoaStat.Crit, 8f) };
+        private static readonly (TinhHoaStat stat, float amount)[] JadeTh1 = { (TinhHoaStat.Health, 160f), (TinhHoaStat.Defense, 22f) };
+        private static readonly (TinhHoaStat stat, float amount)[] JadeTh2 = { (TinhHoaStat.Health, 420f), (TinhHoaStat.Defense, 60f), (TinhHoaStat.AttackPct, 10f) };
+        private static readonly (TinhHoaStat stat, float amount)[] SealTh1 = { (TinhHoaStat.Accuracy, 45f), (TinhHoaStat.Mana, 55f) };
+        private static readonly (TinhHoaStat stat, float amount)[] SealTh2 = { (TinhHoaStat.Accuracy, 110f), (TinhHoaStat.Mana, 140f), (TinhHoaStat.AttackPct, 14f) };
+
+        private static readonly string[] TinhHoa1Descriptions = BuildTinhHoaDescriptions(false);
+        private static readonly string[] TinhHoa2Descriptions = BuildTinhHoaDescriptions(true);
+
+        private static string[] BuildTinhHoaDescriptions(bool second)
         {
-            EquipmentSlot.Weapon => second ? (TinhHoaStat.Crit, 10f) : (TinhHoaStat.Attack, 12f),
-            EquipmentSlot.Armor => (TinhHoaStat.Defense, second ? 22f : 10f),
-            EquipmentSlot.Ring => (TinhHoaStat.Crit, second ? 20f : 7f),
-            EquipmentSlot.Necklace => second ? (TinhHoaStat.Evasion, 40f) : (TinhHoaStat.Mana, 42f),
-            EquipmentSlot.JadeCharm => (TinhHoaStat.Health, second ? 160f : 65f),
-            EquipmentSlot.SpiritSeal => (TinhHoaStat.Accuracy, second ? 50f : 22f),
-            _ => (TinhHoaStat.None, 0f)
+            var arr = new string[6];
+            for (int i = 0; i < arr.Length; i++)
+                arr[i] = FormatTinhHoa(TinhHoa((EquipmentSlot)i, second));
+            return arr;
+        }
+
+        private static (TinhHoaStat stat, float amount)[] TinhHoa(EquipmentSlot slot, bool second) => (slot, second) switch
+        {
+            (EquipmentSlot.Weapon, false) => WeaponTh1,
+            (EquipmentSlot.Weapon, true) => WeaponTh2,
+            (EquipmentSlot.Armor, false) => ArmorTh1,
+            (EquipmentSlot.Armor, true) => ArmorTh2,
+            (EquipmentSlot.Ring, false) => RingTh1,
+            (EquipmentSlot.Ring, true) => RingTh2,
+            (EquipmentSlot.Necklace, false) => NecklaceTh1,
+            (EquipmentSlot.Necklace, true) => NecklaceTh2,
+            (EquipmentSlot.JadeCharm, false) => JadeTh1,
+            (EquipmentSlot.JadeCharm, true) => JadeTh2,
+            (EquipmentSlot.SpiritSeal, false) => SealTh1,
+            (EquipmentSlot.SpiritSeal, true) => SealTh2,
+            _ => Array.Empty<(TinhHoaStat, float)>()
         };
 
-        private static string FormatTinhHoa((TinhHoaStat stat, float amount) bonus) => bonus.stat switch
+        private static string FormatTinhHoaOne((TinhHoaStat stat, float amount) bonus) => bonus.stat switch
         {
-            TinhHoaStat.Attack => $"Sát thương: +{bonus.amount:0}",
-            TinhHoaStat.Defense => $"Phòng thủ: +{bonus.amount:0}",
-            TinhHoaStat.Crit => $"Chí mạng: +{bonus.amount:0}%",
-            TinhHoaStat.Evasion => $"Né tránh: +{bonus.amount:0}",
-            TinhHoaStat.Health => $"Máu: +{bonus.amount:0}",
-            TinhHoaStat.Mana => $"Linh lực: +{bonus.amount:0}",
-            TinhHoaStat.Accuracy => $"Chính xác: +{bonus.amount:0}",
+            TinhHoaStat.Attack => $"Sát thương +{bonus.amount:0}",
+            TinhHoaStat.AttackPct => $"Công +{bonus.amount:0}%",
+            TinhHoaStat.Defense => $"Phòng thủ +{bonus.amount:0}",
+            TinhHoaStat.Crit => $"Chí mạng +{bonus.amount:0}%",
+            TinhHoaStat.Evasion => $"Né tránh +{bonus.amount:0}",
+            TinhHoaStat.Health => $"Máu +{bonus.amount:0}",
+            TinhHoaStat.Mana => $"Linh lực +{bonus.amount:0}",
+            TinhHoaStat.Accuracy => $"Chính xác +{bonus.amount:0}",
             _ => ""
         };
 
+        private static string FormatTinhHoa((TinhHoaStat stat, float amount)[] bonuses)
+        {
+            if (bonuses == null || bonuses.Length == 0) return "";
+            var parts = new string[bonuses.Length];
+            for (int i = 0; i < bonuses.Length; i++) parts[i] = FormatTinhHoaOne(bonuses[i]);
+            return string.Join(", ", parts);
+        }
+
         public static void DescribeTinhHoa(EquipmentSlot slot, out string th1, out string th2)
         {
-            th1 = FormatTinhHoa(TinhHoa(slot, second: false));
-            th2 = FormatTinhHoa(TinhHoa(slot, second: true));
+            int idx = (int)slot;
+            if (idx >= 0 && idx < TinhHoa1Descriptions.Length)
+            {
+                th1 = TinhHoa1Descriptions[idx];
+                th2 = TinhHoa2Descriptions[idx];
+                return;
+            }
+            th1 = string.Empty;
+            th2 = string.Empty;
         }
 
         public static EvaluatedItemStats EvaluateItem(ItemDefinition def, ItemRarity rarity, int enhanceLevel)
@@ -149,10 +195,10 @@ namespace HuyenLo.Probes.Economy
             float hp = def.baseHp * rMult * eMult;
             float mp = def.baseMp * rMult * eMult;
             float atk = def.baseAtk * rMult * eMult;
-            float atkPct = def.baseAtkPct > 0f ? def.baseAtkPct * rMult + eIdx * 1.5f : 0f;
+            float atkPct = def.baseAtkPct > 0f ? def.baseAtkPct * rMult + eIdx * 2.5f : 0f;
             float defStat = def.baseDef * rMult * eMult;
 
-            // ACC/EVA gốc chịu phẩm chất nhưng KHÔNG nhân hệ số cường hóa.
+            // ACC/EVA gốc chịu phẩm chất nhưng KHÔNG nhân hệ số cường hóa; thưởng theo cấp mở thêm từ +1..+8.
             float acc = def.baseAcc * rMult;
             float eva = def.baseEva * rMult;
             float crit = def.baseCritPct;
@@ -160,10 +206,10 @@ namespace HuyenLo.Probes.Economy
 
             switch (def.equipSlot)
             {
-                case EquipmentSlot.Weapon: crit += eIdx * 0.75f; break;
-                case EquipmentSlot.Ring: crit += eIdx * 1.25f; acc += eIdx * 2f; break;
-                case EquipmentSlot.Necklace: eva += eIdx * 4f; break;
-                case EquipmentSlot.SpiritSeal: acc += eIdx * 3f; break;
+                case EquipmentSlot.Weapon: crit += eIdx * 1.0f; break;
+                case EquipmentSlot.Ring: crit += eIdx * 1.5f; acc += eIdx * 4f; break;
+                case EquipmentSlot.Necklace: eva += eIdx * 6f; break;
+                case EquipmentSlot.SpiritSeal: acc += eIdx * 5f; break;
             }
 
             bool th1 = eIdx >= 4;
@@ -171,17 +217,23 @@ namespace HuyenLo.Probes.Economy
             if (th1) ApplyTinhHoa(TinhHoa(def.equipSlot, second: false));
             if (th2) ApplyTinhHoa(TinhHoa(def.equipSlot, second: true));
 
-            void ApplyTinhHoa((TinhHoaStat stat, float amount) bonus)
+            void ApplyTinhHoa((TinhHoaStat stat, float amount)[] bonuses)
             {
-                switch (bonus.stat)
+                if (bonuses == null) return;
+                for (int i = 0; i < bonuses.Length; i++)
                 {
-                    case TinhHoaStat.Attack: atk += bonus.amount; break;
-                    case TinhHoaStat.Defense: defStat += bonus.amount; break;
-                    case TinhHoaStat.Crit: crit += bonus.amount; break;
-                    case TinhHoaStat.Evasion: eva += bonus.amount; break;
-                    case TinhHoaStat.Health: hp += bonus.amount; break;
-                    case TinhHoaStat.Mana: mp += bonus.amount; break;
-                    case TinhHoaStat.Accuracy: acc += bonus.amount; break;
+                    var bonus = bonuses[i];
+                    switch (bonus.stat)
+                    {
+                        case TinhHoaStat.Attack: atk += bonus.amount; break;
+                        case TinhHoaStat.AttackPct: atkPct += bonus.amount; break;
+                        case TinhHoaStat.Defense: defStat += bonus.amount; break;
+                        case TinhHoaStat.Crit: crit += bonus.amount; break;
+                        case TinhHoaStat.Evasion: eva += bonus.amount; break;
+                        case TinhHoaStat.Health: hp += bonus.amount; break;
+                        case TinhHoaStat.Mana: mp += bonus.amount; break;
+                        case TinhHoaStat.Accuracy: acc += bonus.amount; break;
+                    }
                 }
             }
 

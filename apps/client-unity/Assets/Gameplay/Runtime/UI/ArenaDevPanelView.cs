@@ -309,7 +309,7 @@ namespace HuyenLo.Probes.UI
             var reviveBtn = MakeFlatBtn("Revive", actRow1, theme, "Hồi sinh 2s", 140, 24, 10.5f, () =>
             {
                 router.Combat?.RevivePlayer(0.25f, 2.0f);
-                router.ShowToast(true, "Đã hồi sinh (bất tử 2s)");
+                router.ShowToast(true, "Đã hồi phục (bất tử 2s)");
                 Refresh();
             });
             reviveBtn.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
@@ -789,7 +789,7 @@ namespace HuyenLo.Probes.UI
             });
             bHome.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
 
-            var bRespawn = MakeFlatBtn("RespawnHere", qRow, theme, "Hồi sinh tại chỗ", 96, 24, 10f, () =>
+            var bRespawn = MakeFlatBtn("RespawnHere", qRow, theme, "Hồi phục tại chỗ", 96, 24, 10f, () =>
             {
                 ResolveSceneRefs();
                 cachedDebugTools?.RespawnHere();

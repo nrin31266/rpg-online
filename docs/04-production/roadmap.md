@@ -1,5 +1,7 @@
 # Huyền Lộ — Kế hoạch triển khai
 
+**Demo offline đang kiểm thử.** Đợt tinh chỉnh bao gồm [tám bản đồ](../01-design/world-and-content.md), [Q1–Q12](../01-design/quests-and-narrative.md), đối thủ tập luyện, Auto và bản đồ HUD. [Ca kiểm demo](playtest-and-balance.md) tách thử dịch vụ khỏi lượt chơi bằng tay. Các mốc production và online giữ nguyên.
+
 Các số gắn BASELINE/TUNABLE là mốc thử, cần kiểm và hiệu chỉnh khi chơi thật.
 
 **Việc cần làm trước:** thử mẫu Kiếm và Cung tối thiểu ở Pha R, rồi mới sản xuất nhiều nội dung. Bản chơi chính triển khai Kiếm trước; Cung đầy đủ theo các mốc sau. [Ca thử hai phái](playtest-and-balance.md#early-two-class-probe) hiện chưa có kết quả nghiệm thu.

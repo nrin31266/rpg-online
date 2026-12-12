@@ -57,7 +57,7 @@ namespace HuyenLo.MapArtwork.Tests
                         Assert.AreEqual(binding.legacySpawnGroup,mob.spawnGroup);Assert.AreEqual(binding.expectedDefinitionId,mob.view.Definition.id);
                         Assert.AreEqual("Placement_"+binding.placementGroup,mob.view.transform.parent.name);
                     }
-                    Assert.AreEqual(20,root.GetComponentsInChildren<Collider2D>(true).Length);
+                    Assert.AreEqual(30,root.GetComponentsInChildren<Collider2D>(true).Length);
                     Assert.IsEmpty(root.GetComponentsInChildren<MapPhysicsReviewRig>(true));Assert.IsEmpty(root.GetComponentsInChildren<MapNpcSpatialReview>(true));
                     Assert.IsEmpty(root.GetComponentsInChildren<Camera>(true));Assert.IsEmpty(root.GetComponentsInChildren<BambooProbeMotor>(true));
                 }
@@ -82,7 +82,7 @@ namespace HuyenLo.MapArtwork.Tests
                     CollectionAssert.AreEqual(actors,arena.Npcs.Select(n=>n.view));
                     CollectionAssert.AreEqual(policies,session.Anchors.Select(a=>new{a.id,a.kind,a.requiredLevel,a.requiredQuestId,a.destinationZoneId}));
                     for(int i=0;i<others.Length;i++)Assert.AreEqual(before[i],Signature(others[i].mapRoot)+Signature(others[i].spawnRoot),others[i].zoneId);
-                    Assert.AreEqual(25,root.GetComponentsInChildren<Collider2D>(true).Length);
+                    Assert.AreEqual(31,root.GetComponentsInChildren<Collider2D>(true).Length);
                     Assert.IsEmpty(root.GetComponentsInChildren<MapPhysicsReviewRig>(true));Assert.IsEmpty(root.GetComponentsInChildren<MapNpcSpatialReview>(true));
                     Assert.IsEmpty(root.GetComponentsInChildren<Camera>(true));Assert.IsEmpty(root.GetComponentsInChildren<BambooProbeMotor>(true));
                     Assert.IsTrue(root.GetComponentsInChildren<Renderer>(true).All(r=>r.gameObject.layer==0));
@@ -103,6 +103,55 @@ namespace HuyenLo.MapArtwork.Tests
                 }
             }
             finally{EditorSceneManager.ClosePreviewScene(scene);}
+        }
+
+        [Test] public void CombatMapsKeepPureNonOverlappingSpeciesSectorsAndMinimumPackSpacing()
+        {
+            var scene = EditorSceneManager.OpenPreviewScene(GameplayMapAuthoring.ArenaPath);
+            try
+            {
+                var manager = Single<ArenaMockZoneManager>(scene);
+                string[] combatZones =
+                {
+                    ArenaMockZoneManager.SuongHoaZoneId,
+                    ArenaMockZoneManager.TrucAnhLamZoneId,
+                    ArenaMockZoneManager.BachVanNhaiZoneId,
+                    ArenaMockZoneManager.XichNhamCocZoneId,
+                    ArenaMockZoneManager.CoAnCamDiaZoneId
+                };
+                foreach (string zoneId in combatZones)
+                {
+                    var zone = manager.FindZone(zoneId);
+                    Assert.IsNotNull(zone, zoneId);
+                    var speciesBands = zone.mobs
+                        .Where(m => m.view != null && m.view.Definition != null)
+                        .GroupBy(m => m.view.Definition.id)
+                        .Select(g => (
+                            species: g.Key,
+                            minX: g.Min(m => Mathf.Min(m.walkX.x, m.home.x)),
+                            maxX: g.Max(m => Mathf.Max(m.walkX.y, m.home.x))
+                        ))
+                        .OrderBy(b => b.minX)
+                        .ToArray();
+
+                    for (int i = 0; i < speciesBands.Length - 1; i++)
+                    {
+                        var cur = speciesBands[i];
+                        var next = speciesBands[i + 1];
+                        Assert.Less(cur.maxX, next.minX,
+                            $"{zoneId}: species {cur.species} [{cur.minX:F2}..{cur.maxX:F2}] overlaps {next.species} [{next.minX:F2}..{next.maxX:F2}]");
+                    }
+
+                    foreach (var pack in zone.mobs.GroupBy(m => m.spawnGroup))
+                    {
+                        var sortedX = pack.Select(m => m.home.x).OrderBy(x => x).ToArray();
+                        for (int i = 0; i < sortedX.Length - 1; i++)
+                            Assert.GreaterOrEqual(sortedX[i + 1] - sortedX[i], 0.9f,
+                                $"{zoneId} pack {pack.Key} mobs too crowded ({sortedX[i]:F2} vs {sortedX[i + 1]:F2})");
+                    }
+                }
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
     }
 }

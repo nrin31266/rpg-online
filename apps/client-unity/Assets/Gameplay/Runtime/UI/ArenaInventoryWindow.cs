@@ -25,22 +25,12 @@ namespace HuyenLo.Probes.UI
         private Button tabAttrBtn;
         private Button tabSkillsBtn;
 
-        private readonly ItemSlotView[] equipSlots = new ItemSlotView[6];
-        private Image previewBody;
-        private Image previewHead;
-        private Image previewWeapon;
-        private Image previewFront;
-        private TMP_Text summaryHeaderText;
-        private TMP_Text summaryLeftText;
-        private TMP_Text summaryRightText;
-        private TMP_Text summaryPassiveText;
-
+        private PlayerProfileCardView profileCard;
         private TMP_Text attrPointsHeader;
         private readonly TMP_Text[] attrRowTexts = new TMP_Text[4];
         private readonly Button[] attrAdd1Btns = new Button[4];
         private readonly Button[] attrAmountButtons = new Button[4];
         private float previewOpenedAt;
-        private int lastPreviewPose = -1;
         private TMP_Text fullStatsText;
 
         private RectTransform skillsListContent;
@@ -114,8 +104,7 @@ namespace HuyenLo.Probes.UI
         {
             if (!built || !gameObject.activeInHierarchy) return;
             FitFrame();
-            int pose = BambooProbeVisual.IdlePoseAt(Time.unscaledTime - previewOpenedAt);
-            if (pose != lastPreviewPose) RefreshCharacterPreview(pose);
+            profileCard?.TickPreview(Time.unscaledTime - previewOpenedAt);
             var kb = Keyboard.current;
             if (kb != null && kb.tabKey.wasPressedThisFrame && (router == null || !router.IsTextInputFocused))
             {
@@ -190,113 +179,9 @@ namespace HuyenLo.Probes.UI
         private void BuildLeftCharacterColumn(Transform parent, ArenaUiTheme theme)
         {
             var col = ArenaUiStyle.CreateRect("LeftCharacter", parent);
-            col.sizeDelta = new Vector2(280, 0);
-
-            // Always-visible 6-slot equipment + character preview + summary
-            gearPane = ArenaUiStyle.CreateRect("GearPane", col).gameObject;
-            ArenaUiStyle.Stretch((RectTransform)gearPane.transform, 0, 0, 0, 0);
-
-            var equipRow = ArenaUiStyle.CreateRect("Equip33", gearPane.transform);
-            equipRow.anchorMin = new Vector2(0, 1); equipRow.anchorMax = new Vector2(1, 1);
-            equipRow.pivot = new Vector2(0.5f, 1);
-            equipRow.anchoredPosition = Vector2.zero;
-            equipRow.sizeDelta = new Vector2(0, 206);
-
-            var leftCol = ArenaUiStyle.CreateRect("Left3", equipRow);
-            leftCol.anchorMin = new Vector2(0, 0); leftCol.anchorMax = new Vector2(0, 1);
-            leftCol.pivot = new Vector2(0, 0.5f);
-            leftCol.anchoredPosition = new Vector2(0, 0);
-            leftCol.sizeDelta = new Vector2(66, 0);
-            var lVlg = leftCol.gameObject.AddComponent<VerticalLayoutGroup>();
-            lVlg.spacing = 2; lVlg.childAlignment = TextAnchor.MiddleCenter;
-            lVlg.childControlWidth = false; lVlg.childControlHeight = false;
-            lVlg.childForceExpandWidth = false; lVlg.childForceExpandHeight = false;
-
-            var rightCol = ArenaUiStyle.CreateRect("Right3", equipRow);
-            rightCol.anchorMin = new Vector2(1, 0); rightCol.anchorMax = new Vector2(1, 1);
-            rightCol.pivot = new Vector2(1, 0.5f);
-            rightCol.anchoredPosition = new Vector2(0, 0);
-            rightCol.sizeDelta = new Vector2(66, 0);
-            var rVlg = rightCol.gameObject.AddComponent<VerticalLayoutGroup>();
-            rVlg.spacing = 2; rVlg.childAlignment = TextAnchor.MiddleCenter;
-            rVlg.childControlWidth = false; rVlg.childControlHeight = false;
-            rVlg.childForceExpandWidth = false; rVlg.childForceExpandHeight = false;
-
-            Sprite[] glyphs =
-            {
-                theme.equipWeapon, theme.equipArmor, theme.equipRing,
-                theme.equipNecklace, theme.equipJadeCharm, theme.equipSpiritSeal
-            };
-            for (int i = 0; i < 6; i++)
-            {
-                int slotIdx = i;
-                var slotParent = i < 3 ? leftCol : rightCol;
-                var slot = ItemSlotView.Create($"EquipSlot_{i}", slotParent, theme, 66f, 54f);
-                slot.Setup(theme, glyphs[i], i);
-                slot.button.onClick.AddListener(() => OnSelectEquipmentSlot((EquipmentSlot)slotIdx));
-                equipSlots[i] = slot;
-            }
-
-            // Center Character Preview Box (aligned 1:1 with BambooProbeVisual world coordinates)
-            var previewBox = ArenaUiStyle.CreateSlicedImage("PreviewBox", equipRow, theme.hudSubpanel, 1.0f);
-            previewBox.rectTransform.anchorMin = previewBox.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
-            previewBox.rectTransform.sizeDelta = new Vector2(140, 198);
-            previewBox.raycastTarget = false;
-            previewBox.gameObject.AddComponent<RectMask2D>();
-
-            Image MakePreviewLayer(string layerName)
-            {
-                var im = ArenaUiStyle.CreateRect(layerName, previewBox.transform).gameObject.AddComponent<Image>();
-                im.preserveAspect = false;
-                im.raycastTarget = false;
-                return im;
-            }
-            previewWeapon = MakePreviewLayer("Weapon");
-            previewBody = MakePreviewLayer("Body");
-            previewHead = MakePreviewLayer("Head");
-            previewFront = MakePreviewLayer("Front");
-
-            // Summary Stats under preview (2-column aligned stat card)
-            var sumBox = ArenaUiStyle.CreateSlicedImage("SummaryBox", gearPane.transform, theme.hudSubpanel, 1.0f);
-            ArenaUiStyle.Stretch(sumBox.rectTransform, 0, 0, 0, 212);
-
-            summaryHeaderText = ArenaUiStyle.CreateText("SummaryHeader", sumBox.transform, theme, "", 13f, ArenaUiStyle.TextGold, TextAlignmentOptions.MidlineLeft, bold: true);
-            summaryHeaderText.rectTransform.anchorMin = new Vector2(0f, 1f);
-            summaryHeaderText.rectTransform.anchorMax = new Vector2(1f, 1f);
-            summaryHeaderText.rectTransform.pivot = new Vector2(0.5f, 1f);
-            summaryHeaderText.rectTransform.anchoredPosition = new Vector2(0f, -8f);
-            summaryHeaderText.rectTransform.sizeDelta = new Vector2(-20f, 20f);
-
-            var sumDivider = ArenaUiStyle.CreateRect("SummaryDivider", sumBox.transform).gameObject.AddComponent<Image>();
-            sumDivider.color = new Color(0.75f, 0.62f, 0.36f, 0.4f);
-            sumDivider.raycastTarget = false;
-            sumDivider.rectTransform.anchorMin = new Vector2(0f, 1f);
-            sumDivider.rectTransform.anchorMax = new Vector2(1f, 1f);
-            sumDivider.rectTransform.pivot = new Vector2(0.5f, 1f);
-            sumDivider.rectTransform.anchoredPosition = new Vector2(0f, -30f);
-            sumDivider.rectTransform.sizeDelta = new Vector2(-20f, 1f);
-
-            var sumCols = ArenaUiStyle.CreateRect("SummaryCols", sumBox.transform);
-            ArenaUiStyle.Stretch(sumCols, 10, 30, 10, 36);
-            var scHlg = sumCols.gameObject.AddComponent<HorizontalLayoutGroup>();
-            scHlg.spacing = 6f;
-            scHlg.childControlWidth = true;
-            scHlg.childControlHeight = true;
-            scHlg.childForceExpandWidth = true;
-            scHlg.childForceExpandHeight = true;
-
-            summaryLeftText = ArenaUiStyle.CreateText("StatsLeft", sumCols, theme, "", 12f, ArenaUiStyle.TextLight, TextAlignmentOptions.TopLeft);
-            summaryLeftText.enableAutoSizing = true; summaryLeftText.fontSizeMin = 10f; summaryLeftText.fontSizeMax = 12.5f;
-            summaryRightText = ArenaUiStyle.CreateText("StatsRight", sumCols, theme, "", 12f, ArenaUiStyle.TextLight, TextAlignmentOptions.TopLeft);
-            summaryRightText.enableAutoSizing = true; summaryRightText.fontSizeMin = 10f; summaryRightText.fontSizeMax = 12.5f;
-
-            summaryPassiveText = ArenaUiStyle.CreateText("SummaryPassive", sumBox.transform, theme, "", 11.5f, ArenaUiStyle.TextGold, TextAlignmentOptions.BottomLeft);
-            summaryPassiveText.enableAutoSizing = true; summaryPassiveText.fontSizeMin = 9.5f; summaryPassiveText.fontSizeMax = 12f;
-            summaryPassiveText.rectTransform.anchorMin = new Vector2(0f, 0f);
-            summaryPassiveText.rectTransform.anchorMax = new Vector2(1f, 0f);
-            summaryPassiveText.rectTransform.pivot = new Vector2(0.5f, 0f);
-            summaryPassiveText.rectTransform.anchoredPosition = new Vector2(0f, 8f);
-            summaryPassiveText.rectTransform.sizeDelta = new Vector2(-20f, 20f);
+            col.sizeDelta = new Vector2(PlayerProfileCardView.DefaultColumnWidth, 0);
+            gearPane = col.gameObject;
+            profileCard = PlayerProfileCardView.Build(col, theme, OnSelectEquipmentSlot);
         }
 
         private void BuildCenterBagColumn(Transform parent, ArenaUiTheme theme)
@@ -694,43 +579,28 @@ namespace HuyenLo.Probes.UI
             ArenaUiStyle.SetTabActive(tabAttrBtn, router.Theme, activeTab == CharacterTab.Attributes);
             ArenaUiStyle.SetTabActive(tabSkillsBtn, router.Theme, activeTab == CharacterTab.Skills);
 
-            // 6 Equipment Slots + Preview (always visible on the left column)
-            for (int i = 0; i < 6; i++)
-            {
-                var eqSlot = (EquipmentSlot)i;
-                var inst = econ.GetEquipped(eqSlot);
-                var def = inst != null ? econ.Catalog.Get(inst.templateId) : null;
-                bool selected = selectedEquipSlot == eqSlot;
-                equipSlots[i].BindInstance(router.Theme, inst, def, selected);
-            }
-
-            RefreshCharacterPreview(BambooProbeVisual.IdlePoseAt(Time.unscaledTime - previewOpenedAt));
-
+            // 6 Equipment Slots + Preview + Summary via shared PlayerProfileCardView
+            var visual = combat.GetComponent<BambooProbeVisual>();
+            var wpnInst = econ.GetEquipped(EquipmentSlot.Weapon);
+            var wpnDef = wpnInst != null ? econ.Catalog.Get(wpnInst.templateId) : null;
             var s = econ.CurrentStats;
-            string clsName = combat.PlayerClass == 0 ? "Tân Lữ" : combat.PlayerClass == 1 ? "Kiếm" : "Cung";
-            string passiveLv13 = combat.PlayerLevel >= 13 && combat.PlayerClass is 1 or 2
-                ? (combat.PlayerClass == 1 ? ", Kiếm Ý" : ", Xuyên Dương") : "";
-            if (summaryHeaderText != null)
-                summaryHeaderText.text = $"Cấp {combat.PlayerLevel} · Phái {clsName}";
-            if (summaryLeftText != null)
+            var snapshot = new PlayerProfileSnapshot
             {
-                summaryLeftText.text =
-                    $"<color=#ff8580>Máu:</color> {combat.PlayerHP}/{s.MaxHp}\n" +
-                    $"<color=#ffb36b>Tấn công:</color> {s.Attack}\n" +
-                    $"<color=#7de2e2>Chính xác:</color> {s.Accuracy}\n" +
-                    $"<color=#ffe07a>Chí mạng:</color> {s.critPct:0.#}%\n" +
-                    $"Tốc chạy: {s.moveSpeedMultiplier * 100f:0.#}%";
-            }
-            if (summaryRightText != null)
-            {
-                summaryRightText.text =
-                    $"<color=#70b8ff>Linh lực:</color> {combat.PlayerMP}/{s.MaxMp}\n" +
-                    $"<color=#7ee39b>Phòng thủ:</color> {s.Defense}\n" +
-                    $"<color=#7de2e2>Né tránh:</color> {s.Evasion}\n" +
-                    $"<color=#ffb36b>ST chiêu:</color> {(s.skillDamageBonus - 1f) * 100f:+0.#;0}%";
-            }
-            if (summaryPassiveText != null)
-                summaryPassiveText.text = s.hasPassiveLv5 ? $"Nội tại: {s.passiveName}{passiveLv13}" : "Nội tại: Mở ở Cấp 5";
+                characterName = router != null ? router.ActiveCharacterName : "Huyền Khách",
+                level = combat.PlayerLevel,
+                playerClass = combat.PlayerClass,
+                outfitIndex = visual != null ? visual.OutfitIndex : 0,
+                headIndex = visual != null ? visual.HeadIndex : 0,
+                useBow = wpnDef != null ? wpnDef.classGate == WeaponClassGate.Bow : combat.PlayerClass == 2,
+                hasWeapon = wpnDef != null,
+                hp = combat.PlayerHP,
+                maxHp = s.MaxHp,
+                mp = combat.PlayerMP,
+                maxMp = s.MaxMp,
+                stats = s,
+                getEquipped = slot => econ.GetEquipped(slot)
+            };
+            profileCard?.Bind(snapshot, router.Theme, econ.Catalog, visual, selectedEquipSlot, Time.unscaledTime - previewOpenedAt);
 
             if (activeTab == CharacterTab.Attributes)
             {
@@ -775,40 +645,6 @@ namespace HuyenLo.Probes.UI
             }
 
             RefreshRightDetailsPanel(econ, combat);
-        }
-
-        private void RefreshCharacterPreview(int idlePose)
-        {
-            var econ = router.Economy;
-            var visual = router.Combat != null ? router.Combat.GetComponent<BambooProbeVisual>() : null;
-            if (econ == null || visual == null) return;
-            lastPreviewPose = idlePose;
-            var wpnInst = econ.GetEquipped(EquipmentSlot.Weapon);
-            var wpnDef = wpnInst != null ? econ.Catalog.Get(wpnInst.templateId) : null;
-            bool bowWeapon = wpnDef != null && wpnDef.classGate == WeaponClassGate.Bow;
-            visual.GetIdlePreviewLayout(bowWeapon, out var bodyL, out var headL, out var weaponL, out var frontL, idlePose);
-            const float pxScale = 1.12f;
-            Vector2 feetAnchor = new Vector2(0f, -72f);
-
-            void ApplyLayer(Image img, BambooProbeVisual.PreviewLayer layer, bool visible = true)
-            {
-                if (img == null) return;
-                img.sprite = visible ? layer.sprite : null;
-                img.enabled = visible && layer.sprite != null;
-                if (!img.enabled) return;
-                var sp = layer.sprite;
-                var rt = img.rectTransform;
-                rt.pivot = new Vector2(sp.pivot.x / sp.rect.width, sp.pivot.y / sp.rect.height);
-                rt.sizeDelta = sp.rect.size * pxScale;
-                rt.anchoredPosition = feetAnchor + layer.localUnits * (96f * pxScale);
-                rt.localScale = layer.localScale;
-                rt.localRotation = Quaternion.Euler(0f, 0f, layer.rotationZ);
-            }
-
-            ApplyLayer(previewWeapon, weaponL, wpnDef != null);
-            ApplyLayer(previewBody, bodyL);
-            ApplyLayer(previewHead, headL);
-            ApplyLayer(previewFront, frontL);
         }
 
         private void FitFrame()
