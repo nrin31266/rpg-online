@@ -1105,11 +1105,41 @@ namespace HuyenLo.MapArtwork.Tests
 
                 GameObject.Find("OpenRegisterBtn").GetComponent<UnityEngine.UI.Button>().onClick.Invoke();
                 yield return null;
+                Canvas.ForceUpdateCanvases();
+                var passRt = GameObject.Find("PasswordField").GetComponent<RectTransform>();
+                var btnsRt = GameObject.Find("AuthButtons").GetComponent<RectTransform>();
+                Vector3[] passCorners = new Vector3[4];
+                Vector3[] btnsCorners = new Vector3[4];
+                passRt.GetWorldCorners(passCorners);
+                btnsRt.GetWorldCorners(btnsCorners);
+                Assert.GreaterOrEqual(passCorners[0].y - btnsCorners[1].y, 16f, "AuthButtons must keep clean breathing gap below PasswordField");
+
+                var es = UnityEngine.EventSystems.EventSystem.current;
+                Assert.AreEqual("UsernameField", es.currentSelectedGameObject?.name);
+                ui.StartMenuWindow.StepKeyboardNavigation(tab: true, shift: false, enter: false, escape: false);
+                Assert.AreEqual("PasswordField", es.currentSelectedGameObject?.name);
+                ui.StartMenuWindow.StepKeyboardNavigation(tab: true, shift: false, enter: false, escape: false);
+                Assert.AreEqual("AuthSubmitBtn", es.currentSelectedGameObject?.name);
+                ui.StartMenuWindow.StepKeyboardNavigation(tab: true, shift: false, enter: false, escape: false);
+                Assert.AreEqual("AuthBackBtn", es.currentSelectedGameObject?.name);
+                ui.StartMenuWindow.StepKeyboardNavigation(tab: true, shift: true, enter: false, escape: false);
+                Assert.AreEqual("AuthSubmitBtn", es.currentSelectedGameObject?.name);
+                ui.StartMenuWindow.StepKeyboardNavigation(tab: true, shift: false, enter: false, escape: false);
+                ui.StartMenuWindow.StepKeyboardNavigation(tab: true, shift: false, enter: false, escape: false);
+                Assert.AreEqual("UsernameField", es.currentSelectedGameObject?.name);
+
                 GameObject.Find("UsernameField").GetComponent<TMPro.TMP_InputField>().text = "testhuyen";
                 GameObject.Find("PasswordField").GetComponent<TMPro.TMP_InputField>().text = "pass1234";
                 GameObject.Find("AuthSubmitBtn").GetComponent<UnityEngine.UI.Button>().onClick.Invoke();
                 yield return null;
                 Assert.AreEqual(ArenaStartMenuWindow.ScreenMode.CreateCharacter, ui.StartMenuWindow.CurrentMode);
+                Assert.AreEqual("CharacterNameField", es.currentSelectedGameObject?.name);
+                ui.StartMenuWindow.StepKeyboardNavigation(tab: true, shift: false, enter: false, escape: false);
+                Assert.AreEqual("Hair_0", es.currentSelectedGameObject?.name);
+                ui.StartMenuWindow.StepKeyboardNavigation(tab: false, shift: false, enter: false, escape: false, arrows: Vector2.right);
+                Assert.AreEqual("Hair_1", es.currentSelectedGameObject?.name);
+                ui.StartMenuWindow.StepKeyboardNavigation(tab: true, shift: false, enter: false, escape: false);
+                Assert.AreEqual("StartAdventureBtn", es.currentSelectedGameObject?.name);
 
                 GameObject.Find("CharacterNameField").GetComponent<TMPro.TMP_InputField>().text = "Lục Vân";
                 GameObject.Find("Hair_2").GetComponent<UnityEngine.UI.Button>().onClick.Invoke();
@@ -1141,13 +1171,16 @@ namespace HuyenLo.MapArtwork.Tests
                 Assert.IsNull(GameObject.Find("SelectSwitchAccBtn"), "SelectSwitchAccBtn must be replaced by single Thoát button");
                 var exitSelectBtn = GameObject.Find("SelectExitBtn")?.GetComponent<UnityEngine.UI.Button>();
                 Assert.IsNotNull(exitSelectBtn, "SelectCharacter must expose SelectExitBtn ('Thoát')");
-                exitSelectBtn.onClick.Invoke();
+                Assert.AreEqual("EnterWorldBtn", es.currentSelectedGameObject?.name);
+                ui.StartMenuWindow.StepKeyboardNavigation(tab: true, shift: false, enter: false, escape: false);
+                Assert.AreEqual("SelectExitBtn", es.currentSelectedGameObject?.name);
+                ui.StartMenuWindow.StepKeyboardNavigation(tab: false, shift: false, enter: true, escape: false);
                 yield return null;
                 Assert.AreEqual(ArenaStartMenuWindow.ScreenMode.Landing, ui.StartMenuWindow.CurrentMode);
                 GameObject.Find("ContinueBtn").GetComponent<UnityEngine.UI.Button>().onClick.Invoke();
                 yield return null;
                 Assert.AreEqual(ArenaStartMenuWindow.ScreenMode.SelectCharacter, ui.StartMenuWindow.CurrentMode);
-                GameObject.Find("EnterWorldBtn").GetComponent<UnityEngine.UI.Button>().onClick.Invoke();
+                ui.StartMenuWindow.StepKeyboardNavigation(tab: false, shift: false, enter: true, escape: false);
                 yield return null;
                 Assert.IsFalse(ui.IsStartMenuOpen);
 

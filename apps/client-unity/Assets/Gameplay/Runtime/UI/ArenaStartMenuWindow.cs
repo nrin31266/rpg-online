@@ -58,6 +58,7 @@ namespace HuyenLo.Probes.UI
         private TMP_Text authRuleText;
         private TMP_InputField usernameField;
         private TMP_InputField passwordField;
+        private Button authBackBtn;
         private Button authSubmitBtn;
         private TMP_Text authSubmitLabel;
 
@@ -70,12 +71,19 @@ namespace HuyenLo.Probes.UI
         private GameObject createRightPane;
         private TMP_InputField charNameField;
         private readonly Button[] hairBtns = new Button[3];
+        private Button createBackBtn;
+        private Button createStartBtn;
 
         // Select right side
         private GameObject selectRightPane;
         private TMP_Text selectCharNameText;
         private TMP_Text selectCharMetaText;
         private TMP_Text selectAccountMetaText;
+        private Button selectEnterBtn;
+        private Button selectExitBtn;
+
+        private RectTransform focusFrameRect;
+        private float modeChangedAt;
 
         public ScreenMode CurrentMode => mode;
         public bool IsOpen => gameObject.activeSelf;
@@ -97,6 +105,7 @@ namespace HuyenLo.Probes.UI
 
         public void Close()
         {
+            if (focusFrameRect != null) focusFrameRect.gameObject.SetActive(false);
             if (gameObject != null) gameObject.SetActive(false);
         }
 
@@ -160,6 +169,13 @@ namespace HuyenLo.Probes.UI
 
             BuildLandingPane(transform, theme);
             BuildModalCard(transform, theme);
+
+            var focusSprite = theme != null ? (theme.keyboardFocus != null ? theme.keyboardFocus : theme.slotSelection) : null;
+            var focusImg = ArenaUiStyle.CreateSlicedImage("StartMenuFocusFrame", transform, focusSprite, 1.0f);
+            focusImg.color = new Color(1.00f, 0.88f, 0.42f, 0.96f);
+            focusImg.raycastTarget = false;
+            focusFrameRect = focusImg.rectTransform;
+            focusFrameRect.gameObject.SetActive(false);
         }
 
         private void BuildLandingPane(Transform parent, ArenaUiTheme theme)
@@ -266,7 +282,7 @@ namespace HuyenLo.Probes.UI
         private void BuildAuthPane(Transform parent, ArenaUiTheme theme)
         {
             var rt = ArenaUiStyle.CreateRect("AuthPane", parent);
-            ArenaUiStyle.Stretch(rt, 62f, 42f, 62f, 62f);
+            ArenaUiStyle.Stretch(rt, 36f, 40f, 36f, 60f);
             authPane = rt.gameObject;
 
             authHeaderText = ArenaUiStyle.CreateText("AuthHeader", rt, theme, "", 16f, ArenaUiStyle.TextGold,
@@ -274,7 +290,7 @@ namespace HuyenLo.Probes.UI
             authHeaderText.rectTransform.anchorMin = authHeaderText.rectTransform.anchorMax = new Vector2(0.5f, 1f);
             authHeaderText.rectTransform.pivot = new Vector2(0.5f, 1f);
             authHeaderText.rectTransform.anchoredPosition = Vector2.zero;
-            authHeaderText.rectTransform.sizeDelta = new Vector2(420f, 24f);
+            authHeaderText.rectTransform.sizeDelta = new Vector2(440f, 24f);
 
             authRuleText = ArenaUiStyle.CreateText("AuthRules", rt, theme,
                 "Tài khoản & mật khẩu tối thiểu 4 ký tự, chỉ gồm chữ thường (a-z) và số (0-9).",
@@ -282,12 +298,12 @@ namespace HuyenLo.Probes.UI
             authRuleText.rectTransform.anchorMin = authRuleText.rectTransform.anchorMax = new Vector2(0.5f, 1f);
             authRuleText.rectTransform.pivot = new Vector2(0.5f, 1f);
             authRuleText.rectTransform.anchoredPosition = new Vector2(0f, -26f);
-            authRuleText.rectTransform.sizeDelta = new Vector2(430f, 30f);
+            authRuleText.rectTransform.sizeDelta = new Vector2(468f, 22f);
 
             var uLbl = ArenaUiStyle.CreateText("UserLabel", rt, theme, "Tên tài khoản", 13f, ArenaUiStyle.TextLight);
             uLbl.rectTransform.anchorMin = uLbl.rectTransform.anchorMax = new Vector2(0.5f, 1f);
             uLbl.rectTransform.pivot = new Vector2(0.5f, 1f);
-            uLbl.rectTransform.anchoredPosition = new Vector2(0f, -64f);
+            uLbl.rectTransform.anchoredPosition = new Vector2(0f, -58f);
             uLbl.rectTransform.sizeDelta = new Vector2(360f, 20f);
 
             usernameField = ArenaUiStyle.CreateInputField("UsernameField", rt, theme, "vd: nguyenvana01", 360f, 36f, 14f);
@@ -296,12 +312,12 @@ namespace HuyenLo.Probes.UI
             var uRt = usernameField.GetComponent<RectTransform>();
             uRt.anchorMin = uRt.anchorMax = new Vector2(0.5f, 1f);
             uRt.pivot = new Vector2(0.5f, 1f);
-            uRt.anchoredPosition = new Vector2(0f, -86f);
+            uRt.anchoredPosition = new Vector2(0f, -80f);
 
             var pLbl = ArenaUiStyle.CreateText("PassLabel", rt, theme, "Mật khẩu", 13f, ArenaUiStyle.TextLight);
             pLbl.rectTransform.anchorMin = pLbl.rectTransform.anchorMax = new Vector2(0.5f, 1f);
             pLbl.rectTransform.pivot = new Vector2(0.5f, 1f);
-            pLbl.rectTransform.anchoredPosition = new Vector2(0f, -132f);
+            pLbl.rectTransform.anchoredPosition = new Vector2(0f, -128f);
             pLbl.rectTransform.sizeDelta = new Vector2(360f, 20f);
 
             passwordField = ArenaUiStyle.CreateInputField("PasswordField", rt, theme, "Tối thiểu 4 ký tự...", 360f, 36f, 14f, TMP_InputField.ContentType.Password);
@@ -310,12 +326,12 @@ namespace HuyenLo.Probes.UI
             var pRt = passwordField.GetComponent<RectTransform>();
             pRt.anchorMin = pRt.anchorMax = new Vector2(0.5f, 1f);
             pRt.pivot = new Vector2(0.5f, 1f);
-            pRt.anchoredPosition = new Vector2(0f, -154f);
+            pRt.anchoredPosition = new Vector2(0f, -150f);
 
             var btnRow = ArenaUiStyle.CreateRect("AuthButtons", rt);
             btnRow.anchorMin = btnRow.anchorMax = new Vector2(0.5f, 0f);
             btnRow.pivot = new Vector2(0.5f, 0f);
-            btnRow.anchoredPosition = new Vector2(0f, 4f);
+            btnRow.anchoredPosition = new Vector2(0f, 16f);
             btnRow.sizeDelta = new Vector2(360f, 44f);
             var hlg = btnRow.gameObject.AddComponent<HorizontalLayoutGroup>();
             hlg.spacing = 16f;
@@ -323,7 +339,7 @@ namespace HuyenLo.Probes.UI
             hlg.childControlWidth = false;
             hlg.childControlHeight = false;
 
-            ArenaUiStyle.CreateButton("AuthBackBtn", btnRow, theme, "Quay lại", 150f, 42f, 14f,
+            authBackBtn = ArenaUiStyle.CreateButton("AuthBackBtn", btnRow, theme, "Quay lại", 150f, 42f, 14f,
                 () => ShowMode(ScreenMode.Landing, clearError: true));
             authSubmitBtn = ArenaUiStyle.CreateButton("AuthSubmitBtn", btnRow, theme, "Xác nhận", 190f, 42f, 14.5f, OnAuthSubmitted);
             authSubmitLabel = authSubmitBtn.GetComponentInChildren<TMP_Text>();
@@ -414,9 +430,9 @@ namespace HuyenLo.Probes.UI
             chlg.childControlWidth = false;
             chlg.childControlHeight = false;
 
-            ArenaUiStyle.CreateButton("CreateSwitchAccountBtn", createCmds, theme, "Đổi tài khoản", 134f, 40f, 13.5f,
+            createBackBtn = ArenaUiStyle.CreateButton("CreateSwitchAccountBtn", createCmds, theme, "Quay lại", 134f, 40f, 13.5f,
                 () => ShowMode(ScreenMode.Landing, clearError: true));
-            ArenaUiStyle.CreateButton("StartAdventureBtn", createCmds, theme, "Bắt đầu", 148f, 40f, 14.5f, OnCreateStartClicked);
+            createStartBtn = ArenaUiStyle.CreateButton("StartAdventureBtn", createCmds, theme, "Bắt đầu", 148f, 40f, 14.5f, OnCreateStartClicked);
 
             // Select right side
             var selRt = ArenaUiStyle.CreateRect("SelectRight", rightCol);
@@ -442,15 +458,15 @@ namespace HuyenLo.Probes.UI
                 TextAlignmentOptions.BottomLeft);
             ArenaUiStyle.Stretch(selectAccountMetaText.rectTransform, 12f, 8f, 12f, 80f);
 
-            var enterBtn = ArenaUiStyle.CreateButton("EnterWorldBtn", selRt, theme, "Vào game", 296f, 42f, 15f, OnSelectEnterWorldClicked);
-            var enterRt = (RectTransform)enterBtn.transform;
+            selectEnterBtn = ArenaUiStyle.CreateButton("EnterWorldBtn", selRt, theme, "Vào game", 296f, 42f, 15f, OnSelectEnterWorldClicked);
+            var enterRt = (RectTransform)selectEnterBtn.transform;
             enterRt.anchorMin = enterRt.anchorMax = new Vector2(0.5f, 0f);
             enterRt.pivot = new Vector2(0.5f, 0f);
             enterRt.anchoredPosition = new Vector2(0f, 48f);
 
-            var exitSelectBtn = ArenaUiStyle.CreateButton("SelectExitBtn", selRt, theme, "Thoát", 296f, 36f, 13.5f,
+            selectExitBtn = ArenaUiStyle.CreateButton("SelectExitBtn", selRt, theme, "Thoát", 296f, 36f, 13.5f,
                 () => ShowMode(ScreenMode.Landing, clearError: true));
-            var exitSelectRt = (RectTransform)exitSelectBtn.transform;
+            var exitSelectRt = (RectTransform)selectExitBtn.transform;
             exitSelectRt.anchorMin = exitSelectRt.anchorMax = new Vector2(0.5f, 0f);
             exitSelectRt.pivot = new Vector2(0.5f, 0f);
             exitSelectRt.anchoredPosition = new Vector2(0f, 6f);
@@ -467,6 +483,7 @@ namespace HuyenLo.Probes.UI
         public void ShowMode(ScreenMode nextMode, bool clearError)
         {
             mode = nextMode;
+            modeChangedAt = Time.unscaledTime;
             if (clearError && errorText != null) errorText.text = string.Empty;
 
             bool isLanding = mode == ScreenMode.Landing;
@@ -479,7 +496,7 @@ namespace HuyenLo.Probes.UI
                 vignetteImage.color = new Color(0.04f, 0.06f, 0.08f, isLanding ? 0.24f : 0.56f);
 
             bool isCharMode = mode == ScreenMode.CreateCharacter || mode == ScreenMode.SelectCharacter;
-            cardRect.sizeDelta = isCharMode ? new Vector2(560f, 380f) : new Vector2(500f, 340f);
+            cardRect.sizeDelta = isCharMode ? new Vector2(560f, 384f) : new Vector2(520f, 376f);
 
             if (isLanding)
             {
@@ -495,6 +512,7 @@ namespace HuyenLo.Probes.UI
                         : "";
                     continueLabel.text = $"Chơi tiếp · {activeAccount.username}{charSuffix}";
                 }
+                FocusSelectable(hasLast ? continueBtn : goLoginBtn);
             }
             else if (mode == ScreenMode.Login || mode == ScreenMode.Register)
             {
@@ -504,7 +522,7 @@ namespace HuyenLo.Probes.UI
                 authSubmitLabel.text = reg ? "Đăng ký" : "Đăng nhập";
                 usernameField.SetTextWithoutNotify(string.Empty);
                 passwordField.SetTextWithoutNotify(string.Empty);
-                if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(usernameField.gameObject);
+                FocusSelectable(usernameField);
             }
             else if (mode == ScreenMode.CreateCharacter)
             {
@@ -520,6 +538,7 @@ namespace HuyenLo.Probes.UI
                     charNameField.SetTextWithoutNotify(defaultName);
                 }
                 SelectHair(chosenHeadIndex);
+                FocusSelectable(charNameField);
             }
             else if (mode == ScreenMode.SelectCharacter)
             {
@@ -536,7 +555,9 @@ namespace HuyenLo.Probes.UI
                     selectAccountMetaText.text = $"Tài khoản: {activeAccount.username} · Sẵn sàng vào giang hồ";
                 }
                 BindCharacterPreview();
+                FocusSelectable(selectEnterBtn);
             }
+            UpdateFocusVisual();
         }
 
         private void SelectHair(int idx)
@@ -627,22 +648,232 @@ namespace HuyenLo.Probes.UI
             if (!built || !gameObject.activeInHierarchy) return;
             if (mode == ScreenMode.CreateCharacter || mode == ScreenMode.SelectCharacter)
                 portraitPreview?.Tick(Time.unscaledTime - openedAt);
+            UpdateFocusVisual();
 
-            if (Time.unscaledTime - openedAt < 0.18f) return;
+            if (Time.unscaledTime - openedAt < 0.18f || Time.unscaledTime - modeChangedAt < 0.14f) return;
             var kb = UnityEngine.InputSystem.Keyboard.current;
             if (kb == null) return;
 
-            if (kb.escapeKey.wasPressedThisFrame && mode != ScreenMode.Landing)
+            Vector2 arrows = new Vector2(
+                (kb.rightArrowKey.wasPressedThisFrame ? 1f : 0f) - (kb.leftArrowKey.wasPressedThisFrame ? 1f : 0f),
+                (kb.upArrowKey.wasPressedThisFrame ? 1f : 0f) - (kb.downArrowKey.wasPressedThisFrame ? 1f : 0f));
+            bool tab = kb.tabKey.wasPressedThisFrame;
+            bool shift = kb.leftShiftKey.isPressed || kb.rightShiftKey.isPressed;
+            bool enter = kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame;
+            bool escape = kb.escapeKey.wasPressedThisFrame;
+            if (tab || enter || escape || arrows != Vector2.zero)
+                StepKeyboardNavigation(tab, shift, enter, escape, arrows);
+        }
+
+        public void StepKeyboardNavigation(bool tab, bool shift, bool enter, bool escape, Vector2 arrows = default)
+        {
+            if (!built || !gameObject.activeInHierarchy) return;
+
+            if (escape)
             {
-                ShowMode(ScreenMode.Landing, clearError: true);
+                if (mode != ScreenMode.Landing)
+                    ShowMode(ScreenMode.Landing, clearError: true);
                 return;
             }
-            if (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame)
+
+            var es = EventSystem.current;
+            GameObject curGo = es != null ? es.currentSelectedGameObject : null;
+            bool curInInput = curGo != null && curGo.TryGetComponent<TMP_InputField>(out _);
+
+            if (tab)
             {
-                if (mode == ScreenMode.Login || mode == ScreenMode.Register) OnAuthSubmitted();
-                else if (mode == ScreenMode.CreateCharacter) OnCreateStartClicked();
-                else if (mode == ScreenMode.SelectCharacter) OnSelectEnterWorldClicked();
+                CycleFocus(shift ? -1 : 1, curGo);
+                return;
             }
+
+            if (enter)
+            {
+                ActivateCurrentOrSubmit(curGo);
+                return;
+            }
+
+            if (arrows.y != 0f)
+            {
+                MoveVertical(arrows.y < 0f ? 1 : -1, curGo);
+                return;
+            }
+
+            if (arrows.x != 0f && !curInInput)
+            {
+                MoveHorizontal(arrows.x > 0f ? 1 : -1, curGo);
+            }
+        }
+
+        private void FocusSelectable(Selectable target)
+        {
+            if (target == null || !target.gameObject.activeInHierarchy) return;
+            var es = EventSystem.current;
+            if (es != null)
+            {
+                if (es.currentSelectedGameObject != null &&
+                    es.currentSelectedGameObject != target.gameObject &&
+                    es.currentSelectedGameObject.TryGetComponent<TMP_InputField>(out var prevField))
+                    prevField.DeactivateInputField();
+                es.SetSelectedGameObject(target.gameObject);
+            }
+            if (target is TMP_InputField field)
+                field.ActivateInputField();
+            UpdateFocusVisual();
+        }
+
+        private int GetActiveFocusChain(Selectable[] buffer)
+        {
+            int count = 0;
+            if (mode == ScreenMode.Landing)
+            {
+                if (continueBtn != null && continueBtn.gameObject.activeSelf) buffer[count++] = continueBtn;
+                if (goLoginBtn != null) buffer[count++] = goLoginBtn;
+                if (goRegisterBtn != null) buffer[count++] = goRegisterBtn;
+            }
+            else if (mode == ScreenMode.Login || mode == ScreenMode.Register)
+            {
+                if (usernameField != null) buffer[count++] = usernameField;
+                if (passwordField != null) buffer[count++] = passwordField;
+                if (authSubmitBtn != null) buffer[count++] = authSubmitBtn;
+                if (authBackBtn != null) buffer[count++] = authBackBtn;
+            }
+            else if (mode == ScreenMode.CreateCharacter)
+            {
+                if (charNameField != null) buffer[count++] = charNameField;
+                var hairBtn = hairBtns[Mathf.Clamp(chosenHeadIndex, 0, hairBtns.Length - 1)];
+                if (hairBtn != null) buffer[count++] = hairBtn;
+                if (createStartBtn != null) buffer[count++] = createStartBtn;
+                if (createBackBtn != null) buffer[count++] = createBackBtn;
+            }
+            else if (mode == ScreenMode.SelectCharacter)
+            {
+                if (selectEnterBtn != null) buffer[count++] = selectEnterBtn;
+                if (selectExitBtn != null) buffer[count++] = selectExitBtn;
+            }
+            return count;
+        }
+
+        private readonly Selectable[] focusChainBuffer = new Selectable[6];
+
+        private void CycleFocus(int delta, GameObject curGo)
+        {
+            int count = GetActiveFocusChain(focusChainBuffer);
+            if (count == 0) return;
+            int idx = -1;
+            for (int i = 0; i < count; i++)
+            {
+                if (curGo != null && focusChainBuffer[i] != null && focusChainBuffer[i].gameObject == curGo)
+                {
+                    idx = i;
+                    break;
+                }
+                if (mode == ScreenMode.CreateCharacter && curGo != null)
+                {
+                    for (int h = 0; h < hairBtns.Length; h++)
+                        if (hairBtns[h] != null && hairBtns[h].gameObject == curGo && focusChainBuffer[i] == hairBtns[chosenHeadIndex])
+                            idx = i;
+                }
+            }
+            int next = idx < 0 ? 0 : (idx + delta + count) % count;
+            FocusSelectable(focusChainBuffer[next]);
+        }
+
+        private void MoveVertical(int step, GameObject curGo)
+        {
+            if (mode == ScreenMode.Landing || mode == ScreenMode.SelectCharacter)
+            {
+                CycleFocus(step, curGo);
+                return;
+            }
+            if (mode == ScreenMode.Login || mode == ScreenMode.Register)
+            {
+                if (curGo == usernameField.gameObject) FocusSelectable(step > 0 ? passwordField : authSubmitBtn);
+                else if (curGo == passwordField.gameObject) FocusSelectable(step > 0 ? authSubmitBtn : usernameField);
+                else FocusSelectable(step > 0 ? usernameField : passwordField);
+                return;
+            }
+            if (mode == ScreenMode.CreateCharacter)
+            {
+                bool onHair = IsHairButton(curGo);
+                if (curGo == charNameField.gameObject)
+                    FocusSelectable(step > 0 ? hairBtns[chosenHeadIndex] : createStartBtn);
+                else if (onHair)
+                    FocusSelectable(step > 0 ? createStartBtn : charNameField);
+                else
+                    FocusSelectable(step > 0 ? charNameField : hairBtns[chosenHeadIndex]);
+            }
+        }
+
+        private void MoveHorizontal(int dir, GameObject curGo)
+        {
+            if (mode == ScreenMode.Login || mode == ScreenMode.Register)
+            {
+                if (curGo == authBackBtn.gameObject) FocusSelectable(authSubmitBtn);
+                else if (curGo == authSubmitBtn.gameObject) FocusSelectable(authBackBtn);
+                return;
+            }
+            if (mode == ScreenMode.CreateCharacter)
+            {
+                if (IsHairButton(curGo))
+                {
+                    int nextHair = (chosenHeadIndex + dir + hairBtns.Length) % hairBtns.Length;
+                    SelectHair(nextHair);
+                    FocusSelectable(hairBtns[nextHair]);
+                }
+                else if (curGo == createBackBtn.gameObject) FocusSelectable(createStartBtn);
+                else if (curGo == createStartBtn.gameObject) FocusSelectable(createBackBtn);
+            }
+        }
+
+        private void ActivateCurrentOrSubmit(GameObject curGo)
+        {
+            if (curGo != null && curGo.TryGetComponent<Button>(out var btn))
+            {
+                btn.onClick.Invoke();
+                return;
+            }
+            if (mode == ScreenMode.Login || mode == ScreenMode.Register)
+            {
+                if (curGo == usernameField.gameObject && string.IsNullOrEmpty(passwordField.text))
+                    FocusSelectable(passwordField);
+                else
+                    OnAuthSubmitted();
+            }
+            else if (mode == ScreenMode.CreateCharacter)
+            {
+                OnCreateStartClicked();
+            }
+            else if (mode == ScreenMode.SelectCharacter)
+            {
+                OnSelectEnterWorldClicked();
+            }
+        }
+
+        private bool IsHairButton(GameObject go)
+        {
+            if (go == null) return false;
+            for (int i = 0; i < hairBtns.Length; i++)
+                if (hairBtns[i] != null && hairBtns[i].gameObject == go) return true;
+            return false;
+        }
+
+        private void UpdateFocusVisual()
+        {
+            if (focusFrameRect == null) return;
+            var es = EventSystem.current;
+            var sel = es != null ? es.currentSelectedGameObject : null;
+            if (sel == null || !sel.activeInHierarchy || !sel.transform.IsChildOf(transform))
+            {
+                if (focusFrameRect.gameObject.activeSelf) focusFrameRect.gameObject.SetActive(false);
+                return;
+            }
+            var targetRt = sel.transform as RectTransform;
+            if (targetRt == null) return;
+            if (!focusFrameRect.gameObject.activeSelf) focusFrameRect.gameObject.SetActive(true);
+            focusFrameRect.SetAsLastSibling();
+            focusFrameRect.pivot = new Vector2(0.5f, 0.5f);
+            focusFrameRect.position = targetRt.TransformPoint(targetRt.rect.center);
+            focusFrameRect.sizeDelta = targetRt.rect.size + new Vector2(8f, 8f);
         }
     }
 }

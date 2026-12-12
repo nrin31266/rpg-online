@@ -352,7 +352,7 @@ namespace HuyenLo.Probes.UI
         {
             if (IsStartMenuOpen)
             {
-                if (EventSystem.current != null) EventSystem.current.sendNavigationEvents = true;
+                if (EventSystem.current != null) EventSystem.current.sendNavigationEvents = false;
                 return;
             }
             UpdateToast();
