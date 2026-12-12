@@ -230,5 +230,206 @@ namespace HuyenLo.Probes.UI
             int rounded = EvaluatedCharacterStats.RoundHalfUp(value);
             return (rounded >= 0 ? "+" : "") + rounded + suffix;
         }
+
+        private enum HighlightTone : byte { Location, PersonGold, ItemAction, DangerQuest, KeyHint }
+
+        private static readonly (string phrase, HighlightTone tone)[] HighlightDictionary =
+        {
+            // Locations
+            ("Vân Khê Thôn", HighlightTone.Location),
+            ("Thanh Trúc Viện", HighlightTone.Location),
+            ("Sương Hoa Nguyên", HighlightTone.Location),
+            ("Trúc Ảnh Lâm", HighlightTone.Location),
+            ("Bạch Vân Nhai", HighlightTone.Location),
+            ("Xích Nham Cốc", HighlightTone.Location),
+            ("Cổ Ấn Cấm Địa", HighlightTone.Location),
+            ("Luận Võ Đài", HighlightTone.Location),
+            ("Học Viện", HighlightTone.Location),
+            ("Vân Khê", HighlightTone.Location),
+            ("lò rèn", HighlightTone.Location),
+            ("dược điếm", HighlightTone.Location),
+            // NPCs / Classes / Gear / Skills / Gold
+            ("Lâm Bá", HighlightTone.PersonGold),
+            ("Mộc An", HighlightTone.PersonGold),
+            ("Yên Thảo", HighlightTone.PersonGold),
+            ("Bách Luyện", HighlightTone.PersonGold),
+            ("Hạo Vũ", HighlightTone.PersonGold),
+            ("Phong Du", HighlightTone.PersonGold),
+            ("Phong Dư", HighlightTone.PersonGold),
+            ("Diệp Lam", HighlightTone.PersonGold),
+            ("Kiếm Phái", HighlightTone.PersonGold),
+            ("Kiếm phái", HighlightTone.PersonGold),
+            ("Cung Phái", HighlightTone.PersonGold),
+            ("Cung phái", HighlightTone.PersonGold),
+            ("Khuyết Nhận Kiếm", HighlightTone.PersonGold),
+            ("Bạch Hạc Kiếm", HighlightTone.PersonGold),
+            ("Trấn Ma Kiếm", HighlightTone.PersonGold),
+            ("Huyền Diệm Kiếm", HighlightTone.PersonGold),
+            ("Linh Vũ Cung", HighlightTone.PersonGold),
+            ("Phá Vân Cung", HighlightTone.PersonGold),
+            ("Tru Tà Cung", HighlightTone.PersonGold),
+            ("Thanh Phong Giới", HighlightTone.PersonGold),
+            ("Hắc Giáp", HighlightTone.PersonGold),
+            ("Xích Diễm Giáp", HighlightTone.PersonGold),
+            ("Kim Long Giáp", HighlightTone.PersonGold),
+            ("Thanh Phong Trảm", HighlightTone.PersonGold),
+            ("Phần Viêm", HighlightTone.PersonGold),
+            ("Linh Vũ Tiễn", HighlightTone.PersonGold),
+            ("Tam Tinh Liên Tiễn", HighlightTone.PersonGold),
+            ("Vàng", HighlightTone.PersonGold),
+            ("+1", HighlightTone.PersonGold),
+            ("+2", HighlightTone.PersonGold),
+            ("+3", HighlightTone.PersonGold),
+            ("+4", HighlightTone.PersonGold),
+            ("+5", HighlightTone.PersonGold),
+            ("+6", HighlightTone.PersonGold),
+            ("+7", HighlightTone.PersonGold),
+            ("+8", HighlightTone.PersonGold),
+            // Items / Consumables / Actions / Rewards
+            ("Huyền Tinh Thạch", HighlightTone.ItemAction),
+            ("Mảnh Trấn Ấn", HighlightTone.ItemAction),
+            ("Nguyên Liệu Cổ Ấn", HighlightTone.ItemAction),
+            ("Vải Bọc Chuôi", HighlightTone.ItemAction),
+            ("vải bọc chuôi", HighlightTone.ItemAction),
+            ("Hòm Binh Khí", HighlightTone.ItemAction),
+            ("hòm binh khí", HighlightTone.ItemAction),
+            ("bản đồ mạch đá", HighlightTone.ItemAction),
+            ("Mạch Hương Bính", HighlightTone.ItemAction),
+            ("Ngũ Hương Nhục", HighlightTone.ItemAction),
+            ("Linh Thảo Phạn", HighlightTone.ItemAction),
+            ("Hồi Nguyên Dịch III", HighlightTone.ItemAction),
+            ("Hồi Nguyên Dịch II", HighlightTone.ItemAction),
+            ("Hồi Nguyên Dịch I", HighlightTone.ItemAction),
+            ("Tụ Linh Dịch III", HighlightTone.ItemAction),
+            ("Tụ Linh Dịch II", HighlightTone.ItemAction),
+            ("Tụ Linh Dịch I", HighlightTone.ItemAction),
+            ("bình hồi máu", HighlightTone.ItemAction),
+            ("bình hồi linh lực", HighlightTone.ItemAction),
+            ("Dấu Trọc Khí", HighlightTone.ItemAction),
+            ("Vật Chứng Đoạt Mạch", HighlightTone.ItemAction),
+            ("Vật Chứng", HighlightTone.ItemAction),
+            ("vật chứng", HighlightTone.ItemAction),
+            ("Nấm Sương", HighlightTone.ItemAction),
+            ("cường hóa", HighlightTone.ItemAction),
+            ("phong ấn", HighlightTone.ItemAction),
+            ("tỷ thí", HighlightTone.ItemAction),
+            ("Trả nhiệm vụ", HighlightTone.ItemAction),
+            ("Bí kíp", HighlightTone.ItemAction),
+            ("bí kíp", HighlightTone.ItemAction),
+            ("Kinh nghiệm", HighlightTone.ItemAction),
+            ("EXP", HighlightTone.ItemAction),
+            // Mobs / Boss / Dangers / Quest Tags
+            ("Huyền Nham Cự Thú", HighlightTone.DangerQuest),
+            ("Cự Thú", HighlightTone.DangerQuest),
+            ("Thủ lĩnh", HighlightTone.DangerQuest),
+            ("Linh Biến", HighlightTone.DangerQuest),
+            ("Xích Nham Lực Sĩ", HighlightTone.DangerQuest),
+            ("Đoạt Mạch Tặc", HighlightTone.DangerQuest),
+            ("Cổ Ấn Đao Vệ", HighlightTone.DangerQuest),
+            ("Trúc Giáp Thú", HighlightTone.DangerQuest),
+            ("Sương Lang", HighlightTone.DangerQuest),
+            ("Nấm Yêu", HighlightTone.DangerQuest),
+            ("Lực Sĩ", HighlightTone.DangerQuest),
+            ("Đao Vệ", HighlightTone.DangerQuest),
+            ("Bù Nhìn", HighlightTone.DangerQuest),
+            ("bù nhìn", HighlightTone.DangerQuest),
+            ("Địa Chấn", HighlightTone.DangerQuest),
+            ("Nham Thạch Rơi", HighlightTone.DangerQuest),
+            ("Cuồng Mạch", HighlightTone.DangerQuest),
+            ("kiệt sức", HighlightTone.DangerQuest),
+            // Key hints
+            ("[Q]", HighlightTone.KeyHint),
+            ("[B]", HighlightTone.KeyHint),
+            ("[F]", HighlightTone.KeyHint),
+            ("[C]", HighlightTone.KeyHint),
+            ("[K]", HighlightTone.KeyHint),
+            ("[E]", HighlightTone.KeyHint),
+            ("[G]", HighlightTone.KeyHint),
+            ("[M]", HighlightTone.KeyHint),
+            ("[R]", HighlightTone.KeyHint),
+            ("[6]", HighlightTone.KeyHint),
+            ("[7]", HighlightTone.KeyHint)
+        };
+
+        private static string ToneHex(HighlightTone tone, bool lightSurface) => lightSurface
+            ? tone switch
+            {
+                HighlightTone.Location => "#0E4D7A",
+                HighlightTone.PersonGold => "#9E3800",
+                HighlightTone.ItemAction => "#145C27",
+                HighlightTone.DangerQuest => "#8F1D18",
+                HighlightTone.KeyHint => "#0E4D7A",
+                _ => "#291F17"
+            }
+            : tone switch
+            {
+                HighlightTone.Location => "#8CE2FF",
+                HighlightTone.PersonGold => "#FFE27A",
+                HighlightTone.ItemAction => "#7EEB9E",
+                HighlightTone.DangerQuest => "#FF948A",
+                HighlightTone.KeyHint => "#8CE2FF",
+                _ => "#F2EADF"
+            };
+
+        public static string HighlightForLightParchment(string raw) => ApplyKeywordHighlights(raw, lightSurface: true);
+
+        public static string HighlightForDarkPanel(string raw) => ApplyKeywordHighlights(raw, lightSurface: false);
+
+        private static string ApplyKeywordHighlights(string raw, bool lightSurface)
+        {
+            if (string.IsNullOrEmpty(raw) || raw.IndexOf('<') >= 0) return raw ?? string.Empty;
+            string current = raw;
+            string qColor = ToneHex(HighlightTone.DangerQuest, lightSurface);
+            for (int q = 12; q >= 1; q--)
+            {
+                current = WrapOutsideRichTags(current, $"[Q{q}]", qColor);
+                current = WrapOutsideRichTags(current, $"Q{q}", qColor);
+            }
+            for (int i = 0; i < HighlightDictionary.Length; i++)
+                current = WrapOutsideRichTags(current, HighlightDictionary[i].phrase, ToneHex(HighlightDictionary[i].tone, lightSurface));
+            return current;
+        }
+
+        private static string WrapOutsideRichTags(string input, string term, string hexColor)
+        {
+            if (string.IsNullOrEmpty(input) || string.IsNullOrEmpty(term) || input.IndexOf(term, StringComparison.Ordinal) < 0)
+                return input;
+            var sb = new System.Text.StringBuilder(input.Length + 32);
+            bool inTag = false;
+            int colorDepth = 0;
+            int i = 0;
+            while (i < input.Length)
+            {
+                if (input[i] == '<')
+                {
+                    if (i + 7 <= input.Length && string.CompareOrdinal(input, i, "<color=", 0, 7) == 0)
+                        colorDepth++;
+                    else if (i + 8 <= input.Length && string.CompareOrdinal(input, i, "</color>", 0, 8) == 0)
+                        colorDepth = Mathf.Max(0, colorDepth - 1);
+                    inTag = true;
+                    sb.Append(input[i++]);
+                    continue;
+                }
+                if (input[i] == '>' && inTag)
+                {
+                    inTag = false;
+                    sb.Append(input[i++]);
+                    continue;
+                }
+                if (!inTag && colorDepth == 0 && i + term.Length <= input.Length && string.CompareOrdinal(input, i, term, 0, term.Length) == 0)
+                {
+                    bool prevOk = i == 0 || !char.IsLetterOrDigit(input[i - 1]);
+                    bool nextOk = i + term.Length == input.Length || !char.IsLetterOrDigit(input[i + term.Length]);
+                    if (prevOk && nextOk)
+                    {
+                        sb.Append("<b><color=").Append(hexColor).Append('>').Append(term).Append("</color></b>");
+                        i += term.Length;
+                        continue;
+                    }
+                }
+                sb.Append(input[i++]);
+            }
+            return sb.ToString();
+        }
     }
 }

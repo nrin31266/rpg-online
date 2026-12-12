@@ -352,7 +352,7 @@ namespace HuyenLo.Probes.UI
                         "• Trong bảng: Mũi tên chọn · 1 / Enter xác nhận · 2 quay lại · Esc đóng hết\n" +
                         "• Mở Menu nhanh: 1 (khi không mở bảng) · Khóa/đổi mục tiêu: Tab / Shift+Tab\n" +
                         "• Chọn chiêu: 3 / 4 / 5 · Dùng nhanh Máu / Linh lực / Ăn: 6 / 7 / R\n" +
-                        "• Phím nhanh: F/B Túi · C Thuộc tính · K Kỹ năng · Q NV · J Hành trình · M Bản đồ · H Chat · O Cài đặt · F12/` DEV\n" +
+                        "• Phím nhanh: F/B Túi · C Thuộc tính · K Kỹ năng · Q NV · J Hành trình · G Auto · M Bản đồ · H Chat · O Cài đặt · F12/` DEV\n" +
                         "• Auto chọn loài và nhặt đồ · Bản đồ xem toàn tuyến · Bản đồ nhỏ theo dõi vị trí");
                     break;
 

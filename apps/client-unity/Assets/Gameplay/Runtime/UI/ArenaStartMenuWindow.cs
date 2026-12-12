@@ -446,28 +446,14 @@ namespace HuyenLo.Probes.UI
             var enterRt = (RectTransform)enterBtn.transform;
             enterRt.anchorMin = enterRt.anchorMax = new Vector2(0.5f, 0f);
             enterRt.pivot = new Vector2(0.5f, 0f);
-            enterRt.anchoredPosition = new Vector2(0f, 46f);
+            enterRt.anchoredPosition = new Vector2(0f, 48f);
 
-            var selBottom = ArenaUiStyle.CreateRect("SelectBottomRow", selRt);
-            selBottom.anchorMin = selBottom.anchorMax = new Vector2(0.5f, 0f);
-            selBottom.pivot = new Vector2(0.5f, 0f);
-            selBottom.anchoredPosition = new Vector2(0f, 4f);
-            selBottom.sizeDelta = new Vector2(296f, 36f);
-            var shlg = selBottom.gameObject.AddComponent<HorizontalLayoutGroup>();
-            shlg.spacing = 10f;
-            shlg.childAlignment = TextAnchor.MiddleCenter;
-            shlg.childControlWidth = false;
-            shlg.childControlHeight = false;
-
-            ArenaUiStyle.CreateButton("RemakeCharBtn", selBottom, theme, "Sửa tạo hình", 142f, 34f, 13f, () =>
-            {
-                if (activeAccount != null) chosenHeadIndex = activeAccount.headIndex;
-                ShowMode(ScreenMode.CreateCharacter, clearError: true);
-                if (activeAccount != null && charNameField != null)
-                    charNameField.SetTextWithoutNotify(activeAccount.characterName ?? "");
-            });
-            ArenaUiStyle.CreateButton("SelectSwitchAccBtn", selBottom, theme, "Đổi tài khoản", 142f, 34f, 13f,
+            var exitSelectBtn = ArenaUiStyle.CreateButton("SelectExitBtn", selRt, theme, "Thoát", 296f, 36f, 13.5f,
                 () => ShowMode(ScreenMode.Landing, clearError: true));
+            var exitSelectRt = (RectTransform)exitSelectBtn.transform;
+            exitSelectRt.anchorMin = exitSelectRt.anchorMax = new Vector2(0.5f, 0f);
+            exitSelectRt.pivot = new Vector2(0.5f, 0f);
+            exitSelectRt.anchoredPosition = new Vector2(0f, 6f);
         }
 
         private char ValidateCredentialChar(string text, int charIndex, char addedChar)

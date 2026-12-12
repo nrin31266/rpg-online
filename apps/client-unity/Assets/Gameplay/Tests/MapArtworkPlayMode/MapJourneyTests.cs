@@ -570,6 +570,8 @@ namespace HuyenLo.MapArtwork.Tests
                 var execRt = GameObject.Find("ExecuteBtn").GetComponent<RectTransform>();
                 Assert.AreEqual(new Vector2(1f, 0f), autoRt.anchorMin);
                 Assert.Greater(autoRt.anchoredPosition.y, execRt.anchoredPosition.y);
+                Assert.That(autoRt.GetComponentInChildren<TMPro.TMP_Text>(true).text, Does.Contain("[G]"));
+                Assert.IsNotNull(GameObject.Find("QuestAccentBar"), "QuestTrackerCard must render animated QuestAccentBar");
 
                 // Popover must never offer the Boss ("arena-141") as a hunt option.
                 GameObject.Find("AutoHunt").GetComponent<UnityEngine.UI.Button>().onClick.Invoke();
@@ -1061,13 +1063,18 @@ namespace HuyenLo.MapArtwork.Tests
             Assert.IsTrue(economy.IsWithinNpcRange(NpcId.DiepLam), "Bow Lv8 before Q8 must spawn beside DiepLam");
             Accept("Q8", NpcId.DiepLam);
 
-            // Toast contrast backing must exist and use dark obsidian surface.
-            ui.ShowToast(true, "Kiểm tra nền thông báo tương phản cao.", ToastCategory.Quest);
+            // Toast contrast backing must exist and use dark obsidian surface + complete rich highlights.
+            ui.ClearToastQueue();
+            ui.ShowToast(true, "Bách Luyện trao Mảnh Trấn Ấn tại Vân Khê Thôn [Q11].", ToastCategory.Quest);
             yield return null;
             var backing = GameObject.Find("ToastBacking")?.GetComponent<UnityEngine.UI.Image>();
             Assert.IsNotNull(backing, "ToastBacking must be created behind ToastBanner text");
             Assert.Less(backing.color.r, 0.25f);
             Assert.Greater(backing.color.a, 0.8f);
+            var toastTmp = GameObject.Find("ToastBanner")?.GetComponentInChildren<TMPro.TMP_Text>(true);
+            Assert.IsNotNull(toastTmp);
+            Assert.That(toastTmp.text, Does.Contain("#FFE27A").And.Contain("#7EEB9E").And.Contain("#8CE2FF").And.Contain("#FF948A"),
+                "ToastBanner must apply full dark-surface keyword highlights");
         }
 
         [UnityTest]
@@ -1128,6 +1135,16 @@ namespace HuyenLo.MapArtwork.Tests
                 Assert.IsTrue(contBtn.activeInHierarchy);
                 Assert.IsTrue(contBtn.GetComponentInChildren<TMPro.TMP_Text>().text.Contains("testhuyen"));
                 contBtn.GetComponent<UnityEngine.UI.Button>().onClick.Invoke();
+                yield return null;
+                Assert.AreEqual(ArenaStartMenuWindow.ScreenMode.SelectCharacter, ui.StartMenuWindow.CurrentMode);
+                Assert.IsNull(GameObject.Find("RemakeCharBtn"), "RemakeCharBtn must be removed so hairstyle stays locked");
+                Assert.IsNull(GameObject.Find("SelectSwitchAccBtn"), "SelectSwitchAccBtn must be replaced by single Thoát button");
+                var exitSelectBtn = GameObject.Find("SelectExitBtn")?.GetComponent<UnityEngine.UI.Button>();
+                Assert.IsNotNull(exitSelectBtn, "SelectCharacter must expose SelectExitBtn ('Thoát')");
+                exitSelectBtn.onClick.Invoke();
+                yield return null;
+                Assert.AreEqual(ArenaStartMenuWindow.ScreenMode.Landing, ui.StartMenuWindow.CurrentMode);
+                GameObject.Find("ContinueBtn").GetComponent<UnityEngine.UI.Button>().onClick.Invoke();
                 yield return null;
                 Assert.AreEqual(ArenaStartMenuWindow.ScreenMode.SelectCharacter, ui.StartMenuWindow.CurrentMode);
                 GameObject.Find("EnterWorldBtn").GetComponent<UnityEngine.UI.Button>().onClick.Invoke();

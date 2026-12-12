@@ -278,7 +278,9 @@ namespace HuyenLo.Probes.Simulation
                 "Q6" => contextNpc == NpcId.DiepLam
                     ? "Con đã biết để dành đường lùi cho mũi tên tiếp theo. Giờ hãy về nhờ Bách Luyện chỉ cách dẫn linh lực qua trang bị."
                     : "Con đã biết chờ đến lúc đối phương chùng chân mới áp sát. Về lò rèn đi, Bách Luyện còn một bài học cho con.",
-                "Q7" => "Nhẫn giữ khí, thuốc giữ người. Mang cả hai đến gặp Diệp Lam. Cô ấy vừa gửi tin về những thân trúc gãy trong rừng.",
+                "Q7" => (combat != null && combat.PlayerClass == 1) || machine.SelectedClassId == 1
+                    ? "Nhẫn giữ khí, thuốc giữ người. Mang cả hai đến gặp Phong Du ở Thanh Trúc Viện. Đệ tử vừa gửi tin về những thân trúc gãy trong rừng."
+                    : "Nhẫn giữ khí, thuốc giữ người. Mang cả hai đến gặp Diệp Lam ở Thanh Trúc Viện. Cô ấy vừa gửi tin về những thân trúc gãy trong rừng.",
                 "Q8" => "Bụi đá đỏ trong vết nứt này từ đâu tới? Đổi giáp và binh khí, học chiêu đánh nhiều mục tiêu rồi hỏi Hạo Vũ về con đường qua nhai.",
                 "Q9" => "Nhớ lại lúc con để lộ sơ hở trên đài. Ra khỏi thôn, chỉ một bước chân ấy cũng có thể quyết định cả trận.",
                 "Q10" => "Ghép hai nửa bản đồ lại xem. Đường hầm dẫn thẳng đến nơi phong ấn Cự Thú! Mau báo cho Bách Luyện.",
@@ -286,6 +288,14 @@ namespace HuyenLo.Probes.Simulation
                 "Q12" => "Sáng nay ta lại nghe tiếng chim ngoài bến. Lâu lắm rồi Vân Khê mới có một buổi sáng yên tĩnh như thế. Về nhà thôi, con.",
                 _ => option.Label
             };
+        }
+
+        public QuestState GetPriorityQuestState()
+        {
+            ResolveDependencies();
+            int level = combat != null ? combat.PlayerLevel : 1;
+            FindPriorityQuest(level, out var state);
+            return state;
         }
 
         public string GetHudTrackerBody()
@@ -309,21 +319,21 @@ namespace HuyenLo.Probes.Simulation
                     }
                 }
                 if (lockedNext != null)
-                    return $"Tiếp theo · {lockedNext.title}\n> Cần Lv.{lockedNext.requiredLevel} (hiện Lv.{level})";
-                return "Vân Khê đã bình yên\n> Tự do luyện cấp & săn Boss";
+                    return $"Tiếp theo · <color=#FFE27A>{lockedNext.title}</color>\n> Cần <color=#8CE2FF>Lv.{lockedNext.requiredLevel}</color> (hiện Lv.{level})";
+                return "<color=#7EEB9E>Vân Khê đã bình yên</color>\n> Tự do luyện cấp & săn <color=#FF948A>Thủ lĩnh</color>";
             }
 
-            string optTag = focus.isOptional ? "<color=#A9C7D8>[Phụ]</color> " : string.Empty;
+            string optTag = focus.isOptional ? "<color=#8CE2FF>[Phụ]</color> " : string.Empty;
             if (focusState == QuestState.ReadyToTurnIn)
             {
                 string turnInNpc = NpcDisplayName(QuestDefinition.ResolveNpcId(focus.turnInNpcId, effectiveClass));
-                return $"{optTag}<color=#F6D57A>{focus.title}</color> <color=#76F2A2>(Xong)</color>\n<color=#76F2A2>> Trả NV:</color> <color=#FFE89E>{turnInNpc}</color>";
+                return $"{optTag}<b><color=#FFE27A>{focus.title}</color></b> <color=#7EEB9E>(Xong)</color>\n<color=#7EEB9E>> Trả NV:</color> <b><color=#FFE27A>{turnInNpc}</color></b>";
             }
 
             if (focusState == QuestState.Available)
             {
                 string giverNpc = NpcDisplayName(QuestDefinition.ResolveNpcId(focus.giverNpcId, effectiveClass));
-                return $"<color=#8AD8FF>Nhận NV:</color> {optTag}<color=#F6D57A>{focus.title}</color>\n<color=#8AD8FF>> Gặp</color> <color=#FFE89E>{giverNpc}</color>";
+                return $"<color=#8CE2FF>Nhận NV:</color> {optTag}<b><color=#FFE27A>{focus.title}</color></b>\n<color=#8CE2FF>> Gặp</color> <b><color=#FFE27A>{giverNpc}</color></b>";
             }
 
             int stepIdx = machine.GetActiveStepIndex(focus.id);
@@ -335,19 +345,23 @@ namespace HuyenLo.Probes.Simulation
                 if (step.requiresIntroSkill)
                 {
                     string skill = effectiveClass == 1 ? "Thanh Phong Trảm" : "Linh Vũ Tiễn";
-                    string target = step.targetId == "arena-0" ? "Bù Nhìn · Thanh Trúc Viện" : "Sương Lang · Sương Hoa Nguyên";
-                    return $"<color=#F6D57A>{skill} · {prog}/{req}</color>\nKết liễu {target}";
+                    string target = step.targetId == "arena-0"
+                        ? "<color=#FF948A>Bù Nhìn</color> · <color=#8CE2FF>Thanh Trúc Viện</color>"
+                        : "<color=#FF948A>Sương Lang</color> · <color=#8CE2FF>Sương Hoa Nguyên</color>";
+                    return $"<b><color=#FFE27A>{skill}</color></b> <color=#FFB86B>({prog}/{req})</color>\n> Hạ {target}";
                 }
                 if (focus.id == "Q11" && step.objectiveKind == QuestObjectiveKind.Interact)
                 {
                     var seal = NextSeal();
-                    return $"<color=#F6D57A>Đặt Trấn Ấn · {stepIdx - 3}/3</color>\n{seal.summary}";
+                    string highlightedSeal = HuyenLo.Probes.UI.ArenaUiStyle.HighlightForDarkPanel(seal.summary);
+                    return $"<b><color=#FFE27A>Đặt Trấn Ấn</color></b> <color=#FFB86B>({stepIdx - 3}/3)</color>\n{highlightedSeal}";
                 }
-                string countColor = prog >= req ? "#76F2A2" : "#FFD66E";
-                return $"{optTag}<color=#F6D57A>{focus.title}</color>\n• {step.summary} <color={countColor}>({prog}/{req})</color>";
+                string countColor = prog >= req ? "#7EEB9E" : "#FFB86B";
+                string highlightedSummary = HuyenLo.Probes.UI.ArenaUiStyle.HighlightForDarkPanel(step.summary);
+                return $"{optTag}<b><color=#FFE27A>{focus.title}</color></b>\n• {highlightedSummary} <b><color={countColor}>({prog}/{req})</color></b>";
             }
 
-            return $"{optTag}<color=#F6D57A>{focus.title}</color>\n<color=#A9C7D8>> Xem chi tiết [Q]</color>";
+            return $"{optTag}<b><color=#FFE27A>{focus.title}</color></b>\n<color=#8CE2FF>> Xem chi tiết [Q]</color>";
         }
 
         private static readonly string[] Journey =

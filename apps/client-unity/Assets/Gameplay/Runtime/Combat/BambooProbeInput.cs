@@ -232,6 +232,14 @@ namespace HuyenLo.Probes
                     motor.ClearInput(); StopAutoAttack(); if (!Hunting) combat?.CancelPending();
                     return;
                 }
+                if (kb.gKey.wasPressedThisFrame)
+                {
+                    if (Hunting) StopHunt();
+                    else uiRouter.OpenUtility(UI.UtilityPopoverKind.Hunt);
+                    uiRouter.MarkGameplayInputConsumed();
+                    motor.ClearInput(); StopAutoAttack(); if (!Hunting) combat?.CancelPending();
+                    return;
+                }
             }
 
             if (!focused || hadBlockingModal || (uiRouter != null && (uiRouter.HasBlockingModal || uiRouter.ConsumedGameplayInputThisFrame)))
