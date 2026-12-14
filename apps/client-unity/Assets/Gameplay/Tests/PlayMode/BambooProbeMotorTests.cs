@@ -89,6 +89,71 @@ namespace HuyenLo.ProbeTests
         }
 
         [Test]
+        public void NetworkDropThroughOnlyIgnoresTheRequestingActor()
+        {
+            Floor();
+            var deck = Floor(2, true);
+            var first = Actor(new Vector2(-1, 2.05f));
+            var second = Actor(new Vector2(1, 2.05f));
+            first.BindNetworkSurfaces(new Collider2D[] { deck });
+            Tick(10);
+            first.RequestDrop();
+            Tick(2);
+            var correction = first.CaptureMotor();
+            Assert.That(correction.dropping, Is.EqualTo(1));
+            first.RestoreMotor(correction);
+            Tick(40);
+            Assert.That(first.Position.y, Is.EqualTo(0).Within(.03f));
+            Assert.That(second.Position.y, Is.EqualTo(2).Within(.03f));
+            Assert.IsFalse(Physics2D.GetIgnoreCollision(first.GetComponent<BoxCollider2D>(), deck));
+        }
+
+        [Test]
+        public void ReplayingFromMidJumpPreservesSecondBeat()
+        {
+            var floor = Floor();
+            var actor = Actor(new Vector2(0, .05f));
+            actor.BindNetworkSurfaces(new Collider2D[] { floor });
+            Tick(10);
+            Intent(actor, press: true, held: true, move: 1);
+            Tick(6);
+            var correction = actor.CaptureMotor();
+            Tick(18);
+            var expected = actor.Position;
+            Assert.That(actor.AirJumpCount, Is.EqualTo(1));
+            actor.RestoreMotor(correction);
+            Intent(actor, held: true, move: 1);
+            Tick(18);
+            Assert.That(Vector2.Distance(expected, actor.Position), Is.LessThan(.01f));
+        }
+
+        [Test]
+        public void ReplayingWaterSinkKeepsOtherActorOnSurface()
+        {
+            Floor(-.5f);
+            var water = Object("Water", new Vector2(0, -.22f));
+            var trigger = water.AddComponent<BoxCollider2D>();
+            trigger.size = new Vector2(12, .44f);
+            trigger.isTrigger = true;
+            var surface = water.AddComponent<BambooProbeSurface>();
+            typeof(BambooProbeSurface).GetField("water", System.Reflection.BindingFlags.NonPublic |
+                System.Reflection.BindingFlags.Instance).SetValue(surface, true);
+            var a = Actor(new Vector2(-1, .15f));
+            var b = Actor(new Vector2(1, .15f));
+            a.BindNetworkSurfaces(new Collider2D[] { trigger });
+            Tick(8);
+            Intent(a, sink: true);
+            Intent(b, move: 1);
+            Tick(2);
+            var correction = a.CaptureMotor();
+            Assert.IsTrue(correction.submerged);
+            a.RestoreMotor(correction);
+            Tick(15);
+            Assert.IsTrue(a.Submerged);
+            Assert.IsTrue(b.OnWaterSurface);
+        }
+
+        [Test]
         public void TapHoldAndMidAirSecondBeatScaleSmoothlyWithNoAutoRejump()
         {
             Floor();

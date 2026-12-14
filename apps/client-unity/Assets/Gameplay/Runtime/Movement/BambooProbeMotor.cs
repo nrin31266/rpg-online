@@ -133,12 +133,80 @@ namespace HuyenLo.Probes
             Facing = facing;
         }
 
+        // Surface indices are local to the same exported map revision on both peers.
+        Collider2D[] surfaces;
+        Collider2D dropping;
+        float dropUntil;
+        bool dropRequested;
+        public void RequestDrop() => dropRequested = true;
+        public void BindNetworkSurfaces(Collider2D[] mapSurfaces) => surfaces = mapSurfaces;
+
+        public struct MotorState
+        {
+            public Vector2 position, velocity;
+            public int facing, airJumps, support, sunk, ignored, dropping;
+            public float coyoteAge, bufferRemaining, idle, dropRemaining;
+            public bool grounded, water, submerged, jumping, heldFromStart;
+        }
+
+        int Index(Collider2D surface) => surface ? System.Array.IndexOf(surfaces, surface) + 1 : 0;
+        Collider2D Surface(int index) => index > 0 && index <= surfaces.Length ? surfaces[index - 1] : null;
+
+        public MotorState CaptureMotor() => new MotorState {
+            position = Position, velocity = Velocity, facing = Facing, grounded = Grounded,
+            water = OnWaterSurface, submerged = Submerged, jumping = jumpActive,
+            airJumps = airJumpsUsed, heldFromStart = heldFromStart,
+            coyoteAge = Mathf.Min(1f, clock - lastSupportTime), bufferRemaining = Mathf.Max(-1f, bufferedUntil - clock),
+            support = Index(support), sunk = Index(sunkWaterZone), idle = waterIdleTime,
+            ignored = ignoredWater.Count == 0 ? 0 : Index(ignoredWater[0]),
+            dropping = Index(dropping), dropRemaining = Mathf.Max(0, dropUntil - clock)
+        };
+
+        public void RestoreMotor(MotorState state)
+        {
+            RestoreWater();
+            ClearInput();
+            body.position = state.position;
+            body.linearVelocity = state.velocity;
+            Facing = state.facing;
+            Grounded = state.grounded;
+            Submerged = state.submerged;
+            OnWaterSurface = state.water;
+            jumpActive = state.jumping;
+            heldFromStart = state.heldFromStart;
+            airJumpsUsed = state.airJumps;
+            clock = 0;
+            lastSupportTime = -state.coyoteAge;
+            bufferedUntil = state.bufferRemaining;
+            waterIdleTime = state.idle;
+            support = Surface(state.support);
+            sunkWaterZone = Surface(state.sunk);
+            dropping = Surface(state.dropping);
+            dropUntil = state.dropRemaining;
+            if (dropping) Physics2D.IgnoreCollision(feet, dropping);
+            var water = Surface(state.ignored);
+            if (water)
+            {
+                ignoredWater.Add(water);
+                Physics2D.IgnoreCollision(feet, water);
+            }
+        }
+
+        void EndDrop()
+        {
+            if (dropping) Physics2D.IgnoreCollision(feet, dropping, false);
+            dropping = null;
+            dropRequested = false;
+        }
+
         private void FixedUpdate() => Step(Time.fixedDeltaTime);
 
         // Same fixed-tick entry used by the isolated Physics2D regression fixture.
         public void Step(float deltaTime)
         {
             clock += deltaTime;
+            if (dropping && (clock >= dropUntil || feet.bounds.max.y < dropping.bounds.min.y))
+                EndDrop();
             for (int i = ignoredWater.Count - 1; i >= 0; i--)
             {
                 var water = ignoredWater[i];
@@ -166,7 +234,7 @@ namespace HuyenLo.Probes
             for (int i = 0; i < count; i++)
             {
                 var other = contacts[i].collider == feet ? contacts[i].otherCollider : contacts[i].collider;
-                if (ignoredWater.Contains(other) || other.isTrigger) continue;
+                if (other == dropping || ignoredWater.Contains(other) || other.isTrigger) continue;
                 // One-way pass-through contacts can point up while the feet are still below the top.
                 if (velocity.y <= .1f && contacts[i].normal.y > .5f &&
                     contacts[i].point.y <= feet.bounds.min.y + .04f)
@@ -216,6 +284,18 @@ namespace HuyenLo.Probes
                     heldFromStart = false;
                 }
             }
+            // Ignore only this pair. Another actor may still stand on the same effector.
+            if (dropRequested && Grounded && !OnWaterSurface && IsOneWay(support) && !dropping)
+            {
+                dropping = support;
+                Physics2D.IgnoreCollision(feet, dropping);
+                dropUntil = clock + .22f;
+                Grounded = false;
+                support = null;
+                lastSupportTime = bufferedUntil = float.NegativeInfinity;
+                velocity.y = -3.2f;
+            }
+            dropRequested = false;
             bool acting=combat!=null && combat.PlayerActing;
             if(acting){Facing=combat.ActionFacing;pressed=false;bufferedUntil=float.NegativeInfinity;}
             else if (axis != 0) Facing = axis > 0 ? 1 : -1;
@@ -338,6 +418,7 @@ namespace HuyenLo.Probes
 
         private void RestoreWater()
         {
+            EndDrop();
             foreach (var water in ignoredWater) if (water != null) Physics2D.IgnoreCollision(feet, water, false);
             ignoredWater.Clear();
             sunkWaterZone = null;
