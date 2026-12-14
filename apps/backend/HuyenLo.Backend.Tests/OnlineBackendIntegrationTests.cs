@@ -67,6 +67,43 @@ public sealed class OnlineBackendIntegrationTests : IClassFixture<WebApplication
     }
 
     [Fact]
+    public async Task CombatDeathAtomicReplayAndStaleRecipient()
+    {
+        var (a, ca) = await RegisterAndCreateCharacterAsync("coa");
+        var (b, cb) = await RegisterAndCreateCharacterAsync("cob");
+        var x = await ClaimOnlineSessionAsync(a.AccessToken, ca.CharacterId);
+        var y = await ClaimOnlineSessionAsync(b.AccessToken, cb.CharacterId);
+        CombatGrant Grant(CharacterAggregateDto p) => new(p.Character.Id, p.SessionGeneration,
+            p.Character.Revision, 1, 2, 4, 5, 0, 0, 0, 0, "", 0, 0);
+        var until = DateTimeOffset.UtcNow.ToUnixTimeSeconds() + 8;
+        var batch = new CombatDeath(Guid.NewGuid(), "srv-test-1", "mock_suonghoa", "test", false,
+            [Grant(x), Grant(y)], [new CombatDrop(Guid.NewGuid(), ca.CharacterId, "{}", until, until + 52)]);
+        async Task<HttpStatusCode> Send(CombatDeath death)
+        {
+            using var msg = InternalPost("/internal/v1/combat/death-commit", death);
+            using var resp = await client.SendAsync(msg);
+            return resp.StatusCode;
+        }
+        Assert.Equal(HttpStatusCode.Conflict, await Send(batch with {
+            Grants = [Grant(x), Grant(y) with { SessionGeneration = 999 }] }));
+        Assert.All(await Task.WhenAll(Send(batch), Send(batch)), c => Assert.Equal(HttpStatusCode.OK, c));
+        Assert.Equal(HttpStatusCode.Conflict, await Send(batch with { MobId = "other" }));
+        Assert.Equal(HttpStatusCode.Conflict, await Send(batch with { DeathId = Guid.NewGuid() }));
+        foreach (var (state, auth) in new[] { (x, a), (y, b) })
+        {
+            using var rel = InternalPost("/internal/v1/leases/release", new ReleaseLeaseRequest(
+                state.Character.Id, state.SessionGeneration, "srv-test-1", null));
+            (await client.SendAsync(rel)).EnsureSuccessStatusCode();
+            var after = await ClaimOnlineSessionAsync(auth.AccessToken, state.Character.Id);
+            Assert.Equal(state.Character.Revision + 1, after.Character.Revision);
+            Assert.Equal(state.Character.Gold + 4, after.Character.Gold);
+            Assert.Equal(2, after.Character.Exp);
+            Assert.Equal(5, after.Character.Journey);
+        }
+        Assert.Equal(HttpStatusCode.OK, await Send(batch));
+    }
+
+    [Fact]
     public async Task HealthAndDemoSeedLoginWork()
     {
         var health = await client.GetAsync("/health");
