@@ -21,7 +21,18 @@ namespace HuyenLo.Probes.Online
             }
         }
 
-        public static bool ForceOfflineCli => HasArg("--offline");
+        public static bool ForceOfflineCli => IsOfflineRequested(Environment.GetCommandLineArgs());
+
+        public static bool IsOfflineRequested(string[] args) =>
+            Array.Exists(args, arg => string.Equals(arg, "-offline", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(arg, "--offline", StringComparison.OrdinalIgnoreCase));
+
+        public static bool IsValidApiUrl(string url) =>
+            Uri.TryCreate(url, UriKind.Absolute, out var uri) &&
+            (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps) &&
+            !string.IsNullOrEmpty(uri.Host) && uri.Port > 0 && string.IsNullOrEmpty(uri.UserInfo) &&
+            string.IsNullOrEmpty(uri.Query) && string.IsNullOrEmpty(uri.Fragment);
+
         public static bool ForceOnlineCli => HasArg("--online");
 
         public static string ApiBaseUrl =>

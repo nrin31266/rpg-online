@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using HuyenLo.Probes.Economy;
+using HuyenLo.Probes.Online;
 using HuyenLo.Probes.Presentation;
 using HuyenLo.Probes.Profile;
 using HuyenLo.Probes.Simulation;
@@ -258,11 +259,14 @@ namespace HuyenLo.Probes.UI
             var type = ctrl.GetType();
             var activeProp = type.GetProperty("ActiveController",
                 System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
-            if (activeProp != null && activeProp.GetValue(null) != null)
-                return true;
+            // With domain reload disabled the previous controller can outlive its completed run.
+            // Several hidden runners can also share a name, so inspect the active one.
+            var active = activeProp?.GetValue(null) as Component;
+            if (active == null) return false;
             var runnerField = type.GetField("m_Runner",
                 System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
-            return runnerField != null && runnerField.GetValue(ctrl) != null;
+            var testRunner = runnerField?.GetValue(active);
+            return testRunner?.GetType().GetProperty("IsTestRunning")?.GetValue(testRunner) is true;
         }
 
         public void OpenStartMenu(bool forceLanding = false)
@@ -305,7 +309,8 @@ namespace HuyenLo.Probes.UI
 
         private void SyncActiveAccountProgress()
         {
-            if (string.IsNullOrEmpty(ActiveAccountUsername) || combat == null) return;
+            if (IsStartMenuOpen || OnlineRuntimeRegistry.ActiveSession.isOnlineMode ||
+                string.IsNullOrEmpty(ActiveAccountUsername) || combat == null) return;
             var zm = ZoneManager;
             string zoneName = zm != null ? zm.CurrentZoneName : "Vân Khê Thôn";
             if (string.Equals(lastSyncedUsername, ActiveAccountUsername, StringComparison.Ordinal) &&

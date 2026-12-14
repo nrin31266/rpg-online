@@ -11,7 +11,7 @@ Hướng dẫn cài phần mềm, clone dự án và kết nối công cụ. Sau
 | Unity Hub + Editor 6000.5.9f1 | Client và Dedicated trong cùng project | [Unity archive](https://unity.com/releases/editor/archive); mở bằng version trong `ProjectVersion.txt` |
 | Editor C# | Sửa script | Dùng IDE đang có; VS Code + C# hoặc Rider/Visual Studio theo quyền sử dụng của thành viên |
 
-Art dùng Aseprite/Krita hoặc Pixelorama theo [bảng công cụ](tooling-and-assets.md#bo-cong-cu). Coding agent và PixelLab không bắt buộc để clone, đọc docs hoặc chạy kiểm tra repo. Chưa cần Java/PostgreSQL/Docker để kiểm nền Unity; phiên bản backend sẽ được pin khi có source backend.
+Art dùng Aseprite/Krita hoặc Pixelorama theo [bảng công cụ](tooling-and-assets.md#bo-cong-cu). Coding agent và PixelLab không bắt buộc để clone, đọc docs hoặc chạy kiểm tra repo. Kiểm tra Unity Offline không cần backend. Để thử Start Menu Online, dùng API .NET 8 và PostgreSQL 16 theo hướng dẫn bên dưới.
 
 Trong Unity Hub chỉ cài module theo build target thực làm. Linux Standalone và Dedicated Server cần tại gate mạng; Windows build do máy/CI có module phù hợp tạo. Không cài Android/WebGL hoặc toolchain ngoài target này chỉ vì template có sẵn.
 
@@ -32,6 +32,16 @@ Chạy lại an toàn; gặp cấu hình/đường dẫn đã tồn tại khác 
 `--check` chỉ đọc: kiểm Git/LFS/Python, hooks, Claude link, skills và Unity Editor đúng vị trí dự kiến. Nếu Editor ở nơi khác, truyền `--unity-editor /duong/dan/Unity` (Windows: `Unity.exe`) hoặc đặt `UNITY_EDITOR_PATH`. Việc tìm thấy executable không chứng minh import/build thành công.
 
 Mở Unity Hub → Add project from disk → chọn `apps/client-unity`. Đợi restore packages/import, đọc Console. Mở `Assets/Scenes/SampleScene.unity`: đây là scene template, chưa có player/combat production. Kiểm **Asset Serialization = Force Text**, **Version Control = Visible Meta Files**; settings đã được commit.
+
+## Chạy Start Menu Online và Offline
+
+1. Để thử Online trên máy phát triển, chạy `make up` từ thư mục gốc với Docker Compose. PostgreSQL mặc định dùng `127.0.0.1:5433` từ máy phát triển và `postgres:5432` trong mạng Docker. Kiểm tra `http://127.0.0.1:5080/health` trả về `database` bằng `ok`.
+2. Mở `Assets/Gameplay/Scenes/CombatArena.unity` và bấm **Play**. Chọn **Đổi sang Online** nếu lần trước đã dùng Offline. Đăng ký hoặc đăng nhập, tạo nhân vật và chọn một trong ba kiểu tóc. Dùng **Trước**, **Sau** hoặc phím trái/phải để chuyển nhân vật. Kiểu tóc được giữ theo từng nhân vật.
+3. Bấm **Vào game** tại màn chọn để xin vé 60 giây. Khi chưa có máy chủ trò chơi xác nhận, menu giữ nguyên màn chọn. Để chơi cục bộ, chọn **Đổi sang Offline**. Dùng `-offline` hoặc `--offline` để ép chạy Offline, `--online` để ép chạy Online.
+
+**LAN/WAN.** Client ưu tiên `--api-url`, tiếp theo là biến môi trường `HUYENLO_API_URL`, mặc định là `http://127.0.0.1:5080`. Với Editor, đặt biến môi trường trước khi mở Unity. Khi dùng máy khác, trỏ đến API HTTPS và cấu hình `HUYENLO_PUBLIC_GAME_HOST` cùng `HUYENLO_PUBLIC_GAME_PORT` ở [Docker Compose](../../infra/docker/docker-compose.yml) để vé trả về địa chỉ máy chủ trò chơi mà client truy cập được.
+
+Ca PlayMode `OnlineStartMenuTests.RegisterCreateSelectAndRequestTicketWithoutAssumingAdmission` tạo tài khoản thật. Chỉ chọn chạy riêng ca này khi API mặc định dùng DB thử nghiệm tách biệt. Ca này dùng bridge thử nghiệm để kiểm tra dữ liệu bàn giao và vẫn giữ màn chọn sau khi bắt đầu kết nối.
 
 ## Git LFS và làm việc trên hai hệ điều hành
 

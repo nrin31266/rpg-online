@@ -15,7 +15,7 @@ help: ## In danh sách lệnh tắt (mặc định khi chỉ gõ `make`)
 	@grep -E '^[a-zA-Z0-9_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  make %-12s %s\n", $$1, $$2}'
 	@echo ""
 
-up: ## Bật PostgreSQL 16 + HuyenLo.Backend (Docker, cổng 5432 & 5080)
+up: ## Bật PostgreSQL 16 + HuyenLo.Backend (Docker, cổng 5433 & 5080)
 	$(COMPOSE) --profile full up -d --build
 	@for i in $$(seq 1 30); do \
 		if curl -fsS "$(API_URL)/health" >/dev/null 2>&1; then \
@@ -27,7 +27,7 @@ up: ## Bật PostgreSQL 16 + HuyenLo.Backend (Docker, cổng 5432 & 5080)
 	echo "ERROR: Backend khong phan hoi tai $(API_URL)/health sau 30s"; \
 	exit 1
 
-up-db: ## Chỉ bật container PostgreSQL 16 (cổng 5432)
+up-db: ## Chỉ bật container PostgreSQL 16 (cổng 5433)
 	$(COMPOSE) up -d postgres
 	@for i in $$(seq 1 30); do \
 		if docker exec $(PG_CONTAINER) pg_isready -h 127.0.0.1 -U huyenlo -d huyenlo >/dev/null 2>&1; then \

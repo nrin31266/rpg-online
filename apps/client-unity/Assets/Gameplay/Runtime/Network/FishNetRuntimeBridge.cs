@@ -1,5 +1,5 @@
-using System;
 using FishNet.Managing;
+using FishNet.Transporting;
 using HuyenLo.Probes.Online;
 using UnityEngine;
 
@@ -27,23 +27,31 @@ namespace HuyenLo.Probes.Network
             OnlineRuntimeRegistry.UnregisterBridge(this);
         }
 
-        public void ConnectWithTicket(OnlineTicketResponse ticket, OnlineCharacterSummary character, Action onJoined, Action<string> onError)
+        public bool IsConnectionActive => networkManager != null &&
+            networkManager.TransportManager.Transport.GetConnectionState(false) != LocalConnectionState.Stopped;
+
+        public bool TryStartConnection(OnlineTicketResponse ticket, OnlineCharacterSummary character, out string error)
         {
             if (networkManager == null) networkManager = FindAnyObjectByType<NetworkManager>();
             if (networkManager == null)
             {
-                onError?.Invoke("Chưa có NetworkManager trong cảnh — hãy chạy Offline hoặc gắn FishNet NetworkManager (ONL-03).");
-                return;
+                error = "Đã nhận vé. Chưa có kết nối tới máy chủ trò chơi.";
+                return false;
             }
-            string host = !string.IsNullOrEmpty(ticket?.gameServerHost) ? ticket.gameServerHost : OnlineConfig.GameServerHost;
-            ushort port = ticket != null && ticket.gameServerPort > 0 ? (ushort)ticket.gameServerPort : OnlineConfig.GameServerPort;
-            networkManager.ClientManager.StartConnection(host, port);
-            onJoined?.Invoke();
+
+            if (IsConnectionActive || !networkManager.ClientManager.StartConnection(ticket.gameServerHost, (ushort)ticket.gameServerPort))
+            {
+                error = "Không thể bắt đầu kết nối. Vui lòng thử lại.";
+                return false;
+            }
+
+            error = null;
+            return true;
         }
 
         public void Disconnect()
         {
-            if (networkManager != null && networkManager.IsClientStarted)
+            if (IsConnectionActive)
                 networkManager.ClientManager.StopConnection();
         }
     }

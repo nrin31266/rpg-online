@@ -17,7 +17,7 @@ bool cliOneShot = cliMigrateOnly || cliSeedOnly || adminCreateIdx >= 0;
 var builder = WebApplication.CreateBuilder(args);
 
 string connString = builder.Configuration.GetConnectionString("Postgres")
-    ?? "Host=127.0.0.1;Port=5432;Database=huyenlo;Username=huyenlo;Password=huyenlo_dev";
+    ?? "Host=127.0.0.1;Port=5433;Database=huyenlo;Username=huyenlo;Password=huyenlo_dev";
 
 var jwtService = new JwtTokenService(builder.Configuration);
 
