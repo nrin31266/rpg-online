@@ -34,7 +34,11 @@ class Link(asyncio.DatagramProtocol):
         if self.random.random() < self.loss:
             self.dropped += 1
         elif target:
-            asyncio.get_running_loop().call_later(self.delay, self.transport.sendto, data, target)
+            asyncio.get_running_loop().call_later(self.delay, self.deliver, data, target)
+
+    def deliver(self, data, target):
+        if not self.transport.is_closing():
+            self.transport.sendto(data, target)
 
 
 class Player:

@@ -90,6 +90,18 @@ HL_TEST_API_PORT=15080 python3 tools/check_online_players.py "$HUYENLO_BUILD_DIR
 
 Thêm `--headless` để tắt đồ họa. Với `--network`, proxy đặt trễ hai chiều tổng cộng 50, 100 và 200 ms, kèm tỷ lệ bỏ gói mỗi chiều 0%, 2% và 5%. Kiểm tra tiến độ di chuyển và sai lệch tọa độ giữa hai máy khi đứng yên. Đây là mô phỏng có kiểm soát trên một máy. Đánh giá cảm giác điều khiển và hình ảnh cần chạy thêm bản có đồ họa.
 
+## ONL-05 — Kiểm tra chiến đấu chung
+
+Build lại cả Dedicated và Client cùng revision. Khởi động Backend để áp dụng migration V002 trước khi chạy Dedicated. Dùng hai nhân vật mới, qua cổng đông Vân Khê Thôn tới Sương Hoa Nguyên, chọn cùng một Nấm Yêu bằng chuột hoặc F. Đứng gần quái rồi giữ A hoặc nhấn 1. Phím 1–3 dùng các chiêu đã học của phái. Kiểm tra thanh HP mục tiêu, hồi chiêu, MP và thưởng trên từng cửa sổ.
+
+- H bật hoặc dừng Thiên Biến Lệnh. Chọn loài, bật ưu tiên Linh Biến hoặc tắt để bỏ qua. Di chuyển tay để ngừng săn. M hiện tổng số đang sống trên map. Boss và Bù Nhìn chỉ nhận đòn thủ công.
+- Dùng nhân vật thử đã học chiêu Kiếm và Cung để kiểm tra sát thương lan, Bỏng, Đóng Băng và Làm Chậm Boss. Nhân vật mới chỉ có đòn cơ bản. Chọn tài khoản thử riêng vì nhân vật gục vẫn giữ HP bằng 0 khi đăng nhập lại. Luồng hồi sinh thuộc ONL-09.
+- Với bộ dịch vụ loopback riêng, khởi động Dedicated mới, dùng Client QA như ONL-04. Chừa bãi quái đầu tiên cho bài kiểm tra. Chọn thư mục log chưa tồn tại. Lệnh sau kiểm tra hai người cùng đánh, người thứ ba vào muộn, hồi sinh và từ chối lệnh thuộc đời quái cũ.
+
+```bash
+HL_TEST_API_PORT=15080 python3 tools/check_online_combat.py "$HUYENLO_BUILD_DIR/Client/HuyenLo.x86_64" /tmp/hl-combat --game-port 17770 --headless --network
+```
+
 ## Git LFS và làm việc trên hai hệ điều hành
 
 `.gitattributes` đưa artwork/media nhị phân vào LFS; scene, prefab, C#, `.asset` và `.meta` vẫn là text trong Git. LFS filters được bootstrap cài cục bộ, pre-push upload LFS object trước Git refs; pre-commit vẫn kiểm staged files/size.
