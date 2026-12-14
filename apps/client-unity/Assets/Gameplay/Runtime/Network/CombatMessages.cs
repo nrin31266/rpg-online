@@ -1,0 +1,59 @@
+using FishNet.Broadcast;
+using UnityEngine;
+
+namespace HuyenLo.Probes.Network
+{
+    // Slots index the exported scene. Life changes on respawn or a boss reset.
+    public struct SelectFocusIntent : IBroadcast { public int epoch, slot, life; }
+    public struct CastSkillIntent : IBroadcast { public int epoch, slot, life, skill; }
+    public struct AutoHuntStepIntent : IBroadcast
+    {
+        public int epoch, skill, species;
+        public bool priority;
+    }
+
+    public struct MobSample
+    {
+        public int slot, life, hp, maxHp;
+        public Vector2 position;
+        public uint target;
+        public byte state, effects;
+        public bool left, linh, ranged;
+    }
+
+    public struct MobDeltaSnapshot : IBroadcast
+    {
+        public int epoch;
+        public uint tick;
+        public MobSample[] mobs;
+    }
+
+    public struct CombatOwner : IBroadcast
+    {
+        public int epoch, hp, maxHp, mp, maxMp, level, exp, skills, focus, journey;
+        public long gold;
+    }
+
+    public struct CastEvent : IBroadcast
+    {
+        public int epoch, skill, slot, life;
+        public uint spawn;
+        public float hitDelay;
+        public Vector2 from, aim;
+    }
+
+    public struct BossPatternEvent : IBroadcast
+    {
+        public int epoch, slot, life, pattern, facing;
+        public Vector2 origin, rock0, rock1, rock2;
+        public float remaining;
+    }
+
+    public struct DamagePopupRpc : IBroadcast
+    {
+        public int epoch, slot, life, amount;
+        public uint player;
+        public Vector2 position;
+        public bool critical;
+    }
+}

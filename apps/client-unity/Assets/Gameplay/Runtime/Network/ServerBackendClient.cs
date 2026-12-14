@@ -40,10 +40,10 @@ namespace HuyenLo.Probes.Network
         }
         // Response fields populated by JsonUtility.
 #pragma warning disable CS0649
-        [Serializable] internal sealed class Core { public long id; public string name; public int headIndex, level, classId, classChosenLevel, outfitId; }
-        [Serializable] internal sealed class Attributes { public int str, vit, intl, agi; }
+        [Serializable] internal sealed class Core { public long id, revision, gold; public int exp, journey; public string name; public int headIndex, level, classId, classChosenLevel, outfitId; }
+        [Serializable] internal sealed class Attributes { public int str, vit, intl, agi, unspent; }
         [Serializable] internal sealed class Item { public int location, slot, rarity, enhancement; public string templateId; }
-        [Serializable] internal sealed class Quest { public string questId; public int state; }
+        [Serializable] internal sealed class Quest { public string questId; public int state, activeGroup; }
         [Serializable] internal sealed class Aggregate
         {
             public long sessionGeneration;
@@ -51,6 +51,7 @@ namespace HuyenLo.Probes.Network
             public Attributes attributes;
             public Item[] items;
             public Quest[] quests;
+            public int[] skillIds;
             public Checkpoint checkpoint;
         }
         [Serializable] internal sealed class Ack { public int renewed; public bool ok; public long checkpointSeq; }

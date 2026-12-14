@@ -15,7 +15,7 @@ using static HuyenLo.Probes.Network.ServerBackendClient;
 
 namespace HuyenLo.Probes.Network
 {
-    public sealed class GameTicketAuthenticator : Authenticator
+    public sealed partial class GameTicketAuthenticator : Authenticator
     {
         public override event Action<NetworkConnection, bool> OnAuthenticationResult;
         readonly ServerZonePhysicsHost host = new();
@@ -23,7 +23,7 @@ namespace HuyenLo.Probes.Network
         readonly Dictionary<long, Player> writers = new();
         uint tick;
 
-        sealed class Player
+        sealed partial class Player
         {
             public NetworkConnection connection;
             public Aggregate state;
@@ -49,6 +49,7 @@ namespace HuyenLo.Probes.Network
             base.InitializeOnce(manager);
             manager.ServerManager.RegisterBroadcast<TicketProof>(Proof, false);
             manager.ServerManager.RegisterBroadcast<InspectQueryRpc>(Inspect);
+            RegisterCombat(manager);
             manager.ServerManager.RegisterBroadcast<MovementIntent>(Input);
             manager.ServerManager.RegisterBroadcast<ZoneTransferIntent>(Transfer);
             manager.ServerManager.OnRemoteConnectionState += Remote;
@@ -108,7 +109,7 @@ namespace HuyenLo.Probes.Network
             p.ready = false;
             p.deadline = Time.realtimeSinceStartup + 60;
             p.inputs = new InputQueue();
-            p.profile = PlayerProfile.Project(p.state, p.zone.catalog);
+            PrepareCombat(p);
             p.profile.player.spawn = ++nextSpawn;
             p.motor.EquipmentMoveSpeedMultiplier = p.profile.player.speed;
             p.motor.GetComponent<Rigidbody2D>().simulated = false;
@@ -136,6 +137,7 @@ namespace HuyenLo.Probes.Network
                 Join(p, other);
                 Join(other, p);
             }
+            SendCombatBaseline(p);
             Debug.Log($"ADMIT id={p.Id} zone={p.zone.id} epoch={p.epoch} pos={p.motor.Position}");
         }
 
@@ -213,10 +215,14 @@ namespace HuyenLo.Probes.Network
                     continue;
                 }
                 if (p.moving || p.state.checkpoint.hp <= 0) continue;
-                p.inputs.Next().Apply(p.motor);
+                var input = p.inputs.Next();
+                if (combatClock < p.lockUntil) input = default;
+                input.Apply(p.motor);
             }
             host.Step(dt);
-            if (++tick % 2 != 0) return;
+            tick++;
+            StepCombat(dt);
+            if (tick % 2 != 0) return;
             foreach (var p in players.Values)
             {
                 if (!Active(p)) continue;
@@ -231,7 +237,7 @@ namespace HuyenLo.Probes.Network
 
         void Transfer(NetworkConnection c, ZoneTransferIntent intent, Channel channel)
         {
-            if (!players.TryGetValue(c.ClientId, out var p) || !p.ready || p.writing || p.epoch != intent.epoch ||
+            if (!players.TryGetValue(c.ClientId, out var p) || !p.ready || p.writing || p.pendingGrants > 0 || p.epoch != intent.epoch ||
                 p.state.checkpoint.hp <= 0 || string.IsNullOrEmpty(intent.exitId)) return;
             foreach (var exit in p.zone.exits)
             {
@@ -260,6 +266,9 @@ namespace HuyenLo.Probes.Network
                 if (p.Live) p.connection.Disconnect(true);
                 yield break;
             }
+            // A periodic save may complete after the next hit. Keep live vitals.
+            cp.hp = p.state.checkpoint.hp;
+            cp.mp = p.state.checkpoint.mp;
             p.state.checkpoint = cp;
             p.writing = false;
             if (!p.Live || !p.moving) yield break;
@@ -273,6 +282,14 @@ namespace HuyenLo.Probes.Network
             if (!p.motor) { p.connection.Disconnect(true); yield break; }
             p.moving = false;
             Load(p);
+        }
+
+        IEnumerator SaveDeath(Player p)
+        {
+            // Serialize with an in-flight periodic checkpoint. Logout already takes a final snapshot.
+            while (p.writing && p.Live) yield return null;
+            if (Active(p) && !p.Alive && p.zone.id != ArenaMockZoneManager.LuanVoDaiZoneId)
+                yield return Write(p, p.zone, p.motor.Position);
         }
 
         IEnumerator Renew(Player p)
@@ -309,7 +326,7 @@ namespace HuyenLo.Probes.Network
 
         IEnumerator ReleasePlayer(Player p, Checkpoint final)
         {
-            while (p.writing) yield return null;
+            while (p.writing || p.pendingGrants != 0) yield return null;
             var post = new Post<Ack>();
             yield return post.Send("leases/release", new Release {
                 characterId = p.Id, sessionGeneration = p.state.sessionGeneration, finalCheckpoint = final

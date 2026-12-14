@@ -8,7 +8,7 @@ internal static class CombatDeaths
 {
     internal static async Task<IResult> Commit(CombatDeath req, NpgsqlDataSource db)
     {
-        if (req.DeathId == Guid.Empty || string.IsNullOrWhiteSpace(req.MapId) ||
+        if (req.DeathId == Guid.Empty || req.Slot < 0 || req.Life < 1 || string.IsNullOrWhiteSpace(req.MapId) ||
             string.IsNullOrWhiteSpace(req.MobId) || string.IsNullOrWhiteSpace(req.ServerInstanceId) ||
             req.Grants is null || req.Drops is null || req.Grants.Length + req.Drops.Length == 0 ||
             req.Grants.Any(g => g is null || g.CharacterId <= 0 || g.Level is < 1 or > 20 ||
@@ -27,9 +27,9 @@ internal static class CombatDeaths
         await using var tx = await conn.BeginTransactionAsync();
         // The unique insert waits for concurrent delivery. The whole receipt rolls back on any rejection.
         int inserted = await conn.ExecuteAsync("""
-            INSERT INTO combat_deaths(death_id,map_id,mob_id,payload_hash)
-            VALUES (@DeathId,@MapId,@MobId,@hash) ON CONFLICT DO NOTHING
-            """, new { req.DeathId, req.MapId, req.MobId, hash }, tx);
+            INSERT INTO combat_deaths(death_id,map_id,mob_id,payload_hash,slot,life,linh_bien)
+            VALUES (@DeathId,@MapId,@MobId,@hash,@Slot,@Life,@LinhBien) ON CONFLICT DO NOTHING
+            """, new { req.DeathId, req.MapId, req.MobId, hash, req.Slot, req.Life, req.LinhBien }, tx);
         var ack = Results.Ok(new { ok = true, req.DeathId });
         if (inserted == 0)
         {

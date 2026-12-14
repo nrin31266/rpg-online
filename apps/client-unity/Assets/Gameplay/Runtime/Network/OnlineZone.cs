@@ -27,6 +27,20 @@ namespace HuyenLo.Probes.Network
 
         public ArenaMockZoneManager.ZoneNpcPlacement[] npcs;
         public MobSpawn[] mobs;
+        public BambooProbeCombatDefinition combat;
+        public BambooProbeMobDefinition[] species;
+        public BambooProbeSkillPreview skills;
+
+        internal bool ClearPath(Vector2 from, Vector2 to)
+        {
+            int count = World.Linecast(from, to, ContactFilter2D.noFilter, hits);
+            for (int i = 0; i < count; i++)
+            {
+                var c = hits[i].collider;
+                if (!c.isTrigger && !c.usedByEffector && c.TryGetComponent<BambooProbeSurface>(out _)) return false;
+            }
+            return true;
+        }
         public PhysicsMaterial2D feetMaterial;
         public Economy.ArenaItemCatalog catalog;
         public UI.ArenaUiTheme theme;

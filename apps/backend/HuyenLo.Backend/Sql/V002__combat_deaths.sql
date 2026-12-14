@@ -6,6 +6,11 @@ CREATE TABLE IF NOT EXISTS combat_deaths (
     committed_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+ALTER TABLE combat_deaths
+    ADD COLUMN IF NOT EXISTS slot INT,
+    ADD COLUMN IF NOT EXISTS life INT,
+    ADD COLUMN IF NOT EXISTS linh_bien BOOLEAN;
+
 -- ONL-07 consumes only credits for the quest stage active during this life.
 CREATE TABLE IF NOT EXISTS combat_credits (
     death_id UUID NOT NULL REFERENCES combat_deaths(death_id),

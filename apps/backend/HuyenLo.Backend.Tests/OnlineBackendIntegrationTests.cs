@@ -77,7 +77,7 @@ public sealed class OnlineBackendIntegrationTests : IClassFixture<WebApplication
             p.Character.Revision, 1, 2, 4, 5, 0, 0, 0, 0, "", 0, 0);
         var until = DateTimeOffset.UtcNow.ToUnixTimeSeconds() + 8;
         var batch = new CombatDeath(Guid.NewGuid(), "srv-test-1", "mock_suonghoa", "test", false,
-            [Grant(x), Grant(y)], [new CombatDrop(Guid.NewGuid(), ca.CharacterId, "{}", until, until + 52)]);
+            [Grant(x), Grant(y)], [new CombatDrop(Guid.NewGuid(), ca.CharacterId, "{}", until, until + 52)], 0, 1);
         async Task<HttpStatusCode> Send(CombatDeath death)
         {
             using var msg = InternalPost("/internal/v1/combat/death-commit", death);
@@ -86,6 +86,8 @@ public sealed class OnlineBackendIntegrationTests : IClassFixture<WebApplication
         }
         Assert.Equal(HttpStatusCode.Conflict, await Send(batch with {
             Grants = [Grant(x), Grant(y) with { SessionGeneration = 999 }] }));
+        Assert.Equal(HttpStatusCode.Conflict, await Send(batch with {
+            Grants = [Grant(x), Grant(y) with { QuestId = "Q12", ActiveGroup = 2, QuestDamage = 3200 }] }));
         Assert.All(await Task.WhenAll(Send(batch), Send(batch)), c => Assert.Equal(HttpStatusCode.OK, c));
         Assert.Equal(HttpStatusCode.Conflict, await Send(batch with { MobId = "other" }));
         Assert.Equal(HttpStatusCode.Conflict, await Send(batch with { DeathId = Guid.NewGuid() }));
