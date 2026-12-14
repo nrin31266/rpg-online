@@ -95,7 +95,8 @@ public static class InternalLeaseAndCheckpointEndpoints
                 FROM UNNEST(@charIds::bigint[], @generations::bigint[]) AS req(cid, gen)
                 WHERE cl.character_id = req.cid
                   AND cl.session_generation = req.gen
-                  AND cl.server_instance_id = @ServerInstanceId;
+                  AND cl.server_instance_id = @ServerInstanceId
+                  AND cl.expires_at > NOW();
                 """,
                 new { charIds, generations, req.ServerInstanceId });
             return Results.Ok(new { renewed });
@@ -107,7 +108,7 @@ public static class InternalLeaseAndCheckpointEndpoints
             await using var tx = await conn.BeginTransactionAsync();
 
             var lease = await conn.QuerySingleOrDefaultAsync<(string ServerInstanceId, long SessionGeneration)>(
-                "SELECT server_instance_id, session_generation FROM character_leases WHERE character_id = @CharacterId FOR UPDATE;",
+                "SELECT server_instance_id, session_generation FROM character_leases WHERE character_id = @CharacterId AND expires_at > NOW() FOR UPDATE;",
                 new { req.CharacterId }, tx);
 
             if (string.IsNullOrEmpty(lease.ServerInstanceId) ||

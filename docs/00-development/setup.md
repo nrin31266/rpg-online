@@ -43,6 +43,39 @@ Mở Unity Hub → Add project from disk → chọn `apps/client-unity`. Đợi 
 
 Ca PlayMode `OnlineStartMenuTests.RegisterCreateSelectAndRequestTicketWithoutAssumingAdmission` tạo tài khoản thật. Chỉ chọn chạy riêng ca này khi API mặc định dùng DB thử nghiệm tách biệt. Ca này dùng bridge thử nghiệm để kiểm tra dữ liệu bàn giao và vẫn giữ màn chọn sau khi bắt đầu kết nối.
 
+## Build và chạy ONL-03 trên Linux
+
+Dùng Unity 6000.5.9f1 có Linux Dedicated Server Build Support. Cần tải đủ Git LFS trước khi export. Chạy từ thư mục gốc, trong checkout không có Editor đang mở. Nếu cần giữ scene đang sửa, dùng checkout riêng. Thư mục build mặc định là `apps/client-unity/Builds`.
+
+```bash
+export UNITY_EDITOR_PATH="$HOME/Unity/Hub/Editor/6000.5.9f1/Editor/Unity"
+export HUYENLO_BUILD_DIR="$PWD/apps/client-unity/Builds"
+"$UNITY_EDITOR_PATH" -batchmode -nographics -quit -projectPath "$PWD/apps/client-unity" \
+  -buildTarget Linux64 -standaloneBuildSubtarget Server \
+  -executeMethod HuyenLo.Probes.Editor.OnlineBuild.Server -logFile /tmp/hl-server-build.log
+"$UNITY_EDITOR_PATH" -batchmode -nographics -quit -projectPath "$PWD/apps/client-unity" \
+  -buildTarget Linux64 -standaloneBuildSubtarget Player \
+  -executeMethod HuyenLo.Probes.Editor.OnlineBuild.Client -logFile /tmp/hl-client-build.log
+```
+
+`CombatArena.unity` là nguồn dựng map và vẫn chạy Offline. Editor tool xuất tám map gameplay vào `Assets/Gameplay/Scenes/Zones/`, giữ GUID scene khi xuất lại và bỏ qua `zone_sandbox`. Không sửa tay bản xuất. Muốn xuất lại sau khi đổi dependency của prefab, chạy lệnh build Client với phương thức `HuyenLo.Probes.Editor.OnlineBuild.Export` rồi build cả hai từ cùng revision.
+
+1. Đặt `HUYENLO_INTERNAL_SECRET` qua môi trường cục bộ cho Backend và Dedicated. Kiểm tra biến cấu hình trong Compose. Chạy `make up` và kiểm tra `/health`. Không đưa secret vào tham số lệnh hay bản Client.
+2. Chạy `"$HUYENLO_BUILD_DIR/Server/HuyenLoServer.x86_64" -batchmode -nographics -logFile /tmp/hl-server.log`. Chờ dòng `WORLD_READY zones=8`. Tugboat dùng UDP 7770, đổi bằng `HUYENLO_GAME_PORT` và đặt `HUYENLO_PUBLIC_GAME_PORT` tương ứng trên Backend.
+3. Mở hai tiến trình `env -u HUYENLO_INTERNAL_SECRET "$HUYENLO_BUILD_DIR/Client/HuyenLo.x86_64" --online` với hai nhân vật khác nhau. Sau khi máy chủ xác nhận, dùng phím trái/phải, lên hoặc Space để nhảy, xuống để chìm, Esc để thoát phiên. Đi tới mép đông Vân Khê Thôn để chuyển sang Sương Hoa Nguyên. Xác minh người còn lại vẫn ở Vân Khê Thôn. Chạy Client với `-offline` để kiểm chứng đường chơi cũ.
+4. Dùng mạng thử nghiệm cô lập. HTTP loopback và Tugboat trong cấu hình thử này chưa phù hợp để truyền vé trên mạng công cộng.
+
+### Chạy kiểm thử hai Client thật
+
+Dùng riêng một Backend cùng PostgreSQL thử nghiệm trống, với địa chỉ game trỏ về Dedicated thử nghiệm. Các lệnh này tạo tài khoản và nhân vật. Đặt `HL_TEST_API_PORT` bằng cổng HTTP loopback của API đó và cấp `HUYENLO_INTERNAL_SECRET` tương ứng cho lệnh kiểm Lease. Build Client với `HUYENLO_SMOKE=1` trong môi trường của lệnh build để bật điều khiển tự động. Bản build thông thường không cần cờ này.
+
+```bash
+python3 tools/check_online_zones.py --leases
+python3 tools/check_online_zones.py "$HUYENLO_BUILD_DIR/Client/HuyenLo.x86_64" /tmp/hl-pair
+```
+
+Thêm `--headless` sau thư mục log để dùng hai Client Linux tắt đồ họa. Dùng thư mục mới cho mỗi lượt. Hai tiến trình đăng nhập bằng API, xin vé và sử dụng cùng bridge, FishNet và cổng như khi chơi. Sau khi cả hai thoát, trình thử mở lại Client B để kiểm tra vị trí khôi phục tại SafeAnchor. Kiểm tra log `stay.log`, `walk.log`, các dòng `ADMIT`, `RELEASE` của Server và bản đồ đã lưu. Ca này tự gửi input, không thao tác chuột trên Start Menu. Chạy thêm các PlayMode test `ZoneIsolationTests`, `BambooProbeMotorTests`, `MapJourneyTests.OfflineStartMenuValidationCreateSelectAndProfileNameWork`, `MapJourneyTests.FreshSword` và `MapJourneyTests.FreshBow`.
+
 ## Git LFS và làm việc trên hai hệ điều hành
 
 `.gitattributes` đưa artwork/media nhị phân vào LFS; scene, prefab, C#, `.asset` và `.meta` vẫn là text trong Git. LFS filters được bootstrap cài cục bộ, pre-push upload LFS object trước Git refs; pre-commit vẫn kiểm staged files/size.

@@ -8,6 +8,30 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Gameplay/Scenes/CombatArena.unity
     guid: 761236e11154beb5f9ef4243d155e804
+  - enabled: 1
+    path: Assets/Gameplay/Scenes/Zones/mock_bachvannhai.unity
+    guid: 1f0ede182fe1f46788b0ebbf8f61143c
+  - enabled: 1
+    path: Assets/Gameplay/Scenes/Zones/mock_coancamdia.unity
+    guid: 3669030cbc54818c9839968f96fc6174
+  - enabled: 1
+    path: Assets/Gameplay/Scenes/Zones/mock_luanvodai.unity
+    guid: fcd1fe1bf200c30bbac69ee18f4f223c
+  - enabled: 1
+    path: Assets/Gameplay/Scenes/Zones/mock_suonghoa.unity
+    guid: 50dcacb6dd674a29fa84f3edbd1fc651
+  - enabled: 1
+    path: Assets/Gameplay/Scenes/Zones/mock_thanhtrucvien.unity
+    guid: d734ea77c01d0fdc48173fd01f201931
+  - enabled: 1
+    path: Assets/Gameplay/Scenes/Zones/mock_trucanhlam.unity
+    guid: 67d407c0e611cbd68a1d1b871973baa9
+  - enabled: 1
+    path: Assets/Gameplay/Scenes/Zones/mock_vankhe.unity
+    guid: 0e4f15336513c635db576108fcdcdbdf
+  - enabled: 1
+    path: Assets/Gameplay/Scenes/Zones/mock_xichnhamcoc.unity
+    guid: c94243fc2241b850c8ab447aab58d7cd
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

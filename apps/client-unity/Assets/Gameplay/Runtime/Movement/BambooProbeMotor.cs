@@ -122,6 +122,17 @@ namespace HuyenLo.Probes
             bufferedUntil = float.NegativeInfinity;
         }
 
+        // Presentation only. Online avatars have disabled motor and unsimulated body.
+        public void ShowSnapshot(Vector2 position, Vector2 velocity, bool grounded, int facing)
+        {
+            if (enabled || body.simulated) return;
+            transform.position = position;
+            body.position = position;
+            body.linearVelocity = velocity;
+            Grounded = grounded;
+            Facing = facing;
+        }
+
         private void FixedUpdate() => Step(Time.fixedDeltaTime);
 
         // Same fixed-tick entry used by the isolated Physics2D regression fixture.

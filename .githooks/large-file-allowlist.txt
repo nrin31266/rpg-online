@@ -69,3 +69,9 @@ apps/client-unity/Assets/Gameplay/Scenes/Review/Map06HeightPreviewV1.unity
 apps/client-unity/Assets/Gameplay/Scenes/Review/Map07PhysicsReview.unity
 apps/client-unity/Assets/Gameplay/Scenes/Review/Map07HeightPreviewV1.unity
 art-source/map-integration/previews/map07-height-v1/layout.json
+# ONL-03 gameplay scenes exported from CombatArena by OnlineBuild.Export.
+apps/client-unity/Assets/Gameplay/Scenes/Zones/mock_bachvannhai.unity
+apps/client-unity/Assets/Gameplay/Scenes/Zones/mock_suonghoa.unity
+apps/client-unity/Assets/Gameplay/Scenes/Zones/mock_thanhtrucvien.unity
+apps/client-unity/Assets/Gameplay/Scenes/Zones/mock_trucanhlam.unity
+apps/client-unity/Assets/Gameplay/Scenes/Zones/mock_vankhe.unity
