@@ -5,24 +5,76 @@ namespace HuyenLo.Probes.Network
 {
     public struct TicketProof : IBroadcast { public string ticketId; public long characterId; }
     public struct ZoneTransferIntent : IBroadcast { public string exitId; public int epoch; }
+
+    // Repeat two previous frames over UDP to preserve short input edges after packet loss.
+    public struct MoveInputPayload
+    {
+        public uint tick;
+        public sbyte horizontal;
+        public bool jump, pressed, released, down, drop;
+        public void Apply(BambooProbeMotor motor)
+        {
+            motor.SubmitIntent(horizontal, pressed, jump, released, down);
+            if (drop) motor.RequestDrop();
+            motor.Step(.02f);
+        }
+    }
     public struct MovementIntent : IBroadcast
     {
         public int epoch;
-        public sbyte horizontal;
-        public bool jump, down;
+        public MoveInputPayload current, previous, older;
+    }
+
+    public struct PublicPlayer
+    {
+        public long id;
+        public uint spawn;
+        public string name;
+        public int head, outfit, playerClass, level, hp, maxHp;
+        public bool bow, armed;
+        public float speed;
     }
     public struct WorldAdmission : IBroadcast
     {
-        public int epoch, headIndex;
+        public int epoch;
+        public PublicPlayer owner;
         public string map;
         public Vector2 position;
     }
-    public struct ActorSnapshot : IBroadcast
+    public struct AuthoritativeMotorState : IBroadcast
     {
         public int epoch;
-        public uint tick;
+        public uint tick, acknowledged;
+        public BambooProbeMotor.MotorState state;
+    }
+    public struct NetworkPlayerSnapshot : IBroadcast
+    {
+        public int epoch;
+        public uint spawn, tick;
         public Vector2 position, velocity;
-        public bool grounded;
-        public int facing;
+        public bool grounded, submerged, onWater;
+        public int facing, hp;
+    }
+    public struct PlayerPresence : IBroadcast
+    {
+        public int epoch;
+        public uint spawn;
+        public bool joined;
+        public PublicPlayer player;
+        public NetworkPlayerSnapshot initial;
+    }
+    public struct InspectQueryRpc : IBroadcast { public int epoch; public uint spawn, request; }
+    public struct VisibleEquipment
+    {
+        public int slot, rarity, enhancement;
+        public string templateId;
+    }
+    public struct InspectResult : IBroadcast
+    {
+        public int epoch;
+        public uint request;
+        public PublicPlayer player;
+        public int mp, chosenLevel, str, vit, intel, agi;
+        public VisibleEquipment[] equipped;
     }
 }

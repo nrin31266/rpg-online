@@ -30,9 +30,10 @@ namespace HuyenLo.Probes.Network
             public OnlineZone zone;
             public BambooProbeMotor motor;
             public int epoch;
-            public bool claiming, ready, closed, writing, moving, jumping;
-            public float deadline, lastInput;
-            public MovementIntent input;
+            public bool claiming, ready, closed, writing, moving;
+            public float deadline, nextInspect;
+            public InputQueue inputs;
+            public InspectResult profile;
             public long seq;
             public long Id => state.character.id;
             public bool Live => !closed && connection.IsActive;
@@ -47,6 +48,7 @@ namespace HuyenLo.Probes.Network
         {
             base.InitializeOnce(manager);
             manager.ServerManager.RegisterBroadcast<TicketProof>(Proof, false);
+            manager.ServerManager.RegisterBroadcast<InspectQueryRpc>(Inspect);
             manager.ServerManager.RegisterBroadcast<MovementIntent>(Input);
             manager.ServerManager.RegisterBroadcast<ZoneTransferIntent>(Transfer);
             manager.ServerManager.OnRemoteConnectionState += Remote;
@@ -75,7 +77,8 @@ namespace HuyenLo.Probes.Network
             var request = new Post<Aggregate>();
             yield return request.Send("leases/claim", new Claim { ticketId = proof.ticketId, characterId = proof.characterId });
             var state = request.response;
-            if (state?.character?.id != proof.characterId || state.sessionGeneration < 1 || state.checkpoint == null)
+            if (state?.character?.id != proof.characterId || state.sessionGeneration < 1 || state.checkpoint == null ||
+                state.attributes == null || state.items == null)
             {
                 if (p.Live) OnAuthenticationResult?.Invoke(p.connection, false);
                 yield break;
@@ -91,7 +94,7 @@ namespace HuyenLo.Probes.Network
                 yield break;
             }
             p.zone = host.Recover(state.checkpoint, out var feet);
-            p.motor = ServerZonePhysicsHost.Spawn(p.zone, feet);
+            p.motor = OnlineZone.Spawn(p.zone, feet);
             if (!p.motor) { p.connection.Disconnect(true); yield break; }
             OnAuthenticationResult?.Invoke(p.connection, true);
             if (!p.Live) yield break;
@@ -104,8 +107,10 @@ namespace HuyenLo.Probes.Network
             p.epoch++;
             p.ready = false;
             p.deadline = Time.realtimeSinceStartup + 60;
-            p.input = default;
-            p.jumping = false;
+            p.inputs = new InputQueue();
+            p.profile = PlayerProfile.Project(p.state, p.zone.catalog);
+            p.profile.player.spawn = ++nextSpawn;
+            p.motor.EquipmentMoveSpeedMultiplier = p.profile.player.speed;
             p.motor.GetComponent<Rigidbody2D>().simulated = false;
             var data = new SceneLoadData(p.zone.gameObject.scene);
             data.Options.AutomaticallyUnload = false;
@@ -123,17 +128,75 @@ namespace HuyenLo.Probes.Network
                 if (other != p && other.ready && other.zone == p.zone && other.motor)
                     Physics2D.IgnoreCollision(p.motor.GetComponent<Collider2D>(), other.motor.GetComponent<Collider2D>());
             NetworkManager.ServerManager.Broadcast(p.connection, new WorldAdmission {
-                epoch = p.epoch, map = p.zone.id, position = p.motor.Position, headIndex = p.state.character.headIndex
+                epoch = p.epoch, map = p.zone.id, position = p.motor.Position, owner = p.profile.player
             });
+            foreach (var other in players.Values)
+            {
+                if (!Visible(p, other)) continue;
+                Join(p, other);
+                Join(other, p);
+            }
             Debug.Log($"ADMIT id={p.Id} zone={p.zone.id} epoch={p.epoch} pos={p.motor.Position}");
+        }
+
+        uint nextSpawn;
+        static bool Active(Player p) => p.Live && p.ready && !p.moving && p.zone &&
+            p.connection.Scenes.Contains(p.zone.gameObject.scene);
+
+        static bool Visible(Player viewer, Player target) =>
+            viewer != target && Active(viewer) && Active(target) && viewer.zone == target.zone;
+
+        NetworkPlayerSnapshot Sample(Player p, int recipientEpoch) => new NetworkPlayerSnapshot {
+            epoch = recipientEpoch, tick = tick, spawn = p.profile.player.spawn,
+            position = p.motor.Position, velocity = p.motor.Velocity, grounded = p.motor.Grounded,
+            facing = p.motor.Facing, hp = p.state.checkpoint.hp, onWater = p.motor.OnWaterSurface,
+            submerged = p.motor.Submerged
+        };
+
+        void Join(Player viewer, Player target)
+        {
+            NetworkManager.ServerManager.Broadcast(viewer.connection, new PlayerPresence {
+                epoch = viewer.epoch, joined = true, spawn = target.profile.player.spawn,
+                player = target.profile.player, initial = Sample(target, viewer.epoch)
+            });
+        }
+
+        void Depart(Player target)
+        {
+            if (!target.ready) return;
+            target.ready = false;
+            foreach (var viewer in players.Values)
+                if (viewer != target && Active(viewer) && viewer.zone == target.zone)
+                    NetworkManager.ServerManager.Broadcast(viewer.connection, new PlayerPresence {
+                        epoch = viewer.epoch, spawn = target.profile.player.spawn
+                    });
+        }
+
+        void Inspect(NetworkConnection c, InspectQueryRpc request, Channel channel)
+        {
+            if (!players.TryGetValue(c.ClientId, out var viewer) || request.epoch != viewer.epoch ||
+                !Active(viewer) || Time.unscaledTime < viewer.nextInspect) return;
+            viewer.nextInspect = Time.unscaledTime + .15f;
+            foreach (var other in players.Values)
+            {
+                if (other.profile.player.spawn != request.spawn || !Visible(viewer, other)) continue;
+                var result = other.profile;
+                result.epoch = viewer.epoch;
+                result.request = request.request;
+                result.player.hp = other.state.checkpoint.hp;
+                result.mp = other.state.checkpoint.mp;
+                NetworkManager.ServerManager.Broadcast(c, result);
+                return;
+            }
         }
 
         void Input(NetworkConnection c, MovementIntent input, Channel channel)
         {
             if (!players.TryGetValue(c.ClientId, out var p) || !p.ready || p.moving ||
                 p.epoch != input.epoch || p.state.checkpoint.hp <= 0) return;
-            p.input = input;
-            p.lastInput = Time.realtimeSinceStartup;
+            p.inputs.Push(input.older);
+            p.inputs.Push(input.previous);
+            p.inputs.Push(input.current);
         }
 
         void Tick()
@@ -150,20 +213,19 @@ namespace HuyenLo.Probes.Network
                     continue;
                 }
                 if (p.moving || p.state.checkpoint.hp <= 0) continue;
-                var input = now - p.lastInput <= .4f ? p.input : default;
-                p.motor.SubmitIntent(input.horizontal, input.jump && !p.jumping, input.jump, !input.jump && p.jumping, input.down);
-                p.jumping = input.jump;
-                p.motor.Step(dt);
+                p.inputs.Next().Apply(p.motor);
             }
             host.Step(dt);
             if (++tick % 2 != 0) return;
             foreach (var p in players.Values)
             {
-                if (!p.Live || !p.ready || p.moving || !p.connection.Scenes.Contains(p.zone.gameObject.scene)) continue;
-                NetworkManager.ServerManager.Broadcast(p.connection, new ActorSnapshot {
-                    epoch = p.epoch, tick = tick, position = p.motor.Position, velocity = p.motor.Velocity,
-                    grounded = p.motor.Grounded, facing = p.motor.Facing
+                if (!Active(p)) continue;
+                NetworkManager.ServerManager.Broadcast(p.connection, new AuthoritativeMotorState {
+                    epoch = p.epoch, tick = tick, acknowledged = p.inputs.Acknowledged, state = p.motor.CaptureMotor()
                 }, true, Channel.Unreliable);
+                foreach (var viewer in players.Values)
+                    if (Visible(viewer, p))
+                        NetworkManager.ServerManager.Broadcast(viewer.connection, Sample(p, viewer.epoch), true, Channel.Unreliable);
             }
         }
 
@@ -201,12 +263,13 @@ namespace HuyenLo.Probes.Network
             p.state.checkpoint = cp;
             p.writing = false;
             if (!p.Live || !p.moving) yield break;
+            Depart(p);
             var old = new SceneUnloadData(p.zone.gameObject.scene);
             old.Options.Mode = UnloadOptions.ServerUnloadMode.KeepUnused;
             NetworkManager.SceneManager.UnloadConnectionScenes(p.connection, old);
             Destroy(p.motor.gameObject);
             p.zone = target;
-            p.motor = ServerZonePhysicsHost.Spawn(target, feet);
+            p.motor = OnlineZone.Spawn(target, feet);
             if (!p.motor) { p.connection.Disconnect(true); yield break; }
             p.moving = false;
             Load(p);
@@ -238,6 +301,7 @@ namespace HuyenLo.Probes.Network
             if (p.state == null) return;
             var final = p.ready && !p.moving && p.motor && p.zone.id != ArenaMockZoneManager.LuanVoDaiZoneId
                 ? p.Save(p.zone, p.motor.Position) : null;
+            Depart(p);
             if (p.motor) Destroy(p.motor.gameObject);
             if (writers.TryGetValue(p.Id, out var writer) && writer == p) writers.Remove(p.Id);
             StartCoroutine(ReleasePlayer(p, final));
