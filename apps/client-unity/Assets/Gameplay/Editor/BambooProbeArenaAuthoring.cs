@@ -1396,7 +1396,9 @@ namespace HuyenLo.Probes.Editor
             HuyenLo.MapArtwork.Editor.GameplayMapAuthoring.ApplyConfiguredBindings(scene);
             EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);
             AssetDatabase.SaveAssets();
-            EditorBuildSettings.scenes=new[]{new EditorBuildSettingsScene(ScenePath,true)};
+            // Keep additive Online zone scenes when rebuilding the Offline source.
+            EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) }
+                .Concat(EditorBuildSettings.scenes.Where(s => s.path != ScenePath)).ToArray();
             Debug.Log("Rebuilt CombatArena: Sandbox + per-zone configured map sources (approved Map01 modules; seven NSO maps).");
         }
 

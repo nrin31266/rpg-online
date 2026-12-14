@@ -118,6 +118,14 @@ public sealed class OnlineBackendIntegrationTests : IClassFixture<WebApplication
             new ReleaseLeaseRequest(ch.CharacterId, agg1.SessionGeneration, "srv-a", null));
         Assert.Equal(HttpStatusCode.OK, (await client.SendAsync(rel)).StatusCode);
 
+        // A delayed heartbeat must not revive a lease after the client has logged out.
+        using var late = InternalPost("/internal/v1/leases/heartbeat",
+            new HeartbeatLeasesRequest("srv-a", new[] { new LeaseRefDto(ch.CharacterId, agg1.SessionGeneration) }));
+        using var heartbeat = await client.SendAsync(late);
+        heartbeat.EnsureSuccessStatusCode();
+        var counts = await heartbeat.Content.ReadFromJsonAsync<Dictionary<string, int>>();
+        Assert.Equal(0, counts!["renewed"]);
+
         var agg2 = await ClaimOnlineSessionAsync(auth.AccessToken, ch.CharacterId, "srv-a");
         Assert.Equal(agg1.SessionGeneration + 1, agg2.SessionGeneration);
     }
