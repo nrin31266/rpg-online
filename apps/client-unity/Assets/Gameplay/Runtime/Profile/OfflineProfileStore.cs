@@ -26,14 +26,8 @@ namespace HuyenLo.Probes.Profile
         public List<OfflineAccountRecord> accounts = new List<OfflineAccountRecord>();
     }
 
-    /// <summary>
-    /// Local PlayerPrefs-backed offline profile persistence so startup auth,
-    /// character naming, hairstyle choice, and continue-play work cleanly before online auth lands.
-    /// </summary>
-    public static class OfflineProfileStore
+    public static class ProfileValidation
     {
-        private const string PrefsKey = "huyenlo_offline_profiles_v1";
-
         public static bool ValidateCredential(string raw, string fieldLabel, out string error)
         {
             if (string.IsNullOrEmpty(raw) || raw.Length < 4)
@@ -85,6 +79,35 @@ namespace HuyenLo.Probes.Profile
             error = string.Empty;
             return true;
         }
+    }
+
+    public static class OfflineProfileStore
+    {
+        private const string ProfileKey = "huyenlo_offline_profiles_v1";
+
+#if UNITY_EDITOR
+        // The PlayMode fixture must never delete or overwrite the real local profile.
+        private static string testKey;
+        private static string PrefsKey => testKey ?? ProfileKey;
+
+        public static void BeginIsolatedTest() => testKey = ProfileKey + "_test_" + Guid.NewGuid().ToString("N");
+
+        public static void EndIsolatedTest()
+        {
+            if (testKey == null) return;
+            PlayerPrefs.DeleteKey(testKey);
+            testKey = null;
+            PlayerPrefs.Save();
+        }
+#else
+        private const string PrefsKey = ProfileKey;
+#endif
+
+        public static bool ValidateCredential(string raw, string fieldLabel, out string error) =>
+            ProfileValidation.ValidateCredential(raw, fieldLabel, out error);
+
+        public static bool ValidateCharacterName(string raw, out string trimmed, out string error) =>
+            ProfileValidation.ValidateCharacterName(raw, out trimmed, out error);
 
         public static OfflineAccountRecord GetLastAccount()
         {
@@ -190,12 +213,6 @@ namespace HuyenLo.Probes.Profile
             if (string.IsNullOrEmpty(db.lastUsername)) return;
             db.lastUsername = string.Empty;
             Save(db);
-        }
-
-        public static void ClearAllForTests()
-        {
-            PlayerPrefs.DeleteKey(PrefsKey);
-            PlayerPrefs.Save();
         }
 
         private static OfflineProfileDatabase Load()

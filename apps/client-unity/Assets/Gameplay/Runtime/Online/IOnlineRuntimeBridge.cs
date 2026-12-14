@@ -1,4 +1,4 @@
-using System;
+using UnityEngine;
 
 namespace HuyenLo.Probes.Online
 {
@@ -9,7 +9,9 @@ namespace HuyenLo.Probes.Online
     {
         bool IsConnected { get; }
         bool IsDedicatedServer { get; }
-        void ConnectWithTicket(OnlineTicketResponse ticket, OnlineCharacterSummary character, Action onJoined, Action<string> onError);
+        // Transport startup alone never authorizes entry to the world.
+        bool IsConnectionActive { get; }
+        bool TryStartConnection(OnlineTicketResponse ticket, OnlineCharacterSummary character, out string error);
         void Disconnect();
     }
 
@@ -17,6 +19,14 @@ namespace HuyenLo.Probes.Online
     {
         public static OnlineSessionState ActiveSession { get; } = new OnlineSessionState();
         public static IOnlineRuntimeBridge Bridge { get; private set; }
+
+        // The Editor can enter Play Mode with domain reload disabled.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetSession()
+        {
+            Bridge = null;
+            ActiveSession.Clear();
+        }
 
         public static void RegisterBridge(IOnlineRuntimeBridge bridge)
         {

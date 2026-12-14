@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Text;
 using System.Threading.Tasks;
 using UnityEngine;
@@ -12,6 +13,12 @@ namespace HuyenLo.Probes.Online
     {
         public string username;
         public string password;
+    }
+
+    [Serializable]
+    internal sealed class RefreshRequest
+    {
+        public string refreshToken;
     }
 
     [Serializable]
@@ -53,6 +60,14 @@ namespace HuyenLo.Probes.Online
         public string expiresAtUtc;
         public string gameServerHost;
         public int gameServerPort;
+
+        public bool IsValidFor(long selectedId, DateTimeOffset now, out DateTimeOffset expiry) =>
+            DateTimeOffset.TryParse(expiresAtUtc, CultureInfo.InvariantCulture,
+                DateTimeStyles.AssumeUniversal, out expiry) && expiry > now &&
+            selectedId > 0 && characterId == selectedId &&
+            Guid.TryParse(ticketId, out var id) && id != Guid.Empty &&
+            !string.IsNullOrWhiteSpace(gameServerHost) && Uri.CheckHostName(gameServerHost) != UriHostNameType.Unknown &&
+            gameServerPort > 0 && gameServerPort <= ushort.MaxValue;
     }
 
     [Serializable]
@@ -90,8 +105,66 @@ namespace HuyenLo.Probes.Online
         public OnlineCharacterSummary selectedCharacter;
         public OnlineTicketResponse activeTicket;
 
+        private int sessionVersion;
+        private Task<OnlineApiResult<OnlineAuthResponse>> pendingRefresh;
+
+        public void ApplyLogin(OnlineAuthResponse auth)
+        {
+            Clear();
+            isOnlineMode = true;
+            accountId = auth.accountId;
+            username = auth.username;
+            accessToken = auth.accessToken;
+            refreshToken = auth.refreshToken;
+            SetCharacters(auth.characters);
+        }
+
+        public void SetCharacters(OnlineCharacterSummary[] list)
+        {
+            long previousId = selectedCharacter?.characterId ?? 0;
+            activeTicket = null;
+            characters.Clear();
+            if (list != null) characters.AddRange(list);
+            selectedCharacter = characters.Find(ch => ch.characterId == previousId)
+                ?? (characters.Count > 0 ? characters[0] : null);
+        }
+
+        // Only retry a 401. Concurrent requests share one refresh for this login.
+        public async Task<OnlineApiResult<T>> AuthorizedAsync<T>(Func<string, Task<OnlineApiResult<T>>> send)
+        {
+            var token = accessToken;
+            var refresh = refreshToken;
+            int version = sessionVersion;
+            var result = await send(token);
+            if (result.statusCode != 401 || string.IsNullOrEmpty(refresh) || version != sessionVersion)
+                return result;
+
+            if (token == accessToken && refresh == refreshToken)
+            {
+                var flight = pendingRefresh ??= OnlineBackendClient.RefreshAsync(refresh, apiBaseUrl);
+                var renewed = await flight;
+                if (pendingRefresh == flight)
+                {
+                    pendingRefresh = null;
+                    if (renewed.ok && renewed.data.accountId == accountId && version == sessionVersion)
+                    {
+                        accessToken = renewed.data.accessToken;
+                        refreshToken = renewed.data.refreshToken;
+                    }
+                }
+                if (!renewed.ok)
+                    return new OnlineApiResult<T> { statusCode = renewed.statusCode, errorCode = renewed.errorCode,
+                        networkUnreachable = renewed.networkUnreachable, errorMessage = renewed.errorMessage };
+            }
+
+            if (version != sessionVersion || accessToken == token || string.IsNullOrEmpty(accessToken)) return result;
+            return await send(accessToken);
+        }
+
         public void Clear()
         {
+            ++sessionVersion;
+            pendingRefresh = null;
             isOnlineMode = false;
             accountId = 0;
             username = string.Empty;
@@ -111,12 +184,19 @@ namespace HuyenLo.Probes.Online
     {
         public static async Task<bool> CheckHealthAsync(string baseUrl = null)
         {
-            string url = TrimSlash(baseUrl ?? OnlineConfig.ApiBaseUrl) + "/health";
-            using var req = UnityWebRequest.Get(url);
-            req.timeout = 2;
-            await SendAsync(req);
-            return req.result == UnityWebRequest.Result.Success && req.responseCode == 200;
+            var result = await SendJsonAsync<HealthResponse>("GET", "/health", null, null, baseUrl, timeout: 2);
+            return result.ok && result.data.ok;
         }
+
+        [Serializable]
+        private sealed class HealthResponse
+        {
+            public bool ok;
+        }
+
+        internal static Task<OnlineApiResult<OnlineAuthResponse>> RefreshAsync(string refreshToken, string baseUrl) =>
+            SendJsonAsync<OnlineAuthResponse>("POST", "/api/v1/auth/refresh",
+                new RefreshRequest { refreshToken = refreshToken }, null, baseUrl);
 
         public static Task<OnlineApiResult<OnlineAuthResponse>> LoginAsync(string username, string password, string baseUrl = null) =>
             SendJsonAsync<OnlineAuthResponse>("POST", "/api/v1/auth/login",
@@ -153,12 +233,31 @@ namespace HuyenLo.Probes.Online
             object body,
             string bearerToken,
             string baseUrl,
-            bool wrapArray = false)
+            bool wrapArray = false, int timeout = 8)
         {
-            string url = TrimSlash(baseUrl ?? OnlineConfig.ApiBaseUrl) + path;
+            string endpoint = baseUrl ?? OnlineConfig.ApiBaseUrl;
+            if (!OnlineConfig.IsValidApiUrl(endpoint))
+                return new OnlineApiResult<T> { errorCode = "INVALID_URL", errorMessage = "Địa chỉ API không hợp lệ." };
+
+            try
+            {
+                return await SendRequestAsync<T>(endpoint.TrimEnd('/') + path, method, body, bearerToken, wrapArray, timeout);
+            }
+            catch (Exception ex) when (ex is InvalidOperationException || ex is ArgumentException ||
+                                       ex is UriFormatException || ex is UnityException)
+            {
+                return new OnlineApiResult<T> { networkUnreachable = true, errorCode = "REQUEST_FAILED",
+                    errorMessage = "Không gửi được yêu cầu. Kiểm tra địa chỉ API và cấu hình HTTPS." };
+            }
+        }
+
+        private static async Task<OnlineApiResult<T>> SendRequestAsync<T>(string url, string method, object body,
+            string bearerToken, bool wrapArray, int timeout)
+        {
             using var req = new UnityWebRequest(url, method);
             req.downloadHandler = new DownloadHandlerBuffer();
-            req.timeout = 8;
+            req.timeout = timeout;
+            req.redirectLimit = 0;
             req.SetRequestHeader("Accept", "application/json");
             if (!string.IsNullOrEmpty(bearerToken))
                 req.SetRequestHeader("Authorization", "Bearer " + bearerToken);
@@ -167,11 +266,6 @@ namespace HuyenLo.Probes.Online
             {
                 byte[] bytes = Encoding.UTF8.GetBytes(JsonUtility.ToJson(body));
                 req.uploadHandler = new UploadHandlerRaw(bytes);
-                req.SetRequestHeader("Content-Type", "application/json");
-            }
-            else if (method == "POST")
-            {
-                req.uploadHandler = new UploadHandlerRaw(Array.Empty<byte>());
                 req.SetRequestHeader("Content-Type", "application/json");
             }
 
@@ -185,24 +279,31 @@ namespace HuyenLo.Probes.Online
                     statusCode = 0,
                     networkUnreachable = true,
                     errorCode = "NETWORK_UNREACHABLE",
-                    errorMessage = $"Không kết nối được Backend ({TrimSlash(baseUrl ?? OnlineConfig.ApiBaseUrl)})."
+                    errorMessage = "Không kết nối được máy chủ. Vui lòng thử lại."
                 };
             }
 
             string raw = req.downloadHandler != null ? req.downloadHandler.text : string.Empty;
-            if (req.responseCode >= 200 && req.responseCode < 300)
+            if (req.result == UnityWebRequest.Result.Success)
             {
-                if (wrapArray)
-                    raw = "{\"items\":" + (string.IsNullOrWhiteSpace(raw) ? "[]" : raw) + "}";
-                T parsed = string.IsNullOrWhiteSpace(raw) ? default : JsonUtility.FromJson<T>(raw);
-                return new OnlineApiResult<T> { ok = true, statusCode = req.responseCode, data = parsed };
+                try
+                {
+                    if (wrapArray) raw = "{\"items\":" + raw + "}";
+                    var data = JsonUtility.FromJson<T>(raw);
+                    if (data != null && IsValidResponse(data))
+                        return new OnlineApiResult<T> { ok = true, statusCode = req.responseCode, data = data };
+                }
+                catch (ArgumentException) { /* Empty or malformed success response. */ }
+
+                return new OnlineApiResult<T> { statusCode = req.responseCode, errorCode = "INVALID_RESPONSE",
+                    errorMessage = "Dữ liệu máy chủ không hợp lệ. Vui lòng thử lại." };
             }
 
             OnlineApiError err = null;
             if (!string.IsNullOrWhiteSpace(raw))
             {
                 try { err = JsonUtility.FromJson<OnlineApiError>(raw); }
-                catch { }
+                catch (ArgumentException) { }
             }
 
             return new OnlineApiResult<T>
@@ -222,6 +323,20 @@ namespace HuyenLo.Probes.Online
             return tcs.Task;
         }
 
-        private static string TrimSlash(string url) => string.IsNullOrEmpty(url) ? OnlineConfig.DefaultApiUrl : url.TrimEnd('/');
+        private static bool IsValidResponse(object data)
+        {
+            bool ValidCharacter(OnlineCharacterSummary ch) => ch != null && ch.characterId > 0 &&
+                !string.IsNullOrWhiteSpace(ch.name) && ch.headIndex >= 0 && ch.headIndex <= 2;
+
+            return data switch
+            {
+                OnlineAuthResponse auth => auth.accountId > 0 && !string.IsNullOrWhiteSpace(auth.username) &&
+                    !string.IsNullOrWhiteSpace(auth.accessToken) && !string.IsNullOrWhiteSpace(auth.refreshToken) &&
+                    (auth.characters == null || Array.TrueForAll(auth.characters, ValidCharacter)),
+                CharacterListWrapper list => list.items != null && Array.TrueForAll(list.items, ValidCharacter),
+                OnlineCharacterSummary character => ValidCharacter(character),
+                _ => true
+            };
+        }
     }
 }

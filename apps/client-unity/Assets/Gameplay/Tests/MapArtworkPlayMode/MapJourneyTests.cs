@@ -1080,7 +1080,7 @@ namespace HuyenLo.MapArtwork.Tests
         [UnityTest]
         public IEnumerator OfflineStartMenuValidationCreateSelectAndProfileNameWork()
         {
-            OfflineProfileStore.ClearAllForTests();
+            OfflineProfileStore.BeginIsolatedTest();
             try
             {
                 Assert.IsFalse(OfflineProfileStore.ValidateCredential("abc", "Tên tài khoản", out _));
@@ -1196,7 +1196,7 @@ namespace HuyenLo.MapArtwork.Tests
             }
             finally
             {
-                OfflineProfileStore.ClearAllForTests();
+                OfflineProfileStore.EndIsolatedTest();
             }
         }
 

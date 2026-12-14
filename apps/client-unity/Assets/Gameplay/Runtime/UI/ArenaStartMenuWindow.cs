@@ -10,10 +10,10 @@ using UnityEngine.UI;
 namespace HuyenLo.Probes.UI
 {
     /// <summary>
-    /// Full-screen offline Start Menu with pixelated key-art backdrop:
+    /// Full-screen Start Menu with online accounts and an explicit offline path:
     /// Full-screen Title Landing (Continue as last account / Login / Register)
     /// -> Login / Register -> Create Character (Name + Hair preview via PlayerPortraitPreview)
-    /// -> Select Character -> Enter World.
+    /// -> Select Character -> Request a ticket (online) or enter the local world (offline).
     /// </summary>
     public sealed class ArenaStartMenuWindow : MonoBehaviour
     {
@@ -37,7 +37,13 @@ namespace HuyenLo.Probes.UI
         private float openedAt;
         private bool useOnlineMode;
         private bool requestInFlight;
+        private int requestVersion;
+        private int healthVersion;
+        private CanvasGroup inputGroup;
+        private const int CharacterLimit = 5;
+        private static OnlineSessionState Session => OnlineRuntimeRegistry.ActiveSession;
         private bool? backendReachable;
+        private DateTimeOffset ticketExpiry;
 
         private Image backdropImage;
         private Image vignetteImage;
@@ -89,6 +95,9 @@ namespace HuyenLo.Probes.UI
         private TMP_Text selectAccountMetaText;
         private Button selectEnterBtn;
         private Button selectExitBtn;
+        private Button previousBtn;
+        private Button nextBtn;
+        private Button addCharacterBtn;
 
         private RectTransform focusFrameRect;
         private float modeChangedAt;
@@ -106,13 +115,14 @@ namespace HuyenLo.Probes.UI
             EnsureBuilt();
             gameObject.SetActive(true);
             openedAt = Time.unscaledTime;
-            requestInFlight = false;
+            CancelRequest();
             useOnlineMode = !OnlineConfig.ForceOfflineCli &&
                 (OnlineConfig.ForceOnlineCli || (!ArenaUiRouter.IsAutomatedTestRun() && PlayerPrefs.GetInt("huyenlo_prefer_offline", 0) == 0));
-            OnlineRuntimeRegistry.ActiveSession.isOnlineMode = useOnlineMode;
-            OnlineRuntimeRegistry.ActiveSession.apiBaseUrl = OnlineConfig.ApiBaseUrl;
-            activeAccount = OfflineProfileStore.GetLastAccount();
-            chosenHeadIndex = activeAccount != null ? activeAccount.headIndex : 0;
+            if (!useOnlineMode || Session.apiBaseUrl != OnlineConfig.ApiBaseUrl) Session.Clear();
+            Session.isOnlineMode = useOnlineMode;
+            Session.apiBaseUrl = OnlineConfig.ApiBaseUrl;
+            activeAccount = null;
+            chosenHeadIndex = 0;
             UpdateModeBadge();
             if (useOnlineMode) _ = ProbeBackendHealthAsync();
             ShowMode(ScreenMode.Landing, clearError: true);
@@ -137,6 +147,7 @@ namespace HuyenLo.Probes.UI
             hostCanvas.overrideSorting = true;
             hostCanvas.sortingOrder = 600;
             gameObject.AddComponent<GraphicRaycaster>();
+            inputGroup = gameObject.AddComponent<CanvasGroup>();
 
             // 1. Full-screen pixelated game-world key art backdrop (covers any aspect ratio via EnvelopeParent)
             var bgHost = ArenaUiStyle.CreateRect("StartMenuBackdropHost", transform);
@@ -295,7 +306,11 @@ namespace HuyenLo.Probes.UI
             errorText.rectTransform.anchorMin = errorText.rectTransform.anchorMax = new Vector2(0.5f, 0f);
             errorText.rectTransform.pivot = new Vector2(0.5f, 0f);
             errorText.rectTransform.anchoredPosition = new Vector2(0f, 14f);
-            errorText.rectTransform.sizeDelta = new Vector2(510f, 24f);
+            errorText.rectTransform.sizeDelta = new Vector2(510f, 28f);
+            errorText.richText = false;
+            errorText.enableAutoSizing = true;
+            errorText.fontSizeMin = 10f;
+            errorText.fontSizeMax = 12.5f;
 
             BuildAuthPane(card.transform, theme);
             BuildCharacterPane(card.transform, theme);
@@ -453,7 +468,7 @@ namespace HuyenLo.Probes.UI
             chlg.childControlHeight = false;
 
             createBackBtn = ArenaUiStyle.CreateButton("CreateSwitchAccountBtn", createCmds, theme, "Quay lại", 134f, 40f, 13.5f,
-                () => ShowMode(ScreenMode.Landing, clearError: true));
+                BackFromCreation);
             createStartBtn = ArenaUiStyle.CreateButton("StartAdventureBtn", createCmds, theme, "Bắt đầu", 148f, 40f, 14.5f, OnCreateStartClicked);
 
             // Select right side
@@ -492,6 +507,39 @@ namespace HuyenLo.Probes.UI
             exitSelectRt.anchorMin = exitSelectRt.anchorMax = new Vector2(0.5f, 0f);
             exitSelectRt.pivot = new Vector2(0.5f, 0f);
             exitSelectRt.anchoredPosition = new Vector2(0f, 6f);
+
+            addCharacterBtn = ArenaUiStyle.CreateButton("AddCharacterBtn", selRt, theme, "Tạo thêm", 144f, 36f, 13.5f, () =>
+            {
+                chosenHeadIndex = 0;
+                ShowMode(ScreenMode.CreateCharacter, clearError: true);
+            });
+            var addRt = (RectTransform)addCharacterBtn.transform;
+            addRt.anchorMin = addRt.anchorMax = addRt.pivot = new Vector2(0.5f, 0f);
+            addRt.anchoredPosition = new Vector2(-76f, 6f);
+
+            previousBtn = ArenaUiStyle.CreateButton("PreviousCharacterBtn", cardBox.transform, theme, "Trước", 82f, 30f, 12f, () => CycleCharacter(-1));
+            nextBtn = ArenaUiStyle.CreateButton("NextCharacterBtn", cardBox.transform, theme, "Sau", 82f, 30f, 12f, () => CycleCharacter(1));
+            foreach (var button in new[] { previousBtn, nextBtn })
+            {
+                var rect = (RectTransform)button.transform;
+                rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0f);
+                rect.anchoredPosition = new Vector2(button == previousBtn ? -98f : 98f, 8f);
+            }
+        }
+
+        private void BackFromCreation()
+        {
+            ShowMode(useOnlineMode && Session.selectedCharacter != null
+                ? ScreenMode.SelectCharacter : ScreenMode.Landing, clearError: true);
+        }
+
+        private void CycleCharacter(int step)
+        {
+            if (!useOnlineMode || requestInFlight || Session.characters.Count < 2) return;
+            int count = Session.characters.Count;
+            int index = Session.characters.IndexOf(Session.selectedCharacter);
+            Session.selectedCharacter = Session.characters[(index + step + count) % count];
+            ShowMode(ScreenMode.SelectCharacter, clearError: true);
         }
 
         private char ValidateCredentialChar(string text, int charIndex, char addedChar)
@@ -504,9 +552,25 @@ namespace HuyenLo.Probes.UI
 
         public void ShowMode(ScreenMode nextMode, bool clearError)
         {
+            if (requestInFlight) return;
+            if (useOnlineMode)
+            {
+                CancelTicket();
+                if (nextMode == ScreenMode.Login || nextMode == ScreenMode.Register)
+                {
+                    Session.Clear();
+                    Session.isOnlineMode = true;
+                }
+            }
             mode = nextMode;
             modeChangedAt = Time.unscaledTime;
-            if (clearError && errorText != null) errorText.text = string.Empty;
+            if (clearError && errorText != null)
+            {
+                errorText.text = string.Empty;
+                errorText.color = ArenaUiStyle.TextRed;
+            }
+            if (mode != ScreenMode.Login && mode != ScreenMode.Register)
+                passwordField.SetTextWithoutNotify(string.Empty);
 
             bool isLanding = mode == ScreenMode.Landing;
             landingPane.SetActive(isLanding);
@@ -524,15 +588,14 @@ namespace HuyenLo.Probes.UI
             {
                 if (useOnlineMode)
                 {
-                    var sess = OnlineRuntimeRegistry.ActiveSession;
-                    bool hasOnlineSession = !string.IsNullOrEmpty(sess.accessToken) && !string.IsNullOrEmpty(sess.username);
+                    bool hasOnlineSession = !string.IsNullOrEmpty(Session.accessToken) && !string.IsNullOrEmpty(Session.username);
                     continueBtn.gameObject.SetActive(hasOnlineSession);
                     if (landingDockRect != null)
                         landingDockRect.sizeDelta = new Vector2(390f, hasOnlineSession ? 186f : 134f);
                     if (hasOnlineSession)
                     {
-                        string charSuffix = sess.selectedCharacter != null ? $" ({sess.selectedCharacter.name})" : "";
-                        continueLabel.text = $"Chơi tiếp · {sess.username}{charSuffix}";
+                        string charSuffix = Session.selectedCharacter != null ? $" ({Session.selectedCharacter.name})" : "";
+                        continueLabel.text = $"Chơi tiếp · {Session.username}{charSuffix}";
                     }
                     FocusSelectable(hasOnlineSession ? continueBtn : goLoginBtn);
                 }
@@ -570,6 +633,7 @@ namespace HuyenLo.Probes.UI
                 string curUser = useOnlineMode ? OnlineRuntimeRegistry.ActiveSession.username : activeAccount?.username;
                 subtitleText.text = !string.IsNullOrEmpty(curUser) ? $"Tài khoản: {curUser}" : "Tạo nhân vật";
                 charPaneTitle.text = "TẠO HÌNH NHÂN VẬT";
+                createStartBtn.GetComponentInChildren<TMP_Text>().text = useOnlineMode ? "Tạo nhân vật" : "Bắt đầu";
                 createRightPane.SetActive(true);
                 selectRightPane.SetActive(false);
                 if (charNameField != null)
@@ -589,17 +653,27 @@ namespace HuyenLo.Probes.UI
                 charPaneTitle.text = "CHỌN NHÂN VẬT";
                 createRightPane.SetActive(false);
                 selectRightPane.SetActive(true);
-                if (useOnlineMode && OnlineRuntimeRegistry.ActiveSession.selectedCharacter != null)
+                bool canCreate = useOnlineMode && Session.characters.Count < CharacterLimit;
+                addCharacterBtn.gameObject.SetActive(canCreate);
+                var exitRect = (RectTransform)selectExitBtn.transform;
+                exitRect.sizeDelta = new Vector2(canCreate ? 144f : 296f, 36f);
+                exitRect.anchoredPosition = new Vector2(canCreate ? 76f : 0f, 6f);
+                bool multiple = useOnlineMode && Session.characters.Count > 1;
+                previousBtn.gameObject.SetActive(multiple);
+                nextBtn.gameObject.SetActive(multiple);
+                selectAccountMetaText.alignment = useOnlineMode ? TextAlignmentOptions.Center : TextAlignmentOptions.BottomLeft;
+                ArenaUiStyle.Stretch(selectAccountMetaText.rectTransform, 12f, 8f, 12f, useOnlineMode ? 110f : 80f);
+                if (useOnlineMode && Session.selectedCharacter != null)
                 {
-                    var ch = OnlineRuntimeRegistry.ActiveSession.selectedCharacter;
+                    var ch = Session.selectedCharacter;
                     chosenHeadIndex = ch.headIndex;
                     selectCharNameText.text = ch.name;
                     string cls = ch.classId == 1 ? "Phái Kiếm" : ch.classId == 2 ? "Phái Cung" : "Tân Lữ";
                     string zoneLabel = ResolveZoneDisplayName(ch.lastMapId);
                     selectCharMetaText.text = $"Cấp {Mathf.Max(1, ch.level)} · {cls}\nKiểu tóc: {HairNames[Mathf.Clamp(chosenHeadIndex, 0, HairNames.Length - 1)]}\nKhu vực: {zoneLabel}";
-                    selectAccountMetaText.text = $"Tài khoản Online: {curUser} · Sẵn sàng vào giang hồ";
+                    selectAccountMetaText.text = $"Nhân vật {Session.characters.IndexOf(ch) + 1} / {Session.characters.Count}";
                 }
-                else if (activeAccount != null)
+                else if (!useOnlineMode && activeAccount != null)
                 {
                     chosenHeadIndex = activeAccount.headIndex;
                     selectCharNameText.text = string.IsNullOrEmpty(activeAccount.characterName) ? "Huyền Khách" : activeAccount.characterName;
@@ -649,10 +723,18 @@ namespace HuyenLo.Probes.UI
         private void ToggleOnlineOfflineMode()
         {
             if (requestInFlight) return;
+            if (OnlineConfig.ForceOfflineCli || OnlineConfig.ForceOnlineCli) return;
+            CancelTicket();
+            Session.Clear();
+            activeAccount = null;
+            chosenHeadIndex = 0;
             useOnlineMode = !useOnlineMode;
-            PlayerPrefs.SetInt("huyenlo_prefer_offline", useOnlineMode ? 0 : 1);
-            PlayerPrefs.Save();
-            OnlineRuntimeRegistry.ActiveSession.isOnlineMode = useOnlineMode;
+            if (!ArenaUiRouter.IsAutomatedTestRun())
+            {
+                PlayerPrefs.SetInt("huyenlo_prefer_offline", useOnlineMode ? 0 : 1);
+                PlayerPrefs.Save();
+            }
+            Session.isOnlineMode = useOnlineMode;
             UpdateModeBadge();
             if (useOnlineMode) _ = ProbeBackendHealthAsync();
             ShowMode(ScreenMode.Landing, clearError: true);
@@ -660,10 +742,11 @@ namespace HuyenLo.Probes.UI
 
         private async System.Threading.Tasks.Task ProbeBackendHealthAsync()
         {
+            int probe = ++healthVersion;
             backendReachable = null;
             UpdateModeBadge();
-            bool ok = await OnlineBackendClient.CheckHealthAsync(OnlineConfig.ApiBaseUrl);
-            if (!this || !gameObject.activeInHierarchy) return;
+            bool ok = await OnlineBackendClient.CheckHealthAsync(Session.apiBaseUrl);
+            if (!this || !gameObject.activeInHierarchy || !useOnlineMode || probe != healthVersion) return;
             backendReachable = ok;
             UpdateModeBadge();
         }
@@ -671,7 +754,7 @@ namespace HuyenLo.Probes.UI
         private void UpdateModeBadge()
         {
             if (modeSwitchBtn != null)
-                modeSwitchBtn.gameObject.SetActive(!ArenaUiRouter.IsAutomatedTestRun());
+                modeSwitchBtn.gameObject.SetActive(!ArenaUiRouter.IsAutomatedTestRun() && !OnlineConfig.ForceOfflineCli && !OnlineConfig.ForceOnlineCli);
             if (modeSwitchLabel != null)
                 modeSwitchLabel.text = useOnlineMode ? "Đổi sang Offline" : "Đổi sang Online";
             if (landingTaglineText != null)
@@ -688,9 +771,12 @@ namespace HuyenLo.Probes.UI
             string status = backendReachable == true
                 ? "Sẵn sàng"
                 : backendReachable == false
-                    ? "Chưa kết nối API (có thể đổi Offline)"
+                    ? "Chưa kết nối API"
                     : "Đang kiểm tra...";
-            serverBadgeText.text = $"Máy chủ Online ({OnlineConfig.ApiBaseUrl}) · {status}";
+            serverBadgeText.richText = false;
+            serverBadgeText.text = OnlineConfig.IsValidApiUrl(Session.apiBaseUrl)
+                ? $"Máy chủ Online ({Session.apiBaseUrl}) · {status}"
+                : "Địa chỉ API không hợp lệ.";
             serverBadgeText.color = backendReachable == false
                 ? new Color(1.00f, 0.72f, 0.56f, 0.95f)
                 : new Color(0.68f, 0.96f, 0.76f, 0.95f);
@@ -700,13 +786,7 @@ namespace HuyenLo.Probes.UI
         {
             if (useOnlineMode)
             {
-                var sess = OnlineRuntimeRegistry.ActiveSession;
-                if (string.IsNullOrEmpty(sess.accessToken))
-                {
-                    ShowMode(ScreenMode.Landing, clearError: true);
-                    return;
-                }
-                ShowMode(sess.selectedCharacter != null ? ScreenMode.SelectCharacter : ScreenMode.CreateCharacter, clearError: true);
+                _ = ContinueOnlineAsync();
                 return;
             }
             activeAccount = OfflineProfileStore.GetLastAccount();
@@ -717,6 +797,22 @@ namespace HuyenLo.Probes.UI
             }
             chosenHeadIndex = activeAccount.headIndex;
             ShowMode(activeAccount.hasCharacter ? ScreenMode.SelectCharacter : ScreenMode.CreateCharacter, clearError: true);
+        }
+
+        private async System.Threading.Tasks.Task ContinueOnlineAsync()
+        {
+            if (requestInFlight) return;
+            int version = BeginRequest("Đang tải danh sách nhân vật...");
+            var result = await Session.AuthorizedAsync(token => OnlineBackendClient.ListCharactersAsync(token, Session.apiBaseUrl));
+            if (!FinishRequest(version, result)) return;
+            if (!result.ok)
+            {
+                if (result.statusCode == 401) ShowFailure(result);
+                else serverBadgeText.text = result.errorMessage;
+                return;
+            }
+            Session.SetCharacters(result.data);
+            ShowCharacters();
         }
 
         private void OnAuthSubmitted()
@@ -746,60 +842,38 @@ namespace HuyenLo.Probes.UI
             if (requestInFlight) return;
             string u = (usernameField.text ?? string.Empty).Trim();
             string p = passwordField.text ?? string.Empty;
-            if (!OfflineProfileStore.ValidateCredential(u, "Tên tài khoản", out string err) ||
-                !OfflineProfileStore.ValidateCredential(p, "Mật khẩu", out err))
+            if (!ProfileValidation.ValidateCredential(u, "Tên tài khoản", out string err) ||
+                !ProfileValidation.ValidateCredential(p, "Mật khẩu", out err))
             {
                 errorText.text = err;
                 return;
             }
 
-            requestInFlight = true;
-            errorText.text = string.Empty;
-            if (authSubmitBtn != null) authSubmitBtn.interactable = false;
-            try
+            int version = BeginRequest("Đang xác thực...");
+            var res = mode == ScreenMode.Register
+                ? await OnlineBackendClient.RegisterAsync(u, p, Session.apiBaseUrl)
+                : await OnlineBackendClient.LoginAsync(u, p, Session.apiBaseUrl);
+            if (!FinishRequest(version, res)) return;
+            if (!res.ok)
             {
-                var res = mode == ScreenMode.Register
-                    ? await OnlineBackendClient.RegisterAsync(u, p, OnlineConfig.ApiBaseUrl)
-                    : await OnlineBackendClient.LoginAsync(u, p, OnlineConfig.ApiBaseUrl);
-
-                if (!this || !gameObject.activeInHierarchy) return;
-                if (!res.ok || res.data == null)
-                {
-                    backendReachable = !res.networkUnreachable;
-                    UpdateModeBadge();
-                    errorText.text = res.networkUnreachable
-                        ? $"{res.errorMessage} (Bấm \"Đổi sang Offline\" góc dưới phải nếu test cục bộ)"
-                        : res.errorMessage;
-                    return;
-                }
-
-                backendReachable = true;
-                UpdateModeBadge();
-                var sess = OnlineRuntimeRegistry.ActiveSession;
-                sess.isOnlineMode = true;
-                sess.accountId = res.data.accountId;
-                sess.username = res.data.username;
-                sess.accessToken = res.data.accessToken;
-                sess.refreshToken = res.data.refreshToken;
-                sess.characters.Clear();
-                if (res.data.characters != null) sess.characters.AddRange(res.data.characters);
-                sess.selectedCharacter = sess.characters.Count > 0 ? sess.characters[0] : null;
-                chosenHeadIndex = sess.selectedCharacter != null ? sess.selectedCharacter.headIndex : 0;
-
-                ShowMode(sess.selectedCharacter != null ? ScreenMode.SelectCharacter : ScreenMode.CreateCharacter, clearError: true);
+                errorText.text = res.errorMessage;
+                return;
             }
-            finally
-            {
-                requestInFlight = false;
-                if (authSubmitBtn != null) authSubmitBtn.interactable = true;
-            }
+            Session.ApplyLogin(res.data);
+            ShowCharacters();
+        }
+
+        private void ShowCharacters()
+        {
+            chosenHeadIndex = Session.selectedCharacter?.headIndex ?? 0;
+            ShowMode(Session.selectedCharacter != null ? ScreenMode.SelectCharacter : ScreenMode.CreateCharacter, clearError: true);
         }
 
         private void OnCreateStartClicked()
         {
             if (useOnlineMode)
             {
-                _ = CreateOnlineCharacterAndEnterAsync();
+                _ = CreateOnlineCharacterAsync();
                 return;
             }
             if (!OfflineProfileStore.ValidateCharacterName(charNameField.text, out string charName, out string err))
@@ -818,43 +892,28 @@ namespace HuyenLo.Probes.UI
             EnterWorld(activeAccount?.username ?? string.Empty, charName, chosenHeadIndex);
         }
 
-        private async System.Threading.Tasks.Task CreateOnlineCharacterAndEnterAsync()
+        private async System.Threading.Tasks.Task CreateOnlineCharacterAsync()
         {
             if (requestInFlight) return;
-            if (!OfflineProfileStore.ValidateCharacterName(charNameField.text, out string charName, out string err))
+            if (!ProfileValidation.ValidateCharacterName(charNameField.text, out string name, out string err))
             {
                 errorText.text = err;
                 return;
             }
 
-            var sess = OnlineRuntimeRegistry.ActiveSession;
-            if (string.IsNullOrEmpty(sess.accessToken))
+            int head = chosenHeadIndex;
+            int version = BeginRequest("Đang tạo nhân vật...");
+            var created = await Session.AuthorizedAsync(token =>
+                OnlineBackendClient.CreateCharacterAsync(token, name, head, Session.apiBaseUrl));
+            if (!FinishRequest(version, created)) return;
+            if (!created.ok)
             {
-                errorText.text = "Phiên đăng nhập đã hết. Vui lòng đăng nhập lại.";
+                ShowFailure(created);
                 return;
             }
-
-            requestInFlight = true;
-            errorText.text = string.Empty;
-            if (createStartBtn != null) createStartBtn.interactable = false;
-            try
-            {
-                var created = await OnlineBackendClient.CreateCharacterAsync(sess.accessToken, charName, chosenHeadIndex, OnlineConfig.ApiBaseUrl);
-                if (!this || !gameObject.activeInHierarchy) return;
-                if (!created.ok || created.data == null)
-                {
-                    errorText.text = created.errorMessage;
-                    return;
-                }
-                sess.characters.Add(created.data);
-                sess.selectedCharacter = created.data;
-                await EnterWorldOnlineAsync(sess.selectedCharacter);
-            }
-            finally
-            {
-                requestInFlight = false;
-                if (createStartBtn != null) createStartBtn.interactable = true;
-            }
+            Session.characters.Add(created.data);
+            Session.selectedCharacter = created.data;
+            ShowCharacters();
         }
 
         private void OnSelectEnterWorldClicked()
@@ -874,52 +933,106 @@ namespace HuyenLo.Probes.UI
 
         private async System.Threading.Tasks.Task EnterSelectedOnlineAsync()
         {
-            if (requestInFlight) return;
-            var sess = OnlineRuntimeRegistry.ActiveSession;
-            if (sess.selectedCharacter == null)
+            if (requestInFlight || Session.selectedCharacter == null) return;
+            var bridge = OnlineRuntimeRegistry.Bridge;
+            if (bridge?.IsConnectionActive == true)
             {
-                ShowMode(ScreenMode.CreateCharacter, clearError: true);
+                errorText.text = "Đang có kết nối tới máy chủ. Vui lòng chờ.";
                 return;
             }
-            requestInFlight = true;
-            errorText.text = string.Empty;
-            if (selectEnterBtn != null) selectEnterBtn.interactable = false;
-            try
+            var character = Session.selectedCharacter;
+            Session.activeTicket = null;
+            int version = BeginRequest("Đang xin vé vào game...");
+            var result = await Session.AuthorizedAsync(token =>
+                OnlineBackendClient.RequestTicketAsync(token, character.characterId, Session.apiBaseUrl));
+            if (!FinishRequest(version, result) || Session.selectedCharacter != character) return;
+            if (!result.ok)
             {
-                await EnterWorldOnlineAsync(sess.selectedCharacter);
+                ShowFailure(result);
+                return;
             }
-            finally
+            if (!result.data.IsValidFor(character.characterId, DateTimeOffset.UtcNow, out ticketExpiry))
             {
-                requestInFlight = false;
-                if (selectEnterBtn != null) selectEnterBtn.interactable = true;
+                errorText.text = "Vé không hợp lệ hoặc đã hết hạn. Vui lòng thử lại.";
+                return;
             }
+
+            // A ticket is only an invitation to connect. Admission belongs to the game server.
+            Session.activeTicket = result.data;
+            bridge = OnlineRuntimeRegistry.Bridge;
+            if (bridge == null)
+            {
+                errorText.color = ArenaUiStyle.TextGold;
+                errorText.text = "Đã nhận vé. Chưa có kết nối tới máy chủ trò chơi.";
+                return;
+            }
+            if (!bridge.TryStartConnection(result.data, character, out var error))
+            {
+                Session.activeTicket = null;
+                errorText.text = error;
+                return;
+            }
+            errorText.color = ArenaUiStyle.TextGold;
+            errorText.text = "Đang chờ máy chủ xác nhận. Chọn Thoát để hủy.";
+            selectEnterBtn.interactable = false;
         }
 
-        private async System.Threading.Tasks.Task EnterWorldOnlineAsync(OnlineCharacterSummary character)
+        private void ShowFailure<T>(OnlineApiResult<T> result)
         {
-            var sess = OnlineRuntimeRegistry.ActiveSession;
-            var ticketRes = await OnlineBackendClient.RequestTicketAsync(sess.accessToken, character.characterId, OnlineConfig.ApiBaseUrl);
-            if (!this || !gameObject.activeInHierarchy) return;
-            if (!ticketRes.ok || ticketRes.data == null)
+            if (result.statusCode == 401)
             {
-                errorText.text = ticketRes.errorMessage;
+                ShowMode(ScreenMode.Login, clearError: true);
+                errorText.text = "Phiên đã hết hạn. Vui lòng đăng nhập lại.";
                 return;
             }
+            errorText.text = result.errorMessage;
+        }
 
-            sess.activeTicket = ticketRes.data;
-            var bridge = OnlineRuntimeRegistry.Bridge;
-            if (bridge != null)
-            {
-                bridge.ConnectWithTicket(
-                    ticketRes.data,
-                    character,
-                    onJoined: () => EnterWorld(sess.username, character.name, character.headIndex),
-                    onError: msg => { if (errorText != null) errorText.text = msg; });
-                return;
-            }
+        private int BeginRequest(string status)
+        {
+            ++healthVersion;
+            requestInFlight = true;
+            inputGroup.interactable = false;
+            errorText.color = ArenaUiStyle.TextGold;
+            errorText.text = status;
+            if (mode == ScreenMode.Landing) serverBadgeText.text = status;
+            return ++requestVersion;
+        }
 
-            // ONL-02 pre-ONL-03 fallback: Backend auth + ticket verified; enter local scene safely.
-            EnterWorld(sess.username, character.name, character.headIndex);
+        private bool FinishRequest<T>(int version, OnlineApiResult<T> response)
+        {
+            if (!this || !isActiveAndEnabled || version != requestVersion) return false;
+            requestInFlight = false;
+            inputGroup.interactable = true;
+            errorText.color = ArenaUiStyle.TextRed;
+            errorText.text = string.Empty;
+            backendReachable = response.ok || (!response.networkUnreachable && response.statusCode >= 400 && response.statusCode < 500);
+            UpdateModeBadge();
+            return true;
+        }
+
+        private void CancelRequest()
+        {
+            ++healthVersion;
+            ++requestVersion;
+            if (requestInFlight) Session.Clear();
+            requestInFlight = false;
+            if (inputGroup != null) inputGroup.interactable = true;
+        }
+
+        private void CancelTicket()
+        {
+            if (Session.activeTicket == null) return;
+            if (!selectEnterBtn.interactable && OnlineRuntimeRegistry.Bridge?.IsConnectionActive == true)
+                OnlineRuntimeRegistry.Bridge.Disconnect();
+            Session.activeTicket = null;
+            selectEnterBtn.interactable = true;
+        }
+
+        private void OnDisable()
+        {
+            if (built && useOnlineMode) CancelTicket();
+            CancelRequest();
         }
 
         private void EnterWorld(string username, string characterName, int headIndex)
@@ -933,6 +1046,13 @@ namespace HuyenLo.Probes.UI
             if (mode == ScreenMode.CreateCharacter || mode == ScreenMode.SelectCharacter)
                 portraitPreview?.Tick(Time.unscaledTime - openedAt);
             UpdateFocusVisual();
+            if (useOnlineMode && mode == ScreenMode.SelectCharacter && Session.activeTicket != null &&
+                (DateTimeOffset.UtcNow >= ticketExpiry || (!selectEnterBtn.interactable && OnlineRuntimeRegistry.Bridge?.IsConnectionActive != true)))
+            {
+                CancelTicket();
+                errorText.color = ArenaUiStyle.TextRed;
+                errorText.text = "Vé hết hạn hoặc kết nối đã dừng. Vui lòng thử lại.";
+            }
 
             if (Time.unscaledTime - openedAt < 0.18f || Time.unscaledTime - modeChangedAt < 0.14f) return;
             var kb = UnityEngine.InputSystem.Keyboard.current;
@@ -953,9 +1073,11 @@ namespace HuyenLo.Probes.UI
         {
             if (!built || !gameObject.activeInHierarchy) return;
 
+            if (requestInFlight) return;
             if (escape)
             {
-                if (mode != ScreenMode.Landing)
+                if (mode == ScreenMode.CreateCharacter) BackFromCreation();
+                else if (mode != ScreenMode.Landing)
                     ShowMode(ScreenMode.Landing, clearError: true);
                 return;
             }
@@ -1031,7 +1153,10 @@ namespace HuyenLo.Probes.UI
             }
             else if (mode == ScreenMode.SelectCharacter)
             {
-                if (selectEnterBtn != null) buffer[count++] = selectEnterBtn;
+                if (selectEnterBtn != null && selectEnterBtn.interactable) buffer[count++] = selectEnterBtn;
+                if (addCharacterBtn.gameObject.activeSelf) buffer[count++] = addCharacterBtn;
+                if (previousBtn.gameObject.activeSelf) buffer[count++] = previousBtn;
+                if (nextBtn.gameObject.activeSelf) buffer[count++] = nextBtn;
                 if (selectExitBtn != null) buffer[count++] = selectExitBtn;
             }
             return count;
@@ -1090,6 +1215,11 @@ namespace HuyenLo.Probes.UI
 
         private void MoveHorizontal(int dir, GameObject curGo)
         {
+            if (mode == ScreenMode.SelectCharacter && useOnlineMode)
+            {
+                CycleCharacter(dir);
+                return;
+            }
             if (mode == ScreenMode.Login || mode == ScreenMode.Register)
             {
                 if (curGo == authBackBtn.gameObject) FocusSelectable(authSubmitBtn);
@@ -1113,7 +1243,7 @@ namespace HuyenLo.Probes.UI
         {
             if (curGo != null && curGo.TryGetComponent<Button>(out var btn))
             {
-                btn.onClick.Invoke();
+                if (btn.IsInteractable()) btn.onClick.Invoke();
                 return;
             }
             if (mode == ScreenMode.Login || mode == ScreenMode.Register)
