@@ -470,7 +470,7 @@ namespace HuyenLo.Probes.Simulation
 
         private static string ResolveCatalogTemplateId(string rawId) => rawId ?? string.Empty;
 
-        private static bool ShouldExcludeWeaponSlot(string mobId, int mobLevel)
+        public static bool ShouldExcludeWeaponSlot(string mobId, int mobLevel)
         {
             if (mobLevel <= 4) return true;
             return !string.IsNullOrEmpty(mobId) &&

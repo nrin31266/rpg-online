@@ -6,6 +6,58 @@ namespace HuyenLo.Gameplay.Domain.Tests
 {
     public sealed class DomainProgressionAndBossTests
     {
+        [TestCase(3199, 32000, true, false, false)]
+        [TestCase(3200, 32000, true, true, true)]
+        [TestCase(3201, 32000, true, true, true)]
+        [TestCase(4, 100, false, false, false)]
+        [TestCase(5, 100, false, false, true)]
+        [TestCase(19, 100, false, false, true)]
+        [TestCase(20, 100, false, true, true)]
+        [TestCase(21, 100, false, true, true)]
+        [TestCase(9, 49, false, false, true)]
+        [TestCase(10, 49, false, true, true)]
+        public void CreditAndPickupUseRuntimeHp(int lost, int max, bool boss, bool credit, bool pickup)
+        {
+            Assert.AreEqual(credit, ProgressionCurve.MeetsCreditThreshold(lost, max, boss));
+            Assert.AreEqual(pickup, ProgressionCurve.MeetsPickupThreshold(lost, max, boss));
+        }
+
+        [Test]
+        public void BossUsesNewTargetRangeAndKeepsRockPositionsUntilImpact()
+        {
+            var boss = new BossEncounterState(Vector2.zero);
+            var near = new BossParticipantSnapshot { PlayerId = "one", IsAlive = true, IsConnected = true };
+            var far = new BossParticipantSnapshot { PlayerId = "two", IsAlive = true, IsConnected = true,
+                Position = Vector2.right * 9 };
+            boss.RecordDamage("one", 100);
+            boss.RecordDamage("two", 110);
+            boss.Step(.02f, new[] { near, far }, out var ev, useTargetRange: true);
+            Assert.IsTrue(ev.StartedAction);
+            Assert.AreEqual(BossPattern.NhamThachRoi, ev.StartedPattern);
+            var cast = boss.ActiveAction;
+            far.IsConnected = false;
+            boss.Step(.2f, new[] { near, far }, out _, useTargetRange: true);
+            Assert.AreEqual("one", boss.CurrentTargetId);
+            Assert.AreEqual(cast.RockZone1, boss.ActiveAction.RockZone1);
+            Assert.IsTrue(BossEncounterState.Hits(cast, 1, near.Position));
+            Assert.IsFalse(BossEncounterState.Hits(cast, 1, Vector2.up * 5));
+            boss.Step(1.02f, new[] { near }, out ev, useTargetRange: true);
+            Assert.IsTrue(ev.ResolvedAction);
+            boss.Step(.02f, new[] { near }, out ev, useTargetRange: true);
+            Assert.IsFalse(ev.ResolvedAction);
+        }
+
+        [Test]
+        public void BossFacingAndJumpAreEvaluatedAtImpact()
+        {
+            var cast = new BossActionState { Pattern = BossPattern.NhamTrao };
+            Assert.IsTrue(BossEncounterState.Hits(cast, -1, Vector2.left * 2.95f));
+            Assert.IsFalse(BossEncounterState.Hits(cast, 1, Vector2.left * 2.95f));
+            cast.Pattern = BossPattern.DiaChan;
+            Assert.IsTrue(BossEncounterState.Hits(cast, 1, new Vector2(5.5f, .55f)));
+            Assert.IsFalse(BossEncounterState.Hits(cast, 1, new Vector2(5.5f, .56f)));
+        }
+
         [Test]
         public void ExpTableMatchesCanonicalTotalsAndCapsAtLevel20()
         {

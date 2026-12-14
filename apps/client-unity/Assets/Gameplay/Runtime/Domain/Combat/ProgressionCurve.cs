@@ -37,6 +37,14 @@ namespace HuyenLo.Gameplay.Domain
         public const float AssistRadiusUnits = 8f;
         public const float AssistRecencySeconds = 10f;
 
+        // Compare integer HP, including the boundary, without rounding the displayed percentage.
+        public static bool MeetsCreditThreshold(int actualHpLost, int maxHp, bool boss) =>
+            maxHp > 0 && (long)actualHpLost * (boss ? 10 : 5) >= maxHp;
+
+        public static bool MeetsPickupThreshold(int actualHpLost, int maxHp, bool boss) =>
+            maxHp > 0 && (long)actualHpLost * (boss ? 10 : 20) >= maxHp;
+
+
         // Index 1..20; ExpToNext[level] is EXP required to advance from level -> level + 1.
         private static readonly int[] ExpToNext =
         {

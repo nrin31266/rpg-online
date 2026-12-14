@@ -226,12 +226,36 @@ namespace HuyenLo.Gameplay.Domain
             contributionByPlayer.Clear();
         }
 
+        public static bool Hits(BossActionState action, int facing, Vector2 feet)
+        {
+            var delta = feet - action.OriginPosition;
+            float forward = delta.x * facing;
+            switch (action.Pattern)
+            {
+                case BossPattern.Basic:
+                    return forward >= -.45f && forward <= 2.1f && Math.Abs(delta.y) <= 1.35f;
+                case BossPattern.NhamTrao:
+                    return forward >= -.35f && forward <= 2.95f && Math.Abs(delta.y) <= 1.45f;
+                case BossPattern.DiaChan:
+                    return Math.Abs(delta.x) <= 5.5f && delta.y <= .55f;
+                case BossPattern.NhamThachRoi:
+                    for (int i = 0; i < action.RockZoneCount; i++)
+                    {
+                        var d = feet - (i == 0 ? action.RockZone0 : i == 1 ? action.RockZone1 : action.RockZone2);
+                        if (Math.Abs(d.x) <= 1.6f && Math.Abs(d.y) <= 1.6f) return true;
+                    }
+                    break;
+            }
+            return false;
+        }
+
         public void Step(
             float deltaTime,
             IReadOnlyList<BossParticipantSnapshot> participants,
             out BossStepEvents events,
             bool allowMeleeStart = true,
-            bool allowDiaChanStart = true)
+            bool allowDiaChanStart = true,
+            bool useTargetRange = false)
         {
             events = default;
             if (deltaTime < 0f || CurrentHp <= 0) return;
@@ -291,6 +315,17 @@ namespace HuyenLo.Gameplay.Domain
 
             if (ActionWaitRemaining > 0f || string.IsNullOrEmpty(CurrentTargetId)) return;
 
+            if (useTargetRange)
+            {
+                foreach (var p in validBuffer)
+                {
+                    if (p.PlayerId != CurrentTargetId) continue;
+                    var delta = p.Position - CurrentPosition;
+                    allowMeleeStart = Math.Abs(delta.x) <= 2.35f && Math.Abs(delta.y) <= 1.6f;
+                    allowDiaChanStart = Math.Abs(delta.x) <= 5.5f && Math.Abs(delta.y) <= 2.5f;
+                    break;
+                }
+            }
             StartNextAction(ref events, allowMeleeStart, allowDiaChanStart);
         }
 

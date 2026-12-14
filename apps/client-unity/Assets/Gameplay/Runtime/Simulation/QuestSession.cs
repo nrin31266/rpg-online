@@ -1208,7 +1208,7 @@ namespace HuyenLo.Probes.Simulation
                     ResolveCurrentZoneId() == ArenaMockZoneManager.TrucAnhLamZoneId;
         }
 
-        private static string MapForZone(string zone) => zone switch
+        public static string MapForZone(string zone) => zone switch
         {
             ArenaMockZoneManager.VanKheZoneId => "VanKheThon",
             ArenaMockZoneManager.ThanhTrucVienZoneId => "ThanhTrucVien",

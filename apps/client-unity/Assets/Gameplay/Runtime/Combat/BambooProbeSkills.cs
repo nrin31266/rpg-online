@@ -495,10 +495,8 @@ namespace HuyenLo.Probes
                 int index=skillTargets[i];
                 if(!Valid(index,skillLives[i])) continue;
                 if(actionSkill==5 && (index==actionTarget?!primary:!CanPropagate(actionOrigin,linkOrigin,Center(mobs[index]),actionSkill))) continue;
-                float power=actionSkill==5 ? SpreadPower(i) : actionSkill==3 ? 2.8f-i*.2f : actionSkill==6 && i>0 ? 1.6f : Skills[actionSkill].power;
-                float distance=Vector2.Distance(actionOrigin,Center(mobs[index]));
-                if(masterySnapshot && (actionSkill>=1 && actionSkill<=3 && distance<=1.2f || actionSkill>=4 && distance>=4)) power*=1.12f;
-                if(actionSkill>=1) power*=skillDamageBonusSnapshot;
+                float power = SkillPower(actionSkill, i, Vector2.Distance(actionOrigin, Center(mobs[index])),
+                    masterySnapshot, skillDamageBonusSnapshot);
                 var m=mobs[index];
                 int damage=RollDamage(attackSnapshot*power,m.stats.defense,accuracySnapshot,m.stats.evasion,true,out bool critical,critSnapshot);
                 HurtMob(index,damage,actionFacing,critical,skillIndex:actionSkill); ResolvedHits++;
@@ -509,13 +507,29 @@ namespace HuyenLo.Probes
             }
             if(skillArt!=null)skillArt.PresentLinks(actionTarget,linkVisual);
         }
+        public static float SkillPower(int skill, int index, float distance, bool mastery, float bonus)
+        {
+            float power = skill == 5 ? SpreadPower(index) : skill == 3 ? 2.8f - index * .2f :
+                skill == 6 && index > 0 ? 1.6f : Skills[skill].power;
+            if (mastery && (skill >= 1 && skill <= 3 && distance <= 1.2f || skill >= 4 && distance >= 4))
+                power *= 1.12f;
+            return skill >= 1 ? power * bonus : power;
+        }
+
+        public static float StatusChance(int skill, bool boss, bool linh) => skill switch {
+            2 => .04f, 3 => .7f, 5 => boss ? .02f : linh ? .03f : .05f,
+            6 => boss ? 1 : linh ? .40f : .55f, _ => 0
+        };
+
+        public static int BurnDamage(int attack, int defense) => Mathf.Max(1, Round(.06f * attack * 100 / (100 + defense)));
+
         private static float SpreadPower(int index) => index==0 ? .7f : index==1 ? .6f : .5f;
         private void ApplySkillStatus(Mob m,int skill)
         {
-            if((skill==2 || skill==3) && UnityEngine.Random.value<(skill==2 ? .04f : .7f))
+            if((skill==2 || skill==3) && UnityEngine.Random.value<StatusChance(skill, false, false))
             { if(m.burnUntil<clock) m.burnNext=clock+1; m.burnUntil=clock+6; m.burnAttack=attackSnapshot; }
             if((skill!=5 && skill!=6) || clock<m.frozenUntil || clock<m.freezeProtectedUntil) return;
-            float chance=skill==5 ? (m.view.Definition.boss ? .02f : m.IsLinhBien ? .03f : .05f) : m.view.Definition.boss ? 1 : m.IsLinhBien ? .40f : .55f;
+            float chance=StatusChance(skill, m.view.Definition.boss, m.IsLinhBien);
             if(UnityEngine.Random.value>=chance) return;
             if(m.view.Definition.boss) { m.slowUntil=clock+3; BossEncounter?.ApplySlow(3f); }
             else { m.frozenUntil=clock+1.5f; m.freezeProtectedUntil=m.frozenUntil+3; m.resolved=true; m.ranged=false; m.state=MobState.Idle; m.flight=null; }
@@ -528,7 +542,7 @@ namespace HuyenLo.Probes
             if(m.burnUntil>0 && clock>=m.burnNext && m.burnNext<=m.burnUntil+.0001f)
             {
                 m.burnNext+=1; int index=Array.IndexOf(mobs,m);
-                HurtMob(index,Mathf.Max(1,Round(.06f*m.burnAttack*100/(100+m.stats.defense))),recoil:false,direct:false);
+                HurtMob(index,BurnDamage(m.burnAttack, m.stats.defense),recoil:false,direct:false);
                 if(m.hp<=0) return true;
             }
             if(clock<m.slowUntil && m.nextAttack>clock && m.state!=MobState.Attack && m.state!=MobState.Recovery) m.nextAttack+=dt*.25f;

@@ -439,36 +439,43 @@ namespace HuyenLo.Probes
         {
             if (m?.view == null || m.view.Definition == null) return;
             var def = m.view.Definition;
+            m.stats = BuildMobStats(def, m.level, m.IsLinhBien, definition);
+        }
+
+        public static BambooProbeCombatDefinition.Fighter BuildMobStats(BambooProbeMobDefinition def,
+            int level, bool linhBien, BambooProbeCombatDefinition definition)
+        {
             var template = def.id == "nso-reference-178" ? definition.wolf : definition.bandit;
-            m.stats = StatsAtLevel(def.displayName, m.level > 0 ? m.level : def.level > 0 ? def.level : template.level, template);
+            var stats = StatsAtLevel(def.displayName, level > 0 ? level : def.level > 0 ? def.level : template.level, template);
             switch (def.id)
             {
                 case "arena-53":
-                    m.stats.speed = 1.65f; m.stats.melee = 1.25f; m.stats.ranged = 5.0f; m.stats.interval = 2.1f; m.stats.rangedHit = 0.30f;
+                    stats.speed = 1.65f; stats.melee = 1.25f; stats.ranged = 5.0f; stats.interval = 2.1f; stats.rangedHit = 0.30f;
                     break;
                 case "arena-178":
                 case "nso-reference-178":
-                    m.stats.speed = 2.4f; m.stats.melee = 1.0f; m.stats.ranged = 5.2f; m.stats.interval = 2.05f; m.stats.rangedHit = 0.35f;
+                    stats.speed = 2.4f; stats.melee = 1.0f; stats.ranged = 5.2f; stats.interval = 2.05f; stats.rangedHit = 0.35f;
                     break;
                 case "arena-131":
-                    m.stats.speed = 2.4f; m.stats.melee = 1.0f; m.stats.ranged = 5.2f; m.stats.interval = 2.1f; m.stats.rangedHit = 0.35f;
+                    stats.speed = 2.4f; stats.melee = 1.0f; stats.ranged = 5.2f; stats.interval = 2.1f; stats.rangedHit = 0.35f;
                     break;
                 case "arena-134":
-                    m.stats.speed = 2.1f; m.stats.melee = 0.8f; m.stats.ranged = 5.6f; m.stats.interval = 1.95f; m.stats.rangedHit = 0.35f;
+                    stats.speed = 2.1f; stats.melee = 0.8f; stats.ranged = 5.6f; stats.interval = 1.95f; stats.rangedHit = 0.35f;
                     break;
                 case "arena-222":
-                    m.stats.speed = 2.2f; m.stats.melee = 1.2f; m.stats.ranged = 5.4f; m.stats.interval = 1.85f; m.stats.rangedHit = 0.30f;
+                    stats.speed = 2.2f; stats.melee = 1.2f; stats.ranged = 5.4f; stats.interval = 1.85f; stats.rangedHit = 0.30f;
                     break;
                 case "arena-203":
-                    m.stats.speed = 1.45f; m.stats.melee = 1.15f; m.stats.ranged = 4.8f; m.stats.interval = 2.15f; m.stats.rangedHit = 0.32f;
+                    stats.speed = 1.45f; stats.melee = 1.15f; stats.ranged = 4.8f; stats.interval = 2.15f; stats.rangedHit = 0.32f;
                     break;
                 case "arena-218":
-                    m.stats.speed = 1.85f; m.stats.melee = 1.4f; m.stats.ranged = 6.0f; m.stats.interval = 1.85f; m.stats.rangedHit = 0.30f;
+                    stats.speed = 1.85f; stats.melee = 1.4f; stats.ranged = 6.0f; stats.interval = 1.85f; stats.rangedHit = 0.30f;
                     break;
             }
-            if (m.IsLinhBien) { m.stats.hp *= 5; m.stats.attack = Mathf.FloorToInt(m.stats.attack * 1.45f + .5f); m.stats.interval = Mathf.Min(m.stats.interval, 2.0f); }
-            if (def.boss) { m.stats.hp = Mathf.FloorToInt(m.stats.hp * 10f + .5f); m.stats.attack = Mathf.FloorToInt(m.stats.attack * 1.55f + .5f); m.stats.accuracy = Mathf.FloorToInt(m.stats.accuracy * 1.6f + .5f); m.stats.interval = Mathf.Min(m.stats.interval, 1.8f); }
-            if (def.dummy) m.stats.hp = 60;
+            if (linhBien) { stats.hp *= 5; stats.attack = Mathf.FloorToInt(stats.attack * 1.45f + .5f); stats.interval = Mathf.Min(stats.interval, 2.0f); }
+            if (def.boss) { stats.hp = Mathf.FloorToInt(stats.hp * 10f + .5f); stats.attack = Mathf.FloorToInt(stats.attack * 1.55f + .5f); stats.accuracy = Mathf.FloorToInt(stats.accuracy * 1.6f + .5f); stats.interval = Mathf.Min(stats.interval, 1.8f); }
+            if (def.dummy) stats.hp = 60;
+            return stats;
         }
 
         public bool DevPromoteRandomMobToLinhBien()
@@ -1046,7 +1053,7 @@ namespace HuyenLo.Probes
         }
         public static int Damage(float attack, int defense, float variation, bool crit)
             => Mathf.Max(1, Mathf.FloorToInt(attack * 100f / (100 + defense) * variation * (crit ? 1.5f : 1) + .5f));
-        private static int RollDamage(float attack, int defense, int accuracy, int evasion, bool player, out bool critical, float critChance = 0.05f)
+        public static int RollDamage(float attack, int defense, int accuracy, int evasion, bool player, out bool critical, float critChance = 0.05f)
         {
             critical = false;
             float evade = .02f + .43f * evasion / (evasion + 2.5f * accuracy);
