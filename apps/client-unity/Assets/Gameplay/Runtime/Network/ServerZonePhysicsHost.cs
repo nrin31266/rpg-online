@@ -72,24 +72,6 @@ namespace HuyenLo.Probes.Network
             return zone;
         }
 
-        internal static BambooProbeMotor Spawn(OnlineZone zone, Vector2 feet)
-        {
-            var actor = new GameObject("ServerActor");
-            SceneManager.MoveGameObjectToScene(actor, zone.gameObject.scene);
-            actor.transform.position = feet;
-            var box = actor.AddComponent<BoxCollider2D>();
-            box.sharedMaterial = zone.feetMaterial;
-            box.size = new Vector2(.65f,1.35f);
-            box.offset = new Vector2(0,.675f);
-            var body = actor.AddComponent<Rigidbody2D>();
-            body.freezeRotation = true;
-            body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
-            var motor = actor.AddComponent<BambooProbeMotor>();
-            motor.enabled = false; // Only the network tick may step the motor.
-            if (motor.PlaceOnGround(feet)) return motor;
-            UnityEngine.Object.Destroy(actor);
-            return null;
-        }
     }
 }
 #endif

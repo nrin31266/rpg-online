@@ -27,10 +27,10 @@ def post(route, payload, *, bearer=None, internal=False):
         raise
 
 
-def create():
+def create(head=1, name=None):
     account = {"username": "hl" + secrets.token_hex(5), "password": secrets.token_hex(8)}
     auth = post("/api/v1/auth/register", account)
-    actor = post("/api/v1/characters", {"name": "NV" + secrets.token_hex(5), "headIndex": 1},
+    actor = post("/api/v1/characters", {"name": name or "NV" + secrets.token_hex(5), "headIndex": head},
                  bearer=auth["accessToken"])
     return account, actor["characterId"], auth["accessToken"]
 

@@ -427,7 +427,7 @@ namespace HuyenLo.Probes.UI
             return mobFocusShown || npcFocusShown;
         }
 
-        private static void ApplyPlayerClassOverheadStyle(int playerClass, Image hpFill, TMP_Text label, ArenaUiTheme theme)
+        public static void ApplyPlayerClassOverheadStyle(int playerClass, Image hpFill, TMP_Text label, ArenaUiTheme theme)
         {
             if (hpFill != null && theme != null)
             {

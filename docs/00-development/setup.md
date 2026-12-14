@@ -76,6 +76,20 @@ python3 tools/check_online_zones.py "$HUYENLO_BUILD_DIR/Client/HuyenLo.x86_64" /
 
 Thêm `--headless` sau thư mục log để dùng hai Client Linux tắt đồ họa. Dùng thư mục mới cho mỗi lượt. Hai tiến trình đăng nhập bằng API, xin vé và sử dụng cùng bridge, FishNet và cổng như khi chơi. Sau khi cả hai thoát, trình thử mở lại Client B để kiểm tra vị trí khôi phục tại SafeAnchor. Kiểm tra log `stay.log`, `walk.log`, các dòng `ADMIT`, `RELEASE` của Server và bản đồ đã lưu. Ca này tự gửi input, không thao tác chuột trên Start Menu. Chạy thêm các PlayMode test `ZoneIsolationTests`, `BambooProbeMotorTests`, `MapJourneyTests.OfflineStartMenuValidationCreateSelectAndProfileNameWork`, `MapJourneyTests.FreshSword` và `MapJourneyTests.FreshBow`.
 
+## ONL-04 — Kiểm tra người chơi cùng map
+
+Dùng bản Client và Dedicated cùng revision theo [hướng dẫn build ONL-03](#build-và-chạy-onl-03-trên-linux). Với hai tài khoản khác nhau, cho A và B đi về hai phía để tách khỏi điểm xuất hiện chung. Đối chiếu tên, kiểu tóc và chuyển động từ cả hai cửa sổ. Dùng Tab để đổi mục tiêu hoặc nhấn vào người chơi. Khi đã chọn, nhấn E, Enter hoặc **Xem thông tin**. Nhấn 2 hoặc Esc để đóng. Esc khi không chọn ai sẽ ngắt phiên.
+
+- Giữ phím lên hoặc Space để nhảy hai nhịp. Trên cầu gỗ ở Vân Khê Thôn, nhấn xuống để rơi qua sàn, giữ xuống để chìm. Kiểm tra người kia vẫn đứng trên cầu.
+- Cho B qua cổng đông khi A đang xem B. Bảng thông tin và mục tiêu trên A phải biến mất. Cho A đi theo và kiểm tra mỗi người chỉ thấy một bản của người kia. Khi quay lại, kiểm tra camera không vượt ra ngoài biên map.
+- Dùng bản QA có `HUYENLO_SMOKE=1` và Backend riêng như phần trên. Lệnh sau tạo ba tài khoản, chạy ba tiến trình Unity, đăng nhập lại một nhân vật và dùng proxy UDP loopback riêng cho từng Client. Thay 17770 bằng cổng Dedicated thực tế. Thư mục log phải chưa tồn tại.
+
+```bash
+HL_TEST_API_PORT=15080 python3 tools/check_online_players.py "$HUYENLO_BUILD_DIR/Client/HuyenLo.x86_64" /tmp/hl-players --game-port 17770 --network
+```
+
+Thêm `--headless` để tắt đồ họa. Với `--network`, proxy đặt trễ hai chiều tổng cộng 50, 100 và 200 ms, kèm tỷ lệ bỏ gói mỗi chiều 0%, 2% và 5%. Kiểm tra tiến độ di chuyển và sai lệch tọa độ giữa hai máy khi đứng yên. Đây là mô phỏng có kiểm soát trên một máy. Đánh giá cảm giác điều khiển và hình ảnh cần chạy thêm bản có đồ họa.
+
 ## Git LFS và làm việc trên hai hệ điều hành
 
 `.gitattributes` đưa artwork/media nhị phân vào LFS; scene, prefab, C#, `.asset` và `.meta` vẫn là text trong Git. LFS filters được bootstrap cài cục bộ, pre-push upload LFS object trước Git refs; pre-commit vẫn kiểm staged files/size.

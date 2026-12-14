@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using HuyenLo.Probes.Simulation;
@@ -27,6 +28,8 @@ namespace HuyenLo.Probes.Network
         public ArenaMockZoneManager.ZoneNpcPlacement[] npcs;
         public MobSpawn[] mobs;
         public PhysicsMaterial2D feetMaterial;
+        public Economy.ArenaItemCatalog catalog;
+        public UI.ArenaUiTheme theme;
         public string id;
         public Vector2 entry, safe;
         public Exit[] exits;
@@ -34,6 +37,34 @@ namespace HuyenLo.Probes.Network
         public Collider2D bounds;
         public PhysicsScene2D World => gameObject.scene.GetPhysicsScene2D();
         readonly RaycastHit2D[] hits = new RaycastHit2D[64];
+
+        Collider2D[] surfaces;
+        internal static BambooProbeMotor Spawn(OnlineZone zone, Vector2 feet, bool prediction = false)
+        {
+            var actor = new GameObject(prediction ? "OwnerPrediction" : "ServerActor");
+            SceneManager.MoveGameObjectToScene(actor, zone.gameObject.scene);
+            actor.transform.position = feet;
+            var box = actor.AddComponent<BoxCollider2D>();
+            box.sharedMaterial = zone.feetMaterial;
+            box.size = new Vector2(.65f,1.35f);
+            box.offset = new Vector2(0,.675f);
+            var body = actor.AddComponent<Rigidbody2D>();
+            body.freezeRotation = true;
+            body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+            var motor = actor.AddComponent<BambooProbeMotor>();
+            motor.enabled = false; // Only the network tick may step the motor.
+            zone.surfaces ??= zone.GetComponentsInChildren<Collider2D>(true)
+                .Where(c => c.TryGetComponent<BambooProbeSurface>(out _)).ToArray();
+            motor.BindNetworkSurfaces(zone.surfaces);
+            if (prediction)
+            {
+                motor.ResetProbe(feet, false);
+                return motor;
+            }
+            if (motor.PlaceOnGround(feet)) return motor;
+            UnityEngine.Object.Destroy(actor);
+            return null;
+        }
 
         public bool Ground(Vector2 point, out Vector2 feet, bool exact = false)
         {
