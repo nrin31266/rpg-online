@@ -23,7 +23,8 @@ namespace HuyenLo.Probes.Network
         }
 
         readonly Dictionary<uint, Label> labels = new();
-        readonly RectTransform canvas, panel;
+        internal readonly RectTransform canvas;
+        readonly RectTransform panel;
         readonly List<Vector2> occupied = new();
         readonly OnlineZone zone;
         readonly Button menu;

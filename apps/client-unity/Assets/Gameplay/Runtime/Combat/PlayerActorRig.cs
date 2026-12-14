@@ -322,6 +322,13 @@ namespace HuyenLo.Probes
             PresentLocomotion(now, mob.facing, moving, dead, deathAge, hitAge, tint: tint);
         }
 
+        public void PresentNetwork(float now, int facing, bool moving, bool dead, float deathAge, bool airborne, float velY)
+        {
+            if (dead) StopSkill();
+            if (skillPlaying && TrySampleSkill(now, transform.position, moving, Color.white)) return;
+            PresentLocomotion(now, facing, moving, dead, deathAge, 99, airborne, velY);
+        }
+
         private bool TrySampleSkill(float now, Vector2 currentPos, bool moving, Color tint)
         {
             if (!skillPlaying || activeFrames == null || activeProfile == null || vfxLayers == null)

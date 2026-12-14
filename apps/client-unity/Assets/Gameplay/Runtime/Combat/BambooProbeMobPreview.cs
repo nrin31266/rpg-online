@@ -76,6 +76,24 @@ namespace HuyenLo.Probes
             return view;
         }
 
+        public static BambooProbeMobPreview CreateNetworkView(Transform parent, BambooProbeMobDefinition species,
+            BambooProbeCombatDefinition combat, Material material)
+        {
+            var root = new GameObject(species.id);
+            root.SetActive(false);
+            root.transform.SetParent(parent, false);
+            var view = root.AddComponent<BambooProbeMobPreview>();
+            view.combatDefinition = combat;
+            view.visual = new GameObject("Body").AddComponent<SpriteRenderer>();
+            view.visual.transform.SetParent(root.transform, false);
+            view.visual.sharedMaterial = material;
+            view.visual.sortingOrder = 110;
+            view.Bind(species);
+            view.CombatDriven = true;
+            root.SetActive(true);
+            return view;
+        }
+
         public void SyncFromDefinition()
         {
             if (definition == null) return;

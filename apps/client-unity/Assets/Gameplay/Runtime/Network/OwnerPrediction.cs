@@ -7,7 +7,7 @@ namespace HuyenLo.Probes.Network
         readonly MoveInputPayload[] history = new MoveInputPayload[128];
         readonly BambooProbeMotor motor, visible;
         readonly OnlineZone zone;
-        readonly bool alive;
+        bool alive;
         uint sent, acknowledged;
         float accumulator;
         Vector2 correction;
@@ -22,6 +22,12 @@ namespace HuyenLo.Probes.Network
             motor = OnlineZone.Spawn(zone, entry.position, true);
             motor.EquipmentMoveSpeedMultiplier = entry.owner.speed;
             motor.GetComponent<Rigidbody2D>().simulated = alive;
+        }
+
+        internal void Stop()
+        {
+            alive = false;
+            motor.GetComponent<Rigidbody2D>().simulated = false;
         }
 
         internal void Collect(MoveInputPayload input, float elapsed)

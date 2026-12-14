@@ -6,7 +6,8 @@ namespace HuyenLo.Probes.Network
     internal sealed class NetworkPlayerAvatar
     {
         readonly NetworkPlayerSnapshot[] frames = new NetworkPlayerSnapshot[12];
-        readonly PlayerActorRig rig;
+        internal readonly PlayerActorRig rig;
+        float deathAt;
         int first, count;
         float renderTick;
         internal readonly PublicPlayer player;
@@ -21,7 +22,7 @@ namespace HuyenLo.Probes.Network
             rig.transform.SetParent(zone.transform, false);
             rig.transform.position = join.initial.position;
             var mat = zone.avatar.GetComponentInChildren<SpriteRenderer>(true)?.sharedMaterial;
-            rig.Configure(zone.avatar.Appearances, null, mat, player.outfit, player.head, player.bow, player.armed);
+            rig.Configure(zone.avatar.Appearances, zone.skills, mat, player.outfit, player.head, player.bow, player.armed);
             Append(join.initial);
         }
 
@@ -31,6 +32,7 @@ namespace HuyenLo.Probes.Network
             if (count == frames.Length) Pop();
             if (count == 0 || sample.tick - Latest > 15) renderTick = sample.tick - 5f;
             frames[(first + count++) % frames.Length] = sample;
+            if (sample.hp <= 0 && Hp > 0) deathAt = Time.unscaledTime;
             Hp = sample.hp;
         }
 
@@ -50,7 +52,7 @@ namespace HuyenLo.Probes.Network
             float blend = Mathf.InverseLerp(a.tick, b.tick, renderTick);
             rig.transform.position = Vector2.Lerp(a.position, b.position, blend);
             var v = Vector2.Lerp(a.velocity, b.velocity, blend);
-            rig.PresentLocomotion(Time.unscaledTime, a.facing, Mathf.Abs(v.x) > .1f, Hp <= 0, 0, 99,
+            rig.PresentNetwork(Time.unscaledTime, a.facing, Mathf.Abs(v.x) > .1f, Hp <= 0, Time.unscaledTime - deathAt,
                 !a.grounded, v.y);
         }
 
