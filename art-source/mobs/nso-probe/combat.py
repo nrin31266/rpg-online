@@ -26,7 +26,7 @@ def main():
         # Layers are a verified draw partition; alpha order is retained within each layer.
         assert body.size == images[i].size
     w, h = images[0].size
-    output = ROOT / 'apps/client-unity/Assets/GameArt/Characters/NSOMobReference'
+    output = ROOT / 'apps/game-unity/Assets/GameArt/Characters/NSOMobReference'
     for name, samples in [('nso-222-ranged-body.png', bodies), ('nso-222-target-fx.png', fx)]:
         sheet = Image.new('RGBA', (w * 5, h * 3))
         for i, sample in enumerate(samples): sheet.paste(sample, (i % 5 * w, i // 5 * h))

@@ -17,7 +17,7 @@ def export():
     for identity,local,back,arrival in [('exit_xnc_to_bvn',[.8,8.25],'exit_bvn_to_xnc',[1.8,8.25]),('exit_xnc_to_coan',[174,11.25],'exit_coan_to_xnc',[178.5,11.25])]:
         a=anchors[identity];assert a['kind']=='EdgeExit';exits.append(dict(id=identity,kind=a['kind'],zoneId=original['mapId'],local=local,destinationZoneId=a['destination'],destinationLocal=a['arrival'],returnId=back,returnArrivalLocal=arrival,requiredLevel=a['level'],requiredQuestId=a['quest'],interactRange=a['interactRange']))
     prop=anchors['SealPlacement_3'];assert (prop['kind'],prop['level'],prop['quest'])==('QuestProp',15,'Q11')
-    deps=[INPUT,Path(__file__).resolve(),p.PREVIEW/'mob-placement.json',p.PREVIEW/'spatial-proposal.json',p.PACKAGE/'layout.json',p.PACKAGE/'approval.json']+[ROOT/'apps/client-unity'/x for x in sorted({m['definitionPath'] for m in original['mobs']})]
+    deps=[INPUT,Path(__file__).resolve(),p.PREVIEW/'mob-placement.json',p.PREVIEW/'spatial-proposal.json',p.PACKAGE/'layout.json',p.PACKAGE/'approval.json']+[ROOT/'apps/game-unity'/x for x in sorted({m['definitionPath'] for m in original['mobs']})]
     data=dict(schema='huyen-lo-map-spatial-v1',mapId=original['mapId'],artworkVersion=p.VERSION,status=p.read(p.PACKAGE/'approval.json')['runtime'],npcs=[],props=[dict(id=prop['id'],kind=prop['kind'],requiredLevel=prop['level'],requiredQuestId=prop['quest'],local=[113.25,6])],mobs=mobs,spawn=dict(id='XNC_EntrySpawn',local=[6,8.25]),safeAnchor=dict(id='anchor_xnc',local=[6,8.25]),exits=exits,sourceLocks={str(q.relative_to(ROOT)):p.sha(q.read_bytes()) for q in deps})
     p.write(p.OUTPUT/'spatial.json',data)
     with (p.OUTPUT/'mob-placement.csv').open('w') as f:

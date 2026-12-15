@@ -19,7 +19,7 @@ def export():
                 if a<=span[1] and b>=span[0]:span=[min(span[0],a),max(span[1],b)]
         mobs.append(dict(slot=i,marker=p['id'],placementGroup=p['group'],surface=surface['id'],local=pt(p['feet_px']),walkLocal=[span[0]/96+.325,span[1]/96-.325],expectedDefinitionId='arena-0',expectedLevel=1,legacySpawnGroup=base['mobPockets'][0]['name'],feetPx=p['feet_px']))
     target=next(e for e in village['exits'] if e['id']=='exit_vk_to_ttv');rect=l['exits'][0]['trigger_rect_px'];x,y,w,h=rect
-    dependencies=['art/maps/thanh-truc-vien/layout.json','art/maps/thanh-truc-vien/approval.json','art-source/maps/thanh_truc_vien.json','art-source/map-integration/exports/van-khe-thon/spatial.json','apps/client-unity/Assets/GameArt/Probes/CombatArena/Mob_0.asset']
+    dependencies=['art/maps/thanh-truc-vien/layout.json','art/maps/thanh-truc-vien/approval.json','art-source/maps/thanh_truc_vien.json','art-source/map-integration/exports/van-khe-thon/spatial.json','apps/game-unity/Assets/GameArt/Probes/CombatArena/Mob_0.asset']
     result=dict(schema='huyen-lo-map-spatial-v1',mapId='mock_thanhtrucvien',artworkVersion='thanh-truc-vien-approved-v2',status='LOCAL_COMBATARENA_REVIEW_PENDING',
         npcs=[dict(id=p['id'],name=p['name'],local=pt(p['feet_px']),feetPx=p['feet_px'],surface=next(s['id'] for s in l['surfaces'] if s['x_span_px'][0]<=p['feet_px'][0]<s['x_span_px'][1] and s['y_px']==p['feet_px'][1])) for p in l['npc_markers']],
         mobs=mobs,props=[dict(id='HV_Q2_SupplyRack',kind='QuestProp',local=pt(next(p['feet_px'] for p in l['quest_markers'] if p['id']=='HV_Q2_SupplyRack')),requiredLevel=1,requiredQuestId='Q2')],

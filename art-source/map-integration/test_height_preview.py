@@ -45,9 +45,9 @@ class HeightV1Tests(unittest.TestCase):
 
     def test_spatial_export_does_not_lock_its_generated_scene_consumer(self):
         data=spatial_export()
-        self.assertNotIn('apps/client-unity/Assets/Gameplay/Scenes/CombatArena.unity',data['sourceLocks'])
+        self.assertNotIn('apps/game-unity/Assets/Gameplay/Scenes/CombatArena.unity',data['sourceLocks'])
         self.assertIn('art/maps/van-khe-thon/approval.json',data['sourceLocks'])
-        self.assertIn('apps/client-unity/Assets/Gameplay/Runtime/Simulation/WorldInteractableSession.cs',data['sourceLocks'])
+        self.assertIn('apps/game-unity/Assets/Gameplay/Runtime/Simulation/WorldInteractableSession.cs',data['sourceLocks'])
 
     def test_marker_ground_support_and_no_solid_head_intersection(self):
         l=self.data[0]

@@ -12,7 +12,7 @@ IDS = [2677, 7811, 3351]
 def main():
     verify = '--verify' in sys.argv
     manifest = json.loads((HERE / 'hit-manifest.json').read_text()) if verify else {}
-    output = ROOT / 'apps/client-unity/Assets/GameArt/Characters/NSOMobReference/nso-hit-splash.png'
+    output = ROOT / 'apps/game-unity/Assets/GameArt/Characters/NSOMobReference/nso-hit-splash.png'
     if verify:
         assert hashlib.sha256(output.read_bytes()).hexdigest() == manifest['sheet_sha256']
         assert output.read_bytes() == (HERE / output.name).read_bytes()

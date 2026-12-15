@@ -51,7 +51,7 @@ def generate(output):
         path = output / ('unity-closeup-' + name + '.png')
         unity.crop((x, y, x+w, y+h)).save(path)
         files.append(path)
-    native_scene = ROOT / 'apps/client-unity/Temp/Map01Phase02A/map01-scene-view.png'
+    native_scene = ROOT / 'apps/game-unity/Temp/Map01Phase02A/map01-scene-view.png'
     if native_scene.exists():
         shutil.copy2(native_scene, output / 'unity-scene-view.png')
         files.append(output / 'unity-scene-view.png')

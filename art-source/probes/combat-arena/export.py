@@ -100,7 +100,7 @@ def main():
     for entry in statuses["assets"]:
         original = ROOT / entry["source"]
         exported = HERE / "status" / entry["file"]
-        imported = ROOT / "apps/client-unity/Assets/GameArt/Probes/CombatArena/Status" / entry["file"]
+        imported = ROOT / "apps/game-unity/Assets/GameArt/Probes/CombatArena/Status" / entry["file"]
         assert hashlib.sha256(original.read_bytes()).hexdigest() == entry.get("source_sha256", entry["sha256"]), original
         for path in (exported, imported):
             assert hashlib.sha256(path.read_bytes()).hexdigest() == entry["sha256"], path

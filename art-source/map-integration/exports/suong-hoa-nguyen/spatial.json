@@ -748,8 +748,8 @@
     "art-source/maps/suong_hoa_nguyen.json": "381fd62252b94a849b67d323922de5573c6f56141e20732947d30c929df66a5f",
     "art-source/map-integration/inputs/map03-existing-roster.json": "d8f34354db7c9a1eda0a5c99bec7ad6a1f6760d15d48b782f4f21e85ee32307d",
     "art-source/map-integration/previews/map03-height-v1/mob-placement-options.json": "bae0bd62c3503f21da9393a31d32f941bf96fa47943f9b469073b00a0ff21d31",
-    "art-source/map-integration/export_map03_spatial.py": "a7195b37d81d73fabd0a35adcfab87be58a4355edff4eb6ad0d21d7d7cec33ac",
-    "apps/client-unity/Assets/GameArt/Probes/CombatArena/Mob_178.asset": "02591cecb6f4269be696b1241e84815bb5afa124f26c0dc640bf32479b779393",
-    "apps/client-unity/Assets/GameArt/Probes/CombatArena/Mob_53.asset": "5e127402628b5517d12941263e655136baf4309cc0953e0f41ea63a1f12bcd4d"
+    "art-source/map-integration/export_map03_spatial.py": "5c38c3450ce7d70badb31dfa0e88e0c6eb21d53bbcd6ae41c20aac85019394a7",
+    "apps/game-unity/Assets/GameArt/Probes/CombatArena/Mob_178.asset": "02591cecb6f4269be696b1241e84815bb5afa124f26c0dc640bf32479b779393",
+    "apps/game-unity/Assets/GameArt/Probes/CombatArena/Mob_53.asset": "5e127402628b5517d12941263e655136baf4309cc0953e0f41ea63a1f12bcd4d"
   }
 }

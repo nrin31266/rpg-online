@@ -111,7 +111,7 @@ def prepare():
     layout['decal_mask_tiles'] = [dict(copy.deepcopy(p),layer=p.get('layer','earth')) for layer in layout['visual_layers'] for p in layer['tiles']]
     layout['status']='REVIEW_PENDING';layout['runtime_status']='PREVIEW_ONLY';layout['id']=proposal['id']
     layout['movement_reference']={'policy':'Unchanged current prefab/motor; actual Physics2D envelope in external evidence; not the obsolete pre-Unity analytic estimate.',
-                                  'prefab':'apps/client-unity/Assets/Gameplay/Prefabs/VoPhucH01_LocalMovement.prefab','ppu':96}
+                                  'prefab':'apps/game-unity/Assets/Gameplay/Prefabs/VoPhucH01_LocalMovement.prefab','ppu':96}
     layout['route_validation']={'status':'PENDING_UNITY_PREVIEW_TESTS','static_graph_is_not_runtime_proof':True}
 
     for p in scene['placements']:
