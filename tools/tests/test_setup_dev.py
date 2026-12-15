@@ -22,9 +22,9 @@ class SetupTests(unittest.TestCase):
             ".githooks/pre-commit": "#!/bin/sh\nexit 0\n",
             ".githooks/pre-push": "#!/bin/sh\nexec git lfs pre-push \"$@\"\n",
             ".agents/skills/sample/SKILL.md": "---\nname: sample\ndescription: fixture\n---\n",
-            "apps/client-unity/ProjectSettings/ProjectVersion.txt": "m_EditorVersion: 6000.5.9f1\n",
-            "apps/client-unity/ProjectSettings/EditorSettings.asset": "  m_SerializationMode: 2\n",
-            "apps/client-unity/ProjectSettings/VersionControlSettings.asset": "  m_Mode: Visible Meta Files\n",
+            "apps/game-unity/ProjectSettings/ProjectVersion.txt": "m_EditorVersion: 6000.5.9f1\n",
+            "apps/game-unity/ProjectSettings/EditorSettings.asset": "  m_SerializationMode: 2\n",
+            "apps/game-unity/ProjectSettings/VersionControlSettings.asset": "  m_Mode: Visible Meta Files\n",
             "Unity custom path/Unity.exe": "fixture executable; no runtime assertion\n",
         }.items():
             path = self.root / name
@@ -63,7 +63,7 @@ class SetupTests(unittest.TestCase):
 
     def test_check_reports_missing_editor_and_settings_without_writing(self):
         setup_dev.setup(self.root)
-        settings = self.root / "apps/client-unity/ProjectSettings/EditorSettings.asset"
+        settings = self.root / "apps/game-unity/ProjectSettings/EditorSettings.asset"
         settings.write_text("  m_SerializationMode: 0\n", encoding="utf-8")
         config = (self.root / ".git/config").read_bytes()
         errors = setup_dev.check(self.root, self.root / "absent Unity")

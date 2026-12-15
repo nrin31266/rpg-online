@@ -65,6 +65,13 @@ def editor_path(version, override=None):
     return Path.home() / "Unity/Hub/Editor" / version / "Editor/Unity"
 
 
+def project_version(project):
+    for line in (project / "ProjectSettings/ProjectVersion.txt").read_text().splitlines():
+        if line.startswith("m_EditorVersion:"):
+            return line.split(":", 1)[1].strip()
+    raise ValueError("Missing m_EditorVersion in ProjectVersion.txt")
+
+
 def check(root, unity_editor=None):
     errors = []
     if sys.version_info < (3, 10):
@@ -84,12 +91,8 @@ def check(root, unity_editor=None):
             errors.append("Repository hooks not set; run python tools/setup_dev.py")
         if git(root, "config", "--local", "--get", "filter.lfs.process", optional=True) != "git-lfs filter-process":
             errors.append("Local LFS filters not set; run python tools/setup_dev.py")
-        project = root / "apps/client-unity"
-        version = next(
-            line.split(":", 1)[1].strip()
-            for line in (project / "ProjectSettings/ProjectVersion.txt").read_text().splitlines()
-            if line.startswith("m_EditorVersion:")
-        )
+        project = root / "apps/game-unity"
+        version = project_version(project)
         editor = editor_path(version, unity_editor)
         if not editor.is_file():
             errors.append(f"Unity {version} not found at {editor}; use --unity-editor or UNITY_EDITOR_PATH")
@@ -99,7 +102,7 @@ def check(root, unity_editor=None):
         ]:
             if expected not in (project / "ProjectSettings" / relative).read_text():
                 errors.append(f"Unity {relative} must retain {expected}")
-    except (OSError, RuntimeError, StopIteration) as error:
+    except (OSError, RuntimeError, ValueError) as error:
         errors.append(str(error) or "Unity project metadata is incomplete")
     return errors
 
