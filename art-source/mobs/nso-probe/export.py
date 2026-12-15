@@ -15,7 +15,7 @@ import mob_study
 
 def main():
     data = mob_study.load()
-    output = ROOT / "apps/client-unity/Assets/GameArt/Characters/NSOMobReference"
+    output = ROOT / "apps/game-unity/Assets/GameArt/Characters/NSOMobReference"
     verify = "--verify" in sys.argv
     if not verify:
         output.mkdir(parents=True, exist_ok=True)

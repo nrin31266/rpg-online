@@ -30,7 +30,7 @@ def export():
         # CombatArena consumes this export; locking that output would create a
         # dependency cycle. Eligibility still comes from unchanged canonical
         # inputs and the original runtime owners below.
-        sourceLocks={n:sha((ROOT/n).read_bytes()) for n in ['art/maps/van-khe-thon/layout.json','art/maps/van-khe-thon/approval.json','art-source/maps/van_khe_thon.json','art-source/maps/thanh_truc_vien.json','art-source/maps/suong_hoa_nguyen.json','apps/client-unity/Assets/Gameplay/Runtime/Economy/ArenaEconomySession.cs','apps/client-unity/Assets/Gameplay/Runtime/Simulation/ArenaMockZoneManager.cs','apps/client-unity/Assets/Gameplay/Runtime/Simulation/WorldInteractableSession.cs']})
+        sourceLocks={n:sha((ROOT/n).read_bytes()) for n in ['art/maps/van-khe-thon/layout.json','art/maps/van-khe-thon/approval.json','art-source/maps/van_khe_thon.json','art-source/maps/thanh_truc_vien.json','art-source/maps/suong_hoa_nguyen.json','apps/game-unity/Assets/Gameplay/Runtime/Economy/ArenaEconomySession.cs','apps/game-unity/Assets/Gameplay/Runtime/Simulation/ArenaMockZoneManager.cs','apps/game-unity/Assets/Gameplay/Runtime/Simulation/WorldInteractableSession.cs']})
     write_if_changed(OUTPUT/'spatial.json',(json.dumps(data,ensure_ascii=False,indent=2)+'\n').encode());print(json.dumps(dict(npcs=len(npcs),edgeExits=len(exits),safeAnchor=data['safeAnchor'],status=data['status'])))
     return data
 

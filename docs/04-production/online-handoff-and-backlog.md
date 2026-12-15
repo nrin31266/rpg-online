@@ -10,6 +10,19 @@ Tài liệu liên quan: [Bản đồ tài liệu (docs/README.md)](../README.md)
 
 <a id="backlog-10-pr"></a>
 
+<a id="online-progress"></a>
+
+## Tiến độ theo mã nguồn ngày 15/12/2026
+
+| Phạm vi | Trạng thái | Có thể kiểm tra |
+| --- | --- | --- |
+| ONL-01–02 | Đã merge vào `main` | API, PostgreSQL, tài khoản, nhân vật, vé vào game và menu Online/Offline |
+| ONL-03–04 | Đã merge vào `main` đến `7cbdbdf` | Dedicated, tám vùng có Physics2D riêng, chuyển vùng, dự đoán di chuyển và đồng bộ người cùng vùng |
+| ONL-05 | Đã triển khai trên [PR #16](https://github.com/nrin31266/rpg-online/pull/16), đang review | Quái và Boss dùng chung, kiểm tra chiêu, đóng góp, thưởng và ghi nhận vật phẩm rơi theo lần chết qua V002 |
+| ONL-06–10 | Còn trong kế hoạch | Nhặt đồ và túi, tiến trình nhiệm vụ, PvP, hồi sinh và khôi phục phiên, đóng gói và nghiệm thu nhiều máy |
+
+Bảng dưới mô tả mục tiêu từng gói. Tên gói tin, tần suất dự kiến và ví dụ API trong kế hoạch có thể khác bản chạy hiện tại. Xem [cách chạy và kiểm thử](../00-development/setup.md#unity-build) và [ranh giới runtime](../02-technical/gameplay-runtime.md#runtime). Kết quả loopback chưa xác nhận các gate LAN, tải và phục hồi.
+
 ## 1. Bảng Danh Mục Công Việc (10 Gói Việc = Tối Đa 10 PR — Thứ Tự DAG Sạch)
 
 > **Quy ước vận hành:**
@@ -22,7 +35,7 @@ Tài liệu liên quan: [Bản đồ tài liệu (docs/README.md)](../README.md)
 |---|---|---|---|---|---|---|---|---|---|
 | **ONL-01** | Đợt 1 | P0 | Kiến trúc & Backend | **Chốt Stack Online, Dựng Backend Bền Vững + PostgreSQL + Docker + Auth/Ticket/Lease API** | L | - | ONL-02..10 | Chốt dứt điểm Stack ở Mục 2.3 (cập nhật đồng bộ `AGENTS.md`, `online-and-persistence.md`, `roadmap.md`). Dựng `apps/backend/` + `packages/huyenlo-contracts/` + schema `V001__...sql` (11 bảng cốt lõi) + Docker PostgreSQL. Triển khai hash mật khẩu (BCrypt/Argon2), JWT phiên ngắn hạn, **One-Time Game Ticket (TTL 60s)**, **Single-Writer Character Lease (heartbeat 30s / expiry 90s)**, API tạo/lấy danh sách nhân vật. Có Admin CLI/seed sẵn 4 tài khoản demo. | `POST /api/v1/auth/{login,register,refresh}`, `GET/POST /api/v1/characters`, `POST /api/v1/characters/{id}/ticket`, `POST /internal/v1/leases/{claim,heartbeat,release}` |
 | **ONL-02** | Đợt 1 | P0 | Client Auth & Entry | **Nối Start Menu Unity vào Auth Online, Tạo/Chọn Nhân Vật & Cấu hình Server LAN/WAN** | M | ONL-01 | ONL-03, ONL-04 | Thay thế `OfflineProfileStore` ở luồng Start Menu (`ArenaStartMenuWindow.cs`) bằng `OnlineBackendClient`: đăng nhập/đăng ký (nhận `username`/`password` ≥ 4 ký tự `a-z0-9`), chọn hoặc tạo nhân vật (`characterName`, `headIndex`, giữ kiểu tóc cố định khi vào game), xin **One-Time Ticket (60s)**, truyền `gameServerEndpoint` + `ticket` tới bước kết nối. Giữ cờ `-offline` / Dev Toggle để vẫn chạy bộ test offline cũ không đứt mạch. | `POST /api/v1/auth/*`, `GET/POST /api/v1/characters`, `POST /api/v1/characters/{id}/ticket` |
-| **ONL-03** | Đợt 1 | P0 | Mạng & Hạ tầng | **Tích hợp Netcode (FishNet khuyến nghị), Dedicated Headless Server & Tách 8 Zone `PhysicsScene2D`** | XL | ONL-01, ONL-02 | ONL-04..10 | Cài SDK mạng vào `apps/client-unity` (`Packages/manifest.json` + `.lock`). Xử lý **bẫy số 1 của repo**: tách 8 Zone trong `CombatArena.unity` (hiện đều chồng tọa độ `0,0,0`) thành **8 sub-scene chạy `LocalPhysicsMode.Physics2D`** trên Dedicated Server thông qua Scene Stacking; chuyển toàn bộ `Physics2D.*` tĩnh trong `BambooProbeSkills.cs` về `gameObject.scene.GetPhysicsScene2D()`. Server nhận `ticket` khi kết nối, gọi `claim` từ Backend, spawn nhân vật đúng Zone/SafeAnchor và hỗ trợ chuyển Zone qua `EdgeExit` (lưu `MapId` đích + cập nhật observer). | FishNet/Netcode Auth + SceneManager (`LocalPhysicsMode.Physics2D`), `POST /internal/v1/leases/claim`, `ZoneTransferIntent` |
+| **ONL-03** | Đợt 1 | P0 | Mạng & Hạ tầng | **Tích hợp FishNet 4.7.5 (Tugboat UDP), Dedicated Headless Server & Tách 8 Zone `PhysicsScene2D`** | XL | ONL-01, ONL-02 | ONL-04..10 | Cài SDK mạng vào `apps/game-unity` (`Packages/manifest.json` + `.lock`). Xử lý **bẫy số 1 của repo**: tách 8 Zone trong `CombatArena.unity` (hiện đều chồng tọa độ `0,0,0`) thành **8 sub-scene chạy `LocalPhysicsMode.Physics2D`** trên Dedicated Server thông qua Scene Stacking; chuyển toàn bộ `Physics2D.*` tĩnh trong `BambooProbeSkills.cs` về `gameObject.scene.GetPhysicsScene2D()`. Server nhận `ticket` khi kết nối, gọi `claim` từ Backend, spawn nhân vật đúng Zone/SafeAnchor và hỗ trợ chuyển Zone qua `EdgeExit` (lưu `MapId` đích + cập nhật observer). | FishNet Auth + SceneManager (`LocalPhysicsMode.Physics2D`), `POST /internal/v1/leases/claim`, `ZoneTransferIntent` |
 | **ONL-04** | Đợt 2 | P0 | Người chơi & Di chuyển | **Đồng bộ N Người Chơi Thật (`PlayerActorRig`), Prediction/Reconciliation 2D, Interest & Inspect** | XL | ONL-03 | ONL-05, ONL-08, ONL-09 | Thay `ArenaAmbientPlayersSession` bằng người chơi thật kết nối chung Zone: tạo `NetworkPlayerAvatar` dùng chung 100% `PlayerActorRig`, `PlayerVisualCore` và `PlayerProfileCardView` (cấm tạo prefab rời khác tỉ lệ). Thêm **Client-Side Prediction & Server Reconciliation** cho `BambooProbeMotor` (tích phân vận tốc ngang, **nhảy 2 nhịp**, **rơi sàn One-Way từng người không ảnh hưởng người khác**, **nước nông**). Đồng bộ Overhead HUD (tên trắng, thanh máu theo phái khi có target/PvP), Focus + Menu tương tác `Xem thông tin` (đọc snapshot thật từ server). | `MoveInputPayload` (tick, moveAxis, jumpHeld/Pressed, dropPressed), `AuthoritativeMotorState`, `NetworkPlayerSnapshot`, `InspectQueryRpc` |
 | **ONL-05** | Đợt 2 | P0 | Chiến đấu & Thế giới | **Chiến đấu & Thế giới Server-Authoritative: Co-Farm N Người, Linh Biến, Boss & Auto Intent** | XL | ONL-03, ONL-04 | ONL-06, ONL-07, ONL-09 | Server độc quyền mô phỏng toàn bộ `BambooProbeCombatSession`, `BambooProbeSkills` & `BossPhaseRules` (Client chỉ gửi Intent `CastSkillIntent` + gửi vị trí gợi ý focus, không bao giờ gửi damage): chuẩn Kiếm/Cung đánh lan, hiệu ứng Bỏng/Đóng Băng/Làm Chậm, `Threat/Contribution` N người (**Boss ngưỡng 10% damage** theo `BossPhaseRules`), Boss telegraph `Cuồng Mạch` không đơ khi 1 người chạy khỏi tầm. Đồng bộ sinh/hồi sinh quái, **Linh Biến 1–3 con/loài/map (max 6)**. Giữ nguyên luật **Auto Hunt (`Thiên Biến Lệnh`)**: không auto Boss, tùy chọn tách Linh Biến (bật ưu tiên tele / tắt bỏ qua kể cả map 1 loài), Client gửi input/Intent giống người thật để Server kiểm chứng tốc độ/tầm. | `SelectFocusIntent`, `CastSkillIntent`, `AutoHuntStepIntent`, `MobDeltaSnapshot` (HP/State/Status/LinhBien), `BossPatternEvent`, `DamagePopupRpc` |
 | **ONL-06** | Đợt 3 | P0 | Kinh tế & Độ bền | **Đồ Rơi (`world_loot`), Túi 60/Kho 40, Trang bị, Shop, Cường hóa (+4/+8), Chuyển hóa & Thuốc (`POT-01`)** | XL | ONL-05 | ONL-07, ONL-08 | Toàn bộ tài sản chạy qua Backend ACID với `commandId` (receipt-before-revision) + `expectedRevision`: nhặt `world_loot` chung/cá nhân có **row-lock `SELECT ... FOR UPDATE`** chống 2 người nhặt 1 món; Túi 60 / Kho 40 (`Split`/`SortAndMerge`/`Discard`); Mặc/tháo trang bị cập nhật `EquipmentStatEvaluator` ở Server **và** broadcast ngoại hình sang `PlayerActorRig` của các client xung quanh; Shop Yên Thảo/Bách Luyện/Mộc Ấn; Cường hóa +1..+8 (thuộc tính ẩn +4/+8); Chuyển hóa. **Bình HP/MP (`POT-01`)**: Server trừ RAM và hồi máu **ngay tại tick** rồi đẩy lệnh durable bất đồng bộ theo `commandId + sequence` xuống Backend; Food hồi theo server clock. | `PickupLootIntent`, `EconomyActionIntent` (`Buy`/`Sell`/`Equip`/`Enhance`/`Transfer`/`Split`/`Merge`/`Discard`), `UseConsumableIntent`, `POST /internal/v1/economy/commit`, `POST /internal/v1/loot/claim` |
@@ -34,7 +47,7 @@ Tài liệu liên quan: [Bản đồ tài liệu (docs/README.md)](../README.md)
 ```mermaid
 flowchart LR
   W1A["ONL-01: Stack + Backend + DB + Ticket/Lease"] --> W1B["ONL-02: Start Menu Auth + Select"]
-  W1A --> W1C["ONL-03: Netcode + 8 PhysicsScene2D + Ticket Spawn"]
+  W1A --> W1C["ONL-03: FishNet + 8 PhysicsScene2D + Ticket Spawn"]
   W1B --> W1C
   W1C --> W2A["ONL-04: PlayerActorRig Sync + Prediction 2D + Inspect"]
   W2A --> W2B["ONL-05: Server Combat + Linh Bien + Boss + Auto"]
@@ -62,7 +75,7 @@ flowchart LR
 
 Mỗi PR (`ONL-01` → `ONL-10`) bắt buộc đi qua **5 bước**:
 1. **Đọc đặc tả & file sở hữu:** Đối chiếu [Online & Persistence](../02-technical/online-and-persistence.md), [Gameplay Runtime](../02-technical/gameplay-runtime.md) và các mục **3, 4, 5, 6, 7** trong tài liệu này.
-2. **Mở code hiện có trong `apps/client-unity/`:** Kiểm tra đúng các class offline đang chạy (xem danh sách chính xác ở từng `ONL-xx` ở **Mục 7**) để tách ranh giới Client Presentation / Server Simulation / Backend Persistence mà không đập đi viết lại UI/Domain đã chạy tốt.
+2. **Mở code hiện có trong `apps/game-unity/`:** Kiểm tra đúng các class offline đang chạy (xem danh sách chính xác ở từng `ONL-xx` ở **Mục 7**) để tách ranh giới Client Presentation / Server Simulation / Backend Persistence mà không đập đi viết lại UI/Domain đã chạy tốt.
 3. **Bắt Agent lập Kế hoạch chi tiết (chưa sửa file):** Dùng mẫu Prompt ở **Mục 8.1**, buộc Agent nêu rõ file chạm tới, sơ đồ message/API, cách khóa DB/chống race, ảnh hưởng tới 8 mạch liên kết chéo và bài test chứng minh.
 4. **Phản biện Plan trước khi code:** Soi ngược Plan với 4 ranh giới ở **Mục 2.2** — đặc biệt giữ nguyên bộ test offline hiện hữu không bị vỡ trong giai đoạn chuyển tiếp.
 5. **Kiểm chứng trước khi mở PR vào `main`:** Chạy `tools/check_doc_links.py`, `check_unity_project.py`, EditMode/PlayMode test liên quan, test Backend/DB thật (từ `ONL-01`), và chạy **≥ 2 Client kết nối Dedicated Server** (từ `ONL-03` trở đi).
@@ -70,61 +83,28 @@ Mỗi PR (`ONL-01` → `ONL-10`) bắt buộc đi qua **5 bước**:
 ### 2.2 Quyền sửa xuyên tầng & 4 ranh giới bắt buộc giữ vững
 
 Team có toàn quyền tinh chỉnh cấu trúc file nội bộ, tạo thêm DTO/endpoint hoặc gộp cấu hình khởi động giữa Client/Server/Backend cho mượt trải nghiệm người chơi, **miễn giữ vững 4 ranh giới cốt lõi của [AGENTS.md](../../AGENTS.md)**:
-1. **Một nguồn Gameplay & Định nghĩa duy nhất:** Client và Dedicated Server build từ cùng project `apps/client-unity` (dùng `#if UNITY_SERVER` / `#if !UNITY_SERVER` để tách phần chạy đầu máy và phần hiển thị). Không viết lại một engine combat/vật lý thứ hai bằng Java/C#/Go ở Backend Web API.
+1. **Một nguồn Gameplay & Định nghĩa duy nhất:** Client và Dedicated Server build từ cùng project `apps/game-unity` (dùng `#if UNITY_SERVER` / `#if !UNITY_SERVER` để tách phần chạy đầu máy và phần hiển thị). Không viết lại một engine combat/vật lý thứ hai bằng Java/C#/Go ở Backend Web API.
 2. **Client tạo Intent — Dedicated Server quyết định Realtime — Backend giữ ACID:** Client không bao giờ gửi damage, XP, rơi đồ hay trạng thái hoàn thành quest. Dedicated Server không truy vấn SQL trực tiếp; Backend giữ PostgreSQL, khóa dòng và biên nhận (`commandId`).
 3. **Không đưa bí mật vào Client Build:** Client chỉ giữ JWT phiên người chơi & địa chỉ cấu hình Server/API. Khóa bí mật dịch vụ nội bộ (`X-Server-Secret`) chỉ nằm trong biến môi trường của Dedicated Server và Backend Web API.
 4. **Giữ sạch Asset & Metadata Unity:** Luôn giữ Force Text + Visible Meta Files; di chuyển/tạo mới file `.cs`/Scene/Prefab luôn giữ đủ `.meta` và kiểm tra bằng `check_unity_project.py`. Không để thư mục `_Recovery/` lọt vào Git.
 
 <a id="tech-comparison"></a>
 
-### 2.3 Đánh Giá & Chốt Công Nghệ Online (ĐÃ CHỐT — `LOCKED`)
+### 2.3 Công nghệ đang dùng
 
-> [!IMPORTANT]
-> Trong các tài liệu nền trước đây, **Netcode for GameObjects (NGO)** và **Spring Boot + PostgreSQL** từng được đề xuất trên giấy. Theo yêu cầu **Unity 6 (`6000.5.9f1`) là bắt buộc, ưu tiên stack nhẹ, nhanh, mượt tầm demo 3–4+ người chơi**, bảng dưới ghi lại căn cứ đối chiếu và **Stack đã chốt (`LOCKED`)**: **FishNet `4.7.5` (Tugboat UDP) + ASP.NET Core 8 Minimal API (Dapper + Npgsql) + PostgreSQL 16**.
-
-#### Phần A — Mạng Realtime trong Unity 6 (`6000.5.9f1`)
-
-| Tiêu chí | **FishNet v4** *(★ Khuyến nghị #1)* | **PurrNet** *(Thay thế #2)* | **NGO 2.x** *(Hướng gốc trong docs)* | **Mirror** |
-|---|---|---|---|---|
-| **Giấy phép & Chi phí** | Apache-2.0 (Core miễn phí đủ cho game thương mại; Pro trả phí cho vài addon nâng cao) | MIT 100% miễn phí | Unity Companion / Official | MIT 100% miễn phí |
-| **Tương thích Unity 6 & Headless Linux** | Tốt; `ServerManager`, hỗ trợ build Linux Headless (`UNITY_SERVER`) rất gọn | Rất mới, sinh ra cho Unity 6; hỗ trợ Linux Dedicated Server | Chính chủ Unity 6, đi kèm Multiplayer Play Mode (MPPM) | Ổn định lâu đời; mẫu cũ đôi lúc cần tinh chỉnh nhỏ trên Unity 6 |
-| **Chạy nhiều bản đồ (`LocalPhysicsMode.Physics2D`)** | **Có sẵn Scene Stacking đa scene độc lập + Object Observer theo scene** — khớp 100% 8 Zone của Huyền Lộ | Có Multi-Room/Scene visibility nhưng cộng đồng mới (từ 2024) | Phải tự viết khá nhiều logic AOI & routing đa sub-scene 2D | Hỗ trợ additive scene cơ bản, tự viết visibility theo Zone |
-| **Client-Side Prediction & 2D Reconciliation** | **Built-in sẵn trong bản miễn phí** + tick `TimeManager` ổn định | Hỗ trợ qua addon `PurrDiction` | Thiếu CSP GameObject hoàn chỉnh out-of-the-box (phải tự viết tay vòng lặp predict/reconcile cho 2D motor) | Chưa có CSP chuẩn sẵn, phải tự ghép/viết thêm |
-| **Độ nhẹ & Băng thông** | Rất gọn (dirty-masking, observer, serialization tối ưu), phù hợp cả demo 4 người lẫn hàng chục người/Zone | Cú pháp rất gọn (`SyncVar`, static/generic RPC), BitPacker không rác GC | Nặng `NetworkObject` hơn nếu spawn nhiều loot/mob | Đủ dùng nhưng serialization cũ hơn FishNet |
-| **Rủi ro với Huyền Lộ** | Test nhiều client trong Editor không mượt sẵn bằng MPPM của NGO (khắc phục dễ bằng standalone/MPPM bridge hoặc CLI arg) | Hệ sinh thái tài liệu ít hơn FishNet | Tốn công nhất để viết Prediction cho nhảy 2 nhịp & tách 8 map Physics2D | Tốn công tự viết Prediction cho di chuyển nền 2D |
-
-**Kết luận Phần A:** Chọn **FishNet v4** (Transport mặc định **Tugboat UDP**, hỗ trợ tốt cả LAN/VPS lẫn Docker). Nếu team ưu tiên code ít boilerplate nhất trên MIT thuần và chấp nhận tự kiểm chứng kỹ hơn ở bước multi-scene, **PurrNet** là phương án dự phòng tốt nhất. Tránh giữ NGO nếu không có lý do bắt buộc gắn hệ sinh thái UGS/Entities, vì NGO ép tự viết lại phần Prediction + Multi-Zone Observer vốn FishNet đã làm sẵn.
-
-#### Phần B — Backend Bền Vững & Cơ Sở Dữ Liệu (Có nên đổi khỏi Spring Boot?)
-
-| Tiêu chí | **ASP.NET Core Minimal API (.NET 8/9 LTS)** *(★ Khuyến nghị #1)* | **Go (Chi + pgx)** *(Nhẹ RAM nhất)* | **Node.js (Fastify + Prisma/pg)** | **Nakama (Heroic Labs)** | **Spring Boot + PostgreSQL** *(Trong docs cũ)* |
-|---|---|---|---|---|---|
-| **Ngôn ngữ** | **C#** — **trùng 100% với Unity!** | Go | TypeScript / JS | Go Core + TS/Lua/Go hooks | Java / Kotlin |
-| **Mức tiêu thụ RAM & Tốc độ khởi động** | ~40–70 MB RAM, boot < 0.5s | **~15–30 MB RAM, boot < 0.1s** | ~50–90 MB RAM, boot < 0.5s | ~80–150 MB (+ DB) | **~280–550 MB RAM, boot 4–10s** |
-| **Chia sẻ code / DTO với `HuyenLo.Gameplay.Domain`** | **Cực cao:** dùng chung hằng số `ProgressionCurve`, `EnhancementRules`, DTO JSON mà không cần viết 2 lần | Thấp (phải viết lại struct JSON & enum bằng Go) | Trung bình (phải viết lại TypeScript) | Thấp–Trung bình (học pattern runtime của Nakama) | Thấp (phải duy trì 2 codebase Java + C# lệch nhau) |
-| **Độ gọn khi viết Transaction + `SELECT ... FOR UPDATE`** | Rất gọn với **Npgsql + Dapper** (SQL rõ ràng, không ma thuật ẩn của JPA/Hibernate) | Rất gọn & tường minh với `pgx` | Khá gọn với `postgres.js` / `pg` | Dùng Storage/Wallet riêng hoặc custom SQL | Chuẩn doanh nghiệp nhưng nhiều annotation, Migration + Entity boilerplate dày |
-| **Phù hợp demo 3–4 người & team nhỏ** | **Tối ưu nhất:** chạy chung 1 máy laptop hoặc 1 VPS 2 vCPU / 4 GB RAM cùng Dedicated Server mà không tốn RAM cho JVM | Rất tốt nếu team rành Go và muốn nhị phân siêu nhỏ | Tốt nếu team mạnh Web/TS | Dư nhiều thứ chưa cần (matchmaker/leaderboard) và hơi gò bó với game NSO đa map riêng | Đáng dùng chỉ khi team đã quen Java sẵn hoặc tái sử dụng hạ tầng Spring có sẵn |
-
-**Kết luận Phần B:** Đổi từ **Spring Boot** sang **ASP.NET Core Minimal API (.NET 8/9 LTS) + Dapper/Npgsql + PostgreSQL 16**. Lý do thực tế:
-1. **Nhẹ hơn ~6–8 lần về RAM và ~10 lần về thời gian khởi động** so với JVM/Spring Boot — cực kỳ hữu ích khi chạy Docker Compose cả **PostgreSQL + Backend API + Unity Headless Server + 3–4 Client** trên cùng một máy dev lúc thử nghiệm.
-2. **Chung 100% hệ sinh thái C#**: toàn bộ `HuyenLo.Gameplay.Domain.asmdef` (luật đường cong EXP, công thức cường hóa +4/+8, danh sách ID trang bị/quái/nhiệm vụ) có thể dùng làm source-of-truth hoặc gói shared contract cho Backend validation mà không bị lệch số liệu.
-3. Nếu team thích Go hơn C# cho dịch vụ web, **Go + `pgx`** cũng hoàn toàn đạt chuẩn (vì Backend giao tiếp thuần HTTP/JSON nội bộ theo hợp đồng ở **Mục 6**).
-
-#### Danh sách tài liệu cần đồng bộ ngay trong `ONL-01` khi chốt Stack
-Nếu team duyệt phương án **FishNet + ASP.NET Core Minimal API + PostgreSQL**, PR `ONL-01` phải cập nhật đồng bộ 3 file owner (tránh lệch contract):
-- [AGENTS.md](../../AGENTS.md): cập nhật dòng *"Spring/PostgreSQL"* sang stack mới đã chốt.
-- [Online & Persistence](../02-technical/online-and-persistence.md): thay tham chiếu `Spring Boot` thành `Authoritative Backend API (ASP.NET Core / Go) + PostgreSQL` giữ nguyên toàn bộ luật Ticket, Lease, Receipt-before-Revision, `POT-01` và PvP Escrow.
-- [Kế hoạch triển khai](roadmap.md): cập nhật trạng thái phase online và trỏ sang tài liệu này.
+- Unity `6000.5.9f1` tạo hai bản Linux từ cùng project. [Manifest](../../apps/game-unity/Packages/manifest.json) pin FishNet `4.7.5`. NetworkManager dùng Tugboat UDP mặc định, cổng game 7770.
+- [Backend](../../apps/backend/HuyenLo.Backend/HuyenLo.Backend.csproj) dùng ASP.NET Core 8 Minimal API, Dapper và Npgsql. [Compose](../../infra/docker/docker-compose.yml) chạy PostgreSQL 16 và API. API xử lý giao dịch, Dedicated mô phỏng thế giới.
+- Luật gameplay dùng chung nằm trong Unity. Backend kiểm tra phiên, revision và tính hợp lệ của giao dịch theo [hợp đồng lưu trữ](../02-technical/online-and-persistence.md).
 
 ---
 
 <a id="current-code-snapshot"></a>
 
-## 3. Ảnh Chụp Kỹ Thuật Hiện Trạng `apps/client-unity/` (Code-Verified Trước `ONL-01`)
+## 3. Ảnh Chụp Kỹ Thuật Hiện Trạng `apps/game-unity/` (Code-Verified Trước `ONL-01`)
 
 ### 3.1 Thành phần ĐÃ CHẠY TỐT, giữ nguyên & tái sử dụng trực tiếp (~75–80%)
 
-1. **Lớp Domain thuần C# (`apps/client-unity/Assets/Gameplay/Runtime/Domain/HuyenLo.Gameplay.Domain.asmdef`):**
+1. **Lớp Domain thuần C# (`apps/game-unity/Assets/Gameplay/Runtime/Domain/HuyenLo.Gameplay.Domain.asmdef`):**
    - Không phụ thuộc `UnityEngine` nặng về render, đóng gói sẵn `ProgressionCurve.cs` (EXP/cấp Lv 1–20), `BossPhaseRules.cs` (ngưỡng 10% damage credit & phase `Cuồng Mạch`), `GroundLootDomain.cs`, `QuestCatalog.cs` & `QuestStateMachine.cs` (đủ Q1–Q12), `WorldInteractableDomain.cs`, `ZoneMapMatrixData.cs`. Dedicated Server và Client dùng chung trực tiếp.
 2. **8 Khu vực Gameplay thật trong `CombatArena.unity`:**
    - 2 khu an toàn: `mock_vankhe` (Vân Khê Thôn), `mock_thanhtrucvien` (Thanh Trúc Viện).
@@ -145,7 +125,7 @@ Nếu team duyệt phương án **FishNet + ASP.NET Core Minimal API + PostgreSQ
 |---|---|---|---|
 | **1** | **Tất cả 8 Zone trong `CombatArena.unity` nằm chồng tại `m_LocalPosition = (0, 0, 0)`** (`defaultEntryPos` đều nằm trong dải `x: 3..69`, `y: 2.3..18`, và `ArenaMockZoneManager.SwitchZone` dùng `SetActive(true/false)` trên `mapRoot`) | Trên Dedicated Server chỉ có 1 người/nhiều người trên 1 máy chủ: không thể `SetActive(false)` map A khi vẫn có người đang đứng ở map A; nếu bật cả 8 `mapRoot` tại `(0,0,0)` thì **collider, quái và người chơi của 8 map đâm sầm vào nhau!** | **`ONL-03`:** Tách 8 `MockZone_*` ra **8 sub-scene riêng**, nạp trên Dedicated Server với `LoadSceneParameters(LoadSceneMode.Additive, LocalPhysicsMode.Physics2D)`. Mỗi Zone có **1 `PhysicsScene2D` biệt lập hoàn toàn**, Client vẫn chỉ tải 1 Zone scene mà nhân vật đang đứng. |
 | **2** | **`BambooProbeSkills.cs` gọi `Physics2D.Raycast` / `OverlapPoint` tĩnh toàn cục** (dòng 249, 263, `HasSight`), khác với `BambooProbeMotor.cs` vốn đã dùng `gameObject.scene.GetPhysicsScene2D()` | Khi Server nạp nhiều scene `LocalPhysicsMode.Physics2D`, hàm tĩnh `Physics2D.*` chỉ bắn tia vào Scene đầu tiên (Default Scene), làm **mất tầm nhìn (LoS) / trượt ground check sai map** cho mọi người chơi ở Zone 2..8! | **`ONL-03`:** Sửa toàn bộ truy vấn 2D trong `BambooProbeSkills.cs`, `BambooProbeCombatSession.cs`, `GroundLootSession.cs`, `WorldInteractableSession.cs` sang `gameObject.scene.GetPhysicsScene2D().Raycast(...)` / `OverlapPoint(...)`. |
-| **3** | **`BambooProbeCombatSession.cs` & `ArenaEconomySession.cs` giả định chỉ có 1 `motor` (1 player duy nhất)** | Server chạy nhiều người cùng lúc sẽ bị ghi đè `PlayerHP`, `PlayerLevel`, `Focus`, `Buffs`, không tách được threat hay nhặt đồ N người. | **`ONL-04` / `ONL-05`:** Giữ nguyên công thức `StatsAtLevel`/`Skills`/`Mob AI`, nhưng tách trạng thái từng người chơi vào `ServerPlayerEntity` được quản lý qua `PlayerRegistry` keyed by `characterId` (không dùng NGO/FishNet `ClientId` làm khóa bền vững). |
+| **3** | **`BambooProbeCombatSession.cs` & `ArenaEconomySession.cs` giả định chỉ có 1 `motor` (1 player duy nhất)** | Server chạy nhiều người cùng lúc sẽ bị ghi đè `PlayerHP`, `PlayerLevel`, `Focus`, `Buffs`, không tách được threat hay nhặt đồ N người. | **`ONL-04` / `ONL-05`:** Giữ nguyên công thức `StatsAtLevel`/`Skills`/`Mob AI`, nhưng tách trạng thái từng người chơi vào `ServerPlayerEntity` được quản lý qua `PlayerRegistry` keyed by `characterId` (không dùng FishNet `ClientId` làm khóa bền vững). |
 | **4** | **`OfflineProfileStore.cs` lưu tài khoản + SHA256 không salt vào `PlayerPrefs`** | Không chia sẻ tài khoản giữa nhiều máy, dễ sửa file local, lộ định danh nếu chạy online. | **`ONL-01` / `ONL-02`:** Tài khoản online chuyển toàn bộ sang PostgreSQL (BCrypt/Argon2 + JWT + Ticket 60s). `OfflineProfileStore` chỉ chạy khi bật cờ `-offline`. |
 | **5** | **`ArenaAmbientPlayersSession` & `BambooProbePracticeDuel` là AI giả lập cục bộ** | Nếu không tắt/thay thế, mỗi Client sẽ thấy AI giả chạy trùng và PvP đánh với bot thay vì người thật. | **`ONL-04` / `ONL-08`:** Tắt AI giả ở Online Mode, thay bằng `NetworkPlayerAvatar` đồng bộ từ Server; Q9 PvP nối thẳng vào hệ thống Thách đấu Escrow thật tại Luận Võ Đài. |
 | **6** | **Render UI, FX burst (`ArenaFeedbackFxPresenter`), Damage Text (`BambooProbeCombatText`), Audio chạy chung vòng Update** | Server Headless Linux chạy 8 sub-scene + 4+ người mà không cắt UI/Audio/Particle sẽ ngốn CPU/RAM vô ích hoặc gây `NullReferenceException` trên batchmode. | **`ONL-03` / `ONL-09`:** Tách assembly/guard `#if !UNITY_SERVER` và kiểm tra `!Application.isBatchMode` ở toàn bộ lớp `Presentation/` và `UI/` khi chạy Server. |
@@ -154,27 +134,27 @@ Nếu team duyệt phương án **FishNet + ASP.NET Core Minimal API + PostgreSQ
 
 ```mermaid
 flowchart LR
-  C1["Unity Client 1..4<br/>(Render/Input/Prediction/UI)"] -->|"1. HTTPS Login/Select -> Ticket 60s"| BE["Backend Service<br/>(ASP.NET Core / Go)"]
-  BE <-->|"SQL ACID + Row Lock"| PG["PostgreSQL 16<br/>(11 Bảng Bền Vững)"]
-  C1 <-->|"2. UDP Realtime Intents & 20Hz Snapshots"| GS["Unity 6 Dedicated Server (Headless Linux)<br/>8 Additive Scenes (LocalPhysicsMode.Physics2D)"]
+  C1["Unity Client 1..4<br/>(Render/Input/Prediction/UI)"] -->|"1. HTTP(S) Login/Select -> Ticket 60s"| BE["Backend Service<br/>(ASP.NET Core 8 Minimal API)"]
+  BE <-->|"SQL ACID + Row Lock"| PG["PostgreSQL 16<br/>(V001 + V002)"]
+  C1 <-->|"2. FishNet / Tugboat UDP"| GS["Unity 6 Dedicated Server (Headless Linux)<br/>8 Additive Scenes (LocalPhysicsMode.Physics2D)"]
   GS -->|"3. HTTPS Internal + X-Server-Secret<br/>Claim Ticket / Lease / Commit / Checkpoint"| BE
 ```
 
-Bố cục thư mục dự kiến sau `ONL-01` → `ONL-10`:
-- `apps/client-unity/Assets/Gameplay/Runtime/Online/` *(Mới ở `ONL-02` — `OnlineConfig`, `OnlineBackendClient`, `IOnlineRuntimeBridge`)*
-- `apps/client-unity/Assets/Gameplay/Runtime/Network/` *(Mới ở `ONL-03` — đồng bộ FishNet `4.7.5`, `ServerZonePhysicsHost`, Prediction, Interpolation, Serialized Command Queue)*
-- `apps/client-unity/Assets/Gameplay/Scenes/Zones/` *(Mới nếu tách prefab/sub-scene — hoặc nạp 8 additive `LocalPhysicsMode.Physics2D` scenes động từ geometry Zone trong `CombatArena.unity` giữ nguyên tọa độ gốc từng map)*
-- `apps/backend/` *(Mới ở `ONL-01` — `HuyenLo.Backend` Minimal API, `HuyenLo.Backend/Contracts/` phản chiếu DTO/luật `HuyenLo.Gameplay.Domain`, Migrations SQL `V001..V00N`, `OrphanReconcilerWorker`, `HuyenLo.Backend.Tests`)*
-- `infra/docker/` *(Mới ở `ONL-01` / `ONL-10` — `docker-compose.yml` chạy Postgres 16 + Backend + Headless Server)*
+Bố cục đang dùng trên nhánh ONL-05
+
+- `apps/game-unity/Assets/Gameplay/Runtime/Domain/` chứa luật dùng chung. `Runtime/Online/` chứa cấu hình, HTTP client và interface kết nối menu với runtime.
+- `Runtime/Network/` giữ một assembly FishNet. `Client/` xử lý hiển thị và prediction, `Server/` xác nhận vé, mô phỏng và ghi thưởng, `Shared/` chứa bootstrap, thông điệp và dữ liệu dùng hai phía.
+- `apps/game-unity/Assets/Gameplay/Scenes/` có CombatArena, DedicatedServer và tám scene xuất trong `Zones/`.
+- `apps/backend/HuyenLo.Backend/` có API, Contracts và Sql. `infra/docker/` có cấu hình DB và API. Dedicated chạy riêng.
 
 ### 3.4 Luật Kiểm Định & CI Bắt Buộc
 
 Theo `.github/workflows/validate.yml`, mọi PR vào `main` cần giữ xanh:
 1. `python tools/check_doc_links.py` (không vỡ link/anchor Markdown).
 2. `python -m unittest discover -s tools/tests -v`.
-3. `python .agents/skills/unity-csharp-scripting/scripts/check_unity_project.py apps/client-unity` (0 lỗi `.meta`/GUID).
+3. `python .agents/skills/unity-csharp-scripting/scripts/check_unity_project.py apps/game-unity` (0 lỗi `.meta`/GUID).
 4. `python .githooks/check_staged_files.py --all` & `git diff --check`.
-5. `EditMode` tests + `PlayMode` tests liên quan trong Unity (và Integration Tests Backend + Multi-Client sau khi có `apps/backend/` và Netcode).
+5. Chạy EditMode và PlayMode liên quan. Khi thay đổi hợp đồng Online, kiểm tra thêm Backend và nhiều Client thật.
 
 ---
 
@@ -262,7 +242,7 @@ Theo `.github/workflows/validate.yml`, mọi PR vào `main` cần giữ xanh:
 
 ## 6. Đặc Tả Hợp Đồng API, Giao Thức Realtime & Lược Đồ PostgreSQL Chuẩn
 
-> Ghi chú: Toàn bộ hợp đồng dưới đây phản ánh trực tiếp luật từ [Online & Persistence](../02-technical/online-and-persistence.md) và cấu trúc dữ liệu trong `apps/client-unity/Assets/Gameplay/Runtime/`. Team có quyền mở rộng thêm trường khi làm từng PR nhưng **không được bỏ các trường bảo vệ an toàn (`commandId`, `expectedRevision`, `sessionGeneration`)**.
+> Ghi chú: Toàn bộ hợp đồng dưới đây phản ánh trực tiếp luật từ [Online & Persistence](../02-technical/online-and-persistence.md) và cấu trúc dữ liệu trong `apps/game-unity/Assets/Gameplay/Runtime/`. Team có quyền mở rộng thêm trường khi làm từng PR nhưng **không được bỏ các trường bảo vệ an toàn (`commandId`, `expectedRevision`, `sessionGeneration`)**.
 
 ### 6.1 Public REST API (Unity Client ↔ Backend Web API)
 
@@ -328,8 +308,8 @@ Theo `.github/workflows/validate.yml`, mọi PR vào `main` cần giữ xanh:
 ## 7. Chi Tiết Từng PR (`ONL-01` → `ONL-10`): File Đọc/Sửa, Tiêu Chí Xong & Kịch Bản Demo
 
 - **`ONL-01` (Backend + PostgreSQL + Ticket/Lease Core):**
-  - *Đọc trước:* `docs/02-technical/online-and-persistence.md`, `apps/client-unity/Assets/Gameplay/Runtime/Profile/OfflineProfileStore.cs`, `apps/client-unity/Assets/Gameplay/Runtime/Domain/`.
-  - *Tạo mới:* `apps/backend/` (API + `V001__initial_online_schema.sql` + Dapper/Npgsql repositories + `MutationIdempotencyService`), `infra/docker/docker-compose.yml` (Postgres 16), seed sẵn 4 tài khoản demo (`demo1`..`demo4` mỗi acc Lv/tên sạch hoặc 1 acc mới + 3 acc sẵn sàng test). Cập nhật đồng bộ 3 file docs nếu đổi khỏi Spring Boot.
+  - *Đọc trước:* `docs/02-technical/online-and-persistence.md`, `apps/game-unity/Assets/Gameplay/Runtime/Profile/OfflineProfileStore.cs`, `apps/game-unity/Assets/Gameplay/Runtime/Domain/`.
+  - *Tạo mới:* `apps/backend/` (API + `V001__initial_online_schema.sql` + Dapper/Npgsql repositories + `MutationIdempotencyService`), `infra/docker/docker-compose.yml` (Postgres 16), seed sẵn 4 tài khoản demo (`demo1`..`demo4` mỗi acc Lv/tên sạch hoặc 1 acc mới + 3 acc sẵn sàng test).
   - *Xong khi:* Test integration chạy trên PostgreSQL thật pass 100%: Login → Create Character (`headIndex`) → Xin Ticket 60s → `claim` atomic thành công lần 1 & từ chối replay lần 2; xin Ticket khi đang có Lease sống trả `409 LEASE_ACTIVE`; `mutation_receipts` cùng `commandId` không trừ tiền/cộng đồ 2 lần.
 
 - **`ONL-02` (Unity Client Start Menu → Auth Online & Select/Create):**
@@ -402,7 +382,7 @@ QUY TRÌNH BẮT BUỘC — KHÔNG ĐƯỢC CODE NGAY:
 5. DỪNG LẠI CHỜ TÔI PHẢN BIỆN VÀ DUYỆT PLAN RỒI MỚI ĐƯỢC CODE.
 6. Sau khi code xong, chạy đủ kiểm chứng thực tế trên phần vừa sửa:
    - `python3 tools/check_doc_links.py`
-   - `python3 .agents/skills/unity-csharp-scripting/scripts/check_unity_project.py apps/client-unity`
+   - `python3 .agents/skills/unity-csharp-scripting/scripts/check_unity_project.py apps/game-unity`
    - `python3 .githooks/check_staged_files.py --all && git diff --check`
    - EditMode / PlayMode / Backend IT tests liên quan + test thực tế Multi-Client trên máy.
 ```

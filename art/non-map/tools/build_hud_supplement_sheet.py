@@ -20,7 +20,7 @@ HD_SHEET_PATH = ART_SOURCE_UI / "hud-supplement-hd.png"
 SERVICE_SHEET = ART_SOURCE_UI / "arena-services-hd.png"
 NAVIGATION_SHEET = ART_SOURCE_UI / "arena-navigation-hd.png"
 POINTER_MASTER = ART_SOURCE_UI / "arena-pointer-hd.png"
-SKILL_SAMPLE_PATH = ROOT / "apps/client-unity/Assets/GameArt/UI/SkillIcons/skill_sword_1.png"
+SKILL_SAMPLE_PATH = ROOT / "apps/game-unity/Assets/GameArt/UI/SkillIcons/skill_sword_1.png"
 
 INK = "#17121b"
 

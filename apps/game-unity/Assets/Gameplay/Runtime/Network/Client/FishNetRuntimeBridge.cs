@@ -1,0 +1,324 @@
+using System;
+using System.Linq;
+using System.Collections.Generic;
+using FishNet.Managing;
+using FishNet.Transporting;
+using HuyenLo.Probes.Online;
+using HuyenLo.Probes.Simulation;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+
+namespace HuyenLo.Probes.Network
+{
+    public sealed partial class FishNetRuntimeBridge : MonoBehaviour, IOnlineRuntimeBridge
+    {
+        NetworkManager network;
+        OnlineTicketResponse pending;
+        OnlineZone zone;
+        Camera view;
+        int epoch;
+        uint lastTick;
+        float nextExit;
+        readonly Dictionary<uint, NetworkPlayerAvatar> peers = new();
+        OwnerPrediction prediction;
+        OnlinePlayerHud hud;
+        SimulationMode2D previousMode;
+        string guardedExit;
+        bool entered;
+        public bool IsConnected => entered && network != null && network.IsClientStarted;
+        public bool IsDedicatedServer => OnlineConfig.IsDedicatedServerBuild;
+        public bool IsConnectionActive => network != null &&
+            network.TransportManager.Transport.GetConnectionState(false) != LocalConnectionState.Stopped;
+
+        void Awake() => OnlineRuntimeRegistry.RegisterBridge(this);
+        void OnDestroy()
+        {
+            if (entered) Physics2D.simulationMode = previousMode;
+            OnlineRuntimeRegistry.UnregisterBridge(this);
+        }
+
+        public bool TryStartConnection(OnlineTicketResponse ticket, OnlineCharacterSummary character, out string error)
+        {
+            error = "Không thể bắt đầu kết nối. Vui lòng thử lại.";
+            if (ticket == null || character == null || !ticket.IsValidFor(character.characterId, DateTimeOffset.UtcNow, out _) ||
+                IsConnectionActive || IsDedicatedServer) return false;
+            if (!network)
+            {
+                network = NetworkBootstrap.Create(false);
+                network.ClientManager.OnClientConnectionState += State;
+                RegisterCombat();
+                network.ClientManager.RegisterBroadcast<WorldAdmission>(Admit);
+                network.ClientManager.RegisterBroadcast<AuthoritativeMotorState>(Snapshot);
+                network.ClientManager.RegisterBroadcast<PlayerPresence>(Presence);
+                network.ClientManager.RegisterBroadcast<NetworkPlayerSnapshot>(PeerSnapshot);
+                network.ClientManager.RegisterBroadcast<InspectResult>(Inspected);
+            }
+            pending = ticket;
+            if (!network.ClientManager.StartConnection(ticket.gameServerHost, (ushort)ticket.gameServerPort))
+            {
+                pending = null;
+                return false;
+            }
+            error = null;
+            return true;
+        }
+
+        void State(ClientConnectionStateArgs args)
+        {
+            if (args.ConnectionState == LocalConnectionState.Started && pending != null)
+            {
+                network.ClientManager.Broadcast(new TicketProof { ticketId = pending.ticketId, characterId = pending.characterId });
+                pending = null;
+            }
+            if (args.ConnectionState != LocalConnectionState.Stopped) return;
+            pending = null;
+            if (!entered) return;
+            Physics2D.simulationMode = previousMode;
+            peers.Clear();
+            combat = null;
+            prediction = null;
+            hud = null;
+            entered = false;
+            epoch = 0;
+            zone = null;
+            if (view) Destroy(view.gameObject);
+            SceneManager.LoadScene("CombatArena");
+        }
+
+        void Admit(WorldAdmission message, Channel channel)
+        {
+            var scene = SceneManager.GetSceneByName(message.map);
+            if (!scene.isLoaded || message.epoch <= epoch) { Disconnect(); return; }
+            zone = scene.GetRootGameObjects().Select(root => root.GetComponent<OnlineZone>()).Single(z => z);
+            SceneManager.SetActiveScene(scene);
+            OnlineRuntimeRegistry.ActiveSession.activeTicket = null;
+            if (!entered)
+            {
+                previousMode = Physics2D.simulationMode;
+                Physics2D.simulationMode = SimulationMode2D.Script;
+                entered = true;
+                var arena = SceneManager.GetSceneByName("CombatArena");
+                if (arena.isLoaded)
+                {
+                    foreach (var root in arena.GetRootGameObjects()) root.SetActive(false);
+                    SceneManager.UnloadSceneAsync(arena);
+                }
+                view = new GameObject("WorldCamera").AddComponent<Camera>();
+                DontDestroyOnLoad(view.gameObject);
+                view.orthographic = true;
+                view.orthographicSize = ArenaMockZoneManager.StandardCameraOrthoSize;
+                view.clearFlags = CameraClearFlags.SolidColor;
+                view.backgroundColor = new Color(.53f, .78f, .87f);
+            }
+            epoch = message.epoch;
+            lastTick = 0;
+            guardedExit = null;
+            foreach (var e in zone.exits)
+                if (WorldInteractableSession.InsideExit(message.position, e.feet)) guardedExit = e.id;
+            peers.Clear();
+            nextExit = 0;
+            zone.avatar.HeadIndex = message.owner.head;
+            zone.avatar.OutfitIndex = message.owner.outfit;
+            zone.avatar.HasWeapon = message.owner.armed;
+            zone.avatar.UseBow = message.owner.bow;
+            zone.avatar.transform.position = message.position;
+            zone.avatar.gameObject.SetActive(true);
+            prediction = new OwnerPrediction(zone, message);
+            hud = new OnlinePlayerHud(zone, view, message.owner, (spawn, request) =>
+                network.ClientManager.Broadcast(new InspectQueryRpc { epoch = epoch, spawn = spawn, request = request }));
+            combat = new CombatView(this, message.owner);
+            Debug.Log($"WORLD_ENTER {zone.id} epoch={epoch} position={message.position}");
+        }
+
+        void Snapshot(AuthoritativeMotorState packet, Channel channel)
+        {
+            if (!zone || packet.epoch != epoch || packet.tick <= lastTick) return;
+            lastTick = packet.tick;
+            prediction.Correct(packet);
+            var state = packet.state;
+            foreach (var e in zone.exits)
+            {
+                if (!WorldInteractableSession.InsideExit(state.position, e.feet))
+                {
+                    if (guardedExit == e.id) guardedExit = null;
+                    continue;
+                }
+                if (guardedExit == e.id || Time.unscaledTime < nextExit) continue;
+                nextExit = Time.unscaledTime + .5f;
+                network.ClientManager.Broadcast(new ZoneTransferIntent { epoch = epoch, exitId = e.id });
+            }
+        }
+
+        void Presence(PlayerPresence change, Channel channel)
+        {
+            if (!zone || change.epoch != epoch) return;
+            if (change.joined)
+            {
+                if (peers.ContainsKey(change.spawn)) return;
+                var avatar = new NetworkPlayerAvatar(zone, change);
+                peers.Add(change.spawn, avatar);
+                hud.Add(change.player, avatar);
+#if HUYENLO_SMOKE
+                Debug.Log($"JOIN id={change.player.id} spawn={change.spawn} name={change.player.name} head={change.player.head} map={zone.id} count={peers.Count}");
+#endif
+            }
+            else if (peers.Remove(change.spawn, out var avatar))
+            {
+                hud.Remove(change.spawn);
+                avatar.Remove();
+#if HUYENLO_SMOKE
+                Debug.Log($"LEAVE spawn={change.spawn} count={peers.Count} focus={hud.Focused} inspect={hud.Inspecting}");
+#endif
+            }
+        }
+
+        void PeerSnapshot(NetworkPlayerSnapshot state, Channel channel)
+        {
+            if (zone && state.epoch == epoch && peers.TryGetValue(state.spawn, out var peer)) peer.Append(state);
+        }
+
+        void Inspected(InspectResult result, Channel channel)
+        {
+            if (zone && result.epoch == epoch) hud.Show(result);
+        }
+
+        void Update()
+        {
+            if (!zone || !IsConnected) return;
+            var keys = Keyboard.current;
+            if (hud.Handle(keys)) { Disconnect(); return; }
+            var input = new MoveInputPayload();
+            if (keys != null && !hud.Inspecting)
+            {
+                input.horizontal = (sbyte)((keys.rightArrowKey.isPressed ? 1 : 0) - (keys.leftArrowKey.isPressed ? 1 : 0));
+                input.jump = keys.upArrowKey.isPressed || keys.spaceKey.isPressed;
+                input.pressed = keys.upArrowKey.wasPressedThisFrame || keys.spaceKey.wasPressedThisFrame;
+                input.released = !input.jump && (keys.upArrowKey.wasReleasedThisFrame || keys.spaceKey.wasReleasedThisFrame);
+                input.down = keys.downArrowKey.isPressed;
+                input.drop = keys.downArrowKey.wasPressedThisFrame;
+            }
+#if HUYENLO_SMOKE
+            Drive(ref input);
+#endif
+            if (!zone || !IsConnected) return;
+            combat.Input(hud.Inspecting ? null : keys, ref input);
+            prediction.Collect(input, Time.unscaledDeltaTime);
+            while (prediction.Step(epoch, out var packet))
+                network.ClientManager.Broadcast(packet, Channel.Unreliable);
+            prediction.Present(Time.unscaledDeltaTime);
+            foreach (var peer in peers.Values) peer.Present(Time.unscaledDeltaTime);
+        }
+
+        void LateUpdate()
+        {
+            if (!zone || !view) return;
+            var pos = zone.avatar.transform.position + Vector3.up * 1.5f;
+            if (zone.bounds)
+            {
+                var b = zone.bounds.bounds;
+                var h = Mathf.Min(ArenaMockZoneManager.StandardCameraOrthoSize,
+                    Mathf.Min(b.extents.y, b.extents.x / view.aspect));
+                view.orthographicSize = h;
+                pos.x = Mathf.Clamp(pos.x, b.min.x + h * view.aspect, b.max.x - h * view.aspect);
+                pos.y = Mathf.Clamp(pos.y, b.min.y + h, b.max.y - h);
+            }
+            view.transform.position = new Vector3(pos.x, pos.y, -10);
+            combat.Draw();
+            hud.Draw();
+        }
+
+        public void Disconnect()
+        {
+            if (IsConnectionActive) network.ClientManager.StopConnection();
+        }
+
+#if HUYENLO_SMOKE
+        // Enabled only in explicit integration builds. Uses real account, ticket and input paths.
+        string role;
+        float since;
+        async void Start()
+        {
+            role = OnlineConfig.GetArg("--smoke");
+            if (role == null) return;
+            controls = Environment.GetEnvironmentVariable("HL_CONTROLS");
+            var login = await OnlineBackendClient.LoginAsync(Environment.GetEnvironmentVariable("HL_USER"),
+                Environment.GetEnvironmentVariable("HL_PASS"));
+            if (!login.ok) { Debug.LogError("Smoke login failed"); Application.Quit(2); return; }
+            var selected = login.data.characters[0];
+            var ticket = await OnlineBackendClient.RequestTicketAsync(login.data.accessToken, selected.characterId);
+            if (ticket.ok && ushort.TryParse(Environment.GetEnvironmentVariable("HL_PROXY"), out var port))
+                ticket.data.gameServerPort = port;
+            if (!ticket.ok || !TryStartConnection(ticket.data, selected, out _))
+            { Debug.LogError("Smoke connection failed"); Application.Quit(3); }
+        }
+
+        string controls, action;
+        float nextSample, actionStart;
+        void TestInput(ref MoveInputPayload input)
+        {
+            float now = Time.unscaledTime;
+            if (now >= nextSample)
+            {
+                nextSample = now + .1f;
+                string command = System.IO.File.ReadAllText(controls).Trim();
+                if (action != command)
+                {
+                    action = command;
+                    actionStart = now;
+                    combat.Drive(command);
+                    if (command == "quit") { Disconnect(); Invoke(nameof(ExitSmoke), 1); return; }
+                    if (command == "focus" && peers.Count != 0) hud.Focus(peers.Keys.First());
+                    if (command == "close") hud.Focus(0);
+                    if (command == "inspect" && peers.Count != 0)
+                    {
+                        hud.Focus(peers.Keys.First());
+                        hud.Inspect();
+                    }
+                }
+                combat.Observe();
+                Debug.Log($"LOCAL zone={zone.id} tick={lastTick} x={prediction.Position.x:F3} y={prediction.Position.y:F3} peers={peers.Count} focus={hud.Focused} camera={view.transform.position} action={action}");
+                foreach (var peer in peers.Values)
+                    Debug.Log($"REMOTE id={peer.player.id} tick={peer.Latest} x={peer.Position.x:F3} y={peer.Position.y:F3}");
+            }
+            if (action == "right" || action == "left") input.horizontal = (sbyte)(action == "right" ? 1 : -1);
+            if (action == "east" && zone.id == ArenaMockZoneManager.VanKheZoneId)
+            {
+                input.horizontal = 1;
+                input.jump = (now - actionStart) % 1.1f < .55f && prediction.Position.x < 59;
+            }
+            if (action == "west" && zone.id == ArenaMockZoneManager.SuongHoaZoneId) input.horizontal = -1;
+            if (action == "jump") input.jump = now - actionStart < .6f;
+            if (action == "down") { input.down = true; input.drop = now == actionStart; }
+        }
+
+        bool jumpHeld;
+        void Drive(ref MoveInputPayload input)
+        {
+            if (role == null) return;
+            if (since == 0) since = Time.unscaledTime;
+            float elapsed = Time.unscaledTime - since;
+            if (role == "walk" && zone.id == ArenaMockZoneManager.VanKheZoneId)
+            {
+                input.horizontal = 1;
+                input.jump = elapsed % 1.1f < .55f && zone.avatar.transform.position.x < 59;
+            }
+            if (role == "manual") return;
+            if (role == "peers") TestInput(ref input);
+            input.pressed = input.jump && !jumpHeld;
+            input.released = !input.jump && jumpHeld;
+            jumpHeld = input.jump;
+            if (Time.frameCount % 60 == 0)
+                Debug.Log($"OBSERVE {role} zone={zone.id} tick={lastTick} pos={zone.avatar.transform.position}");
+            if (role != "peers" && elapsed > 55)
+            {
+                Debug.Log($"SMOKE_END {role} zone={zone.id} tick={lastTick}");
+                role = null;
+                Disconnect();
+                Invoke(nameof(ExitSmoke), 1);
+            }
+        }
+        void ExitSmoke() => Application.Quit();
+#endif
+    }
+}

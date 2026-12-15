@@ -10,7 +10,7 @@ PG_CONTAINER := huyenlo-postgres
 
 help: ## In danh sách lệnh tắt (mặc định khi chỉ gõ `make`)
 	@echo ""
-	@echo "Huyền Lộ — Lệnh thao tác nhanh (ONL-01 / Backend + DB + Checks):"
+	@echo "Huyền Lộ — Lệnh thao tác nhanh (Unity, Backend, DB và kiểm tra):"
 	@echo "-------------------------------------------------------------------"
 	@grep -E '^[a-zA-Z0-9_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  make %-12s %s\n", $$1, $$2}'
 	@echo ""
@@ -53,14 +53,14 @@ be: up-db ## Chạy HuyenLo.Backend local trực tiếp qua `dotnet run` (:5080)
 build: ## Biên dịch solution Backend (.NET 8)
 	dotnet build $(BACKEND_SLN) --verbosity minimal
 
-test: up-db ## Chạy bộ 11 Integration Tests của Backend với PostgreSQL 16 thật
+test: up-db ## Chạy Integration Tests của Backend với PostgreSQL 16 thật
 	dotnet test $(BACKEND_SLN) --verbosity normal
 
 smoke: ## Chạy smoke test HTTP end-to-end vào $(API_URL) (tự bật Docker nếu chưa lên)
 	@if ! curl -fsS "$(API_URL)/health" >/dev/null 2>&1; then $(MAKE) up; fi
 	./apps/backend/scripts/smoke_test_onl01.sh
 
-db-reset: ## XÓA sạch volume DB + dựng lại Postgres/Backend + migrate V001 + seed demo1..demo4 (mk: 1234)
+db-reset: ## XÓA sạch volume DB + dựng lại Postgres/Backend + migrate + seed demo1..demo4 (mk: 1234)
 	$(COMPOSE) --profile full down -v
 	$(MAKE) up
 	$(MAKE) db-inspect
@@ -82,8 +82,18 @@ db-inspect: up-db ## Xem nhanh accounts, characters, leases, escrows & world_loo
 	@docker exec $(PG_CONTAINER) psql -U huyenlo -d huyenlo -c "SELECT COUNT(*) AS open_escrows FROM pvp_escrows WHERE settled_at IS NULL;"
 	@docker exec $(PG_CONTAINER) psql -U huyenlo -d huyenlo -c "SELECT COUNT(*) AS unclaimed_loot FROM world_loot WHERE claimed_by IS NULL AND expires_at > NOW();"
 
+.PHONY: unity-client unity-client-qa unity-server
+unity-client: ## Build Linux Client phát hành
+	python3 tools/build_unity.py client
+
+unity-client-qa: ## Build Linux Client kiểm thử vào QA/Client
+	python3 tools/build_unity.py client-qa
+
+unity-server: ## Build Linux Dedicated Server
+	python3 tools/build_unity.py server
+
 check: ## Chạy kiểm tĩnh repo (doc links, tools tests, Unity .meta/GUID, git diff)
 	python3 tools/check_doc_links.py
 	python3 -m unittest discover -s tools/tests -v
-	python3 .agents/skills/unity-csharp-scripting/scripts/check_unity_project.py apps/client-unity
+	python3 .agents/skills/unity-csharp-scripting/scripts/check_unity_project.py apps/game-unity
 	git diff --check

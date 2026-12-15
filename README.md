@@ -6,30 +6,41 @@ RPG 2D online nhìn ngang trên PC: khám phá, chọn Kiếm/Cung, làm nhiệm
 
 1. Đọc [setup](docs/00-development/setup.md), cài Git LFS và Unity đúng phiên bản.
 2. Chạy `python tools/setup_dev.py`, rồi `python tools/setup_dev.py --check`.
-3. Mở `apps/client-unity` bằng Unity Hub; `Assets/Scenes/SampleScene.unity` hiện chỉ là scene template.
+3. Mở `apps/game-unity` bằng Unity Hub; mở `Assets/Gameplay/Scenes/CombatArena.unity` để chơi.
 4. Nhận một task có đầu ra và tiêu chí đạt theo [workflow](docs/00-development/workflow.md); tra [docs map](docs/README.md) theo phần việc.
 
 Linux có thể dùng `python3` thay `python`. Mọi lệnh bên dưới chạy từ root repo.
 
 ## Hiện trạng
 
-Unity project đã có tại `apps/client-unity`, pin Editor **6000.5.9f1** trong `ProjectVersion.txt` và packages trong manifest/lockfile. Đây là project dùng chung cho Client và Dedicated builds theo [kiến trúc](docs/02-technical/gameplay-runtime.md#runtime); gameplay production và backend chưa được triển khai.
+Client và Dedicated Server dùng chung Unity **6000.5.9f1**. Client có thể chơi Offline độc lập. Online dùng FishNet **4.7.5** qua Tugboat UDP, ASP.NET Core 8 Minimal API và PostgreSQL 16.
 
-Mốc thực hiện và việc đầu tiên thuộc [roadmap](docs/04-production/roadmap.md#first-coding-slice).
+`main` đã có đăng nhập, vé vào game, tám vùng và đồng bộ người chơi (ONL-01–04). ONL-05 bổ sung chiến đấu chung trên Dedicated và ghi thưởng theo lần quái chết. Xem [tiến độ và giới hạn](docs/04-production/online-handoff-and-backlog.md#online-progress).
 
 ```text
-apps/client-unity/  Unity Assets, Packages, ProjectSettings
+apps/game-unity/   Unity Client và Dedicated Server
+apps/backend/      API, SQL migrations và integration tests
+infra/docker/      PostgreSQL và API cho máy phát triển
 docs/              thiết kế, kỹ thuật, art, setup và nghiệm thu
 tools/             setup và kiểm tra repo
 .agents/skills/    bộ skills dùng chung, có nguồn và revision
 ```
+
+## Build Linux từ thư mục gốc
+
+```sh
+make unity-server
+make unity-client
+```
+
+Hai lệnh dùng cùng project, chạy lần lượt sau khi đóng Editor. Xem [cấu hình Online, bản QA và cách kiểm tra](docs/00-development/setup.md#unity-build).
 
 ## Kiểm tra trước bàn giao
 
 ```sh
 python tools/check_doc_links.py
 python -m unittest discover -s tools/tests -v
-python .agents/skills/unity-csharp-scripting/scripts/check_unity_project.py apps/client-unity
+python .agents/skills/unity-csharp-scripting/scripts/check_unity_project.py apps/game-unity
 git diff --check
 ```
 

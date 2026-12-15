@@ -17,7 +17,7 @@ def export():
         old=anchors[id];x,y,w,h=layout['exits'][index]['trigger_rect_px']
         exits.append(dict(id=id,kind=old['kind'],zoneId='mock_trucanhlam',local=point([x+w/2,y+h]),destinationZoneId=old['destinationZoneId'],destinationLocal=old['destination'],returnId=back,returnArrivalLocal=point(arrival),requiredLevel=old['requiredLevel'],requiredQuestId=old['requiredQuestId'],interactRange=2.0))
     prop=anchors['SealPlacement_1'];assert (prop['kind'],prop['requiredLevel'],prop['requiredQuestId'])==('QuestProp',15,'Q11')
-    deps=[str(INPUT.relative_to(ROOT)),str(Path(__file__).resolve().relative_to(ROOT)),str((ex.PREVIEW/'mob-placement.json').relative_to(ROOT)),str((ex.PACKAGE/'layout.json').relative_to(ROOT)),str((ex.PACKAGE/'approval.json').relative_to(ROOT))]+sorted({'apps/client-unity/'+p['definition'] for p in source['mobs']})
+    deps=[str(INPUT.relative_to(ROOT)),str(Path(__file__).resolve().relative_to(ROOT)),str((ex.PREVIEW/'mob-placement.json').relative_to(ROOT)),str((ex.PACKAGE/'layout.json').relative_to(ROOT)),str((ex.PACKAGE/'approval.json').relative_to(ROOT))]+sorted({'apps/game-unity/'+p['definition'] for p in source['mobs']})
     result=dict(schema='huyen-lo-map-spatial-v1',mapId='mock_trucanhlam',artworkVersion=a['version'],status='LOCAL_COMBATARENA_REVIEW_PENDING',npcs=[],props=[dict(id='SealPlacement_1',kind='QuestProp',requiredLevel=15,requiredQuestId='Q11',local=[105,9.75])],mobs=mobs,spawn=dict(id='TAL_EntrySpawn',local=[3,3.75]),safeAnchor=dict(id='anchor_tal',local=[3,3.75]),exits=exits,sourceLocks={p:ex.shared.sha((ROOT/p).read_bytes()) for p in deps})
     ex.write(ex.OUTPUT/'spatial.json',result)
     with (ex.OUTPUT/'mob-placement.csv').open('w') as f:

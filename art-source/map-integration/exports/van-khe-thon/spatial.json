@@ -200,8 +200,8 @@
     "art-source/maps/van_khe_thon.json": "c16a5b2a1c5432210a2761be63227edd7fe372eec8618bfaae22552887e007f1",
     "art-source/maps/thanh_truc_vien.json": "1484420db4e7cb9c6eb1cf51cb5b42440d07c63c08152cb456360b226240d99b",
     "art-source/maps/suong_hoa_nguyen.json": "381fd62252b94a849b67d323922de5573c6f56141e20732947d30c929df66a5f",
-    "apps/client-unity/Assets/Gameplay/Runtime/Economy/ArenaEconomySession.cs": "785307d09de2490722b26c77ca2e3f4d337ec629c4d5e2a3600db81174365c5a",
-    "apps/client-unity/Assets/Gameplay/Runtime/Simulation/ArenaMockZoneManager.cs": "bdf62ccb44f44d64e6c9efd1b62d02570ff37f8db918adcac7eeaec1bf219366",
-    "apps/client-unity/Assets/Gameplay/Runtime/Simulation/WorldInteractableSession.cs": "07ddcd51a26fe4880d3ed6c348574869de711991a047f7763fa973117343d7c7"
+    "apps/game-unity/Assets/Gameplay/Runtime/Economy/ArenaEconomySession.cs": "785307d09de2490722b26c77ca2e3f4d337ec629c4d5e2a3600db81174365c5a",
+    "apps/game-unity/Assets/Gameplay/Runtime/Simulation/ArenaMockZoneManager.cs": "bdf62ccb44f44d64e6c9efd1b62d02570ff37f8db918adcac7eeaec1bf219366",
+    "apps/game-unity/Assets/Gameplay/Runtime/Simulation/WorldInteractableSession.cs": "07ddcd51a26fe4880d3ed6c348574869de711991a047f7763fa973117343d7c7"
   }
 }

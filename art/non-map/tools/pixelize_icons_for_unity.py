@@ -5,8 +5,8 @@ from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
 REPO = ROOT.parent.parent
-UNITY_ITEMS = REPO / "apps/client-unity/Assets/GameArt/Items/Icons"
-UNITY_SKILLS = REPO / "apps/client-unity/Assets/GameArt/UI/SkillIcons"
+UNITY_ITEMS = REPO / "apps/game-unity/Assets/GameArt/Items/Icons"
+UNITY_SKILLS = REPO / "apps/game-unity/Assets/GameArt/UI/SkillIcons"
 PREVIEW_OUT = REPO / "artifacts/combat-arena/ui-integration/pixelized-icons-48px.png"
 
 SIZE = 48

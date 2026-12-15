@@ -8,6 +8,6 @@
   - Raw key art: `art-source/ui/start-menu/start-menu-bg-raw.png` (`1344x756`)
   - Pixelized master: `art-source/ui/start-menu/start-menu-bg-480x270.png` (`480x270`)
 - Unity imported asset:
-  - `apps/client-unity/Assets/GameArt/UI/StartMenu/StartMenuBackdrop.png` (`Sprite`, Single, `96 PPU`, `FilterMode.Point`, `Uncompressed`, `mipmapEnabled = false`)
-  - Theme wiring: `ArenaUiTheme.startMenuBackdrop` (`apps/client-unity/Assets/Gameplay/Data/ArenaUiTheme.asset`)
+  - `apps/game-unity/Assets/GameArt/UI/StartMenu/StartMenuBackdrop.png` (`Sprite`, Single, `96 PPU`, `FilterMode.Point`, `Uncompressed`, `mipmapEnabled = false`)
+  - Theme wiring: `ArenaUiTheme.startMenuBackdrop` (`apps/game-unity/Assets/Gameplay/Data/ArenaUiTheme.asset`)
 - Brief / Scope: Full-screen title/auth/character-setup backdrop for `ArenaStartMenuWindow` (no characters, no baked text, no UI chrome).

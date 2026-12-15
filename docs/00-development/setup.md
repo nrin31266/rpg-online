@@ -31,7 +31,7 @@ Chạy lại an toàn; gặp cấu hình/đường dẫn đã tồn tại khác 
 
 `--check` chỉ đọc: kiểm Git/LFS/Python, hooks, Claude link, skills và Unity Editor đúng vị trí dự kiến. Nếu Editor ở nơi khác, truyền `--unity-editor /duong/dan/Unity` (Windows: `Unity.exe`) hoặc đặt `UNITY_EDITOR_PATH`. Việc tìm thấy executable không chứng minh import/build thành công.
 
-Mở Unity Hub → Add project from disk → chọn `apps/client-unity`. Đợi restore packages/import, đọc Console. Mở `Assets/Scenes/SampleScene.unity`: đây là scene template, chưa có player/combat production. Kiểm **Asset Serialization = Force Text**, **Version Control = Visible Meta Files**; settings đã được commit.
+Mở Unity Hub → Add project from disk → chọn `apps/game-unity`. Nếu đã mở repo từ trước, trỏ lại Hub và VS Code vào thư mục mới. Đợi Unity import xong, kiểm tra Console và mở `Assets/Gameplay/Scenes/CombatArena.unity`. Dùng **Regenerate project files** trong External Tools nếu IDE vẫn trỏ tới solution cũ. VS Code dùng `game-unity.slnx`. Giữ nguyên Product Name để tránh đổi đường dẫn dữ liệu Offline và PlayerPrefs.
 
 ## Chạy Start Menu Online và Offline
 
@@ -43,22 +43,31 @@ Mở Unity Hub → Add project from disk → chọn `apps/client-unity`. Đợi 
 
 Ca PlayMode `OnlineStartMenuTests.RegisterCreateSelectAndRequestTicketWithoutAssumingAdmission` tạo tài khoản thật. Chỉ chọn chạy riêng ca này khi API mặc định dùng DB thử nghiệm tách biệt. Ca này dùng bridge thử nghiệm để kiểm tra dữ liệu bàn giao và vẫn giữ màn chọn sau khi bắt đầu kết nối.
 
-## Build và chạy ONL-03 trên Linux
+<a id="build-và-chạy-onl-03-trên-linux"></a>
+<a id="unity-build"></a>
 
-Dùng Unity 6000.5.9f1 có Linux Dedicated Server Build Support. Cần tải đủ Git LFS trước khi export. Chạy từ thư mục gốc, trong checkout không có Editor đang mở. Nếu cần giữ scene đang sửa, dùng checkout riêng. Thư mục build mặc định là `apps/client-unity/Builds`.
+## Build Client và Dedicated Server trên Linux
+
+Cài Linux Standalone và [Linux Dedicated Server Build Support](https://docs.unity3d.com/6000.5/Documentation/Manual/dedicated-server-build.html) cho Editor trong `ProjectVersion.txt`. Tải Git LFS, đóng Editor và chạy lần lượt ở gốc repo từ cùng revision.
 
 ```bash
-export UNITY_EDITOR_PATH="$HOME/Unity/Hub/Editor/6000.5.9f1/Editor/Unity"
-export HUYENLO_BUILD_DIR="$PWD/apps/client-unity/Builds"
-"$UNITY_EDITOR_PATH" -batchmode -nographics -quit -projectPath "$PWD/apps/client-unity" \
-  -buildTarget Linux64 -standaloneBuildSubtarget Server \
-  -executeMethod HuyenLo.Probes.Editor.OnlineBuild.Server -logFile /tmp/hl-server-build.log
-"$UNITY_EDITOR_PATH" -batchmode -nographics -quit -projectPath "$PWD/apps/client-unity" \
-  -buildTarget Linux64 -standaloneBuildSubtarget Player \
-  -executeMethod HuyenLo.Probes.Editor.OnlineBuild.Client -logFile /tmp/hl-client-build.log
+export HUYENLO_BUILD_DIR="$PWD/apps/game-unity/Builds"
+make unity-server
+make unity-client
+make unity-client-qa  # chỉ cần khi kiểm thử tự động
 ```
 
-`CombatArena.unity` là nguồn dựng map và vẫn chạy Offline. Editor tool xuất tám map gameplay vào `Assets/Gameplay/Scenes/Zones/`, giữ GUID scene khi xuất lại và bỏ qua `zone_sandbox`. Không sửa tay bản xuất. Muốn xuất lại sau khi đổi dependency của prefab, chạy lệnh build Client với phương thức `HuyenLo.Probes.Editor.OnlineBuild.Export` rồi build cả hai từ cùng revision.
+| Lệnh Python tương ứng | Subtarget và phương thức OnlineBuild | Đầu ra bên dưới HUYENLO_BUILD_DIR |
+| --- | --- | --- |
+| `python3 tools/build_unity.py server` | Server · Server | `Server/HuyenLoServer.x86_64` |
+| `python3 tools/build_unity.py client` | Player · Client | `Client/HuyenLo.x86_64` |
+| `python3 tools/build_unity.py client-qa` | Player · Client với `HUYENLO_SMOKE=1` | `QA/Client/HuyenLo.x86_64` |
+
+Script tìm Editor trong Unity Hub như `tools/setup_dev.py`. Đặt `UNITY_EDITOR_PATH` nếu cài nơi khác. Mặc định đầu ra ở `apps/game-unity/Builds`. Log riêng cho từng lệnh nằm cạnh thư mục đầu ra. Chỉ phát hành thư mục `Client/` hoặc `Server/` tương ứng, gồm cả dữ liệu và thư viện đi kèm.
+
+`CombatArena.unity` là nguồn dựng map và vẫn chạy Offline. Editor tool xuất tám map gameplay vào `Assets/Gameplay/Scenes/Zones/`, giữ GUID scene khi xuất lại và bỏ qua `zone_sandbox`. Không sửa tay bản xuất. Muốn xuất lại sau khi đổi dependency của prefab, chạy lệnh build Client bằng Unity CLI với `-executeMethod HuyenLo.Probes.Editor.OnlineBuild.Export` rồi build cả hai từ cùng revision.
+
+Compose khởi động API và PostgreSQL. Chạy Dedicated riêng. Khi kiểm thử qua LAN, đặt `HUYENLO_PUBLIC_GAME_HOST` trên Backend thành địa chỉ Dedicated mà Client truy cập được. Đặt `HUYENLO_API_URL` riêng cho Client và Dedicated nếu khác mặc định. Cổng HTTP công bố qua `HUYENLO_API_PORT` mặc định là 5080.
 
 1. Đặt `HUYENLO_INTERNAL_SECRET` qua môi trường cục bộ cho Backend và Dedicated. Kiểm tra biến cấu hình trong Compose. Chạy `make up` và kiểm tra `/health`. Không đưa secret vào tham số lệnh hay bản Client.
 2. Chạy `"$HUYENLO_BUILD_DIR/Server/HuyenLoServer.x86_64" -batchmode -nographics -logFile /tmp/hl-server.log`. Chờ dòng `WORLD_READY zones=8`. Tugboat dùng UDP 7770, đổi bằng `HUYENLO_GAME_PORT` và đặt `HUYENLO_PUBLIC_GAME_PORT` tương ứng trên Backend.
@@ -67,28 +76,40 @@ export HUYENLO_BUILD_DIR="$PWD/apps/client-unity/Builds"
 
 ### Chạy kiểm thử hai Client thật
 
-Dùng riêng một Backend cùng PostgreSQL thử nghiệm trống, với địa chỉ game trỏ về Dedicated thử nghiệm. Các lệnh này tạo tài khoản và nhân vật. Đặt `HL_TEST_API_PORT` bằng cổng HTTP loopback của API đó và cấp `HUYENLO_INTERNAL_SECRET` tương ứng cho lệnh kiểm Lease. Build Client với `HUYENLO_SMOKE=1` trong môi trường của lệnh build để bật điều khiển tự động. Bản build thông thường không cần cờ này.
+Dùng riêng một Backend cùng PostgreSQL thử nghiệm trống, với địa chỉ game trỏ về Dedicated thử nghiệm. Các lệnh này tạo tài khoản và nhân vật. Đặt `HL_TEST_API_PORT` bằng cổng HTTP loopback của API đó và cấp `HUYENLO_INTERNAL_SECRET` tương ứng cho lệnh kiểm Lease. Dùng `make unity-client-qa` để bật điều khiển tự động.
 
 ```bash
 python3 tools/check_online_zones.py --leases
-python3 tools/check_online_zones.py "$HUYENLO_BUILD_DIR/Client/HuyenLo.x86_64" /tmp/hl-pair
+python3 tools/check_online_zones.py "$HUYENLO_BUILD_DIR/QA/Client/HuyenLo.x86_64" /tmp/hl-pair
 ```
 
 Thêm `--headless` sau thư mục log để dùng hai Client Linux tắt đồ họa. Dùng thư mục mới cho mỗi lượt. Hai tiến trình đăng nhập bằng API, xin vé và sử dụng cùng bridge, FishNet và cổng như khi chơi. Sau khi cả hai thoát, trình thử mở lại Client B để kiểm tra vị trí khôi phục tại SafeAnchor. Kiểm tra log `stay.log`, `walk.log`, các dòng `ADMIT`, `RELEASE` của Server và bản đồ đã lưu. Ca này tự gửi input, không thao tác chuột trên Start Menu. Chạy thêm các PlayMode test `ZoneIsolationTests`, `BambooProbeMotorTests`, `MapJourneyTests.OfflineStartMenuValidationCreateSelectAndProfileNameWork`, `MapJourneyTests.FreshSword` và `MapJourneyTests.FreshBow`.
 
 ## ONL-04 — Kiểm tra người chơi cùng map
 
-Dùng bản Client và Dedicated cùng revision theo [hướng dẫn build ONL-03](#build-và-chạy-onl-03-trên-linux). Với hai tài khoản khác nhau, cho A và B đi về hai phía để tách khỏi điểm xuất hiện chung. Đối chiếu tên, kiểu tóc và chuyển động từ cả hai cửa sổ. Dùng Tab để đổi mục tiêu hoặc nhấn vào người chơi. Khi đã chọn, nhấn E, Enter hoặc **Xem thông tin**. Nhấn 2 hoặc Esc để đóng. Esc khi không chọn ai sẽ ngắt phiên.
+Dùng bản Client và Dedicated cùng revision theo [hướng dẫn build](#unity-build). Với hai tài khoản khác nhau, cho A và B đi về hai phía để tách khỏi điểm xuất hiện chung. Đối chiếu tên, kiểu tóc và chuyển động từ cả hai cửa sổ. Dùng Tab để đổi mục tiêu hoặc nhấn vào người chơi. Khi đã chọn, nhấn E, Enter hoặc **Xem thông tin**. Nhấn 2 hoặc Esc để đóng. Esc khi không chọn ai sẽ ngắt phiên.
 
 - Giữ phím lên hoặc Space để nhảy hai nhịp. Trên cầu gỗ ở Vân Khê Thôn, nhấn xuống để rơi qua sàn, giữ xuống để chìm. Kiểm tra người kia vẫn đứng trên cầu.
 - Cho B qua cổng đông khi A đang xem B. Bảng thông tin và mục tiêu trên A phải biến mất. Cho A đi theo và kiểm tra mỗi người chỉ thấy một bản của người kia. Khi quay lại, kiểm tra camera không vượt ra ngoài biên map.
-- Dùng bản QA có `HUYENLO_SMOKE=1` và Backend riêng như phần trên. Lệnh sau tạo ba tài khoản, chạy ba tiến trình Unity, đăng nhập lại một nhân vật và dùng proxy UDP loopback riêng cho từng Client. Thay 17770 bằng cổng Dedicated thực tế. Thư mục log phải chưa tồn tại.
+- Dùng bản QA và Backend riêng như phần trên. Lệnh sau tạo ba tài khoản, chạy ba tiến trình Unity, đăng nhập lại một nhân vật và dùng proxy UDP loopback riêng cho từng Client. Thay 17770 bằng cổng Dedicated thực tế. Thư mục log phải chưa tồn tại.
 
 ```bash
-HL_TEST_API_PORT=15080 python3 tools/check_online_players.py "$HUYENLO_BUILD_DIR/Client/HuyenLo.x86_64" /tmp/hl-players --game-port 17770 --network
+HL_TEST_API_PORT=15080 python3 tools/check_online_players.py "$HUYENLO_BUILD_DIR/QA/Client/HuyenLo.x86_64" /tmp/hl-players --game-port 17770 --network
 ```
 
 Thêm `--headless` để tắt đồ họa. Với `--network`, proxy đặt trễ hai chiều tổng cộng 50, 100 và 200 ms, kèm tỷ lệ bỏ gói mỗi chiều 0%, 2% và 5%. Kiểm tra tiến độ di chuyển và sai lệch tọa độ giữa hai máy khi đứng yên. Đây là mô phỏng có kiểm soát trên một máy. Đánh giá cảm giác điều khiển và hình ảnh cần chạy thêm bản có đồ họa.
+
+## ONL-05 — Kiểm tra chiến đấu chung
+
+Build lại cả Dedicated và Client cùng revision. Khởi động Backend để áp dụng migration V002 trước khi chạy Dedicated. Dùng hai nhân vật mới, qua cổng đông Vân Khê Thôn tới Sương Hoa Nguyên, chọn cùng một Nấm Yêu bằng chuột hoặc F. Đứng gần quái rồi giữ A hoặc nhấn 1. Phím 1–3 dùng các chiêu đã học của phái. Kiểm tra thanh HP mục tiêu, hồi chiêu, MP và thưởng trên từng cửa sổ.
+
+- H bật hoặc dừng Thiên Biến Lệnh. Chọn loài, bật ưu tiên Linh Biến hoặc tắt để bỏ qua. Di chuyển tay để ngừng săn. M hiện tổng số đang sống trên map. Boss và Bù Nhìn chỉ nhận đòn thủ công.
+- Dùng nhân vật thử đã học chiêu Kiếm và Cung để kiểm tra sát thương lan, Bỏng, Đóng Băng và Làm Chậm Boss. Nhân vật mới chỉ có đòn cơ bản. Chọn tài khoản thử riêng vì nhân vật gục vẫn giữ HP bằng 0 khi đăng nhập lại. Luồng hồi sinh thuộc ONL-09.
+- Với bộ dịch vụ loopback riêng, khởi động Dedicated mới, dùng Client QA như ONL-04. Chừa bãi quái đầu tiên cho bài kiểm tra. Chọn thư mục log chưa tồn tại. Lệnh sau kiểm tra hai người cùng đánh, người thứ ba vào muộn, hồi sinh và từ chối lệnh thuộc đời quái cũ.
+
+```bash
+HL_TEST_API_PORT=15080 python3 tools/check_online_combat.py "$HUYENLO_BUILD_DIR/QA/Client/HuyenLo.x86_64" /tmp/hl-combat --game-port 17770 --headless --network
+```
 
 ## Git LFS và làm việc trên hai hệ điều hành
 
@@ -124,6 +145,8 @@ Context7 là MCP tùy chọn cho coding agent; chỉ dùng khi cần tra API/pac
 Nguồn: [Context7 MCP và xác thực](https://context7.com/docs/resources/all-clients), [Codex](https://context7.com/docs/clients/codex), [Claude](https://context7.com/docs/clients/claude-code).
 
 ## Unity CLI và MCP
+
+Xác nhận phiên Editor đang mở `apps/game-unity` trước khi kết nối. Các mẫu `.mcp.json.example` và `.codex/config.toml.example` dùng HTTP tại `http://127.0.0.1:8080/mcp`, độc lập với đường dẫn project.
 
 Làm tay trong Editor là đường hỗ trợ đầy đủ. Automation dùng Unity CLI đang tương thích hoặc MCP for Unity **v10.0.0** đã pin trong manifest; không tự nâng CLI/Unity/package theo ví dụ của một skill.
 

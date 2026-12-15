@@ -1,12 +1,12 @@
 # Huyền Lộ — Online & Persistence
 
-**Reading guide:** [authority](#network-authority) → [sessions and recovery](#profile-authority) → [persistence](#persistence) → [Potion durability](#potion-durability) → [personal quest recovery](#personal-quest-recovery). All backend/schema work remains a target until the relevant integration gates pass.
+**Reading guide:** [authority](#network-authority) → [sessions and recovery](#profile-authority) → [persistence](#persistence) → [Potion durability](#potion-durability) → [personal quest recovery](#personal-quest-recovery). Integration gates apply separately to each workflow.
 
 BASELINE/TUNABLE values require validation. **Realtime Potion use never waits for DB ACK.** Other durable operations use transactions/receipts. Exact Potion handoff/crash recovery remains OPEN and blocks G-D/G-T until its invariants are proven; a RAM queue is not crash-safe.
 
 ## Ownership
 
-This document owns auth/tickets/leases, reconnect, checkpoints, transaction receipts, Potion durability, escrow and crash/outage handling. [Design owners](../README.md) govern gameplay; [Playtest](../04-production/playtest-and-balance.md) owns evidence and [Roadmap](../04-production/roadmap.md) / [Online Backlog](../04-production/online-handoff-and-backlog.md) own delivery order. Stack locked for Online MVP: Unity `6000.5.9f1` Dedicated Server + FishNet `4.7.5` + ASP.NET Core 8 Minimal API + PostgreSQL 16 (production online code is staged in `ONL-01..10` and not yet merged on `main`).
+This document owns auth/tickets/leases, reconnect, checkpoints, transaction receipts, Potion durability, escrow and crash/outage handling. [Design owners](../README.md) govern gameplay; [Playtest](../04-production/playtest-and-balance.md) owns evidence and [Roadmap](../04-production/roadmap.md) / [Online Backlog](../04-production/online-handoff-and-backlog.md) own delivery order. Stack locked for Online MVP: Unity `6000.5.9f1` Dedicated Server + FishNet `4.7.5` over Tugboat UDP + ASP.NET Core 8 Minimal API + PostgreSQL 16. See [implementation status](../04-production/online-handoff-and-backlog.md#online-progress) for the current scope. V001 establishes the persistence schema. V002 adds combat death receipts on the ONL-05 branch.
 
 <a id="network-authority"></a>
 
@@ -98,6 +98,7 @@ Checkpoints exclude exact farm/combat positions, Arena, Food ticks, CDs, pending
 - `character_unlocks(character_id,flag_id PK pair)`;
 - `recovery_checkpoints(character_id PK/FK,map_id,hp,mp,safe_x nullable,safe_y nullable,checkpoint_seq,session_generation,updated_at)`;
 - `mutation_receipts(command_id PK,result,created_at)`;
+- `combat_deaths(death_id PK,map_id,mob_id,slot,life,linh_bien,payload_hash,committed_at)` and `combat_credits(death_id,character_id,quest_id,active_group,linh_bien,actual_hp_lost)`;
 - `world_loot(item_instance_id PK,death_id,map_id,payload,ownership_snapshot,deadlines,claimed_by nullable)`;
 - `game_tickets` / `character_leases`;
 - `pvp_escrows(invite_id PK,two_character_ids,stake_each,match_id UNIQUE nullable,phase,server_instance_id,active_at,outcome,settled_at)` plus unique MatchId settlement receipts.
@@ -232,6 +233,10 @@ G-D acceptance: crash before/after source/death/claim/turn-in commit, lost ACK, 
 ## MobIdentity credit and source provenance — TARGET
 
 Death result pins `deathId/mobIdentityRef/variant/life/MapId` and each recipient's active QuestId/objectiveGroup **before reward/step transitions**. [Quest](../01-design/quests-and-narrative.md#mob-identity-credit) defines standard eligibility, without SpawnGroup whitelists/quest-map gates; markers/variants/Boss use typed predicates.
+
+**ONL-05 boundary.** Dedicated sends one immutable `POST /internal/v1/combat/death-commit` for a death with grants or drops. The transaction reserves the death UUID before validating each writer's lease generation and expected revision in character ID order. An identical retry returns the receipt even after logout. A changed payload or stale recipient rejects the entire write. Dedicated publishes progression after acknowledgement. Movement checkpoints remain separate. The receipt covers retries of a submitted result. A process crash before submission can still lose an in-memory result.
+
+The server indexes the exported slot within a map and increments its life on respawn or boss reset. Network epoch fences map transitions. The ledger uses character IDs and caps credited damage at remaining HP. On a qualifying active objective, the combat credit stores the group and damage for subsequent quest processing. Item pickup and quest counter progression remain ONL-06 and ONL-07 respectively.
 
 Backend API validates trusted result/lease/definition revision/constraints, never queries mobs or computes damage.
 

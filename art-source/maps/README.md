@@ -6,9 +6,9 @@ In PlayMode, press `F1–F8` (`Fn + 1–8` on laptops) or `Alt + 1–8` to switc
 
 - Generator: [build_canonical_maps.py](file:///home/nguyenvanrin/PersonalProjects/rpg-online/art-source/maps/build_canonical_maps.py)
 - Source `.bin` references: `art-source/references/nso/maps/layouts/`
-- Runtime pure-C# schema & collider extractor: [ZoneMapMatrixData.cs](file:///home/nguyenvanrin/PersonalProjects/rpg-online/apps/client-unity/Assets/Gameplay/Runtime/Domain/World/ZoneMapMatrixData.cs)
-- Unity scene compiler: [NsoMapMatrixBuilder.cs](file:///home/nguyenvanrin/PersonalProjects/rpg-online/apps/client-unity/Assets/Gameplay/Editor/NsoMapMatrixBuilder.cs)
-- Unity Tile Palette builder (4 atlases: `NsoAtlas1_BambooPalette`, `NsoAtlas2_MajoPalette`, `NsoAtlas3_VolcanoPalette` non-snow only, `NsoAtlas4_RuinsPalette`): [NsoTilePaletteAuthoring.cs](file:///home/nguyenvanrin/PersonalProjects/rpg-online/apps/client-unity/Assets/Gameplay/Editor/NsoTilePaletteAuthoring.cs)
+- Runtime pure-C# schema & collider extractor: [ZoneMapMatrixData.cs](file:///home/nguyenvanrin/PersonalProjects/rpg-online/apps/game-unity/Assets/Gameplay/Runtime/Domain/World/ZoneMapMatrixData.cs)
+- Unity scene compiler: [NsoMapMatrixBuilder.cs](file:///home/nguyenvanrin/PersonalProjects/rpg-online/apps/game-unity/Assets/Gameplay/Editor/NsoMapMatrixBuilder.cs)
+- Unity Tile Palette builder (4 atlases: `NsoAtlas1_BambooPalette`, `NsoAtlas2_MajoPalette`, `NsoAtlas3_VolcanoPalette` non-snow only, `NsoAtlas4_RuinsPalette`): [NsoTilePaletteAuthoring.cs](file:///home/nguyenvanrin/PersonalProjects/rpg-online/apps/game-unity/Assets/Gameplay/Editor/NsoTilePaletteAuthoring.cs)
 
 To regenerate all 8 matrices after updating [build_canonical_maps.py](file:///home/nguyenvanrin/PersonalProjects/rpg-online/art-source/maps/build_canonical_maps.py), run:
 

@@ -68,7 +68,7 @@ logic Q2/Q3/Q6, portal eligibility và các thông số gameplay không thay đ�
 
 ## Kết quả thực tế
 
-- Compile thành công trên Unity6000.5.9f1, đúngproject `apps/client-unity`.
+- Compile thành công trên Unity6000.5.9f1, đúngproject `apps/game-unity`.
 - Python integration regression30/30 PASS (gồm7 Height V1/audit cases).
 - MapArtwork EditMode18/18 PASS, gồm kiểm từng collider khớp data và lifecycle input.
 - PlayMode bản cũ3/3 PASS; Height V1 cuối3/3 PASS. Không sửa assertion để bỏ lỗi.

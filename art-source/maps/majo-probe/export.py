@@ -32,6 +32,6 @@ for x in range(w):
    if not on and start is not None:
     segments.append(dict(kind=kind,x=(x+side)*.75,y=(h-(start+y)/2)*.75,width=.03125,height=(y-start)*.75));start=None
 (out/'layout.json').write_text(json.dumps(dict(width=w,height=h,base=base,front=front,water=water,pillarCells=pillarCells,segments=segments),indent=2)+'\n')
-target=root/'apps/client-unity/Assets/GameArt/Environment/Majo';target.mkdir(parents=True,exist_ok=True)
+target=root/'apps/game-unity/Assets/GameArt/Environment/Majo';target.mkdir(parents=True,exist_ok=True)
 shutil.copyfile(src/'assets/tiles/2.png',target/'tiles.png')
 print(w,h,len(segments),sorted(set(base+front)-{0}))

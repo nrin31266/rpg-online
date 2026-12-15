@@ -32,6 +32,8 @@ the baseline and 58/58 on Map01. The unchanged inventory preview testcase also
 reproduced a phase-sensitive standalone failure on both; the user-approved
 exception does not modify or suppress tests.
 
+The active Unity tree is `apps/game-unity`. The Editor reads `zone-sources.json` and verifies every spatial dependency by repository path and SHA-256. After moving a dependency, check the exporter and any downstream zone that locks its output. Run `python3 -m unittest discover -s tools/tests -p test_map_sources.py` with Git LFS assets present. Preserve approved layouts, archived file lists, checksums and review reports as evidence for their original revision.
+
 This tooling is separate from the locked approved packages. Map01–08 are selected in the production `zones` list; Sandbox retains the original default. The Map01 adapter executes the
 existing `van-khe-thon/build.render()` in
 memory and traces the actual Pillow operation graph. It does not maintain a
@@ -73,7 +75,7 @@ map milestone commit, stage only its reviewed files, then run the same checks as
 ```sh
 python tools/check_doc_links.py
 python -m unittest discover -s tools/tests -v
-python .agents/skills/unity-csharp-scripting/scripts/check_unity_project.py apps/client-unity
+python .agents/skills/unity-csharp-scripting/scripts/check_unity_project.py apps/game-unity
 python .githooks/check_staged_files.py --all
 git diff --cached --check
 git lfs status

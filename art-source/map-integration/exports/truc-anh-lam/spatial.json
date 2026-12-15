@@ -728,12 +728,12 @@
   ],
   "sourceLocks": {
     "art-source/map-integration/inputs/map04-existing-roster.json": "3870c02b4611e9173cfb34aabd3b55e4c255961f22e9760adbfbe650ae76938b",
-    "art-source/map-integration/export_map04_spatial.py": "46c114f0baf87aafa067e3e1dff0a3b3eb61bb4b5c78de1857406456cf6763f4",
+    "art-source/map-integration/export_map04_spatial.py": "09ac3ba85b56d30169d649620284cfc9e7fffb41c44a96741eca31d3f7a9d3b9",
     "art-source/map-integration/previews/map04-height-v1/mob-placement.json": "4c152edf881c3019500f0027752e502309b9a9f8a00acbd6d6a7cb5004a5a763",
     "art/maps/truc-anh-lam/layout.json": "13a0cb5f75b69a84f87db62acd739c9ab515ea01079c3b4d61ef944b4d812b6c",
     "art/maps/truc-anh-lam/approval.json": "f3b1fdf4d93addc1ce6a1c5d928b4c13c1faa85083a4a3f4e06d150de3e1f5a6",
-    "apps/client-unity/Assets/GameArt/Probes/CombatArena/Mob_131.asset": "18b5e376ee919e623e11f528f91e101b9cd59781aa01865306404017c27fc069",
-    "apps/client-unity/Assets/GameArt/Probes/CombatArena/Mob_134.asset": "24b964c0f3f131272b965ca82619acbab49689c1e044f1cdb5991e6833863e19",
-    "apps/client-unity/Assets/GameArt/Probes/CombatArena/Mob_178.asset": "02591cecb6f4269be696b1241e84815bb5afa124f26c0dc640bf32479b779393"
+    "apps/game-unity/Assets/GameArt/Probes/CombatArena/Mob_131.asset": "18b5e376ee919e623e11f528f91e101b9cd59781aa01865306404017c27fc069",
+    "apps/game-unity/Assets/GameArt/Probes/CombatArena/Mob_134.asset": "24b964c0f3f131272b965ca82619acbab49689c1e044f1cdb5991e6833863e19",
+    "apps/game-unity/Assets/GameArt/Probes/CombatArena/Mob_178.asset": "02591cecb6f4269be696b1241e84815bb5afa124f26c0dc640bf32479b779393"
   }
 }

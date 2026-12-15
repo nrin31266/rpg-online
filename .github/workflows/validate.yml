@@ -27,7 +27,7 @@ jobs:
       - name: Tooling regression
         run: python -m unittest discover -s tools/tests -v
       - name: Unity asset structure (not a runtime test)
-        run: python .agents/skills/unity-csharp-scripting/scripts/check_unity_project.py apps/client-unity
+        run: python .agents/skills/unity-csharp-scripting/scripts/check_unity_project.py apps/game-unity
       - name: Tracked file guard
         run: python .githooks/check_staged_files.py --all
       - name: Whitespace

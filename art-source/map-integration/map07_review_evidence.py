@@ -9,7 +9,7 @@ ROOT=base.ROOT
 def diagrams(metrics_path):
     metrics=base.read(metrics_path);boss=next(q for q in metrics if q['id']=='arena-141');p=boss['poses'][0]
     environment=Image.open(PREVIEW/'review/environment.png').convert('RGBA')
-    with Image.open(ROOT/'apps/client-unity/Assets/GameArt/Probes/CombatArena/mob-141.png') as sheet:
+    with Image.open(ROOT/'apps/game-unity/Assets/GameArt/Probes/CombatArena/mob-141.png') as sheet:
         x,y,w,h=p['rect'];pose=sheet.crop((int(x),int(sheet.height-y-h),int(x+w),int(sheet.height-y)))
     scale=boss['visualScale'];pose=pose.resize((round(w*scale),round(h*scale)),Image.Resampling.NEAREST)
     bx,by=16056,2520;px,py=p['pivot'];view=environment.copy();view.alpha_composite(pose,(round(bx-px*scale),round(by-(h-py)*scale)))

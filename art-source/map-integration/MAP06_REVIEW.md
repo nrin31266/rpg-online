@@ -167,7 +167,7 @@ artifacts/macos-dev/python art-source/map-integration/export_map06.py
 artifacts/macos-dev/python art-source/map-integration/export_map06_height.py
 artifacts/macos-dev/python art-source/map-integration/plan_map06_mobs.py
 artifacts/macos-dev/python art-source/map-integration/test_map06_review.py
-artifacts/macos-dev/python .agents/skills/unity-csharp-scripting/scripts/check_unity_project.py apps/client-unity --strict --json
+artifacts/macos-dev/python .agents/skills/unity-csharp-scripting/scripts/check_unity_project.py apps/game-unity --strict --json
 artifacts/macos-dev/python tools/check_doc_links.py
 artifacts/macos-dev/python .githooks/check_staged_files.py --all
 git diff --check

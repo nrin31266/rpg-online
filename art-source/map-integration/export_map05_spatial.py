@@ -14,7 +14,7 @@ def export():
  for q in spatial['exits']:
   m=anchors[q['id']];assert (m['kind'],m['level'],m['quest'],m['destination'])==('EdgeExit',q['requiredLevel'],q['requiredQuestId'],q['destinationZoneId'])
   exits.append(dict(id=q['id'],kind='EdgeExit',zoneId='mock_bachvannhai',local=q['local'],destinationZoneId=q['destinationZoneId'],destinationLocal=q['neighborDestinationUnchanged'],returnId=q['returnId'],returnArrivalLocal=q['returnArrivalLocal'],requiredLevel=q['requiredLevel'],requiredQuestId=q['requiredQuestId'],interactRange=2.0))
- deps=[INPUT,Path(__file__).resolve(),p.PREVIEW/'mob-placement.json',p.PACKAGE/'layout.json',p.PACKAGE/'approval.json']+[ROOT/'apps/client-unity'/x for x in sorted({m['definition'] for m in old['mobs']})]
+ deps=[INPUT,Path(__file__).resolve(),p.PREVIEW/'mob-placement.json',p.PACKAGE/'layout.json',p.PACKAGE/'approval.json']+[ROOT/'apps/game-unity'/x for x in sorted({m['definition'] for m in old['mobs']})]
  result=dict(schema='huyen-lo-map-spatial-v1',mapId='mock_bachvannhai',artworkVersion=p.VERSION,status=a.get('runtime','GAMEPLAY_REVIEW_PENDING'),npcs=[],props=spatial['props'],mobs=mobs,spawn=dict(id='BVN_EntrySpawn',local=spatial['spawn']['local']),safeAnchor=dict(id='anchor_bvn',local=spatial['safeAnchor']['local']),exits=exits,sourceLocks={str(q.relative_to(ROOT)):p.sha(q.read_bytes()) for q in deps})
  p.write(p.OUTPUT/'spatial.json',result)
  with (p.OUTPUT/'mob-placement.csv').open('w') as f:

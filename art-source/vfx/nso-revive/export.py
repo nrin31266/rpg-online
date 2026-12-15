@@ -23,7 +23,7 @@ SRC_SPARKLES = [
     REPO_ROOT / "research/SRC NSOACE FIX/Data/Img/Small/3/Small1018.png",
     REPO_ROOT / "research/SRC NSOACE FIX/Data/Img/Small/3/Small1019.png",
 ]
-OUT_DIR = REPO_ROOT / "apps/client-unity/Assets/GameArt/VFX/Revive"
+OUT_DIR = REPO_ROOT / "apps/game-unity/Assets/GameArt/VFX/Revive"
 OUT_RING = OUT_DIR / "nso-revive-ring.png"
 OUT_SPARKLES = OUT_DIR / "nso-revive-sparkles.png"
 

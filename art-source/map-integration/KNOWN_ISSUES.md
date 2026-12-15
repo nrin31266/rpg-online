@@ -4,7 +4,7 @@
 
 The user authorized a checkpoint exception on 2026-12-07 for the existing
 `UiWindowsFocusMarkerDevAndEnhanceEffectsWork` sprite-identity assertion at
-[BambooProbeEconomyUiTests.cs:689](../../apps/client-unity/Assets/Gameplay/Tests/PlayMode/BambooProbeEconomyUiTests.cs).
+[BambooProbeEconomyUiTests.cs:689](../../apps/game-unity/Assets/Gameplay/Tests/PlayMode/BambooProbeEconomyUiTests.cs).
 This records a visible baseline issue; it does not disable or alter a test.
 
 The control revision was `19529559f9963d1de3b8440f77e3b7d3851938c3`, before Map01
@@ -27,7 +27,7 @@ sprite and stack location. The UI, equipment, visual Idle implementation and
 testcase source hashes matched. The fixture enters Sandbox before opening
 inventory, so the failure also occurs without displaying Map01.
 
-[BambooProbeVisual.IdlePoseAt](../../apps/client-unity/Assets/Gameplay/Runtime/Combat/BambooProbeVisual.cs)
+[BambooProbeVisual.IdlePoseAt](../../apps/game-unity/Assets/Gameplay/Runtime/Combat/BambooProbeVisual.cs)
 keeps pose 0 for 0.5s and pose 1 for 1s in a 1.5s cycle. Waiting 0.62s does not guarantee
 a different sprite: both samples may fall inside the same pose 1 interval.
 Read-only per-frame traces showed `P00 → P01` updates on both revisions. The

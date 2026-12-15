@@ -1,7 +1,11 @@
 # Huyền Lộ — working contract
 
-The shared Unity project is `apps/client-unity`. ProjectVersion, manifest and lockfile own versions.
-Only the Unity foundation (offline playable vertical slice) exists on `main`; the locked Online MVP stack (Unity `6000.5.9f1` Dedicated Server + FishNet `4.7.5` + ASP.NET Core 8 Minimal API + PostgreSQL 16) is specified in [Online Backlog](docs/04-production/online-handoff-and-backlog.md) and [Roadmap](docs/04-production/roadmap.md). Designs and fixtures do not prove completion.
+The shared Unity project is `apps/game-unity`. ProjectVersion, manifest and lockfile own versions.
+Client and Dedicated share that project and revision. FishNet `4.7.5` with Tugboat UDP lives in
+`Assets/Gameplay/Runtime/Network/{Client,Server,Shared}`. The ASP.NET Core 8 Minimal API in `apps/backend`
+owns PostgreSQL 16 persistence. See [Online Backlog](docs/04-production/online-handoff-and-backlog.md#online-progress)
+for implementation status and [Roadmap](docs/04-production/roadmap.md) for acceptance gates.
+Designs and fixtures do not prove completion.
 
 ## Read for the task
 

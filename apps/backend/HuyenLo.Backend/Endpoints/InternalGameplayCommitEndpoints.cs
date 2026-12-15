@@ -11,6 +11,7 @@ public static class InternalGameplayCommitEndpoints
     public static void MapInternalGameplayCommits(this WebApplication app)
     {
         var grp = app.MapGroup("/internal/v1").AddEndpointFilter<InternalSecretFilter>();
+        grp.MapPost("/combat/death-commit", CombatDeaths.Commit);
 
         grp.MapPost("/economy/commit", async (EconomyCommitRequest req, NpgsqlDataSource db) =>
             await CommitCharacterMutationAsync(req, ValidationRules.ComputePayloadHash(req), db));
@@ -129,6 +130,23 @@ public static class InternalGameplayCommitEndpoints
 
             using var doc = JsonDocument.Parse(loot.PayloadJson);
             var root = doc.RootElement;
+            // Combat drops keep the pre-reward levels for all three pickup windows.
+            if (root.TryGetProperty("contributorUntil", out var until))
+            {
+                if (DateTimeOffset.UtcNow.ToUnixTimeSeconds() < until.GetInt64() &&
+                    DateTime.UtcNow >= loot.ProtectUntil &&
+                    !root.GetProperty("contributors").EnumerateArray().Any(a => a.GetInt64() == req.CharacterId))
+                    return Results.Json(new ApiError("LOOT_CONTRIBUTORS", "Chưa đến lượt nhặt."), statusCode: 403);
+                if (!root.GetProperty("boss").GetBoolean())
+                {
+                    var actors = root.GetProperty("actors").EnumerateArray().Select(a => a.GetInt64()).ToArray();
+                    int index = Array.IndexOf(actors, req.CharacterId);
+                    int level = index >= 0 ? root.GetProperty("levels")[index].GetInt32() :
+                        await conn.QuerySingleAsync<int>("SELECT level FROM characters WHERE id=@CharacterId", new { req.CharacterId }, tx);
+                    if (Math.Abs(level - root.GetProperty("mobLevel").GetInt32()) > 3)
+                        return Results.Json(new ApiError("LOOT_LEVEL", "Chênh lệch cấp độ."), statusCode: 403);
+                }
+            }
             string templateId = root.TryGetProperty("templateId", out var tp) ? tp.GetString() ?? "pot_hp_1" : "pot_hp_1";
             int rarity = root.TryGetProperty("rarity", out var rp) ? rp.GetInt32() : 0;
             int qty = root.TryGetProperty("quantity", out var qp) ? Math.Max(1, qp.GetInt32()) : 1;
