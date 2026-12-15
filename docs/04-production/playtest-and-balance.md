@@ -587,7 +587,7 @@ Replay/lost ACK, double input, Food tick xen giữa, death sau heal, periodic ch
 
 Process crash **sau accepted heal trước durable handoff**, restart/rejoin lặp lại và timeout trước/sau commit là ca bắt buộc. Nếu debit mất/hoàn bình lặp vô hạn thì fail G-D/G-T; queue RAM không đủ. Thử pending budget/lease expiry/definite reject, đảm bảo fail-closed admission mới và không rollback tick đã accepted.
 
-Exact recovery mechanism còn OPEN tại [online owner](../02-technical/online-and-persistence.md#potion-durability).
+Giới hạn khôi phục khi tiến trình dừng và thứ tự ghi được mô tả tại [hợp đồng Online](../02-technical/online-and-persistence.md#potion-durability).
 
 ## Q8-01 — natural hunt / contribution / population, CHƯA CHẠY
 

@@ -18,6 +18,15 @@ namespace HuyenLo.Probes.Economy
             nextId = idGenerator ?? throw new ArgumentNullException(nameof(idGenerator));
         }
 
+        // Restore the authoritative slot layout without merging partial stacks or allocating new IDs.
+        public bool TryRestoreSlot(int index, ItemInstance item)
+        {
+            if ((uint)index >= slots.Length || slots[index] != null || item == null ||
+                item.quantity < 1 || item.instanceId <= 0 || FindSlotByInstanceId(item.instanceId) >= 0) return false;
+            slots[index] = item;
+            return true;
+        }
+
         internal InventoryContainer CreatePreview()
         {
             long previewId = 0;

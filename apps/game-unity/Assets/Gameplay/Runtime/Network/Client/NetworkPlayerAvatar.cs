@@ -10,7 +10,7 @@ namespace HuyenLo.Probes.Network
         float deathAt;
         int first, count;
         float renderTick;
-        internal readonly PublicPlayer player;
+        internal PublicPlayer player;
         internal Vector3 Position => rig.transform.position;
         internal int Hp { get; private set; }
         internal uint Latest => frames[(first + count - 1) % frames.Length].tick;
@@ -21,9 +21,15 @@ namespace HuyenLo.Probes.Network
             rig = new GameObject("Peer_" + player.id).AddComponent<PlayerActorRig>();
             rig.transform.SetParent(zone.transform, false);
             rig.transform.position = join.initial.position;
+            Dress(zone, player);
+            Append(join.initial);
+        }
+
+        internal void Dress(OnlineZone zone, PublicPlayer next)
+        {
+            player = next;
             var mat = zone.avatar.GetComponentInChildren<SpriteRenderer>(true)?.sharedMaterial;
             rig.Configure(zone.avatar.Appearances, zone.skills, mat, player.outfit, player.head, player.bow, player.armed);
-            Append(join.initial);
         }
 
         internal void Append(NetworkPlayerSnapshot sample)

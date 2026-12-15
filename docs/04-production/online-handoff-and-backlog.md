@@ -18,8 +18,9 @@ Tài liệu liên quan: [Bản đồ tài liệu (docs/README.md)](../README.md)
 | --- | --- | --- |
 | ONL-01–02 | Đã merge vào `main` | API, PostgreSQL, tài khoản, nhân vật, vé vào game và menu Online/Offline |
 | ONL-03–04 | Đã merge vào `main` đến `7cbdbdf` | Dedicated, tám vùng có Physics2D riêng, chuyển vùng, dự đoán di chuyển và đồng bộ người cùng vùng |
-| ONL-05 | Đã triển khai trên [PR #16](https://github.com/nrin31266/rpg-online/pull/16), đang review | Quái và Boss dùng chung, kiểm tra chiêu, đóng góp, thưởng và ghi nhận vật phẩm rơi theo lần chết qua V002 |
-| ONL-06–10 | Còn trong kế hoạch | Nhặt đồ và túi, tiến trình nhiệm vụ, PvP, hồi sinh và khôi phục phiên, đóng gói và nghiệm thu nhiều máy |
+| ONL-05 | Đã merge vào `main` qua [PR #16](https://github.com/nrin31266/rpg-online/pull/16) | Quái và Boss dùng chung, kiểm tra chiêu, đóng góp, thưởng và ghi nhận vật phẩm rơi theo lần chết qua V002 |
+| ONL-06 | Đã triển khai trên nhánh ONL-06 | Nhặt đồ, túi 60 ô, kho 40 ô, NPC, cường hóa, chuyển giao, ngoại hình và bình hồi phục qua V003. Xem [phạm vi khôi phục](../02-technical/online-and-persistence.md#potion-durability) |
+| ONL-07–10 | Còn trong kế hoạch | Tiến trình nhiệm vụ, PvP, hồi sinh và khôi phục phiên, đóng gói và nghiệm thu nhiều máy |
 
 Bảng dưới mô tả mục tiêu từng gói. Tên gói tin, tần suất dự kiến và ví dụ API trong kế hoạch có thể khác bản chạy hiện tại. Xem [cách chạy và kiểm thử](../00-development/setup.md#unity-build) và [ranh giới runtime](../02-technical/gameplay-runtime.md#runtime). Kết quả loopback chưa xác nhận các gate LAN, tải và phục hồi.
 
@@ -140,7 +141,7 @@ flowchart LR
   GS -->|"3. HTTPS Internal + X-Server-Secret<br/>Claim Ticket / Lease / Commit / Checkpoint"| BE
 ```
 
-Bố cục đang dùng trên nhánh ONL-05
+Bố cục đang dùng từ ONL-05
 
 - `apps/game-unity/Assets/Gameplay/Runtime/Domain/` chứa luật dùng chung. `Runtime/Online/` chứa cấu hình, HTTP client và interface kết nối menu với runtime.
 - `Runtime/Network/` giữ một assembly FishNet. `Client/` xử lý hiển thị và prediction, `Server/` xác nhận vé, mô phỏng và ghi thưởng, `Shared/` chứa bootstrap, thông điệp và dữ liệu dùng hai phía.
@@ -200,9 +201,8 @@ Theo `.github/workflows/validate.yml`, mọi PR vào `main` cần giữ xanh:
 
 ### 4.4 Bình HP/MP Realtime (`POT-01`), Food & Reconnect Grace 15s
 - **Quy tắc `POT-01` (bắt buộc):** Khi người chơi bấm `[6]` / `[7]`:
-  - Dedicated Server kiểm tra `lease`, HP/MP chưa đầy, `cooldown <= 0`, số lượng bình hiện có trong RAM (và không bị pending khóa do đang bán/cất kho), **trừ 1 bình trong RAM và hồi HP/MP ngay trong tick đó** để người chơi không chết oan do trễ mạng.
-  - Ngay lập tức đẩy lệnh `(commandId, characterId, generation, sequence, itemInstanceId, mpTutorialArmed)` vào hàng đợi gửi tuần tự (`Serialized Durability Queue`) xuống Backend. UI không được cho phép bán/vứt/cất đúng stack bình đang pending debit cho tới khi Backend ACK.
-- **Reconnect Grace 15s & Fencing:**
+  - Dedicated kiểm tra phiên, còn sống, cấp, lượng thiếu, hồi chiêu và tồn kho. Trước khi hồi, ghi bền lệnh tiêu một bình trên ổ đĩa của Server. Backend ghi giao dịch và cờ hướng dẫn MP bất đồng bộ theo [quy trình POT-01](../02-technical/online-and-persistence.md#potion-durability).
+- **Reconnect Grace 15s & Fencing (ONL-09):**
   - Khi socket UDP của Client đứt đột ngột, nếu không ở trong trận PvP `ACTIVE`, Server giữ actor đứng trong map **15 giây** (vẫn có thể bị quái đánh chết — tránh lợi dụng rút dây mạng để né chết!) và cấp `resumeToken` 1 lần + `sessionGeneration` mới.
   - Nếu rớt mạng > 15s hoặc đóng Client hẳn: Server lưu Critical Checkpoint + giải phóng Lease. Khi kết nối lại sẽ lấy vé mới từ Backend và khôi phục tại **SafeAnchor của bản đồ farm** (nếu thoát ở làng/Học viện và tọa độ hợp lệ thì giữ tọa độ làng).
 

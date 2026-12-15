@@ -15,7 +15,7 @@ Linux có thể dùng `python3` thay `python`. Mọi lệnh bên dưới chạy 
 
 Client và Dedicated Server dùng chung Unity **6000.5.9f1**. Client có thể chơi Offline độc lập. Online dùng FishNet **4.7.5** qua Tugboat UDP, ASP.NET Core 8 Minimal API và PostgreSQL 16.
 
-`main` đã có đăng nhập, vé vào game, tám vùng và đồng bộ người chơi (ONL-01–04). ONL-05 bổ sung chiến đấu chung trên Dedicated và ghi thưởng theo lần quái chết. Xem [tiến độ và giới hạn](docs/04-production/online-handoff-and-backlog.md#online-progress).
+`main` đã có đăng nhập, vé vào game, tám vùng và đồng bộ người chơi cùng chiến đấu và thưởng khi quái chết (ONL-01–05). ONL-06 bổ sung nhặt đồ, túi, kho, trang bị, giao dịch NPC và bình hồi phục. Xem [tiến độ và giới hạn](docs/04-production/online-handoff-and-backlog.md#online-progress).
 
 ```text
 apps/game-unity/   Unity Client và Dedicated Server

@@ -43,6 +43,7 @@ namespace HuyenLo.Probes.Network
         }
         public PhysicsMaterial2D feetMaterial;
         public Economy.ArenaItemCatalog catalog;
+        public string[] outfitIds;
         public UI.ArenaUiTheme theme;
         public string id;
         public Vector2 entry, safe;

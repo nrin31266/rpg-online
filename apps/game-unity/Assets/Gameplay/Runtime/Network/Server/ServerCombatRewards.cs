@@ -33,7 +33,7 @@ namespace HuyenLo.Probes.Network
         [Serializable] sealed class Loot
         {
             public string templateId;
-            public int rarity, quantity, mobLevel;
+            public int rarity, quantity, mobLevel, binding;
             public bool boss;
             public Vector2 position;
             public long contributorUntil;
@@ -151,17 +151,17 @@ namespace HuyenLo.Probes.Network
                 grants.Add(new Grant { recipient = p, characterId = p.Id, sessionGeneration = p.state.sessionGeneration,
                     goldGain = reward.Gold, exp = reward.Exp, journeyGain = journey, questId = quest ? c.quest : "",
                     activeGroup = quest ? c.group : 0, questDamage = quest ? c.questDamage : 0 });
-                p.pendingGrants++;
             }
             var drops = RollDrops(m, ids, levels, top, contributors.ToArray());
             if (grants.Count == 0 && drops.Length == 0) return;
             var batch = new Death { slot = m.slot, life = m.life, mapId = m.world.zone.id, mobId = m.def.id, linhBien = m.linh,
                 grants = grants.ToArray(), drops = drops };
+            foreach (var grant in batch.grants) grant.recipient.mutations.Enqueue(batch);
             queue.Enqueue(batch);
             if (queue.Count == 1) StartCoroutine(CommitDeaths());
         }
 
-        static Drop[] RollDrops(Mob m, long[] ids, int[] levels, int owner, long[] contributors)
+        Drop[] RollDrops(Mob m, long[] ids, int[] levels, int owner, long[] contributors)
         {
             if (m.def.dummy) return Array.Empty<Drop>();
             static float Roll() => UnityEngine.Random.value;
@@ -172,12 +172,29 @@ namespace HuyenLo.Probes.Network
                     GroundLootSession.ShouldExcludeWeaponSlot(m.def.id, level), null, level >= 16 ? 3 : level >= 10 ? 2 : 1), Roll)
             };
             long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
-            return outcomes.Where(o => o.HasDrop).Select(o => new Drop {
-                owner = ids[owner], protectUntil = now + (boss ? 12 : 8), expiresAt = now + (boss ? 90 : 60),
-                payload = JsonUtility.ToJson(new Loot { templateId = o.TemplateId, rarity = o.RarityIndex,
-                    quantity = o.Quantity, position = m.pos, boss = boss, mobLevel = level, actors = ids, levels = levels,
-                    contributors = contributors, contributorUntil = now + (boss ? 30 : 20) })
-            }).ToArray();
+            var zone = m.world.zone;
+            int remaining = GroundLootContainer.DefaultMaxActiveDropsPerZone
+                - ground.Values.Count(x => x.map == zone.id)
+                - queue.Where(x => x.mapId == zone.id).Sum(x => x.drops.Length);
+            var results = new List<Drop>();
+            for (int index = 0; index < outcomes.Count && results.Count < remaining; index++)
+            {
+                var o = outcomes[index];
+                if (!o.HasDrop || zone.catalog.Get(o.TemplateId) == null) continue;
+                float offset = boss && outcomes.Count > 1 ? Mathf.Lerp(-2, 2, (float)index / (outcomes.Count - 1)) : 0;
+                var point = m.pos + Vector2.right * (offset + UnityEngine.Random.Range(-.26f, .26f));
+                if (!zone.Ground(point, out var feet) && !zone.Ground(m.pos, out feet)) continue;
+                results.Add(new Drop {
+                    owner = ids[owner],
+                    protectUntil = now + (long)(boss ? GroundLootContainer.BossOwnerLockSeconds : GroundLootContainer.NormalOwnerLockSeconds),
+                    expiresAt = now + (long)(boss ? GroundLootContainer.BossDespawnSeconds : GroundLootContainer.NormalDespawnSeconds),
+                    payload = JsonUtility.ToJson(new Loot { templateId = o.TemplateId, rarity = o.RarityIndex,
+                        quantity = o.Quantity, position = feet, boss = boss, mobLevel = level, actors = ids, levels = levels,
+                        contributors = contributors, contributorUntil = now + (long)(boss
+                            ? GroundLootContainer.BossContributorWindowSeconds : GroundLootContainer.NormalContributorWindowSeconds) })
+                });
+            }
+            return results.ToArray();
         }
 
         readonly Queue<Death> queue = new();
@@ -187,6 +204,7 @@ namespace HuyenLo.Probes.Network
             while (queue.Count > 0)
             {
                 var batch = queue.Peek();
+                while (batch.grants.Any(g => g.recipient.mutations.Peek() != batch)) yield return null;
                 // Resolve revision and level overflow after earlier deaths. Retry this exact payload.
                 foreach (var g in batch.grants)
                 {
@@ -199,7 +217,7 @@ namespace HuyenLo.Probes.Network
                     g.unspentGain = next.UnspentPoints;
                 }
                 bool ok = false;
-                for (int attempt = 0; !ok; attempt++)
+                for (int attempt = 0; !ok && attempt < 5 && !batch.grants.Any(g => g.recipient.isolated); attempt++)
                 {
                     var post = new Post<Ack>();
                     yield return post.Send("combat/death-commit", batch);
@@ -210,10 +228,10 @@ namespace HuyenLo.Probes.Network
                 foreach (var g in batch.grants)
                 {
                     var p = g.recipient;
-                    p.pendingGrants--;
+                    p.mutations.Dequeue();
                     if (!ok)
                     {
-                        if (p.Live) p.connection.Disconnect(true);
+                        Isolate(p, "death-commit");
                         continue;
                     }
                     var c = p.state.character;
@@ -229,7 +247,9 @@ namespace HuyenLo.Probes.Network
                     a.unspent += g.unspentGain;
                     RefreshStats(p);
                     SendOwner(p);
+                    SendInventory(p);
                 }
+                if (ok) foreach (var drop in batch.drops) Publish(batch.mapId, drop);
                 Debug.Log($"DEATH {batch.deathId} mob={batch.mobId} grants={batch.grants.Length} drops={batch.drops.Length} ok={ok}");
                 queue.Dequeue();
             }

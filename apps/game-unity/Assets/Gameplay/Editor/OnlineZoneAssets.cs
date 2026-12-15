@@ -21,6 +21,8 @@ namespace HuyenLo.Probes.Editor
                 if (!root.TryGetComponent<OnlineZone>(out var zone)) continue;
                 zone.catalog = AssetDatabase.LoadAssetAtPath<ArenaItemCatalog>("Assets/Gameplay/Data/ArenaItemCatalog.asset");
                 if (!zone.catalog) throw new BuildFailedException("Missing player catalog");
+                var appearance = AssetDatabase.LoadAssetAtPath<BambooProbeAppearances>("Assets/Gameplay/Data/BambooProbeAppearances.asset");
+                zone.outfitIds = appearance.outfits.Select(o => o.id).ToArray();
                 zone.combat = AssetDatabase.LoadAssetAtPath<BambooProbeCombatDefinition>("Assets/Gameplay/Data/BambooProbeCombat.asset");
                 var definitions = AssetDatabase.FindAssets("t:BambooProbeMobDefinition", new[] { "Assets/GameArt/Probes/CombatArena" })
                     .Select(g => AssetDatabase.LoadAssetAtPath<BambooProbeMobDefinition>(AssetDatabase.GUIDToAssetPath(g)))

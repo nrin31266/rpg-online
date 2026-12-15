@@ -111,6 +111,32 @@ Build lại cả Dedicated và Client cùng revision. Khởi động Backend đ�
 HL_TEST_API_PORT=15080 python3 tools/check_online_combat.py "$HUYENLO_BUILD_DIR/QA/Client/HuyenLo.x86_64" /tmp/hl-combat --game-port 17770 --headless --network
 ```
 
+## ONL-06 — Túi, đồ rơi và bình hồi phục
+
+Chạy API để áp dụng V003 trước khi mở Dedicated. Mỗi Dedicated cần một `HUYENLO_SERVER_ID` ổn định và một thư mục `HUYENLO_POTION_DIR` riêng, có quyền ghi, giữ nguyên qua các lần khởi động. Mặc định là `Dedicated/potions` dưới `Application.persistentDataPath`. Với container, gắn ổ lưu bền vào đường dẫn này. Chỉ một tiến trình được ghi. Không xóa file `.debit` khi gặp lỗi. Kiểm tra kết nối tới đúng DB, mã Server và log đối soát. Chờ cả `WORLD_READY` và `ECONOMY_READY` trước khi đăng nhập. Xem [POT-01](../02-technical/online-and-persistence.md#potion-durability).
+
+- Nhấn **B** hoặc **I** để mở túi. Chọn một ô để xem, tách, dùng, mặc hoặc hủy cả ô. Chọn Xếp túi để gộp các ô tương thích.
+- Bấm vào tên đồ rơi hoặc nhấn **E** gần món đồ khi không chọn người chơi. Đứng trong 2 m quanh NPC và nhấn **E** để mở cửa hàng. Bán ở tab Túi. Gửi hoặc rút kho tại Mộc An. Cường hóa và chuyển giao tại Bách Luyện. Kiểm tra phí và món nguồn trước khi xác nhận.
+- **6** dùng bình HP, **7** dùng bình MP, **8** dùng thức ăn. Máy chủ xử lý hồi phục trước sát thương mới trong tick. Hiệu lực thức ăn chạy mỗi giây trong phiên.
+
+### Kiểm tra bằng Client QA Linux
+
+Dùng API và PostgreSQL thử nghiệm riêng trên loopback. Đặt `HUYENLO_INTERNAL_SECRET` cho tiến trình kiểm thử. Công cụ bỏ biến này trước khi mở Client. Thư mục thử nghiệm chứa tài khoản tạm, không đưa vào Git hay bản phát hành.
+
+```bash
+export HL_TEST_API_PORT=15080
+qa="$HUYENLO_BUILD_DIR/QA/Client/HuyenLo.x86_64"
+logs="$(mktemp -d)/economy"
+# Dừng Dedicated thử nghiệm trước khi tạo nhân vật và đồ rơi.
+python3 tools/check_online_economy.py prepare "$qa" "$logs" --game-port 17770
+# Mở Dedicated mới, chờ ECONOMY_READY.
+python3 tools/check_online_economy.py run "$qa" "$logs" --game-port 17770 --headless
+# Khởi động lại API và Dedicated với cùng DB và thư mục đối soát.
+python3 tools/check_online_economy.py verify "$qa" "$logs" --game-port 17770 --headless
+```
+
+Bỏ `--headless` ở bước `run` để kiểm tra đồ họa. Dữ liệu thử cấp 20 gồm áo +3 và +7. Công cụ kiểm tra phí mỗi lần thử và so sánh toàn bộ ID, vị trí, số lượng, cấp cường hóa, binding, Vàng và revision sau khi đăng nhập lại. Hai món tranh nhặt được tạo trước khi Dedicated khởi động để luôn có cùng điều kiện FFA.
+
 ## Git LFS và làm việc trên hai hệ điều hành
 
 `.gitattributes` đưa artwork/media nhị phân vào LFS; scene, prefab, C#, `.asset` và `.meta` vẫn là text trong Git. LFS filters được bootstrap cài cục bộ, pre-push upload LFS object trước Git refs; pre-commit vẫn kiểm staged files/size.

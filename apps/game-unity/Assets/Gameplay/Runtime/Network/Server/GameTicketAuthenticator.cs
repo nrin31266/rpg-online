@@ -50,6 +50,7 @@ namespace HuyenLo.Probes.Network
             manager.ServerManager.RegisterBroadcast<TicketProof>(Proof, false);
             manager.ServerManager.RegisterBroadcast<InspectQueryRpc>(Inspect);
             RegisterCombat(manager);
+            RegisterEconomy(manager);
             manager.ServerManager.RegisterBroadcast<MovementIntent>(Input);
             manager.ServerManager.RegisterBroadcast<ZoneTransferIntent>(Transfer);
             manager.ServerManager.OnRemoteConnectionState += Remote;
@@ -60,14 +61,14 @@ namespace HuyenLo.Probes.Network
 
         public override void OnRemoteConnection(NetworkConnection connection)
         {
-            if (!host.Ready) { connection.Disconnect(true); return; }
+            if (!host.Ready || !economyReady) { connection.Disconnect(true); return; }
             players.Add(connection.ClientId, new Player { connection = connection, deadline = Time.realtimeSinceStartup + 15 });
         }
 
         void Proof(NetworkConnection c, TicketProof proof, Channel channel)
         {
             if (!players.TryGetValue(c.ClientId, out var p) || p.claiming || p.closed) return;
-            if (!Guid.TryParse(proof.ticketId, out _) || proof.characterId <= 0)
+            if (!Guid.TryParse(proof.ticketId, out _) || proof.characterId <= 0 || quarantined.Contains(proof.characterId))
             { c.Disconnect(true); return; }
             p.claiming = true;
             StartCoroutine(ClaimTicket(p, proof));
@@ -85,6 +86,7 @@ namespace HuyenLo.Probes.Network
                 yield break;
             }
             p.state = state;
+            p.leaseUntil = Time.realtimeSinceStartup + 75;
             state.checkpoint.hp = Math.Max(0, state.checkpoint.hp);
             state.checkpoint.mp = Math.Max(0, state.checkpoint.mp);
             p.seq = state.checkpoint.checkpointSeq;
@@ -138,6 +140,8 @@ namespace HuyenLo.Probes.Network
                 Join(other, p);
             }
             SendCombatBaseline(p);
+            SendInventory(p);
+            SendGround(p);
             Debug.Log($"ADMIT id={p.Id} zone={p.zone.id} epoch={p.epoch} pos={p.motor.Position}");
         }
 
@@ -221,6 +225,7 @@ namespace HuyenLo.Probes.Network
             }
             host.Step(dt);
             tick++;
+            StepEconomy();
             StepCombat(dt);
             if (tick % 2 != 0) return;
             foreach (var p in players.Values)
@@ -237,7 +242,7 @@ namespace HuyenLo.Probes.Network
 
         void Transfer(NetworkConnection c, ZoneTransferIntent intent, Channel channel)
         {
-            if (!players.TryGetValue(c.ClientId, out var p) || !p.ready || p.writing || p.pendingGrants > 0 || p.epoch != intent.epoch ||
+            if (!players.TryGetValue(c.ClientId, out var p) || !p.ready || p.writing || p.Busy || p.use.HasValue || p.epoch != intent.epoch ||
                 p.state.checkpoint.hp <= 0 || string.IsNullOrEmpty(intent.exitId)) return;
             foreach (var exit in p.zone.exits)
             {
@@ -287,7 +292,7 @@ namespace HuyenLo.Probes.Network
         IEnumerator SaveDeath(Player p)
         {
             // Serialize with an in-flight periodic checkpoint. Logout already takes a final snapshot.
-            while (p.writing && p.Live) yield return null;
+            while ((p.writing || p.Busy) && p.Live) yield return null;
             if (Active(p) && !p.Alive && p.zone.id != ArenaMockZoneManager.LuanVoDaiZoneId)
                 yield return Write(p, p.zone, p.motor.Position);
         }
@@ -305,7 +310,8 @@ namespace HuyenLo.Probes.Network
                 });
                 if (!p.Live) yield break;
                 if (post.response?.renewed != 1) { p.connection.Disconnect(true); yield break; }
-                if (p.ready && !p.writing && p.zone.id != ArenaMockZoneManager.LuanVoDaiZoneId)
+                p.leaseUntil = Time.realtimeSinceStartup + 75;
+                if (p.ready && !p.writing && !p.Busy && p.zone.id != ArenaMockZoneManager.LuanVoDaiZoneId)
                     StartCoroutine(Write(p, p.zone, p.motor.Position));
             }
         }
@@ -326,7 +332,9 @@ namespace HuyenLo.Probes.Network
 
         IEnumerator ReleasePlayer(Player p, Checkpoint final)
         {
-            while (p.writing || p.pendingGrants != 0) yield return null;
+            while (p.writing || p.Busy) yield return null;
+            if (p.isolated) yield break;
+            if (final != null) { final.hp = p.state.checkpoint.hp; final.mp = p.state.checkpoint.mp; }
             var post = new Post<Ack>();
             yield return post.Send("leases/release", new Release {
                 characterId = p.Id, sessionGeneration = p.state.sessionGeneration, finalCheckpoint = final

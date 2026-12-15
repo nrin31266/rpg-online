@@ -676,7 +676,7 @@ Exact UI/transport/authorization implementation remains PROPOSAL for base/G-D; d
 
 Server orders semantic commands/combat events on one timeline; ACK arrival never inserts a heal. Accepted Potion consume/quota/CD/effect is atomic in its authority tick; later hit/Food/death reads the new HP/MP. Dead-before-admission rejects; accepted-before-lethal uses healed HP for the hit. Client does not predict gameplay healing. Same-ID retries cannot emit Used/heal twice.
 
-Persistence ACK/reject/timeout does not rerun ticks/actions; old life/generation/VFX callbacks cannot affect new sessions. Exact same-tick hit/command priority needs deterministic logged POT-01 evidence. [Online](online-and-persistence.md#potion-durability) owns persistence ordering/crash quarantine, not Renderer/QuestService.
+Persistence ACK/reject/timeout does not rerun ticks/actions; old life/generation/VFX callbacks cannot affect new sessions. At each Dedicated tick, movement and physics precede queued Potion acceptance, then periodic recovery, then new combat damage. HP applies 35% of its total immediately. HP and MP have independent 3 s effects at 0.5 s intervals and 0.5 s post-cooldowns. Food uses 1 s ticks. [Online](online-and-persistence.md#potion-durability) owns persistence ordering/crash quarantine, not Renderer/QuestService.
 
 <a id="a11"></a>
 
