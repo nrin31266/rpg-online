@@ -41,6 +41,9 @@ namespace HuyenLo.Probes.Network
             CombatOwner self;
             float diedAt;
 
+            internal void Dress(PublicPlayer p) => rig.Configure(zone.avatar.Appearances, zone.skills,
+                material, p.outfit, p.head, p.bow, p.armed);
+
             internal CombatView(FishNetRuntimeBridge bridge, PublicPlayer player)
             {
                 this.bridge = bridge;

@@ -32,7 +32,7 @@ namespace HuyenLo.Probes.Network
         readonly Camera view;
         PlayerProfileCardView card;
         uint focused, request;
-        float opened;
+        float opened, refreshAt;
         internal uint Focused => focused;
         internal bool Inspecting => panel.gameObject.activeSelf;
 
@@ -102,12 +102,18 @@ namespace HuyenLo.Probes.Network
         internal void Focus(uint spawn)
         {
             if (spawn != 0 && (!labels.TryGetValue(spawn, out var target) || target.peer == null)) return;
+            refreshAt = 0;
             focused = spawn;
             request++;
             panel.gameObject.SetActive(false);
             menu.gameObject.SetActive(spawn != 0);
             menu.transform.SetAsLastSibling();
             panel.SetAsLastSibling();
+        }
+
+        internal void RefreshGear(uint spawn)
+        {
+            if (spawn == focused && Inspecting) refreshAt = Time.unscaledTime + .18f;
         }
 
         internal void Inspect()
@@ -168,6 +174,11 @@ namespace HuyenLo.Probes.Network
 
         internal void Draw()
         {
+            if (refreshAt > 0 && Time.unscaledTime >= refreshAt)
+            {
+                refreshAt = 0;
+                if (Inspecting) query(focused, ++request);
+            }
             occupied.Clear();
             if (Inspecting) card.TickPreview(Time.unscaledTime - opened);
             foreach (var pair in labels)

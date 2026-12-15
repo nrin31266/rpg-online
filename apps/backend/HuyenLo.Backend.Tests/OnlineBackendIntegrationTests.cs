@@ -566,4 +566,136 @@ public sealed class OnlineBackendIntegrationTests : IClassFixture<WebApplication
         Assert.Contains("unlock_trucanhlam", reloaded.UnlockFlags);
         Assert.Contains("unlock_bachvannhai", reloaded.UnlockFlags);
     }
+
+    private async Task<HttpResponseMessage> Write<T>(string route, T value)
+    {
+        using var request = InternalPost("/internal/v1/" + route, value);
+        return await client.SendAsync(request);
+    }
+
+    [Fact]
+    public async Task EconomySwapSplitAndReplayPreserveIdentityAndRejectStaleRevision()
+    {
+        var (auth, ch) = await RegisterAndCreateCharacterAsync("swap");
+        var actor = await ClaimOnlineSessionAsync(auth.AccessToken, ch.CharacterId);
+        var hp = actor.Items.Single(i => i.TemplateId == "pot_hp_1");
+        var mp = actor.Items.Single(i => i.TemplateId == "pot_mp_1");
+        var rows = actor.Items.Select(i => i == hp ? hp with { Slot = mp.Slot, Quantity = 3 } :
+            i == mp ? mp with { Slot = hp.Slot } : i).Append(hp with { Slot = 59, Id = 0, Quantity = 2 }).ToArray();
+        var change = new EconomyCommitRequest(Guid.NewGuid(), ch.CharacterId, actor.SessionGeneration,
+            actor.Character.Revision, 1500, null, null, null, null, null, null, null, null, null, null,
+            rows, null, null, null);
+        const string route = "economy/commit";
+        foreach (var bad in new[] { hp with { Slot = 60 }, hp with { Slot = 55 },
+                     hp with { Id = long.MaxValue, Slot = 55 }, hp with { Id = 0, Location = 1, Slot = 40 } })
+        {
+            var invalid = change with { Items = rows.Append(bad).ToArray() };
+            Assert.Equal(HttpStatusCode.BadRequest, (await Write(route, invalid)).StatusCode);
+        }
+        var pair = await Task.WhenAll(Write(route, change), Write(route, change));
+        var first = await pair[0].EnsureSuccessStatusCode().Content.ReadFromJsonAsync<CommitResultDto>();
+        var replay = await pair[1].EnsureSuccessStatusCode().Content.ReadFromJsonAsync<CommitResultDto>();
+        Assert.Equal(first!.Items!.ToArray(), replay!.Items!.ToArray());
+        Assert.Equal(hp.Id, first.Items!.Single(i => i.Location == 0 && i.Slot == mp.Slot).Id);
+        Assert.Equal(5, first.Items!.Where(i => i.TemplateId == hp.TemplateId).Sum(i => i.Quantity));
+        Assert.True(first.Items!.Single(i => i.Slot == 59).Id > 0);
+        Assert.Equal(HttpStatusCode.Conflict, (await Write(route, change with { Gold = 2000 })).StatusCode);
+        var next = change with { CommandId = Guid.NewGuid(), ExpectedRevision = first.NewRevision, Items = actor.Items };
+        var race = await Task.WhenAll(Write(route, next), Write(route, next with { CommandId = Guid.NewGuid(), Gold = 50 }));
+        Assert.Single(race, r => r.StatusCode == HttpStatusCode.OK);
+        Assert.Single(race, r => r.StatusCode == HttpStatusCode.Conflict);
+    }
+
+    [Fact]
+    public async Task PotionRequiresOrderedDebitAndReplaysAfterLostResponse()
+    {
+        var (auth, ch) = await RegisterAndCreateCharacterAsync("pot");
+        var actor = await ClaimOnlineSessionAsync(auth.AccessToken, ch.CharacterId);
+        var hp = actor.Items.Single(i => i.TemplateId == "pot_hp_1");
+        var debit = new PotionDebit(Guid.NewGuid(), ch.CharacterId, "srv-test-1", actor.SessionGeneration,
+            1, hp.Id, hp.TemplateId, actor.Character.Revision, false);
+        const string route = "economy/potion";
+        foreach (var bad in new[] { debit with { Sequence = 2 }, debit with { ServerInstanceId = "wrong" },
+            debit with { ItemId = long.MaxValue }, debit with { ExpectedRevision = 999 } })
+            Assert.Equal(HttpStatusCode.Conflict, (await Write(route, bad)).StatusCode);
+        var race = await Task.WhenAll(Write(route, debit), Write(route, debit));
+        Assert.All(race, r => Assert.Equal(HttpStatusCode.OK, r.StatusCode));
+        var recovery = debit with { Recovery = true, ExpectedRevision = 0 };
+        Assert.Equal(HttpStatusCode.OK, (await Write(route, recovery)).StatusCode);
+        Assert.Equal(HttpStatusCode.Conflict, (await Write(route, recovery with { Sequence = 2 })).StatusCode);
+        var release = new ReleaseLeaseRequest(ch.CharacterId, actor.SessionGeneration, "srv-test-1", null);
+        (await Write("leases/release", release)).EnsureSuccessStatusCode();
+        var next = recovery with { CommandId = Guid.NewGuid(), Sequence = 2 };
+        Assert.Equal(HttpStatusCode.Conflict, (await Write(route, next)).StatusCode);
+        var fresh = await ClaimOnlineSessionAsync(auth.AccessToken, ch.CharacterId);
+        Assert.Equal(HttpStatusCode.Conflict, (await Write(route, next)).StatusCode);
+        Assert.Equal(actor.Character.Revision + 1, fresh.Character.Revision);
+        Assert.Equal(hp.Quantity - 1, fresh.Items.Single(i => i.Id == hp.Id).Quantity);
+    }
+
+    [Fact]
+    public async Task LootMergeValidatesDeltaZoneAndCapacityBeforeMarkingClaimed()
+    {
+        var (auth, ch) = await RegisterAndCreateCharacterAsync("merge");
+        var actor = await ClaimOnlineSessionAsync(auth.AccessToken, ch.CharacterId);
+        var hp = actor.Items.Single(i => i.TemplateId == "pot_hp_1");
+        var now = DateTimeOffset.UtcNow;
+        var drop = new WorldLootSpawnDto(Guid.NewGuid(), Guid.NewGuid(), "mock_vankhe",
+            """{"templateId":"pot_hp_1","quantity":2}""", ch.CharacterId, now, now.AddMinutes(5));
+        (await Write("loot/spawn-batch", new LootSpawnBatchRequest(new[] { drop }))).EnsureSuccessStatusCode();
+        var claim = new LootClaimRequest(Guid.NewGuid(), drop.ItemInstanceId, ch.CharacterId,
+            actor.SessionGeneration, actor.Character.Revision, hp.Slot, true, hp.Quantity + 2, drop.MapId);
+        const string route = "loot/claim";
+        foreach (var invalid in new[] { claim with { MergeQuantity = 99 }, claim with { MapId = "different" },
+                     claim with { TargetSlot = 1 }, claim with { TargetSlot = 60, MergeExisting = false } })
+            Assert.False((await Write(route, invalid)).IsSuccessStatusCode);
+        var claims = await Task.WhenAll(Write(route, claim), Write(route, claim));
+        foreach (var response in claims)
+        {
+            var result = await response.EnsureSuccessStatusCode().Content.ReadFromJsonAsync<LootClaimResponse>();
+            Assert.Equal(hp with { Quantity = hp.Quantity + 2 }, result!.ClaimedItem);
+        }
+    }
+
+    [Fact]
+    public async Task LootWindowsUsePreRewardLevelAndBossException()
+    {
+        var (_, owner) = await RegisterAndCreateCharacterAsync("owner");
+        var (auth, other) = await RegisterAndCreateCharacterAsync("other");
+        var actor = await ClaimOnlineSessionAsync(auth.AccessToken, other.CharacterId);
+        var now = DateTimeOffset.UtcNow;
+        var later = now.AddMinutes(2);
+        var past = now.AddSeconds(-1);
+        WorldLootSpawnDto Make(bool locked, bool restricted, bool contributor, bool boss, int atDeath, bool expired = false)
+        {
+            string data = System.Text.Json.JsonSerializer.Serialize(new
+            {
+                templateId = "pot_hp_1", quantity = 1, boss, mobLevel = 8,
+                actors = new[] { other.CharacterId }, levels = new[] { atDeath },
+                contributors = contributor ? new[] { other.CharacterId } : Array.Empty<long>(),
+                contributorUntil = (restricted ? later : past).ToUnixTimeSeconds()
+            });
+            return new WorldLootSpawnDto(Guid.NewGuid(), Guid.NewGuid(), "mock_vankhe", data,
+                owner.CharacterId, locked ? later : past.AddSeconds(-10), expired ? past : later.AddSeconds(30));
+        }
+        var drops = new[] {
+            Make(true, true, true, false, 8), Make(false, true, false, false, 8),
+            Make(false, false, true, false, 4), Make(false, false, true, false, 8, true),
+            Make(false, true, true, false, 5), Make(false, false, false, true, 1)
+        };
+        (await Write("loot/spawn-batch", new LootSpawnBatchRequest(drops))).EnsureSuccessStatusCode();
+        long revision = actor.Character.Revision;
+        for (int i = 0; i < drops.Length; i++)
+        {
+            var claim = new LootClaimRequest(Guid.NewGuid(), drops[i].ItemInstanceId, other.CharacterId,
+                actor.SessionGeneration, revision, 10 + i, false, 0, drops[i].MapId);
+            var result = await Write("loot/claim", claim);
+            if (i < 4) Assert.False(result.IsSuccessStatusCode);
+            else
+            {
+                result.EnsureSuccessStatusCode();
+                revision++;
+            }
+        }
+    }
 }

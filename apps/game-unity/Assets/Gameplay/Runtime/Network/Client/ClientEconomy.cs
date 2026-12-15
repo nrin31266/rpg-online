@@ -1,0 +1,128 @@
+using System;
+using System.Linq;
+using HuyenLo.Probes.Economy;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace HuyenLo.Probes.Network
+{
+    public sealed partial class FishNetRuntimeBridge
+    {
+        EconomyHud economy;
+        uint economyRequest;
+
+        void RegisterEconomy()
+        {
+            var client = network.ClientManager;
+            client.RegisterBroadcast<InventoryState>((s, _) => { if (s.epoch == epoch) economy?.Apply(s); });
+            client.RegisterBroadcast<GroundItem>((s, _) => { if (s.epoch == epoch) economy?.Drop(s); });
+            client.RegisterBroadcast<GearChanged>((s, _) => { if (s.epoch == epoch) economy?.Dress(s.player); });
+        }
+
+        sealed partial class EconomyHud
+        {
+            readonly FishNetRuntimeBridge bridge;
+            OnlineZone Zone => bridge.zone;
+            PublicPlayer owner;
+            InventoryState state;
+            float snapshotTime;
+            InventoryEntry[] Items => state.items ?? Array.Empty<InventoryEntry>();
+
+            internal void Dress(PublicPlayer p)
+            {
+                if (p.spawn == owner.spawn)
+                {
+                    owner = p;
+                    Zone.avatar.OutfitIndex = p.outfit;
+                    Zone.avatar.UseBow = p.bow;
+                    Zone.avatar.HasWeapon = p.armed;
+                    bridge.prediction.SetSpeed(p.speed);
+                    bridge.combat.Dress(p);
+                }
+                else if (bridge.peers.TryGetValue(p.spawn, out var avatar))
+                {
+                    avatar.Dress(Zone, p);
+                    bridge.hud.RefreshGear(p.spawn);
+                }
+#if HUYENLO_SMOKE
+                Debug.Log($"GEAR id={p.id} outfit={p.outfit} armed={p.armed} maxHp={p.maxHp}");
+#endif
+            }
+
+            internal void Apply(InventoryState snapshot)
+            {
+                if (snapshot.revision < state.revision) return;
+                snapshotTime = Time.unscaledTime;
+                lastSecond = -1;
+                owner.level = snapshot.level;
+                state = snapshot;
+                if (!string.IsNullOrEmpty(state.message)) Toast(state.message);
+                if (Open) Render();
+#if HUYENLO_SMOKE
+                var entries = string.Join(",", Items.Select(i =>
+                    $"{i.location}:{i.slot}:{i.id}:{i.templateId}:{i.quantity}:{i.enhancement}:{i.binding}"));
+                Debug.Log($"INVENTORY revision={state.revision} gold={state.gold} pending={state.pending} request={state.request} slots={entries} notice={state.message}");
+#endif
+            }
+
+            void Trade(EconomyOp op, long item = 0, int count = 1, long target = 0, string product = null, int npc = 0)
+            {
+                bridge.network.ClientManager.Broadcast(new EconomyActionIntent {
+                    epoch = bridge.epoch, request = ++bridge.economyRequest, action = op, item = item,
+                    quantity = count, target = target, templateId = product, npc = npc, confirmed = true
+                });
+            }
+
+            void Use(ItemCategory kind, long item = 0) =>
+                bridge.network.ClientManager.Broadcast(new UseConsumableIntent {
+                    epoch = bridge.epoch, request = ++bridge.economyRequest, item = item, kind = kind
+                });
+
+            void Pickup(string id, bool duplicate = false)
+            {
+                var intent = new PickupLootIntent { epoch = bridge.epoch, request = ++bridge.economyRequest, dropId = id };
+                bridge.network.ClientManager.Broadcast(intent);
+                if (duplicate) bridge.network.ClientManager.Broadcast(intent);
+            }
+
+            internal bool Handle(Keyboard keys)
+            {
+                if (keys == null || bridge.hud.Inspecting) return Open;
+                if (keys.bKey.wasPressedThisFrame || keys.iKey.wasPressedThisFrame ||
+                    Open && keys.escapeKey.wasPressedThisFrame)
+                {
+                    ToggleBag();
+                    return true;
+                }
+                if (Open) return true;
+                if (keys.digit6Key.wasPressedThisFrame) Use(ItemCategory.HpPotion);
+                if (keys.digit7Key.wasPressedThisFrame) Use(ItemCategory.MpPotion);
+                if (keys.digit8Key.wasPressedThisFrame) Use(ItemCategory.Food);
+                if (keys.eKey.wasPressedThisFrame && bridge.hud.Focused == 0)
+                {
+                    if (Nearby() > 0) { ToggleBag(); return true; }
+                    var closest = drops.Values.OrderBy(x => (x.item.position - bridge.prediction.Position).sqrMagnitude)
+                        .FirstOrDefault(x => x.item.unlock <= DateTimeOffset.UtcNow.ToUnixTimeSeconds());
+                    if (closest.root) Pickup(closest.item.id);
+                }
+                return false;
+            }
+
+#if HUYENLO_SMOKE
+            internal void Drive(string command)
+            {
+                var a = command.Split(':');
+                if (a.Length < 2 || a[0] != "econ") return;
+                long Number(int i, long fallback = 0) => i < a.Length && long.TryParse(a[i], out var n) ? n : fallback;
+                if (a[1] == "Capture")
+                    ScreenCapture.CaptureScreenshot(bridge.controls + ".png");
+                else if (a[1] == "Bag") ToggleBag();
+                else if (a[1] == "Pickup") Pickup(a[2], true);
+                else if (Enum.TryParse(a[1], out ItemCategory kind)) Use(kind, Number(2));
+                else if (Enum.TryParse(a[1], out EconomyOp op))
+                    Trade(op, Number(2), (int)Number(3, 1), Number(4), a.ElementAtOrDefault(5), (int)Number(6));
+            }
+#endif
+        }
+    }
+}

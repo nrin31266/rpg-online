@@ -128,7 +128,7 @@ public sealed record EconomyCommitRequest(
     IReadOnlyList<QuestProgressDto>? Quests,
     IReadOnlyList<string>? UnlockFlags);
 
-public sealed record CommitResultDto(bool Ok, long NewRevision, CharacterCoreDto Character, string Message);
+public sealed record CommitResultDto(bool Ok, long NewRevision, CharacterCoreDto Character, string Message, IReadOnlyList<ItemInstanceDto>? Items = null);
 
 public sealed record QuestCommitRequest(
     Guid CommandId,
@@ -179,7 +179,11 @@ public sealed record LootClaimRequest(
     long ExpectedRevision,
     int TargetSlot,
     bool MergeExisting,
-    int MergeQuantity);
+    int MergeQuantity,
+    string? MapId = null);
+
+public sealed record PotionDebit(Guid CommandId, long CharacterId, string ServerInstanceId,
+    long SessionGeneration, long Sequence, long ItemId, string TemplateId, long ExpectedRevision, bool Recovery);
 
 public sealed record LootClaimResponse(bool Ok, long NewRevision, ItemInstanceDto ClaimedItem, string Message);
 

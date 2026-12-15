@@ -16,6 +16,8 @@ public static class InternalGameplayCommitEndpoints
         grp.MapPost("/economy/commit", async (EconomyCommitRequest req, NpgsqlDataSource db) =>
             await CommitCharacterMutationAsync(req, ValidationRules.ComputePayloadHash(req), db));
 
+        grp.MapPost("/economy/potion", EconomyWrites.ConsumePotion);
+
         grp.MapPost("/quests/commit", async (QuestCommitRequest req, NpgsqlDataSource db) =>
         {
             var unified = new EconomyCommitRequest(
@@ -26,7 +28,7 @@ public static class InternalGameplayCommitEndpoints
             return await CommitCharacterMutationAsync(unified, ValidationRules.ComputePayloadHash(req), db);
         });
 
-        grp.MapGet("/loot/active", async (string? mapId, NpgsqlDataSource db) =>
+        grp.MapGet("/loot/active", async (string? mapId, Guid? after, NpgsqlDataSource db) =>
         {
             await using var conn = await db.OpenConnectionAsync();
             var rows = (await conn.QueryAsync<(Guid ItemInstanceId, Guid DeathId, string MapId, string PayloadJson, long? OwnerCharacterId, DateTime ProtectUntil, DateTime ExpiresAt)>(
@@ -35,11 +37,12 @@ public static class InternalGameplayCommitEndpoints
                 FROM world_loot
                 WHERE claimed_by IS NULL
                   AND expires_at > NOW()
-                  AND (@mapId IS NULL OR map_id = @mapId)
-                ORDER BY expires_at ASC
+                  AND (CAST(@mapId AS text) IS NULL OR map_id = @mapId)
+                  AND (CAST(@after AS uuid) IS NULL OR item_instance_id > @after)
+                ORDER BY item_instance_id
                 LIMIT 500;
                 """,
-                new { mapId = string.IsNullOrWhiteSpace(mapId) ? null : mapId })).AsList();
+                new { after, mapId = string.IsNullOrWhiteSpace(mapId) ? null : mapId })).AsList();
 
             var dtos = rows.Select(r => new WorldLootActiveDto(
                 r.ItemInstanceId,
@@ -81,6 +84,7 @@ public static class InternalGameplayCommitEndpoints
             await using var conn = await db.OpenConnectionAsync();
             await using var tx = await conn.BeginTransactionAsync();
 
+            await EconomyWrites.LockCommand(conn, tx, req.CommandId);
             var existingReceipt = await conn.QuerySingleOrDefaultAsync<(string PayloadHash, short StatusCode, string ResultJson)>(
                 "SELECT payload_hash, status_code, result_json::text FROM mutation_receipts WHERE command_id = @CommandId;",
                 new { req.CommandId }, tx);
@@ -110,9 +114,9 @@ public static class InternalGameplayCommitEndpoints
             if (currentRevision.Value != req.ExpectedRevision)
                 return Results.Conflict(new ApiError("STALE_REVISION", "Stale character revision."));
 
-            var loot = await conn.QuerySingleOrDefaultAsync<(string PayloadJson, long? OwnerCharacterId, DateTime ProtectUntil, DateTime ExpiresAt, long? ClaimedBy)>(
+            var loot = await conn.QuerySingleOrDefaultAsync<(string PayloadJson, long? OwnerCharacterId, DateTime ProtectUntil, DateTime ExpiresAt, long? ClaimedBy, string MapId)>(
                 """
-                SELECT payload_json::text, owner_character_id, protect_until, expires_at, claimed_by
+                SELECT payload_json::text, owner_character_id, protect_until, expires_at, claimed_by, map_id
                 FROM world_loot
                 WHERE item_instance_id = @ItemInstanceId
                 FOR UPDATE;
@@ -121,6 +125,8 @@ public static class InternalGameplayCommitEndpoints
 
             if (string.IsNullOrEmpty(loot.PayloadJson))
                 return Results.NotFound(new ApiError("LOOT_NOT_FOUND", "Vật phẩm không tồn tại."));
+            if (req.MapId != null && req.MapId != loot.MapId)
+                return Results.Conflict(new ApiError("WRONG_ZONE", "Vật phẩm ở khu vực khác."));
             if (loot.ClaimedBy != null)
                 return Results.Conflict(new ApiError("ALREADY_CLAIMED", "Đã có người nhặt vật phẩm này."));
             if (loot.ExpiresAt <= DateTime.UtcNow)
@@ -147,9 +153,11 @@ public static class InternalGameplayCommitEndpoints
                         return Results.Json(new ApiError("LOOT_LEVEL", "Chênh lệch cấp độ."), statusCode: 403);
                 }
             }
-            string templateId = root.TryGetProperty("templateId", out var tp) ? tp.GetString() ?? "pot_hp_1" : "pot_hp_1";
+            if (!root.TryGetProperty("templateId", out var tp) || string.IsNullOrWhiteSpace(tp.GetString()) ||
+                !root.TryGetProperty("quantity", out var qp) || !qp.TryGetInt32(out int qty) || qty <= 0)
+                return Results.BadRequest(new ApiError("BAD_LOOT", "Dữ liệu đồ rơi không hợp lệ."));
+            string templateId = tp.GetString()!;
             int rarity = root.TryGetProperty("rarity", out var rp) ? rp.GetInt32() : 0;
-            int qty = root.TryGetProperty("quantity", out var qp) ? Math.Max(1, qp.GetInt32()) : 1;
             int binding = root.TryGetProperty("binding", out var bp) ? bp.GetInt32() : 0;
 
             await conn.ExecuteAsync(
@@ -165,11 +173,13 @@ public static class InternalGameplayCommitEndpoints
                 long? updatedId = await conn.QuerySingleOrDefaultAsync<long?>(
                     """
                     UPDATE item_instances
-                    SET quantity = @MergeQuantity
+                    SET quantity = quantity + @qty
                     WHERE character_id = @CharacterId AND location = 0 AND slot = @TargetSlot
+                      AND template_id=@templateId AND binding=@binding AND rarity=@rarity AND enhancement=0
+                      AND quantity::bigint + @qty = @MergeQuantity
                     RETURNING id;
                     """,
-                    new { req.MergeQuantity, req.CharacterId, req.TargetSlot }, tx);
+                    new { req.MergeQuantity, req.CharacterId, req.TargetSlot, qty, templateId, binding, rarity }, tx);
                 if (updatedId == null)
                     return Results.BadRequest(new ApiError("MERGE_SLOT_MISSING", "Ô hành trang mục tiêu không tồn tại để gộp."));
 
@@ -418,6 +428,7 @@ public static class InternalGameplayCommitEndpoints
         await using var conn = await db.OpenConnectionAsync();
         await using var tx = await conn.BeginTransactionAsync();
 
+        await EconomyWrites.LockCommand(conn, tx, req.CommandId);
         // 1. Receipt-before-Revision check
         var existingReceipt = await conn.QuerySingleOrDefaultAsync<(string PayloadHash, short StatusCode, string ResultJson)>(
             "SELECT payload_hash, status_code, result_json::text FROM mutation_receipts WHERE command_id = @CommandId;",
@@ -538,30 +549,12 @@ public static class InternalGameplayCommitEndpoints
                 new { req.CharacterId, req.Attributes.Str, req.Attributes.Vit, req.Attributes.Intl, req.Attributes.Agi, req.Attributes.Unspent }, tx);
         }
 
+        IReadOnlyList<ItemInstanceDto>? committedItems = null;
         if (req.Items != null)
         {
-            await conn.ExecuteAsync("DELETE FROM item_instances WHERE character_id = @CharacterId;", new { req.CharacterId }, tx);
-            if (req.Items.Count > 0)
-            {
-                await conn.ExecuteAsync(
-                    """
-                    INSERT INTO item_instances(character_id, location, slot, template_id, rarity, enhancement, quantity, binding)
-                    SELECT @CharacterId, loc, slot, tpl, rar, enh, qty, bind
-                    FROM UNNEST(@locs::smallint[], @slots::int[], @tpls::text[], @rars::smallint[], @enhs::smallint[], @qtys::int[], @binds::smallint[])
-                         AS t(loc, slot, tpl, rar, enh, qty, bind);
-                    """,
-                    new
-                    {
-                        req.CharacterId,
-                        locs = req.Items.Select(i => (short)i.Location).ToArray(),
-                        slots = req.Items.Select(i => i.Slot).ToArray(),
-                        tpls = req.Items.Select(i => i.TemplateId).ToArray(),
-                        rars = req.Items.Select(i => (short)i.Rarity).ToArray(),
-                        enhs = req.Items.Select(i => (short)i.Enhancement).ToArray(),
-                        qtys = req.Items.Select(i => i.Quantity).ToArray(),
-                        binds = req.Items.Select(i => (short)i.Binding).ToArray()
-                    }, tx);
-            }
+            committedItems = await EconomyWrites.ApplyItems(conn, tx, req.CharacterId, req.Items);
+            if (committedItems == null)
+                return Results.BadRequest(new ApiError("INVALID_INVENTORY", "Invalid item identity, slot or quantity."));
         }
 
         if (req.SkillIds != null)
@@ -628,7 +621,7 @@ public static class InternalGameplayCommitEndpoints
             Revision = nextRevision
         };
 
-        var result = new CommitResultDto(true, nextRevision, updated, "OK");
+        var result = new CommitResultDto(true, nextRevision, updated, "OK", committedItems);
         await conn.ExecuteAsync(
             """
             INSERT INTO mutation_receipts(command_id, character_id, payload_hash, status_code, result_json)

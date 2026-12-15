@@ -224,7 +224,7 @@ Nhân vật không tự hồi khi thiếu thức ăn. Thức ăn là nguồn h�
 | Ngũ Hương Nhục | 10 | Mỗi 1 s +20 HP, +12 MP | 400 |
 | Linh Thảo Phạn | 15 | Mỗi 1 s +32 HP, +18 MP | 700 |
 | Hồi Nguyên Dịch I / II / III | 1 / 10 / 15 | Hồi 55 / 75 / 100% MaxHP (hồi ngay 35% + hồi dần trong 3 s) | 80 / 220 / 480 |
-| Tụ Linh Dịch I / II / III | 1 / 10 / 15 | Hồi dần 30 / 45 / 60% MaxMP trong 4 s (mỗi 0,5 s/nhịp) | 80 / 220 / 480 |
+| Tụ Linh Dịch I / II / III | 1 / 10 / 15 | Hồi dần 30 / 45 / 60% MaxMP trong 3 s (mỗi 0,5 s/nhịp) | 80 / 220 / 480 |
 | Hồi Sinh Phù | 1 | Tại chỗ 50% HP / MP + 2 s invulnerable | 1.000 |
 | Hồi Thành Phù | P1 | Cast 3 s về làng; damage hủy cast | 150 |
 | Na Di Phù | P1, hướng tạm chốt | Dịch chuyển nhanh tới vùng đã mở; dùng không giới hạn khi còn hạn | Chưa chốt |

@@ -182,6 +182,8 @@ namespace HuyenLo.Probes.Network
                 p.stats.Evasion, false, out _);
             var cp = p.state.checkpoint;
             cp.hp = Mathf.Max(0, cp.hp - damage);
+            if (tick - p.lastHpTick < 150 && p.lastHpTick > 0)
+                Debug.Log($"POTION_DAMAGE id={p.Id} tick={tick} accepted={p.lastHpTick} damage={damage} hp={cp.hp}");
             p.profile.player.hp = cp.hp;
             if (!p.Alive)
             {

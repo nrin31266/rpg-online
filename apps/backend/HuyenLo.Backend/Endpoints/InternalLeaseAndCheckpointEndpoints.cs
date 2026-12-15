@@ -65,7 +65,7 @@ public static class InternalLeaseAndCheckpointEndpoints
                 INSERT INTO character_leases(character_id, server_instance_id, session_generation, expires_at)
                 VALUES(@CharacterId, @ServerInstanceId, @nextGeneration, NOW() + INTERVAL '90 seconds')
                 ON CONFLICT (character_id) DO UPDATE
-                SET server_instance_id = EXCLUDED.server_instance_id,
+                SET server_instance_id = EXCLUDED.server_instance_id, potion_seq = 0,
                     session_generation = EXCLUDED.session_generation,
                     expires_at = EXCLUDED.expires_at;
                 """,

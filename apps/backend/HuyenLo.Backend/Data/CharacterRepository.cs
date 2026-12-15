@@ -44,7 +44,7 @@ public static class CharacterRepository
               (@characterId, 2, 0, 'wpn_khuyet_nhan_kiem', 0, 0, 1, 1),
               (@characterId, 0, 0, 'pot_hp_1', 0, 0, 5, 0),
               (@characterId, 0, 1, 'pot_mp_1', 0, 0, 5, 0),
-              (@characterId, 0, 2, 'food_1_com_nam', 0, 0, 5, 0);
+              (@characterId, 0, 2, 'food_1_mach_huong_binh', 0, 0, 5, 0);
             """,
             new { characterId }, tx);
 

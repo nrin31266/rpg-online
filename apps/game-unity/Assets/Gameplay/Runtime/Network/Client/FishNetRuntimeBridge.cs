@@ -48,6 +48,7 @@ namespace HuyenLo.Probes.Network
                 network = NetworkBootstrap.Create(false);
                 network.ClientManager.OnClientConnectionState += State;
                 RegisterCombat();
+                RegisterEconomy();
                 network.ClientManager.RegisterBroadcast<WorldAdmission>(Admit);
                 network.ClientManager.RegisterBroadcast<AuthoritativeMotorState>(Snapshot);
                 network.ClientManager.RegisterBroadcast<PlayerPresence>(Presence);
@@ -77,6 +78,7 @@ namespace HuyenLo.Probes.Network
             Physics2D.simulationMode = previousMode;
             peers.Clear();
             combat = null;
+            economy = null;
             prediction = null;
             hud = null;
             entered = false;
@@ -128,6 +130,7 @@ namespace HuyenLo.Probes.Network
             hud = new OnlinePlayerHud(zone, view, message.owner, (spawn, request) =>
                 network.ClientManager.Broadcast(new InspectQueryRpc { epoch = epoch, spawn = spawn, request = request }));
             combat = new CombatView(this, message.owner);
+            economy = new EconomyHud(this, message.owner);
             Debug.Log($"WORLD_ENTER {zone.id} epoch={epoch} position={message.position}");
         }
 
@@ -187,7 +190,8 @@ namespace HuyenLo.Probes.Network
         {
             if (!zone || !IsConnected) return;
             var keys = Keyboard.current;
-            if (hud.Handle(keys)) { Disconnect(); return; }
+            if (economy.Handle(keys)) keys = null;
+            if (keys != null && hud.Handle(keys)) { Disconnect(); return; }
             var input = new MoveInputPayload();
             if (keys != null && !hud.Inspecting)
             {
@@ -202,7 +206,7 @@ namespace HuyenLo.Probes.Network
             Drive(ref input);
 #endif
             if (!zone || !IsConnected) return;
-            combat.Input(hud.Inspecting ? null : keys, ref input);
+            if (!economy.Open) combat.Input(hud.Inspecting ? null : keys, ref input);
             prediction.Collect(input, Time.unscaledDeltaTime);
             while (prediction.Step(epoch, out var packet))
                 network.ClientManager.Broadcast(packet, Channel.Unreliable);
@@ -226,6 +230,7 @@ namespace HuyenLo.Probes.Network
             view.transform.position = new Vector3(pos.x, pos.y, -10);
             combat.Draw();
             hud.Draw();
+            economy.Draw();
         }
 
         public void Disconnect()
@@ -267,6 +272,7 @@ namespace HuyenLo.Probes.Network
                     action = command;
                     actionStart = now;
                     combat.Drive(command);
+                    economy.Drive(command);
                     if (command == "quit") { Disconnect(); Invoke(nameof(ExitSmoke), 1); return; }
                     if (command == "focus" && peers.Count != 0) hud.Focus(peers.Keys.First());
                     if (command == "close") hud.Focus(0);

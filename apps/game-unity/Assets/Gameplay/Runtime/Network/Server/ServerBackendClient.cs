@@ -40,16 +40,15 @@ namespace HuyenLo.Probes.Network
         }
         // Response fields populated by JsonUtility.
 #pragma warning disable CS0649
-        [Serializable] internal sealed class Core { public long id, revision, gold; public int exp, journey; public string name; public int headIndex, level, classId, classChosenLevel, outfitId; }
+        [Serializable] internal sealed class Core { public long id, revision, gold; public bool mpTutorialArmed, mpTutorialCompleted; public int exp, journey; public string name; public int headIndex, level, classId, classChosenLevel, outfitId; }
         [Serializable] internal sealed class Attributes { public int str, vit, intl, agi, unspent; }
-        [Serializable] internal sealed class Item { public int location, slot, rarity, enhancement; public string templateId; }
         [Serializable] internal sealed class Quest { public string questId; public int state, activeGroup; }
         [Serializable] internal sealed class Aggregate
         {
             public long sessionGeneration;
             public Core character;
             public Attributes attributes;
-            public Item[] items;
+            public InventoryEntry[] items;
             public Quest[] quests;
             public int[] skillIds;
             public Checkpoint checkpoint;
@@ -61,10 +60,12 @@ namespace HuyenLo.Probes.Network
         {
             public T response;
             public long status;
+            public string errorCode;
+            public bool Permanent => status >= 400 && status < 500 && status != 429 && status != 408;
             public IEnumerator Send(string route, object payload)
             {
-                using var req = new UnityWebRequest(OnlineConfig.ApiBaseUrl.TrimEnd('/') + "/internal/v1/" + route, "POST");
-                req.uploadHandler = new UploadHandlerRaw(Encoding.UTF8.GetBytes(JsonUtility.ToJson(payload)));
+                using var req = new UnityWebRequest(OnlineConfig.ApiBaseUrl.TrimEnd('/') + "/internal/v1/" + route, payload == null ? "GET" : "POST");
+                if (payload != null) req.uploadHandler = new UploadHandlerRaw(Encoding.UTF8.GetBytes(JsonUtility.ToJson(payload)));
                 req.downloadHandler = new DownloadHandlerBuffer();
                 req.SetRequestHeader("Content-Type", "application/json");
                 req.SetRequestHeader("X-Server-Secret", OnlineConfig.InternalServerSecret);
@@ -74,9 +75,11 @@ namespace HuyenLo.Probes.Network
                 status = req.responseCode;
                 if (req.result == UnityWebRequest.Result.Success)
                 {
-                    try { response = JsonUtility.FromJson<T>(req.downloadHandler.text); }
+                    try { string json = req.downloadHandler.text;
+                        response = JsonUtility.FromJson<T>(payload == null ? "{\"rows\":" + json + "}" : json); }
                     catch (ArgumentException) { Debug.LogWarning("Malformed backend response: " + route); }
                 }
+                else if (status == 409 && req.downloadHandler.text.Contains("ALREADY_CLAIMED")) errorCode = "ALREADY_CLAIMED";
                 else Debug.LogWarning($"Backend {route} HTTP {status}");
             }
         }

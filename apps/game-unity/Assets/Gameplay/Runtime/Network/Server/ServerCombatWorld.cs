@@ -18,7 +18,7 @@ namespace HuyenLo.Probes.Network
         sealed partial class Player
         {
             public EvaluatedCharacterStats stats;
-            public int skills, pendingGrants;
+            public int skills;
             public float lockUntil, nextAuto, nextFocus, nextCast;
             public readonly float[] cooldown = new float[Combat.Skills.Length];
             public Mob focus;

@@ -13,6 +13,7 @@ namespace HuyenLo.Probes.Network
         Vector2 correction;
         MoveInputPayload buffered;
         internal Vector2 Position => motor.Position;
+        internal void SetSpeed(float value) => motor.EquipmentMoveSpeedMultiplier = value;
 
         internal OwnerPrediction(OnlineZone zone, WorldAdmission entry)
         {
