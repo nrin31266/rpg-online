@@ -75,7 +75,7 @@ Mình đã ráp [bộ mẫu NSO](../../art-source/references/nso/README.md) đ�
 
 - Làm túi đồ, stack/số lượng, nhặt đồ, mặc/tháo trang bị và kho. Tiếp theo là mua/bán, thức ăn/bình hồi phục, cường hóa và chuyển giao theo luật đã có.
 - Cung cấp cách thêm/trừ/kiểm đồ dùng chung cho shop, loot và quest. Cùng bạn 3 xử lý thưởng/thu vật phẩm; cùng bạn 2 nối chỉ số trang bị và dùng bình. UI không tự cộng đồ hoặc xác nhận thành công trước kết quả xử lý.
-- Làm luồng tài khoản, chọn nhân vật, ticket/session và backend Spring/PostgreSQL cùng bạn 2 ở phía Dedicated. Lưu túi, vàng, quest, trang bị và tiến trình; kiểm đăng nhập lại, mất kết nối và yêu cầu gửi lặp. Không tính combat lần hai ở backend.
+- Làm luồng tài khoản, chọn nhân vật, ticket/session và backend ASP.NET Core 8/PostgreSQL cùng bạn 2 ở phía Dedicated. Lưu túi, vàng, quest, trang bị và tiến trình; kiểm đăng nhập lại, mất kết nối và yêu cầu gửi lặp. Không tính combat lần hai ở backend.
 - Về sau nối lưu kết quả Boss/quest và giao dịch cược/thanh toán PvP. Phần luật trận đấu thuộc bạn 2, nội dung sân thuộc bạn 3.
 
 **Đầu ra đợt 1 — tối đa 3 ngày, đẩy theo thứ tự:**

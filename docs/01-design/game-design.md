@@ -39,7 +39,7 @@ P0 là game đích đầy đủ. P1 chỉ xét sau khi phần cốt lõi ổn đ
 | Thế giới | Năm vùng săn quái; bảy loại quái/bảy bộ tư thế; biến thể Linh Biến; Boss có đòn cơ bản, ba kiểu tấn công và Cuồng Mạch | Linh Giáp/Vỡ Thế | Nguy hiểm môi trường, trau chuốt Boss |
 | Trang bị và kinh tế | 18 dòng trang bị, 6 ô, 3 bậc; phẩm chất; giới hạn I +4 / II +6 / III +8; mua bán, đồ rơi, túi/kho; thức ăn, tử vong, chuyển giao cường hóa | Khóa đồ, Hồi Thành Phù; [Na Di Phù có thời hạn](items-and-economy.md#timed-fast-travel), còn hạn dùng không giới hạn; ưu tiên giao diện túi còn chờ chốt | Mua lại đồ, mở rộng túi |
 | Truyện và giao diện | Q1–Q12, Q9 tùy chọn; ba bản tổng kết chương; điểm Hành Trình; điều khiển và HUD | Mũi tên dẫn nhiệm vụ, lịch sử chat | Trang trí bổ sung |
-| Online và dữ liệu | Unity Dedicated + Spring Boot + PostgreSQL; săn chung không cần tổ đội; chat/thông báo; quyền nhặt đồ chung; lưu tiến trình | Ẩn/hiện người quan sát; triển khai Internet công khai | Tối ưu thêm hiệu năng |
+| Online và dữ liệu | Unity Dedicated + FishNet 4.7.5 (Tugboat UDP) + ASP.NET Core 8 + PostgreSQL 16; săn chung không cần tổ đội; chat/thông báo; quyền nhặt đồ chung; lưu tiến trình | Ẩn/hiện người quan sát; triển khai Internet công khai | Tối ưu thêm hiệu năng |
 
 **Ngoài phạm vi:** bang hội, giao dịch giữa người chơi, thú nuôi, thú cưỡi, chế tạo, đấu giá, PK tự do; nhiều tiền tệ; cấp kỹ năng (Skill Rank); cường hóa quá trần từng bậc; Channel/Zone; chat toàn thế giới và hạ tầng MMO nhiều cụm máy chủ; nợ EXP; hút HP/MP; Decoy; ghép đá; Hương EXP; hệ kháng/yếu nguyên tố. Không có thuộc tính hay hiệu ứng ngẫu nhiên ngoài luật đã nêu.
 

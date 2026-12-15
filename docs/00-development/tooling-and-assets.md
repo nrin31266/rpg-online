@@ -17,7 +17,7 @@ Tài liệu hướng dẫn chọn công cụ, lưu nguồn, xuất file và ki�
 | UI, font, icon | Unity UI đang có; Krita/Aseprite, Figma khi cần bố cục | Giữ text tiếng Việt đọc được và font/license đi cùng; không chọn UI framework mới vì công cụ thiết kế |
 | SFX/music | FFmpeg để inspect/convert, Unity AudioMixer để kiểm mix | Audacity miễn phí khi bắt đầu sửa/thu audio; không mặc định cần FMOD/Wwise |
 | QA/profiling | Unity Test Framework, Profiler, Frame Debugger | Memory Profiler/Recorder khi có ca đo/capture cần; không tự cài cả bộ |
-| Online | Dedicated + nhiều Client standalone | NGO/Unity Transport, Multiplayer Tools/Simulator tại G-N; backend/DB tại G-D |
+| Online | Dedicated + nhiều Client standalone | FishNet 4.7.5 qua Tugboat UDP, ASP.NET Core 8 Minimal API và PostgreSQL 16 |
 | Team asset | Git LFS + `.meta`, Force Text, prefab theo phạm vi | Dùng UnityYAMLMerge đi kèm Editor khi phải resolve, rồi kiểm trong Unity; không coi binary là merge được |
 
 Máy khảo sát ngày 2026-11-05 đã có Unity Hub/6000.5.9f1, Unity CLI, Aseprite build local, Krita, FFmpeg và ImageMagick. Đây là inventory của một máy, không là bảo đảm cho cả team; [setup](setup.md) kiểm từng checkout. Giữ packages đã pin, kể cả nhóm AI/Visual Scripting/Collab hiện có; không gỡ hàng loạt trong task docs/tooling.
@@ -43,7 +43,7 @@ brief + reference đã duyệt → tự vẽ/sửa (AI hỗ trợ nếu cần) �
     → PNG được chọn → Unity import + .meta → prefab/definition → acceptance
 ```
 
-- Editable sources bắt đầu ở `art-source/<nhom>/<asset-id>/` khi task đầu tạo file. Riêng nhân vật, nguồn/script dùng chung tại `art/characters/player/source/`, số đo từng bộ tại `art/characters/player/<set>/source/`, nguồn đầu tại `art/characters/head-references/`, cạnh atlas/demo hiện hành theo [mục lục nhân vật](../../art/characters/README.md). Unity PNG ở `apps/client-unity/Assets/GameArt/<nhom>/`; chỉ import output được chọn, không import cả nguồn/reference. Không tạo cây thư mục rỗng để giả có content.
+- Editable sources bắt đầu ở `art-source/<nhom>/<asset-id>/` khi task đầu tạo file. Riêng nhân vật, nguồn/script dùng chung tại `art/characters/player/source/`, số đo từng bộ tại `art/characters/player/<set>/source/`, nguồn đầu tại `art/characters/head-references/`, cạnh atlas/demo hiện hành theo [mục lục nhân vật](../../art/characters/README.md). Unity PNG ở `apps/game-unity/Assets/GameArt/<nhom>/`; chỉ import output được chọn, không import cả nguồn/reference. Không tạo cây thư mục rỗng để giả có content.
 - **Quy tắc xem nhiều ảnh qua Contact Sheet:** Khi cần duyệt/chọn asset từ thư mục nhiều ảnh (như `research/SRC NSOACE FIX/Data/Img/` hay `art-source/`), không đọc lẻ từng file PNG. Luôn chạy script Python/PIL ghép ứng viên thành 1 hoặc ít ảnh contact-sheet lớn có nhãn tên file + kích thước ở thư mục scratch tạm rồi chỉ đọc các sheet tổng hợp đó.
 - **Ngoại lệ đã chốt 2026-11-30:** bộ NPC/item/skill/UI ngoài map đặt tại [art/non-map](../../art/non-map/README.md); master và prompt ở `source/`, bản cắt ở nhóm chức năng. Chủ dự án chọn dùng `art/` thay `art-source/` cho bộ này. Đây là trạng thái chọn artwork, chưa là Unity import/acceptance.
 - Một source master, một PNG được import cho mỗi output; sửa source rồi export đè đúng file. Giữ `.meta` khi rename/move; layout sheet đổi phải kiểm sprite refs. Không export thêm bản “runtime PNG” giống hệt.

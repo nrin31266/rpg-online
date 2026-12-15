@@ -37,7 +37,7 @@ G-L/G-N/G-D cần evidence đúng revision và môi trường. Không ký hoàn 
 | Story | Q1–Q12 có setup / objectives / turn-in; thiếu level không auto-chain; READY_TO_TURN_IN không auto trả; Q9 không chặn Q10; Q11 complete mới mở vùng; Q12 per character / Main Story Complete; vòng chơi tiếp tục |
 | RPG / art | Food / Potion / Death; túi / kho / shop; 6 ô / 18 dòng / 21 mẫu thường / phẩm chất / giới hạn I+4, II+6, III+8 / chuyển giao cùng bậc hoặc lên bậc kế; modular theo [canvas/PPU Art](../03-art/art-and-visual-production.md#art-integration) / 26 Logical Timeline Samples |
 | Online | N-player collections; P0 acceptance tối thiểu 2 concurrent players qua LAN; combat / MapExit/SpecialGate / chat / loot MapId validation; co-op; PvP cược 1v1, escrow trước trận, timeout 120 s hòa; Boss contribution 10% và shared pile 90 s |
-| Reliability | Login/character binding qua Spring Boot; PostgreSQL lưu tiến trình, recovery checkpoint và escrow/settlement receipt; reconnect ngắn resume phiên còn sống, phiên mới theo checkpoint policy gồm farm SafeAnchor/safe-map coordinate/pre-Arena; hai Client + Game Server + backend + database, demo fixtures và script/build/video fallback |
+| Reliability | Login/character binding qua ASP.NET Core 8; PostgreSQL lưu tiến trình, recovery checkpoint và escrow/settlement receipt; reconnect ngắn resume phiên còn sống, phiên mới theo checkpoint policy gồm farm SafeAnchor/safe-map coordinate/pre-Arena; hai Client + Game Server + backend + database, demo fixtures và script/build/video fallback |
 
 Mọi thay đổi tiến trình lưu ngay qua backend, **enhance fail cũng lưu chi phí**; checkpoint MapId/HP/MP theo chu kỳ và chuyển trạng thái quan trọng, không save từng hit hay toàn world. Persistence contract, demo fixtures và acceptance đầy đủ tại Technical.
 
@@ -64,11 +64,11 @@ Q2 cần kiểm tuyến đi lấy vật dụng trong game. Q6 phải hoàn thàn
 
 Packet action/status cũ không gắn vào respawn life, UI không nhân effect/result. Owner chết vẫn nhận current/max HP của focus từ hit của người khác. Collections/AI/crowd/loot xử lý N người, không fixed pair. Thử delay/loss, ghi latency/correction; thêm 3–4 Clients để tìm assumptions, chưa claim capacity. Sửa boundary/headless physics trước mở rộng content.
 
-**G-D — backend thật:** PostgreSQL + Spring Boot login/character/ticket + Dedicated + hai Clients. Kiểm ticket một lần, lease/duplicate connection, SafeAnchor/checkpoint/resume/map transition và một death với N recipients/claim idempotent. Q6 commit class/`ClassChosenLevel`/mentor binding chung; chọn Cung muộn rồi reload không giảm HP nền.
+**G-D — backend thật:** PostgreSQL + ASP.NET Core 8 login/character/ticket + Dedicated + hai Clients. Kiểm ticket một lần, lease/duplicate connection, SafeAnchor/checkpoint/resume/map transition và một death với N recipients/claim idempotent. Q6 commit class/`ClassChosenLevel`/mentor binding chung; chọn Cung muộn rồi reload không giảm HP nền.
 
 Retry/outage/crash trước–sau commit/ACK theo các mục liên quan; đo backend latency, sửa ticket/transaction/clock/checkpoint/headless physics trước integration done. MPPM phục vụ iterate; acceptance dùng standalone. G-N RAM pass không thay G-D.
 
-**Setup đích:** Docker PostgreSQL với volume test riêng → Spring migrations/admin-created accounts/characters → Dedicated build lấy backend URL/service credential từ environment/world config → hai Client builds login/chọn character riêng → logs cả bốn tiến trình. Restart server kiểm checkpoint MapId/HP/MP/SafeAnchor, Boss reset/loot receipts và PvP orphan refund100%; tắt Spring/DB để kiểm pause/retry.
+**Setup đích:** Docker PostgreSQL với volume test riêng → Backend API migrations/admin-created accounts/characters → Dedicated build lấy backend URL/service credential từ environment/world config → hai Client builds login/chọn character riêng → logs cả bốn tiến trình. Restart server kiểm checkpoint MapId/HP/MP/SafeAnchor, Boss reset/loot receipts và PvP orphan refund100%; tắt Backend API/DB để kiểm pause/retry.
 
 Không commit password thật hoặc service credential vào client.
 
@@ -125,9 +125,9 @@ Ghi state/IDs/revisions trước–sau/expected outcome; latency/correction kèm
 
 ## Chuẩn bị demo và nghiệm thu
 
-P0 cần ít nhất hai concurrent Unity Clients trên một Dedicated Game Server, Spring/PostgreSQL phục vụ cả hai. Fixtures không giới hạn registry/spawn. QA với 3–4+ players ghi machine/build/packages/CPU/frame time/bytes/messages/latency trước capacity claim; không cần Party/Channel.
+P0 cần ít nhất hai concurrent Unity Clients trên một Dedicated Game Server, Backend API/PostgreSQL phục vụ cả hai. Fixtures không giới hạn registry/spawn. QA với 3–4+ players ghi machine/build/packages/CPU/frame time/bytes/messages/latency trước capacity claim; không cần Party/Channel.
 
-EditMode kiểm EXP/points/evaluator/`ClassChosenLevel`, reward/quest result construction, PvP quota và checkpoint ordering. PlayMode kiểm nền đỡ nhiều actor, terrain/transition/camera/MapId/SafeAnchor, action timeline và pool reuse. Spring integration dùng PostgreSQL thật để kiểm ticket/lease/migrations/item/quest/death/claim/class/escrow, replay/outage/settlement/reconciler.
+EditMode kiểm EXP/points/evaluator/`ClassChosenLevel`, reward/quest result construction, PvP quota và checkpoint ordering. PlayMode kiểm nền đỡ nhiều actor, terrain/transition/camera/MapId/SafeAnchor, action timeline và pool reuse. Backend API integration dùng PostgreSQL thật để kiểm ticket/lease/migrations/item/quest/death/claim/class/escrow, replay/outage/settlement/reconciler.
 
 Escrow hai người cùng thành công hoặc cùng rollback.
 
@@ -161,7 +161,7 @@ DebugExpMultiplier mặc định1; ×10 chỉ opt-in dev có label, không pacin
 | Potion ordering | Realtime acceptance không đợi ACK; replay/crash/outage theo [POT-01](#potion-acceptance) | G-D/G-T: chưa chạy |
 | Art/UI/Dev Mode | Art import theo contract 26 Logical Timeline Samples/rig/pivot/phase/socket/flip/foreground/FX overlays, không Climb. Glyph semantic select/Execute/NPC focus/dead-target HP. Dev permission/test storage/labels/reset fresh/clear callbacks life cũ; release không dev, preset không thay fresh journey | Import audit, video tốc độ thường, build config và reset logs |
 
-Đóng gói hướng dẫn PostgreSQL → Spring → Dedicated → hai Clients, seed/reset test có chủ đích và video fallback. Build/packages/content revision, kết quả từng ca và vấn đề OPEN phải rõ. Video fallback không thay acceptance.
+Đóng gói hướng dẫn PostgreSQL → Backend API → Dedicated → hai Clients, seed/reset test có chủ đích và video fallback. Build/packages/content revision, kết quả từng ca và vấn đề OPEN phải rõ. Video fallback không thay acceptance.
 
 <a id="balance-baselines"></a>
 
@@ -321,7 +321,7 @@ Theo [Items](../01-design/items-and-economy.md#timed-fast-travel) và [World](..
 ### TECH-01 — SPIKE
 
 - **Điều cần đo hoặc làm:** Login → Character Select → one-time ticket → dedicated join; lease/duplicate session, internal service credential và backend outage
-- **Baseline hiện tại:** owner kỹ thuật tương ứng: Spring xác minh account/character; Game Server xác minh ticket, một writer/character
+- **Baseline hiện tại:** owner kỹ thuật tương ứng: Backend API xác minh account/character; Game Server xác minh ticket, một writer/character
 - **Điều kiện xem lại:** Spike hai Client + backend/DB thật, thử duplicate join, consumed ticket, timeout trước/sau commit và server crash
 
 ### INPUT-01 — LUẬT ĐÃ DUYỆT / FEEL CÒN MỞ
@@ -436,7 +436,7 @@ Các dòng đã có baseline không chặn việc bắt đầu code; ca PLAYTEST
 - Tám ảnh Unity render192×192: P00/P01 × kiếm/cung × trái/phải khớp từng pixel RGBA với composition từ atlas/metadata đã duyệt. Tilemap24×16 ô render1728×1152 khớp từng pixel RGB với crop nguồn Rừng trúc Utra.
 - 20 lần lấy mẫu clip tại0 /0,49 /0,5 /1,49 /1,5 giây kiểm đổi pose, đầu/carry hạ1px cùng phase, chân và root scale giữ nguyên. Một Animator/clip điều khiển các phần trên mỗi actor; kiểm bốn Animator tiến clock thực trong Play Mode, Console lúc kiểm có0 warning/error.
 - Raycast sàn tạiY≈2,25 và mặt cầuY8,25; xác nhận PlatformEffector2D bật one-way. Chưa có actor physics để kiểm nhảy/drop.
-- `python3 .agents/skills/unity-csharp-scripting/scripts/check_unity_project.py apps/client-unity`:0 errors/0 warnings trên126 file. `python3 tools/check_doc_links.py` không có link/anchor hỏng. `git diff --check` toàn working tree báo trailing whitespace trong `ProjectSettings.asset` từ thay đổi reload có trước task; chưa sửa phần đó.
+- `python3 .agents/skills/unity-csharp-scripting/scripts/check_unity_project.py apps/game-unity`:0 errors/0 warnings trên126 file. `python3 tools/check_doc_links.py` không có link/anchor hỏng. `git diff --check` toàn working tree báo trailing whitespace trong `ProjectSettings.asset` từ thay đổi reload có trước task; chưa sửa phần đó.
 
 Ảnh/report nằm ngoài Git tại `artifacts/character-bamboo/verification.json` và PNG cùng folder. Chưa kiểm movement/camera follow, action/quái/combat, các đầu/bộ thân khác, đổi Giáp hoặc online; độ đọc/tỷ lệ/cảm giác vẫn chờ người dùng tự kiểm. Task1 không có script gameplay mới để suy thành production base.
 
@@ -832,7 +832,7 @@ Giới hạn: fixture một player; chưa kiểm NSO client chạy thật, FPS/f
 
 ### Rà combat/DEV và checkpoint — 2026-11-13
 
-Môi trường Unity6000.5.9f1/Linux, MCP `client-unity@55e9c5b2`, base5949a96; nhánh `codex/majo-combat-review`. Checkpoint trước sửa gồm f2d175e (Võ Phục), d7eb394 (nguồn map/quái), 8e70849 (Unity probe), c5cf6cf (docs). Package/settings ngoài phạm vi giữ unstaged; index chỉ thêm Cinemachine3.1.7 và dependencies Splines2.9.0/Settings Manager2.1.1 cần cho camera.
+Môi trường Unity6000.5.9f1/Linux, MCP `game-unity@55e9c5b2`, base5949a96; nhánh `codex/majo-combat-review`. Checkpoint trước sửa gồm f2d175e (Võ Phục), d7eb394 (nguồn map/quái), 8e70849 (Unity probe), c5cf6cf (docs). Package/settings ngoài phạm vi giữ unstaged; index chỉ thêm Cinemachine3.1.7 và dependencies Splines2.9.0/Settings Manager2.1.1 cần cho camera.
 
 - Counterexample: player X65→65,6, bốn quái X63,05/64,15/65,85/66,95, không hit, bước20ms trong1s. Bản cũ đưa cả bốn sang63,65/64,75/66,45/67,55. Separation tính target lùi theo hàng xóm/player, không phải physics/body collision. Sau sửa chỉ giới hạn bước tiến:63,65/64,75/65,85/66,95; hai con bên phải không tự lùi. Recoil vẫn chỉ6/32u trên con trúng, giữ action/interval.
 - Red job `d85e940c8660444487e6e12661a54b02`:0/6, bắt lỗi contact ép tách, chain push và immortal thiếu damage timestamp. Sau sửa, class Combat job `ecfdb95862ce46449b2b1ae892bb2990`:40/40 PASS,30,476s. Bốn ca DEV kiểm cận/xa × trúng/né, thường→bất tử→thường, cùng seed/RNG, HP/text/Hit21/splash/cadence; có kiểm không đẩy neighbor không giao chiến, chồng anchor, crossing, recoil/Return.
@@ -850,7 +850,7 @@ Nhóm trưởng chọn giữ Linh Đạn bám target; đây là hướng phù h�
 
 ### Vách hai phía, bãi đạo tặc và lún nước — 2026-11-13
 
-Môi trường Unity6000.5.9f1/LinuxEditor, MCP `client-unity@55e9c5b2`, nhánh `codex/majo-combat-review`, code checkpoint `9635c37` trên base `a986a21`; các lượt dưới chạy trên working tree trước commit. Sau lượt85/85 chỉ thêm guard Editor yêu cầu một scene sạch khi author lại hai room, đã compile không error CS. Quyết định/bố trí hiện hành tại [mẫu gameplay chuẩn](gameplay-template.md), nguồn tại [source record](../../art-source/mobs/nso-probe/source.md). Đây là local probe, không thay trạng thái delivery production.
+Môi trường Unity6000.5.9f1/LinuxEditor, MCP `game-unity@55e9c5b2`, nhánh `codex/majo-combat-review`, code checkpoint `9635c37` trên base `a986a21`; các lượt dưới chạy trên working tree trước commit. Sau lượt85/85 chỉ thêm guard Editor yêu cầu một scene sạch khi author lại hai room, đã compile không error CS. Quyết định/bố trí hiện hành tại [mẫu gameplay chuẩn](gameplay-template.md), nguồn tại [source record](../../art-source/mobs/nso-probe/source.md). Đây là local probe, không thay trạng thái delivery production.
 
 - Reproduce bãi cũ: home(47;2,25), WalkX45,5–48,35 cắt vách `Left_63_3` tạiX47,25. Player46,3, quái47,18 bị đánh: tới0,08s quái vượt vách tới47,36749; tới0,98s Return về47 và hồi694→704. Sửa sweep terrain/support chung cho patrol/chase/recoil/Return, giữ vách đúng cờ nguồn, bỏ bãi cũ. Kiếm player trước đó thiếu sight; thêm kiểm start/approach/resolve theo chốt chặn hai phía.
 - Prefab222 thiếu cả15 body/15 target-FX và combatDefinition; các instance thêm sau dùng pose đầy đủ nên lửa ở caster, thiếu splash/impact. Sửa prefab178/222 và scene bindings, giữ nguyên PNG. FX mục tiêu tiếp tục theo actor qua Recovery mà không resolve lại; reset hủy cả Attack/Recovery.
@@ -868,7 +868,7 @@ Tự test: Play → F1 → Map/collider/điểm test → bốn checkpoint **Đ�
 
 ### Đáy nước thật, AI áp sát, DEV tabs và Linh Đạn nguồn — 2026-11-13
 
-Unity6000.5.9f1/LinuxEditor, MCP `client-unity@55e9c5b2`, nhánh `codex/majo-combat-review`, base `361b3ac`, code checkpoint `f47e16e`; chạy trên working tree trước commit (sau test chỉ dọn whitespace). [Mẫu gameplay chuẩn](gameplay-template.md), [nguồn đối chiếu](../../art-source/mobs/nso-probe/source.md). Record này thay hành vi lún hình/75%/hồiHP về home/flight cố định của lượt trước; không sửa kết quả lịch sử85/85.
+Unity6000.5.9f1/LinuxEditor, MCP `game-unity@55e9c5b2`, nhánh `codex/majo-combat-review`, base `361b3ac`, code checkpoint `f47e16e`; chạy trên working tree trước commit (sau test chỉ dọn whitespace). [Mẫu gameplay chuẩn](gameplay-template.md), [nguồn đối chiếu](../../art-source/mobs/nso-probe/source.md). Record này thay hành vi lún hình/75%/hồiHP về home/flight cố định của lượt trước; không sửa kết quả lịch sử85/85.
 
 - Thêm ca physical water cả Trúc/Majo: idle rơi qua plane xuống đáy, đi dưới giữ độ chìm/slowdown, chạy mặt nước không rơi tới lúc dừng, nhảy lên khôi phục collision, reset; camera long-fall vẫn theo trước khi chạm đáy. Kiểm default6,75u/s =4,5×1,5, không đổi thông số nhảy.
 - Quái không auto-heal ở Return/home hoặc sau60s idle; chỉ respawn/DEV reset đầy HP. Cùng ground session ưu tiên melee khi có đường, rear bị staging chặn vẫn ranged. Đạo tặc sàn treo giữ nền qua patrol/recoil/chase/Return/death/respawn;4pockets Trúc vẫn có support/LoS guard. Đóng góp cả đời là contract đã duyệt, chưa có multiplayer ledger trong fixture.

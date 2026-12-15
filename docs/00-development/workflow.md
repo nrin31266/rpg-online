@@ -63,7 +63,7 @@ Kiểm nền repo từ root:
 ```sh
 python tools/check_doc_links.py
 python -m unittest discover -s tools/tests -v
-python .agents/skills/unity-csharp-scripting/scripts/check_unity_project.py apps/client-unity
+python .agents/skills/unity-csharp-scripting/scripts/check_unity_project.py apps/game-unity
 git diff --check
 ```
 
@@ -72,7 +72,7 @@ Pre-commit kiểm nội dung staged; CI kiểm tracked blobs bằng `python .git
 Với Editor đã đóng, có thể kiểm import/compile bằng batch mode; thay đường dẫn Editor theo máy:
 
 ```sh
-"/path/to/Unity" -batchmode -nographics -quit -projectPath "$PWD/apps/client-unity" -logFile "$PWD/artifacts/unity-import.log"
+"/path/to/Unity" -batchmode -nographics -quit -projectPath "$PWD/apps/game-unity" -logFile "$PWD/artifacts/unity-import.log"
 ```
 
 Windows PowerShell dùng `& "C:\path\Unity.exe"` và đường dẫn tuyệt đối tương ứng. Tạo `artifacts/` trước. Không mở batch cùng project đang mở; dùng process/instance hiện có qua tool hỗ trợ hoặc đợi người giữ Editor đóng an toàn. Exit 0/import sạch chỉ chứng minh nền compile được. Scene template chưa có gameplay tests nên không báo “gameplay tests pass”.

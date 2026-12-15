@@ -1,12 +1,12 @@
 # Huyền Lộ — Online & Persistence
 
-**Reading guide:** [authority](#network-authority) → [sessions and recovery](#profile-authority) → [persistence](#persistence) → [Potion durability](#potion-durability) → [personal quest recovery](#personal-quest-recovery). All backend/schema work remains a target until the relevant integration gates pass.
+**Reading guide:** [authority](#network-authority) → [sessions and recovery](#profile-authority) → [persistence](#persistence) → [Potion durability](#potion-durability) → [personal quest recovery](#personal-quest-recovery). Integration gates apply separately to each workflow.
 
 BASELINE/TUNABLE values require validation. **Realtime Potion use never waits for DB ACK.** Other durable operations use transactions/receipts. Exact Potion handoff/crash recovery remains OPEN and blocks G-D/G-T until its invariants are proven; a RAM queue is not crash-safe.
 
 ## Ownership
 
-This document owns auth/tickets/leases, reconnect, checkpoints, transaction receipts, Potion durability, escrow and crash/outage handling. [Design owners](../README.md) govern gameplay; [Playtest](../04-production/playtest-and-balance.md) owns evidence and [Roadmap](../04-production/roadmap.md) / [Online Backlog](../04-production/online-handoff-and-backlog.md) own delivery order. Stack locked for Online MVP: Unity `6000.5.9f1` Dedicated Server + FishNet `4.7.5` + ASP.NET Core 8 Minimal API + PostgreSQL 16 (production online code is staged in `ONL-01..10` and not yet merged on `main`).
+This document owns auth/tickets/leases, reconnect, checkpoints, transaction receipts, Potion durability, escrow and crash/outage handling. [Design owners](../README.md) govern gameplay; [Playtest](../04-production/playtest-and-balance.md) owns evidence and [Roadmap](../04-production/roadmap.md) / [Online Backlog](../04-production/online-handoff-and-backlog.md) own delivery order. Stack locked for Online MVP: Unity `6000.5.9f1` Dedicated Server + FishNet `4.7.5` over Tugboat UDP + ASP.NET Core 8 Minimal API + PostgreSQL 16. See [implementation status](../04-production/online-handoff-and-backlog.md#online-progress) for the current scope. V001 establishes the persistence schema. V002 adds combat death receipts on the ONL-05 branch.
 
 <a id="network-authority"></a>
 

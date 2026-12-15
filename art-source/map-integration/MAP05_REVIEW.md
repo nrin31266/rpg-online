@@ -143,7 +143,7 @@ lại; không tính0 test như PASS. Các kiểm tra repository cuối và trạ
 
 Kiểm tra repository đã chạy: `tools/check_doc_links.py` (763 link),
 `python -m unittest discover -s tools/tests -v` (7/7),
-`.agents/skills/unity-csharp-scripting/scripts/check_unity_project.py apps/client-unity`
+`.agents/skills/unity-csharp-scripting/scripts/check_unity_project.py apps/game-unity`
 (3227 file,0 lỗi/0 warning), `.githooks/check_staged_files.py --all` và bản không
 tham số, `git lfs fsck`, `git diff --check`, `git diff --cached --check`.
 Các lệnh Python đều dùng `artifacts/macos-dev/python`. Rà riêng372 file mới:

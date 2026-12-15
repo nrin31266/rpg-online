@@ -1286,7 +1286,7 @@ Taxonomy route về sections sẵn có, không bắt một asset một file đ�
 
 ### File lifecycle và pose/socket data
 
-**Đường đi asset:** editable source theo [pipeline và preview](../00-development/tooling-and-assets.md#duong-di-asset), gồm ngoại lệ nhân vật gộp tại `art/characters/` → PNG được chọn tại `apps/client-unity/Assets/GameArt/` → Unity import tạo sprite refs + `.meta` → definition/prefab theo gate. Pipeline sở hữu thao tác và provenance. PNG export chính là imported asset, không thêm bản PNG “runtime”; Library cache không version.
+**Đường đi asset:** editable source theo [pipeline và preview](../00-development/tooling-and-assets.md#duong-di-asset), gồm ngoại lệ nhân vật gộp tại `art/characters/` → PNG được chọn tại `apps/game-unity/Assets/GameArt/` → Unity import tạo sprite refs + `.meta` → definition/prefab theo gate. Pipeline sở hữu thao tác và provenance. PNG export chính là imported asset, không thêm bản PNG “runtime”; Library cache không version.
 
 Đợt setup chưa tạo asset/preview scene mới; import pass không chứng minh art hoặc gameplay acceptance.
 

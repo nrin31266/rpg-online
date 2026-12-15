@@ -8,7 +8,7 @@
 
 **Reading guide:** [architecture](#runtime) → [maps](#map-authoring-pipeline) → [input and focus](#active-focus) → [combat timelines](#death-loot-spawning-and-action-timelines) → [art integration](#art-contract). Read the design owner for player-facing rules; use this document for data flow, validation and execution order.
 
-BASELINE/TUNABLE values require runtime validation. These are implementation contracts; production gameplay is not implemented yet.
+BASELINE/TUNABLE values require runtime validation. These are implementation contracts; see [implementation status](../04-production/online-handoff-and-backlog.md#online-progress) for the delivered subset.
 
 ## Ownership and navigation
 
@@ -20,26 +20,38 @@ This document owns authority/dependencies, Local → Dedicated, clocks, input, c
 
 ## Runtime architecture
 
-P0 has **one headless Unity Dedicated Game Server**, **one Spring Boot backend**, **one PostgreSQL** and N Unity 2D Clients. Two Clients are the minimum acceptance setup, not `MaxPlayers = 2`. No player-host, Party service, shard, cloud orchestration or Java combat engine.
+P0 has **one headless Unity Dedicated Game Server**, **one ASP.NET Core 8 Minimal API**, **one PostgreSQL 16 database** and N Unity 2D Clients. Two Clients are the minimum acceptance setup, not `MaxPlayers = 2`. No player-host, Party service, shard, cloud orchestration or backend combat engine.
 
 | Component | Owns | Does not own |
 | --- | --- | --- |
 | Unity Client | Input, camera, UI, animation, VFX, audio, interpolation; backend login/character list/ticket requests; gameplay intents to Game Server | Damage, target HP, EXP/Gold, loot, quest/enhance/Boss/PvP results; client character state is untrusted |
 | Unity Dedicated Game Server | Physics2D, movement/map validation, action timelines, combat/status, session HP/MP, mobs/Boss/PvP, contribution/threat, gameplay rolls/results; character-bound intent validation | Accounts/passwords, SQL or long-term saves |
-| Spring Boot | Admin-created accounts, login, character list, session/ticket, character aggregate; durable/idempotent progression, inventory, quest, loot, Gold and Journey transactions | Physics/combat ticks, AI, targeting or rerolling gameplay results |
+| ASP.NET Core 8 API | Registration, seeded accounts, login, character list, session/ticket, character aggregate; durable/idempotent progression, inventory, quest, loot, Gold and Journey transactions | Physics/combat ticks, AI, targeting or rerolling gameplay results |
 | PostgreSQL | Accounts/password hashes, progression, recovery checkpoints, PvP escrow/settlement receipts and active ground loot | Static ScriptableObject definitions, projectiles/AI/threat or exact live combat state |
 
-**Connections:** Client ↔ Spring for login/character selection/game ticket; Client ↔ Game Server over NGO + Unity Transport; Game Server ↔ Spring over credentialed internal HTTP; Spring ↔ PostgreSQL. Clients cannot award rewards or complete quests through backend calls. The backend is outside the per-frame/per-hit path. Durable changes are reported successful only after commit.
+**Connections:** Client ↔ Backend API for login/character selection/game ticket; Client ↔ Game Server over FishNet 4.7.5 with Tugboat UDP; Game Server ↔ Backend API over credentialed internal HTTP; Backend API ↔ PostgreSQL. Clients cannot award rewards or complete quests through backend calls. The backend is outside the per-frame/per-hit path. Durable changes are reported successful only after commit.
 
-**One rules source:** Skill/Mob/Item/Quest/Map ScriptableObject definitions have stable IDs and a shared build revision. Clients receive display data. Spring retains identifiers, definition revision and minimal data/transaction constraints; it does not duplicate damage/drop/enhance rules. Spring does calculate PvP escrow/payout/fee/refund according to the design owner.
+**One rules source:** Skill/Mob/Item/Quest/Map ScriptableObject definitions have stable IDs and a shared build revision. Clients receive display data. Backend API retains identifiers, definition revision and minimal data/transaction constraints; it does not duplicate damage/drop/enhance rules. Backend API does calculate PvP escrow/payout/fee/refund according to the design owner.
 
 Game Server computes results from definitions. Backend commands require service credentials, valid sessions/IDs, expected character revision, idempotency key and a valid atomic transaction shape. Reject joins/mutations on mismatched definition revisions until synchronized. PostgreSQL migrations own schema; JSON is for config/fixtures/dev import-export, never save authority.
 
-Physics **50 Hz**, network **20 Hz**, render **60 FPS** are BASELINE/TUNABLE, not throughput claims. RPC handlers validate sender/binding then call domain functions. No custom transport adapter, DI/service bus or distributed messaging. Admission capacity is configurable and separate from gameplay; characterId/playerId collections support N players. PvP MatchId has exactly two participants because it is 1v1.
+The current Dedicated simulation ticks at **50 Hz**. Player motor snapshots are sent every second tick (**25 Hz**). The **20 Hz** network and **60 FPS** render targets below remain tunable. FishNet message handlers validate sender/binding then call domain functions. No custom transport adapter, DI/service bus or distributed messaging. Admission capacity is configurable and separate from gameplay; characterId/playerId collections support N players. PvP MatchId has exactly two participants because it is 1v1.
 
-Client/Dedicated share gameplay assemblies/definitions; build boundaries strip camera/UI/audio from headless Server. In `apps/client-unity/Assets/Gameplay/`, `Runtime/Domain/HuyenLo.Gameplay.Domain.asmdef` isolates pure C# rules and deterministic `IRandomSource` state (`ProgressionCurve`, `BossPhaseRules`, `GroundLootDomain`, `QuestCatalog`, `QuestStateMachine`, `WorldInteractableRegistry`) with zero `UnityEngine.UI`, `InputSystem`, `Cinemachine`, `TMPro`, or `Physics2D` references so Client and Dedicated Server share one pure domain core.
+Client/Dedicated share gameplay assemblies/definitions; build boundaries strip camera/UI/audio from headless Server. In `apps/game-unity/Assets/Gameplay/`, `Runtime/Domain/HuyenLo.Gameplay.Domain.asmdef` isolates pure C# rules and deterministic `IRandomSource` state (`ProgressionCurve`, `BossPhaseRules`, `GroundLootDomain`, `QuestCatalog`, `QuestStateMachine`, `WorldInteractableRegistry`) with zero `UnityEngine.UI`, `InputSystem`, `Cinemachine`, `TMPro`, or `Physics2D` references so Client and Dedicated Server share one pure domain core.
 
-**Tooling:** ProjectVersion/manifest/lock pin the installed Editor/packages. Client uses Input System; NGO + Unity Transport are TARGET and not installed yet. Multiplayer Tools/Network Simulator and Unity Test Framework serve dev/QA; ObjectPool is presentation-only; Cinemachine 3 is the Client camera direction. Multiplayer Play Mode is optional on supported platforms and does not replace standalone acceptance.
+### Runtime dependencies
+
+Under `Assets/Gameplay/Runtime`, `HuyenLo.Gameplay` references Domain and owns the offline session, UI and `Online/` interfaces, HTTP client and configuration. Neither assembly references FishNet. `HuyenLo.Gameplay.Network` depends on both and FishNet. Preserve this direction when adding a feature.
+
+| Folder inside Network | Responsibility |
+| --- | --- |
+| `Client/` | Bridge implementation, prediction, remote avatars and combat HUD |
+| `Server/` | Authentication, input queue, zone simulation, combat and internal API calls |
+| `Shared/` | Network bootstrap, zone component, message types and public profile projection |
+
+Folders group responsibilities within the existing assembly. Build defines control compilation. Client starts in CombatArena. Dedicated starts in DedicatedServer and loads the exported zones. See [build steps](../00-development/setup.md#unity-build).
+
+**Tooling:** ProjectVersion/manifest/lock pin the installed Editor/packages. Client uses Input System; FishNet 4.7.5 uses Tugboat UDP. The standalone probes exercise real clients with configurable delay and packet loss. Unity Test Framework covers Editor and Play Mode tests. ObjectPool is presentation-only; Cinemachine 3 is the Client camera direction. Multiplayer Play Mode is optional on supported platforms and does not replace standalone acceptance.
 
 See [tooling](../00-development/tooling-and-assets.md#bo-cong-cu). Add no DOTS/ECS, Addressables, Relay, prediction/rollback or cloud framework without a demonstrated slice need.
 
@@ -66,7 +78,7 @@ A resolver consumes state/definitions/clock; calculating damage does not require
 | Intent reception | In-process session with explicit fixture actor binding | Validated sender/character/session RPC into the same domain path; N-player collections |
 | Simulation | Local Session ticks physics/AI/timelines and mutates state | Headless Dedicated ticks; Client reads/interpolates, without a second authority |
 | Definitions/results | Stable IDs/revision; stat/quest/loot resolver; action/life IDs | Same semantics; serialization is an adapter, not another formula implementation |
-| Progression commit | RAM adapter with receipts/revisions and injected pending/reject/retry; lost on exit | Spring/PostgreSQL; durable ACK required before persistent success |
+| Progression commit | RAM adapter with receipts/revisions and injected pending/reject/retry; lost on exit | Backend API/PostgreSQL; durable ACK required before persistent success |
 | Admission/recovery | Explicit dev profile/reset; does not prove login/save/reconnect | Login/Select/ticket/lease/checkpoint/escrow and outage handling |
 
 Use [UI](#ui-notes), [shared item controllers](#shared-item-ui) and [NPC/class admission](../01-design/quests-and-narrative.md#npc-service-review) for their contracts.
@@ -103,16 +115,16 @@ Proposed boundaries below are not existing classes. Reuse validation/transaction
 | Server Equipment | Equip/unequip/stat evaluator | Slot/instance state; bag/class/level → equip/bag delta | No art pose/DB formulas; capacity/off-class rejects; atomic swap receipt |
 | Server Loot eligibility | Recipient/window predicates | Life ledger, level-at-death/source → immutable eligibility snapshot | No visibility/last-hit shortcuts; validate identity/special predicate/life; once per death |
 | Server Ground loot | Valid position/lifetime/representation | Regular pile/deadline or personal right; map/surfaces/entitlement → generation/position/retire | No trusted Client raycast; TTL/unreachable/stale handling; one active rep per personal right |
-| Server Personal quest entitlement | Bounded right/payload; durable via Spring | Pending/Claimed/Consumed/epoch/receipt; active group/source/outcome → delta | Separate regular ownership/expiry; recover rollback/restart; dedup death/recipient/objective/epoch or staged grant, including failures |
+| Server Personal quest entitlement | Bounded right/payload; durable via Backend API | Pending/Claimed/Consumed/epoch/receipt; active group/source/outcome → delta | Separate regular ownership/expiry; recover rollback/restart; dedup death/recipient/objective/epoch or staged grant, including failures |
 | Server Pickup validation | Alive/map/range/ACL/capacity | Claim receipt; ground/right/bag/revision → add+claim delta | No Client-claimed state; race/full-bag/stale handling; add+claim atomic |
 | Server Quest progress | History and possession-derived evaluator | Per-Quest state/RNG/tutorial ordinal/receipts/placed flags; definitions/committed inventory/events → Ready/progress | No second collection counter; wrong group/missing item rejects; event ID/source epoch dedup |
 | Server Shop transaction | Catalog/price/quantity/Gold plan | Gold/bag/receipts; catalog/NPC/bag → purchase/sale delta | No Client price/quest-grant engine; overflow/vendor/timeout handling; immutable command payload |
 | Server NPC interaction | Context/admission/NPC handler | Q6 Talk/class/mentor receipts; NPC/quest/class → Talk/choice/result | No animation/ambient grants; range/off-class checks; Talk gate/class receipt |
 | Server MP Potion onboarding | Arm at Q6 admission; hint/Complete from accepted MP use | Armed/Completed + consume receipt; class/MP/result → onboarding delta | Independent of active quest/Q6 turn-in; reject/full MP/stale/replay safe; arm with admission, Complete with consume, no regrant |
-| Server Combat/mob credit | HpLost/active ledger/death snapshot | Realtime mob identity/variant/life/contribution/active quest → immutable death result | Durable reward/progress receipts; no Spring damage engine/VFX; terminal-pending/stale life safe; death/recipient dedup |
-| Spring Durable profile | Committed aggregate/durable authority | Profile/bag/quest/class/checkpoint; auth/DB/definitions → validated delta | No physics/targets/RNG reroll; revision/lease/credential checks; receipt lookup before revision |
-| Spring Transaction/revision | Atomic shared-result commit | Receipts/revisions/claims; immutable plan/current rows → related rows | Buy/Sell/claim/turn-in/N-recipient death reuse; no trusted Client result; rollback/unknown commit; unique ID/payload and stable lock order |
-| Spring Recovery/lease | Restore/one writer/fencing | Lease/generation/receipt/checkpoint → ticket/lease/reconcile | Rejoin/restart/escrow; no Client RAM save; duplicate/outage handling; one-time tickets and reject old writers |
+| Server Combat/mob credit | HpLost/active ledger/death snapshot | Realtime mob identity/variant/life/contribution/active quest → immutable death result | Durable reward/progress receipts; no Backend API damage engine/VFX; terminal-pending/stale life safe; death/recipient dedup |
+| Backend API Durable profile | Committed aggregate/durable authority | Profile/bag/quest/class/checkpoint; auth/DB/definitions → validated delta | No physics/targets/RNG reroll; revision/lease/credential checks; receipt lookup before revision |
+| Backend API Transaction/revision | Atomic shared-result commit | Receipts/revisions/claims; immutable plan/current rows → related rows | Buy/Sell/claim/turn-in/N-recipient death reuse; no trusted Client result; rollback/unknown commit; unique ID/payload and stable lock order |
+| Backend API Recovery/lease | Restore/one writer/fencing | Lease/generation/receipt/checkpoint → ticket/lease/reconcile | Rejoin/restart/escrow; no Client RAM save; duplicate/outage handling; one-time tickets and reject old writers |
 | PostgreSQL | Durable ACID storage/constraints | Backend transactions → committed rows/indexes/constraints | No Unity tick/UI; startup/migration failures; unique IDs and atomic constraints |
 
 Reuse inventory planners, item-policy validators, commit seam, UI widgets/formatters and valid-ground resolution. Keep Buy/Sell/Equip/Storage/Pickup/TurnIn handlers separate because admission/atomic deltas differ. Regular piles and personal rights have different ownership, expiry and recovery even when sharing visual widgets. Collection reads Inventory; action receipts retain history without an item-counter event bus.
@@ -171,7 +183,7 @@ Each `MapRoot` prefab/GameObject contains logical-map Tilemaps, structural visua
 
 <a id="bamboo-nso-reference-collision"></a>
 
-**Promoted Production Gameplay Template (`Assets/Gameplay/`):** the former Bamboo/Arena prototype has been promoted into `apps/client-unity/Assets/Gameplay/` (`HuyenLo.Gameplay.Domain` + `HuyenLo.Gameplay` + `HuyenLo.Gameplay.Domain.Tests` EditMode + `HuyenLo.Gameplay.Tests` PlayMode) with [CombatArena.unity](../../apps/client-unity/Assets/Gameplay/Scenes/CombatArena.unity) as the sole active scene template; see [Gameplay Template](../04-production/gameplay-template.md) and [verification history](../04-production/playtest-and-balance.md).
+**Promoted Production Gameplay Template (`Assets/Gameplay/`):** the former Bamboo/Arena prototype has been promoted into `apps/game-unity/Assets/Gameplay/` (`HuyenLo.Gameplay.Domain` + `HuyenLo.Gameplay` + `HuyenLo.Gameplay.Domain.Tests` EditMode + `HuyenLo.Gameplay.Tests` PlayMode) with [CombatArena.unity](../../apps/game-unity/Assets/Gameplay/Scenes/CombatArena.unity) as the sole active scene template; see [Gameplay Template](../04-production/gameplay-template.md) and [verification history](../04-production/playtest-and-balance.md).
 
 **4-Layer Template Architecture (`Assets/Gameplay/`):**
 - **`Runtime/Domain/` (`HuyenLo.Gameplay.Domain.asmdef`):** pure C# rules and state (`IRandomSource`, `ProgressionCurve` Lv 1–20 / `53,100` EXP / Lv 5 reset / manual learning, `BossPhaseRules` `BossEncounterState`, `GroundLootDomain` `GroundLootContainer` / `GroundLootTable`, `QuestDomain` / `QuestCatalog` / `QuestStateMachine` Q1–Q12, `WorldInteractableDomain` `WorldInteractableRegistry`) with zero UI/Input/Cinemachine/Physics2D dependencies.
@@ -194,7 +206,7 @@ BossCombatArea is a Cổ Ấn Cấm Địa region, not a separate scene/root/por
 
 **Camera:** follow only the owner character. While dead, follow its authority death anchor, not pop/fall VisualRoot offsets. On transition update the root confiner and snap/cancel offset damping; invalidate caches after shape/lens changes. Do not follow a remote player.
 
-The shared [BambooProbeCamera](../../apps/client-unity/Assets/Gameplay/Runtime/Movement/BambooProbeCamera.cs) uses a world-unit horizontal dead zone and bounded look-ahead. Direction confirmation samples consecutive physics ticks; horizontal offset smoothing and composer settings update in LateUpdate before the Cinemachine Brain, which remains the sole output-transform writer. Idle relaxes the directional offset to neutral. Teleport/respawn cuts clear confirmation, smoothing velocity and shake; confiner and zoom ownership stay unchanged. Inspector values remain **TUNABLE**; the current Map01 profile was user-reviewed in CombatArena (see the [integration checkpoint](../../art-source/map-integration/README.md)). These are not new locked movement rules. Rigidbody interpolation, input and authority positions are not changed for camera smoothing.
+The shared [BambooProbeCamera](../../apps/game-unity/Assets/Gameplay/Runtime/Movement/BambooProbeCamera.cs) uses a world-unit horizontal dead zone and bounded look-ahead. Direction confirmation samples consecutive physics ticks; horizontal offset smoothing and composer settings update in LateUpdate before the Cinemachine Brain, which remains the sole output-transform writer. Idle relaxes the directional offset to neutral. Teleport/respawn cuts clear confirmation, smoothing velocity and shake; confiner and zoom ownership stay unchanged. Inspector values remain **TUNABLE**; the current Map01 profile was user-reviewed in CombatArena (see the [integration checkpoint](../../art-source/map-integration/README.md)). These are not new locked movement rules. Rigidbody interpolation, input and authority positions are not changed for camera smoothing.
 
 **Authoring gate:** first validate one representative farm room. Preserve quest anchors `DS2`, `DS3–DS6`, `TA4`, `TA6`, `XN1–XN6`, `HT4–HT5`, `HT_BossLandmark`, stable authored IDs such as `TA5`/`BV1–BV5`, SafeAnchors, a **6–8 u** safe entry strip, village retreat routes and reachable loot.
 

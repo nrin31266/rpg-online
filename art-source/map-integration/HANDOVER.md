@@ -40,7 +40,7 @@ git lfs fsck
 
 Với repository có sẵn, kiểm working tree trước, `git fetch origin`, rồi `git switch Son-world-maps` nếu local branch đã có; nếu chưa có thì `git switch --track origin/Son-world-maps`. Không reset/overwrite công việc khác hoặc tự merge nhánh gameplay.
 
-Unity Hub mở **`apps/client-unity`**, Editor **6000.5.9f1** theo ProjectVersion; giữ manifest/lockfile pin, Force Text và Visible Meta Files. Cài Editor đúng OS/architecture và build support phù hợp nhu cầu của người nhận; Windows/Ubuntu không cần macOS. Đợi import/compile, kiểm Console và mở `Assets/Gameplay/Scenes/CombatArena.unity`. Không xóa NSO assets còn được gameplay dùng. Play không Pause, click Game View để input có focus; không sửa input vì mất focus.
+Unity Hub mở **`apps/game-unity`**, Editor **6000.5.9f1** theo ProjectVersion; giữ manifest/lockfile pin, Force Text và Visible Meta Files. Cài Editor đúng OS/architecture và build support phù hợp nhu cầu của người nhận; Windows/Ubuntu không cần macOS. Đợi import/compile, kiểm Console và mở `Assets/Gameplay/Scenes/CombatArena.unity`. Không xóa NSO assets còn được gameplay dùng. Play không Pause, click Game View để input có focus; không sửa input vì mất focus.
 
 Trên nhánh bàn giao, năm font SDF và lockfile dirty riêng của máy kiểm thử **không nằm trong checkpoint**. Người nhận dùng bản tracked; cache/Library tự sinh theo máy. Không copy Library/cache/venv hoặc khôi phục font từ máy người khác. Nếu TMP tạo diff tự động, so sánh bytes và phân loại trước khi stage. Một clean snapshot source/LFS đã verify được; hosted CI không chứng minh GUI/font cache trên từng máy.
 
@@ -53,7 +53,7 @@ Repository checks chạy Python3.12 (lệnh `python` cần trỏ Python3), Git/G
 ```sh
 python tools/check_doc_links.py
 python -m unittest discover -s tools/tests -v
-python .agents/skills/unity-csharp-scripting/scripts/check_unity_project.py apps/client-unity
+python .agents/skills/unity-csharp-scripting/scripts/check_unity_project.py apps/game-unity
 python .githooks/check_staged_files.py --all
 git diff --check
 git lfs fsck

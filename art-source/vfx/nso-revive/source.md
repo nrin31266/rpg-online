@@ -15,5 +15,5 @@
 | `research/SRC NSOACE FIX/Data/Img/Small/3/Small1017.png` | `24×54` | `791f8103be281196b2a227329bb2be88f7e22b7fa4b473be4feb6588776576b2` |
 | `research/SRC NSOACE FIX/Data/Img/Small/3/Small1018.png` | `24×78` | `f17467b91135406d3b10077eb95a3d08593aeba96c483b0580fbcfd2d96973b` |
 | `research/SRC NSOACE FIX/Data/Img/Small/3/Small1019.png` | `21×90` | `50173b4b6ae343fa78f6687a21dce94ad4e17f8c19e4074e2e12a1c26ff1f2fd` |
-| `apps/client-unity/Assets/GameArt/VFX/Revive/nso-revive-ring.png` | `768×48` (8 ô `96×48`) | `5d7a5fab42faeb70145af473a92a2b867963ecae0d5cac19d2660257e319c03b` |
-| `apps/client-unity/Assets/GameArt/VFX/Revive/nso-revive-sparkles.png` | `144×90` (6 ô `24×90`) | `e52fb4cd4d60e82539e57a1dd34b0780be115ee1312ae2e8058fcb7f78bb2768` |
+| `apps/game-unity/Assets/GameArt/VFX/Revive/nso-revive-ring.png` | `768×48` (8 ô `96×48`) | `5d7a5fab42faeb70145af473a92a2b867963ecae0d5cac19d2660257e319c03b` |
+| `apps/game-unity/Assets/GameArt/VFX/Revive/nso-revive-sparkles.png` | `144×90` (6 ô `24×90`) | `e52fb4cd4d60e82539e57a1dd34b0780be115ee1312ae2e8058fcb7f78bb2768` |
