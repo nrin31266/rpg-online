@@ -60,7 +60,7 @@ class Player:
         tmp.write_text(action)
         tmp.replace(self.control)
 
-    async def start(self):
+    async def start(self, initial_zone="mock_vankhe"):
         transport, _ = await asyncio.get_running_loop().create_datagram_endpoint(
             lambda: self.link, local_addr=("127.0.0.1", 0))
         env = dict(os.environ, HL_USER=self.account["username"], HL_PASS=self.account["password"],
@@ -72,7 +72,7 @@ class Player:
             "-screen-fullscreen", "0", "-logFile", str(self.log),
             *(["-batchmode", "-nographics"] if self.args.headless else [])
         ], env=env, stdout=subprocess.DEVNULL)
-        await self.expect("LOCAL zone=mock_vankhe", 90)
+        await self.expect(f"LOCAL zone={initial_zone}", 90)
         print("ENTER", self.name, self.cid, self.proc.pid, flush=True)
 
     def read(self):

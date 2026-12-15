@@ -28,8 +28,13 @@ namespace HuyenLo.Gameplay.Domain
         public bool MpPotionTutorialCompleted { get; private set; }
         public int Q11PlacedSealsMask { get; private set; }
 
-        public QuestStateMachine()
+        readonly bool onlineP0;
+
+        public QuestStateMachine() : this(false) { }
+
+        public QuestStateMachine(bool onlineP0)
         {
+            this.onlineP0 = onlineP0;
             for (int i = 0; i < QuestCatalog.All.Length; i++)
             {
                 states[QuestCatalog.All[i].id] = new RuntimeProgress
@@ -39,6 +44,16 @@ namespace HuyenLo.Gameplay.Domain
                     stepProgress = 0
                 };
             }
+        }
+
+        // Rebuild the state used for availability and turn-in from committed rows only.
+        public void RestoreOnline(string id, QuestState state, int group, int count)
+        {
+            if (!onlineP0 || !states.TryGetValue(id, out var entry)) throw new ArgumentException(nameof(id));
+            entry.state = state;
+            entry.stepIndex = group;
+            entry.stepProgress = count;
+            if (id == "Q9") Q9OptionalStarted = true;
         }
 
         public void SetSelectedClass(int playerClass)
@@ -565,6 +580,8 @@ namespace HuyenLo.Gameplay.Domain
 
         private bool ArePrerequisitesMet(QuestDefinition def)
         {
+            if (onlineP0 && def.id == "Q11") return false;
+            if (onlineP0 && def.id == "Q12") return IsQuestCompleted("Q10");
             if (def.prerequisiteQuestIds == null)
                 return true;
 

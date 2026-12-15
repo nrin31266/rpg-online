@@ -55,9 +55,18 @@ namespace HuyenLo.Probes.Network
             return items.ToArray();
         }
 
+        public bool Give(string id, int count = 1, ItemBinding binding = ItemBinding.None)
+        {
+            var def = catalog.Get(id);
+            return def != null && bag.TryAdd(def, count, out _, def.defaultRarity, 0, binding);
+        }
+
+        public bool Take(long id) => bag.TryRemoveByInstanceId(id, 1, out _);
+        public bool Consume(string id, int count) => bag.TryRemoveTemplateQuantity(id, count);
+
         bool Stackable(string id) => catalog.Get(id)?.stackable == true;
 
-        public string Apply(EconomyActionIntent op)
+        public string Apply(EconomyActionIntent op, bool sellSample = false)
         {
             var npc = (NpcId)op.npc;
             int count = op.quantity;
@@ -97,6 +106,12 @@ namespace HuyenLo.Probes.Network
             var item = from.GetSlot(index);
             var def = catalog.Get(item?.templateId);
             if (item == null || def == null) return "Vật phẩm không còn ở vị trí này";
+            if (sellSample && op.action == EconomyOp.Sell && item.templateId == "mat_nam_suong" &&
+                npc == NpcId.BachLuyen && count == 1 && item.binding == ItemBinding.TutorialStarter)
+                item.binding = ItemBinding.None;
+            if (op.action is EconomyOp.Discard or EconomyOp.Sell or EconomyOp.Transfer &&
+                (item.binding != ItemBinding.None || def.category is ItemCategory.SkillManual or ItemCategory.QuestItem))
+                return "Vật phẩm đang ràng buộc";
             switch (op.action)
             {
                 case EconomyOp.Split:

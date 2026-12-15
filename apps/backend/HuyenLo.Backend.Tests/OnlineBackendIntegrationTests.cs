@@ -423,6 +423,85 @@ public sealed class OnlineBackendIntegrationTests : IClassFixture<WebApplication
     }
 
     [Fact]
+    public async Task QuestDeathRollAndCheckpointReplayKeepOneResult()
+    {
+        var (a, ca) = await RegisterAndCreateCharacterAsync("qdc");
+        var x = await ClaimOnlineSessionAsync(a.AccessToken, ca.CharacterId);
+        var cp = new CheckpointWriteDto(ca.CharacterId,x.SessionGeneration,1,"mock_trucanhlam",100,35,null,null);
+        async Task<HttpStatusCode> Send<T>(string route, T command)
+        {
+            using var response = await client.SendAsync(InternalPost("/internal/v1/" + route, command));
+            return response.StatusCode;
+        }
+        Assert.Equal(HttpStatusCode.OK, await Send("checkpoints",cp));
+        Assert.Equal(HttpStatusCode.OK, await Send("checkpoints",cp));
+        Assert.Equal(HttpStatusCode.Conflict, await Send("checkpoints",cp with { Hp=99 }));
+        var progress = new QuestProgressDto("Q8",2,0,"{}");
+        var accept = new QuestCommitRequest(Guid.NewGuid(),ca.CharacterId,x.SessionGeneration,x.Character.Revision,
+            null,null,null,null,null,null,null,null,null,null,null,null,null,[progress],null);
+        Assert.Equal(HttpStatusCode.OK, await Send("quests/commit", accept));
+        var death = Guid.NewGuid();
+        var right = new QuestRight(Guid.NewGuid(),"Q8",death.ToString(),cp.MapId,"q_dau_troc_khi",8,4);
+        var grant = new CombatGrant(ca.CharacterId,x.SessionGeneration,x.Character.Revision + 1,
+            1,0,0,0,0,0,0,0,"Q8",0,50,progress,[right],"drop");
+        var batch = new CombatDeath(death,"srv-test-1",cp.MapId,"arena-131",false,[grant],[],1,1);
+        Assert.Equal(HttpStatusCode.OK, await Send("combat/death-commit",batch));
+        Assert.Equal(HttpStatusCode.OK, await Send("combat/death-commit",batch));
+        Assert.Equal(HttpStatusCode.Conflict, await Send("combat/death-commit",batch with {
+            Grants = [grant with { Outcome = "miss", Rights = [] }] }));
+        Assert.Equal(HttpStatusCode.OK, await Send("leases/release",new ReleaseLeaseRequest(ca.CharacterId,x.SessionGeneration,"srv-test-1",null)));
+        var restored = await ClaimOnlineSessionAsync(a.AccessToken, ca.CharacterId);
+        Assert.Equal(right, Assert.Single(restored.Rights));
+        Assert.Equal(x.Character.Revision+2,restored.Character.Revision);
+        Assert.Equal(100,restored.Checkpoint.Hp);
+    }
+
+    [Fact]
+    public async Task QuestPrivateRightIsBoundAndClaimIsAtomicAcrossRestart()
+    {
+        var (a, ca) = await RegisterAndCreateCharacterAsync("qpa");
+        var (b, cb) = await RegisterAndCreateCharacterAsync("qpb");
+        var x = await ClaimOnlineSessionAsync(a.AccessToken, ca.CharacterId);
+        var y = await ClaimOnlineSessionAsync(b.AccessToken, cb.CharacterId);
+        var right = new QuestRight(Guid.NewGuid(), "Q2", "HV_Q2_SupplyRack", "mock_thanhtrucvien", "q_vai_boc_chuoi", 12, 8);
+        QuestCommitRequest Change(CharacterAggregateDto actor, bool claim) => new(Guid.NewGuid(),
+            actor.Character.Id, actor.SessionGeneration, actor.Character.Revision, null, null, null, null, null, null,
+            null, null, null, null, null, claim ? [..actor.Items, new ItemInstanceDto(0,0,3,right.TemplateId,0,0,1,1)] : null,
+            null, [new QuestProgressDto("Q2", claim ? 3 : 2, 1, "{}")], null,
+            new CheckpointWriteDto(actor.Character.Id,actor.SessionGeneration,actor.Checkpoint.CheckpointSeq+1,right.MapId,110,32,12,8),
+            claim ? [] : [right], claim ? right.Id.ToString() : null);
+        async Task<HttpStatusCode> Send(QuestCommitRequest req)
+        {
+            using var response = await client.SendAsync(InternalPost("/internal/v1/quests/commit", req));
+            return response.StatusCode;
+        }
+        async Task<CharacterAggregateDto> Reload(CharacterAggregateDto actor)
+        {
+            using var response = await client.SendAsync(InternalPost("/internal/v1/leases/release",
+                new ReleaseLeaseRequest(actor.Character.Id, actor.SessionGeneration, "srv-test-1", null)));
+            response.EnsureSuccessStatusCode();
+            return await ClaimOnlineSessionAsync(a.AccessToken, ca.CharacterId);
+        }
+        Assert.Equal(HttpStatusCode.OK, await Send(Change(x, false)));
+        Assert.Equal(HttpStatusCode.Conflict, await Send(Change(y, true)));
+        x = await Reload(x);
+        Assert.Equal(right.Id, Assert.Single(x.Rights).Id);
+        var pick = Change(x,true);
+        Assert.Equal(HttpStatusCode.Conflict, await Send(pick with { Items = x.Items }));
+        var other = pick with { CommandId = Guid.NewGuid() };
+        var results = await Task.WhenAll(Send(pick), Send(other));
+        Assert.Single(results, status => status == HttpStatusCode.OK);
+        var winner = results[0] == HttpStatusCode.OK ? pick : other;
+        Assert.Equal(HttpStatusCode.OK, await Send(winner));
+        Assert.Equal(HttpStatusCode.Conflict, await Send(winner with { Gold=0 }));
+        x = await Reload(x);
+        Assert.Empty(x.Rights);
+        Assert.Equal(1, x.Items.Single(i => i.TemplateId==right.TemplateId).Quantity);
+        Assert.Equal(2, x.Checkpoint.CheckpointSeq);
+        Assert.Equal(HttpStatusCode.Conflict, await Send(Change(x,true)));
+    }
+
+    [Fact]
     public async Task QuestCommitAndActiveWorldLootRestoreWork()
     {
         var (auth, ch) = await RegisterAndCreateCharacterAsync("qst");

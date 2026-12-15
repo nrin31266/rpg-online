@@ -114,6 +114,11 @@ namespace HuyenLo.Probes.Network
         {
             if (!AdmitRequest(connection, msg.epoch, msg.request, out var p)) return;
             if (p.Busy || p.use.HasValue) { SendInventory(p, "Chờ giao dịch trước"); return; }
+            if (msg.dropId?.StartsWith("quest-", StringComparison.Ordinal) == true)
+            {
+                ClaimPersonal(p, msg.dropId);
+                return;
+            }
             if (msg.dropId == null || !ground.TryGetValue(msg.dropId, out var pile) || pile.map != p.zone.id ||
                 pile.claiming || pile.row.expiresAt <= UtcSeconds)
             { SendInventory(p, "Vật phẩm đã có người nhặt hoặc hết hạn"); return; }

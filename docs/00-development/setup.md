@@ -137,6 +137,21 @@ python3 tools/check_online_economy.py verify "$qa" "$logs" --game-port 17770 --h
 
 Bỏ `--headless` ở bước `run` để kiểm tra đồ họa. Dữ liệu thử cấp 20 gồm áo +3 và +7. Công cụ kiểm tra phí mỗi lần thử và so sánh toàn bộ ID, vị trí, số lượng, cấp cường hóa, binding, Vàng và revision sau khi đăng nhập lại. Hai món tranh nhặt được tạo trước khi Dedicated khởi động để luôn có cùng điều kiện FFA.
 
+## ONL-07 — Nhiệm vụ và thuộc tính
+
+Chạy Backend để áp dụng V004 trước khi bật Dedicated. Dùng Client và Dedicated cùng revision. Xem [tuyến Online P0](../01-design/quests-and-narrative.md#online-p0).
+
+- **Q** hoặc **C** mở sổ nhiệm vụ và bảng cộng điểm. Đến gần NPC để nhận, thỉnh giáo, nhập phái và trả nhiệm vụ. **E** vẫn mở dịch vụ mua bán, kho và rèn.
+- Học bí kíp từ túi. Khi đủ điều kiện Q6, tháo kiếm cũ rồi đến đúng sư phụ để chọn phái. Bình MP dùng khi thiếu Linh lực.
+- Đồ nhiệm vụ chỉ hiện cho chủ nhân. Sau 60 giây, quay lại tọa độ trong sổ và chọn **Hiện lại đồ ở nguồn**. Dọn ô trống trước khi nhặt. Thoát game hoặc đổi vùng vẫn giữ quyền nhận.
+
+Trên cụm thử nghiệm riêng của ONL-06, lệnh đầu tạo hai nhân vật mới, đi từ Q1 đến giá vật dụng Q2 và kiểm quyền nhặt, hết hạn, nhận lại, trả Q2. Lệnh thứ hai dùng API nội bộ để dựng các mốc kiểm riêng từ Q2 đến Q12, cần `HUYENLO_INTERNAL_SECRET` trong môi trường. Dùng thư mục log mới cho mỗi lần chạy. Bỏ `--headless` để xem giao diện.
+
+```bash
+HL_TEST_API_PORT=15080 python3 tools/check_online_quests.py "$HUYENLO_BUILD_DIR/QA/Client/HuyenLo.x86_64" /tmp/hl-quests --game-port 17770 --headless
+HL_TEST_API_PORT=15080 python3 tools/check_online_quest_saves.py "$HUYENLO_BUILD_DIR/QA/Client/HuyenLo.x86_64" /tmp/hl-saves --game-port 17770 --headless
+```
+
 ## Git LFS và làm việc trên hai hệ điều hành
 
 `.gitattributes` đưa artwork/media nhị phân vào LFS; scene, prefab, C#, `.asset` và `.meta` vẫn là text trong Git. LFS filters được bootstrap cài cục bộ, pre-push upload LFS object trước Git refs; pre-commit vẫn kiểm staged files/size.

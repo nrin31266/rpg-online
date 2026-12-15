@@ -239,6 +239,21 @@ Rèn tiêu 6 nguyên liệu một lần. Mỗi vị trí tiêu đúng mảnh tư
 
 Theo gợi ý `HT4_GuardRoute`, hạ **10 Cổ Ấn Đao Vệ Lv 20** đúng MobIdentity ở mọi bãi hợp lệ → tới `HT_BossLandmark` → đóng góp ≥10% HP trong **một life Boss** ở death khi đúng step → báo Lâm Bá.
 
+<a id="online-p0"></a>
+
+### Tuyến Online P0 đã duyệt ngày 15/12/2026
+
+Áp dụng cho Online từ ONL-07. Giữ tuyến demo Offline ở trên.
+
+| Nhiệm vụ | Luật Online P0 |
+| --- | --- |
+| Q2 | Mộc An giao và nhận Vải Bọc Chuôi, thưởng 90 Vàng. Dùng giá `HV_Q2_SupplyRack` ở Thanh Trúc Viện. Tên thiết kế `item_q2_grip_wrap` chỉ cùng vật phẩm `q_vai_boc_chuoi` trong catalog. |
+| Q4 | Sau khi mua và ăn Mạch Hương Bính, lần hạ Nấm Yêu hợp lệ thứ 5 cấp một Hắc Giáp và một mẫu `mat_nam_suong`. Nhặt cả hai, mặc áo rồi bán mẫu cho Bách Luyện. Trả nhiệm vụ không cấp áo lần hai. |
+| Q8 | Nhặt 2 Dấu Trọc Khí, xác suất 35% mỗi lần đủ điều kiện. Sau đó hạ một Trúc Giáp Thú Linh Biến tự nhiên. |
+| Q9 | Nhận riêng từ Hạo Vũ khi đủ điều kiện. Có thể tiếp tục Q10. Chờ kết quả PvP thật từ ONL-08. |
+| Q10 | Nhặt tổng cộng 3 Vật Chứng từ Đoạt Mạch Tặc, xác suất 40% mỗi lần đủ điều kiện. Cộng chung các bãi hợp lệ. |
+| Q12 | Sau Q10 Completed và Lv 17, có thể qua Huyền Môn và nhận Q12 từ Lâm Bá. Lúc nhận Q12 cấp một lần vũ khí III và bí kíp S3 đúng phái. Giữ biên nhận `class_gear_III` khi bổ sung Q11 ở P1 để tránh cấp trùng. Không đánh dấu Q11 đã xong. |
+
 ### Ràng buộc cho thế giới chung và khôi phục online
 
 Các quy định bên dưới về sample, quyền nhận lại, Linh Biến tự nhiên, đấu người thật và thời gian hồi Boss chỉ áp dụng cho thiết kế online. Demo dùng điều kiện Q1–Q12 ở trên.
@@ -269,7 +284,7 @@ Ba mảnh ấn đã phục hồi ở Q11 được NPC cấp theo bước, không
 
 **Mỗi bước chỉ có một mục tiêu chính với cùng nguồn quái:** hoặc đếm số quái hạ, hoặc thu thập vật phẩm rơi ngẫu nhiên. Q8 thu thập rồi săn Linh Biến, Q12 hạ Đao Vệ rồi đánh Boss là các bước khác nhau. Q4 săn Nấm Yêu thu thập 5 `Nấm Sương` (`q_nam_suong`, rơi ngẫu nhiên ~35% ở bản offline) rồi trả Bách Luyện để nhận thưởng bộ `Hắc Giáp` dùng ở Q5.
 
-Chỉ `QuestId + InProgress + active objectiveGroup + typed eligibility + quantity còn thiếu` mới cho roll. Một eligible death/recipient/objective/quest epoch chỉ một outcome success/failure, không ordinal guaranteed. Không pity; thêm pity là **OPEN nếu có đề xuất/approval sau**, không bật trong current direction. Exact N/drop rate Q8/Q10/Q11 TUNABLE/OPEN như bảng, không tự chọn rate.
+Chỉ `QuestId + InProgress + active objectiveGroup + typed eligibility + quantity còn thiếu` mới cho roll. Một eligible death/recipient/objective/quest epoch chỉ một outcome success/failure, không ordinal guaranteed. Không pity; thêm pity là **OPEN nếu có đề xuất/approval sau**, không bật trong current direction. Q8 và Q10 dùng [mốc Online P0](#online-p0). Số lượng và tỉ lệ Q11 còn mở.
 
 RNG không dùng regular level penalty/TopDamage/last-hit làm gate.
 
@@ -394,7 +409,7 @@ Bắt đầu Q11 ngay sau Q10 và chuyển gate sang Bách là **STRONG DIRECTIO
 | Placements | OPEN ba map/positions, ordered hay free; phải là nhiều map và **đều reachable trước Q11 Completed**; không cả ba bắt buộc Xích Nham Cốc hoặc Cổ Ấn Cấm Địa sau chính gate đó |
 | Placement mutation | Consume fragment tương ứng + durable restoration flag atomic/idempotent; repeat trả receipt, không consume lần hai; kiểm quest epoch/binding/target/range |
 | Endpoint | OPEN hoàn ở last seal, Huyền Môn hay báo Lâm; gate tự phản ứng hay cần PrimaryAction cuối cũng OPEN, không mặc định thêm interaction thứ tư |
-| Gate / reward | Gate đọc ba flags committed + completion/access policy, không đọc possession ba mảnh đã consume. Access Q11Completed hiện hành giữ; NPC/commit action gắn Completed phải được duyệt cùng endpoint. Reward670/RareIII/S3 giữ, S3 dùng Lv17 không đổi |
+| Gate / reward | Gate đọc ba flags committed + completion/access policy, không đọc possession ba mảnh đã consume. Đây là hướng P1, cổng P0 theo [tuyến Online](#online-p0). NPC/commit action gắn Completed phải được duyệt cùng endpoint. Reward670/RareIII/S3 giữ, S3 dùng Lv17 không đổi |
 
 Personal restoration/access không globally mở gate cho character khác. Exact shared visual cho trấn ấn khi mỗi character có state khác nhau **OPEN presentation**, recommendation overlay cá nhân reuse prop, trade-off cần view theo quest.
 

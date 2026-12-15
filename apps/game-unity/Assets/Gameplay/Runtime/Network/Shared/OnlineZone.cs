@@ -53,6 +53,18 @@ namespace HuyenLo.Probes.Network
         public PhysicsScene2D World => gameObject.scene.GetPhysicsScene2D();
         readonly RaycastHit2D[] hits = new RaycastHit2D[64];
 
+        Transform rack;
+        internal bool TryRack(out Vector2 position)
+        {
+            position = default;
+            if (id != ArenaMockZoneManager.ThanhTrucVienZoneId) return false;
+            if (!rack) rack = GetComponentsInChildren<Transform>(true)
+                .FirstOrDefault(t => t.name == "QuestProp_HV_Q2_SupplyRack");
+            if (!rack) return false;
+            position = rack.position;
+            return true;
+        }
+
         Collider2D[] surfaces;
         internal static BambooProbeMotor Spawn(OnlineZone zone, Vector2 feet, bool prediction = false)
         {

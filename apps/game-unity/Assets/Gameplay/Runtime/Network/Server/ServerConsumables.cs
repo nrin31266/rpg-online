@@ -156,6 +156,16 @@ namespace HuyenLo.Probes.Network
             {
                 if (p.Busy || p.food != null && combatClock < p.foodEnd && p.food.tier >= def.tier)
                 { SendInventory(p, "Chưa thể dùng thức ăn này"); return; }
+                var q = ActiveQuest(p);
+                if (q?.id == "Q4" && q.group == 1)
+                {
+                    if (p.writing) { SendInventory(p, "Đang lưu, thử lại sau"); return; }
+                    var change = Draft(p);
+                    change.items = items;
+                    q.Next(2);
+                    CommitProgress(p, change, q, "Đã dùng " + def.displayName, def);
+                    return;
+                }
                 CommitDraft(p, p.state.character.gold, p.state.character.outfitId, items, "Đã dùng " + def.displayName, food: def);
                 return;
             }
@@ -241,6 +251,7 @@ namespace HuyenLo.Probes.Network
             foreach (var p in players.Values)
             {
                 if (!Active(p) || !p.Alive || p.isolated) continue;
+                if (tick % 10 == 0) ExpireRights(p);
                 if (p.use.HasValue)
                 {
                     var use = p.use.Value;

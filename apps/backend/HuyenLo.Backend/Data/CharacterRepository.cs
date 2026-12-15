@@ -113,6 +113,10 @@ public static class CharacterRepository
             """,
             new { characterId }, tx) ?? new CheckpointDto("mock_vankhe", 120, 60, 16.5f, 2.3f, 0, sessionGeneration);
 
-        return new CharacterAggregateDto(core, attrs, items, skills, quests, unlocks, cp, sessionGeneration);
+        var rights = (await conn.QueryAsync<QuestRight>("""
+            SELECT id,quest_id,source,map_id,template_id,x,y FROM quest_rights
+            WHERE character_id=@characterId AND claimed_by_command IS NULL ORDER BY id
+            """, new { characterId }, tx)).AsList();
+        return new CharacterAggregateDto(core, attrs, items, skills, quests, unlocks, cp, sessionGeneration, rights);
     }
 }

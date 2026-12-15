@@ -147,6 +147,13 @@ public static class InternalLeaseAndCheckpointEndpoints
                 return Results.Conflict(new ApiError("STALE_LEASE", "Active matching lease required for checkpoint write."));
 
             bool written = await WriteCheckpointIfMonotonicAsync(conn, tx, req);
+            // A lost ACK may repeat the identical checkpoint, never a changed payload.
+            if (!written) written = await conn.ExecuteScalarAsync<bool>("""
+                SELECT EXISTS(SELECT 1 FROM recovery_checkpoints
+                    WHERE character_id=@CharacterId AND session_generation=@SessionGeneration
+                    AND checkpoint_seq=@CheckpointSeq AND map_id=@MapId AND hp=@Hp AND mp=@Mp
+                    AND safe_x IS NOT DISTINCT FROM @SafeX AND safe_y IS NOT DISTINCT FROM @SafeY)
+                """, req, tx);
             await tx.CommitAsync();
             return written
                 ? Results.Ok(new { ok = true, req.CheckpointSeq })

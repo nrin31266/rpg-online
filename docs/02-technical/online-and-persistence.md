@@ -184,33 +184,23 @@ TECH-01/SAVE-01/ART-01: showing death only after ACK is consistent but delayed; 
 
 <a id="personal-quest-recovery"></a>
 
-## Personal quest entitlement/recovery — TARGET, schema OPEN
+## Personal quest entitlement and recovery · ONL-07
 
-Persist receiving/claim rights; network visibility is not ACL. No production schema exists to migrate.
+The [Online P0 route](../01-design/quests-and-narrative.md#online-p0) uses one non-repeatable run per character and quest. The Dedicated reconstructs the journal from `quest_progress` and versioned `state_json`. Private `QuestView` and `GroundItem` messages go only to the owning connection. A visual handle is valid for one appearance, map epoch and player. It never enters shared loot.
 
-### A Persisted entitlement + recreated ground
+Migration V004 records the grant ID, owner, quest, source, map, coordinates and template in `quest_rights`. The unique source key survives pickup. The source is a death UUID or the authored Q2 rack. Combat grants commit with the death receipt, including `combat_credits.outcome` for misses. New sessions load only unclaimed rights. Claim binds the command to the right and verifies owner, source map and a bag quantity increment of one in the same transaction. The character revision serializes quest and economy changes. No periodic rewrite of pending rights is needed.
 
-- **Storage/atomicity:** Bounded quest payload/relation; source/death, claim and completion writes, not every visual tick/TTL. Atomic claim+bag, epoch/source/receipt/fencing
-- **Recovery/UX:** Return to sourceMap, clear bag and pick up; finite visual TTL never destroys rights
-- **Status:** Recommended BASELINE architecture; exact encoding/schema/TTL OPEN
-
-### B Recoverable grant + durable ground
-
-- **Storage/atomicity:** Pending payload + TTL ground row, possibly world_loot; extra reoffer/retirement writes and coordinated grant/ground/claim generations
-- **Recovery/UX:** Source-marker recovery creates ground; no direct-to-bag or new NPC service, never regular FFA
-- **Status:** Viable alternative with higher state/DB/recovery-command cost
-
-Proposed logical record: `(characterId,QuestId,questEpoch,objective/source,sourceEventId/sourceKind,optional tutorialOrdinal,immutable entitlementId,item payload/binding/qty,sourceMap/sourceAnchor,Pending|Claimed|Consumed|Cancelled,receiptRefs)`. This is not locked SQL/wire. Prefer a versioned quest payload if G-D proves bounded queries/atomicity; no mandatory extra table/microservice. Q11 has three restored identities + one material mob type. Q8/Q10 quantities may merge while claim receipts stay distinct.
+The Dedicated sends `/internal/v1/quests/commit` with a checkpoint on quest actions. The existing `/internal/v1/checkpoints` endpoint acknowledges exact retries of the current checkpoint and rejects a different payload at the same sequence. The 30 s timer runs separately from lease renewal and waits for pending writes. Pre-Arena checkpointing stays with the escrow transaction in ONL-08.
 
 **Ordering:** source/death transaction persists eligible active group, RNG success **and failure**, entitlement before ground exposure; rollback creates no grant. Payload is immutable. Pickup atomically adds Inventory/marks Claimed/writes receipt+revisions; uncertain ACK queries receipt, never regrants. Merge records survivor mapping/delta; split cannot duplicate the incoming ID.
 
 Turn-in atomically consumes/rewards/completes/marks Consumed/cleans rights. Backend API validates credential/lease/ownership/revisions/constraints and commits Server results, not a second realtime combat/quest engine.
 
-**Bounds:** objective-needed quantities only, with bag+outstanding rights serialized by revision; cap-reaching kills add no rights. Finite TTL is TUNABLE; **60 s** is a possible probe matching the regular pipeline, not a lock. One active representation per right/current writer/session; epoch/generation rejects old pickup.
+**Bounds:** objective-needed quantities only, with bag+outstanding rights serialized by revision; cap-reaching kills add no rights. Visual TTL is **60 s**. One active representation per right/current writer/session; epoch/generation rejects old pickup.
 
 Cosmetic TTL/offset/phase need not write durable rows on every reoffer if restoration/fencing is proven. TTL/map exit does not expire Pending rights. Clean up after committed consume/completion/cancel, with G-D receipt retention against replay. No permanent ground or unbounded pending from kill spam.
 
-**Recovery UX — PROPOSAL:** alive owner returns to **sourceMap**; reoffer at the old valid/reachable source or a nearby authored anchor in the same map after content/death-position invalidation. Tracker shows uncollected item/recovery region. No teleport-to-bag/random-current-map/village/new NPC service. Source/marker PrimaryAction or a recovery zone may expose ground; exact trigger/anchor/glyph PROBE.
+**Recovery UX:** alive owner returns to **sourceMap**; reoffer at the old valid/reachable source or a nearby authored anchor in the same map after content/death-position invalidation. Tracker shows uncollected item/recovery region. No teleport-to-bag/random-current-map/village/new NPC service. Source/marker PrimaryAction or a recovery zone may expose ground; exact trigger/anchor/glyph PROBE.
 
 Server authoring/physics validates reachability/ground/bounds and regular/personal offsets, not trusted Client placement. Other players cannot see/claim. Multiple owner items need separation/deterministic selection, not solid-hidden/out-of-map/click-blocked placement.
 

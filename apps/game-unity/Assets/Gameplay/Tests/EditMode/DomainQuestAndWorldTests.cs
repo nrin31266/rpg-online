@@ -7,6 +7,39 @@ namespace HuyenLo.Gameplay.Domain.Tests
 {
     public sealed class DomainQuestAndWorldTests
     {
+        [Test]
+        public void OnlineP0RequiresQ10AndLevel17ButNeverSynthesizesQ11()
+        {
+            var online = new QuestStateMachine(true);
+            Assert.IsFalse(online.TryAcceptQuest("Q12", 20, 2, out _));
+            online.RestoreOnline("Q10", QuestState.Completed, 0, 3);
+            Assert.IsFalse(online.TryAcceptQuest("Q11", 17, 2, out _));
+            Assert.IsFalse(online.TryAcceptQuest("Q12", 16, 2, out _));
+            Assert.IsTrue(online.TryAcceptQuest("Q12", 17, 2, out _));
+            Assert.IsFalse(online.IsQuestCompleted("Q11"));
+            Assert.IsFalse(online.TryAcceptQuest("Q12", 17, 2, out _));
+
+            var offline = new QuestStateMachine();
+            offline.DevSetProgressBeforeQuest("Q11", 2);
+            Assert.IsTrue(offline.TryAcceptQuest("Q11", 17, 2, out _));
+            Assert.IsFalse(offline.TryAcceptQuest("Q12", 17, 2, out _));
+        }
+
+        [Test]
+        public void OnlineRestoredProgressIsIndependentAndReadyDoesNotAutoTurnIn()
+        {
+            var journal = new QuestStateMachine(true);
+            journal.RestoreOnline("Q9", QuestState.InProgress, 0, 0);
+            journal.RestoreOnline("Q10", QuestState.InProgress, 0, 2);
+            Assert.AreEqual(2, journal.GetStepProgress("Q10"));
+            Assert.IsFalse(journal.TryTurnInQuest("Q10", 1, out _, out _));
+            journal.RestoreOnline("Q10", QuestState.ReadyToTurnIn, 0, 3);
+            Assert.IsFalse(journal.IsQuestCompleted("Q10"));
+            Assert.IsTrue(journal.TryTurnInQuest("Q10", 1, out _, out _));
+            Assert.IsFalse(journal.TryTurnInQuest("Q10", 1, out _, out _));
+            Assert.IsTrue(journal.IsQuestActive("Q9"));
+        }
+
         [TestCase("123")]
         [TestCase("132")]
         [TestCase("213")]

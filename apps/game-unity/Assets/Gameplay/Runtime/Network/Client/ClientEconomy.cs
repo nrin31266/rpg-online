@@ -14,6 +14,7 @@ namespace HuyenLo.Probes.Network
         void RegisterEconomy()
         {
             var client = network.ClientManager;
+            client.RegisterBroadcast<QuestView>((s, _) => { if (s.epoch == epoch) economy?.Apply(s); });
             client.RegisterBroadcast<InventoryState>((s, _) => { if (s.epoch == epoch) economy?.Apply(s); });
             client.RegisterBroadcast<GroundItem>((s, _) => { if (s.epoch == epoch) economy?.Drop(s); });
             client.RegisterBroadcast<GearChanged>((s, _) => { if (s.epoch == epoch) economy?.Dress(s.player); });
@@ -88,6 +89,7 @@ namespace HuyenLo.Probes.Network
             internal bool Handle(Keyboard keys)
             {
                 if (keys == null || bridge.hud.Inspecting) return Open;
+                if (keys.qKey.wasPressedThisFrame || keys.cKey.wasPressedThisFrame) { ToggleJournal(); return true; }
                 if (keys.bKey.wasPressedThisFrame || keys.iKey.wasPressedThisFrame ||
                     Open && keys.escapeKey.wasPressedThisFrame)
                 {
@@ -114,7 +116,10 @@ namespace HuyenLo.Probes.Network
                 var a = command.Split(':');
                 if (a.Length < 2 || a[0] != "econ") return;
                 long Number(int i, long fallback = 0) => i < a.Length && long.TryParse(a[i], out var n) ? n : fallback;
-                if (a[1] == "Capture")
+                if (a[1] == "Journal") ToggleJournal();
+                else if (a[1] == "Quest" && a.Length > 2 && Enum.TryParse(a[2], out QuestOp action))
+                    ActQuest(action, (int)Number(3), Number(4), string.IsNullOrEmpty(a.ElementAtOrDefault(5)) ? null : a[5]);
+                else if (a[1] == "Capture")
                     ScreenCapture.CaptureScreenshot(bridge.controls + ".png");
                 else if (a[1] == "Bag") ToggleBag();
                 else if (a[1] == "Pickup") Pickup(a[2], true);

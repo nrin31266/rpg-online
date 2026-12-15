@@ -47,10 +47,16 @@ namespace HuyenLo.Probes.Network
                 quick[0] = At("HP [6]", 143, () => Use(ItemCategory.HpPotion)).GetComponentInChildren<TMP_Text>();
                 quick[1] = At("MP [7]", 231, () => Use(ItemCategory.MpPotion)).GetComponentInChildren<TMP_Text>();
                 quick[2] = At("Ăn [8]", 319, () => Use(ItemCategory.Food)).GetComponentInChildren<TMP_Text>();
+                CreateQuestControls();
                 foreach (var npc in Zone.npcs)
                 {
                     int id = (int)npc.npcId;
-                    if (id < 1 || id > 3) continue;
+                    if (id < 0 || id >= People.Length) continue;
+                    if (id is 0 or > 3)
+                    {
+                        shops.Add((id, npc.position, (RectTransform)Btn(canvas, People[id] + " [Q]", 0, 0, 144, ToggleJournal).transform));
+                        continue;
+                    }
                     var button = Btn(canvas, Shops[id] + " [E]", 0, 0, 138, () => {
                         if (Nearby() == id) ToggleBag();
                         else Toast("Hãy đến gần " + Shops[id]);
@@ -92,12 +98,13 @@ namespace HuyenLo.Probes.Network
             int Nearby()
             {
                 foreach (var s in shops)
-                    if ((bridge.prediction.Position - s.point).sqrMagnitude <= 4) return s.npc;
+                    if (s.npc is >= 1 and <= 3 && (bridge.prediction.Position - s.point).sqrMagnitude <= 4) return s.npc;
                 return 0;
             }
 
             void ToggleBag()
             {
+                journal = false;
                 overlay.gameObject.SetActive(!Open);
                 if (!Open) return;
                 bridge.hud.Focus(0);
@@ -130,6 +137,7 @@ namespace HuyenLo.Probes.Network
                 }
                 frame = CreateSlicedImage("Bag", overlay, Zone.theme.panel).rectTransform;
                 frame.sizeDelta = new Vector2(760, 454);
+                if (journal) { RenderJournal(); return; }
                 Label(frame, (shop == 0 ? "Hành trang" : Shops[shop]) + "     ·     " + state.gold + " Vàng" +
                     (state.pending ? "    Đang lưu…" : ""), 0, 193, 620, 34, 20, TextGold);
                 Btn(frame, "Đóng", 310, 191, 84, ToggleBag);
@@ -214,11 +222,16 @@ namespace HuyenLo.Probes.Network
                 if (tab == 3) { Act($"Mua · {d.buyPrice * quantity} V", EconomyOp.Buy, 0); return; }
                 if (tab == 2) { Act("Tháo", EconomyOp.Unequip, 0); return; }
                 if (tab == 1) { Act("Rút kho", EconomyOp.Withdraw, 0); return; }
+                if (d.category == ItemCategory.SkillManual)
+                    Btn(frame, "Học bí kíp", 81, -60, 166, () => ActQuest(QuestOp.Learn, item: item.id));
                 if (d.IsEquipment) Act("Trang bị", EconomyOp.Equip, 0);
                 else if (d.category is ItemCategory.HpPotion or ItemCategory.MpPotion or ItemCategory.Food)
                     Btn(frame, "Dùng 1", 81, -60, 166, () => Use(d.category, item.id));
                 if (item.quantity > 1) Act("Tách ô", EconomyOp.Split, 1);
-                Act("Hủy cả ô", EconomyOp.Discard, 2, true);
+                if (item.binding == 0 && d.category is not (ItemCategory.SkillManual or ItemCategory.QuestItem))
+                    Act("Hủy cả ô", EconomyOp.Discard, 2, true);
+                if (shop == 2 && item.templateId == "mat_nam_suong" && item.binding == 2 && quest.group == 4)
+                    Act("Bán mẫu · 2 V", EconomyOp.Sell, 3, true);
                 if (shop != 0 && ShopRules.CanSell((NpcId)shop, item.Instance(), d, false, out _))
                     Act($"Bán · {(long)ComputeSellPrice(d, rarity) * quantity} V", EconomyOp.Sell, 3, true);
                 if (shop == (int)NpcId.MocAn) Act("Gửi kho", EconomyOp.Deposit, 4);
@@ -288,6 +301,7 @@ namespace HuyenLo.Probes.Network
                     quick[1].text = Timer("MP [7]", state.mpCooldown);
                     quick[2].text = Timer("Ăn [8]", state.foodRemaining);
                 }
+                if (rack && Zone.TryRack(out var point)) Position(rack, point, 48);
                 foreach (var shopView in shops) Position(shopView.root, shopView.point, 44);
                 for (int i = flights.Count - 1; i >= 0; i--)
                 {
@@ -317,7 +331,9 @@ namespace HuyenLo.Probes.Network
                     }
                     float age = now - view.born;
                     float offset = age < .4f ? Mathf.Sin(age * 7.85f) * 25 : Mathf.Sin(age * 4) * 3;
-                    Position(view.root, view.item.position, 19 + offset);
+                    float height = view.item.id.StartsWith("quest-", StringComparison.Ordinal)
+                        ? view.item.templateId == "mat_nam_suong" ? 104 : 63 : 19;
+                    Position(view.root, view.item.position, height + offset);
                 }
                 lastUtc = utc;
             }

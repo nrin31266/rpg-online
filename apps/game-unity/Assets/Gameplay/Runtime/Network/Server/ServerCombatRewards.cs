@@ -19,6 +19,7 @@ namespace HuyenLo.Probes.Network
             public int damage, level, group, questDamage;
             public float last;
             public string quest;
+            public bool introFinish;
         }
 
         [Serializable] sealed class Grant
@@ -27,6 +28,10 @@ namespace HuyenLo.Probes.Network
             public int level, exp, goldGain, journeyGain, strGain, vitGain, intelGain, unspentGain;
             public string questId = "";
             public int activeGroup, questDamage;
+            public Quest progress;
+            public Right[] rights = Array.Empty<Right>();
+            public string outcome;
+            [NonSerialized] public Vector2 position;
             [NonSerialized] public Player recipient;
         }
 
@@ -96,14 +101,16 @@ namespace HuyenLo.Probes.Network
                 var def = QuestCatalog.Get(q.questId);
                 if (def == null || (uint)q.activeGroup >= def.steps.Length) continue;
                 var step = def.steps[q.activeGroup];
-                if (step.targetMapId != QuestSession.MapForZone(p.zone.id) ||
+                if (q.questId is "Q9" or "Q11" ||
                     (step.objectiveKind == QuestObjectiveKind.Kill ? step.targetId : step.dropMobId) != m.def.id ||
                     step.requiresLinhBien && !m.linh ||
-                    step.requiresIntroSkill && skill != (p.state.character.classId == 1 ? 1 : 4)) continue;
+                    step.requiresIntroSkill && (step.targetMapId != QuestSession.MapForZone(p.zone.id) ||
+                        skill != (p.state.character.classId == 1 ? 1 : 4))) continue;
                 if (q.questId != c.quest || q.activeGroup != c.group) c.questDamage = 0;
                 c.quest = q.questId;
                 c.group = q.activeGroup;
                 c.questDamage += actual;
+                c.introFinish = step.requiresIntroSkill && m.hp == 0;
                 break;
             }
         }
@@ -144,13 +151,13 @@ namespace HuyenLo.Probes.Network
                 if (farm && MeetsPickupThreshold(c.damage, m.stats.hp, boss)) contributors.Add(p.Id);
                 int journey = farm && MeetsCreditThreshold(c.damage, m.stats.hp, boss) ? boss ? 500 : m.linh ? 100 : 5 : 0;
                 var reward = rewards.Find(r => r.ActorId == i + 1);
-                bool quest = MeetsCreditThreshold(c.questDamage, m.stats.hp, boss) &&
+                bool quest = (c.quest != "Q6" || c.introFinish) && MeetsCreditThreshold(c.questDamage, m.stats.hp, boss) &&
                     p.state.quests?.Any(q => q.questId == c.quest && q.activeGroup == c.group &&
                         q.state == (int)QuestState.InProgress) == true;
                 if (!quest && journey == 0 && reward.Exp == 0 && reward.Gold == 0) continue;
                 grants.Add(new Grant { recipient = p, characterId = p.Id, sessionGeneration = p.state.sessionGeneration,
                     goldGain = reward.Gold, exp = reward.Exp, journeyGain = journey, questId = quest ? c.quest : "",
-                    activeGroup = quest ? c.group : 0, questDamage = quest ? c.questDamage : 0 });
+                    position = m.pos, activeGroup = quest ? c.group : 0, questDamage = quest ? c.questDamage : 0 });
             }
             var drops = RollDrops(m, ids, levels, top, contributors.ToArray());
             if (grants.Count == 0 && drops.Length == 0) return;
@@ -159,6 +166,50 @@ namespace HuyenLo.Probes.Network
             foreach (var grant in batch.grants) grant.recipient.mutations.Enqueue(batch);
             queue.Enqueue(batch);
             if (queue.Count == 1) StartCoroutine(CommitDeaths());
+        }
+
+        // Called once at the head of the shared mutation queue. A second death
+        // captured in the old group must neither advance the new group nor reroll.
+        static void ResolveObjective(Death batch, Grant g)
+        {
+            var p = g.recipient;
+            var q = ActiveQuest(p);
+            if (q?.id != g.questId || q.group != g.activeGroup || q.state != QuestState.InProgress)
+            {
+                g.questId = "";
+                g.questDamage = g.activeGroup = 0;
+                return;
+            }
+            var step = QuestCatalog.Get(q.id).steps[q.group];
+            Right DropItem(string id) => NewRight(p, q.id, batch.deathId, id, g.position);
+            g.outcome = "credit";
+            if (q.id == "Q4")
+            {
+                if (q.count < 5 && ++q.count == 5)
+                {
+                    g.rights = new[] { DropItem(Armor), DropItem(SampleItem) };
+                    g.outcome = "tutorial";
+                }
+            }
+            else if (step.objectiveKind == QuestObjectiveKind.Collect)
+            {
+                int need = q.id == "Q8" ? 2 : 3;
+                string id = step.targetId;
+                if (Count(p.state.items, id) + p.state.rights.Count(r => r.questId == q.id && r.templateId == id) >= need)
+                    g.outcome = "full";
+                else if (UnityEngine.Random.value < step.dropChance)
+                {
+                    g.rights = new[] { DropItem(id) };
+                    g.outcome = "drop";
+                }
+                else g.outcome = "miss";
+            }
+            else if (++q.count >= step.requiredCount)
+            {
+                if (q.group + 1 == QuestCatalog.Get(q.id).steps.Length) q.Ready();
+                else q.Next(q.group + 1);
+            }
+            g.progress = q.Save();
         }
 
         Drop[] RollDrops(Mob m, long[] ids, int[] levels, int owner, long[] contributors)
@@ -208,6 +259,7 @@ namespace HuyenLo.Probes.Network
                 // Resolve revision and level overflow after earlier deaths. Retry this exact payload.
                 foreach (var g in batch.grants)
                 {
+                    if (g.questDamage > 0) ResolveObjective(batch, g);
                     var c = g.recipient.state.character;
                     var next = new ProgressionState { Level = c.level, CurrentExp = c.exp };
                     AddExp(ref next, g.exp, out _, out g.strGain, out g.vitGain, out g.intelGain);
@@ -235,6 +287,8 @@ namespace HuyenLo.Probes.Network
                         continue;
                     }
                     var c = p.state.character;
+                    if (g.progress != null) UpdateQuest(p, g.progress);
+                    ApplyRights(p, g.rights);
                     c.revision++;
                     c.level = g.level;
                     c.exp = g.exp;

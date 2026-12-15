@@ -14,7 +14,7 @@ internal static class EconomyWrites
             new { id = commandId.ToString() }, tx);
 
     internal static async Task<IReadOnlyList<ItemInstanceDto>?> ApplyItems(
-        NpgsqlConnection conn, NpgsqlTransaction tx, long characterId, IReadOnlyList<ItemInstanceDto> items)
+        NpgsqlConnection conn, NpgsqlTransaction tx, long characterId, IReadOnlyList<ItemInstanceDto> items, IReadOnlyList<QuestProgressDto>? quests = null)
     {
         const string projection = """
             SELECT id,location::int,slot,template_id,rarity::int,enhancement::int,quantity,binding::int
@@ -33,7 +33,14 @@ internal static class EconomyWrites
                 string.IsNullOrWhiteSpace(item.TemplateId)) return null;
             if (item.Id == 0) continue;
             if (!previous.Remove(item.Id, out var old) || old.TemplateId != item.TemplateId ||
-                old.Rarity != item.Rarity || old.Binding != item.Binding) return null;
+                old.Rarity != item.Rarity) return null;
+            if (old.Binding != item.Binding)
+            {
+                bool equippedTutorial = old.Binding == 2 && item.Binding == 0 && item.Location == 2 &&
+                    quests?.Any(q => (item.TemplateId == "arm_1_hac_giap" && q.QuestId == "Q4" && q.ActiveGroup == 4) ||
+                        (item.TemplateId == "ring_1_thanh_phong" && q.QuestId == "Q7" && q.State == 3 && item.Enhancement >= 1)) == true;
+                if (!equippedTutorial) return null;
+            }
             if (old != item) edits.Add(item);
         }
 
@@ -43,9 +50,9 @@ internal static class EconomyWrites
                 new { characterId, ids = previous.Keys.ToArray() }, tx);
         if (edits.Count != 0)
             await conn.ExecuteAsync("""
-                UPDATE item_instances SET location=@Location,slot=@Slot,enhancement=@Enhancement,quantity=@Quantity
+                UPDATE item_instances SET location=@Location,slot=@Slot,enhancement=@Enhancement,quantity=@Quantity,binding=@Binding
                 WHERE id=@Id AND character_id=@characterId
-                """, edits.Select(i => new { characterId, i.Id, i.Location, i.Slot, i.Enhancement, i.Quantity }), tx);
+                """, edits.Select(i => new { characterId, i.Id, i.Location, i.Slot, i.Enhancement, i.Quantity, i.Binding }), tx);
         var added = items.Where(i => i.Id == 0).ToArray();
         if (added.Length != 0)
             await conn.ExecuteAsync("""

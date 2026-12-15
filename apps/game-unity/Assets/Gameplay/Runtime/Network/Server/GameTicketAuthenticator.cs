@@ -51,6 +51,7 @@ namespace HuyenLo.Probes.Network
             manager.ServerManager.RegisterBroadcast<InspectQueryRpc>(Inspect);
             RegisterCombat(manager);
             RegisterEconomy(manager);
+            manager.ServerManager.RegisterBroadcast<QuestIntent>((c, msg, _) => QuestAction(c, msg));
             manager.ServerManager.RegisterBroadcast<MovementIntent>(Input);
             manager.ServerManager.RegisterBroadcast<ZoneTransferIntent>(Transfer);
             manager.ServerManager.OnRemoteConnectionState += Remote;
@@ -103,6 +104,7 @@ namespace HuyenLo.Probes.Network
             if (!p.Live) yield break;
             Load(p);
             StartCoroutine(Renew(p));
+            StartCoroutine(PeriodicSave(p));
         }
 
         void Load(Player p)
@@ -142,6 +144,7 @@ namespace HuyenLo.Probes.Network
             SendCombatBaseline(p);
             SendInventory(p);
             SendGround(p);
+            PresentRights(p, true);
             Debug.Log($"ADMIT id={p.Id} zone={p.zone.id} epoch={p.epoch} pos={p.motor.Position}");
         }
 
@@ -246,9 +249,11 @@ namespace HuyenLo.Probes.Network
                 p.state.checkpoint.hp <= 0 || string.IsNullOrEmpty(intent.exitId)) return;
             foreach (var exit in p.zone.exits)
             {
+                bool gate = exit.destination == "mock_coancamdia";
+                string prerequisite = gate ? "Q10" : exit.quest;
                 if (exit.id != intent.exitId || !WorldInteractableSession.InsideExit(p.motor.Position, exit.feet) ||
-                    p.state.character.level < exit.level || (!string.IsNullOrEmpty(exit.quest) &&
-                    p.state.quests?.Any(q => q.questId == exit.quest && q.state == (int)QuestState.Completed) != true)) continue;
+                    p.state.character.level < (gate ? 17 : exit.level) || (!string.IsNullOrEmpty(prerequisite) &&
+                    p.state.quests?.Any(q => q.questId == prerequisite && q.state == (int)QuestState.Completed) != true)) continue;
                 var target = host.Maps[exit.destination];
                 if (!target.Ground(exit.arrival, out var feet)) feet = target.safe;
                 StartCoroutine(Write(p, target, feet));
@@ -263,7 +268,12 @@ namespace HuyenLo.Probes.Network
             if (p.moving) p.motor.GetComponent<Rigidbody2D>().simulated = false;
             var cp = p.Save(target, feet);
             var post = new Post<Ack>();
-            yield return post.Send("checkpoints", cp);
+            for (int attempt = 0; attempt < 3; attempt++)
+            {
+                yield return post.Send("checkpoints", cp);
+                if (post.response != null || post.Permanent) break;
+                yield return new WaitForSecondsRealtime(.25f * (attempt + 1));
+            }
             if (post.response?.ok != true || post.response.checkpointSeq != cp.checkpointSeq)
             {
                 // An unknown result must never be overwritten by a logout from the old map.
@@ -311,8 +321,17 @@ namespace HuyenLo.Probes.Network
                 if (!p.Live) yield break;
                 if (post.response?.renewed != 1) { p.connection.Disconnect(true); yield break; }
                 p.leaseUntil = Time.realtimeSinceStartup + 75;
-                if (p.ready && !p.writing && !p.Busy && p.zone.id != ArenaMockZoneManager.LuanVoDaiZoneId)
-                    StartCoroutine(Write(p, p.zone, p.motor.Position));
+            }
+        }
+
+        IEnumerator PeriodicSave(Player p)
+        {
+            while (p.Live)
+            {
+                yield return new WaitForSecondsRealtime(30);
+                while (p.Live && (!Active(p) || p.writing || p.Busy)) yield return null;
+                if (Active(p) && p.Alive && p.zone.id != ArenaMockZoneManager.LuanVoDaiZoneId)
+                    yield return Write(p, p.zone, p.motor.Position);
             }
         }
 
