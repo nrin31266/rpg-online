@@ -136,10 +136,10 @@ namespace HuyenLo.Probes.Network
                 for (int i = 0; i < Tabs.Length; i++)
                 {
                     int t = i;
-                    var b = Btn(frame, Tabs[i], -274 + 143 * i, 147, 136, () => SelectTab(t));
+                    var b = Btn(frame, Tabs[i], -276 + 138 * i, 147, 130, () => SelectTab(t));
                     b.interactable = i != tab && (i != 3 || shop != 0);
                 }
-                if (tab == 0) Btn(frame, "Xếp túi", 270, 147, 143, () => Trade(EconomyOp.Sort));
+                if (tab == 0) Btn(frame, "Xếp túi", 276, 147, 130, () => Trade(EconomyOp.Sort));
                 var rows = tab == 3
                     ? ShopRules.GetBuyCatalog((NpcId)shop, Zone.catalog, owner.playerClass)
                         .Select(d => new InventoryEntry { templateId = d.id, quantity = 1 }).ToArray()
