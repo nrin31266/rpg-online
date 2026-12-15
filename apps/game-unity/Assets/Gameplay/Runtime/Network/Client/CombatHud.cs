@@ -323,7 +323,7 @@ namespace HuyenLo.Probes.Network
                 foreach (var s in samples)
                     if (s.life > 0 && (s.slot < 2 || s.slot == self.focus || s.effects != 0 || s.hp == 0 ||
                         Vector2.Distance(bridge.prediction.Position, s.position) < 6))
-                        Debug.Log($"MOB slot={s.slot} life={s.life} hp={s.hp} state={s.state} effects={s.effects} linh={s.linh} x={s.position.x:F2} y={s.position.y:F2} target={s.target}");
+                        Debug.Log($"MOB slot={s.slot} life={s.life} hp={s.hp} state={s.state} effects={s.effects} linh={s.linh} x={s.position.x:F2} y={s.position.y:F2} target={s.target} mob={zone.mobs[s.slot].definitionId}");
             }
 #endif
         }

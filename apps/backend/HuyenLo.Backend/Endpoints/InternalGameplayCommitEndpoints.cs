@@ -25,7 +25,7 @@ public static class InternalGameplayCommitEndpoints
                 req.Gold, req.Exp, req.Level, req.Journey, req.ClassId, req.ClassChosenLevel,
                 req.ResetUsed, req.MpTutorialArmed, req.MpTutorialCompleted, req.OutfitId,
                 req.Attributes, req.Items, req.SkillIds, req.Quests, req.UnlockFlags);
-            return await CommitCharacterMutationAsync(unified, ValidationRules.ComputePayloadHash(req), db);
+            return await CommitCharacterMutationAsync(unified, ValidationRules.ComputePayloadHash(req), db, req);
         });
 
         grp.MapGet("/loot/active", async (string? mapId, Guid? after, NpgsqlDataSource db) =>
@@ -423,7 +423,7 @@ public static class InternalGameplayCommitEndpoints
     private static async Task<IResult> CommitCharacterMutationAsync(
         EconomyCommitRequest req,
         string payloadHash,
-        NpgsqlDataSource db)
+        NpgsqlDataSource db, QuestCommitRequest? quest = null)
     {
         await using var conn = await db.OpenConnectionAsync();
         await using var tx = await conn.BeginTransactionAsync();
@@ -466,12 +466,15 @@ public static class InternalGameplayCommitEndpoints
         if (current.Revision != req.ExpectedRevision)
             return Results.Conflict(new ApiError("STALE_REVISION", $"Expected revision {current.Revision}, got {req.ExpectedRevision}."));
 
+        if (quest != null && !await QuestWrites.ValidateAndReserve(conn, tx, quest, current))
+            return Results.Conflict(new ApiError("STALE_QUEST", "Quest, right or checkpoint changed."));
+
         long nextGold = req.Gold ?? current.Gold;
         long nextExp = req.Exp ?? current.Exp;
         int nextLevel = req.Level ?? current.Level;
         int nextJourney = req.Journey ?? current.Journey;
         int nextClassId = req.ClassId ?? current.ClassId;
-        int? nextClassChosenLevel = current.ClassChosenLevel ?? req.ClassChosenLevel;
+        int? nextClassChosenLevel = nextClassId == 0 ? null : current.ClassChosenLevel ?? req.ClassChosenLevel;
         bool nextResetUsed = current.ResetUsed || (req.ResetUsed ?? false);
         bool nextMpArmed = current.MpTutorialArmed || (req.MpTutorialArmed ?? false);
         bool nextMpCompleted = current.MpTutorialCompleted || (req.MpTutorialCompleted ?? false);
@@ -552,7 +555,7 @@ public static class InternalGameplayCommitEndpoints
         IReadOnlyList<ItemInstanceDto>? committedItems = null;
         if (req.Items != null)
         {
-            committedItems = await EconomyWrites.ApplyItems(conn, tx, req.CharacterId, req.Items);
+            committedItems = await EconomyWrites.ApplyItems(conn, tx, req.CharacterId, req.Items, quest?.Quests);
             if (committedItems == null)
                 return Results.BadRequest(new ApiError("INVALID_INVENTORY", "Invalid item identity, slot or quantity."));
         }

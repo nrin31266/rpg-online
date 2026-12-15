@@ -287,6 +287,21 @@ namespace HuyenLo.Probes.Network
                 foreach (var peer in peers.Values)
                     Debug.Log($"REMOTE id={peer.player.id} tick={peer.Latest} x={peer.Position.x:F3} y={peer.Position.y:F3}");
             }
+            // QA sends normal movement inputs. Stop at a horizontal landmark or on map change.
+            if (action?.StartsWith("walk:", StringComparison.Ordinal) == true)
+            {
+                var parts = action.Split(':');
+                if (parts[1] == zone.id && float.TryParse(parts[2], System.Globalization.NumberStyles.Float,
+                    System.Globalization.CultureInfo.InvariantCulture, out float destination))
+                {
+                    float distance = destination - prediction.Position.x;
+                    if (Mathf.Abs(distance) > .23f)
+                    {
+                        input.horizontal = (sbyte)Math.Sign(distance);
+                        input.jump = parts[3] == "jump" && Mathf.Abs(distance) > 2.5f && (now - actionStart) % 1.05f < .46f;
+                    }
+                }
+            }
             if (action == "right" || action == "left") input.horizontal = (sbyte)(action == "right" ? 1 : -1);
             if (action == "east" && zone.id == ArenaMockZoneManager.VanKheZoneId)
             {

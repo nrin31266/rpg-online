@@ -97,6 +97,8 @@ public sealed record CheckpointDto(
     long CheckpointSeq,
     long SessionGeneration);
 
+public sealed record QuestRight(Guid Id, string QuestId, string Source, string MapId, string TemplateId, float X, float Y);
+
 public sealed record CharacterAggregateDto(
     CharacterCoreDto Character,
     AttributesDto Attributes,
@@ -105,7 +107,8 @@ public sealed record CharacterAggregateDto(
     IReadOnlyList<QuestProgressDto> Quests,
     IReadOnlyList<string> UnlockFlags,
     CheckpointDto Checkpoint,
-    long SessionGeneration);
+    long SessionGeneration,
+    IReadOnlyList<QuestRight> Rights);
 
 public sealed record EconomyCommitRequest(
     Guid CommandId,
@@ -149,7 +152,10 @@ public sealed record QuestCommitRequest(
     IReadOnlyList<ItemInstanceDto>? Items,
     IReadOnlyList<int>? SkillIds,
     IReadOnlyList<QuestProgressDto>? Quests,
-    IReadOnlyList<string>? UnlockFlags);
+    IReadOnlyList<string>? UnlockFlags,
+    CheckpointWriteDto? Checkpoint = null,
+    QuestRight[]? Rights = null,
+    string? ClaimRight = null);
 
 public sealed record LootSpawnBatchRequest(IReadOnlyList<WorldLootSpawnDto> Drops);
 

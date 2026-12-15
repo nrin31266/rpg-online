@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using FishNet.Connection;
 using FishNet.Managing;
+using HuyenLo.Gameplay.Domain;
 using HuyenLo.Probes.Economy;
 using UnityEngine;
 using static HuyenLo.Probes.Network.ServerBackendClient;
@@ -24,12 +25,25 @@ namespace HuyenLo.Probes.Network
             public bool Busy => mutations.Count != 0;
         }
 
-        [Serializable] sealed class Change
+        [Serializable] class Change
         {
             public string commandId = Guid.NewGuid().ToString();
             public long characterId, sessionGeneration, expectedRevision, gold;
             public int outfitId;
             public InventoryEntry[] items;
+        }
+
+        [Serializable] sealed class ProgressChange : Change
+        {
+            public int level, exp, journey, classId, classChosenLevel;
+            public bool resetUsed, mpTutorialArmed;
+            public int[] skillIds;
+            public string[] unlockFlags;
+            public Attributes attributes;
+            public Quest[] quests;
+            public Checkpoint checkpoint;
+            public Right[] rights = Array.Empty<Right>();
+            public string claimRight = "";
         }
 
 #pragma warning disable CS0649
@@ -66,6 +80,7 @@ namespace HuyenLo.Probes.Network
         void SendInventory(Player p, string notice = "")
         {
             if (!Active(p)) return;
+            SendQuestView(p);
             var core = p.state.character;
             NetworkManager.ServerManager.Broadcast(p.connection, new InventoryState {
                 epoch = p.epoch, revision = core.revision, gold = core.gold, level = core.level, request = p.lastRequest,
@@ -89,9 +104,22 @@ namespace HuyenLo.Probes.Network
             if ((op.action == EconomyOp.Buy || op.action == EconomyOp.Sell) && (npc < 1 || npc > 3) ||
                 npc >= 0 && !p.zone.npcs.Any(n => (int)n.npcId == npc && (p.Feet - n.position).sqrMagnitude <= 4f))
             { SendInventory(p, "Hãy đến gần NPC (2 m)"); return; }
+            var objective = ActiveQuest(p);
+            if (objective != null && (p.writing || BlocksTrade(objective, p.state.items, op)))
+            { SendInventory(p, "Chưa thể chuyển vật phẩm nhiệm vụ"); return; }
             var draft = new EconomyDraft(p.state, p.zone);
-            string problem = draft.Apply(op);
+            string problem = draft.Apply(op, objective?.id == "Q4" && objective.group == 4);
             if (problem != null) { SendInventory(p, problem); return; }
+            if (objective?.state == QuestState.InProgress)
+            {
+                var change = Draft(p);
+                change.gold = draft.Gold;
+                change.outfitId = draft.Outfit;
+                change.items = draft.Snapshot();
+                AdvanceTrade(objective, change, op);
+                CommitProgress(p, change, objective, draft.Notice);
+                return;
+            }
             CommitDraft(p, draft.Gold, draft.Outfit, draft.Snapshot(), draft.Notice, draft.GearChanged);
         }
 
@@ -126,7 +154,7 @@ namespace HuyenLo.Probes.Network
         IEnumerator CommitInventory(Player p, Change change, string notice, bool gear, ItemDefinition food)
         {
             var call = new Post<Result>();
-            yield return Submit("economy/commit", change, call);
+            yield return Submit(change is ProgressChange ? "quests/commit" : "economy/commit", change, call);
             p.mutations.Dequeue();
             if (call.response?.ok != true || call.response.items == null ||
                 call.response.newRevision != change.expectedRevision + 1)
@@ -139,6 +167,21 @@ namespace HuyenLo.Probes.Network
             c.outfitId = change.outfitId;
             c.gold = change.gold;
             p.state.items = call.response.items;
+            if (change is ProgressChange saved)
+            {
+                c.level = saved.level;
+                c.exp = saved.exp;
+                c.journey = saved.journey;
+                c.classId = saved.classId;
+                c.classChosenLevel = saved.classChosenLevel;
+                c.resetUsed = saved.resetUsed;
+                c.mpTutorialArmed = saved.mpTutorialArmed;
+                p.state.attributes = saved.attributes;
+                p.state.skillIds = saved.skillIds;
+                p.state.unlockFlags = saved.unlockFlags;
+                foreach (var row in saved.quests) UpdateQuest(p, row);
+                ApplyRights(p, saved.rights, saved.claimRight);
+            }
             if (food != null && p.Alive)
             {
                 p.food = food;

@@ -63,12 +63,12 @@ internal static class CombatDeaths
             if (g.QuestDamage > 0)
             {
                 int credits = await conn.ExecuteAsync("""
-                    INSERT INTO combat_credits(death_id,character_id,quest_id,active_group,linh_bien,actual_hp_lost)
-                    SELECT @DeathId,character_id,quest_id,active_group,@LinhBien,@QuestDamage
+                    INSERT INTO combat_credits(death_id,character_id,quest_id,active_group,linh_bien,actual_hp_lost,outcome)
+                    SELECT @DeathId,character_id,quest_id,active_group,@LinhBien,@QuestDamage,@Outcome
                     FROM quest_progress WHERE character_id=@CharacterId AND quest_id=@QuestId
                         AND active_group=@ActiveGroup AND state=2
-                    """, new { req.DeathId, req.LinhBien, g.CharacterId, g.QuestId, g.ActiveGroup, g.QuestDamage }, tx);
-                if (credits != 1) return Results.Conflict(new ApiError("STALE_OBJECTIVE", "Objective changed."));
+                    """, new { req.DeathId, req.LinhBien, g.Outcome, g.CharacterId, g.QuestId, g.ActiveGroup, g.QuestDamage }, tx);
+                if (credits != 1 || !await QuestWrites.Death(conn, tx, req, g)) return Results.Conflict(new ApiError("STALE_OBJECTIVE", "Objective changed."));
             }
         }
         foreach (var d in req.Drops)
