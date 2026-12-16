@@ -129,7 +129,10 @@ async def economy(team, pause):
     await asyncio.gather(a.snapshot(1), b.snapshot(1))
     assert (a.count(HP) + b.count(HP), a.rev + b.rev) == (before[0] + 2, before[1] + 1)
     await pause(20)
-    await asyncio.gather(a.walk(VILLAGE, 11.375), b.walk(VILLAGE, 11.375), c.walk(VILLAGE, 57.56))
+    # Cross the upper platform first. A direct run can leave both players
+    # jumping against the vertical face below the smith.
+    await asyncio.gather(a.walk(VILLAGE, 23.06), b.walk(VILLAGE, 23.06), c.walk(VILLAGE, 57.56))
+    await asyncio.gather(a.walk(VILLAGE, 11.375), b.walk(VILLAGE, 11.375))
     gold = c.gold
     await c.do("Buy:0:2:0:" + HP + ":1")
     assert c.gold == gold - 160
