@@ -48,6 +48,7 @@ namespace HuyenLo.Probes.Network
                 quick[1] = At("MP [7]", 231, () => Use(ItemCategory.MpPotion)).GetComponentInChildren<TMP_Text>();
                 quick[2] = At("Ăn [8]", 319, () => Use(ItemCategory.Food)).GetComponentInChildren<TMP_Text>();
                 CreateQuestControls();
+                CreateSocial();
                 foreach (var npc in Zone.npcs)
                 {
                     int id = (int)npc.npcId;

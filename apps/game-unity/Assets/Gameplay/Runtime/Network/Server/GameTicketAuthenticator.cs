@@ -31,7 +31,7 @@ namespace HuyenLo.Probes.Network
             public BambooProbeMotor motor;
             public int epoch;
             public bool claiming, ready, closed, writing, moving;
-            public float deadline, nextInspect;
+            public float deadline, nextInspect, lastInput;
             public InputQueue inputs;
             public InspectResult profile;
             public long seq;
@@ -50,6 +50,8 @@ namespace HuyenLo.Probes.Network
             manager.ServerManager.RegisterBroadcast<TicketProof>(Proof, false);
             manager.ServerManager.RegisterBroadcast<InspectQueryRpc>(Inspect);
             RegisterCombat(manager);
+            manager.ServerManager.RegisterBroadcast<ChatIntent>((c, msg, _) => Chat(c, msg));
+            manager.ServerManager.RegisterBroadcast<DuelIntent>((c, msg, _) => DuelCommand(c, msg));
             RegisterEconomy(manager);
             manager.ServerManager.RegisterBroadcast<QuestIntent>((c, msg, _) => QuestAction(c, msg));
             manager.ServerManager.RegisterBroadcast<MovementIntent>(Input);
@@ -203,6 +205,7 @@ namespace HuyenLo.Probes.Network
         {
             if (!players.TryGetValue(c.ClientId, out var p) || !p.ready || p.moving ||
                 p.epoch != input.epoch || p.state.checkpoint.hp <= 0) return;
+            p.lastInput = Time.realtimeSinceStartup;
             p.inputs.Push(input.older);
             p.inputs.Push(input.previous);
             p.inputs.Push(input.current);
@@ -223,13 +226,14 @@ namespace HuyenLo.Probes.Network
                 }
                 if (p.moving || p.state.checkpoint.hp <= 0) continue;
                 var input = p.inputs.Next();
-                if (combatClock < p.lockUntil) input = default;
+                if (combatClock < p.lockUntil || p.duel != null && !p.duel.Movable) input = default;
                 input.Apply(p.motor);
             }
             host.Step(dt);
             tick++;
             StepEconomy();
             StepCombat(dt);
+            StepDuels();
             if (tick % 2 != 0) return;
             foreach (var p in players.Values)
             {
@@ -246,16 +250,17 @@ namespace HuyenLo.Probes.Network
         void Transfer(NetworkConnection c, ZoneTransferIntent intent, Channel channel)
         {
             if (!players.TryGetValue(c.ClientId, out var p) || !p.ready || p.writing || p.Busy || p.use.HasValue || p.epoch != intent.epoch ||
-                p.state.checkpoint.hp <= 0 || string.IsNullOrEmpty(intent.exitId)) return;
+                p.duel != null || p.state.checkpoint.hp <= 0 || string.IsNullOrEmpty(intent.exitId)) return;
             foreach (var exit in p.zone.exits)
             {
                 bool gate = exit.destination == "mock_coancamdia";
                 string prerequisite = gate ? "Q10" : exit.quest;
-                if (exit.id != intent.exitId || !WorldInteractableSession.InsideExit(p.motor.Position, exit.feet) ||
+                if (exit.destination == ArenaMockZoneManager.LuanVoDaiZoneId || exit.id != intent.exitId || !WorldInteractableSession.InsideExit(p.motor.Position, exit.feet) ||
                     p.state.character.level < (gate ? 17 : exit.level) || (!string.IsNullOrEmpty(prerequisite) &&
                     p.state.quests?.Any(q => q.questId == prerequisite && q.state == (int)QuestState.Completed) != true)) continue;
                 var target = host.Maps[exit.destination];
                 if (!target.Ground(exit.arrival, out var feet)) feet = target.safe;
+                CancelInvite(p);
                 StartCoroutine(Write(p, target, feet));
                 return;
             }
@@ -287,6 +292,11 @@ namespace HuyenLo.Probes.Network
             p.state.checkpoint = cp;
             p.writing = false;
             if (!p.Live || !p.moving) yield break;
+            MoveTo(p, target, feet);
+        }
+
+        void MoveTo(Player p, OnlineZone target, Vector2 feet)
+        {
             Depart(p);
             var old = new SceneUnloadData(p.zone.gameObject.scene);
             old.Options.Mode = UnloadOptions.ServerUnloadMode.KeepUnused;
@@ -294,7 +304,7 @@ namespace HuyenLo.Probes.Network
             Destroy(p.motor.gameObject);
             p.zone = target;
             p.motor = OnlineZone.Spawn(target, feet);
-            if (!p.motor) { p.connection.Disconnect(true); yield break; }
+            if (!p.motor) { p.connection.Disconnect(true); return; }
             p.moving = false;
             Load(p);
         }
@@ -329,7 +339,7 @@ namespace HuyenLo.Probes.Network
             while (p.Live)
             {
                 yield return new WaitForSecondsRealtime(30);
-                while (p.Live && (!Active(p) || p.writing || p.Busy)) yield return null;
+                while (p.Live && (!Active(p) || p.duel != null || p.writing || p.Busy)) yield return null;
                 if (Active(p) && p.Alive && p.zone.id != ArenaMockZoneManager.LuanVoDaiZoneId)
                     yield return Write(p, p.zone, p.motor.Position);
             }
@@ -341,7 +351,8 @@ namespace HuyenLo.Probes.Network
                 !players.Remove(connection.ClientId, out var p)) return;
             p.closed = true;
             if (p.state == null) return;
-            var final = p.ready && !p.moving && p.motor && p.zone.id != ArenaMockZoneManager.LuanVoDaiZoneId
+            CancelInvite(p);
+            var final = p.duel == null && p.ready && !p.moving && p.motor && p.zone.id != ArenaMockZoneManager.LuanVoDaiZoneId
                 ? p.Save(p.zone, p.motor.Position) : null;
             Depart(p);
             if (p.motor) Destroy(p.motor.gameObject);
@@ -351,7 +362,7 @@ namespace HuyenLo.Probes.Network
 
         IEnumerator ReleasePlayer(Player p, Checkpoint final)
         {
-            while (p.writing || p.Busy) yield return null;
+            while (p.duel != null || p.writing || p.Busy) yield return null;
             if (p.isolated) yield break;
             if (final != null) { final.hp = p.state.checkpoint.hp; final.mp = p.state.checkpoint.mp; }
             var post = new Post<Ack>();

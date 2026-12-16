@@ -6,6 +6,28 @@ namespace HuyenLo.Gameplay.Domain.Tests
 {
     public sealed class DomainProgressionAndBossTests
     {
+        [Test]
+        public void OnlineDuelResolvesBothHitsBeforeTheDeadlineAndUsesNoIdTieBreaker()
+        {
+            foreach (var (a, b) in new[] { (1L, 20L), (20L, 1L) })
+            {
+                Assert.AreEqual(("DRAW", 0L), OnlineDuelRules.ResolveTick((a, true, 0), (b, true, 0), false));
+                Assert.AreEqual(("DRAW", 0L), OnlineDuelRules.ResolveTick((a, true, 20), (b, true, 1), true));
+                Assert.AreEqual(("WIN", b), OnlineDuelRules.ResolveTick((a, true, 0), (b, true, 1), true));
+                Assert.AreEqual(("SYSTEM_ABORT", 0L), OnlineDuelRules.ResolveTick((a, false, 5), (b, false, 6), true));
+                Assert.AreEqual(("FORFEIT", a), OnlineDuelRules.ResolveTick((a, true, 5), (b, false, 6), false));
+                Assert.IsNull(OnlineDuelRules.ResolveTick((a, true, 1), (b, true, 10), false).outcome);
+            }
+            for (int i = 1; i <= 10; i++)
+            {
+                Assert.IsTrue(OnlineDuelRules.CanStake(i * 1000, -5));
+                Assert.IsTrue(OnlineDuelRules.CanStake(i * 1000, 5));
+                Assert.IsFalse(OnlineDuelRules.CanStake(i * 1000, 6));
+            }
+            foreach (int amount in new[] { 0, 500, 1500, 11000 })
+                Assert.IsFalse(OnlineDuelRules.CanStake(amount, 0));
+        }
+
         [TestCase(3199, 32000, true, false, false)]
         [TestCase(3200, 32000, true, true, true)]
         [TestCase(3201, 32000, true, true, true)]

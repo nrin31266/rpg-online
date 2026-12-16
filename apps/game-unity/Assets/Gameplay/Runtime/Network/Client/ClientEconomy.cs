@@ -99,8 +99,8 @@ namespace HuyenLo.Probes.Network
                 if (Open) return true;
                 if (keys.digit6Key.wasPressedThisFrame) Use(ItemCategory.HpPotion);
                 if (keys.digit7Key.wasPressedThisFrame) Use(ItemCategory.MpPotion);
-                if (keys.digit8Key.wasPressedThisFrame) Use(ItemCategory.Food);
-                if (keys.eKey.wasPressedThisFrame && bridge.hud.Focused == 0)
+                if (!InArena && keys.digit8Key.wasPressedThisFrame) Use(ItemCategory.Food);
+                if ((keys.eKey.wasPressedThisFrame || keys.enterKey.wasPressedThisFrame) && bridge.hud.Focused == 0)
                 {
                     if (Nearby() > 0) { ToggleBag(); return true; }
                     var closest = drops.Values.OrderBy(x => (x.item.position - bridge.prediction.Position).sqrMagnitude)

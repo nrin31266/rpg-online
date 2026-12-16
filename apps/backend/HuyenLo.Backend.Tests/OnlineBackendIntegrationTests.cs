@@ -4,6 +4,10 @@ using System.Net.Http.Json;
 using HuyenLo.Backend.Contracts;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Xunit;
+using Dapper;
+using Npgsql;
+using Microsoft.Extensions.DependencyInjection;
+using HuyenLo.Backend.Workers;
 
 namespace HuyenLo.Backend.Tests;
 
@@ -11,10 +15,12 @@ public sealed class OnlineBackendIntegrationTests : IClassFixture<WebApplication
 {
     private const string InternalSecret = "dev-only-internal-server-secret";
     private readonly HttpClient client;
+    private readonly IServiceProvider services;
 
     public OnlineBackendIntegrationTests(WebApplicationFactory<Program> factory)
     {
         client = factory.CreateClient();
+        services = factory.Services;
     }
 
     private HttpRequestMessage InternalPost<T>(string path, T payload)
@@ -253,6 +259,112 @@ public sealed class OnlineBackendIntegrationTests : IClassFixture<WebApplication
     }
 
     [Fact]
+    public async Task PvpStakeLimitsQuotaRollbackAndOrphanRace()
+    {
+        var (a, ca) = await RegisterAndCreateCharacterAsync("pqa");
+        var (b, cb) = await RegisterAndCreateCharacterAsync("pqb");
+        var x = await ClaimOnlineSessionAsync(a.AccessToken, ca.CharacterId);
+        var y = await ClaimOnlineSessionAsync(b.AccessToken, cb.CharacterId);
+        const string server = "srv-test-1";
+        var hold = new PvpHoldRequest(Guid.NewGuid(), server, 10000,
+            ca.CharacterId, x.SessionGeneration, new(ca.CharacterId, "mock_vankhe", 70, 30, 10, 5),
+            cb.CharacterId, y.SessionGeneration, new(cb.CharacterId, "mock_vankhe", 75, 42, 11, 5),
+            x.Character.Revision, y.Character.Revision);
+        await using var db = await services.GetRequiredService<NpgsqlDataSource>().OpenConnectionAsync();
+        await db.ExecuteAsync("UPDATE characters SET level=7 WHERE id=@CharBId", hold);
+        Assert.Equal(HttpStatusCode.Conflict, (await Write("pvp/hold", hold)).StatusCode);
+        await db.ExecuteAsync("UPDATE characters SET level=6,gold=9999 WHERE id=@CharBId", hold);
+        Assert.Equal(HttpStatusCode.Conflict, (await Write("pvp/hold", hold)).StatusCode);
+        await db.ExecuteAsync("UPDATE characters SET gold=15000 WHERE id=@CharBId", hold);
+        (await Write("pvp/hold", hold)).EnsureSuccessStatusCode();
+        var match = new PvpActiveRequest(hold.InviteId, Guid.NewGuid(), server);
+        (await Write("pvp/bind", match)).EnsureSuccessStatusCode();
+        (await Write("pvp/active", match)).EnsureSuccessStatusCode();
+        int seq = 0;
+        foreach (var item in x.Items.Where(i => i.TemplateId is "pot_hp_1" or "pot_mp_1"))
+        {
+            for (int i = 1; i <= 4; i++)
+            {
+                var debit = new PotionDebit(Guid.NewGuid(), ca.CharacterId, server, x.SessionGeneration,
+                    seq + 1, item.Id, item.TemplateId, x.Character.Revision + 1 + seq, false, match.MatchId.ToString());
+                if (i == 4)
+                {
+                    Assert.Equal(HttpStatusCode.Conflict, (await Write("economy/potion", debit)).StatusCode);
+                    break;
+                }
+                Assert.Equal(HttpStatusCode.Conflict, (await Write("economy/potion", debit with { ItemId = long.MaxValue })).StatusCode);
+                (await Write("economy/potion", debit)).EnsureSuccessStatusCode();
+                (await Write("economy/potion", debit)).EnsureSuccessStatusCode();
+                seq++;
+            }
+        }
+        Assert.Equal(6, seq);
+        await db.ExecuteAsync("UPDATE pvp_escrows SET heartbeat_at=NOW()-INTERVAL '91 seconds' WHERE match_id=@MatchId", match);
+        var worker = ActivatorUtilities.CreateInstance<OrphanReconcilerWorker>(services);
+        var settle = new PvpSettleRequest(match.MatchId, "FORFEIT", ca.CharacterId, server);
+        var pending = Write("pvp/settle", settle);
+        await Task.WhenAll(pending, worker.ReconcileOnceAsync());
+        await worker.ReconcileOnceAsync();
+        var receipt = await (await Write("pvp/pulse", match)).Content.ReadFromJsonAsync<PvpEscrowResultDto>();
+        Assert.Equal((await pending).IsSuccessStatusCode ? "FORFEIT" : "SYSTEM_ABORT", receipt!.Outcome);
+        Assert.Equal(30000L, receipt.Players.Sum(p => p.Gold) + receipt.Fee);
+        Assert.Equal(30000L - receipt.Fee, await db.ExecuteScalarAsync<long>(
+            "SELECT SUM(gold) FROM characters WHERE id IN (@CharAId,@CharBId)", hold));
+    }
+
+    [Fact]
+    public async Task PvpConcurrentHoldAndSettlementReplayNeverDuplicateGold()
+    {
+        var (a, ca) = await RegisterAndCreateCharacterAsync("dua");
+        var (b, cb) = await RegisterAndCreateCharacterAsync("dub");
+        var x = await ClaimOnlineSessionAsync(a.AccessToken, ca.CharacterId);
+        var y = await ClaimOnlineSessionAsync(b.AccessToken, cb.CharacterId);
+        const string server = "srv-test-1";
+        var hold = new PvpHoldRequest(Guid.NewGuid(), server, 1000,
+            ca.CharacterId, x.SessionGeneration, new(ca.CharacterId, "mock_vankhe", 71, 32, 10, 5),
+            cb.CharacterId, y.SessionGeneration, new(cb.CharacterId, "mock_vankhe", 75, 42, 11, 5),
+            x.Character.Revision, y.Character.Revision);
+        Task<HttpResponseMessage> Send(string action, object payload) =>
+            client.SendAsync(InternalPost("/internal/v1/pvp/" + action, payload));
+
+        foreach (long stake in new[] { -1000, 0, 500, 1500, 11000 })
+            Assert.Equal(HttpStatusCode.BadRequest, (await Send("hold", hold with { StakeEach = stake })).StatusCode);
+        for (int i = 1; i <= 10; ++i) Assert.True(ValidationRules.IsValidPvpStake(i * 1000));
+        Assert.Equal(HttpStatusCode.BadRequest, (await Send("hold", hold with { PreArenaA = hold.PreArenaB })).StatusCode);
+        Assert.Equal(HttpStatusCode.Conflict, (await Send("hold", hold with { CharBGeneration = 999 })).StatusCode);
+        Assert.Equal(HttpStatusCode.Conflict, (await Send("hold", hold with { ServerInstanceId = "other" })).StatusCode);
+
+        var attempts = await Task.WhenAll(Send("hold", hold), Send("hold", hold));
+        Assert.All(attempts, r => Assert.Equal(HttpStatusCode.OK, r.StatusCode));
+        Assert.Equal(HttpStatusCode.Conflict, (await Send("hold", hold with { StakeEach = 2000 })).StatusCode);
+        Assert.Equal(HttpStatusCode.Conflict, (await Send("hold", hold with {
+            InviteId = Guid.NewGuid(), RevisionA = x.Character.Revision + 1, RevisionB = y.Character.Revision + 1 })).StatusCode);
+        var match = new PvpActiveRequest(hold.InviteId, Guid.NewGuid(), server);
+        Assert.Equal(HttpStatusCode.Conflict, (await Send("active", match)).StatusCode);
+        foreach (string stage in new[] { "bind", "bind", "active", "active", "pulse" })
+            (await Send(stage, match)).EnsureSuccessStatusCode();
+        var result = new PvpSettleRequest(match.MatchId, "WIN", -1, server);
+        Assert.Equal(HttpStatusCode.Conflict, (await Send("settle", result)).StatusCode);
+        Assert.Equal(HttpStatusCode.Conflict, (await Send("settle", result with { Outcome = "DRAW" })).StatusCode);
+        result = result with { Outcome = "DRAW", WinnerCharacterId = null };
+        var replies = await Task.WhenAll(Send("settle", result), Send("settle", result));
+        foreach (var response in replies)
+        {
+            response.EnsureSuccessStatusCode();
+            var receipt = await response.Content.ReadFromJsonAsync<PvpEscrowResultDto>();
+            Assert.Equal(200, receipt!.Fee);
+            Assert.Equal(2, receipt.Players.Length);
+            Assert.All(receipt.Players, player =>
+            {
+                Assert.Equal(14900, player.Gold);
+                Assert.Equal(0, player.Journey);
+                Assert.Equal(3, player.Revision);
+            });
+        }
+        Assert.Equal(HttpStatusCode.Conflict, (await Send("abort", new PvpAbortRequest(hold.InviteId, server))).StatusCode);
+    }
+
+    [Fact]
     public async Task PvpEscrowHoldActiveSettleAndAbortAreAtomicAndIdempotent()
     {
         var (authA, chA) = await RegisterAndCreateCharacterAsync("pva");
@@ -273,9 +385,11 @@ public sealed class OnlineBackendIntegrationTests : IClassFixture<WebApplication
             new PvpPreArenaState(chA.CharacterId, "mock_vankhe", 120, 60, 16.5f, 2.3f),
             chB.CharacterId,
             aggB.SessionGeneration,
-            new PvpPreArenaState(chB.CharacterId, "mock_vankhe", 120, 60, 18.0f, 2.3f));
+            new PvpPreArenaState(chB.CharacterId, "mock_vankhe", 120, 60, 18.0f, 2.3f), aggA.Character.Revision, aggB.Character.Revision);
 
         Assert.Equal(HttpStatusCode.OK, (await client.SendAsync(InternalPost("/internal/v1/pvp/hold", holdReq))).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await client.SendAsync(InternalPost("/internal/v1/pvp/bind",
+            new PvpActiveRequest(inviteId, matchId, "srv-test-1")))).StatusCode);
         Assert.Equal(HttpStatusCode.OK, (await client.SendAsync(InternalPost("/internal/v1/pvp/active",
             new PvpActiveRequest(inviteId, matchId, "srv-test-1")))).StatusCode);
 
@@ -566,7 +680,7 @@ public sealed class OnlineBackendIntegrationTests : IClassFixture<WebApplication
         var badStake = new PvpHoldRequest(
             Guid.NewGuid(), "srv-test-1", 500,
             chA.CharacterId, aggA.SessionGeneration, new PvpPreArenaState(chA.CharacterId, "mock_vankhe", 110, 50, 16f, 2.3f),
-            chB.CharacterId, aggB.SessionGeneration, new PvpPreArenaState(chB.CharacterId, "mock_suonghoa", 105, 40, 5f, 3.0f));
+            chB.CharacterId, aggB.SessionGeneration, new PvpPreArenaState(chB.CharacterId, "mock_vankhe", 105, 40, 5f, 3.0f), aggA.Character.Revision, aggB.Character.Revision);
         Assert.Equal(HttpStatusCode.BadRequest, (await client.SendAsync(InternalPost("/internal/v1/pvp/hold", badStake))).StatusCode);
 
         // Valid stake 2000 holds gold and persists pre-Arena checkpoints inside transaction.

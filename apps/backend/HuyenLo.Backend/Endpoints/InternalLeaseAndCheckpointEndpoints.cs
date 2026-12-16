@@ -54,6 +54,9 @@ public static class InternalLeaseAndCheckpointEndpoints
             if (!string.IsNullOrEmpty(existingLease.ServerInstanceId) && existingLease.ExpiresAt > DateTime.UtcNow)
                 return Results.Conflict(new ApiError("LEASE_ACTIVE", "Character already holds an active lease."));
 
+            if (await PvpEscrows.Pending(conn, tx, req.CharacterId))
+                return Results.Conflict(new ApiError("PVP_BUSY", "Waiting for duel settlement."));
+
             long nextGeneration = Math.Max(1L, existingLease.SessionGeneration + 1L);
 
             await conn.ExecuteAsync(
@@ -118,7 +121,7 @@ public static class InternalLeaseAndCheckpointEndpoints
                 return Results.Conflict(new ApiError("STALE_LEASE", "Release rejected due to stale generation or wrong server."));
             }
 
-            if (req.FinalCheckpoint != null)
+            if (req.FinalCheckpoint != null && !await PvpEscrows.Pending(conn, tx, req.CharacterId))
             {
                 await WriteCheckpointIfMonotonicAsync(conn, tx, req.FinalCheckpoint with
                 {
@@ -146,6 +149,8 @@ public static class InternalLeaseAndCheckpointEndpoints
             if (lease.SessionGeneration != req.SessionGeneration || lease.ExpiresAt <= DateTime.UtcNow)
                 return Results.Conflict(new ApiError("STALE_LEASE", "Active matching lease required for checkpoint write."));
 
+            if (await PvpEscrows.Pending(conn, tx, req.CharacterId))
+                return Results.Conflict(new ApiError("PVP_BUSY", "Pre-arena checkpoint protected."));
             bool written = await WriteCheckpointIfMonotonicAsync(conn, tx, req);
             // A lost ACK may repeat the identical checkpoint, never a changed payload.
             if (!written) written = await conn.ExecuteScalarAsync<bool>("""

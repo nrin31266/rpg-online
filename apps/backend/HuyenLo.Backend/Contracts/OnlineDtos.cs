@@ -189,7 +189,9 @@ public sealed record LootClaimRequest(
     string? MapId = null);
 
 public sealed record PotionDebit(Guid CommandId, long CharacterId, string ServerInstanceId,
-    long SessionGeneration, long Sequence, long ItemId, string TemplateId, long ExpectedRevision, bool Recovery);
+    long SessionGeneration, long Sequence, long ItemId, string TemplateId, long ExpectedRevision, bool Recovery,
+    [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    string? MatchId = null);
 
 public sealed record LootClaimResponse(bool Ok, long NewRevision, ItemInstanceDto ClaimedItem, string Message);
 
@@ -204,7 +206,7 @@ public sealed record PvpHoldRequest(
     PvpPreArenaState PreArenaA,
     long CharBId,
     long CharBGeneration,
-    PvpPreArenaState PreArenaB);
+    PvpPreArenaState PreArenaB, long RevisionA, long RevisionB);
 
 public sealed record PvpActiveRequest(Guid InviteId, Guid MatchId, string ServerInstanceId);
 
@@ -212,7 +214,9 @@ public sealed record PvpSettleRequest(Guid MatchId, string Outcome, long? Winner
 
 public sealed record PvpAbortRequest(Guid InviteId, string ServerInstanceId, string? Reason = null);
 
-public sealed record PvpEscrowResultDto(bool Ok, Guid InviteId, Guid? MatchId, string Phase, string? Outcome, long? WinnerCharacterId, string Message);
+public sealed record DuelBalance(long Id, long Gold, int Journey, long Revision, long CheckpointSeq, bool Q9Ready);
+public sealed record PvpEscrowResultDto(bool Ok, Guid InviteId, Guid? MatchId, string Phase, string? Outcome,
+    long? WinnerCharacterId, long Fee, DuelBalance[] Players);
 
 public static class ValidationRules
 {
@@ -263,7 +267,6 @@ public static class ValidationRules
 
     public static bool IsValidPvpStake(long stake)
     {
-        if (stake == 0) return true;
         return stake >= 1000 && stake <= 10000 && stake % 1000 == 0;
     }
 

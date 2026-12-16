@@ -69,6 +69,8 @@ internal static class EconomyWrites
             return Results.BadRequest(new ApiError("INVALID_POTION", "Invalid potion."));
         // Recovery resolves a queued debit whose predecessor may have committed
         // just before a crash. Revision is a transport precondition, not its identity.
+        // Unity serializes unset string fields as "". Preserve pre-V005 replay hashes.
+        if (req.MatchId == "") req = req with { MatchId = null };
         var hash = ValidationRules.ComputePayloadHash(req with { Recovery = false, ExpectedRevision = 0 });
         await using var conn = await db.OpenConnectionAsync();
         await using var tx = await conn.BeginTransactionAsync();
@@ -78,6 +80,22 @@ internal static class EconomyWrites
         if (cached.Hash != null)
             return cached.Hash == hash ? Results.Content(cached.Result, "application/json")
                 : Results.Conflict(new ApiError("IDEMPOTENCY_CONFLICT", "Different debit."));
+        if (!string.IsNullOrEmpty(req.MatchId))
+        {
+            if (!Guid.TryParse(req.MatchId, out var match) || !await conn.ExecuteScalarAsync<bool>("""
+                SELECT true FROM pvp_escrows WHERE match_id=@match AND server_instance_id=@ServerInstanceId
+                    AND @CharacterId IN (char_a_id,char_b_id) AND (phase='ACTIVE' OR @Recovery) FOR UPDATE
+                """, new { match, req.ServerInstanceId, req.CharacterId, req.Recovery }, tx))
+                return Results.Conflict(new ApiError("PVP_STATE_CONFLICT", "Invalid match."));
+            int changed = await conn.ExecuteAsync("""
+                INSERT INTO pvp_potion_usage(match_id,character_id,kind,used) VALUES (@match,@CharacterId,@kind,1)
+                ON CONFLICT (match_id,character_id,kind) DO UPDATE SET used=pvp_potion_usage.used+1
+                WHERE pvp_potion_usage.used<3
+                """, new { match, req.CharacterId, kind = req.TemplateId.StartsWith("pot_hp_") ? "hp" : "mp" }, tx);
+            if (changed != 1) return Results.Conflict(new ApiError("PVP_QUOTA", "No doses left."));
+        }
+        else if (await PvpEscrows.Pending(conn, tx, req.CharacterId))
+            return Results.Conflict(new ApiError("PVP_BUSY", "Match required."));
         // An expired lease is recoverable only by the original writer, before
         // another generation acquires the row. A released lease is never valid.
         int ordered = await conn.ExecuteAsync("""

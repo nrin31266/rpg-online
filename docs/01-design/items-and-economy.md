@@ -229,11 +229,12 @@ Nhân vật không tự hồi khi thiếu thức ăn. Thức ăn là nguồn h�
 | Hồi Thành Phù | P1 | Cast 3 s về làng; damage hủy cast | 150 |
 | Na Di Phù | P1, hướng tạm chốt | Dịch chuyển nhanh tới vùng đã mở; dùng không giới hạn khi còn hạn | Chưa chốt |
 
-**Cược tỷ thí 1v1 — đã chốt:** gặp Hạo Vũ, chọn đối thủ và cược **1.000–10.000 Vàng**, tăng từng **1.000 Vàng**. Người được mời phải chấp nhận đúng mức đó. Hai người chênh không quá 5 cấp; đấu một hiệp. Lời mời hết hạn sau 20 s.
+<a id="pvp-online"></a>
+**Cược tỷ thí 1v1 Online** — Cả hai phải ở Vân Khê Thôn. Mời từ menu người chơi hoặc đứng gần Hạo Vũ để chọn đối thủ. Mỗi bên cược **1.000–10.000 Vàng**, tăng từng **1.000 Vàng**. Người được mời phải chấp nhận đúng mức đó. Hai người chênh không quá 5 cấp; đấu một hiệp. Lời mời hết hạn sau 20 s.
 
 Trước khi bắt đầu, giao diện ghi rõ cược của mỗi người, tổng quỹ cược, phí và trạng thái tạm giữ. Backend kiểm đủ tiền và tạm giữ cược của cả hai trong cùng một giao dịch. Chỉ khi thành công, Game Server mới tạo MatchId, đếm ngược và mở trận; thất bại không được trừ riêng tiền của một bên. Kết thúc trận, hai người trở về Vân Khê Thôn.
 
-**Kết quả và tiền:** Hạ đối thủ HP = 0 hoặc đối thủ disconnect **sau khi Active** thì thắng; người disconnect trước bị FORFEIT. Nếu cả hai mất kết nối trong cùng một tick mà không xác định được ai trước, hoặc Game Server/backend/system lỗi làm trận bị abort, xử **SYSTEM_ABORT**, hoàn **100%** cho cả hai, không phí và không xử thua. Hết 120 s khi cả hai còn sống là **Hòa**, không so HP hay %HP.
+**Kết quả và tiền:** Hạ đối thủ HP = 0 hoặc đối thủ disconnect **sau khi Active** thì thắng; người disconnect trước bị FORFEIT. Nếu cả hai mất kết nối trong cùng một tick mà không xác định được ai trước, hoặc Game Server/backend/system lỗi làm trận bị abort, xử **SYSTEM_ABORT**, hoàn **100%** cho cả hai, không phí và không xử thua. Xử lý đủ các đòn đã đến thời điểm gây sát thương trong tick cuối. Nếu cả hai cùng về 0 HP trong một tick hoặc hết 120 s mà cả hai còn sống thì **Hòa**, không so HP hay %HP. Đầu hàng khi đang giao đấu tính như ngắt kết nối sau Active.
 
 Disconnect trước Active/khi còn đếm ngược, hết lời mời hoặc không thể bắt đầu thì hủy và hoàn **100% cược cho mỗi người**. Trận có người thắng (kể cả FORFEIT): hệ thống giữ **10% tổng pot**, người thắng nhận **90% tổng pot**. Hòa: mỗi người nhận lại **90% cược của chính mình**, mỗi người mất 10%.
 

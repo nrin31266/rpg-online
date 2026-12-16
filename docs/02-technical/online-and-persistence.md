@@ -27,7 +27,19 @@ Clients may anticipate visuals, not damage. Dead actors still receive valid worl
 
 Only HELD ACK permits creating/binding MatchId/countdown; ACTIVE must ACK before combat/**120 s** clock. Settlement never debits stakes again.
 
-**Outcomes:** Server sends WIN/LOSE/DRAW/FORFEIT/SYSTEM_ABORT + MatchId. HP0 decides combat victory. Disconnect after ACTIVE forfeits immediately, with no in-match reconnect grace; pre-ACTIVE cancels/refunds100%. Simultaneous disconnect in the same tick, unprovable order or server/backend failure affecting both means SYSTEM_ABORT, not callback-order forfeit.
+<a id="online-duels"></a>
+**ONL-08 transport and recovery.** The Dedicated reserves one of two preloaded Luận Võ Đài scene handles with independent PhysicsScene2D worlds before holding funds. A busy pool rejects admission. The owning server calls these internal POST routes under `/internal/v1/pvp/` with its serverInstanceId.
+
+| Route | Identity and effect |
+| --- | --- |
+| `hold` | inviteId, stakeEach, both IDs, generations, revisions and village snapshots. Reject a changed payload for an existing inviteId. |
+| `bind` | Attach a unique matchId once to the held inviteId. Start the 10 s movement countdown after both scene admissions. |
+| `active`, `pulse` | Verify both IDs and leases. Active opens combat. Pulse refreshes the heartbeat every 5 s or returns the existing terminal receipt. |
+| `settle`, `abort` | Settle by matchId and outcome, including winnerCharacterId only for WIN or FORFEIT. Abort by inviteId. The row lock serializes settlement with orphan refunds. |
+
+V005 stores a request hash, heartbeat, fee, terminal receipt and per-match Potion counts. Debit uses the ONL-06 journal with matchId and per-character HP/MP limits. No arena checkpoint replaces the pre-match snapshot. Ordinary saves and conflicting mutations wait for settlement. The server restores village vitals on return, manually or after 60 s. Unbound holds older than 60 s and bound matches with no heartbeat for 90 s are eligible for refund. Read the receipt before retrying any conflicting outcome.
+
+**Outcomes:** Server sends WIN/DRAW/FORFEIT/SYSTEM_ABORT + MatchId. The loser is implicit in WIN or FORFEIT. HP0 decides combat victory. Disconnect after ACTIVE forfeits immediately, with no in-match reconnect grace; pre-ACTIVE cancels/refunds100%. Simultaneous disconnect in the same tick, unprovable order or server/backend failure affecting both means SYSTEM_ABORT. Clients continuously send motor frames while idle. At disconnect or timeout, if both streams have been silent for more than 2 s, the server treats the order as unknown.
 
 At **120 s**, surviving participants DRAW without comparing HP.
 
