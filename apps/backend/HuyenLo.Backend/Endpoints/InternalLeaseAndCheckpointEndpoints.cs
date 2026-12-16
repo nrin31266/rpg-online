@@ -12,6 +12,9 @@ public static class InternalLeaseAndCheckpointEndpoints
     {
         var grp = app.MapGroup("/internal/v1").AddEndpointFilter<InternalSecretFilter>();
 
+        grp.MapPost("/leases/resume", SessionRecovery.Resume);
+        grp.MapPost("/revive", SessionRecovery.Revive);
+
         grp.MapPost("/leases/claim", async (ClaimLeaseRequest req, NpgsqlDataSource db) =>
         {
             if (string.IsNullOrWhiteSpace(req.ServerInstanceId))

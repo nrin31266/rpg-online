@@ -12,6 +12,9 @@ namespace HuyenLo.Probes.Network
         float accumulator;
         Vector2 correction;
         MoveInputPayload buffered;
+#if HUYENLO_SMOKE
+        internal uint Sent => sent;
+#endif
         internal Vector2 Position => motor.Position;
         internal void SetSpeed(float value) => motor.EquipmentMoveSpeedMultiplier = value;
 
@@ -23,6 +26,18 @@ namespace HuyenLo.Probes.Network
             motor = OnlineZone.Spawn(zone, entry.position, true);
             motor.EquipmentMoveSpeedMultiplier = entry.owner.speed;
             motor.GetComponent<Rigidbody2D>().simulated = alive;
+        }
+
+        internal void Resume()
+        {
+            buffered = default;
+            accumulator = 0;
+            correction = default;
+            // Preserve sequence numbers, but never replay movement from before death.
+            for (uint i = acknowledged + 1; i <= sent; i++)
+                history[i % history.Length] = new MoveInputPayload { tick = i };
+            alive = true;
+            motor.GetComponent<Rigidbody2D>().simulated = true;
         }
 
         internal void Stop()

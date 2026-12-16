@@ -75,6 +75,15 @@ namespace HuyenLo.Probes.Network
                 zone.safe = safe;
                 Debug.Log($"ZONE {zone.id} world={zone.World.GetHashCode()} safe={safe}");
             }
+#if UNITY_SERVER
+            if (Environment.GetEnvironmentVariable("HUYENLO_TICK_STATS") == "1")
+            {
+                var roots = Maps.Values.SelectMany(z => z.gameObject.scene.GetRootGameObjects()).ToArray();
+                int Count<T>() where T : Component => roots.Sum(r => r.GetComponentsInChildren<T>().Length);
+                Debug.Log($"HEADLESS cameras={Count<Camera>()} canvases={Count<Canvas>()} audio={Count<AudioSource>()} " +
+                    $"particles={Count<ParticleSystem>()} renderers={Count<Renderer>()} colliders={Count<Collider2D>()}");
+            }
+#endif
             Ready = true;
             Debug.Log("WORLD_READY zones=8");
         }

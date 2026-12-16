@@ -1,3 +1,4 @@
+using System.Text.Json;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
@@ -34,6 +35,138 @@ public sealed class OnlineBackendIntegrationTests : IClassFixture<WebApplication
     }
 
     private static string UniqueUser(string prefix) => $"{prefix}{Guid.NewGuid():N}"[..16];
+    [Fact]
+    public async Task RecoveryOrphanHonorsDeadlinesAndPreservesFencing()
+    {
+        var (a, ca) = await RegisterAndCreateCharacterAsync("oha");
+        var (b, cb) = await RegisterAndCreateCharacterAsync("ohb");
+        var x = await ClaimOnlineSessionAsync(a.AccessToken, ca.CharacterId);
+        var y = await ClaimOnlineSessionAsync(b.AccessToken, cb.CharacterId);
+        const string server = "srv-test-1";
+        var hold = new PvpHoldRequest(Guid.NewGuid(), server, 1000,
+            ca.CharacterId, x.SessionGeneration, new(ca.CharacterId, "mock_vankhe", 70, 30, 10, 5),
+            cb.CharacterId, y.SessionGeneration, new(cb.CharacterId, "mock_vankhe", 75, 42, 11, 5),
+            x.Character.Revision, y.Character.Revision);
+        var worker = ActivatorUtilities.CreateInstance<OrphanReconcilerWorker>(services);
+        await using var db = await services.GetRequiredService<NpgsqlDataSource>().OpenConnectionAsync();
+        Task<long> Sum() => db.ExecuteScalarAsync<long>(
+            "SELECT SUM(gold) FROM characters WHERE id IN (@CharAId,@CharBId)", hold);
+        var rotation = new { commandId = Guid.NewGuid(), characterId = ca.CharacterId,
+            sessionGeneration = x.SessionGeneration, serverInstanceId = server };
+        (await Write("pvp/hold", hold)).EnsureSuccessStatusCode();
+        Assert.Equal(HttpStatusCode.Conflict, (await Write("leases/resume", rotation)).StatusCode);
+        await worker.ReconcileOnceAsync();
+        Assert.Equal(28000, await Sum());
+        await db.ExecuteAsync("UPDATE pvp_escrows SET created_at=NOW()-INTERVAL '61 seconds' WHERE invite_id=@InviteId", hold);
+        await Task.WhenAll(worker.ReconcileOnceAsync(), worker.ReconcileOnceAsync());
+        Assert.Equal(30000, await Sum());
+        Assert.Equal(1, await db.ExecuteScalarAsync<int>("""
+            SELECT COUNT(*) FROM pvp_escrows WHERE invite_id=@InviteId AND fee=0 AND outcome='SYSTEM_ABORT'
+              AND receipt IS NOT NULL AND settled_at IS NOT NULL
+            """, hold));
+        await db.ExecuteAsync("UPDATE character_leases SET expires_at=NOW()-INTERVAL '1 second' WHERE character_id=@CharAId", hold);
+        Assert.Equal(HttpStatusCode.Conflict, (await Write("leases/resume", rotation)).StatusCode);
+        var next = await ClaimOnlineSessionAsync(a.AccessToken, ca.CharacterId);
+        Assert.True(next.SessionGeneration > x.SessionGeneration);
+        Assert.Equal(HttpStatusCode.Conflict, (await Write("leases/resume", rotation)).StatusCode);
+        Assert.Equal(30000, await Sum());
+    }
+
+    [Fact]
+    public async Task ResumeRotatesOnceAndRejectsOldWriter()
+    {
+        var (auth, ch) = await RegisterAndCreateCharacterAsync("rsm");
+        var actor = await ClaimOnlineSessionAsync(auth.AccessToken, ch.CharacterId);
+        long gen = actor.SessionGeneration;
+        Task<HttpResponseMessage> Resume(Guid id, string server = "srv-test-1") =>
+            client.SendAsync(InternalPost("/internal/v1/leases/resume", new {
+                commandId = id, characterId = ch.CharacterId, sessionGeneration = gen, serverInstanceId = server }));
+        Assert.Equal(HttpStatusCode.Conflict, (await Resume(Guid.NewGuid(), "other")).StatusCode);
+        var ids = new[] { Guid.NewGuid(), Guid.NewGuid() };
+        var attempts = await Task.WhenAll(Resume(ids[0]), Resume(ids[1]));
+        Assert.Single(attempts.Where(a => a.IsSuccessStatusCode));
+        int winner = attempts[0].IsSuccessStatusCode ? 0 : 1;
+        Assert.Equal(HttpStatusCode.Conflict, attempts[1 - winner].StatusCode);
+        var replay = await Resume(ids[winner]);
+        replay.EnsureSuccessStatusCode();
+        Assert.Equal(gen + 1, (await replay.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("sessionGeneration").GetInt64());
+        var cp = new CheckpointWriteDto(ch.CharacterId, gen, 9, "mock_vankhe", 70, 40, 32, 6);
+        Assert.Equal(HttpStatusCode.Conflict, (await client.SendAsync(InternalPost("/internal/v1/checkpoints", cp))).StatusCode);
+        Assert.Equal(HttpStatusCode.Conflict, (await client.SendAsync(InternalPost("/internal/v1/leases/release",
+            new ReleaseLeaseRequest(ch.CharacterId, gen, "srv-test-1", null)))).StatusCode);
+        (await client.SendAsync(InternalPost("/internal/v1/checkpoints", cp with { SessionGeneration = gen + 1 }))).EnsureSuccessStatusCode();
+    }
+
+    [Fact]
+    public async Task ReviveConsumesOneScrollDespiteReplayAndRejectsSecondChoice()
+    {
+        var (auth, ch) = await RegisterAndCreateCharacterAsync("rev");
+        var actor = await ClaimOnlineSessionAsync(auth.AccessToken, ch.CharacterId);
+        long gen = actor.SessionGeneration;
+        var items = actor.Items.Append(new ItemInstanceDto(0, 0, 59, "util_hoi_sinh_phu", 0, 0, 2, 0)).ToArray();
+        var setup = await client.SendAsync(InternalPost("/internal/v1/economy/commit", new {
+            commandId = Guid.NewGuid(), characterId = ch.CharacterId, sessionGeneration = gen,
+            expectedRevision = actor.Character.Revision, items }));
+        setup.EnsureSuccessStatusCode();
+        var data = (await setup.Content.ReadFromJsonAsync<CommitResultDto>())!;
+        long scroll = data.Items!.Single(i => i.Slot == 59).Id;
+        var dead = new CheckpointWriteDto(ch.CharacterId, gen, 10, "mock_suonghoa", 0, 7, 3, 4);
+        var id = Guid.NewGuid();
+        Task<HttpResponseMessage> Revive(Guid commandId, long scrollId) =>
+            client.SendAsync(InternalPost("/internal/v1/revive", new {
+                commandId, characterId = ch.CharacterId, sessionGeneration = gen, serverInstanceId = "srv-test-1",
+                deathSeq = 10, expectedRevision = data.NewRevision, scrollId,
+                checkpoint = dead with { CheckpointSeq = 11, Hp = 50, MapId = scrollId == 0 ? "mock_vankhe" : dead.MapId } }));
+        Assert.Equal(HttpStatusCode.Conflict, (await Revive(id, scroll)).StatusCode);
+        (await client.SendAsync(InternalPost("/internal/v1/checkpoints", dead))).EnsureSuccessStatusCode();
+        Assert.Equal(HttpStatusCode.Conflict, (await Revive(Guid.NewGuid(), long.MaxValue)).StatusCode);
+        Assert.All(await Task.WhenAll(Revive(id, scroll), Revive(id, scroll)), r => r.EnsureSuccessStatusCode());
+        Assert.Equal(HttpStatusCode.Conflict, (await Revive(id, 0)).StatusCode);
+        Assert.Equal(HttpStatusCode.Conflict, (await Revive(Guid.NewGuid(), 0)).StatusCode);
+        (await client.SendAsync(InternalPost("/internal/v1/leases/release",
+            new ReleaseLeaseRequest(ch.CharacterId, gen, "srv-test-1", null)))).EnsureSuccessStatusCode();
+        var reloaded = await ClaimOnlineSessionAsync(auth.AccessToken, ch.CharacterId);
+        Assert.Equal(data.NewRevision + 1, reloaded.Character.Revision);
+        Assert.Equal(50, reloaded.Checkpoint.Hp);
+        Assert.Equal(1, reloaded.Items.Single(i => i.Id == scroll).Quantity);
+        Assert.Equal(actor.Character.Gold, reloaded.Character.Gold);
+    }
+
+
+    [Fact]
+    public async Task ConcurrentReviveChoicesHaveOneReceiptAndOneCheckpoint()
+    {
+        var (auth, ch) = await RegisterAndCreateCharacterAsync("two");
+        var actor = await ClaimOnlineSessionAsync(auth.AccessToken, ch.CharacterId);
+        long gen = actor.SessionGeneration;
+        var setup = await client.SendAsync(InternalPost("/internal/v1/economy/commit", new {
+            commandId = Guid.NewGuid(), characterId = ch.CharacterId, sessionGeneration = gen,
+            expectedRevision = actor.Character.Revision,
+            items = actor.Items.Append(new ItemInstanceDto(0, 0, 59, "util_hoi_sinh_phu", 0, 0, 1, 0)).ToArray() }));
+        setup.EnsureSuccessStatusCode();
+        var data = (await setup.Content.ReadFromJsonAsync<CommitResultDto>())!;
+        long scroll = data.Items!.Single(i => i.Slot == 59).Id;
+        var dead = new CheckpointWriteDto(ch.CharacterId, gen, 10, "mock_suonghoa", 0, 7, 3, 4);
+        (await client.SendAsync(InternalPost("/internal/v1/checkpoints", dead))).EnsureSuccessStatusCode();
+        Task<HttpResponseMessage> Choose(long scrollId) =>
+            client.SendAsync(InternalPost("/internal/v1/revive", new {
+                commandId = Guid.NewGuid(), characterId = ch.CharacterId, sessionGeneration = gen,
+                serverInstanceId = "srv-test-1", deathSeq = 10, expectedRevision = data.NewRevision, scrollId,
+                checkpoint = dead with { CheckpointSeq = 11, Hp = scrollId == 0 ? 100 : 50,
+                    MapId = scrollId == 0 ? "mock_vankhe" : dead.MapId } }));
+        var results = await Task.WhenAll(Choose(scroll), Choose(0));
+        Assert.Single(results.Where(r => r.IsSuccessStatusCode));
+        Assert.Single(results.Where(r => r.StatusCode == HttpStatusCode.Conflict));
+        bool paid = results[0].IsSuccessStatusCode;
+        (await client.SendAsync(InternalPost("/internal/v1/leases/release",
+            new ReleaseLeaseRequest(ch.CharacterId, gen, "srv-test-1", null)))).EnsureSuccessStatusCode();
+        var saved = await ClaimOnlineSessionAsync(auth.AccessToken, ch.CharacterId);
+        Assert.Equal(data.NewRevision + 1, saved.Character.Revision);
+        Assert.Equal(paid ? dead.MapId : "mock_vankhe", saved.Checkpoint.MapId);
+        Assert.Equal(paid ? 50 : 100, saved.Checkpoint.Hp);
+        Assert.Equal(!paid, saved.Items.Any(i => i.Id == scroll));
+        Assert.Equal(actor.Character.Gold, saved.Character.Gold);
+    }
 
     private async Task<(AuthResponse Auth, CharacterSummaryDto Character)> RegisterAndCreateCharacterAsync(string prefix, int headIndex = 1)
     {

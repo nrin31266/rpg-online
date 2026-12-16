@@ -15,10 +15,25 @@ namespace HuyenLo.Probes.Network
     public struct MobSample
     {
         public int slot, life, hp, maxHp;
-        public Vector2 position;
+        public NetworkPoint point;
+        [FishNet.CodeGenerating.ExcludeSerialization]
+        public Vector2 position { get => point.Read(); set => point = new NetworkPoint(value); }
         public uint target;
         public byte state, effects;
         public bool left, linh, ranged;
+    }
+
+    public struct MobMotion
+    {
+        public int slot, life;
+        public NetworkPoint point;
+    }
+
+    public struct MobMovement : IBroadcast
+    {
+        public int epoch;
+        public uint tick;
+        public MobMotion[] changes;
     }
 
     public struct MobDeltaSnapshot : IBroadcast

@@ -35,7 +35,8 @@ namespace HuyenLo.Probes.Network
             public OnlineZone zone;
             public Mob[] mobs;
             public readonly List<Player> viewers = new();
-            public readonly List<MobSample> changes = new(20), movement = new(20);
+            public readonly List<MobSample> changes = new(20);
+            public readonly List<MobMotion> movement = new(40);
         }
 
         sealed class Mob
@@ -177,16 +178,30 @@ namespace HuyenLo.Probes.Network
                 (m.boss?.IsSlowed == true ? 4 : 0) | (m.boss?.CuongMachActive == true ? 8 : 0))
         };
 
-        void Flush(Population world, Player only, bool reliable)
+        void SendMovement(Population world)
         {
-            var buffer = reliable ? world.changes : world.movement;
+            if (world.movement.Count == 0) return;
+            var msg = new MobMovement { tick = tick, changes = world.movement.ToArray() };
+            world.movement.Clear();
+            foreach (var p in world.viewers)
+            {
+                if (!Active(p)) continue;
+                msg.epoch = p.epoch;
+                NetworkManager.ServerManager.Broadcast(p.connection, msg, true, Channel.Unreliable);
+            }
+        }
+
+        void Flush(Population world, Player only)
+        {
+            var buffer = world.changes;
             if (buffer.Count == 0) return;
             var msg = new MobDeltaSnapshot { tick = tick, mobs = buffer.ToArray() };
             buffer.Clear();
             void Send(Player p)
             {
+                if (!Active(p)) return;
                 msg.epoch = p.epoch;
-                NetworkManager.ServerManager.Broadcast(p.connection, msg, true, reliable ? Channel.Reliable : Channel.Unreliable);
+                NetworkManager.ServerManager.Broadcast(p.connection, msg, true, Channel.Reliable);
             }
             if (only != null) Send(only);
             else foreach (var p in world.viewers) Send(p);
@@ -199,9 +214,9 @@ namespace HuyenLo.Probes.Network
             foreach (var m in world.mobs)
             {
                 world.changes.Add(SampleMob(m));
-                if (world.changes.Count == 20) Flush(world, p, true);
+                if (world.changes.Count == 20) Flush(world, p);
             }
-            Flush(world, p, true);
+            Flush(world, p);
             foreach (var m in world.mobs)
                 if (m.hp > 0 && m.boss?.ActiveAction.Active == true) Telegraph(p, m);
         }
@@ -211,8 +226,8 @@ namespace HuyenLo.Probes.Network
             if (populations.Count == 0) BootCombat();
             combatClock += dt;
             foreach (var world in populations.Values) world.viewers.Clear();
-            foreach (var p in players.Values)
-                if (Active(p)) populations[p.zone].viewers.Add(p);
+            foreach (var p in writers.Values)
+                if (InWorld(p)) populations[p.zone].viewers.Add(p);
             foreach (var w in populations.Values)
             {
                 foreach (var p in w.viewers)
@@ -237,24 +252,24 @@ namespace HuyenLo.Probes.Network
                             else StepNormal(m, dt);
                         }
                     }
-                    if (w.viewers.Count == 0 || !m.dirty && tick % 5 != 0) continue;
+                    if (w.viewers.Count == 0 || !m.dirty && !SnapshotTick) continue;
                     var s = SampleMob(m);
                     if (m.dirty || s.effects != m.last.effects || s.target != m.last.target ||
                         s.state != m.last.state || s.left != m.last.left || s.hp != m.last.hp)
                     {
                         w.changes.Add(s);
-                        if (w.changes.Count == 20) Flush(w, null, true);
+                        if (w.changes.Count == 20) Flush(w, null);
                     }
                     else if (s.position != m.last.position || tick % 100 == 0)
                     {
-                        w.movement.Add(s);
-                        if (w.movement.Count == 20) Flush(w, null, false);
+                        w.movement.Add(new MobMotion { slot = s.slot, life = s.life, point = s.point });
+                        if (w.movement.Count == 40) SendMovement(w);
                     }
                     m.dirty = false;
                     m.last = s;
                 }
-                Flush(w, null, true);
-                Flush(w, null, false);
+                Flush(w, null);
+                SendMovement(w);
             }
         }
     }

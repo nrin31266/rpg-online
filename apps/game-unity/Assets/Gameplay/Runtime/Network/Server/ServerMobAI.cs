@@ -74,7 +74,7 @@ namespace HuyenLo.Probes.Network
                     m.resolved = true;
                     m.state = State.Recovery;
                     var p = m.target;
-                    if (p != null && Active(p) && p.Alive && p.zone == m.world.zone && CanStrike(m, p, m.ranged))
+                    if (p != null && InWorld(p) && p.Alive && p.zone == m.world.zone && CanStrike(m, p, m.ranged))
                         DamagePlayer(m, p, 1);
                 }
                 if (combatClock < m.recover) return;
@@ -168,6 +168,7 @@ namespace HuyenLo.Probes.Network
 
         void Telegraph(Player p, Mob m)
         {
+            if (!Active(p)) return;
             var a = m.boss.ActiveAction;
             NetworkManager.ServerManager.Broadcast(p.connection, new BossPatternEvent {
                 epoch = p.epoch, slot = m.slot, life = m.life, origin = a.OriginPosition,
@@ -178,6 +179,7 @@ namespace HuyenLo.Probes.Network
 
         void DamagePlayer(Mob m, Player p, float power)
         {
+            if (p.protectedUntil > combatClock) return;
             int damage = Combat.RollDamage(m.stats.attack * power, p.stats.Defense, m.stats.accuracy,
                 p.stats.Evasion, false, out _);
             var cp = p.state.checkpoint;
@@ -190,6 +192,10 @@ namespace HuyenLo.Probes.Network
                 p.motor.GetComponent<Rigidbody2D>().simulated = false;
                 p.action = null;
                 p.focus = null;
+                p.use = null;
+                p.hpEffect.Stop();
+                p.mpEffect.Stop();
+                p.inputs.DiscardPending();
                 StartCoroutine(SaveDeath(p));
             }
             SendOwner(p);
@@ -199,7 +205,7 @@ namespace HuyenLo.Probes.Network
         void Popup(Mob m, int amount, bool critical, Player victim = null)
         {
             foreach (var viewer in m.world.viewers)
-                NetworkManager.ServerManager.Broadcast(viewer.connection, new DamagePopupRpc {
+                if (Active(viewer)) NetworkManager.ServerManager.Broadcast(viewer.connection, new DamagePopupRpc {
                     epoch = viewer.epoch, slot = m.slot, life = m.life, player = victim?.profile.player.spawn ?? 0,
                     position = victim?.Center ?? m.Center, amount = amount, critical = critical
                 });

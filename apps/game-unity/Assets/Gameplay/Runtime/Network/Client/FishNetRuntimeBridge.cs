@@ -47,20 +47,30 @@ namespace HuyenLo.Probes.Network
             {
                 network = NetworkBootstrap.Create(false);
                 network.ClientManager.OnClientConnectionState += State;
+                RegisterRecovery();
                 RegisterCombat();
                 RegisterEconomy();
                 network.ClientManager.RegisterBroadcast<MapLine>((s, _) => { if (s.epoch == epoch) economy?.ChatLine(s); });
-                network.ClientManager.RegisterBroadcast<DuelView>((s, _) => { if (s.epoch == epoch) economy?.DuelState(s); });
+                network.ClientManager.RegisterBroadcast<DuelView>((s, _) =>
+                {
+                    if (!zone || s.epoch != epoch) return;
+                    reconnectBlocked = zone.id == ArenaMockZoneManager.LuanVoDaiZoneId || s.phase >= DuelPhase.Holding;
+                    economy?.DuelState(s);
+                });
                 network.ClientManager.RegisterBroadcast<WorldAdmission>(Admit);
                 network.ClientManager.RegisterBroadcast<AuthoritativeMotorState>(Snapshot);
                 network.ClientManager.RegisterBroadcast<PlayerPresence>(Presence);
                 network.ClientManager.RegisterBroadcast<NetworkPlayerSnapshot>(PeerSnapshot);
                 network.ClientManager.RegisterBroadcast<InspectResult>(Inspected);
             }
+            host = ticket.gameServerHost;
+            port = (ushort)ticket.gameServerPort;
             pending = ticket;
+            ConnectionLabel("Đang kết nối…");
             if (!network.ClientManager.StartConnection(ticket.gameServerHost, (ushort)ticket.gameServerPort))
             {
                 pending = null;
+                HideConnection();
                 return false;
             }
             error = null;
@@ -69,34 +79,41 @@ namespace HuyenLo.Probes.Network
 
         void State(ClientConnectionStateArgs args)
         {
-            if (args.ConnectionState == LocalConnectionState.Started && pending != null)
+            if (args.ConnectionState == LocalConnectionState.Started)
             {
-                network.ClientManager.Broadcast(new TicketProof { ticketId = pending.ticketId, characterId = pending.characterId });
-                pending = null;
+                if (recovering) network.ClientManager.Broadcast(resume);
+                else if (pending != null)
+                {
+                    network.ClientManager.Broadcast(new TicketProof { ticketId = pending.ticketId, characterId = pending.characterId });
+                    pending = null;
+                }
+                return;
             }
             if (args.ConnectionState != LocalConnectionState.Stopped) return;
             pending = null;
-            if (!entered) return;
-            Physics2D.simulationMode = previousMode;
-            peers.Clear();
-            combat = null;
-            economy?.CloseChat();
-            economy = null;
-            prediction = null;
-            hud = null;
-            entered = false;
-            epoch = 0;
-            zone = null;
-            if (view) Destroy(view.gameObject);
-            SceneManager.LoadScene("CombatArena");
+            if (entered && !leaving && !reconnectBlocked && !string.IsNullOrEmpty(resume.token))
+            {
+                BeginRecovery();
+                DropView();
+                retryAt = Time.realtimeSinceStartup + .35f;
+            }
+            else ReturnToMenu();
         }
 
         void Admit(WorldAdmission message, Channel channel)
         {
             var scene = SceneManager.GetSceneByName(message.map);
             if (!scene.isLoaded || message.epoch <= epoch) { Disconnect(); return; }
+            if (leaving) return;
+            HideConnection();
+            recovering = false;
+            lastReply = Time.realtimeSinceStartup;
+            nextPulse = 0;
+            reconnectBlocked = message.map == ArenaMockZoneManager.LuanVoDaiZoneId;
             zone = scene.GetRootGameObjects().Select(root => root.GetComponent<OnlineZone>()).Single(z => z);
             SceneManager.SetActiveScene(scene);
+            if (waitingRoom.IsValid() && waitingRoom.isLoaded) SceneManager.UnloadSceneAsync(waitingRoom);
+            waitingRoom = default;
             OnlineRuntimeRegistry.ActiveSession.activeTicket = null;
             if (!entered)
             {
@@ -192,9 +209,9 @@ namespace HuyenLo.Probes.Network
 
         void Update()
         {
-            if (!zone || !IsConnected) return;
+            if (!PollConnection()) return;
             var keys = Keyboard.current;
-            bool blocked = economy.HandleSocial(keys);
+            bool blocked = economy.HandleDeath(keys) || economy.HandleSocial(keys);
             if (blocked || economy.Handle(keys)) keys = null;
             if (keys != null && hud.Handle(keys)) { Disconnect(); return; }
             var input = new MoveInputPayload();
@@ -241,7 +258,13 @@ namespace HuyenLo.Probes.Network
 
         public void Disconnect()
         {
-            if (IsConnectionActive) network.ClientManager.StopConnection();
+            if (leaving) return;
+            leaving = true;
+            exitAt = Time.realtimeSinceStartup + .6f;
+            if (IsConnected && !recovering)
+                network.ClientManager.Broadcast(new LeaveSession { epoch = epoch });
+            else if (IsConnectionActive) network.ClientManager.StopConnection();
+            else ReturnToMenu();
         }
 
 #if HUYENLO_SMOKE
@@ -280,6 +303,16 @@ namespace HuyenLo.Probes.Network
                     combat.Drive(command);
                     economy.Drive(command);
                     economy.DriveSocial(command);
+                    if (command == "revive") economy.RequestRevive(true);
+                    if (command == "village") economy.RequestRevive(false);
+                    if (command == "cut") { network.ClientManager.StopConnection(); return; }
+                    if (command == "invalidMove")
+                    {
+                        for (uint i = 1; i <= 12; i++)
+                            network.ClientManager.Broadcast(new MovementIntent {
+                                epoch = epoch, current = new MoveInputPayload { tick = prediction.Sent + i, horizontal = 100 }
+                            });
+                    }
                     if (command == "quit") { Disconnect(); Invoke(nameof(ExitSmoke), 1); return; }
                     if (command == "focus" && peers.Count != 0) hud.Focus(peers.Keys.First());
                     if (command == "close") hud.Focus(0);

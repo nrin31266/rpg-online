@@ -60,7 +60,7 @@ namespace HuyenLo.Probes.Network
             public int[] skillIds;
             public Checkpoint checkpoint;
         }
-        [Serializable] internal sealed class Ack { public int renewed; public bool ok; public long checkpointSeq; }
+        [Serializable] internal sealed class Ack { public int renewed; public bool ok; public long checkpointSeq, sessionGeneration; }
 #pragma warning restore CS0649
 
         internal sealed class Post<T> where T : class
