@@ -216,7 +216,7 @@ namespace HuyenLo.Probes.Network
             foreach (var w in populations.Values)
             {
                 foreach (var p in w.viewers)
-                    if (p.action != null && combatClock >= p.action.hitAt) Resolve(p);
+                    if (p.duel == null && p.action != null && combatClock >= p.action.hitAt) Resolve(p);
                 foreach (var m in w.mobs)
                 {
                     if (m.hp <= 0)

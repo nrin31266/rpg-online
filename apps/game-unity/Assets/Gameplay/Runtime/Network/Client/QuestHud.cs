@@ -108,9 +108,13 @@ namespace HuyenLo.Probes.Network
                     Btn(frame, $"{Stats[i]}  {values[i]}   +", -240 + i * 160, -91, 143,
                         () => ActQuest(QuestOp.Allocate, index)).interactable = !q.pending && q.points > 0;
                 }
-                if (q.optionalAvailable)
-                    Btn(frame, "Q9 tùy chọn · Gặp Hạo Vũ", 0, -165, 316, () => ActQuest(QuestOp.Accept, id: "Q9"));
-                if (q.optional) Label(frame, "Q9 · Chờ tỷ thí với người chơi khác. Bạn vẫn có thể đi Q10.", 0, -162, 670, 44, 15, Color.white);
+                if (Zone.id == Simulation.ArenaMockZoneManager.VanKheZoneId)
+                    Btn(frame, "Hạo Vũ · Tỷ thí", 191, -165, 200, () => Challenge(true));
+                if (q.optionalReady)
+                    Btn(frame, "Trả Q9 · Hạo Vũ", -124, -165, 270, () => ActQuest(QuestOp.TurnIn, id: "Q9"));
+                else if (q.optionalAvailable)
+                    Btn(frame, "Q9 tùy chọn · Gặp Hạo Vũ", -124, -165, 316, () => ActQuest(QuestOp.Accept, id: "Q9"));
+                else if (q.optional) Label(frame, "Q9 · Chờ tỷ thí. Vẫn có thể đi Q10.", -124, -162, 360, 44, 15, Color.white);
             }
         }
     }

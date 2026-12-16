@@ -103,7 +103,7 @@ Thêm `--headless` để tắt đồ họa. Với `--network`, proxy đặt tr�
 
 Build lại cả Dedicated và Client cùng revision. Khởi động Backend để áp dụng migration V002 trước khi chạy Dedicated. Dùng hai nhân vật mới, qua cổng đông Vân Khê Thôn tới Sương Hoa Nguyên, chọn cùng một Nấm Yêu bằng chuột hoặc F. Đứng gần quái rồi giữ A hoặc nhấn 1. Phím 1–3 dùng các chiêu đã học của phái. Kiểm tra thanh HP mục tiêu, hồi chiêu, MP và thưởng trên từng cửa sổ.
 
-- H bật hoặc dừng Thiên Biến Lệnh. Chọn loài, bật ưu tiên Linh Biến hoặc tắt để bỏ qua. Di chuyển tay để ngừng săn. M hiện tổng số đang sống trên map. Boss và Bù Nhìn chỉ nhận đòn thủ công.
+- Shift+H bật hoặc dừng Thiên Biến Lệnh trong Online. Chọn loài, bật ưu tiên Linh Biến hoặc tắt để bỏ qua. Di chuyển tay để ngừng săn. M hiện tổng số đang sống trên map. Boss và Bù Nhìn chỉ nhận đòn thủ công.
 - Dùng nhân vật thử đã học chiêu Kiếm và Cung để kiểm tra sát thương lan, Bỏng, Đóng Băng và Làm Chậm Boss. Nhân vật mới chỉ có đòn cơ bản. Chọn tài khoản thử riêng vì nhân vật gục vẫn giữ HP bằng 0 khi đăng nhập lại. Luồng hồi sinh thuộc ONL-09.
 - Với bộ dịch vụ loopback riêng, khởi động Dedicated mới, dùng Client QA như ONL-04. Chừa bãi quái đầu tiên cho bài kiểm tra. Chọn thư mục log chưa tồn tại. Lệnh sau kiểm tra hai người cùng đánh, người thứ ba vào muộn, hồi sinh và từ chối lệnh thuộc đời quái cũ.
 
@@ -150,6 +150,23 @@ Trên cụm thử nghiệm riêng của ONL-06, lệnh đầu tạo hai nhân v�
 ```bash
 HL_TEST_API_PORT=15080 python3 tools/check_online_quests.py "$HUYENLO_BUILD_DIR/QA/Client/HuyenLo.x86_64" /tmp/hl-quests --game-port 17770 --headless
 HL_TEST_API_PORT=15080 python3 tools/check_online_quest_saves.py "$HUYENLO_BUILD_DIR/QA/Client/HuyenLo.x86_64" /tmp/hl-saves --game-port 17770 --headless
+```
+
+## ONL-08 — Chat bản đồ và tỷ thí
+
+Khởi động Backend để áp dụng V005 trước khi bật Dedicated. Client và Dedicated cần cùng bản build. Quy trình này chỉ áp dụng cho Online.
+
+- **H** mở bảng chat của vùng hiện tại. **Enter** gửi tin hoặc mở ô nhập nếu chưa chọn thao tác chính. **Esc** đóng bảng. Chuyển vùng sẽ xóa các tin gần đây.
+- Ở Vân Khê Thôn, bấm tên người chơi hoặc **Tab** rồi chọn **Tỷ thí [V]**. Cũng có thể đến gần Hạo Vũ, mở **Q** rồi chọn đối thủ. Kiểm tra [mức cược và phí](../01-design/items-and-economy.md#pvp-online) trước khi nhận lời.
+- Trong đài, di chuyển khi đếm ngược. Sau khi giao đấu, dùng **A** hoặc các phím **1–3** cho chiêu đã học, **6/7** cho bình HP/MP. Chọn **Về thôn** sau khi có kết quả. Người đã nhận Q9 và đủ điều kiện trả riêng ở Hạo Vũ.
+- Cụm thử nghiệm cần database riêng. Dùng cùng biến môi trường và Client QA như ONL-07. Lệnh chat tạo ba nhân vật mới. Hai lượt PvP tạo dữ liệu cấp 17 qua API nội bộ và chạy bốn tiến trình mỗi lượt. Dùng thư mục log mới, dùng `--render-one` thay `--headless` để chụp giao diện trên một Client trong lượt PvP.
+
+```bash
+export HL_TEST_API_PORT=15080
+qa="$HUYENLO_BUILD_DIR/QA/Client/HuyenLo.x86_64"
+python3 tools/check_online_chat.py "$qa" /tmp/hl-chat --game-port 17770 --headless
+python3 tools/check_online_pvp.py "$qa" /tmp/hl-duels --game-port 17770 --headless --expiry --disconnect
+python3 tools/check_online_pvp.py "$qa" /tmp/hl-draw --game-port 17770 --headless --draw --potions --blackout
 ```
 
 ## Git LFS và làm việc trên hai hệ điều hành

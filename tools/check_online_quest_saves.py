@@ -18,7 +18,7 @@ from check_online_quests import (
 )
 
 
-def seed(label, head, zone, x, y, level, done, active=None, full=False, cls=0, extras=()):
+def seed(label, head, zone, x, y, level, done, active=None, full=False, cls=0, extras=(), skills=None):
     account, cid, token = api.create(head)
     ticket = api.post(f"/api/v1/characters/{cid}/ticket", {}, bearer=token)
     actor = internal("leases/claim", serverInstanceId="fixture", characterId=cid, ticketId=ticket["ticketId"])
@@ -78,7 +78,7 @@ def seed(label, head, zone, x, y, level, done, active=None, full=False, cls=0, e
         attributes=attrs,
         classId=cls,
         classChosenLevel=5 if cls else None,
-        skillIds=[0, 1 if cls == 1 else 4] if cls else [0],
+        skillIds=skills or ([0, 1 if cls == 1 else 4] if cls else [0]),
         resetUsed=bool(cls),
     )
     cp = dict(**ref, checkpointSeq=1, mapId=zone, hp=100, mp=50, safeX=x, safeY=y)

@@ -23,7 +23,7 @@ namespace HuyenLo.Probes.Network
         }
 
         bool Actor(NetworkConnection c, int epoch, out Player p) =>
-            players.TryGetValue(c.ClientId, out p) && Active(p) && p.epoch == epoch && p.Alive;
+            players.TryGetValue(c.ClientId, out p) && Active(p) && p.duel == null && p.epoch == epoch && p.Alive;
 
         Mob FindMob(Player p, int slot, int life)
         {
@@ -99,31 +99,32 @@ namespace HuyenLo.Probes.Network
             }
         }
 
-        void Begin(Player p, Mob m, int skill)
+        void Begin(Player p, Mob m, int skill, Player rival = null)
         {
+            var aim = rival?.Center ?? m.Center;
             var spec = Combat.Skills[skill];
             float delay = skill < 4 ? spec.hit : Combat.BowReleaseDelay(skill) +
-                Combat.BowFlightTicks(m.Center - p.Center, skill) / 30f;
-            p.action = new Cast { origin = p.Center, aim = m.Center, skill = skill, hitAt = combatClock + delay,
+                Combat.BowFlightTicks(aim - p.Center, skill) / 30f;
+            p.action = new Cast { origin = p.Center, aim = aim, skill = skill, hitAt = combatClock + delay,
                 mastery = p.state.character.level >= 13, stats = p.stats };
-            p.action.Add(m);
-            if (skill == 5)
+            if (m != null) p.action.Add(m);
+            if (m != null && skill == 5)
             {
                 Splash(p.action, m);
                 while (p.action.targets.Count < spec.cap) p.action.Add(m);
             }
             p.focus = m;
-            p.focusLife = m.life;
+            p.focusLife = m?.life ?? 0;
             p.state.checkpoint.mp -= spec.mp;
             p.cooldown[skill] = combatClock + spec.cooldown;
             p.lockUntil = combatClock + spec.actionLock;
-            p.motor.FaceAction(m.pos.x >= p.Feet.x ? 1 : -1);
+            p.motor.FaceAction(aim.x >= p.Feet.x ? 1 : -1);
             SendOwner(p);
             foreach (var viewer in players.Values)
                 if (viewer == p || Visible(viewer, p))
                     NetworkManager.ServerManager.Broadcast(viewer.connection, new CastEvent {
-                        epoch = viewer.epoch, spawn = p.profile.player.spawn, skill = skill, slot = m.slot,
-                        life = m.life, hitDelay = delay, from = p.Feet, aim = m.Center
+                        epoch = viewer.epoch, spawn = p.profile.player.spawn, skill = skill, slot = m?.slot ?? -1,
+                        life = m?.life ?? 0, hitDelay = delay, from = p.Feet, aim = aim
                     });
         }
 

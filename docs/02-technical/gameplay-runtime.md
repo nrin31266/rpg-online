@@ -145,7 +145,7 @@ Runtime owns [universal ActiveFocus](#active-focus); Combat owns combat range/ti
 
 Population observation attaches to SpawnManager lifecycle and session/map replication, not a persistent renderer-count subsystem. [Online](online-and-persistence.md#identity-death-receipts) owns durability.
 
-**Map Chat:** Enter opens/submits input; maximum **80 characters**, **1 message / 2 s per playerId**, enforced by Game Server. Same-MapId bubble: at most **two lines**, **4 s** then **0.5 s** fade. No large P0 history. Server banners announce Boss T−60/spawn/death and chapter completion; small history is P1.
+**Map Chat:** Online H opens chat and Shift+H toggles auto-hunt. Enter submits composed text or opens chat when there is no primary interaction. The client clears the seven-line session buffer on world admission and renders player text literally. Dedicated normalizes NFC and rejects controls. Limit of maximum **80 characters**, **1 message / 2 s per playerId**, enforced by Game Server. Bubbles are scoped to the same loaded zone instance and recipient epoch, including private arenas. Duration and layout are at most **two lines**, **4 s** then **0.5 s** fade. No large P0 history. Server banners announce Boss T−60/spawn/death and chapter completion; small history is P1.
 
 <a id="maps"></a>
 

@@ -43,6 +43,29 @@ namespace HuyenLo.Probes.Network
                     throw new InvalidOperationException("Invalid physics world " + id);
                 Maps.Add(id, zone);
             }
+            // A second prewarmed arena has its own scene handle and PhysicsScene2D.
+            // Never alias either arena by map name when admitting a pair.
+            var extra = new SceneLoadData(new[] { LuanVoDaiZoneId });
+            extra.Options.AllowStacking = true;
+            extra.Options.LocalPhysics = LocalPhysicsMode.Physics2D;
+            extra.Options.AutomaticallyUnload = false;
+            manager.SceneManager.LoadConnectionScenes(extra);
+            while (Maps.Count == Ids.Length)
+            {
+                if (Time.realtimeSinceStartup > deadline) throw new TimeoutException("Second arena");
+                yield return null;
+                for (int i = 0; i < SceneManager.sceneCount; i++)
+                {
+                    var scene = SceneManager.GetSceneAt(i);
+                    if (scene.name != LuanVoDaiZoneId || !scene.isLoaded ||
+                        scene == Maps[LuanVoDaiZoneId].gameObject.scene) continue;
+                    var arena = scene.GetRootGameObjects().Select(root => root.GetComponent<OnlineZone>()).Single(z => z);
+                    if (arena.id != LuanVoDaiZoneId || !arena.World.IsValid() || arena.World == Physics2D.defaultPhysicsScene ||
+                        Maps.Values.Any(z => z.World == arena.World)) throw new InvalidOperationException("Shared arena");
+                    Maps.Add(LuanVoDaiZoneId + "#2", arena);
+                    break;
+                }
+            }
             Physics2D.SyncTransforms();
             foreach (var zone in Maps.Values)
             {
@@ -64,7 +87,7 @@ namespace HuyenLo.Probes.Network
 
         internal OnlineZone Recover(ServerBackendClient.Checkpoint cp, out Vector2 position)
         {
-            if (string.IsNullOrEmpty(cp.mapId) || cp.mapId == LuanVoDaiZoneId || !Maps.TryGetValue(cp.mapId, out var zone))
+            if (string.IsNullOrEmpty(cp.mapId) || !Maps.TryGetValue(cp.mapId, out var zone) || zone.id == LuanVoDaiZoneId)
                 zone = Maps[VanKheZoneId];
             if (cp.checkpointSeq == 0 || cp.hp <= 0 || cp.mapId != zone.id || (zone.id != VanKheZoneId && zone.id != ThanhTrucVienZoneId) ||
                 !zone.Ground(new Vector2(cp.safeX, cp.safeY), out position, true))

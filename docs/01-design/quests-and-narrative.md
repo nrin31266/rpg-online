@@ -250,7 +250,7 @@ Theo gợi ý `HT4_GuardRoute`, hạ **10 Cổ Ấn Đao Vệ Lv 20** đúng Mob
 | Q2 | Mộc An giao và nhận Vải Bọc Chuôi, thưởng 90 Vàng. Dùng giá `HV_Q2_SupplyRack` ở Thanh Trúc Viện. Tên thiết kế `item_q2_grip_wrap` chỉ cùng vật phẩm `q_vai_boc_chuoi` trong catalog. |
 | Q4 | Sau khi mua và ăn Mạch Hương Bính, lần hạ Nấm Yêu hợp lệ thứ 5 cấp một Hắc Giáp và một mẫu `mat_nam_suong`. Nhặt cả hai, mặc áo rồi bán mẫu cho Bách Luyện. Trả nhiệm vụ không cấp áo lần hai. |
 | Q8 | Nhặt 2 Dấu Trọc Khí, xác suất 35% mỗi lần đủ điều kiện. Sau đó hạ một Trúc Giáp Thú Linh Biến tự nhiên. |
-| Q9 | Nhận riêng từ Hạo Vũ khi đủ điều kiện. Có thể tiếp tục Q10. Chờ kết quả PvP thật từ ONL-08. |
+| Q9 | Nhận riêng từ Hạo Vũ khi đủ điều kiện. Có thể tiếp tục Q10. Khi trận kết thúc bằng hạ gục hoặc hòa, cả hai người đang làm Q9 đều được về báo Hạo Vũ. Đầu hàng, mất kết nối hoặc hủy trận không tính. Áp dụng [cược Online](items-and-economy.md#pvp-online) kể cả khi làm Q9. |
 | Q10 | Nhặt tổng cộng 3 Vật Chứng từ Đoạt Mạch Tặc, xác suất 40% mỗi lần đủ điều kiện. Cộng chung các bãi hợp lệ. |
 | Q12 | Sau Q10 Completed và Lv 17, có thể qua Huyền Môn và nhận Q12 từ Lâm Bá. Lúc nhận Q12 cấp một lần vũ khí III và bí kíp S3 đúng phái. Giữ biên nhận `class_gear_III` khi bổ sung Q11 ở P1 để tránh cấp trùng. Không đánh dấu Q11 đã xong. |
 

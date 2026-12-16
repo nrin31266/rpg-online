@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using FishNet.Connection;
 using HuyenLo.Probes.Economy;
 using HuyenLo.Probes.Online;
+using HuyenLo.Gameplay.Domain;
 using UnityEngine;
 using static HuyenLo.Probes.Network.ServerBackendClient;
 using static HuyenLo.Probes.Economy.ArenaEconomySession;
@@ -31,6 +32,7 @@ namespace HuyenLo.Probes.Network
         {
             public float ready, next;
             int remaining, ticks;
+            public void Stop() => ticks = 0;
 
             public int Begin(int amount, bool hp, float now)
             {
@@ -56,7 +58,7 @@ namespace HuyenLo.Probes.Network
 
         [Serializable] sealed class Debit
         {
-            public string commandId = Guid.NewGuid().ToString(), serverInstanceId = OnlineConfig.ServerInstanceId, templateId;
+            public string commandId = Guid.NewGuid().ToString(), serverInstanceId = OnlineConfig.ServerInstanceId, templateId, matchId;
             public long characterId, sessionGeneration, sequence, itemId, expectedRevision;
             public bool recovery;
             [NonSerialized] public Task sync;
@@ -106,7 +108,7 @@ namespace HuyenLo.Probes.Network
 
         void Consume(NetworkConnection connection, UseConsumableIntent msg)
         {
-            if (!AdmitRequest(connection, msg.epoch, msg.request, out var p)) return;
+            if (!AdmitRequest(connection, msg.epoch, msg.request, out var p, true)) return;
             if (p.use.HasValue || p.mutations.Count >= 8 || p.mutations.Any(m =>
                     m is Change || m is ClaimDrop || m is Debit d && Time.realtimeSinceStartup - d.acceptedAt > 7))
             { SendInventory(p, "Túi đang cập nhật"); return; }
@@ -141,6 +143,13 @@ namespace HuyenLo.Probes.Network
             var cp = p.state.checkpoint;
             bool hp = use.kind == ItemCategory.HpPotion;
             bool food = use.kind == ItemCategory.Food;
+            if (p.duel != null)
+            {
+                if (p.duel.phase != DuelPhase.Active || food)
+                { SendInventory(p, "Không thể dùng lúc này"); return; }
+                if ((hp ? p.hpUsed : p.mpUsed) >= OnlineDuelRules.PotionLimit)
+                { SendInventory(p, "Đã dùng đủ 3 bình " + (hp ? "HP" : "MP")); return; }
+            }
             int max = hp ? p.stats.MaxHp : p.stats.MaxMp;
             int before = hp ? cp.hp : cp.mp;
             var effect = hp ? p.hpEffect : p.mpEffect;
@@ -171,7 +180,7 @@ namespace HuyenLo.Probes.Network
             }
 
             var d = new Debit { characterId = p.Id, sessionGeneration = p.state.sessionGeneration,
-                sequence = p.potionSeq + 1, itemId = original.id, templateId = original.templateId };
+                matchId = p.duel?.match, sequence = p.potionSeq + 1, itemId = original.id, templateId = original.templateId };
             long start = System.Diagnostics.Stopwatch.GetTimestamp();
             try
             {
@@ -202,6 +211,7 @@ namespace HuyenLo.Probes.Network
                 file.Flush(true);
             });
             p.state.items = items;
+            if (p.duel != null) { if (hp) p.hpUsed++; else p.mpUsed++; }
             p.potionSeq = d.sequence;
             p.mutations.Enqueue(d);
             int total = Math.Max(1, EvaluatedCharacterStats.RoundHalfUp(max * def.potionRestorePct));
@@ -271,7 +281,7 @@ namespace HuyenLo.Probes.Network
                     hp += p.food.foodHpPerTick;
                     mp += p.food.foodMpPerTick;
                 }
-                if (hp == 0 && mp == 0) continue;
+                if (p.duel != null && !p.duel.Movable || hp == 0 && mp == 0) continue;
                 var cp = p.state.checkpoint;
                 cp.hp = Math.Min(p.stats.MaxHp, cp.hp + hp);
                 cp.mp = Math.Min(p.stats.MaxMp, cp.mp + mp);

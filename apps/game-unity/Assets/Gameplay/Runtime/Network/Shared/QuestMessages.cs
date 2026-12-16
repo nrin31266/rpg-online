@@ -19,6 +19,6 @@ namespace HuyenLo.Probes.Network
     {
         public int epoch, group, count, state, npc, mentor, points, str, vit, intl, agi;
         public string questId, objective, recovery;
-        public bool optional, optionalAvailable, armed, pending;
+        public bool optional, optionalAvailable, optionalReady, armed, pending;
     }
 }

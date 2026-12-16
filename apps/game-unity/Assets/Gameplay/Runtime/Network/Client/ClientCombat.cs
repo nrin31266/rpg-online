@@ -176,7 +176,11 @@ namespace HuyenLo.Probes.Network
 
             internal void Damage(DamagePopupRpc s)
             {
-                if ((uint)s.slot >= samples.Length || s.life != samples[s.slot].life) return;
+                if (s.slot == -1 && bridge.economy.InArena)
+                {
+                    if (s.player == 0) return;
+                }
+                else if ((uint)s.slot >= samples.Length || s.life != samples[s.slot].life) return;
                 var vp = bridge.view.WorldToViewportPoint(s.position);
                 if (vp.x < -.05f || vp.x > 1.05f || vp.y < -.1f || vp.y > 1.1f) return;
                 var label = CreateText("Damage", canvas, zone.theme,

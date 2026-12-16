@@ -23,6 +23,7 @@ namespace HuyenLo.Probes.Network
                 epoch = p.epoch, questId = def?.id ?? "", npc = -1, points = a.unspent, str = a.str, vit = a.vit,
                 intl = a.intl, agi = a.agi, group = q?.group ?? 0, count = q?.count ?? 0, mentor = q?.talks ?? 0,
                 state = def == null ? 4 : (int)machine.GetQuestState(def.id, core.level),
+                optionalReady = machine.GetQuestState("Q9", core.level) == QuestState.ReadyToTurnIn,
                 optional = machine.IsQuestActive("Q9"), optionalAvailable = machine.GetQuestState("Q9", core.level) == QuestState.Available,
                 armed = core.mpTutorialArmed && !core.mpTutorialCompleted, pending = p.Busy,
                 recovery = string.Join(" · ", p.state.rights.Select(r => $"{MapName(r.mapId)} ({r.x:0.#}, {r.y:0.#})").Distinct())

@@ -64,12 +64,12 @@ namespace HuyenLo.Probes.Network
             StartCoroutine(RecoverEconomy());
         }
 
-        bool AdmitRequest(NetworkConnection connection, int epoch, uint request, out Player p)
+        bool AdmitRequest(NetworkConnection connection, int epoch, uint request, out Player p, bool potion = false)
         {
             if (!players.TryGetValue(connection.ClientId, out p) || !Active(p) ||
                 p.epoch != epoch || request <= p.lastRequest || p.isolated) return false;
             p.lastRequest = request;
-            if (!p.Alive || Time.realtimeSinceStartup >= p.leaseUntil)
+            if (!p.Alive || p.duel != null && !potion || Time.realtimeSinceStartup >= p.leaseUntil)
             {
                 SendInventory(p, "Không thể thao tác lúc này");
                 return false;

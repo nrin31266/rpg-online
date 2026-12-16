@@ -116,6 +116,11 @@ namespace HuyenLo.Probes.Network
             if (p.Busy || p.use.HasValue || p.writing) { SendInventory(p, "Đang lưu, thử lại sau"); return; }
             if (msg.action == QuestOp.Recover) { PresentRights(p, false, true); SendInventory(p); return; }
             var q = ActiveQuest(p);
+            if (msg.action == QuestOp.TurnIn && msg.questId == "Q9")
+            {
+                var optional = p.state.quests.FirstOrDefault(row => row.questId == "Q9" && row.state == 3);
+                q = optional == null ? null : Objective.Read(optional);
+            }
             var d = new EconomyDraft(p.state, p.zone);
             var change = Draft(p);
             var stats = Stats(p);

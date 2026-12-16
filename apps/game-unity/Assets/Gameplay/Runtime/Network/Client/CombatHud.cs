@@ -53,6 +53,10 @@ namespace HuyenLo.Probes.Network
                 return b.GetComponentInChildren<TMP_Text>();
             }
 
+            bool Arena => zone.id == Simulation.ArenaMockZoneManager.LuanVoDaiZoneId;
+            bool NoCombat => samples.Length == 0 && !Arena;
+            internal void StopHunt() => Toggle(false);
+
             void BuildHud()
             {
                 controls = CreateRect("Combat", canvas);
@@ -76,7 +80,7 @@ namespace HuyenLo.Probes.Network
                 hpFill = fill.rectTransform;
                 Stretch(hpFill, 1, 1, 1, 1);
                 hpFill.pivot = new Vector2(0, .5f);
-                if (samples.Length == 0) return;
+                if (NoCombat) return;
                 for (int i = 0; i < hazards.Length; i++)
                 {
                     var h = CreateSlicedImage("Danger", controls, null);
@@ -92,8 +96,8 @@ namespace HuyenLo.Probes.Network
                     labels[i] = actions[i].GetComponentInChildren<TMP_Text>();
                     actions[i].gameObject.SetActive(false);
                 }
-                if (!zone.species.Any(d => !d.boss && !d.dummy)) return;
-                hunt = ButtonText("Thiên Biến Lệnh [H]", 95, 166, () => Toggle(!hunting));
+                if (Arena || !zone.species.Any(d => !d.boss && !d.dummy)) return;
+                hunt = ButtonText("Tự săn [Shift+H]", 95, 166, () => Toggle(!hunting));
                 speciesText = ButtonText("Mọi loài", 253, 146, CycleSpecies);
                 priorityText = ButtonText("Bỏ qua Linh Biến", 409, 154, TogglePriority);
                 ButtonText("Bản đồ [M]", 545, 106, () => showCount = !showCount);
@@ -105,7 +109,7 @@ namespace HuyenLo.Probes.Network
             {
                 vitals.text = $"Cấp {self.level}   <color=#FF9986>HP {self.hp}/{self.maxHp}</color>   <color=#91DFFF>MP {self.mp}/{self.maxMp}</color>\n" +
                     $"EXP {self.exp}    Vàng {self.gold}    Hành trình {self.journey}";
-                if (samples.Length == 0) return;
+                if (NoCombat) return;
                 int n = 0;
                 for (int i = 6; i >= 0; i--)
                 {
@@ -117,7 +121,7 @@ namespace HuyenLo.Probes.Network
             void Toggle(bool value)
             {
                 hunting = value && hunt && self.hp > 0;
-                if (hunt) hunt.text = hunting ? "Dừng săn [H]" : "Thiên Biến Lệnh [H]";
+                if (hunt) hunt.text = hunting ? "Dừng [Shift+H]" : "Tự săn [Shift+H]";
             }
 
             void CycleSpecies()
@@ -160,6 +164,7 @@ namespace HuyenLo.Probes.Network
                 Toggle(false);
                 if (!Learned(index) || self.hp <= 0) return;
                 skill = index;
+                if (Arena) { bridge.economy.DuelAction(DuelOp.Cast, index); return; }
                 if (selected < 0) Select(Nearest(bridge.prediction.Position, 15));
                 if (selected < 0) { Hint("Không có mục tiêu"); return; }
                 if (self.mp < Combat.Skills[skill].mp) { Hint("Không đủ MP"); return; }
@@ -173,13 +178,13 @@ namespace HuyenLo.Probes.Network
 
             internal void Input(Keyboard keys, ref MoveInputPayload input)
             {
-                if (self.hp <= 0 || bridge.hud.Inspecting || samples.Length == 0) return;
+                if (self.hp <= 0 || bridge.hud.Inspecting || NoCombat) return;
                 float now = Time.unscaledTime;
                 if (input.horizontal != 0 || input.jump || input.drop) Toggle(false);
                 if (now < locked) input = default;
                 if (keys != null)
                 {
-                    if (keys.hKey.wasPressedThisFrame) Toggle(!hunting);
+                    if (keys.shiftKey.isPressed && keys.hKey.wasPressedThisFrame) Toggle(!hunting);
                     if (keys.mKey.wasPressedThisFrame) showCount = !showCount;
                     if (keys.fKey.wasPressedThisFrame) Select(Nearest(bridge.prediction.Position, 15));
                     int first = Learned(0) ? 0 : Learned(1) ? 1 : 4;
@@ -242,7 +247,7 @@ namespace HuyenLo.Probes.Network
                 bool focused = self.epoch != 0 && target >= 0 && target < samples.Length && samples[target].hp > 0;
                 marker.gameObject.SetActive(focused);
                 hpBar.gameObject.SetActive(focused);
-                if (!focused) focus.text = self.epoch != 0 && self.hp == 0 ? "Đã gục ngã" : "";
+                if (!focused) focus.text = !Arena && self.epoch != 0 && self.hp == 0 ? "Đã gục ngã" : "";
                 if (focused)
                 {
                     var m = samples[target];
@@ -254,13 +259,13 @@ namespace HuyenLo.Probes.Network
                     hpFill.localScale = new Vector3(Mathf.Clamp01((float)m.hp / Mathf.Max(1, max)), 1, 1);
                     focus.text = $"{d.displayName}{(m.linh ? " Linh Biến" : "")}   HP {m.hp}/{max}{status}";
                 }
-                if (samples.Length == 0) return;
+                if (NoCombat) return;
                 for (int i = 0; i < labels.Length; i++)
                 {
                     if (!Learned(i)) continue;
                     float wait = ready[i] - now;
                     labels[i].text = wait > 0 ? $"{wait:F1}s" : i == 0 ? "Đánh [A]" : $"[{(i - 1) % 3 + 1}] {Combat.Skills[i].mp} MP";
-                    actions[i].interactable = self.hp > 0 && wait <= 0;
+                    actions[i].interactable = (!Arena || bridge.economy.CanFight) && self.hp > 0 && wait <= 0;
                 }
                 count.gameObject.SetActive(showCount);
                 if (showCount && countDirty)
