@@ -11,7 +11,7 @@ sys.path.pop(0)
 
 
 class UnityBuildTests(unittest.TestCase):
-    def test_linux_variants_use_separate_outputs_and_only_qa_enables_smoke(self):
+    def test_player_variants_use_separate_outputs_and_only_qa_enables_smoke(self):
         with tempfile.TemporaryDirectory(prefix="Unity builds ") as folder:
             root = Path(folder)
             editor = root / "Unity Editor"
@@ -23,11 +23,14 @@ class UnityBuildTests(unittest.TestCase):
             for target, subtarget, method, relative in [
                 ("client", "Player", "Client", "Client/HuyenLo.x86_64"),
                 ("client-qa", "Player", "Client", "QA/Client/HuyenLo.x86_64"),
+                ("client-windows", "Player", "Client", "ClientWindows/HuyenLo.exe"),
                 ("server", "Server", "Server", "Server/HuyenLoServer.x86_64"),
             ]:
                 with self.subTest(target=target), patch.dict(os.environ, {
                     "UNITY_EDITOR_PATH": str(editor),
                     "HUYENLO_INTERNAL_SECRET": "fixture",
+                    "HUYENLO_JWT_SECRET": "fixture",
+                    "HUYENLO_PG_PASSWORD": "fixture",
                     "HUYENLO_SMOKE": "1",
                     "HUYENLO_BUILD_DIR": str(root / "build"),
                 }), patch.object(build_unity.subprocess, "run") as run:
@@ -40,10 +43,12 @@ class UnityBuildTests(unittest.TestCase):
                     self.assertTrue(run.call_args.kwargs["check"])
                     self.assertEqual(argv[0], str(editor))
                     self.assertEqual(argv[argv.index("-projectPath") + 1], str(project))
-                    self.assertEqual(argv[argv.index("-buildTarget") + 1], "Linux64")
+                    self.assertEqual(argv[argv.index("-buildTarget") + 1],
+                                     "Win64" if target == "client-windows" else "Linux64")
                     self.assertEqual(argv[argv.index("-standaloneBuildSubtarget") + 1], subtarget)
                     self.assertEqual(argv[argv.index("-executeMethod") + 1],
                                      f"HuyenLo.Probes.Editor.OnlineBuild.{method}")
                     self.assertEqual(Path(env["HUYENLO_BUILD_DIR"]), binary.parents[1].resolve())
-                    self.assertNotIn("HUYENLO_INTERNAL_SECRET", env)
+                    for key in ("HUYENLO_INTERNAL_SECRET", "HUYENLO_JWT_SECRET", "HUYENLO_PG_PASSWORD"):
+                        self.assertNotIn(key, env)
                     self.assertEqual(env.get("HUYENLO_SMOKE"), "1" if target == "client-qa" else None)

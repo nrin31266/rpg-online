@@ -46,7 +46,7 @@ Ca PlayMode `OnlineStartMenuTests.RegisterCreateSelectAndRequestTicketWithoutAss
 <a id="build-và-chạy-onl-03-trên-linux"></a>
 <a id="unity-build"></a>
 
-## Build Client và Dedicated Server trên Linux
+## Build Client Linux, Windows và Dedicated Server Linux
 
 Cài Linux Standalone và [Linux Dedicated Server Build Support](https://docs.unity3d.com/6000.5/Documentation/Manual/dedicated-server-build.html) cho Editor trong `ProjectVersion.txt`. Tải Git LFS, đóng Editor và chạy lần lượt ở gốc repo từ cùng revision.
 
@@ -54,6 +54,7 @@ Cài Linux Standalone và [Linux Dedicated Server Build Support](https://docs.un
 export HUYENLO_BUILD_DIR="$PWD/apps/game-unity/Builds"
 make unity-server
 make unity-client
+make unity-client-windows  # cần module Windows Build Support (Mono) đúng phiên bản
 make unity-client-qa  # chỉ cần khi kiểm thử tự động
 ```
 
@@ -61,13 +62,95 @@ make unity-client-qa  # chỉ cần khi kiểm thử tự động
 | --- | --- | --- |
 | `python3 tools/build_unity.py server` | Server · Server | `Server/HuyenLoServer.x86_64` |
 | `python3 tools/build_unity.py client` | Player · Client | `Client/HuyenLo.x86_64` |
+| `python3 tools/build_unity.py client-windows` | Player · Client | `ClientWindows/HuyenLo.exe` |
 | `python3 tools/build_unity.py client-qa` | Player · Client với `HUYENLO_SMOKE=1` | `QA/Client/HuyenLo.x86_64` |
 
-Script tìm Editor trong Unity Hub như `tools/setup_dev.py`. Đặt `UNITY_EDITOR_PATH` nếu cài nơi khác. Mặc định đầu ra ở `apps/game-unity/Builds`. Log riêng cho từng lệnh nằm cạnh thư mục đầu ra. Chỉ phát hành thư mục `Client/` hoặc `Server/` tương ứng, gồm cả dữ liệu và thư viện đi kèm.
+Script tìm Editor trong Unity Hub như `tools/setup_dev.py`. Đặt `UNITY_EDITOR_PATH` nếu cài nơi khác. Mặc định đầu ra ở `apps/game-unity/Builds`. Log riêng cho từng lệnh nằm cạnh thư mục đầu ra. Chỉ phát hành thư mục `Client/`, `ClientWindows/` hoặc `Server/` tương ứng, gồm cả dữ liệu và thư viện đi kèm.
 
 `CombatArena.unity` là nguồn dựng map và vẫn chạy Offline. Editor tool xuất tám map gameplay vào `Assets/Gameplay/Scenes/Zones/`, giữ GUID scene khi xuất lại và bỏ qua `zone_sandbox`. Không sửa tay bản xuất. Muốn xuất lại sau khi đổi dependency của prefab, chạy lệnh build Client bằng Unity CLI với `-executeMethod HuyenLo.Probes.Editor.OnlineBuild.Export` rồi build cả hai từ cùng revision.
 
-Compose khởi động API và PostgreSQL. Chạy Dedicated riêng. Khi kiểm thử qua LAN, đặt `HUYENLO_PUBLIC_GAME_HOST` trên Backend thành địa chỉ Dedicated mà Client truy cập được. Đặt `HUYENLO_API_URL` riêng cho Client và Dedicated nếu khác mặc định. Cổng HTTP công bố qua `HUYENLO_API_PORT` mặc định là 5080.
+<a id="demo-compose"></a>
+### Demo Online trong bốn cửa sổ
+
+Dùng Docker Compose v2 trên Linux x86_64. Build Server và Client như trên từ cùng commit. Với Docker Desktop, cho phép chia sẻ thư mục build. Chỉ mount thư mục `Server` ở chế độ đọc. Giữ quyền thực thi của binary và quyền đọc thư viện cho UID 10001.
+
+Từ gốc repo, sau khi build lần đầu, chạy lệnh sau trong `infra/docker`.
+
+```bash
+cd infra/docker
+docker compose up -d
+docker compose ps
+```
+
+Chờ **cả ba** dịch vụ `healthy`. PostgreSQL 16 lên trước, API .NET 8 trả thành công ở `/health`, Dedicated nạp tám vùng và phục hồi đồ rơi. Nếu chưa sẵn sàng, dùng `docker compose logs --tail=80 backend dedicated`. Kiểm tra cổng, thư mục mount, khóa nội bộ, `WORLD_READY zones=8` và `ECONOMY_READY`. Nếu thay đổi image, chạy `docker compose up -d --build --wait` (hoặc `make demo` từ gốc). Khi thay binary Unity, dừng Dedicated trước khi build rồi khởi động lại dịch vụ.
+
+Mở terminal khác tại gốc repo. Ví dụ sau chạy bốn Client Linux trên cùng máy. Di chuyển mỗi cửa sổ vào một góc, đăng nhập bằng tài khoản khác nhau và chọn bốn nhân vật riêng. Trên Windows dùng `ClientWindows/HuyenLo.exe` với cùng tham số.
+
+```bash
+build="${HUYENLO_BUILD_DIR:-$PWD/apps/game-unity/Builds}"
+for i in 1 2 3 4; do
+  "$build/Client/HuyenLo.x86_64" --online --api-url http://127.0.0.1:5080 \
+    -screen-fullscreen 0 -screen-width 800 -screen-height 450 -logFile "$build/client-$i.log" &
+done
+```
+
+- Với bốn tài khoản mới, kiểm tra kiểu tóc, di chuyển, chat và tách vùng. Chuẩn bị trước nhân vật đủ cấp, kỹ năng, Vàng, đá, trang bị và mốc nhiệm vụ cho [các chặng sau](../04-production/online-handoff-and-backlog.md#demo-four). Dùng các nhân vật riêng cho Q6 và cuối game. Đừng sửa dữ liệu thật để nhảy tiến trình.
+- Mặc định chỉ mở loopback. Cổng host là 5433 TCP cho DB, 5080 TCP cho API và 7770 UDP cho game. Dedicated gọi API qua relay loopback trong container vì Unity giới hạn HTTP. Relay chỉ chuyển tới `backend:5080` trong mạng Compose. Khi đổi cổng game công bố, cổng trong container vẫn là 7770.
+- Tùy chỉnh bằng `infra/docker/.env` theo [mẫu](../../infra/docker/.env.example). Giữ `HUYENLO_SERVER_ID` ổn định cho cùng thế giới. Đặt khóa JWT, mật khẩu DB và khóa nội bộ ngẫu nhiên riêng **trước lần tạo DB đầu tiên**. Chỉ dùng giá trị mặc định để thử cục bộ. Với nhiều máy, dùng mạng thử cô lập, đặt `HUYENLO_BIND_ADDRESS` và `HUYENLO_PUBLIC_GAME_HOST` theo IP máy chủ, giới hạn truy cập bằng firewall và cung cấp URL HTTPS qua reverse proxy cho Client. Không đưa bí mật vào Client.
+- Thoát Client rồi dùng `docker compose down` để giữ volume DB và nhật ký potion. Tránh `down -v` và `make db-reset` khi cần giữ dữ liệu. Để cô lập QA, chọn tên dự án Compose riêng và ba cổng host còn trống. Đặt `HUYENLO_BUILD_DIR` tuyệt đối nếu đầu ra khác mặc định.
+- `make up-db` chỉ bật DB, `make up` bật DB và API. Dùng các lệnh đó khi phát triển với Dedicated chạy ngoài Docker. Tắt Dedicated trong Compose trước để tránh trùng cổng.
+
+### Chạy lại ONL-10 trên Linux
+
+Dùng **DB thử riêng** và bản `make unity-client-qa`. Đặt `HUYENLO_INTERNAL_SECRET` từ cấu hình thử trong shell, đặt `HL_TEST_API_PORT` cùng cổng host API, ví dụ 5080. Công cụ chỉ gọi API trên loopback. Không dùng dữ liệu thật. Bốn cửa sổ cần X11, `xdotool`, màn hình từ 1600×900 và đủ RAM cho bốn tiến trình. Đóng Editor trước khi chạy.
+
+```bash
+export HL_TEST_API_PORT=5080
+qa="${HUYENLO_BUILD_DIR:-$PWD/apps/game-unity/Builds}/QA/Client/HuyenLo.x86_64"
+logs="$(mktemp -d)/demo"
+make up
+docker compose -f infra/docker/docker-compose.yml stop dedicated
+python3 tools/check_online_demo.py "$qa" "$logs" --game-port 7770 --case prepare
+make demo
+python3 tools/check_online_demo.py "$qa" "$logs" --game-port 7770 --paced
+```
+
+`prepare` tạo một vật phẩm hết bảo hộ trước khi Dedicated nạp thế giới. Chạy thử trong 30 phút kể từ lúc chuẩn bị. Đổi `--game-port` nếu thay cổng UDP công bố. Dùng thư mục log mới và thế giới còn Boss cho lượt tiếp theo.
+
+| Chặng | Cách kiểm thử |
+| --- | --- |
+| `meet` | Bốn nhân vật mới, xem thông tin, chat, rơi qua cầu, tách 2+2. |
+| `boss` | Bốn Cung cấp 20 có trang bị chuẩn bị sẵn, đi từ điểm an toàn tới Boss, đánh chung và kiểm tra điểm Hành Trình. |
+| `economy` | Hai người tranh một vật phẩm, mua bình, đổi giáp, nâng kiếm rồi trang bị lại. |
+| `school` | Nhân vật đang ở mốc Q6, chọn Kiếm, học kỹ năng, đóng và đăng nhập lại. Một Client khác mất phản hồi UDP 5 giây. |
+| `duel` | Một cặp đấu có cược và hai người ở Sương Hoa Nguyên. Kiểm tra kết quả, Vàng, điểm Hành Trình, HP/MP khi tự về làng. |
+
+Mỗi chặng dùng bốn tiến trình Unity mới. Công cụ đăng ký tài khoản thử qua API và chuẩn bị mốc cần thiết qua API nội bộ trước khi đăng nhập. Nó không đo thời gian cày từ cấp 1. `--paced` dành tối thiểu hai phút mỗi chặng. Bỏ cờ để chạy nhanh hoặc chọn `--case` theo bảng. Thêm `--headless` để kiểm tra giao thức, không dùng kết quả đó thay cho kiểm tra hình ảnh.
+
+### So dữ liệu trước và sau khi dựng lại
+
+Dùng cùng dự án Compose thử nghiệm, thoát tất cả Client, chờ hết phiên và trận đấu. Ở gốc repo, chạy bằng Bash. [Truy vấn chỉ đọc](../../tools/online_demo_snapshot.sql) trả số dòng và SHA-256 cho mỗi nhóm dữ liệu. Truy vấn bỏ qua vé, phiên tạm thời và vật phẩm chưa nhặt có thể hết hạn tự nhiên.
+
+```bash
+(
+  set -eu
+  out="$(mktemp -d)"
+  compose() { docker compose -f infra/docker/docker-compose.yml "$@"; }
+  snapshot() {
+    compose exec -T postgres sh -c 'psql -XAtq -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"' \
+      < tools/online_demo_snapshot.sql
+  }
+  snapshot > "$out/before"
+  compose down
+  compose up -d --wait
+  snapshot > "$out/after"
+  diff -u "$out/before" "$out/after"
+)
+```
+
+Nếu có chênh lệch, giữ lại DB và log để điều tra. Sau đó đăng nhập lại và kiểm tra túi, kho, nhiệm vụ và Vàng trong game.
+
+### Chạy Dedicated ngoài Docker
 
 1. Đặt `HUYENLO_INTERNAL_SECRET` qua môi trường cục bộ cho Backend và Dedicated. Kiểm tra biến cấu hình trong Compose. Chạy `make up` và kiểm tra `/health`. Không đưa secret vào tham số lệnh hay bản Client.
 2. Chạy `"$HUYENLO_BUILD_DIR/Server/HuyenLoServer.x86_64" -batchmode -nographics -logFile /tmp/hl-server.log`. Chờ dòng `WORLD_READY zones=8`. Tugboat dùng UDP 7770, đổi bằng `HUYENLO_GAME_PORT` và đặt `HUYENLO_PUBLIC_GAME_PORT` tương ứng trên Backend.

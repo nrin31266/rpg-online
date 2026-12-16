@@ -1,14 +1,13 @@
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: huyenlo-postgres
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${HUYENLO_PG_DB:-huyenlo}
       POSTGRES_USER: ${HUYENLO_PG_USER:-huyenlo}
       POSTGRES_PASSWORD: ${HUYENLO_PG_PASSWORD:-huyenlo_dev}
     ports:
-      - "${HUYENLO_PG_PORT:-5433}:5432"
+      - "127.0.0.1:${HUYENLO_PG_PORT:-5433}:5432"
     volumes:
       - huyenlo_pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -17,13 +16,11 @@ services:
       timeout: 3s
       retries: 15
 
-  # The full profile adds the API. Start the Unity Dedicated Server separately.
   backend:
-    profiles: ["full"]
     build:
       context: ../../apps/backend
       dockerfile: Dockerfile
-    container_name: huyenlo-backend
+    restart: unless-stopped
     depends_on:
       postgres:
         condition: service_healthy
@@ -35,7 +32,53 @@ services:
       HuyenLo__PublicGameServerHost: ${HUYENLO_PUBLIC_GAME_HOST:-127.0.0.1}
       HuyenLo__PublicGameServerPort: ${HUYENLO_PUBLIC_GAME_PORT:-7770}
     ports:
-      - "${HUYENLO_API_PORT:-5080}:5080"
+      - "${HUYENLO_BIND_ADDRESS:-127.0.0.1}:${HUYENLO_API_PORT:-5080}:5080"
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -ec
+        - |
+          exec 3<>/dev/tcp/127.0.0.1/5080
+          printf 'GET /health HTTP/1.0\r\nHost: localhost\r\n\r\n' >&3
+          grep -q '^HTTP/1\.[01] 200 ' <&3
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  dedicated:
+    build: ./dedicated
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 30s
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      HUYENLO_API_URL: http://127.0.0.1:5080
+      HUYENLO_SERVER_ID: ${HUYENLO_SERVER_ID:-gs-local-1}
+      HUYENLO_INTERNAL_SECRET: ${HUYENLO_INTERNAL_SECRET:-dev-only-internal-server-secret}
+      HUYENLO_POTION_DIR: /var/lib/huyenlo/potions
+    ports:
+      - "${HUYENLO_BIND_ADDRESS:-127.0.0.1}:${HUYENLO_PUBLIC_GAME_PORT:-7770}:7770/udp"
+    volumes:
+      - type: bind
+        source: ${HUYENLO_BUILD_DIR:-../../apps/game-unity/Builds}/Server
+        target: /game
+        read_only: true
+        bind:
+          create_host_path: false
+      - huyenlo_potions:/var/lib/huyenlo/potions
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /tmp/world-ready && test -f /tmp/economy-ready && kill -0 $$(cat /tmp/api-relay)"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "3"
 
 volumes:
   huyenlo_pgdata:
+  huyenlo_potions:

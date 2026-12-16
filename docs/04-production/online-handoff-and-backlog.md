@@ -22,8 +22,8 @@ Tài liệu liên quan: [Bản đồ tài liệu (docs/README.md)](../README.md)
 | ONL-06 | Đã merge vào `main` qua [PR #17](https://github.com/nrin31266/rpg-online/pull/17) | Nhặt đồ, túi 60 ô, kho 40 ô, NPC, cường hóa, chuyển giao, ngoại hình và bình hồi phục qua V003. Xem [phạm vi khôi phục](../02-technical/online-and-persistence.md#potion-durability) |
 | ONL-07 | Đã merge vào `main` qua [PR #18](https://github.com/nrin31266/rpg-online/pull/18) | [Nhiệm vụ Online P0](../01-design/quests-and-narrative.md#online-p0), quyền nhận riêng, nhập phái, học chiêu, thuộc tính và checkpoint qua V004 |
 | ONL-08 | Đã merge vào `main` qua [PR #19](https://github.com/nrin31266/rpg-online/pull/19) | Chat theo vùng, hai đài riêng, tỷ thí 1v1, [giữ cược và trả thưởng qua V005](../02-technical/online-and-persistence.md#online-duels), trả Q9 riêng |
-| ONL-09 | Đã kiểm thử Linux với 4 Client trên cùng máy, chưa merge | [Nối lại phiên và kiệt sức](../02-technical/online-and-persistence.md#profile-authority), chống ghi trùng, kiểm tra hoàn cược và giảm lưu lượng |
-| ONL-10 | Còn trong kế hoạch | Đóng gói và nghiệm thu nhiều máy |
+| ONL-09 | Đã merge vào `main` qua [PR #20](https://github.com/nrin31266/rpg-online/pull/20) | [Nối lại phiên và kiệt sức](../02-technical/online-and-persistence.md#profile-authority), chống ghi trùng, kiểm tra hoàn cược và giảm lưu lượng |
+| ONL-10 | Đã kiểm tra năm chặng với bốn cửa sổ Linux theo nhóm, chờ review | [Build và Compose](../00-development/setup.md#demo-compose) · [Báo cáo](online-01-10-report.md) |
 
 Bảng dưới mô tả mục tiêu từng gói. Tên gói tin, tần suất dự kiến và ví dụ API trong kế hoạch có thể khác bản chạy hiện tại. Xem [cách chạy và kiểm thử](../00-development/setup.md#unity-build) và [ranh giới runtime](../02-technical/gameplay-runtime.md#runtime). Kết quả loopback chưa xác nhận các gate LAN, tải và phục hồi.
 
@@ -353,6 +353,8 @@ Theo `.github/workflows/validate.yml`, mọi PR vào `main` cần giữ xanh:
   - *Tạo/Cập nhật:* Build scripts Unity CLI (`BuildDedicatedLinuxServer`, `BuildDesktopClient`), `infra/docker/docker-compose.yml`, tài liệu hướng dẫn chạy Demo 4 người.
   - *Xong khi:* Chạy **1 lệnh `docker compose up -d`** lên đủ Postgres + Backend + Unity Dedicated Server Linux Headless, mở **4 cửa sổ Client** chơi liền mạch toàn bộ **Kịch bản Demo 4 Người Chơi (10 phút)** dưới đây với **0 lỗi crash, 0 deadlock, 0 dupe đồ**.
 
+<a id="demo-four"></a>
+
 #### Kịch Bản Kiểm Thử & Chạy Demo Thực Địa 4 Người Chơi (Chuẩn Nghiệm Thu `ONL-10`)
 1. **Phút 0–2 (Auth & Gặp mặt tại Làng):** 4 Client đăng nhập 4 tài khoản (`demo1..4`), tạo 1 nhân vật mới chọn kiểu tóc, vào Vân Khê Thôn → cả 4 thấy nhau di chuyển, nhảy 2 tầng mái nhà/rơi cầu One-Way độc lập, bấm `Xem thông tin` lẫn nhau, gõ Map Chat thấy bóng thoại + `[H]`.
 2. **Phút 2–4 (Độc lập Map & Combat Co-Farm):** Client 1 & 2 giữ nguyên ở Vân Khê / Thanh Trúc Viện, Client 3 & 4 sang Sương Hoa Nguyên → xác nhận Collider 2 map không ảnh hưởng nhau. Cả nhóm vào Cổ Ấn Cấm Địa đánh quái thường + bật/tắt tùy chọn săn **Linh Biến** trên Auto, cùng đánh **Boss `Cuồng Mạch`** (>10% damage chia thưởng công bằng cho cả 4).
@@ -391,6 +393,8 @@ QUY TRÌNH BẮT BUỘC — KHÔNG ĐƯỢC CODE NGAY:
    - `python3 .githooks/check_staged_files.py --all && git diff --check`
    - EditMode / PlayMode / Backend IT tests liên quan + test thực tế Multi-Client trên máy.
 ```
+
+<a id="demo-scope"></a>
 
 ### 8.2 5 Quyết Định Kiến Trúc & Phạm Vi Đã Chốt (`LOCKED`)
 
