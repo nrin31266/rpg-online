@@ -18,6 +18,7 @@ namespace HuyenLo.Probes.Network
         void RegisterCombat()
         {
             var client = network.ClientManager;
+            client.RegisterBroadcast<MobMovement>((s, _) => { if (s.epoch == epoch) combat?.Move(s); });
             client.RegisterBroadcast<MobDeltaSnapshot>((s, _) => { if (s.epoch == epoch) combat?.Apply(s); });
             client.RegisterBroadcast<CombatOwner>((s, _) => { if (s.epoch == epoch) combat?.Vitals(s); });
             client.RegisterBroadcast<CastEvent>((s, _) => { if (s.epoch == epoch) combat?.Play(s); });
@@ -36,7 +37,7 @@ namespace HuyenLo.Probes.Network
             readonly Combat.Mob[] mobs;
             readonly BambooProbeMobDefinition[] definitions;
             readonly MobSample[] samples;
-            readonly uint[] ticks;
+            readonly uint[] ticks, motionTicks;
             readonly RectTransform canvas;
             CombatOwner self;
             float diedAt;
@@ -54,6 +55,7 @@ namespace HuyenLo.Probes.Network
                 samples = new MobSample[zone.mobs.Length];
                 mobs = new Combat.Mob[samples.Length];
                 ticks = new uint[samples.Length];
+                motionTicks = new uint[samples.Length];
                 motor = zone.avatar.GetComponent<BambooProbeMotor>();
                 material = zone.avatar.GetComponentInChildren<SpriteRenderer>(true)?.sharedMaterial;
                 // Keep the existing prediction anchor and profile visuals. Render both actors with the same rig.
@@ -62,6 +64,18 @@ namespace HuyenLo.Probes.Network
                 rig.transform.SetParent(zone.avatar.transform, false);
                 rig.Configure(zone.avatar.Appearances, zone.skills, material, player.outfit, player.head, player.bow, player.armed);
                 BuildHud();
+            }
+
+            // Unreliable motion must never suppress a delayed reliable death or state change.
+            internal void Move(MobMovement update)
+            {
+                foreach (var m in update.changes)
+                {
+                    int i = m.slot;
+                    if ((uint)i >= samples.Length || samples[i].life != m.life || update.tick <= motionTicks[i]) continue;
+                    motionTicks[i] = update.tick;
+                    samples[i].point = m.point;
+                }
             }
 
             internal void Apply(MobDeltaSnapshot update)
@@ -75,6 +89,8 @@ namespace HuyenLo.Probes.Network
                     var previous = samples[i];
                     if (s.life != previous.life || (s.hp > 0) != (previous.hp > 0)) countDirty = true;
                     samples[i] = s;
+                    if (s.life == previous.life && motionTicks[i] > update.tick) samples[i].point = previous.point;
+                    else motionTicks[i] = update.tick;
                     var m = mobs[i];
                     if (m == null) continue;
                     if (s.life != previous.life) { Reset(i); continue; }
@@ -146,6 +162,11 @@ namespace HuyenLo.Probes.Network
                     if (self.hp > 0) diedAt = Time.unscaledTime;
                     bridge.prediction.Stop();
                     hunting = false;
+                }
+                else if (self.epoch != 0 && self.hp == 0)
+                {
+                    bridge.prediction.Resume();
+                    bridge.economy?.Revived();
                 }
                 self = state;
                 if (!Learned(skill))

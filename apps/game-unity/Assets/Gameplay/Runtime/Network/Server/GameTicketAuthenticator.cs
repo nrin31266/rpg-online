@@ -22,6 +22,8 @@ namespace HuyenLo.Probes.Network
         readonly Dictionary<int, Player> players = new();
         readonly Dictionary<long, Player> writers = new();
         uint tick;
+        // 2/3 tick spacing on the fixed 50 Hz simulation clock.
+        bool SnapshotTick => tick % 5 is 0 or 2;
 
         sealed partial class Player
         {
@@ -34,9 +36,10 @@ namespace HuyenLo.Probes.Network
             public float deadline, nextInspect, lastInput;
             public InputQueue inputs;
             public InspectResult profile;
+            public NetworkPlayerSnapshot previousPose;
             public long seq;
             public long Id => state.character.id;
-            public bool Live => !closed && connection.IsActive;
+            public bool Live => !closed && !detached && connection.IsActive;
             public Checkpoint Save(OnlineZone target, Vector2 position) => new Checkpoint {
                 characterId = Id, sessionGeneration = state.sessionGeneration, checkpointSeq = ++seq,
                 hp = state.checkpoint.hp, mp = state.checkpoint.mp, mapId = target.id,
@@ -49,6 +52,7 @@ namespace HuyenLo.Probes.Network
             base.InitializeOnce(manager);
             manager.ServerManager.RegisterBroadcast<TicketProof>(Proof, false);
             manager.ServerManager.RegisterBroadcast<InspectQueryRpc>(Inspect);
+            RegisterRecovery(manager);
             RegisterCombat(manager);
             manager.ServerManager.RegisterBroadcast<ChatIntent>((c, msg, _) => Chat(c, msg));
             manager.ServerManager.RegisterBroadcast<DuelIntent>((c, msg, _) => DuelCommand(c, msg));
@@ -58,7 +62,9 @@ namespace HuyenLo.Probes.Network
             manager.ServerManager.RegisterBroadcast<ZoneTransferIntent>(Transfer);
             manager.ServerManager.OnRemoteConnectionState += Remote;
             manager.SceneManager.OnClientPresenceChangeEnd += Presence;
-            manager.TimeManager.OnTick += Tick;
+            if (Environment.GetEnvironmentVariable("HUYENLO_TICK_STATS") == "1")
+                manager.TimeManager.OnTick += MeasuredTick;
+            else manager.TimeManager.OnTick += Tick;
             StartCoroutine(host.Boot(manager));
         }
 
@@ -93,6 +99,7 @@ namespace HuyenLo.Probes.Network
             state.checkpoint.hp = Math.Max(0, state.checkpoint.hp);
             state.checkpoint.mp = Math.Max(0, state.checkpoint.mp);
             p.seq = state.checkpoint.checkpointSeq;
+            if (!p.Alive) p.deathSeq = p.seq;
             if (!p.Live || !writers.TryAdd(p.Id, p))
             {
                 if (p.Live) p.connection.Disconnect(true);
@@ -127,35 +134,40 @@ namespace HuyenLo.Probes.Network
         void Presence(ClientPresenceChangeEventArgs change)
         {
             if (!change.Added || !players.TryGetValue(change.Connection.ClientId, out var p) ||
-                !p.Live || !p.zone || change.Scene != p.zone.gameObject.scene || p.ready) return;
+                !p.Live || !p.zone || change.Scene != p.zone.gameObject.scene || p.ready && !p.rejoining) return;
+            bool resumed = p.rejoining;
+            p.rejoining = false;
             p.ready = true;
             p.motor.GetComponent<Rigidbody2D>().simulated = p.state.checkpoint.hp > 0;
             // An actor at the same anchor must not eject another player from the floor.
-            foreach (var other in players.Values)
+            foreach (var other in writers.Values)
                 if (other != p && other.ready && other.zone == p.zone && other.motor)
                     Physics2D.IgnoreCollision(p.motor.GetComponent<Collider2D>(), other.motor.GetComponent<Collider2D>());
+            IssueToken(p);
             NetworkManager.ServerManager.Broadcast(p.connection, new WorldAdmission {
                 epoch = p.epoch, map = p.zone.id, position = p.motor.Position, owner = p.profile.player
             });
-            foreach (var other in players.Values)
+            foreach (var other in writers.Values)
             {
                 if (!Visible(p, other)) continue;
                 Join(p, other);
-                Join(other, p);
+                if (!resumed && Active(other)) Join(other, p);
             }
             SendCombatBaseline(p);
             SendInventory(p);
             SendGround(p);
-            PresentRights(p, true);
+            if (resumed) RestoreView(p);
+            PresentRights(p, !resumed);
+            ShowDeath(p);
             Debug.Log($"ADMIT id={p.Id} zone={p.zone.id} epoch={p.epoch} pos={p.motor.Position}");
         }
 
         uint nextSpawn;
-        static bool Active(Player p) => p.Live && p.ready && !p.moving && p.zone &&
+        static bool Active(Player p) => p.Live && !p.rejoining && !p.leaving && !p.isolated && p.ready && !p.moving && p.zone &&
             p.connection.Scenes.Contains(p.zone.gameObject.scene);
 
         static bool Visible(Player viewer, Player target) =>
-            viewer != target && Active(viewer) && Active(target) && viewer.zone == target.zone;
+            viewer != target && Active(viewer) && InWorld(target) && viewer.zone == target.zone;
 
         NetworkPlayerSnapshot Sample(Player p, int recipientEpoch) => new NetworkPlayerSnapshot {
             epoch = recipientEpoch, tick = tick, spawn = p.profile.player.spawn,
@@ -203,7 +215,7 @@ namespace HuyenLo.Probes.Network
 
         void Input(NetworkConnection c, MovementIntent input, Channel channel)
         {
-            if (!players.TryGetValue(c.ClientId, out var p) || !p.ready || p.moving ||
+            if (!players.TryGetValue(c.ClientId, out var p) || !Active(p) ||
                 p.epoch != input.epoch || p.state.checkpoint.hp <= 0) return;
             p.lastInput = Time.realtimeSinceStartup;
             p.inputs.Push(input.older);
@@ -211,11 +223,28 @@ namespace HuyenLo.Probes.Network
             p.inputs.Push(input.current);
         }
 
+        // Opt-in wall time of the Dedicated gameplay step, excluding transport and logging.
+        long[] tickTimes;
+        int recorded;
+        void MeasuredTick()
+        {
+            tickTimes ??= new long[250];
+            long start = System.Diagnostics.Stopwatch.GetTimestamp();
+            Tick();
+            tickTimes[recorded++] = System.Diagnostics.Stopwatch.GetTimestamp() - start;
+            if (recorded < tickTimes.Length) return;
+            Array.Sort(tickTimes);
+            double ms = 1000d / System.Diagnostics.Stopwatch.Frequency;
+            Debug.Log($"SIM tick={tick} players={writers.Count} p95ms={tickTimes[237] * ms:F3} p99ms={tickTimes[247] * ms:F3}");
+            recorded = 0;
+        }
+
         void Tick()
         {
             if (!host.Ready) return;
             float dt = (float)NetworkManager.TimeManager.TickDelta;
             float now = Time.realtimeSinceStartup;
+            CheckConnections(now);
             foreach (var p in players.Values)
             {
                 if (!p.Live) continue;
@@ -224,32 +253,45 @@ namespace HuyenLo.Probes.Network
                     if (now > p.deadline) p.connection.Disconnect(true);
                     continue;
                 }
-                if (p.moving || p.state.checkpoint.hp <= 0) continue;
+                if (!Active(p) || !p.Alive) continue;
                 var input = p.inputs.Next();
                 if (combatClock < p.lockUntil || p.duel != null && !p.duel.Movable) input = default;
                 input.Apply(p.motor);
             }
+            foreach (var p in writers.Values)
+                if ((p.detached || p.rejoining) && InWorld(p) && p.Alive)
+                    default(MoveInputPayload).Apply(p.motor);
             host.Step(dt);
             tick++;
             StepEconomy();
             StepCombat(dt);
             StepDuels();
-            if (tick % 2 != 0) return;
-            foreach (var p in players.Values)
+            // Preserve full precision and the existing 25 Hz owner correction cadence.
+            if (tick % 2 == 0)
+                foreach (var p in players.Values)
+                    if (Active(p))
+                        NetworkManager.ServerManager.Broadcast(p.connection, new AuthoritativeMotorState {
+                            epoch = p.epoch, tick = tick, acknowledged = p.inputs.Acknowledged, state = p.motor.CaptureMotor()
+                        }, true, Channel.Unreliable);
+            if (!SnapshotTick) return;
+            foreach (var p in writers.Values)
             {
-                if (!Active(p)) continue;
-                NetworkManager.ServerManager.Broadcast(p.connection, new AuthoritativeMotorState {
-                    epoch = p.epoch, tick = tick, acknowledged = p.inputs.Acknowledged, state = p.motor.CaptureMotor()
-                }, true, Channel.Unreliable);
+                if (!InWorld(p)) continue;
+                var sample = Sample(p, 0);
+                if (tick % 25 != 0 && sample.SamePose(p.previousPose)) continue;
+                p.previousPose = sample;
                 foreach (var viewer in players.Values)
                     if (Visible(viewer, p))
-                        NetworkManager.ServerManager.Broadcast(viewer.connection, Sample(p, viewer.epoch), true, Channel.Unreliable);
+                    {
+                        sample.epoch = viewer.epoch;
+                        NetworkManager.ServerManager.Broadcast(viewer.connection, sample, true, Channel.Unreliable);
+                    }
             }
         }
 
         void Transfer(NetworkConnection c, ZoneTransferIntent intent, Channel channel)
         {
-            if (!players.TryGetValue(c.ClientId, out var p) || !p.ready || p.writing || p.Busy || p.use.HasValue || p.epoch != intent.epoch ||
+            if (!players.TryGetValue(c.ClientId, out var p) || !Active(p) || p.writing || p.Busy || p.use.HasValue || p.epoch != intent.epoch ||
                 p.duel != null || p.state.checkpoint.hp <= 0 || string.IsNullOrEmpty(intent.exitId)) return;
             foreach (var exit in p.zone.exits)
             {
@@ -283,7 +325,9 @@ namespace HuyenLo.Probes.Network
             {
                 // An unknown result must never be overwritten by a logout from the old map.
                 p.writing = false;
+                p.leaving = true;
                 if (p.Live) p.connection.Disconnect(true);
+                else p.graceUntil = 0;
                 yield break;
             }
             // A periodic save may complete after the next hit. Keep live vitals.
@@ -312,34 +356,49 @@ namespace HuyenLo.Probes.Network
         IEnumerator SaveDeath(Player p)
         {
             // Serialize with an in-flight periodic checkpoint. Logout already takes a final snapshot.
-            while ((p.writing || p.Busy) && p.Live) yield return null;
-            if (Active(p) && !p.Alive && p.zone.id != ArenaMockZoneManager.LuanVoDaiZoneId)
+            p.savingDeath = true;
+            while ((p.writing || p.Busy || p.changingGeneration) && !p.closed) yield return null;
+            if (InWorld(p) && !p.Alive && p.zone.id != ArenaMockZoneManager.LuanVoDaiZoneId)
+            {
                 yield return Write(p, p.zone, p.motor.Position);
+                p.deathSeq = p.state.checkpoint.checkpointSeq;
+            }
+            p.savingDeath = false;
+            ShowDeath(p);
         }
 
         IEnumerator Renew(Player p)
         {
             var interval = new WaitForSecondsRealtime(30);
-            while (p.Live)
+            while (!p.closed)
             {
                 yield return interval;
-                if (!p.Live) yield break;
+                while (p.rotating && !p.closed) yield return null;
+                if (p.closed) yield break;
+                p.renewing = true;
                 var post = new Post<Ack>();
                 yield return post.Send("leases/heartbeat", new Heartbeat {
                     leases = new[] { new Lease { characterId = p.Id, sessionGeneration = p.state.sessionGeneration } }
                 });
-                if (!p.Live) yield break;
-                if (post.response?.renewed != 1) { p.connection.Disconnect(true); yield break; }
+                p.renewing = false;
+                if (p.closed) yield break;
+                if (post.response?.renewed != 1)
+                {
+                    p.leaving = true;
+                    if (p.Live) p.connection.Disconnect(true);
+                    else p.graceUntil = 0;
+                    yield break;
+                }
                 p.leaseUntil = Time.realtimeSinceStartup + 75;
             }
         }
 
         IEnumerator PeriodicSave(Player p)
         {
-            while (p.Live)
+            while (!p.closed)
             {
                 yield return new WaitForSecondsRealtime(30);
-                while (p.Live && (!Active(p) || p.duel != null || p.writing || p.Busy)) yield return null;
+                while (!p.closed && (!Active(p) || p.duel != null || p.writing || p.Busy || p.rotating || p.reviving)) yield return null;
                 if (Active(p) && p.Alive && p.zone.id != ArenaMockZoneManager.LuanVoDaiZoneId)
                     yield return Write(p, p.zone, p.motor.Position);
             }
@@ -349,10 +408,25 @@ namespace HuyenLo.Probes.Network
         {
             if (args.ConnectionState != RemoteConnectionState.Stopped ||
                 !players.Remove(connection.ClientId, out var p)) return;
-            p.closed = true;
-            if (p.state == null) return;
+            if (p.state == null) { p.closed = true; return; }
             CancelInvite(p);
-            var final = p.duel == null && p.ready && !p.moving && p.motor && p.zone.id != ArenaMockZoneManager.LuanVoDaiZoneId
+            if (!p.leaving && !p.isolated && p.ready && !p.moving && p.duel == null &&
+                p.zone.id != ArenaMockZoneManager.LuanVoDaiZoneId && !string.IsNullOrEmpty(p.token))
+            {
+                p.detached = true;
+                p.use = null;
+                p.graceUntil = Mathf.Min(p.lastSeen + GraceSeconds, p.leaseUntil);
+                Debug.Log($"GRACE id={p.Id} epoch={p.epoch}");
+                return;
+            }
+            CloseWriter(p);
+        }
+
+        void CloseWriter(Player p)
+        {
+            p.closed = true;
+            p.token = null;
+            var final = p.duel == null && !p.reviving && p.ready && !p.moving && p.motor && p.zone.id != ArenaMockZoneManager.LuanVoDaiZoneId
                 ? p.Save(p.zone, p.motor.Position) : null;
             Depart(p);
             if (p.motor) Destroy(p.motor.gameObject);
@@ -362,7 +436,7 @@ namespace HuyenLo.Probes.Network
 
         IEnumerator ReleasePlayer(Player p, Checkpoint final)
         {
-            while (p.duel != null || p.writing || p.Busy) yield return null;
+            while (p.duel != null || p.writing || p.Busy || p.reviving) yield return null;
             if (p.isolated) yield break;
             if (final != null) { final.hp = p.state.checkpoint.hp; final.mp = p.state.checkpoint.mp; }
             var post = new Post<Ack>();

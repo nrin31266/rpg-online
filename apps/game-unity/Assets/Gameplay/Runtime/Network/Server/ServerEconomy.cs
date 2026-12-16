@@ -133,7 +133,7 @@ namespace HuyenLo.Probes.Network
         }
 
         // Never roll again on timeout. Only retry this exact body and command ID.
-        static IEnumerator Submit(string route, object body, Post<Result> call)
+        static IEnumerator Submit<T>(string route, object body, Post<T> call) where T : class
         {
             for (int attempt = 0; attempt < 3; attempt++)
             {

@@ -17,6 +17,12 @@ namespace HuyenLo.Probes.Network
             if (input.tick > newest) newest = input.tick;
         }
 
+        public void DiscardPending()
+        {
+            last = new MoveInputPayload { tick = newest };
+            misses = 0;
+        }
+
         public MoveInputPayload Next()
         {
             if (newest == last.tick)

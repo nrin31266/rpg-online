@@ -4,6 +4,7 @@ import argparse
 import asyncio
 import os
 import re
+import subprocess
 import time
 from pathlib import Path
 
@@ -36,14 +37,22 @@ class Traveler(Avatar):
                     if retry and zone == VILLAGE and x == 23.06:
                         await self.walk(zone, 29.4)
                         return await self.walk(zone, x, retry=False)
-                    self.send("jump")
-                    await asyncio.sleep(0.33)
-                    self.send("idle")
-                    await asyncio.sleep(0.2)
-                    self.send("jump")
-                    await asyncio.sleep(1.55)
-                    self.send("idle")
-                    await self.expect(f"LOCAL zone={target} ", 5)
+                    # Wait for the first jump and its release to reach the player.
+                    # Fixed wall delays can miss the second press under load.
+                    for _ in range(3):
+                        self.send("jump")
+                        await self.expect("action=jump", 3)
+                        await asyncio.sleep(.20)
+                        self.send("idle")
+                        await self.expect("action=idle", 3)
+                        self.send("jump")
+                        await asyncio.sleep(1.55)
+                        self.send("idle")
+                        await self.expect(f"LOCAL zone={target} ", 5)
+                        if float(self.latest(LOCAL)[2]) >= floor - 1.7:
+                            break
+                    else:
+                        raise AssertionError((self.name, "wrong floor", self.latest(LOCAL), floor))
                 print("AT", self.cid, self.latest(LOCAL), flush=True)
                 return
             await asyncio.sleep(0.1)
@@ -124,16 +133,22 @@ async def exercise(args):
 
 
 async def close_players(players):
-    for p in players:
-        if p.proc and p.proc.poll() is None:
-            p.send("quit")
-            try:
-                await asyncio.wait_for(asyncio.to_thread(p.proc.wait), timeout=5)
-            except TimeoutError:
-                p.proc.terminate()
-                p.proc.wait(timeout=15)
-        if hasattr(p.link, "transport"):
-            p.link.transport.close()
+    async def close(p):
+        try:
+            if p.proc and p.proc.poll() is None:
+                p.send("quit")
+                try:
+                    await asyncio.to_thread(p.proc.wait, timeout=8)
+                except subprocess.TimeoutExpired:
+                    # A disconnected player in the menu no longer reads QA commands.
+                    p.proc.terminate()
+                    await asyncio.to_thread(p.proc.wait, timeout=30)
+        finally:
+            if hasattr(p.link, "transport"):
+                p.link.transport.close()
+
+    # Keep the UDP proxies responsive until every client finishes its logout.
+    await asyncio.gather(*(close(p) for p in players))
 
 
 def parser_for_quests(description):

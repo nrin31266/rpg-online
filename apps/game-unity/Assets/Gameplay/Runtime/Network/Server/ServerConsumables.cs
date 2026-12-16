@@ -258,10 +258,20 @@ namespace HuyenLo.Probes.Network
         void StepEconomy()
         {
             if (tick % 10 == 0) ExpireDrops();
-            foreach (var p in players.Values)
+            foreach (var p in writers.Values)
             {
-                if (!Active(p) || !p.Alive || p.isolated) continue;
+                if (!InWorld(p)) continue;
                 if (tick % 10 == 0) ExpireRights(p);
+                if (p.food != null && combatClock >= p.foodEnd)
+                {
+                    p.food = null;
+                    SendInventory(p, "Thức ăn đã hết hiệu lực");
+                }
+                if (!p.Alive)
+                {
+                    if (p.food != null && combatClock >= p.nextFood) p.nextFood += FoodTickIntervalSeconds;
+                    continue;
+                }
                 if (p.use.HasValue)
                 {
                     var use = p.use.Value;
@@ -270,11 +280,6 @@ namespace HuyenLo.Probes.Network
                     else SendInventory(p, "Phiên đã hết hạn");
                 }
                 int hp = p.hpEffect.Step(combatClock), mp = p.mpEffect.Step(combatClock);
-                if (p.food != null && combatClock >= p.foodEnd)
-                {
-                    p.food = null;
-                    SendInventory(p, "Thức ăn đã hết hiệu lực");
-                }
                 if (p.food != null && combatClock >= p.nextFood)
                 {
                     p.nextFood += FoodTickIntervalSeconds;

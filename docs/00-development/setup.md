@@ -169,6 +169,24 @@ python3 tools/check_online_pvp.py "$qa" /tmp/hl-duels --game-port 17770 --headle
 python3 tools/check_online_pvp.py "$qa" /tmp/hl-draw --game-port 17770 --headless --draw --potions --blackout
 ```
 
+## ONL-09 — Nối lại phiên và kiệt sức
+
+Dùng Client và Dedicated cùng revision. Gói đồng bộ đã thay đổi. Khởi động Backend mới trước Dedicated, giữ PostgreSQL 16 cùng schema V005. Hai API mới chỉ dành cho Dedicated. Xem [quy tắc phiên và khôi phục](../02-technical/online-and-persistence.md#profile-authority).
+
+- Khi đứt mạng tạm thời ngoài đài, giữ nguyên cửa sổ game để tự nối lại. Thời gian phát hiện nằm trong 15 giây. Nhân vật vẫn chịu sát thương. Bấm Esc nếu muốn quay về chọn nhân vật. Mở game mới phải chờ phiên cũ đóng.
+- Khi kiệt sức, chọn **1** dùng Hồi Sinh Phù, **2** về Vân Khê Thôn hoặc **Esc** quan sát rồi **R** mở lại lựa chọn. Các lựa chọn này chỉ xuất hiện ngoài trận PvP.
+- Chạy bằng tài khoản thử trên database riêng. Dùng các biến môi trường và Client QA như ONL-08. Lệnh đo tải trên Linux đọc CPU và RSS từ PID của tiến trình Dedicated. Đặt `HUYENLO_TICK_STATS=1` trước khi bật Dedicated để kiểm tra thành phần scene và ghi p95, p99 thời gian mô phỏng mỗi 250 tick. Gán `dedicated_pid` bằng PID của tiến trình Unity Server.
+
+```bash
+# Tạo một chồng hai bình trên database thử trước khi khởi động Dedicated.
+python3 tools/check_online_recovery.py "$qa" /tmp/hl-lost --game-port 17770 --case prepare
+
+# Sau khi Dedicated báo sẵn sàng, dùng lại thư mục vừa tạo cho ca tranh đồ và Q9.
+python3 tools/check_online_recovery.py "$qa" /tmp/hl-lost --game-port 17770 --headless --case transactions
+python3 tools/check_online_recovery.py "$qa" /tmp/hl-recovery --game-port 17770 --headless
+python3 tools/check_online_load.py "$qa" /tmp/hl-load --game-port 17770 --headless --pid "$dedicated_pid"
+```
+
 ## Git LFS và làm việc trên hai hệ điều hành
 
 `.gitattributes` đưa artwork/media nhị phân vào LFS; scene, prefab, C#, `.asset` và `.meta` vẫn là text trong Git. LFS filters được bootstrap cài cục bộ, pre-push upload LFS object trước Git refs; pre-commit vẫn kiểm staged files/size.

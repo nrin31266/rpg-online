@@ -12,7 +12,7 @@ Tài liệu liên quan: [Bản đồ tài liệu (docs/README.md)](../README.md)
 
 <a id="online-progress"></a>
 
-## Tiến độ theo mã nguồn ngày 15/12/2026
+## Tiến độ theo mã nguồn ngày 16/12/2026
 
 | Phạm vi | Trạng thái | Có thể kiểm tra |
 | --- | --- | --- |
@@ -21,8 +21,9 @@ Tài liệu liên quan: [Bản đồ tài liệu (docs/README.md)](../README.md)
 | ONL-05 | Đã merge vào `main` qua [PR #16](https://github.com/nrin31266/rpg-online/pull/16) | Quái và Boss dùng chung, kiểm tra chiêu, đóng góp, thưởng và ghi nhận vật phẩm rơi theo lần chết qua V002 |
 | ONL-06 | Đã merge vào `main` qua [PR #17](https://github.com/nrin31266/rpg-online/pull/17) | Nhặt đồ, túi 60 ô, kho 40 ô, NPC, cường hóa, chuyển giao, ngoại hình và bình hồi phục qua V003. Xem [phạm vi khôi phục](../02-technical/online-and-persistence.md#potion-durability) |
 | ONL-07 | Đã merge vào `main` qua [PR #18](https://github.com/nrin31266/rpg-online/pull/18) | [Nhiệm vụ Online P0](../01-design/quests-and-narrative.md#online-p0), quyền nhận riêng, nhập phái, học chiêu, thuộc tính và checkpoint qua V004 |
-| ONL-08 | Đã kiểm thử Linux với 4 Client trên nhánh ONL-08, chưa merge | Chat theo vùng, hai đài riêng, tỷ thí 1v1, [giữ cược và trả thưởng qua V005](../02-technical/online-and-persistence.md#online-duels), trả Q9 riêng |
-| ONL-09–10 | Còn trong kế hoạch | Hồi sinh và khôi phục phiên, đóng gói và nghiệm thu nhiều máy |
+| ONL-08 | Đã merge vào `main` qua [PR #19](https://github.com/nrin31266/rpg-online/pull/19) | Chat theo vùng, hai đài riêng, tỷ thí 1v1, [giữ cược và trả thưởng qua V005](../02-technical/online-and-persistence.md#online-duels), trả Q9 riêng |
+| ONL-09 | Đã kiểm thử Linux với 4 Client trên cùng máy, chưa merge | [Nối lại phiên và kiệt sức](../02-technical/online-and-persistence.md#profile-authority), chống ghi trùng, kiểm tra hoàn cược và giảm lưu lượng |
+| ONL-10 | Còn trong kế hoạch | Đóng gói và nghiệm thu nhiều máy |
 
 Bảng dưới mô tả mục tiêu từng gói. Tên gói tin, tần suất dự kiến và ví dụ API trong kế hoạch có thể khác bản chạy hiện tại. Xem [cách chạy và kiểm thử](../00-development/setup.md#unity-build) và [ranh giới runtime](../02-technical/gameplay-runtime.md#runtime). Kết quả loopback chưa xác nhận các gate LAN, tải và phục hồi.
 
@@ -205,8 +206,8 @@ Theo `.github/workflows/validate.yml`, mọi PR vào `main` cần giữ xanh:
 - **Quy tắc `POT-01` (bắt buộc):** Khi người chơi bấm `[6]` / `[7]`:
   - Dedicated kiểm tra phiên, còn sống, cấp, lượng thiếu, hồi chiêu và tồn kho. Trước khi hồi, ghi bền lệnh tiêu một bình trên ổ đĩa của Server. Backend ghi giao dịch và cờ hướng dẫn MP bất đồng bộ theo [quy trình POT-01](../02-technical/online-and-persistence.md#potion-durability).
 - **Reconnect Grace 15s & Fencing (ONL-09):**
-  - Khi socket UDP của Client đứt đột ngột, nếu không ở trong trận PvP `ACTIVE`, Server giữ actor đứng trong map **15 giây** (vẫn có thể bị quái đánh chết — tránh lợi dụng rút dây mạng để né chết!) và cấp `resumeToken` 1 lần + `sessionGeneration` mới.
-  - Nếu rớt mạng > 15s hoặc đóng Client hẳn: Server lưu Critical Checkpoint + giải phóng Lease. Khi kết nối lại sẽ lấy vé mới từ Backend và khôi phục tại **SafeAnchor của bản đồ farm** (nếu thoát ở làng/Học viện và tọa độ hợp lệ thì giữ tọa độ làng).
+  - Ngoài trận PvP, Dedicated giữ nhân vật tối đa 15 giây kể từ tín hiệu hợp lệ cuối. Phát hiện im lặng sau 3 giây. Nhân vật vẫn chịu sát thương. Client đang chạy dùng mã trong RAM để nối lại một lần, đổi thế hệ phiên và nhận trạng thái đầy đủ. Trong trận dùng [luật PvP](../02-technical/online-and-persistence.md#online-duels).
+  - Hết hạn hoặc chủ động thoát thì lưu và trả lease. Đăng nhập mới dùng vé mới. Vùng farm dùng điểm an toàn. Nhân vật 0 HP vẫn kiệt sức. Nếu Dedicated sập, khôi phục từ dữ liệu đã ghi bền sau khi lease hết hạn. Xem [hợp đồng phiên](../02-technical/online-and-persistence.md#profile-authority).
 
 ### 4.5 Bảo Mật Phiên, One-Time Ticket (60s), Lease & Vệ sinh Secret
 - **Vệ sinh Secret Client (`AGENTS.md`):** Không bao giờ nhúng `X-Server-Secret` hoặc giá trị mặc định nhạy cảm vào code biên dịch cho Client build! Getter `InternalServerSecret` bắt buộc bọc `#if UNITY_SERVER` (chỉ đọc từ `--internal-secret` / biến môi trường `HUYENLO_INTERNAL_SECRET` trên Server; không compile fallback secret vào bản Client).
@@ -218,7 +219,7 @@ Theo `.github/workflows/validate.yml`, mọi PR vào `main` cần giữ xanh:
   5. `Dedicated Server` ping `heartbeat` mỗi **30s**; nếu Dedicated Server sập, Lease tự hết hạn sau **90s** giúp người chơi đăng nhập lại được mà không kẹt acc vĩnh viễn.
 
 ### 4.6 Tối Ưu Băng Thông & Headless Stripping Cho Demo 3–4+ Người
-- **Nén dữ liệu mạng:** Gửi vị trí người chơi & quái dạng `short` / `Half` lượng tử hóa (`0.01 u`), tốc độ tick mạng 20Hz cho Mob & Remote Players, chỉ gửi `dirty diff` khi HP/state/target thay đổi.
+- **Đồng bộ chuyển động.** Dedicated mô phỏng 50 Hz, gửi hiệu chỉnh cho chủ nhân 25 Hz. Lấy mẫu người khác và quái 20 Hz, tọa độ dùng số nguyên có dấu theo bước 0,01. Gửi thay đổi và cập nhật định kỳ trong cùng vùng. Xem [hợp đồng mạng](../02-technical/online-and-persistence.md#network-authority).
 - **Cắt sạch gánh nặng đồ họa ở Server (`UNITY_SERVER`):** Không bật `Canvas`, `TMP_Text`, `AudioSource`, `ArenaFeedbackFxPresenter`, `BambooProbeCombatText`, `ParticleSystem`, `Cinemachine` trên Dedicated Server. Chỉ giữ Physics2D colliders, Motor, Combat AI, Spawn/Loot Logic và Network Adapter.
 
 ---
@@ -264,6 +265,8 @@ Theo `.github/workflows/validate.yml`, mọi PR vào `main` cần giữ xanh:
 | `POST /internal/v1/leases/claim` | Đổi `ticketId` lấy Lease + tải toàn bộ Aggregate nhân vật để spawn | Kiểm tra chưa hết hạn 60s, chưa có Lease còn sống; **đốt `ticketId` + ghi `character_leases` + trả snapshot (`stats`, `bag`, `storage`, `equipped`, `skills`, `quests`, `unlocks`, `checkpoint`) trong 1 transaction**. | `ONL-01/03` |
 | `POST /internal/v1/leases/heartbeat` | Gia hạn Lease mỗi 30s cho danh sách `characterIds` đang giữ | Cập nhật `expires_at = NOW() + 90s` nếu khớp `session_generation` + `server_instance_id`. | `ONL-01/09` |
 | `POST /internal/v1/leases/release` | Nhả Lease khi thoát game hoặc hết Grace 15s (kèm Critical Checkpoint cuối) | Ghi `recovery_checkpoints`, xóa/hết hạn Lease nếu đúng `session_generation`. | `ONL-01/09` |
+| `POST /internal/v1/leases/resume` | Chuyển quyền ghi trên cùng Dedicated | Tăng đúng một thế hệ trên lease còn hạn, giữ thứ tự trừ bình và lưu biên nhận theo mã lệnh. | `ONL-09` |
+| `POST /internal/v1/revive` | Hồi sinh ngoài trận PvP | Khớp thế hệ, phiên bản và checkpoint 0 HP. Ghi checkpoint mới và trừ phù nếu dùng trong cùng giao dịch. | `ONL-09` |
 | `POST /internal/v1/checkpoints` | Ghi Periodic Checkpoint 30s & Critical Checkpoint đổi map/chết | Kiểm tra `session_generation` và `checkpoint_seq` đơn điệu tăng; gói cũ hơn bị từ chối sạch. | `ONL-07/09` |
 | `POST /internal/v1/economy/commit` | Commit `Buy`, `Sell`, `Equip`, `Enhance`, `Transfer`, `Split`, `Merge`, `Discard`, `PotionConsume`, `AttrReset`, `SkillLearn` | **Tra `mutation_receipts(commandId)` trước** → kiểm tra `expected_revision` & `session_generation` → thực thi delta Vàng / Bag / Storage / Equipped → tăng `revision + 1` → trả Canonical Delta Snapshot. | `ONL-06` |
 | `POST /internal/v1/loot/spawn-batch` & `/loot/claim` | Publish đồ rơi từ Server (`MobDeath`) & xác nhận nhặt đồ `world_loot` | `claim` dùng `SELECT ... FROM world_loot WHERE item_instance_id = @id AND claimed_by IS NULL FOR UPDATE` + thêm vào `item_instances` + nhận `commandId` trong 1 transaction. | `ONL-05/06` |

@@ -23,6 +23,8 @@ PlayerRegistry is keyed by characterId with connection binding/MapId. Threat/con
 
 Clients may anticipate visuals, not damage. Dead actors still receive valid world/target snapshots; alive-only observer filters cannot hide their HUD.
 
+**ONL-09 snapshots.** Keep motor simulation at 50 Hz and full owner reconciliation at 25 Hz. Sample remote players and mob movement at 20 Hz by alternating two and three ticks. Positions are signed integers in hundredths of a world unit. Send pose changes and periodic refreshes to observers in the same physics world. Reliable mob state and unreliable motion use independent tick checks so movement cannot suppress an earlier death or respawn. Keep the simulation clock running across empty zones and suppress network output without recipients.
+
 **PvP admission:** Server owns the two-participant invite/MatchId, Countdown/Active, HP/MP/Food/CD/Potion quota and realtime outcome. Stake belongs to the design set; acceptance must match it exactly. Authoritative Backend locks both character rows in stable ID order, validates funds/leases, holds each stake and writes both pre-Arena checkpoints in **one inviteId transaction**. Failure rolls back both and creates no MatchId.
 
 Only HELD ACK permits creating/binding MatchId/countdown; ACTIVE must ACK before combat/**120 s** clock. Settlement never debits stakes again.
@@ -67,11 +69,15 @@ Character selection requests a **one-time game ticket, TTL60 s**, bound to accou
 
 Tokens never enter chat/logs; use TLS or isolated LAN.
 
-**One writer per character:** lease `(characterId,gameServerInstanceId,sessionGeneration,expiresAt)` plus revision. Heartbeat **30 s**; expiry after **90 s** without heartbeat. After admission Server issues a random one-use resume token bound to characterId/sessionGeneration. Transport loss keeps the actor in World for up to **15 s**, still subject to AI/damage/timers but no input.
+**One writer per character.** A lease binds the character, Dedicated instance and session generation. Heartbeat every 30 seconds. Expiry occurs after 90 seconds without renewal. Reject old-generation mutations and checkpoints. A new ticket cannot bypass an active lease.
 
-Same-server grace resume rotates token, rebinds connection and retains position/HP/MP/Food/CD/status without creating another actor.
+**ONL-09 session handoff.** After admission the server issues a random one-use proof bound to the character and generation. Keep it in Client memory only. Session pulses continue even while dead. Outside PvP, treat three seconds of silence as a broken connection. Allow up to 15 seconds from the last valid pulse on the Dedicated clock, including detection. Preserve spawn ID, position, HP, MP, Food, cooldowns and status. Stop input but continue physics, AI, damage and timers. A disconnected character can die and is ineligible for new shared kill credit.
 
-ACTIVE PvP instead forfeits immediately; pre-ACTIVE cancels/refunds. On grace expiry/session cancellation, write a final checkpoint if backend works, despawn and release lease. A new ticket cannot bypass a live old lease; new sessions load PostgreSQL only after grace/lease expiry. Crash/outage may retain only the last committed checkpoint. Reject old-generation mutations/checkpoints.
+Only retry socket establishment while the transport is starting. Once authenticated, wait for scene admission under the server’s separate 15-second loading deadline. A successful handoff consumes the old proof. Disconnecting during the subsequent scene load requires a fresh session. On expiry or explicit logout, finish pending writes, save the final checkpoint if possible, despawn and release the lease. In PvP use the [duel rules](#online-duels) for cancellation, forfeiture or system abort.
+
+The internal `POST /internal/v1/leases/resume` increments a live matching generation once, retaining the ordered potion sequence. Drain accepted mutations and checkpoint writes first. Rotate the proof and input epoch, then send full authoritative state including remaining cooldowns, current drops and personal rights with their original deadlines. A previous connection cannot issue commands for the replacement. A server restart loses the proof. The lease row remains as a fencing counter after expiry.
+
+**Exhaustion outside PvP.** Record a critical HP=0 checkpoint and expose observation and revival choices. Dedicated validates the sender, epoch, death checkpoint sequence and selected action. The internal `POST /internal/v1/revive` commits the new checkpoint, revision, and any bag scroll debit under a single receipt. Require a matching exhausted checkpoint and a live lease. Concurrent choices can commit only once. A [revival scroll](../01-design/items-and-economy.md) restores half HP/MP at the current location. Returning to Vân Khê Thôn is free and restores full HP/MP. Protection lasts two seconds on the simulation clock. Both internal routes use the existing mutation receipt table.
 
 **New-session recovery:** load canonical progression/checkpoint, derive MaxHP/MaxMP and clamp saved HP/MP. Farm/combat restores to checkpoint-map SafeAnchor. Vân Khê Thôn/Thanh Trúc Viện may restore exact checkpoint coordinates only if walkable/in bounds/outside exit-gate triggers; otherwise use that map's SafeAnchor. Arena is not a recovery map; use pre-Arena Vân Khê Thôn/pre-match state.
 

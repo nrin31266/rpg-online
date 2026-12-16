@@ -47,11 +47,32 @@ namespace HuyenLo.Probes.Network
         public uint tick, acknowledged;
         public BambooProbeMotor.MotorState state;
     }
+    // Position in hundredths of a world unit. FishNet packs signed integers;
+    // large zones must not wrap at the 327.67-unit boundary of a short.
+    public struct NetworkPoint
+    {
+        public int x, y;
+        public NetworkPoint(Vector2 v)
+        {
+            x = Mathf.RoundToInt(v.x * 100);
+            y = Mathf.RoundToInt(v.y * 100);
+        }
+        public Vector2 Read() => new Vector2(x * .01f, y * .01f);
+    }
+
     public struct NetworkPlayerSnapshot : IBroadcast
     {
         public int epoch;
         public uint spawn, tick;
-        public Vector2 position, velocity;
+        public NetworkPoint point, speed;
+        [FishNet.CodeGenerating.ExcludeSerialization]
+        public Vector2 position { get => point.Read(); set => point = new NetworkPoint(value); }
+        [FishNet.CodeGenerating.ExcludeSerialization]
+        public Vector2 velocity { get => speed.Read(); set => speed = new NetworkPoint(value); }
+        public bool SamePose(NetworkPlayerSnapshot other) =>
+            spawn == other.spawn && hp == other.hp && facing == other.facing && grounded == other.grounded &&
+            submerged == other.submerged && onWater == other.onWater && point.x == other.point.x &&
+            point.y == other.point.y && speed.x == other.speed.x && speed.y == other.speed.y;
         public bool grounded, submerged, onWater;
         public int facing, hp;
     }
