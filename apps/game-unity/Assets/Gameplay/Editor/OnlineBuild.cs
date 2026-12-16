@@ -122,6 +122,12 @@ namespace HuyenLo.Probes.Editor
         static void Build(bool server)
         {
             if (!Application.isBatchMode) throw new BuildFailedException("Use a clean batch editor.");
+            var target = EditorUserBuildSettings.activeBuildTarget;
+            bool windows = target == BuildTarget.StandaloneWindows64;
+            if (target != BuildTarget.StandaloneLinux64 && (!windows || server))
+                throw new BuildFailedException("Expected a Linux x64 player or a Windows x64 client.");
+            if (!BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.Standalone, target))
+                throw new BuildFailedException($"Missing Unity platform support for {target}.");
             if (!File.Exists(Boot) || !File.Exists(Zones + "source.txt") ||
                 File.ReadAllText(Zones + "source.txt").Trim() != SourceHash()) Export();
             var maps = Directory.GetFiles(Zones, "mock_*.unity").OrderBy(p => p).ToArray();
@@ -132,10 +138,11 @@ namespace HuyenLo.Probes.Editor
             string output = Environment.GetEnvironmentVariable("HUYENLO_BUILD_DIR") ?? "Builds";
             var result = BuildPipeline.BuildPlayer(new BuildPlayerOptions {
                 scenes = new[] { server ? Boot : Arena }.Concat(maps).ToArray(),
-                target = BuildTarget.StandaloneLinux64,
+                target = target,
                 extraScriptingDefines = !server && Environment.GetEnvironmentVariable("HUYENLO_SMOKE") == "1" ? new[] { "HUYENLO_SMOKE" } : Array.Empty<string>(),
                 subtarget = (int)(server ? StandaloneBuildSubtarget.Server : StandaloneBuildSubtarget.Player),
-                locationPathName = Path.Combine(output,server ? "Server/HuyenLoServer.x86_64" : "Client/HuyenLo.x86_64")
+                locationPathName = Path.Combine(output, server ? "Server/HuyenLoServer.x86_64" :
+                    windows ? "ClientWindows/HuyenLo.exe" : "Client/HuyenLo.x86_64")
             });
             if (result.summary.result != BuildResult.Succeeded) throw new BuildFailedException("Build failed.");
         }

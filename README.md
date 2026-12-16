@@ -15,12 +15,12 @@ Linux có thể dùng `python3` thay `python`. Mọi lệnh bên dưới chạy 
 
 Client và Dedicated Server dùng chung Unity **6000.5.9f1**. Client có thể chơi Offline độc lập. Online dùng FishNet **4.7.5** qua Tugboat UDP, ASP.NET Core 8 Minimal API và PostgreSQL 16.
 
-`main` đã có đăng nhập, vé vào game, tám vùng và đồng bộ người chơi cùng chiến đấu và thưởng khi quái chết (ONL-01–05). ONL-06 bổ sung nhặt đồ, túi, kho, trang bị, giao dịch NPC và bình hồi phục. Xem [tiến độ và giới hạn](docs/04-production/online-handoff-and-backlog.md#online-progress).
+Xem [báo cáo ONL-01 đến ONL-10](docs/04-production/online-01-10-report.md) và [hướng dẫn demo bốn cửa sổ](docs/00-development/setup.md#demo-compose).
 
 ```text
 apps/game-unity/   Unity Client và Dedicated Server
 apps/backend/      API, SQL migrations và integration tests
-infra/docker/      PostgreSQL và API cho máy phát triển
+infra/docker/      PostgreSQL, API và Unity Dedicated Server
 docs/              thiết kế, kỹ thuật, art, setup và nghiệm thu
 tools/             setup và kiểm tra repo
 .agents/skills/    bộ skills dùng chung, có nguồn và revision
@@ -31,9 +31,10 @@ tools/             setup và kiểm tra repo
 ```sh
 make unity-server
 make unity-client
+make demo
 ```
 
-Hai lệnh dùng cùng project, chạy lần lượt sau khi đóng Editor. Xem [cấu hình Online, bản QA và cách kiểm tra](docs/00-development/setup.md#unity-build).
+Đóng Editor và build lần lượt. Dùng `make unity-client-windows` để xuất thêm bản Windows x64. Xem [cấu hình Online, bản QA và cách kiểm tra](docs/00-development/setup.md#unity-build).
 
 ## Kiểm tra trước bàn giao
 

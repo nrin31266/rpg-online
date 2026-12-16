@@ -49,7 +49,7 @@ namespace HuyenLo.Probes.Online
         {
             get
             {
-                string raw = GetArg("--server-port") ?? Environment.GetEnvironmentVariable("HUYENLO_GAME_PORT");
+                string raw = GetArg("--server-port") ?? GetArg("--port") ?? Environment.GetEnvironmentVariable("HUYENLO_GAME_PORT");
                 return ushort.TryParse(raw, out ushort port) && port > 0 ? port : DefaultGamePort;
             }
         }

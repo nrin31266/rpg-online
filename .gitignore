@@ -26,3 +26,4 @@ __pycache__/
 *.py[cod]
 
 /art-source/references/nso/.work/
+/infra/docker/.env

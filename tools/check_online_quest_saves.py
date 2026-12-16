@@ -18,7 +18,8 @@ from check_online_quests import (
 )
 
 
-def seed(label, head, zone, x, y, level, done, active=None, full=False, cls=0, extras=(), skills=None, hp=100):
+def seed(label, head, zone, x, y, level, done, active=None, full=False, cls=0, extras=(), skills=None, hp=100,
+         *, equipment=(), attributes=None):
     account, cid, token = api.create(head)
     ticket = api.post(f"/api/v1/characters/{cid}/ticket", {}, bearer=token)
     actor = internal("leases/claim", serverInstanceId="fixture", characterId=cid, ticketId=ticket["ticketId"])
@@ -67,6 +68,11 @@ def seed(label, head, zone, x, y, level, done, active=None, full=False, cls=0, e
         next(i for i in items if i["location"] == 2).update(
             id=0, templateId="wpn_kiem_1_bach_hac" if cls == 1 else "wpn_cung_1_linh_vu", binding=0
         )
+    if equipment:
+        items = [item for item in items if item["location"] != 2]
+        for slot, (template, enhancement, rarity) in enumerate(equipment):
+            add(template)
+            items[-1].update(location=2, slot=slot, enhancement=enhancement, rarity=rarity)
     internal(
         "economy/commit",
         **ref,
@@ -75,7 +81,7 @@ def seed(label, head, zone, x, y, level, done, active=None, full=False, cls=0, e
         items=items,
         level=level,
         quests=q,
-        attributes=attrs,
+        attributes=attributes or attrs,
         classId=cls,
         classChosenLevel=5 if cls else None,
         skillIds=skills or ([0, 1 if cls == 1 else 4] if cls else [0]),
