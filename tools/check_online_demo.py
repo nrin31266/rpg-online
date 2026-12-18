@@ -107,7 +107,9 @@ async def boss(team, pause):
     for p in team:
         await p.expect(f"MOB slot={slot} life={life} hp=0 ")
         p.assert_journey(500, bosses=1)
-    await team[0].expect(f"MOB slot={slot} life={life} .*effects=8 ")
+    # Cuồng Mạch can coexist with other statuses, the HP bar color and the last skill.
+    flags = re.findall(fr"MOB slot={slot} life={life} .*effects=(\d+) ", team[0].read())
+    assert any(int(value) & 8 for value in flags), "missing Cuồng Mạch"
     print("PASS four boss contributors, +500 Journey each", [p.cid for p in team])
     await pause(66)
     for p in team:
