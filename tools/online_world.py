@@ -12,6 +12,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import zipfile
 
 from build_unity import verify_mac_player
 
@@ -34,6 +35,18 @@ def package_linux(build, config, output):
     package_player(client, data, files + [data] + sorted(data.rglob("*")), config, output)
 
 
+def package_windows(build, config, output):
+    client = build / "ClientWindows"
+    data = client / "HuyenLo_Data"
+    runtime = client / "MonoBleedingEdge"
+    files = [client / name for name in ("HuyenLo.exe", "UnityPlayer.dll", "UnityCrashHandler64.exe")]
+    if not (runtime / "EmbedRuntime/mono-2.0-bdwgc.dll").is_file():
+        raise ValueError("Missing Windows Mono runtime")
+    for folder in (data, runtime):
+        files.extend([folder, *sorted(folder.rglob("*"))])
+    package_player(client, data, files, config, output, windows=True)
+
+
 def package_macos(build, config, output):
     # Keep the signed bundle intact. Never copy unrelated files from the build directory.
     client = build / "ClientMac"
@@ -45,15 +58,16 @@ def package_macos(build, config, output):
     package_player(client, contents / "Resources/Data", [bundle] + sorted(bundle.rglob("*")), config, output)
 
 
-def package_player(client, data, files, config, output):
+def package_player(client, data, files, config, output, windows=False):
     """Distribute a release player and this world's public config only."""
     assembly = data / "Managed/HuyenLo.Gameplay.Network.dll"
     if not assembly.is_file():
         raise ValueError("Build the release Client first")
     if "HL_CONTROLS".encode("utf-16le") in assembly.read_bytes():
         raise ValueError("A QA player cannot be distributed")
-    if not output.name.endswith(".tar.gz") or output.resolve().is_relative_to(client.resolve()):
-        raise ValueError("Choose a new .tar.gz path outside the Client build")
+    extension = ".zip" if windows else ".tar.gz"
+    if not output.name.endswith(extension) or output.resolve().is_relative_to(client.resolve()):
+        raise ValueError(f"Choose a new {extension} path outside the Client build")
     if config.is_symlink() or any(p.is_symlink() or "DoNotShip" in p.name or
             p.suffix in {".key", ".pem", ".pfx", ".env"} or
             p.name in {"gm.json", "observer.json", "secrets.json", "huyenlo-server.json"} for p in files):
@@ -67,14 +81,21 @@ def package_player(client, data, files, config, output):
         return info
 
     with tempfile.NamedTemporaryFile(dir=output.parent) as temp:
-        with tarfile.open(fileobj=temp, mode="w:gz", compresslevel=2) as archive:
-            for path in files:
-                if path.is_dir():
-                    continue
-                if not path.is_file():
-                    raise ValueError(f"Missing runtime file {path.name}")
-                archive.add(path, "HuyenLo/" + path.relative_to(client).as_posix(), recursive=False, filter=linux_mode)
-            archive.add(config, "HuyenLo/huyenlo-server.json", recursive=False)
+        if windows:
+            with zipfile.ZipFile(temp, "w", zipfile.ZIP_DEFLATED, compresslevel=3) as archive:
+                for path in files:
+                    if not path.is_dir():
+                        archive.write(path, "HuyenLo/" + path.relative_to(client).as_posix())
+                archive.write(config, "HuyenLo/huyenlo-server.json")
+        else:
+            with tarfile.open(fileobj=temp, mode="w:gz", compresslevel=2) as archive:
+                for path in files:
+                    if path.is_dir():
+                        continue
+                    if not path.is_file():
+                        raise ValueError(f"Missing runtime file {path.name}")
+                    archive.add(path, "HuyenLo/" + path.relative_to(client).as_posix(), recursive=False, filter=linux_mode)
+                archive.add(config, "HuyenLo/huyenlo-server.json", recursive=False)
         temp.flush()
         os.link(temp.name, output)  # Never overwrite a previous release.
     print("Player archive:", output)
@@ -151,6 +172,8 @@ def configure(args):
     print("Copy only this public file next to each game executable:", output)
     if args.package:
         package_linux(args.build, output, args.package)
+    if args.package_windows:
+        package_windows(args.build, output, args.package_windows)
     if args.package_macos:
         package_macos(args.build, output, args.package_macos)
 
@@ -169,6 +192,7 @@ if __name__ == "__main__":
     parser.add_argument("--ops-port", type=port, default=8444)
     parser.add_argument("--start", action="store_true", help="Build and start after validation")
     parser.add_argument("--package", type=Path, help="Create a Linux release .tar.gz with the public config")
+    parser.add_argument("--package-windows", type=Path, help="Create a Windows x64 .zip with the public config")
     parser.add_argument("--package-macos", type=Path, help="Create an Apple silicon demo .tar.gz with the public config")
     os.umask(0o077)
     try:

@@ -1,0 +1,14 @@
+services:
+  backend:
+    image: hl-api:${API_REV:?}
+    logging:
+      options:
+        max-size: 10m
+        max-file: "3"
+  dedicated:
+    image: hl-server:${GAME_REV:?}
+  postgres:
+    logging:
+      options:
+        max-size: 10m
+        max-file: "3"
