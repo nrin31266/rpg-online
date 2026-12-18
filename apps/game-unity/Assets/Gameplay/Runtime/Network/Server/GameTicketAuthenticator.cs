@@ -33,8 +33,9 @@ namespace HuyenLo.Probes.Network
             public BambooProbeMotor motor;
             public int epoch;
             public bool claiming, ready, closed, writing, moving;
-            public float deadline, nextInspect, lastInput;
+            public float deadline, nextInspect, lastInput, nextReport;
             public InputQueue inputs;
+            public byte huntSequence;
             public InspectResult profile;
             public NetworkPlayerSnapshot previousPose;
             public long seq;
@@ -119,6 +120,7 @@ namespace HuyenLo.Probes.Network
         void Load(Player p)
         {
             p.epoch++;
+            p.huntSequence = 0;
             p.ready = false;
             p.deadline = Time.realtimeSinceStartup + 60;
             p.inputs = new InputQueue();
@@ -145,7 +147,8 @@ namespace HuyenLo.Probes.Network
                     Physics2D.IgnoreCollision(p.motor.GetComponent<Collider2D>(), other.motor.GetComponent<Collider2D>());
             IssueToken(p);
             NetworkManager.ServerManager.Broadcast(p.connection, new WorldAdmission {
-                epoch = p.epoch, map = p.zone.id, position = p.motor.Position, owner = p.profile.player
+                epoch = p.epoch, map = p.zone.id, position = p.motor.Position,
+                owner = p.profile.player, huntSequence = p.huntSequence
             });
             foreach (var other in writers.Values)
             {
@@ -170,7 +173,7 @@ namespace HuyenLo.Probes.Network
             viewer != target && Active(viewer) && InWorld(target) && viewer.zone == target.zone;
 
         NetworkPlayerSnapshot Sample(Player p, int recipientEpoch) => new NetworkPlayerSnapshot {
-            epoch = recipientEpoch, tick = tick, spawn = p.profile.player.spawn,
+            epoch = recipientEpoch, tick = tick, spawn = p.profile.player.spawn, huntSequence = p.huntSequence,
             position = p.motor.Position, velocity = p.motor.Velocity, grounded = p.motor.Grounded,
             facing = p.motor.Facing, hp = p.state.checkpoint.hp, onWater = p.motor.OnWaterSurface,
             submerged = p.motor.Submerged
@@ -217,10 +220,10 @@ namespace HuyenLo.Probes.Network
         {
             if (!players.TryGetValue(c.ClientId, out var p) || !Active(p) ||
                 p.epoch != input.epoch || p.state.checkpoint.hp <= 0) return;
-            p.lastInput = Time.realtimeSinceStartup;
             p.inputs.Push(input.older);
             p.inputs.Push(input.previous);
-            p.inputs.Push(input.current);
+            if (p.inputs.Push(input.current))
+                p.lastSeen = p.lastInput = Time.realtimeSinceStartup;
         }
 
         // Opt-in wall time of the Dedicated gameplay step, excluding transport and logging.
@@ -271,7 +274,8 @@ namespace HuyenLo.Probes.Network
                 foreach (var p in players.Values)
                     if (Active(p))
                         NetworkManager.ServerManager.Broadcast(p.connection, new AuthoritativeMotorState {
-                            epoch = p.epoch, tick = tick, acknowledged = p.inputs.Acknowledged, state = p.motor.CaptureMotor()
+                            epoch = p.epoch, tick = tick, acknowledged = p.inputs.Acknowledged,
+                            huntSequence = p.huntSequence, state = p.motor.CaptureMotor()
                         }, true, Channel.Unreliable);
             if (!SnapshotTick) return;
             foreach (var p in writers.Values)
@@ -416,7 +420,7 @@ namespace HuyenLo.Probes.Network
                 p.detached = true;
                 p.use = null;
                 p.graceUntil = Mathf.Min(p.lastSeen + GraceSeconds, p.leaseUntil);
-                Debug.Log($"GRACE id={p.Id} epoch={p.epoch}");
+                Debug.Log($"GRACE id={p.Id} epoch={p.epoch} silent={Time.realtimeSinceStartup - p.lastSeen:F3}s ack={p.inputs.Acknowledged}");
                 return;
             }
             CloseWriter(p);

@@ -65,6 +65,8 @@ namespace HuyenLo.Probes.Network
         {
             if (!Actor(c, request.epoch, out var p) || combatClock < p.nextAuto ||
                 request.species < -1 || request.species >= p.zone.species.Length || !CanCast(p, request.skill)) return;
+            // A delayed auto step must not place a jumping or falling actor on another lane.
+            if (!p.motor.Grounded) return;
             p.nextAuto = combatClock + .22f;
             Mob best = null;
             int rank = int.MaxValue;
@@ -92,7 +94,8 @@ namespace HuyenLo.Probes.Network
                 int facing = x - lane.x >= gap ? 1 : -1;
                 var feet = new Vector2(Mathf.Clamp(x - gap * facing, lane.x, lane.y), best.spawn.home.y);
                 if (!p.zone.Ground(feet, out feet, true) || !Reach(feet + Vector2.up * .805f, best, request.skill)) return;
-                p.motor.PlaceOnGround(feet, facing, false);
+                if (!p.motor.PlaceOnGround(feet, facing, false)) return;
+                p.huntSequence = unchecked((byte)(p.huntSequence + 1));
                 p.focus = best;
                 p.focusLife = best.life;
                 SendOwner(p);

@@ -148,6 +148,7 @@ namespace HuyenLo.Probes.Network
             p.rejoining = true;
             p.deadline = Time.realtimeSinceStartup + 15;
             p.epoch++;
+            // Observers keep this spawn through reconnect. Carry its hunt sequence into admission.
             p.inputs = new InputQueue();
             OnAuthenticationResult?.Invoke(c, true);
             if (!p.Live) yield break;
