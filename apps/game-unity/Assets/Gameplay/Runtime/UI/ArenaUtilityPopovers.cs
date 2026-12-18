@@ -345,7 +345,7 @@ namespace HuyenLo.Probes.UI
 
                     AddSectionHeader(theme, "Phím tắt chuẩn PC");
                     AddSectionText(theme,
-                        "• Di chuyển: A / D / Mũi tên · Nhảy 2 nhịp: W / Space · Chìm nước: S / Xuống\n" +
+                        "• Di chuyển: A / D / Mũi tên · Nhảy 2 nhịp: W / Space / Lên · Chìm nước: S / Xuống\n" +
                         "• Đánh / Tương tác NPC: E hoặc Enter · Tự đánh áp sát: T · Đứng yên: Shift+T\n" +
                         "• Trong bảng: Mũi tên chọn · 1 / Enter xác nhận · 2 quay lại · Esc đóng hết\n" +
                         "• Mở Menu nhanh: 1 (khi không mở bảng) · Khóa/đổi mục tiêu: Tab / Shift+Tab\n" +
@@ -584,27 +584,29 @@ namespace HuyenLo.Probes.UI
             if (hasTarget)
                 sb.Append($"\n• Hướng dẫn: <color=#7de2e2>{targetLabel}</color> — <color=#ffe07a>{directionHint}</color>");
 
-            string rewardText = FormatQuestRewardSummary(focus.reward, playerClass);
+            string rewardText = FormatQuestRewardSummary(focus.reward, playerClass, router?.Economy?.Catalog);
             if (!string.IsNullOrEmpty(rewardText))
                 sb.Append($"\n• Phần thưởng: <color=#7ee39b>{rewardText}</color>");
 
             AddSectionText(theme, sb.ToString());
         }
 
-        private string FormatQuestRewardSummary(QuestRewardDefinition reward, int playerClass)
+        public static string FormatQuestRewardSummary(QuestRewardDefinition reward, int playerClass, ArenaItemCatalog catalog,
+            bool includeItems = true, bool includeClassKit = true)
         {
             if (reward == null) return string.Empty;
             var parts = new List<string>(4);
             if (reward.catchUpTargetLevel > 0)
-                parts.Add($"Bù EXP lên Lv.{reward.catchUpTargetLevel}");
+                parts.Add(reward.exp > 0
+                    ? $"Tối thiểu {reward.exp:N0} EXP, bù đến cấp {reward.catchUpTargetLevel}"
+                    : $"Bù EXP đến cấp {reward.catchUpTargetLevel}");
             else if (reward.exp > 0)
                 parts.Add($"+{reward.exp:N0} EXP");
 
             if (reward.gold > 0)
                 parts.Add($"+{reward.gold:N0} Vàng");
 
-            var catalog = router?.Economy?.Catalog;
-            if (reward.itemIds != null)
+            if (includeItems && reward.itemIds != null)
             {
                 for (int i = 0; i < reward.itemIds.Length; i++)
                 {
@@ -616,6 +618,12 @@ namespace HuyenLo.Probes.UI
                 }
             }
 
+            if (!includeClassKit) return string.Join(" · ", parts);
+            if (playerClass == 0 && !string.IsNullOrEmpty(reward.classRewardSwordItemId))
+            {
+                parts.Add("Vũ khí và bí kíp theo phái");
+                return string.Join(" · ", parts);
+            }
             string clsItem = playerClass == 2 ? reward.classRewardBowItemId : reward.classRewardSwordItemId;
             if (!string.IsNullOrEmpty(clsItem))
                 parts.Add(catalog?.Get(clsItem)?.displayName ?? clsItem);
