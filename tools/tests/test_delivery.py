@@ -19,6 +19,11 @@ class DeliveryTests(unittest.TestCase):
         self.assertEqual(changes([net+"Shared/Move.cs"]), {"server", *CLIENTS})
         self.assertEqual(changes(["apps/backend/HuyenLo.Backend/Data/V006.sql"]), {"backend"})
         self.assertEqual(changes(["infra/docker/docker-compose.yml"]), {"server", "backend"})
+        tunnel = ["infra/release/images.yml", "infra/release/deploy.sh", "tools/deliver.py",
+                  ".github/workflows/delivery.yml", "docs/00-development/deploy-and-release.md"]
+        self.assertEqual(changes(tunnel), {"compose"})
+        self.assertEqual(changes(tunnel + [net+"Client/Chat.cs"]), {"compose", *CLIENTS})
+        self.assertEqual(select("compose", None), {"compose"})
         self.assertEqual(select("auto", None), {"server", "backend", *CLIENTS})
         self.assertEqual(select("clients", None), set(CLIENTS))
         self.assertEqual(select("linux", None), {"linux"})

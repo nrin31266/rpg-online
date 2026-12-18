@@ -8,7 +8,7 @@ on:
       target:
         description: Build and publish from main
         type: choice
-        options: [auto, all, clients, linux, windows, macos, backend, server]
+        options: [auto, all, clients, linux, windows, macos, backend, server, compose]
         default: auto
         required: true
 concurrency:
