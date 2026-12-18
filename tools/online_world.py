@@ -65,13 +65,18 @@ def package_player(client, data, files, config, output, windows=False):
         raise ValueError("Build the release Client first")
     if "HL_CONTROLS".encode("utf-16le") in assembly.read_bytes():
         raise ValueError("A QA player cannot be distributed")
-    extension = ".zip" if windows else ".tar.gz"
-    if not output.name.endswith(extension) or output.resolve().is_relative_to(client.resolve()):
-        raise ValueError(f"Choose a new {extension} path outside the Client build")
-    if config.is_symlink() or any(p.is_symlink() or "DoNotShip" in p.name or
+    if (config is not None and config.is_symlink()) or any(p.is_symlink() or "DoNotShip" in p.name or
             p.suffix in {".key", ".pem", ".pfx", ".env"} or
             p.name in {"gm.json", "observer.json", "secrets.json", "huyenlo-server.json"} for p in files):
         raise ValueError("Unexpected private file or link in Client. Use a clean release build.")
+    for path in files:
+        if not path.is_dir() and not path.is_file():
+            raise ValueError(f"Missing runtime file {path.name}")
+    if config is None and output is None:  # CI layout check before deployment.
+        return
+    extension = ".zip" if windows else ".tar.gz"
+    if not output.name.endswith(extension) or output.resolve().is_relative_to(client.resolve()):
+        raise ValueError(f"Choose a new {extension} path outside the Client build")
     output.parent.mkdir(parents=True, exist_ok=True)
 
     def linux_mode(info):
@@ -92,8 +97,6 @@ def package_player(client, data, files, config, output, windows=False):
                 for path in files:
                     if path.is_dir():
                         continue
-                    if not path.is_file():
-                        raise ValueError(f"Missing runtime file {path.name}")
                     archive.add(path, "HuyenLo/" + path.relative_to(client).as_posix(), recursive=False, filter=linux_mode)
                 archive.add(config, "HuyenLo/huyenlo-server.json", recursive=False)
         temp.flush()

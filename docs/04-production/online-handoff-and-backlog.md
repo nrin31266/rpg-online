@@ -26,7 +26,7 @@ Tài liệu liên quan: [Bản đồ tài liệu (docs/README.md)](../README.md)
 | ONL-10 | Đã merge qua [PR #21](https://github.com/nrin31266/rpg-online/pull/21) | [Build và Compose](../00-development/setup.md#demo-compose) · [Báo cáo](online-01-10-report.md) |
 | ONL-11 | Đã merge qua PR #22, chưa nghiệm thu hai máy LAN | [Máy chủ độc lập, đăng nhập và DEV](../00-development/setup.md#lan-world) · [Tiến trình](../01-design/quests-and-narrative.md#online-p0) |
 | ONL-12 | Menu DEV trên Client phát hành, giao thức 12 | [F12, tốc độ, vùng đánh, chuyển bản đồ](../00-development/setup.md#menu-dev-công-khai-onl-12) |
-| ONL-13 | Đã thử Azure bằng hai tiến trình Client QA Linux, chờ xác minh build trên GitHub và chạy trên từng hệ điều hành | [CD, tải game và khôi phục](../00-development/deploy-and-release.md) |
+| ONL-13 | [GitHub đã phát hành ba Client](https://github.com/nrin31266/rpg-online/releases/tag/game-38f4cc07e-1797610198) và deploy Azure với Server Mono. Linux đã tới màn hình đăng nhập. Còn thử Windows, macOS và xác minh bản Server IL2CPP | [CD, tải game và khôi phục](../00-development/deploy-and-release.md) |
 
 Bảng dưới mô tả mục tiêu từng gói. Tên gói tin, tần suất dự kiến và ví dụ API trong kế hoạch có thể khác bản chạy hiện tại. Xem [cách chạy và kiểm thử](../00-development/setup.md#unity-build) và [ranh giới runtime](../02-technical/gameplay-runtime.md#runtime). Kết quả loopback chưa xác nhận các gate LAN, tải và phục hồi.
 
