@@ -856,25 +856,7 @@ namespace HuyenLo.Probes.Editor
             ArenaUiStyle.Stretch(toastHost);
             AddSubCanvas(toastHost.gameObject, 540, raycast: false);
 
-            var toastImg = ArenaUiStyle.CreateSlicedImage("ToastBanner", toastHost, theme.banner, 1.0f);
-            toastImg.rectTransform.anchorMin = toastImg.rectTransform.anchorMax = new Vector2(0.5f, 0f);
-            toastImg.rectTransform.pivot = new Vector2(0.5f, 0f);
-            toastImg.rectTransform.anchoredPosition = new Vector2(0f, 14f);
-            toastImg.rectTransform.sizeDelta = new Vector2(500f, 36f);
-            toastImg.raycastTarget = false;
-
-            var toastViewport = ArenaUiStyle.CreateRect("TextViewport", toastImg.transform);
-            ArenaUiStyle.Stretch(toastViewport, 18f, 4f, 18f, 4f);
-            toastViewport.gameObject.AddComponent<RectMask2D>();
-
-            var tText = ArenaUiStyle.CreateText("Message", toastViewport, theme, "", 13.5f, ArenaUiStyle.TextGold, TextAlignmentOptions.MidlineLeft, bold: true, outlined: true);
-            tText.richText = true;
-            tText.textWrappingMode = TextWrappingModes.NoWrap;
-            tText.overflowMode = TextOverflowModes.Overflow;
-            tText.rectTransform.anchorMin = tText.rectTransform.anchorMax = tText.rectTransform.pivot = new Vector2(0f, 0.5f);
-            tText.rectTransform.anchoredPosition = Vector2.zero;
-            tText.rectTransform.sizeDelta = new Vector2(464f, 28f);
-            toastImg.gameObject.SetActive(false);
+            var toastImg = ArenaToastFeed.CreateBanner(toastHost, theme, out var tText);
 
             SetSerializedRefs(router, so =>
             {

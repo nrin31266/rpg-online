@@ -70,6 +70,7 @@ namespace HuyenLo.Probes.Network
             if (actual <= 0) return;
             m.dirty = true;
             m.engaged = true;
+            m.lastImpact = (byte)(skill + 1); // 0 for damage over time, 1..7 for a landed skill.
             m.hp -= actual;
             if (m.boss != null) m.boss.RecordDamage(actor.ToString(System.Globalization.CultureInfo.InvariantCulture), actual);
             else
@@ -202,7 +203,7 @@ namespace HuyenLo.Probes.Network
             }
             else if (step.objectiveKind == QuestObjectiveKind.Collect)
             {
-                int need = q.id == "Q10" && q.group == 0 ? step.requiredCount : q.Materials;
+                int need = q.id == "Q10" && q.group == 0 ? q.FirstEvidence : q.Materials;
                 string id = step.targetId;
                 if (Count(p.state.items, id) + p.state.rights.Count(r => r.questId == q.id && r.templateId == id) >= need)
                     g.outcome = "full";

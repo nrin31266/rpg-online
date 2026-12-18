@@ -87,7 +87,7 @@ namespace HuyenLo.Probes
             view.visual = new GameObject("Body").AddComponent<SpriteRenderer>();
             view.visual.transform.SetParent(root.transform, false);
             view.visual.sharedMaterial = material;
-            view.visual.sortingOrder = 110;
+            view.visual.sortingOrder = PlayerVisualCore.NetworkMobOrder;
             view.Bind(species);
             view.CombatDriven = true;
             root.SetActive(true);
@@ -131,6 +131,12 @@ namespace HuyenLo.Probes
             hitImpact = MakeEffect("SwordHitImpact", 260);
             freeze=MakeEffect("NsoFreeze290",270);burn=MakeEffect("NsoBurn1013",275);
             linhOrnament=MakeEffect("LinhBodyAura",245);
+            if (visual.sortingOrder == PlayerVisualCore.NetworkMobOrder)
+            {
+                // A persistent body aura stays with its mob, below both players and transient hits.
+                linhOrnament.transform.SetParent(transform, false);
+                linhOrnament.sortingOrder = PlayerVisualCore.NetworkMobOrder + 1;
+            }
             for (int i = 0; i < shots.Length; i++) shots[i] = MakeEffect("Shot" + i, 240 + i);
 
         }

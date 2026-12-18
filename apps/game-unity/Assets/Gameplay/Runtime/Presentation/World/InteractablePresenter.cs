@@ -274,22 +274,7 @@ namespace HuyenLo.Probes.Presentation
                 rockDiscSprite = Sprite.Create(tex, new Rect(0, 0, 24, 24), new Vector2(0.5f, 0.5f), 24f);
             }
 
-            if (glowDiscSprite == null)
-            {
-                var tex = new Texture2D(24, 24, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear };
-                for (int y = 0; y < 24; y++)
-                {
-                    for (int x = 0; x < 24; x++)
-                    {
-                        float dx = (x - 11.5f) / 11.5f;
-                        float dy = (y - 11.5f) / 11.5f;
-                        float d = Mathf.Clamp01(1f - Mathf.Sqrt(dx * dx + dy * dy));
-                        tex.SetPixel(x, y, new Color(1f, 1f, 1f, d * d));
-                    }
-                }
-                tex.Apply(false, true);
-                glowDiscSprite = Sprite.Create(tex, new Rect(0, 0, 24, 24), new Vector2(0.5f, 0.5f), 12f);
-            }
+            if (glowDiscSprite == null) glowDiscSprite = CreateGlowDisc();
 
             if (telegraphFillDiscSprite == null)
             {
@@ -677,6 +662,76 @@ namespace HuyenLo.Probes.Presentation
             }
         }
 
+        private static Sprite CreateGlowDisc()
+        {
+            var tex = new Texture2D(24, 24, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear };
+            for (int y = 0; y < 24; y++)
+            {
+                for (int x = 0; x < 24; x++)
+                {
+                    float dx = (x - 11.5f) / 11.5f;
+                    float dy = (y - 11.5f) / 11.5f;
+                    float d = Mathf.Clamp01(1f - Mathf.Sqrt(dx * dx + dy * dy));
+                    tex.SetPixel(x, y, new Color(1f, 1f, 1f, d * d));
+                }
+            }
+            tex.Apply(false, true);
+            return Sprite.Create(tex, new Rect(0, 0, 24, 24), new Vector2(0.5f, 0.5f), 12f);
+        }
+
+        // Keep the authored visuals across scene loads without retaining the offline session.
+        public QuestArt CaptureQuestArt() => new QuestArt(questPropSprite, sealPillarSprite, spriteMaterial);
+
+        public sealed class QuestArt : IDisposable
+        {
+            readonly Sprite rack, seal;
+            readonly Material material;
+            Sprite glow;
+
+            internal QuestArt(Sprite rack, Sprite seal, Material material)
+            {
+                this.rack = rack;
+                this.seal = seal;
+                this.material = material;
+            }
+
+            public void Dispose()
+            {
+                DestroyGeneratedSprite(glow);
+                glow = null;
+            }
+
+            public (SpriteRenderer body, SpriteRenderer beacon) Create(Transform parent, string id, Vector2 feet)
+            {
+                Sprite sprite = id.StartsWith("SealPlacement_", StringComparison.Ordinal) ? seal : rack;
+                if (!sprite) return default;
+                var root = new GameObject("Interactable_QuestProp_" + id).transform;
+                root.SetParent(parent, false);
+                root.position = feet;
+                SpriteRenderer Part(string name)
+                {
+                    var part = new GameObject(name).AddComponent<SpriteRenderer>();
+                    part.transform.SetParent(root, false);
+                    if (material) part.sharedMaterial = material;
+                    return part;
+                }
+                var body = Part("Body");
+                body.sprite = sprite;
+                body.sortingOrder = 55;
+                var beacon = Part("Beacon");
+                if (!glow) glow = CreateGlowDisc();
+                ConfigureSpriteShape(id, WorldInteractableKind.QuestProp, body, beacon, glow);
+                return (body, beacon);
+            }
+        }
+
+        public static Color QuestGlow(bool seal, bool lit, float t)
+        {
+            if (!seal) return new Color(1f, .88f, .42f, .28f + .18f * Mathf.Sin(t * 3.4f));
+            return lit ? new Color(1f, .78f, .25f, .68f + .24f * Mathf.Sin(t * 4.5f))
+                : new Color(.55f, .65f, .85f, .14f + .08f * Mathf.Sin(t * 2.2f));
+        }
+
         private Sprite ResolveAnchorSprite(string id, WorldInteractableKind kind, bool claimedOrOpen) => kind switch
         {
             WorldInteractableKind.SafeAnchor => safeAnchorSprite,
@@ -800,15 +855,11 @@ namespace HuyenLo.Probes.Presentation
                                 if (questSession == null) questSession = FindAnyObjectByType<QuestSession>();
                                 int bit = v.id == "SealPlacement_1" ? 1 : v.id == "SealPlacement_2" ? 2 : 4;
                                 bool lit = questSession != null && (questSession.Machine.Q11PlacedSealsMask & bit) != 0;
-                                float qPulse = lit ? (0.68f + 0.24f * Mathf.Sin(t * 4.5f + i)) : (0.14f + 0.08f * Mathf.Sin(t * 2.2f + i));
-                                capColor = lit
-                                    ? new Color(1.00f, 0.78f, 0.25f, qPulse)
-                                    : new Color(0.55f, 0.65f, 0.85f, qPulse);
+                                capColor = QuestGlow(true, lit, t);
                             }
                             else
                             {
-                                float qPulse = 0.28f + 0.18f * Mathf.Sin(t * 3.4f + i);
-                                capColor = new Color(1.00f, 0.88f, 0.42f, qPulse);
+                                capColor = QuestGlow(false, false, t);
                             }
                         }
                         else

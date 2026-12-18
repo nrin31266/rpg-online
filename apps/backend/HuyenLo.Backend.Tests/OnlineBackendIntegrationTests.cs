@@ -386,6 +386,55 @@ public sealed class OnlineBackendIntegrationTests : IClassFixture<WebApplication
         Assert.Equal(agg1.SessionGeneration + 1, agg2.SessionGeneration);
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task FoodExpirySurvivesLeaseAndRetryWithoutOfflineHealing(bool tutorial)
+    {
+        var (auth, ch) = await RegisterAndCreateCharacterAsync("meal");
+        var agg = await ClaimOnlineSessionAsync(auth.AccessToken, ch.CharacterId);
+        Assert.Null(agg.Food);
+        const string meal = "food_1_mach_huong_binh";
+        var items = agg.Items.Select(i => i.TemplateId == meal ? i with { Quantity = i.Quantity - 1 } : i).ToArray();
+        var route = tutorial ? "/internal/v1/quests/commit" : "/internal/v1/economy/commit";
+        QuestCommitRequest Meal(IReadOnlyList<ItemInstanceDto> bag) => new(Guid.NewGuid(), ch.CharacterId,
+            agg.SessionGeneration, agg.Character.Revision, null, null, null, null, null, null,
+            null, null, null, null, null, bag, null,
+            tutorial ? new[] { new QuestProgressDto("Q4", 2, 2, "{}") } : null, null, FoodTemplateId: meal);
+        Assert.Equal(HttpStatusCode.BadRequest, (await client.SendAsync(InternalPost(route, Meal(agg.Items)))).StatusCode);
+        Assert.DoesNotContain("FoodTemplateId", JsonSerializer.Serialize(Meal(items) with { FoodTemplateId = null }));
+        var request = Meal(items);
+        var before = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        async Task<FoodEffectDto> Eat()
+        {
+            var response = await client.SendAsync(InternalPost(route, request));
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            return Assert.IsType<FoodEffectDto>((await response.Content.ReadFromJsonAsync<CommitResultDto>())!.Food);
+        }
+        var food = await Eat();
+        Assert.Equal(meal, food.TemplateId);
+        Assert.InRange(food.ExpiresAtMs - before, 1799000L, 1810000L);
+        Assert.Equal(food, await Eat());
+        async Task<CharacterAggregateDto> Relog(long generation)
+        {
+            using var release = InternalPost("/internal/v1/leases/release",
+                new ReleaseLeaseRequest(ch.CharacterId, generation, "srv-test-1", null));
+            Assert.Equal(HttpStatusCode.OK, (await client.SendAsync(release)).StatusCode);
+            return await ClaimOnlineSessionAsync(auth.AccessToken, ch.CharacterId);
+        }
+        // Startup replays every migration, even if V006 has already been recorded.
+        await services.GetRequiredService<HuyenLo.Backend.Data.DatabaseInitializer>().MigrateOnlyAsync();
+        var back = await Relog(agg.SessionGeneration);
+        Assert.Equal(food, back.Food);
+        Assert.Equal(4, back.Items.Single(i => i.TemplateId == meal).Quantity);
+        Assert.Equal(agg.Checkpoint.Hp, back.Checkpoint.Hp);
+        if (tutorial) Assert.Contains(back.Quests, q => q.QuestId == "Q4" && q.ActiveGroup == 2);
+        await using var db = await services.GetRequiredService<NpgsqlDataSource>().OpenConnectionAsync();
+        await db.ExecuteAsync("UPDATE characters SET food_expires_at = now() - interval '1 second' WHERE id = @CharacterId",
+            new { ch.CharacterId });
+        Assert.Null((await Relog(back.SessionGeneration)).Food);
+    }
+
     [Fact]
     public async Task EconomyCommitReceiptBeforeRevisionPreventsDoubleChargeAndStaleWrite()
     {

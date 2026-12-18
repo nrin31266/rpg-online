@@ -21,11 +21,17 @@ namespace HuyenLo.Probes.Network
         static string ClassWeapon(int cls) => cls == 1 ? "wpn_kiem_1_bach_hac" : "wpn_cung_1_linh_vu";
 
         // One row per accepted quest. Never infer progress from elapsed time or client UI.
-        [Serializable] sealed class Objective
+        [Serializable] internal sealed class Objective
         {
             public int version = 1, count, hp, mp, talks, seals, dryKills;
-            // Retain the shorter requirements of already accepted demo quests.
+            // Old saves can have both collected items and outstanding drop rights.
+            // Keep their exact collection and debit thresholds until turn-in.
+            public int FirstEvidence => version < 3 ? 3 : QuestCatalog.Get("Q10").steps[0].requiredCount;
             public int Materials => id switch {
+                "Q4" when version < 3 => 5,
+                "Q8" when version == 2 => 5,
+                "Q10" when version == 2 => 6,
+                "Q11" when version < 3 => 6,
                 "Q4" => QuestCatalog.Get(id).steps[2].requiredCount,
                 "Q8" when version < 2 => 2,
                 "Q10" when version < 2 => 3,
@@ -156,7 +162,7 @@ namespace HuyenLo.Probes.Network
                     case QuestOp.Accept:
                         if (!Near(p, Npc(def.giverNpcId, change.classId))) return "Hãy đến gần người giao nhiệm vụ";
                         if (!machine.TryAcceptQuest(def.id, stats.Level, change.classId, out var reason)) return reason;
-                        q = new Objective { version = 2, id = def.id, state = QuestState.InProgress };
+                        q = new Objective { version = 3, id = def.id, state = QuestState.InProgress };
                         return Accept(p, q, change, d);
                     case QuestOp.Talk:
                         if (q.state != QuestState.InProgress || !Near(p, msg.choice)) return "Hãy đến đúng NPC";
@@ -168,11 +174,11 @@ namespace HuyenLo.Probes.Network
                         if (q.id == "Q11" && q.group is 1 or 2 && msg.choice == Npc(def.steps[q.group].targetId, 0))
                         {
                             var materials = def.steps[0];
-                            if (Count(p.state.items, materials.targetId) < materials.requiredCount)
+                            if (Count(p.state.items, materials.targetId) < q.Materials)
                                 return "Chưa đủ Nguyên Liệu Cổ Ấn";
                             if (q.group == 2)
                             {
-                                if (!d.Consume(materials.targetId, materials.requiredCount)) return "Thiếu nguyên liệu";
+                                if (!d.Consume(materials.targetId, q.Materials)) return "Thiếu nguyên liệu";
                                 for (int i = 3; i < def.steps.Length; i++)
                                     if (!d.Give(def.steps[i].consumesItemId, 1, ItemBinding.QuestBound)) return BagFull;
                             }

@@ -35,6 +35,7 @@ namespace HuyenLo.Probes.Network
                 merchant.BindOnline(Zone.theme, Zone.catalog, BackWindow, AskAmount, SubmitTrade);
                 RefreshShop();
                 merchant.Open((NpcId)shop);
+                cursor.Handle(null, merchant.NavigationRoot, Zone.theme, merchant);
                 bridge.hud.FitPanel((RectTransform)dialogue.Find("ShopFrame"));
             }
 
@@ -60,6 +61,7 @@ namespace HuyenLo.Probes.Network
                 RefreshInventory();
                 inventory.Open(next == Shortcut.Attributes ? CharacterTab.Attributes :
                     next == Shortcut.Skills ? CharacterTab.Skills : CharacterTab.Gear);
+                cursor.Handle(null, dialogue, Zone.theme, inventory: inventory);
             }
 
             void RefreshInventory()
@@ -193,7 +195,7 @@ namespace HuyenLo.Probes.Network
             {
                 CloseWindow();
                 ClearWorldPin();
-                bridge.combat.StopHunt();
+                bridge.combat.EndManualAssist();
                 bridge.hud.Focus(0);
                 CloseChat();
                 overlay.gameObject.SetActive(true);
@@ -328,7 +330,7 @@ namespace HuyenLo.Probes.Network
                 if (Open && next == window) { CloseWindow(); return; }
                 if (Open) CloseWindow();
                 ClearWorldPin();
-                bridge.combat.StopHunt();
+                bridge.combat.EndManualAssist();
                 CloseChat();
                 window = next;
                 journalEntry = null;

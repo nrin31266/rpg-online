@@ -32,6 +32,8 @@ namespace HuyenLo.Probes.Network
             public Vector2 Center => Feet + Vector2.up * .8f;
         }
 
+        readonly System.Random barColors = new();
+
         sealed class Population
         {
             public OnlineZone zone;
@@ -50,6 +52,7 @@ namespace HuyenLo.Probes.Network
             public BossEncounterState boss;
             public int slot, life, hp, facing = 1;
             public bool linh, engaged, ranged, resolved, dirty;
+            public byte barColor, lastImpact;
             public float nextAttack, hitAt, recover, respawn, patrol, rest, unreachable;
             public DateTimeOffset bossDue;
             public float burnNext, burnEnd, frozen, protectedUntil;
@@ -110,6 +113,8 @@ namespace HuyenLo.Probes.Network
                 mobs.Count(x => x.hp > 0 && x.linh) < 6 &&
                 mobs.Count(x => x.hp > 0 && x.linh && x.def == m.def) < Combat.MaxLinhBienPerSpeciesPerMap);
             m.stats = Combat.BuildMobStats(m.def, m.spawn.level, m.linh, m.world.zone.combat);
+            m.barColor = barColors.Next(2) == 0 ? (byte)0 : MobSample.IceBar;
+            m.lastImpact = 0;
             m.hp = m.stats.hp;
             m.pos = m.Home;
             m.state = State.Idle;
@@ -168,7 +173,8 @@ namespace HuyenLo.Probes.Network
             slot = m.slot, life = m.life, hp = m.hp, maxHp = m.stats.hp, ranged = m.ranged, position = m.pos, left = m.facing < 0,
             state = (byte)m.state, linh = m.linh, target = m.target?.profile.player.spawn ?? 0,
             effects = (byte)((m.burnEnd > combatClock ? 1 : 0) | (m.frozen > combatClock ? 2 : 0) |
-                (m.boss?.IsSlowed == true ? 4 : 0) | (m.boss?.CuongMachActive == true ? 8 : 0))
+                (m.boss?.IsSlowed == true ? 4 : 0) | (m.boss?.CuongMachActive == true ? 8 : 0) |
+                m.barColor | (m.lastImpact << MobSample.ImpactShift))
         };
 
         void SendMovement(Population world)

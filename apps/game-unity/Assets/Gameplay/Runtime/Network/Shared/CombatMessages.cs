@@ -19,6 +19,9 @@ namespace HuyenLo.Probes.Network
         [FishNet.CodeGenerating.ExcludeSerialization]
         public Vector2 position { get => point.Read(); set => point = new NetworkPoint(value); }
         public uint target;
+        // Lower nibble = statuses. Upper bits describe presentation only.
+        public const byte IceBar = 1 << 4;
+        public const int ImpactShift = 5;
         public byte state, effects;
         public bool left, linh, ranged;
     }

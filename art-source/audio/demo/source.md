@@ -30,7 +30,7 @@ FFmpeg 9.0.2, NumPy 2.5.5 và SoundFile 0.14.0. Rút ngắn khoảng im lặng �
 | ID | Tệp nguồn | Dài | Dùng trong game |
 | --- | --- | ---: | --- |
 | Jump | B `swish_2.wav` + A `inventory/cloth.wav` + gió tổng hợp | 245 ms | Vạt áo khi nhảy |
-| Land | T `wood01.ogg` + `gravel.ogg` + âm trầm | 250 ms | Chạm đất |
+| Land | T `wood01.ogg` + `gravel.ogg` + âm trầm | 250 ms | Chạm đất nhẹ, giảm 6 dB |
 | Splash | T `mud02.ogg` + A `inventory/bubble3.wav` + gió | 410 ms | Phát một lần khi vào nước |
 | Sword | B `swish_2.wav` + K1 `knifeSlice.ogg`, `drawKnife1.ogg` | 290 ms | Đường kiếm ngắn |
 | SwordFlame | B `swish_3.wav` + A `battle/sword-unsheathe.wav` + nhiễu lọc | 490 ms | Kiếm lửa |
@@ -39,7 +39,7 @@ FFmpeg 9.0.2, NumPy 2.5.5 và SoundFile 0.14.0. Rút ngắn khoảng im lặng �
 | BowVolley | Ba tiếng Bow khác cao độ cách lần đầu 0, 88 và 170 ms | 470 ms | Tam Tinh Tiễn |
 | BowIce | Bow + gió và chuỗi âm pha lê | 600 ms | Huyền Băng Tiễn |
 | Strike | A `inventory/wood-small.wav`, `metal-small1.wav` + âm trầm | 280 ms | Gây sát thương |
-| Hurt | K2 `impactPunch_heavy_001.ogg` | 264 ms | Âm trầm hơn khi mình mất máu |
+| Hurt | K2 `impactPunch_heavy_001.ogg` + tiếng gió lọc và ba âm hạ cao độ | 340 ms | Âm sắc ngắn, tách khỏi tiếng chạm đất khi mất máu |
 | Potion | A `inventory/bubble2.wav` | 315 ms | Dùng bình HP hoặc MP |
 | Loot | K1 `handleSmallLeather.ogg` + A `inventory/beads.wav`, `coin.wav` | 330 ms | Cất đồ vào túi |
 | LevelUp | A `inventory/beads.wav` + chuỗi tiếng chuông tổng hợp | 960 ms | Lên cấp |
@@ -47,4 +47,4 @@ FFmpeg 9.0.2, NumPy 2.5.5 và SoundFile 0.14.0. Rút ngắn khoảng im lặng �
 | DuelStart | K2 `impactBell_heavy_000.ogg` | 1.000 ms | Một tiếng chuông cao khi được phép đánh |
 | DuelEnd | K2 `impactBell_heavy_002.ogg` + `impactBell_heavy_000.ogg` | 1.190 ms | Hai tiếng chuông trầm cách nhau 190 ms khi có kết quả, dùng chung cho thắng, thua và hòa |
 
-Bộ 17 hiệu ứng gồm 6 bản phối lại, 6 âm mới và 5 âm giữ nguyên. Theo phép đo FFmpeg EBU R128 trên cùng cửa sổ có đệm im lặng, các hiệu ứng nằm trong khoảng −37,0 đến −34,4 LUFS, đỉnh −22,3 đến −12,0 dBTP. Đây là phép đo tệp nguồn. Chất lượng bản trộn sau Unity import cần nghe trên thiết bị đích. Xem [cách Client phát âm](../../../docs/02-technical/online-and-persistence.md#client-sound).
+Bộ 17 hiệu ứng gồm 7 bản phối lại, 6 âm mới và 4 âm giữ nguyên. Theo phép đo FFmpeg EBU R128 trên cùng cửa sổ có đệm im lặng, các hiệu ứng nằm trong khoảng −42,5 đến −34,4 LUFS, đỉnh −22,3 đến −12,0 dBTP. Đây là phép đo tệp nguồn. Chất lượng bản trộn sau Unity import cần nghe trên thiết bị đích. Xem [cách Client phát âm](../../../docs/02-technical/online-and-persistence.md#client-sound).

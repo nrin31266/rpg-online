@@ -63,7 +63,12 @@ async def exercise(args):
         await b.expect(f"HUNT_PICKUP id={armor} request=1")
         assert "đầy" in await b.snapshot(1)
         await b.expect("HUNT_MOVE ")
+        for window in ("Gear", "Quest"):
+            b.send("econ:Window:" + window)
+            await b.expect(f"HUNT_WINDOW tab={window} open=True hunting=True")
+            await b.expect("HUNT_MOVE ")
         b.send("stop")
+        print("PASS hunt continues with the inventory and quest journal open")
         assert b.rows == full
         assert re.findall(r"HUNT_PICKUP id=(\S+)", b.log.read_text()) == [armor]
         print("PASS full bag rejected once, hunt continued, public potion left alone")

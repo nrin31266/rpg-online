@@ -7,6 +7,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using HuyenLo.Probes.UI;
 using Combat = HuyenLo.Probes.BambooProbeCombatSession;
 using static HuyenLo.Probes.UI.ArenaUiStyle;
 
@@ -43,6 +44,7 @@ namespace HuyenLo.Probes.Network
             readonly BambooProbeMotor motor;
             readonly Material material;
             readonly Combat.Mob[] mobs;
+            readonly ArenaWorldHudOverlay.MobEntry[] bars;
             readonly BambooProbeMobDefinition[] definitions;
             readonly MobSample[] samples;
             readonly uint[] ticks, motionTicks;
@@ -51,7 +53,7 @@ namespace HuyenLo.Probes.Network
             float diedAt;
 
             internal void Dress(PublicPlayer p) => rig.Configure(zone.avatar.Appearances, zone.skills,
-                material, p.outfit, p.head, p.bow, p.armed);
+                material, p.outfit, p.head, p.bow, p.armed, localPlayer: true);
 
             internal CombatView(FishNetRuntimeBridge bridge, PublicPlayer player)
             {
@@ -62,6 +64,7 @@ namespace HuyenLo.Probes.Network
                 definitions = zone.mobs.Select(m => zone.species.First(d => d.id == m.definitionId)).ToArray();
                 samples = new MobSample[zone.mobs.Length];
                 mobs = new Combat.Mob[samples.Length];
+                bars = new ArenaWorldHudOverlay.MobEntry[samples.Length];
                 ticks = new uint[samples.Length];
                 motionTicks = new uint[samples.Length];
                 motor = zone.avatar.GetComponent<BambooProbeMotor>();
@@ -70,7 +73,7 @@ namespace HuyenLo.Probes.Network
                 foreach (var r in zone.avatar.GetComponentsInChildren<SpriteRenderer>(true)) r.forceRenderingOff = true;
                 rig = new GameObject("OwnerRig").AddComponent<PlayerActorRig>();
                 rig.transform.SetParent(zone.avatar.transform, false);
-                rig.Configure(zone.avatar.Appearances, zone.skills, material, player.outfit, player.head, player.bow, player.armed);
+                rig.Configure(zone.avatar.Appearances, zone.skills, material, player.outfit, player.head, player.bow, player.armed, localPlayer: true);
                 BuildHud();
             }
 
@@ -103,7 +106,13 @@ namespace HuyenLo.Probes.Network
                     if (m == null) continue;
                     if (s.life != previous.life) { Reset(i); continue; }
                     if (s.hp <= 0 && previous.hp > 0) m.deathAt = now;
-                    if (s.hp < previous.hp) { m.hitAt = now; m.hitDirection = -m.facing; }
+                    if (s.hp < previous.hp)
+                    {
+                        m.hitAt = now;
+                        m.hitDirection = -m.facing;
+                        int skill = (s.effects >> MobSample.ImpactShift) - 1;
+                        if (skill >= 0 && zone.skills) m.view.ShowSkillImpact(zone.skills.ImpactClip(skill));
+                    }
                     if (s.state == (byte)Combat.MobState.Attack && previous.state != s.state)
                     {
                         m.actionAt = now;
@@ -130,6 +139,7 @@ namespace HuyenLo.Probes.Network
                 var view = mobs[i]?.view ?? BambooProbeMobPreview.CreateNetworkView(zone.transform, def, zone.combat, material);
                 view.ResetPreview();
                 mobs[i] = new Combat.Mob { view = view, position = s.position, life = s.life, level = config.level,
+                    element = (s.effects & MobSample.IceBar) != 0 ? Combat.MobElement.Ice : Combat.MobElement.Fire,
                     linhBien = s.linh, stats = Combat.BuildMobStats(def, config.level, s.linh, zone.combat),
                     deathAt = -100, animationOffset = i * .17f };
             }
@@ -144,6 +154,7 @@ namespace HuyenLo.Probes.Network
                     bool visible = vp.x >= -.15f && vp.x <= 1.15f && vp.y >= -.3f && vp.y <= 1.2f;
                     if (!visible)
                     {
+                        bars[i]?.Hide();
                         if (mobs[i] != null) mobs[i].view.gameObject.SetActive(false);
                         continue;
                     }
@@ -160,6 +171,17 @@ namespace HuyenLo.Probes.Network
                     m.frozenUntil = (s.effects & 2) != 0 ? now + 1 : 0;
                     m.burnUntil = (s.effects & 1) != 0 ? now + 1 : 0;
                     m.view.PresentCombat(m, now, zone.combat.mobLock, (s.effects & 8) != 0);
+                    if (m.hp <= 0) { bars[i]?.Hide(); continue; }
+                    if (bars[i] == null)
+                    {
+                        bars[i] = ArenaWorldHudOverlay.CreateMobEntry(controls, zone.theme);
+                        bars[i].root.localScale = Vector3.one * .75f;
+                        bars[i].root.SetAsFirstSibling();
+                    }
+                    string status = (s.effects & 2) != 0 ? "Đóng Băng" : (s.effects & 4) != 0 ? "Làm Chậm" :
+                        (s.effects & 1) != 0 ? "Bỏng" : (s.effects & 8) != 0 ? "Cuồng Mạch" : "";
+                    ArenaWorldHudOverlay.PresentMobBar(bars[i], m, s.maxHp, bridge.view, canvas.rect.size,
+                        zone.theme, definitions[i].displayName, status, out _, out _);
                 }
             }
 
@@ -179,6 +201,7 @@ namespace HuyenLo.Probes.Network
                 if (self.epoch == state.epoch && self.level > 0 && state.level > self.level)
                 {
                     bridge.cues.PlayLevelUp();
+                    bridge.economy?.LevelUp(state.level);
                     if (bridge.effects) bridge.effects.PlayLevelUp(rig.transform.position, rig.transform);
                 }
                 self = state;

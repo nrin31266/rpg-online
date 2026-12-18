@@ -138,6 +138,7 @@ namespace HuyenLo.Probes.Network
             }
 
             internal void StopHunt() => Toggle(false);
+            internal void EndManualAssist() => autoMode = BambooProbeInput.AttackMode.Manual;
 
             void BuildHud()
             {
@@ -342,10 +343,15 @@ namespace HuyenLo.Probes.Network
                     int clicked = Nearest(point - Vector2.up * .65f, 1.1f);
                     Select(clicked, explicitTarget: clicked != selected || !pinned);
                 }
-                if (!hunting || now < nextHunt || !Learned(skill) || now < ready[skill] ||
+            }
+
+            internal void TickHunt()
+            {
+                float now = Time.unscaledTime;
+                if (!hunting || self.hp <= 0 || NoCombat || now < nextHunt || !Learned(skill) || now < ready[skill] ||
                     !bridge.prediction.CanStepHunt) return;
                 if (bridge.economy.CollectHuntDrop(now)) { nextHunt = now + .12f; return; }
-                if (self.mp < Combat.Skills[skill].mp) { Toggle(false); Hint("Không đủ MP"); return; }
+                if (self.mp < Combat.Skills[skill].mp) { nextHunt = now + 1; Hint("Tự săn · Chờ hồi MP"); return; }
                 nextHunt = now + .25f;
                 bridge.network.ClientManager.Broadcast(new AutoHuntStepIntent {
                     epoch = bridge.epoch, skill = skill, priority = bridge.preferences.priority, species = species });
@@ -402,7 +408,10 @@ namespace HuyenLo.Probes.Network
                         marker.sprite = icon;
                         marker.rectTransform.sizeDelta = showPin ? new Vector2(22, 19) : new Vector2(15, 13);
                     }
-                    marker.rectTransform.anchoredPosition = Screen(m.position + Vector2.up * 2);
+                    var bar = bars[target];
+                    marker.rectTransform.anchoredPosition = bar != null && bar.lastActive
+                        ? bar.root.anchoredPosition + Vector2.up * (string.IsNullOrEmpty(bar.lastLabel) ? 13 : 30)
+                        : Screen(m.position + Vector2.up * 2);
                     var d = definitions[target];
                     string status = ((m.effects & 1) != 0 ? " Bỏng" : "") + ((m.effects & 2) != 0 ? " Đóng băng" : "") +
                         ((m.effects & 4) != 0 ? " Chậm" : "") + ((m.effects & 8) != 0 ? " Cuồng Mạch" : "");
@@ -412,7 +421,7 @@ namespace HuyenLo.Probes.Network
                     {
                         var name = $"{d.displayName} · Lv.{zone.mobs[target].level}" + (m.linh ? " · Linh Biến" : "");
                         bridge.sharedHud.PresentOnlineFocus(zone.theme, name, showPin ? "Khóa" : "Tự chọn",
-                            status.Trim(), showPin, m.hp, max, m.effects);
+                            status.Trim(), showPin, m.hp, max, m.effects, (m.effects & MobSample.IceBar) != 0);
                     }
                     else focus.text = $"{d.displayName}{(m.linh ? " Linh Biến" : "")}   HP {m.hp}/{max}{status}";
                 }

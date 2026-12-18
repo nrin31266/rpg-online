@@ -361,6 +361,8 @@ namespace HuyenLo.ProbeTests
                 });
                 inv.Open();
                 yield return null;
+                cursor.Handle(null, inv.transform, theme, inventory: inv);
+                Assert.AreEqual("TabGear", EventSystem.current.currentSelectedGameObject.name);
                 Assert.AreEqual(60, inv.GetComponentsInChildren<ItemSlotView>().Count(s => s.name.StartsWith("BagSlot_")));
                 ButtonNamed("BagSlot_0").Select();
                 yield return Press(Key.Enter, inv.transform, inventory: inv);
@@ -383,6 +385,8 @@ namespace HuyenLo.ProbeTests
                 shop.UpdateOnline(bag, 10000, 1, 0);
                 shop.Open(NpcId.YenThao);
                 yield return null;
+                cursor.Handle(null, shop.NavigationRoot, theme, shop);
+                Assert.AreEqual("BuyTab", EventSystem.current.currentSelectedGameObject.name);
                 yield return Press(Key.RightArrow, shop.transform, shop);
                 Assert.AreEqual("SellTab", EventSystem.current.currentSelectedGameObject.name);
                 yield return Press(Key.LeftArrow, shop.transform, shop);
@@ -488,6 +492,18 @@ namespace HuyenLo.ProbeTests
                 Canvas.ForceUpdateCanvases();
                 body.ForceMeshUpdate();
                 var height = card.rect.height;
+                var top = card.anchoredPosition.y;
+                hud.PresentMapCount("Quái còn lại 15");
+                hud.SetOnlineWindow(true);
+                yield return null;
+                Canvas.ForceUpdateCanvases();
+                var map = (RectTransform)card.parent.Find("MapInfoCard");
+                Assert.IsTrue(card.gameObject.activeInHierarchy);
+                Assert.Less(card.GetSiblingIndex(), map.GetSiblingIndex());
+                Assert.AreEqual(top, card.anchoredPosition.y, 1);
+                Assert.AreEqual(height, card.rect.height, 1);
+                Assert.Less(map.position.y, card.position.y);
+                hud.SetOnlineWindow(false);
                 Assert.GreaterOrEqual(body.textInfo.lineCount, 3);
                 Assert.GreaterOrEqual(body.rectTransform.rect.height + 1f, body.preferredHeight);
                 var bottom = card.InverseTransformPoint(body.rectTransform.TransformPoint(body.rectTransform.rect.min));

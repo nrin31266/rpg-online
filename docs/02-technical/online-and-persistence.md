@@ -81,6 +81,10 @@ Online preferences are scoped to one login. The Client retains them across map a
 
 Online and Offline use the same world sprite, drop arc, rarity glow and flight towards the picker. Normal and Linh Biến drops land below the source. Only Boss drops scatter horizontally. Separating overlapping icons does not move the pickup coordinates. A landed, unlocked item can take proximity focus. Clicking it or cycling targets pins it for manual pickup.
 
+Online G continues during ordinary HUD navigation, including shop, inventory and chat. UI input stays with the active menu. Manual movement or target takeover, explicit stop, death, duel, leaving the world and diagnostic actions can interrupt hunting. A low MP balance delays the next attempt.
+
+The HUD uses the shared quest tracker above map details, reserves a right column when fitting windows, and keeps the command row above the scrolling notification banner. The Q2 rack and all three Q11 seal pillars use the authored world sprites. Clicking a live prop and pressing E use the same validated quest intent. Dedicated chooses the fire or ice bar per spawn. In the mob effects byte bits 0–3 describe statuses, bit 4 selects ice and bits 5–7 carry the last landed skill index plus one (zero for damage over time). Client playback requires a same-life HP decrease. Body order is mob, remote player, local player. Rear casting effects sit behind the players, front effects and impact sprites above them.
+
 During auto-hunt, Dedicated marks each ground item as owned or foreign for each observer. This flag is a presentation hint. Public availability never implies ownership. The Client waits for an owned drop to land. Within the search radius it can approach over continuous ground using normal movement input. A player jump or movement cancels that walk. Both predicted and acknowledged positions must be within pickup range before sending the usual pickup intent. Automatic pickup is attempted once per visual handle and the next hunt step waits for an inventory acknowledgement. Manual pickup remains available after rejection. Dedicated rechecks range (1.5 m), lease, epoch, rights and bag capacity. Pickup cannot teleport the actor or bypass a map exit. Client and Dedicated must be rebuilt together for the updated `GroundItem` message.
 
 <a id="client-sound"></a>
@@ -129,7 +133,9 @@ The internal `POST /internal/v1/leases/resume` increments a live matching genera
 
 HP=0 remains dead at SafeAnchor with village/scroll choices; reconnect is not free revival. A new character without a checkpoint starts Vân Khê Thôn full HP/MP. Invalidated content MapId falls back to Vân Khê Thôn while preserving clamped HP/MP.
 
-Session loss clears Food/status/CD/action/threat/focus; short resume retains live runtime. In-session death is different: valid observer focus remains under [input contract](gameplay-runtime.md#input-contract). Runtime PlayerId maps to characterId, not FishNet connection clientId.
+Session loss clears status, cooldowns, pending actions, threat and focus. Short resume retains live runtime. The Client remembers only the last successful online username as a local sign-in hint. The hint never grants a session.
+
+**Food expiry (V006).** A meal debit and the character’s food template and UTC expiry commit together through the economy or quest endpoint. PostgreSQL starts a 30-minute interval. The receipt returns the original deadline on a retry. A fresh lease restores only an unexpired meal. Dedicated resumes one-second ticks with the remaining duration and grants no healing for time spent logged out. Old saves start without a meal. No timer can be reconstructed for a meal eaten before this migration. In-session death is different: valid observer focus remains under [input contract](gameplay-runtime.md#input-contract). Runtime PlayerId maps to characterId, not FishNet connection clientId.
 
 Maintain `spent + unspent = 5 × (L−1)`. The novice reset occurs once; late class admission does not reset total points to20. Commit actual `ClassChosenLevel` with class and preserve through leveling/reset/reload. [Combat evaluator](../01-design/combat-and-character.md#class-combat) prevents HP loss on late Bow admission. Class fixtures must supply this datum.
 
@@ -208,7 +214,7 @@ Boss may appear earlier after restart: avoid deliberate restarts during demonstr
 | Normal/Linh slot deadline and cap occupancy | Global SpawnManager/Server RAM | AI may pause; resolve each due slot once on re-entry; restart creates/rolls a new life |
 | Ground-loot deadline/claim | Server windows; Backend API/PostgreSQL pile/claim | UTC continues; restore only unexpired piles |
 | Boss spawn/death/HP/phase | Server RAM | Countdown continues without players; restart one full-HP Alive Boss, discard old encounter/threat/contribution |
-| Skill/Food/Potion/status/exact HP/MP/position | Server session clock/RAM | Short resume retains; session loss restores checkpoint and clears Food/CD/status under [recovery policy](#profile-authority) |
+| Skill/Food/Potion/status/exact HP/MP/position | Server session clock/RAM | Short resume retains runtime. Fresh sessions restore the checkpoint and unexpired meal, clear cooldowns and status under [recovery policy](#profile-authority) |
 
 One Server combat clock, no trusted Client timestamps. Expired timers process idempotently, without catch-up spawning multiple Bosses/piles. WorldBossManager tracks actual direct/DoT loss and clears on wipe; owner governs scheduler/Slow/Cuồng Mạch. Commit Boss shared pile/per-recipient credit before broadcast; Q12 cannot spawn Boss. P0 cannot restore mid-fight. MapId correctness is independent of hide/show.
 

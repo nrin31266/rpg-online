@@ -78,6 +78,32 @@ namespace HuyenLo.Gameplay.Domain.Tests
 
     public sealed class OnlinePreferencesTests
     {
+        [TestCase("Q4", 2, 5)]
+        [TestCase("Q4", 3, 3)]
+        [TestCase("Q8", 1, 2)]
+        [TestCase("Q8", 2, 5)]
+        [TestCase("Q8", 3, 3)]
+        [TestCase("Q10", 1, 3)]
+        [TestCase("Q10", 2, 6)]
+        [TestCase("Q10", 3, 4)]
+        [TestCase("Q11", 2, 6)]
+        [TestCase("Q11", 3, 4)]
+        public void AcceptedQuestRetainsExactlyItsOwnMaterialCost(string id, int version, int expected)
+        {
+            var row = new GameTicketAuthenticator.Objective { id = id, version = version, state = QuestState.InProgress };
+            var restored = GameTicketAuthenticator.Objective.Read(row.Save());
+            Assert.AreEqual(expected, restored.Materials);
+            if (id == "Q10" && version >= 2) Assert.AreEqual(expected / 2, restored.FirstEvidence);
+        }
+
+        [Test]
+        public void MealTimeRunsDuringLogoutAndCannotResetOnReconnect()
+        {
+            Assert.AreEqual(1800f, ServerBackendClient.FoodEffect.RemainingSeconds(1900000, 100000));
+            Assert.AreEqual(120.5f, ServerBackendClient.FoodEffect.RemainingSeconds(1900000, 1779500));
+            Assert.AreEqual(0f, ServerBackendClient.FoodEffect.RemainingSeconds(1900000, 1900010));
+        }
+
         [Test]
         public void BagFollowsTheInstanceAfterSortAndNeverSelectsReplacementGear()
         {

@@ -25,7 +25,18 @@ namespace HuyenLo.Probes.Network
             public uint lastHpTick;
             public readonly Effect hpEffect = new(), mpEffect = new();
             public ItemDefinition food;
-            public float foodEnd, nextFood;
+            public float nextFood;
+            public long foodExpiresAtMs;
+            public float FoodRemaining => food == null ? 0 : FoodEffect.RemainingSeconds(foodExpiresAtMs, DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
+        }
+
+        void RestoreFood(Player p, FoodEffect effect)
+        {
+            p.foodExpiresAtMs = effect?.expiresAtMs ?? 0;
+            p.food = effect == null || string.IsNullOrEmpty(effect.templateId) ? null : p.zone.catalog.Get(effect.templateId);
+            if (p.food?.category != ItemCategory.Food || p.FoodRemaining <= 0) p.food = null;
+            // Offline time consumes duration, never grants missed ticks.
+            p.nextFood = combatClock + FoodTickIntervalSeconds;
         }
 
         sealed class Effect
@@ -187,7 +198,7 @@ namespace HuyenLo.Probes.Network
             if (--items[index].quantity == 0) items = items.Where(i => i.id != original.id).ToArray();
             if (food)
             {
-                if (p.Busy || p.food != null && combatClock < p.foodEnd && p.food.tier >= def.tier)
+                if (p.Busy || p.food != null && p.FoodRemaining > 0 && p.food.tier >= def.tier)
                 { SendInventory(p, "Chưa thể dùng thức ăn này"); return; }
                 var q = ActiveQuest(p);
                 if (q?.id == "Q4" && q.group == 1)
@@ -286,7 +297,7 @@ namespace HuyenLo.Probes.Network
             {
                 if (!InWorld(p)) continue;
                 if (tick % 10 == 0) ExpireRights(p);
-                if (p.food != null && combatClock >= p.foodEnd)
+                if (p.food != null && p.FoodRemaining <= 0)
                 {
                     p.food = null;
                     SendInventory(p, "Thức ăn đã hết hiệu lực");

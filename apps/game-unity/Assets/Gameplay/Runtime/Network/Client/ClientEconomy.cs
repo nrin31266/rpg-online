@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using HuyenLo.Probes.Economy;
+using HuyenLo.Probes.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -138,20 +139,34 @@ namespace HuyenLo.Probes.Network
                 snapshotTime = Time.unscaledTime;
                 lastSecond = -1;
                 owner.level = snapshot.level;
+                long gain = snapshot.epoch == state.epoch ? snapshot.gold - state.gold : 0;
                 state = snapshot;
-                if (!string.IsNullOrEmpty(state.message)) Toast(state.message);
+                string message = state.message;
+                if (!string.IsNullOrEmpty(message) && message != "Đã cập nhật")
+                {
+                    bool loot = message.StartsWith("Đã nhặt ", StringComparison.Ordinal);
+                    bool ok = message.StartsWith("Đã ", StringComparison.Ordinal) ||
+                        message.StartsWith("Cường hóa +", StringComparison.Ordinal) ||
+                        message.StartsWith("Nghỉ ngơi", StringComparison.Ordinal) || message.StartsWith("+", StringComparison.Ordinal);
+                    if (loot) message = "Nhặt " + message.Substring("Đã nhặt ".Length);
+                    if (message != "Đã trả nhiệm vụ") notices.ShowToast(ok, message);
+                }
+                if (gain > 0 && (string.IsNullOrEmpty(message) || message == "Đã trả nhiệm vụ" || message == "Đã cập nhật"))
+                    notices.ShowToast(true, $"Nhận +{gain:N0} Vàng", ToastCategory.Loot);
                 if (questSpeech != null && snapshot.request == speechRequest && !snapshot.pending)
                 {
                     if (snapshot.message is "Đã cập nhật" or "Đã trả nhiệm vụ") Speak(speechNpc, questSpeech);
                     questSpeech = null;
                 }
                 if (merchant) RefreshShop();
-                else if (Open && window != BambooProbeInput.Shortcut.Settings) Render();
+                else if (Open && (inventory || window == BambooProbeInput.Shortcut.Journey ||
+                    window == BambooProbeInput.Shortcut.Gear)) Render();
                 if (state.request != 0 && !state.pending && !string.IsNullOrEmpty(state.message))
                     lastDecision = $"#{state.request}  {state.message}";
 #if HUYENLO_SMOKE
                 var entries = string.Join(",", Items.Select(i =>
                     $"{i.location}:{i.slot}:{i.id}:{i.templateId}:{i.quantity}:{i.enhancement}:{i.binding}"));
+                if (state.foodRemaining > 0) Debug.Log($"MEAL id={state.food} remaining={Mathf.CeilToInt(state.foodRemaining)}");
                 Debug.Log($"INVENTORY revision={state.revision} gold={state.gold} pending={state.pending} request={state.request} slots={entries} notice={state.message}");
 #endif
             }
@@ -163,7 +178,7 @@ namespace HuyenLo.Probes.Network
             internal void TickSupplies()
             {
                 var options = bridge.preferences;
-                if (!options.SuppliesEnabled || Open || bridge.hud.Inspecting ||
+                if (!options.SuppliesEnabled || (!bridge.combat.Hunting && (Open || bridge.hud.Inspecting)) ||
                     (!Application.isFocused && !Application.isBatchMode) ||
                     state.request < requested || Time.unscaledTime < nextSupply) return;
                 float now = Time.unscaledTime;
@@ -199,8 +214,10 @@ namespace HuyenLo.Probes.Network
 
             // Yield the next hunt step while an owned drop lands or the current
             // pickup commits. Walk in using the same input and checks as a click.
-            bool CanCollect => !bridge.leaving && !InArena && duel.phase == DuelPhase.None &&
-                !Open && !modal && !Editing && !showDeath && !bridge.hud.Inspecting && bridge.hud.Focused == 0 &&
+            internal bool CanContinueHunt => !bridge.leaving && !InArena && duel.phase == DuelPhase.None &&
+                !modal && !Editing && !showDeath && !(devMenu && devMenu.gameObject.activeSelf);
+
+            bool CanCollect => CanContinueHunt &&
                 (Application.isFocused || Application.isBatchMode);
 
             internal bool CollectHuntDrop(float now)
@@ -313,6 +330,11 @@ namespace HuyenLo.Probes.Network
                     bridge.preferences.hpPercent = (int)Number(2);
                     bridge.preferences.mpPercent = (int)Number(3);
                     bridge.preferences.autoFood = Number(4) == 1;
+                }
+                else if (a[1] == "Window" && a.Length > 2 && Enum.TryParse(a[2], out BambooProbeInput.Shortcut tab))
+                {
+                    ToggleWindow(tab);
+                    Debug.Log($"HUNT_WINDOW tab={tab} open={Open} hunting={bridge.combat.Hunting}");
                 }
                 else if (a[1] == "Journal") ToggleJournal();
                 else if (a[1] == "Quest" && a.Length > 2 && Enum.TryParse(a[2], out QuestOp action))

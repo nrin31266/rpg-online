@@ -52,6 +52,8 @@ async def exercise(args):
         await actor.snapshot(2)
         assert counts(actor) == (4, 4, 5) and actor.rev == revision + 2
         await actor.snapshot(3)
+        first = await actor.expect(rf"MEAL id={FOOD} remaining=(\d+)")
+        assert 0 < int(first[1]) <= 1800
         assert counts(actor) == (4, 4, 4) and actor.rev == revision + 3
         await asyncio.sleep(4)
         assert actor.gold == gold and last_request(actor) == 3 and last_request(other) == 0
@@ -64,6 +66,9 @@ async def exercise(args):
         team.append(again)
         await again.start()
         await again.snapshot()
+        restored = await again.expect(rf"MEAL id={FOOD} remaining=(\d+)")
+        assert 0 < int(restored[1]) < int(first[1]), "Food must remain active without resetting on a fresh login"
+        print("PASS same meal on fresh login with elapsed wall time deducted")
         await asyncio.sleep(2)
         assert counts(again) == (4, 4, 4) and again.gold == gold and again.rev == actor.rev
         assert last_request(again) == 0

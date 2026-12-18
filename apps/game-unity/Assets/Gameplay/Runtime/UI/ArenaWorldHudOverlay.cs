@@ -17,8 +17,14 @@ namespace HuyenLo.Probes.UI
         [SerializeField] private RectTransform npcContainer;
         [SerializeField] private Image focusMarker;
 
-        private sealed class MobEntry
+        public sealed class MobEntry
         {
+            public void Hide()
+            {
+                if (lastActive) root.gameObject.SetActive(false);
+                lastActive = false;
+            }
+
             public RectTransform root;
             public Image hpFill;
             public TMP_Text label;
@@ -229,90 +235,12 @@ namespace HuyenLo.Probes.UI
                     continue;
                 }
 
-                float height = m.view.ActorRig != null
-                    ? 1.72f
-                    : Mathf.Max(.95f, m.view.Definition.statusSize.y * m.view.Definition.visualScale * (m.IsLinhBien ? 1.25f : 1f) + 0.2f);
-                // Project the interpolated visual transform so world bars and focus markers glide smoothly with camera motion.
-                Vector3 worldAnchor = m.view.transform.position + Vector3.up * height;
-                Vector3 vp = cam.WorldToViewportPoint(worldAnchor);
-                if (vp.z <= 0f || vp.x < -0.08f || vp.x > 1.08f || vp.y < -0.08f || vp.y > 1.08f)
-                {
-                    if (entry.lastActive)
-                    {
-                        entry.root.gameObject.SetActive(false);
-                        entry.lastActive = false;
-                    }
-                    continue;
-                }
-
-                if (!entry.lastActive)
-                {
-                    entry.root.gameObject.SetActive(true);
-                    entry.lastActive = true;
-                }
-
-                Vector2 pos = new Vector2((vp.x - 0.5f) * canvasSize.x, (vp.y - 0.5f) * canvasSize.y);
-                if ((entry.root.anchoredPosition - pos).sqrMagnitude > 0.04f)
-                    entry.root.anchoredPosition = pos;
-
-                // Shorter, chunkier elemental HP bars (Fire vs Ice)
-                float barW = m.IsLinhBien ? 58f : m.view.Definition.boss ? 74f : 44f;
-                float barH = m.IsLinhBien ? 11f : m.view.Definition.boss ? 12f : 10f;
-                if (Mathf.Abs(entry.lastWidth - barW) > 0.1f || Mathf.Abs(entry.lastHeight - barH) > 0.1f)
-                {
-                    entry.lastWidth = barW;
-                    entry.lastHeight = barH;
-                    entry.root.sizeDelta = new Vector2(barW, barH);
-                }
-
-                bool isRival = m.view.Definition != null &&
-                    (m.view.Definition.id == "practice-sword" || m.view.Definition.id == "practice-bow");
-                int elemIdx = isRival ? (100 + (m.view.Definition.projectile ? 2 : 1)) : (int)m.element;
-                if (entry.lastElement != elemIdx && theme != null)
-                {
-                    entry.lastElement = elemIdx;
-                    if (isRival)
-                    {
-                        ApplyPlayerClassOverheadStyle(m.view.Definition.projectile ? 2 : 1, entry.hpFill, entry.label, theme);
-                    }
-                    else
-                    {
-                        Sprite barSp = m.element == BambooProbeCombatSession.MobElement.Ice
-                            ? (theme.meterMobIce != null ? theme.meterMobIce : theme.meterMp)
-                            : (theme.meterMobFire != null ? theme.meterMobFire : theme.meterHp);
-                        entry.hpFill.sprite = barSp;
-                        entry.hpFill.color = Color.white;
-                        entry.label.color = ArenaUiStyle.TextGold;
-                    }
-                }
-
-                float fill = m.stats.hp > 0 ? Mathf.Clamp01((float)m.hp / m.stats.hp) : 0f;
-                if (Mathf.Abs(entry.lastFill - fill) > 0.002f)
-                {
-                    entry.lastFill = fill;
-                    entry.hpFill.fillAmount = fill;
-                }
-
                 string bossName = router.QuestSession != null && router.QuestSession.Machine.IsQuestCompleted("Q12")
-                    ? "Dư Ảnh Huyền Nham"
-                    : "Huyền Nham Cự Thú";
-                string lbl = isRival ? m.view.Definition.displayName : m.IsLinhBien ? "Linh Biến" : m.view.Definition.boss ? bossName : "";
-                if (entry.lastLabel != lbl)
-                {
-                    entry.lastLabel = lbl;
-                    entry.label.text = lbl;
-                }
-
-                string st = combat.SkillsEnabled
-                    ? (combat.Clock < m.frozenUntil ? "Đóng Băng"
-                        : combat.Clock < m.slowUntil ? "Làm Chậm"
-                        : combat.Clock < m.burnUntil ? "Bỏng" : "")
-                    : "";
-                if (entry.lastStatus != st)
-                {
-                    entry.lastStatus = st;
-                    entry.status.text = st;
-                }
+                    ? "Dư Ảnh Huyền Nham" : "Huyền Nham Cự Thú";
+                string status = combat.SkillsEnabled
+                    ? (combat.Clock < m.frozenUntil ? "Đóng Băng" : combat.Clock < m.slowUntil ? "Làm Chậm"
+                        : combat.Clock < m.burnUntil ? "Bỏng" : "") : "";
+                if (!PresentMobBar(entry, m, m.stats.hp, cam, canvasSize, theme, bossName, status, out var pos, out var lbl)) continue;
 
                 if (i == combat.Focus && focusMarker != null && theme != null)
                 {
@@ -934,7 +862,97 @@ namespace HuyenLo.Probes.UI
             return new ArrowIndicator { root = root, iconRt = iconImg.rectTransform, icon = iconImg, label = lbl };
         }
 
-        private static MobEntry CreateMobEntry(Transform parent, ArenaUiTheme theme)
+        public static bool PresentMobBar(MobEntry entry, BambooProbeCombatSession.Mob m, int maxHp,
+            Camera cam, Vector2 canvasSize, ArenaUiTheme theme, string bossName, string st, out Vector2 pos, out string lbl)
+        {
+            pos = default;
+            lbl = "";
+            if (m.hp <= 0 || !m.view || !m.view.gameObject.activeInHierarchy)
+            {
+                entry.Hide();
+                return false;
+            }
+            float height = m.view.ActorRig != null
+                ? 1.72f
+                : Mathf.Max(.95f, m.view.Definition.statusSize.y * m.view.Definition.visualScale * (m.IsLinhBien ? 1.25f : 1f) + 0.2f);
+            // Project the interpolated visual transform so world bars and focus markers glide smoothly with camera motion.
+            Vector3 worldAnchor = m.view.transform.position + Vector3.up * height;
+            Vector3 vp = cam.WorldToViewportPoint(worldAnchor);
+            if (vp.z <= 0f || vp.x < -0.08f || vp.x > 1.08f || vp.y < -0.08f || vp.y > 1.08f)
+            {
+                if (entry.lastActive)
+                {
+                    entry.root.gameObject.SetActive(false);
+                    entry.lastActive = false;
+                }
+                return false;
+            }
+
+            if (!entry.lastActive)
+            {
+                entry.root.gameObject.SetActive(true);
+                entry.lastActive = true;
+            }
+
+            pos = new Vector2((vp.x - 0.5f) * canvasSize.x, (vp.y - 0.5f) * canvasSize.y);
+            if ((entry.root.anchoredPosition - pos).sqrMagnitude > 0.04f)
+                entry.root.anchoredPosition = pos;
+
+            // Shorter, chunkier elemental HP bars (Fire vs Ice)
+            float barW = m.IsLinhBien ? 58f : m.view.Definition.boss ? 74f : 44f;
+            float barH = m.IsLinhBien ? 11f : m.view.Definition.boss ? 12f : 10f;
+            if (Mathf.Abs(entry.lastWidth - barW) > 0.1f || Mathf.Abs(entry.lastHeight - barH) > 0.1f)
+            {
+                entry.lastWidth = barW;
+                entry.lastHeight = barH;
+                entry.root.sizeDelta = new Vector2(barW, barH);
+            }
+
+            bool isRival = m.view.Definition != null &&
+                (m.view.Definition.id == "practice-sword" || m.view.Definition.id == "practice-bow");
+            int elemIdx = isRival ? (100 + (m.view.Definition.projectile ? 2 : 1)) : (int)m.element;
+            if (entry.lastElement != elemIdx && theme != null)
+            {
+                entry.lastElement = elemIdx;
+                if (isRival)
+                {
+                    ApplyPlayerClassOverheadStyle(m.view.Definition.projectile ? 2 : 1, entry.hpFill, entry.label, theme);
+                }
+                else
+                {
+                    Sprite barSp = m.element == BambooProbeCombatSession.MobElement.Ice
+                        ? (theme.meterMobIce != null ? theme.meterMobIce : theme.meterMp)
+                        : (theme.meterMobFire != null ? theme.meterMobFire : theme.meterHp);
+                    entry.hpFill.sprite = barSp;
+                    entry.hpFill.color = Color.white;
+                    entry.label.color = ArenaUiStyle.TextGold;
+                }
+            }
+
+            float fill = maxHp > 0 ? Mathf.Clamp01((float)m.hp / maxHp) : 0f;
+            if (Mathf.Abs(entry.lastFill - fill) > 0.002f)
+            {
+                entry.lastFill = fill;
+                entry.hpFill.fillAmount = fill;
+            }
+
+            lbl = isRival ? m.view.Definition.displayName : m.IsLinhBien ? "Linh Biến" : m.view.Definition.boss ? bossName : "";
+            if (entry.lastLabel != lbl)
+            {
+                entry.lastLabel = lbl;
+                entry.label.text = lbl;
+            }
+
+            if (entry.lastStatus != st)
+            {
+                entry.lastStatus = st;
+                entry.status.text = st;
+            }
+
+            return true;
+        }
+
+        public static MobEntry CreateMobEntry(Transform parent, ArenaUiTheme theme)
         {
             var root = ArenaUiStyle.CreateRect("MobBar", parent);
             root.anchorMin = root.anchorMax = new Vector2(0.5f, 0.5f);

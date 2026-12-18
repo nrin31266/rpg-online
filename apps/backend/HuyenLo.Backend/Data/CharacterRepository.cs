@@ -106,6 +106,10 @@ public static class CharacterRepository
             SELECT id,quest_id,source,map_id,template_id,x,y FROM quest_rights
             WHERE character_id=@characterId AND claimed_by_command IS NULL ORDER BY id
             """, new { characterId }, tx)).AsList();
-        return new CharacterAggregateDto(core, attrs, items, skills, quests, unlocks, cp, sessionGeneration, rights);
+        var food = await conn.QuerySingleOrDefaultAsync<FoodEffectDto>("""
+            SELECT food_template_id AS template_id, (extract(epoch FROM food_expires_at) * 1000)::bigint AS expires_at_ms
+            FROM characters WHERE id = @characterId AND food_expires_at > now()
+            """, new { characterId }, tx);
+        return new CharacterAggregateDto(core, attrs, items, skills, quests, unlocks, cp, sessionGeneration, rights, food);
     }
 }

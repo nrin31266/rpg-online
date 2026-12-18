@@ -35,7 +35,7 @@ namespace HuyenLo.Probes.Network
             void OpenChat()
             {
                 if (Open || modal || bridge.hud.Inspecting) return;
-                bridge.combat.StopHunt();
+                bridge.combat.EndManualAssist();
                 if (!chat)
                 {
                     chat = CreateRect("ChatInput", canvas);

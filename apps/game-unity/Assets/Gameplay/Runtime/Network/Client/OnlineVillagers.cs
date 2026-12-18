@@ -311,14 +311,14 @@ namespace HuyenLo.Probes.Network
                 bool cancel = huntWalk == null
                     ? Time.frameCount != approachFrame && (keys == null || keys.anyKey.wasPressedThisFrame ||
                         input.horizontal != 0 || input.jump || input.pressed)
-                    : !bridge.combat.Hunting || !CanCollect || (!Application.isBatchMode && keys == null) ||
+                    : !bridge.combat.Hunting || !CanCollect ||
                       input.horizontal != 0 || input.pressed || input.jump || input.down ||
-                      keys != null && keys.anyKey.wasPressedThisFrame;
+                      keys != null && keys.gKey.wasPressedThisFrame;
                 if (!approachTarget || !approachTarget.gameObject.activeInHierarchy || cancel ||
-                    bridge.hud.Focused != 0 || bridge.combat.Status.hp <= 0 ||
+                    huntWalk == null && bridge.hud.Focused != 0 || bridge.combat.Status.hp <= 0 ||
                     // A short click can press and release within the same input
                     // update. Only a subsequent press should cancel this walk.
-                    Time.frameCount != approachFrame && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+                    huntWalk == null && Time.frameCount != approachFrame && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
                 {
                     ClearApproach();
                     return false;
@@ -359,7 +359,7 @@ namespace HuyenLo.Probes.Network
             {
                 if (Open || modal || Editing || showDeath || bridge.hud.Inspecting) return;
                 if (!shops.Exists(n => n.npc == id && (bridge.prediction.Position - n.point).sqrMagnitude <= 4)) { Toast("Hãy đến gần " + People[id]); return; }
-                bridge.combat.StopHunt();
+                bridge.combat.EndManualAssist();
                 bridge.hud.Focus(0);
                 CloseChat();
                 if (frame) frame.gameObject.SetActive(false);

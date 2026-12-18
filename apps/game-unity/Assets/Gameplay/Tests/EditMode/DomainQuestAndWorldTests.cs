@@ -86,7 +86,7 @@ namespace HuyenLo.Gameplay.Domain.Tests
             var q = new QuestStateMachine();
             q.DevSetProgressBeforeQuest("Q11", 2);
             Assert.IsTrue(q.TryAcceptQuest("Q11", 15, 2, out _));
-            q.OnItemCollected("q_nguyen_lieu_co_an", 6, "XichNhamCoc");
+            q.OnItemCollected("q_nguyen_lieu_co_an", 4, "XichNhamCoc");
             q.OnNpcTalked("LamBa");
             q.OnNpcTalked("BachLuyen");
             int mask = 0;
@@ -155,25 +155,25 @@ namespace HuyenLo.Gameplay.Domain.Tests
             Assert.AreEqual(3, r2.catchUpTargetLevel);
             Assert.AreEqual(90, r2.gold);
 
-            // Q3: Equip Khuyet Nhan Kiem + kill 4 dummies (arena-0) -> 0 EXP
+            // Q3: Equip Khuyet Nhan Kiem + kill 3 dummies (arena-0) -> 0 EXP
             Assert.IsTrue(q.TryAcceptQuest("Q3", 3, 0, out _));
             q.OnItemEquipped("wpn_khuyet_nhan_kiem");
-            for (int i = 0; i < 4; i++) q.OnMobKilled("arena-0", false, false, mapId: "ThanhTrucVien");
+            for (int i = 0; i < 3; i++) q.OnMobKilled("arena-0", false, false, mapId: "ThanhTrucVien");
             Assert.IsTrue(q.TryTurnInQuest("Q3", 0, out var r3, out _));
             Assert.AreEqual(0, r3.exp);
 
-            // Q4: Collect 5 q_nam_suong -> Lv4 + 50 Gold + arm_1_hac_giap (guaranteed quest armor reward)
+            // Q4: Collect 3 q_nam_suong -> Lv4 + 50 Gold + arm_1_hac_giap (guaranteed quest armor reward)
             Assert.IsTrue(q.TryAcceptQuest("Q4", 3, 0, out _));
             q.OnActionTriggered("BuyFood");
             q.OnActionTriggered("UseFood");
-            q.OnItemCollected("q_nam_suong", 5, mapId: "SuongHoaNguyen");
+            q.OnItemCollected("q_nam_suong", 3, mapId: "SuongHoaNguyen");
             Assert.AreEqual(NpcQuestMarker.TurnInQuestion, q.GetNpcMarker("YenThao", 3, 0));
             Assert.IsTrue(q.TryTurnInQuest("Q4", 0, out var r4, out _));
             Assert.AreEqual(4, r4.catchUpTargetLevel);
             Assert.AreEqual(50, r4.gold);
             CollectionAssert.Contains(r4.itemIds, "arm_1_hac_giap");
 
-            // Q5: Equip arm_1_hac_giap + BuyHp + BuyMp + kill 8 arena-178 -> Lv5 + 80 Gold
+            // Q5: Equip arm_1_hac_giap + BuyHp + BuyMp + kill 6 arena-178 -> Lv5 + 80 Gold
             Assert.IsTrue(q.TryAcceptQuest("Q5", 4, 0, out _));
             q.OnItemEquipped("arm_1_hac_giap");
             Assert.AreEqual(1, q.GetActiveStepIndex("Q5"));
@@ -182,7 +182,7 @@ namespace HuyenLo.Gameplay.Domain.Tests
             q.OnPotionPurchase("pot_hp_1", 1);
             Assert.AreEqual(1, q.GetStepProgress("Q5"));
             q.OnPotionPurchase("pot_hp_1", 1);
-            for (int i = 0; i < 8; i++) q.OnMobKilled("arena-178", false, false, mapId: "SuongHoaNguyen");
+            for (int i = 0; i < 6; i++) q.OnMobKilled("arena-178", false, false, mapId: "SuongHoaNguyen");
             Assert.IsTrue(q.TryTurnInQuest("Q5", 0, out var r5, out _));
             Assert.AreEqual(5, r5.catchUpTargetLevel);
             Assert.AreEqual(80, r5.gold);
@@ -210,8 +210,8 @@ namespace HuyenLo.Gameplay.Domain.Tests
             q.OnMobKilled("arena-0", false, false, "ThanhTrucVien", 1);
             q.OnMobKilled("arena-0", false, false, "Sandbox", 4);
             Assert.AreEqual(0, q.GetStepProgress("Q6"));
-            for (int i = 0; i < 3; i++) q.OnMobKilled("arena-0", false, false, "ThanhTrucVien", 4);
-            for (int i = 0; i < 6; i++) q.OnMobKilled("arena-178", false, false, "SuongHoaNguyen", 4);
+            for (int i = 0; i < 2; i++) q.OnMobKilled("arena-0", false, false, "ThanhTrucVien", 4);
+            for (int i = 0; i < 4; i++) q.OnMobKilled("arena-178", false, false, "SuongHoaNguyen", 4);
             Assert.AreEqual(QuestState.ReadyToTurnIn, q.GetQuestState("Q6", 5));
             Assert.AreEqual(NpcQuestMarker.TurnInQuestion, q.GetNpcMarker("DiepLam", 5, 2));
             Assert.AreEqual(NpcQuestMarker.None, q.GetNpcMarker("PhongDu", 5, 2));
@@ -231,11 +231,11 @@ namespace HuyenLo.Gameplay.Domain.Tests
             Assert.IsTrue(q.TryTurnInQuest("Q7", 2, out var r7, out _));
             Assert.AreEqual(83, r7.exp);
 
-            // Q8: Collect 5 q_dau_troc_khi BEFORE Linh Bien kill counts
+            // Q8: Collect 3 q_dau_troc_khi BEFORE Linh Bien kill counts
             Assert.IsTrue(q.TryAcceptQuest("Q8", 8, 2, out _));
             q.OnMobKilled("arena-131", isLinhBien: true, isBoss: false, mapId: "TrucAnhLam");
             Assert.AreEqual(0, q.GetActiveStepIndex("Q8"), "Early Linh Bien kill during collect step must not credit step 2");
-            q.OnItemCollected("q_dau_troc_khi", 5, mapId: "TrucAnhLam");
+            q.OnItemCollected("q_dau_troc_khi", 3, mapId: "TrucAnhLam");
             Assert.AreEqual(1, q.GetActiveStepIndex("Q8"));
             q.OnMobKilled("arena-131", isLinhBien: false, isBoss: false, mapId: "TrucAnhLam");
             Assert.AreEqual(QuestState.InProgress, q.GetQuestState("Q8", 8), "Normal mob must not complete Linh Bien objective");
@@ -253,12 +253,12 @@ namespace HuyenLo.Gameplay.Domain.Tests
             Assert.IsTrue(q.Q9OptionalStarted);
             StringAssert.Contains("[Tùy chọn]", q.GetActiveTrackerSummary(2));
 
-            q.OnItemCollected("q_vat_chung_doat_mach", 3, "XichNhamCoc");
+            q.OnItemCollected("q_vat_chung_doat_mach", 2, "XichNhamCoc");
             Assert.AreEqual(0, q.GetStepProgress("Q10"));
-            q.OnItemCollected("q_vat_chung_doat_mach", 3, "BachVanNhai");
-            q.OnItemCollected("q_vat_chung_doat_mach", 3, "BachVanNhai");
+            q.OnItemCollected("q_vat_chung_doat_mach", 2, "BachVanNhai");
+            q.OnItemCollected("q_vat_chung_doat_mach", 2, "BachVanNhai");
             Assert.AreEqual(0, q.GetStepProgress("Q10"));
-            q.OnItemCollected("q_vat_chung_doat_mach", 3, "XichNhamCoc");
+            q.OnItemCollected("q_vat_chung_doat_mach", 2, "XichNhamCoc");
             Assert.IsTrue(q.TryTurnInQuest("Q10", 2, out var r10, out _));
             Assert.AreEqual(480, r10.exp);
 
@@ -267,9 +267,9 @@ namespace HuyenLo.Gameplay.Domain.Tests
             Assert.AreEqual(270, r9.exp);
             Assert.AreEqual(200, r9.gold);
 
-            // Q11: 6 Materials -> LamBa -> BachLuyen -> 3 seals in arbitrary order -> 670 EXP + Rare III Bow
+            // Q11: 4 Materials -> LamBa -> BachLuyen -> 3 seals in arbitrary order -> 670 EXP + Rare III Bow
             Assert.IsTrue(q.TryAcceptQuest("Q11", 15, 2, out _));
-            q.OnItemCollected("q_nguyen_lieu_co_an", 6, mapId: "XichNhamCoc");
+            q.OnItemCollected("q_nguyen_lieu_co_an", 4, mapId: "XichNhamCoc");
             q.OnNpcTalked("LamBa");
             q.OnNpcTalked("BachLuyen");
             q.OnPropInteracted("SealPlacement_3");
@@ -280,11 +280,11 @@ namespace HuyenLo.Gameplay.Domain.Tests
             Assert.AreEqual(670, r11.exp);
             Assert.AreEqual("wpn_cung_3_tru_ta", r11.classRewardBowItemId);
 
-            // Q12: Enter CoAnCamDia -> 10 arena-218 -> arena-141 Boss -> 1000 Gold
+            // Q12: Enter CoAnCamDia -> 6 arena-218 -> arena-141 Boss -> 1000 Gold
             Assert.AreEqual(QuestState.Locked, q.GetQuestState("Q12", 16));
             Assert.IsTrue(q.TryAcceptQuest("Q12", 17, 2, out _));
             q.OnAreaEntered("CoAnCamDia");
-            for (int i = 0; i < 10; i++) q.OnMobKilled("arena-218", false, false, mapId: "CoAnCamDia");
+            for (int i = 0; i < 6; i++) q.OnMobKilled("arena-218", false, false, mapId: "CoAnCamDia");
             q.OnMobKilled("arena-141", false, isBoss: true, mapId: "CoAnCamDia");
             Assert.IsTrue(q.TryTurnInQuest("Q12", 2, out var r12, out _));
             Assert.AreEqual(1000, r12.gold);
@@ -308,7 +308,7 @@ namespace HuyenLo.Gameplay.Domain.Tests
 
             Assert.IsTrue(q.TryAcceptQuest("Q3", 3, 0, out _));
             q.OnItemEquipped("wpn_khuyet_nhan_kiem");
-            for (int i = 0; i < 4; i++) q.OnMobKilled("arena-0", false, false, mapId: "ThanhTrucVien");
+            for (int i = 0; i < 3; i++) q.OnMobKilled("arena-0", false, false, mapId: "ThanhTrucVien");
             // Now Q3 is ReadyToTurnIn at BachLuyen; Q4 is still Locked until Q3 completes.
             var options = q.GetNpcQuestMenuOptions("BachLuyen", 3, 0);
             Assert.AreEqual(1, options.Count);
@@ -325,7 +325,7 @@ namespace HuyenLo.Gameplay.Domain.Tests
             Assert.IsTrue(q.TryAcceptQuest("Q4", 3, 0, out _));
             q.OnActionTriggered("BuyFood");
             q.OnActionTriggered("UseFood");
-            q.OnItemCollected("q_nam_suong", 5, mapId: "SuongHoaNguyen");
+            q.OnItemCollected("q_nam_suong", 3, mapId: "SuongHoaNguyen");
             options = q.GetNpcQuestMenuOptions("YenThao", 3, 0);
             Assert.AreEqual(QuestNpcMenuOptionKind.TurnInQuest, options[0].Kind);
             Assert.AreEqual("Q4", options[0].QuestId);

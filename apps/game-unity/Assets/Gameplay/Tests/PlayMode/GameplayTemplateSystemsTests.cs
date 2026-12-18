@@ -17,6 +17,7 @@ using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using UnityEngine.Tilemaps;
+using UnityEngine.Rendering;
 using UnityEngine.UI;
 
 namespace HuyenLo.ProbeTests
@@ -126,6 +127,116 @@ namespace HuyenLo.ProbeTests
                 Object.Destroy(host);
             }
             yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator OnlineWorldUsesEveryQuestPropAndSharedToastQueue()
+        {
+            var world = Object.FindAnyObjectByType<WorldInteractableSession>(FindObjectsInactive.Include);
+            var props = world.Anchors.Where(a => a.kind != WorldInteractableKind.SafeAnchor &&
+                a.kind != WorldInteractableKind.EdgeExit).ToArray();
+            CollectionAssert.AreEquivalent(new[] { "HV_Q2_SupplyRack", "SealPlacement_1", "SealPlacement_2", "SealPlacement_3" },
+                props.Select(a => a.id));
+            var root = new GameObject("ClientViews", typeof(RectTransform));
+            using var art = Object.FindAnyObjectByType<InteractablePresenter>(FindObjectsInactive.Include).CaptureQuestArt();
+            try
+            {
+                foreach (var anchor in props)
+                {
+                    var prop = art.Create(root.transform, anchor.id, anchor.anchor.position);
+                    Assert.True(prop.body && prop.body.sprite && prop.beacon.sprite);
+                    Assert.AreEqual(anchor.id.StartsWith("Seal") ? 2.15f : 1, prop.body.bounds.size.y, .01f);
+                    Assert.Less(prop.beacon.sortingOrder, PlayerVisualCore.NetworkMobOrder);
+                }
+                var banner = ArenaToastFeed.CreateBanner(root.transform, uiRouter.Theme, out var label);
+                var feed = new ArenaToastFeed(banner.gameObject, label, uiRouter.Theme);
+                feed.ShowToast(false, "Túi đầy!");
+                feed.ShowToast(true, "Nhặt Vải Bọc Chuôi");
+                feed.ShowToast(true, "Nhặt Nấm Sương");
+                feed.ShowToast(true, "Đã hoàn thành nhiệm vụ", ToastCategory.Quest);
+                Assert.AreEqual("Túi đầy!", feed.ActiveToastText);
+                Assert.AreEqual(2, feed.QueuedToastCount);
+                StringAssert.Contains("Nấm Sương", feed.PeekQueuedToastText(0));
+                Assert.False(banner.GetComponent<CanvasGroup>().blocksRaycasts);
+                Assert.Greater(banner.transform.Find("ToastBacking").GetComponent<Image>().color.a, .9f);
+                yield return null;
+            }
+            finally { Object.Destroy(root); }
+        }
+
+        [UnityTest]
+        public IEnumerator OnlineMobBarsAndSkillLayersAreOrderedAroundBothPlayers()
+        {
+            var root = new GameObject("OnlineOverlap", typeof(RectTransform));
+            try
+            {
+                var visual = combat.GetComponent<BambooProbeVisual>();
+                var skills = combat.GetComponent<BambooProbeSkillPreview>();
+                var material = visual.GetComponentInChildren<SpriteRenderer>().sharedMaterial;
+                var def = arena.Roster.First(d => d && d.id == "arena-178");
+                var view = BambooProbeMobPreview.CreateNetworkView(root.transform, def, combat.Definition, material);
+                var mob = new BambooProbeCombatSession.Mob { view = view, hp = 5, facing = 1, level = 9,
+                    deathAt = -100, hitAt = -100, stats = BambooProbeCombatSession.BuildMobStats(def, 9, false, combat.Definition) };
+                var actor = root.AddComponent<PlayerActorRig>();
+                void Dress(bool local) => actor.Configure(visual.Appearances, skills, material, 0, 0, false, true, local);
+                Dress(false);
+                var player = actor.FigureTransform.GetComponent<SortingGroup>();
+                int peer = player.sortingOrder;
+                Assert.Less(view.transform.Find("Body").GetComponent<SpriteRenderer>().sortingOrder, peer);
+                Assert.Less(view.transform.Find("LinhBodyAura").GetComponent<SpriteRenderer>().sortingOrder, peer);
+                Dress(true);
+                Assert.Greater(player.sortingOrder, peer);
+                var effects = view.transform.Find("CombatEffects").GetComponent<SortingGroup>();
+                Assert.True(effects.sortAtRoot);
+                Assert.Greater(effects.sortingOrder, player.sortingOrder);
+                var hit = effects.transform.Find("SwordHitImpact").GetComponent<SpriteRenderer>();
+                bool seenFront = false, seenBack = false;
+                for (int i = 0; i < 7; ++i)
+                {
+                    var clip = skills.ImpactClip(i);
+                    if (i == 5) Assert.IsNotEmpty(clip);
+                    if (clip.Length > 0)
+                    {
+                        view.ShowSkillImpact(clip);
+                        view.PresentCombat(mob, 1, .5f);
+                        Assert.AreSame(clip[0], hit.sprite);
+                    }
+                    actor.PlaySkill(i, 1, Vector2.zero, Vector2.right, .3f, .6f, 1);
+                    for (int tick = 0; tick < 30; tick++)
+                    {
+                        actor.PresentNetwork(1 + tick * .025f, 1, false, false, 0, false, 0);
+                        foreach (var layer in actor.FigureTransform.GetComponentsInChildren<SortingGroup>())
+                        {
+                            if (layer == player || !layer.enabled || !layer.GetComponent<SpriteRenderer>().sprite) continue;
+                            Assert.True(layer.sortAtRoot);
+                            seenFront |= layer.sortingOrder > player.sortingOrder;
+                            seenBack |= layer.sortingOrder < peer;
+                        }
+                    }
+                }
+                Assert.True(seenFront && seenBack, $"Front {seenFront}, back {seenBack}");
+                var cam = root.AddComponent<Camera>();
+                cam.enabled = false;
+                cam.orthographic = true;
+                cam.orthographicSize = 5;
+                cam.transform.position = Vector3.back * 10;
+                view.transform.position = Vector3.zero;
+                var theme = uiRouter.Theme;
+                var bar = ArenaWorldHudOverlay.CreateMobEntry(root.transform, theme);
+                bool Draw() => ArenaWorldHudOverlay.PresentMobBar(bar, mob, 20, cam, new Vector2(960,540), theme, "", "", out _, out _);
+                Assert.True(Draw());
+                Assert.AreEqual(.25f, bar.hpFill.fillAmount);
+                var fire = bar.hpFill.sprite;
+                mob.element = BambooProbeCombatSession.MobElement.Ice;
+                Assert.True(Draw());
+                Assert.True(fire && bar.hpFill.sprite);
+                Assert.AreNotSame(fire, bar.hpFill.sprite);
+                mob.hp = 0;
+                Assert.False(Draw());
+                Assert.False(bar.root.gameObject.activeSelf);
+                yield return null;
+            }
+            finally { Object.Destroy(root); }
         }
 
         [UnityTest]
@@ -572,7 +683,7 @@ namespace HuyenLo.ProbeTests
             yield return new WaitForFixedUpdate();
             Assert.IsTrue(questSession.ExecuteNpcQuestOption(new QuestNpcMenuOption(QuestNpcMenuOptionKind.AcceptQuest, "Q11", "Nhận nhiệm vụ"), NpcId.BachLuyen).ok);
             Assert.IsTrue(zoneMgr.SwitchZone(ArenaMockZoneManager.XichNhamCocZoneId));
-            economy.GrantQuestReward(0, 0, "q_nguyen_lieu_co_an", 6, motor.Position);
+            economy.GrantQuestReward(0, 0, "q_nguyen_lieu_co_an", 4, motor.Position);
             Assert.IsTrue(zoneMgr.SwitchZone(ArenaMockZoneManager.VanKheZoneId, lbPos11));
             Assert.AreEqual(1, questSession.Machine.GetActiveStepIndex("Q11"));
             var lbOpt = questSession.GetNpcMenuOptions(NpcId.LamBa).FirstOrDefault(o => o.QuestId == "Q11" && o.Kind == QuestNpcMenuOptionKind.QuestAction);
@@ -586,7 +697,7 @@ namespace HuyenLo.ProbeTests
                 .Single(o => o.QuestId == "Q11" && o.Kind == QuestNpcMenuOptionKind.QuestAction);
             Assert.IsFalse(questSession.ExecuteNpcQuestOption(smithOption, NpcId.BachLuyen).ok);
             Assert.AreEqual(2, questSession.Machine.GetActiveStepIndex("Q11"));
-            Assert.AreEqual(6, economy.CountItem("q_nguyen_lieu_co_an"));
+            Assert.AreEqual(4, economy.CountItem("q_nguyen_lieu_co_an"));
             Assert.AreEqual(0, economy.CountItem("q_manh_tran_an_1"));
             Assert.IsTrue(economy.Bag.TryRemoveFromSlot(economy.Bag.Capacity - 1, 1, out _));
             Assert.IsTrue(economy.Bag.TryRemoveFromSlot(economy.Bag.Capacity - 2, 1, out _));
