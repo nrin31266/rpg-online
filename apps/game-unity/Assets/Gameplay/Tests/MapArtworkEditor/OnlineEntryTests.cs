@@ -1,12 +1,38 @@
 using System;
 using System.Threading.Tasks;
+using HuyenLo.Gameplay.Domain;
 using HuyenLo.Probes.Online;
+using HuyenLo.Probes.Simulation;
+using static HuyenLo.Probes.Simulation.ArenaMockZoneManager;
 using NUnit.Framework;
 
 namespace HuyenLo.MapArtwork.Tests
 {
     public sealed class OnlineEntryTests
     {
+        [TestCase("Q1", QuestState.Available, 0, 0, VanKheZoneId)]
+        [TestCase("Q2", QuestState.InProgress, 0, 0, ThanhTrucVienZoneId)]
+        [TestCase("Q2", QuestState.ReadyToTurnIn, 1, 0, VanKheZoneId)]
+        [TestCase("Q6", QuestState.ReadyToTurnIn, 7, 0, ThanhTrucVienZoneId)]
+        [TestCase("Q11", QuestState.InProgress, 4, 4, TrucAnhLamZoneId)]
+        [TestCase("Q11", QuestState.InProgress, 5, 5, BachVanNhaiZoneId)]
+        [TestCase("Q11", QuestState.InProgress, 5, 3, XichNhamCocZoneId)]
+        [TestCase("Q4", QuestState.InProgress, 4, 0, null)]
+        [TestCase("Q12", QuestState.Completed, 0, 0, null)]
+        public void GuideUsesCommittedStepAndUnplacedSeals(string id, QuestState state, int step, int placed, string expected)
+        {
+            Assert.AreEqual(expected, QuestSession.QuestDestination(QuestCatalog.Get(id), state, 2, step, placed));
+        }
+
+        [Test]
+        public void GuideOnlyPointsToTheNextConnectedMap()
+        {
+            Assert.AreEqual(SuongHoaZoneId, QuestSession.NextQuestZone(VanKheZoneId, CoAnCamDiaZoneId));
+            Assert.AreEqual(TrucAnhLamZoneId, QuestSession.NextQuestZone(BachVanNhaiZoneId, ThanhTrucVienZoneId));
+            Assert.IsNull(QuestSession.NextQuestZone(VanKheZoneId, VanKheZoneId));
+            Assert.IsNull(QuestSession.NextQuestZone(LuanVoDaiZoneId, VanKheZoneId));
+        }
+
         [TestCase("-offline", true)]
         [TestCase("--offline", true)]
         [TestCase("--online", false)]
@@ -25,6 +51,26 @@ namespace HuyenLo.MapArtwork.Tests
         public void ApiAddressRequiresHttpAndNoCredentials(string url, bool expected)
         {
             Assert.AreEqual(expected, OnlineConfig.IsValidApiUrl(url));
+        }
+
+        [TestCase("http://192.168.1.10", "LAN", "", false)]
+        [TestCase("https://192.168.1.10", "LAN", "deadbeef", false)]
+        [TestCase("https://user:pw@example.org", "QA", "", false)]
+        [TestCase("https://example.org", "", "", false)]
+        [TestCase("https://example.org", "QA", "", true)]
+        [TestCase("https://192.168.1.10", "LAN", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", true)]
+        public void InstalledEndpointRequiresHttpsAndWellFormedIdentity(string api, string world, string pin, bool valid)
+        {
+            Assert.AreEqual(valid, new OnlineEndpoint { apiUrl = api, world = world, gamePort = 7770, certificateSha256 = pin }.Valid);
+        }
+
+        [Test]
+        public void InstalledWorldRestrictsUdpDestination()
+        {
+            var entry = new OnlineEndpoint { apiUrl = "https://example.org:8443", gamePort = 7770, world = "test" };
+            Assert.IsTrue(entry.Accepts("EXAMPLE.org", 7770));
+            Assert.IsFalse(entry.Accepts("example.org", 7771));
+            Assert.IsFalse(entry.Accepts("example.org.invalid", 7770));
         }
 
         [Test]
