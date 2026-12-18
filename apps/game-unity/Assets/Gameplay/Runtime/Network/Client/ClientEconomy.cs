@@ -3,6 +3,7 @@ using System.Linq;
 using HuyenLo.Probes.Economy;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 namespace HuyenLo.Probes.Network
 {
@@ -37,7 +38,7 @@ namespace HuyenLo.Probes.Network
         internal byte runMode;
         internal bool colliders, ranges, detection, cycling;
         internal int hpPercent, mpPercent, scale = 100;
-        internal bool autoFood, hideMap, hideGuide, showRange;
+        internal bool autoFood, hideMap, hideGuide, showRange, priority, hideExits, showCounts;
         internal bool SuppliesEnabled => hpPercent != 0 || mpPercent != 0 || autoFood;
 
         // Only choose a category. Dedicated picks the item, validates the use
@@ -139,7 +140,8 @@ namespace HuyenLo.Probes.Network
                     if (snapshot.message is "Đã cập nhật" or "Đã trả nhiệm vụ") Speak(speechNpc, questSpeech);
                     questSpeech = null;
                 }
-                if (Open && window != BambooProbeInput.Shortcut.Settings) Render();
+                if (merchant) RefreshShop();
+                else if (Open && window != BambooProbeInput.Shortcut.Settings) Render();
                 if (state.request != 0 && !state.pending && !string.IsNullOrEmpty(state.message))
                     lastDecision = $"#{state.request}  {state.message}";
 #if HUYENLO_SMOKE
@@ -239,6 +241,19 @@ namespace HuyenLo.Probes.Network
             {
                 if (keys == null || bridge.hud.Inspecting) return Open;
                 if (!keys.eKey.isPressed || keys.eKey.wasPressedThisFrame) PickupHeld = false;
+                if (!Open && keys.tabKey.wasPressedThisFrame)
+                {
+                    CycleTarget(keys.shiftKey.isPressed ? -1 : 1);
+                    return true;
+                }
+                if (!Open && (keys.escapeKey.wasPressedThisFrame || keys.digit2Key.wasPressedThisFrame) &&
+                    (HasWorldPin || bridge.combat.HasPinnedTarget))
+                {
+                    ClearApproach();
+                    ClearWorldPin();
+                    bridge.combat.FocusMob(-1, false);
+                    return true;
+                }
                 if (Navigate(keys)) return true;
                 if (Open) return true;
                 if (keys.digit6Key.wasPressedThisFrame) Use(ItemCategory.HpPotion);
@@ -246,6 +261,13 @@ namespace HuyenLo.Probes.Network
                 if (!InArena && (keys.rKey.wasPressedThisFrame || keys.digit8Key.wasPressedThisFrame)) Use(ItemCategory.Food);
                 if ((keys.eKey.wasPressedThisFrame || keys.enterKey.wasPressedThisFrame || keys.numpadEnterKey.wasPressedThisFrame) && bridge.hud.Focused == 0)
                 {
+                    if (HasWorldPin)
+                    {
+                        var button = worldPin.GetComponent<Button>();
+                        if (button && button.interactable) button.onClick.Invoke();
+                        return true;
+                    }
+                    if (bridge.combat.HasPinnedTarget) return false;
                     if (pickupFocus.Id != null)
                     {
                         PickupHeld = keys.eKey.isPressed;

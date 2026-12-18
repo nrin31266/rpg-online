@@ -445,48 +445,9 @@ namespace HuyenLo.Probes.UI
             }
             if (keyboard == null || current == null || ConsumedGameplayInputThisFrame) return;
 
-            Vector2 direction = Vector2.zero;
-            if (keyboard.leftArrowKey.wasPressedThisFrame) direction = Vector2.left;
-            else if (keyboard.rightArrowKey.wasPressedThisFrame) direction = Vector2.right;
-            else if (keyboard.upArrowKey.wasPressedThisFrame) direction = Vector2.up;
-            else if (keyboard.downArrowKey.wasPressedThisFrame) direction = Vector2.down;
-            if (direction != Vector2.zero)
+            var next = MoveSelection(keyboard, root, current, ref heldNavigationDirection, ref repeatNavigationAt);
+            if (next != null)
             {
-                heldNavigationDirection = direction;
-                repeatNavigationAt = Time.unscaledTime + 0.28f;
-            }
-            else if (heldNavigationDirection != Vector2.zero)
-            {
-                bool held = heldNavigationDirection.x < 0f ? keyboard.leftArrowKey.isPressed :
-                    heldNavigationDirection.x > 0f ? keyboard.rightArrowKey.isPressed :
-                    heldNavigationDirection.y > 0f ? keyboard.upArrowKey.isPressed : keyboard.downArrowKey.isPressed;
-                if (!held) heldNavigationDirection = Vector2.zero;
-                else if (Time.unscaledTime >= repeatNavigationAt)
-                {
-                    direction = heldNavigationDirection;
-                    repeatNavigationAt = Time.unscaledTime + 0.09f;
-                }
-            }
-            if (direction != Vector2.zero)
-            {
-                if (direction.y != 0f && current.TryGetComponent<ScrollRect>(out var scroll) &&
-                    scroll.content != null && scroll.viewport != null &&
-                    scroll.content.rect.height > scroll.viewport.rect.height)
-                {
-                    float position = scroll.verticalNormalizedPosition;
-                    float nextPosition = Mathf.Clamp01(position + direction.y * 32f / (scroll.content.rect.height - scroll.viewport.rect.height));
-                    if (!Mathf.Approximately(position, nextPosition))
-                    {
-                        scroll.verticalNormalizedPosition = nextPosition;
-                        return;
-                    }
-                }
-                var next = FindMenuNeighbour(root, current, direction);
-                if (next == null) return;
-                SelectMenuControl(next);
-                if (direction.x != 0 && (current.name.StartsWith("Tab") || current.name.EndsWith("Tab") || current.name.StartsWith("Mode")) &&
-                    next.transform.parent == current.transform.parent && next is Button tab)
-                    tab.onClick.Invoke();
                 if ((TopModal is ArenaModalKind.Shop or ArenaModalKind.Inventory or ArenaModalKind.Enhance or ArenaModalKind.Storage) &&
                     next.TryGetComponent<ItemSlotView>(out var slot))
                     slot.button.onClick.Invoke();
@@ -654,6 +615,123 @@ namespace HuyenLo.Probes.UI
             return fallback;
         }
 
+        private static Selectable MoveSelection(Keyboard keyboard, Transform root, Selectable current,
+            ref Vector2 heldNavigationDirection, ref float repeatNavigationAt)
+        {
+            Vector2 direction = Vector2.zero;
+            if (keyboard.leftArrowKey.wasPressedThisFrame) direction = Vector2.left;
+            else if (keyboard.rightArrowKey.wasPressedThisFrame) direction = Vector2.right;
+            else if (keyboard.upArrowKey.wasPressedThisFrame) direction = Vector2.up;
+            else if (keyboard.downArrowKey.wasPressedThisFrame) direction = Vector2.down;
+            if (direction != Vector2.zero)
+            {
+                heldNavigationDirection = direction;
+                repeatNavigationAt = Time.unscaledTime + 0.28f;
+            }
+            else if (heldNavigationDirection != Vector2.zero)
+            {
+                bool held = heldNavigationDirection.x < 0f ? keyboard.leftArrowKey.isPressed :
+                    heldNavigationDirection.x > 0f ? keyboard.rightArrowKey.isPressed :
+                    heldNavigationDirection.y > 0f ? keyboard.upArrowKey.isPressed : keyboard.downArrowKey.isPressed;
+                if (!held) heldNavigationDirection = Vector2.zero;
+                else if (Time.unscaledTime >= repeatNavigationAt)
+                {
+                    direction = heldNavigationDirection;
+                    repeatNavigationAt = Time.unscaledTime + 0.09f;
+                }
+            }
+            if (direction != Vector2.zero)
+            {
+                if (direction.y != 0f && current.TryGetComponent<ScrollRect>(out var scroll) &&
+                    scroll.content != null && scroll.viewport != null &&
+                    scroll.content.rect.height > scroll.viewport.rect.height)
+                {
+                    float position = scroll.verticalNormalizedPosition;
+                    float nextPosition = Mathf.Clamp01(position + direction.y * 32f / (scroll.content.rect.height - scroll.viewport.rect.height));
+                    if (!Mathf.Approximately(position, nextPosition))
+                    {
+                        scroll.verticalNormalizedPosition = nextPosition;
+                        return null;
+                    }
+                }
+                var next = FindMenuNeighbour(root, current, direction);
+                if (next == null) return null;
+                SelectMenuControl(next);
+                if (direction.x != 0 && (current.name.StartsWith("Tab") || current.name.EndsWith("Tab") || current.name.StartsWith("Mode")) &&
+                    next.transform.parent == current.transform.parent && next is Button tab)
+                    tab.onClick.Invoke();
+                return next;
+            }
+            return null;
+        }
+
+        // The online canvas has no Offline router/session. Use the same navigation rules
+        // with the current top window as a hard boundary, including nested trade prompts.
+        public sealed class MenuCursor
+        {
+            Transform lastRoot;
+            Vector2 held;
+            float repeatAt;
+            Image frame;
+            GameObject previous;
+
+            public void Clear()
+            {
+                if (frame) frame.enabled = false;
+                held = Vector2.zero;
+                lastRoot = null;
+            }
+
+            public void Handle(Keyboard keyboard, Transform root, ArenaUiTheme theme, ArenaShopWindow shop = null,
+                ArenaInventoryWindow inventory = null)
+            {
+                var events = EventSystem.current;
+                if (!events || !root || !root.gameObject.activeInHierarchy) { Clear(); return; }
+                events.sendNavigationEvents = false;
+                if (lastRoot != root) { held = Vector2.zero; lastRoot = root; }
+                var selected = events.currentSelectedGameObject;
+                var current = selected && selected.transform.IsChildOf(root) ? selected.GetComponent<Selectable>() : null;
+                if (!current || !current.IsActive() || !current.IsInteractable() || current is Scrollbar)
+                {
+                    current = null;
+                    foreach (var item in root.GetComponentsInChildren<Selectable>())
+                    {
+                        if (!item.IsActive() || !item.IsInteractable() || item is Scrollbar) continue;
+                        if (!current) current = item;
+                        if (item is Button && !item.name.StartsWith("Close") && !item.name.StartsWith("Đóng")) { current = item; break; }
+                    }
+                    if (!current) { Clear(); return; }
+                    SelectMenuControl(current);
+                    RevealSelection(current);
+                }
+                if (keyboard != null && !(current is TMP_InputField text && text.isFocused))
+                {
+                    var next = MoveSelection(keyboard, root, current, ref held, ref repeatAt);
+                    if (next)
+                    {
+                        if (next.TryGetComponent<ItemSlotView>(out var slot)) slot.button.onClick.Invoke();
+                        else if (inventory && next is Button row &&
+                            (row.name.StartsWith("ActiveSkill_") || row.name.StartsWith("PassiveSkill_")))
+                            row.onClick.Invoke();
+                        RevealSelection(events.currentSelectedGameObject ?
+                            events.currentSelectedGameObject.GetComponent<Selectable>() : next);
+                    }
+                    else if (keyboard.digit1Key.wasPressedThisFrame || keyboard.enterKey.wasPressedThisFrame ||
+                             keyboard.numpadEnterKey.wasPressedThisFrame)
+                    {
+                        if (current is TMP_InputField field) field.ActivateInputField();
+                        else if (inventory && current.name.StartsWith("ActiveSkill_")) inventory.ConfirmActiveSkill();
+                        else if (inventory && current.TryGetComponent<ItemSlotView>(out var cell)) inventory.ConfirmFromSlot(cell);
+                        else if (shop && current.TryGetComponent<ItemSlotView>(out var item)) shop.OpenItemActions(item);
+                        else ExecuteEvents.Execute(current.gameObject, new BaseEventData(events), ExecuteEvents.submitHandler);
+                    }
+                }
+                selected = events.currentSelectedGameObject;
+                DrawNavigationFrame(selected && selected.activeInHierarchy && selected.transform.IsChildOf(root) ? selected : null,
+                    theme, ref frame, ref previous);
+            }
+        }
+
         private static void SelectMenuControl(Selectable control)
         {
             if (control is TMP_InputField field) field.shouldActivateOnSelect = false;
@@ -731,9 +809,13 @@ namespace HuyenLo.Probes.UI
             "WithdrawTab" or "DepositTab" or
             "ModeSrc" or "ModeDst";
 
-        private void UpdateNavigationFrame()
+        private void UpdateNavigationFrame() =>
+            DrawNavigationFrame(HasBlockingModal ? EventSystem.current?.currentSelectedGameObject : null,
+                theme, ref navigationFrame, ref navigationSelection);
+
+        private static void DrawNavigationFrame(GameObject selected, ArenaUiTheme theme,
+            ref Image navigationFrame, ref GameObject navigationSelection)
         {
-            var selected = HasBlockingModal ? EventSystem.current?.currentSelectedGameObject : null;
             if (selected != null && IsTabControl(selected))
             {
                 navigationSelection = selected;

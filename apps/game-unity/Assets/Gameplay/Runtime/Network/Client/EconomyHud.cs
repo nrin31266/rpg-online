@@ -161,6 +161,7 @@ namespace HuyenLo.Probes.Network
 
             void SelectTab(int value)
             {
+                if (value == 3) { OpenMerchant(shop); return; }
                 tab = value;
                 page = 0;
                 selectIndex = 0;
@@ -178,6 +179,7 @@ namespace HuyenLo.Probes.Network
 
             void Render()
             {
+                if (inventory) { RefreshInventory(); return; }
                 if (dialogue) return;
                 if (bagPanel) bagPanel.gameObject.SetActive(window == BambooProbeInput.Shortcut.Gear);
                 if (frame)
@@ -188,6 +190,7 @@ namespace HuyenLo.Probes.Network
                 if (window == BambooProbeInput.Shortcut.Gear) { RenderBag(); return; }
                 frame = CreateSlicedImage("Window", overlay, Zone.theme.panel).rectTransform;
                 frame.sizeDelta = new Vector2(760, 454);
+                bridge.hud.FitPanel(frame);
                 if (journal) { RenderJournal(); return; }
                 RenderWindow();
             }
@@ -236,6 +239,27 @@ namespace HuyenLo.Probes.Network
                 paging = Label(bagPanel, "", -62, -166, 140, 38, 14, TextLight);
             }
 
+            PlayerProfileSnapshot CurrentProfile()
+            {
+                var status = bridge.combat.Status;
+                var inspect = new InspectResult {
+                    player = owner, chosenLevel = quest.chosenLevel, str = quest.str, vit = quest.vit, intel = quest.intl,
+                    agi = quest.agi, mp = status.mp, equipped = Items.Where(i => i.location == 2)
+                        .Select(i => new VisibleEquipment { slot = i.slot, templateId = i.templateId,
+                            enhancement = i.enhancement, rarity = i.rarity }).ToArray()
+                };
+                inspect.player.hp = status.hp;
+                var profile = PlayerProfile.Read(inspect, Zone.catalog);
+                var gear = Items.Where(i => i.location == 2).ToArray();
+                profile.getEquipped = slot =>
+                {
+                    foreach (var entry in gear)
+                        if (entry.slot == (int)slot) return entry.Instance();
+                    return null;
+                };
+                return profile;
+            }
+
             void RenderBag()
             {
                 if (!bagPanel) BuildBag();
@@ -251,10 +275,7 @@ namespace HuyenLo.Probes.Network
                 rest.interactable = !state.pending;
                 sort.gameObject.SetActive(tab == 0);
                 sort.interactable = !state.pending;
-                var rows = tab == 3
-                    ? ShopRules.GetBuyCatalog((NpcId)shop, Zone.catalog, owner.playerClass)
-                        .Select(d => new InventoryEntry { templateId = d.id, quantity = 1 }).ToArray()
-                    : Items.Where(i => i.location == tab).OrderBy(i => i.slot).ToArray();
+                var rows = Items.Where(i => i.location == tab).OrderBy(i => i.slot).ToArray();
                 int pages = Math.Max(1, (rows.Length + PageSize - 1) / PageSize);
                 bool sorted = sortRequest != 0 && state.request == sortRequest && !state.pending;
                 if (sorted || state.request > sortRequest) sortRequest = 0;
@@ -277,21 +298,12 @@ namespace HuyenLo.Probes.Network
                     if (index >= rows.Length) { cell.BindEmpty(); continue; }
                     var entry = rows[index];
                     var def = Zone.catalog.Get(entry.templateId);
-                    if (tab == 3) cell.BindCatalogEntry(Zone.theme, def, index == selected);
-                    else cell.BindInstance(Zone.theme, entry.Instance(), def, index == selected);
+                    cell.BindInstance(Zone.theme, entry.Instance(), def, index == selected);
                 }
                 previous.interactable = page > 0;
                 next.interactable = page + 1 < pages;
                 paging.text = $"{page+1} / {pages}    ·    {rows.Length} ô";
-                var status = bridge.combat.Status;
-                var inspect = new InspectResult {
-                    player = owner, chosenLevel = quest.chosenLevel, str = quest.str, vit = quest.vit, intel = quest.intl,
-                    agi = quest.agi, mp = status.mp, equipped = Items.Where(i => i.location == 2)
-                        .Select(i => new VisibleEquipment { slot = i.slot, templateId = i.templateId,
-                            enhancement = i.enhancement, rarity = i.rarity }).ToArray()
-                };
-                inspect.player.hp = status.hp;
-                profileCard.Bind(PlayerProfile.Read(inspect, Zone.catalog), Zone.theme, Zone.catalog, Zone.avatar,
+                profileCard.Bind(CurrentProfile(), Zone.theme, Zone.catalog, Zone.avatar,
                     tab == 2 && selected >= 0 ? (EquipmentSlot)rows[selected].slot : null, Time.unscaledTime);
                 if (details)
                 {
@@ -324,7 +336,7 @@ namespace HuyenLo.Probes.Network
                         tab == 2, owner.level, owner.playerClass);
                 }
                 else Label(frame, d.description, 167, 46, 344, 85, 13, TextLight);
-                int max = tab == 3 ? (d.stackable ? 99 : 1) : item.quantity;
+                int max = item.quantity;
                 quantity = Mathf.Clamp(quantity, 1, max);
                 if (max > 1)
                 {
@@ -345,7 +357,6 @@ namespace HuyenLo.Probes.Network
                             source = 0;
                         }).interactable = !state.pending;
                 }
-                if (tab == 3) { Act($"Mua · {d.buyPrice * quantity} V", EconomyOp.Buy, 0); return; }
                 if (tab == 2) { Act("Tháo", EconomyOp.Unequip, 0); return; }
                 if (tab == 1) { Act("Rút kho", EconomyOp.Withdraw, 0); return; }
                 if (d.category == ItemCategory.SkillManual)
@@ -416,6 +427,7 @@ namespace HuyenLo.Probes.Network
 #endif
                 if (drops.Remove(item.id, out var old))
                 {
+                    if (worldPin == old.root) ClearWorldPin();
                     if (approachTarget == old.root) ClearApproach();
                     if (item.picker == 0) UnityEngine.Object.Destroy(old.root.gameObject);
                     else
@@ -492,7 +504,7 @@ namespace HuyenLo.Probes.Network
                 if (bridge.sharedHud)
                 {
                     var root = bridge.sharedHud.gameObject;
-                    bool visible = !Open && !Editing && !modal && !bridge.hud.Inspecting;
+                    bool visible = !Open && !Editing && !modal && !showDeath && !bridge.hud.Inspecting;
                     if (root.activeSelf != visible) root.SetActive(visible);
                 }
                 bool inBag = Open && bagPanel && bagPanel.gameObject.activeSelf;
@@ -540,7 +552,7 @@ namespace HuyenLo.Probes.Network
                 var next = new OnlinePickupFocus();
                 bool canFocus = !Open && !modal && !Editing && !showDeath && !bridge.hud.Inspecting &&
                     !(chat && chat.gameObject.activeSelf) && bridge.hud.Focused == 0 &&
-                    !bridge.combat.HasPinnedTarget && NearbyNpc() < 0;
+                    !bridge.combat.HasTarget && !HasWorldPin && NearbyNpc() < 0;
                 foreach (var view in drops.Values)
                 {
                     if (canFocus) next.Consider(view.item, bridge.prediction.Position, utc);

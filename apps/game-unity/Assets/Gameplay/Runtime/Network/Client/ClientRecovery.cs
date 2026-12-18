@@ -188,50 +188,51 @@ namespace HuyenLo.Probes.Network
         sealed partial class EconomyHud
         {
             DeathOptions death;
-            Button showDeath;
-            bool waitingRevive;
+            UI.ArenaDeathModalWindow showDeath;
+            bool waitingRevive, observing;
 
             internal void Defeated(DeathOptions state)
             {
+                if (InArena) return;
                 death = state;
                 waitingRevive = false;
-                if (InArena) return;
+                ClearDialog();
+                CloseChat();
+                CloseWindow();
+                bridge.combat.StopHunt();
+                bridge.hud.Focus(0);
                 if (!showDeath)
                 {
-                    showDeath = Btn(canvas, "Hồi sinh [R]", 0, 72, 168, ShowChoices);
-                    var rect = (RectTransform)showDeath.transform;
-                    rect.anchorMin = rect.anchorMax = new Vector2(.5f, 0);
+                    var root = CreateRect("Death", canvas);
+                    Stretch(root);
+                    root.gameObject.AddComponent<Image>().color = Color.clear;
+                    showDeath = root.gameObject.AddComponent<UI.ArenaDeathModalWindow>();
                 }
-                ShowChoices();
+                showDeath.transform.SetAsLastSibling();
+                observing = false;
+                showDeath.OpenOnline(Zone.theme, death.scrolls, () => RequestRevive(true),
+                    () => RequestRevive(false), () => Observe(true), () => Observe(false));
+                Toast(!string.IsNullOrEmpty(death.notice) ? death.notice :
+                    "Dùng 1 Hồi Sinh Phù tại chỗ hoặc về thôn miễn phí.");
 #if HUYENLO_SMOKE
                 Debug.Log($"DEAD seq={death.deathSeq} scrolls={death.scrolls}");
 #endif
             }
 
-            void ShowChoices()
-            {
-                ClearDialog();
-                showDeath.gameObject.SetActive(false);
-                var box = Dialog("Bạn đã kiệt sức",
-                    $"Hồi Sinh Phù   ×{death.scrolls}    ·    Tại chỗ hồi 50% HP và MP\nVề Vân Khê Thôn hồi đầy HP và MP miễn phí\nĐược bảo hộ 2 giây sau khi hồi sinh\n{death.notice}",
-                    "Dùng phù [1]", () => RequestRevive(true), "Về thôn [2]", () => RequestRevive(false));
-                terms.rectTransform.anchoredPosition = Vector2.up * 21;
-                Btn(box, "Quan sát [Esc]", 0, -49, 180, Observe);
-            }
-
-            void Observe()
+            void Observe(bool active)
             {
                 if (waitingRevive) return;
-                ClearDialog();
-                showDeath.gameObject.SetActive(true);
+                observing = active;
+                showDeath.SetObserving(active);
+                cursor.Clear();
             }
 
             internal void RequestRevive(bool scroll)
             {
                 if (!showDeath || waitingRevive) return;
-                if (scroll && death.scrolls <= 0) { terms.text = "Bạn không có Hồi Sinh Phù. Có thể về thôn miễn phí."; return; }
+                if (scroll && death.scrolls <= 0) { Toast("Bạn không có Hồi Sinh Phù. Có thể về thôn miễn phí."); return; }
                 waitingRevive = true;
-                terms.text = "Đang xác nhận hồi sinh…";
+                Toast("Đang xác nhận hồi sinh…");
                 bridge.network.ClientManager.Broadcast(new DeathReviveIntent {
                     epoch = bridge.epoch, deathSeq = death.deathSeq, scroll = scroll
                 });
@@ -242,10 +243,9 @@ namespace HuyenLo.Probes.Network
                 if (!showDeath) return false;
                 if (keys != null && !waitingRevive)
                 {
-                    if (!modal && keys.rKey.wasPressedThisFrame) ShowChoices();
-                    else if (modal && keys.escapeKey.wasPressedThisFrame) Observe();
-                    else if (modal && keys.digit1Key.wasPressedThisFrame) RequestRevive(true);
-                    else if (modal && keys.digit2Key.wasPressedThisFrame) RequestRevive(false);
+                    if (observing && keys.rKey.wasPressedThisFrame) Observe(false);
+                    else if (!observing && (keys.escapeKey.wasPressedThisFrame || keys.digit2Key.wasPressedThisFrame)) Observe(true);
+                    else cursor.Handle(keys, showDeath.transform, Zone.theme);
                 }
                 return true;
             }
@@ -254,6 +254,8 @@ namespace HuyenLo.Probes.Network
             {
                 if (!showDeath) return;
                 ClearDialog();
+                cursor.Clear();
+                showDeath.gameObject.SetActive(false);
                 Destroy(showDeath.gameObject);
                 showDeath = null;
                 waitingRevive = false;

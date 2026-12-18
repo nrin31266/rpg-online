@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using HuyenLo.Probes.Economy;
 using HuyenLo.Probes.Online;
+using HuyenLo.Probes.Simulation;
 using UnityEngine;
 
 namespace HuyenLo.Probes.Presentation
@@ -237,6 +238,61 @@ namespace HuyenLo.Probes.Presentation
             ObserveFootsteps(water, (actor.Grounded || water) && Mathf.Abs(actor.Velocity.x) > .35f, elapsed);
         }
 
+        ArenaMockZoneManager zones;
+        Coroutine fade;
+        string ambienceName;
+        float ambienceGain = 1;
+        float AmbientLevel => (syncAudioListener ? 1 : masterVolume) * ambientVolume * ambienceGain;
+
+        void ZoneChanged(string id, string _) => SetZone(id);
+
+        // Online disables the polling presenter, but retains this camera and its audio across zones.
+        public void SetZone(string id)
+        {
+#if !UNITY_SERVER
+            if (OnlineConfig.IsDedicatedServerBuild) return;
+            string name = id switch
+            {
+                ArenaMockZoneManager.VanKheZoneId => "VanKhe",
+                ArenaMockZoneManager.ThanhTrucVienZoneId => "ThanhTruc",
+                _ => null
+            };
+            if (ambienceName == name) return;
+            ambienceName = name;
+            if (fade != null) StopCoroutine(fade);
+            if (!ambientSource)
+            {
+                ambientSource = gameObject.AddComponent<AudioSource>();
+                ambientSource.playOnAwake = false;
+            }
+            fade = StartCoroutine(Transition(name));
+#endif
+        }
+
+        System.Collections.IEnumerator Transition(string name)
+        {
+            while (ambientSource.clip && ambienceGain > 0)
+            {
+                ambienceGain = Mathf.MoveTowards(ambienceGain, 0, Time.unscaledDeltaTime * 3);
+                ambientSource.volume = AmbientLevel;
+                yield return null;
+            }
+            ambientSource.Stop();
+            ambienceGain = 0;
+            ambientSource.clip = name == null ? null : Resources.Load<AudioClip>("HuyenLoSfx/" + name);
+            if (!ambientSource.clip) yield break;
+            ambientSource.loop = true;
+            ambientSource.volume = 0;
+            ambientSource.Play();
+            while (ambienceGain < 1)
+            {
+                ambienceGain = Mathf.MoveTowards(ambienceGain, 1, Time.unscaledDeltaTime);
+                ambientSource.volume = AmbientLevel;
+                yield return null;
+            }
+            fade = null;
+        }
+
         public void ResetSteps() => footstepTimer = 0;
 
         public void ClearHistory()
@@ -371,6 +427,12 @@ namespace HuyenLo.Probes.Presentation
         private void OnEnable()
         {
             ResolveReferencesIfNeeded();
+            zones = GetComponent<ArenaMockZoneManager>();
+            if (zones)
+            {
+                zones.OnZoneChanged += ZoneChanged;
+                SetZone(zones.CurrentZoneId);
+            }
             SubscribeEconomy();
             CaptureSnapshots();
             ApplyVolumes();
@@ -378,6 +440,11 @@ namespace HuyenLo.Probes.Presentation
 
         private void OnDisable()
         {
+            if (zones) zones.OnZoneChanged -= ZoneChanged;
+            if (fade != null) StopCoroutine(fade);
+            fade = null;
+            if (ambienceName != null && ambientSource) { ambientSource.Stop(); ambientSource.clip = null; }
+            ambienceName = null;
             UnsubscribeEconomy();
         }
 
@@ -637,7 +704,7 @@ namespace HuyenLo.Probes.Presentation
             if (bgmSource != null)
                 bgmSource.volume = masterVolume * bgmVolume;
             if (ambientSource != null)
-                ambientSource.volume = masterVolume * ambientVolume;
+                ambientSource.volume = AmbientLevel;
             if (sfxSource != null)
                 sfxSource.volume = EffectsVolume;
             if (footstepSource != null)

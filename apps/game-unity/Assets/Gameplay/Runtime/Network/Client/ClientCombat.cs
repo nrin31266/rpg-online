@@ -218,6 +218,9 @@ namespace HuyenLo.Probes.Network
                 else if ((uint)s.slot >= samples.Length || s.life != samples[s.slot].life) return;
                 if (s.amount > 0)
                 {
+                    if (s.player == owner) rig.NetworkHit(Time.unscaledTime);
+                    else if (s.player != 0 && bridge.peers.TryGetValue(s.player, out var victim))
+                        victim.rig.NetworkHit(Time.unscaledTime);
                     if (s.player == owner) bridge.cues.PlayCue(ArenaAudioCue.PlayerHurt);
                     else if (s.fromOwner) bridge.cues.PlayCue(ArenaAudioCue.HitImpact);
                 }

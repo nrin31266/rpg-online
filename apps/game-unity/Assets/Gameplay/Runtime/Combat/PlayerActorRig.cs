@@ -322,11 +322,22 @@ namespace HuyenLo.Probes
             PresentLocomotion(now, mob.facing, moving, dead, deathAge, hitAge, tint: tint);
         }
 
+        float networkHitAt = float.NegativeInfinity;
+
+        public void NetworkHit(float now) => networkHitAt = now;
+
         public void PresentNetwork(float now, int facing, bool moving, bool dead, float deathAge, bool airborne, float velY)
         {
-            if (dead) StopSkill();
-            if (skillPlaying && TrySampleSkill(now, transform.position, moving, Color.white)) return;
-            PresentLocomotion(now, facing, moving, dead, deathAge, 99, airborne, velY);
+            if (dead)
+            {
+                StopSkill();
+                networkHitAt = float.NegativeInfinity;
+            }
+            float hitAge = now - networkHitAt;
+            var tint = Color.Lerp(new Color(1f, .56f, .52f), Color.white, hitAge / .11f);
+            // Keep an active skill's release and projectile, flash even during its wind-up.
+            if (skillPlaying && TrySampleSkill(now, transform.position, moving, tint)) return;
+            PresentLocomotion(now, facing, moving, dead, deathAge, hitAge, airborne, velY, tint);
         }
 
         private bool TrySampleSkill(float now, Vector2 currentPos, bool moving, Color tint)

@@ -22,7 +22,7 @@ namespace HuyenLo.Probes.Network
             readonly TMP_Text[] labels = new TMP_Text[7];
             readonly RectTransform[] hazards = new RectTransform[3];
             static readonly string[] Patterns = { "Đòn thường", "Nham Trảo", "Địa Chấn", "Nham Thạch Rơi" };
-            TMP_Text vitals, focus, warning, hunt, priorityText, speciesText, count;
+            TMP_Text vitals, focus, warning, hunt, count;
             RectTransform controls, hpBar, hpFill;
             Image marker;
             bool pinned;
@@ -30,7 +30,7 @@ namespace HuyenLo.Probes.Network
             int species = -1, skill, selected = -1, selectedLife;
             BambooProbeInput.AttackMode autoMode;
             float approachUntil;
-            bool hunting, priority, showCount, countDirty = true;
+            bool hunting, countDirty = true;
             float locked, nextHunt, warnUntil, hintUntil;
             string hint;
 
@@ -68,6 +68,20 @@ namespace HuyenLo.Probes.Network
             internal string DeveloperInfo => $"Mục tiêu {(hunting ? self.focus : selected)}  ·  Chiêu {skill}  ·  Hồi {(Learned(skill) ? Mathf.Max(0f, ready[skill] - Time.unscaledTime) : 0):0.00}s";
             internal bool HasPinnedTarget => pinned && !hunting && selected >= 0 && HasTarget;
             internal bool HasTarget => marker && marker.gameObject.activeSelf;
+            internal void FocusMob(int index, bool locked)
+            {
+                if (!hunting && (selected != index || pinned != locked)) Select(index, locked);
+            }
+
+            internal void NearbyFocus(bool enabled)
+            {
+                if (hunting || pinned || Arena || autoMode != BambooProbeInput.AttackMode.Manual) return;
+                if (enabled && selected >= 0 && samples[selected].life == selectedLife && samples[selected].hp > 0 &&
+                    (samples[selected].position - bridge.prediction.Position).sqrMagnitude <= 36) return;
+                int index = enabled ? Nearest(bridge.prediction.Position, 6f) : -1;
+                if (selected != index) Select(index);
+            }
+
             internal int SelectedSkill => skill;
             internal void ChooseSkill(int index)
             {
@@ -83,13 +97,31 @@ namespace HuyenLo.Probes.Network
                     i => (samples[i].position, samples[i].hp > 0, definitions[i].boss, (samples[i].effects & 2) != 0));
             }
 
-            internal void ToggleHunt() => Toggle(!hunting);
+            internal void StartHunt(string id)
+            {
+                species = id == null ? -1 : Array.FindIndex(zone.species, d => d.id == id);
+                if (id != null && species < 0) return;
+                Toggle(true);
+            }
             internal void CastSlot(int slot)
             {
                 if (NoCombat || bridge.economy.Open || bridge.hud.Inspecting) return;
                 int first = Learned(0) ? 0 : Learned(1) ? 1 : 4;
                 if (slot > 0 && first == 0) return;
-                if (slot < 0) Manual(skill);
+                if (slot == -2)
+                {
+                    if (Arena) return;
+                    hunting = false;
+                    autoMode = autoMode switch
+                    {
+                        BambooProbeInput.AttackMode.Manual => BambooProbeInput.AttackMode.Approach,
+                        BambooProbeInput.AttackMode.Approach => BambooProbeInput.AttackMode.Stationary,
+                        _ => BambooProbeInput.AttackMode.Manual
+                    };
+                    approachUntil = Time.unscaledTime + 3;
+                }
+                else if (slot < 0 && autoMode != BambooProbeInput.AttackMode.Manual) Toggle(false);
+                else if (slot < 0) Manual(skill);
                 else ChooseSkill(first + slot);
             }
 
@@ -139,13 +171,9 @@ namespace HuyenLo.Probes.Network
                     labels[i] = actions[i].GetComponentInChildren<TMP_Text>();
                     actions[i].gameObject.SetActive(false);
                 }
-                CanHunt = !Arena && zone.species.Any(d => !d.boss && !d.dummy);
+                CanHunt = !Arena && definitions.Any(d => !d.boss && !d.dummy);
                 if (!CanHunt) return;
-                if (!bridge.sharedHud) hunt = ButtonText("Tự săn [G]", 85, 146, ToggleHunt);
-                // Leave space for consumables and the skill bar even at 115% UI scale.
-                speciesText = ButtonText("Mọi loài", 236, 142, CycleSpecies);
-                priorityText = ButtonText("Bỏ qua Linh Biến", 390, 152, TogglePriority);
-                ButtonText("Số quái", 521, 96, () => showCount = !showCount);
+                if (!bridge.sharedHud) hunt = ButtonText("Tự săn [G]", 85, 146, () => bridge.economy.ToggleHuntMenu());
             }
 
             bool Learned(int i) => (uint)i < 7 && (self.skills & (1 << i)) != 0;
@@ -174,19 +202,6 @@ namespace HuyenLo.Probes.Network
                 autoMode = BambooProbeInput.AttackMode.Manual;
                 hunting = value && CanHunt && self.hp > 0;
                 if (hunt) hunt.text = hunting ? "Dừng [G]" : "Tự săn [G]";
-            }
-
-            void CycleSpecies()
-            {
-                do { species = species + 1 >= zone.species.Length ? -1 : species + 1; }
-                while (species >= 0 && (zone.species[species].boss || zone.species[species].dummy));
-                speciesText.text = species < 0 ? "Mọi loài" : zone.species[species].displayName;
-            }
-
-            void TogglePriority()
-            {
-                priority = !priority;
-                priorityText.text = priority ? "Ưu tiên Linh Biến" : "Bỏ qua Linh Biến";
             }
 
             int Nearest(Vector2 from, float limit)
@@ -237,13 +252,12 @@ namespace HuyenLo.Probes.Network
             {
                 if (self.hp <= 0 || bridge.hud.Inspecting || NoCombat) return;
                 float now = Time.unscaledTime;
-                bool moving = input.horizontal != 0 || input.jump || input.pressed || input.drop ||
+                bool moving = input.horizontal != 0 || input.jump || input.pressed || input.down ||
                     (keys != null && BambooProbeInput.HorizontalPressed(bridge.move));
                 if (moving && (hunting || autoMode != BambooProbeInput.AttackMode.Manual)) Toggle(false);
                 if (now < locked) input = default;
-                if (keys != null)
+                if (keys != null && !bridge.economy.HasWorldPin && bridge.hud.Focused == 0)
                 {
-                    if (!moving && (keys.shiftKey.isPressed && keys.hKey.wasPressedThisFrame || keys.gKey.wasPressedThisFrame)) Toggle(!hunting);
                     if (!Arena && !hunting && !moving && keys.tKey.wasPressedThisFrame)
                     {
                         var mode = keys.shiftKey.isPressed ? BambooProbeInput.AttackMode.Stationary : BambooProbeInput.AttackMode.Approach;
@@ -260,6 +274,11 @@ namespace HuyenLo.Probes.Network
                     if (first != 0 && keys.digit2Key.wasPressedThisFrame) Manual(first + 1);
                     bool execute = (keys.eKey.isPressed && !bridge.economy.PickupHeld) ||
                         keys.enterKey.wasPressedThisFrame || keys.numpadEnterKey.wasPressedThisFrame;
+                    if (autoMode != BambooProbeInput.AttackMode.Manual && execute)
+                    {
+                        Toggle(false);
+                        return;
+                    }
                     if (autoMode != BambooProbeInput.AttackMode.Manual && now >= locked)
                     {
                         if (bridge.hud.Focused != 0 || !Learned(skill) || !zone.avatar.HasWeapon || self.mp < Combat.Skills[skill].mp)
@@ -306,7 +325,10 @@ namespace HuyenLo.Probes.Network
                     (!EventSystem.current || !EventSystem.current.IsPointerOverGameObject()))
                 {
                     Vector2 point = bridge.view.ScreenToWorldPoint(mouse.position.ReadValue());
-                    Select(Nearest(point - Vector2.up * .65f, 1.1f), explicitTarget: true);
+                    bridge.economy.ClearWorldPin();
+                    bridge.hud.Focus(0);
+                    int clicked = Nearest(point - Vector2.up * .65f, 1.1f);
+                    Select(clicked, explicitTarget: clicked != selected || !pinned);
                 }
                 if (!hunting || now < nextHunt || !Learned(skill) || now < ready[skill] ||
                     !bridge.prediction.CanStepHunt) return;
@@ -314,7 +336,7 @@ namespace HuyenLo.Probes.Network
                 if (self.mp < Combat.Skills[skill].mp) { Toggle(false); Hint("Không đủ MP"); return; }
                 nextHunt = now + .25f;
                 bridge.network.ClientManager.Broadcast(new AutoHuntStepIntent {
-                    epoch = bridge.epoch, skill = skill, priority = priority, species = species });
+                    epoch = bridge.epoch, skill = skill, priority = bridge.preferences.priority, species = species });
             }
 
             internal void Warn(BossPatternEvent ev)
@@ -348,11 +370,15 @@ namespace HuyenLo.Probes.Network
                     item.label.rectTransform.anchoredPosition = Screen(item.origin + Vector2.up * (1 + age));
                     item.label.alpha = Mathf.Clamp01(3 - 3.6f * age);
                 }
-                if (selected >= 0 && (samples[selected].life != selectedLife || samples[selected].hp <= 0)) selected = -1;
+                if (selected >= 0 && (samples[selected].life != selectedLife || samples[selected].hp <= 0 ||
+                    (samples[selected].position - bridge.prediction.Position).sqrMagnitude > 225))
+                    Select(-1);
                 int target = hunting ? self.focus : selected;
                 bool focused = self.epoch != 0 && target >= 0 && target < samples.Length && samples[target].hp > 0;
+                focused &= bridge.hud.Focused == 0 && !bridge.economy.HasWorldPin;
                 marker.gameObject.SetActive(focused);
-                hpBar.gameObject.SetActive(focused);
+                focus.gameObject.SetActive(!bridge.sharedHud);
+                hpBar.gameObject.SetActive(focused && !bridge.sharedHud);
                 if (!focused) focus.text = !Arena && self.epoch != 0 && self.hp == 0 ? "Đã gục ngã" : "";
                 if (focused)
                 {
@@ -370,11 +396,21 @@ namespace HuyenLo.Probes.Network
                         ((m.effects & 4) != 0 ? " Chậm" : "") + ((m.effects & 8) != 0 ? " Cuồng Mạch" : "");
                     int max = m.maxHp;
                     hpFill.localScale = new Vector3(Mathf.Clamp01((float)m.hp / Mathf.Max(1, max)), 1, 1);
-                    focus.text = $"{d.displayName}{(m.linh ? " Linh Biến" : "")}   HP {m.hp}/{max}{status}";
+                    if (bridge.sharedHud)
+                    {
+                        var name = $"{d.displayName} · Lv.{zone.mobs[target].level}" + (m.linh ? " · Linh Biến" : "");
+                        bridge.sharedHud.PresentOnlineFocus(zone.theme, name, showPin ? "Khóa" : "Tự chọn",
+                            status.Trim(), showPin, m.hp, max, m.effects);
+                    }
+                    else focus.text = $"{d.displayName}{(m.linh ? " Linh Biến" : "")}   HP {m.hp}/{max}{status}";
                 }
                 if (bridge.sharedHud && self.epoch != 0)
                     bridge.sharedHud.PresentSkills(zone.theme, bridge.economy.ClassId, zone.avatar.HasWeapon,
                         self.skills, self.mp, skill, ready, now, hunting);
+                if (bridge.sharedHud)
+                    bridge.sharedHud.PresentOnlineAuto(autoMode, hunting,
+                        (uint)species < zone.species.Length ? zone.species[species].displayName : null,
+                        focused && samples[target].linh);
                 if (NoCombat) return;
                 if (!bridge.sharedHud)
                 for (int i = 0; i < labels.Length; i++)
@@ -384,7 +420,8 @@ namespace HuyenLo.Probes.Network
                     labels[i].text = wait > 0 ? $"{wait:F1}s" : i == 0 ? "Đánh [E]" : $"[{(i - 1) % 3 + 1}] {Combat.Skills[i].mp} MP";
                     actions[i].interactable = (!Arena || bridge.economy.CanFight) && self.hp > 0 && wait <= 0;
                 }
-                count.gameObject.SetActive(showCount);
+                bool showCount = bridge.preferences.showCounts;
+                count.gameObject.SetActive(showCount && !bridge.sharedHud);
                 if (showCount && countDirty)
                 {
                     int ordinary = 0, rare = 0, bosses = 0;
@@ -402,6 +439,7 @@ namespace HuyenLo.Probes.Network
                     count.text = $"Quái {ordinary} (Linh Biến {rare})\nNPC {zone.npcs.Length}   Thủ lĩnh {bosses}";
                     countDirty = false;
                 }
+                if (bridge.sharedHud) bridge.sharedHud.PresentMapCount(showCount ? count.text : null);
                 foreach (var h in hazards) h.gameObject.SetActive(false);
                 warning.text = now < hintUntil ? hint :
                     autoMode == BambooProbeInput.AttackMode.Approach ? "Tự đánh [T]" :
@@ -425,10 +463,10 @@ namespace HuyenLo.Probes.Network
                 var args = command.Split(':');
                 if (args[0] == "auto")
                 {
-                    if (priority != (args[1] == "1") && priorityText) TogglePriority();
+                    bridge.preferences.priority = args[1] == "1";
                     skill = int.Parse(args[2]);
                     species = int.Parse(args[3]);
-                    if (speciesText && species >= 0) speciesText.text = zone.species[species].displayName;
+
                     Toggle(true);
                 }
                 if (args[0] == "stop") Toggle(false);

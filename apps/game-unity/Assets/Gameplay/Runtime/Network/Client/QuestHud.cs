@@ -6,6 +6,7 @@ using HuyenLo.Probes.Simulation;
 using HuyenLo.Probes.UI;
 using TMPro;
 using UnityEngine;
+using System.Collections.Generic;
 using UnityEngine.UI;
 using static HuyenLo.Probes.UI.ArenaUiStyle;
 
@@ -88,10 +89,32 @@ namespace HuyenLo.Probes.Network
                     }
             }
 
+            readonly List<(ArenaWorldHudOverlay.ArrowIndicator arrow, Vector2 point, bool left, string label)> exits = new();
+
+            void CreateExits()
+            {
+                if (InArena) return;
+                foreach (var exit in Zone.exits)
+                {
+                    if (string.IsNullOrEmpty(exit.destination)) continue;
+                    bool left = exit.feet.x < (Zone.bounds ? Zone.bounds.bounds.center.x : Zone.entry.x);
+                    var point = exit.feet + new Vector2(left ? .55f : -.55f, 1.15f);
+                    var arrow = ArenaWorldHudOverlay.CreateArrowIndicator(left ? "LeftExitArrow" : "RightExitArrow",
+                        canvas, Zone.theme, left ? Zone.theme.arrowLeft : Zone.theme.arrowRight, new Vector2(22, 20), "");
+                    arrow.label.raycastTarget = false;
+                    arrow.label.rectTransform.sizeDelta = new Vector2(150, 18);
+                    exits.Add((arrow, point, left, ArenaStartMenuWindow.ResolveZoneDisplayName(exit.destination)));
+                }
+            }
+
             void DrawGuide()
             {
+                bool show = !Open && !Editing && !showDeath && !modal && !bridge.hud.Inspecting;
+                foreach (var exit in exits)
+                    ArenaWorldHudOverlay.PlaceWorldExit(bridge.view, canvas.rect.size, Mathf.Sin(Time.unscaledTime * 5.2f) * 5f,
+                        show && !bridge.preferences.hideExits, exit.arrow, exit.point, exit.left, exit.label);
                 if (guide == null) return;
-                bool visible = !bridge.preferences.hideGuide && guideName != null && !Open && !Editing && !showDeath && !modal && !bridge.hud.Inspecting;
+                bool visible = !bridge.preferences.hideGuide && guideName != null && show;
                 if (guide.root.gameObject.activeSelf != visible) guide.root.gameObject.SetActive(visible);
                 if (!visible) return;
                 var viewport = bridge.view.WorldToViewportPoint(guidePoint);
@@ -119,6 +142,7 @@ namespace HuyenLo.Probes.Network
 
             void CreateQuestControls()
             {
+                CreateExits();
                 if (!InArena && Zone.theme.questGuideArrow)
                 {
                     guide = ArenaWorldHudOverlay.CreateArrowIndicator("QuestGuide", canvas, Zone.theme,
@@ -190,7 +214,7 @@ namespace HuyenLo.Probes.Network
                 if (seal) seal.gameObject.SetActive(CanPlaceSeal);
                 if (rack) rack.gameObject.SetActive(view.questId == "Q2" && view.state == 2 && view.group == 0);
                 ResolveGuide();
-                if (Open && (journal || window == BambooProbeInput.Shortcut.Attributes)) Render();
+                if (Open && (journal || inventory)) Render();
 #if HUYENLO_SMOKE
                 Debug.Log($"QUEST id={view.questId} state={view.state} group={view.group} count={view.count} talks={view.mentor} points={view.points} recovery={view.recovery} goal={view.objective}");
                 Debug.Log($"JOURNAL states={view.journal:X} Q9={view.StateOf(QuestCatalog.Get("Q9"))} Q11={view.StateOf(QuestCatalog.Get("Q11"))}");

@@ -21,7 +21,7 @@ namespace HuyenLo.Probes.Network
         {
             motor.DebugRunSpeed = RunSpeed;
             motor.SubmitIntent(horizontal, pressed, jump, released, down);
-            if (drop) motor.RequestDrop();
+            // Legacy drop bit is ignored, including input from older clients.
             motor.Step(.02f);
         }
     }

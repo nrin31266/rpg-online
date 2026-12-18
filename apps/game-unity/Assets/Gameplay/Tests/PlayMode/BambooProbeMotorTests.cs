@@ -107,7 +107,7 @@ namespace HuyenLo.ProbeTests
         }
 
         [Test]
-        public void NetworkDropThroughOnlyIgnoresTheRequestingActor()
+        public void DescendOnDeckKeepsBothActorsSupportedAfterReplay()
         {
             Floor();
             var deck = Floor(2, true);
@@ -115,13 +115,13 @@ namespace HuyenLo.ProbeTests
             var second = Actor(new Vector2(1, 2.05f));
             first.BindNetworkSurfaces(new Collider2D[] { deck });
             Tick(10);
-            first.RequestDrop();
+            first.SubmitIntent(0, false, false, false, true);
             Tick(2);
             var correction = first.CaptureMotor();
-            Assert.That(correction.dropping, Is.EqualTo(1));
+            Assert.That(correction.dropping, Is.Zero);
             first.RestoreMotor(correction);
             Tick(40);
-            Assert.That(first.Position.y, Is.EqualTo(0).Within(.03f));
+            Assert.That(first.Position.y, Is.EqualTo(2).Within(.03f));
             Assert.That(second.Position.y, Is.EqualTo(2).Within(.03f));
             Assert.IsFalse(Physics2D.GetIgnoreCollision(first.GetComponent<BoxCollider2D>(), deck));
         }

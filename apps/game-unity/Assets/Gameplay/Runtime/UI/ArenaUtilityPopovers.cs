@@ -44,6 +44,40 @@ namespace HuyenLo.Probes.UI
         private float currentScale = 1.0f;
         private float mockVolume = 0.8f;
 
+        ArenaUiTheme onlineTheme;
+        System.Action closeOnline, settingsOnline;
+        System.Action<BambooProbeInput.Shortcut> openOnline;
+        System.Action<string> startOnline;
+        BambooProbeMobDefinition[] onlineSpecies;
+        System.Action<bool> setPriority, setRadius;
+        bool priority, radius;
+
+        public void OpenOnlineMenu(ArenaUiTheme theme, System.Action close, System.Action<BambooProbeInput.Shortcut> open)
+        {
+            onlineTheme = theme;
+            closeOnline = close;
+            openOnline = open;
+            Open(UtilityPopoverKind.Menu);
+        }
+
+        public void OpenOnlineHunt(ArenaUiTheme theme, BambooProbeMobDefinition[] species,
+            bool prioritize, bool showRadius, System.Action<bool> changePriority, System.Action<bool> changeRadius,
+            System.Action<string> start, System.Action settings, System.Action close)
+        {
+            onlineTheme = theme;
+            onlineSpecies = species;
+            priority = prioritize;
+            radius = showRadius;
+            setPriority = changePriority;
+            setRadius = changeRadius;
+            startOnline = start;
+            settingsOnline = settings;
+            closeOnline = close;
+            Open(UtilityPopoverKind.Hunt);
+        }
+
+        void Close() { if (closeOnline != null) closeOnline(); else router.CloseTopModal(); }
+
         public UtilityPopoverKind ActiveKind => activeKind;
 
         public void Open(UtilityPopoverKind kind)
@@ -73,7 +107,7 @@ namespace HuyenLo.Probes.UI
             if (built) return;
             built = true;
             if (router == null) router = GetComponentInParent<ArenaUiRouter>();
-            var theme = router.Theme;
+            var theme = onlineTheme ? onlineTheme : router.Theme;
 
             var bg = ArenaUiStyle.CreateSlicedImage("UtilityFrame", transform, theme.panel, 1.0f);
             frameRect = bg.rectTransform;
@@ -87,7 +121,7 @@ namespace HuyenLo.Probes.UI
             titleText = ArenaUiStyle.CreateText("Title", banner.transform, theme, "Tiện Ích", 17f, ArenaUiStyle.TextGold, TextAlignmentOptions.Center, bold: true, title: true, outlined: true);
             ArenaUiStyle.Stretch(titleText.rectTransform, 18, 4, 18, 4);
 
-            var closeBtn = ArenaUiStyle.CreateButton("Close", bg.transform, theme, "", 32, 32, 13f, () => router.CloseTopModal());
+            var closeBtn = ArenaUiStyle.CreateButton("Close", bg.transform, theme, "", 32, 32, 13f, Close);
             var crt = (RectTransform)closeBtn.transform;
             crt.anchorMin = crt.anchorMax = new Vector2(1, 1);
             crt.pivot = new Vector2(1, 1);
@@ -155,8 +189,8 @@ namespace HuyenLo.Probes.UI
             composeChat.gameObject.SetActive(chat);
             historyScroll.verticalNormalizedPosition = 1f;
 
-            var theme = router.Theme;
-            var control = router.Combat != null ? router.Combat.GetComponent<BambooProbeInput>() : null;
+            var theme = onlineTheme ? onlineTheme : router.Theme;
+            var control = router && router.Combat != null ? router.Combat.GetComponent<BambooProbeInput>() : null;
             switch (activeKind)
             {
                 case UtilityPopoverKind.MapMenu:
@@ -199,45 +233,62 @@ namespace HuyenLo.Probes.UI
                     {
                         AddMenuOption(theme, targetRowIndex++, label, () =>
                         {
-                            router.CloseTopModal();
-                            control.StartHunt(id);
+                            Close();
+                            if (startOnline != null) startOnline(id);
+                            else control.StartHunt(id);
                         });
                     }
-                    if (!router.Combat.InPractice && router.Combat.Mobs != null)
+                    void Consider(BambooProbeMobDefinition def)
                     {
-                        foreach (var m in router.Combat.Mobs)
-                        {
-                            var def = m.view?.Definition;
-                            if (def == null) continue;
-                            if (def.boss) { bossPresent = true; continue; }
-                            if (!def.dummy && seen.Add(def.id))
-                                speciesList.Add((def.id, def.displayName));
-                        }
-                        if (speciesList.Count > 1)
-                            Target(null, bossPresent ? "Tất cả quái thường (trừ Thủ lĩnh)" : "Tất cả");
-                        for (int i = 0; i < speciesList.Count; i++)
-                            Target(speciesList[i].id, speciesList[i].label);
+                        if (!def) return;
+                        if (def.boss) { bossPresent = true; return; }
+                        if (!def.dummy && seen.Add(def.id)) speciesList.Add((def.id, def.displayName));
                     }
+                    if (onlineSpecies != null)
+                    {
+                        foreach (var def in onlineSpecies) Consider(def);
+                    }
+                    else if (!router.Combat.InPractice && router.Combat.Mobs != null)
+                    {
+                        foreach (var m in router.Combat.Mobs) Consider(m.view?.Definition);
+                    }
+                    if (speciesList.Count > 1)
+                        Target(null, bossPresent ? "Tất cả quái thường (trừ Thủ lĩnh)" : "Tất cả");
+                    foreach (var entry in speciesList) Target(entry.id, entry.label);
                     frameRect.sizeDelta = new Vector2(560, Mathf.Min(480, 344 + targetRowIndex * 40));
                     if (speciesList.Count == 0) AddSectionText(theme, "Khu vực này không có quái thường để tự đánh.");
-                    AddToggleRow(theme, "HuntLinhBien", "Săn Linh Biến (Bật: ưu tiên tele · Tắt: bỏ qua)", control.HuntLinhBienPriority,
-                        () => { control.HuntLinhBienPriority = !control.HuntLinhBienPriority; RebuildContent(); });
-                    AddToggleRow(theme, "LootCircle", "Hiện vòng nhặt đồ", control.ShowPickupRadius,
-                        () => { control.ShowPickupRadius = !control.ShowPickupRadius; RebuildContent(); });
-                    AddActionRow(theme, ("Cài đặt hồi phục", () => router.OpenUtility(UtilityPopoverKind.Settings)),
-                        ("Đóng", () => router.CloseTopModal()));
+                    AddToggleRow(theme, "HuntLinhBien", "Săn Linh Biến (Bật: ưu tiên tele · Tắt: bỏ qua)",
+                        setPriority != null ? priority : control.HuntLinhBienPriority, () =>
+                        {
+                            if (setPriority != null) setPriority(priority = !priority);
+                            else control.HuntLinhBienPriority = !control.HuntLinhBienPriority;
+                            RebuildContent();
+                        });
+                    AddToggleRow(theme, "LootCircle", "Hiện vòng nhặt đồ",
+                        setRadius != null ? radius : control.ShowPickupRadius, () =>
+                        {
+                            if (setRadius != null) setRadius(radius = !radius);
+                            else control.ShowPickupRadius = !control.ShowPickupRadius;
+                            RebuildContent();
+                        });
+                    AddActionRow(theme, ("Cài đặt hồi phục", () =>
+                    {
+                        if (settingsOnline != null) settingsOnline();
+                        else router.OpenUtility(UtilityPopoverKind.Settings);
+                    }), ("Đóng", Close));
                     break;
                 case UtilityPopoverKind.Menu:
                     titleText.text = "Menu";
                     badgeText.text = "Mũi tên chọn · 1 / Enter mở · 2 / Esc đóng";
-                    AddMenuOption(theme, 0, "Hành trang [F]", () => router.ToggleInventory(CharacterTab.Gear));
-                    AddMenuOption(theme, 1, "Thuộc tính [C]", () => router.ToggleInventory(CharacterTab.Attributes));
-                    AddMenuOption(theme, 2, "Kỹ năng [K]", () => router.ToggleInventory(CharacterTab.Skills));
-                    AddMenuOption(theme, 3, "Nhiệm vụ [Q]", () => router.OpenUtility(UtilityPopoverKind.Quest));
-                    AddMenuOption(theme, 4, "Hành trình [J]", () => router.OpenUtility(UtilityPopoverKind.Journey));
-                    AddMenuOption(theme, 5, "Bản đồ [M]", () => router.OpenUtility(UtilityPopoverKind.Atlas));
-                    AddMenuOption(theme, 6, "Trò chuyện [H]", () => router.OpenUtility(UtilityPopoverKind.Chat));
-                    AddMenuOption(theme, 7, "Cài đặt [O]", () => router.OpenUtility(UtilityPopoverKind.Settings));
+                    AddMenuOption(theme, 0, "Hành trang [F]", () => { if (openOnline != null) openOnline(BambooProbeInput.Shortcut.Gear); else router.ToggleInventory(CharacterTab.Gear); });
+                    AddMenuOption(theme, 1, "Thuộc tính [C]", () => { if (openOnline != null) openOnline(BambooProbeInput.Shortcut.Attributes); else router.ToggleInventory(CharacterTab.Attributes); });
+                    AddMenuOption(theme, 2, "Kỹ năng [K]", () => { if (openOnline != null) openOnline(BambooProbeInput.Shortcut.Skills); else router.ToggleInventory(CharacterTab.Skills); });
+                    AddMenuOption(theme, 3, "Nhiệm vụ [Q]", () => { if (openOnline != null) openOnline(BambooProbeInput.Shortcut.Quest); else router.OpenUtility(UtilityPopoverKind.Quest); });
+                    AddMenuOption(theme, 4, "Hành trình [J]", () => { if (openOnline != null) openOnline(BambooProbeInput.Shortcut.Journey); else router.OpenUtility(UtilityPopoverKind.Journey); });
+                    AddMenuOption(theme, 5, "Bản đồ [M]", () => { if (openOnline != null) openOnline(BambooProbeInput.Shortcut.Atlas); else router.OpenUtility(UtilityPopoverKind.Atlas); });
+                    AddMenuOption(theme, 6, "Trò chuyện [H]", () => { if (openOnline != null) openOnline(BambooProbeInput.Shortcut.Chat); else router.OpenUtility(UtilityPopoverKind.Chat); });
+                    AddMenuOption(theme, 7, "Cài đặt [O]", () => { if (openOnline != null) openOnline(BambooProbeInput.Shortcut.Settings); else router.OpenUtility(UtilityPopoverKind.Settings); });
+                    if (openOnline != null) break;
                     AddMenuOption(theme, 8, "Tự sát (Thoát kẹt)", () => router.TriggerSelfDefeat());
                     AddMenuOption(theme, 9, "Về màn hình chính", () => router.OpenStartMenu(forceLanding: true));
                     break;

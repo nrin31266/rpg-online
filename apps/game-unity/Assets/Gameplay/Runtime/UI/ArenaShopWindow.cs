@@ -35,6 +35,39 @@ namespace HuyenLo.Probes.UI
 
         public Transform NavigationRoot => choices != null && choices.gameObject.activeSelf ? choices : transform;
 
+        ArenaUiTheme onlineTheme;
+        ArenaItemCatalog onlineCatalog;
+        InventoryContainer onlineBag;
+        int onlineClass, onlineLevel;
+        long onlineGold;
+        System.Action onlineBack;
+        System.Action<string, System.Func<int, bool>> onlineQuantity;
+        System.Func<bool, string, long, int, bool> onlineTrade;
+        ArenaUiTheme Theme => router ? router.Theme : onlineTheme;
+        string BackLabel => router ? router.BackCommandLabel : "Đóng [2]";
+        ArenaItemCatalog Catalog => router ? router.Economy.Catalog : onlineCatalog;
+        InventoryContainer Bag => router ? router.Economy.Bag : onlineBag;
+
+        public void BindOnline(ArenaUiTheme theme, ArenaItemCatalog catalog, System.Action back,
+            System.Action<string, System.Func<int, bool>> quantity,
+            System.Func<bool, string, long, int, bool> trade)
+        {
+            onlineTheme = theme;
+            onlineCatalog = catalog;
+            onlineBack = back;
+            onlineQuantity = quantity;
+            onlineTrade = trade;
+        }
+
+        public void UpdateOnline(InventoryContainer bag, long gold, int level, int playerClass)
+        {
+            onlineBag = bag;
+            onlineGold = gold;
+            onlineLevel = level;
+            onlineClass = playerClass;
+            Refresh();
+        }
+
         public void Open(NpcId npcId)
         {
             EnsureBuilt();
@@ -43,7 +76,7 @@ namespace HuyenLo.Probes.UI
             selectedBuyTemplateId = null;
             selectedSellInstanceId = 0;
             CancelItemActions();
-            backLabel.text = router.BackCommandLabel;
+            backLabel.text = BackLabel;
             Refresh();
             if (EventSystem.current != null) buyTabBtn.Select();
         }
@@ -53,7 +86,7 @@ namespace HuyenLo.Probes.UI
             if (built) return;
             built = true;
             if (router == null) router = GetComponentInParent<ArenaUiRouter>();
-            var theme = router.Theme;
+            var theme = Theme;
 
             var bg = ArenaUiStyle.CreateSlicedImage("ShopFrame", transform, theme.panel, 1.0f);
             bg.rectTransform.sizeDelta = new Vector2(760, 500);
@@ -161,7 +194,7 @@ namespace HuyenLo.Probes.UI
             detailsPanel.actionsContainer.gameObject.SetActive(false);
 
             var commands = ArenaUiStyle.CreateWindowCommands(bg.rectTransform);
-            var close = ArenaUiStyle.CreateWindowCommand("CloseShop", commands, theme, router.BackCommandLabel, 122f, true, router.Back);
+            var close = ArenaUiStyle.CreateWindowCommand("CloseShop", commands, theme, BackLabel, 122f, true, () => { if (router) router.Back(); else onlineBack(); });
             backLabel = close.GetComponentInChildren<TMP_Text>();
             confirmBtn = ArenaUiStyle.CreateWindowCommand("ShopAction", commands, theme, "Mua [1]", 116f, false,
                 () => OpenItemActions(SelectedItemSlot()));
@@ -205,8 +238,9 @@ namespace HuyenLo.Probes.UI
         private void BeginQuantity()
         {
             string title = sellTab ? "Nhập số lượng bán" : "Nhập số lượng mua";
-            if (!sellTab && router.Economy.Catalog.Get(selectedBuyTemplateId) is ItemDefinition item)
+            if (!sellTab && Catalog.Get(selectedBuyTemplateId) is ItemDefinition item)
                 title += $" · {item.buyPrice:N0} Vàng/món";
+            if (!router) { onlineQuantity(title, ConfirmQuantity); return; }
             router.OpenEntryPrompt(title, "", true, "Đồng ý [Enter]",
                 value => ConfirmQuantity(int.TryParse(value, out int amount) ? amount : 0));
         }
@@ -216,7 +250,7 @@ namespace HuyenLo.Probes.UI
             if (choices == null || !choices.gameObject.activeSelf) return false;
             choices.gameObject.SetActive(false);
             confirmBtn.gameObject.SetActive(true);
-            backLabel.text = router.BackCommandLabel;
+            backLabel.text = BackLabel;
             if (actionSource != null && actionSource.IsActive()) actionSource.Select();
             actionSource = null;
             return true;
@@ -234,7 +268,7 @@ namespace HuyenLo.Probes.UI
             }
             else
             {
-                var inst = router.Economy?.Bag.GetSlot(idx);
+                var inst = Bag.GetSlot(idx);
                 selectedSellInstanceId = inst != null ? inst.instanceId : 0;
             }
             Refresh();
@@ -242,6 +276,12 @@ namespace HuyenLo.Probes.UI
 
         private bool ConfirmQuantity(int qty)
         {
+            if (!router)
+            {
+                if (!onlineTrade(sellTab, selectedBuyTemplateId, selectedSellInstanceId, qty)) return false;
+                CancelItemActions();
+                return true;
+            }
             var econ = router.Economy;
             if (econ == null) return false;
             ActionResult res = !sellTab
@@ -256,30 +296,31 @@ namespace HuyenLo.Probes.UI
         public void Refresh()
         {
             if (!built) return;
-            var econ = router.Economy;
-            var combat = router.Combat;
-            if (econ == null || combat == null) return;
+            if (router && (!router.Economy || !router.Combat)) return;
+            int playerClass = router ? router.Combat.PlayerClass : onlineClass;
+            int playerLevel = router ? router.Combat.PlayerLevel : onlineLevel;
+            long gold = router ? router.Economy.Gold : onlineGold;
 
             string npcName = currentNpc == NpcId.BachLuyen ? "Bách Luyện"
                 : currentNpc == NpcId.YenThao ? "Yên Thảo" : "Mộc An";
             titleText.text = $"Cửa Hàng · {npcName}";
-            goldText.text = $"{econ.Gold:N0}";
-            ArenaUiStyle.SetTabActive(buyTabBtn, router.Theme, !sellTab);
-            ArenaUiStyle.SetTabActive(sellTabBtn, router.Theme, sellTab);
+            goldText.text = $"{gold:N0}";
+            ArenaUiStyle.SetTabActive(buyTabBtn, Theme, !sellTab);
+            ArenaUiStyle.SetTabActive(sellTabBtn, Theme, sellTab);
 
             if (!sellTab)
             {
-                currentBuyCatalog = ShopRules.GetBuyCatalog(currentNpc, econ.Catalog, combat.PlayerClass);
+                currentBuyCatalog = ShopRules.GetBuyCatalog(currentNpc, Catalog, playerClass);
                 for (int i = 0; i < gridSlots.Count; i++)
                 {
                     bool visible = i < currentBuyCatalog.Count;
                     gridSlots[i].gameObject.SetActive(visible);
                     if (!visible) continue;
                     var def = currentBuyCatalog[i];
-                    bool canBuy = ShopRules.CanBuy(currentNpc, def, combat.PlayerClass, out _);
-                    gridSlots[i].BindCatalogEntry(router.Theme, def, def.id == selectedBuyTemplateId, !canBuy);
+                    bool canBuy = ShopRules.CanBuy(currentNpc, def, playerClass, out _);
+                    gridSlots[i].BindCatalogEntry(Theme, def, def.id == selectedBuyTemplateId, !canBuy);
                 }
-                var selDef = econ.Catalog.Get(selectedBuyTemplateId);
+                var selDef = Catalog.Get(selectedBuyTemplateId);
                 if (selDef == null)
                 {
                     detailsPanel.Clear("Chọn món hàng để xem thông số và mua.");
@@ -287,8 +328,8 @@ namespace HuyenLo.Probes.UI
                 }
                 else
                 {
-                    ShopRules.CanBuy(currentNpc, selDef, combat.PlayerClass, out string reason);
-                    detailsPanel.ShowCatalogEntry(selDef, combat.PlayerLevel, combat.PlayerClass, reason);
+                    ShopRules.CanBuy(currentNpc, selDef, playerClass, out string reason);
+                    detailsPanel.ShowCatalogEntry(selDef, playerLevel, playerClass, reason);
                     confirmBtn.interactable = string.IsNullOrEmpty(reason);
                 }
                 confirmBtnLabel.text = "Mua [1]";
@@ -298,12 +339,12 @@ namespace HuyenLo.Probes.UI
                 for (int i = 0; i < gridSlots.Count; i++)
                 {
                     gridSlots[i].gameObject.SetActive(true);
-                    var inst = econ.Bag.GetSlot(i);
-                    var def = inst != null ? econ.Catalog.Get(inst.templateId) : null;
+                    var inst = Bag.GetSlot(i);
+                    var def = inst != null ? Catalog.Get(inst.templateId) : null;
                     bool canSell = inst != null && ShopRules.CanSell(currentNpc, inst, def, false, out _);
-                    gridSlots[i].BindInstance(router.Theme, inst, def, inst != null && inst.instanceId == selectedSellInstanceId, inst != null && !canSell);
+                    gridSlots[i].BindInstance(Theme, inst, def, inst != null && inst.instanceId == selectedSellInstanceId, inst != null && !canSell);
                 }
-                var selInst = econ.Bag.FindByInstanceId(selectedSellInstanceId);
+                var selInst = Bag.FindByInstanceId(selectedSellInstanceId);
                 if (selInst == null)
                 {
                     selectedSellInstanceId = 0;
@@ -312,9 +353,9 @@ namespace HuyenLo.Probes.UI
                 }
                 else
                 {
-                    var def = econ.Catalog.Get(selInst.templateId);
+                    var def = Catalog.Get(selInst.templateId);
                     bool canSell = ShopRules.CanSell(currentNpc, selInst, def, false, out string reason);
-                    detailsPanel.ShowInstance(selInst, def, combat.PlayerLevel, combat.PlayerClass, false, reason);
+                    detailsPanel.ShowInstance(selInst, def, playerLevel, playerClass, false, reason);
                     confirmBtn.interactable = canSell;
                 }
                 confirmBtnLabel.text = "Bán [1]";

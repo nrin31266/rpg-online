@@ -311,13 +311,16 @@ namespace HuyenLo.Probes.Economy
             return false;
         }
 
-        public bool CanEquip(ItemInstance inst, ItemDefinition def, out string reason)
+        public bool CanEquip(ItemInstance inst, ItemDefinition def, out string reason) =>
+            CanEquip(inst, def, combat ? combat.PlayerLevel : int.MaxValue, combat ? combat.PlayerClass : -1, out reason);
+
+        public static bool CanEquip(ItemInstance inst, ItemDefinition def, int level, int playerClass, out string reason)
         {
             if (inst == null || def == null) { reason = "Chưa chọn trang bị"; return false; }
             if (!def.IsEquipment) { reason = "Vật phẩm này không thể mặc"; return false; }
-            if (combat != null && combat.PlayerLevel < def.requiredLevel)
-            { reason = $"Cần cấp {def.requiredLevel} (hiện Lv.{combat.PlayerLevel})"; return false; }
-            if (def.equipSlot == EquipmentSlot.Weapon && combat != null && !EnhancementRules.MatchesClass(def.classGate, combat.PlayerClass))
+            if (level < def.requiredLevel)
+            { reason = $"Cần cấp {def.requiredLevel} (hiện Lv.{level})"; return false; }
+            if (def.equipSlot == EquipmentSlot.Weapon && playerClass >= 0 && !EnhancementRules.MatchesClass(def.classGate, playerClass))
             {
                 reason = def.classGate switch
                 {

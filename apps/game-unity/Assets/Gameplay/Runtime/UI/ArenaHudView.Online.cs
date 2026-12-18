@@ -36,7 +36,7 @@ namespace HuyenLo.Probes.UI
             if (!transform.Find("LocalMapFrame"))
                 BuildTravelControls(theme, () => open(Shortcut.Atlas), () => open(Shortcut.Hunt));
             utilBagBtn.onClick.AddListener(() => open(Shortcut.Gear));
-            utilMenuBtn.onClick.AddListener(() => open(Shortcut.Settings));
+            utilMenuBtn.onClick.AddListener(() => open(Shortcut.None));
             utilChatBtn.onClick.AddListener(() => open(Shortcut.Chat));
             utilSettingsBtn.onClick.AddListener(() => open(Shortcut.Settings));
             utilDevBtn.onClick.AddListener(() => diagnostics());
@@ -47,7 +47,11 @@ namespace HuyenLo.Probes.UI
                 button.onClick = new Button.ButtonClickedEvent();
                 button.onClick.AddListener(() => open(Shortcut.Atlas));
             }
-            questTrackerToggleBtn.onClick.AddListener(() => open(Shortcut.Quest));
+            questTrackerToggleBtn.onClick.AddListener(() =>
+            {
+                ToggleQuestTrackerExpanded();
+                if (questTrackerPinIcon) questTrackerPinIcon.sprite = trackerExpanded ? theme.trackerPinOn : theme.trackerPinOff;
+            });
             trackerExpanded = true;
             lastTrackerBody = null;
             questTrackerRoot.SetActive(!duel);
@@ -76,7 +80,12 @@ namespace HuyenLo.Probes.UI
                 huntLabel = hunt.GetComponentInChildren<TMP_Text>(true);
             }
             var status = transform.Find("AutoStatusPill");
-            if (status) status.gameObject.SetActive(false);
+            if (status)
+            {
+                autoStatusPill = status.gameObject;
+                autoStatusText = status.GetComponentInChildren<TMP_Text>(true);
+                autoStatusPill.SetActive(false);
+            }
             for (int i = 0; i < skillSlots.Length; i++)
             {
                 int index = i;
@@ -84,7 +93,11 @@ namespace HuyenLo.Probes.UI
             }
             executeButton.onClick.AddListener(() => cast(-1));
             if (executeButtonText) executeButtonText.text = "Đánh [E]";
-            if (autoButton) autoButton.gameObject.SetActive(false);
+            if (autoButton)
+            {
+                autoButton.gameObject.SetActive(!duel);
+                autoButton.onClick.AddListener(() => cast(-2));
+            }
             quickHp.button.onClick.AddListener(() => use(0));
             quickMp.button.onClick.AddListener(() => use(1));
             quickFood.button.onClick.AddListener(() => use(2));
@@ -92,19 +105,66 @@ namespace HuyenLo.Probes.UI
             if (quickFood.keyText) quickFood.keyText.text = "R";
         }
 
-        public void PresentNpc(string label, ArenaUiTheme theme)
+        public void PresentOnlineFocus(ArenaUiTheme theme, string label, string mode = "", string action = "",
+            bool pinned = false, int hp = 0, int max = 0, int effects = 0, bool ice = false)
         {
-            if (targetRoot.activeSelf == (label != null) && (label == null || targetNameText.text == label)) return;
-            targetRoot.SetActive(label != null);
-            if (label == null) return;
-            targetHpBarRoot.SetActive(false);
-            targetNameText.text = label;
-            targetNameText.color = ArenaUiStyle.TextLight;
-            targetFocusIcon.sprite = theme.focusAuto;
-            targetModeText.text = "NPC";
-            targetStatusIcon.enabled = false;
-            targetStatusText.text = "[E] Tương tác";
-            ResizeTargetFrame(false);
+            bool show = !string.IsNullOrEmpty(label);
+            if (targetRoot.activeSelf != show) targetRoot.SetActive(show);
+            if (!show) return;
+            bool health = max > 0;
+            bool resize = targetNameText.text != label || targetModeText.text != mode ||
+                targetStatusText.text != action || targetHpBarRoot.activeSelf != health;
+            if (resize)
+            {
+                targetHpBarRoot.SetActive(health);
+                targetNameText.text = label;
+                targetNameText.color = ArenaUiStyle.TextLight;
+                targetModeText.text = mode;
+                targetStatusText.text = action;
+                ResizeTargetFrame(health);
+            }
+            targetFocusIcon.sprite = pinned && theme.focusPinned ? theme.focusPinned : theme.focusAuto;
+            var icon = (effects & 2) != 0 ? theme.statusFreeze : (effects & 4) != 0 ? theme.statusSlow :
+                (effects & 1) != 0 ? theme.statusBurn : null;
+            targetStatusIcon.enabled = icon != null;
+            if (icon) targetStatusIcon.sprite = icon;
+            if (!health) return;
+            targetHpFill.sprite = ice ? (theme.meterMobIce ? theme.meterMobIce : theme.meterMp) :
+                (theme.meterMobFire ? theme.meterMobFire : theme.meterHp);
+            targetHpFill.fillAmount = Mathf.Clamp01((float)hp / max);
+            if (lastTargetHp != hp || lastTargetMaxHp != max)
+            {
+                lastTargetHp = hp;
+                lastTargetMaxHp = max;
+                targetHpText.text = $"{hp} / {max}";
+            }
+        }
+
+        public void PresentMapCount(string text)
+        {
+            if (mapInfoRoot.activeSelf != (text != null)) mapInfoRoot.SetActive(text != null);
+            if (text != null) mapInfoBodyText.text = text;
+        }
+
+        public void PresentOnlineAuto(AttackMode mode, bool hunting, string species, bool rare)
+        {
+            if (autoStatusPill)
+            {
+                if (autoStatusPill.activeSelf != hunting) autoStatusPill.SetActive(hunting);
+                if (hunting && (!lastHuntPillActive || lastHuntSpecies != species || lastHuntLinhActive != rare))
+                    autoStatusText.text = "Auto · " + (species ?? "Tất cả quái") + (rare ? " · Linh Biến" : "");
+                lastHuntPillActive = hunting;
+                lastHuntSpecies = species;
+                lastHuntLinhActive = rare;
+            }
+            if (lastAutoMode == mode) return;
+            lastAutoMode = mode;
+            executeButtonText.text = mode == AttackMode.Manual ? "Đánh [E]" : "Dừng [E]";
+            if (autoModeText)
+            {
+                autoModeText.text = mode switch { AttackMode.Stationary => "Tự: Chỗ", AttackMode.Approach => "Tự: Sát", _ => "Tự [T]" };
+                autoModeText.color = mode == AttackMode.Manual ? ArenaUiStyle.TextMuted : ArenaUiStyle.TextGold;
+            }
         }
 
         public void PresentQuick(int slot, int count, Sprite icon, float remaining)
@@ -141,6 +201,7 @@ namespace HuyenLo.Probes.UI
             if (huntLabel && hunting != lastHunting)
             {
                 lastHunting = hunting;
+                huntLabel.color = hunting ? ArenaUiStyle.TextGreen : ArenaUiStyle.TextGold;
                 huntLabel.text = hunting ? "Dừng [G]" : "Auto [G]";
             }
         }

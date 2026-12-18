@@ -186,11 +186,12 @@ namespace HuyenLo.Probes.Network
             {
                 if (modal)
                 {
-                    if (k != null && k.escapeKey.wasPressedThisFrame)
+                    if (k != null && (k.escapeKey.wasPressedThisFrame || k.digit2Key.wasPressedThisFrame))
                     {
                         if (choosing || conceding) ClearDialog();
                         else if (duel.phase is DuelPhase.Sent or DuelPhase.Received) DuelAction(DuelOp.Decline);
                     }
+                    else cursor.Handle(k, modal, Zone.theme);
                     return true;
                 }
                 if (closedFrame == Time.frameCount) return true;
@@ -203,9 +204,7 @@ namespace HuyenLo.Probes.Network
                 }
                 if (Open) return false;
                 if (k.vKey.wasPressedThisFrame && bridge.hud.Focused != 0 && challenge) { Challenge(false); return true; }
-                if (!bridge.hud.Inspecting && (k.hKey.wasPressedThisFrame && !k.shiftKey.isPressed ||
-                    k.enterKey.wasPressedThisFrame && bridge.hud.Focused == 0 && NearbyNpc() < 0 && !CanPlaceSeal &&
-                    pickupFocus.Id == null && !bridge.combat.HasPinnedTarget && !NearRack))
+                if (!bridge.hud.Inspecting && k.hKey.wasPressedThisFrame && !k.shiftKey.isPressed)
                 { OpenChat(); return true; }
                 return false;
             }

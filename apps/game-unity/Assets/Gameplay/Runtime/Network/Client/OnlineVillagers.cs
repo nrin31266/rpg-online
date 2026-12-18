@@ -80,13 +80,125 @@ namespace HuyenLo.Probes.Network
                 }
             }
 
+            RectTransform worldPin;
+            Vector2 pinnedPoint;
+            string pinLabel;
+            Image worldMarker;
+            internal bool HasWorldPin => worldPin && worldPin.gameObject.activeInHierarchy;
+
+            internal void ClearWorldPin()
+            {
+                worldPin = null;
+                pinLabel = null;
+            }
+
+            // One ordered ring for all visible, actionable actors. Keep stable object identity,
+            // never an index into last frame's reordered list of network objects.
+            void CycleTarget(int direction)
+            {
+                if (bridge.combat.Hunting) return;
+                var feet = bridge.prediction.Position;
+                var candidates = new List<(float x, int mob, uint peer, RectTransform root, Vector2 point, string label)>();
+                void Add(RectTransform root, Vector2 point, string label, float range)
+                {
+                    if (root && root.gameObject.activeInHierarchy && (feet - point).sqrMagnitude <= range * range)
+                        candidates.Add((point.x, -1, 0, root, point, label));
+                }
+                foreach (var npc in shops) Add(npc.root, npc.point, People[npc.npc], 5);
+                long utc = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+                foreach (var drop in drops.Values)
+                    if (drop.item.unlock <= utc && utc < drop.item.expires &&
+                        Time.unscaledTime - drop.born >= GroundLootSession.DropLandDelaySeconds)
+                        Add(drop.root, drop.item.position, drop.caption, 6);
+                if (rack && Zone.TryRack(out var point)) Add(rack, point, "Hòm Binh Khí", 6);
+                if (CanPlaceSeal) Add(seal, sealPoint, "Trấn Ấn", 6);
+                foreach (var mob in bridge.combat.Samples)
+                    if (mob.hp > 0 && Vector2.Distance(feet, mob.position) <= 12)
+                        candidates.Add((mob.position.x, mob.slot, 0, null, mob.position, null));
+                foreach (var peer in bridge.peers)
+                    if (Vector2.Distance(feet, peer.Value.Position) <= 6)
+                        candidates.Add((peer.Value.Position.x, -1, peer.Key, null, peer.Value.Position, null));
+                if (candidates.Count == 0) return;
+                candidates.Sort((a,b) => a.x != b.x ? a.x.CompareTo(b.x) : a.peer != b.peer ? a.peer.CompareTo(b.peer) :
+                    a.mob != b.mob ? a.mob.CompareTo(b.mob) : a.root && b.root ? a.root.GetSiblingIndex().CompareTo(b.root.GetSiblingIndex()) : 0);
+                int index = candidates.FindIndex(t => bridge.hud.Focused != 0 ? t.peer == bridge.hud.Focused :
+                    HasWorldPin ? t.root == worldPin : t.mob >= 0 && t.mob == bridge.combat.FocusSlot);
+                if (index < 0 && direction < 0) index = 0;
+                var target = candidates[(index + direction + candidates.Count) % candidates.Count];
+                ClearApproach();
+                bridge.combat.StopHunt();
+                bridge.hud.Focus(target.peer);
+                bridge.combat.FocusMob(target.mob, target.mob >= 0);
+                worldPin = target.root;
+                pinnedPoint = target.point;
+                pinLabel = target.label;
+            }
+
+            internal void UpdateProximity()
+            {
+                if (bridge.hud.Focused != 0 || (worldPin && (pinnedPoint - bridge.prediction.Position).sqrMagnitude > 36))
+                    ClearWorldPin();
+                bool allow = !Open && !modal && !Editing && !showDeath && !bridge.hud.Inspecting &&
+                    bridge.hud.Focused == 0 && !HasWorldPin && NearbyNpc() < 0 && !NearRack &&
+                    !(CanPlaceSeal && (bridge.prediction.Position - sealPoint).sqrMagnitude <= 4) && pickupFocus.Id == null;
+                if (bridge.hud.Focused != 0 && bridge.combat.HasPinnedTarget) bridge.combat.FocusMob(-1, false);
+                if (!showDeath) bridge.combat.NearbyFocus(allow);
+            }
+
+            internal void DrawWorldFocus()
+            {
+                if (!bridge.sharedHud) return;
+                if (worldMarker) worldMarker.gameObject.SetActive(false);
+                if (bridge.combat.HasTarget) return;
+                int npc = NearbyNpc();
+                RectTransform focusRoot = null;
+                string label = null, mode = "Tự chọn", action = "[E] Tương tác";
+                float y = 30;
+                if (bridge.hud.Focused != 0 && bridge.peers.TryGetValue(bridge.hud.Focused, out var peer))
+                {
+                    bridge.sharedHud.PresentOnlineFocus(Zone.theme, peer.player.name, "Khóa", "[E] Xem thông tin",
+                        true, peer.Hp, peer.player.maxHp);
+                    return;
+                }
+                if (HasWorldPin)
+                {
+                    label = pinLabel;
+                    focusRoot = worldPin;
+                    mode = "Khóa";
+                    if (worldPin.name.StartsWith("Npc_")) y = 79;
+                }
+                else if (npc >= 0 && pickupFocus.Id == null)
+                {
+                    label = People[npc];
+                    mode = "NPC";
+                    focusRoot = shops.Find(s => s.npc == npc).root;
+                    y = quest.npc == npc ? 87 : 71;
+                }
+                else if (pickupFocus.Id != null && drops.TryGetValue(pickupFocus.Id, out var drop))
+                {
+                    label = drop.caption;
+                    action = "[E] Nhặt";
+                    focusRoot = drop.root;
+                }
+                else if (NearRack) { label = "Hòm Binh Khí"; focusRoot = rack; }
+                else if (CanPlaceSeal && Vector2.Distance(sealPoint, bridge.prediction.Position) <= 2)
+                { label = "Trấn Ấn"; focusRoot = seal; }
+                bridge.sharedHud.PresentOnlineFocus(Zone.theme, label, mode, action, HasWorldPin);
+                if (!focusRoot || Open || modal || showDeath || Editing) return;
+                if (!worldMarker)
+                {
+                    worldMarker = CreateSlicedImage("WorldFocus", canvas, Zone.theme.focusAuto);
+                    worldMarker.raycastTarget = false;
+                    worldMarker.preserveAspect = true;
+                }
+                worldMarker.gameObject.SetActive(true);
+                worldMarker.sprite = HasWorldPin && Zone.theme.focusPinned ? Zone.theme.focusPinned : Zone.theme.focusAuto;
+                worldMarker.rectTransform.sizeDelta = HasWorldPin ? new Vector2(22,19) : new Vector2(15,13);
+                worldMarker.rectTransform.anchoredPosition = focusRoot.anchoredPosition + Vector2.up * (y + 2 * Mathf.Sin(Time.unscaledTime * 5));
+            }
+
             void DrawVillagers()
             {
-                if (bridge.sharedHud)
-                {
-                    int nearby = bridge.hud.Focused == 0 && !bridge.combat.HasTarget ? NearbyNpc() : -1;
-                    bridge.sharedHud.PresentNpc(nearby >= 0 ? People[nearby] : null, Zone.theme);
-                }
                 int pose = Time.time % BambooProbeArena.NpcIdleCycleSeconds < BambooProbeArena.NpcIdleFirstFrameSeconds ? 0 : 1;
                 if (pose != lastPose)
                 {
@@ -169,9 +281,10 @@ namespace HuyenLo.Probes.Network
             {
                 if (onArrival == null) return false;
                 bool cancel = huntWalk == null
-                    ? keys == null || keys.anyKey.isPressed
+                    ? Time.frameCount != approachFrame && (keys == null || keys.anyKey.wasPressedThisFrame ||
+                        input.horizontal != 0 || input.jump || input.pressed)
                     : !bridge.combat.Hunting || !CanCollect || (!Application.isBatchMode && keys == null) ||
-                      input.horizontal != 0 || input.pressed || input.jump || input.drop ||
+                      input.horizontal != 0 || input.pressed || input.jump || input.down ||
                       keys != null && keys.anyKey.wasPressedThisFrame;
                 if (!approachTarget || !approachTarget.gameObject.activeInHierarchy || cancel ||
                     bridge.hud.Focused != 0 || bridge.combat.Status.hp <= 0 ||
@@ -251,8 +364,9 @@ namespace HuyenLo.Probes.Network
                 else if (id is 4 or 5 && q.questId == "Q6" && q.group == 2)
                     options.Add(("Nhập phái", () => { CloseWindow(); ToggleJournal(); }));
                 void Service(string label, int tab) => options.Add((label, () => {
+                    if (tab == 3) { OpenMerchant(id); return; }
                     CloseWindow();
-                    ToggleWindow(BambooProbeInput.Shortcut.Gear);
+                    ToggleWindow(BambooProbeInput.Shortcut.Gear, service: true);
                     SelectTab(tab);
                 }));
                 if (id == (int)NpcId.MocAn)
@@ -262,6 +376,7 @@ namespace HuyenLo.Probes.Network
                     Service("Tiện ích", 3);
                 }
                 else if (id is (int)NpcId.YenThao or (int)NpcId.BachLuyen) Service("Cửa hàng", 3);
+                if (id == (int)NpcId.BachLuyen) Service("Cường hóa / Chuyển", 0);
                 if (id == 6) options.Add(("Tỷ thí", () => { CloseWindow(); Challenge(true); }));
                 options.Add(("Trò chuyện", () => { CloseWindow(); Speak(id, ArenaNpcDialogueWindow.NpcAmbientReply((NpcId)id)); }));
                 options.Add(("Đóng", CloseWindow));
