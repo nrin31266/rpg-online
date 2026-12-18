@@ -6,6 +6,65 @@ using UnityEngine.InputSystem;
 
 namespace HuyenLo.Probes.Network
 {
+    // One displayed pickup per frame. Never retarget an admitted press to a
+    // different instance if another player wins the race before Update.
+    internal struct OnlinePickupFocus
+    {
+        internal string Id { get; private set; }
+        float distanceSquared;
+
+        internal static bool Eligible(in GroundItem item, Vector2 feet, long utc,
+            float range = Gameplay.Domain.GroundLootContainer.DefaultPickupRange) =>
+            !item.removed && item.unlock <= utc && item.expires > utc &&
+            (item.position - feet).sqrMagnitude <= range * range;
+
+        internal void Consider(in GroundItem item, Vector2 feet, long utc, bool hunting = false)
+        {
+            float range = hunting ? BambooProbeInput.HuntRadius : Gameplay.Domain.GroundLootContainer.DefaultPickupRange;
+            if ((hunting && !item.owned) || !Eligible(item, feet, utc, range)) return;
+            float distance = (item.position - feet).sqrMagnitude;
+            if (Id != null && distance >= distanceSquared) return;
+            Id = item.id;
+            distanceSquared = distance;
+        }
+
+        internal bool Matches(in GroundItem item, Vector2 feet, long utc) =>
+            Id != null && Id == item.id && Eligible(item, feet, utc);
+    }
+
+    internal sealed class OnlinePreferences
+    {
+        internal int hpPercent, mpPercent, scale = 100;
+        internal bool autoFood, hideMap, hideGuide, showRange;
+        internal bool SuppliesEnabled => hpPercent != 0 || mpPercent != 0 || autoFood;
+
+        // Only choose a category. Dedicated picks the item, validates the use
+        // and publishes the resulting inventory and effect timers.
+        internal ItemCategory? NextSupply(CombatOwner player, InventoryState bag, ArenaItemCatalog catalog,
+            float elapsed, bool inArena, DuelPhase phase)
+        {
+            if (!SuppliesEnabled || inArena || phase != DuelPhase.None || player.hp <= 0 ||
+                bag.epoch == 0 || player.epoch != bag.epoch || bag.pending || bag.items == null) return null;
+            bool hp = player.hp * 100L < player.maxHp * (long)hpPercent && bag.hpCooldown <= elapsed;
+            bool mp = player.mp * 100L < player.maxMp * (long)mpPercent && bag.mpCooldown <= elapsed;
+            // Food expiry is pushed by Dedicated. Never replace an active meal
+            // on the strength of a client-side countdown.
+            bool eat = autoFood && bag.foodRemaining <= 0 && string.IsNullOrEmpty(bag.food);
+            if (!hp && !mp && !eat) return null;
+            ItemCategory? fallback = null;
+            foreach (var item in bag.items)
+            {
+                if (item.location != 0 || item.quantity <= 0) continue;
+                var def = catalog.Get(item.templateId);
+                if (def == null || def.requiredLevel > bag.level) continue;
+                if (hp && def.category == ItemCategory.HpPotion) return def.category;
+                if (mp && def.category == ItemCategory.MpPotion) fallback = def.category;
+                if (eat && def.category == ItemCategory.Food && !fallback.HasValue) fallback = def.category;
+            }
+            return fallback;
+        }
+    }
+
     public sealed partial class FishNetRuntimeBridge
     {
         EconomyHud economy;
