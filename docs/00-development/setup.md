@@ -39,6 +39,8 @@ Mở Unity Hub → Add project from disk → chọn `apps/game-unity`. Nếu đ�
 2. Mở `Assets/Gameplay/Scenes/CombatArena.unity` và bấm **Play**. Chọn **Đổi sang Online** nếu lần trước đã dùng Offline. Đăng ký hoặc đăng nhập, tạo nhân vật và chọn một trong ba kiểu tóc. Dùng **Trước**, **Sau** hoặc phím trái/phải để chuyển nhân vật. Kiểu tóc được giữ theo từng nhân vật.
 3. Bấm **Vào game** tại màn chọn để xin vé 60 giây. Khi chưa có máy chủ trò chơi xác nhận, menu giữ nguyên màn chọn. Để chơi cục bộ, chọn **Đổi sang Offline**. Dùng `-offline` hoặc `--offline` để ép chạy Offline, `--online` để ép chạy Online.
 
+**Giới hạn bản thử Offline.** Nút **Chơi tiếp** mở lại hồ sơ nhân vật. Màn chọn có thể hiển thị cấp, phái và khu vực của phiên trước. Khi mở lại ứng dụng và vào làng, phiên chơi bắt đầu từ cấp 1 và Q1. Vàng, đồ và tiến độ nhiệm vụ của phiên trước không được khôi phục. Dùng nhân vật Online để kiểm tra lưu tiến độ qua nhiều lần đăng nhập.
+
 **LAN/WAN.** Client ưu tiên `--api-url`, tiếp theo là biến môi trường `HUYENLO_API_URL`, mặc định là `http://127.0.0.1:5080`. Với Editor, đặt biến môi trường trước khi mở Unity. Khi dùng máy khác, trỏ đến API HTTPS và cấu hình `HUYENLO_PUBLIC_GAME_HOST` cùng `HUYENLO_PUBLIC_GAME_PORT` ở [Docker Compose](../../infra/docker/docker-compose.yml) để vé trả về địa chỉ máy chủ trò chơi mà client truy cập được.
 
 Ca PlayMode `OnlineStartMenuTests.RegisterCreateSelectAndRequestTicketWithoutAssumingAdmission` tạo tài khoản thật. Chỉ chọn chạy riêng ca này khi API mặc định dùng DB thử nghiệm tách biệt. Ca này dùng bridge thử nghiệm để kiểm tra dữ liệu bàn giao và vẫn giữ màn chọn sau khi bắt đầu kết nối.
@@ -68,6 +70,59 @@ make unity-client-qa  # chỉ cần khi kiểm thử tự động
 Script tìm Editor trong Unity Hub như `tools/setup_dev.py`. Đặt `UNITY_EDITOR_PATH` nếu cài nơi khác. Mặc định đầu ra ở `apps/game-unity/Builds`. Log riêng cho từng lệnh nằm cạnh thư mục đầu ra. Chỉ phát hành thư mục `Client/`, `ClientWindows/` hoặc `Server/` tương ứng, gồm cả dữ liệu và thư viện đi kèm.
 
 `CombatArena.unity` là nguồn dựng map và vẫn chạy Offline. Editor tool xuất tám map gameplay vào `Assets/Gameplay/Scenes/Zones/`, giữ GUID scene khi xuất lại và bỏ qua `zone_sandbox`. Không sửa tay bản xuất. Muốn xuất lại sau khi đổi dependency của prefab, chạy lệnh build Client bằng Unity CLI với `-executeMethod HuyenLo.Probes.Editor.OnlineBuild.Export` rồi build cả hai từ cùng revision.
+
+<a id="lan-world"></a>
+### ONL-11 · Hai máy Linux trong cùng LAN
+
+**Người chơi** nhận cả thư mục `Client` có `huyenlo-server.json` đặt cạnh `HuyenLo.x86_64`. Mở game, chọn Online nếu lần trước dùng Offline, đăng ký hoặc đăng nhập tài khoản riêng và vào nhân vật. Nhân vật mới gặp nhau ở Vân Khê Thôn. Chọn người chơi bên cạnh để xem và mời tỷ thí. Nhân vật mới bắt đầu với 0 Vàng. Làm nhiệm vụ, trang bị vũ khí và tích lũy ít nhất 1.000 Vàng mỗi người. Hai nhân vật được chênh nhau tối đa 5 cấp. Xem [luật cược và phí](../01-design/items-and-economy.md#pvp-online) trước khi mời. Đóng Client máy A vẫn để server chạy. Tắt máy A sẽ ngắt thế giới.
+
+**Người vận hành** chuẩn bị một lần trên máy A. Dùng cùng mã nguồn để build Client và Server theo bảng trên. Cài Docker Compose hỗ trợ `!override` và `!reset`, Python 3 và OpenSSL. Chọn IP LAN ổn định của máy A và thay địa chỉ ví dụ bên dưới. Chạy từ gốc repo. Cần có sẵn image và dependencies nếu chuẩn bị ở nơi mất Internet.
+
+```bash
+python3 tools/online_world.py --name vankhe --bind 192.168.1.20 --build apps/game-unity/Builds --start --package artifacts/HuyenLo-vankhe.tar.gz
+```
+
+- Chuyển gói `artifacts/HuyenLo-vankhe.tar.gz` cho hai máy. Giải nén rồi mở `HuyenLo/HuyenLo.x86_64`. Dùng tên gói mới khi cập nhật. Nếu bỏ `--package`, tự đặt `~/.local/share/huyenlo-worlds/vankhe/huyenlo-server.json` cạnh tệp chạy trong bản Client phát hành.
+- Cho phép hai máy truy cập TCP 8443 và UDP 7770 trên mạng riêng. Công cụ không sửa firewall. Kiểm tra hai máy cùng mạng và Wi-Fi cho phép thiết bị liên lạc với nhau. Sao chép Client qua kênh tin cậy, giữ quyền chạy tệp Linux. Chỉ phát hành cấu hình công khai vừa sao chép. Giữ thư mục riêng của server, khóa, bản QA và mọi tệp `DoNotShip` trên máy vận hành.
+- Dịch vụ chạy với `restart: unless-stopped`. Docker cần chạy sau khi khởi động máy. Giữ nguyên tên thế giới, volume và thư mục khóa nếu dựng lại. Chờ menu báo sẵn sàng. Nếu báo API, kiểm tra IP, chứng thư và TCP. Nếu chưa sẵn sàng, kiểm tra DB, Dedicated, bản build và phục hồi giao dịch. Nếu đăng nhập được nhưng không vào vùng, kiểm tra UDP. Khi đổi IP hoặc cấp lại chứng thư LAN, phân phối lại cấu hình có dấu vân tay đúng. Không bỏ xác minh TLS.
+- Máy chủ Internet dùng `--host` với tên DNS chung của API và UDP, `--cert-dir` trỏ thư mục riêng chứa `leaf.pem` và `leaf.key` cho tên đó, `--bind` là IPv4 của listener. Dùng TLS được hệ điều hành tin cậy. Thay cấu hình công khai khi chuyển đích. Dữ liệu và tài khoản thuộc từng môi trường. Chưa nghiệm thu triển khai cloud.
+
+#### Tùy chọn trong game Online
+
+Nhấn **Q** để xem bước đang làm. Chọn **Danh sách** để xem Q1–Q12, điều kiện mở, nơi nhận và trả, phần thưởng theo phái. Chọn một dòng chỉ mở thông tin. Dùng **Quay lại** để thao tác với nhiệm vụ đang theo dõi. Q9 tùy chọn có thể làm song song với tuyến chính. Hồ sơ cũ đã đến Q12 mà chưa có Q11 sẽ thấy Q11 ghi **Bỏ qua**. Khoản 320 Vàng của Q5 được ứng khi nhận, 80 Vàng được cộng khi trả.
+
+Nhấn **O** hoặc chọn bánh răng. Các tùy chọn được giữ khi đổi vùng và nối lại phiên, đặt lại khi đăng xuất. Có thể chỉnh tỷ lệ giao diện, âm lượng, bản đồ nhỏ, mũi tên nhiệm vụ và vòng nhặt đồ khi tự săn. Chọn **Phím tắt** để xem các phím trong bản đang chạy.
+
+Tự dùng bình HP, MP và thức ăn mặc định **tắt**. Nếu bật, nhân vật chỉ dùng bình khi chỉ số thấp hơn ngưỡng đã chọn và dùng thức ăn khi hiệu lực cũ đã hết. Các món được trừ từ túi sau khi máy chủ chấp nhận. Không dùng đồ trong kho. Tự hồi tạm ngưng khi tỷ thí. Phím 6, 7 và R vẫn dùng đồ thủ công theo luật hiện có.
+
+Khi thấy **[E] Nhặt** ở cuối màn hình, bấm E để nhặt đúng món đang được viền sáng. Giữ E không nhặt liên tiếp. Muốn chọn món khác, bấm biểu tượng của món đó trên mặt đất. Số giây trên biểu tượng cho biết còn bao lâu mới đến lượt nhặt. Máy chủ kiểm tra lại quyền, khoảng cách và sức chứa của túi.
+
+Khi bật **Tự săn [G]**, nhân vật tìm đồ của mình trong bán kính 3,5 m. Nếu có đường đi an toàn, nhân vật tiến đến món đồ rồi chờ máy chủ xác nhận đã vào tầm 1,5 m mới thử nhặt. Bấm di chuyển hoặc nhảy để ngừng tự săn. Vòng trong Tùy chọn cho biết phạm vi tìm đồ. Tắt vòng chỉ ẩn phần hiển thị. Món của người khác cần nhặt thủ công khi hết bảo vệ. Nếu túi đầy, dọn chỗ rồi dùng E. Với vật phẩm nhiệm vụ ở xa, xem điểm rơi trong nhật ký **Q**.
+
+Nếu bật **Tự săn** khi nhân vật đang rơi, hãy chờ tiếp đất. Khi quái ở ngoài tầm, máy chủ chọn chỗ đứng trên sàn của bãi săn. Người săn và người đứng xem thấy hiệu ứng khói khi đổi vị trí. Bật F12 để đối chiếu số lần đổi điểm săn với số lần hiệu chỉnh mạnh.
+
+#### DEV trong thế giới thử riêng
+
+Tạo thế giới thử bằng `--demo` với tên khác. Ví dụ dưới dùng cổng riêng để tránh trùng thế giới chính.
+
+```bash
+python3 tools/online_world.py --name buoitest --demo --bind 192.168.1.20 --build apps/game-unity/Builds --https 9443 --udp 9770 --start
+lab="$HOME/.local/share/huyenlo-worlds/demo/buoitest"
+python3 tools/online_demo.py "$lab/observer.json"
+```
+
+Dùng `huyenlo-server.json` trong `$lab` cho bản Client thử. Dùng `gm.json` thay `observer.json` chỉ trên máy vận hành khi cần hỗ trợ. Kênh quản trị chỉ lắng nghe trên loopback máy chủ, mặc định TCP 8444. Cả hai tệp đều chứa khóa riêng. Không gửi chúng cho người chơi.
+
+| Vai trò | Thao tác |
+| --- | --- |
+| Người chơi | F12 xem FPS, độ trễ, vùng, tick và sai lệch. **Giật** tính mọi lần hiệu chỉnh mạnh. **Trùng đổi điểm săn** đếm số lần trong đó bản tin xác nhận cũng ghi nhận server vừa đưa nhân vật đến vị trí săn mới. Khi thử nhảy thủ công, tắt Tự săn và so sánh hai bộ đếm trong cùng một vùng. Mở **Báo lỗi**, ghi thao tác, kỳ vọng và hiện tượng. **Lưu trên máy** ghi tệp vào `Reports` trong thư mục dữ liệu Unity. **Lưu và gửi mã** yêu cầu đánh dấu ở server. Gửi mã cho người vận hành. Mô tả ở lại trên máy. |
+| QA | F12 trên `client-qa` có thêm vạch xanh vị trí dự đoán và vạch vàng ở tick server đã xác nhận, mục tiêu, hồi chiêu và kết quả thao tác. Hai vạch có thể cách nhau khi đang chạy vì độ trễ. |
+| Quan sát | Enter cập nhật, `a` xem tất cả. Nhập ID để xem phiên và giao dịch. Dán mã báo lỗi để tra 100 báo cáo gần nhất từ lúc API khởi động. Đối chiếu nhân vật, phiên, vùng và tick nếu trùng mã. |
+| GM demo | Chỉ dùng `safe` khi nhân vật kẹt ngoài làng. Kiểm tra ID, tên, phiên, vùng, trạng thái và số dư. Xem trước, nhập lý do và xác nhận lại ID. Khi mất phản hồi, dùng `retry` với đúng mã cũ. Đợi trạng thái `committed` rồi kiểm tra vị trí và tiến trình. |
+
+**Khi bị giật lúc nhảy**, mở F12 và chọn **Báo lỗi → Lưu và gửi mã** ngay sau khi gặp lỗi. Có thể bổ sung mô tả rồi bấm **Lưu trên máy**. Dữ liệu trên máy chủ demo tính tới lúc nhận mã, tối đa 10 giây trong lần vào vùng hiện tại. Bảng tóm tắt các mốc rời đất, nhảy trên không, tiếp đất và đổi điểm săn. Nhấn `d` để xem từng mẫu cách nhau 5 tick (0,1 giây). Xem độ cao Y, vận tốc dọc Vy, tiếp đất, số lần nhảy trên không và lượt đổi điểm săn. Đối chiếu ACK và tick với tệp trên máy người chơi. Chuyển vùng hoặc kết nối lại bắt đầu chuỗi mẫu mới. Khi API đã khởi động lại, log `REPORT id=` còn giúp tìm mốc thời gian nếu log vẫn được lưu.
+
+**Tiến trình demo** dùng luật của game. Người chơi làm nhiệm vụ, kiếm Vàng, nhận trang bị và chọn phái trong game. Nếu cần trình diễn PK, dùng hai nhân vật đã chơi tới điều kiện tỷ thí và có đủ tiền cược. GM không cấp Vàng, vật phẩm, cấp độ, phái hoặc hồi HP/MP. Gỡ kẹt giữ nguyên tiến trình, HP và MP. Người quan sát chỉ có quyền đọc.
 
 <a id="demo-compose"></a>
 ### Demo Online trong bốn cửa sổ
@@ -172,7 +227,8 @@ Thêm `--headless` sau thư mục log để dùng hai Client Linux tắt đồ h
 
 Dùng bản Client và Dedicated cùng revision theo [hướng dẫn build](#unity-build). Với hai tài khoản khác nhau, cho A và B đi về hai phía để tách khỏi điểm xuất hiện chung. Đối chiếu tên, kiểu tóc và chuyển động từ cả hai cửa sổ. Dùng Tab để đổi mục tiêu hoặc nhấn vào người chơi. Khi đã chọn, nhấn E, Enter hoặc **Xem thông tin**. Nhấn 2 hoặc Esc để đóng. Esc khi không chọn ai sẽ ngắt phiên.
 
-- Giữ phím lên hoặc Space để nhảy hai nhịp. Trên cầu gỗ ở Vân Khê Thôn, nhấn xuống để rơi qua sàn, giữ xuống để chìm. Kiểm tra người kia vẫn đứng trên cầu.
+- Thử cả Online và Offline. Dùng A/D hoặc ←/→ để đi. A chỉ đi trái. Dùng E hoặc Enter để đánh hay tương tác. Dùng W, ↑ hoặc Space để nhảy. Giữ phím hoặc thả rồi nhấn lại để nhảy nhịp hai. Thử giữ W rồi nhấn Space đồng thời để kiểm tra không phát sinh lần nhấn mới.
+- Trên cầu gỗ ở Vân Khê Thôn, nhấn S hoặc ↓ để rơi qua sàn. Giữ phím để chìm khi ở mặt nước. Kiểm tra người kia vẫn đứng trên cầu. Trong ô chat, gõ WASD và dấu cách rồi đóng bằng Esc. Nhân vật phải đứng yên và không tung chiêu.
 - Cho B qua cổng đông khi A đang xem B. Bảng thông tin và mục tiêu trên A phải biến mất. Cho A đi theo và kiểm tra mỗi người chỉ thấy một bản của người kia. Khi quay lại, kiểm tra camera không vượt ra ngoài biên map.
 - Dùng bản QA và Backend riêng như phần trên. Lệnh sau tạo ba tài khoản, chạy ba tiến trình Unity, đăng nhập lại một nhân vật và dùng proxy UDP loopback riêng cho từng Client. Thay 17770 bằng cổng Dedicated thực tế. Thư mục log phải chưa tồn tại.
 
@@ -184,7 +240,7 @@ Thêm `--headless` để tắt đồ họa. Với `--network`, proxy đặt tr�
 
 ## ONL-05 — Kiểm tra chiến đấu chung
 
-Build lại cả Dedicated và Client cùng revision. Khởi động Backend để áp dụng migration V002 trước khi chạy Dedicated. Dùng hai nhân vật mới, qua cổng đông Vân Khê Thôn tới Sương Hoa Nguyên, chọn cùng một Nấm Yêu bằng chuột hoặc F. Đứng gần quái rồi giữ A hoặc nhấn 1. Phím 1–3 dùng các chiêu đã học của phái. Kiểm tra thanh HP mục tiêu, hồi chiêu, MP và thưởng trên từng cửa sổ.
+Build lại cả Dedicated và Client cùng revision. Khởi động Backend để áp dụng migration V002 trước khi chạy Dedicated. Dùng hai nhân vật đã trang bị vũ khí, qua cổng đông Vân Khê Thôn tới Sương Hoa Nguyên và bấm vào cùng một Nấm Yêu. Đứng gần quái rồi giữ **E** để đánh. Phím **3–5** chọn chiêu đã học, **1–2** dùng ngay chiêu tương ứng nếu đã mở khóa. Kiểm tra thanh HP mục tiêu, hồi chiêu, MP và thưởng trên từng cửa sổ.
 
 - Shift+H bật hoặc dừng Thiên Biến Lệnh trong Online. Chọn loài, bật ưu tiên Linh Biến hoặc tắt để bỏ qua. Di chuyển tay để ngừng săn. M hiện tổng số đang sống trên map. Boss và Bù Nhìn chỉ nhận đòn thủ công.
 - Dùng nhân vật thử đã học chiêu Kiếm và Cung để kiểm tra sát thương lan, Bỏng, Đóng Băng và Làm Chậm Boss. Nhân vật mới chỉ có đòn cơ bản. Chọn tài khoản thử riêng vì nhân vật gục vẫn giữ HP bằng 0 khi đăng nhập lại. Luồng hồi sinh thuộc ONL-09.
@@ -212,19 +268,24 @@ qa="$HUYENLO_BUILD_DIR/QA/Client/HuyenLo.x86_64"
 logs="$(mktemp -d)/economy"
 # Dừng Dedicated thử nghiệm trước khi tạo nhân vật và đồ rơi.
 python3 tools/check_online_economy.py prepare "$qa" "$logs" --game-port 17770
+python3 tools/check_online_hunt_loot.py "$qa" "$logs/hunt" --game-port 17770 prepare
 # Mở Dedicated mới, chờ ECONOMY_READY.
 python3 tools/check_online_economy.py run "$qa" "$logs" --game-port 17770 --headless
+python3 tools/check_online_hunt_loot.py "$qa" "$logs/hunt" --game-port 17770 --headless run
 # Khởi động lại API và Dedicated với cùng DB và thư mục đối soát.
 python3 tools/check_online_economy.py verify "$qa" "$logs" --game-port 17770 --headless
 ```
 
 Bỏ `--headless` ở bước `run` để kiểm tra đồ họa. Dữ liệu thử cấp 20 gồm áo +3 và +7. Công cụ kiểm tra phí mỗi lần thử và so sánh toàn bộ ID, vị trí, số lượng, cấp cường hóa, binding, Vàng và revision sau khi đăng nhập lại. Hai món tranh nhặt được tạo trước khi Dedicated khởi động để luôn có cùng điều kiện FFA.
 
+Tại Mộc An, chọn **Nghỉ ngơi** trong hội thoại hoặc trong **Kho đồ**. Bài thử kiểm tra hồi đầy HP và MP hai lần liên tiếp, giữ nguyên Vàng và vật phẩm, từ chối khi đứng ở lò rèn và kiểm tra lại HP và MP sau khi đăng xuất rồi khởi động lại dịch vụ.
+
 ## ONL-07 — Nhiệm vụ và thuộc tính
 
 Chạy Backend để áp dụng V004 trước khi bật Dedicated. Dùng Client và Dedicated cùng revision. Xem [tuyến Online P0](../01-design/quests-and-narrative.md#online-p0).
 
 - **Q** hoặc **C** mở sổ nhiệm vụ và bảng cộng điểm. Đến gần NPC để nhận, thỉnh giáo, nhập phái và trả nhiệm vụ. **E** vẫn mở dịch vụ mua bán, kho và rèn.
+- **J** xem điểm Hành Trình, tiến độ ba chương và mục tiêu hiện tại. Mục **Phiên này** ghi số lần hạ quái được tính điểm, trả nhiệm vụ, kết chương và thắng tỷ thí. Số trong ngoặc là điểm mỗi lượt. Đổi vùng và nối lại phiên giữ nguyên thống kê. Đăng nhập mới bắt đầu đếm lại và giữ tổng điểm đã lưu. Mở danh sách trong **Q** để xem điểm khi trả từng nhiệm vụ. Điểm Hành Trình được tính riêng với Vàng.
 - Học bí kíp từ túi. Khi đủ điều kiện Q6, tháo kiếm cũ rồi đến đúng sư phụ để chọn phái. Bình MP dùng khi thiếu Linh lực.
 - Đồ nhiệm vụ chỉ hiện cho chủ nhân. Sau 60 giây, quay lại tọa độ trong sổ và chọn **Hiện lại đồ ở nguồn**. Dọn ô trống trước khi nhặt. Thoát game hoặc đổi vùng vẫn giữ quyền nhận.
 
@@ -241,7 +302,7 @@ Khởi động Backend để áp dụng V005 trước khi bật Dedicated. Clien
 
 - **H** mở bảng chat của vùng hiện tại. **Enter** gửi tin hoặc mở ô nhập nếu chưa chọn thao tác chính. **Esc** đóng bảng. Chuyển vùng sẽ xóa các tin gần đây.
 - Ở Vân Khê Thôn, bấm tên người chơi hoặc **Tab** rồi chọn **Tỷ thí [V]**. Cũng có thể đến gần Hạo Vũ, mở **Q** rồi chọn đối thủ. Kiểm tra [mức cược và phí](../01-design/items-and-economy.md#pvp-online) trước khi nhận lời.
-- Trong đài, di chuyển khi đếm ngược. Sau khi giao đấu, dùng **A** hoặc các phím **1–3** cho chiêu đã học, **6/7** cho bình HP/MP. Chọn **Về thôn** sau khi có kết quả. Người đã nhận Q9 và đủ điều kiện trả riêng ở Hạo Vũ.
+- Trong đài, di chuyển khi đếm ngược. Khi bắt đầu giao đấu, di chuyển bằng mũi tên hoặc WASD, nhảy bằng Space. Dùng **3–5** để chọn chiêu đã học rồi giữ **E** để đánh. Phím **6/7** dùng bình HP/MP. Chọn **Về thôn** sau khi có kết quả. Người đã nhận Q9 và đủ điều kiện trả riêng ở Hạo Vũ.
 - Cụm thử nghiệm cần database riêng. Dùng cùng biến môi trường và Client QA như ONL-07. Lệnh chat tạo ba nhân vật mới. Hai lượt PvP tạo dữ liệu cấp 17 qua API nội bộ và chạy bốn tiến trình mỗi lượt. Dùng thư mục log mới, dùng `--render-one` thay `--headless` để chụp giao diện trên một Client trong lượt PvP.
 
 ```bash
@@ -257,6 +318,7 @@ python3 tools/check_online_pvp.py "$qa" /tmp/hl-draw --game-port 17770 --headles
 Dùng Client và Dedicated cùng revision. Gói đồng bộ đã thay đổi. Khởi động Backend mới trước Dedicated, giữ PostgreSQL 16 cùng schema V005. Hai API mới chỉ dành cho Dedicated. Xem [quy tắc phiên và khôi phục](../02-technical/online-and-persistence.md#profile-authority).
 
 - Khi đứt mạng tạm thời ngoài đài, giữ nguyên cửa sổ game để tự nối lại. Thời gian phát hiện nằm trong 15 giây. Nhân vật vẫn chịu sát thương. Bấm Esc nếu muốn quay về chọn nhân vật. Mở game mới phải chờ phiên cũ đóng.
+- Nếu tự nối lại khi vẫn đang chơi, đối chiếu dòng `RECONNECT started` ở Client với `GRACE` của nhân vật trên Dedicated. `reason=silence` là Client hết thời gian chờ phản hồi, `reason=transport` là kết nối đã đóng. `silent` ghi số giây từ tín hiệu hợp lệ gần nhất ở mỗi bên, `ack` là mốc lệnh di chuyển server đã xử lý. Các mốc này giúp khoanh vùng, chưa đủ kết luận lỗi đường truyền.
 - Khi kiệt sức, chọn **1** dùng Hồi Sinh Phù, **2** về Vân Khê Thôn hoặc **Esc** quan sát rồi **R** mở lại lựa chọn. Các lựa chọn này chỉ xuất hiện ngoài trận PvP.
 - Chạy bằng tài khoản thử trên database riêng. Dùng các biến môi trường và Client QA như ONL-08. Lệnh đo tải trên Linux đọc CPU và RSS từ PID của tiến trình Dedicated. Đặt `HUYENLO_TICK_STATS=1` trước khi bật Dedicated để kiểm tra thành phần scene và ghi p95, p99 thời gian mô phỏng mỗi 250 tick. Gán `dedicated_pid` bằng PID của tiến trình Unity Server.
 
@@ -266,6 +328,7 @@ python3 tools/check_online_recovery.py "$qa" /tmp/hl-lost --game-port 17770 --ca
 
 # Sau khi Dedicated báo sẵn sàng, dùng lại thư mục vừa tạo cho ca tranh đồ và Q9.
 python3 tools/check_online_recovery.py "$qa" /tmp/hl-lost --game-port 17770 --headless --case transactions
+python3 tools/check_online_recovery.py "$qa" /tmp/hl-short --game-port 17770 --headless --case short
 python3 tools/check_online_recovery.py "$qa" /tmp/hl-recovery --game-port 17770 --headless
 python3 tools/check_online_load.py "$qa" /tmp/hl-load --game-port 17770 --headless --pid "$dedicated_pid"
 ```
