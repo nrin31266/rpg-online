@@ -292,7 +292,7 @@ Mọi loại Hồi Nguyên Dịch dùng chung hiệu lực hồi nhanh HP (**3 s
 
 Tẩy Mạch Phù: 1.200 Vàng tại Mộc An, stock vô hạn. Gameplay reset giữ class/level/gear/quest/learned skills theo Combat owner.
 
-Food tạm ngừng hồi HP/MP khi actor đang gục nhưng **giữ nguyên thời hạn còn lại qua lần tử vong** để tiếp tục hồi sau khi hồi sinh. Mất phiên xóa Food runtime; resume phiên còn sống giữ state theo Online owner.
+Food tạm ngừng hồi HP/MP khi actor đang gục nhưng **giữ nguyên thời hạn còn lại qua lần tử vong** để tiếp tục hồi sau khi hồi sinh. Online giữ hạn dùng thực khi đăng xuất hoặc mất phiên. Thời gian vẫn trôi khi vắng mặt, không cộng bù HP hay MP. Xem [cơ chế lưu](../02-technical/online-and-persistence.md#profile-authority).
 
 <a id="inventory-contract"></a>
 

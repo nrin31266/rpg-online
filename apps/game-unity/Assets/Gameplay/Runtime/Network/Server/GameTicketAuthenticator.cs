@@ -110,6 +110,7 @@ namespace HuyenLo.Probes.Network
                 yield break;
             }
             p.zone = host.Recover(state.checkpoint, out var feet);
+            RestoreFood(p, state.food);
             p.motor = OnlineZone.Spawn(p.zone, feet);
             if (!p.motor) { p.connection.Disconnect(true); yield break; }
             OnAuthenticationResult?.Invoke(p.connection, true);

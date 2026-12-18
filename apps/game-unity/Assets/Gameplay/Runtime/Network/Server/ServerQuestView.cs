@@ -73,6 +73,8 @@ namespace HuyenLo.Probes.Network
                 ("Q6", 3) => "Trang bị vũ khí I, học bí kíp và cộng điểm",
                 ("Q8", 0) => $"Nhặt Dấu Trọc Khí từ Trúc Giáp Thú · {q.count}/{q.Materials}",
                 ("Q10", _) when q.version < 2 => $"Nhặt Vật Chứng từ Đoạt Mạch Tặc · {q.count}/3",
+                ("Q10", _) => $"{def.steps[q.group].summary} · {q.count}/{(q.group == 0 ? q.FirstEvidence : q.Materials - q.FirstEvidence)}",
+                ("Q11", 0) => $"Nhặt Nguyên Liệu Cổ Ấn từ Xích Nham Lực Sĩ · {q.count}/{q.Materials}",
                 ("Q11", >= 3) => "Đặt ấn · " + string.Join(" · ", new[] { "Trúc Ảnh Lâm", "Bạch Vân Nhai", "Xích Nham Cốc" }
                     .Where((_, i) => (q.seals & (1 << i)) == 0)),
                 _ => def.steps[q.group].summary + (def.steps[q.group].requiredCount > 1 ? $" · {q.count}/{def.steps[q.group].requiredCount}" : "")

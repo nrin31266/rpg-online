@@ -30,6 +30,7 @@ namespace HuyenLo.Probes.Network
             public string commandId = Guid.NewGuid().ToString();
             public long characterId, sessionGeneration, expectedRevision, gold;
             public int outfitId;
+            public string foodTemplateId;
             public InventoryEntry[] items;
         }
 
@@ -53,6 +54,7 @@ namespace HuyenLo.Probes.Network
             public long newRevision, sequence;
             public InventoryEntry[] items;
             public InventoryEntry claimedItem;
+            public FoodEffect food;
         }
 #pragma warning restore CS0649
 
@@ -94,7 +96,7 @@ namespace HuyenLo.Probes.Network
                 pending = p.Busy, items = p.state.items, message = notice, potion = potion,
                 hpCooldown = Mathf.Max(0, p.hpEffect.ready - combatClock),
                 mpCooldown = Mathf.Max(0, p.mpEffect.ready - combatClock),
-                food = p.food?.id, foodRemaining = Mathf.Max(0, p.foodEnd - combatClock)
+                food = p.food?.id, foodRemaining = p.FoodRemaining
             });
         }
 
@@ -170,6 +172,7 @@ namespace HuyenLo.Probes.Network
 
         IEnumerator CommitInventory(Player p, Change change, string notice, bool gear, ItemDefinition food, bool returnToVillage = false)
         {
+            change.foodTemplateId = food?.id;
             var call = new Post<Result>();
             yield return Submit(change is ProgressChange ? "quests/commit" : "economy/commit", change, call);
             p.mutations.Dequeue();
@@ -216,12 +219,7 @@ namespace HuyenLo.Probes.Network
                     yield break;
                 }
             }
-            if (food != null && p.Alive)
-            {
-                p.food = food;
-                p.foodEnd = combatClock + (food.foodDurationSeconds > 0 ? food.foodDurationSeconds : 1800);
-                p.nextFood = combatClock + ArenaEconomySession.FoodTickIntervalSeconds;
-            }
+            if (food != null) RestoreFood(p, call.response.food);
             if (gear)
             {
                 RefreshStats(p);

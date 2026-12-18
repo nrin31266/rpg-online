@@ -48,10 +48,18 @@ namespace HuyenLo.Probes.Network
             public string id, questId, source, mapId, templateId;
             public float x, y;
         }
+        [Serializable] internal sealed class FoodEffect
+        {
+            public string templateId;
+            internal static float RemainingSeconds(long expiry, long now) =>
+                Mathf.Clamp((expiry - now) / 1000f, 0, 1800);
+            public long expiresAtMs;
+        }
         [Serializable] internal sealed class Aggregate
         {
             public long sessionGeneration;
             public Core character;
+            public FoodEffect food;
             public Attributes attributes;
             public InventoryEntry[] items;
             public Quest[] quests;

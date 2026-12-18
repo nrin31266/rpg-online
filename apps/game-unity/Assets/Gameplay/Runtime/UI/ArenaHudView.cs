@@ -458,8 +458,15 @@ namespace HuyenLo.Probes.UI
 
         private void MarkTrackerDirty() => trackerDirty = true;
 
+        private void PlaceMapInfoAfterQuest()
+        {
+            if (mapInfoRoot && questTrackerRoot && mapInfoRoot.transform.parent == questTrackerRoot.transform.parent)
+                mapInfoRoot.transform.SetAsLastSibling();
+        }
+
         private void Start()
         {
+            PlaceMapInfoAfterQuest();
             if (router == null) router = GetComponentInParent<ArenaUiRouter>();
             CacheQuestTrackerTitle();
             EnsureDevDockButton();

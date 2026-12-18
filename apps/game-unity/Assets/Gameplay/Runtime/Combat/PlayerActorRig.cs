@@ -74,6 +74,8 @@ namespace HuyenLo.Probes
             weaponHand = weaponHand
         };
 
+        private int figureOrder = PlayerVisualCore.RemotePlayerGroupOrder;
+
         public void Configure(
             BambooProbeAppearances appearancesAsset,
             BambooProbeSkillPreview skillSource,
@@ -81,8 +83,9 @@ namespace HuyenLo.Probes
             int outfitIdx,
             int headIdx,
             bool bow,
-            bool armed = true)
+            bool armed = true, bool localPlayer = false)
         {
+            figureOrder = localPlayer ? PlayerVisualCore.LocalPlayerGroupOrder : PlayerVisualCore.RemotePlayerGroupOrder;
             appearances = appearancesAsset;
             sharedMaterial = spriteMaterial;
             transform.localScale = Vector3.one;
@@ -151,7 +154,7 @@ namespace HuyenLo.Probes
             if (front == null) front = MakeLayer("Front", PlayerVisualCore.SortingOrderFront);
             if (actionWeapon == null) actionWeapon = MakeLayer("ActionWeapon", PlayerVisualCore.SortingOrderActionWeapon);
             if (weaponHand == null) weaponHand = MakeLayer("WeaponHand", PlayerVisualCore.SortingOrderWeaponHand);
-            PlayerVisualCore.ApplyCanonicalSorting(Layers, PlayerVisualCore.RemotePlayerGroupOrder);
+            PlayerVisualCore.ApplyCanonicalSorting(Layers, figureOrder);
 
             int neededLayers = 0;
             if (skillCatalog?.profiles != null)
@@ -416,7 +419,8 @@ namespace HuyenLo.Probes
                 for (int d = 0; d < frame.draws.Length && layerCursor < vfxLayers.Length; d++)
                 {
                     var dr = frame.draws[d];
-                    if (dr.role == "mob" || dr.role == "target-impact" || dr.role == "projectile") continue;
+                    if (dr.role == "mob" || dr.role == "target-impact" || dr.role == "projectile" ||
+                        (activeSkillIndex == 5 && (dr.role == "source-vfx-1" || dr.role == "source-vfx-2"))) continue;
                     PaintDraw(layerCursor++, dr, currentPos);
                 }
             }
@@ -433,7 +437,7 @@ namespace HuyenLo.Probes
             var sg = vfxGroups[slot];
             bool sourceVfx = draw.role != null && draw.role.StartsWith("source-vfx", StringComparison.Ordinal);
             sg.enabled = sourceVfx;
-            sg.sortingOrder = draw.role == "source-vfx-0" ? 90 : 180;
+            sg.sortingOrder = draw.role == "source-vfx-0" ? PlayerVisualCore.RearSkillOrder : PlayerVisualCore.FrontSkillOrder;
             sr.sprite = draw.sprite >= 0 && draw.sprite < skillFragments.Length ? skillFragments[draw.sprite] : null;
             sr.sortingOrder = draw.order;
             if (sr.sprite == null) return;

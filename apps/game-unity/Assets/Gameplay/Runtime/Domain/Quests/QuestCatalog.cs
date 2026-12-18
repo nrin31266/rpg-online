@@ -57,7 +57,7 @@ namespace HuyenLo.Gameplay.Domain
                 id = "Q3",
                 order = 3,
                 title = "Sơ Thức Kiếm Phong",
-                description = "Trang bị Khuyết Nhận Kiếm do Bách Luyện rèn thử, tới Thanh Trúc Viện trảm 4 Bù Nhìn luyện chiêu rồi về phục mệnh.",
+                description = "Trang bị Khuyết Nhận Kiếm do Bách Luyện rèn thử, tới Thanh Trúc Viện trảm 3 Bù Nhìn luyện chiêu rồi về phục mệnh.",
                 giverNpcId = "BachLuyen",
                 turnInNpcId = "BachLuyen",
                 requiredLevel = 3,
@@ -65,7 +65,7 @@ namespace HuyenLo.Gameplay.Domain
                 steps = new[]
                 {
                     new QuestStepDefinition { stepId = "Q3_S1", summary = "Trang bị Khuyết Nhận Kiếm từ hành trang [F]", objectiveKind = QuestObjectiveKind.Equip, targetId = "wpn_khuyet_nhan_kiem", targetMapId = "VanKheThon", grantsItemId = "wpn_khuyet_nhan_kiem", grantsItemQuantity = 1 },
-                    new QuestStepDefinition { stepId = "Q3_S2", summary = "Đến sân tập Thanh Trúc Viện phá 4 Bù Nhìn", objectiveKind = QuestObjectiveKind.Kill, targetId = "arena-0", requiredCount = 4, targetMapId = "ThanhTrucVien" }
+                    new QuestStepDefinition { stepId = "Q3_S2", summary = "Đến sân tập Thanh Trúc Viện phá 3 Bù Nhìn", objectiveKind = QuestObjectiveKind.Kill, targetId = "arena-0", requiredCount = 3, targetMapId = "ThanhTrucVien" }
                 },
                 reward = new QuestRewardDefinition { exp = 0 }
             },
@@ -74,7 +74,7 @@ namespace HuyenLo.Gameplay.Domain
                 id = "Q4",
                 order = 4,
                 title = "Trừ Yêu Luyện Kiếm",
-                description = "Mua và ăn Mạch Hương Bính tại tiệm Yên Thảo, rồi sang Sương Hoa Nguyên diệt Nấm Yêu, thu thập 5 Nấm Sương mang về giao Yên Thảo để nhận Hắc Giáp hộ thân.",
+                description = "Mua và ăn Mạch Hương Bính tại tiệm Yên Thảo, rồi sang Sương Hoa Nguyên diệt Nấm Yêu, thu thập 3 Nấm Sương mang về giao Yên Thảo để nhận Hắc Giáp hộ thân.",
                 giverNpcId = "YenThao",
                 turnInNpcId = "YenThao",
                 requiredLevel = 3,
@@ -83,7 +83,7 @@ namespace HuyenLo.Gameplay.Domain
                 {
                     new QuestStepDefinition { stepId = "Q4_Buy", summary = "Mua Mạch Hương Bính tại tiệm Yên Thảo", objectiveKind = QuestObjectiveKind.TriggerAction, targetId = "BuyFood", targetMapId = "VanKheThon" },
                     new QuestStepDefinition { stepId = "Q4_Eat", summary = "Ăn Mạch Hương Bính để hồi phục khi đi săn", objectiveKind = QuestObjectiveKind.TriggerAction, targetId = "UseFood", targetMapId = "VanKheThon" },
-                    new QuestStepDefinition { stepId = "Q4_S1", summary = "Thu Nấm Sương từ Nấm Yêu ở Sương Hoa Nguyên", objectiveKind = QuestObjectiveKind.Collect, targetId = "q_nam_suong", targetMapId = "SuongHoaNguyen", requiredCount = 5, dropMobId = "arena-53", dropChance = .40f, consumesItemId = "q_nam_suong", consumesItemQuantity = 5 }
+                    new QuestStepDefinition { stepId = "Q4_S1", summary = "Thu Nấm Sương từ Nấm Yêu ở Sương Hoa Nguyên", objectiveKind = QuestObjectiveKind.Collect, targetId = "q_nam_suong", targetMapId = "SuongHoaNguyen", requiredCount = 3, dropMobId = "arena-53", dropChance = .40f, consumesItemId = "q_nam_suong", consumesItemQuantity = 3 }
                 },
                 reward = new QuestRewardDefinition
                 {
@@ -98,7 +98,7 @@ namespace HuyenLo.Gameplay.Domain
                 id = "Q5",
                 order = 5,
                 title = "Hành Trang Xuất Sơn",
-                description = "Mặc Hắc Giáp vừa nhận, mua 2 Hồi Nguyên Dịch I và 2 Tụ Linh Dịch I rồi ra Sương Hoa Nguyên săn 8 Sương Lang.",
+                description = "Mặc Hắc Giáp vừa nhận, mua 2 Hồi Nguyên Dịch I và 2 Tụ Linh Dịch I rồi ra Sương Hoa Nguyên săn 6 Sương Lang.",
                 giverNpcId = "YenThao",
                 turnInNpcId = "YenThao",
                 requiredLevel = 4,
@@ -108,7 +108,7 @@ namespace HuyenLo.Gameplay.Domain
                     new QuestStepDefinition { stepId = "Q5_S1", summary = "Mặc Hắc Giáp từ hành trang [F]", objectiveKind = QuestObjectiveKind.Equip, targetId = "arm_1_hac_giap", targetMapId = "VanKheThon" },
                     new QuestStepDefinition { stepId = "Q5_S2", summary = "Mua Hồi Nguyên Dịch I tại tiệm Yên Thảo", objectiveKind = QuestObjectiveKind.TriggerAction, targetId = "BuyHp", targetMapId = "VanKheThon", requiredCount = 2 },
                     new QuestStepDefinition { stepId = "Q5_S3", summary = "Mua Tụ Linh Dịch I tại tiệm Yên Thảo", objectiveKind = QuestObjectiveKind.TriggerAction, targetId = "BuyMp", targetMapId = "VanKheThon", requiredCount = 2 },
-                    new QuestStepDefinition { stepId = "Q5_S4", summary = "Đến Sương Hoa Nguyên hạ 8 Sương Lang", objectiveKind = QuestObjectiveKind.Kill, targetId = "arena-178", requiredCount = 8, targetMapId = "SuongHoaNguyen" }
+                    new QuestStepDefinition { stepId = "Q5_S4", summary = "Đến Sương Hoa Nguyên hạ 6 Sương Lang", objectiveKind = QuestObjectiveKind.Kill, targetId = "arena-178", requiredCount = 6, targetMapId = "SuongHoaNguyen" }
                 },
                 reward = new QuestRewardDefinition { catchUpTargetLevel = 5, gold = 80 }
             },
@@ -117,7 +117,7 @@ namespace HuyenLo.Gameplay.Domain
                 id = "Q6",
                 order = 6,
                 title = "Bái Sư Nhập Môn",
-                description = "Đến Thanh Trúc Viện thỉnh giáo Phong Du và Diệp Lam, chọn môn phái, trang bị binh khí bậc I, học bí kíp và cộng điểm. Dùng chiêu nhập môn phá 3 Bù Nhìn rồi hạ 6 Sương Lang.",
+                description = "Đến Thanh Trúc Viện thỉnh giáo Phong Du và Diệp Lam, chọn môn phái, trang bị binh khí bậc I, học bí kíp và cộng điểm. Dùng chiêu nhập môn phá 2 Bù Nhìn rồi hạ 4 Sương Lang.",
                 giverNpcId = "PhongDu",
                 turnInNpcId = QuestDefinition.ClassMentorNpcId,
                 requiredLevel = 5,
@@ -130,8 +130,8 @@ namespace HuyenLo.Gameplay.Domain
                     new QuestStepDefinition { stepId = "Q6_S4", summary = "Trang bị binh khí bậc I từ hành trang [F]", objectiveKind = QuestObjectiveKind.Equip, targetId = "ClassWeapon1", targetMapId = "ThanhTrucVien" },
                     new QuestStepDefinition { stepId = "Q6_S5", summary = "Dùng bí kíp nhập môn trong túi [F] để lĩnh ngộ chiêu thức", objectiveKind = QuestObjectiveKind.TriggerAction, targetId = "LearnIntroManual", targetMapId = "ThanhTrucVien" },
                     new QuestStepDefinition { stepId = "Q6_S6", summary = "Phân bổ ít nhất 1 điểm căn cốt (Thuộc tính [C])", objectiveKind = QuestObjectiveKind.TriggerAction, targetId = "AllocateAttribute", targetMapId = "ThanhTrucVien" },
-                    new QuestStepDefinition { stepId = "Q6_S7", summary = "Dùng chiêu nhập môn phá Bù Nhìn ở Thanh Trúc Viện", objectiveKind = QuestObjectiveKind.Kill, targetId = "arena-0", targetMapId = "ThanhTrucVien", requiresIntroSkill = true, requiredCount = 3 },
-                    new QuestStepDefinition { stepId = "Q6_S8", summary = "Dùng chiêu nhập môn hạ Sương Lang ở Sương Hoa Nguyên", objectiveKind = QuestObjectiveKind.Kill, targetId = "arena-178", targetMapId = "SuongHoaNguyen", requiresIntroSkill = true, requiredCount = 6 }
+                    new QuestStepDefinition { stepId = "Q6_S7", summary = "Dùng chiêu nhập môn phá Bù Nhìn ở Thanh Trúc Viện", objectiveKind = QuestObjectiveKind.Kill, targetId = "arena-0", targetMapId = "ThanhTrucVien", requiresIntroSkill = true, requiredCount = 2 },
+                    new QuestStepDefinition { stepId = "Q6_S8", summary = "Dùng chiêu nhập môn hạ Sương Lang ở Sương Hoa Nguyên", objectiveKind = QuestObjectiveKind.Kill, targetId = "arena-178", targetMapId = "SuongHoaNguyen", requiresIntroSkill = true, requiredCount = 4 }
                 },
                 reward = new QuestRewardDefinition
                 {
@@ -163,14 +163,14 @@ namespace HuyenLo.Gameplay.Domain
                 id = "Q8",
                 order = 8,
                 title = "Trúc Lâm Dị Biến",
-                description = "Tiến sâu vào Trúc Ảnh Lâm thu 5 Dấu Trọc Khí từ Trúc Giáp Thú, sau đó trảm 1 Trúc Giáp Thú Linh Biến đang bạo tẩu.",
+                description = "Tiến sâu vào Trúc Ảnh Lâm thu 3 Dấu Trọc Khí từ Trúc Giáp Thú, sau đó trảm 1 Trúc Giáp Thú Linh Biến đang bạo tẩu.",
                 giverNpcId = QuestDefinition.ClassMentorNpcId,
                 turnInNpcId = QuestDefinition.ClassMentorNpcId,
                 requiredLevel = 8,
                 prerequisiteQuestIds = new[] { "Q7" },
                 steps = new[]
                 {
-                    new QuestStepDefinition { stepId = "Q8_S1", summary = "Đến Trúc Ảnh Lâm thu 5 Dấu Trọc Khí từ Trúc Giáp Thú", objectiveKind = QuestObjectiveKind.Collect, targetId = "q_dau_troc_khi", dropMobId = "arena-131", dropChance = .35f, requiredCount = 5, targetMapId = "TrucAnhLam", consumesItemId = "q_dau_troc_khi", consumesItemQuantity = 5 },
+                    new QuestStepDefinition { stepId = "Q8_S1", summary = "Đến Trúc Ảnh Lâm thu 3 Dấu Trọc Khí từ Trúc Giáp Thú", objectiveKind = QuestObjectiveKind.Collect, targetId = "q_dau_troc_khi", dropMobId = "arena-131", dropChance = .35f, requiredCount = 3, targetMapId = "TrucAnhLam", consumesItemId = "q_dau_troc_khi", consumesItemQuantity = 3 },
                     new QuestStepDefinition { stepId = "Q8_S2", summary = "Tại Trúc Ảnh Lâm hạ 1 Trúc Giáp Thú Linh Biến", objectiveKind = QuestObjectiveKind.Kill, targetId = "arena-131", requiresLinhBien = true, requiredCount = 1, targetMapId = "TrucAnhLam" }
                 },
                 reward = new QuestRewardDefinition
@@ -208,15 +208,15 @@ namespace HuyenLo.Gameplay.Domain
                 id = "Q10",
                 order = 10,
                 title = "Xích Nham Tặc Ảnh",
-                description = "Lên Bạch Vân Nhai rồi sang Xích Nham Cốc truy quét Đoạt Mạch Tặc, thu 3 Vật Chứng Đoạt Mạch ở mỗi nơi để báo Hạo Vũ.",
+                description = "Lên Bạch Vân Nhai rồi sang Xích Nham Cốc truy quét Đoạt Mạch Tặc, thu 2 Vật Chứng Đoạt Mạch ở mỗi nơi để báo Hạo Vũ.",
                 giverNpcId = "HaoVu",
                 turnInNpcId = "HaoVu",
                 requiredLevel = 13,
                 prerequisiteQuestIds = new[] { "Q8" },
                 steps = new[]
                 {
-                    new QuestStepDefinition { stepId = "Q10_S1", summary = "Thu Vật Chứng từ Đoạt Mạch Tặc ở Bạch Vân Nhai", objectiveKind = QuestObjectiveKind.Collect, targetId = "q_vat_chung_doat_mach", targetMapId = "BachVanNhai", requiredCount = 3, dropMobId = "arena-222", dropChance = .4f },
-                    new QuestStepDefinition { stepId = "Q10_S2", summary = "Theo dấu Đoạt Mạch Tặc, thu Vật Chứng ở Xích Nham Cốc", objectiveKind = QuestObjectiveKind.Collect, targetId = "q_vat_chung_doat_mach", targetMapId = "XichNhamCoc", requiredCount = 3, dropMobId = "arena-222", dropChance = .4f, consumesItemId = "q_vat_chung_doat_mach", consumesItemQuantity = 6 }
+                    new QuestStepDefinition { stepId = "Q10_S1", summary = "Thu Vật Chứng từ Đoạt Mạch Tặc ở Bạch Vân Nhai", objectiveKind = QuestObjectiveKind.Collect, targetId = "q_vat_chung_doat_mach", targetMapId = "BachVanNhai", requiredCount = 2, dropMobId = "arena-222", dropChance = .4f },
+                    new QuestStepDefinition { stepId = "Q10_S2", summary = "Theo dấu Đoạt Mạch Tặc, thu Vật Chứng ở Xích Nham Cốc", objectiveKind = QuestObjectiveKind.Collect, targetId = "q_vat_chung_doat_mach", targetMapId = "XichNhamCoc", requiredCount = 2, dropMobId = "arena-222", dropChance = .4f, consumesItemId = "q_vat_chung_doat_mach", consumesItemQuantity = 4 }
                 },
                 reward = new QuestRewardDefinition
                 {
@@ -231,14 +231,14 @@ namespace HuyenLo.Gameplay.Domain
                 id = "Q11",
                 order = 11,
                 title = "Tái Lập Trấn Ấn",
-                description = "Săn Xích Nham Lực Sĩ tại Xích Nham Cốc lấy 6 Nguyên Liệu Cổ Ấn, giao Lâm Bá, nhờ Bách Luyện rèn 3 Mảnh Trấn Ấn rồi đặt tại 3 cấm điểm để mở thẳng đường vào Cổ Ấn Cấm Địa.",
+                description = "Săn Xích Nham Lực Sĩ tại Xích Nham Cốc lấy 4 Nguyên Liệu Cổ Ấn, giao Lâm Bá, nhờ Bách Luyện rèn 3 Mảnh Trấn Ấn rồi đặt tại 3 cấm điểm để mở thẳng đường vào Cổ Ấn Cấm Địa.",
                 giverNpcId = "BachLuyen",
                 turnInNpcId = "BachLuyen",
                 requiredLevel = 15,
                 prerequisiteQuestIds = new[] { "Q10" },
                 steps = new[]
                 {
-                    new QuestStepDefinition { stepId = "Q11_S1", summary = "Đến Xích Nham Cốc đoạt 6 Nguyên Liệu Cổ Ấn từ Xích Nham Lực Sĩ", objectiveKind = QuestObjectiveKind.Collect, targetId = "q_nguyen_lieu_co_an", dropMobId = "arena-203", dropChance = .35f, requiredCount = 6, targetMapId = "XichNhamCoc", consumesItemId = "q_nguyen_lieu_co_an", consumesItemQuantity = 6 },
+                    new QuestStepDefinition { stepId = "Q11_S1", summary = "Đến Xích Nham Cốc đoạt 4 Nguyên Liệu Cổ Ấn từ Xích Nham Lực Sĩ", objectiveKind = QuestObjectiveKind.Collect, targetId = "q_nguyen_lieu_co_an", dropMobId = "arena-203", dropChance = .35f, requiredCount = 4, targetMapId = "XichNhamCoc", consumesItemId = "q_nguyen_lieu_co_an", consumesItemQuantity = 4 },
                     new QuestStepDefinition { stepId = "Q11_S2", summary = "Về Vân Khê Thôn trình Nguyên Liệu Cổ Ấn cho Lâm Bá", objectiveKind = QuestObjectiveKind.Talk, targetId = "LamBa", targetMapId = "VanKheThon" },
                     new QuestStepDefinition { stepId = "Q11_S3", summary = "Nhờ Bách Luyện rèn phục hồi 3 Mảnh Trấn Ấn", objectiveKind = QuestObjectiveKind.Talk, targetId = "BachLuyen", targetMapId = "VanKheThon" },
                     new QuestStepDefinition { stepId = "Q11_S4", summary = "Đến Trúc Ảnh Lâm đặt Mảnh Trấn Ấn thứ nhất", objectiveKind = QuestObjectiveKind.Interact, targetId = "SealPlacement_1", targetMapId = "TrucAnhLam", consumesItemId = "q_manh_tran_an_1", consumesItemQuantity = 1 },
@@ -263,7 +263,7 @@ namespace HuyenLo.Gameplay.Domain
                 id = "Q12",
                 order = 12,
                 title = "Cổ Ấn Trấn Hồn",
-                description = "Tiến thẳng vào Cổ Ấn Cấm Địa, men theo các tầng đá hạ 10 Cổ Ấn Đao Vệ rồi xuống đáy hang dung nham trấn áp Thủ Lĩnh Huyền Nham Cự Thú.",
+                description = "Tiến thẳng vào Cổ Ấn Cấm Địa, men theo các tầng đá hạ 6 Cổ Ấn Đao Vệ rồi xuống đáy hang dung nham trấn áp Thủ Lĩnh Huyền Nham Cự Thú.",
                 giverNpcId = "LamBa",
                 turnInNpcId = "LamBa",
                 requiredLevel = 17,
@@ -271,7 +271,7 @@ namespace HuyenLo.Gameplay.Domain
                 steps = new[]
                 {
                     new QuestStepDefinition { stepId = "Q12_S1", summary = "Tiến vào Cổ Ấn Cấm Địa", objectiveKind = QuestObjectiveKind.EnterArea, targetId = "CoAnCamDia", targetMapId = "CoAnCamDia" },
-                    new QuestStepDefinition { stepId = "Q12_S2", summary = "Tại Cổ Ấn Cấm Địa hạ 10 Cổ Ấn Đao Vệ", objectiveKind = QuestObjectiveKind.Kill, targetId = "arena-218", requiredCount = 10, targetMapId = "CoAnCamDia" },
+                    new QuestStepDefinition { stepId = "Q12_S2", summary = "Tại Cổ Ấn Cấm Địa hạ 6 Cổ Ấn Đao Vệ", objectiveKind = QuestObjectiveKind.Kill, targetId = "arena-218", requiredCount = 6, targetMapId = "CoAnCamDia" },
                     new QuestStepDefinition { stepId = "Q12_S3", summary = "Tại Cổ Ấn Cấm Địa đánh bại Huyền Nham Cự Thú", objectiveKind = QuestObjectiveKind.Kill, targetId = "arena-141", requiredCount = 1, targetMapId = "CoAnCamDia" }
                 },
                 reward = new QuestRewardDefinition { exp = 0, gold = 1000 }

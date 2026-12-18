@@ -72,7 +72,11 @@ async def exercise(args):
         await asyncio.gather(enter(a), enter(b))
         m = await a.expect(r"MOB slot=0 life=(\d+) hp=(\d+) ")
         life, maximum = map(int, m.groups())
-        assert maximum == 49, m.group()
+        assert maximum == 43, m.group()  # Current Lv2 Nấm Yêu, Sương Hoa Nguyên.
+        first = await asyncio.gather(*(p.expect(fr"MOB slot=0 life={life} hp={maximum} .*effects=(\d+) .*mob=arena-53")
+                                       for p in (a, b)))
+        ice_bar = int(first[0][1]) & 16
+        assert int(first[1][1]) & 16 == ice_bar
         for command in [f"cast:0:0:{life}:0", f"cast:0:6:{life}:0", f"cast:0:0:{life}:-1"]:
             a.send(command)
             await a.expect("action=" + command)
@@ -91,6 +95,10 @@ async def exercise(args):
         for p in [a, b]:
             hits = [int(n) for n in re.findall(fr"DAMAGE slot=0 life={life} player=0 amount=(\d+)", p.log.read_text())]
             assert sum(hits) == maximum, hits
+            flags = [int(value) for value in re.findall(fr"MOB slot=0 life={life} .*effects=(\d+) ", p.log.read_text())]
+            assert flags and all(value & 16 == ice_bar for value in flags), flags
+            assert any(value >> 5 == 1 for value in flags), "missing skill 0 impact"
+        print("PASS consistent per-life bar color and shared impact on both clients")
         await asyncio.sleep(1)
         # Both clients see both casts. Each hears only its own cast and hit.
         logs = [p.log.read_text() for p in (a, b)]

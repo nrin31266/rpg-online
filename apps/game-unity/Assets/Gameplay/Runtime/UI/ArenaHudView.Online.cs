@@ -10,6 +10,17 @@ namespace HuyenLo.Probes.UI
     // disabled so its offline lifecycle, QuestSession and auto-input never run.
     public sealed partial class ArenaHudView
     {
+        CanvasGroup onlineHudGroup;
+        CanvasGroup[] onlinePeripheralHud;
+
+        public void SetOnlineWindow(bool open)
+        {
+            if (!onlineHudGroup || onlineHudGroup.blocksRaycasts != open) return;
+            onlineHudGroup.blocksRaycasts = !open;
+            foreach (var group in onlinePeripheralHud)
+                if (group) group.alpha = open ? 0 : 1;
+        }
+
         public RectTransform TrackerCard => (RectTransform)questTrackerRoot.transform;
 
         public void SetOnlineTracker(string body)
@@ -28,6 +39,10 @@ namespace HuyenLo.Probes.UI
         {
             enabled = false;
             router = null;
+            if (!TryGetComponent(out onlineHudGroup)) onlineHudGroup = gameObject.AddComponent<CanvasGroup>();
+            PlaceMapInfoAfterQuest();
+            foreach (var title in mapInfoRoot.GetComponentsInChildren<TMP_Text>(true))
+                if (title.name == "Title") title.text = zoneName;
             var ownCanvas = GetComponent<Canvas>();
             if (ownCanvas) ownCanvas.overrideSorting = false;
             foreach (var b in GetComponentsInChildren<Button>(true))
@@ -55,6 +70,8 @@ namespace HuyenLo.Probes.UI
             trackerExpanded = true;
             lastTrackerBody = null;
             questTrackerRoot.SetActive(!duel);
+            questTrackerBodyText.fontSize = 14.5f;
+            questTrackerBodyText.color = new Color(1f, .96f, .87f);
             questTrackerBodyText.text = "";
             questTrackerBodyText.gameObject.SetActive(true);
             targetRoot.SetActive(false);
@@ -70,6 +87,13 @@ namespace HuyenLo.Probes.UI
                 miniMap = local.GetComponentInChildren<ArenaTravelChart>(true);
                 local.Find("MiniMapTitle").GetComponent<TMP_Text>().text = zoneName;
             }
+            CanvasGroup Peripheral(Transform t)
+            {
+                if (!t) return null;
+                return t.TryGetComponent(out CanvasGroup group) ? group : t.gameObject.AddComponent<CanvasGroup>();
+            }
+            onlinePeripheralHud = new[] { Peripheral(local), Peripheral(executeButton.transform.parent),
+                Peripheral(quickHp.button.transform.parent), Peripheral(selectedSkillPillText.transform.parent) };
             var hunt = transform.Find("AutoHunt");
             if (hunt)
             {

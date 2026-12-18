@@ -9,13 +9,32 @@ namespace HuyenLo.Probes.UI
     public static class ArenaUiStyle
     {
         public static readonly Color TextLight = new Color(0.95f, 0.92f, 0.85f, 1f);
-        public static readonly Color TextMuted = new Color(0.75f, 0.70f, 0.63f, 1f);
+        public static readonly Color TextMuted = new Color(0.84f, 0.80f, 0.72f, 1f);
         public static readonly Color TextGold = new Color(1.00f, 0.88f, 0.56f, 1f);
         public static readonly Color TextPaper = new Color(0.16f, 0.12f, 0.09f, 1f);
         public static readonly Color TextGreen = new Color(0.45f, 0.92f, 0.56f, 1f);
         public static readonly Color TextRed = new Color(0.98f, 0.42f, 0.38f, 1f);
-        public static readonly Color TextPaperRed = new Color(0.72f, 0.14f, 0.12f, 1f);
-        public static readonly Color TextPaperGreen = new Color(0.11f, 0.46f, 0.21f, 1f);
+        public static readonly Color TextPaperRed = new Color(0.62f, 0.09f, 0.07f, 1f);
+        public static readonly Color TextPaperGreen = new Color(0.06f, 0.36f, 0.15f, 1f);
+
+        public static void FitOnlineWindow(RectTransform frame, Vector2 viewport)
+        {
+            // The right stack is 364 design units at 75% HUD scale. Include its margin
+            // and room for the raised banner above each window.
+            if (!frame || viewport.x <= 0 || viewport.y <= 0) return;
+            float rail = Mathf.Min(286f, viewport.x * .35f);
+            float width = Mathf.Min(viewport.x * .73f, viewport.x - rail - 16f);
+            // Command buttons extend below the frame. Keep both them and the header
+            // clear of the bottom toast and the top edge, including at 115% UI scale.
+            float footer = frame.Find("WindowCommands") ? 44f : 0f;
+            const float header = 16f;
+            float height = Mathf.Min(viewport.y * .8f, viewport.y - 112f);
+            float scale = Mathf.Min(1f, Mathf.Min(width / frame.sizeDelta.x,
+                height / (frame.sizeDelta.y + header + footer)));
+            float offset = Mathf.Min(0f, (viewport.x - frame.sizeDelta.x * scale) * .5f - rail);
+            frame.localScale = new Vector3(scale, scale, 1);
+            frame.anchoredPosition = new Vector2(offset, (footer - header) * .5f * scale);
+        }
 
         public static RectTransform CreateRect(string name, Transform parent)
         {

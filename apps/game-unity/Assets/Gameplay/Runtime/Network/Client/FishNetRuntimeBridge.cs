@@ -20,6 +20,7 @@ namespace HuyenLo.Probes.Network
         Camera view;
         ArenaAudioPresenter cues;
         ArenaFeedbackFxPresenter effectTemplate, effects;
+        InteractablePresenter.QuestArt questArt;
         UI.ArenaHudView hudTemplate, sharedHud;
         int epoch;
         uint lastTick;
@@ -48,6 +49,7 @@ namespace HuyenLo.Probes.Network
                 AudioListener.volume = previousVolume;
                 Physics2D.simulationMode = previousMode;
             }
+            questArt?.Dispose();
             OnlineRuntimeRegistry.UnregisterBridge(this);
         }
 
@@ -150,6 +152,8 @@ namespace HuyenLo.Probes.Network
                         if (!bank) bank = root.GetComponentInChildren<ArenaAudioPresenter>(true);
                         var fx = root.GetComponentInChildren<ArenaFeedbackFxPresenter>(true);
                         if (fx && !effectTemplate) effectTemplate = fx.CreateTemplate(transform);
+                        if (questArt == null && root.GetComponentInChildren<InteractablePresenter>(true) is { } props)
+                            questArt = props.CaptureQuestArt();
                         var actors = root.GetComponentInChildren<BambooProbeArena>(true);
                         if (actors && actors.Npcs != null) RememberNpcs(actors.Npcs);
                         var source = root.GetComponentInChildren<UI.ArenaHudView>(true);
@@ -316,9 +320,11 @@ namespace HuyenLo.Probes.Network
             Drive(ref input);
 #endif
             if (!zone || !IsConnected) return;
-            if (!economy.WalkToTarget(keys, ref input) && !consumed && !economy.Open && !hud.Inspecting)
+            bool walking = economy.WalkToTarget(keys, ref input);
+            if (!walking && !consumed && !economy.Open && !hud.Inspecting)
                 combat.Input(keys, ref input);
-            if (!blocked && !leaving) economy.TickSupplies();
+            if (!walking && economy.CanContinueHunt) combat.TickHunt();
+            if (!leaving && (!blocked || combat.Hunting && economy.CanContinueHunt)) economy.TickSupplies();
             // Keep the movement stream alive through loading and the full countdown.
             if (economy.InArena && !economy.CanFight) input = default;
             if (!economy.InArena) input.runMode = preferences.runMode;

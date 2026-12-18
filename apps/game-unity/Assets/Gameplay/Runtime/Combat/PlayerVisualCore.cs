@@ -32,7 +32,10 @@ namespace HuyenLo.Probes
         public const int SortingOrderActionWeapon = 40;
         public const int SortingOrderWeaponHand = 50;
 
+        public const int NetworkMobOrder = 80;
+        public const int RearSkillOrder = 90;
         public const int LocalPlayerGroupOrder = 100;
+        public const int FrontSkillOrder = 180;
         public const int RemotePlayerGroupOrder = 95;
         public const float DefaultDeathBlinkScale = 1.22f;
 

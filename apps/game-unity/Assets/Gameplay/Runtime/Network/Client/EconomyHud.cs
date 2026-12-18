@@ -46,7 +46,7 @@ namespace HuyenLo.Probes.Network
             static readonly string[] Tabs = { "Túi", "Kho", "Trang bị", "Cửa hàng" };
             static readonly string[] Shops = { "", "Yên Thảo", "Bách Luyện", "Mộc An" };
             readonly RectTransform canvas, overlay;
-            readonly TMP_Text toast;
+            readonly ArenaToastFeed notices;
             readonly TMP_Text[] quick = new TMP_Text[3];
             sealed class DropView
             {
@@ -69,7 +69,6 @@ namespace HuyenLo.Probes.Network
             long lastUtc;
             readonly List<(int npc, Vector2 point, RectTransform root)> shops = new();
             RectTransform frame;
-            float hideAt;
             int tab, page, quantity = 1, shop, lastSecond = -1;
             int? selectIndex;
             InventoryEntry? inspected;
@@ -105,10 +104,11 @@ namespace HuyenLo.Probes.Network
                 CreateVillagers();
                 overlay = CreateRect("Inventory", canvas);
                 Stretch(overlay);
-                overlay.gameObject.AddComponent<Image>().color = new Color(0, 0, 0, .5f);
+                overlay.gameObject.AddComponent<Image>().color = new Color(0, 0, 0, .12f);
                 overlay.gameObject.SetActive(false);
-                toast = Label(canvas, "", 0, 92, 620, 80, 16, TextGold);
-                toast.rectTransform.anchorMin = toast.rectTransform.anchorMax = new Vector2(.5f, 0);
+                var banner = ArenaToastFeed.CreateBanner(canvas, Zone.theme, out var label);
+                notices = new ArenaToastFeed(banner.gameObject, label, Zone.theme);
+                notices.ShowToast(true, "Đã tới " + ArenaStartMenuWindow.ResolveZoneDisplayName(Zone.id), ToastCategory.Zone);
             }
 
             Button Btn(Transform parent, string text, float x, float y, float width, Action click)
@@ -128,25 +128,10 @@ namespace HuyenLo.Probes.Network
                 return label;
             }
 
-            void Toast(string message)
-            {
-                toast.text = message;
-                toast.transform.SetAsLastSibling();
-                hideAt = Time.unscaledTime + (message.Length > 55 ? 6f : 2.5f);
-            }
+            void Toast(string message) => notices.ShowToast(false, message);
 
-            void PlaceToast(bool inBag)
-            {
-                var rect = toast.rectTransform;
-                var parent = inBag ? bagPanel : canvas;
-                if (rect.parent == parent) return;
-                // Follow FitPanel at every UI scale. Leave the forge cost on the right.
-                rect.SetParent(parent, false);
-                rect.anchorMin = rect.anchorMax = inBag ? new Vector2(.5f, .5f) : new Vector2(.5f, 0);
-                rect.anchoredPosition = inBag ? new Vector2(-183, -204) : new Vector2(0, 92);
-                rect.sizeDelta = inBag ? new Vector2(516, 36) : new Vector2(620, 80);
-                toast.fontSize = inBag ? 14 : 16;
-            }
+            internal void LevelUp(int level) =>
+                notices.ShowToast(true, $"Đã lên cấp {level}!", ToastCategory.Progression);
 
             int Nearby()
             {
@@ -503,21 +488,12 @@ namespace HuyenLo.Probes.Network
             internal void Draw()
             {
                 float now = Time.unscaledTime;
-                // The offline view includes nested canvases. Hide the entire HUD
-                // while a modal owns focus so its buttons cannot cover or eat clicks.
+                bridge.hud.RefitWindow();
                 if (bridge.sharedHud)
-                {
-                    var root = bridge.sharedHud.gameObject;
-                    bool visible = !Open && !Editing && !modal && !showDeath && !bridge.hud.Inspecting;
-                    if (root.activeSelf != visible) root.SetActive(visible);
-                }
+                    bridge.sharedHud.SetOnlineWindow(Open || bridge.hud.Inspecting || Editing || modal || showDeath);
                 bool inBag = Open && bagPanel && bagPanel.gameObject.activeSelf;
                 if (inBag) profileCard.TickPreview(now);
-                if (toast.text.Length > 0)
-                {
-                    if (now > hideAt) toast.text = "";
-                    else PlaceToast(inBag);
-                }
+                notices.UpdateToast();
                 int elapsed = (int)(now - snapshotTime);
                 if (elapsed != lastSecond)
                 {
@@ -531,8 +507,8 @@ namespace HuyenLo.Probes.Network
                         quick[2].text = Timer("Ăn [8]", state.foodRemaining);
                     }
                 }
-                if (CanPlaceSeal) Position(seal, sealPoint, 48);
-                if (rack && Zone.TryRack(out var point)) Position(rack, point, 48);
+                if (seal) DrawQuestTarget(seal, sealArt, sealPoint, true);
+                if (rack && Zone.TryRack(out var point)) DrawQuestTarget(rack, rackArt, point, false);
                 DrawPickupRange();
                 DrawVillagers();
                 if (drops.Count == 0)

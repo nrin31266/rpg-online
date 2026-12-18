@@ -73,6 +73,7 @@ namespace HuyenLo.Probes.Network
             string reason;
             if (op.action == EconomyOp.Sort)
             {
+                Notice = "Đã sắp xếp hành trang";
                 bag.SortAndMerge(id => (int)(catalog.Get(id)?.category ?? ItemCategory.Material), Stackable);
                 return null;
             }
@@ -96,6 +97,7 @@ namespace HuyenLo.Probes.Network
                 if (!bag.TryAddExistingUnique(worn)) return "Túi đầy!";
                 var slot = catalog.Get(worn.templateId).equipSlot;
                 equipped.Remove(slot);
+                Notice = "Đã tháo " + catalog.Get(worn.templateId).displayName;
                 if (slot == EquipmentSlot.Armor) Outfit = 0;
                 GearChanged = true;
                 return null;
@@ -115,8 +117,10 @@ namespace HuyenLo.Probes.Network
             switch (op.action)
             {
                 case EconomyOp.Split:
+                    Notice = $"Đã tách {count} × {def.displayName}";
                     return bag.TrySplitStack(index, count, Stackable, out _, out reason) ? null : reason;
                 case EconomyOp.Discard:
+                    Notice = $"Đã bỏ {def.displayName}";
                     return bag.TryDiscard(index, id => catalog.Get(id)?.category == ItemCategory.QuestItem,
                         op.confirmed, out reason) ? null : reason;
                 case EconomyOp.Sell:
@@ -144,6 +148,7 @@ namespace HuyenLo.Probes.Network
                     if (from == bag && (!def.canStoreInStorage || item.binding != ItemBinding.None))
                         return "Không thể gửi vật phẩm này";
                     if (!from.TryRemoveFromSlot(index, count, out var moved)) return "Số lượng không hợp lệ";
+                    Notice = (from == bag ? "Đã gửi kho " : "Đã rút khỏi kho ") + $"{count} × {def.displayName}";
                     var to = from == bag ? storage : bag;
                     if (!def.stackable) return to.TryAddExistingUnique(moved) ? null : "Không đủ ô trống";
                     if (!to.TryAdd(def, count, out var touched, item.rarity, item.enhanceLevel, item.binding))

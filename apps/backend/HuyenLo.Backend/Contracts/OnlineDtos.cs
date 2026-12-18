@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace HuyenLo.Backend.Contracts;
 
@@ -99,6 +100,8 @@ public sealed record CheckpointDto(
 
 public sealed record QuestRight(Guid Id, string QuestId, string Source, string MapId, string TemplateId, float X, float Y);
 
+public sealed record FoodEffectDto(string TemplateId, long ExpiresAtMs);
+
 public sealed record CharacterAggregateDto(
     CharacterCoreDto Character,
     AttributesDto Attributes,
@@ -108,7 +111,8 @@ public sealed record CharacterAggregateDto(
     IReadOnlyList<string> UnlockFlags,
     CheckpointDto Checkpoint,
     long SessionGeneration,
-    IReadOnlyList<QuestRight> Rights);
+    IReadOnlyList<QuestRight> Rights,
+    FoodEffectDto? Food = null);
 
 public sealed record EconomyCommitRequest(
     Guid CommandId,
@@ -129,9 +133,12 @@ public sealed record EconomyCommitRequest(
     IReadOnlyList<ItemInstanceDto>? Items,
     IReadOnlyList<int>? SkillIds,
     IReadOnlyList<QuestProgressDto>? Quests,
-    IReadOnlyList<string>? UnlockFlags);
+    IReadOnlyList<string>? UnlockFlags,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    string? FoodTemplateId = null);
 
-public sealed record CommitResultDto(bool Ok, long NewRevision, CharacterCoreDto Character, string Message, IReadOnlyList<ItemInstanceDto>? Items = null);
+public sealed record CommitResultDto(bool Ok, long NewRevision, CharacterCoreDto Character, string Message,
+    IReadOnlyList<ItemInstanceDto>? Items = null, FoodEffectDto? Food = null);
 
 public sealed record QuestCommitRequest(
     Guid CommandId,
@@ -155,7 +162,9 @@ public sealed record QuestCommitRequest(
     IReadOnlyList<string>? UnlockFlags,
     CheckpointWriteDto? Checkpoint = null,
     QuestRight[]? Rights = null,
-    string? ClaimRight = null);
+    string? ClaimRight = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    string? FoodTemplateId = null);
 
 public sealed record LootSpawnBatchRequest(IReadOnlyList<WorldLootSpawnDto> Drops);
 

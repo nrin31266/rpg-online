@@ -104,6 +104,33 @@ namespace HuyenLo.Probes
             return source != null && atlas != null;
         }
 
+        // The online visual source can stay disabled, so the hit bank cannot depend on OnEnable.
+        public Sprite[] ImpactClip(int skill)
+        {
+            if ((uint)skill >= 7) return null;
+            if (impactClips == null)
+            {
+                if (!TryGetSharedAssets(catalogSource, fragmentAtlas, out catalog, out fragments)) return null;
+                BuildImpacts();
+            }
+            return impactClips[skill];
+        }
+
+        private void BuildImpacts()
+        {
+            impactClips=new Sprite[7][];
+            for(int profile=0;profile<7;profile++)
+            {
+                var sprites=new List<Sprite>();
+                // Tam Tinh's crystal/burst channel belongs to the victim in this game, not the bow muzzle.
+                if(profile==5)foreach(var f in catalog.profiles[profile].stand)foreach(var draw in f.draws)
+                    if(draw.role=="source-vfx-2" && (sprites.Count==0 || sprites[sprites.Count-1]!=fragments[draw.sprite]))sprites.Add(fragments[draw.sprite]);
+                foreach(var f in catalog.profiles[profile].stand)foreach(var draw in f.draws)if(draw.role=="target-impact")
+                sprites.Add(fragments[draw.sprite]);
+                impactClips[profile]=sprites.ToArray();
+            }
+        }
+
         private void OnEnable()
         {
             useGUILayout = !hideLegacyBar;
@@ -118,17 +145,7 @@ namespace HuyenLo.Probes
             layers = new SpriteRenderer[count];
             layerGroups=new SortingGroup[count];
             for (int i=0;i<count;i++) {layers[i] = visual.CreatePreviewLayer("SkillPreview" + i);layerGroups[i]=layers[i].GetComponent<SortingGroup>();if(layerGroups[i]==null)layerGroups[i]=layers[i].gameObject.AddComponent<SortingGroup>();layerGroups[i].sortAtRoot=true;layerGroups[i].enabled=false;}
-            impactClips=new Sprite[7][];
-            for(int profile=0;profile<7;profile++)
-            {
-                var sprites=new List<Sprite>();
-                // Tam Tinh's crystal/burst channel belongs to the victim in this game, not the bow muzzle.
-                if(profile==5)foreach(var f in catalog.profiles[profile].stand)foreach(var draw in f.draws)
-                    if(draw.role=="source-vfx-2" && (sprites.Count==0 || sprites[sprites.Count-1]!=fragments[draw.sprite]))sprites.Add(fragments[draw.sprite]);
-                foreach(var f in catalog.profiles[profile].stand)foreach(var draw in f.draws)if(draw.role=="target-impact")
-                sprites.Add(fragments[draw.sprite]);
-                impactClips[profile]=sprites.ToArray();
-            }
+            BuildImpacts();
             for(int i=0;i<3;i++){var existing=transform.Find("CombatArrow"+i);arrows[i]=existing!=null?existing.GetComponent<SpriteRenderer>():new GameObject("CombatArrow"+i).AddComponent<SpriteRenderer>();arrows[i].transform.SetParent(transform,false);arrows[i].sharedMaterial=layers[0].sharedMaterial;arrows[i].sortingOrder=200;}
             chain=BambooProbeNsoChain.Create(transform,layers[0].sharedMaterial);
             Stop();

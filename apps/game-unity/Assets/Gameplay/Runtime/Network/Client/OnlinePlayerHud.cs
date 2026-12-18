@@ -33,11 +33,19 @@ namespace HuyenLo.Probes.Network
             scaler.referenceResolution = new Vector2(960, 540) * (100f / percent);
         }
 
+        RectTransform fitted;
+        Vector2 fittedSize;
+
         internal void FitPanel(RectTransform content)
         {
-            var area = scaler.referenceResolution - new Vector2(24, 24);
-            float fit = Mathf.Min(area.x / content.sizeDelta.x, area.y / content.sizeDelta.y);
-            content.localScale = Vector3.one * Mathf.Min(1f, fit);
+            fitted = content;
+            fittedSize = canvas.rect.size;
+            FitOnlineWindow(content, fittedSize);
+        }
+
+        internal void RefitWindow()
+        {
+            if (fitted && fitted.gameObject.activeInHierarchy && fittedSize != canvas.rect.size) FitPanel(fitted);
         }
 
         readonly List<Vector2> occupied = new();

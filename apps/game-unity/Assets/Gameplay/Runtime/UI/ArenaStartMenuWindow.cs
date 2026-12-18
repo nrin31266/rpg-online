@@ -70,6 +70,7 @@ namespace HuyenLo.Probes.UI
         private GameObject authPane;
         private TMP_Text authHeaderText;
         private TMP_Text authRuleText;
+        const string LastOnlineUser = "huyenlo_last_online_user";
         private TMP_InputField usernameField;
         private TMP_InputField passwordField;
         private Button authBackBtn;
@@ -625,9 +626,11 @@ namespace HuyenLo.Probes.UI
                     : (useOnlineMode ? "Đăng nhập máy chủ Online" : "Đăng nhập tài khoản offline");
                 authHeaderText.text = reg ? "TẠO TÀI KHOẢN" : "ĐĂNG NHẬP";
                 authSubmitLabel.text = reg ? "Đăng ký" : "Đăng nhập";
-                usernameField.SetTextWithoutNotify(string.Empty);
+                string hint = reg || ArenaUiRouter.IsAutomatedTestRun() ? "" :
+                    useOnlineMode ? PlayerPrefs.GetString(LastOnlineUser, "") : activeAccount?.username ?? "";
+                usernameField.SetTextWithoutNotify(hint);
                 passwordField.SetTextWithoutNotify(string.Empty);
-                FocusSelectable(usernameField);
+                FocusSelectable(string.IsNullOrEmpty(hint) ? usernameField : passwordField);
             }
             else if (mode == ScreenMode.CreateCharacter)
             {
@@ -877,6 +880,11 @@ namespace HuyenLo.Probes.UI
                 return;
             }
             Session.ApplyLogin(res.data);
+            if (!ArenaUiRouter.IsAutomatedTestRun())
+            {
+                PlayerPrefs.SetString(LastOnlineUser, Session.username);
+                PlayerPrefs.Save();
+            }
             ShowCharacters();
         }
 

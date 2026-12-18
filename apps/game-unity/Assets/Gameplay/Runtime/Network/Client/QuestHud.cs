@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using HuyenLo.Gameplay.Domain;
 using HuyenLo.Probes.Economy;
+using HuyenLo.Probes.Presentation;
 using HuyenLo.Probes.Simulation;
 using HuyenLo.Probes.UI;
 using TMPro;
@@ -140,6 +141,32 @@ namespace HuyenLo.Probes.Network
                 guide.label.text = $"{guideName} · {meters}m";
             }
 
+            (SpriteRenderer body, SpriteRenderer beacon) rackArt, sealArt;
+
+            RectTransform QuestTarget(string id, string label, Vector2 feet, Action click,
+                out (SpriteRenderer body, SpriteRenderer beacon) art)
+            {
+                art = bridge.questArt?.Create(Zone.transform, id, feet) ?? default;
+                if (!art.body) return (RectTransform)Btn(canvas, label, 0, 0, 155, click).transform;
+                var hit = CreateRect(id, canvas);
+                hit.gameObject.AddComponent<Image>().color = Color.clear;
+                hit.gameObject.AddComponent<Button>().onClick.AddListener(() => click());
+                return hit;
+            }
+
+            void DrawQuestTarget(RectTransform hit, (SpriteRenderer body, SpriteRenderer beacon) art,
+                Vector2 feet, bool pillar)
+            {
+                if (!art.body) { Position(hit, feet, 48); return; }
+                art.beacon.color = InteractablePresenter.QuestGlow(pillar, pillar &&
+                    (quest.seals & (1 << sealSlot)) != 0, Time.unscaledTime);
+                if (!hit.gameObject.activeSelf) return;
+                var bounds = art.body.bounds;
+                var size = bridge.view.WorldToViewportPoint(bounds.max) - bridge.view.WorldToViewportPoint(bounds.min);
+                hit.sizeDelta = Vector2.Max(new Vector2(40, 40), Vector2.Scale(size, canvas.rect.size));
+                Position(hit, bounds.center, 0);
+            }
+
             void CreateQuestControls()
             {
                 CreateExits();
@@ -162,13 +189,16 @@ namespace HuyenLo.Probes.Network
                 }
                 if (Zone.TrySeal(out sealSlot, out sealPoint))
                 {
-                    seal = (RectTransform)Btn(canvas, "Đặt Trấn Ấn", 0, 0, 155, () =>
-                        Approach(sealPoint, seal, () => ActQuest(QuestOp.PlaceSeal))).transform;
+                    seal = QuestTarget("SealPlacement_" + (sealSlot + 1), "Đặt Trấn Ấn", sealPoint,
+                        () => Approach(sealPoint, seal, () => ActQuest(QuestOp.PlaceSeal)), out sealArt);
                     seal.gameObject.SetActive(false);
                 }
                 if (Zone.TryRack(out var point))
-                    rack = (RectTransform)Btn(canvas, "Hòm Binh Khí", 0, 0, 155, () =>
-                        Approach(point, rack, () => ActQuest(QuestOp.Rack))).transform;
+                {
+                    rack = QuestTarget("HV_Q2_SupplyRack", "Hòm Binh Khí", point,
+                        () => Approach(point, rack, () => ActQuest(QuestOp.Rack)), out rackArt);
+                    rack.gameObject.SetActive(false);
+                }
             }
 
             void ToggleJournal() => ToggleWindow(BambooProbeInput.Shortcut.Quest);
@@ -194,12 +224,34 @@ namespace HuyenLo.Probes.Network
                         var before = quest.StateOf(entry);
                         var after = view.StateOf(entry);
                         if (before == after) continue;
-                        if (after == QuestState.Completed) bridge.cues.PlayQuestComplete();
-                        else if (after == QuestState.InProgress) bridge.cues.PlayUiClick();
+                        if (after == QuestState.Completed)
+                        {
+                            bridge.cues.PlayQuestComplete();
+                            notices.ShowToast(true, "Hoàn thành " + entry.title, ToastCategory.Quest);
+                        }
+                        else if (after == QuestState.InProgress)
+                        {
+                            bridge.cues.PlayUiClick();
+                            notices.ShowToast(true, "Đã nhận " + entry.title, ToastCategory.Quest);
+                        }
                         if (bridge.effects && after is QuestState.ReadyToTurnIn or QuestState.Completed)
                             bridge.effects.PlayQuestSparkle(Zone.avatar.transform.position, Zone.avatar.transform);
                     }
                 }
+                if (quest.epoch == view.epoch && quest.questId == view.questId &&
+                    (view.state == 3 && quest.state != 3 ||
+                     view.state == 2 && (view.group != quest.group || view.count > quest.count)))
+                {
+                    string progress = view.state == 3 ? "Đã đủ điều kiện trả " + QuestCatalog.Get(view.questId)?.title
+                        : view.objective;
+                    notices.ShowToast(true, progress, ToastCategory.Quest);
+                }
+                // A quest view normally arrives directly before its inventory packet.
+                // Avoid rebuilding the journal and bag twice on every kill or potion.
+                bool redrawJournal = Open && journal && (quest.journal != view.journal ||
+                    quest.questId != view.questId || quest.objective != view.objective ||
+                    quest.recovery != view.recovery || quest.mentor != view.mentor ||
+                    quest.pending != view.pending || quest.seals != view.seals || quest.armed != view.armed);
                 quest = view;
                 UpdateMarkers();
                 var def = QuestCatalog.Get(quest.questId);
@@ -214,7 +266,7 @@ namespace HuyenLo.Probes.Network
                 if (seal) seal.gameObject.SetActive(CanPlaceSeal);
                 if (rack) rack.gameObject.SetActive(view.questId == "Q2" && view.state == 2 && view.group == 0);
                 ResolveGuide();
-                if (Open && (journal || inventory)) Render();
+                if (redrawJournal) Render();
 #if HUYENLO_SMOKE
                 Debug.Log($"QUEST id={view.questId} state={view.state} group={view.group} count={view.count} talks={view.mentor} points={view.points} recovery={view.recovery} goal={view.objective}");
                 Debug.Log($"JOURNAL states={view.journal:X} Q9={view.StateOf(QuestCatalog.Get("Q9"))} Q11={view.StateOf(QuestCatalog.Get("Q11"))}");

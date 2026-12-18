@@ -105,7 +105,8 @@ namespace HuyenLo.Probes.UI
         {
             if (tab == CharacterTab.Gear && !selectedEquipSlot.HasValue && selectedInstanceId == 0)
             {
-                var first = Bag.GetSlot(0);
+                ItemInstance first = null;
+                for (int i = 0; i < bagSlots.Length && first == null; i++) first = Bag.GetSlot(i);
                 if (first != null)
                 {
                     selectedInstanceId = first.instanceId;
@@ -682,6 +683,11 @@ namespace HuyenLo.Probes.UI
         private void FitFrame()
         {
             var viewport = (RectTransform)(router ? router.transform : transform);
+            if (online != null)
+            {
+                ArenaUiStyle.FitOnlineWindow(frameRect, viewport.rect.size);
+                return;
+            }
             float reservedWidth = router && router.IsDevOpen ? 284f : 0f;
             float availableWidth = viewport.rect.width - reservedWidth - 24f;
             float scale = Mathf.Clamp(Mathf.Min(availableWidth / frameRect.rect.width, (viewport.rect.height - 24f) / frameRect.rect.height), 0.5f, 1f);

@@ -110,7 +110,7 @@ namespace HuyenLo.Probes.Network
                     break;
                 case "Q10":
                     int total = Count(change.items, Evidence);
-                    int first = QuestCatalog.Get(q.id).steps[0].requiredCount;
+                    int first = q.FirstEvidence;
                     q.count = total - (q.group == 1 ? first : 0);
                     if (total == q.Materials) q.Ready();
                     else if (total == first) q.Next(1);

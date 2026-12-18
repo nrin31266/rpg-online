@@ -388,7 +388,7 @@ namespace HuyenLo.MapArtwork.Tests
                 $"{allocated / 90} B/frame on main thread including editor and test runner");
 
             combat.AIEnabled = false;
-            quests.Machine.OnItemCollected("q_dau_troc_khi", 5, "TrucAnhLam");
+            quests.Machine.OnItemCollected("q_dau_troc_khi", 3, "TrucAnhLam");
             var normal = combat.Mobs.Where(m => m.view.Definition.id == "arena-131" && !m.IsLinhBien).Take(8).ToArray();
             Assert.AreEqual(8, normal.Length);
             foreach (var m in normal) combat.HurtMob(System.Array.IndexOf(combat.Mobs, m), m.hp);

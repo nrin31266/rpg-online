@@ -24,7 +24,7 @@ public static class InternalGameplayCommitEndpoints
                 req.CommandId, req.CharacterId, req.SessionGeneration, req.ExpectedRevision,
                 req.Gold, req.Exp, req.Level, req.Journey, req.ClassId, req.ClassChosenLevel,
                 req.ResetUsed, req.MpTutorialArmed, req.MpTutorialCompleted, req.OutfitId,
-                req.Attributes, req.Items, req.SkillIds, req.Quests, req.UnlockFlags);
+                req.Attributes, req.Items, req.SkillIds, req.Quests, req.UnlockFlags, req.FoodTemplateId);
             return await CommitCharacterMutationAsync(unified, ValidationRules.ComputePayloadHash(req), db, req);
         });
 
@@ -317,6 +317,28 @@ public static class InternalGameplayCommitEndpoints
                 return Results.BadRequest(new ApiError("CAPACITY_EXCEEDED", "Bag or Storage slot limit exceeded."));
         }
 
+        // Only the internal food-use intent starts a timer. Selling or moving a stack must not start one.
+        // This transaction also owns the inventory debit, Q4 progress and the idempotent receipt.
+        FoodEffectDto? food = null;
+        if (!string.IsNullOrEmpty(req.FoodTemplateId))
+        {
+            if (req.Items == null || req.FoodTemplateId is not
+                ("food_1_mach_huong_binh" or "food_2_ngu_huong_nhuc" or "food_3_linh_thao_phan"))
+                return Results.BadRequest(new ApiError("INVALID_FOOD", "Unknown food."));
+            var before = await conn.ExecuteScalarAsync<long>("""
+                SELECT coalesce(sum(quantity), 0) FROM item_instances
+                WHERE character_id = @CharacterId AND location = 0 AND template_id = @FoodTemplateId
+                """, new { req.CharacterId, req.FoodTemplateId }, tx);
+            long after = req.Items.Where(i => i.Location == 0 && i.TemplateId == req.FoodTemplateId).Sum(i => (long)i.Quantity);
+            if (before != after + 1)
+                return Results.BadRequest(new ApiError("INVALID_FOOD", "Expected a single serving."));
+            food = await conn.QuerySingleAsync<FoodEffectDto>("""
+                UPDATE characters SET food_template_id = @FoodTemplateId, food_expires_at = now() + interval '30 minutes'
+                WHERE id = @CharacterId
+                RETURNING food_template_id AS template_id, (extract(epoch FROM food_expires_at) * 1000)::bigint AS expires_at_ms
+                """, new { req.CharacterId, req.FoodTemplateId }, tx);
+        }
+
         long nextRevision = current.Revision + 1;
 
         await conn.ExecuteAsync(
@@ -434,7 +456,7 @@ public static class InternalGameplayCommitEndpoints
             Revision = nextRevision
         };
 
-        var result = new CommitResultDto(true, nextRevision, updated, "OK", committedItems);
+        var result = new CommitResultDto(true, nextRevision, updated, "OK", committedItems, food);
         await conn.ExecuteAsync(
             """
             INSERT INTO mutation_receipts(command_id, character_id, payload_hash, status_code, result_json)

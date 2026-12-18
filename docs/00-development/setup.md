@@ -116,13 +116,17 @@ Nhấn **Q** để xem bước đang làm. Chọn **Danh sách** để xem Q1–
 
 Nhấn **F11** từ menu hoặc trong game để đổi giữa toàn màn hình và cửa sổ. Cũng có thể nhấn **O** hoặc chọn bánh răng, chọn chế độ hiển thị, dùng nút trừ và cộng để đổi độ phân giải. Ở chế độ cửa sổ có thể kéo cạnh để chỉnh kích thước. Game nhớ kích thước từng chế độ trong cùng lần mở ứng dụng, kể cả khi đổi tài khoản.
 
+Sau khi đăng nhập Online thành công, máy nhớ tên tài khoản gần nhất để điền sẵn khi mở lại game hoặc đăng xuất. Ô mật khẩu luôn trống. Trên máy dùng chung, thay tên nếu cần đổi tài khoản.
+
+Mở **F** để đặt con trỏ vào thẻ Hành trang. Bảng nhiệm vụ nằm bên phải cửa sổ, phía trên thông tin khu vực. Dùng **E** hoặc bấm Hòm Binh Khí khi làm Q2, nhặt Vải Bọc Chuôi sau khi mở hòm. Ở Q11, trụ sáng vàng khi đã đặt ấn. Thông báo phía dưới gom đồ nhặt liên tiếp và ưu tiên lỗi như túi đầy.
+
 Các tùy chọn nhân vật được giữ khi đổi vùng và nối lại phiên, đặt lại khi đăng xuất. Có thể chỉnh tỷ lệ giao diện, âm lượng, bản đồ nhỏ, mũi tên nhiệm vụ và vòng nhặt đồ khi tự săn. Chọn **Phím tắt** để xem các phím trong bản đang chạy.
 
 Tự dùng bình HP, MP và thức ăn mặc định **tắt**. Nếu bật, nhân vật chỉ dùng bình khi chỉ số thấp hơn ngưỡng đã chọn và dùng thức ăn khi hiệu lực cũ đã hết. Các món được trừ từ túi sau khi máy chủ chấp nhận. Không dùng đồ trong kho. Tự hồi tạm ngưng khi tỷ thí. Phím 6, 7 và R vẫn dùng đồ thủ công theo luật hiện có.
 
 Khi món đồ chạm đất, nhìn dấu chọn phía trên món và tên ở thanh mục tiêu. Nhấn **E** hoặc **Enter** để nhặt. Giữ E không nhặt liên tiếp. Bấm vào món đồ hoặc dùng **Tab** / **Shift+Tab** để khóa mục tiêu khác. Nếu món đã chọn ở ngoài tầm nhặt, nhân vật thử đi tới khi có đường. Số giây trên món đồ là thời gian bảo vệ còn lại. Máy chủ kiểm tra lại quyền, khoảng cách và sức chứa của túi.
 
-Khi bật **Tự săn [G]**, nhân vật tìm đồ của mình trong bán kính 3,5 m. Nếu có đường đi an toàn, nhân vật tiến đến món đồ rồi chờ máy chủ xác nhận đã vào tầm 1,5 m mới thử nhặt. Bấm di chuyển hoặc nhảy để ngừng tự săn. Vòng trong Tùy chọn cho biết phạm vi tìm đồ. Tắt vòng chỉ ẩn phần hiển thị. Món của người khác cần nhặt thủ công khi hết bảo vệ. Nếu túi đầy, dọn chỗ rồi dùng E. Với vật phẩm nhiệm vụ ở xa, xem điểm rơi trong nhật ký **Q**.
+Khi bật **Tự săn [G]**, nhân vật tìm đồ của mình trong bán kính 3,5 m. Nếu có đường đi an toàn, nhân vật tiến đến món đồ rồi chờ máy chủ xác nhận đã vào tầm 1,5 m mới thử nhặt. Mở túi, cửa hàng, trò chuyện hay xem nhiệm vụ vẫn tiếp tục săn. Hết MP thì chờ hồi. Bấm G, di chuyển hoặc nhảy để ngừng tự săn. Khi gục, vào tỷ thí hay dùng công cụ chẩn đoán đặc biệt, hãy kiểm tra lại chế độ săn. Vòng trong Tùy chọn cho biết phạm vi tìm đồ. Tắt vòng chỉ ẩn phần hiển thị. Món của người khác cần nhặt thủ công khi hết bảo vệ. Nếu túi đầy, dọn chỗ rồi dùng E. Với vật phẩm nhiệm vụ ở xa, xem điểm rơi trong nhật ký **Q**.
 
 Nếu bật **Tự săn** khi nhân vật đang rơi, hãy chờ tiếp đất. Khi quái ở ngoài tầm, máy chủ chọn chỗ đứng trên sàn của bãi săn. Người săn và người đứng xem thấy hiệu ứng khói khi đổi vị trí. Bật F12 để đối chiếu số lần đổi điểm săn với số lần hiệu chỉnh mạnh.
 
@@ -292,7 +296,7 @@ Chạy API để áp dụng V003 trước khi mở Dedicated. Mỗi Dedicated c�
 
 - Nhấn **B** hoặc **I** để mở túi. Chọn một ô để xem, tách, dùng, mặc hoặc hủy cả ô. Chọn Xếp túi để gộp các ô tương thích.
 - Bấm vào tên đồ rơi hoặc nhấn **E** gần món đồ khi không chọn người chơi. Đứng trong 2 m quanh NPC và nhấn **E** để mở cửa hàng. Bán ở tab Túi. Gửi hoặc rút kho tại Mộc An. Cường hóa và chuyển giao tại Bách Luyện. Kiểm tra phí và món nguồn trước khi xác nhận.
-- **6** dùng bình HP, **7** dùng bình MP, **8** dùng thức ăn. Máy chủ xử lý hồi phục trước sát thương mới trong tick. Hiệu lực thức ăn chạy mỗi giây trong phiên.
+- **6** dùng bình HP, **7** dùng bình MP, **8** dùng thức ăn. Máy chủ xử lý hồi phục trước sát thương mới trong tick. Thức ăn có hạn 30 phút tính từ khi dùng. Hạn này vẫn trôi sau khi thoát. Đăng nhập lại trong thời hạn sẽ tiếp tục hồi mỗi giây, không cộng bù thời gian vắng mặt.
 
 ### Kiểm tra bằng Client QA Linux
 
