@@ -475,6 +475,10 @@ namespace HuyenLo.ProbeTests
                 hud.PresentOnlineFocus(uiRouter.Theme, null);
                 hud.PresentOnlineAuto(BambooProbeInput.AttackMode.Manual, true, "Sương Lang", true);
                 Assert.True(hud.transform.Find("AutoStatusPill").gameObject.activeSelf);
+                Assert.True(hud.PresentFood(economy.Catalog, "food_1_mach_huong_binh", 70));
+                var food = hud.GetComponentsInChildren<TMP_Text>().First(t => t.text == "01:10");
+                hud.PresentFood(economy.Catalog, null, 0);
+                Assert.False(food.gameObject.activeInHierarchy);
                 var card = hud.TrackerCard;
                 var body = card.GetComponentsInChildren<TMP_Text>(true).First(t => t.name == "TrackerBody");
                 hud.gameObject.SetActive(false); // Progress can arrive while a window owns focus.

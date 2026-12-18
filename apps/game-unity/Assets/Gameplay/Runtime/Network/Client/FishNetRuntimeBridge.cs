@@ -295,7 +295,14 @@ namespace HuyenLo.Probes.Network
             bool blocked = economy.HandleDiagnostics(keys) || economy.HandleDeath(keys) || economy.HandleSocial(keys);
             bool consumed = blocked || economy.Handle(keys);
             if (consumed) keys = null;
-            if (keys != null && hud.Handle(keys)) { Disconnect(); return; }
+            if (keys != null && hud.Focused != 0 &&
+                (keys.escapeKey.wasPressedThisFrame || keys.digit2Key.wasPressedThisFrame))
+            {
+                hud.Focus(0);
+                consumed = true;
+                keys = null;
+            }
+            if (keys != null) hud.Handle(keys);
             var input = new MoveInputPayload();
             if (keys != null && !hud.Inspecting)
             {

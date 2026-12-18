@@ -326,7 +326,7 @@ namespace HuyenLo.Probes.Network
                     return;
                 }
                 if (Open && next == window) { CloseWindow(); return; }
-                if (dialogue) CloseWindow();
+                if (Open) CloseWindow();
                 ClearWorldPin();
                 bridge.combat.StopHunt();
                 CloseChat();

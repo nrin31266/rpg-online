@@ -168,17 +168,10 @@ namespace HuyenLo.Probes.Network
 #endif
         }
 
-        internal bool Handle(Keyboard keys)
+        internal void Handle(Keyboard keys)
         {
-            if (keys == null) return false;
-            if (keys.escapeKey.wasPressedThisFrame || keys.digit2Key.wasPressedThisFrame)
-            {
-                if (focused == 0) return keys.escapeKey.wasPressedThisFrame;
-                Focus(0);
-            }
-            if (Inspecting) return false;
-            if (keys.eKey.wasPressedThisFrame || keys.enterKey.wasPressedThisFrame || keys.numpadEnterKey.wasPressedThisFrame) Inspect();
-            return false;
+            if (focused != 0 && !Inspecting && (keys.eKey.wasPressedThisFrame ||
+                keys.enterKey.wasPressedThisFrame || keys.numpadEnterKey.wasPressedThisFrame)) Inspect();
         }
 
         internal void Draw()

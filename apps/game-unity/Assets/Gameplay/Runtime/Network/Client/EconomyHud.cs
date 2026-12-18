@@ -494,6 +494,7 @@ namespace HuyenLo.Probes.Network
                 Present(0, ItemCategory.HpPotion, "pot_hp_1", state.hpCooldown);
                 Present(1, ItemCategory.MpPotion, "pot_mp_1", state.mpCooldown);
                 Present(2, ItemCategory.Food, "food_1_mach_huong_binh", state.foodRemaining);
+                bridge.sharedHud.PresentFood(Zone.catalog, state.food, state.foodRemaining - elapsed);
             }
 
             internal void Draw()

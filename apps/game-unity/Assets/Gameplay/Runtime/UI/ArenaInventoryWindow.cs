@@ -662,11 +662,21 @@ namespace HuyenLo.Probes.UI
                 bool selected = !selectedEquipSlot.HasValue && selectedSkillEntry < 0 && selectedPassiveEntry < 0 && inst != null && inst.instanceId == selectedInstanceId;
                 bool unavail = false;
                 if (inst != null && def != null && def.IsEquipment)
-                    unavail = !ArenaEconomySession.CanEquip(inst, def, snapshot.level, snapshot.playerClass, out _);
+                    unavail = !CanEquip(inst, def, out _);
                 bagSlots[i].BindInstance(Theme, inst, def, selected, unavail);
             }
 
             RefreshRightDetailsPanel(snapshot, catalog);
+        }
+
+        private bool CanEquip(ItemInstance item, ItemDefinition def, out string reason)
+        {
+            if (online == null) return router.Economy.CanEquip(item, def, out reason);
+            // Preview the Dedicated equip gate. Only an inventory snapshot can change worn gear.
+            bool available = online.profile.level >= def.requiredLevel &&
+                EnhancementRules.MatchesClass(def.classGate, online.profile.playerClass);
+            reason = available ? "" : "Chưa đủ cấp hoặc sai phái";
+            return available;
         }
 
         private void FitFrame()
@@ -865,7 +875,7 @@ namespace HuyenLo.Probes.UI
             var bagDef = catalog.Get(bagInst.templateId);
             if (bagDef.IsEquipment)
             {
-                bool canEq = ArenaEconomySession.CanEquip(bagInst, bagDef, snapshot.level, snapshot.playerClass, out string eqReason);
+                bool canEq = CanEquip(bagInst, bagDef, out string eqReason);
                 detailsPanel.ShowInstance(bagInst, bagDef, snapshot.level, snapshot.playerClass, false, eqReason);
                 primaryActionBtn.gameObject.SetActive(true);
                 primaryActionLabel.text = "Mặc [1]";
