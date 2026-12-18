@@ -310,7 +310,7 @@ namespace HuyenLo.Probes.Network
                     hp += p.food.foodHpPerTick;
                     mp += p.food.foodMpPerTick;
                 }
-                if (p.duel != null && !p.duel.Movable || hp == 0 && mp == 0) continue;
+                if (p.duel != null && !p.duel.CanRegenerate || hp == 0 && mp == 0) continue;
                 var cp = p.state.checkpoint;
                 cp.hp = Math.Min(p.stats.MaxHp, cp.hp + hp);
                 cp.mp = Math.Min(p.stats.MaxMp, cp.mp + mp);

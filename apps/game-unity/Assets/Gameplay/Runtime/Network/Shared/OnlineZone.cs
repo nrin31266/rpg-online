@@ -53,6 +53,18 @@ namespace HuyenLo.Probes.Network
         public PhysicsScene2D World => gameObject.scene.GetPhysicsScene2D();
         readonly RaycastHit2D[] hits = new RaycastHit2D[64];
 
+        // The authored map entry is fighter A. Reflect it across the court,
+        // never treating the recovery anchor by the wall as a fighting position.
+        internal bool TryDuelSpawns(out Vector2 left, out Vector2 right)
+        {
+            left = right = default;
+            if (id != ArenaMockZoneManager.LuanVoDaiZoneId || !bounds) return false;
+            float halfGap = bounds.bounds.center.x - entry.x;
+            return halfGap >= .5f && Ground(entry, out left, true) &&
+                Ground(entry + Vector2.right * (2 * halfGap), out right, true) &&
+                Mathf.Abs(left.y - right.y) < .01f;
+        }
+
         Transform seal;
         internal bool TrySeal(out int slot, out Vector2 position)
         {
@@ -104,12 +116,15 @@ namespace HuyenLo.Probes.Network
             zone.surfaces ??= zone.GetComponentsInChildren<Collider2D>(true)
                 .Where(c => c.TryGetComponent<BambooProbeSurface>(out _)).ToArray();
             motor.BindNetworkSurfaces(zone.surfaces);
+            int facing = zone.id == ArenaMockZoneManager.LuanVoDaiZoneId && zone.bounds &&
+                feet.x > zone.bounds.bounds.center.x ? -1 : 1;
             if (prediction)
             {
                 motor.ResetProbe(feet, false);
+                motor.FaceAction(facing);
                 return motor;
             }
-            if (motor.PlaceOnGround(feet)) return motor;
+            if (motor.PlaceOnGround(feet, facing)) return motor;
             UnityEngine.Object.Destroy(actor);
             return null;
         }

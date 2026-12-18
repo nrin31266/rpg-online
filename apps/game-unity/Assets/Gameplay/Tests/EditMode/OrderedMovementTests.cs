@@ -1,10 +1,65 @@
+using HuyenLo.Probes;
 using HuyenLo.Probes.Network;
+using HuyenLo.Probes.Simulation;
 using NUnit.Framework;
+using UnityEngine;
 
 namespace HuyenLo.Gameplay.Domain.Tests
 {
     public sealed class OrderedMovementTests
     {
+        [Test]
+        public void DuelMarksMirrorTheEntryInsteadOfTheRecoveryAnchorAndRequireBothFloors()
+        {
+            var root = new GameObject("Duel court test") { hideFlags = HideFlags.DontSave };
+            try
+            {
+                // Place the court away from any editor scene and check the world offset.
+                root.transform.position = new Vector3(-100, -100, 0);
+                var zone = root.AddComponent<OnlineZone>();
+                zone.id = ArenaMockZoneManager.LuanVoDaiZoneId;
+                zone.exits = System.Array.Empty<OnlineZone.Exit>();
+                var bounds = root.AddComponent<BoxCollider2D>();
+                bounds.size = new Vector2(30, 15);
+                bounds.offset = bounds.size * .5f;
+                bounds.isTrigger = true;
+                zone.bounds = bounds;
+                var floor = root.AddComponent<BoxCollider2D>();
+                root.AddComponent<BambooProbeSurface>();
+                floor.size = new Vector2(27, 1);
+                floor.offset = new Vector2(15, 4);
+                Physics2D.SyncTransforms();
+                zone.safe = new Vector2(-96.5f, -95.5f);
+                zone.entry = new Vector2(-89.5f, -95.5f);
+                Assert.IsTrue(zone.TryDuelSpawns(out var a, out var b));
+                Assert.AreEqual(zone.entry.x, a.x, .001f);
+                Assert.AreEqual(9f, b.x - a.x, .001f);
+                Assert.AreEqual(bounds.bounds.center.x, (a.x + b.x) / 2, .001f);
+                Assert.AreEqual(a.y, b.y, .001f);
+                Assert.AreEqual(-96.5f, zone.safe.x);
+                floor.size = new Vector2(12, 1);
+                floor.offset = new Vector2(9, 4);
+                Physics2D.SyncTransforms();
+                Assert.IsFalse(zone.TryDuelSpawns(out _, out _));
+            }
+            finally { Object.DestroyImmediate(root); }
+        }
+
+        [Test]
+        public void DiscardingCountdownBurstAcknowledgesTicksWithoutCarryingMotionIntoCombat()
+        {
+            var queue = new InputQueue();
+            for (uint tick = 1; tick <= 10; tick++)
+                Assert.IsTrue(queue.Push(new MoveInputPayload { tick = tick, jump = true, pressed = true, horizontal = 1 }));
+            queue.DiscardPending();
+            Assert.AreEqual(10u, queue.Acknowledged);
+            Assert.IsFalse(queue.Push(new MoveInputPayload { tick = 9, pressed = true }));
+            var idle = queue.Next();
+            Assert.IsFalse(idle.jump || idle.pressed || idle.horizontal != 0);
+            Assert.IsTrue(queue.Push(new MoveInputPayload { tick = 11, horizontal = -1 }));
+            Assert.AreEqual(-1, queue.Next().horizontal);
+        }
+
         [Test]
         public void FallingDuringBurst_ReusesHeldTicksUntilAcknowledgementsCatchUp()
         {

@@ -14,6 +14,9 @@ namespace HuyenLo.Probes.Network
         internal Vector3 Position => rig.transform.position;
         internal int Hp { get; private set; }
         internal uint Latest => frames[(first + count - 1) % frames.Length].tick;
+#if HUYENLO_SMOKE
+        internal int Facing => frames[first].facing;
+#endif
 
         internal NetworkPlayerAvatar(OnlineZone zone, PlayerPresence join)
         {

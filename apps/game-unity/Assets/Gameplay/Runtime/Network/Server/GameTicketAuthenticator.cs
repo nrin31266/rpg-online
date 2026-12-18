@@ -251,6 +251,9 @@ namespace HuyenLo.Probes.Network
             p.inputs.Push(input.previous);
             if (p.inputs.Push(input.current))
                 p.lastSeen = p.lastInput = Time.realtimeSinceStartup;
+            // Keep acknowledging fresh ticks for liveness, but never carry a
+            // pre-fight press, burst or repeated direction across the ACTIVE ACK.
+            if (p.duel != null && p.duel.phase != DuelPhase.Active) p.inputs.DiscardPending();
         }
 
         // Opt-in wall time of the Dedicated gameplay step, excluding transport and logging.
@@ -285,7 +288,7 @@ namespace HuyenLo.Probes.Network
                 }
                 if (!Active(p) || !p.Alive) continue;
                 var input = p.inputs.Next();
-                if (combatClock < p.lockUntil || p.duel != null && !p.duel.Movable) input = default;
+                if (combatClock < p.lockUntil || p.duel != null && p.duel.phase != DuelPhase.Active) input = default;
                 input.Apply(p.motor);
             }
             foreach (var p in writers.Values)

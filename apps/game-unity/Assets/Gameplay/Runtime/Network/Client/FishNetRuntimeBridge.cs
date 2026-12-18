@@ -310,9 +310,21 @@ namespace HuyenLo.Probes.Network
             if (!economy.WalkToTarget(keys, ref input) && !blocked && !economy.Open)
                 combat.Input(hud.Inspecting ? null : keys, ref input);
             if (!blocked && !leaving) economy.TickSupplies();
+            // Keep the movement stream alive through loading and the full countdown.
+            if (economy.InArena && !economy.CanFight) input = default;
             prediction.Collect(input, Time.unscaledDeltaTime);
             while (prediction.Step(epoch, out var packet))
+            {
+#if HUYENLO_SMOKE
+                // Exercise the server guard independently of client prediction.
+                if (action == "duelMotionProbe" && economy.InArena && !economy.CanFight)
+                {
+                    packet.current.horizontal = 1;
+                    packet.current.jump = packet.current.pressed = true;
+                }
+#endif
                 network.ClientManager.Broadcast(packet, Channel.Unreliable);
+            }
             prediction.Present(Time.unscaledDeltaTime);
             foreach (var peer in peers.Values) peer.Present(Time.unscaledDeltaTime);
         }
@@ -328,6 +340,13 @@ namespace HuyenLo.Probes.Network
                     Mathf.Min(b.extents.y, b.extents.x / view.aspect));
                 view.orthographicSize = h;
                 pos.y += BambooProbeCamera.GameplayFraming(h, zone.id == ArenaMockZoneManager.CoAnCamDiaZoneId);
+                if (zone.id == ArenaMockZoneManager.LuanVoDaiZoneId)
+                {
+                    // Both clients see the same opening. Pan continuously once
+                    // the owner moves beyond the two starting marks.
+                    float offset = Mathf.Min(Mathf.Abs(b.center.x - zone.entry.x), .8f * h * view.aspect);
+                    pos.x = Mathf.MoveTowards(pos.x, b.center.x, offset);
+                }
                 pos.x = Mathf.Clamp(pos.x, b.min.x + h * view.aspect, b.max.x - h * view.aspect);
                 pos.y = Mathf.Clamp(pos.y, b.min.y + h, b.max.y - h);
             }
@@ -418,7 +437,11 @@ namespace HuyenLo.Probes.Network
                 if (action == "jump" || action == "doublejump" || landingPress > 0)
                     Debug.Log($"JUMP pending={prediction.Pending} correction={prediction.LastCorrection:F3} peak={prediction.PeakCorrection:F3} snaps={prediction.HardCorrections} air={prediction.ConfirmedAirJumps} displayY={zone.avatar.transform.position.y:F3} matched={prediction.Matched} replayed={prediction.Replayed}");
                 foreach (var peer in peers.Values)
+                {
                     Debug.Log($"REMOTE id={peer.player.id} tick={peer.Latest} x={peer.Position.x:F3} y={peer.Position.y:F3}");
+                    if (economy.InArena && !economy.CanFight && prediction.Acknowledged > 0)
+                        Debug.Log($"DUEL_POSE ack={prediction.Acknowledged} x={prediction.Position.x:F3} y={prediction.Position.y:F3} facing={zone.avatar.GetComponent<BambooProbeMotor>().Facing} peerX={peer.Position.x:F3} peerY={peer.Position.y:F3} peerFacing={peer.Facing} cameraX={view.transform.position.x:F3} action={action}");
+                }
             }
             // QA sends normal movement inputs. Stop at a horizontal landmark or on map change.
             if (action?.StartsWith("walk:", StringComparison.Ordinal) == true)
