@@ -61,4 +61,226 @@ namespace HuyenLo.Gameplay.Domain.Tests
             Assert.That(focus.Matches(item, Vector2.zero, 1), Is.False);
         }
     }
+
+    public sealed class OnlinePreferencesTests
+    {
+        [Test]
+        public void BagFollowsTheInstanceAfterSortAndNeverSelectsReplacementGear()
+        {
+            var ring = new InventoryEntry { id = 6, templateId = "ring", enhancement = 1 };
+            var copy = ring;
+            copy.id++;
+            var moved = ring;
+            moved.slot = 44;
+            var rows = new InventoryEntry[45];
+            rows[0] = copy;
+            rows[44] = moved;
+            Assert.AreEqual(44, InventorySelection.Find(rows, ring, false));
+            Assert.AreEqual(-1, InventorySelection.Find(new[] { copy }, ring, false));
+            moved.location = 2;
+            Assert.AreEqual(-1, InventorySelection.Find(new[] { moved }, ring, false));
+        }
+
+        [Test]
+        public void OnlyAnUnambiguousSortMergeMayChangeTheSelectedStackId()
+        {
+            var old = new InventoryEntry { id = 8, templateId = "mp", quantity = 3 };
+            var merged = new InventoryEntry { id = 9, templateId = "mp", quantity = 6 };
+            var bound = merged;
+            bound.binding = 1;
+            bound.id++;
+            Assert.AreEqual(-1, InventorySelection.Find(new[] { merged }, old, false));
+            Assert.AreEqual(1, InventorySelection.Find(new[] { bound, merged }, old, true));
+            bound.binding = 0;
+            Assert.AreEqual(-1, InventorySelection.Find(new[] { bound, merged }, old, true));
+            var catalog = new InventoryEntry { templateId = "mp" };
+            Assert.AreEqual(1, InventorySelection.Find(new[] { new InventoryEntry { templateId = "hp" }, catalog }, catalog, false));
+        }
+
+        [Test]
+        public void GearPreviewShowsLostBonusesAndBothEnhancementMilestones()
+        {
+            var ring = new ItemDefinition {
+                category = ItemCategory.Equipment, equipSlot = EquipmentSlot.Ring,
+                tier = 3, canEnhance = true, baseMp = 10, baseAcc = 3
+            };
+            var equipped = EquipmentStatEvaluator.EvaluateItem(ring, ItemRarity.Common, 8);
+            var text = ItemDetailsPanel.CompactEquipment(ring, ItemRarity.Common, 0, equipped, false, 20, 1);
+            StringAssert.Contains("So với đang mặc", text);
+            StringAssert.Contains("MP 10", text);
+            StringAssert.Contains("Chính xác 3", text);
+            StringAssert.Contains("Chí mạng 0%", text);
+            StringAssert.Contains("(-42%)", text);
+            StringAssert.Contains("Công 0", text);
+            StringAssert.Contains("Khóa +4", text);
+            StringAssert.Contains("Khóa +8", text);
+            string worn = ItemDetailsPanel.CompactEquipment(ring, ItemRarity.Common, 8, null, true, 20, 1);
+            StringAssert.Contains("Đã mở +8", worn);
+            StringAssert.DoesNotContain("So với", worn);
+            ring.tier = 1;
+            StringAssert.DoesNotContain("+8 ·", ItemDetailsPanel.CompactEquipment(ring, ItemRarity.Common, 0, null, false, 20, 1));
+        }
+
+        [Test]
+        public void JumpCuesFollowAReplayedSecondBeatOnceAndResetOnLanding()
+        {
+            var cues = new JumpCues();
+            void Check(bool ground, int beat, bool jump, bool land)
+            {
+                var pose = new BambooProbeMotor.MotorState {
+                    grounded = ground, jumping = beat > 0, airJumps = beat == 2 ? 1 : 0 };
+                cues.Sample(pose, out var jumped, out var landed);
+                Assert.AreEqual(jump, jumped);
+                Assert.AreEqual(land, landed);
+            }
+            Check(true, 0, false, false);
+            Check(false, 1, true, false);
+            Check(false, 1, false, false);
+            Check(false, 2, true, false);
+            Check(false, 1, false, false);
+            Check(false, 2, false, false);
+            Check(true, 0, false, true);
+            Check(true, 0, false, false);
+            Check(false, 1, true, false);
+            Check(true, 0, false, true);
+            Check(false, 0, false, false);
+            Check(true, 0, false, true);
+        }
+
+        [Test]
+        public void JournalRetainsParallelOptionalAndMainQuestsIncludingOldSaves()
+        {
+            var machine = new QuestStateMachine(true);
+            var view = new QuestView();
+            var order = new System.Collections.Generic.HashSet<int>();
+            foreach (var def in QuestCatalog.All)
+            {
+                Assert.That(def.order, Is.InRange(1, 16));
+                Assert.True(order.Add(def.order));
+                if (def.order <= 8) machine.RestoreOnline(def.id, QuestState.Completed, 0, 0);
+            }
+            view.SetJournal(machine, 20);
+            Assert.AreEqual(QuestState.Available, view.StateOf(QuestCatalog.Get("Q9")));
+            Assert.AreEqual(QuestState.Available, view.StateOf(QuestCatalog.Get("Q10")));
+            machine.RestoreOnline("Q9", QuestState.ReadyToTurnIn, 0, 1);
+            machine.RestoreOnline("Q10", QuestState.Completed, 0, 0);
+            machine.RestoreOnline("Q12", QuestState.InProgress, 1, 2);
+            view.SetJournal(machine, 20);
+            Assert.True(view.SkippedSealQuest);
+            foreach (var def in QuestCatalog.All)
+                Assert.AreEqual(machine.GetQuestState(def.id, 20), view.StateOf(def), def.id);
+            machine.RestoreOnline("Q11", QuestState.Completed, 5, 0, 7);
+            view.SetJournal(machine, 20);
+            Assert.False(view.SkippedSealQuest);
+            view.SetJournal(new QuestStateMachine(true), 1);
+            Assert.AreEqual(QuestState.Available, view.StateOf(QuestCatalog.Get("Q1")));
+            Assert.AreEqual(QuestState.Locked, view.StateOf(QuestCatalog.Get("Q9")));
+        }
+
+        [Test]
+        public void JournalShowsRealQuestGoldAndKitForTheSelectedClass()
+        {
+            string Summary(string id, int cls, bool items = true, bool kit = true) =>
+                ArenaUtilityPopovers.FormatQuestRewardSummary(QuestCatalog.Get(id).reward, cls, catalog, items, kit);
+            StringAssert.Contains("+60 Vàng", Summary("Q1", 0));
+            StringAssert.Contains("+200 Vàng", Summary("Q9", 2));
+            StringAssert.Contains("+80 Vàng", Summary("Q5", 0));
+            StringAssert.DoesNotContain("320", Summary("Q5", 0));
+            StringAssert.DoesNotContain("arm_1_hac_giap", Summary("Q4", 0, items: false));
+            var reward = QuestCatalog.Get("Q11").reward;
+            StringAssert.Contains("670 EXP", Summary("Q11", 1));
+            StringAssert.Contains("cấp 17", Summary("Q11", 1));
+            StringAssert.Contains(reward.classRewardSwordItemId, Summary("Q11", 1));
+            StringAssert.Contains(reward.classRewardManualBowItemId, Summary("Q11", 2));
+            StringAssert.DoesNotContain(reward.classRewardSwordItemId, Summary("Q11", 0));
+            StringAssert.DoesNotContain(reward.classRewardBowItemId, Summary("Q11", 2, kit: false));
+        }
+
+        OnlinePreferences settings;
+        ArenaItemCatalog catalog;
+        CombatOwner player;
+        InventoryState bag;
+
+        [SetUp]
+        public void Prepare()
+        {
+            settings = new OnlinePreferences { hpPercent = 40, mpPercent = 30, autoFood = true };
+            player = new CombatOwner { epoch = 7, hp = 39, maxHp = 100, mp = 29, maxMp = 100 };
+            catalog = ScriptableObject.CreateInstance<ArenaItemCatalog>();
+            catalog.items = new[] {
+                new ItemDefinition { id = "food", category = ItemCategory.Food },
+                new ItemDefinition { id = "mp", category = ItemCategory.MpPotion },
+                new ItemDefinition { id = "hp", category = ItemCategory.HpPotion }
+            };
+            bag = new InventoryState { epoch = 7, level = 3, items = new[] {
+                new InventoryEntry { templateId = "food", quantity = 1 },
+                new InventoryEntry { templateId = "mp", quantity = 2 },
+                new InventoryEntry { templateId = "hp", quantity = 5 }
+            }};
+        }
+
+        [TearDown]
+        public void Dispose() => Object.DestroyImmediate(catalog);
+
+        ItemCategory? Pick(float elapsed = 0) =>
+            settings.NextSupply(player, bag, catalog, elapsed, false, DuelPhase.None);
+
+        [Test]
+        public void DisabledOnLoginAndStrictThresholds()
+        {
+            Assert.IsNull(new OnlinePreferences().NextSupply(player, bag, catalog, 0, false, DuelPhase.None));
+            Assert.AreEqual(ItemCategory.HpPotion, Pick());
+            player.hp = 40;
+            Assert.AreEqual(ItemCategory.MpPotion, Pick());
+            player.mp = 30;
+            Assert.AreEqual(ItemCategory.Food, Pick());
+            Assert.AreEqual(5, bag.items[2].quantity);
+            Assert.AreEqual(40, player.hp);
+        }
+
+        [Test]
+        public void WaitsForCooldownAndServerFoodExpiry()
+        {
+            bag.hpCooldown = 4;
+            bag.mpCooldown = 2;
+            bag.food = "food";
+            bag.foodRemaining = 1;
+            Assert.IsNull(Pick(1.9f));
+            Assert.AreEqual(ItemCategory.MpPotion, Pick(2));
+            Assert.AreEqual(ItemCategory.HpPotion, Pick(4));
+        }
+
+        [Test]
+        public void RejectsStorageEmptyStacksAndLevelLockedItems()
+        {
+            bag.items[0].location = 1;
+            bag.items[1].quantity = 0;
+            catalog.items[2].requiredLevel = 4;
+            Assert.IsNull(Pick());
+            bag.level = 4;
+            Assert.AreEqual(ItemCategory.HpPotion, Pick());
+        }
+
+        [Test]
+        public void IgnoresStalePendingAndDeadCharacters()
+        {
+            bag.epoch = 6;
+            Assert.IsNull(Pick());
+            bag.epoch = 7;
+            bag.pending = true;
+            Assert.IsNull(Pick());
+            bag.pending = false;
+            player.hp = 0;
+            Assert.IsNull(Pick());
+        }
+
+        [Test]
+        public void NeverSpendsSuppliesInArenaOrDuringDuelTransitions()
+        {
+            Assert.IsNull(settings.NextSupply(player, bag, catalog, 0, true, DuelPhase.None));
+            foreach (DuelPhase phase in System.Enum.GetValues(typeof(DuelPhase)))
+                if (phase != DuelPhase.None)
+                    Assert.IsNull(settings.NextSupply(player, bag, catalog, 0, false, phase), phase.ToString());
+        }
+    }
 }
