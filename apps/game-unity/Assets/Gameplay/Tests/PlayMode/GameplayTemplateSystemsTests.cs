@@ -66,6 +66,38 @@ namespace HuyenLo.ProbeTests
         }
 
         [UnityTest]
+        public IEnumerator OnlineFeedbackReusesAuthoredFramesWithoutCloningGameplay()
+        {
+            var source = Object.FindAnyObjectByType<ArenaFeedbackFxPresenter>();
+            var bank = Object.FindAnyObjectByType<ArenaAudioPresenter>();
+            var host = new GameObject("FeedbackTest");
+            var template = source.CreateTemplate(host.transform);
+            Assert.False(template.gameObject.activeSelf);
+            var fx = Object.Instantiate(template, host.transform, false);
+            fx.gameObject.SetActive(true);
+            Assert.IsNull(host.GetComponentInChildren<BambooProbeCombatSession>(true));
+            Assert.IsNull(host.GetComponentInChildren<ArenaEconomySession>(true));
+            fx.PlayLevelUp(motor.transform.position, motor.transform);
+            fx.PlayHeal(motor.transform.position, motor.transform);
+            fx.PlayMp(motor.transform.position, motor.transform);
+            fx.PlayQuestSparkle(motor.transform.position, motor.transform);
+            var cues = host.AddComponent<ArenaAudioPresenter>();
+            cues.UseOnlineBank(bank);
+            cues.ObserveStep(motor, true, false, .02f);
+            cues.ObserveStep(motor, false, true, .02f);
+            cues.PlayCue(ArenaAudioPresenter.ResolveAttackCue(1, 3));
+            cues.PlayCue(ArenaAudioPresenter.ResolveAttackCue(2, 5));
+            yield return null;
+            Assert.AreEqual(4, fx.ActiveCount);
+            CollectionAssert.AreEqual(new[] { ArenaAudioCue.Jump, ArenaAudioCue.Land,
+                ArenaAudioCue.SwordSwing3, ArenaAudioCue.BowShot2 }, cues.CueHistory);
+            Object.Destroy(host);
+            yield return null;
+            Assert.True(source && bank);
+            Assert.False(fx || cues);
+        }
+
+        [UnityTest]
         public IEnumerator GroundLootPickupBagFullExpManualAndToastCoalescingWork()
         {
             var loot = Object.FindAnyObjectByType<GroundLootSession>();
