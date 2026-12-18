@@ -3,6 +3,8 @@ using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using HuyenLo.Backend.Contracts;
+using HuyenLo.Backend.Endpoints;
+using Microsoft.Extensions.Configuration;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Xunit;
 using Dapper;
@@ -269,6 +271,43 @@ public sealed class OnlineBackendIntegrationTests : IClassFixture<WebApplication
             Assert.Equal(5, after.Character.Journey);
         }
         Assert.Equal(HttpStatusCode.OK, await Send(batch));
+    }
+
+    [Fact]
+    public async Task OrdinaryBackendDoesNotMountOperatorActions()
+    {
+        Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync("/ops/world")).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync($"/ops/reports/{Guid.NewGuid():N}")).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await client.PostAsJsonAsync("/ops/support", new { })).StatusCode);
+        foreach (var route in new[] { "poll", "refuse" })
+            Assert.Equal(HttpStatusCode.NotFound,
+                (await client.SendAsync(InternalPost("/internal/v1/demo/" + route, new { }))).StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await client.PostAsJsonAsync("/internal/v1/world/incident",
+            new { id = Guid.NewGuid().ToString("N"), characterId = 1, map = "mock_vankhe" })).StatusCode);
+    }
+
+    [Fact]
+    public async Task MotionReportsStayBoundedAndRequireExplicitDemoLookup()
+    {
+        string marker = Guid.NewGuid().ToString("N");
+        var incident = new WorldIncident(marker, 1, 3, "mock_vankhe", 500, 478, 2, new MotionSample[100]);
+        const string path = "/internal/v1/world/incident";
+        using var oversized = InternalPost(path, incident with { Trace = new MotionSample[101] });
+        Assert.Equal(HttpStatusCode.BadRequest, (await client.SendAsync(oversized)).StatusCode);
+        using var valid = InternalPost(path, incident);
+        (await client.SendAsync(valid)).EnsureSuccessStatusCode();
+        Assert.Empty(services.GetRequiredService<WorldReadiness>().Recent(null, marker));
+
+        var config = new ConfigurationManager { ["HuyenLo:DemoEnabled"] = "true" };
+        var demo = new WorldReadiness(config);
+        for (int i = 0; i < 99; i++) demo.Record(incident with { Id = Guid.NewGuid().ToString("N") });
+        demo.Record(incident);
+        demo.Record(incident with { CharacterId = 2 });
+        Assert.Equal(100, demo.Recent(null).Length);
+        Assert.All(demo.Recent(null), summary => Assert.Null(summary.Trace));
+        Assert.Equal(new long[] { 2, 1 }, demo.Recent(null, marker).Select(r => r.CharacterId));
+        Assert.Equal(100, Assert.Single(demo.Recent(1, marker.ToUpperInvariant())).Trace!.Length);
+        Assert.Empty(demo.Recent(3, marker));
     }
 
     [Fact]
