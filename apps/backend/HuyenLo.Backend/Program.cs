@@ -125,6 +125,8 @@ app.MapGet("/health", async (NpgsqlDataSource db, WorldReadiness world, Cancella
 app.MapPublicAuthAndCharacters();
 app.MapInternalLeaseAndCheckpoints();
 app.MapInternalGameplayCommits();
+if (app.Environment.IsEnvironment("Demo") && app.Configuration.GetValue<bool>("HuyenLo:DemoEnabled"))
+    await DemoOperations.MapAsync(app);
 
 app.Run();
 
