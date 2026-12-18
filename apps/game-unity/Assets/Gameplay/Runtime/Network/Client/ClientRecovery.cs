@@ -64,7 +64,7 @@ namespace HuyenLo.Probes.Network
             connectionLabel = null;
         }
 
-        void BeginRecovery()
+        void BeginRecovery(string reason)
         {
             if (recovering) return;
             recovering = true;
@@ -75,7 +75,7 @@ namespace HuyenLo.Probes.Network
             economy?.CloseChat();
             combat?.StopHunt();
             ConnectionLabel("Đang kết nối lại…");
-            Debug.Log("RECONNECT started");
+            Debug.Log($"RECONNECT started reason={reason} epoch={epoch} silent={Time.realtimeSinceStartup - lastReply:F3}s tick={lastTick} ack={prediction?.Acknowledged}");
         }
 
         void DropView()
@@ -85,6 +85,8 @@ namespace HuyenLo.Probes.Network
             economy?.CloseChat();
             economy = null;
             prediction = null;
+            effects = null;
+            sharedHud = null;
             hud = null;
             if (recovering && zone && !waitingRoom.IsValid())
             {
@@ -103,11 +105,13 @@ namespace HuyenLo.Probes.Network
             recovering = leaving = reconnectBlocked = false;
             pending = null;
             if (!entered) return;
+            AudioListener.volume = previousVolume;
             Physics2D.simulationMode = previousMode;
             DropView();
             entered = false;
             epoch = 0;
             if (view) Destroy(view.gameObject);
+            if (hudTemplate) Destroy(hudTemplate.gameObject);
             SceneManager.LoadScene("CombatArena");
         }
 
@@ -167,7 +171,7 @@ namespace HuyenLo.Probes.Network
                 network.ClientManager.Broadcast(new SessionPulse { epoch = epoch }, Channel.Unreliable);
             }
             if (now - lastReply < 3 || string.IsNullOrEmpty(resume.token)) return true;
-            if (!reconnectBlocked) BeginRecovery();
+            if (!reconnectBlocked) BeginRecovery("silence");
             network.ClientManager.StopConnection();
             return false;
         }

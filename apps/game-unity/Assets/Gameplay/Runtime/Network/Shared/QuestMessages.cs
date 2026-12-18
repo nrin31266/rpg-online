@@ -20,7 +20,7 @@ namespace HuyenLo.Probes.Network
     {
         public int epoch, group, count, seals, state, npc, mentor, chosenLevel, points, str, vit, intl, agi;
         public string questId, objective, recovery;
-        public bool optional, optionalAvailable, optionalReady, armed, pending, legacyArmor, tierThreeGranted;
+        public bool armed, pending, legacyArmor, tierThreeGranted;
 
         // Four bits per canonical quest order, independent of the currently tracked quest.
         // Q9 can run alongside Q10–12. Older saves may have Q12 without Q11.

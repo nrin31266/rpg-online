@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using HuyenLo.Gameplay.Domain;
+using HuyenLo.Probes.Presentation;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -21,6 +22,13 @@ namespace HuyenLo.Probes.Network
             client.RegisterBroadcast<MobMovement>((s, _) => { if (s.epoch == epoch) combat?.Move(s); });
             client.RegisterBroadcast<MobDeltaSnapshot>((s, _) => { if (s.epoch == epoch) combat?.Apply(s); });
             client.RegisterBroadcast<CombatOwner>((s, _) => { if (s.epoch == epoch) combat?.Vitals(s); });
+            client.RegisterBroadcast<JourneySession>((s, _) => {
+                if (s.epoch != epoch || economy == null) return;
+                economy.journey = s;
+#if HUYENLO_SMOKE
+                Debug.Log($"JOURNEY epoch={s.epoch} points={s.points} normal={s.normal} linh={s.linh} bosses={s.bosses} quests={s.quests} chapters={s.chapters} wins={s.wins}");
+#endif
+            });
             client.RegisterBroadcast<CastEvent>((s, _) => { if (s.epoch == epoch) combat?.Play(s); });
             client.RegisterBroadcast<DamagePopupRpc>((s, _) => { if (s.epoch == epoch) combat?.Damage(s); });
             client.RegisterBroadcast<BossPatternEvent>((s, _) => { if (s.epoch == epoch) combat?.Warn(s); });
@@ -161,12 +169,17 @@ namespace HuyenLo.Probes.Network
                 {
                     if (self.hp > 0) diedAt = Time.unscaledTime;
                     bridge.prediction.Stop();
-                    hunting = false;
+                    StopHunt();
                 }
                 else if (self.epoch != 0 && self.hp == 0)
                 {
                     bridge.prediction.Resume();
                     bridge.economy?.Revived();
+                }
+                if (self.epoch == state.epoch && self.level > 0 && state.level > self.level)
+                {
+                    bridge.cues.PlayLevelUp();
+                    if (bridge.effects) bridge.effects.PlayLevelUp(rig.transform.position, rig.transform);
                 }
                 self = state;
                 if (!Learned(skill))
@@ -187,6 +200,7 @@ namespace HuyenLo.Probes.Network
                 actor.PlaySkill(s.skill, s.aim.x < s.from.x ? -1 : 1, s.from, s.aim, s.hitDelay, spec.actionLock, Time.unscaledTime);
                 if (actor == rig)
                 {
+                    bridge.cues.PlayCue(ArenaAudioPresenter.ResolveAttackCue(bridge.economy.ClassId, s.skill));
                     ready[s.skill] = Time.unscaledTime + spec.cooldown;
                     locked = Time.unscaledTime + spec.actionLock;
                 }
@@ -202,6 +216,11 @@ namespace HuyenLo.Probes.Network
                     if (s.player == 0) return;
                 }
                 else if ((uint)s.slot >= samples.Length || s.life != samples[s.slot].life) return;
+                if (s.amount > 0)
+                {
+                    if (s.player == owner) bridge.cues.PlayCue(ArenaAudioCue.PlayerHurt);
+                    else if (s.fromOwner) bridge.cues.PlayCue(ArenaAudioCue.HitImpact);
+                }
                 var vp = bridge.view.WorldToViewportPoint(s.position);
                 if (vp.x < -.05f || vp.x > 1.05f || vp.y < -.1f || vp.y > 1.1f) return;
                 var label = CreateText("Damage", canvas, zone.theme,

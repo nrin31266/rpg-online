@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using FishNet.Managing;
 using FishNet.Transporting;
 using HuyenLo.Probes.Online;
+using HuyenLo.Probes.Presentation;
 using HuyenLo.Probes.Simulation;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -17,15 +18,23 @@ namespace HuyenLo.Probes.Network
         OnlineTicketResponse pending;
         OnlineZone zone;
         Camera view;
+        ArenaAudioPresenter cues;
+        ArenaFeedbackFxPresenter effectTemplate, effects;
+        UI.ArenaHudView hudTemplate, sharedHud;
         int epoch;
         uint lastTick;
         float nextExit;
         readonly Dictionary<uint, NetworkPlayerAvatar> peers = new();
         OwnerPrediction prediction;
+        InputAction move, jump, descend;
         OnlinePlayerHud hud;
         SimulationMode2D previousMode;
         string guardedExit;
         bool entered;
+        // Presentation and opt-in requests belong to the current login. Reuse
+        // across admissions and reconnect, never across different accounts.
+        OnlinePreferences preferences;
+        float previousVolume;
         public bool IsConnected => entered && network != null && network.IsClientStarted;
         public bool IsDedicatedServer => OnlineConfig.IsDedicatedServerBuild;
         public bool IsConnectionActive => network != null &&
@@ -34,7 +43,11 @@ namespace HuyenLo.Probes.Network
         void Awake() => OnlineRuntimeRegistry.RegisterBridge(this);
         void OnDestroy()
         {
-            if (entered) Physics2D.simulationMode = previousMode;
+            if (entered)
+            {
+                AudioListener.volume = previousVolume;
+                Physics2D.simulationMode = previousMode;
+            }
             OnlineRuntimeRegistry.UnregisterBridge(this);
         }
 
@@ -93,7 +106,7 @@ namespace HuyenLo.Probes.Network
             pending = null;
             if (entered && !leaving && !reconnectBlocked && !string.IsNullOrEmpty(resume.token))
             {
-                BeginRecovery();
+                BeginRecovery("transport");
                 DropView();
                 retryAt = Time.realtimeSinceStartup + .35f;
             }
@@ -117,17 +130,47 @@ namespace HuyenLo.Probes.Network
             OnlineRuntimeRegistry.ActiveSession.activeTicket = null;
             if (!entered)
             {
+                // Use the project's active bindings without retaining the Offline player.
+                var movement = InputSystem.actions.FindActionMap("BambooProbe", true);
+                move = movement.FindAction("Move", true);
+                jump = movement.FindAction("Jump", true);
+                descend = movement.FindAction("Descend", true);
+                previousVolume = AudioListener.volume;
+                preferences = new OnlinePreferences();
                 previousMode = Physics2D.simulationMode;
                 Physics2D.simulationMode = SimulationMode2D.Script;
                 entered = true;
+                ArenaAudioPresenter bank = null;
                 var arena = SceneManager.GetSceneByName("CombatArena");
                 if (arena.isLoaded)
                 {
-                    foreach (var root in arena.GetRootGameObjects()) root.SetActive(false);
+                    foreach (var root in arena.GetRootGameObjects())
+                    {
+                        root.SetActive(false);
+                        if (!bank) bank = root.GetComponentInChildren<ArenaAudioPresenter>(true);
+                        var fx = root.GetComponentInChildren<ArenaFeedbackFxPresenter>(true);
+                        if (fx && !effectTemplate) effectTemplate = fx.CreateTemplate(transform);
+                        var actors = root.GetComponentInChildren<BambooProbeArena>(true);
+                        if (actors && actors.Npcs != null) RememberNpcs(actors.Npcs);
+                        var source = root.GetComponentInChildren<UI.ArenaHudView>(true);
+                        if (!source || hudTemplate) continue;
+                        // Keep an inactive visual template across zone loads, never
+                        // the router or its offline gameplay session.
+                        source.enabled = false;
+                        source.gameObject.SetActive(false);
+                        hudTemplate = Instantiate(source, transform, false);
+                    }
                     SceneManager.UnloadSceneAsync(arena);
                 }
                 view = new GameObject("WorldCamera").AddComponent<Camera>();
                 DontDestroyOnLoad(view.gameObject);
+                view.tag = "MainCamera";
+                view.gameObject.AddComponent<AudioListener>();
+                cues = view.gameObject.AddComponent<ArenaAudioPresenter>();
+                cues.UseOnlineBank(bank);
+#if HUYENLO_SMOKE
+                cues.OnCuePlayed += cue => Debug.Log($"CUE epoch={epoch} event={cue}");
+#endif
                 view.orthographic = true;
                 view.orthographicSize = ArenaMockZoneManager.StandardCameraOrthoSize;
                 view.clearFlags = CameraClearFlags.SolidColor;
@@ -146,12 +189,31 @@ namespace HuyenLo.Probes.Network
             zone.avatar.UseBow = message.owner.bow;
             zone.avatar.transform.position = message.position;
             zone.avatar.gameObject.SetActive(true);
-            prediction = new OwnerPrediction(zone, message);
+            if (effectTemplate)
+            {
+                effects = Instantiate(effectTemplate, zone.transform, false);
+                effects.gameObject.SetActive(true);
+            }
+            prediction = new OwnerPrediction(zone, message, cues);
             hud = new OnlinePlayerHud(zone, view, message.owner, (spawn, request) =>
                 network.ClientManager.Broadcast(new InspectQueryRpc { epoch = epoch, spawn = spawn, request = request }));
+            hud.SetScale(preferences.scale);
+            sharedHud = hudTemplate ? Instantiate(hudTemplate, hud.canvas, false) : null;
+            if (sharedHud)
+            {
+                var rect = (RectTransform)sharedHud.transform;
+                rect.anchorMin = new Vector2(-1f / 6, -1f / 6);
+                rect.anchorMax = new Vector2(7f / 6, 7f / 6);
+                rect.offsetMin = rect.offsetMax = Vector2.zero;
+                rect.localScale = new Vector3(.75f, .75f, 1);
+            }
             combat = new CombatView(this, message.owner);
             economy?.CloseChat();
             economy = new EconomyHud(this, message.owner);
+#if HUYENLO_SMOKE
+            if (sharedHud)
+                Debug.Log($"SHARED_HUD {zone.id} tracker={sharedHud.TrackerCard.gameObject.activeSelf}");
+#endif
             Debug.Log($"WORLD_ENTER {zone.id} epoch={epoch} position={message.position}");
         }
 
@@ -159,7 +221,13 @@ namespace HuyenLo.Probes.Network
         {
             if (!zone || packet.epoch != epoch || packet.tick <= lastTick) return;
             lastTick = packet.tick;
-            prediction.Correct(packet);
+            uint previous = prediction.Acknowledged;
+            if (prediction.Correct(packet))
+                ShowHuntStep(zone.avatar.transform.position, packet.state.position, true);
+            // A fresh ACK proves both directions work. Server ticks alone still
+            // advance during an uplink outage and must not mask lost input.
+            if (prediction.Acknowledged > previous && !recovering)
+                lastReply = Time.realtimeSinceStartup;
             var state = packet.state;
             foreach (var e in zone.exits)
             {
@@ -199,7 +267,18 @@ namespace HuyenLo.Probes.Network
 
         void PeerSnapshot(NetworkPlayerSnapshot state, Channel channel)
         {
-            if (zone && state.epoch == epoch && peers.TryGetValue(state.spawn, out var peer)) peer.Append(state);
+            if (zone && state.epoch == epoch && peers.TryGetValue(state.spawn, out var peer) && peer.Append(state))
+                ShowHuntStep(peer.Position, state.position, false);
+        }
+
+        void ShowHuntStep(Vector2 from, Vector2 to, bool owner)
+        {
+            if (!effects || (to - from).sqrMagnitude < .05f) return;
+            effects.PlayMist(from);
+            effects.PlayMist(to);
+#if HUYENLO_SMOKE
+            Debug.Log($"HUNT_FX owner={owner} from={from:F2} to={to:F2} fx={effects.LastPlayedFxName}");
+#endif
         }
 
         void Inspected(InspectResult result, Channel channel)
@@ -211,24 +290,26 @@ namespace HuyenLo.Probes.Network
         {
             if (!PollConnection()) return;
             var keys = Keyboard.current;
-            bool blocked = economy.HandleDeath(keys) || economy.HandleSocial(keys);
+            bool blocked = economy.HandleDiagnostics(keys) || economy.HandleDeath(keys) || economy.HandleSocial(keys);
             if (blocked || economy.Handle(keys)) keys = null;
             if (keys != null && hud.Handle(keys)) { Disconnect(); return; }
             var input = new MoveInputPayload();
             if (keys != null && !hud.Inspecting)
             {
-                input.horizontal = (sbyte)((keys.rightArrowKey.isPressed ? 1 : 0) - (keys.leftArrowKey.isPressed ? 1 : 0));
-                input.jump = keys.upArrowKey.isPressed || keys.spaceKey.isPressed;
-                input.pressed = keys.upArrowKey.wasPressedThisFrame || keys.spaceKey.wasPressedThisFrame;
-                input.released = !input.jump && (keys.upArrowKey.wasReleasedThisFrame || keys.spaceKey.wasReleasedThisFrame);
-                input.down = keys.downArrowKey.isPressed;
-                input.drop = keys.downArrowKey.wasPressedThisFrame;
+                input.horizontal = (sbyte)move.ReadValue<float>();
+                input.jump = jump.IsPressed();
+                input.pressed = jump.WasPressedThisFrame();
+                input.released = jump.WasReleasedThisFrame();
+                input.down = descend.IsPressed();
+                input.drop = descend.WasPressedThisFrame();
             }
 #if HUYENLO_SMOKE
             Drive(ref input);
 #endif
             if (!zone || !IsConnected) return;
-            if (!blocked && !economy.Open) combat.Input(hud.Inspecting ? null : keys, ref input);
+            if (!economy.WalkToTarget(keys, ref input) && !blocked && !economy.Open)
+                combat.Input(hud.Inspecting ? null : keys, ref input);
+            if (!blocked && !leaving) economy.TickSupplies();
             prediction.Collect(input, Time.unscaledDeltaTime);
             while (prediction.Step(epoch, out var packet))
                 network.ClientManager.Broadcast(packet, Channel.Unreliable);
@@ -239,13 +320,14 @@ namespace HuyenLo.Probes.Network
         void LateUpdate()
         {
             if (!zone || !view) return;
-            var pos = zone.avatar.transform.position + Vector3.up * 1.5f;
+            var pos = zone.avatar.transform.position;
             if (zone.bounds)
             {
                 var b = zone.bounds.bounds;
                 var h = Mathf.Min(ArenaMockZoneManager.StandardCameraOrthoSize,
                     Mathf.Min(b.extents.y, b.extents.x / view.aspect));
                 view.orthographicSize = h;
+                pos.y += BambooProbeCamera.GameplayFraming(h, zone.id == ArenaMockZoneManager.CoAnCamDiaZoneId);
                 pos.x = Mathf.Clamp(pos.x, b.min.x + h * view.aspect, b.max.x - h * view.aspect);
                 pos.y = Mathf.Clamp(pos.y, b.min.y + h, b.max.y - h);
             }
@@ -254,6 +336,7 @@ namespace HuyenLo.Probes.Network
             hud.Draw();
             economy.Draw();
             economy.DrawSocial();
+            economy.DrawDiagnostics();
         }
 
         public void Disconnect()
@@ -289,6 +372,8 @@ namespace HuyenLo.Probes.Network
 
         string controls, action;
         float nextSample, actionStart;
+        uint actionTick;
+        int landingPress;
         void TestInput(ref MoveInputPayload input)
         {
             float now = Time.unscaledTime;
@@ -300,12 +385,18 @@ namespace HuyenLo.Probes.Network
                 {
                     action = command;
                     actionStart = now;
+                    actionTick = prediction.Sent;
+                    landingPress = command.StartsWith("bridge:", StringComparison.Ordinal) &&
+                        int.TryParse(command.Substring(7), out int offset) ? offset : 0;
                     combat.Drive(command);
                     economy.Drive(command);
                     economy.DriveSocial(command);
                     if (command == "revive") economy.RequestRevive(true);
                     if (command == "village") economy.RequestRevive(false);
                     if (command == "cut") { network.ClientManager.StopConnection(); return; }
+                    if (command.StartsWith("report:", StringComparison.Ordinal) &&
+                        Guid.TryParseExact(command.Substring(7), "N", out var marker))
+                        network.ClientManager.Broadcast(new DiagnosticMarker { epoch = epoch, id = marker.ToString("N") });
                     if (command == "invalidMove")
                     {
                         for (uint i = 1; i <= 12; i++)
@@ -324,6 +415,8 @@ namespace HuyenLo.Probes.Network
                 }
                 combat.Observe();
                 Debug.Log($"LOCAL zone={zone.id} tick={lastTick} x={prediction.Position.x:F3} y={prediction.Position.y:F3} peers={peers.Count} focus={hud.Focused} camera={view.transform.position} action={action}");
+                if (action == "jump" || action == "doublejump" || landingPress > 0)
+                    Debug.Log($"JUMP pending={prediction.Pending} correction={prediction.LastCorrection:F3} peak={prediction.PeakCorrection:F3} snaps={prediction.HardCorrections} air={prediction.ConfirmedAirJumps} displayY={zone.avatar.transform.position.y:F3} matched={prediction.Matched} replayed={prediction.Replayed}");
                 foreach (var peer in peers.Values)
                     Debug.Log($"REMOTE id={peer.player.id} tick={peer.Latest} x={peer.Position.x:F3} y={peer.Position.y:F3}");
             }
@@ -350,6 +443,18 @@ namespace HuyenLo.Probes.Network
             }
             if (action == "west" && zone.id == ArenaMockZoneManager.SuongHoaZoneId) input.horizontal = -1;
             if (action == "jump") input.jump = now - actionStart < .6f;
+            if (landingPress > 0)
+            {
+                int tick = (int)(prediction.Sent - actionTick);
+                input.horizontal = (sbyte)(tick < 126 ? 1 : 0);
+                int tap = tick - 27 - landingPress;
+                input.jump = tick >= 27 && tick < 50 || tap >= 0 && tap < 6 || tap >= 14 && tap < 26;
+            }
+            if (action == "doublejump")
+            {
+                float t = now - actionStart;
+                input.jump = t < .09f || t >= .24f && t < .48f;
+            }
             if (action == "down") { input.down = true; input.drop = now == actionStart; }
         }
 

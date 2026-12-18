@@ -30,22 +30,26 @@ namespace HuyenLo.Probes.Network
                     var r = (RectTransform)button.transform;
                     r.anchorMin = r.anchorMax = anchor;
                 }
-                Anchor(Btn(canvas, "Chat [H]", 237, -132, 116, OpenChat), Vector2.up);
+                if (!bridge.sharedHud) Anchor(Btn(canvas, "Chat [H]", 237, -132, 116, OpenChat), Vector2.up);
                 if (Zone.id == VanKheZoneId)
                 {
-                    challenge = Btn(canvas, "Tỷ thí [V]", -87, -36, 136, () => Challenge(false));
+                    challenge = Btn(canvas, "Tỷ thí [V]", -86, -110, 136, () => Challenge(false));
                     Anchor(challenge, Vector2.one);
                     challenge.gameObject.SetActive(false);
                 }
                 if (!InArena) return;
-                tracker.gameObject.SetActive(false);
-                quick[2].transform.parent.gameObject.SetActive(false);
+                // BindOnline handles both controls on the shared HUD.
+                if (!bridge.sharedHud)
+                {
+                    tracker.gameObject.SetActive(false);
+                    quick[2].transform.parent.gameObject.SetActive(false);
+                }
                 var score = Panel(canvas, "DuelScore", 350, 78);
                 score.GetComponent<Image>().raycastTarget = false;
                 score.anchorMin = score.anchorMax = new Vector2(.54f, 1);
                 score.anchoredPosition = Vector2.down * 46;
                 clock = Label(score, "Đang vào đài…", 0, 0, 332, 72, 16, TextGold);
-                surrender = Btn(canvas, "Đầu hàng", -89, -36, 144, () => {
+                surrender = Btn(canvas, "Đầu hàng", -86, -75, 144, () => {
                     conceding = true;
                     Dialog("Xác nhận đầu hàng", "Đối thủ nhận 90% quỹ. Trận này không tính Q9.",
                         "Đầu hàng", () => DuelAction(DuelOp.Surrender), "Đánh tiếp", ClearDialog);
@@ -65,7 +69,7 @@ namespace HuyenLo.Probes.Network
                 string no = null, Action decline = null)
             {
                 CloseChat();
-                overlay.gameObject.SetActive(false);
+                CloseWindow();
                 bridge.hud.Focus(0);
                 bridge.combat.StopHunt();
                 modal = CreateRect("Duel", canvas);
@@ -195,8 +199,8 @@ namespace HuyenLo.Probes.Network
                 if (Open) return false;
                 if (k.vKey.wasPressedThisFrame && bridge.hud.Focused != 0 && challenge) { Challenge(false); return true; }
                 if (!bridge.hud.Inspecting && (k.hKey.wasPressedThisFrame && !k.shiftKey.isPressed ||
-                    k.enterKey.wasPressedThisFrame && bridge.hud.Focused == 0 && Nearby() == 0 &&
-                    !drops.Values.Any(d => (d.item.position - bridge.prediction.Position).sqrMagnitude <= 4)))
+                    k.enterKey.wasPressedThisFrame && bridge.hud.Focused == 0 && NearbyNpc() < 0 && !CanPlaceSeal &&
+                    pickupFocus.Id == null && !bridge.combat.HasPinnedTarget && !NearRack))
                 { OpenChat(); return true; }
                 return false;
             }

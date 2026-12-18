@@ -57,22 +57,74 @@ namespace HuyenLo.Probes.Network
     internal sealed class OwnerPrediction
     {
         readonly MoveInputPayload[] history = new MoveInputPayload[128];
+        readonly BambooProbeMotor.MotorState[] predictedStates = new BambooProbeMotor.MotorState[128];
         readonly BambooProbeMotor motor, visible;
         readonly OnlineZone zone;
+        readonly Presentation.ArenaAudioPresenter cues;
+        JumpCues jumpCues;
+        HeldInputReplay replay;
         bool alive;
-        uint sent, acknowledged;
+        uint sent, acknowledged, invalidThrough;
         float accumulator;
         Vector2 correction;
         MoveInputPayload buffered;
-#if HUYENLO_SMOKE
         internal uint Sent => sent;
+        internal uint Acknowledged => acknowledged;
+        internal uint Pending => sent - acknowledged;
+        internal Vector2 ConfirmedPosition { get; private set; }
+        internal float LastCorrection { get; private set; }
+        internal float PeakCorrection { get; private set; }
+#if HUYENLO_SMOKE
+        internal int ConfirmedAirJumps { get; private set; }
+        internal int Matched { get; private set; }
+        internal int Replayed { get; private set; }
 #endif
+        byte huntSequence;
+        internal int HardCorrections { get; private set; }
+        internal int HuntCorrections { get; private set; }
         internal Vector2 Position => motor.Position;
-        internal void SetSpeed(float value) => motor.EquipmentMoveSpeedMultiplier = value;
+        internal bool CanStepHunt => motor.Grounded && !buffered.pressed && !buffered.drop;
 
-        internal OwnerPrediction(OnlineZone zone, WorldAdmission entry)
+        float checkedAt = -1, checkedEnd;
+        Vector2 checkedFrom;
+
+        internal bool CanWalkTo(Vector2 point, float range)
         {
+            if (!alive || !BambooProbeCombatSession.TryApproachDestination(motor, point, range, out float end) ||
+                !zone.ClearPath(Position + Vector2.up * .7f, point + Vector2.up * .5f)) return false;
+            foreach (var exit in zone.exits)
+            {
+                float x = Mathf.Clamp(exit.feet.x, Mathf.Min(Position.x, end), Mathf.Max(Position.x, end));
+                if (Simulation.WorldInteractableSession.InsideExit(new Vector2(x, Position.y), exit.feet)) return false;
+            }
+            // Reuse a checked section of this static map as we walk along it.
+            if (Time.unscaledTime - checkedAt < .12f && Mathf.Abs(checkedFrom.y - Position.y) < .02f &&
+                Position.x >= Mathf.Min(checkedFrom.x, checkedEnd) && Position.x <= Mathf.Max(checkedFrom.x, checkedEnd) &&
+                Mathf.Abs(checkedEnd - end) < .01f) return true;
+            if (!BambooProbeCombatSession.HasContinuousGroundSupport(zone.World, motor.OnWaterSurface,
+                Position.x, end, Position.y)) return false;
+            checkedFrom = Position;
+            checkedAt = Time.unscaledTime;
+            checkedEnd = end;
+            return true;
+        }
+        internal void SetSpeed(float value)
+        {
+            if (motor.EquipmentMoveSpeedMultiplier != value)
+            {
+                invalidThrough = sent;
+                replay = default;
+            }
+            motor.EquipmentMoveSpeedMultiplier = value;
+        }
+
+        internal OwnerPrediction(OnlineZone zone, WorldAdmission entry, Presentation.ArenaAudioPresenter cues)
+        {
+            this.cues = cues;
+            cues.ResetSteps();
             this.zone = zone;
+            huntSequence = entry.huntSequence;
+            ConfirmedPosition = entry.position;
             alive = entry.owner.hp > 0;
             visible = zone.avatar.GetComponent<BambooProbeMotor>();
             motor = OnlineZone.Spawn(zone, entry.position, true);
@@ -82,6 +134,10 @@ namespace HuyenLo.Probes.Network
 
         internal void Resume()
         {
+            invalidThrough = sent;
+            replay = default;
+            jumpCues = default;
+            cues.ResetSteps();
             buffered = default;
             accumulator = 0;
             correction = default;
@@ -126,7 +182,10 @@ namespace HuyenLo.Probes.Network
                 older = sent > 2 ? history[(sent - 2) % history.Length] : default
             };
             history[sent % history.Length] = buffered;
+            // Correct() simulates the same ticks again. Emit only on new input.
             Simulate(buffered);
+            jumpCues.Sample(predictedStates[sent % history.Length], out bool jumped, out bool landed);
+            cues.ObserveStep(motor, jumped, landed, .02f);
             buffered.pressed = buffered.released = buffered.drop = false;
             return true;
         }
@@ -135,17 +194,82 @@ namespace HuyenLo.Probes.Network
         {
             input.Apply(motor);
             zone.World.Simulate(.02f);
+            predictedStates[input.tick % history.Length] = motor.CaptureMotor();
         }
 
-        internal void Correct(AuthoritativeMotorState packet)
+        // Never compare just the pose. A pending press, landing or platform
+        // change can affect the next tick even with identical position/velocity.
+        static bool Matches(in BambooProbeMotor.MotorState a, in BambooProbeMotor.MotorState b) =>
+            a.position.Equals(b.position) && a.velocity.Equals(b.velocity) &&
+            a.facing == b.facing && a.airJumps == b.airJumps && a.grounded == b.grounded &&
+            a.support == b.support && a.contact == b.contact && a.sunk == b.sunk &&
+            a.ignored == b.ignored && a.dropping == b.dropping && a.water == b.water &&
+            a.submerged == b.submerged && a.jumping == b.jumping && a.heldFromStart == b.heldFromStart &&
+            a.coyoteAge == b.coyoteAge && a.bufferRemaining == b.bufferRemaining &&
+            a.idle == b.idle && a.dropRemaining == b.dropRemaining;
+
+        // Return true only on a newly acknowledged hunt placement, even if a snapshot was lost.
+        internal bool Correct(AuthoritativeMotorState packet)
         {
-            if (!alive || packet.acknowledged < acknowledged || packet.acknowledged > sent) return;
-            var before = motor.Position + correction;
+            if (!alive || packet.acknowledged < acknowledged || packet.acknowledged > sent) return false;
+            uint previous = acknowledged;
+            var predicted = motor.Position;
+            var before = predicted + correction;
             acknowledged = packet.acknowledged;
+            bool huntMoved = packet.huntSequence != huntSequence;
+            huntSequence = packet.huntSequence;
+            ConfirmedPosition = packet.state.position;
+#if HUYENLO_SMOKE
+            ConfirmedAirJumps = packet.state.airJumps;
+#endif
+            if (huntMoved) replay = default;
+            uint start = replay.Start(packet.tick, previous, acknowledged, sent, history);
+            if (start > previous && start > invalidThrough &&
+                Matches(predictedStates[start % history.Length], packet.state))
+            {
+                LastCorrection = 0;
+#if HUYENLO_SMOKE
+                Matched++;
+#endif
+                return huntMoved;
+            }
+#if HUYENLO_SMOKE
+            Replayed++;
+#endif
             motor.RestoreMotor(packet.state);
-            for (uint i = acknowledged + 1; i <= sent; i++) Simulate(history[i % history.Length]);
+            // Skipping identical holds for replay never advances the real ACK,
+            // frees a history slot or validates a cached pose from the old path.
+            if (start > acknowledged && start > invalidThrough) invalidThrough = start;
+            for (uint i = start + 1; i <= sent; i++) Simulate(history[i % history.Length]);
+            // Compare poses at the same input tick, after replay. Network travel
+            // distance and presentation smoothing are not prediction errors.
+            LastCorrection = Vector2.Distance(predicted, motor.Position);
+#if HUYENLO_SMOKE
+            if (LastCorrection > .12f)
+            {
+                var s = packet.state;
+                Debug.Log($"REPLAY ack={acknowledged} sent={sent} from={predicted:F3} server={s.position:F3} vy={s.velocity.y:F3} ground={s.grounded} air={s.airJumps} buffer={s.bufferRemaining:F4} after={motor.Position:F3} vy={motor.Velocity.y:F3}");
+            }
+#endif
+            PeakCorrection = Mathf.Max(PeakCorrection, LastCorrection);
             var delta = before - motor.Position;
-            correction = delta.sqrMagnitude < .64f ? delta : Vector2.zero;
+            if (delta.sqrMagnitude < .64f) correction = delta;
+            else
+            {
+                HardCorrections++;
+                // Keep the total and peak intact. This is a correlation, not an exemption.
+                if (huntMoved)
+                {
+                    HuntCorrections++;
+                    jumpCues = default;
+                    cues.ResetSteps();
+#if HUYENLO_SMOKE
+                    Debug.Log($"HUNT_MOVE tick={packet.tick} snaps={HardCorrections} huntSnaps={HuntCorrections} correction={LastCorrection:F3}");
+#endif
+                }
+                correction = Vector2.zero;
+            }
+            return huntMoved;
         }
 
         internal void Present(float dt)
