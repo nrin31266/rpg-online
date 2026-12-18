@@ -8,14 +8,49 @@ namespace HuyenLo.Gameplay.Domain.Tests
     public sealed class DomainQuestAndWorldTests
     {
         [Test]
-        public void OnlineP0RequiresQ10AndLevel17ButNeverSynthesizesQ11()
+        public void QuestJourneyMatchesTheThreeChapterEndings()
+        {
+            CollectionAssert.AreEqual(new[] { "Q7", "Q11", "Q12" },
+                QuestCatalog.All.Where(q => QuestCatalog.EndsChapter(q.id)).Select(q => q.id));
+            Assert.AreEqual(150, QuestCatalog.JourneyForTurnIn("Q9"));
+            Assert.AreEqual(450, QuestCatalog.JourneyForTurnIn("Q11"));
+            Assert.AreEqual(2700, QuestCatalog.All.Sum(q => QuestCatalog.JourneyForTurnIn(q.id)));
+        }
+
+        [Test]
+        public void OnlineSealsRestoreInAnyOrderAndGateQ12()
         {
             var online = new QuestStateMachine(true);
-            Assert.IsFalse(online.TryAcceptQuest("Q12", 20, 2, out _));
             online.RestoreOnline("Q10", QuestState.Completed, 0, 3);
+            Assert.IsFalse(online.TryAcceptQuest("Q12", 20, 2, out _));
+            Assert.IsTrue(online.TryAcceptQuest("Q11", 15, 2, out _));
+            online.RestoreOnline("Q11", QuestState.InProgress, 3, 0);
+            online.OnPropInteracted("SealPlacement_3");
+            Assert.AreEqual(4, online.Q11PlacedSealsMask);
+            var restored = new QuestStateMachine(true);
+            restored.RestoreOnline("Q11", QuestState.InProgress, online.GetActiveStepIndex("Q11"), 0, online.Q11PlacedSealsMask);
+            restored.OnPropInteracted("SealPlacement_3");
+            Assert.AreEqual(4, restored.GetActiveStepIndex("Q11"));
+            restored.OnPropInteracted("SealPlacement_1");
+            Assert.IsFalse(restored.TryTurnInQuest("Q11", 2, out _, out _));
+            restored.OnPropInteracted("SealPlacement_2");
+            Assert.AreEqual(7, restored.Q11PlacedSealsMask);
+            Assert.IsTrue(restored.TryTurnInQuest("Q11", 2, out _, out _));
+            Assert.IsFalse(restored.TryTurnInQuest("Q11", 2, out _, out _));
+            Assert.IsFalse(restored.TryAcceptQuest("Q12", 16, 2, out _));
+            Assert.IsTrue(restored.TryAcceptQuest("Q12", 17, 2, out _));
+        }
+
+        [TestCase(QuestState.InProgress)]
+        [TestCase(QuestState.ReadyToTurnIn)]
+        [TestCase(QuestState.Completed)]
+        public void LegacyQ12IsPreservedWithoutSynthesizingQ11(QuestState state)
+        {
+            var online = new QuestStateMachine(true);
+            online.RestoreOnline("Q10", QuestState.Completed, 0, 3);
+            online.RestoreOnline("Q12", state, 1, 0);
+            Assert.AreEqual(state, online.GetQuestState("Q12", 17));
             Assert.IsFalse(online.TryAcceptQuest("Q11", 17, 2, out _));
-            Assert.IsFalse(online.TryAcceptQuest("Q12", 16, 2, out _));
-            Assert.IsTrue(online.TryAcceptQuest("Q12", 17, 2, out _));
             Assert.IsFalse(online.IsQuestCompleted("Q11"));
             Assert.IsFalse(online.TryAcceptQuest("Q12", 17, 2, out _));
 
