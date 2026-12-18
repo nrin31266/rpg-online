@@ -66,6 +66,63 @@ namespace HuyenLo.ProbeTests
         }
 
         [UnityTest]
+        public IEnumerator DemoAudioRoutesOfflineAndOnlineClipsAndLimitsOverlaps()
+        {
+            var bank = Object.FindAnyObjectByType<ArenaAudioPresenter>();
+            var host = new GameObject("OnlineAudioTest");
+            float previousVolume = AudioListener.volume;
+            try
+            {
+                AudioListener.volume = 1f;
+                bank.PlayCue(ArenaAudioCue.SwordSwing1);
+                Assert.IsTrue(bank.GetComponents<AudioSource>().Any(v => v.clip && v.clip.name == "Sword"));
+
+                var online = host.AddComponent<ArenaAudioPresenter>();
+                online.UseOnlineBank(bank);
+                online.UseOnlineBank(bank);
+                var voices = host.GetComponents<AudioSource>();
+                Assert.AreEqual(5, voices.Length);
+                online.MasterVolume = .4f;
+                void Check(ArenaAudioCue cue, string expected)
+                {
+                    online.PlayCue(cue);
+                    var source = voices.Single(v => v.clip && v.clip.name == expected);
+                    Assert.AreEqual(.4f * .75f, source.volume, .001f);
+                    Assert.IsFalse(source.playOnAwake || source.loop);
+                    Assert.AreEqual(1, source.clip.channels);
+                    Assert.Greater(source.clip.samples, 0);
+                }
+
+                Check(ArenaAudioCue.Jump, "Jump");
+                Check(ArenaAudioCue.Land, "Land");
+                Check(ArenaAudioCue.BowShot2, "Bow");
+                Check(ArenaAudioCue.SwordSwing3, "Sword");
+                Check(ArenaAudioCue.HitImpact, "Strike");
+                Check(ArenaAudioCue.PlayerHurt, "Hurt");
+                Check(ArenaAudioCue.PickupLoot, "Loot");
+                Check(ArenaAudioCue.HealPotion, "Potion");
+                Check(ArenaAudioCue.QuestComplete, "Progress");
+                online.SetClip(ArenaAudioCue.LevelUp, Resources.Load<AudioClip>("HuyenLoSfx/Bow"));
+                online.PlayLevelUp();
+                online.PlayPickupLoot();
+                online.PlayCue(ArenaAudioCue.HitImpact);
+                CollectionAssert.AreEquivalent(new[] { "Land", "Sword", "Hurt", "Potion", "Progress" },
+                    voices.Select(v => v.clip.name));
+                Check(ArenaAudioCue.DuelStart, "DuelStart");
+                Check(ArenaAudioCue.DuelEnd, "DuelEnd");
+                online.MasterVolume = 0f;
+                online.PlayCue(ArenaAudioCue.BowShot1);
+                Assert.IsTrue(voices.All(v => v.volume == 0f && v.clip.name != "Bow"));
+            }
+            finally
+            {
+                AudioListener.volume = previousVolume;
+                Object.Destroy(host);
+            }
+            yield return null;
+        }
+
+        [UnityTest]
         public IEnumerator OnlineFeedbackReusesAuthoredFramesWithoutCloningGameplay()
         {
             var source = Object.FindAnyObjectByType<ArenaFeedbackFxPresenter>();

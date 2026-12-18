@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using HuyenLo.Probes.Economy;
+using HuyenLo.Probes.Online;
 using UnityEngine;
 
 namespace HuyenLo.Probes.Presentation
@@ -26,7 +27,9 @@ namespace HuyenLo.Probes.Presentation
         PickupLoot,
         LevelUp,
         QuestComplete,
-        UiClick
+        UiClick,
+        DuelStart,
+        DuelEnd
     }
 
     // Client-only event-driven audio presenter modeled on NSO Sound.cs / Char.updateCharSound / SoundWater.
@@ -45,6 +48,8 @@ namespace HuyenLo.Probes.Presentation
         [SerializeField] private AudioSource ambientSource;
         [SerializeField] private AudioSource sfxSource;
         [SerializeField] private AudioSource footstepSource;
+        private AudioSource impactSource, inventorySource, noticeSource;
+        private float nextImpact, nextHurt, nextPickup, nextProgress;
 
         [Header("Mix Settings")]
         [Range(0f, 1f)] [SerializeField] private float masterVolume = 1f;
@@ -75,6 +80,7 @@ namespace HuyenLo.Probes.Presentation
         [SerializeField] private AudioClip[] levelUpClips;
         [SerializeField] private AudioClip[] questCompleteClips;
         [SerializeField] private AudioClip[] uiClickClips;
+        private AudioClip[] duelStartClips, duelEndClips;
 
         private readonly List<ArenaAudioCue> cueHistory = new List<ArenaAudioCue>(MaxCueHistory);
         private int clipRotationIndex;
@@ -165,23 +171,62 @@ namespace HuyenLo.Probes.Presentation
         public void UseOnlineBank(ArenaAudioPresenter source)
         {
             enabled = false;
-            if (!source) return;
-            masterVolume = source.masterVolume;
-            sfxVolume = source.sfxVolume;
-            groundFootstepInterval = source.groundFootstepInterval;
-            waterFootstepInterval = source.waterFootstepInterval;
-            for (var cue = ArenaAudioCue.FootstepGround; cue <= ArenaAudioCue.UiClick; cue++)
+            if (source)
             {
-                var clips = source.GetBank(cue);
-                if (clips == null || clips.Length == 0) continue;
-                SetClips(cue, clips);
-                if (cue == ArenaAudioCue.FootstepGround || cue == ArenaAudioCue.FootstepWater)
+                masterVolume = source.masterVolume;
+                sfxVolume = source.sfxVolume;
+                groundFootstepInterval = source.groundFootstepInterval;
+                waterFootstepInterval = source.waterFootstepInterval;
+                for (var cue = ArenaAudioCue.FootstepGround; cue <= ArenaAudioCue.DuelEnd; cue++)
                 {
-                    if (!footstepSource) footstepSource = gameObject.AddComponent<AudioSource>();
+                    var clips = source.GetBank(cue);
+                    if (clips != null && clips.Length > 0) SetClips(cue, clips);
                 }
-                else if (!sfxSource) sfxSource = gameObject.AddComponent<AudioSource>();
             }
+            BindClientEffects();
             ApplyVolumes();
+        }
+
+        private void BindClientEffects()
+        {
+#if !UNITY_SERVER
+            if (noticeSource || OnlineConfig.IsDedicatedServerBuild) return;
+
+            // Keep authored overrides. The menu may have disabled the Offline player
+            // before Awake, so a new online camera can also load the bank directly.
+            void Fill(ArenaAudioCue cue, string name)
+            {
+                if (GetBank(cue) is { Length: > 0 }) return;
+                var clip = Resources.Load<AudioClip>("HuyenLoSfx/" + name);
+                if (!clip) return;
+                if (clip.loadState == AudioDataLoadState.Unloaded) clip.LoadAudioData();
+                SetClip(cue, clip);
+            }
+            Fill(ArenaAudioCue.Jump, "Jump");
+            Fill(ArenaAudioCue.Land, "Land");
+            for (var cue = ArenaAudioCue.SwordSwing1; cue <= ArenaAudioCue.SwordSwing3; cue++) Fill(cue, "Sword");
+            for (var cue = ArenaAudioCue.BowShot1; cue <= ArenaAudioCue.BowShot3; cue++) Fill(cue, "Bow");
+            Fill(ArenaAudioCue.HitImpact, "Strike");
+            Fill(ArenaAudioCue.PlayerHurt, "Hurt");
+            Fill(ArenaAudioCue.HealPotion, "Potion");
+            Fill(ArenaAudioCue.PickupLoot, "Loot");
+            Fill(ArenaAudioCue.LevelUp, "Progress");
+            Fill(ArenaAudioCue.QuestComplete, "Progress");
+            Fill(ArenaAudioCue.DuelStart, "DuelStart");
+            Fill(ArenaAudioCue.DuelEnd, "DuelEnd");
+
+            AudioSource Voice()
+            {
+                var voice = gameObject.AddComponent<AudioSource>();
+                voice.playOnAwake = false;
+                return voice;
+            }
+            if (!sfxSource) sfxSource = Voice();
+            if (!footstepSource) footstepSource = Voice();
+            impactSource = Voice();
+            inventorySource = Voice();
+            noticeSource = Voice();
+#endif
         }
 
         public void ObserveStep(BambooProbeMotor actor, bool jumped, bool landed, float elapsed)
@@ -228,6 +273,8 @@ namespace HuyenLo.Probes.Presentation
                 case ArenaAudioCue.LevelUp: levelUpClips = clips; break;
                 case ArenaAudioCue.QuestComplete: questCompleteClips = clips; break;
                 case ArenaAudioCue.UiClick: uiClickClips = clips; break;
+                case ArenaAudioCue.DuelStart: duelStartClips = clips; break;
+                case ArenaAudioCue.DuelEnd: duelEndClips = clips; break;
             }
         }
 
@@ -263,22 +310,61 @@ namespace HuyenLo.Probes.Presentation
                 return;
             }
 
-            AudioSource target = (cue == ArenaAudioCue.FootstepGround || cue == ArenaAudioCue.FootstepWater)
-                ? (footstepSource != null ? footstepSource : sfxSource)
-                : sfxSource;
-
-            if (target == null || !target.isActiveAndEnabled) return;
-
-            float effectiveVolume = masterVolume * sfxVolume * clampedScale;
-            if (effectiveVolume <= 0.0001f) return;
-
+            if (masterVolume * sfxVolume * clampedScale <= 0.0001f || AudioListener.volume <= 0f) return;
+            var target = VoiceFor(cue);
+            if (!target || !target.isActiveAndEnabled) return;
+            // One voice per group. A burst of hits cannot stack dozens of sounds
+            // or cut off the match bell.
+            target.clip = clip;
+            target.volume = EffectsVolume * clampedScale;
             target.pitch = ShouldVaryPitch(cue) ? 0.96f + (clipRotationIndex % 5) * 0.02f : 1f;
-            target.PlayOneShot(clip, effectiveVolume);
+            target.Play();
+        }
+
+        private AudioSource VoiceFor(ArenaAudioCue cue)
+        {
+            float now = Time.unscaledTime;
+            switch (cue)
+            {
+                case ArenaAudioCue.FootstepGround:
+                case ArenaAudioCue.FootstepWater:
+                case ArenaAudioCue.Jump:
+                case ArenaAudioCue.Land:
+                    return footstepSource;
+                case ArenaAudioCue.PlayerHurt:
+                    if (now < nextHurt) return null;
+                    nextHurt = nextImpact = now + .12f;
+                    return impactSource;
+                case ArenaAudioCue.HitImpact:
+                    if (now < nextImpact) return null;
+                    nextImpact = now + .09f;
+                    return impactSource;
+                case ArenaAudioCue.PickupLoot:
+                    if (now < nextPickup) return null;
+                    nextPickup = now + .15f;
+                    return inventorySource;
+                case ArenaAudioCue.HealPotion:
+                    nextPickup = now + .3f;
+                    return inventorySource;
+                case ArenaAudioCue.LevelUp:
+                case ArenaAudioCue.QuestComplete:
+                    // A single turn-in can deliver both snapshots.
+                    if (now < nextProgress) return null;
+                    nextProgress = now + .75f;
+                    return noticeSource;
+                case ArenaAudioCue.DuelStart:
+                case ArenaAudioCue.DuelEnd:
+                    nextProgress = now + 1.2f;
+                    return noticeSource;
+                default:
+                    return sfxSource;
+            }
         }
 
         private void Awake()
         {
             ResolveReferencesIfNeeded();
+            if (motor) BindClientEffects();
             ApplyVolumes();
         }
 
@@ -511,6 +597,8 @@ namespace HuyenLo.Probes.Presentation
             ArenaAudioCue.LevelUp => levelUpClips,
             ArenaAudioCue.QuestComplete => questCompleteClips,
             ArenaAudioCue.UiClick => uiClickClips,
+            ArenaAudioCue.DuelStart => duelStartClips,
+            ArenaAudioCue.DuelEnd => duelEndClips,
             _ => null
         };
 
@@ -539,6 +627,9 @@ namespace HuyenLo.Probes.Presentation
                 source.Play();
         }
 
+        // Keep 2.5 dB of headroom when all five groups overlap at full settings.
+        private float EffectsVolume => .75f * (syncAudioListener ? 1f : masterVolume) * sfxVolume;
+
         private void ApplyVolumes()
         {
             if (syncAudioListener)
@@ -548,9 +639,12 @@ namespace HuyenLo.Probes.Presentation
             if (ambientSource != null)
                 ambientSource.volume = masterVolume * ambientVolume;
             if (sfxSource != null)
-                sfxSource.volume = masterVolume * sfxVolume;
+                sfxSource.volume = EffectsVolume;
             if (footstepSource != null)
-                footstepSource.volume = masterVolume * sfxVolume;
+                footstepSource.volume = EffectsVolume;
+            if (impactSource) impactSource.volume = EffectsVolume;
+            if (inventorySource) inventorySource.volume = EffectsVolume;
+            if (noticeSource) noticeSource.volume = EffectsVolume;
         }
     }
 }

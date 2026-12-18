@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using HuyenLo.Probes.Presentation;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -151,8 +152,12 @@ namespace HuyenLo.Probes.Network
                             break;
                         case DuelPhase.Holding: Dialog("Đang giữ tiền cược", "Chờ xác nhận số dư của cả hai bên…", null, null); break;
                         case DuelPhase.Loading: Dialog("Đã tạm giữ " + next.stake.ToString("N0") + " Vàng", "Chờ cả hai vào Luận Võ Đài…", null, null); break;
+                        case DuelPhase.Active:
+                            if (InArena) bridge.cues.PlayCue(ArenaAudioCue.DuelStart);
+                            break;
                         case DuelPhase.Settling: Dialog("Đang xác nhận kết quả", "Chờ cập nhật Vàng và điểm Hành Trình…", null, null); break;
                         case DuelPhase.Result:
+                            if (InArena && next.outcome != "SYSTEM_ABORT") bridge.cues.PlayCue(ArenaAudioCue.DuelEnd);
                             string result = next.outcome switch {
                                 "DRAW" => "Hòa", "SYSTEM_ABORT" => "Hủy trận · Hoàn đủ", "FORFEIT" => next.won ? "Đối thủ bỏ cuộc" : "Bỏ cuộc",
                                 _ => next.won ? "Chiến thắng" : "Thất bại"
