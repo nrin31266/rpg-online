@@ -18,16 +18,18 @@ namespace HuyenLo.Probes.Network
             var q = ActiveQuest(p);
             var machine = Journal(p);
             var def = q != null ? QuestCatalog.Get(q.id) : QuestCatalog.All.FirstOrDefault(d =>
-                !d.isOptional && d.id != "Q11" && !machine.IsQuestCompleted(d.id));
+                !d.isOptional && !machine.IsQuestCompleted(d.id) &&
+                (d.id != "Q11" || !machine.IsQuestCompleted("Q12")));
             var view = new QuestView {
-                epoch = p.epoch, questId = def?.id ?? "", npc = -1, points = a.unspent, str = a.str, vit = a.vit,
-                intl = a.intl, agi = a.agi, group = q?.group ?? 0, count = q?.count ?? 0, mentor = q?.talks ?? 0,
+                epoch = p.epoch, questId = def?.id ?? "", npc = -1, chosenLevel = core.classChosenLevel, points = a.unspent, str = a.str, vit = a.vit,
+                intl = a.intl, agi = a.agi, group = q?.group ?? 0, count = q?.count ?? 0, seals = q?.seals ?? 0, mentor = q?.talks ?? 0,
                 state = def == null ? 4 : (int)machine.GetQuestState(def.id, core.level),
-                optionalReady = machine.GetQuestState("Q9", core.level) == QuestState.ReadyToTurnIn,
-                optional = machine.IsQuestActive("Q9"), optionalAvailable = machine.GetQuestState("Q9", core.level) == QuestState.Available,
+                legacyArmor = q?.id == "Q4" && q.version < 2,
+                tierThreeGranted = p.state.unlockFlags.Contains(TierThree),
                 armed = core.mpTutorialArmed && !core.mpTutorialCompleted, pending = p.Busy,
                 recovery = string.Join(" · ", p.state.rights.Select(r => $"{MapName(r.mapId)} ({r.x:0.#}, {r.y:0.#})").Distinct())
             };
+            view.SetJournal(machine, core.level);
             if (def == null) view.objective = "Đã hoàn tất chính tuyến · Dư Ảnh";
             else if (q == null)
             {
@@ -42,7 +44,7 @@ namespace HuyenLo.Probes.Network
             else
             {
                 view.objective = Describe(q, def);
-                if (q.id == "Q1") view.npc = Npc(def.steps[q.group].targetId, 0);
+                if (q.id == "Q1" || q.id == "Q11" && q.group is 1 or 2) view.npc = Npc(def.steps[q.group].targetId, 0);
                 if (q.id == "Q6" && q.group == 0) view.npc = q.talks == 1 ? 5 : 4;
             }
             NetworkManager.ServerManager.Broadcast(p.connection, view);
@@ -61,6 +63,7 @@ namespace HuyenLo.Probes.Network
         {
             return (q.id, q.group) switch {
                 ("Q2", 0) => "Mở Hòm Binh Khí tại Thanh Trúc Viện",
+                ("Q4", 2) when q.version >= 2 => $"Nhặt Nấm Sương từ Nấm Yêu · {q.count}/{q.Materials}",
                 ("Q4", 2) => q.count == 5 ? "Nhặt Hắc Giáp và Nấm Sương" : $"Hạ Nấm Yêu · {q.count}/5",
                 ("Q4", 3) => "Mặc Hắc Giáp vừa nhặt",
                 ("Q4", 4) => "Bán Nấm Sương cho Bách Luyện",
@@ -68,8 +71,10 @@ namespace HuyenLo.Probes.Network
                 ("Q6", 0) => "Thỉnh giáo Phong Du và Diệp Lam ở Thanh Trúc Viện",
                 ("Q6", 2) => "Tháo kiếm cũ và chọn phái tại sư phụ tương ứng",
                 ("Q6", 3) => "Trang bị vũ khí I, học bí kíp và cộng điểm",
-                ("Q8", 0) => $"Nhặt Dấu Trọc Khí từ Trúc Giáp Thú · {q.count}/2",
-                ("Q10", _) => $"Nhặt Vật Chứng từ Đoạt Mạch Tặc · {q.count}/3",
+                ("Q8", 0) => $"Nhặt Dấu Trọc Khí từ Trúc Giáp Thú · {q.count}/{q.Materials}",
+                ("Q10", _) when q.version < 2 => $"Nhặt Vật Chứng từ Đoạt Mạch Tặc · {q.count}/3",
+                ("Q11", >= 3) => "Đặt ấn · " + string.Join(" · ", new[] { "Trúc Ảnh Lâm", "Bạch Vân Nhai", "Xích Nham Cốc" }
+                    .Where((_, i) => (q.seals & (1 << i)) == 0)),
                 _ => def.steps[q.group].summary + (def.steps[q.group].requiredCount > 1 ? $" · {q.count}/{def.steps[q.group].requiredCount}" : "")
             };
         }
