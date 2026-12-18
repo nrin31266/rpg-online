@@ -106,6 +106,7 @@ async def boss(team, pause):
     await asyncio.gather(*(p.expect("journey=500 ", 10) for p in team))
     for p in team:
         await p.expect(f"MOB slot={slot} life={life} hp=0 ")
+        p.assert_journey(500, bosses=1)
     await team[0].expect(f"MOB slot={slot} life={life} .*effects=8 ")
     print("PASS four boss contributors, +500 Journey each", [p.cid for p in team])
     await pause(66)
@@ -217,7 +218,7 @@ def fixture(case, i):
     if case == "meet":
         return VILLAGE, None
     if case == "boss":
-        return BOSS, seed("Boss", i % 2, BOSS, 4, 18, 20, 10, cls=2, skills=[0, 4, 5, 6], hp=4000,
+        return BOSS, seed("Boss", i % 2, BOSS, 4, 18, 20, 11, cls=2, skills=[0, 4, 5, 6], hp=4000,
                           equipment=[(name, 8, 3) for name in GEAR],
                           attributes=dict(str=15, vit=75, intl=5, agi=0, unspent=0))
     if case == "school":
