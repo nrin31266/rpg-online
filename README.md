@@ -4,11 +4,11 @@ RPG 2D online nhìn ngang trên PC: khám phá, chọn Kiếm/Cung, làm nhiệm
 
 ## Tải game và vào chơi
 
-Mở [GitHub Releases](https://github.com/nrin31266/rpg-online/releases/latest) → **Assets**. Chọn đúng gói theo máy trong bảng dưới. Hai mục **Source code** dành cho người đọc mã nguồn. Bạn chỉ cần bản game, không cần Unity Hub, Docker hay PostgreSQL.
+Bản mới tạm dừng Windows. Bản Windows cũ có thể không kết nối được sau khi đổi giao thức. Mở [GitHub Releases](https://github.com/nrin31266/rpg-online/releases/latest) → **Assets**. Chọn đúng gói theo máy trong bảng dưới. Hai mục **Source code** dành cho người đọc mã nguồn. Bạn chỉ cần bản game, không cần Unity Hub, Docker hay PostgreSQL.
 
 | Máy chơi | Tệp tải | Cách mở |
 | --- | --- | --- |
-| Windows x64 | `HuyenLo-Windows-x64.zip` | Chuột phải → **Extract All**. Mở thư mục `HuyenLo`, chạy `HuyenLo.exe`. Giữ nguyên DLL, `MonoBleedingEdge` và `HuyenLo_Data`. |
+| Windows x64 (chỉ bản cũ) | `HuyenLo-Windows-x64.zip` | Chuột phải → **Extract All**. Mở thư mục `HuyenLo`, chạy `HuyenLo.exe`. Giữ nguyên DLL, `MonoBleedingEdge` và `HuyenLo_Data`. |
 | Linux x86-64 | `HuyenLo-Linux-x64.tar.gz` | Trong thư mục tải, chạy `tar -xzf HuyenLo-Linux-x64.tar.gz` rồi `./HuyenLo/HuyenLo.x86_64`. Nếu thiếu quyền chạy, dùng `chmod +x HuyenLo/HuyenLo.x86_64`. |
 | macOS Apple Silicon (M1 trở lên) | `HuyenLo-macOS-arm64.tar.gz` | Giải nén bằng Archive Utility. Trong thư mục `HuyenLo`, mở `HuyenLo.app` bằng Finder. Bản này chưa được Apple công chứng. Nếu bị chặn, xem [hướng dẫn của Apple](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac) sau khi kiểm tra nguồn và mã băm. |
 
@@ -17,7 +17,7 @@ Mở [GitHub Releases](https://github.com/nrin31266/rpg-online/releases/latest) 
 3. Nhấn **Q** xem nhiệm vụ, **O** xem phím tắt và cài đặt, **F11** đổi chế độ cửa sổ, **F12 → DEV** xem collider, tầm đánh và chuyển map. Menu này mở cho tất cả. Thao tác Online ghi vào dữ liệu chung. [Chi tiết menu DEV](docs/00-development/setup.md#menu-dev-công-khai-onl-12).
 4. Khi có bản mới, giải nén vào thư mục mới và dùng tài khoản cũ. Nếu báo sai phiên bản, tải lại bản mới nhất. Nếu đăng nhập được nhưng kẹt khi vào map, kiểm tra mạng có cho phép UDP 7770. Lỗi kết nối API cần kiểm tra cấu hình đi kèm, đồng hồ máy và TCP 8443. Không tắt xác thực TLS.
 
-**Dành cho nhóm phát triển** · Push và PR tự chạy CI. Để phát hành, chọn **Actions → Huyen Lo delivery → Run workflow → main → publish**. [Cách build ba bản Client, deploy Azure, backup, rollback và câu hỏi khi bảo vệ](docs/00-development/deploy-and-release.md).
+**Dành cho nhóm phát triển** · Push và PR tự chạy CI. Để phát hành, chọn **Actions → Huyen Lo delivery → Run workflow → main → publish**. [Cách build Client Linux và macOS, deploy Azure, backup, rollback và câu hỏi khi bảo vệ](docs/00-development/deploy-and-release.md).
 
 ## Cài môi trường phát triển
 
@@ -51,7 +51,7 @@ make unity-client
 make demo
 ```
 
-Đóng Editor và build lần lượt. Dùng `make unity-client-windows` để xuất bản Windows x64 hoặc `make unity-client-macos` cho bản demo Apple Silicon (M1 Pro). Xem [cấu hình Online, bản QA và cách kiểm tra](docs/00-development/setup.md#unity-build).
+Đóng Editor và build lần lượt. Dùng `make unity-client-macos` cho bản demo Apple Silicon (M1 Pro). Xem [cấu hình Online, bản QA và cách kiểm tra](docs/00-development/setup.md#unity-build).
 
 ## Kiểm tra trước bàn giao
 

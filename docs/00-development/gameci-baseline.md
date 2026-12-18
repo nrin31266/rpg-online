@@ -1,6 +1,6 @@
 # Đo thời gian build Huyền Lộ trên GitHub
 
-Xem [hướng dẫn chạy và khôi phục](deploy-and-release.md). Chỉ bấm **Run workflow** khi được phép dùng lượt build. Các số bên dưới thuộc quy trình trước tối ưu. Chưa có số đo sau thay đổi.
+Xem [hướng dẫn chạy và khôi phục](deploy-and-release.md). Chỉ bấm **Run workflow** khi được phép dùng lượt build. Các số bên dưới thuộc quy trình trước tối ưu. Chưa có số đo sau thay đổi. Windows chỉ còn trong dữ liệu lịch sử.
 
 ## Mốc trước tối ưu
 
@@ -44,7 +44,7 @@ Xem [hướng dẫn chạy và khôi phục](deploy-and-release.md). Chỉ bấm
 
 ## Dung lượng và tính hợp lệ
 
-[GitHub](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching) mặc định 10 GB cache mỗi repo, có thể thu hồi cache không dùng sau 7 ngày. API repo lúc kiểm tra trả về một cache CLI **39.216.704 byte**. Endpoint hạn mức tùy chỉnh trả HTTP 402, chưa xác minh được cấu hình riêng. Không nâng hạn mức. [Mã cache](../../tools/ci_unity.py) lấy số lớn hơn giữa usage và tổng danh sách phân trang, giới hạn tổng 9 GB, mỗi target tối đa 2,1 GB tính cả thế hệ trước (bốn target tối đa 8,4 GB), trừ dự phòng 32 MB mỗi lần ghi. Bỏ qua lưu nếu không đọc được ngân sách. Đây là kiểm tra trước khi ghi, số liệu API có thể trễ.
+[GitHub](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching) mặc định 10 GB cache mỗi repo, có thể thu hồi cache không dùng sau 7 ngày. API repo lúc kiểm tra trả về một cache CLI **39.216.704 byte**. Endpoint hạn mức tùy chỉnh trả HTTP 402, chưa xác minh được cấu hình riêng. Không nâng hạn mức. [Mã cache](../../tools/ci_unity.py) lấy số lớn hơn giữa usage và tổng danh sách phân trang, giới hạn tổng 9 GB, mỗi target tối đa 2,1 GB tính cả thế hệ trước (ba target đang hoạt động tối đa 6,3 GB), trừ dự phòng 32 MB mỗi lần ghi. Bỏ qua lưu nếu không đọc được ngân sách. Đây là kiểm tra trước khi ghi, số liệu API có thể trễ.
 
 Tham khảo một Library phát triển đã có sẵn, đơn vị MiB. Artifacts 5.453, PackageCache 2.544, Bee 480, BurstCache 300, ShaderCache 125, ArtifactDB 108, PlayerDataCache 82, ScriptAssemblies 58, SourceAssetDB 28 và Bee ngoài 260. Đây không phải dung lượng runner. Chưa đo được byte nén thực tế từng target trên GitHub.
 
@@ -68,6 +68,6 @@ Trên main, chọn từng target với **mode benchmark**. Ghi SHA, phiên bản
 | Hỏng | Dùng fixture `python3 -m unittest tools.tests.test_ci_unity` làm sai digest, không phá cache dùng chung |
 | Clean | Bật clean, không restore hay save cache Unity |
 
-So sánh cold với warm trên cùng target và backend. Đo tổng job kể cả nén và truyền dữ liệu. Chỉ giữ nhóm có lợi khi phần tiết kiệm vượt chi phí restore và save. Ghi số lần đo và trung vị nếu đủ lượt. Mục tiêu 50% chưa được kiểm chứng. Benchmark không đo phát hành thật. Khi có lượt publish được duyệt, kiểm tra riêng checksum, đăng nhập, map, artwork, collider và kết nối cả ba hệ điều hành.
+So sánh cold với warm trên cùng target và backend. Đo tổng job kể cả nén và truyền dữ liệu. Chỉ giữ nhóm có lợi khi phần tiết kiệm vượt chi phí restore và save. Ghi số lần đo và trung vị nếu đủ lượt. Mục tiêu 50% chưa được kiểm chứng. Benchmark không đo phát hành thật. Khi có lượt publish được duyệt, kiểm tra riêng checksum, đăng nhập, map, artwork, collider và kết nối Linux và macOS.
 
 **Rollback** · Nếu cache gây lỗi, chạy clean. Nếu cần quay lại logic build cũ, tạo PR khôi phục phần build, giữ trigger thủ công và điều kiện publish trên main. Không khôi phục trigger push từ workflow cũ. Nếu production đã đổi, làm theo [quy trình backup và rollback VM](deploy-and-release.md), đối chiếu giao thức rồi chọn bản Client tương ứng.

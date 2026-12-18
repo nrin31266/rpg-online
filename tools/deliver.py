@@ -11,10 +11,9 @@ import tarfile
 import tempfile
 import time
 
-from online_world import package_linux, package_windows, package_macos, ROOT
+from online_world import package_linux, package_macos, ROOT
 
 CLIENTS = {"linux": ("client", "Linux-x64.tar.gz", package_linux),
-           "windows": ("client-windows", "Windows-x64.zip", package_windows),
            "macos": ("client-macos", "macOS-arm64.tar.gz", package_macos)}
 TARGETS = ("auto", "all", "backend", "server", "compose", "clients", *CLIENTS)
 REPO = "nrin31266/rpg-online"
@@ -24,7 +23,6 @@ UNITY = "apps/game-unity/"
 JOBS = {
     "server": ("StandaloneLinux64", "linux-il2cpp", "ServerIL2CPP", "Server", "Server", "il2cpp"),
     "linux": ("StandaloneLinux64", "base", "Client", "Client", "Player", "mono"),
-    "windows": ("StandaloneWindows64", "windows-mono", "Client", "ClientWindows", "Player", "mono"),
     "macos": ("StandaloneOSX", "mac-mono", "Client", "ClientMac", "Player", "mono"),
 }
 ALL = {"backend", *JOBS}

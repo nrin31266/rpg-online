@@ -20,6 +20,10 @@ sys.path.pop(0)
 
 class SelectionTests(unittest.TestCase):
     def test_manual_targets_and_subtargets(self):
+        self.assertEqual(set(deliver.CLIENTS), {"linux", "macos"})
+        self.assertNotIn("windows", deliver.TARGETS)
+        with self.assertRaises(ValueError):
+            deliver.select("windows", None)
         for target in deliver.TARGETS:
             wanted = {"auto": deliver.ALL, "all": deliver.ALL, "clients": set(deliver.CLIENTS)}
             selection = deliver.select(target, None)
@@ -126,7 +130,7 @@ class UnityCacheTests(unittest.TestCase):
             return ci.keys(job, **{**params, **updates})
 
         primary, fallback = key()
-        self.assertEqual(len({key(j)[1] for j in jobs}), 4)
+        self.assertEqual(len({key(j)[1] for j in jobs}), 3)
         for field in ("version", "system", "arch", "epoch", "dependencies", "image"):
             self.assertNotEqual(key(**{field: "changed"})[1], fallback)
         for field in ("backend", "subtarget", "platform"):
@@ -225,6 +229,7 @@ class ArtifactTests(unittest.TestCase):
         self.assertEqual(delivery.split("\non:\n")[1].split("concurrency:")[0].splitlines()[0], "  workflow_dispatch:")
         self.assertNotRegex(delivery, r"(?m)^  (push|pull_request|workflow_run|schedule|workflow_call):")
         self.assertNotIn("HL_UNITY_AUTO", delivery)
+        self.assertNotIn("windows", delivery)
         publish = delivery.split("\n  publish:\n", 1)[1]
         for term in ("inputs.mode == 'publish'", "github.event_name == 'workflow_dispatch'",
                      "github.ref == 'refs/heads/main'", "environment: azure", 'HL_REQUIRE_MAIN: "1"'):

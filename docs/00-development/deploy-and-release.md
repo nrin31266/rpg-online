@@ -12,7 +12,7 @@ Dành cho người trực demo. Người chơi dùng [hướng dẫn tải game]
 
 | Máy | Chuẩn bị |
 | --- | --- |
-| Người chơi | Chọn Windows x64, Linux x64 hoặc macOS ARM64 trên Releases. Xem README. |
+| Người chơi | Chọn Linux x64 hoặc macOS ARM64 trên Releases. Tạm dừng build Windows. Xem README. |
 | GitHub Actions | Runner Linux do GitHub cấp. Build theo [workflow](../../.github/workflows/delivery.yml) với GameCI, Unity 6000.5.9f1 và các module theo nền tảng. Máy cá nhân có thể tắt. |
 | VPS | Ubuntu 24.04 x64, Docker Engine và Compose hỗ trợ `!reset`, `!override`, `--wait`, Bash, OpenSSL, Python 3, curl. Xem [cài Docker](https://docs.docker.com/engine/install/ubuntu/). Không cần Editor. |
 | Người trực phát hành | Trình duyệt có quyền chạy Actions. Git, Git LFS và GitHub CLI nếu muốn xem diff hoặc điều khiển bằng dòng lệnh. Không cần chạy Editor trên máy cá nhân. |
@@ -35,23 +35,23 @@ Ví dụ tương đương thao tác trên web, chỉ chạy dòng phù hợp.
 gh workflow run delivery.yml --ref main -f target=linux -f mode=benchmark
 # Phát hành thật các phần thay đổi tích lũy
 gh workflow run delivery.yml --ref main -f target=auto -f mode=publish
-# Chỉ phát hành ba Client
+# Chỉ phát hành hai Client
 gh workflow run delivery.yml --ref main -f target=clients -f mode=publish
 ```
 
 | Target | Kết quả khi chọn `publish` |
 | --- | --- |
 | `auto` | So sánh với tag của lần phát hành `auto` hoặc `all` thành công gần nhất. Lần đầu chạy như `all`. Chỉ thay đổi tài liệu thì không build lại. |
-| `all` | Build Dedicated và ba Client, cập nhật VM và phát hành cả ba gói. |
+| `all` | Build Dedicated và hai Client, cập nhật VM và phát hành cả hai gói. |
 | `backend` | Build image API, kiểm tra DB và chạy migration khi API khởi động. |
 | `server` | Build Unity Dedicated Linux IL2CPP, thay bản chạy trên VM. Người đang chơi cần kết nối lại. |
 | `compose` | Áp dụng cấu hình trên VM đã có release, giữ hai image API và Dedicated hiện tại. Không chạy Unity hay tạo bản tải. Compose có thể tạo lại container thay đổi cấu hình. |
-| `clients` | Build ba bản, đưa cùng một release lên đầu danh sách. |
-| `linux`, `windows`, `macos` | Phát hành riêng hệ điều hành được chọn. Xem danh sách tất cả Releases. Giữ nguyên bản Latest đủ ba nền tảng. |
+| `clients` | Build Linux và macOS, đưa cùng một release lên đầu danh sách. |
+| `linux`, `macos` | Phát hành riêng hệ điều hành được chọn. Xem danh sách tất cả Releases. Giữ nguyên bản Latest đủ hai nền tảng. |
 
 **Mốc phát hành** · `auto` xét chênh lệch toàn cây từ `hl-delivered` tới SHA đã chọn, kể cả file bị xóa và hai phía đổi tên. Thay đổi đã hoàn tác không còn trong diff. Chỉ `publish` thành công có công việc thực sự với `auto` hoặc `all` mới ghi tag. Chạy đích riêng như `compose` giữ nguyên mốc nên lần `auto` kế tiếp có thể áp dụng lại phần đó. Khi thiếu tag, `auto` chọn toàn bộ.
 
-**Chọn thành phần** · [Bộ chọn](../../tools/deliver.py) giữ hai image khi chỉ đổi Compose Azure, Compose Online hoặc script deploy. API riêng chỉ cần Backend. Dockerfile Dedicated và Network/Server cần Server. Network/Client, Runtime/UI và GameArt/UI chỉ cần Client. Thay đổi chung trong project thường cần cả bốn bản Unity. Network/Shared, OnlineConfig và thay đổi khai báo hằng Protocol trong WorldReadiness cần thêm Backend. Khi đổi giao thức, sửa cả hai hằng cùng commit và chọn `all`. Chỉnh receiver cần cài lại riêng. Sửa riêng tài liệu, workflow hoặc bộ chọn không tạo bản game.
+**Chọn thành phần** · [Bộ chọn](../../tools/deliver.py) giữ hai image khi chỉ đổi Compose Azure, Compose Online hoặc script deploy. API riêng chỉ cần Backend. Dockerfile Dedicated và Network/Server cần Server. Network/Client, Runtime/UI và GameArt/UI chỉ cần Client. Thay đổi chung trong project thường cần cả ba bản Unity. Network/Shared, OnlineConfig và thay đổi khai báo hằng Protocol trong WorldReadiness cần thêm Backend. Khi đổi giao thức, sửa cả hai hằng cùng commit và chọn `all`. Chỉnh receiver cần cài lại riêng. Sửa riêng tài liệu, workflow hoặc bộ chọn không tạo bản game.
 
 Để xem trước từ checkout cùng SHA với main, chạy `git fetch origin --tags` rồi `python3 tools/deliver.py auto --previous hl-delivered --plan`. Lệnh này đọc commit, bỏ qua sửa đổi chưa commit.
 
@@ -62,7 +62,7 @@ gh workflow run delivery.yml --ref main -f target=clients -f mode=publish
 1. Trong **Settings → Environments** tạo hai môi trường `unity-build` và `azure`. Mỗi môi trường chỉ cho nhánh `main` triển khai. Kiểm tra cả workflow, script Editor, Dockerfile và mã deploy trước khi merge. Chỉ job phát hành có quyền ghi Contents. Dùng token tự cấp của Actions để tạo Release.
 2. **unity-build → Environment secrets** lưu `UNITY_EMAIL` và `UNITY_PASSWORD` của Unity ID. Không dùng mật khẩu Google, XML, ULF hay serial. [Unity Builder v6](https://github.com/game-ci/unity-builder/releases/tag/v6.0.1) gọi CLI v0.1.83. [Chế độ Personal](https://github.com/game-ci/cli/blob/v0.1.83/dist/platforms/ubuntu/steps/licensing_method.sh) xin quyền dùng trên runner rồi thực hiện bước trả khi kết thúc. Mỗi lần chỉ chạy một job Unity. Không dùng cùng seat trên nhiều máy đồng thời theo [điều 2.8 của Unity](https://unity.com/legal/editor-terms-of-service/software). Nếu gặp MFA, xác minh thiết bị, hết seat hoặc lỗi trả license, dừng thử lại và kiểm tra Unity ID. Giữ nguyên bảo mật và license trên máy đang dùng.
 3. **azure → Environment secrets** lưu `HL_DEPLOY_KEY` là private key Ed25519 riêng cho CD và `HL_KNOWN_HOSTS` là dòng known_hosts của VM đã đối chiếu fingerprint qua Azure. Không đưa PEM quản trị lên GitHub. Cài [receive.sh](../../infra/release/receive.sh) trên VM tại `/usr/local/sbin/hl-receive` do root sở hữu, quyền 755. Trong `~azureuser/.ssh/authorized_keys`, thêm tiền tố `restrict,command="/usr/local/sbin/hl-receive"` trước public key CD trên cùng dòng. Tài khoản cần `sudo -n`. Khóa này cho phép triển khai script chạy với quyền root, phải bảo vệ như quyền quản trị VM. Khi cập nhật receiver, cài lại bằng kênh quản trị.
-4. **Settings → Secrets and variables → Actions → Variables** đặt `HL_SSH_HOST` là IP VM, `HL_WORLD_HOST` là DNS công khai, `HL_API_PORT=8443`, `HL_GAME_PORT=7770`. VM dùng DNS theo IP của sslip.io. Khi đổi địa chỉ phải kiểm tra DNS, cấu hình thế giới, chứng thư và phát hành lại cả ba gói.
+4. **Settings → Secrets and variables → Actions → Variables** đặt `HL_SSH_HOST` là IP VM, `HL_WORLD_HOST` là DNS công khai, `HL_API_PORT=8443`, `HL_GAME_PORT=7770`. VM dùng DNS theo IP của sslip.io. Khi đổi địa chỉ phải kiểm tra DNS, cấu hình thế giới, chứng thư và phát hành lại cả hai gói.
 5. Trong NSG cho phép 8443/TCP và 7770/UDP. SSH cần truy cập từ máy quản trị và runner triển khai. Không tạo rule inbound cho 5080, 5432 hay cổng quản trị. PostgreSQL chỉ publish trên loopback của VM cho [DBeaver qua SSH](#dbeaver-ssh). Kiểm tra tên biến và secret bằng các lệnh sau.
 
 ```bash
@@ -78,14 +78,14 @@ Các bản phát hành chỉ build Unity trên GitHub-hosted Ubuntu, tuần tự
 
 **Khôi phục nhanh** · Chọn đúng target, `mode=benchmark`, bật `clean` để thử lại. Muốn tạo thế hệ cache mới, tăng biến repo tùy chọn `HL_CACHE_VERSION` từ mặc định `1` lên `2` hoặc giá trị mới, tắt `clean` rồi chạy benchmark. Nếu hết ngân sách, chờ hết hạn hoặc chỉ xóa đúng cache `hl-unity-<target>-` cũ tại Actions → Caches sau khi đối chiếu tên và nhánh. Không xóa cache khác hoặc tăng hạn mức trả phí. Xem [số đo, cách kiểm tra và rollback workflow](gameci-baseline.md).
 
-Tên release chứa mã commit và thời điểm phát hành. Linux và macOS dùng tar.gz để giữ quyền thực thi. Windows dùng zip. Các gói đã chọn đi cùng `SHA256SUMS`. Không phát hành thư mục QA, log hay toàn bộ Builds.
+Tên release chứa mã commit và thời điểm phát hành. Linux và macOS dùng tar.gz để giữ quyền thực thi. Gói zip Windows chỉ còn ở bản cũ. Các gói đã chọn đi cùng `SHA256SUMS`. Không phát hành thư mục QA, log hay toàn bộ Builds.
 
 ## Trên VPS
 
 Quy trình chuyển binary Dedicated cùng mã nguồn Backend và tệp Compose đã theo dõi qua SSH. Docker build image trên VM, dùng cache và chỉ build dịch vụ được chọn. `/opt/huyenlo/current` trỏ tới lần deploy khỏe gần nhất. Compose dùng tên cố định `hl-world-vankhe` để giữ volume. Không dùng `down -v`.
 
 - Lần đầu, script sinh mật khẩu DB, JWT, khóa nội bộ tại `/opt/huyenlo/state/world.env` và khóa TLS trong `state/tls`, chỉ root đọc. Giữ bản sao an toàn ngoài VM trước khi đổi máy. Không in các tệp này ra màn hình demo.
-- Client nhận `huyenlo-server.json` gồm tên thế giới, URL, cổng game và SHA-256 chứng thư. Chứng thư tự ký 365 ngày được ghim trong gói. Trình duyệt thông thường không tự tin cậy chứng thư này. Dùng lệnh kiểm tra bên dưới. Khi thay chứng thư phải phát hành lại cấu hình cho cả ba hệ điều hành.
+- Client nhận `huyenlo-server.json` gồm tên thế giới, URL, cổng game và SHA-256 chứng thư. Chứng thư tự ký 365 ngày được ghim trong gói. Trình duyệt thông thường không tự tin cậy chứng thư này. Dùng lệnh kiểm tra bên dưới. Khi thay chứng thư phải phát hành lại cấu hình cho cả hai hệ điều hành.
 - Kiểm tra Docker, API, DB, nhịp báo sẵn sàng của Dedicated và dung lượng. API trả `worldReady=true` chưa đủ chứng minh đường UDP. Luôn thử vào map bằng Client ngoài VPS.
 
 ```bash

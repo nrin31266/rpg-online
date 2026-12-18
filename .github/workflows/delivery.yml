@@ -6,7 +6,7 @@ on:
       target:
         description: Select components on main
         type: choice
-        options: [auto, all, clients, linux, windows, macos, backend, server, compose]
+        options: [auto, all, clients, linux, macos, backend, server, compose]
         default: auto
         required: true
       mode:
