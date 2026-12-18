@@ -1,5 +1,6 @@
 import os
 from pathlib import Path
+import plistlib
 import sys
 import tempfile
 import unittest
@@ -11,6 +12,22 @@ sys.path.pop(0)
 
 
 class UnityBuildTests(unittest.TestCase):
+    @staticmethod
+    def write_mac_player(bundle, header):
+        folder = bundle / "Contents/MacOS"
+        folder.mkdir(parents=True)
+        (folder.parent / "Info.plist").write_bytes(plistlib.dumps({"CFBundleExecutable": "HuyenLo"}))
+        player = folder / "HuyenLo"
+        player.write_bytes(bytes.fromhex(header))
+        player.chmod(0o755)
+
+    def test_mac_demo_rejects_intel_player(self):
+        with tempfile.TemporaryDirectory() as folder:
+            bundle = Path(folder) / "HuyenLo.app"
+            self.write_mac_player(bundle, "cf fa ed fe 07 00 00 01")
+            with self.assertRaisesRegex(ValueError, "ARM64"):
+                build_unity.verify_mac_player(bundle)
+
     def test_player_variants_use_separate_outputs_and_only_qa_enables_smoke(self):
         with tempfile.TemporaryDirectory(prefix="Unity builds ") as folder:
             root = Path(folder)
@@ -24,6 +41,7 @@ class UnityBuildTests(unittest.TestCase):
                 ("client", "Player", "Client", "Client/HuyenLo.x86_64"),
                 ("client-qa", "Player", "Client", "QA/Client/HuyenLo.x86_64"),
                 ("client-windows", "Player", "Client", "ClientWindows/HuyenLo.exe"),
+                ("client-macos", "Player", "Client", "ClientMac/HuyenLo.app"),
                 ("server", "Server", "Server", "Server/HuyenLoServer.x86_64"),
             ]:
                 with self.subTest(target=target), patch.dict(os.environ, {
@@ -36,7 +54,10 @@ class UnityBuildTests(unittest.TestCase):
                 }), patch.object(build_unity.subprocess, "run") as run:
                     binary = root / "build" / relative
                     binary.parent.mkdir(parents=True, exist_ok=True)
-                    binary.touch()
+                    if target == "client-macos":
+                        self.write_mac_player(binary, "cf fa ed fe 0c 00 00 01")
+                    else:
+                        binary.touch()
                     build_unity.build(project, target)
                     argv = run.call_args.args[0]
                     env = run.call_args.kwargs["env"]
@@ -44,7 +65,7 @@ class UnityBuildTests(unittest.TestCase):
                     self.assertEqual(argv[0], str(editor))
                     self.assertEqual(argv[argv.index("-projectPath") + 1], str(project))
                     self.assertEqual(argv[argv.index("-buildTarget") + 1],
-                                     "Win64" if target == "client-windows" else "Linux64")
+                                     {"client-windows": "Win64", "client-macos": "OSXUniversal"}.get(target, "Linux64"))
                     self.assertEqual(argv[argv.index("-standaloneBuildSubtarget") + 1], subtarget)
                     self.assertEqual(argv[argv.index("-executeMethod") + 1],
                                      f"HuyenLo.Probes.Editor.OnlineBuild.{method}")
