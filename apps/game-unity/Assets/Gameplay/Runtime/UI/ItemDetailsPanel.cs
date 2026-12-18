@@ -172,6 +172,58 @@ namespace HuyenLo.Probes.UI
             if (bodyScroll != null) bodyScroll.verticalNormalizedPosition = 1f;
         }
 
+        // Compact, dark-background variant for the narrow column beside the bag.
+        // Compare item contributions, never the character's derived combat totals.
+        public static string CompactEquipment(ItemDefinition def, ItemRarity rarity, int enhancement,
+            EvaluatedItemStats? worn, bool equipped, int level, int playerClass)
+        {
+            var cur = EquipmentStatEvaluator.EvaluateItem(def, rarity, enhancement);
+            var old = worn.GetValueOrDefault();
+            var tier = def.tier > 0 ? $"Bậc {EnhancementRules.TierRoman(def.tier)}" : "Nhập môn";
+            string status = equipped ? "Đang mặc" : worn.HasValue ? "So với đang mặc" : "";
+            if (level < def.requiredLevel) status = "<color=#FF9985>Thiếu cấp</color>";
+            else if (!EnhancementRules.MatchesClass(def.classGate, playerClass))
+                status = "<color=#FF9985>Khác phái</color>";
+            var heading = $"{EquipmentStatEvaluator.RarityName(rarity)} · {tier} · Cấp {def.requiredLevel}";
+            var lines = new List<string> { status == "" ? heading : $"{heading} · {status}" };
+            var stats = new List<string>();
+            void Stat(string label, float value, float previous, string unit = "")
+            {
+                if (value == 0 && previous == 0) return;
+                string entry = $"{label} {value:0.#}{unit}";
+                float delta = value - previous;
+                if (worn.HasValue && Mathf.Abs(delta) >= .05f)
+                {
+                    string tint = delta > 0 ? "#80F99C" : "#FF9985";
+                    entry += $" <color={tint}>({delta:+0.#;-0.#}{unit})</color>";
+                }
+                stats.Add(entry);
+            }
+            Stat("HP", cur.hp, old.hp);
+            Stat("MP", cur.mp, old.mp);
+            Stat("Công", cur.atk, old.atk);
+            Stat("Công", cur.atkPct, old.atkPct, "%");
+            Stat("Thủ", cur.def, old.def);
+            Stat("Chính xác", cur.acc, old.acc);
+            Stat("Né tránh", cur.eva, old.eva);
+            Stat("Chí mạng", cur.critPct, old.critPct, "%");
+            Stat("Tốc chạy", cur.moveSpeedPct, old.moveSpeedPct, "%");
+            for (int i = 0; i < stats.Count; i += 2)
+                lines.Add(i + 1 < stats.Count ? $"{stats[i]}      {stats[i + 1]}" : stats[i]);
+            void Bonus(int at, bool active, string bonus)
+            {
+                string state = active ? "<color=#FFDA80>Đã mở" : "<color=#C9BED5>Khóa";
+                lines.Add($"{state} +{at} · {bonus}</color>");
+            }
+            if (def.canEnhance)
+            {
+                Bonus(4, cur.tinhHoa1Unlocked, cur.tinhHoa1Text);
+                if (def.tier >= 3) Bonus(8, cur.tinhHoa2Unlocked, cur.tinhHoa2Text);
+            }
+            if (!string.IsNullOrEmpty(def.description)) lines.Add(def.description);
+            return string.Join("\n", lines);
+        }
+
         private static void AddTinhHoaDetails(List<string> lines, EvaluatedItemStats stats, ItemDefinition def)
         {
             if (def == null || !def.canEnhance) return;
