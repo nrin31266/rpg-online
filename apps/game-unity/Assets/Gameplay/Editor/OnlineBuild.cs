@@ -20,7 +20,7 @@ namespace HuyenLo.Probes.Editor
     {
         const string Scenes = "Assets/Gameplay/Scenes/";
         const string Player = "Assets/Gameplay/Prefabs/VoPhucH01_LocalMovement.prefab";
-        const string Arena = Scenes + "CombatArena.unity";
+        internal const string Arena = Scenes + "CombatArena.unity";
         const string Boot = Scenes + "DedicatedServer.unity";
         const string Zones = Scenes + "Zones/";
         public int callbackOrder => 0;
@@ -136,6 +136,7 @@ namespace HuyenLo.Probes.Editor
             var listed = EditorBuildSettings.scenes.Where(s => !s.path.StartsWith(Zones, StringComparison.Ordinal));
             EditorBuildSettings.scenes = listed.Concat(maps.Select(m => new EditorBuildSettingsScene(m, true))).ToArray();
             string output = Environment.GetEnvironmentVariable("HUYENLO_BUILD_DIR") ?? "Builds";
+            using var artwork = ClientMapArtwork.Prepare(server);
             var result = BuildPipeline.BuildPlayer(new BuildPlayerOptions {
                 scenes = new[] { server ? Boot : Arena }.Concat(maps).ToArray(),
                 target = target,
