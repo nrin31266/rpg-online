@@ -313,6 +313,7 @@ namespace HuyenLo.Probes.Network
             if (!blocked && !leaving) economy.TickSupplies();
             // Keep the movement stream alive through loading and the full countdown.
             if (economy.InArena && !economy.CanFight) input = default;
+            if (!economy.InArena) input.runMode = preferences.runMode;
             prediction.Collect(input, Time.unscaledDeltaTime);
             while (prediction.Step(epoch, out var packet))
             {
@@ -410,6 +411,7 @@ namespace HuyenLo.Probes.Network
                         int.TryParse(command.Substring(7), out int offset) ? offset : 0;
                     combat.Drive(command);
                     economy.Drive(command);
+                    if (command.StartsWith("dev:", StringComparison.Ordinal)) economy.TestDev(command.Substring(4));
                     economy.DriveSocial(command);
                     if (command == "revive") economy.RequestRevive(true);
                     if (command == "village") economy.RequestRevive(false);

@@ -120,7 +120,18 @@ Khi bật **Tự săn [G]**, nhân vật tìm đồ của mình trong bán kính
 
 Nếu bật **Tự săn** khi nhân vật đang rơi, hãy chờ tiếp đất. Khi quái ở ngoài tầm, máy chủ chọn chỗ đứng trên sàn của bãi săn. Người săn và người đứng xem thấy hiệu ứng khói khi đổi vị trí. Bật F12 để đối chiếu số lần đổi điểm săn với số lần hiệu chỉnh mạnh.
 
-#### DEV trong thế giới thử riêng
+#### Menu DEV công khai (ONL-12)
+
+Mọi tài khoản dùng cùng bản phát hành. Trong Online nhấn **F12** hoặc nút DEV trên HUD để xem FPS, ping, vùng, tick, tọa độ, vị trí dự đoán (xanh) và vị trí đã xác nhận (vàng). Chọn quái để xem HP và vị trí. Khi chưa chọn mục tiêu, bảng tìm NPC hoặc đồ rơi gần nhất trong 10 đơn vị.
+
+Bấm **DEV** trong bảng để mở các tùy chọn. **Esc** đóng menu. Game vẫn chạy trong lúc xem.
+
+- Collider địa hình hiện khung bao các mặt đứng. Tầm đánh màu vàng tính theo chiêu đang chọn. Vùng lan màu tím lấy tâm mục tiêu khi chiêu có thể đánh nhiều mục tiêu. Vùng cam cho biết nơi quái thường có thể phát hiện người mới tới. Địa hình chắn, trạng thái quái và mục tiêu hiện tại vẫn ảnh hưởng kết quả.
+- Tốc độ chạy lần lượt là ×1,5 (mặc định), ×2 và ×3 so với tốc độ gốc. Lực nhảy giữ nguyên. Đổi map bằng tên để vào điểm an toàn ngay cả khi chưa mở cổng theo nhiệm vụ. Chỉ có bảy map thường. Luận Võ Đài vẫn dùng luồng tỷ thí và tốc độ chuẩn.
+- **Tự chuyển bản đồ** chuyển thẳng sau mỗi 10 giây khi đóng menu. Chọn đích thủ công để dừng. Việc vào map không tự hoàn thành nhiệm vụ. Chuyển vùng ghi checkpoint thật, có thể gặp quái ngay khi tới.
+- Bản QA chỉ phục vụ tự động hóa cục bộ. Chạy `python3 tools/check_online_dev.py "$qa" "$logs" --game-port 7770 --headless` với thiết lập DB thử và biến môi trường như [demo Compose](#demo-compose), thư mục log mới và hai dịch vụ game đang chạy.
+
+#### Công cụ vận hành trong thế giới thử riêng
 
 Tạo thế giới thử bằng `--demo` với tên khác. Ví dụ dưới dùng cổng riêng để tránh trùng thế giới chính.
 
@@ -135,7 +146,7 @@ Dùng `huyenlo-server.json` trong `$lab` cho bản Client thử. Dùng `gm.json`
 | Vai trò | Thao tác |
 | --- | --- |
 | Người chơi | F12 xem FPS, độ trễ, vùng, tick và sai lệch. **Giật** tính mọi lần hiệu chỉnh mạnh. **Trùng đổi điểm săn** đếm số lần trong đó bản tin xác nhận cũng ghi nhận server vừa đưa nhân vật đến vị trí săn mới. Khi thử nhảy thủ công, tắt Tự săn và so sánh hai bộ đếm trong cùng một vùng. Mở **Báo lỗi**, ghi thao tác, kỳ vọng và hiện tượng. **Lưu trên máy** ghi tệp vào `Reports` trong thư mục dữ liệu Unity. **Lưu và gửi mã** yêu cầu đánh dấu ở server. Gửi mã cho người vận hành. Mô tả ở lại trên máy. |
-| QA | F12 trên `client-qa` có thêm vạch xanh vị trí dự đoán và vạch vàng ở tick server đã xác nhận, mục tiêu, hồi chiêu và kết quả thao tác. Hai vạch có thể cách nhau khi đang chạy vì độ trễ. |
+| Người chơi | F12 trên mọi bản Client có vạch xanh vị trí dự đoán và vạch vàng ở tick server đã xác nhận, mục tiêu, hồi chiêu và kết quả thao tác. Hai vạch có thể cách nhau khi đang chạy vì độ trễ. |
 | Quan sát | Enter cập nhật, `a` xem tất cả. Nhập ID để xem phiên và giao dịch. Dán mã báo lỗi để tra 100 báo cáo gần nhất từ lúc API khởi động. Đối chiếu nhân vật, phiên, vùng và tick nếu trùng mã. |
 | GM demo | Chỉ dùng `safe` khi nhân vật kẹt ngoài làng. Kiểm tra ID, tên, phiên, vùng, trạng thái và số dư. Xem trước, nhập lý do và xác nhận lại ID. Khi mất phản hồi, dùng `retry` với đúng mã cũ. Đợi trạng thái `committed` rồi kiểm tra vị trí và tiến trình. |
 

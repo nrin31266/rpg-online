@@ -47,7 +47,7 @@ namespace HuyenLo.Probes.Network
             {
                 var next = history[(ack + covered + 1) % history.Length];
                 if (next.pressed || next.released || next.drop || next.horizontal != held.horizontal ||
-                    next.jump != held.jump || next.down != held.down) break;
+                    next.runMode != held.runMode || next.jump != held.jump || next.down != held.down) break;
                 covered++;
             }
             return ack + covered;

@@ -6,14 +6,20 @@ namespace HuyenLo.Probes.Network
     public struct TicketProof : IBroadcast { public string ticketId; public long characterId; }
     public struct ZoneTransferIntent : IBroadcast { public string exitId; public int epoch; }
 
+    // Public DEV travel accepts only authored non-arena destinations, never coordinates.
+    public struct DevTravelIntent : IBroadcast { public string map; public int epoch; }
+
     // Repeat two previous frames over UDP to preserve short input edges after packet loss.
     public struct MoveInputPayload
     {
         public uint tick;
         public sbyte horizontal;
+        public byte runMode;
+        public readonly float RunSpeed => runMode switch { 1 => 2f, 2 => 3f, _ => 1.5f };
         public bool jump, pressed, released, down, drop;
         public void Apply(BambooProbeMotor motor)
         {
+            motor.DebugRunSpeed = RunSpeed;
             motor.SubmitIntent(horizontal, pressed, jump, released, down);
             if (drop) motor.RequestDrop();
             motor.Step(.02f);

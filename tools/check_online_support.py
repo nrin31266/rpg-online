@@ -46,7 +46,7 @@ def run(args):
             return json.load(response)
 
     health = send("/health")
-    assert health["worldReady"] and health["world"] == config["world"] and health["protocol"] == 11
+    assert health["worldReady"] and health["world"] == config["world"] and health["protocol"] == 12
     account = dict(username="qa" + secrets.token_hex(5), password=secrets.token_hex(8))
     auth = send("/api/v1/auth/register", account)
     profile = dict(name="Thu" + secrets.token_hex(4), headIndex=0)

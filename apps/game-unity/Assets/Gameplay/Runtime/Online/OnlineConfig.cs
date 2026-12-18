@@ -5,7 +5,7 @@ namespace HuyenLo.Probes.Online
 {
     public static class OnlineConfig
     {
-        public const int Protocol = 11;
+        public const int Protocol = 12;
         public const string DefaultApiUrl = "http://127.0.0.1:5080";
         public const string DefaultGameHost = "127.0.0.1";
         public const ushort DefaultGamePort = 7770;
