@@ -1,0 +1,152 @@
+name: Huyen Lo delivery
+run-name: Deliver ${{ inputs.target || 'auto' }}
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Build and publish from main
+        type: choice
+        options: [auto, all, clients, linux, windows, macos, backend, server]
+        default: auto
+        required: true
+concurrency:
+  group: huyenlo-azure
+  cancel-in-progress: false
+permissions:
+  contents: read
+env:
+  TARGET: ${{ inputs.target || 'auto' }}
+jobs:
+  plan:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.select.outputs.matrix }}
+      active: ${{ steps.select.outputs.active }}
+      previous: ${{ steps.select.outputs.previous }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate packaging and select changed components
+        id: select
+        run: |
+          bash -n infra/release/deploy.sh
+          bash -n infra/release/receive.sh
+          python3 -m unittest tools.tests.test_delivery tools.tests.test_online_world tools.tests.test_build_unity
+          previous=$(git rev-parse --verify refs/tags/hl-delivered 2>/dev/null || true)
+          echo "previous=$previous" >> "$GITHUB_OUTPUT"
+          python3 tools/deliver.py "$TARGET" --previous "$previous" --matrix >> "$GITHUB_OUTPUT"
+      - name: Explain pending manual build
+        if: github.event_name == 'push' && steps.select.outputs.matrix != '[]' && vars.HL_UNITY_AUTO != 'true'
+        run: echo 'Unity build deferred. Close the local Editor and run delivery manually with target auto. See docs/00-development/deploy-and-release.md.' >> "$GITHUB_STEP_SUMMARY"
+  unity:
+    needs: plan
+    if: >-
+      needs.plan.outputs.matrix != '[]' &&
+      (github.event_name == 'workflow_dispatch' || vars.HL_UNITY_AUTO == 'true')
+    environment: unity-build
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: true
+      max-parallel: 1
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          lfs: true
+          persist-credentials: false
+      - name: Check Unity activation
+        env:
+          EMAIL: ${{ secrets.UNITY_EMAIL }}
+          PASS: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          if [[ -z "$EMAIL" || -z "$PASS" ]]; then
+            echo "::error::Configure Unity activation secrets as described in docs/00-development/deploy-and-release.md"
+            exit 1
+          fi
+      - name: Reserve space for Unity on the disposable hosted runner
+        if: runner.environment == 'github-hosted'
+        run: |
+          sudo rm -rf -- /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup
+          df -h .
+      - name: Build ${{ matrix.name }} with the project build method
+        uses: game-ci/unity-builder@0f5bb589bc44895b88a5ce023182e4271420cf54 # v6.0.1
+        env:
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          projectPath: apps/game-unity
+          cliVersion: v0.1.83
+          customImage: unityci/editor:ubuntu-6000.5.9f1-${{ matrix.image }}-3
+          targetPlatform: ${{ matrix.platform }}
+          buildMethod: HuyenLo.Probes.Editor.OnlineBuild.${{ matrix.method }}
+          customParameters: -standaloneBuildSubtarget ${{ matrix.name == 'server' && 'Server' || 'Player' }}
+          versioning: None
+          chownFilesTo: 1001:1001
+      - name: Preserve executables and bundle permissions
+        env:
+          FOLDER: ${{ matrix.folder }}
+        run: tar -C apps/game-unity/Builds --exclude='*DoNotShip*' -cf "$FOLDER.tar" "$FOLDER"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: player-${{ matrix.name }}
+          path: ${{ matrix.folder }}.tar
+          if-no-files-found: error
+          retention-days: 2
+  publish:
+    needs: [plan, unity]
+    if: >-
+      always() && !cancelled() && github.ref == 'refs/heads/main' &&
+      needs.plan.result == 'success' && needs.plan.outputs.active == 'true' &&
+      (needs.unity.result == 'success' || needs.plan.outputs.matrix == '[]')
+    runs-on: ubuntu-latest
+    environment: azure
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        if: needs.plan.outputs.matrix != '[]'
+        with:
+          pattern: player-*
+          merge-multiple: true
+          path: incoming
+      - name: Deploy selected services and publish clients
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HL_REQUIRE_MAIN: "1"
+          PREVIOUS: ${{ needs.plan.outputs.previous }}
+          HL_SSH_HOST: ${{ vars.HL_SSH_HOST }}
+          HL_WORLD_HOST: ${{ vars.HL_WORLD_HOST }}
+          HL_API_PORT: ${{ vars.HL_API_PORT }}
+          HL_GAME_PORT: ${{ vars.HL_GAME_PORT }}
+          DEPLOY_KEY: ${{ secrets.HL_DEPLOY_KEY }}
+          HOST_KEYS: ${{ secrets.HL_KNOWN_HOSTS }}
+        run: |
+          mkdir -p apps/game-unity/Builds
+          shopt -s nullglob
+          for f in incoming/*.tar; do tar -xf "$f" -C apps/game-unity/Builds; done
+          umask 077
+          mkdir -p ~/.ssh
+          export HL_SSH_KEY="$RUNNER_TEMP/hl-key"
+          printf '%s\n' "$DEPLOY_KEY" > "$HL_SSH_KEY"
+          printf '%s\n' "$HOST_KEYS" > ~/.ssh/known_hosts
+          unset DEPLOY_KEY HOST_KEYS
+          python3 tools/deliver.py "$TARGET" --previous "$PREVIOUS" --publish
+          if [[ "$TARGET" = auto || "$TARGET" = all ]]; then
+            if [[ -n "$PREVIOUS" ]]; then
+              gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/hl-delivered" -f sha="$GITHUB_SHA"
+            else
+              gh api -X POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref=refs/tags/hl-delivered -f sha="$GITHUB_SHA"
+            fi
+          fi
