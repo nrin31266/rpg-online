@@ -118,9 +118,10 @@ namespace HuyenLo.Probes.UI
             CancelRequest();
             useOnlineMode = !OnlineConfig.ForceOfflineCli &&
                 (OnlineConfig.ForceOnlineCli || (!ArenaUiRouter.IsAutomatedTestRun() && PlayerPrefs.GetInt("huyenlo_prefer_offline", 0) == 0));
-            if (!useOnlineMode || Session.apiBaseUrl != OnlineConfig.ApiBaseUrl) Session.Clear();
+            string api = useOnlineMode ? OnlineConfig.ApiBaseUrl : null;
+            if (!useOnlineMode || Session.apiBaseUrl != api) Session.Clear();
             Session.isOnlineMode = useOnlineMode;
-            Session.apiBaseUrl = OnlineConfig.ApiBaseUrl;
+            Session.apiBaseUrl = api;
             activeAccount = null;
             chosenHeadIndex = 0;
             UpdateModeBadge();
@@ -708,7 +709,7 @@ namespace HuyenLo.Probes.UI
             portraitPreview.Bind(visual, outfitIdx, chosenHeadIndex, bowWeapon, visual.HasWeapon, Time.unscaledTime - openedAt);
         }
 
-        private static string ResolveZoneDisplayName(string mapId) => mapId switch
+        public static string ResolveZoneDisplayName(string mapId) => mapId switch
         {
             "mock_thanhtrucvien" => "Thanh Trúc Viện",
             "mock_suonghoa" => "Sương Hoa Nguyên",
@@ -735,19 +736,22 @@ namespace HuyenLo.Probes.UI
                 PlayerPrefs.Save();
             }
             Session.isOnlineMode = useOnlineMode;
+            Session.apiBaseUrl = useOnlineMode ? OnlineConfig.ApiBaseUrl : null;
             UpdateModeBadge();
             if (useOnlineMode) _ = ProbeBackendHealthAsync();
             ShowMode(ScreenMode.Landing, clearError: true);
         }
 
+        private string readinessError;
         private async System.Threading.Tasks.Task ProbeBackendHealthAsync()
         {
             int probe = ++healthVersion;
             backendReachable = null;
             UpdateModeBadge();
-            bool ok = await OnlineBackendClient.CheckHealthAsync(Session.apiBaseUrl);
+            string error = await OnlineBackendClient.ReadinessErrorAsync(Session.apiBaseUrl);
             if (!this || !gameObject.activeInHierarchy || !useOnlineMode || probe != healthVersion) return;
-            backendReachable = ok;
+            readinessError = error;
+            backendReachable = error == null;
             UpdateModeBadge();
         }
 
@@ -771,11 +775,12 @@ namespace HuyenLo.Probes.UI
             string status = backendReachable == true
                 ? "Sẵn sàng"
                 : backendReachable == false
-                    ? "Chưa kết nối API"
+                    ? readinessError ?? "Chưa kết nối API"
                     : "Đang kiểm tra...";
             serverBadgeText.richText = false;
+            string world = OnlineConfig.Installed?.world ?? Session.apiBaseUrl;
             serverBadgeText.text = OnlineConfig.IsValidApiUrl(Session.apiBaseUrl)
-                ? $"Máy chủ Online ({Session.apiBaseUrl}) · {status}"
+                ? $"Máy chủ Online ({world}) · {status}"
                 : "Địa chỉ API không hợp lệ.";
             serverBadgeText.color = backendReachable == false
                 ? new Color(1.00f, 0.72f, 0.56f, 0.95f)
@@ -850,6 +855,18 @@ namespace HuyenLo.Probes.UI
             }
 
             int version = BeginRequest("Đang xác thực...");
+            if (OnlineConfig.Installed != null)
+            {
+                string reason = await OnlineBackendClient.ReadinessErrorAsync(Session.apiBaseUrl);
+                if (!this || !isActiveAndEnabled || version != requestVersion) return;
+                readinessError = reason;
+                if (reason != null)
+                {
+                    FinishRequest(version, new OnlineApiResult<OnlineAuthResponse> { networkUnreachable = true });
+                    errorText.text = reason + ". Hãy thử lại.";
+                    return;
+                }
+            }
             var res = mode == ScreenMode.Register
                 ? await OnlineBackendClient.RegisterAsync(u, p, Session.apiBaseUrl)
                 : await OnlineBackendClient.LoginAsync(u, p, Session.apiBaseUrl);
@@ -1051,7 +1068,9 @@ namespace HuyenLo.Probes.UI
             {
                 CancelTicket();
                 errorText.color = ArenaUiStyle.TextRed;
-                errorText.text = "Vé hết hạn hoặc kết nối đã dừng. Vui lòng thử lại.";
+                errorText.text = DateTimeOffset.UtcNow >= ticketExpiry
+                    ? "Vé hết hạn. Hãy vào lại."
+                    : "Đã kết nối API nhưng chưa vào được thế giới. Kiểm tra UDP hoặc phiên đang mở.";
             }
 
             if (Time.unscaledTime - openedAt < 0.18f || Time.unscaledTime - modeChangedAt < 0.14f) return;
