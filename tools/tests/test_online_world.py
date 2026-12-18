@@ -1,0 +1,58 @@
+from pathlib import Path
+import sys
+import tarfile
+import tempfile
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from online_world import package_linux
+sys.path.pop(0)
+
+
+class LinuxWorldPackageTests(unittest.TestCase):
+    def setUp(self):
+        workspace = tempfile.TemporaryDirectory()
+        self.addCleanup(workspace.cleanup)
+        self.root = Path(workspace.name)
+        self.client = self.root / "Client"
+        self.assembly = self.client / "HuyenLo_Data/Managed/HuyenLo.Gameplay.Network.dll"
+        self.assembly.parent.mkdir(parents=True)
+        self.assembly.write_bytes(b"release")
+        for name in ("HuyenLo.x86_64", "UnityPlayer.so", "libdecor-0.so.0", "libdecor-cairo.so"):
+            (self.client / name).touch(mode=0o755)
+        self.config = self.root / "huyenlo-server.json"
+        self.config.write_bytes(b'{"world":"selected"}')
+        self.archive = self.root / "game.tar.gz"
+
+    def package(self):
+        package_linux(self.root, self.config, self.archive)
+
+    def test_only_release_runtime_and_selected_config(self):
+        for name in ("gm.json", "observer.json", "huyenlo-server.json", "Burst_DoNotShip", "FishNet.SDK.Id"):
+            (self.client / name).write_text("old")
+        self.package()
+        with tarfile.open(self.archive) as tar:
+            self.assertEqual(len(tar.getnames()), 6)
+            self.assertEqual(tar.extractfile("HuyenLo/huyenlo-server.json").read(), self.config.read_bytes())
+            self.assertTrue(tar.getmember("HuyenLo/HuyenLo.x86_64").mode & 0o100)
+        with self.assertRaises(FileExistsError):
+            self.package()
+
+    def test_rejects_qa_and_private_data(self):
+        self.assembly.write_bytes("HL_CONTROLS".encode("utf-16le"))
+        with self.assertRaisesRegex(ValueError, "QA"):
+            self.package()
+        self.assembly.write_bytes(b"release")
+        (self.assembly.parent / "leaf.key").touch()
+        with self.assertRaisesRegex(ValueError, "private"):
+            self.package()
+        self.assertFalse(self.archive.exists())
+
+    def test_rejects_links_and_partial_builds(self):
+        (self.client / "UnityPlayer.so").unlink()
+        with self.assertRaisesRegex(ValueError, "Missing"):
+            self.package()
+        (self.client / "UnityPlayer.so").symlink_to(self.config)
+        with self.assertRaisesRegex(ValueError, "link"):
+            self.package()
+        self.assertFalse(self.archive.exists())
