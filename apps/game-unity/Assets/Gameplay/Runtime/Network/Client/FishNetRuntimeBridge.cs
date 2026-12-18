@@ -288,6 +288,7 @@ namespace HuyenLo.Probes.Network
 
         void Update()
         {
+            if (entered) UI.DesktopDisplayOptions.HandleShortcut();
             if (!PollConnection()) return;
             var keys = Keyboard.current;
             bool blocked = economy.HandleDiagnostics(keys) || economy.HandleDeath(keys) || economy.HandleSocial(keys);

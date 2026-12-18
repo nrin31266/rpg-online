@@ -309,6 +309,7 @@ namespace HuyenLo.Probes.UI
                             () => { control.ShowPickupRadius = !control.ShowPickupRadius; RebuildContent(); });
                     }
                     AddSectionHeader(theme, "Giao diện & Âm thanh");
+                    DesktopDisplayOptions.Create(contentHost, theme, true);
                     AddOptionPillsRow(theme, "Tỷ lệ UI",
                         ("90%", Mathf.Approximately(currentScale, 0.90f), () => SetScale(0.90f)),
                         ("100%", Mathf.Approximately(currentScale, 1.00f), () => SetScale(1.00f)),
@@ -350,7 +351,7 @@ namespace HuyenLo.Probes.UI
                         "• Trong bảng: Mũi tên chọn · 1 / Enter xác nhận · 2 quay lại · Esc đóng hết\n" +
                         "• Mở Menu nhanh: 1 (khi không mở bảng) · Khóa/đổi mục tiêu: Tab / Shift+Tab\n" +
                         "• Chọn chiêu: 3 / 4 / 5 · Dùng nhanh Máu / Linh lực / Ăn: 6 / 7 / R\n" +
-                        "• Phím nhanh: F/B Túi · C Thuộc tính · K Kỹ năng · Q NV · J Hành trình · G Auto · M Bản đồ · H Chat · O Cài đặt · F12/` DEV\n" +
+                        "• Phím nhanh: F/B Túi · C Thuộc tính · K Kỹ năng · Q NV · J Hành trình · G Auto · M Bản đồ · H Chat · O Cài đặt · F11 Toàn màn hình · F12/` DEV\n" +
                         "• Auto chọn loài và nhặt đồ · Bản đồ xem toàn tuyến · Bản đồ nhỏ theo dõi vị trí");
                     break;
 

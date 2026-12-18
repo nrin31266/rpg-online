@@ -188,28 +188,29 @@ namespace HuyenLo.Probes.Network
                         "F/B  Túi     C  Thuộc tính     K  Kỹ năng     Q  Nhiệm vụ     J  Hành trình\n" +
                         "M  Bản đồ     G  Tự săn     T  Tự đánh     H  Chat     V  Tỷ thí\n" +
                         "E / Enter  Tương tác     6 / 7  Dùng bình     R  Ăn\n" +
-                        "O  Tùy chọn     F12  Chẩn đoán và báo lỗi", 0, 82, 708, 138, 16, Color.white);
+                        "O  Tùy chọn     F11  Toàn màn hình     F12  Chẩn đoán và báo lỗi", 0, 82, 708, 138, 16, Color.white);
                     return;
                 }
                 Label(frame, "Tự hồi phục  ·  Tạm ngưng khi tỷ thí", 0, 148, 680, 30, 16, TextGold);
-                OptionRow("HP dưới", 111, Thresholds, options.hpPercent, n => options.hpPercent = n);
-                OptionRow("MP dưới", 72, Thresholds, options.mpPercent, n => options.mpPercent = n);
-                ToggleOption("Ăn khi hết hiệu lực", -170, 31, options.autoFood, on => options.autoFood = on);
-                ToggleOption("Vòng nhặt đồ khi tự săn", 170, 31, options.showRange, on => options.showRange = on);
-                OptionRow("Tỷ lệ giao diện", -18, Scales, options.scale, n =>
+                OptionRow("HP dưới", 114, Thresholds, options.hpPercent, n => options.hpPercent = n);
+                OptionRow("MP dưới", 76, Thresholds, options.mpPercent, n => options.mpPercent = n);
+                ToggleOption("Ăn khi hết hiệu lực", -170, 38, options.autoFood, on => options.autoFood = on);
+                ToggleOption("Vòng nhặt đồ khi tự săn", 170, 38, options.showRange, on => options.showRange = on);
+                OptionRow("Tỷ lệ giao diện", 0, Scales, options.scale, n =>
                 {
                     options.scale = n;
                     bridge.hud.SetScale(n);
                 });
-                OptionRow("Âm lượng", -57, Volumes, Mathf.RoundToInt(AudioListener.volume * 100),
+                OptionRow("Âm lượng", -38, Volumes, Mathf.RoundToInt(AudioListener.volume * 100),
                     n => AudioListener.volume = n / 100f);
-                ToggleOption("Bản đồ nhỏ", -170, -100, !options.hideMap, on =>
+                ToggleOption("Bản đồ nhỏ", -170, -76, !options.hideMap, on =>
                 {
                     options.hideMap = !on;
                     mini.gameObject.SetActive(on);
                 });
-                ToggleOption("Mũi tên nhiệm vụ", 170, -100, !options.hideGuide, on => options.hideGuide = !on);
-                Label(frame, logout ? "Rời trận đang đấu có thể bị xử thua." : "Cài đặt áp dụng đến khi đăng xuất.",
+                ToggleOption("Mũi tên nhiệm vụ", 170, -76, !options.hideGuide, on => options.hideGuide = !on);
+                DesktopDisplayOptions.Create(frame, Zone.theme, false).anchoredPosition = Vector2.down * 116;
+                Label(frame, logout ? "Rời trận đang đấu có thể bị xử thua." : "Màn hình giữ nguyên khi đăng xuất.",
                     -110, -164, 460, 38, 15, Color.white);
                 Btn(frame, logout ? "Xác nhận đăng xuất" : "Đăng xuất", 226, -164, 224, () => {
                     if (logout)
