@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 namespace HuyenLo.Probes.UI
 {
-    public sealed class ArenaHudView : MonoBehaviour
+    public sealed partial class ArenaHudView : MonoBehaviour
     {
         [SerializeField] private ArenaUiRouter router;
 
@@ -317,7 +317,16 @@ namespace HuyenLo.Probes.UI
         private void BuildTravelControls()
         {
             if (miniMap != null || playerInput == null) return;
-            var theme = router.Theme;
+            BuildTravelControls(router.Theme, () => router.OpenUtility(UtilityPopoverKind.Atlas), () =>
+            {
+                if (playerInput.Hunting) playerInput.StopHunt();
+                else router.OpenUtility(UtilityPopoverKind.Hunt);
+            });
+        }
+
+        private void BuildTravelControls(ArenaUiTheme theme, UnityEngine.Events.UnityAction openMap,
+            UnityEngine.Events.UnityAction hunt)
+        {
             var dock = utilSettingsBtn.transform.parent as RectTransform;
             var map = Instantiate(utilChatBtn, dock);
             map.name = "UtilMap";
@@ -325,7 +334,7 @@ namespace HuyenLo.Probes.UI
             map.transform.Find("Icon").GetComponent<Image>().sprite = theme.mapInfoIcon;
             map.GetComponentInChildren<TMP_Text>(true).text = "M";
             map.onClick = new Button.ButtonClickedEvent();
-            map.onClick.AddListener(() => router.OpenUtility(UtilityPopoverKind.Atlas));
+            map.onClick.AddListener(openMap);
             float width = dock.childCount * 34 + (dock.childCount - 1) * dock.GetComponent<HorizontalLayoutGroup>().spacing;
             dock.sizeDelta = new Vector2(width, 34);
             if (dock.TryGetComponent<LayoutElement>(out var layout))
@@ -350,11 +359,7 @@ namespace HuyenLo.Probes.UI
             huntButton = huntBg.gameObject.AddComponent<Button>();
             huntButton.targetGraphic = huntBg;
             huntButtonBg = huntBg;
-            huntButton.onClick.AddListener(() =>
-            {
-                if (playerInput.Hunting) playerInput.StopHunt();
-                else router.OpenUtility(UtilityPopoverKind.Hunt);
-            });
+            huntButton.onClick.AddListener(hunt);
 
             var icon = ArenaUiStyle.CreateRect("Swords", huntRect).gameObject.AddComponent<Image>();
             icon.sprite = theme.utilAuto;
@@ -419,6 +424,7 @@ namespace HuyenLo.Probes.UI
             smallCanvas.overrideSorting = false;
             smallCanvas.additionalShaderChannels = AdditionalCanvasShaderChannels.None;
             miniMap = small.gameObject.AddComponent<ArenaTravelChart>();
+            if (!router) return;
             miniMap.Bind(router, ArenaTravelChart.Mode.Local);
             localMapFrame.SetActive(true);
             var overlay = ArenaUiStyle.CreateRect("AutoLootRange", transform);
@@ -815,12 +821,11 @@ namespace HuyenLo.Probes.UI
                 LayoutRebuilder.MarkLayoutForRebuild(parentRt);
         }
 
-        private void RefreshPlayerCluster(BambooProbeCombatSession combat, ArenaEconomySession econ)
+        public void PresentVitals(int level, long curExp, int hp, int hpCap, int mp, int mpCap, bool unlimited, long gold)
         {
-            long curExp = econ != null ? econ.CurrentExp : 0;
-            if (lastLevel != combat.PlayerLevel || lastExpValue != curExp)
+            if (lastLevel != level || lastExpValue != curExp)
             {
-                lastLevel = combat.PlayerLevel;
+                lastLevel = level;
                 lastExpValue = curExp;
                 if (levelText != null) levelText.text = lastLevel.ToString();
                 if (expFill != null)
@@ -831,31 +836,36 @@ namespace HuyenLo.Probes.UI
                 if (expText != null) expText.text = "";
             }
 
-            int maxHp = Mathf.Max(1, combat.MaxHP);
-            if (lastHp != combat.PlayerHP || lastMaxHp != maxHp)
+            int maxHp = Mathf.Max(1, hpCap);
+            if (lastHp != hp || lastMaxHp != maxHp)
             {
-                lastHp = combat.PlayerHP;
+                lastHp = hp;
                 lastMaxHp = maxHp;
                 if (hpFill != null) hpFill.fillAmount = Mathf.Clamp01((float)lastHp / maxHp);
                 if (hpText != null) hpText.text = $"{lastHp} / {maxHp}";
             }
 
-            int maxMp = Mathf.Max(1, combat.MaxMP);
-            if (lastMp != combat.PlayerMP || lastMaxMp != maxMp || lastUnlimitedMp != combat.UnlimitedMP)
+            int maxMp = Mathf.Max(1, mpCap);
+            if (lastMp != mp || lastMaxMp != maxMp || lastUnlimitedMp != unlimited)
             {
-                lastMp = combat.PlayerMP;
+                lastMp = mp;
                 lastMaxMp = maxMp;
-                lastUnlimitedMp = combat.UnlimitedMP;
+                lastUnlimitedMp = unlimited;
                 if (mpFill != null) mpFill.fillAmount = lastUnlimitedMp ? 1f : Mathf.Clamp01((float)lastMp / maxMp);
                 if (mpText != null) mpText.text = lastUnlimitedMp ? "Linh lực MAX" : $"{lastMp} / {maxMp}";
             }
 
-            if (econ != null && lastGold != econ.Gold)
+            if (gold >= 0 && lastGold != gold)
             {
-                lastGold = econ.Gold;
+                lastGold = gold;
                 if (goldText != null) goldText.text = lastGold.ToString("N0");
             }
+        }
 
+        private void RefreshPlayerCluster(BambooProbeCombatSession combat, ArenaEconomySession econ)
+        {
+            PresentVitals(combat.PlayerLevel, econ?.CurrentExp ?? 0, combat.PlayerHP, combat.MaxHP,
+                combat.PlayerMP, combat.MaxMP, combat.UnlimitedMP, econ != null ? econ.Gold : -1);
             if (foodBuffRoot != null && econ != null)
             {
                 EnsurePotionBuffPills();
@@ -1271,6 +1281,40 @@ namespace HuyenLo.Probes.UI
                 hpRt.sizeDelta = new Vector2(desiredW - 20f, hpRt.sizeDelta.y);
         }
 
+        private void PresentSkillSlot(SkillSlotUi ui, int slot, int skillIdx, bool validForClass, bool unlocked,
+            bool selected, float cd, float cdDur, bool enoughMp, bool hasWeapon, int cdTenths, ArenaUiTheme theme)
+        {
+            if (ui.icon != null && theme != null)
+            {
+                if (validForClass && theme.skillIcons != null && skillIdx < theme.skillIcons.Length)
+                {
+                    ui.icon.enabled = true;
+                    if (ui.icon.sprite != theme.skillIcons[skillIdx]) ui.icon.sprite = theme.skillIcons[skillIdx];
+                    Color desiredColor = unlocked && enoughMp && hasWeapon ? Color.white : new Color(0.55f, 0.55f, 0.55f, 1f);
+                    if (ui.icon.color != desiredColor) ui.icon.color = desiredColor;
+                }
+                else if (ui.icon.enabled) ui.icon.enabled = false;
+            }
+            if (ui.selection != null && ui.selection.enabled != selected) ui.selection.enabled = selected;
+            bool unavail = !unlocked || !enoughMp || !hasWeapon;
+            if (ui.unavailable != null && ui.unavailable.enabled != unavail) ui.unavailable.enabled = unavail;
+            if (ui.lockIcon != null && ui.lockIcon.enabled != !unlocked) ui.lockIcon.enabled = !unlocked;
+
+            if (ui.cooldownRing != null)
+            {
+                bool showCd = cd > 0.001f;
+                if (ui.cooldownRing.enabled != showCd) ui.cooldownRing.enabled = showCd;
+                if (showCd) ui.cooldownRing.fillAmount = Mathf.Clamp01(cd / cdDur);
+            }
+            if (ui.cooldownText != null && lastSkillCdTenths[slot] != cdTenths)
+            {
+                lastSkillCdTenths[slot] = cdTenths;
+                ui.cooldownText.text = cdTenths > 0 ? (cdTenths / 10f).ToString("0.0") : "";
+            }
+            lastSkillUnlocked[slot] = unlocked;
+            lastSkillEnoughMp[slot] = enoughMp;
+        }
+
         private void RefreshSkillBar(BambooProbeCombatSession combat, ArenaUiTheme theme)
         {
             if (lastPlayerClass != combat.PlayerClass)
@@ -1301,35 +1345,8 @@ namespace HuyenLo.Probes.UI
                     bool enoughMp = !validForClass || combat.UnlimitedMP || combat.PlayerMP >= BambooProbeCombatSession.Skills[skillIdx].mp;
                     int cdTenths = cd > 0.01f ? Mathf.CeilToInt(cd * 10f) : 0;
 
-                    if (ui.icon != null && theme != null)
-                    {
-                        if (validForClass && theme.skillIcons != null && skillIdx < theme.skillIcons.Length)
-                        {
-                            ui.icon.enabled = true;
-                            if (ui.icon.sprite != theme.skillIcons[skillIdx]) ui.icon.sprite = theme.skillIcons[skillIdx];
-                            Color desiredColor = unlocked && enoughMp && hasWeapon ? Color.white : new Color(0.55f, 0.55f, 0.55f, 1f);
-                            if (ui.icon.color != desiredColor) ui.icon.color = desiredColor;
-                        }
-                        else if (ui.icon.enabled) ui.icon.enabled = false;
-                    }
-                    if (ui.selection != null && ui.selection.enabled != selected) ui.selection.enabled = selected;
-                    bool unavail = !unlocked || !enoughMp || !hasWeapon;
-                    if (ui.unavailable != null && ui.unavailable.enabled != unavail) ui.unavailable.enabled = unavail;
-                    if (ui.lockIcon != null && ui.lockIcon.enabled != !unlocked) ui.lockIcon.enabled = !unlocked;
-
-                    if (ui.cooldownRing != null)
-                    {
-                        bool showCd = cd > 0.001f;
-                        if (ui.cooldownRing.enabled != showCd) ui.cooldownRing.enabled = showCd;
-                        if (showCd) ui.cooldownRing.fillAmount = Mathf.Clamp01(cd / cdDur);
-                    }
-                    if (ui.cooldownText != null && lastSkillCdTenths[slot] != cdTenths)
-                    {
-                        lastSkillCdTenths[slot] = cdTenths;
-                        ui.cooldownText.text = cdTenths > 0 ? (cdTenths / 10f).ToString("0.0") : "";
-                    }
-                    lastSkillUnlocked[slot] = unlocked;
-                    lastSkillEnoughMp[slot] = enoughMp;
+                    PresentSkillSlot(ui, slot, skillIdx, validForClass, unlocked, selected, cd, cdDur,
+                        enoughMp, hasWeapon, cdTenths, theme);
                 }
             }
             lastHasWeapon = hasWeapon;
