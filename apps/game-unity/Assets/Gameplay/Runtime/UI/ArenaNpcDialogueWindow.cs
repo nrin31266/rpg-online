@@ -68,8 +68,22 @@ namespace HuyenLo.Probes.UI
             if (built) return;
             built = true;
             if (router == null) router = GetComponentInParent<ArenaUiRouter>();
-            var theme = router.Theme;
+            BuildFrame(router.Theme);
+        }
 
+        public void OpenOnline(ArenaUiTheme theme, NpcId npc, List<(string label, Action click)> options)
+        {
+            BuildFrame(theme);
+            npcNameText.text = NpcDisplayName(npc);
+            // Six actions at Mộc An during Q1/Q2 must fit at 115% HUD scale.
+            float buttonWidth = options.Count > 5 ? 115f : 138f;
+            panelRect.sizeDelta = new Vector2(52 + options.Count * (buttonWidth + 10), 112);
+            foreach (var option in options)
+                ArenaUiStyle.CreateButton(option.label, buttonsRoot, theme, option.label, buttonWidth, 50, 16, option.click);
+        }
+
+        private void BuildFrame(ArenaUiTheme theme)
+        {
             var bg = ArenaUiStyle.CreateSlicedImage("DialogueFrame", transform, theme.panel, 1.0f);
             panelRect = bg.rectTransform;
             panelRect.anchorMin = panelRect.anchorMax = new Vector2(0.5f, 0f);
@@ -324,7 +338,7 @@ namespace HuyenLo.Probes.UI
             _ => id.ToString()
         };
 
-        private static string NpcAmbientReply(NpcId id) => id switch
+        public static string NpcAmbientReply(NpcId id) => id switch
         {
             NpcId.LamBa => "“Khí vận Vân Khê và cổ ấn đang dao động. Đủ căn cơ rồi hãy tiến sang đông luyện tập.”",
             NpcId.PhongDu => "“Kiếm xuất như phong, thế không lùi nửa bước — từ Thanh Phong Trảm đến Phần Viêm đều phải dứt khoát.”",
