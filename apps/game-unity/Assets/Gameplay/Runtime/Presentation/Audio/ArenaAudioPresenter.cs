@@ -160,6 +160,40 @@ namespace HuyenLo.Probes.Presentation
             ApplyVolumes();
         }
 
+        // Only the owner emits local cues. The online presenter receives confirmed
+        // events explicitly, with no LateUpdate observer on the prediction motor.
+        public void UseOnlineBank(ArenaAudioPresenter source)
+        {
+            enabled = false;
+            if (!source) return;
+            masterVolume = source.masterVolume;
+            sfxVolume = source.sfxVolume;
+            groundFootstepInterval = source.groundFootstepInterval;
+            waterFootstepInterval = source.waterFootstepInterval;
+            for (var cue = ArenaAudioCue.FootstepGround; cue <= ArenaAudioCue.UiClick; cue++)
+            {
+                var clips = source.GetBank(cue);
+                if (clips == null || clips.Length == 0) continue;
+                SetClips(cue, clips);
+                if (cue == ArenaAudioCue.FootstepGround || cue == ArenaAudioCue.FootstepWater)
+                {
+                    if (!footstepSource) footstepSource = gameObject.AddComponent<AudioSource>();
+                }
+                else if (!sfxSource) sfxSource = gameObject.AddComponent<AudioSource>();
+            }
+            ApplyVolumes();
+        }
+
+        public void ObserveStep(BambooProbeMotor actor, bool jumped, bool landed, float elapsed)
+        {
+            if (jumped) PlayCue(ArenaAudioCue.Jump);
+            if (landed) PlayCue(ArenaAudioCue.Land);
+            bool water = actor.OnWaterSurface || actor.Submerged;
+            ObserveFootsteps(water, (actor.Grounded || water) && Mathf.Abs(actor.Velocity.x) > .35f, elapsed);
+        }
+
+        public void ResetSteps() => footstepTimer = 0;
+
         public void ClearHistory()
         {
             cueHistory.Clear();
@@ -348,10 +382,15 @@ namespace HuyenLo.Probes.Presentation
 
             bool inWater = motor.OnWaterSurface || motor.Submerged;
             bool movingOnSurface = (grounded || inWater) && Mathf.Abs(motor.Velocity.x) > 0.35f;
-            if (movingOnSurface && !teleported)
+            ObserveFootsteps(inWater, movingOnSurface && !teleported, Time.deltaTime);
+        }
+
+        private void ObserveFootsteps(bool inWater, bool moving, float elapsed)
+        {
+            if (moving)
             {
                 float interval = inWater ? Mathf.Max(0.1f, waterFootstepInterval) : Mathf.Max(0.1f, groundFootstepInterval);
-                footstepTimer += Time.deltaTime;
+                footstepTimer += elapsed;
                 if (footstepTimer >= interval)
                 {
                     footstepTimer -= interval;
@@ -406,7 +445,7 @@ namespace HuyenLo.Probes.Presentation
             lastMpPotionCd = mpCd;
         }
 
-        private static ArenaAudioCue ResolveAttackCue(int playerClass, int selectedSkill)
+        public static ArenaAudioCue ResolveAttackCue(int playerClass, int selectedSkill)
         {
             bool isBow = playerClass == 2 || selectedSkill >= 4;
             if (isBow)
