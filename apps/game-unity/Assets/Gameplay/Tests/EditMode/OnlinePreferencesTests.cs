@@ -13,6 +13,20 @@ namespace HuyenLo.Gameplay.Domain.Tests
             new GroundItem { id = id, position = Vector2.right * x, unlock = unlock, expires = expires };
 
         [Test]
+        public void OwnedLootBeatsAFartherAutomaticMobButNotAPinOrCloserNpc()
+        {
+            var focus = new OnlinePickupFocus();
+            var drop = Drop("mine", .8f);
+            drop.owned = true;
+            focus.Consider(drop, Vector2.zero, 10);
+            Assert.True(focus.WinsProximity(true, 1, 1));
+            Assert.False(focus.WinsProximity(true, 0, 1));
+            Assert.False(focus.WinsProximity(true, 1, .5f));
+            Assert.False(focus.WinsProximity(false, 1, 1));
+            Assert.True(focus.WinsProximity(false, float.PositiveInfinity, float.PositiveInfinity));
+        }
+
+        [Test]
         public void NearestAvailableDropWinsAtTheRangeBoundary()
         {
             var focus = new OnlinePickupFocus();

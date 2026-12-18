@@ -29,6 +29,7 @@ namespace HuyenLo.Probes.Presentation
             public Vector2 AnchorPosition;
             public Vector2 FlyStartPosition;
             public Vector2 FlyTargetPosition;
+            public Transform Picker;
             public DropVisualPhase Phase;
             public float PhaseTime;
             public bool IsQuest;
@@ -37,7 +38,7 @@ namespace HuyenLo.Probes.Presentation
             public Color PickupColor;
         }
 
-        private const float PopInDuration = 0.46f;
+        private const float PopInDuration = GroundLootSession.DropLandDelaySeconds;
         private const float PopInArcHeight = 0.46f;
         private const float FlyDuration = 0.34f;
 
@@ -52,11 +53,39 @@ namespace HuyenLo.Probes.Presentation
         private Transform lootVisualRoot;
         private ArenaAudioPresenter audioPresenter;
 
-        private static Sprite fallbackPouchSprite;
-        private static Sprite fallbackCoinSprite;
-        private static Sprite fallbackGlowSprite;
+        private Sprite fallbackPouchSprite;
+        private Sprite fallbackCoinSprite;
+        private Sprite fallbackGlowSprite;
 
         public int ActiveVisualCount => active.Count;
+        private ArenaItemCatalog onlineCatalog;
+
+        public static GroundLootPresenter CreateOnline(Transform zone, ArenaItemCatalog catalog)
+        {
+            // Set the mode before Awake so no local session or other player's motor is discovered.
+            var root = new GameObject("OnlineLoot");
+            root.SetActive(false);
+            root.transform.SetParent(zone, false);
+            var presenter = root.AddComponent<GroundLootPresenter>();
+            presenter.onlineCatalog = catalog;
+            root.SetActive(true);
+            return presenter;
+        }
+
+        public void ShowOnline(long id, string template, int rarity, Vector2 position, Vector2 origin)
+        {
+            var def = onlineCatalog.Get(template);
+            HandleDropSpawned(new GroundDropEntry(id, template, 0, 1, rarity, 0, 0, 0, 0, 0, 0,
+                position, def?.category == ItemCategory.QuestItem, false, spawnOrigin: origin));
+        }
+
+        public void RemoveOnline(long id, Transform picker)
+        {
+            if (!picker) { DestroyVisual(id); return; }
+            if (!active.TryGetValue(id, out var visual)) return;
+            visual.Picker = picker;
+            HandleDropPickedUp(id, picker.position);
+        }
 
         public void Bind(GroundLootSession session, ArenaEconomySession econ = null, BambooProbeMotor playerMotor = null)
         {
@@ -115,7 +144,7 @@ namespace HuyenLo.Probes.Presentation
         {
             if (lootVisualRoot != null) return lootVisualRoot;
             var go = new GameObject("GroundLootVisuals");
-            go.transform.SetParent(null, false);
+            if (onlineCatalog) go.transform.SetParent(transform, false);
             go.transform.position = Vector3.zero;
             go.transform.rotation = Quaternion.identity;
             go.transform.localScale = Vector3.one;
@@ -169,7 +198,7 @@ namespace HuyenLo.Probes.Presentation
 
                     case DropVisualPhase.FlyToPicker:
                     {
-                        Vector2 liveTarget = motor != null
+                        Vector2 liveTarget = v.Picker ? (Vector2)v.Picker.position + Vector2.up * .62f : motor != null
                             ? motor.Position + Vector2.up * 0.62f
                             : v.FlyTargetPosition + Vector2.up * 0.62f;
                         float t = Mathf.Clamp01(v.PhaseTime / FlyDuration);
@@ -267,6 +296,7 @@ namespace HuyenLo.Probes.Presentation
             tint.a = 0.65f;
             glowRenderer.color = tint;
 
+            visual.Picker = null;
             visual.DropId = entry.DropId;
             visual.SpawnOrigin = origin;
             visual.AnchorPosition = entry.Position;
@@ -369,9 +399,10 @@ namespace HuyenLo.Probes.Presentation
             if (entry.IsCurrency)
                 return EnsureCoinSprite();
 
-            if (economy != null && economy.Catalog != null && !string.IsNullOrEmpty(entry.TemplateId))
+            var catalog = onlineCatalog ? onlineCatalog : economy?.Catalog;
+            if (catalog && !string.IsNullOrEmpty(entry.TemplateId))
             {
-                var def = economy.Catalog.Get(entry.TemplateId);
+                var def = catalog.Get(entry.TemplateId);
                 if (def != null && def.icon != null)
                     return def.icon;
             }
@@ -398,6 +429,7 @@ namespace HuyenLo.Probes.Presentation
 
         private void ResolveReferences()
         {
+            if (onlineCatalog) return;
             if (lootSession == null) lootSession = GetComponent<GroundLootSession>() ?? FindAnyObjectByType<GroundLootSession>();
             if (economy == null) economy = GetComponent<ArenaEconomySession>() ?? FindAnyObjectByType<ArenaEconomySession>();
             if (motor == null) motor = GetComponent<BambooProbeMotor>() ?? FindAnyObjectByType<BambooProbeMotor>();
@@ -427,7 +459,7 @@ namespace HuyenLo.Probes.Presentation
             subscribedLoot = null;
         }
 
-        private static Sprite EnsureCoinSprite()
+        private Sprite EnsureCoinSprite()
         {
             if (fallbackCoinSprite != null) return fallbackCoinSprite;
             var tex = new Texture2D(12, 12, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point };
@@ -448,7 +480,7 @@ namespace HuyenLo.Probes.Presentation
             return fallbackCoinSprite;
         }
 
-        private static Sprite EnsurePouchSprite()
+        private Sprite EnsurePouchSprite()
         {
             if (fallbackPouchSprite != null) return fallbackPouchSprite;
             var tex = new Texture2D(14, 14, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point };
@@ -471,7 +503,7 @@ namespace HuyenLo.Probes.Presentation
             return fallbackPouchSprite;
         }
 
-        private static Sprite EnsureGlowSprite()
+        private Sprite EnsureGlowSprite()
         {
             if (fallbackGlowSprite != null) return fallbackGlowSprite;
             var tex = new Texture2D(16, 8, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear };

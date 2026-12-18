@@ -29,6 +29,11 @@ namespace HuyenLo.Probes.Network
             distanceSquared = distance;
         }
 
+        // Match Offline: a closer owned item wins over passive mob focus, never over a pin.
+        internal bool WinsProximity(bool owned, float mobSquared, float npcSquared) =>
+            Id != null && (owned ? distanceSquared < mobSquared && distanceSquared <= npcSquared :
+                float.IsPositiveInfinity(mobSquared) && float.IsPositiveInfinity(npcSquared));
+
         internal bool Matches(in GroundItem item, Vector2 feet, long utc) =>
             Id != null && Id == item.id && Eligible(item, feet, utc);
     }
@@ -263,6 +268,17 @@ namespace HuyenLo.Probes.Network
                 {
                     if (HasWorldPin)
                     {
+                        if (pinnedDrop != null)
+                        {
+                            var drop = pinnedDrop;
+                            PickupHeld = keys.eKey.isPressed;
+                            Approach(drop.item.position, drop.root, () =>
+                            {
+                                if (drop.Landed && OnlinePickupFocus.Eligible(drop.item, bridge.prediction.Position,
+                                    DateTimeOffset.UtcNow.ToUnixTimeSeconds())) Pickup(drop.item.id);
+                            }, Gameplay.Domain.GroundLootContainer.DefaultPickupRange);
+                            return true;
+                        }
                         var button = worldPin.GetComponent<Button>();
                         if (button && button.interactable) button.onClick.Invoke();
                         return true;

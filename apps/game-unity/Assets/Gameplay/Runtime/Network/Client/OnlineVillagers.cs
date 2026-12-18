@@ -88,6 +88,7 @@ namespace HuyenLo.Probes.Network
 
             internal void ClearWorldPin()
             {
+                pinnedDrop = null;
                 worldPin = null;
                 pinLabel = null;
             }
@@ -129,7 +130,11 @@ namespace HuyenLo.Probes.Network
                 bridge.combat.StopHunt();
                 bridge.hud.Focus(target.peer);
                 bridge.combat.FocusMob(target.mob, target.mob >= 0);
+                ClearWorldPin();
                 worldPin = target.root;
+                if (worldPin)
+                    foreach (var drop in drops.Values)
+                        if (drop.root == worldPin) { pinnedDrop = drop; break; }
                 pinnedPoint = target.point;
                 pinLabel = target.label;
             }
@@ -138,8 +143,29 @@ namespace HuyenLo.Probes.Network
             {
                 if (bridge.hud.Focused != 0 || (worldPin && (pinnedPoint - bridge.prediction.Position).sqrMagnitude > 36))
                     ClearWorldPin();
-                bool allow = !Open && !modal && !Editing && !showDeath && !bridge.hud.Inspecting &&
-                    bridge.hud.Focused == 0 && !HasWorldPin && NearbyNpc() < 0 && !NearRack &&
+                var feet = bridge.prediction.Position;
+                long utc = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+                if (pinnedDrop != null && pinnedDrop.item.expires <= utc) ClearWorldPin();
+                bool free = !Open && !modal && !Editing && !showDeath && !bridge.hud.Inspecting &&
+                    bridge.hud.Focused == 0 && !HasWorldPin;
+                int npc = NearbyNpc();
+                pickupFocus = default;
+                if (free && drops.Count > 0)
+                {
+                    var owned = new OnlinePickupFocus();
+                    var any = new OnlinePickupFocus();
+                    foreach (var drop in drops.Values)
+                    {
+                        if (!drop.Landed) continue;
+                        if (drop.item.owned) owned.Consider(drop.item, feet, utc);
+                        any.Consider(drop.item, feet, utc);
+                    }
+                    float mobDist = bridge.combat.AutoMobDistanceSquared(feet);
+                    float npcDist = npc < 0 ? float.PositiveInfinity : (shops.Find(s => s.npc == npc).point - feet).sqrMagnitude;
+                    if (owned.WinsProximity(true, mobDist, npcDist)) pickupFocus = owned;
+                    else if (any.WinsProximity(false, mobDist, npcDist)) pickupFocus = any;
+                }
+                bool allow = free && npc < 0 && !NearRack &&
                     !(CanPlaceSeal && (bridge.prediction.Position - sealPoint).sqrMagnitude <= 4) && pickupFocus.Id == null;
                 if (bridge.hud.Focused != 0 && bridge.combat.HasPinnedTarget) bridge.combat.FocusMob(-1, false);
                 if (!showDeath) bridge.combat.NearbyFocus(allow);
@@ -166,6 +192,7 @@ namespace HuyenLo.Probes.Network
                     focusRoot = worldPin;
                     mode = "Khóa";
                     if (worldPin.name.StartsWith("Npc_")) y = 79;
+                    if (pinnedDrop != null) { y = 14; action = "[E] Nhặt"; }
                 }
                 else if (npc >= 0 && pickupFocus.Id == null)
                 {
@@ -179,6 +206,7 @@ namespace HuyenLo.Probes.Network
                     label = drop.caption;
                     action = "[E] Nhặt";
                     focusRoot = drop.root;
+                    y = 14;
                 }
                 else if (NearRack) { label = "Hòm Binh Khí"; focusRoot = rack; }
                 else if (CanPlaceSeal && Vector2.Distance(sealPoint, bridge.prediction.Position) <= 2)

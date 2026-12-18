@@ -30,7 +30,8 @@ namespace HuyenLo.Probes.Presentation
         QuestComplete,
         UiClick,
         DuelStart,
-        DuelEnd
+        DuelEnd,
+        Splash
     }
 
     // Client-only event-driven audio presenter modeled on NSO Sound.cs / Char.updateCharSound / SoundWater.
@@ -81,7 +82,8 @@ namespace HuyenLo.Probes.Presentation
         [SerializeField] private AudioClip[] levelUpClips;
         [SerializeField] private AudioClip[] questCompleteClips;
         [SerializeField] private AudioClip[] uiClickClips;
-        private AudioClip[] duelStartClips, duelEndClips;
+        private AudioClip[] duelStartClips, duelEndClips, splashClips;
+        bool inWaterLastStep;
 
         private readonly List<ArenaAudioCue> cueHistory = new List<ArenaAudioCue>(MaxCueHistory);
         private int clipRotationIndex;
@@ -178,7 +180,7 @@ namespace HuyenLo.Probes.Presentation
                 sfxVolume = source.sfxVolume;
                 groundFootstepInterval = source.groundFootstepInterval;
                 waterFootstepInterval = source.waterFootstepInterval;
-                for (var cue = ArenaAudioCue.FootstepGround; cue <= ArenaAudioCue.DuelEnd; cue++)
+                for (var cue = ArenaAudioCue.FootstepGround; cue <= ArenaAudioCue.Splash; cue++)
                 {
                     var clips = source.GetBank(cue);
                     if (clips != null && clips.Length > 0) SetClips(cue, clips);
@@ -205,13 +207,18 @@ namespace HuyenLo.Probes.Presentation
             }
             Fill(ArenaAudioCue.Jump, "Jump");
             Fill(ArenaAudioCue.Land, "Land");
-            for (var cue = ArenaAudioCue.SwordSwing1; cue <= ArenaAudioCue.SwordSwing3; cue++) Fill(cue, "Sword");
-            for (var cue = ArenaAudioCue.BowShot1; cue <= ArenaAudioCue.BowShot3; cue++) Fill(cue, "Bow");
+            Fill(ArenaAudioCue.Splash, "Splash");
+            Fill(ArenaAudioCue.SwordSwing1, "Sword");
+            Fill(ArenaAudioCue.SwordSwing2, "SwordFlame");
+            Fill(ArenaAudioCue.SwordSwing3, "SwordWave");
+            Fill(ArenaAudioCue.BowShot1, "Bow");
+            Fill(ArenaAudioCue.BowShot2, "BowVolley");
+            Fill(ArenaAudioCue.BowShot3, "BowIce");
             Fill(ArenaAudioCue.HitImpact, "Strike");
             Fill(ArenaAudioCue.PlayerHurt, "Hurt");
             Fill(ArenaAudioCue.HealPotion, "Potion");
             Fill(ArenaAudioCue.PickupLoot, "Loot");
-            Fill(ArenaAudioCue.LevelUp, "Progress");
+            Fill(ArenaAudioCue.LevelUp, "LevelUp");
             Fill(ArenaAudioCue.QuestComplete, "Progress");
             Fill(ArenaAudioCue.DuelStart, "DuelStart");
             Fill(ArenaAudioCue.DuelEnd, "DuelEnd");
@@ -233,8 +240,8 @@ namespace HuyenLo.Probes.Presentation
         public void ObserveStep(BambooProbeMotor actor, bool jumped, bool landed, float elapsed)
         {
             if (jumped) PlayCue(ArenaAudioCue.Jump);
-            if (landed) PlayCue(ArenaAudioCue.Land);
             bool water = actor.OnWaterSurface || actor.Submerged;
+            ObserveLanding(water, landed);
             ObserveFootsteps(water, (actor.Grounded || water) && Mathf.Abs(actor.Velocity.x) > .35f, elapsed);
         }
 
@@ -286,14 +293,25 @@ namespace HuyenLo.Probes.Presentation
             ambientSource.Play();
             while (ambienceGain < 1)
             {
-                ambienceGain = Mathf.MoveTowards(ambienceGain, 1, Time.unscaledDeltaTime);
+                ambienceGain = Mathf.MoveTowards(ambienceGain, 1, Time.unscaledDeltaTime * 8);
                 ambientSource.volume = AmbientLevel;
                 yield return null;
             }
             fade = null;
         }
 
-        public void ResetSteps() => footstepTimer = 0;
+        public void ResetSteps()
+        {
+            footstepTimer = 0;
+            inWaterLastStep = false;
+        }
+
+        private void ObserveLanding(bool water, bool landed)
+        {
+            if (water && !inWaterLastStep) PlayCue(ArenaAudioCue.Splash);
+            else if (landed && !water) PlayCue(ArenaAudioCue.Land);
+            inWaterLastStep = water;
+        }
 
         public void ClearHistory()
         {
@@ -331,6 +349,7 @@ namespace HuyenLo.Probes.Presentation
                 case ArenaAudioCue.UiClick: uiClickClips = clips; break;
                 case ArenaAudioCue.DuelStart: duelStartClips = clips; break;
                 case ArenaAudioCue.DuelEnd: duelEndClips = clips; break;
+                case ArenaAudioCue.Splash: splashClips = clips; break;
             }
         }
 
@@ -386,6 +405,7 @@ namespace HuyenLo.Probes.Presentation
                 case ArenaAudioCue.FootstepWater:
                 case ArenaAudioCue.Jump:
                 case ArenaAudioCue.Land:
+                case ArenaAudioCue.Splash:
                     return footstepSource;
                 case ArenaAudioCue.PlayerHurt:
                     if (now < nextHurt) return null;
@@ -493,6 +513,7 @@ namespace HuyenLo.Probes.Presentation
             if (motor != null)
             {
                 wasGrounded = motor.Grounded;
+                inWaterLastStep = motor.OnWaterSurface || motor.Submerged;
                 lastMotorPosition = motor.Position;
                 lastJumpCount = motor.JumpCount;
                 lastAirJumpCount = motor.AirJumpCount;
@@ -529,11 +550,10 @@ namespace HuyenLo.Probes.Presentation
             lastAirJumpCount = airJumpCount;
 
             bool grounded = motor.Grounded;
-            if (!teleported && !wasGrounded && grounded)
-                PlayCue(ArenaAudioCue.Land);
-            wasGrounded = grounded;
-
             bool inWater = motor.OnWaterSurface || motor.Submerged;
+            if (teleported) inWaterLastStep = inWater;
+            else ObserveLanding(inWater, !wasGrounded && grounded);
+            wasGrounded = grounded;
             bool movingOnSurface = (grounded || inWater) && Mathf.Abs(motor.Velocity.x) > 0.35f;
             ObserveFootsteps(inWater, movingOnSurface && !teleported, Time.deltaTime);
         }
@@ -666,6 +686,7 @@ namespace HuyenLo.Probes.Presentation
             ArenaAudioCue.UiClick => uiClickClips,
             ArenaAudioCue.DuelStart => duelStartClips,
             ArenaAudioCue.DuelEnd => duelEndClips,
+            ArenaAudioCue.Splash => splashClips,
             _ => null
         };
 

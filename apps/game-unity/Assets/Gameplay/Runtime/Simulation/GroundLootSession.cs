@@ -16,8 +16,11 @@ namespace HuyenLo.Probes.Simulation
     public sealed class GroundLootSession : MonoBehaviour
     {
         public const int LocalPlayerActorId = 1;
-        private const float DefaultScatterHalfSpread = 0.0f;
-        private const float BossScatterHalfSpread = 2.05f;
+        public const float BossScatterHalfSpread = 2.05f;
+
+        public static float DropX(float origin, float? bossOffset, System.Func<float> roll) =>
+            bossOffset.HasValue ? GroundLootContainer.ComputeScatterX(origin + bossOffset.Value,
+                origin - BossScatterHalfSpread, origin + BossScatterHalfSpread, .26f, roll) : origin;
         private const float SurfaceProbeUpOffset = 1.2f;
         private const float SurfaceProbeMaxDistance = 8.0f;
 
@@ -349,22 +352,7 @@ namespace HuyenLo.Probes.Simulation
             bool isLinhBienDrop, float? bossSlotOffset = null, int ownerLevelAtDeath = 0)
         {
             string resolvedId = ResolveCatalogTemplateId(outcome.TemplateId);
-            float scatterX;
-            if (isBossDrop)
-            {
-                float targetCenter = mobPos.x + (bossSlotOffset ?? 0f);
-                scatterX = GroundLootContainer.ComputeScatterX(
-                    targetCenter,
-                    mobPos.x - BossScatterHalfSpread,
-                    mobPos.x + BossScatterHalfSpread,
-                    0.26f,
-                    NextUnit);
-            }
-            else
-            {
-                // Regular and Linh Bien mobs drop directly at their final death position.
-                scatterX = mobPos.x;
-            }
+            float scatterX = DropX(mobPos.x, isBossDrop ? bossSlotOffset ?? 0f : null, NextUnit);
             Vector2 dropPos = SnapDropPosition(new Vector2(scatterX, mobPos.y), mobPos);
             Vector2 originPos = mobPos + Vector2.up * (isBossDrop ? 0.90f : 0.65f);
 

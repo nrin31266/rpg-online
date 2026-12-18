@@ -591,7 +591,7 @@ Giới hạn khôi phục khi tiến trình dừng và thứ tự ghi được m
 
 ## Q8-01 — natural hunt / contribution / population, CHƯA CHẠY
 
-Test initial/new life Lv8+ roll5% TEST/cap1/map; Normal slot/Return/rootwake/reconnect cùng life không reroll. Không quest force/private/reserved life; TA4 chỉ normal pocket. Giữ Ong Linh sống để đo thiếu Trúc Giáp Thú Linh Biến, không kỳ vọng quest admission guarantee hoặc demote. Dev Force fixture riêng không pass natural availability.
+Kiểm tra mốc khởi tạo mỗi loài đủ điều kiện và tỉ lệ 2% mỗi lần sinh ngẫu nhiên từ cấp 8 theo [quy tắc quái](../01-design/world-and-content.md#world-farm). Normal slot/Return/rootwake/reconnect cùng life không reroll. Online không dành riêng quái cho Q8. Kiểm tra riêng hỗ trợ Q8 Offline sau 8 lần hạ đúng loài. TA4 chỉ normal pocket. Giữ Ong Linh sống để đo thiếu Trúc Giáp Thú Linh Biến, không kỳ vọng quest admission guarantee hoặc demote. Dev Force fixture riêng không pass natural availability.
 
 Q8 CollectDấu RNG trong group trước, owned đủ mới mở Kill1TrúcGiápYêuLinh; wrongidentity/normalvariant/prestep damage không credit, một death snapshot không credit stage vừa activate. N=1/2/3/4/>5 và gear-lag/outsider: đo qualifying eligible deaths, encounter/wait/credit distributions/tail, không giảm20% để demo pass. Một shared mob, regular loot≤1+Gold budget, personal right mỗi eligible recipient riêng.
 

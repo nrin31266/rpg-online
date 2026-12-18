@@ -242,9 +242,11 @@ namespace HuyenLo.Probes.Network
             {
                 var o = outcomes[index];
                 if (!o.HasDrop || zone.catalog.Get(o.TemplateId) == null) continue;
-                float offset = boss && outcomes.Count > 1 ? Mathf.Lerp(-2, 2, (float)index / (outcomes.Count - 1)) : 0;
-                var point = m.pos + Vector2.right * (offset + UnityEngine.Random.Range(-.26f, .26f));
-                if (!zone.Ground(point, out var feet) && !zone.Ground(m.pos, out feet)) continue;
+                const float spread = GroundLootSession.BossScatterHalfSpread;
+                float offset = boss && outcomes.Count > 1 ? Mathf.Lerp(-spread, spread, (float)index / (outcomes.Count - 1)) : 0;
+                var point = new Vector2(GroundLootSession.DropX(m.pos.x, boss ? offset : null, Roll), m.pos.y);
+                if ((!zone.Ground(point, out var feet) || Mathf.Abs(feet.y - m.pos.y) > 1.75f) &&
+                    !zone.Ground(m.pos, out feet)) continue;
                 results.Add(new Drop {
                     owner = ids[owner],
                     protectUntil = now + (long)(boss ? GroundLootContainer.BossOwnerLockSeconds : GroundLootContainer.NormalOwnerLockSeconds),

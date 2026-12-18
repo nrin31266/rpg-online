@@ -120,7 +120,7 @@ Các tùy chọn nhân vật được giữ khi đổi vùng và nối lại phi
 
 Tự dùng bình HP, MP và thức ăn mặc định **tắt**. Nếu bật, nhân vật chỉ dùng bình khi chỉ số thấp hơn ngưỡng đã chọn và dùng thức ăn khi hiệu lực cũ đã hết. Các món được trừ từ túi sau khi máy chủ chấp nhận. Không dùng đồ trong kho. Tự hồi tạm ngưng khi tỷ thí. Phím 6, 7 và R vẫn dùng đồ thủ công theo luật hiện có.
 
-Khi thấy **[E] Nhặt** ở cuối màn hình, bấm E để nhặt đúng món đang được viền sáng. Giữ E không nhặt liên tiếp. Muốn chọn món khác, bấm biểu tượng của món đó trên mặt đất. Số giây trên biểu tượng cho biết còn bao lâu mới đến lượt nhặt. Máy chủ kiểm tra lại quyền, khoảng cách và sức chứa của túi.
+Khi món đồ chạm đất, nhìn dấu chọn phía trên món và tên ở thanh mục tiêu. Nhấn **E** hoặc **Enter** để nhặt. Giữ E không nhặt liên tiếp. Bấm vào món đồ hoặc dùng **Tab** / **Shift+Tab** để khóa mục tiêu khác. Nếu món đã chọn ở ngoài tầm nhặt, nhân vật thử đi tới khi có đường. Số giây trên món đồ là thời gian bảo vệ còn lại. Máy chủ kiểm tra lại quyền, khoảng cách và sức chứa của túi.
 
 Khi bật **Tự săn [G]**, nhân vật tìm đồ của mình trong bán kính 3,5 m. Nếu có đường đi an toàn, nhân vật tiến đến món đồ rồi chờ máy chủ xác nhận đã vào tầm 1,5 m mới thử nhặt. Bấm di chuyển hoặc nhảy để ngừng tự săn. Vòng trong Tùy chọn cho biết phạm vi tìm đồ. Tắt vòng chỉ ẩn phần hiển thị. Món của người khác cần nhặt thủ công khi hết bảo vệ. Nếu túi đầy, dọn chỗ rồi dùng E. Với vật phẩm nhiệm vụ ở xa, xem điểm rơi trong nhật ký **Q**.
 

@@ -95,18 +95,24 @@ namespace HuyenLo.ProbeTests
 
                 Check(ArenaAudioCue.Jump, "Jump");
                 Check(ArenaAudioCue.Land, "Land");
-                Check(ArenaAudioCue.BowShot2, "Bow");
-                Check(ArenaAudioCue.SwordSwing3, "Sword");
+                Check(ArenaAudioCue.Splash, "Splash");
+                Check(ArenaAudioCue.BowShot1, "Bow");
+                Check(ArenaAudioCue.BowShot2, "BowVolley");
+                Check(ArenaAudioCue.BowShot3, "BowIce");
+                Check(ArenaAudioCue.SwordSwing1, "Sword");
+                Check(ArenaAudioCue.SwordSwing2, "SwordFlame");
+                Check(ArenaAudioCue.SwordSwing3, "SwordWave");
                 Check(ArenaAudioCue.HitImpact, "Strike");
                 Check(ArenaAudioCue.PlayerHurt, "Hurt");
                 Check(ArenaAudioCue.PickupLoot, "Loot");
                 Check(ArenaAudioCue.HealPotion, "Potion");
                 Check(ArenaAudioCue.QuestComplete, "Progress");
-                online.SetClip(ArenaAudioCue.LevelUp, Resources.Load<AudioClip>("HuyenLoSfx/Bow"));
+                bank.PlayLevelUp();
+                Assert.True(bank.GetComponents<AudioSource>().Any(v => v.clip && v.clip.name == "LevelUp"));
                 online.PlayLevelUp();
                 online.PlayPickupLoot();
                 online.PlayCue(ArenaAudioCue.HitImpact);
-                CollectionAssert.AreEquivalent(new[] { "Land", "Sword", "Hurt", "Potion", "Progress" },
+                CollectionAssert.AreEquivalent(new[] { "Splash", "SwordWave", "Hurt", "Potion", "Progress" },
                     voices.Select(v => v.clip.name));
                 Check(ArenaAudioCue.DuelStart, "DuelStart");
                 Check(ArenaAudioCue.DuelEnd, "DuelEnd");
@@ -204,6 +210,42 @@ namespace HuyenLo.ProbeTests
             yield return null;
             Assert.True(source && bank);
             Assert.False(fx || cues);
+        }
+
+        [UnityTest]
+        public IEnumerator OnlineLootUsesWorldSpriteLandsAndTracksTheActualPicker()
+        {
+            var zone = new GameObject("TestZone");
+            var picker = new GameObject("RemotePicker");
+            var presenter = GroundLootPresenter.CreateOnline(zone.transform, economy.Catalog);
+            try
+            {
+                var feet = new Vector2(3, 4);
+                string item = "mat_huyen_tinh_thach";
+                presenter.ShowOnline(1, item, 2, feet, feet + Vector2.up * .65f);
+                Assert.True(presenter.TryGetVisualPosition(1, out var start));
+                Assert.AreEqual(4.65f, start.y, .001f);
+                var sprites = presenter.GetComponentsInChildren<SpriteRenderer>();
+                Assert.AreSame(economy.Catalog.Get(item).icon, sprites.Single(s => s.name == "Icon").sprite);
+                Assert.AreEqual(.72f, sprites.Single(s => s.name == "Aura").color.g, .01f);
+                yield return new WaitForSeconds(.6f);
+                Assert.True(presenter.TryGetVisualPosition(1, out var rest));
+                Assert.That(rest.y, Is.InRange(4.18f, 4.26f));
+                picker.transform.position = feet;
+                presenter.RemoveOnline(1, picker.transform);
+                picker.transform.position += Vector3.right * 5;
+                yield return new WaitForSeconds(.17f);
+                Assert.True(presenter.TryGetVisualPosition(1, out var flight));
+                Assert.Greater(flight.x, 3.1f);
+                yield return new WaitForSeconds(.28f);
+                Assert.AreEqual(0, presenter.ActiveVisualCount);
+                presenter.ShowOnline(2, item, 0, feet, feet);
+                presenter.RemoveOnline(2, null);
+                Assert.False(presenter.TryGetVisualPosition(2, out _));
+                Assert.AreEqual(3, GroundLootSession.DropX(3, null, () => 1));
+                Assert.AreEqual(5.05f, GroundLootSession.DropX(3, 2.05f, () => 1), .001f);
+            }
+            finally { Object.Destroy(zone); Object.Destroy(picker); }
         }
 
         [UnityTest]

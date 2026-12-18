@@ -52,17 +52,20 @@ namespace HuyenLo.Probes.Network
             {
                 internal GroundItem item;
                 internal RectTransform root;
-                internal Image border;
+                internal long visualId;
                 internal TMP_Text countdown;
                 internal float born;
                 internal bool huntAttempted;
                 internal Vector2 iconPoint;
                 internal string caption;
+                internal bool Landed => Time.unscaledTime - born >= Simulation.GroundLootSession.DropLandDelaySeconds;
             }
             readonly Dictionary<string, DropView> drops = new();
             OnlinePickupFocus pickupFocus;
             TMP_Text pickupHint;
-            readonly List<(RectTransform rect, Vector2 from, uint picker, float start)> flights = new();
+            Presentation.GroundLootPresenter loot;
+            long nextVisual;
+            DropView pinnedDrop;
             long lastUtc;
             readonly List<(int npc, Vector2 point, RectTransform root)> shops = new();
             RectTransform frame;
@@ -396,13 +399,10 @@ namespace HuyenLo.Probes.Network
                 Label(frame, hint, 167, -185, 350, 40, 14, TextGold);
             }
 
-            // Reserve a stable visual position once. Spread a pile along the
-            // floor first to keep the character's face and name unobstructed.
-            // Walking, E and Dedicated validation always use item.position.
+            // Only separate overlapping artwork. Server checks and approaches always use item.position.
             Vector2 FreeIconPoint(Vector2 feet)
             {
-                // 28 px icons at 115% have at least 41 canvas units per metre.
-                const float spacing = .8f;
+                const float spacing = .56f;
                 for (int row = 0; row <= drops.Count; row++)
                 for (int column = 0; column < 3; column++)
                 {
@@ -411,7 +411,7 @@ namespace HuyenLo.Probes.Network
                     foreach (var other in drops.Values)
                     {
                         var delta = point - other.iconPoint;
-                        if (Mathf.Abs(delta.x) >= .73f || Mathf.Abs(delta.y) >= .73f) continue;
+                        if (Mathf.Abs(delta.x) >= .52f || Mathf.Abs(delta.y) >= .52f) continue;
                         free = false;
                         break;
                     }
@@ -429,41 +429,44 @@ namespace HuyenLo.Probes.Network
                 {
                     if (worldPin == old.root) ClearWorldPin();
                     if (approachTarget == old.root) ClearApproach();
-                    if (item.picker == 0) UnityEngine.Object.Destroy(old.root.gameObject);
-                    else
-                    {
-                        if (item.removed && item.picker == owner.spawn) bridge.cues.PlayPickupLoot();
-                        old.root.GetComponent<Button>().interactable = false;
-                        flights.Add((old.root, old.root.anchoredPosition, item.picker, Time.unscaledTime));
-                    }
+                    Transform picker = item.picker == 0 ? null : item.picker == owner.spawn ? Zone.avatar.transform :
+                        bridge.peers.TryGetValue(item.picker, out var peer) ? peer.rig.transform : null;
+                    loot.RemoveOnline(old.visualId, picker);
+                    old.root.gameObject.SetActive(false);
+                    Destroy(old.root.gameObject);
+                    if (item.removed && item.picker == owner.spawn) bridge.cues.PlayPickupLoot();
                 }
                 if (item.removed) { ResolveGuide(); return; }
+                if (!loot) loot = Presentation.GroundLootPresenter.CreateOnline(Zone.transform, Zone.catalog);
                 var def = Zone.catalog.Get(item.templateId);
-                var bg = CreateSlicedImage("GroundItem", canvas, Zone.theme.slotItem);
-                var root = bg.rectTransform;
+                var root = CreateRect("GroundItem", canvas);
                 root.SetAsFirstSibling();
-                root.sizeDelta = new Vector2(28, 28);
-                var icon = CreateSlicedImage("Icon", root, def?.icon ? def.icon : Zone.theme.utilBag);
-                icon.raycastTarget = false;
-                icon.preserveAspect = true;
-                icon.rectTransform.sizeDelta = new Vector2(23, 23);
-                var border = CreateSlicedImage("Rarity", root, Zone.theme.RarityFrame(item.rarity));
-                border.raycastTarget = false;
-                Stretch(border.rectTransform);
-                var button = bg.gameObject.AddComponent<Button>();
-                button.targetGraphic = bg;
-                button.onClick.AddListener(() => {
-                    if (!drops.TryGetValue(item.id, out var drop) || drop.root != root) return;
-                    long remaining = item.unlock - DateTimeOffset.UtcNow.ToUnixTimeSeconds();
-                    if (remaining > 0) { Toast($"Vật phẩm được bảo vệ còn {remaining}s"); return; }
-                    Approach(item.position, root, () => Pickup(item.id), Gameplay.Domain.GroundLootContainer.DefaultPickupRange);
-                });
-                string name = def?.displayName ?? item.templateId;
-                drops[item.id] = new DropView {
-                    item = item, root = root, born = Time.unscaledTime, border = border, iconPoint = FreeIconPoint(item.position),
-                    caption = "[E] Nhặt " + name + (item.quantity > 1 ? $" ×{item.quantity}" : ""),
+                root.sizeDelta = new Vector2(24, 24);
+                root.gameObject.AddComponent<Image>().color = Color.clear;
+                var button = root.gameObject.AddComponent<Button>();
+                string label = (def?.displayName ?? item.templateId) + (item.quantity > 1 ? $" ×{item.quantity}" : "");
+                var view = new DropView {
+                    item = item, root = root, born = Time.unscaledTime, visualId = ++nextVisual,
+                    iconPoint = FreeIconPoint(item.position), caption = label,
                     countdown = item.unlock > 0 ? Label(root, "", 0, 0, 65, 22, 12, Color.white) : null
                 };
+                loot.ShowOnline(view.visualId, item.templateId, item.rarity, view.iconPoint, item.position + Vector2.up * .65f);
+                drops[item.id] = view;
+                button.onClick.AddListener(() =>
+                {
+                    if (!view.root || Open || modal || showDeath || Editing || !view.Landed) return;
+                    long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+                    if (item.unlock > now) { Toast($"Vật phẩm được bảo vệ còn {item.unlock - now}s"); return; }
+                    if (item.expires <= now) return;
+                    ClearApproach();
+                    bridge.combat.StopHunt();
+                    bridge.combat.FocusMob(-1, false);
+                    bridge.hud.Focus(0);
+                    worldPin = root;
+                    pinnedDrop = view;
+                    pinnedPoint = item.position;
+                    pinLabel = label;
+                });
                 ResolveGuide();
                 lastUtc = 0;
             }
@@ -532,58 +535,34 @@ namespace HuyenLo.Probes.Network
                 if (rack && Zone.TryRack(out var point)) Position(rack, point, 48);
                 DrawPickupRange();
                 DrawVillagers();
-                for (int i = flights.Count - 1; i >= 0; i--)
+                if (drops.Count == 0)
                 {
-                    var f = flights[i];
-                    float part = (now - f.start) / .24f;
-                    if (part >= 1)
-                    {
-                        UnityEngine.Object.Destroy(f.rect.gameObject);
-                        flights.RemoveAt(i);
-                        continue;
-                    }
-                    Vector2 to = f.picker == owner.spawn ? bridge.prediction.Position :
-                        bridge.peers.TryGetValue(f.picker, out var peer) ? (Vector2)peer.Position : (Vector2)Zone.avatar.transform.position;
-                    Position(f.rect, to, 40);
-                    f.rect.anchoredPosition = Vector2.Lerp(f.from, f.rect.anchoredPosition, part);
-                    f.rect.localScale = Vector3.one * (1 - part);
+                    if (pickupHint) pickupHint.gameObject.SetActive(false);
+                    return;
                 }
-                if (drops.Count == 0 && pickupFocus.Id == null) return;
                 long utc = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
-                var next = new OnlinePickupFocus();
-                bool canFocus = !Open && !modal && !Editing && !showDeath && !bridge.hud.Inspecting &&
-                    !(chat && chat.gameObject.activeSelf) && bridge.hud.Focused == 0 &&
-                    !bridge.combat.HasTarget && !HasWorldPin && NearbyNpc() < 0;
                 foreach (var view in drops.Values)
                 {
-                    if (canFocus) next.Consider(view.item, bridge.prediction.Position, utc);
                     if (utc != lastUtc && view.countdown)
                     {
                         long remaining = view.item.unlock - utc;
                         view.countdown.text = remaining > 0 ? $"{remaining}s" : "";
                     }
-                    float age = now - view.born;
-                    float offset = age < .4f ? Mathf.Sin(age * 7.85f) * 25 : Mathf.Sin(age * 4) * 3;
-                    Position(view.root, view.iconPoint, 7 + offset);
+                    if (loot.TryGetVisualPosition(view.visualId, out var dropPoint)) Position(view.root, dropPoint, 0);
                 }
-                if (pickupFocus.Id != next.Id)
+                var active = pinnedDrop;
+                if (active == null && pickupFocus.Id != null) drops.TryGetValue(pickupFocus.Id, out active);
+                if (active != null && !pickupHint)
                 {
-                    if (pickupFocus.Id != null && drops.TryGetValue(pickupFocus.Id, out var previousDrop))
-                        previousDrop.border.sprite = Zone.theme.RarityFrame(previousDrop.item.rarity);
-                    if (!pickupHint)
-                    {
-                        pickupHint = Label(canvas, "", -36, 66, 292, 36, 14, TextGold);
-                        pickupHint.rectTransform.anchorMin = pickupHint.rectTransform.anchorMax = new Vector2(.5f, 0);
-                        pickupHint.transform.SetAsFirstSibling();
-                    }
-                    if (next.Id != null)
-                    {
-                        var active = drops[next.Id];
-                        active.border.sprite = Zone.theme.slotSelection;
-                        pickupHint.text = active.caption;
-                    }
-                    pickupHint.gameObject.SetActive(next.Id != null);
-                    pickupFocus = next;
+                    pickupHint = Label(canvas, "", -36, 66, 292, 36, 14, TextGold);
+                    pickupHint.rectTransform.anchorMin = pickupHint.rectTransform.anchorMax = new Vector2(.5f, 0);
+                    pickupHint.transform.SetAsFirstSibling();
+                }
+                if (pickupHint)
+                {
+                    bool show = active != null && !Open && !Editing && !modal && !showDeath && !bridge.hud.Inspecting;
+                    pickupHint.gameObject.SetActive(show);
+                    if (show) pickupHint.text = "[E] Nhặt " + active.caption;
                 }
                 lastUtc = utc;
             }

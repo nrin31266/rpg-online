@@ -67,12 +67,12 @@ async def meet(team, pause):
     await pause(26)
     b.send("history")
     await asyncio.gather(*(p.walk(VILLAGE, x, jump=False) for p, x in zip(team, (39, 40, 38, 41))))
-    mark(b)
+    mark(a, b)
     a.send("down")
-    await b.expect(fr"REMOTE id={a.cid} .* y=3\.7")
-    assert 5.9 < float(b.latest(LOCAL)[2]) < 6.1
-    a.send("jump")
-    await a.expect(r"LOCAL .* y=6\.")
+    await a.expect(r"LOCAL .* y=6\..*action=down")
+    await asyncio.sleep(.6)
+    await b.expect(fr"REMOTE id={a.cid} .* y=6\.")
+    assert all(5.9 < float(p.latest(LOCAL)[2]) < 6.1 for p in (a, b))
     await pause(45)
     for p in team:
         p.send("idle")
@@ -92,7 +92,7 @@ async def meet(team, pause):
 
 async def boss(team, pause):
     await asyncio.gather(*(p.walk(BOSS, 165) for p in team))
-    seen = await asyncio.gather(*(p.expect(r"MOB slot=(\d+) life=(\d+) hp=32000 .*mob=arena-141") for p in team))
+    seen = await asyncio.gather(*(p.expect(r"MOB slot=(\d+) life=(\d+) hp=18000 .*mob=arena-141") for p in team))
     slot, life = seen[0].groups()
     assert all(m.groups() == (slot, life) for m in seen)
     mark(*team)

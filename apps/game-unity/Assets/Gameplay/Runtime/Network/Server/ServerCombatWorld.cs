@@ -110,15 +110,6 @@ namespace HuyenLo.Probes.Network
                 mobs.Count(x => x.hp > 0 && x.linh) < 6 &&
                 mobs.Count(x => x.hp > 0 && x.linh && x.def == m.def) < Combat.MaxLinhBienPerSpeciesPerMap);
             m.stats = Combat.BuildMobStats(m.def, m.spawn.level, m.linh, m.world.zone.combat);
-            if (m.def.boss)
-            {
-                // Online release baseline. The offline probe has its own tuned multiplier.
-                m.stats.hp = 32000;
-                m.stats.attack = 160;
-                m.stats.defense = 25;
-                m.stats.accuracy = 140;
-                m.stats.evasion = 60;
-            }
             m.hp = m.stats.hp;
             m.pos = m.Home;
             m.state = State.Idle;

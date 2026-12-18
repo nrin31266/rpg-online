@@ -8,6 +8,89 @@ namespace HuyenLo.Gameplay.Domain.Tests
 {
     public sealed class OrderedMovementTests
     {
+        [TestCase(1)]
+        [TestCase(-1)]
+        public void SmoothRunAt100Hz_DoesNotReverseOnCorrectionBetweenTicks(int direction)
+        {
+            // The owner predicts at 50 Hz. One render frame in two has no new tick.
+            var view = new OwnerPresentation();
+            var step = Vector2.right * (direction * .135f);
+            var predicted = Vector2.zero;
+            float previous = 0;
+            for (int frame = 0; frame < 64; frame++)
+            {
+                if (frame % 2 == 0) predicted += step;
+                if (frame == 9)
+                {
+                    predicted -= step * 3;
+                    Assert.False(view.Correct(step * 3, false));
+                }
+                float x = view.Render(predicted, step, frame % 2 * .01f, .01f).x * direction;
+                if (frame > 1) Assert.That(x - previous, Is.InRange(.001f, .069f), $"frame {frame}");
+                previous = x;
+            }
+            Assert.That(view.Offset.magnitude, Is.LessThan(.002f));
+        }
+
+        [Test]
+        public void LargePlacementOrHuntWarpNeverInterpolatesThroughWalls()
+        {
+            var view = new OwnerPresentation();
+            Assert.False(view.Correct(Vector2.left * .28f, false));
+            Assert.True(view.Correct(Vector2.left * .35f, true));
+            Assert.AreEqual(Vector2.zero, view.Offset);
+            Assert.True(view.Correct(Vector2.right * 2, false));
+            Assert.AreEqual(Vector2.zero, view.Offset);
+        }
+
+        [TestCase(0, false)]
+        [TestCase(3, false)]
+        [TestCase(5, false)]
+        [TestCase(8, true)]
+        [TestCase(10, true)]
+        [TestCase(11, true)]
+        public void RedundantPacketsRecoverAfterShortDeliveryGapWithoutReversingTheRun(int heldTicks, bool bothWays)
+        {
+            var queue = new InputQueue();
+            var history = new MoveInputPayload[128];
+            var replay = new HeldInputReplay();
+            var view = new OwnerPresentation();
+            var step = Vector2.right * .135f;
+            float server = 0, predicted = 0, shown = 0;
+            uint previousAck = 0;
+            for (uint tick = 1; tick <= 80; tick++)
+            {
+                history[tick] = new MoveInputPayload { tick = tick, horizontal = 1 };
+                bool interrupted = tick >= 25 && tick < 25 + heldTicks;
+                if (!interrupted)
+                {
+                    for (uint i = tick > 2 ? tick - 2 : 1; i <= tick; i++) queue.Push(history[i]);
+                }
+                server += queue.Next().horizontal * step.x;
+                predicted += step.x;
+                if (tick % 2 == 0 && !(bothWays && interrupted))
+                {
+                    uint start = replay.Start(tick, previousAck, queue.Acknowledged, tick, history);
+                    float corrected = server + (tick - start) * step.x;
+                    Assert.False(view.Correct(view.Offset + Vector2.right * (predicted - corrected), false));
+                    predicted = corrected;
+                    previousAck = queue.Acknowledged;
+                }
+                for (int half = 0; half < 2; half++)
+                {
+                    var x = view.Render(predicted * Vector2.right, step, half * .01f, .01f).x;
+                    Assert.GreaterOrEqual(x, shown - .0001f, $"tick {tick} half {half}");
+                    shown = x;
+                }
+            }
+            // The server consumes one sample per step. Drain any recovered commands
+            // before comparing at the same tick, without adding another held step.
+            for (int i = 0; queue.Acknowledged < 80 && i < InputQueue.TargetDepth; i++)
+                server += queue.Next().horizontal * step.x;
+            Assert.AreEqual(80u, queue.Acknowledged);
+            Assert.AreEqual(server, predicted, .001f);
+        }
+
         [TestCase(0, 1.5f)]
         [TestCase(1, 2f)]
         [TestCase(2, 3f)]
