@@ -48,7 +48,7 @@ Ca PlayMode `OnlineStartMenuTests.RegisterCreateSelectAndRequestTicketWithoutAss
 <a id="build-và-chạy-onl-03-trên-linux"></a>
 <a id="unity-build"></a>
 
-## Build Client Linux, Windows và Dedicated Server Linux
+## Build Client Linux, Windows, macOS và Dedicated Server Linux
 
 Cài Linux Standalone và [Linux Dedicated Server Build Support](https://docs.unity3d.com/6000.5/Documentation/Manual/dedicated-server-build.html) cho Editor trong `ProjectVersion.txt`. Tải Git LFS, đóng Editor và chạy lần lượt ở gốc repo từ cùng revision.
 
@@ -57,6 +57,7 @@ export HUYENLO_BUILD_DIR="$PWD/apps/game-unity/Builds"
 make unity-server
 make unity-client
 make unity-client-windows  # cần module Windows Build Support (Mono) đúng phiên bản
+make unity-client-macos  # Mac Build Support (Mono) cho bản demo M1 Pro
 make unity-client-qa  # chỉ cần khi kiểm thử tự động
 ```
 
@@ -65,9 +66,10 @@ make unity-client-qa  # chỉ cần khi kiểm thử tự động
 | `python3 tools/build_unity.py server` | Server · Server | `Server/HuyenLoServer.x86_64` |
 | `python3 tools/build_unity.py client` | Player · Client | `Client/HuyenLo.x86_64` |
 | `python3 tools/build_unity.py client-windows` | Player · Client | `ClientWindows/HuyenLo.exe` |
+| `python3 tools/build_unity.py client-macos` | Player · Client ARM64 | `ClientMac/HuyenLo.app` |
 | `python3 tools/build_unity.py client-qa` | Player · Client với `HUYENLO_SMOKE=1` | `QA/Client/HuyenLo.x86_64` |
 
-Script tìm Editor trong Unity Hub như `tools/setup_dev.py`. Đặt `UNITY_EDITOR_PATH` nếu cài nơi khác. Mặc định đầu ra ở `apps/game-unity/Builds`. Log riêng cho từng lệnh nằm cạnh thư mục đầu ra. Chỉ phát hành thư mục `Client/`, `ClientWindows/` hoặc `Server/` tương ứng, gồm cả dữ liệu và thư viện đi kèm.
+Script tìm Editor trong Unity Hub như `tools/setup_dev.py`. Đặt `UNITY_EDITOR_PATH` nếu cài nơi khác. Mặc định đầu ra ở `apps/game-unity/Builds`. Log riêng cho từng lệnh nằm cạnh thư mục đầu ra. Chỉ phát hành thư mục `Client/`, `ClientWindows/`, `ClientMac/` hoặc `Server/` tương ứng, gồm cả dữ liệu và thư viện đi kèm.
 
 `CombatArena.unity` là nguồn dựng map và vẫn chạy Offline. Editor tool xuất tám map gameplay vào `Assets/Gameplay/Scenes/Zones/`, giữ GUID scene khi xuất lại và bỏ qua `zone_sandbox`. Không sửa tay bản xuất. Muốn xuất lại sau khi đổi dependency của prefab, chạy lệnh build Client bằng Unity CLI với `-executeMethod HuyenLo.Probes.Editor.OnlineBuild.Export` rồi build cả hai từ cùng revision.
 
@@ -87,11 +89,28 @@ python3 tools/online_world.py --name vankhe --bind 192.168.1.20 --build apps/gam
 - Dịch vụ chạy với `restart: unless-stopped`. Docker cần chạy sau khi khởi động máy. Giữ nguyên tên thế giới, volume và thư mục khóa nếu dựng lại. Chờ menu báo sẵn sàng. Nếu báo API, kiểm tra IP, chứng thư và TCP. Nếu chưa sẵn sàng, kiểm tra DB, Dedicated, bản build và phục hồi giao dịch. Nếu đăng nhập được nhưng không vào vùng, kiểm tra UDP. Khi đổi IP hoặc cấp lại chứng thư LAN, phân phối lại cấu hình có dấu vân tay đúng. Không bỏ xác minh TLS.
 - Máy chủ Internet dùng `--host` với tên DNS chung của API và UDP, `--cert-dir` trỏ thư mục riêng chứa `leaf.pem` và `leaf.key` cho tên đó, `--bind` là IPv4 của listener. Dùng TLS được hệ điều hành tin cậy. Thay cấu hình công khai khi chuyển đích. Dữ liệu và tài khoản thuộc từng môi trường. Chưa nghiệm thu triển khai cloud.
 
+#### Demo với một máy Linux và một Mac M1 Pro
+
+Máy chủ Dedicated vẫn chạy Linux. Dùng bản Client ARM64 cho Apple Silicon. Máy build cần Mac Build Support (Mono) đúng phiên bản Editor. Lệnh `make unity-client-macos` kiểm tra kiến trúc tệp chạy trong bundle. Xem [thiết lập build macOS của Unity](https://docs.unity3d.com/6000.5/Documentation/Manual/macos-building.html).
+
+Sau khi build cả ba mục `unity-server`, `unity-client` và `unity-client-macos` từ cùng mã nguồn, người vận hành chạy lệnh sau trên Linux. Thay IP ví dụ bằng IP LAN thực tế của máy chủ. Nếu thế giới đã chạy, bỏ `--start`. Chọn đường dẫn tệp mới cho mỗi lần đóng gói.
+
+```bash
+python3 tools/online_world.py --name vankhe --bind 192.168.1.20 --build apps/game-unity/Builds --start \
+  --package artifacts/HuyenLo-linux.tar.gz --package-macos artifacts/HuyenLo-m1.tar.gz
+```
+
+Chỉ chuyển gói M1 cho người dùng Mac. Giải nén và giữ `HuyenLo.app` cùng `huyenlo-server.json` trong một thư mục. Mở ứng dụng bằng Finder. Trên macOS 15 trở lên, cho phép game truy cập mạng cục bộ khi được hỏi. Nếu kết nối lần đầu hết hạn trong lúc chờ cấp quyền, đăng nhập lại. [Apple giải thích về quyền mạng cục bộ](https://developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy).
+
+Bản demo nội bộ chưa qua công chứng của Apple. Chỉ mở bản đã đối chiếu nguồn và mã băm với người vận hành. Nếu macOS chặn, xem [hướng dẫn của Apple](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac). Không tắt bảo vệ hệ thống. Hai người đăng nhập tài khoản khác nhau, cùng vào Vân Khê Thôn. Chỉ mời đấu khi mỗi nhân vật có đủ tiền cược và chênh lệch tối đa 5 cấp. Không đưa khóa vận hành hay cơ sở dữ liệu vào thư mục game.
+
 #### Tùy chọn trong game Online
 
 Nhấn **Q** để xem bước đang làm. Chọn **Danh sách** để xem Q1–Q12, điều kiện mở, nơi nhận và trả, phần thưởng theo phái. Chọn một dòng chỉ mở thông tin. Dùng **Quay lại** để thao tác với nhiệm vụ đang theo dõi. Q9 tùy chọn có thể làm song song với tuyến chính. Hồ sơ cũ đã đến Q12 mà chưa có Q11 sẽ thấy Q11 ghi **Bỏ qua**. Khoản 320 Vàng của Q5 được ứng khi nhận, 80 Vàng được cộng khi trả.
 
-Nhấn **O** hoặc chọn bánh răng. Các tùy chọn được giữ khi đổi vùng và nối lại phiên, đặt lại khi đăng xuất. Có thể chỉnh tỷ lệ giao diện, âm lượng, bản đồ nhỏ, mũi tên nhiệm vụ và vòng nhặt đồ khi tự săn. Chọn **Phím tắt** để xem các phím trong bản đang chạy.
+Nhấn **F11** từ menu hoặc trong game để đổi giữa toàn màn hình và cửa sổ. Cũng có thể nhấn **O** hoặc chọn bánh răng, chọn chế độ hiển thị, dùng nút trừ và cộng để đổi độ phân giải. Ở chế độ cửa sổ có thể kéo cạnh để chỉnh kích thước. Game nhớ kích thước từng chế độ trong cùng lần mở ứng dụng, kể cả khi đổi tài khoản.
+
+Các tùy chọn nhân vật được giữ khi đổi vùng và nối lại phiên, đặt lại khi đăng xuất. Có thể chỉnh tỷ lệ giao diện, âm lượng, bản đồ nhỏ, mũi tên nhiệm vụ và vòng nhặt đồ khi tự săn. Chọn **Phím tắt** để xem các phím trong bản đang chạy.
 
 Tự dùng bình HP, MP và thức ăn mặc định **tắt**. Nếu bật, nhân vật chỉ dùng bình khi chỉ số thấp hơn ngưỡng đã chọn và dùng thức ăn khi hiệu lực cũ đã hết. Các món được trừ từ túi sau khi máy chủ chấp nhận. Không dùng đồ trong kho. Tự hồi tạm ngưng khi tỷ thí. Phím 6, 7 và R vẫn dùng đồ thủ công theo luật hiện có.
 
@@ -302,7 +321,7 @@ Khởi động Backend để áp dụng V005 trước khi bật Dedicated. Clien
 
 - **H** mở bảng chat của vùng hiện tại. **Enter** gửi tin hoặc mở ô nhập nếu chưa chọn thao tác chính. **Esc** đóng bảng. Chuyển vùng sẽ xóa các tin gần đây.
 - Ở Vân Khê Thôn, bấm tên người chơi hoặc **Tab** rồi chọn **Tỷ thí [V]**. Cũng có thể đến gần Hạo Vũ, mở **Q** rồi chọn đối thủ. Kiểm tra [mức cược và phí](../01-design/items-and-economy.md#pvp-online) trước khi nhận lời.
-- Trong đài, di chuyển khi đếm ngược. Khi bắt đầu giao đấu, di chuyển bằng mũi tên hoặc WASD, nhảy bằng Space. Dùng **3–5** để chọn chiêu đã học rồi giữ **E** để đánh. Phím **6/7** dùng bình HP/MP. Chọn **Về thôn** sau khi có kết quả. Người đã nhận Q9 và đủ điều kiện trả riêng ở Hạo Vũ.
+- Trong đài, hai người đứng đối xứng và quay mặt vào nhau. Trong 10 giây đếm ngược, cả hai đứng yên. Khi bắt đầu giao đấu, di chuyển bằng mũi tên hoặc WASD, nhảy bằng Space. Dùng **3–5** để chọn chiêu đã học rồi giữ **E** để đánh. Phím **6/7** dùng bình HP/MP. Chọn **Về thôn** sau khi có kết quả. Người đã nhận Q9 và đủ điều kiện trả riêng ở Hạo Vũ.
 - Cụm thử nghiệm cần database riêng. Dùng cùng biến môi trường và Client QA như ONL-07. Lệnh chat tạo ba nhân vật mới. Hai lượt PvP tạo dữ liệu cấp 17 qua API nội bộ và chạy bốn tiến trình mỗi lượt. Dùng thư mục log mới, dùng `--render-one` thay `--headless` để chụp giao diện trên một Client trong lượt PvP.
 
 ```bash

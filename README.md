@@ -34,7 +34,7 @@ make unity-client
 make demo
 ```
 
-Đóng Editor và build lần lượt. Dùng `make unity-client-windows` để xuất thêm bản Windows x64. Xem [cấu hình Online, bản QA và cách kiểm tra](docs/00-development/setup.md#unity-build).
+Đóng Editor và build lần lượt. Dùng `make unity-client-windows` để xuất bản Windows x64 hoặc `make unity-client-macos` cho bản demo Apple Silicon (M1 Pro). Xem [cấu hình Online, bản QA và cách kiểm tra](docs/00-development/setup.md#unity-build).
 
 ## Kiểm tra trước bàn giao
 
