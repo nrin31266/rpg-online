@@ -118,7 +118,7 @@ namespace HuyenLo.Probes
         public void ClearInput()
         {
             axis = 0;
-            pressed = released = held = heldFromStart = sinkHeld = false;
+            pressed = released = held = heldFromStart = sinkHeld = dropRequested = false;
             bufferedUntil = float.NegativeInfinity;
         }
 
@@ -136,6 +136,8 @@ namespace HuyenLo.Probes
         // Surface indices are local to the same exported map revision on both peers.
         Collider2D[] surfaces;
         Collider2D dropping;
+        bool replayFirstStep;
+        Collider2D restoredContact;
         float dropUntil;
         bool dropRequested;
         public void RequestDrop() => dropRequested = true;
@@ -144,7 +146,7 @@ namespace HuyenLo.Probes
         public struct MotorState
         {
             public Vector2 position, velocity;
-            public int facing, airJumps, support, sunk, ignored, dropping;
+            public int facing, airJumps, support, sunk, ignored, dropping, contact;
             public float coyoteAge, bufferRemaining, idle, dropRemaining;
             public bool grounded, water, submerged, jumping, heldFromStart;
         }
@@ -157,6 +159,9 @@ namespace HuyenLo.Probes
             water = OnWaterSurface, submerged = Submerged, jumping = jumpActive,
             airJumps = airJumpsUsed, heldFromStart = heldFromStart,
             coyoteAge = Mathf.Min(1f, clock - lastSupportTime), bufferRemaining = Mathf.Max(-1f, bufferedUntil - clock),
+            // Step reads support before simulation. A landing in Simulate changes
+            // the contact for the next tick without changing Grounded yet.
+            contact = Index(replayFirstStep ? restoredContact : GroundContact(Velocity.y)),
             support = Index(support), sunk = Index(sunkWaterZone), idle = waterIdleTime,
             ignored = ignoredWater.Count == 0 ? 0 : Index(ignoredWater[0]),
             dropping = Index(dropping), dropRemaining = Mathf.Max(0, dropUntil - clock)
@@ -180,6 +185,8 @@ namespace HuyenLo.Probes
             bufferedUntil = state.bufferRemaining;
             waterIdleTime = state.idle;
             support = Surface(state.support);
+            restoredContact = Surface(state.contact);
+            replayFirstStep = true;
             sunkWaterZone = Surface(state.sunk);
             dropping = Surface(state.dropping);
             dropUntil = state.dropRemaining;
@@ -199,13 +206,43 @@ namespace HuyenLo.Probes
             dropRequested = false;
         }
 
+        Collider2D GroundContact(float verticalSpeed)
+        {
+            if (verticalSpeed > .1f) return null;
+            Collider2D found = null;
+            int count = feet.GetContacts(contacts);
+            for (int i = 0; i < count; i++)
+            {
+                var other = contacts[i].collider == feet ? contacts[i].otherCollider : contacts[i].collider;
+                if (other == dropping || ignoredWater.Contains(other) || other.isTrigger) continue;
+                // One-way pass-through contacts can point up while the feet are still below the top.
+                if (contacts[i].normal.y > .5f &&
+                    contacts[i].point.y <= feet.bounds.min.y + .04f)
+                {
+                    // Solid support wins if two surfaces meet at the feet.
+                    if (found == null || !IsOneWay(other)) found = other;
+                }
+            }
+            return found;
+        }
+
         private void FixedUpdate() => Step(Time.fixedDeltaTime);
 
         // Same fixed-tick entry used by the isolated Physics2D regression fixture.
         public void Step(float deltaTime)
         {
+            // Keep network timers relative, like RestoreMotor. A long-running
+            // server clock can round the last 20 ms of a buffered jump away.
+            if (surfaces != null)
+            {
+                bufferedUntil -= clock;
+                lastSupportTime -= clock;
+                if (dropping) dropUntil -= clock;
+                clock = 0;
+            }
             clock += deltaTime;
-            if (dropping && (clock >= dropUntil || feet.bounds.max.y < dropping.bounds.min.y))
+            float tolerance = surfaces != null ? 1e-6f : 0f;
+            if (dropping && (clock + tolerance >= dropUntil || feet.bounds.max.y < dropping.bounds.min.y))
                 EndDrop();
             for (int i = ignoredWater.Count - 1; i >= 0; i--)
             {
@@ -227,23 +264,12 @@ namespace HuyenLo.Probes
             var velocity = body.linearVelocity;
             bool wasGrounded = Grounded;
             var previousSupport = support;
-            Grounded = false;
             OnWaterSurface = false;
-            support = null;
-            int count = feet.GetContacts(contacts);
-            for (int i = 0; i < count; i++)
-            {
-                var other = contacts[i].collider == feet ? contacts[i].otherCollider : contacts[i].collider;
-                if (other == dropping || ignoredWater.Contains(other) || other.isTrigger) continue;
-                // One-way pass-through contacts can point up while the feet are still below the top.
-                if (velocity.y <= .1f && contacts[i].normal.y > .5f &&
-                    contacts[i].point.y <= feet.bounds.min.y + .04f)
-                {
-                    Grounded = true;
-                    // Solid support wins if two surfaces meet at the feet.
-                    if (support == null || !IsOneWay(other)) support = other;
-                }
-            }
+            // Moving the body during reconciliation does not rewind Box2D's
+            // contact cache. Only the first replay step uses the snapshot.
+            support = replayFirstStep ? restoredContact : GroundContact(velocity.y);
+            replayFirstStep = false;
+            Grounded = support != null;
             // Retain water-surface trigger support or one-tick teleport contacts while within horizontal bounds.
             if (!Grounded && wasGrounded && previousSupport != null && !ignoredWater.Contains(previousSupport) &&
                 previousSupport != sunkWaterZone && velocity.y <= .1f &&
@@ -308,7 +334,7 @@ namespace HuyenLo.Probes
                 ? waterAbove.GetComponent<BambooProbeSurface>().RunSpeedMultiplier
                 : 1f;
             waterIdleTime = OnWaterSurface && Mathf.Abs(axis) < .01f ? waterIdleTime + deltaTime : 0f;
-            if (OnWaterSurface && !pressed && bufferedUntil < clock && (waterIdleTime >= waterSurfaceGrace || sinkHeld))
+            if (OnWaterSurface && !pressed && bufferedUntil + tolerance < clock && (waterIdleTime >= waterSurfaceGrace || sinkHeld))
             {
                 if (support.isTrigger)
                     sunkWaterZone = support;
@@ -328,7 +354,7 @@ namespace HuyenLo.Probes
             if (pressed && (!jumpActive || velocity.y <= 0f)) bufferedUntil = clock + jumpBufferTime;
             if (released || !held) heldFromStart = false;
 
-            bool started = bufferedUntil >= clock && clock - lastSupportTime <= coyoteTime;
+            bool started = bufferedUntil + tolerance >= clock && clock - lastSupportTime <= coyoteTime + tolerance;
             if (started)
             {
                 velocity.y = launchSpeed;
@@ -436,6 +462,8 @@ namespace HuyenLo.Probes
         public void ResetProbe(Vector2 position, bool resetCombat = true)
         {
             RestoreWater();
+            replayFirstStep = false;
+            restoredContact = null;
             ClearInput();
             transform.position = new Vector3(position.x, position.y, transform.position.z);
             body.position = position;
