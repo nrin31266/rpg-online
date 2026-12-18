@@ -23,7 +23,8 @@ Tài liệu liên quan: [Bản đồ tài liệu (docs/README.md)](../README.md)
 | ONL-07 | Đã merge vào `main` qua [PR #18](https://github.com/nrin31266/rpg-online/pull/18) | [Nhiệm vụ Online P0](../01-design/quests-and-narrative.md#online-p0), quyền nhận riêng, nhập phái, học chiêu, thuộc tính và checkpoint qua V004 |
 | ONL-08 | Đã merge vào `main` qua [PR #19](https://github.com/nrin31266/rpg-online/pull/19) | Chat theo vùng, hai đài riêng, tỷ thí 1v1, [giữ cược và trả thưởng qua V005](../02-technical/online-and-persistence.md#online-duels), trả Q9 riêng |
 | ONL-09 | Đã merge vào `main` qua [PR #20](https://github.com/nrin31266/rpg-online/pull/20) | [Nối lại phiên và kiệt sức](../02-technical/online-and-persistence.md#profile-authority), chống ghi trùng, kiểm tra hoàn cược và giảm lưu lượng |
-| ONL-10 | Đã kiểm tra năm chặng với bốn cửa sổ Linux theo nhóm, chờ review | [Build và Compose](../00-development/setup.md#demo-compose) · [Báo cáo](online-01-10-report.md) |
+| ONL-10 | Đã merge qua [PR #21](https://github.com/nrin31266/rpg-online/pull/21) | [Build và Compose](../00-development/setup.md#demo-compose) · [Báo cáo](online-01-10-report.md) |
+| ONL-11 | Đang kiểm tra trên Linux, chưa nghiệm thu hai máy LAN | [Máy chủ độc lập, đăng nhập và DEV](../00-development/setup.md#lan-world) · [Tiến trình](../01-design/quests-and-narrative.md#online-p0) |
 
 Bảng dưới mô tả mục tiêu từng gói. Tên gói tin, tần suất dự kiến và ví dụ API trong kế hoạch có thể khác bản chạy hiện tại. Xem [cách chạy và kiểm thử](../00-development/setup.md#unity-build) và [ranh giới runtime](../02-technical/gameplay-runtime.md#runtime). Kết quả loopback chưa xác nhận các gate LAN, tải và phục hồi.
 
