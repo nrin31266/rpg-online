@@ -328,7 +328,8 @@ namespace HuyenLo.Probes.Network
             foreach (var exit in p.zone.exits)
             {
                 bool gate = exit.destination == "mock_coancamdia";
-                string prerequisite = gate ? "Q10" : exit.quest;
+                bool legacy = gate && p.state.quests.Any(q => q.questId == "Q12" && q.state is 2 or 3 or 4);
+                string prerequisite = gate ? (legacy ? null : "Q11") : exit.quest;
                 if (exit.destination == ArenaMockZoneManager.LuanVoDaiZoneId || exit.id != intent.exitId || !WorldInteractableSession.InsideExit(p.motor.Position, exit.feet) ||
                     p.state.character.level < (gate ? 17 : exit.level) || (!string.IsNullOrEmpty(prerequisite) &&
                     p.state.quests?.Any(q => q.questId == prerequisite && q.state == (int)QuestState.Completed) != true)) continue;
