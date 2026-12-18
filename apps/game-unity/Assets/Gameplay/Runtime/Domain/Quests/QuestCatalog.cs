@@ -7,6 +7,15 @@ namespace HuyenLo.Gameplay.Domain
     /// </summary>
     public static class QuestCatalog
     {
+        public const int Q5AdvanceGold = 320;
+        public const int QuestJourneyPoints = 150;
+        public const int ChapterJourneyPoints = 300;
+
+        // Awarded only by the successful turn-in, independent of viewing the recap.
+        public static bool EndsChapter(string id) => id is "Q7" or "Q11" or "Q12";
+        public static int JourneyForTurnIn(string id) =>
+            QuestJourneyPoints + (EndsChapter(id) ? ChapterJourneyPoints : 0);
+
         public static readonly QuestDefinition[] All =
         {
             new QuestDefinition
