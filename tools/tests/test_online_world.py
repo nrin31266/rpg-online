@@ -3,6 +3,7 @@ import sys
 import tarfile
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from online_world import package_linux
@@ -37,6 +38,20 @@ class LinuxWorldPackageTests(unittest.TestCase):
             self.assertTrue(tar.getmember("HuyenLo/HuyenLo.x86_64").mode & 0o100)
         with self.assertRaises(FileExistsError):
             self.package()
+
+    def test_linux_launcher_is_executable_even_without_posix_metadata(self):
+        get_info = tarfile.TarFile.gettarinfo
+
+        def windows_info(archive, *args, **kwargs):
+            info = get_info(archive, *args, **kwargs)
+            info.mode = 0o666
+            return info
+
+        with patch.object(tarfile.TarFile, "gettarinfo", windows_info):
+            self.package()
+        with tarfile.open(self.archive) as tar:
+            self.assertEqual(tar.getmember("HuyenLo/HuyenLo.x86_64").mode, 0o755)
+            self.assertEqual([p.name for p in tar if p.mode & 0o111], ["HuyenLo/HuyenLo.x86_64"])
 
     def test_rejects_qa_and_private_data(self):
         self.assembly.write_bytes("HL_CONTROLS".encode("utf-16le"))

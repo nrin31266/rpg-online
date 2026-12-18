@@ -41,6 +41,13 @@ def package_linux(build, config, output):
             p.name in {"gm.json", "observer.json", "secrets.json", "huyenlo-server.json"} for p in files):
         raise ValueError("Unexpected private file or link in Client. Use a clean release build.")
     output.parent.mkdir(parents=True, exist_ok=True)
+
+    def linux_mode(info):
+        # Windows hosts do not supply POSIX execute bits for the Linux player.
+        if info.name == "HuyenLo/HuyenLo.x86_64":
+            info.mode = 0o755
+        return info
+
     with tempfile.NamedTemporaryFile(dir=output.parent) as temp:
         with tarfile.open(fileobj=temp, mode="w:gz", compresslevel=2) as archive:
             for path in files:
@@ -48,7 +55,7 @@ def package_linux(build, config, output):
                     continue
                 if not path.is_file():
                     raise ValueError(f"Missing runtime file {path.name}")
-                archive.add(path, "HuyenLo/" + str(path.relative_to(client)), recursive=False)
+                archive.add(path, "HuyenLo/" + path.relative_to(client).as_posix(), recursive=False, filter=linux_mode)
             archive.add(config, "HuyenLo/huyenlo-server.json", recursive=False)
         temp.flush()
         os.link(temp.name, output)  # Never overwrite a previous release.
