@@ -241,6 +241,12 @@ Theo gợi ý `HT4_GuardRoute`, hạ **10 Cổ Ấn Đao Vệ Lv 20** đúng Mob
 
 <a id="online-p0"></a>
 
+### ONL-11 · Tiến trình nhân vật chơi bình thường
+
+Nhân vật mới vào Vân Khê Thôn ở cấp 1 với 0 Vàng, tay không và túi trống. Dùng mức thưởng và vật tư trong tuyến Q1–Q12 ở trên. Q3 cấp kiếm tập nếu thiếu. Q4 thu 5 Nấm Sương rồi nhận Hắc Giáp và 50 Vàng. Q5 ứng 320 Vàng một lần khi nhận, thưởng 80 khi trả. Q4 và Q7 bù phần thiếu cho bước hướng dẫn theo luật Offline. Hỗ trợ GM thuộc [thế giới demo riêng](../00-development/setup.md#lan-world).
+
+Bản thử ONL-11 dùng trạng thái nhiệm vụ phiên bản 2 cho lần nhận mới. Q8 cần 5 dấu, Q10 chia làm hai nhóm 3 vật chứng. Q11 theo tuyến Offline hiện có, rèn 3 mảnh từ 6 nguyên liệu tại Bách Luyện và đặt ấn ở 3 vùng theo thứ tự tùy chọn. Bộ phái III chuyển sang lúc trả Q11. Giữ tài sản cũ và điều kiện cũ cho Q4, Q8, Q10 đã nhận từ bản P0. Nhân vật đã nhận hoặc hoàn tất Q12 trước đó tiếp tục được chơi, không nhận lại bộ III qua Q11. Bảng P0 bên dưới ghi lại tuyến cũ.
+
 ### Tuyến Online P0 đã duyệt ngày 15/12/2026
 
 Áp dụng cho Online từ ONL-07. Giữ tuyến demo Offline ở trên.
