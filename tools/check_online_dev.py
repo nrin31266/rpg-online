@@ -40,6 +40,8 @@ async def check(args):
         await b.expect("LEAVE ")
         a.send("dev:cycle")
         await a.expect("WORLD_ENTER mock_suonghoa")
+        # The Dedicated cooldown starts on the previous request, before scene admission.
+        await asyncio.sleep(1.25)
         a.send("dev:mock_vankhe")
         await a.expect("WORLD_ENTER mock_vankhe")
         await b.expect(f"JOIN id={a.cid} .*map=mock_vankhe count=1")
