@@ -8,6 +8,9 @@ services:
   dedicated:
     image: hl-server:${GAME_REV:?}
   postgres:
+    # Only SSH clients and processes on the VM can use the host port.
+    ports: !override
+      - "127.0.0.1:5432:5432"
     logging:
       options:
         max-size: 10m

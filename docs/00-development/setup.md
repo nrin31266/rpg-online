@@ -35,7 +35,7 @@ Mở Unity Hub → Add project from disk → chọn `apps/game-unity`. Nếu đ�
 
 ## Chạy Start Menu Online và Offline
 
-1. Để thử Online trên máy phát triển, chạy `make up` từ thư mục gốc với Docker Compose. PostgreSQL mặc định dùng `127.0.0.1:5433` từ máy phát triển và `postgres:5432` trong mạng Docker. Kiểm tra `http://127.0.0.1:5080/health` trả về `database` bằng `ok`.
+1. Để thử Online trên máy phát triển, chạy `make up` từ thư mục gốc với Docker Compose. PostgreSQL mặc định dùng `127.0.0.1:5433` từ máy phát triển và `postgres:5432` trong mạng Docker. Trên VM Azure, xem [kết nối DBeaver qua SSH](deploy-and-release.md#dbeaver-ssh). Kiểm tra `http://127.0.0.1:5080/health` trả về `database` bằng `ok`.
 2. Mở `Assets/Gameplay/Scenes/CombatArena.unity` và bấm **Play**. Chọn **Đổi sang Online** nếu lần trước đã dùng Offline. Đăng ký hoặc đăng nhập, tạo nhân vật và chọn một trong ba kiểu tóc. Dùng **Trước**, **Sau** hoặc phím trái/phải để chuyển nhân vật. Kiểu tóc được giữ theo từng nhân vật.
 3. Bấm **Vào game** tại màn chọn để xin vé 60 giây. Khi chưa có máy chủ trò chơi xác nhận, menu giữ nguyên màn chọn. Để chơi cục bộ, chọn **Đổi sang Offline**. Dùng `-offline` hoặc `--offline` để ép chạy Offline, `--online` để ép chạy Online.
 

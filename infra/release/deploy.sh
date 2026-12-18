@@ -56,6 +56,10 @@ if [[ ${2:-} = rollback ]]; then
     exit
 fi
 test ! -e images.env
+if [[ -z $previous && $2 = 0 && $3 = 0 ]]; then
+    echo "Compose-only deployment requires an existing release. Run all first." >&2
+    exit 1
+fi
 api=$rev
 game=$rev
 builds=()
@@ -72,7 +76,23 @@ else
     game=$(sed -n 's/^GAME_REV=//p' "$previous/images.env")
 fi
 printf 'API_REV=%s\nGAME_REV=%s\nHUYENLO_BUILD_DIR=%s/releases/%s\n' "$api" "$game" "$root" "$game" >images.env
-compose "$release" config -q
+compose "$release" config --format json | python3 -c '
+import json, sys
+ports = json.load(sys.stdin)["services"]["postgres"].get("ports", [])
+if [(p.get("host_ip"), str(p.get("published")), p.get("target"), p.get("protocol")) for p in ports] != [
+    ("127.0.0.1", "5432", 5432, "tcp")
+]:
+    sys.exit("Expected PostgreSQL only on 127.0.0.1:5432/tcp")
+'
+# Refuse a conflicting listener before Compose attempts to recreate PostgreSQL.
+binding=$(compose "$release" port postgres 5432 2>/dev/null || true)
+if [[ $binding != "127.0.0.1:5432" ]]; then
+    listeners=$(ss -H -lnt 'sport = :5432')
+    if [[ -n $listeners ]]; then
+        echo "TCP 5432 is already in use on the VM." >&2
+        exit 1
+    fi
+fi
 if (( ${#builds[@]} )); then compose "$release" build "${builds[@]}"; fi
 if [[ -n $previous ]]; then
     backup=$root/backups/$rev.dump
@@ -80,7 +100,8 @@ if [[ -n $previous ]]; then
     compose "$previous" exec -T postgres pg_restore -l <"$backup.tmp" >/dev/null
     mv "$backup.tmp" "$backup"
 fi
-if compose "$release" up -d --no-build --wait --wait-timeout 150 && ready; then
+if compose "$release" up -d --no-build --wait --wait-timeout 150 &&
+    [[ $(compose "$release" port postgres 5432) = "127.0.0.1:5432" ]] && ready; then
     ln -sfn "$release" "$root/current"
 else
     echo "Deployment unhealthy. Keeping database and restoring previous services." >&2

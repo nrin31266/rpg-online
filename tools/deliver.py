@@ -16,7 +16,7 @@ from online_world import package_linux, package_windows, package_macos, ROOT
 CLIENTS = {"linux": ("client", "Linux-x64.tar.gz", package_linux),
            "windows": ("client-windows", "Windows-x64.zip", package_windows),
            "macos": ("client-macos", "macOS-arm64.tar.gz", package_macos)}
-TARGETS = ("auto", "all", "backend", "server", "clients", *CLIENTS)
+TARGETS = ("auto", "all", "backend", "server", "compose", "clients", *CLIENTS)
 REPO = "nrin31266/rpg-online"
 
 
@@ -25,14 +25,16 @@ def changes(paths):
     for path in paths:
         if path.startswith("apps/backend/HuyenLo.Backend/") or path in ("apps/backend/Dockerfile", "apps/backend/.dockerignore"):
             result.add("backend")
-        if path.startswith(("infra/docker/", "infra/release/")):
+        if path in ("infra/release/images.yml", "infra/release/deploy.sh"):
+            result.add("compose")
+        elif path.startswith(("infra/docker/", "infra/release/")):
             result.update(("backend", "server"))
         if path.startswith("apps/game-unity/") and "/Tests/" not in path:
             if "/Runtime/Network/Server/" not in path:
                 result.update(CLIENTS)
             if "/Runtime/Network/Client/" not in path and "/Runtime/UI/" not in path:
                 result.add("server")
-        if path in ("tools/online_world.py", "tools/build_unity.py", "tools/deliver.py"):
+        if path in ("tools/online_world.py", "tools/build_unity.py"):
             result.update(CLIENTS)
             if path.endswith("build_unity.py"):
                 result.add("server")
@@ -137,7 +139,7 @@ def main():
     if os.getenv("HL_REQUIRE_MAIN") and output("gh", "api", f"repos/{REPO}/commits/main", "--jq", ".sha") != sha:
         sys.exit("Newer main revision available")
     rev = f"{sha}-{int(time.time())}"
-    if targets.intersection({"server", "backend"}):
+    if targets.intersection({"server", "backend", "compose"}):
         deploy(rev, targets, folder)
     if targets.intersection(CLIENTS):
         assets = package(folder, targets, ROOT / "artifacts" / rev)
