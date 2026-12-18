@@ -9,7 +9,7 @@ import time
 from check_online_chat import line
 from check_online_economy import ARMOR, HP, STONE
 from check_online_load import FARM
-from check_online_pvp import ARENA, accept, active, cast, home, invite, mark
+from check_online_pvp import accept, active, approach, cast, home, invite, mark
 from check_online_quest_saves import seed
 from check_online_quests import LOCAL, SCHOOL, VILLAGE, Traveler, api, close_players, parser_for_quests
 from check_online_recovery import prepare_drop, rebindable
@@ -199,8 +199,8 @@ async def duel(team, pause):
     await invite(a, b)
     await accept(a, b)
     mark(*team)
-    await a.walk(ARENA, 9.5, jump=False)
     await active(a, b)
+    await approach(a)
     for i in range(60):
         await cast(a, 1, i)
         await asyncio.sleep(.77)

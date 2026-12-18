@@ -12,7 +12,7 @@ from check_online_chat import capture
 from check_online_economy import HP, internal
 from check_online_load import FARM, meter
 from check_online_players import Player
-from check_online_pvp import accept, active, cast, home, invite, mark
+from check_online_pvp import accept, active, approach, cast, home, invite, mark
 from check_online_quest_saves import seed
 from check_online_quests import LOCAL, VILLAGE, Traveler, api, close_players, parser_for_quests
 
@@ -276,8 +276,8 @@ async def lost_replies(args):
         await invite(a, b)
         await accept(a, b)
         mark(a, b)
-        await a.walk("mock_luanvodai", 9.5, jump=False)
         await active(a, b)
+        await approach(a)
         for i in range(60):
             await cast(a, 1, i)
             await asyncio.sleep(.77)
