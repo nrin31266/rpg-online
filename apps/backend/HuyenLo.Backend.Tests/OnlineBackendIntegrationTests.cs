@@ -168,7 +168,21 @@ public sealed class OnlineBackendIntegrationTests : IClassFixture<WebApplication
         Assert.Equal(actor.Character.Gold, saved.Character.Gold);
     }
 
-    private async Task<(AuthResponse Auth, CharacterSummaryDto Character)> RegisterAndCreateCharacterAsync(string prefix, int headIndex = 1)
+    [Fact]
+    public async Task NewCharacterHasNoGoldOrInventoryUntilGameplayRewards()
+    {
+        var (auth, ch) = await RegisterAndCreateCharacterAsync("new", legacyFixture: false);
+        Assert.Equal(0, ch.Gold);
+        var state = await ClaimOnlineSessionAsync(auth.AccessToken, ch.CharacterId);
+        Assert.Equal(0, state.Character.Gold);
+        Assert.Equal(1, state.Character.Level);
+        Assert.Empty(state.Items);
+        Assert.Empty(state.Quests);
+        Assert.Equal("mock_vankhe", state.Checkpoint.MapId);
+    }
+
+    private async Task<(AuthResponse Auth, CharacterSummaryDto Character)> RegisterAndCreateCharacterAsync(
+        string prefix, int headIndex = 1, bool legacyFixture = true)
     {
         string user = UniqueUser(prefix);
         var regResp = await client.PostAsJsonAsync("/api/v1/auth/register", new AuthRequest(user, "pass1234"));
@@ -185,7 +199,20 @@ public sealed class OnlineBackendIntegrationTests : IClassFixture<WebApplication
         Assert.Equal(HttpStatusCode.Created, charResp.StatusCode);
         var created = await charResp.Content.ReadFromJsonAsync<CharacterSummaryDto>();
         Assert.NotNull(created);
-        return (auth, created!);
+        Assert.Equal(0, created.Gold);
+        if (!legacyFixture) return (auth, created);
+        // Regressions exercise existing ONL-01..10 balances, gear, potions and escrow.
+        // These rows live in the disposable test database only.
+        await using var db = await services.GetRequiredService<NpgsqlDataSource>().OpenConnectionAsync();
+        await db.ExecuteAsync("""
+            UPDATE characters SET gold=15000 WHERE id=@CharacterId;
+            INSERT INTO item_instances(character_id,location,slot,template_id,quantity,binding,rarity,enhancement)
+            VALUES (@CharacterId,2,0,'wpn_khuyet_nhan_kiem',1,1,0,0),
+                   (@CharacterId,0,0,'pot_hp_1',5,0,0,0),
+                   (@CharacterId,0,1,'pot_mp_1',5,0,0,0),
+                   (@CharacterId,0,2,'food_1_mach_huong_binh',5,0,0,0);
+            """, new { created.CharacterId });
+        return (auth, created with { Gold = 15000 });
     }
 
     private async Task<CharacterAggregateDto> ClaimOnlineSessionAsync(string accessToken, long charId, string serverId = "srv-test-1")

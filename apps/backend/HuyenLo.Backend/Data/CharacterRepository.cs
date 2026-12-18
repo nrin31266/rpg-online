@@ -16,7 +16,7 @@ public static class CharacterRepository
         long characterId = await conn.QuerySingleAsync<long>(
             """
             INSERT INTO characters(account_id, name, level, exp, class_id, head_index, outfit_id, gold, journey, revision)
-            VALUES(@accountId, @name, 1, 0, 0, @headIndex, 0, 15000, 0, 1)
+            VALUES(@accountId, @name, 1, 0, 0, @headIndex, 0, 0, 0, 1)
             RETURNING id;
             """,
             new { accountId, name, headIndex }, tx);
@@ -36,19 +36,8 @@ public static class CharacterRepository
             """,
             new { characterId }, tx);
 
-        // Starter novice weapon equipped + consumables in bag so online login matches offline starter kit.
-        await conn.ExecuteAsync(
-            """
-            INSERT INTO item_instances(character_id, location, slot, template_id, rarity, enhancement, quantity, binding)
-            VALUES
-              (@characterId, 2, 0, 'wpn_khuyet_nhan_kiem', 0, 0, 1, 1),
-              (@characterId, 0, 0, 'pot_hp_1', 0, 0, 5, 0),
-              (@characterId, 0, 1, 'pot_mp_1', 0, 0, 5, 0),
-              (@characterId, 0, 2, 'food_1_mach_huong_binh', 0, 0, 5, 0);
-            """,
-            new { characterId }, tx);
-
-        return new CharacterSummaryDto(characterId, name, 1, 0, headIndex, 0, 15000, "mock_vankhe");
+        // Progression starts empty. Q1/Q2 grant the first gold and Q3 supplies the sword.
+        return new CharacterSummaryDto(characterId, name, 1, 0, headIndex, 0, 0, "mock_vankhe");
     }
 
     public static async Task<IReadOnlyList<CharacterSummaryDto>> ListSummariesByAccountAsync(
