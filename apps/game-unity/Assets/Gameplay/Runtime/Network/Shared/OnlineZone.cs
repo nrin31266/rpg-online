@@ -53,6 +53,27 @@ namespace HuyenLo.Probes.Network
         public PhysicsScene2D World => gameObject.scene.GetPhysicsScene2D();
         readonly RaycastHit2D[] hits = new RaycastHit2D[64];
 
+        Transform seal;
+        internal bool TrySeal(out int slot, out Vector2 position)
+        {
+            position = default;
+            slot = id switch {
+                ArenaMockZoneManager.TrucAnhLamZoneId => 0,
+                ArenaMockZoneManager.BachVanNhaiZoneId => 1,
+                ArenaMockZoneManager.XichNhamCocZoneId => 2,
+                _ => -1
+            };
+            if (slot < 0) return false;
+            if (!seal)
+            {
+                string name = "QuestProp_SealPlacement_" + (slot + 1);
+                seal = GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == name);
+            }
+            if (!seal) return false;
+            position = seal.position;
+            return true;
+        }
+
         Transform rack;
         internal bool TryRack(out Vector2 position)
         {

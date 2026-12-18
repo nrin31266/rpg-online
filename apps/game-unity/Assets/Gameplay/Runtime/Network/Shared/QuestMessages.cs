@@ -1,8 +1,9 @@
 using FishNet.Broadcast;
+using HuyenLo.Gameplay.Domain;
 
 namespace HuyenLo.Probes.Network
 {
-    public enum QuestOp : byte { Accept, Talk, Rack, Choose, TurnIn, Allocate, Learn, Recover }
+    public enum QuestOp : byte { Accept, Talk, Rack, Choose, TurnIn, Allocate, Learn, Recover, PlaceSeal }
 
     public struct QuestIntent : IBroadcast
     {
