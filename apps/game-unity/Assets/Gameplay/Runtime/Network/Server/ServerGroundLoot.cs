@@ -86,7 +86,7 @@ namespace HuyenLo.Probes.Network
             NetworkManager.ServerManager.Broadcast(p.connection, new GroundItem {
                 epoch = p.epoch, id = pile.row.itemInstanceId, removed = remove, picker = picker, quantity = d.quantity,
                 position = d.position, templateId = d.templateId, rarity = d.rarity,
-                expires = pile.row.expiresAt, unlock = pile.Unlock(p.Id)
+                expires = pile.row.expiresAt, unlock = pile.Unlock(p.Id), owned = pile.row.owner == p.Id
             });
         }
 

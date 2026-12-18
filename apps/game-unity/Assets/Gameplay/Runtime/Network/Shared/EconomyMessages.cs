@@ -7,7 +7,7 @@ namespace HuyenLo.Probes.Network
 {
     public enum EconomyOp : byte
     {
-        Buy, Sell, Equip, Unequip, Enhance, Transfer, Deposit, Withdraw, Split, Sort, Discard
+        Buy, Sell, Equip, Unequip, Enhance, Transfer, Deposit, Withdraw, Split, Sort, Discard, Rest
     }
 
     // Sequence numbers are scoped to the connection. Prices, rolls, final
@@ -51,6 +51,9 @@ namespace HuyenLo.Probes.Network
         };
     }
 
+    // Emitted once with the accepted potion. State refreshes and re-entry carry None.
+    public enum PotionCue : byte { None, Hp, Mp }
+
     public struct InventoryState : IBroadcast
     {
         public int epoch;
@@ -58,6 +61,7 @@ namespace HuyenLo.Probes.Network
         public long revision, gold;
         public uint request;
         public bool pending;
+        public PotionCue potion;
         public string message, food;
         public float hpCooldown, mpCooldown, foodRemaining;
         public InventoryEntry[] items;
@@ -69,7 +73,7 @@ namespace HuyenLo.Probes.Network
         public string id, templateId;
         public Vector2 position;
         public uint picker;
-        public bool removed;
+        public bool removed, owned;
         public long unlock, expires;
     }
 
