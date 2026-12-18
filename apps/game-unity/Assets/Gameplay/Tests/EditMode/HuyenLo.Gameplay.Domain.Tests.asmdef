@@ -3,7 +3,8 @@
   "rootNamespace": "HuyenLo.Gameplay.Domain.Tests",
   "references": [
     "HuyenLo.Gameplay.Domain",
-    "HuyenLo.Gameplay"
+    "HuyenLo.Gameplay",
+    "HuyenLo.Gameplay.Network"
   ],
   "includePlatforms": [
     "Editor"
