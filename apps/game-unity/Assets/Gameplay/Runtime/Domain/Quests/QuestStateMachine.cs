@@ -28,13 +28,13 @@ namespace HuyenLo.Gameplay.Domain
         public bool MpPotionTutorialCompleted { get; private set; }
         public int Q11PlacedSealsMask { get; private set; }
 
-        readonly bool onlineP0;
+        readonly bool online;
 
         public QuestStateMachine() : this(false) { }
 
-        public QuestStateMachine(bool onlineP0)
+        public QuestStateMachine(bool online)
         {
-            this.onlineP0 = onlineP0;
+            this.online = online;
             for (int i = 0; i < QuestCatalog.All.Length; i++)
             {
                 states[QuestCatalog.All[i].id] = new RuntimeProgress
@@ -47,12 +47,13 @@ namespace HuyenLo.Gameplay.Domain
         }
 
         // Rebuild the state used for availability and turn-in from committed rows only.
-        public void RestoreOnline(string id, QuestState state, int group, int count)
+        public void RestoreOnline(string id, QuestState state, int group, int count, int seals = 0)
         {
-            if (!onlineP0 || !states.TryGetValue(id, out var entry)) throw new ArgumentException(nameof(id));
+            if (!online || !states.TryGetValue(id, out var entry)) throw new ArgumentException(nameof(id));
             entry.state = state;
             entry.stepIndex = group;
             entry.stepProgress = count;
+            if (id == "Q11") Q11PlacedSealsMask = seals & 7;
             if (id == "Q9") Q9OptionalStarted = true;
         }
 
@@ -580,8 +581,8 @@ namespace HuyenLo.Gameplay.Domain
 
         private bool ArePrerequisitesMet(QuestDefinition def)
         {
-            if (onlineP0 && def.id == "Q11") return false;
-            if (onlineP0 && def.id == "Q12") return IsQuestCompleted("Q10");
+            // A pre-ONL-11 journal may have Q12 and its tier III kit without a Q11 row.
+            if (online && def.id == "Q11" && (IsQuestActive("Q12") || IsQuestCompleted("Q12"))) return false;
             if (def.prerequisiteQuestIds == null)
                 return true;
 

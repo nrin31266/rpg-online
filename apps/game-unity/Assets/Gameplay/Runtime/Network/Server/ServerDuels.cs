@@ -24,7 +24,7 @@ namespace HuyenLo.Probes.Network
             // Live clients send continuous motor frames, including when idle. Transport timeouts
             // alone can report one simultaneous link loss on two different ticks.
             public bool BothSilent(float now) => now - a.lastInput > 2 && now - b.lastInput > 2;
-            public bool Movable => phase is DuelPhase.Prepare or DuelPhase.Active;
+            public bool CanRegenerate => phase is DuelPhase.Prepare or DuelPhase.Active;
             public DuelPhase phase;
             public float end, nextView, nextPulse;
             public bool npc, pulsing;
@@ -110,6 +110,11 @@ namespace HuyenLo.Probes.Network
                 var c = p.state.character;
                 c.gold = row.gold;
                 c.revision = row.revision;
+                if (r.winnerCharacterId == p.Id && row.journey > c.journey)
+                {
+                    p.journey.wins++;
+                    p.journey.points += row.journey - c.journey;
+                }
                 c.journey = row.journey;
                 p.seq = p.state.checkpoint.checkpointSeq = row.checkpointSeq;
                 if (row.q9Ready) p.state.quests.Single(q => q.questId == "Q9").state = 3;

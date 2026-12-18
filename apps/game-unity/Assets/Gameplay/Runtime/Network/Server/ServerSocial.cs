@@ -100,8 +100,7 @@ namespace HuyenLo.Probes.Network
 
             offer.arena = host.Maps.Values.FirstOrDefault(z => z.id == LuanVoDaiZoneId &&
                 duels.All(other => other.arena != z));
-            if (!offer.arena || !offer.arena.Ground(offer.arena.safe, out offer.left) ||
-                !offer.arena.Ground(offer.arena.entry, out offer.right) || (offer.left - offer.right).sqrMagnitude < 1)
+            if (!offer.arena || !offer.arena.TryDuelSpawns(out offer.left, out offer.right))
             { CancelInvite(p, "Đài đang bận, hãy thử lại sau"); return; }
             foreach (var actor in offer.Pair)
             {

@@ -3,6 +3,8 @@ using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using HuyenLo.Backend.Contracts;
+using HuyenLo.Backend.Endpoints;
+using Microsoft.Extensions.Configuration;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Xunit;
 using Dapper;
@@ -168,7 +170,21 @@ public sealed class OnlineBackendIntegrationTests : IClassFixture<WebApplication
         Assert.Equal(actor.Character.Gold, saved.Character.Gold);
     }
 
-    private async Task<(AuthResponse Auth, CharacterSummaryDto Character)> RegisterAndCreateCharacterAsync(string prefix, int headIndex = 1)
+    [Fact]
+    public async Task NewCharacterHasNoGoldOrInventoryUntilGameplayRewards()
+    {
+        var (auth, ch) = await RegisterAndCreateCharacterAsync("new", legacyFixture: false);
+        Assert.Equal(0, ch.Gold);
+        var state = await ClaimOnlineSessionAsync(auth.AccessToken, ch.CharacterId);
+        Assert.Equal(0, state.Character.Gold);
+        Assert.Equal(1, state.Character.Level);
+        Assert.Empty(state.Items);
+        Assert.Empty(state.Quests);
+        Assert.Equal("mock_vankhe", state.Checkpoint.MapId);
+    }
+
+    private async Task<(AuthResponse Auth, CharacterSummaryDto Character)> RegisterAndCreateCharacterAsync(
+        string prefix, int headIndex = 1, bool legacyFixture = true)
     {
         string user = UniqueUser(prefix);
         var regResp = await client.PostAsJsonAsync("/api/v1/auth/register", new AuthRequest(user, "pass1234"));
@@ -185,7 +201,20 @@ public sealed class OnlineBackendIntegrationTests : IClassFixture<WebApplication
         Assert.Equal(HttpStatusCode.Created, charResp.StatusCode);
         var created = await charResp.Content.ReadFromJsonAsync<CharacterSummaryDto>();
         Assert.NotNull(created);
-        return (auth, created!);
+        Assert.Equal(0, created.Gold);
+        if (!legacyFixture) return (auth, created);
+        // Regressions exercise existing ONL-01..10 balances, gear, potions and escrow.
+        // These rows live in the disposable test database only.
+        await using var db = await services.GetRequiredService<NpgsqlDataSource>().OpenConnectionAsync();
+        await db.ExecuteAsync("""
+            UPDATE characters SET gold=15000 WHERE id=@CharacterId;
+            INSERT INTO item_instances(character_id,location,slot,template_id,quantity,binding,rarity,enhancement)
+            VALUES (@CharacterId,2,0,'wpn_khuyet_nhan_kiem',1,1,0,0),
+                   (@CharacterId,0,0,'pot_hp_1',5,0,0,0),
+                   (@CharacterId,0,1,'pot_mp_1',5,0,0,0),
+                   (@CharacterId,0,2,'food_1_mach_huong_binh',5,0,0,0);
+            """, new { created.CharacterId });
+        return (auth, created with { Gold = 15000 });
     }
 
     private async Task<CharacterAggregateDto> ClaimOnlineSessionAsync(string accessToken, long charId, string serverId = "srv-test-1")
@@ -242,6 +271,43 @@ public sealed class OnlineBackendIntegrationTests : IClassFixture<WebApplication
             Assert.Equal(5, after.Character.Journey);
         }
         Assert.Equal(HttpStatusCode.OK, await Send(batch));
+    }
+
+    [Fact]
+    public async Task OrdinaryBackendDoesNotMountOperatorActions()
+    {
+        Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync("/ops/world")).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync($"/ops/reports/{Guid.NewGuid():N}")).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await client.PostAsJsonAsync("/ops/support", new { })).StatusCode);
+        foreach (var route in new[] { "poll", "refuse" })
+            Assert.Equal(HttpStatusCode.NotFound,
+                (await client.SendAsync(InternalPost("/internal/v1/demo/" + route, new { }))).StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await client.PostAsJsonAsync("/internal/v1/world/incident",
+            new { id = Guid.NewGuid().ToString("N"), characterId = 1, map = "mock_vankhe" })).StatusCode);
+    }
+
+    [Fact]
+    public async Task MotionReportsStayBoundedAndRequireExplicitDemoLookup()
+    {
+        string marker = Guid.NewGuid().ToString("N");
+        var incident = new WorldIncident(marker, 1, 3, "mock_vankhe", 500, 478, 2, new MotionSample[100]);
+        const string path = "/internal/v1/world/incident";
+        using var oversized = InternalPost(path, incident with { Trace = new MotionSample[101] });
+        Assert.Equal(HttpStatusCode.BadRequest, (await client.SendAsync(oversized)).StatusCode);
+        using var valid = InternalPost(path, incident);
+        (await client.SendAsync(valid)).EnsureSuccessStatusCode();
+        Assert.Empty(services.GetRequiredService<WorldReadiness>().Recent(null, marker));
+
+        var config = new ConfigurationManager { ["HuyenLo:DemoEnabled"] = "true" };
+        var demo = new WorldReadiness(config);
+        for (int i = 0; i < 99; i++) demo.Record(incident with { Id = Guid.NewGuid().ToString("N") });
+        demo.Record(incident);
+        demo.Record(incident with { CharacterId = 2 });
+        Assert.Equal(100, demo.Recent(null).Length);
+        Assert.All(demo.Recent(null), summary => Assert.Null(summary.Trace));
+        Assert.Equal(new long[] { 2, 1 }, demo.Recent(null, marker).Select(r => r.CharacterId));
+        Assert.Equal(100, Assert.Single(demo.Recent(1, marker.ToUpperInvariant())).Trace!.Length);
+        Assert.Empty(demo.Recent(3, marker));
     }
 
     [Fact]

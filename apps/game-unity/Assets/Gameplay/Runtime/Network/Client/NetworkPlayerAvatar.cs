@@ -14,6 +14,9 @@ namespace HuyenLo.Probes.Network
         internal Vector3 Position => rig.transform.position;
         internal int Hp { get; private set; }
         internal uint Latest => frames[(first + count - 1) % frames.Length].tick;
+#if HUYENLO_SMOKE
+        internal int Facing => frames[first].facing;
+#endif
 
         internal NetworkPlayerAvatar(OnlineZone zone, PlayerPresence join)
         {
@@ -32,14 +35,18 @@ namespace HuyenLo.Probes.Network
             rig.Configure(zone.avatar.Appearances, zone.skills, mat, player.outfit, player.head, player.bow, player.armed);
         }
 
-        internal void Append(NetworkPlayerSnapshot sample)
+        internal bool Append(NetworkPlayerSnapshot sample)
         {
-            if (count > 0 && sample.tick <= Latest) return;
+            if (count > 0 && sample.tick <= Latest) return false;
+            bool placed = count > 0 && frames[(first + count - 1) % frames.Length].huntSequence != sample.huntSequence;
+            // A hunt changes lanes instantly. Never interpolate through the terrain between them.
+            if (placed) count = 0;
             if (count == frames.Length) Pop();
             if (count == 0 || sample.tick - Latest > 15) renderTick = sample.tick - 5f;
             frames[(first + count++) % frames.Length] = sample;
             if (sample.hp <= 0 && Hp > 0) deathAt = Time.unscaledTime;
             Hp = sample.hp;
+            return placed;
         }
 
         void Pop()

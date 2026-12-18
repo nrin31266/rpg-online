@@ -1033,12 +1033,8 @@ namespace HuyenLo.Probes.Economy
         public void RecordQuestJourney(string questId)
         {
             JourneyQuestsCompleted++;
-            JourneyPoints += 150;
-            if (questId == "Q7" || questId == "Q11" || questId == "Q12")
-            {
-                JourneyChaptersCompleted++;
-                JourneyPoints += 300;
-            }
+            JourneyPoints += QuestCatalog.JourneyForTurnIn(questId);
+            if (QuestCatalog.EndsChapter(questId)) JourneyChaptersCompleted++;
             NotifyChanged();
         }
 

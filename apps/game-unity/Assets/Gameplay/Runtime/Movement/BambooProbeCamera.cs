@@ -40,16 +40,22 @@ namespace HuyenLo.Probes
         private float baseOffsetY;
         private float dropLookAhead;
 
+        const float GameplayScreenY = .12f;
+        static float GameplayOffsetY(bool descent) => descent ? 1.25f : 1.9f;
+
+        public static float GameplayFraming(float halfHeight, bool descent) =>
+            GameplayOffsetY(descent) + 2f * halfHeight * GameplayScreenY;
+
         public void FrameZone(bool gameplay, bool verticalDescent)
         {
             // Cinemachine screen Y is positive DOWN. A negative value cancelled
             // most of the upward world offset and left the feet near mid-screen.
             if (composer == null) InitializeComposer();
             var composition = composer.Composition;
-            composition.ScreenPosition.y = gameplay ? .12f : authoredScreenY;
+            composition.ScreenPosition.y = gameplay ? GameplayScreenY : authoredScreenY;
             composer.Composition = composition;
             verticalDeadZoneSize = gameplay ? .055f : authoredDeadZone;
-            baseOffsetY = gameplay ? (verticalDescent ? 1.25f : 1.9f) : authoredOffsetY;
+            baseOffsetY = gameplay ? GameplayOffsetY(verticalDescent) : authoredOffsetY;
             dropLookAhead = gameplay ? (verticalDescent ? 1.75f : 1.45f) : verticalDownLookAhead;
         }
         private float currentOffsetY;

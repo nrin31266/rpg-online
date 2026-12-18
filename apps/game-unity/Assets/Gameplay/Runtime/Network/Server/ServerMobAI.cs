@@ -202,12 +202,12 @@ namespace HuyenLo.Probes.Network
             Popup(m, damage, false, p);
         }
 
-        void Popup(Mob m, int amount, bool critical, Player victim = null)
+        void Popup(Mob m, int amount, bool critical, Player victim = null, long actor = 0)
         {
             foreach (var viewer in m.world.viewers)
                 if (Active(viewer)) NetworkManager.ServerManager.Broadcast(viewer.connection, new DamagePopupRpc {
                     epoch = viewer.epoch, slot = m.slot, life = m.life, player = victim?.profile.player.spawn ?? 0,
-                    position = victim?.Center ?? m.Center, amount = amount, critical = critical
+                    position = victim?.Center ?? m.Center, amount = amount, critical = critical, fromOwner = actor != 0 && viewer.Id == actor
                 });
         }
     }

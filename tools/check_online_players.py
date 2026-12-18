@@ -60,6 +60,15 @@ class Player:
         tmp.write_text(action)
         tmp.replace(self.control)
 
+    def assert_journey(self, points, *, normal=0, linh=0, bosses=0, quests=0, chapters=0, wins=0):
+        # Check the most recent admission, including after a transfer or resume.
+        log = self.log.read_text()
+        epoch = re.findall(r"WORLD_ENTER \w+ epoch=(\d+)", log)[-1]
+        expected = (f"JOURNEY epoch={epoch} points={points} normal={normal} linh={linh} "
+                    f"bosses={bosses} quests={quests} chapters={chapters} wins={wins}")
+        rows = re.findall(r"^JOURNEY .*", log, re.MULTILINE)
+        assert rows and rows[-1] == expected, (self.name, rows[-1:], expected)
+
     async def start(self, initial_zone="mock_vankhe"):
         transport, _ = await asyncio.get_running_loop().create_datagram_endpoint(
             lambda: self.link, local_addr=("127.0.0.1", 0))
@@ -172,7 +181,8 @@ async def exercise(args):
         a.send("focus")
         await a.expect(r"LOCAL .*focus=[1-9]\d*")
         a.send("inspect")
-        await a.expect(f"INSPECT id={b.cid} name={b.name} gear=1")
+        # A new character has no equipment until the first quest weapon.
+        await a.expect(fr"INSPECT id={b.cid} name={b.name} gear=0\b")
         await asyncio.sleep(1)
         b.send("east")
         await b.expect("LOCAL zone=mock_suonghoa .*peers=0")

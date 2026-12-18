@@ -206,21 +206,26 @@ namespace HuyenLo.Probes
             => Valid(index,life) && PrimaryBlock(origin, MobCenter(index), skill).Length == 0;
         public bool CanApproachWorldPoint(Vector2 targetPos, float interactRange, float maxExtraHorizDist = 9.0f, float maxVerticalDelta = 1.15f)
         {
-            if (motor == null || !motor.Grounded || PlayerHP <= 0)
-                return false;
+            if (PlayerHP <= 0 || !TryApproachDestination(motor, targetPos, interactRange, out float destination,
+                    maxExtraHorizDist, maxVerticalDelta)) return false;
+            return HasSight(PlayerCenter, targetPos + Vector2.up * 0.5f) &&
+                HasContinuousGroundSupport(motor.Position.x, destination, motor.Position.y);
+        }
 
+        public static bool TryApproachDestination(BambooProbeMotor motor, Vector2 targetPos, float interactRange,
+            out float destination, float maxExtraHorizDist = 9f, float maxVerticalDelta = 1.15f)
+        {
+            destination = 0;
+            if (!motor || !motor.Grounded) return false;
             float dy = Mathf.Abs(motor.Position.y - targetPos.y);
             float effectiveRange = Mathf.Max(0.35f, interactRange - 0.15f);
             float allowedDy = Mathf.Min(maxVerticalDelta, Mathf.Max(0.25f, effectiveRange - 0.05f));
             if (dy > allowedDy || Mathf.Abs(motor.Position.x - targetPos.x) > interactRange + maxExtraHorizDist)
                 return false;
 
-            if (!HasSight(PlayerCenter, targetPos + Vector2.up * 0.5f))
-                return false;
-
             float horizReach = Mathf.Sqrt(Mathf.Max(0.0625f, effectiveRange * effectiveRange - dy * dy));
-            float destination = Mathf.MoveTowards(targetPos.x, motor.Position.x, horizReach);
-            return HasContinuousGroundSupport(motor.Position.x, destination, motor.Position.y);
+            destination = Mathf.MoveTowards(targetPos.x, motor.Position.x, horizReach);
+            return true;
         }
 
         private bool SkillApproach(Mob m, int skill)
@@ -240,8 +245,12 @@ namespace HuyenLo.Probes
         }
 
         private bool HasContinuousGroundSupport(float startX, float destinationX, float footY)
+            => HasContinuousGroundSupport(gameObject.scene.GetPhysicsScene2D(), motor.OnWaterSurface,
+                startX, destinationX, footY);
+
+        public static bool HasContinuousGroundSupport(PhysicsScene2D physics2D, bool onWater, float startX,
+            float destinationX, float footY)
         {
-            var physics2D = gameObject.scene.GetPhysicsScene2D();
             var filter = ContactFilter2D.noFilter;
             int steps = Mathf.Max(1, Mathf.CeilToInt(Mathf.Abs(destinationX - startX) / 0.25f));
             for (int step = 0; step <= steps; step++)
@@ -260,7 +269,7 @@ namespace HuyenLo.Probes
                         break;
                     }
                 }
-                if (!supported && motor.OnWaterSurface)
+                if (!supported && onWater)
                 {
                     int ptCount = physics2D.OverlapPoint(new Vector2(x, footY), filter, PointHits);
                     for (int i = 0; i < ptCount; i++)

@@ -20,7 +20,7 @@ namespace HuyenLo.Probes.Editor
     {
         const string Scenes = "Assets/Gameplay/Scenes/";
         const string Player = "Assets/Gameplay/Prefabs/VoPhucH01_LocalMovement.prefab";
-        const string Arena = Scenes + "CombatArena.unity";
+        internal const string Arena = Scenes + "CombatArena.unity";
         const string Boot = Scenes + "DedicatedServer.unity";
         const string Zones = Scenes + "Zones/";
         public int callbackOrder => 0;
@@ -124,8 +124,9 @@ namespace HuyenLo.Probes.Editor
             if (!Application.isBatchMode) throw new BuildFailedException("Use a clean batch editor.");
             var target = EditorUserBuildSettings.activeBuildTarget;
             bool windows = target == BuildTarget.StandaloneWindows64;
-            if (target != BuildTarget.StandaloneLinux64 && (!windows || server))
-                throw new BuildFailedException("Expected a Linux x64 player or a Windows x64 client.");
+            bool mac = target == BuildTarget.StandaloneOSX;
+            if (target != BuildTarget.StandaloneLinux64 && (server || !(windows || mac)))
+                throw new BuildFailedException("Expected a desktop client or Linux x64 Dedicated.");
             if (!BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.Standalone, target))
                 throw new BuildFailedException($"Missing Unity platform support for {target}.");
             if (!File.Exists(Boot) || !File.Exists(Zones + "source.txt") ||
@@ -136,15 +137,37 @@ namespace HuyenLo.Probes.Editor
             var listed = EditorBuildSettings.scenes.Where(s => !s.path.StartsWith(Zones, StringComparison.Ordinal));
             EditorBuildSettings.scenes = listed.Concat(maps.Select(m => new EditorBuildSettingsScene(m, true))).ToArray();
             string output = Environment.GetEnvironmentVariable("HUYENLO_BUILD_DIR") ?? "Builds";
-            var result = BuildPipeline.BuildPlayer(new BuildPlayerOptions {
+            using var artwork = ClientMapArtwork.Prepare(server);
+            var options = new BuildPlayerOptions {
                 scenes = new[] { server ? Boot : Arena }.Concat(maps).ToArray(),
                 target = target,
+                options = server ? BuildOptions.None : BuildOptions.CompressWithLz4,
                 extraScriptingDefines = !server && Environment.GetEnvironmentVariable("HUYENLO_SMOKE") == "1" ? new[] { "HUYENLO_SMOKE" } : Array.Empty<string>(),
                 subtarget = (int)(server ? StandaloneBuildSubtarget.Server : StandaloneBuildSubtarget.Player),
                 locationPathName = Path.Combine(output, server ? "Server/HuyenLoServer.x86_64" :
-                    windows ? "ClientWindows/HuyenLo.exe" : "Client/HuyenLo.x86_64")
-            });
-            if (result.summary.result != BuildResult.Succeeded) throw new BuildFailedException("Build failed.");
+                    windows ? "ClientWindows/HuyenLo.exe" : mac ? "ClientMac/HuyenLo.app" : "Client/HuyenLo.x86_64")
+            };
+            bool resize = PlayerSettings.resizableWindow;
+#if UNITY_STANDALONE_OSX
+            var architecture = UnityEditor.OSXStandalone.UserBuildSettings.architecture;
+#endif
+            try
+            {
+                if (!server) PlayerSettings.resizableWindow = true;
+#if UNITY_STANDALONE_OSX
+                // OSXUniversal selects the Editor platform. The demo runs natively on M1 Pro.
+                UnityEditor.OSXStandalone.UserBuildSettings.architecture = OSArchitecture.ARM64;
+#endif
+                var result = BuildPipeline.BuildPlayer(options);
+                if (result.summary.result != BuildResult.Succeeded) throw new BuildFailedException("Build failed.");
+            }
+            finally
+            {
+#if UNITY_STANDALONE_OSX
+                UnityEditor.OSXStandalone.UserBuildSettings.architecture = architecture;
+#endif
+                if (!server) PlayerSettings.resizableWindow = resize;
+            }
         }
     }
 }

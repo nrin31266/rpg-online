@@ -62,6 +62,8 @@ def editor_path(version, override=None):
         return Path(explicit).expanduser()
     if os.name == "nt":
         return Path(os.environ.get("ProgramFiles", "C:/Program Files")) / "Unity/Hub/Editor" / version / "Editor/Unity.exe"
+    if sys.platform == "darwin":
+        return Path("/Applications/Unity/Hub/Editor") / version / "Unity.app/Contents/MacOS/Unity"
     return Path.home() / "Unity/Hub/Editor" / version / "Editor/Unity"
 
 

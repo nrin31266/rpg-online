@@ -67,7 +67,8 @@ namespace HuyenLo.Probes.Online
             selectedId > 0 && characterId == selectedId &&
             Guid.TryParse(ticketId, out var id) && id != Guid.Empty &&
             !string.IsNullOrWhiteSpace(gameServerHost) && Uri.CheckHostName(gameServerHost) != UriHostNameType.Unknown &&
-            gameServerPort > 0 && gameServerPort <= ushort.MaxValue;
+            gameServerPort > 0 && gameServerPort <= ushort.MaxValue &&
+            (OnlineConfig.Installed?.Accepts(gameServerHost, gameServerPort) ?? true);
     }
 
     [Serializable]
@@ -182,16 +183,27 @@ namespace HuyenLo.Probes.Online
     /// </summary>
     public static class OnlineBackendClient
     {
-        public static async Task<bool> CheckHealthAsync(string baseUrl = null)
+        public static async Task<string> ReadinessErrorAsync(string baseUrl = null)
         {
-            var result = await SendJsonAsync<HealthResponse>("GET", "/health", null, null, baseUrl, timeout: 2);
-            return result.ok && result.data.ok;
+            var result = await SendJsonAsync<HealthResponse>("GET", "/health", null, null, baseUrl, timeout: 4);
+            if (!result.ok || result.data == null || !result.data.ok) return "Chưa kết nối API";
+            if (OnlineConfig.Installed == null) return null;
+            if (!string.Equals(result.data.world, OnlineConfig.Installed.world, StringComparison.Ordinal))
+                return "Sai thế giới đã cấu hình";
+            if (result.data.protocol != OnlineConfig.Protocol) return "Phiên bản game không tương thích";
+            return result.data.worldReady ? null : "Đang chờ máy chủ trò chơi";
         }
+
+        public static async Task<bool> CheckHealthAsync(string baseUrl = null) =>
+            await ReadinessErrorAsync(baseUrl) == null;
 
         [Serializable]
         private sealed class HealthResponse
         {
             public bool ok;
+            public string world;
+            public int protocol;
+            public bool worldReady;
         }
 
         internal static Task<OnlineApiResult<OnlineAuthResponse>> RefreshAsync(string refreshToken, string baseUrl) =>
@@ -238,6 +250,9 @@ namespace HuyenLo.Probes.Online
             string endpoint = baseUrl ?? OnlineConfig.ApiBaseUrl;
             if (!OnlineConfig.IsValidApiUrl(endpoint))
                 return new OnlineApiResult<T> { errorCode = "INVALID_URL", errorMessage = "Địa chỉ API không hợp lệ." };
+            var installed = OnlineConfig.Installed;
+            if (installed != null && endpoint.TrimEnd('/') != installed.apiUrl)
+                return new OnlineApiResult<T> { errorCode = "WRONG_SERVER", errorMessage = "Máy chủ đã thay đổi. Hãy mở lại game." };
 
             try
             {
@@ -255,6 +270,7 @@ namespace HuyenLo.Probes.Online
             string bearerToken, bool wrapArray, int timeout)
         {
             using var req = new UnityWebRequest(url, method);
+            OnlineConfig.Installed?.Configure(req);
             req.downloadHandler = new DownloadHandlerBuffer();
             req.timeout = timeout;
             req.redirectLimit = 0;

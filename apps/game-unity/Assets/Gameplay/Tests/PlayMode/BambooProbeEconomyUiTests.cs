@@ -235,6 +235,121 @@ namespace HuyenLo.ProbeTests
         }
 
         [UnityTest]
+        public IEnumerator DesktopMovementBindingsShareOneAxisAndOneJump()
+        {
+            var keyboard = InputSystem.AddDevice<Keyboard>();
+            try
+            {
+                var map = InputSystem.actions.FindActionMap("BambooProbe", true);
+                var move = map.FindAction("Move", true);
+                var jump = map.FindAction("Jump", true);
+                var descend = map.FindAction("Descend", true);
+                void Press(params Key[] keys) => InputSystem.QueueStateEvent(keyboard, new KeyboardState(keys));
+                Press(Key.A, Key.LeftArrow);
+                yield return null;
+                Assert.AreEqual(-1f, move.ReadValue<float>());
+                Press(Key.LeftArrow, Key.D);
+                yield return null;
+                Assert.AreEqual(0f, move.ReadValue<float>());
+                Assert.IsTrue(BambooProbeInput.HorizontalPressed(move));
+                Press(Key.D);
+                yield return null;
+                Assert.AreEqual(1f, move.ReadValue<float>());
+                Press(Key.RightArrow);
+                yield return null;
+                Assert.AreEqual(1f, move.ReadValue<float>());
+                Press(Key.W);
+                yield return null;
+                Assert.IsTrue(jump.WasPressedThisFrame());
+                Press(Key.W, Key.Space);
+                yield return null;
+                Assert.IsTrue(jump.IsPressed());
+                Assert.IsFalse(jump.WasPressedThisFrame());
+                Press(Key.Space);
+                yield return null;
+                Assert.IsTrue(jump.IsPressed());
+                Assert.IsFalse(jump.WasReleasedThisFrame());
+                Press();
+                yield return null;
+                Assert.IsTrue(jump.WasReleasedThisFrame());
+                foreach (var key in new[] { Key.UpArrow, Key.Space })
+                {
+                    Press(key);
+                    yield return null;
+                    Assert.IsTrue(jump.WasPressedThisFrame(), key.ToString());
+                    Press();
+                    yield return null;
+                }
+                foreach (var key in new[] { Key.S, Key.DownArrow })
+                {
+                    Press(key);
+                    yield return null;
+                    Assert.IsTrue(descend.WasPressedThisFrame(), key.ToString());
+                    Press();
+                    yield return null;
+                }
+            }
+            finally { InputSystem.RemoveDevice(keyboard); }
+        }
+
+        [UnityTest]
+        public IEnumerator OnlineMocAnServicesFitWithQuestAtLargestScale()
+        {
+            var root = new GameObject("Dialogue", typeof(RectTransform), typeof(ArenaNpcDialogueWindow));
+            root.transform.SetParent(uiRouter.transform, false);
+            try
+            {
+                var actions = new[] { "Trả nhiệm vụ", "Kho đồ", "Nghỉ ngơi", "Tiện ích", "Trò chuyện", "Đóng" };
+                root.GetComponent<ArenaNpcDialogueWindow>().OpenOnline(uiRouter.Theme, NpcId.MocAn,
+                    actions.Select(title => (title, (System.Action)(() => { }))).ToList());
+                yield return null;
+                Canvas.ForceUpdateCanvases();
+                var panel = (RectTransform)root.transform.Find("DialogueFrame");
+                Assert.LessOrEqual(panel.rect.width, 960f / 1.15f);
+                var buttons = panel.GetComponentsInChildren<Button>();
+                Assert.AreEqual(actions.Length, buttons.Length);
+                float right = panel.rect.xMin;
+                foreach (var button in buttons)
+                {
+                    var r = (RectTransform)button.transform;
+                    Assert.GreaterOrEqual(panel.InverseTransformPoint(r.TransformPoint(r.rect.min)).x, right);
+                    right = panel.InverseTransformPoint(r.TransformPoint(r.rect.max)).x;
+                }
+                Assert.LessOrEqual(right, panel.rect.xMax);
+            }
+            finally { Object.Destroy(root); }
+        }
+
+        [UnityTest]
+        public IEnumerator OnlineTrackerFitsQuestCounterAndShrinksOnTurnIn()
+        {
+            var hud = Object.Instantiate(uiRouter.HudView, uiRouter.HudView.transform.parent, false);
+            try
+            {
+                hud.BindOnline(uiRouter.Theme, "Vân Khê Thôn", false, false, _ => { }, () => { }, _ => { }, _ => { });
+                hud.gameObject.SetActive(true);
+                var card = hud.TrackerCard;
+                var body = card.GetComponentsInChildren<TMP_Text>(true).First(t => t.name == "TrackerBody");
+                hud.gameObject.SetActive(false); // Progress can arrive while a window owns focus.
+                hud.SetOnlineTracker("<color=#FFE27A>Bái Sư Nhập Môn</color>\nHạ Sương Lang\n0/6");
+                hud.gameObject.SetActive(true);
+                yield return null;
+                Canvas.ForceUpdateCanvases();
+                body.ForceMeshUpdate();
+                var height = card.rect.height;
+                Assert.GreaterOrEqual(body.textInfo.lineCount, 3);
+                Assert.GreaterOrEqual(body.rectTransform.rect.height + 1f, body.preferredHeight);
+                var bottom = card.InverseTransformPoint(body.rectTransform.TransformPoint(body.rectTransform.rect.min));
+                Assert.GreaterOrEqual(bottom.y, card.rect.yMin - .5f);
+                hud.SetOnlineTracker("Bái Sư Nhập Môn · Xong\nTrả nhiệm vụ · Phong Du");
+                yield return null;
+                Canvas.ForceUpdateCanvases();
+                Assert.Less(card.rect.height, height);
+            }
+            finally { Object.Destroy(hud.gameObject); }
+        }
+
+        [UnityTest]
         public IEnumerator EquipmentOutfitStorageRestConsumablesAndFoodWork()
         {
             // 1. Equip/unequip clamps HP/MP, swaps outfit, weaponless attack gate, class switch safely

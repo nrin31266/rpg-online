@@ -36,7 +36,8 @@ namespace HuyenLo.Probes.Network
                 p.retired.Remove(r.id);
                 // Use a new visual handle on each appearance. Never accept the durable right ID over UDP.
                 var view = new GroundItem { id = "quest-" + Guid.NewGuid().ToString("N"),
-                    epoch = p.epoch, templateId = r.templateId, quantity = 1, position = feet, expires = UtcSeconds + 60 };
+                    epoch = p.epoch, templateId = r.templateId, quantity = 1, position = feet, owned = true,
+                    expires = UtcSeconds + 60 };
                 p.personal.Add(view.id, (r, view));
                 NetworkManager.ServerManager.Broadcast(p.connection, view);
             }
@@ -87,7 +88,7 @@ namespace HuyenLo.Probes.Network
             { SendInventory(p, "Không thể nhặt vật phẩm này"); return; }
             var d = new EconomyDraft(p.state, p.zone);
             var r = pick.right;
-            if (!d.Give(r.templateId, 1, q.id == "Q4" ? ItemBinding.TutorialStarter : ItemBinding.QuestBound))
+            if (!d.Give(r.templateId, 1, q.id == "Q4" && q.version < 2 ? ItemBinding.TutorialStarter : ItemBinding.QuestBound))
             { SendInventory(p, BagFull); return; }
             var change = Draft(p);
             change.claimRight = r.id;
@@ -95,17 +96,28 @@ namespace HuyenLo.Probes.Network
             switch (q.id)
             {
                 case "Q2": q.Ready(); break;
+                case "Q4" when q.version >= 2:
+                    q.count = Count(change.items, r.templateId);
+                    if (q.count == q.Materials) q.Ready();
+                    break;
                 case "Q4":
                     if (change.items.Count(i => i.binding == (int)ItemBinding.TutorialStarter &&
                         i.templateId is Armor or SampleItem) == 2) q.Next(3);
                     break;
                 case "Q8":
                     q.count = Count(change.items, Mark);
-                    if (q.count == 2) q.Next(1);
+                    if (q.count == q.Materials) q.Next(1);
                     break;
                 case "Q10":
-                    q.count = Count(change.items, Evidence);
-                    if (q.count == 3) q.Ready();
+                    int total = Count(change.items, Evidence);
+                    int first = QuestCatalog.Get(q.id).steps[0].requiredCount;
+                    q.count = total - (q.group == 1 ? first : 0);
+                    if (total == q.Materials) q.Ready();
+                    else if (total == first) q.Next(1);
+                    break;
+                case "Q11":
+                    q.count = Count(change.items, r.templateId);
+                    if (q.count == q.Materials) q.Next(1);
                     break;
             }
             CommitProgress(p, change, q, "Đã nhặt " + p.zone.catalog.Get(r.templateId).displayName);

@@ -251,6 +251,11 @@ namespace HuyenLo.Probes.Simulation
                 lastQuestActionSpeechLine = null;
                 return response ?? option.Label;
             }
+            return QuestReply(option, contextNpc, (combat != null && combat.PlayerClass == 1) || machine.SelectedClassId == 1);
+        }
+
+        public static string QuestReply(QuestNpcMenuOption option, NpcId contextNpc, bool sword)
+        {
             if (option.Kind == QuestNpcMenuOptionKind.AcceptQuest)
                 return option.QuestId switch
                 {
@@ -278,7 +283,7 @@ namespace HuyenLo.Probes.Simulation
                 "Q6" => contextNpc == NpcId.DiepLam
                     ? "Con đã biết để dành đường lùi cho mũi tên tiếp theo. Giờ hãy về nhờ Bách Luyện chỉ cách dẫn linh lực qua trang bị."
                     : "Con đã biết chờ đến lúc đối phương chùng chân mới áp sát. Về lò rèn đi, Bách Luyện còn một bài học cho con.",
-                "Q7" => (combat != null && combat.PlayerClass == 1) || machine.SelectedClassId == 1
+                "Q7" => sword
                     ? "Nhẫn giữ khí, thuốc giữ người. Mang cả hai đến gặp Phong Du ở Thanh Trúc Viện. Đệ tử vừa gửi tin về những thân trúc gãy trong rừng."
                     : "Nhẫn giữ khí, thuốc giữ người. Mang cả hai đến gặp Diệp Lam ở Thanh Trúc Viện. Cô ấy vừa gửi tin về những thân trúc gãy trong rừng.",
                 "Q8" => "Bụi đá đỏ trong vết nứt này từ đâu tới? Đổi giáp và binh khí, học chiêu đánh nhiều mục tiêu rồi hỏi Hạo Vũ về con đường qua nhai.",
@@ -372,43 +377,56 @@ namespace HuyenLo.Probes.Simulation
             ArenaMockZoneManager.CoAnCamDiaZoneId
         };
 
-        internal QuestStepDefinition NextSeal()
+        internal QuestStepDefinition NextSeal() => NextSeal(machine.Q11PlacedSealsMask);
+
+        public static QuestStepDefinition NextSeal(int placed)
         {
             var steps = QuestCatalog.Get("Q11").steps;
             for (int i = 0; i < 3; i++)
-                if ((machine.Q11PlacedSealsMask & (1 << i)) == 0) return steps[3 + i];
+                if ((placed & (1 << i)) == 0) return steps[3 + i];
             return steps[5];
         }
 
-        private string QuestDestination(QuestDefinition quest, QuestState state, int playerClass)
+        private string QuestDestination(QuestDefinition quest, QuestState state, int playerClass) =>
+            QuestDestination(quest, state, playerClass, machine.GetActiveStepIndex(quest.id), machine.Q11PlacedSealsMask);
+
+        public static string QuestDestination(QuestDefinition quest, QuestState state, int playerClass, int index, int placed)
         {
+            if (quest == null) return null;
             if (state == QuestState.Available || state == QuestState.ReadyToTurnIn)
                 return ExpectedZoneForNpc(QuestDefinition.ResolveNpcId(
                     state == QuestState.Available ? quest.giverNpcId : quest.turnInNpcId, playerClass));
-            var step = machine.CurrentStep(quest.id);
-            if (step == null || step.objectiveKind == QuestObjectiveKind.Equip) return null;
+            if (state != QuestState.InProgress || (uint)index >= quest.steps.Length) return null;
+            var step = quest.steps[index];
+            if (step.objectiveKind == QuestObjectiveKind.Equip) return null;
             if (step.targetId == "CompletePvpMatch") return ArenaMockZoneManager.VanKheZoneId;
-            if (quest.id == "Q11" && step.objectiveKind == QuestObjectiveKind.Interact) step = NextSeal();
+            if (quest.id == "Q11" && step.objectiveKind == QuestObjectiveKind.Interact) step = NextSeal(placed);
             foreach (var zone in Journey)
                 if (MapForZone(zone) == step.targetMapId) return zone;
             return null;
+        }
+
+        public static string NextQuestZone(string origin, string destination)
+        {
+            int current = Array.IndexOf(Journey, origin);
+            int target = Array.IndexOf(Journey, destination);
+            return current < 0 || target < 0 || current == target ? null : Journey[current + Math.Sign(target - current)];
         }
 
         private bool TryGuideToExit(string destination, out Vector2 position, out string label, out string hint)
         {
             position = default;
             label = hint = null;
-            int current = Array.IndexOf(Journey, ResolveCurrentZoneId());
-            int target = Array.IndexOf(Journey, destination);
-            if (current < 0 || target < 0 || current == target || interactables == null) return false;
-            int direction = Math.Sign(target - current);
-            string next = Journey[current + direction];
+            string origin = ResolveCurrentZoneId();
+            string next = NextQuestZone(origin, destination);
+            if (next == null || interactables == null) return false;
+            int direction = Array.IndexOf(Journey, next) - Array.IndexOf(Journey, origin);
             var anchors = interactables.Anchors;
             for (int i = 0; i < anchors.Count; i++)
             {
                 var exit = anchors[i];
                 if (exit == null || exit.kind != WorldInteractableKind.EdgeExit ||
-                    exit.zoneId != Journey[current] || exit.destinationZoneId != next || exit.anchor == null) continue;
+                    exit.zoneId != origin || exit.destinationZoneId != next || exit.anchor == null) continue;
                 position = (Vector2)exit.anchor.position + Vector2.up * 1.8f;
                 label = zoneManager.FindZone(next).displayName;
                 hint = direction > 0 ? "Sang phải" : "Sang trái";
@@ -642,7 +660,7 @@ namespace HuyenLo.Probes.Simulation
                 : ArenaMockZoneManager.SandboxZoneId;
         }
 
-        private string ExpectedZoneForNpc(string npcKey)
+        private static string ExpectedZoneForNpc(string npcKey)
         {
             if (npcKey == "PhongDu" || npcKey == "DiepLam")
                 return ArenaMockZoneManager.ThanhTrucVienZoneId;
@@ -842,7 +860,7 @@ namespace HuyenLo.Probes.Simulation
                         if (!q5AdvanceGoldGranted)
                         {
                             q5AdvanceGoldGranted = true;
-                            economy.GrantQuestReward(0, 320, null, 0, playerPos, "Yên Thảo");
+                            economy.GrantQuestReward(0, QuestCatalog.Q5AdvanceGold, null, 0, playerPos, "Yên Thảo");
                         }
                     }
                     else if (option.QuestId == "Q7" && economy != null)

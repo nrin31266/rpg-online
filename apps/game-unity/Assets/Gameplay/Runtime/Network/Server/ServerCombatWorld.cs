@@ -18,6 +18,8 @@ namespace HuyenLo.Probes.Network
         sealed partial class Player
         {
             public EvaluatedCharacterStats stats;
+            public JourneySession journey;
+            public int sentJourneyPoints;
             public int skills;
             public float lockUntil, nextAuto, nextFocus, nextCast;
             public readonly float[] cooldown = new float[Combat.Skills.Length];

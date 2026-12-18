@@ -175,8 +175,10 @@ public static class PublicAuthAndCharacterEndpoints
             }
         });
 
-        authed.MapPost("/{characterId:long}/ticket", async (long characterId, ClaimsPrincipal user, NpgsqlDataSource db, IConfiguration config) =>
+        authed.MapPost("/{characterId:long}/ticket", async (long characterId, ClaimsPrincipal user, NpgsqlDataSource db, IConfiguration config, WorldReadiness world) =>
         {
+            if (!string.IsNullOrEmpty(config["HuyenLo:WorldServerId"]) && !world.Ready)
+                return Results.Json(new ApiError("WORLD_UNAVAILABLE", "Máy chủ trò chơi chưa sẵn sàng."), statusCode: 503);
             long accountId = ParseAccountId(user);
             await using var conn = await db.OpenConnectionAsync();
             await using var tx = await conn.BeginTransactionAsync();

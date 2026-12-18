@@ -1,0 +1,33 @@
+# Layer over docker-compose.yml for a persistent LAN or hosted world.
+# Ports are published only for the TLS listener and Tugboat.
+services:
+  postgres:
+    environment:
+      POSTGRES_PASSWORD: ${HUYENLO_PG_PASSWORD:?}
+    ports: !reset []
+  backend:
+    ports: !override
+      - "${HUYENLO_BIND_ADDRESS:?}:${HUYENLO_API_PORT:?}:8443"
+    environment:
+      Kestrel__Endpoints__Internal__Url: http://0.0.0.0:5080
+      Kestrel__Endpoints__Public__Url: https://0.0.0.0:8443
+      Kestrel__Endpoints__Public__Certificate__Path: /tls/leaf.pem
+      Kestrel__Endpoints__Public__Certificate__KeyPath: /tls/leaf.key
+      HuyenLo__InternalPort: 5080
+      HuyenLo__WorldServerId: ${HUYENLO_SERVER_ID:?}
+      HuyenLo__PublicGameServerHost: ${HUYENLO_PUBLIC_GAME_HOST:?}
+      HuyenLo__JwtSecret: ${HUYENLO_JWT_SECRET:?}
+      HuyenLo__InternalSecret: ${HUYENLO_INTERNAL_SECRET:?}
+      HuyenLo__SeedDemoAccounts: "false"
+    volumes:
+      - type: bind
+        source: ${HUYENLO_CERT_DIR:?}
+        target: /tls
+        read_only: true
+        bind:
+          create_host_path: false
+  dedicated:
+    environment:
+      HUYENLO_REPORT_READY: "1"
+      HUYENLO_INTERNAL_SECRET: ${HUYENLO_INTERNAL_SECRET:?}
+      HUYENLO_TICK_STATS: ${HUYENLO_TICK_STATS:-0}

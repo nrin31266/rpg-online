@@ -64,12 +64,15 @@ db-inspect: up-db ## Xem nhanh accounts, characters, leases, escrows & world_loo
 	@$(COMPOSE) exec -T postgres psql -U huyenlo -d huyenlo -c "SELECT COUNT(*) AS open_escrows FROM pvp_escrows WHERE settled_at IS NULL;"
 	@$(COMPOSE) exec -T postgres psql -U huyenlo -d huyenlo -c "SELECT COUNT(*) AS unclaimed_loot FROM world_loot WHERE claimed_by IS NULL AND expires_at > NOW();"
 
-.PHONY: demo unity-client unity-client-windows unity-client-qa unity-server
+.PHONY: demo unity-client unity-client-windows unity-client-macos unity-client-qa unity-server
 demo: ## Bật PostgreSQL, Backend và Dedicated đã build, chờ cả ba sẵn sàng
 	$(COMPOSE) up -d --build --wait
 
 unity-client-windows: ## Build Windows x64 Client phát hành
 	python3 tools/build_unity.py client-windows
+
+unity-client-macos: ## Build Client demo cho Mac Apple Silicon
+	python3 tools/build_unity.py client-macos
 
 unity-client: ## Build Linux Client phát hành
 	python3 tools/build_unity.py client

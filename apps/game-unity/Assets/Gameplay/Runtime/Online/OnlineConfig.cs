@@ -5,6 +5,7 @@ namespace HuyenLo.Probes.Online
 {
     public static class OnlineConfig
     {
+        public const int Protocol = 11;
         public const string DefaultApiUrl = "http://127.0.0.1:5080";
         public const string DefaultGameHost = "127.0.0.1";
         public const ushort DefaultGamePort = 7770;
@@ -35,10 +36,27 @@ namespace HuyenLo.Probes.Online
 
         public static bool ForceOnlineCli => HasArg("--online");
 
+        static readonly Lazy<OnlineEndpoint> installed = new(() =>
+        {
+            if (Application.isEditor || IsDedicatedServerBuild || ForceOfflineCli ||
+                GetArg("--api-url") != null || Environment.GetEnvironmentVariable("HUYENLO_API_URL") != null)
+                return null;
+            return OnlineEndpoint.Read(WorldConfigPath(Application.dataPath, Application.platform));
+        });
+
+        // The operator distributes the public file next to the .app, outside its signed Contents.
+        public static string WorldConfigPath(string dataPath, RuntimePlatform platform)
+        {
+            var parent = System.IO.Directory.GetParent(dataPath);
+            if (platform == RuntimePlatform.OSXPlayer) parent = parent.Parent;
+            return System.IO.Path.Combine(parent.FullName, "huyenlo-server.json");
+        }
+
+        public static OnlineEndpoint Installed => installed.Value;
         public static string ApiBaseUrl =>
             GetArg("--api-url") ??
             Environment.GetEnvironmentVariable("HUYENLO_API_URL") ??
-            DefaultApiUrl;
+            Installed?.apiUrl ?? DefaultApiUrl;
 
         public static string GameServerHost =>
             GetArg("--server-host") ??

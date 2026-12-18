@@ -7,6 +7,7 @@ namespace HuyenLo.Probes
     // Offline automation feeds the existing targeting, combat, bag and pickup services.
     public sealed partial class BambooProbeInput
     {
+        public const float SupplyInterval = .4f;
         public int AutoHpPercent { get; set; }
         public int AutoMpPercent { get; set; }
         public bool AutoFood { get; set; }
@@ -101,7 +102,7 @@ namespace HuyenLo.Probes
             if (AutoHpPercent == 0 && AutoMpPercent == 0 && !AutoFood) return;
             if (economy == null || combat == null || combat.InPractice || combat.PlayerHP <= 0 ||
                 Time.time < nextSupply || !combat.CombatEnabled) return;
-            nextSupply = Time.time + .4f;
+            nextSupply = Time.time + SupplyInterval;
             if (combat.PlayerHP * 100 < combat.MaxHP * AutoHpPercent && economy.HpPotionCooldownRemaining <= 0)
                 economy.TryQuickHpPotion();
             if (combat.PlayerMP * 100 < combat.MaxMP * AutoMpPercent && economy.MpPotionCooldownRemaining <= 0)

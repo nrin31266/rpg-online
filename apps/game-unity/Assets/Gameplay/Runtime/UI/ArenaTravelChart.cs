@@ -39,6 +39,9 @@ namespace HuyenLo.Probes.UI
         private static readonly Color32 RadiusTickColor = new(236, 224, 178, 96);
         private static readonly Color32 RadiusCenterColor = new(236, 224, 178, 56);
         private bool hasBackdrop;
+        private Transform trackedPlayer;
+        private int mobCount;
+        private System.Func<int, (Vector2 position, bool alive, bool boss, bool ice)> mobAt;
         private static readonly (string id, float x, float y)[] Places =
         {
             (ArenaMockZoneManager.ThanhTrucVienZoneId, .115f, .525f),
@@ -61,86 +64,135 @@ namespace HuyenLo.Probes.UI
             motor = combat.GetComponent<BambooProbeMotor>();
             control = combat.GetComponent<BambooProbeInput>();
             worldCamera = Camera.main;
-            hasBackdrop = mode == Mode.World && router.Theme != null && router.Theme.worldMapSprite != null;
+            if (mode == Mode.World) BuildLabels(router.Theme, id => zones.FindZone(id).displayName);
+            RefreshZone();
+        }
+
+        // For a replicated world the player and mobs are views. No local session,
+        // save store, physics or quest state is needed to draw either map.
+        public void BindWorld(ArenaUiTheme theme, string id)
+        {
+            raycastTarget = false;
+            mode = Mode.World;
+            current = id;
+            BuildLabels(theme, ArenaStartMenuWindow.ResolveZoneDisplayName);
+            HighlightCurrent();
+        }
+
+        public void BindPickupRange(string zoneId, Transform player, Camera camera)
+        {
+            raycastTarget = false;
+            mode = Mode.Radius;
+            current = zoneId;
+            trackedPlayer = player;
+            worldCamera = camera;
+            SetVerticesDirty();
+        }
+
+        bool ShowRadius => worldCamera && (trackedPlayer || control && control.Hunting);
+        Vector2 RadiusCenter => trackedPlayer ? (Vector2)trackedPlayer.position : control.HuntCenter;
+
+        public void BindLocal(ArenaMockZoneManager.ZoneEntry zone, Transform player,
+            Vector2[] exits, int count, System.Func<int, (Vector2 position, bool alive, bool boss, bool ice)> getMob)
+        {
+            raycastTarget = false;
+            mode = Mode.Local;
+            current = zone.zoneId;
+            trackedPlayer = player;
+            mobCount = count;
+            mobAt = getMob;
+            ReadTerrain(zone);
+            exitPositions.AddRange(exits);
+            SetVerticesDirty();
+        }
+
+        private void BuildLabels(ArenaUiTheme theme, System.Func<string, string> nameOf)
+        {
+            hasBackdrop = theme != null && theme.worldMapSprite != null;
             if (mode == Mode.World)
             {
                 foreach (var place in Places)
                 {
-                    var zone = zones.FindZone(place.id);
+                    string displayName = nameOf(place.id);
                     var pill = ArenaUiStyle.CreateRect("RegionPill", transform).gameObject.AddComponent<Image>();
                     pill.color = new Color(0.09f, 0.08f, 0.12f, 0.80f);
                     pill.raycastTarget = false;
                     var prt = pill.rectTransform;
                     prt.anchorMin = prt.anchorMax = new Vector2(place.x, place.y);
                     prt.anchoredPosition = Vector2.up * 20f;
-                    var label = ArenaUiStyle.CreateText("Region", prt, router.Theme, zone.displayName,
+                    var label = ArenaUiStyle.CreateText("Region", prt, theme, displayName,
                         12.5f, Light, TextAlignmentOptions.Center, bold: true, outlined: true);
                     label.raycastTarget = false;
-                    float w = Mathf.Clamp(label.GetPreferredValues(zone.displayName).x + 14f, 84f, 152f);
+                    float w = Mathf.Clamp(label.GetPreferredValues(displayName).x + 14f, 84f, 152f);
                     prt.sizeDelta = new Vector2(w, 20f);
                     ArenaUiStyle.Stretch(label.rectTransform, 4f, 1f, 4f, 1f);
                     labels.Add(label);
                 }
             }
-            RefreshZone();
+        }
+
+        private void HighlightCurrent()
+        {
+            for (int i = 0; i < labels.Count; i++)
+                labels[i].color = current == Places[i].id ? Gold : Light;
+            SetVerticesDirty();
         }
 
         private void RefreshZone()
         {
             current = zones.CurrentZoneId;
-            if (mode == Mode.World)
-                for (int i = 0; i < labels.Count; i++)
-                    labels[i].color = current == Places[i].id ? Gold : Light;
-            if (mode == Mode.Local)
-            {
-                var zone = zones.FindZone(current);
-                platforms.Clear();
-                if (zone?.cameraBounds == null) return;
-                bounds = zone.cameraBounds.bounds;
-                // Frame the playable tiers without the sky and underground camera margins.
-                float low = zone.defaultEntryPos.y, high = low;
-                foreach (var surface in zone.mapRoot.GetComponentsInChildren<BambooProbeSurface>())
-                    foreach (var collider in surface.GetComponents<Collider2D>())
-                    {
-                        if (collider.isTrigger || !collider.enabled) continue;
-                        var floor = collider.bounds;
-                        float top = floor.max.y;
-                        if (floor.size.x < 1 || top < bounds.min.y || top > bounds.max.y) continue;
-                        platforms.Add(floor);
-                        low = Mathf.Min(low, top);
-                        high = Mathf.Max(high, top);
-                    }
-                bounds.center = new Vector3(bounds.center.x, (low + high) * .5f + .5f);
-                bounds.size = new Vector3(bounds.size.x, Mathf.Max(6, high - low + 3));
-                exitPositions.Clear();
-                if (interactables != null && interactables.Anchors != null)
+            if (mode == Mode.World) HighlightCurrent();
+            if (mode == Mode.Local) ReadTerrain(zones.FindZone(current));
+            SetVerticesDirty();
+        }
+
+        private void ReadTerrain(ArenaMockZoneManager.ZoneEntry zone)
+        {
+            platforms.Clear();
+            if (zone?.cameraBounds == null) return;
+            bounds = zone.cameraBounds.bounds;
+            // Frame the playable tiers without the sky and underground camera margins.
+            float low = zone.defaultEntryPos.y, high = low;
+            foreach (var surface in zone.mapRoot.GetComponentsInChildren<BambooProbeSurface>())
+                foreach (var collider in surface.GetComponents<Collider2D>())
                 {
-                    var anchors = interactables.Anchors;
-                    for (int i = 0; i < anchors.Count; i++)
-                    {
-                        var a = anchors[i];
-                        if (a != null && a.kind == WorldInteractableKind.EdgeExit && a.zoneId == current && a.anchor != null)
-                            exitPositions.Add(a.anchor.position);
-                    }
+                    if (collider.isTrigger || !collider.enabled) continue;
+                    var floor = collider.bounds;
+                    float top = floor.max.y;
+                    if (floor.size.x < 1 || top < bounds.min.y || top > bounds.max.y) continue;
+                    platforms.Add(floor);
+                    low = Mathf.Min(low, top);
+                    high = Mathf.Max(high, top);
                 }
-                npcPositions.Clear();
-                if (zone.npcPlacements != null)
+            bounds.center = new Vector3(bounds.center.x, (low + high) * .5f + .5f);
+            bounds.size = new Vector3(bounds.size.x, Mathf.Max(6, high - low + 3));
+            exitPositions.Clear();
+            if (interactables != null && interactables.Anchors != null)
+            {
+                var anchors = interactables.Anchors;
+                for (int i = 0; i < anchors.Count; i++)
                 {
-                    for (int i = 0; i < zone.npcPlacements.Length; i++)
-                        npcPositions.Add(zone.npcPlacements[i].position);
+                    var a = anchors[i];
+                    if (a != null && a.kind == WorldInteractableKind.EdgeExit && a.zoneId == current && a.anchor != null)
+                        exitPositions.Add(a.anchor.position);
                 }
             }
-            SetVerticesDirty();
+            npcPositions.Clear();
+            if (zone.npcPlacements != null)
+            {
+                for (int i = 0; i < zone.npcPlacements.Length; i++)
+                    npcPositions.Add(zone.npcPlacements[i].position);
+            }
         }
 
         private void LateUpdate()
         {
-            if (zones == null) return;
+            if (zones == null && !trackedPlayer) return;
             if (mode == Mode.Radius)
             {
                 if (worldCamera == null) worldCamera = Camera.main;
-                bool shouldDraw = worldCamera != null && control != null && control.Hunting;
-                Vector2 center = shouldDraw ? control.HuntCenter : Vector2.zero;
+                bool shouldDraw = ShowRadius;
+                Vector2 center = shouldDraw ? RadiusCenter : Vector2.zero;
                 Vector3 camPos = shouldDraw ? worldCamera.transform.position : Vector3.zero;
                 float camOrtho = shouldDraw ? worldCamera.orthographicSize : 0f;
                 Vector2 rectSize = rectTransform.rect.size;
@@ -159,7 +211,7 @@ namespace HuyenLo.Probes.UI
                 }
                 return;
             }
-            if (current != zones.CurrentZoneId) RefreshZone();
+            if (zones && current != zones.CurrentZoneId) RefreshZone();
             if (mode == Mode.World || Time.unscaledTime < refreshAt) return;
             refreshAt = Time.unscaledTime + .12f;
             SetVerticesDirty();
@@ -201,14 +253,16 @@ namespace HuyenLo.Probes.UI
         protected override void OnPopulateMesh(VertexHelper vh)
         {
             vh.Clear();
-            if (zones == null || combat == null) return;
+            if (current == null || mode == Mode.Local && !motor && !trackedPlayer) return;
             var r = rectTransform.rect;
             if (mode == Mode.Radius)
             {
-                if (worldCamera == null || control == null || !control.Hunting) return;
-                var pos = worldCamera.WorldToViewportPoint(control.HuntCenter);
+                if (!ShowRadius) return;
+                var pos = worldCamera.WorldToViewportPoint(RadiusCenter);
                 var center = r.min + Vector2.Scale(r.size, pos);
-                float radius = r.height * BambooProbeInput.HuntRadius / (2f * worldCamera.orthographicSize);
+                // The ring shows where to seek loot. Actual pickup still requires reaching it.
+                const float range = BambooProbeInput.HuntRadius;
+                float radius = r.height * range / (2f * worldCamera.orthographicSize);
                 if (radius < 4f) return;
 
                 const int dashCount = 48;
@@ -332,23 +386,35 @@ namespace HuyenLo.Probes.UI
                 Box(vh, np, 6f, 7f, Ink);
                 Box(vh, np, 4f, 5f, new Color32(106, 242, 152, 255));
             }
-            if (combat.Mobs != null)
+            int count = mobAt != null ? mobCount : combat.Mobs?.Length ?? 0;
+            for (int i = 0; i < count; i++)
             {
-                for (int i = 0; i < combat.Mobs.Length; i++)
+                bool boss, ice;
+                Vector2 point;
+                if (mobAt != null)
+                {
+                    var sample = mobAt(i);
+                    if (!sample.alive) continue;
+                    point = sample.position;
+                    boss = sample.boss;
+                    ice = sample.ice;
+                }
+                else
                 {
                     var m = combat.Mobs[i];
-                    if (m.hp <= 0 || m.view == null) continue;
-                    bool boss = m.view.Definition.boss;
-                    Color32 tint = m.element == BambooProbeCombatSession.MobElement.Ice
-                        ? new Color32(71, 179, 255, 255) : new Color32(255, 86, 54, 255);
-                    var pos = Project(m.position) + Vector2.up * 4f;
-                    int size = boss ? 7 : r.width < 300 ? 3 : 4;
-                    if (boss) Box(vh, pos, size + 4, size + 4, Gold);
-                    Box(vh, pos, size + 2, size + 2, Ink);
-                    Box(vh, pos, size, size, tint);
+                    if (m == null || m.hp <= 0 || m.view == null) continue;
+                    point = m.position;
+                    boss = m.view.Definition.boss;
+                    ice = m.element == BambooProbeCombatSession.MobElement.Ice;
                 }
+                Color32 tint = ice ? new Color32(71, 179, 255, 255) : new Color32(255, 86, 54, 255);
+                var pos = Project(point) + Vector2.up * 4f;
+                int size = boss ? 7 : r.width < 300 ? 3 : 4;
+                if (boss) Box(vh, pos, size + 4, size + 4, Gold);
+                Box(vh, pos, size + 2, size + 2, Ink);
+                Box(vh, pos, size, size, tint);
             }
-            var player = Project(motor.Position) + Vector2.up * 5f;
+            var player = Project(trackedPlayer ? (Vector2)trackedPlayer.position : motor.Position) + Vector2.up * 5f;
             Diamond(vh, player, 6, Ink);
             Diamond(vh, player, 4, Gold);
             Box(vh, player, 2f, 2f, Ink);

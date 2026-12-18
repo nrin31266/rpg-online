@@ -36,6 +36,7 @@ namespace HuyenLo.Probes.Network
     }
     public struct WorldAdmission : IBroadcast
     {
+        public byte huntSequence;
         public int epoch;
         public PublicPlayer owner;
         public string map;
@@ -45,6 +46,8 @@ namespace HuyenLo.Probes.Network
     {
         public int epoch;
         public uint tick, acknowledged;
+        // Repeat the sequence across unreliable snapshots, including after auto-hunt stops.
+        public byte huntSequence;
         public BambooProbeMotor.MotorState state;
     }
     // Position in hundredths of a world unit. FishNet packs signed integers;
@@ -65,12 +68,14 @@ namespace HuyenLo.Probes.Network
         public int epoch;
         public uint spawn, tick;
         public NetworkPoint point, speed;
+        public byte huntSequence;
         [FishNet.CodeGenerating.ExcludeSerialization]
         public Vector2 position { get => point.Read(); set => point = new NetworkPoint(value); }
         [FishNet.CodeGenerating.ExcludeSerialization]
         public Vector2 velocity { get => speed.Read(); set => speed = new NetworkPoint(value); }
         public bool SamePose(NetworkPlayerSnapshot other) =>
-            spawn == other.spawn && hp == other.hp && facing == other.facing && grounded == other.grounded &&
+            spawn == other.spawn && huntSequence == other.huntSequence &&
+            hp == other.hp && facing == other.facing && grounded == other.grounded &&
             submerged == other.submerged && onWater == other.onWater && point.x == other.point.x &&
             point.y == other.point.y && speed.x == other.speed.x && speed.y == other.speed.y;
         public bool grounded, submerged, onWater;

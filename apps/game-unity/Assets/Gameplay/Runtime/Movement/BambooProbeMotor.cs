@@ -33,7 +33,7 @@ namespace HuyenLo.Probes
         private BoxCollider2D feet;
         private readonly ContactPoint2D[] contacts = new ContactPoint2D[16];
         private readonly RaycastHit2D[] surfaceHits = new RaycastHit2D[32];
-        private readonly Collider2D[] waterOverlaps = new Collider2D[8];
+        private readonly Collider2D[] overlapHits = new Collider2D[8];
         private static readonly ContactFilter2D TriggerFilter = new ContactFilter2D { useTriggers = true };
         private static readonly ContactFilter2D SolidFilter = new ContactFilter2D { useTriggers = false };
         private Collider2D support;
@@ -118,7 +118,7 @@ namespace HuyenLo.Probes
         public void ClearInput()
         {
             axis = 0;
-            pressed = released = held = heldFromStart = sinkHeld = false;
+            pressed = released = held = heldFromStart = sinkHeld = dropRequested = false;
             bufferedUntil = float.NegativeInfinity;
         }
 
@@ -136,6 +136,8 @@ namespace HuyenLo.Probes
         // Surface indices are local to the same exported map revision on both peers.
         Collider2D[] surfaces;
         Collider2D dropping;
+        bool replayFirstStep;
+        Collider2D restoredContact;
         float dropUntil;
         bool dropRequested;
         public void RequestDrop() => dropRequested = true;
@@ -144,7 +146,7 @@ namespace HuyenLo.Probes
         public struct MotorState
         {
             public Vector2 position, velocity;
-            public int facing, airJumps, support, sunk, ignored, dropping;
+            public int facing, airJumps, support, sunk, ignored, dropping, contact;
             public float coyoteAge, bufferRemaining, idle, dropRemaining;
             public bool grounded, water, submerged, jumping, heldFromStart;
         }
@@ -157,14 +159,50 @@ namespace HuyenLo.Probes
             water = OnWaterSurface, submerged = Submerged, jumping = jumpActive,
             airJumps = airJumpsUsed, heldFromStart = heldFromStart,
             coyoteAge = Mathf.Min(1f, clock - lastSupportTime), bufferRemaining = Mathf.Max(-1f, bufferedUntil - clock),
+            // Step reads support before simulation. A landing in Simulate changes
+            // the contact for the next tick without changing Grounded yet.
+            contact = Index(replayFirstStep ? restoredContact : GroundContact(Velocity.y)),
             support = Index(support), sunk = Index(sunkWaterZone), idle = waterIdleTime,
             ignored = ignoredWater.Count == 0 ? 0 : Index(ignoredWater[0]),
             dropping = Index(dropping), dropRemaining = Mathf.Max(0, dropUntil - clock)
         };
 
+        // Rewinding into the upper half of a one-way collider loses the
+        // pass-through contact from below. Box2D can then push the actor up
+        // as if it had already landed. This is local to the replaying body.
+        private System.Collections.Generic.List<Collider2D> replayPlatforms;
+
+        private void RestorePlatformPassage()
+        {
+            var bounds = feet.bounds;
+            int count = gameObject.scene.GetPhysicsScene2D().OverlapBox(
+                bounds.center, bounds.size, 0f, SolidFilter, overlapHits);
+            for (int i = 0; i < count; i++)
+            {
+                var platform = overlapHits[i];
+                if (!IsOneWay(platform) || bounds.min.y >= platform.bounds.max.y ||
+                    Physics2D.GetIgnoreCollision(feet, platform)) continue;
+                Physics2D.IgnoreCollision(feet, platform);
+                (replayPlatforms ??= new()).Add(platform);
+            }
+        }
+
+        private void ReleasePlatforms(bool reset)
+        {
+            if (replayPlatforms == null) return;
+            for (int i = replayPlatforms.Count - 1; i >= 0; i--)
+            {
+                var platform = replayPlatforms[i];
+                if (platform && !reset && feet.bounds.min.y < platform.bounds.max.y &&
+                    feet.bounds.Intersects(platform.bounds)) continue;
+                if (platform) Physics2D.IgnoreCollision(feet, platform, false);
+                replayPlatforms.RemoveAt(i);
+            }
+        }
+
         public void RestoreMotor(MotorState state)
         {
-            RestoreWater();
+            ResetCollisionOverrides();
             ClearInput();
             body.position = state.position;
             body.linearVelocity = state.velocity;
@@ -180,6 +218,8 @@ namespace HuyenLo.Probes
             bufferedUntil = state.bufferRemaining;
             waterIdleTime = state.idle;
             support = Surface(state.support);
+            restoredContact = Surface(state.contact);
+            replayFirstStep = true;
             sunkWaterZone = Surface(state.sunk);
             dropping = Surface(state.dropping);
             dropUntil = state.dropRemaining;
@@ -190,6 +230,7 @@ namespace HuyenLo.Probes
                 ignoredWater.Add(water);
                 Physics2D.IgnoreCollision(feet, water);
             }
+            if (jumpActive && !Grounded && !restoredContact) RestorePlatformPassage();
         }
 
         void EndDrop()
@@ -199,13 +240,44 @@ namespace HuyenLo.Probes
             dropRequested = false;
         }
 
+        Collider2D GroundContact(float verticalSpeed)
+        {
+            if (verticalSpeed > .1f) return null;
+            Collider2D found = null;
+            int count = feet.GetContacts(contacts);
+            for (int i = 0; i < count; i++)
+            {
+                var other = contacts[i].collider == feet ? contacts[i].otherCollider : contacts[i].collider;
+                if (other == dropping || ignoredWater.Contains(other) || other.isTrigger) continue;
+                // One-way pass-through contacts can point up while the feet are still below the top.
+                if (contacts[i].normal.y > .5f &&
+                    contacts[i].point.y <= feet.bounds.min.y + .04f)
+                {
+                    // Solid support wins if two surfaces meet at the feet.
+                    if (found == null || !IsOneWay(other)) found = other;
+                }
+            }
+            return found;
+        }
+
         private void FixedUpdate() => Step(Time.fixedDeltaTime);
 
         // Same fixed-tick entry used by the isolated Physics2D regression fixture.
         public void Step(float deltaTime)
         {
+            // Keep network timers relative, like RestoreMotor. A long-running
+            // server clock can round the last 20 ms of a buffered jump away.
+            if (surfaces != null)
+            {
+                bufferedUntil -= clock;
+                lastSupportTime -= clock;
+                if (dropping) dropUntil -= clock;
+                clock = 0;
+            }
             clock += deltaTime;
-            if (dropping && (clock >= dropUntil || feet.bounds.max.y < dropping.bounds.min.y))
+            float tolerance = surfaces != null ? 1e-6f : 0f;
+            ReleasePlatforms(reset: false);
+            if (dropping && (clock + tolerance >= dropUntil || feet.bounds.max.y < dropping.bounds.min.y))
                 EndDrop();
             for (int i = ignoredWater.Count - 1; i >= 0; i--)
             {
@@ -227,23 +299,12 @@ namespace HuyenLo.Probes
             var velocity = body.linearVelocity;
             bool wasGrounded = Grounded;
             var previousSupport = support;
-            Grounded = false;
             OnWaterSurface = false;
-            support = null;
-            int count = feet.GetContacts(contacts);
-            for (int i = 0; i < count; i++)
-            {
-                var other = contacts[i].collider == feet ? contacts[i].otherCollider : contacts[i].collider;
-                if (other == dropping || ignoredWater.Contains(other) || other.isTrigger) continue;
-                // One-way pass-through contacts can point up while the feet are still below the top.
-                if (velocity.y <= .1f && contacts[i].normal.y > .5f &&
-                    contacts[i].point.y <= feet.bounds.min.y + .04f)
-                {
-                    Grounded = true;
-                    // Solid support wins if two surfaces meet at the feet.
-                    if (support == null || !IsOneWay(other)) support = other;
-                }
-            }
+            // Moving the body during reconciliation does not rewind Box2D's
+            // contact cache. Only the first replay step uses the snapshot.
+            support = replayFirstStep ? restoredContact : GroundContact(velocity.y);
+            replayFirstStep = false;
+            Grounded = support != null;
             // Retain water-surface trigger support or one-tick teleport contacts while within horizontal bounds.
             if (!Grounded && wasGrounded && previousSupport != null && !ignoredWater.Contains(previousSupport) &&
                 previousSupport != sunkWaterZone && velocity.y <= .1f &&
@@ -308,7 +369,7 @@ namespace HuyenLo.Probes
                 ? waterAbove.GetComponent<BambooProbeSurface>().RunSpeedMultiplier
                 : 1f;
             waterIdleTime = OnWaterSurface && Mathf.Abs(axis) < .01f ? waterIdleTime + deltaTime : 0f;
-            if (OnWaterSurface && !pressed && bufferedUntil < clock && (waterIdleTime >= waterSurfaceGrace || sinkHeld))
+            if (OnWaterSurface && !pressed && bufferedUntil + tolerance < clock && (waterIdleTime >= waterSurfaceGrace || sinkHeld))
             {
                 if (support.isTrigger)
                     sunkWaterZone = support;
@@ -328,7 +389,7 @@ namespace HuyenLo.Probes
             if (pressed && (!jumpActive || velocity.y <= 0f)) bufferedUntil = clock + jumpBufferTime;
             if (released || !held) heldFromStart = false;
 
-            bool started = bufferedUntil >= clock && clock - lastSupportTime <= coyoteTime;
+            bool started = bufferedUntil + tolerance >= clock && clock - lastSupportTime <= coyoteTime + tolerance;
             if (started)
             {
                 velocity.y = launchSpeed;
@@ -384,10 +445,10 @@ namespace HuyenLo.Probes
         {
             var world = gameObject.scene.GetPhysicsScene2D();
             var bounds = feet.bounds;
-            int count = world.OverlapBox(bounds.center, bounds.size, 0f, TriggerFilter, waterOverlaps);
+            int count = world.OverlapBox(bounds.center, bounds.size, 0f, TriggerFilter, overlapHits);
             for (int i = 0; i < count; i++)
-                if (waterOverlaps[i].isTrigger && waterOverlaps[i].TryGetComponent<BambooProbeSurface>(out var water) && water.Water)
-                    return waterOverlaps[i];
+                if (overlapHits[i].isTrigger && overlapHits[i].TryGetComponent<BambooProbeSurface>(out var water) && water.Water)
+                    return overlapHits[i];
             return null;
         }
 
@@ -395,10 +456,10 @@ namespace HuyenLo.Probes
         {
             var world=gameObject.scene.GetPhysicsScene2D();
             var footPoint=new Vector2(body.position.x,feet.bounds.min.y+.05f);
-            int count=world.OverlapPoint(footPoint,TriggerFilter,waterOverlaps);
+            int count=world.OverlapPoint(footPoint,TriggerFilter,overlapHits);
             for(int i=0;i<count;i++)
-                if(waterOverlaps[i].isTrigger && waterOverlaps[i].TryGetComponent<BambooProbeSurface>(out var water) && water.Water)
-                    return waterOverlaps[i];
+                if(overlapHits[i].isTrigger && overlapHits[i].TryGetComponent<BambooProbeSurface>(out var water) && water.Water)
+                    return overlapHits[i];
 
             count=world.Raycast(footPoint,Vector2.up,1.5f,SolidFilter,surfaceHits);
             RaycastHit2D nearest = default;
@@ -416,9 +477,10 @@ namespace HuyenLo.Probes
             return nearestSurface != null && nearestSurface.Water ? nearest.collider : null;
         }
 
-        private void RestoreWater()
+        private void ResetCollisionOverrides()
         {
             EndDrop();
+            ReleasePlatforms(reset: true);
             foreach (var water in ignoredWater) if (water != null) Physics2D.IgnoreCollision(feet, water, false);
             ignoredWater.Clear();
             sunkWaterZone = null;
@@ -435,7 +497,9 @@ namespace HuyenLo.Probes
 
         public void ResetProbe(Vector2 position, bool resetCombat = true)
         {
-            RestoreWater();
+            ResetCollisionOverrides();
+            replayFirstStep = false;
+            restoredContact = null;
             ClearInput();
             transform.position = new Vector3(position.x, position.y, transform.position.z);
             body.position = position;
@@ -449,7 +513,7 @@ namespace HuyenLo.Probes
 
         private void OnDisable()
         {
-            RestoreWater();
+            ResetCollisionOverrides();
             ClearInput();
         }
     }

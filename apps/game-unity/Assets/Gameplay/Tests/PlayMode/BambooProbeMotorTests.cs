@@ -89,6 +89,24 @@ namespace HuyenLo.ProbeTests
         }
 
         [Test]
+        public void WorldApproachStopsBeforeGapsAndRejectsAirborneOrDistantTargets()
+        {
+            Floor(width: 6).gameObject.AddComponent<BambooProbeSurface>();
+            var actor = Actor(new Vector2(0, .05f));
+            Tick(10);
+            bool Reach(float x, float y = 0) =>
+                BambooProbeCombatSession.TryApproachDestination(actor, new Vector2(x, y), 2, out float end) &&
+                BambooProbeCombatSession.HasContinuousGroundSupport(physics, false, actor.Position.x, end, actor.Position.y);
+            Assert.IsTrue(Reach(4));
+            Assert.IsFalse(Reach(6));
+            Assert.IsFalse(Reach(2, 3));
+            Assert.IsFalse(Reach(15));
+            Intent(actor, press: true, held: true);
+            Tick(2);
+            Assert.IsFalse(Reach(4));
+        }
+
+        [Test]
         public void NetworkDropThroughOnlyIgnoresTheRequestingActor()
         {
             Floor();
@@ -106,6 +124,142 @@ namespace HuyenLo.ProbeTests
             Assert.That(first.Position.y, Is.EqualTo(0).Within(.03f));
             Assert.That(second.Position.y, Is.EqualTo(2).Within(.03f));
             Assert.IsFalse(Physics2D.GetIgnoreCollision(first.GetComponent<BoxCollider2D>(), deck));
+        }
+
+        [Test]
+        public void RewindBeforeLandingDoesNotUseFutureFloorContact()
+        {
+            var floor = Floor();
+            var actor = Actor(new Vector2(0, .55f));
+            actor.BindNetworkSurfaces(new Collider2D[] { floor });
+            Tick(4);
+            var falling = actor.CaptureMotor();
+            Assert.IsFalse(falling.grounded);
+            Intent(actor, press: true, held: true);
+            Tick();
+            var expected = actor.Position;
+            Tick(60);
+            Assert.IsTrue(actor.Grounded);
+
+            actor.RestoreMotor(falling);
+            Intent(actor, press: true, held: true);
+            Tick();
+            Assert.IsFalse(actor.Grounded);
+            Assert.That(actor.Position.y, Is.EqualTo(expected.y).Within(.01f));
+            Assert.That(actor.Velocity.y, Is.LessThan(0f));
+        }
+
+        [Test]
+        public void NetworkBufferExpiresAfterTheSixthTickEvenAcrossARewind()
+        {
+            var floor = Floor();
+            var actor = Actor(new Vector2(0, 3));
+            actor.BindNetworkSurfaces(new Collider2D[] { floor });
+            Intent(actor, press: true, held: true);
+            Tick(4);
+            var state = actor.CaptureMotor();
+            actor.RestoreMotor(state);
+            for (int i = 0; i < 2; i++)
+            {
+                Tick();
+                state = actor.CaptureMotor();
+                actor.RestoreMotor(state);
+            }
+            // Simulate the server's contact at the last valid input tick.
+            state.position = Vector2.up * .015f;
+            state.velocity = Vector2.zero;
+            state.contact = 1;
+            actor.RestoreMotor(state);
+            Tick();
+            Assert.That(actor.Velocity.y, Is.GreaterThan(9));
+            state.bufferRemaining -= Dt;
+            actor.RestoreMotor(state);
+            Tick();
+            Assert.That(actor.Velocity.y, Is.LessThan(.1f));
+        }
+
+        [Test]
+        public void RewindToLandingKeepsBufferedJumpOnTheSameTick()
+        {
+            var floor = Floor(oneWay: true);
+            var actor = Actor(new Vector2(0, .45f));
+            actor.BindNetworkSurfaces(new Collider2D[] { floor });
+            Tick(5);
+            Intent(actor, press: true, held: true);
+            Tick();
+            for (int i = 0; i < 6 && actor.Velocity.y < -.1f; ++i) Tick();
+            var landed = actor.CaptureMotor();
+            Assert.That(landed.bufferRemaining, Is.GreaterThan(0f));
+            Tick();
+            var expected = actor.Velocity.y;
+            Assert.That(expected, Is.GreaterThan(9f));
+            Tick(5);
+
+            actor.RestoreMotor(landed);
+            Intent(actor, held: true);
+            Tick();
+            Assert.That(actor.Velocity.y, Is.EqualTo(expected).Within(.01f));
+        }
+
+        [TestCase(9)]
+        [TestCase(10)]
+        [TestCase(11)]
+        [TestCase(12)]
+        [TestCase(13)]
+        [TestCase(14)]
+        [TestCase(15)]
+        [TestCase(16)]
+        public void RewindDuringOneWayAscentPreservesJumpHeight(int rewind)
+        {
+            var floor = Floor();
+            var bridge = Floor(2.25f, true);
+            var actor = Actor(new Vector2(0, .05f));
+            actor.BindNetworkSurfaces(new Collider2D[] { floor, bridge });
+            Tick(10);
+            void JumpStep(int tick)
+            {
+                Intent(actor, press: tick == 0 || tick == 12,
+                    held: tick < 5 || tick >= 12 && tick < 24, release: tick == 5 || tick == 24);
+                Tick();
+            }
+            for (int i = 0; i < rewind; i++) JumpStep(i);
+            var state = actor.CaptureMotor();
+            Assert.That(state.velocity.y, Is.GreaterThan(0));
+            Assert.That(state.position.y, Is.LessThan(2.25f));
+            for (int i = rewind; i < rewind + 15; i++) JumpStep(i);
+            var expected = actor.Position;
+            Assert.That(expected.y, Is.GreaterThan(2.25f));
+            actor.RestoreMotor(state);
+            for (int i = rewind; i < rewind + 15; i++) JumpStep(i);
+            Assert.That(actor.Position.y, Is.EqualTo(expected.y).Within(.01f), "Restored from " + state.position);
+            Tick(45);
+            Assert.That(actor.Grounded, Is.True);
+            Assert.That(actor.Position.y, Is.EqualTo(2.25f).Within(.03f));
+        }
+
+        [Test]
+        public void RewindInsideBridgeDoesNotDisableAnotherActorsSupportOrSurviveReset()
+        {
+            var floor = Floor();
+            var bridge = Floor(2.25f, true);
+            var actor = Actor(new Vector2(-1, .05f));
+            var other = Actor(new Vector2(1, 2.3f));
+            actor.BindNetworkSurfaces(new Collider2D[] { floor, bridge });
+            Tick(10);
+            Intent(actor, press: true, held: true);
+            Tick(11);
+            var ascending = actor.CaptureMotor();
+            Tick(18);
+            actor.RestoreMotor(ascending);
+            Intent(actor, held: true);
+            Tick();
+            Assert.That(actor.Position.y, Is.LessThan(2.25f));
+            Assert.IsTrue(other.Grounded);
+
+            actor.ResetProbe(new Vector2(-1, 2.4f));
+            Tick(25);
+            Assert.That(actor.Position.y, Is.EqualTo(2.25f).Within(.03f));
+            Assert.That(other.Position.y, Is.EqualTo(2.25f).Within(.03f));
         }
 
         [Test]

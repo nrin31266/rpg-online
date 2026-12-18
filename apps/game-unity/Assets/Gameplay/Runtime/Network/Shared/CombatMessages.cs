@@ -49,6 +49,12 @@ namespace HuyenLo.Probes.Network
         public long gold;
     }
 
+    // Owner-only snapshot. Retained on resume, never used to calculate rewards.
+    public struct JourneySession : IBroadcast
+    {
+        public int epoch, points, normal, linh, bosses, quests, chapters, wins;
+    }
+
     public struct CastEvent : IBroadcast
     {
         public int epoch, skill, slot, life;
@@ -69,6 +75,6 @@ namespace HuyenLo.Probes.Network
         public int epoch, slot, life, amount;
         public uint player;
         public Vector2 position;
-        public bool critical;
+        public bool critical, fromOwner;
     }
 }

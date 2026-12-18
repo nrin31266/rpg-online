@@ -207,6 +207,9 @@ namespace HuyenLo.Probes.UI
 
         private void Awake()
         {
+            // Keep the entire reference canvas visible while a desktop window changes aspect.
+            var scaler = GetComponentInParent<CanvasScaler>();
+            if (scaler) scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
             combat = FindAnyObjectByType<BambooProbeCombatSession>();
             motor = combat != null ? combat.GetComponent<BambooProbeMotor>() : FindAnyObjectByType<BambooProbeMotor>();
             economy = FindAnyObjectByType<ArenaEconomySession>();
@@ -360,6 +363,7 @@ namespace HuyenLo.Probes.UI
 
         private void Update()
         {
+            DesktopDisplayOptions.HandleShortcut();
             if (IsStartMenuOpen)
             {
                 if (EventSystem.current != null) EventSystem.current.sendNavigationEvents = false;

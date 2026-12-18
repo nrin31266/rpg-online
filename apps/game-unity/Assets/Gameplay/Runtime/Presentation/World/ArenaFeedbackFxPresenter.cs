@@ -56,6 +56,22 @@ namespace HuyenLo.Probes.Presentation
         public int ActiveCount { get; private set; }
         public string LastPlayedFxName { get; private set; }
 
+        // Keep the authored frames through scene unload without copying the player,
+        // the simulation or the live effect pool. Activate a clone in each new zone.
+        public ArenaFeedbackFxPresenter CreateTemplate(Transform parent)
+        {
+            var host = new GameObject("FeedbackTemplate");
+            host.SetActive(false);
+            host.transform.SetParent(parent, false);
+            var copy = host.AddComponent<ArenaFeedbackFxPresenter>();
+            copy.spriteMaterial = spriteMaterial;
+            copy.levelUpFrames = levelUpFrames;
+            copy.healFrames = healFrames;
+            copy.mpFrames = mpFrames;
+            copy.questSparkleFrames = questSparkleFrames;
+            return copy;
+        }
+
         private void Awake()
         {
             EnsurePool();

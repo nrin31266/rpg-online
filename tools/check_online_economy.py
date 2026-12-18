@@ -24,12 +24,21 @@ def internal(route, **data):
     return result
 
 
+def legacy_items():
+    # Explicit disposable ONL-10 save. New player registration always starts empty.
+    return [dict(id=0, location=location, slot=slot, templateId=template, rarity=0,
+                 enhancement=0, quantity=quantity, binding=binding)
+            for location, slot, template, quantity, binding in (
+                (2, 0, "wpn_khuyet_nhan_kiem", 1, 1), (0, 0, HP, 5, 0),
+                (0, 1, MP, 5, 0), (0, 2, "food_1_mach_huong_binh", 5, 0))]
+
+
 def provision(label, head, x, y):
     account, cid, token = api.create(head)
     ticket = api.post(f"/api/v1/characters/{cid}/ticket", {}, bearer=token)
     actor = internal("leases/claim", serverInstanceId="fixture", characterId=cid, ticketId=ticket["ticketId"])
     ref = dict(characterId=cid, sessionGeneration=actor["sessionGeneration"])
-    items = actor["items"]
+    items = legacy_items()
     for slot, (template, level, quantity) in enumerate(zip((*ARMOR, STONE), [3, 0, 7, 0], [1, 1, 1, 10000]), 3):
         items.append(dict(id=0, location=0, slot=slot, templateId=template, rarity=0,
                           enhancement=level, quantity=quantity, binding=0))
@@ -69,10 +78,10 @@ def prepare(path):
 class Avatar(Player):
     async def snapshot(self, request=0):
         match = await self.expect(r"INVENTORY revision=(\d+) gold=(\d+) pending=False request=" +
-                                  str(request) + r" slots=(\S+) notice=([^\n]*)")
+                                  str(request) + r" slots=(\S*) notice=([^\n]*)")
         self.rev, self.gold = map(int, match.group(1, 2))
         self.rows = {}
-        for row in match[3].split(","):
+        for row in filter(None, match[3].split(",")):
             place, slot, uid, name, count, level, binding = row.split(":")
             assert uid not in self.rows and int(uid) > 0
             self.rows[uid] = (name, int(count), int(level), int(place), int(slot), int(binding))
@@ -147,14 +156,32 @@ async def race(a, b, drops):
     print("PASS split/merge, NPC distance, HP/MP, cooldown, food and inventory panel")
 
 
+async def expect_restored(p):
+    match = await p.expect(r"VITALS hp=(\d+) mp=(\d+) .*maxHp=\1 maxMp=\2\b")
+    assert int(match[1]) > 12 and int(match[2]) > 5
+
+
 async def shops(p, index):
     if index == 2:
+        await p.expect(r"VITALS hp=12 mp=5 ")
+        before = p.gold, p.rows
+        for _ in range(2):
+            assert "Mộc An" in await p.do("Rest", change=False)
+            await expect_restored(p)
+            assert (p.gold, p.rows) == before
+        print("PASS rest at Mộc An twice, full vitals, unchanged inventory and gold")
         await p.do("Deposit:" + p.find(HP) + ":2")
         assert p.count(HP, 1) == 2 and p.count(HP) == 3
         await p.do("Withdraw:" + p.find(HP, 1) + ":2")
         assert p.count(HP, 1) == 0 and p.count(HP) == 5
         print("PASS storage, partial deposit and withdraw")
     elif index == 3:
+        # Standing by the forge cannot substitute Bách Luyện for Mộc An.
+        before = p.gold, p.rows
+        assert "2 m" in await p.do("Rest:0:1:0::2", change=False)
+        await p.expect(r"VITALS hp=12 mp=5 ")
+        assert (p.gold, p.rows) == before
+        print("PASS rest rejected out of range")
         src, dst, high = [p.find(x) for x in ARMOR]
         await p.do(f"Transfer:{src}:1:{high}", False)
         for item, level, cost, stones in [(src, 4, 550, 3), (high, 8, 3200, 14)]:
@@ -200,6 +227,9 @@ async def exercise(args):
             if args.phase == "verify":
                 assert [p.rev, p.gold, {k: list(r) for k, r in p.rows.items()}] == expect[str(p.cid)]
                 assert not any(d in p.read() for d in drops[:2])
+                if i == 2:
+                    await expect_restored(p)
+                    print("PASS full HP/MP after logout and restart")
                 print("PASS persisted state", p.cid, p.rev)
             elif i == 1:
                 await race(*clients, drops)

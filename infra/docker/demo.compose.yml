@@ -1,0 +1,18 @@
+# Demo only. Never merge this overlay into a hosted world.
+services:
+  backend:
+    ports: !override
+      - "${HUYENLO_BIND_ADDRESS:?}:${HUYENLO_API_PORT:?}:8443"
+      - "127.0.0.1:${HUYENLO_OPS_PORT:?}:8444"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Demo
+      Kestrel__Endpoints__Operator__Url: https://0.0.0.0:8444
+      Kestrel__Endpoints__Operator__Certificate__Path: /tls/leaf.pem
+      Kestrel__Endpoints__Operator__Certificate__KeyPath: /tls/leaf.key
+      HuyenLo__DemoEnabled: "true"
+      HuyenLo__DemoGm: ${HUYENLO_DEMO_GM:?}
+      HuyenLo__DemoObserver: ${HUYENLO_DEMO_OBSERVER:?}
+  dedicated:
+    environment:
+      HUYENLO_DEMO: "1"
+      HUYENLO_TICK_STATS: "1"

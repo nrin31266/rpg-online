@@ -867,7 +867,7 @@ namespace HuyenLo.Probes.UI
             SetDetailBagActions(showSplit, showDiscard);
         }
 
-        private static string SkillDisplayName(int idx) => idx switch
+        public static string SkillDisplayName(int idx) => idx switch
         {
             0 => "Kiếm Pháp Tân Lữ",
             1 => "Thanh Phong Trảm",
@@ -879,7 +879,7 @@ namespace HuyenLo.Probes.UI
             _ => "Kỹ năng"
         };
 
-        private static string SkillFullDescription(int idx) => idx switch
+        public static string SkillFullDescription(int idx) => idx switch
         {
             0 => "Đòn chém cơ bản của Tân Lữ. Không tốn Linh lực.",
             1 => "Kiếm S1 — Thanh Phong Kiếm Phổ: Chém lướt đơn mục tiêu tầm trung, chi phí MP thấp.",

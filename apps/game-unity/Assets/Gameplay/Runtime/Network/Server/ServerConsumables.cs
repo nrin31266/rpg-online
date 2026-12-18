@@ -104,6 +104,30 @@ namespace HuyenLo.Probes.Network
             yield return LoadDrops();
             economyReady = true;
             Debug.Log($"ECONOMY_READY drops={ground.Count}");
+            if (Environment.GetEnvironmentVariable("HUYENLO_REPORT_READY") == "1")
+                StartCoroutine(ReportReadiness());
+            demoEnabled = Environment.GetEnvironmentVariable("HUYENLO_DEMO") == "1";
+            if (demoEnabled)
+                StartCoroutine(PollDemo());
+        }
+
+        [Serializable]
+        sealed class WorldHeartbeat
+        {
+            public int protocol = OnlineConfig.Protocol;
+            public string serverId = OnlineConfig.ServerInstanceId;
+        }
+
+        IEnumerator ReportReadiness()
+        {
+            var message = new WorldHeartbeat();
+            var interval = new WaitForSecondsRealtime(3);
+            while (host.Ready && economyReady && NetworkManager.IsServerStarted)
+            {
+                var post = new Post<Ack>();
+                yield return post.Send("world/heartbeat", message);
+                yield return interval;
+            }
         }
 
         void Consume(NetworkConnection connection, UseConsumableIntent msg)
@@ -224,7 +248,7 @@ namespace HuyenLo.Probes.Network
             }
             Debug.Log($"POTION_ACCEPT id={p.Id} seq={d.sequence} tick={tick} before={before} after={after} publishMs={ms:F3}");
             SendOwner(p);
-            SendInventory(p, "Đã dùng " + def.displayName);
+            SendInventory(p, "Đã dùng " + def.displayName, hp ? PotionCue.Hp : PotionCue.Mp);
             StartCoroutine(DebitPotion(p, d));
         }
 
@@ -286,7 +310,7 @@ namespace HuyenLo.Probes.Network
                     hp += p.food.foodHpPerTick;
                     mp += p.food.foodMpPerTick;
                 }
-                if (p.duel != null && !p.duel.Movable || hp == 0 && mp == 0) continue;
+                if (p.duel != null && !p.duel.CanRegenerate || hp == 0 && mp == 0) continue;
                 var cp = p.state.checkpoint;
                 cp.hp = Math.Min(p.stats.MaxHp, cp.hp + hp);
                 cp.mp = Math.Min(p.stats.MaxMp, cp.mp + mp);

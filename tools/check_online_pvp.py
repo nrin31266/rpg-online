@@ -2,7 +2,9 @@
 
 import asyncio
 import copy
+import json
 import os
+from pathlib import Path
 import re
 import time
 
@@ -12,6 +14,48 @@ from check_online_quest_saves import seed
 from check_online_quests import VILLAGE, Traveler, api, close_players, parser_for_quests
 
 ARENA = "mock_luanvodai"
+POSE = re.compile(
+    r"DUEL_POSE ack=(\d+) x=([\d.]+) y=([\d.]+) facing=(-?\d+) peerX=([\d.]+) "
+    r"peerY=([\d.]+) peerFacing=(-?\d+) cameraX=([\d.]+) action=(\S+)"
+)
+
+
+def court():
+    source = Path(__file__).resolve().parents[1] / "art-source/map-integration/exports/luan-vo-dai/spatial.json"
+    a, b = json.loads(source.read_text(encoding="utf-8"))["matchSpawns"]
+    assert (a["id"], a["facing"], b["id"], b["facing"]) == ("A", "right", "B", "left")
+    left, floor = a["local"]
+    right, other_floor = b["local"]
+    assert left < right and floor == other_floor
+    return left, right, floor
+
+
+async def check_countdown(a, b, c, d):
+    left, right, floor = court()
+    # Try regular movement and jump, then bypass prediction in one QA client
+    # to exercise the Dedicated guard on fresh, valid motor inputs.
+    attempts = [(a, "right"), (b, "left"), (c, "doublejump"), (d, "duelMotionProbe")]
+    mark(a, b, c, d)
+    for p, command in attempts:
+        p.send(command)
+    await asyncio.gather(*(p.expect("DUEL_POSE .*action=" + command, 3) for p, command in attempts))
+    await asyncio.sleep(1)
+    for p, command in attempts:
+        samples = [row for row in POSE.findall(p.read()) if row[-1] == command]
+        p.send("idle")  # Sending a command advances the log cursor.
+        assert len(samples) >= 3 and int(samples[-1][0]) > int(samples[0][0]), (p.name, samples)
+        expected, opponent, direction = (left, right, 1) if p in (a, c) else (right, left, -1)
+        for _, x, y, facing, px, py, pf, camera, _ in samples:
+            assert abs(float(x) - expected) < .02 and abs(float(px) - opponent) < .02, (p.name, x, px)
+            assert abs(float(y) - floor) < .04 and abs(float(py) - floor) < .04, (p.name, y, py)
+            assert int(facing) == direction and int(pf) == -direction, (p.name, facing, pf)
+            assert abs(float(camera) - (left + right) / 2) < .02, (p.name, camera)
+    print("PASS mirrored spawns, opposing directions, centered cameras and locked countdown in both worlds")
+
+
+async def approach(a):
+    # Only walk after the ACTIVE acknowledgement. The invitee starts at B.
+    await a.walk(ARENA, court()[1] - .85, jump=False)
 
 
 def mark(*players):
@@ -28,10 +72,12 @@ async def invite(a, b, stake=1000, npc=False):
 
 
 async def accept(a, b):
+    mark(a, b)
     b.send("duel:Accept")
     await asyncio.gather(*(p.expect("DUEL phase=Prepare", 38) for p in [a, b]))
     for p in (a, b):
         await p.expect("WORLD_ENTER " + ARENA)
+        await p.expect(f"SHARED_HUD {ARENA} tracker=False")
         await p.expect("LOCAL zone=" + ARENA + " .*peers=1")
     print("PASS prepare", a.cid, b.cid)
 
@@ -47,8 +93,14 @@ async def home(player, gold, journey, auto=False):
     if not auto:
         player.send("duel:Return")
     await player.expect("WORLD_ENTER " + VILLAGE, 72 if auto else 20)
+    await player.expect(f"SHARED_HUD {VILLAGE} tracker=True")
     await player.expect(f"VITALS hp=100 mp=50 .*gold={gold} journey={journey}")
     player.rev = int(re.findall(r"INVENTORY revision=(\d+)", player.read())[-1])
+    # Repeated phase snapshots must not replay audio. A pre-fight refund is silent.
+    visit = player.log.read_text().rsplit("WORLD_ENTER " + ARENA + " ", 1)[1]
+    heard = re.findall(r"CUE epoch=\d+ event=(DuelStart|DuelEnd)", visit)
+    expected = [] if "outcome=SYSTEM_ABORT" in visit else ["DuelStart", "DuelEnd"]
+    assert heard == expected, (player.name, heard, expected)
     print("PASS restored", player.cid, gold, journey)
 
 
@@ -57,6 +109,11 @@ async def cast(p, skill, serial):
 
 
 async def quotas(a, b):
+    # Enable automatic supplies on both fighters. During the duel only
+    # deliberate manual presses may reach the consumable validator.
+    for player in (a, b):
+        player.send("econ:Supplies:80:80:1")
+        await player.expect("LOCAL .*action=econ:Supplies:80:80:1")
     for i in range(3):
         for j in range(3):
             await cast(a, 3, 3 * i + j)
@@ -72,6 +129,15 @@ async def quotas(a, b):
         p.send(f"econ:{item}:0:4")
         p.request += 1
         await p.expect("Đã dùng đủ 3 bình")
+        latest = re.findall(r"INVENTORY .*? request=(\d+)", p.read())
+        assert latest and int(latest[-1]) == p.request, (p.cid, latest, p.request)
+        p.send("econ:Supplies:0:0:0")
+        await p.expect("LOCAL .*action=econ:Supplies:0:0:0")
+    for p, expected in [(a, "Mp fx=fx_mp_aura"), (b, "Hp fx=fx_heal_aura")]:
+        cues = re.findall(r"POTION_CUE epoch=\d+ kind=(.*)", p.log.read_text())
+        assert cues == [expected] * 3, (p.name, cues)
+    print("PASS manual HP and MP effects once per accepted use, no fourth effect")
+    print("PASS no automatic consumable requests during active duel")
     print("PASS fourth HP/MP blocked")
 
 
@@ -104,6 +170,7 @@ async def exercise(args):
         for p in (a, b, c):
             await p.quest("Accept", quest="Q9")
             await p.quest("Accept", quest="Q10")
+            await p.expect(r"JOURNAL .* Q9=InProgress ")
         if args.expiry:
             await invite(a, b, 10000)
             await b.expect("DUEL phase=None", 23)
@@ -117,9 +184,7 @@ async def exercise(args):
         d.link.delay, d.link.loss = .055, .03
         await asyncio.gather(invite(a, b, npc=True), invite(c, d))
         await asyncio.gather(accept(a, b), accept(c, d))
-        for p in group:
-            mark(p)
-        await asyncio.gather(a.walk(ARENA, 9.65, jump=False), c.walk(ARENA, 9.65, jump=False))
+        await check_countdown(*group)
         await cast(a, 3, "early")
         await line(b, a, "Trận thứ nhất", [c, d])
         await line(c, d, "Trận thứ hai", [a, b])
@@ -131,6 +196,7 @@ async def exercise(args):
         await capture(b, "prepare")
         await active(*group)
         began = time.monotonic()
+        await asyncio.gather(approach(a), approach(c))
         for i in range(5):
             mark(c)
             await cast(d, 6, i)
@@ -161,6 +227,8 @@ async def exercise(args):
         await loser.expect("DUEL phase=Result .*outcome=WIN won=False payout=0 fee=200 .*q9=True", 8)
         await capture(b, "result")
         await asyncio.gather(home(winner, 15800, 200), home(loser, 14000, 0))
+        winner.assert_journey(200, wins=1)
+        loser.assert_journey(0)
         if args.potions:
             await asyncio.gather(a.snapshot(a.request), b.snapshot(b.request))
             assert (a.count(MP), b.count(HP)) == (initial[0] - 3, initial[1] - 3)
@@ -170,6 +238,8 @@ async def exercise(args):
             await p.quest("TurnIn", quest="Q9")
             await p.quest("TurnIn", quest="Q9", change=False)
             await p.expect("QUEST id=Q10 state=2")
+            await p.expect(r"JOURNAL .* Q9=Completed ")
+            assert p.log.read_text().count("event=QuestComplete") == 1
         print("PASS KO, payout, independent Q9 once for both, Q10 preserved")
         if args.blackout:
             # Disconnect both UDP relays before either client can send a graceful quit.
@@ -205,6 +275,7 @@ async def exercise(args):
             await d.quit()
             await c.expect("DUEL phase=Result .*outcome=SYSTEM_ABORT .*payout=1000 fee=0")
             await home(c, 15800, 200)
+            c.assert_journey(200, wins=1)
             e = create("Relog", 1, d)
             await start(e)
             assert e.gold == 14000
@@ -214,6 +285,7 @@ async def exercise(args):
             await e.quit()
             await c.expect("DUEL phase=Result .*outcome=FORFEIT won=True payout=1800")
             await home(c, 16600, 400)
+            c.assert_journey(400, wins=2)
             f = create("Again", 1, d)
             await start(f)
             assert f.gold == 13000

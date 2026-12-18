@@ -57,6 +57,7 @@ namespace HuyenLo.Probes.Network
             public string deathId = Guid.NewGuid().ToString(), serverInstanceId = OnlineConfig.ServerInstanceId;
             public string mapId, mobId;
             public bool linhBien;
+            [NonSerialized] public bool boss;
             public int slot, life;
             public Grant[] grants;
             public Drop[] drops;
@@ -65,7 +66,7 @@ namespace HuyenLo.Probes.Network
         void Hurt(Mob m, long actor, int damage, bool crit, int skill)
         {
             int actual = Math.Min(m.hp, damage);
-            Popup(m, actual, crit);
+            Popup(m, actual, crit, actor: actor);
             if (actual <= 0) return;
             m.dirty = true;
             m.engaged = true;
@@ -101,7 +102,7 @@ namespace HuyenLo.Probes.Network
                 var def = QuestCatalog.Get(q.questId);
                 if (def == null || (uint)q.activeGroup >= def.steps.Length) continue;
                 var step = def.steps[q.activeGroup];
-                if (q.questId is "Q9" or "Q11" ||
+                if (q.questId == "Q9" ||
                     (step.objectiveKind == QuestObjectiveKind.Kill ? step.targetId : step.dropMobId) != m.def.id ||
                     step.requiresLinhBien && !m.linh ||
                     step.requiresIntroSkill && (step.targetMapId != QuestSession.MapForZone(p.zone.id) ||
@@ -113,6 +114,14 @@ namespace HuyenLo.Probes.Network
                 c.introFinish = step.requiresIntroSkill && m.hp == 0;
                 break;
             }
+        }
+
+        static bool MatchesMap(Quest row, string zone)
+        {
+            if (row.questId is not ("Q4" or "Q8" or "Q10" or "Q11")) return true;
+            var step = QuestCatalog.Get(row.questId).steps[row.activeGroup];
+            return step.targetMapId == QuestSession.MapForZone(zone) ||
+                row.questId == "Q10" && Objective.Read(row).version < 2;
         }
 
         void Settle(Mob m)
@@ -153,7 +162,7 @@ namespace HuyenLo.Probes.Network
                 var reward = rewards.Find(r => r.ActorId == i + 1);
                 bool quest = (c.quest != "Q6" || c.introFinish) && MeetsCreditThreshold(c.questDamage, m.stats.hp, boss) &&
                     p.state.quests?.Any(q => q.questId == c.quest && q.activeGroup == c.group &&
-                        q.state == (int)QuestState.InProgress) == true;
+                        q.state == (int)QuestState.InProgress && MatchesMap(q, p.zone.id)) == true;
                 if (!quest && journey == 0 && reward.Exp == 0 && reward.Gold == 0) continue;
                 grants.Add(new Grant { recipient = p, characterId = p.Id, sessionGeneration = p.state.sessionGeneration,
                     goldGain = reward.Gold, exp = reward.Exp, journeyGain = journey, questId = quest ? c.quest : "",
@@ -162,7 +171,7 @@ namespace HuyenLo.Probes.Network
             var drops = RollDrops(m, ids, levels, top, contributors.ToArray());
             if (grants.Count == 0 && drops.Length == 0) return;
             var batch = new Death { slot = m.slot, life = m.life, mapId = m.world.zone.id, mobId = m.def.id, linhBien = m.linh,
-                grants = grants.ToArray(), drops = drops };
+                boss = m.boss != null, grants = grants.ToArray(), drops = drops };
             foreach (var grant in batch.grants) grant.recipient.mutations.Enqueue(batch);
             queue.Enqueue(batch);
             if (queue.Count == 1) StartCoroutine(CommitDeaths());
@@ -183,7 +192,7 @@ namespace HuyenLo.Probes.Network
             var step = QuestCatalog.Get(q.id).steps[q.group];
             Right DropItem(string id) => NewRight(p, q.id, batch.deathId, id, g.position);
             g.outcome = "credit";
-            if (q.id == "Q4")
+            if (q.id == "Q4" && q.version < 2)
             {
                 if (q.count < 5 && ++q.count == 5)
                 {
@@ -193,16 +202,17 @@ namespace HuyenLo.Probes.Network
             }
             else if (step.objectiveKind == QuestObjectiveKind.Collect)
             {
-                int need = q.id == "Q8" ? 2 : 3;
+                int need = q.id == "Q10" && q.group == 0 ? step.requiredCount : q.Materials;
                 string id = step.targetId;
                 if (Count(p.state.items, id) + p.state.rights.Count(r => r.questId == q.id && r.templateId == id) >= need)
                     g.outcome = "full";
-                else if (UnityEngine.Random.value < step.dropChance)
+                else if (q.dryKills >= QuestStepDefinition.MaxDryKills || UnityEngine.Random.value < step.dropChance)
                 {
+                    q.dryKills = 0;
                     g.rights = new[] { DropItem(id) };
                     g.outcome = "drop";
                 }
-                else g.outcome = "miss";
+                else { q.dryKills++; g.outcome = "miss"; }
             }
             else if (++q.count >= step.requiredCount)
             {
@@ -294,6 +304,13 @@ namespace HuyenLo.Probes.Network
                     c.exp = g.exp;
                     c.gold += g.goldGain;
                     c.journey += g.journeyGain;
+                    if (g.journeyGain > 0)
+                    {
+                        p.journey.points += g.journeyGain;
+                        if (batch.boss) p.journey.bosses++;
+                        else if (batch.linhBien) p.journey.linh++;
+                        else p.journey.normal++;
+                    }
                     var a = p.state.attributes;
                     a.str += g.strGain;
                     a.vit += g.vitGain;

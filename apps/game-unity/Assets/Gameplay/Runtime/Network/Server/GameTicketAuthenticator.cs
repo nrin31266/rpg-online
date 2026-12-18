@@ -33,8 +33,9 @@ namespace HuyenLo.Probes.Network
             public BambooProbeMotor motor;
             public int epoch;
             public bool claiming, ready, closed, writing, moving;
-            public float deadline, nextInspect, lastInput;
+            public float deadline, nextInspect, lastInput, nextReport;
             public InputQueue inputs;
+            public byte huntSequence;
             public InspectResult profile;
             public NetworkPlayerSnapshot previousPose;
             public long seq;
@@ -59,6 +60,7 @@ namespace HuyenLo.Probes.Network
             RegisterEconomy(manager);
             manager.ServerManager.RegisterBroadcast<QuestIntent>((c, msg, _) => QuestAction(c, msg));
             manager.ServerManager.RegisterBroadcast<MovementIntent>(Input);
+            manager.ServerManager.RegisterBroadcast<DiagnosticMarker>(MarkReport);
             manager.ServerManager.RegisterBroadcast<ZoneTransferIntent>(Transfer);
             manager.ServerManager.OnRemoteConnectionState += Remote;
             manager.SceneManager.OnClientPresenceChangeEnd += Presence;
@@ -119,6 +121,7 @@ namespace HuyenLo.Probes.Network
         void Load(Player p)
         {
             p.epoch++;
+            p.huntSequence = 0;
             p.ready = false;
             p.deadline = Time.realtimeSinceStartup + 60;
             p.inputs = new InputQueue();
@@ -137,6 +140,7 @@ namespace HuyenLo.Probes.Network
                 !p.Live || !p.zone || change.Scene != p.zone.gameObject.scene || p.ready && !p.rejoining) return;
             bool resumed = p.rejoining;
             p.rejoining = false;
+            p.trace = demoEnabled ? new Queue<MotionSample>(TraceCapacity) : null;
             p.ready = true;
             p.motor.GetComponent<Rigidbody2D>().simulated = p.state.checkpoint.hp > 0;
             // An actor at the same anchor must not eject another player from the floor.
@@ -145,7 +149,8 @@ namespace HuyenLo.Probes.Network
                     Physics2D.IgnoreCollision(p.motor.GetComponent<Collider2D>(), other.motor.GetComponent<Collider2D>());
             IssueToken(p);
             NetworkManager.ServerManager.Broadcast(p.connection, new WorldAdmission {
-                epoch = p.epoch, map = p.zone.id, position = p.motor.Position, owner = p.profile.player
+                epoch = p.epoch, map = p.zone.id, position = p.motor.Position,
+                owner = p.profile.player, huntSequence = p.huntSequence
             });
             foreach (var other in writers.Values)
             {
@@ -170,7 +175,7 @@ namespace HuyenLo.Probes.Network
             viewer != target && Active(viewer) && InWorld(target) && viewer.zone == target.zone;
 
         NetworkPlayerSnapshot Sample(Player p, int recipientEpoch) => new NetworkPlayerSnapshot {
-            epoch = recipientEpoch, tick = tick, spawn = p.profile.player.spawn,
+            epoch = recipientEpoch, tick = tick, spawn = p.profile.player.spawn, huntSequence = p.huntSequence,
             position = p.motor.Position, velocity = p.motor.Velocity, grounded = p.motor.Grounded,
             facing = p.motor.Facing, hp = p.state.checkpoint.hp, onWater = p.motor.OnWaterSurface,
             submerged = p.motor.Submerged
@@ -213,14 +218,42 @@ namespace HuyenLo.Probes.Network
             }
         }
 
+        [Serializable]
+        sealed class Incident
+        {
+            public string id, map;
+            public long characterId, generation;
+            public uint serverTick, acknowledged;
+            public int epoch;
+            public MotionSample[] trace;
+        }
+
+        void MarkReport(NetworkConnection c, DiagnosticMarker marker, Channel channel)
+        {
+            if (!players.TryGetValue(c.ClientId, out var p) || !Active(p) || p.epoch != marker.epoch ||
+                Time.realtimeSinceStartup < p.nextReport || !Guid.TryParseExact(marker.id, "N", out var key) ||
+                key == Guid.Empty) return;
+            p.nextReport = Time.realtimeSinceStartup + 10;
+            var incident = new Incident {
+                id = key.ToString("N"), map = p.zone.id, characterId = p.Id,
+                generation = p.state.sessionGeneration, serverTick = tick, acknowledged = p.inputs.Acknowledged,
+                epoch = p.epoch, trace = p.trace?.ToArray()
+            };
+            Debug.Log($"REPORT id={incident.id} actor={p.Id} zone={p.zone.id} tick={tick} ack={incident.acknowledged}");
+            StartCoroutine(new Post<Ack>().Send("world/incident", incident));
+        }
+
         void Input(NetworkConnection c, MovementIntent input, Channel channel)
         {
             if (!players.TryGetValue(c.ClientId, out var p) || !Active(p) ||
                 p.epoch != input.epoch || p.state.checkpoint.hp <= 0) return;
-            p.lastInput = Time.realtimeSinceStartup;
             p.inputs.Push(input.older);
             p.inputs.Push(input.previous);
-            p.inputs.Push(input.current);
+            if (p.inputs.Push(input.current))
+                p.lastSeen = p.lastInput = Time.realtimeSinceStartup;
+            // Keep acknowledging fresh ticks for liveness, but never carry a
+            // pre-fight press, burst or repeated direction across the ACTIVE ACK.
+            if (p.duel != null && p.duel.phase != DuelPhase.Active) p.inputs.DiscardPending();
         }
 
         // Opt-in wall time of the Dedicated gameplay step, excluding transport and logging.
@@ -255,7 +288,7 @@ namespace HuyenLo.Probes.Network
                 }
                 if (!Active(p) || !p.Alive) continue;
                 var input = p.inputs.Next();
-                if (combatClock < p.lockUntil || p.duel != null && !p.duel.Movable) input = default;
+                if (combatClock < p.lockUntil || p.duel != null && p.duel.phase != DuelPhase.Active) input = default;
                 input.Apply(p.motor);
             }
             foreach (var p in writers.Values)
@@ -271,12 +304,14 @@ namespace HuyenLo.Probes.Network
                 foreach (var p in players.Values)
                     if (Active(p))
                         NetworkManager.ServerManager.Broadcast(p.connection, new AuthoritativeMotorState {
-                            epoch = p.epoch, tick = tick, acknowledged = p.inputs.Acknowledged, state = p.motor.CaptureMotor()
+                            epoch = p.epoch, tick = tick, acknowledged = p.inputs.Acknowledged,
+                            huntSequence = p.huntSequence, state = p.motor.CaptureMotor()
                         }, true, Channel.Unreliable);
             if (!SnapshotTick) return;
             foreach (var p in writers.Values)
             {
                 if (!InWorld(p)) continue;
+                if (p.trace != null && tick % 5 == 0 && Active(p)) p.RecordMotion(tick);
                 var sample = Sample(p, 0);
                 if (tick % 25 != 0 && sample.SamePose(p.previousPose)) continue;
                 p.previousPose = sample;
@@ -296,7 +331,8 @@ namespace HuyenLo.Probes.Network
             foreach (var exit in p.zone.exits)
             {
                 bool gate = exit.destination == "mock_coancamdia";
-                string prerequisite = gate ? "Q10" : exit.quest;
+                bool legacy = gate && p.state.quests.Any(q => q.questId == "Q12" && q.state is 2 or 3 or 4);
+                string prerequisite = gate ? (legacy ? null : "Q11") : exit.quest;
                 if (exit.destination == ArenaMockZoneManager.LuanVoDaiZoneId || exit.id != intent.exitId || !WorldInteractableSession.InsideExit(p.motor.Position, exit.feet) ||
                     p.state.character.level < (gate ? 17 : exit.level) || (!string.IsNullOrEmpty(prerequisite) &&
                     p.state.quests?.Any(q => q.questId == prerequisite && q.state == (int)QuestState.Completed) != true)) continue;
@@ -416,7 +452,7 @@ namespace HuyenLo.Probes.Network
                 p.detached = true;
                 p.use = null;
                 p.graceUntil = Mathf.Min(p.lastSeen + GraceSeconds, p.leaseUntil);
-                Debug.Log($"GRACE id={p.Id} epoch={p.epoch}");
+                Debug.Log($"GRACE id={p.Id} epoch={p.epoch} silent={Time.realtimeSinceStartup - p.lastSeen:F3}s ack={p.inputs.Acknowledged}");
                 return;
             }
             CloseWriter(p);

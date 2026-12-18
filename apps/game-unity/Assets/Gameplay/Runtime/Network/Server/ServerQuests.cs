@@ -23,7 +23,15 @@ namespace HuyenLo.Probes.Network
         // One row per accepted quest. Never infer progress from elapsed time or client UI.
         [Serializable] sealed class Objective
         {
-            public int version = 1, count, hp, mp, talks;
+            public int version = 1, count, hp, mp, talks, seals, dryKills;
+            // Retain the shorter requirements of already accepted demo quests.
+            public int Materials => id switch {
+                "Q4" => QuestCatalog.Get(id).steps[2].requiredCount,
+                "Q8" when version < 2 => 2,
+                "Q10" when version < 2 => 3,
+                "Q10" => QuestCatalog.Get(id).steps[1].consumesItemQuantity,
+                _ => QuestCatalog.Get(id).steps[0].requiredCount
+            };
             public long ring;
             public string mentor;
             [NonSerialized] public string id;
@@ -45,7 +53,7 @@ namespace HuyenLo.Probes.Network
 
         static Objective ActiveQuest(Player p)
         {
-            var row = p.state.quests.FirstOrDefault(q => q.questId != "Q9" && q.questId != "Q11" && q.state is 2 or 3);
+            var row = p.state.quests.FirstOrDefault(q => q.questId != "Q9" && q.state is 2 or 3);
             return row == null ? null : Objective.Read(row);
         }
 
@@ -55,7 +63,10 @@ namespace HuyenLo.Probes.Network
             machine.SetSelectedClass(p.state.character.classId);
             foreach (var q in p.state.quests)
                 if (QuestCatalog.Get(q.questId) != null)
-                    machine.RestoreOnline(q.questId, (QuestState)q.state, q.activeGroup, Objective.Read(q).count);
+                {
+                    var objective = Objective.Read(q);
+                    machine.RestoreOnline(q.questId, (QuestState)q.state, q.activeGroup, objective.count, objective.seals);
+                }
             return machine;
         }
 
@@ -114,7 +125,15 @@ namespace HuyenLo.Probes.Network
         {
             if (!AdmitRequest(connection, msg.epoch, msg.request, out var p)) return;
             if (p.Busy || p.use.HasValue || p.writing) { SendInventory(p, "Đang lưu, thử lại sau"); return; }
-            if (msg.action == QuestOp.Recover) { PresentRights(p, false, true); SendInventory(p); return; }
+            if (msg.action == QuestOp.Recover)
+            {
+                int before = p.personal.Count;
+                PresentRights(p, false, true);
+                SendInventory(p, p.personal.Count > before ? "Đã hiện lại đồ ở điểm rơi" :
+                    p.personal.Count > 0 ? "Đồ đang ở điểm rơi, hãy đến gần để nhặt" :
+                    p.state.rights.Length > 0 ? "Đến cách điểm rơi tối đa 2 m để hiện lại đồ" : "Không còn đồ cần nhặt");
+                return;
+            }
             var q = ActiveQuest(p);
             if (msg.action == QuestOp.TurnIn && msg.questId == "Q9")
             {
@@ -137,13 +156,27 @@ namespace HuyenLo.Probes.Network
                     case QuestOp.Accept:
                         if (!Near(p, Npc(def.giverNpcId, change.classId))) return "Hãy đến gần người giao nhiệm vụ";
                         if (!machine.TryAcceptQuest(def.id, stats.Level, change.classId, out var reason)) return reason;
-                        q = new Objective { id = def.id, state = QuestState.InProgress };
+                        q = new Objective { version = 2, id = def.id, state = QuestState.InProgress };
                         return Accept(p, q, change, d);
                     case QuestOp.Talk:
                         if (q.state != QuestState.InProgress || !Near(p, msg.choice)) return "Hãy đến đúng NPC";
                         if (q.id == "Q1" && msg.choice == Npc(def.steps[q.group].targetId, 0))
                         {
                             if (q.group == 2) q.Ready(); else q.Next(q.group + 1);
+                            return null;
+                        }
+                        if (q.id == "Q11" && q.group is 1 or 2 && msg.choice == Npc(def.steps[q.group].targetId, 0))
+                        {
+                            var materials = def.steps[0];
+                            if (Count(p.state.items, materials.targetId) < materials.requiredCount)
+                                return "Chưa đủ Nguyên Liệu Cổ Ấn";
+                            if (q.group == 2)
+                            {
+                                if (!d.Consume(materials.targetId, materials.requiredCount)) return "Thiếu nguyên liệu";
+                                for (int i = 3; i < def.steps.Length; i++)
+                                    if (!d.Give(def.steps[i].consumesItemId, 1, ItemBinding.QuestBound)) return BagFull;
+                            }
+                            q.Next(q.group + 1);
                             return null;
                         }
                         if (q.id == "Q6" && q.group == 0 && msg.choice is 4 or 5)
@@ -155,6 +188,18 @@ namespace HuyenLo.Probes.Network
                             return null;
                         }
                         return "Chưa đến bước hội thoại này";
+                    case QuestOp.PlaceSeal:
+                        if (q.id != "Q11" || q.state != QuestState.InProgress || q.group is < 3 or > 5 ||
+                            !p.zone.TrySeal(out int slot, out var position) || Vector2.Distance(p.Feet, position) > 2)
+                            return "Hãy đến gần điểm đặt Trấn Ấn";
+                        var step = def.steps[3 + slot];
+                        machine.OnPropInteracted(step.targetId);
+                        if (q.seals == machine.Q11PlacedSealsMask) return "Đã đặt ấn ở đây";
+                        if (!d.Consume(step.consumesItemId, step.consumesItemQuantity)) return "Thiếu Mảnh Trấn Ấn";
+                        q.seals = machine.Q11PlacedSealsMask;
+                        if (q.seals == 7) q.Ready();
+                        else q.Next(machine.GetActiveStepIndex(q.id));
+                        return null;
                     case QuestOp.Rack:
                         if (q.id != "Q2" || q.group != 0 || q.state != QuestState.InProgress ||
                             !p.zone.TryRack(out var rack) || Vector2.Distance(p.Feet, rack) > 2) return "Hãy đến gần Hòm Binh Khí";
@@ -200,18 +245,25 @@ namespace HuyenLo.Probes.Network
                         if (!Near(p, Npc(def.turnInNpcId, change.classId))) return "Hãy đến gần người nhận nhiệm vụ";
                         if (!machine.TryTurnInQuest(q.id, change.classId, out var reward, out var problem)) return problem;
                         if (p.state.rights.Any(r => r.questId == q.id)) return "Còn vật phẩm chưa nhặt";
-                        if (q.id == "Q2" && !d.Consume(Wrap, 1) || q.id == "Q8" && !d.Consume(Mark, 2) ||
-                            q.id == "Q10" && !d.Consume(Evidence, 3)) return "Thiếu vật phẩm nhiệm vụ";
-                        if (q.id != "Q4")
+                        if (q.id == "Q2" && !d.Consume(Wrap, 1) || q.id == "Q8" && !d.Consume(Mark, q.Materials) ||
+                            q.id == "Q10" && !d.Consume(Evidence, q.Materials)) return "Thiếu vật phẩm nhiệm vụ";
+                        if (q.id == "Q4" && q.version >= 2 && !d.Consume(def.steps[2].targetId, q.Materials))
+                            return "Thiếu Nấm Sương";
+                        if (q.id != "Q4" || q.version >= 2)
                             for (int i = 0; i < reward.itemIds.Length; i++)
                                 if (!d.Give(reward.itemIds[i], reward.itemQuantities[i])) return BagFull;
                         if (q.id == "Q8" && !ClassKit(change.classId, d, reward)) return BagFull;
+                        if (q.id == "Q11" && !change.unlockFlags.Contains(TierThree))
+                        {
+                            if (!ClassKit(change.classId, d, reward)) return BagFull;
+                            change.unlockFlags = change.unlockFlags.Append(TierThree).ToArray();
+                        }
                         int gap = reward.catchUpTargetLevel > stats.Level
                             ? CumulativeExpAtLevel(reward.catchUpTargetLevel) - CumulativeExpAtLevel(stats.Level) - stats.CurrentExp : 0;
                         AddExp(ref stats, Math.Max(reward.exp, gap), out _, out _, out _, out _);
                         SetStats(change, stats);
                         change.gold += reward.gold;
-                        change.journey += q.id is "Q7" or "Q12" ? 450 : 150;
+                        change.journey += QuestCatalog.JourneyForTurnIn(q.id);
                         change.unlockFlags = change.unlockFlags.Union(reward.unlocksAreaIds).ToArray();
                         q.state = QuestState.Completed;
                         return null;
@@ -237,7 +289,18 @@ namespace HuyenLo.Probes.Network
                 if (!p.state.items.Any(i => i.templateId == Sword) && !d.Give(Sword, 1, ItemBinding.QuestBound)) return BagFull;
                 if (Wearing(p.state.items, Sword)) q.Next(1);
             }
-            if (q.id == "Q5") { change.gold += 120; q.Next(1); }
+            if (q.id == "Q4")
+            {
+                const string food = "food_1_mach_huong_binh";
+                if (p.food != null) q.Next(2);
+                else if (Count(p.state.items, food) > 0) q.Next(1);
+                else change.gold = Math.Max(change.gold, p.zone.catalog.Get(food).buyPrice);
+            }
+            if (q.id == "Q5")
+            {
+                change.gold += QuestCatalog.Q5AdvanceGold;
+                if (!p.state.items.Any(i => i.templateId == Armor) && !d.Give(Armor)) return BagFull;
+            }
             if (q.id == "Q7")
             {
                 var ring = p.state.items.Where(i => i.templateId == Ring).OrderByDescending(i => i.enhancement)
@@ -250,15 +313,7 @@ namespace HuyenLo.Probes.Network
                     change.gold = Math.Max(change.gold, 100);
                 }
             }
-            if (q.id == "Q12")
-            {
-                if (!change.unlockFlags.Contains(TierThree))
-                {
-                    if (!ClassKit(change.classId, d, QuestCatalog.Get("Q11").reward)) return BagFull;
-                    change.unlockFlags = change.unlockFlags.Append(TierThree).ToArray();
-                }
-                q.Next(1);
-            }
+            if (q.id == "Q12") q.Next(1);
             return null;
         }
 
@@ -266,6 +321,7 @@ namespace HuyenLo.Probes.Network
         {
             if (q?.state != QuestState.InProgress) return;
             if (q.id == "Q3" && q.group == 0 && Wearing(change.items, Sword)) q.Next(1);
+            if (q.id == "Q5" && q.group == 0 && Wearing(change.items, Armor)) q.Next(1);
             if (q.id == "Q6" && q.group == 3 && Wearing(change.items, ClassWeapon(change.classId)) &&
                 change.skillIds.Contains(change.classId == 1 ? 1 : 4) && change.attributes.unspent < (change.level - 1) * 5)
                 q.Next(6);

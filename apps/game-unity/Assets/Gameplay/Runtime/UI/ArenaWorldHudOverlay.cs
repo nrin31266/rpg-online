@@ -43,7 +43,7 @@ namespace HuyenLo.Probes.UI
             public NpcQuestMarker lastMarker;
         }
 
-        private sealed class ArrowIndicator
+        public sealed class ArrowIndicator
         {
             public RectTransform root;
             public RectTransform iconRt;
@@ -394,15 +394,7 @@ namespace HuyenLo.Probes.UI
                     string displayLine = string.IsNullOrEmpty(formattedSpeechLine) ? speechLine : formattedSpeechLine;
                     if (lastMeasuredSpeechLine != displayLine)
                     {
-                        entry.speech.text = displayLine;
-                        int plainLen = string.IsNullOrEmpty(speechLine) ? 0 : speechLine.Length;
-                        float targetW = plainLen <= 38 ? 256f : plainLen <= 85 ? 316f : 368f;
-                        float maxW = selfRect != null && selfRect.rect.width > 120f ? selfRect.rect.width - 80f : 368f;
-                        float bubbleW = Mathf.Min(targetW, maxW);
-                        Vector2 pref = entry.speech.GetPreferredValues(displayLine, Mathf.Max(120f, bubbleW - 24f), 0f);
-                        float bubbleH = Mathf.Clamp(Mathf.Ceil(pref.y) + 20f, 54f, 176f);
-                        speechRect.sizeDelta = new Vector2(bubbleW, bubbleH);
-                        entry.speech.ForceMeshUpdate();
+                        MeasureNpcSpeech(entry.speech, displayLine, speechLine?.Length ?? 0, selfRect);
                         lastMeasuredSpeechLine = displayLine;
                     }
                     float bubbleY = marker != NpcQuestMarker.None ? 38f : 22f;
@@ -923,7 +915,7 @@ namespace HuyenLo.Probes.UI
             return new FloatingTextEntry { root = root, group = group, critIcon = iconImg, label = lbl };
         }
 
-        private static ArrowIndicator CreateArrowIndicator(string name, Transform parent, ArenaUiTheme theme, Sprite sprite, Vector2 iconSize, string initialLabel)
+        public static ArrowIndicator CreateArrowIndicator(string name, Transform parent, ArenaUiTheme theme, Sprite sprite, Vector2 iconSize, string initialLabel)
         {
             var root = ArenaUiStyle.CreateRect(name, parent);
             root.sizeDelta = new Vector2(96f, 44f);
@@ -999,6 +991,26 @@ namespace HuyenLo.Probes.UI
             questMarker.rectTransform.sizeDelta = new Vector2(28f, 22f);
             questMarker.gameObject.SetActive(false);
 
+            var speech = CreateNpcSpeech(root, theme);
+            root.gameObject.SetActive(false);
+            return new NpcEntry { root = root, label = lbl, questMarker = questMarker, speech = speech };
+        }
+
+        public static void MeasureNpcSpeech(TMP_Text speech, string displayLine, int plainLen, RectTransform selfRect)
+        {
+            speech.text = displayLine;
+            var speechRect = (RectTransform)speech.transform.parent;
+            float targetW = plainLen <= 38 ? 256f : plainLen <= 85 ? 316f : 368f;
+            float maxW = selfRect != null && selfRect.rect.width > 120f ? selfRect.rect.width - 80f : 368f;
+            float bubbleW = Mathf.Min(targetW, maxW);
+            Vector2 pref = speech.GetPreferredValues(displayLine, Mathf.Max(120f, bubbleW - 24f), 0f);
+            float bubbleH = Mathf.Clamp(Mathf.Ceil(pref.y) + 20f, 54f, 176f);
+            speechRect.sizeDelta = new Vector2(bubbleW, bubbleH);
+            speech.ForceMeshUpdate();
+        }
+
+        public static TMP_Text CreateNpcSpeech(Transform root, ArenaUiTheme theme)
+        {
             var speechRoot = ArenaUiStyle.CreateRect("Speech", root);
             speechRoot.anchorMin = speechRoot.anchorMax = new Vector2(0.5f, 0f);
             speechRoot.pivot = new Vector2(0.5f, 0f);
@@ -1017,8 +1029,8 @@ namespace HuyenLo.Probes.UI
             speech.fontSizeMax = 14.5f;
             ArenaUiStyle.Stretch(speech.rectTransform, 12, 8, 12, 8);
             speechRoot.gameObject.SetActive(false);
-            root.gameObject.SetActive(false);
-            return new NpcEntry { root = root, label = lbl, questMarker = questMarker, speech = speech };
+            speech.raycastTarget = false;
+            return speech;
         }
 
         private void EnsurePlayerSpeechBubble()

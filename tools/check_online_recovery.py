@@ -1,8 +1,9 @@
-"""ONL-09. Four Unity QA players, disposable local database and Dedicated only."""
+"""ONL-09/11. Unity QA players, disposable local database and Dedicated only."""
 import asyncio
 import copy
 import json
 import os
+import re
 import time
 from datetime import datetime, timedelta, timezone
 from uuid import uuid4
@@ -10,7 +11,8 @@ from uuid import uuid4
 from check_online_chat import capture
 from check_online_economy import HP, internal
 from check_online_load import FARM, meter
-from check_online_pvp import accept, active, cast, home, invite, mark
+from check_online_players import Player
+from check_online_pvp import accept, active, approach, cast, home, invite, mark
 from check_online_quest_saves import seed
 from check_online_quests import LOCAL, VILLAGE, Traveler, api, close_players, parser_for_quests
 
@@ -23,9 +25,11 @@ def rebindable(link):
     receive = link.datagram_received
 
     link.mute_replies = False
+    link.mute_uplink = False
 
     def forward(data, addr):
-        if addr == link.server and link.mute_replies:
+        muted = link.mute_replies if addr == link.server else link.mute_uplink
+        if muted:
             link.dropped += 1
             return
         if addr != link.server and addr[0] == "127.0.0.1":
@@ -42,6 +46,58 @@ async def cut(p, seconds=5):
     await asyncio.sleep(seconds)
     p.link.loss = 0
     print("UDP restored", p.cid, round(time.monotonic() - start, 2), "dropped", p.link.dropped)
+
+
+async def short_outages(args):
+    """Fresh movement between interruptions must prevent a false reconnect."""
+    args.logs.mkdir(parents=True)
+    players = []
+    try:
+        for label in ("Mai", "Lan"):
+            p = Player(args, label, len(players))
+            rebindable(p.link)
+            players.append(p)
+        a, b = players
+        await asyncio.gather(a.start(), b.start())
+        await a.expect(f"JOIN id={b.cid} ")
+        await b.expect(f"JOIN id={a.cid} ")
+        await asyncio.sleep(.85)
+        for i in range(4):
+            # Longer than the input history, shorter than the silence deadline.
+            # The brief good interval can fall between two 400 ms pulses.
+            await cut(a, 2.72)
+            await asyncio.sleep(.18 if i % 2 == 0 else 1.25)
+            samples = [int(t) for t in re.findall(r"LOCAL zone=\w+ tick=(\d+)", a.read())]
+            print("Gap", i + 1, "server ticks", samples[:1], samples[-1:])
+            assert samples and samples[-1] > samples[0], "No fresh snapshot after the gap"
+            assert "RECONNECT" not in a.read(), f"Short outage forced recovery at gap {i + 1}"
+        mark(b)
+        a.send("doublejump")
+        await b.expect(fr"REMOTE id={a.cid} .*y=(9|10)\.", 3)
+        await asyncio.sleep(1.1)
+        samples = re.findall(r"JUMP .*snaps=(\d+) air=(\d+)", a.read())
+        assert samples and all(s == "0" for s, _ in samples) and any(j == "1" for _, j in samples)
+        for p in players:
+            text = p.log.read_text()
+            assert "RECONNECT" not in text and text.count("WORLD_ENTER ") == 1
+            assert "LEAVE " not in text and "Exception:" not in text
+        print("PASS double jump after short outages, no reconnect, no duplicate actor")
+
+        # A real one-way failure must still time out despite incoming server ticks.
+        a.send("idle")
+        await asyncio.sleep(.5)
+        mark(a, b)
+        a.link.mute_uplink = True
+        try:
+            reason = await a.expect(r"RECONNECT started reason=(\w+) .*silent=([\d.]+)s", 4)
+        finally:
+            a.link.mute_uplink = False
+        await a.expect(f"WORLD_ENTER {VILLAGE} epoch=2", 12)
+        await a.expect(f"LOCAL zone={VILLAGE} .*peers=1")
+        assert "LEAVE " not in b.read() and "JOIN " not in b.read()
+        print("PASS uplink timeout and resume", *reason.groups())
+    finally:
+        await close_players(players)
 
 
 async def exercise(args):
@@ -220,8 +276,8 @@ async def lost_replies(args):
         await invite(a, b)
         await accept(a, b)
         mark(a, b)
-        await a.walk("mock_luanvodai", 9.5, jump=False)
         await active(a, b)
+        await approach(a)
         for i in range(60):
             await cast(a, 1, i)
             await asyncio.sleep(.77)
@@ -262,12 +318,14 @@ async def lost_replies(args):
 if __name__ == "__main__":
     parser = parser_for_quests(__doc__)
     parser.add_argument("--render-one", action="store_true")
-    parser.add_argument("--case", choices=["recovery", "prepare", "transactions"], default="recovery")
+    parser.add_argument("--case", choices=["recovery", "prepare", "transactions", "short"], default="recovery")
     args = parser.parse_args()
     api.API = "http://127.0.0.1:" + os.environ["HL_TEST_API_PORT"]
     if args.case == "prepare":
         prepare_drop(args)
     elif args.case == "transactions":
         asyncio.run(lost_replies(args))
+    elif args.case == "short":
+        asyncio.run(short_outages(args))
     else:
         asyncio.run(exercise(args))

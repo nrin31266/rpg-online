@@ -6,6 +6,65 @@ using UnityEngine.InputSystem;
 
 namespace HuyenLo.Probes.Network
 {
+    // One displayed pickup per frame. Never retarget an admitted press to a
+    // different instance if another player wins the race before Update.
+    internal struct OnlinePickupFocus
+    {
+        internal string Id { get; private set; }
+        float distanceSquared;
+
+        internal static bool Eligible(in GroundItem item, Vector2 feet, long utc,
+            float range = Gameplay.Domain.GroundLootContainer.DefaultPickupRange) =>
+            !item.removed && item.unlock <= utc && item.expires > utc &&
+            (item.position - feet).sqrMagnitude <= range * range;
+
+        internal void Consider(in GroundItem item, Vector2 feet, long utc, bool hunting = false)
+        {
+            float range = hunting ? BambooProbeInput.HuntRadius : Gameplay.Domain.GroundLootContainer.DefaultPickupRange;
+            if ((hunting && !item.owned) || !Eligible(item, feet, utc, range)) return;
+            float distance = (item.position - feet).sqrMagnitude;
+            if (Id != null && distance >= distanceSquared) return;
+            Id = item.id;
+            distanceSquared = distance;
+        }
+
+        internal bool Matches(in GroundItem item, Vector2 feet, long utc) =>
+            Id != null && Id == item.id && Eligible(item, feet, utc);
+    }
+
+    internal sealed class OnlinePreferences
+    {
+        internal int hpPercent, mpPercent, scale = 100;
+        internal bool autoFood, hideMap, hideGuide, showRange;
+        internal bool SuppliesEnabled => hpPercent != 0 || mpPercent != 0 || autoFood;
+
+        // Only choose a category. Dedicated picks the item, validates the use
+        // and publishes the resulting inventory and effect timers.
+        internal ItemCategory? NextSupply(CombatOwner player, InventoryState bag, ArenaItemCatalog catalog,
+            float elapsed, bool inArena, DuelPhase phase)
+        {
+            if (!SuppliesEnabled || inArena || phase != DuelPhase.None || player.hp <= 0 ||
+                bag.epoch == 0 || player.epoch != bag.epoch || bag.pending || bag.items == null) return null;
+            bool hp = player.hp * 100L < player.maxHp * (long)hpPercent && bag.hpCooldown <= elapsed;
+            bool mp = player.mp * 100L < player.maxMp * (long)mpPercent && bag.mpCooldown <= elapsed;
+            // Food expiry is pushed by Dedicated. Never replace an active meal
+            // on the strength of a client-side countdown.
+            bool eat = autoFood && bag.foodRemaining <= 0 && string.IsNullOrEmpty(bag.food);
+            if (!hp && !mp && !eat) return null;
+            ItemCategory? fallback = null;
+            foreach (var item in bag.items)
+            {
+                if (item.location != 0 || item.quantity <= 0) continue;
+                var def = catalog.Get(item.templateId);
+                if (def == null || def.requiredLevel > bag.level) continue;
+                if (hp && def.category == ItemCategory.HpPotion) return def.category;
+                if (mp && def.category == ItemCategory.MpPotion) fallback = def.category;
+                if (eat && def.category == ItemCategory.Food && !fallback.HasValue) fallback = def.category;
+            }
+            return fallback;
+        }
+    }
+
     public sealed partial class FishNetRuntimeBridge
     {
         EconomyHud economy;
@@ -53,59 +112,152 @@ namespace HuyenLo.Probes.Network
             internal void Apply(InventoryState snapshot)
             {
                 if (snapshot.revision < state.revision) return;
+                // The durable debit completes after the potion has taken effect.
+                // Never infer a new use from a cooldown restored on reconnect.
+                if (snapshot.potion != PotionCue.None)
+                {
+                    bridge.cues.PlayHealPotion();
+                    var actor = Zone.avatar.transform;
+                    if (bridge.effects)
+                    {
+                        if (snapshot.potion == PotionCue.Hp) bridge.effects.PlayHeal(actor.position, actor);
+                        else bridge.effects.PlayMp(actor.position, actor);
+                    }
+#if HUYENLO_SMOKE
+                    Debug.Log($"POTION_CUE epoch={snapshot.epoch} kind={snapshot.potion} fx={bridge.effects?.LastPlayedFxName}");
+#endif
+                }
                 snapshotTime = Time.unscaledTime;
                 lastSecond = -1;
                 owner.level = snapshot.level;
                 state = snapshot;
                 if (!string.IsNullOrEmpty(state.message)) Toast(state.message);
-                if (Open) Render();
+                if (questSpeech != null && snapshot.request == speechRequest && !snapshot.pending)
+                {
+                    if (snapshot.message is "Đã cập nhật" or "Đã trả nhiệm vụ") Speak(speechNpc, questSpeech);
+                    questSpeech = null;
+                }
+                if (Open && window != BambooProbeInput.Shortcut.Settings) Render();
 #if HUYENLO_SMOKE
+                if (state.request != 0 && !state.pending && !string.IsNullOrEmpty(state.message))
+                    lastDecision = $"#{state.request}  {state.message}";
                 var entries = string.Join(",", Items.Select(i =>
                     $"{i.location}:{i.slot}:{i.id}:{i.templateId}:{i.quantity}:{i.enhancement}:{i.binding}"));
                 Debug.Log($"INVENTORY revision={state.revision} gold={state.gold} pending={state.pending} request={state.request} slots={entries} notice={state.message}");
 #endif
             }
 
+            uint requested, huntPickup;
+            float nextSupply;
+            uint NewRequest() => requested = ++bridge.economyRequest;
+
+            internal void TickSupplies()
+            {
+                var options = bridge.preferences;
+                if (!options.SuppliesEnabled || Open || bridge.hud.Inspecting ||
+                    (!Application.isFocused && !Application.isBatchMode) ||
+                    state.request < requested || Time.unscaledTime < nextSupply) return;
+                float now = Time.unscaledTime;
+                nextSupply = now + BambooProbeInput.SupplyInterval;
+                var kind = options.NextSupply(bridge.combat.Status, state, Zone.catalog, now - snapshotTime, InArena, duel.phase);
+                if (kind.HasValue) Use(kind.Value);
+            }
+
             void Trade(EconomyOp op, long item = 0, int count = 1, long target = 0, string product = null, int npc = 0)
             {
                 bridge.network.ClientManager.Broadcast(new EconomyActionIntent {
-                    epoch = bridge.epoch, request = ++bridge.economyRequest, action = op, item = item,
+                    epoch = bridge.epoch, request = NewRequest(), action = op, item = item,
                     quantity = count, target = target, templateId = product, npc = npc, confirmed = true
                 });
             }
 
             void Use(ItemCategory kind, long item = 0) =>
                 bridge.network.ClientManager.Broadcast(new UseConsumableIntent {
-                    epoch = bridge.epoch, request = ++bridge.economyRequest, item = item, kind = kind
+                    epoch = bridge.epoch, request = NewRequest(), item = item, kind = kind
                 });
 
             void Pickup(string id, bool duplicate = false)
             {
-                var intent = new PickupLootIntent { epoch = bridge.epoch, request = ++bridge.economyRequest, dropId = id };
+                var intent = new PickupLootIntent { epoch = bridge.epoch, request = NewRequest(), dropId = id };
                 bridge.network.ClientManager.Broadcast(intent);
                 if (duplicate) bridge.network.ClientManager.Broadcast(intent);
+            }
+
+            bool NearRack => rack && rack.gameObject.activeSelf && Zone.TryRack(out var point) &&
+                (bridge.prediction.Position - point).sqrMagnitude <= 4;
+
+            internal bool PickupHeld { get; private set; }
+
+            // Yield the next hunt step while an owned drop lands or the current
+            // pickup commits. Walk in using the same input and checks as a click.
+            bool CanCollect => !bridge.leaving && !InArena && duel.phase == DuelPhase.None &&
+                !Open && !modal && !Editing && !showDeath && !bridge.hud.Inspecting && bridge.hud.Focused == 0 &&
+                (Application.isFocused || Application.isBatchMode);
+
+            internal bool CollectHuntDrop(float now)
+            {
+                if (!CanCollect) return false;
+                if (huntPickup != 0 && (state.request < huntPickup || state.pending)) return true;
+                huntPickup = 0;
+                if (drops.Count == 0) return false;
+                var focus = new OnlinePickupFocus();
+                var feet = bridge.prediction.Position;
+                long utc = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+                foreach (var drop in drops.Values)
+                    if (!drop.huntAttempted) focus.Consider(drop.item, feet, utc, hunting: true);
+                if (focus.Id == null) return false;
+                var target = drops[focus.Id];
+                if (now - target.born < Simulation.GroundLootSession.DropLandDelaySeconds ||
+                    state.epoch != bridge.epoch || state.pending || state.request < requested) return true;
+                if (OnlinePickupFocus.Eligible(target.item, feet, utc) &&
+                    OnlinePickupFocus.Eligible(target.item, bridge.prediction.ConfirmedPosition, utc))
+                    PickForHunt(target);
+                else
+                    Approach(target.item.position, target.root, () => PickForHunt(target),
+                        Gameplay.Domain.GroundLootContainer.DefaultPickupRange, target);
+                return true;
+            }
+
+            void PickForHunt(DropView target)
+            {
+                if (state.pending || state.request < requested || !bridge.combat.Hunting ||
+                    !OnlinePickupFocus.Eligible(target.item, bridge.prediction.Position,
+                        DateTimeOffset.UtcNow.ToUnixTimeSeconds())) return;
+                // A rejection (e.g. bag full) must not lock combat in a retry loop.
+                // Manual pickup remains available for that visual.
+                target.huntAttempted = true;
+                Pickup(target.item.id);
+                huntPickup = requested;
+#if HUYENLO_SMOKE
+                Debug.Log($"HUNT_PICKUP id={target.item.id} request={huntPickup} distance={Vector2.Distance(bridge.prediction.ConfirmedPosition, target.item.position):F3}");
+#endif
             }
 
             internal bool Handle(Keyboard keys)
             {
                 if (keys == null || bridge.hud.Inspecting) return Open;
-                if (keys.qKey.wasPressedThisFrame || keys.cKey.wasPressedThisFrame) { ToggleJournal(); return true; }
-                if (keys.bKey.wasPressedThisFrame || keys.iKey.wasPressedThisFrame ||
-                    Open && keys.escapeKey.wasPressedThisFrame)
-                {
-                    ToggleBag();
-                    return true;
-                }
+                if (!keys.eKey.isPressed || keys.eKey.wasPressedThisFrame) PickupHeld = false;
+                if (Navigate(keys)) return true;
                 if (Open) return true;
                 if (keys.digit6Key.wasPressedThisFrame) Use(ItemCategory.HpPotion);
                 if (keys.digit7Key.wasPressedThisFrame) Use(ItemCategory.MpPotion);
-                if (!InArena && keys.digit8Key.wasPressedThisFrame) Use(ItemCategory.Food);
-                if ((keys.eKey.wasPressedThisFrame || keys.enterKey.wasPressedThisFrame) && bridge.hud.Focused == 0)
+                if (!InArena && (keys.rKey.wasPressedThisFrame || keys.digit8Key.wasPressedThisFrame)) Use(ItemCategory.Food);
+                if ((keys.eKey.wasPressedThisFrame || keys.enterKey.wasPressedThisFrame || keys.numpadEnterKey.wasPressedThisFrame) && bridge.hud.Focused == 0)
                 {
-                    if (Nearby() > 0) { ToggleBag(); return true; }
-                    var closest = drops.Values.OrderBy(x => (x.item.position - bridge.prediction.Position).sqrMagnitude)
-                        .FirstOrDefault(x => x.item.unlock <= DateTimeOffset.UtcNow.ToUnixTimeSeconds());
-                    if (closest.root) Pickup(closest.item.id);
+                    if (pickupFocus.Id != null)
+                    {
+                        PickupHeld = keys.eKey.isPressed;
+                        if (drops.TryGetValue(pickupFocus.Id, out var candidate) &&
+                            pickupFocus.Matches(candidate.item, bridge.prediction.Position, DateTimeOffset.UtcNow.ToUnixTimeSeconds()))
+                            Pickup(pickupFocus.Id);
+                        return true;
+                    }
+                    int npc = NearbyNpc();
+                    if (npc >= 0) { TalkTo(npc); return true; }
+                    if (NearRack)
+                    { ActQuest(QuestOp.Rack); return true; }
+                    if (CanPlaceSeal && (bridge.prediction.Position - sealPoint).sqrMagnitude <= 4)
+                    { ActQuest(QuestOp.PlaceSeal); return true; }
                 }
                 return false;
             }
@@ -116,7 +268,13 @@ namespace HuyenLo.Probes.Network
                 var a = command.Split(':');
                 if (a.Length < 2 || a[0] != "econ") return;
                 long Number(int i, long fallback = 0) => i < a.Length && long.TryParse(a[i], out var n) ? n : fallback;
-                if (a[1] == "Journal") ToggleJournal();
+                if (a[1] == "Supplies")
+                {
+                    bridge.preferences.hpPercent = (int)Number(2);
+                    bridge.preferences.mpPercent = (int)Number(3);
+                    bridge.preferences.autoFood = Number(4) == 1;
+                }
+                else if (a[1] == "Journal") ToggleJournal();
                 else if (a[1] == "Quest" && a.Length > 2 && Enum.TryParse(a[2], out QuestOp action))
                     ActQuest(action, (int)Number(3), Number(4), string.IsNullOrEmpty(a.ElementAtOrDefault(5)) ? null : a[5]);
                 else if (a[1] == "Capture")

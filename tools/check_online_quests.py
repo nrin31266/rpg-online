@@ -22,6 +22,13 @@ class Traveler(Avatar):
         return matches[-1] if matches else None
 
     async def walk(self, zone, x, *, transfer=None, jump=True, retry=True):
+        # Approach Bách Luyện from the upper path via Mộc An. The valley
+        # floor is more than one full jump below its western ledge.
+        if (zone, x) == (VILLAGE, 11.375) and float(self.latest(LOCAL)[1]) > 28:
+            if float(self.latest(LOCAL)[1]) > 40:
+                await self.walk(zone, 32.25)
+            await self.walk(zone, 29.4, jump=False)
+            await self.walk(zone, 23.06)
         target = transfer or zone
         self.send(f"walk:{zone}:{x}:{'jump' if jump else 'flat'}")
         deadline = time.monotonic() + 55
@@ -82,12 +89,15 @@ class Traveler(Avatar):
         await self.walk(VILLAGE, 31.12)
         await self.quest("TurnIn", quest="Q1")
         await self.quest("TurnIn", quest="Q1", change=False)
-        assert self.gold == 15060
+        assert self.gold == 60
+        assert self.log.read_text().count("event=QuestComplete") == 1
+        assert self.log.read_text().count("event=LevelUp") == 1
         await self.walk(VILLAGE, 29.4, jump=False)
         await self.walk(VILLAGE, 23.06)
         await self.quest("Accept", quest="Q2")
         await self.walk(VILLAGE, -1, transfer=SCHOOL)
         await self.walk(SCHOOL, 12.375)
+        self.assert_journey(150, quests=1)
         print("PASS fresh Q1, ordered dialogue, one reward and Q2 route", self.cid)
 
     async def private(self, other):
@@ -101,7 +111,11 @@ class Traveler(Avatar):
         await self.screen("pending")
         await self.expect("DROP id=" + drop + " .*removed=True", 70)
         await self.do("Pickup:" + drop, False)
-        await self.quest("Recover", change=False)
+        await self.walk(SCHOOL, 16.25, jump=False)
+        assert "2 m" in await self.quest("Recover", change=False)
+        assert "removed=False" not in self.read() and self.count(WRAP) == 0
+        await self.walk(SCHOOL, 12.375)
+        assert "Đã hiện lại" in await self.quest("Recover", change=False)
         fresh = (await self.expect(r"DROP id=(quest-\w+) template=q_vai_boc_chuoi removed=False"))[1]
         assert fresh != drop
         await self.do("Pickup:" + fresh)
@@ -112,7 +126,13 @@ class Traveler(Avatar):
         await self.walk(VILLAGE, 23.06)
         await self.quest("TurnIn", quest="Q2")
         await self.quest("TurnIn", quest="Q2", change=False)
-        assert not self.count(WRAP) and self.gold == 15150
+        assert not self.count(WRAP) and self.gold == 150
+        self.assert_journey(300, quests=2)
+        events = self.log.read_text()
+        assert events.count("event=QuestComplete") == events.count("event=LevelUp") == 2
+        assert events.count("event=PickupLoot") == 1
+        assert "event=PickupLoot" not in other.log.read_text()
+        print("PASS private pickup, two turn-ins and level-ups without duplicate cues")
         print("PASS consumed delivery once, one Q2 reward", self.cid)
 
 
@@ -124,6 +144,7 @@ async def exercise(args):
         for p in players:
             await p.start()
             await p.snapshot()
+            assert p.gold == 0 and not p.rows
         a, b = players
         await asyncio.gather(a.village(), b.village())
         await a.private(b)

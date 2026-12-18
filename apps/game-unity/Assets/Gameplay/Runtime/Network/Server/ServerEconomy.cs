@@ -77,14 +77,21 @@ namespace HuyenLo.Probes.Network
             return true;
         }
 
-        void SendInventory(Player p, string notice = "")
+        void SendInventory(Player p, string notice = "", PotionCue potion = PotionCue.None)
         {
             if (!Active(p)) return;
+            // A reliable snapshot precedes the inventory refresh which redraws J.
+            if (p.journey.epoch != p.epoch || p.sentJourneyPoints != p.journey.points)
+            {
+                p.journey.epoch = p.epoch;
+                p.sentJourneyPoints = p.journey.points;
+                NetworkManager.ServerManager.Broadcast(p.connection, p.journey);
+            }
             SendQuestView(p);
             var core = p.state.character;
             NetworkManager.ServerManager.Broadcast(p.connection, new InventoryState {
                 epoch = p.epoch, revision = core.revision, gold = core.gold, level = core.level, request = p.lastRequest,
-                pending = p.Busy, items = p.state.items, message = notice,
+                pending = p.Busy, items = p.state.items, message = notice, potion = potion,
                 hpCooldown = Mathf.Max(0, p.hpEffect.ready - combatClock),
                 mpCooldown = Mathf.Max(0, p.mpEffect.ready - combatClock),
                 food = p.food?.id, foodRemaining = Mathf.Max(0, p.foodEnd - combatClock)
@@ -98,12 +105,22 @@ namespace HuyenLo.Probes.Network
             int npc = op.action switch {
                 EconomyOp.Buy or EconomyOp.Sell => op.npc,
                 EconomyOp.Transfer or EconomyOp.Enhance => (int)NpcId.BachLuyen,
-                EconomyOp.Deposit or EconomyOp.Withdraw => (int)NpcId.MocAn,
+                EconomyOp.Deposit or EconomyOp.Withdraw or EconomyOp.Rest => (int)NpcId.MocAn,
                 _ => -1
             };
             if ((op.action == EconomyOp.Buy || op.action == EconomyOp.Sell) && (npc < 1 || npc > 3) ||
                 npc >= 0 && !p.zone.npcs.Any(n => (int)n.npcId == npc && (p.Feet - n.position).sqrMagnitude <= 4f))
             { SendInventory(p, "Hãy đến gần NPC (2 m)"); return; }
+            if (op.action == EconomyOp.Rest)
+            {
+                // Like regeneration, vitals follow the regular checkpoint cadence.
+                // Rest never creates an inventory mutation or advances a quest.
+                p.profile.player.hp = p.state.checkpoint.hp = p.stats.MaxHp;
+                p.state.checkpoint.mp = p.stats.MaxMp;
+                SendOwner(p);
+                SendInventory(p, "Nghỉ ngơi tại Mộc An, đã hồi đầy HP và MP");
+                return;
+            }
             var objective = ActiveQuest(p);
             if (objective != null && (p.writing || BlocksTrade(objective, p.state.items, op)))
             { SendInventory(p, "Chưa thể chuyển vật phẩm nhiệm vụ"); return; }
@@ -151,7 +168,7 @@ namespace HuyenLo.Probes.Network
             if (p.Live) p.connection.Disconnect(true);
         }
 
-        IEnumerator CommitInventory(Player p, Change change, string notice, bool gear, ItemDefinition food)
+        IEnumerator CommitInventory(Player p, Change change, string notice, bool gear, ItemDefinition food, bool returnToVillage = false)
         {
             var call = new Post<Result>();
             yield return Submit(change is ProgressChange ? "quests/commit" : "economy/commit", change, call);
@@ -171,6 +188,16 @@ namespace HuyenLo.Probes.Network
             {
                 c.level = saved.level;
                 c.exp = saved.exp;
+                if (saved.journey > c.journey)
+                {
+                    p.journey.points += saved.journey - c.journey;
+                    foreach (var row in saved.quests)
+                    {
+                        if (row.state != (int)QuestState.Completed) continue;
+                        p.journey.quests++;
+                        if (QuestCatalog.EndsChapter(row.questId)) p.journey.chapters++;
+                    }
+                }
                 c.journey = saved.journey;
                 c.classId = saved.classId;
                 c.classChosenLevel = saved.classChosenLevel;
@@ -181,6 +208,13 @@ namespace HuyenLo.Probes.Network
                 p.state.unlockFlags = saved.unlockFlags;
                 foreach (var row in saved.quests) UpdateQuest(p, row);
                 ApplyRights(p, saved.rights, saved.claimRight);
+                if (returnToVillage)
+                {
+                    p.state.checkpoint = saved.checkpoint;
+                    if (p.Live) MoveTo(p, host.Maps[saved.checkpoint.mapId],
+                        new Vector2(saved.checkpoint.safeX, saved.checkpoint.safeY));
+                    yield break;
+                }
             }
             if (food != null && p.Alive)
             {
