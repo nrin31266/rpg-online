@@ -68,9 +68,14 @@ namespace HuyenLo.Probes.Network
                 events.transform.SetParent(canvas, false);
             }
 
+            if (EventSystem.current) EventSystem.current.sendNavigationEvents = false;
             Add(owner, null);
             menu = CreateButton("Inspect", canvas, zone.theme, "Xem thông tin [E]", 168, 34, 15, Inspect);
             menu.gameObject.SetActive(false);
+            var pin = CreateSlicedImage("PeerFocus", menu.transform, zone.theme.focusPinned);
+            pin.raycastTarget = false;
+            pin.rectTransform.anchoredPosition = Vector2.down * 23;
+            pin.rectTransform.sizeDelta = new Vector2(18, 15);
             panel = CreateRect("InspectModal", canvas);
             Stretch(panel);
             panel.gameObject.AddComponent<Image>().color = new Color(0, 0, 0, .45f);
@@ -163,28 +168,10 @@ namespace HuyenLo.Probes.Network
 #endif
         }
 
-        internal bool Handle(Keyboard keys)
+        internal void Handle(Keyboard keys)
         {
-            if (keys == null) return false;
-            if (keys.escapeKey.wasPressedThisFrame || keys.digit2Key.wasPressedThisFrame)
-            {
-                if (focused == 0) return keys.escapeKey.wasPressedThisFrame;
-                Focus(0);
-            }
-            if (Inspecting) return false;
-            if (keys.tabKey.wasPressedThisFrame)
-            {
-                uint first = 0, next = 0;
-                foreach (var pair in labels)
-                {
-                    if (pair.Value.peer == null || !pair.Value.root.gameObject.activeSelf) continue;
-                    if (first == 0 || pair.Key < first) first = pair.Key;
-                    if (pair.Key > focused && (next == 0 || pair.Key < next)) next = pair.Key;
-                }
-                Focus(next == 0 ? first : next);
-            }
-            if (keys.eKey.wasPressedThisFrame || keys.enterKey.wasPressedThisFrame) Inspect();
-            return false;
+            if (focused != 0 && !Inspecting && (keys.eKey.wasPressedThisFrame ||
+                keys.enterKey.wasPressedThisFrame || keys.numpadEnterKey.wasPressedThisFrame)) Inspect();
         }
 
         internal void Draw()

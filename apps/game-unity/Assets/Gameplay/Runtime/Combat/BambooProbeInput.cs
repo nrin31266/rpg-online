@@ -393,7 +393,6 @@ namespace HuyenLo.Probes
                     return;
                 }
             }
-            if (descend.WasPressedThisFrame()) motor.RequestDrop();
             motor.SubmitIntent(axis, jump.WasPressedThisFrame(), jump.IsPressed(),
                 jump.WasReleasedThisFrame(), descend.IsPressed());
         }

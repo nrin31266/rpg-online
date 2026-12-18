@@ -16,6 +16,22 @@ namespace HuyenLo.Probes.UI
         private Button observeBtn;
         private TMP_Text reviveLabel;
 
+        ArenaUiTheme onlineTheme;
+        int onlineScrolls;
+        System.Action revive, village, observe, reopen;
+
+        public void OpenOnline(ArenaUiTheme theme, int scrolls, System.Action useScroll,
+            System.Action returnHome, System.Action watch, System.Action show)
+        {
+            onlineTheme = theme;
+            onlineScrolls = scrolls;
+            revive = useScroll;
+            village = returnHome;
+            observe = watch;
+            reopen = show;
+            Open(false);
+        }
+
         public void Open(bool observing)
         {
             EnsureBuilt();
@@ -35,7 +51,7 @@ namespace HuyenLo.Probes.UI
             if (built) return;
             built = true;
             if (router == null) router = GetComponentInParent<ArenaUiRouter>();
-            var theme = router != null ? router.Theme : null;
+            var theme = router != null ? router.Theme : onlineTheme;
 
             var bg = ArenaUiStyle.CreateSlicedImage("DialogueFrame", transform, theme != null ? theme.panel : null, 1.0f);
             dialogueFrameRect = bg.rectTransform;
@@ -68,18 +84,18 @@ namespace HuyenLo.Probes.UI
 
             reviveHereBtn = ArenaUiStyle.CreateButton("DeathAction_0", buttonsRoot, theme, "Hồi phục tại chỗ", 164f, 56f, 13.5f, () =>
             {
-                if (router != null) router.ReviveAtPlaceFromDeath();
+                if (router != null) router.ReviveAtPlaceFromDeath(); else revive?.Invoke();
             });
             reviveLabel = reviveHereBtn.GetComponentInChildren<TMP_Text>();
 
             returnBtn = ArenaUiStyle.CreateButton("DeathAction_1", buttonsRoot, theme, "Về nơi an toàn", 154f, 56f, 14f, () =>
             {
-                if (router != null) router.ReturnToSafeSpawnFromDeath();
+                if (router != null) router.ReturnToSafeSpawnFromDeath(); else village?.Invoke();
             });
 
             observeBtn = ArenaUiStyle.CreateButton("DeathAction_2", buttonsRoot, theme, "Quan sát", 132f, 56f, 14f, () =>
             {
-                if (router != null) router.EnterDeathObserveMode();
+                if (router != null) router.EnterDeathObserveMode(); else observe?.Invoke();
             });
 
             var buttons = new List<Button> { reviveHereBtn, returnBtn, observeBtn };
@@ -95,7 +111,7 @@ namespace HuyenLo.Probes.UI
 
             var observeChipBtn = ArenaUiStyle.CreateButton("ObserveReopenBtn", transform, theme, "Hồi phục [1]", 164f, 38f, 13.5f, () =>
             {
-                if (router != null) router.ReopenDeathModalFromObserve();
+                if (router != null) router.ReopenDeathModalFromObserve(); else reopen?.Invoke();
             });
             var chipRect = (RectTransform)observeChipBtn.transform;
             chipRect.anchorMin = chipRect.anchorMax = new Vector2(0.5f, 0f);
@@ -120,7 +136,7 @@ namespace HuyenLo.Probes.UI
                 reviveHereBtn.gameObject.SetActive(!inPractice);
             }
             if (reviveLabel == null) return;
-            int scrolls = router != null && router.Economy != null ? router.Economy.CountItem("util_hoi_sinh_phu") : 0;
+            int scrolls = router != null && router.Economy != null ? router.Economy.CountItem("util_hoi_sinh_phu") : onlineScrolls;
             reviveLabel.text = $"Hồi phục tại chỗ\n<size=11>(Phù ×{scrolls})</size>";
             reviveLabel.color = scrolls > 0 ? ArenaUiStyle.TextLight : ArenaUiStyle.TextMuted;
         }

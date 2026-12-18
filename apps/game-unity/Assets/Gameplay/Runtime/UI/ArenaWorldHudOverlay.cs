@@ -609,38 +609,39 @@ namespace HuyenLo.Probes.UI
             focusMarker.rectTransform.anchoredPosition = position + new Vector2(0f, offsetY + bob);
         }
 
+        public static void PlaceWorldExit(Camera cam, Vector2 canvasSize, float bob, bool visibleExits,
+            ArrowIndicator arr, Vector3 worldPos, bool faceLeft, string exitLabel)
+        {
+            if (arr == null) return;
+            if (!visibleExits || string.IsNullOrEmpty(exitLabel))
+            {
+                if (arr.lastActive) { arr.root.gameObject.SetActive(false); arr.lastActive = false; }
+                return;
+            }
+            if (arr.lastLabel != exitLabel && arr.label != null)
+            {
+                arr.lastLabel = exitLabel;
+                arr.label.text = exitLabel;
+            }
+            Vector3 vp = cam.WorldToViewportPoint(worldPos);
+            bool visible = vp.z > 0f && vp.x >= -0.05f && vp.x <= 1.05f && vp.y >= -0.05f && vp.y <= 1.05f;
+            if (!visible)
+            {
+                if (arr.lastActive) { arr.root.gameObject.SetActive(false); arr.lastActive = false; }
+                return;
+            }
+            if (!arr.lastActive) { arr.root.gameObject.SetActive(true); arr.lastActive = true; }
+            Vector2 pos = new Vector2((vp.x - 0.5f) * canvasSize.x, (vp.y - 0.5f) * canvasSize.y);
+            arr.root.anchoredPosition = pos + new Vector2(faceLeft ? -bob : bob, 0f);
+            arr.iconRt.localScale = Vector3.one;
+            arr.iconRt.localRotation = Quaternion.identity;
+        }
+
         private void UpdateArrows(Camera cam)
         {
             if (extraArrowRoot == null) return;
             Vector2 canvasSize = selfRect.rect.size;
             float bob = Mathf.Sin(Time.unscaledTime * 5.2f) * 5f;
-
-            void PlaceWorldExit(ArrowIndicator arr, Vector3 worldPos, bool faceLeft, string exitLabel)
-            {
-                if (arr == null) return;
-                if (!router.ShowExitArrows || string.IsNullOrEmpty(exitLabel))
-                {
-                    if (arr.lastActive) { arr.root.gameObject.SetActive(false); arr.lastActive = false; }
-                    return;
-                }
-                if (arr.lastLabel != exitLabel && arr.label != null)
-                {
-                    arr.lastLabel = exitLabel;
-                    arr.label.text = exitLabel;
-                }
-                Vector3 vp = cam.WorldToViewportPoint(worldPos);
-                bool visible = vp.z > 0f && vp.x >= -0.05f && vp.x <= 1.05f && vp.y >= -0.05f && vp.y <= 1.05f;
-                if (!visible)
-                {
-                    if (arr.lastActive) { arr.root.gameObject.SetActive(false); arr.lastActive = false; }
-                    return;
-                }
-                if (!arr.lastActive) { arr.root.gameObject.SetActive(true); arr.lastActive = true; }
-                Vector2 pos = new Vector2((vp.x - 0.5f) * canvasSize.x, (vp.y - 0.5f) * canvasSize.y);
-                arr.root.anchoredPosition = pos + new Vector2(faceLeft ? -bob : bob, 0f);
-                arr.iconRt.localScale = Vector3.one;
-                arr.iconRt.localRotation = Quaternion.identity;
-            }
 
             if (cachedZoneManager == null) cachedZoneManager = FindAnyObjectByType<Simulation.ArenaMockZoneManager>();
             if (cachedConfiner == null) cachedConfiner = FindAnyObjectByType<CinemachineConfiner2D>();
@@ -696,8 +697,8 @@ namespace HuyenLo.Probes.UI
                     rightY = bestRight.y + 1.15f;
                 }
             }
-            PlaceWorldExit(leftExitArrow, new Vector3(leftExitX, leftY, 0f), faceLeft: true, leftLabel);
-            PlaceWorldExit(rightExitArrow, new Vector3(rightExitX, rightY, 0f), faceLeft: false, rightLabel);
+            PlaceWorldExit(cam, canvasSize, bob, router.ShowExitArrows, leftExitArrow, new Vector3(leftExitX, leftY, 0f), faceLeft: true, leftLabel);
+            PlaceWorldExit(cam, canvasSize, bob, router.ShowExitArrows, rightExitArrow, new Vector3(rightExitX, rightY, 0f), faceLeft: false, rightLabel);
 
             // Quest Guide Arrow
             if (questGuideArrow == null) return;

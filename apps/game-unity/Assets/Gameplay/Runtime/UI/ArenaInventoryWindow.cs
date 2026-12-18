@@ -11,6 +11,29 @@ namespace HuyenLo.Probes.UI
     public sealed class ArenaInventoryWindow : MonoBehaviour
     {
         [SerializeField] private ArenaUiRouter router;
+        // Online supplies a read-only projection. Buttons send intents and wait for the next snapshot.
+        public sealed class OnlineInventory
+        {
+            public ArenaUiTheme theme;
+            public ArenaItemCatalog catalog;
+            public BambooProbeVisual visual;
+            public PlayerProfileSnapshot profile;
+            public InventoryContainer bag;
+            public CharacterAttributes attributes;
+            public int points, skill, learned;
+            public long gold;
+            public System.Action back, sort;
+            public System.Action<int> allocate, choose;
+            public System.Action<long> use, split, discard;
+        }
+
+        private OnlineInventory online;
+        public void BindOnline(OnlineInventory snapshot) => online = snapshot;
+        private ArenaUiTheme Theme => online?.theme ?? router.Theme;
+        private InventoryContainer Bag => online?.bag ?? router.Economy.Bag;
+        private int SelectedSkill => online?.skill ?? router.Combat.SelectedSkill;
+        private bool Unlocked(int index) => online != null ? index >= 0 && (online.learned & (1 << index)) != 0 :
+            router.Combat.SkillUnlocked(index);
         private bool built;
         private CharacterTab activeTab = CharacterTab.Gear;
         private RectTransform frameRect;
@@ -82,7 +105,7 @@ namespace HuyenLo.Probes.UI
         {
             if (tab == CharacterTab.Gear && !selectedEquipSlot.HasValue && selectedInstanceId == 0)
             {
-                var first = router != null && router.Economy != null ? router.Economy.Bag.GetSlot(0) : null;
+                var first = Bag.GetSlot(0);
                 if (first != null)
                 {
                     selectedInstanceId = first.instanceId;
@@ -90,11 +113,11 @@ namespace HuyenLo.Probes.UI
                     selectedPassiveEntry = -1;
                 }
             }
-            else if (tab == CharacterTab.Skills && selectedSkillEntry < 0 && selectedPassiveEntry < 0 && router?.Combat != null)
+            else if (tab == CharacterTab.Skills && selectedSkillEntry < 0 && selectedPassiveEntry < 0 && (online != null || router?.Combat != null))
             {
                 selectedEquipSlot = null;
                 selectedInstanceId = 0;
-                selectedSkillEntry = router.Combat.SelectedSkill;
+                selectedSkillEntry = SelectedSkill;
             }
         }
 
@@ -106,7 +129,7 @@ namespace HuyenLo.Probes.UI
             FitFrame();
             profileCard?.TickPreview(Time.unscaledTime - previewOpenedAt);
             var kb = Keyboard.current;
-            if (kb != null && kb.tabKey.wasPressedThisFrame && (router == null || !router.IsTextInputFocused))
+            if (online == null && kb != null && kb.tabKey.wasPressedThisFrame && (router == null || !router.IsTextInputFocused))
             {
                 bool reverse = kb.leftShiftKey.isPressed || kb.rightShiftKey.isPressed;
                 int next = ((int)activeTab + (reverse ? 2 : 1)) % 3;
@@ -118,7 +141,7 @@ namespace HuyenLo.Probes.UI
         {
             if (built) return;
             built = true;
-            if (router == null) router = GetComponentInParent<ArenaUiRouter>();
+            if (online == null && router == null) router = GetComponentInParent<ArenaUiRouter>();
             var subCanvas = GetComponent<Canvas>();
             if (subCanvas == null)
             {
@@ -127,7 +150,7 @@ namespace HuyenLo.Probes.UI
                 subCanvas.pixelPerfect = false;
             }
             if (GetComponent<GraphicRaycaster>() == null) gameObject.AddComponent<GraphicRaycaster>();
-            var theme = router.Theme;
+            var theme = Theme;
 
             var bg = ArenaUiStyle.CreateSlicedImage("WindowFrame", transform, theme.panel, 1.0f);
             frameRect = bg.rectTransform;
@@ -173,7 +196,7 @@ namespace HuyenLo.Probes.UI
             splitBtn.gameObject.SetActive(false);
             discardBtn.gameObject.SetActive(false);
 
-            ArenaUiStyle.CreateWindowCommand("CloseInventory", commands, theme, "Đóng [2]", 122f, true, router.Back);
+            ArenaUiStyle.CreateWindowCommand("CloseInventory", commands, theme, "Đóng [2]", 122f, true, () => { if (online != null) online.back(); else router.Back(); });
         }
 
         private void BuildLeftCharacterColumn(Transform parent, ArenaUiTheme theme)
@@ -294,6 +317,7 @@ namespace HuyenLo.Probes.UI
                 lblLe.flexibleWidth = 1f;
                 attrAdd1Btns[i] = ArenaUiStyle.CreateButton("Add1", row, theme, "+1", 44, 30, 12.5f, () =>
                 {
+                    if (online != null) { online.allocate(idx); return; }
                     var res = router.Economy.TryAllocateAttribute((AttributeType)idx, 1);
                     if (!res.ok) router.ShowToast(res);
                 });
@@ -413,7 +437,7 @@ namespace HuyenLo.Probes.UI
 
         private void OnSelectBagSlot(int slotIdx)
         {
-            var inst = router.Economy?.Bag.GetSlot(slotIdx);
+            var inst = Bag.GetSlot(slotIdx);
             selectedEquipSlot = null;
             selectedInstanceId = inst != null ? inst.instanceId : 0;
             selectedSkillEntry = -1;
@@ -441,6 +465,17 @@ namespace HuyenLo.Probes.UI
 
         private void OnPrimaryAction()
         {
+            if (online != null)
+            {
+                if (selectedSkillEntry >= 0) online.choose(selectedSkillEntry);
+                else if (selectedEquipSlot is EquipmentSlot slot)
+                {
+                    var piece = online.profile.getEquipped(slot);
+                    if (piece != null) online.use(piece.instanceId);
+                }
+                else if (selectedInstanceId > 0) online.use(selectedInstanceId);
+                return;
+            }
             var econ = router.Economy;
             var combat = router.Combat;
             if (selectedSkillEntry >= 0 && combat != null)
@@ -496,6 +531,7 @@ namespace HuyenLo.Probes.UI
 
         private void OnSortBagClicked()
         {
+            if (online != null) { online.sort(); return; }
             var econ = router != null ? router.Economy : null;
             if (econ == null) return;
             var res = econ.TrySortAndMergeBag();
@@ -505,6 +541,7 @@ namespace HuyenLo.Probes.UI
 
         private void OnSplitClicked()
         {
+            if (online != null) { online.split(selectedInstanceId); return; }
             var econ = router != null ? router.Economy : null;
             int slotIdx = FindSelectedBagSlotIndex(econ);
             if (econ == null || slotIdx < 0) return;
@@ -523,6 +560,7 @@ namespace HuyenLo.Probes.UI
 
         private void OnDiscardClicked()
         {
+            if (online != null) { online.discard(selectedInstanceId); return; }
             var econ = router != null ? router.Economy : null;
             int slotIdx = FindSelectedBagSlotIndex(econ);
             if (econ == null || slotIdx < 0) return;
@@ -567,56 +605,40 @@ namespace HuyenLo.Probes.UI
             if (!built) return;
             FitFrame();
 
-            var econ = router.Economy;
-            var combat = router.Combat;
-            if (econ == null || combat == null) return;
+            if (online == null && (!router.Economy || !router.Combat)) return;
+            var visual = online != null ? online.visual : router.Combat.GetComponent<BambooProbeVisual>();
+            var snapshot = online?.profile ?? LocalProfile(visual);
+            var catalog = online?.catalog ?? router.Economy.Catalog;
+            var points = online?.points ?? router.Economy.UnspentAttributePoints;
+            var attributes = online?.attributes ?? router.Economy.Attributes;
 
             gearPane.SetActive(true);
             bagPane.SetActive(activeTab == CharacterTab.Gear);
             attrPane.SetActive(activeTab == CharacterTab.Attributes);
             skillsPane.SetActive(activeTab == CharacterTab.Skills);
-            ArenaUiStyle.SetTabActive(tabGearBtn, router.Theme, activeTab == CharacterTab.Gear);
-            ArenaUiStyle.SetTabActive(tabAttrBtn, router.Theme, activeTab == CharacterTab.Attributes);
-            ArenaUiStyle.SetTabActive(tabSkillsBtn, router.Theme, activeTab == CharacterTab.Skills);
+            ArenaUiStyle.SetTabActive(tabGearBtn, Theme, activeTab == CharacterTab.Gear);
+            ArenaUiStyle.SetTabActive(tabAttrBtn, Theme, activeTab == CharacterTab.Attributes);
+            ArenaUiStyle.SetTabActive(tabSkillsBtn, Theme, activeTab == CharacterTab.Skills);
 
-            // 6 Equipment Slots + Preview + Summary via shared PlayerProfileCardView
-            var visual = combat.GetComponent<BambooProbeVisual>();
-            var wpnInst = econ.GetEquipped(EquipmentSlot.Weapon);
-            var wpnDef = wpnInst != null ? econ.Catalog.Get(wpnInst.templateId) : null;
-            var s = econ.CurrentStats;
-            var snapshot = new PlayerProfileSnapshot
-            {
-                characterName = router != null ? router.ActiveCharacterName : "Huyền Khách",
-                level = combat.PlayerLevel,
-                playerClass = combat.PlayerClass,
-                outfitIndex = visual != null ? visual.OutfitIndex : 0,
-                headIndex = visual != null ? visual.HeadIndex : 0,
-                useBow = wpnDef != null ? wpnDef.classGate == WeaponClassGate.Bow : combat.PlayerClass == 2,
-                hasWeapon = wpnDef != null,
-                hp = combat.PlayerHP,
-                maxHp = s.MaxHp,
-                mp = combat.PlayerMP,
-                maxMp = s.MaxMp,
-                stats = s,
-                getEquipped = slot => econ.GetEquipped(slot)
-            };
-            profileCard?.Bind(snapshot, router.Theme, econ.Catalog, visual, selectedEquipSlot, Time.unscaledTime - previewOpenedAt);
+            profileCard?.Bind(snapshot, Theme, catalog, visual, selectedEquipSlot, Time.unscaledTime - previewOpenedAt);
 
             if (activeTab == CharacterTab.Attributes)
             {
-                attrPointsHeader.text = $"Điểm chưa phân bổ: {econ.UnspentAttributePoints} / {econ.TotalAttributePoints}";
-                int[] vals = { econ.Attributes.str, econ.Attributes.vit, econ.Attributes.intel, econ.Attributes.agi };
+                attrPointsHeader.text = $"Điểm chưa phân bổ: {points} / {points + attributes.Spent}";
+                int[] vals = { attributes.str, attributes.vit, attributes.intel, attributes.agi };
                 string[] names = { "Công Lực", "Sinh Lực", "Linh Lực", "Thân Pháp" };
                 for (int i = 0; i < 4; i++)
                 {
                     attrRowTexts[i].text = $"{names[i]}: {vals[i]}";
-                    attrAdd1Btns[i].interactable = econ.UnspentAttributePoints >= 1;
-                    attrAmountButtons[i].interactable = econ.UnspentAttributePoints >= 1;
+                    attrAdd1Btns[i].interactable = points >= 1;
+                    // Dedicated accepts exactly one point per request.
+                    attrAmountButtons[i].gameObject.SetActive(online == null);
+                    attrAmountButtons[i].interactable = points >= 1;
                 }
-                int strPts = econ.Attributes.str;
-                int vitPts = econ.Attributes.vit;
-                int intPts = econ.Attributes.intel;
-                int agiPts = econ.Attributes.agi;
+                int strPts = attributes.str;
+                int vitPts = attributes.vit;
+                int intPts = attributes.intel;
+                int agiPts = attributes.agi;
                 fullStatsText.text =
                     $"<b><color=#ffe3a2>Hiệu quả từ điểm thuộc tính</color></b>\n" +
                     $"<color=#ffb36b>• Công Lực ({strPts}):</color> +{strPts * 0.70f:0.#} Tấn công\n" +
@@ -627,37 +649,47 @@ namespace HuyenLo.Probes.UI
             }
             else if (activeTab == CharacterTab.Skills)
             {
-                RebuildSkillsPane(combat);
+                RebuildSkillsPane(snapshot);
             }
 
             // 60 Bag Slots
-            bagHeaderText.text = $"Hành trang ({econ.Bag.UsedSlots}/{econ.Bag.Capacity})";
-            goldText.text = $"{econ.Gold:N0}";
+            bagHeaderText.text = $"Hành trang ({Bag.UsedSlots}/{Bag.Capacity})";
+            goldText.text = $"{online?.gold ?? router.Economy.Gold:N0}";
             for (int i = 0; i < ArenaEconomySession.BagCapacity; i++)
             {
-                var inst = econ.Bag.GetSlot(i);
-                var def = inst != null ? econ.Catalog.Get(inst.templateId) : null;
+                var inst = Bag.GetSlot(i);
+                var def = inst != null ? catalog.Get(inst.templateId) : null;
                 bool selected = !selectedEquipSlot.HasValue && selectedSkillEntry < 0 && selectedPassiveEntry < 0 && inst != null && inst.instanceId == selectedInstanceId;
                 bool unavail = false;
                 if (inst != null && def != null && def.IsEquipment)
-                    unavail = !econ.CanEquip(inst, def, out _);
-                bagSlots[i].BindInstance(router.Theme, inst, def, selected, unavail);
+                    unavail = !CanEquip(inst, def, out _);
+                bagSlots[i].BindInstance(Theme, inst, def, selected, unavail);
             }
 
-            RefreshRightDetailsPanel(econ, combat);
+            RefreshRightDetailsPanel(snapshot, catalog);
+        }
+
+        private bool CanEquip(ItemInstance item, ItemDefinition def, out string reason)
+        {
+            if (online == null) return router.Economy.CanEquip(item, def, out reason);
+            // Preview the Dedicated equip gate. Only an inventory snapshot can change worn gear.
+            bool available = online.profile.level >= def.requiredLevel &&
+                EnhancementRules.MatchesClass(def.classGate, online.profile.playerClass);
+            reason = available ? "" : "Chưa đủ cấp hoặc sai phái";
+            return available;
         }
 
         private void FitFrame()
         {
-            var viewport = (RectTransform)router.transform;
-            float reservedWidth = router.IsDevOpen ? 284f : 0f;
+            var viewport = (RectTransform)(router ? router.transform : transform);
+            float reservedWidth = router && router.IsDevOpen ? 284f : 0f;
             float availableWidth = viewport.rect.width - reservedWidth - 24f;
-            float scale = Mathf.Clamp(availableWidth / frameRect.rect.width, 0.5f, 1f);
+            float scale = Mathf.Clamp(Mathf.Min(availableWidth / frameRect.rect.width, (viewport.rect.height - 24f) / frameRect.rect.height), 0.5f, 1f);
             frameRect.localScale = Vector3.one * scale;
             frameRect.anchoredPosition = new Vector2(reservedWidth * 0.5f, -10f);
         }
 
-        private void RebuildSkillsPane(BambooProbeCombatSession combat)
+        private void RebuildSkillsPane(PlayerProfileSnapshot snapshot)
         {
             var eventSystem = EventSystem.current;
             var selected = eventSystem != null ? eventSystem.currentSelectedGameObject : null;
@@ -670,23 +702,23 @@ namespace HuyenLo.Probes.UI
             }
             skillEntryObjects.Clear();
 
-            var theme = router.Theme;
-            string clsLabel = combat.PlayerClass == 0 ? "Tân Lữ" : combat.PlayerClass == 1 ? "Phái Kiếm" : "Phái Cung";
-            var header = ArenaUiStyle.CreateText("Hdr", skillsListContent, theme, $"{clsLabel} · Cấp {combat.PlayerLevel}", 13.5f, ArenaUiStyle.TextGold, bold: true);
+            var theme = Theme;
+            string clsLabel = snapshot.playerClass == 0 ? "Tân Lữ" : snapshot.playerClass == 1 ? "Phái Kiếm" : "Phái Cung";
+            var header = ArenaUiStyle.CreateText("Hdr", skillsListContent, theme, $"{clsLabel} · Cấp {snapshot.level}", 13.5f, ArenaUiStyle.TextGold, bold: true);
             header.rectTransform.sizeDelta = new Vector2(0, 22);
             var hLe = header.gameObject.AddComponent<LayoutElement>(); hLe.minHeight = 22; hLe.preferredHeight = 22;
             skillEntryObjects.Add(header.gameObject);
 
-            int[] activeSkills = combat.PlayerClass == 0 ? new[] { 0 }
-                : combat.PlayerClass == 1 ? new[] { 1, 2, 3 }
+            int[] activeSkills = snapshot.playerClass == 0 ? new[] { 0 }
+                : snapshot.playerClass == 1 ? new[] { 1, 2, 3 }
                 : new[] { 4, 5, 6 };
 
             for (int s = 0; s < activeSkills.Length; s++)
             {
                 int idx = activeSkills[s];
                 var sk = BambooProbeCombatSession.Skills[idx];
-                bool unlocked = combat.SkillUnlocked(idx);
-                bool activeNow = combat.SelectedSkill == idx;
+                bool unlocked = Unlocked(idx);
+                bool activeNow = SelectedSkill == idx;
                 Sprite icon = theme.skillIcons != null && idx < theme.skillIcons.Length ? theme.skillIcons[idx] : null;
                 string tag = activeNow ? " [Đang dùng]" : unlocked ? "" : $" [Lv.{sk.level}]";
                 string sub = $"Linh lực {sk.mp} · Hồi {sk.cooldown:0.#}s · Tầm {sk.range:0.#}u";
@@ -696,19 +728,19 @@ namespace HuyenLo.Probes.UI
                 skillEntryObjects.Add(row);
             }
 
-            if (combat.PlayerClass != 0)
+            if (snapshot.playerClass != 0)
             {
                 var pHdr = ArenaUiStyle.CreateText("PassHdr", skillsListContent, theme, "Nội tại môn phái (theo cấp)", 12.5f, ArenaUiStyle.TextGold, bold: true);
                 pHdr.rectTransform.sizeDelta = new Vector2(0, 22);
                 var phLe = pHdr.gameObject.AddComponent<LayoutElement>(); phLe.minHeight = 22; phLe.preferredHeight = 22;
                 skillEntryObjects.Add(pHdr.gameObject);
 
-                int p1 = combat.PlayerClass == 1 ? 0 : 2;
-                int p2 = combat.PlayerClass == 1 ? 1 : 3;
+                int p1 = snapshot.playerClass == 1 ? 0 : 2;
+                int p2 = snapshot.playerClass == 1 ? 1 : 3;
                 foreach (int pi in new[] { p1, p2 })
                 {
                     int reqLv = (pi == 0 || pi == 2) ? 5 : 13;
-                    bool unlocked = combat.PlayerLevel >= reqLv;
+                    bool unlocked = snapshot.level >= reqLv;
                     Sprite icon = theme.passiveIcons != null && pi < theme.passiveIcons.Length ? theme.passiveIcons[pi] : null;
                     string tag = unlocked ? " [Đã mở]" : $" [Lv.{reqLv}]";
                     var row = BuildSkillCardRow(theme, icon, $"{PassiveDisplayName(pi)}{tag}", PassiveShortSummary(pi), unlocked, pi == selectedPassiveEntry, () => OnSelectPassive(pi));
@@ -774,15 +806,15 @@ namespace HuyenLo.Probes.UI
                 detailsPanel.actionsContainer.gameObject.SetActive(false);
         }
 
-        private void RefreshRightDetailsPanel(ArenaEconomySession econ, BambooProbeCombatSession combat)
+        private void RefreshRightDetailsPanel(PlayerProfileSnapshot snapshot, ArenaItemCatalog catalog)
         {
             SetDetailBagActions(false, false);
             if (selectedSkillEntry >= 0 && selectedSkillEntry < BambooProbeCombatSession.Skills.Length)
             {
                 var sk = BambooProbeCombatSession.Skills[selectedSkillEntry];
-                bool unlocked = combat.SkillUnlocked(selectedSkillEntry);
-                Sprite icon = router.Theme.skillIcons != null && selectedSkillEntry < router.Theme.skillIcons.Length
-                    ? router.Theme.skillIcons[selectedSkillEntry] : null;
+                bool unlocked = Unlocked(selectedSkillEntry);
+                Sprite icon = Theme.skillIcons != null && selectedSkillEntry < Theme.skillIcons.Length
+                    ? Theme.skillIcons[selectedSkillEntry] : null;
                 string body =
                     $"Mở khóa: Cấp {sk.level}\n" +
                     $"Tiêu hao: {sk.mp} Linh lực\n" +
@@ -791,7 +823,7 @@ namespace HuyenLo.Probes.UI
                     $"Hệ số sát thương: {sk.power:0.##}×\n\n" +
                     $"{SkillFullDescription(selectedSkillEntry)}";
                 detailsPanel.ShowCustomDetails(icon, SkillDisplayName(selectedSkillEntry), "Kỹ năng chủ động", body,
-                    unlocked ? "" : $"Chưa mở (cần cấp {sk.level} & đúng phái)");
+                    unlocked ? "" : online != null ? "Cần đủ cấp và học bí kíp trong túi" : $"Chưa mở (cần cấp {sk.level} & đúng phái)");
                 primaryActionBtn.gameObject.SetActive(true);
                 primaryActionLabel.text = "Chọn dùng [1]";
                 primaryActionBtn.interactable = unlocked;
@@ -801,9 +833,9 @@ namespace HuyenLo.Probes.UI
             if (selectedPassiveEntry >= 0 && selectedPassiveEntry < 4)
             {
                 int reqLv = (selectedPassiveEntry == 0 || selectedPassiveEntry == 2) ? 5 : 13;
-                bool unlocked = combat.PlayerLevel >= reqLv;
-                Sprite icon = router.Theme.passiveIcons != null && selectedPassiveEntry < router.Theme.passiveIcons.Length
-                    ? router.Theme.passiveIcons[selectedPassiveEntry] : null;
+                bool unlocked = snapshot.level >= reqLv;
+                Sprite icon = Theme.passiveIcons != null && selectedPassiveEntry < Theme.passiveIcons.Length
+                    ? Theme.passiveIcons[selectedPassiveEntry] : null;
                 detailsPanel.ShowCustomDetails(icon, PassiveDisplayName(selectedPassiveEntry), $"Nội tại tự mở · Cấp {reqLv}",
                     PassiveFullDescription(selectedPassiveEntry),
                     unlocked ? "" : $"Tự kích hoạt khi đạt Cấp {reqLv}");
@@ -813,8 +845,8 @@ namespace HuyenLo.Probes.UI
 
             if (selectedEquipSlot is EquipmentSlot selEq)
             {
-                var inst = econ.GetEquipped(selEq);
-                var def = inst != null ? econ.Catalog.Get(inst.templateId) : null;
+                var inst = snapshot.getEquipped(selEq);
+                var def = inst != null ? catalog.Get(inst.templateId) : null;
                 if (inst == null || def == null)
                 {
                     detailsPanel.Clear($"Ô {EquipmentStatEvaluator.SlotDisplayName(selEq)} đang trống.");
@@ -822,8 +854,8 @@ namespace HuyenLo.Probes.UI
                 }
                 else
                 {
-                    bool canUnequip = econ.Bag.EmptySlots >= 1;
-                    detailsPanel.ShowInstance(inst, def, combat.PlayerLevel, combat.PlayerClass, true, canUnequip ? "" : "Hành trang đầy (60/60)");
+                    bool canUnequip = Bag.EmptySlots >= 1;
+                    detailsPanel.ShowInstance(inst, def, snapshot.level, snapshot.playerClass, true, canUnequip ? "" : "Hành trang đầy (60/60)");
                     primaryActionBtn.gameObject.SetActive(true);
                     primaryActionLabel.text = "Tháo [1]";
                     primaryActionBtn.interactable = canUnequip;
@@ -831,7 +863,7 @@ namespace HuyenLo.Probes.UI
                 return;
             }
 
-            var bagInst = selectedInstanceId > 0 ? econ.Bag.FindByInstanceId(selectedInstanceId) : null;
+            var bagInst = selectedInstanceId > 0 ? Bag.FindByInstanceId(selectedInstanceId) : null;
             if (bagInst == null)
             {
                 selectedInstanceId = 0;
@@ -840,31 +872,59 @@ namespace HuyenLo.Probes.UI
                 return;
             }
 
-            var bagDef = econ.Catalog.Get(bagInst.templateId);
+            var bagDef = catalog.Get(bagInst.templateId);
             if (bagDef.IsEquipment)
             {
-                bool canEq = econ.CanEquip(bagInst, bagDef, out string eqReason);
-                detailsPanel.ShowInstance(bagInst, bagDef, combat.PlayerLevel, combat.PlayerClass, false, eqReason);
+                bool canEq = CanEquip(bagInst, bagDef, out string eqReason);
+                detailsPanel.ShowInstance(bagInst, bagDef, snapshot.level, snapshot.playerClass, false, eqReason);
                 primaryActionBtn.gameObject.SetActive(true);
                 primaryActionLabel.text = "Mặc [1]";
                 primaryActionBtn.interactable = canEq;
             }
             else if (bagDef.category is ItemCategory.Food or ItemCategory.HpPotion or ItemCategory.MpPotion or ItemCategory.Utility or ItemCategory.SkillManual)
             {
-                detailsPanel.ShowInstance(bagInst, bagDef, combat.PlayerLevel, combat.PlayerClass, false);
+                detailsPanel.ShowInstance(bagInst, bagDef, snapshot.level, snapshot.playerClass, false);
                 primaryActionBtn.gameObject.SetActive(true);
-                primaryActionLabel.text = bagDef.category == ItemCategory.SkillManual ? "Học [1]" : "Dùng [1]";
-                primaryActionBtn.interactable = true;
+                bool utility = online != null && bagDef.category == ItemCategory.Utility;
+                primaryActionLabel.text = utility ? (bagDef.id == "util_hoi_sinh_phu" ? "Dùng khi gục" : "Chưa hỗ trợ") :
+                    bagDef.category == ItemCategory.SkillManual ? "Học [1]" : "Dùng [1]";
+                primaryActionBtn.interactable = !utility;
             }
             else
             {
-                detailsPanel.ShowInstance(bagInst, bagDef, combat.PlayerLevel, combat.PlayerClass, false);
+                detailsPanel.ShowInstance(bagInst, bagDef, snapshot.level, snapshot.playerClass, false);
                 primaryActionBtn.gameObject.SetActive(false);
             }
 
             bool showSplit = bagDef.stackable && bagInst.quantity > 1;
-            bool showDiscard = bagDef.category != ItemCategory.QuestItem && bagInst.binding == ItemBinding.None;
+            bool showDiscard = (online == null || bagDef.category != ItemCategory.SkillManual) && bagDef.category != ItemCategory.QuestItem && bagInst.binding == ItemBinding.None;
             SetDetailBagActions(showSplit, showDiscard);
+        }
+
+        private PlayerProfileSnapshot LocalProfile(BambooProbeVisual visual)
+        {
+            // 6 Equipment Slots + Preview + Summary via shared PlayerProfileCardView
+            var combat = router.Combat;
+            var econ = router.Economy;
+            var wpnInst = econ.GetEquipped(EquipmentSlot.Weapon);
+            var wpnDef = wpnInst != null ? econ.Catalog.Get(wpnInst.templateId) : null;
+            var s = econ.CurrentStats;
+            return new PlayerProfileSnapshot
+            {
+                characterName = router != null ? router.ActiveCharacterName : "Huyền Khách",
+                level = combat.PlayerLevel,
+                playerClass = combat.PlayerClass,
+                outfitIndex = visual != null ? visual.OutfitIndex : 0,
+                headIndex = visual != null ? visual.HeadIndex : 0,
+                useBow = wpnDef != null ? wpnDef.classGate == WeaponClassGate.Bow : combat.PlayerClass == 2,
+                hasWeapon = wpnDef != null,
+                hp = combat.PlayerHP,
+                maxHp = s.MaxHp,
+                mp = combat.PlayerMP,
+                maxMp = s.MaxMp,
+                stats = s,
+                getEquipped = slot => econ.GetEquipped(slot)
+            };
         }
 
         public static string SkillDisplayName(int idx) => idx switch

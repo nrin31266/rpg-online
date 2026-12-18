@@ -862,6 +862,22 @@ namespace HuyenLo.Probes.UI
             }
         }
 
+        public bool PresentFood(ArenaItemCatalog catalog, string id, float remaining)
+        {
+            int seconds = string.IsNullOrEmpty(id) ? 0 : Mathf.Max(0, Mathf.CeilToInt(remaining));
+            if (!foodBuffRoot || (lastFoodSeconds == seconds && lastFoodId == id)) return false;
+            lastFoodSeconds = seconds;
+            lastFoodId = id;
+            foodBuffRoot.SetActive(seconds > 0);
+            if (seconds > 0)
+            {
+                ((RectTransform)foodBuffRoot.transform).anchoredPosition = new Vector2(198f, -60f);
+                if (foodBuffIcon) foodBuffIcon.sprite = catalog?.Get(id)?.icon;
+                if (foodBuffText) foodBuffText.text = $"{seconds / 60:00}:{seconds % 60:00}";
+            }
+            return true;
+        }
+
         private void RefreshPlayerCluster(BambooProbeCombatSession combat, ArenaEconomySession econ)
         {
             PresentVitals(combat.PlayerLevel, econ?.CurrentExp ?? 0, combat.PlayerHP, combat.MaxHP,
@@ -870,21 +886,7 @@ namespace HuyenLo.Probes.UI
             {
                 EnsurePotionBuffPills();
 
-                int foodSec = !string.IsNullOrEmpty(econ.ActiveFoodTemplateId) ? Mathf.CeilToInt(econ.FoodRemainingSeconds) : 0;
-                bool foodChanged = foodSec != lastFoodSeconds || lastFoodId != econ.ActiveFoodTemplateId;
-                if (foodChanged)
-                {
-                    lastFoodSeconds = foodSec;
-                    lastFoodId = econ.ActiveFoodTemplateId;
-                    bool active = foodSec > 0;
-                    foodBuffRoot.SetActive(active);
-                    if (active)
-                    {
-                        var def = econ.Catalog?.Get(lastFoodId);
-                        if (foodBuffIcon != null && def != null) foodBuffIcon.sprite = def.icon;
-                        if (foodBuffText != null) foodBuffText.text = $"{foodSec / 60:00}:{foodSec % 60:00}";
-                    }
-                }
+                bool foodChanged = PresentFood(econ.Catalog, econ.ActiveFoodTemplateId, econ.FoodRemainingSeconds);
 
                 int hpSec = !string.IsNullOrEmpty(econ.ActiveHpPotionTemplateId) && econ.HpPotionEffectRemaining > 0.01f
                     ? Mathf.CeilToInt(econ.HpPotionEffectRemaining) : 0;
@@ -925,7 +927,6 @@ namespace HuyenLo.Probes.UI
                     float nextX = 198f;
                     if (foodBuffRoot.activeSelf)
                     {
-                        ((RectTransform)foodBuffRoot.transform).anchoredPosition = new Vector2(nextX, -60f);
                         nextX += 82f + 4f;
                     }
                     if (hpPotionBuffRoot != null && hpPotionBuffRoot.activeSelf)

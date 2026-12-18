@@ -118,7 +118,7 @@ namespace HuyenLo.Probes
         public void ClearInput()
         {
             axis = 0;
-            pressed = released = held = heldFromStart = sinkHeld = dropRequested = false;
+            pressed = released = held = heldFromStart = sinkHeld = false;
             bufferedUntil = float.NegativeInfinity;
         }
 
@@ -135,12 +135,8 @@ namespace HuyenLo.Probes
 
         // Surface indices are local to the same exported map revision on both peers.
         Collider2D[] surfaces;
-        Collider2D dropping;
         bool replayFirstStep;
         Collider2D restoredContact;
-        float dropUntil;
-        bool dropRequested;
-        public void RequestDrop() => dropRequested = true;
         public void BindNetworkSurfaces(Collider2D[] mapSurfaces) => surfaces = mapSurfaces;
 
         public struct MotorState
@@ -164,7 +160,8 @@ namespace HuyenLo.Probes
             contact = Index(replayFirstStep ? restoredContact : GroundContact(Velocity.y)),
             support = Index(support), sunk = Index(sunkWaterZone), idle = waterIdleTime,
             ignored = ignoredWater.Count == 0 ? 0 : Index(ignoredWater[0]),
-            dropping = Index(dropping), dropRemaining = Mathf.Max(0, dropUntil - clock)
+            // Reserved snapshot fields for protocol 12. Descend only affects water.
+            dropping = 0, dropRemaining = 0
         };
 
         // Rewinding into the upper half of a one-way collider loses the
@@ -221,9 +218,6 @@ namespace HuyenLo.Probes
             restoredContact = Surface(state.contact);
             replayFirstStep = true;
             sunkWaterZone = Surface(state.sunk);
-            dropping = Surface(state.dropping);
-            dropUntil = state.dropRemaining;
-            if (dropping) Physics2D.IgnoreCollision(feet, dropping);
             var water = Surface(state.ignored);
             if (water)
             {
@@ -231,13 +225,6 @@ namespace HuyenLo.Probes
                 Physics2D.IgnoreCollision(feet, water);
             }
             if (jumpActive && !Grounded && !restoredContact) RestorePlatformPassage();
-        }
-
-        void EndDrop()
-        {
-            if (dropping) Physics2D.IgnoreCollision(feet, dropping, false);
-            dropping = null;
-            dropRequested = false;
         }
 
         Collider2D GroundContact(float verticalSpeed)
@@ -248,7 +235,7 @@ namespace HuyenLo.Probes
             for (int i = 0; i < count; i++)
             {
                 var other = contacts[i].collider == feet ? contacts[i].otherCollider : contacts[i].collider;
-                if (other == dropping || ignoredWater.Contains(other) || other.isTrigger) continue;
+                if (ignoredWater.Contains(other) || other.isTrigger) continue;
                 // One-way pass-through contacts can point up while the feet are still below the top.
                 if (contacts[i].normal.y > .5f &&
                     contacts[i].point.y <= feet.bounds.min.y + .04f)
@@ -271,14 +258,11 @@ namespace HuyenLo.Probes
             {
                 bufferedUntil -= clock;
                 lastSupportTime -= clock;
-                if (dropping) dropUntil -= clock;
                 clock = 0;
             }
             clock += deltaTime;
             float tolerance = surfaces != null ? 1e-6f : 0f;
             ReleasePlatforms(reset: false);
-            if (dropping && (clock + tolerance >= dropUntil || feet.bounds.max.y < dropping.bounds.min.y))
-                EndDrop();
             for (int i = ignoredWater.Count - 1; i >= 0; i--)
             {
                 var water = ignoredWater[i];
@@ -345,18 +329,6 @@ namespace HuyenLo.Probes
                     heldFromStart = false;
                 }
             }
-            // Ignore only this pair. Another actor may still stand on the same effector.
-            if (dropRequested && Grounded && !OnWaterSurface && IsOneWay(support) && !dropping)
-            {
-                dropping = support;
-                Physics2D.IgnoreCollision(feet, dropping);
-                dropUntil = clock + .22f;
-                Grounded = false;
-                support = null;
-                lastSupportTime = bufferedUntil = float.NegativeInfinity;
-                velocity.y = -3.2f;
-            }
-            dropRequested = false;
             bool acting=combat!=null && combat.PlayerActing;
             if(acting){Facing=combat.ActionFacing;pressed=false;bufferedUntil=float.NegativeInfinity;}
             else if (axis != 0) Facing = axis > 0 ? 1 : -1;
@@ -479,7 +451,6 @@ namespace HuyenLo.Probes
 
         private void ResetCollisionOverrides()
         {
-            EndDrop();
             ReleasePlatforms(reset: true);
             foreach (var water in ignoredWater) if (water != null) Physics2D.IgnoreCollision(feet, water, false);
             ignoredWater.Clear();

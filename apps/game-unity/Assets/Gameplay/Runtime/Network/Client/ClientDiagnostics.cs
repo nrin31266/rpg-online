@@ -53,6 +53,7 @@ namespace HuyenLo.Probes.Network
                 {
                     if (keyboard != null && (keyboard.escapeKey.wasPressedThisFrame || keyboard.f12Key.wasPressedThisFrame))
                         devMenu.gameObject.SetActive(false);
+                    else cursor.Handle(keyboard, devMenu, Zone.theme);
                     return true;
                 }
                 if (keyboard == null || !keyboard.f12Key.wasPressedThisFrame || Open || bridge.hud.Inspecting) return false;

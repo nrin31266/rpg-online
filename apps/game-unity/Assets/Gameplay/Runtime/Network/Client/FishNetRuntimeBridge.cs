@@ -176,6 +176,7 @@ namespace HuyenLo.Probes.Network
                 view.clearFlags = CameraClearFlags.SolidColor;
                 view.backgroundColor = new Color(.53f, .78f, .87f);
             }
+            cues.SetZone(zone.id);
             epoch = message.epoch;
             lastTick = 0;
             guardedExit = null;
@@ -292,8 +293,16 @@ namespace HuyenLo.Probes.Network
             if (!PollConnection()) return;
             var keys = Keyboard.current;
             bool blocked = economy.HandleDiagnostics(keys) || economy.HandleDeath(keys) || economy.HandleSocial(keys);
-            if (blocked || economy.Handle(keys)) keys = null;
-            if (keys != null && hud.Handle(keys)) { Disconnect(); return; }
+            bool consumed = blocked || economy.Handle(keys);
+            if (consumed) keys = null;
+            if (keys != null && hud.Focused != 0 &&
+                (keys.escapeKey.wasPressedThisFrame || keys.digit2Key.wasPressedThisFrame))
+            {
+                hud.Focus(0);
+                consumed = true;
+                keys = null;
+            }
+            if (keys != null) hud.Handle(keys);
             var input = new MoveInputPayload();
             if (keys != null && !hud.Inspecting)
             {
@@ -302,14 +311,13 @@ namespace HuyenLo.Probes.Network
                 input.pressed = jump.WasPressedThisFrame();
                 input.released = jump.WasReleasedThisFrame();
                 input.down = descend.IsPressed();
-                input.drop = descend.WasPressedThisFrame();
             }
 #if HUYENLO_SMOKE
             Drive(ref input);
 #endif
             if (!zone || !IsConnected) return;
-            if (!economy.WalkToTarget(keys, ref input) && !blocked && !economy.Open)
-                combat.Input(hud.Inspecting ? null : keys, ref input);
+            if (!economy.WalkToTarget(keys, ref input) && !consumed && !economy.Open && !hud.Inspecting)
+                combat.Input(keys, ref input);
             if (!blocked && !leaving) economy.TickSupplies();
             // Keep the movement stream alive through loading and the full countdown.
             if (economy.InArena && !economy.CanFight) input = default;
@@ -353,9 +361,11 @@ namespace HuyenLo.Probes.Network
                 pos.y = Mathf.Clamp(pos.y, b.min.y + h, b.max.y - h);
             }
             view.transform.position = new Vector3(pos.x, pos.y, -10);
+            economy.UpdateProximity();
             combat.Draw();
             hud.Draw();
             economy.Draw();
+            economy.DrawWorldFocus();
             economy.DrawSocial();
             economy.DrawDiagnostics();
         }
@@ -481,7 +491,7 @@ namespace HuyenLo.Probes.Network
                 float t = now - actionStart;
                 input.jump = t < .09f || t >= .24f && t < .48f;
             }
-            if (action == "down") { input.down = true; input.drop = now == actionStart; }
+            if (action == "down") input.down = true;
         }
 
         bool jumpHeld;

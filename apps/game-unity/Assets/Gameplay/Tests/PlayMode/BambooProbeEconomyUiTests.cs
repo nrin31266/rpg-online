@@ -321,6 +321,146 @@ namespace HuyenLo.ProbeTests
         }
 
         [UnityTest]
+        public IEnumerator OnlineWindowsUseKeyboardAndOnlySubmitIntents()
+        {
+            var host = new GameObject("Online", typeof(RectTransform), typeof(Canvas), typeof(GraphicRaycaster));
+            host.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
+            var keyboard = InputSystem.AddDevice<Keyboard>();
+            var cursor = new ArenaUiRouter.MenuCursor();
+            var theme = uiRouter.Theme;
+            var player = combat.GetComponent<BambooProbeInput>();
+            player.enabled = false;
+            uiRouter.enabled = false;
+            var bag = new InventoryContainer(60, () => 999);
+            var potion = economy.Catalog.items.First(d => d.category == ItemCategory.HpPotion);
+            Assert.True(bag.TryRestoreSlot(0, new ItemInstance { instanceId = 771, templateId = potion.id, quantity = 4 }));
+            RectTransform Window(string title)
+            {
+                var panel = ArenaUiStyle.CreateRect(title, host.transform);
+                ArenaUiStyle.Stretch(panel);
+                return panel;
+            }
+            Button ButtonNamed(string id) => host.GetComponentsInChildren<Button>().Single(b => b.name == id);
+            IEnumerator Press(Key key, Transform root, ArenaShopWindow shop = null, ArenaInventoryWindow inventory = null)
+            {
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(key));
+                yield return null;
+                cursor.Handle(keyboard, root, theme, shop, inventory);
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+                yield return null;
+            }
+            try
+            {
+                var inv = Window("Inventory").gameObject.AddComponent<ArenaInventoryWindow>();
+                long used = -1;
+                int attribute = -1, skill = -1;
+                inv.BindOnline(new ArenaInventoryWindow.OnlineInventory {
+                    theme = theme, catalog = economy.Catalog, bag = bag, visual = visual,
+                    profile = new PlayerProfileSnapshot { characterName = "Thử", level = 1, getEquipped = _ => null },
+                    learned = 1, points = 2, use = id => used = id, allocate = idx => attribute = idx, choose = idx => skill = idx
+                });
+                inv.Open();
+                yield return null;
+                Assert.AreEqual(60, inv.GetComponentsInChildren<ItemSlotView>().Count(s => s.name.StartsWith("BagSlot_")));
+                ButtonNamed("BagSlot_0").Select();
+                yield return Press(Key.Enter, inv.transform, inventory: inv);
+                Assert.AreEqual(771, used);
+                Assert.AreEqual(4, bag.GetSlot(0).quantity);
+                inv.ShowTab(CharacterTab.Attributes);
+                inv.GetComponentsInChildren<Button>().First(b => b.name == "Add1").onClick.Invoke();
+                Assert.AreEqual(0, attribute);
+                inv.ShowTab(CharacterTab.Skills);
+                ButtonNamed("ActiveSkill_0").Select();
+                yield return Press(Key.Digit1, inv.transform, inventory: inv);
+                Assert.AreEqual(0, skill);
+                inv.gameObject.SetActive(false);
+
+                var shop = Window("Shop").gameObject.AddComponent<ArenaShopWindow>();
+                int count = 0;
+                System.Func<int, bool> submit = null;
+                shop.BindOnline(theme, economy.Catalog, () => { }, (_, send) => submit = send,
+                    (sell, product, id, amount) => { count = amount; return !sell && product != null; });
+                shop.UpdateOnline(bag, 10000, 1, 0);
+                shop.Open(NpcId.YenThao);
+                yield return null;
+                yield return Press(Key.RightArrow, shop.transform, shop);
+                Assert.AreEqual("SellTab", EventSystem.current.currentSelectedGameObject.name);
+                yield return Press(Key.LeftArrow, shop.transform, shop);
+                shop.GetComponentsInChildren<ItemSlotView>().First().button.Select();
+                yield return Press(Key.Enter, shop.transform, shop);
+                Assert.AreNotEqual(shop.transform, shop.NavigationRoot);
+                ButtonNamed("TradeMany").Select();
+                yield return Press(Key.Enter, shop.NavigationRoot, shop);
+                Assert.NotNull(submit);
+                Assert.True(submit(3));
+                Assert.AreEqual(3, count);
+                Assert.AreEqual(4, bag.GetSlot(0).quantity);
+                shop.gameObject.SetActive(false);
+
+                var death = Window("Death").gameObject.AddComponent<ArenaDeathModalWindow>();
+                int action = -1;
+                death.OpenOnline(theme, 2, () => action = 0, () => action = 1,
+                    () => death.SetObserving(true), () => death.SetObserving(false));
+                ButtonNamed("DeathAction_0").Select();
+                yield return Press(Key.RightArrow, death.transform);
+                yield return Press(Key.Enter, death.transform);
+                Assert.AreEqual(1, action);
+                ButtonNamed("DeathAction_2").onClick.Invoke();
+                Assert.NotNull(ButtonNamed("ObserveReopenBtn"));
+                yield return Press(Key.Digit1, death.transform);
+                Assert.NotNull(ButtonNamed("DeathAction_0"));
+            }
+            finally
+            {
+                cursor.Clear();
+                InputSystem.RemoveDevice(keyboard);
+                Object.Destroy(host);
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator OnlineHuntAndExitMarkersUseTheSharedViews()
+        {
+            var root = new GameObject("Utility", typeof(RectTransform), typeof(Canvas), typeof(ArenaUtilityPopovers));
+            root.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
+            var mob = ScriptableObject.CreateInstance<BambooProbeMobDefinition>();
+            var boss = ScriptableObject.CreateInstance<BambooProbeMobDefinition>();
+            mob.id = "test";
+            mob.displayName = "Sương Lang";
+            boss.boss = true;
+            try
+            {
+                string chosen = null;
+                root.GetComponent<ArenaUtilityPopovers>().OpenOnlineHunt(uiRouter.Theme,
+                    new[] { mob, boss, mob }, true, false, _ => { }, _ => { }, id => chosen = id, () => { }, () => { });
+                yield return null;
+                var option = root.GetComponentsInChildren<Button>().Single(b => b.name.StartsWith("MenuOption_"));
+                option.onClick.Invoke();
+                Assert.AreEqual(mob.id, chosen);
+                var camera = Camera.main;
+                foreach (bool left in new[] { true, false })
+                {
+                    var arrow = ArenaWorldHudOverlay.CreateArrowIndicator("Exit", root.transform, uiRouter.Theme,
+                        left ? uiRouter.Theme.arrowLeft : uiRouter.Theme.arrowRight, new Vector2(22, 20), "");
+                    var gate = camera.ViewportToWorldPoint(new Vector3(left ? .2f : .8f, .5f, 10));
+                    void Show(bool on) => ArenaWorldHudOverlay.PlaceWorldExit(camera, new Vector2(960, 540),
+                        1, on, arrow, gate, left, "Lối ra");
+                    Show(true);
+                    Assert.True(arrow.root.gameObject.activeSelf);
+                    Assert.AreEqual(left, arrow.root.anchoredPosition.x < 0);
+                    Show(false);
+                    Assert.False(arrow.root.gameObject.activeSelf);
+                }
+            }
+            finally
+            {
+                Object.Destroy(root);
+                Object.Destroy(mob);
+                Object.Destroy(boss);
+            }
+        }
+
+        [UnityTest]
         public IEnumerator OnlineTrackerFitsQuestCounterAndShrinksOnTurnIn()
         {
             var hud = Object.Instantiate(uiRouter.HudView, uiRouter.HudView.transform.parent, false);
@@ -328,6 +468,17 @@ namespace HuyenLo.ProbeTests
             {
                 hud.BindOnline(uiRouter.Theme, "Vân Khê Thôn", false, false, _ => { }, () => { }, _ => { }, _ => { });
                 hud.gameObject.SetActive(true);
+                hud.PresentOnlineFocus(uiRouter.Theme, "Sương Lang", "Đã khóa", "Đánh", true, 12, 20);
+                var hp = hud.GetComponentsInChildren<TMP_Text>().Single(t => t.text == "12 / 20");
+                hud.PresentOnlineFocus(uiRouter.Theme, "Mộc An");
+                Assert.False(hp.gameObject.activeInHierarchy);
+                hud.PresentOnlineFocus(uiRouter.Theme, null);
+                hud.PresentOnlineAuto(BambooProbeInput.AttackMode.Manual, true, "Sương Lang", true);
+                Assert.True(hud.transform.Find("AutoStatusPill").gameObject.activeSelf);
+                Assert.True(hud.PresentFood(economy.Catalog, "food_1_mach_huong_binh", 70));
+                var food = hud.GetComponentsInChildren<TMP_Text>().First(t => t.text == "01:10");
+                hud.PresentFood(economy.Catalog, null, 0);
+                Assert.False(food.gameObject.activeInHierarchy);
                 var card = hud.TrackerCard;
                 var body = card.GetComponentsInChildren<TMP_Text>(true).First(t => t.name == "TrackerBody");
                 hud.gameObject.SetActive(false); // Progress can arrive while a window owns focus.

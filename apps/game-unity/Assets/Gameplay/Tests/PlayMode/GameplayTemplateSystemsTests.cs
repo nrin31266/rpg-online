@@ -123,6 +123,58 @@ namespace HuyenLo.ProbeTests
         }
 
         [UnityTest]
+        public IEnumerator OnlineHitRecoversAndDeathOverridesHit()
+        {
+            var actor = new GameObject("NetworkRig").AddComponent<PlayerActorRig>();
+            try
+            {
+                var visual = combat.GetComponent<BambooProbeVisual>();
+                actor.Configure(visual.Appearances, combat.GetComponent<BambooProbeSkillPreview>(),
+                    visual.GetComponentInChildren<SpriteRenderer>().sharedMaterial, 0, 0, false);
+                void Show(float time, bool dead = false) => actor.PresentNetwork(time, 1, false, dead, 0, false, 0);
+                Show(1);
+                var idle = actor.BodyRenderer.sprite;
+                actor.NetworkHit(1);
+                Show(1);
+                Assert.Less(actor.BodyRenderer.color.g, .7f);
+                Assert.AreNotSame(idle, actor.BodyRenderer.sprite);
+                Show(1.2f);
+                Assert.AreEqual(Color.white, actor.BodyRenderer.color);
+                actor.NetworkHit(2);
+                Show(2, true);
+                Assert.AreEqual(Color.white, actor.BodyRenderer.color);
+                yield return null;
+            }
+            finally { Object.Destroy(actor.gameObject); }
+        }
+
+        [UnityTest]
+        public IEnumerator OnlineAmbienceFadesBetweenSafeMapsAndStopsInCombat()
+        {
+            var host = new GameObject("Ambience");
+            try
+            {
+                var bank = Object.FindAnyObjectByType<ArenaAudioPresenter>();
+                var online = host.AddComponent<ArenaAudioPresenter>();
+                online.UseOnlineBank(bank);
+                online.SetZone(ArenaMockZoneManager.VanKheZoneId);
+                yield return null;
+                var loop = host.GetComponents<AudioSource>().Single(v => v.loop && v.clip);
+                Assert.AreEqual("VanKhe", loop.clip.name);
+                online.SetZone(ArenaMockZoneManager.ThanhTrucVienZoneId);
+                yield return new WaitForSecondsRealtime(.6f);
+                Assert.AreEqual("ThanhTruc", loop.clip.name);
+                Assert.Greater(loop.volume, 0);
+                online.AmbientVolume = 0;
+                Assert.AreEqual(0, loop.volume);
+                online.SetZone("combat");
+                yield return new WaitForSecondsRealtime(.55f);
+                Assert.IsNull(loop.clip);
+            }
+            finally { Object.Destroy(host); }
+        }
+
+        [UnityTest]
         public IEnumerator OnlineFeedbackReusesAuthoredFramesWithoutCloningGameplay()
         {
             var source = Object.FindAnyObjectByType<ArenaFeedbackFxPresenter>();

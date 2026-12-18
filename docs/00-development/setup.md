@@ -106,6 +106,12 @@ Bản demo nội bộ chưa qua công chứng của Apple. Chỉ mở bản đã
 
 #### Tùy chọn trong game Online
 
+**Bàn phím.** Nhấn Esc để mở menu khi chưa ghim mục tiêu. Dùng mũi tên để chọn, Enter hoặc 1 để xác nhận, Esc hoặc 2 để quay lại. Khi nhập số lượng, dùng Enter để gửi và Esc để hủy. Bấm F/B mở hành trang, C mở thuộc tính, K mở kỹ năng. Dùng Tab hoặc Shift+Tab đổi thẻ trong cửa sổ nhân vật. Online cộng từng điểm bằng nút +1. Gặp Mộc An để mở kho và Bách Luyện để cường hóa, chuyển cấp cường hóa hoặc bán mẫu nhiệm vụ.
+
+**Chọn mục tiêu.** Ngoài cửa sổ, Tab hoặc Shift+Tab chuyển giữa các đối tượng gần nhân vật. Xem tên và máu của mục tiêu ở giữa phía trên màn hình. Dùng E hoặc Enter để tương tác, Esc hoặc 2 để bỏ ghim. Mở **O** để bật hoặc tắt mũi tên cổng độc lập với chỉ dẫn nhiệm vụ. Hai mũi tên xuất hiện tại cổng tương ứng khi cổng vào khung nhìn.
+
+**Âm thanh.** Vân Khê Thôn và Thanh Trúc Viện có hai đoạn nhạc nhẹ kèm tiếng chim. Chuyển sang map quái thì nhạc tắt dần. Các hiệu ứng hành động vẫn phát theo mức âm lượng đã chọn.
+
 Nhấn **Q** để xem bước đang làm. Chọn **Danh sách** để xem Q1–Q12, điều kiện mở, nơi nhận và trả, phần thưởng theo phái. Chọn một dòng chỉ mở thông tin. Dùng **Quay lại** để thao tác với nhiệm vụ đang theo dõi. Q9 tùy chọn có thể làm song song với tuyến chính. Hồ sơ cũ đã đến Q12 mà chưa có Q11 sẽ thấy Q11 ghi **Bỏ qua**. Khoản 320 Vàng của Q5 được ứng khi nhận, 80 Vàng được cộng khi trả.
 
 Nhấn **F11** từ menu hoặc trong game để đổi giữa toàn màn hình và cửa sổ. Cũng có thể nhấn **O** hoặc chọn bánh răng, chọn chế độ hiển thị, dùng nút trừ và cộng để đổi độ phân giải. Ở chế độ cửa sổ có thể kéo cạnh để chỉnh kích thước. Game nhớ kích thước từng chế độ trong cùng lần mở ứng dụng, kể cả khi đổi tài khoản.
@@ -204,7 +210,7 @@ python3 tools/check_online_demo.py "$qa" "$logs" --game-port 7770 --paced
 
 | Chặng | Cách kiểm thử |
 | --- | --- |
-| `meet` | Bốn nhân vật mới, xem thông tin, chat, rơi qua cầu, tách 2+2. |
+| `meet` | Bốn nhân vật mới, xem thông tin, chat, giữ ↓ trên cầu, tách 2+2. |
 | `boss` | Bốn Cung cấp 20 có trang bị chuẩn bị sẵn, đi từ điểm an toàn tới Boss, đánh chung và kiểm tra điểm Hành Trình. |
 | `economy` | Hai người tranh một vật phẩm, mua bình, đổi giáp, nâng kiếm rồi trang bị lại. |
 | `school` | Nhân vật đang ở mốc Q6, chọn Kiếm, học kỹ năng, đóng và đăng nhập lại. Một Client khác mất phản hồi UDP 5 giây. |
@@ -258,7 +264,7 @@ Thêm `--headless` sau thư mục log để dùng hai Client Linux tắt đồ h
 Dùng bản Client và Dedicated cùng revision theo [hướng dẫn build](#unity-build). Với hai tài khoản khác nhau, cho A và B đi về hai phía để tách khỏi điểm xuất hiện chung. Đối chiếu tên, kiểu tóc và chuyển động từ cả hai cửa sổ. Dùng Tab để đổi mục tiêu hoặc nhấn vào người chơi. Khi đã chọn, nhấn E, Enter hoặc **Xem thông tin**. Nhấn 2 hoặc Esc để đóng. Esc khi không chọn ai sẽ ngắt phiên.
 
 - Thử cả Online và Offline. Dùng A/D hoặc ←/→ để đi. A chỉ đi trái. Dùng E hoặc Enter để đánh hay tương tác. Dùng W, ↑ hoặc Space để nhảy. Giữ phím hoặc thả rồi nhấn lại để nhảy nhịp hai. Thử giữ W rồi nhấn Space đồng thời để kiểm tra không phát sinh lần nhấn mới.
-- Trên cầu gỗ ở Vân Khê Thôn, nhấn S hoặc ↓ để rơi qua sàn. Giữ phím để chìm khi ở mặt nước. Kiểm tra người kia vẫn đứng trên cầu. Trong ô chat, gõ WASD và dấu cách rồi đóng bằng Esc. Nhân vật phải đứng yên và không tung chiêu.
+- Trên cầu gỗ ở Vân Khê Thôn, nhấn S hoặc ↓ và kiểm tra nhân vật vẫn đứng trên sàn. Ra mặt nước rồi giữ phím để chìm. Kiểm tra người kia vẫn đứng trên cầu. Trong ô chat, gõ WASD và dấu cách rồi đóng bằng Esc. Nhân vật phải đứng yên và không tung chiêu.
 - Cho B qua cổng đông khi A đang xem B. Bảng thông tin và mục tiêu trên A phải biến mất. Cho A đi theo và kiểm tra mỗi người chỉ thấy một bản của người kia. Khi quay lại, kiểm tra camera không vượt ra ngoài biên map.
 - Dùng bản QA và Backend riêng như phần trên. Lệnh sau tạo ba tài khoản, chạy ba tiến trình Unity, đăng nhập lại một nhân vật và dùng proxy UDP loopback riêng cho từng Client. Thay 17770 bằng cổng Dedicated thực tế. Thư mục log phải chưa tồn tại.
 
@@ -272,7 +278,7 @@ Thêm `--headless` để tắt đồ họa. Với `--network`, proxy đặt tr�
 
 Build lại cả Dedicated và Client cùng revision. Khởi động Backend để áp dụng migration V002 trước khi chạy Dedicated. Dùng hai nhân vật đã trang bị vũ khí, qua cổng đông Vân Khê Thôn tới Sương Hoa Nguyên và bấm vào cùng một Nấm Yêu. Đứng gần quái rồi giữ **E** để đánh. Phím **3–5** chọn chiêu đã học, **1–2** dùng ngay chiêu tương ứng nếu đã mở khóa. Kiểm tra thanh HP mục tiêu, hồi chiêu, MP và thưởng trên từng cửa sổ.
 
-- Shift+H bật hoặc dừng Thiên Biến Lệnh trong Online. Chọn loài, bật ưu tiên Linh Biến hoặc tắt để bỏ qua. Di chuyển tay để ngừng săn. M hiện tổng số đang sống trên map. Boss và Bù Nhìn chỉ nhận đòn thủ công.
+- G mở Thiên Biến Lệnh hoặc dừng tự săn trong Online. T bật tự đánh và tiếp cận, Shift+T bật tự đánh tại chỗ. Chọn loài, bật ưu tiên Linh Biến hoặc tắt để bỏ qua. Di chuyển tay để ngừng săn. M mở bản đồ. Bật **Thông tin khu vực** trong **O** để xem số quái còn sống. Boss và Bù Nhìn chỉ nhận đòn thủ công.
 - Dùng nhân vật thử đã học chiêu Kiếm và Cung để kiểm tra sát thương lan, Bỏng, Đóng Băng và Làm Chậm Boss. Nhân vật mới chỉ có đòn cơ bản. Chọn tài khoản thử riêng vì nhân vật gục vẫn giữ HP bằng 0 khi đăng nhập lại. Luồng hồi sinh thuộc ONL-09.
 - Với bộ dịch vụ loopback riêng, khởi động Dedicated mới, dùng Client QA như ONL-04. Chừa bãi quái đầu tiên cho bài kiểm tra. Chọn thư mục log chưa tồn tại. Lệnh sau kiểm tra hai người cùng đánh, người thứ ba vào muộn, hồi sinh và từ chối lệnh thuộc đời quái cũ.
 
@@ -330,7 +336,7 @@ HL_TEST_API_PORT=15080 python3 tools/check_online_quest_saves.py "$HUYENLO_BUILD
 
 Khởi động Backend để áp dụng V005 trước khi bật Dedicated. Client và Dedicated cần cùng bản build. Quy trình này chỉ áp dụng cho Online.
 
-- **H** mở bảng chat của vùng hiện tại. **Enter** gửi tin hoặc mở ô nhập nếu chưa chọn thao tác chính. **Esc** đóng bảng. Chuyển vùng sẽ xóa các tin gần đây.
+- **H** mở bảng chat của vùng hiện tại. **Enter** gửi tin khi bảng chat đang mở. **Esc** đóng bảng. Chuyển vùng sẽ xóa các tin gần đây.
 - Ở Vân Khê Thôn, bấm tên người chơi hoặc **Tab** rồi chọn **Tỷ thí [V]**. Cũng có thể đến gần Hạo Vũ, mở **Q** rồi chọn đối thủ. Kiểm tra [mức cược và phí](../01-design/items-and-economy.md#pvp-online) trước khi nhận lời.
 - Trong đài, hai người đứng đối xứng và quay mặt vào nhau. Trong 10 giây đếm ngược, cả hai đứng yên. Khi bắt đầu giao đấu, di chuyển bằng mũi tên hoặc WASD, nhảy bằng Space. Dùng **3–5** để chọn chiêu đã học rồi giữ **E** để đánh. Phím **6/7** dùng bình HP/MP. Chọn **Về thôn** sau khi có kết quả. Người đã nhận Q9 và đủ điều kiện trả riêng ở Hạo Vũ.
 - Cụm thử nghiệm cần database riêng. Dùng cùng biến môi trường và Client QA như ONL-07. Lệnh chat tạo ba nhân vật mới. Hai lượt PvP tạo dữ liệu cấp 17 qua API nội bộ và chạy bốn tiến trình mỗi lượt. Dùng thư mục log mới, dùng `--render-one` thay `--headless` để chụp giao diện trên một Client trong lượt PvP.
@@ -349,7 +355,7 @@ Dùng Client và Dedicated cùng revision. Gói đồng bộ đã thay đổi. K
 
 - Khi đứt mạng tạm thời ngoài đài, giữ nguyên cửa sổ game để tự nối lại. Thời gian phát hiện nằm trong 15 giây. Nhân vật vẫn chịu sát thương. Bấm Esc nếu muốn quay về chọn nhân vật. Mở game mới phải chờ phiên cũ đóng.
 - Nếu tự nối lại khi vẫn đang chơi, đối chiếu dòng `RECONNECT started` ở Client với `GRACE` của nhân vật trên Dedicated. `reason=silence` là Client hết thời gian chờ phản hồi, `reason=transport` là kết nối đã đóng. `silent` ghi số giây từ tín hiệu hợp lệ gần nhất ở mỗi bên, `ack` là mốc lệnh di chuyển server đã xử lý. Các mốc này giúp khoanh vùng, chưa đủ kết luận lỗi đường truyền.
-- Khi kiệt sức, chọn **1** dùng Hồi Sinh Phù, **2** về Vân Khê Thôn hoặc **Esc** quan sát rồi **R** mở lại lựa chọn. Các lựa chọn này chỉ xuất hiện ngoài trận PvP.
+- Khi kiệt sức, dùng ←/→ để chọn hồi phục tại chỗ bằng Hồi Sinh Phù, về thôn hoặc quan sát. Bấm **Enter** hoặc **1** để xác nhận. **Esc** hoặc **2** chuyển sang quan sát, **1** hoặc **R** mở lại lựa chọn. Các lựa chọn này chỉ xuất hiện ngoài trận PvP.
 - Chạy bằng tài khoản thử trên database riêng. Dùng các biến môi trường và Client QA như ONL-08. Lệnh đo tải trên Linux đọc CPU và RSS từ PID của tiến trình Dedicated. Đặt `HUYENLO_TICK_STATS=1` trước khi bật Dedicated để kiểm tra thành phần scene và ghi p95, p99 thời gian mô phỏng mỗi 250 tick. Gán `dedicated_pid` bằng PID của tiến trình Unity Server.
 
 ```bash

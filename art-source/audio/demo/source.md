@@ -1,6 +1,12 @@
 # Âm thanh demo Huyền Lộ
 
-Bộ `borrowed-demo` đã chỉnh sửa và nhập vào [HuyenLoSfx](../../../apps/game-unity/Assets/GameArt/Audio/Resources/HuyenLoSfx/). Codex chọn và xử lý ngày 18/12/2026. Chủ dự án duyệt lại độ lớn khi nghe trên loa và tai nghe. Chỉ có hiệu ứng ngắn của nhân vật mình điều khiển và tiếng báo trận đấu. Không phát nhạc nền, tiếng bước chân lặp lại hay âm đánh của người đứng xem.
+Bộ `borrowed-demo` đã chỉnh sửa và nhập vào [HuyenLoSfx](../../../apps/game-unity/Assets/GameArt/Audio/Resources/HuyenLoSfx/). Codex chọn và xử lý ngày 18/12/2026. Chủ dự án duyệt lại độ lớn khi nghe trên loa và tai nghe. Giữ hiệu ứng ngắn của nhân vật mình điều khiển và tiếng báo trận đấu. Không lặp tiếng bước chân hoặc phát âm đánh của người đứng xem.
+
+## Hai đoạn nhạc vùng an toàn
+
+[Birdsong morning 01](https://commons.wikimedia.org/wiki/File:Birdsong_morning_01.ogg) của Martin Thurnherr (Matutinho), thu ngày 15/05/2022. Bản gốc và hai bản phối **VanKhe.ogg** và **ThanhTruc.ogg** dùng giấy phép [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Thông tin ghi công](../../../apps/game-unity/Assets/StreamingAssets/HuyenLo-audio.txt) đi kèm game. Các hiệu ứng CC0 được liệt kê riêng bên dưới.
+
+Dùng Python 3 và FFmpeg chạy `python3 art-source/audio/demo/ambience.py "Birdsong morning 01.ogg" /tmp/hl-audio`. [Mã phối](ambience.py) kiểm tra SHA-256, lấy hai đoạn từ giây 8 và 274, lọc tiếng trầm và cao gắt, ghép vòng bằng hai giây chồng âm và thêm hai giai điệu ngũ cung tự soạn. Mỗi đoạn dài 48 giây, mono 32 kHz. Độ lớn tích hợp trước khi qua Unity lần lượt là −43,6 và −44,2 LUFS. Chỉ phát nền ở Vân Khê Thôn và Thanh Trúc Viện. Nhạc tắt dần khi rời hai vùng này.
 
 ## Tác giả và nguồn
 
@@ -34,4 +40,4 @@ FFmpeg 9.0.2, NumPy 2.5.5 và SoundFile 0.14.0. Rút ngắn khoảng im lặng �
 | DuelStart | K2 `impactBell_heavy_000.ogg` | 1.000 ms | Một tiếng chuông cao khi được phép đánh |
 | DuelEnd | K2 `impactBell_heavy_002.ogg` + `impactBell_heavy_000.ogg` | 1.190 ms | Hai tiếng chuông trầm cách nhau 190 ms khi có kết quả, dùng chung cho thắng, thua và hòa |
 
-Đỉnh từng WAV đo sau khi lấy mẫu gấp bốn lần nằm trong khoảng −17 đến −11,5 dBTP. Đây là phép đo tệp nguồn. Chất lượng bản trộn sau Unity import cần nghe trên thiết bị đích. Xem [cách Client phát âm](../../../docs/02-technical/online-and-persistence.md#client-sound).
+Đã nghe lại 11 hiệu ứng và cân mức của 9 tệp, giảm tiếng báo tiến độ và giữ tiếng nhảy, tiếp đất nhẹ hơn đòn đánh. Theo phép đo FFmpeg EBU R128 trên cùng cửa sổ có đệm im lặng, các hiệu ứng nằm trong khoảng −37,2 đến −34,4 LUFS, đỉnh −22 đến −12,5 dBTP. Đây là phép đo tệp nguồn. Chất lượng bản trộn sau Unity import cần nghe trên thiết bị đích. Xem [cách Client phát âm](../../../docs/02-technical/online-and-persistence.md#client-sound).
