@@ -233,6 +233,10 @@ MapDefinition access checks include `requiredLevel`, `unlockFlag` and required q
 
 ### Unity Editor → one map source → Client/Dedicated
 
+[OnlineBuild](../../apps/game-unity/Assets/Gameplay/Editor/OnlineBuild.cs) keeps Vân Khê Thôn in the Client startup scene. [ClientMapArtwork](../../apps/game-unity/Assets/Gameplay/Editor/ClientMapArtwork.cs) moves references to large static background sprites of the other Offline regions into temporary per-region Resources. It verifies renderer order before clearing those references on the build copy of `CombatArena`. [ZoneLayerBinding](../../apps/game-unity/Assets/Gameplay/Runtime/Presentation/ZoneLayerBinding.cs) loads the sprites when the region becomes active and releases its references on exit. Animated water, collision, authored scenes and the exported Online regions keep their own references.
+
+The build removes `Assets/HuyenLoBuildLayers` on exit. If interrupted, inspect any leftover folder and its meta file in the build workspace before retrying. Both Client and Dedicated builds reject an occupied path to keep temporary Resources out of Dedicated.
+
 **STRONG DIRECTION; representation/build mechanism OPEN.** Unity Editor is the main authoring interface: paint Ground/Solid and Platform/OneWay in their layers; place background/foreground, water and markers in Scene View/Inspector. Import terrain into Tile assets/Tile Palette; select/paint/erase/replace and review through the game camera. Palette selection is not authority.
 
 Cosmetic replacement retains surfaces/collision unless explicitly editing semantics. Hand-entered matrices/coordinates or `.unity` YAML are not the production authoring workflow. [Art](../03-art/art-and-visual-production.md#map-editor-workflow) owns visual import/readability.
@@ -481,9 +485,7 @@ Modal/chat consumes its opening press without same-frame Confirm or leaked cast.
 
 An explicit item or enemy selection remains sticky. Auto-selection checks owned loot using the same eligibility and range as pickup. Shared or contributor-window loot remains eligible when there is no competing enemy. Measure the position of the automatically selected enemy and the drop from the same player position.
 
-Semantic actions: `Move`, `Jump`, `SelectSkillSlot1`, `SelectSkillSlot2`, `SelectSkillSlot3`, `PrimaryAction`, `CycleTarget(direction)`, `QuickHP`, `QuickMP`, `Food`, `Navigate`, `Confirm`, `Back`. [Combat](../01-design/combat-and-character.md#ux-art) locks Move ←/→, Jump ↑, select1/2/3. PrimaryAction/Potion/Food/menu physical keys remain OPEN; E/4–5/R/I are PROPOSAL/TUNABLE defaults.
-
-Do not introduce A/D/Space/S aliases or C/Q mechanics.
+The [desktop controls](../01-design/combat-and-character.md#ux-art) own gameplay bindings. Offline and Online read `Move`, `Jump` and `Descend` from the same `BambooProbe` map in [InputSystem_Actions](../../apps/game-unity/Assets/Settings/InputSystem_Actions.inputactions). A/D share the negative and positive parts of the arrow axis. W, Up and Space share one button, so pressing another bound key while holding Jump does not trigger a second jump. S and Down request a drop on a one-way platform and sink while held in water. A only moves left. E and Enter execute the primary action when gameplay owns focus.
 
 [Combat](../01-design/combat-and-character.md#focus-input) owns acquisition/Tab/death observer/pending gameplay. Runtime uses `CombatFocus(mode,targetId,life,generation,MapId)`, separating search, retention and execution. Universal noncombat resolution is defined above.
 
