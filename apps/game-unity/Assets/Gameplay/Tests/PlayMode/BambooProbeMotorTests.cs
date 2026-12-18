@@ -201,6 +201,67 @@ namespace HuyenLo.ProbeTests
             Assert.That(actor.Velocity.y, Is.EqualTo(expected).Within(.01f));
         }
 
+        [TestCase(9)]
+        [TestCase(10)]
+        [TestCase(11)]
+        [TestCase(12)]
+        [TestCase(13)]
+        [TestCase(14)]
+        [TestCase(15)]
+        [TestCase(16)]
+        public void RewindDuringOneWayAscentPreservesJumpHeight(int rewind)
+        {
+            var floor = Floor();
+            var bridge = Floor(2.25f, true);
+            var actor = Actor(new Vector2(0, .05f));
+            actor.BindNetworkSurfaces(new Collider2D[] { floor, bridge });
+            Tick(10);
+            void JumpStep(int tick)
+            {
+                Intent(actor, press: tick == 0 || tick == 12,
+                    held: tick < 5 || tick >= 12 && tick < 24, release: tick == 5 || tick == 24);
+                Tick();
+            }
+            for (int i = 0; i < rewind; i++) JumpStep(i);
+            var state = actor.CaptureMotor();
+            Assert.That(state.velocity.y, Is.GreaterThan(0));
+            Assert.That(state.position.y, Is.LessThan(2.25f));
+            for (int i = rewind; i < rewind + 15; i++) JumpStep(i);
+            var expected = actor.Position;
+            Assert.That(expected.y, Is.GreaterThan(2.25f));
+            actor.RestoreMotor(state);
+            for (int i = rewind; i < rewind + 15; i++) JumpStep(i);
+            Assert.That(actor.Position.y, Is.EqualTo(expected.y).Within(.01f), "Restored from " + state.position);
+            Tick(45);
+            Assert.That(actor.Grounded, Is.True);
+            Assert.That(actor.Position.y, Is.EqualTo(2.25f).Within(.03f));
+        }
+
+        [Test]
+        public void RewindInsideBridgeDoesNotDisableAnotherActorsSupportOrSurviveReset()
+        {
+            var floor = Floor();
+            var bridge = Floor(2.25f, true);
+            var actor = Actor(new Vector2(-1, .05f));
+            var other = Actor(new Vector2(1, 2.3f));
+            actor.BindNetworkSurfaces(new Collider2D[] { floor, bridge });
+            Tick(10);
+            Intent(actor, press: true, held: true);
+            Tick(11);
+            var ascending = actor.CaptureMotor();
+            Tick(18);
+            actor.RestoreMotor(ascending);
+            Intent(actor, held: true);
+            Tick();
+            Assert.That(actor.Position.y, Is.LessThan(2.25f));
+            Assert.IsTrue(other.Grounded);
+
+            actor.ResetProbe(new Vector2(-1, 2.4f));
+            Tick(25);
+            Assert.That(actor.Position.y, Is.EqualTo(2.25f).Within(.03f));
+            Assert.That(other.Position.y, Is.EqualTo(2.25f).Within(.03f));
+        }
+
         [Test]
         public void ReplayingFromMidJumpPreservesSecondBeat()
         {
