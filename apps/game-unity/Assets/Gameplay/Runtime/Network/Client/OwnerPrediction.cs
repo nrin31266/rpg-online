@@ -2,6 +2,58 @@ using UnityEngine;
 
 namespace HuyenLo.Probes.Network
 {
+    // Sample the current trajectory once per fresh tick. A correction can move
+    // the second beat into the replayed past, or back before the same beat.
+    internal struct JumpCues
+    {
+        bool airborne;
+        int heard;
+
+        internal void Sample(in BambooProbeMotor.MotorState pose, out bool jumped, out bool landed)
+        {
+            landed = airborne && pose.grounded;
+            airborne = !pose.grounded;
+            if (pose.grounded) heard = 0;
+            int beat = pose.jumping && airborne ? 1 + pose.airJumps : 0;
+            jumped = beat > heard;
+            if (jumped) heard = beat;
+        }
+    }
+
+    // The server keeps simulating during a gap, even though it cannot ACK
+    // missing input. Don't add those same held steps to its pose a second time.
+    internal struct HeldInputReplay
+    {
+        uint lastServerTick, covered;
+
+        internal uint Start(uint tick, uint previousAck, uint ack, uint sent, MoveInputPayload[] history)
+        {
+            uint elapsed = tick - lastServerTick;
+            bool tracking = lastServerTick != 0 && previousAck != 0;
+            lastServerTick = tick;
+            uint pending = sent - ack;
+            if (!tracking || pending <= InputQueue.TargetDepth || pending > InputQueue.MaxDepth)
+            {
+                covered = 0;
+                return ack;
+            }
+
+            // Catch-up ACKs retire the overlap. Leave the normal input queue
+            // intact and stop at the first edge or change in direction.
+            long overlap = (long)covered + elapsed - (ack - previousAck);
+            var held = history[ack % history.Length];
+            covered = 0;
+            while (covered < overlap && covered < pending - InputQueue.TargetDepth)
+            {
+                var next = history[(ack + covered + 1) % history.Length];
+                if (next.pressed || next.released || next.drop || next.horizontal != held.horizontal ||
+                    next.jump != held.jump || next.down != held.down) break;
+                covered++;
+            }
+            return ack + covered;
+        }
+    }
+
     internal sealed class OwnerPrediction
     {
         readonly MoveInputPayload[] history = new MoveInputPayload[128];
