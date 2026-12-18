@@ -20,7 +20,6 @@ namespace HuyenLo.Probes.Network
             int lastFrame;
             string reportId;
 
-#if HUYENLO_SMOKE
             RectTransform predicted, confirmed;
             TMP_Text developer;
             string lastDecision = "Chưa có phản hồi";
@@ -33,7 +32,6 @@ namespace HuyenLo.Probes.Network
                 image.raycastTarget = false;
                 return pin;
             }
-#endif
 
             bool Editing => reportEditor && reportEditor.gameObject.activeSelf;
 
@@ -41,6 +39,7 @@ namespace HuyenLo.Probes.Network
             {
                 if (modal || showDeath || chat && chat.gameObject.activeSelf)
                 {
+                    if (devMenu) devMenu.gameObject.SetActive(false);
                     if (Editing) CloseReport();
                     return false;
                 }
@@ -48,6 +47,12 @@ namespace HuyenLo.Probes.Network
                 {
                     if (keyboard != null && (keyboard.escapeKey.wasPressedThisFrame || keyboard.f12Key.wasPressedThisFrame))
                         CloseReport();
+                    return true;
+                }
+                if (devMenu && devMenu.gameObject.activeSelf)
+                {
+                    if (keyboard != null && (keyboard.escapeKey.wasPressedThisFrame || keyboard.f12Key.wasPressedThisFrame))
+                        devMenu.gameObject.SetActive(false);
                     return true;
                 }
                 if (keyboard == null || !keyboard.f12Key.wasPressedThisFrame || Open || bridge.hud.Inspecting) return false;
@@ -59,30 +64,25 @@ namespace HuyenLo.Probes.Network
             {
                 if (!diagnostics)
                 {
-#if HUYENLO_SMOKE
                     predicted = Pin(canvas, "PredictedFeet", Color.cyan);
                     confirmed = Pin(canvas, "AcknowledgedFeet", Color.yellow);
-#endif
                     diagnostics = Panel(canvas, "NetworkDiagnostics", 320, 164);
                     diagnostics.anchorMin = diagnostics.anchorMax = Vector2.one;
                     readings = Label(diagnostics, "", 0, 19, 292, 116, 13, Color.white);
-#if HUYENLO_SMOKE
                     var qa = Panel(diagnostics, "Developer", 320, 104);
                     qa.anchoredPosition = new Vector2(0, -136);
                     developer = Label(qa, "", 0, 0, 294, 94, 13, Color.white);
                     developer.richText = false;
                     developer.alignment = TextAlignmentOptions.MidlineLeft;
-#endif
                     readings.alignment = TextAlignmentOptions.MidlineLeft;
                     readings.richText = false;
-                    Btn(diagnostics, "Báo lỗi", -78, -54, 138, OpenReport);
-                    Btn(diagnostics, "Ẩn [F12]", 78, -54, 138, ToggleDiagnostics);
+                    Btn(diagnostics, "DEV", -101, -54, 88, OpenDev);
+                    Btn(diagnostics, "Báo lỗi", 0, -54, 102, OpenReport);
+                    Btn(diagnostics, "Ẩn [F12]", 102, -54, 94, ToggleDiagnostics);
                 }
                 else diagnostics.gameObject.SetActive(!diagnostics.gameObject.activeSelf);
-#if HUYENLO_SMOKE
                 predicted.gameObject.SetActive(diagnostics.gameObject.activeSelf);
                 confirmed.gameObject.SetActive(diagnostics.gameObject.activeSelf);
-#endif
                 lastReading = Time.unscaledTime;
                 lastFrame = Time.frameCount;
             }
@@ -100,11 +100,10 @@ namespace HuyenLo.Probes.Network
 
             internal void DrawDiagnostics()
             {
+                DrawDev();
                 if (!diagnostics || !diagnostics.gameObject.activeSelf || bridge.prediction == null) return;
-#if HUYENLO_SMOKE
                 Position(predicted, bridge.prediction.Position, 0);
                 Position(confirmed, bridge.prediction.ConfirmedPosition, -5);
-#endif
                 // Tracker height varies with objectives and its HUD has a separate scale.
                 var card = bridge.sharedHud ? bridge.sharedHud.TrackerCard : null;
                 float top = 84f;
@@ -113,13 +112,12 @@ namespace HuyenLo.Probes.Network
                     var bottom = canvas.InverseTransformPoint(card.TransformPoint(card.rect.min));
                     top = canvas.rect.yMax - bottom.y + 6f;
                 }
+                top = Mathf.Min(top, Mathf.Max(0, canvas.rect.height - 274));
                 diagnostics.anchoredPosition = new Vector2(-170, -top - diagnostics.rect.height * .5f);
                 float dt = Time.unscaledTime - lastReading;
                 if (dt < .5f) return;
-#if HUYENLO_SMOKE
                 developer.text = "DEV  ·  Xanh dự đoán  /  Vàng server\n" + bridge.combat.DeveloperInfo +
-                    $"\nPhiên vùng {bridge.epoch}  ·  Túi v{state.revision}  ·  {quest.questId}/{quest.group + 1}\n" + lastDecision;
-#endif
+                    $"\n{NearbyInfo()}\n" + lastDecision;
                 readings.text = $"{(Time.frameCount - lastFrame) / dt:F0} FPS  ·  {bridge.network.TimeManager.RoundTripTime} ms  ·  {bridge.peers.Count} người khác\n" + Snapshot();
                 lastReading = Time.unscaledTime;
                 lastFrame = Time.frameCount;

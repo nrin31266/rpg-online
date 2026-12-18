@@ -62,9 +62,10 @@ namespace HuyenLo.Probes.Network
             internal CombatOwner Status => self;
             internal bool Hunting => hunting;
             internal bool CanHunt { get; private set; }
-#if HUYENLO_SMOKE
+            internal int FocusSlot => hunting ? self.focus : selected;
+            internal MobSample[] Samples => samples;
+            internal BambooProbeMobDefinition[] Definitions => definitions;
             internal string DeveloperInfo => $"Mục tiêu {(hunting ? self.focus : selected)}  ·  Chiêu {skill}  ·  Hồi {(Learned(skill) ? Mathf.Max(0f, ready[skill] - Time.unscaledTime) : 0):0.00}s";
-#endif
             internal bool HasPinnedTarget => pinned && !hunting && selected >= 0 && HasTarget;
             internal bool HasTarget => marker && marker.gameObject.activeSelf;
             internal int SelectedSkill => skill;

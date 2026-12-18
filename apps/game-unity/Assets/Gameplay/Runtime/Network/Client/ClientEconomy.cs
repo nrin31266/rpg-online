@@ -34,6 +34,8 @@ namespace HuyenLo.Probes.Network
 
     internal sealed class OnlinePreferences
     {
+        internal byte runMode;
+        internal bool colliders, ranges, detection, cycling;
         internal int hpPercent, mpPercent, scale = 100;
         internal bool autoFood, hideMap, hideGuide, showRange;
         internal bool SuppliesEnabled => hpPercent != 0 || mpPercent != 0 || autoFood;
@@ -138,9 +140,9 @@ namespace HuyenLo.Probes.Network
                     questSpeech = null;
                 }
                 if (Open && window != BambooProbeInput.Shortcut.Settings) Render();
-#if HUYENLO_SMOKE
                 if (state.request != 0 && !state.pending && !string.IsNullOrEmpty(state.message))
                     lastDecision = $"#{state.request}  {state.message}";
+#if HUYENLO_SMOKE
                 var entries = string.Join(",", Items.Select(i =>
                     $"{i.location}:{i.slot}:{i.id}:{i.templateId}:{i.quantity}:{i.enhancement}:{i.binding}"));
                 Debug.Log($"INVENTORY revision={state.revision} gold={state.gold} pending={state.pending} request={state.request} slots={entries} notice={state.message}");

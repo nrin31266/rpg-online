@@ -20,7 +20,7 @@ namespace HuyenLo.Probes.Network
         public bool Push(MoveInputPayload input)
         {
             if (input.tick <= last.tick || input.tick - last.tick > pending.Length ||
-                input.horizontal < -1 || input.horizontal > 1) return false;
+                input.runMode > 2 || input.horizontal < -1 || input.horizontal > 1) return false;
             ref var slot = ref pending[input.tick % pending.Length];
             if (slot.tick == input.tick) return false;
             slot = input;
@@ -67,7 +67,7 @@ namespace HuyenLo.Probes.Network
                 {
                     var next = pending[(i + 1) % pending.Length];
                     if (next.tick == i + 1 && next.jump == cmd.jump && next.down == cmd.down &&
-                        next.horizontal == cmd.horizontal && !next.pressed && !next.released && !next.drop)
+                        next.runMode == cmd.runMode && next.horizontal == cmd.horizontal && !next.pressed && !next.released && !next.drop)
                         cmd = next;
                 }
                 misses = 0;

@@ -8,6 +8,21 @@ namespace HuyenLo.Gameplay.Domain.Tests
 {
     public sealed class OrderedMovementTests
     {
+        [TestCase(0, 1.5f)]
+        [TestCase(1, 2f)]
+        [TestCase(2, 3f)]
+        public void RunModeIsBoundedAndPreservedAcrossBurst(int mode, float expected)
+        {
+            var queue = new InputQueue();
+            Assert.IsFalse(queue.Push(new MoveInputPayload { tick = 1, runMode = 3 }));
+            Assert.IsTrue(queue.Push(new MoveInputPayload { tick = 1, runMode = (byte)mode }));
+            for (uint i = 2; i <= 8; i++)
+                Assert.IsTrue(queue.Push(new MoveInputPayload { tick = i, runMode = (byte)((mode + 1) % 3) }));
+            var first = queue.Next();
+            Assert.AreEqual(1u, first.tick);
+            Assert.AreEqual(expected, first.RunSpeed);
+        }
+
         [Test]
         public void DuelMarksMirrorTheEntryInsteadOfTheRecoveryAnchorAndRequireBothFloors()
         {

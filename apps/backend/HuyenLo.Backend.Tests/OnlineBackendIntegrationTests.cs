@@ -311,6 +311,18 @@ public sealed class OnlineBackendIntegrationTests : IClassFixture<WebApplication
     }
 
     [Fact]
+    public void ReadinessRequiresMatchingWorldAndDevMovementProtocol()
+    {
+        var config = new ConfigurationManager { ["HuyenLo:WorldServerId"] = "vankhe" };
+        var world = new WorldReadiness(config);
+        Assert.False(world.Accept(new WorldPulse(11, "vankhe")));
+        Assert.False(world.Accept(new WorldPulse(12, "other")));
+        Assert.False(world.Ready);
+        Assert.True(world.Accept(new WorldPulse(12, "vankhe")));
+        Assert.True(world.Ready);
+    }
+
+    [Fact]
     public async Task HealthAndDemoSeedLoginWork()
     {
         var health = await client.GetAsync("/health");

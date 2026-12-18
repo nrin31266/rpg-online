@@ -33,7 +33,7 @@ namespace HuyenLo.Probes.Network
             public BambooProbeMotor motor;
             public int epoch;
             public bool claiming, ready, closed, writing, moving;
-            public float deadline, nextInspect, lastInput, nextReport;
+            public float deadline, nextInspect, nextTravel, lastInput, nextReport;
             public InputQueue inputs;
             public byte huntSequence;
             public InspectResult profile;
@@ -61,6 +61,7 @@ namespace HuyenLo.Probes.Network
             manager.ServerManager.RegisterBroadcast<QuestIntent>((c, msg, _) => QuestAction(c, msg));
             manager.ServerManager.RegisterBroadcast<MovementIntent>(Input);
             manager.ServerManager.RegisterBroadcast<DiagnosticMarker>(MarkReport);
+            manager.ServerManager.RegisterBroadcast<DevTravelIntent>(Travel);
             manager.ServerManager.RegisterBroadcast<ZoneTransferIntent>(Transfer);
             manager.ServerManager.OnRemoteConnectionState += Remote;
             manager.SceneManager.OnClientPresenceChangeEnd += Presence;
@@ -288,6 +289,7 @@ namespace HuyenLo.Probes.Network
                 }
                 if (!Active(p) || !p.Alive) continue;
                 var input = p.inputs.Next();
+                if (p.duel != null) input.runMode = 0;
                 if (combatClock < p.lockUntil || p.duel != null && p.duel.phase != DuelPhase.Active) input = default;
                 input.Apply(p.motor);
             }
@@ -322,6 +324,17 @@ namespace HuyenLo.Probes.Network
                         NetworkManager.ServerManager.Broadcast(viewer.connection, sample, true, Channel.Unreliable);
                     }
             }
+        }
+
+        void Travel(NetworkConnection c, DevTravelIntent intent, Channel channel)
+        {
+            if (!Actor(c, intent.epoch, out var p) || p.writing || p.Busy || p.use.HasValue ||
+                p.zone.id == ArenaMockZoneManager.LuanVoDaiZoneId || combatClock < p.nextTravel ||
+                string.IsNullOrEmpty(intent.map) || !host.Maps.TryGetValue(intent.map, out var target) ||
+                target == p.zone || target.id == ArenaMockZoneManager.LuanVoDaiZoneId) return;
+            p.nextTravel = combatClock + 1;
+            CancelInvite(p);
+            StartCoroutine(Write(p, target, target.safe));
         }
 
         void Transfer(NetworkConnection c, ZoneTransferIntent intent, Channel channel)

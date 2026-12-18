@@ -32,7 +32,7 @@ namespace HuyenLo.Probes.Network
                 var delta = p.Feet - m.Home;
                 if (delta.magnitude > m.world.zone.combat.leash) continue;
                 m.threat.TryGetValue(p.Id, out int score);
-                if (score == 0 && p != m.target && (!InLane(m, p) || Mathf.Abs(delta.x) > 2.125f)) continue;
+                if (score == 0 && p != m.target && (!InLane(m, p) || Mathf.Abs(delta.x) > OnlineZone.DetectionX)) continue;
                 if (!InLane(m, p) && !CanStrike(m, p, true)) continue;
                 if (p == m.target) current = score;
                 float d = (m.pos - p.Feet).sqrMagnitude;

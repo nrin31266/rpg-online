@@ -10,7 +10,7 @@ public sealed record WorldIncident(string Id, long CharacterId, long Generation,
 // advertise a different world or release at the public ticket address.
 public sealed class WorldReadiness(IConfiguration config)
 {
-    public const int Protocol = 11;
+    public const int Protocol = 12;
     private readonly string? serverId = config["HuyenLo:WorldServerId"];
     private long expires;
     private readonly Queue<WorldIncident> recent = new();

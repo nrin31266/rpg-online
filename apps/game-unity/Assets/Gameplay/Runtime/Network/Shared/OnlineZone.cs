@@ -27,6 +27,7 @@ namespace HuyenLo.Probes.Network
 
         public ArenaMockZoneManager.ZoneNpcPlacement[] npcs;
         public MobSpawn[] mobs;
+        internal const float DetectionX = 2.125f;
         public BambooProbeCombatDefinition combat;
         public BambooProbeMobDefinition[] species;
         public BambooProbeSkillPreview skills;
