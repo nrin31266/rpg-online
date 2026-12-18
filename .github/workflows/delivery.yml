@@ -1,81 +1,115 @@
 name: Huyen Lo delivery
-run-name: Deliver ${{ inputs.target || 'auto' }}
+run-name: ${{ inputs.mode }} · ${{ inputs.target }}
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
     inputs:
       target:
-        description: Build and publish from main
+        description: Select components on main
         type: choice
         options: [auto, all, clients, linux, windows, macos, backend, server, compose]
         default: auto
         required: true
+      mode:
+        description: Benchmark only, or deploy to Azure and publish selected releases
+        type: choice
+        options: [benchmark, publish]
+        default: benchmark
+        required: true
+      clean:
+        description: Clean build without restoring or saving Unity caches
+        type: boolean
+        default: false
 concurrency:
   group: huyenlo-azure
   cancel-in-progress: false
 permissions:
   contents: read
 env:
-  TARGET: ${{ inputs.target || 'auto' }}
+  TARGET: ${{ inputs.target }}
 jobs:
   plan:
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.select.outputs.matrix }}
       active: ${{ steps.select.outputs.active }}
       previous: ${{ steps.select.outputs.previous }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Validate packaging and select changed components
+      - name: Validate and select
         id: select
         run: |
-          bash -n infra/release/deploy.sh
-          bash -n infra/release/receive.sh
-          python3 -m unittest tools.tests.test_delivery tools.tests.test_online_world tools.tests.test_build_unity
+          for script in infra/release/*.sh tools/ci_runner.sh; do bash -n "$script"; done
+          python3 -m unittest tools.tests.test_delivery tools.tests.test_ci_unity tools.tests.test_online_world tools.tests.test_build_unity
           previous=$(git rev-parse --verify refs/tags/hl-delivered 2>/dev/null || true)
           echo "previous=$previous" >> "$GITHUB_OUTPUT"
           python3 tools/deliver.py "$TARGET" --previous "$previous" --matrix >> "$GITHUB_OUTPUT"
-      - name: Explain pending manual build
-        if: github.event_name == 'push' && steps.select.outputs.matrix != '[]' && vars.HL_UNITY_AUTO != 'true'
-        run: echo 'Unity build deferred. Close the local Editor and run delivery manually with target auto. See docs/00-development/deploy-and-release.md.' >> "$GITHUB_STEP_SUMMARY"
+          python3 tools/deliver.py "$TARGET" --previous "$previous" --plan >> "$GITHUB_STEP_SUMMARY"
   unity:
+    name: unity (${{ matrix.name }})
     needs: plan
-    if: >-
-      needs.plan.outputs.matrix != '[]' &&
-      (github.event_name == 'workflow_dispatch' || vars.HL_UNITY_AUTO == 'true')
+    if: needs.plan.outputs.matrix != '[]'
     environment: unity-build
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    permissions:
+      actions: read
+      contents: read
     strategy:
       fail-fast: true
       max-parallel: 1
       matrix:
         include: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      PLAYER: ${{ matrix.name }}
+      IMAGE: unityci/editor:ubuntu-6000.5.9f1-${{ matrix.image }}-3
+      CLEAN: ${{ inputs.clean }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        env:
+          GIT_LFS_SKIP_SMUDGE: "1"
         with:
-          lfs: true
           persist-credentials: false
-      - name: Check Unity activation
+      - name: Check activation inputs
         env:
           EMAIL: ${{ secrets.UNITY_EMAIL }}
           PASS: ${{ secrets.UNITY_PASSWORD }}
         run: |
           if [[ -z "$EMAIL" || -z "$PASS" ]]; then
-            echo "::error::Configure Unity activation secrets as described in docs/00-development/deploy-and-release.md"
+            echo "::error::Configure unity-build environment secrets"
             exit 1
           fi
-      - name: Reserve space for Unity on the disposable hosted runner
-        if: runner.environment == 'github-hosted'
+      - name: Unity LFS and disk preflight
+        run: bash tools/ci_runner.sh prepare
+      - name: Docker pull
+        run: bash tools/ci_runner.sh pull
+      - name: Cache identity
+        id: identity
+        env:
+          HL_CACHE_VERSION: ${{ vars.HL_CACHE_VERSION }}
+        run: python3 tools/ci_unity.py identity
+      - name: Restore cache
+        id: cache
+        if: ${{ !inputs.clean }}
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        continue-on-error: true
+        with:
+          path: ${{ runner.temp }}/hl-cache
+          key: ${{ steps.identity.outputs.key }}
+          restore-keys: ${{ steps.identity.outputs.prefix }}
+      - name: Verify and unpack cache
+        id: restore
+        env:
+          PRIMARY: ${{ steps.identity.outputs.key }}
+          MATCHED: ${{ steps.cache.outputs.cache-matched-key }}
         run: |
-          sudo rm -rf -- /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup
-          df -h .
-      - name: Build ${{ matrix.name }} with the project build method
+          python3 tools/ci_unity.py restore
+          bash tools/ci_runner.sh probe
+      - name: Unity build
         uses: game-ci/unity-builder@0f5bb589bc44895b88a5ce023182e4271420cf54 # v6.0.1
         env:
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
@@ -83,26 +117,64 @@ jobs:
         with:
           projectPath: apps/game-unity
           cliVersion: v0.1.83
-          customImage: unityci/editor:ubuntu-6000.5.9f1-${{ matrix.image }}-3
+          customImage: ${{ env.IMAGE }}
           targetPlatform: ${{ matrix.platform }}
           buildMethod: HuyenLo.Probes.Editor.OnlineBuild.${{ matrix.method }}
-          customParameters: -standaloneBuildSubtarget ${{ matrix.name == 'server' && 'Server' || 'Player' }}
+          customParameters: -standaloneBuildSubtarget ${{ matrix.subtarget }}
           versioning: None
-          chownFilesTo: 1001:1001
-      - name: Preserve executables and bundle permissions
-        env:
-          FOLDER: ${{ matrix.folder }}
-        run: tar -C apps/game-unity/Builds --exclude='*DoNotShip*' -cf "$FOLDER.tar" "$FOLDER"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+          chownFilesTo: ${{ env.CHOWN }}
+      - name: Check player and preserve permissions
+        run: |
+          bash tools/ci_runner.sh ownership
+          python3 tools/ci_unity.py archive
+      - name: Upload player
+        if: inputs.mode == 'publish'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: player-${{ matrix.name }}
-          path: ${{ matrix.folder }}.tar
+          path: |
+            ${{ matrix.folder }}.tar
+            ${{ matrix.folder }}.sha256
           if-no-files-found: error
           retention-days: 2
+      - name: Measure and pack cache
+        id: pack
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CACHE_STATE: ${{ steps.restore.outputs.state }}
+        run: python3 tools/ci_unity.py save
+      - name: Save cache
+        if: success() && !inputs.clean && steps.pack.outputs.save == 'true'
+        continue-on-error: true
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/hl-cache
+          key: ${{ steps.identity.outputs.key }}
+      - name: Disk after job
+        if: always() && steps.identity.outcome == 'success'
+        run: bash tools/ci_runner.sh final
+  timing:
+    needs: [plan, unity, publish]
+    if: always() && !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.active == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Job and Editor timings
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/ci_report.py
   publish:
     needs: [plan, unity]
     if: >-
-      always() && !cancelled() && github.ref == 'refs/heads/main' &&
+      always() && !cancelled() && github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/main' && inputs.mode == 'publish' &&
       needs.plan.result == 'success' && needs.plan.outputs.active == 'true' &&
       (needs.unity.result == 'success' || needs.plan.outputs.matrix == '[]')
     runs-on: ubuntu-latest
@@ -110,22 +182,28 @@ jobs:
     permissions:
       contents: write
       actions: read
+    env:
+      PREVIOUS: ${{ needs.plan.outputs.previous }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         if: needs.plan.outputs.matrix != '[]'
         with:
           pattern: player-*
           merge-multiple: true
+          digest-mismatch: error
           path: incoming
+      - name: Validate artifact set, revision, hashes and player layout
+        if: needs.plan.outputs.matrix != '[]'
+        run: python3 tools/ci_unity.py unpack
       - name: Deploy selected services and publish clients
         env:
           GH_TOKEN: ${{ github.token }}
           HL_REQUIRE_MAIN: "1"
-          PREVIOUS: ${{ needs.plan.outputs.previous }}
+          HL_MODE: ${{ inputs.mode }}
           HL_SSH_HOST: ${{ vars.HL_SSH_HOST }}
           HL_WORLD_HOST: ${{ vars.HL_WORLD_HOST }}
           HL_API_PORT: ${{ vars.HL_API_PORT }}
@@ -133,20 +211,11 @@ jobs:
           DEPLOY_KEY: ${{ secrets.HL_DEPLOY_KEY }}
           HOST_KEYS: ${{ secrets.HL_KNOWN_HOSTS }}
         run: |
-          mkdir -p apps/game-unity/Builds
-          shopt -s nullglob
-          for f in incoming/*.tar; do tar -xf "$f" -C apps/game-unity/Builds; done
           umask 077
           mkdir -p ~/.ssh
           export HL_SSH_KEY="$RUNNER_TEMP/hl-key"
+          trap 'rm -f -- "$HL_SSH_KEY"' EXIT
           printf '%s\n' "$DEPLOY_KEY" > "$HL_SSH_KEY"
           printf '%s\n' "$HOST_KEYS" > ~/.ssh/known_hosts
           unset DEPLOY_KEY HOST_KEYS
           python3 tools/deliver.py "$TARGET" --previous "$PREVIOUS" --publish
-          if [[ "$TARGET" = auto || "$TARGET" = all ]]; then
-            if [[ -n "$PREVIOUS" ]]; then
-              gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/hl-delivered" -f sha="$GITHUB_SHA"
-            else
-              gh api -X POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref=refs/tags/hl-delivered -f sha="$GITHUB_SHA"
-            fi
-          fi

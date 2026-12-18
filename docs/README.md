@@ -22,7 +22,7 @@ Bắt đầu từ [tổng quan game](01-design/game-design.md) để hiểu trò
 | Việc đang làm, thứ tự triển khai, điều kiện chuyển bước | [Kế hoạch triển khai](04-production/roadmap.md) |
 | Bàn giao kỹ thuật & lộ trình 10 PR triển khai Online MVP | [Bàn giao & Lộ trình 10 PR Online](04-production/online-handoff-and-backlog.md) |
 | Ca kiểm, số liệu cân bằng và bằng chứng nghiệm thu | [Kiểm thử và cân bằng](04-production/playtest-and-balance.md) |
-| Build Client, GitHub Releases, Azure, DBeaver qua SSH và kiểm tra demo | [Triển khai và phát hành](00-development/deploy-and-release.md) |
+| Build Client, GitHub Releases, Azure, DBeaver qua SSH và kiểm tra demo | [Triển khai và phát hành](00-development/deploy-and-release.md) · [Đo thời gian và cache GameCI](00-development/gameci-baseline.md) |
 | Cài phần mềm, clone repo và kết nối công cụ | [Setup](00-development/setup.md) |
 | Nhận việc, sửa, kiểm và bàn giao | [Quy trình phát triển](00-development/workflow.md) |
 | Công cụ vẽ, nguồn asset, xuất/import và PixelLab | [Công cụ và asset](00-development/tooling-and-assets.md) |

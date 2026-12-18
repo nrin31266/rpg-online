@@ -16,9 +16,9 @@ class DeliveryTests(unittest.TestCase):
         self.assertEqual(changes(["README.md", "docs/README.md"]), set())
         self.assertEqual(changes([net+"Client/Chat.cs"]), set(CLIENTS))
         self.assertEqual(changes([net+"Server/Sim.cs"]), {"server"})
-        self.assertEqual(changes([net+"Shared/Move.cs"]), {"server", *CLIENTS})
+        self.assertEqual(changes([net+"Shared/Move.cs"]), {"server", "backend", *CLIENTS})
         self.assertEqual(changes(["apps/backend/HuyenLo.Backend/Data/V006.sql"]), {"backend"})
-        self.assertEqual(changes(["infra/docker/docker-compose.yml"]), {"server", "backend"})
+        self.assertEqual(changes(["infra/docker/docker-compose.yml"]), {"compose"})
         tunnel = ["infra/release/images.yml", "infra/release/deploy.sh", "tools/deliver.py",
                   ".github/workflows/delivery.yml", "docs/00-development/deploy-and-release.md"]
         self.assertEqual(changes(tunnel), {"compose"})

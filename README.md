@@ -17,7 +17,7 @@ Mở [GitHub Releases](https://github.com/nrin31266/rpg-online/releases/latest) 
 3. Nhấn **Q** xem nhiệm vụ, **O** xem phím tắt và cài đặt, **F11** đổi chế độ cửa sổ, **F12 → DEV** xem collider, tầm đánh và chuyển map. Menu này mở cho tất cả. Thao tác Online ghi vào dữ liệu chung. [Chi tiết menu DEV](docs/00-development/setup.md#menu-dev-công-khai-onl-12).
 4. Khi có bản mới, giải nén vào thư mục mới và dùng tài khoản cũ. Nếu báo sai phiên bản, tải lại bản mới nhất. Nếu đăng nhập được nhưng kẹt khi vào map, kiểm tra mạng có cho phép UDP 7770. Lỗi kết nối API cần kiểm tra cấu hình đi kèm, đồng hồ máy và TCP 8443. Không tắt xác thực TLS.
 
-**Dành cho nhóm phát triển** · [Cách build ba bản Client, deploy Azure, backup, rollback và câu hỏi khi bảo vệ](docs/00-development/deploy-and-release.md).
+**Dành cho nhóm phát triển** · Push và PR tự chạy CI. Để phát hành, chọn **Actions → Huyen Lo delivery → Run workflow → main → publish**. [Cách build ba bản Client, deploy Azure, backup, rollback và câu hỏi khi bảo vệ](docs/00-development/deploy-and-release.md).
 
 ## Cài môi trường phát triển
 

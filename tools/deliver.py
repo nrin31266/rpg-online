@@ -20,33 +20,64 @@ TARGETS = ("auto", "all", "backend", "server", "compose", "clients", *CLIENTS)
 REPO = "nrin31266/rpg-online"
 
 
+UNITY = "apps/game-unity/"
+JOBS = {
+    "server": ("StandaloneLinux64", "linux-il2cpp", "ServerIL2CPP", "Server", "Server", "il2cpp"),
+    "linux": ("StandaloneLinux64", "base", "Client", "Client", "Player", "mono"),
+    "windows": ("StandaloneWindows64", "windows-mono", "Client", "ClientWindows", "Player", "mono"),
+    "macos": ("StandaloneOSX", "mac-mono", "Client", "ClientMac", "Player", "mono"),
+}
+ALL = {"backend", *JOBS}
+READINESS = "apps/backend/HuyenLo.Backend/Endpoints/WorldReadiness.cs"
+
+
+def matrix(targets):
+    return [dict(name=k, platform=platform, image=image, method=method, folder=folder,
+                 subtarget=subtarget, backend=backend)
+            for k, (platform, image, method, folder, subtarget, backend) in JOBS.items() if k in targets]
+
+
 def changes(paths):
     result = set()
     for path in paths:
         if path.startswith("apps/backend/HuyenLo.Backend/") or path in ("apps/backend/Dockerfile", "apps/backend/.dockerignore"):
             result.add("backend")
-        if path in ("infra/release/images.yml", "infra/release/deploy.sh"):
+        if path.startswith("infra/docker/dedicated/"):
+            result.add("server")
+        elif path in ("infra/docker/docker-compose.yml", "infra/docker/online.compose.yml",
+                      "infra/release/images.yml", "infra/release/deploy.sh"):
             result.add("compose")
-        elif path.startswith(("infra/docker/", "infra/release/")):
-            result.update(("backend", "server"))
-        if path.startswith("apps/game-unity/") and "/Tests/" not in path:
+        if path.startswith(UNITY) and "/Tests/" not in path:
             if "/Runtime/Network/Server/" not in path:
                 result.update(CLIENTS)
-            if "/Runtime/Network/Client/" not in path and "/Runtime/UI/" not in path:
+            if not any(part in path for part in ("/Runtime/Network/Client/", "/Runtime/UI/", "/GameArt/UI/")):
                 result.add("server")
-        if path in ("tools/online_world.py", "tools/build_unity.py"):
+            if "/Runtime/Network/Shared/" in path or path.endswith("/Runtime/Online/OnlineConfig.cs"):
+                result.add("backend")
+        if path == "tools/online_world.py":
             result.update(CLIENTS)
-            if path.endswith("build_unity.py"):
-                result.add("server")
+        if path in ("tools/build_unity.py", "tools/ci_unity.py"):
+            result.update(JOBS)
     return result
 
 
 def select(target, previous):
+    if target not in TARGETS:
+        raise ValueError("Unknown delivery target")
     if target == "auto" and previous:
-        paths = output("git", "diff", "--name-only", "--no-renames", previous, "HEAD").splitlines()
-        return changes(paths)
+        # -z preserves Unicode paths. Treat moves as deletion + addition across component boundaries.
+        paths = subprocess.check_output(
+            ["git", "diff", "--name-only", "--no-renames", "-z", previous, "HEAD", "--"], cwd=ROOT)
+        names = os.fsdecode(paths).split("\0")
+        targets = changes(names)
+        if READINESS in names:
+            # A heartbeat/logging edit is backend-only. A new wire version affects every peer.
+            diff = output("git", "diff", "--no-renames", "-U0", previous, "HEAD", "--", READINESS)
+            if re.search(r"(?m)^[+-].*\bconst\s+int\s+Protocol\b", diff):
+                targets.update(JOBS)
+        return targets
     if target in ("auto", "all"):
-        return {"server", "backend", *CLIENTS}
+        return ALL.copy()
     return set(CLIENTS) if target == "clients" else {target}
 
 
@@ -80,6 +111,7 @@ def deploy(rev, targets, folder):
                         tar.add(item, item.relative_to(folder), recursive=False)
         stream.seek(0)
         cmd = f"deploy {rev} {hostname} {int('backend' in targets)} {int('server' in targets)}"
+        require_current(rev.split("-")[0])
         subprocess.run([*remote(), cmd], stdin=stream, check=True)
 
 
@@ -108,6 +140,27 @@ def package(folder, targets, out):
     return [*assets, manifest]
 
 
+def require_current(sha):
+    if os.getenv("HL_REQUIRE_MAIN"):
+        if (os.environ.get("GITHUB_EVENT_NAME") != "workflow_dispatch" or
+                os.environ.get("GITHUB_REF") != "refs/heads/main" or os.environ.get("HL_MODE") != "publish"):
+            sys.exit("Only a manual main dispatch can publish")
+        if os.environ.get("GITHUB_SHA") != sha or output("gh", "api", f"repos/{REPO}/commits/main", "--jq", ".sha") != sha:
+            sys.exit("Newer main revision available. Run auto again.")
+
+
+def advance_tag(sha, previous):
+    require_current(sha)
+    endpoint = f"repos/{REPO}/git/refs"
+    if previous:
+        if output("gh", "api", f"{endpoint}/tags/hl-delivered", "--jq", ".object.sha") != previous:
+            sys.exit("Delivery marker moved, refusing to overwrite it")
+        if previous != sha:
+            output("gh", "api", "-X", "PATCH", f"{endpoint}/tags/hl-delivered", "-f", f"sha={sha}")
+    else:
+        output("gh", "api", "-X", "POST", endpoint, "-f", "ref=refs/tags/hl-delivered", "-f", f"sha={sha}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("target", choices=TARGETS)
@@ -119,15 +172,7 @@ def main():
     sha = output("git", "rev-parse", "HEAD")
     targets = select(args.target, args.previous)
     if args.matrix:
-        jobs = {
-            "server": ("StandaloneLinux64", "linux-il2cpp", "Server", "Server"),
-            "linux": ("StandaloneLinux64", "base", "Client", "Client"),
-            "windows": ("StandaloneWindows64", "windows-mono", "Client", "ClientWindows"),
-            "macos": ("StandaloneOSX", "mac-mono", "Client", "ClientMac"),
-        }
-        matrix = [dict(name=k, platform=v[0], image=v[1], method=v[2], folder=v[3])
-                  for k, v in jobs.items() if k in targets]
-        print("matrix=" + json.dumps(matrix))
+        print("matrix=" + json.dumps(matrix(targets)))
         print("active=" + str(bool(targets)).lower())
         return
     print(sha, sorted(targets), flush=True)
@@ -136,8 +181,7 @@ def main():
     if not args.publish:
         sys.exit("Use --plan to inspect or --publish with a clean set of prebuilt artifacts")
     folder = ROOT / "apps/game-unity/Builds"
-    if os.getenv("HL_REQUIRE_MAIN") and output("gh", "api", f"repos/{REPO}/commits/main", "--jq", ".sha") != sha:
-        sys.exit("Newer main revision available")
+    require_current(sha)
     rev = f"{sha}-{int(time.time())}"
     if targets.intersection({"server", "backend", "compose"}):
         deploy(rev, targets, folder)
@@ -145,9 +189,12 @@ def main():
         assets = package(folder, targets, ROOT / "artifacts" / rev)
         tag = "game-" + sha[:9] + "-" + rev.split("-")[1]
         latest = "true" if targets.issuperset(CLIENTS) else "false"
+        require_current(sha)
         gh("release", "create", tag, *map(str, assets), "--target", sha, "--latest=" + latest,
            "--title", "Huyền Lộ · " + sha[:9], "--notes",
            "Giải nén cả thư mục, giữ huyenlo-server.json cạnh game. Xem README để cài và đối chiếu SHA256SUMS.")
+    if args.target in ("auto", "all") and os.getenv("HL_REQUIRE_MAIN"):
+        advance_tag(sha, args.previous)
 
 
 if __name__ == "__main__":

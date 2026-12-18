@@ -15,29 +15,47 @@ Dành cho người trực demo. Người chơi dùng [hướng dẫn tải game]
 | Người chơi | Chọn Windows x64, Linux x64 hoặc macOS ARM64 trên Releases. Xem README. |
 | GitHub Actions | Runner Linux do GitHub cấp. Build theo [workflow](../../.github/workflows/delivery.yml) với GameCI, Unity 6000.5.9f1 và các module theo nền tảng. Máy cá nhân có thể tắt. |
 | VPS | Ubuntu 24.04 x64, Docker Engine và Compose hỗ trợ `!reset`, `!override`, `--wait`, Bash, OpenSSL, Python 3, curl. Xem [cài Docker](https://docs.docker.com/engine/install/ubuntu/). Không cần Editor. |
-| Máy phát triển nếu build dự phòng | Git LFS, Python 3.11+, Editor đúng phiên bản, Linux Dedicated Server, Linux Standalone Mono, Windows Mono và Mac Mono. Xem [setup](setup.md#unity-build). |
+| Người trực phát hành | Trình duyệt có quyền chạy Actions. Git, Git LFS và GitHub CLI nếu muốn xem diff hoặc điều khiển bằng dòng lệnh. Không cần chạy Editor trên máy cá nhân. |
 
 ## Vận hành thường ngày
 
-**Lần đầu** · Đợi workflow có trên `main`, kiểm tra quyền dùng Unity, đóng Editor nếu dùng cùng seat. Chạy `all` từ Actions. Chỉ xác nhận hoàn tất sau khi **publish** đạt, cả ba tệp có trong Releases và đã thử tải, giải nén, đăng nhập, vào map. Luôn thử trên từng hệ điều hành. Trạng thái xanh khi chỉ chạy **plan** chưa chứng minh đã phát hành.
+**CI tự động** · [Repository checks](../../.github/workflows/validate.yml) kiểm tra push và PR trên Ubuntu và Windows. Merge bao nhiêu PR cũng được. CI không build Unity, không vào Azure, không tạo Release và không dịch tag.
 
-**Tự động** · Mỗi push lên `main` so sánh với tag `hl-delivered`. Chỉ `auto` và `all` phát hành thành công mới cập nhật tag. Khi nhiều commit tới cùng lúc, workflow kiểm tra lại HEAD trước khi publish. Nếu chỉ cần Backend sau lần triển khai đầu, không sử dụng Unity. Khi cần Unity, mặc định chờ người trực chạy `auto` thủ công để tránh trùng phiên với Editor cá nhân. Chỉ đặt biến repo `HL_UNITY_AUTO=true` nếu đã bảo đảm seat dành cho build được phép hoạt động tự động và không dùng đồng thời trên máy khác. Xóa biến hoặc đặt `false` để trở lại chế độ thủ công.
+**CD thủ công** · Sau khi CI đạt, vào [Huyen Lo delivery](https://github.com/nrin31266/rpg-online/actions/workflows/delivery.yml) → **Run workflow** → **main**. Xem lại SHA. Nếu cần Unity, đóng Editor đang dùng cùng seat. Chỉ chạy một yêu cầu mỗi lần. GitHub có thể thay thế lượt đang chờ cùng nhóm khi gửi thêm yêu cầu.
 
-**Theo yêu cầu** · Actions → **Huyen Lo delivery** → **Run workflow** → nhánh **main**. Sau khi workflow đã có trên nhánh mặc định, cũng có thể dùng `gh workflow run delivery.yml --ref main -f target=clients`.
+1. Chọn **target** theo bảng bên dưới.
+2. Chọn **mode**. Mặc định `benchmark` chỉ lập kế hoạch, build và kiểm tra các bản Unity được chọn. Có thể ghi cache, không tải player lên, không SSH, không đổi Release hoặc tag. Với Backend và Compose chỉ xem kế hoạch. Chọn **`publish` để triển khai thật**.
+3. Giữ **clean** tắt để dùng cache. Bật nếu cần bỏ qua cả đọc và ghi cache Unity cho lượt này.
+4. Xem **plan** và **Summary**. Với `publish`, kiểm tra kết quả job **publish**, health, Release và tải thử đúng nền tảng. Khi chạy lần đầu chọn `all`. Thử đăng nhập và vào map trên từng hệ điều hành.
 
-| Chọn | Kết quả |
+Ví dụ tương đương thao tác trên web, chỉ chạy dòng phù hợp.
+
+```bash
+# Đo riêng Linux trên GitHub, không phát hành
+gh workflow run delivery.yml --ref main -f target=linux -f mode=benchmark
+# Phát hành thật các phần thay đổi tích lũy
+gh workflow run delivery.yml --ref main -f target=auto -f mode=publish
+# Chỉ phát hành ba Client
+gh workflow run delivery.yml --ref main -f target=clients -f mode=publish
+```
+
+| Target | Kết quả khi chọn `publish` |
 | --- | --- |
-| `auto` | So sánh từ lần tự động thành công. Lần đầu chạy như `all`. Chỉ thay đổi tài liệu thì không build lại. |
+| `auto` | So sánh với tag của lần phát hành `auto` hoặc `all` thành công gần nhất. Lần đầu chạy như `all`. Chỉ thay đổi tài liệu thì không build lại. |
 | `all` | Build Dedicated và ba Client, cập nhật VM và phát hành cả ba gói. |
 | `backend` | Build image API, kiểm tra DB và chạy migration khi API khởi động. |
-| `server` | Build Unity Dedicated Linux, thay bản chạy trên VM. Người đang chơi cần kết nối lại. |
+| `server` | Build Unity Dedicated Linux IL2CPP, thay bản chạy trên VM. Người đang chơi cần kết nối lại. |
 | `compose` | Áp dụng cấu hình trên VM đã có release, giữ hai image API và Dedicated hiện tại. Không chạy Unity hay tạo bản tải. Compose có thể tạo lại container thay đổi cấu hình. |
 | `clients` | Build ba bản, đưa cùng một release lên đầu danh sách. |
 | `linux`, `windows`, `macos` | Phát hành riêng hệ điều hành được chọn. Xem danh sách tất cả Releases. Giữ nguyên bản Latest đủ ba nền tảng. |
 
-Khi đã có tag `hl-delivered`, thay đổi riêng `infra/release/images.yml` hoặc `infra/release/deploy.sh` chỉ yêu cầu `compose`. Các thay đổi khác trong `infra/docker/` và `infra/release/` có thể yêu cầu cả hai dịch vụ. Sửa riêng workflow hoặc bộ chọn `tools/deliver.py` không tự phát hành. Khi đó chọn đích thủ công nếu cần chạy lại.
+**Mốc phát hành** · `auto` xét chênh lệch toàn cây từ `hl-delivered` tới SHA đã chọn, kể cả file bị xóa và hai phía đổi tên. Thay đổi đã hoàn tác không còn trong diff. Chỉ `publish` thành công có công việc thực sự với `auto` hoặc `all` mới ghi tag. Chạy đích riêng như `compose` giữ nguyên mốc nên lần `auto` kế tiếp có thể áp dụng lại phần đó. Khi thiếu tag, `auto` chọn toàn bộ.
 
-Các tệp Network/Client và UI chỉ yêu cầu Client. Network/Server chỉ yêu cầu Dedicated. Thay đổi chung trong Unity build lại cả hai. Nếu đổi định dạng gói tin, cập nhật `OnlineConfig.Protocol` và `WorldReadiness.Protocol` cùng commit rồi chọn `all`. Không dùng `clients` để phát hành giao thức chưa triển khai. Bộ chọn nằm ở [deliver.py](../../tools/deliver.py). Kiểm tra trước bằng `python3 tools/deliver.py auto --previous <SHA> --plan`.
+**Chọn thành phần** · [Bộ chọn](../../tools/deliver.py) giữ hai image khi chỉ đổi Compose Azure, Compose Online hoặc script deploy. API riêng chỉ cần Backend. Dockerfile Dedicated và Network/Server cần Server. Network/Client, Runtime/UI và GameArt/UI chỉ cần Client. Thay đổi chung trong project thường cần cả bốn bản Unity. Network/Shared, OnlineConfig và thay đổi khai báo hằng Protocol trong WorldReadiness cần thêm Backend. Khi đổi giao thức, sửa cả hai hằng cùng commit và chọn `all`. Chỉnh receiver cần cài lại riêng. Sửa riêng tài liệu, workflow hoặc bộ chọn không tạo bản game.
+
+Để xem trước từ checkout cùng SHA với main, chạy `git fetch origin --tags` rồi `python3 tools/deliver.py auto --previous hl-delivered --plan`. Lệnh này đọc commit, bỏ qua sửa đổi chưa commit.
+
+**Nếu main đổi giữa chừng** · Workflow kiểm tra lại SHA trước khi gửi tới VM, tạo Release và ghi tag. Không bỏ `HL_REQUIRE_MAIN`. Đây là các lần kiểm tra riêng, không thể thu hồi lệnh đã gửi. Nếu VM đã nhận bản mới nhưng phát hành lỗi, đối chiếu `current`, health và Releases rồi chạy lại `auto` trên main mới nhất hoặc rollback nếu cần. Không chuyển artifact cũ sang lượt mới. Chỉ nhận bộ tar đúng target của chính lượt chạy, có SHA commit, digest và quyền thực thi hợp lệ.
 
 ## Cấu hình một lần
 
@@ -54,28 +72,13 @@ gh secret list --env azure --json name
 python3 tools/deliver.py all --matrix
 ```
 
-## Khi GitHub không kích hoạt được Unity
+## Cache và lỗi build
 
-[Unity Build Automation](https://docs.unity.com/en-us/build-automation/basic-build-configuration/overview) là phương án cloud dự phòng. Trong Unity Dashboard kiểm tra gói Free, hạn mức còn lại và Editor đúng phiên bản trước khi nối GitHub. Chọn `main`, thư mục `apps/game-unity`, ba nền tảng Client và [Dedicated Linux](https://docs.unity.com/en-us/build-automation/advanced-build-configuration/configure-dedicated-server-build-target). Cần tích hợp và kiểm thử riêng bước tạo tám vùng, tách artwork, kiến trúc ARM64, đầu ra của [OnlineBuild](../../apps/game-unity/Assets/Gameplay/Editor/OnlineBuild.cs) và chuyển artifact về GitHub. Chưa cấu hình dịch vụ này. Xem [hạn mức](https://unity.com/products) và [xử lý khi hết gói miễn phí](https://docs.unity.com/en-us/devops/pricing/free-plan).
+Các bản phát hành chỉ build Unity trên GitHub-hosted Ubuntu, tuần tự. Nếu hết seat hoặc kích hoạt lỗi, kiểm tra Unity ID và trạng thái trả license trước khi thử lại. Không chép giấy phép lên repo hoặc chuyển build sang VM.
 
-**Dự phòng Fedora** · Chạy từ checkout sạch khi đã đóng Editor, lần lượt trên cùng commit. Ví dụ sau ghim cả cây tiến trình vào hai CPU logic. Dùng `lscpu -e` để chọn hai CPU khả dụng. Chỉ chạy khi cần, tránh build trên VM đang phục vụ người chơi.
+**Khôi phục nhanh** · Chọn đúng target, `mode=benchmark`, bật `clean` để thử lại. Muốn tạo thế hệ cache mới, tăng biến repo tùy chọn `HL_CACHE_VERSION` từ mặc định `1` lên `2` hoặc giá trị mới, tắt `clean` rồi chạy benchmark. Nếu hết ngân sách, chờ hết hạn hoặc chỉ xóa đúng cache `hl-unity-<target>-` cũ tại Actions → Caches sau khi đối chiếu tên và nhánh. Không xóa cache khác hoặc tăng hạn mức trả phí. Xem [số đo, cách kiểm tra và rollback workflow](gameci-baseline.md).
 
-```bash
-for target in server client client-windows client-macos; do
-    taskset -c 0,1 nice -n 19 python3 tools/build_unity.py "$target" || break
-done
-```
-
-Đầu ra ở `apps/game-unity/Builds/{Server,Client,ClientWindows,ClientMac}`. Để đóng gói tại máy với thế giới đã hoạt động, export bốn biến kết nối như trên và `HL_SSH_KEY` trỏ tới khóa SSH bên ngoài repo, kiểm tra known_hosts trước. Dùng thư mục đầu ra mới.
-
-```bash
-PYTHONPATH=tools python3 - <<'PYTHON'
-from deliver import CLIENTS, ROOT, package
-print(package(ROOT / "apps/game-unity/Builds", CLIENTS, ROOT / "artifacts/local"))
-PYTHON
-```
-
-Tên release chứa mã commit và thời điểm phát hành. Linux và macOS dùng tar.gz để giữ quyền thực thi. Windows dùng zip. Phát hành ba gói cùng `SHA256SUMS`. Không phát hành thư mục QA, log hay toàn bộ Builds.
+Tên release chứa mã commit và thời điểm phát hành. Linux và macOS dùng tar.gz để giữ quyền thực thi. Windows dùng zip. Các gói đã chọn đi cùng `SHA256SUMS`. Không phát hành thư mục QA, log hay toàn bộ Builds.
 
 ## Trên VPS
 

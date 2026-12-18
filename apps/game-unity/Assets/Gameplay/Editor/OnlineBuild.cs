@@ -119,6 +119,25 @@ namespace HuyenLo.Probes.Editor
 
         public static void Client() => Build(false);
         public static void Server() => Build(true);
+
+        // A Linux IL2CPP image includes the module, but does not select the scripting backend.
+        public static void ServerIL2CPP()
+        {
+            if (!Application.isBatchMode || EditorUserBuildSettings.activeBuildTarget != BuildTarget.StandaloneLinux64 ||
+                EditorUserBuildSettings.standaloneBuildSubtarget != StandaloneBuildSubtarget.Server)
+                throw new BuildFailedException("Expected a batch Linux Dedicated build.");
+            var previous = PlayerSettings.GetScriptingBackend(NamedBuildTarget.Server);
+            try
+            {
+                PlayerSettings.SetScriptingBackend(NamedBuildTarget.Server, ScriptingImplementation.IL2CPP);
+                Build(true);
+            }
+            finally
+            {
+                PlayerSettings.SetScriptingBackend(NamedBuildTarget.Server, previous);
+            }
+        }
+
         static void Build(bool server)
         {
             if (!Application.isBatchMode) throw new BuildFailedException("Use a clean batch editor.");
@@ -130,7 +149,12 @@ namespace HuyenLo.Probes.Editor
             if (!BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.Standalone, target))
                 throw new BuildFailedException($"Missing Unity platform support for {target}.");
             if (!File.Exists(Boot) || !File.Exists(Zones + "source.txt") ||
-                File.ReadAllText(Zones + "source.txt").Trim() != SourceHash()) Export();
+                File.ReadAllText(Zones + "source.txt").Trim() != SourceHash())
+            {
+                var timer = System.Diagnostics.Stopwatch.StartNew();
+                Export();
+                Debug.Log($"HL_ZONE_EXPORT_MS={timer.ElapsedMilliseconds}");
+            }
             var maps = Directory.GetFiles(Zones, "mock_*.unity").OrderBy(p => p).ToArray();
             if (maps.Length != 8) throw new BuildFailedException("Unexpected map count.");
             // Editor Play needs the same scene names as the standalone player.
