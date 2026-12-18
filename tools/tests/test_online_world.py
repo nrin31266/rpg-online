@@ -1,4 +1,5 @@
 from pathlib import Path
+import plistlib
 import sys
 import tarfile
 import tempfile
@@ -6,7 +7,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from online_world import package_linux
+from online_world import package_linux, package_macos
 sys.path.pop(0)
 
 
@@ -71,3 +72,27 @@ class LinuxWorldPackageTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "link"):
             self.package()
         self.assertFalse(self.archive.exists())
+
+    def test_mac_demo_keeps_world_outside_arm64_bundle_and_excludes_operator_files(self):
+        client = self.root / "ClientMac"
+        contents = client / "HuyenLo.app/Contents"
+        launcher = contents / "MacOS/HuyenLo"
+        framework = contents / "Frameworks/UnityPlayer.dylib"
+        network = contents / "Resources/Data/Managed/HuyenLo.Gameplay.Network.dll"
+        for file in (launcher, framework, network):
+            file.parent.mkdir(parents=True)
+            file.touch()
+        launcher.write_bytes(bytes.fromhex("cf fa ed fe 0c 00 00 01"))
+        launcher.chmod(0o755)
+        (contents / "Info.plist").write_bytes(plistlib.dumps({"CFBundleExecutable": launcher.name}))
+        (client / "gm.json").touch()
+        (client / "huyenlo-server.json").write_text("old")
+        package_macos(self.root, self.config, self.archive)
+        with tarfile.open(self.archive) as tar:
+            self.assertEqual(len(tar.getnames()), 5)
+            self.assertEqual(tar.extractfile("HuyenLo/huyenlo-server.json").read(), self.config.read_bytes())
+            self.assertEqual(tar.extractfile("HuyenLo/HuyenLo.app/Contents/MacOS/HuyenLo").read(),
+                             launcher.read_bytes())
+        (contents / "Resources/observer.json").touch()
+        with self.assertRaisesRegex(ValueError, "private"):
+            package_macos(self.root, self.config, self.root / "bad.tar.gz")

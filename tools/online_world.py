@@ -13,6 +13,8 @@ import sys
 import tarfile
 import tempfile
 
+from build_unity import verify_mac_player
+
 ROOT = Path(__file__).resolve().parents[1]
 DOCKER = ROOT / "infra/docker"
 
@@ -24,19 +26,35 @@ def port(value):
 
 
 def package_linux(build, config, output):
-    """Distribute the Linux player and this world's public config only."""
     client = build / "Client"
-    data = client / "HuyenLo_Data"
-    assembly = data / "Managed/HuyenLo.Gameplay.Network.dll"
-    if not os.access(client / "HuyenLo.x86_64", os.X_OK) or not assembly.is_file():
+    files = [client / name for name in ("HuyenLo.x86_64", "UnityPlayer.so", "libdecor-0.so.0", "libdecor-cairo.so")]
+    if not os.access(files[0], os.X_OK):
         raise ValueError("Build the Linux release Client first")
+    data = client / "HuyenLo_Data"
+    package_player(client, data, files + [data] + sorted(data.rglob("*")), config, output)
+
+
+def package_macos(build, config, output):
+    # Keep the signed bundle intact. Never copy unrelated files from the build directory.
+    client = build / "ClientMac"
+    bundle = client / "HuyenLo.app"
+    verify_mac_player(bundle)
+    contents = bundle / "Contents"
+    if not (contents / "Frameworks/UnityPlayer.dylib").is_file():
+        raise ValueError("Missing macOS player framework")
+    package_player(client, contents / "Resources/Data", [bundle] + sorted(bundle.rglob("*")), config, output)
+
+
+def package_player(client, data, files, config, output):
+    """Distribute a release player and this world's public config only."""
+    assembly = data / "Managed/HuyenLo.Gameplay.Network.dll"
+    if not assembly.is_file():
+        raise ValueError("Build the release Client first")
     if "HL_CONTROLS".encode("utf-16le") in assembly.read_bytes():
         raise ValueError("A QA player cannot be distributed")
     if not output.name.endswith(".tar.gz") or output.resolve().is_relative_to(client.resolve()):
         raise ValueError("Choose a new .tar.gz path outside the Client build")
-    files = [client / name for name in ("HuyenLo.x86_64", "UnityPlayer.so", "libdecor-0.so.0", "libdecor-cairo.so")]
-    files.extend(sorted(data.rglob("*")))
-    if data.is_symlink() or any(p.is_symlink() or "DoNotShip" in p.name or
+    if config.is_symlink() or any(p.is_symlink() or "DoNotShip" in p.name or
             p.suffix in {".key", ".pem", ".pfx", ".env"} or
             p.name in {"gm.json", "observer.json", "secrets.json", "huyenlo-server.json"} for p in files):
         raise ValueError("Unexpected private file or link in Client. Use a clean release build.")
@@ -59,7 +77,7 @@ def package_linux(build, config, output):
             archive.add(config, "HuyenLo/huyenlo-server.json", recursive=False)
         temp.flush()
         os.link(temp.name, output)  # Never overwrite a previous release.
-    print("Linux player archive:", output)
+    print("Player archive:", output)
 
 
 def configure(args):
@@ -133,6 +151,8 @@ def configure(args):
     print("Copy only this public file next to each game executable:", output)
     if args.package:
         package_linux(args.build, output, args.package)
+    if args.package_macos:
+        package_macos(args.build, output, args.package_macos)
 
 
 if __name__ == "__main__":
@@ -149,6 +169,7 @@ if __name__ == "__main__":
     parser.add_argument("--ops-port", type=port, default=8444)
     parser.add_argument("--start", action="store_true", help="Build and start after validation")
     parser.add_argument("--package", type=Path, help="Create a Linux release .tar.gz with the public config")
+    parser.add_argument("--package-macos", type=Path, help="Create an Apple silicon demo .tar.gz with the public config")
     os.umask(0o077)
     try:
         configure(parser.parse_args())
