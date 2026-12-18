@@ -104,6 +104,30 @@ namespace HuyenLo.Probes.Network
             yield return LoadDrops();
             economyReady = true;
             Debug.Log($"ECONOMY_READY drops={ground.Count}");
+            if (Environment.GetEnvironmentVariable("HUYENLO_REPORT_READY") == "1")
+                StartCoroutine(ReportReadiness());
+            demoEnabled = Environment.GetEnvironmentVariable("HUYENLO_DEMO") == "1";
+            if (demoEnabled)
+                StartCoroutine(PollDemo());
+        }
+
+        [Serializable]
+        sealed class WorldHeartbeat
+        {
+            public int protocol = OnlineConfig.Protocol;
+            public string serverId = OnlineConfig.ServerInstanceId;
+        }
+
+        IEnumerator ReportReadiness()
+        {
+            var message = new WorldHeartbeat();
+            var interval = new WaitForSecondsRealtime(3);
+            while (host.Ready && economyReady && NetworkManager.IsServerStarted)
+            {
+                var post = new Post<Ack>();
+                yield return post.Send("world/heartbeat", message);
+                yield return interval;
+            }
         }
 
         void Consume(NetworkConnection connection, UseConsumableIntent msg)

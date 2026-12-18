@@ -60,6 +60,7 @@ namespace HuyenLo.Probes.Network
             RegisterEconomy(manager);
             manager.ServerManager.RegisterBroadcast<QuestIntent>((c, msg, _) => QuestAction(c, msg));
             manager.ServerManager.RegisterBroadcast<MovementIntent>(Input);
+            manager.ServerManager.RegisterBroadcast<DiagnosticMarker>(MarkReport);
             manager.ServerManager.RegisterBroadcast<ZoneTransferIntent>(Transfer);
             manager.ServerManager.OnRemoteConnectionState += Remote;
             manager.SceneManager.OnClientPresenceChangeEnd += Presence;
@@ -139,6 +140,7 @@ namespace HuyenLo.Probes.Network
                 !p.Live || !p.zone || change.Scene != p.zone.gameObject.scene || p.ready && !p.rejoining) return;
             bool resumed = p.rejoining;
             p.rejoining = false;
+            p.trace = demoEnabled ? new Queue<MotionSample>(TraceCapacity) : null;
             p.ready = true;
             p.motor.GetComponent<Rigidbody2D>().simulated = p.state.checkpoint.hp > 0;
             // An actor at the same anchor must not eject another player from the floor.
@@ -216,6 +218,31 @@ namespace HuyenLo.Probes.Network
             }
         }
 
+        [Serializable]
+        sealed class Incident
+        {
+            public string id, map;
+            public long characterId, generation;
+            public uint serverTick, acknowledged;
+            public int epoch;
+            public MotionSample[] trace;
+        }
+
+        void MarkReport(NetworkConnection c, DiagnosticMarker marker, Channel channel)
+        {
+            if (!players.TryGetValue(c.ClientId, out var p) || !Active(p) || p.epoch != marker.epoch ||
+                Time.realtimeSinceStartup < p.nextReport || !Guid.TryParseExact(marker.id, "N", out var key) ||
+                key == Guid.Empty) return;
+            p.nextReport = Time.realtimeSinceStartup + 10;
+            var incident = new Incident {
+                id = key.ToString("N"), map = p.zone.id, characterId = p.Id,
+                generation = p.state.sessionGeneration, serverTick = tick, acknowledged = p.inputs.Acknowledged,
+                epoch = p.epoch, trace = p.trace?.ToArray()
+            };
+            Debug.Log($"REPORT id={incident.id} actor={p.Id} zone={p.zone.id} tick={tick} ack={incident.acknowledged}");
+            StartCoroutine(new Post<Ack>().Send("world/incident", incident));
+        }
+
         void Input(NetworkConnection c, MovementIntent input, Channel channel)
         {
             if (!players.TryGetValue(c.ClientId, out var p) || !Active(p) ||
@@ -281,6 +308,7 @@ namespace HuyenLo.Probes.Network
             foreach (var p in writers.Values)
             {
                 if (!InWorld(p)) continue;
+                if (p.trace != null && tick % 5 == 0 && Active(p)) p.RecordMotion(tick);
                 var sample = Sample(p, 0);
                 if (tick % 25 != 0 && sample.SamePose(p.previousPose)) continue;
                 p.previousPose = sample;
