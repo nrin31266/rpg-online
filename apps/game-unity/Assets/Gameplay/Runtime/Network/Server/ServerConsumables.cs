@@ -248,7 +248,7 @@ namespace HuyenLo.Probes.Network
             }
             Debug.Log($"POTION_ACCEPT id={p.Id} seq={d.sequence} tick={tick} before={before} after={after} publishMs={ms:F3}");
             SendOwner(p);
-            SendInventory(p, "Đã dùng " + def.displayName);
+            SendInventory(p, "Đã dùng " + def.displayName, hp ? PotionCue.Hp : PotionCue.Mp);
             StartCoroutine(DebitPotion(p, d));
         }
 
