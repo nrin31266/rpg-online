@@ -110,6 +110,11 @@ namespace HuyenLo.Probes.Network
                 var c = p.state.character;
                 c.gold = row.gold;
                 c.revision = row.revision;
+                if (r.winnerCharacterId == p.Id && row.journey > c.journey)
+                {
+                    p.journey.wins++;
+                    p.journey.points += row.journey - c.journey;
+                }
                 c.journey = row.journey;
                 p.seq = p.state.checkpoint.checkpointSeq = row.checkpointSeq;
                 if (row.q9Ready) p.state.quests.Single(q => q.questId == "Q9").state = 3;
