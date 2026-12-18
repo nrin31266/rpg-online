@@ -7,6 +7,33 @@ namespace HuyenLo.Probes
     [RequireComponent(typeof(BambooProbeMotor), typeof(BambooProbeVisual))]
     public sealed partial class BambooProbeInput : MonoBehaviour
     {
+        public enum Shortcut { None, Gear, Attributes, Skills, Quest, Journey, Atlas, Chat, Settings, Hunt }
+
+        public static bool HorizontalPressed(InputAction axis)
+        {
+            // Opposite directions cancel on the axis but the new press still
+            // cancels an approach, even when the other direction was held.
+            foreach (var control in axis.controls)
+                if (control is UnityEngine.InputSystem.Controls.ButtonControl button && button.wasPressedThisFrame)
+                    return true;
+            return false;
+        }
+
+        public static Shortcut ReadShortcut(Keyboard kb)
+        {
+            if (kb == null) return Shortcut.None;
+            if (kb.fKey.wasPressedThisFrame || kb.bKey.wasPressedThisFrame) return Shortcut.Gear;
+            if (kb.cKey.wasPressedThisFrame) return Shortcut.Attributes;
+            if (kb.kKey.wasPressedThisFrame) return Shortcut.Skills;
+            if (kb.qKey.wasPressedThisFrame) return Shortcut.Quest;
+            if (kb.jKey.wasPressedThisFrame) return Shortcut.Journey;
+            if (kb.mKey.wasPressedThisFrame) return Shortcut.Atlas;
+            if (kb.hKey.wasPressedThisFrame) return Shortcut.Chat;
+            if (kb.oKey.wasPressedThisFrame) return Shortcut.Settings;
+            if (kb.gKey.wasPressedThisFrame) return Shortcut.Hunt;
+            return Shortcut.None;
+        }
+
         public enum AttackMode { Manual, Stationary, Approach }
         private AttackMode autoMode;
         private bool autoPending;
@@ -32,7 +59,7 @@ namespace HuyenLo.Probes
         }
         [SerializeField] private InputActionAsset actions;
         private InputActionMap map;
-        private InputAction move, jump, reset, weapon, back, attack, cycle, select, autoAttack;
+        private InputAction move, jump, descend, reset, weapon, back, attack, cycle, select, autoAttack;
         private BambooProbeCombatSession combat;
         private float previousAxis;
         private BambooProbeMotor motor;
@@ -63,6 +90,7 @@ namespace HuyenLo.Probes
             map = actions.FindActionMap("BambooProbe", true).Clone();
             move = map.FindAction("Move", true);
             jump = map.FindAction("Jump", true);
+            descend = map.FindAction("Descend", true);
             reset = map.FindAction("ResetProbe", true);
             weapon = map.FindAction("ToggleWeapon", true);
             back = map.FindAction("Back", true);
@@ -115,9 +143,11 @@ namespace HuyenLo.Probes
             if (focused) TickSupplies();
             bool textFocused = (arena != null && arena.EditingDamage) || (uiRouter != null && uiRouter.IsTextInputFocused);
             bool hadBlockingModal = uiRouter != null && uiRouter.HasBlockingModal;
+            bool horizontalPress = HorizontalPressed(move);
             bool manualMoveHeld = focused && !textFocused && !hadBlockingModal &&
-                ((move != null && Mathf.Abs(move.ReadValue<float>()) > 0.01f) ||
-                 (jump != null && (jump.IsPressed() || jump.WasPressedThisFrame())));
+                (horizontalPress || Mathf.Abs(move.ReadValue<float>()) > 0.01f ||
+                 (jump != null && (jump.IsPressed() || jump.WasPressedThisFrame())) ||
+                 descend.WasPressedThisFrame());
             if (Hunting) TickHunt(yieldToManualInput: manualMoveHeld);
 
             if (!textFocused && kb != null)
@@ -183,56 +213,57 @@ namespace HuyenLo.Probes
 
             if (uiRouter != null && kb != null)
             {
-                if (kb.fKey.wasPressedThisFrame || kb.bKey.wasPressedThisFrame)
+                var shortcut = ReadShortcut(kb);
+                if (shortcut == Shortcut.Gear)
                 {
                     uiRouter.ToggleInventory(UI.CharacterTab.Gear);
                     motor.ClearInput(); StopAutoAttack(); if (!Hunting) combat?.CancelPending();
                     return;
                 }
-                if (kb.cKey.wasPressedThisFrame)
+                if (shortcut == Shortcut.Attributes)
                 {
                     uiRouter.ToggleInventory(UI.CharacterTab.Attributes);
                     motor.ClearInput(); StopAutoAttack(); if (!Hunting) combat?.CancelPending();
                     return;
                 }
-                if (kb.kKey.wasPressedThisFrame)
+                if (shortcut == Shortcut.Skills)
                 {
                     uiRouter.ToggleInventory(UI.CharacterTab.Skills);
                     motor.ClearInput(); StopAutoAttack(); if (!Hunting) combat?.CancelPending();
                     return;
                 }
-                if (kb.qKey.wasPressedThisFrame)
+                if (shortcut == Shortcut.Quest)
                 {
                     uiRouter.OpenUtility(UI.UtilityPopoverKind.Quest, returnToInventory: true);
                     motor.ClearInput(); StopAutoAttack(); if (!Hunting) combat?.CancelPending();
                     return;
                 }
-                if (kb.jKey.wasPressedThisFrame)
+                if (shortcut == Shortcut.Journey)
                 {
                     uiRouter.OpenUtility(UI.UtilityPopoverKind.Journey, returnToInventory: true);
                     motor.ClearInput(); StopAutoAttack(); if (!Hunting) combat?.CancelPending();
                     return;
                 }
-                if (kb.mKey.wasPressedThisFrame)
+                if (shortcut == Shortcut.Atlas)
                 {
                     uiRouter.OpenUtility(UI.UtilityPopoverKind.Atlas);
                     motor.ClearInput();
                     if (!Hunting) combat?.CancelPending();
                     return;
                 }
-                if (kb.hKey.wasPressedThisFrame)
+                if (shortcut == Shortcut.Chat)
                 {
                     uiRouter.OpenUtility(UI.UtilityPopoverKind.Chat);
                     motor.ClearInput(); StopAutoAttack(); if (!Hunting) combat?.CancelPending();
                     return;
                 }
-                if (kb.oKey.wasPressedThisFrame)
+                if (shortcut == Shortcut.Settings)
                 {
                     uiRouter.OpenUtility(UI.UtilityPopoverKind.Settings);
                     motor.ClearInput(); StopAutoAttack(); if (!Hunting) combat?.CancelPending();
                     return;
                 }
-                if (kb.gKey.wasPressedThisFrame)
+                if (shortcut == Shortcut.Hunt)
                 {
                     if (Hunting) StopHunt();
                     else uiRouter.OpenUtility(UI.UtilityPopoverKind.Hunt);
@@ -296,7 +327,7 @@ namespace HuyenLo.Probes
             float axis = move.ReadValue<float>();
             if (combat != null && combat.CombatEnabled)
             {
-                bool horizontalPress = kb != null && (kb.leftArrowKey.wasPressedThisFrame || kb.rightArrowKey.wasPressedThisFrame);
+                bool manualPress = horizontalPress || jump.WasPressedThisFrame() || descend.WasPressedThisFrame();
                 bool devBlockingAuto = (tools != null && tools.IsOpen) || (uiRouter != null && uiRouter.IsDevOpen);
                 if (autoAttack.WasPressedThisFrame() && combat.SkillsEnabled && !devBlockingAuto && !Hunting)
                 {
@@ -311,8 +342,8 @@ namespace HuyenLo.Probes
                         AutoMode = autoMode == requested ? AttackMode.Manual : requested;
                     }
                 }
-                if (horizontalPress || axis != 0 || jump.WasPressedThisFrame() || devBlockingAuto) StopAutoAttack();
-                if (horizontalPress || (axis != 0 && axis != previousAxis) || jump.WasPressedThisFrame()) { if (!Hunting) combat.CancelPending(); uiRouter?.CancelWorldApproach(); }
+                if (manualPress || axis != 0 || devBlockingAuto) StopAutoAttack();
+                if (manualPress || (axis != 0 && axis != previousAxis)) { if (!Hunting) combat.CancelPending(); uiRouter?.CancelWorldApproach(); }
                 if (cycle.WasPressedThisFrame() && !Hunting)
                 {
                     int dir = kb != null && kb.shiftKey.isPressed ? -1 : 1;
@@ -362,9 +393,9 @@ namespace HuyenLo.Probes
                     return;
                 }
             }
-            bool sinkPressed = kb != null && (kb.sKey.isPressed || kb.downArrowKey.isPressed);
+            if (descend.WasPressedThisFrame()) motor.RequestDrop();
             motor.SubmitIntent(axis, jump.WasPressedThisFrame(), jump.IsPressed(),
-                jump.WasReleasedThisFrame(), sinkPressed);
+                jump.WasReleasedThisFrame(), descend.IsPressed());
         }
 
         private bool TryInteractNpcAtClick(Vector2 world)

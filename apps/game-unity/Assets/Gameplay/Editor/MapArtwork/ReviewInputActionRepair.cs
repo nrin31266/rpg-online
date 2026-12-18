@@ -20,7 +20,7 @@ namespace HuyenLo.MapArtwork.Editor
         const BindingFlags Fields=BindingFlags.Instance|BindingFlags.NonPublic;
         static readonly Type InputType=typeof(BambooProbeInput);
         static readonly string[,] Actions={
-            {"move","Move"},{"jump","Jump"},{"reset","ResetProbe"},
+            {"move","Move"},{"jump","Jump"},{"descend","Descend"},{"reset","ResetProbe"},
             {"weapon","ToggleWeapon"},{"back","Back"},
             {"attack","CombatExecute"},{"cycle","CombatCycle"},
             {"select","CombatSelect"},{"autoAttack","AutoAttack"},
