@@ -41,8 +41,16 @@ namespace HuyenLo.Probes.Online
             if (Application.isEditor || IsDedicatedServerBuild || ForceOfflineCli ||
                 GetArg("--api-url") != null || Environment.GetEnvironmentVariable("HUYENLO_API_URL") != null)
                 return null;
-            return OnlineEndpoint.Read(System.IO.Path.Combine(Application.dataPath, "..", "huyenlo-server.json"));
+            return OnlineEndpoint.Read(WorldConfigPath(Application.dataPath, Application.platform));
         });
+
+        // The operator distributes the public file next to the .app, outside its signed Contents.
+        public static string WorldConfigPath(string dataPath, RuntimePlatform platform)
+        {
+            var parent = System.IO.Directory.GetParent(dataPath);
+            if (platform == RuntimePlatform.OSXPlayer) parent = parent.Parent;
+            return System.IO.Path.Combine(parent.FullName, "huyenlo-server.json");
+        }
 
         public static OnlineEndpoint Installed => installed.Value;
         public static string ApiBaseUrl =>

@@ -10,6 +10,16 @@ namespace HuyenLo.MapArtwork.Tests
 {
     public sealed class OnlineEntryTests
     {
+        [TestCase(UnityEngine.RuntimePlatform.OSXPlayer, "HuyenLo.app/Contents")]
+        [TestCase(UnityEngine.RuntimePlatform.WindowsPlayer, "HuyenLo_Data")]
+        [TestCase(UnityEngine.RuntimePlatform.LinuxPlayer, "HuyenLo_Data")]
+        public void WorldConfigIsOutsideThePlayerData(UnityEngine.RuntimePlatform platform, string data)
+        {
+            var root = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "Huyền Lộ");
+            Assert.AreEqual(System.IO.Path.Combine(root, "huyenlo-server.json"),
+                OnlineConfig.WorldConfigPath(System.IO.Path.Combine(root, data), platform));
+        }
+
         [TestCase("Q1", QuestState.Available, 0, 0, VanKheZoneId)]
         [TestCase("Q2", QuestState.InProgress, 0, 0, ThanhTrucVienZoneId)]
         [TestCase("Q2", QuestState.ReadyToTurnIn, 1, 0, VanKheZoneId)]
