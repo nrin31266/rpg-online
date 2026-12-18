@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using HuyenLo.Probes.Economy;
+using HuyenLo.Probes.UI;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -10,6 +11,27 @@ using static HuyenLo.Probes.Economy.EquipmentStatEvaluator;
 
 namespace HuyenLo.Probes.Network
 {
+    internal static class InventorySelection
+    {
+        // A position is meaningful only at click time. A refresh can move an item
+        // to a different page or replace it with another copy of the same gear.
+        internal static int Find(InventoryEntry[] rows, InventoryEntry key, bool merged)
+        {
+            int survivor = -1;
+            for (int i = 0; i < rows.Length; i++)
+            {
+                var row = rows[i];
+                if (row.templateId != key.templateId || row.location != key.location) continue;
+                if (row.id == key.id) return i;
+                if (!merged || row.rarity != key.rarity || row.binding != key.binding ||
+                    row.enhancement != key.enhancement) continue;
+                // If several compatible stacks remain the snapshot is ambiguous.
+                survivor = survivor == -1 ? i : -2;
+            }
+            return survivor >= 0 ? survivor : -1;
+        }
+    }
+
     public sealed partial class FishNetRuntimeBridge
     {
         sealed partial class EconomyHud
