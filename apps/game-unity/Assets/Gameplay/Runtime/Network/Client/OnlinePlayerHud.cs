@@ -25,6 +25,21 @@ namespace HuyenLo.Probes.Network
         readonly Dictionary<uint, Label> labels = new();
         internal readonly RectTransform canvas;
         readonly RectTransform panel;
+        RectTransform frame;
+        readonly CanvasScaler scaler;
+
+        internal void SetScale(int percent)
+        {
+            scaler.referenceResolution = new Vector2(960, 540) * (100f / percent);
+        }
+
+        internal void FitPanel(RectTransform content)
+        {
+            var area = scaler.referenceResolution - new Vector2(24, 24);
+            float fit = Mathf.Min(area.x / content.sizeDelta.x, area.y / content.sizeDelta.y);
+            content.localScale = Vector3.one * Mathf.Min(1f, fit);
+        }
+
         readonly List<Vector2> occupied = new();
         readonly OnlineZone zone;
         readonly Button menu;
@@ -43,9 +58,8 @@ namespace HuyenLo.Probes.Network
             this.query = query;
             canvas = CreateRect("OnlineHUD", null);
             canvas.gameObject.AddComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
-            var scaler = canvas.gameObject.AddComponent<CanvasScaler>();
+            scaler = canvas.gameObject.AddComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(960, 540);
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
             canvas.gameObject.AddComponent<GraphicRaycaster>();
             if (!EventSystem.current)
@@ -129,7 +143,7 @@ namespace HuyenLo.Probes.Network
             panel.gameObject.SetActive(true);
             if (card == null)
             {
-                var frame = CreateSlicedImage("Frame", panel, theme.panel).rectTransform;
+                frame = CreateSlicedImage("Frame", panel, theme.panel).rectTransform;
                 frame.sizeDelta = new Vector2(316, 506);
                 var title = CreateText("Title", frame, theme, "Thông Tin Nhân Vật", 17,
                     TextGold, TextAlignmentOptions.Center, bold: true, outlined: true);
@@ -141,6 +155,7 @@ namespace HuyenLo.Probes.Network
                 var close = CreateButton("Close", frame, theme, "Đóng [2]", 110, 30, 14, () => Focus(0));
                 ((RectTransform)close.transform).anchoredPosition = new Vector2(0, -228);
             }
+            FitPanel(frame);
             opened = Time.unscaledTime;
             card.Bind(PlayerProfile.Read(response, zone.catalog), theme, zone.catalog, zone.avatar, null, 0);
 #if HUYENLO_SMOKE
