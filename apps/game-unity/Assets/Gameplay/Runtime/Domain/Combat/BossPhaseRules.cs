@@ -86,6 +86,8 @@ namespace HuyenLo.Gameplay.Domain
     /// </summary>
     public sealed class BossEncounterState
     {
+        public const int DefaultMaxHp = 18000;
+        public const int DefaultAttack = 96;
         public const float CombatAreaRadius = 15f;
         public const float RetargetIntervalSeconds = 1.0f;
         public const float EmptyAreaResetSeconds = 10.0f;
@@ -142,8 +144,8 @@ namespace HuyenLo.Gameplay.Domain
 
         public BossEncounterState(
             Vector2 homePosition,
-            int maxHp = 32000,
-            int baseAttack = 160,
+            int maxHp = DefaultMaxHp,
+            int baseAttack = DefaultAttack,
             int basicAttacksBetweenSkills = DefaultBasicAttacksBetweenSkills)
         {
             HomePosition = homePosition;

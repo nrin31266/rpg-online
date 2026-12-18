@@ -54,6 +54,38 @@ namespace HuyenLo.Probes.Network
         }
     }
 
+    internal struct OwnerPresentation
+    {
+        internal Vector2 Offset { get; private set; }
+
+        internal bool Correct(Vector2 delta, bool warp)
+        {
+            if (!warp && delta.sqrMagnitude < .64f)
+            {
+                Offset = delta;
+                return false;
+            }
+            this = default;
+            return true;
+        }
+
+        internal Vector2 Render(Vector2 current, Vector2 step, float remainder, float dt)
+        {
+            // Interpolate between completed 50 Hz steps. Never extrapolate a step into terrain.
+            float alpha = Mathf.Clamp01(remainder / .02f);
+            var decay = Offset * (1f - Mathf.Exp(-12f * dt));
+            // Removing a forward offset must not pull a running avatar backwards on an
+            // intermediate render frame. At rest the residual decays without this cap.
+            if (step.sqrMagnitude > .000001f)
+            {
+                float along = Vector2.Dot(decay, step) / step.sqrMagnitude;
+                decay -= step * Mathf.Max(0, along - .75f * dt / .02f);
+            }
+            Offset -= decay;
+            return current - step * (1 - alpha) + Offset;
+        }
+    }
+
     internal sealed class OwnerPrediction
     {
         readonly MoveInputPayload[] history = new MoveInputPayload[128];
@@ -66,7 +98,8 @@ namespace HuyenLo.Probes.Network
         bool alive;
         uint sent, acknowledged, invalidThrough;
         float accumulator;
-        Vector2 correction;
+        OwnerPresentation presentation;
+        Vector2 lastStep;
         MoveInputPayload buffered;
         internal uint Sent => sent;
         internal uint Acknowledged => acknowledged;
@@ -140,7 +173,8 @@ namespace HuyenLo.Probes.Network
             cues.ResetSteps();
             buffered = default;
             accumulator = 0;
-            correction = default;
+            presentation = default;
+            lastStep = default;
             // Preserve sequence numbers, but never replay movement from before death.
             for (uint i = acknowledged + 1; i <= sent; i++)
                 history[i % history.Length] = new MoveInputPayload { tick = i };
@@ -183,7 +217,9 @@ namespace HuyenLo.Probes.Network
             };
             history[sent % history.Length] = buffered;
             // Correct() simulates the same ticks again. Emit only on new input.
+            var prior = motor.Position;
             Simulate(buffered);
+            lastStep = motor.Position - prior;
             jumpCues.Sample(predictedStates[sent % history.Length], out bool jumped, out bool landed);
             cues.ObserveStep(motor, jumped, landed, .02f);
             buffered.pressed = buffered.released = buffered.drop = false;
@@ -214,7 +250,7 @@ namespace HuyenLo.Probes.Network
             if (!alive || packet.acknowledged < acknowledged || packet.acknowledged > sent) return false;
             uint previous = acknowledged;
             var predicted = motor.Position;
-            var before = predicted + correction;
+            var before = predicted + presentation.Offset;
             acknowledged = packet.acknowledged;
             bool huntMoved = packet.huntSequence != huntSequence;
             huntSequence = packet.huntSequence;
@@ -253,8 +289,7 @@ namespace HuyenLo.Probes.Network
 #endif
             PeakCorrection = Mathf.Max(PeakCorrection, LastCorrection);
             var delta = before - motor.Position;
-            if (delta.sqrMagnitude < .64f) correction = delta;
-            else
+            if (presentation.Correct(delta, huntMoved))
             {
                 HardCorrections++;
                 // Keep the total and peak intact. This is a correlation, not an exemption.
@@ -267,15 +302,15 @@ namespace HuyenLo.Probes.Network
                     Debug.Log($"HUNT_MOVE tick={packet.tick} snaps={HardCorrections} huntSnaps={HuntCorrections} correction={LastCorrection:F3}");
 #endif
                 }
-                correction = Vector2.zero;
+                lastStep = default;
             }
             return huntMoved;
         }
 
         internal void Present(float dt)
         {
-            correction *= Mathf.Exp(-24 * dt);
-            visible.ShowSnapshot(motor.Position + correction, motor.Velocity, motor.Grounded, motor.Facing);
+            var rendered = presentation.Render(motor.Position, lastStep, accumulator, dt);
+            visible.ShowSnapshot(rendered, motor.Velocity, motor.Grounded, motor.Facing);
         }
     }
 }

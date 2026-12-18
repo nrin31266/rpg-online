@@ -178,13 +178,13 @@ Cấp/stat NSO không nhập vào game. Giữ stable internal IDs và toàn bộ
 
 | Mob identity | Lv | HP | ATK | EXP | Gold | Visual / AI reuse |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| Nấm Yêu | 2 | 48 | 9 | 15 | 7–12 | Base rig |
-| Sương Lang | 4 | 107 | 13 | 22 | 11–18 | Base rig |
-| Trúc Giáp Thú | 8 | 339 | 22 | 38 | 19–30 | Rig yêu thú giáp riêng; reuse GroundMelee profile |
-| Huyền Nhãn Phong | 10 | 473 | 27 | 47 | 23–36 | Base rig |
-| Đoạt Mạch Tặc | 13 | 704 | 36 | 63 | 29–45 | Base rig |
-| Xích Nham Lực Sĩ | 16 | 974 | 45 | 81 | 35–54 | Base rig |
-| Cổ Ấn Đao Vệ | 20 | 1393 | 60 | 108 | 43–66 | Base rig |
+| Nấm Yêu | 2 | 43 | 8 | 15 | 7–12 | Base rig |
+| Sương Lang | 4 | 96 | 12 | 22 | 11–18 | Base rig |
+| Trúc Giáp Thú | 8 | 305 | 20 | 38 | 19–30 | Rig yêu thú giáp riêng; reuse GroundMelee profile |
+| Huyền Nhãn Phong | 10 | 425 | 24 | 47 | 23–36 | Base rig |
+| Đoạt Mạch Tặc | 13 | 634 | 32 | 63 | 29–45 | Base rig |
+| Xích Nham Lực Sĩ | 16 | 877 | 41 | 81 | 35–54 | Base rig |
+| Cổ Ấn Đao Vệ | 20 | 1253 | 54 | 108 | 43–66 | Base rig |
 
 Level là nhận diện nội dung; không tạo thêm variant chỉ để mỗi level có một quái. Số bảng derive từ formula dưới; `MobDefinition.fixedLevel` và manifest phải khớp.
 
@@ -329,13 +329,17 @@ Sau thẩm Nấm53/Lực Sĩ203, đã chọn đạn vàng có dư ảnh tại v�
 
 Tốc visual trong bảng chỉ có tác dụng khi visual có đường bay, không đặt thời điểm damage.
 
-Stat normal tại level L (`round(x) = floor(x + 0.5)` cho x ≥ 0, kể cả EXP / final Damage): `HP = round(40 + 1.04*L*L*L)` khi L ≤ 5; L>5 đặt `x = L - 5`, `HP = round(170 + 50*x + 2.1*x*x)`; `DEF = round(2 + 0.8*L)`; `ATK = round(6 + 1.5*L + 0.06*L*L)`; `ACC = 60 + 4*L`; `EVA = 20 + 2*L`; `NormalEXP = round(10 + 2.5*L + 0.12*L*L)`; `GoldMin = 3 + 2*L`; `GoldMax = 6 + 3*L` (integer uniform inclusive).
+Chỉ số quái thường cấp L trong bản demo dùng chung cho Online và Offline. Làm tròn theo `floor(x + 0.5)` sau khi áp dụng hệ số. Bù Nhìn giữ 60 HP và không đánh trả.
 
-ATK mid/late tăng để bù một phần HP player tăng theo cấp;
+- Với L ≤ 5, HP bằng `round(0.9 × (40 + 1.04 × L³))`. Với L > 5, đặt `x = L − 5`, HP bằng `round(0.9 × (170 + 50 × x + 2.1 × x²))`.
+- ATK bằng `round(0.9 × (6 + 1.5 × L + 0.06 × L²))`, DEF bằng `round(2 + 0.8 × L)`, ACC bằng `60 + 4 × L`, EVA bằng `20 + 2 × L`.
+- Giữ nguyên phần thưởng. `NormalEXP = round(10 + 2.5*L + 0.12*L*L)`; `GoldMin = 3 + 2*L`; `GoldMax = 6 + 3*L` (integer uniform inclusive).
 
-HP mob giữ theo TTK probe. Một curve chung, chỉ evaluate ở bảy identity-levels đã author; hp / atk multipliers mặc định 1.0, chỉ tune có evidence sau playtest. Normal / variant slot respawn **25 s BASELINE / TUNABLE**, test 20 / 25 / 30 s, tính từ death; không timer variant riêng. Mục tiêu vòng bãi: clear A → nhặt → B / C / D → quay lại, không đứng nguyên một pocket đợi respawn.
+So với bản chơi ở `09075f4e`, quái thường cả 20 cấp đều giảm máu và công. Ví dụ Cổ Ấn Đao Vệ cấp 20 giảm từ 2.713 xuống 1.253 HP, từ 140 xuống 54 ATK. Linh Biến nhận chỉ số cơ bản mới trước khi áp dụng [hệ số riêng đã giảm](#linh-bien).
 
-TTK target cùng level + Common + 0: early 2–4 s, mid 3–6 s, late 4–8 s TEST, không guarantee mọi build. Đánh Xích Nham Lực Sĩ Lv 16 khi player15 trước đại chiêu còn là probe chậm; giữ HP curve, không tăng mọi HP chỉ để kéo giờ chơi. Các phép thử solo, 2–4 mục tiêu, Q8 Linh và đồ chậm hơn mốc cấp được quản lý tại Playtest & Balance.
+Quái thường và Linh Biến cùng hồi sinh sau **25 giây** kể từ lúc chết. Khi thử các mốc 20, 25 và 30 giây, kiểm tra xem người chơi có thể dọn bãi A, nhặt đồ, đi qua B, C, D rồi quay lại mà ít phải đứng đợi hay không.
+
+Với trang bị Common +0 và quái cùng cấp, đo lại thời gian hạ quái ở đầu, giữa và cuối game. Các mốc 2–4, 3–6 và 4–8 giây là mục tiêu thử nghiệm. Kiểm tra riêng người chơi cấp 15 chưa có đại chiêu đánh Xích Nham Lực Sĩ cấp 16, nhóm 2–4 quái và Linh Biến của Q8.
 
 **Đòn cận chiến của quái:** đi vào vùng phát hiện vẫn khiến quái nhận diện và đuổi, nhưng chạm thân không gây sát thương. Quái tiếp cận tới tầm, quay mặt, lấy đà và khóa hướng; tại thời điểm trúng mới kiểm vùng đánh phía trước, rồi hồi thế hoặc đổi vị trí ngắn nếu có chỗ hợp lệ.
 
@@ -365,21 +369,23 @@ Quái thường không tự hồi HP trong hoặc sau Return. Chỉ respawn đ�
 
 <a id="linh-bien"></a>
 
-**Linh Biến P0 — natural shared-world modifier trên normal slot:** dynamic roll `LinhBienChance = 0.05` (**5% TEST / TUNABLE**) chỉ tại spawn / respawn của mob **Lv 8+**, giới hạn **tối đa 3 con (1–3 con) cho mỗi loài đủ điều kiện (Lv 8+) trên một bản đồ** (`MaxLinhBienPerSpeciesPerMap = 3`; ví dụ map có 2 loài Lv 8+ thì tổng tối đa 6 con, mỗi loài không quá 3; giảm số đang sống ngay khi chết và chỉ xét roll lại ở chu kỳ respawn kế tiếp; không đếm slot cố định của sân thử). Khi khởi tạo bãi farm mà một loài đủ điều kiện chưa có Linh Biến nào, chọn ngẫu nhiên 1 slot hợp lệ để khởi phát mức sàn 1 con. Lv 1–7 không roll, không tiêu RNG rồi upgrade level. Return / root hide / reconnect không reroll.
+**Linh Biến trong bãi quái.** Mỗi lần sinh ngẫu nhiên của quái thường từ cấp 8 có xác suất **2%** thành Linh Biến (`LinhBienChance = 0.02`). Tối đa 3 con mỗi loài trên một bản đồ. Online giới hạn thêm 6 con trên cả bản đồ. Khi khởi tạo bãi, mỗi loài đủ điều kiện có ít nhất một con nếu còn chỗ. Sau khi chúng chết, bãi có thể tạm hết Linh Biến. Quay về vị trí gốc, ẩn rồi hiện lại bản đồ hoặc nối lại phiên không làm thay đổi loại quái đang sống.
+
+Giữ các vị trí cố định của sân thử. Riêng Offline, ở bước săn Linh Biến của Q8 tại Trúc Ảnh Lâm, sau 8 lần hạ đúng loài, luật hỗ trợ cho phép Trúc Giáp Thú hồi sinh thành Linh Biến trong giới hạn trên. Online không giữ chỗ riêng cho người làm Q8.
 
 Khi chết, slot dùng deadline 25 s như normal; lần spawn sau mới xét variant.
 
 | Modifier | BASELINE / TUNABLE |
 | --- | --- |
-| Stat | HP × 5; ATK × 1,45 (đồng bộ playtest hiện hành); DEF / ACC / EVA / MoveSpeed giữ base |
+| Stat | HP × 4, ATK × 1,25 làm tròn. DEF / ACC / EVA / MoveSpeed giữ base |
 | Reward | EXP × 3; Gold × 3; physical loot theo Linh Biến profile các mục liên quan, không nhân EXP / Gold × 5 |
 | Visual / count | Same sprite / animation / AI / projectile / threat; scale ~1,20–1,30, aura / name / HP bar; chiếm một normal slot, không thêm mob identity / rig |
 
 <a id="q8-bounded-path"></a>
 
-**Q8 natural hunt — USER-APPROVED direction:** không reserved slot, private/per-player spawn, waiting requester, quest force promotion hoặc retry encounter. TA4 vẫn hai normal slots trong seed; `TA4.slot1` nếu authoring dùng chỉ là normal identifier, không authority Q8. Mọi new life roll theo Linh policy trên; đang sống giữ life/variant, không demote/reset để làm quest. Dev Force chỉ test.
+**Q8 Online** dùng bãi quái chung. Không tạo quái riêng, giữ chỗ hay ép quái chuyển thành Linh Biến theo tiến độ nhiệm vụ. TA4 vẫn hai normal slots trong seed; `TA4.slot1` nếu authoring dùng chỉ là normal identifier, không authority Q8. Mọi new life roll theo Linh policy trên; đang sống giữ life/variant, không demote/reset để làm quest. Dev Force chỉ test.
 
-Q8 dạy tìm Trúc Giáp Thú Linh Biến trên các farm pockets, không ping tọa độ. Credit ≥20% theo [Quest owner](quests-and-narrative.md#q8-credit-review), không gắn SpawnGroup. **OPEN availability/pacing:** cap1/map có thể bị species khác chiếm; shared population không bảo đảm đúng Trúc Giáp Thú hoặc tất cả người săn đủ contribution. Không hứa bounded no-starvation từ rate5% hoặc counts panel.
+Q8 dạy tìm Trúc Giáp Thú Linh Biến trên các farm pockets, không ping tọa độ. Credit ≥20% theo [Quest owner](quests-and-narrative.md#q8-credit-review), không gắn SpawnGroup. **OPEN availability/pacing:** các slot dùng chung không bảo đảm đúng Trúc Giáp Thú hoặc tất cả người săn đủ contribution. Không hứa bounded no-starvation từ tỉ lệ 2% hoặc counts panel.
 
 Rate/density tune chỉ sau Q8-01, không thêm quest scheduler.
 
@@ -395,7 +401,7 @@ Boss banner hiện hành giữ, panel không thay global announcement.
 
 <a id="world-boss"></a>
 
-**Một World Boss chung:** Lv 20 Huyền Nham Cự Thú, HP **32.000**, ATK **160**, DEF **25**, ACC **140**, EVA **60** — BASELINE. Ngay trong Cổ Ấn Cấm Địa, không scene / story instance / cổng arena / gate Lv 20 riêng. Q11 hoàn thành mở toàn map; người đi ngang thấy trận đánh. Landmark có khoảng trống đọc vùng báo trước đòn, BossCombatArea radius 15 u TEST; không đặt quái thường trong vùng đánh Boss.
+**Một World Boss chung:** Lv 20 Huyền Nham Cự Thú, HP **18.000**, ATK **96**, DEF **18**, ACC **140**, EVA **60** trong bản demo. Ngay trong Cổ Ấn Cấm Địa, không scene / story instance / cổng arena / gate Lv 20 riêng. Q11 hoàn thành mở toàn map; người đi ngang thấy trận đánh. Landmark có khoảng trống đọc vùng báo trước đòn, BossCombatArea radius 15 u TEST; không đặt quái thường trong vùng đánh Boss.
 
 World mới Boss có sẵn; sống thì không spawn thêm; chết đặt nextSpawn = deathUtc + 15 phút; tới deadline chỉ spawn nếu không có entity. Reset khi wipe không coi là death, không roll loot / đổi deadline. Demo Boss có sẵn, respawn 60 s override rõ; release target 90–150 s trong benchmark đầu với hai endgame players, không auto-scale HP theo số người hoặc giới hạn world ở hai người.
 

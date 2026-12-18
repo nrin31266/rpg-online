@@ -105,6 +105,20 @@ namespace HuyenLo.ProbeTests
         }
 
         [Test]
+        public void MobCurveAppliesBeforeVariantsAtAllTwentyLevels()
+        {
+            int[] hp = { 37, 43, 61, 96, 153, 200, 251, 305, 363, 425, 491, 561, 634, 711, 792, 877, 965, 1057, 1153, 1253 };
+            int[] atk = { 7, 8, 10, 12, 14, 15, 17, 20, 22, 24, 27, 29, 32, 35, 38, 41, 44, 47, 51, 54 };
+            Assert.AreEqual(.02f, BambooProbeCombatSession.LinhBienChance);
+            for (int i = 0; i < hp.Length; i++)
+            {
+                var stats = BambooProbeCombatSession.StatsAtLevel("normal", i + 1, combat.Definition.wolf);
+                Assert.AreEqual(hp[i], stats.hp, $"Lv {i + 1}");
+                Assert.AreEqual(atk[i], stats.attack, $"Lv {i + 1}");
+            }
+        }
+
+        [Test]
         public void RosterNpcGalleryBossIdentityAndSwitchingWork()
         {
             // 1. Scene serialization: 9 mob roster defs, 7 NPCs, spawn groups
@@ -155,8 +169,8 @@ namespace HuyenLo.ProbeTests
             float remaining = boss.nextAttack - combat.Clock;
             Advance(.1f);
             Assert.AreEqual(remaining - .075f, boss.nextAttack - combat.Clock, .0001f);
-            Assert.AreEqual(27130, boss.stats.hp);
-            Assert.AreEqual(217, boss.stats.attack);
+            Assert.AreEqual(18000, boss.stats.hp);
+            Assert.AreEqual(96, boss.stats.attack);
             Assert.LessOrEqual(boss.stats.interval, 1.8f);
             arena.ChangeMob(6);
             var normal = combat.Mobs[0];
@@ -177,9 +191,9 @@ namespace HuyenLo.ProbeTests
                 if (i == 1) { hp = combat.Mobs[0].stats.hp; attack = combat.Mobs[0].stats.attack; }
                 Assert.IsTrue(combat.Mobs.Where(m => !m.fixedAppearance).All(m => m.stats.hp == hp && m.stats.attack == attack && m.stats.level == 13));
             }
-            Assert.AreEqual(1113, hp);
-            Assert.AreEqual(66, attack);
-            Assert.AreEqual(114, BambooProbeCombatSession.StatsAtLevel("fixture", 4, combat.Definition.wolf).hp);
+            Assert.AreEqual(634, hp);
+            Assert.AreEqual(32, attack);
+            Assert.AreEqual(96, BambooProbeCombatSession.StatsAtLevel("fixture", 4, combat.Definition.wolf).hp);
             foreach (int index in new[] { 7, 1, 2, 6 })
             {
                 arena.ChangeMob(index);
@@ -192,8 +206,8 @@ namespace HuyenLo.ProbeTests
                 Assert.IsFalse(linh.view.Definition.dummy);
                 Assert.IsFalse(linh.view.Definition.boss);
                 var baseStats = BambooProbeCombatSession.StatsAtLevel("base", linh.level, combat.Definition.bandit);
-                Assert.AreEqual(baseStats.hp * 5, linh.stats.hp);
-                Assert.AreEqual(Mathf.FloorToInt(baseStats.attack * 1.45f + .5f), linh.stats.attack);
+                Assert.AreEqual(baseStats.hp * 4, linh.stats.hp);
+                Assert.AreEqual(Mathf.FloorToInt(baseStats.attack * 1.25f + .5f), linh.stats.attack);
             }
             Assert.Throws<System.ArgumentOutOfRangeException>(() => arena.ChangeMob(8));
             Assert.Throws<System.ArgumentOutOfRangeException>(() => arena.ChangeMob(0));

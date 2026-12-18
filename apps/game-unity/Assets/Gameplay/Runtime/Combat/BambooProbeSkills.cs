@@ -172,12 +172,13 @@ namespace HuyenLo.Probes
         {
             if (level < 1 || level > 20) throw new ArgumentOutOfRangeException(nameof(level));
             float x = level - 5;
+            float hp = level <= 5 ? 40 + 1.04f * level * level * level : 170 + 50f * x + 2.1f * x * x;
             return new BambooProbeCombatDefinition.Fighter {
                 id = label,
                 level = level,
-                hp = Round(level <= 5 ? 40 + 1.15f * level * level * level : 185 + 56f * x + 7.5f * x * x),
-                attack = Round(level <= 5 ? 10 + 2.5f * level + .12f * level * level : 25.5f + 2.2f * x + .36f * x * x),
-                defense = Round(level <= 5 ? 2 + .8f * level : 6f + .6f * x + .18f * x * x),
+                hp = Round(hp * .90f),
+                attack = Round((6 + 1.5f * level + .06f * level * level) * .90f),
+                defense = Round(2 + .8f * level),
                 accuracy = 60 + 4 * level,
                 evasion = 20 + 2 * level,
                 speed = movement.speed,

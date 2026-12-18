@@ -4,10 +4,10 @@ VanKhe.ogg and ThanhTruc.ogg
 Field recording “Birdsong morning 01” © Martin Thurnherr (Matutinho), 15 May 2022.
 https://commons.wikimedia.org/wiki/File:Birdsong_morning_01.ogg
 Changes by the Huyền Lộ project: two excerpts, mono conversion, filtering,
-level adjustment, loop crossfade and original pentatonic accompaniment.
+level adjustment, loop crossfade, new loop start points and original pentatonic accompaniment.
 The source recording and both adapted tracks are licensed under CC BY-SA 4.0.
 https://creativecommons.org/licenses/by-sa/4.0/
 
-Sound effects adapted from CC0 assets by Kenney Vleugels, artisticdude and Ogrebane.
+Sound effects adapted from CC0 assets by Kenney Vleugels, artisticdude, Ogrebane and TinyWorlds.
 Sources and processing notes:
 https://github.com/nrin31266/rpg-online/blob/main/art-source/audio/demo/source.md

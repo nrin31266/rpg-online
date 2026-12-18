@@ -17,6 +17,7 @@ namespace HuyenLo.Probes.UI
         ArenaUiTheme theme;
         Vector2Int shown, limits;
         bool showingFullscreen;
+        float nextDisplayPoll;
 
         static bool IsFullscreen => Screen.fullScreenMode is FullScreenMode.FullScreenWindow or FullScreenMode.ExclusiveFullScreen;
         static Vector2Int Current => new(Screen.width, Screen.height);
@@ -127,8 +128,11 @@ namespace HuyenLo.Probes.UI
         void Update()
         {
             // Unity applies a resize at frame end. Reflect the actual result, including a manual resize.
-            if (shown != Current || showingFullscreen != IsFullscreen || limits != Bounds(IsFullscreen))
-                Refresh();
+            if (shown != Current || showingFullscreen != IsFullscreen) { Refresh(); return; }
+            // Querying monitor DPI every frame floods some Linux players with display warnings.
+            if (Time.unscaledTime < nextDisplayPoll) return;
+            nextDisplayPoll = Time.unscaledTime + 1;
+            if (limits != Bounds(showingFullscreen)) Refresh();
         }
 
         void Refresh()

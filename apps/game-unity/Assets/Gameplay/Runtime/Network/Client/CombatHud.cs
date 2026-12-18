@@ -73,6 +73,18 @@ namespace HuyenLo.Probes.Network
                 if (!hunting && (selected != index || pinned != locked)) Select(index, locked);
             }
 
+            internal float AutoMobDistanceSquared(Vector2 feet)
+            {
+                if (hunting || pinned || autoMode != BambooProbeInput.AttackMode.Manual) return 0;
+                if (selected >= 0 && samples[selected].hp > 0 && samples[selected].life == selectedLife)
+                {
+                    float current = (samples[selected].position - feet).sqrMagnitude;
+                    if (current <= 36) return current;
+                }
+                int candidate = Nearest(feet, 6);
+                return candidate >= 0 ? (samples[candidate].position - feet).sqrMagnitude : float.PositiveInfinity;
+            }
+
             internal void NearbyFocus(bool enabled)
             {
                 if (hunting || pinned || Arena || autoMode != BambooProbeInput.AttackMode.Manual) return;

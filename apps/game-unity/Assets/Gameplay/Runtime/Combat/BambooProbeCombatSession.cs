@@ -16,7 +16,7 @@ namespace HuyenLo.Probes
         public enum FocusAcquireMode { AutoProximity = 0, AttackToLock = 1 }
         public const int MaxLinhBienPerSpeciesPerMap = 3;
         public const int MaxRandomActiveLinhBienPerMapId = 3;
-        public const float LinhBienChance = 0.05f;
+        public const float LinhBienChance = 0.02f;
 
         public readonly struct MobDeathInfo
         {
@@ -472,8 +472,21 @@ namespace HuyenLo.Probes
                     stats.speed = 1.85f; stats.melee = 1.4f; stats.ranged = 6.0f; stats.interval = 1.85f; stats.rangedHit = 0.30f;
                     break;
             }
-            if (linhBien) { stats.hp *= 5; stats.attack = Mathf.FloorToInt(stats.attack * 1.45f + .5f); stats.interval = Mathf.Min(stats.interval, 2.0f); }
-            if (def.boss) { stats.hp = Mathf.FloorToInt(stats.hp * 10f + .5f); stats.attack = Mathf.FloorToInt(stats.attack * 1.55f + .5f); stats.accuracy = Mathf.FloorToInt(stats.accuracy * 1.6f + .5f); stats.interval = Mathf.Min(stats.interval, 1.8f); }
+            if (def.boss)
+            {
+                stats.hp = BossEncounterState.DefaultMaxHp;
+                stats.attack = BossEncounterState.DefaultAttack;
+                stats.defense = 18;
+                stats.accuracy = 140;
+                stats.evasion = 60;
+                stats.interval = Mathf.Min(stats.interval, 1.8f);
+            }
+            else if (linhBien && !def.dummy)
+            {
+                stats.hp *= 4;
+                stats.attack = Mathf.FloorToInt(stats.attack * 1.25f + .5f);
+                stats.interval = Mathf.Min(stats.interval, 2.0f);
+            }
             if (def.dummy) stats.hp = 60;
             return stats;
         }
@@ -1134,8 +1147,7 @@ namespace HuyenLo.Probes
                             if (spActive >= MaxLinhBienPerSpeciesPerMap)
                                 m.linhBien = false;
                             else
-                                m.linhBien = CanSpawnForestElite(m) ||
-                                    (spActive == 0 ? UnityEngine.Random.value < 0.25f : UnityEngine.Random.value < LinhBienChance);
+                                m.linhBien = CanSpawnForestElite(m) || UnityEngine.Random.value < LinhBienChance;
                         }
                         else
                         {
