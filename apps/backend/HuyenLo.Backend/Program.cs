@@ -24,6 +24,7 @@ var jwtService = new JwtTokenService(builder.Configuration);
 builder.Services.AddSingleton(_ => new NpgsqlDataSourceBuilder(connString).Build());
 builder.Services.AddSingleton(jwtService);
 builder.Services.AddSingleton<DatabaseInitializer>();
+builder.Services.AddSingleton<WorldReadiness>();
 if (!cliOneShot)
     builder.Services.AddHostedService<OrphanReconcilerWorker>();
 
@@ -104,13 +105,16 @@ app.UseExceptionHandler(errApp =>
 app.UseAuthentication();
 app.UseAuthorization();
 
-app.MapGet("/health", async (NpgsqlDataSource db, CancellationToken ct) =>
+app.MapGet("/health", async (NpgsqlDataSource db, WorldReadiness world, CancellationToken ct) =>
 {
     try
     {
         await using var conn = await db.OpenConnectionAsync(ct);
         int migrations = await conn.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM schema_migrations;");
-        return Results.Ok(new { ok = true, service = "huyenlo-backend", database = "ok", migrations });
+        // DB liveness starts Dedicated in Compose. Its heartbeat gates player
+        // entry independently, so service startup has no circular dependency.
+        return Results.Ok(new { ok = true, service = "huyenlo-backend", database = "ok", migrations,
+            world = app.Configuration["HuyenLo:WorldServerId"], protocol = WorldReadiness.Protocol, worldReady = world.Ready });
     }
     catch
     {

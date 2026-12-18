@@ -11,6 +11,18 @@ public static class InternalLeaseAndCheckpointEndpoints
     public static void MapInternalLeaseAndCheckpoints(this WebApplication app)
     {
         var grp = app.MapGroup("/internal/v1").AddEndpointFilter<InternalSecretFilter>();
+        grp.MapPost("/world/heartbeat", (WorldPulse pulse, WorldReadiness world) =>
+            world.Accept(pulse) ? Results.Ok(new { ok = true }) : Results.Conflict());
+        grp.MapPost("/world/incident", (WorldIncident data, WorldReadiness world, ILogger<WorldReadiness> log) =>
+        {
+            if (!Guid.TryParseExact(data.Id, "N", out var reportId) || reportId == Guid.Empty || data.CharacterId <= 0 || string.IsNullOrWhiteSpace(data.Map) ||
+                data.Map.Length > 64 || data.Map.Any(char.IsControl) || data.Trace is { Length: > 100 })
+                return Results.BadRequest();
+            world.Record(data);
+            log.LogInformation("REPORT id={ReportId:N} actor={Actor} generation={Generation} map={Map} tick={Tick} ack={Ack}",
+                reportId, data.CharacterId, data.Generation, data.Map, data.ServerTick, data.Acknowledged);
+            return Results.Ok(new { ok = true });
+        });
 
         grp.MapPost("/leases/resume", SessionRecovery.Resume);
         grp.MapPost("/revive", SessionRecovery.Revive);
