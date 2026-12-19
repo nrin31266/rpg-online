@@ -80,6 +80,7 @@ namespace HuyenLo.Probes.Network
                 foreach (var viewer in p.duel.Pair)
                     NetworkManager.ServerManager.Broadcast(viewer.connection, new DamagePopupRpc {
                         epoch = viewer.epoch, slot = -1, player = target.profile.player.spawn,
+                        life = damage > 0 ? cast.skill + 1 : 0,
                         position = target.Center, amount = damage, critical = critical, fromOwner = viewer == p
                     });
                 if (cp.hp == 0) break;

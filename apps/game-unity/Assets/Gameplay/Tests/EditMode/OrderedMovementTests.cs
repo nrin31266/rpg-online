@@ -158,6 +158,26 @@ namespace HuyenLo.Gameplay.Domain.Tests
         }
 
         [Test]
+        public void DuelImpactRequiresPositiveDamageToAPlayerAndAnEncodedSkill()
+        {
+            var hit = new DamagePopupRpc { slot = -1, player = 5, amount = 12 };
+            Assert.AreEqual(-1, hit.DuelImpactSkill);
+            for (int i = 0; i < 7; i++)
+            {
+                hit.life = i + 1;
+                Assert.AreEqual(i, hit.DuelImpactSkill);
+            }
+            hit.amount = 0;
+            Assert.AreEqual(-1, hit.DuelImpactSkill);
+            hit.amount = 12;
+            hit.slot = 0;
+            Assert.AreEqual(-1, hit.DuelImpactSkill);
+            hit.slot = -1;
+            hit.player = 0;
+            Assert.AreEqual(-1, hit.DuelImpactSkill);
+        }
+
+        [Test]
         public void DuelMovementStartsAfterAdmissionAndEndsAtSettlement()
         {
             foreach (DuelPhase phase in System.Enum.GetValues(typeof(DuelPhase)))

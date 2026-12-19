@@ -201,10 +201,17 @@ namespace HuyenLo.ProbeTests
                         view.PresentCombat(mob, 1, .5f);
                         Assert.AreSame(clip[0], hit.sprite);
                     }
+                    var onPlayer = clip.Length > 0 ? clip : combat.Definition.swordImpact;
+                    Assert.IsNotEmpty(onPlayer);
+                    actor.NetworkHit(1, onPlayer);
+                    var victim = actor.transform.Find("VictimImpact").GetComponent<SpriteRenderer>();
+                    Assert.AreSame(onPlayer[0], victim.sprite);
+                    Assert.Greater(victim.sortingOrder, player.sortingOrder);
                     actor.PlaySkill(i, 1, Vector2.zero, Vector2.right, .3f, .6f, 1);
                     for (int tick = 0; tick < 30; tick++)
                     {
                         actor.PresentNetwork(1 + tick * .025f, 1, false, false, 0, false, 0);
+                        if (tick == 0) Assert.AreSame(onPlayer[0], victim.sprite);
                         foreach (var layer in actor.FigureTransform.GetComponentsInChildren<SortingGroup>())
                         {
                             if (layer == player || !layer.enabled || !layer.GetComponent<SpriteRenderer>().sprite) continue;
@@ -214,6 +221,8 @@ namespace HuyenLo.ProbeTests
                         }
                     }
                 }
+                actor.PresentNetwork(10, 1, false, false, 0, false, 0);
+                Assert.IsNull(actor.transform.Find("VictimImpact").GetComponent<SpriteRenderer>().sprite);
                 Assert.True(seenFront && seenBack, $"Front {seenFront}, back {seenBack}");
                 var cam = root.AddComponent<Camera>();
                 cam.enabled = false;

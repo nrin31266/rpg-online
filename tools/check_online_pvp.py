@@ -199,14 +199,16 @@ async def exercise(args):
         began = time.monotonic()
         await asyncio.gather(approach(a), approach(c))
         for i in range(5):
-            mark(c)
+            mark(c, d)
             await cast(d, 6, i)
             hit = await c.expect(r"DAMAGE slot=-1 .*amount=(\d+)")
             if int(hit[1]) > 0:
                 break
             await asyncio.sleep(1)
         await c.expect("DUEL .*slow=True", 3)
-        print("PASS bow slow on a landed hit")
+        await asyncio.gather(c.expect("DUEL_IMPACT skill=6 local=True frames=[1-9]"),
+                             d.expect("DUEL_IMPACT skill=6 local=False frames=[1-9]"))
+        print("PASS bow slow and confirmed victim-side impact on both clients")
         await capture(b, "combat")
         assert "DAMAGE " not in a.read() + b.read()
         if not args.draw:
