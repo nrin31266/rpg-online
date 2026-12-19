@@ -1,6 +1,7 @@
 using System.Linq;
 using HuyenLo.Gameplay.Domain;
 using HuyenLo.Probes.Economy;
+using HuyenLo.Probes.Presentation;
 using TMPro;
 using HuyenLo.Probes.UI;
 using UnityEngine;
@@ -436,11 +437,12 @@ namespace HuyenLo.Probes.Network
             static readonly int[] Scales = { 90, 100, 115 };
             static readonly int[] Volumes = { 0, 40, 70, 100 };
 
-            void OptionRow(string title, float y, int[] choices, int value, System.Action<int> apply)
+            void OptionRow(string title, float y, int[] choices, int value, System.Action<int> apply,
+                params (string label, System.Action apply)[] actions)
             {
                 Label(frame, title, -242, y, 182, 36, 16, TextGold).alignment = TMPro.TextAlignmentOptions.Left;
                 var buttons = new Button[choices.Length];
-                float width = 486f / buttons.Length;
+                float width = 486f / (buttons.Length + actions.Length);
                 void Select(int selected)
                 {
                     for (int n = 0; n < choices.Length; n++)
@@ -449,10 +451,17 @@ namespace HuyenLo.Probes.Network
                 for (int i = 0; i < choices.Length; i++)
                 {
                     int choice = choices[i];
-                    var b = CreateTabButton(title + choice, frame, Zone.theme, choice == 0 ? "Tắt" : choice + "%",
-                        width - 4, 33, 15, () => { apply(choice); Select(choice); });
+                    var b = CreateTabButton(title + choice, frame, Zone.theme, choice == 0 && choices != Volumes ? "Tắt" : choice + "%",
+                        width - 4, 33, 15, () => { Select(choice); apply(choice); });
                     ((RectTransform)b.transform).anchoredPosition = new Vector2(-146 + width * (i + .5f), y);
                     buttons[i] = b;
+                }
+                for (int i = 0; i < actions.Length; i++)
+                {
+                    var action = actions[i];
+                    var b = CreateTabButton(title + action.label, frame, Zone.theme, action.label,
+                        width - 4, 33, 13, action.apply);
+                    ((RectTransform)b.transform).anchoredPosition = new Vector2(-146 + width * (choices.Length + i + .5f), y);
                 }
                 Select(value);
             }
@@ -501,8 +510,18 @@ namespace HuyenLo.Probes.Network
                     bridge.hud.SetScale(n);
                     bridge.hud.FitPanel(frame);
                 });
-                OptionRow("Âm lượng", -38, Volumes, Mathf.RoundToInt(AudioListener.volume * 100),
-                    n => AudioListener.volume = n / 100f);
+                OptionRow("Âm lượng", -38, Volumes, Mathf.RoundToInt(AudioPreferences.MasterVolume * 100),
+                    n => { AudioPreferences.SetMasterVolume(n / 100f); Render(); },
+                    (AudioPreferences.IsMuted ? "Bật tiếng" : "Tắt tiếng", () =>
+                    {
+                        AudioPreferences.SetMuted(!AudioPreferences.IsMuted);
+                        Render();
+                    }),
+                    ("Mặc định", () =>
+                    {
+                        AudioPreferences.ResetToDefaults();
+                        Render();
+                    }));
                 ToggleOption("Bản đồ nhỏ", -170, -76, !options.hideMap, on =>
                 {
                     options.hideMap = !on;

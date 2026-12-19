@@ -45,6 +45,32 @@ Mở Unity Hub → Add project from disk → chọn `apps/game-unity`. Nếu đ�
 
 Ca PlayMode `OnlineStartMenuTests.RegisterCreateSelectAndRequestTicketWithoutAssumingAdmission` tạo tài khoản thật. Chỉ chọn chạy riêng ca này khi API mặc định dùng DB thử nghiệm tách biệt. Ca này dùng bridge thử nghiệm để kiểm tra dữ liệu bàn giao và vẫn giữ màn chọn sau khi bắt đầu kết nối.
 
+<a id="kiem-tra-ghi-nho-am-luong"></a>
+
+### Kiểm tra ghi nhớ âm lượng
+
+Âm lượng là cài đặt trên máy đang chơi, dùng chung cho Offline và Online. Máy chưa lưu lựa chọn dùng 100%; giao diện có 0%, 40%, 70%, 100% và nút tắt/bật tiếng giữ nguyên mức đã chọn. Cách lưu và áp dụng được mô tả tại [UI contract](../02-technical/gameplay-runtime.md#ui-contract).
+
+1. Mở `CombatArena`, bấm Play, chọn Offline và vào game. Nhấn **O**, chọn **40%**. Đóng rồi mở lại Cài đặt: nút 40% phải được chọn.
+2. Dừng Play rồi chạy lại, hoặc thoát hẳn bản game rồi mở lại. Vào Cài đặt: vẫn 40%, âm thanh giữ cùng mức.
+3. Khi đang ở 40%, bật **Tắt tiếng (giữ mức âm lượng)** trong Offline, hoặc bấm **Tắt tiếng** trong Online. Đóng/mở Cài đặt và thoát/mở lại game: vẫn im tiếng, mức 40% vẫn được giữ. Tắt tùy chọn này hoặc bấm **Bật tiếng**: trở về 40%. Chọn trực tiếp 70% cũng phải bật tiếng ở mức 70%. Chọn **0%**, tắt rồi bật tiếng: vẫn 0% theo lựa chọn của người chơi.
+4. Với máy chủ thử đang hoạt động, vào Online trên cùng máy: mức âm lượng phải theo lựa chọn Offline. Đổi sang 70%, đăng xuất rồi vào lại hoặc quay về Offline: vẫn 70%, không trở về mức lúc mới vào Online.
+5. Đổi bản đồ, dùng bình hoặc chơi âm kỹ năng để nghe kiểm tra âm lượng không giảm thêm khi đổi chế độ. Không dùng kết quả này làm bằng chứng chiến đấu/lưu tiến trình Online đã đạt.
+6. Đặt 40% và tắt tiếng. Trong Offline, tại **Khôi phục âm thanh**, bấm **Mặc định**; trong Online, bấm **Mặc định** ở hàng Âm lượng. Phải bật tiếng ở 100%, nút 100% được chọn và trạng thái vẫn đúng sau khi mở lại game. Kiểm tra các tùy chọn giao diện đang dùng vẫn giữ nguyên. Nút này chỉ khôi phục âm thanh.
+
+Trong **Window → General → Test Runner**, chạy `AudioPreferencesTests` ở EditMode và `AudioPreferencesPlayModeTests` ở PlayMode. Các ca dùng khóa PlayerPrefs riêng và khôi phục âm lượng sau kiểm thử; không xóa hồ sơ của người chơi. Chưa chạy thủ công thì ghi **chưa kiểm**, không đánh dấu các bước trên đã đạt.
+
+<a id="kiem-tra-trang-thai-nut"></a>
+
+### Kiểm tra trạng thái nút
+
+1. Vào Offline, mở Hành trang và dùng chuột qua các tab **Hành trang / Thuộc tính / Kỹ năng**. Hover đổi sắc nhẹ, giữ chuột trái trên tab phải có trạng thái nhấn; thả ra và chuyển tab phải giữ đúng nền tab đang mở.
+2. Dùng phím mũi tên để chọn nút hành động trong bảng, nhấn **Enter** rồi chờ hiệu ứng nhấn kết thúc. Nút còn được chọn phải giữ ảnh đánh dấu như khi hover. Kiểm tra tiếp ở cửa hàng với tab **Mua / Bán**; mỗi lần xác nhận chỉ thực hiện hành động của nút đã chọn.
+3. Trong Play mode, chọn một Button tab trong Hierarchy và tạm bỏ **Interactable** ở Inspector. Nút phải mờ, không kích hoạt bằng chuột hoặc Enter và bị bỏ qua khi điều hướng. Bật lại Interactable để kiểm tra dùng lại được; chỉ đổi giá trị trong phiên Play, không lưu lên scene/prefab.
+4. Với máy chủ thử, kiểm tra tương tự các nút lựa chọn trong Tùy chọn Online. Đối chiếu ở tỷ lệ UI 90%, 100%, 115% và ít nhất hai kích thước cửa sổ để đánh giá độ rõ của trạng thái.
+
+Các ca PlayMode có sẵn `OnlineWindowsUseKeyboardAndOnlySubmitIntents`, `ShopNavigationBulkInputAndModalLayoutWork` và `UiWindowsFocusMarkerDevAndEnhanceEffectsWork` kiểm hồi quy thao tác giao diện. Kết quả tự động không thay việc quan sát độ tương phản, bố cục hoặc kiểm phiên Online thật; chưa chạy thủ công thì ghi **chưa kiểm**.
+
 <a id="build-và-chạy-onl-03-trên-linux"></a>
 <a id="unity-build"></a>
 
