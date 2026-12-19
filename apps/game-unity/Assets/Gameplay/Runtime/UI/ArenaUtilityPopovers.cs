@@ -375,6 +375,11 @@ namespace HuyenLo.Probes.UI
                         AudioPreferences.SetMuted(!AudioPreferences.IsMuted);
                         RebuildContent();
                     });
+                    AddOptionPillsRow(theme, "Khôi phục âm thanh", ("Mặc định", false, () =>
+                    {
+                        AudioPreferences.ResetToDefaults();
+                        RebuildContent();
+                    }));
 
                     AddSectionHeader(theme, "Chiến đấu & Hiển thị");
                     AddToggleRow(theme, "ToggleKeepPack", "Giữ mục tiêu khi đánh bầy", keepInPack, () =>

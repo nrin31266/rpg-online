@@ -56,6 +56,7 @@ Ca PlayMode `OnlineStartMenuTests.RegisterCreateSelectAndRequestTicketWithoutAss
 3. Khi đang ở 40%, bật **Tắt tiếng (giữ mức âm lượng)** trong Offline, hoặc bấm **Tắt tiếng** trong Online. Đóng/mở Cài đặt và thoát/mở lại game: vẫn im tiếng, mức 40% vẫn được giữ. Tắt tùy chọn này hoặc bấm **Bật tiếng**: trở về 40%. Chọn trực tiếp 70% cũng phải bật tiếng ở mức 70%. Chọn **0%**, tắt rồi bật tiếng: vẫn 0% theo lựa chọn của người chơi.
 4. Với máy chủ thử đang hoạt động, vào Online trên cùng máy: mức âm lượng phải theo lựa chọn Offline. Đổi sang 70%, đăng xuất rồi vào lại hoặc quay về Offline: vẫn 70%, không trở về mức lúc mới vào Online.
 5. Đổi bản đồ, dùng bình hoặc chơi âm kỹ năng để nghe kiểm tra âm lượng không giảm thêm khi đổi chế độ. Không dùng kết quả này làm bằng chứng chiến đấu/lưu tiến trình Online đã đạt.
+6. Đặt 40% và tắt tiếng. Trong Offline, tại **Khôi phục âm thanh**, bấm **Mặc định**; trong Online, bấm **Mặc định** ở hàng Âm lượng. Phải bật tiếng ở 100%, nút 100% được chọn và trạng thái vẫn đúng sau khi mở lại game. Kiểm tra các tùy chọn giao diện đang dùng vẫn giữ nguyên. Nút này chỉ khôi phục âm thanh.
 
 Trong **Window → General → Test Runner**, chạy `AudioPreferencesTests` ở EditMode và `AudioPreferencesPlayModeTests` ở PlayMode. Các ca dùng khóa PlayerPrefs riêng và khôi phục âm lượng sau kiểm thử; không xóa hồ sơ của người chơi. Chưa chạy thủ công thì ghi **chưa kiểm**, không đánh dấu các bước trên đã đạt.
 

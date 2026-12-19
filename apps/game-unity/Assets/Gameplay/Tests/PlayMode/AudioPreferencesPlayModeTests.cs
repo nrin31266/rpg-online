@@ -75,6 +75,33 @@ namespace HuyenLo.ProbeTests
         }
 
         [UnityTest]
+        public IEnumerator ResetButtonRestoresAudibleDefaultsAndRefreshesTheSelectedLevel()
+        {
+            var router = Object.FindAnyObjectByType<ArenaUiRouter>();
+            var bank = Object.FindAnyObjectByType<ArenaAudioPresenter>();
+            float sourceGain = bank.MasterVolume;
+            AudioPreferences.SetMuted(true);
+            router.OpenUtility(UtilityPopoverKind.Settings);
+            yield return null;
+            var row = router.GetComponentsInChildren<TMP_Text>()
+                .Single(text => text.text == "Khôi phục âm thanh").transform.parent;
+            row.GetComponentsInChildren<Button>().Single().onClick.Invoke();
+            yield return null;
+
+            Assert.False(AudioPreferences.IsMuted);
+            Assert.AreEqual(1f, AudioListener.volume);
+            Assert.AreEqual(sourceGain, bank.MasterVolume);
+            Assert.AreEqual(ArenaUiStyle.TextGold, VolumePill(router, "100%").GetComponentInChildren<TMP_Text>().color);
+
+            router.CloseAllModals();
+            yield return null;
+            router.OpenUtility(UtilityPopoverKind.Settings);
+            yield return null;
+            Assert.AreEqual(1f, AudioPreferences.MasterVolume);
+            Assert.AreEqual(ArenaUiStyle.TextGold, VolumePill(router, "100%").GetComponentInChildren<TMP_Text>().color);
+        }
+
+        [UnityTest]
         public IEnumerator SelectionSurvivesSettingsRecreationAndOnlineAudioCreation()
         {
             var router = Object.FindAnyObjectByType<ArenaUiRouter>();

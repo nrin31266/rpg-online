@@ -84,6 +84,47 @@ namespace HuyenLo.Gameplay.Domain.Tests
             Assert.AreEqual(selection, AudioListener.volume);
         }
 
+        [Test]
+        public void ResetUnmutesAtFullVolumeAndPreservesOtherPreferences()
+        {
+            string otherKey = key + "_unrelated";
+            try
+            {
+                PlayerPrefs.SetString(otherKey, "keep");
+                AudioPreferences.SetMasterVolume(.4f);
+                AudioPreferences.SetMuted(true);
+                AudioPreferences.ResetToDefaults();
+
+                Assert.AreEqual(1f, AudioPreferences.MasterVolume);
+                Assert.AreEqual(1f, AudioListener.volume);
+                Assert.False(AudioPreferences.IsMuted);
+                Assert.False(PlayerPrefs.HasKey(key));
+                Assert.False(PlayerPrefs.HasKey(key + "_muted"));
+                Assert.AreEqual("keep", PlayerPrefs.GetString(otherKey));
+
+                AudioListener.volume = 0f;
+                AudioPreferences.ApplySavedVolume();
+                Assert.AreEqual(1f, AudioListener.volume);
+            }
+            finally
+            {
+                PlayerPrefs.DeleteKey(otherKey);
+                PlayerPrefs.Save();
+            }
+        }
+
+        [Test]
+        public void ResetOnAFreshDeviceKeepsDefaultsWithoutCreatingSettings()
+        {
+            AudioListener.volume = .25f;
+            AudioPreferences.ResetToDefaults();
+            AudioPreferences.ResetToDefaults();
+            Assert.AreEqual(1f, AudioListener.volume);
+            Assert.False(AudioPreferences.IsMuted);
+            Assert.False(PlayerPrefs.HasKey(key));
+            Assert.False(PlayerPrefs.HasKey(key + "_muted"));
+        }
+
         [TestCase(-.2f, 0f)]
         [TestCase(1.2f, 1f)]
         public void OutOfRangeSettingsCannotReachTheListener(float saved, float expected)

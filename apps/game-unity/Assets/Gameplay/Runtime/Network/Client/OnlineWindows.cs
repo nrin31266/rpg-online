@@ -473,6 +473,11 @@ namespace HuyenLo.Probes.Network
                     {
                         AudioPreferences.SetMuted(!AudioPreferences.IsMuted);
                         Render();
+                    }),
+                    ("Mặc định", () =>
+                    {
+                        AudioPreferences.ResetToDefaults();
+                        Render();
                     }));
                 ToggleOption("Bản đồ nhỏ", -170, -76, !options.hideMap, on =>
                 {

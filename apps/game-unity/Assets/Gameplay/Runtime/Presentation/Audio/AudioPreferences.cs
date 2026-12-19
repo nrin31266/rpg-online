@@ -55,6 +55,14 @@ namespace HuyenLo.Probes.Presentation
             ApplySavedVolume();
         }
 
+        public static void ResetToDefaults()
+        {
+            PlayerPrefs.DeleteKey(PrefsKey);
+            PlayerPrefs.DeleteKey(MuteKey);
+            PlayerPrefs.Save();
+            ApplySavedVolume();
+        }
+
 #if !UNITY_SERVER
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
 #endif
