@@ -49,11 +49,11 @@ Ca PlayMode `OnlineStartMenuTests.RegisterCreateSelectAndRequestTicketWithoutAss
 
 ### Kiểm tra ghi nhớ âm lượng
 
-Âm lượng là cài đặt trên máy đang chơi, dùng chung cho Offline và Online. Máy chưa lưu lựa chọn dùng 100%; giao diện có Tắt, 40%, 70% và 100%. Cách lưu và áp dụng được mô tả tại [UI contract](../02-technical/gameplay-runtime.md#ui-contract).
+Âm lượng là cài đặt trên máy đang chơi, dùng chung cho Offline và Online. Máy chưa lưu lựa chọn dùng 100%; giao diện có 0%, 40%, 70%, 100% và nút tắt/bật tiếng giữ nguyên mức đã chọn. Cách lưu và áp dụng được mô tả tại [UI contract](../02-technical/gameplay-runtime.md#ui-contract).
 
 1. Mở `CombatArena`, bấm Play, chọn Offline và vào game. Nhấn **O**, chọn **40%**. Đóng rồi mở lại Cài đặt: nút 40% phải được chọn.
 2. Dừng Play rồi chạy lại, hoặc thoát hẳn bản game rồi mở lại. Vào Cài đặt: vẫn 40%, âm thanh giữ cùng mức.
-3. Chọn **Tắt**, thoát rồi mở lại: vẫn tắt tiếng. Chọn 70% hoặc 100% để kiểm tra bật lại âm thanh.
+3. Khi đang ở 40%, bật **Tắt tiếng (giữ mức âm lượng)** trong Offline, hoặc bấm **Tắt tiếng** trong Online. Đóng/mở Cài đặt và thoát/mở lại game: vẫn im tiếng, mức 40% vẫn được giữ. Tắt tùy chọn này hoặc bấm **Bật tiếng**: trở về 40%. Chọn trực tiếp 70% cũng phải bật tiếng ở mức 70%. Chọn **0%**, tắt rồi bật tiếng: vẫn 0% theo lựa chọn của người chơi.
 4. Với máy chủ thử đang hoạt động, vào Online trên cùng máy: mức âm lượng phải theo lựa chọn Offline. Đổi sang 70%, đăng xuất rồi vào lại hoặc quay về Offline: vẫn 70%, không trở về mức lúc mới vào Online.
 5. Đổi bản đồ, dùng bình hoặc chơi âm kỹ năng để nghe kiểm tra âm lượng không giảm thêm khi đổi chế độ. Không dùng kết quả này làm bằng chứng chiến đấu/lưu tiến trình Online đã đạt.
 

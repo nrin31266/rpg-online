@@ -366,10 +366,15 @@ namespace HuyenLo.Probes.UI
                         ("100%", Mathf.Approximately(currentScale, 1.00f), () => SetScale(1.00f)),
                         ("115%", Mathf.Approximately(currentScale, 1.15f), () => SetScale(1.15f)));
                     AddOptionPillsRow(theme, "Âm lượng",
-                        ("Tắt", masterVolume <= 0.05f, () => SetMasterVolume(0f)),
+                        ("0%", masterVolume <= 0.05f, () => SetMasterVolume(0f)),
                         ("40%", Mathf.Abs(masterVolume - 0.4f) < 0.08f, () => SetMasterVolume(0.4f)),
                         ("70%", Mathf.Abs(masterVolume - 0.7f) < 0.08f, () => SetMasterVolume(0.7f)),
                         ("100%", masterVolume >= 0.95f, () => SetMasterVolume(1.0f)));
+                    AddToggleRow(theme, "ToggleAudioMute", "Tắt tiếng (giữ mức âm lượng)", AudioPreferences.IsMuted, () =>
+                    {
+                        AudioPreferences.SetMuted(!AudioPreferences.IsMuted);
+                        RebuildContent();
+                    });
 
                     AddSectionHeader(theme, "Chiến đấu & Hiển thị");
                     AddToggleRow(theme, "ToggleKeepPack", "Giữ mục tiêu khi đánh bầy", keepInPack, () =>

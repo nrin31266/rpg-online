@@ -25,6 +25,7 @@ namespace HuyenLo.Probes.Presentation
         {
             if (testKey == null) return;
             PlayerPrefs.DeleteKey(testKey);
+            PlayerPrefs.DeleteKey(MuteKey);
             PlayerPrefs.Save();
             testKey = null;
         }
@@ -32,15 +33,26 @@ namespace HuyenLo.Probes.Presentation
         private const string PrefsKey = MasterVolumeKey;
 #endif
 
+        private static string MuteKey => PrefsKey + "_muted";
+
         public static float MasterVolume => Normalize(PlayerPrefs.GetFloat(PrefsKey, DefaultMasterVolume));
+        public static bool IsMuted => PlayerPrefs.GetInt(MuteKey, 0) != 0;
 
         public static void SetMasterVolume(float value)
         {
             float volume = Normalize(value);
             PlayerPrefs.SetFloat(PrefsKey, volume);
+            PlayerPrefs.SetInt(MuteKey, 0);
             // Settings use discrete buttons, so persist only on an explicit change.
             PlayerPrefs.Save();
-            AudioListener.volume = volume;
+            ApplySavedVolume();
+        }
+
+        public static void SetMuted(bool muted)
+        {
+            PlayerPrefs.SetInt(MuteKey, muted ? 1 : 0);
+            PlayerPrefs.Save();
+            ApplySavedVolume();
         }
 
 #if !UNITY_SERVER
@@ -49,7 +61,7 @@ namespace HuyenLo.Probes.Presentation
         public static void ApplySavedVolume()
         {
 #if !UNITY_SERVER
-            AudioListener.volume = MasterVolume;
+            AudioListener.volume = IsMuted ? 0f : MasterVolume;
 #endif
         }
 

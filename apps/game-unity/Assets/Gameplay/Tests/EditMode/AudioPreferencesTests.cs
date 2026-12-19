@@ -30,7 +30,42 @@ namespace HuyenLo.Gameplay.Domain.Tests
             AudioPreferences.ApplySavedVolume();
             Assert.AreEqual(1f, AudioPreferences.MasterVolume);
             Assert.AreEqual(1f, AudioListener.volume);
+            Assert.False(AudioPreferences.IsMuted);
             Assert.False(PlayerPrefs.HasKey(key));
+            Assert.False(PlayerPrefs.HasKey(key + "_muted"));
+        }
+
+        [TestCase(0f)]
+        [TestCase(.4f)]
+        [TestCase(.7f)]
+        public void MuteSurvivesListenerRecreationAndUnmuteRestoresTheChosenLevel(float selection)
+        {
+            AudioPreferences.SetMasterVolume(selection);
+            AudioPreferences.SetMuted(true);
+            Assert.True(AudioPreferences.IsMuted);
+            Assert.AreEqual(selection, AudioPreferences.MasterVolume);
+            Assert.AreEqual(0f, AudioListener.volume);
+
+            AudioListener.volume = 1f;
+            AudioPreferences.ApplySavedVolume();
+            Assert.AreEqual(0f, AudioListener.volume);
+            Assert.AreEqual(1, PlayerPrefs.GetInt(key + "_muted"));
+
+            AudioPreferences.SetMuted(false);
+            Assert.False(AudioPreferences.IsMuted);
+            Assert.AreEqual(selection, AudioListener.volume);
+        }
+
+        [Test]
+        public void ChoosingAVolumeExplicitlyUnmutes()
+        {
+            AudioPreferences.SetMuted(true);
+            AudioPreferences.SetMasterVolume(.7f);
+            Assert.False(AudioPreferences.IsMuted);
+            Assert.AreEqual(.7f, AudioListener.volume);
+            AudioListener.volume = 0f;
+            AudioPreferences.ApplySavedVolume();
+            Assert.AreEqual(.7f, AudioListener.volume);
         }
 
         [TestCase(0f)]

@@ -48,6 +48,33 @@ namespace HuyenLo.ProbeTests
         }
 
         [UnityTest]
+        public IEnumerator MuteSurvivesClosingSettingsAndCreatingOnlineAudioWithoutLosingVolume()
+        {
+            var router = Object.FindAnyObjectByType<ArenaUiRouter>();
+            var bank = Object.FindAnyObjectByType<ArenaAudioPresenter>();
+            router.OpenUtility(UtilityPopoverKind.Settings);
+            yield return null;
+            router.GetComponentsInChildren<Button>().Single(button => button.name == "ToggleAudioMute").onClick.Invoke();
+            yield return null;
+            Assert.True(AudioPreferences.IsMuted);
+            Assert.AreEqual(.4f, AudioPreferences.MasterVolume);
+            Assert.AreEqual(0f, AudioListener.volume);
+
+            router.CloseAllModals();
+            yield return null;
+            onlineHost = new GameObject("MutedOnlineAudioTest");
+            onlineHost.AddComponent<ArenaAudioPresenter>().UseOnlineBank(bank);
+            Assert.AreEqual(0f, AudioListener.volume);
+
+            router.OpenUtility(UtilityPopoverKind.Settings);
+            yield return null;
+            router.GetComponentsInChildren<Button>().Single(button => button.name == "ToggleAudioMute").onClick.Invoke();
+            yield return null;
+            Assert.False(AudioPreferences.IsMuted);
+            Assert.AreEqual(.4f, AudioListener.volume);
+        }
+
+        [UnityTest]
         public IEnumerator SelectionSurvivesSettingsRecreationAndOnlineAudioCreation()
         {
             var router = Object.FindAnyObjectByType<ArenaUiRouter>();
