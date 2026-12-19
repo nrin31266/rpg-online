@@ -23,7 +23,7 @@ namespace HuyenLo.Probes.UI
             public int points, skill, learned;
             public long gold;
             public System.Action back, sort;
-            public System.Action<int> allocate, choose;
+            public System.Action<int> allocate, allocateMany, choose;
             public System.Action<long> use, split, discard;
         }
 
@@ -328,6 +328,7 @@ namespace HuyenLo.Probes.UI
                 add1Le.flexibleWidth = 0f;
                 var amount = ArenaUiStyle.CreateButton("AddAmount", row, theme, "Cộng nhiều", 84, 30, 11.5f, () =>
                 {
+                    if (online != null) { online.allocateMany?.Invoke(idx); return; }
                     router.OpenEntryPrompt($"Cộng {attrLabels[idx]} · Còn {router.Economy.UnspentAttributePoints} điểm", "", true, "Đồng ý [Enter]", value =>
                     {
                         int points = int.TryParse(value, out int parsed) ? parsed : 0;
@@ -633,7 +634,7 @@ namespace HuyenLo.Probes.UI
                     attrRowTexts[i].text = $"{names[i]}: {vals[i]}";
                     attrAdd1Btns[i].interactable = points >= 1;
                     // Dedicated accepts exactly one point per request.
-                    attrAmountButtons[i].gameObject.SetActive(online == null);
+                    attrAmountButtons[i].gameObject.SetActive(online == null || online.allocateMany != null);
                     attrAmountButtons[i].interactable = points >= 1;
                 }
                 int strPts = attributes.str;

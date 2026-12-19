@@ -34,7 +34,7 @@ namespace HuyenLo.Probes.Network
             else if (q == null)
             {
                 view.npc = Npc(def.giverNpcId, core.classId);
-                view.objective = view.state == 0 ? $"Đạt cấp {def.requiredLevel} để nhận nhiệm vụ" : "Đến gặp người giao nhiệm vụ";
+                view.objective = view.state == 0 ? $"Cần cấp {def.requiredLevel} · {TrainingGround(core.level)}" : "Đến gặp người giao nhiệm vụ";
             }
             else if (q.state == QuestState.ReadyToTurnIn)
             {
@@ -49,6 +49,13 @@ namespace HuyenLo.Probes.Network
             }
             NetworkManager.ServerManager.Broadcast(p.connection, view);
         }
+
+        static string TrainingGround(int level) => level switch {
+            < 5 => "Luyện tại Sương Hoa Nguyên",
+            < 9 => "Luyện tại Trúc Ảnh Lâm",
+            < 13 => "Luyện tại Bạch Vân Nhai",
+            _ => "Luyện tại Xích Nham Cốc"
+        };
 
         static string MapName(string id) => id switch {
             ArenaMockZoneManager.ThanhTrucVienZoneId => "Thanh Trúc Viện",

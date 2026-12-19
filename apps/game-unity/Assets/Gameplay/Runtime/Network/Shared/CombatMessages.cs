@@ -75,7 +75,10 @@ namespace HuyenLo.Probes.Network
 
     public struct DamagePopupRpc : IBroadcast
     {
+        // Mob slots carry the spawn life. A duel has no mob (slot -1), so that
+        // payload carries the landed skill + 1. Zero remains compatible with older senders.
         public int epoch, slot, life, amount;
+        public int DuelImpactSkill => slot == -1 && player != 0 && amount > 0 && life is >= 1 and <= 7 ? life - 1 : -1;
         public uint player;
         public Vector2 position;
         public bool critical, fromOwner;

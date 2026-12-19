@@ -152,7 +152,7 @@ namespace HuyenLo.Probes.Network
             var machine = Journal(p);
             var def = QuestCatalog.Get(msg.questId ?? "");
             if (def == null || msg.action != QuestOp.Accept && q?.id != msg.questId &&
-                msg.action is not (QuestOp.Allocate or QuestOp.Learn))
+                msg.action is not (QuestOp.Allocate or QuestOp.AllocateMany or QuestOp.DevLevel or QuestOp.DevGold or QuestOp.Learn))
             { SendInventory(p, "Nhiệm vụ đã thay đổi"); return; }
 
             string Apply()
@@ -239,13 +239,19 @@ namespace HuyenLo.Probes.Network
                         change.skillIds = change.skillIds.Append(skill).ToArray();
                         return null;
                     case QuestOp.Allocate:
-                        if (stats.UnspentPoints <= 0 || msg.choice is < 0 or > 3) return "Không đủ điểm";
-                        stats.UnspentPoints--;
-                        if (msg.choice == 0) stats.Str++;
-                        if (msg.choice == 1) stats.Vit++;
-                        if (msg.choice == 2) stats.Int++;
-                        if (msg.choice == 3) stats.Agi++;
+                    case QuestOp.AllocateMany:
+                        // AllocateMany uses the item payload for the count. Validate before narrowing.
+                        if (!TrySpendPoints(ref stats, msg.choice, msg.action == QuestOp.Allocate ? 1 : msg.item))
+                            return "Điểm thuộc tính không hợp lệ";
                         SetStats(change, stats);
+                        return null;
+                    case QuestOp.DevLevel:
+                        if (!TryAdvanceOneLevel(ref stats)) return "Đã đạt cấp tối đa";
+                        SetStats(change, stats);
+                        return null;
+                    case QuestOp.DevGold:
+                        if (change.gold > long.MaxValue - 10000) return "Đã đạt giới hạn vàng";
+                        change.gold += 10000;
                         return null;
                     case QuestOp.TurnIn:
                         if (!Near(p, Npc(def.turnInNpcId, change.classId))) return "Hãy đến gần người nhận nhiệm vụ";
@@ -281,7 +287,12 @@ namespace HuyenLo.Probes.Network
             if (error != null) { SendInventory(p, error); return; }
             change.items = d.Snapshot();
             CheckEquipment(q, change);
-            CommitProgress(p, change, q, msg.action == QuestOp.TurnIn ? "Đã trả nhiệm vụ" : "Đã cập nhật");
+            CommitProgress(p, change, q, msg.action switch {
+                QuestOp.TurnIn => "Đã trả nhiệm vụ",
+                QuestOp.DevGold => "DEV · +10.000 vàng",
+                QuestOp.DevLevel => $"DEV · Đã lên cấp {stats.Level}",
+                _ => "Đã cập nhật"
+            });
         }
 
         static bool ClassKit(int cls, EconomyDraft d, QuestRewardDefinition r) => cls is 1 or 2 &&

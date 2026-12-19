@@ -36,15 +36,6 @@ namespace HuyenLo.Probes.Network
     {
         sealed partial class EconomyHud
         {
-            const int Columns = 6, PageSize = Columns * 6;
-            readonly ItemSlotView[] cells = new ItemSlotView[PageSize];
-            readonly Button[] bagTabs = new Button[4];
-            RectTransform bagPanel, details;
-            PlayerProfileCardView profileCard;
-            Button previous, next, sort, rest;
-            TMP_Text bagTitle, paging;
-            static readonly string[] Tabs = { "Túi", "Kho", "Trang bị", "Cửa hàng" };
-            static readonly string[] Shops = { "", "Yên Thảo", "Bách Luyện", "Mộc An" };
             readonly RectTransform canvas, overlay;
             readonly ArenaToastFeed notices;
             readonly TMP_Text[] quick = new TMP_Text[3];
@@ -69,12 +60,7 @@ namespace HuyenLo.Probes.Network
             long lastUtc;
             readonly List<(int npc, Vector2 point, RectTransform root)> shops = new();
             RectTransform frame;
-            int tab, page, quantity = 1, shop, lastSecond = -1;
-            int? selectIndex;
-            InventoryEntry? inspected;
-            uint sortRequest;
-            long source;
-            string confirmation;
+            int shop, lastSecond = -1;
             internal int ClassId => owner.playerClass;
             internal bool Open => overlay.gameObject.activeSelf;
 
@@ -133,99 +119,22 @@ namespace HuyenLo.Probes.Network
             internal void LevelUp(int level) =>
                 notices.ShowToast(true, $"Đã lên cấp {level}!", ToastCategory.Progression);
 
-            int Nearby()
-            {
-                foreach (var s in shops)
-                    if (s.npc is >= 1 and <= 3 && (bridge.prediction.Position - s.point).sqrMagnitude <= 4) return s.npc;
-                return 0;
-            }
-
-            void ToggleBag()
-            {
-                if (Open) { CloseWindow(); return; }
-                ToggleWindow(BambooProbeInput.Shortcut.Gear);
-                if (Open && shop > 0) SelectTab(3);
-            }
-
-            void SelectTab(int value)
-            {
-                if (value == 3) { OpenMerchant(shop); return; }
-                tab = value;
-                page = 0;
-                selectIndex = 0;
-                sortRequest = 0;
-                source = 0;
-                ResetSelection();
-                FocusServiceCell();
-            }
-
-            void ResetSelection()
-            {
-                quantity = 1;
-                confirmation = null;
-                Render();
-            }
+            void ToggleBag() => ToggleWindow(BambooProbeInput.Shortcut.Gear);
 
             void Render()
             {
                 if (inventory) { RefreshInventory(); return; }
                 if (dialogue) return;
-                if (bagPanel) bagPanel.gameObject.SetActive(window == BambooProbeInput.Shortcut.Gear);
                 if (frame)
                 {
                     frame.gameObject.SetActive(false);
                     UnityEngine.Object.Destroy(frame.gameObject);
                 }
-                if (window == BambooProbeInput.Shortcut.Gear) { RenderBag(); return; }
                 frame = CreateSlicedImage("Window", overlay, Zone.theme.panel).rectTransform;
                 frame.sizeDelta = new Vector2(760, 454);
                 bridge.hud.FitPanel(frame);
                 if (journal) { RenderJournal(); return; }
                 RenderWindow();
-            }
-
-            void BuildBag()
-            {
-                bagPanel = CreateSlicedImage("Bag", overlay, Zone.theme.panel).rectTransform;
-                bagPanel.sizeDelta = new Vector2(920, 458);
-                var host = CreateRect("Character", bagPanel);
-                host.sizeDelta = new Vector2(284, 422);
-                host.anchoredPosition = new Vector2(-324, 0);
-                host.localScale = Vector3.one * .84f;
-                profileCard = PlayerProfileCardView.Build(host, Zone.theme, slot =>
-                {
-                    var equipped = Items.Where(i => i.location == 2).OrderBy(i => i.slot).ToArray();
-                    int index = Array.FindIndex(equipped, i => i.slot == (int)slot);
-                    if (index < 0) return;
-                    tab = 2;
-                    selectIndex = index;
-                    page = 0;
-                    source = 0;
-                    ResetSelection();
-                });
-                bagTitle = Label(bagPanel, "", 75, 193, 544, 34, 19, TextGold);
-                Btn(bagPanel, "Đóng", 392, 191, 84, ToggleBag);
-                for (int i = 0; i < Tabs.Length; i++)
-                {
-                    int t = i;
-                    bagTabs[i] = Btn(bagPanel, Tabs[i], -136 + 124 * i, 147, 118, () => SelectTab(t));
-                }
-                rest = Btn(bagPanel, "Nghỉ ngơi", 370, 147, 128, () => Trade(EconomyOp.Rest));
-                sort = Btn(bagPanel, "Xếp túi", 370, 147, 128, () => {
-                    confirmation = null;
-                    Trade(EconomyOp.Sort);
-                    sortRequest = requested;
-                });
-                for (int i = 0; i < cells.Length; i++)
-                {
-                    int slot = i;
-                    var cell = cells[i] = ItemSlotView.Create("Cell" + i, bagPanel, Zone.theme, 42, 34);
-                    ((RectTransform)cell.transform).anchoredPosition = new Vector2(-172 + 44 * (i % Columns), 96 - 44 * (i / Columns));
-                    cell.button.onClick.AddListener(() => { selectIndex = page * PageSize + slot; ResetSelection(); });
-                }
-                previous = Btn(bagPanel, "<", -163, -166, 60, () => { selectIndex = (page - 1) * PageSize; ResetSelection(); });
-                next = Btn(bagPanel, ">", 39, -166, 60, () => { selectIndex = (page + 1) * PageSize; ResetSelection(); });
-                paging = Label(bagPanel, "", -62, -166, 140, 38, 14, TextLight);
             }
 
             PlayerProfileSnapshot CurrentProfile()
@@ -247,150 +156,6 @@ namespace HuyenLo.Probes.Network
                     return null;
                 };
                 return profile;
-            }
-
-            void RenderBag()
-            {
-                if (!bagPanel) BuildBag();
-                bagPanel.gameObject.SetActive(true);
-                // Keep all six inventory columns on screen at the largest scale.
-                bridge.hud.FitPanel(bagPanel);
-                bagPanel.SetAsLastSibling();
-                bagTitle.text = (shop == 0 ? "Hành trang" : Shops[shop]) + "     ·     " + state.gold + " Vàng" +
-                    (state.pending ? "    Đang lưu…" : "");
-                for (int i = 0; i < bagTabs.Length; i++)
-                    bagTabs[i].interactable = i != tab && (i != 3 || shop != 0);
-                rest.gameObject.SetActive(tab == 1 && shop == (int)NpcId.MocAn);
-                rest.interactable = !state.pending;
-                sort.gameObject.SetActive(tab == 0);
-                sort.interactable = !state.pending;
-                var rows = Items.Where(i => i.location == tab).OrderBy(i => i.slot).ToArray();
-                int pages = Math.Max(1, (rows.Length + PageSize - 1) / PageSize);
-                bool sorted = sortRequest != 0 && state.request == sortRequest && !state.pending;
-                if (sorted || state.request > sortRequest) sortRequest = 0;
-                int selected = selectIndex ?? -1;
-                if (!selectIndex.HasValue && inspected is InventoryEntry key)
-                    selected = InventorySelection.Find(rows, key,
-                        sorted && tab == 0 && Zone.catalog.Get(key.templateId)?.stackable == true);
-                selectIndex = null;
-                if (selected >= rows.Length) selected = -1;
-                inspected = selected >= 0 ? rows[selected] : null;
-                if (selected < 0 || sorted) { quantity = 1; confirmation = null; }
-                if (source != 0 && !rows.Any(i => i.id == source)) { source = 0; confirmation = null; }
-                page = selected >= 0 ? selected / PageSize : Mathf.Clamp(page, 0, pages - 1);
-                int start = page * PageSize;
-                for (int n = 0; n < cells.Length; n++)
-                {
-                    var cell = cells[n];
-                    int index = start + n;
-                    cell.button.interactable = index < rows.Length;
-                    if (index >= rows.Length) { cell.BindEmpty(); continue; }
-                    var entry = rows[index];
-                    var def = Zone.catalog.Get(entry.templateId);
-                    cell.BindInstance(Zone.theme, entry.Instance(), def, index == selected);
-                }
-                previous.interactable = page > 0;
-                next.interactable = page + 1 < pages;
-                paging.text = $"{page+1} / {pages}    ·    {rows.Length} ô";
-                profileCard.Bind(CurrentProfile(), Zone.theme, Zone.catalog, Zone.avatar,
-                    tab == 2 && selected >= 0 ? (EquipmentSlot)rows[selected].slot : null, Time.unscaledTime);
-                var focus = UnityEngine.EventSystems.EventSystem.current?.currentSelectedGameObject;
-                int restore = details && focus && focus.transform.parent == details ? focus.transform.GetSiblingIndex() : -1;
-                if (details)
-                {
-                    details.gameObject.SetActive(false);
-                    Destroy(details.gameObject);
-                }
-                details = CreateRect("Details", bagPanel);
-                details.anchoredPosition = new Vector2(94, 0);
-                if (selected >= 0) Detail(details, rows[selected]);
-                else Label(details, rows.Length == 0 ? "Chưa có vật phẩm" : "Chọn một ô để xem chi tiết", 167, 0, 330, 40, 18, TextMuted);
-                if (restore >= 0)
-                {
-                    if (restore < details.childCount && details.GetChild(restore).TryGetComponent<Button>(out var button) &&
-                        button.IsInteractable()) button.Select();
-                    else FocusServiceCell();
-                }
-            }
-
-            void Detail(RectTransform frame, InventoryEntry item)
-            {
-                var d = Zone.catalog.Get(item.templateId);
-                if (d == null) return;
-                var rarity = (ItemRarity)item.rarity;
-                Label(frame, d.displayName + (d.IsEquipment ? $" +{item.enhancement}" : ""), 167, 102, 350, 34, 18, TextGold);
-                if (d.IsEquipment)
-                {
-                    var worn = Items.FirstOrDefault(i => i.location == 2 && i.slot == (int)d.equipSlot);
-                    EvaluatedItemStats? old = worn.id != 0 && worn.id != item.id
-                        ? EvaluateItem(Zone.catalog.Get(worn.templateId), (ItemRarity)worn.rarity, worn.enhancement) : null;
-                    var body = CreateTextScroller("Stats", frame, Zone.theme, TextLight, out var scroll);
-                    var rect = (RectTransform)scroll.transform;
-                    rect.anchoredPosition = new Vector2(167, 25);
-                    rect.sizeDelta = new Vector2(350, 116);
-                    body.alignment = TextAlignmentOptions.Top;
-                    body.text = ItemDetailsPanel.CompactEquipment(d, rarity, item.enhancement, old,
-                        tab == 2, owner.level, owner.playerClass);
-                }
-                else Label(frame, d.description, 167, 46, 344, 85, 13, TextLight);
-                int max = item.quantity;
-                quantity = Mathf.Clamp(quantity, 1, max);
-                if (max > 1)
-                {
-                    Btn(frame, "−", 65, -12, 69, () => { quantity--; confirmation = null; Render(); });
-                    Label(frame, quantity.ToString(), 167, -12, 120, 34, 16, TextGold);
-                    Btn(frame, "+", 269, -12, 69, () => { quantity++; confirmation = null; Render(); });
-                }
-                void Act(string label, EconomyOp op, int cell, bool confirm = false, long target = 0)
-                {
-                    string key = $"{state.revision}/{op}/{item.id}/{target}/{source}/{quantity}";
-                    long revision = state.revision;
-                    Btn(frame, confirm && confirmation == key ? "Xác nhận" : label,
-                        81 + 173 * (cell % 2), -60 - 42 * (cell / 2), 166, () => {
-                            if (frame != details || !Open || state.pending || revision != state.revision) return;
-                            if (confirm && confirmation != key) { confirmation = key; Render(); return; }
-                            confirmation = null;
-                            Trade(op, target == 0 ? item.id : source, quantity, target, d.id, shop);
-                            source = 0;
-                        }).interactable = !state.pending;
-                }
-                if (tab == 2) { Act("Tháo", EconomyOp.Unequip, 0); return; }
-                if (tab == 1) { Act("Rút kho", EconomyOp.Withdraw, 0); return; }
-                if (d.category == ItemCategory.SkillManual)
-                    Btn(frame, "Học bí kíp", 81, -60, 166, () => ActQuest(QuestOp.Learn, item: item.id));
-                if (d.IsEquipment) Act("Trang bị", EconomyOp.Equip, 0);
-                else if (d.category is ItemCategory.HpPotion or ItemCategory.MpPotion or ItemCategory.Food)
-                    Btn(frame, "Dùng 1", 81, -60, 166, () => Use(d.category, item.id));
-                if (item.quantity > 1) Act("Tách ô", EconomyOp.Split, 1);
-                if (item.binding == 0 && d.category is not (ItemCategory.SkillManual or ItemCategory.QuestItem))
-                    Act("Hủy cả ô", EconomyOp.Discard, 2, true);
-                if (shop == 2 && item.templateId == "mat_nam_suong" && item.binding == 2 && quest.group == 4)
-                    Act("Bán mẫu · 2 V", EconomyOp.Sell, 3, true);
-                if (shop != 0 && ShopRules.CanSell((NpcId)shop, item.Instance(), d, false, out _))
-                    Act($"Bán · {(long)ComputeSellPrice(d, rarity) * quantity} V", EconomyOp.Sell, 3, true);
-                if (shop == (int)NpcId.MocAn) Act("Gửi kho", EconomyOp.Deposit, 4);
-                if (shop != (int)NpcId.BachLuyen || !d.IsEquipment) return;
-                string hint = "";
-                if (EnhancementRules.TryGetNextStepCost(d, item.enhancement, out var step, out _))
-                {
-                    Act($"Cường hóa {step.successRatePct}%", EconomyOp.Enhance, 4, true);
-                    hint = $"{step.goldCost} Vàng · {step.stoneCost} đá";
-                }
-                if (source == 0 || source == item.id)
-                    Btn(frame, source == 0 ? "Chọn nguồn" : "Hủy chọn", 254, -144, 166,
-                        () => { source = source == 0 ? item.id : 0; ResetSelection(); });
-                if (source == item.id) hint = "Chọn trang bị đích trong túi";
-                else if (source != 0)
-                {
-                    var src = Items.FirstOrDefault(i => i.id == source);
-                    if (EnhancementRules.ValidateTransfer(src.Instance(), Zone.catalog.Get(src.templateId),
-                        item.Instance(), d, owner.level, owner.playerClass, out int gold, out int stones, out int level, out hint))
-                    {
-                        Act($"Chuyển +{level}", EconomyOp.Transfer, 5, true, item.id);
-                        hint = $"Mất món nguồn · {gold} Vàng · {stones} đá";
-                    }
-                }
-                Label(frame, hint, 167, -185, 350, 40, 14, TextGold);
             }
 
             // Only separate overlapping artwork. Server checks and approaches always use item.position.
@@ -500,8 +265,6 @@ namespace HuyenLo.Probes.Network
                 bridge.hud.RefitWindow();
                 if (bridge.sharedHud)
                     bridge.sharedHud.SetOnlineWindow(Open || bridge.hud.Inspecting || Editing || modal || showDeath);
-                bool inBag = Open && bagPanel && bagPanel.gameObject.activeSelf;
-                if (inBag) profileCard.TickPreview(now);
                 notices.UpdateToast();
                 int elapsed = (int)(now - snapshotTime);
                 if (elapsed != lastSecond)

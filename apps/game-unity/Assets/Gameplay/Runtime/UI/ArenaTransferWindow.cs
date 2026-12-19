@@ -9,6 +9,10 @@ namespace HuyenLo.Probes.UI
     public sealed class ArenaTransferWindow : MonoBehaviour
     {
         [SerializeField] private ArenaUiRouter router;
+        public OnlineServices Online { get; set; }
+        private ArenaUiTheme Theme => Online?.theme ?? router.Theme;
+        private string BackLabel => Online != null ? "Đóng [2]" : router.BackCommandLabel;
+        private void Back() { if (Online != null) Online.back(); else router.Back(); }
         private bool built;
         private TMP_Text backLabel;
 
@@ -33,7 +37,7 @@ namespace HuyenLo.Probes.UI
         public void Open()
         {
             EnsureBuilt();
-            backLabel.text = router.BackCommandLabel;
+            backLabel.text = BackLabel;
             Refresh();
         }
 
@@ -42,7 +46,7 @@ namespace HuyenLo.Probes.UI
             if (built) return;
             built = true;
             if (router == null) router = GetComponentInParent<ArenaUiRouter>();
-            var theme = router.Theme;
+            var theme = Theme;
 
             var bg = ArenaUiStyle.CreateSlicedImage("TransferFrame", transform, theme.panel, 1.0f);
             bg.rectTransform.sizeDelta = new Vector2(760, 500);
@@ -68,7 +72,7 @@ namespace HuyenLo.Probes.UI
             topHlg.childForceExpandWidth = false;
             topHlg.childForceExpandHeight = false;
 
-            var backEnhanceBtn = ArenaUiStyle.CreateButton("BackEnhance", topBar, theme, "Cường hóa", 124, 28, 13f, () => router.OpenEnhance());
+            var backEnhanceBtn = ArenaUiStyle.CreateButton("BackEnhance", topBar, theme, "Cường hóa", 124, 28, 13f, () => { if (Online != null) Online.openEnhance(); else router.OpenEnhance(); });
             var beLe = backEnhanceBtn.gameObject.AddComponent<LayoutElement>();
             beLe.minWidth = beLe.preferredWidth = 124f;
             beLe.minHeight = beLe.preferredHeight = 28f;
@@ -233,48 +237,50 @@ namespace HuyenLo.Probes.UI
 
             var commands = ArenaUiStyle.CreateWindowCommands(bg.rectTransform);
             confirmBtn = ArenaUiStyle.CreateWindowCommand("ConfirmTransfer", commands, theme, "Chuyển cấp [1]", 168f, false, OnConfirm);
-            var backButton = ArenaUiStyle.CreateWindowCommand("CloseWindow", commands, theme, router.BackCommandLabel, 122f, true, router.Back);
+            var backButton = ArenaUiStyle.CreateWindowCommand("CloseWindow", commands, theme, BackLabel, 122f, true, Back);
             backLabel = backButton.GetComponentInChildren<TMP_Text>();
         }
 
         public void Refresh()
         {
             if (!built) return;
-            var econ = router.Economy;
-            var combat = router.Combat;
-            if (econ == null || econ.Catalog == null) return;
+            var bag = Online?.bag ?? router?.Economy?.Bag;
+            var catalog = Online?.catalog ?? router?.Economy?.Catalog;
+            if (bag == null || catalog == null) return;
+            var combat = router?.Combat;
+            long gold = Online?.gold ?? router.Economy.Gold;
 
-            int stones = econ.Bag.CountTemplate(EnhancementRules.EnhanceStoneTemplateId);
-            var stoneDef = econ.Catalog.Get(EnhancementRules.EnhanceStoneTemplateId);
+            int stones = bag.CountTemplate(EnhancementRules.EnhanceStoneTemplateId);
+            var stoneDef = catalog.Get(EnhancementRules.EnhanceStoneTemplateId);
             var stoneSprite = stoneDef != null ? stoneDef.icon : null;
             if (topStoneIcon != null) { topStoneIcon.sprite = stoneSprite; topStoneIcon.enabled = stoneSprite != null; }
             if (costStoneIcon != null) costStoneIcon.sprite = stoneSprite;
-            goldText.text = $"{econ.Gold:N0}";
+            goldText.text = $"{gold:N0}";
             stoneCountText.text = stones.ToString();
 
             gearItems.Clear();
-            for (int i = 0; i < econ.Bag.Capacity; i++)
+            for (int i = 0; i < bag.Capacity; i++)
             {
-                var inst = econ.Bag.GetSlot(i);
+                var inst = bag.GetSlot(i);
                 if (inst == null) continue;
-                var def = econ.Catalog.Get(inst.templateId);
+                var def = catalog.Get(inst.templateId);
                 if (def != null && def.IsEquipment) gearItems.Add(inst);
             }
 
-            var srcInst = sourceInstanceId > 0 ? econ.Bag.FindByInstanceId(sourceInstanceId) : null;
-            var dstInst = targetInstanceId > 0 ? econ.Bag.FindByInstanceId(targetInstanceId) : null;
-            if (srcInst == null) sourceInstanceId = 0;
+            var srcInst = sourceInstanceId > 0 ? bag.FindByInstanceId(sourceInstanceId) : null;
+            var dstInst = targetInstanceId > 0 ? bag.FindByInstanceId(targetInstanceId) : null;
+            if (srcInst == null) { sourceInstanceId = targetInstanceId = 0; dstInst = null; }
             if (dstInst == null) targetInstanceId = 0;
 
-            var srcDef = srcInst != null ? econ.Catalog.Get(srcInst.templateId) : null;
-            var dstDef = dstInst != null ? econ.Catalog.Get(dstInst.templateId) : null;
+            var srcDef = srcInst != null ? catalog.Get(srcInst.templateId) : null;
+            var dstDef = dstInst != null ? catalog.Get(dstInst.templateId) : null;
 
             bool awaitSource = srcInst == null;
             bool awaitTarget = srcInst != null && dstInst == null;
-            if (srcInst != null) sourcePreviewSlot.BindInstance(router.Theme, srcInst, srcDef, false);
+            if (srcInst != null) sourcePreviewSlot.BindInstance(Theme, srcInst, srcDef, false);
             else sourcePreviewSlot.BindEmpty(awaitSource);
 
-            if (dstInst != null) targetPreviewSlot.BindInstance(router.Theme, dstInst, dstDef, false);
+            if (dstInst != null) targetPreviewSlot.BindInstance(Theme, dstInst, dstDef, false);
             else targetPreviewSlot.BindEmpty(awaitTarget);
 
             for (int i = 0; i < gearSlots.Count; i++)
@@ -284,9 +290,9 @@ namespace HuyenLo.Probes.UI
                 {
                     slot.gameObject.SetActive(true);
                     var inst = gearItems[i];
-                    var def = econ.Catalog.Get(inst.templateId);
+                    var def = catalog.Get(inst.templateId);
                     bool sel = inst.instanceId == sourceInstanceId || inst.instanceId == targetInstanceId;
-                    slot.BindInstance(router.Theme, inst, def, sel, unavailable: !(def != null && def.canTransfer));
+                    slot.BindInstance(Theme, inst, def, sel, unavailable: !(def != null && def.canTransfer));
                 }
                 else
                 {
@@ -295,8 +301,8 @@ namespace HuyenLo.Probes.UI
                 }
             }
 
-            int lv = combat != null ? combat.PlayerLevel : 1;
-            int cls = combat != null ? combat.PlayerClass : 0;
+            int lv = Online?.level ?? (combat != null ? combat.PlayerLevel : 1);
+            int cls = Online?.playerClass ?? (combat != null ? combat.PlayerClass : 0);
 
             if (srcInst != null && dstInst != null)
             {
@@ -333,9 +339,9 @@ namespace HuyenLo.Probes.UI
                     lines.Add($"<color=#b8b0a6>Nguồn tiêu hủy: {srcDef.displayName} (+{srcInst.enhanceLevel})</color>");
                     summaryText.text = string.Join("\n", lines);
 
-                    costGoldIcon.enabled = router.Theme.goldIcon != null;
+                    costGoldIcon.enabled = Theme.goldIcon != null;
                     costStoneIcon.enabled = stoneCost > 0 && stoneSprite != null;
-                    string gCol = econ.Gold >= goldCost ? "#FFE07A" : "#FF7366";
+                    string gCol = gold >= goldCost ? "#FFE07A" : "#FF7366";
                     string sCol = stones >= stoneCost ? "#E6F0C2" : "#FF7366";
                     costGoldText.text = $"<color={gCol}>{goldCost:N0}</color>";
                     costStoneText.text = stoneCost > 0 ? $"<color={sCol}>{stones}/{stoneCost}</color>" : "";
@@ -360,7 +366,7 @@ namespace HuyenLo.Probes.UI
                 costGoldText.text = "";
                 costStoneText.text = "";
                 var show = srcInst ?? dstInst;
-                var showDef = show != null ? econ.Catalog.Get(show.templateId) : null;
+                var showDef = show != null ? catalog.Get(show.templateId) : null;
                 string head = show != null
                     ? $"<b><color=#ffe3a2>Đã chọn: {showDef.displayName} (+{show.enhanceLevel})</color></b>\n" +
                       (srcInst == null ? "Hãy chọn món Nguồn (tiêu hủy) từ lưới bên trái." : "Hãy chọn món Đích (nhận cấp) từ lưới bên trái.")
@@ -401,6 +407,11 @@ namespace HuyenLo.Probes.UI
 
         private void OnConfirm()
         {
+            if (Online != null)
+            {
+                if (confirmBtn.interactable) Online.transfer(sourceInstanceId, targetInstanceId);
+                return;
+            }
             var res = router.Economy.TryTransferEnhancement(sourceInstanceId, targetInstanceId);
             router.ShowToast(res);
             if (res.ok)

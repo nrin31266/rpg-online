@@ -218,10 +218,12 @@ namespace HuyenLo.Probes.Network
                 label.root.anchoredPosition = pixel;
                 if (label.hit) label.hit.anchoredPosition = original - pixel + Vector2.down * 38;
                 bool selected = focused == pair.Key;
-                label.bar.gameObject.SetActive(selected);
-                if (!selected) continue;
+                bool rival = peer != null && zone.id == Simulation.ArenaMockZoneManager.LuanVoDaiZoneId;
+                label.bar.gameObject.SetActive(selected || rival);
+                if (!selected && !rival) continue;
                 label.fill.rectTransform.localScale = new Vector3(Mathf.Clamp01((float)peer.Hp /
                     Mathf.Max(1, peer.player.maxHp)), 1, 1);
+                if (!selected) continue;
                 var button = (RectTransform)menu.transform;
                 button.anchoredPosition = new Vector2(Mathf.Clamp(pixel.x, 90, size.x - 90),
                     Mathf.Clamp(pixel.y + 36, 20, size.y - 20)) - size * .5f;

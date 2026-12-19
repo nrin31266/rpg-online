@@ -168,11 +168,20 @@ namespace HuyenLo.Probes
             return combat.SkillTargetBlock(index, combat.SelectedSkill).Length == 0;
         }
 
+        // Rarity changes priority only inside the selected species.
+        public static bool HuntEligible(bool speciesMatches, bool rare, bool huntRare) =>
+            speciesMatches && (!rare || huntRare);
+
+        // Approach from the current side when there is room on the target's lane.
+        public static int HuntFacing(float playerX, float x, Vector2 lane, float gap)
+        {
+            if (x - lane.x < gap) return -1;
+            return playerX > x && lane.y - x >= gap ? -1 : 1;
+        }
+
         private int FindLinhBienMob()
         {
             if (combat == null || combat.Mobs == null) return -1;
-            int speciesBest = -1;
-            float speciesDist = float.PositiveInfinity;
             int anyBest = -1;
             float anyDist = float.PositiveInfinity;
             for (int i = 0; i < combat.Mobs.Length; i++)
@@ -183,18 +192,14 @@ namespace HuyenLo.Probes
                 var def = m.view.Definition;
                 if (def == null || def.boss || def.dummy) continue;
                 float dist = (m.position - motor.Position).sqrMagnitude;
-                if (HuntSpecies != null && def.id == HuntSpecies && dist < speciesDist)
-                {
-                    speciesDist = dist;
-                    speciesBest = i;
-                }
+                if (!HuntEligible(HuntSpecies == null || def.id == HuntSpecies, m.IsLinhBien, HuntLinhBienPriority)) continue;
                 if (dist < anyDist)
                 {
                     anyDist = dist;
                     anyBest = i;
                 }
             }
-            return speciesBest >= 0 ? speciesBest : anyBest;
+            return anyBest;
         }
 
         private bool TeleportToHuntTarget(int targetIndex)
@@ -202,7 +207,7 @@ namespace HuyenLo.Probes
             var target = combat.Mobs[targetIndex];
             float gap = combat.PlayerClass == 2 ? 1.8f : .75f;
             float x = target.IsFlying ? target.home.x : target.position.x;
-            int facing = x - target.walkX.x >= gap ? 1 : -1;
+            int facing = HuntFacing(motor.Position.x, x, target.walkX, gap);
             var feet = new Vector2(Mathf.Clamp(x - facing * gap, target.walkX.x, target.walkX.y), target.home.y);
             if (!JumpTo(feet, facing))
             {
@@ -231,10 +236,9 @@ namespace HuyenLo.Probes
                 var m = combat.Mobs[i];
                 if (m.hp <= 0 || m.view == null || m.state == BambooProbeCombatSession.MobState.Return ||
                     (i == avoidIndex && Time.time < avoidUntil)) continue;
-                if (m.IsLinhBien && !HuntLinhBienPriority) continue;
                 var def = m.view.Definition;
                 if (def == null || def.boss || def.dummy) continue;
-                if (HuntSpecies != null && def.id != HuntSpecies) continue;
+                if (!HuntEligible(HuntSpecies == null || def.id == HuntSpecies, m.IsLinhBien, HuntLinhBienPriority)) continue;
                 float dist = (m.position - motor.Position).sqrMagnitude;
                 if (dist >= best) continue;
                 best = dist;
@@ -263,6 +267,7 @@ namespace HuyenLo.Probes
                     combat.Mobs[huntIndex].hp <= 0 ||
                     combat.Mobs[huntIndex].view?.Definition == null ||
                     combat.Mobs[huntIndex].view.Definition.boss ||
+                    (HuntSpecies != null && combat.Mobs[huntIndex].view.Definition.id != HuntSpecies) ||
                     (combat.Mobs[huntIndex].IsLinhBien && !HuntLinhBienPriority);
                 if (invalidTarget)
                 {

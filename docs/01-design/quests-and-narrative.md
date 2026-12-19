@@ -112,17 +112,17 @@ Bách Luyện nói “Thấy vết rạn trên mặt nhẫn chứ? Con thử dù
 
 **Thứ tự thực hiện:** Chọn nhẫn bậc I, xem trước và nâng lên +1, mặc nhẫn rồi báo Bách Luyện. Nếu thiếu vàng rèn, Bách Luyện cấp bù tối thiểu đủ 100 Vàng khi nhận nhiệm vụ; nếu đã có nhẫn phù hợp từ +1 trở lên thì xác nhận món đang có. [Điều kiện ghi nhận](#q7-chi-tiet).
 
-**Thưởng:** Nhẫn I nếu thiếu; 1 Huyền Tinh Thạch + bù tối thiểu 100 Vàng; trả nhiệm vụ 83 EXP hoặc bù tới Lv 8 nếu còn thiếu, thêm 6 bình HP I và 3 bình MP I. **Mở tiếp:** Q8 sau Q7 + Lv 8; hết Chương I.
+**Thưởng:** Nhẫn I nếu thiếu; 1 Huyền Tinh Thạch + bù tối thiểu 100 Vàng; trả nhiệm vụ 500 EXP, thêm 6 bình HP I và 3 bình MP I. **Mở tiếp:** Q8 sau Q7 + Lv 8; hết Chương I.
 
 <a id="q8--dấu-lạ-trong-trúc-ảnh-lâm--8"></a>
 
 ### Q8 — Trúc Lâm Dị Biến / 8
 
-Diệp Lam nói “Trúc Giáp Thú vừa húc đổ cả bụi trúc già. Tìm năm Dấu Trọc Khí trên giáp chúng rồi lần theo dấu con Linh Biến.”
+Diệp Lam nói “Trúc Giáp Thú vừa húc đổ cả bụi trúc già. Tìm ba Dấu Trọc Khí trên giáp chúng rồi lần theo dấu con Linh Biến.”
 
 Thu 3 Dấu Trọc Khí từ Trúc Giáp Thú ở Trúc Ảnh Lâm. Sau đó hạ một Trúc Giáp Thú Linh Biến và trở lại gặp người hướng dẫn phái đã chọn (Phong Du hoặc Diệp Lam).
 
-**Thưởng:** Ít nhất 108 EXP hoặc bù tới Lv 13 nếu còn thiếu, kèm bí kíp tiến cảnh, vũ khí II đúng phái, Xích Diệm Giáp, 2 đá, 6 bình HP II và 4 bình MP II. **Mở tiếp:** Mở Bạch Vân Nhai và Xích Nham Cốc; Q9 tùy chọn Lv 12 / Q10 Lv 13 cần Q8.
+**Thưởng:** 1.000 EXP, kèm bí kíp tiến cảnh (cấp 10), vũ khí II đúng phái và Xích Diệm Giáp (cấp 11), 2 đá, 6 bình HP II và 4 bình MP II. **Mở tiếp:** Mở Bạch Vân Nhai và Xích Nham Cốc; Q9 tùy chọn Lv 12 / Q10 Lv 13 cần Q8.
 
 <a id="q9--khảo-chiến-đồng-môn--12"></a>
 
@@ -132,7 +132,7 @@ Hạo Vũ nói “Đánh yêu vật đã quen rồi, giờ thử sức với đ�
 
 Chọn **Tỷ thí luyện tập**, xác nhận **Lên đài**. Một đồng môn AI khác phái sẽ giao đấu ở Luận Võ Đài. Sau kết quả, chọn đấu lại hoặc về thôn báo Hạo Vũ. Có thể đi thẳng Q10 khi đủ điều kiện.
 
-**Thưởng:** 270 EXP + 200 Vàng. **Mở tiếp:** Tùy chọn; không chặn Q10, bỏ qua không thưởng.
+**Thưởng:** 1.350 EXP + 200 Vàng. **Mở tiếp:** Tùy chọn; không chặn Q10, bỏ qua không thưởng.
 
 <a id="q10--dấu-chân-xích-nham-cốc--15"></a>
 
@@ -142,7 +142,7 @@ Hạo Vũ nói “Ba đoàn hàng bị chặn mà Vàng vẫn còn nguyên. Ch�
 
 Săn Đoạt Mạch Tặc, nhặt 2 Vật Chứng tại Bạch Vân Nhai rồi 2 tại Xích Nham Cốc. Trở về gặp Hạo Vũ. [Điều kiện ghi nhận](#q10-chi-tiet).
 
-**Thưởng:** Ít nhất 480 EXP hoặc bù tới Lv 15 nếu còn thiếu, kèm 3 đá, 4 bình HP II và 2 bình MP II. **Mở tiếp:** Q11 (Lv 15) sau Q10.
+**Thưởng:** 2.000 EXP, kèm 3 đá, 4 bình HP II và 2 bình MP II. **Mở tiếp:** Q11 (Lv 15) sau Q10.
 
 <a id="q11--mở-lối-huyền-môn--gate-open"></a>
 
@@ -152,7 +152,7 @@ Bách Luyện nói “Bọn Lực Sĩ đang vác đá khắc ấn ra khỏi cố
 
 Thu 4 Nguyên Liệu Cổ Ấn từ Xích Nham Lực Sĩ tại Xích Nham Cốc. Trình Lâm Bá, nhờ Bách Luyện rèn 3 mảnh, đặt tại Trúc Ảnh Lâm, Bạch Vân Nhai và Xích Nham Cốc theo thứ tự bất kỳ. Trở về báo Bách Luyện.
 
-**Thưởng:** Ít nhất 670 EXP hoặc bù tới Lv 17 nếu còn thiếu, kèm vũ khí bậc III, bí kíp đại chiêu đúng phái, 6 bình HP III và 4 bình MP III. **Mở tiếp:** Mở Cổ Ấn Cấm Địa & Q12 (Lv 17).
+**Thưởng:** 3.000 EXP, kèm vũ khí bậc III, bí kíp đại chiêu đúng phái, 6 bình HP III và 4 bình MP III. **Mở tiếp:** Mở Cổ Ấn Cấm Địa & Q12 (Lv 17).
 
 <a id="q12--tiếng-gọi-từ-cổ-ấn-di-tích--20"></a>
 
@@ -170,7 +170,7 @@ Lâm Bá nói “Đất vẫn rung. Hãy mang vũ khí mới, học đại chiê
 
 Khi nhiệm vụ cần cấp nhiều món hoặc đổi nguyên liệu, kiểm đủ ô túi cho tất cả vật phẩm trước khi chuyển bước. Đếm cả ô sẽ được giải phóng bởi nguyên liệu. Nếu thiếu chỗ, người chơi giữ nguyên tiến độ và có thể quay lại thao tác với NPC sau khi dọn túi.
 
-Q1 catch-up Lv 2, Q2 Lv 3, Q3 không EXP (giữ Lv 3), Q4 Nấm/loot catch-up Lv 4, Q5 Sói catch-up Lv 5, `CatchUp = max(0, TargetCumulativeEXP - CharacterTotalEXP)`; BaseEXP = 0 khi đã qua mốc. Q7–Q11 EXP hiện dùng 10% thanh cấp (half-up), Q3/Q6 = 0, Q12 = 0 ở cap; các số là BASELINE / TUNABLE cho QUEST-03. **Giữ 12 QuestId**: các bước ngắn đầu game phục vụ onboarding/recovery, Q9 là nhánh tùy chọn và không chặn Q10.
+Q1 catch-up Lv 2, Q2 Lv 3, Q3 không EXP (giữ Lv 3), Q4 Nấm/loot catch-up Lv 4, Q5 Sói catch-up Lv 5, `CatchUp = max(0, TargetCumulativeEXP - CharacterTotalEXP)`; BaseEXP = 0 khi đã qua mốc. Q6 bù tới Lv 7. Q7–Q11 thưởng EXP cố định như trên, Q12 không thưởng EXP. Nếu thiếu cấp sau Q7, luyện tại Trúc Ảnh Lâm. Sau Q8 có thể luyện tại Bạch Vân Nhai và từ cấp 12 tại Xích Nham Cốc. Trả Q8 ở cấp 8 với 0 EXP sẽ có 1.000/1.080 EXP, còn thiếu 80 EXP để lên cấp 9. **Giữ 12 QuestId**: các bước ngắn đầu game phục vụ onboarding/recovery, Q9 là nhánh tùy chọn và không chặn Q10.
 
 Trong demo, tỉ lệ rơi lần lượt là 40%, 35%, 40%, 35% cho Q4, Q8, Q10, Q11. Sau bốn lần đủ điều kiện liên tiếp hụt, lần kế tiếp chắc chắn rơi. Chỉ nhặt thành công mới tăng tiến độ.
 
@@ -249,7 +249,7 @@ Từ phiên bản nhiệm vụ 3, các nhiệm vụ mới dùng cùng số lư�
 
 ### Tuyến Online P0 đã duyệt ngày 15/12/2026
 
-Áp dụng cho Online từ ONL-07. Giữ tuyến demo Offline ở trên.
+Bảng này mô tả các mục tiêu cũ từ ONL-07. Giữ số lượng theo phiên bản khi đang làm dở. Nhiệm vụ nhận mới dùng số lượng hiện hành trong tuyến demo ở trên.
 
 | Nhiệm vụ | Luật Online P0 |
 | --- | --- |
@@ -415,7 +415,7 @@ Bắt đầu Q11 ngay sau Q10 và chuyển gate sang Bách là **STRONG DIRECTIO
 | Placements | OPEN ba map/positions, ordered hay free; phải là nhiều map và **đều reachable trước Q11 Completed**; không cả ba bắt buộc Xích Nham Cốc hoặc Cổ Ấn Cấm Địa sau chính gate đó |
 | Placement mutation | Consume fragment tương ứng + durable restoration flag atomic/idempotent; repeat trả receipt, không consume lần hai; kiểm quest epoch/binding/target/range |
 | Endpoint | OPEN hoàn ở last seal, Huyền Môn hay báo Lâm; gate tự phản ứng hay cần PrimaryAction cuối cũng OPEN, không mặc định thêm interaction thứ tư |
-| Gate / reward | Gate đọc ba flags committed + completion/access policy, không đọc possession ba mảnh đã consume. Đây là hướng P1, cổng P0 theo [tuyến Online](#online-p0). NPC/commit action gắn Completed phải được duyệt cùng endpoint. Reward670/RareIII/S3 giữ, S3 dùng Lv17 không đổi |
+| Gate / reward | Gate đọc ba flags committed + completion/access policy, không đọc possession ba mảnh đã consume. Đây là hướng P1, cổng P0 theo [tuyến Online](#online-p0). NPC/commit action gắn Completed phải được duyệt cùng endpoint. Thưởng theo Q11 ở trên, S3 dùng Lv17 không đổi |
 
 Personal restoration/access không globally mở gate cho character khác. Exact shared visual cho trấn ấn khi mỗi character có state khác nhau **OPEN presentation**, recommendation overlay cá nhân reuse prop, trade-off cần view theo quest.
 

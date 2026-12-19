@@ -77,6 +77,30 @@ namespace HuyenLo.Gameplay.Domain
             return ExpToNext[level];
         }
 
+        public static bool TryAdvanceOneLevel(ref ProgressionState state)
+        {
+            int remaining = ExpRequiredForNextLevel(state.Level) - state.CurrentExp;
+            if (state.Level < MinLevel || state.Level >= MaxLevel || remaining <= 0) return false;
+            AddExp(ref state, remaining, out _, out _, out _, out _);
+            return true;
+        }
+
+        public static bool TrySpendPoints(ref ProgressionState state, int attribute, long amount)
+        {
+            if (amount <= 0 || amount > state.UnspentPoints) return false;
+            int points = (int)amount;
+            switch (attribute)
+            {
+                case 0: state.Str += points; break;
+                case 1: state.Vit += points; break;
+                case 2: state.Int += points; break;
+                case 3: state.Agi += points; break;
+                default: return false;
+            }
+            state.UnspentPoints -= points;
+            return true;
+        }
+
         public static int CumulativeExpAtLevel(int level)
         {
             int clamped = level < MinLevel ? MinLevel : level > MaxLevel ? MaxLevel : level;
@@ -88,7 +112,7 @@ namespace HuyenLo.Gameplay.Domain
 
         /// <summary>
         /// Computes mob kill EXP using the base curve round(10 + 2.5*L + 0.12*L^2) with NSO level-delta
-        /// gating (|mobLevel - playerLevel| <= 3 -> 1.0, >= 4 -> 0), dummy/Boss/Lv20 -> 0, and x3 Linh Bien.
+        /// gating (|mobLevel - playerLevel| <= 3 -> 1.0, >= 4 -> 0), dummy/Boss/Lv20 -> 0, x4 from player level 7 and x3 Linh Bien.
         /// </summary>
         public static int ComputeMobExp(int mobLevel, int playerLevel, bool isDummy, bool isLinhBien, bool isBoss, float contribution = 1f)
         {
@@ -99,6 +123,7 @@ namespace HuyenLo.Gameplay.Domain
 
             double l = mobLevel;
             int baseExp = (int)Math.Floor(10.0 + 2.5 * l + 0.12 * l * l + 0.5);
+            if (playerLevel >= 7) baseExp *= 4;
             int variantExp = isLinhBien ? baseExp * 3 : baseExp;
             return (int)Math.Floor(variantExp * clamped);
         }

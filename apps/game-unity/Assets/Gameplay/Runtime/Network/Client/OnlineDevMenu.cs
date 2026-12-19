@@ -47,9 +47,17 @@ namespace HuyenLo.Probes.Network
                     mobText = Option(18, () => Dev.detection = !Dev.detection);
                     speedText = Option(-21, () => Dev.runMode = (byte)((Dev.runMode + 1) % 3), true);
                     cycleText = Option(-60, () => { Dev.cycling = !Dev.cycling; nextTravel = Time.unscaledTime + 10; }, true);
+                    Btn(box, "+1 cấp", -143, -99, 256, () =>
+                    {
+                        if (CanSubmit()) ActQuest(QuestOp.DevLevel);
+                    }).interactable = !InArena;
+                    Btn(box, "+10.000 vàng", -143, -138, 256, () =>
+                    {
+                        if (CanSubmit()) ActQuest(QuestOp.DevGold);
+                    }).interactable = !InArena;
                     Label(box, InArena ? "Giữ luật di chuyển khi tỷ thí" : "Tự chuyển sau mỗi 10 giây",
-                        -143, -100, 264, 34, 13, TextGold);
-                    Btn(box, "Đóng [Esc]", -143, -147, 256, () => devMenu.gameObject.SetActive(false));
+                        143, -176, 264, 34, 13, TextGold);
+                    Btn(box, "Đóng [Esc]", -143, -177, 256, () => devMenu.gameObject.SetActive(false));
                     for (int i = 0; i < Destinations.Length; i++)
                     {
                         string map = Destinations[i];

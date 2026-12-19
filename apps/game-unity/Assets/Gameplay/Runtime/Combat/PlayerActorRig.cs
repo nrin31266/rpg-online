@@ -327,7 +327,40 @@ namespace HuyenLo.Probes
 
         float networkHitAt = float.NegativeInfinity;
 
-        public void NetworkHit(float now) => networkHitAt = now;
+        SpriteRenderer victimImpact;
+        Sprite[] victimFrames;
+        float victimImpactAt;
+
+        public void NetworkHit(float now, Sprite[] impact = null)
+        {
+            networkHitAt = now;
+            if (impact == null || impact.Length == 0) return;
+            if (!victimImpact)
+            {
+                victimImpact = new GameObject("VictimImpact").AddComponent<SpriteRenderer>();
+                victimImpact.transform.SetParent(transform, false);
+                if (sharedMaterial) victimImpact.sharedMaterial = sharedMaterial;
+                victimImpact.sortingOrder = 200;
+            }
+            victimFrames = impact;
+            victimImpactAt = now;
+            SampleImpact(now);
+        }
+
+        private void SampleImpact(float now)
+        {
+            if (victimFrames == null) return;
+            int frame = Mathf.FloorToInt((now - victimImpactAt) / .04f);
+            if ((uint)frame >= victimFrames.Length)
+            {
+                victimImpact.sprite = null;
+                victimFrames = null;
+                return;
+            }
+            var sprite = victimFrames[frame];
+            victimImpact.sprite = sprite;
+            if (sprite) victimImpact.transform.localPosition = Vector3.up * (sprite.bounds.size.y * .5f);
+        }
 
         public void PresentNetwork(float now, int facing, bool moving, bool dead, float deathAge, bool airborne, float velY)
         {
@@ -336,6 +369,8 @@ namespace HuyenLo.Probes
                 StopSkill();
                 networkHitAt = float.NegativeInfinity;
             }
+            // The victim can still be casting. Keep the hit separate from its own VFX.
+            SampleImpact(now);
             float hitAge = now - networkHitAt;
             var tint = Color.Lerp(new Color(1f, .56f, .52f), Color.white, hitAge / .11f);
             // Keep an active skill's release and projectile, flash even during its wind-up.

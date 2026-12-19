@@ -378,7 +378,7 @@ namespace HuyenLo.Probes.Network
                 Label(frame, $"Cấp {selected.requiredLevel}{requires}  ·  {StatusText(current)}", 161, 102, 372, 30, 15, TextGreen);
                 Label(frame, $"Nhận tại {NpcName(selected.giverNpcId)}  ·  Trả tại {NpcName(selected.turnInNpcId)}",
                     161, 72, 371, 40, 14, TextLight);
-                string objective = selected.id == quest.questId && current is QuestState.InProgress or QuestState.ReadyToTurnIn
+                string objective = selected.id == quest.questId && current is QuestState.Locked or QuestState.InProgress or QuestState.ReadyToTurnIn
                     ? quest.objective : selected.description;
                 if (selected.id == "Q9") objective = "Tỷ thí tại Luận Võ Đài. Thắng, thua hoặc hòa đều được tính. Bỏ cuộc hoặc hủy trận không được tính.";
                 Label(frame, objective, 161, 0, 362, 103, 15, Color.white).alignment = TextAlignmentOptions.Left;

@@ -266,7 +266,7 @@ namespace HuyenLo.Probes.Simulation
                     "Q5" => "Sương Lang đã kéo xuống ven thôn. Mặc Hắc Giáp, lấy 320 Vàng này mua hai bình hồi máu và hai bình hồi linh lực. Hãy đẩy lùi tám con.",
                     "Q6" => "Người cầm kiếm bước tới nơi cung thủ thường lùi. Hãy nghe cả ta và Diệp Lam trước khi chọn đường của mình.",
                     "Q7" => "Thấy vết rạn trên mặt nhẫn chứ? Con thử dùng Huyền Tinh Thạch cường hóa Thanh Phong Giới lên +1 rồi đeo vào xem.",
-                    "Q8" => "Trúc Giáp Thú vừa húc đổ cả bụi trúc già. Tìm năm Dấu Trọc Khí trên giáp chúng rồi lần theo dấu con Linh Biến.",
+                    "Q8" => "Trúc Giáp Thú vừa húc đổ cả bụi trúc già. Tìm ba Dấu Trọc Khí trên giáp chúng rồi lần theo dấu con Linh Biến.",
                     "Q9" => "Đánh yêu vật đã quen rồi, giờ thử sức với đồng môn nhé? Trên đài, chỉ cần sơ hở một nhịp là đổi thế ngay.",
                     "Q10" => "Ba đoàn hàng bị chặn mà Vàng vẫn còn nguyên. Chỉ mất bản đồ mạch đá. Tìm ba vật chứng ở Bạch Vân Nhai rồi lần sang Xích Nham Cốc.",
                     "Q11" => "Bọn Lực Sĩ đang vác đá khắc ấn ra khỏi cốc. Lấy lại sáu phần Nguyên Liệu Cổ Ấn, mang cho Lâm Bá xem trước khi ta nhóm lò.",

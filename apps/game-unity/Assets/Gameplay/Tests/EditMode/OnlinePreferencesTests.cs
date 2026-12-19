@@ -118,6 +118,24 @@ namespace HuyenLo.Gameplay.Domain.Tests
 
     public sealed class OnlinePreferencesTests
     {
+        [TestCase(1)]
+        [TestCase(2)]
+        [TestCase(3)]
+        [TestCase(4)]
+        [TestCase(5)]
+        [TestCase(6)]
+        public void SkillChoiceSurvivesMapAdmissionsButRequiresLearnedSkill(int selection)
+        {
+            var session = new OnlinePreferences { selectedSkill = selection };
+            int first = selection < 4 ? 1 : 4;
+            int learned = (1 << first) | (1 << selection);
+            Assert.AreEqual(selection, session.ResolveSkill(learned));
+            Assert.AreEqual(-1, session.ResolveSkill(0));
+            Assert.AreEqual(selection, session.ResolveSkill(learned));
+            Assert.AreEqual(first, session.ResolveSkill(1 << first));
+            Assert.AreEqual(first, new OnlinePreferences().ResolveSkill(learned));
+        }
+
         [TestCase("Q4", 2, 5)]
         [TestCase("Q4", 3, 3)]
         [TestCase("Q8", 1, 2)]
@@ -268,8 +286,8 @@ namespace HuyenLo.Gameplay.Domain.Tests
             StringAssert.DoesNotContain("320", Summary("Q5", 0));
             StringAssert.DoesNotContain("arm_1_hac_giap", Summary("Q4", 0, items: false));
             var reward = QuestCatalog.Get("Q11").reward;
-            StringAssert.Contains("670 EXP", Summary("Q11", 1));
-            StringAssert.Contains("cấp 17", Summary("Q11", 1));
+            StringAssert.Contains($"{3000:N0} EXP", Summary("Q11", 1));
+            StringAssert.DoesNotContain("cấp 17", Summary("Q11", 1));
             StringAssert.Contains(reward.classRewardSwordItemId, Summary("Q11", 1));
             StringAssert.Contains(reward.classRewardManualBowItemId, Summary("Q11", 2));
             StringAssert.DoesNotContain(reward.classRewardSwordItemId, Summary("Q11", 0));

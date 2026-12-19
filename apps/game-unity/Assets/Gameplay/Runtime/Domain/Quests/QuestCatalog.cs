@@ -156,7 +156,7 @@ namespace HuyenLo.Gameplay.Domain
                     new QuestStepDefinition { stepId = "Q7_S1", summary = "Tại Vân Khê Thôn cường hóa Thanh Phong Giới lên +1", objectiveKind = QuestObjectiveKind.TriggerAction, targetId = "EnhanceRingPlus1", targetMapId = "VanKheThon" },
                     new QuestStepDefinition { stepId = "Q7_S2", summary = "Trang bị Thanh Phong Giới vào ô nhẫn", objectiveKind = QuestObjectiveKind.Equip, targetId = "ring_1_thanh_phong", targetMapId = "VanKheThon" }
                 },
-                reward = new QuestRewardDefinition { exp = 83, catchUpTargetLevel = 8, itemIds = new[] { "pot_hp_1", "pot_mp_1" }, itemQuantities = new[] { 6, 3 } }
+                reward = new QuestRewardDefinition { exp = 500, itemIds = new[] { "pot_hp_1", "pot_mp_1" }, itemQuantities = new[] { 6, 3 } }
             },
             new QuestDefinition
             {
@@ -175,8 +175,7 @@ namespace HuyenLo.Gameplay.Domain
                 },
                 reward = new QuestRewardDefinition
                 {
-                    exp = 108,
-                    catchUpTargetLevel = 13,
+                    exp = 1000,
                     itemIds = new[] { "mat_huyen_tinh_thach", "arm_2_xich_diem", "pot_hp_2", "pot_mp_2" },
                     itemQuantities = new[] { 2, 1, 6, 4 },
                     classRewardSwordItemId = "wpn_kiem_2_tran_ma",
@@ -201,7 +200,7 @@ namespace HuyenLo.Gameplay.Domain
                 {
                     new QuestStepDefinition { stepId = "Q9_S1", summary = "Gặp Hạo Vũ, chọn Tỷ thí luyện tập rồi Lên đài", objectiveKind = QuestObjectiveKind.TriggerAction, targetId = "CompletePvpMatch", targetMapId = "LuanVoDai" }
                 },
-                reward = new QuestRewardDefinition { exp = 270, gold = 200 }
+                reward = new QuestRewardDefinition { exp = 1350, gold = 200 }
             },
             new QuestDefinition
             {
@@ -220,8 +219,7 @@ namespace HuyenLo.Gameplay.Domain
                 },
                 reward = new QuestRewardDefinition
                 {
-                    exp = 480,
-                    catchUpTargetLevel = 15,
+                    exp = 2000,
                     itemIds = new[] { "mat_huyen_tinh_thach", "pot_hp_2", "pot_mp_2" },
                     itemQuantities = new[] { 3, 4, 2 }
                 }
@@ -247,8 +245,7 @@ namespace HuyenLo.Gameplay.Domain
                 },
                 reward = new QuestRewardDefinition
                 {
-                    exp = 670,
-                    catchUpTargetLevel = 17,
+                    exp = 3000,
                     itemIds = new[] { "pot_hp_3", "pot_mp_3" },
                     itemQuantities = new[] { 6, 4 },
                     classRewardSwordItemId = "wpn_kiem_3_huyen_diem",

@@ -400,6 +400,15 @@ namespace HuyenLo.MapArtwork.Tests
         [UnityTest] public IEnumerator FreshSword() => Journey(false);
         [UnityTest] public IEnumerator FreshBow() => Journey(true);
 
+        // Simulate the extra ordinary same-level kills between quest milestones.
+        private void FarmTo(int level)
+        {
+            for (int i = 0; combat.PlayerLevel < level && i < 100; i++)
+                economy.GrantMobExp(ProgressionCurve.ComputeMobExp(combat.PlayerLevel, combat.PlayerLevel,
+                    false, false, false), Vector2.zero);
+            Assert.GreaterOrEqual(combat.PlayerLevel, level);
+        }
+
         private IEnumerator Journey(bool useBow)
         {
             bow = useBow;
@@ -472,6 +481,7 @@ namespace HuyenLo.MapArtwork.Tests
                 RestockSupplies("pot_hp_1", 4, "pot_mp_1", 2, "food_1_mach_huong_binh");
                 EnhanceEquippedWeapon(4);
                 yield return Go(0);
+                FarmTo(8);
                 Accept("Q8", mentor);
                 yield return Go(3);
                 yield return Hunt("arena-131", "q_dau_troc_khi");
@@ -482,16 +492,19 @@ namespace HuyenLo.MapArtwork.Tests
                 yield return Hunt("arena-131");
                 yield return Go(0);
                 Finish(mentor);
+                FarmTo(10);
+                Learn("man_phan_viem_kiem_pho", "man_tam_tinh_cung_pho");
+                FarmTo(11);
                 Equip(bow ? "wpn_cung_2_pha_van" : "wpn_kiem_2_tran_ma");
                 Equip("arm_2_xich_diem");
                 AllocatePoints();
-                Learn("man_phan_viem_kiem_pho", "man_tam_tinh_cung_pho");
                 yield return Go(1);
                 RestockSupplies("pot_hp_2", 6, "pot_mp_2", 4, "food_2_ngu_huong_nhuc");
                 EnhanceEquippedWeapon(4);
                 yield return HealInTown();
                 if (!bow)
                 {
+                    FarmTo(12);
                     Accept("Q9", NpcId.HaoVu);
                     Assert.IsTrue(quests.StartPractice());
                     while (combat.Practice < BambooProbeCombatSession.PracticePhase.Won)
@@ -503,6 +516,7 @@ namespace HuyenLo.MapArtwork.Tests
                     quests.ExitPractice();
                     Finish(NpcId.HaoVu);
                 }
+                FarmTo(13);
                 Accept("Q10", NpcId.HaoVu);
                 yield return Go(4);
                 yield return Hunt("arena-222", "q_vat_chung_doat_mach");
@@ -516,6 +530,7 @@ namespace HuyenLo.MapArtwork.Tests
                 RestockSupplies("pot_hp_2", 6, "pot_mp_2", 4, "food_2_ngu_huong_nhuc");
                 EnhanceEquippedWeapon(4);
                 yield return HealInTown();
+                FarmTo(15);
                 Accept("Q11", NpcId.BachLuyen);
                 yield return Go(5);
                 combat.TestDamageEnabled = true;
@@ -531,6 +546,7 @@ namespace HuyenLo.MapArtwork.Tests
                 }
                 yield return Go(1);
                 Finish(NpcId.BachLuyen);
+                FarmTo(17);
                 Equip(bow ? "wpn_cung_3_tru_ta" : "wpn_kiem_3_huyen_diem");
                 Learn("man_thien_cuong_kiem_quyet", "man_huyen_bang_tien_quyet");
                 AllocatePoints();

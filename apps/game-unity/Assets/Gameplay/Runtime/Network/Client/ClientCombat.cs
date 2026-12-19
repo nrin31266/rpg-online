@@ -205,12 +205,7 @@ namespace HuyenLo.Probes.Network
                     if (bridge.effects) bridge.effects.PlayLevelUp(rig.transform.position, rig.transform);
                 }
                 self = state;
-                if (!Learned(skill))
-                {
-                    skill = -1;
-                    for (int i = 0; i < Combat.Skills.Length; i++)
-                        if (Learned(i)) { skill = i; break; }
-                }
+                skill = bridge.preferences.ResolveSkill(state.skills);
                 RefreshHud();
             }
 
@@ -241,9 +236,20 @@ namespace HuyenLo.Probes.Network
                 else if ((uint)s.slot >= samples.Length || s.life != samples[s.slot].life) return;
                 if (s.amount > 0)
                 {
-                    if (s.player == owner) rig.NetworkHit(Time.unscaledTime);
-                    else if (s.player != 0 && bridge.peers.TryGetValue(s.player, out var victim))
-                        victim.rig.NetworkHit(Time.unscaledTime);
+                    PlayerActorRig target = s.player == owner ? rig :
+                        s.player != 0 && bridge.peers.TryGetValue(s.player, out var victim) ? victim.rig : null;
+                    if (target)
+                    {
+                        int skill = s.DuelImpactSkill;
+                        var clip = skill >= 0 && zone.skills ? zone.skills.ImpactClip(skill) : null;
+                        if (skill >= 0 && (clip == null || clip.Length == 0) && zone.combat)
+                            clip = zone.combat.swordImpact;
+                        target.NetworkHit(Time.unscaledTime, clip);
+#if HUYENLO_SMOKE
+                        if (clip != null && clip.Length > 0)
+                            Debug.Log($"DUEL_IMPACT skill={skill} local={target == rig} frames={clip.Length}");
+#endif
+                    }
                     if (s.player == owner) bridge.cues.PlayCue(ArenaAudioCue.PlayerHurt);
                     else if (s.fromOwner) bridge.cues.PlayCue(ArenaAudioCue.HitImpact);
                 }

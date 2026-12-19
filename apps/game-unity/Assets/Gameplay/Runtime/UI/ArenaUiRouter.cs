@@ -628,7 +628,7 @@ namespace HuyenLo.Probes.UI
                 if (next == null) return null;
                 SelectMenuControl(next);
                 if (direction.x != 0 && (current.name.StartsWith("Tab") || current.name.EndsWith("Tab") || current.name.StartsWith("Mode")) &&
-                    next.transform.parent == current.transform.parent && next is Button tab)
+                    next.transform.parent == current.transform.parent && next is Button tab && next.name != "RestBtn")
                     tab.onClick.Invoke();
                 return next;
             }
@@ -670,6 +670,9 @@ namespace HuyenLo.Probes.UI
             {
                 bool bag = current.name.StartsWith("BagSlot_");
                 bool shop = current.name.StartsWith("ShopSlot_");
+                bool storage = current.name.StartsWith("StorSlot_");
+                bool enhance = current.name.StartsWith("EnhSlot_");
+                bool transfer = current.name.StartsWith("TrSlot_");
                 bool header = current.name is "TabGear" or "BuyTab" or "SellTab";
                 bool command = current.name is "PrimaryAction" or "SplitBtn" or "DiscardBtn" or "SortBagBtn" or "CloseInventory";
                 Selectable Find(string name)
@@ -692,6 +695,10 @@ namespace HuyenLo.Probes.UI
                         foreach (var c in root.GetComponentsInChildren<Selectable>())
                             if (Usable(c) && c.name.StartsWith("ActiveSkill_")) return current == c ? Find("TabSkills") : null;
                 }
+                if (direction == Vector2.down && current.name is "WithdrawTab" or "DepositTab" or "RestBtn")
+                    return Find("StorSlot_0") ?? current;
+                if (direction == Vector2.down && current.name is "OpenTransfer" or "BackEnhance")
+                    return Find(current.name == "OpenTransfer" ? "EnhSlot_0" : "TrSlot_0") ?? current;
                 if (header && direction == Vector2.down)
                     return Find(current.name == "TabGear" ? "BagSlot_0" : "ShopSlot_0") ?? current;
                 if (command && direction == Vector2.up && Usable(lastCell) && lastCell.transform.IsChildOf(root))
@@ -704,15 +711,18 @@ namespace HuyenLo.Probes.UI
                         if (parent.GetChild(i).TryGetComponent<Selectable>(out var action) && Usable(action)) return action;
                     return current;
                 }
-                if ((!bag && !shop) || !current.TryGetComponent<ItemSlotView>(out var slot) ||
+                if ((!bag && !shop && !storage && !enhance && !transfer) || !current.TryGetComponent<ItemSlotView>(out var slot) ||
                     !current.transform.parent.TryGetComponent<GridLayoutGroup>(out var grid)) return null;
                 lastCell = current;
                 int columns = grid.constraintCount;
-                int column = slot.SlotIndex % columns;
+                int position = bag || shop ? slot.SlotIndex : current.transform.GetSiblingIndex();
+                int column = position % columns;
                 if (direction == Vector2.left && column == 0) return bag ? Find("EquipSlot_3") ?? current : current;
-                int index = slot.SlotIndex + (int)direction.x - columns * (int)direction.y;
+                int index = position + (int)direction.x - columns * (int)direction.y;
                 if (index < 0)
                 {
+                    if (storage) return Find(root.GetComponent<ArenaStorageWindow>().Depositing ? "DepositTab" : "WithdrawTab");
+                    if (enhance || transfer) return Find(enhance ? "OpenTransfer" : "BackEnhance");
                     bool sell = shop && root.TryGetComponent<ArenaShopWindow>(out var store) && store.Selling;
                     return Find(bag ? "TabGear" : sell ? "SellTab" : "BuyTab") ?? current;
                 }
@@ -737,7 +747,10 @@ namespace HuyenLo.Probes.UI
                 var candidates = root.GetComponentsInChildren<Selectable>();
                 string first = inventory ? inventory.ActiveTab switch {
                     CharacterTab.Attributes => "Add1", CharacterTab.Skills => "ActiveSkill_", _ => "TabGear"
-                } : shop ? (root == shop.transform ? "BuyTab" : "TradeOne") : null;
+                } : shop ? (root == shop.transform ? "BuyTab" : "TradeOne") :
+                    root.GetComponent<ArenaStorageWindow>() ? "WithdrawTab" :
+                    root.GetComponent<ArenaEnhanceWindow>() ? "EnhSlot_0" :
+                    root.GetComponent<ArenaTransferWindow>() ? "TrSlot_0" : null;
                 Selectable fallback = null, tab = null;
                 foreach (var item in candidates)
                 {
@@ -773,6 +786,14 @@ namespace HuyenLo.Probes.UI
                 }
                 if (keyboard != null && !(current is TMP_InputField text && text.isFocused))
                 {
+                    if (keyboard.tabKey.wasPressedThisFrame && root.TryGetComponent<ArenaStorageWindow>(out var storage))
+                    {
+                        storage.SwitchTab();
+                        foreach (var b in root.GetComponentsInChildren<Button>())
+                            if (b.name == (storage.Depositing ? "DepositTab" : "WithdrawTab")) SelectMenuControl(b);
+                        held = Vector2.zero;
+                        return;
+                    }
                     if (keyboard.tabKey.wasPressedThisFrame && (inventory || shop && root == shop.transform))
                     {
                         if (shop) shop.SwitchTab();
@@ -800,7 +821,7 @@ namespace HuyenLo.Probes.UI
                     var next = MoveSelection(keyboard, root, current, ref held, ref repeatAt, this);
                     if (next)
                     {
-                        if (next.TryGetComponent<ItemSlotView>(out var slot)) slot.button.onClick.Invoke();
+                        if (next.TryGetComponent<ItemSlotView>(out var slot) && !next.name.StartsWith("TrSlot_")) slot.button.onClick.Invoke();
                         else if (inventory && next is Button row &&
                             (row.name.StartsWith("ActiveSkill_") || row.name.StartsWith("PassiveSkill_")))
                             row.onClick.Invoke();
@@ -811,7 +832,7 @@ namespace HuyenLo.Probes.UI
                              keyboard.numpadEnterKey.wasPressedThisFrame)
                     {
                         if (current is TMP_InputField field) field.ActivateInputField();
-                        else if (current.name is "TabGear" or "BuyTab" or "SellTab")
+                        else if (current.name is "TabGear" or "BuyTab" or "SellTab" or "WithdrawTab" or "DepositTab")
                         {
                             var first = GridNeighbour(root, current, Vector2.down);
                             if (first && first.TryGetComponent<ItemSlotView>(out var entry))
@@ -822,6 +843,9 @@ namespace HuyenLo.Probes.UI
                             }
                             else ExecuteEvents.Execute(current.gameObject, new BaseEventData(events), ExecuteEvents.submitHandler);
                         }
+                        else if (current.name.StartsWith("StorSlot_")) root.GetComponent<ArenaStorageWindow>().ConfirmFromSlot(current.GetComponent<ItemSlotView>());
+                        else if (current.name.StartsWith("EnhSlot_")) root.GetComponent<ArenaEnhanceWindow>().ConfirmFromSlot(current.GetComponent<ItemSlotView>());
+                        else if (current.name.StartsWith("TrSlot_")) root.GetComponent<ArenaTransferWindow>().ConfirmFromSlot(current.GetComponent<ItemSlotView>());
                         else if (inventory && current.name.StartsWith("ActiveSkill_")) inventory.ConfirmActiveSkill();
                         else if (inventory && current.TryGetComponent<ItemSlotView>(out var cell)) inventory.ConfirmFromSlot(cell);
                         else if (shop && current.TryGetComponent<ItemSlotView>(out var item)) shop.OpenItemActions(item);

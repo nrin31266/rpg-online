@@ -327,19 +327,11 @@ namespace HuyenLo.Probes.Network
             if (!walking && economy.CanContinueHunt) combat.TickHunt();
             if (!leaving && (!blocked || combat.Hunting && economy.CanContinueHunt)) economy.TickSupplies();
             // Keep the movement stream alive through loading and the full countdown.
-            if (economy.InArena && !economy.CanFight) input = default;
+            if (economy.InArena && !economy.CanMoveInDuel) input = default;
             if (!economy.InArena) input.runMode = preferences.runMode;
             prediction.Collect(input, Time.unscaledDeltaTime);
             while (prediction.Step(epoch, out var packet))
             {
-#if HUYENLO_SMOKE
-                // Exercise the server guard independently of client prediction.
-                if (action == "duelMotionProbe" && economy.InArena && !economy.CanFight)
-                {
-                    packet.current.horizontal = 1;
-                    packet.current.jump = packet.current.pressed = true;
-                }
-#endif
                 network.ClientManager.Broadcast(packet, Channel.Unreliable);
             }
             prediction.Present(Time.unscaledDeltaTime);

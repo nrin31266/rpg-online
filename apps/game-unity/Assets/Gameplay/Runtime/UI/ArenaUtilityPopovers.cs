@@ -224,7 +224,7 @@ namespace HuyenLo.Probes.UI
                 case UtilityPopoverKind.Hunt:
                     titleText.text = "Thiên Biến Lệnh";
                     badgeText.text = "Tự di chuyển và đánh bằng chiêu đang chọn";
-                    AddSectionText(theme, "Auto không đánh Thủ lĩnh (Boss), nhặt đồ của bạn trong vòng 3,5 m trước khi đi tiếp. Bật Săn Linh Biến để ưu tiên nhảy tới Linh Biến; tắt sẽ bỏ qua hoàn toàn Linh Biến.");
+                    AddSectionText(theme, "Auto không đánh Thủ lĩnh (Boss), nhặt đồ của bạn trong vòng 3,5 m trước khi đi tiếp. Bật Săn Linh Biến để ưu tiên Linh Biến đúng loài đã chọn. Chọn Tất cả để săn mọi loài. Tắt để bỏ qua Linh Biến.");
                     var seen = new HashSet<string>();
                     var speciesList = new List<(string id, string label)>();
                     bool bossPresent = false;
@@ -676,13 +676,18 @@ namespace HuyenLo.Probes.UI
                 parts.Add("Vũ khí và bí kíp theo phái");
                 return string.Join(" · ", parts);
             }
+            string RewardName(string id)
+            {
+                var def = catalog?.Get(id);
+                return def == null ? id : $"{def.displayName} (cấp {def.requiredLevel})";
+            }
             string clsItem = playerClass == 2 ? reward.classRewardBowItemId : reward.classRewardSwordItemId;
             if (!string.IsNullOrEmpty(clsItem))
-                parts.Add(catalog?.Get(clsItem)?.displayName ?? clsItem);
+                parts.Add(RewardName(clsItem));
 
             string clsManual = playerClass == 2 ? reward.classRewardManualBowItemId : reward.classRewardManualSwordItemId;
             if (!string.IsNullOrEmpty(clsManual))
-                parts.Add(catalog?.Get(clsManual)?.displayName ?? clsManual);
+                parts.Add(RewardName(clsManual));
 
             return string.Join(" · ", parts);
         }

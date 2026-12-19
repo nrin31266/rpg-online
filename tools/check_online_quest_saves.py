@@ -129,8 +129,10 @@ async def exercise(args):
             await p.quest("Learn", item=book)
             await p.quest("Learn", item=book, change=False)
             assert book not in p.rows
-            for point in range(4):
-                await p.quest("Allocate", point)
+            for bad in (0, -1, 2**32 + 1, 99):
+                await p.quest("AllocateMany", 1, item=bad, change=False)
+            await p.quest("AllocateMany", 1, item=3)
+            await p.quest("Allocate", 0)
             await p.expect("QUEST id=Q6 state=2 group=6")
             await p.do("MpPotion")
             await p.screen("class" + str(index))
@@ -203,7 +205,16 @@ async def exercise(args):
             assert p.gold == before_gold
             assert re.findall(r"VITALS .*journey=(\d+) ", p.log.read_text())[-1] == "450"
             assert p.count("pot_hp_3") == 6 and p.count("pot_mp_3") == 4
+            await p.expect(r"VITALS .*level=15 exp=3000 ")
             await p.walk(VILLAGE, 31.12)
+            await p.quest("Accept", quest="Q12", change=False)
+            await p.quest("DevLevel")
+            await p.expect(r"VITALS .*level=16 exp=0 ")
+            await p.quest("DevLevel")
+            await p.quest("DevGold")
+            await p.quest("DevGold")
+            before_gold += 20000
+            assert p.gold == before_gold
             await p.quest("Accept", quest="Q12")
             await p.quest("Accept", quest="Q12", change=False)
             book = p.find("man_thien_cuong_kiem_quyet" if cls == 1 else "man_huyen_bang_tien_quyet")
@@ -221,7 +232,7 @@ async def exercise(args):
             await p.expect("skills=" + str(10 if cls == 1 else 80))
             assert p.count("wpn_kiem_3_huyen_diem" if cls == 1 else "wpn_cung_3_tru_ta") == 1
             await p.quit()
-            print("PASS Q11 -> Q12 kit once, S3 without S2, Journey 450 and Gold unchanged after relogin", p.cid, cls)
+            print("PASS Q11 -> Q12 kit once, S3 without S2, Journey 450 and DEV gold retained after relogin", p.cid, cls)
         f = seed("TuyChon", 1, VILLAGE, 44.3125, 5.25, 13, 8, cls=2)
         p = await enter(f, VILLAGE)
         await p.quest("Accept", quest="Q9")
@@ -416,9 +427,10 @@ async def exercise(args):
             if items:
                 assert p.count(items[0][0]) == 0
             if q == "Q8":
+                await p.expect("level=9 exp=1000 ")
                 assert p.count("wpn_kiem_2_tran_ma") == p.count("man_phan_viem_kiem_pho") == 1
             if q == "Q10":
-                await p.expect("level=15 ")
+                await p.expect("level=13 exp=2000 ")
                 await p.quest("Accept", quest="Q12", change=False)
             if q == "Q12":
                 await p.expect("Đã hoàn tất chính tuyến")
