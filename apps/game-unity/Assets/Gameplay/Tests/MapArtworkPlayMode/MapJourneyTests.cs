@@ -493,10 +493,11 @@ namespace HuyenLo.MapArtwork.Tests
                 yield return Go(0);
                 Finish(mentor);
                 FarmTo(10);
+                Learn("man_phan_viem_kiem_pho", "man_tam_tinh_cung_pho");
+                FarmTo(11);
                 Equip(bow ? "wpn_cung_2_pha_van" : "wpn_kiem_2_tran_ma");
                 Equip("arm_2_xich_diem");
                 AllocatePoints();
-                Learn("man_phan_viem_kiem_pho", "man_tam_tinh_cung_pho");
                 yield return Go(1);
                 RestockSupplies("pot_hp_2", 6, "pot_mp_2", 4, "food_2_ngu_huong_nhuc");
                 EnhanceEquippedWeapon(4);

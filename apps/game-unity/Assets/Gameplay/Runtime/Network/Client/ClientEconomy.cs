@@ -41,6 +41,16 @@ namespace HuyenLo.Probes.Network
 
     internal sealed class OnlinePreferences
     {
+        // Session-scoped: a map admission replaces CombatView, not this preference.
+        internal int selectedSkill;
+        internal int ResolveSkill(int learned)
+        {
+            if ((uint)selectedSkill < 7 && (learned & (1 << selectedSkill)) != 0) return selectedSkill;
+            for (int i = 0; i < 7; i++)
+                if ((learned & (1 << i)) != 0) return i;
+            return -1;
+        }
+
         internal byte runMode;
         internal bool colliders, ranges, detection, cycling;
         internal int hpPercent, mpPercent, scale = 100;

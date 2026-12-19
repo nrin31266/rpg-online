@@ -144,7 +144,7 @@ namespace HuyenLo.Probes.Network
             internal int SelectedSkill => skill;
             internal void ChooseSkill(int index)
             {
-                if (Learned(index)) skill = index;
+                if (Learned(index)) bridge.preferences.selectedSkill = skill = index;
             }
 
             internal void BindMinimap(UI.ArenaTravelChart chart)
@@ -299,7 +299,7 @@ namespace HuyenLo.Probes.Network
                 if (hunting) Toggle(false);
                 if (!Learned(index) || self.hp <= 0) return;
                 if (!zone.avatar.HasWeapon) { Hint("Cần trang bị vũ khí để tấn công"); Toggle(false); return; }
-                skill = index;
+                ChooseSkill(index);
                 if (Arena)
                 {
                     if (!bridge.economy.CanFight) return;
@@ -576,7 +576,7 @@ namespace HuyenLo.Probes.Network
                 if (args[0] == "auto")
                 {
                     bridge.preferences.priority = args[1] == "1";
-                    skill = int.Parse(args[2]);
+                    ChooseSkill(int.Parse(args[2]));
                     species = int.Parse(args[3]);
 
                     Toggle(true);

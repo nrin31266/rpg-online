@@ -118,6 +118,24 @@ namespace HuyenLo.Gameplay.Domain.Tests
 
     public sealed class OnlinePreferencesTests
     {
+        [TestCase(1)]
+        [TestCase(2)]
+        [TestCase(3)]
+        [TestCase(4)]
+        [TestCase(5)]
+        [TestCase(6)]
+        public void SkillChoiceSurvivesMapAdmissionsButRequiresLearnedSkill(int selection)
+        {
+            var session = new OnlinePreferences { selectedSkill = selection };
+            int first = selection < 4 ? 1 : 4;
+            int learned = (1 << first) | (1 << selection);
+            Assert.AreEqual(selection, session.ResolveSkill(learned));
+            Assert.AreEqual(-1, session.ResolveSkill(0));
+            Assert.AreEqual(selection, session.ResolveSkill(learned));
+            Assert.AreEqual(first, session.ResolveSkill(1 << first));
+            Assert.AreEqual(first, new OnlinePreferences().ResolveSkill(learned));
+        }
+
         [TestCase("Q4", 2, 5)]
         [TestCase("Q4", 3, 3)]
         [TestCase("Q8", 1, 2)]

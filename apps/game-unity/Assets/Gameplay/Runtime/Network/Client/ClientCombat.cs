@@ -205,12 +205,7 @@ namespace HuyenLo.Probes.Network
                     if (bridge.effects) bridge.effects.PlayLevelUp(rig.transform.position, rig.transform);
                 }
                 self = state;
-                if (!Learned(skill))
-                {
-                    skill = -1;
-                    for (int i = 0; i < Combat.Skills.Length; i++)
-                        if (Learned(i)) { skill = i; break; }
-                }
+                skill = bridge.preferences.ResolveSkill(state.skills);
                 RefreshHud();
             }
 

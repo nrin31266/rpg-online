@@ -126,6 +126,8 @@ Tự dùng bình HP, MP và thức ăn mặc định **tắt**. Nếu bật, nh�
 
 Khi món đồ chạm đất, nhìn dấu chọn phía trên món và tên ở thanh mục tiêu. Nhấn **E** hoặc **Enter** để nhặt. Giữ E không nhặt liên tiếp. Bấm vào món đồ hoặc dùng **Tab** / **Shift+Tab** để khóa mục tiêu khác. Nếu món đã chọn ở ngoài tầm nhặt, nhân vật thử đi tới khi có đường. Số giây trên món đồ là thời gian bảo vệ còn lại. Máy chủ kiểm tra lại quyền, khoảng cách và sức chứa của túi.
 
+Chiêu đã chọn bằng **3, 4, 5** hoặc trong bảng kỹ năng được giữ khi đổi bản đồ và vào hoặc rời Luận Võ Đài trong cùng phiên Online. Chỉ dùng chiêu nhân vật đã học.
+
 **Săn Linh Biến** chỉ ưu tiên Linh Biến thuộc loài đã chọn. Chọn **Tất cả** để áp dụng cho mọi loài. Tắt tùy chọn để bỏ qua toàn bộ Linh Biến.
 
 Khi bật **Tự săn [G]**, nhân vật tìm đồ của mình trong bán kính 3,5 m. Nếu có đường đi an toàn, nhân vật tiến đến món đồ rồi chờ máy chủ xác nhận đã vào tầm 1,5 m mới thử nhặt. Mở túi, cửa hàng, trò chuyện hay xem nhiệm vụ vẫn tiếp tục săn. Hết MP thì chờ hồi. Bấm G, di chuyển hoặc nhảy để ngừng tự săn. Khi gục, vào tỷ thí hay dùng công cụ chẩn đoán đặc biệt, hãy kiểm tra lại chế độ săn. Vòng trong Tùy chọn cho biết phạm vi tìm đồ. Tắt vòng chỉ ẩn phần hiển thị. Món của người khác cần nhặt thủ công khi hết bảo vệ. Nếu túi đầy, dọn chỗ rồi dùng E. Với vật phẩm nhiệm vụ ở xa, xem điểm rơi trong nhật ký **Q**.

@@ -122,7 +122,7 @@ Diệp Lam nói “Trúc Giáp Thú vừa húc đổ cả bụi trúc già. Tìm
 
 Thu 3 Dấu Trọc Khí từ Trúc Giáp Thú ở Trúc Ảnh Lâm. Sau đó hạ một Trúc Giáp Thú Linh Biến và trở lại gặp người hướng dẫn phái đã chọn (Phong Du hoặc Diệp Lam).
 
-**Thưởng:** 1.000 EXP, kèm bí kíp tiến cảnh, vũ khí II đúng phái, Xích Diệm Giáp, 2 đá, 6 bình HP II và 4 bình MP II. **Mở tiếp:** Mở Bạch Vân Nhai và Xích Nham Cốc; Q9 tùy chọn Lv 12 / Q10 Lv 13 cần Q8.
+**Thưởng:** 1.000 EXP, kèm bí kíp tiến cảnh (cấp 10), vũ khí II đúng phái và Xích Diệm Giáp (cấp 11), 2 đá, 6 bình HP II và 4 bình MP II. **Mở tiếp:** Mở Bạch Vân Nhai và Xích Nham Cốc; Q9 tùy chọn Lv 12 / Q10 Lv 13 cần Q8.
 
 <a id="q9--khảo-chiến-đồng-môn--12"></a>
 

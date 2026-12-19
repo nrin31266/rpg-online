@@ -676,13 +676,18 @@ namespace HuyenLo.Probes.UI
                 parts.Add("Vũ khí và bí kíp theo phái");
                 return string.Join(" · ", parts);
             }
+            string RewardName(string id)
+            {
+                var def = catalog?.Get(id);
+                return def == null ? id : $"{def.displayName} (cấp {def.requiredLevel})";
+            }
             string clsItem = playerClass == 2 ? reward.classRewardBowItemId : reward.classRewardSwordItemId;
             if (!string.IsNullOrEmpty(clsItem))
-                parts.Add(catalog?.Get(clsItem)?.displayName ?? clsItem);
+                parts.Add(RewardName(clsItem));
 
             string clsManual = playerClass == 2 ? reward.classRewardManualBowItemId : reward.classRewardManualSwordItemId;
             if (!string.IsNullOrEmpty(clsManual))
-                parts.Add(catalog?.Get(clsManual)?.displayName ?? clsManual);
+                parts.Add(RewardName(clsManual));
 
             return string.Join(" · ", parts);
         }
