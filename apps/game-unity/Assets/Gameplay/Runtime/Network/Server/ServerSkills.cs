@@ -75,8 +75,8 @@ namespace HuyenLo.Probes.Network
             {
                 if (m.hp <= 0 || m.def.boss || m.def.dummy || m.state == State.Return) continue;
                 bool match = request.species < 0 || m.def == p.zone.species[request.species];
-                if (m.linh ? !request.priority : !match) continue;
-                int priority = !m.linh ? 2 : match ? 0 : 1;
+                if (!BambooProbeInput.HuntEligible(match, m.linh, request.priority)) continue;
+                int priority = m.linh ? 0 : 1;
                 float d = (p.Feet - m.pos).sqrMagnitude;
                 if (priority > rank || priority == rank && d >= distance) continue;
                 best = m;
@@ -91,7 +91,7 @@ namespace HuyenLo.Probes.Network
                 float x = best.def.flying ? best.spawn.home.x : best.pos.x;
                 float gap = request.skill >= 4 ? 1.8f : .75f;
                 var lane = best.spawn.walkX;
-                int facing = x - lane.x >= gap ? 1 : -1;
+                int facing = BambooProbeInput.HuntFacing(p.Feet.x, x, lane, gap);
                 var feet = new Vector2(Mathf.Clamp(x - gap * facing, lane.x, lane.y), best.spawn.home.y);
                 if (!p.zone.Ground(feet, out feet, true) || !Reach(feet + Vector2.up * .805f, best, request.skill)) return;
                 if (!p.motor.PlaceOnGround(feet, facing, false)) return;

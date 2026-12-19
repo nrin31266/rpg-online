@@ -159,6 +159,7 @@ namespace HuyenLo.Probes.Network
                     questSpeech = null;
                 }
                 if (merchant) RefreshShop();
+                else if (service != null) RefreshService();
                 else if (Open && (inventory || window == BambooProbeInput.Shortcut.Journey ||
                     window == BambooProbeInput.Shortcut.Gear)) Render();
                 if (state.request != 0 && !state.pending && !string.IsNullOrEmpty(state.message))

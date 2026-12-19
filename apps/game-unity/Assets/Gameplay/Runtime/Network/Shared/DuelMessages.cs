@@ -8,6 +8,13 @@ namespace HuyenLo.Probes.Network
     public enum DuelOp : byte { Invite, ViaHaoVu, Accept, Decline, Cast, Surrender, Return }
     public enum DuelPhase : byte { None, Sent, Received, Holding, Loading, Prepare, Opening, Active, Settling, Result }
 
+    public static class DuelControls
+    {
+        // Opening waits for the backend ACK. Movement continues, combat still waits for Active.
+        public static bool AllowsMovement(this DuelPhase phase) =>
+            phase is DuelPhase.Prepare or DuelPhase.Opening or DuelPhase.Active;
+    }
+
     public struct DuelIntent : IBroadcast
     {
         public int epoch, stake, skill;

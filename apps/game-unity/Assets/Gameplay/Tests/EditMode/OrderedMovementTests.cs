@@ -144,7 +144,29 @@ namespace HuyenLo.Gameplay.Domain.Tests
         }
 
         [Test]
-        public void DiscardingCountdownBurstAcknowledgesTicksWithoutCarryingMotionIntoCombat()
+        public void HuntRespectsSpeciesAndApproachesFromTheNearSide()
+        {
+            Assert.False(BambooProbeInput.HuntEligible(false, true, true));
+            Assert.False(BambooProbeInput.HuntEligible(false, false, true));
+            Assert.False(BambooProbeInput.HuntEligible(true, true, false));
+            Assert.True(BambooProbeInput.HuntEligible(true, true, true));
+            Assert.True(BambooProbeInput.HuntEligible(true, false, false));
+            var lane = new Vector2(0, 10);
+            Assert.AreEqual(-1, BambooProbeInput.HuntFacing(8, 5, lane, .75f));
+            Assert.AreEqual(1, BambooProbeInput.HuntFacing(2, 5, lane, .75f));
+            Assert.AreEqual(1, BambooProbeInput.HuntFacing(11, 9, lane, 1.8f));
+        }
+
+        [Test]
+        public void DuelMovementStartsAfterAdmissionAndEndsAtSettlement()
+        {
+            foreach (DuelPhase phase in System.Enum.GetValues(typeof(DuelPhase)))
+                Assert.AreEqual(phase is DuelPhase.Prepare or DuelPhase.Opening or DuelPhase.Active,
+                    phase.AllowsMovement(), phase.ToString());
+        }
+
+        [Test]
+        public void DiscardingLockedBurstAcknowledgesTicksWithoutCarryingMotionIntoPlay()
         {
             var queue = new InputQueue();
             for (uint tick = 1; tick <= 10; tick++)

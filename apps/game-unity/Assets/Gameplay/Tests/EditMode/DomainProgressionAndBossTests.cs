@@ -7,6 +7,28 @@ namespace HuyenLo.Gameplay.Domain.Tests
     public sealed class DomainProgressionAndBossTests
     {
         [Test]
+        public void DevStepAndBulkPointsRespectCapAndBudget()
+        {
+            var s = new ProgressionState { Level = 8, CurrentExp = 1079, UnspentPoints = 2 };
+            Assert.True(ProgressionCurve.TryAdvanceOneLevel(ref s));
+            Assert.AreEqual((9, 0, 7), (s.Level, s.CurrentExp, s.UnspentPoints));
+            foreach (long invalid in new long[] { -1, 0, 8, long.MaxValue })
+                Assert.False(ProgressionCurve.TrySpendPoints(ref s, 1, invalid));
+            Assert.False(ProgressionCurve.TrySpendPoints(ref s, 4, 2));
+            Assert.True(ProgressionCurve.TrySpendPoints(ref s, 1, 7));
+            Assert.AreEqual((7, 0), (s.Vit, s.UnspentPoints));
+            for (int lv = 10; lv <= 20; lv++)
+            {
+                Assert.True(ProgressionCurve.TryAdvanceOneLevel(ref s));
+                Assert.AreEqual(lv, s.Level);
+            }
+            Assert.False(ProgressionCurve.TryAdvanceOneLevel(ref s));
+            Assert.AreEqual(55, s.UnspentPoints);
+            Assert.AreEqual(33, ProgressionCurve.ComputeMobExp(7, 6, false, false, false));
+            Assert.AreEqual(33 * 4, ProgressionCurve.ComputeMobExp(7, 7, false, false, false));
+        }
+
+        [Test]
         public void OnlineDuelResolvesBothHitsBeforeTheDeadlineAndUsesNoIdTieBreaker()
         {
             foreach (var (a, b) in new[] { (1L, 20L), (20L, 1L) })
@@ -122,7 +144,7 @@ namespace HuyenLo.Gameplay.Domain.Tests
             int bossLv20 = ProgressionCurve.ComputeMobExp(20, 20, isDummy: false, isLinhBien: false, isBoss: true);
             int normalLv20AtCap = ProgressionCurve.ComputeMobExp(20, 20, isDummy: false, isLinhBien: false, isBoss: false);
 
-            Assert.AreEqual(38, normalLv8); // round(10 + 20 + 7.68) = 38
+            Assert.AreEqual(38 * 4, normalLv8); // round(10 + 20 + 7.68) = 38
             Assert.AreEqual(normalLv8 * 3, linhLv8);
             Assert.AreEqual(0, bossLv20, "Boss must grant 0 direct EXP");
             Assert.AreEqual(0, normalLv20AtCap, "Lv 20 cap grants 0 regular EXP");

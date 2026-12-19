@@ -268,8 +268,8 @@ namespace HuyenLo.Gameplay.Domain.Tests
             StringAssert.DoesNotContain("320", Summary("Q5", 0));
             StringAssert.DoesNotContain("arm_1_hac_giap", Summary("Q4", 0, items: false));
             var reward = QuestCatalog.Get("Q11").reward;
-            StringAssert.Contains("670 EXP", Summary("Q11", 1));
-            StringAssert.Contains("cấp 17", Summary("Q11", 1));
+            StringAssert.Contains($"{3000:N0} EXP", Summary("Q11", 1));
+            StringAssert.DoesNotContain("cấp 17", Summary("Q11", 1));
             StringAssert.Contains(reward.classRewardSwordItemId, Summary("Q11", 1));
             StringAssert.Contains(reward.classRewardManualBowItemId, Summary("Q11", 2));
             StringAssert.DoesNotContain(reward.classRewardSwordItemId, Summary("Q11", 0));

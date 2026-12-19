@@ -302,6 +302,7 @@ namespace HuyenLo.Probes.Network
                 skill = index;
                 if (Arena)
                 {
+                    if (!bridge.economy.CanFight) return;
                     float time = Time.unscaledTime;
                     if (time >= locked && time >= ready[index] && time >= nextHunt)
                     {

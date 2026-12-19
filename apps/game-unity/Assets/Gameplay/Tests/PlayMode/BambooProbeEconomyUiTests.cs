@@ -353,11 +353,11 @@ namespace HuyenLo.ProbeTests
             {
                 var inv = Window("Inventory").gameObject.AddComponent<ArenaInventoryWindow>();
                 long used = -1;
-                int attribute = -1, skill = -1;
+                int attribute = -1, skill = -1, bulk = -1;
                 inv.BindOnline(new ArenaInventoryWindow.OnlineInventory {
                     theme = theme, catalog = economy.Catalog, bag = bag, visual = visual,
                     profile = new PlayerProfileSnapshot { characterName = "Thử", level = 1, getEquipped = _ => null },
-                    learned = 1, points = 2, use = id => used = id, allocate = idx => attribute = idx, choose = idx => skill = idx
+                    learned = 1, points = 2, use = id => used = id, allocate = idx => attribute = idx, allocateMany = idx => bulk = idx, choose = idx => skill = idx
                 });
                 inv.Open();
                 yield return null;
@@ -396,6 +396,12 @@ namespace HuyenLo.ProbeTests
                 Focus("Add1");
                 yield return BagKey(Key.Enter);
                 Assert.AreEqual(0, attribute);
+                yield return BagKey(Key.RightArrow);
+                Focus("AddAmount");
+                yield return BagKey(Key.E);
+                Assert.AreEqual(0, bulk);
+                yield return BagKey(Key.LeftArrow);
+                Focus("Add1");
                 yield return BagKey(Key.UpArrow);
                 Focus("TabAttr");
                 yield return BagKey(Key.RightArrow);
@@ -405,6 +411,51 @@ namespace HuyenLo.ProbeTests
                 yield return Press(Key.Digit1, inv.transform, inventory: inv);
                 Assert.AreEqual(0, skill);
                 inv.gameObject.SetActive(false);
+
+                var services = new OnlineServices {
+                    bag = bag, storage = new InventoryContainer(40, () => 999), theme = theme,
+                    catalog = economy.Catalog, level = 20, playerClass = 1, back = () => { },
+                    move = (deposit, id) => used = deposit ? id : -1,
+                    enhance = id => used = id
+                };
+                var storage = Window("Storage").gameObject.AddComponent<ArenaStorageWindow>();
+                storage.Online = services;
+                storage.Open();
+                used = 0;
+                yield return Press(Key.Tab, storage.transform);
+                Focus("DepositTab");
+                yield return Press(Key.DownArrow, storage.transform);
+                Focus("StorSlot_0");
+                yield return Press(Key.Enter, storage.transform);
+                Assert.AreEqual(771, used);
+                Assert.AreEqual(4, bag.GetSlot(0).quantity);
+                storage.gameObject.SetActive(false);
+                for (int i = 1; i <= 2; i++)
+                    Assert.True(bag.TryRestoreSlot(i, new ItemInstance { instanceId = 771 + i, templateId = "wpn_kiem_1_bach_hac",
+                        quantity = 1, enhanceLevel = 2 - i }));
+                var forge = Window("Enhance").gameObject.AddComponent<ArenaEnhanceWindow>();
+                forge.Online = services;
+                forge.Open();
+                yield return Press(Key.E, forge.transform);
+                Assert.AreEqual(772, used);
+                forge.gameObject.SetActive(false);
+                int transfers = 0;
+                services.transfer = (source, target) => {
+                    Assert.AreEqual((772L, 773L), (source, target));
+                    transfers++;
+                };
+                var transfer = Window("Transfer").gameObject.AddComponent<ArenaTransferWindow>();
+                transfer.Online = services;
+                transfer.Open();
+                yield return Press(Key.E, transfer.transform);
+                yield return Press(Key.RightArrow, transfer.transform);
+                Focus("TrSlot_1");
+                yield return Press(Key.Enter, transfer.transform);
+                Assert.AreEqual(0, transfers);
+                yield return Press(Key.Digit1, transfer.transform);
+                Assert.AreEqual(1, transfers);
+                Assert.AreEqual(1, bag.GetSlot(1).enhanceLevel);
+                transfer.gameObject.SetActive(false);
 
                 var shop = Window("Shop").gameObject.AddComponent<ArenaShopWindow>();
                 int count = 0;

@@ -3,7 +3,7 @@ using HuyenLo.Gameplay.Domain;
 
 namespace HuyenLo.Probes.Network
 {
-    public enum QuestOp : byte { Accept, Talk, Rack, Choose, TurnIn, Allocate, Learn, Recover, PlaceSeal }
+    public enum QuestOp : byte { Accept, Talk, Rack, Choose, TurnIn, Allocate, Learn, Recover, PlaceSeal, AllocateMany, DevLevel, DevGold }
 
     public struct QuestIntent : IBroadcast
     {

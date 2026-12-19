@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Collections.Generic;
 using HuyenLo.Gameplay.Domain;
 using HuyenLo.Probes.Economy;
@@ -175,6 +176,13 @@ namespace HuyenLo.Probes.Network
             {
                 if (!bridge.sharedHud) return;
                 if (worldMarker) worldMarker.gameObject.SetActive(false);
+                if (InArena)
+                {
+                    bridge.sharedHud.PresentOnlineFocus(Zone.theme,
+                        CanMoveInDuel ? $"{duel.opponent} · Lv.{duel.level}" : null,
+                        "Đối thủ", CanFight ? "[E] Tấn công" : "Chuẩn bị", true, duel.opponentHp, duel.maxHp);
+                    return;
+                }
                 if (bridge.combat.HasTarget) return;
                 int npc = NearbyNpc();
                 RectTransform focusRoot = null;
@@ -363,7 +371,6 @@ namespace HuyenLo.Probes.Network
                 bridge.hud.Focus(0);
                 CloseChat();
                 if (frame) frame.gameObject.SetActive(false);
-                if (bagPanel) bagPanel.gameObject.SetActive(false);
                 overlay.gameObject.SetActive(true);
                 overlay.SetAsLastSibling();
                 dialogue = CreateRect("OnlineDialogue", overlay);
@@ -391,20 +398,23 @@ namespace HuyenLo.Probes.Network
                     q.questId == "Q6" && q.group == 0 && id is 4 or 5)) Offer("Nhiệm vụ", QuestOp.Talk);
                 else if (id is 4 or 5 && q.questId == "Q6" && q.group == 2)
                     options.Add(("Nhập phái", () => { CloseWindow(); ToggleJournal(); }));
-                void Service(string label, int tab) => options.Add((label, () => {
-                    if (tab == 3) { OpenMerchant(id); return; }
-                    CloseWindow();
-                    ToggleWindow(BambooProbeInput.Shortcut.Gear, service: true);
-                    SelectTab(tab);
-                }));
                 if (id == (int)NpcId.MocAn)
                 {
-                    Service("Kho đồ", 1);
+                    options.Add(("Kho đồ", () => OpenService(ArenaModalKind.Storage)));
                     options.Add(("Nghỉ ngơi", () => { CloseWindow(); Trade(EconomyOp.Rest); }));
-                    Service("Tiện ích", 3);
+                    options.Add(("Tiện ích", () => OpenMerchant(id)));
                 }
-                else if (id is (int)NpcId.YenThao or (int)NpcId.BachLuyen) Service("Cửa hàng", 3);
-                if (id == (int)NpcId.BachLuyen) Service("Cường hóa / Chuyển", 0);
+                else if (id is (int)NpcId.YenThao or (int)NpcId.BachLuyen)
+                    options.Add(("Cửa hàng", () => OpenMerchant(id)));
+                if (id == (int)NpcId.BachLuyen)
+                {
+                    var sample = Items.FirstOrDefault(i => i.location == 0 && i.templateId == "mat_nam_suong" && i.binding == 2);
+                    if (q.questId == "Q4" && q.group == 4 && sample.id > 0)
+                        options.Add(("Bán mẫu Nấm Sương · 2 V", () => ConfirmAction("Bán mẫu Nấm Sương với giá 2 vàng?",
+                            () => { CloseWindow(); Trade(EconomyOp.Sell, sample.id, npc: id); })));
+                    options.Add(("Cường hóa", () => OpenService(ArenaModalKind.Enhance)));
+                    options.Add(("Chuyển cấp", () => OpenService(ArenaModalKind.Transfer)));
+                }
                 if (id == 6) options.Add(("Tỷ thí", () => { CloseWindow(); Challenge(true); }));
                 options.Add(("Trò chuyện", () => { CloseWindow(); Speak(id, ArenaNpcDialogueWindow.NpcAmbientReply((NpcId)id)); }));
                 options.Add(("Đóng", CloseWindow));

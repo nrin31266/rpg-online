@@ -224,12 +224,13 @@ namespace HuyenLo.Gameplay.Domain.Tests
             q.OnActionTriggered("UseMpPotion");
             Assert.IsTrue(q.MpPotionTutorialCompleted);
 
-            // Q7: Enhance ring + equip -> 83 EXP
+            // Q7: Enhance ring + equip -> 500 EXP
             Assert.IsTrue(q.TryAcceptQuest("Q7", 7, 2, out _));
             q.OnActionTriggered("EnhanceRingPlus1");
             q.OnItemEquipped("ring_1_thanh_phong");
             Assert.IsTrue(q.TryTurnInQuest("Q7", 2, out var r7, out _));
-            Assert.AreEqual(83, r7.exp);
+            Assert.AreEqual(500, r7.exp);
+            Assert.AreEqual(0, r7.catchUpTargetLevel);
 
             // Q8: Collect 3 q_dau_troc_khi BEFORE Linh Bien kill counts
             Assert.IsTrue(q.TryAcceptQuest("Q8", 8, 2, out _));
@@ -241,7 +242,8 @@ namespace HuyenLo.Gameplay.Domain.Tests
             Assert.AreEqual(QuestState.InProgress, q.GetQuestState("Q8", 8), "Normal mob must not complete Linh Bien objective");
             q.OnMobKilled("arena-131", isLinhBien: true, isBoss: false, mapId: "TrucAnhLam");
             Assert.IsTrue(q.TryTurnInQuest("Q8", 2, out var r8, out _));
-            Assert.AreEqual(108, r8.exp);
+            Assert.AreEqual(1000, r8.exp);
+            Assert.AreEqual(0, r8.catchUpTargetLevel);
             Assert.AreEqual("man_tam_tinh_cung_pho", r8.classRewardManualBowItemId);
 
             // Q9 (optional) & Q10 can run in parallel at Lv13 without Q9 blocking Q10
@@ -260,14 +262,16 @@ namespace HuyenLo.Gameplay.Domain.Tests
             Assert.AreEqual(0, q.GetStepProgress("Q10"));
             q.OnItemCollected("q_vat_chung_doat_mach", 2, "XichNhamCoc");
             Assert.IsTrue(q.TryTurnInQuest("Q10", 2, out var r10, out _));
-            Assert.AreEqual(480, r10.exp);
+            Assert.AreEqual(2000, r10.exp);
+            Assert.AreEqual(0, r10.catchUpTargetLevel);
 
             q.OnActionTriggered("CompletePvpMatch");
             Assert.IsTrue(q.TryTurnInQuest("Q9", 2, out var r9, out _));
-            Assert.AreEqual(270, r9.exp);
+            Assert.AreEqual(1350, r9.exp);
+            Assert.AreEqual(0, r9.catchUpTargetLevel);
             Assert.AreEqual(200, r9.gold);
 
-            // Q11: 4 Materials -> LamBa -> BachLuyen -> 3 seals in arbitrary order -> 670 EXP + Rare III Bow
+            // Q11: 4 Materials -> LamBa -> BachLuyen -> 3 seals in arbitrary order -> 3000 EXP + Rare III Bow
             Assert.IsTrue(q.TryAcceptQuest("Q11", 15, 2, out _));
             q.OnItemCollected("q_nguyen_lieu_co_an", 4, mapId: "XichNhamCoc");
             q.OnNpcTalked("LamBa");
@@ -277,7 +281,8 @@ namespace HuyenLo.Gameplay.Domain.Tests
             q.OnPropInteracted("SealPlacement_2");
             Assert.AreEqual(7, q.Q11PlacedSealsMask);
             Assert.IsTrue(q.TryTurnInQuest("Q11", 2, out var r11, out _));
-            Assert.AreEqual(670, r11.exp);
+            Assert.AreEqual(3000, r11.exp);
+            Assert.AreEqual(0, r11.catchUpTargetLevel);
             Assert.AreEqual("wpn_cung_3_tru_ta", r11.classRewardBowItemId);
 
             // Q12: Enter CoAnCamDia -> 6 arena-218 -> arena-141 Boss -> 1000 Gold

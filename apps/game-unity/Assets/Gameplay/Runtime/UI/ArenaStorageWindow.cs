@@ -6,9 +6,27 @@ using UnityEngine.UI;
 
 namespace HuyenLo.Probes.UI
 {
+    // UI reads server snapshots. All mutations go through the Online intent callbacks.
+    public sealed class OnlineServices
+    {
+        public ArenaUiTheme theme;
+        public InventoryContainer bag, storage;
+        public ArenaItemCatalog catalog;
+        public int level, playerClass;
+        public long gold;
+        public System.Action back, rest, openTransfer, openEnhance;
+        public System.Action<long> enhance;
+        public System.Action<long, long> transfer;
+        public System.Action<bool, long> move;
+    }
+
     public sealed class ArenaStorageWindow : MonoBehaviour
     {
         [SerializeField] private ArenaUiRouter router;
+        public OnlineServices Online { get; set; }
+        private ArenaUiTheme Theme => Online?.theme ?? router.Theme;
+        private string BackLabel => Online != null ? "Đóng [2]" : router.BackCommandLabel;
+        private void Back() { if (Online != null) Online.back(); else router.Back(); }
         private bool built;
         private TMP_Text backLabel;
         private bool depositMode; // false = Kho 40 ô (Rút), true = Hành trang 60 ô (Gửi)
@@ -24,10 +42,13 @@ namespace HuyenLo.Probes.UI
 
         private long selectedInstanceId;
 
+        public bool Depositing => depositMode;
+        public void SwitchTab() => (depositMode ? withdrawTabBtn : depositTabBtn).onClick.Invoke();
+
         public void Open()
         {
             EnsureBuilt();
-            backLabel.text = router.BackCommandLabel;
+            backLabel.text = BackLabel;
             depositMode = false;
             selectedInstanceId = 0;
             Refresh();
@@ -38,7 +59,7 @@ namespace HuyenLo.Probes.UI
             if (built) return;
             built = true;
             if (router == null) router = GetComponentInParent<ArenaUiRouter>();
-            var theme = router.Theme;
+            var theme = Theme;
 
             var bg = ArenaUiStyle.CreateSlicedImage("StorageFrame", transform, theme.panel, 1.0f);
             bg.rectTransform.sizeDelta = new Vector2(760, 500);
@@ -66,7 +87,12 @@ namespace HuyenLo.Probes.UI
 
             withdrawTabBtn = ArenaUiStyle.CreateTabButton("WithdrawTab", topBar, theme, "Kho Mộc An (Rút)", 148, 28, 13f, () => { depositMode = false; selectedInstanceId = 0; Refresh(); });
             depositTabBtn = ArenaUiStyle.CreateTabButton("DepositTab", topBar, theme, "Hành Trang (Gửi)", 148, 28, 13f, () => { depositMode = true; selectedInstanceId = 0; Refresh(); });
-            ArenaUiStyle.CreateButton("RestBtn", topBar, theme, "Nghỉ ngơi", 100, 28, 13f, () => { router.ShowToast(router.Economy.TryRestAtMocAn()); Refresh(); });
+            ArenaUiStyle.CreateButton("RestBtn", topBar, theme, "Nghỉ ngơi", 100, 28, 13f, () =>
+            {
+                if (Online != null) { Online.rest(); return; }
+                router.ShowToast(router.Economy.TryRestAtMocAn());
+                Refresh();
+            });
             capacityText = ArenaUiStyle.CreateText("Capacity", topBar, theme, "Kho: 0/40 · Túi: 0/60", 13.5f, ArenaUiStyle.TextGold, TextAlignmentOptions.MidlineRight, bold: true);
             capacityText.rectTransform.sizeDelta = new Vector2(260, 28);
 
@@ -133,7 +159,7 @@ namespace HuyenLo.Probes.UI
 
             var commands = ArenaUiStyle.CreateWindowCommands(bg.rectTransform);
             confirmBtn = ArenaUiStyle.CreateWindowCommand("ConfirmStorage", commands, theme, "Lấy về túi [1]", 192f, false, BeginQuantity);
-            var backButton = ArenaUiStyle.CreateWindowCommand("CloseWindow", commands, theme, router.BackCommandLabel, 122f, true, router.Back);
+            var backButton = ArenaUiStyle.CreateWindowCommand("CloseWindow", commands, theme, BackLabel, 122f, true, Back);
             backLabel = backButton.GetComponentInChildren<TMP_Text>();
             confirmLabel = confirmBtn.GetComponentInChildren<TMP_Text>();
         }
@@ -141,15 +167,17 @@ namespace HuyenLo.Probes.UI
         public void Refresh()
         {
             if (!built) return;
-            var econ = router.Economy;
-            var combat = router.Combat;
-            if (econ == null || econ.Catalog == null) return;
+            var bag = Online?.bag ?? router?.Economy?.Bag;
+            var catalog = Online?.catalog ?? router?.Economy?.Catalog;
+            if (bag == null || catalog == null) return;
+            var combat = router?.Combat;
+            var storage = Online?.storage ?? router.Economy.Storage;
 
-            ArenaUiStyle.SetTabActive(withdrawTabBtn, router.Theme, !depositMode);
-            ArenaUiStyle.SetTabActive(depositTabBtn, router.Theme, depositMode);
-            capacityText.text = $"Kho: {econ.Storage.UsedSlots}/{econ.Storage.Capacity} · Túi: {econ.Bag.UsedSlots}/{econ.Bag.Capacity}";
+            ArenaUiStyle.SetTabActive(withdrawTabBtn, Theme, !depositMode);
+            ArenaUiStyle.SetTabActive(depositTabBtn, Theme, depositMode);
+            capacityText.text = $"Kho: {storage.UsedSlots}/{storage.Capacity} · Túi: {bag.UsedSlots}/{bag.Capacity}";
 
-            var container = depositMode ? econ.Bag : econ.Storage;
+            var container = depositMode ? bag : storage;
             ItemInstance selectedInst = null;
 
             for (int i = 0; i < gridSlots.Count; i++)
@@ -162,20 +190,20 @@ namespace HuyenLo.Probes.UI
                 }
                 slot.gameObject.SetActive(true);
                 var inst = container.GetSlot(i);
-                var def = inst != null ? econ.Catalog.Get(inst.templateId) : null;
+                var def = inst != null ? catalog.Get(inst.templateId) : null;
                 bool canMove = inst != null && def != null && (!depositMode || (def.canStoreInStorage && inst.binding != ItemBinding.QuestBound));
                 bool isSel = inst != null && inst.instanceId == selectedInstanceId;
-                slot.BindInstance(router.Theme, inst, def, isSel, unavailable: inst != null && !canMove);
+                slot.BindInstance(Theme, inst, def, isSel, unavailable: inst != null && !canMove);
                 if (isSel) selectedInst = inst;
             }
 
             if (selectedInst != null)
             {
-                var def = econ.Catalog.Get(selectedInst.templateId);
+                var def = catalog.Get(selectedInst.templateId);
                 string warn = depositMode && (!def.canStoreInStorage || selectedInst.binding == ItemBinding.QuestBound)
                     ? "Vật phẩm nhiệm vụ không thể gửi kho"
                     : "";
-                detailsPanel.ShowInstance(selectedInst, def, combat != null ? combat.PlayerLevel : 1, combat != null ? combat.PlayerClass : 0, false, warn);
+                detailsPanel.ShowInstance(selectedInst, def, Online?.level ?? (combat != null ? combat.PlayerLevel : 1), Online?.playerClass ?? (combat != null ? combat.PlayerClass : 0), false, warn);
             }
             else
             {
@@ -186,7 +214,7 @@ namespace HuyenLo.Probes.UI
 
         private void OnSlotClicked(int idx)
         {
-            var container = depositMode ? router.Economy.Bag : router.Economy.Storage;
+            var container = depositMode ? Online?.bag ?? router.Economy.Bag : Online?.storage ?? router.Economy.Storage;
             if (idx >= container.Capacity) return;
             var inst = container.GetSlot(idx);
             selectedInstanceId = inst != null ? inst.instanceId : 0;
@@ -197,6 +225,7 @@ namespace HuyenLo.Probes.UI
         {
             if (selectedInstanceId == 0) return;
             long item = selectedInstanceId;
+            if (Online != null) { Online.move(depositMode, item); return; }
             bool deposit = depositMode;
             var econ = router.Economy;
             if (econ == null) return;

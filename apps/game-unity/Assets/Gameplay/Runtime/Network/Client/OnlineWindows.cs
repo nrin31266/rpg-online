@@ -40,17 +40,114 @@ namespace HuyenLo.Probes.Network
                 bridge.hud.FitPanel((RectTransform)dialogue.Find("ShopFrame"));
             }
 
-            InventoryContainer ReadBag()
+            InventoryContainer ReadBag(int location = 0)
             {
-                var bag = new InventoryContainer(ArenaEconomySession.BagCapacity,
+                var bag = new InventoryContainer(location == 0 ? ArenaEconomySession.BagCapacity : ArenaEconomySession.StorageCapacity,
                     () => throw new System.InvalidOperationException("Read-only inventory snapshot"));
                 foreach (var item in Items)
-                    if (item.location == 0 && !bag.TryRestoreSlot(item.slot, item.Instance()))
+                    if (item.location == location && !bag.TryRestoreSlot(item.slot, item.Instance()))
                         throw new System.InvalidOperationException("Invalid inventory snapshot");
                 return bag;
             }
 
             void RefreshShop() => merchant.UpdateOnline(ReadBag(), state.gold, state.level, owner.playerClass);
+
+            OnlineServices service;
+            System.Action renderService;
+
+            void OpenService(ArenaModalKind kind)
+            {
+                if (InArena || quantityPrompt || confirmationBox) return;
+                CloseWindow();
+                overlay.gameObject.SetActive(true);
+                overlay.SetAsLastSibling();
+                dialogue = CreateRect(kind.ToString(), overlay);
+                Stretch(dialogue);
+                service = new OnlineServices {
+                    theme = Zone.theme, catalog = Zone.catalog, back = BackWindow,
+                    openEnhance = () => OpenService(ArenaModalKind.Enhance),
+                    openTransfer = () => OpenService(ArenaModalKind.Transfer),
+                    rest = () => { if (CanSubmit()) Trade(EconomyOp.Rest); },
+                    move = MoveStoredItem, enhance = EnhanceItem, transfer = TransferItem
+                };
+                RefreshService();
+                var host = dialogue.gameObject;
+                if (kind == ArenaModalKind.Storage)
+                {
+                    var storage = host.AddComponent<ArenaStorageWindow>();
+                    storage.Online = service;
+                    renderService = storage.Refresh;
+                    storage.Open();
+                }
+                else if (kind == ArenaModalKind.Enhance)
+                {
+                    var forge = host.AddComponent<ArenaEnhanceWindow>();
+                    forge.Online = service;
+                    renderService = forge.Refresh;
+                    forge.Open();
+                }
+                else
+                {
+                    var transfer = host.AddComponent<ArenaTransferWindow>();
+                    transfer.Online = service;
+                    renderService = transfer.Refresh;
+                    transfer.Open();
+                }
+                bridge.hud.FitPanel((RectTransform)dialogue.Find(kind + "Frame"));
+                cursor.Handle(null, dialogue, Zone.theme);
+            }
+
+            void RefreshService()
+            {
+                service.bag = ReadBag();
+                service.storage = ReadBag(1);
+                service.gold = state.gold;
+                service.level = state.level;
+                service.playerClass = owner.playerClass;
+                renderService?.Invoke();
+            }
+
+            void MoveStoredItem(bool deposit, long id)
+            {
+                if (!CanSubmit()) return;
+                var entry = Items.FirstOrDefault(i => i.id == id && i.location == (deposit ? 0 : 1));
+                if (entry.id <= 0) return;
+                bool Submit(int count)
+                {
+                    if (!CanSubmit()) return false;
+                    if (count < 1 || !Items.Any(i => i.id == id && i.location == entry.location && i.quantity >= count))
+                    { Toast("Số lượng không hợp lệ"); return false; }
+                    Trade(deposit ? EconomyOp.Deposit : EconomyOp.Withdraw, id, count);
+                    return true;
+                }
+                if (entry.quantity == 1) Submit(1);
+                else AskAmount(deposit ? "Số lượng gửi vào kho" : "Số lượng lấy về túi", Submit);
+            }
+
+            void EnhanceItem(long id)
+            {
+                var item = service.bag.FindByInstanceId(id);
+                if (item == null) return;
+                var def = Zone.catalog.Get(item.templateId);
+                if (!EnhancementRules.TryGetNextStepCost(def, item.enhanceLevel, out var cost, out var reason))
+                { Toast(reason); return; }
+                ConfirmAction($"Cường hóa {def.displayName} · {cost.successRatePct}%?\n{cost.goldCost:N0} vàng · {cost.stoneCost} đá",
+                    () => Trade(EconomyOp.Enhance, id));
+            }
+
+            void TransferItem(long source, long target)
+            {
+                var from = service.bag.FindByInstanceId(source);
+                var to = service.bag.FindByInstanceId(target);
+                if (from == null || to == null) return;
+                var src = Zone.catalog.Get(from.templateId);
+                var dst = Zone.catalog.Get(to.templateId);
+                if (!EnhancementRules.ValidateTransfer(from, src, to, dst, service.level, service.playerClass,
+                    out int gold, out int stones, out int level, out var reason))
+                { Toast(reason); return; }
+                ConfirmAction($"Mất {src.displayName} để chuyển sang {dst.displayName} +{level}?\n{gold:N0} vàng · {stones} đá",
+                    () => Trade(EconomyOp.Transfer, source, target: target));
+            }
 
             ArenaInventoryWindow inventory;
             RectTransform confirmationBox;
@@ -73,6 +170,13 @@ namespace HuyenLo.Probes.Network
                     attributes = new CharacterAttributes { str = quest.str, vit = quest.vit, intel = quest.intl, agi = quest.agi },
                     skill = bridge.combat.SelectedSkill, learned = bridge.combat.Status.skills,
                     back = CloseWindow, allocate = index => { if (CanSubmit()) ActQuest(QuestOp.Allocate, index); },
+                    allocateMany = index => AskAmount($"Cộng điểm · Còn {quest.points} điểm", count =>
+                    {
+                        if (count < 1 || count > quest.points) { Toast($"Chỉ còn {quest.points} điểm"); return false; }
+                        if (!CanSubmit()) return false;
+                        ActQuest(QuestOp.AllocateMany, index, count);
+                        return true;
+                    }),
                     sort = () => { if (CanSubmit()) Trade(EconomyOp.Sort); },
                     choose = index => { bridge.combat.ChooseSkill(index); RefreshInventory(); },
                     use = UseSelected, split = SplitSelected, discard = ConfirmDiscard
@@ -113,20 +217,29 @@ namespace HuyenLo.Probes.Network
             void ConfirmDiscard(long id)
             {
                 var entry = Items.FirstOrDefault(i => i.id == id && i.location == 0);
-                if (entry.id <= 0 || confirmationBox) return;
+                if (entry.id <= 0) return;
+                ConfirmAction($"Hủy {Zone.catalog.Get(entry.templateId).displayName} ×{entry.quantity}?",
+                    () => Trade(EconomyOp.Discard, id, entry.quantity));
+            }
+
+            void ConfirmAction(string title, System.Action apply)
+            {
+                if (confirmationBox || !CanSubmit()) return;
+                long revision = state.revision;
                 cursor.SaveFocus();
                 confirmationBox = CreateRect("ConfirmDiscard", overlay);
                 Stretch(confirmationBox);
                 confirmationBox.gameObject.AddComponent<Image>().color = new Color(0, 0, 0, .55f);
                 var box = Panel(confirmationBox, "Confirm", 426, 160);
-                Label(box, $"Hủy {Zone.catalog.Get(entry.templateId).displayName} ×{entry.quantity}?", 0, 33, 396, 56, 16, TextGold);
+                Label(box, title, 0, 33, 396, 56, 16, TextGold);
                 Btn(box, "Quay lại [2]", -87, -40, 156, CancelDiscard);
                 Btn(box, "Xác nhận", 87, -40, 156, () =>
                 {
                     CancelDiscard();
-                    if (CanSubmit() && Items.Any(i => i.id == id && i.location == 0 && i.quantity == entry.quantity))
-                        Trade(EconomyOp.Discard, id, entry.quantity);
+                    if (revision != state.revision) { Toast("Hành trang đã thay đổi, hãy chọn lại"); return; }
+                    if (CanSubmit()) apply();
                 });
+                cursor.Handle(null, confirmationBox, Zone.theme);
             }
 
             void CancelDiscard()
@@ -309,7 +422,8 @@ namespace HuyenLo.Probes.Network
                 inventory = null;
                 merchant = null;
                 if (frame) frame.gameObject.SetActive(false);
-                if (bagPanel) bagPanel.gameObject.SetActive(false);
+                service = null;
+                renderService = null;
                 if (dialogue)
                 {
                     dialogue.gameObject.SetActive(false);
@@ -321,7 +435,7 @@ namespace HuyenLo.Probes.Network
                 overlay.gameObject.SetActive(false);
             }
 
-            void ToggleWindow(Shortcut next, bool service = false)
+            void ToggleWindow(Shortcut next)
             {
                 if (modal || Editing || showDeath || bridge.hud.Inspecting) return;
                 if (inventory && next is Shortcut.Gear or Shortcut.Skills or Shortcut.Attributes)
@@ -343,60 +457,12 @@ namespace HuyenLo.Probes.Network
                 bridge.hud.Focus(0);
                 overlay.gameObject.SetActive(true);
                 overlay.SetAsLastSibling();
-                if (!service && next is Shortcut.Gear or Shortcut.Skills or Shortcut.Attributes)
+                if (next is Shortcut.Gear or Shortcut.Skills or Shortcut.Attributes)
                 {
                     OpenInventory(next);
                     return;
                 }
-                if (next == Shortcut.Gear)
-                {
-                    shop = Nearby();
-                    SelectTab(0);
-                    return;
-                }
                 Render();
-            }
-
-            // The storage/forge panel rebuilds its actions after each transaction.
-            // Keep keyboard focus in the service, even when the selected item disappears.
-            bool ServiceKeys(Keyboard keys)
-            {
-                var focus = EventSystem.current?.currentSelectedGameObject;
-                if (keys.tabKey.wasPressedThisFrame)
-                {
-                    SelectTab((tab + (keys.shiftKey.isPressed ? 2 : 1)) % 3);
-                    return true;
-                }
-                if (focus && details && focus.transform.IsChildOf(details) && keys.leftArrowKey.wasPressedThisFrame &&
-                    focus.transform.localPosition.x < 150)
-                {
-                    FocusServiceCell();
-                    return true;
-                }
-                if (!focus || !focus.TryGetComponent<ItemSlotView>(out var slot) || !slot.name.StartsWith("Cell"))
-                    return false;
-                int index = System.Array.IndexOf(cells, slot);
-                if (index < 0) return false;
-                bool enter = keys.enterKey.wasPressedThisFrame || keys.numpadEnterKey.wasPressedThisFrame ||
-                    keys.eKey.wasPressedThisFrame || keys.digit1Key.wasPressedThisFrame;
-                if (enter || (keys.rightArrowKey.wasPressedThisFrame && (index % Columns == Columns - 1 ||
-                    !cells[index + 1].button.IsInteractable())))
-                {
-                    if (details)
-                        foreach (var b in details.GetComponentsInChildren<Button>())
-                            if (b.IsInteractable() && b.name != "+" && b.name != "−") { b.Select(); return true; }
-                    return true;
-                }
-                return false;
-            }
-
-            void FocusServiceCell()
-            {
-                int index = System.Array.FindIndex(cells, c => c.button.IsInteractable() &&
-                    inspected.HasValue && c.BoundInstanceId == inspected.Value.id);
-                if (index < 0) index = System.Array.FindIndex(cells, c => c.button.IsInteractable());
-                if (index >= 0) cells[index].button.Select();
-                else bagTabs[tab == 0 ? 1 : 0].Select();
             }
 
             bool Navigate(Keyboard keys)
@@ -416,7 +482,6 @@ namespace HuyenLo.Probes.Network
                     return true;
                 }
                 if (confirmationBox) { cursor.Handle(keys, confirmationBox, Zone.theme); return true; }
-                if (bagPanel && bagPanel.gameObject.activeInHierarchy && !dialogue && ServiceKeys(keys)) return true;
                 var key = BambooProbeInput.ReadShortcut(keys);
                 if (keys.iKey.wasPressedThisFrame) key = Shortcut.Gear;
                 if (key is Shortcut.None or Shortcut.Chat)

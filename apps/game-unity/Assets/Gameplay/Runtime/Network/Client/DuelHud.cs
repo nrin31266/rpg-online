@@ -22,6 +22,7 @@ namespace HuyenLo.Probes.Network
             int wager = 1000;
             uint candidate;
             internal bool InArena => Zone.id == LuanVoDaiZoneId;
+            internal bool CanMoveInDuel => duel.phase.AllowsMovement();
             internal bool CanFight => duel.phase == DuelPhase.Active;
 
             void CreateSocial()
@@ -45,18 +46,22 @@ namespace HuyenLo.Probes.Network
                     tracker.gameObject.SetActive(false);
                     quick[2].transform.parent.gameObject.SetActive(false);
                 }
-                var score = Panel(canvas, "DuelScore", 350, 78);
+                var score = Panel(canvas, "DuelScore", 372, bridge.sharedHud ? 58 : 80);
                 score.GetComponent<Image>().raycastTarget = false;
-                score.anchorMin = score.anchorMax = new Vector2(.54f, 1);
-                score.anchoredPosition = Vector2.down * 46;
-                clock = Label(score, "Đang vào đài…", 0, 0, 332, 72, 16, TextGold);
-                surrender = Btn(canvas, "Đầu hàng", -86, -75, 144, () => {
-                    conceding = true;
-                    Dialog("Xác nhận đầu hàng", "Đối thủ nhận 90% quỹ. Trận này không tính Q9.",
-                        "Đầu hàng", () => DuelAction(DuelOp.Surrender), "Đánh tiếp", ClearDialog);
-                });
+                score.anchorMin = score.anchorMax = new Vector2(.5f, .81f);
+                score.anchoredPosition = Vector2.zero;
+                clock = Label(score, "Đang vào đài…", 0, 0, 356, bridge.sharedHud ? 54 : 76, 15, TextGold);
+                surrender = Btn(canvas, "Đầu hàng [Esc]", -92, -154, 158, AskSurrender);
                 Anchor(surrender, Vector2.one);
                 surrender.gameObject.SetActive(false);
+            }
+
+            void AskSurrender()
+            {
+                if (!CanFight || modal) return;
+                conceding = true;
+                Dialog("Xác nhận đầu hàng", "Đối thủ nhận 90% quỹ. Trận này không tính Q9.",
+                    "Đánh tiếp", ClearDialog, "Đầu hàng", () => DuelAction(DuelOp.Surrender));
             }
 
             void ClearDialog()
@@ -176,10 +181,12 @@ namespace HuyenLo.Probes.Network
                 if (!InArena) return;
                 surrender.gameObject.SetActive(CanFight);
                 clock.transform.parent.gameObject.SetActive(next.phase is not (DuelPhase.Settling or DuelPhase.Result));
-                string stage = CanFight ? $"Giao đấu   {next.seconds}s" : next.phase == DuelPhase.Prepare ?
-                    $"Chuẩn bị   {next.seconds}s   ·   Giữ {next.stake:N0}" : "Đang chờ xác nhận";
-                clock.text = $"{stage}\n{next.opponent}   HP {next.opponentHp}/{next.maxHp}\n" +
-                    $"Đã dùng   HP {next.hpUsed}/3    MP {next.mpUsed}/3" + (next.slowed ? "   ·   Chậm" : "");
+                string stage = CanFight ? $"Luận Võ Đài · {next.seconds}s · Cược {next.stake:N0} vàng" :
+                    next.phase == DuelPhase.Prepare ? $"Chuẩn bị · {next.seconds}s · Di chuyển tự do" : "Đang chờ xác nhận";
+                string fallback = bridge.sharedHud ? "" : $"{next.opponent}   HP {next.opponentHp}/{next.maxHp}\n";
+                clock.text = $"{stage}\n{fallback}" + (CanFight
+                    ? $"Đã dùng  HP {next.hpUsed}/3 · MP {next.mpUsed}/3" + (next.slowed ? " · Chậm" : "")
+                    : "Chưa thể tấn công hoặc dùng bình");
             }
 
             internal bool HandleSocial(Keyboard k)
@@ -203,6 +210,8 @@ namespace HuyenLo.Probes.Network
                     return true;
                 }
                 if (Open) return false;
+                if (InArena && CanFight && k.escapeKey.wasPressedThisFrame && !bridge.hud.Inspecting && bridge.hud.Focused == 0)
+                { AskSurrender(); return true; }
                 if (k.vKey.wasPressedThisFrame && bridge.hud.Focused != 0 && challenge) { Challenge(false); return true; }
                 if (!bridge.hud.Inspecting && k.hKey.wasPressedThisFrame && !k.shiftKey.isPressed)
                 { OpenChat(); return true; }

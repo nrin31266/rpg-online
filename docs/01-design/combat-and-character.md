@@ -39,7 +39,7 @@ Lv 1–2 học nói chuyện và di chuyển. Q3 trao Khuyết Nhận Kiếm đ�
 | 9 | 1.380 | 3.770 | 19 | 9.000 | 44.100 |
 | 10 | 1.750 | 5.150 | 20 | MAX | **53.100** |
 
-Sau phần hướng dẫn, săn quái là nguồn EXP, Vàng, đá, trang bị và nguyên liệu chính. Nhiệm vụ dẫn đường, dạy cách chơi, kể chuyện và mở nội dung. Công thức EXP cơ bản theo cấp quái: `round(10 + 2,5 × L + 0,12 × L²)` (Bù Nhìn luôn trả `0` EXP; ngưỡng cắt chênh cấp chuẩn NSO `|PlayerLevel − MobLevel| > 10 → 0 EXP`; nhân `×3` với Linh Biến và `×6` với Boss Thế Giới; xem thêm bảng quái tại [World](world-and-content.md) và thưởng bù EXP tại [Nhiệm vụ](quests-and-narrative.md)). Giữ đường EXP hiện tại để đo ảnh hưởng của HP và thời gian hồi sinh; chỉ hiệu chỉnh QUEST-03 sau khi thử trọn hành trình.
+Sau phần hướng dẫn, săn quái là nguồn EXP, Vàng, đá, trang bị và nguyên liệu chính. Nhiệm vụ dẫn đường, dạy cách chơi, kể chuyện và mở nội dung. EXP cơ bản theo cấp quái L là `round(10 + 2,5 × L + 0,12 × L²)`. Từ cấp nhân vật 7, nhân 4 EXP săn quái. Linh Biến nhân thêm 3. Nhân với tỉ lệ đóng góp rồi làm tròn xuống. Lệch trên 3 cấp, nhân vật đã cấp 20, Bù Nhìn và Boss cho 0 EXP từ công thức này. Vàng giữ nguyên. Xem [Nhiệm vụ](quests-and-narrative.md) để tra thưởng theo từng mốc.
 
 Ở Lv 20, `CurrentEXP = 0`; không tích EXP ẩn hoặc lên Lv 21, nhưng vẫn nhận phần thưởng khác. Hồ sơ dựng sẵn dùng để trình diễn; `DebugExpMultiplier = 10` chỉ dành cho công cụ phát triển và phải về 1 trong bản phát hành/demo.
 
@@ -335,6 +335,8 @@ HP ≤ 0: khóa movement, attack, skill, pickup; camera / death anchor tại Map
 Corpse eligibility/loot thuộc [Trang bị và kinh tế](items-and-economy.md#farm-rewards); khôi phục mất phiên, Food/status/CD và SafeAnchor thuộc [Online & Persistence](../02-technical/online-and-persistence.md#profile-authority). Death không tự hủy focus còn hợp lệ.
 
 > **Đọc sâu:** [Playtest & Balance — Food / MP sustain](../04-production/playtest-and-balance.md#combat-analysis)
+
+Trong 10 giây chuẩn bị ở Luận Võ Đài, hai người được chạy và nhảy tự do. Thanh máu đối thủ hiện trên đầu và trong khung mục tiêu. Chưa thể đánh, dùng bình hay đầu hàng.
 
 **Trong trận:** Bắt đầu Active sau khi đếm ngược hoàn tất; đồng hồ **120 s** tính từ đó. Vào Luận Võ Đài đầy HP/MP; Food đang có hiệu lực **tiếp tục tick và hết hạn bình thường**, không tạm dừng. HP Potion và MP Potion dùng được theo đúng cooldown riêng hiện hành và phải có bình thật trong túi; mỗi người tối đa **3 lần HP + 3 lần MP / MatchId**. Dùng quá quota hoặc không đủ điều kiện bị từ chối **không tiêu item**. Mỗi lần hợp lệ tiêu đúng một bình. **Cấm Hồi Sinh Phù**. `PvPDamageMultiplier = 0,20` BASELINE/TUNABLE áp lên raw trước DEF/Crit/random, không tác động PvE; Bỏng miễn nhiễm, Băng Hàn chỉ Làm Chậm. HP = 0 là PvPDefeated, không phải chết PvE; không mất gear/EXP ngoài tiền cược đã tạm giữ.
 

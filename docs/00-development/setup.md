@@ -126,6 +126,8 @@ Tự dùng bình HP, MP và thức ăn mặc định **tắt**. Nếu bật, nh�
 
 Khi món đồ chạm đất, nhìn dấu chọn phía trên món và tên ở thanh mục tiêu. Nhấn **E** hoặc **Enter** để nhặt. Giữ E không nhặt liên tiếp. Bấm vào món đồ hoặc dùng **Tab** / **Shift+Tab** để khóa mục tiêu khác. Nếu món đã chọn ở ngoài tầm nhặt, nhân vật thử đi tới khi có đường. Số giây trên món đồ là thời gian bảo vệ còn lại. Máy chủ kiểm tra lại quyền, khoảng cách và sức chứa của túi.
 
+**Săn Linh Biến** chỉ ưu tiên Linh Biến thuộc loài đã chọn. Chọn **Tất cả** để áp dụng cho mọi loài. Tắt tùy chọn để bỏ qua toàn bộ Linh Biến.
+
 Khi bật **Tự săn [G]**, nhân vật tìm đồ của mình trong bán kính 3,5 m. Nếu có đường đi an toàn, nhân vật tiến đến món đồ rồi chờ máy chủ xác nhận đã vào tầm 1,5 m mới thử nhặt. Mở túi, cửa hàng, trò chuyện hay xem nhiệm vụ vẫn tiếp tục săn. Hết MP thì chờ hồi. Bấm G, di chuyển hoặc nhảy để ngừng tự săn. Khi gục, vào tỷ thí hay dùng công cụ chẩn đoán đặc biệt, hãy kiểm tra lại chế độ săn. Vòng trong Tùy chọn cho biết phạm vi tìm đồ. Tắt vòng chỉ ẩn phần hiển thị. Món của người khác cần nhặt thủ công khi hết bảo vệ. Nếu túi đầy, dọn chỗ rồi dùng E. Với vật phẩm nhiệm vụ ở xa, xem điểm rơi trong nhật ký **Q**.
 
 Nếu bật **Tự săn** khi nhân vật đang rơi, hãy chờ tiếp đất. Khi quái ở ngoài tầm, máy chủ chọn chỗ đứng trên sàn của bãi săn. Người săn và người đứng xem thấy hiệu ứng khói khi đổi vị trí. Bật F12 để đối chiếu số lần đổi điểm săn với số lần hiệu chỉnh mạnh.
@@ -134,7 +136,11 @@ Nếu bật **Tự săn** khi nhân vật đang rơi, hãy chờ tiếp đất. 
 
 Mọi tài khoản dùng cùng bản phát hành. Trong Online nhấn **F12** hoặc nút DEV trên HUD để xem FPS, ping, vùng, tick, tọa độ, vị trí dự đoán (xanh) và vị trí đã xác nhận (vàng). Chọn quái để xem HP và vị trí. Khi chưa chọn mục tiêu, bảng tìm NPC hoặc đồ rơi gần nhất trong 10 đơn vị.
 
+Vào **Thuộc tính** để cộng 1 hoặc chọn **Cộng nhiều**, nhập số điểm còn đủ và nhấn Enter. Tại Mộc An mở **Kho đồ** và dùng Tab đổi Rút/Gửi. Tại Bách Luyện mở **Cường hóa** hoặc **Chuyển cấp**. Dùng phím mũi tên chọn ô, E/Enter/1 để chọn nguồn rồi chọn đích. Nhấn lại trên ô đích để xem xác nhận. Chuyển thành công sẽ mất món nguồn.
+
 Bấm **DEV** trong bảng để mở các tùy chọn. **Esc** đóng menu. Game vẫn chạy trong lúc xem.
+
+- **+1 cấp** cộng đúng EXP còn thiếu cho một cấp, tối đa cấp 20. **+10.000 vàng** cộng đúng 10.000 vàng mỗi lần được xử lý. Mọi người chơi demo đều dùng được ngoài tỷ thí. Kết quả lưu sau đăng xuất. Chờ thông báo thành công trước khi bấm tiếp. Không có nút hạ cấp.
 
 - Collider địa hình hiện khung bao các mặt đứng. Tầm đánh màu vàng tính theo chiêu đang chọn. Vùng lan màu tím lấy tâm mục tiêu khi chiêu có thể đánh nhiều mục tiêu. Vùng cam cho biết nơi quái thường có thể phát hiện người mới tới. Địa hình chắn, trạng thái quái và mục tiêu hiện tại vẫn ảnh hưởng kết quả.
 - Tốc độ chạy lần lượt là ×1,5 (mặc định), ×2 và ×3 so với tốc độ gốc. Lực nhảy giữ nguyên. Đổi map bằng tên để vào điểm an toàn ngay cả khi chưa mở cổng theo nhiệm vụ. Chỉ có bảy map thường. Luận Võ Đài vẫn dùng luồng tỷ thí và tốc độ chuẩn.
@@ -343,7 +349,7 @@ Khởi động Backend để áp dụng V005 trước khi bật Dedicated. Clien
 
 - **H** mở bảng chat của vùng hiện tại. **Enter** gửi tin khi bảng chat đang mở. **Esc** đóng bảng. Chuyển vùng sẽ xóa các tin gần đây.
 - Ở Vân Khê Thôn, bấm tên người chơi hoặc **Tab** rồi chọn **Tỷ thí [V]**. Cũng có thể đến gần Hạo Vũ, mở **Q** rồi chọn đối thủ. Kiểm tra [mức cược và phí](../01-design/items-and-economy.md#pvp-online) trước khi nhận lời.
-- Trong đài, hai người đứng đối xứng và quay mặt vào nhau. Trong 10 giây đếm ngược, cả hai đứng yên. Khi bắt đầu giao đấu, di chuyển bằng mũi tên hoặc WASD, nhảy bằng Space. Dùng **3–5** để chọn chiêu đã học rồi giữ **E** để đánh. Phím **6/7** dùng bình HP/MP. Chọn **Về thôn** sau khi có kết quả. Người đã nhận Q9 và đủ điều kiện trả riêng ở Hạo Vũ.
+- Trong đài, hai người đứng đối xứng và quay mặt vào nhau. Trong 10 giây đếm ngược, cả hai được di chuyển bằng mũi tên hoặc WASD và nhảy bằng Space. Khung đối thủ hiển thị tên, cấp và HP. Chỉ khi vào giao đấu mới được đánh, dùng bình hoặc nhấn Esc để xác nhận đầu hàng. Dùng **3–5** để chọn chiêu đã học rồi giữ **E** để đánh. Phím **6/7** dùng bình HP/MP. Chọn **Về thôn** sau khi có kết quả. Người đã nhận Q9 và đủ điều kiện trả riêng ở Hạo Vũ.
 - Cụm thử nghiệm cần database riêng. Dùng cùng biến môi trường và Client QA như ONL-07. Lệnh chat tạo ba nhân vật mới. Hai lượt PvP tạo dữ liệu cấp 17 qua API nội bộ và chạy bốn tiến trình mỗi lượt. Dùng thư mục log mới, dùng `--render-one` thay `--headless` để chụp giao diện trên một Client trong lượt PvP.
 
 ```bash

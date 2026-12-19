@@ -32,9 +32,8 @@ def court():
 
 async def check_countdown(a, b, c, d):
     left, right, floor = court()
-    # Try regular movement and jump, then bypass prediction in one QA client
-    # to exercise the Dedicated guard on fresh, valid motor inputs.
-    attempts = [(a, "right"), (b, "left"), (c, "doublejump"), (d, "duelMotionProbe")]
+    # Keep the invitees on their marks for the following combat tests.
+    attempts = [(a, "right"), (b, "jump"), (c, "doublejump"), (d, "jump")]
     mark(a, b, c, d)
     for p, command in attempts:
         p.send(command)
@@ -42,19 +41,21 @@ async def check_countdown(a, b, c, d):
     await asyncio.sleep(1)
     for p, command in attempts:
         samples = [row for row in POSE.findall(p.read()) if row[-1] == command]
-        p.send("idle")  # Sending a command advances the log cursor.
+        p.send("idle")
         assert len(samples) >= 3 and int(samples[-1][0]) > int(samples[0][0]), (p.name, samples)
-        expected, opponent, direction = (left, right, 1) if p in (a, c) else (right, left, -1)
-        for _, x, y, facing, px, py, pf, camera, _ in samples:
-            assert abs(float(x) - expected) < .02 and abs(float(px) - opponent) < .02, (p.name, x, px)
-            assert abs(float(y) - floor) < .04 and abs(float(py) - floor) < .04, (p.name, y, py)
-            assert int(facing) == direction and int(pf) == -direction, (p.name, facing, pf)
-            assert abs(float(camera) - (left + right) / 2) < .02, (p.name, camera)
-    print("PASS mirrored spawns, opposing directions, centered cameras and locked countdown in both worlds")
+        if command == "right":
+            assert max(float(row[1]) for row in samples) > left + .4, samples
+        else:
+            assert max(float(row[2]) for row in samples) > floor + .3, samples
+        if p == b:
+            assert max(float(row[4]) for row in samples) > left + .4, samples
+        if p in (b, d):
+            assert all(abs(float(row[1]) - right) < .04 for row in samples), samples
+    print("PASS countdown movement, jump and remote movement before combat")
 
 
 async def approach(a):
-    # Only walk after the ACTIVE acknowledgement. The invitee starts at B.
+    # The invitee stays at B during preparation.
     await a.walk(ARENA, court()[1] - .85, jump=False)
 
 
