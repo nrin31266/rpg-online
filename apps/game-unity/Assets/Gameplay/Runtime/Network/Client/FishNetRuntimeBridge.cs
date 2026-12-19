@@ -323,6 +323,7 @@ namespace HuyenLo.Probes.Network
             bool walking = economy.WalkToTarget(keys, ref input);
             if (!walking && !consumed && !economy.Open && !hud.Inspecting)
                 combat.Input(keys, ref input);
+            else combat.CancelStrike();
             if (!walking && economy.CanContinueHunt) combat.TickHunt();
             if (!leaving && (!blocked || combat.Hunting && economy.CanContinueHunt)) economy.TickSupplies();
             // Keep the movement stream alive through loading and the full countdown.

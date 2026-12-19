@@ -7,6 +7,46 @@ using UnityEngine;
 
 namespace HuyenLo.Gameplay.Domain.Tests
 {
+    public sealed class ManualStrikeTests
+    {
+        [Test]
+        public void WalkOnceWaitForAuthorityAndNeverRepeat()
+        {
+            var strike = new ManualStrike();
+            Assert.True(strike.Begin(0, 5, 17, 0, 0, 0));
+            ManualStrike.Step Step(float t, float x, float confirmed) => strike.Advance(t, 0, 5, 17,
+                Vector2.right * x, Vector2.right * confirmed, Vector2.right * 3, false);
+            Assert.AreEqual(ManualStrike.Step.Walk, Step(0, 0, 0));
+            Assert.AreEqual(ManualStrike.Step.Walk, Step(.2f, 1, .4f));
+            Assert.AreEqual(ManualStrike.Step.Wait, Step(.4f, 2, 1));
+            Assert.AreEqual(ManualStrike.Step.Cast, Step(.5f, 2, 2));
+            Assert.AreEqual(ManualStrike.Step.Cancel, Step(.6f, 2, 2));
+        }
+
+        [Test]
+        public void ShortBufferAndCancelConditions()
+        {
+            var strike = new ManualStrike();
+            Assert.False(strike.Begin(0, 1, 1, 0, .19f, 0));
+            Assert.True(strike.Begin(0, 1, 1, 0, .14f, 0));
+            Assert.AreEqual(ManualStrike.Step.Wait, strike.Advance(.1f, .14f, 1, 1, default, default, Vector2.right, false));
+            Assert.AreEqual(ManualStrike.Step.Cast, strike.Advance(.15f, .14f, 1, 1, default, default, Vector2.right, false));
+            void Cancel(float t, float x, float y = 0, int life = 1, bool moving = false)
+            {
+                strike.Begin(0, 1, 1, 0, 0, 0);
+                Assert.AreEqual(ManualStrike.Step.Cancel, strike.Advance(t, 0, 1, life, default, default,
+                    new Vector2(x,y), moving));
+                Assert.False(strike.Active);
+            }
+            Cancel(.36f, 2);
+            Cancel(1.61f, 1);
+            Cancel(0, 6);
+            Cancel(0, 2, .5f);
+            Cancel(0, 1, life: 2);
+            Cancel(0, 2, moving: true);
+        }
+    }
+
     public sealed class OnlinePickupFocusTests
     {
         static GroundItem Drop(string id, float x, long unlock = 0, long expires = 60) =>
