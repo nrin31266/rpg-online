@@ -98,7 +98,8 @@ namespace HuyenLo.Probes.UI
             img.rectTransform.sizeDelta = new Vector2(width, height);
             var btn = img.gameObject.AddComponent<Button>();
             btn.targetGraphic = img;
-            btn.transition = Selectable.Transition.None;
+            // Keep the active/idle sprite while showing hover, press and disabled feedback.
+            btn.transition = Selectable.Transition.ColorTint;
             var label = CreateText("Label", img.transform, theme, caption, fontSize, TextLight, TextAlignmentOptions.Center, bold: true, outlined: true);
             label.enableAutoSizing = true;
             label.fontSizeMin = 10f;

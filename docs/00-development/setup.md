@@ -60,6 +60,17 @@ Ca PlayMode `OnlineStartMenuTests.RegisterCreateSelectAndRequestTicketWithoutAss
 
 Trong **Window → General → Test Runner**, chạy `AudioPreferencesTests` ở EditMode và `AudioPreferencesPlayModeTests` ở PlayMode. Các ca dùng khóa PlayerPrefs riêng và khôi phục âm lượng sau kiểm thử; không xóa hồ sơ của người chơi. Chưa chạy thủ công thì ghi **chưa kiểm**, không đánh dấu các bước trên đã đạt.
 
+<a id="kiem-tra-trang-thai-nut"></a>
+
+### Kiểm tra trạng thái nút
+
+1. Vào Offline, mở Hành trang và dùng chuột qua các tab **Hành trang / Thuộc tính / Kỹ năng**. Hover đổi sắc nhẹ, giữ chuột trái trên tab phải có trạng thái nhấn; thả ra và chuyển tab phải giữ đúng nền tab đang mở.
+2. Dùng phím mũi tên để chọn nút hành động trong bảng, nhấn **Enter** rồi chờ hiệu ứng nhấn kết thúc. Nút còn được chọn phải giữ ảnh đánh dấu như khi hover. Kiểm tra tiếp ở cửa hàng với tab **Mua / Bán**; mỗi lần xác nhận chỉ thực hiện hành động của nút đã chọn.
+3. Trong Play mode, chọn một Button tab trong Hierarchy và tạm bỏ **Interactable** ở Inspector. Nút phải mờ, không kích hoạt bằng chuột hoặc Enter và bị bỏ qua khi điều hướng. Bật lại Interactable để kiểm tra dùng lại được; chỉ đổi giá trị trong phiên Play, không lưu lên scene/prefab.
+4. Với máy chủ thử, kiểm tra tương tự các nút lựa chọn trong Tùy chọn Online. Đối chiếu ở tỷ lệ UI 90%, 100%, 115% và ít nhất hai kích thước cửa sổ để đánh giá độ rõ của trạng thái.
+
+Các ca PlayMode có sẵn `OnlineWindowsUseKeyboardAndOnlySubmitIntents`, `ShopNavigationBulkInputAndModalLayoutWork` và `UiWindowsFocusMarkerDevAndEnhanceEffectsWork` kiểm hồi quy thao tác giao diện. Kết quả tự động không thay việc quan sát độ tương phản, bố cục hoặc kiểm phiên Online thật; chưa chạy thủ công thì ghi **chưa kiểm**.
+
 <a id="build-và-chạy-onl-03-trên-linux"></a>
 <a id="unity-build"></a>
 
