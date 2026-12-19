@@ -76,6 +76,7 @@ namespace HuyenLo.Probes.UI
                 btn.spriteState = new SpriteState
                 {
                     highlightedSprite = theme.buttonHover,
+                    selectedSprite = theme.buttonHover,
                     pressedSprite = theme.buttonPressed,
                     disabledSprite = theme.buttonDisabled
                 };
