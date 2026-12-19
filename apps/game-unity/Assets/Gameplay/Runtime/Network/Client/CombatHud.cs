@@ -12,6 +12,52 @@ using static HuyenLo.Probes.UI.ArenaUiStyle;
 
 namespace HuyenLo.Probes.Network
 {
+    // One input owns one skill and one spawn. Never transfer a queued attack to a respawn.
+    internal struct ManualStrike
+    {
+        internal enum Step { Cancel, Wait, Walk, Cast }
+        internal int Skill, Slot, Life;
+        internal bool Active;
+        float deadline, progressAt, progressX;
+
+        internal bool Begin(int skill, int slot, int life, float now, float readyAt, float x)
+        {
+            Active = readyAt <= now + .18f;
+            Skill = skill;
+            Slot = slot;
+            Life = life;
+            deadline = now + (readyAt > now ? .18f : 1.6f);
+            progressX = x;
+            progressAt = now;
+            return Active;
+        }
+
+        internal Step Advance(float now, float readyAt, int slot, int life, Vector2 feet,
+            Vector2 confirmed, Vector2 target, bool moving)
+        {
+            if (!Active || now > deadline || slot != Slot || life != Life) return Finish(Step.Cancel);
+            if (now < readyAt) return moving ? Finish(Step.Cancel) : Step.Wait;
+            var delta = target - feet;
+            float range = BambooProbeCombatSession.Skills[Skill].range;
+            float vertical = BambooProbeCombatSession.SkillVerticalLimit(Skill);
+            if (Mathf.Abs(delta.y) > vertical) return Finish(Step.Cancel);
+            if (delta.sqrMagnitude <= range * range)
+            {
+                Vector2 serverDelta = target - confirmed;
+                if (serverDelta.sqrMagnitude <= range * range && Mathf.Abs(serverDelta.y) <= vertical)
+                    return Finish(Step.Cast);
+                if (moving) return Finish(Step.Cancel);
+                if (delta.magnitude <= range - .1f) return Step.Wait;
+            }
+            if (moving || Mathf.Abs(delta.x) > range + 4.5f || Skill < 4 && Mathf.Abs(delta.y) > .35f)
+                return Finish(Step.Cancel);
+            if (Mathf.Abs(feet.x - progressX) > .05f) { progressX = feet.x; progressAt = now; }
+            return now - progressAt > .35f ? Finish(Step.Cancel) : Step.Walk;
+        }
+
+        Step Finish(Step step) { Active = false; return step; }
+    }
+
     public sealed partial class FishNetRuntimeBridge
     {
         sealed partial class CombatView
@@ -30,6 +76,7 @@ namespace HuyenLo.Probes.Network
             int species = -1, skill, selected = -1, selectedLife;
             BambooProbeInput.AttackMode autoMode;
             float approachUntil;
+            ManualStrike strike;
             bool hunting, countDirty = true;
             float locked, nextHunt, warnUntil, hintUntil;
             string hint;
@@ -75,7 +122,7 @@ namespace HuyenLo.Probes.Network
 
             internal float AutoMobDistanceSquared(Vector2 feet)
             {
-                if (hunting || pinned || autoMode != BambooProbeInput.AttackMode.Manual) return 0;
+                if (strike.Active || hunting || pinned || autoMode != BambooProbeInput.AttackMode.Manual) return 0;
                 if (selected >= 0 && samples[selected].hp > 0 && samples[selected].life == selectedLife)
                 {
                     float current = (samples[selected].position - feet).sqrMagnitude;
@@ -87,7 +134,7 @@ namespace HuyenLo.Probes.Network
 
             internal void NearbyFocus(bool enabled)
             {
-                if (hunting || pinned || Arena || autoMode != BambooProbeInput.AttackMode.Manual) return;
+                if (strike.Active || hunting || pinned || Arena || autoMode != BambooProbeInput.AttackMode.Manual) return;
                 if (enabled && selected >= 0 && samples[selected].life == selectedLife && samples[selected].hp > 0 &&
                     (samples[selected].position - bridge.prediction.Position).sqrMagnitude <= 36) return;
                 int index = enabled ? Nearest(bridge.prediction.Position, 6f) : -1;
@@ -123,6 +170,7 @@ namespace HuyenLo.Probes.Network
                 if (slot == -2)
                 {
                     if (Arena) return;
+                    strike = default;
                     hunting = false;
                     autoMode = autoMode switch
                     {
@@ -138,7 +186,12 @@ namespace HuyenLo.Probes.Network
             }
 
             internal void StopHunt() => Toggle(false);
-            internal void EndManualAssist() => autoMode = BambooProbeInput.AttackMode.Manual;
+            internal void CancelStrike() => strike = default;
+            internal void EndManualAssist()
+            {
+                CancelStrike();
+                autoMode = BambooProbeInput.AttackMode.Manual;
+            }
 
             void BuildHud()
             {
@@ -212,7 +265,7 @@ namespace HuyenLo.Probes.Network
 
             void Toggle(bool value)
             {
-                autoMode = BambooProbeInput.AttackMode.Manual;
+                EndManualAssist();
                 hunting = value && CanHunt && self.hp > 0;
                 if (hunt) hunt.text = hunting ? "Dừng [G]" : "Tự săn [G]";
             }
@@ -233,6 +286,7 @@ namespace HuyenLo.Probes.Network
 
             void Select(int index, bool explicitTarget = false)
             {
+                CancelStrike();
                 pinned = explicitTarget && index >= 0;
                 selected = index;
                 selectedLife = index >= 0 ? samples[index].life : 0;
@@ -246,33 +300,71 @@ namespace HuyenLo.Probes.Network
                 if (!Learned(index) || self.hp <= 0) return;
                 if (!zone.avatar.HasWeapon) { Hint("Cần trang bị vũ khí để tấn công"); Toggle(false); return; }
                 skill = index;
-                if (Arena) { bridge.economy.DuelAction(DuelOp.Cast, index); return; }
+                if (Arena)
+                {
+                    float time = Time.unscaledTime;
+                    if (time >= locked && time >= ready[index] && time >= nextHunt)
+                    {
+                        bridge.economy.DuelAction(DuelOp.Cast, index);
+                        nextHunt = time + .16f;
+                    }
+                    return;
+                }
                 if (selected < 0) Select(Nearest(bridge.prediction.Position, 15));
                 if (selected < 0) { Hint("Không có mục tiêu"); return; }
                 if (self.mp < Combat.Skills[skill].mp) { Hint("Không đủ MP"); return; }
-                if (Vector2.Distance(bridge.prediction.Position, samples[selected].position) > Combat.Skills[skill].range)
+                float now = Time.unscaledTime;
+                if (!strike.Begin(index, selected, selectedLife, now, Mathf.Max(ready[index], Mathf.Max(locked, nextHunt)),
+                    bridge.prediction.Position.x)) Hint("Đang hồi chiêu");
+            }
+
+            void StepStrike(float now, bool moving, ref MoveInputPayload input)
+            {
+                if (!strike.Active) return;
+                int index = strike.Skill;
+                if (selected < 0 || samples[selected].hp <= 0 || !Learned(index) || !zone.avatar.HasWeapon ||
+                    self.mp < Combat.Skills[index].mp) { CancelStrike(); return; }
+                var mob = samples[selected];
+                var prediction = bridge.prediction;
+                var result = strike.Advance(now, Mathf.Max(ready[index], Mathf.Max(locked, nextHunt)), selected,
+                    mob.life, prediction.Position, prediction.ConfirmedPosition, mob.position, moving);
+                if (result == ManualStrike.Step.Wait) { input.horizontal = 0; return; }
+                if (result == ManualStrike.Step.Cast && zone.ClearPath(prediction.Position + Vector2.up * .8f,
+                    mob.position + Vector2.up * .8f))
                 {
-                    Hint("Ngoài tầm đánh");
+                    bridge.network.ClientManager.Broadcast(new CastSkillIntent {
+                        epoch = bridge.epoch, slot = strike.Slot, life = strike.Life, skill = index });
+                    nextHunt = now + .16f;
                     return;
                 }
-                bridge.network.ClientManager.Broadcast(new CastSkillIntent {
-                    epoch = bridge.epoch, slot = selected, life = selectedLife, skill = skill });
+                if (result == ManualStrike.Step.Walk && autoMode != BambooProbeInput.AttackMode.Stationary && prediction.CanWalkTo(mob.position, Combat.Skills[index].range,
+                    Combat.SkillVerticalLimit(index)))
+                {
+                    input.horizontal = (sbyte)Math.Sign(mob.position.x - prediction.Position.x);
+                    return;
+                }
+                CancelStrike();
+                if (!moving) Hint("Ngoài tầm hoặc đường bị chặn");
             }
 
             void Hint(string text) { hint = text; hintUntil = Time.unscaledTime + 1; }
 
             internal void Input(Keyboard keys, ref MoveInputPayload input)
             {
-                if (self.hp <= 0 || bridge.hud.Inspecting || NoCombat) return;
+                if (self.hp <= 0 || bridge.hud.Inspecting || NoCombat) { CancelStrike(); return; }
                 float now = Time.unscaledTime;
-                bool moving = input.horizontal != 0 || input.jump || input.pressed || input.down ||
+                // An already-held horizontal key yields to the strike until a new input edge.
+                bool interrupt = input.pressed || input.jump || input.down ||
                     (keys != null && BambooProbeInput.HorizontalPressed(bridge.move));
+                bool moving = interrupt || input.horizontal != 0;
+                if (interrupt || bridge.economy.HasWorldPin || bridge.hud.Focused != 0) CancelStrike();
                 if (moving && (hunting || autoMode != BambooProbeInput.AttackMode.Manual)) Toggle(false);
                 if (now < locked) input = default;
                 if (keys != null && !bridge.economy.HasWorldPin && bridge.hud.Focused == 0)
                 {
                     if (!Arena && !hunting && !moving && keys.tKey.wasPressedThisFrame)
                     {
+                        CancelStrike();
                         var mode = keys.shiftKey.isPressed ? BambooProbeInput.AttackMode.Stationary : BambooProbeInput.AttackMode.Approach;
                         autoMode = mode == autoMode ? BambooProbeInput.AttackMode.Manual : mode;
                         approachUntil = now + 3;
@@ -285,7 +377,7 @@ namespace HuyenLo.Probes.Network
                     if (first != 0 && keys.digit5Key.wasPressedThisFrame) ChooseSkill(first + 2);
                     if (keys.digit1Key.wasPressedThisFrame) Manual(first);
                     if (first != 0 && keys.digit2Key.wasPressedThisFrame) Manual(first + 1);
-                    bool execute = (keys.eKey.isPressed && !bridge.economy.PickupHeld) ||
+                    bool execute = (Arena ? keys.eKey.isPressed : keys.eKey.wasPressedThisFrame) ||
                         keys.enterKey.wasPressedThisFrame || keys.numpadEnterKey.wasPressedThisFrame;
                     if (autoMode != BambooProbeInput.AttackMode.Manual && execute)
                     {
@@ -327,11 +419,8 @@ namespace HuyenLo.Probes.Network
                             }
                         }
                     }
-                    if (execute && bridge.hud.Focused == 0 && Learned(skill) && now >= ready[skill] && now >= locked && now >= nextHunt)
-                    {
-                        Manual(skill);
-                        nextHunt = now + .16f;
-                    }
+                    if (execute && !hunting && Learned(skill) && (autoMode == BambooProbeInput.AttackMode.Manual ||
+                        !strike.Active && now >= ready[skill] && now >= locked && now >= nextHunt)) Manual(skill);
                 }
                 var mouse = Mouse.current;
                 if (mouse != null && mouse.leftButton.wasPressedThisFrame &&
@@ -343,6 +432,7 @@ namespace HuyenLo.Probes.Network
                     int clicked = Nearest(point - Vector2.up * .65f, 1.1f);
                     Select(clicked, explicitTarget: clicked != selected || !pinned);
                 }
+                StepStrike(now, interrupt, ref input);
             }
 
             internal void TickHunt()

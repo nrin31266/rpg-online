@@ -33,6 +33,15 @@ namespace HuyenLo.Probes.UI
         private long selectedSellInstanceId;
         private List<ItemDefinition> currentBuyCatalog = new List<ItemDefinition>();
 
+        internal bool Selling => sellTab;
+
+        public void SwitchTab()
+        {
+            var next = sellTab ? buyTabBtn : sellTabBtn;
+            next.Select();
+            next.onClick.Invoke();
+        }
+
         public Transform NavigationRoot => choices != null && choices.gameObject.activeSelf ? choices : transform;
 
         ArenaUiTheme onlineTheme;

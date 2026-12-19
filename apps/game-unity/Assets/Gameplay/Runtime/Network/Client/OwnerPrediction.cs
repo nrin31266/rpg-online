@@ -121,9 +121,9 @@ namespace HuyenLo.Probes.Network
         float checkedAt = -1, checkedEnd;
         Vector2 checkedFrom;
 
-        internal bool CanWalkTo(Vector2 point, float range)
+        internal bool CanWalkTo(Vector2 point, float range, float maxVertical = 1.15f)
         {
-            if (!alive || !BambooProbeCombatSession.TryApproachDestination(motor, point, range, out float end) ||
+            if (!alive || !BambooProbeCombatSession.TryApproachDestination(motor, point, range, out float end, maxVerticalDelta: maxVertical) ||
                 !zone.ClearPath(Position + Vector2.up * .7f, point + Vector2.up * .5f)) return false;
             foreach (var exit in zone.exits)
             {

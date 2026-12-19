@@ -585,7 +585,7 @@ namespace HuyenLo.Probes.UI
         }
 
         private static Selectable MoveSelection(Keyboard keyboard, Transform root, Selectable current,
-            ref Vector2 heldNavigationDirection, ref float repeatNavigationAt)
+            ref Vector2 heldNavigationDirection, ref float repeatNavigationAt, MenuCursor cursor = null)
         {
             Vector2 direction = Vector2.zero;
             if (keyboard.leftArrowKey.wasPressedThisFrame) direction = Vector2.left;
@@ -623,7 +623,8 @@ namespace HuyenLo.Probes.UI
                         return null;
                     }
                 }
-                var next = FindMenuNeighbour(root, current, direction);
+                var next = cursor?.GridNeighbour(root, current, direction) ?? FindMenuNeighbour(root, current, direction);
+                if (next == current) return null;
                 if (next == null) return null;
                 SelectMenuControl(next);
                 if (direction.x != 0 && (current.name.StartsWith("Tab") || current.name.EndsWith("Tab") || current.name.StartsWith("Mode")) &&
@@ -643,12 +644,92 @@ namespace HuyenLo.Probes.UI
             float repeatAt;
             Image frame;
             GameObject previous;
+            Selectable lastCell, promptSource;
+
+            public void SaveFocus()
+            {
+                var selected = EventSystem.current ? EventSystem.current.currentSelectedGameObject : null;
+                promptSource = selected ? selected.GetComponent<Selectable>() : null;
+            }
+
+            public void RestoreFocus()
+            {
+                if (Usable(promptSource))
+                {
+                    SelectMenuControl(promptSource);
+                    RevealSelection(promptSource);
+                }
+                promptSource = null;
+            }
+
+            static bool Usable(Selectable item) => item && item.IsActive() && item.IsInteractable();
+
+            // Off-screen rows can overlap the tabs and footer in canvas coordinates.
+            // Navigate the actual grid first. Returning current means stop at this edge.
+            internal Selectable GridNeighbour(Transform root, Selectable current, Vector2 direction)
+            {
+                bool bag = current.name.StartsWith("BagSlot_");
+                bool shop = current.name.StartsWith("ShopSlot_");
+                bool header = current.name is "TabGear" or "BuyTab" or "SellTab";
+                bool command = current.name is "PrimaryAction" or "SplitBtn" or "DiscardBtn" or "SortBagBtn" or "CloseInventory";
+                Selectable Find(string name)
+                {
+                    foreach (var c in root.GetComponentsInChildren<Selectable>())
+                        if (c.name == name && Usable(c)) return c;
+                    return null;
+                }
+                if (current.name == "TabAttr" && direction == Vector2.down) return Find("Add1") ?? current;
+                if (current.name == "TabSkills" && direction == Vector2.down)
+                {
+                    foreach (var c in root.GetComponentsInChildren<Selectable>())
+                        if (Usable(c) && c.name.StartsWith("ActiveSkill_")) return c;
+                    return current;
+                }
+                if (direction == Vector2.up)
+                {
+                    if (current.name == "Add1" && current == Find("Add1")) return Find("TabAttr");
+                    if (current.name.StartsWith("ActiveSkill_"))
+                        foreach (var c in root.GetComponentsInChildren<Selectable>())
+                            if (Usable(c) && c.name.StartsWith("ActiveSkill_")) return current == c ? Find("TabSkills") : null;
+                }
+                if (header && direction == Vector2.down)
+                    return Find(current.name == "TabGear" ? "BagSlot_0" : "ShopSlot_0") ?? current;
+                if (command && direction == Vector2.up && Usable(lastCell) && lastCell.transform.IsChildOf(root))
+                    return lastCell;
+                if (current.name is "PrimaryAction" or "SplitBtn" or "DiscardBtn" && direction.x != 0)
+                {
+                    var parent = current.transform.parent;
+                    int step = (int)direction.x;
+                    for (int i = current.transform.GetSiblingIndex() + step; i >= 0 && i < parent.childCount; i += step)
+                        if (parent.GetChild(i).TryGetComponent<Selectable>(out var action) && Usable(action)) return action;
+                    return current;
+                }
+                if ((!bag && !shop) || !current.TryGetComponent<ItemSlotView>(out var slot) ||
+                    !current.transform.parent.TryGetComponent<GridLayoutGroup>(out var grid)) return null;
+                lastCell = current;
+                int columns = grid.constraintCount;
+                int column = slot.SlotIndex % columns;
+                if (direction == Vector2.left && column == 0) return bag ? Find("EquipSlot_3") ?? current : current;
+                int index = slot.SlotIndex + (int)direction.x - columns * (int)direction.y;
+                if (index < 0)
+                {
+                    bool sell = shop && root.TryGetComponent<ArenaShopWindow>(out var store) && store.Selling;
+                    return Find(bag ? "TabGear" : sell ? "SellTab" : "BuyTab") ?? current;
+                }
+                if (!(direction == Vector2.right && column == columns - 1) && index < grid.transform.childCount &&
+                    grid.transform.GetChild(index).TryGetComponent<Selectable>(out var cell) && Usable(cell)) return cell;
+                if (bag && direction == Vector2.down) return Find("SortBagBtn") ?? current;
+                if (bag && direction == Vector2.right)
+                    return Find("PrimaryAction") ?? Find("SplitBtn") ?? Find("DiscardBtn") ?? Find("SortBagBtn") ?? current;
+                return current;
+            }
 
             public void Clear()
             {
                 if (frame) frame.enabled = false;
                 held = Vector2.zero;
                 lastRoot = null;
+                lastCell = promptSource = null;
             }
 
             static Selectable Initial(Transform root, ArenaInventoryWindow inventory, ArenaShopWindow shop)
@@ -692,7 +773,31 @@ namespace HuyenLo.Probes.UI
                 }
                 if (keyboard != null && !(current is TMP_InputField text && text.isFocused))
                 {
-                    var next = MoveSelection(keyboard, root, current, ref held, ref repeatAt);
+                    if (keyboard.tabKey.wasPressedThisFrame && (inventory || shop && root == shop.transform))
+                    {
+                        if (shop) shop.SwitchTab();
+                        else
+                        {
+                            bool commands = false;
+                            if (!keyboard.shiftKey.isPressed && current.name.StartsWith("BagSlot_"))
+                            {
+                                lastCell = current;
+                                foreach (var button in root.GetComponentsInChildren<Button>())
+                                {
+                                    if (!Usable(button) || button.name is not ("PrimaryAction" or "SplitBtn" or "DiscardBtn")) continue;
+                                    SelectMenuControl(button);
+                                    commands = true;
+                                    break;
+                                }
+                            }
+                            if (!commands) inventory.ShowTab((CharacterTab)(((int)inventory.ActiveTab +
+                                (keyboard.shiftKey.isPressed ? 2 : 1)) % 3));
+                        }
+                        held = Vector2.zero;
+                        DrawNavigationFrame(events.currentSelectedGameObject, theme, ref frame, ref previous);
+                        return;
+                    }
+                    var next = MoveSelection(keyboard, root, current, ref held, ref repeatAt, this);
                     if (next)
                     {
                         if (next.TryGetComponent<ItemSlotView>(out var slot)) slot.button.onClick.Invoke();
@@ -702,10 +807,21 @@ namespace HuyenLo.Probes.UI
                         RevealSelection(events.currentSelectedGameObject ?
                             events.currentSelectedGameObject.GetComponent<Selectable>() : next);
                     }
-                    else if (keyboard.digit1Key.wasPressedThisFrame || keyboard.enterKey.wasPressedThisFrame ||
+                    else if (keyboard.eKey.wasPressedThisFrame || keyboard.digit1Key.wasPressedThisFrame || keyboard.enterKey.wasPressedThisFrame ||
                              keyboard.numpadEnterKey.wasPressedThisFrame)
                     {
                         if (current is TMP_InputField field) field.ActivateInputField();
+                        else if (current.name is "TabGear" or "BuyTab" or "SellTab")
+                        {
+                            var first = GridNeighbour(root, current, Vector2.down);
+                            if (first && first.TryGetComponent<ItemSlotView>(out var entry))
+                            {
+                                SelectMenuControl(first);
+                                entry.button.onClick.Invoke();
+                                RevealSelection(first);
+                            }
+                            else ExecuteEvents.Execute(current.gameObject, new BaseEventData(events), ExecuteEvents.submitHandler);
+                        }
                         else if (inventory && current.name.StartsWith("ActiveSkill_")) inventory.ConfirmActiveSkill();
                         else if (inventory && current.TryGetComponent<ItemSlotView>(out var cell)) inventory.ConfirmFromSlot(cell);
                         else if (shop && current.TryGetComponent<ItemSlotView>(out var item)) shop.OpenItemActions(item);
@@ -789,12 +905,6 @@ namespace HuyenLo.Probes.UI
             if (delta != 0f) scroll.verticalNormalizedPosition = Mathf.Clamp01(scroll.verticalNormalizedPosition - delta / hidden);
         }
 
-        private static bool IsTabControl(GameObject obj) => obj != null && obj.name is
-            "TabGear" or "TabAttr" or "TabSkills" or
-            "BuyTab" or "SellTab" or
-            "WithdrawTab" or "DepositTab" or
-            "ModeSrc" or "ModeDst";
-
         private void UpdateNavigationFrame() =>
             DrawNavigationFrame(HasBlockingModal ? EventSystem.current?.currentSelectedGameObject : null,
                 theme, ref navigationFrame, ref navigationSelection);
@@ -802,12 +912,6 @@ namespace HuyenLo.Probes.UI
         private static void DrawNavigationFrame(GameObject selected, ArenaUiTheme theme,
             ref Image navigationFrame, ref GameObject navigationSelection)
         {
-            if (selected != null && IsTabControl(selected))
-            {
-                navigationSelection = selected;
-                if (navigationFrame != null) navigationFrame.enabled = false;
-                return;
-            }
             if (selected == navigationSelection && (selected == null || (navigationFrame != null && navigationFrame.enabled))) return;
             navigationSelection = selected;
             if (selected == null || theme == null || (theme.keyboardFocus == null && theme.arenaFocus == null))

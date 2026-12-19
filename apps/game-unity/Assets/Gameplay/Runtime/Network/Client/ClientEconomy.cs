@@ -210,7 +210,6 @@ namespace HuyenLo.Probes.Network
             bool NearRack => rack && rack.gameObject.activeSelf && Zone.TryRack(out var point) &&
                 (bridge.prediction.Position - point).sqrMagnitude <= 4;
 
-            internal bool PickupHeld { get; private set; }
 
             // Yield the next hunt step while an owned drop lands or the current
             // pickup commits. Walk in using the same input and checks as a click.
@@ -262,7 +261,6 @@ namespace HuyenLo.Probes.Network
             internal bool Handle(Keyboard keys)
             {
                 if (keys == null || bridge.hud.Inspecting) return Open;
-                if (!keys.eKey.isPressed || keys.eKey.wasPressedThisFrame) PickupHeld = false;
                 if (!Open && keys.tabKey.wasPressedThisFrame)
                 {
                     CycleTarget(keys.shiftKey.isPressed ? -1 : 1);
@@ -288,7 +286,6 @@ namespace HuyenLo.Probes.Network
                         if (pinnedDrop != null)
                         {
                             var drop = pinnedDrop;
-                            PickupHeld = keys.eKey.isPressed;
                             Approach(drop.item.position, drop.root, () =>
                             {
                                 if (drop.Landed && OnlinePickupFocus.Eligible(drop.item, bridge.prediction.Position,
@@ -303,7 +300,6 @@ namespace HuyenLo.Probes.Network
                     if (bridge.combat.HasPinnedTarget) return false;
                     if (pickupFocus.Id != null)
                     {
-                        PickupHeld = keys.eKey.isPressed;
                         if (drops.TryGetValue(pickupFocus.Id, out var candidate) &&
                             pickupFocus.Matches(candidate.item, bridge.prediction.Position, DateTimeOffset.UtcNow.ToUnixTimeSeconds()))
                             Pickup(pickupFocus.Id);

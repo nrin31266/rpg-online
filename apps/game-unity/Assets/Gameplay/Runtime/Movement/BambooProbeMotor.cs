@@ -164,12 +164,13 @@ namespace HuyenLo.Probes
             dropping = 0, dropRemaining = 0
         };
 
-        // Rewinding into the upper half of a one-way collider loses the
-        // pass-through contact from below. Box2D can then push the actor up
-        // as if it had already landed. This is local to the replaying body.
-        private System.Collections.Generic.List<Collider2D> replayPlatforms;
+        // When a jump peaks just below the lip, the effector can push an
+        // overlapping body down as its velocity changes sign. Keep passage
+        // from below for this pair until the feet clear the top or separate.
+        // Recreate the same exclusion when replay begins inside a platform.
+        private System.Collections.Generic.List<Collider2D> passingPlatforms;
 
-        private void RestorePlatformPassage()
+        private void IgnorePlatformsFromBelow()
         {
             var bounds = feet.bounds;
             int count = gameObject.scene.GetPhysicsScene2D().OverlapBox(
@@ -180,20 +181,20 @@ namespace HuyenLo.Probes
                 if (!IsOneWay(platform) || bounds.min.y >= platform.bounds.max.y ||
                     Physics2D.GetIgnoreCollision(feet, platform)) continue;
                 Physics2D.IgnoreCollision(feet, platform);
-                (replayPlatforms ??= new()).Add(platform);
+                (passingPlatforms ??= new()).Add(platform);
             }
         }
 
         private void ReleasePlatforms(bool reset)
         {
-            if (replayPlatforms == null) return;
-            for (int i = replayPlatforms.Count - 1; i >= 0; i--)
+            if (passingPlatforms == null) return;
+            for (int i = passingPlatforms.Count - 1; i >= 0; i--)
             {
-                var platform = replayPlatforms[i];
+                var platform = passingPlatforms[i];
                 if (platform && !reset && feet.bounds.min.y < platform.bounds.max.y &&
                     feet.bounds.Intersects(platform.bounds)) continue;
                 if (platform) Physics2D.IgnoreCollision(feet, platform, false);
-                replayPlatforms.RemoveAt(i);
+                passingPlatforms.RemoveAt(i);
             }
         }
 
@@ -224,7 +225,7 @@ namespace HuyenLo.Probes
                 ignoredWater.Add(water);
                 Physics2D.IgnoreCollision(feet, water);
             }
-            if (jumpActive && !Grounded && !restoredContact) RestorePlatformPassage();
+            if (jumpActive && !Grounded && !restoredContact) IgnorePlatformsFromBelow();
         }
 
         Collider2D GroundContact(float verticalSpeed)
@@ -403,6 +404,7 @@ namespace HuyenLo.Probes
                 float maxFall = Submerged ? waterTerminalSpeed : terminalSpeed;
                 velocity.y = Mathf.Max(-maxFall, velocity.y - gravity * gravScale * deltaTime);
             }
+            if (jumpActive && velocity.y > 0f) IgnorePlatformsFromBelow();
             body.linearVelocity = velocity;
             pressed = released = false;
             if (body.position.y < -2) ResetProbe();

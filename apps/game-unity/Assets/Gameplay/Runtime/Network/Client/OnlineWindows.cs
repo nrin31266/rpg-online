@@ -5,6 +5,7 @@ using TMPro;
 using HuyenLo.Probes.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using static HuyenLo.Probes.UI.ArenaUiStyle;
 using Shortcut = HuyenLo.Probes.BambooProbeInput.Shortcut;
@@ -113,6 +114,7 @@ namespace HuyenLo.Probes.Network
             {
                 var entry = Items.FirstOrDefault(i => i.id == id && i.location == 0);
                 if (entry.id <= 0 || confirmationBox) return;
+                cursor.SaveFocus();
                 confirmationBox = CreateRect("ConfirmDiscard", overlay);
                 Stretch(confirmationBox);
                 confirmationBox.gameObject.AddComponent<Image>().color = new Color(0, 0, 0, .55f);
@@ -133,6 +135,7 @@ namespace HuyenLo.Probes.Network
                 confirmationBox.gameObject.SetActive(false);
                 Destroy(confirmationBox.gameObject);
                 confirmationBox = null;
+                cursor.RestoreFocus();
             }
 
             bool SubmitTrade(bool sell, string product, long item, int count)
@@ -148,6 +151,7 @@ namespace HuyenLo.Probes.Network
             void AskAmount(string title, System.Func<int, bool> submit)
             {
                 if (quantityPrompt) return;
+                cursor.SaveFocus();
                 quantityPrompt = CreateRect("ShopQuantity", overlay);
                 Stretch(quantityPrompt);
                 quantityPrompt.gameObject.AddComponent<Image>().color = new Color(0, 0, 0, .55f);
@@ -177,6 +181,7 @@ namespace HuyenLo.Probes.Network
                 Destroy(quantityPrompt.gameObject);
                 quantityPrompt = null;
                 submitAmount = null;
+                cursor.RestoreFocus();
             }
 
             void BackWindow()
@@ -352,12 +357,54 @@ namespace HuyenLo.Probes.Network
                 Render();
             }
 
+            // The storage/forge panel rebuilds its actions after each transaction.
+            // Keep keyboard focus in the service, even when the selected item disappears.
+            bool ServiceKeys(Keyboard keys)
+            {
+                var focus = EventSystem.current?.currentSelectedGameObject;
+                if (keys.tabKey.wasPressedThisFrame)
+                {
+                    SelectTab((tab + (keys.shiftKey.isPressed ? 2 : 1)) % 3);
+                    return true;
+                }
+                if (focus && details && focus.transform.IsChildOf(details) && keys.leftArrowKey.wasPressedThisFrame &&
+                    focus.transform.localPosition.x < 150)
+                {
+                    FocusServiceCell();
+                    return true;
+                }
+                if (!focus || !focus.TryGetComponent<ItemSlotView>(out var slot) || !slot.name.StartsWith("Cell"))
+                    return false;
+                int index = System.Array.IndexOf(cells, slot);
+                if (index < 0) return false;
+                bool enter = keys.enterKey.wasPressedThisFrame || keys.numpadEnterKey.wasPressedThisFrame ||
+                    keys.eKey.wasPressedThisFrame || keys.digit1Key.wasPressedThisFrame;
+                if (enter || (keys.rightArrowKey.wasPressedThisFrame && (index % Columns == Columns - 1 ||
+                    !cells[index + 1].button.IsInteractable())))
+                {
+                    if (details)
+                        foreach (var b in details.GetComponentsInChildren<Button>())
+                            if (b.IsInteractable() && b.name != "+" && b.name != "−") { b.Select(); return true; }
+                    return true;
+                }
+                return false;
+            }
+
+            void FocusServiceCell()
+            {
+                int index = System.Array.FindIndex(cells, c => c.button.IsInteractable() &&
+                    inspected.HasValue && c.BoundInstanceId == inspected.Value.id);
+                if (index < 0) index = System.Array.FindIndex(cells, c => c.button.IsInteractable());
+                if (index >= 0) cells[index].button.Select();
+                else bagTabs[tab == 0 ? 1 : 0].Select();
+            }
+
             bool Navigate(Keyboard keys)
             {
                 if (quantityPrompt)
                 {
                     if (keys.escapeKey.wasPressedThisFrame) CancelAmount();
-                    else if (keys.enterKey.wasPressedThisFrame || keys.numpadEnterKey.wasPressedThisFrame) SendAmount();
+                    else if (keys.eKey.wasPressedThisFrame || keys.enterKey.wasPressedThisFrame || keys.numpadEnterKey.wasPressedThisFrame) SendAmount();
                     return true;
                 }
                 if (Open && keys.digit2Key.wasPressedThisFrame) { BackWindow(); return true; }
@@ -369,21 +416,15 @@ namespace HuyenLo.Probes.Network
                     return true;
                 }
                 if (confirmationBox) { cursor.Handle(keys, confirmationBox, Zone.theme); return true; }
-                if (inventory && keys.tabKey.wasPressedThisFrame)
-                {
-                    bool reverse = keys.leftShiftKey.isPressed || keys.rightShiftKey.isPressed;
-                    var tab = (CharacterTab)(((int)inventory.ActiveTab + (reverse ? 2 : 1)) % 3);
-                    inventory.ShowTab(tab);
-                    window = tab == CharacterTab.Gear ? Shortcut.Gear :
-                        tab == CharacterTab.Attributes ? Shortcut.Attributes : Shortcut.Skills;
-                    return true;
-                }
+                if (bagPanel && bagPanel.gameObject.activeInHierarchy && !dialogue && ServiceKeys(keys)) return true;
                 var key = BambooProbeInput.ReadShortcut(keys);
                 if (keys.iKey.wasPressedThisFrame) key = Shortcut.Gear;
                 if (key is Shortcut.None or Shortcut.Chat)
                 {
                     if (!Open) return false;
                     cursor.Handle(keys, merchant ? merchant.NavigationRoot : dialogue ? dialogue : overlay, Zone.theme, merchant, inventory);
+                    if (inventory) window = inventory.ActiveTab == CharacterTab.Gear ? Shortcut.Gear :
+                        inventory.ActiveTab == CharacterTab.Attributes ? Shortcut.Attributes : Shortcut.Skills;
                     return true;
                 }
                 if (key == Shortcut.Hunt) { ToggleHuntMenu(); return true; }

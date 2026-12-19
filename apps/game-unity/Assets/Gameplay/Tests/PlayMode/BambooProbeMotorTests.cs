@@ -413,6 +413,32 @@ namespace HuyenLo.ProbeTests
             }
         }
 
+        [TestCase(.025f)]
+        [TestCase(.08f)]
+        [TestCase(.19f)]
+        public void MissingOneWayByAFewPixelsMatchesFreeFall(float gap)
+        {
+            Floor();
+            var actor = Actor(new Vector2(0, .05f));
+            Tick(10);
+            var path = new List<float>();
+            void Jump(bool compare)
+            {
+                for (int i = 0; i < 52; i++)
+                {
+                    Intent(actor, press: i == 0, held: i < 18, release: i == 18);
+                    Tick();
+                    if (compare) Assert.That(actor.Position.y, Is.EqualTo(path[i]).Within(.012f), "tick " + i);
+                    else path.Add(actor.Position.y);
+                }
+            }
+            Jump(false);
+            Floor(Mathf.Max(path.ToArray()) + gap, true);
+            actor.ResetProbe(new Vector2(0, .05f));
+            Tick(10);
+            Jump(true);
+        }
+
         [Test]
         public void JumpBelowOneWayTopCannotBecomeGroundedOrRearmInAir()
         {

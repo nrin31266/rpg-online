@@ -156,6 +156,7 @@ namespace HuyenLo.Probes.Network
                 sortRequest = 0;
                 source = 0;
                 ResetSelection();
+                FocusServiceCell();
             }
 
             void ResetSelection()
@@ -293,6 +294,8 @@ namespace HuyenLo.Probes.Network
                 paging.text = $"{page+1} / {pages}    ·    {rows.Length} ô";
                 profileCard.Bind(CurrentProfile(), Zone.theme, Zone.catalog, Zone.avatar,
                     tab == 2 && selected >= 0 ? (EquipmentSlot)rows[selected].slot : null, Time.unscaledTime);
+                var focus = UnityEngine.EventSystems.EventSystem.current?.currentSelectedGameObject;
+                int restore = details && focus && focus.transform.parent == details ? focus.transform.GetSiblingIndex() : -1;
                 if (details)
                 {
                     details.gameObject.SetActive(false);
@@ -302,6 +305,12 @@ namespace HuyenLo.Probes.Network
                 details.anchoredPosition = new Vector2(94, 0);
                 if (selected >= 0) Detail(details, rows[selected]);
                 else Label(details, rows.Length == 0 ? "Chưa có vật phẩm" : "Chọn một ô để xem chi tiết", 167, 0, 330, 40, 18, TextMuted);
+                if (restore >= 0)
+                {
+                    if (restore < details.childCount && details.GetChild(restore).TryGetComponent<Button>(out var button) &&
+                        button.IsInteractable()) button.Select();
+                    else FocusServiceCell();
+                }
             }
 
             void Detail(RectTransform frame, InventoryEntry item)
