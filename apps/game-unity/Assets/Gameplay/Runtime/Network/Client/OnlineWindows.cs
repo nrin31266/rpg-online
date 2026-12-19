@@ -1,6 +1,7 @@
 using System.Linq;
 using HuyenLo.Gameplay.Domain;
 using HuyenLo.Probes.Economy;
+using HuyenLo.Probes.Presentation;
 using TMPro;
 using HuyenLo.Probes.UI;
 using UnityEngine;
@@ -458,8 +459,8 @@ namespace HuyenLo.Probes.Network
                     bridge.hud.SetScale(n);
                     bridge.hud.FitPanel(frame);
                 });
-                OptionRow("Âm lượng", -38, Volumes, Mathf.RoundToInt(AudioListener.volume * 100),
-                    n => AudioListener.volume = n / 100f);
+                OptionRow("Âm lượng", -38, Volumes, Mathf.RoundToInt(AudioPreferences.MasterVolume * 100),
+                    n => AudioPreferences.SetMasterVolume(n / 100f));
                 ToggleOption("Bản đồ nhỏ", -170, -76, !options.hideMap, on =>
                 {
                     options.hideMap = !on;

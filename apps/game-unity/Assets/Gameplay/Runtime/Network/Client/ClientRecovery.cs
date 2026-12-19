@@ -1,4 +1,5 @@
 using FishNet.Transporting;
+using HuyenLo.Probes.Presentation;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -105,7 +106,7 @@ namespace HuyenLo.Probes.Network
             recovering = leaving = reconnectBlocked = false;
             pending = null;
             if (!entered) return;
-            AudioListener.volume = previousVolume;
+            AudioPreferences.ApplySavedVolume();
             Physics2D.simulationMode = previousMode;
             DropView();
             entered = false;

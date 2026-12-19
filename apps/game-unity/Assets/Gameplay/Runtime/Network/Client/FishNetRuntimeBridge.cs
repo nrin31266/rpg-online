@@ -34,7 +34,6 @@ namespace HuyenLo.Probes.Network
         // Presentation and opt-in requests belong to the current login. Reuse
         // across admissions and reconnect, never across different accounts.
         OnlinePreferences preferences;
-        float previousVolume;
         public bool IsConnected => entered && network != null && network.IsClientStarted;
         public bool IsDedicatedServer => OnlineConfig.IsDedicatedServerBuild;
         public bool IsConnectionActive => network != null &&
@@ -45,7 +44,7 @@ namespace HuyenLo.Probes.Network
         {
             if (entered)
             {
-                AudioListener.volume = previousVolume;
+                AudioPreferences.ApplySavedVolume();
                 Physics2D.simulationMode = previousMode;
             }
             OnlineRuntimeRegistry.UnregisterBridge(this);
@@ -135,7 +134,6 @@ namespace HuyenLo.Probes.Network
                 move = movement.FindAction("Move", true);
                 jump = movement.FindAction("Jump", true);
                 descend = movement.FindAction("Descend", true);
-                previousVolume = AudioListener.volume;
                 preferences = new OnlinePreferences();
                 previousMode = Physics2D.simulationMode;
                 Physics2D.simulationMode = SimulationMode2D.Script;

@@ -42,7 +42,6 @@ namespace HuyenLo.Probes.UI
         private ScrollRect historyScroll;
         private TMP_Text historyText;
         private float currentScale = 1.0f;
-        private float mockVolume = 0.8f;
 
         ArenaUiTheme onlineTheme;
         System.Action closeOnline, settingsOnline;
@@ -342,6 +341,7 @@ namespace HuyenLo.Probes.UI
                     titleText.text = "Cài Đặt & Phím Tắt";
                     badgeText.text = $"Tỷ lệ giao diện: {Mathf.RoundToInt(currentScale * 100f)}% · Nhấn để bật/tắt";
                     bool keepInPack = router.Combat != null && router.Combat.KeepTargetInPack;
+                    float masterVolume = AudioPreferences.MasterVolume;
 
                     if (control != null)
                     {
@@ -366,10 +366,10 @@ namespace HuyenLo.Probes.UI
                         ("100%", Mathf.Approximately(currentScale, 1.00f), () => SetScale(1.00f)),
                         ("115%", Mathf.Approximately(currentScale, 1.15f), () => SetScale(1.15f)));
                     AddOptionPillsRow(theme, "Âm lượng",
-                        ("Tắt", mockVolume <= 0.05f, () => SetMockVolume(0f)),
-                        ("40%", Mathf.Abs(mockVolume - 0.4f) < 0.08f, () => SetMockVolume(0.4f)),
-                        ("70%", Mathf.Abs(mockVolume - 0.7f) < 0.08f, () => SetMockVolume(0.7f)),
-                        ("100%", mockVolume >= 0.95f, () => SetMockVolume(1.0f)));
+                        ("Tắt", masterVolume <= 0.05f, () => SetMasterVolume(0f)),
+                        ("40%", Mathf.Abs(masterVolume - 0.4f) < 0.08f, () => SetMasterVolume(0.4f)),
+                        ("70%", Mathf.Abs(masterVolume - 0.7f) < 0.08f, () => SetMasterVolume(0.7f)),
+                        ("100%", masterVolume >= 0.95f, () => SetMasterVolume(1.0f)));
 
                     AddSectionHeader(theme, "Chiến đấu & Hiển thị");
                     AddToggleRow(theme, "ToggleKeepPack", "Giữ mục tiêu khi đánh bầy", keepInPack, () =>
@@ -735,12 +735,9 @@ namespace HuyenLo.Probes.UI
             }
         }
 
-        private void SetMockVolume(float value)
+        private void SetMasterVolume(float value)
         {
-            mockVolume = Mathf.Clamp01(value);
-            var audio = router?.AudioPresenter ?? FindAnyObjectByType<ArenaAudioPresenter>();
-            if (audio != null)
-                audio.MasterVolume = mockVolume;
+            AudioPreferences.SetMasterVolume(value);
             RebuildContent();
         }
 

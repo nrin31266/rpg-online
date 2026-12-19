@@ -45,6 +45,20 @@ Mở Unity Hub → Add project from disk → chọn `apps/game-unity`. Nếu đ�
 
 Ca PlayMode `OnlineStartMenuTests.RegisterCreateSelectAndRequestTicketWithoutAssumingAdmission` tạo tài khoản thật. Chỉ chọn chạy riêng ca này khi API mặc định dùng DB thử nghiệm tách biệt. Ca này dùng bridge thử nghiệm để kiểm tra dữ liệu bàn giao và vẫn giữ màn chọn sau khi bắt đầu kết nối.
 
+<a id="kiem-tra-ghi-nho-am-luong"></a>
+
+### Kiểm tra ghi nhớ âm lượng
+
+Âm lượng là cài đặt trên máy đang chơi, dùng chung cho Offline và Online. Máy chưa lưu lựa chọn dùng 100%; giao diện có Tắt, 40%, 70% và 100%. Cách lưu và áp dụng được mô tả tại [UI contract](../02-technical/gameplay-runtime.md#ui-contract).
+
+1. Mở `CombatArena`, bấm Play, chọn Offline và vào game. Nhấn **O**, chọn **40%**. Đóng rồi mở lại Cài đặt: nút 40% phải được chọn.
+2. Dừng Play rồi chạy lại, hoặc thoát hẳn bản game rồi mở lại. Vào Cài đặt: vẫn 40%, âm thanh giữ cùng mức.
+3. Chọn **Tắt**, thoát rồi mở lại: vẫn tắt tiếng. Chọn 70% hoặc 100% để kiểm tra bật lại âm thanh.
+4. Với máy chủ thử đang hoạt động, vào Online trên cùng máy: mức âm lượng phải theo lựa chọn Offline. Đổi sang 70%, đăng xuất rồi vào lại hoặc quay về Offline: vẫn 70%, không trở về mức lúc mới vào Online.
+5. Đổi bản đồ, dùng bình hoặc chơi âm kỹ năng để nghe kiểm tra âm lượng không giảm thêm khi đổi chế độ. Không dùng kết quả này làm bằng chứng chiến đấu/lưu tiến trình Online đã đạt.
+
+Trong **Window → General → Test Runner**, chạy `AudioPreferencesTests` ở EditMode và `AudioPreferencesPlayModeTests` ở PlayMode. Các ca dùng khóa PlayerPrefs riêng và khôi phục âm lượng sau kiểm thử; không xóa hồ sơ của người chơi. Chưa chạy thủ công thì ghi **chưa kiểm**, không đánh dấu các bước trên đã đạt.
+
 <a id="build-và-chạy-onl-03-trên-linux"></a>
 <a id="unity-build"></a>
 
